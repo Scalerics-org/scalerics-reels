@@ -1,0 +1,14 @@
+{
+ "t": 3.4,
+ "chica": "Lunes, 18:50.",
+ "grande": "¿Baja? ¿Vos?",
+ "sello": "GIMNASIOS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "25%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "PROVISORIO (guion): ajustar t y generar el fondo limpio con el render. Plano P1 a ~3,4 s (Mauro sorprendido con la toalla al cuello y los ojos abiertos, Nacho apoyado en el mostrador de 3/4, la pared de lockers atrás con el 12 y su candado visibles), sin gancho, burbujas, chip ni logo, con los dos personajes en la mitad de arriba. Alternativa: P4 (~15 s), Nacho con la banana negra frente al locker 12 abierto (grande '¿Y esta banana?')."
+}
