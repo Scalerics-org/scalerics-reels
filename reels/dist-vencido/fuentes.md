@@ -4,7 +4,7 @@
 No hay datos reales en el guion: los números son del caso que se cuenta, inventados para la historia (60 cajas × $ 1.600 =
 $ 96.000; el lote 0712 entró el 12 JUL y venció el 12 OCT; a 30 días quedaban 18 cajas; promo 20 % → $ 1.280 la caja; se
 manda a 35 clientes; Graciela pide 10; 18 → 8 → 0). Nada de estadísticas. Los negocios (Distribuidora Rubén, Rotisería
-Graciela, Súper Héctor) son inventados; la mayonesa, las galletitas de agua y las arvejas son genéricas (sin marca); el
+Graciela, Súper Héctor) son inventados; la mayonesa, las galletitas de agua y el dulce de leche son genéricos (sin marca); el
 chat, la tablet, el celular y el monitor son dibujos propios (sin logos).
 
 ## Voces

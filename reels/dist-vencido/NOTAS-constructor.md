@@ -134,3 +134,107 @@ gesto de Nico) y canvas al borde.
 - Portada: `grande` sin comillas ("Venció en octubre."); el texto pisa la parte de abajo de los personajes.
 - guion.txt no se tocó: los tiempos entre corchetes son los estimados del plan (los reales están arriba).
 - No se miró a 30 fps de corrido ni se renderizó el mp4.
+
+## Ronda 1 de corrección (01-12, otro constructor)
+Todo lo de arriba describe la versión anterior; donde choque, manda esta sección. Cuadros de verificación: renders/snap/p1 y p2
+(cada 0,5 s, desde 0,02 y desde 0,25), renders/snap/c1 (cuadro anterior y siguiente de cada corte y los momentos animados),
+renders/prev/r1a-r1d (encuadres probados), renders/prev/por (portada). No se renderizó el mp4 (lo hace el coordinador).
+
+### Duración y planos nuevos (s)
+**45,5 s** (tope). Parte 1 0-17,05 · cartel 17,05-19,36 · parte 2 + cierre 19,36-45,5 = 26,14 s (57 %) · cola después de la
+última sílaba 0,48 s (r13 termina en 45,02).
+P1 0 ("Jefe…" 0,15; "Mejor." 2,93 / "Más stock." 3,78) · P2 4,63 (trapo 4,69-5,19; "Venció en octubre." 5,05; rojo 5,15; sello
+6,53 = fin de la voz + 0,05) · P3 6,95 (rótulo 1 7,07; rótulo 2 8,15) · P4 8,75 ("¿La ponemos en oferta?" 9,01; la música baja
+10,17) · P4r 10,47 (pausa 0,6 s intacta; "La oferta era en septiembre, Nico." 10,82) · P5 13,39 ("Jefe…" 13,54 / "atrás hay
+otro." 14,50) · P5r 15,61 ("No mires." 15,89) · cartel 17,05 · Q1 19,36 (0,25 s + lo que se ve por el iris desde 18,96) · Q1t
+19,61 (teclea 19,93; Guardar 20,53) · Q1e 21,01 (verde 21,19) · Q2 21,69 (voz 21,79; "Ya sé." 24,55) · Q2i 25,27 (rótulo
+25,57) · Q2b 26,60 · Q3 27,35 (Enviar 28,35) · Q3d 28,75 (voz 28,85) · Q3r 30,14 ("Ya salió." 30,24 / "En septiembre." 31,15) ·
+Q4 32,27 · Q4g 33,15 (voz 33,23) · Q4r 34,57 (escribe 34,65; manda 35,03: el globo enviado queda 0,62 s) · Q4c 35,65 (18 → 8
+35,93 → 0 36,21) · Q5 36,65 · Q5n 37,65 (voz 37,75; rótulo "Falta: 7 meses" 37,90) · Q5r 39,80 ("Mirá tranquilo." 39,92) · Q5g
+41,05 · C 41,67 (VENCE 42,05; línea chica 43,60).
+Recortes: Q1 -0,25 · travelling P3 2,0 → 1,8 · Q4c 1,15 → 1,0 · Q5 antes de Q5n 1,15 → 1,0 · pausa antes de Q4 0,18 → 0,12 ·
+"Venció en octubre." entra 0,18 s antes (el trapo va por la mitad). Remates y pausa de 0,6 s sin tocar.
+
+### A. Voces (partes/procesar.sh; elegidas con renders/qa1-sonido/stt.mjs, sin speechContexts, y f0 con parselmouth: NADIE las escuchó)
+- A1 n3 = 03-nico-c, atempo 1,10 (1,43 s): "Venció en octubre." 0,97.
+- A2 r5 = 05-ruben-b, atempo 1,08 (2,19 s) y +1,5 dB: "la oferta era en septiembre Nico" 0,91 ("era" 0,91, "en" 0,86).
+- A3 r12 = 12-ruben-c (f0 mediana 99 Hz; la b tenía 194): la segunda sílaba es más fuerte que la primera (82 dB contra
+  70-79). Se generaron 3 tomas "Mirá, tranquilo." (partes/12m-ruben.txt, lineas-r1a.tsv: el tono del plan + "la A de mirá bien
+  acentuada… voz bien grave"): a = pausa interna de 0,3 s y f0 hasta 198; b = 153 Hz de mediana, picos de 247; c = 111 Hz pero
+  el pico de tono y de intensidad cae en la primera sílaba. Ninguna supera a la 12-ruben-c: queda esa. El STT escribe "Mira"
+  (no pone tildes): el voseo no está verificado de oído.
+- A4 n1 = "Jefe," de 01-nico-e + 0,12 s + "atrás de la mayonesa hay más mayonesa." de 01-nico-c, atempo 1,08 (2,66 s), el
+  mismo archivo en P1 y Q2. Tomas nuevas d/e/f (lineas-r1b.tsv): d pierde "más"; e es la única donde se oye "Jefe" (0,83) y
+  "hay" (0,96) pero dura 3,94 s; f "Jefe" 0,29. La c entera (la propuesta del revisor) se oye "Qué se atrás…". El empalme
+  está armado en procesar.sh; sin sesgo: "Jefe atrás de la mayonesa hay más mayonesa." 0,91 (suelta y en la mezcla).
+  **Para escuchar:** el empalme entre dos tomas (la pausa después de "Jefe,"); si se nota, la alternativa es la e entera con
+  atempo 1,15 (2,94 s, +0,56 s en total) o la c.
+- A5 ganancias por línea en gen.mjs (`GV`): n1 -1 · n3 +0,5 · n4 -0,5 · n6 +2 · r2 +1,2 · r5 +1,5 · r7 +0,2 · r9 +0,5 · r10 +0,5
+  · r12 +1,3 · r13 +2. Medido en el stem de voz, integrado por línea (con la ganancia final): de -7,7 a -7,1, o sea
+  todas dentro de ±0,3 LU.
+- A6 CORTE sale solo (silencedetect): r2 0,85 · n6 0,96 · r9 0,84 · r10 0,91 · g11 1,42. STT sin sesgo sobre la mezcla final, línea
+  por línea: se oyen las 13 (16 con las repetidas); la más floja es r2 "mejor más stock" (0,63, la misma toma de antes).
+
+### B. Texto
+- B1 galletitas sucias: LOTE 0120 · ENTRÓ: 20 ENE · VENCE: 20 AGO (rojo apagado) + sello VENCIDO propio (`selloGal`); las
+  telarañas van a las esquinas de abajo y una chica arriba atrás: se lee "GALLETITAS DE AGUA". plan.md, guion.txt y esta nota
+  actualizados (el "0603 / 03 MAR" de más arriba ya no existe).
+- B2 "08 SEP" (LOTES.set). B3 "Dulce de leche 1 kg · Lote 0728 · 30 OCT · 12 cajas · Promo enviada". B4 rótulo "18 → 8 → 0" /
+  "Salió todo ✓ · 3 clientes". B5 "4 meses seguidos".
+- B6 "Falta: 7 meses": rótulo con guía a la etiqueta verde ("Vence en mayo" 50 px / "Falta: 7 meses ✓" 64 px) en Q5n y Q5g.
+- B7 NO hecho: el rótulo "$ 96.000" no se adelantó a P2 (el sello queda 0,42 s y otro rótulo ahí ensucia y desordena con
+  "Lo nuevo entró adelante" que viene enseguida). El rótulo sigue en P3 (8,15-8,75) con la guía al pallet vencido.
+- B8 descripcion.txt: "60 cajas, $ 96.000 a la basura". guion.txt: tiempos reales, sin Darío ni pulgar.
+- B9 portada: "En el depósito." / "¿Atrás hay otro?" en 2 renglones ("¿ATRÁS" / "HAY OTRO?"), sello DISTRIBUIDORAS; fondo
+  limpio nuevo con los dos enteros, el pallet vencido, sus telarañas y la etiqueta con el sello (ver la `nota` de
+  portada.json, incluido el truco de los caracteres invisibles para que portada.mjs no lo parta en 3 renglones).
+
+### C. Arte (assets/tres.js)
+- C1/C6 P4 y Q3d: Nico 0,37 m más lejos del pallet (NP4) y la mano en una caja más abajo; cámara frontal más baja y
+  apuntando más arriba (los dos enteros, pies en ~82 % del alto). La telaraña queda entre los dos, sobre el pallet.
+- C2 P5/Q5n: el brazo de Nico baja estirado hacia el pallet de atrás (ya no vuelve doblado al cuello). Es un gesto hacia
+  abajo, no un brazo horizontal: horizontal tapaba la etiqueta.
+- C3 Q2b: el rótulo entra en Q2i (25,57) y sigue en Q2b (1,78 s en total); el celular de Q2i ocupa 53 % del alto para que
+  entren la burbuja, el celular y el rótulo sin pisarse. En Q2b Nico ya soltó el timón (la mano que lo buscaba era la que
+  quedaba contra la mejilla), está lejos del borde y el pallet entra deslizando menos (la etiqueta no toca el borde).
+- C4 el cartel colgante tiene dorso con el mismo texto. Además: quedó UNO solo ("FILA 3 · MAYONESA", el de la fila 2 se
+  pisaba con este), más chico, colgado sobre el medio de la fila (z -1,5), y solo se muestra en P1, Q2 y P5r (`CARTELES`,
+  fuera de `fusionar`): en los otros planos quedaba cortado por un borde o detrás de una burbuja. En P5r no entra en cuadro.
+- C5 cuadro 0 (P1/Q2): Nico entero con la transpaleta, el cartel entero entre el chip y las burbujas, Rubén más adelante
+  (más grande, llena la mitad de abajo), telarañas más gruesas en el pallet gris. **Límite:** el pallet vencido sigue siendo
+  chico (está a 7 m al fondo de la fila; en un cuadro vertical no entra más grande sin perder a los personajes): se lee
+  como el pallet gris del final con sus telarañas, a la derecha, sin burbujas encima.
+- C6 P5/Q5n (cámara baja, Nico grande), Q4c (más cerca, el pallet ocupa ~70 % del ancho), Q4g (más cerca y más arriba:
+  el mostrador es el 6 % de abajo).
+- C7 "Mandame 10": globo con margen, el pulgar fuera, queda 0,62 s.
+- C8 las cajas salen deslizando y achicándose (0,24 s por tanda) con su sonido; el pallet vacío queda hasta el corte; la
+  etiqueta se achica con la primera tanda.
+- C9 etiqueta del pallet de 18 cajas más chica (entra en las dos capas). P4r y Q3r: cámara por el pasillo (atrás quedan el
+  muelle y el camión, sin pedazos de etiquetas), Rubén gira un poco más hacia Nico (`GR` 2,6); en Q3r la mano agarra el
+  celular más abajo y se lee "Enviada ✓".
+- C10 calendario con la hoja "13", entero, detrás del monitor; el reloj se corrió a la izquierda.
+- C11 el brazo del trapo entra desde el borde derecho; el sello es más chico, cae dentro de la etiqueta y no pisa la fecha
+  (los renglones suben cuando la etiqueta lleva sello).
+- C12 sin cuadro vacío entre rótulos; la guía apunta al pallet vencido (debajo de su etiqueta).
+- C13 la lengua de Rubén más apagada; en P4 la boca cerrada mientras habla Nico.
+- C14 el chip "12 de julio." entra 0,1 s antes de que termine el iris (ya se ve la escena); Q1: Nico al costado del pallet
+  (se ve el pallet con su etiqueta), manos en las esquinas de abajo de la tablet, cara contenta.
+- C15 Q1t, Q2i y Q3: tablet y celular contra la pared lisa (sin textos gigantes atrás), más chicos y más arriba (el rótulo no
+  los tapa), la mano que toca descansa fuera de cuadro; "Después: Lote 0815 / vence 15 NOV" en navy de 46 px del lienzo; la
+  burbuja de Q2i (y la de Q4r) con cola hacia la mano.
+- C16 la pizarra de la rotisería se corrió fuera del encuadre; Q4c sin pedazo de etiqueta en el borde; Q5g festeja con el
+  otro brazo (lejos del borde).
+- C17 margen mínimo de las burbujas 70 px (`ponerGlobo`).
+
+### D. Sonido (gen.mjs)
+- D1 se sacaron los dos sorbo.wav (en P1 queda el gesto mudo; en Q5r no hay gesto). D2 metal y madera en 0,00 con techo -44.
+- D3 el sello cae en fin(n3) + 0,05. D4 cama más estable: CAMA 11 → 8 dB, HUECO_K 0,6 → 0,42 con rampas de 0,35 s (la cama
+  sube ~3 dB al entrar la voz en vez de ~6). D5 whoosh corto (-42) en el festejo de Nico.
+- Mezcla (`MEDIR=1 node gen.mjs`, medir.py, medir-sfx.py): -14,2 LUFS · LRA 6,2 LU · pico -2,9 dBFS · mediana voz-resto +25,8
+  LU · mínimo +12,3 LU · máximo sin voz -31,5 LUFS. `check --json`: 0 errores.
+
+### Lo que NO se arregló o queda dudoso
+- B7 (ver arriba). C5: el pallet vencido del cuadro 0 sigue chico.
+- Ninguna voz se escuchó: sobre todo el empalme de n1 y el voseo de "Mirá tranquilo.".
+- Q2b tiene pared lisa en el 25 % de arriba (sin cartel); P5/Q5n: el gesto de Nico es hacia abajo.
+- Las manos de los insertos siguen siendo las manoplas de siempre.

@@ -28,7 +28,7 @@ Lo que NO se repite (leído en "Hechos" y en los guiones de los reels vecinos):
 - **Cuadro 0:** "DISTRIBUIDORAS" gigante + chip "Noviembre.". Nico ya sacó con la zorra el pallet de adelante y por el
   hueco se ve, al fondo, otro pallet igual, gris de polvo y con telaraña. **"Jefe, atrás de la mayonesa hay más
   mayonesa."** / Rubén, con el mate, sin mirar: **"Mejor. Más stock."** / Nico limpia la etiqueta: **"Venció en octubre."**
-- Travelling por la fila como capas de una excavación ("ENTRÓ: NOV · OCT · SET · JUL"), "60 cajas · $ 96.000 a la
+- Travelling por la fila como capas de una excavación ("ENTRÓ: NOV · OCT · SEP · JUL"), "60 cajas · $ 96.000 a la
   basura"; **"¿La ponemos en oferta?"** / pausa / **"La oferta era en septiembre, Nico."** / remate del remate:
   **"Jefe… atrás hay otro."** (galletitas, vencieron en marzo, doble telaraña) / Rubén, yéndose de espaldas: **"No mires."**
 

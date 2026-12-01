@@ -4,10 +4,10 @@
 pallets de fondo contra la pared), Nico saca con la zorra el pallet de adelante y atrás aparece otro igual, gris de polvo
 y con telaraña: **"Jefe, atrás de la mayonesa hay más mayonesa."** / Rubén, con el mate, sin mirar: **"Mejor. Más
 stock."** Nico limpia la etiqueta: **"Venció en octubre."** ("LOTE 0712 · ENTRÓ: 12 JUL · VENCE: 12 OCT", sello VENCIDO).
-Travelling por la fila como capas de una excavación: "ENTRÓ: NOV", "ENTRÓ: OCT", "ENTRÓ: SET" y, al fondo, "ENTRÓ: JUL":
+Travelling por la fila como capas de una excavación: "ENTRÓ: NOV", "ENTRÓ: OCT", "ENTRÓ: SEP" y, al fondo, "ENTRÓ: JUL":
 lo nuevo entró siempre adelante y salió primero. **60 cajas · $ 96.000 a la basura.** Nico, con buena voluntad: **"¿La
 ponemos en oferta?"** Pausa. **"La oferta era en septiembre, Nico."** Remate del remate: Nico se asoma atrás del pallet:
-**"Jefe… atrás hay otro."** (galletitas de agua, "VENCE: 03 MAR", doble telaraña) y Rubén, yéndose de espaldas: **"No
+**"Jefe… atrás hay otro."** (galletitas de agua, "VENCE: 20 AGO" (lote 0120, entró el 20 ENE, con el sello VENCIDO), doble telaraña) y Rubén, yéndose de espaldas: **"No
 mires."** Cartel **"Un sistema más tarde…"**. Parte 2: 12 de julio, el mismo pallet entra y se carga en la tablet con su
 vencimiento; agosto, el mismo "atrás de la mayonesa hay más mayonesa" (el mismo audio) / **"Ya sé. Es la que sale
 primero."** y el armado del pedido manda a sacar del lote del fondo; 12 de septiembre, el aviso "Vence en 30 días · quedan
@@ -27,8 +27,8 @@ verde, vencen en mayo). Cierre: Rubén a cámara: **"Comentá VENCE y te mando c
     Graciela contesta por el chat con texto ("Mandame 10"), sin botón de compra; el sistema no reubica pallets, dice de
     cuál sacar.
 - **Sin marcas:** mayonesa genérica (caja kraft con etiqueta crema y franja navy "MAYONESA · 12 × 500 g" y un pote crema
-  de tapa verde de marca dibujado; nada de azul con amarillo ni de rojo con amarillo), "GALLETITAS DE AGUA" y "ARVEJAS EN
-  LATA" igual de genéricas; chat genérico (sin el verde ni el logo de WhatsApp); tablet, celulares y monitor sin logo;
+  de tapa verde de marca dibujado; nada de azul con amarillo ni de rojo con amarillo), "GALLETITAS DE AGUA" y "DULCE DE LECHE
+  1 kg" (ronda 1: reemplaza a las arvejas en lata, que no vencen a los 3 meses) igual de genéricas; chat genérico (sin el verde ni el logo de WhatsApp); tablet, celulares y monitor sin logo;
   "Distribuidora Rubén", "Rotisería Graciela" y "Súper Héctor" inventados.
 - **Sin datos de afuera:** todo es del caso. 60 cajas × $ 1.600 = **$ 96.000**; entró el 12 JUL y venció el 12 OCT; en la
   parte 2, de las 60 salieron 42 a precio de lista y a 30 días quedaban **18**; promo **20 %** → **$ 1.280** la caja
@@ -65,7 +65,7 @@ verde, vencen en mayo). Cierre: Rubén a cámara: **"Comentá VENCE y te mando c
 - Callbacks con el MISMO audio: `01-nico` (P1 y Q2), `04-nico` (P4 y Q3), `06-nico` (P5 y Q5). Las respuestas de Rubén
   cambian y van en el mismo lugar y tamaño de burbuja que la de la parte 1.
 - "septiembre": si Gemini lo dice raro, probar "setiembre" en el .txt de voz (así se dice acá); en pantalla, la burbuja
-  dice lo mismo que se oye. En las etiquetas, "SET". "VENCE" se dice normal; en pantalla, en mayúsculas en el recuadro verde.
+  dice lo mismo que se oye. En las etiquetas, "SEP" (ronda 1: igual que el audio y el chip). "VENCE" se dice normal; en pantalla, en mayúsculas en el recuadro verde.
 - `partes/lineas.tsv` tiene 3 columnas (id, voz, tono), como el modelo: `reintentar.sh` lee `id voz tono` y el texto sale
   de `partes/<id>.txt` (una línea por archivo, el texto de la tabla de arriba). Los .txt los crea el constructor.
 - Burbujas sin voz: las etiquetas de los pallets, los chips de mes, el sello VENCIDO, "Mandame 10" en el chat, las
@@ -79,11 +79,11 @@ verde, vencen en mayo). Cierre: Rubén a cámara: **"Comentá VENCE y te mando c
   `bigoteSegunCamara` y `herradura` de dist-camion.
 - **Nico = `ELENCO.empleado`** (`poseNico`): P1 con las manos en el timón de la zorra; P2 limpia la etiqueta con la manga
   (la mano va a la etiqueta, no a la cara); P4 una mano sobre una caja, `esperanza`; P5 asomado por el costado del pallet,
-  `sorpresa`; Q1 con la tablet; Q5 pulgar arriba.
+  `sorpresa`; Q1 con la tablet; Q5 festeja con el puño (el personaje no tiene pulgar).
 - **Graciela = `ELENCO.clienta`** con el delantal crema (`poseGraciela`), en su rotisería con el spiedo (el set de
   dist-camion P1). Una sola línea, Q4.
 - **Darío, el operario** (sin voz): el de `reels/dice-cuarenta/assets/tres.js` (`operario` con gorra navy de visera verde,
-  `poseOperario`); en Q2 trae el pallet del fondo al frente con la zorra. Si complica, lo hace Nico.
+  `poseOperario`); en Q2 trae el pallet del fondo al frente con la zorra. Si complica, lo hace Nico. **(En el reel no está: lo hace Nico.)**
 - Héctor: solo el nombre "Súper Héctor" en el armado de Q2. Sin el Ruso, sin Marta, sin Sofi.
 
 ## Qué se reusa de `reels/dist-camion/assets/tres.js` (copiar el archivo y podar) y qué es nuevo
@@ -114,12 +114,12 @@ verde, vencen en mayo). Cierre: Rubén a cámara: **"Comentá VENCE y te mando c
    tapa verde dibujado (canvas; texto ≥ 36 px en los planos donde se lee).
 3. **Las etiquetas de pallet (protagonistas):** hoja crema A4 dentro del film, a la altura de los ojos: "MAYONESA 12 ×
    500 g · LOTE 0712 · ENTRÓ: 12 JUL · VENCE: 12 OCT". Tres estados: gris con polvo (P1), "12 OCT" en rojo apagado + sello
-   "VENCIDO" (P2-P5), verde con ✓ (parte 2). Las de adelante: "ENTRÓ: NOV / OCT / SET". En el push-in de P2 la etiqueta
+   "VENCIDO" (P2-P5), verde con ✓ (parte 2). Las de adelante: "ENTRÓ: NOV / OCT / SEP". En el push-in de P2 la etiqueta
    llena ≥ 60 % del ancho.
 4. **El pallet vencido:** el mismo pallet con capa de polvo (material más gris y mate, sin brillo en el film), la
    telaraña grande de la esquina de arriba a la pared y una chica entre dos cajas. Sin motas sueltas en el aire.
 5. **El pallet de galletitas del fondo (P5/Q5):** cajas más chatas, crema, "GALLETITAS DE AGUA"; en P5 todavía más gris,
-   doble telaraña, etiqueta "VENCE: 03 MAR" en rojo apagado; en Q5 limpio, etiqueta verde "VENCE: 14 MAY · Falta: 7
+   doble telaraña, etiqueta "VENCE: 20 AGO" (lote 0120, entró el 20 ENE, con el sello VENCIDO) en rojo apagado; en Q5 limpio, etiqueta verde "VENCE: 14 MAY · Falta: 7
    meses ✓". Entra grande en el contraplano (cámara por encima del pallet de mayonesa).
 6. **El sello "VENCIDO"** (rojo apagado, rotado 8°, cae con golpe sobre la etiqueta).
 7. **Contador del lote (Q4):** placa 3D o chip grande "18 → 8 → 0 · Salió todo ✓" sobre el lugar del pallet, que queda
@@ -156,10 +156,10 @@ verde, vencen en mayo). Cierre: Rubén a cámara: **"Comentá VENCE y te mando c
    la semana · Mayonesa 12 × 500 g · **20 % off · $ 1.280 la caja** · Quedan 18 · Vence 12 OCT" · su respuesta, que se
    escribe: "Mandame 10" ✓✓.
 5. **Panel "Vence este mes" (monitor, Q5):** título "Vence este mes · Octubre" · fila verde "Mayonesa 12 × 500 g · Lote
-   0712 · 12 OCT · 0 cajas · Salió todo ✓" · fila "Arvejas en lata · Lote 0728 · 30 OCT · 12 cajas · Promo enviada" ·
+   0712 · 12 OCT · 0 cajas · Salió todo ✓" · fila "Dulce de leche 1 kg · Lote 0728 · 30 OCT · 12 cajas · Promo enviada" ·
    total grande en verde **"Vencido en depósito: 0 cajas · $ 0"**. Rótulo: **"Vence este mes: todo a la vista"**.
 - Colores: rojo apagado `#c7655b` SOLO para el problema ("12 OCT" vencido, el sello VENCIDO, "60 cajas · $ 96.000 a la
-  basura", "VENCE: 03 MAR"); verde `#5ce611` para lo resuelto (etiquetas, ✓, "SACÁ DE", "Enviar", "Vencido en depósito:
+  basura", "VENCE: 20 AGO" (lote 0120, entró el 20 ENE, con el sello VENCIDO)); verde `#5ce611` para lo resuelto (etiquetas, ✓, "SACÁ DE", "Enviar", "Vencido en depósito:
   0", VENCE). Texto navy sobre crema o crema sobre navy; nada blanco sobre claro.
 - Burbujas como en dist-camion (crema, borde navy 8 px, sombra dura, Lexend 800 navy ≥ 48 px). "Ya salió. En
   septiembre." en el lugar de "La oferta era en septiembre, Nico."; "Mirá tranquilo." en el de "No mires.".

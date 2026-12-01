@@ -37,15 +37,15 @@ const K = (k, def) => Number(process.env[k] ?? def);
 // ---- parte 1 · noviembre ----
 // P1 · el plano general (cuadro 0): Nico ya sacó con la transpaleta el pallet de adelante; al fondo de la fila, el pallet
 // gris con la telaraña; Rubén con el mate, sin mirar (sorbo)
-T.n1 = 0.15; T.sorbo = 0.3;
+T.n1 = 0.15; T.sorbo = 0.3;   // (ronda 1) el sorbo quedó sin sonido: es solo el gesto
 T.r2 = r2(fin("n1") + 0.12);
 // P2 · push-in a la etiqueta: Nico le pasa la manga, "12 OCT" en rojo, cae el sello VENCIDO · "Venció en octubre."
-T.p2 = r2(fin("r2") + 0.15); T.limpia = r2(T.p2 + 0.06); T.n3 = r2(T.p2 + 0.6); T.rojo = r2(T.n3 + 0.1); T.sello = r2(T.n3 + 0.62);
+T.p2 = r2(fin("r2") + 0.15); T.limpia = r2(T.p2 + 0.06); T.n3 = r2(T.p2 + 0.42); T.rojo = r2(T.n3 + 0.1); T.sello = r2(fin("n3") + 0.05);   // (ronda 1) el sello cae cuando termina "octubre"
 // P3 · el travelling por la fila: ENTRÓ NOV · OCT · SET · JUL; los dos rótulos
-T.p3 = r2(Math.max(fin("n3") + 0.12, T.sello + 0.45)); T.rot1 = r2(T.p3 + 0.15); T.rot2 = r2(T.p3 + 1.4);
+T.p3 = r2(Math.max(fin("n3") + 0.12, T.sello + 0.42)); T.rot1 = r2(T.p3 + 0.12); T.rot2 = r2(T.p3 + 1.2);
 // P4 · los dos frente al pallet: "¿La ponemos en oferta?" · la pausa (la música baja) · P4r primer plano de Rubén: "La
 // oferta era en septiembre, Nico."
-T.p4 = r2(T.p3 + K("P3D", 2.0)); T.n4 = r2(T.p4 + 0.2); T.baja = r2(fin("n4") - 0.05); T.p4r = r2(fin("n4") + 0.25); T.r5 = r2(fin("n4") + K("PAUSA", 0.6));
+T.p4 = r2(T.p3 + K("P3D", 1.8)); T.n4 = r2(T.p4 + 0.26); T.baja = r2(fin("n4") - 0.05); T.p4r = r2(fin("n4") + 0.25); T.r5 = r2(fin("n4") + K("PAUSA", 0.6));
 // P5 · Nico se asoma atrás del pallet: las galletitas · P5r Rubén se va de espaldas: "No mires."
 T.p5 = r2(fin("r5") + 0.38); T.n6 = r2(T.p5 + 0.15); T.p5r = r2(fin("n6") + 0.1); T.r7 = r2(T.p5r + 0.28);
 // termina la parte 1 (arranca el cartel)
@@ -54,24 +54,24 @@ const NAR0 = -0.1;
 const P2 = r2(P1 + Math.max(2.0, NAR0 + LEN.nar + 0.3));
 // ---- parte 2 ----
 // Q1 · 12 de julio, el muelle: Nico carga la entrada en la tablet (Q1t), toca Guardar; Q1e la etiqueta se prende en verde
-T.q1 = P2; T.q1t = r2(P2 + 0.5); T.vence = r2(T.q1t + 0.32); T.guardar = r2(T.q1t + 0.92); T.guardado = r2(T.guardar + 0.1); T.rotQ1 = r2(T.q1t + 0.15);
+T.q1 = P2; T.q1t = r2(P2 + 0.25); T.vence = r2(T.q1t + 0.32); T.guardar = r2(T.q1t + 0.92); T.guardado = r2(T.guardar + 0.1); T.rotQ1 = r2(T.q1t + 0.15);
 T.q1e = r2(T.q1t + 1.4); T.verde = r2(T.q1e + 0.18);
 // Q2 · agosto, el mismo encuadre del cuadro 0 y el mismo audio · "Ya sé." / Q2i el armado en el celular: "Es la que sale
 // primero." · Q2b el pallet del fondo sale al frente
-T.q2 = r2(T.q1e + 0.68); T.n1b = r2(T.q2 + 0.15); T.r9 = r2(fin("n1b") + 0.1); T.q2i = r2(T.r9 + CORTE.r9 - 0.12); T.rotQ2 = r2(T.q2i + 0.4);
-T.q2b = r2(Math.max(fin("r9") + 0.12, T.q2i + 1.25)); T.rotQ2 = r2(T.q2b + 0.1);
+T.q2 = r2(T.q1e + 0.68); T.n1b = r2(T.q2 + 0.1); T.r9 = r2(fin("n1b") + 0.1); T.q2i = r2(T.r9 + CORTE.r9 - 0.12); T.rotQ2 = r2(T.q2i + 0.3);   // (ronda 1) el rótulo entra ya sobre el inserto del armado y sigue en Q2b
+T.q2b = r2(Math.max(fin("r9") + 0.12, T.q2i + 1.25));
 // Q3 · 12 de septiembre: el aviso en el celular de Rubén, toca Enviar · Q3d los dos: "¿La ponemos en oferta?" · Q3r
 // "Ya salió. En septiembre."
 T.q3 = r2(T.q2b + 0.75); T.avisoR = r2(T.q3 + 0.08); T.rotQ3 = r2(T.q3 + 0.45); T.enviar = r2(T.q3 + 1.0); T.enviada = r2(T.enviar + 0.1);
 T.q3d = r2(T.q3 + 1.4); T.n4b = r2(T.q3d + 0.1); T.q3r = r2(fin("n4b") + 0.08); T.r10 = r2(T.q3r + 0.1);
 // Q4 · la rotisería: la promo en el celular de Graciela · "¿Veinte por ciento?" · Q4r escribe "Mandame 10" · Q4c el lote
 // baja 18 → 8 → 0
-T.q4 = r2(fin("r10") + 0.18); T.promo = r2(T.q4 + 0.08); T.q4g = r2(T.q4 + 0.88); T.g11 = r2(T.q4g + 0.08);
-T.q4r = r2(T.g11 + CORTE.g11 - 0.08); T.escribe = r2(T.q4r + 0.18); T.manda = r2(T.q4r + 0.62);
-T.q4c = r2(Math.max(fin("g11") + 0.1, T.manda + 0.3)); T.c8 = r2(T.q4c + 0.38); T.c0 = r2(T.q4c + 0.76);
+T.q4 = r2(fin("r10") + 0.12); T.promo = r2(T.q4 + 0.08); T.q4g = r2(T.q4 + 0.88); T.g11 = r2(T.q4g + 0.08);
+T.q4r = r2(T.g11 + CORTE.g11 - 0.08); T.escribe = r2(T.q4r + 0.08); T.manda = r2(T.q4r + 0.46);
+T.q4c = r2(Math.max(fin("g11") + 0.1, T.manda + 0.62)); T.c8 = r2(T.q4c + 0.28); T.c0 = r2(T.q4c + 0.56);   // (ronda 1) "Mandame 10" enviado queda 0,62 s
 // Q5 · octubre: el panel "Vence este mes" · Q5n Nico en el fondo de la fila (el mismo audio) · Q5r Rubén ni se levanta:
 // "Mirá tranquilo." · Q5g las galletitas con etiqueta verde, Nico festeja
-T.q5 = r2(T.q4c + 1.15); T.rotQ5 = r2(T.q5 + 0.3); T.q5n = r2(T.q5 + 1.15); T.n6b = r2(T.q5n + 0.1);
+T.q5 = r2(T.q4c + 1.0); T.rotQ5 = r2(T.q5 + 0.2); T.q5n = r2(T.q5 + 1.0); T.n6b = r2(T.q5n + 0.1);
 T.q5r = r2(fin("n6b") + 0.08); T.r12 = r2(T.q5r + 0.12); T.q5g = r2(fin("r12") + 0.12);
 // C · Rubén a cámara en el pasillo, la fila 3 con etiquetas verdes atrás
 T.c = r2(T.q5g + 0.62);
@@ -80,7 +80,7 @@ T.r13 = r2(T.c + 0.06);
 const SIL13 = [...execSync(`ffmpeg -hide_banner -i assets/voice/r13.wav -af silencedetect=n=-35dB:d=0.05 -f null - 2>&1`).toString().matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]).filter((x) => x > 0.15 && x < 1.0);
 const PAL13 = JSON.parse(fs.readFileSync("assets/voice/palabras-r13.json", "utf8"));
 T.palabra = r2(T.r13 + (PAL13[1]?.start ?? 0.3) + 0.02);   // "VENCE" (el silencio de la toma viene después de la palabra)
-const DUR = Math.ceil((Math.ceil((T.r13 + LEN.r13 + 0.3) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.r13 + LEN.r13 + 0.46) * 30) / 30) * 1e4) / 1e4;   // (ronda 1) ≥ 0,45 s de cola
 T.cierre = r2(Math.max(T.palabra + 0.7, DUR - 1.9));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -157,7 +157,7 @@ const CHIP = `
 }
 // los chips de mes (arriba a la izquierda)
 const CHIPS = [
-  ["s04-chip", r2(T.q1 - 0.3), T.q1e, "12 de julio."],
+  ["s04-chip", r2(T.q1 - 0.1), T.q1e, "12 de julio."],
   ["s05-chip", T.q2, Math.max(T.q2i, T.q2 + 1.3), "Agosto."],
   ["s06-chip", T.q3, T.q3d, "12 de septiembre."],
   ["s07-chip", T.q5, T.q5n, "Octubre."],
@@ -276,7 +276,9 @@ const S = [];
 const s = (f, t, db, o = {}) => S.push([f, r2(t), db, o]);
 const pop = (t, techo = -40) => s("sfx/pop.mp3", t, 0, { desde: 0.11, techo });
 const VOZ = [];
-const voz = (f, t, db = -1, o = {}) => { s(`voice/${f}.wav`, t, db, { voz: true, fin: 0.04, ...o }); VOZ.push([r2(t - 0.3), r2(t + LEN[f] + 0.4)]); };
+// (ronda 1) niveles parejos entre líneas (medidos en el stem de voz, ±1 LU): ganancia por línea
+const GV = { n1: -1, n3: 0.5, n4: -0.5, n6: 2, r2: 1.2, r5: 1.5, r7: 0.2, r9: 0.5, r10: 0.5, g11: 0, r12: 1.3, r13: 2 };
+const voz = (f, t, db = -1, o = {}) => { s(`voice/${f}.wav`, t, db + (GV[f] ?? 0), { voz: true, fin: 0.04, ...o }); VOZ.push([r2(t - 0.3), r2(t + LEN[f] + 0.4)]); };
 const vibra = (t, techo = -40, dur = 0.6) => s("sfx/vibra.wav", t, 0, { techo, dur, fin: 0.12 });
 const ring = (t, dur, techo = -38) => s("sfx/bsb-ring.wav", t, 0, { desde: 0.2, dur, fin: 0.04, techo });
 const noti = (t, techo = -38) => { s("sfx/vibra.wav", t - 0.2, 0, { techo: techo - 2, dur: 0.5, fin: 0.1 }); s("sfx/notification.mp3", t - 0.05, 0, { techo, dur: 0.35, fin: 0.12 }); };
@@ -297,8 +299,7 @@ const teclas = (t, dur = 0.4, techo = -42) => s("sfx/bsb-teclas.wav", t, 0, { de
 s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.baja + 0.3), fin: 0.3, techo: -40 });
 deposito(0, P1 + 0.02);
 // P1: la transpaleta que frena con el pallet (metal + madera), el sorbo de mate
-s("sfx/k-metal-pesado-2.wav", 0.04, 0, { techo: -40 }); s("sfx/madera-golpe.wav", 0.1, 0, { techo: -42 });
-s("sfx/sorbo.wav", T.sorbo, 0, { techo: -38, dur: 0.9, fin: 0.15 });
+s("sfx/k-metal-pesado-2.wav", 0, 0, { techo: -44 }); s("sfx/madera-golpe.wav", 0, 0, { techo: -44 });   // (ronda 1) más bajos y en 0,00: que se oiga "Jefe"
 voz("n1", T.n1, -1); voz("r2", T.r2, -1);
 // P2: la manga sobre el film, el "12 OCT" en rojo, el sello
 whoosh(T.p2 - 0.04, -44);
@@ -312,7 +313,7 @@ for (const d of [0.25, 0.75, 1.2]) cajaS(T.p3 + d, -44, d > 0.5 && d < 1 ? 2 : 1
 pop(T.rot1, -42); pop(T.rot2, -40);
 s("sfx/glitch-1.mp3", T.rot2 + 0.05, 0, { techo: -40, dur: 0.22, fin: 0.06 });
 // P4: la mano en la caja, la pausa (la música ya bajó), el remate en seco
-cajaS(T.p4 + 0.1, -44, 1);
+cajaS(T.p4 + 0.05, -48, 1);
 voz("n4", T.n4, -1);
 s("sfx/k-tono.wav", T.p4r - 0.02, 0, { techo: -46, vel: 0.5, dur: 0.5, fin: 0.3 });
 voz("r5", T.r5, -1);
@@ -339,7 +340,7 @@ whoosh(T.q1e - 0.03, -46); ding(T.verde, -40);
 // Q2: la transpaleta otra vez, el celular de Rubén, el pallet del fondo sale
 s("sfx/k-metal-pesado-2.wav", T.q2 + 0.04, 0, { techo: -42 });
 voz("n1", T.n1b, -1); voz("r9", T.r9, -1);
-whoosh(T.q2i - 0.03, -46); ding(T.q2i + 0.3, -44); pop(T.rotQ2, -44);
+whoosh(T.q2i - 0.03, -46); ding(T.q2i + 0.12, -44); pop(T.rotQ2, -44);
 s("sfx/k-metal-pesado-0.wav", T.q2b + 0.08, 0, { techo: -40 }); s("sfx/madera-golpe.wav", T.q2b + 0.45, 0, { techo: -42 });
 // Q3: el aviso (vibra + notificación), Enviar, enviada
 noti(T.avisoR + 0.12, -40); pop(T.rotQ3, -44);
@@ -351,16 +352,15 @@ noti(T.promo + 0.12, -41);
 voz("g11", T.g11, -1);
 teclas(T.escribe, 0.4, -44); whoosh(T.manda, -44);
 deposito(T.q4c, T.q5, -47);
-pop(T.q4c + 0.03, -44); tic(T.c8, -40, 1); cajaS(T.c8 + 0.02, -44, 2); tic(T.c0, -40, 1); ding(T.c0 + 0.08, -40);
+pop(T.q4c + 0.03, -44); tic(T.c8, -43, 1); cajaS(T.c8 + 0.02, -45, 2); whoosh(T.c8, -49); tic(T.c0, -43, 1); cajaS(T.c0 + 0.02, -45, 1); whoosh(T.c0, -49); ding(T.c0 + 0.2, -41);
 // Q5: la oficina (el panel), el fondo de la fila, "Mirá tranquilo."
 oficina(T.q5, T.q5n, -47); ding(T.q5 + 0.3, -43); pop(T.rotQ5, -44);
 deposito(T.q5n, T.q5r, -47);
 voz("n6", T.n6b, -1);
 oficina(T.q5r, T.q5g, -47);
 voz("r12", T.r12, -1);
-s("sfx/sorbo.wav", fin("r12") + 0.02, 0, { techo: -45, dur: 0.5, fin: 0.15 });
 deposito(T.q5g, DUR, -48);
-ding(T.q5g + 0.12, -46);
+ding(T.q5g + 0.12, -46); whoosh(T.q5g + 0.02, -42);   // (ronda 1) el festejo de Nico
 // C: Rubén a cámara
 whoosh(T.c - 0.08, -47);
 voz("r13", T.r13, -1);
@@ -370,12 +370,13 @@ pop(T.cierre + 0.05, -44);
 for (const t of [T.n1, T.r2, T.r2 + CORTE.r2, T.n3, T.n4, T.r5, T.n6, T.n6 + CORTE.n6, T.r7, T.n1b, T.r9, T.r9 + CORTE.r9, T.n4b, T.r10, T.r10 + CORTE.r10, T.g11, T.g11 + CORTE.g11, T.n6b, T.n6b + CORTE.n6, T.r12]) pop(t - 0.04, -42);
 // la cama se agacha bajo la voz
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + (x[3].dur ?? 99) + 0.5).map(([a, b]) => [a, b, 0.2])]; }
+// (ronda 1) cama más estable: CAMA 11 → 8 y HUECO_K 0,6 → 0,42 con rampas de 0,35 s (antes subía ~6 dB al entrar la voz en 0,12 s; ahora ~3 dB)
 // los tramos SIN voz: la cama más abajo (k = HUECO_K) para que los efectos manden y los huecos queden ≤ -31 LUFS
-const HUECO_K = Number(process.env.HUECO_K ?? 0.6);
+const HUECO_K = Number(process.env.HUECO_K ?? 0.42);
 {
   const V = VOZ.slice().sort((a, b) => a[0] - b[0]); const libres = []; let c = 0;
   for (const [a0, b0] of V) { const a = a0 + 0.2, b = b0 - 0.25; if (a > c + 0.25) libres.push([c, a]); c = Math.max(c, b); } if (DUR > c + 0.25) libres.push([c, DUR]);
-  for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.05, b + 0.05, HUECO_K, 0.12])];
+  for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.12, b + 0.12, HUECO_K, 0.35])];
 }
 // SFX: el archivo que no existe en assets falla acá, no en el render
 for (const x of S) if (!fs.existsSync(`assets/${x[0]}`)) throw new Error(`falta assets/${x[0]}`);
@@ -399,7 +400,7 @@ const PICO = Number(process.env.PICO ?? -19);
 // el bus suma +6 dB antes de la ganancia: el techo se cumple DESPUÉS del bus (por eso -6)
 // (r1) CAMA: la música, el patio y el ventilador suben CAMA dB sobre su techo (se oyen bajo la voz); los huecos sin voz se
 // verifican con medir-sfx.py (≤ -31)
-const CAMA = Number(process.env.CAMA ?? 11);
+const CAMA = Number(process.env.CAMA ?? 8);
 const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, Math.min(o.techo ?? TECHO, TECHO) - 6 - L.M, (o.pico ?? PICO) - L.pk) + (esCama(f) ? CAMA : 0) + (o.extra ?? 0)); };
 function mezcla(lista, salida, dur) {
   const args = ["-y", "-loglevel", "error"];

@@ -1,40 +1,40 @@
-[sin narrador Orus: el chiste va en burbujas (remate: "La oferta era en septiembre, Nico." y remate del remate: "Jefe… atrás hay otro." / "No mires."), la fila de pallets de mayonesa estibada a piso con lo nuevo adelante y, al fondo, el pallet con telaraña y la etiqueta "VENCIÓ 12 OCT" (60 cajas, $ 96.000); la solución va en la interfaz recreada (la entrada cargada con su vencimiento; el armado que dice de qué lote sacar: "primero vence, primero sale"; el aviso 30 días antes con la promo lista; el panel "Vence este mes"); voces por archivo en partes/*.txt · duración estimada ~43 s · parte 1 0-17,4 · cartel 17,4-19,6 · parte 2 19,6-39,4 · cierre 39,4-42,9 (parte 2 + cierre = 23,3 s, 54 %)]
+[sin narrador Orus: el chiste va en burbujas (remate: "La oferta era en septiembre, Nico." y remate del remate: "Jefe… atrás hay otro." / "No mires."), la fila de pallets de mayonesa estibada a piso con lo nuevo adelante y, al fondo, el pallet con telaraña y la etiqueta "VENCIÓ 12 OCT" (60 cajas, $ 96.000); la solución va en la interfaz recreada (la entrada cargada con su vencimiento; el armado que dice de qué lote sacar: "primero vence, primero sale"; el aviso 30 días antes con la promo lista; el panel "Vence este mes"); voces por archivo en partes/*.txt · duración 45,5 s · parte 1 0-17,05 · cartel 17,05-19,36 · parte 2 19,36-41,67 · cierre 41,67-45,5 (parte 2 + cierre = 26,14 s, 57 %) · tiempos reales de la ronda 1 de corrección]
 [parte 1 · el problema · el depósito de la Distribuidora Rubén · noviembre]
-[0-4,6 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba y el chip "Noviembre." · el pasillo del depósito, la FILA 3 · MAYONESA estibada a piso contra la pared · Nico ya sacó con la zorra el pallet de adelante (nuevo, film brillante) y por el hueco se ve, al fondo, otro pallet de las mismas cajas, opaco de polvo, con una telaraña de la esquina a la pared · Rubén al lado, con el mate]
+[0-4,63 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba y el chip "Noviembre." · el pasillo del depósito, la FILA 3 · MAYONESA estibada a piso contra la pared · Nico ya sacó con la zorra el pallet de adelante (nuevo, film brillante) y por el hueco se ve, al fondo, otro pallet de las mismas cajas, opaco de polvo, con una telaraña de la esquina a la pared · Rubén al lado, con el mate]
 NICO: Jefe, atrás de la mayonesa hay más mayonesa.
 [Rubén ni mira: sorbo de mate, contento]
 RUBEN: Mejor. Más stock.
-[4,6-6,6 · P2 · Nico limpia con la manga el polvo de la etiqueta del pallet del fondo · push-in a la etiqueta (≥ 60 % del cuadro): "MAYONESA 12 × 500 g · LOTE 0712 · ENTRÓ: 12 JUL · VENCE: 12 OCT", el "12 OCT" pasa a rojo apagado y cae el sello "VENCIDO"]
+[4,63-6,95 · P2 · Nico limpia con la manga el polvo de la etiqueta del pallet del fondo · push-in a la etiqueta (≥ 60 % del cuadro): "MAYONESA 12 × 500 g · LOTE 0712 · ENTRÓ: 12 JUL · VENCE: 12 OCT", el "12 OCT" pasa a rojo apagado y cae el sello "VENCIDO"]
 NICO: Venció en octubre.
-[6,6-9,2 · P3 · sin voz · travelling lateral por la fila, de adelante al fondo, como capas de una excavación: cada pallet con su etiqueta "ENTRÓ: NOV" · "ENTRÓ: OCT" · "ENTRÓ: SET" · y al fondo "ENTRÓ: JUL" con la telaraña · rótulo "Lo nuevo entró adelante · 4 meses" · al llegar al fondo, rótulo con guía al pallet (rojo apagado): "60 cajas · $ 96.000 a la basura" · a Rubén se le queda el mate a medio camino]
-[9,2-13,6 · P4 · plano de los dos frente al pallet del fondo · Nico, con buena voluntad, la mano en una caja]
+[6,95-8,75 · P3 · sin voz · travelling lateral por la fila, de adelante al fondo, como capas de una excavación: cada pallet con su etiqueta "ENTRÓ: NOV" · "ENTRÓ: OCT" · "ENTRÓ: SEP" · y al fondo "ENTRÓ: JUL" con la telaraña · rótulo "Lo nuevo entró adelante · 4 meses seguidos" · al llegar al fondo, rótulo con guía al pallet (rojo apagado): "60 cajas · $ 96.000 a la basura" · a Rubén se le queda el mate a medio camino]
+[8,75-13,39 · P4 · plano de los dos frente al pallet del fondo · Nico, con buena voluntad, la mano en una caja]
 NICO: ¿La ponemos en oferta?
 [pausa de ~0,6 s · la música baja · Rubén mira la etiqueta, mira a Nico · primer plano de Rubén, seco, sin levantar la voz]
 RUBEN: La oferta era en septiembre, Nico.
-[13,6-17,4 · P5 · remate del remate · Nico se asoma por el costado del pallet vencido, hacia la pared]
+[13,39-17,05 · P5 · remate del remate · Nico se asoma por el costado del pallet vencido, hacia la pared]
 NICO: Jefe… atrás hay otro.
-[contraplano por encima del pallet: contra la pared, un pallet de GALLETITAS DE AGUA todavía más gris, con doble telaraña y la etiqueta "VENCE: 03 MAR" · Rubén ya está de espaldas, yéndose por el pasillo con el mate, sin darse vuelta]
+[contraplano por encima del pallet: contra la pared, un pallet de GALLETITAS DE AGUA todavía más gris, con telarañas y la etiqueta "LOTE 0120 · ENTRÓ: 20 ENE · VENCE: 20 AGO" en rojo apagado con el sello "VENCIDO" · Rubén ya está de espaldas, yéndose por el pasillo con el mate, sin darse vuelta]
 RUBEN: No mires.
 [stinger · la telaraña vibra]
 NARRADOR: Un sistema más tarde.
-[cartel · 17,4-19,6 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "más tarde…" (nunca "Scalerics") · el audio de Rasalgethi de reels/ya-lo-cargo]
+[cartel · 17,05-19,36 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "más tarde…" (nunca "Scalerics") · el audio de Rasalgethi de reels/ya-lo-cargo]
 [parte 2 · la solución · el mismo depósito]
-[19,6-22,4 · Q1 · sin voz · chip "12 de julio." · el pallet de mayonesa recién bajado del camión, en el muelle · Nico carga la entrada en la tablet (≥ 60 % del cuadro): "Entrada de mercadería · Mayonesa 12 × 500 g · 60 cajas · Lote 0712 · Vence: 12 OCT" · toca "Guardar ✓" y la etiqueta del pallet se prende en verde · rótulo "Cada entrada, con su vencimiento"]
-[22,4-27,6 · Q2 · chip "Agosto." · el mismo encuadre del cuadro 0: Nico saca el pallet nuevo de adelante y atrás está el de julio, ahora limpio y con la etiqueta verde (el mismo audio de P1)]
+[19,36-21,69 · Q1 · sin voz · chip "12 de julio." · el pallet de mayonesa recién bajado del camión, en el muelle · Nico carga la entrada en la tablet (≥ 60 % del cuadro): "Entrada de mercadería · Mayonesa 12 × 500 g · 60 cajas · Lote 0712 · Vence: 12 OCT" · toca "Guardar ✓" y la etiqueta del pallet se prende en verde · rótulo "Cada entrada, con su vencimiento"]
+[21,69-27,35 · Q2 · chip "Agosto." · el mismo encuadre del cuadro 0: Nico saca el pallet nuevo de adelante y atrás está el de julio, ahora limpio y con la etiqueta verde (el mismo audio de P1)]
 NICO: Jefe, atrás de la mayonesa hay más mayonesa.
-[Rubén, sin mirar, levanta el celular con el armado del pedido · inserto (≥ 60 %): "Armado · Pedido Súper Héctor · Mayonesa × 6 cajas · SACÁ DE: Lote 0712 · Fila 3 · fondo · vence 12 OCT · Primero vence, primero sale" · Darío trae el pallet del fondo al frente con la zorra · rótulo "Te dice qué lote sale primero"]
+[Rubén, sin mirar, levanta el celular con el armado del pedido · inserto (≥ 60 %): "Armado · Pedido Súper Héctor · Mayonesa × 6 cajas · SACÁ DE: Lote 0712 · Fila 3 · fondo · vence 12 OCT · Primero vence, primero sale" · Nico trae el pallet del fondo al frente con la zorra · rótulo "Te dice qué lote sale primero"]
 RUBEN: Ya sé. Es la que sale primero.
-[27,6-31,6 · Q3 · chip "12 de septiembre." · vibra el celular de Rubén, a pantalla llena: "Vence en 30 días · Mayonesa 12 × 500 g · Lote 0712 · quedan 18 cajas · Promo lista: 20 % off · $ 1.280 la caja · Enviar a 35 clientes" · rótulo "Te avisa 30 días antes, con la promo lista" · Nico, la mano en la caja (el mismo audio de P4)]
+[27,35-32,27 · Q3 · chip "12 de septiembre." · vibra el celular de Rubén, a pantalla llena: "Vence en 30 días · Mayonesa 12 × 500 g · Lote 0712 · quedan 18 cajas · Promo lista: 20 % off · $ 1.280 la caja · Enviar a 35 clientes" · rótulo "Te avisa 30 días antes, con la promo lista" · Nico, la mano en la caja (el mismo audio de P4)]
 NICO: ¿La ponemos en oferta?
 [Rubén ya tocó "Enviar": "Enviada ✓ · 35 clientes" · en el mismo lugar y tamaño de burbuja que "La oferta era en septiembre, Nico."]
 RUBEN: Ya salió. En septiembre.
-[31,6-35,0 · Q4 · la rotisería de Graciela, el spiedo girando · su celular a pantalla llena: "Distribuidora Rubén · Promo de la semana · Mayonesa 12 × 500 g · 20 % off · $ 1.280 la caja · Quedan 18 · Vence 12 OCT"]
+[32,27-36,65 · Q4 · la rotisería de Graciela, el spiedo girando · su celular a pantalla llena: "Distribuidora Rubén · Promo de la semana · Mayonesa 12 × 500 g · 20 % off · $ 1.280 la caja · Quedan 18 · Vence 12 OCT"]
 GRACIELA: ¿Veinte por ciento? Mandame diez.
-[ella escribe "Mandame 10" · en el depósito, el contador del lote baja en verde: "18 → 8 → 0 · Salió todo ✓" · el lugar del pallet queda vacío y barrido]
-[35,0-39,4 · Q5 · chip "Octubre." · la oficina vidriada · el monitor de Rubén girado a cámara con el panel "Vence este mes": "Mayonesa · Lote 0712 · 12 OCT · 0 cajas · Salió todo ✓" · "Arvejas en lata · 30 OCT · 12 cajas · Promo enviada" · "Vencido en depósito: 0 cajas · $ 0" (verde) · rótulo "Vence este mes: todo a la vista" · Nico asomado al fondo de la fila (el mismo audio de P5)]
+[ella escribe "Mandame 10" · en el depósito, el contador del lote baja en verde: "18 → 8 → 0 · Salió todo ✓ · 3 clientes" · el lugar del pallet queda vacío y barrido]
+[36,65-41,67 · Q5 · chip "Octubre." · la oficina vidriada · el monitor de Rubén girado a cámara con el panel "Vence este mes": "Mayonesa · Lote 0712 · 12 OCT · 0 cajas · Salió todo ✓" · "Dulce de leche 1 kg · Lote 0728 · 30 OCT · 12 cajas · Promo enviada" · "Vencido en depósito: 0 cajas · $ 0" (verde) · rótulo "Vence este mes: todo a la vista" · Nico asomado al fondo de la fila (el mismo audio de P5)]
 NICO: Jefe… atrás hay otro.
 [Rubén, con el mate, ni se levanta · media sonrisa]
 RUBEN: Mirá tranquilo.
-[contraplano del pallet de galletitas del fondo: limpio, sin telaraña, etiqueta verde "GALLETITAS DE AGUA · VENCE: 14 MAY · Falta: 7 meses ✓" · Nico levanta el pulgar]
-[cierre · 39,4-42,9 · Rubén a cámara en el pasillo del depósito, con la fila 3 ordenada y las etiquetas verdes atrás · tarjeta "Comentá" / "VENCE" / "y te mando cómo funciona para tu distribuidora" · línea chica "Stock con lotes y vencimientos · scalerics.com"]
+[contraplano del pallet de galletitas del fondo: limpio, sin telaraña, etiqueta verde "GALLETITAS DE AGUA · VENCE: 14 MAY" y el rótulo con guía "Vence en mayo · Falta: 7 meses ✓" · Nico festeja con el puño]
+[cierre · 41,67-45,5 · Rubén a cámara en el pasillo del depósito, con la fila 3 ordenada y las etiquetas verdes atrás · tarjeta "Comentá" / "VENCE" / "y te mando cómo funciona para tu distribuidora" · línea chica "Stock con lotes y vencimientos · scalerics.com"]
 RUBEN: Comentá VENCE y te mando cómo funciona para tu distribuidora.
