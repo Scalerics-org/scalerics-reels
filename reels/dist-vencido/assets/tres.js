@@ -490,12 +490,12 @@ const CARTELES = [];   // (ronda 1) los carteles colgantes no se fusionan: se oc
   // los carteles colgantes de cada fila (navy, Lexend 800) y los números pintados en el piso
   const cartelF = (txt, x, ancho) => {
     const tx = lienzo(1200, 300, (c, w, h) => { c.fillStyle = "#16243d"; c.fillRect(0, 0, w, h); c.strokeStyle = "#5ce611"; c.lineWidth = 14; c.strokeRect(12, 12, w - 24, h - 24); c.fillStyle = "#efeee5"; c.textAlign = "center"; c.textBaseline = "middle"; ajustar(c, txt, 800, 150, w - 110); c.fillText(txt, w / 2, h / 2 + 8); });
-    const g = new THREE.Group(); g.position.set(x, 2.72, -1.5); g.rotation.y = 0.42; /* (ronda 1) sobre el medio de la fila: en el cuadro 0 queda entero y sin pisar */ DEP.add(g); CARTELES.push(g);
+    const g = new THREE.Group(); g.position.set(x + 1.05, 2.72, -1.5);   /* (retoque) corrido a la derecha: la burbuja de Nico ya no lo tapa */ g.rotation.y = 0.42; /* (ronda 1) sobre el medio de la fila: en el cuadro 0 queda entero y sin pisar */ DEP.add(g); CARTELES.push(g);
     g.add(caja(ancho + 0.06, ancho / 4 + 0.06, 0.04, M.navy, 0, 0, -0.022, 0.01)); const p = plano(ancho, ancho / 4, tx, 0, 0, 0.002, true); g.add(p);
     const pd = plano(ancho, ancho / 4, tx, 0, 0, -0.046, true); pd.rotation.y = Math.PI; g.add(pd);   // (ronda 1) el dorso: el mismo texto (era un rectángulo negro)
     for (const s of [-1, 1]) g.add(cajaS(0.02, 4.5, 0.02, M.gris, s * ancho * 0.4, 2.25 + ancho / 8, -0.02));
   };
-  cartelF("FILA 3 · MAYONESA", 0, 2.1);   // (ronda 3) más grande: en el cuadro 0 se lee   // (ronda 1) el de la fila 2 se sacó: se pisaban entre sí
+  cartelF("FILA 3 · MAYONESA", 0.1, 1.8);   // (ronda 3) más grande: en el cuadro 0 se lee   // (ronda 1) el de la fila 2 se sacó: se pisaban entre sí
   for (const [n, x] of [["2", -1.6], ["3", 0], ["4", 1.6]]) { const tx = lienzo(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = "#6fae4a"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = F(900, 220); c.fillText(n, w / 2, h / 2 + 12); }); const p = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), new THREE.MeshStandardMaterial({ map: tx, transparent: true, roughness: 0.9 })); p.rotation.x = -Math.PI / 2; p.position.set(x, 0.006, 1.85); p.receiveShadow = true; DEP.add(p); }
   // una pila de pallets vacíos, un matafuegos y un tacho contra la pared del fondo
   for (let k = 0; k < 5; k++) { const p = crearPallet(); p.position.set(6.2, k * 0.15, PZ + 0.62); DEP.add(p); }
@@ -507,6 +507,8 @@ const luzDp = new THREE.DirectionalLight(0xfff4e2, 1.75); luzDp.castShadow = tru
 Object.assign(luzDp.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 44 });
 luzDp.position.set(DX + 7, 10, 8); luzDp.target.position.set(DX + 1, 0.6, 0); scene.add(luzDp, luzDp.target);
 const cieloDp = new THREE.HemisphereLight(0xf4f1e8, 0x6a655a, 1.8); scene.add(cieloDp);
+// (retoque) en P4r/Q3r la cámara mira hacia el muelle y Rubén quedaba a contraluz (piel marrón): relleno de frente desde el lado de la cámara
+const rellenoR = new THREE.DirectionalLight(0xfff1e4, 1.5); rellenoR.position.set(DX + 0.6, 2.6, ZJ - 4.5); rellenoR.target.position.set(DX + 1.2, 1.3, ZJ + 0.62); scene.add(rellenoR, rellenoR.target);
 
 // ---- las cajas (canvas): mayonesa genérica (kraft, etiqueta crema con franja navy, el pote crema de tapa verde) y
 // galletitas de agua (caja crema más chata); `polvo` las apaga a gris
@@ -1040,22 +1042,22 @@ const NP5 = { x: 1.4, z: ZJ - 0.2 };                                  // P5/Q5: 
 const NQ1 = { x: MUE_P.x + 1.02, z: MUE_P.z + 0.22 };   // (ronda 1) al costado del pallet, no delante                   // Q1: Nico con la tablet en el muelle
 const NQ2B = { x: 0.3, z: 4.05 }, TQ2B = { x: 0.63, z: 2.55, ry: -0.4 };   // Q2b: el pallet del fondo, al frente
 const RC = { x: 1.55, z: -0.3 };                                       // C: Rubén a cámara
-const CAM_P1 = (k) => dc([lerp(4.3, 4.05, k), lerp(2.5, 2.3, k), lerp(8.4, 7.95, k), 0.3, lerp(0.8, 0.85, k), lerp(-0.6, -0.8, k), 40]);   // (ronda 3) push-in más marcado
+const CAM_P1 = (k) => dc([lerp(3.9, 3.7, k), lerp(2.3, 2.15, k), lerp(8.5, 8.1, k), 0.0, lerp(0.9, 0.95, k), lerp(-1.4, -1.6, k), 42]);   /* (retoque) Nico entero, con margen a la izquierda */   // (ronda 3) push-in más marcado
 const CAM_ET = (k) => dc([lerp(3.4, 2.72, k), lerp(1.16, 1.06, k), ZJ + lerp(0.12, 0.02, k), 0.6, 1.0, ZJ, 40]);
-const CAM_P4 = (k) => dc([lerp(5.8, 5.65, k), 1.0, ZJ - 0.2, 0.6, 1.42, ZJ - 0.22, 51]);
+const CAM_P4 = (k) => dc([lerp(6.6, 6.45, k), 1.05, ZJ - 0.22, 0.6, 1.3, ZJ - 0.22, 50]);   /* (retoque) más atrás: entran los dos enteros y el rótulo queda bajo los pies */
 const CAM_R = (k) => dc([1.0, 1.5, ZJ - lerp(1.55, 1.47, k), RP4.x + 0.02, 1.36, RP4.z, 47]);   // (ronda 3) Rubén centrado: la oreja y el hombro no tocan el borde   // (ronda 2: paneo para que el celular entre en el margen) (ronda 1) por el pasillo: atrás queda el depósito, no pedazos de etiquetas
 const CAM_P5 = (k) => dc([lerp(4.2, 4.1, k), 1.0, -3.42, 0.6, 1.25, -3.44, 58]);
 // (ronda 3) P5/Q5n: arranca cerrado en Nico (las galletitas fuera de cuadro) y con "atrás hay otro." la cámara abre y gira hacia el
 // pallet del fondo: la etiqueta se revela con la frase, no antes
-const CAM_P5N = dc([3.9, 1.3, -2.68, 1.4, 1.32, -2.88, 38]);
+const CAM_P5N = dc([3.9, 1.3, -2.68, 1.4, 1.32, -2.88, 43]);   /* (retoque) Nico sin tocar los bordes */
 const camP5 = (a, rev, b) => [[a, ...CAM_P5N], [r2(rev - 0.12), ...lerpV(CAM_P5N, CAM_P5(0), 0.04)], [r2(rev + 0.4), ...CAM_P5(0.4)], [b, ...CAM_P5(1)]];
 const CAM_ESP = (k) => dc([2.3, 1.6, lerp(-4.0, -3.8, k), 1.72, 1.2, 1.0, 46]);
-const CAM_Q1 = (k) => dc([lerp(5.7, 5.6, k), 1.3, lerp(6.0, 6.1, k), 3.15, 1.1, 8.72, 46]);   // (ronda 3) más cerca: menos pared vacía
+const CAM_Q1 = (k) => dc([lerp(5.7, 5.6, k), 1.3, lerp(6.0, 6.1, k), 3.25, 1.1, 8.72, 49]);   // (ronda 3) más cerca: menos pared vacía
 const CAM_Q2B = (k) => dc([lerp(5.0, 4.9, k), 1.6, lerp(7.5, 7.3, k), 0.42, 1.12, 3.0, 45]);
 const CAM_Q4C = (k) => dc([lerp(2.75, 2.65, k), 1.5, ZJ + 1.0, 0.2, 0.55, ZJ, 46]);
 const CAM_G = (k) => [40.38 + lerp(0.02, 0, k), 1.5, lerp(0.3, 0.22, k), 40.45, 1.52, GRA.z, 40];
 const CAM_OFR = (k) => [lerp(0.3, 0.28, k), 1.36, lerp(0.62, 0.5, k), 0.14, 1.2, RUB.z, 40];
-const CAM_C = (k) => dc([RC.x + lerp(1.62, 1.42, k), lerp(1.48, 1.46, k), RC.z + lerp(0.93, 0.82, k), RC.x + 0.04, lerp(1.3, 1.34, k), RC.z, 40]);   // (ronda 3) plano medio con push-in lento: llena el cuadro (sin franja navy)
+const CAM_C = (k) => dc([RC.x + lerp(1.91, 1.85, k), 1.48, RC.z + lerp(1.1, 1.07, k), RC.x + 0.04, 1.15, RC.z, 40]);   /* (retoque) más abierto y la cabeza más arriba: la tarjeta (y ≥ 1150) cae sobre la panza, la boca queda libre; push-in chico */   // (ronda 3) plano medio con push-in lento: llena el cuadro (sin franja navy)
 const dos2 = (a, b, f) => [[a, ...f(0)], [b, ...f(1)]];
 // P3: el travelling por la fila, de adelante al fondo (una etiqueta por pallet)
 // (ronda 3) con pausas: cada etiqueta queda ~0,3 s quieta y la cámara corre entre una y otra
@@ -1297,7 +1299,7 @@ function renderAt(tIn) {
       const n = pa !== "Q4c" || t < T.c8 ? 18 : t < T.c0 ? 8 : 0;
       resto.visible = true; resto.position.set(DX, 0, ZJ);
       // (ronda 1) las cajas salen deslizando hacia el pasillo y achicándose (0,26 s por tanda); el pallet vacío queda
-      resto.userData.cajas.forEach((c, i) => { const t0 = (i < 10 ? T.c8 : T.c0) - 0.22 + (i < 10 ? i : i - 10) * 0.006, u = pa === "Q4c" ? eio(sg(t, t0, t0 + 0.2)) : 0; /* (ronda 3) la tanda termina justo cuando cambia el contador */ c.visible = u < 0.97; c.position.copy(c.userData.p0); c.position.y += 0.55 * u; c.position.x += 0.15 * u; c.scale.setScalar(1 - u); });   // (ronda 3) suben y se achican hacia arriba: ya no se hunden entre las tablas
+      resto.userData.cajas.forEach((c, i) => { const t0 = (i < 10 ? T.c8 : T.c0) - 0.22 + (i < 10 ? i : i - 10) * 0.006, u = pa === "Q4c" ? eio(sg(t, t0, t0 + 0.2)) : 0; /* (ronda 3) la tanda termina justo cuando cambia el contador */ c.visible = u < 0.72; c.position.copy(c.userData.p0); c.position.y += 0.55 * u; c.position.x += 0.15 * u; c.scale.setScalar(1 - u); });   // (ronda 3) suben y se achican hacia arriba: ya no se hunden entre las tablas
       { const u = pa === "Q4c" ? sg(t, T.c8 - 0.22, T.c8 - 0.06) : 0; resto.userData.et.visible = u < 1; resto.userData.et.scale.setScalar(1 - u); } dibujarEt(resto.userData.et, eti("jul", "verde"));
       ponerEst(galLimpio, 0, ZG, GALV);
     } else {
@@ -1385,7 +1387,7 @@ function renderAt(tIn) {
     ruben.raiz.visible = nico.raiz.visible = mate.visible = false;
     celR.visible = true; celR.scale.setScalar(1); celR.position.set(DX + 2.0, 1.32, 4.7); celR.rotation.set(-0.08, Math.PI / 2, 0.02);   // (ronda 1) fondo limpio
     if (pa === "Q3" && en(t, T.avisoR - 0.05, T.avisoR + 0.4)) celR.position.z += Math.sin(t * 160) * 0.0025;
-    camPantalla(celR, V3(0, 0.0, 0.0075), V3(0, 0, 1), 0.172, pa === "Q2i" ? 0.53 : 0.56, 36, t, 0.025 * (1 - eo(sg(t, pl[1], pl[1] + 0.5))), pa === "Q2i" ? -0.004 : -0.012);
+    camPantalla(celR, V3(0, 0.0, 0.0075), V3(0, 0, 1), 0.172, pa === "Q2i" ? 0.49 : 0.56, 36, t, 0.025 * (1 - eo(sg(t, pl[1], pl[1] + 0.5))), pa === "Q2i" ? -0.004 : -0.012);
     if (pa === "Q3") { const k = Math.sin(Math.PI * sg(t, T.enviar - 0.25, T.enviar + 0.16)); if (t < T.enviar + 0.16) { tocaEn(manoR2, celR, V3(0, (0.5 - 960 / 1215) * 0.166, 0.0075), k, V3(-0.07, -0.32, 0.04)); manoR2.scale.set(-1, 1, 1); } }
   }
   if (pa === "Q4" || pa === "Q4r") {
@@ -1398,7 +1400,7 @@ function renderAt(tIn) {
     ruben.raiz.visible = mate.visible = false;
     monitor.updateMatrixWorld(true);
     const u = eio(sg(t, pl[1], pl[1] + 0.45));
-    camPantalla(monitor, monitor.userData.centro, V3(0, 0, 1), MON.W / (1080 / 1920), lerp(0.84, 0.94, u), 40, t, 0, 0.13);
+    camPantalla(monitor, monitor.userData.centro, V3(0, 0, 1), MON.W / (1080 / 1920), lerp(0.78, 0.86, u), 40, t, 0, 0.13);   // (retoque) el monitor no toca los bordes
   }
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
@@ -1415,7 +1417,7 @@ function renderAt(tIn) {
     const di = (k, per, ti, fin, orden = 1, dx = 0, minY = 260, maxY = 1650, sobre = 110, m = 0.75) => { if (t >= ti - 0.04 && t < fin) hablar(GL[k], per, ent(ti - 0.04, m), orden, dx, minY, maxY, sobre); };
     const dos = (k, per, ti, corte, fin, orden = 1, dx = 0, minY = 260, maxY = 1650, sobre = 110) => { if (t < ti + corte - 0.04) di(k + "a", per, ti, fin, orden, dx, minY, maxY, sobre); else di(k, per, ti + corte, fin, orden, dx, minY, maxY, sobre, 1); };
     const rot = (k, ti, cx, cy, orden = 2) => { if (t >= ti) ponerGlobo(ROTU[k], cx, cy, ent(ti), null, orden); };
-    if (pa === "P1") { di("n1", nico, T.n1, T.r2 - 0.05, 1, 0, 380, 1650, 60); dos("r2", ruben, T.r2, CORTE.r2, T.p2, 2, 40, 380, 1650, 190); }
+    if (pa === "P1") { di("n1", nico, T.n1, T.r2 - 0.05, 1, 0, 380, 1650, 25); dos("r2", ruben, T.r2, CORTE.r2, T.p2, 2, 40, 380, 1650, 190); }
     if (pa === "P2" && t >= T.n3 - 0.04) ponerGlobo(GL.n3, 540, 320, ent(T.n3 - 0.04), [1000, 600], 1);
     if (pa === "P3") {
       if (t < T.rot2) rot("nuevo", T.rot1, 540, 1520);
@@ -1427,8 +1429,8 @@ function renderAt(tIn) {
     if (pa === "P5") dos("n6", nico, T.n6, CORTE.n6, T.p5r);
     if (pa === "P5r") di("r7", ruben, T.r7, P1);
     if (pa === "Q1t" || pa === "Q1e") rot("q1", T.rotQ1, 540, 1610);
-    if (pa === "Q2") { di("n1b", nico, T.n1b, T.r9 - 0.05, 1, 0, 380, 1650, 60); di("r9a", ruben, T.r9, T.q2i, 2, 40, 380, 1650, 190); }
-    if (pa === "Q2i") { ponerGlobo(GL.r9i, 540, 300, 1, [1040, 620], 1); rot("q2", T.rotQ2, 540, 1570); }
+    if (pa === "Q2") { di("n1b", nico, T.n1b, T.r9 - 0.05, 1, 0, 380, 1650, 25); di("r9a", ruben, T.r9, T.q2i, 2, 40, 380, 1650, 190); }
+    if (pa === "Q2i") { ponerGlobo(GL.r9i, 540, 270, 1, [1040, 620], 1); rot("q2", T.rotQ2, 540, 1570); }
     if (pa === "Q2b") rot("q2", T.rotQ2, 540, 1570);
     if (pa === "Q3") rot("q3", T.rotQ3, 540, 1620);
     if (pa === "Q3d") di("n4b", nico, T.n4b, T.q3r);
@@ -1445,6 +1447,7 @@ function renderAt(tIn) {
     if (pa === "Q5r") di("r12", ruben, T.r12, T.q5g);
   }
   ponerLuces(lugar); scene.background = new THREE.Color(FONDO[lugar]);
+  rellenoR.visible = lugar === "dep" && (pa === "P4r" || pa === "Q3r");
   renderer.render(scene, camera);
 }
 

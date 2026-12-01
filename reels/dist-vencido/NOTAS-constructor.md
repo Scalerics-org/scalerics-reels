@@ -306,3 +306,20 @@ cartel 0,1 menos, Q1t 0,15 menos y r13 más corta.
 - Arte 7: el pallet vencido del cuadro 0 sigue chico. Arte 16 sin tocar. Las manos de los insertos siguen siendo manoplas.
 - El corte J del cierre ("Comentá" 0,15 s sobre el festejo de Nico) y las voces nuevas, sin escuchar.
 - Hay que renderizar el mp4 y repetir QA sobre el render.
+
+## Retoque final (01-12, sobre el QA de arte de renders/qa4/arte)
+Verificación: renders/prev/ret y p0 (capa 3D), renders/snap/ret2 y ret3 (con la capa HTML: cuadro 0, P1/Q2, cierre 42,55-45,45,
+Q4c, Q2i). `check --json`: 0 errores. Duración y audio sin cambios (45,5 s). No se renderizó ni se commiteó.
+1. (ALTA) Cierre: cámara más abierta (2,2 → 2,15 m, push-in chico) mirando a y 1,15: la cabeza entera arriba (y ~250-1060, orejas
+   adentro hasta 45,45) y la tarjeta "Comentá VENCE" baja a y 1150 (sobre la panza): boca y bigote siempre libres. La línea chica
+   pasó a y 1585.
+2. P4r/Q3r: luz de relleno de frente (`rellenoR`, solo en esos dos planos): la piel ya no queda marrón a contraluz, igual que en
+   P1/Q2/C.
+3. P4 (y Q3d): cámara más atrás (x 5,8 → 6,6, fov 50, mira a y 1,3): entran los dos enteros con margen y el rótulo "60 cajas"
+   (y 1600) queda debajo de los pies.
+4. Cuadro 0 (y Q2): cámara nueva (Nico entero con margen a la izquierda, Rubén a la derecha). El cartel "FILA 3 · MAYONESA" se
+   corrió 1,05 m a la derecha y bajó a 1,8 m de ancho, y la burbuja de Nico va más cerca de la cabeza: no se pisan. **Límite:** el
+   pallet vencido del fondo sigue chico.
+5. BAJA: P5/Q5n arrancan con fov 43 (Nico sin tocar bordes); Q1 fov 49; el monitor de Q5 llena 0,78-0,86 (no toca los bordes);
+   en Q4c las cajas se ocultan a 0,28 de su escala (sin miniaturas flotando); en Q2i el celular más chico (0,49) y la burbuja a y
+   270 (no pisa la esquina). Q3d entra con la cámara nueva de P4.
