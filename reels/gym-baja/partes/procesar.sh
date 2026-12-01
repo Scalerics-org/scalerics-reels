@@ -21,7 +21,7 @@ tal    ${N6:-06-nacho-b}    n6 "atempo=${A6:-1.04}"                             
 tal    ${NAR:-07-narrador-d} narrador "atempo=${AN:-1.12}"                          # Rasalgethi "Un aviso a tiempo más tarde."
 huecos ${N8:-08-nacho-b}    n8 "0.36:1.04:0.28"                                     # Nacho "Dale. El martes."
 tal    ${N9:-09-nacho-g}    n9 "atempo=${A9:-1.0}"                                  # Nacho "De la tarde. Me paso a la de las siete." (ronda 1: toma g, "PAso")
-tal    ${M10:-10-mauro-c}   m10 "atempo=${A10:-1.12}"                               # Mauro a cámara "Comentá SOCIOS y te mando cómo funciona para tu gimnasio."
+tal    ${M10:-10-mauro-c}   m10 "atempo=${A10:-1.22}"                               # Mauro a cámara "Comentá SOCIOS y te mando cómo funciona para tu gimnasio."
 # (ronda 1, C3) cada voz a -16 LUFS integrados (todas dentro de ±1,5 LU), con limitador a -1,5 dBFS (los picos de las consonantes)
 for f in n1 m2 n3 m4 n5 n6 narrador n8 n9 m10; do
   txt=$(ffmpeg -hide_banner -nostats -i assets/voice/$f.wav -af ebur128=peak=true -f null - 2>&1)

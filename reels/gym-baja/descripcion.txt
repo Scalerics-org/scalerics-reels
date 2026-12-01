@@ -1,4 +1,4 @@
-Comentá SOCIOS y te mando cómo funciona para tu gimnasio.
+Comentá SOCIOS y te mandamos cómo funciona para tu gimnasio.
 "Vengo a darme de baja." Y vos convencido de que venía siempre: la cuota entraba, pero él no pisaba el gimnasio desde marzo. Iba a arrancar el lunes. Seis bajas en el mes, y de ninguna te enteraste antes.
 Armamos el sistema de socios de tu gimnasio: la asistencia queda registrada al entrar (con un QR en la entrada o desde la reserva de la clase); cuando un socio lleva 10 días sin venir, te avisa con el mensaje listo para mandarle por WhatsApp con un toque, y en el panel "Dejaron de venir" ves a quién le escribiste y quién volvió.
 

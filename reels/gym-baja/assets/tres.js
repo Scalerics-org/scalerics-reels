@@ -279,7 +279,7 @@ function crearBanana({ negra = false, pelada = false, mordida = false } = {}) {
       pos.push(cxp + nx * r * arista, cyp + ny * r * arista, nz * r * arista * 0.9);
       let c;
       if (pel) c = cPu;
-      else if (negra) { const n = ruido(u, b); c = u < 0.07 ? cOc : n > 0.95 ? cOc : n > 0.45 ? cMa : cNe; }
+      else if (negra) { const n = ruido(u, b); c = u < 0.07 ? cOc : n > 1.3 ? cOc : n > 0.85 ? cMa : cNe; }   // (ronda 2, arte 8) menos vetas: se leía como una trenza
       else c = u < 0.07 || u > 0.94 ? cVe : ruido(u, b) > 1.15 ? cAm2 : cAm;
       col.push(c.r, c.g, c.b);
     }
@@ -311,11 +311,13 @@ const BAN_A = crearBanana({}); scene.add(BAN_A);
 const BAN_P = crearBanana({ pelada: true }); scene.add(BAN_P);
 const BAN_M = crearBanana({ pelada: true, mordida: true }); scene.add(BAN_M);
 // ---- lo que hay adentro del locker 12: la mochila verde apagado y la toalla hecha un bollo ----
-const MOCHILA12 = crearMochila(C2.verdeA, MARCA.cr); MOCHILA12.scale.setScalar(0.92); scene.add(sombras(MOCHILA12));
+// (ronda 2, arte 10) en los lockers las tiras (arcos) asomaban arriba de la mochila como pinches: fuera
+const sinTiras = (m) => m.children.forEach((o) => { if (o.geometry?.type === "TorusGeometry") o.visible = false; });
+const MOCHILA12 = crearMochila(C2.verdeA, MARCA.cr); sinTiras(MOCHILA12); MOCHILA12.scale.setScalar(0.92); scene.add(sombras(MOCHILA12));
 const BOLLO = new THREE.Group(); scene.add(BOLLO);
 { const mt = mat(0xf3f1e8, 0.95); semilla = 9; for (let i = 0; i < 7; i++) { const s = mesh(new THREE.SphereGeometry(1, 12, 8), i === 2 ? M.g : mt, (az() - 0.5) * 0.2, (az() - 0.5) * 0.03, (az() - 0.5) * 0.12); s.scale.set(0.07 + az() * 0.04, 0.035 + az() * 0.02, 0.06 + az() * 0.03); s.rotation.set(az(), az(), az()); BOLLO.add(s); } sombras(BOLLO); }
 // los bolsos de los lockers vecinos (se ven con la puerta abierta en el montaje)
-const BOLSOS = [11, 13].map((n, i) => { const b = crearMochila(i ? MARCA.navy3 : MARCA.cr2, MARCA.g); b.scale.setScalar(0.88); const [f, c] = lkDe(n); b.position.set(lkX(c), lkY(f) - 0.1, ZL - 0.22); b.rotation.y = Math.PI; scene.add(sombras(b)); return b; });
+const BOLSOS = [11, 13].map((n, i) => { const b = crearMochila(i ? MARCA.navy3 : MARCA.cr2, MARCA.g); b.scale.setScalar(0.88); sinTiras(b); const [f, c] = lkDe(n); b.position.set(lkX(c), lkY(f) - 0.1, ZL - 0.22); b.rotation.y = Math.PI; scene.add(sombras(b)); return b; });
 // ---- el tacho navy con pedal (Q3) ----
 const TACHO = new THREE.Group(); scene.add(TACHO);
 { TACHO.add(mesh(new THREE.CylinderGeometry(0.15, 0.13, 0.42, 24, 1, true), mat(0x1f3254, 0.5, { side: THREE.DoubleSide }), 0, 0.21, 0)); TACHO.add(mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.02, 24), M.navy, 0, 0.02, 0));
@@ -346,7 +348,7 @@ const TAB_W = 0.25, TAB_H = TAB_W * PLA.H / PLA.W;
   sombras(TABLA); }
 // la birome verde
 const BIROME = new THREE.Group(); scene.add(BIROME);
-{ BIROME.scale.setScalar(1.9); BIROME.add(mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.13, 8), M.g, 0, 0.075, 0)); BIROME.add(mesh(new THREE.ConeGeometry(0.0055, 0.016, 8), M.navy, 0, 0.002, 0).rotateX(Math.PI)); BIROME.add(mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.02, 8), M.navy, 0, 0.145, 0)); sombras(BIROME); }
+{ BIROME.scale.setScalar(2.1); BIROME.add(mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.13, 8), M.g, 0, 0.075, 0)); BIROME.add(mesh(new THREE.ConeGeometry(0.0055, 0.016, 8), M.navy, 0, 0.002, 0).rotateX(Math.PI)); BIROME.add(mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.02, 8), M.navy, 0, 0.145, 0)); sombras(BIROME); }
 // ---- el soporte del QR: acrílico en L con el cartel crema "PASÁ TU CELULAR" y un QR inventado (no resuelve a nada) ----
 const qrT = lienzo(600, 800, (x, w, h) => {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
@@ -426,7 +428,7 @@ for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMes
 // (r2) LAS TOALLAS DE TELA: una cinta fina y ondulada que sigue una curva (Catmull-Rom), verde de marca con dos franjas
 // crema y flecos en las puntas; doble cara. pts en el espacio del padre; dir: hacia dónde va el ancho (si no, se calcula
 // como tangente × radial, para la que rodea el cuello)
-function crearCinta(pts, ancho, { dir = null, n = 44, m = 7, onda = 0.01, franjas = [0.1, 0.9], color = MARCA.g, rayaC = 0xf3f1e8 } = {}) {
+function crearCinta(pts, ancho, { dir = null, n = 44, m = 7, onda = 0.01, franjas = [0.1, 0.9], color = MARCA.g, rayaC = 0xf3f1e8, flecos = true } = {}) {
   const cu = new THREE.CatmullRomCurve3(pts.map((p) => V3(...p)));
   const pos = [], col = [], idx = [], cG = new THREE.Color(color), cC = new THREE.Color(rayaC);
   for (let i = 0; i <= n; i++) {
@@ -444,14 +446,14 @@ function crearCinta(pts, ancho, { dir = null, n = 44, m = 7, onda = 0.01, franja
   const g = new THREE.Group(); const tela = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide })); tela.castShadow = true; g.add(tela);
   // flecos crema en las dos puntas
   const fm = mat(rayaC, 0.9);
-  for (const u of [0, 1]) { const P = cu.getPoint(u), Tg = cu.getTangent(u).multiplyScalar(u ? 1 : -1); const W = dir ? V3(...dir).normalize() : Tg.clone().cross(V3(P.x, 0, P.z).normalize()).normalize();
+  if (flecos) for (const u of [0, 1]) { const P = cu.getPoint(u), Tg = cu.getTangent(u).multiplyScalar(u ? 1 : -1); const W = dir ? V3(...dir).normalize() : Tg.clone().cross(V3(P.x, 0, P.z).normalize()).normalize();
     for (let j = 0; j < 6; j++) { const f = mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.03, 4), fm); f.position.copy(P).addScaledVector(W, (j / 5 - 0.5) * ancho * 0.9).addScaledVector(Tg, 0.014); f.quaternion.setFromUnitVectors(V3(0, 1, 0), Tg); g.add(f); } }
   return g;
 }
 // colgada del manubrio (espacio de la bici, origen en la barra): cae asimétrica, la punta de adelante más larga
 // las toallas al cuello: la de Mauro crema con franjas verdes (todo el reel); la de Graciela verde
 const crearToallaCuello = (k = 1, o = {}) => { const g = crearCinta([[0.1, 0.26, 0.225], [0.11, 0.4, 0.2], [0.135, 0.51, 0.06], [0.07, 0.56, -0.1], [-0.07, 0.56, -0.1], [-0.135, 0.51, 0.06], [-0.11, 0.4, 0.2], [-0.095, 0.29, 0.225]], 0.11, { onda: 0.006, franjas: [0.12, 0.88], ...o }); g.scale.setScalar(k); return g; };
-mauro.cuerpo.add(crearToallaCuello(1.0, { color: 0xf3f1e8, rayaC: MARCA.g }));
+mauro.cuerpo.add(crearToallaCuello(1.0, { color: 0xf3f1e8, rayaC: 0xf3f1e8, franjas: [], flecos: false }));   // (ronda 2, arte 14) lisa y sin flecos: con franjas verdes parecía una bufanda de fútbol
 graciela.cuerpo.add(crearToallaCuello(1.05));
 // Nacho de gimnasio: la toalla verde al hombro izquierdo (Q5), la mochila verde apagado a la espalda con sus tiras, y la
 // remera transpirada (dos manchas más oscuras en el pecho)
@@ -765,7 +767,7 @@ const INS = {
   Q5t: inserto("recepcion", TIW, TIH, 540, 985, 36, { funda: 0x0b1220 }),                // la ficha en la tablet
 };
 // el celular de la cuota (P2): chico, abajo, sin fondo (los lockers siguen detrás)
-const CUOTA = inserto(null, QW, QH, 540, 1510, 28, { camara: true, funda: 0x1a1c20 });
+const CUOTA = inserto(null, QW, QH, 560, 1530, 28, { camara: true, funda: 0x1a1c20 });
 const cacheIns = {};
 function pintar(clave, I, dibujo, sx = 1, sy = 1) { if (cacheIns[I.cel.tex.uuid] === clave) return; cacheIns[I.cel.tex.uuid] = clave; const x = I.cel.tex.userData.x; x.setTransform(sx, 0, 0, sy, 0, 0); dibujo(x); x.setTransform(1, 0, 0, 1, 0, 0); I.cel.tex.needsUpdate = true; }
 const MESES = ["marzo", "abril", "mayo", "junio"];
@@ -811,7 +813,8 @@ const GL = {
   n9a: crearGlobo(["De la tarde."], 68), n9: crearGlobo(["De la tarde.", "Me paso a la", "de las [siete.]"], 68),
   rot3: crearRotulo([["3 cuotas pagas · 0 clases", "#efeee5", 62]], 62, ROJO),
   rotB: crearRotulo([["6 bajas × $ 1.900 =", "#efeee5", 58], ["$ 11.400 menos por mes", "#efeee5", 66]], 58, ROJO),
-  rotA: crearRotulo([["Nadie le avisó que faltaban", "#efeee5", 60]], 60, ROJO),
+  rotA: crearRotulo([["Nadie avisó que faltaba", "#efeee5", 60]], 60, ROJO),   // (ronda 2, guion 2)
+  rotHora: crearRotulo([["Nacho · Spinning", null, 54], ["18:00 → [7:00 ✓]", null, 70]], 60),   // (ronda 2, guion 1) "las siete" son de la mañana
   rotQ1: crearRotulo([["A los [10 días] sin venir,", null, 58], ["te avisa", null, 58]], 58),
   rotQ1b: crearRotulo([["Con el mensaje listo:", null, 56], ["lo mandás con [un toque]", null, 56]], 56),
   rotQ3: crearRotulo([["La asistencia queda", null, 58], ["[registrada] al entrar", null, 58]], 58),
@@ -855,11 +858,11 @@ const giroHacia = (de, a) => Math.atan2(a.x - de.x, a.z - de.z);
 // =====================================================================================================
 const L2 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 const NA = { x: -0.62, z: -0.05 }, MA = { x: 0.42, z: 0.0 };   // Nacho (izquierda, detrás del mostrador) y Mauro (derecha, yendo a la sala)
-const N12 = { x: 0.5, z: -0.74 };                              // Nacho frente a los lockers, a la derecha del 12 (P4a, P4b)
+const N12 = { x: 0.4, z: -0.74 };   // (ronda 2) 0,1 más cerca del 12: la mano llega a la banana                              // Nacho frente a los lockers, a la derecha del 12 (P4a, P4b)
 const N4C = { x: 0.3, z: -0.5 };                               // (ronda 1, B7) Nacho en P4c: un paso hacia Mauro, para cerrar el plano
 const MB = { x: -0.72, z: 1.28 };                              // Mauro detrás del mostrador (Q1)
 const NQ = { x: 0.62, z: 0.3 };                                // Nacho frente al tótem del QR (Q3)
-const NL = { x: 0.42, z: -0.98 };                              // (ronda 1, B8) Nacho de perfil junto al 12 (Q3l)
+const NL = { x: -0.5, z: -0.98 };                              // (ronda 2, arte 3-5) Nacho a la IZQUIERDA del 12, de 3/4 de frente a cámara (Q3l)
 const MC = { x: 0.4, z: -0.1 };                                 // Mauro a cámara (C)
 const MP = { x: -0.5, z: -0.02 };                               // Mauro en la punta del mostrador, con la planilla (pausa, P4c)
 const PL = { x: MP.x, z: 0.62 };                                // la planilla sobre el mostrador
@@ -869,17 +872,17 @@ const CA = (k) => L2([-0.06, 1.6, 3.45, -0.06, 1.12, 0.0, 52.5], [-0.06, 1.58, 3
 const CM = (k) => L2([-0.2, 1.45, 2.8, 0.42, 1.2, 0.0, 44], [-0.18, 1.45, 2.68, 0.42, 1.2, 0.0, 43], k);        // Mauro
 const CB = (k) => L2([-0.06, 1.58, 3.3, -0.06, 1.16, 0.0, 52], [-0.06, 1.57, 3.2, -0.06, 1.16, 0.0, 51.5], k);         // los dos y el 12 entre ambos
 const CN = (k) => L2([0.12, 1.5, 2.5, -0.6, 1.3, -0.05, 44], [0.1, 1.5, 2.4, -0.6, 1.3, -0.05, 43], k);    // Nacho (ronda 1, B6: más cerca y más arriba; el cartel del mostrador fuera)
-const CP2 = (k) => L2([L12.x, 1.2, 0.28, L12.x, 0.77, -1.3, 62], [L12.x, 1.2, 0.24, L12.x, 0.77, -1.3, 62], k);   // (ronda 1, B4) los lockers con lente largo: el 12 y su candado en el centro
+const CP2 = (k) => L2([L12.x, 1.2, 0.28, L12.x, 0.64, -1.3, 62], [L12.x, 1.2, 0.24, L12.x, 0.64, -1.3, 62], k);   // (ronda 2, arte 10) mira más abajo: los lockers suben y la cuota no tapa el 17   // (ronda 1, B4) los lockers con lente largo: el 12 y su candado en el centro
 const CPP = (k) => L2([PL.x, Y + 0.74, PL.z - 0.3, PL.x, Y, PL.z + 0.09, 50], [PL.x, Y + 0.7, PL.z - 0.28, PL.x, Y, PL.z + 0.09, 49], k);   // la planilla (punto de vista de Mauro)
-const CP4a = (k) => L2([-0.5, 1.42, 1.0, 0.3, 1.1, -1.3, 50], [-0.46, 1.42, 0.85, 0.3, 1.1, -1.3, 48], eo(k));              // el locker 12 se abre
+const CP4a = (k) => L2([-0.9, 1.42, 1.0, 0.2, 1.1, -1.3, 50], [-0.86, 1.42, 0.86, 0.2, 1.1, -1.3, 48], eo(k));   // (ronda 2, arte 7) desde más a la izquierda: la puerta abierta del 12 se ve de frente              // el locker 12 se abre
 const CP4b = (k) => L2([-0.3, 1.38, 1.3, 0.19, 1.1, -0.5, 44], [-0.28, 1.38, 1.2, 0.19, 1.1, -0.5, 43], k);                     // la banana
-const CP4c = (k) => L2([-0.7, 1.5, 2.4, -0.22, 1.28, -0.1, 54], [-0.7, 1.5, 2.34, -0.22, 1.28, -0.1, 53.5], k);             // (ronda 1, B7) los dos, cerrado
+const CP4c = (k) => L2([0.0, 1.62, 2.8, -0.22, 1.44, -0.25, 50], [0.0, 1.62, 2.73, -0.22, 1.44, -0.25, 49.5], k);   // (ronda 2, arte 6) desde la derecha: Mauro entero, el micrófono lejos de Nacho y el cartel del mostrador fuera   // (ronda 2, arte 6) desde la derecha: Mauro entero y su micrófono lejos de la cara de Nacho             // (ronda 1, B7) los dos, cerrado
 const CQ1 = (k) => L2([-0.5, 1.45, -0.55, -0.66, 1.15, 1.0, 48], [-0.5, 1.45, -0.47, -0.66, 1.15, 1.0, 47], k);                 // Mauro con el mate (ronda 1, B16: cerrado sobre Mauro y el celular)
-const CQ2 = (k) => L2([40.3, 1.3, 3.0, 39.92, 1.12, -0.4, 44], [40.28, 1.3, 2.86, 39.92, 1.12, -0.4, 43], k);                    // el living
+const CQ2 = (k) => L2([40.24, 1.3, 2.75, 39.92, 1.12, -0.4, 40], [40.22, 1.3, 2.62, 39.92, 1.12, -0.4, 39], k);   // (ronda 2, arte 15) más cerrado                    // el living
 const CQ2b = (k) => L2([40.12, 1.25, 2.7, 39.9, 1.2, -0.4, 40], [40.1, 1.25, 2.58, 39.9, 1.2, -0.4, 39], k);
 const CQ3 = (k) => L2([0.8, 1.35, 3.3, 0.94, 1.05, 0.4, 44], [0.8, 1.35, 3.18, 0.94, 1.05, 0.4, 43], k);                     // (ronda 1, B9) Nacho entero y el tótem del QR
-const CQ3l = (k) => L2([0.66, 1.25, 2.2, 0.06, 0.95, -1.1, 40], [0.66, 1.25, 2.08, 0.06, 0.95, -1.1, 40], k);   // (ronda 1, B8) el locker 12, el tacho entero y Nacho de perfil
-const CC = (k) => L2([0.95, 1.5, 2.75, 0.4, 1.2, 0.0, 40], [0.95, 1.5, 2.67, 0.4, 1.2, 0.0, 39.5], k);                           // el cierre (ronda 1, B23: sin los pies)
+const CQ3l = (k) => L2([0.62, 1.3, 1.72, -0.32, 0.98, -0.95, 45], [0.6, 1.3, 1.62, -0.32, 0.98, -0.95, 44], k);   // (ronda 2) de 3/4 de frente: el 12, Nacho y el tacho   // (ronda 1, B8) el locker 12, el tacho entero y Nacho de perfil
+const CC = (k) => L2([0.8, 1.58, 2.4, 0.2, 1.36, -0.3, 40], [0.8, 1.58, 2.32, 0.2, 1.36, -0.3, 39.5], k);   // (ronda 2, arte 16) más arriba: sin las manos abajo; el 12 abierto a la izquierda                           // el cierre (ronda 1, B23: sin los pies)
 const PLANOS = [];
 function armarPlanos() {
   const P = (n, a, b, f) => PLANOS.push([n, a, f ? [[a, ...f(0)], [b, ...f(1)]] : null]);
@@ -920,7 +923,7 @@ const escribe = (t) => eio(sg(t, T.pp + 0.12, T.pp + 1.05));
 const puntaBirome = (t) => { const u = escribe(t), px = 140 + 196 * u, v = (330 + 5 * 108 + Math.sin(u * 26) * 14) / PLA.H; return V3(PL.x - (px / PLA.W - 0.5) * TAB_W, Y + 0.016, PL.z - ((v - 0.5) * TAB_H + 0.01)); };
 // (ronda 1, B5) la birome va de la punta (sobre la letra que se escribe) al puño, que queda abajo y a la derecha del
 // renglón (fuera de la hoja): "Nacho" se lee entero mientras se escribe
-const BIR_DIR = V3(-0.1, 0.085, -0.15).normalize(), BIR_PUNO = 0.2;   // dirección punta → puño (mundo) y a qué distancia de la punta agarra
+const BIR_DIR = V3(-0.12, 0.1, -0.15).normalize(), BIR_PUNO = 0.27;   // (ronda 2, arte 11) el puño más lejos de la punta: queda en el borde, no es el protagonista   // dirección punta → puño (mundo) y a qué distancia de la punta agarra
 function poseMauro(t, pa) {
   const p2 = t >= P2;
   const gN = -0.55;
@@ -941,7 +944,7 @@ function poseMauro(t, pa) {
         [T.n5 + LEN.n5 * 0.85, { ...aC(-0.2, 0.06), ...RESIG }, 0.4],
       ]),
     ]);
-    p.t = t; bocaVoz(p, t, tm2, ENV.m2, 0.6); if (!p2) bocaVoz(p, t, T.m4, ENV.m4, 0.55); return p;
+    p.t = t; bocaVoz(p, t, tm2, ENV.m2, 0.6); if (!p2) bocaVoz(p, t, T.m4, ENV.m4, 0.55); else bocaVoz(p, t, T.m10, ENV.m10, 0.6); return p;   // (ronda 2) "Comentá…" arranca antes del corte
   }
   if (!p2 && t < T.p4c) {
     // la pausa (y P4a/P4b, donde no se lo ve): inclinado sobre la planilla, escribe "Nacho"
@@ -988,7 +991,8 @@ const YSOFA = (per) => 0.57 - per.CADERA * (per.cfg.alto ?? 1);
 // las manos de Nacho apoyadas en el mostrador (las dos: la izquierda ya no cuelga al costado, B6)
 const APOYO_D = V3(NA.x - 0.2, Y + 0.045, MOS.z0 + 0.1), APOYO_I = V3(NA.x + 0.25, Y + 0.045, MOS.z0 + 0.07);
 // P4b: la mano que cuelga la banana negra, adelante y a la derecha de Nacho (izquierda del cuadro)
-const BAN_MANO = V3(0.0, 1.34, -0.3), BAN_MANO_C = V3(0.0, 1.0, -0.16);
+// (ronda 2, arte 8) BAN_MANO más lejos de la cabeza: colgada al lado de la cara se leía como una cola de pelo
+const BAN_MANO = V3(-0.14, 1.26, -0.28), BAN_MANO_C = V3(0.0, 1.0, -0.16);
 function poseNacho(t, pa) {
   const p2 = t >= P2;
   if (!p2 && t < T.p4) {
@@ -1017,7 +1021,11 @@ function poseNacho(t, pa) {
       [T.n6 + CORTE.n6[0] + 0.1, { ...aC(-0.05, 0.03, 0.08), ...ASCO, boca: { sonrisa: 0.75, abierta: 0, ancho: 1.1 } }, 0.25],
       [T.p4c + 0.001, { x: N4C.x, z: N4C.z, giro: -0.95, ...aC(-0.1, 0.0, 0.06), ...ASCO }, 0.001],
     ]);
-    if (t < T.p4b) { PUERTAS[12].updateMatrixWorld(true); manoA(nacho, p, PUERTAS[12].localToWorld(V3(LK.w - 0.05, -0.2, 0.1)), 1 - sg(t, T.abre + 0.3, T.abre + 0.55) * 0.5, "D"); }
+    if (t < T.p4b) {
+      // (ronda 2, arte 7) la mano acompaña la puerta hasta que termina de abrir y después entra al 12, a la banana
+      PUERTAS[12].updateMatrixWorld(true); manoA(nacho, p, PUERTAS[12].localToWorld(V3(LK.w - 0.05, -0.2, 0.1)), 1, "D");
+      manoA(nacho, p, V3(L12.x + 0.1, L12_PISO + 0.24, ZL + 0.05), eio(sg(t, T.abre + 0.18, T.abre + 0.5)), "D");
+    }
     else { p.codoD = [-0.9, -0.5, -0.2]; manoA(nacho, p, t < T.p4c ? BAN_MANO : BAN_MANO_C, 1, "D"); }
     p.t = t; bocaVoz(p, t, T.n6, ENV.n6, 0.55); return p;
   }
@@ -1038,13 +1046,21 @@ function poseNacho(t, pa) {
 }
 // Q3l (ronda 1, B8): el tacho entero en cuadro, a la izquierda y delante del 12; la banana negra sale de la mano izquierda
 // (la del lado de la cámara) y cae en arco; la amarilla la apoya la derecha en el piso del 12
-const TACHO_P = V3(-0.42, 0, -0.9);
-const Q3L_MANO = V3(-0.02, 1.05, -0.78);                           // la mano que suelta la banana negra
+const TACHO_P = V3(-0.76, 0, -0.56);   // (ronda 2) a la derecha y adelante de Nacho (izquierda del cuadro)
+const Q3L_MANO = V3(-0.72, 1.02, -0.56);                             // la mano (derecha) que suelta la banana negra, arriba del tacho
 const Q3L_ESTANTE = V3(L12.x + 0.02, LK.y0 + LK.h + 0.014 + 0.07, ZL - 0.09);   // dónde queda la amarilla (el medio de la banana)
 // Q5: la banana a medio pelar en el puño izquierdo de Nacho, parada sobre el mostrador; la sube y la muerde
-const Q5_BAN = { s: 1.75, u: 0.2 };
+// (ronda 2, arte 1-2) mientras habla la tiene BAJA, delante del pecho y apuntando hacia Mauro (lejos de la cara); recién
+// después de "las siete" la sube (el eje gira hacia la boca) y muerde: la punta queda DELANTE de la boca, nunca adentro
+const Q5_BAN = { s: 1.6, u: 0.2, ut: 0.97 };
 const _eu = new THREE.Euler();
-const q5BanRot = (per) => [0, per.raiz.rotation.y - 0.55 + 0.1, Math.PI / 2 + 0.1];
+let Q5_QR = null, Q5_QB = null;   // se arman en el primer uso (banEje se define más abajo)
+function q5Arma() { if (Q5_QR) return; const cu = banEje(Q5_BAN.ut).sub(banEje(Q5_BAN.u)).normalize();   // la cuerda mano → punta
+  Q5_QR = new THREE.Quaternion().setFromUnitVectors(cu, V3(1, 0.42, 0.25).normalize());       // en reposo: hacia Mauro, un poco arriba
+  Q5_QB = new THREE.Quaternion().setFromUnitVectors(cu, V3(-0.62, 0.48, -0.6).normalize()); } // al morder: de abajo y de adelante hacia la boca
+const q5Sube = (t) => eio(sg(t, T.muerde - 0.5, T.muerde - 0.04)) * (1 - 0.45 * eio(sg(t, T.muerde + 0.12, T.muerde + 0.38)));
+const q5Quat = (t) => (q5Arma(), new THREE.Quaternion()).slerpQuaternions(Q5_QR, Q5_QB, Math.min(1, eio(sg(t, T.muerde - 0.5, T.muerde - 0.04))) * (1 - 0.3 * eio(sg(t, T.muerde + 0.12, T.muerde + 0.38))));
+function ponerBananaQ(b, u, punto, s, q) { b.quaternion.copy(q); b.scale.setScalar(s); b.position.copy(punto).sub(_a.copy(banEje(u)).multiplyScalar(s).applyQuaternion(q)); }
 function poseNachoG(t, pa) {
   if (t >= T.q3 && t < T.q3l) {
     // Q3 · martes 18:00: de remera y con la mochila, de perfil frente al tótem del QR; acerca el celular (ronda 1, B9: la mano
@@ -1062,15 +1078,17 @@ function poseNachoG(t, pa) {
     // Q3l · de perfil junto al 12 (ronda 1, B8): suelta la banana negra con la izquierda (cae en arco al tacho) y con la
     // derecha apoya la amarilla en el piso del locker; retira el brazo
     const p = poseEn(t, [
-      [0, { x: NL.x, z: NL.z, giro: -Math.PI / 2 + 0.3, inclina: 0.05, ...aC(0.2, 0.16), ...ASCO, ...BRAZOS.costado }],
-      [T.clonc + 0.14, { ...aC(0.12, 0.14), ...SONRIE }, 0.2],
-      [T.deja + 0.32, { ...aC(0.3, 0.04), ...FELIZ }, 0.22],
+      [0, { x: NL.x, z: NL.z, giro: 0.7, inclina: 0.05, ...aC(-0.2, 0.2), ...ASCO, ...BRAZOS.costado }],
+      [T.clonc + 0.14, { ...aC(0.15, 0.12), ...SONRIE }, 0.2],
+      [T.deja + 0.32, { ...aC(0.15, 0.02), ...FELIZ }, 0.22],
     ]);
+    // (ronda 2) suelta la negra con la DERECHA (del lado de la cámara, arriba del tacho) y la amarilla la apoya la IZQUIERDA en el 12
     const flick = sg(t, T.tira - 0.06, T.tira + 0.1);
-    manoA(nachoG, p, Q3L_MANO.clone().add(V3(-0.1 * flick, -0.12 * flick, 0)), 1 - sg(t, T.tira + 0.12, T.tira + 0.5), "I");
-    const a = V3(NL.x - 0.16, 0.92, NL.z - 0.22), b = Q3L_ESTANTE.clone().add(V3(0.0, 0.085, 0.0)), fin = V3(NL.x - 0.26, 0.98, NL.z - 0.08);
-    p.codoD = [-0.3, -0.6, 0.8];
-    manoA(nachoG, p, a.lerp(b, eio(sg(t, T.clonc - 0.1, T.deja))).lerp(fin, eio(sg(t, T.deja + 0.1, T.deja + 0.4))), 1, "D");
+    p.codoD = [-0.4, -0.8, 0.2];
+    manoA(nachoG, p, Q3L_MANO.clone().add(V3(0.04 * flick, -0.1 * flick, 0)), 1 - sg(t, T.tira + 0.12, T.tira + 0.5), "D");
+    const a = V3(NL.x + 0.39, 1.0, NL.z - 0.01), b = Q3L_ESTANTE.clone().add(V3(-0.02, 0.085, 0.04)), fin = V3(NL.x + 0.24, 0.98, NL.z + 0.1);
+    p.codoI = [0.5, -0.7, 0.2];
+    manoA(nachoG, p, a.lerp(b, eio(sg(t, T.clonc - 0.1, T.deja))).lerp(fin, eio(sg(t, T.deja + 0.1, T.deja + 0.4))), 1, "I");
     p.t = t; return p;
   }
   if (t >= T.q5 && t < T.c) {
@@ -1087,12 +1105,13 @@ function poseNachoG(t, pa) {
     manoA(nachoG, p, APOYO_D, 1, "D");
     p.codoI = [0.8, -0.6, 0.1];
     manoA(nachoG, p, Q5_REPOSO, 1, "I");
-    const sube = eio(sg(t, T.muerde - 0.55, T.muerde - 0.05)) * (1 - 0.4 * eio(sg(t, T.muerde + 0.1, T.muerde + 0.34)));
+    const sube = q5Sube(t); q5Arma();
     if (sube > 0) {
       nachoG.poner(p); nachoG.raiz.updateMatrixWorld(true);
-      const M = nachoG.cabeza.localToWorld(V3(0.0, 0.181, 0.33));
-      const off = banEje(0.97).sub(banEje(Q5_BAN.u)).multiplyScalar(Q5_BAN.s).applyEuler(_eu.set(...q5BanRot(nachoG)));
-      manoA(nachoG, p, M.sub(off).add(V3(0, -0.07, 0.0)), sube, "I");
+      // la punta, apenas delante de los labios (0,36 delante del centro de la boca: no entra en la cara)
+      const M = nachoG.cabeza.localToWorld(V3(0.0, 0.135, 0.37));
+      const off = banEje(Q5_BAN.ut).sub(banEje(Q5_BAN.u)).multiplyScalar(Q5_BAN.s).applyQuaternion(Q5_QB);
+      manoA(nachoG, p, M.sub(off).add(V3(0, 0.085, 0)), sube, "I");   // +0,085: el puño está 0,085 arriba del punto donde agarra
     }
     p.t = t; bocaVoz(p, t, T.n1b, ENV.n1, 0.55); bocaVoz(p, t, T.n9, ENV.n9, 0.55);
     if (t >= T.muerde - 0.2 && t < T.muerde) p.boca.abierta = Math.max(p.boca.abierta, 0.85 * sg(t, T.muerde - 0.2, T.muerde - 0.06));
@@ -1100,7 +1119,7 @@ function poseNachoG(t, pa) {
   }
   const p = poseEn(t, [[0, { x: LEJOS.x + 2, z: LEJOS.z, giro: 0, ...BRAZOS.costado }]]); p.t = t; return p;
 }
-const Q5_REPOSO = V3(NA.x + 0.3, Y + 0.2, MOS.z0 + 0.03);
+const Q5_REPOSO = V3(NA.x + 0.3, Y + 0.16, MOS.z0 + 0.02);
 // los de relleno: Graciela cruza hacia la sala en P1 (Majo en Q5); en el montaje, de espaldas frente a los lockers vecinos
 const mesDe = (t) => T.mes.filter((m) => t >= m).length - 1;
 const EN_LOCKER = [{ majo: 11 }, { sole: 13 }, { graciela: 11 }, { sole: 11, majo: 13 }];
@@ -1158,7 +1177,7 @@ function ponerObjetos(t, pa) {
   for (const n of [11, 13]) { const ab = i >= 0 && Object.values(EN_LOCKER[i]).includes(n); abrirPuerta(n, ab ? eo(sg(t, T.mes[i] + 0.02, T.mes[i] + 0.24)) : 0); }
   abrirPuerta(7, 0); abrirPuerta(17, 0);
   const abre12 = !p2 ? (t >= T.p4 ? eio(sg(t, T.abre + 0.1, T.abre + 0.52)) : 0) : (t >= T.q3l && t < T.q4) || t >= T.c ? 1 : 0;
-  PUERTAS[12].rotation.y = -2.62 * abre12;
+  PUERTAS[12].rotation.y = -1.4 * abre12;   // (ronda 2, arte 7) ~80°: la cara de la puerta (con su 12) queda a la vista de P4a (a 150° se metía en el 11; a 106° quedaba de canto)
   // (ronda 1, B14) el candado no desaparece: se abre (el cuerpo baja y gira colgado del arco) y queda en la puerta
   { const kc = !p2 ? (t >= T.p4 ? eio(sg(t, T.p4 + 0.02, T.abre + 0.08)) : 0) : abre12, cu = PUERTAS[12].userData.candadoCuerpo; cu.position.y = 0.03 - 0.022 * kc; cu.rotation.z = -0.6 * kc; }
   const en12 = (!p2 && t >= T.p4 && t < T.p4b) || (p2 && t >= T.q3l && t < T.q4);
@@ -1171,16 +1190,16 @@ function ponerObjetos(t, pa) {
   BAN_N.visible = !p2 || (t >= T.q3l && t < T.q4);
   if (!p2) {
     // P4a (B15): arqueada sobre la toalla, en la boca del locker, grande y de frente
-    if (t < T.p4b) ponerBananaU(BAN_N, 0.5, V3(L12.x + 0.01, yB + 0.155, ZL - 0.1), 1.75, -0.25, 0.25, Math.PI);
+    if (t < T.p4b) ponerBananaU(BAN_N, 0.5, V3(L12.x + 0.01, yB + 0.1, ZL - 0.12), 1.65, -1.15, 0.25, Math.PI);   // (ronda 2, arte 7) acostada sobre la toalla, no parada
     else {
       // P4b / P4c (B2): cuelga del puño (el cabo adentro del puño), entera, lejos del cuerpo y de frente a la cámara
       const f = nacho.mano("D").localToWorld(V3(0, -0.085, 0)), c4 = t >= T.p4c;
-      ponerBanana(BAN_N, f.add(V3(0, 0.03, 0.0)), c4 ? 2.0 : 2.2, 0, c4 ? 0.1 : -0.2, -Math.PI / 2 + (c4 ? -0.3 : 0.16) + Math.sin(t * 5) * 0.05);
+      ponerBanana(BAN_N, f.add(V3(0, 0.03, 0.0)), 1.65, 0, c4 ? 0.1 : -0.2, -Math.PI / 2 + (c4 ? -0.3 : 0.45) + Math.sin(t * 5) * 0.05);   // (ronda 2, arte 8) 2,2/2,0 → 1,65 en los dos planos
     }
   } else if (BAN_N.visible) {
     // Q3l (B8): cuelga del puño izquierdo; la suelta y cae en arco (0,4 s) al tacho, girando; queda parada adentro
-    const f = nachoG.mano("I").localToWorld(V3(0, -0.085, 0)).add(V3(0, 0.03, 0));
-    const u = sg(t, T.tira, T.clonc), S = 1.8;
+    const f = nachoG.mano("D").localToWorld(V3(0, -0.085, 0)).add(V3(0, 0.03, 0));
+    const u = sg(t, T.tira, T.clonc), S = 1.65;
     if (u <= 0) { ponerBanana(BAN_N, f, S, 0, -0.2, -Math.PI / 2 + 0.2); Q3L_SUELTA.copy(BAN_N.position); }
     else {
       ponerBanana(BAN_N, Q3L_MANO.clone().add(V3(0, -0.055, 0)), S, 0, -0.2, -Math.PI / 2 + 0.2); const a = BAN_N.position.clone();
@@ -1191,17 +1210,17 @@ function ponerObjetos(t, pa) {
   // ---- la banana amarilla (Q3l): en el puño derecho de Nacho; la apoya en el piso del 12, adelante, de frente ----
   BAN_A.visible = p2 && t >= T.q3l && t < T.q4;
   if (BAN_A.visible) {
-    const f = nachoG.mano("D").localToWorld(V3(0, -0.085, 0)), u = eio(sg(t, T.deja - 0.14, T.deja));
-    ponerBananaU(BAN_A, 0.5, f.lerp(Q3L_ESTANTE, u), 1.9, 0, lerp(0.5, 0.12, u), lerp(0.5, 0, u));
+    const f = nachoG.mano("I").localToWorld(V3(0, -0.085, 0)), u = eio(sg(t, T.deja - 0.14, T.deja));
+    ponerBananaU(BAN_A, 0.5, f.lerp(Q3L_ESTANTE, u), 1.65, 0, lerp(0.9, 0.12, u), lerp(1.0, 0, u));   // (ronda 2) parada en la mano, lejos del pecho
   }
   // ---- la banana a medio pelar de Q5 (B10): en el puño izquierdo de Nacho desde el primer cuadro; después del mordisco, mordida ----
   { const enQ5 = p2 && t >= T.q5 && t < T.c, mord = t >= T.muerde + 0.02;
-    BAN_P.visible = enQ5 && !mord; BAN_M.visible = enQ5 && mord;
-    if (enQ5) { const f = nachoG.mano("I").localToWorld(V3(0, -0.085, 0)); ponerBananaU(mord ? BAN_M : BAN_P, Q5_BAN.u, f, Q5_BAN.s, ...q5BanRot(nachoG)); } }
+    BAN_P.visible = enQ5 && !mord && pa !== "Q5m"; BAN_M.visible = enQ5 && mord;   // (ronda 2) en el plano de Mauro asomaba cortada por el borde
+    if (enQ5) { const f = nachoG.mano("I").localToWorld(V3(0, -0.085, 0)); ponerBananaQ(mord ? BAN_M : BAN_P, Q5_BAN.u, f, Q5_BAN.s, q5Quat(t)); } }
   // ---- la planilla, la birome y la botella ----
   TABLA.visible = !p2; TABLA.position.set(PL.x, Y, PL.z); TABLA.rotation.set(0, Math.PI, 0);
   dibujarPlanilla(!p2 && t >= T.pp ? escribe(t) : 0);
-  BIROME.visible = !p2;
+  BIROME.visible = !p2 && pa !== "P4a" && pa !== "P4b";   // (ronda 2) en P4a asomaba abajo
   if (!p2 && t >= T.pp && t < T.p4c) { const q = puntaBirome(t); BIROME.position.copy(q); BIROME.quaternion.setFromUnitVectors(_a.set(0, 1, 0), BIR_DIR); }
   else { BIROME.position.set(PL.x - 0.2, Y + 0.008, PL.z + 0.02); BIROME.rotation.set(Math.PI / 2, 0, 0.3); }
   const conBotella = (!p2 && t < T.pp) || (p2 && t >= T.q5 && t < T.c);
@@ -1227,10 +1246,10 @@ function ponerObjetos(t, pa) {
   TACHO.position.copy(TACHO_P); TACHO.visible = pa === "Q3l";   // (ronda 1) el tacho, solo en Q3l: en el montaje y en P4a asomaba cortado por el borde
   ponerReloj(...(p2 ? (t < T.q2 ? [11, 20] : t < T.q4 ? [18, 0] : t < T.c ? [18, 50] : [18, 52]) : [18, 50]));
   // ---- el vestuario de Nacho de gimnasio ----
-  MOCH_G.visible = p2 && t < T.c && !(t >= T.q3l && t < T.q4); TOALLA_N.visible = p2 && t >= T.q5; for (const s of SUDOR) s.visible = p2 && t >= T.q5;
+  MOCH_G.visible = p2 && t < T.c && !(t >= T.q3l && t < T.q4); TOALLA_N.visible = p2 && t >= T.q5; for (const s of SUDOR) s.visible = false;   // (ronda 2, arte 13) las manchas de sudor parecían suciedad: fuera (la toalla al hombro alcanza)
   // ---- el celular de la cuota (P2, desde abril) ----
   CUOTA.g.visible = false;
-  if (pa === "P2" && i >= 1 && !LIMPIO) { CUOTA.g.visible = true; const kk = halfK(), s = 0.85 + 0.15 * bk(sg(t, T.mes[i], T.mes[i] + 0.2)); CUOTA.g.position.set(0, (960 - 1510) * kk * (1 - s), -1); CUOTA.g.scale.setScalar(kk * PXK * s); CUOTA.g.rotation.z = 0.035; }
+  if (pa === "P2" && i >= 1 && !LIMPIO) { CUOTA.g.visible = true; const kk = halfK(), s = 0.85 + 0.15 * bk(sg(t, T.mes[i], T.mes[i] + 0.2)); CUOTA.g.position.set(0, (960 - 1510) * kk * (1 - s), -1); CUOTA.g.scale.setScalar(kk * PXK * s * 0.86); CUOTA.g.rotation.z = 0.035; }
 }
 
 function renderAt(tIn) {
@@ -1284,7 +1303,7 @@ function renderAt(tIn) {
     if (pa === "P1" || pa === "Q5") etapas("n1", pa === "P1" ? T.n1 : T.n1b, 410, 515, boca(nac), 1);
     if (pa === "P1m" || pa === "Q5m") etapas("m2", pa === "P1m" ? T.m2 : T.m2b, 540, 400, boca(mauro), 1);
     if (pa === "P1n") etapas("n3", T.n3, 380, 440, boca(nacho), 1);
-    if (pa === "Q5n") etapas("n9", T.n9, 380, 440, boca(nachoG), 1);
+    if (pa === "Q5n") { etapas("n9", T.n9, 380, 440, boca(nachoG), 1); if (t >= T.rotHora) ponerGlobo(GL.rotHora, 770, 1735, ent(T.rotHora), null, 2); }
     if (pa === "P2" && t >= T.rot3) { ponerGlobo(GL.rot3, 540, 330, ent(T.rot3), null, 1); }
     if (pa === "P3") etapas("m4", T.m4, 540, 400, boca(mauro), 1);
     if (pa === "P3n") etapas("n5", T.n5, 540, 400, boca(nacho), 1);

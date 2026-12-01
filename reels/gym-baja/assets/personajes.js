@@ -471,7 +471,7 @@ export function crearPersonaje(cfg) {
     return { piv, b, s, base: piv.position.clone() };
   });
   // boca: curva de tubo (se rehace si cambia) + interior oscuro cuando se abre
-  const bocaG = new THREE.Group(); sobre(bocaG, 0, -0.32, 0.985); cabeza.add(bocaG);   // (veterinaria r3) un poco más arriba: de 3/4 no cae fuera de la mandíbula
+  const bocaG = new THREE.Group(); sobre(bocaG, 0, -0.32, 0.985); cabeza.add(bocaG); const bocaBase = bocaG.position.clone();   // (veterinaria r3) un poco más arriba: de 3/4 no cae fuera de la mandíbula
   const bocaLinea = new THREE.Mesh(new THREE.BufferGeometry(), c.labios ? M.labio : M.boca); bocaG.add(bocaLinea); bocaLinea.scale.z = 0.55;
   const bocaAbierta = mesh(G.esfera, M.boca, 0, 0, 0.0, 0.07, 0.04, 0.02); bocaG.add(bocaAbierta);
   const lengua = mesh(G.esferaLow, M.lengua, 0, -0.012, 0.008, 0.04, 0.016, 0.014); bocaG.add(lengua);
@@ -893,10 +893,15 @@ export function crearPersonaje(cfg) {
     ojos[0].g.getWorldPosition(_e0); ojos[1].g.getWorldPosition(_e1);
     const lejos = _e0.distanceTo(cam) > _e1.distanceTo(cam) ? 0 : 1;
     ojos[0].g.visible = ojos[1].g.visible = true; cejas[0].piv.visible = cejas[1].piv.visible = true;
-    if (ang > 0.62) { ojos[lejos].g.visible = false; cejas[lejos].piv.visible = false; }   // (veterinaria r4) la ceja de atrás se va con el ojo
+    if (ang > 0.62) { ojos[lejos].g.visible = false; cejas[lejos].piv.visible = false; }
+    // (gym-baja r2) de espaldas o casi (> ~86°) el ojo de adelante también asomaba como un bulto por el borde del perfil
+    if (ang > 1.5) { ojos[1 - lejos].g.visible = false; cejas[1 - lejos].piv.visible = false; }   // (veterinaria r4) la ceja de atrás se va con el ojo
     mejillas.forEach((m, i) => (m.visible = !(ang > 0.45 && i === lejos)));   // (veterinaria r4) el rubor de atrás salía del contorno
     // (veterinaria r3) de 3/4 o perfil (> ~30°) la boca se aplasta contra la cara: no asoma del contorno
-    { const k = cl((ang - 0.4) / 0.6); bocaG.scale.set(lerp(1, 0.62, k), lerp(1, 0.8, k), lerp(1, 0.3, k)); }
+    { const k = cl((ang - 0.4) / 0.6); bocaG.scale.set(lerp(1, 0.62, k), lerp(1, 0.8, k), lerp(1, 0.3, k));
+      // (gym-baja r2) de perfil (> ~60°) la boca se hunde en la cara y no se abre: la lengua y el interior salían del contorno
+      const k2 = cl((ang - 0.95) / 0.35); bocaG.position.copy(bocaBase).multiplyScalar(lerp(1, 0.94, k2)).setY(bocaBase.y);
+      if (k2 >= 0.5) bocaAbierta.visible = lengua.visible = false; }
     for (const L of lentesLado) { L.a.visible = true; L.pat.visible = !c.sinPatillas; if (ang > 0.62 && L.s === ojos[lejos].s) L.a.visible = false; if (ang > 0.5 && L.s !== ojos[lejos].s && c.lentesCerca) L.pat.visible = false; if (ang > 0.62 && L.s === ojos[lejos].s && c.lentesCerca) L.pat.visible = false; }   // (me-haces-precio r2: de 3/4 se ven los dos ojos)   // la ceja de atrás sobresalía de la silueta
   }
   poner({});

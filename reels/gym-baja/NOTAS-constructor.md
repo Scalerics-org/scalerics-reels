@@ -184,3 +184,68 @@ curva, `mordida`), con `ponerBananaU` (un punto del eje en un punto del mundo). 
 - Q5t: debajo de la tablet queda una franja con poco contenido. Las socias del montaje quedan cortadas por los bordes.
 - Los cortes se miraron cuadro por cuadro solo en la capa 3D (prev.mjs); la capa HTML, en la pasada cada 0,5 s
   (renders/snap/final1, h0/h24/h48/h72.png). No se renderizó el mp4.
+
+## Ronda 2 de corrección (01-12, constructor de la ronda 2; sobre revision-r2.md)
+**Duración nueva: 43,33 s** (antes 44,4). Cambios de tiempo: Q4 1,75 → 1,5 s (Q5 31,97 · Q5m 33,9 · Q5t 36,43 · Q5n
+37,58 · n9 37,66) · mordisco 39,88 (fin de n9 + 0,25) · `rotHora` 39,11 · corte a C 40,3 · m10 40,08 (arranca 0,22 s ANTES
+del corte, tapando el final del mordisco) · SOCIOS 40,38 · línea chica 41,43. **Cierre C = 3,03 s, tarjeta SOCIOS 2,95 s.**
+m10 rehecho desde 10-mauro-c con atempo 1,22 (3,05 s; procesar.sh tiene A10 1,22; "oyó:" igual al guion).
+### Director de arte
+- 1/2 (Q5, banana): ya no está pegada a la cara. Mientras habla la tiene BAJA, delante del pecho, apuntando hacia Mauro
+  (`Q5_QR`); recién después de "las siete" (muerde − 0,5 s) gira hacia la boca (`Q5_QB`, slerp) y muerde con la punta
+  DELANTE de los labios (cabeza local 0, 0,135, 0,37); después baja a ~55 %. Escala 1,75 → 1,6. En Q5m (plano de Mauro) no
+  se dibuja (asomaba cortada por el borde). Revisado a 1080 en 39,3/39,5/39,65/39,8/39,95/40,2 (renders/prev/r2h) y cada
+  0,5 s: ningún cruce con mejilla, nariz ni mentón.
+- 3/4 (boca y ojo de perfil), en personajes.js `ojoLejano`: de perfil (> ~55°) la boca se hunde 6 % en la cara y no se
+  abre (sin lengua ni interior); de espaldas (> ~86°) también se esconde el ojo de ADELANTE (antes asomaba como bulto por
+  el borde, P4a 13,5).
+- 3/5 (Q3l): replanteado. Nacho a la IZQUIERDA del 12 (NL −0,5, −0,98), de 3/4 de frente a cámara (giro 0,7); la negra
+  la suelta la DERECHA arriba del tacho (tacho en −0,76, −0,56, adelante a su derecha) y la amarilla la apoya la IZQUIERDA en
+  el 12. Cámara CQ3l nueva (0,62, 1,3, 1,72 → −0,32, 0,98, −0,95, fov 45). Sin brazos en escorzo ni perfiles.
+- 6 (P4c): cámara desde la derecha (0, 1,62, 2,8 → −0,22, 1,44, −0,25, fov 50): Mauro entero, el micrófono lejos de la
+  cara de Nacho, el cartel del mostrador fuera del cuadro.
+- 7 (P4a): la puerta del 12 abre a ~80° (antes 150°: se metía en el 11 y desaparecía; a 106° quedaba de canto) y la
+  cámara sale desde más a la izquierda (−0,9): se ve la puerta con su "12". La mano acompaña la puerta y después entra al
+  12 hacia la banana (Nacho 0,1 m más cerca: N12 x 0,4). La negra queda acostada sobre la toalla. La birome del mostrador
+  no se dibuja en P4a/P4b (asomaba abajo).
+- 8: la negra con menos vetas (umbrales del ruido), escala 1,65 en P4a, P4b y P4c (sin salto de escala), colgada más lejos
+  de la cabeza e inclinada hacia afuera (BAN_MANO −0,14, 1,26, −0,28).
+- 9: los "13 11" / "18 16" eran la costura entre dos cuadros de la hoja de contacto del revisor (verificado a 1080 en
+  6,2/6,3/6,4 del mp4 y de la capa 3D): no existen en el video. La chapa del 13 al abrirse se ve en perspectiva (sin cambio).
+- 10: las mochilas de los lockers (11, 13, 12) sin las tiras en arco (eran los "pinches verdes"); la cámara del montaje
+  mira más abajo (0,77 → 0,64) y la cuota es 14 % más chica: ya no tapa el 17 ni toca el borde de abajo. El brazo de la
+  socia a la izquierda en junio sigue (BAJA).
+- 11 (PP): el puño de Mauro queda casi fuera del cuadro (abajo a la derecha): la birome es más larga (2,1×) y la agarra
+  a 0,27 de la punta; se ve la birome escribiendo, no la "papa".
+- 13: sin manchas de sudor. · 14: la toalla de Mauro lisa, sin franjas ni flecos. · 15: el living más cerrado (fov 40).
+- 16: cierre 3,03 s / tarjeta 2,95 s; cámara CC más alta (0,8, 1,58, 2,4 → 0,2, 1,36, −0,3): sin las manos abajo; la
+  tarjeta SOCIOS baja a 1060 px (la boca de Mauro queda arriba de la tarjeta) y la línea chica a 1560.
+- 12 (mano izquierda de Mauro en Q1 y celular chico) y 17 (el rótulo de Q1c antes del corte, es a propósito desde la
+  ronda 1): sin cambios.
+### Guion y datos
+- 1: en Q5n, a "las siete" (n9 + 1,45 s) entra el rótulo "Nacho · Spinning / 18:00 → [7:00 ✓]" abajo a la derecha (sin
+  pisar el cartel ESTUDIO MAURO) hasta el corte, con pop. La voz no se regeneró ("de la mañana" alargaba ~0,5 s).
+- 2: "Nadie avisó que faltaba". · 4: descripcion.txt "te mandamos". · 6: línea chica "Asistencia y aviso al que deja de
+  venir · scalerics.com" (40 px, caja 980 de ancho). · 3 (el 12 vacío en el cierre): queda detrás de Mauro, no se ve.
+- 5 (portada): fondo limpio regenerado (la toalla nueva). El tamaño del `chica` lo fija herramientas/portada.mjs (≈97 px
+  contra 190 del `grande`) y el "SCALERICS" a y≈1660 también: son de la herramienta compartida, no se tocaron.
+### Sonido
+- 1: HUECO_K 0 → 0,27 (−2,7 dB de la cama en los tramos sin voz). Máximo sin voz con la cama: −24,5 → −28,1 LUFS.
+- 2: TECHO = −31 − ganancia final de la pasada anterior (ganancia.txt, 8,2; mínimo 8,5) − 2,5 de margen para efectos que se
+  pisan = −42; además el montaje (puerta −44, chirrido −47, cuota −43) y el panel (tics −48, dings −49/−44) más bajos.
+  Solo efectos (CAMA=−60): máximo por ventana de 0,5 s −29,4 LUFS (antes −27,3): donde se pisan 2-3 efectos todavía pasa
+  −31 por 1-1,6 dB; cada efecto suelto queda ≤ −31.
+- 3: cierre 3,03 s (atempo 1,22 + J-cut de 0,22 s). · 7: Q4 −0,25 s (tramo sin voz 26,1-32,0 → 6,0 s). · 8: el `else` del
+  mordisco fuera del comentario.
+- Mezcla (MEDIR=1): −14,0 LUFS, pico −2,5 dBFS, LRA 16,6 (sube por los huecos más bajos; paso10.sh usa LRA medido + 1);
+  voz-resto mínimo +13,5 LU (pareadas), criterio viejo +10,3; silencedetect: ninguno.
+- 4/5/6 (escuchar "me PAso", el tono de n1, n8 normalizada): sin cambios (no se escuchó).
+### Verificación
+`check --json`: ok, 0 errores. Snapshots con la capa HTML cada 0,5 s (renders/snap/r2pasa1, h0-h72) y 5 cuadros a 30 fps
+en los 10 cortes tocados (renders/snap/r2cortes): sin filtraciones entre planos. Capa 3D a 1080 en el mordisco
+(renders/prev/r2h). No se renderizó el mp4.
+### No resuelto / para mirar
+- Huecos con 2-3 efectos a la vez: −29,4/−30 LUFS (sonido 2, ver arriba).
+- La negra en P4b sigue siendo oscura y colgando del puño (menos vetas, más chica y lejos de la cara).
+- Q3l: el puño derecho queda apoyado en el borde del tacho después de soltar la negra.
+- Portada: tamaño del `chica` y "SCALERICS" de la herramienta compartida.
