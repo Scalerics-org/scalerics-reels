@@ -1,6 +1,6 @@
 {
- "t": 2.2,
- "chica": "Toda la casa.",
+ "t": 2.8,
+ "chica": "Sábado, 10:00.",
  "grande": "¿Me pasás presupuesto?",
  "sello": "CORRALONES",
  "acento": "#5ce611",
@@ -10,6 +10,6 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "Fondo limpio: P1 a 2,2 s, VER=portada LIMPIO=1 (Gustavo mira la lista que no termina, Mónica de 3/4 con la mano en la lista, la lista colgando del mostrador; cámara de VER=portada en assets/tres.js). Regenerar: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 2.2 renders/prev/por && cp renders/prev/por/t-002.20.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs. portada.mjs pide un mp4 aunque use el fondo limpio.",
+ "nota": "Fondo limpio (r2): P1 a 2,8 s con LIMPIO=1 VER=portada y la cámara -0.6,1.5,2.9 → -0.4,1.22,0.0 fov 50 (Gustavo entero con los ojos abiertos, Mónica de 3/4, la lista colgando). Regenerar: SINAUDIO=1 LIMPIO=1 VER=portada node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev2.mjs \"2.8@-0.6,1.5,2.9,-0.4,1.22,0.0,50\" renders/prev/por && cp renders/prev/por/t-00-2.80.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs. portada.mjs pide un mp4 aunque use el fondo limpio.",
  "sello_top": "330px"
 }

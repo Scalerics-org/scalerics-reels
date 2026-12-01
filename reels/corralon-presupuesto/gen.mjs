@@ -85,7 +85,7 @@ T.q5b = r2(T.q5i + 0.85); T.guarda = r2(T.q5b + 0.3); T.cierra = r2(T.q5b + 0.48
 T.c = T.q5b; T.g14 = r2(T.c + 0.06);
 const iCom = PAL.g14.findIndex((w) => /PRESUP/i.test(w.text ?? w.word ?? ""));
 T.palabra = r2(T.g14 + Math.max(0.3, (PAL.g14[iCom >= 0 ? iCom : 1].start ?? 0.4) - 0.05));
-const DUR = Math.ceil((Math.ceil((T.g14 + LEN.g14 + 0.1) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.g14 + LEN.g14 + 0.3) * 30) / 30) * 1e4) / 1e4;   // (r2) 0,3 s de aire después de "corralón"
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.9));
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -291,9 +291,9 @@ const ding = (t, techo = -39) => s("sfx/cero.mp3", t, 0, { techo });
 const toque = (t, techo = -38) => s("sfx/click-soft.mp3", t, 0, { techo });
 const tic = (t, techo = -41) => s("sfx/k-tick-1.wav", t, 0, { techo });
 const whoosh = (t, techo = -44) => s("sfx/whoosh-short.mp3", t, 0, { techo });
-const tecla = (t, techo = -43) => s("sfx/key-press.mp3", t, 0, { techo, dur: 0.15, fin: 0.05 });
+const tecla = (t, techo = -43) => s("sfx/key-press.mp3", t, 0, { desde: 0.1, techo, dur: 0.15, fin: 0.05 });
 const pasos = (a, b, techo = -44, cada = 0.3) => { for (let t = a, i = 0; t < b; t += cada, i++) s(`sfx/paso-${i % 5}.wav`, t, 0, { techo }); };
-const papel = (t, techo = -40, dur = 0.6) => s("sfx/papel.wav", t, 0, { techo, dur, fin: 0.12 });
+const papel = (t, techo = -40, dur = 0.6) => s("sfx/papel.wav", t, 0, { desde: 0.38, techo, dur, fin: 0.12 });   // (r2) el archivo tiene 0,4 s mudos al principio
 const ladrillo = (t, techo = -44, k = 0) => s(k % 2 ? "sfx/bsb-ladrillo2.wav" : "sfx/bsb-ladrillo.wav", t, 0, { techo, fin: 0.08 });   // ladrillo sobre la pila (BigSoundBank #1022, CC0)
 const calle = (a, b, techo = -44) => s("sfx/calle-tramo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.12, techo, lp: 2400 });
 // ---- parte 1 ----
@@ -323,7 +323,7 @@ papel(T.p3 + 0.3, -44, 1.2);
 voz("t3", T.t3, -1);
 voz("g4", T.g4, -1);
 // P4 · la calle: bip-bip de marcha atrás + diésel, los ladrillos que se apilan, los pasos de Mónica
-calle(T.p4, T.p6i, -42);
+calle(T.p4, r2(P1 + 0.05), -42);   // (r2) hasta el cartel: sin hueco en silencio digital antes del stinger
 s("sfx/bsb-marcha-atras.wav", T.p4 - 0.05, 0, { techo: -38, dur: 1.1, fin: 0.2 });
 s("sfx/bsb-camion.wav", T.p4, 0, { techo: -42, dur: r2(T.p5 - T.p4), fi: 0.1, fin: 0.4, lp: 900 });
 for (let t = T.p4 + 0.9 + 0.62, k = 0; t < T.p6i; t += 0.62, k++) ladrillo(t, t > T.p4p - 0.1 && t < T.p5 ? -40 : -46, k);   // en el ciclo del peón (cada 0,62 s)
@@ -338,17 +338,20 @@ s("sfx/k-tono.wav", T.g7 - 0.12, 0, { techo: -46, dur: 0.6, fin: 0.3, lp: 600 })
 voz("g7", T.g7, -1);
 // P6 · el remate del remate; el inserto del tablero; stinger al cartel
 voz("m8", T.m8, -1);
-whoosh(T.p6i - 0.05, -44); s("sfx/papel.wav", T.p6i + 0.1, 0, { techo: -42, dur: 0.4, fin: 0.1 });
+whoosh(T.p6i - 0.05, -44); s("sfx/papel.wav", T.p6i + 0.1, 0, { desde: 0.38, techo: -42, dur: 0.45, fin: 0.1 });
 s("sfx/glitch-1.mp3", T.p6i + 0.45, 0, { techo: -42, dur: 0.3, fin: 0.1 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -42 });
 s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -38, dur: 0.6, fin: 0.25 });
 s("voice/narrador.wav", P1 + 0.04, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.2), r2(P1 + 0.04 + LEN.nar + 0.3)]);
 s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -42, sinDuck: true, sinHueco: true });
-for (const d of [0.12, 0.4, 0.9, 1.4]) pop(P1 + d + 0.02, -46);
+for (const d of [0.02, 0.2, Number(process.env.MAS ?? 0.78)]) pop(P1 + d + 0.02, -44);   // (r2) un pop por palabra que entra ("Un", "seguimiento", "más tarde…")
 s("sfx/whoosh.mp3", P2 - 0.3, 0, { techo: -44 });
 // ---- parte 2 ----
-s("bgm/pizzicato-lleno.wav", P2, 0, { desde: 1.0, dur: r2(DUR - P2), fi: 0.4, fin: 0.5, techo: -38 });
+// (r2) el archivo dura 12,68 s: se acababa a P2 + 11,68 y la parte 2 quedaba sin música. Segunda vuelta con fundido cruzado
+{ const LL = r2(durWav("assets/bgm/pizzicato-lleno.wav") - 1.0), t2 = r2(P2 + LL - 0.35);
+  s("bgm/pizzicato-lleno.wav", P2, 0, { desde: 1.0, dur: LL, fi: 0.4, fin: 0.35, techo: -38 });
+  s("bgm/pizzicato-lleno.wav", t2, 0, { desde: 1.0, dur: r2(DUR - t2), fi: 0.35, fin: 0.5, techo: -38 }); }
 s("sfx/zumbido-largo.wav", P2, 0, { loop: true, desde: 3, dur: r2(T.q2 - P2), fi: 0.1, fin: 0.2, techo: -46, lp: 700 });
 // Q1 · el mismo audio de Mónica; el papel; la tablet: el toque, el tipeo, los renglones, el total, "Enviar"
 papel(P2 + 0.02, -40, 1.4); s("sfx/madera-golpe.wav", P2 + 1.05, 0, { techo: -46, dur: 0.3, fin: 0.08, lp: 1800 });
@@ -383,7 +386,7 @@ pasos(T.q5 + 0.2, T.q5g, -46, 0.3);
 voz("m5", T.m5b, -1);
 whoosh(T.q5g - 0.05, -48);
 voz("g13", T.g13, -1);
-whoosh(T.q5i - 0.04, -46); s("sfx/papel.wav", T.q5i + 0.08, 0, { techo: -44, dur: 0.4, fin: 0.1 }); ding(T.q5i + 0.3, -41);   // (r1) el inserto del tablero navy: "Aceptado ✓"
+whoosh(T.q5i - 0.04, -46); s("sfx/papel.wav", T.q5i + 0.08, 0, { desde: 0.38, techo: -44, dur: 0.45, fin: 0.1 }); ding(T.q5i + 0.3, -41);   // (r1) el inserto del tablero navy: "Aceptado ✓"
 // C · Gustavo a cámara: el camión descargando atrás, pop en PRESUPUESTO, la línea chica
 for (let t = T.q5 + 0.9 + 0.62 * Math.ceil((T.c - T.q5 - 0.9) / 0.62), k = 0; t < DUR - 0.3; t += 0.62, k++) ladrillo(t, -50, k);
 whoosh(T.c - 0.08, -46);

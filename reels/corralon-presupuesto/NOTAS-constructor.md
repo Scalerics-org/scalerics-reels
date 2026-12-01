@@ -141,3 +141,50 @@ Q5 38,38 · Q5g 40,81 · Q5i 42,52 · C 43,37.
   renders/corralon-presupuesto-final.mp4: 46,8 s, -14,0 LUFS integrado, pico -3,0 dBFS (true peak -3,2), ~4,5 Mbps.
   Hoja del final: renders/hoja.png (coincide con los snapshots). La portada no cambió (el fondo limpio usa la cámara de
   VER=portada, que no se tocó).
+
+## Corrección ronda 1 (revisiones de arte, guion y sonido) · 47,03 s
+Duración: **47,03 s** (antes 46,8: m11 sin atempo +0,05 s y 0,3 s de aire después de "corralón" en vez de 0,1).
+Planos nuevos/cambiados (s): Q5g 40,86 (Gustavo de frente, "Ya sé.") → **Q5h** 41,77 (por encima del hombro de Gustavo: su
+camión navy con MATERIALES GUSTAVO enfrente y Mónica, "Es mi camión.") · Q5i 42,57 · C 43,42.
+- Arte ALTA 1 (tarjeta sobre la boca): CC más abajo y más cerca, mirando a y 1,22: la cara queda en y ~200-800 y la boca
+  arriba de la tarjeta (top 1010).
+- Arte ALTA 2 (Tito deforme): CT a la altura de sus ojos y de 3/4 (cámara 0,25/1,5/-1,3; antes muy picada); Tito menos
+  inclinado (0,24 → 0,14), sin parpadeos. La cámara NO puede ir detrás de z -1,3 (la pared del fondo está en -1,6: en -1,6
+  quedaba adentro de la chapa y el primer 0,3 s del plano salía navy liso). En Q4 la tablet se corre a x -0,1 (tapaba la cara).
+- Arte ALTA 3 / guion 3 (rótulo "con otro"): CP4p más alta: el camión gris descargando entero detrás de los dos y la guía
+  termina en la caja del camión.
+- Arte 4/5 (P6i): cámara desde el asiento (fov 50) con el marco del parabrisas, el espejo retrovisor, el volante abajo a la
+  izquierda y dos relojes; la hoja más grande (0,54 m) y dentro del cuadro; la burbuja de m8 queda arriba en el mismo lugar
+  que en P6 (no salta).
+- Arte 6 (cinta en el mentón): el rollito más bajo y sin la punta suelta en P3; cuello de la camisa de Gustavo más alto (0,09).
+- Arte 7 (P2b vacío): cámara baja de frente: la cinta colgando hasta el piso y Gustavo con la lámpara.
+- Arte 8 (P4): cámara más baja/cerca (Mónica grande, el peón entero); bolsas del camión giradas (PORTLAND derecho); sin el
+  parpadeo del arranque del cruce; MID más lejos (en el corte Mónica entera).
+- Arte 9 (globo del celular): "Hola, Mónica. Te paso / el presupuesto / de la casa." en 3 renglones.
+- Arte 10: Q2c y Q3a con fondo de obra (cielo, muro de ladrillo, tierra, andamio) en vez del mostrador.
+- Arte 11: tilde de "Aceptado" medida (aire de ~0,3 em) en el panel, la tarjeta del chat y el sello de la hoja (sello con
+  margen interno parejo).
+- Arte 12: Q4 con la tablet entera en cuadro (a la izquierda de Tito).
+- Arte 13 / Q1g: cámara nueva desde la izquierda: la tablet "Nuevo presupuesto" en cuadro y el dedo de Gustavo hacia ella.
+- Arte 14 (Mónica Q3m): AMABLE en vez de FELIZ al hablar (labio pegado), plano más abierto, celular 1,35x delante de las
+  manos. El casco en la mano no se agregó.
+- Arte 15: la textura de la lista con la misma escala en los dos ejes (ancho 0,34 m, lienzo 512 x 4512): misma letra arriba
+  y colgando.
+- Arte 16 / portada: fondo limpio nuevo a 2,8 s (Gustavo entero con los ojos abiertos, Mónica de 3/4); chica "Sábado, 10:00.".
+- Guion 1 (nombre del camión): el nombre de la baranda más corto (2,1 m) y CQ5 centrado en él; en Q5 Mónica sale por delante
+  de la cabina 0,9 s después del corte (el nombre se lee limpio ~1 s).
+- Guion 2: "Es mi camión." con el camión en cuadro (Q5h).
+- Guion 5: "Primera entrega: mañana 8:00" (chat, tarjeta y hoja); la burbuja propia "Aceptado" en verde claro.
+- Guion 6: la hoja tachada dice "igual 1.260.000" (ganó por escribir, no por precio).
+- Bajas: lápiz de carpintero más largo y amarillo; elástico de la carpeta crema (el "tic verde"); el celular del Q2 entra
+  sin fundido (sin fantasma de 2 cuadros). Sin arreglar: letrero MATERIALES GUSTAVO tapado por la cabeza en P5/Q5g (bajo),
+  tiza bajo el globo en P3g (bajo), Q5b (sigue afuera), palabra PRESUPUESTO (se mantiene).
+- Sonido 1: la música de la parte 2 sigue con una segunda vuelta con fundido cruzado de 0,35 s (antes moría a 35,08 s).
+  Sonido 2: la calle hasta el cartel. 3: m11 sin atempo (STT: "Ay qué atentos"). 4: papel con desde 0,38 (y 0,45 s en los
+  insertos). 5: teclas con desde 0,1. 6: 0,3 s de cola. 8: un pop por palabra del cartel.
+- Mezcla (MEDIR=1): -14,1 LUFS, pico -3,4 dBFS, mediana voz-resto +24,3 LU, mínimo +6,7 LU (ventanas pareadas), huecos sin voz
+  máx -32,0 LUFS; silencedetect (-50 dB, 0,12 s): ningún silencio.
+- Pasadas: renders/prev/c1-c9 (capa 3D) y renders/snap/r2a (cada 0,5 s con la capa HTML). `check --json`: 0 errores.
+- Render (candado, `--workers 2`, SwiftShader): **22 min 32 s** para 47,03 s (capture 22 min 23 s); paso10.sh: 42 s.
+  renders/corralon-presupuesto-final.mp4: 47,08 s, -14,0 LUFS integrado, pico -3,2 dBFS (loudnorm TP -3,10). Hoja del final
+  renders/hoja.png coincide con los snapshots. Portada regenerada (fondo limpio nuevo, chica "Sábado, 10:00.").

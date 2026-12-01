@@ -17,7 +17,7 @@ tal   ${G7:-07-gustavo-b}   g7 "atempo=1.05"                 # Gustavo "Por lo m
 tal   ${M8:-08-monica-c}    m8 "atempo=1.05"                 # Mónica "¡Y gracias por tu presupuesto! Se lo pasé a él."
 tal   ${NAR:-09-narrador-b} narrador "atempo=1.05"           # Rasalgethi "Un seguimiento más tarde."
 tal   ${G10:-10-gustavo-a}  g10                              # Gustavo "Te lo armo ahora."
-tal   ${M11:-11-monica-c}   m11 "atempo=1.05"                # Mónica "¡Ay, qué atentos!"
+tal   ${M11:-11-monica-c}   m11                              # (r2 sin atempo: perdía el "qué") Mónica "¡Ay, qué atentos!"
 hueco ${G12:-12-gustavo-c}  g12 0.42 0.92 0.3 "atempo=1.07"  # Gustavo "Compró. Con un botón."
 hueco ${G13:-13-gustavo-a}  g13 0.55 0.93 0.32 "atempo=1.07" # Gustavo "Ya sé. Es mi camión."
 tal   ${G14:-14-gustavo-b}  g14 "atempo=1.18"                # Gustavo a cámara "Comentá PRESUPUESTO y te mando cómo funciona para tu corralón."
