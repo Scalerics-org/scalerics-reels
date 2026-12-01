@@ -75,13 +75,13 @@ T.q5 = r2(T.q4 + 1.5); /* (ronda 1) el panel 2,4 → 1,75 s; (ronda 2, sonido 7)
 T.q5m = r2(fin("n1b") + 0.02); T.m2b = r2(T.q5m + 0.08);
 T.q5t = r2(fin("m2b") + 0.04);
 T.q5n = r2(T.q5t + 1.15); /* (ronda 1, B21) la ficha 0,8 → 1,15 s */ T.n9 = r2(T.q5n + 0.08);
-T.muerde = r2(fin("n9") + 0.25); T.rotHora = r2(T.n9 + 1.45);   // (ronda 2, guion 1) "las siete" → la ficha dice 18:00 → 7:00
+T.muerde = r2(fin("n9") + 0.25); T.rotHora = r2(T.n9 + CORTE.n9[0]);   // (ronda 2, guion 1) "las siete" → la ficha dice 18:00 → 7:00
 // C · Mauro a cámara en la recepción, los lockers atrás (el 12 abierto y vacío): "Comentá SOCIOS…"
 // (ronda 2, sonido 3 / arte 16) el cierre ≤ 3 s: Mauro arranca "Comentá…" 0,22 s antes del corte, tapando el final del mordisco
 T.c = r2(T.muerde + 0.42); T.m10 = r2(T.c - 0.22);
 const iCom = PAL.m10.findIndex((w) => /SOCIOS/i.test(w.text ?? w.word ?? ""));
 T.palabra = r2(Math.max(T.c + 0.04, T.m10 + Math.max(0.2, (PAL.m10[iCom >= 0 ? iCom : 1].start ?? 0.4) - 0.1)));
-const DUR = Math.ceil((Math.ceil((T.m10 + LEN.m10 + 0.2) * 30) / 30) * 1e4) / 1e4;   // (ronda 1, C5) aire después de la última sílaba; (ronda 2) 0,44 → 0,2: el cierre ≤ 3 s
+const DUR = Math.ceil((Math.ceil((T.m10 + LEN.m10 + 0.15) * 30) / 30) * 1e4) / 1e4;   // (ronda 1, C5) aire después de la última sílaba; (ronda 2) 0,44 → 0,2: el cierre ≤ 3 s
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.9));
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -163,7 +163,7 @@ const CHIPS = [
   ["s02-chip", T.mes[1], T.mes[2], "Abril.", ""],
   ["s03-chip", T.mes[2], T.mes[3], "Mayo.", ""],
   ["s04-chip", T.mes[3], T.p3, "Junio.", "rojo"],
-  ["s05-chip", r2(T.q1 + 0.02), r2(T.q1c + 0.9), "Marzo.", ""],
+  ["s05-chip", r2(T.q1 - 0.1), r2(T.q1c + 0.9), "Marzo.", ""],   // (retoque final) entra con el iris, cuando el círculo ya llega a la esquina
   ["s06-chip", T.q3, T.q3c, "Martes, 18:00.", "verde"],
   ["s07-chip", T.q4, T.q5, "Junio.", "verde"],
   ["s08-chip", r2(T.q5 + 0.02), T.q5m, "Lunes, 18:50.", ""],
@@ -370,7 +370,7 @@ voz("n1", T.n1b, -1);
 voz("m2", T.m2b, -1);
 whoosh(T.q5t - 0.04, -48); toque(T.q5t - 0.02, -41); ding(T.q5t + 0.15, -40);
 voz("n9", T.n9, -1);
-if (fs.existsSync("assets/sfx/mordisco.wav")) s("sfx/mordisco.wav", T.muerde, 0, { techo: -37 });   // (ronda 1, C4) mordida real: BigSoundBank #1432, CC0 (fuentes.md)
+if (process.env.SINMORD) {} else if (fs.existsSync("assets/sfx/mordisco.wav")) s("sfx/mordisco.wav", T.muerde, 0, { techo: -41.2, techoPropio: true });   // (retoque final, sonido 1) excepción al TECHO global: con la cama hundida ~10 dB alrededor (abajo) sobresale y no pasa -31   // (ronda 1, C4) mordida real: BigSoundBank #1432, CC0 (fuentes.md)
 else { s("sfx/k-cloth_2.wav", T.muerde - 0.3, 0, { techo: -46, dur: 0.3, fin: 0.1 }); pop(T.muerde, -40); }   // (ronda 2, sonido 8) sin el archivo: un pop
 pop(T.rotHora - 0.02, -44);   // (ronda 2, guion 1) el rótulo "Spinning 18:00 → 7:00"
 // C · Mauro a cámara: pop en SOCIOS, la línea chica
@@ -391,6 +391,8 @@ const HUECO_K = Number(process.env.HUECO_K ?? 0.27);   // (ronda 2, sonido 1) -2
   for (const [a0, b0] of V) { const a = a0 + 0.2, b = b0 - 0.25; if (a > c + 0.25) libres.push([c, a]); c = Math.max(c, b); } if (DUR > c + 0.25) libres.push([c, DUR]);
   for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.05, b + 0.05, HUECO_K, 0.12])];
 }
+// (retoque final, sonido 1) la cama se hunde ~10 dB alrededor del mordisco (muerde -0,18 … +0,2): el mordisco sobresale
+for (const x of S) if (esCama(x[0]) && x[1] < T.muerde && x[1] + (x[3].dur ?? 99) > T.muerde) x[3].duck = [...(x[3].duck || []), [r2(T.muerde - 0.18), r2(T.muerde + 0.2), 0.68, 0.08]];
 // SFX: el archivo que no existe en assets falla acá, no en el render
 for (const x of S) if (!fs.existsSync(`assets/${x[0]}`)) throw new Error(`falta assets/${x[0]}`);
 
@@ -414,7 +416,7 @@ const PICO = Number(process.env.PICO ?? -19);
 // CAMA: la música y la calle suben CAMA dB sobre su techo (se oyen bajo la voz); los huecos sin voz se verifican con
 // medir-sfx.py (≤ -31)
 const CAMA = Number(process.env.CAMA ?? 2.5);
-const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, Math.min(o.techo ?? TECHO, TECHO) - 6 - L.M, (o.pico ?? PICO) - L.pk) + (esCama(f) ? CAMA : 0) + (o.extra ?? 0)); };
+const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, (o.techoPropio ? o.techo : Math.min(o.techo ?? TECHO, TECHO)) - 6 - L.M, (o.pico ?? PICO) - L.pk) + (esCama(f) ? CAMA : 0) + (o.extra ?? 0)); };
 function mezcla(lista, salida, dur) {
   const args = ["-y", "-loglevel", "error"];
   const filtros = [];

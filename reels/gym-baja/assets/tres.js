@@ -778,7 +778,7 @@ function dibujarInterfaz(t, pa) {
   if (pa === "Q3c") { const e = { k: q(bk(sg(t, T.q3c, T.q3c + 0.25)), 8) }; pintar(JSON.stringify(e), INS.Q3c, (x) => dibujarAsistencia(x, CW, CH, e)); }
   if (pa === "Q4") { const e = { filas: T.filasP.filter((f) => t >= f).length, vol: T.filasP.slice(0, 5).filter((f) => t >= f).length }; pintar(JSON.stringify(e), INS.Q4, (x) => dibujarPanel(x, TW, TH, e), TIW / TW, TIH / TH); }
   if (pa === "Q5t") pintar("ficha", INS.Q5t, (x) => dibujarFicha(x, TW, TH), TIW / TW, TIH / TH);
-  if (pa === "P2") { const i = T.mes.filter((m) => t >= m).length - 1; if (i >= 1) { const e = { mes: MESES[i], k: q(eo(sg(t, T.mes[i] + 0.04, T.mes[i] + 0.22)), 8) }; pintar(JSON.stringify(e), CUOTA, (x) => dibujarCuota(x, QW, QH, e)); } }
+  if (pa === "P2") { const i = T.mes.filter((m) => t >= m).length - 1; if (i >= 1) { const e = { mes: MESES[i], k: q(eo(sg(t, T.mes[i] - 0.3, T.mes[i] + 0.12)), 8) }; pintar(JSON.stringify(e), CUOTA, (x) => dibujarCuota(x, QW, QH, e)); } }   // (retoque final) la cuota: en el primer cuadro ya entra casi entera (antes salía cortada abajo)
 }
 // la tablet 3D del mostrador: en reposo; desde Q5t, la ficha de Nacho
 let cTab3 = "";
@@ -814,7 +814,7 @@ const GL = {
   rot3: crearRotulo([["3 cuotas pagas · 0 clases", "#efeee5", 62]], 62, ROJO),
   rotB: crearRotulo([["6 bajas × $ 1.900 =", "#efeee5", 58], ["$ 11.400 menos por mes", "#efeee5", 66]], 58, ROJO),
   rotA: crearRotulo([["Nadie avisó que faltaba", "#efeee5", 60]], 60, ROJO),   // (ronda 2, guion 2)
-  rotHora: crearRotulo([["Nacho · Spinning", null, 54], ["18:00 → [7:00 ✓]", null, 70]], 60),   // (ronda 2, guion 1) "las siete" son de la mañana
+  rotHora: crearRotulo([["Nacho · Spinning", null, 58], ["18:00 → [7:00 ✓]", null, 84]], 66),   // (ronda 2, guion 1) "las siete" son de la mañana
   rotQ1: crearRotulo([["A los [10 días] sin venir,", null, 58], ["te avisa", null, 58]], 58),
   rotQ1b: crearRotulo([["Con el mensaje listo:", null, 56], ["lo mandás con [un toque]", null, 56]], 56),
   rotQ3: crearRotulo([["La asistencia queda", null, 58], ["[registrada] al entrar", null, 58]], 58),
@@ -862,7 +862,7 @@ const N12 = { x: 0.4, z: -0.74 };   // (ronda 2) 0,1 más cerca del 12: la mano 
 const N4C = { x: 0.3, z: -0.5 };                               // (ronda 1, B7) Nacho en P4c: un paso hacia Mauro, para cerrar el plano
 const MB = { x: -0.72, z: 1.28 };                              // Mauro detrás del mostrador (Q1)
 const NQ = { x: 0.62, z: 0.3 };                                // Nacho frente al tótem del QR (Q3)
-const NL = { x: -0.5, z: -0.98 };                              // (ronda 2, arte 3-5) Nacho a la IZQUIERDA del 12, de 3/4 de frente a cámara (Q3l)
+const NL = { x: -0.5, z: -0.82 };                              // (ronda 2, arte 3-5) Nacho a la IZQUIERDA del 12, de 3/4 de frente a cámara (Q3l)
 const MC = { x: 0.4, z: -0.1 };                                 // Mauro a cámara (C)
 const MP = { x: -0.5, z: -0.02 };                               // Mauro en la punta del mostrador, con la planilla (pausa, P4c)
 const PL = { x: MP.x, z: 0.62 };                                // la planilla sobre el mostrador
@@ -873,7 +873,7 @@ const CM = (k) => L2([-0.2, 1.45, 2.8, 0.42, 1.2, 0.0, 44], [-0.18, 1.45, 2.68, 
 const CB = (k) => L2([-0.06, 1.58, 3.3, -0.06, 1.16, 0.0, 52], [-0.06, 1.57, 3.2, -0.06, 1.16, 0.0, 51.5], k);         // los dos y el 12 entre ambos
 const CN = (k) => L2([0.12, 1.5, 2.5, -0.6, 1.3, -0.05, 44], [0.1, 1.5, 2.4, -0.6, 1.3, -0.05, 43], k);    // Nacho (ronda 1, B6: más cerca y más arriba; el cartel del mostrador fuera)
 const CP2 = (k) => L2([L12.x, 1.2, 0.28, L12.x, 0.64, -1.3, 62], [L12.x, 1.2, 0.24, L12.x, 0.64, -1.3, 62], k);   // (ronda 2, arte 10) mira más abajo: los lockers suben y la cuota no tapa el 17   // (ronda 1, B4) los lockers con lente largo: el 12 y su candado en el centro
-const CPP = (k) => L2([PL.x, Y + 0.74, PL.z - 0.3, PL.x, Y, PL.z + 0.09, 50], [PL.x, Y + 0.7, PL.z - 0.28, PL.x, Y, PL.z + 0.09, 49], k);   // la planilla (punto de vista de Mauro)
+const CPP = (k) => L2([PL.x, Y + 0.56, PL.z - 0.15, PL.x, Y, PL.z + 0.05, 48], [PL.x, Y + 0.54, PL.z - 0.14, PL.x, Y, PL.z + 0.05, 47.5], k);   // la planilla (punto de vista de Mauro). (retoque final, arte 3) más cerca: la planilla llena el cuadro y la birome sale por abajo, sin la mano
 const CP4a = (k) => L2([-0.9, 1.42, 1.0, 0.2, 1.1, -1.3, 50], [-0.86, 1.42, 0.86, 0.2, 1.1, -1.3, 48], eo(k));   // (ronda 2, arte 7) desde más a la izquierda: la puerta abierta del 12 se ve de frente              // el locker 12 se abre
 const CP4b = (k) => L2([-0.3, 1.38, 1.3, 0.19, 1.1, -0.5, 44], [-0.28, 1.38, 1.2, 0.19, 1.1, -0.5, 43], k);                     // la banana
 const CP4c = (k) => L2([0.0, 1.62, 2.8, -0.22, 1.44, -0.25, 50], [0.0, 1.62, 2.73, -0.22, 1.44, -0.25, 49.5], k);   // (ronda 2, arte 6) desde la derecha: Mauro entero, el micrófono lejos de Nacho y el cartel del mostrador fuera   // (ronda 2, arte 6) desde la derecha: Mauro entero y su micrófono lejos de la cara de Nacho             // (ronda 1, B7) los dos, cerrado
@@ -882,7 +882,7 @@ const CQ2 = (k) => L2([40.24, 1.3, 2.75, 39.92, 1.12, -0.4, 40], [40.22, 1.3, 2.
 const CQ2b = (k) => L2([40.12, 1.25, 2.7, 39.9, 1.2, -0.4, 40], [40.1, 1.25, 2.58, 39.9, 1.2, -0.4, 39], k);
 const CQ3 = (k) => L2([0.8, 1.35, 3.3, 0.94, 1.05, 0.4, 44], [0.8, 1.35, 3.18, 0.94, 1.05, 0.4, 43], k);                     // (ronda 1, B9) Nacho entero y el tótem del QR
 const CQ3l = (k) => L2([0.62, 1.3, 1.72, -0.32, 0.98, -0.95, 45], [0.6, 1.3, 1.62, -0.32, 0.98, -0.95, 44], k);   // (ronda 2) de 3/4 de frente: el 12, Nacho y el tacho   // (ronda 1, B8) el locker 12, el tacho entero y Nacho de perfil
-const CC = (k) => L2([0.8, 1.58, 2.4, 0.2, 1.36, -0.3, 40], [0.8, 1.58, 2.32, 0.2, 1.36, -0.3, 39.5], k);   // (ronda 2, arte 16) más arriba: sin las manos abajo; el 12 abierto a la izquierda                           // el cierre (ronda 1, B23: sin los pies)
+const CC = (k) => L2([0.8, 1.58, 2.4, 0.24, 1.36, -0.3, 42.5], [0.8, 1.58, 2.32, 0.24, 1.36, -0.3, 42], k);   // (ronda 2, arte 16) más arriba: sin las manos abajo; el 12 abierto a la izquierda                           // el cierre (ronda 1, B23: sin los pies)
 const PLANOS = [];
 function armarPlanos() {
   const P = (n, a, b, f) => PLANOS.push([n, a, f ? [[a, ...f(0)], [b, ...f(1)]] : null]);
@@ -1046,8 +1046,8 @@ function poseNacho(t, pa) {
 }
 // Q3l (ronda 1, B8): el tacho entero en cuadro, a la izquierda y delante del 12; la banana negra sale de la mano izquierda
 // (la del lado de la cámara) y cae en arco; la amarilla la apoya la derecha en el piso del 12
-const TACHO_P = V3(-0.76, 0, -0.56);   // (ronda 2) a la derecha y adelante de Nacho (izquierda del cuadro)
-const Q3L_MANO = V3(-0.72, 1.02, -0.56);                             // la mano (derecha) que suelta la banana negra, arriba del tacho
+const TACHO_P = V3(-0.84, 0, -0.4);   // (ronda 2) a la derecha y adelante de Nacho (izquierda del cuadro)
+const Q3L_MANO = V3(-0.8, 1.02, -0.4);                             // la mano (derecha) que suelta la banana negra, arriba del tacho
 const Q3L_ESTANTE = V3(L12.x + 0.02, LK.y0 + LK.h + 0.014 + 0.07, ZL - 0.09);   // dónde queda la amarilla (el medio de la banana)
 // Q5: la banana a medio pelar en el puño izquierdo de Nacho, parada sobre el mostrador; la sube y la muerde
 // (ronda 2, arte 1-2) mientras habla la tiene BAJA, delante del pecho y apuntando hacia Mauro (lejos de la cara); recién
@@ -1078,7 +1078,7 @@ function poseNachoG(t, pa) {
     // Q3l · de perfil junto al 12 (ronda 1, B8): suelta la banana negra con la izquierda (cae en arco al tacho) y con la
     // derecha apoya la amarilla en el piso del locker; retira el brazo
     const p = poseEn(t, [
-      [0, { x: NL.x, z: NL.z, giro: 0.7, inclina: 0.05, ...aC(-0.2, 0.2), ...ASCO, ...BRAZOS.costado }],
+      [0, { x: NL.x, z: NL.z, giro: 0.7, inclina: 0.12, ...aC(-0.2, 0.2), ...ASCO, ...BRAZOS.costado }],
       [T.clonc + 0.14, { ...aC(0.15, 0.12), ...SONRIE }, 0.2],
       [T.deja + 0.32, { ...aC(0.15, 0.02), ...FELIZ }, 0.22],
     ]);
@@ -1109,12 +1109,12 @@ function poseNachoG(t, pa) {
     if (sube > 0) {
       nachoG.poner(p); nachoG.raiz.updateMatrixWorld(true);
       // la punta, apenas delante de los labios (0,36 delante del centro de la boca: no entra en la cara)
-      const M = nachoG.cabeza.localToWorld(V3(0.0, 0.135, 0.37));
+      const M = nachoG.cabeza.localToWorld(V3(-0.07, 0.12, 0.3));   // (retoque final, arte 1) la punta EN la boca abierta (a 0,37 se veía a la derecha de la boca, metida en el cachete)
       const off = banEje(Q5_BAN.ut).sub(banEje(Q5_BAN.u)).multiplyScalar(Q5_BAN.s).applyQuaternion(Q5_QB);
       manoA(nachoG, p, M.sub(off).add(V3(0, 0.085, 0)), sube, "I");   // +0,085: el puño está 0,085 arriba del punto donde agarra
     }
     p.t = t; bocaVoz(p, t, T.n1b, ENV.n1, 0.55); bocaVoz(p, t, T.n9, ENV.n9, 0.55);
-    if (t >= T.muerde - 0.2 && t < T.muerde) p.boca.abierta = Math.max(p.boca.abierta, 0.85 * sg(t, T.muerde - 0.2, T.muerde - 0.06));
+    if (t >= T.muerde - 0.2 && t < T.muerde + 0.05) p.boca.abierta = Math.max(p.boca.abierta, 0.85 * sg(t, T.muerde - 0.2, T.muerde - 0.06));
     return p;
   }
   const p = poseEn(t, [[0, { x: LEJOS.x + 2, z: LEJOS.z, giro: 0, ...BRAZOS.costado }]]); p.t = t; return p;
@@ -1177,7 +1177,7 @@ function ponerObjetos(t, pa) {
   for (const n of [11, 13]) { const ab = i >= 0 && Object.values(EN_LOCKER[i]).includes(n); abrirPuerta(n, ab ? eo(sg(t, T.mes[i] + 0.02, T.mes[i] + 0.24)) : 0); }
   abrirPuerta(7, 0); abrirPuerta(17, 0);
   const abre12 = !p2 ? (t >= T.p4 ? eio(sg(t, T.abre + 0.1, T.abre + 0.52)) : 0) : (t >= T.q3l && t < T.q4) || t >= T.c ? 1 : 0;
-  PUERTAS[12].rotation.y = -1.4 * abre12;   // (ronda 2, arte 7) ~80°: la cara de la puerta (con su 12) queda a la vista de P4a (a 150° se metía en el 11; a 106° quedaba de canto)
+  PUERTAS[12].rotation.y = -(pa === "Q3l" ? 2.62 : 1.4) * abre12;   // (retoque final) en Q3l abierta del todo: a 80° cruzaba la mano de Nacho y el candado verde le quedaba en el pecho   // (ronda 2, arte 7) ~80°: la cara de la puerta (con su 12) queda a la vista de P4a (a 150° se metía en el 11; a 106° quedaba de canto)
   // (ronda 1, B14) el candado no desaparece: se abre (el cuerpo baja y gira colgado del arco) y queda en la puerta
   { const kc = !p2 ? (t >= T.p4 ? eio(sg(t, T.p4 + 0.02, T.abre + 0.08)) : 0) : abre12, cu = PUERTAS[12].userData.candadoCuerpo; cu.position.y = 0.03 - 0.022 * kc; cu.rotation.z = -0.6 * kc; }
   const en12 = (!p2 && t >= T.p4 && t < T.p4b) || (p2 && t >= T.q3l && t < T.q4);
@@ -1303,7 +1303,8 @@ function renderAt(tIn) {
     if (pa === "P1" || pa === "Q5") etapas("n1", pa === "P1" ? T.n1 : T.n1b, 410, 515, boca(nac), 1);
     if (pa === "P1m" || pa === "Q5m") etapas("m2", pa === "P1m" ? T.m2 : T.m2b, 540, 400, boca(mauro), 1);
     if (pa === "P1n") etapas("n3", T.n3, 380, 440, boca(nacho), 1);
-    if (pa === "Q5n") { etapas("n9", T.n9, 380, 440, boca(nachoG), 1); if (t >= T.rotHora) ponerGlobo(GL.rotHora, 770, 1735, ent(T.rotHora), null, 2); }
+    if (pa === "Q5n") { if (t < T.m10) etapas("n9", T.n9, 380, 440, boca(nachoG), 1);   // (retoque final) cuando habla Mauro, fuera la burbuja de Nacho
+      if (t >= T.rotHora) ponerGlobo(GL.rotHora, 540, 185, ent(T.rotHora), null, 2); }
     if (pa === "P2" && t >= T.rot3) { ponerGlobo(GL.rot3, 540, 330, ent(T.rot3), null, 1); }
     if (pa === "P3") etapas("m4", T.m4, 540, 400, boca(mauro), 1);
     if (pa === "P3n") etapas("n5", T.n5, 540, 400, boca(nacho), 1);

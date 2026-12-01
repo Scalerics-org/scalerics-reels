@@ -249,3 +249,32 @@ en los 10 cortes tocados (renders/snap/r2cortes): sin filtraciones entre planos.
 - La negra en P4b sigue siendo oscura y colgando del puño (menos vetas, más chica y lejos de la cara).
 - Q3l: el puño derecho queda apoyado en el borde del tacho después de soltar la negra.
 - Portada: tamaño del `chica` y "SCALERICS" de la herramienta compartida.
+
+## Retoque final (01-12, sobre revision-r3.md)
+**Duración: 43,30 s.** Cierre C 40,3-43,3 = **3,00 s** (aire final 0,2 → 0,15 s).
+- Arte 1 (mordisco 39,8-40,0): la punta va a la boca ABIERTA (cabeza local −0,07, 0,12, 0,30; antes 0, 0,135, 0,37 quedaba a la
+  derecha de la boca, metida en el cachete) y la boca queda abierta hasta muerde + 0,05. Revisado a 1080 en 39,75/39,82/
+  39,88/39,95/40,02 (renders/prev/r3b): la pulpa entra en la boca, las tiras de cáscara quedan delante de la cara.
+- Arte 2 (sacar la banana/pelarla): no se hizo. Pelarla en cuadro pide animar la cáscara, y cambiar de entera a pelada
+  durante la subida se vería como un salto. Sigue a medio pelar desde Q5, baja, lejos de la cara.
+- Arte 3 (planilla): cámara CPP más cerca y más cenital (0,56 sobre la mesada, 0,15 delante; fov 48). La planilla llena el
+  cuadro y la birome sale por abajo, sin la mano. El borde navy de arriba quedó en una franja finita (antes, 3 cuadros
+  con una banda grande).
+- Sonido 1 (mordisco): `techoPropio` (excepción al TECHO global, techo −41,2) y la cama se hunde −10 dB entre muerde −0,18
+  y +0,2. Mordisco −33,1 dB RMS contra la cama −42,9 sin él (+9,8 dB). Ventanas de 0,5 s ≤ −31,3 LUFS (39,58-40,08).
+  `SINMORD=1 node gen.mjs` arma la mezcla sin el mordisco, para medir.
+- Sonido 3/4: cierre 3,00 s. La burbuja de n9 se esconde cuando arranca m10 (40,08).
+- Guion 1: el rótulo "Nacho · Spinning / 18:00 → 7:00 ✓" entra con "Me paso" (n9 + 0,9 = 38,56), más grande (58/84 px).
+  Va ARRIBA, centrado, encima de la burbuja (abajo pisaba el cartel ESTUDIO MAURO).
+- BAJA:
+  - El chip "Marzo." de Q1 entra a P2 − 0,1, con el iris, cuando el círculo ya llega a la esquina.
+  - La cuota del montaje ya entra casi entera en su primer cuadro.
+  - El headset de Mauro en el cierre ya no toca el borde (CC fov 42,5, mira 0,04 más a la derecha).
+  - La "mota verde" de 30,25-30,45 era el candado de la puerta del 12 abierta a 80°, que además cruzaba la mano de Nacho. En
+    Q3l la puerta abre del todo (150°) y Nacho está 0,16 más adelante (NL z −0,82), inclinado 0,12. El tacho está en
+    (−0,84, −0,4).
+- Mezcla (MEDIR=1): −14,0 LUFS, pico −2,5 dBFS, LRA 16,6. Voz contra resto: mínimo +13,5 LU. Máximo sin voz −28,1 (la cama).
+- `check --json`: ok, 0 errores. Snapshots en renders/snap/r3pasa, r3pasb y r3pasc. El fondo de la portada (P1 a 3,0 s) no
+  cambió: no se regeneró.
+- No tocados: el resto de los BAJA de arte 4-12 (continuidad P1 → plano de dos, la banana negra en 13,6-14,0, el control
+  remoto, "PASÁ TU CELULAR" a 25 px), sonido 2/5/6/7 y guion 2.
