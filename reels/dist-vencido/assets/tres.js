@@ -1049,10 +1049,10 @@ const CAM_R = (k) => dc([1.0, 1.5, ZJ - lerp(1.55, 1.47, k), RP4.x + 0.02, 1.36,
 const CAM_P5 = (k) => dc([lerp(4.2, 4.1, k), 1.0, -3.42, 0.6, 1.25, -3.44, 58]);
 // (ronda 3) P5/Q5n: arranca cerrado en Nico (las galletitas fuera de cuadro) y con "atrás hay otro." la cámara abre y gira hacia el
 // pallet del fondo: la etiqueta se revela con la frase, no antes
-const CAM_P5N = dc([3.9, 1.3, -2.68, 1.4, 1.32, -2.88, 43]);   /* (retoque) Nico sin tocar los bordes */
+const CAM_P5N = dc([3.9, 1.3, -2.8, 1.4, 1.32, -2.96, 45]);   /* (retoque 2) Nico con margen a los dos lados; la etiqueta del fondo fuera de cuadro hasta el reveal */   /* (retoque) Nico sin tocar los bordes */
 const camP5 = (a, rev, b) => [[a, ...CAM_P5N], [r2(rev - 0.12), ...lerpV(CAM_P5N, CAM_P5(0), 0.04)], [r2(rev + 0.4), ...CAM_P5(0.4)], [b, ...CAM_P5(1)]];
 const CAM_ESP = (k) => dc([2.3, 1.6, lerp(-4.0, -3.8, k), 1.72, 1.2, 1.0, 46]);
-const CAM_Q1 = (k) => dc([lerp(5.7, 5.6, k), 1.3, lerp(6.0, 6.1, k), 3.25, 1.1, 8.72, 49]);   // (ronda 3) más cerca: menos pared vacía
+const CAM_Q1 = (k) => dc([lerp(5.7, 5.6, k), 1.3, lerp(6.0, 6.1, k), 3.4, 1.1, 8.8, 49]);   // (ronda 3) más cerca: menos pared vacía
 const CAM_Q2B = (k) => dc([lerp(5.0, 4.9, k), 1.6, lerp(7.5, 7.3, k), 0.42, 1.12, 3.0, 45]);
 const CAM_Q4C = (k) => dc([lerp(2.75, 2.65, k), 1.5, ZJ + 1.0, 0.2, 0.55, ZJ, 46]);
 const CAM_G = (k) => [40.38 + lerp(0.02, 0, k), 1.5, lerp(0.3, 0.22, k), 40.45, 1.52, GRA.z, 40];
@@ -1146,7 +1146,7 @@ function poseRuben(t, pa, cp) {
     return pr;
   }
   if (pa === "C") {
-    Object.assign(pr, { x: DX + RC.x, z: RC.z, giro: giroA(DX + RC.x, RC.z, cp[0], cp[2]), manoI: [0.22, 0.44, 0.38], codoI: [1, -0.5, -0.2], ...CARA.sonrisa, ojos: { x: 0, y: 0.02, abiertos: 0.97, feliz: 0.25 }, cejas: { alto: 0.2, ang: 0, asim: 0.3 }, boca: { sonrisa: 0.5, abierta: 0, ancho: 1.05 } });
+    Object.assign(pr, { x: DX + RC.x, z: RC.z, giro: giroA(DX + RC.x, RC.z, cp[0], cp[2]), manoI: [0.29, -0.08, 0.06], codoI: [1, 0.2, -0.2],   /* (retoque 2) el brazo al costado, sin mate */ ...CARA.sonrisa, ojos: { x: 0, y: 0.02, abiertos: 0.97, feliz: 0.25 }, cejas: { alto: 0.2, ang: 0, asim: 0.3 }, boca: { sonrisa: 0.5, abierta: 0, ancho: 1.05 } });
     pr.cabeza = { giro: 0, asiente: 0.03, ladea: 0.03 }; bocaVoz(pr, t, T.r13, ENV.r13, 0.6); return pr;
   }
   // frente al pallet del fondo (P4, P4r, Q3d, Q3r)
@@ -1299,7 +1299,7 @@ function renderAt(tIn) {
       const n = pa !== "Q4c" || t < T.c8 ? 18 : t < T.c0 ? 8 : 0;
       resto.visible = true; resto.position.set(DX, 0, ZJ);
       // (ronda 1) las cajas salen deslizando hacia el pasillo y achicándose (0,26 s por tanda); el pallet vacío queda
-      resto.userData.cajas.forEach((c, i) => { const t0 = (i < 10 ? T.c8 : T.c0) - 0.22 + (i < 10 ? i : i - 10) * 0.006, u = pa === "Q4c" ? eio(sg(t, t0, t0 + 0.2)) : 0; /* (ronda 3) la tanda termina justo cuando cambia el contador */ c.visible = u < 0.72; c.position.copy(c.userData.p0); c.position.y += 0.55 * u; c.position.x += 0.15 * u; c.scale.setScalar(1 - u); });   // (ronda 3) suben y se achican hacia arriba: ya no se hunden entre las tablas
+      resto.userData.cajas.forEach((c, i) => { const t0 = (i < 10 ? T.c8 : T.c0) - 0.22 + (i < 10 ? i : i - 10) * 0.006, u = pa === "Q4c" ? eio(sg(t, t0, t0 + 0.2)) : 0; /* (ronda 3) la tanda termina justo cuando cambia el contador */ c.visible = u < 0.6; c.position.copy(c.userData.p0); c.position.y += 0.55 * u; c.position.x += 0.15 * u; c.scale.setScalar(1 - 0.4 * u);   /* (retoque 2) se van sin llegar a miniatura */ });   // (ronda 3) suben y se achican hacia arriba: ya no se hunden entre las tablas
       { const u = pa === "Q4c" ? sg(t, T.c8 - 0.22, T.c8 - 0.06) : 0; resto.userData.et.visible = u < 1; resto.userData.et.scale.setScalar(1 - u); } dibujarEt(resto.userData.et, eti("jul", "verde"));
       ponerEst(galLimpio, 0, ZG, GALV);
     } else {
@@ -1308,7 +1308,7 @@ function renderAt(tIn) {
     }
     // (ronda 2) la etiqueta de las galletitas sucias no se ve hasta P5 (no adelanta el remate del remate); la de las limpias,
     // solo en octubre; en P4/Q3d y Q2b se esconden las etiquetas vecinas que quedaban cortadas detrás de un personaje o del borde
-    galSucio.userData.et.visible = pa === "P5"; galLimpio.userData.et.visible = epoca === "oct";
+    galSucio.userData.et.visible = pa === "P5" && t >= T.n6 + CORTE.n6 - 0.1; galLimpio.userData.et.visible = epoca === "oct" && (pa !== "Q5n" || t >= T.n6b + CORTE.n6 - 0.1);   // (retoque 2) ni un filo de la etiqueta antes de "atrás hay otro."
     for (const e of EST) e.userData.et.visible = true;
     if (pa === "P4" || pa === "Q3d") EST[2].userData.et.visible = false;
     if (pa === "Q2b") EST[0].userData.et.visible = false;
@@ -1342,7 +1342,7 @@ function renderAt(tIn) {
         const ag = pa === "Q3r" ? V3(0.012, -0.112, -0.02) : V3(0, -0.075, -0.015);   // (ronda 1) en Q3r la mano más abajo: no tapa "Enviada ✓"
         pr.manoD = celEnMano(celR, ruben, mira, loc, 0, ag); pr.codoD = [-1, -0.6, -0.2]; ruben.poner(pr); celEnMano(celR, ruben, mira, loc, 0, ag);
       }
-      ponerMate(so, pr);
+      if (pa === "C") mate.visible = false; else ponerMate(so, pr);   // (retoque 2) en el cierre sin mate: asomaba al costado de la tarjeta
     }
   }
   // ---- la rotisería: Graciela con el celular ----
@@ -1446,6 +1446,7 @@ function renderAt(tIn) {
     }
     if (pa === "Q5r") di("r12", ruben, T.r12, T.q5g);
   }
+  reloj.visible = pa !== "Q5";   // (retoque 2) el reloj de pared asomaba como medialuna navy en el borde al entrar a Q5
   ponerLuces(lugar); scene.background = new THREE.Color(FONDO[lugar]);
   rellenoR.visible = lugar === "dep" && (pa === "P4r" || pa === "Q3r");
   renderer.render(scene, camera);

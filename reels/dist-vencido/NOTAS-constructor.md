@@ -323,3 +323,13 @@ Q4c, Q2i). `check --json`: 0 errores. Duración y audio sin cambios (45,5 s). No
 5. BAJA: P5/Q5n arrancan con fov 43 (Nico sin tocar bordes); Q1 fov 49; el monitor de Q5 llena 0,78-0,86 (no toca los bordes);
    en Q4c las cajas se ocultan a 0,28 de su escala (sin miniaturas flotando); en Q2i el celular más chico (0,49) y la burbuja a y
    270 (no pisa la esquina). Q3d entra con la cámara nueva de P4.
+
+## Retoque final 2 (01-12, sobre renders/qa5/arte)
+Verificación: renders/prev/ret4 (capa 3D en P5, Q5n, Q1, Q4c, la entrada a Q5 y el cierre) y renders/snap/ret5-ret6 (con la capa
+HTML). `check --json`: 0 errores. Duración y audio sin cambios (45,5 s). Sin render ni commits.
+1. P5/Q5n: la cámara cerrada de arranque (CAM_P5N) más abierta (fov 45) y centrada en Nico: hombros, brazos y pelo con margen a los
+   dos lados. Además, las etiquetas de las galletitas (la sucia en P5, la verde en Q5n) se muestran recién 0,1 s antes de "atrás hay
+   otro." (antes asomaba un filo en el borde derecho).
+2. Entrada a Q5: la medialuna navy era el reloj de pared de la oficina asomando por el borde: el reloj no se ve en Q5.
+3. BAJA: Q4c, las cajas se van al 60 % de su recorrido y achicadas solo hasta el 76 % (sin miniaturas en vuelo) · Q1, la cámara mira
+   más hacia Nico (más margen a la izquierda) · cierre, Rubén sin mate y con el brazo al costado: nada asoma junto a la tarjeta.
