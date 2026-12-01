@@ -1,0 +1,14 @@
+{
+ "t": 9.3,
+ "chica": "El pallet del fondo.",
+ "grande": "Venció en octubre.",
+ "sello": "DISTRIBUIDORAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "Fondo limpio: P4 a 9,3 s con LIMPIO=1 y la cámara 224.95,1.2,-2.85 → 220.6,0.45,-2.85 fov 47 (Rubén con el mate y Nico a los lados del pallet con la telaraña, la etiqueta 12 OCT en rojo y el sello VENCIDO). Regenerar: SINAUDIO=1 LIMPIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev2.mjs \"9.3@224.95,1.2,-2.85,220.6,0.45,-2.85,47\" renders/prev/por && cp renders/prev/por/t-00-9.30.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs. portada.mjs pide un mp4 aunque use el fondo limpio (se generó con un mp4 negro de 1 s puesto y borrado en renders/)."
+}
