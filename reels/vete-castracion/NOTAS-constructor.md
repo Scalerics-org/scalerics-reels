@@ -225,3 +225,34 @@ sin las dos versiones. Sin tocar: N2 (ring del montaje), N6, N8, N9.
 - Render r2: 20,5 min (1436 cuadros, --workers 2, SwiftShader; el primero de esta ronda también 20,5 min, rehecho por las
   burbujas del cuadro 0). paso10.sh (1,2 min) → renders/vete-castracion-final.mp4: 47,87 s, -14,1 LUFS, pico -5,8 dBFS
   (TP -6,5). Hoja: renders/hoja.png. Previews de esta ronda: renders/prev/ (a*, b*, q5, por*).
+
+## Corrección final tras la ronda 3 (revision-arte-r3, revision-sonido-r3, revision-guion-r3) · 47,37 s
+Parte 1 0-21,25 · cartel 21,25-23,57 · parte 2 + cierre 23,57-47,37 (50,2 %) · P4b 16,08 · Q4b 35,25 · Q5 39,83 · ladra
+42,62 · risa 42,84 · C 43,72 · tarjeta "Comentá AVISOS" 44,36-47,37 (3,0 s; antes 3,21) · línea chica 44,75.
+Arte:
+- M1 Inés apoya el auricular adentro del collar y lo SUELTA (la mano sale en 0,26 s, todavía en el general P4); P4b entra
+  después (oreja + 0,3), así que en el primer plano y la portada el teléfono queda solo, con "VERO" a la vista.
+- M2 la franja rayada era z-fighting: la cara de adelante de las paredes del pasillo (detrás del vano a la recepción) era
+  coplanar con la pared de la sala. Ahora empiezan detrás del espesor de la pared.
+- M3 Q4b: cámara 0,2 m más a la izquierda y más cerrada (fov 60), Inés ya saliendo cuando entra el plano y parando más
+  adentro, Bruno 0,25 m más a la izquierda: los dos enteros con aire.
+- M5 14:00: Bruno hundido pero con la cara a cámara (asiente 0,22, ojos a media asta) toda la línea; push-in más corto.
+- M6 Q1b: Vero 0,35 m a la derecha (en un paño libre del vidrio), el celular levantado al costado de la cara; la burbuja
+  más a la izquierda tapa el cartel.
+- M4 (mitad inferior de la recepción): sin tocar.
+- Portada regenerada (sin guante, sin franja); mismo encuadre y sello a 350 px.
+Sonido:
+- M1 risa de Vero (partes/17-vero-risa.txt, Gemini Leda por pedido del coordinador, 0,70 s, assets/voice/v17.wav) en
+  ladra + 0,22, con la boca de Vero; el cierre entra después de la risa.
+- B1 piso de sala con assets/sfx/zumbido-lazo.wav (zumbido.wav 1,1-7,9 s, sin el arranque mudo ni el hueco interno) en loop
+  en los cuatro tramos. B5 ladrido a -31,4 (techo). Ronquido del remate a -31,2 (con el piso pasaba -31).
+- B3 el cuarto pop del cartel con "más tarde…". B4 cola 0,1 s: tarjeta 3,0 s.
+- Mezcla: -14,0 LUFS, pico -5,6 dBFS, voz ≥ +14,2 LU (pareadas; 8,1 con el criterio viejo), mediana 30,8; sin voz ≤ -31,4.
+Guion: B1 Pancho "Ingresó ✓" hasta que Coco pasa a Despertando (una cirugía a la vez) · B2 desde las 17:00 la tablet
+muestra a Toto "Listo" y "Aviso a Vero enviado · Listo".
+Duración (pedido 6): parte 1 -0,36 s (toma del auricular 0,14 s antes, contraplano 0,88 s, chips del montaje 0,05 s más
+cortos) para compensar el primer plano que ahora entra más tarde; total 47,87 → 47,37.
+- Render final: 20,7 min (1421 cuadros, --workers 2, SwiftShader); paso10.sh 1,2 min → renders/vete-castracion-final.mp4:
+  47,37 s, -14,1 LUFS, pico -5,6 dBFS (TP -6,5). Pasada de cuadros cada 0,5 s (renders/qa-c3/h0, h32, h64) y cuadro por
+  cuadro en P4→P4b, Q4→Q4b y Q1i→Q1b (renders/qa-c3/cuts.png): sin guante en el primer plano, sin franja, sin saltos.
+  Queda: "Vero." (2,4-3,2 s) con el borde de arriba pegado al cartel VETERINARIAS; M4 sin tocar.

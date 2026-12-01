@@ -23,3 +23,4 @@ v 14-bruno-b     b14                   # Bruno "Nadie."
 v 15-bruno-d     b15                   # Bruno "Preguntale a él."
 v 16-ines-a      i16 "atempo=1.2"      # Inés "Comentá AVISOS y te mando cómo funciona para tu veterinaria."
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
+ffmpeg -loglevel error -y -i partes/tomas/17-risa-Leda.wav -af "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,areverse" -ar 48000 -ac 1 assets/voice/v17.wav   # (r3) la risa de Vero en el remate (Gemini Leda, pedido del coordinador)

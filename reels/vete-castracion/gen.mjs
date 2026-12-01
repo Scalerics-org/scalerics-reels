@@ -22,7 +22,7 @@ const durWav = (f) => r2(Number(execSync(`ffprobe -v error -show_entries format=
 // hablar con él." · i7 Inés "Está anestesiado." · b8 "Dice que no importa." · v9 "¡Ay, mi amor!" (P4 teléfono, Q3
 // altavoz) · b10 "Ahora el de Coco." (P5 y Q4) · nar · v12 "¡Ay, mirá! ¡Ya entró!" · i13 "Bruno, ¿llamó alguien?" · b14
 // "Nadie." · b15 "Preguntale a él." · i16 "Comentá AVISOS y te mando cómo funciona para tu veterinaria."
-const VOCES = ["v1", "b2", "b3", "b4", "b5", "b6", "i7", "b8", "v9", "b10", "v12", "i13", "b14", "b15", "i16"];
+const VOCES = ["v1", "b2", "b3", "b4", "b5", "b6", "i7", "b8", "v9", "b10", "v12", "i13", "b14", "b15", "i16", "v17"];
 const LEN = Object.fromEntries([...VOCES, "nar"].map((v) => [v, durWav(`assets/voice/${v === "nar" ? "narrador" : v}.wav`)]));
 const RONQ = durWav("assets/sfx/ronquido.wav"), RONQ2 = r2(durWav("assets/sfx/ronquido2.wav") / 1.19);
 const T = {};
@@ -34,8 +34,8 @@ T.ring0 = 0.0; T.atiende = 0.3; T.v1 = 0.55;
 T.gira = r2(T.v1 + LEN.v1 - 0.05); T.b2 = r2(T.v1 + LEN.v1 + 0.15);
 T.p1b = r2(T.b2 + LEN.b2 - 0.2); T.saluda = r2(T.p1b + 0.05);
 // P2 · el montaje en el mismo encuadre, un ring por chip: 10:30 · 12:00 · 14:00 (la señora de Luna se va)
-const CHIP = (t0, len) => ({ ini: t0, ring: r2(t0 + 0.0), atiende: r2(t0 + 0.2), voz: r2(t0 + 0.3), fin: r2(t0 + 0.34 + len + 0.1) });
-T.p2a = r2(T.p1b + 0.95); /* (r2) el contraplano dura ~0,95 s */ const A = CHIP(T.p2a, LEN.b3); T.p2b = A.fin; const B = CHIP(T.p2b, LEN.b4); T.p2c = B.fin; const Cc = CHIP(T.p2c, LEN.b5);
+const CHIP = (t0, len) => ({ ini: t0, ring: r2(t0 + 0.0), atiende: r2(t0 + 0.2), voz: r2(t0 + 0.3), fin: r2(t0 + 0.34 + len + 0.05) });
+T.p2a = r2(T.p1b + 0.88); /* (r2) el contraplano dura ~0,9 s */ const A = CHIP(T.p2a, LEN.b3); T.p2b = A.fin; const B = CHIP(T.p2b, LEN.b4); T.p2c = B.fin; const Cc = CHIP(T.p2c, LEN.b5);
 T.mont = [A, B, Cc]; T.b3 = A.voz; T.b4 = B.voz; T.b5 = Cc.voz;
 T.seVa = r2(T.p2c + 0.25); T.campana = r2(T.p2c + 1.35);
 // P3 · 15:30, la sala de recuperación: Toto dormido con el collar, Coco al lado, Inés de cirugía; Bruno se asoma ·
@@ -46,8 +46,8 @@ T.p3c = r2(T.i7 + LEN.i7 + 0.08); T.b8 = r2(T.p3c + 0.06);
 // P4 · la pausa (Inés mira a Bruno; los rótulos del costo) · toma el inalámbrico y se lo apoya en la oreja a Toto · P4b
 // primer plano: Toto RONCA · del teléfono, finito: "¡Ay, mi amor!"
 T.p4 = r2(T.b8 + LEN.b8 + 0.05); T.rot = [r2(T.p4 + 0.15), r2(T.p4 + 0.4)];
-T.toma = r2(T.p4 + 0.86); T.oreja = r2(T.toma + 0.4);
-T.p4b = r2(T.oreja - 0.15); T.ronca = r2(T.oreja + 0.25); T.v9 = r2(T.ronca + RONQ + 0.05);   // (r1) el ronquido entero y solo antes de "¡Ay, mi amor!"
+T.toma = r2(T.p4 + 0.72); T.oreja = r2(T.toma + 0.4);
+T.p4b = r2(T.oreja + 0.3); T.ronca = r2(T.oreja + 0.35);   /* (r3) el primer plano entra cuando Inés ya soltó el auricular */ T.v9 = r2(T.ronca + RONQ + 0.05);   // (r1) el ronquido entero y solo antes de "¡Ay, mi amor!"
 // P5 · el remate del remate: el teléfono vuelve a sonar en la mano de Inés · inserto de la pantallita "PAPÁ DE COCO" · P5b
 // Bruno: "Ahora el de Coco." · Inés mira a Coco, que ronca también · stinger
 T.ring5 = r2(T.v9 + LEN.v9 + 0.15); T.p5 = r2(T.ring5 - 0.05); T.p5i = r2(T.ring5 + 0.25);
@@ -83,8 +83,8 @@ T.q5i = r2(T.atendidas + 0.5); T.listo = r2(T.q5i + 0.2);
 T.q5 = r2(T.q5i + 0.98); T.campana2 = r2(T.q5 + 0.0); T.entraV = [T.q5, r2(T.q5 + 0.75)]; T.v1b = r2(T.q5 + 0.7);
 T.b15 = r2(T.v1b + LEN.v1 + 0.1); T.trota = [r2(T.b15 + 0.2), r2(T.b15 + 1.0)]; T.ladra = r2(T.trota[1] + 0.1);   // (r2) trota más rápido
 // C · Inés a cámara (sin gorro): "Comentá AVISOS…"
-T.c = r2(T.ladra + 1.1); T.i16 = r2(T.c + 0.08); T.palabraR = r2(T.i16 + 0.6);   // (r2) el remate se sostiene 1,1 s (Toto sentado, "¡Guau!", Vero se ríe)
-const DUR = Math.ceil((Math.ceil((T.i16 + LEN.i16 + 0.35) * 30) / 30) * 1e4) / 1e4;   // (r2) 0,35 s de cola después de la voz
+T.risa = r2(T.ladra + 0.22); T.c = r2(Math.max(T.ladra + 1.0, T.risa + LEN.v17 + 0.12)); T.i16 = r2(T.c + 0.08); T.palabraR = r2(T.i16 + 0.6);   // (r2) el remate se sostiene 1,1 s (Toto sentado, "¡Guau!", Vero se ríe)
+const DUR = Math.ceil((Math.ceil((T.i16 + LEN.i16 + 0.1) * 30) / 30) * 1e4) / 1e4;   // (r2) 0,35 s de cola después de la voz
 T.cierre = r2(T.palabraR + 0.35);   // (r1) la línea chica entra con la tarjeta (~2,5 s)
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -275,9 +275,9 @@ const atender = (t, techo = -42) => s("sfx/k-tono.wav", t, 0, { techo, desde: 0.
 const ronquido = (f, t, techo = -33, o = {}) => s(`sfx/${f}.wav`, t, 0, { libre: true, techo, pico: -8, ...o });
 const chipS = (t) => { tic(t, -37, 0); whoosh(t, -44); };
 // ---- parte 1 ----
-s("sfx/zumbido.wav", 0, 0, { dur: r2(T.p3), fi: 0.05, fin: 0.2, techo: -52, lp: 900 });   // el tubo de la recepción, muy bajo
+s("sfx/zumbido-lazo.wav", 0, 0, { loop: true, dur: r2(T.p3), fi: 0.05, fin: 0.2, techo: -52, lp: 900 });   // el tubo de la recepción, muy bajo
 s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(P1 + 0.05), fin: 0.3, techo: -36, duck: [[T.p4 - 0.1, T.ring5, 0.5], [T.p2a, T.p3, 0.3]] });
-s("sfx/zumbido.wav", T.p3, 0, { dur: r2(P1 - T.p3), fi: 0.1, fin: 0.2, techo: -47, lp: 700 });   // (r1) el piso de la sala: la pausa no queda en silencio digital   // la música baja en la pausa y vuelve con el ring
+s("sfx/zumbido-lazo.wav", T.p3, 0, { loop: true, dur: r2(P1 - T.p3), fi: 0.1, fin: 0.2, techo: -47, lp: 700 });   // (r1) el piso de la sala: la pausa no queda en silencio digital   // la música baja en la pausa y vuelve con el ring
 // P1 · el ring, atender, la voz por teléfono, "Vero. Te estoy viendo.", Toto mueve la cola, Vero saluda
 ring(T.ring0, -33, 0.42); atender(T.atiende);
 voz("v1", T.v1, -5, TELF);
@@ -297,7 +297,7 @@ voz("b8", T.b8, -1);
 // P4 · la pausa: pop por rótulo; el guante que toma el teléfono; el ronquido; "¡Ay, mi amor!" por teléfono
 T.rot.forEach((t) => pop(t, -44));
 s("sfx/k-cloth_1.wav", T.toma - 0.05, 0, { techo: -42, dur: 0.35, fin: 0.1 });
-ronquido("ronquido", T.ronca, -30.5);
+ronquido("ronquido", T.ronca, -31.2);   // (r3) con el piso de sala en loop pasaba el techo
 voz("v9", T.v9, -5, TELF);
 // P5 · el ring en la mano de Inés, el inserto, "Ahora el de Coco.", Coco ronca (el mismo más agudo y más bajo), stinger
 ring(T.ring5, -32, 1.0); whoosh(T.p5i, -46);
@@ -308,12 +308,12 @@ s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -46 });
 s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -42, dur: 0.6, fin: 0.25 });
 s("voice/narrador.wav", P1 + 0.05, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.05 + LEN.nar + 0.45)]);
 s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.3, fin: 0.3, techo: -46, sinDuck: true });
-for (const d of [0.12, 0.4, 0.75, 1.0]) pop(P1 + d + 0.02, -44);
+for (const d of [0.12, 0.4, 0.75, 1.38]) pop(P1 + d + 0.02, -44);   // (r3) el cuarto con "más tarde…"
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
 s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.9, fin: 0.8, techo: -36, duck: [[T.q2i, T.q3, 0.35], [T.giraN, T.q5, 0.35]] });
-s("sfx/zumbido.wav", P2, 0, { dur: r2(T.q3 - P2), fi: 0.1, fin: 0.2, techo: -52, lp: 900 });
-s("sfx/zumbido.wav", T.q3, 0, { dur: r2(DUR - T.q3), fi: 0.1, fin: 0.3, techo: -54, lp: 900 });   // (r2) piso de sala hasta el final: sin huecos de silencio digital
+s("sfx/zumbido-lazo.wav", P2, 0, { loop: true, dur: r2(T.q3 - P2), fi: 0.1, fin: 0.2, techo: -52, lp: 900 });
+s("sfx/zumbido-lazo.wav", T.q3, 0, { loop: true, dur: r2(DUR - T.q3), fi: 0.1, fin: 0.3, techo: -54, lp: 900 });   // (r2) piso de sala hasta el final: sin huecos de silencio digital
 // Q1 · la foto (obturador), el envío, el celular de Vero, el aviso, "¡Ay, mirá!…", el pulgar
 s("sfx/k-switch-3.wav", T.foto, 0, { techo: -35 }); toque(T.envia, -36); s("sfx/whoosh-short.mp3", T.envia + 0.05, 0, { techo: -48, vel: 1.3 });
 noti(T.vibra1 + 0.15, -36.5);
@@ -343,7 +343,8 @@ s("sfx/campanita.wav", T.campana2, 0, { techo: -36 }); pasos(T.entraV[0] + 0.1, 
 voz("v1", T.v1b, -1, { hp: 150, lp: 7000 });   // (r1) pasabanda suave: se entiende "Toto"
 voz("b15", T.b15, -1);
 s("sfx/k-creak.wav", T.trota[0] - 0.1, 0, { techo: -46 }); unas(T.trota[0], T.trota[1], 9, -42);
-s("sfx/ladrido-golden_fs146343_1.wav", T.ladra, 0, { techo: -34, pico: -10 });
+s("sfx/ladrido-golden_fs146343_1.wav", T.ladra, 0, { techo: -31.4, pico: -10 });   // (r3) al techo (-31)
+voz("v17", T.risa, -1);   // (r3) la risa de Vero en el remate
 // C · Inés a cámara: pop con la tarjeta y la línea chica
 whoosh(T.c, -46);
 voz("i16", T.i16, -1);
