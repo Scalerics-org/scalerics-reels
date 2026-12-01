@@ -366,7 +366,7 @@ const qrT = lienzo(600, 800, (x, w, h) => {
 // derecha de Mauro, fuera de cuadro en todos los planos del mostrador; solo se ve en Q3
 const QR = new THREE.Group(); scene.add(QR);
 { const w = 0.27, h = 0.36;
-  QR.add(mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.03, 28), M.navy3, 0, 0.015, 0)); QR.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.92, 12), M.acero, 0, 0.48, 0));
+  QR.add(mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.03, 28), M.navy3, 0, 0.015, 0)); QR.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.92, 12), M.acero, 0, 0.47, -0.045));   // (retoque final 2) el caño DETRÁS del cartel: antes lo atravesaba y cortaba "Estudio Mauro"
   const p = new THREE.Group(); p.position.y = 0.9; p.rotation.x = -0.16; QR.add(p); p.add(caja(w + 0.04, h + 0.04, 0.02, M.navy3, 0, h / 2, 0, 0.01)); p.add(plano(w, h, qrT, 0, h / 2, 0.0115, true)); sombras(QR); }
 const QR_P = V3(1.3, 0, 0.5), QR_ESC = 1.12, QR_GIRO = -0.85;
 QR.position.copy(QR_P); QR.rotation.y = QR_GIRO; QR.scale.setScalar(QR_ESC);
@@ -814,7 +814,7 @@ const GL = {
   rot3: crearRotulo([["3 cuotas pagas · 0 clases", "#efeee5", 62]], 62, ROJO),
   rotB: crearRotulo([["6 bajas × $ 1.900 =", "#efeee5", 58], ["$ 11.400 menos por mes", "#efeee5", 66]], 58, ROJO),
   rotA: crearRotulo([["Nadie avisó que faltaba", "#efeee5", 60]], 60, ROJO),   // (ronda 2, guion 2)
-  rotHora: crearRotulo([["Nacho · Spinning", null, 58], ["18:00 → [7:00 ✓]", null, 84]], 66),   // (ronda 2, guion 1) "las siete" son de la mañana
+  rotHora: crearRotulo([["Nacho · Spinning", null, 52], ["18:00 → [7:00 ✓]", null, 76]], 60),   // (ronda 2, guion 1) "las siete" son de la mañana
   rotQ1: crearRotulo([["A los [10 días] sin venir,", null, 58], ["te avisa", null, 58]], 58),
   rotQ1b: crearRotulo([["Con el mensaje listo:", null, 56], ["lo mandás con [un toque]", null, 56]], 56),
   rotQ3: crearRotulo([["La asistencia queda", null, 58], ["[registrada] al entrar", null, 58]], 58),
@@ -1211,7 +1211,7 @@ function ponerObjetos(t, pa) {
   BAN_A.visible = p2 && t >= T.q3l && t < T.q4;
   if (BAN_A.visible) {
     const f = nachoG.mano("I").localToWorld(V3(0, -0.085, 0)), u = eio(sg(t, T.deja - 0.14, T.deja));
-    ponerBananaU(BAN_A, 0.5, f.lerp(Q3L_ESTANTE, u), 1.65, 0, lerp(0.9, 0.12, u), lerp(1.0, 0, u));   // (ronda 2) parada en la mano, lejos del pecho
+    ponerBananaU(BAN_A, 0.5, f.lerp(Q3L_ESTANTE, u), 1.65, 0, lerp(0.9, 0.12, u), lerp(1.45, 0, u));   // (ronda 2) parada en la mano, lejos del pecho
   }
   // ---- la banana a medio pelar de Q5 (B10): en el puño izquierdo de Nacho desde el primer cuadro; después del mordisco, mordida ----
   { const enQ5 = p2 && t >= T.q5 && t < T.c, mord = t >= T.muerde + 0.02;
@@ -1241,7 +1241,7 @@ function ponerObjetos(t, pa) {
       else { const a = manoMundo(nacho, "I", new THREE.Vector3()), b = manoMundo(nacho, "D", new THREE.Vector3()); CEL_N.position.copy(a.add(b).multiplyScalar(0.5)).add(V3(0, 0.08, 0.05)); CEL_N.rotation.set(-0.5, 0.05, 0); }
     } else { CEL_N.position.copy(nachoG.mano("D").localToWorld(V3(0, -0.09, 0))).add(V3(0.045, 0.05, 0.0)); CEL_N.rotation.set(-0.32, -0.62, 0, "YXZ"); }   // (ronda 1, B9) la pantalla hacia Nacho y un poco a cámara; el dorso al QR
   }
-  CONTROL.visible = p2 && t >= T.q2 && t < T.q3;
+  CONTROL.visible = false;   // (retoque final 2) en el puño se leía como una ranura negra (agujero de la mano)
   if (CONTROL.visible) { enManoDe(CONTROL, nacho, "D", V3(0, 0.0, 0.05)); CONTROL.rotation.set(0.2, 0.3, 0); }
   TACHO.position.copy(TACHO_P); TACHO.visible = pa === "Q3l";   // (ronda 1) el tacho, solo en Q3l: en el montaje y en P4a asomaba cortado por el borde
   ponerReloj(...(p2 ? (t < T.q2 ? [11, 20] : t < T.q4 ? [18, 0] : t < T.c ? [18, 50] : [18, 52]) : [18, 50]));
@@ -1303,9 +1303,9 @@ function renderAt(tIn) {
     if (pa === "P1" || pa === "Q5") etapas("n1", pa === "P1" ? T.n1 : T.n1b, 410, 515, boca(nac), 1);
     if (pa === "P1m" || pa === "Q5m") etapas("m2", pa === "P1m" ? T.m2 : T.m2b, 540, 400, boca(mauro), 1);
     if (pa === "P1n") etapas("n3", T.n3, 380, 440, boca(nacho), 1);
-    if (pa === "Q5n") { if (t < T.m10) etapas("n9", T.n9, 380, 440, boca(nachoG), 1);   // (retoque final) cuando habla Mauro, fuera la burbuja de Nacho
-      if (t >= T.rotHora) ponerGlobo(GL.rotHora, 540, 185, ent(T.rotHora), null, 2); }
-    if (pa === "P2" && t >= T.rot3) { ponerGlobo(GL.rot3, 540, 330, ent(T.rot3), null, 1); }
+    if (pa === "Q5n") { if (t < T.m10) etapas("n9", T.n9, 380, 472, boca(nachoG), 1);   // (retoque final) cuando habla Mauro, fuera la burbuja de Nacho
+      if (t >= T.rotHora) ponerGlobo(GL.rotHora, 540, 150, ent(T.rotHora), null, 2); }
+    if (pa === "P2" && t >= T.rot3) { ponerGlobo(GL.rot3, 540, 262, ent(T.rot3), null, 1); }
     if (pa === "P3") etapas("m4", T.m4, 540, 400, boca(mauro), 1);
     if (pa === "P3n") etapas("n5", T.n5, 540, 400, boca(nacho), 1);
     if (pa === "PP") { if (t >= T.rotB) ponerGlobo(GL.rotB, 540, 300, ent(T.rotB), null, 1); if (t >= T.rotA) ponerGlobo(GL.rotA, 540, 478, ent(T.rotA), null, 2); }   // (ronda 1, B5) los dos rótulos arriba: abajo pisaban la mano

@@ -278,3 +278,14 @@ en los 10 cortes tocados (renders/snap/r2cortes): sin filtraciones entre planos.
   cambió: no se regeneró.
 - No tocados: el resto de los BAJA de arte 4-12 (continuidad P1 → plano de dos, la banana negra en 13,6-14,0, el control
   remoto, "PASÁ TU CELULAR" a 25 px), sonido 2/5/6/7 y guion 2.
+
+## Retoque final 2 (01-12, sobre renders/qa4/arte/)
+- 1 (Q2, 22,25-26,0): la "ranura negra" del puño era el control remoto en la mano derecha. Ya no se dibuja.
+- 2 (Q3, 27,12-27,85): el caño del atril del QR pasa 0,045 m detrás del cartel. Antes lo atravesaba y cortaba "Estudio Mauro".
+- 3 (38,56-40,08): rótulo "18:00 → 7:00 ✓" a 52/76 px, centrado en y 150. La burbuja de n9 bajó a y 472. Quedan ~45 px
+  de aire entre los dos (sombra incluida, ≥ 20).
+- BAJA:
+  - "3 cuotas pagas" sube a y 262 y deja libre la chapa del 12 (queda ~25 px debajo del chip "Junio.").
+  - En Q3l la amarilla se sostiene parada (rz 1,45): el cabo ya no se mete en la remera.
+  - No tocados: la cola de las burbujas de Nacho sobre el pelo, la cola de "Dale." y el micrófono bajo la tarjeta del cierre.
+- Duración igual (43,30 s), mezcla sin cambios. `check --json`: ok, 0 errores. Snapshots en renders/snap/r4pasa y r4pasb.
