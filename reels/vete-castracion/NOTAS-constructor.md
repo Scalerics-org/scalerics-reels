@@ -179,3 +179,49 @@ Duración: Q4i afuera, chips y pausas apretados para compensar b5/b6 sin atempo 
   -6,6 dBTP. Snapshots cada 0,5 s: renders/snap/pasa5; cortes tocados: renders/snap/r1a, r1b, r1c.
 - Portada r1: fondo limpio a 16,9 s con cámara propia alta (ver portada.json): Inés con gorro mirando a cámara, el
   guante que sostiene el auricular en la oreja de Toto, el collar de 3/4; sello a 230 px (sobre el gorro).
+
+## Ronda 2 de corrección (revision-arte-r2, revision-guion-r2, revision-sonido-r2) · 47,87 s
+Parte 1 0-21,51 · cartel 21,51-23,83 · parte 2 + cierre 23,83-47,87 (50,2 %) · Q5 40,09 · "¡Guau!" 42,88 · C 43,98 ·
+tarjeta desde ~44,6 (sobre "AVISOS") · línea chica 45,01. check: ok, 0 errores. Mezcla: -14,0 LUFS, pico -5,6 dBFS, voz ≥
++11,8 LU sobre el resto (mediana 30,0), huecos sin voz ≤ -31,0.
+Arte:
+- A1 (ALTA) remate: Toto sentado 0,7 m a la izquierda de Vero (TOTO_Q5 = VX - 0,08), el cuerpo hacia ella y la cara de
+  vuelta a cámara (se ve adentro del collar), boca abierta al ladrar + burbuja "¡Guau!" arriba de Toto; Vero de 3/4 a
+  cámara, la cabeza hacia Toto, boca abierta riéndose, cejas arriba (ang 0). Trota más rápido (0,8 s) y el plano se
+  sostiene 1,1 s después del ladrido (T.c = ladra + 1,1). Cámara KQ5 de frente (los dos lado a lado, sin encimarse).
+- A2 (ALTA) ronquido: collar isabelino NUEVO (más largo y ancho: pasa la nariz, contiene las orejas; crema opaco con el
+  borde de afuera verde de marca): de frente es el embudo con la cara adentro, ya no una lupa. Toto con la cabeza girada
+  a cámara (giro -0,95) y ladeo 0,25; orejas paradas al 62 % mientras duerme con el collar (atravesaban el cono). El
+  auricular va apoyado contra la pared de ADENTRO del cono en la oreja (enConoToto, sin atravesar nada), navy sobre crema,
+  lejos del borde verde; el guante lo agarra de la punta. Cámara KTO nueva (alta, de frente): Toto, el teléfono, el guante
+  y la cara de Inés.
+- A3 (ALTA) portada: fondo limpio nuevo (P4b con el collar nuevo, cámara alejada y corrida a la derecha: el sujeto en la
+  mitad de arriba, a la derecha del sello), sello a 350 px (dentro del recorte 4:5) sobre la puerta, sin tapar el gorro;
+  sin antena cerca de la cara de Inés.
+- M4 Bruno agarra el auricular de la punta (se ve el teléfono arriba del puño), boca menos abierta en el montaje. Cuello: no.
+- M5 cartel VETERINARIA INÉS más chico y a la izquierda (entero en P1/P2/Q1; oculto en el cierre, donde quedaba cortado
+  arriba); pizarra más adentro (entera en P1/P2a/P2b; en el push-in de las 14:00 se corta un poco a la izquierda).
+- M6 cuadro 0: cámara K0 más cerca y más baja (personajes más grandes); el frente del mostrador sigue abajo.
+- M7 contraplano P1b 0,95 s (antes 0,53), sin el chip, Vero saluda con la MANO ABIERTA (palma y dedos nuevos), cejas
+  arriba. El celular en la oreja derecha sigue sin verse desde ese ángulo.
+- M8 general de la sala (KR) más cerca y bajo: Bruno, Inés y Toto grandes; "QUI" del vinilo sigue asomando al borde.
+- M9 Inés de cirugía: gorro de TELA estampada (huellitas crema sobre verde, abullonado, sin ala: dobladillo fino),
+  barbijo celeste plano con pliegues y tiras; en P3b la cara casi a cámara (no se lee bizca).
+- M10 inserto PAPÁ DE COCO con la mano enguantada de Inés (palma, dedos por delante, pulgar y la manga verde).
+- M11 P5b: cámara corrida, QUIRÓFANO entero.
+- M12 Q1b: "¡Ay, mirá! ¡Ya entró!" arriba de todo, cola a Vero: no tapa a Toto.
+- M13 Q4b: cámara KQ4B más cerrada y centrada; Inés se detiene más adentro: Inés y Bruno enteros. Guante: sin cambios.
+- M14 Vero: cejas arriba sin ceño (cocina, P1b, la puerta y el remate).
+- B18 el ícono ▶/pausa del video va en la esquina (no tapa la cara). Cierre: collar al 80 % y Toto más a la derecha (no
+  tapa a Inés). Sin tocar: B15 burbujas con hueco, B16 señora, B17 hombro, B19 panel, B20, B21 huella, B22 aro.
+Guion: G-M3 collar (ver A2) · G2 el "34" se ve 0,6 s (aparece con "Nadie." y gira a 0) · G3 = A3 · G4 rótulo
+"Llamadas de dueños" · G6 cartel (M5). Sin tocar: G5 "Consultas atendidas" sin la señora, G7 duración (47,9 s: +1 s por
+el remate sostenido, el contraplano y la cola).
+Sonido: N1 la burbuja de b5 revela cada palabra cuando se oye (Sí 0 · Dormido +0,97 · Todavía +2,14) · N3 k-tono sin los
+0,08 s mudos · N4 piso de sala (zumbido -54) de Q3 al final · N5 0,35 s de cola después de "veterinaria" · N7 fuentes.md
+sin las dos versiones. Sin tocar: N2 (ring del montaje), N6, N8, N9.
+- Burbujas del cuadro 0 (vistas en el render): "¿Cómo está Toto?" baja al frente del mostrador (cola al teléfono; llena la
+  mitad de abajo) y "Vero. Te estoy viendo." queda debajo del cartel VETERINARIAS sin tapar a Toto.
+- Render r2: 20,5 min (1436 cuadros, --workers 2, SwiftShader; el primero de esta ronda también 20,5 min, rehecho por las
+  burbujas del cuadro 0). paso10.sh (1,2 min) → renders/vete-castracion-final.mp4: 47,87 s, -14,1 LUFS, pico -5,8 dBFS
+  (TP -6,5). Hoja: renders/hoja.png. Previews de esta ronda: renders/prev/ (a*, b*, q5, por*).

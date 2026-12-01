@@ -10,6 +10,6 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "Fondo limpio: portada-src/fondo-limpio.png = P4b a 16,9 s con LIMPIO=1 y cámara propia (VER=\"cam:81.0,2.35,1.15,79.98,0.45,-0.75,58\" node gen.mjs, después volver a correr SINAUDIO=1 node gen.mjs): Toto dormido con el collar, el auricular en la oreja agarrado por el guante de Inés, Inés de gorro mirando a cámara.",
- "sello_top": "230px"
+ "nota": "Fondo limpio (r2): portada-src/fondo-limpio.png = P4b a 16,9 s, solo la capa 3D con LIMPIO=1: LIMPIO=1 SINAUDIO=1 node gen.mjs; FULL=1 node prev.mjs \"16.9\" <dir> \"81.1,2.6,2.7,79.5,0.5,-0.6,48\" (después SINAUDIO=1 node gen.mjs). Toto dormido adentro del collar con el auricular en la oreja, el guante, Inés de gorro mirando a cámara; el sujeto a la derecha del sello (350 px, dentro del recorte 4:5).",
+ "sello_top": "350px"
 }

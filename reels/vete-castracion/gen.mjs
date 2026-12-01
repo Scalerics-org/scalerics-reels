@@ -35,7 +35,7 @@ T.gira = r2(T.v1 + LEN.v1 - 0.05); T.b2 = r2(T.v1 + LEN.v1 + 0.15);
 T.p1b = r2(T.b2 + LEN.b2 - 0.2); T.saluda = r2(T.p1b + 0.05);
 // P2 · el montaje en el mismo encuadre, un ring por chip: 10:30 · 12:00 · 14:00 (la señora de Luna se va)
 const CHIP = (t0, len) => ({ ini: t0, ring: r2(t0 + 0.0), atiende: r2(t0 + 0.2), voz: r2(t0 + 0.3), fin: r2(t0 + 0.34 + len + 0.1) });
-T.p2a = r2(T.p1b + 0.52); const A = CHIP(T.p2a, LEN.b3); T.p2b = A.fin; const B = CHIP(T.p2b, LEN.b4); T.p2c = B.fin; const Cc = CHIP(T.p2c, LEN.b5);
+T.p2a = r2(T.p1b + 0.95); /* (r2) el contraplano dura ~0,95 s */ const A = CHIP(T.p2a, LEN.b3); T.p2b = A.fin; const B = CHIP(T.p2b, LEN.b4); T.p2c = B.fin; const Cc = CHIP(T.p2c, LEN.b5);
 T.mont = [A, B, Cc]; T.b3 = A.voz; T.b4 = B.voz; T.b5 = Cc.voz;
 T.seVa = r2(T.p2c + 0.25); T.campana = r2(T.p2c + 1.35);
 // P3 · 15:30, la sala de recuperación: Toto dormido con el collar, Coco al lado, Inés de cirugía; Bruno se asoma ·
@@ -81,10 +81,10 @@ T.giraN = r2(T.b14 + LEN.b14 + 0.12); T.atendidas = r2(T.giraN + 0.4);   // (r1)
 // persona) · Bruno señala la puerta del quirófano: "Preguntale a él." · Toto entra trotando con el collar y ladra contento
 T.q5i = r2(T.atendidas + 0.5); T.listo = r2(T.q5i + 0.2);
 T.q5 = r2(T.q5i + 0.98); T.campana2 = r2(T.q5 + 0.0); T.entraV = [T.q5, r2(T.q5 + 0.75)]; T.v1b = r2(T.q5 + 0.7);
-T.b15 = r2(T.v1b + LEN.v1 + 0.1); T.trota = [r2(T.b15 + 0.3), r2(T.b15 + 1.25)]; T.ladra = r2(T.trota[1] + 0.12);
+T.b15 = r2(T.v1b + LEN.v1 + 0.1); T.trota = [r2(T.b15 + 0.2), r2(T.b15 + 1.0)]; T.ladra = r2(T.trota[1] + 0.1);   // (r2) trota más rápido
 // C · Inés a cámara (sin gorro): "Comentá AVISOS…"
-T.c = r2(T.ladra + 0.5); T.i16 = r2(T.c + 0.08); T.palabraR = r2(T.i16 + 0.6);
-const DUR = Math.ceil((Math.ceil((T.i16 + LEN.i16 + 0.1) * 30) / 30) * 1e4) / 1e4;
+T.c = r2(T.ladra + 1.1); T.i16 = r2(T.c + 0.08); T.palabraR = r2(T.i16 + 0.6);   // (r2) el remate se sostiene 1,1 s (Toto sentado, "¡Guau!", Vero se ríe)
+const DUR = Math.ceil((Math.ceil((T.i16 + LEN.i16 + 0.35) * 30) / 30) * 1e4) / 1e4;   // (r2) 0,35 s de cola después de la voz
 T.cierre = r2(T.palabraR + 0.35);   // (r1) la línea chica entra con la tarjeta (~2,5 s)
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -271,7 +271,7 @@ const whoosh = (t, techo = -44) => s("sfx/whoosh-short.mp3", t - 0.06, 0, { tech
 const unas = (a, b, n, techo = -44) => { for (let i = 0; i < n; i++) s(["sfx/k-tick-1.wav", "sfx/k-tick-2.wav", "sfx/k-tick-4.wav"][i % 3], a + ((b - a) * i) / n, 0, { techo, hp: 2500, vel: 1.35 }); };
 // el ring del teléfono de mostrador: dos tonos cortos (k-dos-tonos) dos veces; el bip de atender (k-tono, cortito)
 const ring = (t, techo = -35, d = 0.6) => s("sfx/bsb-ring.wav", t, 0, { techo, dur: d, fin: 0.08 });   // (r1) un ring de teléfono de verdad ("Phone Ring #5", BigSoundBank CC0)
-const atender = (t, techo = -42) => s("sfx/k-tono.wav", t, 0, { techo, dur: 0.12, fin: 0.04, vel: 1.3 });
+const atender = (t, techo = -42) => s("sfx/k-tono.wav", t, 0, { techo, desde: 0.08, dur: 0.12, fin: 0.04, vel: 1.3 });   // (r2) sin los 0,08 s mudos del archivo
 const ronquido = (f, t, techo = -33, o = {}) => s(`sfx/${f}.wav`, t, 0, { libre: true, techo, pico: -8, ...o });
 const chipS = (t) => { tic(t, -37, 0); whoosh(t, -44); };
 // ---- parte 1 ----
@@ -313,6 +313,7 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
 s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.9, fin: 0.8, techo: -36, duck: [[T.q2i, T.q3, 0.35], [T.giraN, T.q5, 0.35]] });
 s("sfx/zumbido.wav", P2, 0, { dur: r2(T.q3 - P2), fi: 0.1, fin: 0.2, techo: -52, lp: 900 });
+s("sfx/zumbido.wav", T.q3, 0, { dur: r2(DUR - T.q3), fi: 0.1, fin: 0.3, techo: -54, lp: 900 });   // (r2) piso de sala hasta el final: sin huecos de silencio digital
 // Q1 · la foto (obturador), el envío, el celular de Vero, el aviso, "¡Ay, mirá!…", el pulgar
 s("sfx/k-switch-3.wav", T.foto, 0, { techo: -35 }); toque(T.envia, -36); s("sfx/whoosh-short.mp3", T.envia + 0.05, 0, { techo: -48, vel: 1.3 });
 noti(T.vibra1 + 0.15, -36.5);
