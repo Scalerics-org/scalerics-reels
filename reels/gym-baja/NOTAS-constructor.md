@@ -121,3 +121,66 @@ de pago, birome (BigSoundBank #3236), candado y chirrido del 12, stinger, vibrac
 - Q2c / Q5t: la mitad de abajo de la pantalla del chat y la franja bajo la tablet quedan con poco contenido.
 - Mordisco sin sonido propio (ver Mezcla). No se miró a 30 fps más que 3 cuadros por corte, ni se renderizó el mp4.
 - Portada: el sello GIMNASIOS pisa el pelo de Nacho; las dos cabezas rozan los bordes.
+
+## Ronda 1 de corrección (01-12, otro constructor)
+**Duración nueva: 44,4 s** (antes 43,9). Parte 1 0-16,85 (sin cambios de tiempo) · cartel 16,85-19,39 (+0,2) · Q1 19,39 · Q1c
+20,19 · Q2 22,34 · Q2b 24,77 · Q2c 26,17 · Q3 27,12 · Q3c 27,87 · Q3l 29,02 (1,45 s: suelta 29,17, clonc 29,57, apoya 30,02)
+· Q4 30,47 (1,75 s, una fila cada 0,15 s) · Q5 32,22 · Q5m 34,15 · Q5t 36,68 (1,15 s) · Q5n 37,83 · mordisco 40,18 · C 40,58
+(SOCIOS desde 40,94; línea chica 42,5; 0,44 s de aire tras la última sílaba). Los tiempos de "Duración y planos" de arriba
+quedaron viejos desde el cartel en adelante; el "Mundo" también: ver abajo.
+**Mundo, lo que cambió:** el QR ya no está sobre el mostrador: es un tótem de pie en la entrada (x 1,3, z 0,5), fuera de
+cuadro en todos los planos menos Q3. Sin la tira de luz verde y el techo del color de la pared. El cartel del mostrador,
+más chico (0,36 m) y corrido a la derecha. El tacho solo existe en Q3l. La banana es otra (`crearBanana`: pentagonal, más
+curva, `mordida`), con `ponerBananaU` (un punto del eje en un punto del mundo). Luz chica en la boca del 12 abierto.
+### A
+- A1: la clase es la de las 18:00 en la asistencia, la ficha, la tablet en reposo, el mensaje ("en la de las 18.") y el
+  chip de Q3 ("Martes, 18:00."); plan.md, guion.txt y ganchos.md corregidos. Los chips "Lunes, 18:50." quedan.
+- A2 "Marzo a junio · Estudio Mauro" · A3 "Nadie le avisó que faltaban" · A4 "La asistencia queda / [registrada] al entrar"
+  (y la misma frase en descripcion.txt) · A5 "débito automático" en su renglón (46 px).
+### B
+- B1: las claves de pose que coincidían con un corte arrancaban 0,02 s antes (`[T.p4b - 0.02, …, 0.02]`): ahora llegan EN el
+  corte (`[T.x + 0.001, …, 0.001]`). Revisados 3 cuadros antes y 3 después de los 27 cortes (renders/prev/cortes/c0, c54,
+  c108.png, solo la capa 3D a 540 px): ninguna filtración.
+- B2/B15: banana nueva; en P4b cuelga del puño (el cabo adentro del puño), escala 2,2, lejos del cuerpo; en P4a arqueada
+  sobre la toalla en la boca del locker, con la luz del locker.
+- B3: los tres renglones entran a 0 / 0,35 / 0,75 s, 150 px (~80 % del ancho), el cartel dura 0,2 s más y el texto se apaga
+  recién cuando el iris ya lo tapó: la frase entera queda ~1 s.
+- B4: montaje con la cámara delante del mostrador (fov 62), el 12 y su candado al centro en los cuatro meses; las socias
+  más afuera; Nacho no está en el montaje; el rótulo arriba, sobre los lockers.
+- B5: la birome va de la letra al puño, que queda abajo y a la derecha, fuera de la hoja; los dos rótulos arriba.
+- B6/B24: sin QR en el mostrador; P3n más cerca y más arriba (el cartel fuera); encogimiento de hombros más grande y
+  sostenido; las dos manos de Nacho apoyadas en el mostrador (la izquierda ya no cuelga). En PP ya no falta nada.
+  B24: las burbujas por etapas crecen ancladas arriba a la izquierda del globo entero.
+- B7: P4c es un plano de dos cerrado desde la izquierda (Mauro grande, Nacho un paso más cerca, la banana delante de la
+  camisa). · B8: Q3l rehecho (cámara desde la derecha del mostrador, tacho entero, la negra sale de la mano del lado de
+  la cámara y cae 0,4 s en arco, la amarilla la apoya la otra mano en el piso limpio del 12, escala 1,9, y retira el brazo).
+- B9: Q3 con el tótem: Nacho de perfil y entero, el celular llega al QR, sin el cartel. · B10: Nacho tiene la banana a
+  medio pelar en el puño izquierdo desde el primer cuadro de Q5; la sube, muerde (el puño queda a la altura del pecho) y
+  después se ve mordida. · B11 sin tira ni techo claro · B12 cartel entero en P1/P1n/Q5/Q5n y fuera en el resto · B13
+  CA/CB más abiertas (fov 52,5/52). · B14 el candado se abre (el cuerpo baja y gira) y queda colgado; la mano ya está en
+  el candado en el primer cuadro de P4a y es la derecha (no cruza el 12). · B16 Q1 cerrado; el celular a la derecha de
+  Mauro y la mano va a él. · B17 centrado; insertos más arriba. · B18 tamaños (tablet a 0,89: "avisado" 41 px, cabeceras
+  44-46, hora 42, "09:00" 48). · B19 fila y contador juntos desde el primer cuadro. · B20 chip hasta el corte; tablet
+  con ~45 px de margen. · B21 ficha 1,15 s. · B22 cuadro del living a la izquierda y entero; celular más abajo.
+  · B23 cierre con fov 40: sin pies ni tacho.
+- Portada: fondo nuevo (cámara de VER=portada más lejos y más baja; en ese modo no se dibuja el cartel del mostrador).
+### C
+- C1 paso10.sh: LRA objetivo = medido + 1 (mín. 11) en las dos pasadas y `-t DUR`. `PRUEBA=1 bash paso10.sh` (solo audio,
+  sobre mezcla.wav): normalization_type linear, -14,0 LUFS, TP -2,5.
+- C2: HUECO_K 0 (la cama no baja en los huecos), DUCK_K 0,2 bajo la voz, CAMA 2,5; la música de la parte 1 con techo -42.
+- C3: procesar.sh lleva cada voz a -16 LUFS (limitador a -1,5 dBFS); n8 +2,5 dB más en gen.mjs. Por línea en la mezcla:
+  -12,4 a -14,2 LUFS. · C4 mordisco real (fuentes.md nuevo). · C5 +0,3 s al final. · C6 makeup 1, compresor de voz más
+  firme (3,5:1, ataque 1,5 ms), limitador a -2,5 dBFS: el pico de voz antes del limitador pasó de ~+4 a ~+2,4 dBFS.
+- C7: por mes, la puerta del vecino (se ve abrirse) + chirrido y la notificación; sin el clic de candado. · C8 apoyo blando
+  (k-cloth_1), teclas a -40, whoosh solo en las transiciones grandes (techo -40), fuera en plano/contraplano.
+- C9: tres tomas nuevas (g, h, i) con el tono "me PAso": el STT sigue oyendo "pasó" en todas. Por f0/energía, en la g "pa"
+  tiene ~5 dB más que "so" (en la b eran iguales): se usa la **g** (1,97 s, sin atempo, CORTE 0,9). No se escuchó.
+**Mezcla:** -14,0 LUFS, LRA 12,8, pico -2,4 dBFS; mediana voz-resto +23,4 LU, mínimo +10,1; máximo sin voz -24,5 LUFS
+(es la cama de música, por decisión del coordinador; solo los efectos, con CAMA=-60: máx -27/-28 donde se pisan dos).
+### No resuelto / para mirar
+- medir-sfx.py marca "pasa -31" en todos los huecos: ahora es la música (-25/-28), no un efecto.
+- El limitador todavía recorta hasta ~5 dB en los picos de voz más altos.
+- B22: las sombras en manchones del piso del living no se tocaron.
+- Q5t: debajo de la tablet queda una franja con poco contenido. Las socias del montaje quedan cortadas por los bordes.
+- Los cortes se miraron cuadro por cuadro solo en la capa 3D (prev.mjs); la capa HTML, en la pasada cada 0,5 s
+  (renders/snap/final1, h0/h24/h48/h72.png). No se renderizó el mp4.

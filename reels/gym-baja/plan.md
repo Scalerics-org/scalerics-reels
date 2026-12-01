@@ -1,7 +1,7 @@
 # gym-baja · plan · GIMNASIOS, dolor + solución (3D real), ~43 s
 
 **De qué trata.** Lunes de junio, 18:50, en la recepción de "Estudio Mauro" (el estudio de spinning de `gym-cupo`). Mauro,
-con la toalla al cuello, va a dar la clase de las 19. Nacho, socio de esa clase, está apoyado en el mostrador, de camisa
+con la toalla al cuello, va a dar la clase de las 18. Nacho, socio de esa clase, está apoyado en el mostrador, de camisa
 de oficina: **"Mauro, vengo a darme de baja."** / **"¿Baja? ¿Vos? ¡Si venís siempre!"** / **"No vengo desde marzo."**
 Montaje mudo: marzo, abril, mayo, junio; el locker 12 cerrado con su candado mientras los de al lado se abren y se
 cierran, y cada mes "Cuota · Pagada ✓ · débito automático" (3 cuotas pagas, 0 clases). **"¿Y seguiste pagando?"** / pausa
@@ -9,8 +9,8 @@ cierran, y cada mes "Cuota · Pagada ✓ · débito automático" (3 cuotas pagas
 $ 11.400 menos por mes) y de ninguno supo que faltaba. Remate del remate: Nacho abre el locker 12 para llevarse la
 mochila y levanta con dos dedos una banana negra: **"Mirá. La banana no faltó nunca."** Cartel **"Un aviso a tiempo más
 tarde…"**. Parte 2, desde marzo: a los 10 días sin venir, al celular de Mauro le llega "Nacho · 10 días sin venir" con el
-mensaje listo ("Nacho, te extrañamos en la de las 19. ¿Te guardo la bici el martes?"); un toque y sale. Nacho, en el
-sillón: **"Iba a arrancar el lunes."** (el mismo audio) / **"Dale. El martes."** Martes 19:00: pasa el celular por el QR
+mensaje listo ("Nacho, te extrañamos en la de las 18. ¿Te guardo la bici el martes?"); un toque y sale. Nacho, en el
+sillón: **"Iba a arrancar el lunes."** (el mismo audio) / **"Dale. El martes."** Martes 18:00: pasa el celular por el QR
 de la entrada, "Asistencia registrada ✓", y en el locker 12 cambia la banana negra por una amarilla. Junio: el panel
 "Dejaron de venir" (6 avisados, volvieron 5, 1 baja). Y el cuadro 0 otra vez, con los mismos audios: **"Mauro, vengo a
 darme de baja."** / **"¿Baja? ¿Vos? ¡Si venís siempre!"** (ahora la ficha dice 9 clases en junio) / **"De la tarde. Me
@@ -23,7 +23,7 @@ paso a la de las siete."** Cierre: Mauro a cámara: **"Comentá SOCIOS y te mand
   (3) Panel **"Dejaron de venir"** con a quién se le avisó y **quién volvió**. **No es agente de IA:** no se lo llama así
   en ningún lado; tampoco "bot". Se nombra en el cartel ("Un aviso a tiempo más tarde…"), en la línea chica final
   ("Socios con asistencia y avisos · scalerics.com") y en `descripcion.txt`. El cartel nunca dice "Scalerics".
-  - Nota para el coordinador: la ficha de Q5 muestra "Spinning 19:00 → Spinning 7:00 ✓" (el cambio de horario). Es
+  - Nota para el coordinador: la ficha de Q5 muestra "Spinning 18:00 → Spinning 7:00 ✓" (el cambio de horario). Es
     utilería del chiste, no una función que se venda: no lleva rótulo ni va en la descripción. Si se prefiere no
     mostrarlo, la tablet queda en la ficha "Junio: 9 clases · Última clase: hoy ✓" y el chiste vive en la burbuja.
 - **Sin marcas:** bicis, lockers, candado, mochila y botella genéricos; chat genérico (burbujas crema/navy, sin el verde
@@ -59,7 +59,7 @@ paso a la de las siete."** Cierre: Mauro a cámara: **"Comentá SOCIOS y te mand
 - **Callbacks con el MISMO audio:** `01-nacho` (P1 y Q5), `02-mauro` (P1 y Q5), `05-nacho` (P3 y Q2). Por eso cada uno va
   en su archivo, y `05` se graba neutro (sirve en el mostrador y en el sillón).
 - "SOCIOS" en voz se dice normal; en pantalla en mayúsculas en el recuadro verde. "Las siete" se dice así; en la tablet
-  "7:00". "La de las 19" solo está escrito (mensaje), no se dice.
+  "7:00". "La de las 18" solo está escrito (mensaje), no se dice.
 - Sin voz (solo texto en pantalla): los chips, las notificaciones de la cuota, la planilla, el aviso y el mensaje de
   Mauro, la respuesta escrita de Nacho, "Asistencia registrada ✓", el panel, la ficha, los rótulos.
 - Graciela, Majo y Sole no hablan (relleno reconocible en la recepción y en la clase).
@@ -84,7 +84,7 @@ paso a la de las siete."** Cierre: Mauro a cámara: **"Comentá SOCIOS y te mand
 
 ## Qué se reusa de gym-cupo y qué es nuevo
 - **Se reusa (de `reels/gym-cupo/assets/tres.js`):** `entorno`, `ponerLuz`, la paleta y la franja diagonal crema de la
-  pared; el reloj digital verde (`dibujarReloj`, `ponerReloj`: 18:50, 19:00); las bicis (`crearBici`, `ponerBici`,
+  pared; el reloj digital verde (`dibujarReloj`, `ponerReloj`: 18:50, 18:00); las bicis (`crearBici`, `ponerBici`,
   `enLaBici`) solo como fondo por la puerta de vidrio en Q3; burbujas y rótulos (`crearGlobo`, `crearGloboV`, `verGlobo`,
   `ponerGlobo`, `hablar`, `crearRotulo`, `crearGuia`, `ponerGuia`, `crearAnillo`); pantallas (`crearTarjeta`,
   `redibujar`, `textoSel`, `renglones`, `crearCelInserto`, `crearFondoInserto("living" | "recepcion")`, `pintar`,
@@ -133,17 +133,17 @@ paso a la de las siete."** Cierre: Mauro a cámara: **"Comentá SOCIOS y te mand
 1. **Notificación de la cuota (celular, P2):** "Estudio Mauro" · "Cuota de abril · $ 1.900" · "Pagada ✓ · débito
    automático" (cambia a mayo y a junio). El ✓ acá va en crema, no en verde: es parte del problema.
 2. **Aviso de 10 días (celular de Mauro, Q1):** cabecera "Dejaron de venir" · tarjeta "Nacho · 10 días sin venir" ·
-   "Última clase: 4 de marzo · Spinning 19:00" · caja del mensaje listo: "Nacho, te extrañamos en la de las 19. ¿Te guardo
+   "Última clase: 4 de marzo · Spinning 18:00" · caja del mensaje listo: "Nacho, te extrañamos en la de las 18. ¿Te guardo
    la bici el martes?" · botón verde "Enviar por WhatsApp" → al toque, "Enviado ✓".
 3. **Chat de Nacho (celular, Q2):** cabecera "Mauro · Estudio Mauro" · burbuja entrante con el mismo mensaje, entero ·
    burbuja saliente que se escribe: "Dale. El martes." · tilde doble.
-4. **Asistencia (celular de Nacho sobre el QR, Q3):** "Asistencia registrada ✓" · "Nacho · Spinning 19:00" · "Martes".
+4. **Asistencia (celular de Nacho sobre el QR, Q3):** "Asistencia registrada ✓" · "Nacho · Spinning 18:00" · "Martes".
 5. **Panel "Dejaron de venir" (tablet, Q4):** título "Dejaron de venir" · filas: "Nacho · avisado · Volvió ✓" · "Nati ·
    avisada · Volvió ✓" · "Caro · avisada · Volvió ✓" · "Vicky · avisada · Volvió ✓" · "Tincho · avisado · Volvió ✓" ·
    "Pablo · avisado · Baja · se mudó" (gris) · contadores abajo: "Avisados: 6" · "Volvieron: 5" (verde, sube 0 → 5) ·
    "Bajas: 1" · "$ 9.500 por mes que siguen entrando".
 6. **Ficha del socio (tablet, Q5):** "Nacho" · "Junio: 9 clases" · "Última clase: hoy ✓" · barra de asistencia de 4
-   semanas en verde · después del remate: "Spinning 19:00 → Spinning 7:00 ✓".
+   semanas en verde · después del remate: "Spinning 18:00 → Spinning 7:00 ✓".
 - Colores: rojo apagado `#c7655b` SOLO para el problema ("3 cuotas pagas · 0 clases", "6 bajas × $ 1.900 = $ 11.400 menos
   por mes", "Avisos de que faltaban: 0", el título BAJAS de la planilla); verde `#5ce611` para lo resuelto (✓, "Enviar",
   "Volvió", "Volvieron: 5", "Asistencia registrada", SOCIOS).
@@ -156,7 +156,7 @@ paso a la de las siete."** Cierre: Mauro a cámara: **"Comentá SOCIOS y te mand
 - Pausa: "6 bajas × $ 1.900 = $ 11.400 menos por mes" (guía a la planilla) y "Avisos de que faltaban: 0".
 - Q1: "A los 10 días sin venir, te avisa" · Q2: "Con el mensaje listo: lo mandás con un toque" · Q3: "La asistencia
   queda registrada sola" · Q4: "Quién dejó de venir y quién volvió".
-- Chips: "Lunes, 18:50." (P1 y Q5) · "Marzo." "Abril." "Mayo." "Junio." (P2) · "Marzo." (Q1) · "Martes, 19:00." (Q3) ·
+- Chips: "Lunes, 18:50." (P1 y Q5) · "Marzo." "Abril." "Mayo." "Junio." (P2) · "Marzo." (Q1) · "Martes, 18:00." (Q3) ·
   "Junio." (Q4).
 
 ## SFX (reales de `assets/sfx`; si falta alguno, CC0 anotado)

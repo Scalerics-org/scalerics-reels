@@ -1,6 +1,6 @@
 [sin narrador Orus: el chiste va en burbujas (remate: "Iba a arrancar el lunes."; remate del remate: "Mirá. La banana no faltó nunca."), el locker 12 que queda cerrado tres meses, la planilla BAJAS · JUNIO y la banana negra; la solución va en la interfaz recreada (el aviso "10 días sin venir" con el mensaje listo en el celular de Mauro; el mensaje que le llega a Nacho; el QR de la entrada con "Asistencia registrada ✓"; el panel "Dejaron de venir" con quién volvió; la ficha de Nacho); voces por archivo en partes/*.txt · duración estimada 43 s · parte 1 0-16,8 · cartel 16,8-19,1 · parte 2 19,1-39,7 · cierre 39,7-43,1 (parte 2 + cierre = 24,0 s, 56 %) · 13 parlamentos, 76 palabras habladas (10 tomas nuevas, 3 audios repetidos)]
 [parte 1 · el problema · la recepción de "Estudio Mauro" (el estudio de gym-cupo) · lunes de junio]
-[0-6,3 · P1 · cuadro 0: "GIMNASIOS" gigante arriba y el chip "Lunes, 18:50." · la recepción: mostrador crema con frente navy, atrás la pared de lockers numerados (el 12 con candado) · Mauro (remera navy con franja verde, vincha con micrófono, toalla crema al cuello, botella en la mano: va a dar la de las 19) · Nacho (~34, camisa celeste de oficina arremangada, sin bolso) ya apoyado en el mostrador]
+[0-6,3 · P1 · cuadro 0: "GIMNASIOS" gigante arriba y el chip "Lunes, 18:50." · la recepción: mostrador crema con frente navy, atrás la pared de lockers numerados (el 12 con candado) · Mauro (remera navy con franja verde, vincha con micrófono, toalla crema al cuello, botella en la mano: va a dar la de las 18) · Nacho (~34, camisa celeste de oficina arremangada, sin bolso) ya apoyado en el mostrador]
 NACHO: Mauro, vengo a darme de baja.
 [Mauro frena en seco, sonríe: cree que es un chiste]
 MAURO: ¿Baja? ¿Vos? ¡Si venís siempre!
@@ -17,19 +17,19 @@ NACHO: Mirá. La banana no faltó nunca.
 NARRADOR: Un aviso a tiempo más tarde.
 [cartel · 16,8-19,1 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un aviso a tiempo" / "más tarde…" (nunca "Scalerics") · toma nueva de Rasalgethi]
 [parte 2 · la solución · el mismo estudio, desde marzo]
-[19,1-22,5 · Q1 · chip "Marzo." · Mauro en la recepción con el mate; vibra su celular · inserto del celular (≥ 60 % del cuadro): "Nacho · 10 días sin venir" · "Última clase: 4 de marzo · Spinning 19:00" · el mensaje listo: "Nacho, te extrañamos en la de las 19. ¿Te guardo la bici el martes?" · botón "Enviar por WhatsApp" · Mauro lo toca: "Enviado ✓" · rótulo "A los 10 días sin venir, te avisa"]
+[19,1-22,5 · Q1 · chip "Marzo." · Mauro en la recepción con el mate; vibra su celular · inserto del celular (≥ 60 % del cuadro): "Nacho · 10 días sin venir" · "Última clase: 4 de marzo · Spinning 18:00" · el mensaje listo: "Nacho, te extrañamos en la de las 18. ¿Te guardo la bici el martes?" · botón "Enviar por WhatsApp" · Mauro lo toca: "Enviado ✓" · rótulo "A los 10 días sin venir, te avisa"]
 [22,5-26,9 · Q2 · el living de Nacho: el sillón, él con el control remoto y el celular · le llega el mensaje de Mauro (se lee en pantalla) · el mismo audio de P3, ahora medio dormido en el sillón]
 NACHO: Iba a arrancar el lunes.
 [mira el mensaje, se incorpora, escribe "Dale. El martes." y lo manda]
 NACHO: Dale. El martes.
 [rótulo "Con el mensaje listo: lo mandás con un toque"]
-[26,9-30,1 · Q3 · chip "Martes, 19:00." · la entrada del estudio: Nacho, de remera y con la mochila, acerca el celular al QR del mostrador · inserto: "Asistencia registrada ✓ · Nacho · Spinning 19:00" · rótulo "La asistencia queda registrada sola" · corte al locker 12: saca la banana negra con dos dedos, la tira al tacho (clonc) y deja una amarilla]
+[26,9-30,1 · Q3 · chip "Martes, 18:00." · la entrada del estudio: Nacho, de remera y con la mochila, acerca el celular al QR del mostrador · inserto: "Asistencia registrada ✓ · Nacho · Spinning 18:00" · rótulo "La asistencia queda registrada sola" · corte al locker 12: saca la banana negra con dos dedos, la tira al tacho (clonc) y deja una amarilla]
 [30,1-33,1 · Q4 · chip "Junio." · la tablet de la recepción (≥ 70 %): el panel "Dejaron de venir" · filas: "Nacho · avisado · Volvió ✓" · "Nati · avisada · Volvió ✓" · "Caro · Volvió ✓" · "Vicky · Volvió ✓" · "Tincho · Volvió ✓" · "Pablo · Baja · se mudó" (gris) · contadores: "Avisados: 6" · "Volvieron: 5" (verde, sube de 0 a 5) · "Bajas: 1" · "$ 9.500 por mes que siguen entrando" · rótulo "Quién dejó de venir y quién volvió"]
 [33,1-39,7 · Q5 · el mismo encuadre del cuadro 0, chip "Lunes, 18:50." · Nacho ahora transpirado, de remera, con la toalla al hombro y la mochila (los mismos audios de P1)]
 NACHO: Mauro, vengo a darme de baja.
 MAURO: ¿Baja? ¿Vos? ¡Si venís siempre!
 [Mauro gira la tablet: la ficha "Nacho · Junio: 9 clases · Última clase: hoy ✓" en verde]
 NACHO: De la tarde. Me paso a la de las siete.
-[en la tablet: "Nacho · Spinning 19:00 → Spinning 7:00 ✓" · Mauro suelta el aire y se ríe · Nacho saca del bolsillo de la mochila una banana amarilla y la muerde]
+[en la tablet: "Nacho · Spinning 18:00 → Spinning 7:00 ✓" · Mauro suelta el aire y se ríe · Nacho saca del bolsillo de la mochila una banana amarilla y la muerde]
 [cierre · 39,7-43,1 · Mauro a cámara en la recepción, con los lockers atrás (el 12 abierto, vacío y limpio) · tarjeta "Comentá" / "SOCIOS" / "y te mando cómo funciona para tu gimnasio" · línea chica "Socios con asistencia y avisos · scalerics.com"]
 MAURO: Comentá SOCIOS y te mando cómo funciona para tu gimnasio.

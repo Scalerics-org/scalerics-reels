@@ -1,7 +1,7 @@
 # gym-baja · tres arranques
 
 Tema (reservado el 01-12): **GIMNASIOS (y estudios)** · el socio que deja de venir y nadie se da cuenta hasta que pide la
-baja. Nacho, socio de la clase de spinning de las 19 de "Estudio Mauro" (el de `gym-cupo`), aparece un lunes de junio en
+baja. Nacho, socio de la clase de spinning de las 18 de "Estudio Mauro" (el de `gym-cupo`), aparece un lunes de junio en
 la recepción, de camisa de oficina: **"Mauro, vengo a darme de baja."** / **"¿Baja? ¿Vos? ¡Si venís siempre!"** / **"No
 vengo desde marzo."** Tres cuotas pagas por débito, cero clases, el locker 12 cerrado desde el 4 de marzo. **"¿Y seguiste
 pagando?"** / **"Iba a arrancar el lunes."** Mauro lo anota en la planilla de BAJAS · JUNIO: es el sexto del mes (6 ×
@@ -28,7 +28,7 @@ Lo que NO se repite (leído en "Hechos" y en los planes de los reels vecinos):
 
 ## A · "Mauro, vengo a darme de baja." (LA ELEGIDA)
 - **Cuadro 0:** "GIMNASIOS" gigante + chip "Lunes, 18:50.". En la recepción, Nacho (camisa de oficina, sin bolso) ya
-  está apoyado en el mostrador; Mauro, con la toalla al cuello y la vincha, yendo a dar la clase de las 19.
+  está apoyado en el mostrador; Mauro, con la toalla al cuello y la vincha, yendo a dar la clase de las 18.
   **"Mauro, vengo a darme de baja."** / **"¿Baja? ¿Vos? ¡Si venís siempre!"** / **"No vengo desde marzo."**
 - Montaje mudo (marzo → abril → mayo → junio: el locker 12 siempre cerrado mientras los de al lado se abren y se
   cierran, y en el celular "Cuota de abril: pagada ✓") · **"¿Y seguiste pagando?"** / pausa / **"Iba a arrancar el
