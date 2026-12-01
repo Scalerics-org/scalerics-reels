@@ -338,8 +338,8 @@ const listaT = lienzo(512, LISTA_H, (x, w, h) => {
 listaT.wrapT = THREE.RepeatWrapping;
 const LISTA_C = caminoDe([
   { p: recta(-0.16, Y + 0.004, MOS.z1 + 0.02, Y + 0.004), n: 30 },
-  { p: arco(MOS.z1 + 0.02, Y - 0.026, 0.03, Math.PI / 2, 0), n: 10 },
-  { p: recta(MOS.z1 + 0.05, Y - 0.026, MOS.z1 + 0.11, 0.06), n: 50 },
+  { p: arco(MOS.z1 + 0.02, Y + 0.004 - 0.12, 0.12, Math.PI / 2, 0), n: 14 },   // (r4) curva más abierta: cuelga por delante de la franja verde
+  { p: recta(MOS.z1 + 0.14, Y + 0.004 - 0.12, MOS.z1 + 0.11, 0.06), n: 50 },
   { p: arco(MOS.z1 + 0.17, 0.06, 0.06, Math.PI, Math.PI * 1.5), n: 10 },
   { p: recta(MOS.z1 + 0.17, 0.004, 1.95, 0.004), n: 90 },
 ]);
@@ -387,8 +387,8 @@ const CINTA_C = caminoDe([
   { p: arco(zC0, Y + 0.09, 0.06, Math.PI * 0.5, -0.0), n: 16 },
   { p: (u) => [zC0 + 0.06 + 0.05 * u, Y + 0.09 - 0.087 * Math.sin(u * Math.PI / 2)], n: 10 },
   { p: recta(zC0 + 0.11, Y + 0.003, MOS.z1 + 0.02, Y + 0.003), n: 24 },
-  { p: arco(MOS.z1 + 0.02, Y - 0.026, 0.03, Math.PI / 2, 0), n: 8 },
-  { p: (u) => [MOS.z1 + 0.05 + 0.08 * u + 0.012 * Math.sin(u * 9), lerp(Y - 0.026, 0.07, u)], n: 60 },
+  { p: arco(MOS.z1 + 0.02, Y + 0.003 - 0.12, 0.12, Math.PI / 2, 0), n: 12 },   // (r4) por delante de la franja verde
+  { p: (u) => [MOS.z1 + 0.14 - 0.015 * u + 0.012 * Math.sin(u * 9), lerp(Y + 0.003 - 0.12, 0.07, u)], n: 60 },
   { p: arco(MOS.z1 + 0.19, 0.07, 0.065, Math.PI, Math.PI * 1.5), n: 10 },
   // los rulos en el piso (cicloide alargada: bucles parados que avanzan)
   { p: (u) => { const f = u * Math.PI * 2 * 5.5; return [MOS.z1 + 0.19 + 0.05 * f - 0.07 * Math.sin(f), 0.005 + 0.07 * (1 - Math.cos(f))]; }, n: 260 },
@@ -605,10 +605,12 @@ const gustavo = crearPersonaje({ nombre: "Gustavo", piel: PIEL.media, pelo: 0x3a
   camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.09, chaleco: { color: MARCA.navy2, botones: MARCA.g },
   pantalon: 0x3a3f4a, zapatos: 0x3b2a20, panza: 1.08, nariz: 0.062, mejillas: 0xd08a72, alto: 1.03,
   dedos: true, parpadeoCada: 999, parpadeosExtra: parp(T.p2 + 0.5, T.p3 + 1.2, T.p4m + 1.6, T.q4 + 1.0, T.q5 + 1.1) });
-lapizOreja(gustavo);
+const LAPIZ = lapizOreja(gustavo);
 { const pm = mat(0x3a3330, 0.9); const nuca = mesh(new THREE.SphereGeometry(R0 * 1.035, 36, 16, Math.PI * 1.5 - 1.42, 2.84, Math.PI * 0.2, Math.PI * 0.46), pm, 0, CC0 + 0.01, -0.012); nuca.scale.set(1, 0.98, 0.97); gustavo.cabeza.add(nuca);
   semilla = 41; for (let i = 0; i < 17; i++) { const a = Math.PI * 1.5 - 1.35 + (i / 16) * 2.7, e = -0.38 + az() * 0.08, r = R0 * 1.03; const m = mesh(new THREE.SphereGeometry(1, 10, 8), pm, r * -Math.cos(a) * Math.cos(e), CC0 + 0.01 + R0 * 0.97 * Math.sin(e), r * Math.sin(a) * Math.cos(e) * 0.97 - 0.012); m.scale.set(0.05, 0.045 + az() * 0.02, 0.022); m.lookAt(m.position.clone().multiplyScalar(2).setY(m.position.y)); m.scale.set(0.05, 0.045, 0.022); gustavo.cabeza.add(m); } }
-{ const mq = mat(0x0f1a2e, 0.8); for (const [y, r] of [[0.12, 0.262], [0.24, 0.266], [0.35, 0.252]]) { const a = mesh(new THREE.TorusGeometry(r, 0.008, 5, 40, Math.PI * 2 - 0.75), mq, 0, y, 0); a.rotation.set(Math.PI / 2, 0, Math.PI / 2 + 0.375); a.scale.y = 0.86; gustavo.cuerpo.add(a); } }
+const ACOLCHADO = [];
+const SISAS = gustavo.cuerpo.children.filter((o) => o.geometry && o.geometry.type === "TorusGeometry" && Math.abs(o.geometry.parameters.radius - 0.075) < 1e-6);   // (r4) los aros de las sisas del chaleco
+{ const mq = mat(0x0f1a2e, 0.8); for (const [y, r] of [[0.12, 0.262], [0.24, 0.266], [0.35, 0.252]]) { const a = mesh(new THREE.TorusGeometry(r, 0.008, 5, 40, Math.PI * 2 - 0.75), mq, 0, y, 0); a.rotation.set(Math.PI / 2, 0, Math.PI / 2 + 0.375); a.scale.y = 0.86; gustavo.cuerpo.add(a); ACOLCHADO.push(a); } }
 const tito = crearPersonaje({ nombre: "Tito", piel: PIEL.morena, pelo: 0xb9b6b0, peinado: "costados", cejasColor: 0xd8d4cc, cejaGruesa: true, mejillasBajas: true,
   camisa: MARCA.cr2, mangas: "largas", cuello: MARCA.navy3, cuelloBotones: false, cuelloAlto: 0.08,
   campera: { color: MARCA.cr, cuello: MARCA.navy3, cierre: 0xb4b2a3, abierta: false },
@@ -1060,7 +1062,7 @@ const CQ5b = (k) => L2([-3.4, 2.05, 0.75, -1.6, 0.98, -0.72, 42], [-3.3, 2.02, 0
 const CP4 = (k) => L2([XC - 0.1, 2.4, 1.7, XC - 0.55, 0.9, 6.5, 50], [XC - 0.1, 2.36, 1.8, XC - 0.55, 0.9, 6.5, 49], k);   // (r2) más baja y más cerca: Mónica grande, el peón entero   // (r1) grúa alta: el camión entero descargando EN la obra   // desde el portón
 const CP4m = (k) => L2([XC + 0.18, 1.68, -0.75, XC + 0.25, 1.42, 1.95, 38], [XC + 0.18, 1.67, -0.62, XC + 0.25, 1.42, 1.95, 37], k);   // Mónica (por encima del hombro de Gustavo)
 const CQ5 = (k) => L2([XC - 0.3, 2.4, 1.6, XC - 0.75, 0.95, 6.5, 50], [XC - 0.3, 2.36, 1.7, XC - 0.75, 0.95, 6.5, 49], k);   // (r2) el camión con MATERIALES GUSTAVO entero
-const CP4p = (k) => L2([XC - 0.1, 2.1, -1.3, XC + 0.0, 1.35, 6.0, 44], [XC - 0.1, 2.08, -1.2, XC + 0.0, 1.35, 6.0, 43], k);   // (r2) más alta: el camión gris descargando entero detrás de los dos   // la pausa: los dos y el camión
+const CP4p = (k) => L2([XC - 0.25, 2.1, -1.3, XC - 0.25, 1.35, 6.0, 44], [XC - 0.25, 2.08, -1.2, XC - 0.25, 1.35, 6.0, 43], k);   // (r4) el peón entero   // (r2) más alta: el camión gris descargando entero detrás de los dos   // la pausa: los dos y el camión
 const CP5 = (k) => L2([XC - 0.42, 1.52, 3.5, XC - 0.47, 1.76, 0.9, 32], [XC - 0.43, 1.52, 3.32, XC - 0.47, 1.76, 0.9, 31], k);   // (r1) un poco desde abajo: el cartel MATERIALES GUSTAVO de adentro detrás de la cabeza   // Gustavo de cerca
 const CP6 = (k) => L2([XC + 0.15, 1.66, -0.35, XC + 0.25, 1.48, 1.95, 34], [XC + 0.15, 1.66, -0.25, XC + 0.25, 1.48, 1.95, 33], k);   // Mónica de cerca
 const CP6i = (k) => L2([XT + 0.05, 1.68, 1.6, XT + 0.05, 1.58, -0.44, 52], [XT + 0.05, 1.67, 1.52, XT + 0.05, 1.58, -0.44, 50], eo(k));   // (r3) más atrás: el volante y el tablero entran   // (r2) desde el asiento: el parabrisas, el volante y el espejo en cuadro   // el tablero
@@ -1068,7 +1070,7 @@ const MT = { x: XC + 0.6, z: 12.0 };   // Mónica en su terreno (Q3m)
 const CQ3m = (k) => L2([XC + 0.4, 1.5, 9.3, XC + 0.6, 1.32, 12.0, 44], [XC + 0.4, 1.5, 9.45, XC + 0.6, 1.33, 12.0, 43], k);   // (r2) más abierto: las manos y el celular
 const CQ5h = (k) => L2([XC - 0.55, 2.3, -1.2, XC - 1.0, 1.25, 6.0, 44], [XC - 0.55, 2.28, -1.12, XC - 1.0, 1.25, 6.0, 43], k);   // (r3) Mónica fuera de cuadro   // (r2) "Es mi camión.": por encima del hombro de Gustavo, su camión enfrente
 const CQ1g = (k) => L2(QG1, QG2, k);
-const CC = (k) => L2([XC + 0.6, 1.5, -1.65, XC + 0.6, 1.22, 0.75, 40], [XC + 0.6, 1.5, -1.55, XC + 0.6, 1.23, 0.75, 39], k);   // (r2) la cara arriba (y 300-700), la tarjeta sobre el chaleco   // el cierre
+const CC = (k) => L2([XC + 0.6, 1.5, -1.85, XC + 0.6, 1.2, 0.75, 40], [XC + 0.6, 1.5, -1.76, XC + 0.6, 1.21, 0.75, 39], k);   // (r4) un poco más atrás: las manos dentro del cuadro   // (r2) la cara arriba (y 300-700), la tarjeta sobre el chaleco   // el cierre
 const PLANOS = [];
 function armarPlanos() {
   const P = (n, a, b, f) => PLANOS.push([n, a, f ? [[a, ...f(0)], [b, ...f(1)]] : null]);
@@ -1386,7 +1388,8 @@ function renderAt(tIn) {
   { const ps = poseMonica(t); const ab = ps.boca.abierta; if (ab > 0.02) ps.boca.sonrisa = lerp(ps.boca.sonrisa, 0.1, cl(ab * 4)); monica.poner(ps); }
   gustavo.poner(poseGustavo(t));
   if (PEON.raiz.visible) PEON.poner(posePeon(t));
-  tito.raiz.visible = !(pa === "P3g" || pa === "Q4b");   // (r3) sus puños flotaban sueltos abajo a la izquierda
+  tito.raiz.visible = !(pa === "P3g" || pa === "Q4b");
+  { const cg = pa === "P3g" || pa === "Q4b"; for (const a of ACOLCHADO) a.visible = !cg; LAPIZ.visible = !cg; for (const a of SISAS) a.visible = !cg; }   // (r4) en el contraplano el acolchado asomaba por la manga y el lápiz parecía clavado en la sien   // (r3) sus puños flotaban sueltos abajo a la izquierda
   gustavo.raiz.visible = !(pa === "P6i" || pa === "Q3m" || pa === "Q5b" || pa === "P2d");   // P2d es su punto de vista
   if (pa === "Q5b") gustavo.raiz.visible = false;
   if (VER === "portada") { /* el fondo de la portada: los dos y la lista cayendo */ }

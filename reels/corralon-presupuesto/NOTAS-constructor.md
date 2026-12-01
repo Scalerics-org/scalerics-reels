@@ -213,3 +213,20 @@ C 41,5 (tarjeta PRESUPUESTO 41,92-44,97 = 3,05 s).
 - Pasadas: renders/prev/d1-d3 y por2; renders/snap/r3a (cada 0,5 s) y renders/snap/r3c (5 cuadros a 30 fps en 15 cortes
   tocados). `check --json`: 0 errores.
 - Render: **22 min 51 s** (capture 22 min 46 s), paso10.sh 58 s.
+
+## Retoque final ronda 3 · 44,97 s (mp4 45,01 s) · sin cambios de tiempos ni de mezcla
+- Arte MEDIA 1 (Q4b, el chaleco cortando la manga): eran los aros de las sisas del chaleco (torus 0,075 en el hombro) que
+  asomaban por la manga; en los contraplanos de Gustavo en el mostrador (P3g, Q4b) se ocultan las sisas y el acolchado.
+- Lápiz "clavado en la sien" en P3g/Q4b: oculto en esos dos planos.
+- Peón cortado en P4p: cámara corrida a XC-0,25 (entero; la guía sigue en la caja, lejos de Gustavo).
+- Manos en el borde en el cierre: CC un poco más atrás (z -1,85 → -1,76, mira a y 1,2): manos dentro, boca arriba de la tarjeta.
+- Cinta y lista por DELANTE de la franja verde del mostrador: la curva del borde ahora es de 0,12 m (cuelgan a z ≥ +0,46).
+- Sin arreglar: el salto de la burbuja "Ya sé." en el corte Q5g → Q5h (es cambio de plano; la posición abajo la pidió r2) y el
+  "personaje doblado" del iris de 22,0 s (no se reproduce en los cuadros: en el iris se ve la lista y el brazo de Mónica
+  recortados por el círculo).
+- guion.txt alineado con el reel real (tiempos, "mañana 8:00" en el chat y "martes 8:00" en la hoja, sin el plano del cajón,
+  Q5h, la tablet vacía en Q1g).
+- Pasadas: renders/prev/e0-e6, renders/snap/r4a (cada 0,5 s) y r4c (5 cuadros a 30 fps en 8 cortes); mp4 final cada 0,5 s y
+  cuadro a cuadro en Q4b y el cierre (renders/qa-fin4). `check --json`: 0 errores.
+- Render: **21 min 23 s**; paso10.sh. Final: 45,01 s, -14,0 LUFS, pico -3,0 dBFS (TP -3,19), sin silencios (-50 dB, 0,1 s).
+  La mezcla (assets/audio/mezcla.wav) no se tocó.
