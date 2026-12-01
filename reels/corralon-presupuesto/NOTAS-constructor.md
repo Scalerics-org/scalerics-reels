@@ -188,3 +188,28 @@ camión navy con MATERIALES GUSTAVO enfrente y Mónica, "Es mi camión.") · Q5i
 - Render (candado, `--workers 2`, SwiftShader): **22 min 32 s** para 47,03 s (capture 22 min 23 s); paso10.sh: 42 s.
   renders/corralon-presupuesto-final.mp4: 47,08 s, -14,0 LUFS integrado, pico -3,2 dBFS (loudnorm TP -3,10). Hoja del final
   renders/hoja.png coincide con los snapshots. Portada regenerada (fondo limpio nuevo, chica "Sábado, 10:00.").
+
+## Corrección ronda 2 · 44,97 s (mp4 final 45,01 s)
+Duración 47,03 → **44,97 s**. Parte 1 0-20,39 · cartel 20,39-22,39 · parte 2 + cierre 22,39-44,97 = 22,58 s (50,2 %) ·
+C 41,5 (tarjeta PRESUPUESTO 41,92-44,97 = 3,05 s).
+- Recortes: montaje del domingo (19:10/21:30/23:20 cada 0,46 s, P2c 0,7 s), pausa P4p 0,7 → 0,5 (rótulo "Seguimientos: 0" a
+  +0,22), cola de P6i (P1 = fin m8 + 0,2), P5/P6 más justos, Q1t, Q3c, Q3a → Q4, panel Q4t, Q5i 0,85 → 0,75, aire final 0,14,
+  m5/m5b 0,05 antes; atempo m1 1,14 → 1,18 (CORTE 1,5), t3 1,13 → 1,17, narrador 1,05 → 1,1 (MAS 0,74). STT: m1 "Gustavo me
+  pasas presupuesto es toda la casa", t3 "Gustavo la de la casa te compro", narrador "un seguimiento más tarde".
+- Arte 1: la tablet del mostrador en Q1g muestra la ficha vacía; se llena en el primer plano (Q1t).
+- Arte 2: Q1g más atrás (fov 56): Gustavo entero y la tablet en cuadro; la burbuja arriba de la cabeza (600, 280).
+- Arte 3: Q5h con Mónica fuera de cuadro y la burbuja abajo a la derecha con la cola a la cabeza de Gustavo.
+- Arte 4: P2b con la cinta en el centro llenando abajo; la lámpara corrida (-1,78; -0,3), fuera de la cara.
+- Arte 5: Tito oculto en los contraplanos de Gustavo (P3g, Q4b): ya no hay puños sueltos.
+- Arte 6: la guía de "con otro" termina en los ladrillos de la caja del camión gris, lejos de la cabeza.
+- Arte 7: P6i (y Q5i) más atrás: volante abajo a la izquierda, tablero gris, espejo y marco.
+- Bajas: Tito con el gorro más arriba (no apoya en los ojos) y cuello de ropa más alto; giro de la tablet al final de la
+  línea de Tito (sin dorso negro antes del corte); Gustavo en P1 con los ojos abiertos y una ceja arriba (no "dormido");
+  casco del peón sin la cresta; total de la tablet que sigue a los renglones; hoja "Aceptado" del camión: "Primera entrega:
+  martes 8:00"; pop en el rótulo "Con tu lista de precios"; portada con Mónica entera (cámara -0,52/1,5/3,2).
+  Sin cambio: letreros tapados en P5/Q5g/cierre (aceptado), tachado del total ("igual 1.260.000"), palabra PRESUPUESTO.
+- Mezcla (MEDIR=1): -14,1 LUFS, pico -3,4 dBFS, mediana voz-resto +24,4 LU, mínimo +12,5 LU (pareadas), sin voz máx -31,5
+  LUFS, silencedetect (-50 dB, 0,1 s): ninguno. Final: -14,0 LUFS, pico -3,0 dBFS (loudnorm TP -3,19).
+- Pasadas: renders/prev/d1-d3 y por2; renders/snap/r3a (cada 0,5 s) y renders/snap/r3c (5 cuadros a 30 fps en 15 cortes
+  tocados). `check --json`: 0 errores.
+- Render: **22 min 51 s** (capture 22 min 46 s), paso10.sh 58 s.

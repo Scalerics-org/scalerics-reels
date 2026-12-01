@@ -10,6 +10,6 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "Fondo limpio (r2): P1 a 2,8 s con LIMPIO=1 VER=portada y la cámara -0.6,1.5,2.9 → -0.4,1.22,0.0 fov 50 (Gustavo entero con los ojos abiertos, Mónica de 3/4, la lista colgando). Regenerar: SINAUDIO=1 LIMPIO=1 VER=portada node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev2.mjs \"2.8@-0.6,1.5,2.9,-0.4,1.22,0.0,50\" renders/prev/por && cp renders/prev/por/t-00-2.80.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs. portada.mjs pide un mp4 aunque use el fondo limpio.",
+ "nota": "Fondo limpio (r2): P1 a 2,8 s con LIMPIO=1 VER=portada y la cámara -0.52,1.5,3.2 → -0.36,1.22,0.0 fov 50 (r3: Mónica entera) (Gustavo entero con los ojos abiertos, Mónica de 3/4, la lista colgando). Regenerar: SINAUDIO=1 LIMPIO=1 VER=portada node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev2.mjs \"2.8@-0.52,1.5,3.2,-0.36,1.22,0.0,50\" renders/prev/por && cp renders/prev/por/t-00-2.80.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs. portada.mjs pide un mp4 aunque use el fondo limpio.",
  "sello_top": "330px"
 }

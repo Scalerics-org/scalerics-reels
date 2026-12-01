@@ -29,7 +29,7 @@ const T = {};
 const ALIAS = { m1b: "m1", t3b: "t3", m5b: "m5" };
 const fin = (k) => r2(T[k] + LEN[ALIAS[k] ?? k]);
 // dónde arranca la segunda mitad de las líneas en dos tiempos (medido con silencedetect sobre assets/voice, ver NOTAS)
-const CORTE = { m1: 1.55, m5: 0.87, m6: 2.08, m8: 1.72, g12: 0.67, g13: 0.86 };
+const CORTE = { m1: 1.5, m5: 0.87, m6: 2.08, m8: 1.72, g12: 0.67, g13: 0.86 };
 // ---- parte 1 ----
 // P1 · cuadro 0, sábado 10:00: Mónica ya desenrolla la lista de materiales sobre el mostrador; el rollo cae por el frente
 // hasta el piso y sigue rodando: "Gustavo, ¿me pasás presupuesto? Es toda la casa." · P1g Gustavo mira el rollo que no
@@ -38,54 +38,54 @@ T.m1 = 0.05;
 T.p1g = r2(fin("m1") - 0.04); T.g2 = r2(fin("m1") + 0.08);   // (r1) corta sobre la risita de "Es toda la casa"
 // P2 · el montaje del domingo a la noche (sin voz, ~2,4 s): 19:10 · 21:30 (la cinta ya cuelga) · 23:20 (enrulada en el
 // piso; push-in al display "1.260.000") · el inserto del celular: Enviado 23:22 → Visto
-T.p2 = r2(fin("g2") + 0.12);
-T.n1 = T.p2; T.n2 = r2(T.p2 + 0.52); T.n3 = r2(T.p2 + 1.04); T.rot4h = r2(T.n3 + 0.12);
-T.p2c = r2(T.p2 + 1.52); T.enviado = r2(T.p2c - 0.05); T.visto = r2(T.p2c + 0.42);
+T.p2 = r2(fin("g2") + 0.08);
+T.n1 = T.p2; T.n2 = r2(T.p2 + 0.46); T.n3 = r2(T.p2 + 0.92); T.rot4h = r2(T.n3 + 0.1);   // (r3) montaje más corto
+T.p2c = r2(T.p2 + 1.38); T.enviado = r2(T.p2c - 0.05); T.visto = r2(T.p2c + 0.42);
 // P3 · jueves: el mostrador de día, Tito con los codos; Gustavo enrolla la cinta: "Gustavo, ¿la de la casa te compró?" /
 // "Yo no ando persiguiendo a nadie."
-T.p3 = r2(T.p2c + 0.78); T.t3 = r2(T.p3 + 0.08); T.g4 = r2(fin("t3") + 0.06);
+T.p3 = r2(T.p2c + 0.7); T.t3 = r2(T.p3 + 0.08); T.g4 = r2(fin("t3") + 0.03);
 // P4 · tres semanas después, desde el portón: el camión gris descarga en la obra; Mónica cruza con el casco:
 // "¡Gustavo! ¡Arrancamos la casa!" · P4m: "El de la otra cuadra me escribió todos los días. ¡Un pesado!"
-T.p4 = r2(fin("g4") + 0.1); T.m5 = r2(T.p4 + 0.3);
+T.p4 = r2(fin("g4") + 0.1); T.m5 = r2(T.p4 + 0.25);
 T.p4m = r2(fin("m5") + 0.02); T.m6 = r2(T.p4m + 0.05);
 // la pausa: los dos en el portón con el camión descargando atrás; rótulos
-T.p4p = r2(fin("m6") + 0.04); T.rotP = r2(T.p4p + 0.08); T.rotS = r2(T.p4p + 0.38);
+T.p4p = r2(fin("m6") + 0.04); T.rotP = r2(T.p4p + 0.08); T.rotS = r2(T.p4p + 0.22);
 // P5 · primer plano de Gustavo, seco: "Por lo menos yo no fui pesado."
-T.p5 = r2(T.p4p + 0.7); T.g7 = r2(T.p5 + 0.24);
+T.p5 = r2(T.p4p + 0.5); T.g7 = r2(T.p5 + 0.18);   // (r3) pausa 0,7 → 0,5
 // P6 · Mónica, agradecida: "¡Y gracias por tu presupuesto! Se lo pasé a él." · P6i el tablero del camión gris: la hoja tachada
-T.p6 = r2(fin("g7") + 0.25); T.m8 = r2(T.p6 + 0.06);
+T.p6 = r2(fin("g7") + 0.15); T.m8 = r2(T.p6 + 0.06);
 T.p6i = r2(T.m8 + CORTE.m8 - 0.02);   // el inserto entra con "Se lo pasé a él."
-const P1 = r2(Math.max(fin("m8") + 0.32, T.p6i + 1.0));
+const P1 = r2(Math.max(fin("m8") + 0.2, T.p6i + 0.9));   // (r3) cola de P6i más corta
 const P2 = r2(P1 + Math.max(2.0, LEN.nar + 0.08));
 // ---- parte 2 ----
 // Q1 · el mismo cuadro 0 (la tablet en el atril): el mismo audio de Mónica · Q1g Gustavo toca la tablet: "Te lo armo
 // ahora." · Q1t el presupuesto se arma con la lista de precios; "Enviar por WhatsApp"
 T.q1 = P2; T.m1b = r2(P2 + 0.06);
 T.q1g = r2(fin("m1b") - 0.04); T.g10 = r2(fin("m1b") + 0.06); T.toca = r2(T.q1g + 0.15);
-T.q1t = r2(fin("g10") + 0.08); T.filas = [0.12, 0.27, 0.42, 0.57].map((d) => r2(T.q1t + d)); T.total = r2(T.q1t + 0.75); T.enviar = r2(T.q1t + 1.25);
+T.q1t = r2(fin("g10") + 0.08); T.filas = [0.12, 0.27, 0.42, 0.57].map((d) => r2(T.q1t + d)); T.total = r2(T.q1t + 0.75); T.enviar = r2(T.q1t + 1.12);
 // Q2 · el celular de Mónica: el presupuesto con "Aceptar" / "Tengo una duda"
-T.q2 = r2(T.enviar + 0.2); T.llega = r2(T.q2 - 0.05); T.rotQ2 = r2(T.q2 + 0.35);
+T.q2 = r2(T.enviar + 0.18); T.llega = r2(T.q2 - 0.05); T.rotQ2 = r2(T.q2 + 0.35);
 // Q3 · lunes, 2 días después: el celular de Gustavo: "Mónica no respondió · Hoy toca seguimiento" con el mensaje listo;
 // toca "Enviar" · Q3m Mónica en su terreno lee: "¡Ay, qué atentos!" · Q3a su celular: Aceptar → "Aceptado ✓"
-T.q3 = r2(T.q2 + 1.15); T.rotQ3 = r2(T.q3 + 0.25); T.seg = r2(T.q3 + 1.05); T.segOk = r2(T.seg + 0.1);
-T.q3m = r2(T.seg + 0.32); T.noti3 = r2(T.q3m + 0.06); T.m11 = r2(T.q3m + 0.25);
+T.q3 = r2(T.q2 + 1.02); T.rotQ3 = r2(T.q3 + 0.25); T.seg = r2(T.q3 + 0.95); T.segOk = r2(T.seg + 0.1);
+T.q3m = r2(T.seg + 0.3); T.noti3 = r2(T.q3m + 0.06); T.m11 = r2(T.q3m + 0.25);
 T.q3a = r2(fin("m11") + 0.06); T.acepta = r2(T.q3a + 0.3); T.aceptado = r2(T.acepta + 0.1);
 // Q4 · el mostrador: Tito (el mismo audio) · Q4t el panel "Presupuestos abiertos" (Ganados 3 → 4) · Q4b "Compró. Con un botón."
-T.q4 = r2(T.q3a + 0.92); T.t3b = r2(T.q4 + 0.08); T.gira = r2(fin("t3b") - 0.3);
+T.q4 = r2(T.q3a + 0.82); T.t3b = r2(T.q4 + 0.08); T.gira = r2(fin("t3b") - 0.12);   // (r3) el giro empieza al final: en el corte no se ve el dorso
 T.q4t = r2(fin("t3b") + 0.06); T.gana = r2(T.q4t + 0.3); T.rotQ4 = r2(T.q4t + 0.25);
-T.q4b = r2(T.q4t + 0.98); T.g12 = r2(T.q4b + 0.06);
+T.q4b = r2(T.q4t + 0.88); T.g12 = r2(T.q4b + 0.06);
 // Q5 · tres semanas después, el mismo encuadre de P4: el camión navy de MATERIALES GUSTAVO descarga en la obra; el mismo
 // "¡Gustavo! ¡Arrancamos la casa!" · Q5g "Ya sé. Es mi camión." · Q5i el tablero del camión navy: la hoja "Aceptado ✓" ·
 // Q5b Tito enrolla la cinta y la guarda en el cajón
-T.q5 = r2(fin("g12") + 0.15); T.m5b = r2(T.q5 + 0.35);
+T.q5 = r2(fin("g12") + 0.15); T.m5b = r2(T.q5 + 0.3);
 T.q5g = r2(fin("m5b") + 0.04); T.g13 = r2(T.q5g + 0.08);
 T.q5i = r2(fin("g13") + 0.04);
-T.q5b = r2(T.q5i + 0.85); T.guarda = r2(T.q5b + 0.3); T.cierra = r2(T.q5b + 0.48);   // (r1) Q5b fuera de montaje (sin plano): el código queda
+T.q5b = r2(T.q5i + 0.75); T.guarda = r2(T.q5b + 0.3); T.cierra = r2(T.q5b + 0.48);   // (r1) Q5b fuera de montaje (sin plano): el código queda
 // C · Gustavo a cámara en el portón, su camión descargando enfrente: "Comentá PRESUPUESTO…"
 T.c = T.q5b; T.g14 = r2(T.c + 0.06);
 const iCom = PAL.g14.findIndex((w) => /PRESUP/i.test(w.text ?? w.word ?? ""));
-T.palabra = r2(T.g14 + Math.max(0.3, (PAL.g14[iCom >= 0 ? iCom : 1].start ?? 0.4) - 0.05));
-const DUR = Math.ceil((Math.ceil((T.g14 + LEN.g14 + 0.3) * 30) / 30) * 1e4) / 1e4;   // (r2) 0,3 s de aire después de "corralón"
+T.palabra = r2(T.g14 + Math.max(0.3, (PAL.g14[iCom >= 0 ? iCom : 1].start ?? 0.4) + 0.05));   // (r3) la tarjeta en ~3 s
+const DUR = Math.ceil((Math.ceil((T.g14 + LEN.g14 + 0.14) * 30) / 30) * 1e4) / 1e4;   // (r3) aire 0,14 s: la tarjeta queda en ~3 s
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.9));
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -192,7 +192,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
   ESC.push([id, P1, dur, "abajo"]);
   const palabraL = (w) => [...w].map((ch) => `<span class="l">${ch}</span>`).join("");
   const lin = (cls, ws) => `<span class="linea ${cls}">${ws.map(palabraL).join('<span class="esp"></span>')}</span>`;
-  const MAS = Number(process.env.MAS ?? 0.78);   // "más tarde…" entra cuando el narrador dice "más"
+  const MAS = Number(process.env.MAS ?? 0.74);   // "más tarde…" entra cuando el narrador dice "más"
   escena(id, dur, {
     css: `
     P .fondo { position: absolute; inset: -200px; background: ${G}; }
@@ -345,7 +345,7 @@ s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -42 });
 s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -38, dur: 0.6, fin: 0.25 });
 s("voice/narrador.wav", P1 + 0.04, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.2), r2(P1 + 0.04 + LEN.nar + 0.3)]);
 s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -42, sinDuck: true, sinHueco: true });
-for (const d of [0.02, 0.2, Number(process.env.MAS ?? 0.78)]) pop(P1 + d + 0.02, -44);   // (r2) un pop por palabra que entra ("Un", "seguimiento", "más tarde…")
+for (const d of [0.02, 0.2, Number(process.env.MAS ?? 0.74)]) pop(P1 + d + 0.02, -44);   // (r2) un pop por palabra que entra ("Un", "seguimiento", "más tarde…")
 s("sfx/whoosh.mp3", P2 - 0.3, 0, { techo: -44 });
 // ---- parte 2 ----
 // (r2) el archivo dura 12,68 s: se acababa a P2 + 11,68 y la parte 2 quedaba sin música. Segunda vuelta con fundido cruzado
@@ -358,7 +358,7 @@ papel(P2 + 0.02, -40, 1.4); s("sfx/madera-golpe.wav", P2 + 1.05, 0, { techo: -46
 voz("m1", T.m1b, -1);
 whoosh(T.q1g - 0.05, -48);
 voz("g10", T.g10, -1); toque(T.toca + 0.2, -40);
-whoosh(T.q1t - 0.04, -49);
+whoosh(T.q1t - 0.04, -49); pop(T.q1t + 0.32, -44);   // (r3) el rótulo "Con tu lista de precios"
 for (const t of T.filas) { tecla(t, t === T.filas[0] ? -47 : -43); tic(t + 0.05, t === T.filas[0] ? -47 : -44); }   // cada renglón que entra desde la lista de precios
 ding(T.total, -40);
 toque(T.enviar, -38); s("sfx/whoosh.mp3", T.enviar + 0.05, 0, { techo: -44, vel: 1.5, dur: 0.4, fin: 0.1 });

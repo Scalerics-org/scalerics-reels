@@ -554,7 +554,7 @@ function dibujarHoja(x, w, h, tachada) {
     const wA = x.measureText("Aceptado").width, sT = 92, gap = 32, ancho = wA + gap + sT, pad = 56, x0 = -ancho / 2;
     x.strokeStyle = "#3fa60a"; x.lineWidth = 14; x.fillStyle = "rgba(92,230,17,0.18)"; x.beginPath(); x.roundRect(x0 - pad, -95, ancho + 2 * pad, 190, 30); x.fill(); x.stroke();
     x.fillStyle = "#3fa60a"; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText("Aceptado", x0, 6); tilde(x, x0 + wA + gap + sT / 2, 6, sT, "#3fa60a", 20); x.restore();
-    x.fillStyle = "#3fa60a"; x.textAlign = "left"; x.font = F(800, 44); x.fillText("Primera entrega: mañana 8:00", 44, 1030);
+    x.fillStyle = "#3fa60a"; x.textAlign = "left"; x.font = F(800, 44); x.fillText("Primera entrega: martes 8:00", 44, 1030);   // (r3) impresa: el día, no "mañana"
   }
 }
 const hojaGrisT = lienzo(HOJA_W, HOJA_H, (x, w, h) => dibujarHoja(x, w, h, true));
@@ -572,8 +572,7 @@ function casco(per, color = C.cr) {
   const m = mat(color, 0.4);
   g.add(mesh(new THREE.SphereGeometry(R0 * 1.09, 32, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), m, 0, 0, 0));
   const ala = mesh(new THREE.CylinderGeometry(R0 * 1.24, R0 * 1.26, 0.022, 36), m, 0, 0.005, 0.025); ala.scale.z = 1.08; g.add(ala);
-  g.add(caja(0.05, 0.06, R0 * 1.9, m, 0, R0 * 1.06, 0, 0.02));
-  return sombras(g);
+  return sombras(g);   // (r3) sin la cresta: se leía como una varilla suelta
 }
 // el casco blanco suelto (Mónica lo lleva en la mano: no puesto, que se vea la cara)
 function crearCascoSuelto() {
@@ -585,7 +584,7 @@ function crearCascoSuelto() {
   return sombras(g);
 }
 function gorro(per, color = C.navy3) {
-  const g = new THREE.Group(); g.position.set(0, CC0 + 0.03, -0.01); g.rotation.x = -0.08; per.cabeza.add(g);
+  const g = new THREE.Group(); g.position.set(0, CC0 + 0.055, -0.01); g.rotation.x = -0.12; per.cabeza.add(g);   // (r3) más arriba: no apoya en los ojos
   const m = mat(color, 0.95);
   g.add(mesh(new THREE.SphereGeometry(R0 * 1.07, 32, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), m, 0, 0.02, 0));
   const dob = mesh(new THREE.CylinderGeometry(R0 * 1.1, R0 * 1.12, 0.1, 32, 1, true), m, 0, 0.04, 0); dob.material = m.clone(); dob.material.side = THREE.DoubleSide; dob.material.color.multiplyScalar(0.85); g.add(dob);
@@ -611,7 +610,7 @@ lapizOreja(gustavo);
   semilla = 41; for (let i = 0; i < 17; i++) { const a = Math.PI * 1.5 - 1.35 + (i / 16) * 2.7, e = -0.38 + az() * 0.08, r = R0 * 1.03; const m = mesh(new THREE.SphereGeometry(1, 10, 8), pm, r * -Math.cos(a) * Math.cos(e), CC0 + 0.01 + R0 * 0.97 * Math.sin(e), r * Math.sin(a) * Math.cos(e) * 0.97 - 0.012); m.scale.set(0.05, 0.045 + az() * 0.02, 0.022); m.lookAt(m.position.clone().multiplyScalar(2).setY(m.position.y)); m.scale.set(0.05, 0.045, 0.022); gustavo.cabeza.add(m); } }
 { const mq = mat(0x0f1a2e, 0.8); for (const [y, r] of [[0.12, 0.262], [0.24, 0.266], [0.35, 0.252]]) { const a = mesh(new THREE.TorusGeometry(r, 0.008, 5, 40, Math.PI * 2 - 0.75), mq, 0, y, 0); a.rotation.set(Math.PI / 2, 0, Math.PI / 2 + 0.375); a.scale.y = 0.86; gustavo.cuerpo.add(a); } }
 const tito = crearPersonaje({ nombre: "Tito", piel: PIEL.morena, pelo: 0xb9b6b0, peinado: "costados", cejasColor: 0xd8d4cc, cejaGruesa: true, mejillasBajas: true,
-  camisa: MARCA.cr2, mangas: "largas", cuello: MARCA.navy3, cuelloBotones: false, cuelloAlto: 0.04,
+  camisa: MARCA.cr2, mangas: "largas", cuello: MARCA.navy3, cuelloBotones: false, cuelloAlto: 0.08,
   campera: { color: MARCA.cr, cuello: MARCA.navy3, cierre: 0xb4b2a3, abierta: false },
   pantalon: 0x5a5550, zapatos: 0x3b2a20, panza: 1.05, nariz: 0.066, mejillas: 0xa8604a, alto: 0.97,
   dedos: true, parpadeoCada: 999, parpadeosExtra: [] });   // (r2) sin parpadeos: caían en sus sílabas
@@ -794,7 +793,7 @@ function dibujarNuevo(x, W, H, { n = 0, total = 0, pulsa = 0, enviado = 0 }) {
   // el total
   x.fillStyle = "#16243d"; rr(x, 36, 990, W - 72, 170, 30);
   x.fillStyle = "#efeee5"; x.textAlign = "left"; x.font = F(800, 56); x.fillText("Total", 76, 1075);
-  x.fillStyle = "#5ce611"; x.textAlign = "right"; x.font = F(900, 96); x.fillText(total ? "$ 1.260.000" : "$ " + plata(n * 92000).slice(2), W - 70, 1078);
+  x.fillStyle = "#5ce611"; x.textAlign = "right"; x.font = F(900, 96); x.fillText(total ? "$ 1.260.000" : (() => { const S = [0, 228000, 290400, 324600, 367800], i = Math.min(3, Math.floor(n)); return plata(lerp(S[i], S[i + 1], n - i)); })(), W - 70, 1078);   // (r3) el total sigue a los renglones
   // el botón
   const by = 1196; x.fillStyle = enviado ? "#5ce611" : pulsa ? "#3fa60a" : "#5ce611"; x.strokeStyle = "#0b1220"; x.lineWidth = 8; x.beginPath(); x.roundRect(36, by, W - 72, 150, 75); x.fill(); x.stroke();
   x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 62); x.fillText(enviado ? "Enviado" : "Enviar por WhatsApp", W / 2 - (enviado ? 30 : 0), by + 78); if (enviado) tilde(x, W / 2 + 150, by + 78, 56, "#0b1220", 13);
@@ -974,10 +973,10 @@ function dibujarTabInserto(t, pa) {
 // la tablet 3D del mostrador (parte 2)
 function ponerTablet3D(t) {
   let e;
-  if (t < T.toca) e = "reposo"; else if (t < T.q2) e = "nuevo"; else if (t < T.gira) e = "reposo"; else e = "panel";
+  if (t < T.toca) e = "reposo"; else if (t < T.q1t) e = "vacio"; else if (t < T.q2) e = "nuevo"; else if (t < T.gira) e = "reposo"; else e = "panel";   // (r3) en Q1g la ficha vacía: se llena en el primer plano
   if (e === claveTab3) return; claveTab3 = e;
   const x = tabT.userData.x;
-  if (e === "reposo") dibujarReposo(x, TW, TH); else if (e === "nuevo") dibujarNuevo(x, TW, TH, { n: 4, total: 1 }); else dibujarPanel(x, TW, TH, { k: 1 });
+  if (e === "reposo") dibujarReposo(x, TW, TH); else if (e === "vacio") dibujarNuevo(x, TW, TH, { n: 0, total: 0 }); else if (e === "nuevo") dibujarNuevo(x, TW, TH, { n: 4, total: 1 }); else dibujarPanel(x, TW, TH, { k: 1 });
   tabT.needsUpdate = true;
 }
 function dibujarCelInserto(t, pa) {
@@ -1050,10 +1049,10 @@ function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1
 const L2 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 // encuadres (px, py, pz, mx, my, mz, fov) · k: 0 → 1 a lo largo del plano (push-in suave)
 const CA = (k) => L2([-0.58, 1.68, 3.1, -0.4, 1.12, 0.15, 50], [-0.56, 1.66, 2.96, -0.4, 1.14, 0.15, 49], k);   // (r1) más cerca: Gustavo más grande   // el cuadro 0 (P1, Q1)
-const QG1 = [-0.6, 1.45, 1.15, -0.45, 1.12, -0.3, 50], QG2 = QG1.map((v, i) => v + [0.02, 0, -0.08, 0, 0, 0, -1][i]);
+const QG1 = [-0.76, 1.5, 1.8, -0.64, 1.15, -0.4, 56], QG2 = QG1.map((v, i) => v + [0.01, 0, -0.08, 0, 0, 0, -1][i]);   // (r3) más atrás: Gustavo entero y la tablet en cuadro
 const CG = (k) => L2([-0.42, 1.5, 1.62, -0.95, 1.38, -0.6, 44], [-0.46, 1.5, 1.5, -0.95, 1.4, -0.6, 42], k);   // Gustavo (P1g, Q1g)
 const CN1 = (k) => L2([0.35, 1.52, 1.75, -1.0, 1.12, -0.25, 42], [0.3, 1.5, 1.6, -1.0, 1.12, -0.25, 41], k);   // 19:10
-const CN2 = (k) => L2([-0.5, 0.8, 1.6, -0.85, 1.0, 0.0, 52], [-0.52, 0.8, 1.5, -0.85, 1.0, 0.0, 50], k);   // (r2) bajo y de frente: la cinta colgando llena el cuadro, Gustavo entero   // 21:30: la cinta cuelga
+const CN2 = (k) => L2([-0.85, 0.65, 1.5, -1.1, 0.95, 0.0, 52], [-0.86, 0.65, 1.42, -1.1, 0.95, 0.0, 50], k);   // (r3) la cinta al centro y llenando abajo; la lámpara fuera de la cara   // (r2) bajo y de frente: la cinta colgando llena el cuadro, Gustavo entero   // 21:30: la cinta cuelga
 const CN3 = (k) => L2([-0.98, 1.6, -0.76, -1.05, 1.11, -0.07, 44], [-1.04, 1.45, -0.53, -1.05, 1.11, -0.07, 40], eio(k));   // el punto de vista de Gustavo (él no se ve)   // 23:20: push-in al display
 const CT = (k) => L2([0.25, 1.5, -1.3, -0.6, 1.38, 0.72, 44], [0.23, 1.5, -1.22, -0.6, 1.38, 0.72, 43], k);   // (r2) la pared del fondo está en z -1,6: la cámara no puede ir más atrás de -1,3   // (r2) a la altura de los ojos de Tito, de 3/4 (antes muy picado: se deformaba)   // Tito con los codos, desde el lado de Gustavo (P3, Q4)
 const CGu = (k) => L2([0.8, 1.72, 1.4, -0.95, 1.45, -0.6, 44], [0.74, 1.72, 1.3, -0.95, 1.46, -0.6, 42], k);   // Gustavo, por encima del hombro de Tito (P3g, Q4b)
@@ -1064,10 +1063,10 @@ const CQ5 = (k) => L2([XC - 0.3, 2.4, 1.6, XC - 0.75, 0.95, 6.5, 50], [XC - 0.3,
 const CP4p = (k) => L2([XC - 0.1, 2.1, -1.3, XC + 0.0, 1.35, 6.0, 44], [XC - 0.1, 2.08, -1.2, XC + 0.0, 1.35, 6.0, 43], k);   // (r2) más alta: el camión gris descargando entero detrás de los dos   // la pausa: los dos y el camión
 const CP5 = (k) => L2([XC - 0.42, 1.52, 3.5, XC - 0.47, 1.76, 0.9, 32], [XC - 0.43, 1.52, 3.32, XC - 0.47, 1.76, 0.9, 31], k);   // (r1) un poco desde abajo: el cartel MATERIALES GUSTAVO de adentro detrás de la cabeza   // Gustavo de cerca
 const CP6 = (k) => L2([XC + 0.15, 1.66, -0.35, XC + 0.25, 1.48, 1.95, 34], [XC + 0.15, 1.66, -0.25, XC + 0.25, 1.48, 1.95, 33], k);   // Mónica de cerca
-const CP6i = (k) => L2([XT + 0.08, 1.74, 1.3, XT + 0.13, 1.64, -0.44, 50], [XT + 0.08, 1.73, 1.22, XT + 0.13, 1.64, -0.44, 48], eo(k));   // (r2) desde el asiento: el parabrisas, el volante y el espejo en cuadro   // el tablero
+const CP6i = (k) => L2([XT + 0.05, 1.68, 1.6, XT + 0.05, 1.58, -0.44, 52], [XT + 0.05, 1.67, 1.52, XT + 0.05, 1.58, -0.44, 50], eo(k));   // (r3) más atrás: el volante y el tablero entran   // (r2) desde el asiento: el parabrisas, el volante y el espejo en cuadro   // el tablero
 const MT = { x: XC + 0.6, z: 12.0 };   // Mónica en su terreno (Q3m)
 const CQ3m = (k) => L2([XC + 0.4, 1.5, 9.3, XC + 0.6, 1.32, 12.0, 44], [XC + 0.4, 1.5, 9.45, XC + 0.6, 1.33, 12.0, 43], k);   // (r2) más abierto: las manos y el celular
-const CQ5h = (k) => L2([XC - 0.25, 2.25, -1.1, XC - 0.5, 1.3, 6.0, 44], [XC - 0.25, 2.23, -1.0, XC - 0.5, 1.3, 6.0, 43], k);   // (r2) "Es mi camión.": por encima del hombro de Gustavo, su camión enfrente
+const CQ5h = (k) => L2([XC - 0.55, 2.3, -1.2, XC - 1.0, 1.25, 6.0, 44], [XC - 0.55, 2.28, -1.12, XC - 1.0, 1.25, 6.0, 43], k);   // (r3) Mónica fuera de cuadro   // (r2) "Es mi camión.": por encima del hombro de Gustavo, su camión enfrente
 const CQ1g = (k) => L2(QG1, QG2, k);
 const CC = (k) => L2([XC + 0.6, 1.5, -1.65, XC + 0.6, 1.22, 0.75, 40], [XC + 0.6, 1.5, -1.55, XC + 0.6, 1.23, 0.75, 39], k);   // (r2) la cara arriba (y 300-700), la tarjeta sobre el chaleco   // el cierre
 const PLANOS = [];
@@ -1121,7 +1120,7 @@ function poseGustavo(t) {
     // P1 · mira la lista que cae (la cabeza hacia el frente del mostrador), sonrisa de oficio; "Te lo armo para el lunes."
     const p = poseEn(t, [
       [0, { ...base, giro: 0.15, ...aC(0.25, 0.32), ...MEDIA }],
-      [1.2, { ...aC(0.3, 0.5), ...CARA.incredula }, 0.4],
+      [1.2, { ...aC(0.3, 0.45), ...MEDIA, ojos: { abiertos: 0.95, feliz: 0 }, cejas: { alto: 0.3, ang: 0.05, asim: 0.9 } }, 0.4],   // (r3) una ceja arriba, ojos abiertos (se leía dormido)
       [T.g2 - 0.1, { giro: 0.12, ...aC(0.12, 0.12), ...AMABLE }, 0.3],
     ]);
     p.t = t; bocaVoz(p, t, T.g2, ENV.g2, 0.6); return p;
@@ -1330,7 +1329,7 @@ function renderAt(tIn) {
   camera.updateMatrixWorld(true);
   // ---- los objetos del galpón ----
   const noche = lugar === "noche";
-  NOCHE.visible = noche; LAMPARA.visible = noche; LAMPARA.position.set(-1.6, Y, -0.22); LAMPARA.rotation.y = 1.3; FOCO_M.emissiveIntensity = noche ? 2.2 : 0;
+  NOCHE.visible = noche; LAMPARA.visible = noche; LAMPARA.position.set(-1.78, Y, -0.3); LAMPARA.rotation.y = 1.3; FOCO_M.emissiveIntensity = noche ? 2.2 : 0;
   // la lista de Mónica: cae en P1/Q1; de noche, doblada al lado de la calculadora; después no está
   const tL = p2 ? t - P2 : t;
   LISTA_M.visible = ROLLO_L.visible = (!p2 && t < T.p2) || (p2 && t < T.q2);
@@ -1387,6 +1386,7 @@ function renderAt(tIn) {
   { const ps = poseMonica(t); const ab = ps.boca.abierta; if (ab > 0.02) ps.boca.sonrisa = lerp(ps.boca.sonrisa, 0.1, cl(ab * 4)); monica.poner(ps); }
   gustavo.poner(poseGustavo(t));
   if (PEON.raiz.visible) PEON.poner(posePeon(t));
+  tito.raiz.visible = !(pa === "P3g" || pa === "Q4b");   // (r3) sus puños flotaban sueltos abajo a la izquierda
   gustavo.raiz.visible = !(pa === "P6i" || pa === "Q3m" || pa === "Q5b" || pa === "P2d");   // P2d es su punto de vista
   if (pa === "Q5b") gustavo.raiz.visible = false;
   if (VER === "portada") { /* el fondo de la portada: los dos y la lista cayendo */ }
@@ -1425,12 +1425,13 @@ function renderAt(tIn) {
     if (pa === "Q4b" && t >= T.g12 - 0.04) dos("g12", T.g12, 560, 420, boca(gustavo), 2);
     if (pa === "P4" || pa === "Q5") dos("m5", pa === "P4" ? T.m5 : T.m5b, 560, 520, boca(monica), 1);
     if (pa === "P4m") dos("m6", T.m6, 560, 430, boca(monica), 1);
-    if (pa === "P4p") { const [ax, ay] = objPx(CAM_GRIS, V3(-0.75, 1.3, -1.0)); if (t >= T.rotP) { ponerGlobo(GL.rotP, 540, 330, ent(T.rotP), null, 1); ponerGuia(GUIAS[0], 540, 420, ax, ay, eo(sg(t, T.rotP, T.rotP + 0.25))); } if (t >= T.rotS) ponerGlobo(GL.rotS, 540, 1720, ent(T.rotS), null, 1); }
+    if (pa === "P4p") { const [ax, ay] = objPx(CAM_GRIS, V3(-1.3, 1.55, 0.0)); if (t >= T.rotP) { ponerGlobo(GL.rotP, 540, 330, ent(T.rotP), null, 1); ponerGuia(GUIAS[0], 540, 420, ax, ay, eo(sg(t, T.rotP, T.rotP + 0.25))); } if (t >= T.rotS) ponerGlobo(GL.rotS, 540, 1720, ent(T.rotS), null, 1); }   // (r3) la guía a los ladrillos de la caja, lejos de la cabeza de Gustavo
     if (pa === "P5" && t >= T.g7 - 0.04) ponerGlobo(GL.g7, 540, 420, ent(T.g7 - 0.04), boca(gustavo), 1);
-    if ((pa === "Q5g" || pa === "Q5h") && t >= T.g13 - 0.04) dos("g13", T.g13, 540, 420, boca(gustavo), 1);
+    if (pa === "Q5g" && t >= T.g13 - 0.04) dos("g13", T.g13, 540, 420, boca(gustavo), 1);
+    if (pa === "Q5h") ponerGlobo(GL.g13, 700, 1180, 1, (() => { gustavo.raiz.updateMatrixWorld(true); return enPantalla(gustavo.cabeza.localToWorld(V3(0, 0.3, 0))); })(), 1);   // (r3) la cola a la cabeza de Gustavo
     if (pa === "P6") dos("m8", T.m8, 560, 400, boca(monica), 1);
     if (pa === "P6i" && t < T.m8 + LEN.m8 + 0.1) ponerGlobo(GL.m8, 560, 400, 1, null, 1);   // (r2) en el mismo lugar que en P6 (no salta)
-    if (pa === "Q1g" && t >= T.g10 - 0.04) ponerGlobo(GL.g10, 560, 420, ent(T.g10 - 0.04), boca(gustavo), 1);
+    if (pa === "Q1g" && t >= T.g10 - 0.04) ponerGlobo(GL.g10, 600, 280, ent(T.g10 - 0.04), boca(gustavo), 1);
     if (pa === "Q1t") ponerGlobo(GL.rotQ1, 540, 1800, ent(T.q1t + 0.3), null, 1);
     if (pa === "Q2c" && t >= T.rotQ2) ponerGlobo(GL.rotQ2, 540, 1790, ent(T.rotQ2), null, 1);
     if (pa === "Q3c" && t >= T.rotQ3) ponerGlobo(GL.rotQ3, 540, 1770, ent(T.rotQ3), null, 1);
