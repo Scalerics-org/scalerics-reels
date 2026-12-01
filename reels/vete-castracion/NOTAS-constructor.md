@@ -256,3 +256,9 @@ cortos) para compensar el primer plano que ahora entra más tarde; total 47,87 �
   47,37 s, -14,1 LUFS, pico -5,6 dBFS (TP -6,5). Pasada de cuadros cada 0,5 s (renders/qa-c3/h0, h32, h64) y cuadro por
   cuadro en P4→P4b, Q4→Q4b y Q1i→Q1b (renders/qa-c3/cuts.png): sin guante en el primer plano, sin franja, sin saltos.
   Queda: "Vero." (2,4-3,2 s) con el borde de arriba pegado al cartel VETERINARIAS; M4 sin tocar.
+- (r3, después) La risa pasó a Callirrhoe (la voz de Vero; Leda fue un error del pedido): partes/tomas/17-risa-Callirrhoe.wav
+  recortada a 0,84 s con fundido de 0,18 s (termina en 43,68, antes de i16 en 43,80). T.c fijo en ladra + 1,1 (no depende
+  del largo de la risa): la línea de tiempo no cambió y el video NO se re-renderizó; solo la mezcla + paso10.sh. ENV.v17 en
+  tiempos3d.js es el de la toma nueva (el render tiene la boca de la toma Leda: misma ventana, diferencia mínima).
+  Final: 47,37 s, -14,1 LUFS, pico -5,7 dBFS (TP -6,45), sin clipping; voz ≥ +14,2 LU (pareadas), sin voz ≤ -31,4.
+  La burbuja "Vero." (2,4-3,2 s) queda pegada al cartel: moverla pide re-render, se deja.

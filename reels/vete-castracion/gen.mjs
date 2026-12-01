@@ -83,7 +83,7 @@ T.q5i = r2(T.atendidas + 0.5); T.listo = r2(T.q5i + 0.2);
 T.q5 = r2(T.q5i + 0.98); T.campana2 = r2(T.q5 + 0.0); T.entraV = [T.q5, r2(T.q5 + 0.75)]; T.v1b = r2(T.q5 + 0.7);
 T.b15 = r2(T.v1b + LEN.v1 + 0.1); T.trota = [r2(T.b15 + 0.2), r2(T.b15 + 1.0)]; T.ladra = r2(T.trota[1] + 0.1);   // (r2) trota más rápido
 // C · Inés a cámara (sin gorro): "Comentá AVISOS…"
-T.risa = r2(T.ladra + 0.22); T.c = r2(Math.max(T.ladra + 1.0, T.risa + LEN.v17 + 0.12)); T.i16 = r2(T.c + 0.08); T.palabraR = r2(T.i16 + 0.6);   // (r2) el remate se sostiene 1,1 s (Toto sentado, "¡Guau!", Vero se ríe)
+T.risa = r2(T.ladra + 0.22); T.c = r2(T.ladra + 1.1);   /* la risa (v17, 0,84 s) termina antes del cierre */ T.i16 = r2(T.c + 0.08); T.palabraR = r2(T.i16 + 0.6);   // (r2) el remate se sostiene 1,1 s (Toto sentado, "¡Guau!", Vero se ríe)
 const DUR = Math.ceil((Math.ceil((T.i16 + LEN.i16 + 0.1) * 30) / 30) * 1e4) / 1e4;   // (r2) 0,35 s de cola después de la voz
 T.cierre = r2(T.palabraR + 0.35);   // (r1) la línea chica entra con la tarjeta (~2,5 s)
 
