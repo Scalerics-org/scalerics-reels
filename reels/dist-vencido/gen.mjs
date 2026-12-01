@@ -40,9 +40,9 @@ const K = (k, def) => Number(process.env[k] ?? def);
 T.n1 = 0.15; T.sorbo = 0.3;   // (ronda 1) el sorbo quedó sin sonido: es solo el gesto
 T.r2 = r2(fin("n1") + 0.12);
 // P2 · push-in a la etiqueta: Nico le pasa la manga, "12 OCT" en rojo, cae el sello VENCIDO · "Venció en octubre."
-T.p2 = r2(fin("r2") + 0.15); T.limpia = r2(T.p2 + 0.06); T.n3 = r2(T.p2 + 0.42); T.rojo = r2(T.n3 + 0.1); T.sello = r2(fin("n3") + 0.05);   // (ronda 1) el sello cae cuando termina "octubre"
+T.p2 = r2(fin("r2") + 0.15); T.limpia = r2(T.p2 + 0.06); T.n3 = r2(T.p2 + 0.15); T.rojo = r2(T.n3 + 0.1); T.sello = r2(fin("n3") + 0.05);   // (ronda 1) el sello cae cuando termina "octubre"
 // P3 · el travelling por la fila: ENTRÓ NOV · OCT · SET · JUL; los dos rótulos
-T.p3 = r2(Math.max(fin("n3") + 0.12, T.sello + 0.42)); T.rot1 = r2(T.p3 + 0.12); T.rot2 = r2(T.p3 + 1.2);
+T.p3 = r2(Math.max(fin("n3") + 0.12, T.sello + 0.6)); /* (ronda 2) el sello queda 0,6 s */ T.rot1 = r2(T.p3 + 0.12); T.rot2 = r2(T.p3 + 1.2);
 // P4 · los dos frente al pallet: "¿La ponemos en oferta?" · la pausa (la música baja) · P4r primer plano de Rubén: "La
 // oferta era en septiembre, Nico."
 T.p4 = r2(T.p3 + K("P3D", 1.8)); T.n4 = r2(T.p4 + 0.26); T.baja = r2(fin("n4") - 0.05); T.p4r = r2(fin("n4") + 0.25); T.r5 = r2(fin("n4") + K("PAUSA", 0.6));
@@ -58,7 +58,7 @@ T.q1 = P2; T.q1t = r2(P2 + 0.25); T.vence = r2(T.q1t + 0.32); T.guardar = r2(T.q
 T.q1e = r2(T.q1t + 1.4); T.verde = r2(T.q1e + 0.18);
 // Q2 · agosto, el mismo encuadre del cuadro 0 y el mismo audio · "Ya sé." / Q2i el armado en el celular: "Es la que sale
 // primero." · Q2b el pallet del fondo sale al frente
-T.q2 = r2(T.q1e + 0.68); T.n1b = r2(T.q2 + 0.1); T.r9 = r2(fin("n1b") + 0.1); T.q2i = r2(T.r9 + CORTE.r9 - 0.12); T.rotQ2 = r2(T.q2i + 0.3);   // (ronda 1) el rótulo entra ya sobre el inserto del armado y sigue en Q2b
+T.q2 = r2(T.q1e + 0.62); T.n1b = r2(T.q2 + 0.1); T.r9 = r2(fin("n1b") + 0.1); T.q2i = r2(T.r9 + CORTE.r9 - 0.12); T.rotQ2 = r2(T.q2i + 0.3);   // (ronda 1) el rótulo entra ya sobre el inserto del armado y sigue en Q2b
 T.q2b = r2(Math.max(fin("r9") + 0.12, T.q2i + 1.25));
 // Q3 · 12 de septiembre: el aviso en el celular de Rubén, toca Enviar · Q3d los dos: "¿La ponemos en oferta?" · Q3r
 // "Ya salió. En septiembre."
@@ -66,15 +66,16 @@ T.q3 = r2(T.q2b + 0.75); T.avisoR = r2(T.q3 + 0.08); T.rotQ3 = r2(T.q3 + 0.45); 
 T.q3d = r2(T.q3 + 1.4); T.n4b = r2(T.q3d + 0.1); T.q3r = r2(fin("n4b") + 0.08); T.r10 = r2(T.q3r + 0.1);
 // Q4 · la rotisería: la promo en el celular de Graciela · "¿Veinte por ciento?" · Q4r escribe "Mandame 10" · Q4c el lote
 // baja 18 → 8 → 0
-T.q4 = r2(fin("r10") + 0.12); T.promo = r2(T.q4 + 0.08); T.q4g = r2(T.q4 + 0.88); T.g11 = r2(T.q4g + 0.08);
+T.q4 = r2(fin("r10") + 0.12); T.promo = r2(T.q4 + 0.08); T.q4g = r2(T.q4 + 0.82); T.g11 = r2(T.q4g + 0.08);
 T.q4r = r2(T.g11 + CORTE.g11 - 0.08); T.escribe = r2(T.q4r + 0.08); T.manda = r2(T.q4r + 0.46);
-T.q4c = r2(Math.max(fin("g11") + 0.1, T.manda + 0.62)); T.c8 = r2(T.q4c + 0.28); T.c0 = r2(T.q4c + 0.56);   // (ronda 1) "Mandame 10" enviado queda 0,62 s
+T.q4c = r2(Math.max(fin("g11") + 0.1, T.manda + 0.62)); T.c8 = r2(T.q4c + 0.1); T.c0 = r2(T.q4c + 0.34);   // (ronda 1) "Mandame 10" enviado queda 0,62 s
 // Q5 · octubre: el panel "Vence este mes" · Q5n Nico en el fondo de la fila (el mismo audio) · Q5r Rubén ni se levanta:
 // "Mirá tranquilo." · Q5g las galletitas con etiqueta verde, Nico festeja
-T.q5 = r2(T.q4c + 1.0); T.rotQ5 = r2(T.q5 + 0.2); T.q5n = r2(T.q5 + 1.0); T.n6b = r2(T.q5n + 0.1);
+T.q5 = r2(T.q4c + 1.25);   // (ronda 2) el estado final "18 → 8 → 0" queda 0,91 s
+ T.rotQ5 = r2(T.q5 + 0.2); T.q5n = r2(T.q5 + 1.0); T.n6b = r2(T.q5n + 0.1);
 T.q5r = r2(fin("n6b") + 0.08); T.r12 = r2(T.q5r + 0.12); T.q5g = r2(fin("r12") + 0.12);
 // C · Rubén a cámara en el pasillo, la fila 3 con etiquetas verdes atrás
-T.c = r2(T.q5g + 0.62);
+T.c = r2(T.q5g + 0.56);
 T.r13 = r2(T.c + 0.06);
 // "VENCE" empieza donde termina el primer silencio de la toma
 const SIL13 = [...execSync(`ffmpeg -hide_banner -i assets/voice/r13.wav -af silencedetect=n=-35dB:d=0.05 -f null - 2>&1`).toString().matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]).filter((x) => x > 0.15 && x < 1.0);
@@ -187,7 +188,7 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
     P svg.manchas { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; }
     P .texto { position: absolute; left: 0; right: 0; top: 600px; text-align: center; transform: rotate(-4deg); }
     P .linea { display: block; font: 900 150px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
-    P .linea.c { margin-top: 18px; }
+    P .linea.c { margin-top: 18px; font-size: 128px; }
     P .l { display: inline-block; position: relative; color: ${CR}; -webkit-text-stroke: 16px ${NAVY}; paint-order: stroke fill; text-shadow: 0 16px 0 ${NAVY}, 10px 16px 0 ${NAVY}; }
     P .esp { display: inline-block; width: 0.32em; }`,
     html: `      <div class="fondo"></div>
@@ -226,7 +227,7 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.08, ease: "power2.in" }, ${r2(dur - 0.42)});   // se va con el iris`,
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.08, ease: "power2.in" }, ${r2(dur - 0.52)});   // se va con el iris`,
   });
 }
 
@@ -277,7 +278,7 @@ const s = (f, t, db, o = {}) => S.push([f, r2(t), db, o]);
 const pop = (t, techo = -40) => s("sfx/pop.mp3", t, 0, { desde: 0.11, techo });
 const VOZ = [];
 // (ronda 1) niveles parejos entre líneas (medidos en el stem de voz, ±1 LU): ganancia por línea
-const GV = { n1: -1, n3: 0.5, n4: -0.5, n6: 2, r2: 1.2, r5: 1.5, r7: 0.2, r9: 0.5, r10: 0.5, g11: 0, r12: 1.3, r13: 2 };
+const GV = { n1: -1, n3: 0.5, n4: -0.5, n6: 2.7, r2: 1.2, r5: 1.5, r7: 0.6, r9: 0.5, r10: 1.8, g11: 0, r12: 1.7, r13: 2 };
 const voz = (f, t, db = -1, o = {}) => { s(`voice/${f}.wav`, t, db + (GV[f] ?? 0), { voz: true, fin: 0.04, ...o }); VOZ.push([r2(t - 0.3), r2(t + LEN[f] + 0.4)]); };
 const vibra = (t, techo = -40, dur = 0.6) => s("sfx/vibra.wav", t, 0, { techo, dur, fin: 0.12 });
 const ring = (t, dur, techo = -38) => s("sfx/bsb-ring.wav", t, 0, { desde: 0.2, dur, fin: 0.04, techo });
@@ -333,10 +334,10 @@ s("sfx/whoosh.mp3", P2 - 0.42, 0, { techo: -38 });
 s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(T.c - P2 + 0.1), fi: 0.4, fin: 0.1, techo: -37 });
 s("bgm/pizzicato-lleno.wav", T.c - 0.05, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.05), fi: 0.45, fin: 0.6, techo: -38 });
 // Q1: el muelle (el camión en marcha), los toques en la tablet, Guardado, la etiqueta verde
-deposito(r2(P2 - 0.4), T.q4, -48); motorIdle(r2(P2 - 0.4), T.q2, -46);
+deposito(r2(P2 - 0.4), T.q4, -48); motorIdle(r2(P2 - 0.4), T.q2, -50);
 pop(T.rotQ1, -44);
-teclas(T.vence, 0.4, -42); toque(T.guardar, -40); ding(T.guardado + 0.08, -42);
-whoosh(T.q1e - 0.03, -46); ding(T.verde, -40);
+teclas(T.vence, 0.4, -38); toque(T.guardar, -39); ding(T.guardado + 0.08, -38);
+whoosh(T.q1e - 0.03, -46); ding(T.verde, -38);
 // Q2: la transpaleta otra vez, el celular de Rubén, el pallet del fondo sale
 s("sfx/k-metal-pesado-2.wav", T.q2 + 0.04, 0, { techo: -42 });
 voz("n1", T.n1b, -1); voz("r9", T.r9, -1);
@@ -360,7 +361,7 @@ voz("n6", T.n6b, -1);
 oficina(T.q5r, T.q5g, -47);
 voz("r12", T.r12, -1);
 deposito(T.q5g, DUR, -48);
-ding(T.q5g + 0.12, -46); whoosh(T.q5g + 0.02, -42);   // (ronda 1) el festejo de Nico
+ding(T.q5g + 0.12, -38); whoosh(T.q5g + 0.02, -36);   // (ronda 1) el festejo de Nico
 // C: Rubén a cámara
 whoosh(T.c - 0.08, -47);
 voz("r13", T.r13, -1);
