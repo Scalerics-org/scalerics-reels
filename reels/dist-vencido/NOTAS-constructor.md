@@ -238,3 +238,71 @@ Recortes: Q1 -0,25 · travelling P3 2,0 → 1,8 · Q4c 1,15 → 1,0 · Q5 antes 
 - Ninguna voz se escuchó: sobre todo el empalme de n1 y el voseo de "Mirá tranquilo.".
 - Q2b tiene pared lisa en el 25 % de arriba (sin cartel); P5/Q5n: el gesto de Nico es hacia abajo.
 - Las manos de los insertos siguen siendo las manoplas de siempre.
+
+## Ronda 3 de corrección (01-12, sobre revision-r3.md)
+Manda sobre lo de arriba donde choque. Verificación: renders/prev/pelo, dbg, r3a (52 cuadros de la capa 3D en todos los planos
+tocados), r3b (reveal de P5/Q5n, trapo, dedo en Guardar), cams (encuadres probados), renders/snap/cortes3 (62 cuadros con la
+capa HTML: el anterior y el siguiente de cada corte, el iris, el cierre). `check --json`: 0 errores. No se renderizó el mp4.
+
+**Duración: 45,5 s (igual).** Parte 1 0-17,08 · cartel 17,08-19,29 · parte 2 + cierre 26,21 s (58 %). Cortes nuevos: P3 6,88 (2,0 s)
+· P4 8,88 · P4r 10,6 · P5 13,52 · P5r 15,74 · Q1 19,29 · Q1t 19,54 (Guardar 20,36) · Q1e 20,79 · Q2 21,41 · Q2i 24,94 · Q2b 26,62 ·
+Q3 27,37 (Enviar 28,17) · Q3d 28,82 · Q3r 30,21 · Q4 32,3 · Q4g 33,12 · Q4r 34,54 · Q4c 35,62 (18 → 8 35,98; → 0 36,32) · Q5 36,95
+· Q5n 38,55 · Q5r 40,7 · Q5g 41,95 · r13 42,36 · C 42,51 (VENCE 42,68). Compensado con: cola final 0,46 → 0,3, P5r 0,1 menos,
+cartel 0,1 menos, Q1t 0,15 menos y r13 más corta.
+
+### Arte
+- 1 (ALTA) nuca de Rubén: en la COPIA de este reel (`herradura` de assets/tres.js; personajes.js sin tocar) una cáscara lisa
+  canosa cubre la nuca desde la altura de las orejas hasta el cuello (detrás de las orejas); las bolitas quedan como borde de
+  arriba. De espaldas (P5r) se lee pelo; de frente no cambia (renders/prev/dbg).
+- 2 Q4c: las cajas suben y se achican hacia arriba (no se hunden entre las tablas) y cada tanda termina justo cuando cambia el
+  contador (18 → 8 a 35,98 con 8 cajas; 18 → 8 → 0 a 36,32 con el pallet vacío); tic, caja y whoosh sincronizados; el estado final
+  queda 0,63 s.
+- 3 P5/Q5n: Nico señala atrás y abajo, al pallet de las galletitas (no la pared).
+- 4 P2: antebrazo de largo normal + brazo + manga corta verde y hombro (entra desde el borde derecho); trapo crema más chico y
+  más abajo: no tapa "LOTE 0712".
+- 5 Q1t: el dedo llega a "Guardar" (objetivo corregido); toca a 20,36.
+- 6 cierre: sin la franja navy; plano medio de Rubén con push-in lento que llena el cuadro; la tarjeta "Comentá VENCE" sobre el
+  pecho (y 1010) y la línea chica debajo; abajo se ve su cuerpo, no navy liso. Cierre 2,99 s (corte J: "Comentá" arranca 0,15 s
+  antes del corte, sobre el festejo de Nico); tarjeta 2,82 s.
+- 7 cuadro 0: cámara más baja y más cerca (la fila y los pallets más grandes, Rubén y Nico enteros), cartel "FILA 3 · MAYONESA"
+  1,5 → 2,1 m. **Límite:** el pallet vencido del fondo sigue chico (está a ~11 m); el dolor se lee en P2.
+- 8 etiqueta del pallet de julio (Q1/Q1e): "VENCE: —" hasta que se guarda en la tablet; todas las etiquetas con un poco de luz
+  propia (emissive 0,28): se leen crema, no gris.
+- 9 P3: el travelling con pausas (~0,3 s quieto en cada etiqueta NOV/OCT/SEP/JUL), 2,0 s; el rótulo "60 cajas" entra cuando la
+  cámara ya llegó a julio (8,48), con la guía anclada en el pallet.
+- 10 P4/Q3d: la fila 2 va de tres pallets de alto (llena la pared de atrás); Q1 más cerca (fov 52 → 46); Q2b: Nico al timón de la
+  transpaleta (mano derecha en el agarre, la otra señala la etiqueta).
+- 11 insertos: tablet (Producto/Cantidad/Lote 40 → 52, Vence 56), celular de Rubén ("Lotes y vencimientos" 52, "a 35 clientes"
+  54), chat de Graciela (mayorista 48, 10:02 48, Quedan 18/Vence 54, "Escribí un mensaje" 52, 10:03 ✓✓ 48). El 20 % de abajo del
+  celular de Q3 y el ancho del de Q2i no se tocaron.
+- 12 y 18 (y sonido 3): P5 y Q5n arrancan cerrados en Nico (las galletitas fuera de cuadro) y con "atrás hay otro." la cámara
+  abre y gira al pallet: la etiqueta (VENCIDO en P5, verde en Q5n) y el rótulo "Vence en mayo · Falta: 7 meses" se revelan con
+  la frase. Sin el pie "Falta: 7 meses" de 20 px dentro de la etiqueta.
+- 13 (y guion 1): galletitas limpias LOTE 1010 · ENTRÓ 10 OCT · VENCE 10 MAY (antes del 13 del calendario).
+- 14 P4r/Q3r: Rubén centrado, fov 44 → 47 (la oreja no toca el borde). El fondo del muelle queda (es el contraplano correcto).
+- 15 el rótulo "60 cajas" de P4 bajó a y 1600.
+- 17 el texto del cartel se va 0,09 s más tarde: entra el iris enseguida, sin cuadros de verde liso.
+- 16 (Graciela: triángulo del delantal, azulejos) NO se tocó.
+
+### Sonido
+- 1 cierre: ver arte 6. 4 voces: r9 nueva = "Ya sé." de 09-ruben-r3d + "Es la que sale primero." de 09-ruben-r3c, atempo 1,1
+  (2,18 s, f0 mediana ~115 Hz; la vieja 150) · r13 = 13-ruben-r3a, atempo 1,18 (2,83 s, 113 Hz; la vieja 147). Tomas nuevas con
+  partes/lineas-r3.tsv (tono "muy grave, baja y cansada"). STT: "Ya sé es la que sale primero" y "Comenta vence y te mando cómo
+  funciona para tu distribuidora". f0 medido con autocorrelación (script fuera del repo). NADIE las escuchó.
+- 2 panel "Vence este mes" 1,0 → 1,6 s (rótulo 1,4 s). 7 "Enviada ✓ · 35 clientes" 0,3 → 0,65 s (Enviar a +0,8).
+- 5 huecos: HUECO_K 0,42 → 0,3, la música de la parte 1 -40 → -38,5; en Q1 la cama baja un poco (dings) y el motor -54. Huecos de
+  -33/-36 a -31/-34 LUFS.
+- 6 P1/Q2: push-in más marcado (y la cámara nueva del cuadro 0).
+- 8-11 (escuchar n1, r7, "más stock") NO se tocaron.
+- Mezcla (`MEDIR=1 node gen.mjs`, medir.py, medir-sfx.py): mediana voz-resto +25,9 LU · mínimo +16,4 LU · máximo sin voz -31,1.
+
+### Guion, portada, descripción
+- guion 1 = arte 13. guion 2 (mayonesa a 3 meses) y 3 NO se tocaron.
+- Portada: `sello_top` 292 → 318 px (la esquina del sello queda ~y 292); fondo limpio regenerado según la `nota` (con el pelo
+  nuevo y la fila 2 de tres de alto) y portada.png rehecha (desde la raíz del worktree, con el candado).
+- descripcion.txt: 1.ª línea "Comentá VENCE…", 2 líneas, la línea de la videollamada y 5 hashtags.
+
+### No resuelto / para revisar
+- Arte 7: el pallet vencido del cuadro 0 sigue chico. Arte 16 sin tocar. Las manos de los insertos siguen siendo manoplas.
+- El corte J del cierre ("Comentá" 0,15 s sobre el festejo de Nico) y las voces nuevas, sin escuchar.
+- Hay que renderizar el mp4 y repetir QA sobre el render.

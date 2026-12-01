@@ -486,7 +486,7 @@ const CARTELES = [];   // (ronda 1) los carteles colgantes no se fusionan: se oc
   { const r = crearRack(9.6, 6); r.rotation.y = Math.PI / 2; r.position.set(9.2, 0, 1.0); DEP.add(r); }
   { const r = crearRack(4.8, 4); r.position.set(11.6, 0, PZ + 0.75); DEP.add(r); }
   // la FILA 2: aceite y harina, dos pallets de alto
-  for (let i = 0; i < 5; i++) for (let k = 0; k < 2; k++) { if (k && i === 0) continue; const p = new THREE.Group(); p.position.set(-1.62 + (i % 2 ? 0.03 : -0.02), k * 1.02, FILA[i] + (i % 2 ? 0.02 : -0.03)); p.rotation.y = Math.PI / 2; cargaPallet(p, (i + k) % 2 ? 1 : 0); DEP.add(p); }
+  for (let i = 0; i < 5; i++) for (let k = 0; k < 3; k++) { if (k && i === 0) continue;   /* (ronda 3) tres de alto: llena la pared de atrás en P4/Q3d */ const p = new THREE.Group(); p.position.set(-1.62 + (i % 2 ? 0.03 : -0.02), k * 1.02, FILA[i] + (i % 2 ? 0.02 : -0.03)); p.rotation.y = Math.PI / 2; cargaPallet(p, (i + k) % 2 ? 1 : 0); DEP.add(p); }
   // los carteles colgantes de cada fila (navy, Lexend 800) y los números pintados en el piso
   const cartelF = (txt, x, ancho) => {
     const tx = lienzo(1200, 300, (c, w, h) => { c.fillStyle = "#16243d"; c.fillRect(0, 0, w, h); c.strokeStyle = "#5ce611"; c.lineWidth = 14; c.strokeRect(12, 12, w - 24, h - 24); c.fillStyle = "#efeee5"; c.textAlign = "center"; c.textBaseline = "middle"; ajustar(c, txt, 800, 150, w - 110); c.fillText(txt, w / 2, h / 2 + 8); });
@@ -495,7 +495,7 @@ const CARTELES = [];   // (ronda 1) los carteles colgantes no se fusionan: se oc
     const pd = plano(ancho, ancho / 4, tx, 0, 0, -0.046, true); pd.rotation.y = Math.PI; g.add(pd);   // (ronda 1) el dorso: el mismo texto (era un rectángulo negro)
     for (const s of [-1, 1]) g.add(cajaS(0.02, 4.5, 0.02, M.gris, s * ancho * 0.4, 2.25 + ancho / 8, -0.02));
   };
-  cartelF("FILA 3 · MAYONESA", 0, 1.5);   // (ronda 1) el de la fila 2 se sacó: se pisaban entre sí
+  cartelF("FILA 3 · MAYONESA", 0, 2.1);   // (ronda 3) más grande: en el cuadro 0 se lee   // (ronda 1) el de la fila 2 se sacó: se pisaban entre sí
   for (const [n, x] of [["2", -1.6], ["3", 0], ["4", 1.6]]) { const tx = lienzo(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = "#6fae4a"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = F(900, 220); c.fillText(n, w / 2, h / 2 + 12); }); const p = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), new THREE.MeshStandardMaterial({ map: tx, transparent: true, roughness: 0.9 })); p.rotation.x = -Math.PI / 2; p.position.set(x, 0.006, 1.85); p.receiveShadow = true; DEP.add(p); }
   // una pila de pallets vacíos, un matafuegos y un tacho contra la pared del fondo
   for (let k = 0; k < 5; k++) { const p = crearPallet(); p.position.set(6.2, k * 0.15, PZ + 0.62); DEP.add(p); }
@@ -537,7 +537,7 @@ const FILM_M = new THREE.MeshStandardMaterial({ map: filmT, transparent: true, r
 // ---- la etiqueta del pallet (hoja crema grande dentro del film, a la altura de los ojos, en la cara +x) ----
 function crearEtiqueta(esc = 1) {
   const tex = lienzo(960, 660, () => {});
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.64 * esc, 0.44 * esc), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.64 * esc, 0.44 * esc), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.28 }));   // (ronda 3) un poco de luz propia: la hoja se lee crema, no gris
   m.rotation.y = Math.PI / 2; m.receiveShadow = true; m.userData = { tex, clave: "" };
   return m;
 }
@@ -663,6 +663,10 @@ function herradura(per) {
   };
   fila(26, 1.5, Math.PI * 2 - 1.5, -0.1, 0.0, 0.02, 0.017, 1.3);
   fila(9, 2.4, Math.PI * 2 - 2.4, -0.25, -0.02, 0.019, 0.01, 1.15);
+  // (ronda 3) de espaldas la herradura era una franja de bolitas sobre la nuca pelada: ahora el pelo canoso cubre la nuca
+  // (cáscara lisa detrás de las orejas, de la altura de las orejas para abajo) y las bolitas quedan como el borde de arriba
+  const cas = mesh(new THREE.SphereGeometry(1, 32, 14, 1.85 + Math.PI / 2, Math.PI * 2 - 3.7, Math.PI / 2 - 0.02, 1.3), pm, 0, CC0, 0);
+  cas.scale.set(R0 * 1.012, R0 * 0.97 * 1.012, R0 * 0.95 * 1.012); per.cabeza.add(cas);
 }
 herradura(ruben);
 ruben.cabeza.traverse((o) => { if (o.isMesh && o.material.color && o.material.color.getHex() === 0xd8737a) o.material.color.setHex(0x8f4a52); });   // (ronda 1) la lengua, apagada
@@ -706,11 +710,11 @@ function dibujarTab(t) {
   x.fillStyle = "#e9e6d8"; x.fillRect(0, 0, w, h);
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 180); x.fillStyle = "#5ce611"; x.fillRect(0, 180, w, 10);
   x.fillStyle = "#efeee5"; ajustar(x, "Entrada de mercadería", 800, 66, w - 80); x.fillText("Entrada de mercadería", 40, 94);
-  const campo = (et, v, x0, y0, ww) => { x.fillStyle = "#1f3254"; x.font = F(700, 40); x.fillText(et, x0 + 6, y0); x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(x0, y0 + 30, ww, 104, 22); x.fill(); x.fillStyle = "#0b1220"; ajustar(x, v, 800, 54, ww - 50); x.fillText(v, x0 + 26, y0 + 86); };
+  const campo = (et, v, x0, y0, ww) => { x.fillStyle = "#1f3254"; x.font = F(800, 52); x.fillText(et, x0 + 6, y0 - 4);   /* (ronda 3) 40 → 52: en el cuadro era de 27 px */ x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(x0, y0 + 30, ww, 104, 22); x.fill(); x.fillStyle = "#0b1220"; ajustar(x, v, 800, 54, ww - 50); x.fillText(v, x0 + 26, y0 + 86); };
   campo("Producto", MAYO_M, 40, 244, w - 80);
   campo("Cantidad", "60 cajas", 40, 416, 370); campo("Lote", "0712", 430, 416, 370);
   // el campo destacado: Vence
-  x.fillStyle = "#1f3254"; x.font = F(800, 46); x.fillText("Vence", 46, 600);
+  x.fillStyle = "#1f3254"; x.font = F(800, 56); x.fillText("Vence", 46, 596);
   x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(40, 634, w - 80, 176, 28); x.fill(); x.strokeStyle = "#5ce611"; x.lineWidth = 14; x.stroke();
   x.fillStyle = "#0b1220"; x.font = F(900, 110); const s = txt.slice(0, n); x.fillText(s, 76, 728);
   if (n < txt.length) { x.fillStyle = "#5ce611"; x.fillRect(84 + x.measureText(s).width, 672, 10, 104); }
@@ -733,7 +737,7 @@ function dibujarCelR(t) {
   const clave = `${modo}|${a}|${toq}|${env}`; if (clave === claveR) return; claveR = clave;
   const { x } = pantR.userData, w = 600, h = 1215;
   x.textBaseline = "middle"; x.textAlign = "left";
-  const cab = (t1, t2) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 170); x.fillStyle = "#5ce611"; x.fillRect(0, 170, w, 8); x.fillStyle = "#efeee5"; ajustar(x, t1, 800, 54, w - 60); x.fillText(t1, 30, 62); x.fillStyle = "#5ce611"; ajustar(x, t2, 700, 42, w - 60); x.fillText(t2, 30, 126); };
+  const cab = (t1, t2) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 170); x.fillStyle = "#5ce611"; x.fillRect(0, 170, w, 8); x.fillStyle = "#efeee5"; ajustar(x, t1, 800, 54, w - 60); x.fillText(t1, 30, 62); x.fillStyle = "#5ce611"; ajustar(x, t2, 800, 52, w - 60); x.fillText(t2, 30, 126); };
   if (modo === "reposo") { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.font = F(800, 170); x.fillText("9:41", w / 2, 360); x.textAlign = "left"; }
   else if (modo === "armado") {
     x.fillStyle = "#e9e6d8"; x.fillRect(0, 0, w, h); cab("Armado de pedido", "Súper Héctor");
@@ -758,7 +762,7 @@ function dibujarCelR(t) {
     x.fillStyle = "#5ce611"; x.font = F(800, 48); x.fillText("Promo lista", 54, 620); x.fillStyle = "#efeee5"; x.font = F(900, 92); x.fillText("20 % off", 52, 708); x.font = F(800, 50); x.fillText("$ 1.280 la caja", 54, 790);
     if (!env) {
       x.fillStyle = toq ? "#3fa60a" : "#5ce611"; x.beginPath(); x.roundRect(28, 872, w - 56, 176, 88); x.fill(); if (toq) { x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.stroke(); }
-      x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 60); x.fillText("Enviar", w / 2, 928); x.font = F(800, 44); x.fillText("a 35 clientes", w / 2, 994); x.textAlign = "left";
+      x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 60); x.fillText("Enviar", w / 2, 928); x.font = F(800, 54); x.fillText("a 35 clientes", w / 2, 998); x.textAlign = "left";
     } else {
       x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(28, 872, w - 56, 176, 40); x.fill(); x.strokeStyle = "#5ce611"; x.lineWidth = 12; x.stroke();
       tildeC(x, 116, 960, 54);
@@ -777,7 +781,7 @@ function dibujarCelG(t) {
   x.textBaseline = "middle"; x.textAlign = "left";
   x.fillStyle = "#e9e6d8"; x.fillRect(0, 0, w, h);
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 170); cajita(x, 80, 88, 54); x.fillStyle = "#efeee5";
-  ajustar(x, "Distribuidora Rubén", 800, 46, w - 170); x.fillText("Distribuidora Rubén", 150, 66); x.fillStyle = "#5ce611"; x.font = F(700, 36); x.fillText("mayorista", 150, 122);
+  ajustar(x, "Distribuidora Rubén", 800, 46, w - 170); x.fillText("Distribuidora Rubén", 150, 66); x.fillStyle = "#5ce611"; x.font = F(800, 48); x.fillText("mayorista", 150, 124);
   if (a > 0) {
     x.save(); x.globalAlpha = Math.min(1, a / 5); x.translate(0, 40 * (1 - a / 8));
     x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(26, 200, w - 86, 610, 34); x.fill();
@@ -786,18 +790,18 @@ function dibujarCelG(t) {
     x.fillStyle = "#5ce611"; x.beginPath(); x.roundRect(48, 372, w - 130, 132, 26); x.fill(); x.strokeStyle = "#0b1220"; x.lineWidth = 7; x.stroke();
     x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 88); x.fillText("20 % off", 48 + (w - 130) / 2, 442); x.textAlign = "left";
     x.font = F(900, 60); x.fillText("$ 1.280 la caja", 54, 566);
-    x.fillStyle = "#1f3254"; x.font = F(800, 44); x.fillText("Quedan 18", 54, 656); x.fillText("Vence 12 OCT", 54, 722);
-    x.fillStyle = "#8a8e98"; x.font = F(600, 30); x.textAlign = "right"; x.fillText("10:02", w - 84, 778); x.textAlign = "left";
+    x.fillStyle = "#1f3254"; x.font = F(800, 54); x.fillText("Quedan 18", 54, 652); x.fillText("Vence 12 OCT", 54, 722);
+    x.fillStyle = "#6a6e78"; x.font = F(700, 48); x.textAlign = "right"; x.fillText("10:02", w - 84, 774); x.textAlign = "left";
     x.restore();
   }
   // la respuesta de Graciela: se escribe en la barra y sale como globo propio con ✓✓
   x.fillStyle = "#d9d7c9"; x.fillRect(0, 1056, w, 159); x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(22, 1082, w - 44, 108, 54); x.fill();
   if (n > 0) { x.fillStyle = "#0b1220"; x.font = F(700, 54); const s = txt.slice(0, n); x.fillText(s, 56, 1138); x.fillStyle = "#16243d"; x.fillRect(62 + x.measureText(s).width, 1104, 6, 66); }
-  else if (n === 0 || n === -1) { x.fillStyle = "#9a988c"; x.font = F(600, 40); x.fillText("Escribí un mensaje", 56, 1138); }
+  else if (n === 0 || n === -1) { x.fillStyle = "#7a786c"; x.font = F(700, 52); x.fillText("Escribí un mensaje", 56, 1138); }
   if (n === -1) {
     x.fillStyle = "#d9e2f0"; x.beginPath(); x.roundRect(w - 70 - 440, 846, 440, 168, 34); x.fill();   // (ronda 2) navy claro con tildes navy: no se parece a WhatsApp
     x.fillStyle = "#0b1220"; x.font = F(800, 56); x.fillText(txt, w - 70 - 400, 908);
-    x.fillStyle = "#1f3254"; x.font = F(800, 34); x.textAlign = "right"; x.fillText("10:03  ✓✓", w - 110, 976); x.textAlign = "left";
+    x.fillStyle = "#1f3254"; x.font = F(800, 48); x.textAlign = "right"; x.fillText("10:03  ✓✓", w - 100, 974); x.textAlign = "left";
   }
   pantG.needsUpdate = true;
 }
@@ -980,7 +984,7 @@ const ROTU = {
   falta: crearRotulo([["Vence en mayo", null, 50], ["Falta: 7 meses ✓", "#5ce611", 64]], 50),
 };
 const GUIAS = [crearGuia(), crearGuia()];
-const FALTA = [750, 1530], BAS = [540, 1500];
+const FALTA = [750, 1530], BAS = [540, 1600];   // (ronda 3) la plata más abajo: no tapa las piernas ni la base del pallet
 function crearManoInserto(piel, manga) {
   const g = new THREE.Group(), m = mat(piel, 0.55);
   const palma = mesh(new THREE.SphereGeometry(1, 18, 12), m, 0.035, -0.02, -0.03); palma.scale.set(0.045, 0.06, 0.026); g.add(palma);
@@ -1036,28 +1040,33 @@ const NP5 = { x: 1.4, z: ZJ - 0.2 };                                  // P5/Q5: 
 const NQ1 = { x: MUE_P.x + 1.02, z: MUE_P.z + 0.22 };   // (ronda 1) al costado del pallet, no delante                   // Q1: Nico con la tablet en el muelle
 const NQ2B = { x: 0.3, z: 4.05 }, TQ2B = { x: 0.63, z: 2.55, ry: -0.4 };   // Q2b: el pallet del fondo, al frente
 const RC = { x: 1.55, z: -0.3 };                                       // C: Rubén a cámara
-const CAM_P1 = (k) => dc([lerp(4.7, 4.5, k), lerp(2.95, 2.85, k), lerp(9.1, 8.6, k), 0.22, 0.6, 0.5, 39]);
+const CAM_P1 = (k) => dc([lerp(4.3, 4.05, k), lerp(2.5, 2.3, k), lerp(8.4, 7.95, k), 0.3, lerp(0.8, 0.85, k), lerp(-0.6, -0.8, k), 40]);   // (ronda 3) push-in más marcado
 const CAM_ET = (k) => dc([lerp(3.4, 2.72, k), lerp(1.16, 1.06, k), ZJ + lerp(0.12, 0.02, k), 0.6, 1.0, ZJ, 40]);
 const CAM_P4 = (k) => dc([lerp(5.8, 5.65, k), 1.0, ZJ - 0.2, 0.6, 1.42, ZJ - 0.22, 51]);
-const CAM_R = (k) => dc([1.0, 1.5, ZJ - lerp(1.5, 1.42, k), RP4.x + 0.13, 1.32, RP4.z, 44]);   // (ronda 2: paneo para que el celular entre en el margen) (ronda 1) por el pasillo: atrás queda el depósito, no pedazos de etiquetas
+const CAM_R = (k) => dc([1.0, 1.5, ZJ - lerp(1.55, 1.47, k), RP4.x + 0.02, 1.36, RP4.z, 47]);   // (ronda 3) Rubén centrado: la oreja y el hombro no tocan el borde   // (ronda 2: paneo para que el celular entre en el margen) (ronda 1) por el pasillo: atrás queda el depósito, no pedazos de etiquetas
 const CAM_P5 = (k) => dc([lerp(4.2, 4.1, k), 1.0, -3.42, 0.6, 1.25, -3.44, 58]);
+// (ronda 3) P5/Q5n: arranca cerrado en Nico (las galletitas fuera de cuadro) y con "atrás hay otro." la cámara abre y gira hacia el
+// pallet del fondo: la etiqueta se revela con la frase, no antes
+const CAM_P5N = dc([3.9, 1.3, -2.68, 1.4, 1.32, -2.88, 38]);
+const camP5 = (a, rev, b) => [[a, ...CAM_P5N], [r2(rev - 0.12), ...lerpV(CAM_P5N, CAM_P5(0), 0.04)], [r2(rev + 0.4), ...CAM_P5(0.4)], [b, ...CAM_P5(1)]];
 const CAM_ESP = (k) => dc([2.3, 1.6, lerp(-4.0, -3.8, k), 1.72, 1.2, 1.0, 46]);
-const CAM_Q1 = (k) => dc([lerp(6.0, 5.9, k), 1.3, lerp(5.6, 5.7, k), 3.2, 1.1, 8.72, 52]);
+const CAM_Q1 = (k) => dc([lerp(5.7, 5.6, k), 1.3, lerp(6.0, 6.1, k), 3.15, 1.1, 8.72, 46]);   // (ronda 3) más cerca: menos pared vacía
 const CAM_Q2B = (k) => dc([lerp(5.0, 4.9, k), 1.6, lerp(7.5, 7.3, k), 0.42, 1.12, 3.0, 45]);
 const CAM_Q4C = (k) => dc([lerp(2.75, 2.65, k), 1.5, ZJ + 1.0, 0.2, 0.55, ZJ, 46]);
 const CAM_G = (k) => [40.38 + lerp(0.02, 0, k), 1.5, lerp(0.3, 0.22, k), 40.45, 1.52, GRA.z, 40];
 const CAM_OFR = (k) => [lerp(0.3, 0.28, k), 1.36, lerp(0.62, 0.5, k), 0.14, 1.2, RUB.z, 40];
-const CAM_C = (k) => dc([RC.x + lerp(1.75, 2.35, k), lerp(1.5, 1.38, k), RC.z + lerp(1.0, 1.36, k), RC.x + 0.04, lerp(1.06, 0.84, k), RC.z, 46]);
+const CAM_C = (k) => dc([RC.x + lerp(1.62, 1.42, k), lerp(1.48, 1.46, k), RC.z + lerp(0.93, 0.82, k), RC.x + 0.04, lerp(1.3, 1.34, k), RC.z, 40]);   // (ronda 3) plano medio con push-in lento: llena el cuadro (sin franja navy)
 const dos2 = (a, b, f) => [[a, ...f(0)], [b, ...f(1)]];
 // P3: el travelling por la fila, de adelante al fondo (una etiqueta por pallet)
-const TRAV = [[0, ZSAL, 46], [0.27, FILA[1], 46], [0.5, FILA[2], 46], [0.72, ZJ + 0.12, 48], [1, ZJ + 0.04, 48]].map(([u, z, fov]) => [r2(lerp(T.p3, T.p4, u)), ...dc([2.95, 1.2, z + 0.22, 0.6, 1.0, z, fov])]);
+// (ronda 3) con pausas: cada etiqueta queda ~0,3 s quieta y la cámara corre entre una y otra
+const TRAV = [[0, ZSAL, 46], [0.17, ZSAL - 0.04, 46], [0.31, FILA[1] + 0.02, 46], [0.45, FILA[1] - 0.02, 46], [0.59, FILA[2] + 0.02, 46], [0.7, FILA[2] - 0.02, 47], [0.82, ZJ + 0.1, 48], [1, ZJ + 0.04, 48]].map(([u, z, fov]) => [r2(lerp(T.p3, T.p4, u)), ...dc([2.95, 1.2, z + 0.22, 0.6, 1.0, z, fov])]);
 const PLANOS = [
   ["P1", 0, dos2(0, T.p2, CAM_P1)],
   ["P2", T.p2, [[T.p2, ...CAM_ET(0)], [r2(T.p2 + 0.75), ...CAM_ET(0.92)], [T.p3, ...CAM_ET(1)]]],
   ["P3", T.p3, TRAV],
   ["P4", T.p4, dos2(T.p4, T.p4r, CAM_P4)],
   ["P4r", T.p4r, dos2(T.p4r, T.p5, CAM_R)],
-  ["P5", T.p5, dos2(T.p5, T.p5r, CAM_P5)],
+  ["P5", T.p5, camP5(T.p5, T.n6 + CORTE.n6, T.p5r)],
   ["P5r", T.p5r, dos2(T.p5r, P1, CAM_ESP)],
   // ---- parte 2 ----
   ["Q1", P2, dos2(P2, T.q1t, CAM_Q1)],
@@ -1074,7 +1083,7 @@ const PLANOS = [
   ["Q4r", T.q4r, null],                    // Graciela contesta "Mandame 10"
   ["Q4c", T.q4c, dos2(T.q4c, T.q5, CAM_Q4C)],
   ["Q5", T.q5, null],                      // el panel "Vence este mes"
-  ["Q5n", T.q5n, dos2(T.q5n, T.q5r, CAM_P5)],
+  ["Q5n", T.q5n, camP5(T.q5n, T.n6b + CORTE.n6, T.q5r)],
   ["Q5r", T.q5r, dos2(T.q5r, T.q5g, CAM_OFR)],
   ["Q5g", T.q5g, dos2(T.q5g, T.c, CAM_P5)],
   ["C", T.c, [[T.c, ...CAM_C(0)], [T.palabra - 0.05, ...CAM_C(0.08)], [T.palabra + 0.55, ...CAM_C(0.92)], [DUR, ...CAM_C(1)]]],
@@ -1174,7 +1183,9 @@ function poseNico(t, pa, cp) {
   }
   if (pa === "Q2b") {
     // tira de la transpaleta con el pallet del fondo
-    Object.assign(pr, { x: DX + NQ2B.x, z: NQ2B.z, giro: 1.0, inclina: 0.02, ...CARA.sonrisa, ojos: { x: 0, y: 0, abiertos: 1, feliz: 0.3 }, cejas: { alto: 0.45, ang: 0 } });
+    // (ronda 3) al timón, como en P1: trae el pallet (antes la transpaleta quedaba suelta al lado)
+    transp.updateMatrixWorld(true); const pN = transp.localToWorld(V3(0.85, 0, 0.8));
+    Object.assign(pr, { x: pN.x, z: pN.z, giro: 0.85 + transp.rotation.y, inclina: 0.02, ...CARA.sonrisa, ojos: { x: 0, y: 0, abiertos: 1, feliz: 0.3 }, cejas: { alto: 0.45, ang: 0 } });
     pr.cabeza = { giro: 0.05, asiente: 0.02, ladea: 0.04 };
     return pr;
   }
@@ -1213,11 +1224,15 @@ const manoG = crearManoInserto(ELENCO.clienta.piel, C.g);
 // la mano de Nico que limpia la etiqueta: el antebrazo, la mano abierta y un trapo crema (origen en la palma; el brazo sale hacia -y)
 const manoTrapo = (() => {
   const g = new THREE.Group(), pm = mat(ELENCO.empleado.piel, 0.55);
-  const trapo = caja(0.24, 0.2, 0.012, mat(0x7fc46a, 0.95), 0, 0.02, 0.0, 0.006); trapo.rotation.z = 0.2; g.add(trapo);
+  const trapo = caja(0.2, 0.17, 0.012, mat(0xe2d9bd, 0.95), 0, 0.01, 0.0, 0.006);   /* (ronda 3) trapo crema y más chico: el verde se confundía con la remera */ trapo.rotation.z = 0.2; g.add(trapo);
   g.add(caja(0.11, 0.1, 0.035, pm, 0, 0, 0.022, 0.03));
   for (let i = 0; i < 4; i++) g.add(mesh(new THREE.CapsuleGeometry(0.012, 0.045, 4, 8), pm, -0.039 + i * 0.026, 0.07, 0.022));
   const pu = mesh(new THREE.CapsuleGeometry(0.013, 0.035, 4, 8), pm, -0.07, 0.01, 0.022); pu.rotation.z = 0.9; g.add(pu);
-  const ab = mesh(new THREE.CapsuleGeometry(0.043, 1.3, 4, 12), pm, 0.0, -0.72, 0.045); g.add(ab);   // (ronda 1) el brazo entra desde el borde del cuadro
+  // (ronda 3) antebrazo de largo normal y, más atrás, la manga corta verde de la remera de Nico con el hombro: ya no es un palo de piel
+  const ab = mesh(new THREE.CapsuleGeometry(0.043, 0.5, 4, 12), pm, 0.0, -0.32, 0.045); g.add(ab);
+  const brz = mesh(new THREE.CapsuleGeometry(0.052, 0.3, 4, 12), pm, 0.0, -0.7, 0.06); g.add(brz);
+  const mg = mesh(new THREE.CylinderGeometry(0.085, 0.1, 0.34, 18), mat(ELENCO.empleado.camisa, 0.6), 0.0, -0.9, 0.07); g.add(mg);
+  const hom = mesh(new THREE.SphereGeometry(0.16, 18, 12), mat(ELENCO.empleado.camisa, 0.6), 0.0, -1.12, 0.1); hom.scale.set(1, 1.1, 0.9); g.add(hom);
   g.traverse((o) => { if (o.isMesh) { o.castShadow = false; } });
   return g;
 })();
@@ -1263,7 +1278,7 @@ function renderAt(tIn) {
   if (lugar === "dep") {
     const epoca = !parte2 ? "nov" : t < T.q2 ? "jul" : t < T.q3 ? "ago" : t < T.q5 ? "sep" : "oct";
     camion.visible = true; camion.position.set(DX + 4.6, 0, 11.4); camion.rotation.set(0, 0, 0); ponerPuertas(epoca === "jul" ? 2.75 : 0.05);
-    const GALV = { prod: "GALLETITAS DE AGUA", lote: "1014", entro: "14 OCT", vence: "14 MAY", estado: "verde" };
+    const GALV = { prod: "GALLETITAS DE AGUA", lote: "1010", entro: "10 OCT", vence: "10 MAY", estado: "verde" };   // (ronda 3) entró antes del 13 OCT del calendario
     if (epoca === "nov") {
       enTransp(EST[0], 0, ZSAL, 0, eti("nov"));
       ponerEst(EST[1], 0, FILA[1], eti("oct")); ponerEst(EST[2], 0, FILA[2], eti("set"));
@@ -1271,7 +1286,7 @@ function renderAt(tIn) {
       sello.visible = t >= T.sello; if (sello.visible) sello.scale.setScalar(lerp(1.6, 1, eo(sg(t, T.sello, T.sello + 0.1))));
       ponerEst(galSucio, 0, ZG, { prod: "GALLETITAS DE AGUA", lote: "0120", entro: "20 ENE", vence: "20 AGO", estado: "vencido", sello: true, polvo: 0.18, limpia: 0 });
     } else if (epoca === "jul") {
-      enTransp(EST[0], MUE_P.x, MUE_P.z, MUE_P.ry, eti("jul", t >= T.verde ? "verde" : "normal"));
+      enTransp(EST[0], MUE_P.x, MUE_P.z, MUE_P.ry, { ...eti("jul", t >= T.verde ? "verde" : "normal"), vence: t >= T.guardado ? "12 OCT" : "—" });   // (ronda 3) el vencimiento aparece cuando se guarda en la tablet
     } else if (epoca === "ago") {
       if (pa !== "Q2b") enTransp(EST[0], 0, ZSAL, 0, eti("ago", "verde")); else ponerEst(EST[0], 0, FILA[0], eti("ago", "verde"));
       ponerEst(EST[1], 0, FILA[1], eti("ago", "verde")); ponerEst(EST[2], 0, FILA[2], eti("ago", "verde"));
@@ -1282,12 +1297,12 @@ function renderAt(tIn) {
       const n = pa !== "Q4c" || t < T.c8 ? 18 : t < T.c0 ? 8 : 0;
       resto.visible = true; resto.position.set(DX, 0, ZJ);
       // (ronda 1) las cajas salen deslizando hacia el pasillo y achicándose (0,26 s por tanda); el pallet vacío queda
-      resto.userData.cajas.forEach((c, i) => { const t0 = (i < 10 ? T.c8 : T.c0) + (i < 10 ? i : i - 10) * 0.008, u = pa === "Q4c" ? eio(sg(t, t0, t0 + 0.24)) : 0; c.visible = u < 0.98; c.position.copy(c.userData.p0); c.position.x += 0.9 * u; c.position.y += 0.12 * Math.sin(Math.PI * u); c.scale.setScalar(1 - 0.75 * u); });
-      { const u = pa === "Q4c" ? sg(t, T.c8, T.c8 + 0.16) : 0; resto.userData.et.visible = u < 1; resto.userData.et.scale.setScalar(1 - u); } dibujarEt(resto.userData.et, eti("jul", "verde"));
+      resto.userData.cajas.forEach((c, i) => { const t0 = (i < 10 ? T.c8 : T.c0) - 0.22 + (i < 10 ? i : i - 10) * 0.006, u = pa === "Q4c" ? eio(sg(t, t0, t0 + 0.2)) : 0; /* (ronda 3) la tanda termina justo cuando cambia el contador */ c.visible = u < 0.97; c.position.copy(c.userData.p0); c.position.y += 0.55 * u; c.position.x += 0.15 * u; c.scale.setScalar(1 - u); });   // (ronda 3) suben y se achican hacia arriba: ya no se hunden entre las tablas
+      { const u = pa === "Q4c" ? sg(t, T.c8 - 0.22, T.c8 - 0.06) : 0; resto.userData.et.visible = u < 1; resto.userData.et.scale.setScalar(1 - u); } dibujarEt(resto.userData.et, eti("jul", "verde"));
       ponerEst(galLimpio, 0, ZG, GALV);
     } else {
       ponerEst(EST[0], 0, FILA[0], eti("oct", "verde")); ponerEst(EST[1], 0, FILA[1], eti("set", "verde")); ponerEst(EST[2], 0, FILA[2], eti("set", "verde"));
-      ponerEst(galLimpio, 0, ZG, { ...GALV, pie: "Falta: 7 meses" });
+      ponerEst(galLimpio, 0, ZG, GALV);   // (ronda 3) sin el pie de 20 px: lo dice el rótulo
     }
     // (ronda 2) la etiqueta de las galletitas sucias no se ve hasta P5 (no adelanta el remate del remate); la de las limpias,
     // solo en octubre; en P4/Q3d y Q2b se esconden las etiquetas vecinas que quedaban cortadas detrás de un personaje o del borde
@@ -1300,9 +1315,9 @@ function renderAt(tIn) {
     if (verN) {
       nico.raiz.visible = true; pn = poseNico(t, pa, cp); nico.poner(pn); nico.raiz.updateMatrixWorld(true);
       if (pa === "P1" || pa === "Q2") { transp.updateMatrixWorld(true); pn.manoD = aCuerpo(nico, transp.userData.agarre(1)); pn.codoD = [-1, -0.3, -0.3]; const tn = parte2 ? T.n1b : T.n1, k = eio(sg(t, tn + 0.5, tn + 0.8)) * (1 - eio(sg(t, tn + LEN.n1 + 0.1, tn + LEN.n1 + 0.5))); if (k > 0) { pn.manoI = lerpV(pn.manoI, lerpV([0.3, 0.3, 0.1], aCuerpo(nico, V3(DX + 0.5, 1.4, 0.6)), 0.3), k); pn.codoI = [1, -0.5, -0.2]; pn.dedoI = k; pn.cabeza = { giro: 0.25 - 0.5 * Math.sin(Math.PI * sg(t, tn + 0.5, tn + 1.5)), asiente: 0.03, ladea: 0.04 }; } nico.poner(pn); }
-      if (pa === "Q2b") { /* (ronda 1) ya soltó el timón: la mano que lo buscaba quedaba doblada contra la mejilla */ const et = EST[3].userData.et; et.updateMatrixWorld(true); const k = eio(sg(t, T.q2b + 0.1, T.q2b + 0.4)); pn.manoI = lerpV(pn.manoI, lerpV([0.3, 0.3, 0.2], aCuerpo(nico, et.localToWorld(V3(0, 0, 0.1))), 0.5), k); pn.codoI = [1, -0.5, 0]; pn.dedoI = k; nico.poner(pn); }
+      if (pa === "Q2b") { transp.updateMatrixWorld(true); pn.manoD = aCuerpo(nico, transp.userData.agarre(1)); pn.codoD = [-1, -0.3, -0.3]; const et = EST[3].userData.et; et.updateMatrixWorld(true); const k = eio(sg(t, T.q2b + 0.1, T.q2b + 0.4)); pn.manoI = lerpV(pn.manoI, lerpV([0.3, 0.3, 0.2], aCuerpo(nico, et.localToWorld(V3(0, 0, 0.1))), 0.5), k); pn.codoI = [1, -0.5, 0]; pn.dedoI = k; nico.poner(pn); }
       if (pa === "P4" || pa === "Q3d") { pn.manoD = aCuerpo(nico, V3(DX + 0.68, parte2 ? 0.66 : 0.88, ZJ - 0.5)); pn.codoD = [-1, -0.4, -0.2]; nico.poner(pn); }
-      if (pa === "P5" || pa === "Q5n" || pa === "Q5g") { const k = pn._senala; if (k > 0) { pn.manoI = lerpV(pn.manoI, aCuerpo(nico, V3(DX + NP5.x - 0.2, 1.5, NP5.z - 0.6)), k); pn.codoI = [1, -0.4, -0.4]; pn.dedoI = k; nico.poner(pn); } }   // (ronda 1) el brazo estirado hacia el pallet de atrás (antes volvía doblado al cuello)
+      if (pa === "P5" || pa === "Q5n" || pa === "Q5g") { const k = pn._senala; if (k > 0) { pn.manoI = lerpV(pn.manoI, aCuerpo(nico, V3(DX + NP5.x - 0.45, 1.02, NP5.z - 0.55)), k);   /* (ronda 3) atrás y abajo, hacia el pallet de las galletitas */ pn.codoI = [1, -0.4, -0.4]; pn.dedoI = k; nico.poner(pn); } }   // (ronda 1) el brazo estirado hacia el pallet de atrás (antes volvía doblado al cuello)
       if (pa === "Q1") {
         // la tablet en las dos manos, la pantalla hacia él
         tablet.visible = true; tablet.scale.setScalar(1.25);
@@ -1349,14 +1364,14 @@ function renderAt(tIn) {
     const et = estVenc.userData.et; et.updateMatrixWorld(true);
     const u = eio(sg(t, T.limpia, T.limpia + 0.5)), fuera = eio(sg(t, T.limpia + 0.5, T.limpia + 0.8));
     manoTrapo.visible = fuera < 1;
-    manoTrapo.position.copy(et.localToWorld(V3(lerp(-0.26, 0.3, u) + 0.35 * fuera, 0.03 + 0.07 * Math.sin(u * 8) - 0.12 * fuera, 0.012)));
+    manoTrapo.position.copy(et.localToWorld(V3(lerp(-0.26, 0.3, u) + 0.35 * fuera, -0.02 + 0.05 * Math.sin(u * 8) - 0.14 * fuera, 0.012)));   // (ronda 3) más abajo: no tapa "LOTE 0712"
     manoTrapo.quaternion.copy(et.getWorldQuaternion(_q)); manoTrapo.rotateZ(1.15 + 0.15 * Math.sin(u * 8));
   }
   if (pa === "Q1t") {
     nico.raiz.visible = false;
     tablet.visible = true; tablet.scale.setScalar(1); tablet.position.set(DX + 2.0, 1.3, 6.4); tablet.rotation.set(-0.08, Math.PI / 2, 0.02);   // (ronda 1) contra la pared lisa: sin pedazos de texto gigantes atrás
     camPantalla(tablet, V3(0, 0.0, 0.0075), V3(0, 0, 1), TAB.H, 0.54, 36, t, 0.03 * (1 - eo(sg(t, T.q1t, T.q1t + 0.5))), -0.018);
-    const b1 = V3(0.04, (0.5 - 722 / 1200) * (TAB.H - 0.006), 0.0075), b2 = V3(0.0, (0.5 - 975 / 1200) * (TAB.H - 0.006), 0.0075);
+    const b1 = V3(0.04, (0.5 - 722 / 1200) * (TAB.H - 0.006), 0.0075), b2 = V3(0.0, (0.5 - 950 / 1200) * (TAB.H - 0.006), 0.0075);
     const k1 = Math.sin(Math.PI * sg(t, T.vence - 0.22, T.vence + 0.34)), k2 = Math.sin(Math.PI * sg(t, T.guardar - 0.2, T.guardar + 0.14));
     tocaEn(manoN2, tablet, k2 > 0 ? b2 : b1, Math.max(k1, k2), V3(-0.11, -0.4, 0.05)); manoN2.scale.set(-1, 1, 1);
   }
@@ -1424,7 +1439,7 @@ function renderAt(tIn) {
     if (pa === "Q5") rot("q5", T.rotQ5, 540, 1560);
     if (pa === "Q5n") dos("n6b", nico, T.n6b, CORTE.n6, T.q5r);
     if (pa === "Q5n" || pa === "Q5g") {   // (ronda 1) "Falta: 7 meses" en grande, con guía a la etiqueta verde
-      const ti = pa === "Q5n" ? T.q5n + 0.25 : T.q5g - 1, e = galLimpio.userData.et; e.updateMatrixWorld(true); const p = enPantalla(e.localToWorld(V3(0.24, -0.185, 0)));
+      const ti = pa === "Q5n" ? T.n6b + CORTE.n6 + 0.3 : T.q5g - 1,   /* (ronda 3) con "atrás hay otro." */ e = galLimpio.userData.et; e.updateMatrixWorld(true); const p = enPantalla(e.localToWorld(V3(0.24, -0.185, 0)));
       if (t >= ti) { ponerGlobo(ROTU.falta, FALTA[0], FALTA[1], ent(ti), null, 2); ponerGuia(GUIAS[0], FALTA[0], FALTA[1] - ROTU.falta.userData.H / 2 + 4, p[0], p[1], sg(t, ti, ti + 0.18)); }
     }
     if (pa === "Q5r") di("r12", ruben, T.r12, T.q5g);

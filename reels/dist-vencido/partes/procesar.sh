@@ -16,12 +16,14 @@ tal   05-ruben-b    r5 "atempo=1.08"                    # (ronda 1: la c se trag
 tal   06-nico-c     n6                                   # Nico "Jefe… atrás hay otro." (P5 y Q5, MISMO archivo)
 tal   07-ruben-b    r7                                   # Rubén "No mires."
 ffmpeg -loglevel error -y -i ../ya-lo-cargo/assets/voice/narrador.wav -af "atempo=1.08" -ar 48000 -ac 1 assets/voice/narrador.wav   # narrador (Rasalgethi) "Un sistema más tarde." (reusado de ya-lo-cargo)
-tal   09-ruben-c    r9 "atempo=1.05"                    # Rubén "Ya sé. … Es la que sale primero."
+# r9 (ronda 3): "Ya sé." de la toma r3d (102 Hz) + 0,24 s + "Es la que sale primero." de la r3c (en la d el STT oía "y la"),
+# atempo 1,1 → ~2,2 s, ~115 Hz (la vieja 09-ruben-c tenía 150 Hz). Tomas en partes/lineas-r3.tsv.
+ffmpeg -loglevel error -y -i partes/rec/09-ruben-r3d.wav -i partes/rec/09-ruben-r3c.wav -filter_complex "[0]atrim=0:0.62,afade=t=out:st=0.58:d=0.04,asetpts=PTS-STARTPTS[a];[1]atrim=0.76,afade=t=in:st=0:d=0.02,asetpts=PTS-STARTPTS[b];anullsrc=r=48000:cl=mono,atrim=0:0.24[s];[a][s][b]concat=n=3:v=0:a=1,atempo=1.1" -ar 48000 -ac 1 assets/voice/r9.wav
 tal   10-ruben-c    r10 "atempo=1.05"                   # (ronda 2: la b estaba fuera del registro de Rubén, 167 Hz; la c 99 Hz)
 #                   # Rubén "Ya salió. … En septiembre."
 tal   11-graciela-b g11 "atempo=1.06"                   # Graciela (Gacrux) "¿Veinte por ciento? … Mandame diez." (con el hueco recortado el STT la perdía)
 tal   12-ruben-c    r12                                  # Rubén "Mirá tranquilo." (ronda 1: la b era aguda, f0 194 Hz; la c 99 Hz y la "á" más fuerte que la "i"; las 12m "Mirá, tranquilo." no la superan)
-tal   13-ruben-a    r13 "atempo=1.14"                   # Rubén "Comentá VENCE y te mando cómo funciona para tu distribuidora."
+tal   13-ruben-r3a  r13 "atempo=1.18"                   # (ronda 3) toma nueva grave (113 Hz; la a vieja tenía 147). Rubén "Comentá VENCE y te mando cómo funciona para tu distribuidora."
 for p in "n1 01-nico" "r2 02-ruben" "r5 05-ruben" "r9 09-ruben" "r10 10-ruben" "g11 11-graciela" "r13 13-ruben" "narrador 08-narrador"; do set -- $p; printf "%s " $1; node ../../herramientas/tiempos.mjs assets/voice/$1.wav partes/$2.txt partes/tmp/fin-$1.json 2>&1 | grep -i "oyó"; done
 cp partes/tmp/fin-r13.json assets/voice/palabras-r13.json
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

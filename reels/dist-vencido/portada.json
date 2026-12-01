@@ -11,5 +11,5 @@
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "nota": "Fondo limpio (ronda 1): P4 a 10,3 s con LIMPIO=1 y la cámara 225.9,1.0,-2.95 → 220.6,0.42,-2.97 fov 52 (Rubén y Nico ENTEROS a los lados del pallet vencido con sus telarañas, la etiqueta 12 OCT en rojo y el sello VENCIDO; caras limpias). Regenerar: SINAUDIO=1 LIMPIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev2.mjs \"10.3@225.9,1.0,-2.95,220.6,0.42,-2.97,52\" renders/prev/por && cp renders/prev/por/t-00-10.30.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs. `grande` lleva un espacio de no separación entre \"hay\" y \"otro?\" y cuatro U+200B al final: así herramientas/portada.mjs calcula 140 px y el gancho entra en 2 renglones (\"¿ATRÁS\" / \"HAY OTRO?\") en vez de 3 de una palabra. portada.mjs pide un mp4 aunque use el fondo limpio: si no hay render, poner un mp4 cualquiera en renders/dist-vencido-final.mp4.",
- "sello_top": "292px"
+ "sello_top": "318px"
 }
