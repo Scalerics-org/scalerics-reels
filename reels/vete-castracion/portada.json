@@ -1,0 +1,15 @@
+{
+ "t": 16.9,
+ "chica": "Llamada número 34.",
+ "grande": "¿Cómo está Toto?",
+ "sello": "VETERINARIAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "Fondo limpio (r2): portada-src/fondo-limpio.png = P4b a 16,9 s, solo la capa 3D con LIMPIO=1: LIMPIO=1 SINAUDIO=1 node gen.mjs; FULL=1 node prev.mjs \"16.9\" <dir> \"81.1,2.6,2.7,79.5,0.5,-0.6,48\" (después SINAUDIO=1 node gen.mjs). Toto dormido adentro del collar con el auricular en la oreja, el guante, Inés de gorro mirando a cámara; el sujeto a la derecha del sello (350 px, dentro del recorte 4:5).",
+ "sello_top": "350px"
+}
