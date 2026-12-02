@@ -1,0 +1,7 @@
+42
+09-lorena-d	0.81	oyó: arrancamos
+09-lorena-e	0.89	oyó: arrancamos
+09-lorena-f	0.88	oyó: arrancamos
+10-jimena-d	2.36	oyó: divinas y el azar
+10-jimena-e	3.18	oyó: divinas y el azar
+10-jimena-f	2.19	oyó: divinas y el láser
