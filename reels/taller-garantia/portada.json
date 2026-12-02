@@ -1,5 +1,5 @@
 {
- "t": 8.6,
+ "t": 9.2,
  "chica": "Me lo cambiaste vos.",
  "grande": "¿Fui yo?",
  "sello": "TALLERES",
@@ -10,6 +10,6 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "PROVISORIO (guion): t y fondo_limpio se ajustan con el reel armado. Cuadro propuesto: P3, Óscar de frente con la boleta engrasada 'ALTERNADOR · W.' en la mano y la lata de boletas volcada en el banco; atrás Walter señalando el capó abierto de su hatchback blanco. Personajes en la mitad de arriba, sin tablet ni celular. Renderizar el fondo limpio como taller-service (VER=portada LIMPIO=1, cámara CAM_PORTADA en tres.js).",
+ "nota": "Fondo limpio: VER=portada LIMPIO=1 (P3w con cámara propia CAM_PORTADA en tres.js: Óscar detrás del banco mirando de costado a Walter, la boleta 'ALTERNADOR · W.' en la mano, la lata volcada y la montaña de boletas; Walter contento señalándose). Regenerar: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 1.0 renders/prev/por && cp renders/prev/por/t-001.00.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs",
  "sello_top": "600px"
 }
