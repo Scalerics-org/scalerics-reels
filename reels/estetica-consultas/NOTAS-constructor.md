@@ -106,3 +106,12 @@ No hecho: l1 "Contesto las de ayer": 3 retomas con pista de acento (02-lorena-d/
 (la e es "contesto la malla" y le falta "ya va"): queda la b; hay que escucharla.
 Pasadas: prev.mjs (4 hojas), snapshots renders/snap/r1a (20 cuadros clave) y r1b (cada 1 s desde 0,35). check: 0 errores.
 Portada rehecha (fondo LIMPIO de 13,6 s con la cara nueva de Carolina; el sello ya no tapa el reloj).
+
+## Ajuste de mezcla (antes del render de la ronda 2)
+- La música ya no pasa por el techo de -31 (ese es por efecto): `o.musica` usa su propio techo (parte 1 -26,5, cartel -28,
+  parte 2 -24,5). En los huecos de Q1 (23,5-29) queda en -23,7 a -27,4 LUFS momentánea; parte 2 33-40 entre -24 y -28.
+- TECHO = -33 antes de la ganancia final (+1,6): cada efecto queda en ~-31/-32 medido solo (los que se pisan, p. ej. tics +
+  ding de la agenda, suman ~-26).
+- medir.py: voz ≥ 6,9 LU sobre el resto mientras habla. Mezcla -14,0 LUFS, pico -3,4 dBFS.
+- `MEDIR=1 node gen.mjs` escribe además stem-musica.wav y stem-sfx.wav; `python3 medir-huecos.py` mide música y SFX solos en
+  los tramos sin voz.

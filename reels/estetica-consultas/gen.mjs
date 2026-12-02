@@ -258,7 +258,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
 //  duck: [[a, b, k]] (baja la cama k en fundidos de 0,4 s), techo, pico }]
 // Techo por efecto: cada SFX (y la música y el ambiente) queda como mucho en TECHO LUFS (sonoridad momentánea máxima del
 // tramo que suena); las voces van sin techo y se miden después por tramos (voz ≥ 6 LU sobre el resto).
-const TECHO = -31;
+const TECHO = -33;   // (r2) con la ganancia final (~+1,7) cada efecto queda en ~-31/-32 LUFS momentánea
 const S = [];
 const s = (f, t, db, o = {}) => S.push([f, r2(t), db, o]);
 const pop = (t, techo = -40) => s("sfx/pop.mp3", t, 0, { desde: 0.11, techo });
@@ -274,7 +274,7 @@ const tela = (t, techo = -40, k = 1) => s(`sfx/k-cloth_${k}.wav`, t, 0, { techo,
 const tecla = (t, techo = -44) => s("sfx/key-press.mp3", t, 0, { techo, dur: 0.12, fin: 0.04 });
 // ---- parte 1 ----
 // la cama spa (el pizzicato de siempre); en la pausa antes de "Divinas." baja un poco (no se corta)
-s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(P1 + 0.02), fin: 0.1, techo: -36, duck: [[T.j1 + LEN.j1 - 0.1, T.l3 + LEN.l3 + 0.1, 0.3]] });
+s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(P1 + 0.02), fin: 0.1, techo: -26.5, duck: [[T.j1 + LEN.j1 - 0.1, T.l3 + LEN.l3 + 0.1, 0.3]] });
 // P1 · "Lore, ¿arrancamos?", tecleo, "Ya va. Contesto las de ayer."
 voz("c1", T.c1, -1);
 for (let k = 0; k < 4; k++) tecla(T.l1 + 0.1 + k * 0.32, -34);
@@ -304,11 +304,11 @@ T.vib.forEach((v, i) => { vibra(v, -32 + i, { lp: 1400 }); pop(v + 0.05, -36); }
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -34 });
 s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -34, dur: 0.6, fin: 0.25 });
 s("voice/narrador.wav", P1 + 0.02, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.02 + LEN.nar + 0.4)]);
-s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -38, sinDuck: true });
+s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -28, sinDuck: true });
 for (const d of [0.12, 0.4, 0.9, 1.4]) pop(P1 + d + 0.02, -38);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -35 });
 // ---- parte 2 ----
-s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.5, techo: -35 });
+s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.5, techo: -24.5 });
 // Q1 · el living de noche: vibra en la mesita, el chat del agente (llega, "escribiendo…" con tecleo, contesta, toques,
 // la seña, pagada), la bandeja (un tic por fila), la agenda (un tic por bloque)
 vibra(T.prende - 0.05, -32); whoosh(T.q1i - 0.04, -33);
@@ -338,9 +338,10 @@ pop(T.palabra + 0.02, -31);
 pop(T.cierre + 0.05, -32);
 // en los tramos sin voz (la demo de la interfaz) los SFX +4 dB (nunca por encima del techo)
 for (const x of S) { const [f, t0, , o] = x; if (o.voz || o.loop || f.startsWith("bgm/")) continue;
-  if (en(t0, T.q1, T.c1c - 0.3) || en(t0, T.q2i, T.j3 - 0.3) || en(t0, T.q3i + 0.2, T.j4 - 0.3)) o.techo = Math.min(-31, (o.techo ?? TECHO) + 4); }
+  if (en(t0, T.q1, T.c1c - 0.3) || en(t0, T.q2i, T.j3 - 0.3) || en(t0, T.q3i + 0.2, T.j4 - 0.3)) o.techo = Math.min(TECHO, (o.techo ?? TECHO) + 4); }
 // la cama +6 dB (con su duck)
-for (const x of S) { const [f, , , o] = x; if (o.voz) continue; if (f.startsWith("bgm/")) o.techo = Math.min(TECHO, (o.techo ?? TECHO) + 6); }
+// (r2) la música NO va con el techo de -31 (ese es por efecto): en los huecos sin voz queda en ~-24/-26 LUFS momentánea
+for (const x of S) { const [f, , , o] = x; if (f.startsWith("bgm/")) o.musica = true; }
 // la música: duck debajo de cada voz (~0,6) para que la voz quede ≥ 6 LU arriba
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + x[3].dur + 0.5).map(([a, b]) => [a, b, 0.35])]; }
 function en(t, a, b) { return t >= a && t < b; }
@@ -366,7 +367,7 @@ function lufsTramo(f, o) {
 }
 const PICO = Number(process.env.PICO ?? -19);
 // el bus suma +6 dB antes de la ganancia: el techo se cumple DESPUÉS del bus (por eso -6)
-const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, Math.min(o.techo ?? TECHO, TECHO) - 6 - L.M, (o.pico ?? PICO) - L.pk)); };
+const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, (o.musica ? o.techo : Math.min(o.techo ?? TECHO, TECHO)) - 6 - L.M, (o.musica ? -6 : (o.pico ?? PICO)) - L.pk)); };
 function mezcla(lista, salida, dur) {
   const args = ["-y", "-loglevel", "error"];
   const filtros = [];
@@ -398,6 +399,8 @@ if (!process.env.SINAUDIO) {
   if (process.env.MEDIR) {
     mezcla(S.filter((x) => x[3].voz), "assets/audio/stem-voz.wav", DUR);
     mezcla(S.filter((x) => !x[3].voz), "assets/audio/stem-resto.wav", DUR);
+    mezcla(S.filter((x) => x[3].musica), "assets/audio/stem-musica.wav", DUR);
+    mezcla(S.filter((x) => !x[3].voz && !x[3].musica), "assets/audio/stem-sfx.wav", DUR);
   }
   const OBJ = Number(process.env.OBJ ?? -14);
   const medirI = (f) => Number([...execSync(`ffmpeg -hide_banner -i ${f} -af ebur128 -f null - 2>&1`).toString().matchAll(/I:\s+(-?[\d.]+) LUFS/g)].at(-1)[1]);
