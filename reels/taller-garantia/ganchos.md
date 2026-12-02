@@ -1,11 +1,13 @@
 # taller-garantia · tres arranques
 
+> **Estado al 02-12 (corrección r2):** 46,7 s · parte 1 0-21,44 · cartel 21,44-23,52 · parte 2 + cierre 23,52-46,67 (50 %) · cierre desde 43,62. Se sacó Q2w ("¡Catorce! ¡Cómo pasa el tiempo!"). Cartel "Un / historial / más tarde…". Tiempos de cada plano: `NOTAS-constructor.md`, "Corrección r2". Lo de abajo es el plan original (tiempos viejos).
+
 Tema (reservado el 02-12): **TALLERES MECÁNICOS** · el reclamo de garantía que no se puede comprobar. Walter vuelve con
 el auto: "Esto me lo cambiaste vos. Hace dos meses." En el taller nadie sabe: Maxi se acuerda de "el blanco" (son todos
 blancos) y en la lata de boletas hay una que dice "Alternador · W.", sin fecha ni matrícula. Óscar lo cambia gratis
-($ 8.900 y media mañana de Maxi). Producto: **sistema a medida** (historial de cada auto por matrícula: cada orden con
+($ 8.900 y la mañana de Maxi). Producto: **sistema a medida** (historial de cada auto por matrícula: cada orden con
 qué se hizo, repuesto y n.º de serie, foto, fecha, kilómetros y hasta cuándo tiene garantía; comprobante al cliente por
-WhatsApp). **No es agente de IA.** Cartel: **"Un historial por matrícula más tarde…"** (taller-service usó "Una ficha
+WhatsApp). **No es agente de IA.** Cartel: **"Un historial más tarde…"** (taller-service usó "Una ficha
 por auto", taller-esta-pronto "Un aviso automático", taller-presupuestos "Un sistema de presupuestos"). Cierre: Óscar.
 
 Lo que NO se repite (leído en los guiones de los tres talleres y en "Hechos" del 01-12 y 02-12):
@@ -48,7 +50,7 @@ Lo que NO se repite (leído en los guiones de los tres talleres y en "Hechos" de
 4. **Parte 2 con callbacks uno a uno:** el mismo "me lo cambiaste vos" → la matrícula en la tablet; "son todos blancos"
    → "Blancos hay nueve. Con esta matrícula, uno."; la boleta "W." → la orden con n.º de serie, foto y fecha; "hace dos
    meses" → "Fui yo, sí. Hace catorce meses." (Óscar queda bien: reconoce su trabajo y lo demuestra); "$ 8.900 · gratis"
-   → "$ 8.900 · cobrado ✓"; "La que vos digas" → "La que dice ahí, Walter."; "¡Dos años! Anotalo" → "¿Dos años no?" /
+   → "$ 8.900 · cobrado ✓"; "La que vos digas" → "La que dice ahí, Walter."; "¡Dos años! Anotalo" → "¿Dos años, no?" /
    "Seis meses. Anotado."; la lata de boletas → lata de bizcochos.
 5. **Versión elegida de la ficha: garantía vencida** (y no "vigente ✓"). Es la más graciosa (dos meses eran catorce),
    la que cambia el número (gratis → cobrado) y deja bien a los dos: Óscar dice "fui yo" con la foto en la mano y

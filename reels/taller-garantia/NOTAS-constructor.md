@@ -121,3 +121,26 @@ teclas, dings (resultado, cobrado, $ 0, comprobante), vibración + notificación
 
 **Render:** 1 render (~30,7 min con el candado, 1460 cuadros, 2 workers); la corrección de mezcla posterior se remuxó sobre el mismo video (`-c:v copy`) antes de paso10.sh. Final: -14,0 LUFS, TP -3,2 dBFS, 1080x1920 30 fps, 48,64 s.
 **Pasada de arte propia (mp4 final, cada 0,5 s + tiras a 30 fps en los 26 cortes):** encontrada y corregida antes del render la punta de la birome asomando en P6i y la tilde pisando el "7" del comprobante. En el render: sin geometría atravesando personajes, sin pantallas vacías ni textos fantasma. Detalles menores que quedan: el chip "Lunes, 8:30." entra ~0,15 s después de que abre el iris en Q1 (23,5); la mano de Óscar sale de cuadro de golpe al tapar la lata (21,5); la boleta que cae en P6l entra por el borde de arriba (es la caída).
+
+## Corrección r2 (02-12, sobre revision-arte-r2.md, revision-sonido-r2.md y revision-guion-r2.md)
+**Arte (ALTAS y MEDIAS):**
+- A1 Q1: Maxi más a la izquierda (MAX_Q x -1,78, z +2,2) y cámara CAM_Q1 más abierta (fov 62): tres cabezas separadas, Walter dentro de cuadro.
+- A2 P2m: Maxi sentada en el borde delantero de la pila (corrida 0,17 m hacia adelante, solo en P2m): canillas y zapatillas por fuera. Cámara P2M fov 54.
+- A3 P1/Q1: la varilla del capó no se ve en el gancho (cruzaba la cara de Óscar).
+- M4 P3w/P4: la mano de Walter con la llave arriba de la mesada (manoD [-0,3, 0,5, 0,2]).
+- M5 P6: el blanco SCD 7315 de la vereda se oculta en ese plano.
+- M6 cartel: "más tarde…" a 126 px y -3° de giro; la burbuja del borde derecho, abajo (1150, 1760).
+- M7 P1: nuevo inserto INS_ALT (foto del alternador + "Alternador", en 420/550) junto al de la batería; la guía sale de la tarjeta al vano. El árbol de la vereda (se veía como una piedra verde junto a la tarjeta) se corrió fuera de cuadro.
+- M8 colas sobre caras: burbujas más altas (P2m sobre 190, P3w 180, P6 180, BUR5 560 en P5o/Q5o) y cámaras más abiertas en P3w (fov 52) y P6 (fov 50): la punta queda en el pelo o arriba de la cabeza. Q2w ya no existe.
+- M9 crearManoInserto rehecha: palma, cuatro dedos doblados con surcos y pulgar en dos falanges con uña; en P3i/P3j sube hasta tocar la boleta.
+- M10 P2g: "¿Al blanco? Jefe…" con cola hacia abajo a la izquierda (Maxi, fuera de cuadro).
+- M11 la burbuja "Cambiáselo, Maxi." ya no sigue sobre el montaje.
+- Bajos: "Y la mañana de Maxi" 58 px; teclado 52 px y "Buscando…" 62 px más oscuro; historial "08/07/2026 · Frenos" / "21/04/2026 · Aceite" a 62 px; sublíneas del panel a 52 px y más cortas; rótulo de Q3 más arriba (no pisa la tablet); cartel MECÁNICA ÓSCAR oculto en P3w, P5o y Q5o (cortado arriba). Sin cambio: la lata del cierre (está apoyada en el banco del cierre, es otro lugar), pistola, franjas de piso y z-fighting.
+**Sonido:** w8 a 1,05x (08-walter-b; STT "y este cuánto tiene de garantía"); o15 a 1,0x con 0,11 s en la coma (STT "la que dice ahí Walter"). Ganancia por línea: m3 -4, w5 +0,5, w10 +2,5 dB (antes todas -1). Turnos +0,12-0,15 s (w1→o2, o2→m3, o4→w5, w1b→m12). Q3/Q4: la cama baja 35 % más (duck de q3-0,3 a q5-0,1); ding de cobrado techo -34, ding de $ 0 -35, tics de renglones -42, glitch del tachado -40: los efectos adelante, sin pasar -31.
+**Duración:** fuera Q2w ("¡Catorce! ¡Cómo pasa el tiempo!"); P4m 1,85 s (era 2,25), Q4 1,9 (era 2,3), Q3i 2,2 (era 2,4), Q5i 1,2 (era 1,3), buscador a 0,95 s de Q1, cola de P6l 0,5. La pausa del remate quedó igual (0,5 s). "¡Ese soy yo!" sigue con voz.
+**Portada:** `chica` "Lunes, 8:30."; fondo limpio rehecho con la cámara 7 cm más arriba (aire sobre las coronillas; la mano de Walter con la llave ya no está metida en el banco).
+**Documentación:** plan.md y ganchos.md con nota de estado r2 y el cartel, "¿Dos años, no?" y "la mañana de Maxi" corregidos.
+
+**Duración 46,67 s.** P1 0 · P2o 3,07 · P2m 5,28 · P2g 5,95 · P3i 7,57 · P3w 9,49 · P3j 10,40 · P4 12,42 · P4m 13,08 (rotB 14,08) · P5 14,93 · P5o 17,07 (o9 17,37) · P6 18,98 · P6i 19,94 · P6l 20,94 · cartel 21,44 · Q1 23,52 · Q1i 24,57 (resultado 27,57) · Q2 29,03 · Q3m 31,40 · Q3i 32,00 (cobrado 33,25) · Q4 34,20 ($ 0 35,15) · Q5 36,10 · Q5i 38,05 · Q5o 39,25 · Q5w 40,90 · C 43,62 (HISTORIAL 43,98). Parte 2 + cierre 23,15 s (50 %).
+**Render:** 1 render, ~29 min (1400 cuadros, 2 workers, sin espera de candado). Final -14,0 LUFS, pico -2,5 dBFS (loudnorm TP -3,0), voz-resto mín +9,1 LU (mediana 23,0), sin voz máx -31,2.
+**Pasada de arte sobre el mp4 final** (cada 0,5 s + tiras a 30 fps en los 25 cortes, mirado en cada segundo arreglado): sin cabezas encimadas, sin varilla, piernas fuera de la pila, chapa 7315 fuera, cartel dentro, colas arriba de las cabezas, sin texto fantasma en 13,08. Queda menor: en P6i (19,9-20,9) la mano de Maxi con la birome deja ver un pulgar suelto abajo de la boleta.

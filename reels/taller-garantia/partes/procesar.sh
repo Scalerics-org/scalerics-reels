@@ -21,14 +21,14 @@ v ${O4:-04-oscar-c}     o4  1.1  0.895:1.430:0.22                    # Óscar "A
 v ${W5:-05-walter-b}    w5  1.1                                      # Walter "¡Ese soy yo!"
 v ${O6:-06-oscar-c}     o6  1.1  0.938:1.290:0.18                    # Óscar "O Washington. O Wilson."
 v ${O7:-07-oscar-a}     o7  1.0                                      # Óscar "Cambiáselo, Maxi."
-v ${W8:-08-walter-b}    w8  1.14                                     # Walter "¿Y este cuánto tiene de garantía?" (se reusa en Q5)
+v ${W8:-08-walter-b}    w8  1.05                                     # Walter "¿Y este cuánto tiene de garantía?" (se reusa en Q5)
 v ${O9:-09-oscar-a}     o9  1.0                                      # Óscar "La que vos digas, Walter." (EL remate: sin acelerar)
 v ${W10:-10-walter-a}   w10 1.14                                     # Walter "¡Dos años! Anotalo, eh."
 v ${NAR:-11b-narrador-e} narrador ${NAR_AT:-1.06}                     # Rasalgethi "Un historial más tarde." (la de "por matrícula" pasaba de 2,5 s)
 v ${M12:-12-maxi-b}     m12 1.2  1.119:1.638:0.18 2.653:2.814:0.05   # Maxi "Blancos hay nueve. Con esta matrícula, uno."
 v ${O13:-13-oscar-c}    o13 1.18 0.788:1.110:0.16                    # Óscar "Fui yo, sí. Hace catorce meses."
 v ${W14:-14-walter-a}   w14 1.2  0.823:1.107:0.1                     # Walter "¡Catorce! ¡Cómo pasa el tiempo!"
-v ${O15:-15-oscar-c}    o15 1.04                                     # Óscar "La que dice ahí, Walter."
+v ${O15:-15-oscar-c}    o15 1.0  0.73:0.73:0.11                      # Óscar "La que dice ahí, Walter."
 v ${W16:-16-walter-c}   w16 1.06                                     # Walter "¿Dos años no?"
 v ${O17:-17-oscar-c}    o17 1.06 0.760:1.454:0.24                    # Óscar "Seis meses. Anotado."
 v ${O18:-18-oscar-c}    o18 1.2                                      # Óscar a cámara "Comentá HISTORIAL y te mando cómo funciona para tu taller."
