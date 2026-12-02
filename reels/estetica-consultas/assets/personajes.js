@@ -383,7 +383,7 @@ export function crearPersonaje(cfg) {
   const lengua = mesh(G.esferaLow, M.lengua, 0, -0.012, 0.008, 0.04, 0.016, 0.014); bocaG.add(lengua);
   let bocaClave = "";
   function ponerBoca(sonrisa, abierta, ancho) {
-    const w = 0.075 * ancho, k = sonrisa * 0.045 * (c.labiosPegados ? 1 - 0.75 * cl(abierta) : 1); // con labios: al abrir, el labio se aplana sobre la boca (no queda una sonrisa flotando)
+    const w = 0.075 * ancho, k = sonrisa * 0.045 * (c.labiosPegados ? 1 - cl(abierta * 4) : 1);   // (estetica-consultas) al abrir, el labio queda recto: es el borde de arriba de la boca abierta (una sola boca) // con labios: al abrir, el labio se aplana sobre la boca (no queda una sonrisa flotando)
     const clave = `${Math.round(sonrisa * 40)}|${Math.round(abierta * 30)}|${Math.round(ancho * 30)}`;
     if (clave !== bocaClave) {
       bocaClave = clave;
@@ -395,7 +395,7 @@ export function crearPersonaje(cfg) {
     const ab = cl(abierta);
     bocaAbierta.visible = lengua.visible = ab > 0.04;
     bocaAbierta.scale.set(w * 0.85, 0.008 + ab * 0.05, 0.02);
-    bocaAbierta.position.y = c.labiosPegados ? (-k - ab * 0.009) - (0.008 + ab * 0.05) * 0.8 : -ab * 0.028 - sonrisa * 0.008;
+    bocaAbierta.position.y = c.labiosPegados ? (-abierta * 0.045 * 0.2) - (0.008 + ab * 0.05) * 0.72 : -ab * 0.028 - sonrisa * 0.008;
     lengua.position.y = bocaAbierta.position.y - ab * 0.022;
     lengua.scale.set(w * 0.5, 0.012 + ab * 0.01, 0.014);
   }

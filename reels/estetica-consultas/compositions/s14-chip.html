@@ -19,7 +19,7 @@
       const q = (s) => root.querySelector(s);
       const qa = (s) => Array.from(root.querySelectorAll(s));
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(q(".chip"), { scaleY: 0.2, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.12, ease: "back.out(1.6)", immediateRender: true }, 0);
+      tl.fromTo(q(".chip"), { scale: 0.92, transformOrigin: "0% 0%" }, { scale: 1, duration: 0.1, ease: "back.out(1.6)", immediateRender: true }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();

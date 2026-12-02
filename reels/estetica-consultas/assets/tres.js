@@ -182,9 +182,9 @@ const GX = 1.95, GZ = -3.05, RZ = 4.45, ALTO = 2.75;
 const CAMILLA = { x: -0.2, z: -1.75, rot: 0.0, largo: 1.85, ancho: 0.66, alto: 0.7 };   // a lo largo de z girada 0,55 rad: la cabecera atrás a la izquierda
 const VALE0 = { x: -1.12, z: -0.98 };   // (estetica-sesiones) a la izquierda de la camilla, a la altura de las piernas
 const LOR0 = { x: 0.5, z: -2.3 };
-const CARR = { x: 0.98, z: -1.9, rot: -0.3 };   // (estetica-consultas) el carrito con el cajón, a la derecha de Lorena
+const CARR = { x: 0.95, z: -1.5, rot: -0.5 };   // (r1) más adelante: en P4 queda en primer término   // (estetica-consultas) el carrito con el cajón, a la derecha de Lorena
 const LUPA = { x: -1.55, z: -2.78, rot: 0 };
-const VALEP = { x: 1.35, z: -2.62 };   // Vale parada al fondo a la derecha, con toallas   // (estetica-sesiones) Lorena parada a la derecha de la camilla, frente a Carolina
+const VALEP = { x: 0.88, z: -2.85 };   // (r1) más al centro: testigo en P4   // Vale parada al fondo a la derecha, con toallas   // (estetica-sesiones) Lorena parada a la derecha de la camilla, frente a Carolina
 const MOSTR = { x: 0, z: 3.2, ancho: 1.8, prof: 0.55, alto: 0.9 };
 let relojG, persiana, puertaV, LAMPARA;
 const vinT = lienzo(1024, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "Lorena Estética", 800, 150, w - 40); x.fillText("Lorena Estética", w / 2, h / 2); });
@@ -358,7 +358,7 @@ const vinT = lienzo(1024, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillSty
 // ---- el reloj de pared: marco navy, esfera crema, números grandes Lexend 800, agujas navy y segundero verde ----
 {
   const R = 0.27;
-  relojG = new THREE.Group(); relojG.position.set(-0.42, 2.02, GZ + 0.08); SET.add(relojG);
+  relojG = new THREE.Group(); relojG.position.set(-1.28, 2.05, GZ + 0.08);   /* (r1) a la izquierda: no sale de las cabezas */ SET.add(relojG);
   relojG.add(mesh(new THREE.CylinderGeometry(R, R, 0.06, 48).rotateX(Math.PI / 2), M.navy3));
   const esf = lienzo(768, 768, (x, w) => {
     x.fillStyle = "#efeee5"; x.beginPath(); x.arc(w / 2, w / 2, w / 2, 0, 7); x.fill();
@@ -444,14 +444,14 @@ const tilde = (x, cx, cy, s, color = "#0b1220", lw = null) => { x.strokeStyle = 
 // =====================================================================================================
 // LOS PERSONAJES
 // =====================================================================================================
-const lorena = crearPersonaje({ ...ELENCO.lorena, dedos: true, parpadeoCada: 999, parpadeosExtra: [1.4, r2(T.p4 - 0.4), r2(T.q2i - 0.3), r2(T.q3 + 0.05)] });   // nunca mientras habla
+const lorena = crearPersonaje({ ...ELENCO.lorena, franja: MARCA.gd, dedos: true, parpadeoCada: 999, parpadeosExtra: [1.4, r2(T.p4 - 0.4), r2(T.q2i - 0.3), r2(T.q3 + 0.05)] });   // nunca mientras habla
 // Lorena el domingo en su casa: buzo verde apagado (ropa de casa), sin la chaqueta
 const lorenaCasa = crearPersonaje({ ...ELENCO.lorena, camisa: MARCA.gd, franja: null, cuelloAlto: 0.06, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 const vale = crearPersonaje({ ...ELENCO.vale, dedos: true, parpadeoCada: 4.3 });
 // Carolina en la camilla: remera crema (la campera quedó colgada), vincha blanca, parches de gel bajo los ojos
 const carolina = crearPersonaje({ ...ELENCO.carolina, cuello: null, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p2 - 0.4), r2(T.q2 + 0.1)] });
 // Jimena el sábado, en la camilla de Lorena, con las pestañas del lifting
-const jimena = crearPersonaje({ ...ELENCO.jimena, pestanasLifting: true, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.q3 + 0.05)] });
+const jimena = crearPersonaje({ ...ELENCO.jimena, zapatos: MARCA.cr, pestanasLifting: true, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.q3 + 0.05)] });
 const TODOS = [lorena, lorenaCasa, vale, carolina, jimena];
 // la coleta de Carolina con volumen (se ve de frente, por encima del hombro), como en estetica-sesiones
 {
@@ -469,17 +469,17 @@ const supCab = (az, el, k = 1) => { const R = 0.3, CC = R * 0.92; return V3(R * 
   const geo = new THREE.ExtrudeGeometry(forma, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 });
   const pm = new THREE.MeshStandardMaterial({ color: 0xcfeebc, roughness: 0.2, metalness: 0.0, emissive: 0x5ce611, emissiveIntensity: 0.08 });
   for (const s of [-1, 1]) {
-    const m = new THREE.Mesh(geo, pm); const p = supCab(s * 0.36, -0.02, 1.005); m.position.copy(p);
-    m.lookAt(supCab(s * 0.36, -0.02, 2)); m.scale.set(0.078, 0.064, 0.03); m.rotateZ(s * 0.18); carolina.cabeza.add(m);
+    const m = new THREE.Mesh(geo, pm); const p = supCab(s * 0.44, -0.07, 1.004); m.position.copy(p);
+    m.lookAt(supCab(s * 0.44, -0.07, 2)); m.scale.set(0.062, 0.042, 0.02); m.rotateZ(s * 0.3); carolina.cabeza.add(m);
   }
   // la vincha blanca de toalla: una banda alrededor de la cabeza, por encima de la frente
 }
 // ---- los guantes de nitrilo navy de Lorena: las manos con otro material (se los saca en Q3) ----
-const GUANTE = mat(0x1f3254, 0.35), GUANTE_S = mat(0x182844, 0.4);
+const GUANTE = mat(0x6f86ad, 0.35), GUANTE_S = mat(0x5d7398, 0.4);   // (r1) navy claro: no se funden con la chaqueta
 const MANOS_LOR = []; for (const b of lorena.brazos) b.mano.traverse((o) => { if (o.isMesh) MANOS_LOR.push([o, o.material]); });
 function guantes(on) { for (const [o, m0] of MANOS_LOR) o.material = on ? (m0 === MANOS_LOR[0][1] ? GUANTE : GUANTE_S) : m0; }
 // el puño del guante (aro más claro en la muñeca), que va y viene con los guantes
-const PUNOS = lorena.brazos.map((b) => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.012, 8, 20), mat(0x2c4268, 0.4)); r.rotation.x = Math.PI / 2; r.position.y = 0.012; b.mano.add(r); return r; });
+const PUNOS = lorena.brazos.map((b) => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.012, 8, 20), mat(0xefeee5, 0.5)); r.rotation.x = Math.PI / 2; r.position.y = 0.012; b.mano.add(r); return r; });
 const TOALLA_P = new THREE.Group();
 {
   const g = TOALLA_P;
@@ -523,15 +523,16 @@ const TABC = crearTablet(pantTC, 0.22, 0.3, 0.5); scene.add(TABC);
 { const v = V3(0.14, 0.8625, 0.02); v.applyAxisAngle(V3(0, 1, 0), CARR.rot); TABC.position.set(CARR.x + v.x, v.y, CARR.z + v.z); TABC.rotation.y = CARR.rot + 0.35; }
 // la tablet del atril de la recepción (cierre)
 const pantT = lienzo(720, 1000, () => {});
-const tablet = crearTablet(pantT, 0.3, 0.42, 0.25); tablet.position.set(0.27, MOSTR.alto, MOSTR.z + 0.02); tablet.rotation.y = Math.PI; tablet.scale.setScalar(1.35); scene.add(tablet);
+const tablet = crearTablet(pantT, 0.3, 0.42, 0.25); tablet.position.set(0.5, MOSTR.alto, MOSTR.z + 0.02);   /* (r1) al costado: le tapaba un ojo */ tablet.rotation.y = Math.PI; tablet.scale.setScalar(1.35); scene.add(tablet);
 // el microcepillo (Q2, en la mano derecha de Lorena)
 const MICRO = new THREE.Group(); MICRO.add(mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.1, 6), M.cr, 0, 0.0, 0)); MICRO.add(mesh(new THREE.SphereGeometry(0.008, 8, 6), M.g, 0, 0.053, 0)); scene.add(MICRO);
 // el espejo de mano (Q3): redondo, marco navy, mango verde apagado; el vidrio mira a Jimena
 const ESPEJO = new THREE.Group();
 {
-  ESPEJO.add(mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.014, 32).rotateX(Math.PI / 2), M.navy3));
-  const v = new THREE.Mesh(new THREE.CircleGeometry(0.074, 32), new THREE.MeshStandardMaterial({ color: 0xd9e6ec, roughness: 0.05, metalness: 0.6 })); v.position.z = 0.0075; ESPEJO.add(v);
-  ESPEJO.add(mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.12, 12), M.gd, 0, -0.14, 0));
+  ESPEJO.add(mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.016, 32).rotateX(Math.PI / 2), M.cr));   // (r1) dorso crema: se lee de espaldas
+  ESPEJO.add(mesh(new THREE.TorusGeometry(0.11, 0.012, 8, 40), M.navy3));
+  const v = new THREE.Mesh(new THREE.CircleGeometry(0.1, 32), new THREE.MeshStandardMaterial({ color: 0xd9e6ec, roughness: 0.05, metalness: 0.6 })); v.position.z = 0.0075; ESPEJO.add(v);
+  ESPEJO.add(mesh(new THREE.CylinderGeometry(0.014, 0.016, 0.13, 12), M.gd, 0, -0.17, 0));
   sombras(ESPEJO); scene.add(ESPEJO);
 }
 // el living de Lorena (x = 30): la mesita con el celular, el termo; el mate en su mano
@@ -707,26 +708,26 @@ function crearCelInserto(IW, IH, cx, cy, marcoR = 30, opc = {}) {
 const fit = (x, txt, peso, px, ancho) => ajustar(x, txt, peso, px, ancho);
 // corta un texto en renglones que entren en `ancho`
 function renglonesDe(x, txt, ancho) { const out = []; let l = ""; for (const w of txt.split(" ")) { const p = l ? l + " " + w : w; if (x.measureText(p).width > ancho && l) { out.push(l); l = w; } else l = p; } if (l) out.push(l); return out; }
-function chip(x, txt, X, Y, px = 34, fondo = "#efeee5", tinta = "#16243d") { x.font = F(800, px); const w = x.measureText(txt).width + px * 0.9; x.fillStyle = fondo; x.beginPath(); x.roundRect(X, Y, w, px * 1.45, px * 0.72); x.fill(); x.fillStyle = tinta; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(txt, X + px * 0.45, Y + px * 0.75); return w; }
+function chip(x, txt, X, Y, px = 42, fondo = "#efeee5", tinta = "#16243d") { x.font = F(800, px); const w = x.measureText(txt).width + px * 0.9; x.fillStyle = fondo; x.beginPath(); x.roundRect(X, Y, w, px * 1.45, px * 0.72); x.fill(); x.fillStyle = tinta; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(txt, X + px * 0.45, Y + px * 0.75); return w; }
 function cabecera(x, W, titulo, { cv = null, ini = null, canal = null, agente = false, H = 190 } = {}) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, 2000);
   x.fillStyle = "#16243d"; x.fillRect(0, 0, W, H);
   if (cv) avatar(x, cv, 92, H / 2, 62); else if (ini) inicial(x, ini, 92, H / 2, 62);
   x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; fit(x, titulo, 800, 56, W - 210);
   x.fillText(titulo, 176, canal || agente ? H / 2 - 30 : H / 2);
-  let xx = 176; if (canal) xx += chip(x, canal, xx, H / 2 + 4, 34) + 12;
-  if (agente) chip(x, "agente de IA", xx, H / 2 + 4, 34, "#5ce611", "#0b1220");
+  let xx = 176; if (canal) xx += chip(x, canal, xx, H / 2 + 2, 42) + 12;
+  if (agente) chip(x, "agente de IA", xx, H / 2 + 2, 42, "#5ce611", "#0b1220");
 }
 // una burbuja con texto (renglones automáticos); lado "in" (llega) o "out" (sale); devuelve el y de abajo
 function burbujaTxt(x, W, Y, txt, { lado = "in", px = 46, hora = null, horaRoja = false, agente = false, ancho = 0.8 } = {}) {
   x.font = F(700, px); const maxW = W * ancho - 60; const ls = renglonesDe(x, txt, maxW);
-  const bw = Math.min(maxW, Math.max(...ls.map((l) => x.measureText(l).width), hora ? 150 : 0)) + 60, bh = ls.length * px * 1.22 + (hora ? px * 1.0 : 0) + 40;
+  const bw = Math.min(maxW, Math.max(...ls.map((l) => x.measureText(l).width), hora ? 210 : 0)) + 60, bh = ls.length * px * 1.22 + (hora ? 52 : 0) + 40;
   const X = lado === "in" ? 28 : W - 28 - bw;
   x.fillStyle = lado === "in" ? "#ffffff" : "#16243d"; x.strokeStyle = agente ? "#5ce611" : "#16243d"; x.lineWidth = agente ? 8 : 6;
   x.beginPath(); x.roundRect(X, Y, bw, bh, lado === "in" ? [34, 34, 34, 8] : [34, 34, 8, 34]); x.fill(); x.stroke();
   x.fillStyle = lado === "in" ? "#0b1220" : "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(700, px);
   ls.forEach((l, i) => x.fillText(l, X + 30, Y + 20 + px * 0.62 + i * px * 1.22));
-  if (hora) { x.font = F(700, 36); x.textAlign = "right"; x.fillStyle = horaRoja ? "#c7655b" : lado === "in" ? "#4a5a74" : "#b9c3d3"; x.fillText(hora, X + bw - 24, Y + bh - 30); x.textAlign = "left"; }
+  if (hora) { x.font = F(700, 42); x.textAlign = "right"; x.fillStyle = horaRoja ? "#c7655b" : lado === "in" ? "#4a5a74" : "#b9c3d3"; x.fillText(hora, X + bw - 24, Y + bh - 32); x.textAlign = "left"; }
   return Y + bh;
 }
 function boton(x, X, Y, w, h, txt, { on = false, px = 44, toque = false } = {}) {
@@ -741,7 +742,7 @@ function pagada(x, W, Y, l1, l2) {
   x.fillStyle = "#efeee5"; fit(x, l2, 800, 44, W - 240); x.fillText(l2, 186, Y + 120);
 }
 // P2 · la lista de mensajes del domingo
-const LISTA = [["S", "Sofía", "WhatsApp", "¿Precio del lifting?", "dom 21:14"], ["P", "Pato", "Instagram", "Info", "dom 22:03"], ["M", "Mónica", "WhatsApp", "¿Tenés para el sábado?", "dom 22:40"], ["J", "Jimena", "Instagram", "¿Hacen lifting?", "dom 23:47"]];
+const LISTA = [["S", "Sofía", "WhatsApp", "¿Precio del lifting?", "dom 21:14"], ["P", "Pau", "Instagram", "Info", "dom 22:03"], ["M", "Mónica", "WhatsApp", "¿Tenés para el sábado?", "dom 22:40"], ["J", "Jimena", "Instagram", "¿Hacen lifting?", "dom 23:47"]];
 function dibujarLista(x, W, H, toca) {
   cabecera(x, W, "Lorena Estética");
   x.fillStyle = "#c7655b"; x.beginPath(); x.roundRect(28, 222, W - 56, 96, 48); x.fill();
@@ -751,66 +752,71 @@ function dibujarLista(x, W, H, toca) {
     x.fillStyle = i === 0 && toca ? "#cfeebc" : "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(20, Y, W - 40, 192, 30); x.fill(); x.stroke();
     if (l === "J") avatar(x, AVATAR.jimena, 96, Y + 96, 56); else inicial(x, l, 96, Y + 96, 56);
     x.fillStyle = "#0b1220"; x.font = F(800, 50); x.fillText(n, 176, Y + 56);
-    chip(x, c, 176 + x.measureText(n).width + 18, Y + 32, 30, "#efeee5");
     x.fillStyle = "#16243d"; fit(x, m, 700, 46, W - 220); x.fillText(m, 176, Y + 132);
-    x.fillStyle = "#c7655b"; x.font = F(800, 36); x.textAlign = "right"; x.fillText(h, W - 44, Y + 56); x.textAlign = "left";
+    x.fillStyle = "#c7655b"; x.font = F(800, 42); x.textAlign = "right"; x.fillText(h, W - 44, Y + 56); x.textAlign = "left";
   });
   if (toca) { x.strokeStyle = "rgba(11,18,32,0.45)"; x.lineWidth = 12; x.beginPath(); x.arc(W * 0.62, 446, 56, 0, 7); x.stroke(); }
 }
 // P2 · el chat de Sofía: su consulta del domingo, la respuesta de Lorena que se escribe, "Ya reservé" y los avisos
-const RESP_S = "Hola, linda. Sale $ 1.900. ¿Te reservo?";
-function banner(x, W, Y, ini, n, m) { x.fillStyle = "#ffffff"; x.strokeStyle = "#0b1220"; x.lineWidth = 6; x.beginPath(); x.roundRect(20, Y, W - 40, 150, 30); x.fill(); x.stroke(); inicial(x, ini, 84, Y + 75, 44); x.fillStyle = "#16243d"; x.font = F(800, 40); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(n + " · ahora", 146, Y + 46); x.fillStyle = "#0b1220"; fit(x, m, 800, 46, W - 190); x.fillText(m, 146, Y + 104); }
+const RESP_S = "Hola, linda. Sale $\u00a01.900. ¿Te reservo?";
+function banner(x, W, Y, ini, n, m) { x.fillStyle = "#ffffff"; x.strokeStyle = "#0b1220"; x.lineWidth = 6; x.beginPath(); x.roundRect(16, Y, W - 32, 124, 28); x.fill(); x.stroke(); inicial(x, ini, 74, Y + 62, 40); x.fillStyle = "#16243d"; x.font = F(800, 40); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(n + " · ahora", 130, Y + 38); x.fillStyle = "#0b1220"; fit(x, m, 800, 46, W - 170); x.fillText(m, 130, Y + 90); }
+// el contenido del chat corrido hacia arriba (scroll) por debajo de la cabecera: se dibuja el contenido y después la
+// cabecera encima
+function conScroll(x, W, cab, dy, contenido) { cab(); x.save(); x.beginPath(); x.rect(0, 190, W, 2000); x.clip(); x.translate(0, -dy); contenido(); x.restore(); }
 function dibujarChatS(x, W, H, e) {
-  cabecera(x, W, "Sofía", { ini: "S", canal: "WhatsApp" });
-  let y = burbujaTxt(x, W, 230, "¿Precio del lifting?", { px: 58, hora: "dom 21:14", horaRoja: true });
+  cabecera(x, W, "Sofía", { ini: "S" });
+  // (r1) los avisos de Pau y Mónica se apilan arriba: el chat arranca más abajo para que no lo pisen
+  let y = burbujaTxt(x, W, 290, "¿Precio del lifting?", { px: 54, hora: "dom 21:14", horaRoja: true });
   const pal = RESP_S.split(" ");
   if (e.n > 0) {
     const txt = pal.slice(0, e.n).join(" ");
-    y = burbujaTxt(x, W, y + 34, txt, { lado: "out", px: 60, hora: e.enviado ? "lun 17:41" : null, ancho: 0.9 });
+    y = burbujaTxt(x, W, y + 30, txt, { lado: "out", px: 56, hora: e.enviado ? "lun 17:41" : null, ancho: 0.9 });
     if (!e.enviado) { x.fillStyle = "#16243d"; x.fillRect(W - 60, y - 70, 6, 52); }
   }
-  if (e.r1) burbujaTxt(x, W, y + 40, "Ya reservé, gracias.", { px: 66, hora: "lun 17:41", ancho: 0.9 });
-  if (e.r2) banner(x, W, 16, "P", "Pato", "Ya me hice.");
-  if (e.r3) banner(x, W, 184, "M", "Mónica", "Conseguí para hoy, gracias igual.");
+  if (e.r1) burbujaTxt(x, W, y + 34, "Ya reservé, gracias.", { px: 62, hora: "lun 17:41", ancho: 0.9 });
+  if (e.r2) banner(x, W, 8, "P", "Pau", "Ya me hice.");
+  if (e.r3) banner(x, W, 140, "M", "Mónica", "Conseguí, gracias igual.");
 }
 // P3 · el chat de Jimena: su consulta, la respuesta de Lorena, la FOTO y el audio
 function dibujarChatJ(x, W, H, e) {
-  cabecera(x, W, "Jimena", { cv: AVATAR.jimena, canal: "Instagram" });
-  let y = burbujaTxt(x, W, 222, "¿Hacen lifting?", { px: 46, hora: "dom 23:47", horaRoja: true });
-  y = burbujaTxt(x, W, y + 22, "¡Hola! Sí, sale $ 1.900. ¿Te reservo?", { lado: "out", px: 44, hora: "lun 17:42", ancho: 0.86 });
+  cabecera(x, W, "Jimena", { cv: AVATAR.jimena });
+  let y = burbujaTxt(x, W, 206, "¿Hacen lifting?", { px: 46, hora: "dom 23:47", horaRoja: true });
+  y = burbujaTxt(x, W, y + 14, "¡Hola! Sí, sale $\u00a01.900. ¿Te reservo?", { lado: "out", px: 44, hora: "lun 17:42", ancho: 0.86 });
   if (!e.foto) return;
-  const Y = y + 26, S2 = 470;
+  const Y = y + 18, S2 = 430;
   x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(28, Y, S2 + 32, S2 + 32, 30); x.fill(); x.stroke();
   x.save(); x.beginPath(); x.roundRect(44, Y + 16, S2, S2, 20); x.clip(); x.drawImage(FOTO, 512 * 0.17, 512 * 0.12, 512 * 0.66, 512 * 0.66, 44, Y + 16, S2, S2); x.restore();
-  // el audio: play, la onda verde que avanza, la duración
-  const A = Y + S2 + 50;
-  x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(28, A, W - 120, 130, [34, 34, 34, 8]); x.fill(); x.stroke();
-  x.fillStyle = "#16243d"; x.beginPath(); x.arc(100, A + 65, 40, 0, 7); x.fill(); x.fillStyle = "#efeee5"; x.beginPath(); x.moveTo(88, A + 44); x.lineTo(88, A + 86); x.lineTo(120, A + 65); x.fill();
-  for (let i = 0; i < 26; i++) { const h = 14 + 40 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)); x.fillStyle = i / 26 < e.audio ? "#3fa60a" : "#b4b2a3"; x.fillRect(160 + i * 17, A + 65 - h / 2, 10, h); }
-  x.fillStyle = "#4a5a74"; x.font = F(700, 36); x.textAlign = "right"; x.fillText("0:04", W - 120, A + 66); x.textAlign = "left";
+  // el audio: play, la onda verde que avanza, la duración (la onda termina antes del "0:04")
+  const A = Y + S2 + 46;
+  x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(28, A, W - 100, 120, [34, 34, 34, 8]); x.fill(); x.stroke();
+  x.fillStyle = "#16243d"; x.beginPath(); x.arc(96, A + 60, 38, 0, 7); x.fill(); x.fillStyle = "#efeee5"; x.beginPath(); x.moveTo(84, A + 40); x.lineTo(84, A + 80); x.lineTo(116, A + 60); x.fill();
+  for (let i = 0; i < 21; i++) { const h = 14 + 40 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)); x.fillStyle = i / 21 < e.audio ? "#3fa60a" : "#b4b2a3"; x.fillRect(152 + i * 17, A + 60 - h / 2, 10, h); }
+  x.fillStyle = "#4a5a74"; x.font = F(700, 42); x.textAlign = "right"; x.fillText("0:04", W - 96, A + 62); x.textAlign = "left";
 }
-// Q1i · el chat del agente con Sofía (el domingo 21:14, en el celular de Lorena)
-const RESP_AG = "¡Hola, Sofía! El lifting de pestañas sale $ 1.900. Esta semana, con perfilado de cejas de regalo. Tengo lugar:";
+// Q1i · el chat del agente con Sofía (el domingo 21:14, en el celular de Lorena); con la seña, el chat sube (scroll)
+const RESP_AG = "¡Hola, Sofía! El lifting de pestañas sale $\u00a01.900. Esta semana, con perfilado de cejas de regalo. Tengo lugar:";
 function dibujarAgente(x, W, H, e) {
-  cabecera(x, W, "Sofía", { ini: "S", canal: "WhatsApp", agente: true });
-  let y = burbujaTxt(x, W, 222, "¿Precio del lifting?", { px: 52, hora: "21:14" });
-  if (e.resp) {
-    y = burbujaTxt(x, W, y + 22, RESP_AG, { lado: "out", px: 48, hora: "21:14", agente: true, ancho: 0.95 });
-    const hs = ["Lun 10:00", "Mar 15:30", "Sáb 11:00"], bw = (W - 56 - 24) / 3;
-    hs.forEach((h, i) => boton(x, 28 + i * (bw + 12), y + 18, bw, 96, h, { on: e.toca && i === 1, px: 40, toque: e.toca === 1 && i === 1 }));
-    y += 130;
-  }
-  if (e.sena) {
-    x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(28, y + 10, W - 56, 170, 30); x.fill(); x.stroke();
-    x.fillStyle = "#0b1220"; x.font = F(800, 46); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText("Martes 15:30 · Lifting", 56, y + 56);
-    x.font = F(900, 54); x.fillText("Seña $ 500", 56, y + 128);
-    boton(x, W - 290, y + 88, 240, 80, "Pagar", { on: e.sena > 1, px: 44, toque: e.sena === 2 });
-    y += 196;
-  }
-  if (e.paga) pagada(x, W, y + 8, "Seña paga", "Martes 15:30 reservado");
+  conScroll(x, W, () => cabecera(x, W, "Sofía", { ini: "S", agente: true }), e.scroll || 0, () => {
+    let y = burbujaTxt(x, W, 222, "¿Precio del lifting?", { px: 52, hora: "21:14" });
+    if (e.escribe && !e.resp) { x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(W - 250, y + 22, 222, 96, [34, 34, 8, 34]); x.fill(); x.fillStyle = "#5ce611"; for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(W - 200 + i * 60, y + 70, 13 + 4 * ((e.escribe + i) % 3 === 0), 0, 7); x.fill(); } }
+    if (e.resp) {
+      y = burbujaTxt(x, W, y + 22, RESP_AG, { lado: "out", px: 48, hora: "21:14", agente: true, ancho: 0.95 });
+      const hs = ["Lun 10:00", "Mar 15:30", "Sáb 11:00"], bw = (W - 56 - 24) / 3;
+      hs.forEach((h, i) => boton(x, 28 + i * (bw + 12), y + 18, bw, 96, h, { on: e.toca && i === 1, px: 42, toque: e.toca === 1 && i === 1 }));
+      y += 130;
+    }
+    if (e.sena) {
+      x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(28, y + 10, W - 56, 170, 30); x.fill(); x.stroke();
+      x.fillStyle = "#0b1220"; x.font = F(800, 46); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText("Martes 15:30 · Lifting", 56, y + 56);
+      x.font = F(900, 54); x.fillText("Seña $\u00a0500", 56, y + 128);
+      boton(x, W - 290, y + 88, 240, 80, "Pagar", { on: e.sena > 1, px: 44, toque: e.sena === 2 });
+      y += 196;
+    }
+    if (e.paga) pagada(x, W, y + 8, "Seña paga", "Martes 15:30 reservado");
+  });
 }
 // Q1j · la bandeja del agente: lo que contestó y reservó el domingo a la noche
-const BANDEJA = [["S", "Sofía", "21:14", "Reservó mar 15:30"], ["P", "Pato", "22:03", "Reservó sáb 10:00"], ["M", "Mónica", "22:40", "Reservó sáb 12:00"], ["J", "Jimena", "23:47", "Reservó sáb 11:00"]];
+const BANDEJA = [["S", "Sofía", "21:14", "Reservó mar 15:30"], ["P", "Pau", "22:03", "Reservó sáb 10:00"], ["M", "Mónica", "22:40", "Reservó sáb 12:00"], ["J", "Jimena", "23:47", "Reservó sáb 11:00"]];
 function dibujarBandeja(x, W, H, n) {
   cabecera(x, W, "Lorena Estética", { agente: true });
   x.fillStyle = "#0b1220"; x.font = F(900, 52); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText("Domingo a la noche", 36, 250);
@@ -820,21 +826,21 @@ function dibujarBandeja(x, W, H, n) {
     x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(20, Y, W - 40, 180, 30); x.fill(); x.stroke();
     if (l === "J") avatar(x, AVATAR.jimena, 92, Y + 90, 54); else inicial(x, l, 92, Y + 90, 54);
     x.fillStyle = "#0b1220"; x.font = F(800, 48); x.fillText(nom, 168, Y + 54);
-    x.fillStyle = "#4a5a74"; x.font = F(700, 38); x.textAlign = "right"; x.fillText(h, W - 44, Y + 54); x.textAlign = "left";
+    x.fillStyle = "#4a5a74"; x.font = F(700, 42); x.textAlign = "right"; x.fillText(h, W - 44, Y + 54); x.textAlign = "left";
     x.fillStyle = "#16243d"; x.font = F(800, 44); x.fillText(r, 168, Y + 128); tilde(x, W - 78, Y + 126, 46, "#3fa60a", 12);
   });
   if (n >= 4) { x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(20, 1110, W - 40, 110, 30); x.fill(); x.fillStyle = "#5ce611"; x.textAlign = "center"; x.font = F(900, 50); x.fillText("Contestó 14 · Reservó 9", W / 2, 1166); x.textAlign = "left"; }
 }
 // Q1k · la agenda de la semana (tablet): los turnos que ya había (navy) y los 9 del domingo que entran en verde
 const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"], HORAS = ["10", "11", "12", "15", "16", "17"];
-const YA = [[0, 1], [1, 0], [2, 2], [2, 4], [3, 1], [4, 0], [4, 3], [5, 5], [3, 5]];
+const YA = [[0, 1], [1, 0], [2, 2], [2, 4], [3, 1], [4, 0], [4, 3], [5, 5], [3, 5], [0, 5]];   // (r1) lunes 17: Carolina
 const NUEVOS = [[1, 3], [5, 0], [5, 2], [5, 1], [0, 0], [2, 3], [3, 4], [4, 5], [0, 4]];   // mar 15:30 (Sofía), sáb 10, sáb 12, sáb 11 (Jimena)...
 function dibujarAgenda(x, W, H, n) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); x.textBaseline = "middle";
   x.fillStyle = "#16243d"; x.fillRect(0, 0, W, 150); x.fillStyle = "#5ce611"; x.fillRect(0, 150, W, 12);
-  x.fillStyle = "#efeee5"; x.textAlign = "left"; x.font = F(800, 40); x.fillText("Lorena Estética", 36, 48); fit(x, "Agenda de la semana", 900, 66, W - 72); x.fillText("Agenda de la semana", 36, 108);
+  x.fillStyle = "#efeee5"; x.textAlign = "left"; x.font = F(800, 46); x.fillText("Lorena Estética", 36, 50); fit(x, "Agenda de la semana", 900, 66, W - 72); x.fillText("Agenda de la semana", 36, 108);
   const X0 = 96, Y0 = 250, cw = (W - X0 - 20) / 6, ch = 112;
-  x.font = F(800, 40); x.textAlign = "center"; x.fillStyle = "#0b1220"; DIAS.forEach((d, i) => x.fillText(d, X0 + cw * (i + 0.5), 206));
+  x.font = F(800, 46); x.textAlign = "center"; x.fillStyle = "#0b1220"; DIAS.forEach((d, i) => x.fillText(d, X0 + cw * (i + 0.5), 206));
   x.textAlign = "right"; HORAS.forEach((h, j) => x.fillText(h, X0 - 16, Y0 + ch * (j + 0.5)));
   for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { x.fillStyle = "#ffffff"; x.strokeStyle = "#b4b2a3"; x.lineWidth = 3; x.beginPath(); x.roundRect(X0 + cw * i + 5, Y0 + ch * j + 5, cw - 10, ch - 10, 14); x.fill(); x.stroke(); }
   for (const [i, j] of YA) { x.fillStyle = "#1f3254"; x.beginPath(); x.roundRect(X0 + cw * i + 5, Y0 + ch * j + 5, cw - 10, ch - 10, 14); x.fill(); }
@@ -847,7 +853,7 @@ function dibujarAgenda(x, W, H, n) {
 function dibujarPanel(x, W, H, n, vos) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); x.textBaseline = "middle"; x.textAlign = "left";
   x.fillStyle = "#16243d"; x.fillRect(0, 0, W, 150); x.fillStyle = "#5ce611"; x.fillRect(0, 150, W, 12);
-  x.fillStyle = "#efeee5"; x.font = F(800, 40); x.fillText("Lorena Estética", 36, 48); x.font = F(900, 64); x.fillText("Desde el domingo", 36, 108);
+  x.fillStyle = "#efeee5"; x.font = F(800, 46); x.fillText("Lorena Estética", 36, 50); x.font = F(900, 64); x.fillText("Desde el domingo", 36, 108);
   const filas = [["Contestó", "14"], ["Reservó · seña paga", "9"], ["Para vos", "1"]];
   filas.forEach(([a, b], i) => {
     if (i >= n) return;
@@ -860,18 +866,18 @@ function dibujarPanel(x, W, H, n, vos) {
   if (vos) {
     const Y = 660;
     x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(24, Y, W - 48, 370, 26); x.fill(); x.stroke();
-    inicial(x, "L", 90, Y + 66, 40); x.fillStyle = "#0b1220"; x.font = F(800, 44); x.fillText("Lucía", 146, Y + 66); chip(x, "WhatsApp", 146 + x.measureText("Lucía").width + 16, Y + 42, 30, "#efeee5");
+    inicial(x, "L", 90, Y + 66, 40); x.fillStyle = "#0b1220"; x.font = F(800, 44); x.fillText("Lucía", 146, Y + 66); 
     x.font = F(700, 42); renglonesDe(x, "«Estoy embarazada de 5 meses, ¿me puedo hacer el lifting?»", W - 110).forEach((l, i) => x.fillText(l, 50, Y + 146 + i * 54));
     x.fillStyle = "#3fa60a"; x.font = F(900, 46); x.fillText("Te la pasó a vos", 50, Y + 330);
   }
 }
 // Q3i · el celular de Jimena: su "¿Y el láser?" (desde la sala de espera, 11:18) y la respuesta del agente
-const RESP_L = "Láser piernas: $ 1.800 la sesión, o el paquete de 10 a $ 18.000. Tengo lugar:";
+const RESP_L = "Láser piernas: $\u00a01.800 la sesión. Tengo lugar:";
 function dibujarLaser(x, W, H, e) {
   cabecera(x, W, "Lorena Estética", { cv: AVATAR.lorena, agente: true });
-  let y = burbujaTxt(x, W, 230, "¿Y el láser?", { lado: "out", px: 60, hora: "sáb 11:18" });
-  y = burbujaTxt(x, W, y + 26, RESP_L, { px: 52, hora: "11:18", ancho: 0.95 });
-  const hs = ["Jue 16:00", "Sáb 12:00"], bw = (W - 56 - 16) / 2;
+  let y = burbujaTxt(x, W, 230, "¿Y el láser?", { lado: "out", px: 60, hora: "sáb 10:52" });
+  y = burbujaTxt(x, W, y + 26, RESP_L, { px: 56, hora: "10:52", ancho: 0.95 });
+  const hs = ["Jue 16:00", "Sáb 15:00"], bw = (W - 56 - 16) / 2;
   hs.forEach((h, i) => boton(x, 28 + i * (bw + 16), y + 20, bw, 104, h, { on: e.toca && i === 0, px: 46, toque: e.toca === 1 && i === 0 }));
   y += 150;
   if (e.paga) pagada(x, W, y + 10, "Seña paga", "Láser · jueves 16:00");
@@ -915,15 +921,15 @@ const GUIAS = [crearGuia()];
 // agente y su bandeja (Q1i, Q1j), la agenda (Q1k), el panel (Q2i), el celular de Jimena (Q3i)
 // =====================================================================================================
 const INS_L = { g: new THREE.Group() }; crearFondoInserto(INS_L.g);
-const CEL_L = crearCelInserto(740, 1240, 560, 1060, 34, { camara: true, mano: 0x1f3254 }); INS_L.g.add(CEL_L.g); CEL_L.g.scale.setScalar(1.1); CEL_L.g.position.y = -0.06;
+const CEL_L = crearCelInserto(740, 1240, 560, 1060, 34, { camara: true });   /* (r1) sin la mano: el pulgar tapaba texto; 50 px más arriba */ INS_L.g.add(CEL_L.g); CEL_L.g.scale.setScalar(1.1); CEL_L.g.position.y = -0.01;
 const INS_A = { g: new THREE.Group() }; crearFondoInserto(INS_A.g, true);
-const CEL_A = crearCelInserto(740, 1240, 560, 1060, 34, { camara: true }); INS_A.g.add(CEL_A.g); CEL_A.g.scale.setScalar(1.1); CEL_A.g.position.y = -0.06;
+const CEL_A = crearCelInserto(740, 1240, 560, 1060, 34, { camara: true }); INS_A.g.add(CEL_A.g); CEL_A.g.scale.setScalar(1.1); CEL_A.g.position.y = -0.01;
 const INS_K = { g: new THREE.Group() }; crearFondoInserto(INS_K.g, true);
 const TAB_K = crearCelInserto(760, 1056, 540, 1060, 44, { camara: true }); INS_K.g.add(TAB_K.g); TAB_K.g.scale.setScalar(1.18); TAB_K.g.position.y = -0.09;
 const INS_P = { g: new THREE.Group() }; crearFondoInserto(INS_P.g);
 const TAB_P = crearCelInserto(760, 1056, 540, 1060, 44, { camara: true }); INS_P.g.add(TAB_P.g); TAB_P.g.scale.setScalar(1.18); TAB_P.g.position.y = -0.09;
 const INS_J = { g: new THREE.Group() }; crearFondoInserto(INS_J.g);
-const CEL_J = crearCelInserto(740, 1240, 560, 1060, 34, { camara: true }); INS_J.g.add(CEL_J.g); CEL_J.g.scale.setScalar(1.1); CEL_J.g.position.y = -0.06;
+const CEL_J = crearCelInserto(740, 1240, 560, 1060, 34, { camara: true }); INS_J.g.add(CEL_J.g); CEL_J.g.scale.setScalar(1.1); CEL_J.g.position.y = -0.01;
 const INSERTOS = [INS_L, INS_A, INS_K, INS_P, INS_J];
 for (const I of INSERTOS) { pegarACamara(I.g, camera, 10); I.g.visible = false; }
 
@@ -942,7 +948,7 @@ function dibujarPantallas(t) {
   una("L", eL, () => { enEscala(CEL_L.tex, 740, 1240, (x, W, H) => dibujarL(x, W, H, eL)); enEscala(pantL, 740, 1240, (x, W, H) => dibujarL(x, W, H, eL)); });
   // Q1 · el agente (chat de Sofía y bandeja)
   if (t >= P2 && t < T.q2) {
-    const eA = t < T.q1j ? { k: "A", resp: t >= T.resp, toca: t >= T.tocaH + 0.15 ? 2 : t >= T.tocaH ? 1 : 0, sena: t >= T.tocaP + 0.15 ? 3 : t >= T.tocaP ? 2 : t >= T.sena ? 1 : 0, paga: t >= T.paga, m: t >= T.mS } : { k: "B", n: T.filas.filter((a) => t >= a).length };
+    const eA = t < T.q1j ? { k: "A", escribe: t >= T.escribe && t < T.resp ? 1 + (Math.floor((t - T.escribe) * 8) % 3) : 0, scroll: Math.round(eo(sg(t, T.sena - 0.05, T.sena + 0.2)) * 120 + eo(sg(t, T.paga - 0.05, T.paga + 0.2)) * 190), resp: t >= T.resp, toca: t >= T.tocaH + 0.15 ? 2 : t >= T.tocaH ? 1 : 0, sena: t >= T.tocaP + 0.15 ? 3 : t >= T.tocaP ? 2 : t >= T.sena ? 1 : 0, paga: t >= T.paga, m: t >= T.mS } : { k: "B", n: T.filas.filter((a) => t >= a).length };
     una("A", eA, () => enEscala(CEL_A.tex, 740, 1240, (x, W, H) => (eA.k === "A" ? dibujarAgente(x, W, H, eA) : dibujarBandeja(x, W, H, eA.n))));
     const nK = T.bloques.filter((a) => t >= a).length;
     una("K", nK, () => enEscala(TAB_K.tex, 760, 1056, (x, W, H) => dibujarAgenda(x, W, H, nK)));
@@ -996,10 +1002,10 @@ function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1
 
 // PLANOS: [nombre, desde, claves | null (inserto)]; cada clave [t, px, py, pz, mx, my, mz, fov]. Entre planos, corte
 // seco; dentro de un plano, Catmull-Rom continua. Q2 repite el encuadre de P1 (el cuadro 0).
-const P1C = (k) => [lerp(0.5, 0.47, k), lerp(1.64, 1.6, k), lerp(1.05, 0.8, k), -0.08, 1.12, -2.0, 60];
-const P3BC = (k) => [lerp(0.2, 0.24, k), 1.58, lerp(-0.6, -0.78, k), 0.4, 1.2, -2.2, lerp(56, 52, k)];
-const P4C = (k) => [lerp(0.72, 0.7, k), lerp(1.5, 1.47, k), lerp(0.45, 0.25, k), 0.02, lerp(1.0, 0.98, k), -2.0, 61];
-const Q3C = (k) => [lerp(0.5, 0.45, k), 1.55, lerp(0.15, -0.05, k), 0.02, 1.2, -2.05, lerp(58, 56, k)];
+const P1C = (k) => [lerp(0.6, 0.57, k), lerp(1.64, 1.6, k), lerp(1.1, 0.85, k), 0.25, 1.1, -2.0, 62];   // (r1) el kit del carrito entra a la derecha
+const P3BC = (k) => [lerp(0.36, 0.38, k), 1.56, lerp(-0.85, -0.98, k), 0.44, 1.24, -2.22, lerp(46, 43, k)];
+const P4C = (k) => [lerp(1.72, 1.68, k), lerp(1.45, 1.43, k), lerp(0.4, 0.25, k), 0.35, 0.98, -2.1, 60];   // (r1) el carrito y el cajón en primer término abajo a la derecha
+const Q3C = (k) => [lerp(0.45, 0.4, k), 1.55, lerp(0.15, -0.05, k), -0.12, 1.2, -2.05, lerp(58, 56, k)];
 const PLANOS = [
   ["P1", 0, [[0, ...P1C(0)], [T.p2, ...P1C(1)]]],
   ["P2", T.p2, null],
@@ -1015,8 +1021,8 @@ const PLANOS = [
   ["Q2i", T.q2i, null],
   ["Q3", T.q3, [[T.q3, ...Q3C(0)], [T.q3i, ...Q3C(1)]]],
   ["Q3i", T.q3i, null],
-  ["Q3b", T.q3b, [[T.q3b, 0.35, 1.55, -0.45, -0.15, 1.3, -1.95, 50], [T.c, 0.33, 1.55, -0.55, -0.15, 1.3, -1.95, 48]]],
-  ["C", T.c, [[T.c, 0.02, 1.48, 1.5, 0.02, 0.98, 3.6, 55], [DUR, 0.02, 1.48, 1.6, 0.02, 0.99, 3.6, 54]]],
+  ["Q3b", T.q3b, [[T.q3b, 0.3, 1.45, -0.6, -0.17, 1.38, -1.95, 54], [T.c, 0.29, 1.45, -0.68, -0.17, 1.38, -1.95, 52]]],
+  ["C", T.c, [[T.c, -0.08, 1.5, 2.05, -0.08, 1.2, 3.6, 50], [DUR, -0.08, 1.5, 2.15, -0.08, 1.2, 3.6, 49]]],   // (r1) Lorena más grande y arriba
 ];
 
 // =====================================================================================================
@@ -1052,7 +1058,8 @@ function poseLorena(t) {
       [T.l3 - 0.05, { ...lorMira(-0.05, 0.26), ...APRETADA, ojos: { abiertos: 0.9, y: -0.5, tension: 0.25 } }, 0.35],
       [T.p4, { ...lorMira(-0.05, 0.42), ...CARA.concentrada, ojos: { abiertos: 0.85, y: -0.5 } }, 0.01],
       [T.j2 + LEN.j2 - 0.2, { ...lorMira(-0.62, 0.1), ...SECO }, 0.3],
-      [T.abre[0] + 0.05, { x: LOR0.x + 0.08, z: LOR0.z + 0.08, giro: 0.5, inclina: 0.2, ...lorMira(0.25, 0.45), ...CARA.resignado, ojos: { abiertos: 0.8 } }, 0.35],
+      [T.abre[0] + 0.05, { x: 0.64, z: -2.0, giro: 0.75, inclina: 0.18, ...lorMira(0.1, 0.42), ...CARA.resignado, ojos: { abiertos: 0.85, y: -0.3 } }, 0.35],
+      [T.l4 + 0.1, { ...lorMira(-0.5, 0.15), ...BUENA, ojos: { abiertos: 0.95, x: -0.4 } }, 0.25],   // "Arrancamos." mirando a Carolina
       [T.cierra[1] + 0.35, { x: LOR0.x, z: LOR0.z, giro: -0.35, inclina: 0.05, ...lorMira(-0.62, 0.1), ...BUENA, manoI: [0.2, 0.12, 0.24], manoD: [-0.2, 0.12, 0.24], codoI: [0.9, -0.5, 0], codoD: [-0.9, -0.5, 0] }, 0.35],
     ]);
     // tipea con el índice derecho mientras contesta
@@ -1064,7 +1071,7 @@ function poseLorena(t) {
   if (t < T.c) {
     const p = poseEn(t, [
       // Q2: inclinada sobre Carolina con el microcepillo
-      [0, { x: LOR0.x - 0.02, z: LOR0.z + 0.05, giro: -0.45, inclina: 0.15, ...lorMira(-0.3, 0.38), ...CARA.concentrada, ojos: { abiertos: 0.8, y: -0.4 }, manoI: [0.2, 0.3, 0.35], codoI: [0.9, -0.5, -0.1], manoD: [-0.1, 0.45, 0.45], codoD: [-0.8, -0.5, -0.1] }],
+      [0, { x: LOR0.x, z: LOR0.z + 0.05, giro: -0.3, inclina: 0.06, ...lorMira(-0.42, 0.22), ...CARA.concentrada, ojos: { abiertos: 0.9, y: -0.3, x: -0.3 }, manoI: [0.16, 0.26, 0.34], codoI: [0.9, -0.5, -0.1], manoD: [-0.14, 0.5, 0.42], codoD: [-0.8, -0.4, -0.2], dedoD: 0.4 }],   // (r1) derecha, con el microcepillo en alto hacia el ojo de Carolina
       [T.l5 + LEN.l5 + 0.3, { ...CARA.sonrisa, ojos: { abiertos: 0.85, feliz: 0.2, y: -0.4 } }, 0.3],
       // Q3: parada al costado de Jimena, se saca los guantes
       [T.q3, { x: LOR0.x + 0.05, z: LOR0.z + 0.05, giro: -0.45, inclina: 0.03, ...lorMira(-0.55, 0.08), ...CARA.sonrisa, manoI: [0.12, 0.16, 0.3], manoD: [-0.12, 0.16, 0.3], codoI: [0.9, -0.5, 0], codoD: [-0.9, -0.5, 0] }, 0.01],
@@ -1087,10 +1094,9 @@ function poseLorena(t) {
 // ---- Lorena el domingo en su living: sentada con el mate; mira el celular de la mesita cuando se prende ----
 function poseLorenaCasa(t) {
   const p = poseEn(t, [
-    [0, { x: 30.05, y: 0.06, z: -0.58, giro: 0.05, sentado: 1, inclina: 0.04, ...aC(-0.12, 0.02), ...CARA.neutra, manoD: [-0.16, 0.2, 0.3], codoD: [-0.8, -0.6, -0.1], manoI: [0.16, 0.06, 0.32], codoI: [0.8, -0.6, -0.1] }],
-    [T.prende + 0.15, { ...aC(0.75, 0.4), ...CARA.neutra, ojos: { abiertos: 0.95, x: 0.5, y: -0.4 } }, 0.25],
-    [T.q1b, { ...aC(0.75, 0.4), ...MEDIA, ojos: { abiertos: 0.95, x: 0.5, y: -0.4 } }, 0.01],
-    [T.prende2 + 0.25, { ...aC(0.6, 0.35), ...BUENA, ojos: { abiertos: 0.95, x: 0.45, feliz: 0.35, y: -0.35 } }, 0.3],
+    [0, { x: 30.05, y: 0.1, z: -0.5, giro: 0.05, sentado: 1, inclina: 0.04, ...aC(-0.12, 0.02), ...CARA.neutra, manoD: [-0.16, 0.2, 0.3], codoD: [-0.8, -0.6, -0.1], manoI: [0.16, 0.06, 0.32], codoI: [0.8, -0.6, -0.1] }],
+    [T.prende + 0.15, { ...aC(0.35, 0.3), ...CARA.neutra, ojos: { abiertos: 0.95, x: 0.6, y: -0.5 } }, 0.25],   // (r1) giro corto: a 3/4 la cara se rompía
+    [T.prende + 0.9, { ...aC(0.3, 0.25), ...BUENA, ojos: { abiertos: 0.95, x: 0.55, feliz: 0.3, y: -0.45 } }, 0.3],
   ]);
   return p;
 }
@@ -1114,7 +1120,7 @@ function poseCarolina(t) {
     [0, { ...CARO_S, torso: 0.1, ...aC(0.3, -0.05), ...CARA.sonrisa, ...REGAZO }],
     [T.l1 + 0.2, { ...TECHO_, ...CARA.neutra, ojos: { x: 0, y: 0.3, abiertos: 0.95 } }, 0.4],
     [T.j2 + LEN.j2, { ...aC(0.35, -0.05), ...CARA.sonrisa }, 0.25],
-    [T.cierra[1] + 0.3, { ...aC(0.3, -0.05), ...BUENA }, 0.3],
+    [T.l4 + 0.35, { ...aC(0.45, -0.05), ...BUENA }, 0.25],   // (r1) Carolina reacciona a "Arrancamos."
     // Q2: el mismo "¿arrancamos?" mirando a Lorena, que ya está con el microcepillo
     [T.q2, { ...aC(0.3, -0.05), ...CARA.sonrisa }, 0.01],
     [T.l5 + 0.3, { ...TECHO_, ...CARA.sonrisa, ojos: { x: 0, y: 0.3, abiertos: 0.9, feliz: 0.25 } }, 0.35],
@@ -1125,7 +1131,7 @@ function poseCarolina(t) {
 // ---- Jimena el sábado en la camilla: el espejo en la derecha, el celular en la izquierda ----
 function poseJimena(t) {
   const p = poseEn(t, [
-    [0, { ...CARO_S, torso: 0.1, ...aC(-0.3, 0.05), ...CARA.feliz, manoD: [-0.24, 0.33, 0.46], codoD: [-0.9, -0.4, -0.1], manoI: [0.14, 0.06, 0.32], codoI: [0.8, -0.6, -0.1] }],
+    [0, { ...CARO_S, torso: 0.1, ...aC(-0.4, 0.12), ...CARA.feliz, ojos: { abiertos: 0.95, x: -0.55, y: -0.2, feliz: 0.4 }, manoD: [-0.12, 0.36, 0.5], codoD: [-0.9, -0.4, -0.1], manoI: [0.14, 0.06, 0.32], codoI: [0.8, -0.6, -0.1] }],
     [T.j3 + 0.8, { ...aC(0.45, 0.0), ...CARA.esperanza }, 0.3],
     [T.vibraJ + 0.15, { ...aC(0.1, 0.35), ...CARA.neutra, ojos: { abiertos: 0.95, y: -0.4 }, manoI: [0.06, 0.3, 0.34], codoI: [0.6, -0.8, -0.3], manoD: [-0.16, 0.1, 0.3] }, 0.25],
     [T.j4 + 0.25, { ...aC(0.15, 0.3), ...CARA.sorpresa, cejas: { alto: 0.7, ang: 0.2 }, ojos: { abiertos: 1, y: -0.3 } }, 0.2],
@@ -1169,12 +1175,12 @@ function ponerObjetos(t, pl) {
   // la tablet del carrito: solo en la parte 2 (en la parte 1 todo pasa por el celular)
   TABC.visible = t >= P2 && t < T.c;
   // el microcepillo (Q2) en la mano derecha de Lorena, la punta hacia el ojo de Carolina
-  MICRO.visible = t >= T.q2 && t < T.q3;
+  MICRO.visible = t >= T.q2 && t < T.q3; MICRO.scale.setScalar(1.7);
   if (MICRO.visible) { const m = manoMundo(lorena, "D", _a); MICRO.position.copy(m).add(V3(-0.03, 0.02, 0.03)); carolina.cabeza.updateMatrixWorld(true); const o = carolina.cabeza.localToWorld(supCab(0.34, 0.1, 1.2)); MICRO.lookAt(o); MICRO.rotateX(Math.PI / 2); }
   // el espejo (Q3) en la mano derecha de Jimena, el vidrio hacia su cara
   ESPEJO.visible = t >= T.q3 && t < T.c;
   if (ESPEJO.visible) {
-    if (t < T.vibraJ) { const m = manoMundo(jimena, "D", _a); jimena.cabeza.updateMatrixWorld(true); const c = jimena.cabeza.localToWorld(V3(0, 0.28, 0.2)); ESPEJO.position.copy(m).add(V3(0, 0.11, 0.02)); ESPEJO.lookAt(c); }
+    if (t < T.vibraJ) { const m = manoMundo(jimena, "D", _a); jimena.cabeza.updateMatrixWorld(true); const c = jimena.cabeza.localToWorld(V3(0, 0.28, 0.2)); ESPEJO.position.copy(m).add(V3(0, 0.15, 0.02)); ESPEJO.lookAt(c); }
     else { ESPEJO.position.copy(camL(-0.2, 0.915, 0.12)); ESPEJO.rotation.set(-Math.PI / 2, 0, 0.6); }   // lo dejó sobre la toalla para agarrar el celular
   }
   // el celular de Jimena (Q3) en la izquierda
@@ -1209,7 +1215,6 @@ function renderAt(tIn) {
   const pL = poseLorena(t); manoAlCajon(t, pL);
   // Q2: la mano derecha al ojo de Carolina (con el microcepillo, sin tocarla)
   carolina.raiz.visible = gab && t < T.q3; carolina.poner({ ...poseCarolina(t), t });
-  if (t >= T.q2 && t < T.q3) { lorena.poner({ ...pL, t }); carolina.cabeza.updateMatrixWorld(true); const o = carolina.cabeza.localToWorld(supCab(0.55, 0.2, 1.55)); const q = enCuerpo(lorena, o); pL.manoD = q; pL.codoD = [-0.8, -0.4, -0.2]; pL.dedoD = 0.4; }
   lorena.poner({ ...pL, t });
   lorenaCasa.raiz.visible = living; lorenaCasa.poner({ ...poseLorenaCasa(t), t });
   vale.raiz.visible = gab; vale.poner({ ...poseVale(t), t });
@@ -1241,11 +1246,11 @@ function renderAt(tIn) {
     const sale = (tf) => (t < tf ? 1 : 0);
     const bL = () => bocaPx(lorena), bC = () => bocaPx(carolina), bJ = () => bocaPx(jimena);
     const pa = planoActual;
-    const habla = (g, t0, cx, cy, boca, fin = 1e6, orden = 0) => { if (t >= t0 && t < fin) { const [bx, by] = boca(); ponerGlobo(g, cx, cy, ent(t0) * sale(fin), [bx, by - 40], orden); } };
-    if (pa === "P1") { habla(GL.c1, T.c1 - 0.05, 470, 1560, bC, T.l1 + 0.05); habla(GL.l1, T.l1, 640, 1580, bL, 1e6, 1); }
+    const habla = (g, t0, cx, cy, boca, fin = 1e6, orden = 0) => { if (t >= t0 && t < fin) { const [bx, by] = boca(); ponerGlobo(g, cx, cy, (t0 <= 0 ? 1 : ent(t0)) * sale(fin), [bx, by - 8], orden); } };   // (r1) la cola a la boca; el del cuadro 0 entero desde el cuadro 0
+    if (pa === "P1") { habla(GL.c1, 0, 470, 1560, bC, T.l1 + 0.05); habla(GL.l1, T.l1, 640, 1580, bL, 1e6, 1); }
     if (pa === "P2") ponerGlobo(GL.rSin, 540, 215, ent(T.p2), null, 1);
-    if (pa === "P3") { if (t >= T.j1) ponerGlobo(GL.j1, 540, 205, ent(T.j1), null, 1); }
-    if (pa === "P3b") { habla(GL.l3, T.l3, 540, 330, bL); if (t >= T.rotPlata) ponerGlobo(GL.rPlata, 540, 1560, ent(T.rotPlata), null, 1); }
+    if (pa === "P3") { if (t >= T.j1) ponerGlobo(GL.j1, 540, 330, ent(T.j1), null, 1); }
+    if (pa === "P3b") { if (t < T.j1 + LEN.j1 + 0.1) ponerGlobo(GL.j1, 540, 330, 1, null, 1); habla(GL.l3, T.l3, 540, 330, bL); if (t >= T.rotPlata) ponerGlobo(GL.rPlata, 540, 1560, ent(T.rotPlata), null, 1); }
     if (pa === "P4") {
       if (t >= T.j2 && t < T.abre[0]) ponerGlobo(GL.j2, 540, 260, ent(T.j2), null, 1);
       habla(GL.c1, T.c1b - 0.05, 400, 1580, bC, T.l4 - 0.02);
@@ -1258,7 +1263,7 @@ function renderAt(tIn) {
     if (pa === "Q2") { habla(GL.c1, T.c1c - 0.05, 470, 1560, bC, T.l5 - 0.02); habla(GL.l5, T.l5, 640, 1580, bL, 1e6, 1); }
     if (pa === "Q2i" && t >= T.rotDel) ponerGlobo(GL.rDel, 540, 215, ent(T.rotDel), null, 1);
     if (pa === "Q3") { habla(GL.j3, T.j3, 430, 330, bJ, T.l6 - 0.02); habla(GL.l6, T.l6, 640, 1580, bL, 1e6, 1); }
-    if (pa === "Q3b") habla(GL.j4, T.j4, 540, 330, bJ);
+    if (pa === "Q3b") habla(GL.j4, T.j4, 540, 215, bJ);
   }
   renderer.render(scene, camera);
 }
