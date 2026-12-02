@@ -163,15 +163,15 @@ function escritorio(x0, x1, z0, z1) {
   g.add(caja(DW - 0.1, 0.42, 0.02, M.navy3, CX, MESA_Y - 0.28, z0 + 0.05));
   return g;
 }
-function silla() {
+function silla(m = M.navy) {
   const g = new THREE.Group();
-  g.add(caja(0.5, 0.07, 0.48, M.navy, 0, 0.47, 0)); g.add(caja(0.46, 0.55, 0.07, M.navy, 0, 0.82, -0.24));
+  g.add(caja(0.5, 0.07, 0.48, m, 0, 0.47, 0)); g.add(caja(0.46, 0.55, 0.07, m, 0, 0.82, -0.24));
   g.add(cajaS(0.05, 0.4, 0.05, M.gris, 0, 0.24, 0));
   for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; const p = cajaS(0.3, 0.03, 0.04, M.gris, Math.cos(a) * 0.15, 0.04, Math.sin(a) * 0.15); p.rotation.y = -a; g.add(p); }
   return sombras(g);
 }
 const sillaS = silla(); sillaS.position.set(SIL.x, 0, SIL.z - 0.02); OF.add(sillaS);
-sillaD = silla(); sillaD.position.set(DG.x, 0, DG.z); sillaD.rotation.y = Math.PI; OF.add(sillaD);
+sillaD = silla(M.edge);   // (r2) más clara: de espaldas era un bloque negro sillaD.position.set(DG.x, 0, DG.z); sillaD.rotation.y = Math.PI; OF.add(sillaD);
 const tazaS = new THREE.Group();   // la taza de café de Silvana (parte 2)
 {
   OF.add(escritorio(DESK_S.x0, DESK_S.x1, DESK_S.z0, DESK_S.z1));
@@ -587,7 +587,7 @@ function dibujarMonitor(t) {
   const { x } = pantM.userData, w = 1000, h = 1600;
   let clave;
   const modo = t < T.p5 ? "planilla" : t < P2 ? "extracto" : t < T.q3 ? "panel" : t < T.q4 ? "recs" : "final";
-  const cab = (titulo, sub, verde = true) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 180); x.fillStyle = verde ? "#5ce611" : "#c7655b"; x.fillRect(0, 180, w, 12); x.fillStyle = "#efeee5"; x.textAlign = "left"; ajustar(x, titulo, 800, 70, w - 80); x.fillText(titulo, 44, 72); x.fillStyle = verde ? "#5ce611" : "#b9cde0"; x.font = F(700, 44); x.fillText(sub, 44, 138); };
+  const cab = (titulo, sub, verde = true) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 180); x.fillStyle = verde ? "#5ce611" : "#c7655b"; x.fillRect(0, 180, w, 12); x.fillStyle = "#efeee5"; x.textAlign = "left"; ajustar(x, titulo, 800, 70, w - 80); x.fillText(titulo, 44, 72); x.fillStyle = verde ? "#5ce611" : "#b9cde0"; x.font = F(700, 52); x.fillText(sub, 44, 138); };
   x.textBaseline = "middle"; x.textAlign = "left";
   if (modo === "planilla") {
     clave = modo; if (clave === claveM) return; claveM = clave;
@@ -636,7 +636,8 @@ function dibujarMonitor(t) {
     rr(x, 30, 1046, w - 60, 300, 30, "#16243d");
     x.fillStyle = "#efeee5"; x.font = F(800, 60); x.fillText("Cobrados", 66, 1112); x.font = F(900, 150); x.fillStyle = "#5ce611"; x.fillText(String(cobr), 66, 1244); const cw = x.measureText(String(cobr)).width; x.fillStyle = "#efeee5"; x.font = F(800, 84); x.fillText("de 46", 66 + cw + 26, 1262);
     rr(x, 560, 1226, 370, 34, 17, "#1f3254"); if (cobr) rr(x, 560, 1226, Math.max(34, (370 * cobr) / 46), 34, 17, "#5ce611");
-    rr(x, 30, 1378, w - 60, 180, 30, "#5ce611", "#0b1220", 10); x.fillStyle = "#0b1220"; x.textAlign = "center"; ajustar(x, "Pagos sin identificar: 0", 900, 68, w - 140); x.fillText("Pagos sin identificar: 0", w / 2, 1471); x.textAlign = "left";
+    { const ok = nf > 3, tx = ok ? "Pagos sin identificar: 0" : "Identificando pagos…";   /* (r2) el 0 recién con las cuatro filas con nombre */
+      rr(x, 30, 1378, w - 60, 180, 30, ok ? "#5ce611" : "#d9d7c9", "#0b1220", ok ? 10 : 6); x.fillStyle = ok ? "#0b1220" : "#59606c"; x.textAlign = "center"; ajustar(x, tx, 900, 68, w - 140); x.fillText(tx, w / 2, 1471); x.textAlign = "left"; }
     if (es > 0) { x.fillStyle = `rgba(239,238,229,${0.6 * es})`; x.fillRect(0, 400, w, 1200); }
     fila3(0, 222, 172, 1 + 0.07 * es);
   } else if (modo === "recs") {
@@ -662,9 +663,9 @@ function dibujarMonitor(t) {
     x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); cab("Alquileres de diciembre", "día 10");
     const fila = (y, hh, l1, l2, fondo = "#ffffff", tinta = "#0b1220") => {
       rr(x, 30, y, w - 60, hh, 34, fondo, fondo === "#5ce611" ? "#0b1220" : null, 10);
-      x.fillStyle = fondo === "#5ce611" ? "#0b1220" : "#1f3254"; ajustar(x, l1, 800, 78, w - 300); x.fillText(l1, 70, y + 100);
+      x.fillStyle = fondo === "#5ce611" ? "#0b1220" : "#1f3254"; ajustar(x, l1, 800, 86, w - 240); x.fillText(l1, 56, y + 100);
       x.fillStyle = tinta; x.font = F(900, 150); x.fillText(l2, 70, y + hh - 130);
-      x.fillStyle = fondo === "#5ce611" ? "#0b1220" : "#5ce611"; x.beginPath(); x.arc(w - 130, y + 100, 62, 0, 7); x.fill(); tilde(x, w - 130, y + 104, 70, fondo === "#5ce611" ? "#5ce611" : "#0b1220");
+      x.fillStyle = fondo === "#5ce611" ? "#0b1220" : "#5ce611"; x.beginPath(); x.arc(w - 100, y + 100, 56, 0, 7); x.fill(); tilde(x, w - 100, y + 104, 64, fondo === "#5ce611" ? "#5ce611" : "#0b1220");
     };
     fila(226, 420, "Cobrados", "45 de 46");
     fila(676, 420, "Liquidaciones enviadas", "45");
@@ -815,6 +816,7 @@ const GL = {
   d5: crearGlobo(["[Tres] de treinta mil."], 66, { cab: CD }),
   s6: crearGlobo(["¿Y cuál es la", "de [Agustina?]"], 72),
   d6: crearGlobo(["[Esta.]"], 104, { cab: CD, minW: 480 }),
+  d7: crearGlobo(["Ni los [llamé.]"], 72, { cab: CD }),
   al4: crearGlobo(["Silvana,", "[me depositaste.]"], 76, { cab: ALT }),
   s7: crearGlobo(["¿[Dos] veces?"], 92),
   al5a: crearGlobo(["Una."], 76, { cab: ALT, minW: 800 }),
@@ -918,7 +920,7 @@ const PLANOS = [
   ["Q4b", T.q4b, null],
   ["Q4s", T.q4s, dos(T.q4s, T.q4t, CAM_SC)],
   ["Q4t", T.q4t, null],     // (r1) el celular: "Una. Con nombre y todo."
-  ["Q4c", T.q4c, [[T.q4c, -0.7, 1.26, -0.72, -1.06, 1.06, -2.0, 54], [T.z, -0.74, 1.25, -0.82, -1.06, 1.06, -2.0, 54]]],
+  ["Q4c", T.q4c, [[T.q4c, -0.7, 1.26, -0.72, -1.06, 1.06, -2.0, 54], [T.z, -0.71, 1.255, -0.75, -1.06, 1.06, -2.0, 54]]],
   ["Z", T.z, dos(T.z, DUR, CAM_Z)],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.3) console.error(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); if (d > 3.05) console.warn(`plano largo: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
@@ -1006,7 +1008,7 @@ function poseSilvanaOf(t) {
       else { pr.ojos = { abiertos: 1, x: -0.5, y: 0, tension: 0 }; pr.cejas = { alto: 0.85, ang: 0.3 }; pr.boca = { sonrisa: -0.25, abierta: 0, ancho: 0.8 }; }
     } else if (t < T.p6b) {
       // P5: atiende a don Alberto; ojos al techo: "Devuélvame una. Con su nombre."
-      const u = Math.sin(Math.PI * sg(t, T.atiende - 0.3, T.atiende + 0.2)); pr.manoI = lerpV([0.2, 0.32, 0.36], enTel(0.22), eio(u)); pr.dedoI = u > 0.25 ? 1 : 0;
+      /* (r2) sin la mano que atiende: no llegaba al botón (puño sin brazo, índice suelto); atiende el anillo + el clic */
       pr.cabeza = { giro: 0.28, asiente: 0.14, ladea: 0.02 }; pr.ojos = { abiertos: 0.95, x: 0.35, y: -0.4, tension: 0.2 }; pr.cejas = { alto: 0.3, ang: 0.3 };
       if (t >= T.p5b - 0.1) { const k = sube(t, T.p5b - 0.1, 0.3); pr.cabeza = { giro: lerp(0.28, 0.04, k), asiente: lerp(0.14, -0.2, k), ladea: 0.05 }; pr.ojos = { abiertos: 0.85, x: 0.1, y: lerp(-0.4, 0.8, k), tension: 0.25 }; pr.cejas = { alto: 0.45, ang: 0.6 }; pr.boca = { sonrisa: -0.35, abierta: 0, ancho: 0.95 }; }
     } else {
@@ -1026,7 +1028,7 @@ function poseSilvanaOf(t) {
   pr.taza = 1; pr.manoD = [-0.17, 0.46, 0.36]; pr.codoD = [-1, -0.6, -0.3];
   if (t >= T.q2b - 0.3 && t < T.q3) { pr.cabeza = { giro: -0.3 - 0.45 * hd, asiente: 0.02, ladea: -0.06 }; pr.ojos = { abiertos: 1, x: -0.45, y: 0.05, feliz: 0.3 }; pr.cejas = { alto: 0.45, ang: 0.05, asim: 0.8 }; pr.boca = { sonrisa: 0.6, abierta: 0, ancho: 1.08 }; }
   if (t >= T.q4b) {
-    const u = Math.sin(Math.PI * sg(t, T.atiende2 - 0.3, T.atiende2 + 0.2)); pr.manoI = lerpV([0.2, 0.32, 0.36], enTel(0.22), eio(u)); pr.dedoI = u > 0.25 ? 1 : 0;
+    /* (r2) sin la mano que atiende (ver P5) */
     pr.cabeza = { giro: 0.26, asiente: 0.12, ladea: 0.02 }; pr.ojos = { abiertos: 1, x: 0.35, y: -0.4, feliz: 0.1 }; pr.cejas = { alto: 0.4, ang: 0.15 }; pr.boca = { sonrisa: 0.3, abierta: 0, ancho: 1 };
     if (t >= T.s7 - 0.25) { pr.cabeza = { giro: 0.14, asiente: 0.06, ladea: -0.07 }; pr.ojos = { abiertos: 1, x: 0.3, y: -0.3, feliz: 0.2 }; pr.cejas = { alto: 0.5, ang: 0, asim: 0.9 }; pr.boca = { sonrisa: 0.45, abierta: 0, ancho: 1.05 }; }
     if (t >= T.conNombre) { pr.cejas = { alto: 0.35, ang: 0.1 }; pr.ojos = { abiertos: 1, x: 0.2, y: -0.2, feliz: 0.5 }; pr.boca = { sonrisa: 0.6, abierta: 0, ancho: 1.12 }; }
@@ -1170,7 +1172,7 @@ function renderAt(tIn) {
     ponerVista(v2, v2, 0, up, up);
   }
   if (INS_MON.includes(pa)) {
-    const llena = pa === "Q3" ? lerp(0.74, 0.8, eio(sg(t, T.q3, T.q4))) : 0.74;
+    const llena = pa === "Q3" ? lerp(0.7, 0.73, eio(sg(t, T.q3, T.q4))) : 0.74;   // (r2) más chico: el chip "Día 9." ya no pisa el marco
     const { v, up } = vistaPantalla(monitor, monitor.userData.centro, V3(0, 0, 1), MON.H, llena, 40, 0.0);
     const t0 = pl[1], k = eo(sg(t, t0, t0 + 0.5)), v2 = v.slice(); for (const j of [0, 1, 2]) v2[j] += (v[j] - v[j + 3]) * (pa === "Q3" ? 0 : 0.06) * (1 - k);
     ponerVista(v2, v2, 0, up, up);
@@ -1234,16 +1236,17 @@ function tarjetas(t, pa) {
   if (pa === "Q2i" && vivo(T.d5, LEN.d5)) ponerGlobo(GL.d5, 540, 1740, ent(T.d5 - 0.04), null, 2);
   if (pa === "Q2b" && vivo(T.s6, LEN.s6)) hablar(GL.s6, silvana, ent(T.s6 - 0.04), 2, 0, 160);
   if (pa === "Q2c") {
-    if (vivo(T.d6, LEN.d6 + 0.45)) ponerGlobo(GL.d6, 640, 830, ent(T.d6 - 0.04), [600, 560], 2);
+    if (vivo(T.d6, LEN.d6 + 0.45)) ponerGlobo(GL.d6, 760, 1080, ent(T.d6 - 0.04), [620, 600], 2);   /* (r2) sobre el renglón de $ 22.000 (antes tapaba Sosa y Bruno) */
     if (t >= T.rotRef) ponerGlobo(ROT.ref, 540, 1740, ent(T.rotRef), null, 3);
   }
+  if (pa === "Q3" && vivo(T.d7, LEN.d7 + 0.25)) ponerGlobo(GL.d7, 690, 300, ent(T.d7 - 0.04), null, 4);   /* (r2) */
   if (pa === "Q3") {
     if (t >= T.burb && t < T.rotRec) ponerGlobo(BURB, 540, 1730, ent(T.burb), null, 2);
     if (t >= T.rotRec) ponerGlobo(ROT.rec, 540, 1760, ent(T.rotRec), null, 3);
   }
   if (pa === "Q4a") {
     estado(LIQ, "liq", T.liq.filter((a) => t >= a).length);
-    ponerGlobo(LIQ, 540, 920, ent(T.q4 + 0.02), null, 1, 1.08);
+    ponerGlobo(LIQ, 540, 920, ent(T.q4 - 0.06), null, 1, 1.08);   /* (r2) ya está en el primer cuadro */
     if (t >= T.rotLiq) ponerGlobo(ROT.liq, 540, 1640, ent(T.rotLiq), null, 3);
   }
   if (pa === "Q4b" && vivo(T.al4, LEN.al4)) altavozAbajo(GL.al4, T.al4 - 0.04);

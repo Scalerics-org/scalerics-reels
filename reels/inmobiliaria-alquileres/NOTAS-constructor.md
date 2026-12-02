@@ -185,3 +185,42 @@ integrado, true peak -6,2 dBTP (loudnorm lineal), pico de muestra -4,9 dBFS. med
 medir-sfx.py: máximo sin voz -30,6 (34,5 s: ding + tics + pop del día 9 sumados; cada efecto bajo su techo). check: 0
 errores. Portada regenerada (fondo limpio nuevo, Diego corrido). Cuadros verificados sobre el MP4 final en 2,75 · 2,95 ·
 12,3 · 13,4 · 14,12 · 18,45 · 21,0 · 27,0 · 41,6 · 43,7 · 44,3 · 45,5 · 47,3.
+
+## Corrección r2 (02-12)
+**Duración nueva: 46,70 s** (antes 47,57) · parte 1 0-21,06 · cartel 21,06-23,31 · parte 2 + cierre 23,31-46,70 = 23,39 s
+(50,1 %) · cierre Z 43,66-46,70 (3,04 s; la tarjeta sigue cayendo en "ALQUILER").
+Planos (s): P1b 1,76 (Silenciar 2,78) · P2 3,08 · P2i 4,64 · P3 6,87 · P3b ~8,35 · P4 9,51 · P4b 11,58 · P4c 12,75 · P5
+13,73 · P5b 15,70 · P6 18,01 (ding 18,47) · P6b 19,09 · cartel 21,06 · Q1 23,31 · Q1b 25,83 · Q2 27,20 · Q2b 29,18 · Q2c
+30,67 · Q3 32,19 (día 9 33,49; "Ni los llamé." 33,61; "1 para llamar" 34,14) · Q4a 35,19 · Q4b 36,79 · Q4s 38,85 · Q4t
+40,29 · Q4c 42,29 (voz de cierre 43,06) · Z 43,66.
+
+Arreglado:
+- Arte M1 (mano que atiende sin tocar, índice suelto, 13,95 y 37,33): fuera la mano en P5 y Q4b; atiende el anillo en el
+  botón verde (0,18 s antes) + el clic.
+- Arte M2 (cuadro de pantalla de bloqueo en el primer cuadro de Q4b): `vib3 = q4b`, "Llamada entrante" desde el cuadro 0.
+- Arte M3 (cuadro de oficina vacía en el primer cuadro de Q4a): la liquidación entra 0,06 s antes del corte.
+- Sonido M-1 (5,9 s sin voz): línea nueva de Diego en off sobre el panel, el día 9: "Ni los llamé." (toma 24-diego-c,
+  Achird; el STT oye "ni lo llamé", la s de "los" aspirada). Burbuja con cabecera "Diego" arriba a la derecha. El
+  hueco sin voz queda en ~1,9 s + ~2,3 s.
+- Sonido M-2 (cierre 3,42 s): en s8, la pausa después de "ALQUILER." de 0,31 a 0,10 s y la cola "Y te mando…" ×1,08
+  (s8 3,68 → 3,32 s); aire final 0,30 s. Z = 3,04 s.
+- Sonido B-1 (clics): fundido de entrada de 25 ms en procesar.sh (tapa la muestra en cero de los 20 ms); todas las voces
+  regeneradas desde las tomas. B-3: al1, al2 y al4 +2 dB más (voz(…, 1)).
+- Bajas de arte: "Identificando pagos…" en gris hasta que las cuatro filas tienen nombre, recién ahí "Pagos sin
+  identificar: 0" en verde · el chip "Día 10, 9:00." se apaga en el lugar (ya no sale cortado por el borde) · Q3 más
+  chico (0,70 → 0,73 del alto): el chip "Día 9." no pisa el marco · panel final: push-in más corto (el título no toca
+  el borde), "Cobrados / Liquidaciones enviadas / Pagos sin identificar" a 86 px de canvas y el "día 10" a 52 · "Esta."
+  sobre el renglón de $ 22.000 (ya no tapa Flia. Sosa ni Bruno M.) · la silla de Diego en navy claro (edge).
+- Guion: guion.txt con cabecera de tiempos reales, la línea de Diego y el corchete del cierre con la línea chica nueva.
+- Recorte: Q4a 1,85 → 1,60 s (renglones más seguidos), P2 −0,06, P3 −0,04, P4c −0,07, atiende −0,04, narrador del cartel
+  ×1,2 (antes ×1,12; el STT oye la frase entera; "más tarde…" entra a 1,32 s). No bajé Q4a a 1,4: con el cierre más
+  corto, la parte 2 quedaba en 49,3 % (regla del 50 %); Q3 subió 0,15 s para la línea nueva.
+
+No arreglado: arte B3 (índice de "Una." de canto), B7 (textos chicos del celular), B8 (cierre cerrado, aceptado), B9
+(rodete de la portada arriba de 285): del modelo o de encuadre, bajos. Sonido B-4 (la "Ella" corta, se entiende con la
+burbuja) y B-5 (corte digital de 0,12 s dentro de la toma s8, tapado por música y pop).
+
+Render r2: 557 s (9,3 min, un solo render). Paso 10: -14,0 LUFS, true peak -6,3 dBTP, pico de muestra -5,2 dBFS. medir.py:
+voz − resto mínimo +15,7 LU (ventanas pareadas); medir-sfx.py: máximo sin voz -31,7. check: 0 errores. Verificado sobre el
+MP4 final: 4,5 · 4,6 · 13,77 · 14,0 · 14,3 · 28,3 · 30,9 · 33,9 · 34,5 · 35,19 · 35,25 · 36,79 · 36,83 · 37,0 · 37,2 ·
+43,4 · 44,0 · 46,5. Portada regenerada (la silla de Diego ya no es un bloque negro).
