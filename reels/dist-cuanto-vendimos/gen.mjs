@@ -157,16 +157,16 @@ const CHIP = `
 }
 // los chips de mes (arriba a la izquierda)
 const CHIPS = [
-  ["s04-chip", T.noche, P1, "21:40."],
+  ["s04-chip", T.noche, P1, "21:40.", 330],   // (r4) debajo del reloj
   ["s05-chip", r2(P2 - 0.05), r2(T.q1b), "Noviembre."],
   ["s06-chip", T.q2, r2(T.q2 + 1.6), "1 de diciembre, 9:00."],
 ];
-for (const [id, ini0, fin0, txt] of CHIPS) {
+for (const [id, ini0, fin0, txt, top = 96] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `${CHIP}
-    P .chip { top: 96px; }`,
+    P .chip { top: ${top}px; }`,
     html: `      <div class="chip">${txt}</div>`,
     js: `      tl.fromTo(q(".chip"), { scale: 0.9, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);`,
   });

@@ -728,10 +728,14 @@ const birome = new THREE.Group(); scene.add(birome);
 // la pava de Nico (navy, pico y manija) con el vapor en tarjetitas crema
 const pava = new THREE.Group(); scene.add(pava);
 {
-  const acP = mat(0xc9ccd2, 0.3, { metalness: 0.45 }); const cu = mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.16, 20), acP, 0, 0.08, 0); pava.add(cu);
-  pava.add(mesh(new THREE.CylinderGeometry(0.05, 0.08, 0.04, 20), acP, 0, 0.18, 0)); pava.add(mesh(new THREE.SphereGeometry(0.018, 10, 8), M.navy, 0, 0.21, 0));
-  const pico = mesh(new THREE.CylinderGeometry(0.012, 0.022, 0.13, 10), acP, 0.1, 0.12, 0); pico.rotation.z = -0.9; pava.add(pico);
-  const asa = mesh(new THREE.TorusGeometry(0.06, 0.009, 6, 16, Math.PI), M.navy, 0, 0.2, 0); pava.add(asa);
+  const acP = mat(0xc9ccd2, 0.3, { metalness: 0.45 });
+  const cu = mesh(new THREE.SphereGeometry(0.1, 24, 16), acP, 0, 0.085, 0); cu.scale.set(1, 0.82, 1); pava.add(cu);   // (r4) cuerpo redondeado
+  pava.add(mesh(new THREE.CylinderGeometry(0.1, 0.09, 0.02, 24), M.navy, 0, 0.012, 0));                              // la base
+  pava.add(mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.025, 20), acP, 0, 0.165, 0));                            // la tapa
+  pava.add(mesh(new THREE.SphereGeometry(0.016, 12, 8), M.navy, 0, 0.185, 0));                                      // la perilla
+  const pico = mesh(new THREE.CylinderGeometry(0.01, 0.022, 0.14, 12), acP, 0.13, 0.12, 0); pico.rotation.z = -0.85; pava.add(pico);
+  const asa = mesh(new THREE.TorusGeometry(0.07, 0.011, 8, 20, Math.PI), M.navy, 0, 0.17, 0); asa.scale.set(1, 1.15, 1); pava.add(asa);   // el asa arriba, de lado a lado
+  pava.userData.asa = V3(0, 0.17 + 0.07 * 1.15, 0);
   const vap = []; for (let i = 0; i < 4; i++) { const v = new THREE.Mesh(new THREE.CircleGeometry(0.022 + i * 0.006, 14), new THREE.MeshBasicMaterial({ color: 0xf2f0e6, transparent: true, opacity: 0.85, toneMapped: false })); const b = new THREE.Mesh(new THREE.RingGeometry(0.022 + i * 0.006, 0.027 + i * 0.006, 18), new THREE.MeshBasicMaterial({ color: 0x16243d, transparent: true, opacity: 0.85, toneMapped: false })); v.add(b); pava.add(v); vap.push(v); }
   pava.userData.vap = vap;
   sombras(pava);
@@ -833,7 +837,7 @@ const solNoche = new THREE.DirectionalLight(0xffe2b8, 0.55); solNoche.position.s
 
 // los celulares: el de Rubén (pantR, de la base), el de Javi, el de Graciela, el de Patricia; la tablet del mostrador
 const pantJ1 = lienzo(600, 1215, (x, w, h) => { x.fillStyle = "#e9e6d8"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 170); x.fillStyle = "#efeee5"; x.font = F(800, 64); x.textBaseline = "middle"; x.fillText("Pedidos · Javi", 30, 86);
-  [["Héctor:", "20 aceite"], ["Marta:", "6 yerba"], ["Ana:", "lo de siempre"]].forEach(([a, b], i) => { const y = 200 + i * 335; x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(20, y, w - 40, 310, 30); x.fill(); x.fillStyle = "#1f3254"; x.font = F(800, 58); x.fillText(a, 46, y + 66); x.fillStyle = "#0b1220"; ajustar(x, b, 900, 70, w - 90); x.fillText(b, 46, y + 154); x.fillStyle = "#c7655b"; x.font = F(900, 62); x.fillText("sin cargar", 46, y + 250); }); });
+  [["Héctor:", "20 aceite"], ["Marta:", "6 yerba"], ["Ana:", "lo de siempre"]].forEach(([a, b], i) => { const y = 196 + i * 330; x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(20, y, w - 40, 300, 30); x.fill(); x.fillStyle = "#1f3254"; x.font = F(800, 58); x.fillText(a, 46, y + 66); x.fillStyle = "#0b1220"; ajustar(x, b, 900, 70, w - 90); x.fillText(b, 46, y + 154); x.fillStyle = "#c7655b"; x.font = F(900, 62); x.fillText("sin cargar", 46, y + 250); }); });
 const celJ1 = crearCel(pantJ1, C.navy3); scene.add(celJ1);
 const cuaderno = new THREE.Group(); scene.add(cuaderno);
 { const tap = lienzo(400, 560, (x, w, h) => { x.fillStyle = "#365f28"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.fillRect(40, 140, w - 80, 170); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = CAV(78); x.fillText("PEDIDOS", w / 2, 195); x.font = CAV(58); x.fillText("mostrador", w / 2, 265); });
@@ -884,13 +888,13 @@ function dibujarCelJ(t) {
   const { x } = pantJ.userData, w = 600, h = 1215;
   x.fillStyle = "#e9e6d8"; x.fillRect(0, 0, w, h); cab(x, w, "Nuevo pedido", "Javi · vendedor");
   x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(28, 210, w - 56, 560, 34); x.fill();
-  x.fillStyle = "#1f3254"; x.font = F(800, 46); x.fillText("Cliente", 56, 268); x.fillStyle = "#0b1220"; ajustar(x, "Súper Héctor", 900, 80, w - 110); x.fillText("Súper Héctor", 54, 348);
+  x.fillStyle = "#1f3254"; x.font = F(800, 54); x.fillText("Cliente", 56, 268); x.fillStyle = "#0b1220"; ajustar(x, "Súper Héctor", 900, 80, w - 110); x.fillText("Súper Héctor", 54, 348);
   x.fillStyle = "#d9d7c9"; x.fillRect(56, 404, w - 112, 5);
   x.fillStyle = "#0b1220"; x.font = F(800, 54); x.fillText("Aceite 900 ml", 56, 470); x.font = F(900, 74); x.fillText("× 20 cajas", 56, 566);
   x.fillStyle = "#1f3254"; x.font = F(900, 70); x.fillText("$ " + fmt(NOV.j), 56, 690);
   if (!ok) boton(x, 28, 820, w - 56, 220, "Cargar", toq, 96);
   else hecho(x, 28, 820, w - 56, 220, "Cargado", "Súper Héctor");
-  x.fillStyle = "#2f7a0a"; ajustar(x, "Con su lista de precios ✓", 800, 44, w - 70); x.fillText("Con su lista de precios ✓", 40, 1120);
+  x.fillStyle = "#2f7a0a"; ajustar(x, "Con su lista de precios ✓", 800, 54, w - 60); x.fillText("Con su lista de precios ✓", 32, 1120);
   pantJ.needsUpdate = true;
 }
 // ---- el celular de Graciela (Q1b): el catálogo, "Lo de siempre" → Repetir → Pedido enviado ✓ ----
@@ -907,9 +911,9 @@ function dibujarCelG(t) {
   x.fillStyle = "#1f3254"; ajustar(x, "× 4 cajas · $ 8.400", 800, 50, w - 110); x.fillText("× 4 cajas · $ 8.400", 56, 410);
   x.fillStyle = ok ? "#2f7a0a" : "#6a6e78"; x.font = F(800, 44); x.fillText(ok ? "Agregado ✓" : "Tocá para agregar", 56, 484);
   // el pedido con el total
-  x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(28, 570, w - 56, 170, 30); x.fill();
-  x.fillStyle = "#efeee5"; x.font = F(800, 46); x.fillText("Tu pedido", 54, 620); x.textAlign = "right"; x.font = F(800, 44); x.fillText(ok ? "4 productos" : "3 productos", w - 54, 620); x.textAlign = "left";
-  x.fillStyle = "#5ce611"; x.font = F(900, 64); x.fillText("$ " + fmt(ok ? NOV.g : NOV.g - 8400), 54, 696);
+  x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(28, 566, w - 56, 186, 30); x.fill();
+  { const tp = ok ? "Tu pedido · 4 productos" : "Tu pedido · 3 productos"; x.fillStyle = "#efeee5"; x.textAlign = "left"; ajustar(x, tp, 800, 44, w - 110); x.fillText(tp, 54, 610); }
+  x.fillStyle = "#5ce611"; x.font = F(900, 64); x.fillText("$ " + fmt(ok ? NOV.g : NOV.g - 8400), 54, 700);
   if (!ok) boton(x, 28, 770, w - 56, 190, "Agregar y enviar", toq, 64);
   else hecho(x, 28, 770, w - 56, 190, "Enviado", "Rotisería Graciela");
   pantG.needsUpdate = true;
@@ -1072,9 +1076,9 @@ function manoNueva(piel, manga, tipo = "dedo") {
     // la birome entre el pulgar y el índice, hacia la hoja (punta abajo a la izquierda y hacia -z)
     const a = V3(-0.018, 0.02, -0.02), b = g.userData.punta.clone(), d = b.clone().sub(a), L = d.length();
     const pen = new THREE.Group(); pen.position.copy(a.clone().add(b).multiplyScalar(0.5)); pen.quaternion.setFromUnitVectors(V3(0, 1, 0), d.clone().normalize()); g.add(pen);
-    pen.add(mesh(new THREE.CylinderGeometry(0.0062, 0.0062, L * 1.5, 12), mat(C.gd, 0.45), 0, L * 0.25, 0));
-    pen.add(mesh(new THREE.CylinderGeometry(0.0066, 0.0066, 0.03, 12), M.navy, 0, L * 1.0, 0));
-    const pt = mesh(new THREE.ConeGeometry(0.0062, 0.02, 12), M.navy, 0, -L / 2 + 0.01, 0); pt.rotation.x = Math.PI; pen.add(pt);
+    pen.add(mesh(new THREE.CylinderGeometry(0.0062, 0.0062, L * 1.5, 12), mat(C.gd, 0.45), 0, -L * 0.27, 0));   // (r4) el cuerpo sale por detrás de la mano
+    pen.add(mesh(new THREE.CylinderGeometry(0.0066, 0.0066, 0.03, 12), M.navy, 0, -L * 1.02, 0));
+    const pt = mesh(new THREE.ConeGeometry(0.0062, 0.02, 12), M.navy, 0, L / 2 - 0.01, 0); pen.add(pt);   // (r4) la punta, en la hoja
   }
   return g;
 }
@@ -1209,7 +1213,7 @@ function ponerMate(so = 0, pose = null) {
   mate.visible = true; ruben.raiz.updateMatrixWorld(true);
   const m = ruben.brazos[0].mano.getWorldPosition(_w).clone().add(V3(0, -0.07, 0));
   mate.rotation.set(0, ruben.raiz.rotation.y + lerp(Math.PI * 0.95, Math.PI / 2, cl(so * 2.5)), 0.35 * so); mate.position.copy(m);   // (r3) quieto: la bombilla hacia el costado
-  if (so > 0) { const boca = ruben.cabeza.localToWorld(V3(0.0, 0.08, 0.3)); const punta = V3(0.054, 0.247, 0).multiplyScalar(1.1).applyEuler(mate.rotation); mate.position.lerp(boca.sub(punta), so); if (pose) { pose.manoI = aCuerpo(ruben, mate.position.clone().add(V3(0, 0.07, 0))); ruben.poner(pose); } }
+  if (so > 0) { const boca = ruben.cabeza.localToWorld(V3(0.0, 0.11, 0.3)); const punta = V3(0.054, 0.247, 0).multiplyScalar(1.1).applyEuler(mate.rotation); mate.position.lerp(boca.sub(punta), so); if (pose) { pose.manoI = aCuerpo(ruben, mate.position.clone().add(V3(0, 0.07, 0))); ruben.poner(pose); } }
 }
 // la birome en la mano derecha de Patricia
 function ponerBirome() { birome.visible = true; birome.scale.setScalar(1.4); patricia.raiz.updateMatrixWorld(true); const m = patricia.brazos[1].mano; birome.position.copy(m.localToWorld(V3(0, -0.07, 0.03))); birome.quaternion.copy(m.getWorldQuaternion(_q)); birome.rotateX(0.5); }
@@ -1253,7 +1257,7 @@ function renderAt(tIn) {
     // Nico detrás del vidrio (P4r: levanta la pava; Q4w: con la pava, da media vuelta) o dormido (N)
     if (pa === "Q4p") {
       nico.raiz.visible = true; pn = poseNico(t, pa); nico.poner(pn); nico.raiz.updateMatrixWorld(true);
-      if (pa !== "N") { pava.visible = true; pava.scale.setScalar(1.6); nico.brazos[1].mano.getWorldPosition(_w); pava.position.copy(_w).add(V3(0, -0.3, 0)); pava.rotation.set(0, nico.raiz.rotation.y + 0.6, 0); pava.userData.vap.forEach((v) => (v.visible = false)); }
+      if (pa !== "N") { pava.visible = true; pava.scale.setScalar(1.5); nico.brazos[1].mano.getWorldPosition(_w); pava.rotation.set(0, nico.raiz.rotation.y + Math.PI / 2 + 0.35, 0); pava.position.copy(_w).sub(pava.userData.asa.clone().multiplyScalar(1.5)).add(V3(0, -0.02, 0)); /* (r4) la mano en el asa */ pava.userData.vap.forEach((v) => (v.visible = false)); }
     }
     // el celular de Patricia sobre su carpeta (Q4w)
     if (pa === "Q4w" || pa === "Q4d") { celP.visible = true; celP.scale.setScalar(1.3); celP.position.set(0.32, DESK.y + 0.012, -0.58); celP.rotation.set(-Math.PI / 2, 0, -0.5); if (en(t, T.dingP - 0.05, T.dingP + 0.35)) celP.position.x += Math.sin(t * 160) * 0.003; }
@@ -1281,7 +1285,7 @@ function renderAt(tIn) {
     // el cuaderno de Nico cae delante del monitor y el celular de Javi (apoyado) vibra con los pedidos sin cargar
     monitor.updateMatrixWorld(true); const qm = monitor.getWorldQuaternion(new THREE.Quaternion());
     cuaderno.visible = t >= T.cuad; if (cuaderno.visible) { const k = eo(sg(t, T.cuad, T.cuad + 0.2)); cuaderno.position.copy(monitor.localToWorld(V3(-0.3, 0.03 + 0.25 * (1 - k), 0.42))); cuaderno.quaternion.copy(qm); cuaderno.rotateY(0.12); cuaderno.rotateX(0.75); }
-    celJ1.visible = t >= T.rot570 - 0.35; celJ1.scale.setScalar(2.4); celJ1.position.copy(monitor.localToWorld(V3(0.3, 0.07, 0.42))); celJ1.quaternion.copy(qm); celJ1.rotateY(-0.12); celJ1.rotateX(-1.1); if (en(t, T.javiV, T.javiV + 0.5)) celJ1.position.x += Math.sin(t * 160) * 0.003;
+    celJ1.visible = t >= T.rot570 - 0.35; celJ1.scale.setScalar(1.8); celJ1.position.set(0.12, DESK.y + 0.012, -1.08); calc.visible = false; carpeta.visible = false; celJ1.rotation.set(-Math.PI / 2, 0, 0.62); celR.visible = false; if (en(t, T.javiV, T.javiV + 0.5)) celJ1.position.x += Math.sin(t * 160) * 0.003;
   }
   if (pa === "P3f" || pa === "Q2f") {
     // el formulario de arriba; la birome escribe
@@ -1291,7 +1295,7 @@ function renderAt(tIn) {
     const t0 = pa === "P3f" ? T.esc0 : T.esc1, dur = pa === "P3f" ? 0.45 : 0.5, u = sg(t, t0, t0 + dur);
     const yL = (0.5 - (420 + 62) / 1200) * FORM.H, xL = -FORM.W / 2 + (0.13 + u * (pa === "P3f" ? 0.64 : 0.45)) * FORM.W;
     tocaEn2(manoP, hoja, V3(xL + 0.002 * Math.sin(t * 60), yL - 0.004 + 0.002 * Math.sin(t * 47), 0), 1, V3(0, 0, 0), -0.75, 0.85);
-    manoP.position.add(V3(0, 0.003 * Math.sin(t * 30), 0));
+    manoP.position.add(V3(0, 0.003 * Math.sin(t * 30), 0)); { const sale = eio(sg(t, t0 + dur + 0.05, t0 + dur + 0.3)); hoja.updateMatrixWorld(true); const dx = V3(0.12, -0.16, 0.04).applyQuaternion(hoja.getWorldQuaternion(new THREE.Quaternion())); manoP.position.addScaledVector(dx, sale); }
   }
   if (pa === "Q2i" || pa === "Q3" || pa === "Q4i") {
     // el celular de Rubén sobre el escritorio, a pantalla; el dedo de Rubén toca
@@ -1307,7 +1311,7 @@ function renderAt(tIn) {
   }
   if (pa === "Q4d") {
     // el celular de Patricia sobre la carpeta: vibra y le llega el PDF
-    ruben.raiz.visible = patricia.raiz.visible = mate.visible = birome.visible = false; sillaP.visible = false;
+    ruben.raiz.visible = patricia.raiz.visible = mate.visible = birome.visible = false; sillaP.visible = false; calc.visible = false; tecG.visible = false; termo.visible = false;
     celP.updateMatrixWorld(true);
     camPantalla(celP, V3(0, 0, 0.0075), V3(0, 0, 1), 0.172 * 1.3, 0.5, 38, t, 0.03 * (1 - eo(sg(t, T.q4w, T.q4w + 0.5))), 0);
   }
