@@ -74,3 +74,22 @@ depósito. Sin SFX nuevos (todo de assets/sfx). No hay sonido de pava silbando (
   celular que se desliza, pasos, pops de VENTAS -33 y de scalerics.com -34); montaje y pestañas con duck suave 0,22;
   noche con ambiente hasta el cartel y pop en el rótulo; cama de la parte 2 en dos tramos con fundido antes de las
   pestañas. -14,2 LUFS · voz-resto mín. +6,7 LU · sin voz máx. -31,0.
+
+## Ronda 2 de corrección (sobre renders/revision-r2.mp4) · 46,3 s · parte 1 0-19,59 · parte 2 + cierre 22,14-46,33 (52 %)
+- Arte: Q4p sin el giro de espaldas (Nico gira ~40°, la pava a la cintura, sale de cuadro, sin vapor, aire a la derecha);
+  mano de la birome nueva (índice sobre la birome, pulgar del otro lado, más chica, abajo a la derecha) y ✓ pegado al número;
+  P2: el monitor más cerca de Rubén (MON -0,5/-1,15) y su mano lo gira; las planillas sin ".xlsx"; el plano de las tres desde
+  más arriba con el cuaderno de Nico (cae) y el celular de Javi apoyado y vibrando (pedidos "sin cargar") en el tercio de
+  abajo; sin calendario ni reloj en P2; noche con las manos separadas (izquierda en el escritorio, derecha en la
+  calculadora), el reloj de pared movido detrás de Rubén (21:40 en cuadro), el celular dice 21:40, rótulo arriba a la
+  derecha; Q2s nuevo (inserto: la mano de Rubén desliza el celular sobre el escritorio); Q4d nuevo (inserto: vibra el
+  celular de Patricia con el PDF); Hoy: 6 pedidos $ 41.200 → 7 $ 45.700, filas de 38-44 px; sin el pie "Total" en
+  vendedor; celular de Javi lleno ("Con su lista de precios ✓"); cartel con las burbujas lejos de "tarde…"; portada con
+  "separacion" 34, sello más abajo y sin el hombro de Rubén.
+- Sonido: la cama de la parte 2 es una sola en loop (la vuelta cae sobre "Hay uno solo."), sin hueco ni duck en los tramos
+  sin voz, +5 dB: ~-24/-25 LUFS en el montaje y las pestañas; cada efecto de la solución a ~-31; sorbo en la pausa de
+  "Cuatro millones. … Redondo." (pausa 0,45 s); tics de los totales en los huecos de r4 (el total cambia ahí); cuaderno y
+  vibración en el plano de las tres; deslizar a fin(pa1b)+0,05; notificación de Patricia antes de r11 (+0,35 s); VENTAS y
+  scalerics.com entran (con su pop) en las pausas de r12; "Comentá" arranca sobre Nico (corte J) → cierre 2,97 s; papel
+  antes de "Perfecto"; stinger 0,25 s antes del narrador; pa3 +3 dB en 4-8 kHz. -14,0 LUFS · LRA 10,1 · voz-resto mín.
+  +14,4 · paso10 con LRA=20 → "normalization_type": "linear".

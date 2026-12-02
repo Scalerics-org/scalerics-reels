@@ -7,8 +7,8 @@ mkdir -p assets/voice partes/tmp
 corta() { ffmpeg -loglevel error -y -i $1 -filter_complex "[0]atrim=0:$3,afade=t=out:st=$(printf "%.3f" $(echo "$3-0.03" | bc)):d=0.03,asetpts=PTS-STARTPTS[a];[0]atrim=$4,afade=t=in:st=0:d=0.02,asetpts=PTS-STARTPTS[b];anullsrc=r=48000:cl=mono,atrim=0:$5[s];[a][s][b]concat=n=3:v=0:a=1,${6:-anull}" -ar 48000 -ac 1 $2; }
 tal() { ffmpeg -loglevel error -y -i partes/rec/$1.wav -af "${3:-anull}" -ar 48000 -ac 1 assets/voice/$2.wav; }
 tal 01-patricia-c pa1                     # Patricia (Pulcherrima) "Rubén, ¿cuánto vendieron en noviembre?" (P1 y Q2, MISMO archivo)
-corta partes/rec/02-ruben-c.wav assets/voice/r2.wav 1.13 1.34 0.16   # (r1) pausa 0,26 → 0,18 s · Rubén (Algenib, 104 Hz) "Cuatro millones. … Redondo."
-tal 03-patricia-b pa3                     # Patricia "¿Me mostrás?" (r1: la c cortaba la "s" final; la b es más larga)
+corta partes/rec/02-ruben-c.wav assets/voice/r2.wav 1.13 1.34 0.45   # (r2) pausa de 0,47 s para el sorbo de mate · Rubén (Algenib, 104 Hz) "Cuatro millones. … Redondo."
+tal 03-patricia-b pa3 "equalizer=f=6000:t=h:width=4000:g=3"   # (r2) +3 dB en 4-8 kHz: la "s" de "mostrás" · Patricia "¿Me mostrás?" (r1: la c cortaba la "s" final; la b es más larga)
 # Rubén (101 Hz) "Tres ocho… cuatro dos… tres seis." (el STT oye 38 / 42 / 36 separados) · (r1) los dos huecos de 0,45-0,5 s → 0,26 s
 corta partes/rec/04-ruben-a.wav partes/tmp/r4a.wav 2.64 3.11 0.26
 corta partes/tmp/r4a.wav assets/voice/r4.wav 1.04 1.44 0.26 "atempo=1.2"

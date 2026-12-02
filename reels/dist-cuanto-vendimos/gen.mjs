@@ -38,25 +38,25 @@ const CORTE = { r2: corteVoz("r2"), pa7: primerCorte("pa7"), r8: corteVoz("r8"),
 const K = (k, def) => Number(process.env[k] ?? def);
 // ---- parte 1 · 1 de diciembre, 9:00, la oficina de Rubén ----
 // P1 · por encima del hombro de Patricia: la pregunta; Rubén toma un sorbo y contesta de memoria
-T.pa1 = 0.12; T.sorbo = r2(Math.max(0.3, fin("pa1") - 0.95));
-T.r2 = r2(fin("pa1") + 0.12);
+T.pa1 = 0.12;
+T.r2 = r2(fin("pa1") + 0.12); T.sorbo = r2(T.r2 + 1.02);   // (r2) el sorbo va en la pausa de "Cuatro millones. … Redondo."
 // P1b · contraplano de Patricia: "¿Me mostrás?"
 T.p1b = r2(fin("r2") + 0.04); T.pa3 = r2(T.p1b + 0.08);
 // P2 · Rubén gira el monitor, la cámara se zambulle: tres planillas, tres totales; el cuaderno de Nico, el celular de Javi
 T.p2 = r2(fin("pa3") + 0.06); T.gira = r2(T.p2 + 0.02); T.r4 = r2(T.p2 + 0.32);
-T.w1 = T.r4; T.w2 = r2(T.r4 + (R4S[0]?.[1] ?? 1.2) - 0.06); T.w3 = r2(T.r4 + (R4S[1]?.[1] ?? 2.4) - 0.06);
-T.cuad = r2(T.w2 - 0.25); T.javiV = r2(T.w3 - 0.3);
+T.w1 = T.r4; T.w2 = r2(T.r4 + (R4S[0]?.[0] ?? 1.0) + 0.04); T.w3 = r2(T.r4 + (R4S[1]?.[0] ?? 2.2) + 0.04);   // (r2) cada total cambia en el hueco de la voz (ahí suena el tic)
 T.rot570 = r2(fin("r4") + 0.05);
+T.cuad = r2(T.rot570 + 0.1); T.javiV = r2(T.rot570 + 0.4);   // (r2) el cuaderno y el celular de Javi, en el plano de las tres
 // P3 · "¿Cuál pongo?" (contraplano de Patricia) · la pausa · P3r primer plano de Rubén: "Poné aproximadamente." · P3f el
 // formulario: la birome escribe "aproximadamente"
-T.p3 = r2(T.rot570 + K("ROT570", 0.5)); T.pa5 = r2(T.p3 + 0.1); T.p3r = r2(fin("pa5") + 0.2); T.r6 = r2(fin("pa5") + K("PAUSA", 0.6));
+T.p3 = r2(T.rot570 + K("ROT570", 0.75)); T.pa5 = r2(T.p3 + 0.1); T.p3r = r2(fin("pa5") + 0.2); T.r6 = r2(fin("pa5") + K("PAUSA", 0.6));
 T.p3f = r2(fin("r6") + 0.08); T.esc0 = r2(T.p3f + 0.06);
 // P4 · "Perfecto. Ahora octubre." (plano general) · P4r Rubén, sin sacarle los ojos: "Nico. Calentá más agua." (Nico detrás
 // del vidrio levanta la pava) · N las 21:40
 T.p4 = r2(T.esc0 + 0.45 + 0.5); /* (r1) "aproximadamente" queda entero 0,5 s */ T.pa7 = r2(T.p4 + 0.12); T.p4r = r2(fin("pa7") + 0.08); T.r8 = r2(T.p4r + 0.12);
 T.noche = r2(fin("r8") + 0.1);
-const P1 = r2(T.noche + K("NOCHE", 1.12));
-const NAR0 = -0.1;
+const P1 = r2(T.noche + K("NOCHE", 1.02));
+const NAR0 = 0.15;   // (r2) el stinger suena antes del narrador
 const P2 = r2(P1 + Math.max(2.0, NAR0 + LEN.nar + 0.15));
 // ---- parte 2 ----
 // Q1 · noviembre: cada pedido cae en un solo lugar (Javi en la vereda, Graciela desde el catálogo, Nico en el mostrador);
@@ -66,21 +66,22 @@ T.q1b = r2(P2 + 1.35); T.repetir = r2(T.q1b + 0.5); T.ok2 = r2(T.repetir + 0.1);
 T.q1c = r2(T.q1b + 1.2); T.cargarT = r2(T.q1c + 0.45); T.ok3 = r2(T.cargarT + 0.1);
 // Q2 · 1 de diciembre, 9:00: el mismo plano del cuadro 0 y el mismo audio; Rubén le desliza el celular · Q2i el panel ·
 // "¿Cuál pongo?" (el mismo audio) · Q2r "Hay uno solo." · Q2f la birome escribe el número
-T.q2 = r2(T.q1c + 1.3); T.pa1b = r2(T.q2 + 0.12); T.desliza = r2(fin("pa1b") - 0.45);
-T.q2i = r2(fin("pa1b") + 0.3); T.pa5b = r2(T.q2i + 0.5); T.q2r = r2(fin("pa5b") + 0.15); T.r10 = r2(T.q2r + 0.1);
+T.q2 = r2(T.q1c + 1.3); T.pa1b = r2(T.q2 + 0.12);
+T.desliza = r2(fin("pa1b") + 0.05); T.q2i = r2(T.desliza + 0.7); T.pa5b = r2(T.q2i + 0.5); T.q2r = r2(fin("pa5b") + 0.15); T.r10 = r2(T.q2r + 0.1);
 T.q2f = r2(fin("r10") + 0.1); T.esc1 = r2(T.q2f + 0.06);
 // Q3 · las pestañas: por vendedor, por cliente, por producto, hoy
-T.q3 = r2(T.esc1 + 0.55 + 0.45); T.tab1 = r2(T.q3 + 0.3); T.tab2 = r2(T.tab1 + 0.88); T.tab3 = r2(T.tab2 + 0.88); T.tab4 = r2(T.tab3 + 0.88); T.hoyOk = r2(T.tab4 + 0.45);
+T.q3 = r2(T.esc1 + 0.55 + 0.38); T.tab1 = r2(T.q3 + 0.3); T.tab2 = r2(T.tab1 + 0.88); T.tab3 = r2(T.tab2 + 0.88); T.tab4 = r2(T.tab3 + 0.88); T.hoyOk = r2(T.tab4 + 0.45);
 // Q4 · "Perfecto. Ahora octubre." (el mismo audio) · Q4i Últimos 12 meses · Enviar · Q4w le llega a Patricia; "Te mandé el
 // año. Nico: apagá la pava."
 T.q4 = r2(T.tab4 + 0.95); T.pa7b = r2(T.q4 + 0.1); T.q4i = r2(fin("pa7b") + 0.08); T.enviar = r2(T.q4i + 0.5); T.enviado = r2(T.enviar + 0.1);
-T.q4w = r2(T.enviado + 0.45); T.dingP = r2(T.q4w + 0.15); T.r11 = r2(T.q4w + 0.3); T.q4n = r2(T.r11 + CORTE.r11 - 0.12); T.q4p = r2(T.r11 + LEN.r11 - 0.05);
+T.q4w = r2(T.enviado + 0.45); T.dingP = r2(T.q4w + 0.15); T.r11 = r2(T.q4w + 0.65); /* (r2) la notificación de Patricia antes de la voz */ T.q4n = r2(T.r11 + CORTE.r11 - 0.12); T.q4p = r2(T.r11 + LEN.r11 - 0.05);
 // C · Rubén a cámara
-T.c = r2(T.q4p + 0.8); T.r12 = r2(T.c + 0.05);   // (r1) Q4p: Nico con la pava, 0,8 s
+T.r12 = r2(T.q4p + 0.55); T.c = r2(T.r12 + 0.4);   // (r2) "Comentá" arranca sobre Nico (corte J): el cierre queda en < 3 s
 const PAL12 = JSON.parse(fs.readFileSync("assets/voice/palabras-r12.json", "utf8"));
-T.palabra = r2(T.r12 + (PAL12[1]?.start ?? 0.4) + 0.02);   // "VENTAS"
-const DUR = Math.ceil((Math.ceil((T.r12 + LEN.r12 + 0.15) * 30) / 30) * 1e4) / 1e4;   // (r1) tarjeta de cierre ≤ 3 s
-T.cierre = r2(Math.max(T.palabra + 0.7, DUR - 2.1));
+const SIL12 = silencios("r12");
+T.palabra = r2(T.r12 + (SIL12[0]?.[0] ?? 0.95) + 0.01);   // (r2) la tarjeta VENTAS entra (con su pop) en la pausa después de "VENTAS"
+const DUR = Math.ceil((Math.ceil((T.r12 + LEN.r12 + 0.2) * 30) / 30) * 1e4) / 1e4;   // (r1) tarjeta de cierre ≤ 3 s
+T.cierre = r2(T.r12 + (SIL12[1]?.[0] ?? 1.46) + 0.01);   // (r2) scalerics.com (y su pop) en la segunda pausa
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
   const pcm = execFileSync("ffmpeg", ["-loglevel", "error", "-i", archivo, "-f", "s16le", "-ac", "1", "-ar", "8000", "-"], { maxBuffer: 1e8 });
@@ -200,9 +201,9 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
         </g>
         <g class="burbujas">
           <circle class="bu" cx="240" cy="1500" r="34" fill="none" stroke="${CR}" stroke-width="10"/>
-          <circle class="bu" cx="1150" cy="1560" r="26" fill="none" stroke="${CR}" stroke-width="9"/>
+          <circle class="bu" cx="1230" cy="1700" r="22" fill="none" stroke="${CR}" stroke-width="9"/>
           <circle class="bu" cx="330" cy="1620" r="18" fill="none" stroke="${NAVY}" stroke-width="8"/>
-          <circle class="bu" cx="1140" cy="1400" r="40" fill="none" stroke="${NAVY}" stroke-width="10"/>
+          <circle class="bu" cx="1215" cy="1820" r="30" fill="none" stroke="${NAVY}" stroke-width="10"/>
           <circle class="bu" cx="500" cy="1960" r="22" fill="none" stroke="${CR}" stroke-width="8"/>
           <circle class="bu" cx="560" cy="560" r="30" fill="none" stroke="${CR}" stroke-width="9"/>
         </g>
@@ -294,14 +295,14 @@ const teclas = (t, dur = 0.4, techo = -42) => s("sfx/bsb-teclas.wav", t, 0, { de
 // ---- parte 1 · la oficina, 9:00 ----
 s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.r6 - 0.45), fin: 0.3, techo: -40 });   // se corta en la pausa antes de "aproximadamente"
 oficina(0, T.noche, -46); oficina(T.noche, P1 + 0.02, -49);   // (r1) hasta el cartel: la noche no queda muda
-s("sfx/sorbo.wav", T.sorbo + 0.15, 0, { techo: -34 });
+s("sfx/sorbo.wav", T.sorbo + 0.05, 0, { techo: -33 });
 voz("pa1", T.pa1, -1); voz("r2", T.r2, -1);
 voz("pa3", T.pa3, -1);
 // P2: el monitor que gira, la zambullida, un clic por total, el cuaderno, el celular de Javi, la diferencia
 whoosh(T.gira, -42); s("sfx/k-plastico.wav", T.gira + 0.05, 0, { techo: -42 });
 voz("r4", T.r4, -1);
-for (const w of [T.w1, T.w2, T.w3]) tic(w + 0.02, -34, 2);
-cajaS(T.cuad, -40, 2); vibra(T.javiV, -40, 0.7);
+for (const w of [r2(T.r4 - 0.08), T.w2, T.w3]) tic(w, -33, 2);
+cajaS(T.cuad + 0.15, -34, 2); vibra(T.javiV, -34, 0.6);
 pop(T.rot570, -41); s("sfx/glitch-1.mp3", T.rot570 + 0.05, 0, { techo: -40, dur: 0.22, fin: 0.06 });
 // P3: "¿Cuál pongo?", la pausa (la música ya se cortó), el remate en seco, la birome
 voz("pa5", T.pa5, -1);
@@ -309,7 +310,7 @@ s("sfx/k-tono.wav", T.p3r - 0.02, 0, { techo: -46, vel: 0.5, dur: 0.5, fin: 0.3 
 voz("r6", T.r6, -1);
 s("sfx/birome.wav", T.esc0, 0, { techo: -38, dur: 0.75, fin: 0.1 });
 // P4: la hoja, "Ahora octubre", Nico y el agua; las 21:40 (tic-tac y la calculadora)
-s("sfx/papel.wav", T.p4 + 0.02, 0, { techo: -42, dur: 0.5, fin: 0.1 });
+s("sfx/papel.wav", T.p4 - 0.3, 0, { techo: -36, dur: 0.4, fin: 0.1 });   // (r2) antes de "Perfecto"
 voz("pa7", T.pa7, -1);
 voz("r8", T.r8, -1);
 s("bgm/pizzicato.wav", T.p4, 0, { desde: 2.0, dur: r2(T.noche - T.p4), fi: 0.3, fin: 0.2, techo: -42 });
@@ -319,45 +320,44 @@ s("sfx/key-press.mp3", T.noche + 0.4, 0, { techo: -39 });
 pop(T.noche + 0.1, -36);
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -39 });
-s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -31, dur: 0.6, fin: 0.25 });
+s("sfx/stinger.wav", P1 - 0.1, 0, { techo: -31, dur: 0.55, fin: 0.25 });
 s("voice/narrador.wav", P1 + NAR0, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 + NAR0 - 0.3), r2(P1 + NAR0 + LEN.nar + 0.45)]);
 s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -40, sinDuck: true });
-for (const d of [0.1, 0.25, 1.25, 1.45]) pop(P1 + d + 0.02, -44);
+for (const d of [0.0, 0.08]) pop(P1 + d + 0.02, -38);
 s("sfx/whoosh.mp3", P2 - 0.42, 0, { techo: -42 });
 // ---- parte 2 ----
-s("bgm/pizzicato-lleno.wav", P2, 0, { desde: 1.0, dur: r2(Math.min(T.q3 - P2 + 0.3, 11.5)), fi: 0.4, fin: 0.5, techo: -37 });
-S.at(-1)[3].duck = [[P2 + 0.3, T.q2, 0.22, 0.3], [T.q2f, T.q3 + 0.3, 0.22, 0.3]];   // (r1) duck suave (era 0,35): la solución se oye en -31/-32
-s("bgm/pizzicato-lleno.wav", r2(T.q3 - 0.2), 0, { desde: 0.4, dur: r2(T.c - T.q3 + 0.3), fi: 0.5, fin: 0.1, techo: -37 });
-S.at(-1)[3].duck = [[T.q3, T.q4, 0.22, 0.3]];
-s("bgm/pizzicato-lleno.wav", T.c - 0.05, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.05), fi: 0.45, fin: 0.6, techo: -38 });
+// (r2) la cama de la parte 2: UNA sola, en loop, sin hueco ni duck en los tramos sin voz (ahí suena a ~-25 LUFS); la vuelta
+// del loop cae sobre "Hay uno solo." (con voz), no en las pestañas
+const LARGO_BGM = durWav("assets/bgm/pizzicato-lleno.wav");
+s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: r2(Math.max(0, LARGO_BGM - (T.r10 + 0.3 - P2))), dur: r2(DUR - P2), fi: 0.4, fin: 0.6, techo: -38, extra: 5, sinHueco: true });   // (r2) +5 dB sobre el techo de efecto: en los huecos de la solución la música va a ~-25 LUFS
 // Q1: la vereda (calle), la rotisería (spiedo), el depósito; cada pedido: toque + ding + tic del contador
 calle(P2, T.q1b, -50); rotiseria(T.q1b, T.q1c, -50); deposito(T.q1c, T.q2, -51);
 pop(P2 + 0.1, -42);
-for (const [a, b] of [[T.cargar, T.ok1], [T.repetir, T.ok2], [T.cargarT, T.ok3]]) { toque(a, -40); ding(b + 0.05, -40); tic(b + 0.2, -41, 1); }
-whoosh(T.q1b - 0.03, -46); whoosh(T.q1c - 0.03, -46);
+for (const [a, b] of [[T.cargar, T.ok1], [T.repetir, T.ok2], [T.cargarT, T.ok3]]) { toque(a, -34); ding(b + 0.05, -33.5); tic(b + 0.25, -34.5, 1); }
+whoosh(T.q1b - 0.03, -35); whoosh(T.q1c - 0.03, -35);
 pop(T.q1c + 0.2, -44);
 // Q2: el mismo plano, el celular que se desliza, el panel, "¿Cuál pongo?", "Hay uno solo.", la birome
 oficina(T.q2, DUR, -47);
 voz("pa1", T.pa1b, -1);
-s("sfx/k-plastico.wav", T.desliza, 0, { techo: -34 }); whoosh(T.desliza + 0.05, -36);
-ding(T.q2i + 0.1, -42); pop(T.q2i + 0.3, -44);
+s("sfx/k-plastico.wav", T.desliza, 0, { techo: -33 }); whoosh(T.desliza + 0.05, -34);
+ding(T.q2i + 0.1, -34); pop(T.q2i + 0.3, -36);
 voz("pa5", T.pa5b, -1);
 voz("r10", T.r10, -1);
-s("sfx/birome.wav", T.esc1, 0, { techo: -42, dur: 0.6, fin: 0.1 }); ding(T.esc1 + 0.52, -46);
+s("sfx/birome.wav", T.esc1, 0, { techo: -42, dur: 0.6, fin: 0.1 }); ding(T.esc1 + 0.52, -34);
 // Q3: un toque por pestaña, tics de las barras, el ✓ de hoy
-for (const tt of [T.tab1, T.tab2, T.tab3, T.tab4]) { toque(tt - 0.02, -38); tic(tt + 0.1, -40, 1); }
-pop(T.tab1 + 0.1, -44); pop(T.tab4 + 0.1, -44); ding(T.hoyOk, -42);
+for (const tt of [T.tab1, T.tab2, T.tab3, T.tab4]) { toque(tt - 0.02, -34); tic(tt + 0.15, -35, 1); }
+pop(T.tab1 + 0.3, -36); pop(T.tab4 + 0.3, -36); ding(T.hoyOk, -33.5);
 // Q4: "Ahora octubre." (el mismo audio), Enviar, el celular de Patricia, "Te mandé el año."
 voz("pa7", T.pa7b, -1);
-pop(T.q4i + 0.2, -44); toque(T.enviar, -40); whoosh(T.enviado, -43); ding(T.enviado + 0.12, -42);
-noti(T.dingP + 0.05, -40);
+pop(T.q4i + 0.2, -36); toque(T.enviar, -34); whoosh(T.enviado, -35); ding(T.enviado + 0.12, -33.5);
+noti(T.dingP + 0.05, -33);
 voz("r11", T.r11, -1);
 pasos(T.q4p + 0.35, T.c - 0.05, -35, 0.32);
 // C: Rubén a cámara
-whoosh(T.c - 0.08, -47);
+whoosh(T.q4p - 0.05, -35);
 voz("r12", T.r12, -1);
-pop(T.palabra + 0.02, -33);
-pop(T.cierre + 0.05, -34);
+pop(T.palabra, -31);
+pop(T.cierre, -32);
 // pop suave en la entrada de cada burbuja (y de la segunda mitad de las líneas en dos tiempos)
 for (const t of [T.pa1, T.r2, T.r2 + CORTE.r2, T.pa3, T.r4, T.w2, T.w3, T.pa5, T.r6, T.pa7, T.pa7 + CORTE.pa7, T.r8, T.r8 + CORTE.r8, T.pa1b, T.pa5b, T.r10, T.pa7b, T.pa7b + CORTE.pa7, T.r11, T.r11 + CORTE.r11]) pop(t - 0.04, -42);
 // la cama se agacha bajo la voz
