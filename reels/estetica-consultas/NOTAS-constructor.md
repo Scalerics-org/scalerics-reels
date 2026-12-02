@@ -156,3 +156,15 @@ Portada rehecha (fondo LIMPIO de 13,6 s con la cara nueva de Carolina; el sello 
   antes.
 - Bug encontrado y arreglado: un comentario en línea se había comido `carolina.poner(...)` (Carolina en el origen).
 - Snapshots: renders/snap/r3 (28 cuadros en los puntos marcados) y r3b; check 0 errores; portada rehecha (13,75 s).
+
+## QA final (r4, 02-12)
+**45,47 s.** Parte 2 + cierre 22,78 s (50,1 %). P3b 0,25 s más corto y colas más cortas para mantener el 50 %.
+- Cajón con CORTE: P4 general hasta abre - 0,35 (Lorena camina al costado del carrito, delante del cajón, con el celular
+  levantado); inserto P4k del frente del cajón: la mano enguantada toma la manija, abre, entra por delante de la bandeja,
+  suelta el celular (cae acostado a lo ancho, adentro), vuelve a la manija y cierra con el golpe; P4r: Lorena de 3/4
+  "Arrancamos." con el cajón y "Sin contestar 1·2·3". Verificado a 30 fps 16,9-20,4 (renders/snap/r4cajon).
+- Q2b: el microcepillo (×2,2) a la altura del pecho apuntando hacia la clienta; globo debajo del mentón, cola a la boca.
+- Q3: cámara más abierta y Lorena girada a 3/4 (cara entera); globo de "Ya te contestó." al lado de su boca.
+- Insertos: zoom inicial 1,15 (el teléfono entero adentro del 90 % del ancho).
+- Orejas de Lorena ocultas (asomaban por encima de la melena a 3/4).
+- Bajas: "más tarde…" a 132 px; la tarjeta del cierre desde el corte; living con la cara entera al final del push-in.

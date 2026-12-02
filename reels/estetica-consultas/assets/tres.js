@@ -1007,14 +1007,19 @@ function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1
 // seco; dentro de un plano, Catmull-Rom continua. Q2 repite el encuadre de P1 (el cuadro 0).
 const P1C = (k) => [lerp(0.6, 0.57, k), lerp(1.64, 1.6, k), lerp(1.1, 0.85, k), 0.25, 1.1, -2.0, 62];   // (r1) el kit del carrito entra a la derecha
 const P3BC = (k) => [lerp(0.36, 0.38, k), 1.56, lerp(-0.45, -0.6, k), 0.42, 1.2, -2.22, lerp(52, 49, k)];
+// un punto del carrito (en su espacio) en el mundo, para armar planos
+const cw = (x, y, z) => { CAJONC.updateMatrixWorld(true); return CAJONC.localToWorld(V3(x, y, z)).toArray(); };
 const P4C = (k) => [lerp(1.62, 1.58, k), lerp(1.62, 1.6, k), lerp(-0.12, -0.25, k), 0.3, 0.92, -2.15, 64];   // (r2) más alta: se ve el hueco del cajón   // (r1) el carrito y el cajón en primer término abajo a la derecha
-const Q3C = (k) => [lerp(1.3, 1.26, k), 1.62, lerp(-0.05, -0.15, k), 0.08, 1.15, -2.1, lerp(68, 66, k)];   // (r4) más abierta: Lorena entera   // (r3) 20° a la derecha: Lorena de 3/4   // (r2) más abierta: Lorena entera
+const Q3C = (k) => [lerp(1.3, 1.26, k), 1.62, lerp(-0.05, -0.15, k), 0.22, 1.15, -2.1, lerp(70, 68, k)];   // (r4) más abierta: Lorena entera   // (r3) 20° a la derecha: Lorena de 3/4   // (r2) más abierta: Lorena entera
 const PLANOS = [
   ["P1", 0, [[0, ...P1C(0)], [T.p2, ...P1C(1)]]],
   ["P2", T.p2, null],
   ["P3", T.p3, null],
   ["P3b", T.p3b, [[T.p3b, ...P3BC(0)], [T.p4, ...P3BC(1)]]],
-  ["P4", T.p4, [[T.p4, ...P4C(0)], [T.abre[0], ...P4C(0.4)], [P1, ...P4C(1)]]],
+  ["P4", T.p4, [[T.p4, ...P4C(0)], [r2(T.abre[0] - 0.35), ...P4C(0.4)]]],
+  // (r4) inserto del cajón: Lorena (al costado) lo abre, deja el celular adentro y lo cierra; después, de vuelta a ella
+  ["P4k", r2(T.abre[0] - 0.35), [[r2(T.abre[0] - 0.35), ...cw(0.5, 1.02, 1.0), ...cw(-0.02, 0.76, 0.24), 42], [r2(T.cierra[1] + 0.08), ...cw(0.47, 1.0, 0.92), ...cw(-0.02, 0.76, 0.22), 40]]],
+  ["P4r", r2(T.cierra[1] + 0.08), [[r2(T.cierra[1] + 0.08), 1.0, 1.55, 0.45, 0.5, 1.1, -1.55, 56], [P1, 0.98, 1.55, 0.35, 0.5, 1.1, -1.55, 55]]],
   // ---- parte 2 ----
   ["Q1", P2, [[P2, 30.3, 1.32, 2.15, 30.3, 1.3, -0.45, 52], [T.prende, 30.3, 1.25, 1.85, 30.3, 1.2, -0.4, 48], [T.q1i, 30.33, 1.15, 1.55, 30.33, 0.92, -0.3, 47]]],   // (r3) desde la rodilla, Lorena y la mesita enteras; push-in al celular con la cabeza adentro
   ["Q1i", T.q1i, null],
@@ -1077,7 +1082,7 @@ function poseLorena(t) {
       [0, { x: 0.42, z: -2.3, giro: -0.9, inclina: 0.06, ...lorMira(0.0, 0.25), manoD: [-0.14, 0.36, 0.46], ...CARA.concentrada, ojos: { abiertos: 0.9, y: -0.3, x: -0.3 }, manoI: [0.16, 0.26, 0.34], codoI: [0.9, -0.5, -0.1], manoD: [-0.14, 0.5, 0.42], codoD: [-0.8, -0.4, -0.2], dedoD: 0.4 }],   // (r1) derecha, con el microcepillo en alto hacia el ojo de Carolina
       [T.l5 + LEN.l5 + 0.3, { ...CARA.sonrisa, ojos: { abiertos: 0.85, feliz: 0.2, y: -0.4 } }, 0.3],
       // Q3: parada al costado de Jimena, se saca los guantes
-      [T.q3, { x: LOR0.x + 0.05, z: LOR0.z + 0.05, giro: -0.45, inclina: 0.03, ...lorMira(-0.55, 0.08), ...CARA.sonrisa, manoI: [0.12, 0.16, 0.3], manoD: [-0.12, 0.16, 0.3], codoI: [0.9, -0.5, 0], codoD: [-0.9, -0.5, 0] }, 0.01],
+      [T.q3, { x: LOR0.x + 0.05, z: LOR0.z + 0.05, giro: 0.3,   /* (r4) más hacia la cámara: de 3/4 */ inclina: 0.03, ...lorMira(-0.55, 0.08), ...CARA.sonrisa, manoI: [0.12, 0.16, 0.3], manoD: [-0.12, 0.16, 0.3], codoI: [0.9, -0.5, 0], codoD: [-0.9, -0.5, 0] }, 0.01],
       [T.guantes[0] + 0.2, { manoI: [0.04, 0.22, 0.34], manoD: [-0.04, 0.24, 0.36], ...lorMira(-0.5, 0.25) }, 0.25],
       [T.guantes[1], { manoI: [0.08, 0.2, 0.32], manoD: [-0.14, 0.22, 0.34] }, 0.3],
       [T.vibraJ + 0.2, { ...lorMira(-0.55, 0.1), ...MEDIA, manoI: [0.2, 0.1, 0.22], manoD: [-0.2, 0.1, 0.22] }, 0.35],
@@ -1190,8 +1195,8 @@ function ponerObjetos(t, pl) {
   // la tablet del carrito: solo en la parte 2 (en la parte 1 todo pasa por el celular)
   TABC.visible = t >= P2 && t < T.c;
   // el microcepillo (Q2) en la mano derecha de Lorena, la punta hacia el ojo de Carolina
-  MICRO.visible = t >= T.q2 && t < T.q3; MICRO.scale.setScalar(3.4);
-  if (MICRO.visible) { const m = manoMundo(lorena, "D", _a); MICRO.position.copy(m).add(V3(0, 0.03, 0)); carolina.cabeza.updateMatrixWorld(true); const o = carolina.cabeza.localToWorld(supCab(0.34, 0.12, 1.12)); MICRO.lookAt(o); MICRO.rotateX(Math.PI / 2); }
+  MICRO.visible = t >= T.q2 && t < T.q3; MICRO.scale.setScalar(2.2);
+  if (MICRO.visible) { const m = manoMundo(lorena, "D", _a); MICRO.position.copy(m).add(V3(0, 0.03, 0)); carolina.cabeza.updateMatrixWorld(true); const o = carolina.cabeza.localToWorld(supCab(0.34, 0.12, 1.12)); o.y = MICRO.position.y - 0.05; MICRO.lookAt(o);   /* (r4) apunta hacia la clienta, a la altura del pecho */ MICRO.rotateX(Math.PI / 2); }
   // el espejo (Q3) en la mano derecha de Jimena, el vidrio hacia su cara
   ESPEJO.visible = t >= T.q3 && t < T.c;
   if (ESPEJO.visible) {
@@ -1272,6 +1277,11 @@ function renderAt(tIn) {
     if (pa === "P2") ponerGlobo(GL.rSin, 540, 215, ent(T.p2), null, 1);
     if (pa === "P3") { if (t >= T.j1) ponerGlobo(GL.j1, 540, 380, ent(T.j1), null, 1); }
     if (pa === "P3b") { if (t < T.j1 + LEN.j1 + 0.1) ponerGlobo(GL.j1, 540, 330, 1, null, 1); habla(GL.l3, T.l3, 540, 330, bL); if (t >= T.rotPlata) ponerGlobo(GL.rPlata, 540, 1560, ent(T.rotPlata), null, 1); }
+    if (pa === "P4r" || pa === "P4k") {
+      habla(GL.l4, T.l4, 560, 300, bL, 1e6, 1);
+      const nv = T.vib.filter((v) => t >= v).length;
+      if (nv && pa === "P4r") { const [cx, cy] = objPx(CAJON_IN, V3(0, 0.76, 0.2)); const g = [GL.rC1, GL.rC2, GL.rC3][nv - 1]; ponerGlobo(g, cx - 160, cy + 260, ent(T.vib[nv - 1]), null, 2); ponerGuia(GUIAS[0], cx - 110, cy + 205, cx - 10, cy + 20, eo(sg(t, T.vib[0], T.vib[0] + 0.2))); }
+    }
     if (pa === "P4") {
       if (t < T.p4 + 1.2) ponerGlobo(GL.rPlata, 540, 1560, 1, null, 1);   // (r3) el rótulo de la plata sigue desde P3b
       if (t >= T.j2 && t < T.abre[0]) ponerGlobo(GL.j2, 540, 260, ent(T.j2), null, 1);
@@ -1283,7 +1293,7 @@ function renderAt(tIn) {
     if (pa === "Q1i" && t >= T.rotAg) ponerGlobo(GL.rAg, 540, 215, ent(T.rotAg), null, 1);
     if (pa === "Q1k" && t >= T.rotSena) ponerGlobo(GL.rSena, 540, 230, ent(T.rotSena), null, 1);
     if (pa === "Q2") habla(GL.c1, T.c1c - 0.05, 470, 1560, bC, T.l5 - 0.02);
-    if (pa === "Q2b") { const [bx, by] = bocaPx(lorena); habla(GL.l5, T.l5 - 0.06, bx + 120, by - 260, bL, 1e6, 1); }
+    if (pa === "Q2b") { const [bx, by] = bocaPx(lorena); habla(GL.l5, T.l5 - 0.06, bx + 140, by + 300, bL, 1e6, 1); }   // (r4) debajo del mentón: la cola sube a la boca
     if (pa === "Q2i" && t >= T.rotDel) ponerGlobo(GL.rDel, 540, 215, ent(T.rotDel), null, 1);
     if (pa === "Q3") { habla(GL.j3, T.j3, 430, 330, bJ, T.l6 - 0.02); { const [bx, by] = bocaPx(lorena); habla(GL.l6, T.l6, bx - 60, by + 300, bL, 1e6, 1); } }
     if (pa === "Q3b") habla(GL.j4, T.j4, 540, 215, bJ);
