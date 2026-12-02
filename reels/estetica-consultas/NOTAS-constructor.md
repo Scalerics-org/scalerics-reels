@@ -115,3 +115,24 @@ Portada rehecha (fondo LIMPIO de 13,6 s con la cara nueva de Carolina; el sello 
 - medir.py: voz ≥ 6,9 LU sobre el resto mientras habla. Mezcla -14,0 LUFS, pico -3,4 dBFS.
 - `MEDIR=1 node gen.mjs` escribe además stem-musica.wav y stem-sfx.wav; `python3 medir-huecos.py` mide música y SFX solos en
   los tramos sin voz.
+
+## Ronda 2 de corrección (02-12)
+**45,43 s.** Parte 1 0-20,22 · cartel 20,22-22,52 · parte 2 22,52-45,43 = 22,91 s (50,4 %).
+- Cajón: el celular cae adentro del cajón abierto (los puntos se calculaban dos veces corridos y quedaba afuera); queda
+  adentro al cerrar. P4 con la cámara más alta (se ve el hueco).
+- Q2: plano nuevo desde arriba a la izquierda: Carolina adelante y Lorena de frente detrás, con la mano (IK) hacia el ojo y
+  el microcepillo ×2,6. Carolina con la sonrisa limitada (0,25) mientras tiene los parches.
+- Parches planos crema opacos, sin borde, más abajo y afuera. Sin parpadeos de Lorena en P3b, Carolina en Q2, Jimena en
+  Q3; sonrisa apretada más angosta.
+- Insertos que arrancan más cerca (×1,28 anclado arriba) y se abren cuando el contenido llena (P2, Q1i, Q3i); bandeja y
+  panel con las filas casi juntas.
+- Q3 más abierta (Lorena entera), Jimena mira el espejo.
+- Bajas: fondo sólido detrás de los avisos; la foto de Jimena desde el corte; pestañas más largas y gruesas; buzo
+  gris-verde; funda navy en el celular de Jimena.
+- Sonido: clac del cajón antes de "Arrancamos." (l4 a abre + 0,42) y el golpe del cierre; music duck 4,5 dB alrededor de
+  los toques/dings que venden; sin notificación en Q3; j2 0,3 s después de la notificación; whoosh de Q3i después de la
+  cola de l6 y duck extra ahí.
+- Voz: l1 "Ya va. Estoy contestando las de ayer." (02-lorena-h, atempo 1,1; el STT oye exacto).
+- Guion: chip "agente de IA" sobre la respuesta (Sofía sin chip); huecos del láser Mar 16:00 · Sáb 15:00.
+- medir.py (umbral de voz -30): mínimo +7,1 LU. Música en los huecos de Q1 -24 a -27. Mezcla -14,0 LUFS, pico -3,4.
+- Snapshots cada 0,75 s (renders/snap/r2, 61 cuadros). check: 0 errores. Portada rehecha (fondo de 13,75 s).
