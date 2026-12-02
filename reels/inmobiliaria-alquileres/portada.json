@@ -1,0 +1,14 @@
+{
+ "t": 0.05,
+ "chica": "Día 10 del mes.",
+ "grande": "¿Me depositaste?",
+ "sello": "INMOBILIARIAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "20%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio-0.05.png",
+ "nota": "Fondo limpio de P1 a 0,05 s con cámara propia (VER=portada): Silvana de frente con el extracto en tira larga y el resaltador, el celular en altavoz 'Don Alberto' a la derecha y Diego de espaldas con la planilla atrás; boca cerrada. Regenerar: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 0.05 renders/prev/portada && cp renders/prev/portada/t-01-000.05.png portada-src/fondo-limpio-0.05.png && SINAUDIO=1 node gen.mjs (¡volver a correrlo sin VER!). La portada final (node herramientas/portada.mjs inmobiliaria-alquileres) la hace el coordinador después del render."
+}
