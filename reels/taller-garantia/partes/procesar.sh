@@ -14,7 +14,7 @@ v() {
   fc+="[0]atrim=$prev,asetpts=PTS-STARTPTS$([ $n -gt 0 ] && echo ",afade=t=in:st=0:d=0.02")[pf];${cat}[pf]concat=n=$((2*n+1)):v=0:a=1,atempo=$at"
   ffmpeg -loglevel error -y -i $in -filter_complex "$fc" -ar 48000 -ac 1 $out
 }
-v ${W1:-01-walter-d}    w1  1.2  0.546:0.876:0.07 2.133:2.369:0.14   # Walter (Umbriel) "Óscar, esto me lo cambiaste vos. Hace dos meses." (se reusa en Q1)
+v ${W1:-01-walter-d}    w1  1.15 0.546:0.876:0.26 2.133:2.369:0.12  # Walter (Umbriel) "Óscar, esto me lo cambiaste vos. Hace dos meses." (se reusa en Q1)
 v ${O2:-02-oscar-b}     o2  1.2  0.555:1.068:0.11                    # Óscar (Charon) "Maxi, ¿a este le cambiamos el alternador?"
 v ${M3:-03-maxi-b}      m3  1.2  0.682:1.242:0.18 1.782:1.941:0.05   # Maxi (Puck) "¿Al blanco? Jefe, son todos blancos."
 v ${O4:-04-oscar-c}     o4  1.1  0.895:1.430:0.22                    # Óscar "Alternador. W." (leyendo)
@@ -26,7 +26,7 @@ v ${O9:-09-oscar-a}     o9  1.0                                      # Óscar "L
 v ${W10:-10-walter-a}   w10 1.14                                     # Walter "¡Dos años! Anotalo, eh."
 v ${NAR:-11b-narrador-e} narrador ${NAR_AT:-1.06}                     # Rasalgethi "Un historial más tarde." (la de "por matrícula" pasaba de 2,5 s)
 v ${M12:-12-maxi-b}     m12 1.2  1.119:1.638:0.18 2.653:2.814:0.05   # Maxi "Blancos hay nueve. Con esta matrícula, uno."
-v ${O13:-13-oscar-b}    o13 1.18 0.630:0.928:0.14                    # Óscar "Fui yo, sí. Hace catorce meses."
+v ${O13:-13-oscar-c}    o13 1.18 0.788:1.110:0.16                    # Óscar "Fui yo, sí. Hace catorce meses."
 v ${W14:-14-walter-a}   w14 1.2  0.823:1.107:0.1                     # Walter "¡Catorce! ¡Cómo pasa el tiempo!"
 v ${O15:-15-oscar-c}    o15 1.04                                     # Óscar "La que dice ahí, Walter."
 v ${W16:-16-walter-c}   w16 1.06                                     # Walter "¿Dos años no?"

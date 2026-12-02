@@ -104,3 +104,20 @@ teclas, dings (resultado, cobrado, $ 0, comprobante), vibración + notificación
 - Q5i: el celular queda algo a la izquierda del centro, con la mano grande a la derecha.
 - Cierre: la tablet del banco queda chica detrás del hombro de Óscar (el panel no se lee); la tapa de la lata no aparece.
 - No se miró a 30 fps cuadro por cuadro ni se renderizó el mp4. La luz de batería usa #d9584a (algo más vivo que el rojo apagado).
+
+## Corrección r1 (02-12, sobre revision-guion-r1.md)
+- **1 (Q5i):** el comprobante dura 1,30 s (era 0,85): `T.q5o = T.q5i + 1.3`. Además el "16/05/2027" pisaba la tilde: fecha a 70 px y tilde corrida.
+- **2 (P6i):** la boleta nueva se escribe en 0,40 s (era 0,56) y el inserto dura 1,0 s (era 0,84): "(dijo él)" queda entero ~0,55 s. La mano con la birome sale de cuadro y se oculta (antes quedaba la punta asomando en el borde derecho). Birome: sfx de 0,42 s.
+- **3 (Q3i/Q4):** Q3i 2,40 s (era 1,9; renglones cada 0,17, tachado +1,0, cobrado +1,25) y Q4 2,30 s (era 1,8; contador de +0,45 a +1,1).
+- **4 (proporción):** el buscador entra a 1,25 s de Q1 (antes en "Hace dos meses.", 1,83 s): "Hace dos meses." suena sobre el buscador. Interfaz desde 24,84 s; parte 2 + cierre 25,14 s = 52 %. La parte 1 subió a 21,41 s (w1 más lento + P6i); "¡Ese soy yo!" sigue con voz.
+- **5 (voces):** w1 rehecha: 01-walter-d a 1,15x con 0,26 s de pausa en la coma (el STT ahora oye "Óscar Esto me lo cambiaste vos hace 2 meses"; a 1,2x con pausa corta oía "Óscar y tú"). o13 cambiada a 13-oscar-c a 1,18x (oye "fui yo sí hace 14 meses"; la b oía "Yoshi"). CORTE de w1 y o13 con el último silencio. o6 sin cambios (el STT nunca escribe las "O" en ninguna toma). Siguen sin escucharse con oído humano.
+- **6 (BAJA):** "$ 8.900 · gratis" entra a +1,25 del montaje (el rótulo de la suma dura 1,17 s).
+- **7:** "¿Dos años, no?" (burbuja, partes/16-walter.txt, guion.txt). **8:** "Y la mañana de Maxi". **9:** "3 trabajos". **10:** el historial ya no tiene "12/03/2026 · Service": 08/07/2026 Pastillas de freno y 21/04/2026 Cambio de aceite. **11:** boletas N.º 1388, 1902, 2417 y la de hoy 3431. **14:** descripcion.txt "Como no hay forma de saberlo" y "una mañana de trabajo". **15:** guion.txt (tiempos, cartel, lata) y comentarios de gen.mjs al día.
+- 12 y 13: sin cambios (el cierre muestra la lata con bizcochos en la mano de Óscar; se lee).
+- Mezcla: con Q3/Q4 más largos el ding de $ 0 y el toque del flash pasaban -31 → ding -45, toque -43. Mezcla: voz-resto mínimo +9,1 LU (mediana ~23,6); sin voz máx -31,0 en el mp4 final.
+- Portada: `sello_top` 940px (el sello TALLERES tapaba el mentón de Óscar). Fondo limpio el mismo.
+
+**Duración 48,63 s.** P1 0 · P2o 2,95 · P2m 5,02 · P2g 5,69 · P3i 7,31 · P3w 9,10 · P3j 10,01 · P4 12,03 · P4m 12,69 (rotA 12,77, rotB 13,94) · P5 14,94 · P5o 16,94 (o9 17,24) · P6 18,85 · P6i 19,81 · P6l 20,81 · cartel 21,41 · Q1 23,49 · Q1i 24,84 (resultado 27,39) · Q2 28,85 · Q2w 31,03 · Q3m 32,96 · Q3i 33,56 (cobrado 34,81) · Q4 35,96 ($ 0 37,06) · Q5 38,26 · Q5i 40,07 · Q5o 41,37 · Q5w 42,88 · C 45,60 (HISTORIAL 45,96).
+
+**Render:** 1 render (~30,7 min con el candado, 1460 cuadros, 2 workers); la corrección de mezcla posterior se remuxó sobre el mismo video (`-c:v copy`) antes de paso10.sh. Final: -14,0 LUFS, TP -3,2 dBFS, 1080x1920 30 fps, 48,64 s.
+**Pasada de arte propia (mp4 final, cada 0,5 s + tiras a 30 fps en los 26 cortes):** encontrada y corregida antes del render la punta de la birome asomando en P6i y la tilde pisando el "7" del comprobante. En el render: sin geometría atravesando personajes, sin pantallas vacías ni textos fantasma. Detalles menores que quedan: el chip "Lunes, 8:30." entra ~0,15 s después de que abre el iris en Q1 (23,5); la mano de Óscar sale de cuadro de golpe al tapar la lata (21,5); la boleta que cae en P6l entra por el borde de arriba (es la caída).

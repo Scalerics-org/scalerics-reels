@@ -480,7 +480,7 @@ const TINTA = "#1b3f8f";   // la birome
 // boleta de talonario (700 x 1000): "MECÁNICA ÓSCAR" impreso, renglones Fecha / Matrícula / Trabajo / Cliente; a birome
 // lo que se anotó. `grasa`: la huella tapa la fecha. `extra`: [l1, l2] abajo (la boleta nueva: "2 AÑOS" "(dijo él)"), u = cuánto
 // se escribió (0..1)
-function dibujarBoleta(x, { trabajo = "ALTERNADOR", cliente = "W.", grasa = true, extra = null, u = 1, n = "0417", manchas = 1 } = {}) {
+function dibujarBoleta(x, { trabajo = "ALTERNADOR", cliente = "W.", grasa = true, extra = null, u = 1, n = "2417", manchas = 1 } = {}) {
   const w = 700, h = 1000;
   x.fillStyle = "#f1ecd9"; x.fillRect(0, 0, w, h);
   x.strokeStyle = "#b4b2a3"; x.lineWidth = 4; x.setLineDash([14, 12]); x.beginPath(); x.moveTo(0, 26); x.lineTo(w, 26); x.stroke(); x.setLineDash([]);
@@ -506,11 +506,11 @@ function dibujarBoleta(x, { trabajo = "ALTERNADOR", cliente = "W.", grasa = true
 }
 const BOL = { W: 0.112, H: 0.16 };
 const boletaWT = lienzo(700, 1000, (x) => dibujarBoleta(x));
-const boletaW2T = lienzo(700, 1000, (x) => dibujarBoleta(x, { n: "0388", grasa: true }));
-const boletaW3T = lienzo(700, 1000, (x) => dibujarBoleta(x, { n: "0402", grasa: true }));
-const boletaNuevaT = lienzo(700, 1000, (x) => dibujarBoleta(x, { n: "0431", grasa: false, extra: ["2 AÑOS", "(dijo él)"], u: 0, manchas: 0 }));
+const boletaW2T = lienzo(700, 1000, (x) => dibujarBoleta(x, { n: "1388", grasa: true }));
+const boletaW3T = lienzo(700, 1000, (x) => dibujarBoleta(x, { n: "1902", grasa: true }));
+const boletaNuevaT = lienzo(700, 1000, (x) => dibujarBoleta(x, { n: "3431", grasa: false, extra: ["2 AÑOS", "(dijo él)"], u: 0, manchas: 0 }));
 let claveNueva = "";
-function dibujarNueva(u) { const k = Math.round(u * 24); if (String(k) === claveNueva) return; claveNueva = String(k); dibujarBoleta(boletaNuevaT.userData.x, { n: "0431", grasa: false, extra: ["2 AÑOS", "(dijo él)"], u: k / 24, manchas: 0 }); boletaNuevaT.needsUpdate = true; }
+function dibujarNueva(u) { const k = Math.round(u * 24); if (String(k) === claveNueva) return; claveNueva = String(k); dibujarBoleta(boletaNuevaT.userData.x, { n: "3431", grasa: false, extra: ["2 AÑOS", "(dijo él)"], u: k / 24, manchas: 0 }); boletaNuevaT.needsUpdate = true; }
 // las boletas genéricas de la montaña (chicas: renglones a birome, manchas)
 const boletaGenT = [0, 1, 2].map((k) => lienzo(256, 366, (x, w, h) => {
   x.fillStyle = ["#f1ecd9", "#ece5cc", "#f4f0e2"][k]; x.fillRect(0, 0, w, h);
@@ -780,7 +780,7 @@ function dibujarBuscar(t) {
     avatar(x, AVATAR.walter, 130, 730, 74);
     x.fillStyle = "#0b1220"; x.font = F(900, 92); x.fillText("Walter", 232, 734);
     x.fillStyle = "#1f3254"; x.font = F(700, 60); x.fillText("Hatchback blanco", 62, 858);
-    x.fillStyle = "#0b1220"; x.font = F(900, 66); x.fillText("5 trabajos", 62, 944); x.fillStyle = "#1f3254"; x.font = F(900, 80); x.textAlign = "right"; x.fillText("›", w - 70, 938); x.textAlign = "left";
+    x.fillStyle = "#0b1220"; x.font = F(900, 66); x.fillText("3 trabajos", 62, 944); x.fillStyle = "#1f3254"; x.font = F(900, 80); x.textAlign = "right"; x.fillText("›", w - 70, 938); x.textAlign = "left";
   } else {
     x.fillStyle = "#b4b2a3"; x.font = F(700, 52); x.fillText("Buscando…", 40, 560);
   }
@@ -806,7 +806,7 @@ function dibujarHistorial() {
   x.fillStyle = "#c7655b"; rr(x, 40, 776, w - 80, 196, 26);
   x.fillStyle = "#fff8f0"; x.font = F(700, 50); x.fillText("Garantía del taller, 6 meses:", 66, 836);
   x.font = F(900, 70); x.fillText("venció el 15/03/2026", 66, 920);
-  for (const [y, l] of [[1014, "12/03/2026 · Service"], [1146, "08/07/2026 · Pastillas de freno"]]) { x.fillStyle = "#d9d7c9"; rr(x, 24, y, w - 48, 116, 26); x.fillStyle = "#1f3254"; ajustar(x, l, 700, 52, w - 190); x.fillText(l, 52, y + 60); x.font = F(900, 70); x.textAlign = "right"; x.fillText("›", w - 56, y + 56); x.textAlign = "left"; }
+  for (const [y, l] of [[1014, "08/07/2026 · Pastillas de freno"], [1146, "21/04/2026 · Cambio de aceite"]]) { x.fillStyle = "#d9d7c9"; rr(x, 24, y, w - 48, 116, 26); x.fillStyle = "#1f3254"; ajustar(x, l, 700, 52, w - 190); x.fillText(l, 52, y + 60); x.font = F(900, 70); x.textAlign = "right"; x.fillText("›", w - 56, y + 56); x.textAlign = "left"; }
   pantTabT.needsUpdate = true;
 }
 // ---- la tablet de mano · la orden nueva, renglón por renglón; "$ 8.900 · gratis" → "cobrado ✓" (Q3i) ----
@@ -877,7 +877,7 @@ function dibujarCel() {
   fotoAlt(x, 44, 612, w - 88, 280, 22);
   x.fillStyle = "#5ce611"; rr(x, 36, 918, w - 72, 240, 30);
   x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(800, 54); x.fillText("Garantía hasta el", w / 2, 984);
-  x.font = F(900, 74); x.fillText("16/05/2027", w / 2 - 44, 1086); tilde(x, w / 2 + 196, 1086, 62, "#0b1220", 17); x.textAlign = "left";
+  x.font = F(900, 70); x.fillText("16/05/2027", w / 2 - 50, 1086); tilde(x, w / 2 + 214, 1086, 56, "#0b1220", 16); x.textAlign = "left";
   pantCelT.needsUpdate = true;
 }
 
@@ -900,14 +900,14 @@ G2("m12", ["Blancos hay nueve.", "Con esta matrícula, [uno.]"], 60, [1]);
 G2("o13", ["Fui yo, sí.", "Hace [catorce meses.]"], 70, [1]);
 GL.w14 = crearGlobo(["¡Catorce! ¡Cómo", "[pasa el tiempo!]"], 70);
 GL.o15 = crearGlobo(["[La que dice ahí,]", "Walter."], 78);
-GL.w16 = crearGlobo(["¿Dos años [no?]"], 80);
+GL.w16 = crearGlobo(["¿Dos años, [no?]"], 80);
 G2("o17", ["Seis meses.", "[Anotado.]"], 80, [1]);
 const ROT_ = {
   alt: crearRotulo([["Alternador", null, 58]], 58),
   sin: crearRotulo([["Sin fecha. Sin matrícula.", "#c7655b", 58], ["Sin número de serie.", "#c7655b", 58]], 58),
   plataA: crearRotulo([["Alternador $ 6.800", null, 60], ["+ mano de obra $ 2.100", null, 60]], 60),
   plataB: crearRotulo([["$ 8.900 · gratis", "#c7655b", 104]], 104),
-  manana: crearRotulo([["Y media mañana de Maxi", null, 50]], 50),
+  manana: crearRotulo([["Y la mañana de Maxi", null, 50]], 50),
   q1: crearRotulo([["Buscás por matrícula:", null, 54], ["2 segundos", "#5ce611", 70]], 54),
   q3: crearRotulo([["Qué se puso, cuándo y hasta", null, 48], ["cuándo tiene garantía", "#5ce611", 58]], 48),
   q4: crearRotulo([["Cada reclamo, con", null, 52], ["la prueba a la vista", "#5ce611", 62]], 52),
@@ -1337,9 +1337,9 @@ function renderAt(tIn) {
   if (pa === "P6i") {
     // inserto: la boleta nueva sobre el banco; la mano de Maxi escribe "2 AÑOS (dijo él)"
     boletaNueva.visible = true; boletaNueva.position.copy(BP6); boletaNueva.rotation.set(-Math.PI / 2, 0, 0.07);
-    const u = sg(t, T.p6i + 0.04, T.p6i + 0.6); dibujarNueva(u);
+    const u = sg(t, T.p6i + 0.04, T.p6i + 0.44); dibujarNueva(u);
     camPantalla(boletaNueva, V3(0.004, -0.004, 0), V3(0, 0, 1), BOL.H, 0.52, 40, t, 0.03 * (1 - eo(sg(t, T.p6i, T.p6i + 0.5))));
-    manoPen.visible = true; manoPen.position.copy(boletaNueva.localToWorld(V3((-0.5 + (60 + u * 560) / 700) * BOL.W, (0.5 - 0.965) * BOL.H + Math.sin(t * 46) * 0.0025 * (u < 1 ? 1 : 0), 0.003))); manoPen.quaternion.copy(camera.quaternion); { const fu = eo(sg(t, T.p6i + 0.62, T.p6i + 0.74)); manoPen.position.add(V3(0.035 * fu, 0.0, 0.03 * fu)); }
+    manoPen.visible = true; manoPen.position.copy(boletaNueva.localToWorld(V3((-0.5 + (60 + u * 560) / 700) * BOL.W, (0.5 - 0.965) * BOL.H + Math.sin(t * 46) * 0.0025 * (u < 1 ? 1 : 0), 0.003))); manoPen.quaternion.copy(camera.quaternion); { const fu = eo(sg(t, T.p6i + 0.48, T.p6i + 0.62)); manoPen.position.add(V3(0.12 * fu, 0.0, 0.03 * fu)); if (fu >= 1) manoPen.visible = false; }
   }
   if (pa === "P6l") {
     // la boleta nueva cae adentro; la tapa

@@ -1,4 +1,4 @@
-[sin narrador Orus: el chiste va en burbujas (remate "La que vos digas, Walter." y remate del remate "¡Dos años! Anotalo, eh." con la boleta nueva igual de inútil), la fila de autos blancos, la lata de boletas engrasadas y la boleta "ALTERNADOR · W." sin fecha ni matrícula; la solución va en la interfaz recreada (el buscador por matrícula y el historial del auto en la tablet, la orden de trabajo nueva con repuesto, n.º de serie, foto, kilómetros y garantía, el panel "Garantías" y el comprobante que le llega a Walter al celular); voces por archivo en partes/*.txt, ver partes/voces.md · total estimado ~45,5 s · parte 1 0-19,5 · cartel 19,5-21,8 · parte 2 21,8-42,5 · cierre 42,5-45,5 (parte 2 + cierre = 23,7 s, 52 %)]
+[sin narrador Orus: el chiste va en burbujas (remate "La que vos digas, Walter." y remate del remate "¡Dos años! Anotalo, eh." con la boleta nueva igual de inútil), la fila de autos blancos, la lata de boletas engrasadas y la boleta "ALTERNADOR · W." sin fecha ni matrícula; la solución va en la interfaz recreada (el buscador por matrícula y el historial del auto en la tablet, la orden de trabajo nueva con repuesto, n.º de serie, foto, kilómetros y garantía, el panel "Garantías" y el comprobante que le llega a Walter al celular); voces por archivo en partes/*.txt, ver partes/voces.md · total 48,6 s · parte 1 0-21,4 · cartel 21,4-23,5 · parte 2 23,5-45,6 · cierre 45,6-48,6 (parte 2 + cierre = 25,1 s, 52 %; la interfaz desde 24,8)]
 [parte 1 · el problema · "Mecánica Óscar" (el taller de taller-presupuestos, taller-esta-pronto y taller-service) · el auto de Walter]
 [0-3,4 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba y el chip "Lunes, 8:30." · el hatchback blanco de Walter (SBC 4127) adentro del taller con el capó abierto · Walter, con la llave en la mano, señala adentro del capó; Óscar a su lado con el trapo · inserto chico del tablero: la luz roja de la batería prendida · inserto del vano motor: el alternador (cuerpo de aluminio con aletas, polea y correa) con una guía "Alternador"]
 WALTER: Óscar, esto me lo cambiaste vos. Hace dos meses.
@@ -24,11 +24,11 @@ WALTER: ¿Y este cuánto tiene de garantía?
 WALTER: ¡Dos años! Anotalo, eh.
 [inserto: la mano de Maxi escribe una boleta nueva: "ALTERNADOR · W. · 2 AÑOS (dijo él)" · la tira a la lata con las demás · Óscar la mira caer · tapa de la lata: clac · stinger]
 NARRADOR: Un historial más tarde.
-[cartel · 19,5-21,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un historial" / "por matrícula" / "más tarde…" (nunca "Scalerics") · toma nueva de Rasalgethi]
+[cartel · 19,5-21,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un" / "historial" / "más tarde…" (nunca "Scalerics") · toma nueva de Rasalgethi]
 [parte 2 · la solución · el mismo taller, el mismo lunes]
 [21,8-26,6 · Q1 · el mismo encuadre del cuadro 0, chip "Lunes, 8:30.", capó abierto, la luz roja · el mismo audio de P1]
 WALTER: Óscar, esto me lo cambiaste vos. Hace dos meses.
-[Óscar no pregunta nada: le señala la chapa del auto a Maxi · Maxi, con la tablet, teclea · inserto ≥ 60 % del cuadro: buscador "Matrícula: SBC 4127" → aparece "1 auto · Walter · Hatchback blanco · 5 trabajos" · rótulo "Buscás por matrícula: 2 segundos" (1,3 s)]
+[Óscar no pregunta nada: le señala la chapa del auto a Maxi · Maxi, con la tablet, teclea · inserto ≥ 60 % del cuadro: buscador "Matrícula: SBC 4127" → aparece "1 auto · Walter · Hatchback blanco · 3 trabajos" · rótulo "Buscás por matrícula: 2 segundos" (1,3 s)]
 MAXI: Blancos hay nueve. Con esta matrícula, uno.
 [26,6-31,0 · Q2 · push-in a la tablet, ≥ 70 % del cuadro: "Historial · SBC 4127 · Walter" con la orden desplegada: "15/09/2025 · Alternador nuevo 90 A · N.º de serie A-20931 · 131.200 km · Foto ✓ (miniatura del alternador puesto) · $ 8.900" y abajo, en rojo apagado, "Garantía del taller, 6 meses: venció el 15/03/2026" · Óscar gira la tablet hacia Walter]
 ÓSCAR: Fui yo, sí. Hace catorce meses.
@@ -41,8 +41,8 @@ WALTER: ¿Y este cuánto tiene de garantía?
 [vibra el celular de Walter · inserto ≥ 60 % del cuadro, chat genérico: "Mecánica Óscar · Comprobante · SBC 4127 · Alternador nuevo 90 A · 16/11/2026 · 148.900 km" con la foto y, en verde, "Garantía hasta el 16/05/2027 ✓" · Óscar se lo señala, media sonrisa]
 ÓSCAR: La que dice ahí, Walter.
 [Walter, con la misma buena fe]
-WALTER: ¿Dos años no?
+WALTER: ¿Dos años, no?
 ÓSCAR: Seis meses. Anotado.
-[al fondo, Maxi abre la lata de las boletas: ahora tiene bizcochos; saca uno]
+[en el cierre, Óscar tiene en la mano la lata, ahora con bizcochos]
 [cierre · 42,5-45,5 · Óscar a cámara, apoyado en el banco con la tablet en el atril y la lata de bizcochos al lado · tarjeta "Comentá" / "HISTORIAL" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · línea chica "El historial de cada auto, por matrícula · scalerics.com" (scalerics.com en verde)]
 ÓSCAR: Comentá HISTORIAL y te mando cómo funciona para tu taller.

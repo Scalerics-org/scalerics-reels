@@ -2,7 +2,7 @@
 //   - assets/tiempos3d.js: los beats (T), la duración, dónde termina la parte 1 y arranca la 2, las envolventes de las voces
 //     (bocas) y CORTE (el silencio interno de cada línea en dos tiempos)
 //   - compositions/*.html: la capa plana de arriba (TALLERES MECÁNICOS del cuadro 0, los chips de hora, el cartel "Un
-//     historial por matrícula más tarde…", "Comentá HISTORIAL" y la línea chica final); las burbujas y los rótulos son 3D
+//     historial más tarde…", "Comentá HISTORIAL" y la línea chica final); las burbujas y los rótulos son 3D
 //     pegados a la cámara (assets/tres.js)
 //   - index.html: fondo + cartel (debajo) + canvas 3D + escenas + una sola pista de audio premezclada
 //   - assets/audio/mezcla.wav: ambiente, música, SFX y voces mezclados con ffmpeg (techo por efecto)
@@ -20,8 +20,8 @@ const durWav = (f) => r2(Number(execSync(`ffprobe -v error -show_entries format=
 //   w1 Walter "Óscar, esto me lo cambiaste vos. Hace dos meses." (se reusa en Q1) · o2 Óscar "Maxi, ¿a este le cambiamos el
 //   alternador?" · m3 Maxi "¿Al blanco? Jefe, son todos blancos." · o4 Óscar "Alternador. W." · w5 Walter "¡Ese soy yo!" ·
 //   o6 Óscar "O Washington. O Wilson." · o7 Óscar "Cambiáselo, Maxi." · w8 Walter "¿Y este cuánto tiene de garantía?" (se
-//   reusa en Q5) · o9 Óscar "La que vos digas, Walter." · w10 Walter "¡Dos años! Anotalo, eh." · nar "Un historial por
-//   matrícula más tarde." · m12 Maxi "Blancos hay nueve. Con esta matrícula, uno." · o13 Óscar "Fui yo, sí. Hace catorce
+//   reusa en Q5) · o9 Óscar "La que vos digas, Walter." · w10 Walter "¡Dos años! Anotalo, eh." · nar "Un historial más
+//   tarde." · m12 Maxi "Blancos hay nueve. Con esta matrícula, uno." · o13 Óscar "Fui yo, sí. Hace catorce
 //   meses." · w14 Walter "¡Catorce! ¡Cómo pasa el tiempo!" · o15 Óscar "La que dice ahí, Walter." · w16 Walter "¿Dos años
 //   no?" · o17 Óscar "Seis meses. Anotado." · o18 Óscar "Comentá HISTORIAL y te mando cómo funciona para tu taller."
 const VOCES = ["w1", "o2", "m3", "o4", "w5", "o6", "o7", "w8", "o9", "w10", "m12", "o13", "w14", "o15", "w16", "o17", "o18"];
@@ -44,7 +44,7 @@ const corteVoz = (k, cual = "largo") => {
   const s = cual === "ultimo" ? L[L.length - 1] : cual === "primero" ? L[0] : L.reduce((m, x) => (x[1] - x[0] > m[1] - m[0] ? x : m));
   return r2(s[1] - 0.02);
 };
-const CORTE = Object.fromEntries(["w1", "m3", "o4", "o6", "w10", "m12", "o13", "w14", "o17"].map((k) => [k, corteVoz(k)]));
+const CORTE = Object.fromEntries(["w1", "m3", "o4", "o6", "w10", "m12", "o13", "w14", "o17"].map((k) => [k, corteVoz(k, k === "w1" || k === "o13" ? "ultimo" : "largo")]));
 // ---- parte 1 ----
 // P1 · cuadro 0, Lunes 8:30: el hatchback blanco de Walter con el capó abierto; Walter señala adentro: "Óscar, esto me lo
 // cambiaste vos. Hace dos meses." · la luz roja de la batería y la guía "Alternador"
@@ -63,7 +63,7 @@ T.p4 = r2(fin("o6") + 0.2); T.rotSin = r2(Math.min(T.o6 + CORTE.o6 - 0.1, T.p4 -
 // P4 · "Cambiáselo, Maxi." (el corte al montaje cae en "Maxi") · P4m el montaje del cambio: sale el alternador viejo, entra
 // el nuevo de su caja, la pistola neumática · rótulos "Alternador $ 6.800 + mano de obra $ 2.100" → "$ 8.900 · gratis"
 T.o7 = r2(T.p4 + 0.06); T.p4m = r2(T.o7 + 0.6);
-T.sale = r2(T.p4m + 0.28); T.entra = r2(T.p4m + 0.66); T.pistola = r2(T.p4m + 1.12); T.rotA = r2(T.p4m + 0.08); T.rotB = r2(T.p4m + 1.1);
+T.sale = r2(T.p4m + 0.28); T.entra = r2(T.p4m + 0.66); T.pistola = r2(T.p4m + 1.12); T.rotA = r2(T.p4m + 0.08); T.rotB = r2(T.p4m + 1.25);
 T.p5 = r2(T.p4m + 2.25);
 // P5 · el remate · Lunes 12:10, el capó cerrado: "¿Y este cuánto tiene de garantía?" / pausa / primer plano de Óscar (P5o):
 // "La que vos digas, Walter."
@@ -71,14 +71,14 @@ T.w8 = r2(T.p5 + 0.1); T.p5o = r2(fin("w8") + 0.2); T.o9 = r2(fin("w8") + 0.5);
 // P6 · el remate del remate: Walter, subiendo al auto: "¡Dos años!" · P6i la mano de Maxi anota la boleta nueva ("Anotalo,
 // eh.") · P6l la boleta cae en la lata, la tapa: clac
 T.p6 = r2(fin("o9") + 0.36); T.w10 = r2(T.p6 + 0.05); T.p6i = r2(T.w10 + CORTE.w10 - 0.04);
-T.p6l = r2(Math.max(fin("w10") + 0.06, T.p6i + 0.78)); T.cae = r2(T.p6l + 0.02); T.tapa = r2(T.p6l + 0.32);
+T.p6l = r2(Math.max(fin("w10") + 0.06, T.p6i + 1.0)); T.cae = r2(T.p6l + 0.02); T.tapa = r2(T.p6l + 0.32);
 const P1 = r2(T.p6l + 0.6);
 const P2 = r2(P1 + Math.max(2.08, LEN.nar + 0.1));
 // ---- parte 2 ----
 // Q1 · el mismo cuadro 0 (Maxi con la tablet): el mismo "Óscar, esto me lo cambiaste vos…"; Óscar le señala la chapa ·
 // Q1i el buscador (entra en "Hace dos meses."): "SBC 4127" → "1 auto" · Maxi: "Blancos hay nueve. Con esta matrícula, uno."
 T.q1 = P2; T.w1b = r2(P2 + 0.1); T.senalaChapa = r2(T.w1b + 0.55);
-T.q1i = r2(T.w1b + CORTE.w1 - 0.04); T.m12 = r2(fin("w1b") + 0.05);
+T.q1i = r2(T.w1b + 1.25); T.m12 = r2(fin("w1b") + 0.05);   // la solución entra antes: "Hace dos meses." suena sobre el buscador
 T.result = r2(T.m12 + CORTE.m12 - 0.12);
 T.teclas = [...Array(8)].map((_, i) => r2(T.q1i + 0.14 + (i * (T.result - 0.25 - T.q1i - 0.14)) / 7));
 T.rotQ1 = r2(T.result + 0.15);
@@ -88,13 +88,13 @@ T.o13 = r2(T.q2 + 0.08); T.q2w = r2(fin("o13") + 0.06); T.w14 = r2(T.q2w + 0.04)
 // Q3 · sin voz: el alternador nuevo puesto, la foto (destello) · Q3i la orden nueva se arma renglón por renglón; "$ 8.900 ·
 // gratis" se tacha → "$ 8.900 · cobrado ✓"
 T.q3 = r2(fin("w14") + 0.1); T.flash = r2(T.q3 + 0.38); T.q3i = r2(T.q3 + 0.6);
-T.filas = [0, 1, 2, 3, 4].map((i) => r2(T.q3i + 0.1 + i * 0.15)); T.tacha = r2(T.q3i + 0.9); T.cobrado = r2(T.q3i + 1.1); T.rotQ3 = r2(T.q3i + 0.12);
+T.filas = [0, 1, 2, 3, 4].map((i) => r2(T.q3i + 0.1 + i * 0.17)); T.tacha = r2(T.q3i + 1.0); T.cobrado = r2(T.q3i + 1.25); T.rotQ3 = r2(T.q3i + 0.12);
 // Q4 · sin voz: la tablet del banco, el panel "Garantías · noviembre"; el contador baja a $ 0
-T.q4 = r2(T.q3i + 1.9); T.cuenta = r2(T.q4 + 0.4); T.cuentaFin = r2(T.q4 + 0.95); T.rotQ4 = r2(T.q4 + 0.25);
+T.q4 = r2(T.q3i + 2.4); T.cuenta = r2(T.q4 + 0.45); T.cuentaFin = r2(T.q4 + 1.1); T.rotQ4 = r2(T.q4 + 0.25);
 // Q5 · el callback del remate · Lunes 12:10: el mismo "¿Y este cuánto tiene de garantía?" · vibra el celular · Q5i el
 // comprobante · Q5o "La que dice ahí, Walter." · Q5w "¿Dos años no?" / "Seis meses. Anotado."
-T.q5 = r2(T.q4 + 1.8); T.w8b = r2(T.q5 + 0.08); T.vibra = r2(fin("w8b") - 0.3);
-T.q5i = r2(fin("w8b") + 0.03); T.q5o = r2(T.q5i + 0.85); T.o15 = r2(T.q5o + 0.05);
+T.q5 = r2(T.q4 + 2.3); T.w8b = r2(T.q5 + 0.08); T.vibra = r2(fin("w8b") - 0.3);
+T.q5i = r2(fin("w8b") + 0.03); T.q5o = r2(T.q5i + 1.3); T.o15 = r2(T.q5o + 0.05);
 T.q5w = r2(fin("o15") + 0.18); T.w16 = r2(T.q5w + 0.04); T.o17 = r2(fin("w16") + 0.08);
 // C · Óscar a cámara delante del banco, con la tablet en el atril atrás y la lata (ahora de bizcochos) en la mano:
 // "Comentá HISTORIAL…"
@@ -348,7 +348,7 @@ s("bgm/pizzicato.wav", T.p6, 0, { desde: 2.0, dur: r2(P1 - T.p6 + 0.02), fi: 0.1
 s("sfx/puerta-auto.wav", T.p6 - 0.02, 0, { techo: -43 });
 s("sfx/llaves.wav", T.w10 + 0.05, 0, { techo: -47, dur: 0.5, fin: 0.15 });
 voz("w10", T.w10, -1);
-s("sfx/bsb-cinta.wav", T.p6i + 0.05, 0, { techo: -43, vel: 1.4, dur: 0.6, fin: 0.1 });   // la birome sobre el papel
+s("sfx/bsb-cinta.wav", T.p6i + 0.05, 0, { techo: -43, vel: 1.4, dur: 0.42, fin: 0.1 });   // la birome sobre el papel
 s("sfx/papel.wav", T.cae, 0, { techo: -41, dur: 0.4, fin: 0.1 });
 s("sfx/k-metal-click.wav", T.tapa, 0, { techo: -37 }); s("sfx/k-chapa-pesada.wav", T.tapa + 0.02, 0, { techo: -42, vel: 1.6 });
 // ---- cartel ----
@@ -377,7 +377,7 @@ voz("w14", T.w14, -1);
 // Q3 · la pistola, la foto, la orden nueva: un tic por renglón, el ding de "cobrado"
 whoosh(T.q3 - 0.05, -45);
 s("sfx/bsb-neumatica.wav", T.q3 - 0.2, 0, { desde: 0.25, dur: 0.5, fin: 0.15, techo: -44 });
-toque(T.flash, -41); s("sfx/k-metal-click.wav", T.flash + 0.03, 0, { techo: -45 });
+toque(T.flash, -43); s("sfx/k-metal-click.wav", T.flash + 0.03, 0, { techo: -45 });
 whoosh(T.q3i - 0.05, -46);
 T.filas.forEach((t) => tic(t, -49));
 s("sfx/glitch-1.mp3", T.tacha, 0, { desde: 0.2, techo: -46, dur: 0.2, fin: 0.06 });
@@ -385,7 +385,7 @@ ding(T.cobrado, -42); pop(T.rotQ3, -48);
 // Q4 · el panel: el contador baja, el ding en $ 0
 whoosh(T.q4 - 0.05, -45);
 for (const f of [0.2, 0.45, 0.7]) tic(r2(T.cuenta + (T.cuentaFin - T.cuenta) * f), -44);
-ding(T.cuentaFin, -38); pop(T.rotQ4, -44);
+ding(T.cuentaFin, -45); pop(T.rotQ4, -44);
 // Q5 · las llaves, el celular vibra, el comprobante; la lata de bizcochos
 s("sfx/k-chapa-pesada.wav", T.q5 - 0.04, 0, { techo: -40 });
 s("sfx/llaves.wav", T.w8b - 0.08, 0, { techo: -46, dur: 0.6, fin: 0.15 });
