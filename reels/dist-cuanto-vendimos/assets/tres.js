@@ -164,7 +164,7 @@ const OF_X0 = -2.8, OF_X1 = 2.8, OF_Z1 = 3.6, ALTO = 2.85;
 const VID0 = 0.0, PU0 = 0.78, PU1 = 1.62;             // vidrio desde VID0; la puerta entre PU0 y PU1
 const DESK = { x0: -1.0, x1: 0.8, z0: -1.32, z1: -0.5, y: 0.76 };
 const RUB = { x: 0.12, z: -1.72 };                    // Rubén sentado detrás del escritorio
-const MON = { x: -0.66, z: -1.18, ry: 0.42, W: 0.9, H: 0.63 };
+const MON = { x: -0.4, z: -1.22, ry: 0.42, W: 0.9, H: 0.63 };   // (r3) al alcance de la mano de Rubén
 const CALE = { x: -1.32, y: 2.02, W: 0.56, H: 0.72 };   // (ronda 1) detrás del monitor, entero en Q5
 const DESC = { z1: -3.3 };                            // el descanso de la escalera (del vidrio a z1)
 const ESCA = { x0: 0.5, x1: 1.9, n: 14, sube: 3.2 / 14, pisada: 0.27 };
@@ -908,7 +908,7 @@ function dibujarCelG(t) {
   x.fillStyle = ok ? "#2f7a0a" : "#6a6e78"; x.font = F(800, 44); x.fillText(ok ? "Agregado ✓" : "Tocá para agregar", 56, 484);
   // el pedido con el total
   x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(28, 570, w - 56, 170, 30); x.fill();
-  x.fillStyle = "#efeee5"; x.font = F(800, 46); x.fillText("Tu pedido", 54, 620); x.textAlign = "right"; x.font = F(800, 44); x.fillText(ok ? "4 productos" : "3 productos", w - 54, 696); x.textAlign = "left";
+  x.fillStyle = "#efeee5"; x.font = F(800, 46); x.fillText("Tu pedido", 54, 620); x.textAlign = "right"; x.font = F(800, 44); x.fillText(ok ? "4 productos" : "3 productos", w - 54, 620); x.textAlign = "left";
   x.fillStyle = "#5ce611"; x.font = F(900, 64); x.fillText("$ " + fmt(ok ? NOV.g : NOV.g - 8400), 54, 696);
   if (!ok) boton(x, 28, 770, w - 56, 190, "Agregar y enviar", toq, 64);
   else hecho(x, 28, 770, w - 56, 190, "Enviado", "Rotisería Graciela");
@@ -1234,6 +1234,7 @@ function renderAt(tIn) {
   hojas[0].parent.visible = !(pa === "P1" || pa === "P4" || pa === "Q2" || pa === "Q4w" || pa === "P2"); reloj.visible = pa !== "P2"; carpeta.visible = true; lampara.visible = noche; termo.visible = true; calc.visible = true; tecG.visible = true; sillaP.visible = true; sillaN.visible = false; cintaN.visible = noche; lampara.userData.foco.visible = noche;
   ponerReloj(noche ? 21 : 9, noche ? 40 : parte2 && t >= T.q4 ? 3 : 0);
   // el monitor: hacia Rubén; en P2 lo gira hacia Patricia; de noche y en la parte 2 queda hacia Rubén
+  if (pa === "P2") monitor.position.set(MON.x, DESK.y, MON.z); else monitor.position.set(-0.66, DESK.y, -1.18);   // (r3) cerca de Rubén solo cuando lo gira
   { const k = pa === "P2" ? eio(sg(t, T.gira, T.gira + 0.45)) : !parte2 && t >= T.p3 && t < T.noche ? 1 : 0; monitor.rotation.y = lerp(Math.PI, 0.62, k); }
   let pr = null, pp = null, pn = null;
   if (lugar === "ofi") {
@@ -1271,11 +1272,11 @@ function renderAt(tIn) {
     const c = monitor.localToWorld(monitor.userData.centro.clone().add(V3(ox, oy, 0)));
     const n = V3(0, 0, 1).transformDirection(monitor.matrixWorld), up = V3(0, 1, 0);
     const pcam = c.clone().addScaledVector(n, d).add(V3(0, sube, 0));
-    if (t < T.gira + 0.2) ponerCam([lerp(0.9, 0.7, eio(sg(t, T.p2, T.gira + 0.2))), 1.45, lerp(0.55, 0.35, eio(sg(t, T.p2, T.gira + 0.2))), -0.2, 1.1, -1.4, 46], t, true);
-    else { const u2 = eio(sg(t, T.gira + 0.2, T.gira + 0.5)), f = lerpV([0.12, 1.42, 0.1], [pcam.x, pcam.y, pcam.z], u2), m = lerpV([-0.5, 1.05, -1.0], [c.x, c.y, c.z], u2); ponerCam([...f, ...m, 40], t, true); }
+    if (t < T.gira + 0.47) ponerCam([lerp(0.9, 0.7, eio(sg(t, T.p2, T.gira + 0.47))), 1.45, lerp(0.55, 0.35, eio(sg(t, T.p2, T.gira + 0.47))), -0.2, 1.1, -1.4, 46], t, true);
+    else { ponerCam([pcam.x, pcam.y, pcam.z, c.x, c.y, c.z, 40], t, true); camera.up.copy(up); camera.lookAt(c); }   // (r3) corte directo
     sillaP.visible = false;
-    patricia.raiz.visible = false; birome.visible = false; if (t >= T.gira + 0.2) { ruben.raiz.visible = false; mate.visible = false; }
-    if (t < T.gira + 0.2) { ruben.raiz.visible = true; ponerMate(0, pr); monitor.updateMatrixWorld(true); pr.manoD = aCuerpo(ruben, monitor.localToWorld(V3(-MON.W / 2 - 0.01, 0.28, -0.02))); pr.codoD = [-1, -0.5, 0.2]; ruben.poner(pr); }
+    patricia.raiz.visible = false; birome.visible = false; if (t >= T.gira + 0.47) { ruben.raiz.visible = false; mate.visible = false; }
+    if (t < T.gira + 0.47) { ruben.raiz.visible = true; ponerMate(0, pr); monitor.updateMatrixWorld(true); const ea = monitor.localToWorld(V3(-MON.W / 2 - 0.01, 0.3, 0)), eb = monitor.localToWorld(V3(MON.W / 2 + 0.01, 0.3, 0)), hom = ruben.cuerpo.localToWorld(V3(-0.215, 0.44, 0)); pr.manoD = aCuerpo(ruben, ea.distanceTo(hom) < eb.distanceTo(hom) ? ea : eb); pr.codoD = [-1, -0.5, 0.2]; ruben.poner(pr); }
     // el cuaderno de Nico cae sobre el teclado; el celular de Javi vibra al lado
     // el cuaderno de Nico cae delante del monitor y el celular de Javi (apoyado) vibra con los pedidos sin cargar
     monitor.updateMatrixWorld(true); const qm = monitor.getWorldQuaternion(new THREE.Quaternion());
@@ -1352,7 +1353,7 @@ function renderAt(tIn) {
     if (pa === "P1b") di("pa3", patricia, T.pa3, T.p2);
     if (pa === "P2") {
       const k = t < T.w2 ? "r4a" : t < T.w3 ? "r4b" : "r4c";
-      if (t >= T.r4 - 0.04 && t < T.rot570) ponerGlobo(GL[k], 540, 300, k === "r4a" ? ent(T.r4 - 0.04) : 1, null, 1);
+      if (t >= T.r4 - 0.04 && t < T.rot570) ponerGlobo(GL[k], 540, 1180, k === "r4a" ? ent(T.r4 - 0.04) : 1, null, 1);
       if (t >= T.rot570) rot("dif", T.rot570, 540, 250);
     }
     if (pa === "P3") di("pa5", patricia, T.pa5, T.p3r);

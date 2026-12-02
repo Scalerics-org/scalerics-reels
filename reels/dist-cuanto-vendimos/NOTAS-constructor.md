@@ -93,3 +93,13 @@ depósito. Sin SFX nuevos (todo de assets/sfx). No hay sonido de pava silbando (
   scalerics.com entran (con su pop) en las pausas de r12; "Comentá" arranca sobre Nico (corte J) → cierre 2,97 s; papel
   antes de "Perfecto"; stinger 0,25 s antes del narrador; pa3 +3 dB en 4-8 kHz. -14,0 LUFS · LRA 10,1 · voz-resto mín.
   +14,4 · paso10 con LRA=20 → "normalization_type": "linear".
+
+## Ronda 3 (retoque final sobre renders/revision-r3.mp4) · 46,3 s, tiempos sin cambios
+Monitor: en P2 se acerca a Rubén (-0,4/-1,22) y su mano agarra el canto más cercano mientras gira (de π a 0,62); la apertura
+dura hasta que termina el giro y corta directo a la primera columna (sin mano delante de las planillas). Columnas con su
+encabezado y "Tres ocho…" abajo. Plano de las tres: celular de Javi y cuaderno sobre el escritorio adelante, rótulo más
+chico arriba. Pestañas del panel en dos renglones de 40 px; el dedo toca cada chip (tocaEn2 ahora respeta la escala del
+celular). Q2s: la mano de Rubén sobre el celular, se mueven juntos. Textos ≥ 44 px (catálogo, "sin cargar", notificación
+de Patricia grande sobre navy). Bombilla del mate más corta y al costado (en el sorbo gira y llega a la boca). Pava de acero
+claro. ✓ del formulario a la derecha. Portada: Patricia de frente sin Rubén delante (PORTADA=1). gen.mjs: el techo por
+efecto se respeta hasta -35 (TECHO_MAX) y la cama hace un duck corto (0,3) en cada ✓/ding.
