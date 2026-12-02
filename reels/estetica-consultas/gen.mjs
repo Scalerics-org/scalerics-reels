@@ -55,7 +55,7 @@ T.q1 = P2; T.prende = r2(P2 + 0.3); T.q1i = r2(P2 + 0.85);
 T.mS = r2(T.q1i + 0.05); T.resp = r2(T.q1i + 0.4); T.rotAg = r2(T.q1i + 0.6); T.tocaH = r2(T.q1i + 1.55); T.sena = r2(T.q1i + 1.75);
 T.tocaP = r2(T.q1i + 2.1); T.paga = r2(T.q1i + 2.3);
 T.q1b = 1e6; T.prende2 = 1e6;
-T.q1j = r2(T.q1i + 2.95); T.filas = [0, 1, 2, 3].map((i) => r2(T.q1j + 0.1 + i * 0.25));
+T.q1j = r2(T.q1i + 2.95); T.filas = [0, 1, 2, 3].map((i) => r2(T.q1j - 0.04 + i * 0.25));
 T.q1k = r2(T.q1j + 1.4); T.bloques = [...Array(9)].map((_, i) => r2(T.q1k + 0.1 + i * 0.09)); T.rotSena = r2(T.q1k + 0.25);
 // Q2 · lunes 17:40, el mismo cuadro 0: "Lore, ¿arrancamos?" (el mismo audio) · "Ya arrancamos." (Lorena ya está con el
 // microcepillo) · la tablet del carrito: Contestó 14 · Reservó 9 · Para vos (1) · la consulta delicada
