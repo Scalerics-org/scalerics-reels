@@ -726,10 +726,10 @@ function crearGlobo(lineas, px = 80, { cab = null, minW = 0 } = {}) {
   });
 }
 // el rótulo: caja navy, texto crema (o rojo apagado / verde), borde crema
-function crearRotulo(lineas, px = 50, { fondo = "#16243d", borde = C.cr } = {}) {
+function crearRotulo(lineas, px = 50, { fondo = "#16243d", borde = C.cr, minW = 0 } = {}) {
   const med = document.createElement("canvas").getContext("2d");
   const ancho = Math.max(...lineas.map(([l, , p]) => { med.font = F(800, p ?? px); return med.measureText(l).width; }));
-  const H = Math.round(lineas.reduce((a, [, , p]) => a + (p ?? px) * 1.25, 0) + px * 0.6), Wg = Math.round(ancho + px * 1.0);
+  const H = Math.round(lineas.reduce((a, [, , p]) => a + (p ?? px) * 1.25, 0) + px * 0.6), Wg = Math.max(minW, Math.round(ancho + px * 1.0));
   return crearTarjeta(Wg, H, (x, w) => {
     let y = px * 0.3; x.textAlign = "center"; x.textBaseline = "middle";
     for (const [l, color, p] of lineas) { const q = p ?? px; x.font = F(800, q); x.fillStyle = color ?? "#efeee5"; x.fillText(l, w / 2, y + q * 0.62); y += q * 1.25; }
@@ -816,14 +816,14 @@ const GL = {
   d5: crearGlobo(["[Tres] de treinta mil."], 66, { cab: CD }),
   s6: crearGlobo(["¿Y cuál es la", "de [Agustina?]"], 72),
   d6: crearGlobo(["[Esta.]"], 104, { cab: CD, minW: 480 }),
-  d7: crearGlobo(["Ni los [llamé.]"], 72, { cab: CD }),
+  d7: crearGlobo(["Ni los [llamé.]"], 62, { cab: CD }),
   al4: crearGlobo(["Silvana,", "[me depositaste.]"], 76, { cab: ALT }),
   s7: crearGlobo(["¿[Dos] veces?"], 92),
   al5a: crearGlobo(["Una."], 76, { cab: ALT, minW: 800 }),
   al5: crearGlobo(["Una.", "[Con nombre y todo.]"], 76, { cab: ALT, minW: 800 }),
 };
 const ROT = {
-  rod: crearRotulo([["¿Rodríguez? No hay ningún", null, 50], ["inquilino Rodríguez", "#c7655b", 50]], 50),
+  rod: crearRotulo([["¿Rodríguez? No hay ningún", null, 50], ["inquilino Rodríguez", "#c7655b", 50]], 50, { minW: 960 }),   // (r3) de borde a borde: ya no asoman cifras cortadas
   horas: crearRotulo([["46 alquileres · del 1 al 10", null, 48], ["18 horas buscando quién pagó", "#e0857b", 48]], 48),
   dos: crearRotulo([["Depositado dos veces", null, 56], ["$ 25.800 de más", "#e0857b", 72]], 56),
   dia1: crearRotulo([["El día 1 le llega solo", null, 52], ["a cada inquilino", "#5ce611", 52]], 52),
@@ -987,7 +987,7 @@ function poseSilvanaOf(t) {
   const papelI = aCuerpo(silvana, V3(0.15, TIRA_TOP.y - 0.035, TIRA_TOP.z + 0.01)), papelD = aCuerpo(silvana, V3(-0.15, TIRA_TOP.y - 0.035, TIRA_TOP.z + 0.01));
   telS.updateMatrixWorld(true);
   const enTel = (k) => aCuerpo(silvana, telS.userData.piv.localToWorld(V3(0, telS.userData.H * k, 0.045)));
-  const CEL_I = [0.08, 0.4, 0.36], CEL_D = [-0.08, 0.4, 0.36];
+  const CEL_I = [0.08, 0.31, 0.38], CEL_D = [-0.08, 0.31, 0.38];   // (r3) el celular a la altura del pecho (tapaba la boca)
   if (t < P1) {
     pr.cabeza = { giro: lerp(0.2, -0.75, hd), asiente: lerp(0.12, 0.03, hd), ladea: 0.03 };
     Object.assign(pr, { ojos: { abiertos: 1, x: lerp(0.35, -0.5, hd), y: lerp(-0.35, 0, hd), tension: 0.1 }, cejas: { alto: 0.4, ang: 0.4 }, boca: { sonrisa: -0.12, abierta: 0, ancho: 0.95 } });
@@ -1161,7 +1161,7 @@ function renderAt(tIn) {
   if (portada) ponerCam([0.0, 1.2, 2.85, 0.0, 0.72, 0.3, 50], t, true);
   if (pa === "P2i") {
     // la zambullida al extracto: la hoja llena el ancho seguro; el texto, derecho
-    const { v, up } = vistaPantalla(hojaIns, V3(0, 0, 0), V3(0, 0, 1), 0.56, 1.066, 40, 0.0);
+    const { v, up } = vistaPantalla(hojaIns, V3(0, 0, 0), V3(0, 0, 1), 0.56, 1.066, 40, 0.026);   // (r3) dy: el título "EXTRACTO DE CUENTA" con aire arriba
     const k = eo(sg(t, T.p2i, T.p2i + 0.4)), v2 = v.slice(); for (const j of [0, 1, 2]) v2[j] += (v[j] - v[j + 3]) * (0.22 * (1 - k) - 0.03 * sg(t, T.p2i, T.p3));
     ponerVista(v2, v2, 0, up, up);
   }
@@ -1172,7 +1172,7 @@ function renderAt(tIn) {
     ponerVista(v2, v2, 0, up, up);
   }
   if (INS_MON.includes(pa)) {
-    const llena = pa === "Q3" ? lerp(0.7, 0.73, eio(sg(t, T.q3, T.q4))) : 0.74;   // (r2) más chico: el chip "Día 9." ya no pisa el marco
+    const llena = pa === "Q3" ? lerp(0.68, 0.7, eio(sg(t, T.q3, T.q4))) : 0.74;   // (r2) más chico: el chip "Día 9." ya no pisa el marco
     const { v, up } = vistaPantalla(monitor, monitor.userData.centro, V3(0, 0, 1), MON.H, llena, 40, 0.0);
     const t0 = pl[1], k = eo(sg(t, t0, t0 + 0.5)), v2 = v.slice(); for (const j of [0, 1, 2]) v2[j] += (v[j] - v[j + 3]) * (pa === "Q3" ? 0 : 0.06) * (1 - k);
     ponerVista(v2, v2, 0, up, up);
@@ -1209,7 +1209,7 @@ function tarjetas(t, pa) {
   if (pa === "P2" && vivo(T.s2, LEN.s2)) hablar(GL.s2, silvana, ent(T.s2 - 0.04), 2, 60, 200);
   if (pa === "P2i") {
     if (vivo(T.d1, LEN.d1)) { const g = t < T.sinNombre ? GL.d1a : GL.d1; ponerGlobo(g, 540, 1650, t < T.sinNombre ? ent(T.d1 - 0.04) : 1, null, 2); }
-    if (t >= T.rod) { const [rx, ry] = objPx(hojaIns, V3(-0.02, -0.28 + (2370 - 1260) * (0.56 / 2370), 0.001)); ponerGlobo(ROT.rod, 500, 1330, ent(T.rod), null, 3); ponerGuia(GUIAS[0], 420, 1250, rx, ry + 30, sg(t, T.rod, T.rod + 0.2)); }
+    if (t >= T.rod) { const [rx, ry] = objPx(hojaIns, V3(-0.02, -0.28 + (2370 - 1260) * (0.56 / 2370), 0.001)); ponerGlobo(ROT.rod, 540, 1360, ent(T.rod), null, 3); ponerGuia(GUIAS[0], 420, 1282, rx, ry + 30, sg(t, T.rod, T.rod + 0.2)); }
   }
   if (pa === "P3") {
     if (vivo(T.s3, LEN.s3)) hablar(GL.s3, silvana, ent(T.s3 - 0.04), 2, 60, 200);
@@ -1236,10 +1236,10 @@ function tarjetas(t, pa) {
   if (pa === "Q2i" && vivo(T.d5, LEN.d5)) ponerGlobo(GL.d5, 540, 1740, ent(T.d5 - 0.04), null, 2);
   if (pa === "Q2b" && vivo(T.s6, LEN.s6)) hablar(GL.s6, silvana, ent(T.s6 - 0.04), 2, 0, 160);
   if (pa === "Q2c") {
-    if (vivo(T.d6, LEN.d6 + 0.45)) ponerGlobo(GL.d6, 760, 1080, ent(T.d6 - 0.04), [620, 600], 2);   /* (r2) sobre el renglón de $ 22.000 (antes tapaba Sosa y Bruno) */
+    if (vivo(T.d6, LEN.d6 + 0.45)) ponerGlobo(GL.d6, 760, 1080, ent(T.d6 - 0.04), null, 2);   /* (r3) sin cola: apuntaba a Bruno; el renglón de Agustina es el que se agranda con borde verde */   /* (r2) sobre el renglón de $ 22.000 (antes tapaba Sosa y Bruno) */
     if (t >= T.rotRef) ponerGlobo(ROT.ref, 540, 1740, ent(T.rotRef), null, 3);
   }
-  if (pa === "Q3" && vivo(T.d7, LEN.d7 + 0.25)) ponerGlobo(GL.d7, 690, 300, ent(T.d7 - 0.04), null, 4);   /* (r2) */
+  if (pa === "Q3" && vivo(T.d7, LEN.d7 + 0.25)) ponerGlobo(GL.d7, 740, 168, ent(T.d7 - 0.04), null, 4);   /* (r3) sobre el ladrillo, arriba del monitor (tapaba el título) */   /* (r2) */
   if (pa === "Q3") {
     if (t >= T.burb && t < T.rotRec) ponerGlobo(BURB, 540, 1730, ent(T.burb), null, 2);
     if (t >= T.rotRec) ponerGlobo(ROT.rec, 540, 1760, ent(T.rotRec), null, 3);

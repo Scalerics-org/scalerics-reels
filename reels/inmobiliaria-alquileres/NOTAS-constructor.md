@@ -224,3 +224,25 @@ Render r2: 557 s (9,3 min, un solo render). Paso 10: -14,0 LUFS, true peak -6,3 
 voz − resto mínimo +15,7 LU (ventanas pareadas); medir-sfx.py: máximo sin voz -31,7. check: 0 errores. Verificado sobre el
 MP4 final: 4,5 · 4,6 · 13,77 · 14,0 · 14,3 · 28,3 · 30,9 · 33,9 · 34,5 · 35,19 · 35,25 · 36,79 · 36,83 · 37,0 · 37,2 ·
 43,4 · 44,0 · 46,5. Portada regenerada (la silla de Diego ya no es un bloque negro).
+
+## Retoque r3 (02-12)
+**Duración: 46,30 s** · parte 1 0-20,80 · cartel 20,80-23,05 · parte 2 + cierre 23,05-46,30 (50,2 %) · Z 43,25-46,30
+(3,05 s). Los tiempos se corrieron ~0,02 s por voz (el recorte de 22 ms al principio de cada una); las pausas de comedia
+se miden desde el final de la voz y no cambian.
+- Arte ALTA (cola de "Esta." al renglón de Bruno): "Esta." sin cola (en off, sobre el renglón de $ 22.000); el renglón de
+  Agustina es el que se agranda con borde verde y los demás se apagan.
+- Arte MEDIA ("Ni los llamé." tapando el título): la burbuja va sobre el ladrillo, arriba del monitor (y ~70-270), con el
+  monitor un poco más chico en Q3 (0,68 → 0,70); la voz entra a día 9 + 0,55 s, cuando el contador llega a 45. guion.txt
+  corregido.
+- Sonido MEDIA (clics): de raíz en `rec()` de procesar.sh: `atrim=start=0.022` después del primer silenceremove (saca la
+  muestra en cero de los 20 ms). El segundo silenceremove (el del final) deja otra a 0,1 s del final; esa y las pocas que
+  traen las tomas de Gemini las interpola `partes/reparar.py` (muestra suelta < 20 % de dos vecinas > 300 del mismo
+  signo). Verificado: 0 en todos los assets/voice/*.wav y 0 en stem-voz.wav con el criterio del revisor (vecinas > 800).
+- Bajas: pasos de Agustina −4 dB y el whoosh de Q1b −2 dB (pisaban "Pagado") · celular a la altura del pecho en P4 (ya no
+  delante de la boca) · push-in del extracto con aire arriba ("EXTRACTO DE CUENTA" ~90 px más abajo) · rótulo "¿Rodríguez?"
+  de borde a borde (ya no asoman cifras cortadas).
+Render r3: 580 s (un solo render). Paso 10: -14,0 LUFS, true peak -6,3 dBTP, pico de muestra -5,6 dBFS. medir.py: voz −
+resto mínimo +9,0 LU; medir-sfx.py: máximo sin voz -31,7. check: 0 errores. Verificado en el MP4 final: 4,9 · 6,3 · 9,40 ·
+9,55 · 26,3 · 30,7 · 31,5 · 33,8 · 34,5. Queda: en los primeros ~0,15 s de P4 (9,34-9,50) el celular todavía sube desde
+las manos a la altura de la cara antes de bajar al pecho (antes eran 9,53-9,70 tapando la boca con la burbuja puesta).
+Portada sin cambios (el cuadro 0 no cambió).

@@ -76,7 +76,7 @@ T.q2c = r2(T.s6 + LEN.s6 + 0.05); T.d6 = r2(T.q2c + 0.18); T.esta = r2(T.d6 + 0.
 // Q3 · día 5 → día 9, sin voz: recordatorios, 41 → 45 de 46
 T.q3 = r2(T.d6 + LEN.d6 + 0.8);
 T.rec = [0, 1, 2, 3, 4].map((i) => r2(T.q3 + 0.3 + i * 0.12)); T.burb = r2(T.q3 + 0.45); T.dia9 = r2(T.q3 + 1.3); T.rotRec = r2(T.dia9 - 0.12); T.cuenta2 = [r2(T.dia9 + 0.1), r2(T.dia9 + 0.6)]; T.llamar = r2(T.dia9 + 0.65);
-T.d7 = r2(T.dia9 + 0.12);   // (r2) Diego: "Ni los llamé." (el tramo de Q3-Q4a quedaba 5,9 s sin voz)
+T.d7 = r2(T.dia9 + 0.55);   // (r3) entra con el contador ya en 45 · (r2) Diego: "Ni los llamé." (el tramo de Q3-Q4a quedaba 5,9 s sin voz)
 // Q4 · día 10: la liquidación; don Alberto: "Silvana, me depositaste." / "¿Dos veces?" / "Una. Con nombre y todo."
 T.q4 = r2(T.q3 + 3.0);   // (r2) +0,15: "Ni los llamé." y el 50 %   // (r1) el "1 para llamar" se lee (antes 0,35 s)
 T.liq = [0.1, 0.26, 0.42, 0.64, 0.84].map((d) => r2(T.q4 + d)); T.rotLiq = r2(T.q4 + 0.78);   // (r2) Q4a 1,6 s (antes 1,85)
@@ -355,9 +355,9 @@ s("sfx/k-metal-click.wav", P2 + 0.02, 0, { techo: -42 });
 vibra(T.vibA, -36, 0.4); noti(T.vibA + 0.06, -36);
 s("sfx/whoosh-short.mp3", T.q1i - 0.06, 0, { techo: -44 });
 pop(T.rotQ1, -40); toque(T.toca, -33); ding(T.pago, -34);   // (r1) más arriba: el tramo no tiene voz
-s("sfx/whoosh-short.mp3", T.q1b - 0.04, 0, { techo: -48 });
+s("sfx/whoosh-short.mp3", T.q1b - 0.04, 0, { techo: -50 });
 voz("a1", T.a1);
-pasos(T.a1 + LEN.a1 - 0.2, T.q2 + 0.05, 3, -42);
+pasos(T.a1 + LEN.a1 - 0.2, T.q2 + 0.05, 3, -46);   // (r3) -4 dB: pisaban "Pagado"
 // Q2 · la oficina; el panel: tics del contador, un pop + ding suave por renglón; "Esta."
 amb(T.q2, DUR, 2, -54);
 s("sfx/whoosh-short.mp3", T.q2 - 0.05, 0, { techo: -46 });

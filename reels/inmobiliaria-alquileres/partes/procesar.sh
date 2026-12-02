@@ -3,7 +3,9 @@
 cd "$(dirname "$0")/.."
 mkdir -p assets/voice partes/tmp
 TEL="highpass=f=300,lowpass=f=3400,acompressor=threshold=-24dB:ratio=3:attack=5:release=80"   # (r1) sin el -2 dB: don Alberto quedaba 4-6 LU abajo   # don Alberto por el altavoz del celular
-rec() { ffmpeg -loglevel error -y -i partes/tomas/$1.wav -af "silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.1,areverse" -ar 48000 -ac 1 partes/tmp/r-$1.wav; }
+# (r3) atrim después del primer silenceremove: cada silenceremove deja una muestra en cero donde termina el silencio que guarda
+# (a los 20 ms del principio: el clic; la del final, a 0,1 s, la interpola reparar.py)
+rec() { ffmpeg -loglevel error -y -i partes/tomas/$1.wav -af "silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.02,atrim=start=0.022,asetpts=PTS-STARTPTS,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.1,areverse" -ar 48000 -ac 1 partes/tmp/r-$1.wav; }
 # (r2) fundido de entrada de 25 ms (el de 8 ms no tapaba la muestra en cero de los 20 ms) (el silenceremove dejaba una muestra en cero a los 20 ms: un clic) y de salida de FO s
 v() { rec $1; ffmpeg -loglevel error -y -i partes/tmp/r-$1.wav -af "${3:-anull},afade=t=in:d=0.025,areverse,afade=t=in:d=${FO:-0.03},areverse" -ar 48000 -ac 1 assets/voice/$2.wav; }
 v 01-alberto-b   al1 "atempo=1.15,$TEL"   # don Alberto (Charon) "Silvana, ¿me depositaste?"
@@ -44,6 +46,7 @@ f=assets/voice/s8.wav
 read -r fin dur <<< "$(ffmpeg -hide_banner -nostats -i $f -af silencedetect=noise=-34dB:d=0.25 -f null - 2>&1 | grep -o 'silence_end: [0-9.]* | silence_duration: [0-9.]*' | awk '{ print $2, $5; exit }')"
 a=$(python3 -c "print(round($fin - $dur + 0.05, 3))"); b=$(python3 -c "print(round($fin - 0.05, 3))")
 ffmpeg -loglevel error -y -i $f -filter_complex "[0]atrim=0:$a,afade=t=out:st=$(python3 -c "print($a - 0.03)"):d=0.03[x];[0]atrim=start=$b,asetpts=PTS-STARTPTS,atempo=1.08,afade=t=in:d=0.03[y];[x][y]concat=n=2:v=0:a=1" -ar 48000 -ac 1 partes/tmp/s8.wav && mv partes/tmp/s8.wav $f
+python3 partes/reparar.py assets/voice/*.wav   # (r3) muestras sueltas en cero que traen algunas tomas
 # tiempos por palabra de las que usa la escena y la pausa interna (silencedetect) de las de dos tiempos
 for k in s8:23-silvana; do
   node ../../herramientas/tiempos.mjs assets/voice/${k%%:*}.wav partes/${k#*:}.txt assets/voice/palabras-${k%%:*}.json 2>&1 | grep -i "oyó" | sed "s/^/${k%%:*} /"
