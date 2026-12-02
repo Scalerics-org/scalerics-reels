@@ -291,7 +291,7 @@
 ## En curso
 <!-- corrida-activa: 2026-12-02T03:12 -->
 - 02-12 · `dist-cuanto-vendimos` · Distribuidoras · Sistema a medida (panel de ventas en el celular: cuánto se vendió hoy, en el mes, por vendedor, por cliente y por producto, sin juntar Excels) · Línea "ANTES QUE TODO", completo con Rubén: 1 de diciembre, el banco (Patricia) o el contador pregunta "¿cuánto vendieron en noviembre?" y nadie sabe: tres Excels, los pedidos de los vendedores, el cuaderno · Cierre: Comentá VENTAS
-- 02-12 · `estetica-consultas` · Centros de estética · Agente de IA (contesta al instante por WhatsApp e Instagram con precios, promos y horarios reales, muestra los huecos de la agenda y reserva con seña; le pasa a la dueña lo delicado) · Línea "ANTES QUE TODO", completo con Lorena y Vale: la noche del domingo entran consultas "¿precio del láser?" que Lorena contesta el lunes a la tarde, y esas clientas ya reservaron en otro centro · Cierre: Comentá CONSULTAS
+- 02-12 · `estetica-consultas` · Centros de estética · Agente de IA (contesta al instante por WhatsApp e Instagram con precios, promos y horarios reales, muestra los huecos de la agenda y reserva con seña; le pasa a la dueña lo delicado) · Línea "ANTES QUE TODO", completo con Lorena y Vale: la noche del domingo entran consultas "¿precio del láser?" que Lorena contesta el lunes a la tarde, y esas clientas ya reservaron en otro centro · Cierre: Comentá RESERVAS
 
 
 
