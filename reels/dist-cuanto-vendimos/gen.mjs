@@ -74,9 +74,9 @@ T.q3 = r2(T.esc1 + 0.55 + 0.45); T.tab1 = r2(T.q3 + 0.3); T.tab2 = r2(T.tab1 + 0
 // Q4 · "Perfecto. Ahora octubre." (el mismo audio) · Q4i Últimos 12 meses · Enviar · Q4w le llega a Patricia; "Te mandé el
 // año. Nico: apagá la pava."
 T.q4 = r2(T.tab4 + 0.95); T.pa7b = r2(T.q4 + 0.1); T.q4i = r2(fin("pa7b") + 0.08); T.enviar = r2(T.q4i + 0.5); T.enviado = r2(T.enviar + 0.1);
-T.q4w = r2(T.enviado + 0.45); T.dingP = r2(T.q4w + 0.15); T.r11 = r2(T.q4w + 0.3); T.q4n = r2(T.r11 + CORTE.r11 - 0.12);
+T.q4w = r2(T.enviado + 0.45); T.dingP = r2(T.q4w + 0.15); T.r11 = r2(T.q4w + 0.3); T.q4n = r2(T.r11 + CORTE.r11 - 0.12); T.q4p = r2(T.r11 + LEN.r11 - 0.05);
 // C · Rubén a cámara
-T.c = r2(fin("r11") + 0.25); T.r12 = r2(T.c + 0.05);
+T.c = r2(T.q4p + 0.8); T.r12 = r2(T.c + 0.05);   // (r1) Q4p: Nico con la pava, 0,8 s
 const PAL12 = JSON.parse(fs.readFileSync("assets/voice/palabras-r12.json", "utf8"));
 T.palabra = r2(T.r12 + (PAL12[1]?.start ?? 0.4) + 0.02);   // "VENTAS"
 const DUR = Math.ceil((Math.ceil((T.r12 + LEN.r12 + 0.15) * 30) / 30) * 1e4) / 1e4;   // (r1) tarjeta de cierre ≤ 3 s
@@ -352,7 +352,7 @@ voz("pa7", T.pa7b, -1);
 pop(T.q4i + 0.2, -44); toque(T.enviar, -40); whoosh(T.enviado, -43); ding(T.enviado + 0.12, -42);
 noti(T.dingP + 0.05, -40);
 voz("r11", T.r11, -1);
-pasos(T.r11 + CORTE.r11 + 0.45, T.c - 0.05, -35, 0.32);
+pasos(T.q4p + 0.35, T.c - 0.05, -35, 0.32);
 // C: Rubén a cámara
 whoosh(T.c - 0.08, -47);
 voz("r12", T.r12, -1);
