@@ -74,3 +74,35 @@ cajón con pasabajos 1400 Hz. medir.py: mínimo +12,9 LU voz sobre el resto. Mez
 - La foto de Jimena: los ojos miran un poco distinto (paralaje del render cercano).
 - El STT oye "arrancamos" en "Ya arrancamos." (las 6 tomas): hay que escucharlo.
 - Vale casi no se ve (al fondo a la derecha, entra en P4).
+
+## Ronda 1 de corrección (3 revisores, 02-12)
+**45,5 s.** Parte 1 0-20,27 · cartel 20,27-22,57 · parte 2 22,57-45,5 = 22,93 s (50,4 %). P3b 10,46 (corta mientras sigue el
+audio) · "Divinas." 12,78 · P4 14,86 (cajón 17,76; "Arrancamos." 18,06; cierra 18,88; vibra 19,23/19,55/19,87) · Q1i 24,02 ·
+Q2 29,87 · Q2i 32,28 · Q3 34,53 · Q3i 37,97 · Q3b 39,87 · C 41,87 (tarjeta desde 42,29; 3,2 s).
+Arte:
+- P4 nueva: cámara adentro del gabinete junto a la pared derecha; el carrito (más adelante, 0,95/-1,5) en primer término,
+  Lorena camina hasta él y mete el celular de 3/4, el cajón se cierra y vibra con el rótulo "Sin contestar" a la manija;
+  Vale (más al centro, 0,88/-2,85) de testigo; Carolina sonríe en "Arrancamos.", que Lorena dice mirándola.
+- Una sola boca en todos: en personajes.js (labiosPegados) el labio queda recto al abrir y la boca abierta cuelga de él.
+- Parches más finos, más afuera y más abajo (no anteojos). Guantes navy claro con puño crema. Franja de la chaqueta de
+  Lorena navy2 (no más aros verdes). Jimena con zapatos crema (no asoman por la toalla).
+- Living: giro corto de cabeza (la cara entera), Lorena un poco más adelante en el sillón.
+- Q2: Lorena derecha, el microcepillo en alto (×1,7) hacia Carolina.
+- Insertos del celular sin la mano/pulgar y 50 px más arriba; avisos de Pau y Mónica apilados arriba sin pisar el chat
+  ("Conseguí, gracias igual." a 46 px); chat de Jimena más compacto (la onda no pisa "0:04", el audio entra).
+- P1 con el kit entero (cámara mira más a la derecha). P3b más cerrado en Lorena. Q3: espejo más grande con dorso crema,
+  más bajo, Jimena le dice "Divinas." mirándolo. Q3b más abierto, globo arriba de la cabeza. Reloj movido a la izquierda
+  (ya no sale de las cabezas). Cierre: Lorena más grande y arriba, tarjeta en 1020 y línea chica en 1530, sin la tablet.
+- Chat del agente: "escribiendo…" antes de la respuesta y scroll cuando entran la seña y "Seña paga".
+- Textos: "$" con espacio duro; chips, horas y encabezados ≥ 42 px de canvas; chips sin aplastarse; "Jimena · audio" a
+  y 330 (y sigue en P3b mientras suena); globo de Carolina entero desde el cuadro 0; colas a la boca.
+Sonido: paso10.sh con LRA=20; duck 0,35; compresor del bus thr -18 ratio 1,5; SFX listados subidos (techo -31 a -35);
+"Arrancamos." 0,3 s después del cajón y el cierre después de la voz; tecleo + "escribiendo…" y pop en la seña en Q1; cama
+-35 en la parte 2; tics en los cortes a Q2, Q3 y Q3b; fade-in 40 ms en l5. medir.py: mínimo +7,1 LU (32,5 s, cola de "Ya
+arrancamos." contra el panel: el ding se corrió a +0,25). Mezcla -14,0 LUFS, pico -3,4 dBFS.
+Guion: sin chips "WhatsApp"/"Instagram"; "sáb 10:52"; "Láser piernas: $ 1.800 la sesión. Tengo lugar:"; huecos Jue 16:00 ·
+Sáb 15:00; lunes 17 ocupado en la agenda; chip del domingo 1,45 s; Pau.
+No hecho: l1 "Contesto las de ayer": 3 retomas con pista de acento (02-lorena-d/e/f) y el STT sigue oyendo "contestó"
+(la e es "contesto la malla" y le falta "ya va"): queda la b; hay que escucharla.
+Pasadas: prev.mjs (4 hojas), snapshots renders/snap/r1a (20 cuadros clave) y r1b (cada 1 s desde 0,35). check: 0 errores.
+Portada rehecha (fondo LIMPIO de 13,6 s con la cara nueva de Carolina; el sello ya no tapa el reloj).

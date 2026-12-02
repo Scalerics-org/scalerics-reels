@@ -444,7 +444,7 @@ const tilde = (x, cx, cy, s, color = "#0b1220", lw = null) => { x.strokeStyle = 
 // =====================================================================================================
 // LOS PERSONAJES
 // =====================================================================================================
-const lorena = crearPersonaje({ ...ELENCO.lorena, franja: MARCA.gd, dedos: true, parpadeoCada: 999, parpadeosExtra: [1.4, r2(T.p4 - 0.4), r2(T.q2i - 0.3), r2(T.q3 + 0.05)] });   // nunca mientras habla
+const lorena = crearPersonaje({ ...ELENCO.lorena, franja: MARCA.navy2, dedos: true, parpadeoCada: 999, parpadeosExtra: [1.4, r2(T.p4 - 0.4), r2(T.q2i - 0.3), r2(T.q3 + 0.05)] });   // nunca mientras habla
 // Lorena el domingo en su casa: buzo verde apagado (ropa de casa), sin la chaqueta
 const lorenaCasa = crearPersonaje({ ...ELENCO.lorena, camisa: MARCA.gd, franja: null, cuelloAlto: 0.06, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 const vale = crearPersonaje({ ...ELENCO.vale, dedos: true, parpadeoCada: 4.3 });
@@ -1003,8 +1003,8 @@ function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1
 // PLANOS: [nombre, desde, claves | null (inserto)]; cada clave [t, px, py, pz, mx, my, mz, fov]. Entre planos, corte
 // seco; dentro de un plano, Catmull-Rom continua. Q2 repite el encuadre de P1 (el cuadro 0).
 const P1C = (k) => [lerp(0.6, 0.57, k), lerp(1.64, 1.6, k), lerp(1.1, 0.85, k), 0.25, 1.1, -2.0, 62];   // (r1) el kit del carrito entra a la derecha
-const P3BC = (k) => [lerp(0.36, 0.38, k), 1.56, lerp(-0.85, -0.98, k), 0.44, 1.24, -2.22, lerp(46, 43, k)];
-const P4C = (k) => [lerp(1.72, 1.68, k), lerp(1.45, 1.43, k), lerp(0.4, 0.25, k), 0.35, 0.98, -2.1, 60];   // (r1) el carrito y el cajón en primer término abajo a la derecha
+const P3BC = (k) => [lerp(0.36, 0.38, k), 1.56, lerp(-0.45, -0.6, k), 0.42, 1.2, -2.22, lerp(52, 49, k)];
+const P4C = (k) => [lerp(1.62, 1.58, k), lerp(1.45, 1.43, k), lerp(-0.12, -0.25, k), 0.3, 0.98, -2.15, 64];   // (r1) el carrito y el cajón en primer término abajo a la derecha
 const Q3C = (k) => [lerp(0.45, 0.4, k), 1.55, lerp(0.15, -0.05, k), -0.12, 1.2, -2.05, lerp(58, 56, k)];
 const PLANOS = [
   ["P1", 0, [[0, ...P1C(0)], [T.p2, ...P1C(1)]]],
@@ -1022,7 +1022,7 @@ const PLANOS = [
   ["Q3", T.q3, [[T.q3, ...Q3C(0)], [T.q3i, ...Q3C(1)]]],
   ["Q3i", T.q3i, null],
   ["Q3b", T.q3b, [[T.q3b, 0.3, 1.45, -0.6, -0.17, 1.38, -1.95, 54], [T.c, 0.29, 1.45, -0.68, -0.17, 1.38, -1.95, 52]]],
-  ["C", T.c, [[T.c, -0.08, 1.5, 2.05, -0.08, 1.2, 3.6, 50], [DUR, -0.08, 1.5, 2.15, -0.08, 1.2, 3.6, 49]]],   // (r1) Lorena más grande y arriba
+  ["C", T.c, [[T.c, -0.08, 1.6, 1.55, -0.08, 1.12, 3.6, 50], [DUR, -0.08, 1.6, 1.65, -0.08, 1.12, 3.6, 49]]],   // (r1) Lorena más grande y arriba
 ];
 
 // =====================================================================================================
@@ -1131,7 +1131,7 @@ function poseCarolina(t) {
 // ---- Jimena el sábado en la camilla: el espejo en la derecha, el celular en la izquierda ----
 function poseJimena(t) {
   const p = poseEn(t, [
-    [0, { ...CARO_S, torso: 0.1, ...aC(-0.4, 0.12), ...CARA.feliz, ojos: { abiertos: 0.95, x: -0.55, y: -0.2, feliz: 0.4 }, manoD: [-0.12, 0.36, 0.5], codoD: [-0.9, -0.4, -0.1], manoI: [0.14, 0.06, 0.32], codoI: [0.8, -0.6, -0.1] }],
+    [0, { ...CARO_S, torso: 0.1, ...aC(-0.4, 0.12), ...CARA.feliz, ojos: { abiertos: 0.95, x: -0.55, y: -0.2, feliz: 0.4 }, manoD: [-0.26, 0.2, 0.48], codoD: [-0.9, -0.4, -0.1], manoI: [0.14, 0.06, 0.32], codoI: [0.8, -0.6, -0.1] }],
     [T.j3 + 0.8, { ...aC(0.45, 0.0), ...CARA.esperanza }, 0.3],
     [T.vibraJ + 0.15, { ...aC(0.1, 0.35), ...CARA.neutra, ojos: { abiertos: 0.95, y: -0.4 }, manoI: [0.06, 0.3, 0.34], codoI: [0.6, -0.8, -0.3], manoD: [-0.16, 0.1, 0.3] }, 0.25],
     [T.j4 + 0.25, { ...aC(0.15, 0.3), ...CARA.sorpresa, cejas: { alto: 0.7, ang: 0.2 }, ojos: { abiertos: 1, y: -0.3 } }, 0.2],
@@ -1220,7 +1220,8 @@ function renderAt(tIn) {
   vale.raiz.visible = gab; vale.poner({ ...poseVale(t), t });
   jimena.raiz.visible = gab && t >= T.q3; jimena.poner({ ...poseJimena(t), t });
   TOALLA_P.visible = gab;
-  for (const m of VINILO) m.visible = t < T.c;   // en el cierre el vinilo del mostrador quedaba cortado abajo
+  for (const m of VINILO) m.visible = t < T.c;
+  tablet.visible = t < T.c;   // (r1) en el cierre le tapaba la cara a Lorena   // en el cierre el vinilo del mostrador quedaba cortado abajo
   ponerObjetos(t, pl);
   // ---- cámara ----
   if (Array.isArray(pl[2])) ponerCam(catmull(pl[2], t), t);

@@ -320,7 +320,7 @@ whoosh(T.q1k - 0.04, -34); T.bloques.forEach((b, i) => tic(b, -35 + (i % 3), i))
 tic(T.q2, -36, 1);
 voz("c1", T.c1c, -1);
 voz("l5", T.l5, -1, { fi: 0.04 });
-whoosh(T.q2i - 0.04, -34); T.panel.forEach((f, i) => tic(f, -34, i)); ding(T.panel[1] + 0.05, -32); toque(T.paraVos, -32); pop(T.rotDel, -34);
+whoosh(T.q2i - 0.04, -34); T.panel.forEach((f, i) => tic(f, -34, i)); ding(T.panel[1] + 0.25, -35); toque(T.paraVos, -32); pop(T.rotDel, -34);
 // Q3 · el chip (tic) · "Divinas. ¿Y el láser?" · "Ya te contestó." (los guantes) · vibra · el chat · toque · seña paga ·
 // Q3b (tic) · "Ah. Rápido, eh."
 tic(T.q3, -36, 2);
