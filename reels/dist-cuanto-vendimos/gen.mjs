@@ -95,7 +95,7 @@ function envolvente(archivo) {
   return env.map((v) => { const k = v / mx; return r2(k < 0.1 ? 0 : Math.pow(k, 0.8)); });
 }
 const ENV = Object.fromEntries(VOCES.map((v) => [v, envolvente(`assets/voice/${v}.wav`)]));
-fs.writeFileSync("assets/tiempos3d.js", `// lo genera gen.mjs\nexport const DUR = ${DUR};\nexport const P1 = ${P1};\nexport const P2 = ${P2};\nexport const T = ${JSON.stringify(T)};\nexport const LEN = ${JSON.stringify(LEN)};\nexport const CORTE = ${JSON.stringify(CORTE)};\nexport const ENV = ${JSON.stringify(ENV)};\nexport const LIMPIO = ${!!process.env.LIMPIO}; // sin burbujas ni rótulos (fondo de la portada)\nexport const VER = ${JSON.stringify(process.env.VER || "")};\n`);
+fs.writeFileSync("assets/tiempos3d.js", `// lo genera gen.mjs\nexport const DUR = ${DUR};\nexport const P1 = ${P1};\nexport const P2 = ${P2};\nexport const T = ${JSON.stringify(T)};\nexport const LEN = ${JSON.stringify(LEN)};\nexport const CORTE = ${JSON.stringify(CORTE)};\nexport const ENV = ${JSON.stringify(ENV)};\nexport const LIMPIO = ${!!process.env.LIMPIO}; // sin burbujas ni rótulos (fondo de la portada)\nexport const PORTADA = ${!!process.env.PORTADA}; // sin burbujas ni rótulos (fondo de la portada)\nexport const VER = ${JSON.stringify(process.env.VER || "")};\n`);
 
 // ================= CAPA PLANA (HTML) =================
 const NAVY = "#0b1220", CR = "#efeee5", G = "#5ce611", RED = "#c7655b";
@@ -329,11 +329,12 @@ s("sfx/whoosh.mp3", P2 - 0.42, 0, { techo: -42 });
 // (r2) la cama de la parte 2: UNA sola, en loop, sin hueco ni duck en los tramos sin voz (ahí suena a ~-25 LUFS); la vuelta
 // del loop cae sobre "Hay uno solo." (con voz), no en las pestañas
 const LARGO_BGM = durWav("assets/bgm/pizzicato-lleno.wav");
-s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: r2(Math.max(0, LARGO_BGM - (T.r10 + 0.3 - P2))), dur: r2(DUR - P2), fi: 0.4, fin: 0.6, techo: -38, extra: 5, sinHueco: true });   // (r2) +5 dB sobre el techo de efecto: en los huecos de la solución la música va a ~-25 LUFS
+s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: r2(Math.max(0, LARGO_BGM - (T.r10 + 0.3 - P2))), dur: r2(DUR - P2), fi: 0.4, fin: 0.6, techo: -38, extra: 5, sinHueco: true });
+S.at(-1)[3].duck = [T.ok1, T.ok2, T.ok3, T.q2i + 0.1, T.esc1 + 0.52, T.hoyOk, T.enviado + 0.12, T.dingP].map((d) => [d - 0.05, d + 0.35, 0.3, 0.1]);   // (r3) la cama se corre un poco en cada ✓ y ding   // (r2) +5 dB sobre el techo de efecto: en los huecos de la solución la música va a ~-25 LUFS
 // Q1: la vereda (calle), la rotisería (spiedo), el depósito; cada pedido: toque + ding + tic del contador
 calle(P2, T.q1b, -50); rotiseria(T.q1b, T.q1c, -50); deposito(T.q1c, T.q2, -51);
 pop(P2 + 0.1, -42);
-for (const [a, b] of [[T.cargar, T.ok1], [T.repetir, T.ok2], [T.cargarT, T.ok3]]) { toque(a, -34); ding(b + 0.05, -33.5); tic(b + 0.25, -34.5, 1); }
+for (const [a, b] of [[T.cargar, T.ok1], [T.repetir, T.ok2], [T.cargarT, T.ok3]]) { toque(a, -36); ding(b + 0.08, -35); }
 whoosh(T.q1b - 0.03, -35); whoosh(T.q1c - 0.03, -35);
 pop(T.q1c + 0.2, -44);
 // Q2: el mismo plano, el celular que se desliza, el panel, "¿Cuál pongo?", "Hay uno solo.", la birome
@@ -345,7 +346,7 @@ voz("pa5", T.pa5b, -1);
 voz("r10", T.r10, -1);
 s("sfx/birome.wav", T.esc1, 0, { techo: -42, dur: 0.6, fin: 0.1 }); ding(T.esc1 + 0.52, -34);
 // Q3: un toque por pestaña, tics de las barras, el ✓ de hoy
-for (const tt of [T.tab1, T.tab2, T.tab3, T.tab4]) { toque(tt - 0.02, -34); tic(tt + 0.15, -35, 1); }
+for (const tt of [T.tab1, T.tab2, T.tab3, T.tab4]) { toque(tt - 0.02, -35); }
 pop(T.tab1 + 0.3, -36); pop(T.tab4 + 0.3, -36); ding(T.hoyOk, -33.5);
 // Q4: "Ahora octubre." (el mismo audio), Enviar, el celular de Patricia, "Te mandé el año."
 voz("pa7", T.pa7b, -1);
@@ -393,7 +394,8 @@ const PICO = Number(process.env.PICO ?? -19);
 // (r1) CAMA: la música, el patio y el ventilador suben CAMA dB sobre su techo (se oyen bajo la voz); los huecos sin voz se
 // verifican con medir-sfx.py (≤ -31)
 const CAMA = Number(process.env.CAMA ?? 6);   // (r1) 8 → 6: la cama sola llegaba a -29,7
-const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, Math.min(o.techo ?? TECHO, TECHO) - 6 - L.M, (o.pico ?? PICO) - L.pk) + (esCama(f) ? CAMA : 0) + (o.extra ?? 0)); };
+const TECHO_MAX = -35;   // (r3) el techo pedido por efecto se respeta hasta -35 (≈ -32 LUFS en el final, con la ganancia de ~+2,7 dB); dos efectos juntos no pasan -31
+const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, Math.min(o.techo ?? TECHO, TECHO_MAX) - 6 - L.M, (o.pico ?? PICO) - L.pk) + (esCama(f) ? CAMA : 0) + (o.extra ?? 0)); };
 function mezcla(lista, salida, dur) {
   const args = ["-y", "-loglevel", "error"];
   const filtros = [];
