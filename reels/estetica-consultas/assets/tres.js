@@ -453,6 +453,8 @@ const carolina = crearPersonaje({ ...ELENCO.carolina, cuello: null, dedos: true,
 // Jimena el sábado, en la camilla de Lorena, con las pestañas del lifting
 const jimena = crearPersonaje({ ...ELENCO.jimena, zapatos: MARCA.cr, pestanasLifting: true, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 const TODOS = [lorena, lorenaCasa, vale, carolina, jimena];
+// (r4) las orejas de Lorena (las dos versiones) quedan adentro de la melena: a 3/4 asomaban por encima del pelo
+for (const per of [lorena, lorenaCasa]) per.cabeza.children.forEach((o) => { if (o.isMesh && Math.abs(o.scale.x - 0.05) < 1e-6 && Math.abs(o.scale.y - 0.075) < 1e-6) o.visible = false; });
 // la coleta de Carolina con volumen (se ve de frente, por encima del hombro), como en estetica-sesiones
 {
   const R0 = 0.3, CC0 = R0 * 0.92, pc = mat(0xd8b56f, 0.75);
@@ -1006,7 +1008,7 @@ function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1
 const P1C = (k) => [lerp(0.6, 0.57, k), lerp(1.64, 1.6, k), lerp(1.1, 0.85, k), 0.25, 1.1, -2.0, 62];   // (r1) el kit del carrito entra a la derecha
 const P3BC = (k) => [lerp(0.36, 0.38, k), 1.56, lerp(-0.45, -0.6, k), 0.42, 1.2, -2.22, lerp(52, 49, k)];
 const P4C = (k) => [lerp(1.62, 1.58, k), lerp(1.62, 1.6, k), lerp(-0.12, -0.25, k), 0.3, 0.92, -2.15, 64];   // (r2) más alta: se ve el hueco del cajón   // (r1) el carrito y el cajón en primer término abajo a la derecha
-const Q3C = (k) => [lerp(1.25, 1.2, k), 1.6, lerp(-0.12, -0.25, k), -0.02, 1.15, -2.05, lerp(62, 60, k)];   // (r3) 20° a la derecha: Lorena de 3/4   // (r2) más abierta: Lorena entera
+const Q3C = (k) => [lerp(1.3, 1.26, k), 1.62, lerp(-0.05, -0.15, k), 0.08, 1.15, -2.1, lerp(68, 66, k)];   // (r4) más abierta: Lorena entera   // (r3) 20° a la derecha: Lorena de 3/4   // (r2) más abierta: Lorena entera
 const PLANOS = [
   ["P1", 0, [[0, ...P1C(0)], [T.p2, ...P1C(1)]]],
   ["P2", T.p2, null],
@@ -1014,7 +1016,7 @@ const PLANOS = [
   ["P3b", T.p3b, [[T.p3b, ...P3BC(0)], [T.p4, ...P3BC(1)]]],
   ["P4", T.p4, [[T.p4, ...P4C(0)], [T.abre[0], ...P4C(0.4)], [P1, ...P4C(1)]]],
   // ---- parte 2 ----
-  ["Q1", P2, [[P2, 30.3, 1.32, 2.15, 30.3, 1.3, -0.45, 52], [T.prende, 30.3, 1.25, 1.85, 30.3, 1.2, -0.4, 48], [T.q1i, 30.3, 1.15, 1.5, 30.3, 0.92, -0.3, 45]]],   // (r3) desde la rodilla, Lorena y la mesita enteras; push-in al celular con la cabeza adentro
+  ["Q1", P2, [[P2, 30.3, 1.32, 2.15, 30.3, 1.3, -0.45, 52], [T.prende, 30.3, 1.25, 1.85, 30.3, 1.2, -0.4, 48], [T.q1i, 30.33, 1.15, 1.55, 30.33, 0.92, -0.3, 47]]],   // (r3) desde la rodilla, Lorena y la mesita enteras; push-in al celular con la cabeza adentro
   ["Q1i", T.q1i, null],
   ["Q1j", T.q1j, null],
   ["Q1k", T.q1k, null],
@@ -1060,8 +1062,8 @@ function poseLorena(t) {
       [T.l3 - 0.05, { ...lorMira(-0.05, 0.26), ...APRETADA, ojos: { abiertos: 0.9, y: -0.5, tension: 0.25 } }, 0.35],
       [T.p4, { ...lorMira(-0.05, 0.42), ...CARA.concentrada, ojos: { abiertos: 0.85, y: -0.5 } }, 0.01],
       [T.j2 + LEN.j2 - 0.2, { ...lorMira(-0.62, 0.1), ...SECO }, 0.3],
-      [T.abre[0] - 0.05, { x: 0.64, z: -2.0, giro: 0.75, inclina: 0.18, ...lorMira(0.1, 0.42), ...CARA.resignado, ojos: { abiertos: 0.85, y: -0.3 } }, 0.35],
-      [T.cierra[1] + 0.25, { giro: -0.2, inclina: 0.04, ...lorMira(-0.25, 0.08), ...BUENA, ojos: { abiertos: 0.95, x: -0.35 }, manoI: [0.2, 0.12, 0.24], manoD: [-0.2, 0.12, 0.24], codoI: [0.9, -0.5, 0], codoD: [-0.9, -0.5, 0] }, 0.3],   // (r3) gira hacia Carolina y la cámara antes de "Arrancamos."
+      [T.abre[0] - 0.3, { x: 0.32, z: -1.39, giro: 1.07, inclina: 0.18, ...lorMira(0.1, 0.42), ...CARA.resignado, ojos: { abiertos: 0.85, y: -0.3 } }, 0.5],   // (r4) va al costado del carrito, delante del cajón (no pasa por la bandeja)
+      [T.cierra[1] + 0.25, { giro: 0.15, inclina: 0.04, ...lorMira(-0.5, 0.08), ...BUENA, ojos: { abiertos: 0.95, x: -0.35 }, manoI: [0.2, 0.12, 0.24], manoD: [-0.2, 0.12, 0.24], codoI: [0.9, -0.5, 0], codoD: [-0.9, -0.5, 0] }, 0.3],   // (r3) gira hacia Carolina y la cámara antes de "Arrancamos."
     ]);
     // tipea con el índice derecho mientras contesta
     const tipea = (en(t, T.l1, T.l1 + LEN.l1) || en(t, T.chatS, T.envia)) ? 1 : 0;
@@ -1072,7 +1074,7 @@ function poseLorena(t) {
   if (t < T.c) {
     const p = poseEn(t, [
       // Q2: inclinada sobre Carolina con el microcepillo
-      [0, { x: 0.42, z: -2.3, giro: -0.9, inclina: 0.06, ...lorMira(0.0, 0.25), manoD: [-0.06, 0.74, 0.44], ...CARA.concentrada, ojos: { abiertos: 0.9, y: -0.3, x: -0.3 }, manoI: [0.16, 0.26, 0.34], codoI: [0.9, -0.5, -0.1], manoD: [-0.14, 0.5, 0.42], codoD: [-0.8, -0.4, -0.2], dedoD: 0.4 }],   // (r1) derecha, con el microcepillo en alto hacia el ojo de Carolina
+      [0, { x: 0.42, z: -2.3, giro: -0.9, inclina: 0.06, ...lorMira(0.0, 0.25), manoD: [-0.14, 0.36, 0.46], ...CARA.concentrada, ojos: { abiertos: 0.9, y: -0.3, x: -0.3 }, manoI: [0.16, 0.26, 0.34], codoI: [0.9, -0.5, -0.1], manoD: [-0.14, 0.5, 0.42], codoD: [-0.8, -0.4, -0.2], dedoD: 0.4 }],   // (r1) derecha, con el microcepillo en alto hacia el ojo de Carolina
       [T.l5 + LEN.l5 + 0.3, { ...CARA.sonrisa, ojos: { abiertos: 0.85, feliz: 0.2, y: -0.4 } }, 0.3],
       // Q3: parada al costado de Jimena, se saca los guantes
       [T.q3, { x: LOR0.x + 0.05, z: LOR0.z + 0.05, giro: -0.45, inclina: 0.03, ...lorMira(-0.55, 0.08), ...CARA.sonrisa, manoI: [0.12, 0.16, 0.3], manoD: [-0.12, 0.16, 0.3], codoI: [0.9, -0.5, 0], codoD: [-0.9, -0.5, 0] }, 0.01],
@@ -1156,22 +1158,23 @@ function celEnManos(cel, per, soloI = false) {
 // la mano izquierda de Lorena al cajón (P4): a la manija para abrir, adentro para dejar el celular, a la manija para
 // cerrar. Se corrige la pose después de ponerla (enCuerpo necesita el cuerpo ya ubicado)
 function manoAlCajon(t, p) {
-  // (r3) la mano izquierda (con el celular) baja POR DELANTE de la bandeja hasta la manija, abre, entra al cajón abierto
-  // (por debajo de la bandeja), suelta el celular, vuelve a la manija, cierra y vuelve a la pose
-  const t0 = T.abre[0] - 0.4, tF = T.cierra[1] + 0.3;
+  // (r4) Lorena, parada al costado del carrito delante del cajón: la mano izquierda (con el celular) va a la manija,
+  // abre, entra al cajón por delante de la bandeja (nunca por encima), suelta el celular, vuelve a la manija, cierra y
+  // vuelve a la pose. Puntos en el espacio del cajón (cajonPunto ya incluye cuánto está abierto)
+  const t0 = T.abre[0] - 0.35, tF = T.cierra[1] + 0.3, suelta = T.mete[0] + 0.15;
   if (!(t >= t0 && t < tF)) return false;
   lorena.poner({ ...p, t });
   const desde = manoMundo(lorena, "I", new THREE.Vector3());
-  const delante = cajonPunto(V3(0, 1.1, 0.62)), manija = cajonPunto(V3(0, 0.77, 0.24)), adentro = cajonPunto(V3(0.0, 0.76, 0.06));
+  const manija = cajonPunto(V3(0, 0.765, 0.25)), adentro = cajonPunto(V3(-0.04, 0.79, 0.1));
   let obj;
-  if (t < T.abre[0] - 0.15) obj = desde.clone().lerp(delante, eio(sg(t, t0, T.abre[0] - 0.15)));
-  else if (t < T.abre[0]) obj = delante.clone().lerp(manija, eio(sg(t, T.abre[0] - 0.15, T.abre[0])));
-  else if (t < T.mete[0]) obj = manija;
-  else if (t < T.mete[1]) obj = manija.clone().lerp(adentro, eio(sg(t, T.mete[0], T.mete[0] + 0.18)));
+  if (t < T.abre[0] - 0.05) obj = desde.clone().lerp(manija, eio(sg(t, t0, T.abre[0] - 0.05)));
+  else if (t < T.abre[1]) obj = manija;
+  else if (t < suelta) obj = manija.clone().lerp(adentro, eio(sg(t, T.abre[1], suelta)));
+  else if (t < T.mete[1]) obj = adentro;
   else if (t < T.cierra[0]) obj = adentro.clone().lerp(manija, eio(sg(t, T.mete[1], T.cierra[0])));
   else if (t < T.cierra[1]) obj = manija;
   else obj = manija.clone().lerp(desde, eio(sg(t, T.cierra[1], tF)));
-  const q = enCuerpo(lorena, obj); p.manoI = q; p.codoI = [1, -0.3, -0.1];
+  const q = enCuerpo(lorena, obj); p.manoI = q; p.codoI = [1, -0.6, 0.2];
   return true;
 }
 function ponerObjetos(t, pl) {
@@ -1180,8 +1183,9 @@ function ponerObjetos(t, pl) {
   // el celular de Lorena: en sus manos (parte 1) hasta que lo deja en el cajón; cerrado el cajón, adentro
   CELU_L.visible = t < P2;   // (r2) adentro del cajón cerrado no se ve
   if (CELU_L.visible) {
-    celEnManos(CELU_L, lorena, t >= T.abre[0] - 0.4);
-    if (t >= T.mete[0] + 0.18) { const k = eio(sg(t, T.mete[0] + 0.18, T.mete[0] + 0.3)); const d = cajonPunto(V3(0.02, 0.712, 0.06)); CELU_L.position.lerp(d, k); const qb = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, CARR.rot, 0, "YXZ")); CELU_L.quaternion.slerp(qb, k); if (t >= T.mete[0] + 0.3) { CELU_L.position.copy(d); CELU_L.quaternion.copy(qb); } }
+    celEnManos(CELU_L, lorena, t >= T.abre[0] - 0.35);
+    // (r4) lo suelta adentro del cajón: cae acostado, a lo ancho del cajón (no toca el frente), y viaja con el cajón
+    if (t >= T.mete[0] + 0.15) { const k = eio(sg(t, T.mete[0] + 0.15, T.mete[0] + 0.27)); const d = cajonPunto(V3(-0.03, 0.712, 0.1)); const qb = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, CARR.rot + Math.PI / 2, 0, "YXZ")); CELU_L.position.lerp(d, k); CELU_L.quaternion.slerp(qb, k); if (k >= 1) { CELU_L.position.copy(d); CELU_L.quaternion.copy(qb); } }
   }
   // la tablet del carrito: solo en la parte 2 (en la parte 1 todo pasa por el celular)
   TABC.visible = t >= P2 && t < T.c;
@@ -1245,7 +1249,7 @@ function renderAt(tIn) {
     const ini = planoActual === "P3" ? T.p2 : planoActual === "Q1j" ? T.q1i : pl[1];
     const k = sg(t, ini, ini + 2.4), kk = halfK();
     // (r2) los insertos arrancan más cerca (sin la mitad de abajo vacía) y se abren cuando el contenido llena la pantalla
-    const acerca = (desde, hasta) => 1 + 0.28 * (1 - eio(sg(t, desde, hasta)));
+    const acerca = (desde, hasta) => 1 + 0.15 * (1 - eio(sg(t, desde, hasta)));   // (r4) 1,15: el teléfono entero adentro
     const z = planoActual === "P2" ? acerca(T.r1 - 0.2, T.r1 + 0.2) : planoActual === "Q1i" ? acerca(T.resp + 0.35, T.resp + 0.75) : planoActual === "Q3i" ? acerca(T.pagaJ - 0.15, T.pagaJ + 0.25) : 1;
     INS.g.position.set(0, (960 - 400) * kk * (1 - z), -1); INS.g.scale.setScalar(kk * PXK * lerp(1.0, 1.04, eo(k)) * z);
     for (const p of TODOS) p.raiz.visible = false;
@@ -1279,9 +1283,9 @@ function renderAt(tIn) {
     if (pa === "Q1i" && t >= T.rotAg) ponerGlobo(GL.rAg, 540, 215, ent(T.rotAg), null, 1);
     if (pa === "Q1k" && t >= T.rotSena) ponerGlobo(GL.rSena, 540, 230, ent(T.rotSena), null, 1);
     if (pa === "Q2") habla(GL.c1, T.c1c - 0.05, 470, 1560, bC, T.l5 - 0.02);
-    if (pa === "Q2b") habla(GL.l5, T.l5 - 0.06, 540, 300, bL, 1e6, 1);
+    if (pa === "Q2b") { const [bx, by] = bocaPx(lorena); habla(GL.l5, T.l5 - 0.06, bx + 120, by - 260, bL, 1e6, 1); }
     if (pa === "Q2i" && t >= T.rotDel) ponerGlobo(GL.rDel, 540, 215, ent(T.rotDel), null, 1);
-    if (pa === "Q3") { habla(GL.j3, T.j3, 430, 330, bJ, T.l6 - 0.02); habla(GL.l6, T.l6, 640, 1580, bL, 1e6, 1); }
+    if (pa === "Q3") { habla(GL.j3, T.j3, 430, 330, bJ, T.l6 - 0.02); { const [bx, by] = bocaPx(lorena); habla(GL.l6, T.l6, bx - 60, by + 300, bL, 1e6, 1); } }
     if (pa === "Q3b") habla(GL.j4, T.j4, 540, 215, bJ);
   }
   renderer.render(scene, camera);

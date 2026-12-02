@@ -35,19 +35,19 @@ T.c1 = 0.2; T.l1 = r2(T.c1 + LEN.c1 + 0.06);
 T.p2 = r2(T.l1 + LEN.l1 + 0.02); T.tocaS = r2(T.p2 - 1); T.chatS = T.p2; T.l2 = r2(T.p2 + 0.1);
 T.envia = r2(T.l2 + LEN.l2 + 0.02); T.r1 = r2(T.envia + 0.28); T.r2 = r2(T.r1 + 0.3); T.r3 = r2(T.r2 + 0.3);
 // P3 · el chat de Jimena: llega la foto y el audio · "Lore, ya me hice las pestañas en otro lado. ¿Te gustan?"
-T.p3 = r2(T.r3 + 0.42); T.foto = r2(T.p3 - 0.01); T.j1 = r2(T.p3 + 0.22);
+T.p3 = r2(T.r3 + 0.35); T.foto = r2(T.p3 - 0.01); T.j1 = r2(T.p3 + 0.22);
 // P3b · primer plano de Lorena mirando la foto: pausa · "Divinas." · el rótulo de la plata
 T.p3b = r2(T.j1 + 2.1);   /* (r1) el corte a Lorena mientras sigue el audio: escucha y mira la foto */ T.l3 = r2(T.j1 + LEN.j1 + 0.62); T.rotPlata = r2(T.l3);   /* (r3) entra con "Divinas." y sigue en P4 */
 // P4 · plano medio: el segundo audio ("Contestame rápido, eh.") · Lorena mete el celular en el cajón · "Arrancamos." ·
 // el cajón vibra (Sin contestar 1, 2, 3) · Vale lo mira
-T.p4 = r2(T.l3 + LEN.l3 + 0.7); T.j2 = r2(T.p4 + 0.3);   // (r2) la notificación del audio antes de la voz
+T.p4 = r2(T.l3 + LEN.l3 + 0.45); T.j2 = r2(T.p4 + 0.3);   // (r2) la notificación del audio antes de la voz
 // (r3) baja la mano por delante, abre, deja el celular adentro, cierra (golpe) y RECIÉN AHÍ, girada hacia Carolina, "Arrancamos."
-T.abre = [r2(T.j2 + LEN.j2 + 0.15), r2(T.j2 + LEN.j2 + 0.4)];
-T.mete = [T.abre[1], r2(T.abre[1] + 0.3)]; T.cierra = [r2(T.mete[1] + 0.12), r2(T.mete[1] + 0.37)];
+T.abre = [r2(T.j2 + LEN.j2 + 0.5), r2(T.j2 + LEN.j2 + 0.75)];   // (r4) antes camina al costado del carrito
+T.mete = [r2(T.abre[1] + 0.05), r2(T.abre[1] + 0.4)]; T.cierra = [r2(T.mete[1] + 0.15), r2(T.mete[1] + 0.4)];
 T.l4 = r2(T.cierra[1] + 0.3);
 T.vib = [r2(T.l4 + LEN.l4 + 0.05), r2(T.l4 + LEN.l4 + 0.37), r2(T.l4 + LEN.l4 + 0.69)];
 T.c1b = 1e6;   // (sin el segundo "¿arrancamos?" en P4: el reel quedaba largo)
-const P1 = r2(T.vib[2] + 0.25);    // termina la parte 1 (arranca el cartel)
+const P1 = r2(T.vib[2] + 0.1);    // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + Math.max(2.3, LEN.nar + 0.15));
 // ---- parte 2 ----
 // Q1 · domingo 21:14, el living de Lorena: el celular se prende en la mesita · inserto del chat del agente con Sofía
@@ -176,7 +176,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
     P svg.manchas { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; }
     P .texto { position: absolute; left: 0; right: 0; top: 640px; text-align: center; transform: rotate(-4deg); }
     P .linea { display: block; font: 900 146px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
-    P .linea.c { font-size: 150px; margin-top: 26px; }
+    P .linea.c { font-size: 132px; margin-top: 26px; }
     P .l { display: inline-block; position: relative; color: ${CR}; -webkit-text-stroke: 16px ${NAVY}; paint-order: stroke fill; text-shadow: 0 16px 0 ${NAVY}, 10px 16px 0 ${NAVY}; }
     P .esp { display: inline-block; width: 0.32em; }`,
     html: `      <div class="fondo"></div>
@@ -223,7 +223,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
 // C · la tarjeta de cierre abajo de la cara de Lorena: "Comentá" / RESERVAS (recuadro verde) / "y te mando cómo funciona
 // para tu centro"; desde el primer cuadro de C, con un pop en la palabra
 {
-  const id = "s05-palabra", ini = r2(T.palabra - 0.05), dur = r2(DUR - T.palabra + 0.1);   // (r1) la tarjeta entra con la palabra
+  const id = "s05-palabra", ini = T.c, dur = r2(DUR - T.c + 0.05);   // (r4) la tarjeta desde el corte   // (r1) la tarjeta entra con la palabra
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
@@ -236,7 +236,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
     P .c { margin-top: 18px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; letter-spacing: -0.01em; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>RESERVAS</em></span></div><div class="c">y te mando cómo funciona<br>para tu centro</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 80 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.08, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.05);`,
+      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.08, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, ${r2(T.palabra - T.c)});`,
   });
 }
 // la línea chica final (abajo de la tarjeta, nunca sobre la cara): qué es y la web
