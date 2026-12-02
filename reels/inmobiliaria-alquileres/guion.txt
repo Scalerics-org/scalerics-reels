@@ -1,9 +1,10 @@
+[r1 · tiempos reales en NOTAS-constructor.md, "Corrección r1": total 47,57 s · parte 1 0-21,27 · cartel 21,27-23,70 · parte 2 + cierre 23,70-47,57 (50,2 %)]
 [sin narrador Orus: el chiste va en las burbujas, en el extracto con tres "Transferencia recibida $ 30.000" iguales y sin nombre, y en la última línea que entra al extracto; la solución va en la interfaz recreada (aviso de alquiler en el celular de la inquilina, panel "Alquileres de diciembre" en el monitor, liquidación al propietario) · voces por archivo en partes/*.txt (partes/voces.md) · total estimado 44,9 s: parte 1 0,00-19,90 · cartel 19,90-22,20 · parte 2 22,20-41,20 · cierre 41,20-44,90 (solución + cierre: 22,7 s, 50,6 %) · 85 palabras habladas]
 [parte 1 · el problema · 0,00-19,90 s · "Silvana Propiedades", día 10]
 [0,00-3,60 · cuadro 0: arriba, gigante, "INMOBILIARIAS" (entero desde el cuadro 0) y el chip "Día 10, 9:00." · la oficina: Silvana de frente en su escritorio sosteniendo con las dos manos el extracto del banco impreso, una tira larga que cae del escritorio al piso, llena de rayas de resaltador verde; el resaltador en la mano · el celular parado en altavoz: "Don Alberto · propietario" (avatar "DA") · atrás, Diego en su escritorio con el monitor: la planilla de 46 filas pintada de colores · la burbuja sale del celular]
 ALBERTO (por el altavoz): Silvana, ¿me depositaste?
-[Silvana toca "Silenciar" en la pantalla, sin soltar el extracto]
 SILVANA: Ya le confirmo.
+[r1: recién al terminar la frase Silvana toca "Silenciar" en la pantalla (cartel "Silenciado") y gira hacia Diego]
 [3,60-7,70 · gira hacia Diego · push-in al extracto, que llena el 70 % del cuadro: tres renglones seguidos idénticos, "TRANSFERENCIA RECIBIDA · $ 30.000", "TRANSFERENCIA RECIBIDA · $ 30.000", "TRANSFERENCIA RECIBIDA · $ 30.000", los tres con un "¿?" a birome al margen; más abajo "M. RODRÍGUEZ · $ 22.000" con el rótulo "¿Rodríguez? No hay ningún inquilino Rodríguez"]
 SILVANA: Diego, ¿Agustina pagó?
 DIEGO: Hay tres de treinta mil. Sin nombre.
@@ -11,7 +12,7 @@ DIEGO: Hay tres de treinta mil. Sin nombre.
 SILVANA: ¿Y cuál es la de ella?
 DIEGO: Una.
 [10,60-14,30 · Silvana suelta el extracto y agarra su celular; Diego, de espaldas a ella, ya tiene el suyo · insertos de las dos pantallas, una al lado de la otra, cada una ≥ 45 % del ancho: "Transferir a: Alberto M. · $ 25.800" → "Enviada" · la de Silvana primero, la de Diego 1 s después: dos whoosh · se miran · rótulo rojo apagado: "Depositado dos veces · $ 25.800 de más"]
-SILVANA: Paga siempre. Le deposito.
+SILVANA: Ella paga siempre. Le deposito.
 DIEGO: Listo, le deposité.
 [14,30-18,00 · chip "Día 10, 9:20." · vibra el celular: "Don Alberto · propietario" · altavoz · Silvana con los ojos en el techo]
 ALBERTO (por el altavoz): Silvana, me entraron dos.
@@ -29,7 +30,7 @@ AGUSTINA: Listo. Pagado.
 DIEGO: Tres de treinta mil.
 SILVANA: ¿Y cuál es la de Agustina?
 DIEGO: Esta.
-[31,50-34,70 · Q3 · chip "Día 5." · el panel, sin voz: "Sin pagar: 5" → "Recordatorio enviado ✓" ×5 (burbujita "Hola, Bruno. Te recordamos tu alquiler de diciembre: vence el 10.") · chip "Día 9." · contador "Cobrados 41 → 45 de 46" (tic por cada uno) · el que queda: "1 para llamar → para vos, Silvana" · rótulo: "Al que no pagó, el recordatorio le sale solo"]
+[31,50-34,70 · Q3 · chip "Día 5." · el panel, sin voz: "Sin pagar: 5" → "Recordatorio enviado ✓" ×5 (burbujita "Hola, Carla. Te recordamos tu alquiler de diciembre: vence el 10.") · chip "Día 9." · contador "Cobrados 41 → 45 de 46" (tic por cada uno) · el que queda: "1 para llamar → para vos, Silvana" · rótulo: "Al que no pagó, el recordatorio le sale solo"]
 [34,70-41,20 · Q4 · chip "Día 10, 9:00." · 34,70-36,90 inserto ≥ 65 % del mensaje que le sale a don Alberto: "Silvana Propiedades · Liquidación de diciembre · Apto. 3B" · "Alquiler $ 30.000" · "Comisión − $ 2.400" · "Sanitario (canilla) − $ 1.800" · línea · "Depositado hoy $ 25.800 ✓" (verde) · "Comprobante adjunto" · rótulo: "Al propietario, su liquidación con el detalle" · 36,90 la oficina: vibra el celular, "Don Alberto · propietario"; Silvana y Diego se miran un instante; altavoz]
 ALBERTO (por el altavoz): Silvana, me depositaste.
 [toma nueva, afirmando, contento · Silvana, media sonrisa, por las dudas]
@@ -37,4 +38,5 @@ SILVANA: ¿Dos veces?
 ALBERTO (por el altavoz): Una. Con nombre y todo.
 [39,60-41,20 · el monitor: "Alquileres de diciembre · Cobrados 45 de 46 ✓ · Liquidaciones enviadas 45 ✓ · Pagos sin identificar: 0" · rótulo: "Horas buscando quién pagó: 18 → 0" (el 18 en rojo apagado se tacha, el 0 en verde) · el extracto en papel, enrollado, de pisapapeles]
 [41,20-44,90 · cierre · Silvana a cámara, el monitor en verde atrás · tarjeta "Comentá" / "ALQUILER" (en el recuadro verde de selección) / "y te mando cómo funciona para tu inmobiliaria" desde "Comentá" · el último 1,5 s, abajo, chico: "Cobro y liquidación de alquileres, automáticos" / "scalerics.com" en verde]
-SILVANA: Comentá ALQUILER y te mando cómo funciona para tu inmobiliaria.
+SILVANA: Comentá: ALQUILER. Y te mando cómo funciona para tu inmobiliaria.
+[r1: la voz entra sobre el panel (J-cut) y el corte a Silvana cae en "ALQUILER", con la tarjeta]

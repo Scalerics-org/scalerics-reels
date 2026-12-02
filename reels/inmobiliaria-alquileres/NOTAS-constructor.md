@@ -111,3 +111,77 @@ portada.json. No generé portada.png (la hace el coordinador después del render
 - El resaltador es chico en los planos abiertos; el capuchón que salta en P6b dura pocos cuadros.
 - En Z Diego queda pegado al hombro de Silvana (perspectiva); el monitor verde se ve cortado a la izquierda.
 - guion.txt conserva los tiempos estimados del guionista (no lo toqué).
+
+## Corrección r1 (02-12)
+**Duración nueva: 47,57 s** (antes 46,50) · parte 1 0-21,27 · cartel 21,27-23,70 · parte 2 + cierre 23,70-47,57 = 23,87 s
+(50,2 %) · Z 44,15-47,57 (3,42 s; la tarjeta "Comentá ALQUILER" entra en el corte, sobre "ALQUILER").
+Planos nuevos (s): P1 0 · P1b 1,76 ("Ya le confirmo." 1,88; Silenciar 2,78) · P2 3,14 · P2i 4,70 · P3 6,97 · P3b 8,45 ·
+P4 9,61 · P4b 11,68 · P4c 12,85 (rótulo 12,89) · P5 13,90 (atiende 14,18) · P5b 15,91 · "¡Cómo no!" 18,00 · P6 18,22
+(ding 18,68) · P6b 19,30 · cartel 21,27 · Q1 23,70 · Q1b 26,22 · Q2 27,59 (chip "Día 4.") · Q2b 29,57 · Q3 32,58 (día 9
+33,88; "1 para llamar" 34,53) · Q4a 35,43 · Q4b 37,28 · Q4s 39,34 · Q4t 40,78 (nuevo: el celular en "Una.") · Q4c 42,78
+(18 → 0 43,13; voz de cierre desde 43,55) · Z 44,15.
+
+Arreglado:
+- Arte 1 (cola de "Listo, le deposité." para arriba): CAM_DB más abierta (fov 60) y mirando más alto; la burbuja entra
+  arriba de Diego con la cola abajo.
+- Arte 2 (colas aplastadas/astilla): la cola gira como mucho ±0,75 rad (antes ±1,15).
+- Arte 3 (yema suelta sobre "Don Alberto"): se sacó el gesto de la mano al celular (el dedo quedaba detrás de la
+  pantalla); el silenciar lo cuentan el botón que pasa a "silenciado", el cartel "Silenciado" con su guía y el clic.
+- Arte 4 (Diego que gira en 5 cuadros y "besa" a Silvana): Diego 20 cm más a la izquierda (DG.x −0,82, teclado,
+  CAM_DC y CAM_DB corridos); en P2 gira en 0,6 s; P4c y P6b arrancan con él ya girado; Silvana ya de frente al cortar a
+  P4 (gira durante P3b, donde no se ve).
+- Arte 5 ("¡Cómo no!" 0,2 s): la burbuja sigue sobre el plano del monitor hasta 0,06 s antes del ding (~0,6 s).
+- Arte 6 / sonido 7 ("Depositado dos veces" 0,5 s): P4c dura 1,05 s y el rótulo entra a los 0,04 s.
+- Arte 7 (Día 9 ilegible): Q3 2,85 s (antes 2,30): "1 para llamar" queda 0,9 s; el push-in queda igual (0,74 → 0,8 del
+  alto) y en los cuadros revisados el marco no toca los bordes.
+- Arte 8 / guion 6 ("Llamando…"): "Llamada entrante", y un toque (anillo) en el botón verde 0,18 s antes de atender.
+- Arte 9 / guion 7: "para don Alberto" en minúscula; "Comprobante adjunto" con ícono de documento (hoja con esquina
+  doblada y renglones).
+- Arte 10 (capuchón por la boca): destapa a la altura del pecho y el capuchón salta al costado (más x, menos y).
+- Arte 11 (cierre con franja vacía y pop que toca bordes): CAM_Z más cerca (los dos más grandes), tarjeta más abajo
+  (top 1240) y línea chica a 1690 (40 px); el pop arranca de 0,7 con back.out(1.1) (sin pasar el ancho).
+- Arte 15 (bajo): las segundas frases ("Sin nombre.", "Le deposito.", "Con su nombre.", "Sin nombre.") entran enteras
+  (antes un cuadro semitransparente).
+- Arte 16: Silvana ya de frente y con el celular en la mano al cortar a P4. Arte 20 / guion 9: el extracto en línea tiene
+  dos renglones 10/12 y "DE: M. RODRÍGUEZ" igual que el de papel. Arte 22: recordatorio a Carla más ancho (980). Arte 24 /
+  sonido 11: Q4s corta al celular en "Una." (Q4t). Arte 26: la tarjeta nace en el corte a Z.
+- Sonido 1 / guion 1: "Ya le confirmo." primero y DESPUÉS el toque + "Silenciado" (antes contestaba con el micrófono
+  silenciado).
+- Sonido 2 y 3 (tramos mudos en Q3 y Q1i): fuera el −3 dB de los SFX de Q3; duck de la música en Q3 0,3 (antes 0,45);
+  recordatorios, aviso, tics, ding y liquidación 2-7 dB arriba; toque y ding de "Pago recibido" a −33/−34. Q3 queda en
+  −31/−35 LUFS momentáneos (antes −36/−45).
+- Sonido 4 (07 "para siempre"): toma nueva 22-silvana-a "Ella paga siempre. Le deposito." sin atempo (1,93 s); el STT oye
+  "paga siempre le deposito" (la "Ella" es corta: la hay, 0-0,24 s con voz, el STT no la escribe). Burbuja "Ella paga
+  siempre." · "Le deposito.".
+- Sonido 5 (21 "comentálquiler"): toma nueva 23-silvana-b "Comentá: ALQUILER. Y te mando…" sin atempo (3,68 s), con un
+  corte de 0,12 s entre "Comentá" y "ALQUILER" (STT: palabras separadas, "ALQUILER" en 0,66 s).
+- Sonido 6 (cierre 3,6 s): J-cut: la voz arranca sobre el panel 0,6 s antes del corte a Z, que cae en "ALQUILER"; Z 3,42 s
+  con la toma nueva más larga y 0,32 s de aire al final (antes 0,13). No llega a 3,0: para eso el corte tendría que caer
+  después de "ALQUILER" y la tarjeta llegaría tarde a la palabra; preferí la tarjeta en sincronía.
+- Sonido 8 / guion 14: créditos de música y SFX en fuentes.md.
+- Sonido 9 (clic al arrancar cada voz): fundido de entrada de 8 ms y de salida de 30 ms en procesar.sh. Sonido 10: s5 con
+  fundido de salida de 80 ms. Sonido 13: la vibración del palier corre a P2 + 0,28 (después de "tarde"). Sonido 15: don
+  Alberto +2 dB (sin el −2 dB del filtro). Sonido 16: "Una." +3 dB. Sonido 17: 0,46 s de aire antes del ding (antes 0,4)
+  y ding a −31.
+- Guion 3 (promesa de mover plata): línea chica final "Avisos, pagos identificados y / liquidaciones de alquileres" y en
+  descripcion.txt "con el detalle de lo depositado". "Depositado hoy" de la liquidación queda (es el comprobante de la
+  inmobiliaria).
+- Guion 4: el celular de Silvana en la parte 2 dice el día del chip (1, 4, 5, 9, 10). Guion 8: chip "Día 4." en Q2.
+  Guion 10: rótulo "El día 1 le llega solo / a cada inquilino". Guion 11: descripción "¿Y cuál es la de ella?" "Una.".
+  Guion 14: guion.txt con Carla, "Ella paga siempre", "Comentá: ALQUILER." y el orden del silenciar.
+
+No arreglado (y por qué):
+- Duración 47,57 s (sonido 12 / guion 13): los arreglos pedidos suman tiempo en la parte 1 (P4c +0,45, el silenciar
+  después de la frase +0,1, aire antes del ding); recorté huecos (s1, "¡Cómo no!", P2i) y estiré Q3 para sostener el 50 %.
+  Bajar de 47 s pedía tocar las pausas de comedia.
+- Guion 5 (mecánica parecida a pilates-cuota / dist-quien-debe / dist-cuanto-vendimos): nota para "Hechos" del coordinador
+  ("no publicar pegado a esos").
+- Guion 12 (INMOBILIARIAS hasta 3,0 s): queda hasta el corte a P1b (1,76 s); en P1b taparía la burbuja "Ya le confirmo.".
+- Arte 12, 13 (mechón de Diego en el borde de P1b), 14 (labios de perfil, del modelo), 17, 18, 19, 21, 23, 25: bajos,
+  de encuadre o del modelo; no los toqué para no abrir otros problemas. Sonido 18 (no hay SFX real de resaltador).
+
+Render r1: 640 s (10,7 min, SwiftShader, --workers 2; el primero, antes del retoque del cierre, 668 s). Paso 10: -14,0 LUFS
+integrado, true peak -6,2 dBTP (loudnorm lineal), pico de muestra -4,9 dBFS. medir.py: voz − resto mínimo +10,8 LU;
+medir-sfx.py: máximo sin voz -30,6 (34,5 s: ding + tics + pop del día 9 sumados; cada efecto bajo su techo). check: 0
+errores. Portada regenerada (fondo limpio nuevo, Diego corrido). Cuadros verificados sobre el MP4 final en 2,75 · 2,95 ·
+12,3 · 13,4 · 14,12 · 18,45 · 21,0 · 27,0 · 41,6 · 43,7 · 44,3 · 45,5 · 47,3.

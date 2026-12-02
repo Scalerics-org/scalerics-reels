@@ -31,3 +31,18 @@ Todas son cifras del caso que se cuenta, coherentes entre sí:
   fecha del contrato del caso. El recordatorio es un aviso amable, sin amenazas.
 - Nadie queda de mala gente: Agustina "paga siempre" (y pagó), don Alberto avisa él mismo que le entraron dos y devuelve
   una enseguida. El chiste es contra la transferencia que llega sin nombre.
+
+## Música y efectos (todos reales, CC0; los mismos archivos de `reels/inmobiliaria-disponible`)
+- Música `bgm/pizzicato.wav`: "Pizzicato Intrigue", younoise, Freesound, CC0 1.0 (https://freesound.org/people/younoise/sounds/569642/).
+- `sfx/vibra.wav`: SpliceSound, Freesound (https://freesound.org/people/SpliceSound/sounds/369839/), CC0 1.0.
+- `sfx/stinger.wav`: "Vibraphone Transition Music Cue", DanJFilms, Freesound, CC0 1.0 (https://freesound.org/people/DanJFilms/sounds/528980/).
+- `sfx/tic-real.mp3`: recorte de "Clock ticking", olver, Freesound, CC0 1.0 (https://freesound.org/people/olver/sounds/130388/).
+- `sfx/zumbido.wav` (el aire de la oficina y del palier): "Climate Control Low Hum", gchase, Freesound, CC0 (https://freesound.org/people/gchase/sounds/144046/).
+- `sfx/papel.wav` (la tira del extracto): "Paper slide", Kingofgamers_cz, Freesound, CC0 1.0 (https://freesound.org/people/Kingofgamers_cz/sounds/352914/).
+- `sfx/cero.mp3` (el 0 de "18 → 0"): "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, Freesound, CC0 (https://freesound.org/people/GabFitzgerald/sounds/625174/).
+- Kenney (kenney.nl), CC0 1.0: `paso-0..4.wav` ("footstep_concrete_000..004", Impact Sounds), `k-creak.wav` ("creak_2",
+  la silla), `k-metal-click.wav` (la puerta del 3B), `k-tick-1.wav` (RPG Audio, https://kenney.nl/assets/rpg-audio) y
+  `k-page-turn.wav` ("Page turn", pack "Everyday objects", espejo https://github.com/Asion001/mangarr-sounds).
+- Biblioteca de HyperFrames del repo (`molde/assets/sfx`): `whoosh.mp3`, `whoosh-short.mp3`, `pop.mp3`, `notification.mp3`,
+  `key-press.mp3`, `click-soft.mp3`, `ding.mp3`.
+- Nada sintetizado con ffmpeg.

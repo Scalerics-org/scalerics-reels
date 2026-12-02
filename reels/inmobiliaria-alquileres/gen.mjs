@@ -19,7 +19,7 @@ const durWav = (f) => r2(Number(execSync(`ffprobe -v error -show_entries format=
 // ================= LOS BEATS (segundos del video final) =================
 // Voces (assets/voice, ver partes/procesar.sh): al1 don Alberto "Silvana, ¿me depositaste?" · s1 Silvana "Ya le confirmo." ·
 // s2 "Diego, ¿Agustina pagó?" · d1 Diego "Hay tres de treinta mil. Sin nombre." · s3 "¿Y cuál es la de ella?" · d2 "Una." ·
-// s4 "Paga siempre. Le deposito." · d3 "Listo, le deposité." · al2 "Silvana, me entraron dos." · s5 "Devuélvame una. Con su
+// s4 "Ella paga siempre. Le deposito." · d3 "Listo, le deposité." · al2 "Silvana, me entraron dos." · s5 "Devuélvame una. Con su
 // nombre." · al3 "¡Cómo no!" · d4 "Entró una. Sin nombre." · nar "Un sistema de alquileres más tarde." · a1 Agustina "Listo.
 // Pagado." · d5 "Tres de treinta mil." · s6 "¿Y cuál es la de Agustina?" · d6 "Esta." · al4 "Silvana, me depositaste." · s7
 // "¿Dos veces?" · al5 "Una. Con nombre y todo." · s8 "Comentá ALQUILER y te mando cómo funciona para tu inmobiliaria."
@@ -29,9 +29,9 @@ const PAL = {};
 for (const k of ["s8"]) PAL[k] = JSON.parse(fs.readFileSync(`assets/voice/palabras-${k}.json`, "utf8")).map((p) => ({ w: p.text ?? p.word, a: r2(p.start ?? p.a), b: r2(p.end ?? p.b) }));
 // dónde arranca la segunda frase de una toma de dos tiempos: el fin de la primera pausa interna (silencedetect; el STT
 // pone la palabra al principio de la pausa)
-const pausa = (v) => {
+const pausa = (v, dmin = 0.15) => {
   const txt = execSync(`ffmpeg -hide_banner -nostats -i assets/voice/${v}.wav -af silencedetect=noise=-34dB:d=0.1 -f null - 2>&1`).toString();
-  const ms = [...txt.matchAll(/silence_end: ([\d.]+) \| silence_duration: ([\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]).filter(([e, d]) => e < LEN[v] - 0.2 && e > 0.3 && d >= 0.15);
+  const ms = [...txt.matchAll(/silence_end: ([\d.]+) \| silence_duration: ([\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]).filter(([e, d]) => e < LEN[v] - 0.2 && e > 0.3 && d >= dmin);
   if (!ms.length) throw new Error(`sin pausa interna en ${v}`);
   return r2(ms[0][0]);
 };
@@ -39,33 +39,34 @@ const T = {};
 // ---- parte 1 · día 10, 9:00 ----
 // P1 · cuadro 0: Silvana de frente con el extracto en tira larga; el celular en altavoz: "Silvana, ¿me depositaste?"
 T.al1 = 0.12;
-T.sil = r2(T.al1 + LEN.al1 + 0.1);          // toca "Silenciar"
-T.p1b = r2(T.sil - 0.34);                    // corte a Silvana y su celular (la mano ya va)
-T.s1 = r2(T.sil + 0.12);
+// (r1) primero contesta "Ya le confirmo." y DESPUÉS silencia (antes silenciaba y le hablaba al aire)
+T.s1 = r2(T.al1 + LEN.al1 + 0.06);
+T.p1b = r2(T.s1 - 0.12);                     // corte a Silvana y su celular
+T.sil = r2(T.s1 + LEN.s1 - 0.02);            // toca "Silenciar" al terminar la frase
 // P2 · gira hacia Diego; la zambullida al extracto: tres renglones iguales
-T.p2 = r2(T.s1 + LEN.s1 + 0.06); T.s2 = r2(T.p2 + 0.06);
-T.p2i = r2(T.s2 + LEN.s2 + 0.06); T.d1 = r2(T.p2i + 0.14);
+T.p2 = r2(T.sil + 0.36); T.s2 = r2(T.p2 + 0.06);
+T.p2i = r2(T.s2 + LEN.s2 + 0.06); T.d1 = r2(T.p2i + 0.1);
 T.fila = [0.14, 0.46, 0.78].map((d) => r2(T.p2i + d));
 T.sinNombre = r2(T.d1 + pausa("d1")); T.rod = r2(T.fila[2] + 0.4);
 // P3 · "¿Y cuál es la de ella?" · 0,5 s · "Una."
-T.p3 = r2(Math.max(T.d1 + LEN.d1 + 0.2, T.rod + 1.0)); T.s3 = r2(T.p3 + 0.1); T.rotH = r2(T.s3 + 0.2);
+T.p3 = r2(Math.max(T.d1 + LEN.d1 + 0.1, T.rod + 0.9)); T.s3 = r2(T.p3 + 0.1); T.rotH = r2(T.s3 + 0.2);
 T.p3b = r2(T.s3 + LEN.s3 + 0.1); T.d2 = r2(T.s3 + LEN.s3 + 0.55);
 // P4 · los dos depósitos (Diego se pisa con ella) y la mirada
-T.p4 = r2(T.d2 + LEN.d2 + 0.25); T.suelta = r2(T.p4 + 0.02); T.s4 = r2(T.p4 + 0.12); T.leDep = r2(T.s4 + pausa("s4"));
+T.p4 = r2(T.d2 + LEN.d2 + 0.25); T.suelta = r2(T.p4 + 0.02); T.s4 = r2(T.p4 + 0.12); T.leDep = r2(T.s4 + pausa("s4", 0.08));
 T.cardS = r2(T.s4 + 0.12); T.envS = r2(T.s4 + LEN.s4 - 0.12);
 T.p4b = r2(T.s4 + LEN.s4 + 0.02); T.d3 = r2(T.p4b - 0.2); T.cardD = r2(T.p4b + 0.08); T.envD = r2(T.d3 + LEN.d3 - 0.1);
-T.p4c = r2(T.d3 + LEN.d3 + 0.1); T.rotDos = r2(T.p4c + 0.1);
+T.p4c = r2(T.d3 + LEN.d3 + 0.1); T.rotDos = r2(T.p4c + 0.04);
 // P5 · 9:20: vibra; "Silvana, me entraron dos." · "Devuélvame una. Con su nombre." · "¡Cómo no!"
-T.p5 = r2(T.p4c + 0.6); T.vibra = r2(T.p5 + 0.03); T.atiende = r2(T.p5 + 0.28); T.al2 = r2(T.atiende + 0.08);
-T.p5b = r2(T.al2 + LEN.al2 + 0.04); T.s5 = r2(T.p5b + 0.12); T.conSu = r2(T.s5 + pausa("s5")); T.al3 = r2(T.s5 + LEN.s5 + 0.08);
+T.p5 = r2(T.p4c + 1.05); T.vibra = r2(T.p5 + 0.03); T.atiende = r2(T.p5 + 0.28); T.al2 = r2(T.atiende + 0.08);   // (r1) P4c 1,05 s: la mirada + "Depositado dos veces" se lee (antes 0,6 s)
+T.p5b = r2(T.al2 + LEN.al2 + 0.04); T.s5 = r2(T.p5b + 0.12); T.conSu = r2(T.s5 + pausa("s5")); T.al3 = r2(T.s5 + LEN.s5 + 0.04);
 // P6 · remate del remate: al extracto le entra una; 0,5 s; "Entró una. Sin nombre."
-T.p6 = r2(T.al3 + 0.22); T.ding = r2(T.p6 + 0.4);
+T.p6 = r2(T.al3 + 0.22); T.ding = r2(T.p6 + 0.46);   // (r1) "¡Cómo no!" sigue sobre el monitor hasta antes del ding
 T.p6b = r2(T.ding + 0.62); T.d4 = r2(T.p6b + 0.1); T.sinN2 = r2(T.d4 + pausa("d4")); T.tapa = r2(T.d4 + LEN.d4 - 0.05);
 const P1 = r2(T.d4 + LEN.d4 + 0.26);
 const P2 = r2(P1 + Math.max(2.25, LEN.nar - 0.2));   // la cola de "tarde" se pisa con el iris
 // ---- parte 2 ----
 // Q1 · día 1, 9:00, el palier 3B: a Agustina le llega su alquiler; toca "Pagar ahora"; "Listo. Pagado."
-T.q1 = P2; T.vibA = r2(P2 + 0.1); T.q1i = r2(P2 + 0.6); T.rotQ1 = r2(T.q1i + 0.3); T.toca = r2(T.q1i + 0.9); T.pago = r2(T.toca + 0.3);
+T.q1 = P2; T.vibA = r2(P2 + 0.28); T.q1i = r2(P2 + 0.6); T.rotQ1 = r2(T.q1i + 0.3); T.toca = r2(T.q1i + 0.9); T.pago = r2(T.toca + 0.3);   // (r1) vibA después de la cola de "tarde"
 T.q1b = r2(T.pago + 0.72); T.a1 = r2(T.q1b + 0.08);
 // Q2 · la oficina, el encuadre del cuadro 0 sin la tira; el panel: los tres de $ 30.000 con su nombre
 T.q2 = r2(T.a1 + LEN.a1 + 0.15);
@@ -76,14 +77,15 @@ T.q2c = r2(T.s6 + LEN.s6 + 0.05); T.d6 = r2(T.q2c + 0.18); T.esta = r2(T.d6 + 0.
 T.q3 = r2(T.d6 + LEN.d6 + 0.8);
 T.rec = [0, 1, 2, 3, 4].map((i) => r2(T.q3 + 0.3 + i * 0.12)); T.burb = r2(T.q3 + 0.45); T.dia9 = r2(T.q3 + 1.3); T.rotRec = r2(T.dia9 - 0.12); T.cuenta2 = [r2(T.dia9 + 0.1), r2(T.dia9 + 0.6)]; T.llamar = r2(T.dia9 + 0.65);
 // Q4 · día 10: la liquidación; don Alberto: "Silvana, me depositaste." / "¿Dos veces?" / "Una. Con nombre y todo."
-T.q4 = r2(T.q3 + 2.3);
+T.q4 = r2(T.q3 + 2.85);   // (r1) el "1 para llamar" se lee (antes 0,35 s)
 T.liq = [0.16, 0.36, 0.56, 0.82, 1.05].map((d) => r2(T.q4 + d)); T.rotLiq = r2(T.q4 + 0.95);
 T.q4b = r2(T.q4 + 1.85); T.vib3 = r2(T.q4b + 0.03); T.atiende2 = r2(T.q4b + 0.3); T.al4 = r2(T.atiende2 + 0.08);
 T.q4s = r2(T.al4 + LEN.al4 + 0.03); T.s7 = r2(T.al4 + LEN.al4 + 0.35); T.al5 = r2(T.s7 + LEN.s7 + 0.12); T.conNombre = r2(T.al5 + pausa("al5"));
-T.q4c = r2(T.al5 + LEN.al5 + 0.12); T.h0 = r2(T.q4c + 0.4);
-// Z · el cierre: Silvana a cámara; "Comentá ALQUILER…"
-T.z = r2(T.q4c + 1.2); T.s8 = r2(T.z + 0.03); T.palabra = T.s8;
-const DUR = Math.ceil((Math.ceil((T.s8 + LEN.s8 + 0.12) * 30) / 30) * 1e4) / 1e4;
+T.q4t = r2(T.al5 - 0.06);   // (r1) corte al celular en "Una." (Q4s ya no queda 3,4 s en el mismo encuadre)
+T.q4c = r2(T.al5 + LEN.al5 + 0.12); T.h0 = r2(T.q4c + 0.35);
+// Z · el cierre: Silvana a cámara; "Comentá: ALQUILER…" entra en J-cut sobre el panel (r1) y el corte a Z, en "ALQUILER"
+T.s8 = r2(T.h0 + 0.42); T.z = r2(T.s8 + PAL.s8[1].a - 0.06); T.palabra = T.z;   // PAL.s8[1] = "ALQUILER." (STT)
+const DUR = Math.ceil((Math.ceil((T.s8 + LEN.s8 + 0.32) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 1.5);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -165,6 +167,7 @@ const CHIP = `
 const CHIPS = [
   ["s02-chip", T.p5, T.p5b, "Día 10, 9:20."],
   ["s03-chip", P2, T.q1b, "Día 1, 9:00."],
+  ["s07-chip", T.q2, T.q3, "Día 4."],
   ["s04-chip", T.q3, T.dia9, "Día 5."],
   ["s05-chip", T.dia9, T.q4, "Día 9."],
   ["s06-chip", T.q4, T.q4s, "Día 10, 9:00."],
@@ -247,7 +250,7 @@ for (const [id, a, b, txt] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 40px; right: 40px; top: 1020px; padding: 14px 10px 22px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 40px; right: 40px; top: 1240px; padding: 14px 10px 22px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 84px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 116px/1.1 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 20px; margin-top: 6px; }
@@ -255,7 +258,7 @@ for (const [id, a, b, txt] of CHIPS) {
     P .sel em { position: relative; font-style: normal; }
     P .c { margin-top: 14px; font: 700 46px/1.2 "Lexend", sans-serif; color: ${NAVY}; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>ALQUILER</em></span></div><div class="c">y te mando cómo funciona<br>para tu inmobiliaria</div></div>`,
-    js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
+    js: `      tl.fromTo(q(".caja"), { scale: 0.7, y: 60 }, { scale: 1, y: 0, duration: 0.26, ease: "back.out(1.1)", immediateRender: true }, 0);   // (r1) el rebote ya no toca los bordes
       tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.06, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.45);`,
   });
 }
@@ -265,10 +268,10 @@ for (const [id, a, b, txt] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 50px; right: 50px; top: 1500px; padding: 12px 22px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
-    P .a { font: 700 44px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; }
-    P .b { margin-top: 8px; font: 800 62px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
-    html: `      <div class="caja"><div class="a">Cobro y liquidación de alquileres,</div><div class="a">automáticos</div><div class="b">scalerics.com</div></div>`,
+    P .caja { position: absolute; left: 50px; right: 50px; top: 1690px; padding: 12px 22px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .a { font: 700 40px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; }
+    P .b { margin-top: 6px; font: 800 58px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
+    html: `      <div class="caja"><div class="a">Avisos, pagos identificados y</div><div class="a">liquidaciones de alquileres</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { y: 420 }, { y: 0, duration: 0.3, ease: "back.out(1.4)", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
   });
@@ -315,7 +318,7 @@ pop(T.rod, -38);
 s("sfx/whoosh-short.mp3", T.p3 - 0.05, 0, { techo: -46 });
 voz("s3", T.s3); pop(T.rotH, -42);
 tic(T.p3b + 0.12, -40); tic(T.p3b + 0.37, -40);
-voz("d2", T.d2);
+voz("d2", T.d2, 2);   // (r1) +3 dB: es el remate
 // P4 · la tira cae; los dos envíos; la mirada
 s("sfx/papel.wav", T.suelta, 0, { techo: -38, dur: 0.6, fin: 0.2 });
 voz("s4", T.s4); pop(T.cardS, -42);
@@ -332,7 +335,7 @@ voz("s5", T.s5);
 voz("al3", T.al3);
 // P6 · el ding (la música se corta seca); la silla de Diego; el capuchón
 s("sfx/whoosh-short.mp3", T.p6 - 0.04, 0, { techo: -46 });
-s("sfx/ding.mp3", T.ding, 0, { techo: -32, hp: 500, dur: 0.62, fin: 0.3 });
+s("sfx/ding.mp3", T.ding, 0, { techo: -31, hp: 500, dur: 0.62, fin: 0.3 });
 s("sfx/k-creak.wav", T.p6b - 0.12, 0, { techo: -44, dur: 0.3, fin: 0.1 });
 voz("d4", T.d4, 1);
 pop(T.tapa, -34);
@@ -344,13 +347,13 @@ s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3
 for (const d of [0.12, 0.45, 0.95, 1.5]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
-s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -39, duck: [[r2(T.q3 - 0.3), r2(T.q4 + 0.3), 0.45]] });
+s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -39, duck: [[r2(T.q3 - 0.3), r2(T.q4 + 0.3), 0.3]] });   // (r1) duck 0,3 en Q3 (antes 0,45 y los SFX -3 dB: era un tramo mudo)
 // Q1 · el palier: la puerta que se cierra atrás, vibra + aviso; toca; "Pago recibido"; los pasos
 s("sfx/zumbido.wav", P2, 0, { loop: true, desde: 1, dur: r2(T.q2 - P2), fi: 0.1, fin: 0.1, techo: -54, lp: 500 });
 s("sfx/k-metal-click.wav", P2 + 0.02, 0, { techo: -42 });
 vibra(T.vibA, -36, 0.4); noti(T.vibA + 0.06, -36);
 s("sfx/whoosh-short.mp3", T.q1i - 0.06, 0, { techo: -44 });
-pop(T.rotQ1, -42); toque(T.toca, -34); ding(T.pago, -34);
+pop(T.rotQ1, -40); toque(T.toca, -33); ding(T.pago, -34);   // (r1) más arriba: el tramo no tiene voz
 s("sfx/whoosh-short.mp3", T.q1b - 0.04, 0, { techo: -48 });
 voz("a1", T.a1);
 pasos(T.a1 + LEN.a1 - 0.2, T.q2 + 0.05, 3, -42);
@@ -367,21 +370,22 @@ s("sfx/whoosh-short.mp3", T.q2c - 0.04, 0, { techo: -48 });
 voz("d6", T.d6); pop(T.esta, -36); pop(T.rotRef, -44);
 // Q3 · sin voz: los recordatorios que salen, el aviso, el contador a 45
 s("sfx/whoosh-short.mp3", T.q3 - 0.05, 0, { techo: -42 });
-T.rec.forEach((t, i) => s("sfx/whoosh-short.mp3", t, 0, { techo: -44 + (i % 2) }));
-noti(T.burb, -38); pop(T.rotRec, -40);
-s("sfx/whoosh-short.mp3", T.dia9 - 0.05, 0, { techo: -42 });
-for (let k = 0; k < 4; k++) tic(T.cuenta2[0] + (k * (T.cuenta2[1] - T.cuenta2[0])) / 3, -38);
-ding(T.cuenta2[1] + 0.02, -36); pop(T.llamar, -38);
+T.rec.forEach((t, i) => s("sfx/whoosh-short.mp3", t, 0, { techo: -40 + (i % 2) }));   // (r1) Q3 no tiene voz: los SFX arriba (antes -44)
+noti(T.burb, -35); pop(T.rotRec, -38);
+s("sfx/whoosh-short.mp3", T.dia9 - 0.05, 0, { techo: -40 });
+for (let k = 0; k < 4; k++) tic(T.cuenta2[0] + (k * (T.cuenta2[1] - T.cuenta2[0])) / 3, -37);
+ding(T.cuenta2[1] + 0.02, -36); pop(T.llamar, -39);
 // Q4a · la liquidación: un pop por renglón, el ding del depósito
 s("sfx/whoosh.mp3", T.q4 - 0.08, 0, { techo: -40 });
-T.liq.forEach((t, i) => (i === 3 ? ding(t, -38) : pop(t, -42)));
-pop(T.rotLiq, -44);
+T.liq.forEach((t, i) => (i === 3 ? ding(t, -36) : pop(t, -40)));
+pop(T.rotLiq, -42);
 // Q4b · vibra, atiende; "Silvana, me depositaste." / "¿Dos veces?" / "Una. Con nombre y todo."
 s("sfx/whoosh-short.mp3", T.q4b - 0.05, 0, { techo: -46 });
-vibra(T.vib3, -36, 0.26); toque(T.atiende2, -40);
+vibra(T.vib3, -36, 0.26); toque(T.atiende2, -38);
 voz("al4", T.al4);
 s("sfx/whoosh-short.mp3", T.q4s - 0.04, 0, { techo: -48 });
 voz("s7", T.s7);
+s("sfx/whoosh-short.mp3", T.q4t - 0.04, 0, { techo: -48 });
 voz("al5", T.al5);
 // Q4c · el panel cerrado; 18 → 0
 s("sfx/whoosh-short.mp3", T.q4c - 0.05, 0, { techo: -44 });
@@ -393,7 +397,7 @@ pop(T.palabra + 0.02, -40); pop(T.s8 + 0.45, -42);
 pop(T.cierre + 0.05, -44);
 // la cama +7 dB; en los tramos sin voz (el ding de P6, Q3) los SFX +4 dB (nunca por encima del techo)
 for (const x of S) { const [f, t0, , o] = x; if (o.voz) continue; if (f.startsWith("bgm/")) { o.techo = Math.min(TECHO, (o.techo ?? TECHO) + 7); continue; }
-  if (en(t0, T.q3 - 0.1, T.q4 - 0.2)) o.techo = (o.techo ?? TECHO) - 3; }   // Q3 va sin voz: los SFX y la música más abajo para no pasar el techo
+}
 // la música: duck debajo de cada voz (~0,3) para que la voz quede ≥ 6 LU arriba; en la pausa P3b se corta seca
 for (const x of S) if (x[0] === "bgm/pizzicato.wav" && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + x[3].dur + 0.5).map(([a, b]) => [a, b, 0.3])]; }
 function en(t, a, b) { return t >= a && t < b; }

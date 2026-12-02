@@ -86,7 +86,7 @@ const OFI = { x0: -2.8, x1: 2.8, z0: -2.6, z1: 5.15, alto: 3.0 };
 const MESA_Y = 0.76;
 const SIL = { x: 0, z: 0.3 };
 const DESK_S = { x0: -0.72, x1: 0.72, z0: 0.78, z1: 1.52 };
-const DG = { x: -0.62, z: -1.3 };
+const DG = { x: -0.82, z: -1.3 };   // (r1) 20 cm más a la izquierda: las dos cabezas ya no quedan pegadas
 const DESK_D = { x0: -1.6, x1: -0.2, z0: -2.34, z1: -1.72 };
 const MON = { x: -1.1, z: -2.02, ry: 0.14, W: 0.42, H: 0.672 };
 const TEL = { x: 0.34, z: 1.12 };
@@ -182,7 +182,7 @@ const tazaS = new THREE.Group();   // la taza de café de Silvana (parte 2)
   monitor.add(caja(MON.W + 0.05, MON.H + 0.05, 0.045, M.navy, 0, 0.2 + MON.H / 2, 0, 0.018));
   const pm = new THREE.Mesh(new THREE.PlaneGeometry(MON.W, MON.H), new THREE.MeshBasicMaterial({ map: pantM, toneMapped: false })); pm.position.set(0, 0.2 + MON.H / 2, 0.024); monitor.add(pm);
   monitor.userData.centro = V3(0, 0.2 + MON.H / 2, 0.024);
-  const tec = new THREE.Group(); tec.position.set(-0.63, MESA_Y, -1.84); tec.rotation.y = 0.08; OF.add(tec);
+  const tec = new THREE.Group(); tec.position.set(-0.83, MESA_Y, -1.84); tec.rotation.y = 0.08; OF.add(tec);
   tec.add(caja(0.42, 0.02, 0.14, M.navy3, 0, 0.01, 0, 0.008));
   for (let i = 0; i < 3; i++) for (let k = 0; k < 10; k++) tec.add(caja(0.028, 0.01, 0.028, M.cr2, -0.17 + k * 0.038, 0.024, -0.04 + i * 0.038, 0.004));
   // carpetas apiladas en el escritorio de Diego
@@ -461,16 +461,17 @@ function microTachado(x, cx, cy, r, activo) {
   if (activo) { x.strokeStyle = "#c7655b"; x.lineWidth = r * 0.16; x.beginPath(); x.moveTo(cx - r * 0.5, cy - r * 0.5); x.lineTo(cx + r * 0.5, cy + r * 0.5); x.stroke(); }
 }
 // ---- la llamada de don Alberto: seg < 0 = entrante; mute = el micrófono silenciado ----
-function pantLlamada(x, w, h, seg, mute = false) {
+function pantLlamada(x, w, h, seg, mute = false, toque = -1) {
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.textAlign = "center"; x.textBaseline = "middle";
   avatar(x, AVATAR.alberto, w / 2, 320, 150);
   x.fillStyle = "#efeee5"; ajustar(x, "Don Alberto", 900, 76, w - 50); x.fillText("Don Alberto", w / 2, 560);
   x.fillStyle = "#b9cde0"; x.font = F(700, 50); x.fillText("propietario", w / 2, 636);
   if (seg < 0) {
-    x.fillStyle = "#5ce611"; x.font = F(800, 54); x.fillText("Llamando…", w / 2, 740);
+    x.fillStyle = "#5ce611"; x.font = F(800, 54); x.fillText("Llamada entrante", w / 2, 740);
     x.fillStyle = "#c7655b"; x.beginPath(); x.arc(w / 2 - 140, 960, 78, 0, 7); x.fill();
     x.fillStyle = "#5ce611"; x.beginPath(); x.arc(w / 2 + 140, 960, 78, 0, 7); x.fill();
     x.strokeStyle = "#efeee5"; x.lineWidth = 18; x.lineCap = "round"; for (const cx of [w / 2 - 140, w / 2 + 140]) { x.beginPath(); x.arc(cx, 978, 38, Math.PI * 1.15, Math.PI * 1.85); x.stroke(); }
+    if (toque >= 0) { x.strokeStyle = "rgba(239,238,229,0.85)"; x.lineWidth = 10; x.beginPath(); x.arc(w / 2 + 140, 960, 84 + toque * 14, 0, 7); x.stroke(); x.fillStyle = "rgba(239,238,229,0.45)"; x.beginPath(); x.arc(w / 2 + 140, 960, 40, 0, 7); x.fill(); }   // (r1) el toque en el verde
     return;
   }
   x.fillStyle = "#efeee5"; x.font = F(800, 54); x.fillText(`${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, "0")}`, w / 2, 740);
@@ -494,26 +495,28 @@ function transferencia(x, w, h, enviada, k = 1) {
 function pantTransf(x, w, h, enviada) { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, 150); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(800, 50); x.fillText("Transferencia", w / 2, 78); transferencia(x, w, h, enviada, 1.15); }
 let claveS = "";
 function dibujarPantS(t) {
-  let modo, seg = 0, mute = false, env = false;
+  let modo, seg = 0, mute = false, env = false, toque = -1;
   if (t < T.suelta + 0.35) { modo = "llamada"; seg = 47 + Math.floor(t); mute = t >= T.sil; }
   else if (t < T.p5) { modo = "transf"; env = t >= T.envS; }
-  else if (t < T.atiende) modo = "llama";
+  else if (t < T.atiende) { modo = "llama"; if (t >= T.atiende - 0.18) toque = Math.floor(sg(t, T.atiende - 0.18, T.atiende) * 4); }
   else if (t < T.p6) { modo = "llamada"; seg = Math.floor(t - T.atiende); }
   else if (t < P2) modo = "h921";
   else if (t < T.vib3) modo = "h900";
-  else if (t < T.atiende2) modo = "llama";
+  else if (t < T.atiende2) { modo = "llama"; if (t >= T.atiende2 - 0.18) toque = Math.floor(sg(t, T.atiende2 - 0.18, T.atiende2) * 4); }
   else if (t < T.q4c) { modo = "llamada"; seg = Math.floor(t - T.atiende2); }
   else modo = "h900";
-  const clave = `${modo}|${seg}|${mute}|${env}`; if (clave === claveS) return; claveS = clave;
+  // (r1) en la parte 2 la fecha del celular sigue al chip (antes decía "día 10" con el chip "Día 1")
+  const dia = t < P2 ? "día 10" : t < T.q2 ? "día 1" : t < T.q3 ? "día 4" : t < T.dia9 ? "día 5" : t < T.q4 ? "día 9" : "día 10";
+  const clave = `${modo}|${seg}|${mute}|${env}|${toque}|${dia}`; if (clave === claveS) return; claveS = clave;
   const { x } = pantS.userData, w = 600, h = 1200;
-  if (modo === "llamada") pantLlamada(x, w, h, seg, mute); else if (modo === "llama") pantLlamada(x, w, h, -1);
-  else if (modo === "transf") pantTransf(x, w, h, env); else pantHora(x, w, h, modo === "h921" ? "9:21" : "9:00", "día 10");
+  if (modo === "llamada") pantLlamada(x, w, h, seg, mute); else if (modo === "llama") pantLlamada(x, w, h, -1, false, toque);
+  else if (modo === "transf") pantTransf(x, w, h, env); else pantHora(x, w, h, modo === "h921" ? "9:21" : "9:00", dia);
   pantS.needsUpdate = true;
 }
 let claveD = "";
 function dibujarPantD(t) {
   const clave = t < P1 ? `t|${t >= T.envD}` : "h"; if (clave === claveD) return; claveD = clave;
-  const { x } = pantD.userData; if (t < P1) pantTransf(x, 600, 1200, t >= T.envD); else pantHora(x, 600, 1200, "9:00", "día 10"); pantD.needsUpdate = true;
+  const { x } = pantD.userData; if (t < P1) pantTransf(x, 600, 1200, t >= T.envD); else pantHora(x, 600, 1200, "9:00", ""); pantD.needsUpdate = true;
 }
 // ---- el celular de Agustina: el aviso de su alquiler, con el botón y la referencia; toca → "Pago recibido ✓" ----
 let claveA = "";
@@ -596,7 +599,7 @@ function dibujarMonitor(t) {
   } else if (modo === "extracto") {
     const u = eo(sg(t, T.ding, T.ding + 0.22)); clave = `${modo}|${u.toFixed(3)}`; if (clave === claveM) return; claveM = clave;
     x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
-    const viejas = [["09/12", "TRANSF. DE M. RODRÍGUEZ", "$ 22.000"], ["09/12", "TRANSFERENCIA RECIBIDA", "$ 30.000"], ["06/12", "TRANSFERENCIA RECIBIDA", "$ 30.000"], ["05/12", "TRANSFERENCIA RECIBIDA", "$ 30.000"], ["03/12", "TRANSFERENCIA RECIBIDA", "$ 18.500"], ["02/12", "PAGO DE SERVICIOS", "− $ 3.200"], ["01/12", "TRANSFERENCIA RECIBIDA", "$ 24.000"]];
+    const viejas = [["10/12", "TRANSF. RECIBIDA", "$ 24.000"], ["10/12", "PAGO DE SERVICIOS", "− $ 1.150"], ["09/12", "DE: M. RODRÍGUEZ", "$ 22.000"], ["09/12", "TRANSFERENCIA RECIBIDA", "$ 30.000"], ["06/12", "TRANSFERENCIA RECIBIDA", "$ 30.000"], ["05/12", "TRANSFERENCIA RECIBIDA", "$ 30.000"], ["03/12", "TRANSFERENCIA RECIBIDA", "$ 18.500"], ["02/12", "PAGO DE SERVICIOS", "− $ 3.200"], ["01/12", "TRANSFERENCIA RECIBIDA", "$ 24.000"]];
     viejas.forEach(([f, c, m], i) => { const y = 226 + i * 196 + u * 470; if (y > h) return; rr(x, 30, y, w - 60, 178, 22, "#ffffff"); x.fillStyle = "#59606c"; x.font = MONO(700, 42); x.textAlign = "left"; x.fillText(`${f} · ${c}`, 60, y + 52); x.fillStyle = "#2b3442"; x.font = MONO(800, 62); x.textAlign = "right"; x.fillText(m, w - 60, y + 122); x.textAlign = "left"; });
     if (u > 0) {
       const y = 226 - 470 * (1 - u);
@@ -768,10 +771,10 @@ function ponerGlobo(g, cx, cy, s, objetivo, orden = 0, esc = 1) {
   const lado = cl((ox - cx) / (Wg / 2), -0.8, 0.8);
   if (oy >= cy) {
     cola.position.set((lado * Wg0) / 2 / PXK, -H0 / 2 / PXK + 4 / PXK, 0);
-    cola.rotation.z = cl(Math.atan2(ox - (cx + (lado * Wg) / 2), oy - (cy + H / 2)), -1.15, 1.15); cola.children[0].visible = true;
+    cola.rotation.z = cl(Math.atan2(ox - (cx + (lado * Wg) / 2), oy - (cy + H / 2)), -0.75, 0.75); cola.children[0].visible = true;   // (r1) ±0,75: con ±1,15 la cola quedaba acostada como una astilla
   } else {
     cola.position.set((lado * Wg0) / 2 / PXK, H0 / 2 / PXK - 4 / PXK, 0);
-    cola.rotation.z = Math.PI - cl(Math.atan2(ox - (cx + (lado * Wg) / 2), (cy - H / 2) - oy), -1.15, 1.15); cola.children[0].visible = false;   // (pulido) la cola que sube va sin sombra (quedaba como una astilla negra)
+    cola.rotation.z = Math.PI - cl(Math.atan2(ox - (cx + (lado * Wg) / 2), (cy - H / 2) - oy), -0.75, 0.75); cola.children[0].visible = false;   // (pulido) la cola que sube va sin sombra (quedaba como una astilla negra)
   }
 }
 const _v = new THREE.Vector3();
@@ -799,8 +802,8 @@ const GL = {
   d1: crearGlobo(["Hay [tres] de treinta mil.", "{Sin nombre.}"], 62, { cab: CD, minW: 860 }),
   s3: crearGlobo(["¿Y cuál es la de [ella?]"], 62),
   d2: crearGlobo(["[Una.]"], 120),
-  s4a: crearGlobo(["Paga siempre."], 68, { minW: 600 }),
-  s4: crearGlobo(["Paga siempre.", "[Le deposito.]"], 68, { minW: 600 }),
+  s4a: crearGlobo(["Ella paga siempre."], 68, { minW: 680 }),
+  s4: crearGlobo(["Ella paga siempre.", "[Le deposito.]"], 68, { minW: 680 }),
   d3: crearGlobo(["Listo, [le deposité.]"], 68),
   al2: crearGlobo(["Silvana,", "me entraron [dos.]"], 76, { cab: ALT }),
   s5a: crearGlobo(["Devuélvame una."], 70, { minW: 700 }),
@@ -821,7 +824,7 @@ const ROT = {
   rod: crearRotulo([["¿Rodríguez? No hay ningún", null, 50], ["inquilino Rodríguez", "#c7655b", 50]], 50),
   horas: crearRotulo([["46 alquileres · del 1 al 10", null, 48], ["18 horas buscando quién pagó", "#e0857b", 48]], 48),
   dos: crearRotulo([["Depositado dos veces", null, 56], ["$ 25.800 de más", "#e0857b", 72]], 56),
-  dia1: crearRotulo([["El día 1, a cada", null, 52], ["inquilino, solo", "#5ce611", 52]], 52),
+  dia1: crearRotulo([["El día 1 le llega solo", null, 52], ["a cada inquilino", "#5ce611", 52]], 52),
   ref: crearRotulo([["Cada pago entra con la", null, 48], ["referencia de su contrato", "#5ce611", 48]], 48),
   rec: crearRotulo([["Al que no pagó, el", null, 48], ["recordatorio le sale solo", "#5ce611", 48]], 48),
   liq: crearRotulo([["Al propietario, su", null, 48], ["liquidación con el detalle", "#5ce611", 48]], 48),
@@ -839,7 +842,7 @@ const TRS = crearTransf(AVATAR.silvana, "Silvana", "envS"), TRD = crearTransf(AV
 const LIQ = crearTarjeta(940, 1010, (x, w) => {
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 156); avatar(x, AVATAR.silvana, 84, 78, 52);
   x.fillStyle = "#efeee5"; x.font = F(800, 50); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText("Silvana Propiedades", 160, 54);
-  x.fillStyle = "#b9cde0"; x.font = F(700, 40); x.fillText("para Don Alberto · propietario", 160, 110);
+  x.fillStyle = "#b9cde0"; x.font = F(700, 40); x.fillText("para don Alberto · propietario", 160, 110);
   x.fillStyle = "#0b1220"; x.font = F(900, 62); x.fillText("Liquidación de diciembre", 46, 222);
   x.fillStyle = "#1f3254"; x.font = F(700, 46); x.fillText("Apto. 3B", 48, 286);
   const fila = (y, a, b, c = "#0b1220") => { x.fillStyle = "#0b1220"; x.font = F(700, 52); x.textAlign = "left"; x.fillText(a, 48, y); x.fillStyle = c; x.font = F(800, 58); x.textAlign = "right"; x.fillText(b, w - 48, y); x.textAlign = "left"; };
@@ -853,7 +856,7 @@ const LIQ = crearTarjeta(940, 1010, (x, w) => {
     x.font = F(900, 72); x.textAlign = "right"; x.fillText("$ 25.800", w - 146, 754); x.textAlign = "left";
     x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w - 92, 752, 42, 0, 7); x.fill(); tilde(x, w - 92, 755, 46, "#5ce611");
   }
-  if (ST.liq >= 5) { x.strokeStyle = "#1f3254"; x.lineWidth = 8; x.lineCap = "round"; x.beginPath(); x.roundRect(54, 890, 34, 70, 17); x.stroke(); x.fillStyle = "#1f3254"; x.font = F(700, 46); x.fillText("Comprobante adjunto", 112, 926); }
+  if (ST.liq >= 5) { x.strokeStyle = "#1f3254"; x.fillStyle = "#ffffff"; x.lineWidth = 6; x.lineJoin = "round"; x.beginPath(); x.moveTo(52, 884); x.lineTo(80, 884); x.lineTo(96, 900); x.lineTo(96, 968); x.lineTo(52, 968); x.closePath(); x.fill(); x.stroke(); x.beginPath(); x.moveTo(80, 884); x.lineTo(80, 900); x.lineTo(96, 900); x.stroke(); x.lineWidth = 5; for (const yy of [920, 936, 952]) { x.beginPath(); x.moveTo(62, yy); x.lineTo(86, yy); x.stroke(); }  /* (r1) ícono de documento (antes un rectángulo que se leía "0") */ x.fillStyle = "#1f3254"; x.font = F(700, 46); x.fillText("Comprobante adjunto", 112, 926); }
 });
 // "Horas buscando quién pagó: 18 → 0" (Q4c)
 const HORAS = crearTarjeta(880, 270, (x, w) => {
@@ -864,7 +867,7 @@ const HORAS = crearTarjeta(880, 270, (x, w) => {
   x.fillStyle = "#5ce611"; x.font = F(900, 150); x.fillText("0", w / 2 + 190, 176);
 }, { fondo: "#16243d", borde: C.cr });
 // el recordatorio que le sale al que no pagó (Q3)
-const BURB = crearTarjeta(900, 236, (x, w) => {
+const BURB = crearTarjeta(980, 236, (x, w) => {
   x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = "#3fa60a"; x.font = F(800, 40); x.fillText("Recordatorio · a Carla R.", 36, 48);
   x.fillStyle = "#0b1220"; x.font = F(700, 44); x.fillText("Hola, Carla. Te recordamos tu alquiler", 36, 116); x.fillText("de diciembre: vence el 10.", 36, 176);
   tilde(x, w - 80, 178, 30, "#3fa60a", 8); tilde(x, w - 62, 178, 30, "#3fa60a", 8);
@@ -880,12 +883,12 @@ const CAM_A = (k) => [lerp(-0.1, -0.08, k), 1.38, lerp(3.2, 3.02, k), -0.1, 1.22
 const CAM_A2 = (k) => [lerp(-0.34, -0.32, k), 1.36, lerp(2.95, 2.8, k), -0.3, 1.24, 0.0, 50];        // los dos, más cerca
 const CAM_SM = (k) => [0.26, 1.32, lerp(2.4, 2.3, k), 0.14, 1.26, 0.5, 44];                           // Silvana y su celular
 const CAM_SC = (k) => [0.1, 1.26, lerp(2.05, 1.95, k), 0.02, 1.25, 0.3, 40];                           // Silvana de cerca
-const CAM_DC = (k) => [-0.34, 1.34, lerp(0.85, 0.75, k), -0.58, 1.3, -1.3, 46];                           // Diego de cerca
-const CAM_DB = (k) => [lerp(-2.35, -2.3, k), 1.5, -2.42, -0.72, 0.98, -1.3, 50];
+const CAM_DC = (k) => [-0.54, 1.34, lerp(0.85, 0.75, k), -0.78, 1.3, -1.3, 46];                           // Diego de cerca
+const CAM_DB = (k) => [lerp(-2.45, -2.4, k), 1.5, -2.42, -0.88, 1.2, -1.3, 60];   // (r1) más abierto y mirando más alto: lugar para la burbuja arriba de Diego
 const CAM_S4 = (k) => [0.2, 1.32, lerp(2.65, 2.55, k), 0.1, 0.96, 0.5, 46];                           // Silvana arriba, la tarjeta de la transferencia abajo                        // Diego de frente desde la pared; Silvana al fondo
 const CAM_PAL = (k) => [PX + 0.1, 1.3, lerp(3.3, 3.15, k), PX + 0.05, 1.08, 0.6, 46];
 const CAM_PAL2 = (k) => [PX + 0.2, 1.36, lerp(2.7, 2.6, k), PX + 0.12, 1.2, 0.6, 44];
-const CAM_Z = (k) => [-0.3, 1.3, lerp(2.6, 2.5, k), -0.22, 0.93, 0.3, 50];
+const CAM_Z = (k) => [-0.34, 1.3, lerp(2.3, 2.22, k), -0.26, 0.98, 0.3, 50];   // (r1) más cerca: los dos llenan más y abajo queda menos escritorio vacío
 const CAM_Q2 = (k) => [lerp(-0.34, -0.32, k), 1.32, lerp(2.5, 2.4, k), -0.32, 1.14, 0.0, 50];                        // parte 2: los dos, de cerca, el escritorio despejado
 const dos = (a, b, f) => [[a, ...f(0)], [b, ...f(1)]];
 const PLANOS = [
@@ -913,7 +916,8 @@ const PLANOS = [
   ["Q3", T.q3, null],
   ["Q4a", T.q4, dos(T.q4, T.q4b, CAM_Q2)],
   ["Q4b", T.q4b, null],
-  ["Q4s", T.q4s, dos(T.q4s, T.q4c, CAM_SC)],
+  ["Q4s", T.q4s, dos(T.q4s, T.q4t, CAM_SC)],
+  ["Q4t", T.q4t, null],     // (r1) el celular: "Una. Con nombre y todo."
   ["Q4c", T.q4c, [[T.q4c, -0.7, 1.26, -0.72, -1.06, 1.06, -2.0, 54], [T.z, -0.74, 1.25, -0.82, -1.06, 1.06, -2.0, 54]]],
   ["Z", T.z, dos(T.z, DUR, CAM_Z)],
 ];
@@ -969,7 +973,7 @@ const aC = (giro = 0, asiente = 0, ladea = 0.03) => ({ cabeza: { giro, asiente, 
 const sube = (t, a, d = 0.3) => eio(sg(t, a, a + d));
 // cuánto está girada Silvana hacia Diego (atrás a su derecha): 0..1
 function haciaDiego(t) {
-  if (t < P1) return Math.max(sube(t, T.p2 + 0.02, 0.32) * (1 - sube(t, T.p4 - 0.05, 0.3)), sube(t, T.p4c - 0.3, 0.3) * (1 - sube(t, T.p5 - 0.05, 0.2)));
+  if (t < P1) return Math.max(sube(t, T.p2 + 0.02, 0.32) * (1 - sube(t, T.p4 - 0.34, 0.3)), (t >= T.p4c ? 1 : 0) * (1 - sube(t, T.p5 - 0.05, 0.2)));
   if (t >= T.q2 - 1 && t < T.q2c) return 1 - sube(t, T.q2b - 0.3, 0.25);
   return 0;
 }
@@ -990,13 +994,14 @@ function poseSilvanaOf(t) {
       pr.manoI = papelI; pr.manoD = papelD; pr.resal = "mano";
       if (t >= T.p1b && t < T.p2) {
         // toca "Silenciar" con la izquierda y contesta al aire, con sonrisa de teléfono
-        const u = Math.sin(Math.PI * sg(t, T.sil - 0.3, T.sil + 0.24)); pr.manoI = lerpV(papelI, enTel(0.34), eio(u)); pr.dedoI = u > 0.25 ? 1 : 0;
-        if (t >= T.sil + 0.08) { pr.cejas = { alto: 0.55, ang: 0.2 }; pr.boca = { sonrisa: 0.5, abierta: 0, ancho: 1.05 }; pr.ojos = { abiertos: 1, x: 0.3, y: -0.2, feliz: 0.15 }; }
+        // (r1) sin la mano al celular: el dedo quedaba detrás de la pantalla y asomaba la yema sobre "Don Alberto"; el
+        // silenciar lo cuentan el botón que cambia, el cartel "Silenciado" con su guía y el clic
+        if (t >= T.s1 - 0.1) { pr.cejas = { alto: 0.55, ang: 0.2 }; pr.boca = { sonrisa: 0.5, abierta: 0, ancho: 1.05 }; pr.ojos = { abiertos: 1, x: 0.3, y: -0.2, feliz: 0.15 }; }
       }
     } else if (t < T.p5) {
       // P4: suelta la tira y agarra el celular; decidida; después mira a Diego
       const u = sube(t, T.suelta, 0.3);
-      pr.manoI = lerpV(papelI, CEL_I, u); pr.manoD = lerpV(papelD, CEL_D, u); pr.codoI = [0.6, -0.8, -0.3]; pr.codoD = [-0.6, -0.8, -0.3]; pr.cel = u > 0.6 ? 1 : 0;
+      pr.manoI = lerpV(papelI, CEL_I, u); pr.manoD = lerpV(papelD, CEL_D, u); pr.codoI = [0.6, -0.8, -0.3]; pr.codoD = [-0.6, -0.8, -0.3]; pr.cel = 1;   // (r1) el celular ya en la mano al cortar (antes saltaba del soporte a la mano)
       if (hd < 0.3) { pr.cabeza = { giro: 0.02, asiente: 0.26, ladea: 0.02 }; pr.ojos = { abiertos: 0.95, x: 0, y: -0.65, tension: 0.1 }; pr.cejas = { alto: 0.1, ang: -0.15 }; pr.boca = { sonrisa: 0.15, abierta: 0, ancho: 1 }; }
       else { pr.ojos = { abiertos: 1, x: -0.5, y: 0, tension: 0 }; pr.cejas = { alto: 0.85, ang: 0.3 }; pr.boca = { sonrisa: -0.25, abierta: 0, ancho: 0.8 }; }
     } else if (t < T.p6b) {
@@ -1008,8 +1013,9 @@ function poseSilvanaOf(t) {
       // P6b: cierra los ojos y destapa el resaltador
       const k = sube(t, T.sinN2 - 0.05, 0.25), d = sube(t, T.tapa, 0.2);
       pr.cabeza = { giro: 0.03, asiente: lerp(0.02, 0.1, k), ladea: 0.03 }; pr.ojos = { abiertos: lerp(0.8, 0.14, k), x: 0, y: -0.1, tension: 0.5 }; pr.cejas = { alto: 0.3, ang: 0.7 }; pr.boca = { sonrisa: -0.45, abierta: 0, ancho: 0.95 };
-      pr.resal = "alto"; pr.manoD = [-0.15, 0.5, 0.4]; pr.codoD = [-1, -0.7, -0.1];
-      const su = sube(t, T.p6b + 0.15, 0.3); pr.manoI = lerpV([0.2, 0.32, 0.36], lerpV([-0.05, 0.6, 0.42], [0.2, 0.62, 0.4], d), su); pr.codoI = [1, -0.7, -0.1];
+      // (r1) a la altura del pecho (antes a la altura de la boca: el capuchón le pasaba por los labios)
+      pr.resal = "alto"; pr.manoD = [-0.13, 0.36, 0.42]; pr.codoD = [-1, -0.7, -0.1];
+      const su = sube(t, T.p6b + 0.15, 0.3); pr.manoI = lerpV([0.2, 0.32, 0.36], lerpV([-0.03, 0.44, 0.44], [0.2, 0.44, 0.42], d), su); pr.codoI = [1, -0.7, -0.1];
     }
     bocaVoz(pr, t, T.s1, ENV.s1, 0.45); bocaVoz(pr, t, T.s2, ENV.s2, 0.45); bocaVoz(pr, t, T.s3, ENV.s3, 0.45); bocaVoz(pr, t, T.s4, ENV.s4, 0.45); bocaVoz(pr, t, T.s5, ENV.s5, 0.45);
     return pr;
@@ -1033,14 +1039,16 @@ function poseSilvanaOf(t) {
 const D_ESP = Math.PI + 0.3, D_GIR = 0.5;
 function giradoD(t) {
   if (t >= P1) return sube(t, T.z - 0.4, 0.3);   // en el cierre, girado hacia la cámara
-  return Math.max(sube(t, T.s2 + 0.3, 0.4) * (1 - sube(t, T.p4 - 0.05, 0.3)), sube(t, T.p4c - 0.02, 0.2) * (1 - sube(t, T.p5 - 0.05, 0.25)), sube(t, T.p6b - 0.02, 0.32));
+  // (r1) en P2 gira en 0,6 s (antes 0,4: se veía el perfil encimado a la cara de ella); en P4c y P6b el plano arranca con
+  // él ya girado (antes giraba 180° en 5 cuadros)
+  return Math.max(sube(t, T.s2 + 0.2, 0.6) * (1 - sube(t, T.p4 - 0.05, 0.3)), (t >= T.p4c ? 1 : 0) * (1 - sube(t, T.p5 - 0.05, 0.25)), t >= T.p6b ? 1 : 0);
 }
 const raizDiego = (t) => ({ x: DG.x, y: -0.08, z: DG.z, giro: lerp(D_ESP, D_GIR, giradoD(t)), sentado: 1, inclina: 0.04 });
 function poseDiego(t) {
   const k = giradoD(t);
   const pr = { ...raizDiego(t), ...aC(0.05, 0.06), ...NADA, manoI: [0.19, 0.2, 0.3], codoI: [1, -0.6, -0.2], manoD: [-0.19, 0.2, 0.3], codoD: [-1, -0.6, -0.2], dedoI: 0, dedoD: 0, t };
   pr.cel = 0;
-  const tecI = aCuerpo(diego, V3(-0.76, MESA_Y + 0.05, -1.84)), tecD = aCuerpo(diego, V3(-0.5, MESA_Y + 0.05, -1.84));
+  const tecI = aCuerpo(diego, V3(-0.96, MESA_Y + 0.05, -1.84)), tecD = aCuerpo(diego, V3(-0.7, MESA_Y + 0.05, -1.84));
   if (k < 0.5) { const u = 1 - k * 2; pr.manoI = lerpV(pr.manoI, tecI, u); pr.manoD = lerpV(pr.manoD, tecD, u); }
   pr.cabeza = { giro: lerp(0.12, -0.12, k), asiente: lerp(0.0, 0.03, k), ladea: 0.02 };
   Object.assign(pr, { ojos: { abiertos: 1, x: 0, y: 0, tension: 0.05 }, cejas: { alto: 0.15, ang: 0.15 }, boca: { sonrisa: 0.05, abierta: 0, ancho: 1 } });
@@ -1117,7 +1125,7 @@ function renderAt(tIn) {
   celS.visible = celD.visible = celA.visible = false; tazaS.visible = false; resal.visible = resalTapa.visible = false;
   telS.userData.piv.visible = true;
   if (lugar === "of") {
-    silvana.raiz.visible = pa !== "P2i" && pa !== "P3b"; sillaS.visible = pa !== "P3b"; diego.raiz.visible = !INS_MON.includes(pa) && !["Q4c", "P5b", "Q2b", "Q4s", "P4"].includes(pa);
+    silvana.raiz.visible = pa !== "P2i" && pa !== "P3b"; sillaS.visible = pa !== "P3b"; diego.raiz.visible = !INS_MON.includes(pa) && !["Q4c", "P5b", "Q2b", "Q4s", "Q4t", "P4"].includes(pa);
     cartelNombre.visible = pa === "Z"; sillaD.visible = diego.raiz.visible;
     silvana.poner({ ...raizSilvana(t), t }); diego.poner({ ...raizDiego(t), t });   // las raíces en su lugar antes de aCuerpo
     const ps = callada(poseSilvanaOf(t)); silvana.poner(ps);
@@ -1136,7 +1144,7 @@ function renderAt(tIn) {
     else if (ps.resal === "alto") {
       resal.position.set(manoD.x + 0.005, manoD.y - 0.01, manoD.z + 0.03); resal.rotation.z = -0.25;
       resalTapa.visible = true; resalTapa.position.copy(resal.position); resalTapa.rotation.copy(resal.rotation); resalTapa.translateY(0.082);
-      if (t >= T.tapa) { const u = t - T.tapa; resalTapa.position.x += 0.5 * u; resalTapa.position.y += 1.5 * u - 4.9 * u * u; resalTapa.position.z += 0.25 * u; resalTapa.rotation.z -= 14 * u; if (resalTapa.position.y < MESA_Y - 0.6) resalTapa.visible = false; }
+      if (t >= T.tapa) { const u = t - T.tapa; resalTapa.position.x += 0.95 * u; resalTapa.position.y += 0.55 * u - 4.9 * u * u; resalTapa.position.z += 0.3 * u; resalTapa.rotation.z -= 14 * u; if (resalTapa.position.y < MESA_Y - 0.6) resalTapa.visible = false; }
     } else { resal.position.set(-0.33, MESA_Y + 0.014, 1.02); resal.rotation.set(0, 0.5, Math.PI / 2); resalTapa.visible = resal.visible; resalTapa.position.copy(resal.position); resalTapa.rotation.copy(resal.rotation); resalTapa.translateY(0.082); }
   }
   if (lugar === "pa") {
@@ -1155,9 +1163,9 @@ function renderAt(tIn) {
     const k = eo(sg(t, T.p2i, T.p2i + 0.4)), v2 = v.slice(); for (const j of [0, 1, 2]) v2[j] += (v[j] - v[j + 3]) * (0.22 * (1 - k) - 0.03 * sg(t, T.p2i, T.p3));
     ponerVista(v2, v2, 0, up, up);
   }
-  if (pa === "P5" || pa === "Q4b") {
+  if (pa === "P5" || pa === "Q4b" || pa === "Q4t") {
     const { v, up } = vistaPantalla(telS.userData.piv, telS.userData.centro, V3(0, 0, 1), telS.userData.H, 0.52, 40, -0.02);
-    const t0 = pa === "P5" ? T.p5 : T.q4b, t1 = pa === "P5" ? T.p5b : T.q4s;
+    const t0 = pa === "P5" ? T.p5 : pa === "Q4b" ? T.q4b : T.q4t, t1 = pa === "P5" ? T.p5b : pa === "Q4b" ? T.q4s : T.q4c;
     const k = eio(sg(t, t0, t1)), v2 = v.slice(); for (const j of [0, 1, 2]) v2[j] += (v[j] - v[j + 3]) * 0.1 * (1 - k);
     ponerVista(v2, v2, 0, up, up);
   }
@@ -1198,7 +1206,7 @@ function tarjetas(t, pa) {
   }
   if (pa === "P2" && vivo(T.s2, LEN.s2)) hablar(GL.s2, silvana, ent(T.s2 - 0.04), 2, 60, 200);
   if (pa === "P2i") {
-    if (vivo(T.d1, LEN.d1)) { const g = t < T.sinNombre ? GL.d1a : GL.d1; ponerGlobo(g, 540, 1650, t < T.sinNombre ? ent(T.d1 - 0.04) : ent(T.sinNombre), null, 2); }
+    if (vivo(T.d1, LEN.d1)) { const g = t < T.sinNombre ? GL.d1a : GL.d1; ponerGlobo(g, 540, 1650, t < T.sinNombre ? ent(T.d1 - 0.04) : 1, null, 2); }
     if (t >= T.rod) { const [rx, ry] = objPx(hojaIns, V3(-0.02, -0.28 + (2370 - 1260) * (0.56 / 2370), 0.001)); ponerGlobo(ROT.rod, 500, 1330, ent(T.rod), null, 3); ponerGuia(GUIAS[0], 420, 1250, rx, ry + 30, sg(t, T.rod, T.rod + 0.2)); }
   }
   if (pa === "P3") {
@@ -1209,16 +1217,17 @@ function tarjetas(t, pa) {
   if (["P4", "P4b", "P4c"].includes(pa)) {
     if (t >= T.cardS) { estado(TRS, "envS", t >= T.envS); ponerGlobo(TRS, 277, 1440, ent(T.cardS), null, 1); }
     if (t >= T.cardD) { estado(TRD, "envD", t >= T.envD); ponerGlobo(TRD, 803, 1440, ent(T.cardD), null, 1); }
-    if (pa === "P4" && vivo(T.s4, LEN.s4)) { const g = t < T.leDep ? GL.s4a : GL.s4; hablar(g, silvana, t < T.leDep ? ent(T.s4 - 0.04) : ent(T.leDep), 2, 0, 160); }
+    if (pa === "P4" && vivo(T.s4, LEN.s4)) { const g = t < T.leDep ? GL.s4a : GL.s4; hablar(g, silvana, t < T.leDep ? ent(T.s4 - 0.04) : 1, 2, 0, 160); }
     if (pa === "P4b" && vivo(T.d3, LEN.d3)) hablar(GL.d3, diego, ent(T.d3 - 0.04), 2, 0, 160);
     if (pa === "P4c" && t >= T.rotDos) ponerGlobo(ROT.dos, 540, 300, ent(T.rotDos), null, 3);
   }
   if (pa === "P5" && vivo(T.al2, LEN.al2)) altavozAbajo(GL.al2, T.al2 - 0.04);
   if (pa === "P5b") {
-    if (vivo(T.s5, LEN.s5)) { const g = t < T.conSu ? GL.s5a : GL.s5; hablar(g, silvana, t < T.conSu ? ent(T.s5 - 0.04) : ent(T.conSu), 2, 0, 160); }
+    if (vivo(T.s5, LEN.s5)) { const g = t < T.conSu ? GL.s5a : GL.s5; hablar(g, silvana, t < T.conSu ? ent(T.s5 - 0.04) : 1, 2, 0, 160); }
     if (vivo(T.al3, LEN.al3 + 0.3)) ponerGlobo(GL.al3, 540, 1640, ent(T.al3 - 0.04), null, 3);
   }
-  if (pa === "P6b" && vivo(T.d4, LEN.d4 + 0.3)) { const g = t < T.sinN2 ? GL.d4a : GL.d4; hablar(g, diego, t < T.sinN2 ? ent(T.d4 - 0.04) : ent(T.sinN2), 2, 120, 160); }
+  if (pa === "P6" && t < T.ding - 0.06) ponerGlobo(GL.al3, 540, 1640, 1, null, 3);   // (r1) antes duraba 0,2 s
+  if (pa === "P6b" && vivo(T.d4, LEN.d4 + 0.3)) { const g = t < T.sinN2 ? GL.d4a : GL.d4; hablar(g, diego, t < T.sinN2 ? ent(T.d4 - 0.04) : 1, 2, 120, 160); }
   // ---- parte 2 ----
   if (pa === "Q1i" && t >= T.rotQ1) ponerGlobo(ROT.dia1, 540, 1730, ent(T.rotQ1), null, 3);
   if (pa === "Q1b" && vivo(T.a1, LEN.a1)) hablar(GL.a1, agustina, ent(T.a1 - 0.04), 2, 0, 200);
@@ -1240,8 +1249,8 @@ function tarjetas(t, pa) {
   if (pa === "Q4b" && vivo(T.al4, LEN.al4)) altavozAbajo(GL.al4, T.al4 - 0.04);
   if (pa === "Q4s") {
     if (vivo(T.s7, LEN.s7)) hablar(GL.s7, silvana, ent(T.s7 - 0.04), 2, 0, 160);
-    if (vivo(T.al5, LEN.al5 + 0.1)) { const g = t < T.conNombre ? GL.al5a : GL.al5; ponerGlobo(g, 540, 1620, t < T.conNombre ? ent(T.al5 - 0.04) : ent(T.conNombre), null, 3); }
   }
+  if (pa === "Q4t" && vivo(T.al5, LEN.al5 + 0.1)) altavozAbajo(t < T.conNombre ? GL.al5a : GL.al5, t < T.conNombre ? T.al5 - 0.04 : -9);
   if (pa === "Q4c") {
     estado(HORAS, "horas", t >= T.h0 ? 1 : 0);
     const [rx, ry] = objPx(rollito); ponerGlobo(HORAS, 540, 1690, t >= T.h0 ? ent(T.h0) : ent(T.q4c + 0.05), null, 3); ponerGuia(GUIAS[0], 300, 1560, rx, ry + 20, sg(t, T.q4c + 0.1, T.q4c + 0.3));
