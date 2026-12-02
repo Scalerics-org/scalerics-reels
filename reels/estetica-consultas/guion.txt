@@ -1,0 +1,34 @@
+[sin narrador Orus: el chiste va en burbujas, en el celular de Lorena (las consultas del domingo, la foto y el audio de Jimena) y en el cajón que vibra; la solución va en la interfaz recreada (el chat del agente de IA con precio, promo, huecos y seña, la bandeja del domingo, la agenda que se llena, el panel "Para vos", la respuesta del láser en el celular de Jimena); voces por archivo en partes/*.txt, ver partes/voces.md · 45,0 s · parte 1 0,00-20,17 · cartel 20,17-22,47 · parte 2 + cierre 22,47-45,03 (22,6 s, 50 %)]
+[parte 1 · el problema · el gabinete de "Lorena Estética", lunes 17:40]
+[cuadro 0: arriba, gigante, "CENTROS DE ESTÉTICA" y el chip "Lunes, 17:40." · Carolina en la camilla con los parches de gel bajo los ojos, lista para el lifting · la lámpara lupa prendida · Lorena con guantes de nitrilo navy y el celular en la mano]
+CAROLINA: Lore, ¿arrancamos?
+LORENA: Ya va. Contesto las de ayer.
+[inserto del celular de Lorena · rótulo "Sin contestar: 14 · desde el domingo a la noche" · el chat de Sofía: "¿Precio del lifting?" dom 21:14 · la respuesta se escribe con la voz]
+LORENA: Hola, linda. Sale mil novecientos. ¿Te reservo?
+[enviado lun 17:41 · "Ya reservé, gracias." · aviso de Pato: "Ya me hice." · aviso de Mónica: "Conseguí para hoy, gracias igual."]
+[el chat de Jimena: "¿Hacen lifting?" dom 23:47 · la respuesta de Lorena lun 17:42 · llega la foto (Jimena con las pestañas recién hechas) y el audio]
+JIMENA (audio): Lore, ya me hice las pestañas en otro lado. ¿Te gustan?
+[primer plano de Lorena mirando la foto · pausa]
+LORENA: Divinas.
+[rótulo: "Domingo: 14 consultas · 9 reservaron en otro lado · 9 × $ 1.900 · $ 17.100" (rojo apagado)]
+[plano medio: Lorena, Carolina, el carrito con el cajón]
+JIMENA (audio): ¡Gracias! ¿Y el láser? Contestame rápido, eh.
+[Lorena abre el cajón del carrito, deja el celular adentro y lo cierra]
+LORENA: Arrancamos.
+[el cajón vibra tres veces: "Sin contestar: 1 · 2 · 3" · Vale lo mira · stinger]
+NARRADOR: Un agente de IA más tarde.
+[cartel · time card de dibujito, fondo verde de marca: "Un agente / de IA / más tarde…" (nunca "Scalerics") · audio reusado de contable-consultas]
+[parte 2 · la solución]
+[chip "Domingo, 21:14." · el living de Lorena: buzo verde, mate, el celular se prende en la mesita · inserto: el chat del agente con Sofía (cabecera "agente de IA"): "¡Hola, Sofía! El lifting de pestañas sale $ 1.900. Esta semana, con perfilado de cejas de regalo. Tengo lugar:" Lun 10:00 · Mar 15:30 · Sáb 11:00 · toca Mar 15:30 · "Seña $ 500 · Pagar" · "Seña paga ✓ · Martes 15:30 reservado" · rótulo "Contesta al instante, con tus precios y tu agenda"]
+[la bandeja del agente, "Domingo a la noche": Sofía, Pato, Mónica, Jimena (sáb 11:00) reservaron ✓ · "Contestó 14 · Reservó 9" · la agenda de la semana: 9 turnos nuevos en verde · rótulo "Reserva con seña"]
+[chip "Lunes, 17:40." · el mismo cuadro 0: Lorena ya está con el microcepillo]
+CAROLINA: Lore, ¿arrancamos?
+LORENA: Ya arrancamos.
+[la tablet del carrito, "Desde el domingo": Contestó 14 ✓ · Reservó · seña paga 9 ✓ · Para vos 1 · Lucía: «Estoy embarazada de 5 meses, ¿me puedo hacer el lifting?» · Te la pasó a vos · rótulo "Lo delicado te lo pasa a vos"]
+[chip "Sábado, 11:30." · Jimena en la camilla de Lorena, con el espejo de mano y las pestañas hechas]
+JIMENA: Divinas. ¿Y el láser?
+LORENA: Ya te contestó.
+[vibra el celular de Jimena · su "¿Y el láser?" sáb 11:18 (desde la sala de espera) y la respuesta del agente a las 11:18: "Láser piernas: $ 1.800 la sesión, o el paquete de 10 a $ 18.000. Tengo lugar:" Jue 16:00 · Sáb 12:00 · toca Jue 16:00 · "Seña paga ✓ · Láser · jueves 16:00"]
+JIMENA: Ah. Rápido, eh.
+[cierre · Lorena a cámara detrás del mostrador, la tablet con el panel al lado · tarjeta: "Comentá" / "RESERVAS" (recuadro verde) / "y te mando cómo funciona para tu centro" · al final: "Un agente de IA que contesta y reserva con seña por vos" / "scalerics.com"]
+LORENA: Comentá RESERVAS y te mando cómo funciona para tu centro.

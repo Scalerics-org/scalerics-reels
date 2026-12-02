@@ -1,5 +1,11 @@
 # estetica-consultas · plan · CENTROS DE ESTÉTICA, dolor + solución (3D real), ~41 s
 
+> **Aprobado por el coordinador (02-12) con cambios; lo construido difiere así (ver NOTAS-constructor.md):** la palabra es
+> **RESERVAS** (no CONSULTAS: ya la usó contable-consultas); panel 14 · 9 · 1 del mismo domingo; en P4 sale el segundo
+> "Lore, ¿arrancamos?" (largo) y queda el cajón; en Q1 sale la vuelta al living de las 23:47 (la bandeja muestra a
+> Jimena); Lorena el domingo con buzo **verde apagado** (crema sobre el sillón crema no se leía); duración real 45,0 s,
+> parte 2 + cierre 22,6 s (50 %).
+
 **De qué trata.** Lunes 17:40 en "Lorena Estética" (el centro de `estetica-turnos` y `estetica-sesiones`). Carolina está
 en la camilla con los parches de gel bajo los ojos, lista para su **lifting de pestañas**; Lorena tiene los guantes
 puestos y el celular en la mano. **"Lore, ¿arrancamos?"** / **"Ya va. Contesto las de ayer."** Las consultas del domingo
@@ -17,7 +23,7 @@ semana se llena de verde. El lunes 17:40, el mismo cuadro: **"Lore, ¿arrancamos
 único que le pasó es lo delicado ("Estoy embarazada, ¿me puedo hacer el lifting?"). Sábado 11:30: Jimena en la camilla
 de Lorena se mira al espejo: **"Divinas. ¿Y el láser?"** / **"Ya te contestó."** (su consulta de la sala de espera ya
 tiene respuesta, con los huecos) · toca jueves 16:00, seña ✓ · **"Ah. Rápido, eh."** Cierre: Lorena a cámara:
-**"Comentá CONSULTAS y te mando cómo funciona para tu centro."**
+**"Comentá RESERVAS y te mando cómo funciona para tu centro."**
 
 - **Producto: agente de IA** para el centro. Atiende el WhatsApp y el Instagram del centro **al instante y a cualquier
   hora**, con los **precios, la promo de la semana y los horarios reales** (los carga el centro); **muestra los huecos de
@@ -69,10 +75,10 @@ tiene respuesta, con los huecos) · toca jueves 16:00, seña ✓ · **"Ah. Rápi
 | 10-jimena | Jimena | Despina | "Divinas. ¿Y el láser?" | En persona (sin filtro), mirándose al espejo, encantada; "¿y el láser?" al pasar, curiosa. ~1,6 s. |
 | 11-lorena | Lorena | Kore | "Ya te contestó." | Sacándose los guantes, tranquila, un poquito canchera (sabe que es así). ~0,8 s. |
 | 12-jimena | Jimena | Despina | "Ah. Rápido, eh." | Leyendo el celular, sorprendida y aprobando; "Ah." de descubrimiento, pausa mínima, "rápido, eh" como elogio (callback de "Contestame rápido, eh."). ~1,0 s. |
-| 13-lorena | Lorena | Kore | "Comentá CONSULTAS y te mando cómo funciona para tu centro." | A cámara, de colega a colega, cálida y clara, sin tono de aviso; "CONSULTAS" un poco marcado. ~3,0 s; atempo 1,05 si pasa de 3,3 s. |
+| 13-lorena | Lorena | Kore | "Comentá RESERVAS y te mando cómo funciona para tu centro." | A cámara, de colega a colega, cálida y clara, sin tono de aviso; "RESERVAS" un poco marcado. ~3,0 s; atempo 1,05 si pasa de 3,3 s. |
 
 - Vale **no habla** (como en toda la serie): gestos. Sofía y Pato solo existen como nombres en el chat.
-- "Mil novecientos" se dice; en pantalla "$ 1.900". "CONSULTAS" en pantalla en mayúsculas en el recuadro verde.
+- "Mil novecientos" se dice; en pantalla "$ 1.900". "RESERVAS" en pantalla en mayúsculas en el recuadro verde.
 - Sin voz (solo texto y pop): los chips, las consultas del domingo, las tres respuestas "Ya reservé…", el contador del
   cajón, el chat del agente, la agenda, el panel, la consulta delicada, la respuesta del láser, los rótulos.
 
@@ -162,7 +168,7 @@ tiene respuesta, con los huecos) · toca jueves 16:00, seña ✓ · **"Ah. Rápi
    a $ 18.000. Tengo: Jue 16:00 · Sáb 12:00" → toca "Jue 16:00" → **"Seña paga ✓"**.
 - Colores: rojo apagado `#c7655b` SOLO para el problema ("Sin contestar: 14", las horas del domingo vencidas, "Ya
   reservé…" con su tilde gris, el rótulo de $ 17.100, el contador del cajón). Verde `#5ce611` para lo resuelto (✓, los
-  botones de hueco, "Seña paga", "Reservó: 9", "Para vos", la agenda que se llena, CONSULTAS, el recuadro de los
+  botones de hueco, "Seña paga", "Reservó: 9", "Para vos", la agenda que se llena, RESERVAS, el recuadro de los
   subtítulos).
 - Burbujas de diálogo como en estetica-sesiones (crema, borde navy 8 px, sombra dura, Lexend 800 navy ≥ 48 px, cola a
   quien habla). "Lore, ¿arrancamos?" en P1, P4 y Q2 con la MISMA burbuja (mismo lugar, mismo tamaño). "Divinas." de
@@ -201,7 +207,7 @@ Time card de siempre: fondo verde de marca con manchas y burbujas, letras que re
 ## CIERRE (37,20-41,00 s)
 | t (s) | plano y cámara | qué pasa | SFX |
 |---|---|---|---|
-| 37,20-41,00 | **C · Lorena a cámara**, plano medio detrás del mostrador de la recepción, sin guantes, la puerta de vidrio con "Lorena Estética" atrás. Push-in suave. | 37,30-40,30 · **Lorena: "Comentá CONSULTAS y te mando cómo funciona para tu centro."** · sobre "CONSULTAS" entra la tarjeta abajo de la cara: "Comentá" / **"CONSULTAS"** (Lexend 900 ~140 px en el recuadro verde, entero dentro del ancho seguro) / "y te mando cómo funciona para tu centro" · en los últimos 0,8 s: "Un agente de IA que contesta y reserva por vos" (~38 px) / **"scalerics.com"** en verde. | pop en "CONSULTAS" · acorde de cierre de la cama spa |
+| 37,20-41,00 | **C · Lorena a cámara**, plano medio detrás del mostrador de la recepción, sin guantes, la puerta de vidrio con "Lorena Estética" atrás. Push-in suave. | 37,30-40,30 · **Lorena: "Comentá RESERVAS y te mando cómo funciona para tu centro."** · sobre "RESERVAS" entra la tarjeta abajo de la cara: "Comentá" / **"RESERVAS"** (Lexend 900 ~140 px en el recuadro verde, entero dentro del ancho seguro) / "y te mando cómo funciona para tu centro" · en los últimos 0,8 s: "Un agente de IA que contesta y reserva por vos" (~38 px) / **"scalerics.com"** en verde. | pop en "RESERVAS" · acorde de cierre de la cama spa |
 
 ## Revisión pedida para este reel (además de 8c)
 - **Cuadro 0:** "CENTROS DE ESTÉTICA" entero sin tapar caras; se lee "lifting de pestañas" (parches, lámpara lupa, kit),
@@ -229,7 +235,7 @@ mitad de arriba (nunca el celular solo). Alternativa: `grande` "¿Arrancamos?" s
 con el render.
 
 ## descripcion.txt (borrador)
-Primera línea: "Comentá CONSULTAS y te mando cómo funciona para tu centro de estética." Después: el domingo a la noche
+Primera línea: "Comentá RESERVAS y te mando cómo funciona para tu centro de estética." Después: el domingo a la noche
 entran las consultas y el lunes ya reservaron en otro lado; un agente de IA contesta al instante por WhatsApp e Instagram
 con tus precios, promos y horarios, muestra los huecos de la agenda y reserva con seña; lo delicado te lo pasa a vos.
 "Agendá una videollamada gratis en scalerics.com (link en el perfil)" y 5-6 hashtags.

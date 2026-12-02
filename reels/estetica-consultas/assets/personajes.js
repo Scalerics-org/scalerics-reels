@@ -353,6 +353,15 @@ export function crearPersonaje(cfg) {
       }
       // delineado arriba
       const del = mesh(new THREE.TorusGeometry(0.073, 0.008, 6, 24, Math.PI * 0.75), pm, 0, 0.004, 0.02); del.rotation.z = Math.PI * 0.125; g.add(del);
+      // (estetica-consultas) pestañas con lifting: siete arcos largos y curvados hacia arriba en el borde de arriba
+      if (c.pestanasLifting) {
+        for (let i = 0; i < 7; i++) {
+          const a = -0.95 + i * (1.9 / 6), L = 0.034 + 0.012 * Math.cos(a * 1.2);
+          const curva = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, L * 0.25, L * 0.75), new THREE.Vector3(0, L * 0.95, L * 0.55));
+          const piv = new THREE.Group(); piv.position.set(Math.sin(a) * 0.07, Math.cos(a) * 0.072, 0.03); piv.rotation.set(0, 0, -a * 0.85); g.add(piv);
+          piv.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 8, 0.0042, 5, false), pm));
+        }
+      }
     }
     // ojo cerrado (parpadeo, guiño, sorbo): el ojo se esconde y queda una línea curva oscura, como en el dibujo animado
     // (las-siete-y-cincuenta-y-nueve, ronda 1: el párpado cerrado se veía como una bola de piel)
