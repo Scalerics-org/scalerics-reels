@@ -1,0 +1,15 @@
+{
+ "t": 8.6,
+ "chica": "Me lo cambiaste vos.",
+ "grande": "¿Fui yo?",
+ "sello": "TALLERES",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "PROVISORIO (guion): t y fondo_limpio se ajustan con el reel armado. Cuadro propuesto: P3, Óscar de frente con la boleta engrasada 'ALTERNADOR · W.' en la mano y la lata de boletas volcada en el banco; atrás Walter señalando el capó abierto de su hatchback blanco. Personajes en la mitad de arriba, sin tablet ni celular. Renderizar el fondo limpio como taller-service (VER=portada LIMPIO=1, cámara CAM_PORTADA en tres.js).",
+ "sello_top": "600px"
+}
