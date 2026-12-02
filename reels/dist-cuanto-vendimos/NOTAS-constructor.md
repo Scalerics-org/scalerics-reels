@@ -55,3 +55,22 @@ depósito. Sin SFX nuevos (todo de assets/sfx). No hay sonido de pava silbando (
 - La burbuja "¿Cuál pongo?" en Q2i tapa las pestañas del panel (el número se lee entero).
 - Nico dormido de noche quedó afuera (no entraba en el plano); la noche es Rubén con la calculadora, la cinta y el rótulo.
 - La pava se ve poco (en P4r/Q4n Nico está detrás del vidrio, de espaldas al irse).
+
+## Ronda 1 de corrección (sobre renders/revision-r1.mp4) · 45,2 s · parte 1 0-19,15 · parte 2 + cierre 21,45-45,17 (53 %)
+- Arte: Q4n partido en Q4n (primer plano de Rubén, sin parante sobre la cara) + Q4p (0,8 s, Nico en la puerta abierta con
+  la pava humeante, se da vuelta); noche de frente a la altura de los ojos, sin Patricia; las tres planillas con margen
+  (columnas y plano final); formulario más grande con la mano de Patricia (muñeca, manga, birome) que sigue lo escrito y
+  "aproximadamente" entero 0,5 s; manos nuevas de inserto (manoNueva/tocaEn2: palma, índice, pulgar, muñeca, manga);
+  rótulo del mostrador recién después del ✓; apertura de P2 con Rubén en cuadro; textos medidos con ajustar (hecho, boton,
+  pestañas, subtítulos, filas de Hoy con "$ 4.500"); Nico fuera de P4r; calendario oculto en los generales; camión de culata
+  (sin el cartel cortado); carpeta fuera de los insertos (el "PRE"); panel en "Hoy" hasta tocar "Últimos 12 meses"; mate en
+  el cierre; barras de 12 meses con ago-nov del panel; "$ 4.096.300" con espacio; push-in en P1 y en los primeros planos de
+  Rubén; cartel con burbujas dentro del cuadro y letras visibles desde la entrada; tarjeta de cierre ~3,0 s.
+- Guion/datos: "planillas" (no Excel) en pantalla, descripción y guion; noche "9:00 → 21:40 · y van por agosto"; chip
+  "Noviembre."; producto en cajas coherente (aceite 186 cajas; Javi 20 cajas a $ 3.740); Graciela agrega pan rallado
+  (4 productos, $ 38.600); portada nueva (contraplano de Patricia, ver portada.json).
+- Voces: pa3 toma b; huecos internos más cortos en r2, r4 (atempo 1,2), pa7, r8; r12 atempo 1,17.
+- Mezcla: CAMA 6; GV por línea (Patricia +1, pa7 -1, r8 -2, r10 -3,5, r11 -2); SFX que se perdían a -34/-35 (sorbo, tics,
+  celular que se desliza, pasos, pops de VENTAS -33 y de scalerics.com -34); montaje y pestañas con duck suave 0,22;
+  noche con ambiente hasta el cartel y pop en el rótulo; cama de la parte 2 en dos tramos con fundido antes de las
+  pestañas. -14,2 LUFS · voz-resto mín. +6,7 LU · sin voz máx. -31,0.
