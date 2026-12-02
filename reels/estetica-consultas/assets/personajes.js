@@ -394,6 +394,7 @@ export function crearPersonaje(cfg) {
     }
     const ab = cl(abierta);
     bocaAbierta.visible = lengua.visible = ab > 0.04;
+    bocaLinea.visible = !(c.labiosPegados && ab > 0.1);   // (r3) con la boca abierta, sin el labio encima (una sola boca)
     bocaAbierta.scale.set(w * 0.85, 0.008 + ab * 0.05, 0.02);
     bocaAbierta.position.y = c.labiosPegados ? (-abierta * 0.045 * 0.2) - (0.008 + ab * 0.05) * 0.72 : -ab * 0.028 - sonrisa * 0.008;
     lengua.position.y = bocaAbierta.position.y - ab * 0.022;
