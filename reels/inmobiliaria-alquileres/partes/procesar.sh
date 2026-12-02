@@ -1,0 +1,44 @@
+#!/bin/bash
+# arma las voces finales de assets/voice/ desde las tomas de partes/tomas/ (recorte a -38 dB al principio, -50 dB al final)
+cd "$(dirname "$0")/.."
+mkdir -p assets/voice partes/tmp
+TEL="highpass=f=300,lowpass=f=3400,acompressor=threshold=-24dB:ratio=3:attack=5:release=80,volume=-2dB"   # don Alberto por el altavoz del celular
+rec() { ffmpeg -loglevel error -y -i partes/tomas/$1.wav -af "silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.1,areverse" -ar 48000 -ac 1 partes/tmp/r-$1.wav; }
+v() { rec $1; ffmpeg -loglevel error -y -i partes/tmp/r-$1.wav -af "${3:-anull}" -ar 48000 -ac 1 assets/voice/$2.wav; }
+v 01-alberto-b   al1 "atempo=1.15,$TEL"   # don Alberto (Charon) "Silvana, ¿me depositaste?"
+v 02-silvana-a   s1                       # Silvana (Erinome) "Ya le confirmo."
+v 03-silvana-a   s2  "atempo=1.1"         # "Diego, ¿Agustina pagó?" (el STT oye "Diego Agustín apagó": los mismos sonidos)
+v 04-diego-d     d1  "atempo=1.12"        # Diego (Achird) "Hay tres de treinta mil. Sin nombre."
+v 05-silvana-b   s3  "atempo=1.05"        # "¿Y cuál es la de ella?"
+v 06-diego-a     d2                       # "Una."
+v 07-silvana-d   s4                        # "Paga siempre. Le deposito." (la única donde el STT oye "paga"; con atempo oye "para": va a velocidad normal)
+v 08-diego-c     d3                       # "Listo, le deposité."
+v 09-alberto-c   al2 "atempo=1.12,$TEL"   # "Silvana, me entraron dos."
+v 10-silvana-b   s5  "atempo=1.08"        # "Devuélvame una. Con su nombre."
+v 11-alberto-b   al3 "$TEL"               # "¡Cómo no!"
+v 12-diego-c     d4                       # "Entró una. Sin nombre."
+v 13-narrador-a  narrador "atempo=1.12"   # Rasalgethi "Un sistema de alquileres más tarde."
+v 14-agustina-a  a1  "atempo=1.06"        # Agustina (Laomedeia) "Listo. Pagado."
+v 15-diego-a     d5                       # "Tres de treinta mil."
+v 16-silvana-b   s6  "atempo=1.04"        # "¿Y cuál es la de Agustina?"
+v 17-diego-d     d6                       # "Esta."
+v 18-alberto-a   al4 "atempo=1.12,$TEL"   # "Silvana, me depositaste." (toma nueva: afirma)
+v 19-silvana-b   s7                       # "¿Dos veces?"
+v 20-alberto-b   al5 "atempo=1.08,$TEL"   # "Una. Con nombre y todo."
+v 21-silvana-a   s8  "atempo=1.05"        # (la b con atempo el STT oía "y Claire"; la a: "comment alquiler…", 3,41 s) "Comentá ALQUILER y te mando cómo funciona para tu inmobiliaria."
+# las pausas internas largas, más cortas (silencedetect a -34 dB): apretar <voz> <objetivo s>
+apretar() {
+  local f=assets/voice/$1.wav
+  read -r fin dur <<< "$(ffmpeg -hide_banner -nostats -i $f -af silencedetect=noise=-34dB:d=0.1 -f null - 2>&1 | grep -o 'silence_end: [0-9.]* | silence_duration: [0-9.]*' | awk '$5 > 0.3 { print $2, $5; exit }')"
+  [ -z "$fin" ] && return
+  local a=$(python3 -c "print(round($fin - $dur + $2 / 2, 3))") b=$(python3 -c "print(round($fin - $2 / 2, 3))")
+  ffmpeg -loglevel error -y -i $f -filter_complex "[0]atrim=0:$a,afade=t=out:st=$(python3 -c "print($a - 0.03)"):d=0.03[x];[0]atrim=start=$b,asetpts=PTS-STARTPTS,afade=t=in:d=0.03[y];[x][y]concat=n=2:v=0:a=1" -ar 48000 -ac 1 partes/tmp/ap.wav && mv partes/tmp/ap.wav $f
+}
+apretar d1 0.32    # "Hay tres de treinta mil." (0,57 → 0,32) "Sin nombre."
+apretar al5 0.28   # "Una." (0,40 → 0,28) "Con nombre y todo."
+apretar a1 0.22    # "Listo." (0,37 → 0,22) "Pagado."
+# tiempos por palabra de las que usa la escena y la pausa interna (silencedetect) de las de dos tiempos
+for k in s8:21-silvana; do
+  node ../../herramientas/tiempos.mjs assets/voice/${k%%:*}.wav partes/${k#*:}.txt assets/voice/palabras-${k%%:*}.json 2>&1 | grep -i "oyó" | sed "s/^/${k%%:*} /"
+done
+for f in assets/voice/*.wav; do printf "%s %s  pausas:%s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f) "$(ffmpeg -hide_banner -nostats -i $f -af silencedetect=noise=-34dB:d=0.1 -f null - 2>&1 | grep -o 'silence_end: [0-9.]* | silence_duration: [0-9.]*' | tr '\n' ';')"; done
