@@ -1,0 +1,17 @@
+{
+ "t": 1.6,
+ "chica": "1 de diciembre.",
+ "grande": "¿Cuánto vendieron?",
+ "sello": "DISTRIBUIDORAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "Fondo limpio (r3): P1 a 1,6 s con LIMPIO=1 PORTADA=1 (sin Rubén, el mate ni el termo delante) y la cámara 0.3,1.5,-2.2 → 0.2,1.22,0.08 fov 40: Patricia de frente (los lentes dentro de la cara) con la birome y la carpeta, el corcho detrás. Regenerar: SINAUDIO=1 LIMPIO=1 PORTADA=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev2.mjs \"1.6@0.3,1.5,-2.2,0.2,1.22,0.08,40\" renders/prev/por && cp renders/prev/por/t-00-1.60.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs. portada.mjs pide un mp4 aunque use el fondo limpio: si no hay render, poner un mp4 cualquiera en renders/dist-cuanto-vendimos-final.mp4. \"separacion\" 34 px entre la chica y la grande y \"sello_top\" 342px (r2). (r4) \"escala_grande\" 0,9 (opción nueva de portada.mjs, por defecto 1) y la mira más arriba: entra el rodete.",
+ "separacion": 34,
+ "sello_top": "342px",
+ "escala_grande": 0.9
+}
