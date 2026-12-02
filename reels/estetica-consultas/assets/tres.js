@@ -444,7 +444,7 @@ const tilde = (x, cx, cy, s, color = "#0b1220", lw = null) => { x.strokeStyle = 
 // =====================================================================================================
 // LOS PERSONAJES
 // =====================================================================================================
-const lorena = crearPersonaje({ ...ELENCO.lorena, franja: MARCA.navy2, dedos: true, parpadeoCada: 999, parpadeosExtra: [1.4, r2(T.q2i - 0.3)] });   // nunca mientras habla
+const lorena = crearPersonaje({ ...ELENCO.lorena, franja: MARCA.navy2, dedos: true, parpadeoCada: 999, parpadeosExtra: [1.4] });   // nunca mientras habla
 // Lorena el domingo en su casa: buzo verde apagado (ropa de casa), sin la chaqueta
 const lorenaCasa = crearPersonaje({ ...ELENCO.lorena, camisa: 0x6f8a68, franja: null, cuelloAlto: 0.06, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 const vale = crearPersonaje({ ...ELENCO.vale, dedos: true, parpadeoCada: 4.3 });

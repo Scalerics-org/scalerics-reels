@@ -136,3 +136,23 @@ Portada rehecha (fondo LIMPIO de 13,6 s con la cara nueva de Carolina; el sello 
 - Guion: chip "agente de IA" sobre la respuesta (Sofía sin chip); huecos del láser Mar 16:00 · Sáb 15:00.
 - medir.py (umbral de voz -30): mínimo +7,1 LU. Música en los huecos de Q1 -24 a -27. Mezcla -14,0 LUFS, pico -3,4.
 - Snapshots cada 0,75 s (renders/snap/r2, 61 cuadros). check: 0 errores. Portada rehecha (fondo de 13,75 s).
+
+## Ronda 3 (retoque final, 02-12)
+**45,43 s.** Parte 2 + cierre 22,75 s (50,1 %).
+- Rótulo de la plata desde "Divinas." (12,76) y sigue abajo en P4 hasta 15,5 (2,7 s); P3b 0,3 s más corto.
+- Cajón: la mano izquierda baja con el celular por delante de la bandeja hasta la manija, abre, entra al cajón abierto, lo
+  suelta adentro (queda en el piso del cajón y viaja con él), cierra (golpe) y recién ahí Lorena gira a 3/4 hacia Carolina
+  y dice "Arrancamos."; el cajón vibra después.
+- Q2: "Lore, ¿arrancamos?" en el general; "Ya arrancamos." en un plano nuevo Q2b de Lorena sola de 3/4 mirando hacia abajo,
+  con el microcepillo grande en la mano (Carolina oculta en ese plano), globo arriba con la cola a la boca. Sin parpadeo.
+- Parches: media luna rellena 4 veces más gruesa, opaca, adentro de la cara. Con la boca abierta no se dibuja el labio
+  (una sola boca, todos los personajes).
+- Q3 cámara 20° a la derecha (Lorena de 3/4). Living: desde la rodilla con Lorena y la mesita (más cerca del sillón)
+  enteras; el push-in termina en el celular con la cabeza adentro. Cierre: tarjetas de 860 px, la línea chica termina en
+  ~1590; cola 0,05 s.
+- Sonido: los ducks que se pisan usan el mayor (no el producto): la música en los huecos queda entre -24 y -33; tic del
+  corte a Q2 0,1 s antes y -2 dB. Voz ≥ +9,7 LU (umbral -30).
+- Bajas: burbujas que salen más lejos del borde; "Jimena · audio" tapa la cabecera entera; filas de bandeja y panel 0,15 s
+  antes.
+- Bug encontrado y arreglado: un comentario en línea se había comido `carolina.poner(...)` (Carolina en el origen).
+- Snapshots: renders/snap/r3 (28 cuadros en los puntos marcados) y r3b; check 0 errores; portada rehecha (13,75 s).
