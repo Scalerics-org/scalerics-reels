@@ -33,19 +33,19 @@ T.c1 = 0.2; T.l1 = r2(T.c1 + LEN.c1 + 0.06);
 // P2 · el celular de Lorena (inserto): el chat de Sofía (su consulta del domingo) · la respuesta se escribe con la voz ·
 // enviar · "Ya reservé, gracias." y los avisos de Pato y Mónica. El rótulo "Sin contestar: 14" arriba.
 T.p2 = r2(T.l1 + LEN.l1 + 0.02); T.tocaS = r2(T.p2 - 1); T.chatS = T.p2; T.l2 = r2(T.p2 + 0.1);
-T.envia = r2(T.l2 + LEN.l2 + 0.02); T.r1 = r2(T.envia + 0.3); T.r2 = r2(T.r1 + 0.36); T.r3 = r2(T.r2 + 0.36);
+T.envia = r2(T.l2 + LEN.l2 + 0.02); T.r1 = r2(T.envia + 0.28); T.r2 = r2(T.r1 + 0.3); T.r3 = r2(T.r2 + 0.3);
 // P3 · el chat de Jimena: llega la foto y el audio · "Lore, ya me hice las pestañas en otro lado. ¿Te gustan?"
-T.p3 = r2(T.r3 + 0.5); T.foto = r2(T.p3 + 0.05); T.j1 = r2(T.p3 + 0.22);
+T.p3 = r2(T.r3 + 0.42); T.foto = r2(T.p3 - 0.01); T.j1 = r2(T.p3 + 0.22);
 // P3b · primer plano de Lorena mirando la foto: pausa · "Divinas." · el rótulo de la plata
-T.p3b = r2(T.j1 + 2.1);   /* (r1) el corte a Lorena mientras sigue el audio: escucha y mira la foto */ T.l3 = r2(T.j1 + LEN.j1 + 0.68); T.rotPlata = r2(T.l3 + LEN.l3 + 0.1);
+T.p3b = r2(T.j1 + 2.1);   /* (r1) el corte a Lorena mientras sigue el audio: escucha y mira la foto */ T.l3 = r2(T.j1 + LEN.j1 + 0.62); T.rotPlata = r2(T.l3 + LEN.l3 + 0.1);
 // P4 · plano medio: el segundo audio ("Contestame rápido, eh.") · Lorena mete el celular en el cajón · "Arrancamos." ·
 // el cajón vibra (Sin contestar 1, 2, 3) · Vale lo mira
-T.p4 = r2(T.rotPlata + 1.15); T.j2 = r2(T.p4 + 0.12);
-T.abre = [r2(T.j2 + LEN.j2 + 0.1), r2(T.j2 + LEN.j2 + 0.38)]; T.l4 = r2(T.abre[0] + 0.3);   // (r1) la voz después del ruido del cajón
+T.p4 = r2(T.rotPlata + 0.9); T.j2 = r2(T.p4 + 0.3);   // (r2) la notificación del audio antes de la voz
+T.abre = [r2(T.j2 + LEN.j2 + 0.1), r2(T.j2 + LEN.j2 + 0.38)]; T.l4 = r2(T.abre[0] + 0.42);   // (r1) la voz después del ruido del cajón
 T.mete = [T.abre[1], r2(T.abre[1] + 0.3)]; T.cierra = [r2(Math.max(T.mete[1] + 0.02, T.l4 + LEN.l4 + 0.02)), r2(Math.max(T.mete[1] + 0.02, T.l4 + LEN.l4 + 0.02) + 0.25)];
 T.vib = [r2(T.cierra[1] + 0.1), r2(T.cierra[1] + 0.42), r2(T.cierra[1] + 0.74)];
 T.c1b = 1e6;   // (sin el segundo "¿arrancamos?" en P4: el reel quedaba largo)
-const P1 = r2(T.vib[2] + 0.4);    // termina la parte 1 (arranca el cartel)
+const P1 = r2(T.vib[2] + 0.32);    // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + Math.max(2.3, LEN.nar + 0.15));
 // ---- parte 2 ----
 // Q1 · domingo 21:14, el living de Lorena: el celular se prende en la mesita · inserto del chat del agente con Sofía
@@ -55,12 +55,12 @@ T.q1 = P2; T.prende = r2(P2 + 0.3); T.q1i = r2(P2 + 1.45);   // (r1) el chip del
 T.mS = r2(T.q1i + 0.05); T.escribe = r2(T.q1i + 0.2); T.resp = r2(T.q1i + 0.55); T.rotAg = r2(T.q1i + 0.7); T.tocaH = r2(T.q1i + 1.6); T.sena = r2(T.q1i + 1.8);
 T.tocaP = r2(T.q1i + 2.15); T.paga = r2(T.q1i + 2.35);
 T.q1b = 1e6; T.prende2 = 1e6;
-T.q1j = r2(T.q1i + 2.95); T.filas = [0, 1, 2, 3].map((i) => r2(T.q1j - 0.04 + i * 0.25));
+T.q1j = r2(T.q1i + 2.95); T.filas = [0, 1, 2, 3].map((i) => r2(T.q1j - 0.04 + i * 0.12));
 T.q1k = r2(T.q1j + 1.4); T.bloques = [...Array(9)].map((_, i) => r2(T.q1k + 0.1 + i * 0.09)); T.rotSena = r2(T.q1k + 0.25);
 // Q2 · lunes 17:40, el mismo cuadro 0: "Lore, ¿arrancamos?" (el mismo audio) · "Ya arrancamos." (Lorena ya está con el
 // microcepillo) · la tablet del carrito: Contestó 14 · Reservó 9 · Para vos (1) · la consulta delicada
 T.q2 = r2(T.q1k + 1.5); T.c1c = r2(T.q2 + 0.15); T.l5 = r2(T.c1c + LEN.c1 + 0.06);
-T.q2i = r2(T.l5 + LEN.l5 + 0.1); T.panel = [0, 1, 2].map((i) => r2(T.q2i - 0.04 + i * 0.2)); T.paraVos = r2(T.q2i + 0.85); T.rotDel = r2(T.q2i + 0.95);
+T.q2i = r2(T.l5 + LEN.l5 + 0.1); T.panel = [0, 1, 2].map((i) => r2(T.q2i - 0.04 + i * 0.12)); T.paraVos = r2(T.q2i + 0.45); T.rotDel = r2(T.q2i + 0.95);
 // Q3 · sábado 11:30: Jimena en la camilla de Lorena con el espejo · "Divinas. ¿Y el láser?" · "Ya te contestó." ·
 // vibra · inserto de su celular (su "¿Y el láser?" de las 11:18 y la respuesta del agente, toca Jue 16:00, seña paga) ·
 // "Ah. Rápido, eh."
@@ -295,10 +295,10 @@ pop(T.rotPlata + 0.03, -33);
 // P4 · el segundo audio, el cajón que se abre, el celular adentro, "Arrancamos.", el cajón que se cierra, vibra adentro
 noti(T.p4 + 0.02, -31);
 voz("j2", T.j2, -1);
-s("sfx/bsb-cajon-abre.wav", T.abre[0], 0, { techo: -31, dur: 0.5, fin: 0.12 });
+s("sfx/bsb-cajon-abre.wav", T.abre[0] - 0.1, 0, { desde: 0.4, dur: 0.55, fin: 0.12, techo: -31 });   // (r2) con el clac, antes de "Arrancamos."
 s("sfx/k-plastico.wav", T.mete[1] - 0.05, 0, { techo: -34, dur: 0.3, fin: 0.1 });
 voz("l4", T.l4, -1);
-s("sfx/bsb-cajon-cierra.wav", T.cierra[0], 0, { techo: -31, dur: 0.6, fin: 0.15 });
+s("sfx/bsb-cajon-cierra.wav", T.cierra[1] - 0.37, 0, { desde: 0.55, dur: 0.65, fin: 0.2, techo: -31 });   // (r2) con el golpe
 T.vib.forEach((v, i) => { vibra(v, -32 + i, { lp: 1400 }); pop(v + 0.05, -36); });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -34 });
@@ -327,7 +327,7 @@ tic(T.q3, -36, 2);
 voz("j3", T.j3, -1);
 tela(T.guantes[0], -31, 2); s("sfx/k-plastico.wav", T.guantes[1] - 0.1, 0, { techo: -32, dur: 0.3, fin: 0.1 });
 voz("l6", T.l6, -1);
-vibra(T.vibraJ, -31); whoosh(T.q3i - 0.04, -34); noti(T.q3i + 0.1, -32);
+whoosh(T.q3i + 0.15, -37);   // (r2) sin notificación; después de la cola de "Ya te contestó.": la respuesta es de las 10:52
 toque(T.tocaJ, -31); ding(T.pagaJ, -31);
 tic(T.q3b, -36, 0);
 voz("j4", T.j4, -1);
@@ -344,6 +344,11 @@ for (const x of S) { const [f, t0, , o] = x; if (o.voz || o.loop || f.startsWith
 for (const x of S) { const [f, , , o] = x; if (f.startsWith("bgm/")) o.musica = true; }
 // la música: duck debajo de cada voz (~0,6) para que la voz quede ≥ 6 LU arriba
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + x[3].dur + 0.5).map(([a, b]) => [a, b, 0.35])]; }
+// (r2) la música baja ~4,5 dB alrededor de cada toque, ding y pop de la seña que vende (que se oigan)
+// (r2) la cola de "Ya te contestó." llega al inserto Q3i (música sin voz): un poco más de duck ahí
+for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck && T.l6 > x[1] && T.l6 < x[1] + x[3].dur) x[3].duck.push([r2(T.l6 - 0.3), r2(T.l6 + LEN.l6 + 0.5), 0.3]);
+const VENDE = [T.tocaH, T.sena, T.tocaP, T.paga, ...T.panel, T.paraVos, T.tocaJ, T.pagaJ];
+for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) x[3].duck = [...x[3].duck, ...VENDE.filter((v) => v > x[1] && v < x[1] + x[3].dur).map((v) => [r2(v - 0.35), r2(v + 0.7), 0.4])];
 function en(t, a, b) { return t >= a && t < b; }
 
 // SFX: el archivo que no existe en assets falla acá, no en el render

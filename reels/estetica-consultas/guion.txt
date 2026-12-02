@@ -2,10 +2,10 @@
 [parte 1 · el problema · el gabinete de "Lorena Estética", lunes 17:40]
 [cuadro 0: arriba, gigante, "CENTROS DE ESTÉTICA" y el chip "Lunes, 17:40." · Carolina en la camilla con los parches de gel bajo los ojos, lista para el lifting · la lámpara lupa prendida · Lorena con guantes de nitrilo navy y el celular en la mano]
 CAROLINA: Lore, ¿arrancamos?
-LORENA: Ya va. Contesto las de ayer.
+LORENA: Ya va. Estoy contestando las de ayer.
 [inserto del celular de Lorena · rótulo "Sin contestar: 14 · desde el domingo a la noche" · el chat de Sofía: "¿Precio del lifting?" dom 21:14 · la respuesta se escribe con la voz]
 LORENA: Hola, linda. Sale mil novecientos. ¿Te reservo?
-[enviado lun 17:41 · "Ya reservé, gracias." · aviso de Pato: "Ya me hice." · aviso de Mónica: "Conseguí para hoy, gracias igual."]
+[enviado lun 17:41 · "Ya reservé, gracias." · aviso de Pau: "Ya me hice." · aviso de Mónica: "Conseguí, gracias igual."]
 [el chat de Jimena: "¿Hacen lifting?" dom 23:47 · la respuesta de Lorena lun 17:42 · llega la foto (Jimena con las pestañas recién hechas) y el audio]
 JIMENA (audio): Lore, ya me hice las pestañas en otro lado. ¿Te gustan?
 [primer plano de Lorena mirando la foto · pausa]
@@ -20,7 +20,7 @@ NARRADOR: Un agente de IA más tarde.
 [cartel · time card de dibujito, fondo verde de marca: "Un agente / de IA / más tarde…" (nunca "Scalerics") · audio reusado de contable-consultas]
 [parte 2 · la solución]
 [chip "Domingo, 21:14." · el living de Lorena: buzo verde, mate, el celular se prende en la mesita · inserto: el chat del agente con Sofía (cabecera "agente de IA"): "¡Hola, Sofía! El lifting de pestañas sale $ 1.900. Esta semana, con perfilado de cejas de regalo. Tengo lugar:" Lun 10:00 · Mar 15:30 · Sáb 11:00 · toca Mar 15:30 · "Seña $ 500 · Pagar" · "Seña paga ✓ · Martes 15:30 reservado" · rótulo "Contesta al instante, con tus precios y tu agenda"]
-[la bandeja del agente, "Domingo a la noche": Sofía, Pato, Mónica, Jimena (sáb 11:00) reservaron ✓ · "Contestó 14 · Reservó 9" · la agenda de la semana: 9 turnos nuevos en verde · rótulo "Reserva con seña"]
+[la bandeja del agente, "Domingo a la noche": Sofía, Pau, Mónica, Jimena (sáb 11:00) reservaron ✓ · "Contestó 14 · Reservó 9" · la agenda de la semana: 9 turnos nuevos en verde · rótulo "Reserva con seña"]
 [chip "Lunes, 17:40." · el mismo cuadro 0: Lorena ya está con el microcepillo]
 CAROLINA: Lore, ¿arrancamos?
 LORENA: Ya arrancamos.
@@ -28,7 +28,7 @@ LORENA: Ya arrancamos.
 [chip "Sábado, 11:30." · Jimena en la camilla de Lorena, con el espejo de mano y las pestañas hechas]
 JIMENA: Divinas. ¿Y el láser?
 LORENA: Ya te contestó.
-[vibra el celular de Jimena · su "¿Y el láser?" sáb 11:18 (desde la sala de espera) y la respuesta del agente a las 11:18: "Láser piernas: $ 1.800 la sesión, o el paquete de 10 a $ 18.000. Tengo lugar:" Jue 16:00 · Sáb 12:00 · toca Jue 16:00 · "Seña paga ✓ · Láser · jueves 16:00"]
+[Jimena mira su celular: su "¿Y el láser?" sáb 10:52 (desde la sala de espera) y la respuesta del agente a las 10:52: "Láser piernas: $ 1.800 la sesión. Tengo lugar:" Mar 16:00 · Sáb 15:00 · toca Mar 16:00 · "Seña paga ✓ · Láser · martes 16:00"]
 JIMENA: Ah. Rápido, eh.
 [cierre · Lorena a cámara detrás del mostrador, la tablet con el panel al lado · tarjeta: "Comentá" / "RESERVAS" (recuadro verde) / "y te mando cómo funciona para tu centro" · al final: "Un agente de IA que contesta y reserva con seña por vos" / "scalerics.com"]
 LORENA: Comentá RESERVAS y te mando cómo funciona para tu centro.

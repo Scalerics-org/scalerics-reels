@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 v() { ffmpeg -loglevel error -y -i partes/rec/$1.wav -af "${3:-anull}" -ar 48000 -ac 1 assets/voice/$2.wav; }
 CEL="highpass=f=320,lowpass=f=3600,equalizer=f=1800:t=q:w=1.2:g=4"   # el audio de WhatsApp (filtro de celular)
 v ${C1:-01-carolina-a} c1                   # "Lore, ¿arrancamos?" (P1, P4 y Q2: el mismo audio)
-v ${L1:-02-lorena-b}   l1                   # "Ya va. Contesto las de ayer."
+v ${L1:-02-lorena-h}   l1 "atempo=1.1"   # "Ya va. Estoy contestando las de ayer." (r2: "contesto" se oía "contestó")
 v ${L2:-03-lorena-a}   l2 "atempo=1.12"     # "Hola, linda. Sale mil novecientos. ¿Te reservo?"
 v ${J1:-04-jimena-a}   j1 "atempo=1.18,$CEL"   # audio: "Lore, ya me hice las pestañas en otro lado. ¿Te gustan?"
 v ${L3:-05-lorena-b}   l3                   # "Divinas."
