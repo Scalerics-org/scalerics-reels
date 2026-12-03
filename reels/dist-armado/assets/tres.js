@@ -1330,7 +1330,7 @@ function carrera(t, t0, t1) { const u = cl((t - t0) / (t1 - t0)); const p = CARR
 // ---- los encuadres ----
 const CAM_P1 = (k) => lerpV([1.6, -1.2, -11.8, 1.4, -1.0, -4.0, 60], [RUBD.x - 0.45, 0.75, -5.4, RUBD.x, 1.3, RUBD.z, 46], k);          // el depósito desde adentro → la grúa a Rubén en la baranda
 const CAM_P1B = (k, dx, dz, g) => { const f = [Math.sin(g), Math.cos(g)], r = [Math.cos(g), -Math.sin(g)]; return [dx + f[0] * 1.4 - r[0] * lerp(2.0, 1.85, k), DEP_Y + 1.2, dz + f[1] * 1.4 - r[1] * lerp(2.0, 1.85, k), dx + f[0] * 0.3, DEP_Y + 1.38, dz + f[1] * 0.3, 52]; };    // Darío y la zorra, de costado adelante
-const CAM_P2 = (k) => [lerp(-3.3, -3.4, k), DEP_Y + 1.62, lerp(-5.75, -5.8, k), -6.15, DEP_Y + 1.3, -6.75, 66];   // (r2) Darío entero en cuadro, PASILLO 4 entero          // el pasillo 4: las dos bahías
+const CAM_P2 = (k) => [lerp(-3.45, -3.52, k), DEP_Y + 1.58, lerp(-5.6, -5.63, k), -6.15, DEP_Y + 1.36, -6.66, 72];   // (r3) el cartel PASILLO 4 entero   // (r2) Darío entero en cuadro, PASILLO 4 entero          // el pasillo 4: las dos bahías
 const CAM_P2B = (k) => [lerp(3.6, 3.7, k), DEP_Y + 1.6, lerp(-9.6, -9.4, k), CAM_POS.x, DEP_Y + 1.5, DOCK.z, 50];                   // el portón y el camión
 const CAM_P4 = (k) => [0.78, DEP_Y + 1.55, lerp(-11.3, -11.1, k), 0.72, DEP_Y + 1.3, -7.75, 46];                           // Rubén y Darío
 const CAM_DC = (k) => [DARP.x + 0.55, DEP_Y + 1.62, DARP.z - lerp(2.35, 2.2, k), DARP.x + 0.04, DEP_Y + 1.42, DARP.z, 40];   // primer plano de Darío
@@ -1639,6 +1639,7 @@ function renderAt(tIn) {
         if (on) { apuntar(punta, blanco); linea.visible = true; linea.position.copy(blanco).add(V3(0.004, 0, 0)); linea.rotation.set(0, Math.PI / 2, 0); }
       }
     }
+    dario.cabeza.visible = pa !== "Q2p";   // (r3) en el inserto del pallet solo se ven el brazo y la caja
     if (pa === "Q2p") {
       dario.raiz.visible = true; const pd = poseDario(t, pa, cp); pd.manoI = [0.1, 0.27, 0.3]; pd.codoI = [1, -0.7, -0.1]; dario.poner(pd); dario.raiz.updateMatrixWorld(true);
       palH2.updateMatrixWorld(true);
@@ -1771,7 +1772,7 @@ function renderAt(tIn) {
     const debajo = (k, ti, fin) => { if (t >= ti - 0.04 && t < fin) { const [mx, my] = aPx(bocaW(ruben)); const [hx, hy] = coronillaPx(ruben); const H = GL[k].userData.H; const r = Math.max(120, (my - hy) * 0.75); ponerGlobo(GL[k], 540, Math.max(my + r + H / 2, 560), ent(ti - 0.04), [mx, my + r * 0.35], 1); } };
     if (pa === "P1") debajo("r1", T.r1, T.d1 - 0.04);
     if (pa === "P1b") di("d1", dario, T.d1, T.p2, 1, 0, 420);
-    if (pa === "P2" && t >= T.rotPas) ponerGlobo(ROTU.pasillo, 540, 400, ent(T.rotPas), null, 2);
+    if (pa === "P2" && t >= T.rotPas) ponerGlobo(ROTU.pasillo, 540, 500, ent(T.rotPas), null, 2);
     if (pa === "P3b") di("g2", graciela, T.g2, T.p4, 1, 0, 300);
     if (pa === "P4") { di("r2", ruben, T.r2, T.d2 - 0.04, 1, 0, 300); di("d2", dario, T.d2, T.p4b, 1, 0, 300); }
     if (pa === "P4b") { dos("d3", dario, T.d3, CORTE.d3, T.p5, 1, 0, 300); if (t >= T.rotCruce) ponerGlobo(ROTU.cruce, 540, 1765, ent(T.rotCruce), null, 2); }

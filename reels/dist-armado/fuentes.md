@@ -53,7 +53,7 @@ Los de `reels/dist-camion` (con su crédito allá; se copian igual): `bgm/pizzic
 BigSoundBank, CC0), `calle-tramo.wav` (la vereda y, con pasabajos, el depósito), `k-motor-bajo.wav` (el camión en marcha),
 `k-metal-pesado-0/2.wav` (la zorra, las puertas), `k-chapa-pesada.wav`, `k-book_place_1/2.wav` (las cajas), `k-cloth_1.wav`
 (la caja que se arrastra, la botella y el paquete que salen de la caja), `k-tono.wav`, `papel.wav` ("Paper slide",
-Kingofgamers_cz, Freesound, CC0), `sorbo.wav` (el mate de Rubén; Abir19, Freesound, https://freesound.org/people/Abir19/sounds/629505/),
+Kingofgamers_cz, Freesound, CC0),
 `stinger.wav` ("Vibraphone Transition Music Cue", DanJFilms, CC0), `cero.mp3` (los ceros del panel; GabFitzgerald,
 Freesound, CC0), `pop.mp3`, `whoosh.mp3`, `whoosh-short.mp3`, `click-soft.mp3`, `notification.mp3`, `glitch-1.mp3` (la
 biblioteca de HyperFrames del repo).
