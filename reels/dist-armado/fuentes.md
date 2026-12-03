@@ -19,13 +19,8 @@ porcentaje: es lo que le pasa a Rubén ese martes.
     https://www.upseller.com/es/doc-article/1429
   - En el reel no se cita ninguna cifra de estas fuentes (nada de "reduce los errores un X %"): solo se muestra que el
     sistema de Rubén pita en rojo con la caja equivocada y no deja cerrar el pedido incompleto.
-- **Nota de crédito por un descuento posterior a la factura** (el rótulo "Nota de crédito a Héctor" de P5). En Uruguay la
-  nota de crédito de e-Factura documenta ajustes a la baja o anulaciones de operaciones ya facturadas; un descuento
-  acordado después de facturar se documenta con una nota de crédito por la diferencia.
-  - DGI, "Cómo se documenta en el régimen de Facturación electrónica":
-    https://www.gub.uy/direccion-general-impositiva/comunicacion/publicaciones/se-documenta-regimen-facturacion-electronica
-  - Yo Facturo, "Nota de crédito electrónica en Uruguay": https://yo-facturo.com/blog/nota-credito-electronica-uruguay/
-  - El reel no dice nada más de la DGI ni de impuestos: solo nombra el papel.
+- (r1) El rótulo de P5 ya no nombra la nota de crédito: dice "Descuento a Héctor: 10 %" (el arroz no se le había
+  facturado a Héctor; es un descuento sobre una venta nueva). Ningún dato de la DGI en pantalla.
 
 ## Números del caso (no son estadísticas ni promesas de resultado)
 - Martes, **7:40** salen los pedidos; **11:20** llama Graciela; Héctor llama enseguida.
@@ -34,7 +29,7 @@ porcentaje: es lo que le pasa a Rubén ese martes.
   Las dos cajas, kraft y del mismo tamaño; los dos pedidos se arman a la vez y salen cruzados.
 - **Flete de vuelta: $ 4.200** (el mismo flete de `reels/dist-camion`, del caso). Un viaje: lleva el arroz a Graciela,
   levanta el aceite y lo deja en lo de Héctor.
-- **Nota de crédito a Héctor: 10 %** de las 10 cajas de arroz que "no pidió" (sin precio por caja en pantalla, para no
+- **Descuento a Héctor: 10 %** de las 10 cajas de arroz que "no pidió" (sin precio por caja en pantalla, para no
   inventar el precio del arroz).
 - Parte 2: hoy **22 pedidos · 22 escaneados ✓ · 2 atrapados antes del camión** (la caja de aceite en el pedido de arroz y
   la caja que faltaba en el de Héctor). Panel del mes (noviembre, en la ficción del caso): **486 pedidos armados ·

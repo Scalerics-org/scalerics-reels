@@ -17,17 +17,17 @@ DARIO: Todo, jefe.
 DARIO: Cambiado. Pero todo.
 [rótulo con dos flechas que se cruzan: "Arroz de Graciela → a lo de Héctor · Aceite de Héctor → a lo de Graciela" (rojo apagado)]
 [14,6-20,0 · P5 · remate del remate · vibra el celular de Rubén: "SÚPER HÉCTOR" · la vereda de Súper Héctor: Héctor sentado arriba de las diez cajas de arroz apiladas, cordial]
-HECTOR: Rubén, el arroz me lo quedo.
+HECTOR: El arroz me lo quedo.
 [Rubén, aliviado, larga el aire · pausa]
 HECTOR: Con descuento.
 [primer plano de Rubén, el mate quieto]
 RUBEN: ¿Descuento de qué?
 HECTOR: De no haberlo pedido.
-[stinger · rótulo (rojo apagado): "Flete de vuelta: $ 4.200 · Nota de crédito a Héctor: 10 % · La mañana de Rubén"]
+[stinger · rótulo (rojo apagado): "Flete de vuelta: $ 4.200 · Descuento a Héctor: 10 % · La mañana de Rubén"]
 NARRADOR: Un sistema de armado más tarde.
 [cartel · 20,0-22,4 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "de armado" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución · 22,4-41,8 s]
-[22,4-27,4 · Q1 · chip "Martes, 7:20." · el pasillo 4 · Darío con la tablet en el brazo y el lector en la mano · inserto de la tablet (≥ 60 %): "Pedido 2318 · Rotisería Graciela" · "Arroz 10 × 1 kg · 10 cajas" · "Pasillo 4 · Estante B-2" con el plano del pasillo y B-2 prendido en verde · Darío escanea una caja de B-3: la tablet se pone roja "ACEITE 12 × 900 ml · No es de este pedido · Buscá en B-2" (bip de error)]
+[22,4-27,4 · Q1 · chip "Martes, 7:40." · el pasillo 4 · Darío con la tablet en el brazo y el lector en la mano · inserto de la tablet (≥ 60 %): "Pedido 2318 · Rotisería Graciela" · "Arroz 10 × 1 kg · 10 cajas" · "Pasillo 4 · Estante B-2" con el plano del pasillo y B-2 prendido en verde · Darío escanea una caja de B-3: la tablet se pone roja "ACEITE 12 × 900 ml · No es de este pedido · Buscá en B-2" (bip de error)]
 DARIO: El de al lado.
 [escanea las de B-2: bip verde "Arroz ✓ 1 de 10" … "10 de 10 ✓" · rótulo "Cada caja se escanea · si no es, avisa"]
 [27,4-30,4 · Q2 · sin voz · el muelle · el pallet HÉCTOR en la tablet: "Aceite 12 × 900 ml · 9 de 10 · Falta 1 caja" (rojo apagado) y el botón "Cargar al camión" gris con candado · Darío trae la caja que faltaba, bip: "10 de 10 ✓ · Pedido completo" y el botón se prende verde "Cargar ✓" · rótulo "Incompleto no sube al camión"]
@@ -35,14 +35,14 @@ DARIO: El de al lado.
 RUBEN: Darío, ¿está todo?
 DARIO: ¡Todo, jefe!
 [Rubén ni lo mira: mira el celular · inserto (≥ 50 %): "Hoy · 22 pedidos · 22 escaneados ✓ · Atrapados antes del camión: 2"]
-RUBEN: Ya lo vi.
+RUBEN: Lo vi.
 [el camión sale · la persiana baja]
 [33,6-37,0 · Q4 · chip "Martes, 11:20." · la rotisería de Graciela, el mismo encuadre de P3 · su celular (inserto ≥ 50 %): "Distribuidora Rubén · Remito 2318 · Arroz 10 × 1 kg × 10 ✓ · Entregado 10:52" · Graciela abre la caja con el cúter (el mismo audio)]
 GRACIELA: Rubén, me llegó todo.
 [pausa · levanta un paquete de arroz, en el mismo lugar y tamaño de burbuja que "Todo aceite."]
 GRACIELA: Todo arroz.
 [37,0-41,8 · Q5 · vibra el celular de Rubén: "SÚPER HÉCTOR" · la vereda del súper: Héctor con las cajas de aceite y la de arriba con su tilde]
-HECTOR: Rubén, llegó todo. ¿Me hacés descuento?
+HECTOR: Llegó todo. ¿Me hacés descuento?
 RUBEN: ¿Descuento de qué?
 HECTOR: De haberlo pedido.
 [pausa corta · Rubén, con media sonrisa]
