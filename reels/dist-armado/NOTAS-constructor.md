@@ -178,3 +178,9 @@ Planos: P2 2,56 · P2b 3,76 · P3 4,26 · P3b 6,11 · P4 7,52 · P4b 10,34 · P5
 Q1 22,5 · Q1t 23,07 · Q1c 24,29 · Q1d 24,98 · Q2 25,81 · Q2p 26,41 · Q2t 27,03 · Q3 27,58 · Q3c 30,04 · Q4i 32,04 · Q4 32,66 · Q5 35,85 ·
 Q5r 38,0 · Q5h 39,19 · Q5r2 40,4 · Q5m 41,31 · C 42,61.
 **Render r2**: 616 s + paso10. `renders/dist-armado-final.mp4` 45,67 s · -14,1 LUFS · pico -2,7 dBFS · flat 0 · sin voz máx -31,2 · voz-resto mín +13,0 LU (mezcla). `check` 0 errores; snapshots `renders/snap/c3` y prev r2a-r2f revisados; portada corrida (el sello roza el borde de arriba del pelo).
+
+## Retoque r3 (03-12 noche)
+- Q2p: la cabeza de Darío se oculta solo en ese inserto (`dario.cabeza.visible = pa !== "Q2p"`): quedan el brazo y la caja. Asoma una punta verde del cuello en el borde izquierdo arriba (~10 px).
+- P2: cámara fov 72 con el cartel PASILLO 4 entero; el rótulo del pasillo bajó a y 500 para no taparlo.
+- fuentes.md sin sorbo.wav.
+- Render 580 s + paso10: 45,67 s · -14,1 LUFS · pico -2,7 dBFS · sin voz máx -31,2 · check 0 errores. Cuadros del mp4 a 26,5 / 26,8 y cuadro por cuadro en la entrada (26,30-26,57) y la salida (26,90-27,17) de Q2p: limpios.
