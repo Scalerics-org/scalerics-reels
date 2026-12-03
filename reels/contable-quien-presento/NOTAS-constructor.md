@@ -153,3 +153,19 @@ Q4b 39,20 · Q5 39,80 · Q5l 41,36 · C 43,38.
 - Render r2 (corrección guion r2): 964 s (16 min, --workers 2, SwiftShader). paso10.sh → renders/contable-quien-presento-final.mp4,
   47,27 s, -14,0 LUFS integrado, pico -4,0 dBFS (true peak y astats), LRA 9,4, sin clipping; medir-sfx.py máximo sin voz -31,4.
   Portada rehecha (sello "CONTABLES") y mirada; hoja de cuadros cada 2 s del final mirada.
+
+## Corrección r2 (arte r2)
+- M1: la burbuja de Lucas sale en min(fin de l1, b1 - 0,32) (antes del paneo); la de Belén entra en b1 - 0,04: ~8 cuadros sin burbuja, nunca encimadas.
+- M2: "Enviado ✓" = envio + 0,55 (≈ 35,39; la tarjeta sale en ≈ 36,10: 0,7 s visible); la notificación de audio sigue a T.enviado.
+- M3: planilla: título en x 96 (50 px) y "(compartida)" 34 px: "VENCIMIENTOS · NOVIEMBRE (compartida)" entra entero; la vista entera de P3i
+  arranca ya en alto 0,92 corrida a x -0,032: la columna E (¿LISTO?) queda fuera de cuadro desde el primer cuadro.
+- M4: P3: mientras gira el monitor, la cabeza se ladea hacia el tubo (-0,45) y el tubo gira 1,5 rad sobre el parlante: queda apretado
+  entre la mejilla/oreja y el hombro (LADEA_P3 / ROT_P3 en tres.js).
+- M5: P5i, Q1i y Q3 miran 0,15 m más abajo (BAJA_INS): el monitor sube en el cuadro (franja navy de ~560 a ~300 px) y abajo entra el
+  escritorio con teclado y mouse. P3i y Q5 sin cambio (tienen el globo arriba).
+- B1: s10-palabra dura DUR - ini + 0,1: la tarjeta cubre el último cuadro.
+- BAJAS: panel: "Presentados" = suma de las tres barras en cada cuadro (117 = 12+54+51 al arrancar, 141 al final); CAM_P1 (P1, Q1, Q4)
+  13 cm a la derecha: sin la tajada de la cara de Lucas (queda su mano en el escritorio, al fondo a la izquierda); Q5l: el brazo de Lucas
+  sube en arco por el costado (sin cruzar la cara).
+- check --json ok (0 errores); voz-resto mínimo +8,1 LU (sin cambio).
+- Render r2 arte: 878 s; final 47,27 s, -14,0 LUFS, pico -4,0 dBFS, máximo sin voz -31,4. Mirados: tira 30 fps de 6,0-6,5 (sin burbujas encimadas), 35,3 s (Enviado ✓) y el último cuadro (tarjeta entera).
