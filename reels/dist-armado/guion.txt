@@ -17,7 +17,7 @@ DARIO: Todo, jefe.
 DARIO: Cambiado. Pero todo.
 [rótulo con dos flechas que se cruzan: "Arroz de Graciela → a lo de Héctor · Aceite de Héctor → a lo de Graciela" (rojo apagado)]
 [14,6-20,0 · P5 · remate del remate · vibra el celular de Rubén: "SÚPER HÉCTOR" · la vereda de Súper Héctor: Héctor sentado arriba de las diez cajas de arroz apiladas, cordial]
-HECTOR: El arroz me lo quedo.
+HECTOR: Me quedo con el arroz.
 [Rubén, aliviado, larga el aire · pausa]
 HECTOR: Con descuento.
 [primer plano de Rubén, el mate quieto]
@@ -35,7 +35,7 @@ DARIO: El de al lado.
 RUBEN: Darío, ¿está todo?
 DARIO: ¡Todo, jefe!
 [Rubén ni lo mira: mira el celular · inserto (≥ 50 %): "Hoy · 22 pedidos · 22 escaneados ✓ · Atrapados antes del camión: 2"]
-RUBEN: Lo vi.
+RUBEN: Lo vi. Antes que el camión.
 [el camión sale · la persiana baja]
 [33,6-37,0 · Q4 · chip "Martes, 11:20." · la rotisería de Graciela, el mismo encuadre de P3 · su celular (inserto ≥ 50 %): "Distribuidora Rubén · Remito 2318 · Arroz 10 × 1 kg × 10 ✓ · Entregado 10:52" · Graciela abre la caja con el cúter (el mismo audio)]
 GRACIELA: Rubén, me llegó todo.

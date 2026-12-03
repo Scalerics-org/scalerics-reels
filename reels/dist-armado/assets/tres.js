@@ -10,7 +10,7 @@
 //   LA ROTISERÍA DE GRACIELA (x = 40) · LA CALLE (x = 100): el Súper Héctor
 //   PARTE 1: "Darío, ¿está todo?" / "¡Todo, jefe!" · la mano va al estante de al lado · 11:20 "Rubén, me llegó todo." /
 //            "Todo aceite." · "Darío. ¿Estaba todo?" / "Todo, jefe." / "Cambiado. Pero todo." · Héctor sentado en el
-//            arroz: "El arroz me lo quedo." / "Con descuento." / "¿Descuento de qué?" / "De no haberlo pedido."
+//            arroz: "Me quedo con el arroz." / "Con descuento." / "¿Descuento de qué?" / "De no haberlo pedido."
 //   PARTE 2: la tablet y el lector (rojo con la caja de al lado, 10 de 10) · incompleto no se carga · "¿Está todo?" / "Ya
 //            lo vi." · el remito en el celular de Graciela, "Todo arroz." · "De haberlo pedido." / "No." · el panel del mes
 import * as THREE from "./vendor/three/three.module.js";
@@ -1250,12 +1250,12 @@ const GL = {
   r2: crearGlobo(["Darío.", "¿Estaba [todo?]"], 84),
   d2: crearGlobo(["Todo, jefe."], 92),
   d3: d3g, d3a,
-  h1: crearGlobo(["El arroz", "me lo quedo."], 84),
+  h1: crearGlobo(["Me quedo", "con el arroz."], 84),
   h2: crearGlobo(["Con {descuento.}"], 92),
   r3: crearGlobo(["¿Descuento de qué?"], 80), r3b: crearGlobo(["¿Descuento de qué?"], 80),
   h3: crearGlobo(["De no haberlo", "{pedido.}"], 88),
   d4: crearGlobo(["El de al lado."], 88),
-  r4: crearGlobo(["Lo vi.", "Antes que el [camión.]"], 84),
+  r4: crearGlobo(["Lo vi. Antes", "que el [camión.]"], 76),
   g3: crearGlobo(["Todo [arroz.]"], 100),
   h4: h4g, h4a,
   h5: crearGlobo(["De haberlo", "{pedido.}"], 88),
@@ -1740,7 +1740,7 @@ function renderAt(tIn) {
     ruben.raiz.visible = mate.visible = celR.visible = false;
     monitor.updateMatrixWorld(true);
     const u = eio(sg(t, pl[1], pl[1] + 0.45));
-    camPantalla(monitor, monitor.userData.centro.clone().add(V3(MON.W * 0.06, 0, 0)), V3(0, 0, 1), MON.W / (1080 / 1920), lerp(0.8, 0.86, u), 40, t, 0, lerp(0.04, 0.07, u));   // (r2) push-in: el monitor más grande y más abajo, el almanaque arriba
+    camPantalla(monitor, monitor.userData.centro.clone().add(V3(MON.W * 0.06, 0, 0)), V3(0, 0, 1), MON.W / (1080 / 1920), lerp(0.78, 0.82, u), 40, t, 0, lerp(0.04, 0.06, u));   // (r2) push-in: el monitor más grande y más abajo, el almanaque arriba
   }
   if (split) {
     const k = sg(t, pl[1], pl[1] + 2.5);
