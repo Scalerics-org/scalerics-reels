@@ -155,3 +155,26 @@ Parte 2 + cierre = 22,52 s (50 %).
 -31,0 LUFS (31,5 s); voz-resto mínimo +8,1 LU, mediana 23,7 (sobre la mezcla). Hoja `renders/hoja.png` revisada.
 Portada corrida con el mp4 final: la tilde ya no pisa la chica; todo entre y 285 y 1635 salvo el pelo de Graciela arriba.
 **Para escuchar (no verificable por STT):** h1 "me lo quedo" (el STT dice "quedó" en todas las tomas), r4 "Lo vi.", r6 "armado".
+
+## Corrección r2 (03-12 noche)
+**Arte**
+- M1 P2: cámara nueva (fov 66, mira 0,2 m más a la derecha): Darío entero, remito ×1,95 a la altura de la mano ("GRACIELA" entero), B-3 y PASILLO 4 enteros.
+- M2: la caja de B-3 sigue a la mano agarrada por el costado y sale en arco hacia la cámara (0,2 m) antes de bajar: no atraviesa la vecina.
+- M3: sin sorbo (el mate queda quieto en la mano, Rubén larga el aire); también se sacó el sfx del sorbo.
+- M4 visera: 15 % más larga, inclinada 0,26 rad (~15°) hacia abajo, centrada: de frente se ve la cara de arriba (verificada en 1,8 · 3,0 · 11,5).
+- M5 Q2p: cámara más baja y más atrás: ni oreja ni ojo; queda el brazo poniendo la caja.
+- M6 Q4: la caja de arroz llena (dos capas de 4 × 4 paquetes, la de arriba asoma); Graciela 7 cm más atrás.
+- M7 + guion M1: almanaque "DICIEMBRE · 1" (martes 1-12-2026, el panel dice Noviembre = mes cerrado); push-in al monitor (0,78 → 0,82 del ancho) corrido para que el almanaque entre entero. La franja del escritorio abajo queda (~18 %): el monitor es apaisado; más zoom corta el almanaque o el monitor.
+- BAJAS: chip "Súper Héctor" en P5 y Q5; "2" atrapados en verde (celular de Rubén y tablet); camión arranca 0,14 s después del cierre (antes 0,22) y más rápido; "10 cajas" 66 px, nombre del cliente de la tablet 70 px; portada con el fondo más abajo (el sello no pisa el pelo, el ACEITE de la caja queda detrás de la grande).
+- Quedan: B3 (nuca de Rubén en el borde en P4), B4 (rótulo de cruces sobre los remitos), B5 (celular de Rubén cerca del borde), B6-B8, B10.
+**Sonido**
+- M (g2, h4): g2, h4 y h1 ahora con `volume=-3dB,adeclip` en procesar.sh (el pico baja ANTES del compresor) y ganancia en la mezcla g2 +0,7, h4 +1. Por línea (mezcla.wav): g2 -13,5 / g3 -13,1 · h4 -13,6 / h5 -13,0 LUFS.
+- Pop de la burbuja de "Todo arroz." sacado. Pasos de Darío en Q3.
+**Guion**
+- M2: "Lo vi." → **"Lo vi. Antes que el camión."** (14c-ruben-c, Algenib, pausa interna 0,18; STT: "lo vi antes que el camión"). Burbuja "Lo vi. Antes / que el camión.".
+- M3: h1 → **"Me quedo con el arroz."** (08c-hector-b; STT: "me quedo con el arroz" en las 3 tomas). Burbuja y guion.txt al día.
+**Duración 45,63 s** (+0,9 por las dos líneas nuevas). Parte 2 + cierre 23,13 s (51 %).
+Planos: P2 2,56 · P2b 3,76 · P3 4,26 · P3b 6,11 · P4 7,52 · P4b 10,34 · P5 13,68 · P5r 15,2 · P5h 15,7 · P5r2 16,62 · P5h2 17,81 · cartel 20,11 ·
+Q1 22,5 · Q1t 23,07 · Q1c 24,29 · Q1d 24,98 · Q2 25,81 · Q2p 26,41 · Q2t 27,03 · Q3 27,58 · Q3c 30,04 · Q4i 32,04 · Q4 32,66 · Q5 35,85 ·
+Q5r 38,0 · Q5h 39,19 · Q5r2 40,4 · Q5m 41,31 · C 42,61.
+**Render r2**: 616 s + paso10. `renders/dist-armado-final.mp4` 45,67 s · -14,1 LUFS · pico -2,7 dBFS · flat 0 · sin voz máx -31,2 · voz-resto mín +13,0 LU (mezcla). `check` 0 errores; snapshots `renders/snap/c3` y prev r2a-r2f revisados; portada corrida (el sello roza el borde de arriba del pelo).
