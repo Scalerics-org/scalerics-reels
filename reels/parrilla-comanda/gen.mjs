@@ -31,26 +31,26 @@ const T = {};
 // P1 · cuadro 0, sábado 21:40: la mesa 9; Susana pide, Fabián escribe en la libreta y arranca la hoja: "¡Ya sale!"
 T.s1 = 0.15; T.escribe = [r2(T.s1 + 0.2), r2(T.s1 + LEN.s1 - 0.05)]; T.f1 = r2(T.s1 + LEN.s1 + 0.06); T.arranca = r2(T.f1 + 0.08);
 // P2 · Fabián lleva la hoja al riel y la engancha · P2b el riel: el papelito se suelta y se mete abajo de la tabla
-T.p2 = r2(T.f1 + LEN.f1 + 0.1); T.clip = r2(T.p2 + 0.85);
-T.p2b = r2(T.clip + 0.15); T.rot15 = r2(T.p2b + 0.05); T.cae = r2(T.p2b + 0.9); T.bajo = r2(T.cae + 0.9);
+T.p2 = r2(T.f1 + LEN.f1 + 0.08); T.clip = r2(T.p2 + 0.6);
+T.rot15 = r2(T.p2 + 0.1); T.p2b = r2(T.clip + 0.5); T.cae = r2(T.p2b + 0.4); T.bajo = r2(T.cae + 0.9);
 // P3 · 22:05, la mesa con la panera vacía: Fabián pasa con los platos · "¿Y lo nuestro?" / "Ya sale." y sigue
-T.p3 = r2(T.bajo + 0.4); T.s2 = r2(T.p3 + 0.45); T.f2 = r2(T.s2 + LEN.s2 + 0.1); T.mira = r2(T.f2 + LEN.f2 + 0.05);
+T.p3 = r2(T.bajo + 0.7); T.s2 = r2(T.p3 + 0.4); T.f2 = r2(T.s2 + LEN.s2 + 0.1); T.mira = r2(T.f2 + LEN.f2 + 0.05);
 // P4 · 22:25: Susana levanta la mano: "¿Y lo nuestro?" · P4b en la parrilla: "Raúl, ¿y la de la nueve?" · P4c "¿Qué
 // nueve?" · P4d dos entrañas a la parrilla de apuro
-T.p4 = r2(T.mira + 0.5); T.s3 = r2(T.p4 + 0.3);
+T.p4 = r2(T.mira + 0.3); T.s3 = r2(T.p4 + 0.2);
 T.p4b = r2(T.s3 + LEN.s3 + 0.08); T.f3 = r2(T.p4b + 0.2);
 T.p4c = r2(T.f3 + LEN.f3 + 0.02); T.r1 = r2(T.p4c + 0.15);
 T.tira = r2(T.r1 + LEN.r1 + 0.05); T.p4d = 999;   // (sin el plano de la parrilla: las tira en el primer plano)
 // P5 · 22:40: las cuatro paradas con los abrigos; Fabián sin plato: "Ya sale…" · pausa · P5b "Ya salimos nosotros." ·
 // P5c se van (campanita) y el rótulo de la mesa que se fue
-T.p5 = r2(T.tira + 0.55); T.f4 = r2(T.p5 + 0.45);
+T.p5 = r2(T.tira + 0.4); T.f4 = r2(T.p5 + 0.35);
 T.p5b = r2(T.f4 + LEN.f4 + 0.22); T.s4 = r2(T.p5b + 0.38);
-T.p5c = r2(T.s4 + LEN.s4 + 0.2); T.rot6 = r2(T.p5c + 0.05); T.campana = r2(T.p5c + 0.9);
+T.p5c = r2(T.s4 + LEN.s4 + 0.1); T.rot6 = r2(T.p5c + 0.05); T.campana = r2(T.p5c + 0.9);
 // P6 · Raúl levanta la tabla para servir las entrañas: abajo, la comanda · P6b el papel · P6c "Ya salió." · el rótulo
-T.p6 = r2(T.p5c + 1.3); T.levanta = r2(T.p6 + 0.3);
-T.p6b = r2(T.p6 + 0.78); T.p6c = r2(T.p6b + 0.68); T.r2 = r2(T.p6c + 0.38); T.rotE = r2(T.r2 + LEN.r2 + 0.12);
-const P1 = r2(T.rotE + 1.25);   // termina la parte 1 (arranca el cartel)
-const P2 = r2(P1 + Math.max(2.25, LEN.nar + 0.1));
+T.p6 = r2(T.p5c + 1.15); T.levanta = r2(T.p6 + 0.45);
+T.p6b = r2(T.p6 + 1.05); T.p6c = r2(T.p6b + 0.7); T.r2 = r2(T.p6c + 0.3); T.rotE = r2(T.r2 + LEN.r2);
+const P1 = r2(T.rotE + 1.15);   // termina la parte 1 (arranca el cartel)
+const P2 = r2(P1 + Math.max(2.25, LEN.nar + 0.02));
 T.mas = r2(PALN[4].start);   // "más" en el audio del cartel
 // ---- parte 2 ----
 // Q1 · 21:40 otra vez, el encuadre del cuadro 0: el mismo pedido; Q1i el celular de Fabián: toques, "Enviar", "Enviada" ·
@@ -59,18 +59,19 @@ T.q1 = P2; T.s1b = r2(P2 + 0.3); T.q1i = r2(T.s1b + 0.75);
 T.toques = [0.9, 1.25, 1.7, 2.2].map((d) => r2(T.s1b + d)); T.enviar = r2(T.s1b + LEN.s1 + 0.05); T.enviada = r2(T.enviar + 0.25);
 T.f1b = r2(T.enviada + 0.1);
 // Q2 · la cámara viaja a la pantalla de la parrilla: cae la comanda; "Nueve. Jugosas."; Raúl tira las entrañas
-T.q2 = r2(T.f1b + LEN.f1 + 0.15); T.cae9 = r2(T.q2 + 0.9); T.r3 = r2(T.cae9 + 0.4); T.tiraQ = r2(T.r3 + LEN.r3 - 0.1);
+T.q2 = r2(T.f1b + LEN.f1 + 0.15); T.cae9 = r2(T.q2 + 0.7); T.r3 = r2(T.cae9 + 0.4); T.tiraQ = r2(T.r3 + LEN.r3 - 0.1);
 // Q3 · la pantalla de cerca: la mesa 12 se pone roja y avisa; "Lista" en la mesa 4 y al celular de Fabián
-T.q3 = r2(T.r3 + LEN.r3 + 0.35); T.rotQ3 = r2(T.q3 + 0.25); T.rojo12 = r2(T.q3 + 0.65); T.aviso12 = r2(T.q3 + 0.95); T.lista4 = r2(T.q3 + 1.75); T.aviso4 = r2(T.q3 + 2.0);
+T.q3 = r2(T.r3 + LEN.r3 + 0.3); T.rotQ3 = r2(T.q3 + 0.15); T.rojo12 = r2(T.q3 + 0.45); T.aviso12 = r2(T.q3 + 0.75); T.lista4 = r2(T.q3 + 1.45); T.aviso4 = r2(T.q3 + 1.7);
 // Q4 · la mesa 3: "¿Hay entraña?" (muda); el celular: queda 1 · "Queda una. ¿Te la marco?" · agotada
-T.q4 = r2(T.q3 + 3.2); T.hay = r2(T.q4 + 0.15); T.stock = r2(T.q4 + 0.75); T.f5 = r2(T.q4 + 1.0); T.agotada = r2(T.f5 + LEN.f5 + 0.05);
+T.q4 = r2(T.q3 + 2.6); T.hay = r2(T.q4 + 0.15); T.stock = r2(T.q4 + 0.75); T.f5 = r2(T.q4 + 1.0); T.agotada = r2(T.f5 + LEN.f5 + 0.05);
 // Q5 · 21:54, la mesa 9: llegan las entrañas y la provoleta · "¿Ya?" / "Ya salió."
-T.q5 = r2(T.agotada + 0.8); T.apoya = [r2(T.q5 + 0.25), r2(T.q5 + 0.5)]; T.s5 = r2(T.q5 + 0.8); T.f6 = r2(T.s5 + LEN.s5 + 0.15); T.ent9 = r2(T.f6 + LEN.f6 + 0.05);
+T.q5 = r2(T.agotada + 0.6); T.apoya = [r2(T.q5 + 0.25), r2(T.q5 + 0.5)]; T.s5 = r2(T.q5 + 0.8); T.f6 = r2(T.s5 + LEN.s5 + 0.15); T.ent9 = r2(T.f6 + 0.3);
 // Q6 · domingo 0:50: el panel de la noche en el celular de Raúl · Raúl levanta la tabla por costumbre: nada · "Costumbre."
-T.q6i = r2(T.ent9 + 0.9); T.panel = r2(T.q6i + 0.2); T.q6 = r2(T.panel + 1.65); T.levanta2 = r2(T.q6 + 0.3); T.r4 = r2(T.q6 + 1.0);
+T.q6i = r2(T.f6 + LEN.f6 + 0.5); T.panel = r2(T.q6i + 0.05); T.q6 = r2(T.panel + 1.3); T.levanta2 = r2(T.q6 + 0.3); T.r4 = r2(T.q6 + 1.0);
 // C · Raúl a cámara: "Comentá COMANDA…" · la tarjeta entra con la voz
-T.c = r2(T.r4 + LEN.r4 + 0.35); T.r5 = r2(T.c + 0.08); T.palabra = r2(T.r5 - 0.02);
-const DUR = Math.ceil((Math.ceil((T.r5 + LEN.r5 + 0.45) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
+const PAL5 = JSON.parse(fs.readFileSync("assets/voice/palabras-r5.json", "utf8"));
+T.c = r2(T.r4 + LEN.r4 + 0.25); T.r5 = r2(T.c + 0.08); T.palabra = r2(T.r5 + PAL5[1].start - 0.02);   // (r1) la tarjeta entra en "comanda" (≤ 3 s)
+const DUR = Math.ceil((Math.ceil((T.r5 + LEN.r5 + 0.15) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
 T.cierre = r2(DUR - 1.35);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -289,19 +290,20 @@ const plato = (t, techo = -37, k = 0) => s(`sfx/k-plato-00${k % 2}.wav`, t, 0, {
 const paso = (t, k = 0, techo = -44) => s(`sfx/paso-${k % 5}.wav`, t, 0, { techo, dur: 0.3, fin: 0.08 });
 const chis = (t, techo = -38, d = 1.2) => s("sfx/chisporroteo.wav", t, 0, { techo, desde: 1, dur: d, fi: 0.03, fin: 0.4 });
 amb("sfx/salon.wav", 0, T.p6 + 0.05, -36, { fi: 0.05, fin: 0.25, lp: 5000 });
+amb("sfx/salon.wav", T.p6, T.r2 - 0.2, -52, { desde: 6, fi: 0.1, fin: 0.3, lp: 4000 });
 amb("sfx/chisporroteo.wav", 0, P1 + 0.05, -41, { fi: 0.05, fin: 0.2 });
 amb("sfx/fuego.wav", 0, P1 + 0.05, -45, { fi: 0.05 });
 s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.s4 - 0.3), fin: 0.25, techo: -36 });
 s("bgm/pizzicato.wav", T.p5c + 0.3, 0, { desde: 9, dur: r2(T.r2 - 0.35 - T.p5c - 0.3), fi: 0.2, fin: 0.25, techo: -38 });
 // P1 · el pedido, la birome sobre el papel, la hoja que se arranca, "¡Ya sale!"
 voz("s1", T.s1, -1);
-birome(T.escribe[0], T.escribe[1], -37);
+s("sfx/birome.wav", T.escribe[0], 0, { techo: -40, forzar: true, dur: r2(T.escribe[1] - T.escribe[0]), fin: 0.08 });
 voz("f1", T.f1, -1);
 papel(T.arranca, -36);
 // P2 · los pasos hasta la parrilla, el clic del riel; el papelito que se suelta y cae; la tabla
-for (let i = 0; i < 4; i++) paso(T.p2 + 0.1 + i * 0.25, i);
-whoosh(T.p2 - 0.03, -46);
-pinza(T.clip, -46);
+for (let i = 0; i < 4; i++) paso(T.p2 + 0.1 + i * 0.2, i, -48);
+whoosh(T.p2 - 0.03, -49);
+pinza(T.clip, -48);
 pop(T.rot15, -40);
 s("sfx/k-cloth_1.wav", T.cae, 0, { techo: -40, dur: 0.3, fin: 0.1 });
 papel(T.cae + 0.55, -41, 0.25);
@@ -320,7 +322,7 @@ voz("s3", T.s3, -1);
 whoosh(T.p4b - 0.04, -45);
 voz("f3", T.f3, -1);
 voz("r1", T.r1, -1);
-chis(T.tira + 0.08, -40, 1.0); pinza(T.tira - 0.05, -39);
+s("sfx/chisporroteo.wav", T.tira + 0.15, 0, { techo: -39, forzar: true, desde: 1, dur: 1.0, fi: 0.03, fin: 0.4 }); pinza(T.tira - 0.05, -39);
 // P5 · el chip, las sillas, los abrigos; "Ya sale…"; la pausa (la música se va); "Ya salimos nosotros."; la campanita
 tic(T.p5 + 0.02, -40);
 s("sfx/silla.wav", T.p5 + 0.05, 0, { techo: -39, dur: 0.5, fin: 0.12 }); tela(T.p5 + 0.25, -41, 1);
@@ -352,15 +354,15 @@ amb("sfx/grillos.wav", T.q6i, DUR, -47, { fi: 0.3, lp: 5000, hp: 1500 });
 // Q1 · el pedido (el mismo audio), los toques en el celular, "Enviada", "¡Ya sale!"
 voz("s1", T.s1b, -1);
 whoosh(T.q1i - 0.04, -45);
-T.toques.forEach((t, i) => toque(t, -36 - (i % 2)));
-toque(T.enviar, -35); ding(T.enviada + 0.03, -36);
+T.toques.forEach((t) => s("sfx/click-soft.mp3", t, 0, { techo: -39, forzar: true }));
+s("sfx/click-soft.mp3", T.enviar, 0, { techo: -39, forzar: true }); s("sfx/cero.mp3", T.enviar + 0.02, 0, { techo: -40, forzar: true });
 voz("f1", T.f1b, -1);
 // Q2 · el viaje a la pantalla, la comanda que cae (ding), "Nueve. Jugosas.", la carne al fuego
 s("sfx/whoosh.mp3", T.q2 - 0.05, 0, { techo: -40 });
 s("sfx/ding.mp3", T.cae9, 0, { techo: -37 }); pop(T.cae9 + 0.1, -41);
 pop(T.cae9 + 0.35, -42);
 voz("r3", T.r3, -1);
-chis(T.tiraQ + 0.08, -39, 1.1); pinza(T.tiraQ - 0.05, -39);
+s("sfx/chisporroteo.wav", T.tiraQ + 0.15, 0, { techo: -44, forzar: true, desde: 1, dur: 1.1, fi: 0.03, fin: 0.4 }); pinza(T.tiraQ - 0.05, -39);
 // Q3 · el push-in, el rótulo, la mesa 12 que se pone roja (aviso), "Lista" (toque) y el aviso verde
 whoosh(T.q3 - 0.04, -44); pop(T.rotQ3, -40);
 s("sfx/k-dos-tonos.wav", T.rojo12, 0, { techo: -47, dur: 0.5, fin: 0.12 });
@@ -373,14 +375,14 @@ voz("f5", T.f5, -1);
 toque(T.agotada, -35); ding(T.agotada + 0.05, -37); pop(T.agotada + 0.2, -41);
 // Q5 · el chip, los platos en la mesa, "¿Ya?", "Ya salió.", la tarjetita
 tic(T.q5 + 0.02, -40);
-T.apoya.forEach((t, i) => plato(t, -36, i));
+T.apoya.forEach((t, i) => plato(t, -46, i));
 voz("s5", T.s5, -1);
 voz("f6", T.f6, -1);
-pop(T.ent9, -40); ding(T.ent9 + 0.05, -38);
+pop(T.ent9, -46); ding(T.ent9 + 0.05, -47);
 // Q6 · el chip, el panel renglón por renglón, la tabla que se levanta, "Costumbre."
-tic(T.q6i + 0.02, -40); whoosh(T.q6i - 0.04, -45);
-for (let i = 0; i < 5; i++) tic(T.panel + i * 0.22, -42, i);
-ding(T.panel + 3 * 0.22 + 0.05, -38);
+tic(T.q6i + 0.02, -47); whoosh(T.q6i - 0.04, -48);
+for (let i = 0; i < 5; i++) tic(T.panel + i * 0.22, -47, i);
+ding(T.panel + 3 * 0.22 + 0.05, -47);
 whoosh(T.q6 - 0.04, -46);
 s("sfx/madera-tabla.wav", T.levanta2, 0, { techo: -38, dur: 0.35, fin: 0.1 });
 voz("r4", T.r4, -1);
@@ -393,7 +395,6 @@ pop(T.cierre + 0.05, -44);
 for (const x of S) { const [f, t0, , o] = x; if (o.voz || o.loop || f.startsWith("bgm/")) continue;
   if (en(t0, T.p2, T.p3) || en(t0, T.q3, T.q4)) o.techo = Math.min(TECHO, o.techo ?? TECHO); }
 // (r2) la cama arriba en la demo sin voz de Q2 (un tramo propio, sin duck)
-s("bgm/pizzicato.wav", T.q3, 0, { desde: 6, dur: r2(T.q4 - T.q3), fi: 0.3, fin: 0.3, techo: -38, sinDuck: true });
 // la cama +6 dB (con su duck)
 for (const x of S) { const [f, , , o] = x; if (o.voz) continue; if (f.startsWith("bgm/")) o.techo = Math.min(-44, o.techo ?? -44); if (/salon|fuego|chisporroteo|grillos/.test(f) && o.loop) o.techo = Math.min(-48, o.techo ?? -48); }
 // la música: duck debajo de cada voz (~0,6) para que la voz quede ≥ 6 LU arriba
@@ -420,7 +421,7 @@ function lufsTramo(f, o) {
 }
 const PICO = Number(process.env.PICO ?? -19);
 // el bus suma +6 dB antes de la ganancia: el techo se cumple DESPUÉS del bus (por eso -6)
-const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, Math.min(o.techo ?? TECHO, TECHO) - 6 - L.M, (o.pico ?? PICO) - L.pk)); };
+const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, (o.forzar ? o.techo : Math.min(o.techo ?? TECHO, TECHO)) - 6 - L.M, (o.pico ?? PICO) - L.pk)); };
 function mezcla(lista, salida, dur) {
   const args = ["-y", "-loglevel", "error"];
   const filtros = [];

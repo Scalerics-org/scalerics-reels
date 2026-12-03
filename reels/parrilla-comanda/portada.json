@@ -1,7 +1,7 @@
 {
- "t": 9.5,
+ "t": 9.2,
  "chica": "Sábado, 22:25.",
- "grande": "¿Y lo nuestro?",
+ "grande": "¿Y lo nuestro?",
  "sello": "PARRILLAS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
@@ -10,6 +10,6 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "Fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 9.5 renders/prev/por && cp renders/prev/por/t-009.50-*.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs (CAM_PORTADA en tres.js: Susana con el dedo levantado y la panera vacía, Nélida, el riel de papelitos al fondo)",
- "sello_top": "250px"
+ "nota": "Fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 9.2 renders/prev/por && cp renders/prev/por/t-009.20-*.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs (CAM_PORTADA en tres.js: Susana con el dedo levantado y la panera vacía, Nélida, el riel de papelitos al fondo) (r1: en VER=portada Nélida y Mariana se corren a la derecha para que las caras no se encimen; espacio duro entre \"lo\" y \"nuestro\" para que el punto de la ¿ no caiga sobre la N)",
+ "sello_top": "300px"
 }
