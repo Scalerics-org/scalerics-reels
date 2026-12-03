@@ -105,3 +105,53 @@ la cara de Rubén grande arriba.
   por el corte con Rubén al teléfono).
 - Render final NO hecho (lo hace el coordinador con render + `bash paso10.sh`). La portada.mjs se corrió con un mp4
   provisorio de 2 s (borrado): volver a correrla después del render no cambia nada porque usa el fondo limpio.
+
+## Corrección r1 (cierre, corrida 03-12 tarde)
+Retomé la corrección que había quedado a medias (commits c657e6e9 / d72dc288: voces nuevas h1/h4/r3/r4, recortes de
+tiempo, tres.js, cartel, chips, cierre, descripción, fuentes) y la terminé. Snapshots completos cada 0,5 s (renders/snap/c1
+antes y c2 después), prev de cada tramo tocado, `check --json` 0 errores.
+
+**Arte**
+- A1 burbuja de Rubén en la grúa: ya estaba (`debajo()`: la burbuja sigue a la boca, debajo); verificado 0,25-1,55: la cara queda libre.
+- A2 cartón GRACIELA espejado: ya estaba (rotación Y π); verificado t 0 y Q3.
+- A3 manos de Graciela en la boca: **Graciela más alta (GRA_Y 0,12 → 0,27)**: las manos y el cúter quedan en la cinta, bajo el mentón (P3 y Q4); la cámara alta de P3/P3b ya estaba.
+- M1 frentes ACEITE en P1: ya estaba (cajas de los pallets de la parte 1 con el frente al fondo).
+- M2 gorra de Darío: **rehecha**: copa que tapa todo el pelo (se oculta el flequillo del peinado "corto", que asomaba como un bloque), ribete, botón y visera pegada al borde; el borde queda arriba de las cejas. Verificada de espaldas (P1), perfil (Q1) y frente (P4b). Ojo: el `mesh()` de tres.js ignora los args de escala: la gorra anterior usaba esa firma.
+- M3 caja de B-3 en la mano + B-2 en cuadro: ya estaba (la caja sigue a la mano, al costado; plano abierto con B-2 y B-3).
+- M4 camión vacío: ya estaba (pallets adentro, puertas, sale).
+- M5 celular de Rubén en P3: **pasa a la mano izquierda (lado de cámara, lejos del monitor)** y el mate a la derecha; vale para P3, Q5r y Q5r2.
+- M6 celular de Héctor: ya estaba (más grande, delante de la mano).
+- M7 remito de canto en P4b: no se reproduce en los cuadros nuevos (10,35/10,40 planos).
+- M8 iris: ya estaba (centro en la tablet, texto fuera antes, chip después).
+- M9 Q1c / M10 Q2p: cámaras ya corregidas; **la mano que pone la caja que faltaba va arriba de la caja** (antes el brazo cruzaba delante del frente ACEITE).
+- M11 "Todo arroz.": **paquete ×1,9 (era 1,55)**, al costado de la cara, ARROZ entero.
+- M12 cierre: ya estaba (Rubén en el depósito, tarjeta bajada, sin franja vacía); **la línea final queda 2,05 s**.
+- M13 remito de P2: ya estaba (×2,3, a la altura del pecho, mirándolo).
+- B1 fantasma: ya estaba. B2: ya estaba. B3 pulgares: ya estaban ocultos. B5 rótulo incompleto: ya estaba. B6 sticker: ya estaba (más chico). B7 panel: ya estaba (cuentan juntos, cámara atrás). B8 tubo de luz: ya estaba. B9 mate: ya estaba.
+- B10 rótulo de los cruces: lo mandé abajo (y 1765), pero `ponerGlobo` lo limita a la zona segura (borde de abajo 1650): sigue tapando la mitad de abajo de los remitos durante 1 s (el texto HÉCTOR/GRACIELA se ve antes y arriba). **Queda.**
+- B4 cartel B-2 cortado en Q1t, B11 remitos chicos en P1: quedan (bajas).
+- Textos ≥ 36 px: remito de Graciela (56/52 en el canvas) y línea final (50 px) ya estaban.
+
+**Sonido**
+- 1 duración: **44,73 s** (49,23 antes) con los recortes ya hechos; pausas de remates intactas (aceite 0,6 · cambiado 0,58+0,3 · descuento 0,5 · arroz 0,55 · No 0,36).
+- 2 g2 a 0 dBFS: ya estaba (-3,5 dB). **h4 nueva (16b-d) también llega a 0 dBFS (5 muestras, viene de Gemini): -3 dB en la mezcla.**
+- 3 r3 saturada: ya estaba (10-ruben-e, pico -0,7, flat 0).
+- 4 r4: ya estaba ("Lo vi.", el STT la oye). 5 h1: ya estaba la toma sin "Rubén," (08b-d); **el STT sigue oyendo "quedó" en las 8 tomas (también en las que se pidió "QUÉ-do")**: no se pudo verificar sin escuchar.
+- 6 cierre: 3,03 s. 7 Darío y "No." +2 dB: ya estaba. 8 pausa "Todo arroz." 0,55: ya estaba. 9 ruedas de la zorra: ya estaba. 10 whooshes con `vel` distinto: ya estaba.
+- **Tramo sin voz de 31,5 s (remito de Graciela: noti + ding) en -30,9 → -31,1** (noti -46,5, ding -47).
+- Medidas (mezcla.wav, MEDIR=1 + medir.py): mediana voz-resto 23,7 LU, mínimo +8,1; sin voz máx -31,1 LUFS; -14,2 LUFS.
+
+**Guion**: 1/2 portada nueva (abajo); 3, 4, 5, 6, 9, 10, 11 ya estaban (r4 "Lo vi.", h1 y h4 sin "Rubén," y con la s, "Descuento a Héctor: 10 %", descripción, chip 7:40 en las dos partes). **Burbujas h1 y h4 corregidas al audio nuevo** ("El arroz / me lo quedo." · "Llegó todo. / ¿Me hacés descuento?"; seguían con "Rubén,"). 7 (Rubén más picante) y 13 quedan como estaban; 8 y 15 son de ideas.md/notificación (coordinador).
+
+**Portada**: fondo limpio nuevo de P3b (t 6,75, cámara propia `40.55,2.0,1.4 → 40.45,1.15,-1.95`, fov 36): Graciela con la botella de ACEITE y la caja abierta en la mitad de arriba. "Martes, 11:20." / "Todo aceite." / DISTRIBUIDORAS, `separacion` 40.
+
+**Planos (s)**: P1 0 · P1b 1,56 · P2 2,56 · P2b 3,76 · P3 4,26 · P3b 6,11 · P4 7,52 · P4b 10,34 · P5 13,68 · P5r 14,91 · P5h 15,41 ·
+P5r2 16,33 · P5h2 17,52 · cartel 19,82 · Q1 22,21 · Q1t 22,78 · Q1c 24,0 · Q1d 24,69 · Q2 25,52 · Q2p 26,12 · Q2t 26,74 · Q3 27,29 ·
+Q3c 29,75 · Q4i 31,13 · Q4 31,75 · Q5 34,94 · Q5r 37,09 · Q5h 38,28 · Q5r2 39,49 · Q5m 40,4 · C 41,7 · fin 44,73.
+Parte 2 + cierre = 22,52 s (50 %).
+
+**Render (03-12 tarde)**: `render --workers 2` 659 s (sin espera del candado) + paso10.sh. `renders/dist-armado-final.mp4` 44,78 s:
+-14,1 LUFS integrado, true peak -3,0 dBFS (loudnorm lineal, offset +0,01), flat factor 0 (sin clipping); tramos sin voz máx
+-31,0 LUFS (31,5 s); voz-resto mínimo +8,1 LU, mediana 23,7 (sobre la mezcla). Hoja `renders/hoja.png` revisada.
+Portada corrida con el mp4 final: la tilde ya no pisa la chica; todo entre y 285 y 1635 salvo el pelo de Graciela arriba.
+**Para escuchar (no verificable por STT):** h1 "me lo quedo" (el STT dice "quedó" en todas las tomas), r4 "Lo vi.", r6 "armado".
