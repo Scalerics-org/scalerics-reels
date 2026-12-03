@@ -1,3 +1,8 @@
+> **r1 (03-12, coordinador):** sin las transferencias sin nombre (repetía `inmobiliaria-alquileres`): afuera "¿Y esta
+> transferencia de quién es?" / "De alguien que compró." y "De Graciela. Entró paga."; Q2 queda como inserto mudo de la
+> tablet. "¡La calle, Pao!" pasó a "¡Paola! ¡Es la calle!" (el STT oía "Lacalle Pou"). Total 45,8 s, cierre 2,97 s. Tiempos
+> reales en `NOTAS-constructor.md`. Lo de abajo es el plan original.
+
 # tienda-paysandu · plan · TIENDAS ONLINE (Casa Pao · Importados), dolor + solución (3D real), ~45,6 s
 
 **De qué trata.** Lunes de diciembre, 8:00, el depósito de "Casa Pao · Importados" (Paola y Mica, de

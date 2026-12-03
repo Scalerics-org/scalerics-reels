@@ -8,8 +8,8 @@ noche (`parrilla-comanda`) usa Iapetus y Achird: no chocan.
 Generar con `TOMAS="a b c" bash partes/reintentar.sh` (lineas.tsv), medir con `bash partes/medir-tomas.sh`, armar
 `assets/voice/` con `bash partes/procesar.sh` (reescribirlo para estas líneas).
 
-**Tres callbacks reusan el MISMO audio** (la frase idéntica, otra respuesta):
-- Q2 · Paola "¿Y esta transferencia de quién es?" = toma final de `02-paola`.
+**Dos callbacks reusan el MISMO audio** (la frase idéntica, otra respuesta). (r1) 02-paola, 03-mica y 13-mica ya no se usan
+(las transferencias salieron del guion).
 - Q4 · Graciela "Pao, ¿cuándo llega el regalo de mi nieta?" = toma final de `04-graciela`, con el mismo filtro de chat
   (en la parte 2 sigue siendo un audio que le manda a Paola; Graciela está en cuadro grabándolo).
 - Q5 · Mica "¿Y Colonia mil cuatrocientos cincuenta?" = toma final de `09-mica`.

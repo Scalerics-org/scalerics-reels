@@ -1,8 +1,8 @@
 // Genera todo tienda-paysandu desde un solo lugar (correr desde la carpeta del reel): `node gen.mjs`
 //   - assets/tiempos3d.js: los beats (T), la duración, dónde termina la parte 1 y arranca la 2, y las envolventes de
 //     las voces (bocas)
-//   - compositions/*.html: la capa plana de arriba (IMPORTADORAS + "Lunes, 10:00." del cuadro 0, los chips de Q1 y Q4,
-//     el cartel "Una tienda online más tarde…", "Comentá STOCK" y la línea chica final); las burbujas de diálogo, los
+//   - compositions/*.html: la capa plana de arriba (TIENDAS ONLINE + "Lunes de diciembre, 8:00." del cuadro 0, los chips
+//     de P4, Q2 y Q3t, el cartel "Una tienda online más tarde…", "Comentá ENVÍOS" y la línea chica final); las burbujas de diálogo, los
 //     rótulos y las notificaciones son 3D pegados a la cámara (assets/tres.js)
 //   - index.html: fondo + cartel (debajo) + canvas 3D + escenas + una sola pista de audio premezclada
 //   - assets/audio/mezcla.wav: ambiente, música, SFX y voces mezclados con ffmpeg (techo por efecto)
@@ -18,14 +18,14 @@ const durWav = (f) => r2(Number(execSync(`ffprobe -v error -show_entries format=
 
 // ================= LOS BEATS (segundos del video final) =================
 // Voces (assets/voice, ver partes/voces.md y partes/procesar.sh): pa1 Paola "Graciela. Paysandú mil doscientos treinta y
-// cuatro." · pa2 Paola "¿Y esta transferencia de quién es?" (se reusa igual en Q2) · mi1 Mica "De alguien que compró." ·
-// g1 Graciela (audio) "Pao, ¿cuándo llega el regalo de mi nieta?" (se reusa en Q4) · pa3 Paola "Ya llegó, Graciela." · g2
-// Graciela (audio) "¿Seguro? No tocaron el timbre." · pa4 Paola "Tocaron. En Paysandú." · g3 Graciela (audio) "¡Paola!
-// ¡Es la calle!" · mi2 Mica "¿Y Colonia mil cuatrocientos cincuenta?" (se reusa en Q5) · pa5 Paola "Esa llevala vos.
-// Caminando." · nar "Una tienda online más tarde." · g4 Graciela "Departamento: Montevideo. Que quede clarito." · mi3 Mica
-// "De Graciela. Entró paga." · g5 Graciela "¡El timbre! ¡El de casa!" · pa6 Paola "Montevideo. Sale con el resto." · mi4
-// Mica "Y yo que me puse championes." · pa7 Paola "Comentá ENVÍOS y te mando cómo funciona para tu tienda."
-const VOCES = ["pa1", "pa2", "g1", "pa3", "g2", "pa4", "g3", "mi2", "pa5", "g4", "mi3", "g5", "pa6", "mi4", "pa7"];
+// cuatro." · g1 Graciela (audio) "Pao, ¿cuándo llega el regalo de mi nieta?" (se reusa en Q4) · pa3 Paola "Ya llegó,
+// Graciela." · g2 Graciela (audio) "¿Seguro? No tocaron el timbre." · pa4 Paola "Tocaron. En Paysandú." · g3 Graciela
+// (audio) "¡Paola! ¡Es la calle!" · mi2 Mica "¿Y Colonia mil cuatrocientos cincuenta?" (se reusa en Q5) · pa5 Paola "Esa
+// llevala vos. Caminando." · nar "Una tienda online más tarde." · g4 Graciela "Departamento: Montevideo. Que quede
+// clarito." · g5 Graciela "¡El timbre! ¡El de casa!" · pa6 Paola "Montevideo. Sale con el resto." · mi4 Mica "Y yo que me
+// puse championes." · pa7 Paola "Comentá ENVÍOS y te mando cómo funciona para tu tienda."
+// (r1, coordinador) sin las transferencias sin nombre (repetía inmobiliaria-alquileres): afuera pa2, mi1 y mi3.
+const VOCES = ["pa1", "g1", "pa3", "g2", "pa4", "g3", "mi2", "pa5", "g4", "g5", "pa6", "mi4", "pa7"];
 const LEN = Object.fromEntries([...VOCES, "nar"].map((v) => [v, durWav(`assets/voice/${v === "nar" ? "narrador" : v}.wav`)]));
 const PAL = Object.fromEntries(["pa7"].map((k) => [k, JSON.parse(fs.readFileSync(`assets/voice/palabras-${k}.json`, "utf8"))]));
 const palabra = (k, i) => r2(PAL[k][i].start ?? PAL[k][i].a);
@@ -33,43 +33,42 @@ const T = {};
 // ---- parte 1 · lunes de diciembre ----
 // P1 · cuadro 0: la mesa de despacho tapada de regalos; Paola lee el chat y dicta, Mica escribe la etiqueta
 T.pa1 = 0.12; T.esc0 = 0.3;
-// P1i · la etiqueta a mano: "Graciela · 1234 · Ciudad: PAYSANDÚ"
-T.p1i = r2(T.pa1 + LEN.pa1 - 0.6); T.esc1 = r2(T.p1i + 0.75);
-// P2 · Paola con el celular: "¿Y esta transferencia de quién es?" · P2i las tres transferencias sin nombre · P2c Mica, sin
-// levantar la vista: "De alguien que compró." · P2b el reloj 8:00 → 13:00 y el rótulo
-T.p2 = r2(T.p1i + 0.92); T.pa2 = r2(T.p2 + 0.05); T.p2i = r2(T.pa2 + 0.6);
-T.p2c = r2(T.pa2 + LEN.pa2 + 0.02); T.mi1 = r2(T.p2c + 0.04); T.p2b = r2(T.mi1 + 0.85);   // (coordinador) parte 1 > 20,5 s: "De alguien que compró." en burbuja muda
-// P4 · jueves: "Pao, ¿cuándo llega…?" · P4i el seguimiento "Entregado ✓": "Ya llegó, Graciela." · P4r "¿Seguro? No tocaron el
-// timbre." · pausa · P4c primer plano: "Tocaron. En Paysandú." · P4b el mapa: la cajita viaja; "¡Paola! ¡Es la calle!"
-T.p4 = r2(T.p2b + 0.78); T.g1 = r2(T.p4 + 0.08); T.p4i = r2(T.g1 + LEN.g1 + 0.02); T.pa3 = r2(T.p4i + 0.05);
-T.p4r = r2(T.pa3 + LEN.pa3 + 0.02); T.g2 = r2(T.p4r + 0.05); T.p4c = r2(T.g2 + LEN.g2 + 0.03); T.pa4 = r2(T.p4c + 0.4);
-T.p4b = r2(T.pa4 + LEN.pa4 + 0.05); T.viaje = r2(T.p4b + 0.1); T.g3 = r2(T.p4b + 0.2); T.reenvio = r2(T.g3 + LEN.g3 - 0.45);
+// P1i · la etiqueta a mano: "Graciela · 1234 · Ciudad: PAYSANDÚ" (entera y quieta ≥ 1,3 s)
+T.p1i = r2(T.pa1 + LEN.pa1 - 0.6); T.esc1 = r2(T.p1i + 0.45);
+// P2b · el reloj 8:00 → 13:00 y el rótulo "38 direcciones, a mano"
+T.p2b = r2(T.esc1 + 1.32);
+// P4 · jueves: "Pao, ¿cuándo llega…?" · P4i el seguimiento "Entregado ✓ · Paysandú": "Ya llegó, Graciela." · P4r "¿Seguro?
+// No tocaron el timbre." · pausa · P4c primer plano: "Tocaron. En Paysandú." · P4b el mapa: la cajita viaja; "¡Paola! ¡Es
+// la calle!"; los rótulos de la distancia y del reenvío (≥ 1,2 s cada uno)
+T.p4 = r2(T.p2b + 1.2); T.g1 = r2(T.p4 + 0.08); T.p4i = r2(T.g1 + LEN.g1 + 0.02); T.pa3 = r2(T.p4i + 0.05);
+T.p4r = r2(T.pa3 + LEN.pa3 + 0.02); T.g2 = r2(T.p4r + 0.05); T.p4c = r2(T.g2 + LEN.g2 + 0.03); T.pa4 = r2(T.p4c + 0.6);
+T.p4b = r2(T.pa4 + LEN.pa4 + 0.05); T.viaje = r2(T.p4b + 0.1); T.g3 = r2(T.p4b + 0.2);
+T.km = r2(T.viaje + 1.0); T.reenvio = r2(T.km + 0.7);
 // P5 · Mica en la punta de la mesa con la etiqueta siguiente: "¿Y Colonia 1450?" · P5i la etiqueta · P5r "Esa llevala vos.
 // Caminando." (Mica se mira las zapatillas)
-T.p5 = r2(T.g3 + LEN.g3 + 0.08); T.escB0 = r2(T.p5 - 0.1); T.mi2 = r2(T.p5 + 0.12); T.p5i = r2(T.mi2 + 0.35); T.escB1 = r2(T.p5i + 0.55);
-T.p5r = r2(T.mi2 + LEN.mi2 + 0.02); T.pa5 = r2(T.p5r + 0.05); T.pies = r2(T.pa5 + LEN.pa5 * 0.52);
+T.p5 = r2(Math.max(T.g3 + LEN.g3 + 0.06, T.reenvio + 1.25)); T.escB0 = r2(T.p5 - 0.1); T.mi2 = r2(T.p5 + 0.12); T.p5i = r2(T.mi2 + 0.3); T.escB1 = r2(T.p5i + 0.45);
+T.p5r = r2(T.mi2 + LEN.mi2 + 0.02); T.pa5 = r2(T.p5r + 0.05); T.pies = r2(T.pa5 + LEN.pa5 * 0.55);
 const P1 = r2(T.pa5 + LEN.pa5 + 0.12);                 // termina la parte 1 (arranca el cartel)
-const P2 = r2(P1 + 2.45);                               // cartel de 2,45 s (el narrador con atempo 1,1)
+const P2 = r2(P1 + 2.3);                                // cartel de 2,3 s (el narrador con atempo 1,17)
 // ---- parte 2 ----
 // Q1 · el living: "Departamento: Montevideo. Que quede clarito." · Q1i la compra: los cuatro campos, el pin, Pagar, Pagado ✓
 T.q1 = P2; T.g4 = r2(P2 + 0.1); T.q1i = r2(P2 + 0.6);
 T.campos = [0.15, 0.55, 0.95, 1.35].map((d) => r2(T.q1i + d)); T.pin = r2(T.q1i + 1.75); T.pagar = r2(T.q1i + 2.15); T.pagadoG = r2(T.q1i + 2.3);
-// Q2 · otro lunes: el MISMO "¿Y esta transferencia…?" / "De Graciela. Entró paga." · Q2i la tablet (pagos y con nombre)
-T.q2 = r2(Math.max(T.g4 + LEN.g4 + 0.08, T.pagadoG + 0.6)); T.pa2b = r2(T.q2 + 0.08); T.mi3 = r2(T.pa2b + LEN.pa2 + 0.06);
-T.marca = r2(T.mi3 + 0.3); T.q2i = r2(T.mi3 + 0.45);
+// Q2 · otro lunes: la tablet con los pedidos del finde, pagos y con nombre (sin voz)
+T.q2 = r2(Math.max(T.g4 + LEN.g4 + 0.08, T.pagadoG + 0.6)); T.marca = r2(T.q2 + 0.35); T.q2i = T.q2;
 // Q3 · la impresora saca las etiquetas solas · Q3i la de Graciela, impresa · Q3t Despachados 0 → 38
-T.q3 = r2(T.mi3 + LEN.mi3 + 0.15); T.imprime = [0.1, 0.42, 0.74].map((d) => r2(T.q3 + d)); T.saleEtq = r2(T.q3 + 0.74);
-T.q3i = r2(T.q3 + 0.9); T.q3t = r2(T.q3i + 0.85); T.cuenta = r2(T.q3t + 0.15);
+T.q3 = r2(T.q2 + 1.45); T.imprime = [0.08, 0.36, 0.64].map((d) => r2(T.q3 + d)); T.saleEtq = r2(T.q3 + 0.64);
+T.q3i = r2(T.q3 + 0.9); T.q3t = r2(T.q3i + 0.95); T.cuenta = r2(T.q3t + 0.12);
 // Q4 · el living: el MISMO audio de Graciela; el aviso; el timbre: "¡El timbre! ¡El de casa!" · Q4c la lámpara prendida
-T.q4 = r2(T.q3t + 1.3); T.g1b = r2(T.q4 + 0.1); T.aviso = r2(T.g1b + LEN.g1 - 0.2); T.q4i = r2(T.aviso - 0.05);
-T.timbre = r2(T.q4i + 0.78); T.q4b = r2(T.timbre + 0.05); T.g5 = r2(T.timbre + 0.3); T.q4c = r2(T.g5 + LEN.g5 + 0.05);
+T.q4 = r2(T.q3t + 1.3); T.g1b = r2(T.q4 + 0.1); T.aviso = r2(T.g1b + LEN.g1 - 0.2); T.q4i = r2(T.aviso + 0.02);
+T.timbre = r2(T.q4i + 0.75); T.q4b = r2(T.timbre + 0.05); T.g5 = r2(T.timbre + 0.3); T.q4c = r2(T.g5 + LEN.g5 + 0.05);
 // Q5 · el depósito: el MISMO "¿Y Colonia 1450?" (la etiqueta impresa) / "Montevideo. Sale con el resto." · Q5b Mica sentada
 // con la mochila: "Y yo que me puse championes."
-T.q5 = r2(T.q4c + 0.85); T.mi2b = r2(T.q5 + 0.1); T.q5i = r2(T.mi2b + 0.4); T.q5r = r2(T.mi2b + LEN.mi2 + 0.02);
+T.q5 = r2(T.q4c + 1.0); T.mi2b = r2(T.q5 + 0.1); T.q5i = r2(T.mi2b + 0.4); T.q5r = r2(T.mi2b + LEN.mi2 + 0.02);
 T.pa6 = r2(T.q5r + 0.05); T.q5b = r2(T.pa6 + LEN.pa6 + 0.05); T.mi4 = r2(T.q5b + 0.12);
-// QC · el cierre: Paola a cámara: "Comentá ENVÍOS y te mando cómo funciona para tu tienda."
-T.qc = r2(T.mi4 + LEN.mi4 + 0.15); T.pa7 = r2(T.qc + 0.12); T.palabra = r2(T.pa7 - 0.02);
-const DUR = Math.ceil((Math.ceil((T.pa7 + LEN.pa7 + 0.15) * 30) / 30) * 1e4) / 1e4;
+// QC · el cierre (≤ 3,0 s): Paola a cámara: "Comentá ENVÍOS y te mando cómo funciona para tu tienda."
+T.qc = r2(T.mi4 + LEN.mi4 + 0.08); T.pa7 = T.qc; T.palabra = r2(T.pa7 - 0.02);
+const DUR = Math.ceil((Math.ceil((T.pa7 + LEN.pa7) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.pa7 + 0.9, DUR - 2.1));
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca y el led del altavoz) ----------
@@ -280,12 +279,7 @@ s("sfx/bsb-marcador.wav", T.esc0, 0, { techo: -42, dur: 0.6, fin: 0.1 }); s("sfx
 pop(0.04, -42);
 voz("pa1", T.pa1, -1);
 s("sfx/whoosh-short.mp3", T.p1i - 0.06, 0, { techo: -46 }); s("sfx/bsb-marcador.wav", T.p1i + 0.1, 0, { techo: -40, desde: 0.6, dur: 0.6, fin: 0.1 });
-// P2 · las transferencias (tics), Mica sin levantar la vista, el reloj que corre y el rótulo
-s("sfx/whoosh-short.mp3", T.p2 - 0.06, 0, { techo: -46 });
-voz("pa2", T.pa2, -1);
-for (let i = 0; i < 3; i++) tic(T.p2i + 0.1 + i * 0.16, -42, i);
-s("sfx/whoosh-short.mp3", T.p2c - 0.05, 0, { techo: -48 }); s("sfx/bsb-marcador.wav", T.p2c + 0.05, 0, { techo: -46, desde: 1.2, dur: 0.6, fin: 0.1 });
-pop(T.mi1, -42);   // burbuja muda
+// P2b · el reloj que corre y el rótulo
 s("sfx/whoosh-short.mp3", T.p2b - 0.05, 0, { techo: -46 });
 for (let i = 0; i < 6; i++) s("sfx/tic-real.mp3", r2(T.p2b + 0.1 + i * 0.11), 0, { techo: -44, dur: 0.1 });
 pop(T.p2b + 0.1, -40); s("sfx/glitch-1.mp3", T.p2b + 0.12, 0, { techo: -46, dur: 0.22, fin: 0.08 });
@@ -299,7 +293,7 @@ s("sfx/whoosh-short.mp3", T.p4c - 0.05, 0, { techo: -50 });
 voz("pa4", T.pa4, -1);
 // P4b · el mapa: la cajita que vuela, los rótulos, el audio de Graciela
 s("sfx/whoosh.mp3", T.p4b - 0.05, 0, { techo: -40 }); s("sfx/whoosh.mp3", T.viaje + 0.3, 0, { techo: -42 });
-s("sfx/k-book_place_1.wav", T.viaje + 1.1, 0, { techo: -40 }); pop(T.viaje + 1.0, -42); pop(T.viaje + 1.25, -40);
+s("sfx/k-book_place_1.wav", T.viaje + 1.1, 0, { techo: -40, desde: 0 }); pop(T.viaje + 0.95, -42); pop(T.km, -40);
 audioEntra(T.g3); voz("g3", T.g3, -1); pop(T.reenvio, -40); s("sfx/glitch-1.mp3", T.reenvio + 0.02, 0, { techo: -46, dur: 0.22, fin: 0.08 });
 // P5 · el marcador, Mica pregunta, Paola sin levantar la vista
 s("sfx/whoosh-short.mp3", T.p5 - 0.06, 0, { techo: -46 }); s("sfx/bsb-marcador.wav", T.p5 + 0.02, 0, { techo: -42, desde: 0.3, dur: 0.7, fin: 0.1 });
@@ -315,21 +309,19 @@ s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3
 for (const d of [0.12, 0.4, 0.9, 1.4]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
-s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 5.85, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -33 });
+s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 5.85, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -35 });
 const ambL = (a, b2) => s("sfx/calle.wav", a, 0, { loop: true, desde: 5, dur: r2(b2 - a), fi: 0.1, fin: 0.15, techo: -50, lp: 900 });
 ambL(P2, T.q2); amb(T.q2, T.q4); ambL(T.q4, T.q5); amb(T.q5, DUR);
 // Q1 · Graciela carga los campos (teclas), el pin, Pagar, Pagado ✓
 voz("g4", T.g4, -1);
 s("sfx/whoosh-short.mp3", T.q1i - 0.05, 0, { techo: -48 });
 T.campos.forEach((c) => { for (let k = 0; k < 3; k++) s("sfx/key-press.mp3", r2(c + k * 0.13), 0, { techo: -46 + (k % 2), dur: 0.12 }); });
-pop(T.pin, -42); toque(T.pagar - 0.04, -40); ding(T.pagadoG, -38);
-// Q2 · el depósito; el mismo audio de Paola; Mica; la tablet
-s("sfx/whoosh-short.mp3", T.q2 - 0.06, 0, { techo: -46 });
-voz("pa2", T.pa2b, -1); voz("mi3", T.mi3, -1);
-s("sfx/whoosh-short.mp3", T.q2i - 0.05, 0, { techo: -48 }); tic(T.marca, -42, 1); pop(T.q2i + 0.15, -42);
+pop(T.campos[1], -42); pop(T.pin, -42); toque(T.pagar - 0.04, -42); ding(T.pagadoG, -42);
+// Q2 · el depósito: la tablet con los pedidos pagos
+s("sfx/whoosh-short.mp3", T.q2 - 0.06, 0, { techo: -50 }); tic(T.marca, -44, 1); pop(T.q2 + 0.4, -44);
 // Q3 · la impresora (una por etiqueta), la etiqueta impresa, el contador
 s("sfx/whoosh-short.mp3", T.q3 - 0.06, 0, { techo: -46 });
-T.imprime.forEach((t0, i) => s("sfx/bsb-impresora.wav", t0, 0, { techo: -38 - (i % 2), dur: 0.32, fin: 0.06 }));
+T.imprime.forEach((t0, i) => s("sfx/bsb-impresora.wav", t0, 0, { techo: -41 - (i % 2), dur: 0.32, fin: 0.06 }));
 s("sfx/whoosh-short.mp3", T.q3i - 0.05, 0, { techo: -48 }); pop(T.q3i + 0.1, -42);
 s("sfx/whoosh-short.mp3", T.q3t - 0.05, 0, { techo: -48 });
 for (let i = 0; i < 6; i++) tic(r2(T.cuenta + i * 0.17), -44, i); ding(T.cuenta + 1.1, -38);
@@ -356,7 +348,7 @@ pop(T.cierre + 0.05, -44);
 for (const x of S) { const [f, t0, , o] = x; if (o.voz) continue; if (f.startsWith("bgm/")) { o.techo = Math.min(TECHO, (o.techo ?? TECHO) + 7); continue; }
   if (en(t0, T.p2b - 0.1, T.p4) || en(t0, T.q3 - 0.1, T.q4)) o.techo = Math.min(-31, (o.techo ?? TECHO) + 2); }
 // la música: duck debajo de cada voz (~0,7) para que la voz quede ≥ 6 LU arriba
-for (const x of S) if (x[0].startsWith("bgm/pizzicato") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + x[3].dur + 0.5).map(([a, b]) => [a, b, x[1] >= P2 - 0.1 ? 0.12 : 0.3])]; }
+for (const x of S) if (x[0].startsWith("bgm/pizzicato") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b > x[1] && a < x[1] + x[3].dur).map(([a, b]) => [a, b, x[1] >= P2 - 0.1 ? 0.3 : 0.3])]; }
 function en(t, a, b) { return t >= a && t < b; }
 
 // SFX: el archivo que no existe en assets falla acá, no en el render
@@ -483,3 +475,4 @@ ${arriba}
 `);
 console.log(`listo: ${ESC.length} escenas, ${S.length} sonidos, ${DUR} s · P1 ${P1} · P2 ${P2} · cierre ${T.qc} (${r2(DUR - T.qc)} s) · parte 2 ${r2(DUR - P2)} s (${Math.round((100 * (DUR - P2)) / DUR)} %)`);
 console.log(JSON.stringify(LEN));
+if (process.env.DBG) { const tt = Number(process.env.DBG); for (const x of S) { const [f, t0, , o] = x; const d = o.dur ?? 3; if (t0 <= tt + 0.5 && t0 + d >= tt) console.log("DBG", f, t0, d, o.techo, o.voz ? "voz" : ""); } }

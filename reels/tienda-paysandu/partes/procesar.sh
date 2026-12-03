@@ -14,15 +14,17 @@ v 04-graciela-c g1 "$CEL,atempo=1.12"       # Graciela (Gacrux, audio) "Pao, ¿c
 v 05-paola-a   pa3                          # Paola "Ya llegó, Graciela."
 v 06-graciela-c g2 "$CEL,atempo=1.1"       # Graciela (audio) "¿Seguro? No tocaron el timbre."
 v 07-paola-a   pa4                          # Paola, seca "Tocaron. En Paysandú."
-hueco 08-graciela-c g3 0.76 1.08 0.14 "$CEL,atempo=1.04"                   # Graciela (audio) "¡Paola! ¡Es la calle!"
-v 09-mica-a    mi2 "atempo=1.12"            # Mica "¿Y Colonia mil cuatrocientos cincuenta?" (se reusa en Q5)
-hueco 10-paola-a pa5 1.02 1.33 0.18 "atempo=1.06"            # Paola "Esa llevala vos. Caminando."
+# (r1) g3 = 08-graciela-a ("¡Paola! ¡Es la calle!", la más clara): tres tramos de partes/rec con 0,1 s entre medio
+ffmpeg -loglevel error -y -i partes/rec/08-graciela-a.wav -filter_complex "[0]atrim=0:1.43,asetpts=PTS-STARTPTS,afade=t=out:st=1.40:d=0.03[a];[0]atrim=1.66:2.16,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=0.47:d=0.03[b];[0]atrim=2.33,asetpts=PTS-STARTPTS,afade=t=in:d=0.02[c];anullsrc=r=48000:cl=mono,atrim=0:0.1[s1];anullsrc=r=48000:cl=mono,atrim=0:0.08[s2];[a][s1][b][s2][c]concat=n=5:v=0:a=1,$CEL,atempo=1.2" -ar 48000 -ac 1 assets/voice/g3.wav                   # Graciela (audio) "¡Paola! ¡Es la calle!"
+v 09-mica-a    mi2 "atempo=1.16"            # Mica "¿Y Colonia mil cuatrocientos cincuenta?" (se reusa en Q5)
+# (r1) pa5 = 10-paola-b (la "sh" de "llevala" más marcada): el hueco 1,29-1,73 de partes/rec queda en 0,2 s
+ffmpeg -loglevel error -y -i partes/rec/10-paola-b.wav -filter_complex "[0]atrim=0:1.3,asetpts=PTS-STARTPTS,afade=t=out:st=1.27:d=0.03[a];[0]atrim=1.71,asetpts=PTS-STARTPTS,afade=t=in:d=0.02[b];anullsrc=r=48000:cl=mono,atrim=0:0.2[s];[a][s][b]concat=n=3:v=0:a=1,atempo=1.12" -ar 48000 -ac 1 assets/voice/pa5.wav            # Paola "Esa llevala vos. Caminando."
 hueco 12-graciela-a g4 2.16 2.5 0.18 "atempo=1.07"   # Graciela en el sillón "Departamento: Montevideo. Que quede clarito."
 hueco 13-mica-a mi3 0.74 1.4 0.22                     # Mica "De Graciela. Entró paga."
 hueco 14-graciela-c g5 0.74 1.18 0.18                          # Graciela "¡El timbre! ¡El de casa!"
 hueco 15-paola-c pa6 0.84 1.47 0.24 "atempo=1.06"            # Paola "Montevideo. Sale con el resto."
 v 16-mica-a    mi4                          # Mica "Y yo que me puse championes."
-v 17-paola-a   pa7 "atempo=1.03"            # Paola a cámara "Comentá ENVÍOS y te mando cómo funciona para tu tienda."
-ffmpeg -loglevel error -y -i ../hacen-envios/assets/voice/narrador.wav -af "atempo=1.1" -ar 48000 -ac 1 assets/voice/narrador.wav   # Rasalgethi "Una tienda online más tarde."
+v 17-paola-a   pa7 "atempo=1.1"            # Paola a cámara "Comentá ENVÍOS y te mando cómo funciona para tu tienda."
+ffmpeg -loglevel error -y -i ../hacen-envios/assets/voice/narrador.wav -af "atempo=1.17" -ar 48000 -ac 1 assets/voice/narrador.wav   # Rasalgethi "Una tienda online más tarde."
 for k in pa7:17-paola mi2:09-mica pa1:01-paola; do a=${k%%:*}; b=${k##*:}; node ../../herramientas/tiempos.mjs assets/voice/$a.wav partes/$b.txt assets/voice/palabras-$a.json 2>&1 | grep -i "oyó" | sed "s/^/$a /"; done
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
