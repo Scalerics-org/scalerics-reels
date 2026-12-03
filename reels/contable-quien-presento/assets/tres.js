@@ -457,8 +457,8 @@ function celdaLocal(fila, col) {
 function dibujarPlanilla(x, w, h, sel) {
   x.fillStyle = "#f6f6f2"; x.fillRect(0, 0, w, h);
   x.fillStyle = "#e4e2d6"; x.fillRect(0, 0, w, 104);
-  x.fillStyle = "#0b1220"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 54); x.fillText("VENCIMIENTOS · NOVIEMBRE", 30, 54);
-  const tw = x.measureText("VENCIMIENTOS · NOVIEMBRE").width; x.fillStyle = "#3a4256"; x.font = F(700, 40); x.fillText("(compartida)", 50 + tw, 56);
+  x.fillStyle = "#0b1220"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 50); x.fillText("VENCIMIENTOS · NOVIEMBRE", 96, 54);   // (r2) entra entero en el inserto
+  const tw = x.measureText("VENCIMIENTOS · NOVIEMBRE").width; x.fillStyle = "#3a4256"; x.font = F(700, 34); x.fillText("(compartida)", 112 + tw, 56);
   // las letras de columna y los números de fila (que se lea "planilla")
   x.fillStyle = "#d9d7c9"; x.fillRect(0, 104, w, 46);
   x.fillStyle = "#3a4256"; x.font = F(700, 30); x.textAlign = "center";
@@ -541,7 +541,8 @@ function dibujarPanel(x, w, h, k) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 140); x.fillStyle = "#5ce611"; x.fillRect(0, 140, w, 10);
   x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 64); x.fillText("Diciembre · 72 clientes", 86, 72);
-  const pres = Math.round(lerp(118, 141, k)), por = 164 - pres;
+  // (r2) los presentados son siempre la suma de las tres barras (antes 118 vs 117 al arrancar)
+  const pres = [20, 62, 59].reduce((a, h) => a + Math.round(lerp(h - 8, h, k)), 0), por = 164 - pres;
   const tiles = [["Presentados", `${pres} ✓`, "#3fa60a"], ["Por vencer", String(por), "#0b1220"], ["Vencidos", "0", "#3fa60a"], ["Sin responsable", "0", "#3fa60a"]];
   const tw = (w - 168 - 24) / 2, th = 190;
   tiles.forEach(([n, v, col], i) => {
@@ -796,7 +797,7 @@ function dibujarComp(enviado) {
 // =====================================================================================================
 const GIRO_LB = -2.05;   // Adriana girada hacia Lucas y Belén
 const fwdA = V3(Math.sin(GIRO_LB), 0, Math.cos(GIRO_LB));
-const CAM_P1 = (k) => [lerp(0.82, 0.76, k), 1.46, lerp(3.0, 2.86, k), -0.02, 1.02, 0.35, 50];
+const CAM_P1 = (k) => [lerp(0.95, 0.89, k), 1.46, lerp(3.0, 2.86, k), 0.11, 1.02, 0.35, 50];   // (r2) 13 cm a la derecha: sin la tajada de Lucas en el borde
 const CAM_P2 = (lx) => [-1.35, 1.34, 1.45, lx, 1.18, -1.0, 38];
 const CAM_P3 = (k) => [lerp(-1.75, -1.65, k), 1.6, lerp(-0.55, -0.45, k), -0.12, 1.02, 0.75, 54];
 const CAM_P3M = (k) => [-1.35, 1.45, lerp(2.25, 2.15, k), -1.35, 1.06, -1.0, 50];
@@ -872,6 +873,7 @@ function ponerVista(a, b, u, upA, upB) {
   camera.up.copy((upA || V3(0, 1, 0)).clone().lerp(upB || V3(0, 1, 0), u).normalize()); camera.lookAt(v[3], v[4], v[5]);
 }
 // la vista del monitor de Adriana: `alto` visible (m) centrado en el punto local `c`
+const BAJA_INS = Number(globalThis.__bajaIns ?? 0.15);
 function vistaMon(c, alto, fov = 36) {
   monA.updateMatrixWorld(true);
   const w = monA.localToWorld(c.clone()), n = V3(0, 0, 1).transformDirection(monA.matrixWorld);
@@ -986,11 +988,22 @@ function poseAdriana(t) {
 }
 // arma a Adriana con las manos: la derecha en el tubo, la izquierda tapando el micrófono (P1b), en el monitor (P3), en la
 // sien (P4) o en el mouse (Q1)
+const LADEA_P3 = Number(globalThis.__ladeaP3 ?? -0.45), ROT_P3 = Number(globalThis.__rotP3 ?? 1.5);
 function armarAdriana(t) {
   const pr = poseAdriana(t);
+  // (r2 arte M4) en P3 aprieta el tubo entre la oreja y el hombro: ladea la cabeza hacia el tubo mientras gira el monitor
+  const gm0 = t < P2 ? eio(sg(t, T.p3 - 0.15, T.p3 + 0.12) * (1 - sg(t, T.p3 + 0.62, T.p3 + 0.85))) : 0;
+  if (gm0 > 0 && pr.cabeza) pr.cabeza.ladea = (pr.cabeza.ladea ?? 0) + LADEA_P3 * gm0;
   adriana.poner(pr);
   const u = tuboU(t);
   ponerTubo(u);
+  if (gm0 > 0 && u >= 1) {
+    tubo.updateMatrixWorld(true);
+    // el tubo se acuesta: gira sobre el parlante (en la oreja) para que el micrófono baje hacia el hombro
+    const piv = tubo.localToWorld(V3(0, TUBO_L / 2 - 0.045, 0)); const eje = V3(0, 0, 1).transformDirection(tubo.matrixWorld);
+    const q = new THREE.Quaternion().setFromAxisAngle(eje, ROT_P3 * gm0);
+    tubo.position.sub(piv).applyQuaternion(q).add(piv); tubo.quaternion.premultiply(q);
+  }
   tubo.updateMatrixWorld(true);
   // la izquierda sostiene el tubo (en P3 lo aprieta con el hombro y la mano va al monitor)
   const gm = t < P2 ? sg(t, T.p3 - 0.1, T.p3 + 0.15) * (1 - sg(t, T.p3 + 0.62, T.p3 + 0.85)) : 0;
@@ -1064,7 +1077,7 @@ function poseLucas(t) {
     Object.assign(pr, { ...CARA.sonrisa, ojos: { abiertos: 1, x: 0, y: 0.05, feliz: 0.4 }, cejas: { alto: 0.45, ang: 0 }, boca: { sonrisa: 0.7, abierta: 0, ancho: 1.05 } }, mira(0, -0.02));
     pr.ojos = { abiertos: 1, x: 0, y: 0.05, feliz: 0.4 };
     const lev = eio(sg(t, T.q5l - 0.1, T.q5l + 0.2));
-    pr.manoD = lerpV(pr.manoD, [-0.42, 0.98, 0.16], lev); pr.codoD = [-1, -0.2, 0.0]; pr.manoI = [0.2, 0.3, 0.38];
+    pr.manoD = lerpV(pr.manoD, [-0.42, 0.98, 0.16], lev); pr.manoD[0] -= 0.2 * Math.sin(Math.PI * lev); pr.manoD[2] -= 0.08 * Math.sin(Math.PI * lev);   // (r2) el arco sale por el costado, sin cruzar la cara pr.codoD = [-1, -0.2, 0.0]; pr.manoI = [0.2, 0.3, 0.38];
     bocaVoz(pr, t, T.l4, ENV.l4, 0.55);
   }
   return pr;
@@ -1151,23 +1164,23 @@ function renderAt(tIn) {
   if (pa === "P3i") {
     // la planilla: de entera al push-in a la celda "YO"
     const k = eio(sg(t, T.p3i, T.p3i + 0.9));
-    const a = vistaMon(MON_C(), 1.0), b = vistaMon(V3(-0.027, celdaLocal(1, 4).y, 0.0156), 0.9);
+    const a = vistaMon(V3(-0.032, MON_C().y, 0.0156), 0.92), b = vistaMon(V3(-0.027, celdaLocal(1, 4).y, 0.0156), 0.9);   // (r2) la columna E fuera de cuadro desde el primer cuadro
     ponerCam(lerpV(a, b, k), t, true);
   }
   if (pa === "P5i") {
     // la misma planilla: de la celda "YO" a la de abajo, "EL OTRO"
     const k = eio(sg(t, T.p5i, T.p5i + 0.35));
-    const a = vistaMon(V3(-0.027, celdaLocal(1, 4).y, 0.0156), 0.9), b = vistaMon(V3(-0.02, celdaLocal(2, 4).y, 0.0156), 0.9);
+    const a = vistaMon(V3(-0.027, celdaLocal(1, 4).y - BAJA_INS, 0.0156), 0.9), b = vistaMon(V3(-0.027, celdaLocal(2, 4).y - BAJA_INS, 0.0156), 0.9);   // (r2) monitor arriba: sin franja vacía
     ponerCam(lerpV(a, b, k), t, true);
   }
   if (pa === "Q1i" || pa === "Q5") {
-    const k = eio(sg(t, pl[1], pl[1] + 1.2));
-    const a = vistaMon(MON_C(), 1.04), b = vistaMon(MON_C(), 1.0);
+    const k = eio(sg(t, pl[1], pl[1] + 1.2)), dy = pa === "Q1i" ? BAJA_INS : 0;   // (r2) Q1i sin globo arriba: monitor más arriba
+    const a = vistaMon(MON_C().sub(V3(0, dy, 0)), 1.04), b = vistaMon(MON_C().sub(V3(0, dy, 0)), 1.0);
     ponerCam(lerpV(a, b, k), t, true);
   }
   if (pa === "Q3") {
     const k = eio(sg(t, T.q3, T.q4));
-    ponerCam(lerpV(vistaMon(MON_C(), 1.04), vistaMon(MON_C(), 1.0), k), t, true);
+    ponerCam(lerpV(vistaMon(MON_C().sub(V3(0, BAJA_INS, 0)), 1.04), vistaMon(MON_C().sub(V3(0, BAJA_INS, 0)), 1.0), k), t, true);
   }
   if (pa === "Q2i") {
     const { v, up } = vistaPantalla(celL, V3(0, 0, 0.007), V3(0, 0, 1), 0.162 * 1.3, 0.63, 40, 0.0);
@@ -1193,7 +1206,7 @@ function tarjetas(t, pa) {
   if (pa === "P1" || (pa === "P1b" && t < T.a1 - 0.1)) { const [tx, ty] = tubPx(); ponerGlobo(GL.f1, 420, 1480, ent(T.f1 - 0.06), [tx, ty], 1); }
   if (pa === "P1b" && t >= T.a1 - 0.05) ponerGlobo(GL.a1, 560, 300, ent(T.a1 - 0.05), null, 1);
   if (pa === "P2") {
-    if (t >= T.l1 - 0.05 && t < T.b1 - 0.02) hablar(GL.l1, lucas, ent(T.l1 - 0.05), 1, 60, 320);
+    if (t >= T.l1 - 0.05 && t < Math.min(T.l1 + LEN.l1, T.b1 - 0.32)) hablar(GL.l1, lucas, ent(T.l1 - 0.05), 1, 60, 320);   // (r2) sale antes del paneo; la de Belén entra ≥ 3 cuadros después
     if (t >= T.b1 - 0.04) hablar(GL.b1, belen, ent(T.b1 - 0.04), 1, -60, 320);
   }
   if (pa === "P3i" && t >= T.a2 - 0.04) ponerGlobo(GL.a2, 540, 330, ent(T.a2 - 0.04), null, 1);

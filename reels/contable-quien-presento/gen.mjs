@@ -72,7 +72,7 @@ T.q3 = r2(T.presentado + 0.5); T.rotNada = r2(T.q3 + 0.9);
 // Q4 · el mismo llamado del día 19 (callback): "Presentado el quince. Te mando el comprobante." · el comprobante sale ·
 // "¿Y lo del BPS?" · "Belén. El dieciséis." · Q4b Belén levanta el pulgar
 T.q4 = r2(T.q3 + 1.95); T.f1b = r2(T.q4 + 0.12); T.a6 = r2(fin("f1b") + 0.1);
-T.envio = r2(T.a6 + CORTE.a6 - 0.05); T.enviado = r2(fin("a6") + 0.05);
+T.envio = r2(T.a6 + CORTE.a6 - 0.05); T.enviado = r2(T.envio + 0.55);   // (r2) "Enviado ✓" ≥ 0,5 s antes de que salga la tarjeta
 T.f3 = r2(fin("a6") + 0.22); T.a7 = r2(fin("f3") + 0.12); T.q4m = r2(T.a6 - 0.08); T.q4w = r2(T.f3 - 0.08); T.q4b = r2(fin("a7") + 0.06);   // (r1) Q4 partido: contraplano en "Presentado…", el corte a Belén después de "El dieciséis."
 // Q5 · "¿Y quién me lo presentó?" sobre la fila de Fernández ("Presentado por: Lucas ✓") · Q5l "Yo. Lucas." · rótulo
 T.q5 = r2(T.q4b + 0.6); T.f4 = r2(T.q5 + 0.1); T.q5l = r2(fin("f4") + 0.05); T.l4 = r2(T.q5l + 0.15); T.rotYo = r2(fin("l4") + 0.0);
@@ -249,7 +249,7 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
 }
 // C · "Comentá VENCIMIENTOS" + "y te mando cómo funciona para tu estudio", debajo de la cara de Adriana (arranca sobre "Comentá")
 {
-  const id = "s10-palabra", ini = r2(Math.max(T.palabra - 0.14, DUR - 3.0)), dur = r2(DUR - ini);   // (r1) ≤ 3,0 s
+  const id = "s10-palabra", ini = r2(Math.max(T.palabra - 0.14, DUR - 3.0)), dur = r2(DUR - ini + 0.1);   // (r2) cubre hasta el último cuadro   // (r1) ≤ 3,0 s
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
