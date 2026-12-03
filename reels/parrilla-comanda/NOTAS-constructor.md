@@ -103,3 +103,7 @@ Duración 46,0 s · parte 1 0-21,46 · cartel 21,46-23,78 · parte 2 23,78-42,51
   "Ya" de s4; f4 -2,5 dB con fundido; narrador atempo 1,12; sin la copia doble del pizzicato en Q3; toques del celular,
   birome y chisporroteo con nivel propio (se oían tapados); el salón queda muy bajo hasta "Ya salió.". Plan de recorte del
   revisor de sonido aplicado. Medido: voz-resto mínimo +11,6 LU; tramos sin voz máx -31,2.
+- Después de la primera pasada del render r1 se rehízo P3 (Fabián con los platos en la cabecera izquierda, encuadre de P5)
+  y se separaron más las sillas del fondo (Susana / Nélida / Mariana a 0,57 y 0,43 m): render r1 definitivo 3138 s
+  (~52 min). Final 46,02 s, -14,0 LUFS, pico -2,1 dBFS. Portada con "¿Y lo nuestro?" partido "¿Y / LO NUESTRO?"
+  (escala_grande 0,78; el punto de la ¿ ya no cae sobre la N) y el sello debajo de y 285.
