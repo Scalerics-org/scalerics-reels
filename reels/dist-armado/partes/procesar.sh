@@ -11,19 +11,19 @@ tal() { ffmpeg -loglevel error -y -i partes/rec/$1.wav -af "${3:-anull}" -ar 480
 hueco 01-ruben-a    r1 0.67 0.9 0.12 "atempo=1.08"      # Rubén (Algenib) "Darío, ¿está todo?" (P1 y Q3)
 tal   02-dario-b    d1                                    # Darío (Schedar) "¡Todo, jefe!" (P1 y Q3)
 tal   03-graciela-a g1                                    # Graciela (Gacrux) "Rubén, me llegó todo." (P3 y Q4)
-tal   04-graciela-b g2                                    # Graciela "Todo aceite."
+tal   04-graciela-b g2 "volume=-3dB,adeclip"            # Graciela "Todo aceite." (r2: la toma llega a 0 dBFS: -3 dB y adeclip antes del compresor)
 hueco 05-ruben-c    r2 0.64 1.08 0.2 "atempo=1.07"      # Rubén "Darío. … ¿Estaba todo?"
 tal   06-dario-d    d2                                    # Darío "Todo, jefe." (quieto)
 hueco 07-dario-a    d3 0.73 1.06 0.3                      # Darío "Cambiado. … Pero todo." (el remate)
-tal   08b-hector-d  h1 "atempo=1.05"                      # Héctor (Sadaltager) "El arroz me lo quedo." (r1: sin "Rubén,")
+tal   08c-hector-b  h1 "volume=-3dB,adeclip"            # Héctor (Sadaltager) "Me quedo con el arroz." (r2: el STT la oye bien; venía recortada: adeclip)
 tal   09-hector-a   h2                                    # Héctor "Con descuento."
 tal   10-ruben-e    r3                                    # Rubén "¿Descuento de qué?" (P5 y Q5; r1: la c venía saturada de Gemini)
 tal   11-hector-c   h3                                    # Héctor "De no haberlo pedido."
 tal   12-narrador-a narrador "atempo=1.12"                # narrador (Rasalgethi) "Un sistema de armado más tarde."
 tal   13-dario-c    d4                                    # Darío "El de al lado."
-hueco 14b-ruben-h  r4 0.56 1.12 0.12                    # Rubén "Lo vi." (r1: "Ya lo vi." no la entendía el STT; ésta sí, con la pausa interna recortada)
+hueco 14c-ruben-c  r4 0.47 0.92 0.18                    # Rubén "Lo vi. … Antes que el camión." (r2: más filo; pausa interna 0,18)
 tal   15-graciela-f g3                                    # Graciela "Todo arroz."
-tal   16b-hector-d  h4 "atempo=1.05"                      # Héctor "Llegó todo. ¿Me hacés descuento?" (r1: sin "Rubén,", con la s)
+tal   16b-hector-d  h4 "volume=-3dB,adeclip,atempo=1.05" # Héctor "Llegó todo. ¿Me hacés descuento?" (r2: -3 dB y adeclip antes del compresor)
 tal   17-hector-c   h5                                    # Héctor "De haberlo pedido."
 tal   18-ruben-c    r5                                    # Rubén "No."
 hueco2 19b-ruben-d  r6 0.54 0.82 0.14 1.48 1.69 0.1 "atempo=1.08" # Rubén "Comentá: armado. Y te mando cómo funciona para tu distribuidora."

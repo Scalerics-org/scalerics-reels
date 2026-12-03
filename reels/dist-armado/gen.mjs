@@ -41,7 +41,7 @@ T.r1 = 0.14; T.bocina1 = 1.3; T.d1 = r2(fin("r1") + 0.1);
 // P2 · el pasillo 4 (inserto, sin voz): ARROZ en B-2 y ACEITE en B-3, la misma caja; la mano va a la de al lado · P2b · el
 // muelle: las puertas del camión se cierran y sale
 T.p2 = r2(fin("d1") + 0.12); T.rotPas = r2(T.p2 + 0.12); T.agarra = r2(T.p2 + 0.55); T.bocina2 = r2(T.p2 + 1.05);
-T.p2b = r2(T.p2 + 1.2); T.cierra = r2(T.p2b + 0.03); T.sale = r2(T.p2b + 0.22);
+T.p2b = r2(T.p2 + 1.2); T.cierra = r2(T.p2b + 0.03); T.sale = r2(T.p2b + 0.14);
 // P3 · 11:20, pantalla partida: arriba la rotisería (Graciela abre la caja con el cúter, saca una botella); abajo Rubén en
 // la oficina, el celular en la oreja · P3b · Graciela de frente con la botella en alto: "Todo aceite."
 T.p3 = r2(T.p2b + 0.5); T.corta = r2(T.p3 + 0.03); T.g1 = r2(T.p3 + 0.2); T.saca = r2(fin("g1") + 0.02);
@@ -176,6 +176,8 @@ const CHIPS = [
   ["s04-chip", T.p3, Math.max(T.p3b, T.p3 + 1.3), "Martes, 11:20."],
   ["s06-chip", r2(T.q1 - 0.02), Math.max(T.q1t, T.q1 + 1.25), "Martes, 7:40."],   // (r1) el mismo 7:40 (callback); entra con el iris ya abierto
   ["s07-chip", T.q4i, Math.max(T.q4, T.q4i + 1.25), "Martes, 11:20."],
+  ["s05-chip", T.p5, T.p5r, "Súper Héctor"],   // (r2) presenta a Héctor
+  ["s08-chip", T.q5, T.q5r, "Súper Héctor"],
 ];
 for (const [id, ini0, fin0, txt] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
@@ -327,7 +329,7 @@ rotiseria(T.p3, T.p4); oficina(T.p3, T.p3b, -48);
 s("sfx/bsb-cinta.wav", T.corta - 0.05, 0, { techo: -42, dur: 0.55, fin: 0.12 }); s("sfx/bsb-rasga.wav", T.corta + 0.25, 0, { techo: -46, dur: 0.3, fin: 0.1 });
 voz("g1", T.g1, -1);
 s("sfx/k-cloth_1.wav", T.saca, 0, { techo: -44 }); s("sfx/k-tono.wav", T.p3b + 0.12, 0, { techo: -46, dur: 0.3, fin: 0.1, vel: 1.6 });
-voz("g2", T.g2, -4.5);   // (r1) la toma llega a 0 dBFS: -3,5 dB antes del compresor y el limitador
+voz("g2", T.g2, 0.7);   // (r1) la toma llega a 0 dBFS: -3,5 dB antes del compresor y el limitador
 // P4: Rubén bajó (pasos), el papel de los remitos, el rótulo de los pedidos cruzados
 deposito(T.p4, T.p5, -48);
 pasos(T.p4 - 0.05, T.p4 + 0.35, -45, 0.18);
@@ -340,7 +342,7 @@ vibra(T.vibra1, -42, 0.45);
 calle(T.p5, P1 + 0.02, -47);
 s("bgm/pizzicato-lleno.wav", T.p5, 0, { desde: 12.0, dur: r2(T.h2 - 0.45 - T.p5), fi: 0.1, fin: 0.25, techo: -42 });
 voz("h1", T.h1, -1);
-s("sfx/sorbo.wav", T.alivio, 0, { techo: -46, dur: 0.4, fin: 0.12, vel: 0.8, lp: 1500 });   // Rubén larga el aire
+// (r2) sin sorbo: Rubén larga el aire en silencio (la cama ya baja)
 voz("h2", T.h2, -1); voz("r3", T.r3, -1); voz("h3", T.h3, -1);
 s("sfx/stinger.wav", fin("h3") + 0.06, 0, { techo: -33, dur: 0.7, fin: 0.25 });
 pop(T.rotPlata, -44);
@@ -365,8 +367,9 @@ pop(T.rotInc + 0.02, -44); s("sfx/click-soft.mp3", T.q2 + 0.35, 0, { techo: -42 
 cajaS(T.pone + 0.42, -40, 2); bip(T.scanQ2, -39, 1.15); noti(T.scanQ2 + 0.2, -42);
 // Q3: el mismo "¿Está todo?" / "¡Todo, jefe!"; el celular de Rubén
 voz("r1", T.r1b, -1); voz("d1", T.d1b, 1);
+pasos(r2(T.q3 + 1.55), r2(T.q3c - 0.05), -45, 0.24);   // (r2) Darío camina con la tablet
 noti(T.q3c + 0.1, -43);
-voz("r4", T.r4, -1);
+voz("r4", T.r4, 0);
 // Q4: el remito en el celular de Graciela; la rotisería; el arroz
 rotiseria(T.q4i, T.q5); noti(T.q4i + 0.2, -46.5); ding(T.q4i + 0.45, -47);
 voz("g1", T.g1b, -1);
@@ -374,7 +377,7 @@ s("sfx/k-cloth_1.wav", T.saca2, 0, { techo: -44 });
 voz("g3", T.g3, -1);
 // Q5: la vereda, la oficina, el panel del mes
 vibra(T.vibra2, -42, 0.4); calle(T.q5, T.q5r, -47.5); calle(T.q5h, T.q5r2, -47.5); oficina(T.q5r, T.q5h, -48); oficina(T.q5r2, T.c, -48);
-voz("h4", T.h4, -4); voz("r3", T.r3b, -1); voz("h5", T.h5, -1); voz("r5", T.r5, 1);
+voz("h4", T.h4, 1); voz("r3", T.r3b, -1); voz("h5", T.h5, -1); voz("r5", T.r5, 1);
 whoosh(T.q5m + 0.02, -48); s("sfx/k-tick-1.wav", T.q5m + 0.2, 0, { techo: -44 }); s("sfx/k-tick-1.wav", T.q5m + 0.42, 0, { techo: -44 });
 s("sfx/cero.mp3", T.q5m + 0.58, 0, { techo: -40 });
 // C: Rubén a cámara
@@ -383,7 +386,7 @@ voz("r6", T.r6, -1);
 pop(T.palabra + 0.02, -40);
 pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja (y de la segunda mitad de las líneas en dos tiempos)
-for (const t of [T.r1, T.d1, T.g1, T.g2, T.r2, T.d2, T.d3 + CORTE.d3, T.h1, T.h2, T.r3, T.h3, T.d4, T.r1b, T.d1b, T.r4, T.g1b, T.g3, T.h4, T.h4 + CORTE.h4, T.r3b, T.h5]) pop(t - 0.04, -45);
+for (const t of [T.r1, T.d1, T.g1, T.g2, T.r2, T.d2, T.d3 + CORTE.d3, T.h1, T.h2, T.r3, T.h3, T.d4, T.r1b, T.d1b, T.r4, T.g1b, T.h4, T.h4 + CORTE.h4, T.r3b, T.h5]) pop(t - 0.04, -45);
 // la cama se agacha bajo la voz
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + (x[3].dur ?? 99) + 0.5).map(([a, b]) => [a, b, 0.35])]; }
 // los tramos SIN voz: la cama más abajo (k = HUECO_K) para que los efectos manden y los huecos queden ≤ -31 LUFS
