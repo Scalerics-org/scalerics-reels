@@ -7,15 +7,15 @@
     [data-composition-id="cartel"] .fondo { position: absolute; inset: -200px; background: #5ce611; }
     [data-composition-id="cartel"] svg.manchas { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; }
     [data-composition-id="cartel"] .texto { position: absolute; left: 0; right: 0; top: 660px; text-align: center; transform: rotate(-4deg); }
-    [data-composition-id="cartel"] .linea { display: block; font: 900 146px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
-    [data-composition-id="cartel"] .linea.b { font-size: 98px; margin-top: 18px; }
-    [data-composition-id="cartel"] .linea.c { font-size: 150px; margin-top: 26px; }
+    [data-composition-id="cartel"] .linea { display: block; font: 900 134px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
+    [data-composition-id="cartel"] .linea.b { font-size: 90px; margin-top: 16px; }
+    [data-composition-id="cartel"] .linea.c { font-size: 138px; margin-top: 24px; }
     [data-composition-id="cartel"] .l { display: inline-block; position: relative; color: #efeee5; -webkit-text-stroke: 16px #0b1220; paint-order: stroke fill; text-shadow: 0 16px 0 #0b1220, 10px 16px 0 #0b1220; }
     [data-composition-id="cartel"] .linea.b .l { -webkit-text-stroke: 13px #0b1220; text-shadow: 0 12px 0 #0b1220, 8px 12px 0 #0b1220; }
     [data-composition-id="cartel"] .esp { display: inline-block; width: 0.32em; }
   </style>
-  <div id="root" data-composition-id="cartel" data-width="1080" data-height="1920" data-duration="2.64">
-    <div id="cartel-esc" class="esc clip" data-start="0" data-duration="2.64" data-track-index="0">
+  <div id="root" data-composition-id="cartel" data-width="1080" data-height="1920" data-duration="2.72">
+    <div id="cartel-esc" class="esc clip" data-start="0" data-duration="2.72" data-track-index="0">
       <div class="fondo"></div>
       <svg class="manchas" viewBox="0 0 1480 2320" aria-hidden="true">
         <g class="giraA" style="transform-origin: 740px 1160px">
@@ -49,8 +49,8 @@
       const q = (s) => root.querySelector(s);
       const qa = (s) => Array.from(root.querySelectorAll(s));
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(q(".giraA"), { rotation: -6, scale: 1.1 }, { rotation: 8, scale: 1, duration: 2.64, ease: "sine.inOut", immediateRender: true }, 0);
-      qa(".bu").forEach((b, i) => tl.fromTo(b, { y: 0 }, { y: -220 - i * 30, duration: 2.64, ease: "none", immediateRender: true }, 0));
+      tl.fromTo(q(".giraA"), { rotation: -6, scale: 1.1 }, { rotation: 8, scale: 1, duration: 2.72, ease: "sine.inOut", immediateRender: true }, 0);
+      qa(".bu").forEach((b, i) => tl.fromTo(b, { y: 0 }, { y: -220 - i * 30, duration: 2.72, ease: "none", immediateRender: true }, 0));
       const letras = qa(".l");
       const nAB = qa(".linea.a .l, .linea.b .l").length;
       letras.forEach((l, i) => {
@@ -61,7 +61,7 @@
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.08, ease: "power2.in" }, 2.58);
+      tl.to(q(".texto"), { scale: 0.6, opacity: 0, duration: 0.12, ease: "power2.in" }, 2.28);   // (r1) se va antes de que abra el iris
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();

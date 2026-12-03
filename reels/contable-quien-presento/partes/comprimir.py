@@ -8,7 +8,7 @@ mues = list(struct.unpack("<%dh" % (n * ch), dat))
 cortes = [(s, e) for s, e in zip(a, b) if s > 0.03 and e < n / sr - 0.03 and e - s > deja]
 out = []; pos = 0
 for s, e in cortes:
-    m = (s + e) / 2; i0 = int((m - deja / 2) * sr); i1 = int((m + deja / 2) * sr)
+    i0 = int((s + deja / 2) * sr); i1 = int((e - deja / 2) * sr)   # (r1) deja `deja` s de silencio (antes sacaba `deja`)
     out += mues[pos * ch:i0 * ch]; pos = i1
 out += mues[pos * ch:]
 w = wave.open(sal, "w"); w.setnchannels(ch); w.setsampwidth(sw); w.setframerate(sr); w.writeframes(struct.pack("<%dh" % len(out), *out)); w.close()

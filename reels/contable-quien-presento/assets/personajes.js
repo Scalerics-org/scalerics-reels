@@ -54,7 +54,7 @@ export const ELENCO = {
   // aros chicos crema. Que no se confunda con Adriana (camisa blanca + cárdigan navy) ni con Lucas (celeste).
   belen: { nombre: "Belén", mejillasBajas: true, piel: PIEL.trigueña, pelo: 0x2a1c16, peinado: "coletaAlta", cejasColor: 0x2a1c16, cejaFina: true,
     pestanas: 0x1a1414, camisa: 0x8fa88a, mangas: "largas", cuello: 0x8fa88a, cuelloBotones: false, pantalon: MARCA.navy2, zapatos: MARCA.navy,
-    labiosPegados: true, labios: 0x9a4a48, mejillas: 0xc0705a, aros: MARCA.cr, panza: 0.96, nariz: 0.048, alto: 0.96, cuelloFino: true },
+    labiosPegados: true, labios: 0x9a4a48, mejillas: 0xc0705a, panza: 0.96, nariz: 0.048, alto: 0.96, cuelloFino: true },
   jorge: { nombre: "Jorge", mejillasBajas: true, piel: PIEL.media, pelo: PELO.gris, peinado: "costados", cejasColor: 0x6d6a66, cejaGruesa: true,
     barba: 0x6d6a66, barbaLarga: 0.35, barbaOpacidad: 0.85, camisa: MARCA.navy2, mangas: "cortas", cuello: MARCA.cr2, cuelloBotones: true,
     delantal: MARCA.navy3, delantalBorde: MARCA.cr2, pantalon: 0x5a5a4e, zapatos: MARCA.navy2, panza: 1.15, nariz: 0.064,
