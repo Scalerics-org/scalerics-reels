@@ -113,3 +113,6 @@ cierre 42,83-45,8 (2,97 s). Parte 2 + cierre 22,91 s (50 %). Lo de "Tiempos (gen
 - **Portada (`grande` queda "¿A Paysandú?"):** modo VER=portada con Mica parada mostrando la etiqueta PAYSANDÚ a cámara
   (×2,3, las manos abajo para no taparla) y Paola entera; zoom 1,0, foco 20 %. `portada-src/fondo-limpio.png` nuevo.
 - Vistas previas de esta ronda: `renders/prev/r1`, `r2`, `r3`, `por`.
+- **Render r1:** `check` ok (0 errores) · render 12,1 min (captura 11 min 41 s) · `paso10.sh` → `renders/tienda-paysandu-final.mp4`
+  45,80 s, -13,94 LUFS, TP -4,45 dBTP · hoja a 2 cuadros por segundo: `renders/hoja-final.png` · portada rehecha con la
+  cámara de portada corrida a la derecha (Paola entera, Mica con la etiqueta, el texto debajo de las caras).

@@ -1171,7 +1171,7 @@ function renderAt(tIn) {
   if (pa === "Q5i") { insertoEtq(etqB, T.q5i, T.q5r, 0.3); mica.raiz.visible = false; paola.raiz.visible = false; mochila.visible = false; }
   if (pa === "portada") {
     // (r1) Mica, parada, le muestra la etiqueta PAYSANDÚ a cámara (en alto, con las dos manos); Paola entera con el celular
-    ponerCam([0.62, 1.2, 3.35, 0.6, 0.9, -0.2, 46], t, true); camera.updateMatrixWorld(true); rolloEtq.visible = false;
+    ponerCam([0.8, 1.2, 3.6, 0.74, 0.9, -0.2, 46], t, true); camera.updateMatrixWorld(true); rolloEtq.visible = false;
     marcador.visible = false; mica.raiz.visible = true;
     const pm = { x: M0.x, y: 0, z: M0.z, giro: 0.1, inclina: 0.02, ...CARA.sonrisa, ...BRAZOS.costado, t: 1 };
     pm.cabeza = { giro: 0.05, asiente: -0.02, ladea: 0.1 }; pm.ojos = { abiertos: 1, x: 0, y: 0, feliz: 0.2 }; pm.cejas = { alto: 0.55, ang: 0.3 }; pm.boca = { sonrisa: 0.35, abierta: 0.12, ancho: 1 };
