@@ -131,3 +131,25 @@ Q4b 39,20 · Q5 39,80 · Q5l 41,36 · C 43,38.
   (+0,28 s) y a8 sin atempo (+0,3 s), es lo más corto que da; fuente independiente para BPS (fuentes.md, sin WebSearch en esta
   corrida); el "pulgar" de Belén sigue siendo un puño y mira a cámara (de espaldas no se lee); sello de la portada sigue
   "ESTUDIOS CONTABLES" (lo pide el plan).
+
+## Corrección r2 (guion r2)
+**47,23 s.** Parte 1 0-20,78 · cartel 20,78-23,50 · parte 2 23,50-47,23 = 23,73 s (50 %) · C 43,33. Todo se corrió -0,05 s desde l2.
+- **N1:** en Q4/Q5 (día 19) las cinco filas del tablero quedan "Presentado ✓" (Taller Rolo IVA 18 y Súper Héctor BPS 17
+  ya no quedan "En curso"). Los vencimientos no cambian (no chocan con la planilla de noviembre). En Q1/Q2 (antes del 15)
+  Taller Rolo sigue "En curso", que es correcto.
+- **N2:** el recorte de "Presentado por: Lucas ✓" no era el borde de la fila: lo tapaba la pastilla "Presentado ✓" de la
+  misma fila (dibujada después). En la fila resaltada la pastilla pasa a ser solo "✓" y la línea sube 6 px (y + 96, 50 px):
+  se lee entera, sin tocar el borde.
+- **fuentes.md, punto 2:** Tributo Simple + IMPO Ley 17.963 como fuentes independientes del BPS (de revision-guion-r2.md).
+- **guion.txt:** encabezado y rangos de cada bloque con los tiempos reales (antes, estimados).
+- **Portada:** sello "CONTABLES" (rubro corto, regla 7); cámara VER=portada un poco más abierta (fov 59, z 2,1) y Lucas/Belén
+  0,21/-0,19 al centro: la cabeza de Lucas y la coleta de Belén ya no tocan el borde. fondo-limpio.png rehecho.
+- **Voces (STT):** a2 "acá dice yo Quién es yo" (bien) · a8 "Comenta vencimientos y te mando…" (bien; "Comenta" sin tilde es
+  normal del STT) · l2: 3 tomas nuevas 06d con el texto "Depende de quién lo ábra." (tilde para forzar la llana):
+  06d-b da "depende de que lo abra" dos veces (con y sin silencio alrededor) → es la única toma de las 13 con "abra" llano
+  estable; el "quién" queda débil (STT "que"). Elegida 06d-b (procesar.sh). La vieja quedó en partes/tmp/l2-06b-backup.wav.
+- Mezcla: medir.py voz-resto mínimo +8,1 LU (39,5 s: arranque de f4 con el whoosh de Q5; ≥ 6), resto ≥ +11.
+- check --json: ok, 0 errores. Snapshots de P3l/P3r, Q4 y Q5 mirados.
+- Render r2 (corrección guion r2): 964 s (16 min, --workers 2, SwiftShader). paso10.sh → renders/contable-quien-presento-final.mp4,
+  47,27 s, -14,0 LUFS integrado, pico -4,0 dBFS (true peak y astats), LRA 9,4, sin clipping; medir-sfx.py máximo sin voz -31,4.
+  Portada rehecha (sello "CONTABLES") y mirada; hoja de cuadros cada 2 s del final mirada.
