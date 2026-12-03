@@ -96,3 +96,38 @@ cortada seca en el stinger; en la parte 2 la cama baja en los tramos sin voz (Q1
 - Los insertos del monitor apaisado: la pantalla llena el ancho pero ocupa ~35 % del alto (tablero y panel ~36-40 px).
 - l2 ("abra"/"habrá") sin escuchar; a5 no se usa (CON_A5=1 la pone y alarga ~2,7 s).
 - Render final no hecho (lo hace el coordinador).
+
+## Corrección r1 (arte r1 + sonido r1 + guion r1, decisiones del coordinador) · sin render
+**47,27 s.** Parte 1 0-20,83 · cartel 20,83-23,55 · parte 2 23,55-47,27 = 23,72 s (50,2 %) · cierre C 43,38 (tarjeta 44,27-47,27 = 3,0 s).
+Planos: P1 0 · P1b 2,75 · P2 4,98 · P3 7,40 · P3i 7,85 · P3m 10,01 · P3l 10,63 · P3r 12,07 · P4 12,92 · P5 15,93 · P5i 18,60 ·
+P5c 19,18 · P5f 20,38 · cartel 20,83 · Q1 23,55 · Q1i 24,25 · Q2 26,30 · Q2i 26,80 · Q3 28,89 · Q4 30,84 · Q4m 33,54 · Q4w 36,19 ·
+Q4b 39,20 · Q5 39,80 · Q5l 41,36 · C 43,38.
+- Tubo: OREJA corregida (estaba ~10 cm afuera de la cabeza): pegado a la oreja izquierda, la mano a la altura de la mejilla;
+  lámpara corrida 18 cm a la derecha. P3: el tubo queda en la oreja mientras la izquierda gira el monitor; reencuadre.
+- P4/P5: cámara del lado del tubo (oreja izquierda), más abierta; sin la mano en la sien (atravesaba el pelo); "baja la vista"
+  solo con los ojos (los anteojos ya no se rompen).
+- Q4 partido en tres: Q4 (el llamado, encuadre de P1) · Q4m contraplano más cerrado y de frente en "Presentado el quince…" ·
+  Q4w de nuevo el general; corte a Q4b DESPUÉS de "Belén. El dieciséis." y sin burbuja en Q4b. El comprobante se va 0,12 s
+  antes de "¿Y lo del BPS?"; "Enviado ✓" en la cabecera de la tarjeta.
+- Q5: "Presentado por: Lucas ✓" dentro de la fila IVA (segunda línea, fila resaltada), opacidad 1 desde el primer cuadro.
+- Planilla: el push-in encuadra CLIENTE…RESPONSABLE (Fernández entero, sin medias columnas). Tablero y panel rehechos para el
+  recorte del inserto (contenido en x 80-1360, dos líneas por fila, panel 2 × 2, letra ≥ 44 px de lienzo ≈ 36-40 px en cuadro).
+- Celular de Lucas: "15 de diciembre" (sin día de la semana), textos más grandes, "Mío." arriba del celular; Lucas oculto en el inserto.
+- P2/P3m/P5f: Lucas y Belén giran la cara 3/4 a cámara (los anteojos de perfil tapaban el ojo); Belén sin aros.
+- Q2 más bajo; Q5l más abierto (la mano entra entera); P1 sin Lucas cortado en el borde.
+- Cartel: bloque 8 % más chico; el texto se va 0,44 s antes del final (antes de que abra el iris).
+- Portada: cámara más abierta y Lucas/Belén 15 cm más al centro solo en VER=portada (las dos caras enteras); sello en 330 px,
+  escala_grande 0,86. "SCALERICS" sigue en y ≈ 1656: es la plantilla común (herramientas/portada.html, bottom 250 px), no la toqué.
+- Voces: l2 sigue siendo 06-lucas-b (6 tomas nuevas "06c" con tono que marca "A-bra": el STT oye "habrá" en todas; en la
+  envolvente de 06-b la primera sílaba de "abra" está ~8 dB arriba de la segunda y cae: acento llano. Hay que escucharla.)
+  f4 = 16b-fernandez-b (STT "quién me lo presento") y +2 dB; l4 +2 dB; a8 = 18b-adriana-b SIN atempo (STT "Comenta
+  vencimientos y te mando…"). partes/comprimir.py arreglado (sacaba N s del silencio en vez de dejar N s).
+- Mezcla: ring audible (techo -35 / -39 en Q4), whoosh-cinematic en el cartel, la cama del cartel entra 0,45 s después del
+  stinger (corte seco), duck de la música desde el fin de Fernández hasta "El otro." (pausa seca), click de EL OTRO -3 dB,
+  parte 2 sin pozo (duck 0,25 en vez de 0,6). medir.py: voz-resto mínimo +14,2 LU; medir-sfx.py: máximo sin voz -31,0;
+  -14,0 LUFS, pico -4,0 dBFS. check --json: ok.
+- guion.txt: la línea de Adriana en Q1 marcada como no usada.
+- NO hecho: total 47,3 s (no 46): sin tocar las pausas de los remates y con el corte a Q4b después de a7, la toma nueva de f4
+  (+0,28 s) y a8 sin atempo (+0,3 s), es lo más corto que da; fuente independiente para BPS (fuentes.md, sin WebSearch en esta
+  corrida); el "pulgar" de Belén sigue siendo un puño y mira a cámara (de espaldas no se lee); sello de la portada sigue
+  "ESTUDIOS CONTABLES" (lo pide el plan).
