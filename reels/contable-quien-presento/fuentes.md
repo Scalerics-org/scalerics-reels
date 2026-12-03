@@ -63,3 +63,10 @@ resultado en números fuera del caso.
 ## Sin marcas
 "Estudio Adriana" y "Fernández · Ferretería" son inventados. La planilla es una grilla genérica sin logo ni interfaz de
 ningún software real; sin logos de DGI ni BPS (se nombran solo como texto). Teléfono, celular y monitor sin marca.
+
+## Sonido (constructor, 03-12)
+Sin SFX nuevos descargados. Reusados del repo, ya acreditados: `bsb-ring.wav` ("Phone Ring #5", BigSoundBank, CC0 1.0;
+ver reels/vete-castracion/fuentes.md), `silla.wav`, `k-cloth_1.wav`, `k-plastico.wav`, `k-metal-click.wav`, `k-tick-1/2.wav`
+(Kenney, CC0), `cero.mp3`, `ding.mp3`, `stinger.wav`, `vibra.wav`, `notification.mp3`, `zumbido-largo.wav`, `calle.wav`,
+`madera-golpe.wav`, `glitch-1.mp3`, `whoosh*.mp3`, `pop.mp3`, `click*.mp3`, `key-press.mp3` (créditos en
+reels/contable-consultas/fuentes.md y reels/parrilla-comanda/fuentes.md); música `bgm/pizzicato.wav` (la de contable-consultas).
