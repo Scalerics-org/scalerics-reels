@@ -359,7 +359,7 @@ let puntoMvd, puntoPay, cajitaViaje, rutaPts, rutaSeg = [];
   const piso = mesh(new THREE.PlaneGeometry(14, 14), mat(0x16243d, 0.9), 0, 0, 0); piso.rotation.x = -Math.PI / 2; piso.castShadow = false; MAPA.add(piso);
   // el agua (río y océano) en navy3: una losa apenas más clara al sur y al oeste
   // los vecinos, losas bajas navy3: el agua (navy) entre ellos dibuja el río Uruguay y el estuario del Río de la Plata
-  for (const pol of [ARG, BRA]) { const g = new THREE.ShapeGeometry(new THREE.Shape(pol.map(([lo, la]) => { const [x, y] = geoMapa(lo, la); return new THREE.Vector2(x, y); }))); g.rotateX(-Math.PI / 2); const v = new THREE.Mesh(g, mat(0x2c4268, 0.9)); v.position.y = 0.004; v.receiveShadow = true; MAPA.add(v); }
+  for (const pol of [ARG, BRA]) { const g = new THREE.ShapeGeometry(new THREE.Shape(pol.map(([lo, la]) => { const [x, y] = geoMapa(lo, la); return new THREE.Vector2(x, y); }))); g.rotateX(-Math.PI / 2); const v = new THREE.Mesh(g, mat(0x3a5683, 0.9, { side: THREE.DoubleSide })); v.position.y = 0.004; v.receiveShadow = true; MAPA.add(v); }
   const sh = new THREE.Shape(URU.map(([lo, la]) => { const [x, y] = geoMapa(lo, la); return new THREE.Vector2(x, y); }));
   const geo = new THREE.ExtrudeGeometry(sh, { depth: MAPA_H, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 });
   geo.rotateX(-Math.PI / 2);
@@ -805,7 +805,7 @@ const PQ = { x: 0.98, z: -0.7, giro: -0.2 };     // Paola detrás de la mesa, al
 const PA4 = { x: 0.25, z: 0.82, giro: 0.1 };      // Paola delante de la mesa, el jueves (P4)
 const PC = { x: 0.32, z: 0.85, giro: -0.05 };     // Paola en el cierre, a cámara
 const M0 = { x: 0.14, z: -0.68, giro: 0.0 };     // Mica detrás de la mesa, escribiendo (P1-P2, Q2-Q3)
-const ME = { x: -1.08, z: 0.14, giro: 0.95 };     // Mica en la punta izquierda de la mesa (P5, Q5)
+const ME = { x: -1.08, z: 0.16, giro: 0.6 };     // Mica en la punta izquierda de la mesa (P5, Q5)
 const MS = { x: -1.55, z: 0.5, giro: 0.6 };     // Mica sentada en la caja (Q5b)
 const GS = { x: LX - 0.42, z: -0.42 };            // Graciela en el sillón
 const ETQ_A = [0.17, -0.2, 0.06], ETQ_A2 = [0.12, 0.34, -0.04], ETQ_B = [-0.62, 0.22, -0.35];
@@ -819,7 +819,7 @@ const CAM_P2C = (k) => [lerp(0.5, 0.45, k), 1.3, lerp(1.55, 1.45, k), 0.14, 1.08
 const CAM_RELOJ = (k) => [lerp(1.85, 1.75, k), 1.9, lerp(0.05, -0.15, k), 1.45, 1.9, -0.97, 40];
 const CAM_P4 = (k) => [lerp(0.12, 0.18, k), 1.5, lerp(2.75, 2.55, k), 0.25, 1.22, 0.8, 42];
 const CAM_P4C = (k) => [0.22, 1.53, lerp(2.5, 2.38, k), 0.25, 1.42, 0.8, 36];
-const CAM_MAPA = (k) => [MX + lerp(-0.05, -0.12, k), lerp(4.9, 4.55, k), lerp(1.15, 1.1, k), MX + lerp(-0.05, -0.12, k), 0, lerp(0.05, 0.08, k), 50];   // (r1) el país entero en cuadro
+const CAM_MAPA = (k) => [MX + 0.02, lerp(5.3, 5.05, k), lerp(1.2, 1.15, k), MX + 0.02, 0, lerp(0.05, 0.08, k), 50];   // (r1) el país entero en cuadro
 const CAM_P5 = (k) => [lerp(-0.42, -0.4, k), 1.62, lerp(2.85, 2.65, k), -0.72, 1.02, -0.25, 52];
 const CAM_LIV = (k) => [LX + lerp(0.62, 0.5, k), 1.32, lerp(2.25, 2.05, k), GS.x + 0.1, 0.92, GS.z, 46];
 const CAM_LIV2 = (k) => [LX + lerp(0.4, 0.34, k), 1.2, lerp(1.55, 1.45, k), GS.x + 0.05, 1.0, GS.z, 42];
@@ -1162,7 +1162,7 @@ function renderAt(tIn) {
   if (pa === "P1i") { insertoEtq(etqA, T.p1i, T.p2b, 0.28, -0.012); mica.raiz.visible = false; marcador.visible = false; }
   if (pa === "P4i") { insertoCel(celP, T.p4i, T.p4r, 0.7); paola.raiz.visible = false; }
   if (pa === "P5i") { insertoEtq(etqB, T.p5i, T.p5r, 0.28, -0.012); mica.raiz.visible = false; paola.raiz.visible = false; marcador.visible = false; }
-  if (pa === "Q1i") { insertoCel(celG, T.q1i, T.q2, 0.8, 0.0); graciela.raiz.visible = false; }
+  if (pa === "Q1i") { insertoCel(celG, T.q1i, T.q2, 0.76, 0.018); graciela.raiz.visible = false; }
   if (pa === "Q2i") { insertoTab(T.q2, T.q3); paola.raiz.visible = mica.raiz.visible = false; }
   if (pa === "Q3") mica.raiz.visible = false;
   if (pa === "Q3i") insertoEtq(etqA, T.q3i, T.q3t, 0.4);
@@ -1171,13 +1171,13 @@ function renderAt(tIn) {
   if (pa === "Q5i") { insertoEtq(etqB, T.q5i, T.q5r, 0.3); mica.raiz.visible = false; paola.raiz.visible = false; mochila.visible = false; }
   if (pa === "portada") {
     // (r1) Mica, parada, le muestra la etiqueta PAYSANDÚ a cámara (en alto, con las dos manos); Paola entera con el celular
-    ponerCam([0.62, 1.42, 3.35, 0.6, 1.12, -0.2, 46], t, true); camera.updateMatrixWorld(true);
+    ponerCam([0.62, 1.2, 3.35, 0.6, 0.9, -0.2, 46], t, true); camera.updateMatrixWorld(true); rolloEtq.visible = false;
     marcador.visible = false; mica.raiz.visible = true;
     const pm = { x: M0.x, y: 0, z: M0.z, giro: 0.1, inclina: 0.02, ...CARA.sonrisa, ...BRAZOS.costado, t: 1 };
     pm.cabeza = { giro: 0.05, asiente: -0.02, ladea: 0.1 }; pm.ojos = { abiertos: 1, x: 0, y: 0, feliz: 0.2 }; pm.cejas = { alto: 0.55, ang: 0.3 }; pm.boca = { sonrisa: 0.35, abierta: 0.12, ancho: 1 };
     mica.poner(pm); mica.raiz.updateMatrixWorld(true);
-    etqA.position.copy(mica.cuerpo.localToWorld(V3(0, 0.52, 0.42))); etqA.lookAt(camera.position); etqA.scale.setScalar(2.3); etqA.updateMatrixWorld(true);
-    pm.manoI = aCuerpo(mica, etqA.localToWorld(V3(0.1, -0.02, -0.01))); pm.manoD = aCuerpo(mica, etqA.localToWorld(V3(-0.1, -0.02, -0.01))); pm.codoI = [1, -0.6, -0.2]; pm.codoD = [-1, -0.6, -0.2];
+    etqA.position.copy(mica.cuerpo.localToWorld(V3(0, 0.6, 0.45))); etqA.lookAt(camera.position); etqA.scale.setScalar(2.3); etqA.updateMatrixWorld(true);
+    pm.manoI = aCuerpo(mica, etqA.localToWorld(V3(0.1, -0.075, -0.02))); pm.manoD = aCuerpo(mica, etqA.localToWorld(V3(-0.1, -0.075, -0.02))); pm.codoI = [1, -0.6, -0.2]; pm.codoD = [-1, -0.6, -0.2];
     mica.poner(pm);
   }
   if (window.__cam) ponerCam(window.__cam, t, true);

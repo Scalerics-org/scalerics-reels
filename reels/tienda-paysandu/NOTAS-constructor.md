@@ -1,4 +1,4 @@
-# tienda-paysandu · notas del constructor (03-12)
+# tienda-paysandu · notas del constructor (03-12, al día con la corrección r1)
 
 Proyecto con la forma de tienda-tenes-stock: todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/*.html,
 index.html, assets/audio/mezcla.wav). La escena 3D entera está en `assets/tres.js`: se reusaron del base el depósito de
@@ -78,3 +78,38 @@ bsb-marcador (fuentes.md).
   1.5 renders/prev/por` → `portada-src/fondo-limpio.png` (Mica escribe la etiqueta, Paola con el celular, los regalos);
   `node herramientas/portada.mjs tienda-paysandu` (desde la raíz) → `portada.png`: "Lunes, 8:00." / "¿A Paysandú?" / sello
   TIENDAS ONLINE. El texto roza el mentón de Mica.
+
+
+## Corrección r1 (revisiones `revision-*-r1.md` + decisiones del coordinador)
+**Estado nuevo: 45,8 s** · parte 1 0-20,59 · cartel 20,59-22,89 (2,3 s, narrador con atempo 1,17) · parte 2 22,89-42,83 ·
+cierre 42,83-45,8 (2,97 s). Parte 2 + cierre 22,91 s (50 %). Lo de "Tiempos (gen.mjs) · 48,97 s" de arriba es la versión vieja.
+- **Fuera las transferencias sin nombre** (repetía inmobiliaria-alquileres): sin pa2, mi1 ni mi3; Q2 es un inserto mudo de
+  la tablet ("Cada pedido entra pago y con nombre"). El rótulo del reloj dice "38 direcciones / a mano, hasta las 13:00".
+- **Tiempos:** P1i 2,23 (la etiqueta "Ciudad: PAYSANDÚ" entera y quieta 2,68-4,0) · P2b 4,0 reloj · P4 5,2 · P4i 7,2 · P4r
+  8,5 · P4c 10,45 (pausa 0,6 s, "Tocaron." en 11,05) · P4b 13,18 mapa (viaje 13,28-14,48; "más de 370 km" desde 14,28 y
+  "Reenvío: $ 390" desde 14,98, hasta 16,23) · P5 16,23 · P5i 16,65 · P5r 18,29 · Q1 22,89 · Q1i 23,49 · Q2 26,39 · Q3
+  27,84 · Q3i 28,74 · Q3t 29,69 · Q4 30,99 · Q4i 32,81 · Q4b 33,61 · Q4c 35,62 · Q5 36,62 · Q5i 37,12 · Q5r 38,66 · Q5b
+  40,82 · QC 42,83.
+- **Voces:** g3 = 08-graciela-a (STT "Paola es la calle"; tres tramos con 0,1 s entre medio, atempo 1,2) · pa5 =
+  10-paola-b (la "sh" de "llevala" con más energía; el STT sigue oyendo "se va la voz") · pa7 atempo 1,1 · mi2 1,16.
+- **ALTA, el pelo de Mica:** peinado "coletaAlta" con `sinFlequillo` (mechas en la nuca y los costados, sin casquete
+  pelado) y Mica girada de 3/4 hacia cámara en la punta de la mesa (ME giro 0,6); cámara de P5/Q5 corrida para separar
+  su cabeza de la de Paola.
+- **Paola en los remates:** ceja levantada asimétrica y media sonrisa (sin ceño) en "Tocaron.", "Esa llevala vos." y
+  "Sale con el resto."; tranquila mirando la tablet en Q2.
+- **Mapa:** Uruguay con ~40 puntos; Argentina y Brasil como losas navy3 claras (DoubleSide): el agua dibuja el río
+  Uruguay y el Río de la Plata; río Negro grueso celeste; sin la losa de agua (el escalón); el país entero en cuadro; la
+  cajita sin sombra.
+- **Living:** lámpara con brillo propio, halo y luz puntual fuerte; caja con papel de seda crema, cinta verde y la tapa
+  plana con su moño; sin la taza (se metía en la caja).
+- **Insertos:** celular de la compra al 76 % (corrido abajo para que el rótulo no tape la cabecera) y del aviso al 80 %;
+  etiqueta impresa al 40 %; rótulos y burbujas en el borde vacío; la tablet con dos pedidos y letras de 62-130 px.
+- **Otros:** Q3 sin Mica (la cara cortada arriba); cierre con la cara más arriba; el aviso sin el cuadro vacío; "Compra
+  hecha" y la tilde del mapa dentro del celular; la etiqueta impresa aparece al salir de la impresora; el seguimiento dice
+  "Jueves 16:40 · Paysandú"; pop en el rótulo de los campos.
+- **Mezcla:** el duck de la música no tomaba la primera voz de la parte 2 (el filtro descartaba la frase pegada al cartel):
+  arreglado (`b > x[1] && a < x[1] + dur`), el duck de la parte 2 en 0,3. Voz contra resto mínimo 7,9 LU; sin voz máximo
+  -31,3; -14 LUFS, pico -4,7 dBTP. Impresora, ding del pago y Q2 más bajos.
+- **Portada (`grande` queda "¿A Paysandú?"):** modo VER=portada con Mica parada mostrando la etiqueta PAYSANDÚ a cámara
+  (×2,3, las manos abajo para no taparla) y Paola entera; zoom 1,0, foco 20 %. `portada-src/fondo-limpio.png` nuevo.
+- Vistas previas de esta ronda: `renders/prev/r1`, `r2`, `r3`, `por`.
