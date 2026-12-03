@@ -96,7 +96,7 @@ const SIL6 = [...execSync(`ffmpeg -hide_banner -i assets/voice/r6.wav -af silenc
 T.palabra = r2(T.r6 + (SIL6[0] ?? 0.45) - 0.02);
 T.c = r2(T.palabra - 0.04);
 const DUR = Math.ceil((Math.ceil((T.r6 + LEN.r6 + 0.16) * 30) / 30) * 1e4) / 1e4;
-T.cierre = r2(Math.max(T.palabra + 0.7, DUR - 1.9));
+T.cierre = r2(Math.max(T.palabra + 0.7, DUR - 2.05));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
   const pcm = execFileSync("ffmpeg", ["-loglevel", "error", "-i", archivo, "-f", "s16le", "-ac", "1", "-ar", "8000", "-"], { maxBuffer: 1e8 });
