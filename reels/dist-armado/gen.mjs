@@ -368,13 +368,13 @@ voz("r1", T.r1b, -1); voz("d1", T.d1b, 1);
 noti(T.q3c + 0.1, -43);
 voz("r4", T.r4, -1);
 // Q4: el remito en el celular de Graciela; la rotisería; el arroz
-rotiseria(T.q4i, T.q5); noti(T.q4i + 0.2, -45); ding(T.q4i + 0.45, -45);
+rotiseria(T.q4i, T.q5); noti(T.q4i + 0.2, -46.5); ding(T.q4i + 0.45, -47);
 voz("g1", T.g1b, -1);
 s("sfx/k-cloth_1.wav", T.saca2, 0, { techo: -44 });
 voz("g3", T.g3, -1);
 // Q5: la vereda, la oficina, el panel del mes
 vibra(T.vibra2, -42, 0.4); calle(T.q5, T.q5r, -47.5); calle(T.q5h, T.q5r2, -47.5); oficina(T.q5r, T.q5h, -48); oficina(T.q5r2, T.c, -48);
-voz("h4", T.h4, -1); voz("r3", T.r3b, -1); voz("h5", T.h5, -1); voz("r5", T.r5, 1);
+voz("h4", T.h4, -4); voz("r3", T.r3b, -1); voz("h5", T.h5, -1); voz("r5", T.r5, 1);
 whoosh(T.q5m + 0.02, -48); s("sfx/k-tick-1.wav", T.q5m + 0.2, 0, { techo: -44 }); s("sfx/k-tick-1.wav", T.q5m + 0.42, 0, { techo: -44 });
 s("sfx/cero.mp3", T.q5m + 0.58, 0, { techo: -40 });
 // C: Rubén a cámara

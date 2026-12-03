@@ -10,7 +10,7 @@
 //   LA ROTISERÍA DE GRACIELA (x = 40) · LA CALLE (x = 100): el Súper Héctor
 //   PARTE 1: "Darío, ¿está todo?" / "¡Todo, jefe!" · la mano va al estante de al lado · 11:20 "Rubén, me llegó todo." /
 //            "Todo aceite." · "Darío. ¿Estaba todo?" / "Todo, jefe." / "Cambiado. Pero todo." · Héctor sentado en el
-//            arroz: "Rubén, el arroz me lo quedo." / "Con descuento." / "¿Descuento de qué?" / "De no haberlo pedido."
+//            arroz: "El arroz me lo quedo." / "Con descuento." / "¿Descuento de qué?" / "De no haberlo pedido."
 //   PARTE 2: la tablet y el lector (rojo con la caja de al lado, 10 de 10) · incompleto no se carga · "¿Está todo?" / "Ya
 //            lo vi." · el remito en el celular de Graciela, "Todo arroz." · "De haberlo pedido." / "No." · el panel del mes
 import * as THREE from "./vendor/three/three.module.js";
@@ -421,7 +421,7 @@ const rellenoDep = new THREE.DirectionalLight(0xe2eafa, 0.55); rellenoDep.positi
 // =====================================================================================================
 const ROT = new THREE.Group(); ROT.position.x = 40; scene.add(ROT);
 const MOSTR = { x0: -1.6, x1: 1.8, y: 1.0, d: 0.7, z: -1.15 };
-const GRA = { x: 40 + 0.45, z: -1.95 }, GRA_Y = 0.12;   // (r3) parada en un escalón detrás del mostrador: se le ve el pecho
+const GRA = { x: 40 + 0.45, z: -1.95 }, GRA_Y = 0.27;   // (r1, A3) más alta: las manos en la caja quedan bajo el mentón   // (r3) parada en un escalón detrás del mostrador: se le ve el pecho
 let spiedoBarras = [];
 
 let celGsoporte;
@@ -797,7 +797,7 @@ function crearCajaAbierta() {
 }
 const cajaRot = crearCajaAbierta(); scene.add(cajaRot);
 const botMano = crearBotella(); botMano.scale.setScalar(1.45); scene.add(botMano);
-const arrozMano = crearArroz(); arrozMano.scale.setScalar(1.55); scene.add(arrozMano);
+const arrozMano = crearArroz(); arrozMano.scale.setScalar(1.9); scene.add(arrozMano);
 const cuter = new THREE.Group(); scene.add(cuter);
 { cuter.add(caja(0.024, 0.02, 0.13, mat(C.cr, 0.5), 0, 0, 0, 0.006)); cuter.add(caja(0.026, 0.022, 0.03, M.navy3, 0, 0, -0.03, 0.005)); const hoja = caja(0.004, 0.014, 0.034, mat(0xd7dbe2, 0.2, { metalness: 0.6 }), 0, 0.002, 0.075, 0.001); cuter.add(hoja); sombras(cuter); }
 // ---- la vereda del súper: la pila de cajas de arroz (P5, Héctor sentado arriba) y la de aceite con tilde (Q5) ----
@@ -817,12 +817,17 @@ const ruben = crearPersonaje({ ...ELENCO.ruben, dedos: true, parpadeoCada: 999, 
 const dario = crearPersonaje({ ...ELENCO.dario, dedos: true, parpadeoCada: 3.4, parpadeoDur: 0.14 });   // parpadeo normal: habla
 const graciela = crearPersonaje({ ...ELENCO.clienta, lentesFinos: true, sinPatillas: true, delantal: C.cr, delantalBorde: C.navy3, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p3 + 0.9), r2(T.q4 + 0.3)] });
 const hector = crearPersonaje({ ...ELENCO.hector, cuello: null, lentesCerca: 1.05, campera: { color: C.cr, cuello: C.cr2, cierre: C.cr3, abierta: true }, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p5 + 0.3), r2(T.q5 + 0.4)] });
-// la gorra de Darío: navy con la visera verde (de dice-cuarenta)
+// la gorra de Darío: navy con la visera verde (de dice-cuarenta). (r1, M2) copa que tapa el pelo entero (el flequillo
+// del peinado "corto" asomaba arriba como un bloque suelto), ribete en el borde y la visera pegada al borde de adelante
 {
-  const R0 = 0.3, CC0 = R0 * 0.92, gm = mat(C.navy3, 0.7), vm = mat(C.g, 0.5);
-  dario.cabeza.add(mesh(new THREE.SphereGeometry(R0 * 1.05, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.4), gm, 0, CC0 + 0.01, -0.01));
-  const vis = mesh(new THREE.CylinderGeometry(R0 * 0.72, R0 * 0.72, 0.024, 28, 1, false, -Math.PI * 0.5, Math.PI), vm, 0, CC0 + 0.01 + R0 * 1.05 * Math.cos(Math.PI * 0.4) - 0.012, R0 * 0.35); vis.scale.set(1.02, 1, 1.0); vis.rotation.x = 0.08; dario.cabeza.add(vis);
-  dario.cabeza.add(mesh(new THREE.TorusGeometry(R0 * 1.05 * Math.sin(Math.PI * 0.4), 0.012, 6, 40), gm, 0, CC0 + 0.01 + R0 * 1.05 * Math.cos(Math.PI * 0.4), -0.01).rotateX(Math.PI / 2));
+  const R0 = 0.3, CC0 = R0 * 0.92, gm = mat(C.navy3, 0.7), vm = mat(C.g, 0.5), TH = Math.PI * 0.35;
+  for (const o of [...dario.cabeza.children]) if (o.isMesh && o.geometry.type !== "SphereGeometry" && o.position.y > CC0 + 0.12 && o.position.z > 0.1) o.visible = false;   // el flequillo
+  const SX = R0 * 1.1, SY = R0 * 1.09, SZ = R0 * 1.07, Y0 = CC0 + 0.012;
+  const copa = mesh(new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, TH), gm, 0, Y0, -0.006); copa.scale.set(SX, SY, SZ); dario.cabeza.add(copa);
+  const yb = Y0 + SY * Math.cos(TH), rx = SX * Math.sin(TH), rz = SZ * Math.sin(TH);
+  const rib = mesh(new THREE.TorusGeometry(1, 0.045, 8, 48), gm, 0, yb + 0.004, -0.006); rib.rotation.x = Math.PI / 2; rib.scale.set(rx, rz, 0.5); dario.cabeza.add(rib);
+  const vis = mesh(new THREE.CylinderGeometry(0.235, 0.235, 0.022, 32, 1, false, -Math.PI / 2, Math.PI), vm, 0, yb + 0.006, rz * 0.5); vis.scale.set(1.0, 1, 1.0); vis.rotation.x = 0.06; dario.cabeza.add(vis);
+  dario.cabeza.add(mesh(new THREE.SphereGeometry(0.03, 12, 8), gm, 0, Y0 + SY - 0.005, -0.006));   // el botón de arriba
 }
 // el pelo de Rubén: la herradura de bolitas canosas (de dist-comisiones) y el bigote que se esconde de nuca
 function herradura(per) {
@@ -1234,7 +1239,7 @@ function globo2(lineas, px, vacias) { const g = crearGlobo(lineas, px); const a 
 
 // ================= GLOBOS Y RÓTULOS =================
 const [d3a, d3g] = globo2(["Cambiado.", "Pero [todo.]"], 92, [1]);
-const [h4a, h4g] = globo2(["Rubén, llegó todo.", "¿Me hacés {descuento?}"], 70, [1]);
+const [h4a, h4g] = globo2(["Llegó todo.", "¿Me hacés {descuento?}"], 76, [1]);
 const GL = {
   r1: crearGlobo(["Darío, ¿está [todo?]"], 76), r1b: crearGlobo(["Darío, ¿está [todo?]"], 76),
   d1: crearGlobo(["¡Todo, jefe!"], 92), d1b: crearGlobo(["¡Todo, jefe!"], 92),
@@ -1244,7 +1249,7 @@ const GL = {
   r2: crearGlobo(["Darío.", "¿Estaba [todo?]"], 84),
   d2: crearGlobo(["Todo, jefe."], 92),
   d3: d3g, d3a,
-  h1: crearGlobo(["Rubén, el arroz", "me lo quedo."], 76),
+  h1: crearGlobo(["El arroz", "me lo quedo."], 84),
   h2: crearGlobo(["Con {descuento.}"], 92),
   r3: crearGlobo(["¿Descuento de qué?"], 80), r3b: crearGlobo(["¿Descuento de qué?"], 80),
   h3: crearGlobo(["De no haberlo", "{pedido.}"], 88),
@@ -1641,7 +1646,7 @@ function renderAt(tIn) {
       const enMano = dario.cuerpo.localToWorld(V3(-0.42, 0.3, 0.35));
       const w = enMano.clone().lerp(enHueco, u); w.y += Math.sin(Math.PI * u) * 0.08;
       cajaFalta.position.copy(palH2.worldToLocal(w.clone()));
-      pd.manoD = aCuerpo(dario, w.clone().add(V3(-CJA.w / 2 - 0.02, 0, 0))); pd.codoD = [-1, -0.3, 0.2];
+      pd.manoD = aCuerpo(dario, w.clone().add(V3(-0.04, CJA.h / 2 + 0.03, 0))); pd.codoD = [-1, -0.3, 0.2];
       if (t >= T.pone + 0.45) { pd.manoD = [-0.12, 0.36, 0.42]; pd.codoD = [-1, -0.5, -0.2]; }
       dario.poner(pd); tabletEnBrazo(dario);
       if (t >= T.pone + 0.45) {
@@ -1658,8 +1663,10 @@ function renderAt(tIn) {
   // ---- la oficina (P3 abajo, Q5r, Q5r2): Rubén sentado con el celular en la oreja y el mate ----
   if (split || lugar === "ofi") {
     ruben.raiz.visible = true; const pr = poseRuben(t, pa, cp, "ofi"); ruben.poner(pr); ruben.raiz.updateMatrixWorld(true);
-    celR.visible = true; celR.scale.setScalar(1.5); pr.manoD = alOido(ruben, celR, -1, 0.16, 0.17, 0.15); pr.codoD = [-1, -0.2, -0.3]; ruben.poner(pr); alOido(ruben, celR, -1, 0.16, 0.17, 0.15);
-    mate.visible = true; mate.position.copy(manoW(ruben, 0)).add(V3(0, -0.07, 0)); mate.rotation.set(0, Math.PI / 2, 0);
+    // (r1, M5) el celular en la mano izquierda (del lado de la cámara, lejos del monitor) y el mate en la derecha
+    const mi = pr.manoI; if (Array.isArray(mi)) { pr.manoD = [-mi[0], mi[1], mi[2]]; pr.codoD = [-1, -0.5, -0.2]; }
+    celR.visible = true; celR.scale.setScalar(1.5); pr.manoI = alOido(ruben, celR, 1, 0.14, 0.2, 0.1); pr.codoI = [1, -0.2, -0.3]; ruben.poner(pr); alOido(ruben, celR, 1, 0.14, 0.2, 0.1);
+    mate.visible = true; mate.position.copy(manoW(ruben, 1)).add(V3(0, -0.07, 0)); mate.rotation.set(0, Math.PI / 2, 0);
   }
   // ---- la rotisería: Graciela, la caja abierta, el cúter, la botella / el arroz ----
   if (split || lugar === "rot") {
@@ -1765,7 +1772,7 @@ function renderAt(tIn) {
     if (pa === "P2" && t >= T.rotPas) ponerGlobo(ROTU.pasillo, 540, 400, ent(T.rotPas), null, 2);
     if (pa === "P3b") di("g2", graciela, T.g2, T.p4, 1, 0, 300);
     if (pa === "P4") { di("r2", ruben, T.r2, T.d2 - 0.04, 1, 0, 300); di("d2", dario, T.d2, T.p4b, 1, 0, 300); }
-    if (pa === "P4b") { dos("d3", dario, T.d3, CORTE.d3, T.p5, 1, 0, 300); if (t >= T.rotCruce) ponerGlobo(ROTU.cruce, 640, 1560, ent(T.rotCruce), null, 2); }
+    if (pa === "P4b") { dos("d3", dario, T.d3, CORTE.d3, T.p5, 1, 0, 300); if (t >= T.rotCruce) ponerGlobo(ROTU.cruce, 540, 1765, ent(T.rotCruce), null, 2); }
     if (pa === "P5") di("h1", hector, T.h1, T.p5r, 1, 0, 300);
     if (pa === "P5h") di("h2", hector, T.h2, T.p5r2, 1, 0, 300);
     if (pa === "P5r2") di("r3", ruben, T.r3, T.p5h2, 1, 0, 300);
