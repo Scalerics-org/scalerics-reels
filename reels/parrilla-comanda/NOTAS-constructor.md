@@ -62,3 +62,12 @@ sin voz quedan en -31 en la mezcla final (medir-sfx). Voz-resto mínimo +12,6 LU
 - r0-2: mesa con las tres del lado del fondo (Mariana tapaba a Susana); cámara del cuadro 0 más alta; P2 con el estante de
   botellas (pared lisa); la tabla con pivote lateral (el levantado tapaba el papel); Q2 sin pasar por arriba de las cabezas;
   Q4 en la mesa sin comensal de frente; Q5 con Fabián en la cabecera libre; cartel con "de comandas" más chico (se cortaba).
+
+## Render r0 (03-12)
+1 render, 3306 s (~55 min, 1485 cuadros, 2 workers, SwiftShader; incluye la espera del candado mientras renderizaba
+tienda-paysandu). paso10 → `renders/parrilla-comanda-final.mp4` 49,51 s, -14,0 LUFS, pico -2,1 dBFS. `check --json`: ok,
+0 errores. Portada: `portada.png` desde `portada-src/fondo-limpio.png` (t 9,5, CAM_PORTADA), "Sábado, 22:25." / "¿Y lo
+nuestro?" / PARRILLAS.
+- Después del render (NO está en el mp4 r0): en P4c las entrañas que tira Raúl caían desde 35 cm y la de adelante cruzaba
+  por delante de la cara en el primer plano (~13,3 s); ahora caen desde 14 cm.
+- Pendiente de escuchar: f4 "Ya sale…" (07-fabian-c, el STT oyó "sale") y r5 "COMANDA" (el STT oyó "con banda").

@@ -1,5 +1,5 @@
 {
- "t": 9.9,
+ "t": 9.5,
  "chica": "Sábado, 22:25.",
  "grande": "¿Y lo nuestro?",
  "sello": "PARRILLAS",
@@ -10,6 +10,6 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "BORRADOR. Fondo limpio (VER=portada LIMPIO=1, cámara propia CAM_PORTADA): la mesa 9 en la mitad de arriba, Susana de frente mirando a Fabián con la panera vacía y el sifón, las amigas, Fabián de perfil sin plato; al fondo, desenfocada, la parrilla con el riel de papelitos. Sin burbujas, chip ni rótulos. Alternativa: P6, Raúl con la tabla levantada y la comanda pegada abajo.",
+ "nota": "Fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 9.5 renders/prev/por && cp renders/prev/por/t-009.50-*.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs (CAM_PORTADA en tres.js: Susana con el dedo levantado y la panera vacía, Nélida, el riel de papelitos al fondo)",
  "sello_top": "250px"
 }

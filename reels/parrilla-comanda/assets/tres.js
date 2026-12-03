@@ -1046,7 +1046,7 @@ const PLANOS = [
   ["C", T.c, [[T.c, -0.6, 1.66, -0.55, -0.66, 1.08, -2.62, 50], [DUR, -0.61, 1.64, -0.68, -0.66, 1.1, -2.62, 48]]],
 ];
 // la portada (VER=portada): la mesa 9 con Susana de frente, la mano levantada, Fabián de perfil, la parrilla al fondo
-const CAM_PORTADA = [0.5, 1.5, 1.35, 0.12, 1.18, -0.9, 50];
+const CAM_PORTADA = [0.25, 1.45, 1.5, 0.0, 1.0, -0.8, 50];
 const _m = new THREE.Vector3();
 let planoActual = "P1";
 function catmull(CAM, t) {
@@ -1311,7 +1311,7 @@ function renderAt(tIn) {
     ENT_P.forEach((e, i) => {
       e.visible = vis; if (!vis) return;
       const t0 = !p2 ? T.tira : T.tiraQ, u = sg(t, t0 + i * 0.12, t0 + i * 0.12 + 0.22);
-      e.position.y = 0.014 + (1 - eo(u)) * 0.35; e.rotation.z = (1 - u) * 0.5 * (i ? 1 : -1);
+      e.position.y = 0.014 + (1 - eo(u)) * 0.14; e.rotation.z = (1 - u) * 0.5 * (i ? 1 : -1);
       cocinar(e, !p2 && t >= T.p6);
     }); }
   // las llamas, el humo y las chispas (deterministas)
