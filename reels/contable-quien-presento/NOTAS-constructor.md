@@ -169,3 +169,9 @@ Q4b 39,20 · Q5 39,80 · Q5l 41,36 · C 43,38.
   sube en arco por el costado (sin cruzar la cara).
 - check --json ok (0 errores); voz-resto mínimo +8,1 LU (sin cambio).
 - Render r2 arte: 878 s; final 47,27 s, -14,0 LUFS, pico -4,0 dBFS, máximo sin voz -31,4. Mirados: tira 30 fps de 6,0-6,5 (sin burbujas encimadas), 35,3 s (Enviado ✓) y el último cuadro (tarjeta entera).
+
+## Retoque r3
+- P5i sin BAJA_INS (vuelve a la mirada centrada de r2: planilla en el medio, sin 45 % de escritorio liso). Rueda del mouse metida en el
+  cuerpo (flotaba como una barrita crema). Notificación de "Enviado ✓" -44 → -41 (cae con voz).
+- Render 1518 s; final 47,27 s, -14,0 LUFS, pico -4,0 dBFS, máximo sin voz -31,4, voz-resto mínimo +8,1. check ok. Mirados del mp4 final:
+  18,8 · 25,0 · 29,5 · 40,5 y cuadro por cuadro en la entrada (18,57) y salida (19,13) de P5i: cortes limpios.
