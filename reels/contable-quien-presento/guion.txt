@@ -1,0 +1,43 @@
+[sin narrador Orus: el chiste va en las burbujas que rebotan ("Yo pensé que vos." de un escritorio al otro), en la celda "RESPONSABLE: YO" de la planilla compartida y en la celda "EL OTRO"; la solución va en la interfaz recreada (el tablero de vencimientos del estudio con responsable con nombre, el aviso al celular de Lucas, el comprobante, el panel del mes de Adriana); voces por archivo en partes/*.txt, ver partes/voces.md · total REAL 47,23 s (render r2, voces de partes/procesar.sh): parte 1 0,00-20,78 · cartel 20,78-23,50 · parte 2 23,50-43,33 · cierre 43,33-47,23 (parte 2 + cierre = 23,73 s, 50 %) · planos: P1 0,00 · P2 4,98 · P3 7,40 · P4 12,87 · P5 15,88 · Q1 23,50 · Q2 26,25 · Q3 28,84 · Q4 30,79 · Q5 39,75 · C 43,33 (assets/tiempos3d.js manda)]
+[parte 1 · el problema · 0,00-20,78 s · "Estudio Adriana" (la casona del Cordón de contable-papeles y contable-consultas), de mañana · los escritorios de Lucas y Belén enfrentados al de Adriana]
+[0,00-4,98 · P1 · cuadro 0: arriba, gigante, "ESTUDIOS CONTABLES" y el chip "Día 19, 9:05." · plano medio de Adriana en su escritorio con el tubo del teléfono de escritorio en la oreja; en la pantallita del aparato "FERNÁNDEZ · FERRETERÍA"; al fondo, desenfocados, Lucas y Belén con sus monitores llenos de post-its · burbuja del teléfono ya asomando (con el ícono del tubo)]
+FERNANDEZ (por teléfono): Adriana, ¿lo mío no vencía el dieciocho?
+[Adriana tapa el tubo con la mano y gira la silla hacia los dos escritorios · contraplano por encima de su hombro: Lucas y Belén levantan la vista]
+ADRIANA: ¿Lo de Fernández lo presentaste vos?
+[4,98-7,40 · P2 · la pelota que rebota: plano de los dos escritorios enfrentados · Lucas se gira a Belén (burbuja con flecha hacia ella) · Belén se gira a Lucas (burbuja con flecha hacia él) · mismo encuadre, la cámara paneando corto de uno al otro como siguiendo una pelota]
+LUCAS: Yo pensé que vos.
+BELEN: Yo pensé que vos.
+[7,40-12,87 · P3 · Adriana gira su monitor hacia ellos · inserto del monitor (≥ 60 % del cuadro): la planilla compartida "VENCIMIENTOS · NOVIEMBRE", filas de clientes, la fila FERNÁNDEZ · IVA · 18 resaltada en rojo apagado, columna RESPONSABLE: "YO" · push-in a la celda]
+ADRIANA: Acá dice "yo". ¿Quién es "yo"?
+[pausa 0,8 · Lucas y Belén se miran · la música baja]
+LUCAS: Depende de quién lo abra.
+[Belén asiente, convencida: tiene lógica · rótulo con línea guía a la planilla: "72 clientes · 3 personas · 1 planilla"]
+[12,87-15,88 · P4 · plano medio de Adriana, que vuelve al tubo, amable, con la otra mano masajeándose la sien · en el monitor, de reojo, los post-its: "¡OJO!", "VENCE 18", "¿LLAMAR?"]
+ADRIANA: Fernández, el recargo lo pagamos nosotros.
+[rótulo rojo apagado, abajo, DESPUÉS de "nosotros": "Multa y recargos de Fernández: $ 7.300 · los paga el estudio"]
+[15,88-20,78 · P5 · remate del remate · la burbuja del teléfono, aliviado]
+FERNANDEZ (por teléfono): ¡Gracias, Adriana! ¿Y lo del BPS?
+[Adriana baja la vista al monitor · inserto de la planilla: la misma fila, la columna de al lado "BPS", RESPONSABLE: "EL OTRO" · pausa 0,6 · primer plano de Adriana, seca, sin moverse]
+ADRIANA: El otro.
+[Lucas y Belén, al fondo, se miran de nuevo · stinger]
+NARRADOR: Un sistema de vencimientos más tarde.
+[cartel · 20,78-23,50 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "de vencimientos" / "más tarde…" · nunca "Scalerics"]
+[parte 2 · la solución · 23,50-43,33 s]
+[23,50-26,25 · Q1 · chip "Diciembre." · el mismo estudio, el escritorio de Adriana despejado de post-its · el monitor de Adriana (inserto ≥ 60 %): "Vencimientos · Diciembre", una fila por cliente y obligación, cada una con el responsable CON NOMBRE y su inicial en un circulito: "Fernández · IVA · vence 18 · Lucas" / "Fernández · BPS · vence 17 · Belén" · contador arriba "Sin responsable: 3 → 0" mientras Adriana asigna con el mouse (cada asignación con tilde) · rótulo "Cada vencimiento, con nombre"]
+[r1: la línea de Adriana "Fernández: Lucas. El BPS: Belén." NO va en el reel (largo); Q1 queda con el tablero, los ticks de cada asignación y el contador 3 → 0]
+[26,25-28,84 · Q2 · chip "Día 15, 10:00." · vibra el celular de Lucas sobre su escritorio · inserto: aviso "Fernández · IVA · vence en 3 días · Es tuyo." con botón "Empezar" · Lucas toca: estado "En curso" (ámbar crema) → corte corto → "Presentado ✓ · comprobante adjunto" (verde) · rótulo "Aviso al responsable, unos días antes"]
+LUCAS: Mío.
+[28,84-30,79 · Q3 · sin voz · push-in al monitor de Adriana: el panel del mes · "Diciembre · 72 clientes" · "Presentados 141 ✓" (sube) · "Por vencer 23" (baja) · "Vencidos 0" (verde) · "Sin responsable 0" (verde) · cada fila con su estado: pendiente / en curso / presentado ✓ · rótulo "Nada queda de nadie"]
+[30,79-39,75 · Q4 · chip "Día 19, 9:05." · el encuadre del cuadro 0 (callback): Adriana con el tubo en la oreja, el mismo audio · esta vez no tapa el tubo: mira el monitor]
+FERNANDEZ (por teléfono): Adriana, ¿lo mío no vencía el dieciocho?
+ADRIANA: Presentado el quince. Te mando el comprobante.
+[inserto: el comprobante sale al chat de Fernández · "Enviado ✓"]
+FERNANDEZ (por teléfono): ¿Y lo del BPS?
+ADRIANA: Belén. El dieciséis.
+[Belén, al fondo, levanta el pulgar sin sacar la vista de su pantalla]
+[39,75-43,33 · Q5 · la burbuja del teléfono, contento]
+FERNANDEZ (por teléfono): ¿Y quién me lo presentó?
+[Lucas, desde su escritorio, levanta la mano · en el monitor, la fila de Fernández: "Presentado por: Lucas ✓" · rótulo "Ahora 'yo' tiene nombre"]
+LUCAS: Yo. Lucas.
+[cierre · 43,33-47,23 · Adriana a cámara en su escritorio, cuelga el tubo; Lucas y Belén desenfocados atrás · tarjeta que arranca sobre "Comentá": "Comentá" / "VENCIMIENTOS" (en el recuadro verde de selección) / "y te mando cómo funciona para tu estudio" · el último segundo, abajo: "Cada vencimiento con responsable, aviso y comprobante" / "scalerics.com" en verde]
+ADRIANA: Comentá VENCIMIENTOS y te mando cómo funciona para tu estudio.

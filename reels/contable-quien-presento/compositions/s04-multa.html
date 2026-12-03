@@ -1,0 +1,30 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Lexend"; font-weight: 100 900; font-display: block; src: url("assets/fonts/Lexend-var.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+    [data-composition-id="s04-multa"] .esc { position: absolute; inset: 0; }
+    [data-composition-id="s04-multa"] .chip { position: absolute; left: 44px; padding: 14px 30px 18px; border-radius: 22px; background: #0b1220; border: 6px solid #efeee5; font: 900 62px/1 "Lexend", sans-serif; color: #efeee5; letter-spacing: -0.01em; box-shadow: 10px 12px 0 rgba(3,6,12,0.55); white-space: nowrap; }
+    [data-composition-id="s04-multa"] .chip { top: auto; bottom: 300px; left: 50%; transform: translateX(-50%); text-align: center; padding: 18px 36px 24px; border-color: #c7655b; }
+    [data-composition-id="s04-multa"] .chip .a { font: 800 50px/1.2 "Lexend", sans-serif; color: #efeee5; }
+    [data-composition-id="s04-multa"] .chip .b { font: 900 104px/1.05 "Lexend", sans-serif; color: #c7655b; margin-top: 4px; }
+    [data-composition-id="s04-multa"] .chip .c { font: 800 50px/1.2 "Lexend", sans-serif; color: #efeee5; margin-top: 4px; }
+  </style>
+  <div id="root" data-composition-id="s04-multa" data-width="1080" data-height="1920" data-duration="2.84">
+    <div id="s04-multa-esc" class="esc clip" data-start="0" data-duration="2.84" data-track-index="0">
+      <div class="chip"><div class="a">Multa y recargos de Fernández:</div><div class="b">$ 7.300</div><div class="c">los paga el estudio</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s04-multa";
+      const root = document.querySelector('[data-composition-id="' + ID + '"]');
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => Array.from(root.querySelectorAll(s));
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(q(".chip"), { scale: 0.6 }, { scale: 1, duration: 0.22, ease: "back.out(2)", immediateRender: true }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
