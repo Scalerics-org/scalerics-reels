@@ -63,14 +63,14 @@ T.q2 = r2(T.f1b + LEN.f1 + 0.15); T.cae9 = r2(T.q2 + 0.9); T.r3 = r2(T.cae9 + 0.
 // Q3 · la pantalla de cerca: la mesa 12 se pone roja y avisa; "Lista" en la mesa 4 y al celular de Fabián
 T.q3 = r2(T.r3 + LEN.r3 + 0.35); T.rotQ3 = r2(T.q3 + 0.25); T.rojo12 = r2(T.q3 + 0.65); T.aviso12 = r2(T.q3 + 0.95); T.lista4 = r2(T.q3 + 1.75); T.aviso4 = r2(T.q3 + 2.0);
 // Q4 · la mesa 3: "¿Hay entraña?" (muda); el celular: queda 1 · "Queda una. ¿Te la marco?" · agotada
-T.q4 = r2(T.q3 + 2.95); T.hay = r2(T.q4 + 0.15); T.stock = r2(T.q4 + 0.75); T.f5 = r2(T.q4 + 1.0); T.agotada = r2(T.f5 + LEN.f5 + 0.05);
+T.q4 = r2(T.q3 + 3.2); T.hay = r2(T.q4 + 0.15); T.stock = r2(T.q4 + 0.75); T.f5 = r2(T.q4 + 1.0); T.agotada = r2(T.f5 + LEN.f5 + 0.05);
 // Q5 · 21:54, la mesa 9: llegan las entrañas y la provoleta · "¿Ya?" / "Ya salió."
 T.q5 = r2(T.agotada + 0.8); T.apoya = [r2(T.q5 + 0.25), r2(T.q5 + 0.5)]; T.s5 = r2(T.q5 + 0.8); T.f6 = r2(T.s5 + LEN.s5 + 0.15); T.ent9 = r2(T.f6 + LEN.f6 + 0.05);
 // Q6 · domingo 0:50: el panel de la noche en el celular de Raúl · Raúl levanta la tabla por costumbre: nada · "Costumbre."
 T.q6i = r2(T.ent9 + 0.9); T.panel = r2(T.q6i + 0.2); T.q6 = r2(T.panel + 1.65); T.levanta2 = r2(T.q6 + 0.3); T.r4 = r2(T.q6 + 1.0);
 // C · Raúl a cámara: "Comentá COMANDA…" · la tarjeta entra con la voz
 T.c = r2(T.r4 + LEN.r4 + 0.35); T.r5 = r2(T.c + 0.08); T.palabra = r2(T.r5 - 0.02);
-const DUR = Math.ceil((Math.ceil((T.r5 + LEN.r5 + 0.3) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
+const DUR = Math.ceil((Math.ceil((T.r5 + LEN.r5 + 0.45) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
 T.cierre = r2(DUR - 1.35);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -177,8 +177,9 @@ for (const [id, ini0, fin, txt] of CHIPS) {
     P .fondo { position: absolute; inset: -200px; background: ${G}; }
     P svg.manchas { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; }
     P .texto { position: absolute; left: 0; right: 0; top: 700px; text-align: center; transform: rotate(-4deg); }
-    P .linea { display: block; font: 900 146px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
-    P .linea.c { font-size: 150px; margin-top: 26px; }
+    P .linea { display: block; font: 900 128px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
+    P .linea.b { font-size: 118px; }
+    P .linea.c { font-size: 134px; margin-top: 26px; }
     P .l { display: inline-block; position: relative; color: ${CR}; -webkit-text-stroke: 16px ${NAVY}; paint-order: stroke fill; text-shadow: 0 16px 0 ${NAVY}, 10px 16px 0 ${NAVY}; }
     P .esp { display: inline-block; width: 0.32em; }`,
     html: `      <div class="fondo"></div>
@@ -261,7 +262,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
 //  duck: [[a, b, k]] (baja la cama k en fundidos de 0,4 s), techo, pico }]
 // Techo por efecto: cada SFX (y la música y el ambiente) queda como mucho en TECHO LUFS (sonoridad momentánea máxima del
 // tramo que suena); las voces van sin techo y se miden después por tramos (voz ≥ 6 LU sobre el resto).
-const TECHO = -31;
+const TECHO = -43.5;
 const S = [];
 const s = (f, t, db, o = {}) => S.push([f, r2(t), db, o]);
 const pop = (t, techo = -40) => s("sfx/pop.mp3", t, 0, { desde: 0.11, techo });
@@ -286,7 +287,7 @@ const amb = (f, a, b, techo, o = {}) => s(f, a, 0, { loop: true, dur: r2(b - a),
 const papel = (t, techo = -38, d = 0.3) => s("sfx/k-page-turn.wav", t, 0, { techo, vel: 1.25, dur: d, fin: 0.08 });
 const plato = (t, techo = -37, k = 0) => s(`sfx/k-plato-00${k % 2}.wav`, t, 0, { techo, dur: 0.5, fin: 0.12 });
 const paso = (t, k = 0, techo = -44) => s(`sfx/paso-${k % 5}.wav`, t, 0, { techo, dur: 0.3, fin: 0.08 });
-const chis = (t, techo = -33, d = 1.2) => s("sfx/chisporroteo.wav", t, 0, { techo, desde: 1, dur: d, fi: 0.03, fin: 0.4 });
+const chis = (t, techo = -38, d = 1.2) => s("sfx/chisporroteo.wav", t, 0, { techo, desde: 1, dur: d, fi: 0.03, fin: 0.4 });
 amb("sfx/salon.wav", 0, T.p6 + 0.05, -36, { fi: 0.05, fin: 0.25, lp: 5000 });
 amb("sfx/chisporroteo.wav", 0, P1 + 0.05, -41, { fi: 0.05, fin: 0.2 });
 amb("sfx/fuego.wav", 0, P1 + 0.05, -45, { fi: 0.05 });
@@ -300,7 +301,7 @@ papel(T.arranca, -36);
 // P2 · los pasos hasta la parrilla, el clic del riel; el papelito que se suelta y cae; la tabla
 for (let i = 0; i < 4; i++) paso(T.p2 + 0.1 + i * 0.25, i);
 whoosh(T.p2 - 0.03, -46);
-pinza(T.clip, -37);
+pinza(T.clip, -46);
 pop(T.rot15, -40);
 s("sfx/k-cloth_1.wav", T.cae, 0, { techo: -40, dur: 0.3, fin: 0.1 });
 papel(T.cae + 0.55, -41, 0.25);
@@ -319,7 +320,7 @@ voz("s3", T.s3, -1);
 whoosh(T.p4b - 0.04, -45);
 voz("f3", T.f3, -1);
 voz("r1", T.r1, -1);
-chis(T.tira + 0.08, -32, 1.0); pinza(T.tira - 0.05, -39);
+chis(T.tira + 0.08, -40, 1.0); pinza(T.tira - 0.05, -39);
 // P5 · el chip, las sillas, los abrigos; "Ya sale…"; la pausa (la música se va); "Ya salimos nosotros."; la campanita
 tic(T.p5 + 0.02, -40);
 s("sfx/silla.wav", T.p5 + 0.05, 0, { techo: -39, dur: 0.5, fin: 0.12 }); tela(T.p5 + 0.25, -41, 1);
@@ -327,9 +328,9 @@ voz("f4", T.f4, -1);
 voz("s4", T.s4, -1);
 for (let i = 0; i < 4; i++) paso(T.p5c + 0.15 + i * 0.22, i, -45);
 pop(T.rot6, -39);
-campana(T.campana, -36);
+campana(T.campana, -45);
 // P6 · la tabla que se levanta, el papel; la pausa; "Ya salió."; el rótulo; el stinger
-s("sfx/madera-tabla.wav", T.levanta, 0, { techo: -37, dur: 0.35, fin: 0.1 });
+s("sfx/madera-tabla.wav", T.levanta, 0, { techo: -46, dur: 0.35, fin: 0.1 });
 papel(T.levanta + 0.25, -41, 0.25);
 whoosh(T.p6b - 0.04, -46);
 voz("r2", T.r2, -1);
@@ -359,13 +360,13 @@ s("sfx/whoosh.mp3", T.q2 - 0.05, 0, { techo: -40 });
 s("sfx/ding.mp3", T.cae9, 0, { techo: -37 }); pop(T.cae9 + 0.1, -41);
 pop(T.cae9 + 0.35, -42);
 voz("r3", T.r3, -1);
-chis(T.tiraQ + 0.08, -33, 1.1); pinza(T.tiraQ - 0.05, -39);
+chis(T.tiraQ + 0.08, -39, 1.1); pinza(T.tiraQ - 0.05, -39);
 // Q3 · el push-in, el rótulo, la mesa 12 que se pone roja (aviso), "Lista" (toque) y el aviso verde
 whoosh(T.q3 - 0.04, -44); pop(T.rotQ3, -40);
-s("sfx/k-dos-tonos.wav", T.rojo12, 0, { techo: -39, dur: 0.5, fin: 0.12 });
-noti(T.aviso12, -36);
-toque(T.lista4, -35); ding(T.lista4 + 0.05, -38);
-noti(T.aviso4, -36);
+s("sfx/k-dos-tonos.wav", T.rojo12, 0, { techo: -47, dur: 0.5, fin: 0.12 });
+noti(T.aviso12, -46);
+toque(T.lista4, -46); ding(T.lista4 + 0.05, -47);
+noti(T.aviso4, -46);
 // Q4 · la mesa 3: pop de la burbuja, el celular, "Queda una…", el toque, agotada
 whoosh(T.q4 - 0.04, -45); pop(T.hay, -40); pop(T.stock, -41);
 voz("f5", T.f5, -1);
@@ -390,11 +391,11 @@ pop(T.palabra + 0.02, -39);
 pop(T.cierre + 0.05, -44);
 // en los tramos sin voz (la escalada muda, la demo de la interfaz) los SFX +4 dB (nunca por encima del techo)
 for (const x of S) { const [f, t0, , o] = x; if (o.voz || o.loop || f.startsWith("bgm/")) continue;
-  if (en(t0, T.p2, T.p3) || en(t0, T.q3, T.q4)) o.techo = Math.min(-31, (o.techo ?? TECHO) + 4); }
+  if (en(t0, T.p2, T.p3) || en(t0, T.q3, T.q4)) o.techo = Math.min(TECHO, o.techo ?? TECHO); }
 // (r2) la cama arriba en la demo sin voz de Q2 (un tramo propio, sin duck)
 s("bgm/pizzicato.wav", T.q3, 0, { desde: 6, dur: r2(T.q4 - T.q3), fi: 0.3, fin: 0.3, techo: -38, sinDuck: true });
 // la cama +6 dB (con su duck)
-for (const x of S) { const [f, , , o] = x; if (o.voz) continue; if (f.startsWith("bgm/")) o.techo = Math.min(TECHO, (o.techo ?? TECHO) + 6); }
+for (const x of S) { const [f, , , o] = x; if (o.voz) continue; if (f.startsWith("bgm/")) o.techo = Math.min(-44, o.techo ?? -44); if (/salon|fuego|chisporroteo|grillos/.test(f) && o.loop) o.techo = Math.min(-48, o.techo ?? -48); }
 // la música: duck debajo de cada voz (~0,6) para que la voz quede ≥ 6 LU arriba
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + x[3].dur + 0.5).map(([a, b]) => [a, b, 0.6])]; }
 function en(t, a, b) { return t >= a && t < b; }

@@ -1,5 +1,7 @@
 # parrilla-comanda · plan · RESTAURANTES Y PARRILLAS, dolor + solución (3D real), ~45 s
 
+> **Estado al 03-12 (construcción r0):** 49,5 s · parte 1 0-22,25 · cartel 22,25-24,93 · parte 2 + cierre 24,93-49,47 (50 %). Cambios contra este plan: la clienta es **Susana** (nueva, Sulafat), no Graciela; las tres amigas del lado del fondo (Susana, Nélida, Mariana) y Jimena en la cabecera; sin el plano de la parrilla P4d (las entrañas caen al final del primer plano de Raúl); el riel y la pantalla cuelgan delante del mostrador con un estante de botellas atrás; la tabla se levanta del lado de la manija y la comanda queda en el mostrador; la "mesa 3" de Q4 es la mesa de la izquierda del salón. Ver NOTAS-constructor.md.
+
 **De qué trata.** Sábado, 21:40, "Parrilla Raúl" llena. Susana, en la mesa 9 con tres amigas: **"Dos entrañas,
 jugosas. Y una provoleta."** Fabián lo escribe a las apuradas en la libreta: **"¡Ya sale!"**, y engancha la hoja en el
 riel de la parrilla con otras 14. Con el aire caliente de la campana, el papelito se suelta y se mete abajo de la tabla

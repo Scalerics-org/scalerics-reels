@@ -574,6 +574,14 @@ const TABLA_IN = new THREE.Group(); TABLA.add(TABLA_IN);   // pivote en el borde
   sombras(TABLA);
 }
 TABLA_IN.position.set(-0.19, 0, 0.125); TABLA.position.set(TABLA0.x + 0.19, TABLA0.y, TABLA0.z);   // pivote en el borde derecho: se levanta del lado de la manija
+// el estante de botellas detrás del mostrador (llena la pared en los planos del riel y de la pantalla)
+{
+  const g = new THREE.Group(); g.position.set(0.05, 0, GZ + 0.1); SET.add(g);
+  for (const y of [1.28, 1.68]) { g.add(caja(1.0, 0.035, 0.2, MADERA2, 0, y, 0.0, 0.006)); }
+  const vid = [0x23362a, 0x3a2a20, 0x1a2236, 0x4a1f24];
+  for (let f = 0; f < 2; f++) for (let i = 0; i < 7; i++) { const b = crearBotella(mat(vid[(i + f) % 4], 0.25), (i + f) % 3 === 0); b.position.set(-0.42 + i * 0.14, (f ? 1.68 : 1.28) + 0.018, 0.0); b.scale.setScalar(0.9 + ((i * 7 + f) % 3) * 0.06); g.add(b); }
+  sombras(g);
+}
 // la pantalla de comandas (parte 2): vertical, marco negro fino, colgada del techo con dos varillas
 const KDS = { x: 0.04, y: 1.6, z: -2.02, w: 0.5, h: 0.84 };
 const kdsT = lienzo(600, 1008, () => {});
@@ -922,7 +930,7 @@ function ponerPanelR(I, t) { const c = `${Math.round(t * 12)}`; if (c === claveP
 
 // ---- insertos a pantalla completa: el celular de Fabián (Q1i) y el de Raúl (Q6i) ----
 const INS_F = { g: new THREE.Group() }; crearFondoInserto(INS_F.g);
-const CEL_F = crearCelInserto(760, 1380, 540, 1060, 34); INS_F.g.add(CEL_F.g);
+const CEL_F = crearCelInserto(760, 1300, 540, 1130, 34); INS_F.g.add(CEL_F.g);
 const INS_P = { g: new THREE.Group() }; crearFondoInserto(INS_P.g, true);
 const CEL_P = crearCelInserto(760, 1300, 540, 1080, 34); INS_P.g.add(CEL_P.g);
 for (const I of [INS_F, INS_P]) { pegarACamara(I.g, camera, 10); I.g.visible = false; }
@@ -1014,14 +1022,14 @@ const RAUL_CU = (k) => [lerp(-0.4, -0.42, k), 1.6, lerp(-1.1, -1.22, k), -0.66, 
 const MOS_P6 = (k) => [lerp(-1.05, -1.0, k), lerp(1.55, 1.52, k), lerp(-1.2, -1.28, k), -0.3, 1.08, -2.3, 50];
 const PLANOS = [
   ["P1", 0, [[0, ...CAM0(0)], [T.p2, ...CAM0(1)]]],
-  ["P2", T.p2, [[T.p2, 0.45, 1.6, -0.82, 0.14, 1.52, -2.1, 52], [T.p2b, 0.43, 1.59, -0.86, 0.13, 1.51, -2.1, 52]]],
-  ["P2b", T.p2b, [[T.p2b, 0.43, 1.59, -0.86, 0.13, 1.51, -2.1, 52], [T.cae, 0.41, 1.57, -0.9, 0.11, 1.48, -2.1, 51], [T.p3, 0.38, 1.53, -0.98, 0.06, 1.38, -2.12, 49]]],
+  ["P2", T.p2, [[T.p2, 0.28, 1.6, -0.72, -0.1, 1.5, -2.15, 54], [T.p2b, 0.27, 1.59, -0.76, -0.1, 1.49, -2.15, 54]]],
+  ["P2b", T.p2b, [[T.p2b, 0.27, 1.59, -0.76, -0.1, 1.49, -2.15, 54], [T.cae, 0.26, 1.57, -0.8, -0.1, 1.45, -2.15, 53], [T.p3, 0.24, 1.52, -0.9, -0.12, 1.3, -2.18, 50]]],
   ["P3", T.p3, [[T.p3, ...MESA_P3(0)], [T.p4, ...MESA_P3(1)]]],
-  ["P4", T.p4, [[T.p4, 0.22, 1.42, 0.85, 0.05, 1.22, -0.44, 40], [T.p4b, 0.2, 1.42, 0.78, 0.05, 1.22, -0.44, 39]]],
+  ["P4", T.p4, [[T.p4, 0.26, 1.45, 1.2, 0.0, 1.22, -0.44, 40], [T.p4b, 0.24, 1.45, 1.12, 0.0, 1.22, -0.44, 39]]],
   ["P4b", T.p4b, [[T.p4b, -1.3, 2.0, -2.95, 0.18, 1.45, -1.42, 48], [T.p4c, -1.28, 1.99, -2.9, 0.18, 1.45, -1.42, 47]]],
   ["P4c", T.p4c, [[T.p4c, ...RAUL_CU(0)], [T.p5, ...RAUL_CU(1)]]],
   ["P5", T.p5, [[T.p5, 0.45, 1.55, 1.8, -0.15, 1.2, -0.5, 56], [T.p5b, 0.42, 1.55, 1.68, -0.15, 1.2, -0.5, 55]]],
-  ["P5b", T.p5b, [[T.p5b, 0.12, 1.55, 0.75, -0.13, 1.42, -0.42, 42], [T.p5c, 0.11, 1.55, 0.68, -0.13, 1.42, -0.42, 41]]],
+  ["P5b", T.p5b, [[T.p5b, 0.22, 1.56, 1.32, -0.13, 1.38, -0.42, 40], [T.p5c, 0.21, 1.56, 1.25, -0.13, 1.38, -0.42, 39]]],
   ["P5c", T.p5c, [[T.p5c, -0.7, 1.72, 1.9, 0.7, 1.15, -1.9, 56], [T.p6, -0.6, 1.72, 1.75, 0.8, 1.15, -2.1, 55]]],
   ["P6", T.p6, [[T.p6, ...MOS_P6(0)], [T.p6b, ...MOS_P6(1)]]],
   ["P6b", T.p6b, [[T.p6b, -0.24, 1.42, -1.72, -0.27, MOS.alto, -2.2, 34], [T.p6c, -0.24, 1.38, -1.76, -0.27, MOS.alto, -2.2, 32]]],
@@ -1029,12 +1037,12 @@ const PLANOS = [
   // ---- parte 2 ----
   ["Q1", P2, [[P2, ...CAM0(0)], [T.q1i, ...CAM0(0.4)]]],
   ["Q1i", T.q1i, null],
-  ["Q2", T.q2, [[T.q2, 0.85, 2.2, 1.4, 0.2, 1.4, -1.6, 54], [r2(T.q2 + 0.75), 0.62, 1.78, -0.3, -0.25, 1.45, -2.25, 54], [T.q3, 0.6, 1.75, -0.4, -0.25, 1.45, -2.25, 54]]],
+  ["Q2", T.q2, [[T.q2, 0.6, 1.75, -0.65, -0.25, 1.45, -2.25, 58], [T.q3, 0.55, 1.73, -0.8, -0.25, 1.45, -2.25, 56]]],
   ["Q3", T.q3, [[T.q3, 0.2, 1.6, -0.95, 0.04, 1.6, -2.02, 46], [T.q4, 0.17, 1.6, -1.05, 0.04, 1.6, -2.02, 45]]],
-  ["Q4", T.q4, [[T.q4, -1.35, 1.6, 0.85, -2.4, 1.12, -0.95, 50], [T.q5, -1.4, 1.6, 0.75, -2.4, 1.12, -0.95, 49]]],
-  ["Q5", T.q5, [[T.q5, ...MESA_P3(0)], [T.q6i, ...MESA_P3(1)]]],
+  ["Q4", T.q4, [[T.q4, -1.5, 1.6, 0.85, -2.5, 1.12, -0.95, 50], [T.q5, -1.55, 1.6, 0.75, -2.5, 1.12, -0.95, 49]]],
+  ["Q5", T.q5, [[T.q5, 0.45, 1.6, 1.85, -0.1, 1.15, -0.45, 56], [T.q6i, 0.42, 1.6, 1.75, -0.1, 1.15, -0.45, 55]]],
   ["Q6i", T.q6i, null],
-  ["Q6", T.q6, [[T.q6, ...MOS_P6(0)], [T.c, ...MOS_P6(1)]]],
+  ["Q6", T.q6, [[T.q6, 0.08, 1.55, -0.92, -0.45, 1.15, -2.42, 54], [T.c, 0.06, 1.53, -0.98, -0.45, 1.15, -2.42, 53]]],
   ["C", T.c, [[T.c, -0.6, 1.66, -0.55, -0.66, 1.08, -2.62, 50], [DUR, -0.61, 1.64, -0.68, -0.66, 1.1, -2.62, 48]]],
 ];
 // la portada (VER=portada): la mesa 9 con Susana de frente, la mano levantada, Fabián de perfil, la parrilla al fondo
@@ -1125,7 +1133,7 @@ function poseRaul(t) {
       [T.r4 - 0.05, { giro: 0.3, inclina: 0.05, ...aC(0.1, 0.05, 0.03), ...IRONIA }, 0.25],
       [T.c, { giro: 0.0, inclina: 0.03, ...aC(0.0, 0.02, 0.02), ...MEDIA, boca: { sonrisa: 0.55 }, manoD: [-0.3, 0.46, 0.4], codoD: [-0.9, -0.6, 0], manoI: [0.27, 0.12, 0.22] }, 0.01],
     ]);
-    if (t >= T.q6 && t < T.c) { const k = sg(t, T.q6 + 0.02, T.levanta2) * (1 - sg(t, T.r4 + 0.35, T.c - 0.1)); manoA(raul, p, "I", bordeTabla(), k); }
+    if (t >= T.q6 && t < T.c) { const k = sg(t, T.q6 + 0.02, T.levanta2) * (1 - sg(t, T.r4 - 0.3, T.r4 + 0.05)); manoA(raul, p, "I", bordeTabla(), k); }
     bocaVoz(p, t, T.r3, ENV.r3, 0.6); bocaVoz(p, t, T.r4, ENV.r4, 0.6); bocaVoz(p, t, T.r5, ENV.r5, 0.6);
   }
   p.t = t; return p;
@@ -1134,7 +1142,7 @@ function poseRaul(t) {
 // parrilla; P5 llega sin plato. Parte 2: el celular (Q1), la mesa 3 (Q4), los platos a la mesa 9 (Q5)
 const SUS = ASIENTO.susana;
 const F_P1 = { x: 0.88, z: -1.55 };
-const F_RIEL = { x: 0.82, z: -1.72 };
+const F_RIEL = { x: 0.6, z: -1.72 };
 const F_GR = { x: 0.18, z: -1.42 };
 const F_P5 = { x: -0.55, z: -0.05 };
 const F_Q4 = { x: -2.72, z: -0.6 };
@@ -1185,14 +1193,10 @@ function poseFabian(t) {
       [T.f5 - 0.15, { ...aC(0.0, 0.42), ...CARA.concentrada }, 0.2],
       [T.f5 + 0.35, { ...aC(0.1, -0.05), ...BUENA }, 0.2],
       // Q5: los platos a la mesa 9
-      [T.q5, { x: 0.6, z: -0.86, giro: 0.1, inclina: 0.18, ...aC(0, 0.3), ...CARA.sonrisa, ...PLATOS_P }, 0.01],
+      [T.q5, { x: -0.52, z: -0.02, giro: 1.45, inclina: 0.18, ...aC(0, 0.3), ...CARA.sonrisa, ...PLATOS_P }, 0.01],
       [T.apoya[1] + 0.15, { inclina: 0.06, manoI: [0.29, -0.08, 0.04], manoD: [-0.29, -0.08, 0.04], codoI: [1, -0.3, 0], codoD: [-1, -0.3, 0], ...aC(-0.1, 0.1) }, 0.3],
       [T.f6, { ...aC(-0.1, 0.0), ...BUENA }, 0.15],
     ]);
-    if (t >= T.q5 && t < T.apoya[1] + 0.1) {   // apoya los platos (la mano baja a la mesa)
-      if (t < T.apoya[0] + 0.1) manoA(fabian, p, "D", PLATO_E_POS[1].clone().add(V3(0, 0.04, 0)), sg(t, T.q5, T.apoya[0]));
-      if (t < T.apoya[1] + 0.1) manoA(fabian, p, "I", PROV_POS.clone().add(V3(0, 0.05, 0)), sg(t, T.q5 + 0.1, T.apoya[1]));
-    }
   }
   bocaVoz(p, t, T.f1, ENV.f1, 0.7); bocaVoz(p, t, T.f2, ENV.f2, 0.65); bocaVoz(p, t, T.f3, ENV.f3, 0.65); bocaVoz(p, t, T.f4, ENV.f4, 0.6);
   bocaVoz(p, t, T.f1b, ENV.f1, 0.7); bocaVoz(p, t, T.f5, ENV.f5, 0.65); bocaVoz(p, t, T.f6, ENV.f6, 0.65);
@@ -1240,7 +1244,7 @@ function poseMesa(k, per, t) {
   p.t = t; return p;
 }
 // dónde quedan los platos de Q5 (en el mundo)
-const PLATO_E_POS = [V3(ASIENTO.mariana.x - 0.02, M9.H + 0.013, M9.z - 0.2), V3(ASIENTO.nelida.x + 0.02, M9.H + 0.013, M9.z - 0.2)];
+const PLATO_E_POS = [V3(SUS.x + 0.02, M9.H + 0.013, M9.z - 0.2), V3(ASIENTO.nelida.x + 0.02, M9.H + 0.013, M9.z - 0.2)];
 const PROV_POS = V3(M9.x + 0.2, M9.H + 0.013, M9.z + 0.0);
 
 // =====================================================================================================
@@ -1287,23 +1291,21 @@ function renderAt(tIn) {
   if (p2) ponerKDS(t);
   ponerComanda(t);
   // la tabla: se levanta en P6 (y en Q6, por costumbre)
-  { const k = !p2 ? (t >= T.p6 && t < P1 ? eo(sg(t, T.levanta - 0.2, T.levanta + 0.15)) : 0) : (t >= T.q6 && t < T.c ? eo(sg(t, T.levanta2 - 0.2, T.levanta2 + 0.15)) * (1 - sg(t, T.r4 + 0.4, T.c - 0.05)) : 0);
+  { const k = !p2 ? (t >= T.p6 && t < P1 ? eo(sg(t, T.levanta - 0.2, T.levanta + 0.15)) : 0) : (t >= T.q6 && t < T.c ? eo(sg(t, T.levanta2 - 0.2, T.levanta2 + 0.15)) * (1 - sg(t, T.r4 - 0.25, T.r4 + 0.1)) : 0);
     TABLA.rotation.z = -k * 1.05; }
   // ---- la mesa 9 ----
   PAN.visible = t < T.p3 || (p2 && t < T.q5);
   const parada = t >= T.p5 && t < T.p6;
   for (const k of Object.keys(SILLAS9)) { const a = ASIENTO[k], s = SILLAS9[k], off = parada ? 0.16 : 0; s.position.set(a.x - Math.sin(a.giro) * off, 0, a.z - Math.cos(a.giro) * off); }
   const q5 = p2 && t >= T.q5;
+  const enMano = (obj, lado, dest, ta, dy) => { const u = eo(sg(t, ta - 0.3, ta)); const h = manoMundo(fabian, lado, _a).add(V3(0, dy, 0)); obj.position.lerpVectors(h, dest, u); };
   PLATO_E.forEach((pe, i) => {
     pe.visible = q5 && !cerrando;
     if (!pe.visible) return;
-    if (t < T.apoya[0] && i === 1) { const h = manoMundo(fabian, "D", _a); pe.position.copy(h).add(V3(0, -0.035, 0)); }
-    else if (t < T.apoya[0] && i === 0) { pe.position.copy(PLATO_E_POS[0]); pe.visible = t >= T.q5 + 0.0; }
-    else pe.position.copy(PLATO_E_POS[i]);
+    enMano(pe, i ? "D" : "I", PLATO_E_POS[i], T.apoya[i], -0.03);
     pe.rotation.y = i ? 0.3 : -0.2;
   });
-  PROV9.visible = q5 && !cerrando;
-  if (PROV9.visible) { if (t < T.apoya[1]) { const h = manoMundo(fabian, "I", _b); PROV9.position.copy(h).add(V3(0, -0.04, 0)); } else PROV9.position.copy(PROV_POS); PROV9.rotation.y = 0.6; }
+  PROV9.visible = q5 && !cerrando; if (PROV9.visible) { PROV9.position.copy(PROV_POS); PROV9.rotation.y = 0.6; }
   // ---- las entrañas de la parrilla ----
   { const vis = (!p2 && t >= T.tira) || (p2 && t >= T.tiraQ && t < T.q5);
     ENT_P.forEach((e, i) => {
@@ -1393,8 +1395,8 @@ function renderAt(tIn) {
     // parte 2
     if (pa === "Q1") { const [x, y] = bS(); ponerGlobo(GL.s1, 380, 1440, ent(T.s1b), [x, y + 40]); }
     if (pa === "Q1i") {
-      if (t < T.s1b + LEN.s1 + 0.05) ponerGlobo(GL.s1, 540, 250, 1, null, 2);
-      if (t >= T.f1b) ponerGlobo(GL.f1, 760, 250, ent(T.f1b), null, 2);
+      if (t < T.s1b + LEN.s1 + 0.05) ponerGlobo(GL.s1, 540, 300, 1, null, 2);
+      if (t >= T.f1b) ponerGlobo(GL.f1, 760, 300, ent(T.f1b), null, 2);
     }
     if (pa === "Q2") {
       if (t >= T.cae9 + 0.2) ponerGlobo(GL.rotQ2, 540, 1640, ent(T.cae9 + 0.2), null, 1);
@@ -1409,7 +1411,7 @@ function renderAt(tIn) {
       if (t >= T.hay && t < T.f5) { const [x, y] = objPx(CLIENTE3, V3(0, 1.32, 0.2)); ponerGlobo(GL.hay, 700, 330, ent(T.hay), [x, y - 20]); }
       if (t >= T.stock) { ponerStock(t); ponerGlobo(GL.stock, 540, 1500, ent(T.stock), null, 1); }
       if (t >= T.f5) { const [x, y] = bF(); ponerGlobo(GL.f5, 420, 360, ent(T.f5), [x, y - 30], 2); }
-      if (t >= T.agotada + 0.15) ponerGlobo(GL.rotQ4, 540, 920, ent(T.agotada + 0.15), null, 3);
+      if (t >= T.agotada + 0.15) ponerGlobo(GL.rotQ4, 540, 1130, ent(T.agotada + 0.15), null, 3);
     }
     if (pa === "Q5") {
       if (t >= T.s5 && t < T.f6) { const [x, y] = bS(); ponerGlobo(GL.s5, 430, y - 300, ent(T.s5), [x, y - 30]); }
