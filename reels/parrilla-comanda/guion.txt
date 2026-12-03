@@ -1,0 +1,45 @@
+[sin narrador Orus: el chiste va en burbujas y en "Ya sale." que cambia de sentido tres veces; el objeto del chiste es la comanda de papel de la mesa 9 que se cae del riel y queda pegada abajo de la tabla de servir; la solución va en la interfaz recreada (celular del mozo, pantalla de comandas de la parrilla con un reloj por mesa, stock de cortes, panel de la noche); voces por archivo en partes/*.txt, ver partes/voces.md · construido: 49,5 s · parte 1 0,00-22,25 · cartel 22,25-24,93 · parte 2 24,93-45,64 · cierre 45,64-49,47 (parte 2 + cierre = 24,5 s, 50 %); tiempos de cada plano en NOTAS-constructor.md]
+[parte 1 · el problema · 0,0-20,0 s · la parrilla de Raúl, sábado 21:40, el salón lleno]
+[0,0-3,8 · cuadro 0: arriba, gigante, "PARRILLAS" y el chip "Sábado, 21:40." · plano general desde el salón: la mesa 9 con Susana y tres amigas en primer plano, Fabián con la libreta escribiendo a toda velocidad; al fondo la parrilla con las brasas y Raúl, y sobre la parrilla el riel de comandas con 14 papelitos colgando y moviéndose con el calor · burbuja de Susana ya asomando]
+SUSANA: Dos entrañas, jugosas. Y una provoleta.
+[inserto de la libreta: "M 9 · 2 ENTR. JUG. · 1 PROV." en birome a las apuradas · Fabián arranca la hoja]
+FABIAN: ¡Ya sale!
+[3,8-7,4 · travelling de la cámara siguiendo la hoja hasta la parrilla: Fabián la engancha en el riel entre las otras 14 y se va · rótulo "Sábado: 15 comandas colgadas" · primer plano del riel: el papelito de la mesa 9 se suelta con el aire caliente de la campana, planea y se mete abajo de la tabla de servir de madera · nadie lo ve (el que mira sí) · sin voz, SFX papel]
+[7,4-10,4 · chip "Sábado, 22:05." · la mesa 9: solo la panera vacía y el sifón · Fabián pasa con cuatro platos en los brazos]
+SUSANA: ¿Y lo nuestro?
+FABIAN: Ya sale.
+[Fabián mira de reojo el riel: no hay ningún papel de la 9]
+[10,4-14,0 · chip "Sábado, 22:25." · contraplano desde la parrilla: Susana levanta la mano al fondo]
+SUSANA: ¿Y lo nuestro?
+[Fabián va a la parrilla, revisa los papelitos uno por uno]
+FABIAN: Raúl, ¿y la de la nueve?
+[primer plano de Raúl con la pinza, cara de nada]
+RAUL: ¿Qué nueve?
+[Raúl tira dos entrañas a la parrilla de apuro, chisporroteo]
+[14,0-17,0 · chip "Sábado, 22:40." · la mesa 9: Susana y las amigas ya paradas, poniéndose los abrigos · Fabián llega sin plato, sonrisa forzada]
+FABIAN: Ya sale…
+[pausa · Susana, con la cartera al hombro, amable]
+SUSANA: Ya salimos nosotros.
+[campanita de la puerta · rótulo: "Mesa 9 que se fue: 4 × $ 1.500 = $ 6.000" (rojo apagado)]
+[17,0-20,0 · remate del remate · en la parrilla: las dos entrañas listas, Raúl las pasa a la tabla de servir; al levantar la tabla, pegado abajo con grasa, el papelito: "M 9 · 2 ENTR. JUG. · 1 PROV." · pausa · primer plano de Raúl, seco]
+RAUL: Ya salió.
+[rótulo: "2 entrañas, para nadie" (rojo apagado) · stinger]
+NARRADOR: Un sistema de comandas más tarde.
+[cartel · 20,0-22,2 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "de comandas" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · 22,2-42,0 s]
+[22,2-26,2 · chip "Sábado, 21:40." · el mismo encuadre del cuadro 0 (callback): Susana pide (el mismo audio); Fabián, en vez de la libreta, toca el celular · inserto del celular: "Mesa 9" · "Entraña × 2 · Punto: jugosa ✓" · "Provoleta × 1 ✓" · chip "Entraña · quedan 6" · botón "Enviar a la parrilla" → "Enviada ✓ 21:40"]
+SUSANA: Dos entrañas, jugosas. Y una provoleta.
+FABIAN: ¡Ya sale!
+[26,2-29,6 · la cámara viaja a la parrilla: donde estaba el riel ahora hay una pantalla al lado de la campana; la comanda cae en ella: "MESA 9 · 21:40 · 2 Entraña · JUGOSA · 1 Provoleta" con su reloj 00:00 que corre · rótulo "Del celular a la parrilla, al instante" · Raúl lee y ya tira las entrañas]
+RAUL: Nueve. Jugosas.
+[29,6-32,6 · la pantalla a casi toda la pantalla: ocho mesas, cada una con su reloj · "Mesa 12 · 22 min" se pone en rojo apagado "Espera de más" → aviso al celular de Fabián "Mesa 12 espera hace 22 min" · Raúl toca "Lista ✓" en otra mesa y al celular de Fabián le llega "Mesa 4 · lista para llevar" · rótulo "Cada mesa con su reloj · aviso si espera de más" · sin voz]
+[32,6-35,4 · la mesa 3: un cliente (burbuja muda) "¿Hay entraña?" · Fabián mira el celular antes de prometer: "Entraña · queda 1" · rótulo "El stock de cortes se descuenta solo"]
+FABIAN: Queda una. ¿Te la marco?
+[toca "Entraña × 1" → "Entraña · quedan 0 · agotada" (se apaga en el menú del celular)]
+[35,4-38,4 · chip "Sábado, 21:54." · la mesa 9: Fabián apoya las dos entrañas jugosas y la provoleta · en la pantalla de la parrilla, "Mesa 9 · 14 min · Entregada ✓"]
+SUSANA: ¿Ya?
+FABIAN: Ya salió.
+[38,4-42,0 · chip "Domingo, 0:50." · la parrilla apagada, las brasas rojas · en el celular de Raúl el panel de la noche: "Sábado · 112 cubiertos" · "Comandas: 61" · "Perdidas: 0" · "Mesas que se fueron: 0" · "Entraña: agotada a las 23:10" · Raúl limpia y, por reflejo, levanta la tabla de servir: abajo no hay nada]
+RAUL: Costumbre.
+[cierre · 42,0-45,0 · Raúl a cámara detrás de la parrilla, la pinza en la mano · tarjeta debajo de la cara: "Comentá" / "COMANDA" (en el recuadro verde de selección) / "y te mando cómo funciona para tu parrilla" · el último segundo, abajo: "Comandas del celular a la parrilla, con reloj y stock" / "scalerics.com" en verde]
+RAUL: Comentá COMANDA y te mando cómo funciona para tu parrilla.
