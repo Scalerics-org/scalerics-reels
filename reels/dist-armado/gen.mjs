@@ -62,7 +62,7 @@ T.rotPlata = r2(fin("h3") + 0.1);
 const P1 = r2(T.rotPlata + 1.2);
 const NAR0 = -0.1;
 const MAS_NAR = (() => { const txt = execSync(`ffmpeg -hide_banner -i assets/voice/narrador.wav -af silencedetect=n=-38dB:d=0.06 -f null - 2>&1`).toString(); const fn = [...txt.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]).filter((x) => x < LEN.nar - 0.3); return fn.length ? fn.at(-1) : LEN.nar * 0.75; })();
-const P2 = r2(P1 + Math.max(2.05, NAR0 + LEN.nar + 0.3));
+const P2 = r2(P1 + Math.max(2.05, NAR0 + LEN.nar + 0.5));
 // ---- parte 2 ----
 // Q1 · 7:20, el pasillo 4: Darío con la tablet en el antebrazo y el lector; escanea una caja de B-3 · Q1t · la tablet en
 // rojo ("ACEITE · No es de este pedido · Buscá en B-2"), "El de al lado." · Q1c · por encima del hombro: escanea las de
@@ -240,7 +240,7 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.08, ease: "power2.in" }, ${r2(dur - 0.42)});   // se va con el iris`,
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.08, ease: "power2.in" }, ${r2(dur - 0.36)});   // se va con el iris`,
   });
 }
 
