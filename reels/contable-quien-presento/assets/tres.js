@@ -527,11 +527,13 @@ function dibujarTablero(x, w, h, { asignados = 5, sinResp = 0, estados = [], res
     // el responsable (circulito + nombre) o "Sin asignar", en la segunda línea
     const asig = i < 2 ? i < asignados : i === 4 ? asignados >= 3 : true;
     const XR = 470, YR = y + 102;
-    if (hl && porLucas > 0) { inicial(x, "L", XR, YR, 32); x.fillStyle = "#2f7a12"; x.textAlign = "left"; x.font = F(900, 54); x.fillText("Presentado por: Lucas ✓", XR + 46, YR + 2); }
+    if (hl && porLucas > 0) { const YL = y + 96; inicial(x, "L", XR, YL, 30); x.fillStyle = "#2f7a12"; x.textAlign = "left"; x.font = F(900, 50); x.fillText("Presentado por: Lucas ✓", XR + 44, YL); } // (r2) 6 px más arriba y 50 px: no toca el borde de la fila
     else if (asig) { inicial(x, f[4], XR, YR, 32, f[4] === "A" ? "#efeee5" : "#5ce611"); x.fillStyle = "#0b1220"; x.textAlign = "left"; x.font = F(900, 52); x.fillText(f[3], XR + 46, YR + 2); }
     else { x.setLineDash([10, 8]); x.strokeStyle = RED; x.lineWidth = 6; x.beginPath(); x.arc(XR, YR, 30, 0, 7); x.stroke(); x.setLineDash([]); x.fillStyle = "#8a3a32"; x.textAlign = "left"; x.font = F(800, 50); x.fillText("Sin asignar", XR + 46, YR + 2); }
     const e = estados[i] ?? "Pendiente";
-    pastilla(x, e, w - 104, y + 48, e.startsWith("Presentado") ? "ok" : e === "En curso" ? "curso" : "gris", 50);
+    // (r2) en la fila resaltada la pastilla larga tapaba la mitad de arriba de "Lucas ✓": ahí va solo el tilde
+    if (hl && porLucas > 0) pastilla(x, "✓", w - 104, y + 48, "ok", 56);
+    else pastilla(x, e, w - 104, y + 48, e.startsWith("Presentado") ? "ok" : e === "En curso" ? "curso" : "gris", 50);
   });
 }
 // el panel del mes (Q3): cuatro números en 2 × 2 y los tres del estudio
@@ -568,7 +570,7 @@ function dibujarMon(t, pa) {
     if (t >= T.q2) { args.asignados = 3; args.sinResp = 0; args.estados[0] = t >= T.presentado ? "Presentado ✓" : t >= T.empieza ? "En curso" : "Pendiente"; }
   } else if (t < T.q4) { modo = "panel"; args.k = Math.round(eo(sg(t, T.q3 + 0.3, T.q3 + 1.6)) * 23) / 23; }
   else {
-    modo = "tab"; args = { asignados: 3, sinResp: 0, estados: ["Presentado ✓", "Presentado ✓", "En curso", "Presentado ✓", "En curso"] };
+    modo = "tab"; args = { asignados: 3, sinResp: 0, estados: ["Presentado ✓", "Presentado ✓", "Presentado ✓", "Presentado ✓", "Presentado ✓"] }; // (r2) día 19: nada vencido en curso
     if (t >= T.q5) { args.resalta = 0; args.porLucas = 1; }
   }
   const clave = `${modo}|${JSON.stringify(args)}`; if (clave === claveMon) return; claveMon = clave;
@@ -1130,7 +1132,7 @@ function renderAt(tIn) {
   sillaA.rotation.y = adriana.raiz.rotation.y;
   lucas.poner(poseLucas(t)); sillaL.rotation.y = lucas.raiz.rotation.y; lucas.raiz.visible = pa !== "Q2i";
   belen.poner(poseBelen(t)); sillaB.rotation.y = belen.raiz.rotation.y;
-  if (VERM === "portada") { for (const [per, sil, dx] of [[lucas, sillaL, 0.17], [belen, sillaB, -0.14]]) { per.raiz.position.x += dx; sil.position.x = per.raiz.position.x; } }   // (r1) las dos caras enteras en la portada
+  if (VERM === "portada") { for (const [per, sil, dx] of [[lucas, sillaL, 0.21], [belen, sillaB, -0.19]]) { per.raiz.position.x += dx; sil.position.x = per.raiz.position.x; } }   // (r1) las dos caras enteras en la portada
   // en Q2 Lucas toca el celular con la derecha
   if (parte2 && t >= T.q2 && t < T.q3) {
     const pr = poseLucas(t); const toca = sg(t, T.empieza - 0.35, T.empieza - 0.1) * (1 - sg(t, T.empieza + 0.15, T.empieza + 0.4));
@@ -1172,7 +1174,7 @@ function renderAt(tIn) {
     const k = sg(t, T.q2i, T.q3); const v2 = v.slice(); for (let i = 0; i < 3; i++) v2[i] += (v[i] - v[i + 3]) * 0.1 * (1 - k);
     ponerVista(v2, v2, 0, up, up);
   }
-  if (pa === "portada") ponerCam([-1.35, 1.45, 2.0, -1.35, 0.9, -1.0, 56], t, true);
+  if (pa === "portada") ponerCam([-1.35, 1.45, 2.1, -1.35, 0.9, -1.0, 59], t, true);
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
   camera.updateMatrixWorld(true);

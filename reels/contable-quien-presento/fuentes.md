@@ -31,6 +31,13 @@ Se usa en: "¿Y lo del BPS?" (que también vencía y también se puede pasar).
 - BPS, "Facturación y pago" (las obligaciones son mensuales y la deuda no paga pasa a la factura del mes siguiente con
   multas y recargos): https://www.bps.gub.uy/10800/facturacion-y-pago.html
 - BPS, "Aportación y pagos · empresas": https://www.bps.gub.uy/8749/aportacion-y-pagos-empresas.html
+- Independiente (r2, revisión de guion): Tributo Simple (plataforma contable uruguaya, no del BPS), "Aportes BPS Uruguay":
+  "Los aportes al BPS son mensuales y se pagan al mes siguiente de generada la actividad, según el calendario oficial de
+  vencimientos publicado por el organismo. Es fundamental respetar las fechas establecidas para evitar multas, recargos y
+  sanciones.": https://tributosimple.com/aportes-bps-duenos-socios-empresas-uruguay/
+- Norma (IMPO): Ley 17.963 "Régimen de facilidades de pago · Banco de Previsión Social", sobre las multas y recargos de
+  las deudas con el BPS: https://impo.com.uy/bases/leyes/17963-2006
+- No hay nota de prensa económica específica; lo que afirma el reel es genérico y sin cifras (BPS + Tributo Simple + IMPO).
 
 ## 3. Cada cliente tiene sus vencimientos, que cambian por mes y por obligación
 Se usa en: el planteo (72 clientes, cada uno con IVA y BPS en días distintos: "IVA · 18", "BPS · 17").

@@ -11,7 +11,7 @@ v ${A1:-02-adriana-b}   a1                        # Adriana (Autonoe) "¿Lo de F
 v ${L1:-03-lucas-c}     l1                        # Lucas (Sadaltager) "Yo pensé que vos."
 v ${B1:-04-belen-b}     b1                        # Belén (Despina) "Yo pensé que vos."
 v ${A2:-05-adriana-b}   a2 anull 0.38          # "Acá dice yo. ¿Quién es yo?" (la pausa de 0,81 s → 0,38)
-v ${L2:-06-lucas-b}     l2                        # "Depende de quién lo abra."
+v ${L2:-06d-lucas-b}    l2                        # "Depende de quién lo abra." (r2: 06d, texto "ábra" para forzar la llana; STT oye "abra")
 v ${A3:-07-adriana-b}   a3 "atempo=1.06" 0.2           # "Fernández, el recargo lo pagamos nosotros."
 v ${F2:-08-fernandez-b} f2 "$TEL" 0.12     # "¡Gracias, Adriana! ¿Y lo del BPS?"
 v ${A4:-09-adriana-a}   a4                        # "El otro."
