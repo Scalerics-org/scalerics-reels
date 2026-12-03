@@ -514,9 +514,9 @@ function pastilla(x, txt, X, Y, tipo, px = 42) {
 function dibujarTablero(x, w, h, { asignados = 5, sinResp = 0, estados = [], resalta = -1, porLucas = 0 }) {
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h);
   x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, 150); x.fillStyle = "#5ce611"; x.fillRect(0, 150, w, 10);
-  x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 58); x.fillText("Vencimientos · Diciembre", 86, 76);
+  x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 50); x.fillText("Vencimientos · Diciembre", 86, 76);
   // el contador "Sin responsable"
-  { const ok = sinResp === 0; x.font = F(800, 48); const etq = "Sin responsable"; const wE = x.measureText(etq).width;
+  { const ok = sinResp === 0; x.font = F(800, 44); const etq = "Sin responsable"; const wE = x.measureText(etq).width;
     x.fillStyle = ok ? "#5ce611" : RED; rr(x, w - 84 - wE - 150, 28, wE + 150, 96, 48);
     x.fillStyle = "#0b1220"; x.textAlign = "left"; x.fillText(etq, w - 84 - wE - 122, 78); x.font = F(900, 66); x.textAlign = "center"; x.fillText(String(sinResp), w - 84 - 46, 78); }
   TAB.forEach((f, i) => {
@@ -545,8 +545,8 @@ function dibujarPanel(x, w, h, k) {
   tiles.forEach(([n, v, col], i) => {
     const X = 84 + (i % 2) * (tw + 24), Y = 170 + Math.floor(i / 2) * (th + 14);
     x.fillStyle = "#ffffff"; x.strokeStyle = i === 1 ? "#0b1220" : "#3fa60a"; x.lineWidth = 6; x.beginPath(); x.roundRect(X, Y, tw, th, 26); x.fill(); x.stroke();
-    x.fillStyle = "#3a4256"; x.textAlign = "left"; x.font = F(800, 52); x.fillText(n, X + 28, Y + 52);
-    x.fillStyle = col; x.textAlign = "right"; x.font = F(900, 120); x.fillText(v, X + tw - 28, Y + 122);
+    x.fillStyle = "#3a4256"; x.textAlign = "left"; x.font = F(800, 50); x.fillText(n, X + 28, Y + 42);
+    x.fillStyle = col; x.textAlign = "right"; x.font = F(900, 108); x.fillText(v, X + tw - 28, Y + 132);
   });
   const P3 = [["Adriana", "A", 24, 20], ["Lucas", "L", 70, 62], ["Belén", "B", 70, 59]];
   P3.forEach(([n, l, tot, hechas], i) => {
@@ -799,7 +799,7 @@ const CAM_P2 = (lx) => [-1.35, 1.34, 1.45, lx, 1.18, -1.0, 38];
 const CAM_P3 = (k) => [lerp(-1.75, -1.65, k), 1.6, lerp(-0.55, -0.45, k), -0.12, 1.02, 0.75, 54];
 const CAM_P3M = (k) => [-1.35, 1.45, lerp(2.25, 2.15, k), -1.35, 1.06, -1.0, 50];
 const CAM_P3L = (k) => [lerp(-0.72, -0.78, k), 1.45, lerp(0.2, 0.14, k), -2.06, 1.2, -1.0, 46];
-const CAM_P4 = (k) => [lerp(-1.8, -1.72, k), 1.45, lerp(0.5, 0.48, k), 0.05, 1.12, 0.42, 44];
+const CAM_P4 = (k) => [lerp(-2.05, -1.98, k), 1.5, lerp(0.56, 0.54, k), 0.05, 1.08, 0.42, 48];
 const CAM_P5C = (k) => [lerp(-1.2, -1.15, k), 1.32, lerp(-0.2, -0.17, k), 0, 1.18, 0.42, 36];
 const CAM_Q2 = (k) => [lerp(-0.85, -0.92, k), lerp(1.5, 1.45, k), lerp(0.1, 0.02, k), -1.5, 0.98, -0.86, 46];
 const CAM_Q4B = (k) => [lerp(-0.85, -0.82, k), 1.4, lerp(1.35, 1.25, k), -0.6, 1.15, -1.0, 40];
@@ -826,7 +826,7 @@ const PLANOS = [
   ["Q2i", T.q2i, null],
   ["Q3", T.q3, null],
   pl2("Q4", T.q4, T.q4m, CAM_P1),
-  pl2("Q4m", T.q4m, T.q4w, (k) => [lerp(0.6, 0.55, k), 1.38, lerp(1.95, 1.85, k), 0.1, 1.15, 0.42, 40]),   // (r1) contraplano más cerrado en "Presentado el quince…"
+  pl2("Q4m", T.q4m, T.q4w, (k) => [lerp(0.28, 0.25, k), 1.4, lerp(2.15, 2.05, k), -0.02, 1.12, 0.42, 42]),   // (r1) contraplano más cerrado en "Presentado el quince…"
   pl2("Q4w", T.q4w, T.q4b, (k) => CAM_P1(0.4 + 0.6 * k)),
   pl2("Q4b", T.q4b, T.q5, CAM_Q4B),
   ["Q5", T.q5, null],
@@ -955,7 +955,7 @@ function poseAdriana(t) {
       // P5: escucha "¡Gracias, Adriana! ¿Y lo del BPS?" · baja la vista al monitor · "El otro." seca, sin moverse
       Object.assign(pr, { ...CARA.neutra, ojos: { abiertos: 0.85, x: 0, y: -0.1 }, cejas: { alto: 0.2, ang: 0.2 }, boca: { sonrisa: 0.15, abierta: 0, ancho: 0.95 } }, mira(0, 0.05));
       pr.ojos = { abiertos: 0.85, x: 0, y: -0.1 };
-      if (t >= T.f2 + LEN.f2 - 0.3) { Object.assign(pr, mira(0.2, 0.35)); pr.ojos = { abiertos: 0.7, x: 0.35, y: -0.5 }; }
+      if (t >= T.f2 + LEN.f2 - 0.3) { Object.assign(pr, mira(0, 0.1)); pr.ojos = { abiertos: 0.6, x: 0.1, y: -0.75 }; }
       if (t >= T.p5c) {
         Object.assign(pr, { ...CARA.neutra, cejas: { alto: 0.05, ang: 0.1 }, boca: { sonrisa: -0.12, abierta: 0, ancho: 0.88 } }, mira(0, 0.02));
         const parpa = Math.sin(Math.PI * sg(t, T.a4 + LEN.a4 + 0.15, T.a4 + LEN.a4 + 0.65));
@@ -971,6 +971,7 @@ function poseAdriana(t) {
   if (T.a5 > 0) bocaVoz(pr, t, T.a5, ENV.a5, 0.5);
   if (t >= T.q4) {
     // Q4: con el tubo en la oreja, mira el monitor y contesta tranquila
+    if (t >= T.q4m && t < T.q4w) { Object.assign(pr, mira(-0.05, 0.04)); pr.ojos = { abiertos: 1, x: -0.1, y: 0, feliz: 0.25 }; }
     bocaVoz(pr, t, T.a6, ENV.a6, 0.5); bocaVoz(pr, t, T.a7, ENV.a7, 0.5);
   }
   if (t >= T.c) {
