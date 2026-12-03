@@ -1,5 +1,5 @@
 {
- "t": 1.6,
+ "t": 1.4,
  "chica": "Martes, 7:40.",
  "grande": "¿Está todo?",
  "sello": "DISTRIBUIDORAS",
@@ -9,6 +9,5 @@
  "foco": "30%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
- "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "BORRADOR: t a definir con el render. Cuadro limpio de P1 (sin DISTRIBUIDORAS, chip, burbujas ni logo): Darío a la carrera con la zorra y los dos remitos en la mano en primer plano, los dos pallets GRACIELA y HÉCTOR, el camión en el muelle y Rubén con el mate en la baranda de la oficina arriba. Alternativa: P3, Graciela con la botella de aceite en alto y la caja abierta ('Todo aceite.' queda para el video). El grande 'todo' es lo que el dueño pregunta cada mañana."
+ "fondo_limpio": "portada-src/fondo-limpio.png"
 }

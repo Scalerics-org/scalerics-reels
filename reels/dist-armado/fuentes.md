@@ -52,8 +52,27 @@ promete integración con facturación, ni balanzas, ni robots, ni ningún result
 etiqueta crema y franja navy; nada de colores de marcas de arroz o aceite conocidas). Tablet, lector, celulares y
 monitor sin logo; chat y remito genéricos en Lexend con la paleta de marca.
 
-## SFX
-Los de `assets/sfx` (bip del lector: `k-tick-1`/`ding`; error: `glitch-1`; motor del camión: `k-motor-bajo`). **Falta una bocina de
-camión** (no está en `assets/sfx` de ningún dist-*): bajar una real CC0 (freesound.org con licencia CC0) y anotarla acá
-con autor, sitio y licencia; lo mismo si hace falta un bip de lector de código de barras o el cúter que corta la cinta.
-Nunca sintetizados con ffmpeg.
+## SFX (todos reales, CC0; ninguno sintetizado)
+Los de `reels/dist-camion` (con su crédito allá; se copian igual): `bgm/pizzicato.wav` / `pizzicato-lleno.wav`
+("Pizzicato Intrigue.wav", younoise, Freesound, CC0), `vibra.wav`, `chisporroteo.wav` (el spiedo; "Frying pan 2" #0144,
+BigSoundBank, CC0), `calle-tramo.wav` (la vereda y, con pasabajos, el depósito), `k-motor-bajo.wav` (el camión en marcha),
+`k-metal-pesado-0/2.wav` (la zorra, las puertas), `k-chapa-pesada.wav`, `k-book_place_1/2.wav` (las cajas), `k-cloth_1.wav`
+(la caja que se arrastra, la botella y el paquete que salen de la caja), `k-tono.wav`, `papel.wav` ("Paper slide",
+Kingofgamers_cz, Freesound, CC0), `sorbo.wav` (el mate de Rubén; Abir19, Freesound, https://freesound.org/people/Abir19/sounds/629505/),
+`stinger.wav` ("Vibraphone Transition Music Cue", DanJFilms, CC0), `cero.mp3` (los ceros del panel; GabFitzgerald,
+Freesound, CC0), `pop.mp3`, `whoosh.mp3`, `whoosh-short.mp3`, `click-soft.mp3`, `notification.mp3`, `glitch-1.mp3` (la
+biblioteca de HyperFrames del repo).
+Los nuevos de este reel (copiados de otros reels del repo, con el crédito que tienen allá):
+- `assets/sfx/bocina.wav` (la bocina del camión del Ruso, P1 y P2; con asetrate 0,82 y pasabajos para que suene más grave,
+  de camión): "Car horn #4", BigSoundBank, CC0 1.0, https://bigsoundbank.com/car-horn-4-s0260.html (de reels/taller-presupuestos
+  y reels/corralon-portland).
+- `assets/sfx/k-pep.wav` (el bip del lector de códigos en cada caja; asetrate 1,15, y 0,9 para el bip de la caja de al
+  lado): "pepSound1", Kenney, "Digital Audio", https://kenney.nl, CC0 1.0 (de reels/contable-papeles).
+- `assets/sfx/bsb-cinta.wav` (el cúter de Graciela en la cinta de la caja): "Adhesive tape #2" (#0298), BigSoundBank, CC0
+  1.0, https://bigsoundbank.com/adhesive-tape-2-s0298.html
+- `assets/sfx/bsb-rasga.wav` (la cinta que se abre): "Torn paper #2" (#3239), BigSoundBank, CC0 1.0,
+  https://bigsoundbank.com/torn-paper-2-s3239.html
+- `assets/sfx/bsb-camion.wav` (el camión que sale del muelle): "Truck engine #1" (#1442), BigSoundBank, CC0 1.0, https://bigsoundbank.com/truck-engine-1-s1442.html (de reels/taller-service).
+- `assets/sfx/paso-0..4.wav` (Darío a la carrera, Rubén que bajó la escalera): "footstep_concrete_000..004", Kenney,
+  "Impact Sounds", https://kenney.nl/assets/impact-sounds, CC0 1.0.
+- `assets/sfx/ding.mp3`, `k-tick-1.wav` (el panel del mes): biblioteca de HyperFrames del repo / Kenney (kenney.nl, CC0 1.0).

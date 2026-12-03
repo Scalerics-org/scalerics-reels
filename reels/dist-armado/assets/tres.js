@@ -1788,3 +1788,4 @@ window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
 window.__tresDbg = (t) => { renderAt(t); return { plano: planoActual, avisos: AVISOS.slice(), cam: camera.position.toArray().map((v) => +v.toFixed(2)) }; };
 renderAt(window.__hfThreeTime || 0);
+if (window.__tresListo) window.__tresListo();
