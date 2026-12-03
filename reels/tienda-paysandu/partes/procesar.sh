@@ -17,8 +17,8 @@ v 07-paola-a   pa4                          # Paola, seca "Tocaron. En Paysandú
 # (r1) g3 = 08-graciela-a ("¡Paola! ¡Es la calle!", la más clara): tres tramos de partes/rec con 0,1 s entre medio
 ffmpeg -loglevel error -y -i partes/rec/08-graciela-a.wav -filter_complex "[0]atrim=0:1.43,asetpts=PTS-STARTPTS,afade=t=out:st=1.40:d=0.03[a];[0]atrim=1.66:2.16,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=0.47:d=0.03[b];[0]atrim=2.33,asetpts=PTS-STARTPTS,afade=t=in:d=0.02[c];anullsrc=r=48000:cl=mono,atrim=0:0.1[s1];anullsrc=r=48000:cl=mono,atrim=0:0.08[s2];[a][s1][b][s2][c]concat=n=5:v=0:a=1,$CEL,atempo=1.2" -ar 48000 -ac 1 assets/voice/g3.wav                   # Graciela (audio) "¡Paola! ¡Es la calle!"
 v 09-mica-a    mi2 "atempo=1.16"            # Mica "¿Y Colonia mil cuatrocientos cincuenta?" (se reusa en Q5)
-# (r1) pa5 = 10-paola-b (la "sh" de "llevala" más marcada): el hueco 1,29-1,73 de partes/rec queda en 0,2 s
-ffmpeg -loglevel error -y -i partes/rec/10-paola-b.wav -filter_complex "[0]atrim=0:1.3,asetpts=PTS-STARTPTS,afade=t=out:st=1.27:d=0.03[a];[0]atrim=1.71,asetpts=PTS-STARTPTS,afade=t=in:d=0.02[b];anullsrc=r=48000:cl=mono,atrim=0:0.2[s];[a][s][b]concat=n=3:v=0:a=1,atempo=1.12" -ar 48000 -ac 1 assets/voice/pa5.wav            # Paola "Esa llevala vos. Caminando."
+# (r2) pa5 = 10-paola-c (la [ʃ] de "llevala" más fuerte, recomendada por sonido r2): el hueco 1,22-1,47 de partes/rec queda en 0,18 s
+ffmpeg -loglevel error -y -i partes/rec/10-paola-c.wav -filter_complex "[0]atrim=0:1.23,asetpts=PTS-STARTPTS,afade=t=out:st=1.2:d=0.03[a];[0]atrim=1.46,asetpts=PTS-STARTPTS,afade=t=in:d=0.02[b];anullsrc=r=48000:cl=mono,atrim=0:0.18[s];[a][s][b]concat=n=3:v=0:a=1,atempo=1.06" -ar 48000 -ac 1 assets/voice/pa5.wav
 hueco 12-graciela-a g4 2.16 2.5 0.18 "atempo=1.07"   # Graciela en el sillón "Departamento: Montevideo. Que quede clarito."
 hueco 13-mica-a mi3 0.74 1.4 0.22                     # Mica "De Graciela. Entró paga."
 hueco 14-graciela-c g5 0.74 1.18 0.18                          # Graciela "¡El timbre! ¡El de casa!"

@@ -57,8 +57,8 @@ T.campos = [0.15, 0.55, 0.95, 1.35].map((d) => r2(T.q1i + d)); T.pin = r2(T.q1i 
 // Q2 · otro lunes: la tablet con los pedidos del finde, pagos y con nombre (sin voz)
 T.q2 = r2(Math.max(T.g4 + LEN.g4 + 0.08, T.pagadoG + 0.6)); T.marca = r2(T.q2 + 0.35); T.q2i = T.q2;
 // Q3 · la impresora saca las etiquetas solas · Q3i la de Graciela, impresa · Q3t Despachados 0 → 38
-T.q3 = r2(T.q2 + 1.45); T.imprime = [0.08, 0.36, 0.64].map((d) => r2(T.q3 + d)); T.saleEtq = r2(T.q3 + 0.64);
-T.q3i = r2(T.q3 + 0.9); T.q3t = r2(T.q3i + 0.95); T.cuenta = r2(T.q3t + 0.12);
+T.q3 = r2(T.q2 + 1.45); T.imprime = [0.08, 0.36, 0.64].map((d) => r2(T.q3 + d)); T.saleEtq = r2(T.q3 + 0.96);   // (r2) la etiqueta cae cuando termina de salir la tira
+T.q3i = r2(T.q3 + 1.0); T.q3t = r2(T.q3i + 0.85); T.cuenta = r2(T.q3t + 0.12);
 // Q4 · el living: el MISMO audio de Graciela; el aviso; el timbre: "¡El timbre! ¡El de casa!" · Q4c la lámpara prendida
 T.q4 = r2(T.q3t + 1.3); T.g1b = r2(T.q4 + 0.1); T.aviso = r2(T.g1b + LEN.g1 - 0.2); T.q4i = r2(T.aviso + 0.02);
 T.timbre = r2(T.q4i + 0.75); T.q4b = r2(T.timbre + 0.05); T.g5 = r2(T.timbre + 0.3); T.q4c = r2(T.g5 + LEN.g5 + 0.05);
@@ -126,7 +126,7 @@ const CHIP = `
     P .chip { position: absolute; left: 44px; padding: 14px 30px 18px; border-radius: 22px; background: ${NAVY}; border: 6px solid ${CR}; font: 900 62px/1 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; box-shadow: 10px 12px 0 rgba(3,6,12,0.55); }`;
 
 // P1 · el rubro: "TIENDAS ONLINE" enorme arriba (navy sobre crema, en el recuadro verde), entero desde el cuadro 0, y el
-// chip "Lunes, 10:00." debajo; se van cuando la cámara va al cuaderno
+// chip "Lunes de diciembre, 8:00." debajo; se van cuando entra el inserto de la etiqueta
 {
   const id = "s00-rubro", ini = 0, dur = r2(T.p1i + 0.02);
   ESC.push([id, ini, dur, "arriba"]);
@@ -324,7 +324,7 @@ s("sfx/whoosh-short.mp3", T.q3 - 0.06, 0, { techo: -46 });
 T.imprime.forEach((t0, i) => s("sfx/bsb-impresora.wav", t0, 0, { techo: -41 - (i % 2), dur: 0.32, fin: 0.06 }));
 s("sfx/whoosh-short.mp3", T.q3i - 0.05, 0, { techo: -48 }); pop(T.q3i + 0.1, -42);
 s("sfx/whoosh-short.mp3", T.q3t - 0.05, 0, { techo: -48 });
-for (let i = 0; i < 6; i++) tic(r2(T.cuenta + i * 0.17), -44, i); ding(T.cuenta + 1.1, -38);
+for (let i = 0; i < 6; i++) tic(r2(T.cuenta + i * 0.15), -44, i); ding(T.cuenta + 0.96, -38);   // (r2) el ding cuando el contador llega a 38
 // Q4 · el living: el mismo audio; el aviso (vibra); el timbre; la lámpara
 s("sfx/whoosh-short.mp3", T.q4 - 0.06, 0, { techo: -46 });
 voz("g1", T.g1b, -1);

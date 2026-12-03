@@ -116,3 +116,24 @@ cierre 42,83-45,8 (2,97 s). Parte 2 + cierre 22,91 s (50 %). Lo de "Tiempos (gen
 - **Render r1:** `check` ok (0 errores) · render 12,1 min (captura 11 min 41 s) · `paso10.sh` → `renders/tienda-paysandu-final.mp4`
   45,80 s, -13,94 LUFS, TP -4,45 dBTP · hoja a 2 cuadros por segundo: `renders/hoja-final.png` · portada rehecha con la
   cámara de portada corrida a la derecha (Paola entera, Mica con la etiqueta, el texto debajo de las caras).
+
+## Corrección r2 (revisiones `revision-*-r2.md`)
+**45,73 s** · parte 1 0-20,51 · cartel 20,51-22,81 · parte 2 22,81-42,75 · cierre 42,75-45,73 (2,98 s) · parte 2 + cierre 50 %.
+- Seguimiento (7,2-8,5): la tarjeta de "Entregado" más alta, con "Jueves 16:40" (46 px) y "Paysandú" (64 px) cada uno en su
+  línea (≥ 40 px en el inserto).
+- "¡El timbre! ¡El de casa!" (Q4b): plano más abierto y más alto (la cabeza entera), la burbuja fija arriba de la cabeza
+  con la cola a la boca, Graciela gira menos (los anteojos no sobresalen).
+- pa5 = 10-paola-c (la [ʃ] más fuerte, recomendada por sonido), hueco 1,22-1,47 → 0,18 s, atempo 1,06 (2,05 s).
+- BAJAs: la tablet con dos contadores ("Para despachar" / "Despachados", rótulos de 72 px); las burbujas de Mica ("¿Y
+  Colonia 1450?" y "championes") fijas arriba con la cola a la boca, sin dar vuelta la cola ni pisar el pelo; "¿COLONIA?"
+  con su signo; Graciela sin ceño en el timbre y en la lámpara; el ding del contador cuando llega a 38 (cuenta + 0,96);
+  la etiqueta impresa cae cuando termina de salir la tira (saleEtq = q3 + 0,96; inserto Q3i desde q3 + 1,0); el río
+  Negro arriba del bisel de la silueta (ahora se ve); en la compra la burbuja de Graciela va arriba y el rótulo abajo,
+  que se va antes del pin: "Pagar" se ve antes del toque; el rótulo de Q2 dice "Cada pedido entra pago y con la
+  dirección bien".
+- guion.txt con los tiempos nuevos y la línea chica real; comentario de gen.mjs (P1, el chip) al día.
+- Portada sin cambios (nada de lo tocado la afecta).
+- Vistas previas: `renders/prev/r4`, `r5`.
+- **Render r2:** `check` 0 errores · render 11,4 min · `paso10.sh` → `renders/tienda-paysandu-final.mp4` 45,78 s, -13,94 LUFS,
+  TP -4,98 dBTP. Cuadros del mp4 en los tramos tocados: `renders/hoja-r2.png`. Mezcla: voz ≥ 13,4 LU sobre el resto,
+  sin voz máximo -31,2.

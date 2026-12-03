@@ -1,38 +1,38 @@
-[sin narrador Orus: el chiste va en burbujas (la etiqueta "Ciudad: PAYSANDÚ", el remate "Tocaron. En Paysandú.", el mapa de Uruguay y el remate del remate "Esa llevala vos. Caminando."); la solución va en la interfaz recreada (compra con dirección en campos separados y mapa, pago en la misma compra, panel de pedidos pagos / para despachar / despachados, etiquetas que salen solas, aviso con seguimiento) · voces por archivo en partes/*.txt (partes/voces.md) · (r1) sin las transferencias sin nombre (repetía inmobiliaria-alquileres) · total 45,8 s: parte 1 0-20,59 · cartel 20,59-22,89 · parte 2 + cierre 22,89-45,8 (22,91 s, 50 %) · cierre 2,97 s · tiempos de cada plano en NOTAS-constructor.md]
+[sin narrador Orus: el chiste va en burbujas (la etiqueta "Ciudad: PAYSANDÚ", el remate "Tocaron. En Paysandú.", el mapa de Uruguay y el remate del remate "Esa llevala vos. Caminando."); la solución va en la interfaz recreada (compra con dirección en campos separados y mapa, pago en la misma compra, panel de pedidos pagos / para despachar / despachados, etiquetas que salen solas, aviso con seguimiento) · voces por archivo en partes/*.txt (partes/voces.md) · (r1) sin las transferencias sin nombre (repetía inmobiliaria-alquileres) · total 45,73 s: parte 1 0-20,51 · cartel 20,51-22,81 · parte 2 + cierre 22,81-45,73 (22,92 s, 50 %) · cierre 2,98 s · tiempos de cada plano en NOTAS-constructor.md]
 [parte 1 · el problema · el depósito de "Casa Pao · Importados", diciembre]
-[0-3,3 · P1 · cuadro 0: "TIENDAS ONLINE" gigante arriba y el chip "Lunes de diciembre, 8:00." · la mesa de despacho tapada de cajitas de regalo kraft con moño verde, estantería de cajas atrás · contador chico "Ventas del finde: 38" · Paola lee el chat en el celular (burbuja de chat: "Paysandú 1234 · Graciela") · Mica, con el marcador, escribe la etiqueta · inserto ≥ 50 %: etiqueta a mano "Graciela · 1234 · Ciudad: PAYSANDÚ"]
+[0-2,23 · P1 · cuadro 0: "TIENDAS ONLINE" gigante arriba y el chip "Lunes de diciembre, 8:00." · la mesa de despacho tapada de cajitas de regalo kraft con moño verde, estantería de cajas atrás · contador chico "Ventas del finde: 38" · Paola lee el chat en el celular (burbuja de chat: "Paysandú 1234 · Graciela") · Mica, con el marcador, escribe la etiqueta · inserto ≥ 50 %: etiqueta a mano "Graciela · 1234 · Ciudad: PAYSANDÚ"]
 PAOLA: Graciela. Paysandú mil doscientos treinta y cuatro.
-[2,23-4,0 · P1i · inserto de la etiqueta: "Ciudad: PAYSANDÚ" se termina de escribir en 2,68 y queda entera 1,32 s]
+[2,23-4,0 · P1i · inserto de la etiqueta: "Ciudad: PAYSANDÚ" se termina de escribir en ~2,75 y queda entera hasta 4,0]
 [4,0-5,2 · P2b · el reloj de pared 8:00 → 13:00 · rótulo "38 direcciones / a mano, hasta las 13:00"]
 [5,2-13,18 · P4 · jueves, chip "Jueves, 17:00." · remate · Paola en el depósito con el celular; burbuja de audio de Graciela con su avatar]
 GRACIELA (audio): Pao, ¿cuándo llega el regalo de mi nieta?
-[Paola mira el seguimiento: "Entregado ✓ · Jueves 16:40 · Paysandú"]
+[Paola mira el seguimiento: "Entregado ✓" / "Jueves 16:40" / "Paysandú" (cada uno en su línea)]
 PAOLA: Ya llegó, Graciela.
 GRACIELA (audio): ¿Seguro? No tocaron el timbre.
 [pausa de ~0,6 s · la música baja · primer plano de Paola, seco]
 PAOLA: Tocaron. En Paysandú.
 [13,18-16,23 · P4b · el mapa (Uruguay extruido con Argentina y Brasil en navy3: el agua dibuja el río Uruguay y el Río de la Plata, río Negro) de Uruguay, la cajita viaja de Montevideo a Paysandú · rótulos "Montevideo → Paysandú · más de 370 km" (desde 14,28) y "Reenvío: $ 390" (desde 14,98, rojo apagado), ≥ 1,2 s cada uno]
 GRACIELA (audio): ¡Paola! ¡Es la calle!
-[17,4-20,2 · P5 · remate del remate · Mica levanta la etiqueta siguiente, a medio escribir: "Colonia 1450 · Ciudad: COLONIA?"]
+[16,23-20,51 · P5 · remate del remate · Mica levanta la etiqueta siguiente, a medio escribir: "Rodrigo · 1450 · Ciudad: ¿COLONIA?"]
 MICA: ¿Y Colonia mil cuatrocientos cincuenta?
 PAOLA: Esa llevala vos. Caminando.
 [Mica se mira las zapatillas · stinger]
 NARRADOR: Una tienda online más tarde.
-[cartel · 20,2-22,4 · time card verde con manchas y burbujas: "Una tienda" / "online" / "más tarde…" (nunca "Scalerics") · toma reusada de Rasalgethi]
+[cartel · 20,51-22,81 · time card verde con manchas y burbujas: "Una tienda" / "online" / "más tarde…" (nunca "Scalerics") · toma reusada de Rasalgethi]
 [parte 2 · la solución · otro lunes de diciembre]
-[22,4-27,0 · Q1 · el living de Graciela, en el sillón · inserto ≥ 60 %: la tienda "Casa Pao": lámpara luna $ 1.490 → "Envío a domicilio" con campos: Departamento "Montevideo ▾" · Localidad "Montevideo ▾" · Calle "Paysandú" · Número "1234" · mapa con el pin en el Centro de Montevideo ✓ → "Pagar con tarjeta o débito" → "Pagado ✓"]
+[22,81-26,31 · Q1 · el living de Graciela, en el sillón · inserto ≥ 60 %: la tienda "Casa Pao": lámpara luna $ 1.490 → "Envío a domicilio" con campos: Departamento "Montevideo ▾" · Localidad "Montevideo ▾" · Calle "Paysandú" · Número "1234" · mapa con el pin en el Centro de Montevideo ✓ → "Pagar con tarjeta o débito" → "Pagado ✓"]
 GRACIELA: Departamento: Montevideo. Que quede clarito.
-[Q2 · el depósito, chip "Otro lunes, 8:00." · sin voz · inserto de la tablet: "Casa Pao · Pedidos del finde" · Pagos 38 · Para despachar 38 · Despachados 0 · "Graciela · $ 1.490 · Pagado ✓" (resaltado) y "Lucía · $ 2.290 · Pagado ✓" · rótulo "Cada pedido entra pago y con nombre"]
-[30,6-33,8 · Q3 · sin voz · la impresora de etiquetas escupe etiquetas una tras otra · inserto: "Graciela · Paysandú 1234 · Montevideo, Montevideo · Pedido #388 · Pagado ✓" · Mica pega etiquetas y apila · contador Para despachar 38 → 0, Despachados 0 → 38 ✓ · chip "Lunes, 9:10." · rótulo "La etiqueta sale sola, con la dirección bien escrita"]
-[33,8-38,6 · Q4 · el living de Graciela · el MISMO audio de P4]
+[26,31-27,76 · Q2 · el depósito, chip "Otro lunes, 8:00." · sin voz · inserto de la tablet: "Casa Pao · Pedidos del finde" · Para despachar 38 · Despachados 0 · "Graciela · $ 1.490 · Pagado ✓" (resaltado) y "Lucía · $ 2.290 · Pagado ✓" · rótulo "Cada pedido entra pago y con la dirección bien"]
+[27,76-30,91 · Q3 · sin voz · la impresora de etiquetas escupe etiquetas una tras otra · inserto: "Graciela · Paysandú 1234 · Montevideo, Montevideo · Pedido #388 · Pagado ✓" · Mica pega etiquetas y apila · contador Para despachar 38 → 0, Despachados 0 → 38 ✓ · chip "Lunes, 9:10." · rótulo "La etiqueta sale sola, con la dirección bien escrita"]
+[30,91-36,54 · Q4 · el living de Graciela · el MISMO audio de P4]
 GRACIELA: Pao, ¿cuándo llega el regalo de mi nieta?
 [vibra el celular de Graciela: "Tu pedido llega hoy · Paysandú 1234, Montevideo · Ver seguimiento" · suena el timbre]
 GRACIELA: ¡El timbre! ¡El de casa!
 [corte: Graciela con la caja abierta y la lámpara luna prendida]
-[38,6-42,6 · Q5 · el depósito · Mica con la etiqueta impresa "Colonia 1450 · Montevideo" · el MISMO audio de P5]
+[36,54-42,75 · Q5 · el depósito · Mica con la etiqueta impresa "Colonia 1450 · Montevideo" · el MISMO audio de P5]
 MICA: ¿Y Colonia mil cuatrocientos cincuenta?
 PAOLA: Montevideo. Sale con el resto.
 [Mica, con la mochila puesta y las zapatillas atadas, se sienta en una caja]
 MICA: Y yo que me puse championes.
-[cierre · 42,6-45,6 · Paola a cámara en la mesa de despacho ordenada, la tablet con "Despachados 38 ✓" · tarjeta "Comentá" / "ENVÍOS" (recuadro verde) / "y te mando cómo funciona para tu tienda" · línea chica "Tu tienda online: paga, etiqueta y aviso solos · scalerics.com"]
+[cierre · 42,75-45,73 · Paola a cámara en la mesa de despacho ordenada, la tablet con "Despachados 38 ✓" · tarjeta "Comentá" / "ENVÍOS" (recuadro verde) / "y te mando cómo funciona para tu tienda" · línea chica "Tu tienda online, con los envíos solos · scalerics.com"]
 PAOLA: Comentá ENVÍOS y te mando cómo funciona para tu tienda.
