@@ -1,10 +1,10 @@
-[sin narrador Orus: el chiste va en burbujas (la etiqueta "Ciudad: PAYSANDÚ", el remate "Tocaron. En Paysandú.", el mapa de Uruguay y el remate del remate "Esa llevala vos. Caminando."); la solución va en la interfaz recreada (compra con dirección en campos separados y mapa, pago en la misma compra, panel de pedidos pagos / para despachar / despachados, etiquetas que salen solas, aviso con seguimiento) · voces por archivo en partes/*.txt (partes/voces.md) · total estimado ~45,6 s: parte 1 0-20,2 · cartel 20,2-22,4 · parte 2 + cierre 22,4-45,6 (23,2 s, 51 %); tiempos estimados, los reales los da el constructor]
+[sin narrador Orus: el chiste va en burbujas (la etiqueta "Ciudad: PAYSANDÚ", el remate "Tocaron. En Paysandú.", el mapa de Uruguay y el remate del remate "Esa llevala vos. Caminando."); la solución va en la interfaz recreada (compra con dirección en campos separados y mapa, pago en la misma compra, panel de pedidos pagos / para despachar / despachados, etiquetas que salen solas, aviso con seguimiento) · voces por archivo en partes/*.txt (partes/voces.md) · total 48,97 s: parte 1 0-20,98 · cartel 20,98-23,43 · parte 2 + cierre 23,43-48,97 (25,54 s, 52 %) · tiempos de cada plano en NOTAS-constructor.md]
 [parte 1 · el problema · el depósito de "Casa Pao · Importados", diciembre]
 [0-3,3 · P1 · cuadro 0: "TIENDAS ONLINE" gigante arriba y el chip "Lunes de diciembre, 8:00." · la mesa de despacho tapada de cajitas de regalo kraft con moño verde, estantería de cajas atrás · contador chico "Ventas del finde: 38" · Paola lee el chat en el celular (burbuja de chat: "Paysandú 1234 · Graciela") · Mica, con el marcador, escribe la etiqueta · inserto ≥ 50 %: etiqueta a mano "Graciela · 1234 · Ciudad: PAYSANDÚ"]
 PAOLA: Graciela. Paysandú mil doscientos treinta y cuatro.
 [3,3-7,2 · P2 · el caos: chats con direcciones ("frente a la farmacia, rejas verdes", "el de siempre"), Paola pasa capturas: tres "Transferencia $ 1.490" iguales, sin nombre]
 PAOLA: ¿Y esta transferencia de quién es?
-MICA: De alguien que compró.
+MICA: De alguien que compró. [burbuja muda, sin voz: la parte 1 pasaba de 20,5 s]
 [rótulo rojo apagado: "38 direcciones a mano · 38 comprobantes" · el reloj de pared 8:00 → 13:00]
 [7,2-8,6 · P3 · sin voz · Mica apila las cajas en el carro de despacho; la de Graciela arriba, la etiqueta "PAYSANDÚ" de frente · chip "Jueves, 17:00."]
 [8,6-15,8 · P4 · remate · Paola en el depósito con el celular; burbuja de audio de Graciela con su avatar]
@@ -15,7 +15,7 @@ GRACIELA (audio): ¿Seguro? No tocaron el timbre.
 [pausa de ~0,6 s · la música baja · primer plano de Paola, seco]
 PAOLA: Tocaron. En Paysandú.
 [15,8-17,4 · inserto: silueta del mapa de Uruguay, la cajita viaja de Montevideo a Paysandú · rótulos "Montevideo → Paysandú · más de 370 km" y "Reenvío: $ 390" (rojo apagado)]
-GRACIELA (audio): ¡La calle, Pao!
+GRACIELA (audio): ¡Paola! ¡Es la calle!
 [17,4-20,2 · P5 · remate del remate · Mica levanta la etiqueta siguiente, a medio escribir: "Colonia 1450 · Ciudad: COLONIA?"]
 MICA: ¿Y Colonia mil cuatrocientos cincuenta?
 PAOLA: Esa llevala vos. Caminando.

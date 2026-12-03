@@ -20,7 +20,7 @@ Cuadro 0: "IMPORTADORAS" gigante, chip "Lunes de diciembre, 8:00.", la mesa de d
 kraft con moño verde, contador "Ventas del finde: 38". Paola lee el chat del celular y le dicta a Mica, que escribe la
 etiqueta con marcador: **"Graciela. Paysandú mil doscientos treinta y cuatro."** En la etiqueta, Mica pone
 "Ciudad: PAYSANDÚ". El remate llega el jueves: "¿Cuándo llega el regalo de mi nieta?" / "Ya llegó, Graciela." /
-"¿Seguro? No tocaron el timbre." / pausa / **"Tocaron. En Paysandú."** / "¡La calle, Pao!" Remate del remate: Mica con
+"¿Seguro? No tocaron el timbre." / pausa / **"Tocaron. En Paysandú."** / "¡Paola! ¡Es la calle!" Remate del remate: Mica con
 la etiqueta siguiente: **"¿Y Colonia mil cuatrocientos cincuenta?"** / Paola: **"Esa llevala vos. Caminando."**
 **Por qué:** el cuadro 0 ya planta el chiste (la etiqueta dice PAYSANDÚ y el que mira, si es uruguayo, ya sospecha):
 hay suspenso desde el segundo 2 y el remate se cobra solo. Es un chiste que solo existe en Uruguay (calles con nombre de

@@ -35,6 +35,11 @@ pedido está en camino"). Las cajas y la lámpara son genéricas. La tienda es "
 navy/crema/verde. El mapa de Uruguay es una silueta plana sin datos de ninguna app de mapas.
 
 ## Sonido
-SFX de `assets/sfx` (de los reels anteriores, ya con su origen anotado allí). Para timbre, impresora y marcador se
-toman los de `reels/*/assets/sfx` (`bsb-timbre.wav`, `bsb-impresora.wav`, `bsb-marcador.wav`, `bsb-cinta.wav`): el
-constructor copia su línea de origen y licencia del `fuentes.md` del reel de donde salen.
+SFX de `assets/sfx` (los de `reels/tienda-tenes-stock`, con su origen anotado allí y en los reels que cita). Sumados, todos
+BigSoundBank, licencia CC0 (dominio público):
+- `assets/sfx/bsb-timbre.wav` (el timbre de la casa de Graciela, Q4): "Doorbell house #1" (#0159),
+  https://bigsoundbank.com/doorbell-house-1-s0159.html (copiado de `reels/vete-racion`).
+- `assets/sfx/bsb-impresora.wav` (la impresora de etiquetas, Q3): "Calculator Printer #1" (#3553),
+  https://bigsoundbank.com/calculator-printer-1-s3553.html (copiado de `reels/pizzeria-pedidos`).
+- `assets/sfx/bsb-marcador.wav` (Mica escribe la etiqueta a marcador, P1 y P5): "Whiteboard marker" (#0807), Joseph Sardin,
+  https://bigsoundbank.com/UPLOAD/mp3/0807.mp3 (copiado de `reels/importadora-dolar`).

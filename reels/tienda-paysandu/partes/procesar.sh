@@ -7,6 +7,22 @@ rec() { ffmpeg -loglevel error -y -i partes/tomas/$1.wav -af "silenceremove=star
 v() { rec $1; ffmpeg -loglevel error -y -i partes/tmp/r-$1.wav -af "${3:-anull}" -ar 48000 -ac 1 assets/voice/$2.wav; }
 # hueco <toma> <salida> <a> <b> <silencio> [filtro]: corta el silencio interno [a, b] y deja <silencio> s
 hueco() { rec $1; ffmpeg -loglevel error -y -i partes/tmp/r-$1.wav -filter_complex "[0]atrim=0:$3,afade=t=out:st=$(printf "%.3f" $(echo "$3-0.03" | bc)):d=0.03,asetpts=PTS-STARTPTS[a];[0]atrim=$4,afade=t=in:st=0:d=0.02,asetpts=PTS-STARTPTS[b];anullsrc=r=48000:cl=mono,atrim=0:$5[s];[a][s][b]concat=n=3:v=0:a=1,${6:-anull}" -ar 48000 -ac 1 assets/voice/$2.wav; }
-# v 01-paola-a pa1 ... (completar)
+hueco 01-paola-b pa1 0.6 1.0 0.24 "atempo=1.08"     # Paola (Aoede) "Graciela. Paysandú mil doscientos treinta y cuatro."
+v 02-paola-b   pa2 "atempo=1.04"            # Paola "¿Y esta transferencia de quién es?" (se reusa igual en Q2)
+v 03-mica-a    mi1                          # Mica (Zephyr) "De alguien que compró."
+v 04-graciela-c g1 "$CEL,atempo=1.12"       # Graciela (Gacrux, audio) "Pao, ¿cuándo llega el regalo de mi nieta?" (se reusa en Q4)
+v 05-paola-a   pa3                          # Paola "Ya llegó, Graciela."
+v 06-graciela-c g2 "$CEL,atempo=1.1"       # Graciela (audio) "¿Seguro? No tocaron el timbre."
+v 07-paola-a   pa4                          # Paola, seca "Tocaron. En Paysandú."
+hueco 08-graciela-c g3 0.76 1.08 0.14 "$CEL,atempo=1.04"                   # Graciela (audio) "¡Paola! ¡Es la calle!"
+v 09-mica-a    mi2 "atempo=1.12"            # Mica "¿Y Colonia mil cuatrocientos cincuenta?" (se reusa en Q5)
+hueco 10-paola-a pa5 1.02 1.33 0.18 "atempo=1.06"            # Paola "Esa llevala vos. Caminando."
+hueco 12-graciela-a g4 2.16 2.5 0.18 "atempo=1.07"   # Graciela en el sillón "Departamento: Montevideo. Que quede clarito."
+hueco 13-mica-a mi3 0.74 1.4 0.22                     # Mica "De Graciela. Entró paga."
+hueco 14-graciela-c g5 0.74 1.18 0.18                          # Graciela "¡El timbre! ¡El de casa!"
+hueco 15-paola-c pa6 0.84 1.47 0.24 "atempo=1.06"            # Paola "Montevideo. Sale con el resto."
+v 16-mica-a    mi4                          # Mica "Y yo que me puse championes."
+v 17-paola-a   pa7 "atempo=1.03"            # Paola a cámara "Comentá ENVÍOS y te mando cómo funciona para tu tienda."
 ffmpeg -loglevel error -y -i ../hacen-envios/assets/voice/narrador.wav -af "atempo=1.1" -ar 48000 -ac 1 assets/voice/narrador.wav   # Rasalgethi "Una tienda online más tarde."
+for k in pa7:17-paola mi2:09-mica pa1:01-paola; do a=${k%%:*}; b=${k##*:}; node ../../herramientas/tiempos.mjs assets/voice/$a.wav partes/$b.txt assets/voice/palabras-$a.json 2>&1 | grep -i "oyó" | sed "s/^/$a /"; done
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

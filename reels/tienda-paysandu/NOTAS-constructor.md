@@ -1,0 +1,72 @@
+# tienda-paysandu · notas del constructor (03-12)
+
+Proyecto con la forma de tienda-tenes-stock: todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/*.html,
+index.html, assets/audio/mezcla.wav). La escena 3D entera está en `assets/tres.js`: se reusaron del base el depósito de
+"Casa Pao · Importados" (piso, paredes, franja, estantería), el living de Graciela, Paola, Mica y Graciela, los celulares,
+las tarjetas pegadas a la cámara (globos, rótulos, guías), la cámara por planos y las poses. Se sacaron las freidoras, la
+mesa de fotos, el aro de luz, el cuaderno, el local, Walter y la historia. Las cajas de la pared son genéricas ("CASA PAO ·
+IMPORTADOS" con flechas, sin producto).
+
+## Objetos nuevos (assets/tres.js)
+mesa de despacho (tapa de madera, patas navy3) · cajitas de regalo kraft con cinta verde y moño (`crearCajita`, pilas con
+semilla y `fusionar`: lunes tapada, jueves casi vacía, parte 2 con etiqueta impresa) · etiquetas grandes con textura viva
+(`dibujarEtiqueta`: a mano en Caveat que se escribe letra por letra, o impresa con "Pagado ✓" y código de barras) ·
+marcador navy en la mano de Mica · rollo de etiquetas · pilar con el reloj de pared (`crearReloj`, 8:00 → 13:00) · carro de
+despacho con cajitas (quedó de utilería; el plano del carro se sacó por tiempo) · impresora térmica navy con la tira que
+sale · tablet en atril (mira a Paola y a Mica, detrás de la mesa) · mochila verde de Mica (Q5) · EL MAPA (x = -40): Uruguay
+extruido (tapa crema, cantos navy3) sobre piso navy, río Negro, puntos de Montevideo y Paysandú, ruta roja que aparece
+detrás de la cajita que vuela · lámpara luna (esfera con cráteres emisiva, luz puntual cálida) y caja de regalo abierta
+en la mesita del living.
+
+## Comandos (desde reels/tienda-paysandu)
+```
+TOMAS="a b c" bash partes/reintentar.sh        # tomas Gemini (partes/lineas.tsv)
+bash partes/medir-tomas.sh                      # recorta silencios a partes/rec/ y mide duración + "oyó:"
+bash partes/procesar.sh                         # assets/voice/ desde las tomas elegidas
+node gen.mjs                                    # todo; SINAUDIO=1 sin mezcla; MEDIR=1 stems; LIMPIO=1 / VER=portada
+python3 medir.py                                # voz contra resto por tramos de 0,5 s (después de MEDIR=1)
+python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav   # tramos sin voz (techo -31)
+./snap.sh "t1,t2,…" nombre && ./hojas.sh renders/snap/nombre
+./pv.sh "t1,t2,…" nombre                        # solo la capa 3D (prev.mjs con el candado)
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/tienda-paysandu.mp4
+bash paso10.sh                                  # paso 10 → renders/tienda-paysandu-final.mp4
+```
+
+## Voces (partes/procesar.sh) · Paola Aoede · Mica Zephyr · Graciela Gacrux · cartel Rasalgethi (toma de hacen-envios)
+Elegidas por STT y duración (no se escucharon): pa1 01-paola-b (hueco 0,6-1,0 → 0,24, atempo 1,08) · pa2 02-paola-b ·
+g1 04-graciela-c (chat, atempo 1,12) · pa3 05-paola-a · g2 06-graciela-c (chat, 1,1) · pa4 07-paola-a (la pausita queda) ·
+g3 08-graciela-c (chat, hueco) · mi2 09-mica-a (1,12) · pa5 10-paola-a (hueco) · g4 12-graciela-a (hueco, 1,07) · mi3
+13-mica-a (hueco 0,74-1,4) · g5 14-graciela-c (hueco) · pa6 15-paola-c (hueco, 1,06) · mi4 16-mica-a · pa7 17-paola-a.
+- **Cambio de texto:** "¡La calle, Pao!" → **"¡Paola! ¡Es la calle!"**: en las tres tomas el STT oía "Lacalle Pou"
+  (el apellido del expresidente). Se rehizo la línea 08 y se cambió en guion, plan, ganchos y burbuja.
+- **"De alguien que compró." va en burbuja muda** (regla del coordinador: la parte 1 pasa de 20,5 s). 03-mica-a quedó
+  elegida por si se vuelve a la voz.
+- Para escuchar: "llevala" (el STT oye "se va la voz"), "Pao" en 04 (el STT no lo oye con el filtro de chat), "De" en 13.
+
+## Tiempos (gen.mjs) · 48,97 s
+- parte 1 0-20,98: P1 0 (cuadro 0) · P1i 2,23 etiqueta · P2 3,15 · P2i 3,80 transferencias · P2c 4,95 (burbuja muda) · P2b
+  5,84 reloj + rótulo · P4 6,62 jueves · P4i 8,62 seguimiento · P4r 9,92 · P4c 11,87 (pausa 0,4 s, "Tocaron" en 12,27) ·
+  P4b 14,40 mapa (viaje 14,5-15,7) · P5 16,75 · P5i 17,22 · P5r 18,88 ("Caminando", Mica se mira los pies 19,93)
+- cartel 20,98-23,43
+- parte 2 + cierre 23,43-48,97 (25,54 s, 52 %): Q1 23,43 · Q1i 24,03 (campos 24,18-25,8, Pagado 26,33) · Q2 26,93 · Q2i
+  29,25 · Q3 30,67 impresora · Q3i 31,57 · Q3t 32,42 (0 → 38) · Q4 33,72 · Q4i 35,47 aviso · Q4b 36,3 timbre · Q4c 38,31
+  lámpara · Q5 39,16 · Q5i 39,66 · Q5r 41,27 · Q5b 43,43 · QC 45,51 (3,46 s)
+- Más largo que los del 01-02/12 (45-47 s): 10 parlamentos en la parte 1 y 3 callbacks con audio reusado.
+
+## Sonido
+Mezcla -14 LUFS, pico -4,2 dBTP (mezcla.wav). Voz contra resto: mínimo 7,8 LU en los tramos con voz. Sin voz: máximo
+-31,3 (se bajó el "+5 dB en tramos sin voz" a +2: el reloj y la impresora pasaban -31). Sumados bsb-timbre, bsb-impresora y
+bsb-marcador (fuentes.md).
+
+## Pasadas de snapshots (pv.sh / snap.sh)
+- Pasada 1 (capa 3D): P1 con Mica tapada por la pila y Paola cortada → pila a la izquierda, Mica y Paola reubicadas,
+  cámara frontal; P1i y P5i con la cámara dentro de la cabeza de Mica → inserto de la etiqueta desde adelante y arriba y
+  Mica escondida en el inserto; manos tapando la pantalla en P2i/P4i/Q1i/Q4i → se esconde a quien sostiene; P2 y P4c
+  demasiado cerca; P5 con Mica cortada (Paola pasó detrás de la mesa); mapa sin Montevideo a la vista al final.
+- Pasada 2 (todo, cada 1 s): etiquetas a mano con PAYSANDÚ y COLONIA? cortadas en el borde → la letra se achica para
+  entrar; chip "Jueves" pisando la burbuja → burbujas de P4 más abajo; Q2 con Paola de espaldas → Paola detrás de la mesa
+  al lado de Mica y la tablet girada hacia ellas; Q1i con la burbuja tapando "Pagar"; Q4c con la cabeza cortada;
+  mochila invisible (verde, más atrás, sin girar).
+- Pasada 3 (todo, cada 0,5 s): P4c todavía muy cerca; caja intrusa en P5i (pila del jueves movida); mano de Paola en
+  Q5i; Q5b con la burbuja tapando la cara de Mica → cámara más lejos y más alta; manos cortadas en el cierre.
