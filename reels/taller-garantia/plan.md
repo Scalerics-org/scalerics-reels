@@ -1,6 +1,6 @@
 # taller-garantia · plan · TALLERES MECÁNICOS, dolor + solución (3D real), ~45,5 s
 
-> **Estado al 02-12 (corrección r2):** 46,7 s · parte 1 0-21,44 · cartel 21,44-23,52 · parte 2 + cierre 23,52-46,67 (50 %) · cierre desde 43,62. Se sacó Q2w ("¡Catorce! ¡Cómo pasa el tiempo!"). Cartel "Un / historial / más tarde…". Tiempos de cada plano: `NOTAS-constructor.md`, "Corrección r2". Lo de abajo es el plan original (tiempos viejos).
+> **Estado al 02-12 (retoque r3):** 45,8 s · parte 1 0-20,56 · cartel 20,56-22,64 · parte 2 + cierre 22,64-45,80 (50,6 %) · cierre desde 42,77. Se sacó Q2w ("¡Catorce! ¡Cómo pasa el tiempo!") y "¡Ese soy yo!" va en burbuja muda. Cartel "Un / historial / más tarde…". Tiempos de cada plano: `NOTAS-constructor.md`, "Corrección r2". Lo de abajo es el plan original (tiempos viejos).
 
 **De qué trata.** Lunes, 8:30, "Mecánica Óscar". Walter con el capó abierto: **"Óscar, esto me lo cambiaste vos. Hace
 dos meses."** Nadie sabe: **"¿A este le cambiamos el alternador?"** / **"¿Al blanco? Jefe, son todos blancos."** La

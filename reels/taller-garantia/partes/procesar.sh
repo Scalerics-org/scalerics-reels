@@ -14,7 +14,7 @@ v() {
   fc+="[0]atrim=$prev,asetpts=PTS-STARTPTS$([ $n -gt 0 ] && echo ",afade=t=in:st=0:d=0.02")[pf];${cat}[pf]concat=n=$((2*n+1)):v=0:a=1,atempo=$at"
   ffmpeg -loglevel error -y -i $in -filter_complex "$fc" -ar 48000 -ac 1 $out
 }
-v ${W1:-01-walter-d}    w1  1.15 0.546:0.876:0.26 2.133:2.369:0.12  # Walter (Umbriel) "Óscar, esto me lo cambiaste vos. Hace dos meses." (se reusa en Q1)
+v ${W1:-01-walter-e}    w1  1.2  1.914:2.252:0.14                      # Walter (Umbriel) "Óscar, esto me lo cambiaste vos. Hace dos meses." (se reusa en Q1)
 v ${O2:-02-oscar-b}     o2  1.2  0.555:1.068:0.11                    # Óscar (Charon) "Maxi, ¿a este le cambiamos el alternador?"
 v ${M3:-03-maxi-b}      m3  1.2  0.682:1.242:0.18 1.782:1.941:0.05   # Maxi (Puck) "¿Al blanco? Jefe, son todos blancos."
 v ${O4:-04-oscar-c}     o4  1.1  0.895:1.430:0.22                    # Óscar "Alternador. W." (leyendo)

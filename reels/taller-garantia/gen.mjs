@@ -22,9 +22,9 @@ const durWav = (f) => r2(Number(execSync(`ffprobe -v error -show_entries format=
 //   o6 Óscar "O Washington. O Wilson." · o7 Óscar "Cambiáselo, Maxi." · w8 Walter "¿Y este cuánto tiene de garantía?" (se
 //   reusa en Q5) · o9 Óscar "La que vos digas, Walter." · w10 Walter "¡Dos años! Anotalo, eh." · nar "Un historial más
 //   tarde." · m12 Maxi "Blancos hay nueve. Con esta matrícula, uno." · o13 Óscar "Fui yo, sí. Hace catorce
-//   meses." · w14 Walter "¡Catorce! ¡Cómo pasa el tiempo!" · o15 Óscar "La que dice ahí, Walter." · w16 Walter "¿Dos años
+//   meses." · o15 Óscar "La que dice ahí, Walter." · w16 Walter "¿Dos años
 //   no?" · o17 Óscar "Seis meses. Anotado." · o18 Óscar "Comentá HISTORIAL y te mando cómo funciona para tu taller."
-const VOCES = ["w1", "o2", "m3", "o4", "w5", "o6", "o7", "w8", "o9", "w10", "m12", "o13", "w14", "o15", "w16", "o17", "o18"];
+const VOCES = ["w1", "o2", "m3", "o4", "w5", "o6", "o7", "w8", "o9", "w10", "m12", "o13", "o15", "w16", "o17", "o18"];
 const LEN = Object.fromEntries([...VOCES, "nar"].map((v) => [v, durWav(`assets/voice/${v === "nar" ? "narrador" : v}.wav`)]));
 const PAL = { o18: JSON.parse(fs.readFileSync("assets/voice/palabras-o18.json", "utf8")) };
 const T = {};
@@ -44,35 +44,35 @@ const corteVoz = (k, cual = "largo") => {
   const s = cual === "ultimo" ? L[L.length - 1] : cual === "primero" ? L[0] : L.reduce((m, x) => (x[1] - x[0] > m[1] - m[0] ? x : m));
   return r2(s[1] - 0.02);
 };
-const CORTE = Object.fromEntries(["w1", "m3", "o4", "o6", "w10", "m12", "o13", "w14", "o17"].map((k) => [k, corteVoz(k, k === "w1" || k === "o13" ? "ultimo" : "largo")]));
+const CORTE = Object.fromEntries(["w1", "m3", "o4", "o6", "w10", "m12", "o13", "o17"].map((k) => [k, corteVoz(k, k === "w1" || k === "o13" ? "ultimo" : "largo")]));
 // ---- parte 1 ----
 // P1 · cuadro 0, Lunes 8:30: el hatchback blanco de Walter con el capó abierto; Walter señala adentro: "Óscar, esto me lo
 // cambiaste vos. Hace dos meses." · la luz roja de la batería y la guía "Alternador"
 T.w1 = 0.08;
 // P2 · Óscar a Maxi: "Maxi, ¿a este le cambiamos el alternador?" (P2o, plano medio) · Maxi en las cubiertas: "¿Al blanco?"
 // (P2m) · la vereda: tres blancos más (P2g) "Jefe, son todos blancos."
-T.p2o = r2(fin("w1") + 0.16); T.o2 = r2(T.p2o + 0.04);
-T.p2m = r2(fin("o2") + 0.17); T.m3 = r2(T.p2m + 0.05); T.p2g = r2(T.m3 + CORTE.m3 - 0.06);
+T.p2o = r2(fin("w1") + 0.12); T.o2 = r2(T.p2o + 0.04);
+T.p2m = r2(fin("o2") + 0.14); T.m3 = r2(T.p2m + 0.05); T.p2g = r2(T.m3 + CORTE.m3 - 0.06);
 // P3 · el banco: Óscar vuelca la lata de boletas (P3) · inserto de la boleta "ALTERNADOR · W." (P3i) "Alternador. W." ·
 // Walter (P3w) "¡Ese soy yo!" · inserto de las tres boletas iguales (P3j) "O Washington. O Wilson." + rótulo rojo
 T.p3 = r2(fin("m3") + 0.12); T.vuelca = r2(T.p3 - 0.12);   // sin plano propio: la lata termina de volcarse en el fondo del inserto
 T.p3i = T.p3; T.o4 = r2(T.p3i + 0.1);
-T.p3w = r2(fin("o4") + 0.17); T.w5 = r2(T.p3w + 0.04);
-T.p3j = r2(fin("w5") + 0.06); T.o6 = r2(T.p3j + 0.06);
+T.p3w = r2(fin("o4") + 0.08); T.w5 = r2(T.p3w + 0.04);
+T.p3j = r2(T.w5 + 0.62); T.o6 = r2(T.p3j + 0.06);   // (r3) "¡Ese soy yo!" muda: la burbuja 0,6 s
 T.p4 = r2(fin("o6") + 0.2); T.rotSin = r2(Math.min(T.o6 + CORTE.o6 - 0.1, T.p4 - 1.3));
 // P4 · "Cambiáselo, Maxi." (el corte al montaje cae en "Maxi") · P4m el montaje del cambio: sale el alternador viejo, entra
 // el nuevo de su caja, la pistola neumática · rótulos "Alternador $ 6.800 + mano de obra $ 2.100" → "$ 8.900 · gratis"
 T.o7 = r2(T.p4 + 0.06); T.p4m = r2(T.o7 + 0.6);
-T.sale = r2(T.p4m + 0.28); T.entra = r2(T.p4m + 0.66); T.pistola = r2(T.p4m + 0.95); T.rotA = r2(T.p4m + 0.08); T.rotB = r2(T.p4m + 1.0);
-T.p5 = r2(T.p4m + 1.85);
+T.sale = r2(T.p4m + 0.28); T.entra = r2(T.p4m + 0.66); T.pistola = r2(T.p4m + 0.95); T.rotA = r2(T.p4 + 0.25); T.rotB = r2(T.rotA + 1.2);   // (r3) la suma entra ya en P4 y dura 1,2 s
+T.p5 = r2(T.p4m + 1.6);
 // P5 · el remate · Lunes 12:10, el capó cerrado: "¿Y este cuánto tiene de garantía?" / pausa / primer plano de Óscar (P5o):
 // "La que vos digas, Walter."
 T.w8 = r2(T.p5 + 0.1); T.p5o = r2(fin("w8") + 0.2); T.o9 = r2(fin("w8") + 0.5);
 // P6 · el remate del remate: Walter, subiendo al auto: "¡Dos años!" · P6i la mano de Maxi anota la boleta nueva ("Anotalo,
 // eh.") · P6l la boleta cae en la lata, la tapa: clac
 T.p6 = r2(fin("o9") + 0.36); T.w10 = r2(T.p6 + 0.05); T.p6i = r2(T.w10 + CORTE.w10 - 0.04);
-T.p6l = r2(Math.max(fin("w10") + 0.06, T.p6i + 1.0)); T.cae = r2(T.p6l + 0.02); T.tapa = r2(T.p6l + 0.32);
-const P1 = r2(T.p6l + 0.5);
+T.p6l = r2(Math.max(fin("w10") + 0.06, T.p6i + 0.95)); T.cae = r2(T.p6l + 0.02); T.tapa = r2(T.p6l + 0.32);
+const P1 = r2(T.p6l + 0.3);
 const P2 = r2(P1 + Math.max(2.08, LEN.nar + 0.1));
 // ---- parte 2 ----
 // Q1 · el mismo cuadro 0 (Maxi con la tablet): el mismo "Óscar, esto me lo cambiaste vos…"; Óscar le señala la chapa ·
@@ -83,8 +83,8 @@ T.result = r2(T.m12 + CORTE.m12 - 0.12);
 T.teclas = [...Array(8)].map((_, i) => r2(T.q1i + 0.14 + (i * (T.result - 0.25 - T.q1i - 0.14)) / 7));
 T.rotQ1 = r2(T.result + 0.15);
 T.q2 = r2(Math.max(fin("m12") + 0.12, T.rotQ1 + 1.2));
-// Q2 · el historial en la tablet: "Fui yo, sí. Hace catorce meses." · Q2w Walter se ríe: "¡Catorce! ¡Cómo pasa el tiempo!"
-T.o13 = r2(T.q2 + 0.08);   // (r2) sin Q2w: "¡Catorce! ¡Cómo pasa el tiempo!" afuera
+// Q2 · el historial en la tablet: "Fui yo, sí. Hace catorce meses."
+T.o13 = r2(T.q2 + 0.08);
 // Q3 · sin voz: el alternador nuevo puesto, la foto (destello) · Q3i la orden nueva se arma renglón por renglón; "$ 8.900 ·
 // gratis" se tacha → "$ 8.900 · cobrado ✓"
 T.q3 = r2(fin("o13") + 0.25); T.flash = r2(T.q3 + 0.38); T.q3i = r2(T.q3 + 0.6);
@@ -295,7 +295,7 @@ const S = [];
 const s = (f, t, db, o = {}) => S.push([f, r2(t), db, o]);
 const pop = (t, techo = -40) => s("sfx/pop.mp3", t, 0, { desde: 0.11, techo });
 const VOZ = [];
-const voz = (f, t, db = -1, o = {}) => { s(`voice/${f}.wav`, t, db, { voz: true, fin: 0.04, ...o }); VOZ.push([r2(t - 0.3), r2(t + LEN[f] + 0.4)]); };
+const voz = (f, t, db = -1, o = {}) => { s(`voice/${f}.wav`, t, db, { voz: true, fin: 0.04, ...o }); VOZ.push([r2(t - 0.45), r2(t + LEN[f] + 0.4)]); };
 const noti = (t, techo = -38) => { s("sfx/vibra.wav", t - 0.2, 0, { techo: techo - 2, dur: 0.5, fin: 0.1 }); s("sfx/notification.mp3", t - 0.05, 0, { techo, dur: 0.35, fin: 0.12 }); };
 const ding = (t, techo = -39) => s("sfx/cero.mp3", t, 0, { techo });
 const toque = (t, techo = -38) => s("sfx/click-soft.mp3", t, 0, { techo });
@@ -305,11 +305,11 @@ const pasos = (a, b, techo = -44, cada = 0.3) => { for (let t = a, i = 0; t < b;
 // el ambiente del taller: la calle por el portón
 const calle = (a, b, techo = -44) => s("sfx/calle-tramo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.12, techo, lp: 2400 });
 // ---- parte 1 ----
-calle(0, T.p5o, -44);
+calle(0, r2(fin("w1") + 0.1), -52); calle(r2(fin("w1") - 0.1), T.p5o, -44);   // (r3) bajo el gancho la calle va baja: el STT oía "Óscar y tú"
 s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.p4m + 0.02), fin: 0.08, techo: -38 });
 tic(0.06, -40); s("sfx/glitch-1.mp3", 0.1, 0, { desde: 0.2, techo: -42, dur: 0.22, fin: 0.06 });   // la luz roja de la batería
 voz("w1", T.w1, -1);
-s("sfx/llaves.wav", T.w1 + 0.2, 0, { techo: -46, dur: 0.6, fin: 0.15 });
+s("sfx/llaves.wav", T.w1 + 1.05, 0, { techo: -50, dur: 0.6, fin: 0.15 });   // (r3) después de "esto"
 // P2 · Óscar pregunta, Maxi mira la vereda: un auto que pasa, el paneo
 whoosh(T.p2o - 0.05, -46);
 voz("o2", T.o2, -1);
@@ -323,7 +323,6 @@ s("sfx/papel.wav", T.vuelca + 0.1, 0, { techo: -38 });
 s("sfx/k-chapa-pesada.wav", T.vuelca + 0.3, 0, { techo: -44, vel: 1.5 });   // la lata contra el banco
 whoosh(T.p3i - 0.05, -46);
 voz("o4", T.o4, -1);
-voz("w5", T.w5, 0.5);
 s("sfx/papel.wav", T.p3j + 0.02, 0, { techo: -42, dur: 0.5, fin: 0.1 });   // pasa otras dos boletas
 voz("o6", T.o6, -1);
 s("sfx/glitch-1.mp3", T.rotSin, 0, { desde: 0.2, techo: -41, dur: 0.3, fin: 0.06 });
@@ -405,7 +404,7 @@ pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja (y de la segunda mitad de las líneas en dos tiempos)
 for (const t of [T.w1, T.w1 + CORTE.w1, T.o2, T.m3, T.m3 + CORTE.m3, T.o4, T.o4 + CORTE.o4, T.w5, T.o6, T.o6 + CORTE.o6, T.o7, T.w8, T.o9, T.w10, T.w1b, T.m12, T.m12 + CORTE.m12, T.o13, T.o13 + CORTE.o13, T.w8b, T.o15, T.w16, T.o17, T.o17 + CORTE.o17]) pop(t - 0.04, -42);
 // duck de la cama (~-7 dB) mientras habla alguien
-for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a, b, 0.2])]; }
+for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a < 0.4 ? -1 : a, b, 0.2])]; }   // (r3) la cama arranca ya baja en 0 (sin rampa bajo el gancho)
 // en los tramos SIN voz la cama baja (HUECO_K): los huecos quedan ≤ -31 LUFS con los efectos adelante
 const HUECO_K = Number(process.env.HUECO_K ?? 0.42);   // (r2) los huecos sin voz no quedan muertos
 {
