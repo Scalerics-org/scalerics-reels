@@ -71,3 +71,35 @@ nuestro?" / PARRILLAS.
 - Después del render (NO está en el mp4 r0): en P4c las entrañas que tira Raúl caían desde 35 cm y la de adelante cruzaba
   por delante de la cara en el primer plano (~13,3 s); ahora caen desde 14 cm.
 - Pendiente de escuchar: f4 "Ya sale…" (07-fabian-c, el STT oyó "sale") y r5 "COMANDA" (el STT oyó "con banda").
+
+## Corrección r1 (revisiones de arte, sonido y guion r1)
+Duración 46,0 s · parte 1 0-21,46 · cartel 21,46-23,78 · parte 2 23,78-42,51 · cierre (Raúl) 42,51-46,0, tarjeta desde
+"comanda" 42,97 (3,03 s). Parte 2 + cierre = 22,2 s (48 %): para bajar a 46 s no alcanzó con recortar la parte 1.
+- **Caras:** P4 primer plano frontal de Susana (Nélida queda afuera); Q5 Fabián en la cabecera izquierda a ~0,9 m de
+  Susana y cámara frontal; P5c ya no muestra a las cuatro yéndose (se fundían las cabezas y Nélida se veía pelada de
+  espaldas): es la mesa 9 vacía con las sillas corridas, el rótulo de $ 6.000 y la campanita; P6/Q6 Raúl ya no levanta la
+  tabla delante de su cara: la corre hacia él sobre el mostrador (con las dos entrañas encima en P6) y abajo queda la
+  comanda (P6) o nada (Q6); portada con Nélida y Mariana corridas a la derecha solo en el fondo limpio.
+- **Comanda que cae:** P2 con el riel entero debajo del chip y el brazo de Fabián entrando; rótulo "15 comandas colgadas"
+  abajo con guía (sin repetir la hora); P2b primer plano del papel en el riel (≈ 27 % del ancho), lo sigue en la caída,
+  aterriza al costado de la tabla y se desliza abajo (sin atravesarla); queda la esquina afuera con rótulo "La comanda de
+  la mesa 9" y guía.
+- **Entraña:** lonja de 36 × 12 cm con marcas de parrilla en diagonal más marcadas; en P6 las dos sobre la tabla con el
+  rótulo "2 entrañas jugosas, listas"; en Q5 en los platos.
+- **Raúl "¿Qué nueve?":** cejas arriba y apenas preocupadas, sin el ceño (la pose de tirar las entrañas también).
+- **P1:** burbuja de Susana a la izquierda y el papel de la libreta más chico abajo a la derecha (no se tapan). **P3:** Fabián
+  cruza adelante de la mesa con los platos. **P4b:** sin la nuca de Raúl, cámara baja (el riel no cruza la cabeza de
+  Fabián) y sin parpadeo al empezar a hablar.
+- **Pantalla:** reloj que avanza con la mesa 9 (21:40 → 21:4x), la mesa 12 sube de a un minuto y se pone en rojo al
+  pasar 20 ("hace 20 min" en el aviso), plurales ("2 Entrañas", "2 Tiras", "2 Chorizos"), clave por cuadro (sin el
+  parpadeo 21:44 → 21:40), Q2 con la burbuja abajo de la cara y el rótulo arriba, Q3 con la pantalla más abajo; en Q6
+  "Sin comandas activas · Hoy: 61 comandas ✓" y luz de local cerrado.
+- **Datos:** panel "Entraña: agotada a las 21:50"; descripción "terminó abajo de la tabla de servir".
+- **Textos chicos:** stock del celular 40 px, "Celular de Fabián" 44, stock de Q4 50, tarjeta "Mesa 9 · 14 min /
+  Entregada ✓" más grande. Rótulo de Q4 desde que entra el celular (≥ 1,2 s). Susana sin aros (de espaldas parecían un
+  glitch).
+- **Sonido:** r5 nueva en minúscula (16b-raul-c, STT neutro "comanda"), con los silencios internos comprimidos y atempo
+  1,15 (3,23 s); s1 sin atempo 1,22 (1,15 y la pausa interna recortada: el STT oye "2 entrañas"); 70 ms de aire antes del
+  "Ya" de s4; f4 -2,5 dB con fundido; narrador atempo 1,12; sin la copia doble del pizzicato en Q3; toques del celular,
+  birome y chisporroteo con nivel propio (se oían tapados); el salón queda muy bajo hasta "Ya salió.". Plan de recorte del
+  revisor de sonido aplicado. Medido: voz-resto mínimo +11,6 LU; tramos sin voz máx -31,2.

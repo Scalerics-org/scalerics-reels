@@ -24,7 +24,7 @@ cartel **Rasalgethi**.
 | 13-susana · "¿Ya?" | Susana | Sulafat | 0,4 s | Q5 |
 | 14-fabian · "Ya salió." | Fabián | Achird | 0,7 s | Q5 |
 | 15-raul · "Costumbre." | Raúl | Iapetus | 0,7 s | Q6 |
-| 16-raul · "Comentá COMANDA y te mando cómo funciona para tu parrilla." | Raúl | Iapetus | 2,9 s | cierre |
+| 16b-raul · "Comentá comanda y te mando cómo funciona para tu parrilla." | Raúl | Iapetus | 3,2 s | cierre (r1: toma 16b-raul-c, en minúscula; la 16 sonaba "con banda") |
 
 Total hablado en el reel: 52 palabras (con el audio reusado de 01 y 02 en Q1). Palabras a generar: 46.
 Ojo con el STT: "jugosas" (no "jugos as"), "nueve" (no "mueve"), "COMANDA" (co-MAN-da), "Comentá" (co-men-TÁ).

@@ -11,5 +11,6 @@
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "nota": "Fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 9.2 renders/prev/por && cp renders/prev/por/t-009.20-*.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs (CAM_PORTADA en tres.js: Susana con el dedo levantado y la panera vacía, Nélida, el riel de papelitos al fondo) (r1: en VER=portada Nélida y Mariana se corren a la derecha para que las caras no se encimen; espacio duro entre \"lo\" y \"nuestro\" para que el punto de la ¿ no caiga sobre la N)",
- "sello_top": "300px"
+ "sello_top": "300px",
+ "escala_grande": 0.78
 }

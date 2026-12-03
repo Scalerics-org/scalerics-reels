@@ -438,9 +438,9 @@ function crearCopa() {
 // =====================================================================================================
 const M9 = { x: 0.35, z: 0.1, L: 1.2, D: 0.8, H: 0.74 };
 const ASIENTO = {
-  susana: { x: M9.x - 0.4, z: M9.z - M9.D / 2 - 0.14, giro: 0 },
-  nelida: { x: M9.x + 0.02, z: M9.z - M9.D / 2 - 0.14, giro: 0 },
-  mariana: { x: M9.x + 0.44, z: M9.z - M9.D / 2 - 0.14, giro: 0 },
+  susana: { x: M9.x - 0.45, z: M9.z - M9.D / 2 - 0.14, giro: 0 },
+  nelida: { x: M9.x + 0.12, z: M9.z - M9.D / 2 - 0.14, giro: 0 },
+  mariana: { x: M9.x + 0.55, z: M9.z - M9.D / 2 - 0.14, giro: 0 },
   jimena: { x: M9.x + M9.L / 2 + 0.16, z: M9.z, giro: -Math.PI / 2 },
 };
 const MESA9 = new THREE.Group(); MESA9.position.set(M9.x, 0, M9.z); scene.add(MESA9);
@@ -470,7 +470,7 @@ const LUG9 = {};
     const copa = crearCopa(); copa.position.set(0.15, 0, -0.17); g.add(copa);
     LUG9[k] = g;
   };
-  lug("susana", -0.4, -0.24, Math.PI); lug("nelida", 0.02, -0.24, Math.PI); lug("mariana", 0.44, -0.24, Math.PI); lug("jimena", 0.44, 0, Math.PI / 2);
+  lug("susana", -0.45, -0.24, Math.PI); lug("nelida", 0.12, -0.24, Math.PI); lug("mariana", 0.52, -0.24, Math.PI); lug("jimena", 0.44, 0, Math.PI / 2);
   sombras(SOBRE9);
 }
 // la panera (con pan en P1, vacía desde P3), el sifón y una botella de vino sin etiqueta
@@ -876,7 +876,7 @@ function dibujarCelF(x, W, H, t) {
     const h = i === 0 ? 300 : 128, sel = k > 0;
     x.fillStyle = "#ffffff"; x.strokeStyle = sel ? GD_ : NV3; x.lineWidth = sel ? 9 : 5; x.beginPath(); x.roundRect(24, y, W - 48, h, 26); x.fill(); x.stroke();
     x.fillStyle = NV; x.font = F(900, 60); x.fillText(nom, 50, y + 64);
-    if (st) chipTx(x, st, 300, y + 64, 40, i === 0 ? NV2 : "#d9d7c9", i === 0 ? CR_ : NV);
+    if (st) chipTx(x, st, 345, y + 64, 40, i === 0 ? NV2 : "#d9d7c9", i === 0 ? CR_ : NV);
     // el contador de cantidad
     x.fillStyle = sel ? G_ : "#d9d7c9"; x.beginPath(); x.arc(W - 90, y + 64, 46, 0, 7); x.fill();
     x.fillStyle = NV; x.textAlign = "center"; x.font = F(900, 54); x.fillText(sel ? `× ${k}` : "+", W - 90, y + 66); x.textAlign = "left";
@@ -1022,7 +1022,7 @@ const CLIENTE3 = new THREE.Object3D(); CLIENTE3.position.set(MESAS[5][0], -0.02,
 // de P6 (callbacks).
 // =====================================================================================================
 const CAM0 = (k) => [lerp(0.95, 0.9, k), lerp(2.45, 2.42, k), lerp(2.25, 2.1, k), 0.3, lerp(1.05, 1.07, k), -1.25, 56];
-const MESA_P3 = (k) => [lerp(0.55, 0.52, k), 2.0, lerp(2.1, 1.98, k), 0.4, 1.0, -0.6, 50];
+const MESA_P3 = (k) => [lerp(0.45, 0.42, k), 1.55, lerp(1.8, 1.68, k), -0.15, 1.2, -0.5, 56];
 const RAUL_CU = (k) => [lerp(-0.4, -0.42, k), 1.6, lerp(-1.1, -1.22, k), -0.66, 1.4, -2.62, 40];
 const MOS_P6 = (k) => [lerp(0.32, 0.28, k), lerp(1.34, 1.32, k), lerp(-0.95, -1.02, k), -0.38, 1.12, -2.35, 52];
 const PLANOS = [
@@ -1181,8 +1181,8 @@ function poseFabian(t) {
       if (t >= T.clip - 0.45 && t < T.clip + 0.4) { const k = sg(t, T.clip - 0.45, T.clip - 0.08) * (1 - sg(t, T.clip + 0.1, T.clip + 0.4)); manoA(fabian, p, "D", SLOTW(), k); }
     }
     if (t >= T.p3 && t < T.p4) {
-      const r = recorrido(t, [[T.p3, 1.6, 0.85], [T.s2 - 0.05, 0.8, 0.85], [T.f2 + LEN.f2 + 0.05, 0.8, 0.85], [T.p4, -0.3, 0.9]]);
-      p.x = r.x; p.z = r.z; if (r.anda) { p.paso = 1; p.giro = r.giro; } else p.giro = -1.75;
+      const r = recorrido(t, [[T.p3, -1.5, 0.75], [T.s2 - 0.05, -0.62, -0.02], [T.f2 + LEN.f2 + 0.05, -0.62, -0.02], [T.p4, -1.6, -0.9]]);
+      p.x = r.x; p.z = r.z; if (r.anda) { p.paso = 1; p.giro = r.giro; } else p.giro = 1.35;
     }
     if (t >= T.p5 && t < P1) { const r = recorrido(t, [[T.p5, -1.1, 0.5], [T.f4 - 0.05, F_P5.x, F_P5.z]]); p.x = r.x; p.z = r.z; if (r.anda) { p.paso = 1; p.giro = r.giro; } }
     if (t < T.p2) {   // la birome sobre la hoja: la mano derecha arriba de la libreta, escribiendo
@@ -1198,7 +1198,7 @@ function poseFabian(t) {
       [T.f5 - 0.15, { ...aC(0.0, 0.42), ...CARA.concentrada }, 0.2],
       [T.f5 + 0.35, { ...aC(0.1, -0.05), ...BUENA }, 0.2],
       // Q5: los platos a la mesa 9
-      [T.q5, { x: -0.98, z: 0.02, giro: 1.5, inclina: 0.18, ...aC(0, 0.3), ...CARA.sonrisa, ...PLATOS_P }, 0.01],
+      [T.q5, { x: -1.1, z: 0.02, giro: 1.5, inclina: 0.08, ...aC(0, 0.3), ...CARA.sonrisa, ...PLATOS_P }, 0.01],
       [T.apoya[1] + 0.15, { inclina: 0.06, manoI: [0.29, -0.08, 0.04], manoD: [-0.29, -0.08, 0.04], codoI: [1, -0.3, 0], codoD: [-1, -0.3, 0], ...aC(-0.1, 0.1) }, 0.3],
       [T.f6, { ...aC(-0.1, 0.0), ...BUENA }, 0.15],
     ]);
@@ -1390,8 +1390,8 @@ function renderAt(tIn) {
     if (pa === "P2" && t >= T.rot15) { ponerGlobo(GL.rot15, 540, 1480, ent(T.rot15), null, 1); const [ax, ay] = objPx(RIELG, V3(-0.15, -0.12, 0.03)); ponerGuia(GUIAS[0], 480, 1420, ax, ay, eo(sg(t, T.rot15, T.rot15 + 0.2))); }
     if (pa === "P2b" && t >= T.bajo - 0.05) { ponerGlobo(GL.rotM9, 700, 560, ent(T.bajo - 0.05), null, 1); const [ax, ay] = objPx(COM9, V3(0.02, -0.1, 0)); ponerGuia(GUIAS[0], 690, 650, ax, ay, eo(sg(t, T.bajo - 0.05, T.bajo + 0.15))); }
     if (pa === "P3") {
-      if (t >= T.s2 && t < T.f2) { const [x, y] = bS(); ponerGlobo(GL.s2, 430, y - 300, ent(T.s2), [x, y - 30]); }
-      if (t >= T.f2 && t < T.mira + 0.6) { const [x, y] = bF(); ponerGlobo(GL.f2, 700, y - 260, ent(T.f2), [x, y - 30], 1); }
+      if (t >= T.s2 && t < T.f2) { const [x, y] = bS(); ponerGlobo(GL.s2, 660, y - 300, ent(T.s2), [x, y - 30]); }
+      if (t >= T.f2 && t < T.f2 + LEN.f2 + 0.2) { const [x, y] = bF(); ponerGlobo(GL.f2, 330, y - 280, ent(T.f2), [x, y - 30], 1); }
     }
     if (pa === "P4" && t >= T.s3) { const [x, y] = bS(); ponerGlobo(GL.s2, 540, 380, ent(T.s3), [x, y - 30]); }
     if (pa === "P4b" && t >= T.f3) { const [x, y] = bF(); ponerGlobo(GL.f3, 640, 360, ent(T.f3), [x, y - 30]); }
