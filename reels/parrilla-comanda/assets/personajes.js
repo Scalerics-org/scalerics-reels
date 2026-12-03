@@ -109,6 +109,13 @@ export const ELENCO = {
     pestanas: 0x1a1414, lentes: MARCA.navy, camisa: MARCA.red, mangas: "largas", cuello: null, cuelloBotones: false, cuelloAlto: 0.06,
     labiosPegados: true, pantalon: MARCA.navy2, zapatos: MARCA.navy, panza: 1.0, nariz: 0.05, mejillas: 0xb8644e, labios: 0x8e3f3c,
     alto: 0.97 },
+  // parrilla-comanda (03-12): Susana, la clienta de la mesa 9 (~58, melena corta castaño rojizo con flequillo, sin lentes,
+  // blusa terracota apagado, pantalón navy, aros verdes; abrigo navy con cuello crema que se pone al irse). Cálida, con
+  // ironía tranquila. No es Graciela (otra cara, otro pelo, otra ropa).
+  susana: { nombre: "Susana", piel: PIEL.media, pelo: 0x8a4a2e, peinado: "melena", cejasColor: 0x6a3a24, cejaFina: true,
+    pestanas: 0x1a1414, cuelloFino: true, camisa: 0x9a5a48, mangas: "largas", cuello: null, cuelloBotones: false, cuelloAlto: 0.06,
+    labiosPegados: true, pantalon: MARCA.navy2, zapatos: 0x6b3f2e, panza: 1.04, nariz: 0.052, mejillas: 0xe08a7a, labios: 0xa8484f,
+    aros: MARCA.g, alto: 0.95, campera: { color: MARCA.navy3, cuello: MARCA.cr, cierre: MARCA.cr, abierta: false } },
   // parrilla-no-vuelve (16-11): Raúl, dueño de la parrilla (~52, pelo corto entrecano y barba corta canosa completa,
   // camisa navy claro de manga corta, delantal de parrillero crema gastado con borde verde oscuro; nada de Rubén: Rubén
   // es pelado con bigote y camisa navy3). Fabián, el mozo (~28, jopo negro, camisa blanca con chaleco navy).

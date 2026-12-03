@@ -37,7 +37,7 @@ reusan en Q1 (mismo audio, callback).
   Parte 2 tranquilo, media sonrisa; Q6 limpia la parrilla con el trapo al hombro.
 - **Fabián = `ELENCO.fabian`** (chaleco navy). Libreta + birome en P1; cuatro platos en los brazos en P3 (dos en cada
   mano, uno sobre el antebrazo); sin plato en P5 (manos juntas, sonrisa forzada); celular en la parte 2.
-- **Susana = `ELENCO.clienta`** + tres amigas extras (Nélida, Silvia y Mariana del módulo, sin voz). P5: las cuatro
+- **Susana = `ELENCO.susana`** (nueva, mismo estilo: ~58, melena corta castaña rojiza, blusa bordó apagado, sin lentes) + tres amigas extras (Nélida, Silvia y Mariana del módulo, sin voz). P5: las cuatro
   paradas con `campera` (Susana con abrigo navy y cartera crema al hombro). Siempre amable.
 - **Cliente de la mesa 3** (Q4): un extra del módulo (`crearComensal` o Héctor), burbuja muda "¿Hay entraña?".
 - Walter NO aparece (estuvo en los dos reels de la parrilla).

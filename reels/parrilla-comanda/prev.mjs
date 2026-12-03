@@ -25,11 +25,13 @@ await pg.goto(`http://localhost:${port}/index.html`);
 await pg.waitForFunction(() => !!window.__tresRender, null, { timeout: 120000 });
 fs.mkdirSync(out, { recursive: true });
 for (const f of fs.readdirSync(out)) if (f.endsWith(".png")) fs.unlinkSync(path.join(out, f));
-const lista = ts.split(",").map(Number);
-for (const t of lista) {
-  const dbg = await pg.evaluate(([t, cam]) => { window.__cam = cam ? cam.split(",").map(Number) : undefined; window.__tresRender(t); return window.__tresDbg ? window.__tresDbg(t) : null; }, [t, cam]);
+const items = ts.includes("|") ? ts.split(";").map((e) => e.split("|")) : ts.split(",").map((e) => [e, cam]);
+const lista = items.map((e) => Number(e[0]));
+for (const [ts0, cam1] of items) {
+  const t = Number(ts0), camI = cam1 ?? cam;
+  const dbg = await pg.evaluate(([t, cam]) => { window.__cam = cam ? cam.split(",").map(Number) : undefined; window.__tresRender(t); return window.__tresDbg ? window.__tresDbg(t) : null; }, [t, camI]);
   const b64 = await pg.evaluate(() => document.getElementById("tres").toDataURL("image/png").split(",")[1]);
-  const f = path.join(out, `t-${t.toFixed(2).padStart(6, "0")}.png`);
+  const f = path.join(out, `t-${t.toFixed(2).padStart(6, "0")}-${items.findIndex((e) => e[0] === ts0 && (e[1] ?? cam) === cam1)}.png`);
   fs.writeFileSync(f, Buffer.from(b64, "base64"));
   if (!process.env.FULL) execSync(`ffmpeg -loglevel error -y -i ${f} -vf scale=540:-1 ${f}.s.png && mv ${f}.s.png ${f}`);
   console.log(t, JSON.stringify(dbg));
