@@ -220,7 +220,7 @@ OF.add(escritorio(DESK.x0, DESK.x1, DESK.z0, DESK.z1));
 const mouse = new THREE.Group(); OF.add(mouse);
 {
   const m = mesh(new THREE.SphereGeometry(0.04, 18, 12), M.navy3, 0, 0.012, 0); m.scale.set(0.75, 0.42, 1.15); mouse.add(m);
-  mouse.add(caja(0.004, 0.006, 0.03, M.cr2, 0, 0.03, 0.02, 0.001));
+  mouse.add(caja(0.004, 0.006, 0.022, M.cr2, 0, 0.025, 0.012, 0.001));   // (r3) la rueda metida en el cuerpo (flotaba)
   sombras(mouse);
 }
 const MOUSE0 = V3(-0.3, MESA_Y, 0.84);
@@ -1170,7 +1170,7 @@ function renderAt(tIn) {
   if (pa === "P5i") {
     // la misma planilla: de la celda "YO" a la de abajo, "EL OTRO"
     const k = eio(sg(t, T.p5i, T.p5i + 0.35));
-    const a = vistaMon(V3(-0.027, celdaLocal(1, 4).y - BAJA_INS, 0.0156), 0.9), b = vistaMon(V3(-0.027, celdaLocal(2, 4).y - BAJA_INS, 0.0156), 0.9);   // (r2) monitor arriba: sin franja vacía
+    const a = vistaMon(V3(-0.027, celdaLocal(1, 4).y, 0.0156), 0.9), b = vistaMon(V3(-0.027, celdaLocal(2, 4).y, 0.0156), 0.9);   // (r3) sin BAJA_INS: abajo quedaba escritorio liso
     ponerCam(lerpV(a, b, k), t, true);
   }
   if (pa === "Q1i" || pa === "Q5") {

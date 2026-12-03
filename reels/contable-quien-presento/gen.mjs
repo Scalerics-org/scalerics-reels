@@ -367,7 +367,7 @@ wh(T.q4 - 0.05, -46);
 s("sfx/bsb-ring.wav", T.q4, 0, { desde: 0.5, dur: 0.3, fin: 0.18, techo: -39, hp: 300 });
 voz("f1", T.f1b, -2);
 voz("a6", T.a6, -1);
-wh(T.envio, -48); pop(T.envio + 0.02, -46); noti(T.enviado, -44);
+wh(T.envio, -48); pop(T.envio + 0.02, -46); noti(T.enviado, -41);   // (r3) +3 dB (cae con voz)
 voz("f3", T.f3, -2);
 voz("a7", T.a7, -1);
 wh(T.q4m - 0.03, -52); wh(T.q4w - 0.03, -54); wh(T.q4b - 0.03, -52); tela(T.q4b - 0.25, -48);
