@@ -1176,7 +1176,7 @@ function renderAt(tIn) {
   if (pa === "Q3t") { insertoTab(T.q3t, T.q4); paola.raiz.visible = mica.raiz.visible = false; }
   if (pa === "Q4i") { insertoCel(celG, T.q4i, T.q4b, 0.72); graciela.raiz.visible = false; }
   if (pa === "Q5i") { insertoEtq(etqB, T.q5i, T.q5r, 0.3); mica.raiz.visible = false; paola.raiz.visible = false; mochila.visible = false; }
-  if (pa === "portada") ponerCam([0.95, 1.68, 2.45, 0.2, 1.05, -0.25, 46], t, true);
+  if (pa === "portada") ponerCam([0.5, 1.62, 2.9, 0.42, 1.2, -0.25, 48], t, true);
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
   camera.updateMatrixWorld(true);

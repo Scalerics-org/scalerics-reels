@@ -70,3 +70,11 @@ bsb-marcador (fuentes.md).
   mochila invisible (verde, más atrás, sin girar).
 - Pasada 3 (todo, cada 0,5 s): P4c todavía muy cerca; caja intrusa en P5i (pila del jueves movida); mano de Paola en
   Q5i; Q5b con la burbuja tapando la cara de Mica → cámara más lejos y más alta; manos cortadas en el cierre.
+
+## Render y portada
+- Render `renders/tienda-paysandu.mp4`: 12,2 min (captura 11 min 59 s, 1470 cuadros, 2 workers). Paso 10 (`bash paso10.sh`):
+  `renders/tienda-paysandu-final.mp4`, 49,0 s, -13,95 LUFS, TP -4,9 dBTP. Hoja del final: `renders/hoja-final.png`.
+- Portada: fondo limpio con `VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs
+  1.5 renders/prev/por` → `portada-src/fondo-limpio.png` (Mica escribe la etiqueta, Paola con el celular, los regalos);
+  `node herramientas/portada.mjs tienda-paysandu` (desde la raíz) → `portada.png`: "Lunes, 8:00." / "¿A Paysandú?" / sello
+  TIENDAS ONLINE. El texto roza el mentón de Mica.

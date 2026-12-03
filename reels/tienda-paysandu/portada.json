@@ -1,16 +1,16 @@
 {
- "t": 9.5,
- "chica": "38 envíos a mano.",
+ "t": 1.5,
+ "chica": "Lunes, 8:00.",
  "grande": "¿A Paysandú?",
  "sello": "TIENDAS ONLINE",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
- "zoom": 1.0,
- "foco": "20%",
+ "zoom": 1.08,
+ "foco": "34%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "sello_top": "312px",
  "separacion": 34,
- "nota": "borrador: fondo limpio de P1/P3 (Paola con el celular y Mica con la etiqueta PAYSANDÚ en la mano, la mesa tapada de cajitas de regalo), personajes en la mitad de arriba; la etiqueta legible. t lo afina el constructor"
+ "nota": "fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 1.5 renders/prev/por → portada-src/fondo-limpio.png (Mica escribiendo la etiqueta PAYSANDÚ, Paola con el celular, la mesa tapada de regalos); después node gen.mjs normal"
 }
