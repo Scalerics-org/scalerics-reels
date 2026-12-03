@@ -80,6 +80,12 @@ export const ELENCO = {
   ruben: { nombre: "Rubén", piel: PIEL.media, pelo: PELO.canoso, peinado: "pelado", bigote: PELO.gris, cejasColor: 0x5b5048,
     camisa: MARCA.navy3, mangas: "largas", cuello: MARCA.cr, pantalon: 0x3a3f4a, zapatos: 0x2a2220,
     panza: 1.18, nariz: 0.068, mejillas: 0xd98a78, alto: 1.0 },
+  // Darío, el armador del depósito de Rubén (dist-armado, 03-12; el `operario` de reels/dice-cuarenta, que era mudo):
+  // ~35, piel morena, pelo negro corto, bigote negro, camisa navy3 de manga larga con cuello verde. La gorra navy de
+  // visera verde se la pone tres.js (como en dice-cuarenta). Parpadeo normal: ahora habla (voz Gemini Schedar).
+  dario: { nombre: "Darío", piel: PIEL.morena, pelo: PELO.negro, peinado: "corto", bigote: PELO.negro, cejasColor: 0x1e1a18,
+    camisa: MARCA.navy3, mangas: "largas", cuello: MARCA.g, pantalon: MARCA.navy3, zapatos: 0x2a2220,
+    panza: 1.0, nariz: 0.058, alto: 1.0 },
   // Graciela, la clienta: 65 años, batido de rulos lila-canoso, lentes, cárdigan verde, chismosa de feria.
   clienta: { nombre: "Graciela", piel: PIEL.clara, pelo: PELO.lila, peinado: "rulos", lentes: MARCA.navy2, cejasColor: 0x8a7f8f,
     camisa: MARCA.g, mangas: "largas", cuello: MARCA.cr, pollera: MARCA.navy3, pantalon: null, zapatos: 0x6b3f2e,
