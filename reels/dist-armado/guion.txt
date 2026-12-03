@@ -1,0 +1,52 @@
+[sin narrador Orus: el chiste va en burbujas y en "todo", que cambia de sentido cuatro veces ("¿Está todo?" / "¡Todo, jefe!" → "me llegó todo… Todo aceite." → "Cambiado. Pero todo." → parte 2: "Todo arroz."); el objeto del chiste son dos cajas kraft iguales, ARROZ y ACEITE, en estantes vecinos, y dos pedidos que salen cruzados; la solución va en la interfaz recreada (tablet del armador con pasillo y estante, lector que pita verde o rojo, pedido que no se cierra incompleto, remito exacto en el celular del cliente, panel del dueño); voces por archivo en partes/*.txt, ver partes/voces.md · estimado: ~45,4 s · parte 1 0-20,0 · cartel 20,0-22,4 · parte 2 22,4-41,8 · cierre 41,8-45,4 (parte 2 + cierre = 23,0 s, 51 %)]
+[parte 1 · el problema · 0,0-20,0 s · el depósito de la Distribuidora Rubén, martes temprano]
+[0,0-3,6 · P1 · cuadro 0: arriba, gigante, "DISTRIBUIDORAS" y el chip "Martes, 7:40." · plano general desde el muelle hacia adentro: en primer plano Darío a la carrera empujando la zorra con un pallet a medio armar, un remito en cada mano; al lado, en el piso, dos pallets con cartones escritos a fibra "GRACIELA" y "HÉCTOR"; atrás el camión con la caja abierta y el motor en marcha, el Ruso al volante tocando bocina; arriba, en la baranda de la oficina vidriada, Rubén con el mate · burbuja de Rubén ya asomando]
+RUBEN: Darío, ¿está todo?
+[bocina · Darío sube la última caja sin frenar]
+DARIO: ¡Todo, jefe!
+[3,6-6,4 · P2 · sin voz · travelling rápido detrás de Darío al pasillo 4 · inserto (≥ 60 % del cuadro): dos estantes vecinos con cajas kraft idénticas, etiquetas chicas "ARROZ 10 × 1 kg" (B-2) y "ACEITE 12 × 900 ml" (B-3) · Darío lee los dos remitos a la vez, bocina, y la mano va a las de aceite para el pallet GRACIELA y a las de arroz para el pallet HÉCTOR (el que mira lo ve; Darío no) · rótulo "Arroz y aceite: la misma caja, estante de al lado" · film, los dos pallets suben al camión, la persiana de la caja baja, el camión sale]
+[6,4-10,0 · P3 · chip "Martes, 11:20." · pantalla partida: arriba la rotisería de Graciela (spiedo girando), ella abre una caja con el cúter y saca una botella; abajo Rubén en la oficina vidriada, el celular al oído, el mate]
+GRACIELA: Rubén, me llegó todo.
+[pausa · Graciela levanta la botella frente a la cámara, cara de nada]
+GRACIELA: Todo aceite.
+[Rubén se queda con el mate a medio camino]
+[10,0-14,6 · P4 · el depósito: Rubén bajó la escalera, el celular todavía en la mano · Darío, quieto, con los dos remitos · plano y contraplano]
+RUBEN: Darío. ¿Estaba todo?
+DARIO: Todo, jefe.
+[pausa · Darío mira un remito, mira el otro · primer plano de Darío, honesto, sin culpa]
+DARIO: Cambiado. Pero todo.
+[rótulo con dos flechas que se cruzan: "Arroz de Graciela → a lo de Héctor · Aceite de Héctor → a lo de Graciela" (rojo apagado)]
+[14,6-20,0 · P5 · remate del remate · vibra el celular de Rubén: "SÚPER HÉCTOR" · la vereda de Súper Héctor: Héctor sentado arriba de las diez cajas de arroz apiladas, cordial]
+HECTOR: Rubén, el arroz me lo quedo.
+[Rubén, aliviado, larga el aire · pausa]
+HECTOR: Con descuento.
+[primer plano de Rubén, el mate quieto]
+RUBEN: ¿Descuento de qué?
+HECTOR: De no haberlo pedido.
+[stinger · rótulo (rojo apagado): "Flete de vuelta: $ 4.200 · Nota de crédito a Héctor: 10 % · La mañana de Rubén"]
+NARRADOR: Un sistema de armado más tarde.
+[cartel · 20,0-22,4 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "de armado" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · 22,4-41,8 s]
+[22,4-27,4 · Q1 · chip "Martes, 7:20." · el pasillo 4 · Darío con la tablet en el brazo y el lector en la mano · inserto de la tablet (≥ 60 %): "Pedido 2318 · Rotisería Graciela" · "Arroz 10 × 1 kg · 10 cajas" · "Pasillo 4 · Estante B-2" con el plano del pasillo y B-2 prendido en verde · Darío escanea una caja de B-3: la tablet se pone roja "ACEITE 12 × 900 ml · No es de este pedido · Buscá en B-2" (bip de error)]
+DARIO: El de al lado.
+[escanea las de B-2: bip verde "Arroz ✓ 1 de 10" … "10 de 10 ✓" · rótulo "Cada caja se escanea · si no es, avisa"]
+[27,4-30,4 · Q2 · sin voz · el muelle · el pallet HÉCTOR en la tablet: "Aceite 12 × 900 ml · 9 de 10 · Falta 1 caja" (rojo apagado) y el botón "Cargar al camión" gris con candado · Darío trae la caja que faltaba, bip: "10 de 10 ✓ · Pedido completo" y el botón se prende verde "Cargar ✓" · rótulo "Incompleto no sube al camión"]
+[30,4-33,6 · Q3 · el mismo encuadre del cuadro 0 (callback) · Rubén en la baranda con el mate (el mismo audio)]
+RUBEN: Darío, ¿está todo?
+DARIO: ¡Todo, jefe!
+[Rubén ni lo mira: mira el celular · inserto (≥ 50 %): "Hoy · 22 pedidos · 22 escaneados ✓ · Atrapados antes del camión: 2"]
+RUBEN: Ya lo vi.
+[el camión sale · la persiana baja]
+[33,6-37,0 · Q4 · chip "Martes, 11:20." · la rotisería de Graciela, el mismo encuadre de P3 · su celular (inserto ≥ 50 %): "Distribuidora Rubén · Remito 2318 · Arroz 10 × 1 kg × 10 ✓ · Entregado 10:52" · Graciela abre la caja con el cúter (el mismo audio)]
+GRACIELA: Rubén, me llegó todo.
+[pausa · levanta un paquete de arroz, en el mismo lugar y tamaño de burbuja que "Todo aceite."]
+GRACIELA: Todo arroz.
+[37,0-41,8 · Q5 · vibra el celular de Rubén: "SÚPER HÉCTOR" · la vereda del súper: Héctor con las cajas de aceite y la de arriba con su tilde]
+HECTOR: Rubén, llegó todo. ¿Me hacés descuento?
+RUBEN: ¿Descuento de qué?
+HECTOR: De haberlo pedido.
+[pausa corta · Rubén, con media sonrisa]
+RUBEN: No.
+[corta · en el monitor de la oficina, el panel del mes: "Noviembre · 486 pedidos armados · Errores atrapados antes del camión: 23 · Devoluciones por armado: 0 · Fletes de vuelta: $ 0" (verde)]
+[cierre · 41,8-45,4 · Rubén a cámara en la baranda de la oficina, el depósito ordenado y el camión atrás, el mate en la mano · tarjeta debajo de la cara: "Comentá" / "ARMADO" (en el recuadro verde de selección) / "y te mando cómo funciona para tu distribuidora" · el último segundo, abajo: "Pedidos escaneados caja por caja, antes del camión" / "scalerics.com" en verde]
+RUBEN: Comentá ARMADO y te mando cómo funciona para tu distribuidora.
