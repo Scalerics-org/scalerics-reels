@@ -24,7 +24,7 @@ NARRADOR: Un sistema de vencimientos más tarde.
 [cartel · 19,60-22,20 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "de vencimientos" / "más tarde…" · nunca "Scalerics"]
 [parte 2 · la solución · 22,20-43,00 s]
 [22,20-26,40 · Q1 · chip "Diciembre." · el mismo estudio, el escritorio de Adriana despejado de post-its · el monitor de Adriana (inserto ≥ 60 %): "Vencimientos · Diciembre", una fila por cliente y obligación, cada una con el responsable CON NOMBRE y su inicial en un circulito: "Fernández · IVA · vence 18 · Lucas" / "Fernández · BPS · vence 17 · Belén" · contador arriba "Sin responsable: 3 → 0" mientras Adriana asigna con el mouse (cada asignación con tilde) · rótulo "Cada vencimiento, con nombre"]
-ADRIANA: Fernández: Lucas. El BPS: Belén.
+[r1: la línea de Adriana "Fernández: Lucas. El BPS: Belén." NO va en el reel (largo); Q1 queda con el tablero, los ticks de cada asignación y el contador 3 → 0]
 [26,40-30,40 · Q2 · chip "Día 15, 10:00." · vibra el celular de Lucas sobre su escritorio · inserto: aviso "Fernández · IVA · vence en 3 días · Es tuyo." con botón "Empezar" · Lucas toca: estado "En curso" (ámbar crema) → corte corto → "Presentado ✓ · comprobante adjunto" (verde) · rótulo "Aviso al responsable, unos días antes"]
 LUCAS: Mío.
 [30,40-33,40 · Q3 · sin voz · push-in al monitor de Adriana: el panel del mes · "Diciembre · 72 clientes" · "Presentados 141 ✓" (sube) · "Por vencer 23" (baja) · "Vencidos 0" (verde) · "Sin responsable 0" (verde) · cada fila con su estado: pendiente / en curso / presentado ✓ · rótulo "Nada queda de nadie"]

@@ -595,7 +595,7 @@ function dibujarCel(t) {
     x.fillStyle = "#efeee5"; x.textAlign = "center"; x.font = F(800, 150); x.fillText("10:00", w / 2, 230); x.font = F(800, 60); x.fillText("15 de diciembre", w / 2, 345);
     if (k === 1) {
       x.fillStyle = "#efeee5"; x.strokeStyle = "#5ce611"; x.lineWidth = 10; x.beginPath(); x.roundRect(30, 450, w - 60, 520, 40); x.fill(); x.stroke();
-      x.fillStyle = "#2f7a12"; x.textAlign = "left"; x.font = F(800, 50); x.fillText("Vencimientos del estudio", 62, 516);
+      x.fillStyle = "#2f7a12"; x.textAlign = "left"; x.font = F(800, 46); x.fillText("Vencimientos del estudio", 58, 516);
       x.fillStyle = "#0b1220"; x.font = F(900, 66); x.fillText("Fernández · IVA", 70, 610);
       x.fillStyle = "#3a4256"; x.font = F(800, 62); x.fillText("vence en 3 días", 70, 700);
       x.fillStyle = "#5ce611"; rr(x, 70, 770, 330, 110, 26); x.fillStyle = "#0b1220"; x.font = F(900, 66); x.fillText("Es tuyo.", 96, 828);
@@ -826,7 +826,7 @@ const PLANOS = [
   ["Q2i", T.q2i, null],
   ["Q3", T.q3, null],
   pl2("Q4", T.q4, T.q4m, CAM_P1),
-  pl2("Q4m", T.q4m, T.q4w, (k) => [lerp(0.28, 0.25, k), 1.4, lerp(2.15, 2.05, k), -0.02, 1.12, 0.42, 42]),   // (r1) contraplano más cerrado en "Presentado el quince…"
+  pl2("Q4m", T.q4m, T.q4w, (k) => [lerp(0.42, 0.38, k), 1.42, lerp(2.5, 2.4, k), 0.02, 1.1, 0.42, 42]),   // (r1) contraplano más cerrado en "Presentado el quince…"
   pl2("Q4w", T.q4w, T.q4b, (k) => CAM_P1(0.4 + 0.6 * k)),
   pl2("Q4b", T.q4b, T.q5, CAM_Q4B),
   ["Q5", T.q5, null],
@@ -1031,7 +1031,7 @@ function poseLucas(t) {
     const aB = eio(sg(t, T.p2 - 0.05, T.p2 + 0.25)) * (1 - eio(sg(t, T.p3 - 0.1, T.p3 + 0.2)));
     if (aB > 0) {
       pr.giro = lerp(pr.giro, Math.PI / 2 - 0.55, aB);
-      Object.assign(pr, { ...CARA.neutra, cejas: { alto: 0.4, ang: 0.0 }, boca: { sonrisa: 0.05, abierta: 0, ancho: 0.9 } }, mira(0, 0)); pr.ojos = { abiertos: 1, x: 0, y: 0 };
+      Object.assign(pr, { ...CARA.neutra, cejas: { alto: 0.4, ang: 0.0 }, boca: { sonrisa: 0.05, abierta: 0, ancho: 0.9 } }, mira(-0.32, 0)); pr.ojos = { abiertos: 1, x: 0.45, y: 0 };   // (r1) la cara 3/4 a cámara, los ojos a Belén
       const pa = eio(sg(t, T.l1 - 0.15, T.l1 + 0.1)) * (1 - sg(t, T.b1 + 0.3, T.b1 + 0.6));
       pr.manoD = lerpV(pr.manoD, [-0.1, 0.42, 0.5], pa); pr.codoD = [-1, -0.6, -0.2];
       bocaVoz(pr, t, T.l1, ENV.l1, 0.55);
@@ -1080,7 +1080,7 @@ function poseBelen(t) {
     const aL = eio(sg(t, T.b1 - 0.4, T.b1 - 0.1)) * (1 - eio(sg(t, T.p3 - 0.1, T.p3 + 0.2)));
     if (aL > 0) {
       pr.giro = lerp(pr.giro, -Math.PI / 2 + 0.55, aL);
-      Object.assign(pr, { ...CARA.neutra, cejas: { alto: 0.4, ang: 0.0 }, boca: { sonrisa: 0.05, abierta: 0, ancho: 0.9 } }, mira(0, 0)); pr.ojos = { abiertos: 1, x: 0, y: 0 };
+      Object.assign(pr, { ...CARA.neutra, cejas: { alto: 0.4, ang: 0.0 }, boca: { sonrisa: 0.05, abierta: 0, ancho: 0.9 } }, mira(0.32, 0)); pr.ojos = { abiertos: 1, x: -0.45, y: 0 };
       const pa = eio(sg(t, T.b1 - 0.15, T.b1 + 0.1));
       pr.manoI = lerpV(pr.manoI, [0.1, 0.42, 0.5], pa); pr.codoI = [1, -0.6, -0.2];
       bocaVoz(pr, t, T.b1, ENV.b1, 0.55);
@@ -1130,6 +1130,7 @@ function renderAt(tIn) {
   sillaA.rotation.y = adriana.raiz.rotation.y;
   lucas.poner(poseLucas(t)); sillaL.rotation.y = lucas.raiz.rotation.y; lucas.raiz.visible = pa !== "Q2i";
   belen.poner(poseBelen(t)); sillaB.rotation.y = belen.raiz.rotation.y;
+  if (VERM === "portada") { for (const [per, sil, dx] of [[lucas, sillaL, 0.17], [belen, sillaB, -0.14]]) { per.raiz.position.x += dx; sil.position.x = per.raiz.position.x; } }   // (r1) las dos caras enteras en la portada
   // en Q2 Lucas toca el celular con la derecha
   if (parte2 && t >= T.q2 && t < T.q3) {
     const pr = poseLucas(t); const toca = sg(t, T.empieza - 0.35, T.empieza - 0.1) * (1 - sg(t, T.empieza + 0.15, T.empieza + 0.4));
@@ -1154,7 +1155,7 @@ function renderAt(tIn) {
   if (pa === "P5i") {
     // la misma planilla: de la celda "YO" a la de abajo, "EL OTRO"
     const k = eio(sg(t, T.p5i, T.p5i + 0.35));
-    const a = vistaMon(V3(-0.027, celdaLocal(1, 4).y, 0.0156), 0.9), b = vistaMon(V3(-0.027, celdaLocal(2, 4).y, 0.0156), 0.86);
+    const a = vistaMon(V3(-0.027, celdaLocal(1, 4).y, 0.0156), 0.9), b = vistaMon(V3(-0.02, celdaLocal(2, 4).y, 0.0156), 0.9);
     ponerCam(lerpV(a, b, k), t, true);
   }
   if (pa === "Q1i" || pa === "Q5") {
@@ -1167,11 +1168,11 @@ function renderAt(tIn) {
     ponerCam(lerpV(vistaMon(MON_C(), 1.04), vistaMon(MON_C(), 1.0), k), t, true);
   }
   if (pa === "Q2i") {
-    const { v, up } = vistaPantalla(celL, V3(0, 0, 0.007), V3(0, 0, 1), 0.162 * 1.3, 0.6, 40, 0.012);
+    const { v, up } = vistaPantalla(celL, V3(0, 0, 0.007), V3(0, 0, 1), 0.162 * 1.3, 0.63, 40, 0.0);
     const k = sg(t, T.q2i, T.q3); const v2 = v.slice(); for (let i = 0; i < 3; i++) v2[i] += (v[i] - v[i + 3]) * 0.1 * (1 - k);
     ponerVista(v2, v2, 0, up, up);
   }
-  if (pa === "portada") ponerCam([-1.35, 1.42, 1.75, -1.35, 0.92, -1.0, 52], t, true);
+  if (pa === "portada") ponerCam([-1.35, 1.45, 2.0, -1.35, 0.9, -1.0, 56], t, true);
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
   camera.updateMatrixWorld(true);
@@ -1201,7 +1202,7 @@ function tarjetas(t, pa) {
   if (pa === "P5c" && t >= T.a4 - 0.04) hablar(GL.a4, adriana, ent(T.a4 - 0.04), 1, 0, 300);
   if (pa === "Q1i" && T.a5 > 0 && t >= T.a5 - 0.04) ponerGlobo(t < T.a5 + CORTE.a5 ? GL.a5a : GL.a5b, 540, 300, ent(T.a5 - 0.04), null, 1);
   if (pa === "Q1i" && t >= T.rotNombre) ponerGlobo(ROT.nombre, 540, 1560, ent(T.rotNombre), null, 2);
-  if (pa === "Q2i" && t >= T.l3 - 0.04) ponerGlobo(GL.l3, 540, 250, ent(T.l3 - 0.04), null, 1);
+  if (pa === "Q2i" && t >= T.l3 - 0.04) ponerGlobo(GL.l3, 540, 210, ent(T.l3 - 0.04), null, 1);
   if (pa === "Q2i" && t >= T.rotAviso) ponerGlobo(ROT.aviso, 540, 1590, ent(T.rotAviso), null, 2);
   if (pa === "Q3" && t >= T.rotNada) ponerGlobo(ROT.nadie, 540, 1540, ent(T.rotNada), null, 2);
   if (pa === "Q4" || pa === "Q4m" || pa === "Q4w") {
