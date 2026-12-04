@@ -44,7 +44,7 @@ como porcentaje: es lo que le pasa a Rubén ese diciembre. Ninguna cifra de las 
   pallet": **300 prometidas, 100 en el depósito**.
 - **$ 900 la caja** (precio mayorista del caso, no se muestra suelto): **300 prometidas − 100 entregables = 200 cajas de ventas perdidas = $ 180.000** (en pantalla: "Ventas perdidas: 200 cajas · $ 180.000").
 - Fechas del caso: Héctor 1/12, Graciela 3/12, Marta 9/12, entrega 23/12 7:00; en la parte 2 el aviso salta el 9/12 y
-  el pedido al proveedor "llega el 15".
+  el pedido al proveedor queda "Para el 15" (el sistema no promete cuándo llega).
 - Panel de la parte 2 (ficción del caso): **38 clientes · 1.240 cajas · Listos para entregar: 38 de 38 · Sin sidra: 0**.
 
 ## Lo que se dice del producto
@@ -66,5 +66,7 @@ cajas genéricos (kraft con etiqueta crema; las del otro proveedor, grises lisas
   `whoosh-short.mp3`, `cero.mp3`, `paso-0..4.wav`; música `bgm/pizzicato.wav` y `bgm/pizzicato-lleno.wav`.
 - `assets/sfx/bsb-fibron.wav` (la fibra sobre el cartón: HÉCTOR y MARTA; tramo 0,8-2,65 s): "Whiteboard marker" (#0807),
   BigSoundBank, CC0, https://bigsoundbank.com/whiteboard-marker-s0807.html (de reels/taller-esta-pronto).
+- `assets/sfx/k-cloth_1.wav` (Marta acomoda la bolsa al arrancar P3): Kenney · kenney.nl · CC0 1.0
+  (de reels/contable-consultas).
 - `assets/sfx/bsb-palmada.wav` (la palmada de Héctor en la caja en "¿Te vendo?"; 0,27-0,67 s): "Slaps" (#0597),
   BigSoundBank, CC0, https://bigsoundbank.com/slaps-s0597.html (de reels/dist-cartera).

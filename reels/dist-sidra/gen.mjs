@@ -41,7 +41,7 @@ const CON_H5 = (process.env.CON_H5 ?? "1") === "1";   // (recorte) "Mandame dos 
 // del costado de adelante; arriba a la derecha, el recuadro de la llamada (Héctor en la vereda del súper)
 T.h1 = 0.08; T.r1 = r2(fin("h1") + 0.02);
 T.esc1 = r2(T.r1 - 0.25); T.esc1f = r2(T.r1 + 1.05); T.pega1 = r2(fin("r1") - 0.45);
-T.p2 = r2(fin("r1") + 0.32);   // (r1) el cartón HÉCTOR entero a la vista antes del corte
+T.p2 = r2(fin("r1") + 0.2);   // (r1) el cartón HÉCTOR entero a la vista antes del corte
 // P2 · 3 de diciembre, pantalla partida: arriba Graciela en la rotisería; abajo Nico de espaldas contra el costado
 // izquierdo, el celular al hombro; pega GRACIELA sin darse vuelta
 T.g1 = r2(T.p2 + 0.06); T.n1 = r2(fin("g1") + 0.02); T.pega2 = r2(T.n1 + 0.95);
@@ -50,7 +50,7 @@ T.p3 = r2(fin("n1") + 0.06);
 // suya." como burbuja sin voz) y lo pega · la órbita de 270° (MARTA → HÉCTOR → GRACIELA → liso) y "1 pallet · 100 cajas"
 T.m1 = r2(T.p3 + 0.02); T.mira3 = r2(T.p3 + 0.2); T.d1 = r2(T.p3 + 0.5);
 T.esc3 = r2(T.p3 + 0.5); T.esc3f = r2(T.p3 + 1.05); T.pega3 = r2(T.p3 + 1.18);
-T.orb0 = r2(T.p3 + 1.42); T.orb1 = r2(T.orb0 + 1.85); T.rotUno = r2(T.orb1 - 0.62);   // (r1) órbita con pausa en cada cartón
+T.orb0 = r2(T.p3 + 1.3); T.orb1 = r2(T.orb0 + 2.15); T.rotUno = r2(T.orb1 - 0.6);   // (r2) 0,5 s quieto en cada cartón   // (r1) órbita con pausa en cada cartón
 T.p4 = r2(T.orb1 + 0.4);
 // P4 · 23 de diciembre, 7:00: los tres llegan cada uno por su costado · "Darío, cargá la de Héctor." / "¿Héctor? Es de
 // Marta." / "De Graciela." · la grúa (rótulo "Prometidas: 300 cajas · Hay: 100") · Nico rodea hasta el costado liso ·
@@ -80,7 +80,7 @@ T.q2 = r2(T.rotRes + 1.2);
 // reservo otra." → Reservar a pedido ✓
 T.n4 = r2(T.q2 + 0.12); T.q2i = r2(T.q2 + 0.8);   // (r1) Q2: Nico con el celular, empieza a hablar; Q2i el celular
 T.toca2 = r2(fin("n4") - 0.3); T.ok2 = r2(T.toca2 + 0.3); T.rotVe = r2(T.q2i + 0.1);
-T.q3 = r2(Math.max(fin("n4") + 0.3, T.ok2 + 0.6));
+T.q3 = r2(Math.max(fin("n4") + 0.2, T.ok2 + 0.55));
 // Q3 · 9 de diciembre, el muelle: Darío con la tablet le dice a Marta "De Héctor. De los cuatro lados." señalando la
 // etiqueta · Q3i el celular de Rubén: Faltan 200 → Pedir al proveedor → Pedido ✓ · Llega el 15
 T.m1b = r2(T.q3); T.senala = r2(T.q3 + 0.05); T.d3 = r2(T.q3 + 0.12);
@@ -88,14 +88,14 @@ T.q3i = r2(fin("d3") + 0.05); T.toca3 = r2(T.q3i + 0.8); T.ok3 = r2(T.toca3 + 0.
 T.q4 = r2(T.ok3 + 0.65);
 // Q4 · 23 de diciembre, 7:00 (sin voz): la grúa sobre los tres pallets etiquetados · Q4m el panel de reservas de fiestas
 T.q4m = r2(T.q4 + 0.85); T.cuenta = r2(T.q4m + 0.05);
-T.q5 = r2(T.q4m + 1.85);
+T.q5 = r2(T.q4m + 1.7);
 // Q5 · pantalla partida: arriba Héctor en su vereda (el camión de Rubén estaciona atrás); abajo Rubén en la oficina con el
 // mate (el mismo audio de Héctor) · "Mandame dos cajas." (o el puño arriba, mudo) · Q5i el celular: Pan dulce × 2 ✓
 T.vibra2 = r2(T.q5 - 0.2); T.h2b = r2(T.q5 + 0.08); T.r4 = r2(fin("h2b") + 0.04); T.camion = r2(T.q5 + 0.1);
 if (CON_H5) { T.h5 = r2(fin("r4") + 0.2); T.q5i = r2(fin("h5") + 0.02); } else { T.pulgar = r2(fin("r4") + 0.15); T.q5i = r2(T.pulgar + 0.6); }
-T.toca5 = r2(T.q5i + 0.2);
+T.toca5 = r2(T.q5i + 0.1);
 // C · Rubén a cámara frente a los pallets etiquetados: "Comentá RESERVA y te mando cómo funciona para tu distribuidora."
-T.c = r2(T.q5i + 0.75); T.r5 = r2(T.c + 0.08);
+T.c = r2(T.q5i + 1.15); T.r5 = r2(T.c + 0.08);   // (r2) Pan dulce × 2 ✓ legible
 T.palabra = r2(T.r5 - 0.02);
 const DUR = Math.ceil((Math.ceil((T.r5 + LEN.r5 + 0.12) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.r5 + 1.2, DUR - 1.8));
@@ -334,7 +334,7 @@ deposito(0, T.p2 + 0.02);
 voz("h1", T.h1, -1, tel); voz("r1", T.r1, -1);
 fibra(T.esc1, T.esc1f); cinta(T.pega1);
 // P2: la rotisería arriba, el depósito abajo
-whoosh(T.p2 - 0.04, -46); whoosh(T.p5h - 0.03, -46); whoosh(T.q3 - 0.03, -46); whoosh(T.p4d - 0.03, -48); whoosh(T.p4c - 0.03, -48); rotiseria(T.p2, T.p3); deposito(T.p2, T.p3, -49);
+whoosh(T.p2 - 0.04, -46); whoosh(T.q2 - 0.03, -48); whoosh(T.p5h - 0.03, -46); whoosh(T.q3 - 0.03, -46); whoosh(T.p4d - 0.03, -48); whoosh(T.p4c - 0.03, -48); rotiseria(T.p2, T.p3); deposito(T.p2, T.p3, -49);
 voz("g1", T.g1, -1); voz("n1", T.n1, 0);
 cinta(T.pega2);
 // P3: el muelle, la zorra, Marta, el cartón de Darío y la órbita

@@ -103,3 +103,18 @@ interno (procesar.sh) → 0,40 s antes de "Le queda un costado.". Mezcla: -14 LU
 +25), sin voz máximo -31,0.
 Lo que se hizo y lo que no está en la respuesta al coordinador (por número de informe). Cuadros: renders/snap/r3 (cada 0,5 s)
 y renders/snap/r4 (los cortes retocados), prev r1a-r1d.
+
+## Ronda 2 (04-12)
+**51,97 s · parte 2 + cierre 24,09 s (46,4 %)**. Voces: n4 = `16b-nico-cs` (toma c recortada a -45 dB, atempo 1,08, sin aire;
+STT sin contexto "esa es de Héctor te reservo otra"); h2 = `11d-hector-pegado` (11-hector-a con adeclip y atempo 1,12 hasta
+0,90 s + el "sidra?" de h1 desde 1,80 s, `acrossfade=d=0.012`; STT sin contexto "Rubén y me sidra" en las 9 variantes
+probadas, ninguna "mis"); adeclip en h1, h2 y h3. Mezcla: -14 LUFS, voz-resto mínimo +14,8 LU, sin voz máximo -31,9.
+Arte: la grúa de P4 no dibuja la guirnalda cercana (era lo que atravesaba); P4d desde +x con MARTA detrás de Darío y P4c
+desde -x (pasando la escalera) con GRACIELA detrás de Nico; el cartón GRACIELA entero (el recorte de la escritura medía
+en el espacio sin escalar) y 0,12 m más adentro del costado; órbita 2,15 s con 0,5 s quieto en MARTA, HÉCTOR y GRACIELA;
+el celular de Nico en Q2 en su mano (el gesto del costado liso ya no se aplica fuera de P4); insertos con una mano con
+pulgar y tres dedos (crearManoCel) en lugar del brazo; Q3i y Q5i delante del escritorio (monitor, termo y mate);
+pantalla de Q5i llena ("Sale hoy · 23/12 · En el camión ✓") y 1,15 s; el rótulo "Prometidas" se va 0,08 s antes de la
+burbuja de Nico; P5 arriba más abierto (cartel del súper y cajas grises); la burbuja de "Mandame dos cajas." a la
+izquierda; sin el mate cortado en Q1p. Rótulo "Te avisa el 9, / no el 23" arriba en Q3i. Whoosh en el corte Q1p → Q2.
+Pasadas: renders/snap/s1 (cada 0,5 s) y s2 (cortes retocados), prev r2a-r2c (grúa cuadro a cuadro 16,4-17,2).
