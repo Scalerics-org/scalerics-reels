@@ -41,7 +41,7 @@ GUSTAVO (33,00): No figurás.
 [inserto de 0,6 s: el celular de Mónica: "¿Autorizás a Tito a retirar 12 hierros del 8 a tu cuenta?" · ella toca "No lo reconozco" → en la tablet: "Rechazado · no se cargó a la cuenta" · rótulo "Si no está en la lista, te pregunta"]
 TITO (34,40): Bueno. Pago yo.
 [Tito saca la billetera, sin ofenderse]
-[35,4-39,6 · Q4 · chip "Fin de mes, 18:00." · el encuadre del cuadro 0: Mónica en el mostrador con el celular en la mano, Gustavo atrás · inserto del celular (≥ 60 % del cuadro): "Estado de cuenta · Casa Mónica · Noviembre" · "12/11 · Pepe · 40 portland · $ 20.800 ✓ (foto)" · "18/11 · Tito · 12 hierros · Rechazado" (gris) · "22/11 · Raúl · 3 m³ arena gruesa · $ 7.200 ✓" · "27/11 · Pepe · 2 m³ pedregullo · $ 5.800 ✓" · "Total $ 33.800" · "Reconocidos: 3 de 3" (verde) · botón "Pagar" · rótulo "La cuenta clara, al día"]
+[35,4-39,6 · Q4 · chip "Fin de mes, 18:00." · el encuadre del cuadro 0: Mónica en el mostrador con el celular en la mano, Gustavo atrás · inserto del celular (≥ 60 % del cuadro): "Estado de cuenta · Casa Mónica · Diciembre" · "12/12 · Pepe · 40 portland · $ 20.800 ✓ (foto)" · "18/12 · Tito · 12 hierros · Rechazado" (gris) · "22/12 · Raúl · 3 m³ arena gruesa · $ 7.200 ✓" · "27/12 · Pepe · 2 m³ pedregullo · $ 5.800 ✓" · "Total $ 33.800" · "Reconocidos: 3 de 3" (verde) · rótulo verde "Descontado: $ 0" · botón "Pagar" · rótulo "La cuenta clara, al día"]
 GUSTAVO (36,40): ¿Algo para descontar?
 MÓNICA (37,60): Nada. Ya conozco a Pepe.
 [toca "Pagar" → "Pagado ✓ $ 33.800" · por el portón pasa Pepe con la carretilla y la saluda; Mónica le devuelve el saludo · en el estante de atrás, el cuaderno de retiros cerrado, con la birome colgando del piolín]

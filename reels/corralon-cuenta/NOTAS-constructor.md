@@ -101,3 +101,38 @@ voz: máximo -32,1 LUFS. silencedetect (-50 dB, 0,12 s): ningún silencio. SFX n
 - Q3/Q3b: la tablet tapa el pecho de Tito; "Rechazado" se lee chico en la tablet 3D (grande en Q3c).
 - Pepe a veces lleva una mano a la cabeza al saludar (el saludo de Q2m se lee raro).
 - Sin render ni portada (pedido del coordinador).
+
+## Corrección ronda 1 · 46,0 s
+Planos (s): P1 0 · P1g 1,85 · P1m 2,73 · P2 4,62 · P3 6,52 · P3i 7,57 · P3p 9,03 · P4 9,53 · P5 11,51 · P5p 16,01 · P6 17,11 ·
+P6i 18,13 · cartel 19,13-21,29 · Q1 21,29 · Q1g 24,38 · Q1p 25,03 · Q1t 25,73 · Q1f 26,59 · Q2c 28,52 · Q2m 29,42 · Q2ok
+31,21 (nuevo: "Confirmado ✓" en el celular en su mano) · Q3 31,83 · Q3t 34,83 · Q3c 35,98 · Q3b 36,93 · Q4 38,66 · Q4c
+39,92 · Q4m 40,92 · C 42,7 (CUENTA 42,98). Parte 2 + cierre 24,7 s (54 %).
+- Voces: g6 sin los 0,26 s de aire (`atrim=start=0.22`); g10 retomada (lineas-r2.tsv, 5 tomas g-k: g/h/j "firma acá",
+  i "simanca", k "fimaca"; elegida la j, 0,72 s; el STT no escribe tildes); t14 atempo 1,14 (CORTE 1,4); g19 con 0,12 s
+  de cola y fundido 0,1. Sin escuchar todavía.
+- Mezcla: limitador final a 0,8 (-1,9 dBFS, ataque 3 ms; antes 0,675 aplastaba 5-8 dB), cama +5 dB bajo "Eso es un
+  resorte." para que el corte seco se oiga, whoosh + pop en el corte a Q4, zumbido.wav (gchase, CC0) en lugar de
+  zumbido-largo.wav (borrado). MEDIR: -14,1 LUFS, pico -1,8 dBTP, mediana voz-resto +25,0 LU, mínimo +4,8 LU en 11,5 s
+  (es el arranque de "Buenas.": la ventana toma la voz a -29 subiendo; un cuadro después ya está > 15 LU), sin voz máx
+  -32,2, sin silencios.
+- Arte: carretilla (el giro de los mangos tenía el signo al revés: bajaban a las rodillas; ahora suben a ~0,7 m y la
+  carretilla va 1,55 m adelante: los puños quedan en las manos de Pepe, fuera de las piernas) · P6i: puño con nudillos y
+  pulgar sobre la birome, manga hacia Pepe, piolín que cae a la hoja y va a la espiral, sin la esquina navy suelta,
+  encuadre más cerrado · sin la burbuja "Firmá acá." en P6i · P5: Pepe ya en el portón cuando dice "Buenas.", caminos más
+  separados, cámara más abierta · "…" con cola hacia Mónica (fuera de cuadro) · Pepe gira hacia Gustavo después del corte
+  a P6; Q1 termina con Pepe de frente · saludos con el brazo arriba y afuera (Mónica y Pepe) y Pepe más a un costado en
+  Q4m · INS_O sin los caños del andamio, con la mano de Mónica (palma, dedos a la izquierda, pulgar a la derecha, manga
+  crema) · Q2ok · Q3: tablet sobre el mostrador al costado de Tito, cámara que se acerca, billetera más grande, rótulo
+  "Rechazado: no se cargó a la cuenta" con guía a la tablet en Q3b · cuadro 0: cámara de frente y alta (los dos enteros,
+  el cuaderno al medio, menos mostrador), CORRALONES a 138 px, chip a 70 px · P3p más abierta · P3i con la burbuja abajo ·
+  Q4c: el total y "Reconocidos" recién con los 4 renglones · textos de interfaz a ≥ 44 px de lienzo · "+ Nuevo retiro"
+  y "¿Autorizás a Tito" dentro de su caja.
+- Guion: parte 2 en diciembre (estado de cuenta "Diciembre", 12/12 · 18/12 · 22/12 · 27/12); "Los carga Mónica o su
+  capataz"; camioneta de la obra (pickup crema sin marca) en el patio del corralón y en la obra: la carretilla va y viene
+  a cargarla; Q4c con el rótulo verde "Descontado: $ 0 · La cuenta clara, al día"; "Rechazado" en las tres pantallas;
+  descripcion.txt con "40 bolsas portland · Retiró: Pepe" y "otras cuarenta bolsas"; portada.json sin "nota".
+- Pasadas: prev r1a-r1f; renders/snap/r1a (cada 0,5 s), r1c (cuadro anterior, el del corte y el siguiente a 30 fps en los
+  28 cortes: ninguna burbuja sobrevive al corte), r1d (cada 0,5 s desde 0,25). `check --json`: 0 errores.
+- Sin arreglar: manos de Tito (son las de personajes.js con dedos; de cerca se ven redondas), P2 con el encabezado
+  "Noviembre" justo al borde, P6 con la carretilla navy sobre el frente navy, Q1 al principio Pepe chico en el portón,
+  pizarrón cortado detrás de Gustavo en el cierre, "¡Ah!" y "Tu" a escuchar.

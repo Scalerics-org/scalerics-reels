@@ -46,11 +46,14 @@ Gemini TTS (herramientas/voz.mjs): Gustavo Alnilam, Mónica Laomedeia, Pepe Algi
 Rasalgethi. Ver partes/lineas.tsv.
 
 ## Música y efectos
-Todos reales, ninguno sintetizado. Los que ya estaban en assets/ (música pizzicato, zumbido de tubos, calle, pasos, papel,
+Todos reales, ninguno sintetizado. Los que ya estaban en assets/ (música pizzicato, calle, pasos, papel,
 k-page-turn, tics, birome, tiza, madera, camión bsb-camion, k-bolsa, notificación, vibra, click-soft, cero/ding, pop,
 whoosh, stinger, pájaro, k-cloth, k-tono) vienen de corralon-presupuesto / corralon-portland con su crédito en los
 fuentes.md de esos reels (Freesound CC0, BigSoundBank CC0, Kenney CC0). Nuevos en este reel:
 - `assets/sfx/bsb-carretilla.wav` (la rueda de la carretilla de Pepe; tramo 2,0-9,0 s): "Squeaky wheelbarrow #1"
   (#2516), BigSoundBank, CC0 1.0, https://bigsoundbank.com/squeaky-wheelbarrow-1-s2516.html
+- `assets/sfx/zumbido.wav` (el tono de los tubos del galpón, con pasabajos; reemplaza a zumbido-largo.wav, sin origen
+  anotado): "Room Tone Ambience Medium Control Low Hum", gchase, Freesound, CC0 1.0,
+  https://freesound.org/people/gchase/sounds/144046/ (de reels/anotamelo)
 - `assets/sfx/bsb-foto.wav` (el obturador de la tablet, Q1): "Trigger of camera #1" (#2394), BigSoundBank, CC0 1.0,
   https://bigsoundbank.com/trigger-of-camera-1-s2394.html (copiado de reels/dist-camion)

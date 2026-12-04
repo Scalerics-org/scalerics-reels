@@ -10,6 +10,5 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "BORRADOR (guion). Fondo limpio de P1 (~3,2 s, 'Yo no tengo ningún Pepe.'): Mónica de 3/4 con el dedo en el cuaderno de retiros y Gustavo entero atrás del mostrador, los dos llenando la mitad de arriba, con los ojos abiertos; sin gancho, subtítulos ni burbujas (LIMPIO=1 VER=portada, como corralon-presupuesto). Afinar t y cámara con prev2.mjs y copiar a portada-src/fondo-limpio.png.",
  "sello_top": "330px"
 }
