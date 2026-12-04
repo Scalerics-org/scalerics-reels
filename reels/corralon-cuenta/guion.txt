@@ -1,0 +1,49 @@
+[sin narrador Orus: el chiste va en burbujas (remate en dos tiempos: "Eso es un resorte." / "Te lo descuento." y el remate del remate: Pepe existe, entra pidiendo lo mismo y firma con el mismo resorte), el cuaderno de retiros con la birome atada con piolín y las firmas ilegibles; la solución va en la interfaz recreada (la lista de autorizados de la obra en la tablet, el retiro registrado con foto, el WhatsApp a Mónica con "No lo reconozco", el pedido de autorización rechazado, el estado de cuenta de fin de mes); voces por archivo en partes/*.txt (ver partes/lineas.tsv) · duración real 45,77 s (ronda 2) · parte 1 0-19,29 · cartel 19,29-21,45 · parte 2 21,45-42,86 · cierre 42,86-45,77 (parte 2 + cierre = 24,3 s, 53 %) · los segundos entre corchetes de abajo son los del guion original: los reales, plano por plano, están en NOTAS-constructor.md · (r1) Pepe va y viene con la carretilla a cargar la camioneta de la obra (pickup crema sin marca, en el patio del corralón y en la obra)]
+[parte 1 · el problema · "Materiales Gustavo" (el corralón de corralon-portland, ferreteria-encargo y corralon-presupuesto) · fin de mes, de tarde]
+[0-4,4 · P1 · cuadro 0: "CORRALONES" gigante arriba y el chip "Fin de mes, 18:00." · el mostrador de tarde, luz baja por el portón · Gustavo atrás del mostrador (chaleco acolchado navy, lápiz de carpintero en la oreja) con el CUADERNO DE RETIROS abierto y girado hacia Mónica (espiral, tapas navy gastadas, manchas de polvo de portland, una birome atada con piolín al espiral) · Mónica (campera crema, carpeta de obra bajo el brazo) con el dedo apoyado en un renglón · la burbuja ya asomando]
+MÓNICA (0,15): Gustavo, ¿quién es Pepe?
+GUSTAVO (1,85): Tu peón.
+MÓNICA (2,80): Yo no tengo ningún Pepe.
+[4,4-6,9 · P2 · montaje sin voz · push-in al cuaderno (≥ 70 % del cuadro), Mónica pasa el dedo de renglón en renglón y cada uno se marca con un círculo rojo apagado: "12/11 · 40 bolsas portland · $ 20.800 · Retiró: Pepe" · "18/11 · 12 hierros del 8 · $ 4.560 · Retiró: el del gorrito" · "22/11 · 3 m³ arena gruesa · $ 7.200 · Retiró: ídem" · "27/11 · 2 m³ pedregullo · $ 5.800 · Retiró: el de la camioneta" · cada uno con su garabato de firma · rótulo "Retiros que no reconoce: 4 · $ 38.360" (rojo apagado) · un roce de hoja y un tic por renglón]
+[6,9-9,7 · P3 · plano medio de los dos, el cuaderno entre ellos · Gustavo apoya el dedo en la firma del renglón de Pepe]
+GUSTAVO (7,00): Firmó acá.
+[inserto (≥ 60 % del cuadro): la firma es un garabato en espiral de birome, siete vueltas y una cola · Mónica se agacha a mirarla de cerca]
+MÓNICA (8,10): Eso es un resorte.
+[9,7-10,3 · pausa · los dos mirando el cuaderno · la música baja, solo un camión que pasa por la calle]
+[10,3-11,8 · P4 · remate · primer plano de Gustavo, seco, sin levantar la voz]
+GUSTAVO (10,40): Te lo descuento.
+[tacha con el lápiz de carpintero el total del mes · rótulo "Descontado: $ 38.360" (rojo apagado) · Mónica cierra la carpeta, ofendida, y gira hacia el portón]
+[11,8-16,4 · P5 · remate del remate · contraplano desde atrás del mostrador hacia el portón · Mónica caminando hacia la salida · entra Pepe (peón ~30, casco crema, camisa navy de trabajo, empujando una carretilla vacía) y se cruzan en el portón]
+PEPE (11,95): Buenas. Cuarenta portland, a cuenta de lo de Mónica.
+[Mónica se frena en seco y se da vuelta]
+MÓNICA (14,75): ¿Y vos quién sos?
+PEPE (15,95): Pepe.
+[16,4-18,6 · P6 · Gustavo, por reflejo, le alcanza el cuaderno por el mostrador · Mónica, quieta en el portón, burbuja muda "…"]
+GUSTAVO (16,55): Firmá acá.
+[inserto: Pepe firma: el mismo resorte, debajo del otro · el rótulo "Descontado: $ 38.360" sigue en pantalla · Gustavo mira el rótulo, después a Mónica · stinger (18,40)]
+NARRADOR (18,70): Una cuenta clara más tarde.
+[cartel · 18,6-20,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una cuenta clara" / "más tarde…" (nunca "Scalerics") · toma nueva de Rasalgethi]
+[parte 2 · la solución · el mismo corralón]
+[20,8-26,6 · Q1 · chip "Día 12, 7:30." · el encuadre de P5: Pepe entra por el portón con la carretilla vacía (el mismo audio de P5) · en el mostrador, la tablet en su atril; el cuaderno de retiros no está]
+PEPE (20,95): Buenas. Cuarenta portland, a cuenta de lo de Mónica.
+GUSTAVO (23,70): ¿Nombre?
+PEPE (24,45): Pepe.
+[inserto de la tablet (≥ 60 % del cuadro): "Obra Casa Mónica · Titular: Mónica · Autorizados: Raúl (capataz) ✓ · Pepe (peón) ✓" con sus caritas · rótulo "Cada obra, con su lista de autorizados"]
+GUSTAVO (25,30): Firmá acá.
+[el mismo audio de P6 · Pepe firma en la tablet: el mismo resorte (la firma sigue siendo un resorte) · Gustavo le saca una foto con la tablet a Pepe con la carretilla llena · "Retiro a cuenta registrado ✓ · 40 bolsas portland · $ 20.800 · Obra Casa Mónica · Retiró: Pepe · Foto ✓ · 7:32" · rótulo "Quién, qué y para qué obra"]
+[26,6-30,2 · Q2 · la obra de Mónica (el terreno de corralon-presupuesto: cimientos, primeras hiladas, pila de arena) · Mónica con el casco blanco en la mano · ding · su celular a pantalla llena: "Materiales Gustavo · Retiro a tu cuenta · Pepe · 40 bolsas de portland · $ 20.800 · Obra Casa Mónica · 7:32" con la foto de Pepe y la carretilla · botones "OK" (verde) / "No lo reconozco" · rótulo "Le llega al instante, con foto" · detrás de ella entra Pepe con la carretilla cargada y saluda]
+MÓNICA (28,60): ¡Ah! Ese es Pepe.
+[toca "OK" → "Confirmado ✓"]
+[30,2-35,4 · Q3 · chip "Día 18, 16:10." · el mostrador · Tito (gorro de lana navy, campera crema empolvada) con los codos en el mostrador]
+TITO (30,35): Doce hierros del ocho. A cuenta de lo de Mónica.
+[Gustavo mira la tablet: "Tito · No está en la lista de Obra Casa Mónica" · toca "Pedir autorización"]
+GUSTAVO (33,00): No figurás.
+[inserto de 0,6 s: el celular de Mónica: "¿Autorizás a Tito a retirar 12 hierros del 8 a tu cuenta?" · ella toca "No lo reconozco" → en la tablet: "Rechazado · no se cargó a la cuenta" · rótulo "Si no está en la lista, te pregunta"]
+TITO (34,40): Bueno. Pago yo.
+[Tito saca la billetera, sin ofenderse]
+[35,4-39,6 · Q4 · chip "Fin de mes, 18:00." · el encuadre del cuadro 0: Mónica en el mostrador con el celular en la mano, Gustavo atrás · inserto del celular (≥ 60 % del cuadro): "Estado de cuenta · Casa Mónica · Diciembre" · "12/12 · Pepe · 40 portland · $ 20.800 ✓ (foto)" · "18/12 · Tito · 12 hierros · Rechazado" (gris) · "22/12 · Raúl · 3 m³ arena gruesa · $ 7.200 ✓" · "27/12 · Pepe · 2 m³ pedregullo · $ 5.800 ✓" · "Total $ 33.800" · "Reconocidos: 3 de 3" (verde) · rótulo verde "Descontado: $ 0" · botón "Pagar" · rótulo "La cuenta clara, al día"]
+GUSTAVO (36,40): ¿Algo para descontar?
+MÓNICA (37,60): Nada. Ya conozco a Pepe.
+[toca "Pagar" → "Pagado ✓ $ 33.800" · por el portón pasa Pepe con la carretilla y la saluda; Mónica le devuelve el saludo · en el estante de atrás, el cuaderno de retiros cerrado, con la birome colgando del piolín]
+[cierre · 39,6-43,0 · Gustavo a cámara atrás del mostrador, la tablet en su atril · tarjeta "Comentá" / "CUENTA" (en el recuadro verde) / "y te mando cómo funciona para tu corralón" · línea chica "Cuenta corriente con autorizados y aviso de cada retiro · scalerics.com"]
+GUSTAVO (39,75): Comentá CUENTA y te mando cómo funciona para tu corralón.
