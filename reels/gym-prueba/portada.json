@@ -1,0 +1,14 @@
+{
+ "t": 1.2,
+ "chica": "La de la prueba.",
+ "grande": "¿Flor? ¿Flavia?",
+ "sello": "GIMNASIOS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "28%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "Borrador del guionista: t y fondo_limpio los afina el constructor. Fondo: P1 (~1,2 s) sin GIMNASIOS, chip, burbujas ni logo: Mauro con la toalla al cuello, el celular en la oreja y la planilla CLASE DE PRUEBA en la mano (que se lea el título de la hoja), llenando la mitad de arriba. Alternativa: P4 (~15,5 s), Mauro y Graciela de espaldas en la puerta de vidrio y Flor con la botella ESTUDIO MAURO en la vidriera de enfrente (grande \"¿Y la botella?\" no: va \"¿Flor? ¿Flavia?\")."
+}

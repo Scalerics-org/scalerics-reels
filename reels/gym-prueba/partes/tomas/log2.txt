@@ -1,0 +1,7 @@
+51
+01-mauro-d	2.21	oyó: flor o flor ya
+01-mauro-e	1.79	oyó: flor o flauta
+01-mauro-f	1.93	oyó: flor o flauta
+03-mauro-d	0.48	oyó: perdón
+03-mauro-e	0.38	oyó: brou
+03-mauro-f	0.53	oyó: perdón
