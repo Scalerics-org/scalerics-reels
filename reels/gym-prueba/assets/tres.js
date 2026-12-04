@@ -1300,7 +1300,8 @@ function renderAt(tIn) {
   for (const p of TODOS) p.raiz.updateMatrixWorld(true);
   ponerObjetos(t, pa);
   mauro.cabeza.visible = true; mauro.raiz.visible = pa !== "P1i";   // (r1 M1) en el inserto del renglón no se ve Mauro (la mano era una masa)
-  flor.raiz.visible = pa !== "P2i";   // (r1 M2) la botella baja sola: sin la manopla
+  flor.raiz.visible = pa !== "P2i";
+  for (const a2 of alu) a2.raiz.visible = pa !== "P4c"; vera.raiz.visible = pa !== "P4c"; if (pa === "P4c") KB_ALU.forEach((k) => (k.visible = false));   // (final M1) detrás de Flor asomaban manos de los alumnos   // (r1 M2) la botella baja sola: sin la manopla
   TABIQUE.visible = pa === "P4" || pa === "P4c";
   // ---- cámara ----
   const v = camaraDe(pl, t);

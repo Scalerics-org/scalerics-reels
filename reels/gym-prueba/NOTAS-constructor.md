@@ -184,3 +184,6 @@ Duración igual: 44,87 s.
 - G1: la tablet de Vera solo en Q1 (un comentario se había tragado el `TABLET.visible`).
 - No tocado: el saludo de Vera con "mano abierta": el modelo de mano es puño con índice (no hay mano abierta).
 Mezcla: voz-resto mínimo +12,6 LU, sin voz máximo -31,2. `check`: ok. Cuadros: renders/prev/r3a-r3d y renders/snap/r3.
+
+## Arreglo final (revision-arte-final M1)
+En P4c no se dibujan los alumnos, Vera ni sus kettlebells (asomaban manos detrás de Flor). B3 (dedos alrededor de la botella) no se tocó: el modelo de mano no tiene dedos que rodeen. Revisado cada 0,1 s (renders/prev/fin).
