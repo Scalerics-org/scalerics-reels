@@ -93,3 +93,52 @@ notificación de Q4 NO suena (el chiste).
   plan no está).
 - Q2: "Y alegre." tapa la fila de Medicación (~0,8 s).
 - No se miró a 30 fps alrededor de los cortes ni se renderizó el mp4; portada.json sin fondo limpio todavía. Voces sin escuchar.
+
+## Ronda 1 de corrección (revision-arte-r1, revision-sonido-r1, revision-guion-r1) · 42,9 s
+Parte 1 0-19,94 · cartel 19,94-22,32 · parte 2 + cierre 22,32-42,9 = 20,6 s (48 %; con el cartel 53,5 %) · tarjeta
+"Comentá FICHA" desde 39,83 (~3,1 s), línea chica 40,13.
+Voces (partes/lineas-r2.tsv, partes/15b-fede.txt, partes/11b-vero.txt):
+- Tomas sin clipping (astats: peak < 0 dBFS, flat 0): f1 01-fede-c · f3 03-fede-e nueva (huecos 0,25 + atempo 1,1 → 2,73 s)
+  · i5 05-ines-a · f8 08-fede-g nueva · narrador 10-narrador-b (atempo 1,12 → 2,30 s). i7 sigue siendo 07-ines-a (las b/c
+  el STT las oye "está la ficha").
+- v11 "Eso lo s—": v2 cortada EN SECO a 0,61 s (fundido 0,012): con 0,70-0,74 el STT oía "eso lo sé", a 0,76 "sabe"; a
+  0,61 oye "eso lo". Las tomas nuevas "Eso lo sa—" (11b) decían "sabe" o "eso". Burbuja: "Eso lo sa…".
+- f15 "Bruno… ¡Pollo, no!" (15b-fede-e, huecos 0,25): el STT oye "Bruno pollono" en las cuatro tomas nuevas (junta "pollo
+  no"); "¡Pollo" arranca a 1,03 s (envolvente) → T.pollo = f15 + 1,0 (la burbuja muestra "¡Pollo, no!" ahí).
+- i16 atempo 1,14 (3,26 s), cola 0,15 s.
+Mezcla: música techo -30 (+4 de la cama, tope -31) y duck 0,38 (antes 0,5); cartel -38 (antes -46); se corta en P4 con
+fundido 0,03. Whooshes sacados en P1b, Q1b, Q3v. vibra/notification de Q3i -41/-40. Medido: -14 LUFS, voz ≥ +10,2 LU
+(pareadas), mediana 27,6, sin voz máx -31,7. (El tope -31 por efecto deja la música como mucho +1-2 dB arriba de antes.)
+Tiempos: P2 más corto (da p2+0,45, p2f da+0,35), p3 marca+0,15, f1 0,35, P4 pausa 0,68 (antes 0,75; ≥ 0,6), P4b 0,7, dos
+rótulos en P5, Q4 2,4 s (antes 2,75), cierre arranca guarda+0,5.
+Arte:
+- A1 parpadeo de P4: el cambio de manos de Fede (P4f) arrancaba 0,25 s antes del corte y la ficha (con la cámara pegada)
+  se movía: ahora arranca en el corte.
+- A2 la ficha a la altura del pecho (manos 0,46), agarrada de las esquinas de arriba.
+- A3 Toto gira menos la cabeza (±0,3) y jadea menos (0,15) salvo al ladrar / con el premio; contraplano de Vero más cerrado.
+- A4 el borde del ala era un toro PARADO (ALA.add(...).rotation pisaba la rotación del grupo): ahora acostado en el ala.
+- Sin lentes en el cierre (ni en la cara ni arriba del sombrero).
+- La mancha no se ve antes de P4: P2f encuadra la mitad izquierda de la ficha (Paciente → "Alergias: alégr"), el aro queda
+  a la derecha fuera de cuadro; P4 la revela. "Obs.: muy bueno," (sin "come de todo").
+- P5: rótulos "Consulta: 40 minutos" y "Sala de espera: llena" con guía a la puerta; cámara más atrás para que se vea la
+  sala. Sin "$ 2.800" (Q2: "El estudio del 3 nov: en la ficha ✓").
+- Q5: bolsita ×1,9 con la etiqueta de frente a cámara + rótulo "Premios de pollo" con guía; el premio ×1,8 estirado hacia
+  Toto; cámara más abierta (Fede entero); Toto ofendido (orejas abajo, cejas tristes).
+- Interfaz: chips "Normal ✓"/PDF en su renglón, una fila más (vacunas), receta en renglones de dos líneas (valores 54 px),
+  "Atendido en guardia" entero, subtítulo del chat ajustado, el celular de Inés con el reloj tenue antes de la notificación,
+  "Y alegre." arriba del celular (no tapa filas).
+- Bajas: cartel de la pared oculto, Fede arranca sin la mano en el mentón, roncha sobre el hocico, rótulo de Fede 42 px,
+  giros de cabeza más chicos (lentes de 3/4), Bruno agarra el inalámbrico, el mate agarrado por la calabaza, el celular de
+  Inés en la oreja girado a cámara.
+- (r1, después) P2b/P3b: manos de Fede a 0,36 (pecho, el mentón libre); en P2f/P4 (Fede oculto) la ficha sube a 0,58 para
+  no tocar la mesa (era el plano gris de 15,4: la mesa de acero entre la cámara y la ficha). P2f termina en x -0,058 (entra
+  "alégr" entero). Vero sin parpadeo al hablar en Q3v. Q5: dos globos ("Bruno…" y después "Bruno… ¡Pollo, no!"), Bruno
+  estira el premio hacia Toto (pose en el espacio del cuerpo, sin IK al mundo). P4b: el mate ya bajo al entrar el plano.
+- Pasada r1pasa (renders/snap/r1pasa, cada 0,5 s) y cuadro por cuadro en los 22 cortes (±0,1 s a 30 fps, capa 3D:
+  renders/prev/cortes1/h.png, cortes2/h.png): sin pantallas lisas, sin saltos; check ok, 0 errores.
+- Portada: fondo limpio a 0,4 s con VER=cam:0.02,1.32,2.15,0.05,1.18,-0.6,52 (LIMPIO=1) → portada-src/fondo-limpio.png;
+  `node herramientas/portada.mjs vete-historia` desde la raíz del worktree (usa renders/vete-historia-final.mp4 viejo solo
+  para existir). Fede, Toto hinchado y Vero en la mitad de arriba; "Sábado de guardia." / "¿Es alérgico?" / VETERINARIAS.
+Queda: P5 plano general con los personajes chicos (para que la sala se vea); Fede de 3/4 sigue con el lente lejano
+  "monóculo" en P2b (giros más chicos, no resuelto en personajes.js); murmullo de sala sin SFX; parte 2 + cierre 48 % sin
+  el cartel (53,5 % con).

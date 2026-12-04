@@ -1,5 +1,5 @@
 {
- "t": 1.6,
+ "t": 0.4,
  "chica": "Sábado de guardia.",
  "grande": "¿Es alérgico?",
  "sello": "VETERINARIAS",
@@ -10,5 +10,5 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "BORRADOR del guionista: t y fondo_limpio los afina el constructor. Fondo propuesto: P1 (o Q1 sin el celular), Toto con el hocico hinchado sobre la mesa de acero, Fede con el estetoscopio y Vero sonriendo, los tres llenando la mitad de arriba; capa 3D sola con LIMPIO=1 (como vete-castracion). Alternativa si se ve mejor: la ficha de cartón con la mancha de mate en la mano de Fede (P4) con su cara arriba."
+ "separacion": 40
 }
