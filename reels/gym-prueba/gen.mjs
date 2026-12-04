@@ -245,7 +245,7 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 50px; right: 50px; top: 1080px; padding: 12px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 50px; right: 50px; top: 1110px; padding: 12px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 150px/1.12 "Lexend", sans-serif; letter-spacing: -0.04em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 20px; margin-top: 4px; }
@@ -260,7 +260,7 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
 }
 // la línea chica final: qué es y la web (C2)
 {
-  const id = "s21-cierre", ini = T.cierre, dur = Math.ceil((DUR - T.cierre) * 100) / 100;
+  const id = "s21-cierre", ini = r2(T.c2 - 0.15), dur = Math.ceil((DUR - ini) * 100) / 100;   // (r2 G1) ≥ 1,5 s en pantalla
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
@@ -359,7 +359,7 @@ whoosh(T.q2c - 0.04, -48); pop(T.rotQ2, -46);
 toque(T.toca, -43); s("sfx/whoosh.mp3", T.toca + 0.03, 0, { techo: -48, vel: 1.5, dur: 0.4, fin: 0.1 }); ding(T.reserva + 0.05, -44);
 // Q3 · viernes: la lista, el toque en Llamar, el tono de llamada, "¿Pilar?…", la respuesta (muda) y el tilde
 MUS(T.q3, T.q4, { lp: 2400, techo: -43, fi: 0.2 });
-whoosh(T.q3 - 0.05, -47); pop(T.rotQ3, -46);
+whoosh(T.q3 - 0.05, -48); pop(T.rotQ3, -47);
 toque(T.llamar, -43);
 s("sfx/k-dos-tonos.wav", T.llamar + 0.12, 0, { techo: -45, dur: 0.5, fin: 0.12, lp: 2500 });
 voz("v11", T.v11, -1);

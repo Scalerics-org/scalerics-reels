@@ -152,3 +152,22 @@ Portada hecha: chica "Viernes, 20:10.", grande "¿Flor? ¿Flavia?", sello GIMNAS
 es del coordinador).
 `check --json`: ok. Snapshots cada 0,5 s (renders/snap/r1pasa) y 3 cuadros a 30 fps alrededor de los 20 cortes en la
 capa 3D (renders/prev/cortes).
+
+## Ronda 2 de corrección (04-12, sobre revision-arte-r2 y revision-sonido-guion-r2)
+Duración sin cambios: **44,87 s** (beats como en la ronda 1).
+- N1 "Perdón.": la mano baja el celular delante del pecho (≥ 10 cm bajo el mentón) y Mauro lo mira; el celular queda en
+  la mano, de dorso a cámara, hasta el corte. N2 P4c: cámara cerca, Flor en x 58,82 (el parante del medio a la derecha),
+  botella menos inclinada (~22°) y rótulo "La botella de [Mauro]" con guía a la botella. N3 P4b: 0,68 m entre los dos,
+  la mano IZQUIERDA de Mauro (la de afuera) al pecho, cámara más atrás; en P4 (de espaldas) van a 0,42 m. N4 Q5m: mano
+  izquierda abierta a la altura del hombro, del lado de afuera. N5 Q5: Vera más a la derecha y cámara corrida: Mauro y
+  Graciela en el hueco; cartel ESTUDIO MAURO 2,7 × 0,98 m. N6 Q1 cámara más atrás y más alta; la tablet de frente a la sala
+  con la ficha (pantalla propia `tabFichaT`: la de crearTablet salía negra) y la mano de Vera al costado. N7 la planilla
+  ×1,15 agarrada del borde de abajo, el mate y el termo en el mostrador. N8 P2 más abierto. N9 la botella sin sombra en P2i.
+- BAJAS: N11 sin la mano en la cintura y tarjeta PRUEBA a 1110 px; N12 celular del cierre más chico y más abajo; N13
+  celular de Vera más de frente y cámara más baja; N14 el monitor con una planilla genérica; N15 Q4 un renglón más abajo y
+  "Enero" 54 px; N17 cámara de P4 más alta; N18 Flor no levanta la botella y Vera saluda con la mano abierta; G1 la línea
+  chica entra 0,15 s antes (1,54 s); G3 placeholder ajustado al ancho; S4 whoosh/pop de Q3 −1 dB.
+- No tocado: N10 (primer cuadro de C: en la capa 3D cuadro por cuadro no hay salto), N16 (la botella baja sola en P2i),
+  G2, S1-S3 (voces: escuchar).
+Mezcla: -14,0 LUFS, pico -2,5 dBFS, voz-resto mínimo +12,6 LU, sin voz máximo -31,2. `check`: ok. Pasada cada 0,5 s
+(renders/snap/r2pasa) y 3 cuadros a 30 fps en los 20 cortes (renders/prev/cortes2).
