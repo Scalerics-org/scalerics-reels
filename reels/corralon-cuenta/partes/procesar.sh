@@ -1,26 +1,31 @@
 #!/bin/bash
 # arma las voces finales de assets/voice/ desde las tomas de partes/rec/ (recortadas a -45 dB por medir-tomas.sh)
-# Los audios que se reusan en las dos partes (m1, t3, m5) son UN solo archivo.
+# Los audios que se reusan en las dos partes (p7, p9, g10) son UN solo archivo.
 cd "$(dirname "$0")/.."
 mkdir -p assets/voice partes/tmp
 # corta <entrada> <salida> <a> <b> <silencio> [filtro]: corta el silencio interno [a, b] y deja <silencio> s
 corta() { ffmpeg -loglevel error -y -i $1 -filter_complex "[0]atrim=0:$3,afade=t=out:st=$(printf "%.3f" $(echo "$3-0.03" | bc)):d=0.03,asetpts=PTS-STARTPTS[a];[0]atrim=$4,afade=t=in:st=0:d=0.02,asetpts=PTS-STARTPTS[b];anullsrc=r=48000:cl=mono,atrim=0:$5[s];[a][s][b]concat=n=3:v=0:a=1,${6:-anull}" -ar 48000 -ac 1 $2; }
 hueco() { corta partes/rec/$1.wav assets/voice/$2.wav $3 $4 $5 "$6"; }
 tal() { ffmpeg -loglevel error -y -i partes/rec/$1.wav -af "${3:-anull}" -ar 48000 -ac 1 assets/voice/$2.wav; }
-tal   ${M1:-01-monica-a}    m1 "atempo=1.18"                 # Mónica (Laomedeia) "Gustavo, ¿me pasás presupuesto? Es toda la casa." (P1 y Q1)
-tal   ${G2:-02-gustavo-a}   g2 "atempo=1.08"                 # Gustavo (Alnilam) "Te lo armo para el lunes."
-tal   ${T3:-03-tito-a}      t3 "atempo=1.17"                 # Tito (Enceladus) "Gustavo, ¿la de la casa te compró?" (P3 y Q4)
-tal   ${G4:-04-gustavo-c}   g4 "atempo=1.05"                 # Gustavo "Yo no ando persiguiendo a nadie."
-hueco ${M5:-05-monica-c}    m5 0.80 1.20 0.14 "atempo=1.08"  # Mónica "¡Gustavo! ¡Arrancamos la casa!" (P4 y Q5)
-tal   ${M6:-06-monica-b}    m6 "atempo=1.17"                 # Mónica "El de la otra cuadra me escribió todos los días. ¡Un pesado!"
-tal   ${G7:-07-gustavo-b}   g7 "atempo=1.05"                 # Gustavo "Por lo menos yo no fui pesado." (plano, seco)
-tal   ${M8:-08-monica-c}    m8 "atempo=1.05"                 # Mónica "¡Y gracias por tu presupuesto! Se lo pasé a él."
-tal   ${NAR:-09-narrador-b} narrador "atempo=1.1"            # Rasalgethi "Un seguimiento más tarde."
-tal   ${G10:-10-gustavo-a}  g10                              # Gustavo "Te lo armo ahora."
-tal   ${M11:-11-monica-c}   m11                              # (r2 sin atempo: perdía el "qué") Mónica "¡Ay, qué atentos!"
-hueco ${G12:-12-gustavo-c}  g12 0.42 0.92 0.3 "atempo=1.07"  # Gustavo "Compró. Con un botón."
-hueco ${G13:-13-gustavo-a}  g13 0.55 0.93 0.32 "atempo=1.07" # Gustavo "Ya sé. Es mi camión."
-tal   ${G14:-14-gustavo-b}  g14 "atempo=1.18"                # Gustavo a cámara "Comentá PRESUPUESTO y te mando cómo funciona para tu corralón."
-node ../../herramientas/tiempos.mjs assets/voice/g14.wav partes/14-gustavo.txt assets/voice/palabras-g14.json 2>&1 | grep -i "oyó"
-for k in m1:01-monica m5:05-monica m6:06-monica m8:08-monica g12:12-gustavo g13:13-gustavo; do f=${k%%:*}; t=${k##*:}; echo "$f $(node ../../herramientas/tiempos.mjs assets/voice/$f.wav partes/$t.txt partes/tmp/pal-$f.json 2>&1 | grep -i "oyó")"; done
+tal   ${M1:-01-monica-c}    m1 "atempo=1.05"                 # Mónica (Laomedeia) "Gustavo, ¿quién es Pepe?"
+tal   ${G2:-02-gustavo-e}   g2                               # Gustavo (Alnilam) "Tu peón." (la e se oye "tu" + "peón": silencedetect)
+tal   ${M3:-03-monica-a}    m3 "atempo=1.05"                 # Mónica "Yo no tengo ningún Pepe."
+tal   ${G4:-04-gustavo-c}   g4                               # Gustavo "Firmó acá."
+tal   ${M5:-05-monica-c}    m5                               # Mónica "Eso es un resorte."
+tal   ${G6:-06-gustavo-a}   g6                               # Gustavo "Te lo descuento." (la única que el STT oye entera)
+tal   ${P7:-07-pepe-c}      p7 "atempo=1.06"                 # Pepe (Algieba) "Buenas. Cuarenta portland, a cuenta de lo de Mónica." (P5 y Q1, MISMO archivo)
+tal   ${M8:-08-monica-b}    m8                               # Mónica "¿Y vos quién sos?"
+tal   ${P9:-09-pepe-a}      p9                               # Pepe "Pepe." (P5 y Q1, MISMO archivo)
+tal   ${G10:-10-gustavo-d}  g10                              # Gustavo "Firmá acá." (P6 y Q1, MISMO archivo; retoma lineas-r1.tsv)
+tal   ${NAR:-11-narrador-c} narrador                         # Rasalgethi "Una cuenta clara más tarde."
+tal   ${G12:-12-gustavo-c}  g12                              # Gustavo "¿Nombre?"
+tal   ${M13:-13-monica-c}   m13                              # Mónica "¡Ah! Ese es Pepe."
+tal   ${T14:-14-tito-c}     t14 "atempo=1.08"                # Tito (Enceladus) "Doce hierros del ocho. A cuenta de lo de Mónica."
+tal   ${G15:-15-gustavo-b}  g15                              # Gustavo "No figurás."
+hueco ${T16:-16-tito-b}     t16 0.52 0.90 0.28               # Tito "Bueno. Pago yo." (pausa 0,42 → 0,28)
+tal   ${G17:-17-gustavo-c}  g17                              # Gustavo "¿Algo para descontar?"
+tal   ${M18:-18-monica-b}   m18                              # Mónica "Nada. Ya conozco a Pepe."
+tal   ${G19:-19-gustavo-a}  g19 "atempo=1.04"                # Gustavo a cámara "Comentá CUENTA y te mando cómo funciona para tu corralón."
+node ../../herramientas/tiempos.mjs assets/voice/g19.wav partes/19-gustavo.txt assets/voice/palabras-g19.json 2>&1 | grep -i "oyó"
+for k in m1:01-monica m3:03-monica p7:07-pepe m13:13-monica t14:14-tito t16:16-tito m18:18-monica narrador:11-narrador; do f=${k%%:*}; t=${k##*:}; echo "$f $(node ../../herramientas/tiempos.mjs assets/voice/$f.wav partes/$t.txt partes/tmp/pal-$f.json 2>&1 | grep -i "oyó")"; done
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

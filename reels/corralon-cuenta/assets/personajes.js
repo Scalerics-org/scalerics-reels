@@ -46,6 +46,12 @@ export const ELENCO = {
     pestanas: 0x1a1414, cuelloFino: true, camisa: MARCA.navy3, mangas: "largas", cuello: MARCA.navy3, cuelloBotones: false, cuelloAlto: 0.06,
     campera: { color: MARCA.cr, cuello: MARCA.navy, cierre: MARCA.navy3, abierta: true }, labiosPegados: true, labios: 0xa8484f,
     pantalon: 0x3a4a66, zapatos: MARCA.cr, panza: 0.97, nariz: 0.049, mejillas: 0xd98a7a, aros: MARCA.g, alto: 0.97 },
+  // corralon-cuenta (04-12): Pepe, el peón de la obra de Mónica (~30): piel trigueña, pelo negro corto, camisa navy de
+  // trabajo manga larga, pantalón gris; el casco crema y las rodilleras empolvadas los pone tres.js. Más flaco y más alto
+  // que Tito, sin gorro; cara expresiva (sonrisa grande, cejas que suben).
+  pepe: { nombre: "Pepe", piel: PIEL.trigueña, pelo: PELO.negro, peinado: "corto", cortoMechas: true, cejasColor: 0x1e1814, cejaGruesa: true,
+    camisa: MARCA.navy3, mangas: "largas", cuello: MARCA.navy3, cuelloBotones: true, cuelloAlto: 0.05,
+    pantalon: 0x6b6e75, zapatos: 0x3b2a20, panza: 0.95, nariz: 0.058, mejillas: 0xb8705a, alto: 1.03 },
   // importadora-dolar (26-11): Paola, la dueña de Casa Pao · Importados (de tienda-tenes-stock, ~38): morocha de rodete
   // atrás, buzo canguro verde de marca, jean oscuro, zapatillas crema. Mica, la del depósito (~23): castaño claro de
   // coleta baja, remera navy3 y chaleco crema (el cúter lo cuelga tres.js). Seba, el vendedor de calle de la importadora
