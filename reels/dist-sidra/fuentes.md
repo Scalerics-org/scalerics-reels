@@ -42,10 +42,10 @@ como porcentaje: es lo que le pasa a Rubén ese diciembre. Ninguna cifra de las 
 ## Números del caso (no son estadísticas ni promesas de resultado)
 - Sidra en caja de **6 × 750 ml**, **100 cajas por pallet** (un pallet chico, del caso). Tres clientes pidieron "un
   pallet": **300 prometidas, 100 en el depósito**.
-- **$ 900 la caja** (precio mayorista del caso, no se muestra suelto): **200 cajas sin vender = $ 180.000**.
+- **$ 900 la caja** (precio mayorista del caso, no se muestra suelto): **300 prometidas − 100 entregables = 200 cajas de ventas perdidas = $ 180.000** (en pantalla: "Ventas perdidas: 200 cajas · $ 180.000").
 - Fechas del caso: Héctor 1/12, Graciela 3/12, Marta 9/12, entrega 23/12 7:00; en la parte 2 el aviso salta el 9/12 y
   el pedido al proveedor "llega el 15".
-- Panel de la parte 2 (ficción del caso): **38 clientes · 1.240 cajas · Entregadas a tiempo: 38 de 38 · Sin sidra: 0**.
+- Panel de la parte 2 (ficción del caso): **38 clientes · 1.240 cajas · Listos para entregar: 38 de 38 · Sin sidra: 0**.
 
 ## Lo que se dice del producto
 Que cada pedido anticipado reserva stock con el nombre del cliente; que el que vende ve en el celular cuánto hay

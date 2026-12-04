@@ -21,7 +21,7 @@
       const q = (s) => root.querySelector(s);
       const qa = (s) => Array.from(root.querySelectorAll(s));
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo([q(".marco"), q(".nom")], { scale: 0.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(1.7)", immediateRender: false }, 0);
+      // (r1) sin entrada: el marco está desde el primer cuadro, junto con la cabeza 3D de Héctor
       tl.to([q(".marco"), q(".nom")], { scale: 0.7, opacity: 0, duration: 0.1, ease: "power2.in" }, 2.35);
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;

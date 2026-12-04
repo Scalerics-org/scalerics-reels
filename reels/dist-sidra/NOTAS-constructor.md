@@ -90,3 +90,16 @@ en la órbita (se ocultan desde el costado de HÉCTOR); el marco y el chip de la
 - En la pantalla partida de P2 y Q2 Nico queda chico (plano entero); en P5 abajo Rubén queda grande.
 - Voces sin escuchar: h2 "¿y mi sidra?" (el STT oye "sida" en las 6 tomas), r2, r5 "Comentá".
 - Render final y portada NO hechos.
+
+## Ronda 1 (04-12) · correcciones de revision-arte-r1, revision-sonido-r1 y revision-guion-r1
+**51,83 s · parte 2 + cierre 23,9 s (46,1 %)** · P1 0 · P2 4,38 · P3 8,31 · P3o 9,73 · P4 11,98 · P4d 13,8 · P4c 15,56 ·
+P4g 16,39 · P4n 17,24 · P5 20,1 · P5h 23,2 · cartel 25,84 · Q1 27,93 · Q1i 30,26 · Q1p 32,1 · Q2 33,45 · Q2i 34,25 · Q3 36,37 ·
+Q3i 38,43 · Q4 40,13 · Q4m 40,98 · Q5 42,83 · Q5i 47,78 · C 48,53 · línea chica 50,03.
+Voces nuevas: h2 = `partes/rec/11c-hector-pegado.wav` (el "sidra?" de h1, 1,78 s en adelante, pegado sobre el "sida" de
+11-hector-a en 0,98 s; el STT sin contexto oye "Rubén y me sidra"); r2 = **07b-ruben-b** (retoma con "la de HÉC-tor",
+atempo 1,06; el STT sin contexto oye "Darío carga la de Héctor"; sin aire al principio); n4 = 16b-nico-b recortada a
+-60 dB (`16b-nico-bs`: el STT ahora oye "esa es de Héctor te reservo otra"); n3 con 0,25 s más de aire en el hueco
+interno (procesar.sh) → 0,40 s antes de "Le queda un costado.". Mezcla: -14 LUFS, voz-resto mínimo +7,3 LU (mediana
++25), sin voz máximo -31,0.
+Lo que se hizo y lo que no está en la respuesta al coordinador (por número de informe). Cuadros: renders/snap/r3 (cada 0,5 s)
+y renders/snap/r4 (los cortes retocados), prev r1a-r1d.
