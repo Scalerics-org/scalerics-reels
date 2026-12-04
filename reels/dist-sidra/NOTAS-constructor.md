@@ -144,3 +144,7 @@ Q5 41,69 (h5 45,5) · Q5i 46,53 · C 47,68 (tarjeta 47,71, línea chica 48,97; c
   "s" de h2: STT sin contexto sobre la voz sola da "sidra" con el empalme actual y "fibra/libra" recortando 30-40 ms → sin
   cambio. r5 "Comentá" sigue sonando "Comenta" al STT.
 - check: ok, 0 hallazgos. Render final NO hecho (lo hace el coordinador: render + `bash paso10.sh`).
+- **Retoque final (revision-arte-final.md):** P5 arriba con la cámara mirando más alto (mira y 1,75 → 2,1; Héctor más abajo
+  en su mitad) y las burbujas h2/h3 más arriba (minY 130, sobre 30): la cola queda en la boina y se ve la cara entera
+  (renders/snap/fin). Q5: el mate del escritorio (`mateM`) se oculta en Q5 (Rubén tiene el suyo en la mano); en Q3i y Q5i
+  sigue. Q1i "Héctor. Es tuyo." sin cambio (subirla pisaba el chip "1 de diciembre."). Sin cambios de audio; check ok, 0 errores (solo warnings e info).

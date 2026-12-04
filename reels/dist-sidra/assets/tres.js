@@ -238,7 +238,7 @@ const paredM = mat(C.cr, 0.9);
   for (let k = 0; k < 2; k++) { const g = new THREE.Group(); g.position.set(k * 0.03, k * 0.05, -k * 0.02); g.rotation.y = k * 0.18; talon.add(g); g.add(caja(0.17, 0.035, 0.23, mat(0xefeee5, 0.85), 0, 0.02, 0, 0.004)); g.add(caja(0.172, 0.006, 0.232, mat(0xd99a94, 0.8), 0, 0.006, 0, 0.002)); g.add(caja(0.175, 0.01, 0.235, M.navy, 0, 0.042, 0, 0.004)); }
   // el termo (crema y navy) y el mate
   termo = crearTermo(); termo.scale.setScalar(1.15); OF.add(termo);
-  mateM = crearMate(); mateM.scale.setScalar(1.1); OF.add(mateM);
+  mateM = crearMate(); mateM.scale.setScalar(1.1); OF.add(mateM);   // (final) se oculta cuando Rubén tiene el mate en la mano
   termo.position.set(0.62, DESK.y, -1.05); mateM.position.set(0.35, DESK.y, -0.92);   // (r2) en el escritorio (fondo de los insertos de la oficina)
   // EL CALENDARIO DE PARED de hojas grandes (el clavo, la tapa navy "NOVIEMBRE", las hojas con el número)
   const cal = new THREE.Group(); cal.position.set(CALE.x, CALE.y, PARED + 0.01); OF.add(cal);
@@ -1401,7 +1401,7 @@ const CAM_G0 = [SID.x - 0.4, Y + 2.1, SID.z + 3.4, SID.x, Y + 0.9, SID.z, 52];
 const CAM_GRUA = [SID.x - 1.45, Y + 4.6, SID.z + 2.05, SID.x - 0.1, Y + 0.6, SID.z - 0.05, 54];
 const CAM_P4N = (k) => [SID.x - lerp(0.35, 0.4, k), Y + 1.5, SID.z - lerp(3.3, 2.95, k), SID.x - 0.55, Y + 1.2, SID.z - 0.7, 46];
 const CAM_P4R = (k) => [RUB4.x + 0.28, Y + 1.6, RUB4.z + lerp(1.95, 1.8, k), RUB4.x, Y + 1.45, RUB4.z, 40];
-const CAM_H = (k) => [HEC_S.x + lerp(0.45, 0.4, k), 1.45, lerp(1.6, 1.45, k), HEC_S.x + 0.2, 1.75, HEC_S.z, 54];
+const CAM_H = (k) => [HEC_S.x + lerp(0.45, 0.4, k), 1.45, lerp(1.6, 1.45, k), HEC_S.x + 0.2, 2.1, HEC_S.z, 54];   // (final) más abierta y mirando más alto: Héctor más abajo, la burbuja arriba no le tapa la cara
 const CAM_H2 = (k) => [HEC_S.x + lerp(0.6, 0.5, k), 1.5, lerp(1.6, 1.35, k), HEC_S.x + 0.28, 1.35, HEC_S.z, 44];
 const CAM_RUB5 = (k) => [RUB4.x + 0.45, Y + 1.65, RUB4.z + lerp(1.75, 1.6, k), RUB4.x - 0.08, Y + 1.6, RUB4.z, 42];
 const CAM_Q1P = (k) => [SID.x + lerp(1.75, 1.6, k), Y + 1.5, SID.z + lerp(2.4, 2.2, k), SID.x + 0.02, Y + 0.95, SID.z + 0.05, 48];
@@ -1655,6 +1655,7 @@ function renderAt(tIn) {
   manoCelR.visible = manoCelN.visible = false;
   for (const h of hojas) h.visible = h.userData.n === 23 ? t >= T.q4 : true;
   { const [hh, mm] = t >= T.q4 && t < T.q5 ? [7, 0] : [11, 20]; agujaH.rotation.z = -((hh + mm / 60) / 12) * Math.PI * 2; agujaM.rotation.z = -(mm / 60) * Math.PI * 2; }   // (r3) Q4/Q4m: 23 de diciembre, 7:00
+  mateM.visible = pa !== "Q5";   // (final) en Q5 Rubén tiene el mate en la mano: sin el duplicado en el escritorio
   if (GUIR_CERCA) GUIR_CERCA.visible = pa !== "Q4" && pa !== "P4g";
   dibujarCelR(t); dibujarCelN(t); dibujarCelG(); dibujarCelH(); dibujarTab(); dibujarMon(t);
   for (const [i, b] of spiedoBarras.entries()) b.rotation.x = t * 1.6 + i * 0.9;
@@ -1818,7 +1819,7 @@ function renderAt(tIn) {
       PROY = [camA, 0];
       if (pa === "P2") di("g1", graciela, T.g1, T.p3, 1, 0, 230, 930);
       if (pa === "Q2") di("g1b", graciela, T.g1b, T.q2i, 1, 0, 230, 930);
-      if (pa === "P5") { di("h2", hector, T.h2, T.h3 - 0.04, 1, 120, 200, 930, 70); di("h3", hector, T.h3, T.p5h, 1, 120, 200, 930, 70); }   // (r1) al costado de la cabeza
+      if (pa === "P5") { di("h2", hector, T.h2, T.h3 - 0.04, 1, 120, 130, 930, 30); di("h3", hector, T.h3, T.p5h, 1, 120, 130, 930, 30); }   // (r1) al costado de la cabeza
       if (pa === "Q5") { di("h2b", hector, T.h2b, T.r4 - 0.04, 1, 0, 230, 930); if (T.h5) di("h5", hector, T.h5, T.q5i, 1, -300, 230, 930, -60); }
       PROY = [camB, 1];
       if (pa === "P2") di("n1", nico, T.n1, T.p3, 1, 0, 990);
