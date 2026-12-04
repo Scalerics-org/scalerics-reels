@@ -11,4 +11,4 @@ Elenco y voces de siempre: **Rubén = Algenib**, **Héctor = Sadaltager**, **Nic
 - Remate: `10-nico` (pausa ≥ 0,5 s antes). Remate del remate: `14-hector` (pausa ≥ 0,5 s después de `13-hector`).
 - `20-ruben` va con "reserva" en minúscula en el .txt; en pantalla, RESERVA en mayúsculas en el recuadro verde.
 - Ojo con el STT: "sidra" (no "cidra"/"siempre"), "Darío" (no "diario"), "apartás", "costado", "pan dulce", "reserva".
-- Hablado en el reel: ~84 palabras con los audios repetidos; a generar: ~70.
+- Hablado en el reel: ~122 palabras con los audios repetidos (a generar: 100). Está en el techo de CLAUDE.md (~120 con diálogos): si la voz real pasa de 45 s, acortar primero `16-nico` a "Esa es de Héctor. Te reservo otra." y `13-hector` a "Conseguí en otro lado.".
