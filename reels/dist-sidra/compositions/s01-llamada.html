@@ -1,0 +1,30 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Lexend"; font-weight: 100 900; font-display: block; src: url("assets/fonts/Lexend-var.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+    [data-composition-id="s01-llamada"] .esc { position: absolute; inset: 0; }
+    [data-composition-id="s01-llamada"] .marco { position: absolute; left: 601px; top: 431px; width: 438px; height: 438px; border-radius: 34px; border: 9px solid #efeee5; box-shadow: 12px 14px 0 rgba(3,6,12,0.6), inset 0 0 0 3px #0b1220; }
+    [data-composition-id="s01-llamada"] .nom { position: absolute; left: 630px; top: 820px; padding: 10px 22px 14px; border-radius: 18px; background: #0b1220; border: 5px solid #5ce611; font: 800 44px/1 "Lexend", sans-serif; color: #efeee5; white-space: nowrap; }
+    [data-composition-id="s01-llamada"] .chip { position: absolute; left: 44px; padding: 14px 30px 18px; border-radius: 22px; background: #0b1220; border: 6px solid #efeee5; font: 900 62px/1 "Lexend", sans-serif; color: #efeee5; letter-spacing: -0.01em; box-shadow: 10px 12px 0 rgba(3,6,12,0.55); white-space: nowrap; }
+    [data-composition-id="s01-llamada"] .chip { top: 96px; }
+  </style>
+  <div id="root" data-composition-id="s01-llamada" data-width="1080" data-height="1920" data-duration="2.45">
+    <div id="s01-llamada-esc" class="esc clip" data-start="0" data-duration="2.45" data-track-index="0">
+      <div class="marco"></div><div class="nom">Súper Héctor</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s01-llamada";
+      const root = document.querySelector('[data-composition-id="' + ID + '"]');
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => Array.from(root.querySelectorAll(s));
+      const tl = gsap.timeline({ paused: true });
+      // (r1) sin entrada: el marco está desde el primer cuadro, junto con la cabeza 3D de Héctor
+      tl.to([q(".marco"), q(".nom")], { scale: 0.7, opacity: 0, duration: 0.1, ease: "power2.in" }, 2.35);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
