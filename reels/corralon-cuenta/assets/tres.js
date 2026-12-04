@@ -881,7 +881,7 @@ function dibujarAviso(x, W, H, { llega = 1, ok = 0 }) {
   x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 46); x.fillText("Retiro a tu cuenta", X + 46, Y + 61);
   x.save(); x.beginPath(); x.roundRect(X + 20, Y + 120, w - 40, 380, 20); x.clip(); x.drawImage(AVATAR.foto, X + 20, Y + 120, w - 40, (w - 40) * 0.75); x.restore();
   x.fillStyle = "#0b1220"; x.font = F(900, 54); x.fillText("Retiró: Pepe", X + 30, Y + 560);
-  x.fillStyle = "#3a4256"; x.font = F(800, 44); x.fillText("40 bolsas de portland", X + 30, Y + 626); x.fillText("$ 20.800 · Obra Casa Mónica", X + 30, Y + 684);
+  x.fillStyle = "#3a4256"; x.font = F(800, 44); x.fillText("40 bolsas de portland", X + 30, Y + 626); x.fillText("$ 20.800 · Casa Mónica", X + 30, Y + 684);
   if (ok) {
     x.fillStyle = "#5ce611"; x.strokeStyle = "#0b1220"; x.lineWidth = 7; x.beginPath(); x.roundRect(X + 20, Y + 740, w - 40, 160, 34); x.fill(); x.stroke();
     x.fillStyle = "#0b1220"; x.font = F(900, 62); x.fillText("Confirmado", X + 60, Y + 822); tilde(x, X + 60 + x.measureText("Confirmado").width + 56, Y + 822, 56, "#0b1220", 14);
@@ -899,8 +899,8 @@ function dibujarAutoriza(x, W, H, { pulsa = 0, no = 0 }) {
   x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(X, Y, w, 900, [8, 34, 34, 34]); x.fill(); x.stroke();
   avatar(x, AVATAR.tito, X + 110, Y + 120, 76);
   x.fillStyle = "#0b1220"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 52); x.fillText("¿Autorizás a Tito", X + 210, Y + 92); x.fillText("a retirar?", X + 210, Y + 152);
-  x.fillStyle = "#3a4256"; x.font = F(800, 46); x.fillText("12 hierros del 8 · $ 4.560", X + 30, Y + 270); x.fillText("A tu cuenta: Obra Casa Mónica", X + 30, Y + 330);
-  x.fillStyle = "#6b7080"; x.font = F(700, 40); x.fillText("No está en tu lista de autorizados", X + 30, Y + 400);
+  x.fillStyle = "#3a4256"; x.font = F(800, 46); x.fillText("12 hierros del 8 · $ 4.560", X + 30, Y + 270); x.fillText("A tu cuenta: Casa Mónica", X + 30, Y + 330);
+  x.fillStyle = "#6b7080"; x.font = F(700, 40); x.fillText("No está en tu lista", X + 30, Y + 400);
   if (no) {
     x.fillStyle = "#d9d7c9"; x.strokeStyle = "#8a8f98"; x.lineWidth = 7; x.beginPath(); x.roundRect(X + 20, Y + 470, w - 40, 260, 34); x.fill(); x.stroke();
     x.fillStyle = "#3a4256"; x.font = F(900, 62); x.fillText("No autorizado", X + 60, Y + 560); x.font = F(800, 46); x.fillText("No se carga a tu cuenta", X + 60, Y + 650);
@@ -921,8 +921,8 @@ function dibujarEstado(x, W, H, { n = 4, pulsa = 0, pagado = 0 }) {
     x.fillStyle = ok ? "#ffffff" : "#e3e0d2"; x.strokeStyle = ok ? "#b4b2a3" : "#c9c6bb"; x.lineWidth = 4; x.beginPath(); x.roundRect(22, y, W - 44, 160, 24); x.fill(); x.stroke();
     avatar(x, cv, 92, y + 80, 50);
     x.fillStyle = ok ? "#0b1220" : "#6b7080"; x.textAlign = "left"; x.font = F(900, 46); x.fillText(`${f} · ${q}`, 162, y + 52); x.font = F(700, 42); x.fillStyle = ok ? "#3a4256" : "#6b7080"; x.fillText(m, 164, y + 112);
-    x.textAlign = "right"; x.font = F(900, ok ? 44 : 40); x.fillStyle = ok ? "#0b1220" : "#6b7080"; x.fillText(pe, W - (ok ? 92 : 44), y + 52);
-    if (ok) { x.fillStyle = "#3fa60a"; x.beginPath(); x.arc(W - 62, y + 112, 26, 0, 7); x.fill(); tilde(x, W - 62, y + 113, 30, "#0b1220", 8); }
+    x.textAlign = "right"; x.font = F(900, ok ? 46 : 42); x.fillStyle = ok ? "#0b1220" : "#6b7080"; x.fillText(pe, W - 46, y + 112);
+    if (ok) { x.fillStyle = "#3fa60a"; x.beginPath(); x.arc(W - 72, y + 50, 26, 0, 7); x.fill(); tilde(x, W - 72, y + 51, 30, "#0b1220", 8); }
   });
   x.fillStyle = "#16243d"; rr(x, 22, 930, W - 44, 130, 26);
   x.fillStyle = "#efeee5"; x.textAlign = "left"; x.font = F(800, 50); x.fillText("Total", 56, 996); x.fillStyle = "#5ce611"; x.textAlign = "right"; x.font = F(900, 70); x.fillText("$ 33.800", W - 56, 996);
@@ -1064,9 +1064,9 @@ function sobreCuaderno(px, py, alto, atras, fov, cua) {
   return [c.x + r.x * atras, c.y + alto, c.z + r.z * atras, c.x, c.y, c.z, fov];
 }
 // encuadres (px, py, pz, mx, my, mz, fov) · k: 0 → 1 a lo largo del plano (push-in suave)
-const CA = (k) => L2([-1.3, 1.82, 3.6, -0.1, 1.22, -0.1, 44], [-1.25, 1.8, 3.45, -0.1, 1.22, -0.1, 43], k);   // el cuadro 0 (P1, Q4)
+const CA = (k) => L2([-1.25, 2.3, 3.3, -0.1, 1.08, -0.1, 44], [-1.2, 2.26, 3.15, -0.1, 1.08, -0.1, 43], k);   // el cuadro 0 (P1, Q4)
 const CG = (k) => L2([-0.05, 1.55, 1.15, -0.55, 1.42, -0.6, 44], [-0.07, 1.55, 1.05, -0.55, 1.43, -0.6, 42], k);   // Gustavo (P1g)
-const CM = (k) => L2([-0.15, 1.58, -0.8, 0.35, 1.42, 0.62, 38], [-0.13, 1.58, -0.72, 0.35, 1.42, 0.62, 36], k);   // Mónica desde el lado de Gustavo (P1m)
+const CM = (k) => L2([-0.42, 1.62, -1.4, 0.38, 1.38, 0.62, 42], [-0.4, 1.62, -1.3, 0.38, 1.38, 0.62, 40], k);   // Mónica desde el lado de Gustavo (P1m)
 const CP2 = (k) => { const a = sobreCuaderno(1280, lerp(700, 800, eio(k)), lerp(1.45, 1.32, eio(k)), 0.16, 40, CUA_A); return a; };   // cenital, baja por los renglones
 const CP3 = (k) => L2([0.0, 1.62, 2.0, -0.1, 1.15, -0.1, 44], [0.0, 1.6, 1.88, -0.1, 1.15, -0.1, 43], k);   // los dos y el cuaderno
 const CP3i = (k) => sobreCuaderno(2265, 420, lerp(0.36, 0.31, eo(k)), 0.06, 40, CUA_A);   // la firma resorte
@@ -1078,9 +1078,9 @@ const CP6i = (k) => sobreCuaderno(2150, FILA5_Y - 60, lerp(0.95, 0.85, eo(k)), 0
 const CQ1g = (k) => L2([1.6, 1.6, 2.4, 0.2, 1.25, -0.1, 46], [1.55, 1.6, 2.3, 0.2, 1.25, -0.1, 45], k);   // Gustavo y Pepe, la tablet
 const MT = { x: XC + 0.6, z: 12.0 };   // Mónica en su terreno (Q2m)
 const CQ2m = (k) => L2([XC + 0.4, 1.5, 9.3, XC + 0.75, 1.3, 12.2, 44], [XC + 0.4, 1.5, 9.45, XC + 0.75, 1.3, 12.2, 43], k);
-const CQ1 = (k) => L2([1.6, 1.62, 2.8, 2.05, 1.1, -2.0, 46], [1.55, 1.6, 2.65, 1.9, 1.1, -1.8, 45], k);   // Q1 · por el portón entra Pepe
+const CQ1 = (k) => L2([1.6, 1.62, 2.8, 2.05, 1.1, -2.0, 46], [1.75, 1.7, 3.3, 1.0, 1.15, 0.0, 48], k);   // Q1 · por el portón entra Pepe
 const CP5p = (k) => L2([1.95, 1.62, -1.95, 0.98, 1.4, 0.52, 34], [1.92, 1.62, -1.85, 0.98, 1.41, 0.52, 33], k);   // "Pepe." desde el lado de Mónica
-const CQ1p = (k) => L2([-0.45, 1.6, -0.95, 0.98, 1.4, 0.52, 34], [-0.42, 1.6, -0.88, 0.98, 1.41, 0.52, 32], k);   // Pepe de frente ("Pepe." en Q1), desde el lado de Gustavo
+const CQ1p = (k) => L2([-0.5, 1.6, -1.05, 0.98, 1.4, 0.52, 40], [-0.47, 1.6, -0.98, 0.98, 1.41, 0.52, 38], k);   // Pepe de frente ("Pepe." en Q1), desde el lado de Gustavo
 const CT = (k) => L2([0.25, 1.5, -1.3, -0.6, 1.38, 0.72, 44], [0.23, 1.5, -1.22, -0.6, 1.38, 0.72, 43], k);   // Tito desde el lado de Gustavo (Q3)
 const CT2 = (k) => L2([0.05, 1.46, -1.25, -0.55, 1.24, 0.72, 46], [0.04, 1.46, -1.18, -0.55, 1.26, 0.72, 45], k);   // Tito y la tablet "Rechazado" (Q3b)
 const CQ4m = (k) => L2([-1.35, 1.6, 2.7, 1.0, 1.3, -0.7, 44], [-1.3, 1.6, 2.6, 1.0, 1.3, -0.7, 43], k);   // Mónica, el portón detrás
@@ -1219,9 +1219,9 @@ function poseMonica(t) {
   }
   if (!p2) {
     // P5-P6 · se va hacia el portón; se frena al oír "lo de Mónica" y se da vuelta: "¿Y vos quién sos?"; queda muda
-    const u = sg(t, T.p5 - 0.25, T.p7 + 2.3);
-    const c = camino([MO_A, MO_B, MO_C], eio(u) * 0.15 + u * 0.85);
-    const hP = Math.atan2(PE_C.x - c.x, PE_C.z - c.z);
+    const u = sg(t, T.p5 - 0.25, T.p7 + 1.5);
+    const c = camino([MO_A, MO_B, MO_C, { x: 1.2, z: -2.0 }], eio(u) * 0.15 + u * 0.85);
+    const hP = Math.atan2(PE_C.x - c.x, PE_C.z - c.z) ;
     const p = poseEn(t, [
       [0, { x: c.x, z: c.z, giro: c.dir, ...aC(0, 0.0), ...OFENDIDA, ...BRAZOS.costado }],
       [T.p7 + 2.55, { giro: hP + 0.3, ...aC(-0.3, -0.02), ...CARA.sorpresa, boca: { sonrisa: -0.2, abierta: 0.1, ancho: 0.8 } }, 0.3],
@@ -1255,15 +1255,15 @@ function poseMonica(t) {
 // ---- Pepe ----
 function posePepe(t) {
   const p2 = t >= P2;
-  const enGalpon = (!p2 && t >= T.p5 - 0.6) || (p2 && t < T.q2);
+  const enGalpon = (!p2 && t >= T.p5 - 0.2) || (p2 && t < T.q2);
   if (enGalpon) {
     // entra con la carretilla vacía: portón → punta del mostrador; habla; suelta la carretilla; firma (P6i)
-    const t0 = p2 ? P2 - 1.1 : T.p5 - 0.6, t1 = p2 ? T.p7b + 2.2 : T.p7 + 2.45, tv = p2 ? T.p7b : T.p7, tp = p2 ? T.p9b : T.p9;
+    const t0 = p2 ? P2 - 1.1 : T.p5 - 0.2, t1 = p2 ? T.p7b + 2.2 : T.p7 + 2.45, tv = p2 ? T.p7b : T.p7, tp = p2 ? T.p9b : T.p9;
     const u = sg(t, t0, t1), c = camino([PE_A, PE_B, PE_C], u);
     const hG = Math.atan2(G0.x - PE_C.x, G0.z - PE_C.z);
     const p = poseEn(t, [
       [0, { x: c.x, z: c.z, giro: c.dir, ...aC(0, 0.05), ...MEDIA, ...BRAZOS.costado }],
-      [t1 + 0.25, { giro: lerp(c.dir, hG, 0.6), ...aC(hG * 0.25, 0.05), ...AMABLE }, 0.35],
+      [t1 + 0.3, { giro: hG, ...aC(0.05, 0.05), ...AMABLE }, 0.4],
       ...(p2 ? [] : [[T.m8 + 0.35, { giro: Math.atan2(MO_C.x - PE_C.x, MO_C.z - PE_C.z), ...aC(0, 0.0), ...CARA.sorpresa, boca: { sonrisa: 0.4, abierta: 0, ancho: 1 } }, 0.35]]),
       [tp - 0.05, { ...aC(p2 ? 0.2 : 0, -0.08), ...FELIZ, cejas: { alto: 0.9, ang: 0.3 } }, 0.15],
       ...(p2 ? [] : [[T.p6 + 0.1, { giro: hG, ...aC(0.1, 0.05), ...AMABLE }, 0.35]]),
@@ -1296,7 +1296,7 @@ function posePepe(t) {
 // la carretilla sigue a Pepe (los puños en sus manos mientras empuja; apoyada cuando la suelta)
 function carretillaDePepe(t, p) {
   const p2 = t >= P2;
-  const enGalpon = (!p2 && t >= T.p5 - 0.6) || (p2 && t < T.q2);
+  const enGalpon = (!p2 && t >= T.p5 - 0.2) || (p2 && t < T.q2);
   const c = enGalpon ? CARR : CARR_L;
   if (c === CARR) CARR_L.visible = false; else CARR.visible = false;
   c.visible = pepe.raiz.visible;
@@ -1374,7 +1374,7 @@ function renderAt(tIn) {
   // la tablet: solo en la parte 2, en el atril del mostrador
   TABLET.visible = p2 && lugar !== "calle";
   if (TABLET.visible) {
-    TABLET.position.set(-0.3, Y, 0.0);
+    TABLET.position.set(pa === "C" ? -0.12 : -0.3, Y, 0.0);
     TABLET.rotation.y = t >= T.q3b && t < T.q4 ? Math.PI - 0.45 : t >= T.q3 && t < T.q4 ? Math.PI - 0.45 : t < T.q3 ? 0.75 : -0.4;
     ponerTablet3D(t);
   }
@@ -1406,7 +1406,7 @@ function renderAt(tIn) {
   if (conCuaderno && !(t >= T.p6i - 0.3)) birEnReposo();
   if (conCuaderno) { CUAD.updateMatrixWorld(true); ponerPiolin(CUAD.localToWorld(CUA_NUDO.clone()), birCola(), true); } else ponerPiolin(null, null, false);
   tito.raiz.visible = t >= T.q3 && t < T.q4;
-  gustavo.raiz.visible = lugar !== "calle" && !(pa === "P2" || pa === "P3i" || pa === "P6i" || pa === "Q3" || pa === "Q3b" || pa === "Q1p");
+  gustavo.raiz.visible = lugar !== "calle" && !(pa === "P2" || pa === "P3i" || pa === "P6i" || pa === "Q3" || pa === "Q3b" || pa === "Q1p" || pa === "P1m");
   monica.raiz.visible = Math.abs(monica.raiz.position.x - LEJOS.x) > 0.01 && !(pa === "P2" || pa === "P3i" || pa === "P6i");
   // lo que llevan en la mano
   { // la carpeta de Mónica: abierta en la mesada hasta que la cierra; después bajo el brazo
@@ -1426,7 +1426,7 @@ function renderAt(tIn) {
     if (enUna) { CELU_M.position.copy(a).add(V3(0, 0.08, 0)); } else CELU_M.position.copy(a.add(b).multiplyScalar(0.5)).add(V3(Math.sin(ry) * 0.05, 0.08, Math.cos(ry) * 0.05));
     CELU_M.rotation.set(-0.55, ry, 0); CELU_M.scale.setScalar(1.3);
   }
-  LAPIZ_M.visible = !p2 && t >= T.tacha - 0.3 && t < T.rotD + 0.4; LAPIZ.visible = !LAPIZ_M.visible;
+  LAPIZ_M.visible = !p2 && t >= T.tacha - 0.08 && t < T.rotD + 0.15; LAPIZ.visible = !LAPIZ_M.visible;
   if (LAPIZ_M.visible) { enManoDe(LAPIZ_M, gustavo, "D", V3(0, -0.02, 0)); LAPIZ_M.rotation.set(0.5, CUAD.rotation.y, -0.3); }
   BILLE.visible = t >= T.billetera && t < T.q4; if (BILLE.visible) { enManoDe(BILLE, tito, "D", V3(0, 0.02, 0)); BILLE.rotation.set(0.3, TITO0.giro, 0.2); }
   // ---- insertos ----
@@ -1479,6 +1479,6 @@ function renderAt(tIn) {
 
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
-window.__tresDbg = (t) => { renderAt(t); return { plano: planoActual, pepe: [pepe.raiz.position.x, pepe.raiz.position.z].map(r2), cam: camera.position.toArray().map(r2), carr: [CARR.position.x, CARR.position.z].map(r2) }; };
+window.__tresDbg = (t) => { renderAt(t); return { plano: planoActual, mon: [monica.raiz.position.x, monica.raiz.position.z].map(r2), pepe: [pepe.raiz.position.x, pepe.raiz.position.z].map(r2), cam: camera.position.toArray().map(r2), carr: [CARR.position.x, CARR.position.z].map(r2) }; };
 renderAt(window.__hfThreeTime || 0);
 if (window.__tresListo) window.__tresListo();

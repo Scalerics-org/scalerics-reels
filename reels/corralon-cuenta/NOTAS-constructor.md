@@ -1,0 +1,103 @@
+# corralon-cuenta · notas del constructor (04-12)
+
+Proyecto copiado de `reels/corralon-presupuesto` (gen.mjs con CORTE, chips HTML, mezcla bus → ganancia → limitador,
+prev.mjs / prev2.mjs / snap.sh / hojas.sh / medir.py / medir-sfx.py / paso10.sh). Todo sale de `node gen.mjs`. La escena
+3D entera está en `assets/tres.js` (se armó una vez concatenando `partes/tmp/t3/*.js` con trozos del tres.js de
+presupuesto, guardado en `partes/tmp/t3/viejo.js`; desde ahí se edita DIRECTO: no volver a concatenar).
+`assets/personajes.js` = el de presupuesto + **ELENCO.pepe** (nuevo: trigueño, pelo negro corto, camisa navy3 de trabajo,
+pantalón gris; el casco crema lo pone tres.js con `casco()` a escala 1,1).
+
+## Comandos (desde reels/corralon-cuenta)
+```
+TOMAS="a b c" bash partes/reintentar.sh   # tomas Gemini (partes/lineas.tsv; LINEAS=partes/lineas-r1.tsv para retomas)
+bash partes/medir-tomas.sh                # recorta y mide "oyó:" (partes/rec/medidas.tsv)
+bash partes/procesar.sh                   # assets/voice/ desde las tomas elegidas (+ palabras-g19.json)
+node gen.mjs                              # todo; SINAUDIO=1 no rehace la mezcla; MEDIR=1 stems; LIMPIO=1 / VER=portada
+python3 medir.py                          # voz contra resto por tramos de 0,5 s (después de MEDIR=1 node gen.mjs)
+python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav   # tramos sin voz (techo -31)
+flock /tmp/hyperframes.lock node prev.mjs "t1,t2" renders/prev/x       # solo la capa 3D (FULL=1 a 1080; tercer arg cam)
+./snap.sh "t1,t2,…" nombre && ./hojas.sh renders/snap/nombre           # snapshots con el candado
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/corralon-cuenta.mp4
+bash paso10.sh                            # → renders/corralon-cuenta-final.mp4
+```
+Portada: NO hecha. `portada.json` tiene el borrador del guionista (t 3,2). Para el fondo limpio:
+`LIMPIO=1 SINAUDIO=1 VER=portada node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 1.0 renders/prev/por`
+(VER=portada = cámara de P1 un poco más cerca) → `portada-src/fondo-limpio.png`; después `SINAUDIO=1 node gen.mjs`.
+
+## Voces (partes/procesar.sh) — elegidas por STT y duración, NO escuchadas
+Gustavo **Alnilam** · Mónica **Laomedeia** · Pepe **Algieba** · Tito **Enceladus** · cartel **Rasalgethi**.
+m1 01-c (atempo 1,05) · g2 02-e (retoma: el STT oye solo "peón" en todas; la e tiene el hueco "tu | peón" en
+silencedetect) · m3 03-a (1,05) · g4 04-c · m5 05-c · g6 06-a (la única que el STT oye "Te lo descuento") · p7 07-c (1,06;
+P5 y Q1, MISMO archivo) · m8 08-b · p9 09-a (P5 y Q1) · g10 10-d (retoma lineas-r1.tsv: a/b/c el STT oía "fimaca" /
+"firma k"; la d "firma acá"; P6 y Q1, MISMO archivo) · narrador 11-c · g12 12-c · m13 13-c (el STT no oye el "¡Ah!") ·
+t14 14-c (1,08) · g15 15-b · t16 16-b (pausa 0,42 → 0,28) · g17 17-c · m18 18-b · g19 19-a (1,04).
+CORTE (silencedetect -38 dB): m1 0,8 · p7 0,75 · m13 0,98 · t14 1,48 · t16 0,78 · m18 0,6. Guion sin cambios de texto.
+
+## Duración y planos (s): 48,87
+Parte 1 0-19,93 · cartel 19,93-22,09 · parte 2 22,09-45,58 · cierre 45,58-48,87 (parte 2 + cierre = 26,8 s, 55 %).
+P1 0 (CORRALONES + "Fin de mes, 18:00."; general alto desde adelante a la izquierda: Gustavo, el cuaderno, Mónica de
+perfil con el dedo en la hoja) · P1g 1,85 ("Tu peón.") · P1m 2,73 (Mónica desde el lado de Gustavo, él oculto) · P2 4,62
+(cenital del cuaderno: los 4 renglones se encierran en rojo 4,82/5,22/5,62/6,02; rótulo "Retiros que no reconoce: 4 ·
+$ 38.360" 6,24) · P3 6,82 (los dos; Gustavo con el dedo en la firma: "Firmó acá.") · P3i 7,87 (inserto de la columna
+FIRMA, los resortes ≥ 80 % del ancho: "Eso es un resorte.") · P3p 9,33 (la pausa 0,65 s: los dos mirando, el camión
+que pasa, la música cortada) · P4 9,98 (Gustavo: "Te lo descuento."; tacha el total con el lápiz de carpintero; rótulo
+"Descontado" con guía al total) · P5 12,21 (contraplano al portón: Mónica se va, entra Pepe con la carretilla vacía;
+"Buenas…" / "¿Y vos quién sos?") · P5p 16,71 (Pepe de frente desde el lado de Mónica: "Pepe." y el "…" mudo) · P6 17,81
+(Gustavo, el cuaderno que se desliza hacia Pepe: "Firmá acá.") · P6i 18,81 (cenital: la mano de Pepe firma el renglón
+del 30/11: otro resorte; "Descontado" sigue) · cartel · Q1 22,09 (mañana, "Día 12, 7:30.": Pepe entra por el portón,
+la cámara lo sigue) · Q1g 25,38 ("¿Nombre?") · Q1p 26,03 (Pepe de frente: "Pepe.") · Q1t 26,73 (tablet: autorizados,
+busca "Pepe", la fila verde; rótulo) · Q1f 27,72 (retiro: "Firmá acá.", la firma resorte con el dedo, foto con flash,
+"Retiro registrado ✓"; rótulo "Quién, qué y para qué obra") · Q2c 29,87 (celular de Mónica en su obra: el aviso con la
+foto, OK / No lo reconozco; rótulo "Le llega al instante, con foto") · Q2m 31,12 (Mónica en el terreno, Pepe llega con
+la carretilla cargada y saluda: "¡Ah! Ese es Pepe."; toca OK → el celular 3D dice "Confirmado") · Q3 33,63 ("Día 18,
+16:10.", Tito: "Doce hierros del ocho…") · Q3t 36,78 (tablet: "No está en la lista"; "No figurás."; Pedir autorización
+→ Esperando) · Q3c 38,08 (celular de Mónica: ¿Autorizás a Tito? → No lo reconozco → No autorizado; rótulo) · Q3b 39,3
+(Tito con la billetera y la tablet "Rechazado": "Bueno. Pago yo.") · Q4 41,03 (el encuadre del cuadro 0, "Fin de mes,
+18:00.": "¿Algo para descontar?") · Q4c 42,29 (estado de cuenta: 4 renglones, Tito rechazado en gris, Total $ 33.800,
+Reconocidos 3 de 3, Pagar → Pagado ✓; rótulo "La cuenta clara, al día") · Q4m 43,74 (Mónica: "Nada. Ya conozco a Pepe.";
+Pepe pasa por el patio con la carretilla cargada y saluda; ella le devuelve el saludo; el cuaderno cerrado en el estante
+entre el pizarrón y el portón) · C 45,58 (Gustavo a cámara, tarjeta CUENTA desde 45,86, línea chica desde 46,97).
+
+## Mundo
+Galpón de presupuesto (origen) con luz de tarde (`luces("tarde")`: fondo durazno 0xf0dcc4, sol cálido bajo); "manana" en
+Q1/Q1g/Q1p; la obra de Mónica (x = XC, calle de presupuesto sin camiones) en Q2m. G0 Gustavo (-0,55, -0,6) · MON0
+(0,38, 0,62) · el cuaderno (CUA_A: -0,2, 0, ry 0,6; en P6 se desliza a CUA_B 0,4, 0, ry 0,83) · Pepe entra por el portón
+PE_A (2,2, -4,3) → PE_B (2,1, -1,3) → PE_C (0,98, 0,52) · Mónica sale MO_A → MO_B → MO_C → (1,2, -2,0) · Tito TITO0.
+Objetos nuevos: el cuaderno de retiros (lienzo 3072 x 2194 que se redibuja: círculos, tachón, renglón 5 y su firma), la
+firma `resorte()` (cicloide alargada de 7-8 vueltas y cola; la misma en la tablet), la birome con piolín (TubeGeometry que
+se rehace), el cuaderno cerrado del estante, la carretilla (vacía / cargada con 4 bolsas; los puños en las manos de
+Pepe), la mano de Pepe del inserto P6i (MANO_P), el lápiz de carpintero en la mano, la billetera, la carpeta de Mónica
+que se cierra. Avatares por render target: Gustavo, Mónica, Pepe, Tito, Raúl (genérico de casco dibujado) y la foto del
+retiro (Pepe con la carretilla cargada).
+
+## Mezcla (MEDIR=1 node gen.mjs)
+mezcla.wav -14,1 LUFS, pico -3,0 dBFS. Voz contra resto (ventanas pareadas): mediana +24,8 LU, mínimo +11,1 LU. Tramos sin
+voz: máximo -32,1 LUFS. silencedetect (-50 dB, 0,12 s): ningún silencio. SFX nuevos: rueda de carretilla (BigSoundBank
+#2516) y obturador (#2394), créditos en fuentes.md; el resto, los del reel de origen.
+
+## Pasadas propias
+- prev a-l (capa 3D): las cámaras de P1/P1g/P1m/P3p/P4/P5/P6 (Mónica tapaba, Gustavo cortado, Pepe de espaldas
+  tapando a Gustavo); la cenital del cuaderno (más alta: la hoja entera); el inserto de la firma (el dedo de Gustavo se
+  retira); P6i con la mano proxy (el brazo de Pepe llenaba el cuadro); el cruce de Mónica y Pepe en P5 (se pisaban: ella
+  sale antes, él entra 0,4 s más tarde; distancia ≥ 0,9 m); P5p y Q1p nuevos para ver a Pepe de frente en "Pepe."; Q1
+  mira al portón (antes quedaba vacío); el casco de Pepe a 1,1 (asomaban mechones); textos del celular que se salían.
+- pasa1 y pasa2 (snapshots cada 0,5 s con la capa HTML, renders/snap/pasa1 y pasa2): cartel (el texto se va 0,5 s antes:
+  no se pisa con el iris), estado de cuenta (el monto pisaba el nombre: ahora abajo a la derecha), Gustavo oculto en
+  P1m, Q3 y Q3b (su oreja y el lápiz entraban por el borde), tablet del cierre más adentro.
+- `check --json`: 0 errores.
+
+## Dudoso / para los revisores
+- 48,9 s (el plan decía ~43): 19 parlamentos + 3 reusados. Si hay que recortar: P3p (0,65), Q1 (la entrada por el portón
+  dura 3,3 s), Q4c/Q4m, o atempo en p7/t14.
+- Voces sin escuchar: g2 "Tu peón." (¿se oye el "tu"?), g10 "Firmá acá.", m13 "¡Ah!".
+- P1: la mitad de abajo es el frente navy del mostrador (el cuaderno se lee recién en P2); Mónica queda al borde derecho.
+- P1m y Q2m/Q4m: Mónica muy cerca (las cabezas grandes llenan el cuadro).
+- P5 (14,0 s): Pepe pasa por delante de Mónica en profundidad (no se tocan, pero se ven juntos un instante).
+- P6: Pepe de espaldas en primer plano a la derecha; Gustavo chico a la izquierda.
+- P6i: la mano de Pepe es un proxy (manga + mano) y el piolín cruza la hoja en vertical.
+- Q1 final (≈25 s): la cámara sigue a Pepe y termina con su nuca en primer plano 0,5 s.
+- Q2m: el celular 3D de Mónica es chico ("Confirmado" casi no se lee; se entiende por el ding).
+- Q3/Q3b: la tablet tapa el pecho de Tito; "Rechazado" se lee chico en la tablet 3D (grande en Q3c).
+- Pepe a veces lleva una mano a la cabeza al saludar (el saludo de Q2m se lee raro).
+- Sin render ni portada (pedido del coordinador).
