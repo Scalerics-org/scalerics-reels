@@ -1076,12 +1076,12 @@ function dibujarCelR(t) {
         x.font = F(800, 42); [["Súper Héctor", "100"], ["Rotisería Graciela", "100"], ["Cafetería Marta", "100"]].forEach(([a, b], i) => { const y = 816 + i * 64; x.fillStyle = "#1f3254"; x.textAlign = "left"; x.fillText(a, 44, y); x.textAlign = "right"; x.fillText(b, w - 44, y); });
     x.textAlign = "left";
     if (!ok) boton(x, 30, 1010, w - 60, 150, "Pedir 200 al proveedor", "#5ce611", "#0b1220", 54);
-    else { tarjeta(x, 30, 1010, w - 60, 150, "#16243d"); x.fillStyle = "#5ce611"; ajustar(x, "A tiempo para el 23", 900, 54, w - 120); x.fillText("A tiempo para el 23", 60, 1088); }
+    else { tarjeta(x, 30, 1010, w - 60, 150, "#16243d"); x.fillStyle = "#5ce611"; ajustar(x, "Cubierto: 300 de 300", 900, 54, w - 120); x.fillText("Cubierto: 300 de 300", 60, 1088); }   // (r3) no promete la llegada
     if (anillo === T.toca3) toqueAnillo(x, t, T.toca3, w / 2, 1085);
   } else {
     cabCel(x, w, "Pedido Súper Héctor", "Entrega 23/12");
     tarjeta(x, 26, 236, w - 52, 300, "#ffffff"); botIcono(x, 96, 380, 160);
-    x.fillStyle = "#0b1220"; x.font = F(900, 58); x.fillText("Sidra × 100", 170, 320); x.fillStyle = "#1f3254"; x.font = F(800, 44); x.fillText("6 × 750 ml", 170, 390);
+    x.fillStyle = "#0b1220"; ajustar(x, "Sidra · 100 cajas", 900, 58, w - 210); x.fillText("Sidra · 100 cajas", 170, 320); x.fillStyle = "#1f3254"; x.font = F(800, 44); x.fillText("6 × 750 ml", 170, 390);
     tarjeta(x, 170, 430, 330, 80, "#5ce611"); x.fillStyle = "#0b1220"; x.font = F(900, 44); x.fillText("En camino ✓", 190, 472);
     if (modo === "pedidoH") boton(x, 30, 600, w - 60, 140, "+ Agregar", "#efeee5", "#0b1220", 60);
     else {
@@ -1091,7 +1091,7 @@ function dibujarCelR(t) {
       x.font = F(800, 42); x.fillText("Agregado al pedido", 56, 830);
     }
     tarjeta(x, 26, 900, w - 52, 260, "#16243d"); x.fillStyle = "#efeee5"; x.font = F(800, 48); x.fillText("Sale hoy · 23/12", 56, 970);   // (r2) sin media pantalla vacía
-    x.fillStyle = "#5ce611"; x.font = F(900, 60); x.fillText("En el camión ✓", 56, 1070);
+    x.fillStyle = "#5ce611"; ajustar(x, "Va en el camión ✓", 900, 60, w - 112); x.fillText("Va en el camión ✓", 56, 1070);
     if (anillo === T.toca5) toqueAnillo(x, t, T.toca5, w / 2, 670);
   }
   pantR.needsUpdate = true;
@@ -1106,7 +1106,7 @@ function dibujarCelN(t) {
   x.fillStyle = "#e9e6d8"; x.fillRect(0, 0, w, h);
   cabCel(x, w, "Sidra 6 × 750 ml", "Graciela pide 100 cajas");
   tarjeta(x, 26, 232, w - 52, 210, "#16243d", "#0b1220");
-  x.fillStyle = "#efeee5"; x.font = F(800, 50); x.fillText("Disponible", 60, 292); x.font = F(900, 130); x.fillText("0", 60, 392); x.fillStyle = "#b9cde0"; x.font = F(800, 44); x.fillText("de 100", 175, 404);
+  x.fillStyle = "#efeee5"; x.font = F(800, 50); x.fillText("Disponible", 60, 292); x.font = F(900, 130); x.fillText("0", 60, 392); x.fillStyle = "#b9cde0"; x.font = F(800, 60); x.fillText("de 100", 165, 400);   // (r3) más grande
   x.fillStyle = "#1f3254"; x.font = F(800, 46); x.fillText("Reservado", 40, 500);
   tarjeta(x, 26, 536, w - 52, 210, "#ffffff", "#5ce611"); avatar(x, AVATAR.hector, 110, 641, 62);
   x.fillStyle = "#0b1220"; x.font = F(900, 54); x.fillText("Súper Héctor", 190, 606); x.fillStyle = "#1f3254"; x.font = F(800, 46); x.fillText("100 · 23/12", 190, 680);
@@ -1311,7 +1311,7 @@ const ROTU = {
   plata: crearRotulo([["Ventas perdidas: 200 cajas", ROJO, 56], ["$ 180.000", ROJO, 66]], 56),
   res: crearRotulo([["Cada pedido de fiestas", null, 50], ["reserva stock con nombre", "#5ce611", 50]], 50),
   ve: crearRotulo([["Antes de prometer,", null, 52], ["el vendedor ve lo que hay", "#5ce611", 52]], 52),
-  avisa: crearRotulo([["Te avisa el 9,", null, 58], ["no el 23", "#5ce611", 62]], 58),
+  avisa: crearRotulo([["Te avisa a tiempo,", null, 58], ["no el 23", "#5ce611", 62]], 58),
 };
 function crearManoInserto(piel, manga) {
   const g = new THREE.Group(), m = mat(piel, 0.55);
@@ -1441,7 +1441,7 @@ const LUGAR = { P1: "dep", P2: "split", P3: "dep", P3o: "dep", P4: "dep", P4d: "
   Q1: "dep", Q1i: "dep", Q1p: "dep", Q2: "dep", Q2i: "dep", Q3: "dep", Q3i: "ofi", Q4: "dep", Q4m: "ofi", Q5: "split", Q5i: "ofi", C: "dep" };
 const SPLIT = { P2: ["rot", "dep"], P5: ["cal", "dep"], Q5: ["cal", "ofi"] };
 // la órbita de P3: tres tramos de 90° con pausa en cada costado (MARTA → HÉCTOR → GRACIELA → liso)
-function anguloOrb(t) { const L = T.orb1 - T.orb0, q = 0.5, mv = (L - 3 * q) / 3; let a = 0, r = t - T.orb0 - q; for (let i = 0; i < 3; i++) { if (r <= 0) break; a += eio(cl(r / mv)) * Math.PI / 2; r -= mv + q; } return a; } function _viejaOrb(t) { const u = cl((t - T.orb0) / (T.orb1 - T.orb0)) * 3, i = Math.min(2, Math.floor(u)); return (i + eio(u - i)) * Math.PI / 2; }
+function anguloOrb(t) { const L = T.orb1 - T.orb0, q = 0.3,   /* (r3) 0,3 s quieto en cada cartón (órbita 1,55 s) */ mv = (L - 3 * q) / 3; let a = 0, r = t - T.orb0 - q; for (let i = 0; i < 3; i++) { if (r <= 0) break; a += eio(cl(r / mv)) * Math.PI / 2; r -= mv + q; } return a; } function _viejaOrb(t) { const u = cl((t - T.orb0) / (T.orb1 - T.orb0)) * 3, i = Math.min(2, Math.floor(u)); return (i + eio(u - i)) * Math.PI / 2; }
 const bocaVoz = (p, t, t0, env, k = 0.7) => {
   if (env && t >= t0 && t < t0 + env.length / 30) { const i = Math.floor((t - t0) * 30), f = (t - t0) * 30 - i; const e = lerp(env[i] ?? 0, env[i + 1] ?? 0, f); p.boca = { ...(p.boca || {}), abierta: Math.max(p.boca?.abierta ?? 0, cl(e * 1.1 - 0.05) * k), sonrisa: Math.min(p.boca?.sonrisa ?? 0.1, 0.35) }; p.ojos = { ...(p.ojos || {}), abiertos: Math.max(p.ojos?.abiertos ?? 1, 0.85) }; }
 };
@@ -1646,7 +1646,7 @@ function renderAt(tIn) {
   let cp = pl[2] ? catmull(pl[2], t) : [0, 0, 0, 0, 0, 0, 50];
   if (pa === "P3o") cp = ORB(anguloOrb(t));
   let cA = null, cB = null;
-  if (sp) { const k = pa === "Q5" ? eio(sg(t, pl[1], T.q5i)) : sg(t, pl[1], pl[1] + 2.5); cA = pa === "P5" ? CAM_H(k) : pa === "Q5" ? CAM_HEC5(k) : CAM_ROT(k); cB = pa === "P5" ? CAM_RUB5(k) : pa === "Q5" ? CAM_OFI(k) : CAM_NICO(k); }
+  if (sp) { const k = pa === "Q5" ? eio(sg(t, pl[1], T.q5i)) : sg(t, pl[1], pl[1] + 2.5); cA = pa === "P5" ? CAM_H(k) : pa === "Q5" ? CAM_HEC5(k) : CAM_ROT(k); cB = pa === "P5" ? CAM_RUB5(k) : pa === "Q5" ? CAM_OFI(Math.min(k, 0.6)) : CAM_NICO(k); }   // (r3) Q5 abajo no se corre al final (el panel entero)
   const insetHasta = pa === "P1" ? T.h1 + LEN.h1 + 0.12 : pa === "Q1" ? T.h1b + LEN.h1 + 0.04 : -1;
   const conInset = t < insetHasta && !(pa === "Q1" && tIn < P2);   // (r1) en el iris todavía no (el marco HTML entra en P2)
   verLugares(sp ? sp : conInset ? [lugar, "cal"] : [lugar]);
@@ -1654,6 +1654,7 @@ function renderAt(tIn) {
   for (const p of TODOS) { p.raiz.visible = false; p.cabeza.visible = true; }
   manoCelR.visible = manoCelN.visible = false;
   for (const h of hojas) h.visible = h.userData.n === 23 ? t >= T.q4 : true;
+  { const [hh, mm] = t >= T.q4 && t < T.q5 ? [7, 0] : [11, 20]; agujaH.rotation.z = -((hh + mm / 60) / 12) * Math.PI * 2; agujaM.rotation.z = -(mm / 60) * Math.PI * 2; }   // (r3) Q4/Q4m: 23 de diciembre, 7:00
   if (GUIR_CERCA) GUIR_CERCA.visible = pa !== "Q4" && pa !== "P4g";
   dibujarCelR(t); dibujarCelN(t); dibujarCelG(); dibujarCelH(); dibujarTab(); dibujarMon(t);
   for (const [i, b] of spiedoBarras.entries()) b.rotation.x = t * 1.6 + i * 0.9;
@@ -1832,7 +1833,7 @@ function renderAt(tIn) {
     if (pa === "P4c") di("n2", nico, T.n2, T.grua0, 1, 0, 230);
     if (pa === "P4g" || pa === "P4n") rot("prom", 330, T.rotProm, T.n3 - 0.08);   // (r1) ≥ 1,2 s, hasta que arranca el remate
     if (pa === "P4n") dos("n3", nico, T.n3, CORTE.n3, T.p5, 1, 0, 230);
-    if (pa === "P5h") { di("h4", hector, T.h4, T.rotPlata, 1, 0, 230); rot("plata", 1560, T.rotPlata, P1); }
+    if (pa === "P5h") { di("h4", hector, T.h4, P1, 1, 0, 230); rot("plata", 1560, T.rotPlata, P1); }   // (r3) el rótulo de la plata entra antes: la burbuja sigue
     if (pa === "Q1") fijo("h1b", 770, INSET.y + INSET.h + 130 + alto(GL.h1b) / 2, T.h1b, T.q1i, [INSET.x + 210, INSET.y + INSET.h - 20]);
     if (pa === "Q1i") { if (t < T.r1b + CORTE.r1 - 0.04) fijo("r1ba", 540, 280, T.r1b, T.q1p); else fijo("r1b", 540, 280, T.r1b + CORTE.r1, T.q1p); }
     if (pa === "Q1p") rot("res", 330, T.rotRes, T.q2);

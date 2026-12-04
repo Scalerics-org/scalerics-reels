@@ -1,5 +1,5 @@
 {
- "t": 12.4,
+ "t": 23.4,
  "chica": "23 de diciembre.",
  "grande": "¿Y mi sidra?",
  "sello": "DISTRIBUIDORAS",
@@ -9,6 +9,5 @@
  "foco": "30%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
- "fondo_limpio": "portada-src/fondo-limpio.png",
- "separacion": 40
+ "fondo_limpio": "portada-src/fondo-limpio.png"
 }

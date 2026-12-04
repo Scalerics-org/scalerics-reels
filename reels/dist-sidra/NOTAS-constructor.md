@@ -118,3 +118,29 @@ pantalla de Q5i llena ("Sale hoy · 23/12 · En el camión ✓") y 1,15 s; el r�
 burbuja de Nico; P5 arriba más abierto (cartel del súper y cajas grises); la burbuja de "Mandame dos cajas." a la
 izquierda; sin el mate cortado en Q1p. Rótulo "Te avisa el 9, / no el 23" arriba en Q3i. Whoosh en el corte Q1p → Q2.
 Pasadas: renders/snap/s1 (cada 0,5 s) y s2 (cortes retocados), prev r2a-r2c (grúa cuadro a cuadro 16,4-17,2).
+
+## Ronda 3 (04-12)
+**50,77 s · parte 2 + cierre 23,88 s (47,0 %)** · P1 0 · P2 4,14 · P3 8,07 · P3o 9,37 (órbita hasta 10,92, rótulo 10,32) ·
+P4 11,32 · P4d 13,14 · P4c 14,9 · P4g 15,73 · P4n 16,58 · P5 19,44 · P5h 22,43 (h4 22,92, rótulo de la plata 23,65) ·
+cartel 24,8 · Q1 26,89 · Q1i 29,22 · Q1p 31,06 · Q2 32,41 · Q2i 33,21 · Q3 35,38 · Q3i 37,44 · Q4 39,14 · Q4m 39,99 ·
+Q5 41,69 (h5 45,5) · Q5i 46,53 · C 47,68 (tarjeta 47,71, línea chica 48,97; cierre 3,09 s).
+- **paso10.sh** nuevo: el audio sale de `assets/audio/mezcla.wav` (no del AAC del render), `volume=` lineal = -14 − I medido
+  (ebur128), sin loudnorm, AAC 192k 48 kHz, mismo video. Imprime I y TP del final y falla si TP > -1,5 o |I+14| > 0,3.
+  Simulado sobre la mezcla nueva: AAC -14,1 LUFS, TP -2,7 dBTP. Lazo de gen.mjs con tolerancia 0,1 LU (mezcla.wav -14,0).
+- Mezcla (MEDIR=1 + medir.py + medir-sfx.py, también sobre el AAC simulado): voz-resto mediana +24,6, mínimo +14,1 LU; sin
+  voz máximo -31,7 LUFS. Stems borrados.
+- Portada: `portada-src/fondo-limpio.png` = LIMPIO a 23,4 s (P5h, Héctor grande con el celular sobre las cajas grises,
+  boca abierta); portada.json con la forma de anotamelo (t 23,4). portada.mjs NO corrido.
+- Q3i "Te avisa a tiempo, / no el 23" (en tres.js, ROTU.avisa; gen.mjs no lo toca).
+- Recortes: órbita 2,15 → 1,55 s (q = 0,3 s en cada cartón; MARTA, HÉCTOR y GRACIELA se leen en los snapshots cada 0,1 s,
+  renders/snap/r3a); rótulo de la plata entra 0,05 s antes del fin de h4 (la burbuja "¿Te vendo?" queda hasta el cartel)
+  y el cartel 1,15 s después; P2 = fin(r1) + 0,08; r5 con atempo 1,17 (antes 1,12) y colas 0,05/0,08 → cierre 3,09 s.
+  Pausas de los remates sin tocar.
+- Bajas: reloj de pared en 7:00 durante Q4/Q4m (11:20 el resto); botón "Cubierto: 300 de 300"; "Sidra · 100 cajas";
+  "Va en el camión ✓"; cámara de abajo de Q5 frenada en k 0,6 (panel entero, "38 de 38"); chip "23 de diciembre." de P5 en
+  la mitad de abajo (y 990), ya no tapa AUTOSERVICIO; "de 100" de Q2i a 60 px.
+- No hecho: burbuja "Mandame dos cajas." sobre DISTRIBUIDORA (más abajo tapaba la cara de Héctor; vuelve a -300/-60,
+  aceptable para arte); subtítulo "Graciela pide 100 cajas" del celular de Nico (no entra más grande en el ancho);
+  "s" de h2: STT sin contexto sobre la voz sola da "sidra" con el empalme actual y "fibra/libra" recortando 30-40 ms → sin
+  cambio. r5 "Comentá" sigue sonando "Comenta" al STT.
+- check: ok, 0 hallazgos. Render final NO hecho (lo hace el coordinador: render + `bash paso10.sh`).

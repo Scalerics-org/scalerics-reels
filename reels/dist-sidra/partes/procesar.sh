@@ -26,7 +26,7 @@ tal   16b-nico-cs      n4       "atempo=1.08"   # Nico "Esa es de Héctor. Te re
 tal   17-dario-c       d3       "anull"   # Darío "De Héctor. De los cuatro lados."
 tal   18-ruben-a       r4       "atempo=1.1"   # Rubén "En el camión. ¿Te vendo pan dulce?"
 tal   19-hector-a      h5       "atempo=1.05"   # Héctor "Mandame dos cajas."
-tal   20-ruben-c       r5       "atempo=1.12"   # Rubén "Comentá reserva y te mando cómo funciona para tu distribuidora."
+tal   20-ruben-c       r5       "atempo=1.17"   # Rubén "Comentá reserva y te mando cómo funciona para tu distribuidora."
 # (r1) n3: 0,28 s más de aire antes de "Le queda un costado." (el hueco interno de la toma está en ~1,0 s)
 ffmpeg -loglevel error -y -i assets/voice/n3.wav -filter_complex "[0]atrim=0:1.0,asetpts=PTS-STARTPTS[a];[0]atrim=1.0,asetpts=PTS-STARTPTS[b];anullsrc=r=48000:cl=mono,atrim=0:0.25[s];[a][s][b]concat=n=3:v=0:a=1" -ar 48000 -ac 1 partes/tmp/n3.wav && mv partes/tmp/n3.wav assets/voice/n3.wav
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

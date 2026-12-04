@@ -41,7 +41,7 @@ const CON_H5 = (process.env.CON_H5 ?? "1") === "1";   // (recorte) "Mandame dos 
 // del costado de adelante; arriba a la derecha, el recuadro de la llamada (Héctor en la vereda del súper)
 T.h1 = 0.08; T.r1 = r2(fin("h1") + 0.02);
 T.esc1 = r2(T.r1 - 0.25); T.esc1f = r2(T.r1 + 1.05); T.pega1 = r2(fin("r1") - 0.45);
-T.p2 = r2(fin("r1") + 0.2);   // (r1) el cartón HÉCTOR entero a la vista antes del corte
+T.p2 = r2(fin("r1") + 0.08);   // (r3) cola de P1 más corta   // (r1) el cartón HÉCTOR entero a la vista antes del corte
 // P2 · 3 de diciembre, pantalla partida: arriba Graciela en la rotisería; abajo Nico de espaldas contra el costado
 // izquierdo, el celular al hombro; pega GRACIELA sin darse vuelta
 T.g1 = r2(T.p2 + 0.06); T.n1 = r2(fin("g1") + 0.02); T.pega2 = r2(T.n1 + 0.95);
@@ -50,7 +50,7 @@ T.p3 = r2(fin("n1") + 0.06);
 // suya." como burbuja sin voz) y lo pega · la órbita de 270° (MARTA → HÉCTOR → GRACIELA → liso) y "1 pallet · 100 cajas"
 T.m1 = r2(T.p3 + 0.02); T.mira3 = r2(T.p3 + 0.2); T.d1 = r2(T.p3 + 0.5);
 T.esc3 = r2(T.p3 + 0.5); T.esc3f = r2(T.p3 + 1.05); T.pega3 = r2(T.p3 + 1.18);
-T.orb0 = r2(T.p3 + 1.3); T.orb1 = r2(T.orb0 + 2.15); T.rotUno = r2(T.orb1 - 0.6);   // (r2) 0,5 s quieto en cada cartón   // (r1) órbita con pausa en cada cartón
+T.orb0 = r2(T.p3 + 1.3); T.orb1 = r2(T.orb0 + 1.55); T.rotUno = r2(T.orb1 - 0.6);   // (r3) 0,3 s quieto en cada cartón (órbita 1,55 s)   // (r2) 0,5 s quieto en cada cartón   // (r1) órbita con pausa en cada cartón
 T.p4 = r2(T.orb1 + 0.4);
 // P4 · 23 de diciembre, 7:00: los tres llegan cada uno por su costado · "Darío, cargá la de Héctor." / "¿Héctor? Es de
 // Marta." / "De Graciela." · la grúa (rótulo "Prometidas: 300 cajas · Hay: 100") · Nico rodea hasta el costado liso ·
@@ -64,8 +64,8 @@ T.p5 = r2(fin("n3") + 0.1);
 // P5h · Héctor solo (push-in): "¿Te vendo?" y la palmada en la caja · el rótulo de la plata
 T.vibra1 = r2(T.p5 - 0.22); T.h2 = r2(T.p5 + 0.08); T.h3 = r2(fin("h2") + 0.45);   // (r1) el silencio de Rubén
 T.p5h = r2(fin("h3") + 0.06); T.h4 = r2(fin("h3") + 0.55); T.palma = r2(T.h4 - 0.2);   // (r1) la palmada en la pausa, antes de "¿Te vendo?"
-T.rotPlata = r2(fin("h4") + 0.15);
-const P1 = r2(T.rotPlata + 1.22);
+T.rotPlata = r2(fin("h4") - 0.05);   // (r3) entra al terminar "¿Te vendo?"
+const P1 = r2(T.rotPlata + 1.15);
 const NAR0 = -0.1;
 const MAS_NAR = (() => { const txt = execSync(`ffmpeg -hide_banner -i assets/voice/narrador.wav -af silencedetect=n=-38dB:d=0.06 -f null - 2>&1`).toString(); const fn = [...txt.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]).filter((x) => x < LEN.nar - 0.3); return fn.length ? fn.at(-1) : LEN.nar * 0.72; })();
 const P2 = r2(P1 + Math.max(2.05, NAR0 + LEN.nar + 0.02));
@@ -95,9 +95,9 @@ T.vibra2 = r2(T.q5 - 0.2); T.h2b = r2(T.q5 + 0.08); T.r4 = r2(fin("h2b") + 0.04)
 if (CON_H5) { T.h5 = r2(fin("r4") + 0.2); T.q5i = r2(fin("h5") + 0.02); } else { T.pulgar = r2(fin("r4") + 0.15); T.q5i = r2(T.pulgar + 0.6); }
 T.toca5 = r2(T.q5i + 0.1);
 // C · Rubén a cámara frente a los pallets etiquetados: "Comentá RESERVA y te mando cómo funciona para tu distribuidora."
-T.c = r2(T.q5i + 1.15); T.r5 = r2(T.c + 0.08);   // (r2) Pan dulce × 2 ✓ legible
+T.c = r2(T.q5i + 1.15); T.r5 = r2(T.c + 0.05);   // (r3) cierre ~3,0 s (r5 con atempo 1,17)   // (r2) Pan dulce × 2 ✓ legible
 T.palabra = r2(T.r5 - 0.02);
-const DUR = Math.ceil((Math.ceil((T.r5 + LEN.r5 + 0.12) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.r5 + LEN.r5 + 0.08) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.r5 + 1.2, DUR - 1.8));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -204,7 +204,7 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `${CHIP}
-    P .chip { top: 96px; }`,
+    P .chip { top: ${id === "s05-chip" ? 990 : 96}px; }`,   // (r3) P5: en la mitad de abajo, no tapa AUTOSERVICIO
     html: `      <div class="chip">${txt}</div>`,
     js: `      tl.fromTo(q(".chip"), { scale: 0.9, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);`,
   });
@@ -475,7 +475,7 @@ if (!process.env.SINAUDIO) {
     usada = gan;
     execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", "assets/audio/mezcla-bus.wav", "-af", `volume=${gan}dB,alimiter=limit=0.675:attack=1:release=50:level=false,atrim=duration=${DUR}`, "-ar", "48000", "-c:a", "pcm_s16le", "assets/audio/mezcla.wav"]);
     const I = medirI("assets/audio/mezcla.wav");
-    if (Math.abs(OBJ - I) <= 0.2) break;
+    if (Math.abs(OBJ - I) <= 0.1) break;   // (r3) 0,1 LU
     gan = r2(gan + (OBJ - I));
   }
   fs.writeFileSync("assets/audio/ganancia.txt", String(usada));   // medir.py le suma los +6 del bus
