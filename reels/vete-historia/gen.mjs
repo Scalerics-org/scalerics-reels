@@ -29,27 +29,27 @@ const T = {};
 // P1 · cuadro 0, sábado 10:15, el consultorio: Toto en la mesa con el hocico hinchado, Vero, Fede (se saca el
 // estetoscopio de las orejas) · "¿Es alérgico a algo?" · P1b contraplano de Vero: "Eso lo sabe Inés." (chip: la Dra. Inés
 // de vacaciones)
-T.saca = 0.15; T.f1 = 0.45;
-T.p1b = r2(T.f1 + LEN.f1 + 0.08); T.v2 = r2(T.p1b + 0.1); T.vac = r2(T.v2 + LEN.v2 - 0.35);
+T.saca = 0.15; T.f1 = 0.35;
+T.p1b = r2(T.f1 + LEN.f1 + 0.05); T.v2 = r2(T.p1b + 0.1); T.vac = r2(T.v2 + LEN.v2 - 0.35);
 // P2 · Bruno entra por la puerta con la ficha de cartón y el inalámbrico; se la da a Fede · P2f por encima del hombro de
 // Fede: la ficha, "¿Esto dice 'alérgico' o 'alegre'?" (Toto ladea la cabeza con "alegre") · P2b Bruno: "Eso lo sabe Inés."
 // (se encoge de hombros y marca)
-T.p2 = r2(T.v2 + LEN.v2 + 0.12); T.da = r2(T.p2 + 0.55);
-T.p2f = r2(T.da + 0.4); T.f3 = r2(T.p2f + 0.1); T.o = r2(T.f3 + 1.6); T.alegre = r2(T.f3 + 2.43);
+T.p2 = r2(T.v2 + LEN.v2 + 0.1); T.da = r2(T.p2 + 0.45);
+T.p2f = r2(T.da + 0.35); T.f3 = r2(T.p2f + 0.08); T.o = r2(T.f3 + 1.65); T.alegre = r2(T.f3 + 2.0);   // (r1) f3 nueva (03-fede-e, atempo 1,1)
 T.p2b = r2(T.f3 + LEN.f3 + 0.08); T.b4 = r2(T.p2b + 0.1); T.marca = r2(T.b4 + LEN.b4 + 0.02);
 // P3 · la playa: el celular vibra en la heladerita ("BRUNO · llamando"), la cámara se abre, Inés atiende con viento ·
 // "¡¿Qué?! ¡Hay viento!" · P3b Bruno al teléfono: "¿Toto es alérgico a algo?" · P3c Inés: "¡Está en la ficha!"
-T.p3 = r2(T.marca + 0.3); T.atiende = r2(T.p3 + 0.5); T.i5 = r2(T.p3 + 0.95);
+T.p3 = r2(T.marca + 0.15); T.atiende = r2(T.p3 + 0.45); T.i5 = r2(T.p3 + 0.85);
 T.p3b = r2(T.i5 + LEN.i5 + 0.1); T.b6 = r2(T.p3b + 0.1);
 T.p3c = r2(T.b6 + LEN.b6 + 0.08); T.i7 = r2(T.p3c + 0.1);
 // P4 · corte seco a la ficha (el aro de mate sobre "Alergias:") · la música se corta · pausa · P4f Fede: "Hay una mancha
 // de mate." · P4b la playa: Inés apoya el mate en la arena
-T.p4 = r2(T.i7 + LEN.i7 + 0.1); T.p4f = r2(T.p4 + 0.75); T.f8 = r2(T.p4f + 0.12);
+T.p4 = r2(T.i7 + LEN.i7 + 0.08); T.p4f = r2(T.p4 + 0.68); T.f8 = r2(T.p4f + 0.12);
 T.p4b = r2(T.f8 + LEN.f8 + 0.12); T.apoya = r2(T.p4b + 0.05);
 // P5 · el remate del remate: Fede deja la ficha · "Le hacemos todo de nuevo." · los rótulos del costo · Toto ladra contento
-T.p5 = r2(T.p4b + 0.8); T.deja = r2(T.p5 + 0.05); T.f9 = r2(T.p5 + 0.25);
-T.rot = [r2(T.f9 + LEN.f9 + 0.05), r2(T.f9 + LEN.f9 + 0.5), r2(T.f9 + LEN.f9 + 0.95)]; T.ladra = r2(T.rot[2] + 0.5);
-const P1 = r2(T.ladra + 0.7);   // termina la parte 1 (arranca el cartel)
+T.p5 = r2(T.p4b + 0.7); T.deja = r2(T.p5 + 0.05); T.f9 = r2(T.p5 + 0.25);
+T.rot = [r2(T.f9 + LEN.f9 + 0.05), r2(T.f9 + LEN.f9 + 0.5)]; T.ladra = r2(T.rot[1] + 0.5);   // (r1) dos rótulos: 40 minutos · sala de espera llena
+const P1 = r2(T.ladra + 0.6);   // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + Math.max(2.3, LEN.nar + 0.08));
 // ---- parte 2 ----
 // Q1 · el mismo sábado 10:15, el mismo encuadre: Fede con el celular · "¿Es alérgico a algo?" (el mismo audio) · Q1b Vero:
@@ -68,12 +68,12 @@ T.q3i = r2(T.enviada + 0.4); T.vibra2 = r2(T.q3i + 0.08); T.q3v = r2(T.q3i + 1.0
 T.q4 = r2(T.min + 0.85); T.ilumina = r2(T.q4 + 0.2); T.mira = r2(T.q4 + 0.8); T.daVuelta = r2(T.q4 + 1.35); T.toma = r2(T.q4 + 1.9);
 // Q5 · el remate de la parte 2: Bruno abre la bolsita PREMIOS · POLLO y le acerca uno a Toto · "Bruno. Pollo no." · lo
 // guarda; Toto lo mira ofendido
-T.q5 = r2(T.q4 + 2.75); T.bolsa = r2(T.q5 + 0.15); T.acerca = r2(T.q5 + 0.55); T.f15 = r2(T.q5 + 0.95); T.pollo = r2(T.f15 + 0.42);
+T.q5 = r2(T.q4 + 2.4); T.bolsa = r2(T.q5 + 0.15); T.acerca = r2(T.q5 + 0.55); T.f15 = r2(T.q5 + 0.95); T.pollo = r2(T.f15 + 1.0);   // (r1) "¡Pollo, no!" arranca a 1,03 s de la toma
 T.congela = r2(T.f15 + 0.2); T.guarda = r2(T.f15 + LEN.f15 + 0.05);
 // C · Inés a cámara en la playa: "Comentá FICHA…"
-T.c = r2(T.guarda + 0.8); T.i16 = r2(T.c + 0.1); T.palabraR = r2(T.i16 + 0.38);
-const DUR = Math.ceil((Math.ceil((T.i16 + LEN.i16 + 0.35) * 30) / 30) * 1e4) / 1e4;
-T.cierre = r2(T.palabraR + 0.4);
+T.c = r2(T.guarda + 0.5); T.i16 = r2(T.c + 0.06); T.palabraR = r2(T.i16 + 0.36);
+const DUR = Math.ceil((Math.ceil((T.i16 + LEN.i16 + 0.15) * 30) / 30) * 1e4) / 1e4;   // (r1) tarjeta ~3 s
+T.cierre = r2(T.palabraR + 0.3);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -258,14 +258,13 @@ const rotS = (t) => { pop(t, -40); tic(t + 0.05, -40, 1); };
 const playa = (a, b, viento = -36, olas = -38) => { const d = r2(b - a); s("sfx/bsb-olas.wav", a, 0, { desde: r2((a * 0.37) % 3), dur: d, fi: 0.05, fin: 0.08, techo: olas }); if (viento) s("sfx/bsb-viento.wav", a, 0, { desde: r2((a * 0.53) % 4), dur: d, fi: 0.05, fin: 0.08, techo: viento }); };
 const consultorio = (a, b, techo = -52) => s("sfx/zumbido-lazo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.05, fin: 0.08, techo, lp: 900 });
 // ---- parte 1 ----
-s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.p4 + 0.02), fin: 0.05, techo: -36 });   // se corta seca en la ficha (P4)
-s("bgm/pizzicato.wav", T.p5, 0, { loop: true, desde: 2.0, dur: r2(P1 - T.p5 + 0.05), fi: 0.15, fin: 0.3, techo: -36 });
+s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.p4 + 0.02), fin: 0.03, techo: -30 });   // (r1) +6 dB: que el corte seco se note   // se corta seca en la ficha (P4)
+s("bgm/pizzicato.wav", T.p5, 0, { loop: true, desde: 2.0, dur: r2(P1 - T.p5 + 0.05), fi: 0.15, fin: 0.3, techo: -30 });
 consultorio(0, T.p3); consultorio(T.p3b, T.p3c); consultorio(T.p4, T.p4b, -48); consultorio(T.p5, P1);
 // P1 · el estetoscopio, los rótulos, la pregunta, el contraplano
 s("sfx/k-cloth_1.wav", T.saca, 0, { techo: -42, dur: 0.35, fin: 0.1 });
 pop(0.65, -44); pop(0.95, -44);
 voz("f1", T.f1, -1);
-whoosh(T.p1b, -48);
 voz("v2", T.v2, -1);
 pop(T.vac, -42);
 // P2 · Bruno entra (pasos), le da la ficha (papel), el push-in a la ficha, "Eso lo sabe Inés.", marca el teléfono
@@ -298,15 +297,15 @@ s("sfx/ladrido-golden_fs146343_1.wav", T.ladra, 0, { techo: -34, pico: -10 });  
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -46 });
 s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -42, dur: 0.6, fin: 0.25 });
 s("voice/narrador.wav", P1 + 0.05, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.05 + LEN.nar + 0.45)]);
-s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.3, fin: 0.3, techo: -46, sinDuck: true });
+s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.3, fin: 0.3, techo: -38, sinDuck: true });
 for (const d of [0.12, 0.4, 0.62, 1.2]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
-s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.9, fin: 0.8, techo: -36 });
+s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.9, fin: 0.5, techo: -30, duck: [[T.gira - 0.4, T.q3 + 0.8, 0.3]] });
 consultorio(P2, T.q4); consultorio(T.q5, T.c);
 // Q1 · "¿Es alérgico a algo?" (el mismo audio), "Eso lo sa…", el toque en el celular, "Al pollo."
 voz("f1", T.f1b, -1);
-whoosh(T.q1b, -48); voz("v11", T.v11, -1);
+voz("v11", T.v11, -1);
 toque(T.q1c - 0.05, -40); voz("f12", T.f12, -1);
 // Q2 · el inserto de la historia clínica: "Y alegre.", el ladrido, desliza, la fila nueva, $ 2.800 → $ 0
 whoosh(T.q2, -46); ding(T.f13 + 0.35, -40);
@@ -317,8 +316,8 @@ for (let i = 0; i < 5; i++) s("sfx/key-press.mp3", T.desliza + 0.15 + i * 0.08, 
 s("sfx/whoosh-short.mp3", T.gira - 0.05, 0, { techo: -44, vel: 1.4 }); ding(T.gira + 0.25, -36);
 // Q3 · Enviar receta: el toque, el envío, el celular de Vero vibra y suena, "¡Ay, ya me llegó!", 40 → 12
 toque(T.toca, -36); s("sfx/whoosh-short.mp3", T.enviada, 0, { techo: -46, vel: 1.2 });
-whoosh(T.q3i, -46); whoosh(T.q3v, -48);
-s("sfx/vibra.wav", T.vibra2, 0, { techo: -38, dur: 0.4, fin: 0.1 }); s("sfx/notification.mp3", T.vibra2 + 0.1, 0, { techo: -38, dur: 0.35, fin: 0.12 });
+whoosh(T.q3i, -46);
+s("sfx/vibra.wav", T.vibra2, 0, { techo: -41, dur: 0.4, fin: 0.1 }); s("sfx/notification.mp3", T.vibra2 + 0.1, 0, { techo: -40, dur: 0.35, fin: 0.12 });
 voz("v14", T.v14, -1);
 rotS(T.min); ding(T.min + 0.35, -38);
 // Q4 · la playa, sin viento fuerte: el celular se ilumina SIN sonar (el chiste), lo da vuelta, el sorbo de mate
@@ -342,7 +341,7 @@ pop(T.cierre + 0.05, -44);
 // la cama +4 dB (nunca por encima del techo)
 for (const x of S) { const [f, , , o] = x; if (o.voz || o.libre) continue; if (f.startsWith("bgm/")) o.techo = Math.min(TECHO, (o.techo ?? TECHO) + 4); }
 // la música: duck debajo de cada voz para que la voz quede ≥ 6 LU arriba
-for (const x of S) if (x[0] === "bgm/pizzicato.wav" && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + x[3].dur + 0.5).map(([a, b]) => [a, b, 0.5])]; }
+for (const x of S) if (x[0] === "bgm/pizzicato.wav" && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + x[3].dur + 0.5).map(([a, b]) => [a, b, 0.38])]; }   // (r1) la música se agacha menos (antes 0,5): se oye más
 
 // SFX: el archivo que no existe en assets falla acá, no en el render
 for (const x of S) if (!fs.existsSync(`assets/${x[0]}`)) throw new Error(`falta assets/${x[0]}`);

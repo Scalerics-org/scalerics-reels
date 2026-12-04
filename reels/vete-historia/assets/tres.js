@@ -384,7 +384,7 @@ function dibujarFichaCarton(x, W, H) {
   x.save(); x.translate(232, 742); x.rotate(-0.1); x.fillStyle = "#0b1220"; x.font = CAV(92); x.scale(1.05, 0.92); x.fillText("alégr", 0, 0);
   x.strokeStyle = "#0b1220"; x.lineWidth = 7; x.lineCap = "round"; x.beginPath(); x.moveTo(196, -10); x.bezierCurveTo(215, -48, 232, 10, 250, -22); x.bezierCurveTo(262, -42, 268, 8, 290, -6); x.stroke(); x.restore();
   // "Obs." con renglones que se pisan con el de arriba
-  mano("come de todo,", 170, 872, 66, -0.13); mano("ver estudio 3/11 →", 120, 950, 60, -0.05);
+  mano("muy bueno,", 170, 872, 66, -0.13); mano("ver estudio 3/11 →", 120, 950, 60, -0.05);
   mano("control", 150, 1040, 58, -0.02); mano("lun.", 420, 1030, 58, 0.08);
   // EL ARO DE MATE: justo después del garabato de "Alergias:" (tapa lo que iba ahí). Un anillo marrón con el borde más
   // oscuro, un poco desparejo, y la mancha clarita adentro
@@ -521,7 +521,7 @@ const ALA = new THREE.Group(); SOMBRERO.add(ALA);
   SOMBRERO.add(mesh(new THREE.SphereGeometry(0.25, 28, 8, 0, Math.PI * 2, 0, Math.PI / 2), sm, 0, 0.2, 0, 1, 0.32, 1));
   SOMBRERO.add(mesh(new THREE.CylinderGeometry(0.303, 0.303, 0.05, 32), M.navy3, 0, 0.035, 0));
   const ala = mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.016, 40), sm, 0, 0.0, 0); ALA.add(ala);
-  ALA.add(mesh(new THREE.TorusGeometry(0.6, 0.012, 6, 48), mat(0x2c4f20, 0.85), 0, 0, 0)).rotation.x = Math.PI / 2;
+  { const borde = mesh(new THREE.TorusGeometry(0.6, 0.012, 6, 48), mat(0x2c4f20, 0.85), 0, 0, 0); borde.rotation.x = Math.PI / 2; ALA.add(borde); }   // (r1) el borde acostado en el plano del ala (antes quedaba parado: el "hula-hoop")
   sombras(SOMBRERO);
 }
 const LENTES_ARRIBA = new THREE.Group(); SOMBRERO.add(LENTES_ARRIBA); LENTES_ARRIBA.position.set(0, 0.11, 0.285); LENTES_ARRIBA.rotation.x = -0.35;
@@ -532,7 +532,7 @@ const coco = crearPerro({ ...PERROS.coco }); scene.add(coco.raiz);
 for (const d of [toto, coco]) d.raiz.traverse((o) => { if (o.isMesh) o.receiveShadow = false; });
 // el hocico hinchado de Toto (la picadura): el hocico más grande y una roncha rosada arriba
 const HOC = toto.cabeza.children[0].children[3];
-const RONCHA = mesh(new THREE.SphereGeometry(1, 18, 12), mat(0xe2a194, 0.7), 0, 0.045, 0.055, 0.062, 0.036, 0.062); HOC.add(RONCHA);
+const RONCHA = mesh(new THREE.SphereGeometry(1, 18, 12), mat(0xe2a194, 0.7), 0, 0.03, 0.08, 0.052, 0.03, 0.05); HOC.add(RONCHA);
 function hinchado(on) { HOC.scale.set(on ? 1.18 : 1, on ? 1.3 : 1, on ? 1.28 : 1); RONCHA.visible = on; }
 hinchado(true);
 // la transportadora de la señora (con la gata Luna asomada)
@@ -639,18 +639,19 @@ function dibujarHC(x, W, H, e) {
   // consultas y estudios
   x.fillStyle = NAV; x.font = F(900, 54); x.textAlign = "left"; x.fillText("Consultas y estudios", 36, y + 30); y += 80;
   const reg = (yy, fecha, a1, a2, { ok = false, pdf = false, nueva = false, k = 1 } = {}) => {
-    const h = 168;
+    const h = 196;
     x.fillStyle = nueva ? "#e3f5d6" : "#ffffff"; x.strokeStyle = nueva ? VERD : "#b4b2a3"; x.lineWidth = nueva ? 7 : 4; x.beginPath(); x.roundRect(30, yy, W - 60, h, 24); x.fill(); x.stroke();
     x.fillStyle = NAV2; x.font = F(800, 40); x.textAlign = "left"; x.fillText(fecha, 60, yy + 42);
-    x.fillStyle = NAV; x.font = F(900, 48); const t1 = a1.slice(0, Math.round(a1.length * Math.min(1, k * 2))); x.fillText(t1, 60, yy + 96);
-    x.fillStyle = "#4a5266"; x.font = F(700, 40); const t2 = a2.slice(0, Math.round(a2.length * cl(k * 2 - 1))); x.fillText(t2, 60, yy + 140);
-    if (ok) { x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 4; x.beginPath(); x.roundRect(W - 268, yy + 26, 200, 62, 31); x.fill(); x.stroke(); x.fillStyle = NAV; x.font = F(900, 38); x.textAlign = "center"; x.fillText("Normal ✓", W - 168, yy + 58); }
-    if (pdf) { x.fillStyle = CRM; x.strokeStyle = NAV; x.lineWidth = 4; x.beginPath(); x.roundRect(W - 190, yy + 100, 122, 52, 10); x.fill(); x.stroke(); x.fillStyle = ROJ; x.font = F(900, 34); x.textAlign = "center"; x.fillText("PDF", W - 129, yy + 127); }
+    x.fillStyle = NAV; x.font = F(900, 48); const t1 = a1.slice(0, Math.round(a1.length * Math.min(1, k * 2))); x.fillText(t1, 60, yy + 98);
+    x.fillStyle = "#4a5266"; x.font = F(700, 40); const t2 = a2.slice(0, Math.round(a2.length * cl(k * 2 - 1))); x.fillText(t2, 60, yy + 156);
+    if (ok) { x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 4; x.beginPath(); x.roundRect(W - 268, yy + 66, 200, 60, 30); x.fill(); x.stroke(); x.fillStyle = NAV; x.font = F(900, 38); x.textAlign = "center"; x.fillText("Normal ✓", W - 168, yy + 97); }
+    if (pdf) { x.fillStyle = CRM; x.strokeStyle = NAV; x.lineWidth = 4; x.beginPath(); x.roundRect(W - 190, yy + 132, 122, 50, 10); x.fill(); x.stroke(); x.fillStyle = ROJ; x.font = F(900, 36); x.textAlign = "center"; x.fillText("PDF", W - 129, yy + 158); }
     return h + 18;
   };
   y += reg(y, "Hoy 10:15 · Guardia", "Picadura de abeja", "Dr. Fede · suplente", { nueva: true, k: e.escribe });
   y += reg(y, "3 nov · Estudio de sangre", "Firmado: Dra. Inés", "Resultado adjunto", { ok: true, pdf: true });
   y += reg(y, "12 oct · Control", "Todo bien", "Dra. Inés");
+  y += reg(y, "12 mar · Vacunas", "Antirrábica y séxtuple", "Dra. Inés", { ok: true });
   x.restore();
   // la cabecera y la alergia quedan fijas arriba
   cabecera(x, W, "Historia clínica", "Veterinaria Inés", AV_VET);
@@ -662,14 +663,15 @@ function dibujarReceta(x, W, H, toque, enviada) {
   cabecera(x, W, "Receta · Toto", "Dr. Fede · Sábado 10:27", AV_VET);
   alerta(x, W, 190);
   let y = 340;
-  fila(x, W, y, "Paciente", "Toto · 18,4 kg"); y += 128;
-  fila(x, W, y, "Motivo", "Picadura de abeja"); y += 128;
+  const fila2 = (yy, a, b) => { x.fillStyle = "#ffffff"; x.strokeStyle = NAV2; x.lineWidth = 5; x.beginPath(); x.roundRect(30, yy, W - 60, 140, 24); x.fill(); x.stroke(); x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = NAV2; x.font = F(700, 40); x.fillText(a, 60, yy + 42); x.fillStyle = NAV; ajustar(x, b, 900, 54, W - 120); x.fillText(b, 60, yy + 98); return 156; };
+  y += fila2(y, "Paciente", "Toto · 18,4 kg");
+  y += fila2(y, "Motivo", "Picadura de abeja");
   // las indicaciones: un PDF (sin droga ni dosis a la vista)
   x.fillStyle = "#ffffff"; x.strokeStyle = NAV2; x.lineWidth = 5; x.beginPath(); x.roundRect(30, y, W - 60, 180, 24); x.fill(); x.stroke();
   x.fillStyle = CRM; x.strokeStyle = NAV; x.lineWidth = 5; x.beginPath(); x.roundRect(60, y + 30, 100, 120, 10); x.fill(); x.stroke(); x.fillStyle = ROJ; x.font = F(900, 34); x.textAlign = "center"; x.fillText("PDF", 110, y + 92);
-  x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 48); x.fillText("Indicaciones", 190, y + 68); x.fillStyle = NAV2; x.font = F(700, 40); x.fillText("receta-toto.pdf", 190, y + 124);
+  x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 52); x.fillText("Indicaciones", 190, y + 66); x.fillStyle = NAV2; x.font = F(700, 42); x.fillText("receta-toto.pdf", 190, y + 124);
   y += 210;
-  fila(x, W, y, "Control", "lunes · Dra. Inés"); y += 150;
+  y += fila2(y, "Control", "Lunes · Dra. Inés");
   // el botón
   const by = Math.max(y + 10, H - 290), bh = 230;
   if (!enviada) {
@@ -690,7 +692,7 @@ function dibujarChatVero(x, W, H) {
   let y = 200; const bx = 22, bw = W - 44;
   x.fillStyle = "#ffffff"; x.strokeStyle = NAV2; x.lineWidth = 5; x.beginPath(); x.roundRect(bx, y, bw, 560, [8, 30, 30, 30]); x.fill(); x.stroke();
   x.fillStyle = NAV; x.font = F(900, 48); x.fillText("Receta de Toto", bx + 26, y + 56);
-  x.fillStyle = NAV2; x.font = F(700, 38); x.fillText("Dr. Fede · Sábado 10:27", bx + 26, y + 112);
+  x.fillStyle = NAV2; ajustar(x, "Dr. Fede · Sábado 10:27", 700, 38, bw - 56); x.fillText("Dr. Fede · Sábado 10:27", bx + 26, y + 112);
   // el PDF
   x.fillStyle = CR2; x.strokeStyle = NAV; x.lineWidth = 4; x.beginPath(); x.roundRect(bx + 26, y + 150, bw - 52, 140, 18); x.fill(); x.stroke();
   x.fillStyle = CRM; x.beginPath(); x.roundRect(bx + 46, y + 166, 82, 106, 8); x.fill(); x.stroke(); x.fillStyle = ROJ; x.font = F(900, 30); x.textAlign = "center"; x.fillText("PDF", bx + 87, y + 220);
@@ -701,8 +703,9 @@ function dibujarChatVero(x, W, H) {
 }
 // el celular de Inés: "BRUNO · llamando" (P3), la notificación muda (Q4) o apagado
 function dibujarCelInes(x, W, H, modo, k = 0) {
-  x.fillStyle = modo === "off" ? "#06090f" : NAV2; x.fillRect(0, 0, W, H);
+  x.fillStyle = modo === "off" ? "#06090f" : modo === "reloj" ? "#0f1828" : NAV2; x.fillRect(0, 0, W, H);
   if (modo === "off") return;
+  if (modo === "reloj") { x.fillStyle = "rgba(239,238,229,0.55)"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(800, 150); x.fillText("10:31", W / 2, 230); x.font = F(700, 44); x.fillText("Sábado", W / 2, 340); return; }
   x.fillStyle = CRM; x.textAlign = "center"; x.textBaseline = "middle";
   if (modo === "llama") {
     x.font = F(700, 44); x.fillText("Llamada entrante", W / 2, 160);
@@ -722,7 +725,7 @@ function dibujarCelInes(x, W, H, modo, k = 0) {
   avatar(x, AV_VET, 92, by + 72, 44); x.fillStyle = NAV; x.textAlign = "left"; x.font = F(800, 38); x.fillText("Veterinaria Inés", 150, by + 72);
   x.fillStyle = NAV; x.font = F(900, 60); x.fillText("Toto", 50, by + 170);
   okCirc(x, W - 90, by + 170, 34);
-  x.fillStyle = NAV2; x.font = F(800, 44); x.fillText("Atendido en guardia", 50, by + 250); x.fillText("Dr. Fede", 50, by + 310);
+  x.fillStyle = NAV2; ajustar(x, "Atendido en guardia", 800, 44, W - 120); x.fillText("Atendido en guardia", 50, by + 250); x.font = F(800, 44); x.fillText("Dr. Fede", 50, by + 310);
   x.fillStyle = VERD; x.font = F(900, 48); x.fillText("Ficha al día ✓", 50, by + 396);
   // silencio
   const sx = W / 2, sy = 1000; x.strokeStyle = CRM; x.lineWidth = 8; x.beginPath(); x.arc(sx, sy - 6, 26, Math.PI, 0); x.lineTo(sx + 32, sy + 22); x.lineTo(sx - 32, sy + 22); x.closePath(); x.stroke(); x.beginPath(); x.moveTo(sx - 40, sy - 40); x.lineTo(sx + 40, sy + 40); x.stroke();
@@ -735,14 +738,14 @@ let cHC = "", cF = "", cV = "", cI = "";
 function dibujarInterfaz(t) {
   // el inserto: la historia clínica (Q2) o la receta (Q3)
   let kH = "";
-  if (planoActual === "Q2") { const sc = Math.round(eio(sg(t, T.desliza, T.desliza + 0.45)) * 640), al = t >= T.f13 + 0.25 ? 1 : 0, es = Math.round(sg(t, T.desliza + 0.15, T.desliza + 0.6) * 12) / 12; kH = `hc${sc}|${al}|${es}`; if (kH !== cHC) { cHC = kH; dibujarHC(INS_HC.tex.userData.x, INS_HC.IW, INS_HC.IH, { scroll: sc, alegre: al, escribe: es }); INS_HC.tex.needsUpdate = true; } }
+  if (planoActual === "Q2") { const sc = Math.round(eio(sg(t, T.desliza, T.desliza + 0.45)) * 600), al = t >= T.f13 + 0.25 ? 1 : 0, es = Math.round(sg(t, T.desliza + 0.15, T.desliza + 0.6) * 12) / 12; kH = `hc${sc}|${al}|${es}`; if (kH !== cHC) { cHC = kH; dibujarHC(INS_HC.tex.userData.x, INS_HC.IW, INS_HC.IH, { scroll: sc, alegre: al, escribe: es }); INS_HC.tex.needsUpdate = true; } }
   if (planoActual === "Q3") { const to = Math.round(Math.sin(sg(t, T.toca - 0.15, T.toca + 0.15) * Math.PI) * 4) / 4, en = t >= T.enviada ? 1 : 0; kH = `rc${to}|${en}`; if (kH !== cHC) { cHC = kH; dibujarReceta(INS_HC.tex.userData.x, INS_HC.IW, INS_HC.IH, to, en); INS_HC.tex.needsUpdate = true; } }
   // el celular de Fede (parte 2): la historia clínica en chico
   if (t >= P2 && cF !== "hc") { cF = "hc"; const x = pantF.userData.x; x.save(); x.scale(520 / 860, 1060 / 1420); dibujarHC(x, 860, 1420, { scroll: 0, alegre: 0, escribe: 0 }); x.restore(); pantF.needsUpdate = true; }
   // el de Vero
   if (cV !== "chat") { cV = "chat"; const x = pantV.userData.x; dibujarChatVero(x, 520, 1060); pantV.needsUpdate = true; }
   // el de Inés
-  const mI = t < P1 ? (t < T.atiende + 0.1 ? "llama" : "off") : t >= T.ilumina ? "noti" : "off";
+  const mI = t < P1 ? (t < T.atiende + 0.1 ? "llama" : "off") : t >= T.ilumina ? "noti" : "reloj";
   const kI = mI === "llama" ? `llama${Math.round(t * 15)}` : mI;
   if (kI !== cI) { cI = kI; dibujarCelInes(pantI.userData.x, 520, 1060, mI, t); pantI.needsUpdate = true; }
   // la pantallita del inalámbrico de Bruno (marca a Inés)
@@ -757,9 +760,10 @@ const GL = {
   sab: chip("Sábado, 10:15. Guardia.", 58), vac: chip("La Dra. Inés: de vacaciones.", 50), playa: chip("Inés, de vacaciones.", 58),
   sab2: chip("Sábado, 10:15. Guardia.", 58), vac2: chip("Inés: de vacaciones. De verdad.", 46),
   rPic: crearRotulo([["Picadura de abeja"]], 48),
-  rFede: crearRotulo([["Fede"], ["suplente de los sábados", null, 40]], 50),
+  rFede: crearRotulo([["Fede"], ["suplente de los sábados", null, 42]], 52),
   f1: crearGlobo(["¿Es [alérgico] a algo?"], 70),
   v2: crearGlobo(["Eso lo sabe [Inés.]"], 72),
+  f3a: crearGlobo(["¿Esto dice [\"alérgico\"]"], 66),
   f3: crearGlobo(["¿Esto dice [\"alérgico\"]", "o [\"alegre\"]?"], 66),
   b4: crearGlobo(["Eso lo sabe [Inés.]"], 72),
   i5: crearGlobo(["¡¿Qué?!", "¡Hay [viento!]"], 76),
@@ -768,8 +772,9 @@ const GL = {
   f8: crearGlobo(["Hay una mancha", "de [mate.]"], 74),
   f9: crearGlobo(["Le hacemos todo", "de [nuevo.]"], 70),
   r1: crearRotulo([["Consulta: 40 minutos", "#ff9d92", 54]], 54),
-  r2: crearRotulo([["Sala de espera: 5", "#ff9d92", 54]], 54),
-  r3: crearRotulo([["Estudios que ya estaban:", "#ff9d92", 44], ["$ 2.800 de nuevo", "#ff9d92", 64]], 50),
+  r2: crearRotulo([["Sala de espera: llena", "#ff9d92", 54]], 54),
+  rEst: crearRotulo([["El estudio del 3 nov:"], ["en la ficha ✓", "#5ce611", 64]], 50),
+  rBolsa: crearRotulo([["Premios de pollo"]], 50),
   guau: crearGlobo(["[¡Guau!]"], 84),
   f1b: crearGlobo(["¿Es [alérgico] a algo?"], 70),
   v11: crearGlobo(["Eso lo sa…"], 72),
@@ -850,18 +855,18 @@ const MATE_ARENA = V3(BX + 0.36, 0.0, 0.34);
 // =====================================================================================================
 const CK = (globalThis.__CK || {});
 const K0 = CK.K0 || [0.03, 1.4, 2.35, 0.0, 1.3, -0.6, 60];
-const KVERO = CK.KVERO || [-0.75, 1.5, 1.35, 0.58, 1.4, -0.25, 42];
+const KVERO = CK.KVERO || [-0.45, 1.5, 1.45, 0.68, 1.42, -0.25, 36];
 const KTOTO = CK.KTOTO || [0.14, 1.55, 0.5, 0.06, 1.52, -0.45, 40];
 const KB = CK.KB || [-0.5, 1.5, 1.4, -0.72, 1.42, -1.1, 54];
 const KBT = CK.KBT || [-0.4, 1.45, 0.75, -1.2, 1.4, -1.2, 44];
 const KP_CEL = CK.KP_CEL || [BX + HEL.x, 0.95, HEL.z + 0.32, BX + HEL.x, HEL.alto, HEL.z - 0.02, 40];
 const KP = CK.KP || [BX + 0.1, 1.05, 2.7, BX - 0.1, 0.9, -0.3, 56];
-const KPI = CK.KPI || [BX + 0.05, 1.1, 1.75, BX, 1.0, 0, 46];
+const KPI = CK.KPI || [BX + 0.05, 1.05, 2.15, BX, 1.02, 0, 46];
 const KPI2 = CK.KPI2 || [BX - 0.2, 1.15, 2.3, BX - 0.25, 0.85, 0.0, 48];
 const KPM = CK.KPM || [BX + 0.35, 1.05, 2.2, BX + 0.12, 0.7, 0.1, 50];
-const K5 = CK.K5 || [0.08, 1.45, 2.35, 0.28, 1.2, -1.0, 58];
+const K5 = CK.K5 || [-0.15, 1.6, 3.0, 0.55, 1.1, -1.5, 58];
 const KQ1C = CK.KQ1C || [-0.15, 1.45, 1.6, -0.15, 1.35, -0.7, 52];
-const KQ5 = CK.KQ5 || [0.5, 1.45, 2.0, 0.25, 1.25, -0.7, 54];
+const KQ5 = CK.KQ5 || [0.15, 1.45, 2.5, 0.12, 1.15, -0.75, 58];
 const KC = CK.KC || [BX + 0.02, 1.12, 2.1, BX, 0.95, 0, 46];
 const off = (k, d) => k.map((v, i) => v + (d[i] ?? 0));
 const PLANOS = [
@@ -896,7 +901,7 @@ const ejes = (per) => { per.raiz.updateMatrixWorld(true); const g = per.raiz.rot
 const CAMF = {
   // la ficha de frente (la cámara en el eje de la ficha, donde están los ojos de Fede: su cabeza se oculta en este plano);
   // push-in a "Alergias:"
-  ficha: (t) => { FICHA.updateMatrixWorld(true); const u = eio(sg(t, T.p2f, T.alegre - 0.1)); const x0 = lerp(0, -0.02, u), y0 = lerp(-0.005, -0.04, u); const c = FICHA.localToWorld(V3(x0, y0, lerp(0.44, 0.36, u))), o = FICHA.localToWorld(V3(x0, y0, 0)); return [c.x, c.y, c.z, o.x, o.y, o.z, lerp(50, 40, u)]; },
+  ficha: (t) => { FICHA.updateMatrixWorld(true); const u = eio(sg(t, T.p2f, T.alegre - 0.1)); const x0 = lerp(-0.04, -0.045, u), y0 = lerp(0.01, -0.03, u); const c = FICHA.localToWorld(V3(x0, y0, lerp(0.215, 0.17, u))), o = FICHA.localToWorld(V3(x0, y0, 0)); return [c.x, c.y, c.z, o.x, o.y, o.z, 50]; },   // (r1) la mitad izquierda: el aro de mate queda afuera hasta P4
   // el aro de mate: más cerca, sobre la mancha
   ficha2: (t) => { FICHA.updateMatrixWorld(true); const u = eio(sg(t, T.p4, T.p4f)); const x0 = lerp(0.01, 0.03, u), y0 = -0.04; const c = FICHA.localToWorld(V3(x0, y0, lerp(0.38, 0.3, u))), o = FICHA.localToWorld(V3(x0, y0, 0)); return [c.x, c.y, c.z, o.x, o.y, o.z, lerp(44, 34, u)]; },
   // de frente a Fede (la ficha de espaldas abajo): "Hay una mancha de mate."
@@ -911,22 +916,22 @@ const CAMF = {
 // la ficha en las dos manos de alguien, de cara a él (leyendo)
 function fichaEnManos(per, inclina = 0.35) { const a = manoMundo(per, "I", _a), b = manoMundo(per, "D", _b); FICHA.position.copy(a).add(b).multiplyScalar(0.5); per.cuerpo.getWorldQuaternion(_q); FICHA.quaternion.copy(_q); FICHA.rotateY(Math.PI); FICHA.rotateX(inclina); FICHA.translateY(-0.105); }   // agarrada de las esquinas de arriba: las manos no tapan los renglones
 // Fede · P1 la pregunta; P2 recibe la ficha y la lee; P4 la mancha; P5 la deja; parte 2 con el celular
-const LEER = { manoI: [0.1, 0.62, 0.36], manoD: [-0.1, 0.62, 0.36], codoI: [0.8, -0.6, -0.2], codoD: [-0.8, -0.6, -0.2] };
+const LEER = { manoI: [0.1, 0.46, 0.38], manoD: [-0.1, 0.46, 0.38], codoI: [0.8, -0.6, -0.2], codoD: [-0.8, -0.6, -0.2] };
 function poseFede(t) {
   const pa = planoActual;
   if (t < P1) {
     const p = poseEn(t, [
-      [0, { x: FEDE_P.x, z: FEDE_P.z, giro: FEDE_G, ...aC(0.15, 0.08), ...CARA.neutra, manoI: [0.16, 0.3, 0.3], manoD: [-0.06, 0.62, 0.17], codoD: [-0.9, -0.3, -0.1] }],
+      [0, { x: FEDE_P.x, z: FEDE_P.z, giro: FEDE_G, ...aC(0.15, 0.08), ...CARA.neutra, manoI: [0.16, 0.3, 0.3], manoD: [-0.16, 0.3, 0.3] }],
       [T.f1 - 0.15, { ...aC(0.3, 0.12), manoD: [-0.2, 0.3, 0.3], codoD: null }, 0.3],
-      [T.v2, { ...aC(0.75, 0.0), ...CARA.neutra, cejas: { alto: 0.25, ang: 0.1 } }, 0.25],
+      [T.v2, { ...aC(0.45, 0.0), ...CARA.neutra, cejas: { alto: 0.25, ang: 0.1 } }, 0.25],
       [T.vac, { ...aC(0.6, 0.22), ...SECO }, 0.2],
-      [r2(T.p2 + 0.15), { ...aC(-0.95, 0.05), ...CARA.neutra }, 0.3],   // mira a Bruno por encima del hombro
-      [r2(T.da + 0.2), { ...aC(0.05, 0.12), ...LEE, ...LEER }, 0.35],   // la lee
+      [r2(T.p2 + 0.15), { giro: -0.3, ...aC(-0.5, 0.05), ...CARA.neutra }, 0.3],   // mira a Bruno por encima del hombro
+      [r2(T.da + 0.2), { giro: FEDE_G, ...aC(0.05, 0.12), ...LEE, ...LEER }, 0.35],   // la lee
       [T.alegre, { ...aC(0.0, 0.1, -0.08), ...LEE, cejas: { alto: 0.3, ang: 0.35 } }, 0.2],
-      [r2(T.b4 - 0.1), { ...aC(-0.8, 0.05), ...CARA.neutra, cejas: { alto: 0.35, ang: 0.2 } }, 0.25],   // mira a Bruno
-      [T.p3b, { ...aC(0.05, 0.12), ...LEE, ...LEER }, 0.3],
+      [r2(T.b4 - 0.1), { giro: -0.25, ...aC(-0.45, 0.05), ...CARA.neutra, cejas: { alto: 0.35, ang: 0.2 } }, 0.25],   // mira a Bruno
+      [T.p3b, { giro: FEDE_G, ...aC(0.05, 0.12), ...LEE, ...LEER }, 0.3],
       [T.p4, { ...aC(0.0, 0.14), ...LEE, ojos: { abiertos: 0.5, y: -0.2 }, ...LEER }, 0.1],
-      [T.p4f, { ...aC(0.0, 0.05), ...CARA.incredula, ojos: { abiertos: 0.75, tension: 0.1 }, manoI: [0.15, 0.32, 0.33], manoD: [-0.15, 0.32, 0.33] }, 0.25],
+      [r2(T.p4f + 0.25), { ...aC(0.0, 0.05), ...CARA.incredula, ojos: { abiertos: 0.75, tension: 0.1 }, manoI: [0.15, 0.32, 0.33], manoD: [-0.15, 0.32, 0.33] }, 0.25],
       [T.p5, { ...aC(0.3, 0.15), ...CARA.resignado, ojos: { abiertos: 0.55, tension: 0.5 }, manoI: [0.2, 0.3, 0.38], manoD: [-0.05, 0.3, 0.4] }, 0.35],
       [r2(T.f9 + LEN.f9), { ...aC(0.45, 0.05), ...CARA.resignado, ojos: { abiertos: 0.6, tension: 0.5 } }, 0.3],
     ]);
@@ -942,9 +947,9 @@ function poseFede(t) {
   const p = poseEn(t, [
     [0, { x: FEDE_P.x, z: FEDE_P.z, giro: FEDE_G, ...aC(0.2, 0.1), ...CARA.neutra, manoI: [0.16, 0.3, 0.3], manoD: [-0.12, 0.44, 0.34], codoD: [-0.8, -0.6, -0.2] }],
     [T.f1b, { ...aC(0.3, 0.1) }, 0.2],
-    [T.v11, { ...aC(0.75, 0.0), cejas: { alto: 0.2, ang: 0.0 } }, 0.25],
+    [T.v11, { ...aC(0.45, 0.0), cejas: { alto: 0.2, ang: 0.0 } }, 0.25],
     [r2(T.f12 - 0.15), { ...aC(0.05, 0.45), ...MEDIA }, 0.15],
-    [r2(T.f12 + LEN.f12 + 0.1), { ...aC(0.6, 0.15), ...MEDIA }, 0.3],
+    [r2(T.f12 + LEN.f12 + 0.1), { ...aC(0.4, 0.15), ...MEDIA }, 0.3],
     [T.q5, { ...aC(0.0, 0.48), ...CARA.neutra, ojos: { abiertos: 0.8 } }, 0.2],
     [T.pollo, { ...aC(0.0, 0.45), ...SECO, cejas: { alto: 0.15, ang: 0.0 } }, 0.15],
   ]);
@@ -994,7 +999,7 @@ function poseBruno(t) {
     ]);
     Object.assign(p, { x: pos.x, z: pos.z, giro: anda ? Math.atan2(tg.x, tg.z) : lerp(Math.atan2(tg.x, tg.z), gFede, sg(t, T.da - 0.3, T.da)), paso: anda ? 1 : 0, inclina: (p.inclina ?? 0) + (t >= T.p3b && t < T.p4 ? 0.12 : 0) });
     // P3b: el inalámbrico en la oreja derecha y la izquierda tapando la otra oreja (gritando por el viento)
-    if (t >= T.p3b - 0.1 && t < T.p4) { Object.assign(p, { manoI: [0.3, 0.2, -0.02], codoI: [1, 0, -0.3] }); alOido(bruno, p, TEL, 1, -0.17); }   // la otra mano en la cintura
+    if (t >= T.p3b - 0.1 && t < T.p4) { Object.assign(p, { manoI: [0.3, 0.2, -0.02], codoI: [1, 0, -0.3] }); alOido(bruno, p, TEL, 1, -0.1); }   // la otra mano en la cintura
     p.t = t; bocaVoz(p, t, T.b4, ENV.b4, 0.6); bocaVoz(p, t, T.b6, ENV.b6, 0.7); return p;
   }
   // Q5: detrás de la mesa, la bolsita en la izquierda; le acerca un premio a Toto y lo guarda
@@ -1029,7 +1034,7 @@ function poseInes(t) {
     // P3: el celular de la heladerita a la oreja; P3c en la oreja
     if (pa === "P3" || pa === "P3c") {
       const u = eio(sg(t, T.atiende, T.atiende + 0.4));
-      if (u > 0) { inesP.poner(p); enOreja(celI, inesP, 1.45); const q1 = celI.quaternion.clone(), p1 = celI.position.clone(); celHel(); celI.position.lerp(p1, u); celI.position.y += Math.sin(u * Math.PI) * 0.08; celI.quaternion.slerp(q1, u); celI.updateMatrixWorld(true); manoA(inesP, p, "D", celI.localToWorld(V3(0, -0.03, 0)), 1, [-0.9, -0.45, -0.2]); }
+      if (u > 0) { inesP.poner(p); enOreja(celI, inesP, 1.45); celI.rotateY(-0.9); const q1 = celI.quaternion.clone(), p1 = celI.position.clone(); celHel(); celI.position.lerp(p1, u); celI.position.y += Math.sin(u * Math.PI) * 0.08; celI.quaternion.slerp(q1, u); celI.updateMatrixWorld(true); manoA(inesP, p, "D", celI.localToWorld(V3(0, -0.03, 0)), 1, [-0.9, -0.45, -0.2]); }
       else { celHel(t); celI.updateMatrixWorld(true); manoA(inesP, p, "D", celI.localToWorld(V3(0, -0.02, 0.05)), sg(t, T.atiende - 0.35, T.atiende), [-0.9, -0.45, -0.2]); }
     }
     // P4b: baja el mate a la arena
@@ -1039,8 +1044,8 @@ function poseInes(t) {
   // Q4: el celular se ilumina en la heladerita; lo mira, sonríe, lo da vuelta y toma mate
   const p = poseEn(t, [
     [0, { ...sentadaI, ...aC(0.1, 0.05), ...BUENA, manoI: [0.18, 0.32, 0.3], manoD: [-0.22, 0.12, 0.33], codoI: [0.8, -0.6, -0.2] }],
-    [T.mira, { ...aC(-0.75, 0.45), ...CARA.neutra, cejas: { alto: 0.35, ang: 0.0 } }, 0.25],
-    [r2(T.mira + 0.35), { ...aC(-0.75, 0.45), ...FELIZ }, 0.2],
+    [T.mira, { ...aC(-0.42, 0.45), ladea: -0.1, ...CARA.neutra, cejas: { alto: 0.35, ang: 0.0 } }, 0.25],
+    [r2(T.mira + 0.35), { ...aC(-0.42, 0.45), ...FELIZ }, 0.2],
     [r2(T.daVuelta + 0.45), { ...aC(0.0, 0.0), ...BUENA, manoI: [0.17, 0.36, 0.32] }, 0.35],
   ]);
   const k = Math.sin(sg(t, T.daVuelta - 0.3, T.daVuelta + 0.5) * Math.PI); celHel(); celI.updateMatrixWorld(true);
@@ -1060,19 +1065,19 @@ function poseToto(t) {
   const base = { x: TOTO_P.x, y: TOTO_P.y, z: TOTO_P.z, giro: 0.05, sentado: 1, cola: 0.8, orejas: 0.9, cejas: 0.4, jadeo: 0.5 };
   if (t < P1) {
     const c = poseEn(t, [
-      [0, { cab: [-0.6, -0.05, 0.1] }], [T.v2 - 0.1, { cab: [0.7, -0.05, 0.12] }, 0.25], [T.p2, { cab: [-0.55, -0.1, 0.1] }, 0.3],
+      [0, { cab: [-0.3, -0.05, 0.1] }], [T.v2 - 0.1, { cab: [0.35, -0.05, 0.12] }, 0.25], [T.p2, { cab: [-0.3, -0.1, 0.1] }, 0.3],
       [T.alegre, { cab: [-0.2, -0.05, 0.5] }, 0.15], [r2(T.alegre + 0.75), { cab: [-0.25, -0.05, 0.2] }, 0.3],
       [T.ladra, { cab: [-0.05, -0.3, 0.1] }, 0.1],
     ]);
     const lad = t >= T.ladra && t < T.ladra + 0.5 ? Math.sin(sg(t, T.ladra, T.ladra + 0.5) * Math.PI * 2) : 0, boca = t >= T.ladra - 0.04 && t < T.ladra + 0.6;
-    return { ...base, cola: pa === "P5" ? 1 : 0.8, jadeo: boca ? 1 : 0.5, cabeza: { giro: c.cab[0], asiente: c.cab[1] - 0.1 * lad, ladea: c.cab[2] }, t };
+    return { ...base, cola: pa === "P5" ? 1 : 0.8, jadeo: boca ? 1 : 0.15, cabeza: { giro: c.cab[0], asiente: c.cab[1] - 0.1 * lad, ladea: c.cab[2] }, t };
   }
   const c = poseEn(t, [
-    [0, { cab: [-0.45, -0.05, 0.1], or: 0.9, ce: 0.4 }], [T.v11, { cab: [0.55, -0.05, 0.12] }, 0.2], [r2(T.f12 + 0.1), { cab: [-0.45, -0.05, 0.15] }, 0.2],
+    [0, { cab: [-0.3, -0.05, 0.1], or: 0.9, ce: 0.4 }], [T.v11, { cab: [0.35, -0.05, 0.12] }, 0.2], [r2(T.f12 + 0.1), { cab: [-0.3, -0.05, 0.15] }, 0.2],
     [T.q5, { cab: [0.5, -0.15, 0.1], or: 1, ce: 0.6 }, 0.2], [T.acerca, { cab: [0.6, 0.2, 0.05] }, 0.25],
     [r2(T.guarda - 0.2), { cab: [0.85, -0.05, 0.35], or: 0.12, ce: -0.85 }, 0.3],   // ofendido: orejas abajo, la cabeza ladeada hacia Bruno
   ]);
-  return { ...base, orejas: c.or ?? 0.9, cejas: c.ce ?? 0.4, cola: t >= T.guarda - 0.2 ? 0.1 : 0.8, jadeo: t >= T.guarda - 0.3 ? 0 : 0.5, cabeza: { giro: c.cab[0], asiente: c.cab[1], ladea: c.cab[2] }, t };
+  return { ...base, orejas: c.or ?? 0.9, cejas: c.ce ?? 0.4, cola: t >= T.guarda - 0.2 ? 0.1 : 0.8, jadeo: t >= T.guarda - 0.3 ? 0 : t >= T.acerca ? 0.6 : 0.15, cabeza: { giro: c.cab[0], asiente: c.cab[1], ladea: c.cab[2] }, t };
 }
 
 // =====================================================================================================
@@ -1108,11 +1113,11 @@ function renderAt(tIn) {
   };
   fede.raiz.visible = vis.fede; vero.raiz.visible = vis.vero; bruno.raiz.visible = vis.bruno; inesP.raiz.visible = vis.ines;
   for (const s of SALA) s.raiz.visible = vis.sala; TRANS.visible = vis.sala; coco.raiz.visible = vis.sala; toto.raiz.visible = vis.toto;
-  for (const c of CARTEL) c.visible = true;
+  for (const c of CARTEL) c.visible = false;   // (r1) salía cortado o fantasma debajo del chip
   // los objetos de mano
   FICHA.visible = cons && !p2 && t >= T.p1b; TEL.visible = cons && !p2 && t >= T.p1b; celF.visible = cons && p2; celV.visible = pa === "Q3v";
   celI.visible = playa; MATE.visible = playa; BOLSA.visible = pa === "Q5"; PREMIO.visible = pa === "Q5" && t >= T.acerca - 0.3 && t < T.guarda + 0.05;
-  LENTES_ARRIBA.visible = pa === "C"; for (const o of LENTES_I) { if (!o.userData.s0) o.userData.s0 = o.scale.clone(); if (pa === "C") o.scale.setScalar(1e-4); else o.scale.copy(o.userData.s0); }   // (ojoLejano pisa .visible: se achican)
+  LENTES_ARRIBA.visible = false; for (const o of LENTES_I) { if (!o.userData.s0) o.userData.s0 = o.scale.clone(); if (pa === "C") o.scale.setScalar(1e-4); else o.scale.copy(o.userData.s0); }   // (ojoLejano pisa .visible: se achican)
   // el viento: el ala del sombrero y los gajos de la sombrilla (fuerte en la parte 1, suave en la 2)
   const vto = !p2 ? 1 : 0.3;
   ALA.rotation.x = -vto * (0.1 + 0.07 * Math.sin(t * 13) + 0.04 * Math.sin(t * 29 + 1)) - (pa === "P3" && t > T.atiende && t < T.p3b ? 0.12 * sg(t, T.atiende, T.i5) : 0);
@@ -1140,12 +1145,12 @@ function renderAt(tIn) {
   // el mate (playa): en la mano izquierda de Inés, o en la arena después de P4b
   if (MATE.visible) {
     if (pa === "P4b" && t >= T.apoya + 0.45) { MATE.position.copy(MATE_ARENA); MATE.rotation.set(0, 0.4, 0); }
-    else { const m = manoMundo(inesP, "I", _a); MATE.position.copy(m).add(V3(0, -0.11, 0.02)); MATE.rotation.set(0, 0.4, 0); }
+    else { const m = manoMundo(inesP, "I", _a); MATE.position.copy(m).add(V3(0, -0.07, 0.02)); MATE.rotation.set(0, 0.4, 0); }
   }
   if (playa && !(pa === "P3" && t >= T.atiende) && pa !== "P3c" && pa !== "Q4") celHel(t < P1 ? t : -1);
   if (pa === "P4b" || pa === "C") celHel(-1);
   if (pa === "Q4") celHel();
-  if (pa === "Q5") { BOLSA.scale.setScalar(1.5); const m = manoMundo(bruno, "I", _a); BOLSA.position.copy(m).add(V3(0, -0.17, 0)); bruno.cuerpo.getWorldQuaternion(_q); BOLSA.quaternion.copy(_q); const d = manoMundo(bruno, "D", _b); PREMIO.position.copy(d).add(V3(0, 0.02, 0.03)); }
+  if (pa === "Q5") { BOLSA.scale.setScalar(1.9); const m = manoMundo(bruno, "I", _a); BOLSA.position.copy(m).add(V3(0, -0.24, 0.02)); BOLSA.rotation.set(0, Math.atan2(KQ5[0] - BOLSA.position.x, KQ5[2] - BOLSA.position.z), 0);   // (r1) la etiqueta de frente a cámara const d = manoMundo(bruno, "D", _b); PREMIO.position.copy(d).add(V3(0, 0.02, 0.03)); }
   // ---- cámara (después de las poses: algunas siguen a la ficha o a una cara) ----
   if (Array.isArray(pl[2])) ponerCam(catmull(pl[2], t), t);
   else if (typeof pl[2] === "string") ponerCam(CAMF[pl[2]](t), t);
@@ -1179,8 +1184,8 @@ function tarjetas(t) {
   }
   if (pa === "P1b" && t >= T.v2) hablar(GL.v2, vero, ent(T.v2), 1, -60);
   if ((pa === "P1b" || pa === "P2") && t >= T.vac) ponerGlobo(GL.vac, 540, 1700, ent(T.vac), null, 2);
-  if (pa === "P2f" && t >= T.f3) { verGlobo(GL.f3, t >= T.o ? 99 : 3); ponerGlobo(GL.f3, 540, 250, ent(T.f3), null, 1); }
-  if (pa === "P2t") { verGlobo(GL.f3, 99); ponerGlobo(GL.f3, 540, 250, 1, null, 1); }
+  if (pa === "P2f" && t >= T.f3) { if (t < T.o) ponerGlobo(GL.f3a, 540, 1770, ent(T.f3), null, 1); else ponerGlobo(GL.f3, 540, 1740, 1, null, 1); }
+  if (pa === "P2t") ponerGlobo(GL.f3, 540, 1740, 1, null, 1);
   if (pa === "P2b" && t >= T.b4) hablar(GL.b4, bruno, ent(T.b4), 1, 40);
   if (pa === "P3" && t >= T.atiende) ponerGlobo(GL.playa, 330, 230, ent(T.atiende), null, 1);
   if (pa === "P3" && t >= T.i5) { verGlobo(GL.i5, t >= T.i5 + 0.62 ? 99 : 1); hablar(GL.i5, inesP, ent(T.i5), 2, 0); }
@@ -1189,17 +1194,19 @@ function tarjetas(t) {
   if (pa === "P4f" && t >= T.f8) hablar(GL.f8, fede, ent(T.f8), 1, 0);
   if (pa === "P5") {
     if (t >= T.f9 && t < T.ladra - 0.05) hablar(GL.f9, fede, ent(T.f9), 1, 0);
-    ponerGlobo(GL.r1, 540, 1300, ent(T.rot[0]), null, 1); ponerGlobo(GL.r2, 540, 1450, ent(T.rot[1]), null, 1); ponerGlobo(GL.r3, 540, 1640, ent(T.rot[2]), null, 1);
+    ponerGlobo(GL.r1, 300, 1420, ent(T.rot[0]), null, 1);
+    if (t >= T.rot[1]) { const pu = enPantalla(V3((PU0 + PU1) / 2, 1.0, ZF - 0.8)); ponerGlobo(GL.r2, 700, 1600, ent(T.rot[1]), null, 1); ponerGuia(GUIAS[0], 700, 1600 - GL.r2.userData.H / 2 - 8, pu[0], pu[1], eo(sg(t, T.rot[1] + 0.05, T.rot[1] + 0.3))); }
     if (t >= T.ladra) { const [hx, hy] = objPx(toto.cabeza, V3(0, 0.42, 0)); ponerGlobo(GL.guau, hx + 140, hy - 150, ent(T.ladra), [hx, hy - 10], 2); }
   }
   if (pa === "Q1") { ponerGlobo(GL.sab2, 330, 430, 1, null); if (t >= T.f1b) { const [hx, hy] = coronillaPx(fede); ponerGlobo(GL.f1b, hx + 60, Math.max(hy - 100 - GL.f1b.userData.H / 2, 580), ent(T.f1b), [hx, hy + 6], 2); } }
   if (pa === "Q1b" && t >= T.v11) hablar(GL.v11, vero, ent(T.v11), 1, -60);
   if (pa === "Q1c" && t >= T.f12) hablar(GL.f12, fede, ent(T.f12), 1, 0);
-  if (pa === "Q2") { ponerGlobo(GL.rHC, 540, 150, 1, null, 1); if (t >= T.f13 && t < T.desliza + 0.2) ponerGlobo(GL.f13, 760, 1240, ent(T.f13), null, 2); if (t >= T.gira - 0.55) ponerEstudios(t, 540, 1760); }
+  if (pa === "Q2") { if (t >= T.f13 && t < T.desliza + 0.2) ponerGlobo(GL.f13, 540, 150, ent(T.f13), null, 2); else ponerGlobo(GL.rHC, 540, 150, 1, null, 1); if (t >= T.gira - 0.3) ponerGlobo(GL.rEst, 540, 1720, ent(T.gira - 0.3), null, 2); }
   if (pa === "Q3") ponerGlobo(GL.rRec, 540, 150, 1, null, 1);
   if (pa === "Q3i") ponerGlobo(GL.rVero, 540, 150, 1, null, 1);
   if (pa === "Q3v") { if (t >= T.v14) hablar(GL.v14, vero, ent(T.v14), 1, 0); if (t >= T.min) ponerGlobo(GL.min, 540, 1720, ent(T.min), null, 2); }
   if (pa === "Q4" && t >= T.mira) ponerGlobo(GL.vac2, 540, 230, ent(T.mira), null, 1);
+  if (pa === "Q5" && t >= T.bolsa) { const [bx, by] = objPx(BOLSA, V3(0, 0.12, 0.04)); ponerGlobo(GL.rBolsa, 800, 1560, ent(T.bolsa), null, 1); ponerGuia(GUIAS[1], 800, 1560 - GL.rBolsa.userData.H / 2 - 8, bx, by, eo(sg(t, T.bolsa + 0.05, T.bolsa + 0.3))); }
   if (pa === "Q5" && t >= T.f15) { verGlobo(GL.f15, t >= T.pollo ? 99 : 1); hablar(GL.f15, fede, ent(T.f15), 1, 0); }
 }
 
