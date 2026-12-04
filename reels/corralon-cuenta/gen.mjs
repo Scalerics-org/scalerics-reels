@@ -38,9 +38,9 @@ T.p1g = r2(fin("m1") + 0.02); T.g2 = r2(fin("m1") + 0.1);
 T.p1m = r2(fin("g2") + 0.08); T.m3 = r2(T.p1m + 0.06);
 // P2 · el montaje sin voz: cenital del cuaderno, el dedo baja renglón por renglón y cada uno se encierra en rojo
 T.p2 = r2(fin("m3") + 0.1);
-T.circ = [0.2, 0.5, 0.8, 1.1].map((d) => r2(T.p2 + d)); T.rotR = r2(T.p2 + 1.35);   // (r1) cada 0,3 s
+T.circ = [0.15, 0.39, 0.63, 0.87].map((d) => r2(T.p2 + d)); T.rotR = r2(T.p2 + 1.08);   // (r3) cada 0,24 s: el montaje 0,25 s más corto (el aire va al remate del final)
 // P3 · plano medio: "Firmó acá." · P3i inserto de la firma: "Eso es un resorte." · P3p la pausa (los dos mirando, el camión)
-T.p3 = r2(T.p2 + 1.9); T.g4 = r2(T.p3 + 0.3);
+T.p3 = r2(T.p2 + 1.65); T.g4 = r2(T.p3 + 0.2);   // (r3) -0,25 / -0,1
 T.p3i = r2(fin("g4") + 0.1); T.m5 = r2(T.p3i + 0.3);
 T.p3p = r2(fin("m5") + 0.1);
 // P4 · el remate: "Te lo descuento." y tacha el total; rótulo "Descontado"; Mónica cierra la carpeta
@@ -78,13 +78,13 @@ T.q3b = r2(T.q3c + 0.95); T.t16 = r2(T.q3b + 0.12); T.billetera = r2(T.t16 + COR
 // "Pagar" → "Pagado ✓" · Q4m "Nada. Ya conozco a Pepe." y Pepe saluda desde el portón
 T.q4 = r2(fin("t16") + 0.22); T.g17 = r2(T.q4 + 0.25);
 T.q4c = r2(fin("g17") + 0.06); T.rotQ4 = r2(T.q4c + 0.3); T.pagar = r2(T.q4c + 0.6); T.pagado = r2(T.pagar + 0.1);
-T.q4m = r2(T.q4c + 1.0); T.m18 = r2(T.q4m + 0.1); T.saludo = r2(T.m18 + 0.3);
+T.q4m = r2(T.q4c + 1.0); T.m18 = r2(T.q4m + 0.1); T.para = r2(T.q4m + 0.35); T.saludo = r2(T.q4m + 0.85);   // (r3) Pepe frena, suelta la carretilla y recién después gira y saluda
 // C · Gustavo a cámara atrás del mostrador: "Comentá CUENTA…"
-T.c = r2(fin("m18") + 0.06); T.g19 = r2(T.c + 0.04);
+T.c = r2(fin("m18") + 0.41); T.g19 = r2(T.c + 0.04);   // (r3) +0,35 s de aire después de "Ya conozco a Pepe."
 const iCom = PAL.g19.findIndex((w) => /CUENTA/i.test(w.text ?? w.word ?? ""));
 T.palabra = r2(T.g19 + Math.max(0.2, (PAL.g19[iCom >= 0 ? iCom : 1].start ?? 0.2) + 0.02));
 const DUR = Math.ceil((Math.ceil((T.g19 + LEN.g19) * 30) / 30) * 1e4) / 1e4;   // (r2) g19 trae 0,06 s de cola; cierre ≤ 3,0 s
-T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.9));
+T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 2.05));   // (r3) la línea final ≥ 2 s
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -321,12 +321,13 @@ s("sfx/madera-tabla.wav", T.carpeta + 0.22, 0, { techo: -42, dur: 0.3, fin: 0.08
 // P5 · Mónica camina al portón, la carretilla vacía de Pepe entra; "¿Y vos quién sos?" / "Pepe."
 s("bgm/pizzicato.wav", T.p5, 0, { desde: 2.0, dur: r2(P1 - T.p5 + 0.02), fi: 0.15, fin: 0.12, techo: -40 });
 whoosh(T.p5 - 0.05, -48);
-pasos(T.p5 + 0.05, T.p7 + 0.9, -46, 0.32);
-carretilla(T.p5 - 0.2, T.p7 + 1.3, -46);
+pasos(T.p5 + 0.05, T.p7 + 2.2, -46, 0.32);   // (r3) hasta que Pepe frena
+carretilla(T.p5 - 0.2, T.p7 + 2.3, -46);
 voz("p7", T.p7, -1);
 s("sfx/paso-3.wav", r2(fin("p7") + 0.05), 0, { techo: -44 });   // (r2) la frenada de Mónica
 voz("m8", T.m8, -1);
 voz("p9", T.p9, -1);
+pop(T.p9 + LEN.p9 + 0.01, -46);   // (r3) el "…" mudo de Mónica
 // P6 · el cuaderno se desliza por la mesada; "Firmá acá."; el inserto: la birome (el mismo resorte); stinger al cartel
 s("sfx/k-cloth_2.wav", T.p6 + 0.05, 0, { techo: -45, dur: 0.4, fin: 0.1 });
 voz("g10", T.g10, -1);
@@ -347,8 +348,8 @@ s("sfx/whoosh.mp3", P2 - 0.3, 0, { techo: -44 });
 s("sfx/pajaro.wav", P2 + 0.1, 0, { techo: -46, dur: 2.5, fin: 0.6 });
 calle(P2, T.q2, -48);
 s("sfx/zumbido.wav", P2, 0, { loop: true, dur: r2(T.q2 - P2), fi: 0.1, fin: 0.2, techo: -48, lp: 700 });
-pasos(P2 + 0.05, T.p7b + 1.0, -46, 0.32);
-carretilla(P2 + 0.05, T.p7b + 1.3, -43);
+pasos(P2 + 0.05, T.p7b + 2.8, -46, 0.32);   // (r3) hasta que Pepe frena
+carretilla(P2 + 0.05, T.p7b + 2.85, -43);
 voz("p7", T.p7b, -1);
 whoosh(T.q1g - 0.05, -48);
 voz("g12", T.g12, -1);
@@ -377,7 +378,7 @@ whoosh(T.q3t - 0.04, -48);
 voz("g15", T.g15, -1);
 toque(T.pide, -41); s("sfx/whoosh.mp3", T.pide + 0.06, 0, { techo: -45, vel: 1.5, dur: 0.4, fin: 0.1 });
 noti(T.q3c + 0.05, -40); pop(T.rotQ3, -43);
-toque(T.noRec, -41); s("sfx/k-tick-2.wav", T.noAut, 0, { techo: -42 });
+toque(T.noRec, -41); s("sfx/k-tick-2.wav", T.noAut, 0, { techo: -45 });   // (r3) -3: pegado al arranque de "Bueno. Pago yo."
 whoosh(T.q3b - 0.05, -48);
 voz("t16", T.t16, -1);
 s("sfx/k-cloth_2.wav", T.billetera, 0, { techo: -44, dur: 0.4, fin: 0.1 });   // la billetera sale del bolsillo
@@ -389,7 +390,7 @@ for (let k = 0; k < 4; k++) tic(T.q4c + 0.15 + k * 0.1, -46);
 toque(T.pagar, -41); ding(T.pagado, -39);
 whoosh(T.q4m - 0.05, -48);
 voz("m18", T.m18, -1);
-carretilla(T.q4m, T.c + 0.2, -47);
+carretilla(T.q4m, T.para + 0.05, -47); s("sfx/madera-golpe.wav", T.para + 0.03, 0, { techo: -46, dur: 0.25, fin: 0.06 });   // (r3) frena: la carretilla se apoya
 // C · Gustavo a cámara: pop en CUENTA, la línea chica
 whoosh(T.c - 0.06, -47);
 voz("g19", T.g19, -1, { fin: 0.1 });

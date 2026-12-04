@@ -160,3 +160,36 @@ P6i 18,29 · cartel 19,29-21,45 · Q1 21,45 · Q1g 24,54 · Q1p 25,19 · Q1t 25,
 - Sin arreglar (bajos): dedos de la mano de Mónica siguen siendo pastillas (ya no sobre ladrillos), P6 con la carretilla
   navy sobre el frente navy, el cuello largo de Tito, pizarrón cortado detrás de Gustavo en el cierre, sliver de "$ 520"
   arriba de CORRALONES.
+
+## Corrección ronda 3 · 45,77 s (igual que r2)
+Planos (s): P1 0 · P1g 1,85 · P1m 2,73 · P2 4,62 · P3 6,27 · P3i 7,22 · P3p 8,84 · P4 9,34 · P5 11,32 · P5p 15,82 · P6 16,92 ·
+P6i 17,94 · cartel 18,94-21,1 · Q1 21,1 · Q1g 24,19 · Q1p 24,84 · Q1t 25,54 · Q1f 26,4 · Q2c 28,33 · Q2m 29,23 · Q2ok
+31,02 · Q3 31,64 · Q3t 34,64 · Q3c 35,79 · Q3b 36,74 · Q4 38,47 · Q4c 39,73 · Q4m 40,73 (Pepe frena 41,08, saluda 41,58) ·
+C 42,86 (CUENTA 43,1, línea chica 43,72; cierre 2,91 s).
+- Ritmo: +0,35 s de aire entre "Ya conozco a Pepe." y "Comentá CUENTA" (hueco m18→g19 0,17 → 0,53 s; `T.c = fin(m18) +
+  0,41`), sacados del hueco mudo m3→g4: el montaje P2 con los círculos cada 0,24 s (1,9 → 1,65 s; rótulo visible 0,57 s)
+  y g4 a 0,2 s del corte a P3 (antes 0,3). Todo lo que va después de P2 se corrió -0,35 s; la duración no cambia.
+- Arte: P6i el cuerpo de la birome termina dentro del puño (ya no asoma la tapa por arriba de la mano; solo la punta va a
+  la hoja) · INS_O (Q2c/Q2ok/Q3c): sin palma, manga ni contorno; dedos cápsula de verdad (ShapeGeometry, antes el
+  RoundedBox de 4 mm de espesor dejaba esquinas rectas) que asoman por detrás del borde izquierdo, pulgar cápsula sobre el
+  borde derecho y el talón detrás del celular · Q2m Pepe saluda con la DERECHA (lado libre del cuadro; sale de la
+  manija con lev), gira recién después de soltar la carretilla; cámara CQ2m más abierta (fov 54) con Mónica entera · Q4
+  con cámara propia CQ4 (fov 50: Gustavo y Mónica enteros) y "¿Algo para descontar?" arriba de la cabeza, sobre el
+  pizarrón · Q4m Pepe frena en T.para con la carretilla de costado, la suelta y recién ahí gira (0,45 s) y saluda: la
+  carretilla ya no rota · P4 cámara más atrás y hacia Gustavo (cabeza entera) y la burbuja más arriba · cuadro 0 la
+  cámara mira 0,12 m más arriba: "$ 520" queda detrás de CORRALONES · "Pagado ✓" con espacio.
+- Sonido: carretilla de Q4m hasta T.para + golpe seco (madera-golpe -46) cuando se apoya · carretilla y pasos de P5
+  hasta T.p7 + 2,3 y de Q1 hasta T.p7b + 2,85 (Pepe todavía empuja) · pop del "…" mudo · tic de "No autorizado" -3 dB ·
+  paso10.sh con TP=-1,7 (las dos pasadas).
+- Línea chica del cierre desde DUR - 2,05 (≥ 2 s en pantalla, lo pedía el check).
+- Mezcla (MEDIR=1): -14,0 LUFS, pico -1,6 dBFS, mediana voz-resto +23,9 LU, mínimo +5,1 en 36,5 s (artefacto: la voz
+  t16 arranca en 36,86; en ventanas de 50 ms el cuerpo de "Bueno" está 22-30 dB arriba del resto), sin voz máx -31,8.
+- Portada: `portada-src/fondo-limpio.png` (LIMPIO=1 VER=portada, t 1,0; cámara nueva [-0,3, 1,9, 3,25 → -0,12, 1,2,
+  -0,05, fov 44]: Gustavo entero detrás del mostrador y Mónica con el dedo en el cuaderno, las caras entre y 500 y
+  1100; abajo queda el frente navy para el texto). portada.json sin cambios (cumple el punto 7). Sin correr portada.mjs.
+- Pasadas: prev r3a-r3d y por-*; renders/snap/r3 (48 cuadros: cuadro 0, P2 y su corte, P4, P6i, Q2c/Q2m/Q2ok, Q3c, Q4,
+  Q4c, Q4m cada 0,1-0,15 s en el frenado y el corte a C). `check --json`: 0 errores.
+- Sin arreglar (bajos): asoma cortado "PRECIOS" del pizarrón arriba de CORRALONES en el cuadro 0 (bajarlo más mete los
+  precios entre la caja y el chip), P2 con texto ~30 px, piolín recto de P3i, P5 de 4,5 s y Pepe de espaldas, P6
+  carretilla navy sobre navy, Q1 Pepe cortado en "Buenas.", cuello de Tito y tablet cortada en Q3, pizarrón cortado en
+  el cierre, "Pago yo." / "Pepe." suelto sin retomar (sin escuchar), huecos de 0,17-0,2 s del ping-pong.
