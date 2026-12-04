@@ -956,7 +956,7 @@ const PZ_AUR = () => plaPunto(700, PL_Y0 - 2, 0);      // el punto de la aureola
 const CP3 = (k) => { const c = PLA_MOS, z = c.z + 0.169 - 0.02 * eio(k); return [c.x, Y + 1.16 - 0.06 * k, z, c.x, Y, z, 40, 1]; };
 const CP4 = (k) => { const u = eio(k); return L2([XC + 0.0, 2.3, 0.0, XC - 0.62, 0.75, ZV, 54], [XC - 0.06, 1.98, 0.5, FV4.x + 0.05, 1.42, FV4.z, 15], u); };
 const CP4b = (k) => L2([XC, 1.5, 3.9, XC, 1.32, PU.z, 42], [XC, 1.5, 3.78, XC, 1.32, PU.z, 41.5], k);
-const CP4c = (k) => L2([FV4.x + 0.2, 1.5, ZV - 2.0, FV4.x + 0.12, 1.42, FV4.z, 34], [FV4.x + 0.2, 1.5, ZV - 1.85, FV4.x + 0.12, 1.44, FV4.z, 33], k);   // (r2 N2) cerca: Flor y la botella, el parante a la derecha
+const CP4c = (k) => L2([FV4.x - 0.02, 1.45, ZV - 2.2, FV4.x - 0.1, 1.3, FV4.z, 36], [FV4.x - 0.02, 1.45, ZV - 2.05, FV4.x - 0.1, 1.31, FV4.z, 35], k);   // (r3 A1) la botella adentro del cuadro   // (r2 N2) cerca: Flor y la botella, el parante a la derecha
 const CQ1 = (k) => L2([XC + 1.25, 1.85, VERA_MOS.z - 4.1, XC + 1.25, 1.2, VERA_MOS.z, 42], [XC + 1.25, 1.85, VERA_MOS.z - 3.95, XC + 1.25, 1.2, VERA_MOS.z, 41], k);
 const CQ3v = (k) => L2([XC + 1.25, 1.5, VERA_MOS.z - 1.7, VM.x, 1.48, VM.z, 42], [XC + 1.27, 1.5, VERA_MOS.z - 1.57, VM.x, 1.48, VM.z, 41], k);
 const CQ5 = (k) => L2([XC - 0.05, 1.72, ZV + 3.8, XC - 0.05, 1.14, 0.4, 54], [XC - 0.05, 1.72, ZV + 3.65, XC - 0.05, 1.14, 0.4, 53], k);
@@ -1014,8 +1014,8 @@ function poseMauro(t, pa) {
     ]);
     const oreja = cabezaA(mauro, p, V3(-0.34, 0.1, 0.06));
     // (r2 N1) "Perdón.": baja el celular delante del pecho (lejos de la boca) y lo mira; ahí se queda hasta el corte
-    const baja = eio(sg(t, T.m3 - 0.4, T.m3 - 0.05));
-    manoA(mauro, p, oreja, 1, "D"); if (baja > 0) { const m0 = aCuerpo(mauro, p, oreja); p.manoD = m0.map((v, i) => lerp(v, [-0.14, 0.3, 0.4][i], baja)); p.cabeza.asiente = lerp(p.cabeza.asiente, 0.35, baja); p.ojos.y = lerp(p.ojos.y, -0.6, baja); }
+    const baja = eio(sg(t, T.m3 - 0.18, T.m3 + 0.15));   // (r3 M2) baja cuando se va la burbuja de la gomería
+    manoA(mauro, p, oreja, 1, "D"); if (baja > 0) { const m0 = aCuerpo(mauro, p, oreja); p.manoD = m0.map((v, i) => lerp(v, [-0.3, 0.22, 0.36][i], baja)); p.cabeza.asiente = lerp(p.cabeza.asiente, 0.35, baja); p.ojos.y = lerp(p.ojos.y, -0.6, baja); }
     p.t = t; bocaVoz(p, t, T.m1, ENV.m1, 0.55); bocaVoz(p, t, T.m3, ENV.m3, 0.6); return p;
   }
   if (t < T.p3) {
@@ -1092,7 +1092,8 @@ function poseFlor(t, pa) {
       [0, { x: q5 ? FV.x : FV4.x, z: q5 ? FV.z + 0.25 : FV4.z, giro: q5 ? 0.5 : -2.6, ...aC(0.0, 0.05), ...SONRIE, ...BRAZOS.costado, manoI: [0.22, 0.46, 0.27], codoI: [0.8, -0.7, -0.1], dedoI: 0.4, respira: 1.3 }],
       ...(q5 ? [[T.v12 + 0.3, { ...aC(0.22, 0.0, 0.05), ...SONRIE }, 0.3], [T.f13, { ...aC(0.12, -0.02, -0.04), ...FELIZ }, 0.2], [T.saluda + 0.25, { giro: 0.15, ...aC(0.0, -0.05), ...RISA }, 0.35]] : []),
     ]);
-    if (!q5) { const tk = tomaK(t); if (tk > 0) { p.cabeza.asiente = lerp(p.cabeza.asiente, -0.18, tk); flor.poner(p); const g = tomaGeo(); manoA(flor, p, g.base.clone().addScaledVector(g.arriba, 0.14), tk, "I"); } }
+    if (!q5 && t >= T.p4c) { p.manoI = [0.2, 0.12, 0.34]; p.codoI = [0.8, -0.7, -0.1]; p.cabeza.asiente = 0.12; }   // (r3 A1) la muestra delante del pecho
+    if (false) { const tk = tomaK(t); if (tk > 0) { p.cabeza.asiente = lerp(p.cabeza.asiente, -0.18, tk); flor.poner(p); const g = tomaGeo(); manoA(flor, p, g.base.clone().addScaledVector(g.arriba, 0.14), tk, "I"); } }
     else { const lv = 0; if (lv > 0) { p.manoI = [lerp(p.manoI[0], 0.34, lv), lerp(p.manoI[1], 0.72, lv), lerp(p.manoI[2], 0.2, lv)]; p.codoI = [1, -0.4, 0]; } }
     p.t = t; bocaVoz(p, t, T.f13, ENV.f13, 0.6); return p;
   }
@@ -1130,7 +1131,7 @@ function poseVera(t, pa) {
     // Q1: detrás del mostrador, tipea en la tablet
     const p = poseEn(t, [[0, { x: VM.x, z: VM.z, giro: Math.PI - 0.35, inclina: 0.06, ...aC(-0.3, 0.3), ...AMABLE, ...BRAZOS.costado }], [T.f4b + 0.6, { ...aC(0.5, 0.05), ...RISA }, 0.3]]);
     const tip = Math.sin(t * 24) * 0.012;
-    manoA(vera, p, V3(TABLET.position.x + 0.2, Y_TAB + 0.04 + tip * 0.3, TABLET.position.z + 0.12), 1, "I");   // (r2) la mano al lado de la tablet, no la atraviesa
+    if (false) manoA(vera, p, V3(TABLET.position.x + 0.2, Y_TAB + 0.04 + tip * 0.3, TABLET.position.z + 0.12), 1, "I");   // (r2) la mano al lado de la tablet, no la atraviesa
     p.t = t; return p;
   }
   if (t >= T.q3 && t < T.q4) {
@@ -1217,6 +1218,7 @@ function ponerObjetos(t, pa) {
   else { BIR.position.set(PIOLIN_A.x - 0.02, Y - 0.3, MOS.z0 - 0.025); BIR.rotation.set(0, 0, 0.08); }   // cuelga del canto
   BIR.updateMatrixWorld(true); ponerPiolin(birCola(), BIR.visible);
   // ---- la botella ESTUDIO MAURO ----
+  BOTELLA.scale.setScalar(1.25);
   BOTELLA.visible = (t >= T.p2 && t < T.p3) || (t >= T.p4 && t < P1) || (p2 && t < T.q3) || (t >= T.q5 && t < T.c);
   if (t >= T.p2 && t < T.p2i) {
     if (t < T.da + 0.15) { enManoDe(BOTELLA, mauro, "D", V3(0, -0.1, 0.0)); BOTELLA.rotation.set(0, Math.PI, 0); }
@@ -1226,13 +1228,13 @@ function ponerObjetos(t, pa) {
     const a = PZ_AUR(), b = eio(sg(t, T.p2i, T.apoya)), sube = ei(sg(t, T.levanta, T.levanta + 0.3));
     BOTELLA.position.set(a.x, a.y + 0.4 * (1 - b) + 0.6 * sube, a.z); BOTELLA.rotation.set(0, 0, 0);
   } else if (t >= T.p4 && t < P1 || t >= T.q5 && t < T.c) {
-    enManoDe(BOTELLA, flor, "I", V3(0, -0.13, 0)); BOTELLA.rotation.set(0, Math.PI * 0.92, 0);
+    BOTELLA.scale.setScalar(pa === "P4c" ? 1.8 : 1.25); enManoDe(BOTELLA, flor, "I", V3(0, pa === "P4c" ? 0.02 : -0.13, 0.05 * (pa === "P4c"))); BOTELLA.rotation.set(0, Math.PI * 0.92, 0);   // (r3 A1) en P4c la agarra de abajo: la etiqueta queda libre
   } else if (t >= P2 && t < T.q2) { enManoDe(BOTELLA, flor, "I", V3(0, -0.13, 0)); BOTELLA.rotation.set(0, -0.35, 0); }
   else if (t >= T.q2 && t < T.q3) { BOTELLA.position.set(40.42, ESC_Y, -0.18); BOTELLA.rotation.set(0, 0.4, 0); }
   BOTELLA.traverse((o) => { if (o.isMesh) o.castShadow = pa !== "P2i"; });   // (r2 N9) sin la sombra que quedaba flotando
   // ---- el celular de Mauro (P1 en la oreja; C2 en las dos manos) ----
   CEL_M.visible = t < T.p2;
-  if (t < T.p2) { const m = manoMundo(mauro, "D", _a); CEL_M.position.copy(m).add(V3(0.0, 0.05, 0.0)); mauro.cabeza.updateMatrixWorld(true); const q = mauro.cabeza.getWorldQuaternion(new THREE.Quaternion()); CEL_M.quaternion.copy(q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -0.85, 0.2))); const kb = eio(sg(t, T.m3 - 0.4, T.m3 - 0.05)); if (kb > 0) { const o = new THREE.Object3D(); o.position.copy(CEL_M.position); o.lookAt(mauro.cabeza.localToWorld(V3(0, 0.1, 0.3))); o.rotateX(0.15); CEL_M.quaternion.slerp(o.quaternion, kb); } }   // (r1 A4) de 3/4 a cámara: se ve el celular
+  if (t < T.p2) { const m = manoMundo(mauro, "D", _a); CEL_M.position.copy(m).add(V3(0.0, 0.05, 0.0)); mauro.cabeza.updateMatrixWorld(true); const q = mauro.cabeza.getWorldQuaternion(new THREE.Quaternion()); CEL_M.quaternion.copy(q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -0.85, 0.2))); const kb = eio(sg(t, T.m3 - 0.18, T.m3 + 0.15)); if (kb > 0) { const o = new THREE.Object3D(); CEL_M.position.add(V3(0, 0.03, -0.06).multiplyScalar(kb)); o.position.copy(CEL_M.position); o.lookAt(-0.98, 1.5, -0.65); CEL_M.quaternion.slerp(o.quaternion, kb); } }   // (r1 A4) de 3/4 a cámara: se ve el celular
   else if (pa === "C2") { const a = manoMundo(mauro, "I", new THREE.Vector3()), b = manoMundo(mauro, "D", new THREE.Vector3()); CEL_M.position.copy(a.add(b).multiplyScalar(0.5)).add(V3(0, 0.06, -0.03)); CEL_M.rotation.set(-0.75, Math.PI, 0, "YXZ"); }
   CEL_M.userData.pantalla.material.map = pa === "C2" ? celComT : celLlamaT;
   // ---- el celular de Flor (Q2) y el de Vera (Q3v) ----
@@ -1241,7 +1243,7 @@ function ponerObjetos(t, pa) {
   CEL_V.visible = pa === "Q3v";
   if (CEL_V.visible) { const m = manoMundo(vera, "D", _a); CEL_V.position.copy(m).add(V3(0.0, 0.05, 0.0)); const q = vera.cabeza.getWorldQuaternion(new THREE.Quaternion()); CEL_V.quaternion.copy(q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -0.45, 0.2))); }
   // ---- la tablet de Vera, el café, el mate y el termo de Mauro ----
-  TABLET.position.set(VM.x - 0.4, YV, VERA_MOS.z - 0.05); TABLET.rotation.y = Math.PI - 0.25;   // (r2 N6) la pantalla hacia la sala (se ve la ficha) TABLET.visible = pa === "Q1"; ponerTablet3D(t, pa);
+  TABLET.position.set(VM.x - 0.4, YV, VERA_MOS.z - 0.05); TABLET.rotation.y = Math.PI - 0.25; TABLET.visible = pa === "Q1"; ponerTablet3D(t, pa);   // (r2 N6) la pantalla hacia la sala (se ve la ficha); (r3 G1) solo en Q1
   TAZA.position.set(VM.x + 0.32, YV, VERA_MOS.z - 0.12); TAZA.visible = pa === "Q3v";
   TAZA2.position.set(40.35, ESC_Y, 0.1); TAZA2.visible = pa === "Q2" || pa === "Q2f";
   MATE.position.set(-1.45, Y, 0.62); MATE.rotation.set(0, 0.6, 0); TERMO.position.set(-1.62, Y, 0.7);
@@ -1265,7 +1267,7 @@ function tomaGeo() {
 }
 function orientarBotella(t, pa) {
   if (!BOTELLA.visible) return;
-  const tk = pa === "P4c" ? tomaK(t) : 0;
+  const tk = 0;   // (r3 A1) en P4c ya no toma: la botella delante del pecho, entera y de frente
   if (tk > 0.01) {
     const g = tomaGeo(), mano = manoMundo(flor, "I", new THREE.Vector3());
     _q2.setFromUnitVectors(V3(0, 1, 0), V3(0, 1, 0).lerp(g.arriba, tk).normalize()); BOTELLA.quaternion.copy(_q2);
@@ -1332,14 +1334,14 @@ function renderAt(tIn) {
     const celPx = (c) => objPx(c, V3(0, 0, 0.01));
     if (pa === "P1") etapas("m1", T.m1, 600, 560, boca(mauro));
     if (pa === "P1i") ponerGlobo(GL.m1, 540, 300, 1, null, 1);   // (r1) "¿o Flavia?" sigue en pantalla sobre el inserto
-    if (pa === "P1b") { if (t < T.g2 - 0.04) ponerGlobo(GL.m1, 600, 560, 1, boca(mauro), 1); if (t >= T.g2 - 0.04 && t < T.m3 - 0.05) ponerGlobo(GL.g2, 330, 260, ent(T.g2 - 0.04), celPx(CEL_M), 1); if (t >= T.m3 - 0.04) ponerGlobo(GL.m3, 640, 520, ent(T.m3 - 0.04), boca(mauro), 1); }
+    if (pa === "P1b") { if (t < T.g2 - 0.04) ponerGlobo(GL.m1, 600, 560, 1, boca(mauro), 1); if (t >= T.g2 - 0.04 && t < T.m3 - 0.2) ponerGlobo(GL.g2, 330, 260, ent(T.g2 - 0.04), celPx(CEL_M), 1); if (t >= T.m3 - 0.04) ponerGlobo(GL.m3, 640, 520, ent(T.m3 - 0.04), boca(mauro), 1); }
     if (pa === "P2") etapas("f4", T.f4, 640, 420, boca(flor));
     if (pa === "P2i" && t < T.f4 + LEN.f4 + 0.1) etapas("f4", T.f4, 540, 300, null);
     if (pa === "P3") { if (t >= T.rot3a) ponerGlobo(GL.rot3a, 540, 320, ent(T.rot3a), null, 1); if (t >= T.rot3b) ponerGlobo(GL.rot3b, 540, 510, ent(T.rot3b), null, 2); if (t >= T.rot3c) ponerGlobo(GL.rot3c, 540, 680, ent(T.rot3c), null, 3); }
     if (pa === "P4") { if (t < T.g6 - 0.05) etapas("m5", T.m5, 300, 1180, boca(mauro)); else etapas("g6", T.g6, 330, 1500, boca(graciela)); }
     if (pa === "P4b") { if (t < T.g8 - 0.05) etapas("m7", T.m7, 720, 360, boca(mauro)); else etapas("g8", T.g8, 340, 360, boca(graciela)); }
-    if (pa === "P4c" && t >= T.p4c + 0.15) { ponerGlobo(GL.rotBot, 640, 330, ent(T.p4c + 0.15), null, 1); const [bx, by] = objPx(BOTELLA, V3(0, 0.12, 0)); ponerGuia(GUIAS[0], 1000, 400, bx, by - 30, eo(sg(t, T.p4c + 0.2, T.p4c + 0.45))); }
-    if (pa === "Q1") etapas("f4", T.f4b, 330, 680, boca(flor));
+    if (pa === "P4c" && t >= T.p4c + 0.15) { ponerGlobo(GL.rotBot, 640, 330, ent(T.p4c + 0.15), null, 1); const [bx, by] = objPx(BOTELLA, V3(0, BOT_H + 0.075, 0)); ponerGuia(GUIAS[0], 1000, 400, bx, by - 12, eo(sg(t, T.p4c + 0.2, T.p4c + 0.45))); }
+    if (pa === "Q1") etapas("f4", T.f4b, 800, 545, boca(flor));   // (r3 M1) arriba a la derecha: no pisa la cara de Vera
     if (pa === "Q1i" && t < T.f4b + LEN.f4 + 0.1) ponerGlobo(GL.f4, 540, 260, 1, null, 2);
     if (pa === "Q1i" && t >= T.rotQ1) ponerGlobo(GL.rotQ1, 540, 1770, ent(T.rotQ1), null, 1);
     if (pa === "Q2f") { if (t >= T.noti) ponerGlobo(GL.noti, 540, 300, ent(T.noti), null, 1); etapas("f10", T.f10, 560, 640, boca(florO), 2); }

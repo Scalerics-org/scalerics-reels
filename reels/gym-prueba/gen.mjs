@@ -332,7 +332,7 @@ voz("m5", T.m5, -1);
 voz("g6", T.g6, -1);
 voz("m7", T.m7, -1);
 voz("g8", T.g8, -1);
-s("sfx/sorbo.wav", T.toma + 0.1, 0, { techo: -45, dur: 0.6, fin: 0.15 });
+// (r3) Flor ya no toma en P4c: sin el sorbo
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -42 });
 s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -38, dur: 0.6, fin: 0.25 });

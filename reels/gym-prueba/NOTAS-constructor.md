@@ -171,3 +171,16 @@ Duración sin cambios: **44,87 s** (beats como en la ronda 1).
   G2, S1-S3 (voces: escuchar).
 Mezcla: -14,0 LUFS, pico -2,5 dBFS, voz-resto mínimo +12,6 LU, sin voz máximo -31,2. `check`: ok. Pasada cada 0,5 s
 (renders/snap/r2pasa) y 3 cuadros a 30 fps en los 20 cortes (renders/prev/cortes2).
+
+## Retoque final (ronda 3, 04-12)
+Duración igual: 44,87 s.
+- A1 P4c: Flor ya no toma; muestra la botella ESTUDIO MAURO delante del pecho, apoyada en la mano (×1,8 solo en P4c, la
+  etiqueta de frente y libre), entera dentro del cuadro todo el plano (cámara corrida); la guía del rótulo termina en la
+  tapa. Sin el sorbo en la mezcla.
+- M1 Q1: la burbuja va arriba a la derecha (sobre el pelo de Flor, lejos de la cara de Vera).
+- M2 "Perdón.": el celular baja recién cuando se va "Gomería, buenas." (m3 − 0,18 s), más abajo y afuera (no tapa la
+  planilla), con la pantalla "Llamando… 099 4??" de frente a cámara.
+- M3 Q1: sin la mano de Vera (queda detrás del mostrador).
+- G1: la tablet de Vera solo en Q1 (un comentario se había tragado el `TABLET.visible`).
+- No tocado: el saludo de Vera con "mano abierta": el modelo de mano es puño con índice (no hay mano abierta).
+Mezcla: voz-resto mínimo +12,6 LU, sin voz máximo -31,2. `check`: ok. Cuadros: renders/prev/r3a-r3d y renders/snap/r3.
