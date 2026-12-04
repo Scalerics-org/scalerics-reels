@@ -513,6 +513,7 @@ const LENTES_I = [];
 inesP.cabeza.children.forEach((o) => { if (o.isMesh && o.material && o.material.color && o.material.color.getHex() === MARCA.navy) LENTES_I.push(o); });
 for (const o of LENTES_I) if (o.geometry.type === "TorusGeometry") { const d = new THREE.Mesh(new THREE.CircleGeometry(0.086, 24), mat(0x0e1626, 0.15)); d.position.z = 0.003; o.add(d); const d2 = d.clone(); d2.rotation.y = Math.PI; d2.position.z = -0.003; o.add(d2); }
 // el sombrero de playa: copa verde apagado con la cinta navy y el ala ancha (el viento la levanta)
+inesP.cabeza.children.forEach((o) => { if (o.isGroup && o.position.z < -0.1 && o.position.y > 0.3) o.visible = false; if (o.isMesh && o.material && o.material.color && o.material.color.getHex() === MARCA.g) o.visible = false; if (o.isMesh && Math.abs(o.scale.x - 0.17) < 1e-3 && Math.abs(o.scale.y - 0.06) < 1e-3) o.visible = false; });   // (r3) la coleta alta, el nudo y el flequillo atravesaban el sombrero
 const SOMBRERO = new THREE.Group(); SOMBRERO.position.set(0, 0.43, -0.03); SOMBRERO.rotation.x = 0.04; inesP.cabeza.add(SOMBRERO);
 const ALA = new THREE.Group(); SOMBRERO.add(ALA);
 {
@@ -638,20 +639,20 @@ function dibujarHC(x, W, H, e) {
   fila(x, W, y, "Medicación", "ninguna", { h: 108 }); y += 150;
   // consultas y estudios
   x.fillStyle = NAV; x.font = F(900, 54); x.textAlign = "left"; x.fillText("Consultas y estudios", 36, y + 30); y += 80;
-  const reg = (yy, fecha, a1, a2, { ok = false, pdf = false, nueva = false, k = 1 } = {}) => {
+  const reg = (yy, fecha, a1, a2, { ok = false, okTxt = "Normal ✓", pdf = false, nueva = false, k = 1 } = {}) => {
     const h = 196;
     x.fillStyle = nueva ? "#e3f5d6" : "#ffffff"; x.strokeStyle = nueva ? VERD : "#b4b2a3"; x.lineWidth = nueva ? 7 : 4; x.beginPath(); x.roundRect(30, yy, W - 60, h, 24); x.fill(); x.stroke();
     x.fillStyle = NAV2; x.font = F(800, 40); x.textAlign = "left"; x.fillText(fecha, 60, yy + 42);
     x.fillStyle = NAV; x.font = F(900, 48); const t1 = a1.slice(0, Math.round(a1.length * Math.min(1, k * 2))); x.fillText(t1, 60, yy + 98);
     x.fillStyle = "#4a5266"; x.font = F(700, 40); const t2 = a2.slice(0, Math.round(a2.length * cl(k * 2 - 1))); x.fillText(t2, 60, yy + 156);
-    if (ok) { x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 4; x.beginPath(); x.roundRect(W - 268, yy + 66, 200, 60, 30); x.fill(); x.stroke(); x.fillStyle = NAV; x.font = F(900, 38); x.textAlign = "center"; x.fillText("Normal ✓", W - 168, yy + 97); }
+    if (ok) { x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 4; x.beginPath(); x.roundRect(W - 268, yy + 66, 200, 60, 30); x.fill(); x.stroke(); x.fillStyle = NAV; x.font = F(900, 38); x.textAlign = "center"; x.fillText(okTxt, W - 168, yy + 97); }
     if (pdf) { x.fillStyle = CRM; x.strokeStyle = NAV; x.lineWidth = 4; x.beginPath(); x.roundRect(W - 190, yy + 132, 122, 50, 10); x.fill(); x.stroke(); x.fillStyle = ROJ; x.font = F(900, 36); x.textAlign = "center"; x.fillText("PDF", W - 129, yy + 158); }
     return h + 18;
   };
   y += reg(y, "Hoy 10:15 · Guardia", "Picadura de abeja", "Dr. Fede · suplente", { nueva: true, k: e.escribe });
   y += reg(y, "3 nov · Estudio de sangre", "Firmado: Dra. Inés", "Resultado adjunto", { ok: true, pdf: true });
   y += reg(y, "12 oct · Control", "Todo bien", "Dra. Inés");
-  y += reg(y, "12 mar · Vacunas", "Antirrábica", "Dra. Inés", { ok: true });
+  y += reg(y, "12 mar · Vacunas", "Antirrábica", "Dra. Inés", { ok: true, okTxt: "Aplicada ✓" });
   x.restore();
   // la cabecera y la alergia quedan fijas arriba
   cabecera(x, W, "Historia clínica", "Veterinaria Inés", AV_VET);
@@ -705,6 +706,7 @@ function dibujarChatVero(x, W, H) {
 function dibujarCelInes(x, W, H, modo, k = 0) {
   x.fillStyle = modo === "off" ? "#06090f" : modo === "reloj" ? "#0f1828" : NAV2; x.fillRect(0, 0, W, H);
   if (modo === "off") return;
+  if (modo === "enllamada") { x.fillStyle = CRM; x.fillRect(0, 0, W, H); x.fillStyle = NAV; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(700, 52); x.fillText("En llamada", W / 2, 170); x.fillStyle = NAV3; x.beginPath(); x.arc(W / 2, 400, 130, 0, 7); x.fill(); x.fillStyle = CRM; x.font = F(900, 150); x.fillText("B", W / 2, 410); x.fillStyle = NAV; ajustar(x, "BRUNO", 900, 120, W - 60); x.fillText("BRUNO", W / 2, 640); x.font = F(800, 60); x.fillText("Altavoz", W / 2, 760); x.fillStyle = ROJ; x.beginPath(); x.arc(W / 2, 930, 78, 0, 7); x.fill(); return; }
   if (modo === "reloj") { x.fillStyle = "rgba(239,238,229,0.55)"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(800, 150); x.fillText("10:31", W / 2, 230); x.font = F(700, 44); x.fillText("Sábado", W / 2, 340); return; }
   x.fillStyle = CRM; x.textAlign = "center"; x.textBaseline = "middle";
   if (modo === "llama") {
@@ -745,7 +747,7 @@ function dibujarInterfaz(t) {
   // el de Vero
   if (cV !== "chat") { cV = "chat"; const x = pantV.userData.x; dibujarChatVero(x, 520, 1060); pantV.needsUpdate = true; }
   // el de Inés
-  const mI = t < P1 ? (t < T.atiende + 0.1 ? "llama" : "off") : t >= T.ilumina ? "noti" : "reloj";
+  const mI = t < P1 ? (t < T.atiende + 0.1 ? "llama" : "enllamada") : t >= T.ilumina ? "noti" : "reloj";
   const kI = mI === "llama" ? `llama${Math.round(t * 15)}` : mI;
   if (kI !== cI) { cI = kI; dibujarCelInes(pantI.userData.x, 520, 1060, mI, t); pantI.needsUpdate = true; }
   // la pantallita del inalámbrico de Bruno (marca a Inés)
@@ -856,7 +858,7 @@ const MATE_ARENA = V3(BX + 0.36, 0.0, 0.34);
 // =====================================================================================================
 const CK = (globalThis.__CK || {});
 const K0 = CK.K0 || [0.03, 1.4, 2.35, 0.0, 1.3, -0.6, 60];
-const KVERO = CK.KVERO || [0.15, 1.5, 1.75, 0.66, 1.38, -0.25, 44];   // (r2) desde la derecha de Toto: Toto queda fuera del cuadro
+const KVERO = CK.KVERO || [0.24, 1.5, 1.75, 0.68, 1.38, -0.25, 44];   // (r2) desde la derecha de Toto: Toto queda fuera del cuadro
 const KTOTO = CK.KTOTO || [0.14, 1.55, 0.5, 0.06, 1.52, -0.45, 40];
 const KB = CK.KB || [-0.5, 1.5, 1.4, -0.72, 1.42, -1.1, 54];
 const KBT = CK.KBT || [-0.4, 1.45, 0.75, -1.2, 1.4, -1.2, 44];
@@ -904,7 +906,7 @@ const CAMF = {
   // push-in a "Alergias:"
   ficha: (t) => { FICHA.updateMatrixWorld(true); const u = eio(sg(t, T.p2f, T.alegre - 0.1)); const x0 = lerp(-0.04, -0.058, u), y0 = lerp(0.01, -0.03, u); const c = FICHA.localToWorld(V3(x0, y0, lerp(0.215, 0.2, u))), o = FICHA.localToWorld(V3(x0, y0, 0)); return [c.x, c.y, c.z, o.x, o.y, o.z, 50]; },   // (r1) la mitad izquierda: el aro de mate queda afuera hasta P4
   // el aro de mate: más cerca, sobre la mancha
-  ficha2: (t) => { FICHA.updateMatrixWorld(true); const u = eio(sg(t, T.p4, T.p4f)); const x0 = lerp(0.015, 0.035, u), y0 = lerp(-0.035, -0.04, u); const c = FICHA.localToWorld(V3(x0, y0, lerp(0.29, 0.22, u))), o = FICHA.localToWorld(V3(x0, y0, 0)); return [c.x, c.y, c.z, o.x, o.y, o.z, 44]; },   // (r2) la ficha a sangre (sin franja vacía)
+  ficha2: (t) => { FICHA.updateMatrixWorld(true); const u = eio(sg(t, T.p4, T.p4f)); const x0 = lerp(0.015, 0.035, u), y0 = lerp(-0.035, -0.04, u); const c = FICHA.localToWorld(V3(x0, y0, lerp(0.265, 0.21, u))), o = FICHA.localToWorld(V3(x0, y0, 0)); return [c.x, c.y, c.z, o.x, o.y, o.z, 44]; },   // (r2) la ficha a sangre (sin franja vacía)
   // de frente a Fede (la ficha de espaldas abajo): "Hay una mancha de mate."
   fedeCara: (t) => { const { f, d, cab } = ejes(fede); const u = sg(t, T.p4f, T.p4b); const c = cab.clone().addScaledVector(f, lerp(2.4, 2.25, u)).addScaledVector(d, -0.12).add(V3(0, -0.12, 0)); const o = cab.clone().add(V3(0, -0.05, 0)); return [c.x, c.y, c.z, o.x, o.y, o.z, 40]; },   // (r2) más aire arriba: la burbuja va sobre la cabeza
   // Vero con el celular: la receta a la vista y la cara arriba
@@ -1038,11 +1040,11 @@ function poseInes(t) {
     // P3: el celular de la heladerita a la oreja; P3c en la oreja
     if (pa === "P3" || pa === "P3c") {
       const u = eio(sg(t, T.atiende, T.atiende + 0.4));
-      if (u > 0) { inesP.poner(p); enOreja(celI, inesP, 2.0); celI.rotateY(-1.25); const q1 = celI.quaternion.clone(), p1 = celI.position.clone(); celHel(); celI.position.lerp(p1, u); celI.position.y += Math.sin(u * Math.PI) * 0.08; celI.quaternion.slerp(q1, u); celI.updateMatrixWorld(true); manoA(inesP, p, "D", celI.localToWorld(V3(0, -0.03, 0)), 1, [-0.9, -0.45, -0.2]); }
+      if (u > 0) { inesP.poner(p); celEnMano(); const q1 = celI.quaternion.clone(), p1 = celI.position.clone(); celHel(); celI.position.lerp(p1, u); celI.position.y += Math.sin(u * Math.PI) * 0.08; celI.quaternion.slerp(q1, u); celI.scale.setScalar(lerp(1.45, 1.8, u)); celI.updateMatrixWorld(true); manoA(inesP, p, "D", celI.localToWorld(V3(0, -0.075, -0.02)), 1, [-0.9, -0.45, -0.2]); }   // (r3) la mano agarra la parte de abajo: la pantalla queda a la vista
       else { celHel(t); celI.updateMatrixWorld(true); manoA(inesP, p, "D", celI.localToWorld(V3(0, -0.02, 0.05)), sg(t, T.atiende - 0.35, T.atiende), [-0.9, -0.45, -0.2]); }
     }
     // P4b: baja el mate a la arena
-    if (pa === "P4b") manoA(inesP, p, "I", MATE_ARENA.clone().add(V3(0, 0.11, 0)), eio(sg(t, T.apoya, T.apoya + 0.45)), [0.9, -0.5, 0.1]);
+    if (pa === "P4b") manoA(inesP, p, "I", MATE_ARENA.clone().add(V3(0, 0.11, 0)), sg(t, T.p4b, T.apoya + 0.5));   // (r3) lineal desde el corte, sin cambiar el codo (antes saltaba del pecho a la rodilla)
     p.t = t; bocaVoz(p, t, T.i5, ENV.i5, 0.7); bocaVoz(p, t, T.i7, ENV.i7, 0.7); return p;
   }
   // Q4: el celular se ilumina en la heladerita; lo mira, sonríe, lo da vuelta y toma mate
@@ -1056,6 +1058,8 @@ function poseInes(t) {
   if (k > 0) manoA(inesP, p, "D", celI.getWorldPosition(new THREE.Vector3()).add(V3(0, 0.05, 0)), k, [-0.9, -0.45, -0.2]);
   p.t = t; return p;
 }
+// (r3) el celular de Inés en altavoz: parado delante de la cara, a su derecha, la pantalla a cámara (se lee como teléfono)
+function celEnMano() { inesP.raiz.updateMatrixWorld(true); celI.position.copy(inesP.cabeza.localToWorld(V3(-0.26, 0.12, 0.3))); inesP.cuerpo.getWorldQuaternion(_qh); celI.quaternion.copy(_qh); celI.rotateY(0.25); celI.rotateX(-0.1); celI.scale.setScalar(1.8); }
 // el celular de Inés acostado en la heladerita (vibra si suena; en Q4 se da vuelta)
 function celHel(t = -1) {
   celI.position.copy(CEL_HEL); celI.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0, "YXZ")); celI.scale.setScalar(1.45);
@@ -1197,10 +1201,10 @@ function tarjetas(t) {
   if (pa === "P3c" && t >= T.i7) hablar(GL.i7, inesP, ent(T.i7), 1, 0);
   if (pa === "P4f" && t >= T.f8) hablar(GL.f8, fede, ent(T.f8), 1, 0);
   if (pa === "P5") {
-    if (t >= T.f9 && t < T.ladra - 0.05) hablar(GL.f9, fede, ent(T.f9), 1, 0);
+    if (t >= T.f9 && t < T.rot[1] - 0.02) hablar(GL.f9, fede, ent(T.f9), 1, 0);   // (r3) se va cuando entra el rótulo de la sala
     ponerGlobo(GL.r1, 300, 1420, ent(T.rot[0]), null, 1);
-    if (t >= T.rot[1]) { const pu = enPantalla(V3(SALA_P[1][0], 1.05, SALA_P[1][1])); ponerGlobo(GL.r2, 700, 1600, ent(T.rot[1]), null, 1); ponerGuia(GUIAS[0], 700, 1600 - GL.r2.userData.H / 2 - 8, pu[0], pu[1], eo(sg(t, T.rot[1] + 0.05, T.rot[1] + 0.3))); }   // (r2) la guía a la gente de la sala
-    if (t >= T.ladra) { const [hx, hy] = objPx(toto.cabeza, V3(0, 0.42, 0)); ponerGlobo(GL.guau, hx + 140, hy - 150, ent(T.ladra), [hx, hy - 10], 2); }
+    if (t >= T.rot[1]) { ponerGlobo(GL.r2, 860, 300, ent(T.rot[1]), null, 1); }   // (r3) el rótulo arriba de la puerta de la sala, sin guía (la guía cruzaba a Vero)
+    if (t >= T.ladra) { const [hx, hy] = objPx(toto.cabeza, V3(0, 0.42, 0)); ponerGlobo(GL.guau, hx - 150, hy - 110, ent(T.ladra), [hx, hy - 10], 2); }
   }
   if (pa === "Q1") { ponerGlobo(GL.sab2, 330, 430, 1, null); if (t >= T.f1b) { const [hx, hy] = coronillaPx(fede); ponerGlobo(GL.f1b, hx + 60, Math.max(hy - 100 - GL.f1b.userData.H / 2, 580), ent(T.f1b), [hx, hy + 6], 2); } }
   if (pa === "Q1b" && t >= T.v11) hablar(GL.v11, vero, ent(T.v11), 1, -60);

@@ -161,3 +161,14 @@ Queda: P5 plano general con los personajes chicos (para que la sala se vea); Fed
 - Pasada renders/snap/r2pasa y cortes tocados cuadro por cuadro en renders/prev/cortesr2/h.png.
 Queda: "Hoy 10:15 · Guardia" vacío ~1,9 s antes de escribirse; asa del termo; i7 con 9 muestras recortadas (sin toma
 limpia); el celular de Inés en la oreja (P3c) se ve chico/oscuro en el plano cerrado; parte 2 48 % sin cartel.
+
+## Retoque final (r3) · 43,07 s
+- "Sala de espera: llena": sin guía (cruzaba a Vero); el rótulo arriba a la derecha, sobre la puerta (860, 300); la
+  burbuja de Fede se va cuando entra y el "¡Guau!" pasó a la izquierda de Toto.
+- P4b: el mate baja lineal desde el corte, sin cambiar la pista del codo (el salto pecho → rodilla era el cambio de codo).
+- Inés: ocultos la coleta alta, el nudo verde y el flequillo (atravesaban el sombrero).
+- Celular de Inés: en altavoz, parado delante de la cara a su derecha, ×1,8, pantalla clara "En llamada · BRUNO ·
+  Altavoz"; la mano lo agarra de abajo.
+- Baratas: vacuna "Aplicada ✓"; P4 más cerca (sin franja); KVERO 0,09 más a la derecha (sin la astilla de Toto).
+  Portada: el interlineado de "¿Es alérgico?" depende de herramientas/portada.mjs (sin opción de interlineado): no se tocó.
+- check ok 0 errores; cortes y tramos tocados cuadro por cuadro: renders/prev/cortesr3/h.png, r3a, r3b.
