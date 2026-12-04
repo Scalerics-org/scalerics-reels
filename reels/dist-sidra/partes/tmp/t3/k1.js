@@ -360,15 +360,10 @@ const nivelY = (n) => DEP_Y + PICK.niveles[n] + 0.03;          // el piso de la 
     const e = plano(0.3, 0.12, eT, PICK.xf + 0.012, Y0 + PICK.niveles[1] - 0.045, bahiaZ(b), true); e.rotation.y = Math.PI / 2; g.add(e);
   }
 }
-// las cajas del nivel B que se ven de cerca: B-2 ARROZ y B-3 ACEITE (dos de ancho, dos de alto, de frente), y las del
-// fondo de esas dos bahías lisas. Van sueltas (no se funden): las de adelante se llevan o se escanean.
-const ESTANTE = { arroz: [], aceite: [] };
-for (const [b, p] of [[2, "arroz"], [3, "aceite"], [1, "fideos"], [4, "azucar"]]) for (let i = 0; i < 4; i++) {
-  const o = crearCaja(p); o.rotation.y = Math.PI / 2;
-  o.position.set(PICK.xf - CJA.d / 2 - 0.035, nivelY(1) + CJA.h / 2 + (i >= 2 ? CJA.h + 0.005 : 0), bahiaZ(b) + (i % 2 ? -1 : 1) * (CJA.w / 2 + 0.03));
-  o.userData.p0 = o.position.clone(); scene.add(o); if (ESTANTE[p]) ESTANTE[p].push(o);
-}
-// ESTANTE.arroz[1] y ESTANTE.aceite[0] son las vecinas de la columna del medio (abajo); [3] y [2] las de arriba
+// el nivel B de las bahías 2 y 3 (cajas lisas) y dos racks más cerca del pasillo del pallet (fondo de P1, P4 y el cierre)
+for (const b of [2, 3]) for (let i = 0; i < 4; i++) { const o = crearCaja("lisa"); o.material = CAJA_K; o.rotation.y = Math.PI / 2; o.position.set(PICK.xf - CJA.d / 2 - 0.035, nivelY(1) + CJA.h / 2 + (i >= 2 ? CJA.h + 0.005 : 0), bahiaZ(b) + (i % 2 ? -1 : 1) * (CJA.w / 2 + 0.03)); FUERA.add(o); }
+semilla = 77;
+for (const [x, z] of [[1.55, -11.8], [6.85, -11.8]]) { const r = crearRack(5.2, 3); r.position.set(x, DEP_Y, z); FUERA.add(r); }
 fusionar(FUERA);
 sombras(OF);
 OF.traverse((o) => { if (o.isMesh && o.material.transparent) { o.castShadow = false; o.receiveShadow = false; } });

@@ -26,6 +26,7 @@ const AVATAR = {};
   AVATAR.dario = leer(dario, 0xb9cde0);
   AVATAR.hector = leer(hector, 0xefeee5);
   AVATAR.ruben = leer(ruben, 0xefeee5);
+  AVATAR.nico = leer(nico, 0xefeee5);
   rt.dispose();
 }
 function avatar(x, cv, cx, cy, r) {
