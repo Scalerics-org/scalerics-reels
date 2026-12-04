@@ -14,3 +14,13 @@ ningún medicamento ni dosis). Todo es del caso inventado:
 ## Sonido
 Lo anota el constructor (viento, olas, bolsita kraft: CC0 con autor, sitio y licencia; los reusados, con el reel donde
 ya están acreditados).
+- Nuevos (constructor, 04-12), BigSoundBank, licencia CC0 1.0 (https://bigsoundbank.com/licenses.html), recortados a
+  mono 48 kHz:
+  - `assets/sfx/bsb-viento.wav` (el viento de la playa): 12 s desde 20 s de "Wind" (#0595), https://bigsoundbank.com/wind-s0595.html
+  - `assets/sfx/bsb-viento-fuerte.wav` (no usado por ahora): 10 s desde 30 s de "Strong wind 1" (#0146), https://bigsoundbank.com/strong-wind-1-s0146.html
+  - `assets/sfx/bsb-olas.wav` (las olas): 14 s desde 10 s de "Beach - small waves" (#0265), https://bigsoundbank.com/beach-small-waves-s0265.html
+- Reusados (acreditados en otros reels): `bsb-papel.wav` (la bolsita y la ficha; "Paper" #0785, BigSoundBank CC0,
+  vete-racion), `bsb-olfateo.wav` ("Sniff" #0784, vete-racion), `bsb-ring.wav` (taller-esta-pronto),
+  `ladrido-golden_fs146343_1/2.wav` (colinpoh, Freesound CC0, veterinaria-vacunas), `sorbo.wav`, `k-*.wav` (Kenney CC0),
+  `vibra.wav`, `notification.mp3`, `pop.mp3`, `cero.mp3`, `click-soft.mp3`, `whoosh*.mp3`, `key-press.mp3`,
+  `stinger.wav`, `zumbido-lazo.wav`, `paso-*.wav`, `bgm/pizzicato.wav` (ver reels/vete-castracion/fuentes.md).

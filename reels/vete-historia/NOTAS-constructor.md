@@ -1,0 +1,95 @@
+# vete-historia · notas del constructor (04-12)
+
+Proyecto copiado de `reels/vete-castracion` (infraestructura de tres.js: tarjetas pegadas a la cámara, globos, rótulos,
+guías, insertos, render targets; gen.mjs con la mezcla; prev.mjs, snap.sh, hojas.sh, medir.py, medir-sfx.py, paso10.sh).
+Todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/*.html, index.html, assets/audio/mezcla.wav). La escena
+entera está en `assets/tres.js` (se edita directo). `assets/personajes.js` = el de castracion + **ELENCO.fede** (nuevo:
+trigueño, pelo negro corto, barba corta, lentes navy, ambo crema con cuello navy3; el estetoscopio lo pone tres.js).
+
+## Comandos (desde reels/vete-historia)
+```
+TOMAS="a b c" bash partes/reintentar.sh                 # tomas Gemini (partes/lineas.tsv)
+LINEAS=partes/lineas-r1.tsv TOMAS="d e f" bash partes/reintentar.sh   # retomas de 06 y 14
+bash partes/medir-tomas.sh                               # recorta y mide "oyó:" (partes/rec/medidas.tsv)
+bash partes/procesar.sh                                  # assets/voice/ desde las tomas elegidas
+node gen.mjs                                             # todo; SINAUDIO=1 sin mezcla; MEDIR=1 stems; LIMPIO=1 sin capa plana
+python3 medir.py                                         # voz contra resto por tramos (después de MEDIR=1 node gen.mjs)
+python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav   # tramos sin voz (techo -31)
+./snap.sh "t1,t2,…" nombre && ./hojas.sh renders/snap/nombre
+flock /tmp/hyperframes.lock node prev.mjs "t1,t2" renders/prev/x [px,py,pz,mx,my,mz,fov]   # solo la capa 3D
+OC=fede,bruno flock /tmp/hyperframes.lock node prev.mjs "t" renders/prev/x   # (debug) oculta personajes
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json
+bash paso10.sh                                           # después del render (renders/vete-historia.mp4 → -final.mp4)
+```
+OJO: después de `LIMPIO=1 …` o `VER=cam:… node gen.mjs` volver a correr `SINAUDIO=1 node gen.mjs`.
+
+## Voces (partes/procesar.sh) — elegidas por STT y duración, NO escuchadas
+Fede **Iapetus** · Vero **Callirrhoe** · Bruno **Schedar** · Inés **Sulafat** · cartel **Rasalgethi**.
+f1 01-fede-b (P1 y Q1, mismo archivo) · v2 02-vero-b · f3 03-fede-c (3,18 s; los huecos no bajaron con silenceremove) · b4
+04-bruno-c · i5 05-ines-b · b6 06-bruno-e (lineas-r1: "¿Toto… es alérgico… a algo?") · i7 07-ines-a · f8 08-fede-a · f9
+09-fede-c · narrador 10-c · **v11 = v2 cortada a 0,70 s** con fundido 0,04 (a 0,78 el STT ya oía "sabe"; a 0,70 oye "eso lo
+sé": escuchar) · f12 12-fede-b · f13 13-fede-b · v14 14-vero-f (lineas-r1) · f15 15-fede-c · i16 16-ines-c (atempo 1,08).
+"oyó:" de los finales en partes/tmp/oyo-final.txt: todo bien salvo v2 "eso lo Sabines" (liaison), f15 "Bruno ozono" (las
+tomas crudas: "Bruno pollono"), v11 (ver arriba). Ninguna línea del guion cambió.
+
+## Duración y planos (s) · 45,23 s
+Parte 1 0-21,64 · cartel 21,64-23,99 · parte 2 + cierre 23,99-45,23 = 21,2 s (47 %; con el cartel 52 %).
+P1 0 (VETERINARIAS + chip; Fede detrás de la mesa, Toto hinchado sentado, Vero adelante a la derecha; rótulos "Picadura de
+abeja" y "Fede · suplente de los sábados" con guía) · P1b 1,63 contraplano de Vero ("Eso lo sabe Inés."; por la puerta se
+ve venir a Bruno) · P2 3,05 Bruno le da la ficha · P2f 4,0 la ficha de frente (cámara en el eje de la ficha; Fede oculto en
+el plano) y push-in a "Alergias: alégr" · P2t 6,48 Toto ladea la cabeza con "alegre" · P2b 7,36 Bruno: "Eso lo sabe Inés."
+y marca · P3 8,93 la playa: el celular en la heladerita "BRUNO · llamando" → grúa al general · P3b 11,59 Bruno al teléfono ·
+P3c 13,59 Inés: "¡Está en la ficha!" (señala con el mate) · P4 14,73 la ficha: el aro de mate (la música cortada) · P4f 15,48
+Fede incrédulo: "Hay una mancha de mate." · P4b 17,04 Inés apoya el mate en la arena · P5 17,84 "Le hacemos todo de nuevo."
++ rótulos rojos (40 min · sala 5 · $ 2.800) + la sala de espera por la puerta · ladra 20,94 · cartel · Q1 23,99 = P1 ·
+Q1b 25,45 "Eso lo sa…" · Q1c 26,19 "Al pollo." · Q2 27,04 inserto historia clínica (ALERGIA: POLLO fija, "Y alegre." prende
+Carácter, desliza a Consultas y estudios, la fila de hoy se escribe, $ 2.800 → $ 0) · Q3 30,68 inserto receta (Enviar →
+Enviada a Vero ✓) · Q3i 31,73 inserto el chat de Vero (vibra) · Q3v 32,73 Vero: "¡Ay, ya me llegó!" + 40 → 12 minutos · Q4
+35,36 la playa: la notificación muda en la heladerita → Inés la mira, la da vuelta, mate · Q5 38,11 Bruno con la bolsita
+PREMIOS · POLLO, "Bruno. Pollo no.", Toto ofendido · C 41,31 Inés a cámara (lentes subidos al sombrero), tarjeta "Comentá
+FICHA" desde 41,79, línea chica 42,19.
+
+## Mundo
+- Consultorio (x = 0): pared del fondo azulejo verde/navy con la puerta entornada (x 1,25-2,15) a la SALA DE ESPERA (banco y
+  cuatro personas, la transportadora con Luna, Coco); el estante con el fichero kraft abierto (separadores de colores); la
+  mesa de acero; la mesada con pileta a la izquierda; cartel VETERINARIA INÉS y el póster del perro.
+- La ficha de cartón (canvas 760×1120, 0,19×0,28 m): membrete impreso, Caveat de doctora, 17,9 tachado, 8/24 tachado, la
+  flecha, "Alergias: alégr", el aro de mate (anillo marrón con borde oscuro). Bruno la trae; Fede la agarra de las esquinas
+  de arriba; en P5 la deja sobre la mesa.
+- Playa (x = 120): arena, mar navy3 con tres franjas de espuma que se mueven, cielo plano, sombrilla de 8 gajos verde/crema
+  (vibran con el viento), reposera navy baja, heladerita crema con tapa navy (el celular arriba de la manija), termo navy.
+  Inés de vacaciones = ELENCO.ines con remera crema, sombrero verde apagado de ala ancha (el ala tiembla y se levanta con el
+  viento), lentes de sol (aros navy del personaje + vidrio oscuro); en el cierre los lentes van al sombrero (los de la cara se
+  achican a 0: ojoLejano pisa .visible).
+- Toto: hocico 1,18×1,3×1,28 y una roncha rosada (sin hinchar en la foto de la historia clínica).
+- Interfaz (canvas): historia clínica (ALERGIA: POLLO fija arriba, foto, chips, Carácter: alegre, Medicación, Consultas y
+  estudios con el 3 nov Normal ✓ PDF), receta (botón), chat de Vero (PDF sin droga ni dosis), celular de Inés (llamada /
+  notificación muda con la campanita tachada).
+
+## Mezcla (MEDIR=1 node gen.mjs)
+-14,0 LUFS, pico -5,2 dBFS; mediana voz-resto 29,5 LU, mínimo +16,8 (pareadas); sin voz máx -31,3 LUFS (el ladrido de P5,
+bajado a techo -34). Música cortada en P4 (vuelve en P5). Playa: olas + viento BigSoundBank CC0 (fuentes.md); la
+notificación de Q4 NO suena (el chiste).
+
+## Pasadas propias
+- prev a-m: P1 personajes cortados → Fede detrás de la mesa, Vero adelante, cámara más atrás; burbuja de "¿Es alérgico…"
+  debajo del chip (y ≥ 580); P2f por encima del hombro: la cámara quedaba dentro de la cabeza de Fede / de Bruno y los puños
+  tapaban los renglones → cámara en el eje de la ficha, Fede oculto en P2f/P4, ficha agarrada de arriba; P2b/P3b Bruno
+  tapado por Fede → Bruno a la izquierda (-1,25), cámaras nuevas; P3b la mano en la otra oreja cruzaba la cara → mano en la
+  cintura, sin dedo; P4f cámara a 1,8 m (las cabezas son grandes); Q3v el celular tapaba la boca → manos más abajo y el chat
+  como inserto (Q3i); Q4 la manija de la heladerita cortaba el celular → celular más arriba; Q5 Bruno tapado por Vero →
+  Vero fuera del plano, Bruno a la derecha, el premio estirado hacia Toto (antes la mano quedaba en la boca de Bruno); el
+  ¡Guau! pisaba la burbuja de Fede.
+- pasa1 y pasa2 (renders/snap/, cada 0,5 s desde 0,25): ver arriba.
+- `check --json`: ok, 0 errores (warnings de siempre: capa3d, clip_ends_past_root de s05/s09, GL driver, craft).
+
+## Flojo / para los revisores
+- 45,2 s (plan ~44,2). f3 dura 3,18 s.
+- P3 (≈9,5-9,8): la grúa del celular al general pasa cerca del brazo de Inés (un instante con el brazo grande).
+- P2f arranca con la ficha ya de frente (la entrega se ve en P2, chica). En P2f/P4 la ficha "flota" sin manos (Fede oculto).
+- El sombrero de frente se lee como un disco verde detrás de la cabeza (ala ancha vista desde abajo).
+- Los lentes subidos en el cierre se ven como dos discos oscuros sobre el sombrero.
+- Q3v: el celular de Vero en 3D es chico (se lee en el inserto Q3i). Bruno no "hace pasar al siguiente" (la sala con 2 del
+  plan no está).
+- Q2: "Y alegre." tapa la fila de Medicación (~0,8 s).
+- No se miró a 30 fps alrededor de los cortes ni se renderizó el mp4; portada.json sin fondo limpio todavía. Voces sin escuchar.

@@ -415,7 +415,7 @@ const BOLSA = new THREE.Group(); scene.add(BOLSA);
   sombras(BOLSA);
 }
 const PREMIO = new THREE.Group(); scene.add(PREMIO);
-{ const pm = mat(0xc99a6a, 0.7); PREMIO.add(mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.05, 8).rotateZ(Math.PI / 2), pm)); for (const sx of [-1, 1]) for (const sy of [-1, 1]) PREMIO.add(mesh(new THREE.SphereGeometry(0.01, 8, 6), pm, sx * 0.027, sy * 0.008, 0)); sombras(PREMIO); }
+{ const pm = mat(0xc99a6a, 0.7); PREMIO.add(mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.05, 8).rotateZ(Math.PI / 2), pm)); PREMIO.scale.setScalar(1.8); for (const sx of [-1, 1]) for (const sy of [-1, 1]) PREMIO.add(mesh(new THREE.SphereGeometry(0.01, 8, 6), pm, sx * 0.027, sy * 0.008, 0)); sombras(PREMIO); }
 
 // ---- LA PLAYA (x = BX): arena, el mar navy claro con franjas de espuma planas, el cielo; la sombrilla a gajos, la
 // reposera navy, la heladerita crema con el celular encima, el termo navy ----
@@ -735,7 +735,7 @@ let cHC = "", cF = "", cV = "", cI = "";
 function dibujarInterfaz(t) {
   // el inserto: la historia clínica (Q2) o la receta (Q3)
   let kH = "";
-  if (planoActual === "Q2") { const sc = Math.round(eio(sg(t, T.desliza, T.desliza + 0.45)) * 640), al = t >= T.f13 + 0.25 ? 1 : 0, es = Math.round(sg(t, T.escribe, T.escribe + 0.45) * 12) / 12; kH = `hc${sc}|${al}|${es}`; if (kH !== cHC) { cHC = kH; dibujarHC(INS_HC.tex.userData.x, INS_HC.IW, INS_HC.IH, { scroll: sc, alegre: al, escribe: t < T.desliza ? 0 : es }); INS_HC.tex.needsUpdate = true; } }
+  if (planoActual === "Q2") { const sc = Math.round(eio(sg(t, T.desliza, T.desliza + 0.45)) * 640), al = t >= T.f13 + 0.25 ? 1 : 0, es = Math.round(sg(t, T.desliza + 0.15, T.desliza + 0.6) * 12) / 12; kH = `hc${sc}|${al}|${es}`; if (kH !== cHC) { cHC = kH; dibujarHC(INS_HC.tex.userData.x, INS_HC.IW, INS_HC.IH, { scroll: sc, alegre: al, escribe: es }); INS_HC.tex.needsUpdate = true; } }
   if (planoActual === "Q3") { const to = Math.round(Math.sin(sg(t, T.toca - 0.15, T.toca + 0.15) * Math.PI) * 4) / 4, en = t >= T.enviada ? 1 : 0; kH = `rc${to}|${en}`; if (kH !== cHC) { cHC = kH; dibujarReceta(INS_HC.tex.userData.x, INS_HC.IW, INS_HC.IH, to, en); INS_HC.tex.needsUpdate = true; } }
   // el celular de Fede (parte 2): la historia clínica en chico
   if (t >= P2 && cF !== "hc") { cF = "hc"; const x = pantF.userData.x; x.save(); x.scale(520 / 860, 1060 / 1420); dibujarHC(x, 860, 1420, { scroll: 0, alegre: 0, escribe: 0 }); x.restore(); pantF.needsUpdate = true; }
@@ -840,7 +840,7 @@ const VERO_P = { x: 0.58, z: -0.25 }, VERO_G = -1.0;   // adelante a la derecha,
 const TOTO_P = { x: 0.06, y: MESA.alto, z: -0.45 };
 const BRUNO_P = { x: -1.25, z: -1.2 };                 // detrás de Fede, junto al estante (P2-P5)
 const BRUNO_PUERTA = { x: 1.4, z: ZF - 0.5 };
-const BRUNO_Q5 = { x: 0.48, z: -1.0 };              // Q5: detrás de la mesa, a la derecha de Toto
+const BRUNO_Q5 = { x: 0.62, z: -0.82 };              // Q5: detrás de la mesa, a la derecha de Toto
 const INES_B = { x: BX + REPO.x, y: REPO.asiento - 0.46, z: REPO.z + 0.08 };
 const CEL_HEL = V3(BX + HEL.x - 0.02, HEL.alto + 0.036, HEL.z + 0.03);   // arriba de la manija   // el celular acostado en la heladerita
 const MATE_ARENA = V3(BX + 0.36, 0.0, 0.34);
@@ -852,8 +852,8 @@ const CK = (globalThis.__CK || {});
 const K0 = CK.K0 || [0.03, 1.4, 2.35, 0.0, 1.3, -0.6, 60];
 const KVERO = CK.KVERO || [-0.75, 1.5, 1.35, 0.58, 1.4, -0.25, 42];
 const KTOTO = CK.KTOTO || [0.14, 1.55, 0.5, 0.06, 1.52, -0.45, 40];
-const KB = CK.KB || [-0.55, 1.5, 1.2, -0.85, 1.42, -1.1, 48];
-const KBT = CK.KBT || [-0.55, 1.5, 0.35, -1.22, 1.45, -1.2, 42];
+const KB = CK.KB || [-0.5, 1.5, 1.4, -0.72, 1.42, -1.1, 54];
+const KBT = CK.KBT || [-0.4, 1.45, 0.75, -1.2, 1.4, -1.2, 44];
 const KP_CEL = CK.KP_CEL || [BX + HEL.x, 0.95, HEL.z + 0.32, BX + HEL.x, HEL.alto, HEL.z - 0.02, 40];
 const KP = CK.KP || [BX + 0.1, 1.05, 2.7, BX - 0.1, 0.9, -0.3, 56];
 const KPI = CK.KPI || [BX + 0.05, 1.1, 1.75, BX, 1.0, 0, 46];
@@ -861,7 +861,7 @@ const KPI2 = CK.KPI2 || [BX - 0.2, 1.15, 2.3, BX - 0.25, 0.85, 0.0, 48];
 const KPM = CK.KPM || [BX + 0.35, 1.05, 2.2, BX + 0.12, 0.7, 0.1, 50];
 const K5 = CK.K5 || [0.08, 1.45, 2.35, 0.28, 1.2, -1.0, 58];
 const KQ1C = CK.KQ1C || [-0.15, 1.45, 1.6, -0.15, 1.35, -0.7, 52];
-const KQ5 = CK.KQ5 || [0.2, 1.45, 2.0, 0.15, 1.25, -0.75, 54];
+const KQ5 = CK.KQ5 || [0.5, 1.45, 2.0, 0.25, 1.25, -0.7, 54];
 const KC = CK.KC || [BX + 0.02, 1.12, 2.1, BX, 0.95, 0, 46];
 const off = (k, d) => k.map((v, i) => v + (d[i] ?? 0));
 const PLANOS = [
@@ -871,7 +871,7 @@ const PLANOS = [
   ["P2f", T.p2f, "ficha"],
   ["P2t", r2(T.alegre - 0.05), [[r2(T.alegre - 0.05), ...KTOTO], [T.p2b, ...off(KTOTO, [0, 0, -0.06, 0, 0, 0, -1])]]],
   ["P2b", T.p2b, [[T.p2b, ...KB], [T.p3, ...off(KB, [0, 0, -0.1, 0, 0, 0, -1])]]],
-  ["P3", T.p3, [[T.p3, ...KP_CEL], [T.atiende, ...off(KP_CEL, [0, 0.04, 0.06, 0, 0.02, 0, 1])], [r2(T.i5 + 0.3), ...KP], [T.p3b, ...off(KP, [0, 0, -0.15, 0, 0, 0, -1])]]],
+  ["P3", T.p3, [[T.p3, ...KP_CEL], [T.atiende, ...off(KP_CEL, [0, 0.04, 0.06, 0, 0.02, 0, 1])], [r2(T.atiende + 0.25), BX - 0.55, 1.35, 1.5, BX - 0.25, 0.75, 0, 52], [r2(T.i5 + 0.3), ...KP], [T.p3b, ...off(KP, [0, 0, -0.15, 0, 0, 0, -1])]]],
   ["P3b", T.p3b, [[T.p3b, ...KBT], [T.p3c, ...off(KBT, [0, 0, -0.08, 0, 0, 0, -1])]]],
   ["P3c", T.p3c, [[T.p3c, ...KPI], [T.p4, ...off(KPI, [0, 0, -0.08, 0, 0, 0, -1])]]],
   ["P4", T.p4, "ficha2"],
@@ -926,7 +926,7 @@ function poseFede(t) {
       [r2(T.b4 - 0.1), { ...aC(-0.8, 0.05), ...CARA.neutra, cejas: { alto: 0.35, ang: 0.2 } }, 0.25],   // mira a Bruno
       [T.p3b, { ...aC(0.05, 0.12), ...LEE, ...LEER }, 0.3],
       [T.p4, { ...aC(0.0, 0.14), ...LEE, ojos: { abiertos: 0.5, y: -0.2 }, ...LEER }, 0.1],
-      [T.p4f, { ...aC(0.0, 0.05), ...CARA.incredula, ojos: { abiertos: 0.75, tension: 0.1 }, manoI: [0.1, 0.46, 0.33], manoD: [-0.1, 0.46, 0.33] }, 0.25],
+      [T.p4f, { ...aC(0.0, 0.05), ...CARA.incredula, ojos: { abiertos: 0.75, tension: 0.1 }, manoI: [0.15, 0.32, 0.33], manoD: [-0.15, 0.32, 0.33] }, 0.25],
       [T.p5, { ...aC(0.3, 0.15), ...CARA.resignado, ojos: { abiertos: 0.55, tension: 0.5 }, manoI: [0.2, 0.3, 0.38], manoD: [-0.05, 0.3, 0.4] }, 0.35],
       [r2(T.f9 + LEN.f9), { ...aC(0.45, 0.05), ...CARA.resignado, ojos: { abiertos: 0.6, tension: 0.5 } }, 0.3],
     ]);
@@ -1000,14 +1000,15 @@ function poseBruno(t) {
   // Q5: detrás de la mesa, la bolsita en la izquierda; le acerca un premio a Toto y lo guarda
   const gT = dirGiro(BRUNO_Q5.x, BRUNO_Q5.z, TOTO_P.x, TOTO_P.z);
   const p = poseEn(t, [
-    [0, { x: BRUNO_Q5.x, z: BRUNO_Q5.z, giro: gT + 0.25, ...aC(-0.1, 0.3), ...BUENA, manoI: [0.12, 0.38, 0.32], manoD: [-0.1, 0.42, 0.36], codoI: [0.8, -0.6, -0.2], codoD: [-0.8, -0.6, -0.2] }],
+    [0, { x: BRUNO_Q5.x, z: BRUNO_Q5.z, giro: gT + 0.25, ...aC(-0.1, 0.3), ...BUENA, manoI: [0.12, 0.3, 0.32], manoD: [-0.12, 0.2, 0.3], codoI: [0.8, -0.6, -0.2], codoD: [-0.8, -0.6, -0.2] }],
     [T.congela, { ...aC(-0.35, 0.05), ...CARA.sorpresa, cejas: { alto: 0.7, ang: 0.3 }, boca: { sonrisa: 0, abierta: 0.15, ancho: 0.8 } }, 0.12],
     [r2(T.pollo + 0.2), { ...aC(-0.3, 0.1), ...CARA.resignado, ojos: { abiertos: 0.7, tension: 0.3 } }, 0.25],
   ]);
-  // la derecha: el premio hacia la nariz de Toto, se congela, vuelve a la bolsita
-  const nar = toto.nariz(_b).clone().add(V3(0.06, 0.02, 0.04));
-  const k1 = eio(sg(t, T.acerca, T.acerca + 0.4)), kc = 1 - 0.15 * sg(t, T.congela, T.congela + 0.15), k2 = 1 - eio(sg(t, T.guarda - 0.45, T.guarda));
-  if (k1 * k2 > 0) manoA(bruno, p, "D", nar.clone().lerp(V3(BRUNO_Q5.x - 0.1, 1.2, BRUNO_Q5.z + 0.3), 1 - kc), k1 * k2 * 0.95, [-0.8, -0.6, -0.2]);
+  // la derecha: el premio estirado hacia Toto (en el espacio del cuerpo: abajo de la cara), se congela, vuelve a la bolsita
+  const k1 = eio(sg(t, T.acerca, T.acerca + 0.4)), kc = sg(t, T.congela, T.congela + 0.15), k2 = eio(sg(t, T.guarda - 0.45, T.guarda));
+  const ext = [-0.04, 0.3, 0.56], cong = [-0.06, 0.3, 0.5], bol = [0.06, 0.2, 0.36];
+  const mz = ext.map((v, i) => lerp(lerp(lerp(-0.12, v, k1), cong[i] + (v - cong[i]) * (1 - kc), k1 > 0.99 ? 1 : 0), bol[i], k2));
+  if (t >= T.acerca) { p.manoD = [lerp(-0.12, mz[0], 1), mz[1], mz[2]]; p.codoD = [-0.8, -0.6, -0.1]; }
   p.t = t; return p;
 }
 // Inés en la reposera
@@ -1040,7 +1041,7 @@ function poseInes(t) {
     [0, { ...sentadaI, ...aC(0.1, 0.05), ...BUENA, manoI: [0.18, 0.32, 0.3], manoD: [-0.22, 0.12, 0.33], codoI: [0.8, -0.6, -0.2] }],
     [T.mira, { ...aC(-0.75, 0.45), ...CARA.neutra, cejas: { alto: 0.35, ang: 0.0 } }, 0.25],
     [r2(T.mira + 0.35), { ...aC(-0.75, 0.45), ...FELIZ }, 0.2],
-    [r2(T.daVuelta + 0.45), { ...aC(0.0, 0.0), ...BUENA, manoI: [0.16, 0.44, 0.32] }, 0.35],
+    [r2(T.daVuelta + 0.45), { ...aC(0.0, 0.0), ...BUENA, manoI: [0.17, 0.36, 0.32] }, 0.35],
   ]);
   const k = Math.sin(sg(t, T.daVuelta - 0.3, T.daVuelta + 0.5) * Math.PI); celHel(); celI.updateMatrixWorld(true);
   if (k > 0) manoA(inesP, p, "D", celI.getWorldPosition(new THREE.Vector3()).add(V3(0, 0.05, 0)), k, [-0.9, -0.45, -0.2]);
@@ -1068,7 +1069,7 @@ function poseToto(t) {
   }
   const c = poseEn(t, [
     [0, { cab: [-0.45, -0.05, 0.1], or: 0.9, ce: 0.4 }], [T.v11, { cab: [0.55, -0.05, 0.12] }, 0.2], [r2(T.f12 + 0.1), { cab: [-0.45, -0.05, 0.15] }, 0.2],
-    [T.q5, { cab: [0.5, -0.15, 0.1], or: 1, ce: 0.6 }, 0.2], [T.acerca, { cab: [0.75, -0.25, 0.05] }, 0.25],
+    [T.q5, { cab: [0.5, -0.15, 0.1], or: 1, ce: 0.6 }, 0.2], [T.acerca, { cab: [0.6, 0.2, 0.05] }, 0.25],
     [r2(T.guarda - 0.2), { cab: [0.85, -0.05, 0.35], or: 0.12, ce: -0.85 }, 0.3],   // ofendido: orejas abajo, la cabeza ladeada hacia Bruno
   ]);
   return { ...base, orejas: c.or ?? 0.9, cejas: c.ce ?? 0.4, cola: t >= T.guarda - 0.2 ? 0.1 : 0.8, jadeo: t >= T.guarda - 0.3 ? 0 : 0.5, cabeza: { giro: c.cab[0], asiente: c.cab[1], ladea: c.cab[2] }, t };
@@ -1144,7 +1145,7 @@ function renderAt(tIn) {
   if (playa && !(pa === "P3" && t >= T.atiende) && pa !== "P3c" && pa !== "Q4") celHel(t < P1 ? t : -1);
   if (pa === "P4b" || pa === "C") celHel(-1);
   if (pa === "Q4") celHel();
-  if (pa === "Q5") { const m = manoMundo(bruno, "I", _a); BOLSA.position.copy(m).add(V3(0, -0.12, 0)); bruno.cuerpo.getWorldQuaternion(_q); BOLSA.quaternion.copy(_q); const d = manoMundo(bruno, "D", _b); PREMIO.position.copy(d).add(V3(0, 0.02, 0.03)); }
+  if (pa === "Q5") { BOLSA.scale.setScalar(1.5); const m = manoMundo(bruno, "I", _a); BOLSA.position.copy(m).add(V3(0, -0.17, 0)); bruno.cuerpo.getWorldQuaternion(_q); BOLSA.quaternion.copy(_q); const d = manoMundo(bruno, "D", _b); PREMIO.position.copy(d).add(V3(0, 0.02, 0.03)); }
   // ---- cámara (después de las poses: algunas siguen a la ficha o a una cara) ----
   if (Array.isArray(pl[2])) ponerCam(catmull(pl[2], t), t);
   else if (typeof pl[2] === "string") ponerCam(CAMF[pl[2]](t), t);
@@ -1187,9 +1188,9 @@ function tarjetas(t) {
   if (pa === "P3c" && t >= T.i7) hablar(GL.i7, inesP, ent(T.i7), 1, 0);
   if (pa === "P4f" && t >= T.f8) hablar(GL.f8, fede, ent(T.f8), 1, 0);
   if (pa === "P5") {
-    if (t >= T.f9) hablar(GL.f9, fede, ent(T.f9), 1, 0);
+    if (t >= T.f9 && t < T.ladra - 0.05) hablar(GL.f9, fede, ent(T.f9), 1, 0);
     ponerGlobo(GL.r1, 540, 1300, ent(T.rot[0]), null, 1); ponerGlobo(GL.r2, 540, 1450, ent(T.rot[1]), null, 1); ponerGlobo(GL.r3, 540, 1640, ent(T.rot[2]), null, 1);
-    if (t >= T.ladra) { const [hx, hy] = objPx(toto.cabeza, V3(0, 0.42, 0)); ponerGlobo(GL.guau, hx + 60, hy - 140, ent(T.ladra), [hx, hy - 10], 2); }
+    if (t >= T.ladra) { const [hx, hy] = objPx(toto.cabeza, V3(0, 0.42, 0)); ponerGlobo(GL.guau, hx + 140, hy - 150, ent(T.ladra), [hx, hy - 10], 2); }
   }
   if (pa === "Q1") { ponerGlobo(GL.sab2, 330, 430, 1, null); if (t >= T.f1b) { const [hx, hy] = coronillaPx(fede); ponerGlobo(GL.f1b, hx + 60, Math.max(hy - 100 - GL.f1b.userData.H / 2, 580), ent(T.f1b), [hx, hy + 6], 2); } }
   if (pa === "Q1b" && t >= T.v11) hablar(GL.v11, vero, ent(T.v11), 1, -60);

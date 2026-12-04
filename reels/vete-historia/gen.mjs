@@ -293,7 +293,7 @@ playa(T.p4b, T.p5, -40, -38); s("sfx/bsb-bolsa-piso.wav", T.apoya + 0.4, 0, { te
 s("sfx/k-book_place_1.wav", T.deja + 0.2, 0, { techo: -40 });
 voz("f9", T.f9, -1);
 T.rot.forEach((t) => rotS(t));
-s("sfx/ladrido-golden_fs146343_1.wav", T.ladra, 0, { techo: -32.5, pico: -10 });   // con la música y el piso, -31,5 pasaba el techo
+s("sfx/ladrido-golden_fs146343_1.wav", T.ladra, 0, { techo: -34, pico: -10 });   // con la música y el piso, -31,5 pasaba el techo
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -46 });
 s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -42, dur: 0.6, fin: 0.25 });
@@ -313,7 +313,7 @@ whoosh(T.q2, -46); ding(T.f13 + 0.35, -40);
 voz("f13", T.f13, -1);
 s("sfx/ladrido-golden_fs146343_2.wav", T.ladra2, 0, { techo: -33, pico: -12 });
 s("sfx/whoosh-short.mp3", T.desliza, 0, { techo: -46, vel: 1.3 });
-for (let i = 0; i < 5; i++) s("sfx/key-press.mp3", T.escribe + i * 0.08, 0, { techo: -46 });
+for (let i = 0; i < 5; i++) s("sfx/key-press.mp3", T.desliza + 0.15 + i * 0.08, 0, { techo: -46 });
 s("sfx/whoosh-short.mp3", T.gira - 0.05, 0, { techo: -44, vel: 1.4 }); ding(T.gira + 0.25, -36);
 // Q3 · Enviar receta: el toque, el envío, el celular de Vero vibra y suena, "¡Ay, ya me llegó!", 40 → 12
 toque(T.toca, -36); s("sfx/whoosh-short.mp3", T.enviada, 0, { techo: -46, vel: 1.2 });
