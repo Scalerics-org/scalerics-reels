@@ -11,7 +11,7 @@ tal   ${M1:-01-monica-c}    m1 "atempo=1.05"                 # Mónica (Laomedei
 tal   ${G2:-02-gustavo-e}   g2                               # Gustavo (Alnilam) "Tu peón." (la e se oye "tu" + "peón": silencedetect)
 tal   ${M3:-03-monica-a}    m3 "atempo=1.05"                 # Mónica "Yo no tengo ningún Pepe."
 tal   ${G4:-04-gustavo-c}   g4                               # Gustavo "Firmó acá."
-tal   ${M5:-05-monica-c}    m5                               # Mónica "Eso es un resorte."
+tal   ${M5:-05-monica-g}    m5                               # (r2) retoma lineas-r3.tsv: el STT sin contexto la oye "eso es un resorte" · Mónica "Eso es un resorte."
 tal   ${G6:-06-gustavo-a}   g6 "atrim=start=0.22,asetpts=PTS-STARTPTS,afade=t=in:d=0.02"   # (r1) sin los 0,26 s de aire del arranque · Gustavo "Te lo descuento." (la única que el STT oye entera)
 tal   ${P7:-07-pepe-c}      p7 "atempo=1.06"                 # Pepe (Algieba) "Buenas. Cuarenta portland, a cuenta de lo de Mónica." (P5 y Q1, MISMO archivo)
 tal   ${M8:-08-monica-b}    m8                               # Mónica "¿Y vos quién sos?"
@@ -25,7 +25,7 @@ tal   ${G15:-15-gustavo-b}  g15                              # Gustavo "No figur
 hueco ${T16:-16-tito-b}     t16 0.52 0.90 0.28               # Tito "Bueno. Pago yo." (pausa 0,42 → 0,28)
 tal   ${G17:-17-gustavo-c}  g17                              # Gustavo "¿Algo para descontar?"
 tal   ${M18:-18-monica-b}   m18                              # Mónica "Nada. Ya conozco a Pepe."
-tal   ${G19:-19-gustavo-a}  g19 "atempo=1.04,apad=pad_dur=0.12"                # Gustavo a cámara "Comentá CUENTA y te mando cómo funciona para tu corralón."
+tal   ${G19:-19-gustavo-a}  g19 "atempo=1.12,apad=pad_dur=0.06"                # Gustavo a cámara "Comentá CUENTA y te mando cómo funciona para tu corralón."
 node ../../herramientas/tiempos.mjs assets/voice/g19.wav partes/19-gustavo.txt assets/voice/palabras-g19.json 2>&1 | grep -i "oyó"
 for k in m1:01-monica m3:03-monica p7:07-pepe m13:13-monica t14:14-tito t16:16-tito m18:18-monica narrador:11-narrador; do f=${k%%:*}; t=${k##*:}; echo "$f $(node ../../herramientas/tiempos.mjs assets/voice/$f.wav partes/$t.txt partes/tmp/pal-$f.json 2>&1 | grep -i "oyó")"; done
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

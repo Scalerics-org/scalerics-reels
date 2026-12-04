@@ -136,3 +136,27 @@ P6i 18,13 · cartel 19,13-21,29 · Q1 21,29 · Q1g 24,38 · Q1p 25,03 · Q1t 25,
 - Sin arreglar: manos de Tito (son las de personajes.js con dedos; de cerca se ven redondas), P2 con el encabezado
   "Noviembre" justo al borde, P6 con la carretilla navy sobre el frente navy, Q1 al principio Pepe chico en el portón,
   pizarrón cortado detrás de Gustavo en el cierre, "¡Ah!" y "Tu" a escuchar.
+
+## Corrección ronda 2 · 45,77 s
+Planos (s): P1 0 · P1g 1,85 · P1m 2,73 · P2 4,62 · P3 6,52 · P3i 7,57 · P3p 9,19 · P4 9,69 · P5 11,67 · P5p 16,17 · P6 17,27 ·
+P6i 18,29 · cartel 19,29-21,45 · Q1 21,45 · Q1g 24,54 · Q1p 25,19 · Q1t 25,89 · Q1f 26,75 · Q2c 28,68 · Q2m 29,58 · Q2ok
+31,37 · Q3 31,99 · Q3t 34,99 · Q3c 36,14 · Q3b 37,09 · Q4 38,82 · Q4c 40,08 · Q4m 41,08 · C 42,86 (CUENTA 43,1; cierre
+2,91 s).
+- Voces: m5 retomada (lineas-r3.tsv, tomas d-i: las seis las oye "eso es un resorte" como primera alternativa el STT sin
+  contexto, script del revisor `rev-cc-sonido-r2/stt.mjs`; elegida la g, 1,22 s). g19 con atempo 1,12 y 0,06 s de cola
+  (sin contexto "Comenta cuenta y te mando…"; a 1,15 salía "comienza"). Paso seco de la frenada de Mónica.
+- Arte: Q4m Pepe se frena en el portón a la derecha de Mónica, suelta la carretilla y saluda con la mano abierta, Mónica
+  de 3/4 a cámara (cámara más atrás) · P5 Mónica sale por el portón y dobla detrás de la pared antes de que Pepe pase
+  adelante; vuelve dos pasos para "¿Y vos quién sos?"; la cámara sigue a Pepe hasta la punta del mostrador (en cuadro
+  toda su línea) · P6i birome más corta (termina en el puño), sin el capuchón blanco, pulgar al costado · INS_O con
+  revoque gris liso (sin ladrillos) y dedos con contorno marrón · Q2m Pepe entero, saluda con la izquierda abierta lejos
+  del casco · P3 Gustavo entero, Mónica oculta en ese plano · P2 la hoja entera de ancho (es el máximo sin girar el
+  texto: ~40 % del alto) · cuadro 0 con la cámara más baja de mira (el pizarrón queda detrás de CORRALONES) y el chip
+  pegado a la caja · "Pagado ✓" · guion.txt con la duración y los tramos reales.
+- Mezcla: -14,1 LUFS, pico -1,8 dBTP, mediana +24,6 LU, mínimo +4,5 en 18,5 s (la cola de "Firmá acá." contra el
+  whoosh del inserto: la voz ya terminó en 18,21; artefacto de la ventana), sin voz máx -32,3.
+- Pasadas: prev r2a-r2d; renders/snap/r2a (cada 0,5 s), r2c (cuadro anterior/corte/siguiente en P2, P3, P3i, P5, P5p,
+  P6, P6i, Q2m, Q2ok, Q4m, C), r2top (cuadro 0 y Q4). `check --json`: 0 errores.
+- Sin arreglar (bajos): dedos de la mano de Mónica siguen siendo pastillas (ya no sobre ladrillos), P6 con la carretilla
+  navy sobre el frente navy, el cuello largo de Tito, pizarrón cortado detrás de Gustavo en el cierre, sliver de "$ 520"
+  arriba de CORRALONES.

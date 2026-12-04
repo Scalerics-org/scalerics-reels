@@ -80,10 +80,10 @@ T.q4 = r2(fin("t16") + 0.22); T.g17 = r2(T.q4 + 0.25);
 T.q4c = r2(fin("g17") + 0.06); T.rotQ4 = r2(T.q4c + 0.3); T.pagar = r2(T.q4c + 0.6); T.pagado = r2(T.pagar + 0.1);
 T.q4m = r2(T.q4c + 1.0); T.m18 = r2(T.q4m + 0.1); T.saludo = r2(T.m18 + 0.3);
 // C · Gustavo a cámara atrás del mostrador: "Comentá CUENTA…"
-T.c = r2(fin("m18") + 0.06); T.g19 = r2(T.c + 0.08);
+T.c = r2(fin("m18") + 0.06); T.g19 = r2(T.c + 0.04);
 const iCom = PAL.g19.findIndex((w) => /CUENTA/i.test(w.text ?? w.word ?? ""));
 T.palabra = r2(T.g19 + Math.max(0.2, (PAL.g19[iCom >= 0 ? iCom : 1].start ?? 0.2) + 0.02));
-const DUR = Math.ceil((Math.ceil((T.g19 + LEN.g19 + 0.1) * 30) / 30) * 1e4) / 1e4;   // (r1) g19 trae 0,12 s de cola
+const DUR = Math.ceil((Math.ceil((T.g19 + LEN.g19) * 30) / 30) * 1e4) / 1e4;   // (r2) g19 trae 0,06 s de cola; cierre ≤ 3,0 s
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.9));
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -154,7 +154,7 @@ const CHIP = `
     P .sel { position: relative; display: inline-block; padding: 0 22px; }
     P .sel b { position: absolute; inset: -6px 0 -4px; background: ${G}; border: 7px solid ${CR}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }${CHIP}
-    P .chip { top: 312px; font-size: 70px; }`,
+    P .chip { top: 284px; font-size: 70px; }`,
     html: `      <div class="caja"><div class="tx"><span class="sel"><b></b><em>CORRALONES</em></span></div></div>
       <div class="chip">Fin de mes, 18:00.</div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 1 }, { scale: 1.03, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.25);`,
@@ -324,12 +324,13 @@ whoosh(T.p5 - 0.05, -48);
 pasos(T.p5 + 0.05, T.p7 + 0.9, -46, 0.32);
 carretilla(T.p5 - 0.2, T.p7 + 1.3, -46);
 voz("p7", T.p7, -1);
+s("sfx/paso-3.wav", r2(fin("p7") + 0.05), 0, { techo: -44 });   // (r2) la frenada de Mónica
 voz("m8", T.m8, -1);
 voz("p9", T.p9, -1);
 // P6 · el cuaderno se desliza por la mesada; "Firmá acá."; el inserto: la birome (el mismo resorte); stinger al cartel
 s("sfx/k-cloth_2.wav", T.p6 + 0.05, 0, { techo: -45, dur: 0.4, fin: 0.1 });
 voz("g10", T.g10, -1);
-whoosh(T.p6i - 0.04, -46); birome(T.firma2, 0.85, -40);
+whoosh(T.p6i - 0.04, -46); birome(T.firma2, 0.85, -44);
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -42 });
 s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -38, dur: 0.6, fin: 0.25 });
