@@ -1,0 +1,15 @@
+{
+ "t": 3.2,
+ "chica": "Fin de mes.",
+ "grande": "¿Quién es Pepe?",
+ "sello": "CORRALONES",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "BORRADOR (guion). Fondo limpio de P1 (~3,2 s, 'Yo no tengo ningún Pepe.'): Mónica de 3/4 con el dedo en el cuaderno de retiros y Gustavo entero atrás del mostrador, los dos llenando la mitad de arriba, con los ojos abiertos; sin gancho, subtítulos ni burbujas (LIMPIO=1 VER=portada, como corralon-presupuesto). Afinar t y cámara con prev2.mjs y copiar a portada-src/fondo-limpio.png.",
+ "sello_top": "330px"
+}
