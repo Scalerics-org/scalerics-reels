@@ -300,6 +300,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-04T12:11 -->
+- 04-12 · `dist-sidra` · Distribuidoras · Sistema de stock a medida con reservas (cada pedido anticipado de las fiestas reserva stock con nombre del cliente; el vendedor ve "disponible" y "reservado para Graciela" antes de prometer; aviso cuando lo reservado supera lo que hay) · completo con Rubén: diciembre, un pallet de sidra prometido a tres clientes por tres personas distintas · reservado por la corrida del 04-12 12:11 UTC
+- 04-12 · `corralon-cuenta` · Ferreterías y corralones · Sistema a medida de cuenta corriente con autorizados (cada retiro a cuenta queda registrado con quién retiró, qué y para qué obra; al cliente le llega al instante por WhatsApp con botón "No lo reconozco"; lista de autorizados por obra; estado de cuenta claro a fin de mes) · completo con Gustavo: fin de mes, el arquitecto no reconoce 40 bolsas que retiró "Pepe" a su cuenta · reservado por la corrida del 04-12 12:11 UTC
 
 
 
