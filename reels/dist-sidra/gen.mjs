@@ -35,7 +35,7 @@ function silencios(k) {
 }
 const corteVoz = (k) => { const L = silencios(k); if (!L.length) return r2(LEN[k] * 0.45); const s = L.reduce((m, x) => (x[1] - x[0] > m[1] - m[0] ? x : m)); return r2(s[1] - 0.02); };
 const CORTE = { n3: corteVoz("n3"), r1: corteVoz("r1"), d3: corteVoz("d3"), r4: corteVoz("r4") };
-const Q4_EXTRA = Number(process.env.Q4_EXTRA ?? 0);   // estirar el panel sin voz de Q4 si la parte 2 queda < 50 %
+const Q4_EXTRA = Number(process.env.Q4_EXTRA ?? 0.6);   // estirar el panel sin voz de Q4 si la parte 2 queda < 50 %
 // ---- parte 1 ----
 // P1 · 1 de diciembre: el pallet de sidra en el pasillo; Rubén con el celular al oído escribe HÉCTOR a fibra en el cartón
 // del costado de adelante; arriba a la derecha, el recuadro de la llamada (Héctor en la vereda del súper)
@@ -173,7 +173,7 @@ const CHIP = `
 }
 // el marco de la llamada (P1 y Q1): el 3D dibuja a Héctor adentro (tres.js, INSET); acá el borde y el nombre
 const INSET = { x: 610, y: 440, w: 420, h: 420 };
-for (const [id, ini0, fin0, chip] of [["s01-llamada", 0, fin("h1") + 0.12, false], ["s12-llamada", T.q1, fin("h1b") + 0.04, true]]) {
+for (const [id, ini0, fin0, chip] of [["s01-llamada", 0, fin("h1") + 0.12, false], ["s12-llamada", T.q1, T.q1i, true]]) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {

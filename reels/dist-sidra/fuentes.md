@@ -58,6 +58,13 @@ proveedores, facturación ni ningún resultado en números fuera del caso.
 "Distribuidora Rubén", "Súper Héctor", "Rotisería Graciela" y "Cafetería Marta" son inventados. Sidra, pan dulce y
 cajas genéricos (kraft con etiqueta crema; las del otro proveedor, grises lisas). Celulares, tablet y monitor sin logo.
 
-## SFX
-Los de `reels/dist-armado` (con su crédito en `reels/dist-armado/fuentes.md`; se copian igual). Si se suman sonidos
-nuevos (fibra sobre cartón, cascabeles en el cartel), reales y CC0: anotar acá autor, sitio y licencia.
+## SFX (todos reales, CC0; nada sintetizado)
+- De `reels/dist-armado` (crédito completo en `reels/dist-armado/fuentes.md`): `bsb-camion.wav`, `bsb-cinta.wav` (la cinta
+  de embalar de cada cartón), `bsb-rueditas.wav` (la zorra), `calle-tramo.wav` (vereda, depósito y oficina con
+  pasabajos), `chisporroteo.wav` (el spiedo), `click-soft.mp3`, `glitch-1.mp3`, `k-book_place_1.wav`,
+  `k-metal-pesado-0.wav`, `k-tick-1.wav`, `notification.mp3`, `pop.mp3`, `stinger.wav`, `vibra.wav`, `whoosh.mp3`,
+  `whoosh-short.mp3`, `cero.mp3`, `paso-0..4.wav`; música `bgm/pizzicato.wav` y `bgm/pizzicato-lleno.wav`.
+- `assets/sfx/bsb-fibron.wav` (la fibra sobre el cartón: HÉCTOR y MARTA; tramo 0,8-2,65 s): "Whiteboard marker" (#0807),
+  BigSoundBank, CC0, https://bigsoundbank.com/whiteboard-marker-s0807.html (de reels/taller-esta-pronto).
+- `assets/sfx/bsb-palmada.wav` (la palmada de Héctor en la caja en "¿Te vendo?"; 0,27-0,67 s): "Slaps" (#0597),
+  BigSoundBank, CC0, https://bigsoundbank.com/slaps-s0597.html (de reels/dist-cartera).
