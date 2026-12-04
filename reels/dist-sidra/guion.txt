@@ -1,58 +1,46 @@
-[sin narrador Orus: el chiste va en burbujas y en un objeto: UN pallet de sidra con un cartón escrito a fibra en cada costado ("HÉCTOR", "GRACIELA", "MARTA"), pegados en días distintos por tres personas distintas que nunca ven el costado del otro; remate "Tranquilo, jefe. Le queda un costado." y remate del remate "¿Te vendo?" (Héctor, que consiguió en otro lado, le ofrece sidra a Rubén); la solución va en la interfaz recreada (celular de Rubén y de Nico con Disponible y Reservado con nombre, etiqueta impresa de reserva en el pallet, aviso "Lo reservado supera el stock" con el pedido al proveedor el 9 de diciembre, panel de reservas de fiestas); voces por archivo en partes/*.txt, ver partes/voces.md · estimado: ~43,9 s · parte 1 0-19,6 · cartel 19,6-21,9 · parte 2 21,9-40,5 · cierre 40,5-43,9 (parte 2 + cierre = 22,0 s, 50 %)]
-[parte 1 · el problema · el depósito de la Distribuidora Rubén en diciembre: guirnaldas crema y verde colgadas de los racks]
-[0,0-3,6 · P1 · cuadro 0: arriba, gigante, "DISTRIBUIDORAS" y el chip "1 de diciembre." · el pasillo del depósito: en el medio, un pallet de sidra con film (cajas kraft de 6 con la botellita dibujada y "SIDRA 6 × 750 ml") · Rubén al lado del costado de adelante, celular al oído, una fibra negra en la otra mano y un cartón kraft · arriba a la derecha, recuadro chico de la llamada: Héctor en la vereda de Súper Héctor · burbuja de Héctor ya asomando]
+[sin narrador Orus: el chiste va en burbujas y en un objeto: UN pallet de sidra con un cartón escrito a fibra en tres costados ("HÉCTOR", "GRACIELA", "MARTA"), pegados en días distintos por tres personas que nunca ven el costado del otro; remate "Tranquilo, jefe. Le queda un costado." y remate del remate "¿Te vendo?"; la solución en la interfaz recreada (celulares con Disponible y Reservado con nombre, etiqueta impresa de reserva en el pallet, aviso "Faltan 200", panel de reservas de fiestas) · versión recortada (04-12): 49,8 s · parte 1 0-24,28 · cartel 24,28-26,37 · parte 2 26,37-46,33 · cierre 46,33-49,8 (parte 2 + cierre = 23,43 s, 47 %)]
+[parte 1 · el problema · el depósito de la Distribuidora Rubén en diciembre, con guirnaldas crema y verde]
+[0-4,14 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante y el chip "1 de diciembre." · Rubén junto al pallet de sidra con film, celular al oído · arriba a la derecha, el recuadro de la llamada con Héctor]
 HECTOR: Rubén, ¿me apartás un pallet de sidra?
-[Rubén escribe "HÉCTOR" en el cartón, generoso]
+[Rubén escribe "HÉCTOR" a fibra en el cartón del costado de adelante]
 RUBEN: Héctor. Es tuyo.
-[pega el cartón con cinta en el costado de adelante · pop]
-[3,6-6,4 · P2 · chip "3 de diciembre." · pantalla partida: arriba la rotisería de Graciela (spiedo, guirnalda en el mostrador), ella al teléfono; abajo Nico en el depósito, apoyado de espaldas contra el costado IZQUIERDO del mismo pallet (el de HÉCTOR queda a la vuelta, fuera de su vista), celular al hombro]
+[lo aprieta con cinta · pop]
+[4,14-8,07 · P2 · chip "3 de diciembre." · pantalla partida: arriba Graciela en la rotisería; abajo Nico contra el costado izquierdo, celular al hombro]
 GRACIELA: Nico, ¿y la sidra de las fiestas?
 NICO: Tuya, Graciela. Palabra.
-[Nico pega su cartón "GRACIELA" en el costado izquierdo, sin darse vuelta]
-[6,4-9,2 · P3 · chip "9 de diciembre." · el muelle: Marta, que pasó a buscar café, señala el pallet desde el lado del muelle; Darío con la zorra · el costado que mira Darío está liso]
-MARTA: Darío, ¿esa sidra es de alguien?
-[Darío mira el costado: nada · mira a Marta]
-DARIO: Ahora es suya.
-[pega "MARTA" en el costado del muelle · órbita rápida de cámara alrededor del pallet: HÉCTOR, GRACIELA, MARTA y un costado liso · rótulo chico "1 pallet · 100 cajas"]
-[9,2-15,0 · P4 · chip "23 de diciembre, 7:00." · los tres llegan al pallet a la vez, cada uno por su costado: Rubén por el de HÉCTOR, Nico por el de GRACIELA, Darío con la zorra por el de MARTA · ninguno ve el cartón del otro]
+[pega "GRACIELA" detrás de él, sin darse vuelta]
+[8,07-9,67 · P3 · chip "9 de diciembre." · el muelle, SIN VOZ: Marta (bolsa con pan dulce) señala el pallet; Darío mira su costado liso, escribe "MARTA" y lo pega · burbuja muda "Ahora es suya."]
+[9,67-10,79 · órbita de 270°: MARTA, HÉCTOR, GRACIELA y un costado liso · rótulo "1 pallet · 100 cajas"]
+[10,79-16,31 · P4 · chip "23 de diciembre, 7:00." · los tres llegan, cada uno por su costado]
 RUBEN: Darío, cargá la de Héctor.
 DARIO: ¿Héctor? Es de Marta.
 NICO: De Graciela.
-[grúa que sube por encima del pallet: desde arriba se ven los tres cartones en tres costados y los tres hombres alrededor · rótulo (rojo apagado): "Prometidas: 300 cajas · Hay: 100" · pausa · los tres se miran · Nico rodea el pallet, ve el costado liso y se ilumina]
+[grúa · rótulo (rojo apagado): "Prometidas: 300 cajas · Hay: 100" · Nico rodea el pallet hasta el costado liso · pausa]
+[16,31-18,92 · P4n · Nico en el costado liso, se ilumina]
 NICO: Tranquilo, jefe. Le queda un costado.
-[primer plano de Rubén, el mate quieto]
-[15,0-19,6 · P5 · remate del remate · vibra el celular de Rubén: "SÚPER HÉCTOR" · pantalla partida: arriba la vereda de Súper Héctor: Héctor sentado arriba de una pila de cajas grises de sidra de otro proveedor, sin marca; abajo Rubén junto al pallet]
+[18,92-24,28 · P5 · pantalla partida: arriba Héctor sentado en cajas grises de otro proveedor; abajo Rubén junto al pallet · P5h 21,56: Héctor solo]
 HECTOR: Rubén, ¿y mi sidra?
-[Rubén mira el cartón HÉCTOR, mira a Nico]
-RUBEN: Héctor…
-HECTOR: Dejá. Conseguí en otro lado.
-[pausa · Héctor golpea con la mano la caja en la que está sentado, cordial]
+HECTOR: Conseguí en otro lado.
+[pausa · Héctor golpea con la palma la caja en la que está sentado]
 HECTOR: ¿Te vendo?
-[stinger · rótulo (rojo apagado): "Graciela y Marta, sin sidra la semana que más venden · 200 cajas sin vender: $ 180.000 · Héctor, con otro proveedor"]
+[stinger · rótulo (rojo apagado): "Graciela y Marta: sin sidra · 200 cajas sin vender: $ 180.000 · Héctor, con otro proveedor"]
 NARRADOR: Un sistema de reservas más tarde.
-[cartel · 19,6-21,9 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "de reservas" / "más tarde…" (nunca "Scalerics")]
-[parte 2 · la solución · el mismo depósito con las mismas guirnaldas · 21,9-40,5 s]
-[21,9-25,5 · Q1 · chip "1 de diciembre." · el encuadre del cuadro 0 (callback): Rubén junto al pallet, celular en la mano en vez de la fibra (los mismos audios)]
+[cartel · 24,28-26,37 · "Un sistema / de reservas / más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · 26,37-46,33]
+[26,37-30,49 · Q1 · chip "1 de diciembre." · el encuadre de P1 (el mismo audio de Héctor) · Q1i 28,5: el celular: Disponible 100 → Reservar → Súper Héctor · 100 → Reservado ✓ · Disponible 0]
 HECTOR: Rubén, ¿me apartás un pallet de sidra?
-[inserto del celular (≥ 60 % del cuadro): "Sidra 6 × 750 ml · Stock: 100 cajas · Disponible: 100" · toca "Reservar" · "Súper Héctor · 100 cajas" · "Reservado ✓ · Disponible: 0"]
 RUBEN: Héctor. Es tuyo.
-[en el pallet aparece la etiqueta impresa blanca "RESERVADO · SÚPER HÉCTOR · 100 cajas · ✓" en los cuatro costados · rótulo "Cada pedido de fiestas reserva stock con nombre"]
-[25,5-29,3 · Q2 · chip "3 de diciembre." · la misma pantalla partida de P2: Graciela en la rotisería, Nico en el depósito con el celular (el mismo audio)]
-GRACIELA: Nico, ¿y la sidra de las fiestas?
-[inserto del celular de Nico (≥ 60 %): "Sidra 6 × 750 ml · Disponible: 0 · Reservado: Súper Héctor, 100" · Nico lo lee antes de contestar]
-NICO: Esa es de Héctor. Te reservo de la que viene.
-[toca "Reservar a pedido" · "Rotisería Graciela · 100 cajas · Sin stock: aviso a Rubén ✓" · rótulo "Antes de prometer, ve lo que hay"]
-[29,3-33,5 · Q3 · chip "9 de diciembre." · el muelle, el encuadre de P3: Marta señala el pallet, Darío con la tablet en el antebrazo (el mismo audio)]
-MARTA: Darío, ¿esa sidra es de alguien?
-[Darío señala la etiqueta impresa de su costado: "RESERVADO · SÚPER HÉCTOR"]
+[30,49-31,84 · Q1p · la etiqueta impresa "RESERVADO · SÚPER HÉCTOR" en los costados · rótulo "Cada pedido de fiestas reserva stock con nombre"]
+[31,84-34,73 · Q2 · chip "3 de diciembre." · directo al celular de Nico: Disponible 0 · Reservado: Súper Héctor · 100 · 23/12 · rótulo "Antes de prometer, ve lo que hay"]
+NICO: Esa es de Héctor. Te reservo otra.
+[toca "Reservar a pedido" · "Rotisería Graciela · 100 cajas · Sin stock: aviso a Rubén ✓"]
+[34,73-36,79 · Q3 · chip "9 de diciembre." · el muelle: Darío, con la tablet, le señala a Marta la etiqueta de su costado]
 DARIO: De Héctor. De los cuatro lados.
-[reserva la de Marta en la tablet · corte al celular de Rubén en la oficina (inserto ≥ 60 %): aviso "Sidra 6 × 750 ml · Reservado: 300 cajas · Stock: 100 · Faltan 200" (rojo apagado) · Rubén toca "Pedir al proveedor" · "200 cajas · Pedido ✓ · Llega el 15" (verde) · rótulo "Si lo prometido pasa lo que hay, avisa el 9, no el 23"]
-[33,5-35,9 · Q4 · sin voz · chip "23 de diciembre, 7:00." · la misma grúa de P4, ahora sobre TRES pallets en fila, cada uno con su etiqueta impresa: "SÚPER HÉCTOR" · "ROTISERÍA GRACIELA" · "CAFETERÍA MARTA" · Darío sale con la zorra y el de Héctor, Nico carga el de Graciela · en la pared de la oficina vidriada, el panel (≥ 50 % en el push-in): "Reservas de fiestas · 38 clientes · 1.240 cajas · Entregadas a tiempo: 38 de 38 · Sin sidra: 0" (los ceros en verde)]
-[35,9-40,5 · Q5 · vibra el celular de Rubén: "SÚPER HÉCTOR" · pantalla partida como P5: arriba Héctor en su vereda, ahora sin cajas ajenas, mirando la calle; abajo Rubén en la oficina, con el mate, media sonrisa (el mismo audio)]
+[36,79-38,39 · Q3i · el celular de Rubén: "Faltan 200" → "Pedir 200 al proveedor" → "Pedido ✓ · Llega el 15" · rótulo "Si lo prometido pasa lo que hay, avisa el 9, no el 23"]
+[38,39-40,59 · Q4 · sin voz · chip "23 de diciembre, 7:00." · grúa sobre tres pallets etiquetados · Q4m 39,24: el panel "Reservas de fiestas · 38 clientes · 1.240 cajas · Entregadas a tiempo 38 de 38 · Sin sidra 0"]
+[40,59-46,33 · Q5 · pantalla partida: arriba Héctor en su vereda, el camión de la distribuidora estaciona atrás; abajo Rubén en la oficina con el mate (el mismo audio de Héctor) · Q5i 45,58: "+ Agregar → Pan dulce × 2 cajas ✓"]
 HECTOR: Rubén, ¿y mi sidra?
 RUBEN: En el camión. ¿Te vendo pan dulce?
-[pausa corta · Héctor lo piensa, cordial · el camión de la distribuidora estaciona atrás de él]
 HECTOR: Mandame dos cajas.
-[Rubén toca "Agregar al pedido · Pan dulce × 2 ✓"]
-[cierre · 40,5-43,9 · Rubén a cámara en la baranda de la oficina, el depósito con guirnaldas y los pallets etiquetados atrás, el mate en la mano · tarjeta debajo de la cara: "Comentá" / "RESERVA" (en el recuadro verde de selección) / "y te mando cómo funciona para tu distribuidora" · el último segundo, abajo: "Lo que prometés, reservado con nombre" / "scalerics.com" en verde]
+[cierre · 46,33-49,8 · Rubén a cámara frente a los pallets etiquetados · tarjeta "Comentá RESERVA y te mando cómo funciona para tu distribuidora" · línea chica "Lo que prometés, reservado con nombre · scalerics.com"]
 RUBEN: Comentá RESERVA y te mando cómo funciona para tu distribuidora.

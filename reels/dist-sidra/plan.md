@@ -41,6 +41,34 @@ Faltan 200" → pedido al proveedor ✓; el 23, tres pallets con su etiqueta y e
   cartón a fibra y que no hay un lugar donde se vea todo. Nico remata con buena intención (vendedor hasta el final).
   Héctor es la picardía amable de siempre. Rubén en la parte 2 vende con media sonrisa.
 
+## Versión recortada (04-12, decisión del coordinador: total ≤ 50 s, parte 2 ≥ 47 %)
+Manda sobre la tabla de planos de abajo. **49,8 s** · parte 1 0-24,28 · cartel 24,28-26,37 (2,09 s) · parte 2 + cierre
+26,37-49,8 = 23,43 s (**47 %**). Fuera: "Héctor…" de Rubén y su primer plano (P4r); las voces de Marta y Darío en P3 (la
+promesa de Marta es muda, con la burbuja sin voz "Ahora es suya."); la pregunta de Graciela repetida en Q2 (se entra
+directo al celular de Nico); la pregunta de Marta repetida en Q3 (Darío le habla directo). Se recortaron los insertos y Q4
+(2,2 s). "Mandame dos cajas." entra.
+| plano | s | qué |
+|---|---|---|
+| P1 | 0-4,14 | DISTRIBUIDORAS + 1 de diciembre; Héctor en el recuadro; Rubén escribe HÉCTOR |
+| P2 | 4,14-8,07 | partida: Graciela / Nico pega GRACIELA sin mirar |
+| P3 | 8,07-9,67 | mudo: Marta señala, Darío escribe MARTA ("Ahora es suya." en burbuja) |
+| P3o | 9,67-10,79 | órbita: MARTA → HÉCTOR → GRACIELA → liso; "1 pallet · 100 cajas" |
+| P4 | 10,79-16,31 | 23 de diciembre 7:00; los tres; grúa 15,31 con "Prometidas 300 · Hay 100" |
+| P4n | 16,31-18,92 | "Tranquilo, jefe. Le queda un costado." |
+| P5 | 18,92-21,56 | partida: Héctor en las cajas grises / Rubén al teléfono |
+| P5h | 21,56-24,28 | "¿Te vendo?" + palmada; rótulo de la plata 22,98 |
+| cartel | 24,28-26,37 | "Un sistema de reservas más tarde…" |
+| Q1 | 26,37-28,5 | el encuadre de P1, el mismo audio |
+| Q1i | 28,5-30,49 | celular: Disponible 100 → Reservado ✓; "Héctor. Es tuyo." |
+| Q1p | 30,49-31,84 | etiquetas impresas en el pallet |
+| Q2i | 31,84-34,73 | celular de Nico: Reservado Súper Héctor → "Esa es de Héctor. Te reservo otra." → A pedido ✓ |
+| Q3 | 34,73-36,79 | Darío con la tablet: "De Héctor. De los cuatro lados." |
+| Q3i | 36,79-38,39 | Faltan 200 → Pedido ✓ · Llega el 15 |
+| Q4 / Q4m | 38,39-40,59 | grúa sobre tres pallets / panel 38 de 38 · Sin sidra 0 |
+| Q5 | 40,59-45,58 | partida: "¿y mi sidra?" / "En el camión. ¿Te vendo pan dulce?" / "Mandame dos cajas." |
+| Q5i | 45,58-46,33 | + Pan dulce × 2 ✓ |
+| C | 46,33-49,8 | Rubén a cámara, Comentá RESERVA |
+
 ## Números del caso (no son estadísticas)
 - Sidra en caja de **6 × 750 ml**; el pallet tiene **100 cajas**. Cada cliente pidió "un pallet": **3 × 100 = 300 cajas
   prometidas**; hay **100**.

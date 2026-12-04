@@ -28,45 +28,38 @@ guionista, t 12,4 = la grúa de P4; ver "Dudoso"). Para el fondo limpio:
 ## Voces (partes/procesar.sh) · elegidas por STT y duración, NO escuchadas
 Rubén **Algenib** · Héctor **Sadaltager** · Nico **Fenrir** · Graciela **Gacrux** · Marta **Aoede** · Darío **Schedar** ·
 cartel **Rasalgethi**. Tomas: h1 01-hector-a (atempo 1,12, con filtro de teléfono en la mezcla) · r1 02-ruben-a (1,08) ·
-g1 03-graciela-c (1,1) · n1 04-nico-b · m1 05-marta-b (1,14) · d1 06-dario-a · r2 07-ruben-b (1,1) · d2 08-dario-b (1,1) ·
-n2 09-nico-b · n3 10-nico-c (1,05) · h2 11-hector-a (1,08) · r3 12-ruben-a (1,25: era un "Héctor…" de 1,6 s) ·
+g1 03-graciela-c (1,1) · n1 04-nico-b · r2 07-ruben-b (1,1) · d2 08-dario-b (1,1) ·
+n2 09-nico-b · n3 10-nico-c (1,05) · h2 11-hector-a (1,12) ·
 h3 **13b**-hector-a ("Conseguí en otro lado.", el recorte de voces.md) · h4 14-hector-c · narrador 15-narrador-b (1,08) ·
 n4 **16b**-nico-b ("Esa es de Héctor. Te reservo otra.", el recorte) · d3 17-dario-c · r4 18-ruben-a (1,1) · h5 19-hector-a
-(1,05) · r5 20-ruben-c (1,08). Parte 2 con el MISMO archivo: h1, r1, g1, m1, h2.
+(1,05) · r5 20-ruben-c (1,12). Parte 2 con el MISMO archivo: h1, r1, h2. Desde el recorte no se usan 05-marta, 06-dario ni
+12-ruben (quedan sus tomas en partes/).
 "oyó:" con el texto del guion = guion salvo: **h2 "Rubén, ¿y mi sidra?"** (las 6 tomas, también las 11b con "SI-dra",
-dan "me sida"/"misil": ESCUCHAR), **r2** "la de Thor" (= "la de Héctor", escuchar), **d3** "vector" (= "De Héctor"), d1
-"ahora escucha" (= "es suya"), m1 "es a sidra" (= "esa sidra"), r5 "comentar reserva" (escuchar el "Comentá").
+dan "me sida"/"misil": ESCUCHAR), **r2** "la de Thor" (= "la de Héctor", escuchar), **d3** "vector" (= "De Héctor"), r5 "comentar reserva" (escuchar el "Comentá").
 
-## Duración y planos (s): 61,93
-**Muy por encima de los ~44 del plan y de los ~45 de CLAUDE.md**: el guion tiene ~122 palabras habladas y las voces reales
-suman ~46 s solas (el plan estimaba 0,34 s por palabra). Ya están los dos recortes de voces.md, atempo 1,05-1,14 en las
-voces lentas y huecos de 0,04-0,08 s entre líneas; sin tocar las pausas antes de los remates (0,4 s de silencio + la grúa
-antes de "Le queda un costado.", 0,49 s antes de "¿Te vendo?").
-Parte 1 0-29,66 · cartel 29,66-32,08 · parte 2 + cierre 32,08-61,93 = 29,85 s (**48 %**; Q4 ya estirado 0,6 s hasta 2,9 s:
-más de 3 s de panel sin voz no). P1 0 (DISTRIBUIDORAS + "1 de diciembre.", Rubén con el celular al oído junto al pallet,
-recuadro de la llamada con Héctor arriba a la derecha; escribe HÉCTOR a fibra desde 2,1 y lo aprieta) · P2 4,32 (pantalla
-partida: Graciela al teléfono / Nico contra el costado -x, pega GRACIELA sin mirar 7,7) · P3 8,43 (el muelle: Marta con la
-bolsa del pan dulce señala, Darío mira su costado liso y escribe MARTA) · P3o 11,87 (órbita de 270° con pausa en cada
-costado: MARTA → HÉCTOR → GRACIELA → liso; rótulo "1 pallet · 100 cajas") · P4 13,42 ("23 de diciembre, 7:00.": los tres
-llegan; "Darío, cargá…" / "¿Héctor? Es de Marta." / "De Graciela."; grúa 18,06 con el rótulo rojo "Prometidas: 300 cajas ·
-Hay: 100"; Nico rodea por atrás) · P4n 19,26 (Nico en el costado liso: "Tranquilo, jefe. Le queda un costado.") · P4r 21,83
-(primer plano de Rubén) · P5 22,33 (pantalla partida: Héctor sentado en las cajas grises / Rubén al teléfono junto al
-pallet) · P5h 26,39 (Héctor solo: "¿Te vendo?", la palmada en la caja, rótulo de la plata) · cartel 29,66 · Q1 32,08 (el
-encuadre de P1 con el mismo audio, celular en la mano) · Q1i 34,23 (el celular: Disponible 100 → Reservar → Confirmar →
-Reservado ✓ · Disponible 0; "Héctor. Es tuyo.") · Q1p 36,29 (las etiquetas impresas en los costados; rótulo "Cada pedido de
-fiestas reserva stock con nombre") · Q2 37,69 (la misma partida, Nico lee el celular) · Q2i 39,9 (Disponible 0 · Reservado:
-Súper Héctor → "Esa es de Héctor. Te reservo otra." → Reservar a pedido ✓; rótulo "Antes de prometer, ve lo que hay") · Q3
-42,84 (el muelle: Darío con la tablet señala la etiqueta: "De Héctor. De los cuatro lados.") · Q3i 47,08 (celular de Rubén:
-Faltan 200 → Pedir 200 al proveedor → Pedido ✓ · Llega el 15; rótulo "Si lo prometido pasa lo que hay, avisa el 9, no el
-23") · Q4 49,18 (grúa sobre los tres pallets etiquetados en fila, con la etiqueta también arriba) · Q4m 50,58 (el panel:
-38 clientes · 1.240 cajas · 38 de 38 · Sin sidra 0) · Q5 52,18 (partida: Héctor en la vereda, el camión de la distribuidora
-estaciona atrás / Rubén en la oficina con el mate: "En el camión. ¿Te vendo pan dulce?" / "Mandame dos cajas.") · Q5i 57,31
-(+ Agregar → Pan dulce × 2 cajas ✓) · C 58,26 (Rubén a cámara frente a los pallets, tarjeta RESERVA sobre "Comentá"; línea
-chica "Lo que prometés, reservado con nombre · scalerics.com" 60,03).
+## Duración y planos (s): 49,8 (versión recortada, 04-12)
+Recorte pedido por el coordinador (total ≤ 50 s, parte 2 + cierre ≥ 47 %, sin tocar las pausas de los remates):
+fuera r3 "Héctor…" y el primer plano P4r; P3 mudo (sin m1 ni d1: Marta señala, Darío mira su costado y escribe MARTA, la
+burbuja "Ahora es suya." sin voz 1,25 s); Q2 entra directo al celular de Nico (sin repetir a Graciela ni la pantalla
+partida); Q3 sin la pregunta de Marta (Darío le habla directo); Q3i y Q4 más cortos; cartel 2,09 s; h2 y r5 con atempo
+1,12. "Mandame dos cajas." entra (con `CON_H5=0 node gen.mjs` sale y Héctor levanta el puño mudo: 49,2 s pero 46 %).
+Pausas de los remates intactas: 0,4 s + la grúa (1,0 s) antes de "Le queda un costado."; 0,49 s antes de "¿Te vendo?".
+Parte 1 0-24,28 · cartel 24,28-26,37 · parte 2 + cierre 26,37-49,8 = 23,43 s (**47,05 %**).
+P1 0 (DISTRIBUIDORAS + "1 de diciembre."; recuadro de la llamada con Héctor; Rubén escribe HÉCTOR) · P2 4,14 (partida:
+Graciela / Nico pega GRACIELA sin mirar) · P3 8,07 (mudo: Marta señala, Darío escribe MARTA) · P3o 9,67 (órbita, rótulo
+"1 pallet · 100 cajas") · P4 10,79 ("23 de diciembre, 7:00."; r2 / d2 / n2; grúa 15,31 con "Prometidas: 300 cajas · Hay:
+100"; Nico rodea) · P4n 16,31 ("Tranquilo, jefe. Le queda un costado.") · P5 18,92 (partida: Héctor en las cajas grises /
+Rubén al teléfono; "Rubén, ¿y mi sidra?" / "Conseguí en otro lado.") · P5h 21,56 ("¿Te vendo?" 21,99, palmada; rótulo de la
+plata 22,98) · cartel 24,28 · Q1 26,37 (el encuadre de P1, el mismo audio) · Q1i 28,5 (Disponible 100 → Reservado ✓; "Héctor.
+Es tuyo.") · Q1p 30,49 (etiquetas impresas; "Cada pedido de fiestas reserva stock con nombre") · Q2i 31,84 (celular de
+Nico: Reservado Súper Héctor → "Esa es de Héctor. Te reservo otra." → A pedido ✓; "Antes de prometer, ve lo que hay") ·
+Q3 34,73 (Darío con la tablet: "De Héctor. De los cuatro lados.") · Q3i 36,79 (Faltan 200 → Pedido ✓ · Llega el 15) · Q4
+38,39 (grúa sobre tres pallets) · Q4m 39,24 (panel; los valores finales desde 39,85) · Q5 40,59 (partida: "Rubén, ¿y mi
+sidra?" / "En el camión. ¿Te vendo pan dulce?" / "Mandame dos cajas." 44,55) · Q5i 45,58 (+ Pan dulce × 2 ✓) · C 46,33
+(tarjeta RESERVA sobre "Comentá"; línea chica 48,0).
 
 ## Mezcla (MEDIR=1 node gen.mjs + medir.py)
-mezcla.wav -14,2 LUFS, pico -2,8 dBFS. Voz contra resto: mediana +23,6 LU, mínimo +10,1. Tramos sin voz: máximo -32,4
-LUFS. SFX reales (créditos en fuentes.md): fibra (bsb-fibron), cinta + pop en cada cartón, ruedas de la zorra, pasos,
+mezcla.wav -14 LUFS. Voz contra resto: mediana +24,1 LU, mínimo +10,8. Tramos sin voz: máximo -31,9 LUFS. SFX reales (créditos en fuentes.md): fibra (bsb-fibron), cinta + pop en cada cartón, ruedas de la zorra, pasos,
 whoosh en órbita y grúa, glitch con el rótulo rojo, vibra, palmada en la caja, stinger después de "¿Te vendo?", clicks y
 notificación en los celulares, ticks y cero en el panel, el camión. Música pizzicato de los dist-*, cortada en el stinger.
 
@@ -83,10 +76,12 @@ en la órbita (se ocultan desde el costado de HÉCTOR); el marco y el chip de la
 `check --json`: ok, 0 errores.
 
 ## Dudoso / para los revisores
-- **61,9 s** (ver arriba). Si hay que bajar, lo que más rinde sin tocar el chiste: sacar Q4/Q4m (2,9 s), sacar "Héctor…"
-  (r3, 1,3 s) y el primer plano P4r (0,5 s), o que la parte 2 no repita entero "Rubén, ¿me apartás…" (2,1 s) y "Nico, ¿y la
-  sidra…?" (2,0 s). Eso es decisión de guion.
-- Parte 2 + cierre 48 % (no 50 %).
+- 49,8 s y 47 %: justo en los límites del recorte.
+- Recorte, pasada propia cada 0,5 s (renders/snap/r1) y control de los arreglos (renders/snap/r2): Marta y Darío ya no se
+  cruzan delante de la órbita (se ocultan durante P3o); Graciela parpadeaba al hablar; "más tarde…" del cartel entra antes
+  (0,95 s) para leerse con el cartel de 2,1 s; Q1 con la cámara del cuadro 0 (la burbuja de Héctor no pisa a Rubén); el
+  panel cuenta en 0,35 s y deja 38 de 38 / Sin sidra 0 quietos 1,0 s.
+- La grúa de P4 queda con la cabeza de Rubén grande abajo a la derecha (está debajo de la cámara, frente a HÉCTOR).
 - La grúa de P4 muestra HÉCTOR y el costado de MARTA de canto; GRACIELA queda del lado de Nico (los tres cartones juntos se
   ven en la órbita de P3, no en la grúa: con cartones en costados verticales no hay un punto de vista que muestre tres).
 - En P1 Rubén escribe con el brazo izquierdo estirado (de perfil); se lee como escribir, pero el brazo es largo.
