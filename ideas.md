@@ -298,6 +298,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-04T03:12 -->
+- 04-12 · `gym-prueba` · Gimnasios y estudios · CRM de interesados + seguimiento automático (cada clase de prueba queda cargada con nombre y celular; al día siguiente le llega solo el mensaje con la promo para anotarse; aviso al dueño de quién no contestó; panel de pruebas → socios) · Dos negocios (Estudio Mauro vs. el estudio de enfrente) · reservado por la corrida del 04-12 03:12 UTC
+- 04-12 · `vete-historia` · Veterinarias · Sistema a medida de historia clínica (la ficha de cada paciente en el celular y en la compu: vacunas, alergias, medicación y peso; la ve cualquier veterinario de guardia; la receta sale de ahí) · completo 8d con Inés, Bruno, Vero y Toto · reservado por la corrida del 04-12 03:12 UTC
 
 
 
