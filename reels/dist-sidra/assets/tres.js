@@ -1385,7 +1385,7 @@ const CAM_G0 = [SID.x - 0.4, Y + 2.1, SID.z + 3.4, SID.x, Y + 0.9, SID.z, 52];
 const CAM_GRUA = [SID.x - 1.45, Y + 4.6, SID.z + 2.05, SID.x - 0.1, Y + 0.6, SID.z - 0.05, 54];
 const CAM_P4N = (k) => [SID.x - lerp(0.35, 0.4, k), Y + 1.5, SID.z - lerp(3.3, 2.95, k), SID.x - 0.55, Y + 1.2, SID.z - 0.7, 46];
 const CAM_P4R = (k) => [RUB4.x + 0.28, Y + 1.6, RUB4.z + lerp(1.95, 1.8, k), RUB4.x, Y + 1.45, RUB4.z, 40];
-const CAM_H = (k) => [HEC_S.x + lerp(0.4, 0.35, k), 1.45, lerp(0.75, 0.6, k), HEC_S.x + 0.2, 1.55, HEC_S.z, 46];
+const CAM_H = (k) => [HEC_S.x + lerp(0.4, 0.35, k), 1.55, lerp(0.95, 0.8, k), HEC_S.x + 0.2, 2.0, HEC_S.z, 48];
 const CAM_H2 = (k) => [HEC_S.x + lerp(0.6, 0.5, k), 1.5, lerp(1.6, 1.35, k), HEC_S.x + 0.28, 1.35, HEC_S.z, 44];
 const CAM_RUB5 = (k) => [RUB4.x + 0.45, Y + 1.65, RUB4.z + lerp(1.75, 1.6, k), RUB4.x - 0.08, Y + 1.6, RUB4.z, 42];
 const CAM_Q1P = (k) => [SID.x + lerp(1.75, 1.6, k), Y + 1.5, SID.z + lerp(2.4, 2.2, k), SID.x + 0.02, Y + 0.95, SID.z + 0.05, 48];
