@@ -1,0 +1,113 @@
+# gym-prueba · notas del constructor (04-12)
+
+Proyecto copiado de `reels/gym-baja` (gen.mjs con CORTE, chips HTML, mezcla bus → ganancia → limitador, prev.mjs /
+snap.sh / hojas.sh / medir.py / medir-sfx.py / paso10.sh). Todo sale de `node gen.mjs`. La escena 3D entera está en
+`assets/tres.js` (se armó una vez concatenando `partes/tmp/t3/*.js`; desde ahí se edita DIRECTO: no volver a concatenar).
+`assets/personajes.js` = el de gym-baja + **ELENCO.flor**, **ELENCO.florOfi**, **ELENCO.vera** y la opción `melenaCorta`
+del peinado "melena" (carré a la mandíbula, sin media cola). `NOTAS-constructor-gym-baja.md` es la historia del proyecto
+del que se copió (referencia, no aplica a este reel).
+
+## Comandos (desde reels/gym-prueba)
+```
+TOMAS="a b c" bash partes/reintentar.sh   # tomas Gemini (partes/lineas.tsv; LINEAS=partes/lineas-r.tsv para retomas)
+bash partes/medir-tomas.sh                # recorta y mide "oyó:" (partes/rec/medidas.tsv)
+bash partes/procesar.sh                   # assets/voice/ desde las tomas elegidas (+ palabras-*.json)
+node gen.mjs                              # todo; SINAUDIO=1 no rehace la mezcla; MEDIR=1 stems; LIMPIO=1 sin capa plana
+python3 medir.py                          # voz contra resto por tramos de 0,5 s (después de MEDIR=1 node gen.mjs)
+python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav   # tramos sin voz (techo -31)
+flock /tmp/hyperframes.lock node prev.mjs "t1,t2" renders/prev/x       # solo la capa 3D (FULL=1 a 1080; "t|cam;t|cam")
+flock /tmp/hyperframes.lock node partes/tmp/pick.mjs "t,px,py"         # qué malla hay en ese píxel (window.__pick)
+./snap.sh "t1,t2,…" nombre && ./hojas.sh renders/snap/nombre           # snapshots con el candado
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/gym-prueba.mp4
+bash paso10.sh                            # → renders/gym-prueba-final.mp4 (revisar el nombre dentro del script)
+```
+Portada: NO hecha. `portada.json` tiene el borrador del guionista (fondo P1 ~1,2 s sin GIMNASIOS). Para el fondo limpio:
+`LIMPIO=1 SINAUDIO=1 VER=portada node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 1.2 renders/prev/por`
+(VER=portada pone una cámara de P1 un poco más abierta) → `portada-src/fondo-limpio.png`; después `SINAUDIO=1 node gen.mjs`.
+
+## Voces (partes/procesar.sh) — elegidas por STT y duración, NO escuchadas
+Mauro **Sadaltager** · gomero **Sadachbia** (pasabajos 3400 / pasaaltos 300: teléfono) · Flor **Leda** · Graciela
+**Gacrux** · Vera **Despina** · cartel **Rasalgethi**.
+m1 01-mauro-e (de 6 tomas ninguna la oye "Flavia": a/e/f "flauta", b "playa", c "fría", d "flor ya"; la e es la más corta;
+ESCUCHAR) · g2 02-gomero-b · m3 03-mauro-d (retoma con tono "per-DÓN"; a/b/c no las entendía el STT) · f4 04-flor-a (P2 y
+Q1, MISMO archivo) · m5 05-mauro-b · g6 06-graciela-b (el STT pierde el "Se" en las tres) · m7 07-mauro-b (la única que
+oye "se la di yo") · g8 08-graciela-b (la más corta: plano) · narrador 09-narrador-b (hueco 0,59 → 0,25, atempo 1,08) ·
+f10 10-flor-a (hueco 0,42 → 0,28) · v11 11-vera-b (hueco 0,46 → 0,25) · v12 12-vera-a · f13 13-flor-a · v14 14-vera-a
+(atempo 1,08, "Comenta prueba…") · m15 15-mauro-a. Cada voz a -16 LUFS. CORTE (silencedetect -38 dB): m1 0,99 · f4 1,09
+· g6 1,36 · f10 0,92 · v11 0,71. Texto del guion sin cambios.
+
+## Duración y planos (s): 45,33
+Parte 1 0-17,98 · cartel 17,98-20,74 · parte 2 20,74-40,15 · cierre 40,15-45,33 (parte 2 + cierre = 24,6 s, 54 %).
+P1 0 (GIMNASIOS + "Viernes 30, 20:10."; Mauro detrás del mostrador, planilla en la izquierda, celular en la oreja; "Flor…")
+· P1i 1,12 (inserto del renglón "Flor? · 099 4" + aureola; "¿o Flavia?"; la cabeza de Mauro no se dibuja) · P1b 2,22
+("Gomería, buenas." desde el celular, "Perdón.", cuelga 4,07) · P2 4,42 (flashback "Martes 13, 19:50.": Flor firma con la
+birome del piolín, Mauro le da la botella 4,97; "¡Me mató! Me encantó.") · P2i 5,96 (la mano de Flor apoya la botella
+sobre su renglón y la levanta: aureola) · P3 7,01 ("Viernes 30.": la planilla cenital; rótulos rojos 7,16 / 7,86 / 8,56;
+los dos SOCIO ✓ rodeados en verde) · P4 9,51 (la vereda de noche, por encima de los hombros de Mauro y Graciela, push-in
+de fov 44 → 17 a la vidriera de VERA · FUNCIONAL; "¿Esa no es Flor?" / "Se anotó enfrente…") · P4b 13,86 (contraplano
+desde la calle: "Pero la clase se la di yo." con la mano en el pecho / pausa 0,65 / "Y la botella.") · P4c 17,03 (Flor
+en la vidriera toma de la botella ESTUDIO MAURO) · cartel · Q1 20,74 ("Miércoles 14, 20:00."; Vera detrás de su
+mostrador, Flor con la botella, el mismo audio f4) · Q1i 22,38 (la ficha: el nombre se escribe, Guardado ✓ 23,23) · Q2
+23,88 (pantalla partida: "Estudio Mauro: nada" / "Flor, en el trabajo", vibra 24,33; la mitad de abajo crece desde
+24,78) · Q2f 25,08 (Flor con la notificación: "Ah, mirá. Se acordaron.") · Q2c 27,06 (el chat, toca "Sí, guardame",
+Reservado ✓) · Q3 28,81 ("Viernes 16, 9:00.": la lista de Vera, toca Llamar 29,81) · Q3v 30,03 ("¿Pilar? Soy Vera, del
+estudio."; la burbuja muda de Pilar; "Pilar · Se anotó ✓") · Q4 33,53 (pantalla partida: la planilla con 12 → 2 /
+$ 3.800 en rojo; el panel Pruebas → socios 12 / 0 → 8 ✓ / $ 15.200) · Q5 36,03 (contraplano desde adentro de lo de Vera:
+Flor y Vera, por el vidrio Mauro y Graciela en su puerta; "Linda botella." / "Me la regaló el de enfrente."; Vera saluda,
+Flor levanta la botella) · Q5m 39,43 (Mauro y Graciela en la vereda; Mauro devuelve el saludo a medias) · C 40,15 (Vera a
+cámara; tarjeta PRUEBA desde 40,59) · C2 43,76 (Mauro escribe PRUEBA en la caja de comentario, enviar ✓, "Prueba.";
+línea chica "Pruebas con seguimiento automático · scalerics.com").
+Recortes para entrar en ~45 s: P3 2,5 s, Q4 2,5 s, Q3 1,22 s, Q5m 0,72 s. Sin la línea de rótulo "Pruebas → socios, mes
+a mes" (el panel ya lo dice en el encabezado; pisaba la cuenta roja de la mitad de arriba).
+
+## Mundo
+- Recepción de Mauro (origen, la de gym-baja; lockers fusionados, ninguna puerta se mueve). Mauro en (-1,08, 1,55) en P1
+  y C2; en (-1,1, 1,22) en P2. La planilla (`PLA`, escala de dibujito ×1,6 de una A4) acostada en el mostrador en
+  (-1,08, 0,6) con el título hacia +z; en P1 va en la mano izquierda de Mauro. Birome navy con piolín crema (`ponerPiolin`,
+  un TubeGeometry que se rehace por cuadro) desde el canto del mostrador; cuelga del canto salvo en P2.
+- La calle (x = 60): fachada de Mauro en z = 0 (puerta de vidrio abierta hacia adentro, cartel ESTUDIO MAURO arriba, el hall
+  iluminado), vereda, calle, farol, árbol con la bici, y la fachada de Vera en z = 8,5 (vidriera de 3,6 m con parante al
+  medio en x = 59,2, el vinilo VERA · FUNCIONAL arriba mirando a la calle). La sala de Vera: paredes crema a los costados,
+  fondo navy claro con franja verde y el cartel VERA FUNCIONAL, mostrador navy con frente crema (z 12,75), kettlebells,
+  colchonetas, cajón. Luces puntuales sin sombra (sala de Vera, hall, farol) según `luces(lugar)`.
+- La oficina de Flor (x = 40): pared crema, escritorio, monitor a la izquierda, silla, taza y la botella.
+- Pantalla partida (Q2, Q4): `camA`/`camB` con viewport + scissor, la costura navy pegada a la cámara y la capa de tarjetas
+  en una tercera pasada (como dist-armado). En Q4 la mitad de abajo es la tablet apaisada (`PANEL`, inserto plano).
+- La botella: `orientarBotella()` (después de poner la cámara) la gira sobre su eje para que ESTUDIO MAURO mire a cámara;
+  en P4c pone el pico en la boca de Flor, inclinada ~55°.
+
+## Mezcla (MEDIR=1 node gen.mjs)
+mezcla.wav -14,0 LUFS, pico -2,5 dBFS. Voz contra resto (ventanas pareadas): mediana +24,2 LU, mínimo +6,0 LU. Tramos sin
+voz: máximo -31,0 LUFS (medir-sfx.py). SFX todos reales de assets/sfx (créditos en los fuentes.md de los reels de donde
+vienen); copiados para este reel: grillos.wav (BigSoundBank #1020), bsb-ring.wav (#0375, sin usar), bsb-murmullo.wav
+(#3542), bsb-cafeteria.wav (#2561) (créditos en fuentes.md). La gomería: k-metal-click + bsb-neumatica
+(BigSoundBank #0964) con pasabanda. Música: bgm/spinning.mp3 (apagada con pasabajos en lo de Mauro y por el vidrio;
+abierta en lo de Vera) y pizzicato en el cartel.
+
+## Pasadas propias
+- prev a-j (capa 3D): planilla ×1,6 (una A4 era una estampilla); aureola movida al resto del número (se lee "099 4");
+  P1 más abierto y la hoja al costado de la cara; P2 de costado desde el extremo del mostrador; P2i: la cámara estaba
+  dentro de la cabeza de Flor → desde el lado de los socios, a la derecha, y la botella la baja la mano de Flor (antes
+  flotaba); la silla de la oficina tapaba a Flor (bug: `si.add(...).position.set` movía el grupo); P4: Flor lejos del
+  parante del medio; Q1: los alumnos tapaban a Vera (fuera de Q1) y la tablet le tapaba la cara (al costado); la
+  notificación de Q2f se cortaba a la izquierda (textAlign quedaba en center después del avatar); Q5: Flor y Vera de
+  espaldas → de 3/4 a cámara, y en el saludo Vera saluda con la izquierda (se ve) y Flor levanta la botella; cartel de
+  Mauro ajustado al ancho; Q5m: Mauro saluda con la izquierda (la derecha le cruzaba la cara a Graciela).
+- pasa0 (cada 1 s), pasa1 (cada 0,5 s desde 0,25), pasa2 (cada 0,5 s desde 0,5): Q4 los chips HTML pisaban la cuenta y el
+  encabezado del panel → cámara A más abajo en la hoja, panel más abajo, sin rótulo; P1i la cabeza de Mauro asomaba; P4b
+  Mauro cortado a la derecha → más abierto; Q2f la burbuja tapaba los ojos → cámara más alta; Q1 la burbuja pisaba el
+  cartel VERA.
+
+## Flojo / para los revisores
+- Ninguna voz se escuchó. Sobre todo m1 ("¿o Flavia?": el STT nunca la oyó bien), g8 ("Y la botella.": plano), m7, f4.
+- P1: el celular en la oreja casi no se ve (de canto); la mano derecha levantada.
+- P2i: la botella llena mucho el cuadro; la aureola se ve chica al levantarla.
+- P4: durante el push-in el pelo de Graciela llena el tercio de abajo; el vinilo VERA · FUNCIONAL queda cortado arriba.
+- P4c: primer plano de Flor; la vidriera no se lee como vidriera (no se ve el marco).
+- Q1: Flor queda pegada al borde derecho; la tablet de Vera se ve de espaldas.
+- Q3v: el celular en la oreja de Vera se ve como una mancha oscura.
+- Q5: Mauro y Graciela chiquitos (se reconocen por la toalla y el pelo lila); Flor y Vera cerca de los bordes.
+- Q5m: el saludo a medias de Mauro casi no entra en cuadro.
+- C: la tarjeta PRUEBA queda justo debajo del mentón de Vera.
+- No se renderizó el mp4 ni se hizo la portada. No se miró cuadro por cuadro a 30 fps en los cortes.

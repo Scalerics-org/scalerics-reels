@@ -18,4 +18,11 @@ Flor Leda (nueva en gimnasios), Vera Despina (nueva, dueña), el de la gomería 
 del cartel Rasalgethi. Ver `partes/lineas.tsv`.
 
 ## Música y efectos
-Los anota el constructor (reales, CC0, con autor y sitio; nada sintetizado con ffmpeg).
+Todos reales, de `assets/sfx` y `assets/bgm` (copiados de reels anteriores, con su crédito en el fuentes.md de origen:
+gym-baja, gym-cupo, corralon-presupuesto, taller-esta-pronto, parrilla-no-vuelve, dist-cartera). Nada sintetizado.
+Agregados para este reel (BigSoundBank, licencia CC0, https://bigsoundbank.com/licenses.html):
+- `assets/sfx/grillos.wav` (la vereda de noche): "Field cricket" (#1020), https://bigsoundbank.com/field-cricket-s1020.html
+- `assets/sfx/bsb-murmullo.wav` (la clase de Vera): "Small Restaurant Conversations" (#3542), https://bigsoundbank.com/small-restaurant-conversations-s3542.html
+- `assets/sfx/bsb-cafeteria.wav` (la oficina de Flor, muy bajo): "Coffee Shop at the Capucins" (#2561), https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html
+- `assets/sfx/bsb-neumatica.wav` (el taller detrás del "Gomería, buenas."): "Impact wrench #1" (#0964), https://bigsoundbank.com/impact-wrench-1-s0964.html
+- `assets/sfx/bsb-ring.wav` (copiado, sin usar): "Phone Ring #5" (#0375), https://bigsoundbank.com/phone-ring-5-s0375.html
