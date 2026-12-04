@@ -1,0 +1,39 @@
+[sin narrador Orus · formato "Dos negocios" + completo (como pizzeria-pedidos): Estudio Mauro (spinning, sin sistema: la planilla de papel CLASE DE PRUEBA) contra Estudio Vera (funcional, enfrente, con seguimiento automático) · la misma persona, Flor, probó en los dos · el chiste va en burbujas (remate: "Pero la clase se la di yo." / "Y la botella."; remate del remate: "Me la regaló el de enfrente." y Mauro que comenta "Prueba."); la solución va en la interfaz recreada (ficha de prueba en la tablet, mensaje automático al otro día, aviso de quién no contestó, panel Pruebas → socios) · voces por archivo en partes/*.txt · estimado 43,6 s · parte 1 0-16,8 · cartel 16,8-19,1 · parte 2 19,1-38,6 · cierre 38,6-43,6 (parte 2 + cierre = 24,5 s, 56 %) · 15 parlamentos, 64 palabras habladas (+ 1 audio repetido)]
+[parte 1 · el problema · Estudio Mauro, viernes 30 de enero, de noche]
+[0-4,4 · P1 · cuadro 0: "GIMNASIOS" gigante arriba y el chip "Viernes 30, 20:10." · la recepción de Estudio Mauro (la de gym-baja: pared navy con franja crema, lockers, mostrador crema) · Mauro, toalla al cuello, con la planilla de papel "CLASE DE PRUEBA · ENERO" despegada del mostrador (la cinta colgando) en una mano y el celular en la oreja · inserto del renglón: "Flor? · 099 4" y una aureola de agua tapando el resto del número]
+MAURO: Flor… ¿o Flavia?
+[burbuja que sale del celular, con ruido de taller]
+GOMERO (por teléfono): Gomería, buenas.
+[pausa 0,3 · Mauro aleja el celular, mira la planilla]
+MAURO: Perdón.
+[4,4-7,6 · P2 · flashback · chip "Martes 13, 19:50." · la misma recepción · Flor (29, calza navy, remera crema, transpirada, con la cara roja) firma la planilla pegada al mostrador con la birome atada con piolín · Mauro le da de regalo una botella crema "ESTUDIO MAURO" · ella la apoya mojada justo arriba de su número: queda la aureola]
+FLOR: ¡Me mató! Me encantó.
+[7,6-10,6 · P3 · chip "Viernes 30." · primer plano de la planilla (≥ 70 % del cuadro): 12 renglones a birome ("Flor?", "la de rosado", "Lucas (amigo de Sole)", "Seba · sin cel", "??", ...), solo dos con "SOCIO ✓" (Tati, Fede) · rótulos rojo apagado: "Enero: 12 vinieron a probar · se anotaron 2" → "10 × $ 1.900 = $ 19.000 por mes que no entraron" · "Mensajes después de la prueba: 0"]
+[10,6-16,8 · P4 · Mauro y Graciela (la alumna de siempre, con su toalla) en la puerta de vidrio · plano por encima de sus hombros a la vereda de enfrente: la vidriera iluminada "VERA · FUNCIONAL", adentro una clase con kettlebells · push-in a la vidriera: Flor, con la botella de Mauro]
+MAURO: ¿Esa no es Flor?
+GRACIELA: Se anotó enfrente. Le escribieron al otro día.
+MAURO: Pero la clase se la di yo.
+[pausa 0,6 · Graciela ni lo mira]
+GRACIELA: Y la botella.
+[en la vidriera, Flor toma de la botella "ESTUDIO MAURO" (se lee) · stinger]
+[cartel · 16,8-19,1 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Dos semanas antes," / "enfrente…" (nunca "Scalerics")]
+NARRADOR: Dos semanas antes, enfrente.
+[parte 2 · la solución · Estudio Vera, del 14 al 30 de enero]
+[19,1-22,6 · Q1 · chip "Miércoles 14, 20:00." · la recepción de Estudio Vera (pared navy claro con franja verde, mostrador navy con frente crema, kettlebells en fila, colchonetas enrolladas, cajón de madera) · Flor, igual de transpirada, con la botella de Mauro · Vera carga en la tablet del mostrador; inserto (≥ 60 %): "Clase de prueba" · "Florencia Rodríguez" · "099 412 873" · "Probó: Funcional 19:00" · "Guardado ✓" · rótulo "Cada prueba queda cargada, con su celular"]
+FLOR: ¡Me mató! Me encantó.
+[el mismo audio que en el flashback de Estudio Mauro]
+[22,6-27,4 · Q2 · chip "Jueves 15, 10:00." · pantalla partida: arriba Estudio Mauro, la planilla otra vez pegada al mostrador, no pasa nada (rótulo gris "Estudio Mauro: nada"); abajo Flor en su escritorio de oficina, vibra el celular · la mitad de abajo crece hasta llenar la pantalla: el chat "Estudio Vera" · "Hola, Flor. ¿Cómo te sentiste ayer en Funcional? ¿Te guardo lugar el lunes a las 19?" · botones "Sí, guardame" / "Más adelante" · rótulo "Al otro día, el mensaje sale solo" (debajo, chico: "Lo escribe la dueña una vez")]
+FLOR: Ah, mirá. Se acordaron.
+[toca "Sí, guardame" → "Lunes 19:00 · Reservado ✓"]
+[27,4-31,2 · Q3 · chip "Viernes 16, 9:00." · el celular de Vera (inserto ≥ 60 %): "Pruebas de esta semana" · "Flor · Se anotó ✓" · "Agus · Recordatorio enviado ✓" · "Pilar · Sin contestar" con botón "Llamar" · rótulo "Si no contesta: recordatorio. Si sigue sin contestar, te avisa." · Vera toca "Llamar"]
+VERA: ¿Pilar? Soy Vera, del estudio.
+[burbuja muda de Pilar desde el celular: "¡Justo te iba a escribir!" · la fila pasa a "Pilar · Se anotó ✓"]
+[31,2-34,4 · Q4 · chip "Fin de enero." · pantalla partida, las dos recepciones: arriba la planilla de Mauro "12 → 2" (rojo apagado, "$ 3.800 por mes"); abajo la tablet de Vera, panel "Pruebas → socios · Enero" · "Vinieron a probar: 12" · "Se anotaron: 8 ✓" (sube de 0 a 8) · "$ 15.200 por mes" · "Sin seguimiento: 0" · rótulo "Pruebas → socios, mes a mes"]
+[34,4-38,6 · Q5 · contraplano exacto de P4: adentro de Estudio Vera, la clase con kettlebells · Flor junto a la vidriera con la botella · del otro lado de la calle, chiquitos en la puerta de vidrio de Estudio Mauro, Mauro y Graciela mirando]
+VERA: Linda botella.
+FLOR: Me la regaló el de enfrente.
+[Vera mira por la vidriera, ve a Mauro y lo saluda con la mano, amable · Flor levanta la botella, ¡salud! · Mauro, del otro lado, devuelve el saludo a medias]
+[cierre · 38,6-42,2 · Vera a cámara en su recepción, kettlebells detrás · tarjeta "Comentá" / "PRUEBA" (recuadro verde) / "y te mando cómo funciona para tu gimnasio"]
+VERA: Comentá PRUEBA y te mando cómo funciona para tu gimnasio.
+[42,2-43,6 · Mauro en su recepción, la planilla en la mano, escribe con el pulgar en una caja de comentario genérica: "PRUEBA" → enviado ✓ · línea chica abajo: "Pruebas con seguimiento automático · scalerics.com"]
+MAURO: Prueba.
