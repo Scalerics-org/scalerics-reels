@@ -1,0 +1,16 @@
+f1: oyó: alérgico a algo
+v2: oyó: eso lo Sabines
+f3: oyó: esto dice alérgico o alegre
+b4: oyó: eso lo sabe Inés
+i5: oyó: hay viento
+b6: oyó: es alérgico a algo
+i7: oyó: está en la ficha
+f8: oyó: hay una mancha de Mate
+f9: oyó: le hacemos todo de nuevo
+narrador: oyó: una historia clínica más tarde
+v11: oyó: eso lo sé (corte a 0,70 s)
+f12: oyó: al pollo
+f13: oyó: y alegre
+v14: oyó: Ay ya me llegó
+f15: oyó: Bruno ozono
+i16: oyó: Comenta ficha y te mando cómo funciona para tu veterinaria

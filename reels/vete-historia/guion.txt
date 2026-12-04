@@ -1,0 +1,45 @@
+[sin narrador Orus: el chiste va en las burbujas ("Eso lo sabe Inés." dos veces), en la ficha de cartón ilegible con la mancha de mate, en Inés de vacaciones en la playa y en Toto con el hocico hinchado que mueve la cola; la solución va en la interfaz recreada (la historia clínica en el celular de Fede, la receta que le llega a Vero, la notificación muda de Inés); voces por archivo en partes/<id>.txt (voz y tono en partes/lineas.tsv) · total estimado ~44,2 s · parte 1 0-19,6 · cartel 19,6-22,1 · parte 2 22,1-40,6 · cierre 40,6-44,2 (parte 2 + cierre = 22,1 s, 50 %)]
+[parte 1 · el problema · el consultorio de "Veterinaria Inés" (el de veterinaria-vacunas) · sábado de guardia, Inés de vacaciones]
+[0-4,2 · P1 · cuadro 0: "VETERINARIAS" gigante arriba y el chip "Sábado, 10:15. Guardia." · Toto YA en la mesa de acero con el hocico hinchado (rótulo "Picadura de abeja"), moviendo la cola · Vero con la mano en el lomo · Fede, el suplente (rótulo "Fede · suplente de los sábados"), se saca el estetoscopio]
+FEDE: ¿Es alérgico a algo?
+VERO: Eso lo sabe Inés.
+[chip "La Dra. Inés: de vacaciones." · Fede asiente despacio]
+[4,2-8,8 · P2 · Bruno entra con la ficha de cartón del fichero · Fede la acerca a los lentes · inserto: letra de doctora, "Alergias:" y un garabato]
+FEDE: ¿Esto dice "alérgico" o "alegre"?
+[Toto ladea la cabeza con "alegre"]
+BRUNO: Eso lo sabe Inés.
+[Bruno se encoge de hombros y ya marca en el inalámbrico]
+[8,8-13,4 · P3 · whoosh a la playa: sombrilla, mar, Inés en la reposera con sombrero, mate y termo · vibra el celular: "BRUNO · llamando" · el viento le levanta el ala del sombrero]
+INES: ¡¿Qué?! ¡Hay viento!
+[P3b · Bruno en el consultorio, el inalámbrico en la oreja, gritando]
+BRUNO: ¿Toto es alérgico a algo?
+[P3c · Inés, segura, señala al aire con el mate]
+INES: ¡Está en la ficha!
+[13,4-16,2 · P4 · corte seco a la ficha en la mano de Fede (≥ 70 %): "Alergias:" y, encima, un aro de mate · la música se corta · pausa 0,7 s · contraplano de Fede]
+FEDE: Hay una mancha de mate.
+[P4b · 0,6 s en la playa: Inés apoya el mate en la arena, despacio]
+[16,2-19,6 · P5 · remate del remate · Fede deja la ficha, resignado · por la puerta, la sala de espera llena]
+FEDE: Le hacemos todo de nuevo.
+[rótulos rojo apagado: "Consulta: 40 minutos" · "Sala de espera: 5" · "Estudios que ya estaban: $ 2.800 de nuevo" · Toto, hinchado, mueve la cola y ladra contento · stinger]
+[cartel · 19,6-22,1 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una historia clínica" / "más tarde…" (nunca "Scalerics")]
+NARRADOR: Una historia clínica más tarde.
+[parte 2 · la solución · el mismo sábado]
+[22,1-25,8 · Q1 · el mismo encuadre del cuadro 0, chip "Sábado, 10:15. Guardia." · Fede con el celular en la mano]
+FEDE: ¿Es alérgico a algo?
+[el mismo audio de P1]
+VERO: Eso lo sa…
+[Fede, mirando el celular, la corta]
+FEDE: Al pollo.
+[Vero se queda con la boca abierta y asiente]
+[25,8-30,6 · Q2 · push-in al celular de Fede (≥ 70 %): la historia clínica de Toto · foto, "Perro · mestizo · 6 años · Dueña: Vero", "Peso 18,4 kg", "Vacunas al día ✓", franja roja "ALERGIA: POLLO", "Carácter: alegre", "Medicación: ninguna"]
+FEDE: Y alegre.
+[Toto mueve la cola, ladrido corto · la ficha desliza a "Consultas y estudios": "3 nov · Estudio de sangre · Dra. Inés · Normal ✓" · "Hoy 10:15 · Guardia · Dr. Fede · Picadura de abeja" · rótulo verde "Estudios repetidos: $ 2.800 → $ 0"]
+[30,6-34,2 · Q3 · Fede toca "Enviar receta e indicaciones a Vero" → "Enviada ✓" · vibra el celular de Vero: "Receta de Toto · Dr. Fede · Sábado 10:27" (PDF) · "Control: lunes con la Dra. Inés."]
+VERO: ¡Ay, ya me llegó!
+[rótulo verde "Consulta: 40 → 12 minutos" · Bruno hace pasar al siguiente]
+[34,2-37,0 · Q4 · la playa, el mismo encuadre de P3 · el celular de Inés se ilumina SIN sonar: "Toto · atendido en guardia ✓ · Dr. Fede · Ficha al día" · Inés sonríe, lo da vuelta boca abajo y ceba un mate · rótulo "Inés: de vacaciones. De verdad." · sin voz]
+[37,0-40,6 · Q5 · remate de la parte 2 · Bruno abre la bolsita "PREMIOS · POLLO" y le acerca uno a Toto · Fede, sin levantar la vista del celular]
+FEDE: Bruno. Pollo no.
+[Bruno congela la mano y guarda el premio · Toto lo mira, ofendido, orejas abajo]
+[cierre · 40,6-44,2 · Inés a cámara en la reposera, lentes de sol subidos, mate en la mano, la sombrilla y el mar atrás · tarjeta "Comentá" / "FICHA" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · línea chica "Historia clínica en el celular de todo tu equipo · scalerics.com"]
+INES: Comentá FICHA y te mando cómo funciona para tu veterinaria.
