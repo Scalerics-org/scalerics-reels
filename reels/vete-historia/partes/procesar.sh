@@ -16,9 +16,9 @@ v 07-ines-a      i7                    # Inés "¡Está en la ficha!"
 v 08-fede-g      f8                    # (r1) Fede "Hay una mancha de mate." (toma nueva sin clipping, lineas-r2)
 v 09-fede-c      f9                    # Fede "Le hacemos todo de nuevo."
 v 10-narrador-b  narrador "atempo=1.12" # (r1) "Una historia clínica más tarde." (la c venía recortada)
-# (r1) Vero "Eso lo s—": la misma toma de v2 cortada EN SECO en la "s" (0,61 s, fundido 0,012): con más vocal el STT oía
+# (r1) Vero "Eso lo s—": la misma toma de v2 cortada EN SECO en la "s" (r2: 0,65 s, fundido 0,012; el STT oye "eso los", no "eso lo sé"): con más vocal el STT oía
 # "eso lo sé"; así oye "eso lo" y se corta
-ffmpeg -loglevel error -y -i partes/tmp/r-02-vero-b.wav -af "atrim=0:0.61,afade=t=out:st=0.598:d=0.012" -ar 48000 -ac 1 assets/voice/v11.wav
+ffmpeg -loglevel error -y -i partes/tmp/r-02-vero-b.wav -af "atrim=0:0.65,afade=t=out:st=0.638:d=0.012" -ar 48000 -ac 1 assets/voice/v11.wav
 v 12-fede-b      f12                   # Fede "Al pollo."
 v 13-fede-b      f13                   # Fede "Y alegre."
 v 14-vero-f      v14 "$HUECO=0.18"     # Vero "¡Ay, ya me llegó!" (lineas-r1.tsv)

@@ -142,3 +142,22 @@ Arte:
 Queda: P5 plano general con los personajes chicos (para que la sala se vea); Fede de 3/4 sigue con el lente lejano
   "monóculo" en P2b (giros más chicos, no resuelto en personajes.js); murmullo de sala sin SFX; parte 2 + cierre 48 % sin
   el cartel (53,5 % con).
+
+## Ronda 2 de corrección (revision-arte-r2, revision-sonido-guion-r2) · 43,07 s
+- Lentes (personajes.js): el puente estaba corrido +0,035 (el cilindro cuelga del origen hacia +x al rotarlo) y
+  atravesaba el ojo izquierdo: ahora -0,035, centrado sobre la nariz. Nueva opción `lentesSimples` (Fede e Inés): los dos
+  aros siempre y sin patillas (se acabaron el monóculo de 3/4 y la raya suelta).
+- Q5: Toto mira el premio (abajo, adelante) y con "¡Pollo, no!" da vuelta la cabeza al otro lado, orejas atrás, sin lengua.
+- P4f y Q3v con más aire arriba (cámara 2,4 / 2,0 m): la burbuja va sobre la cabeza con la cola hacia abajo.
+- P4b: el mate baja con la mano y se apoya en 0,25 s (sin pop). Celular de Inés en la oreja ×2,0, funda navy, girado a
+  cámara. Copa del sombrero más grande (sin mechón).
+- Sala de espera más cerca de la puerta (ZS -3,3): 4 personas + transportadora + Coco a la vista; la guía de "Sala de
+  espera: llena" termina en la gente de la sala.
+- Contraplanos de Vero (P1b/Q1b) desde la derecha de Toto (Toto fuera de cuadro) y Vero de 3/4 a cámara.
+- P4 la ficha a sangre (sin franja). Q4 la cámara baja sobre el celular: ~60 % del ancho, textos ≥ 40 px.
+- "Eso lo sa…": corte seco a 0,65 s (STT "eso los" / neutro "solos", nunca "sé"); "Al pollo." 0,1 s después.
+- Bajas: chip "Inés: de vacaciones." (dos puntos), punto de la guía de PREMIOS al borde de la bolsa, guía de Fede al pecho.
+- Portada rehecha (lentes nuevos). check ok 0 errores; mezcla -14 LUFS, voz ≥ +10,2 LU, sin voz ≤ -31,8.
+- Pasada renders/snap/r2pasa y cortes tocados cuadro por cuadro en renders/prev/cortesr2/h.png.
+Queda: "Hoy 10:15 · Guardia" vacío ~1,9 s antes de escribirse; asa del termo; i7 con 9 muestras recortadas (sin toma
+limpia); el celular de Inés en la oreja (P3c) se ve chico/oscuro en el plano cerrado; parte 2 48 % sin cartel.

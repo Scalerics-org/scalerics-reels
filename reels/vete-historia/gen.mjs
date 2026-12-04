@@ -56,7 +56,7 @@ const P2 = r2(P1 + Math.max(2.3, LEN.nar + 0.08));
 // "Eso lo sa…" · Q1c Fede, mirando el celular: "Al pollo." (Vero con la boca abierta)
 T.q1 = P2; T.f1b = r2(P2 + 0.3);
 T.q1b = r2(T.f1b + LEN.f1 + 0.06); T.v11 = r2(T.q1b + 0.08);
-T.q1c = r2(T.v11 + LEN.v11 - 0.04); T.f12 = r2(T.q1c + 0.02);
+T.q1c = r2(T.v11 + LEN.v11 + 0.04); T.f12 = r2(T.v11 + LEN.v11 + 0.1);   // (r2) "Al pollo." 0,1 s después del corte: se oyen dos voces
 // Q2 · la historia clínica en el celular (inserto): ALERGIA: POLLO · "Y alegre." (Carácter: alegre se prende) · Toto ladra
 // · desliza a "Consultas y estudios": el estudio del 3 nov · $ 2.800 → $ 0
 T.q2 = r2(T.f12 + LEN.f12 + 0.3); T.f13 = r2(T.q2 + 0.6); T.ladra2 = r2(T.f13 + LEN.f13 + 0.08);
