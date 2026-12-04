@@ -111,3 +111,44 @@ abierta en lo de Vera) y pizzicato en el cartel.
 - Q5m: el saludo a medias de Mauro casi no entra en cuadro.
 - C: la tarjeta PRUEBA queda justo debajo del mentón de Vera.
 - No se renderizó el mp4 ni se hizo la portada. No se miró cuadro por cuadro a 30 fps en los cortes.
+
+## Ronda 1 de corrección (04-12, sobre revision-arte-r1, revision-sonido-r1, revision-guion-r1)
+**Duración nueva: 44,87 s.** Parte 1 0-17,93 · cartel 17,93-20,69 · parte 2 20,69-40,14 · cierre 40,14-44,87 (4,73 s:
+C 3,34 s con la tarjeta PRUEBA 40,58-43,48 = 2,9 s; C2 43,48-44,87). Beats: p1i 1,12 · p1b 2,17 · p2 4,37 · p2i 5,91 ·
+p3 6,96 · p4 9,46 · p4b 13,81 · p4c 16,98 · q1i 22,33 · q2 23,83 · q2f 25,03 · q3v 29,98 · q4 33,48 · q5 35,98 · q5m
+39,42 · c 40,14 · c2 43,48.
+### Voces
+m1 → 01-mauro-c (sin clipping; en las 6 tomas el tramo "¿o Flavia?" solo lo oye "Flavia"; la frase entera sigue dando
+"flor o fría/flauta": la burbuja lo resuelve) · CORTE m1 0,89 · f13 → 13-flor-b (sin clipping).
+### Arte
+- A1 la botella: Flor la recibe a la altura de la mano de Mauro (sobre el mostrador) y la lleva al pecho en 0,35 s; la
+  mano derecha vuelve al costado; sin salto a P2i (la botella baja sola en el inserto). A2 Mauro y Graciela a 0,57 m,
+  giro de cabeza de Mauro limitado, relleno de la calle 0,25 → 0,95, cámara más abierta. A3 Vera: `frenteAlta`,
+  `flequilloAlto`, `flequilloCorte` (personajes.js, melena) + cejaFina, sin pestañas, ojoEscala 0,92: frente despejada.
+  A4 `crearGloboTel` (crema azulado, borde punteado, tubo de teléfono) para la gomería y Pilar, cola al celular; celular
+  verde ×2,0 de 3/4 a cámara; "Flor… ¿o Flavia?" sigue en P1i y en P1b hasta la gomería; tono de llamada.
+- M1 en P1i no se dibuja Mauro (sin la mano); "ENERO" entra. M2 P2i: la botella baja sola, sin Flor, y la aureola queda
+  ~0,4 s. M3 P4: arranca con la fachada entera (vinilo ajustado al ancho, se lee entero), tabique crema cálido detrás de la
+  clase (TABIQUE, solo P4/P4c), kettlebells en el piso, alumnos separados, Mauro y Graciela en la vereda (z 0,95) en el
+  cuarto de abajo. M4 P4c más abierto (marco del vidrio a la izquierda), la botella hija de la mano, inclinada ~35°, el
+  vinilo subió a y 3,1 (fuera de cuadro en P4c). M5 Q1 Flor de 3/4 a cámara, cámara más baja, burbuja más arriba. M6 los
+  chips de la pantalla partida se van a q2f − 0,3 y la cámara de abajo va hacia la de Q2f sin abrirse. M7 Pilar con
+  burbuja de teléfono y Vera sonriendo con la boca cerrada. M8 Q5 fov 54, Vera en cuadro desde el primer cuadro, cartel
+  ESTUDIO MAURO 2,6 × 0,78 m. M9 Q5m más abierto, Mauro saluda a medias con la derecha delante del pecho. M10 C2: celular
+  grande pegado a la cámara (`COMCEL`) con "Comentarios" y la caja donde escribe PRUEBA → ✓; sin manos. M11 la planilla
+  ×1,3 en la mano, agarrada del borde, cámara más cerca. M12 Vera con la mano en la cintura, asiente; push-in.
+- BAJA: B1 el texto del cartel se va 0,5 s antes del final; B3 celular derecho sobre el escritorio, sin el disco verde;
+  B4 Mauro ya ofrece la botella desde el primer cuadro; B5 P2 más abierto; B6 "Fin de enero." a la derecha sobre la
+  costura; B7 subtítulo de la ficha a 54 px; B8 sin el rectángulo navy del fondo del chat; B9 la burbuja de m5 a la
+  izquierda. No tocado: B2 (primer cuadro de P4b/C/C2: en la capa 3D cuadro por cuadro no se ve el salto).
+### Sonido
+Tono de llamada bsb-ring (pasabanda) hasta que atienden; 23,5 s: toque/ding/whoosh más bajos; cierre ≤ 3 s de tarjeta (C2
+entra 0,15 s antes del fin de "gimnasio") y la tarjeta late con "gimnasio". Mezcla: -14,0 LUFS, pico -2,5 dBFS, voz-resto
+mínimo +12,6 LU (mediana +24,2), sin voz máximo -31,1. No tocado: m5 "pisano xplor", f4 "mato", "Comentá" (no se escuchó).
+### Guion
+Portada hecha: chica "Viernes, 20:10.", grande "¿Flor? ¿Flavia?", sello GIMNASIOS, fondo limpio = P1 a 0,9 s con LIMPIO
+(Mauro, el celular "Llamando… 099 4??" y la planilla). descripcion.txt "te mando". Graciela con toalla lisa verde. Chat:
+"Funcional" en vez de "en línea", sin doble tilde. Panel de Q4 arranca en 2 (no en 0). No tocado: 6, 7, 12, 13 (ideas.md
+es del coordinador).
+`check --json`: ok. Snapshots cada 0,5 s (renders/snap/r1pasa) y 3 cuadros a 30 fps alrededor de los 20 cortes en la
+capa 3D (renders/prev/cortes).

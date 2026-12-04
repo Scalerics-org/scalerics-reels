@@ -59,7 +59,7 @@
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { opacity: 0, duration: 0.04, ease: "none" }, 2.66);   // (ronda 1) el iris lo tapa; se apaga recién cuando ya está tapado
+      tl.to(q(".texto"), { opacity: 0, duration: 0.08, ease: "none" }, 2.26);   // (r1 B1) el texto se va antes de que abra el iris   // (ronda 1) el iris lo tapa; se apaga recién cuando ya está tapado
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();

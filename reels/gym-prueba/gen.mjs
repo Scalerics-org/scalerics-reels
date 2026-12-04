@@ -28,7 +28,7 @@ const T = {};
 const ALIAS = { f4b: "f4" };
 const fin = (k) => r2(T[k] + LEN[ALIAS[k] ?? k]);
 // dónde arranca cada etapa de las líneas en varios tiempos (silencedetect -38 dB sobre assets/voice, ver NOTAS)
-const CORTE = { m1: [0.99], f4: [1.09], g6: [1.36], f10: [0.92], v11: [0.71] };
+const CORTE = { m1: [0.89], f4: [1.09], g6: [1.36], f10: [0.92], v11: [0.71] };
 // ---- parte 1 · Estudio Mauro, viernes 30 de enero ----
 // P1 · cuadro 0: Mauro detrás del mostrador, la planilla en la mano y el celular en la oreja: "Flor… ¿o Flavia?" · P1i el
 // renglón de la planilla (la aureola) · P1b "Gomería, buenas." (burbuja desde el celular) · "Perdón." y cuelga
@@ -39,7 +39,7 @@ T.m3 = r2(fin("g2") + 0.3); T.cuelga = r2(fin("m3") + 0.05);
 // P2 · flashback, martes 13: Flor firma con la birome del piolín, Mauro le da la botella: "¡Me mató! Me encantó." · P2i la
 // botella mojada sobre el renglón (la aureola)
 T.p2 = r2(fin("m3") + 0.22); T.da = r2(T.p2 + 0.55); T.f4 = r2(T.p2 + 0.3);
-T.p2i = r2(T.f4 + CORTE.f4[0] + 0.15); T.apoya = r2(T.p2i + 0.22); T.levanta = r2(T.p2i + 0.8);
+T.p2i = r2(T.f4 + CORTE.f4[0] + 0.15); T.apoya = r2(T.p2i + 0.22); T.levanta = r2(T.p2i + 0.6);   // (r1 M2) la aureola queda ~0,4 s a la vista
 // P3 · viernes 30: la planilla entera, sin voz; los dos SOCIO ✓ en un círculo y los tres rótulos rojos
 T.p3 = r2(Math.max(fin("f4") + 0.05, T.p2i + 1.05));
 T.rot3a = r2(T.p3 + 0.15); T.circ = r2(T.p3 + 0.45); T.rot3b = r2(T.p3 + 0.85); T.rot3c = r2(T.p3 + 1.55);
@@ -68,7 +68,7 @@ T.q3 = r2(T.reserva + 0.85); T.rotQ3 = r2(T.q3 + 0.12); T.llamar = r2(T.q3 + 1.0
 T.q3v = r2(T.q3 + 1.22); T.v11 = r2(T.q3v + 0.15);
 T.pilar = r2(fin("v11") + 0.08); T.anoto = r2(T.pilar + 0.4);
 // Q4 · fin de enero: pantalla partida, la planilla (12 → 2) / el panel de Vera (12 → 8 ✓)
-T.q4 = r2(T.anoto + 0.75); T.cuenta = r2(T.q4 + 0.25); T.filas = [0.2, 0.45, 0.7, 0.95, 1.2].map((d) => r2(T.q4 + d)); T.rotQ4 = r2(T.q4 + 1.35);
+T.q4 = r2(T.anoto + 0.75); T.cuenta = r2(T.q4 + 0.25); T.filas = [-0.02, 0.25, 0.5, 0.75, 1.0].map((d) => r2(T.q4 + d));   // (r1) el panel no arranca en 0 T.rotQ4 = r2(T.q4 + 1.35);
 // Q5 · el contraplano de P4: Flor junto a la vidriera con la botella; Vera pasa: "Linda botella." / "Me la regaló el de
 // enfrente." · Vera saluda a Mauro, del otro lado; Mauro devuelve el saludo a medias
 T.q5 = r2(T.q4 + 2.5); T.v12 = r2(T.q5 + 0.3);
@@ -77,8 +77,8 @@ T.f13 = r2(fin("v12") + 0.15); T.saluda = r2(fin("f13") + 0.12); T.q5m = r2(T.sa
 T.c = r2(T.q5m + 0.72); T.v14 = r2(T.c + 0.12);
 const iPal = PAL.v14.findIndex((w) => /PRUEBA/i.test(w.text ?? w.word ?? ""));
 T.palabra = r2(T.v14 + Math.max(0.15, (PAL.v14[iPal >= 0 ? iPal : 1].start ?? 0.4) - 0.08));
-T.c2 = r2(fin("v14") + 0.12); T.tipea = r2(T.c2 + 0.1); T.envia = r2(T.c2 + 0.62); T.m15 = r2(T.c2 + 0.6);
-const DUR = Math.ceil((Math.ceil((fin("m15") + 0.45) * 30) / 30) * 1e4) / 1e4;
+T.c2 = r2(fin("v14") - 0.15); T.tipea = r2(T.c2 + 0.05); T.envia = r2(T.c2 + 0.45); T.m15 = r2(T.c2 + 0.45);   // (r1) C2 entra sobre el final de "gimnasio": la tarjeta PRUEBA ≤ 3 s
+const DUR = Math.ceil((Math.ceil((fin("m15") + 0.4) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(T.c2 + 0.05);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -137,7 +137,8 @@ const CHIP = `
     P .chip.rojo { color: ${RED}; border-color: ${RED}; }
     P .chip.verde { color: ${G}; border-color: ${G}; }
     P .chip.chico { font-size: 50px; padding: 10px 24px 14px; border-width: 5px; }
-    P .chip.gris { color: #aab4c4; border-color: #aab4c4; }`;
+    P .chip.gris { color: #aab4c4; border-color: #aab4c4; }
+    P .chip.der { left: auto; right: 44px; }`;
 // P1 · el rubro: "GIMNASIOS" enorme arriba (navy en el recuadro verde de selección, caja navy con borde crema), entero
 // desde el cuadro 0, y el chip "Viernes 30, 20:10." debajo; se van con el inserto del renglón
 {
@@ -162,10 +163,10 @@ const CHIPS = [
   ["s02-chip", T.p3, T.p4, "Viernes 30.", "rojo", 96],
   ["s03-chip", r2(T.q1 - 0.1), T.q1i, "Miércoles 14, 20:00.", "", 96],
   ["s04-chip", T.q2, T.q2f, "Jueves 15, 10:00.", "", 96],
-  ["s05-chip", T.q2, T.q2f, "Estudio Mauro: nada", "chico gris", 820],
-  ["s06-chip", T.q2, T.q2f, "Flor, en el trabajo", "chico", 1000],
+  ["s05-chip", T.q2, r2(T.q2f - 0.3), "Estudio Mauro: nada", "chico gris", 820],   // (r1 M6) se van cuando la mitad de abajo empieza a crecer
+  ["s06-chip", T.q2, r2(T.q2f - 0.3), "Flor, en el trabajo", "chico", 1000],
   ["s07-chip", T.q3, T.q3v, "Viernes 16, 9:00.", "verde", 96],
-  ["s08-chip", T.q4, T.q5, "Fin de enero.", "", 96],
+  ["s08-chip", T.q4, T.q5, "Fin de enero.", "chico der", 820],   // (r1 B6) a la derecha, sobre la costura: ya no tapa renglones
   ["s09-chip", T.q4, T.q5, "Estudio Mauro", "chico rojo", 820],
   ["s10-chip", T.q4, T.q5, "Estudio Vera", "chico verde", 1000],
 ];
@@ -233,7 +234,7 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { opacity: 0, duration: 0.04, ease: "none" }, ${r2(dur - 0.1)});   // (ronda 1) el iris lo tapa; se apaga recién cuando ya está tapado`,
+      tl.to(q(".texto"), { opacity: 0, duration: 0.08, ease: "none" }, ${r2(dur - 0.5)});   // (r1 B1) el texto se va antes de que abra el iris   // (ronda 1) el iris lo tapa; se apaga recién cuando ya está tapado`,
   });
 }
 
@@ -253,7 +254,8 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
     P .c { margin-top: 8px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>PRUEBA</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu gimnasio</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.06, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.32);`,
+      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.06, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.32);
+      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.1, duration: 0.16, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, ${r2(Math.max(0.8, T.v14 + 2.65 - T.palabra))});   // (r1) late con "gimnasio"`,
   });
 }
 // la línea chica final: qué es y la web (C2)
@@ -262,7 +264,7 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 50px; right: 50px; top: 1600px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 50px; right: 50px; top: 1665px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 44px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.02em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 60px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Pruebas con seguimiento automático</div><div class="b">scalerics.com</div></div>`,
@@ -303,6 +305,7 @@ const ring = (t, dur, techo = -44) => s("sfx/bsb-ring.wav", t, 0, { desde: 0.2, 
 // P1 · la recepción de noche: el ventilador y la música de spinning apagada detrás de la puerta (la última clase)
 s("sfx/ventilador.wav", 0, 0, { loop: true, dur: r2(T.p4 + 0.05), fi: 0.05, fin: 0.1, techo: -47, lp: 900 });
 MUS(0, T.p4, { lp: 650, fi: 0.05, techo: -44 });
+ring(0.05, r2(T.g2 - 0.3), -47);   // (r1) el tono de llamada (está llamando) hasta que atienden
 voz("m1", T.m1, -1);
 // el teléfono del otro lado: atiende, el taller detrás (la pistola neumática, lejos), "Gomería, buenas."; el bip de cortar
 s("sfx/k-metal-click.wav", T.g2 - 0.18, 0, { techo: -46, lp: 2500 });
@@ -344,11 +347,11 @@ s("sfx/bsb-murmullo.wav", P2, 0, { desde: 12, dur: r2(T.q2 - P2), fi: 0.2, fin: 
 voz("f4", T.f4b, -1);
 whoosh(T.q1i - 0.04, -48); pop(T.rotQ1, -46);
 for (let t = T.q1i + 0.1, i = 0; t < T.guarda - 0.12; t += 0.08, i++) tecla(t, -46);
-toque(T.guarda - 0.04, -44); ding(T.guarda + 0.05, -43);
+toque(T.guarda - 0.04, -45); ding(T.guarda + 0.05, -45);
 // Q2 · jueves: arriba la recepción vacía (el ventilador), abajo la oficina; vibra; "Ah, mirá. Se acordaron."; el chat
 s("sfx/ventilador.wav", T.q2, 0, { loop: true, dur: r2(T.q2f - T.q2), fi: 0.05, fin: 0.1, techo: -47, lp: 900 });
 s("sfx/bsb-cafeteria.wav", T.q2, 0, { desde: 22, dur: r2(T.q3 - T.q2), fi: 0.15, fin: 0.15, techo: -50, lp: 2000 });
-whoosh(T.q2 - 0.05, -48); pop(T.rotQ2n, -45);
+whoosh(T.q2 - 0.05, -50); pop(T.rotQ2n, -46);
 noti(T.vibra + 0.2, -41);
 s("sfx/whoosh-short.mp3", T.q2f - 0.05, 0, { techo: -47 });
 voz("f10", T.f10, -1);

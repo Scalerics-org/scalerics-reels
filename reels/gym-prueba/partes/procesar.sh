@@ -12,7 +12,7 @@ huecos() {
   ffmpeg -loglevel error -y -i $in -filter_complex "$fc" -ar 48000 -ac 1 $out
 }
 tal() { ffmpeg -loglevel error -y -i partes/rec/$1.wav -af "${3:-anull}" -ar 48000 -ac 1 assets/voice/$2.wav; }
-tal    ${M1:-01-mauro-e}     m1                                                    # Mauro (Sadaltager) "Flor… ¿o Flavia?" (la pausa queda: es el "…")
+tal    ${M1:-01-mauro-c}     m1                                                    # Mauro (Sadaltager) "Flor… ¿o Flavia?" (la pausa queda: es el "…")
 tal    ${G2:-02-gomero-b}    g2                                                    # gomero (Sadachbia) "Gomería, buenas."
 tal    ${M3:-03-mauro-d}     m3                                                    # Mauro "Perdón."
 tal    ${F4:-04-flor-a}      f4                                                    # Flor (Leda) "¡Me mató! Me encantó." (P2 y Q1, MISMO archivo)
@@ -24,7 +24,7 @@ huecos ${NAR:-09-narrador-b} narrador "1.4655:2.0566:0.25" "atempo=${AN:-1.08}" 
 huecos ${F10:-10-flor-a}     f10 "0.636:1.056:0.28"                                # Flor "Ah, mirá. Se acordaron."
 huecos ${V11:-11-vera-b}     v11 "0.454:0.911:0.25"                                # Vera (Despina) "¿Pilar? Soy Vera, del estudio."
 tal    ${V12:-12-vera-a}     v12                                                   # Vera "Linda botella."
-tal    ${F13:-13-flor-a}     f13                                                   # Flor "Me la regaló el de enfrente."
+tal    ${F13:-13-flor-b}     f13                                                   # Flor "Me la regaló el de enfrente."
 tal    ${V14:-14-vera-a}     v14 "atempo=${A14:-1.08}"                             # Vera a cámara "Comentá PRUEBA y te mando cómo funciona para tu gimnasio."
 tal    ${M15:-15-mauro-a}    m15                                                   # Mauro "Prueba."
 # (ronda 1, C3) cada voz a -16 LUFS integrados (todas dentro de ±1,5 LU), con limitador a -1,5 dBFS (los picos de las consonantes)

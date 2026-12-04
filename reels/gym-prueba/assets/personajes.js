@@ -217,8 +217,8 @@ export const ELENCO = {
   // Vera, la dueña de VERA · FUNCIONAL (~35): piel clara, pelo negro en melena carré a la mandíbula (melenaCorta: sin media
   // cola), cejas definidas, aritos crema. Musculosa navy claro con franja verde (la camiseta del estudio), calza navy,
   // zapatillas verde apagado.
-  vera: { nombre: "Vera", mejillasBajas: true, piel: PIEL.clara, pelo: 0x15110f, peinado: "melena", melenaCorta: 0.72, cejasColor: 0x15110f, cejaFina: false,
-    pestanas: 0x1a1414, cuelloFino: true, camisa: MARCA.navy2, mangas: "cortas", cuello: null, cuelloBotones: false, cuelloAlto: 0.05, franja: MARCA.g,
+  vera: { nombre: "Vera", mejillasBajas: true, piel: PIEL.clara, pelo: 0x15110f, peinado: "melena", melenaCorta: 0.72, flequilloAlto: 0.22, flequilloCorte: 0.05, frenteAlta: 0.42, ojoEscala: 0.92, cejasColor: 0x15110f, cejaFina: true,
+    pestanas: null, cuelloFino: true, camisa: MARCA.navy2, mangas: "cortas", cuello: null, cuelloBotones: false, cuelloAlto: 0.05, franja: MARCA.g,
     labiosPegados: true, pantalon: MARCA.navy, zapatos: 0x365f28, panza: 0.94, nariz: 0.046, mejillas: 0xeaa090, labios: 0xa8484f, aros: MARCA.cr, alto: 0.99 },
   // dist-quien-debe (18-11): Patricia, la ejecutiva de empresas del banco (~40, castaño oscuro en rodete recogido, lentes
   // finos navy sin patillas, blazer navy2 abierto sobre camisa crema, aros chicos crema; la credencial lisa la cuelga el
@@ -656,7 +656,8 @@ export function crearPersonaje(cfg) {
         let x = ps.getX(i), y = ps.getY(i), z = ps.getZ(i); const phi = Math.atan2(x, z), lat = Math.max(0, 1 - y);
         const k0 = 0.02 * lat, k = surco(phi + 0.3, k0);
         const frente = Math.max(0, Math.cos(phi)) ** 2, borde = Math.max(0, (0.25 - y) / 0.25);
-        if (frente > 0 && borde > 0) y -= borde * frente * 0.16 * Math.pow(0.5 + 0.5 * Math.sin(phi * 11 + 0.6 + 0.7 * Math.sin(phi * 3)), 1.5);
+        if (c.frenteAlta && frente > 0) y = Math.max(y, c.frenteAlta * frente);   // (gym-prueba) la frente despejada: el borde de adelante sube
+        if (frente > 0 && borde > 0) y -= borde * frente * (c.flequilloCorte ?? 0.16) * Math.pow(0.5 + 0.5 * Math.sin(phi * 11 + 0.6 + 0.7 * Math.sin(phi * 3)), 1.5);
         ps.setXYZ(i, x * k, y, z * k); col.push(...veta(Math.max(k0, 0.004) * 0.8, k));
       }
       g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); cap.material = pm.clone(); cap.material.color.set(0xffffff); cap.material.vertexColors = true;
@@ -668,7 +669,7 @@ export function crearPersonaje(cfg) {
       const cola = mesh(G.esfera, pm, 0, CC + R * 0.12, -R * 1.1, 0.075, 0.15, 0.05); cola.rotation.x = -0.25; cabeza.add(cola);
     }
     // flequillo de costado (barre la frente hacia la derecha del personaje, alto: no tapa los ojos)
-    for (const [az, el, sx, sy, rz] of [[-0.45, 0.72, 0.15, 0.055, 0.5], [-0.1, 0.78, 0.17, 0.06, 0.3], [0.25, 0.76, 0.15, 0.055, 0.25], [0.6, 0.62, 0.11, 0.05, 0.6]]) { const m = mesh(G.esfera, pm, 0, 0, 0, sx, sy, 0.07); sobre(m, az, el, 1.04); m.rotation.z += rz; cabeza.add(m); }
+    for (const [az, el, sx, sy, rz] of [[-0.45, 0.72, 0.15, 0.055, 0.5], [-0.1, 0.78, 0.17, 0.06, 0.3], [0.25, 0.76, 0.15, 0.055, 0.25], [0.6, 0.62, 0.11, 0.05, 0.6]]) { const m = mesh(G.esfera, pm, 0, 0, 0, sx, sy, 0.07); sobre(m, az, el + (c.flequilloAlto || 0), 1.04); m.rotation.z += rz; cabeza.add(m); }
     // las puntas a los costados de la cara, delante de la oreja hasta la mandíbula
     for (const sg of [-1, 1]) { const m = mesh(G.esfera, pm, 0, 0, 0, 0.05, 0.2, 0.06); sobre(m, sg * 1.18, -0.25, 1.03); m.rotation.z += sg * 0.12; cabeza.add(m); }
   } else if (c.peinado === "jopo") {

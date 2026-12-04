@@ -2,10 +2,10 @@
 # paso10.sh: re-codificación del paso 10 con loudnorm en DOS PASADAS, LINEAL (-14 LUFS, TP -1,5).
 # (ronda 1, C1) El LRA objetivo va POR ENCIMA del medido (medido + 1, mínimo 11) en las dos pasadas: con LRA=11 fijo y una
 # mezcla de LRA mayor, loudnorm caía a modo dinámico y subía los huecos sin voz. -t DUR: el audio no dura más que el video.
-# Correr después de: flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/gym-baja.mp4
+# Correr después de: flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/gym-prueba.mp4
 # PRUEBA=1 bash paso10.sh: solo audio, sobre assets/audio/mezcla.wav (no toca el mp4), para ver que da "linear".
 cd "$(dirname "$0")"
-IN=renders/gym-baja.mp4; OUT=renders/gym-baja-final.mp4
+IN=renders/gym-prueba.mp4; OUT=renders/gym-prueba-final.mp4
 [ -n "$PRUEBA" ] && IN=assets/audio/mezcla.wav
 DUR=$(grep -oP 'export const DUR = \K[\d.]+' assets/tiempos3d.js)
 M=$(ffmpeg -hide_banner -nostats -i $IN -vn -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
