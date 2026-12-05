@@ -70,12 +70,12 @@ const P2 = r2(P1 + Math.max(2.25, LEN.nar - 0.1));   // la cola de "tarde" se pi
 // ---- parte 2 ----
 // Q1 · octubre otra vez: el monitor limpio; el mismo "¿Me avisás?"; Silvana carga la búsqueda; "Cargada. Cuando entre, te llega."
 T.q1 = P2; T.a1b = r2(P2 + 0.12);
-T.q1i = r2(T.a1b + 0.75); T.campo = [0, 1, 2, 3, 4, 5].map((i) => r2(T.q1i + 0.18 + i * 0.2)); T.guarda = r2(T.campo[5] + 0.3); T.guardada = r2(T.guarda + 0.18); T.rotQ1 = r2(T.q1i + 0.3);
+T.q1i = r2(T.a1b + 0.75); T.campo = [0, 1, 2, 3, 4, 5].map((i) => r2(T.q1i + 0.18 + i * 0.2)); T.guarda = r2(T.campo[5] + 0.3); T.guardada = r2(T.guarda + 0.18); T.rotQ1 = r2(Math.max(T.q1i + 0.3, T.a1b + LEN.a1c + 0.16));
 T.s4 = r2(Math.max(T.guardada + 0.05, T.a1b + LEN.a1c + 0.06)); T.q1b = r2(T.s4 + pausa("s4") - 0.06);   // "Cargada." sobre el inserto; "Cuando entre, te llega." con los dos
 // Q2 · diciembre, lunes: el mismo audio de don Alberto; al cargar la propiedad, "Coincide con 4 búsquedas"; avisos
 T.q2 = r2(T.s4 + LEN.s4 + 0.12); T.vibra2 = r2(T.q2 + 0.04); T.atiende2 = r2(T.q2 + 0.24); T.al1b = r2(T.atiende2 + 0.08);
 T.q2i = r2(T.al1b + 0.75); T.gira = T.q2i;
-T.cuenta = [r2(T.q2i + 0.55), r2(T.q2i + 1.05)]; T.fil = [0, 1, 2, 3].map((i) => r2(T.q2i + 0.6 + i * 0.2)); T.env = [0, 1, 2, 3].map((i) => r2(T.fil[3] + 0.35 + i * 0.16)); T.rotQ2 = r2(T.q2i + 0.35);   // el panel con aire (la parte 2 sostiene el 50 %)
+T.cuenta = [r2(T.q2i + 0.55), r2(T.q2i + 1.05)]; T.fil = [0, 1, 2, 3].map((i) => r2(T.q2i + 0.6 + i * 0.2)); T.env = [0, 1, 2, 3].map((i) => r2(T.fil[3] + 0.35 + i * 0.16)); T.rotQ2 = r2(Math.max(T.q2i + 0.35, T.al1b + LEN.al1c + 0.16));   // el panel con aire (la parte 2 sostiene el 50 %)
 T.s5 = r2(Math.max(T.env[3] + 0.4, T.al1b + LEN.al1c + 0.06)); T.q2b = r2(T.s5 + pausa("s5") - 0.06);   // "Cuatro lo buscaban." sobre el panel; "Ya les llegó." con ella
 // Q3 · lunes 10:02, el palier 3B: a Agustina le llega el aviso con fotos; toca "Quiero visitarla"; "¡Nos avisaron!"
 T.q3 = r2(T.s5 + LEN.s5 + 0.2); T.vibA = r2(T.q3 + 0.25);

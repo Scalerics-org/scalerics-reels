@@ -579,8 +579,8 @@ let claveS = "";
 function dibujarPantS(t) {
   let modo, seg = 0, toque = -1;
   const llam = (v, a) => { if (t < a) { modo = "llama"; if (t >= a - 0.18) toque = Math.floor(sg(t, a - 0.18, a) * 4); } else { modo = "llamada"; seg = Math.floor(t - a); } };
-  if (t >= T.vibra && t < T.p4) llam(T.vibra, T.atiende);
-  else if (t >= T.vibra2 && t < T.q3) llam(T.vibra2, T.atiende2);
+  if (t >= T.p3 - 0.02 && t < T.p4) llam(T.vibra, T.atiende);
+  else if (t >= T.q2 - 0.02 && t < T.q3) llam(T.vibra2, T.atiende2);
   else modo = "hora";
   const hora = t < T.p3 ? "10:15" : t < T.p4 ? "9:58" : t < P1 ? "17:40" : t < T.q2 ? "10:15" : t < T.q4 ? "9:58" : "17:40";
   const clave = `${modo}|${seg}|${toque}|${hora}`; if (clave === claveS) return; claveS = clave;
@@ -872,7 +872,7 @@ const CAM_H = (k) => [0.38, 1.36, lerp(2.95, 2.85, k), 0.33, 1.16, 0.5, 46];    
 const CAM_I = (k) => [lerp(-0.02, -0.04, k), 1.24, lerp(3.35, 3.25, k), -0.06, 1.1, 0.9, 50];        // el cachorro ladra; Silvana con los ojos cerrados
 const CAM_J = (k) => [0.12, 1.34, lerp(2.5, 2.42, k), -0.12, 1.2, 0.5, 44];                        // Silvana con el monitor girado
 const CAM_PAL = (k) => [PX + 0.1, 1.3, lerp(3.3, 3.15, k), PX + 0.05, 1.0, 0.6, 46];
-const CAM_PAL2 = (k) => [PX + 0.28, 1.22, lerp(2.85, 2.75, k), PX + 0.14, 0.92, 0.6, 50];
+const CAM_PAL2 = (k) => [PX + 0.3, 1.32, lerp(3.1, 3.0, k), PX + 0.14, 1.0, 0.6, 50];
 const CAM_Z = (k) => [0.1, 1.32, lerp(2.4, 2.32, k), 0.14, 1.08, 0.3, 48];
 const dos = (a, b, f) => [[a, ...f(0)], [b, ...f(1)]];
 const PLANOS = [
@@ -1066,7 +1066,7 @@ function poseDiego(t) {
 function raizAgustina(t) {
   const camina = (t >= T.p4 && t < T.p4b) || (t >= T.q4 && t < T.q4b);
   if (camina) { const t0 = t < P1 ? T.p4 : T.q4, t1 = t < P1 ? T.p4b : T.q4b, u = sg(t, t0 + 0.12, t1 + 0.15); return { x: lerp(-0.72, -0.42, u), z: lerp(5.55, 2.7, u), giro: Math.PI - 0.12, paso: u > 0 && u < 1 ? 1 : 0, y: 0 }; }
-  if ((t >= T.p4b && t < P1) || (t >= T.q4b && t < T.q5)) return { x: AG2.x, z: AG2.z, giro: (t >= T.p5b && t < T.p5c) || t >= T.meAvisaste - 0.05 ? 2.0 : AG2.giro, paso: 0, y: 0 };   // en el contraplano gira hacia Silvana
+  if ((t >= T.p4b && t < P1) || (t >= T.q4b && t < T.q5)) return { x: AG2.x, z: AG2.z, giro: (t >= T.p5b && t < T.p5c) || t >= T.q4d - 0.02 ? 2.0 : AG2.giro, paso: 0, y: 0 };   // en el contraplano gira hacia Silvana
   return { x: AG1.x, z: AG1.z, giro: AG1.giro, paso: 0, y: 0 };
 }
 const PUP_L = [-0.02, 0.04, 0.19];   // el cachorro en brazos, en el espacio del cuerpo de Agustina
@@ -1244,7 +1244,7 @@ function renderAt(tIn) {
   scene.updateMatrixWorld(true);
   // ---- cámara ----
   if (pl[2]) ponerCam(catmull(pl[2], t), t);
-  if (portada) ponerCam([0.14, 1.4, 3.75, 0.02, 1.12, 0.6, 50], t, true);
+  if (portada) ponerCam([0.06, 1.4, 3.75, 0.14, 1.26, 0.6, 50], t, true);
   const vistaMS = (llena, dy = 0, dx = 0) => vistaPantalla(monS, monS.userData.centro, V3(0, 0, 1), MS.H, llena, 40, dy, dx);
   if (pa === "P1i") {
     // de cerca al borde de abajo del monitor: el post-it llega y se pega
@@ -1324,15 +1324,15 @@ function tarjetas(t, pa) {
   // ---- parte 2 ----
   if (pa === "Q1" && vivo(T.a1b, LEN.a1c)) hablar(GL.a1c, agustina, ent(T.a1b - 0.04), 2, -60, 300);
   if (pa === "Q1i") {
-    if (vivo(T.a1b, LEN.a1c)) ponerGlobo(GL.a1c, 540, 300, 1, null, 2);
-    if (t >= T.rotQ1 && t < T.s4 - 0.05) ponerGlobo(ROT.q1, 540, 1740, ent(T.rotQ1), null, 3);
+    if (vivo(T.a1b, LEN.a1c)) ponerGlobo(GL.a1c, 540, 1700, 1, null, 2);
+    if (t >= T.rotQ1 && t < T.s4 - 0.05 && !vivo(T.a1b, LEN.a1c)) ponerGlobo(ROT.q1, 540, 1740, ent(T.rotQ1), null, 3);
     if (vivo(T.s4, LEN.s4)) ponerGlobo(GL.s4a, 540, 1700, ent(T.s4 - 0.04), null, 2);
   }
   if (pa === "Q1b" && vivo(T.s4, LEN.s4)) hablar(GL.s4, silvana, 1, 2, 0, 200);
   if (pa === "Q2" && vivo(T.al1b, LEN.al1c)) altavozAbajo(GL.al1c, T.al1b - 0.04);
   if (pa === "Q2i") {
-    if (vivo(T.al1b, LEN.al1c)) ponerGlobo(GL.al1c, 540, 260, 1, null, 2);
-    if (t >= T.rotQ2 && t < T.s5 - 0.05) ponerGlobo(ROT.q2, 540, 1750, ent(T.rotQ2), null, 3);
+    if (vivo(T.al1b, LEN.al1c)) ponerGlobo(GL.al1c, 540, 1680, 1, null, 2);
+    if (t >= T.rotQ2 && t < T.s5 - 0.05 && !vivo(T.al1b, LEN.al1c)) ponerGlobo(ROT.q2, 540, 1750, ent(T.rotQ2), null, 3);
     if (vivo(T.s5, LEN.s5)) ponerGlobo(GL.s5a, 540, 1720, ent(T.s5 - 0.04), null, 2);
   }
   if (pa === "Q2b" && vivo(T.s5, LEN.s5)) hablar(GL.s5, silvana, 1, 2, 0, 200);
