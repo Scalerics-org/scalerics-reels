@@ -116,3 +116,23 @@ l6 = retoma e ("pásales" según el STT), atempo 1,12; l10 atempo 1,1; música c
 dos años." y vuelve con P5; +0,2 s después de "Te espero."; sin interruptor en Q4; recortes: Q1 0,75 s, living 0,8,
 panel 1,1, pausa de P3 1,0, inserto del feed 0,86, cartel 2,2. medir.py: todos los tramos con voz ≥ +6 LU salvo tres
 falsos positivos de ventana (6,5 · 12,5 · 21,0: la voz ya terminó, -28 a -33 LUFS de cola de la ventana de 400 ms).
+
+## Ronda 2 de corrección (05-12)
+**42,5 s.** Parte 1 0-18,63 · cartel 18,63-20,83 · parte 2 20,83-42,5 = 21,67 s (51 %) · cierre 39,4 (3,1 s).
+Render r2: 1808 s (con espera del candado); paso 10 ~60 s; final 42,52 s, -14,0 LUFS, pico -3,3 dBFS.
+- (A) La tablet del atril ya no gira (se despegaba del pie y atravesaba a Vale): Vale la toca con el índice y se corta
+  al inserto de la agenda llena.
+- (B) "7 limpiezas perdidas · 7 × $ 1.800 · $ 12.600"; la línea guía termina en el hombro de Carolina.
+- (C/D) personajes.js local: la línea de la boca sigue la curva de la cabeza (puntas hacia atrás) y a 3/4 se angosta
+  (bocaG.scale.x); Lorena en el gabinete mira más a cámara (se le ven los dos ojos en el cuadro 0 y en Q4); en la
+  recepción Lorena y Vale giran menos la cabeza.
+- (E) Living: manta verde pálido con rayas sobre las piernas de Carolina (tapa rodillas y zapatos).
+- (F) La toalla del pecho es una banda curva que envuelve el torso; la de los pies, más baja.
+- (G) Tablet más chica (×1,0), más inclinada (0,9), más adelante y más hacia Vale: no tapa la boca de Lorena.
+- (H) Q4: el general del cuadro 0 hasta "Me tocaba.", primer plano de Carolina (Q4c) con "Volvió cuando le tocaba ✓"
+  abajo, y primer plano de Lorena (Q4r) en "Mirá vos. Sin casamiento.".
+- Hueco post-cartel: inserto de la ficha 1,35 s, living 0,62 s, mensaje 0,95 s (c4 a 4,1 s del fin del narrador, antes
+  4,6) y la cama +3 dB de P2 a Q2b (techo -21,5).
+- Cejas de Lorena: sonrisa con cejas arriba sin fruncir. Cierre: l10 atempo 1,17 (3,0 s), tarjeta 3,1 s.
+- Agenda llena: 12:00 "Majo" (Pau sigue "Aviso enviado" en el panel). Corcho: la que queda es "Lu y Diego · 09/05".
+  P5b más hacia Vale: los tres dedos adentro del cuadro. Portada rehecha (fondo LIMPIO de 3,9 s con el cuadro 0 nuevo).
