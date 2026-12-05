@@ -92,3 +92,45 @@ vuelve con los rótulos.
   punta, los 18 apretados al fondo, Raúl en la parrilla) · "Reservaron 30. Vinieron 18." (con espacios duros: dos renglones)
   / "¿Hacés precio?" / PARRILLAS. Todo entre y 285 y 1635.
 - Pendiente de escuchar: v15 "Ya sé." (el STT oye "siase" en las tres tomas) y v17 "Comentá" (el STT no marca el acento).
+
+## Corrección r1 (revisiones de arte, sonido y guion r1)
+48,30 s · parte 1 0-20,43 · cartel 20,43-23,13 · parte 2 23,13-45,06 · cierre 45,06-48,30. Parte 2 + cierre = 25,2 s (52 %).
+Tiempos: P1b 3,54 · P1d 4,50 · P2 5,95 (cae 6,95) · P3 8,15 ("¿Cuántos son?" 9,25) · P3b 9,91 · P4 12,20 · P4b 14,36 · P4c 16,60 ·
+P4d 17,35 ("Muchos…" 17,47; rótulos 19,03) · Q1 23,13 · Q1i 24,63 · Q1c 28,40 · Q2 29,78 · Q2b 31,23 · Q3 33,83 · Q4 36,48 ·
+Q4b 38,49 ("Ya sé." 38,79) · Q5 40,00 · Q5b 42,54 · Q5c 43,86 · C 45,06 (tarjeta desde "grupos" 45,44).
+- **ALTA comensales (P4, P4c, Q4, portada):** escala 0,8 → 0,72 y lugares cada 0,52 m (antes 0,46: las orejas de uno
+  entraban en la cabeza del otro); cara mínima (cejas y boca) en todos. P4c desde arriba en diagonal (3/4 alto): las cabezas
+  ya no se alinean. Q4: los tramos B y C se separan 1,1 y 2,2 m (antes 0,34 / 0,68) y la cámara va alta y por detrás de la
+  mesa de 4: se ven las tres mesas con el piso entre medio y Leandro parado entre la suya y la de 8; rótulo "30 cubiertos ·
+  30 personas ✓ / Leandro 18 · grupo de 8 · grupo de 4" abajo, sin cabezas cortadas. Salón alargado a z = 12.
+- **Portada:** fondo nuevo (CAM_PORTADA, t 14,0), alto y en diagonal desde el lado de la punta vacía: los 18 arriba a la
+  izquierda y las 12 sillas vacías con sus platos en el medio del cuadro, por encima del texto (desde la punta, en eje, las
+  sillas vacías quedaban siempre debajo del texto).
+- **Duración:** recortes de aire de la tabla M1 (P2→P3 0,85, "¿Cuántos son?" a +1,1, P4b a +0,9, P1 a +1,0, Q3 2,65, Q5c
+  1,2), sin repetir "¿Cuántos son?" en Q2b (opción a), Q1 entra al celular a mitad de "Somos treinta." (el resto de la
+  frase va en un globo con cabecera "Leandro" sobre el inserto), "Ya sé." con 0,3 s de aire después del corte (B5).
+- **Voces:** "Ya sé." = toma c (/ʃ/ audible, entonación llana). "Dieciocho. Tres vegetarianos.": 0,17 s más de silencio en el
+  valle de 0,72 s (queda ~0,25 s). Notificación del link -35 (se oye debajo de Leandro) y tiza de "18 / 3 VEG." -37 con el
+  último trazo después de la voz.
+- **Pizarra:** sin los rectángulos claros de fondo. **Q3:** pastillas de los grupos 31 px y "30 lugares vendidos" 40 px con
+  margen; el panel arranca con el aviso ya entrando (0,08 s). **Q1i:** "$ 1.500 por persona" 50 px, "Sábado 19 reservado" en
+  una línea de 40 px dentro del recuadro, globos 40 px más abajo (no tocan el chip). **"Confirma cada uno."** en dos líneas.
+- **Leandro:** pelo "texturado" (ya no casquete); el saco puesto también en Q5 (el colgado se leía como una placa).
+  Las astillas del cuello de Leandro y de los hombros del chaleco de Fabián no las encontré en los cuadros nuevos a esta
+  escala; no se tocó la geometría del módulo.
+- **Chip** "Sábado, 0:40." → "Sábado, 23:50."; los chips entran sin el scaleY (ya no hay cuadro aplastado). **Rótulo** de Q4b:
+  "Asado: 7,5 kg · sobró 0 ✓". Rótulo de P2 "Le dijo que no a 2 grupos" entra después de "Lleno, disculpá".
+- **Primeros planos:** sin la tablet en Q1c, Q4b y Q5b; el celular de Raúl muestra "Cena 2027 · Enviar link" en la parte 2 y
+  un chat en la parte 1. **Q4b** detrás de la parrilla, cámara a la altura de los ojos, la pinza y las tiras en cuadro.
+- **P2:** arranca encima del celular de Raúl (pantalla de chat) y se abre hasta el cajón; el chat queda hasta que el cajón
+  aterriza (sin cuadros vacíos). **P4:** el rótulo "30 cubiertos / 18 personas" a la derecha, sin tapar los platos vacíos.
+- **Tiza** más grande y en la palma; **trapo** más grande delante del puño. P1 con Leandro más adentro del cuadro y el globo
+  más arriba. Q2: la tablet 140 px más arriba. Q5: Fabián separado de Leandro.
+- Mezcla: tics de P2 / Q2, aviso y pop de Q3 y chips de Q2b / Q3 más bajos; cama de música -45,5. Voz-resto mínimo +6,4 LU
+  (31,0 s, el arranque de "Dieciocho…" contra el chip); tramos sin voz máximo -31,2. check: 0 errores.
+- No resuelto: iris del cartel (primer cuadro oscuro, BAJA), párpados de Raúl en los primeros planos (módulo), mancha verde
+  en el borde del cierre (no la encontré en los snapshots), risa de Fabián en Q5c (opcional, no hay toma), `chica` de la
+  portada queda "Reservaron 30. Vinieron 18." (la pidió el coordinador).
+- Render r1: 1820 s (~30 min, 1449 cuadros). Final 48,32 s, -14,0 LUFS, pico -2,2 dBFS, tramos sin voz máx -31,2 (sobre el
+  mp4). Segunda pasada propia sobre el MP4 (hoja a 2 fps, 97 cuadros): sin defectos nuevos a la vista; las tres mesas de Q4
+  y la pausa de P4c se leen; falta la revisión a 30 fps en los cortes (revisores).

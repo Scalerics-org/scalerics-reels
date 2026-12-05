@@ -22,8 +22,8 @@ y vengan menos no se presenta como dato ni porcentaje: es lo que le pasa a Raúl
   pedir: 7,5 kg**; los **12 lugares libres** se venden a un **grupo de 8** y uno **de 4**, con seña → **"Sábado 19: 30
   lugares vendidos"** (18 + 8 + 4). Panel "Grupos de diciembre" con otros grupos inventados (cumple 40 · 22, estudio · 14).
 - Fechas: diciembre de 2026 (lunes 7, jueves 17, viernes 18, sábado 19 son esos días de la semana). Horarios: lunes
-  11:00 (reserva), jueves 17 (mensajes), sábado 19 21:30 (llegan), sábado 0:40 (se van, ya domingo de madrugada: el chip
-  dice "Sábado, 0:40." como lo diría el dueño, que todavía no cerró la noche); viernes 18 12:00 (aviso automático).
+  11:00 (reserva), jueves 17 (mensajes), sábado 19 21:30 (llegan), sábado 23:50 (se van; r1: el chip dice "Sábado, 23:50.", así no
+  hay discusión con el domingo de madrugada); viernes 18 12:00 (aviso automático).
 
 ## Lo que se dice del producto
 Que la reserva de grupo se hace con un link y seña online; que cada invitado confirma desde un link si va y qué plato

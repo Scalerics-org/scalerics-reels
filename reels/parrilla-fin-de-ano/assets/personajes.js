@@ -151,7 +151,7 @@ export const ELENCO = {
   // prolijo, barba de dos días, saco gris abierto, camisa crema sin corbata; la credencial con cinta verde apagado la
   // pone tres.js). Simpático y entrador, siempre sonriente. No es Raúl (canoso con barba canosa y delantal) ni Fabián
   // (jopo negro, chaleco navy) ni Walter (corbata, campera crema).
-  leandro: { nombre: "Leandro", piel: 0xeebd98, pelo: 0x4e3424, peinado: "corto", cejasColor: 0x3e2a1e,
+  leandro: { nombre: "Leandro", piel: 0xeebd98, pelo: 0x4e3424, peinado: "texturado", texturaAlto: 0.5, cejasColor: 0x3e2a1e,
     barba: 0x4e3424, barbaLarga: 0.25, barbaOpacidad: 0.32, barbaBigote: true,
     camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: true, pantalon: 0x40444c, zapatos: 0x2a2220,
     campera: { color: 0x7d838c, cuello: 0x6a7079, cierre: 0x7d838c, abierta: true },
