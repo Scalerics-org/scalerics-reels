@@ -116,3 +116,79 @@ paso10.sh. Final `renders/taller-filtro-final.mp4`: 47,02 s, 1080x1920, 30 fps, 
 - Q4 (35,4-40,1): no se ve el auto ya abajo (fuera de cuadro).
 - P6 (18,8-20,0): la entrega de la caja de Maxi a Óscar es rápida (0,2 s) y parcialmente tapada por Maxi.
 - Voces sin oído humano: w6 y w14 son retomas elegidas por STT.
+
+## Corrección r1 (05-12, sobre revision-arte-r1.md, revision-sonido-r1.md y revision-guion-r1.md + decisiones del coordinador)
+**Duración 46,17 s.** Parte 1 0-19,99 · cartel 19,99-22,16 · parte 2 22,16-43,22 · cierre 43,22-46,17 (REPUESTO 43,72, línea
+chica 44,67). Parte 2 + cierre 24,01 s = **52,0 %**; la solución en pantalla arranca a los 24,34 (Q1m).
+Planos: P1 0 · P2 3,1 (sacude 4,17, abre 4,37, la da vuelta 4,99) · P2o 5,62 · P2k 6,45 (toc 6,51/6,65/6,79) · P3 7,83 ·
+P4a 8,73 · P4b 9,28 · P4c 9,86 · P4d 11,70 (bocina 11,82) · P5 13,09 · P5w 14,09 · P5o 16,09 ("De cajas.") · P6 17,79 (pase
+18,09, al estante 18,78) · P6m 19,0 · cartel 19,99 · Q1 22,16 · Q1m 24,34 · Q1i 27,38 · Q2 28,93 (Usado 29,28, Enviar 30,88) ·
+Q3 32,16 · Q4 34,03 · Q4w 36,75 · Q4o 38,73 · Q5 40,52 (aplasta 40,77, tacho 41,32) · Q5t 41,74 · C 43,22.
+
+**Arte · ALTA**
+- A1 (P1/Q1, brazo en la cara y mancha sobre el ojo): la mano con el filtro viejo baja adelante, a la altura de la cintura,
+  y la otra sube hacia el auto por fuera de la cabeza (`manoD` -0,42 en x); la "mancha" era el filtro en la mano pegada a la
+  cara. Óscar corrido 22 cm a la derecha para que se vea el balde.
+- A2 (P6): reescenificado de costado: Óscar y Maxi parados a lo largo de la estantería, el hueco entre los dos, cámara lateral
+  (fov 62) con aire entre las cabezas; Maxi estira la caja, se ve el pase (la caja pasa interpolada de sus manos a las de
+  Óscar en 0,26 s) y Óscar la mete en el hueco a la vista. El auto, el elevador y el tacho no entran en ese plano.
+- A3 (Q5t): cámara fija más atrás: cara entera arriba, la burbuja arriba a la derecha (no sobre la boca), la tablet ×1,5 en
+  el pecho con el panel rediseñado con letras más grandes ("46 en el estante", "Bajo el mínimo 0", "En camino 2",
+  "Comprado de apuro $ 0").
+
+**Arte · MEDIA**
+- 4 (P2o): la mano fuera de la cara (arriba, al costado) y cámara más baja; el brazo del elevador ya no toca la cabeza.
+- 5 (P2k): el brazo entra desde el borde de abajo desde el primer cuadro (manga larga), puño sin el pulgar parado; las tres
+  etiquetas enteras en cuadro (fov 58).
+- 6 (P4c) / coordinador: P4 en cuatro planos: P4a la moto · **P4b el auto quieto arriba del elevador con el reloj de pared, y
+  la guía del contador "Elevador parado" al auto** · P4c Walter de frente (cámara del lado de Óscar), la burbuja arriba sin
+  tocarlo · P4d el sedán en el portón con la bocina y el rótulo. El reloj y los chips corren parejos con el contador: 9:30 →
+  9:35 → 9:40 → 9:45 (contador 1:10 → 1:30) y "9:50." al volver Maxi.
+- 7 (P1/Q1, Walter de espaldas): silla girada hacia cámara, la cabeza gira a medias hacia Óscar (los ojos completan): ¾ con
+  cara. El balde con el hilo de aceite entra en el cuadro 0. La burbuja de Walter corrida a la derecha (ya no tapa el auto).
+- 8 (P5): el casco más arriba (ojos a la vista); la silla oculta en ese plano; la bolsita ×1,9 a la altura del pecho.
+- 9 (Q4) / coordinador: dos planos: Q4 el auto ya abajo (SBC 4127 a la vista) con Walter y Óscar ("¿Ya? ¡Veinte minutos!" /
+  "Veinte.") y Q4w el contraplano de P5w para "¡Qué surtido tenés, Óscar!" con la mano de Walter hacia la estantería.
+- 10 (Q5): plano más cerrado (1,25 s), la caja se aplasta a lo alto (queda una placa) y entra plana al tacho; Óscar al
+  costado con la tablet.
+- 11 (portada): el sello TALLERES más abajo, sin pisar la caja ni el brazo (`sello_top` 1090px); el pelo de Maxi dentro del
+  recorte 4:5; la caja inclinada hacia cámara: boca vacía y la etiqueta "FILTRO DE ACEITE" legibles.
+
+**Arte · BAJA**: 12 la burbuja de P1 a la derecha y el push-in más corto · 13 etiquetas enteras en P2k · 14 la visera del casco
+ya no atraviesa la calota · 16 chip y contador parejos · 17 el rótulo del turno sin flecha: "El turno de las 9:30 / entra a
+las 10:00 / y se corre todo el día" · 18 el dedo de Maxi toca "Usado en la orden 1.530" y Q2/Q2o son un solo plano (sin
+salto) · 19 el índice sin la segunda yema (sin pulgar) · 20 sin el trapo en el hombro (era el rectángulo con el punto) · 21
+P6 de costado: la cola de "Dejala." apunta a Óscar. Sin hacer: 15 (el piso abajo de la moto en P4a).
+
+**Sonido**
+- M1: "Jefe…" con pausa más larga (0,4) y adentro la sacudida (+6 dB) y la tapa; "Imposible." / "De esos siempre hay." con
+  0,45 s en el medio y ahí los tres toc (cada 0,14 s, +5 dB, el inserto P2k entra en ese hueco); el golpe de la caja llena a
+  T.sube2 + 0,12, +4 dB, antes de "Jefe…".
+- M2: en el montaje la cama baja (pizzicato a techo -49) y suben la moto (+2,5), las bocinas (+2,5), las gotas de P3 (+2,5),
+  los tics del reloj; en Q5 la cama baja 50 % y el aplastado sube 4 dB.
+- M3: Q4 partido en dos (ver arriba).
+- M4: recortes a (cola de P6m), b (0,22 después de "De cajas."), c (narrador ×1,1: 2,07 s, el cartel con MAS 0,72), d (P3 0,9
+  s, el rótulo sigue sobre la moto), e (P5 1,0 s, el rótulo de la plata sigue 0,3 s sobre P5w); f no (P4b quedó como el
+  plano del auto arriba que pidió el coordinador, 0,55 s). Además P4a/P4b más cortos y turnos de diálogo 0,1.
+- B1: "De cajas." y "Veinte." +2 dB. B5: el ding de "Enviado" 0,1 s después del clic y "Ya está pedido." 0,3 s después. B6:
+  los tics de las filas de Q3 +4 dB. B2/B3/B4: sin cambios (o16 se entiende en la mezcla; arranques de w6/m12 con burbuja).
+- Medido: voz-resto mín +13,5 LU (mediana 24,0); tramos sin voz máx -31,5 LUFS (la cama de Q3 baja más hasta 0,4 s después
+  de Q4: daba -28,7 al volver).
+
+**Guion**: 1 chips y contador parejos · 2 la correa en ámbar: "9:30 · SDA 6182 · Correa: no había · Pedida el lunes · llega
+7:30" · 3 proporción 52 % y Q1m entra durante "Maxi, alcanzame un filtro." (la solución desde 24,34) · 6 la matrícula de la
+correa de mañana pasa a SDA 6182 (fuentes.md y plan.md) · 7 Walter señala la estantería · 8 descripcion.txt: "listo para
+mandar con un botón". Sin cambio: 5 ("$ 690 → $ 0" queda como antes/después).
+
+**Pasadas propias r1:** pasada 1 (preview de los planos tocados, 6 tandas) y pasada 2 (snap r1p1 cada 0,5 s, los 93 cuadros):
+el balde quedaba fuera del inserto P3 (la cámara apuntaba al lugar viejo) → corregida; el puño de P2k parecía un pulgar arriba
+→ sin pulgar; P6 cortaba a Maxi y después a Óscar → fov 62 y cámara más atrás; Q4 cortaba a Óscar → encuadre corrido; Q5 con
+Maxi cortado → corrido; P4c: primero con la cámara detrás del hombro de Walter, después con la burbuja sobre la cara → cámara
+adelante y más lejos, burbuja arriba; Q5t con la tablet tapando la boca / las manos tapando "Comprado de apuro" → tablet más
+alta en las manos y manos más abajo; en P4b-P4d se veían la moto estacionada adentro y el casco en el gancho (Maxi ya se fue)
+→ ocultos; los brazos del elevador asomaban en P6 → ocultos con el auto. Pasada 3 sobre el mp4 final: cada 0,5 s y tiras a 30
+fps en los 25 cortes (`renders/qa1/cutsA.png`, `cutsB.png`): sin cuadros negros ni texto fantasma en los cortes.
+Queda: el cartel se queda ~0,15 s (≈5 cuadros, 21,6-21,76) en verde con manchas y sin letras antes de que abra el iris (igual
+que en la versión anterior); P4a con el piso vacío abajo (BAJA 15).
+**Render r1:** 1 render, 28 min 55 s (1385 cuadros, 2 workers) + paso10.sh. Final 46,19 s, -14,0 LUFS, pico -2,6 dBFS (TP de
+loudnorm -2,91), tramos sin voz máx -31,5. `check --json`: ok. Portada regenerada.

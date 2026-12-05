@@ -13,7 +13,7 @@ Sin datos de afuera. Todo es del caso inventado, y las cuentas cierran entre sí
 - **Stock:** 46 repuestos distintos en el estante (46 cajas). Filtro de aceite en la parte 2: 4 → 3 al usarlo, mínimo 3
   (por eso salta el aviso). "Comprado de apuro este mes: $ 0", "bajo el mínimo: 0", "pedidos en camino: 2" (los filtros
   y la correa del turno de las 9:30 del miércoles).
-- Matrículas SBC 4127 (Walter, la de la serie), SAF 2290 y SCD 7315 (las del panel de taller-garantia), SBA 5518, orden
+- Matrículas SBC 4127 (Walter, la de la serie), SCD 7315 (el sedán del turno de las 9:30 de hoy), SAF 2290, SDA 6182 (la correa del turno de las 9:30 de mañana) y SBA 5518, orden
   1.530 y los turnos del miércoles: inventados. Formato de matrícula uruguayo genérico, sin escudo.
 - "Son veinte minutos" es la promesa del caso, no una afirmación de cuánto dura un cambio de aceite en general.
 

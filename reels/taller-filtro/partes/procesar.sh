@@ -16,8 +16,8 @@ v() {
 }
 v ${W1:-01-walter-c}    w1  1.05                                      # Walter (Umbriel) "Son veinte minutos, ¿no?" (se reusa en Q1)
 v ${O2:-02-oscar-c}     o2  1.12 0.593:1.272:0.22 1.792:2.067:0.08     # Óscar (Charon) "Veinte. Maxi, alcanzame un filtro." (se reusa en Q1)
-v ${M3:-03-maxi-a}      m3  1.08 0.622:0.956:0.26 1.058:1.168:0.05     # Maxi (Puck) "Jefe… está vacía."
-v ${O4:-04-oscar-c}     o4  1.1                                        # Óscar "Imposible. De esos siempre hay."
+v ${M3:-03-maxi-a}      m3  1.08 0.622:0.956:0.4 1.058:1.168:0.05     # Maxi (Puck) "Jefe… está vacía."
+v ${O4:-04-oscar-c}     o4  1.1  0.89:1.05:0.45                         # Óscar "Imposible. De esos siempre hay."
 v ${O5:-05-oscar-b}     o5  1.05 0.554:1.033:0.28                      # Óscar "Maxi. La moto."
 v ${W6:-06-walter-f}    w6  1.08 0.481:0.952:0.16                      # Walter "Óscar, ¿ya van los veinte?"
 v ${W7:-07-walter-a}    w7  1.1                                        # Walter "¡Qué surtido tenés, Óscar!" (se reusa en Q4)

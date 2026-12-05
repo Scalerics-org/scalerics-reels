@@ -11,5 +11,5 @@
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "nota": "Fondo limpio: VER=portada LIMPIO=1 (P2 con cámara propia CAM_PORTADA en tres.js: Maxi en la estantería con la caja 'FILTRO DE ACEITE' abierta hacia cámara, vacía, la pared de cajas detrás). Regenerar: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 4.6 renders/prev/por && cp renders/prev/por/t-004.60.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs",
- "sello_top": "940px"
+ "sello_top": "1090px"
 }
