@@ -1,5 +1,5 @@
 {
- "t": 2.4,
+ "t": 4.02,
  "chica": "Desde marzo, nada.",
  "grande": "¿Qué te trae?",
  "sello": "ESTÉTICA",
@@ -10,5 +10,5 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "PROVISIONAL (guionista): t y fondo_limpio a ajustar con el render. Fondo limpio de un plano propio (VER=portada LIMPIO=1): Carolina recostada sonriendo, Lorena con guantes acercando la lámpara lupa prendida y la ficha de cartón en la otra mano, Vale atrás con la toalla, los tres en la mitad de arriba."
+ "cam": "LIMPIO=1 SINAUDIO=1 node gen.mjs; t 4,02 (P1, después de «Se casa mi prima.») · cam 0.45,1.6,0.55,0.05,1.2,-2.1,50 (FULL=1 prev.mjs)"
 }
