@@ -75,7 +75,7 @@ T.s4 = r2(Math.max(T.guardada + 0.05, T.a1b + LEN.a1c + 0.06)); T.q1b = r2(T.s4 
 // Q2 · diciembre, lunes: el mismo audio de don Alberto; al cargar la propiedad, "Coincide con 4 búsquedas"; avisos
 T.q2 = r2(T.s4 + LEN.s4 + 0.12); T.vibra2 = r2(T.q2 + 0.04); T.atiende2 = r2(T.q2 + 0.24); T.al1b = r2(T.atiende2 + 0.08);
 T.q2i = r2(T.al1b + 0.75); T.gira = T.q2i;
-T.cuenta = [r2(T.q2i + 0.55), r2(T.q2i + 1.05)]; T.fil = [0, 1, 2, 3].map((i) => r2(T.q2i + 0.6 + i * 0.2)); T.env = [0, 1, 2, 3].map((i) => r2(T.fil[3] + 0.35 + i * 0.16));   // el panel con aire (la parte 2 sostiene el 50 %) T.rotQ2 = r2(T.q2i + 0.35);
+T.cuenta = [r2(T.q2i + 0.55), r2(T.q2i + 1.05)]; T.fil = [0, 1, 2, 3].map((i) => r2(T.q2i + 0.6 + i * 0.2)); T.env = [0, 1, 2, 3].map((i) => r2(T.fil[3] + 0.35 + i * 0.16)); T.rotQ2 = r2(T.q2i + 0.35);   // el panel con aire (la parte 2 sostiene el 50 %)
 T.s5 = r2(Math.max(T.env[3] + 0.4, T.al1b + LEN.al1c + 0.06)); T.q2b = r2(T.s5 + pausa("s5") - 0.06);   // "Cuatro lo buscaban." sobre el panel; "Ya les llegó." con ella
 // Q3 · lunes 10:02, el palier 3B: a Agustina le llega el aviso con fotos; toca "Quiero visitarla"; "¡Nos avisaron!"
 T.q3 = r2(T.s5 + LEN.s5 + 0.2); T.vibA = r2(T.q3 + 0.25);
@@ -85,6 +85,7 @@ T.q3b = r2(T.visita + 0.55); T.a4 = r2(T.q3b + 0.08); T.ladra2 = r2(T.a4 + LEN.a
 T.q4 = r2(T.ladra2 + 0.6); T.abre2 = r2(T.q4 + 0.06); T.a2b = r2(T.q4 + 0.38);
 T.q4b = r2(T.a2b + LEN.a2 + 0.04); T.s6 = r2(T.q4b + 0.1);
 T.q4c = r2(T.s6 + LEN.s6 + 0.06); T.senala2 = r2(T.q4c + 0.02); T.a5 = r2(T.q4c + 0.22); T.meAvisaste = r2(T.a5 + pausa("a5"));
+T.q4d = r2(T.meAvisaste - 0.06);   // contraplano de Agustina en "Me avisaste vos." (como P5b)
 // Q5 · Diego pega el último post-it, "ALQUILADO", en la ficha: se prende en verde
 T.q5 = r2(T.a5 + LEN.a5 + 0.12); T.alq = r2(T.q5 + 0.35); T.verde = r2(T.q5 + 0.55); T.rotQ5 = r2(T.q5 + 0.6);
 // Z · el cierre: Silvana a cámara; la tarjeta cae en "AVISAME"
@@ -172,7 +173,7 @@ const CHIP = `
 const CHIPS = [
   ["s02-chip", T.mes[1], T.mes[2], "Noviembre."],
   ["s03-chip", T.mes[2], T.p3, "Diciembre."],
-  ["s04-chip", T.p3, T.p3c, "Diciembre, lunes."],
+  ["s04-chip", T.p3, T.p3b, "Diciembre, lunes."],
   ["s05-chip", T.p4, T.p4b, "Jueves."],
   ["s06-chip", P2, T.q1i, "Octubre."],
   ["s07-chip", T.q2, T.q2i, "Diciembre, lunes."],
@@ -329,7 +330,7 @@ vibra(T.vibra, -35, 0.26); toque(T.atiende, -38);
 voz("al1", T.al1, 1);
 s("sfx/whoosh-short.mp3", T.p3b - 0.04, 0, { techo: -48 });
 voz("s2", T.s2);
-s("sfx/whoosh.mp3", T.p3c - 0.08, 0, { techo: -42 });
+s("sfx/whoosh-short.mp3", T.pin - 0.35, 0, { techo: -48 });
 s("sfx/k-page-turn.wav", T.pin - 0.12, 0, { techo: -40, dur: 0.3, fin: 0.1 }); toque(T.pin, -36);
 pop(T.rot3, -40);
 // P4 · la puerta y la campanita; pasos; "¡Silvana! ¡Conseguí!" / "¡Qué bueno! ¿Dónde?"
@@ -398,7 +399,7 @@ pasos(T.abre2 + 0.25, T.q4b, 3, -46);
 voz("a2", T.a2b);
 s("sfx/whoosh-short.mp3", T.q4b - 0.04, 0, { techo: -48 });
 voz("s6", T.s6);
-s("sfx/whoosh-short.mp3", T.q4c - 0.04, 0, { techo: -50 }); s("sfx/k-cloth_1.wav", T.senala2, 0, { techo: -44 });
+s("sfx/whoosh-short.mp3", T.q4c - 0.04, 0, { techo: -50 }); s("sfx/k-cloth_1.wav", T.senala2, 0, { techo: -44 }); s("sfx/whoosh-short.mp3", T.q4d - 0.04, 0, { techo: -50 });
 voz("a5", T.a5);
 // Q5 · el riiip del último post-it, el pegado, la ficha en verde
 s("sfx/whoosh.mp3", T.q5 - 0.08, 0, { techo: -42 });
