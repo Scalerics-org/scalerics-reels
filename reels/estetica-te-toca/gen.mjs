@@ -41,7 +41,7 @@ T.p4r = r2(T.c3 + LEN.c3 + 0.05); T.l4 = r2(T.c3 + LEN.c3 + 0.6);
 // P5 · martes 10:00, la recepción: la cámara arranca pegada a la agenda vacía y se abre a Lorena, Vale y el corcho ·
 // "Vale, ¿alguna se comprometió?" · Vale da vuelta el celular (inserto: tres "¡Nos casamos!") · tres dedos ·
 // "Felicitalas. Y pasales precio." · Vale escribe
-T.p5 = r2(T.l4 + LEN.l4 + 0.32); T.rotM = r2(T.p5 + 0.15); T.rot47 = r2(T.p5 + 0.45); T.l5 = r2(T.p5 + 0.8);
+T.p5 = r2(T.l4 + LEN.l4 + 0.32); T.rotM = r2(T.p5 + 0.15); T.rot47 = r2(T.p5 + 0.9); T.l5 = r2(T.p5 + 0.8);
 T.muestra = r2(T.l5 + LEN.l5 - 0.2); T.p5i = r2(T.l5 + LEN.l5 + 0.12); T.posts = [0, 1, 2].map((i) => r2(T.p5i + 0.12 + i * 0.22));
 T.p5b = r2(T.p5i + 1.05); T.l6 = r2(T.p5b + 0.2); T.teclea = r2(T.l6 + LEN.l6 * 0.55);
 const P1 = r2(T.l6 + LEN.l6 + 0.25);    // termina la parte 1 (arranca el cartel)
