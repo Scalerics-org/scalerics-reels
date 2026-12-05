@@ -228,3 +228,14 @@ loudnorm -2,82), tramos sin voz máx -31,5. Revisado a 15-30 fps en el mp4 final
 "…alcanzame un filtro." mientras se oye), P2k, P4b, Q4 → Q4w, Q5 (la placa entra al tacho), Q5t → C (la tablet sigue): sin
 cuadros vacíos, sin texto fantasma ni saltos. Portada regenerada (cambió la pose de Maxi en P2): mismo encuadre, la caja abierta
 con "FILTRO DE ACEITE", TALLERES sin pisarla, todo dentro de 285-1635.
+
+## Retoque r3 (05-12, sobre revision-arte-r3.md: SE ENTREGA)
+- **MEDIA 1 (cierre, la manga atravesaba la tablet):** la tablet cuelga de la mano izquierda por el borde de arriba, delante del
+  brazo (corrida 6 cm hacia cámara, la mano detrás del borde): sin intersección. **BAJA 7 (Q5t):** las manos agarran las esquinas
+  de abajo de la tablet (antes quedaban abiertas debajo).
+- **BAJA 2 (P2 3,667 / Q1m 25,93):** el arco de la mano con la caja pasa más bajo y por delante del pecho: ya no toca el mentón.
+- **BAJA 4 (3,567):** la burbuja de "…alcanzame un filtro." se va 0,08 s antes: no se enciman con "Jefe…" (queda 1 cuadro sin
+  burbuja entre las dos).
+- Nada más tocado. **Render r3:** 24 min 49 s + paso10.sh. Final `renders/taller-filtro-final.mp4`: 46,38 s, -14,0 LUFS, pico
+  -2,6 dBFS (TP loudnorm -2,82), sin voz máx -31,5. Revisado a 30 fps en el mp4 final 3,4-3,9, 25,7-26,1 y 42,6-46,3
+  (`renders/qa3/a.png`, `b.png`): sin intersecciones, sin la mano en la cara, burbujas sin encimarse.

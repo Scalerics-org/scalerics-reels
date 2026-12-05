@@ -1079,7 +1079,7 @@ function poseOscar(t, pa, cp) {
       pr.giro = giroA(pr.x, pr.z, cp[0], cp[2]) - 0.12; pr.cabeza = { giro: 0.08, asiente: 0.04, ladea: 0.04 };
       Object.assign(pr, { ojos: { x: 0, y: 0, abiertos: 0.95, feliz: 0.45 }, cejas: { alto: 0.3, ang: 0 }, boca: { sonrisa: 0.6, abierta: 0, ancho: 1.05 } });
       bocaVoz(pr, t, T.o17, ENV.o17, 0.55);
-      pr.manoI = [0.2, 0.12, 0.38]; pr.manoD = [-0.2, 0.12, 0.38]; pr.codoI = [0.6, -0.8, -0.3]; pr.codoD = [-0.6, -0.8, -0.3];
+      pr.manoI = [0.15, 0.12, 0.36]; pr.manoD = [-0.15, 0.12, 0.36]; pr.codoI = [0.6, -0.8, -0.3]; pr.codoD = [-0.6, -0.8, -0.3];   // (r3) agarra las esquinas de abajo
     } else {
       pr.giro = cheat(pr.x, pr.z, mx.x, mx.z, cp, 0.6);
       Object.assign(pr, mirar(pr.x, pr.z, pr.giro, mx, 1.5, 0.8));
@@ -1097,7 +1097,7 @@ function poseOscar(t, pa, cp) {
     pr.x = OSC_C.x; pr.z = OSC_C.z; pr.giro = -0.05;
     Object.assign(pr, { ...CARA.sonrisa, ojos: { abiertos: 0.95, feliz: 0.3, x: 0, y: 0.05 }, cejas: { alto: 0.4, ang: 0.2, asim: 0 }, boca: { sonrisa: 0.6, abierta: 0, ancho: 1.05 } });
     pr.cabeza = { giro: haciaCam(cp, pr.x, pr.z, pr.giro, 0.9), asiente: 0.0, ladea: 0.04 };
-    pr.manoI = [0.29, -0.08, 0.05]; pr.codoI = null; pr.manoD = [-0.14, 0.24, 0.27]; pr.codoD = [-0.9, -0.6, -0.2];
+    pr.manoI = [0.26, 0.06, 0.22]; pr.codoI = [1, -0.6, -0.1]; pr.manoD = [-0.14, 0.24, 0.27]; pr.codoD = [-0.9, -0.6, -0.2];
     bocaVoz(pr, t, T.o18, ENV.o18, 0.55);
   }
   return pr;
@@ -1160,7 +1160,7 @@ function poseMaxi(t, pa, cp) {
       const pre = eio(sg(t, ts - 0.4, ts - 0.05)), u = eio(sg(t, ts, ts + 0.4)), ayuda = eio(sg(t, ts + 0.22, ts + 0.42));
       const pecho = [-0.17, 0.36, 0.34];
       let m = lerpV(lerpV([-0.29, -0.08, 0.05], agarre, pre), pecho, u);
-      m = [m[0], m[1] + (q ? -0.07 : 0.13) * Math.sin(Math.PI * u), m[2]];
+      m = [m[0], m[1] - (q ? 0.14 : 0.1) * Math.sin(Math.PI * u), m[2] + 0.12 * Math.sin(Math.PI * u)];   // (r3) el arco pasa delante del pecho, no por el mentón
       pr.manoD = m; pr.codoD = [-1, -0.3, -0.2];
       pr.manoI = lerpV([0.29, -0.08, 0.05], [0.17, 0.36, 0.34], ayuda); pr.codoI = ayuda > 0.01 ? [0.8, -0.7, -0.2] : null;
     }
@@ -1376,7 +1376,7 @@ function renderAt(tIn) {
     // la última caja vacía: Maxi la aplasta y la tira al tacho; Óscar con la tablet
     const c = CAJA_V; c.visible = pa === "Q5" && tt < T.tira + 0.3;
     if (c.visible) { ponerEnManos(c, maxi, -0.04, 0.2); const a = eio(sg(tt, T.aplasta, T.aplasta + 0.3)); c.scale.set(1 + 0.25 * a, 1 - 0.86 * a, 1 + 0.2 * a); c.userData.tapa.rotation.z = -1.95 * (1 - a); c.rotation.z = -0.25 * Math.sin(Math.PI * sg(tt, T.aplasta, T.aplasta + 0.3)); if (tt >= T.tira) { const b = eio(sg(tt, T.tira, T.tira + 0.3)); c.position.lerp(TACHO_P.clone().setY(0.66), b); c.rotation.z = -1.35 * b; } }
-    tabletO.visible = true; tabletO.scale.setScalar(pa === "Q5t" ? 1.5 : 1); oscar.raiz.updateMatrixWorld(true); ponerEnManos(tabletO, oscar, pa === "Q5t" ? 0.27 : 0.15, 0.05); tabletO.rotation.set(pa === "Q5t" ? -0.08 : -0.35, oscar.raiz.rotation.y, 0, "YXZ"); if (pa === "Q5t") dibujarRepuestos(); else dibujarStock(T.envia + 1);
+    tabletO.visible = true; tabletO.scale.setScalar(pa === "Q5t" ? 1.5 : 1); oscar.raiz.updateMatrixWorld(true); ponerEnManos(tabletO, oscar, pa === "Q5t" ? 0.21 : 0.15, 0.06); tabletO.rotation.set(pa === "Q5t" ? -0.08 : -0.35, oscar.raiz.rotation.y, 0, "YXZ"); if (pa === "Q5t") dibujarRepuestos(); else dibujarStock(T.envia + 1);
   }
   tabletBanco.visible = parte2;
   TACHO.visible = ["P6", "P6m", "Q5", "Q5t"].includes(pa);
@@ -1404,7 +1404,7 @@ function renderAt(tIn) {
     dedo(manoDedoO, -0.075, T.q2o, T.envia, V3(0.05, -0.16, 0.09), 0.5);           // Óscar: "Enviar"
   }
 
-  if (pa === "C" && oscar.raiz.visible) { tabletO.visible = true; tabletO.scale.setScalar(1.5); oscar.raiz.updateMatrixWorld(true); const h = oscar.brazos[0].mano.getWorldPosition(new THREE.Vector3()); tabletO.position.copy(h).add(V3(0.03, 0.12, 0.02)); tabletO.rotation.set(0.05, oscar.raiz.rotation.y + 0.25, -0.12, "YXZ"); dibujarRepuestos(); }   // (r2) la tablet sigue en su mano (sin salto de continuidad)
+  if (pa === "C" && oscar.raiz.visible) { tabletO.visible = true; tabletO.scale.setScalar(1.5); oscar.raiz.updateMatrixWorld(true); const h = oscar.brazos[0].mano.getWorldPosition(new THREE.Vector3()); const hc = camera.position.clone().sub(h).setY(0).normalize(); tabletO.position.copy(h).addScaledVector(hc, 0.06).add(V3(0, -0.2, 0)); tabletO.rotation.set(0, Math.atan2(hc.x, hc.z), 0, "YXZ"); dibujarRepuestos(); }   // (r3) colgando de la mano por el borde de arriba, delante del brazo: sin atravesar la manga
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
   if (PORT) ponerCam(CAM_PORTADA, t, true);
@@ -1423,7 +1423,7 @@ function renderAt(tIn) {
     const dentro = (o) => (o && o[0] > 40 && o[0] < 1040 && o[1] > 0 && o[1] < 1900 ? o : null);
     const fija = (g, e, cx, abajo, obj) => ponerGlobo(g, cx, abajo - g.userData.H / 2, e, dentro(obj), 1);
     const techo = (g, e, obj = null) => ponerGlobo(g, 540, 215 + g.userData.H / 2, e, obj, 1);
-    const fin2 = (t0) => t0 + LEN.o2 + 0.05;
+    const fin2 = (t0) => t0 + LEN.o2 - 0.03;
     const habla = (k, per, t0, sobre = 110, dual = false, minY = 250) => { if (t >= t0 - 0.04) { const [g, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(g, per, e, 1, 0, minY, 1860, sobre); } };
     const guia = (i, x0, y0, w, u = 1) => { const [x1, y1] = enPantalla(w); ponerGuia(GUIAS[i], x0, y0, x1, y1, u); };
     if (pa === "Q1") ponerGlobo(INS_ORDEN, 790, 300, t < T.q1 + 0.05 ? 1 : 0.85 + 0.15 * bk(sg(t, T.q1, T.q1 + 0.2)), null, 2);
