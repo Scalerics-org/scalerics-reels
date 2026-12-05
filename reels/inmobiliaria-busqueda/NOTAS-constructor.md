@@ -97,3 +97,11 @@ se corta seca en "esto."; vuelve en el cartel.
 - En P5 y Q4c Agustina se ve de perfil-espalda a la izquierda (la cara se ve en el contraplano siguiente).
 - El cachorro en brazos: lo sostiene la derecha por abajo; la izquierda queda al costado sin abrazarlo del todo.
 - El post-it cae del monitor (izquierda) y Diego asoma a la derecha del cuadro (nadie lo sigue, pero no es continuo).
+
+## Render y paso 10
+Render: 601 s (10,0 min, SwiftShader, --workers 2, 1535 cuadros). paso10.sh: 49 s. Final: 51,17 s, -14,0 LUFS integrado,
+true peak -7,1 dBTP (loudnorm lineal), pico de muestra -6,8 dBFS. medir.py: voz − resto mínimo +13,2 LU (ventanas
+pareadas; criterio viejo +9,9). medir-sfx.py sobre el MP4: máximo sin voz -31,1 (montaje y Q5). check: 0 errores.
+Después del render solo cambió la cámara de la portada (rama VER=portada de tres.js): el MP4 sigue valiendo.
+Portada: `portada-src/fondo-limpio-0.05.png` con cámara propia (más alta, mirando abajo); el cachorro queda apenas arriba del
+texto (la "chica" de 3 líneas es grande); Silvana y Agustina en la mitad de arriba.
