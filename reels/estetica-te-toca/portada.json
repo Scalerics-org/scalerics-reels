@@ -1,0 +1,14 @@
+{
+ "t": 2.4,
+ "chica": "Desde marzo, nada.",
+ "grande": "¿Qué te trae?",
+ "sello": "ESTÉTICA",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "PROVISIONAL (guionista): t y fondo_limpio a ajustar con el render. Fondo limpio de un plano propio (VER=portada LIMPIO=1): Carolina recostada sonriendo, Lorena con guantes acercando la lámpara lupa prendida y la ficha de cartón en la otra mano, Vale atrás con la toalla, los tres en la mitad de arriba."
+}

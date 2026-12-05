@@ -1,0 +1,39 @@
+[sin narrador Orus: el chiste va en burbujas, en la ficha de cartón de Carolina (última: 14/03), en la agenda del martes con huecos y en el celular de Vale con los "¡Nos casamos!"; la solución va en la interfaz recreada (la ficha de Carolina en la tablet con cada tratamiento y su frecuencia, el WhatsApp que le llega sola con el botón Reservar, el panel "Les toca esta semana" con quién reservó, la agenda del martes llena); voces por archivo en partes/*.txt · estimado ~39,5 s · parte 1 0,00-16,80 · cartel 16,80-19,00 · parte 2 19,00-35,70 · cierre 35,70-39,50 (parte 2 + cierre = 20,5 s, 52 %) · 16 parlamentos, ~85 palabras habladas]
+[parte 1 · el problema · el gabinete de "Lorena Estética" (el de la serie), sábado de mañana, diciembre]
+[0,00-4,40 · P1 · cuadro 0: arriba, gigante, "CENTROS DE ESTÉTICA" y el chip "Sábado, 9:00." · Carolina recostada en la camilla, respaldo a medias, toalla sobre el pecho, el pelo atado con la coleta · la lámpara lupa prendida sobre ella · el carrito con los frascos de la limpieza facial · Lorena con guantes navy, contenta de verla, acercando la lupa · Vale al fondo preparando la toalla tibia · la burbuja de Lorena ya asomando]
+LORENA: ¡Caro! Tanto tiempo. ¿Qué te trae?
+CAROLINA: Se casa mi prima.
+[4,40-7,60 · P2 · Lorena saca del bolsillo de la chaqueta la ficha de cartón de Carolina · inserto (≥ 60 % del cuadro): "CAROLINA · LIMPIEZA FACIAL · cada 35 días" y las visitas a birome: "22/11/25 · 14/03" y nada más]
+LORENA: ¿Y en marzo?
+CAROLINA: Se casaba mi amiga.
+[rótulo con línea guía a la ficha: "Le toca cada 35 días · última: 14 de marzo"]
+[7,60-8,80 · P3 · pausa · plano general del gabinete, la música baja · rótulo: "7 limpiezas que no vinieron · $ 12.600" (rojo apagado)]
+[8,80-12,80 · P4 · primer plano de Lorena, esperanzada, la lupa en la mano]
+LORENA: ¿Y no se casa nadie más?
+CAROLINA: Mi hermana. En dos años.
+[pausa 0,5 s · Lorena baja la lupa despacito]
+LORENA: Te espero.
+[12,80-16,80 · P5 · remate del remate · chip "Martes, 10:00." · la recepción: la tablet del atril con la agenda del martes casi vacía (2 turnos de 9) · detrás, el corcho con cinco participaciones de casamiento clavadas · rótulos: "Martes: 2 turnos de 9" y "47 clientas a las que ya les tocaba · nadie les avisó" (rojo apagado) · Lorena detrás del mostrador, Vale con el celular]
+LORENA: Vale, ¿alguna se comprometió?
+[Vale da vuelta el celular sin decir nada: tres posteos con dos anillos y "¡Nos casamos!" · levanta tres dedos]
+LORENA: Felicitalas. Y pasales precio.
+[Vale ya está escribiendo · stinger]
+NARRADOR: Un aviso automático más tarde.
+[cartel · 16,80-19,00 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un aviso" / "automático" / "más tarde…" (nunca "Scalerics") · audio reusado de dist-cliente-grande]
+[parte 2 · la solución · el mismo centro, desde marzo · sin ficha de cartón y sin corcho]
+[19,00-22,20 · Q1 · chip "14 de marzo." · el encuadre del cuadro 0: Lorena termina la limpieza de Carolina y toca la tablet del carrito · inserto de la ficha (≥ 65 %): "Carolina · Limpieza facial · hoy ✓" · "Le toca: cada 35 días" · "Cejas: cada 21 días" · "Próximo aviso: 18 de abril" · "Aviso por WhatsApp ✓" · "Guardar ✓" · rótulo: "Cada clienta, cada tratamiento, con su frecuencia"]
+[22,20-26,60 · Q2 · chip "18 de abril." · el living de Carolina, ella en el sillón con su mate · vibra el celular · inserto (≥ 60 %): "Lorena Estética · Hola, Caro. Te toca la limpieza facial (la última fue el 14 de marzo). ¿Te reservo el jueves a las 18:00?" · botones "Reservar jueves 18:00" / "Elegir otro día"]
+CAROLINA: ¿Ya? Si no se casa nadie.
+[toca "Reservar jueves 18:00" · "Reservado ✓ · Jueves 18:00 con Lorena" · rótulo: "Cuando le toca, le llega sola, con el botón para reservar"]
+[26,60-31,80 · Q3 · la recepción · push-in a la tablet del atril: panel "Les toca esta semana · 18": "Carolina · Limpieza facial · Reservó jue 18:00 ✓" · "Romina · Cejas · Reservó ✓" · "Sofía · Depilación piernas · Reservó ✓" · "Pau · Limpieza facial · Aviso enviado" · abajo, en verde, "Reservaron: 13 de 18" que sube · chip "Martes, 10:00." · el corcho, ya con una sola participación · Lorena detrás del mostrador, Vale al lado]
+LORENA: Vale, ¿alguna se comprometió?
+[el mismo audio de P5 · Vale, sin decir nada, gira la tablet: la agenda del martes llena, todo en verde, "Martes: 9 de 9 turnos ✓"]
+LORENA: Que se casen tranquilas.
+[31,80-35,70 · Q4 · chip "Jueves, 18:00." · el encuadre del cuadro 0: Carolina en la camilla, la lupa prendida, Lorena con guantes]
+LORENA: ¡Caro! ¿Qué te trae?
+CAROLINA: Me tocaba.
+[Lorena, media sonrisa, acerca la lupa]
+LORENA: Mirá vos. Sin casamiento.
+[rótulo: "Volvió a los 35 días ✓"]
+[cierre · 35,70-39,50 · Lorena a cámara en la recepción, la tablet con el panel verde al costado · tarjeta debajo de la cara: "Comentá" / "AVISO" (en el recuadro verde de selección) / "y te mando cómo funciona para tu centro de estética" · el último segundo, abajo: "La ficha de cada clienta y el aviso cuando le toca" / "scalerics.com" en verde]
+LORENA: Comentá AVISO y te mando cómo funciona para tu centro de estética.
