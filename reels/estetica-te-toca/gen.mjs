@@ -55,13 +55,13 @@ T.filasF = [0, 1, 2, 3, 4].map((i) => r2(T.q1i + 0.1 + i * 0.2)); T.rotFr = r2(T
 // mensaje, "¿Ya? Si no se casa nadie." (globo con su cara), toca Reservar, Reservado ✓ y el rótulo
 T.q2 = r2(T.q1i + 1.95); T.vibra = r2(T.q2 + 0.25); T.agarra = [r2(T.vibra + 0.25), r2(T.vibra + 0.75)];
 T.q2i = r2(T.q2 + 1.2); T.msg = r2(T.q2i + 0.1); T.c4 = r2(T.msg + 0.45);
-T.tocaR = r2(T.c4 + LEN.c4 + 0.12); T.reservado = r2(T.tocaR + 0.22); T.rotR = r2(T.reservado + 0.08);
+T.tocaR = r2(T.c4 + LEN.c4 + 0.45); T.reservado = r2(T.tocaR + 0.22); T.rotR = r2(T.reservado + 0.08);
 // Q3 · martes 10:00, la recepción: inserto del panel "Les toca esta semana · 18" (filas, Reservaron 10 → 13) · el
 // encuadre de P5: el MISMO "Vale, ¿alguna se comprometió?" · Vale gira la tablet · inserto de la agenda llena · "Que se
 // casen tranquilas."
 T.q3 = r2(T.reservado + 1.1); T.filasP = [0, 1, 2, 3].map((i) => r2(T.q3 + 0.12 + i * 0.2)); T.sube = [r2(T.q3 + 0.9), r2(T.q3 + 1.3)];
 T.q3b = r2(T.q3 + 1.6); T.l5b = r2(T.q3b + 0.2); T.gira = [r2(T.l5b + LEN.l5 + 0.0), r2(T.l5b + LEN.l5 + 0.4)];
-T.q3k = r2(T.gira[1] + 0.05); T.llena = r2(T.q3k + 0.15); T.l7 = r2(T.q3k + 0.85); T.q3c = r2(T.l7 + 0.3);   // la voz arranca sobre la agenda y el corte la agarra
+T.q3k = r2(T.gira[1] + 0.05); T.llena = r2(T.q3k + 0.15); T.l7 = r2(T.q3k + 1.0); T.q3c = r2(T.l7 + 0.3);   // la voz arranca sobre la agenda y el corte la agarra
 // Q4 · jueves 18:00, el encuadre del cuadro 0 · "¡Caro! ¿Qué te trae?" · "Me tocaba." · "Mirá vos. Sin casamiento." ·
 // el rótulo "Volvió a los 35 días ✓"
 T.q4 = r2(T.l7 + LEN.l7 + 0.3); T.l8 = r2(T.q4 + 0.2); T.c5 = r2(T.l8 + LEN.l8 + 0.12); T.l9 = r2(T.c5 + LEN.c5 + 0.15);
@@ -331,7 +331,7 @@ whoosh(T.q3 - 0.05, -34); T.filasP.forEach((f, i) => tic(f, -34, i)); for (let k
 tic(T.q3b + 0.02, -37, 1);
 voz("l5", T.l5b, -1);
 s("sfx/whoosh-short.mp3", T.gira[0], 0, { techo: -35, vel: 0.8 }); toque(T.gira[1] - 0.05, -34);
-ding(T.llena, -31);
+ding(T.llena, -33);
 tic(T.q3c - 0.02, -40, 2);
 voz("l7", T.l7, -1);
 // Q4 · el chip (tic), la lupa prendida (interruptor), "¡Caro! ¿Qué te trae?", "Me tocaba.", "Mirá vos. Sin

@@ -488,13 +488,13 @@ const PUNOS = lorena.brazos.map((b) => { const r = new THREE.Mesh(new THREE.Toru
 const TRES = new THREE.Group();
 {
   const piel = mat(ELENCO.vale.piel, 0.55);
-  for (const [k, dx, rz] of [[0, -0.03, 0.16], [1, 0, 0], [2, 0.03, -0.16]]) {
+  for (const [k, dx, rz] of [[0, -0.04, -0.38], [1, 0, 0], [2, 0.04, 0.38]]) {
     const d = new THREE.Group(); d.position.set(dx, -0.105, 0.012); d.rotation.z = rz; TRES.add(d);
     const L = k === 1 ? 0.13 : 0.115;
     const c = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.021, L, 10), piel); c.position.y = -L / 2; d.add(c);
     const p = new THREE.Mesh(new THREE.SphereGeometry(0.019, 10, 8), piel); p.position.y = -L; d.add(p);
   }
-  vale.brazos[0].mano.add(TRES); TRES.visible = false; sombras(TRES);
+  scene.add(TRES); TRES.visible = false; sombras(TRES);   // la abertura de los dedos de frente a cámara
 }
 // la toalla de las piernas de Carolina (la de la serie)
 const TOALLA_P = new THREE.Group();
@@ -936,7 +936,7 @@ function ponerCam(v, t) {
 function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1][1] <= t) pi++; return PLANOS[pi]; }
 // los encuadres que se repiten: el cuadro 0 (P1 = Q1 = Q4), Lorena de 3/4 (P4), Carolina (P4c), la recepción (P5 = Q3)
 const P1C = (k) => [lerp(0.6, 0.56, k), lerp(1.64, 1.6, k), lerp(1.1, 0.8, k), 0.1, 1.08, -2.0, 62];
-const P3C = [1.55, 1.72, -0.2, -0.05, 0.98, -2.15, 66];
+const P3C = [1.55, 1.72, -0.2, 0.1, 0.98, -2.15, 66];
 const P4C = (k) => [lerp(0.34, 0.37, k), 1.56, lerp(-0.45, -0.62, k), 0.42, 1.2, -2.22, lerp(50, 47, k)];
 const P4CC = (k) => [lerp(0.42, 0.4, k), 1.5, lerp(-0.25, -0.38, k), -0.2, 1.3, -2.0, lerp(56, 54, k)];
 const RECC = (k) => [lerp(-0.22, -0.2, k), 1.78, lerp(1.25, 1.15, k), -0.22, 1.2, 3.6, 64];
@@ -951,7 +951,7 @@ const PLANOS = [
   // la recepción: arranca pegada a la agenda vacía de la tablet y se abre a Lorena, Vale y el corcho
   ["P5", T.p5, [[T.p5, ...TABL(0)], [r2(T.p5 + 0.7), ...TABL(1)], [r2(T.l5 + 0.2), ...RECC(0)], [T.p5i, ...RECC(0.5)]]],
   ["P5i", T.p5i, null],
-  ["P5b", T.p5b, [[T.p5b, -0.34, 1.85, 1.15, -0.32, 1.5, 3.6, 60], [P1, -0.34, 1.85, 1.25, -0.32, 1.5, 3.6, 59]]],
+  ["P5b", T.p5b, [[T.p5b, -0.4, 1.85, 1.15, -0.38, 1.5, 3.6, 60], [P1, -0.4, 1.85, 1.25, -0.38, 1.5, 3.6, 59]]],
   // ---- parte 2 ----
   ["Q1", P2, [[P2, ...P1C(0)], [T.q1i, ...P1C(0.6)]]],
   ["Q1i", T.q1i, null],
@@ -1035,7 +1035,7 @@ function poseLorena(t) {
   // C · la recepción: detrás del mostrador, a cámara
   p = poseEn(t, [
     [0, { x: MOSTR.x - 0.12, z: MOSTR.z + 0.45, giro: Math.PI - 0.05, inclina: 0.02, ...aC(0, 0.05), ...CARA.sonrisa, ...BRAZOS.apoyado, manoI: [0.26, -0.2, 0.06], codoI: [0.9, -0.5, 0], manoD: [-0.26, -0.2, 0.06], codoD: [-0.9, -0.5, 0] }],
-    [T.l10 + 0.4, { ...aC(0, 0.06), ...MEDIA, ojos: { x: 0, y: -0.05, abiertos: 0.95 } }, 0.3],
+    [T.l10 + 0.4, { ...aC(0, 0.06), ...BUENA, ojos: { x: 0, y: -0.05, abiertos: 0.95, feliz: 0.35 } }, 0.3],
   ]);
   bocaVoz(p, t, T.l10, ENV.l10, 0.6);
   return p;
@@ -1057,7 +1057,7 @@ function poseVale(t) {
       [0, { x: REC_V.x, z: REC_V.z, giro: Math.PI - 0.55, inclina: 0.03, ...aC(-0.2, 0.35), ...CARA.neutra, ojos: { abiertos: 0.9, y: -0.5 }, manoI: [0.075, 0.33, 0.3], manoD: [-0.075, 0.33, 0.3], codoI: [0.6, -0.8, -0.3], codoD: [-0.6, -0.8, -0.3] }],
       // P5: gira el celular hacia Lorena (la pantalla a cámara) y levanta tres dedos
       [T.muestra + 0.3, { giro: Math.PI - 0.25, ...aC(-0.35, 0.05), ...MEDIA, manoD: [-0.22, 0.44, 0.36], codoD: [-0.9, -0.5, -0.2], manoI: [0.16, 0.1, 0.22], codoI: [0.9, -0.5, 0] }, 0.3],
-      [T.p5b, { giro: Math.PI - 0.2, ...aC(-0.3, 0.0), ...MEDIA, manoD: [-0.22, 0.46, 0.36], manoI: [0.34, 0.68, 0.22], codoI: [1, -0.4, -0.2] }, 0.01],
+      [T.p5b, { giro: Math.PI - 0.2, ...aC(-0.3, 0.0), ...MEDIA, manoD: [-0.22, 0.46, 0.36], manoI: [0.22, 0.66, 0.44], codoI: [0.8, -1, 0.1] }, 0.01],
       [T.teclea - 0.1, { giro: Math.PI - 0.55, ...aC(-0.2, 0.35), ...CARA.sonrisa, ojos: { abiertos: 0.85, y: -0.5 }, manoI: [0.075, 0.33, 0.3], manoD: [-0.075, 0.33, 0.3], codoI: [0.6, -0.8, -0.3], codoD: [-0.6, -0.8, -0.3] }, 0.35],
       // Q3: al lado de la tablet; la gira hacia Lorena
       [T.q3b, { ...aC(-0.55, 0.1), ...CARA.sonrisa, manoI: [0.2, 0.1, 0.22], manoD: [-0.2, 0.1, 0.22], codoI: [0.9, -0.5, 0], codoD: [-0.9, -0.5, 0] }, 0.01],
@@ -1212,6 +1212,8 @@ function renderAt(tIn) {
   if (window.__cam) ponerCam(window.__cam, t);   // depuración (prev.mjs)
   camera.updateMatrixWorld(true);
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
+  // los tres dedos de Vale siempre abiertos de frente a cámara (los dedos hacia arriba de la pantalla)
+  if (TRES.visible) { const m = manoMundo(vale, "I", new THREE.Vector3()); TRES.quaternion.copy(camera.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI - 0.1))); TRES.position.copy(m).add(V3(0, 0.05, 0.03).applyQuaternion(TRES.quaternion)); }
 
   // ---- tarjetas ----
   for (const k in GL) GL[k].visible = false;
