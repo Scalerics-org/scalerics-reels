@@ -1,0 +1,16 @@
+{
+ "t": 14.5,
+ "chica": "Reservaron 30. Vinieron 18.",
+ "grande": "¿Hacés precio?",
+ "sello": "PARRILLAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "35%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "Fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 14.5 renders/prev/por && cp renders/prev/por/t-014.50-0.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs (CAM_PORTADA en tres.js: la mesa larga desde el costado de la punta vacía, los 18 amontonados al fondo, Raúl en la parrilla)",
+ "sello_top": "300px",
+ "escala_grande": 0.85
+}

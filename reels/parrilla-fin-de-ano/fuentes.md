@@ -35,3 +35,18 @@ No se promete ningún resultado en números fuera del caso. No es agente de IA y
 ## Sin marcas
 "Parrilla Raúl" es inventado. La empresa de Leandro no tiene nombre ni logo (credencial lisa). Celulares y tablet sin
 logo, chats genéricos, "Pagar seña" sin nombrar medios de pago ni apps, sifones y botellas sin etiqueta.
+
+## Sonido (constructor, 05-12)
+Ningún efecto nuevo: todos son de `assets/sfx` y `assets/bgm` del repo (copiados de reels/parrilla-comanda), reales y CC0,
+con su crédito original en los fuentes.md de los reels de donde vienen. Nada sintetizado con ffmpeg.
+- `tiza.wav` (Raúl escribe "30", Fabián escribe "18 · 3 VEG."): "Chalk on blackboard" (#0541), Joseph Sardin · BigSoundBank
+  (https://bigsoundbank.com/chalk-on-blackboard-s0541.html) · CC0 1.0.
+- `ventilador.wav` (el local vacío de día): "Electric fan 2" (#0079), Joseph Sardin · BigSoundBank
+  (https://bigsoundbank.com/electric-fan-2-s0079.html) · CC0 1.0.
+- `silla.wav` ("Chair" #0666), `cubiertos.wav`, `birome.wav`: Joseph Sardin · BigSoundBank · CC0 1.0 (ver reels/resto-reservas/fuentes.md).
+- `chisporroteo.wav`, `fuego.wav`, `salon.wav`, `campanita.wav`: BigSoundBank · CC0 1.0 (ver reels/parrilla-no-vuelve/fuentes.md).
+- `madera-golpe.wav` (el cajón que cae), `paso-0..4.wav`: Kenney · kenney.nl (Impact Sounds) · CC0 1.0. `k-cloth_*.wav`, `k-tick-*.wav`,
+  `k-metal-click.wav`: Kenney · kenney.nl · CC0 1.0.
+- `pop.mp3`, `whoosh*.mp3`, `click-soft.mp3`, `key-press.mp3`, `notification.mp3`, `vibra.wav`, `cero.mp3`, `ding.mp3`,
+  `stinger.wav` y la música `bgm/pizzicato.wav`: biblioteca base del repo (créditos en reels/contable-consultas/fuentes.md y
+  reels/parrilla-comanda/fuentes.md).
