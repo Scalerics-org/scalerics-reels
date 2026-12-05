@@ -105,3 +105,47 @@ pareadas; criterio viejo +9,9). medir-sfx.py sobre el MP4: máximo sin voz -31,1
 Después del render solo cambió la cámara de la portada (rama VER=portada de tres.js): el MP4 sigue valiendo.
 Portada: `portada-src/fondo-limpio-0.05.png` con cámara propia (más alta, mirando abajo); el cachorro queda apenas arriba del
 texto (la "chica" de 3 líneas es grande); Silvana y Agustina en la mitad de arriba.
+
+## Corrección r1 (05-12)
+**Duración nueva: 43,93 s** (antes 51,17) · parte 1 0-19,61 · cartel 19,61-21,86 · parte 2 + cierre 21,86-43,93 = 22,07 s
+(50,2 %) · cierre Z 40,77-43,93 (3,16 s; "Comentá" en J-cut sobre la ficha verde, la tarjeta cae en "AVISAME").
+Planos (s): P1 0 · P1b 3,44 · P1i 4,75 · P2 5,45 (montaje) · P3 7,0 · P3b ~8,7 (el panel de cerca: Diego pega la ficha;
+"¡Divino!" en off con cabecera Silvana) · P4 ~10,3 · P4b ~12,4 ("¿Dónde?") · P5 · P5i ("Ese.", cola hacia Agustina) · P5b ·
+P5c (la pausa, push-in, rótulo con guía a la ficha gris) · P6 · P6i · P6b · cartel 19,61 · Q1 21,86 · Q1i ("Anotada.") · Q2 ·
+Q2i ("Cuatro lo buscaban." con el contador en 4) · Q2b · Q3 · Q3i · Q3b · Q4 (ya en la puerta) · Q4b · Q4c (0,36 s) · Q4i
+(push-in a la ficha, "Ese.", espejo de P5i) · Q4d · Q5 · Z. Los tiempos exactos salen de assets/tiempos3d.js.
+
+Arreglado (por ítem de los informes r1):
+- Duración (sonido 1, guion 1): don Alberto recortado también en la parte 1 (al1c), "Te anoto. Te aviso." (toma nueva
+  15-silvana-g), "¿Dónde?" (17-silvana-h; el "¡Qué bueno!" repetía disponible), "Anotada." (16-silvana-g; "Cargada."
+  repetía visitas, y se va el "te llega" borroso), Q1b fuera, Q2i más rápido, palier apretado, Q4 sin abrir la puerta (la
+  campanita todavía suena), Q5 más corto, cola final 0,22 s y la cola de s7 ×1,14. "¡Nos avisaron!" se mantiene.
+- Voces (sonido 2, 3, 6): rec() de procesar.sh ahora deja ~20-38 ms de silencio antes del arranque (silenceremove a
+  -50 dB con 60 ms + atrim 22 ms; antes empezaba en el ataque y el fundido se comía la "T" de "Te anoto", "Ese.", "Me
+  avisaste", "¡Divino!"). Todas las voces regeneradas. "¿El de Pocitos?": 3 tomas nuevas muy articuladas (12-g/h/i); el STT
+  sigue oyendo "el depósitos" en todas (son los mismos sonidos; con la s final). Elegí 12-g (la más separada: pausita
+  entre "de" y "Pocitos"), sin poder escucharla: QUEDA PARA OÍDO. "AVISAME": el STT escribe "avísame" (normaliza al tuteo);
+  el prompt pide a-vi-SA-me: QUEDA PARA OÍDO.
+- Arte alta 1 (Diego atraviesa el escritorio): Diego agachado más atrás (z 0,36, antes 0,62) y casi sin inclinarse.
+- Arte alta 2 (colas que apuntan arriba y titilan): la cola apunta a la boca y siempre para abajo (el objetivo nunca queda
+  arriba del borde de la burbuja); "Ese." con cola hacia Agustina.
+- Arte media: cuadro 0 con la cámara más atrás y Agustina más a la derecha (Silvana entera, monitor y post-its a la
+  izquierda, Agustina de perfil con el cachorro); el vinilo de la puerta arriba de las cabezas (1,86 m); el rótulo 63 arriba
+  (ya no tapa la caída); P5c con Silvana entera, push-in y guía a la ficha gris; ficha ALQUILA más grande (0,5 m) y plano del
+  panel de cerca (≥ 35 % del ancho); "Lo tienen 3" abajo con la guía al borde de la ficha; puerta con lente cerrada
+  (Agustina más grande); el post-it con pelusa entre los dedos de Diego; chat con "$ 38.000" y "acepta mascotas ✓" en
+  renglones separados, burbuja blanca, celular al 80 % del alto (~70 % del ancho); ALQUILADO en la mano de Diego hasta que lo
+  pega arriba a la derecha (no tapa POCITOS); "No coinciden: 59" a 54 px de canvas, "Aviso enviado ✓" con espacio, detalles a
+  46; Diego fuera del cierre; las fichas chicas ocultas en el plano del celular; monitor de Silvana con "Propiedades · en
+  cartera" (ya no "Correo · 214"); las burbujas del cartel lejos de "tarde…"; la cara de Agustina en Q3b menos girada.
+- Sonido: música de la parte 1 +4 dB, whooshes de corte +3 dB, riiip y pegado del post-it −4 dB (pisaban la cola de "Te
+  aviso.").
+- Portada: chica "Octubre." (una línea), fondo limpio nuevo con cámara propia (Silvana, Agustina de perfil y el cachorro
+  arriba del texto) y sin el celular parado (asomaba "10:…").
+- Pasadas: renders/prev/r1a-c, snapshots cada 0,5 s (renders/snap/r1p1), cuadros a los dos lados de cada corte sobre el MP4
+  (renders/cortes-final.png): "Que acepte perro" se encimaba con "Anotada." un instante → la burbuja se va antes; la ficha
+  asomaba arriba del celular al final de P3 → aparece con el plano del panel; Q4c de 0,22 s (plano corto) → 0,36 s.
+No arreglado: los textos de los post-its de relleno (decorado, ~14 px); P1 3,44 s (es el gancho); el cachorro de atrás en P6b.
+Render r1: 652 s (10,9 min; un render anterior de 498 s descartado por los dos defectos de arriba). Paso 10: -14,0 LUFS,
+true peak -7,1 dBTP, pico -5,8 dBFS. medir.py: voz − resto mínimo +7,7 LU (ventanas pareadas; criterio viejo +6,8).
+medir-sfx.py: máximo sin voz -31,0. check: 0 errores (warning: P1 3,44 s).

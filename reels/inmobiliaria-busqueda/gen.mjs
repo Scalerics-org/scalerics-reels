@@ -85,7 +85,7 @@ T.q3b = r2(T.visita + 0.46); T.a4 = r2(T.q3b + 0.06); T.ladra2 = r2(T.a4 + LEN.a
 // Q4 · jueves: Agustina ya en la puerta (sin abrirla); el mismo "¡Silvana! ¡Conseguí!"; "¿El de Pocitos?"; "Ese. Me avisaste vos."
 T.q4 = r2(T.ladra2 + 0.45); T.abre2 = r2(T.q4 - 1.0); T.a2b = r2(T.q4 + 0.08);
 T.q4b = r2(T.a2b + LEN.a2 + 0.04); T.s6 = r2(T.q4b + 0.12);
-T.q4c = r2(T.s6 + LEN.s6 + 0.08); T.senala2 = r2(T.q4c + 0.02); T.a5 = r2(T.q4c + 0.3); T.q4i = r2(T.a5 - 0.08); T.meAvisaste = r2(T.a5 + pausa("a5"));
+T.q4c = r2(T.s6 + LEN.s6 + 0.08); T.senala2 = r2(T.q4c + 0.02); T.a5 = r2(T.q4c + 0.44); T.q4i = r2(T.a5 - 0.08); T.meAvisaste = r2(T.a5 + pausa("a5"));   // (r1) Q4c 0,36 s (antes 0,22: plano corto)
 T.q4d = r2(T.meAvisaste - 0.06);   // contraplano de Agustina en "Me avisaste vos." (como P5b); Q4i: push-in a la ficha en "Ese." (como P5i)
 // Q5 · Diego pega el último post-it, "ALQUILADO", en la ficha: se prende en verde
 T.q5 = r2(T.a5 + LEN.a5 + 0.1); T.alq = r2(T.q5 + 0.4); T.verde = r2(T.q5 + 0.5); T.rotQ5 = r2(T.q5 + 0.6);
@@ -315,8 +315,8 @@ s("sfx/papel.wav", 0.02, 0, { techo: -44, dur: 0.5, fin: 0.2, hp: 1500 });
 voz("a1", T.a1);
 s("sfx/whoosh-short.mp3", T.p1b - 0.05, 0, { techo: -48 });
 voz("s1", T.s1);
-s("sfx/k-page-turn.wav", T.rip, 0, { techo: -38, dur: 0.4, fin: 0.12 });
-toque(T.pega, -36);
+s("sfx/k-page-turn.wav", T.rip, 0, { techo: -42, dur: 0.4, fin: 0.12 });
+toque(T.pega, -40);   // (r1) -4 dB: pisaban la cola de "Te aviso."
 s("sfx/whoosh-short.mp3", T.p1i - 0.05, 0, { techo: -46 });
 // P2 · el montaje: un tic por mes, un pop bajito por post-it, el que cae
 s("sfx/whoosh.mp3", T.p2 - 0.1, 0, { techo: -42 });

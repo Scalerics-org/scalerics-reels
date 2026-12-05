@@ -1190,7 +1190,7 @@ function renderAt(tIn) {
   // los post-its del marco: los de octubre en la parte 1; los del montaje aparecen con pop; en la parte 2, ninguno
   for (const [g, desde] of PIT) { g.visible = p1 && (desde < 0 || t >= desde); if (g.visible && desde >= 0) g.scale.setScalar(lerp(1.5, 1, eo(sg(t, desde, desde + 0.12)))); }
   // la ficha protagonista: aparece cuando Diego la pega (P3b); se apaga a gris (P5c); en la parte 2, prendida con ALQUILADO
-  fichaPro.visible = (p1 && t >= T.pin - 0.3) || (!p1 && t >= T.q2b);
+  fichaPro.visible = (p1 && t >= Math.max(T.pin - 0.3, T.p3b)) || (!p1 && t >= T.q2b);   // (r1) no asoma en el plano del celular
   if (fichaPro.visible) {
     dibujarFicha(p1 ? (t >= T.gris ? "gris" : "verde") : t >= T.alq ? "alquilada" : "verde");
     const u = p1 ? sube2(t, T.pin - 0.3, T.pin) : 1; fichaPro.position.z = 0.04 + 0.22 * (1 - u); fichaPro.rotation.z = 0.05 * (1 - u);
@@ -1325,7 +1325,7 @@ function tarjetas(t, pa) {
   // ---- parte 2 ----
   if (pa === "Q1" && vivo(T.a1b, LEN.a1c)) hablar(GL.a1c, agustina, ent(T.a1b - 0.04), 2, -60, 300);
   if (pa === "Q1i") {
-    if (vivo(T.a1b, LEN.a1c)) ponerGlobo(GL.a1c, 540, 1700, 1, null, 2);
+    if (vivo(T.a1b, LEN.a1c, T.s4 - 0.04)) ponerGlobo(GL.a1c, 540, 1700, 1, null, 2);   // (r1) no se encima con "Anotada."
     if (t >= T.rotQ1 && t < T.s4 - 0.05 && !vivo(T.a1b, LEN.a1c)) ponerGlobo(ROT.q1, 540, 1740, ent(T.rotQ1), null, 3);
     if (vivo(T.s4, LEN.s4)) ponerGlobo(GL.s4a, 540, 1700, ent(T.s4 - 0.04), null, 2);
   }
