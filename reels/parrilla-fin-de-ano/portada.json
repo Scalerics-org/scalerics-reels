@@ -1,0 +1,16 @@
+{
+ "t": 14.0,
+ "chica": "Reservaron 30. Vinieron 18.",
+ "grande": "¿Hacés precio?",
+ "sello": "PARRILLAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.12,
+ "foco": "12%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "Fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 14.0 renders/prev/por && cp renders/prev/por/t-014.00-0.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs (CAM_PORTADA en tres.js: alta y en diagonal desde el lado de la punta vacía: los 18 arriba a la izquierda y las 12 sillas vacías con sus platos en el medio, por encima del texto) (r1)",
+ "sello_top": "880px",
+ "escala_grande": 1.08
+}

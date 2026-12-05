@@ -1,0 +1,52 @@
+[sin narrador Orus: el chiste va en burbujas, en "Después te confirmo." que vuelve tres veces y en el número de la pizarra de tiza que se achica (30 → 28 → 18); los objetos del dolor son la mesa larga con 30 cubiertos y 12 sillas vacías y el cajón de asado para 30; la solución va en la interfaz recreada (link de reserva con seña en el celular de Leandro, confirmaciones de cada invitado con su plato, confirmación automática del día antes, panel "Grupos de diciembre" en la tablet de Raúl); voces por archivo en partes/*.txt · objetivo 44,4 s: parte 1 0,0-19,8 · cartel 19,8-22,1 · parte 2 22,1-40,9 · cierre 40,9-44,4 (parte 2 + cierre = 22,3 s, 50,2 %)]
+[parte 1 · el problema · 0,0-19,8 s · la parrilla de Raúl, diciembre]
+[0,0-5,6 · P1 · cuadro 0: arriba, gigante, "PARRILLAS" y el chip "Lunes 7, 11:00." · la parrilla de día, sillas arriba de las mesas, el brasero apagado · Leandro (saco gris, camisa crema, credencial colgando sin logo) apoyado en el mostrador, contento · Raúl detrás, tiza en la mano, al lado de la pizarra · burbuja de Leandro ya asomando]
+LEANDRO: Raúl, la cena de fin de año. Somos treinta.
+LEANDRO: Después te confirmo.
+[contraplano corto de Raúl, cejas arriba]
+RAUL: ¿Y la seña?
+[Leandro abre los brazos, ofendido de mentira, sonrisa grande]
+LEANDRO: ¡Raúl! ¡Somos de confianza!
+[Raúl se encoge de hombros y escribe en la pizarra: "SÁB 19 · FIN DE AÑO · 30" · rótulo chico: "Seña: no"]
+[5,6-8,4 · P2 · montaje mudo, dos golpes · (a) el celular de Raúl en el mostrador, dos burbujas mudas que entran: "¿Tenés lugar para 8 el sábado 19?" → Raúl escribe "Ese día estoy lleno" · "¿Y para 6?" → "Lleno, disculpá" · rótulo: "Le dijo que no a 2 grupos (14 personas)" · (b) cae en el mostrador el cajón de la carnicería, lleno de tiras de asado · rótulo con guía: "Asado para 30: 15 kg" · Fabián, al fondo, junta las mesas en una mesa larga y pone 30 cubiertos (corte rápido, cubiertos en cascada)]
+[8,4-11,6 · P3 · chip "Jueves 17." · el celular de Raúl apoyado en la pizarra, burbujas de Leandro que caen de a una (sin voz, pop): "Raúl, capaz somos 28" · "Ah, hay vegetarianos" · "No sé cuántos" · "Después te confirmo" · Fabián, con el trapo, borra el 30 de la pizarra y queda con la tiza en el aire]
+FABIAN: ¿Cuántos son?
+[Raúl mira el celular, después el cajón de asado · seco]
+RAUL: Entre veintiocho y vegetarianos.
+[11,6-16,4 · P4 · chip "Sábado 19, 21:30." · plano general desde la cabecera: la mesa larga con 30 cubiertos, copas y paneras, el brasero a pleno al fondo · campanita: entra Leandro y detrás la gente de la empresa, de a uno; un contador chico sobre las cabezas: 1, 2, 3… se frena en 18 · se sientan todos en una punta; la otra punta, 12 sillas vacías con sus cubiertos · rótulo: "30 cubiertos · 18 personas"]
+[Leandro se acerca a la parrilla, cómplice, codo en el mostrador]
+LEANDRO: Raúl, somos muchos. ¿Hacés precio?
+[pausa · Raúl mira por encima del hombro de Leandro: las 12 sillas vacías · primer plano de Raúl, seco]
+RAUL: Muchos eran el lunes.
+[después del remate, nunca encima: rótulos en rojo apagado, de a uno: "12 lugares vacíos: 12 × $ 1.500 = $ 18.000" · "Asado para 30: sobraron 7,5 kg"]
+[16,4-19,8 · P5 · remate del remate · chip "Sábado, 0:40." · Leandro sale con el saco al hombro, feliz, saludando desde la puerta]
+LEANDRO: ¡El año que viene, cuarenta! Después te confirmo.
+[campanita · Fabián va a la pizarra y escribe "2027 · FIN DE AÑO · 40" · Raúl, sin darse vuelta, dando vuelta el asado que sobró]
+RAUL: Poné dieciocho.
+[Fabián tacha el 40 y escribe 18 · stinger]
+NARRADOR: Una reserva con seña más tarde.
+[cartel · 19,8-22,1 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una reserva" / "con seña" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · 22,1-40,9 s]
+[22,1-26,6 · Q1 · chip "Lunes 7, 11:00." · el MISMO encuadre del cuadro 0 (callback) · el mismo audio de Leandro · Raúl, en vez de la tiza, toca su celular]
+LEANDRO: Raúl, la cena de fin de año. Somos treinta.
+RAUL: Te mando el link.
+[inserto del celular de Leandro (≥ 60 %): "Parrilla Raúl · Cena de grupo" · "Sábado 19 · 21:30 · 30 personas" · "Menú $ 1.500 por persona" · "Seña para reservar: $ 9.000" · botón "Pagar seña" → "Seña paga ✓ · Sábado 19 reservado" · rótulo: "La fecha se reserva con seña"]
+LEANDRO: Después te confirmo.
+[Raúl, media sonrisa, sin levantar la vista del celular]
+RAUL: Confirma cada uno.
+[26,6-30,4 · Q2 · el link que Leandro reenvía a su gente: celulares de oficina que se prenden, cada uno con "Cena de fin de año · ¿Venís?" · las respuestas caen en cascada en la tablet de Raúl: "Lucía · va ✓ · asado" · "Martín · va ✓ · vegetariano" · "Rodrigo · no va" · "Paola · va ✓ · asado" · arriba, el contador: "Confirmados: 18 · no van: 12 · vegetarianos: 3" · rótulo: "Cada invitado confirma y elige su plato" · chip "Jueves 17." · Fabián en la pizarra con la tiza (el mismo audio de la parte 1)]
+FABIAN: ¿Cuántos son?
+RAUL: Dieciocho. Tres vegetarianos.
+[Fabián escribe "18 · 3 VEG." de una]
+[30,4-33,9 · Q3 · chip "Viernes 18, 12:00." · sin voz · la tablet a casi toda la pantalla, panel "Grupos de diciembre": "Sáb 19 · Fin de año de Leandro · 18 ✓ · seña ✓" · sale solo el aviso "Mañana 21:30 · número final: 18 ✓" (tilde verde) · debajo, "Cocina: 15 asado · 3 parrillada de verduras" → "Asado a pedir: 7,5 kg" · "Lugares libres el sábado: 12" → entran "Grupo de 8 · seña ✓" y "Grupo de 4 · seña ✓" · arriba: "Sábado 19: 30 lugares vendidos ✓" · rótulo: "El día antes, el número final: a la cocina y al salón"]
+[33,9-37,2 · Q4 · chip "Sábado 19, 21:30." · el encuadre de P4: la mesa de Leandro es justo para 18 y al lado una mesa de 8 y otra de 4, llenas · campanita · Leandro entra con su gente, feliz]
+LEANDRO: ¡Raúl! ¡Somos dieciocho!
+[Raúl, con la pinza, sin levantar la vista de la parrilla, media sonrisa]
+RAUL: Ya sé.
+[rótulos verdes, de a uno: "18 cubiertos · 18 personas ✓" · "Asado comprado: para 18"]
+[37,2-40,9 · Q5 · chip "Sábado, 0:40." · el encuadre de P5: Leandro en la puerta con el saco al hombro (el mismo audio)]
+LEANDRO: ¡El año que viene, cuarenta! Después te confirmo.
+[Raúl toca su celular · el celular de Leandro vibra en su mano · inserto: "Cena de fin de año 2027 · reservá tu fecha" · Leandro mira el celular, mira a Raúl · Fabián se ríe, apoyado en la pizarra que dice "18 · 3 VEG."]
+RAUL: Ya te llegó el link.
+[cierre · 40,9-44,4 · Raúl a cámara detrás de la parrilla, la pinza en la mano, la tablet con "Grupos de diciembre" apoyada atrás · tarjeta debajo de la cara desde "Comentá": "Comentá" / "GRUPOS" (en el recuadro verde de selección) / "y te mando cómo funciona para tu parrilla" · el último 1,5 s, abajo, chico: "Reservas de grupo con seña y confirmación de cada invitado" / "scalerics.com" en verde]
+RAUL: Comentá GRUPOS y te mando cómo funciona para tu parrilla.
