@@ -48,7 +48,7 @@ T.p3b = r2(T.v04 + LEN.v04 + 0.08); T.v05 = r2(T.p3b + 0.12);
 // (el contador se frena en 18); el rótulo "30 cubiertos · 18 personas" · P4b Leandro y Raúl: "¿Hacés precio?" · P4c por
 // encima del hombro de Leandro: las 12 sillas vacías (la pausa) · P4d "Muchos eran el lunes." y, después, los rótulos rojos
 T.p4 = r2(T.v05 + LEN.v05 + 0.22); T.campana = r2(T.p4 + 0.05);
-T.cuenta = [r2(T.p4 + 0.25), r2(T.p4 + 0.25 + 17 * 0.065)]; T.rot30 = r2(T.cuenta[1] - 0.1);
+T.cuenta = [r2(T.p4 + 0.25), r2(T.p4 + 0.25 + 17 * 0.065)]; T.rot30 = r2(T.cuenta[1] + 0.02);   // (r3) el rótulo entra con el contador ya en 18
 T.p4b = r2(T.rot30 + 0.9); T.v06 = r2(T.p4b + 0.12);
 T.p4c = r2(T.v06 + LEN.v06 + 0.08); T.p4d = r2(T.p4c + 0.75); T.v07 = r2(T.p4d + 0.12);
 T.rotV1 = r2(T.v07 + LEN.v07 + 0.12); T.rotV2 = r2(T.rotV1 + 0.4);
@@ -397,8 +397,8 @@ voz("v08", T.v08_b, -1);
 whoosh(T.q5b - 0.04, -48);
 toque(T.toqueR, -38);
 voz("v16", T.v16, -1);
-s("sfx/vibra.wav", T.vibra, 0, { techo: -36, dur: 0.6, fin: 0.1 }); s("sfx/notification.mp3", T.vibra + 0.1, 0, { techo: -38, dur: 0.35, fin: 0.12 });
-pop(T.msg, -41);
+s("sfx/vibra.wav", T.vibra, 0, { techo: -41, dur: 0.6, fin: 0.1 }); s("sfx/notification.mp3", T.vibra + 0.1, 0, { techo: -42, dur: 0.35, fin: 0.12 });
+pop(T.msg, -46);
 // C · whoosh al primer plano, pop en GRUPOS, la línea chica
 whoosh(T.c - 0.06, -44);
 voz("v17", T.v17, -1);

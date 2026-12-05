@@ -767,16 +767,22 @@ function dibujarQ1(x, W, H, t) {
   if (!pagina) {
     avatar(x, { fondo: G_, tinta: NV, ini: "R" }, 80, 92, 46);
     x.fillStyle = CR_; x.font = F(900, 56); x.fillText("Parrilla Raúl", 150, 92);
-    if (t >= T.link - 0.3) { x.fillStyle = "#ffffff"; x.strokeStyle = NV3; x.lineWidth = 4; x.beginPath(); x.roundRect(30, 240, W - 140, 120, 30); x.fill(); x.stroke();
-    x.fillStyle = NV; x.font = F(800, 46); x.fillText("Te mando el link", 62, 300); }
+    // (r3) el mensaje de Leandro (enviado, a la derecha) entra con su voz; después la respuesta de Raúl y el link
+    const msg = (a, y, txt, der) => { if (t < a) return; const k = eo(sg(t, a, a + 0.18)); x.save(); x.globalAlpha = k; x.translate(0, (1 - k) * 30);
+      x.font = F(800, 42); const w = Math.min(W - 60, x.measureText(txt).width + 60), X = der ? W - 30 - w : 30;
+      x.fillStyle = der ? "#d9f2c6" : "#ffffff"; x.strokeStyle = der ? GD_ : NV3; x.lineWidth = 4; x.beginPath(); x.roundRect(X, y, w, 104, 30); x.fill(); x.stroke();
+      x.fillStyle = NV; x.fillText(txt, X + 32, y + 54); x.restore(); };
+    msg(T.q1i - 0.2, 220, "Raúl, somos 30", true);
+    msg(T.q1i + 0.5, 340, "Después te confirmo…", true);
+    msg(T.link - 0.3, 470, "Te mando el link", false);
     if (t >= T.link) {
       const s = 0.85 + 0.15 * bk(sg(t, T.link, T.link + 0.2));
-      x.save(); x.translate(W / 2, 560); x.scale(s, s); x.translate(-W / 2, -560);
-      x.fillStyle = "#ffffff"; x.strokeStyle = GD_; x.lineWidth = 8; x.beginPath(); x.roundRect(30, 400, W - 100, 320, 30); x.fill(); x.stroke();
-      x.fillStyle = G_; x.fillRect(38, 408, 22, 304);
-      x.fillStyle = NV; x.font = F(900, 58); x.fillText("Cena de grupo", 90, 480);
-      x.fillStyle = "#4a5568"; x.font = F(800, 44); x.fillText("Sábado 19 · 21:30", 90, 560);
-      x.fillStyle = GD_; x.font = F(900, 48); x.fillText("Reservar  →", 90, 650);
+      x.save(); x.translate(W / 2, 760); x.scale(s, s); x.translate(-W / 2, -760);
+      x.fillStyle = "#ffffff"; x.strokeStyle = GD_; x.lineWidth = 8; x.beginPath(); x.roundRect(30, 600, W - 100, 320, 30); x.fill(); x.stroke();
+      x.fillStyle = G_; x.fillRect(38, 608, 22, 304);
+      x.fillStyle = NV; x.font = F(900, 58); x.fillText("Cena de grupo", 90, 680);
+      x.fillStyle = "#4a5568"; x.font = F(800, 44); x.fillText("Sábado 19 · 21:30", 90, 760);
+      x.fillStyle = GD_; x.font = F(900, 48); x.fillText("Reservar  →", 90, 850);
       x.restore();
     }
     return;

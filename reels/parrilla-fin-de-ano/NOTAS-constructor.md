@@ -163,3 +163,15 @@ Q5 40,29 · Q5b 42,83 · Q5c 44,15 · C 45,35. La parte 1 no cambió.
   completos de P4c y del borde del cierre. P4c sin placa de techo, la franja verde del cierre ya no asoma, chat de Q1i vacío
   hasta "Te mando el link.". Queda: la tarjeta "Mensajes · Raúl" de P2 arranca vacía 1-2 cuadros (como antes) y en P4c asoma
   un filete verde de 1-2 px en la esquina de arriba a la derecha.
+
+## Retoque r3 (arte r3, M-r3-1)
+48,70 s · parte 1 0-20,55 · cartel 20,55-23,25 · parte 2 23,25-45,47 · cierre 45,47-48,70 (desde P4b todo +0,12 s).
+- Q1i: el chat ya no está vacío. "Raúl, somos 30" (el mensaje que mandó Leandro, verde a la derecha) está desde el primer
+  cuadro del celular, "Después te confirmo…" entra 0,5 s después (con la voz), y después "Te mando el link" de Raúl y la
+  tarjeta del link como en r2 (todo más abajo en la pantalla).
+- P4: el rótulo "30 cubiertos / 18 personas" entra cuando el contador ya marca 18 (T.rot30 = fin de la cuenta + 0,02).
+- Mezcla: con el corrimiento, el pop del aviso de Q5c y la vibración quedaban pegados al final de "Ya te llegó el link." →
+  pop -46, vibración -41, notificación -42. Voz-resto mínimo +6,8 LU.
+- No hecho: el filete verde de P4c (1-2 px en la esquina; no se tocó el plano).
+- Render r3: 1864 s (~31 min). Final 48,70 s, -14,0 LUFS, pico -2,7 dBFS, tramos sin voz máximo -31,0 (sobre el mp4).
+  Revisado a 30 fps en el MP4: 24,5-27,5 (Q1i) y 12,2-14,4 (P4).
