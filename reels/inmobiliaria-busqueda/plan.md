@@ -14,7 +14,7 @@ Cuando entre, te llega."**); el mismo audio de don Alberto → al cargar la prop
 búsquedas" y los avisos salen solos (**"Cuatro lo buscaban. Ya les llegó."**); a Agustina le llega el WhatsApp con
 fotos y "Quiero visitarla" (**"¡Nos avisaron!"**, al cachorro); jueves: **"¡Silvana! ¡Conseguí!"** / **"¿El de
 Pocitos?"** / **"Ese. Me avisaste vos."**; Diego usa el último post-it para pegar "ALQUILADO" en la ficha. Cierre:
-Silvana a cámara, **"Comentá AVISO y te mando cómo funciona para tu inmobiliaria."**
+Silvana a cámara, **"Comentá AVISAME y te mando cómo funciona para tu inmobiliaria."**
 
 - **Producto: CRM de interesados con coincidencias** (sistema a medida / CRM). Cada búsqueda queda cargada (zona,
   dormitorios, precio máximo, garantía, mascota); al cargar una propiedad nueva el sistema cruza y muestra a qué
@@ -34,8 +34,8 @@ Silvana a cámara, **"Comentá AVISO y te mando cómo funciona para tu inmobilia
   bajar del 50 %. **Nunca tocar** la pausita antes de "Ese." (mín. 0,6 s con el dedo señalando), la pausa después de
   "Me avisó otra inmobiliaria." (mín. 0,6 s) ni la de "Ese. Me avisaste vos." (mín. 0,4 s entre "Ese." y "Me avisaste").
 - **Ninguna escena fija de más de 3 s:** dentro de cada beat hay un corte o un cambio fuerte (ver columna Cámara).
-- **Quién dice "Comentá AVISO": Silvana**, a cámara (de dueña a dueño). AVISO en pantalla, en la voz y en la primera
-  línea de `descripcion.txt` (por qué AVISO y no BUSCO: `ganchos.md`).
+- **Quién dice "Comentá AVISAME": Silvana**, a cámara (de dueña a dueño). AVISAME en pantalla, en la voz y en la primera
+  línea de `descripcion.txt` (AVISAME por decisión del coordinador: AVISO lo usa otro reel del día; ver `ganchos.md`).
 - **Nadie queda mal parado:** Agustina es simpática y no reprocha nada (está feliz y ni se da cuenta); Silvana anotó y
   quiso avisar ("¡AVISAR!" subrayado dos veces): el post-it se perdió entre 63; don Alberto hace lo que hace cualquier
   propietario; la otra inmobiliaria hizo bien su trabajo y no se nombra. El chiste es contra el post-it.
@@ -84,9 +84,9 @@ avisás?" · 02 silvana "Te anoto. Apenas entre algo, te aviso." · 03 alberto "
 dormitorios, acepta perro." · 04 silvana "¡Divino!" · 05 agustina "¡Silvana! ¡Conseguí!" · 06 silvana "¡Qué bueno!
 ¿Dónde?" · 07 agustina "Ese. Me avisó otra inmobiliaria." · 08 diego "Silvana. Se te cayó esto." · 09 silvana
 "Cargada. Cuando entre, te llega." · 10 silvana "Cuatro lo buscaban. Ya les llegó." · 11 agustina "¡Nos avisaron!" · 12
-silvana "¿El de Pocitos?" · 13 agustina "Ese. Me avisaste vos." · 14 silvana "Comentá AVISO y te mando cómo funciona
+silvana "¿El de Pocitos?" · 13 agustina "Ese. Me avisaste vos." · 14 silvana "Comentá AVISAME y te mando cómo funciona
 para tu inmobiliaria." · Q1, Q2 y Q4 reusan 01, 03 y 05. Ojo de oído: "Pocitos" (no "poquitos"), "avisás" con acento
-final, "AVISO" claro (que no salga "a viso" ni "aviso" pegado a "Comentá": coma o pausa corta "Comentá, AVISO").
+final, "AVISAME" claro (a-vi-SA-me, que no salga pegado a "Comentá": coma o pausa corta "Comentá, AVISAME").
 
 ## Qué se reutiliza y qué es nuevo
 **Base: copiar `reels/inmobiliaria-alquileres`** (el proyecto más nuevo de la serie: `assets/tres.js`,
@@ -132,7 +132,7 @@ final, "AVISO" claro (que no salga "a viso" ni "aviso" pegado a "Comentá": coma
 | Q3 | 32,00-35,00 | 3,0 | Chip "Lunes, 10:02." · el palier 3B: Agustina sale con el cachorro con correa · vibra · inserto ≥ 65 %: `chatAviso` "Silvana Propiedades" · "Hola, Agustina. Entró uno como buscás:" · tarjeta con 3 fotos (living con ventana, dormitorio, balcón) · "Pocitos · 2 dorm. · $ 38.000 · acepta mascotas ✓" · botón verde "Quiero visitarla" · el pulgar toca → "Visita: martes 18:00 con Diego ✓" · "¡Nos avisaron!" al cachorro, que se para contra su pierna y ladra contento · rótulo: "El aviso le llega solo, con fotos y para agendar" | palier `PA`, Agustina, cachorro con correa, celular | plano medio de Agustina (0,6 s); zambullida al celular; a los 34,0 s vuelve a ella y el cachorro | `puerta-abre`/`k-metal-click`, `notification`, `click-soft` (botón), `ding` (visita), ladrido |
 | Q4 | 35,00-38,60 | 3,6 | Chip "Jueves." · el encuadre de P4: la puerta, la campanita, Agustina entra con el cachorro · el mismo audio 05 "¡Silvana! ¡Conseguí!" · Silvana, tranquila, ya sabiendo: "¿El de Pocitos?" · Agustina señala la ficha del panel, el MISMO gesto de P5 · "Ese. Me avisaste vos." (la burbuja en el MISMO lugar y tamaño que "Me avisó otra inmobiliaria.") | puerta, campanita, Agustina, cachorro, Silvana, ficha | plano general hacia la puerta (1,2 s); corte a Silvana de frente; plano de las dos con la ficha al fondo en "Ese." | campanita, `paso-*` ×2, `pop` suave en la burbuja |
 | Q5 | 38,60-40,00 | 1,4 | Sin voz · Diego arranca el último post-it del taco, escribe "ALQUILADO" y lo pega en diagonal sobre la ficha, que se prende en verde (pop) · rótulos: "Comisión de este alquiler: $ 38.000 ✓" (verde) y abajo, chico: "Búsquedas activas: 63 · coincidencias avisadas esta semana: 11" · Diego tira el taco vacío al cajón | Diego, post-it ALQUILADO, ficha, taco | push-in a la ficha (≥ 50 % del cuadro) | riiip del post-it, `pop` + `cero`/`ding` en el verde, cajón (`k-creak` corto) |
-| Z | 40,00-43,60 | 3,6 | Silvana a cámara, la ficha ALQUILADO en verde atrás · tarjeta "Comentá" / "AVISO" (recuadro verde de selección) / "y te mando cómo funciona para tu inmobiliaria" desde "Comentá" · último 1,5 s, abajo, chico (≥ 36 px): "Cada búsqueda cargada y el aviso solo cuando entra la propiedad" / "scalerics.com" verde | Silvana, panel de fichas | plano medio fijo con push-in mínimo | `pop` en la tarjeta; la música cierra |
+| Z | 40,00-43,60 | 3,6 | Silvana a cámara, la ficha ALQUILADO en verde atrás · tarjeta "Comentá" / "AVISAME" (recuadro verde de selección) / "y te mando cómo funciona para tu inmobiliaria" desde "Comentá" · último 1,5 s, abajo, chico (≥ 36 px): "Cada búsqueda cargada y el aviso solo cuando entra la propiedad" / "scalerics.com" verde | Silvana, panel de fichas | plano medio fijo con push-in mínimo | `pop` en la tarjeta; la música cierra |
 
 ## Interfaz de la solución: números coherentes
 - Búsqueda de Agustina (octubre): Pocitos o Punta Carretas · 2 dormitorios · hasta $ 40.000 · garantía: sí · mascota:

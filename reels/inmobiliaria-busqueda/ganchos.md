@@ -71,3 +71,6 @@ inmobiliaria"), el post-it ("¡AVISAR!") y el callback ("Me avisaste vos"). "Com
 que el que mira ya oyó cinco veces, y además nombra lo que hace el producto (avisa solo). BUSCO es la palabra del
 interesado, no la del dueño que comenta. Si el coordinador prefiere BUSCO, solo cambian la última línea, la tarjeta y la
 primera línea de `descripcion.txt`.
+
+## Cambio del coordinador (05-12)
+La palabra final es **AVISAME** (no AVISO: otro reel del mismo día usa AVISO). "Comentá AVISAME y te mando cómo funciona para tu inmobiliaria."

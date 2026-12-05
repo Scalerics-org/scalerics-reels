@@ -36,5 +36,5 @@ SILVANA: ¿El de Pocitos?
 [Agustina señala la ficha de la vidriera, el mismo gesto de P4]
 AGUSTINA: Ese. Me avisaste vos.
 [38,60-40,00 · Q5 · sin voz · Diego despega el ÚLTIMO post-it del taco, escribe "ALQUILADO" y lo pega en diagonal sobre la ficha de la vidriera, que se prende en verde (pop) · rótulos: "Comisión de este alquiler: $ 38.000 ✓" (verde) y "Búsquedas activas: 63 · coincidencias avisadas esta semana: 11" · Diego tira el taco vacío al cajón]
-[40,00-43,60 · cierre · Silvana a cámara, la vidriera con la ficha ALQUILADO atrás · tarjeta "Comentá" / "AVISO" (en el recuadro verde de selección) / "y te mando cómo funciona para tu inmobiliaria" desde "Comentá" · el último 1,5 s, abajo, chico: "Cada búsqueda cargada y el aviso solo cuando entra la propiedad" / "scalerics.com" en verde]
-SILVANA: Comentá AVISO y te mando cómo funciona para tu inmobiliaria.
+[40,00-43,60 · cierre · Silvana a cámara, la vidriera con la ficha ALQUILADO atrás · tarjeta "Comentá" / "AVISAME" (en el recuadro verde de selección) / "y te mando cómo funciona para tu inmobiliaria" desde "Comentá" · el último 1,5 s, abajo, chico: "Cada búsqueda cargada y el aviso solo cuando entra la propiedad" / "scalerics.com" en verde]
+SILVANA: Comentá AVISAME y te mando cómo funciona para tu inmobiliaria.
