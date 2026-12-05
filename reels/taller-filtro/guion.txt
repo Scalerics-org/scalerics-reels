@@ -1,0 +1,48 @@
+[sin narrador Orus: el chiste va en burbujas (remate "¡Qué surtido tenés, Óscar!" / pausa / "De cajas." y remate del remate: Óscar vuelve a poner la caja vacía en el estante, "Dejala. Que se vea que hay."), la caja del filtro que no pesa nada, la pared de cajas huecas que suenan a cartón, el aceite ya en el balde, el reloj de pared y la moto de Maxi; la solución va en la interfaz recreada (la orden del turno con el filtro reservado desde el lunes, el stock que se descuenta solo con el pedido al proveedor armado y un botón, el panel de turnos de mañana con el repuesto de cada uno, el panel de stock); voces por archivo en partes/*.txt · total estimado ~45,2 s · parte 1 0-19,6 · cartel 19,6-21,8 · parte 2 21,8-42,2 · cierre 42,2-45,2 (parte 2 + cierre = 23,4 s, 52 %)]
+[parte 1 · el problema · "Mecánica Óscar" (el taller de taller-presupuestos, taller-esta-pronto, taller-service y taller-garantia) · el auto de Walter · martes 15/12/2026]
+[0-3,6 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba y el chip "Martes, 8:00." · el hatchback blanco de Walter (SBC 4127) ARRIBA del elevador, Óscar debajo con el filtro viejo y sucio en la mano · el aceite negro cae en un hilo al balde · atrás, contra la pared, la estantería de repuestos: una pared de cajas crema iguales con etiqueta · Walter sentado en la silla de plástico, con la llave y el celular]
+WALTER: Son veinte minutos, ¿no?
+ÓSCAR: Veinte. Maxi, alcanzame un filtro.
+[3,6-7,4 · P2 · Maxi en la estantería saca la caja "FILTRO DE ACEITE": sube demasiado rápido, no pesa nada · la sacude: nada · la abre y la da vuelta]
+MAXI: Jefe… está vacía.
+[contraplano: Óscar asoma la cabeza por debajo del auto, sin creerlo]
+ÓSCAR: Imposible. De esos siempre hay.
+[Maxi golpea con los nudillos las cajas de al lado, una por una, "PASTILLAS", "CORREA", "FILTRO DE AIRE": toc, toc, toc, cartón hueco · rótulo rojo apagado con guía a la estantería (1,3 s): "46 cajas en el estante · cuántas con algo adentro: nadie sabe"]
+[7,4-9,6 · P3 · Óscar mira el balde: inserto ≥ 50 % del aceite viejo en el balde y el cárter abierto · rótulo rojo apagado: "El aceite ya está afuera. El auto no baja." · Óscar, sin levantar la voz]
+ÓSCAR: Maxi. La moto.
+[Maxi ya está agarrando el casco del gancho]
+[9,6-13,6 · P4 · montaje · la moto de Maxi (genérica, navy) sale por el portón (chip "8:20.") · el reloj de pared del taller gira · el auto sigue arriba, el elevador ocupado · contador rojo apagado con guía al elevador: "Elevador parado: 0:00 → 1:30" · Walter en la silla, mate terminado, mira el reloj]
+WALTER: Óscar, ¿ya van los veinte?
+[en el portón toca bocina un sedán: el turno de las 9:30 · rótulo: "Turno de las 9:30 → 10:00 · y se corre todo el día"]
+[13,6-16,6 · P5 · remate · chip "9:50." · Maxi entra con el casco puesto y una bolsita de nylon · rótulo con guía a la bolsita (1,3 s): "Filtro de apuro: $ 690 · al proveedor: $ 420" · Óscar lo pone · chip "9:55." · el auto ya abajo, Walter con la llave, se despide y mira la pared de cajas, admirado, de buena fe]
+WALTER: ¡Qué surtido tenés, Óscar!
+[pausa de ~0,6 s · la música baja · primer plano de Óscar, seco, con la pared de cajas detrás]
+ÓSCAR: De cajas.
+[16,6-19,6 · P6 · remate del remate · Maxi va hacia el tacho con la caja vacía del filtro · Óscar se la saca de la mano y la vuelve a poner en el estante, en su lugar, prolijo, con la etiqueta para afuera]
+ÓSCAR: Dejala. Que se vea que hay.
+[Maxi mira la caja, mira a Óscar · stinger]
+NARRADOR: Un sistema más tarde.
+[cartel · 19,6-21,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "más tarde…" (nunca "Scalerics") · audio reusado de reels/ya-lo-cargo/assets/voice/narrador.wav (Rasalgethi)]
+[parte 2 · la solución · el mismo taller, el mismo martes]
+[21,8-27,0 · Q1 · el mismo encuadre del cuadro 0, chip "Martes, 8:00." · el auto arriba, el aceite al balde · los mismos audios de P1]
+WALTER: Son veinte minutos, ¿no?
+ÓSCAR: Veinte. Maxi, alcanzame un filtro.
+[Maxi saca la misma caja: ahora PESA (le baja la mano) · en la caja, una etiqueta blanca: "Reservado · SBC 4127 · Walter" · inserto ≥ 60 % de la tablet del banco: "Turno · martes 8:00 · SBC 4127 · Walter · Cambio de aceite y filtro" · "Filtro de aceite: reservado ✓ (desde el lunes 18:10)" · rótulo: "Al agendar el turno, el repuesto queda apartado"]
+MAXI: Jefe… está llena.
+ÓSCAR: De esos siempre hay.
+[27,0-31,4 · Q2 · Maxi toca "Usado en la orden 1.530" en la tablet · push-in ≥ 70 %: "Filtro de aceite · en estante: 4 → 3 · mínimo: 3" · entra el aviso (ámbar, no rojo): "Llegó al mínimo" · debajo, solo, el pedido armado: "Pedido al proveedor · Filtro de aceite × 10 · $ 420 c/u · $ 4.200" con el botón verde "Enviar"]
+MAXI: Jefe, quedan tres.
+[Óscar, sin dejar el trapo, toca "Enviar" con un dedo → "Enviado ✓ · llega el jueves 17/12" · rótulo: "Se descuenta solo y el pedido ya está armado"]
+ÓSCAR: Ya está pedido.
+[31,4-35,0 · Q3 · sin voz · la tablet en el atril del banco: panel "Turnos de mañana · repuestos" · "8:00 · SAF 2290 · Pastillas de freno ✓ en estante" · "9:30 · SCD 7315 · Correa de distribución: no había → pedida el lunes ✓ · llega mañana 7:30" · "11:00 · SBA 5518 · Filtro de aire ✓ en estante" · abajo, el número que mejora, en verde: "Comprado de apuro este mes: $ 0" · rótulo: "Antes de levantar el auto, ya sabés si está" · la cámara pasa por el gancho: el casco de Maxi colgado, la moto quieta en la vereda]
+[35,0-39,8 · Q4 · callback del remate · chip "8:20." · el auto ya abajo, Walter recibe la llave, sorprendido]
+WALTER: ¿Ya? ¡Veinte minutos!
+ÓSCAR: Veinte.
+[Walter mira la pared de cajas, el mismo gesto de P5 · el mismo audio]
+WALTER: ¡Qué surtido tenés, Óscar!
+[primer plano de Óscar, el mismo encuadre de "De cajas.", ahora con media sonrisa]
+ÓSCAR: Y con algo adentro.
+[39,8-42,2 · Q5 · callback del remate del remate · Maxi aplasta la última caja vacía y la tira al tacho; Óscar no lo frena · Óscar gira la tablet a cámara, ≥ 60 %: panel "Repuestos · 46 · bajo el mínimo: 0 · pedidos en camino: 2 ✓"]
+ÓSCAR: Ahora se ve lo que hay.
+[cierre · 42,2-45,2 · Óscar a cámara, apoyado en el banco, la estantería atrás y la tablet en el atril · tarjeta "Comentá" / "REPUESTO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" desde "Comentá" · el último 1,5 s, abajo, chico: "El stock de repuestos de tu taller, al día y con el pedido armado" / "scalerics.com" en verde]
+ÓSCAR: Comentá REPUESTO y te mando cómo funciona para tu taller.
