@@ -134,3 +134,32 @@ Q4b 38,49 ("Ya sé." 38,79) · Q5 40,00 · Q5b 42,54 · Q5c 43,86 · C 45,06 (ta
 - Render r1: 1820 s (~30 min, 1449 cuadros). Final 48,32 s, -14,0 LUFS, pico -2,2 dBFS, tramos sin voz máx -31,2 (sobre el
   mp4). Segunda pasada propia sobre el MP4 (hoja a 2 fps, 97 cuadros): sin defectos nuevos a la vista; las tres mesas de Q4
   y la pausa de P4c se leen; falta la revisión a 30 fps en los cortes (revisores).
+
+## Corrección r2 (arte r2 y sonido-guion r2)
+48,57 s · parte 1 0-20,43 · cartel 20,43-23,13 · parte 2 23,13-45,35 · cierre 45,35-48,57 (parte 2 + cierre 25,4 s, 52 %).
+Q1i 24,63 ("Te mando el link." 26,10, link + noti 26,65) · Q1c 28,69 · Q2 30,07 · Q2b 31,52 · Q3 34,12 · Q4 36,77 · Q4b 38,78 ·
+Q5 40,29 · Q5b 42,83 · Q5c 44,15 · C 45,35. La parte 1 no cambió.
+- N1 · P4c: la cámara estaba en y = 3,1, por encima del techo (ALTO = 3): la placa marrón era el techo y las vigas. Ahora va a
+  y = 2,6, debajo de las vigas, en la misma diagonal.
+- N2 · P4: cámara corrida al costado (x 1,9, alta): la fila de la izquierda se ve de frente con las caras; ya no son columnas
+  de pelo.
+- N3 · Q1c y Q5b: primer plano nuevo (CU2) un 15 % más abierto y centrado; los dos ojos y las cejas adentro.
+- M-n1: el rótulo "Le dijo que no a 2 grupos (14 personas)" sigue, abajo, en el plano del cajón hasta el corte (1,25 s, junto
+  con "Asado para 30: 15 kg").
+- M-n2 / B-n1: "Te mando el link." entra 0,25 s después de "Somos treinta."; el chat del celular arranca vacío y el mensaje
+  aparece con la voz; la tarjeta del link y la notificación en T.v11 + 0,55 (después de "link"); "Pagar seña" 0,75 s después.
+- N4: globo de "¡Somos dieciocho!" más arriba (no corta a Raúl al fondo). N6: chip "Lunes 7, 11:00." desde el iris (0,3 s antes)
+  y chip "Miércoles 16." en Q2. N7: el celular de Raúl dice "Cena fin de año" en Q1c y "Cena 2027" recién en Q5b. N10: el
+  cierre con la cámara corrida a la izquierda (la franja verde del mostrador queda afuera). N11: globos de P1 y Q5 más arriba
+  (la cola ya no se clava en el pelo) y el de Q5 más chico (54 px), dentro del margen.
+- N9 portada: zoom 1,12 con foco 12 % (menos navy arriba), sello PARRILLAS sobre la mesa (y 880), sin tapar cabezas, y `grande`
+  a escala 1,08 (más grande que la `chica`, que sigue "Reservaron 30. Vinieron 18.").
+- No hecho: astillas de cuello / chaleco y párpados (geometría del módulo de personajes, no se tocó), tiza en el cuadro 0
+  (sigue chica), N8 (el celular 3D de P2 queda chico; la información va en la tarjeta), risa de Fabián (sin toma), cierre de
+  3,2 s.
+- Mezcla: voz-resto mínimo +20,1 LU; tramos sin voz máximo -31,2. check: 0 errores.
+- Render r2: 2008 s (~33 min, 1457 cuadros). Final 48,58 s, -14,0 LUFS, pico -2,2 dBFS, tramos sin voz máx -31,2 (sobre el mp4).
+  Revisión propia sobre el MP4: P2 y P4 a 5 fps, P4c a 30 fps, Q1i a 4 fps, Q1c y Q5b a 8 fps, cierre a 4 fps, más cuadros
+  completos de P4c y del borde del cierre. P4c sin placa de techo, la franja verde del cierre ya no asoma, chat de Q1i vacío
+  hasta "Te mando el link.". Queda: la tarjeta "Mensajes · Raúl" de P2 arranca vacía 1-2 cuadros (como antes) y en P4c asoma
+  un filete verde de 1-2 px en la esquina de arriba a la derecha.

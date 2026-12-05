@@ -60,7 +60,7 @@ T.mas = r2(PALN[4].start);   // "más" en el audio del cartel
 // Leandro: "Te mando el link.", el link, "Pagar seña", "Seña paga ✓", "Después te confirmo." · Q1c Raúl: "Confirma cada
 // uno."
 T.q1 = P2; T.v01a_b = r2(P2 + 0.3); T.q1i = r2(T.v01a_b + 1.2);   // (r1) al celular a mitad de "Somos treinta."
-T.v11 = r2(T.v01a_b + LEN.v01a + 0.05); T.link = r2(T.q1i + 0.3); T.toque = r2(T.v11 + LEN.v11 + 0.25); T.pagada = r2(T.toque + 0.2); T.rotQ1 = r2(T.q1i + 0.75);
+T.v11 = r2(T.v01a_b + LEN.v01a + 0.25); T.link = r2(T.v11 + 0.55); T.toque = r2(T.link + 0.75); T.pagada = r2(T.toque + 0.2); T.rotQ1 = r2(T.q1i + 0.75);   // (r2) el link llega con la voz de Raúl
 T.v01b_b = r2(T.pagada + 0.12); T.q1c = r2(T.v01b_b + LEN.v01b + 0.08); T.v12 = r2(T.q1c + 0.12);
 // Q2 · la tablet de Raúl: caen las confirmaciones con el plato de cada uno · Q2b jueves, la pizarra: "¿Cuántos son?" /
 // "Dieciocho. Tres vegetarianos." y Fabián escribe "18 · 3 VEG."
@@ -160,7 +160,8 @@ const CHIPS = [
   ["s01-chip", T.p1b, T.p2, "Lunes 7, 11:00."],
   ["s02-chip", T.p3, T.p4, "Jueves 17."],
   ["s03-chip", T.p4, P1, "Sábado 19, 21:30."],
-  ["s11-chip", T.q1, T.q2, "Lunes 7, 11:00."],
+  ["s11-chip", r2(T.q1 - 0.3), T.q2, "Lunes 7, 11:00."],
+  ["s16-chip", T.q2, T.q2b, "Miércoles 16."],
   ["s12-chip", T.q2b, T.q3, "Jueves 17."],
   ["s13-chip", T.q3, T.q4, "Viernes 18, 12:00."],
   ["s14-chip", T.q4, T.q5, "Sábado 19, 21:30."],

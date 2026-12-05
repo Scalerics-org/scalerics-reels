@@ -605,6 +605,8 @@ const SACO = crearCamperaColgada({ color: 0x7d838c, cuello: 0x6a7079, cierre: 0x
 const pantR = lienzo(300, 600, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 110); x.fillStyle = "#5ce611"; x.fillRect(0, 110, w, 8); x.fillStyle = "#efeee5"; x.font = F(900, 40); x.textBaseline = "middle"; x.fillText("Cena 2027", 22, 58); x.fillStyle = "#ffffff"; rr(x, 18, 150, w - 36, 200, 22); x.fillStyle = "#0b1220"; x.font = F(800, 30); x.fillText("Leandro · grupo", 34, 200); x.fillText("Seña online", 34, 260); x.fillStyle = "#5ce611"; rr(x, 18, 420, w - 36, 110, 55); x.fillStyle = "#0b1220"; x.font = F(900, 38); x.textAlign = "center"; x.fillText("Enviar link", w / 2, 476); x.textAlign = "left"; });
 // (r1) en la parte 1 el celular de Raúl muestra un chat (no el link)
 const pantR1 = lienzo(300, 600, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 110); x.fillStyle = "#5ce611"; x.fillRect(0, 110, w, 8); x.fillStyle = "#efeee5"; x.font = F(900, 40); x.textBaseline = "middle"; x.fillText("Mensajes", 22, 58); for (let i = 0; i < 4; i++) { x.fillStyle = i % 2 ? "#d9f2c6" : "#ffffff"; rr(x, i % 2 ? 100 : 18, 150 + i * 105, 182, 80, 22); } });
+// (r2) el lunes 7 el celular de Raúl dice "Cena fin de año" (la de este año); "Cena 2027" recién en Q5b
+const pantRQ1 = lienzo(300, 600, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 110); x.fillStyle = "#5ce611"; x.fillRect(0, 110, w, 8); x.fillStyle = "#efeee5"; x.font = F(900, 34); x.textBaseline = "middle"; x.fillText("Cena fin de año", 18, 58); x.fillStyle = "#ffffff"; rr(x, 18, 150, w - 36, 200, 22); x.fillStyle = "#0b1220"; x.font = F(800, 30); x.fillText("Leandro · grupo", 34, 200); x.fillText("Seña online", 34, 260); x.fillStyle = "#5ce611"; rr(x, 18, 420, w - 36, 110, 55); x.fillStyle = "#0b1220"; x.font = F(900, 38); x.textAlign = "center"; x.fillText("Enviar link", w / 2, 476); x.textAlign = "left"; });
 const celuR = crearCelular(pantR, C.navy3, 0.08, 0.162); celuR.scale.setScalar(1.15); scene.add(celuR);
 const pantL = lienzo(300, 600, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 90); x.fillStyle = "#5ce611"; rr(x, 30, 380, w - 60, 90, 45); x.fillStyle = "#ffffff"; rr(x, 20, 130, w - 40, 210, 22); });
 const celuL = crearCelular(pantL, 0x2c2f36, 0.08, 0.162); celuL.scale.setScalar(1.15); scene.add(celuL);
@@ -765,8 +767,8 @@ function dibujarQ1(x, W, H, t) {
   if (!pagina) {
     avatar(x, { fondo: G_, tinta: NV, ini: "R" }, 80, 92, 46);
     x.fillStyle = CR_; x.font = F(900, 56); x.fillText("Parrilla Raúl", 150, 92);
-    x.fillStyle = "#ffffff"; x.strokeStyle = NV3; x.lineWidth = 4; x.beginPath(); x.roundRect(30, 240, W - 140, 120, 30); x.fill(); x.stroke();
-    x.fillStyle = NV; x.font = F(800, 46); x.fillText("Te mando el link", 62, 300);
+    if (t >= T.link - 0.3) { x.fillStyle = "#ffffff"; x.strokeStyle = NV3; x.lineWidth = 4; x.beginPath(); x.roundRect(30, 240, W - 140, 120, 30); x.fill(); x.stroke();
+    x.fillStyle = NV; x.font = F(800, 46); x.fillText("Te mando el link", 62, 300); }
     if (t >= T.link) {
       const s = 0.85 + 0.15 * bk(sg(t, T.link, T.link + 0.2));
       x.save(); x.translate(W / 2, 560); x.scale(s, s); x.translate(-W / 2, -560);
@@ -891,7 +893,7 @@ const GL = {
   v13: crearGlobo(["[Dieciocho.]", "Tres vegetarianos."], 80),
   v14: crearGlobo(["¡Raúl! ¡Somos", "[dieciocho!]"], 84),
   v15: crearGlobo(["Ya [sé.]"], 116),
-  v08: crearGlobo(["¡El año que viene, [cuarenta!]", "Después te confirmo."], 64),
+  v08: crearGlobo(["¡El año que viene, [cuarenta!]", "Después te confirmo."], 54),
   v16: crearGlobo(["Ya te llegó", "el [link.]"], 96),
   rotSena: crearRotulo([["Seña: no", RED_T, 64]], 64),
   rotNo: crearRotulo([["Le dijo que no a 2 grupos", "#efeee5", 52], ["(14 personas)", RED_T, 60]], 52),
@@ -948,8 +950,10 @@ const LEA_P1 = { x: 0.72, z: -1.66 }, LEA_M = { x: 0.8, z: -1.66 }, LEA_Q4 = { x
 const FAB_PIZ = { x: 1.62, z: -2.42 }, FAB_Q5 = { x: 1.48, z: -2.52 };
 const CAM_P1 = (k) => [lerp(0.1, 0.12, k), 1.6, lerp(1.1, 0.9, k), 0.44, lerp(1.32, 1.34, k), -2.2, 52];
 const CU = (p, k, dx = 0.24) => [p.x + dx + lerp(0, -0.02, k), 1.6, p.z + lerp(1.95, 1.85, k), p.x, 1.42, p.z, 34];
+// (r2) primer plano un 15 % más abierto y centrado (Q1c, Q5b: Raúl mira el celular)
+const CU2 = (p, k) => [p.x + 0.3 + lerp(0, -0.02, k), 1.6, p.z + lerp(2.2, 2.1, k), p.x + 0.07, 1.4, p.z, 38];
 const CAM_P3 = (k) => [lerp(0.86, 0.86, k), 1.6, lerp(1.35, 1.2, k), 0.88, 1.36, -2.7, 56];
-const CAM_P4 = (k) => [lerp(-0.15, -0.17, k), lerp(2.75, 2.7, k), lerp(8.4, 8.15, k), -0.05, 0.6, 1.4, 46];
+const CAM_P4 = (k) => [lerp(1.9, 1.85, k), 2.75, lerp(8.4, 8.15, k), -0.35, 0.55, 1.6, 50];   // (r2) corrida al costado: se ven las caras de una fila
 const CAM_PU = (k) => [lerp(1.35, 1.33, k), 1.58, lerp(1.35, 1.15, k), 1.92, 1.3, -2.6, 50];
 const PLANOS = [
   ["P1", 0, [[0, ...CAM_P1(0)], [T.p1b, ...CAM_P1(1)]]],
@@ -964,21 +968,21 @@ const PLANOS = [
   // 12 sillas vacías del fondo
   ["P4b", T.p4b, [[T.p4b, 0.32, 2.0, 0.95, 0.35, 1.3, -2.2, 42], [T.p4c, 0.33, 1.99, 0.8, 0.35, 1.31, -2.2, 41]]],
   // P4c: la pausa: las 12 sillas vacías con sus cubiertos, y los 18 al fondo
-  ["P4c", T.p4c, [[T.p4c, 2.7, 3.1, 5.6, -0.3, 0.7, 3.3, 50], [T.p4d, 2.64, 3.07, 5.45, -0.3, 0.7, 3.3, 49]]],
+  ["P4c", T.p4c, [[T.p4c, 2.9, 2.6, 6.0, -0.3, 0.7, 3.3, 52], [T.p4d, 2.84, 2.58, 5.85, -0.3, 0.7, 3.3, 51]]],
   ["P4d", T.p4d, [[T.p4d, ...CU(RAUL_MOS, 0)], [P1, ...CU(RAUL_MOS, 1)]]],
   // ---- parte 2 ----
   ["Q1", P2, [[P2, ...CAM_P1(0)], [T.q1i, ...CAM_P1(0.7)]]],
   ["Q1i", T.q1i, null],
-  ["Q1c", T.q1c, [[T.q1c, ...CU(RAUL_MOS, 0)], [T.q2, ...CU(RAUL_MOS, 1)]]],
+  ["Q1c", T.q1c, [[T.q1c, ...CU2(RAUL_MOS, 0)], [T.q2, ...CU2(RAUL_MOS, 1)]]],
   ["Q2", T.q2, null],
   ["Q2b", T.q2b, [[T.q2b, ...CAM_P3(0)], [T.q3, ...CAM_P3(1)]]],
   ["Q3", T.q3, null],
   ["Q4", T.q4, [[T.q4, -0.1, 2.5, 11.8, -0.3, 0.7, 5.0, 58], [T.q4b, -0.1, 2.49, 11.65, -0.3, 0.7, 5.0, 57]]],
   ["Q4b", T.q4b, [[T.q4b, -0.48, 1.46, -0.8, -0.68, 1.38, -2.62, 40], [T.q5, -0.49, 1.45, -0.9, -0.68, 1.38, -2.62, 39]]],
   ["Q5", T.q5, [[T.q5, ...CAM_PU(0)], [T.q5b, ...CAM_PU(0.6)]]],
-  ["Q5b", T.q5b, [[T.q5b, ...CU(RAUL_MOS, 0)], [T.q5c, ...CU(RAUL_MOS, 1)]]],
+  ["Q5b", T.q5b, [[T.q5b, ...CU2(RAUL_MOS, 0)], [T.q5c, ...CU2(RAUL_MOS, 1)]]],
   ["Q5c", T.q5c, [[T.q5c, ...CAM_PU(0.6)], [T.c, ...CAM_PU(1)]]],
-  ["C", T.c, [[T.c, -0.6, 1.66, -0.55, -0.66, 1.08, -2.62, 50], [DUR, -0.61, 1.64, -0.68, -0.66, 1.1, -2.62, 48]]],
+  ["C", T.c, [[T.c, -0.75, 1.66, -0.55, -0.7, 1.08, -2.62, 50], [DUR, -0.76, 1.64, -0.68, -0.7, 1.1, -2.62, 48]]],
 ];
 // la portada (VER=portada): la mesa larga desde la punta vacía, las 12 sillas con sus cubiertos adelante y los 18 al fondo
 const CAM_PORTADA = [-3.1, 2.78, 8.4, -0.1, -0.1, 4.6, 62];
@@ -1224,7 +1228,7 @@ function renderAt(tIn) {
   SACO.visible = false;
   if (SACO.visible) { const h = manoMundo(leandro, "D", _a); const q = new THREE.Quaternion(); leandro.cuerpo.getWorldQuaternion(q); SACO.quaternion.copy(q); SACO.position.copy(h).add(V3(0, 0.04, 0).applyQuaternion(q)); SACO.translateZ(-0.08); }
   // el celular de Raúl: en el mostrador (P2), apoyado en la pizarra (P3), en las manos (Q1, Q1c, Q5b)
-  celuR.visible = false; celuR.userData.pantalla.material.map = p2 ? pantR : pantR1;
+  celuR.visible = false; celuR.userData.pantalla.material.map = !p2 ? pantR1 : t >= T.q5 ? pantR : pantRQ1;
   if (!p2 && t >= T.p2 && t < T.p4) {
     celuR.visible = true;
     if (t < T.p3) { celuR.position.set(MOS.x - 0.24, MOS.alto + 0.012, MOS.z + 0.14); celuR.rotation.set(-Math.PI / 2, 0, 0.25); }
@@ -1262,14 +1266,14 @@ function renderAt(tIn) {
     const bR = () => bocaPx(raul), bF = () => bocaPx(fabian), bL = () => bocaPx(leandro);
     if (pa === "P1" || pa === "Q1") {
       const t0 = pa === "P1" ? T.v01a : T.v01a_b;
-      if (t < t0 + LEN.v01a + 0.03) { const [x, y] = bL(); ponerGlobo(GL.v01a, 600, y - 380, ent(t0), [x, y - 30]); }
+      if (t < t0 + LEN.v01a + 0.03) { const [x, y] = bL(); ponerGlobo(GL.v01a, 600, y - 440, ent(t0), [x, y - 30]); }
       else if (pa === "P1") { const [x, y] = bL(); ponerGlobo(GL.v01b, 560, y - 300, ent(T.v01b), [x, y - 30]); }
     }
     if (pa === "P1b" && t >= T.v02) { const [x, y] = bR(); ponerGlobo(GL.v02, 540, 360, ent(T.v02), [x, y - 40]); }
     if (pa === "P1d" && t >= T.rotSena) ponerGlobo(GL.rotSena, 760, 1560, ent(T.rotSena), null, 1);
     if (pa === "P2") {
       if (t < T.aterriza) { ponerChat(GL.chatR, t, T.chat, FILAS_R, "R"); ponerGlobo(GL.chatR, 540, 470, ent(T.p2), null, 1); }
-      if (t >= T.rotNo && t < T.aterriza) ponerGlobo(GL.rotNo, 540, 900, ent(T.rotNo), null, 2);
+      if (t >= T.rotNo) ponerGlobo(GL.rotNo, 540, t < T.aterriza ? 900 : 1700, ent(T.rotNo), null, 2);   // (r2) sigue en el plano del cajón, abajo
       if (t >= T.rotKg) { ponerGlobo(GL.rotKg, 540, 560, ent(T.rotKg), null, 1); const [ax, ay] = objPx(CAJON, V3(0.05, 0.12, 0)); ponerGuia(GUIAS[0], 540, 610, ax, ay, eo(sg(t, T.rotKg, T.rotKg + 0.2))); }
     }
     if (pa === "P3") {
@@ -1302,13 +1306,13 @@ function renderAt(tIn) {
     if (pa === "Q3") ponerGlobo(GL.rotQ3, 540, 330, ent(T.rotQ3), null, 1);
     if (pa === "Q4") {
       if (t >= T.rotQ4a) ponerGlobo(GL.rotQ4a, 540, 1790, ent(T.rotQ4a), null, 1);
-      if (t >= T.v14) { const [x, y] = bL(); ponerGlobo(GL.v14, 600, y - 300, ent(T.v14), [x, y - 30], 2); }
+      if (t >= T.v14) { const [x, y] = bL(); ponerGlobo(GL.v14, 600, y - 440, ent(T.v14), [x, y - 30], 2); }
     }
     if (pa === "Q4b") {
       if (t >= T.v15) { const [x, y] = bR(); ponerGlobo(GL.v15, 540, 360, ent(T.v15), [x, y - 40]); }
       if (t >= T.rotQ4b) ponerGlobo(GL.rotQ4b, 540, 1700, ent(T.rotQ4b), null, 1);
     }
-    if (pa === "Q5" && t >= T.v08_b) { const [x, y] = bL(); ponerGlobo(GL.v08, 540, y - 320, ent(T.v08_b), [x, y - 30]); }
+    if (pa === "Q5" && t >= T.v08_b) { const [x, y] = bL(); ponerGlobo(GL.v08, 540, y - 420, ent(T.v08_b), [x, y - 30]); }
     if (pa === "Q5b" && t >= T.v16) { const [x, y] = bR(); ponerGlobo(GL.v16, 540, 360, ent(T.v16), [x, y - 40]); }
     if (pa === "Q5c" && t >= T.msg) ponerGlobo(GL.msg, 540, 1560, ent(T.msg), null, 1);
   }
