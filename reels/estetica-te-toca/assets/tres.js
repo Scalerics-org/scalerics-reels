@@ -940,7 +940,7 @@ const P3C = [1.55, 1.72, -0.2, 0.1, 0.98, -2.15, 66];
 const P4C = (k) => [lerp(0.34, 0.37, k), 1.56, lerp(-0.45, -0.62, k), 0.42, 1.2, -2.22, lerp(50, 47, k)];
 const P4CC = (k) => [lerp(0.42, 0.4, k), 1.5, lerp(-0.25, -0.38, k), -0.2, 1.3, -2.0, lerp(56, 54, k)];
 const RECC = (k) => [lerp(-0.22, -0.2, k), 1.78, lerp(1.25, 1.15, k), -0.22, 1.2, 3.6, 64];
-const TABL = (k) => [-0.12, lerp(1.34, 1.37, k), lerp(2.2, 2.1, k), -0.12, 1.25, 3.3, 50];
+const TABL = (k) => [-0.14, lerp(1.34, 1.37, k), lerp(2.2, 2.1, k), -0.14, 1.25, 3.3, 43];
 const PLANOS = [
   ["P1", 0, [[0, ...P1C(0)], [T.p2, ...P1C(1)]]],
   ["P2", T.p2, null],
@@ -1239,7 +1239,6 @@ function renderAt(tIn) {
     if (pa === "Q1i" && t >= T.rotFr) ponerGlobo(GL.rFr, 540, 215, ent(T.rotFr), null, 1);
     if (pa === "Q2i") { if (t >= T.c4 && t < T.tocaR) ponerGlobo(GL.c4, 540, 1560, ent(T.c4), null, 1); if (t >= T.rotR) ponerGlobo(GL.rR, 540, 215, ent(T.rotR), null, 1); }
     if (pa === "Q3b") habla(GL.l5, T.l5b, 360, 1560, bL);
-    if (pa === "Q3k" && t >= T.l7) ponerGlobo(GL.l7, 540, 1690, ent(T.l7), null, 1);
     if (pa === "Q3c") habla(GL.l7, T.l7, 360, 1560, bL);
     if (pa === "Q4") {
       habla(GL.l8, T.l8, 610, 1530, bL, T.c5 - 0.02, 1); habla(GL.c5, T.c5, 430, 1560, bC, T.l9 - 0.02); habla(GL.l9, T.l9, 610, 1530, bL, 1e6, 1);
