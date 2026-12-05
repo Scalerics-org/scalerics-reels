@@ -110,6 +110,7 @@ Guion: "Volvió cuando le tocaba ✓"; sin el chip "14 de marzo." (la ficha dice
 Lorena sonriente (cejas sin fruncir) en "Tanto tiempo", "Que se casen tranquilas.", Q4 y el cierre; "7 limpiezas que no
 se hizo"; "47 clientas a las que ya les tocaba / · nadie les avisó ·"; tarjeta de cierre 54 px, línea chica 46 px,
 rótulos ≥ 50 px; portada con el encuadre más bajo.
+Render r1: 1231 s y 1204 s (el segundo por el feed en el corte); paso 10 ~60 s. Final -14,0 LUFS, pico -2,0 dBFS, 43,48 s.
 Sonido: c4 = "¿Ya?" de la toma f (el STT lo oye) con 0,3 s de pausa + "Si no se casa nadie." de la e, atempo 1,12;
 l6 = retoma e ("pásales" según el STT), atempo 1,12; l10 atempo 1,1; música cortada en seco al terminar "Mi hermana. En
 dos años." y vuelve con P5; +0,2 s después de "Te espero."; sin interruptor en Q4; recortes: Q1 0,75 s, living 0,8,
