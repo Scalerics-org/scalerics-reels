@@ -12,11 +12,11 @@ v ${L3:-05-lorena-a}   l3                   # "¿Y no se casa nadie más?"
 pausa 06-carolina-a 0.72 0.92; v 06-carolina-a-p c3 "atempo=1.05"   # "Mi hermana. En dos años." (pausa interna 0,33 → 0,13)
 v ${L4:-07-lorena-b}   l4                   # "Te espero."
 v ${L5:-08-lorena-b}   l5 "atempo=1.1"                # "Vale, ¿alguna se comprometió?" (P5 y Q3: el MISMO audio)
-pausa 09-lorena-a 0.96 1.12; v 09-lorena-a-p l6 "atempo=1.1"   # "Felicitalas. Y pasales precio."
-pausa 11-carolina-b 0.72 0.92; v 11-carolina-b-p c4 "atempo=1.12"  # "¿Ya? Si no se casa nadie."
+pausa 09-lorena-e 1.17 1.46; v 09-lorena-e-p l6 "atempo=1.12"   # "Felicitalas. Y pasales precio." (r1: retoma e, el STT oye "pásales")
+v 11-carolina-fe c4 "atempo=1.12"   # "¿Ya? Si no se casa nadie." (r1: el "¿Ya?" de la toma f, que el STT oye, con 0,3 s de pausa, + el resto de la e)
 v ${L7:-12-lorena-a}   l7                   # "Que se casen tranquilas."
 v ${L8:-13-lorena-a}   l8                   # "¡Caro! ¿Qué te trae?"
 v ${C5:-14-carolina-a} c5                   # "Me tocaba."
 v ${L9:-15-lorena-b}   l9 "atempo=1.12"     # "Mirá vos. Sin casamiento."
-v ${L10:-16-lorena-a}  l10 "atempo=1.04"    # "Comentá AVISO y te mando cómo funciona para tu centro de estética."
+v ${L10:-16-lorena-a}  l10 "atempo=1.1"    # "Comentá AVISO y te mando cómo funciona para tu centro de estética."
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

@@ -514,7 +514,7 @@ export function crearPersonaje(cfg) {
     { const cap = mesh(new THREE.SphereGeometry(1, 48, 20, 0, Math.PI * 2, 0, Math.PI * 0.5), pm, 0, CC + 0.01, -0.015, R * 1.06, R * 1.05, R * 1.06); cap.rotation.x = -0.18; cabeza.add(cap); }
     // la cortina: un torno (perfil que baja desde la sien y se abre en las puntas), abierta adelante
     const perfilM = [[1.06, 0.15], [1.08, 0.0], [1.08, -0.2], [1.06, -0.42], [1.08, -0.62], [1.16, -0.8], [1.2, -0.9], [1.12, -0.95]].map(([r, y]) => new THREE.Vector2(r * R, y * R));
-    const abre = 1.05;   // radianes libres adelante (la cara)
+    const abre = c.frenteLibre ? 1.38 : 1.05;   // radianes libres adelante (la cara) · (estetica-te-toca r1) Lorena más abierta: a 3/4 la cortina le tapaba un ojo
     const cort = mesh(new THREE.LatheGeometry(perfilM, 48, abre, Math.PI * 2 - 2 * abre), pm, 0, CC - 0.02, -0.01);   // phi 0 = adelante (+z)
     cort.material = pm.clone(); cort.material.side = THREE.DoubleSide; cort.scale.set(1, 1, 0.98); cabeza.add(cort);
     // (r1 11:11) de espaldas no era pelo sino un casquete con bultos regulares: sin las mechas-bulto; en cambio, surcos de
@@ -556,7 +556,7 @@ export function crearPersonaje(cfg) {
     // flequillo de costado (barre la frente hacia la derecha del personaje, alto: no tapa los ojos)
     for (const [az, el, sx, sy, rz] of [[-0.45, 0.72, 0.15, 0.055, 0.5], [-0.1, 0.78, 0.17, 0.06, 0.3], [0.25, 0.76, 0.15, 0.055, 0.25], [0.6, 0.62, 0.11, 0.05, 0.6]]) { const m = mesh(G.esfera, pm, 0, 0, 0, sx, sy, 0.07); sobre(m, az, el + (c.frenteLibre ? 0.12 : 0), 1.04); m.rotation.z += rz; cabeza.add(m); }
     // las puntas a los costados de la cara, delante de la oreja hasta la mandíbula
-    for (const sg of [-1, 1]) { const m = mesh(G.esfera, pm, 0, 0, 0, 0.05, 0.2, 0.06); sobre(m, sg * 1.18, -0.25, 1.03); m.rotation.z += sg * 0.12; cabeza.add(m); }
+    for (const sg of [-1, 1]) { const m = mesh(G.esfera, pm, 0, 0, 0, 0.05, 0.2, 0.06); sobre(m, sg * (c.frenteLibre ? 1.5 : 1.18), -0.25, 1.03); m.rotation.z += sg * 0.12; cabeza.add(m); }
   } else if (c.peinado === "jopo") {
     const JA = c.jopoAlto ?? 1; // volumen del jopo (0.5 = corto y prolijo, 1.5 = bien alto)
     // varón: casquete corto con costados rebajados y un jopo con volumen arriba, peinado hacia atrás y a un costado
