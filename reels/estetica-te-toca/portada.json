@@ -1,0 +1,14 @@
+{
+ "t": 3.9,
+ "chica": "Desde marzo, nada.",
+ "grande": "¿Qué te trae?",
+ "sello": "ESTÉTICA",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "cam": "LIMPIO=1 SINAUDIO=1 node gen.mjs; t 3,9 (P1, después de «Se casa mi prima.») · cam 0.45,1.6,0.55,0.05,1.06,-2.1,50 (FULL=1 prev.mjs) · r1: mirada más baja, el texto no pisa el mentón de Lorena"
+}
