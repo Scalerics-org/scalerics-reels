@@ -302,7 +302,7 @@
 - 05-12 · `estetica-te-toca` · Centros de estética · CRM de clientas + recordatorio automático (ficha de cada clienta con sus tratamientos y su frecuencia; cuando le toca, WhatsApp automático con botón Reservar; panel "Les toca esta semana" con quién reservó) · Línea "ANTES QUE TODO", completo con Lorena (Kore), Carolina (Leda) y Vale: sábado 9:00, "¡Caro! Tanto tiempo. ¿Qué te trae?" / "Se casa mi prima."; en marzo "se casaba mi amiga"; "¿Y no se casa nadie más?" / "Mi hermana. En dos años." / "Te espero."; 7 limpiezas perdidas · $ 12.600; martes con 2 turnos de 9 y 47 clientas a las que ya les tocaba; "Vale, ¿alguna se comprometió?" / "Felicitalas. Y pasales precio." · cartel "Un aviso automático más tarde…" · parte 2: aviso a los 35 días, "¿Ya? Si no se casa nadie.", 12 de 18 reservaron, martes 9 de 9, "Me tocaba." / "Mirá vos. Sin casamiento." · cierre "Comentá AVISO" · 42,5 s, 3 rondas de revisión · [formato completo dolor + solución · estilo gabinete crema de la serie de estética con lámpara lupa y corcho de participaciones; parte 2 con interfaz recreada]
 
 ## En curso
-<!-- corrida-activa: 2026-12-05T06:13 -->
+<!-- corrida-activa: 2026-12-05T07:03 -->
 - 05-12 · `inmobiliaria-busqueda` · Inmobiliarias · CRM de interesados con coincidencias (cada búsqueda cargada con zona, dormitorios y precio; cuando entra una propiedad que coincide, aviso automático por WhatsApp a esos interesados con fotos y botón Visitar) · completo con Silvana, Diego y una interesada · cierre "Comentá AVISAME" · en construcción
 
 
