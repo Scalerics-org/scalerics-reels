@@ -1244,7 +1244,7 @@ function renderAt(tIn) {
   scene.updateMatrixWorld(true);
   // ---- cámara ----
   if (pl[2]) ponerCam(catmull(pl[2], t), t);
-  if (portada) ponerCam([0.06, 1.4, 3.75, 0.14, 1.26, 0.6, 50], t, true);
+  if (portada) ponerCam([0.16, 1.85, 3.9, 0.24, 0.5, 0.6, 46], t, true);
   const vistaMS = (llena, dy = 0, dx = 0) => vistaPantalla(monS, monS.userData.centro, V3(0, 0, 1), MS.H, llena, 40, dy, dx);
   if (pa === "P1i") {
     // de cerca al borde de abajo del monitor: el post-it llega y se pega
