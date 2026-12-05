@@ -1,0 +1,14 @@
+{
+ "t": 0.05,
+ "chica": "Dos dormitorios, con perro.",
+ "grande": "¿Me avisás?",
+ "sello": "INMOBILIARIAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio-0.05.png",
+ "nota": "t provisional. Fondo limpio de P1 (~0,05 s, bocas cerradas): Agustina con el cachorro en brazos, Silvana con el taco de post-its y el monitor lleno de post-its, personajes en la mitad de arriba. Regenerar como en inmobiliaria-alquileres: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 0.05 renders/prev/portada && cp renders/prev/portada/<cuadro> portada-src/fondo-limpio-0.05.png && SINAUDIO=1 node gen.mjs (volver a correrlo sin VER). Alternativa: P5 en la pausa (Agustina señalando la ficha). La portada final (node herramientas/portada.mjs inmobiliaria-busqueda) la hace el coordinador después del render."
+}
