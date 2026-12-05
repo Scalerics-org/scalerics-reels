@@ -162,3 +162,10 @@ la boca de Diego) · Diego más a la derecha en Q5 (ya no asoma media cabeza). E
 probar meterlo detrás de los dedos, la manga lo tapaba).
 Render r2: 542 s. Paso 10: -14,0 LUFS, true peak -7,1 dBTP, pico -5,8 dBFS. medir.py: +7,7 LU mínimo (viejo +6,8).
 medir-sfx: -31,0. check: 0 errores. Verificado cuadro por cuadro en los 29 cortes del MP4 y en la entrada por la puerta.
+
+## Ajuste r3 (05-12): los planos de "señala"
+P5 (13,26-13,71 s) y Q4c (36,40-36,76 s): cámara desde adelante a la derecha (CAM_E) en lugar de detrás de Agustina. Ahora
+se ve la cara de Silvana entera, Agustina de 3/4 con el ojo dentro de la cara y el cachorro, y la ficha arriba a la
+derecha. El dedo apunta 0,45 m más arriba del centro de la ficha y en cuadro se lee hacia arriba y atrás. Diego queda fuera
+de esos dos planos. Q5: Diego y el ALQUILADO entran a los 0,1 s del plano (antes, 1-2 cuadros de manga sola). Render 541 s;
+paso 10 -14,0 LUFS, true peak -7,1 dBTP (mezcla sin cambios).

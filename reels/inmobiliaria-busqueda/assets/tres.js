@@ -865,7 +865,7 @@ const CAM_B = (k) => [1.45, 1.55, lerp(1.78, 1.72, k), 0.0, 1.22, 0.3, 40];   //
 const CAM_C = (k) => [lerp(0.98, 0.96, k), 1.45, lerp(-0.45, -0.62, k), 1.02, 1.35, -2.54, 46];       // (r1) el panel de cerca: Diego pega la ficha (≥ 35 % del ancho); "¡Divino!" de Silvana en off
 const CAM_D = (k) => [0.78, 1.6, lerp(-0.6, -0.45, k), -0.66, 1.05, 3.6, 30];   // (r1) más cerrado: Agustina entra más grande                    // la puerta, desde atrás de Silvana
 const CAM_SC = (k) => [0.06, 1.33, lerp(2.15, 2.05, k), 0.02, 1.27, 0.3, 40];                      // Silvana de cerca
-const CAM_E = (k) => [lerp(-0.2, -0.18, k), 1.42, lerp(3.75, 3.68, k), 0.2, 1.3, 0.0, 47];         // las dos con la ficha al fondo
+const CAM_E = (k) => [lerp(0.45, 0.46, k), 1.5, lerp(4.0, 3.92, k), -0.05, 1.36, 0.0, 52];   // (r3) desde la derecha: Agustina de frente señalando, la cara de Silvana y la ficha         // las dos con la ficha al fondo
 const CAM_F = (k) => [0.55, 1.5, lerp(0.22, 0.3, k), -0.3, 1.43, 1.95, 40];                      // Agustina, desde al lado de Silvana
 const CAM_G = (k) => [0.45, 1.33, lerp(2.6, 2.42, k), 0.3, 1.33, -0.6, 52];   // (r1) Silvana entera y la ficha gris, con push-in                      // Silvana de cerca con la ficha atrás
 const CAM_H = (k) => [0.38, 1.36, lerp(2.95, 2.85, k), 0.33, 1.16, 0.5, 46];                      // Diego asoma (desde la izquierda)
@@ -1083,7 +1083,7 @@ function poseAgustinaOf(t) {
   // señala la ficha con la izquierda (P5 y Q4c), por encima del hombro de Silvana
   const sen = t < P1 ? (t >= T.senala && t < T.p5b ? sube(t, T.senala, 0.25) : 0) : (t >= T.senala2 && t < T.q4d ? sube(t, T.senala2, 0.25) : 0);   // en el contraplano ya bajó el brazo
   if (sen > 0) {
-    agustina.poner({ ...pr }); const f = mundo(fichaPro, V3(0, 0, 0)), h = agustina.cuerpo.localToWorld(V3(0.17, 0.42, 0.05)), d = f.sub(h).normalize().multiplyScalar(0.5).add(h);
+    agustina.poner({ ...pr }); const f = mundo(fichaPro, V3(0, 0.45, 0)), h = agustina.cuerpo.localToWorld(V3(0.17, 0.42, 0.05)), d = f.sub(h).normalize().multiplyScalar(0.5).add(h);   // (r3) apunta un poco más arriba: se lee hacia la ficha
     pr.manoI = lerpV(pr.manoI, aCuerpo(agustina, d), sen); pr.dedoI = sen > 0.4 ? 1 : 0; pr.codoI = [1, -0.3, -0.2];
     pr.boca = { sonrisa: 0.75, abierta: 0, ancho: 1.1 }; pr.ojos = { abiertos: 1, x: 0.2, y: 0.05, feliz: 0.6 };
   }
@@ -1209,8 +1209,8 @@ function renderAt(tIn) {
   if (lugar === "of") {
     silvana.raiz.visible = !INS_MS.includes(pa) && pa !== "P5i" && pa !== "Q4i" && pa !== "Q5" && pa !== "P6i";
     sillaS.visible = silvana.raiz.visible || pa === "P5i" || pa === "Q5";
-    const dPanel = (t >= T.p3b && t < T.p4) || (t >= T.q5 && t < T.z), dAgachado = t >= T.p6 && t < P1;
-    diego.raiz.visible = !INS_MS.includes(pa) && !["P1", "P1b", "Q1", "P3", "Q2", "P4", "Q4", "P4b", "Q4b", "P5b", "Q4d", "Q2b", "P5c", "Z", "Q4i"].includes(pa)   /* (r2) Diego fuera del cuadro 0: los post-its le caían en la cara */ || dPanel || dAgachado;
+    const dPanel = (t >= T.p3b && t < T.p4) || (t >= T.q5 + 0.1 && t < T.z)   /* (r3) sin la manga sola en los primeros cuadros de Q5 */, dAgachado = t >= T.p6 && t < P1;
+    diego.raiz.visible = !INS_MS.includes(pa) && !["P1", "P1b", "Q1", "P5", "Q4c", "Q5", "P3", "Q2", "P4", "Q4", "P4b", "Q4b", "P5b", "Q4d", "Q2b", "P5c", "Z", "Q4i"].includes(pa)   /* (r2) Diego fuera del cuadro 0: los post-its le caían en la cara */ || dPanel || dAgachado;
     if (["P1i", "P2", "Q1i", "Q2i"].includes(pa)) diego.raiz.visible = false;
     sillaD.visible = !dPanel || true;
     agustina.raiz.visible = ["P1", "P1b", "P4", "P4b", "P5", "P5b", "P5c", "P6", "P6b", "Q1", "Q1b", "Q4", "Q4b", "Q4c", "Q4d"].includes(pa);
@@ -1226,7 +1226,7 @@ function renderAt(tIn) {
     if (agustina.raiz.visible) { perro.raiz.visible = true; perro.poner(posePerro(t, "of", agustina)); }
     if (ps.birome && silvana.raiz.visible) { const h = manoW(silvana, 1); birome.visible = true; birome.position.copy(h).add(V3(0.0, -0.02, 0.03)); birome.rotation.set(0.5, 0, 0.35); }
     // el ALQUILADO (Q5): de la mano de Diego a la ficha, en diagonal; queda pegado en Z
-    if (!p1 && t >= T.q5) {
+    if (!p1 && t >= T.q5 + 0.1) {   // (r3) entra con la mano de Diego (antes flotaba solo 2 cuadros)
       const f = mundo(fichaPro, V3(0.11, 0.16, 0.004)); fichaPro.getWorldQuaternion(_q);
       const u = t >= T.alq ? 1 : 0;   // (r1) en la mano de Diego hasta que lo pega (antes volaba solo en 2 cuadros)
       const h = manoW(diego, 0).add(V3(-0.03, 0.02, 0.03));
