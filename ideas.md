@@ -304,7 +304,7 @@
 - 05-12 · `parrilla-fin-de-ano` · Restaurantes y parrillas · Automatización de reservas de grupo (link de reserva con seña, cada invitado confirma y elige plato desde su link, el día antes sale solo el número final a la cocina, los lugares libres se venden a otros grupos con seña; panel "Grupos de diciembre") · Línea "ANTES QUE TODO", completo con Raúl (Iapetus), Fabián (Achird) y Leandro (Puck, nuevo en el elenco): lunes 7, "Raúl, la cena de fin de año. Somos treinta. Después te confirmo." / "¿Y la seña?"; jueves "Entre veintiocho y vegetarianos."; sábado 19 vienen 18, "¿Hacés precio?" / "Muchos eran el lunes." (12 lugares vacíos = $ 18.000, sobraron 7,5 kg de asado) · cartel "Una reserva con seña más tarde…" · parte 2: link con seña, confirma cada uno, 18 + grupo de 8 + grupo de 4 = 30 vendidos, "Ya te llegó el link." · cierre "Comentá GRUPOS" · 48,7 s · 3 rondas de revisión + retoque · [formato completo con personajes · parrilla de noche, navy con interfaz recreada; fondo navy #0b1220]
 
 ## En curso
-<!-- corrida-activa: 2026-12-05T14:09 -->
+<!-- corrida-activa: 2026-12-05T14:16 -->
 
 - 05-12 · `taller-filtro` · Talleres mecánicos · Sistema de stock de repuestos a medida (cada repuesto con su mínimo; el que se usa en un trabajo se descuenta solo; aviso cuando queda poco con el pedido al proveedor listo; el mecánico ve antes de levantar el auto si está) · Línea "ANTES QUE TODO", completo con Óscar, Maxi y un cliente: el auto en el elevador y el filtro que "siempre hay" no está · reservado por la corrida de contacto@
 
