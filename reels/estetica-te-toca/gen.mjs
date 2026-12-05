@@ -42,7 +42,7 @@ T.p4r = r2(T.c3 + LEN.c3 + 0.05); T.l4 = r2(T.c3 + LEN.c3 + 0.6); T.corta = r2(T
 // "Vale, ¿alguna se comprometió?" · Vale da vuelta el celular (inserto: tres "¡Nos casamos!") · tres dedos ·
 // "Felicitalas. Y pasales precio." · Vale escribe
 T.p5 = r2(T.l4 + LEN.l4 + 0.52); T.rot47 = r2(T.p5 + 0.7); T.l5 = r2(T.p5 + 0.62);
-T.muestra = r2(T.l5 + LEN.l5 - 0.2); T.p5i = r2(T.l5 + LEN.l5 + 0.1); T.posts = [0, 1, 2].map((i) => r2(T.p5i + 0.02 + i * 0.2));
+T.muestra = r2(T.l5 + LEN.l5 - 0.2); T.p5i = r2(T.l5 + LEN.l5 + 0.1); T.posts = [0, 1, 2].map((i) => r2(T.p5i - 0.05 + i * 0.22));   // (r1) la primera ya en el corte
 T.p5b = r2(T.p5i + 0.86); T.l6 = r2(T.p5b + 0.18); T.teclea = r2(T.l6 + LEN.l6 * 0.55);
 const P1 = r2(T.l6 + LEN.l6 + 0.2);    // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.16));

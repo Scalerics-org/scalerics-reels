@@ -87,3 +87,31 @@ música del hueco). Mezcla -14,0 LUFS, pico -1,8 dBFS.
 - Las cejas de Lorena tienden a verse fruncidas en la recepción (Q3c).
 - P5 arranca con la tablet a pantalla y asoman al borde el pelo de Lorena y el hombro de Vale (se abre en 0,7 s).
 - Las voces con "oyó:" distinto (ver Voces).
+
+## Ronda 1 de corrección (3 revisores, 05-12)
+**43,43 s.** Parte 1 0-18,63 · cartel 18,63-20,83 · parte 2 20,83-43,43 = 22,6 s (52 %) · cierre 40,08 (3,35 s).
+Arte:
+- Feed de Vale sin tarjetas fantasma: el inserto dibuja solo las que ya entraron (la primera en el corte); parejas
+  distintas de las del corcho (Cami y Bruno, Agus y Leo, Majo y Seba).
+- Recepción replanteada: Lorena x 0,14, Vale x -0,66, tablet en el medio más chica (×1,12) y más inclinada (0,75) y más
+  adelante, cámara alta (1,74) a 2,6 m: se les ven las dos caras; sin vinilo del mostrador (quedaba "ena Estética"); sin
+  el rótulo "Martes: 2 turnos de 9"; "47 clientas…" arriba, en la pared libre, sin tapar el corcho.
+- Pelo de Lorena (personajes.js local, solo `frenteLibre`): cortina abierta 1,38 rad adelante (antes 1,05) y las puntas
+  de los costados detrás de la oreja: ya no le tapan el ojo a 3/4.
+- Ficha de cartón: sin la mano (se leía como rectángulo), 1000 px adentro del cuadro, rótulo abajo con línea guía a "14/03".
+- Carolina más recostada (inclina -0,5) y toallas lisas (sin el rizo rayado), la del pecho más fina y pegada.
+- Cierre: Lorena con el corcho arriba, tarjeta debajo de la cara, línea chica más abajo (1470): sin franja vacía.
+- Living: Carolina más abajo en el sillón. P3 desde la izquierda (Lorena de frente), Vale más a la derecha, guía a la
+  cara de Carolina. Q1 viaja a la tablet del carrito. Insertos de tablet y chat más grandes y arriba.
+- "¿Ya? Si no se casa nadie." en un plano nuevo Q2b (la cara de Carolina en el living, burbuja con cola a la boca);
+  el chat va antes (el mensaje) y después (Reservar).
+- "Aviso automático ✓" con espacio antes del tilde. Push-in más marcado en P1. Letras del cartel arrancan al 35 %.
+Guion: "Volvió cuando le tocaba ✓"; sin el chip "14 de marzo." (la ficha dice "Visita del 14 de marzo" y "14/03 ✓");
+Lorena sonriente (cejas sin fruncir) en "Tanto tiempo", "Que se casen tranquilas.", Q4 y el cierre; "7 limpiezas que no
+se hizo"; "47 clientas a las que ya les tocaba / · nadie les avisó ·"; tarjeta de cierre 54 px, línea chica 46 px,
+rótulos ≥ 50 px; portada con el encuadre más bajo.
+Sonido: c4 = "¿Ya?" de la toma f (el STT lo oye) con 0,3 s de pausa + "Si no se casa nadie." de la e, atempo 1,12;
+l6 = retoma e ("pásales" según el STT), atempo 1,12; l10 atempo 1,1; música cortada en seco al terminar "Mi hermana. En
+dos años." y vuelve con P5; +0,2 s después de "Te espero."; sin interruptor en Q4; recortes: Q1 0,75 s, living 0,8,
+panel 1,1, pausa de P3 1,0, inserto del feed 0,86, cartel 2,2. medir.py: todos los tramos con voz ≥ +6 LU salvo tres
+falsos positivos de ventana (6,5 · 12,5 · 21,0: la voz ya terminó, -28 a -33 LUFS de cola de la ventana de 400 ms).
