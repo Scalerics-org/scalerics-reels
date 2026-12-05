@@ -33,8 +33,24 @@ Todas son cifras y hechos del caso que se cuenta, coherentes entre sí:
 ## Música y efectos (todos reales, CC0)
 - Los mismos archivos de `reels/inmobiliaria-alquileres` (copiar sus créditos de `reels/inmobiliaria-alquileres/fuentes.md`:
   pizzicato, vibra, stinger, tic-real, zumbido, papel, cero, Kenney y la biblioteca de HyperFrames).
-- Ladrido del cachorro: un `ladrido-*.wav` de `reels/vete-racion/assets/sfx/` (Freesound CC0; autor, link y licencia en
-  `reels/veterinaria-vacunas/fuentes.md`): el constructor copia acá la línea del archivo que use.
-- Campanita de la puerta: si no hay una en el repo, una real CC0 (anotar autor, sitio y licencia acá); si no se
-  consigue, `ding` suave. Nada sintetizado con ffmpeg.
+- Ladridos del cachorro (P6 y Q3): `ladrido-corgi_fs630648.wav` ("single bark - small to medium dog", haulaway,
+  https://freesound.org/people/haulaway/sounds/630648/, CC0) y `ladrido-fs261286_1.wav` ("dog-bark.WAV", mcginnster,
+  https://freesound.org/people/mcginnster/sounds/261286/, CC0); los mismos de `reels/veterinaria-vacunas` (ver su fuentes.md).
+- Campanita de la puerta (`campanita.wav`): "Shop door bell.wav", 775noise, Freesound, CC0 (https://freesound.org/people/775noise/sounds/494565/).
 - Narrador del cartel: reusado de `reels/ya-lo-cargo/assets/voice/narrador.wav` (Gemini Rasalgethi).
+
+## Música y efectos (todos reales, CC0; los mismos archivos de `reels/inmobiliaria-alquileres`)
+- Música `bgm/pizzicato.wav`: "Pizzicato Intrigue", younoise, Freesound, CC0 1.0 (https://freesound.org/people/younoise/sounds/569642/).
+- `sfx/vibra.wav`: SpliceSound, Freesound (https://freesound.org/people/SpliceSound/sounds/369839/), CC0 1.0.
+- `sfx/stinger.wav`: "Vibraphone Transition Music Cue", DanJFilms, Freesound, CC0 1.0 (https://freesound.org/people/DanJFilms/sounds/528980/).
+- `sfx/tic-real.mp3`: recorte de "Clock ticking", olver, Freesound, CC0 1.0 (https://freesound.org/people/olver/sounds/130388/).
+- `sfx/zumbido.wav` (el aire de la oficina y del palier): "Climate Control Low Hum", gchase, Freesound, CC0 (https://freesound.org/people/gchase/sounds/144046/).
+- `sfx/papel.wav` (la birome, el papelito de Diego): "Paper slide", Kingofgamers_cz, Freesound, CC0 1.0 (https://freesound.org/people/Kingofgamers_cz/sounds/352914/).
+- `sfx/cero.mp3` (la ficha que se prende en verde): "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, Freesound, CC0 (https://freesound.org/people/GabFitzgerald/sounds/625174/).
+- Kenney (kenney.nl), CC0 1.0: `paso-0..4.wav` ("footstep_concrete_000..004", Impact Sounds), `k-creak.wav` ("creak_2",
+  la silla), `k-metal-click.wav` (la puerta del 3B), `k-tick-1.wav` (la ficha que se apaga), `k-cloth_1.wav` (el brazo que
+  señala), `puerta-abre.wav` ("door_open_1", RPG Audio) y `k-page-turn.wav` (el riiip del post-it; "Page turn", pack
+  "Everyday objects", espejo https://github.com/Asion001/mangarr-sounds).
+- Biblioteca de HyperFrames del repo (`molde/assets/sfx`): `whoosh.mp3`, `whoosh-short.mp3`, `pop.mp3`, `notification.mp3`,
+  `key-press.mp3`, `click-soft.mp3`, `ding.mp3`.
+- Nada sintetizado con ffmpeg.

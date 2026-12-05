@@ -64,7 +64,7 @@ T.p5c = r2(T.a3 + LEN.a3 + 0.08); T.gris = r2(T.p5c + 0.12); T.rotCom = r2(T.p5c
 // P6 · remate del remate: Diego asoma; el post-it con pelusa; el cachorro le ladra; Silvana cierra los ojos
 T.p6 = r2(T.p5c + 0.78); T.sube = r2(T.p6 + 0.02); T.d1 = r2(T.p6 + 0.42);
 T.p6i = r2(T.d1 + pausa("d1", 0.12, 1) - 0.08);   // la segunda: "Silvana." · silencio partido en dos · "Se te cayó esto."
-T.p6b = r2(Math.max(T.d1 + LEN.d1 + 0.45, T.p6i + 1.1)); T.ladra = r2(T.p6b + 0.12);
+T.p6b = r2(Math.max(T.d1 + LEN.d1 + 0.45, T.p6i + 1.1)); T.ladra = r2(T.p6b + 0.18);
 const P1 = r2(T.p6b + 0.62);
 const P2 = r2(P1 + Math.max(2.25, LEN.nar - 0.1));   // la cola de "tarde" se pisa con el iris
 // ---- parte 2 ----
