@@ -35,64 +35,64 @@ const pausas = (v, dmin = 0.12) => {
 };
 const pausa = (v, dmin = 0.12, i = 0) => { const p = pausas(v, dmin); if (!p.length) throw new Error(`sin pausa interna en ${v}`); return p[Math.min(i, p.length - 1)]; };
 const T = {};
+// (r1) recorte a ≤ 44 s (revisión de sonido r1 + decisiones del coordinador): don Alberto recortado también en la parte 1,
+// "Te anoto. Te aviso.", "¿Dónde?", "Anotada.", Q2i más rápido, palier apretado, Q4 sin abrir la puerta, cierre ~3 s
 // ---- parte 1 · octubre ----
 // P1 · cuadro 0: Agustina con el cachorro en brazos, Silvana escribiendo el post-it; la burbuja de Agustina desde el cuadro 0
 T.a1 = 0.1;
 T.s1 = r2(T.a1 + LEN.a1 + 0.1);
 T.p1b = r2(T.s1 - 0.08);                       // contraplano: Silvana por encima del hombro de Agustina (el cachorro adelante)
-T.teAviso = r2(T.s1 + pausa("s1")); T.rip = r2(T.s1 + LEN.s1 - 0.5); T.pega = r2(T.s1 + LEN.s1 + 0.08);
+T.teAviso = r2(T.s1 + pausa("s1")); T.rip = r2(T.s1 + LEN.s1 - 0.45); T.pega = r2(T.s1 + LEN.s1 + 0.08);
 T.p1i = r2(T.s1 + LEN.s1 - 0.12);              // inserto: el post-it que se pega en el monitor ("¡AVISAR!"); se pega adentro del inserto
 // P2 · el montaje mudo: octubre → noviembre → diciembre; caen post-its; el de Agustina se despega y se va atrás del escritorio
-T.p2 = r2(T.p1i + 0.85);
-T.mes = [0, 0.56, 1.12].map((d) => r2(T.p2 + d));
+T.p2 = r2(T.p1i + 0.7);
+T.mes = [0, 0.52, 1.04].map((d) => r2(T.p2 + d));
 T.pi = []; for (let m = 0; m < 3; m++) for (let k = 0; k < 6; k++) T.pi.push(r2(T.mes[m] + 0.05 + k * 0.075));
-T.cae = r2(T.mes[2] + 0.1); T.rot63 = r2(T.p2 + 0.9);
-// P3 · diciembre, lunes: el celular en altavoz (don Alberto); "¡Divino!"; Diego pega la ficha en el panel
-T.p3 = r2(T.p2 + 1.72); T.vibra = r2(T.p3 + 0.05); T.atiende = r2(T.p3 + 0.3); T.al1 = r2(T.atiende + 0.08);
-// corte a Silvana en "Dos dormitorios, acepta perro." (sin plano propio para la ficha: Diego la pega en el panel detrás
-// de Silvana mientras don Alberto termina y ella dice "¡Divino!")
-T.p3b = r2(T.al1 + pausa("al1") - 0.06); T.s2 = r2(T.al1 + LEN.al1 + 0.04);
-T.pin = r2(T.p3b + 0.3); T.rot3 = r2(T.p3b + 0.5);
-// P4 · jueves: se abre la puerta (campanita), Agustina entra con el cachorro: "¡Silvana! ¡Conseguí!" / "¡Qué bueno! ¿Dónde?"
-T.p4 = r2(Math.max(T.s2 + LEN.s2 + 0.05, T.rot3 + 1.3)); T.abre = r2(T.p4 + 0.06); T.a2 = r2(T.p4 + 0.32);
-T.p4b = r2(T.a2 + LEN.a2 + 0.04); T.s3 = r2(T.p4b + 0.1);
+T.cae = r2(T.mes[2] + 0.1); T.rot63 = r2(T.p2 + 0.5);
+// P3 · diciembre, lunes: el celular en altavoz: "Silvana, te dejo el de Pocitos." (al1c, el mismo de la parte 2); "¡Divino!";
+// Diego pega la ficha en el panel detrás de Silvana
+T.p3 = r2(T.p2 + 1.55); T.vibra = r2(T.p3 + 0.05); T.atiende = r2(T.p3 + 0.28); T.al1 = r2(T.atiende + 0.08);
+T.p3b = r2(T.al1 + LEN.al1c + 0.04); T.s2 = r2(T.p3b + 0.2);
+T.pin = r2(T.p3b + 0.12); T.rot3 = r2(T.p3b + 0.35);
+// P4 · jueves: se abre la puerta (campanita), Agustina entra con el cachorro: "¡Silvana! ¡Conseguí!" / "¿Dónde?"
+T.p4 = r2(Math.max(T.s2 + LEN.s2 + 0.05, T.rot3 + 1.12)); T.abre = r2(T.p4 + 0.04); T.a2 = r2(T.p4 + 0.26);
+T.p4b = r2(T.a2 + LEN.a2 + 0.04); T.s3 = r2(T.p4b + 0.06);
 // P5 · la pausita (señala), push-in a la ficha, "Ese. Me avisó otra inmobiliaria.", la pausa (la ficha se apaga)
 T.p5 = r2(T.s3 + LEN.s3 + 0.08); T.senala = r2(T.p5 + 0.05);
 T.p5i = r2(T.p5 + 0.45); T.a3 = r2(T.p5i + 0.18); T.meAviso = r2(T.a3 + pausa("a3"));
 T.p5b = r2(T.meAviso - 0.06);
 T.p5c = r2(T.a3 + LEN.a3 + 0.08); T.gris = r2(T.p5c + 0.12); T.rotCom = r2(T.p5c + 0.2);
 // P6 · remate del remate: Diego asoma; el post-it con pelusa; el cachorro le ladra; Silvana cierra los ojos
-T.p6 = r2(T.p5c + 0.78); T.sube = r2(T.p6 + 0.02); T.d1 = r2(T.p6 + 0.42);
+T.p6 = r2(T.p5c + 0.68); T.sube = r2(T.p6 + 0.0); T.d1 = r2(T.p6 + 0.3);
 T.p6i = r2(T.d1 + pausa("d1", 0.12, 1) - 0.08);   // la segunda: "Silvana." · silencio partido en dos · "Se te cayó esto."
-T.p6b = r2(Math.max(T.d1 + LEN.d1 + 0.45, T.p6i + 1.1)); T.ladra = r2(T.p6b + 0.18);
-const P1 = r2(T.p6b + 0.62);
+T.p6b = r2(Math.max(T.d1 + LEN.d1 + 0.35, T.p6i + 1.0)); T.ladra = r2(T.p6b + 0.15);
+const P1 = r2(T.p6b + 0.5);
 const P2 = r2(P1 + Math.max(2.25, LEN.nar - 0.1));   // la cola de "tarde" se pisa con el iris
 // ---- parte 2 ----
-// Q1 · octubre otra vez: el monitor limpio; el mismo "¿Me avisás?"; Silvana carga la búsqueda; "Cargada. Cuando entre, te llega."
+// Q1 · octubre otra vez: el monitor limpio; "Que acepte perro. ¿Me avisás?"; Silvana carga la búsqueda; "Anotada."
 T.q1 = P2; T.a1b = r2(P2 + 0.12);
-T.q1i = r2(T.a1b + 0.75); T.campo = [0, 1, 2, 3, 4, 5].map((i) => r2(T.q1i + 0.18 + i * 0.2)); T.guarda = r2(T.campo[5] + 0.3); T.guardada = r2(T.guarda + 0.18); T.rotQ1 = r2(Math.max(T.q1i + 0.3, T.a1b + LEN.a1c + 0.16));
-T.s4 = r2(Math.max(T.guardada + 0.05, T.a1b + LEN.a1c + 0.06)); T.q1b = r2(T.s4 + pausa("s4") - 0.06);   // "Cargada." sobre el inserto; "Cuando entre, te llega." con los dos
+T.q1i = r2(T.a1b + 0.6); T.campo = [0, 1, 2, 3, 4, 5].map((i) => r2(T.q1i + 0.15 + i * 0.12)); T.guarda = r2(T.campo[5] + 0.22); T.guardada = r2(T.guarda + 0.16); T.rotQ1 = r2(Math.max(T.q1i + 0.3, T.a1b + LEN.a1c + 0.12));
+T.s4 = r2(Math.max(T.guardada + 0.05, T.a1b + LEN.a1c + 0.06));   // "Anotada." sobre el inserto (sin plano de vuelta)
 // Q2 · diciembre, lunes: el mismo audio de don Alberto; al cargar la propiedad, "Coincide con 4 búsquedas"; avisos
-T.q2 = r2(T.s4 + LEN.s4 + 0.12); T.vibra2 = r2(T.q2 + 0.04); T.atiende2 = r2(T.q2 + 0.24); T.al1b = r2(T.atiende2 + 0.08);
-T.q2i = r2(T.al1b + 0.75); T.gira = T.q2i;
-T.cuenta = [r2(T.q2i + 0.55), r2(T.q2i + 1.05)]; T.fil = [0, 1, 2, 3].map((i) => r2(T.q2i + 0.6 + i * 0.2)); T.env = [0, 1, 2, 3].map((i) => r2(T.fil[3] + 0.35 + i * 0.16)); T.rotQ2 = r2(Math.max(T.q2i + 0.35, T.al1b + LEN.al1c + 0.16));   // el panel con aire (la parte 2 sostiene el 50 %)
-T.s5 = r2(Math.max(T.env[3] + 0.4, T.al1b + LEN.al1c + 0.06)); T.q2b = r2(T.s5 + pausa("s5") - 0.06);   // "Cuatro lo buscaban." sobre el panel; "Ya les llegó." con ella
+T.q2 = r2(Math.max(T.s4 + LEN.s4 + 0.12, T.rotQ1 + 0.9)); T.vibra2 = r2(T.q2 + 0.04); T.atiende2 = r2(T.q2 + 0.22); T.al1b = r2(T.atiende2 + 0.08);
+T.q2i = r2(T.al1b + 0.7); T.gira = T.q2i;
+T.cuenta = [r2(T.q2i + 0.4), r2(T.q2i + 0.9)]; T.fil = [0, 1, 2, 3].map((i) => r2(T.q2i + 0.45 + i * 0.15)); T.env = [0, 1, 2, 3].map((i) => r2(T.fil[3] + 0.2 + i * 0.12)); T.rotQ2 = r2(Math.max(T.q2i + 0.35, T.al1b + LEN.al1c + 0.12));
+T.s5 = r2(Math.max(T.cuenta[1] + 0.2, T.al1b + LEN.al1c + 0.06)); T.q2b = r2(Math.max(T.s5 + pausa("s5") - 0.06, T.env[3] + 0.25));   // "Cuatro lo buscaban." con el contador en 4; "Ya les llegó." con ella
 // Q3 · lunes 10:02, el palier 3B: a Agustina le llega el aviso con fotos; toca "Quiero visitarla"; "¡Nos avisaron!"
-T.q3 = r2(T.s5 + LEN.s5 + 0.2); T.vibA = r2(T.q3 + 0.25);
-T.q3i = r2(T.q3 + 0.7); T.rotQ3 = r2(T.q3i + 0.3); T.toca = r2(T.q3i + 0.9); T.visita = r2(T.toca + 0.26);
-T.q3b = r2(T.visita + 0.55); T.a4 = r2(T.q3b + 0.08); T.ladra2 = r2(T.a4 + LEN.a4 + 0.04);
-// Q4 · jueves: la puerta; el mismo "¡Silvana! ¡Conseguí!"; "¿El de Pocitos?"; "Ese. Me avisaste vos."
-T.q4 = r2(T.ladra2 + 0.6); T.abre2 = r2(T.q4 + 0.06); T.a2b = r2(T.q4 + 0.38);
-T.q4b = r2(T.a2b + LEN.a2 + 0.04); T.s6 = r2(T.q4b + 0.1);
-T.q4c = r2(T.s6 + LEN.s6 + 0.06); T.senala2 = r2(T.q4c + 0.02); T.a5 = r2(T.q4c + 0.22); T.meAvisaste = r2(T.a5 + pausa("a5"));
-T.q4d = r2(T.meAvisaste - 0.06);   // contraplano de Agustina en "Me avisaste vos." (como P5b)
+T.q3 = r2(T.s5 + LEN.s5 + 0.15); T.vibA = r2(T.q3 + 0.15);
+T.q3i = r2(T.q3 + 0.5); T.rotQ3 = r2(T.q3i + 0.25); T.toca = r2(T.q3i + 0.6); T.visita = r2(T.toca + 0.24);
+T.q3b = r2(T.visita + 0.46); T.a4 = r2(T.q3b + 0.06); T.ladra2 = r2(T.a4 + LEN.a4 + 0.02);
+// Q4 · jueves: Agustina ya en la puerta (sin abrirla); el mismo "¡Silvana! ¡Conseguí!"; "¿El de Pocitos?"; "Ese. Me avisaste vos."
+T.q4 = r2(T.ladra2 + 0.45); T.abre2 = r2(T.q4 - 1.0); T.a2b = r2(T.q4 + 0.08);
+T.q4b = r2(T.a2b + LEN.a2 + 0.04); T.s6 = r2(T.q4b + 0.12);
+T.q4c = r2(T.s6 + LEN.s6 + 0.08); T.senala2 = r2(T.q4c + 0.02); T.a5 = r2(T.q4c + 0.3); T.q4i = r2(T.a5 - 0.08); T.meAvisaste = r2(T.a5 + pausa("a5"));
+T.q4d = r2(T.meAvisaste - 0.06);   // contraplano de Agustina en "Me avisaste vos." (como P5b); Q4i: push-in a la ficha en "Ese." (como P5i)
 // Q5 · Diego pega el último post-it, "ALQUILADO", en la ficha: se prende en verde
-T.q5 = r2(T.a5 + LEN.a5 + 0.12); T.alq = r2(T.q5 + 0.35); T.verde = r2(T.q5 + 0.55); T.rotQ5 = r2(T.q5 + 0.6);
-// Z · el cierre: Silvana a cámara; la tarjeta cae en "AVISAME"
-// J-cut: "Comentá" arranca sobre la ficha verde; el corte a Z y la tarjeta caen en "AVISAME" (PAL.s7[1], STT)
-T.s7 = r2(T.q5 + 1.48); T.z = r2(T.s7 + PAL.s7[1].a - 0.06); T.palabra = T.z;
-const DUR = Math.ceil((Math.ceil((T.s7 + LEN.s7 + 0.3) * 30) / 30) * 1e4) / 1e4;
-T.cierre = r2(DUR - 1.5);
+T.q5 = r2(T.a5 + LEN.a5 + 0.1); T.alq = r2(T.q5 + 0.4); T.verde = r2(T.q5 + 0.5); T.rotQ5 = r2(T.q5 + 0.6);
+// Z · el cierre: Silvana a cámara; J-cut: "Comentá" arranca sobre la ficha verde; el corte a Z y la tarjeta caen en "AVISAME"
+T.s7 = r2(T.q5 + 1.2); T.z = r2(T.s7 + PAL.s7[1].a - 0.06); T.palabra = T.z;
+const DUR = Math.ceil((Math.ceil((T.s7 + LEN.s7 + 0.22) * 30) / 30) * 1e4) / 1e4;
+T.cierre = r2(DUR - 1.3);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -224,9 +224,9 @@ for (const [id, a, b, txt] of CHIPS) {
         </g>
         <g class="burbujas">
           <circle class="bu" cx="240" cy="1500" r="34" fill="none" stroke="${CR}" stroke-width="10"/>
-          <circle class="bu" cx="1270" cy="1560" r="26" fill="none" stroke="${CR}" stroke-width="9"/>
+          <circle class="bu" cx="1150" cy="1700" r="26" fill="none" stroke="${CR}" stroke-width="9"/>
           <circle class="bu" cx="330" cy="1620" r="18" fill="none" stroke="${NAVY}" stroke-width="8"/>
-          <circle class="bu" cx="1290" cy="1400" r="40" fill="none" stroke="${NAVY}" stroke-width="10"/>
+          <circle class="bu" cx="1120" cy="1640" r="40" fill="none" stroke="${NAVY}" stroke-width="10"/>
           <circle class="bu" cx="500" cy="1960" r="22" fill="none" stroke="${CR}" stroke-width="8"/>
           <circle class="bu" cx="560" cy="560" r="30" fill="none" stroke="${CR}" stroke-width="9"/>
         </g>
@@ -309,7 +309,7 @@ const campana = (t, techo = -36) => s("sfx/campanita.wav", t, 0, { techo, dur: 0
 const amb = (a, b, desde = 0, techo = -52) => s("sfx/zumbido.wav", a, 0, { loop: true, desde, dur: r2(b - a), fi: 0.05, fin: 0.2, techo, lp: 600 });
 amb(0, P1);
 // la música: baja en "Ese." (P5), queda colgada en la pausa y se corta seca en "esto." (P6)
-s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.d1 + LEN.d1 - 0.05), fin: 0.03, techo: -37, duck: [[r2(T.a3 - 0.2), r2(T.p6 + 0.1), 0.5]] });
+s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.d1 + LEN.d1 - 0.05), fin: 0.03, techo: -33, duck: [[r2(T.a3 - 0.2), r2(T.p6 + 0.1), 0.5]] });
 // P1 · la birome, el riiip del post-it, el pegado
 s("sfx/papel.wav", 0.02, 0, { techo: -44, dur: 0.5, fin: 0.2, hp: 1500 });
 voz("a1", T.a1);
@@ -327,7 +327,7 @@ pop(T.rot63, -40);
 // P3 · vibra, atiende; el altavoz; "¡Divino!"; la ficha al panel
 s("sfx/whoosh-short.mp3", T.p3 - 0.05, 0, { techo: -46 });
 vibra(T.vibra, -35, 0.26); toque(T.atiende, -38);
-voz("al1", T.al1, 1);
+voz("al1c", T.al1, 1);
 s("sfx/whoosh-short.mp3", T.p3b - 0.04, 0, { techo: -48 });
 voz("s2", T.s2);
 s("sfx/whoosh-short.mp3", T.pin - 0.35, 0, { techo: -48 });
@@ -369,7 +369,6 @@ s("sfx/whoosh.mp3", T.q1i - 0.1, 0, { techo: -42 });
 pop(T.rotQ1, -42);
 T.campo.forEach((t, i) => { tecla(t - 0.06, -40); tecla(t, -40); });
 toque(T.guarda, -35); ding(T.guardada, -36);
-s("sfx/whoosh-short.mp3", T.q1b - 0.04, 0, { techo: -48 });
 voz("s4", T.s4);
 // Q2 · vibra, atiende; el mismo don Alberto; el monitor que gira; el contador; las coincidencias; los avisos
 s("sfx/whoosh-short.mp3", T.q2 - 0.05, 0, { techo: -46 });
@@ -394,12 +393,13 @@ voz("a4", T.a4);
 ladrido(T.ladra2, "fs261286_1", -32); ladrido(T.ladra2 + 0.3, "corgi_fs630648", -34);
 // Q4 · la puerta, la campanita, el mismo "¡Silvana! ¡Conseguí!"; "¿El de Pocitos?"; "Ese. Me avisaste vos."
 s("sfx/whoosh-short.mp3", T.q4 - 0.05, 0, { techo: -46 });
-s("sfx/puerta-abre.wav", T.abre2, 0, { techo: -40, dur: 0.6, fin: 0.2 }); campana(T.abre2 + 0.06, -34);
-pasos(T.abre2 + 0.25, T.q4b, 3, -46);
+campana(T.q4 + 0.02, -35);   // (r1) ya está en la puerta: la campanita todavía suena
+pasos(T.q4 + 0.1, T.q4b, 2, -46);
 voz("a2", T.a2b);
 s("sfx/whoosh-short.mp3", T.q4b - 0.04, 0, { techo: -48 });
 voz("s6", T.s6);
 s("sfx/whoosh-short.mp3", T.q4c - 0.04, 0, { techo: -50 }); s("sfx/k-cloth_1.wav", T.senala2, 0, { techo: -44 }); s("sfx/whoosh-short.mp3", T.q4d - 0.04, 0, { techo: -50 });
+s("sfx/whoosh.mp3", T.q4i - 0.08, 0, { techo: -42 });
 voz("a5", T.a5);
 // Q5 · el riiip del último post-it, el pegado, la ficha en verde
 s("sfx/whoosh.mp3", T.q5 - 0.08, 0, { techo: -42 });
@@ -410,6 +410,8 @@ s("sfx/whoosh-short.mp3", T.z - 0.06, 0, { techo: -46 });
 voz("s7", T.s7);
 pop(T.palabra + 0.02, -40);
 pop(T.cierre + 0.05, -44);
+// (r1) los whooshes de corte +3 dB (en el celular no se oían)
+for (const x of S) if (x[0].startsWith("sfx/whoosh")) x[3].techo = Math.min(-34, (x[3].techo ?? -40) + 3);
 // la cama +7 dB; en los tramos sin voz (el ding de P6, Q3) los SFX +4 dB (nunca por encima del techo)
 for (const x of S) { const [f, t0, , o] = x; if (o.voz) continue; if (f.startsWith("bgm/")) { o.techo = Math.min(TECHO, (o.techo ?? TECHO) + 7); continue; }
 }
