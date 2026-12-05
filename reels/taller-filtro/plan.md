@@ -1,5 +1,7 @@
 # taller-filtro · plan · TALLERES MECÁNICOS, dolor + solución (3D real), ~45 s
 
+> **Estado (constructor, 05-12):** render de 47,0 s (parte 1 21,17 · cartel 2,36 · parte 2 + cierre 23,47 = 50 %). Cortes por duración: sin "Maxi. La moto." ni el plano del casco (P3m) y sin el plano del casco colgado en Q3. El banco quedó a la derecha y el cierre es Óscar delante de la estantería. Ver NOTAS-constructor.md.
+
 **De qué trata.** Martes 15/12, 8:00, "Mecánica Óscar". El auto de Walter arriba del elevador, el aceite cayendo al balde:
 **"Son veinte minutos, ¿no?"** / **"Veinte. Maxi, alcanzame un filtro."** La caja "FILTRO DE ACEITE" no pesa nada:
 **"Jefe… está vacía."** / **"Imposible. De esos siempre hay."** (las cajas de al lado suenan huecas). El aceite ya está

@@ -33,7 +33,19 @@ repuesto que el taller cargó para ese trabajo.
 `reels/ya-lo-cargo/assets/voice/narrador.wav`). Textos en `partes/NN-<personaje>.txt` (los arma el constructor; lista en
 `plan.md`).
 
-## Música y efectos
-Los del set de taller-garantia (créditos y licencias en `reels/taller-garantia/fuentes.md`, todos CC0 o de la biblioteca
-del repo). Los que haya que sumar (goteo de aceite, moto que arranca, bocina, nudillos sobre cartón) tienen que ser
-grabaciones reales CC0: el constructor anota acá autor, sitio, link y licencia de cada uno. Nada sintetizado con ffmpeg.
+## Música y efectos (usados)
+Todos son grabaciones reales con licencia libre, copiadas de otros reels del repo (allí están las mismas licencias); nada
+sintetizado con ffmpeg. No hizo falta bajar nada nuevo.
+- `bgm/pizzicato.wav` y `bgm/pizzicato-lleno.wav`: "Pizzicato Intrigue", younoise, Freesound, CC0 1.0 (https://freesound.org/people/younoise/sounds/569642/).
+- BigSoundBank (bigsoundbank.com), CC0 1.0:
+  - `sfx/gota.wav` (el aceite que gotea en el balde): "Drops of water #1" (#1384), https://bigsoundbank.com/drops-of-water-1-s1384.html (de reels/corralon-presupuesto y taller-presupuestos).
+  - `sfx/bocina.wav` (la bocina del sedán del turno de las 9:30, dos toques, un poco más grave): "Car horn #4" (#0260), https://bigsoundbank.com/car-horn-4-s0260.html (de reels/corralon-presupuesto).
+  - `sfx/bsb-moto-arranca.wav` (la moto de Maxi que arranca; 0,6-1,55 s): "Starting a Motorcycle" (#0884), https://bigsoundbank.com/starting-a-motorcycle-s0884.html (de reels/pizzeria-pedidos).
+  - `sfx/bsb-moto-acel.wav` (la moto que sale por el portón): "75 cm3 Motorcycle Acceleration" (#0603), https://bigsoundbank.com/75-cm3-motorcycle-acceleration-s0603.html (de reels/pizzeria-pedidos).
+  - `sfx/bsb-caja.wav` (la caja de cartón: la sacude vacía, la tapa, la que se aplasta): "Gift Package, Opening #1" (#3533), https://bigsoundbank.com/gift-package-opening-1-s3533.html (de reels/dist-vencido).
+  - `sfx/llaves.wav` ("Keys in a hand", #0445, https://bigsoundbank.com/keys-in-a-hand-s0445.html).
+- Kenney (kenney.nl, "Impact Sounds" / "Interface Sounds"), CC0 1.0: `sfx/k-bolsa-m.wav` ("impactSoft_medium_001": los tres golpes de nudillos en el cartón hueco, un poco acelerados), `sfx/k-bolsa-0.wav` ("impactSoft_heavy_000": la caja llena que pesa), `sfx/k-book_place_1.wav` / `k-book_place_2.wav` (la caja que vuelve al estante, la que cae al tacho), `sfx/k-cloth_1.wav` / `k-cloth_2.wav` (la caja que sube, la bolsita), `sfx/k-tick-1.wav` (el reloj que corre, los tics de la interfaz), `sfx/k-metal-click.wav`, `sfx/paso-0..4.wav` ("footstep_concrete_000..004": los pasos de Maxi al volver).
+- Freesound, CC0 1.0: `sfx/calle-tramo.wav` ("Small quiet street ambience", Oper8, https://freesound.org/people/Oper8/sounds/241135/), `sfx/stinger.wav` ("Vibraphone Transition Music Cue", DanJFilms, https://freesound.org/people/DanJFilms/sounds/528980/), `sfx/cero.mp3` (los dings; "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/).
+- Biblioteca de HyperFrames del repo (`molde/assets/sfx`): `whoosh.mp3`, `whoosh-short.mp3`, `pop.mp3`, `notification.mp3`, `click-soft.mp3`, `glitch-1.mp3`.
+- Voces: Gemini TTS (Charon, Umbriel, Puck), `herramientas/voz.mjs`; el narrador del cartel ("Un sistema más tarde.",
+  Rasalgethi) es el audio de `reels/ya-lo-cargo/assets/voice/narrador.wav`.
