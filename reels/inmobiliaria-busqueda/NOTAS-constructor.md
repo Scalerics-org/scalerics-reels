@@ -149,3 +149,16 @@ No arreglado: los textos de los post-its de relleno (decorado, ~14 px); P1 3,44 
 Render r1: 652 s (10,9 min; un render anterior de 498 s descartado por los dos defectos de arriba). Paso 10: -14,0 LUFS,
 true peak -7,1 dBTP, pico -5,8 dBFS. medir.py: voz − resto mínimo +7,7 LU (ventanas pareadas; criterio viejo +6,8).
 medir-sfx.py: máximo sin voz -31,0. check: 0 errores (warning: P1 3,44 s).
+
+## Corrección r2 (05-12)
+Duración 43,77 s (parte 2 50,1 %; cierre 3,0 s). Arreglado: la puerta abre hacia afuera y Agustina arranca ya adentro (z
+4,85): ninguna barra le pasa por delante (P4 y Q4) · Q2: la burbuja de don Alberto se va antes de "No coinciden" y el
+rótulo "Entra una propiedad…" pasa entero a Q2b (antes parpadeaba 2 cuadros) · "Te anoto. Te aviso.": plano medio de
+Silvana desde la derecha, con la boca a la vista (sin la nuca de Agustina) · cuadro 0: Agustina en 3/4 (cabeza a -0,55),
+cámara más a la izquierda, el marco del monitor navy claro y entero, Diego fuera del plano (los post-its le caían en la
+cara) · P6b: Agustina menos de perfil (el ojo ya no se sale) y cámara corrida · portada: fondo limpio nuevo sin Diego ·
+"Coincide con 1 búsqueda" en singular · "No coinciden: 59" a 62 px de canvas · lapicero oculto en P6 (las biromes cruzaban
+la boca de Diego) · Diego más a la derecha en Q5 (ya no asoma media cabeza). El post-it del inserto quedó como en r1 (al
+probar meterlo detrás de los dedos, la manga lo tapaba).
+Render r2: 542 s. Paso 10: -14,0 LUFS, true peak -7,1 dBTP, pico -5,8 dBFS. medir.py: +7,7 LU mínimo (viejo +6,8).
+medir-sfx: -31,0. check: 0 errores. Verificado cuadro por cuadro en los 29 cortes del MP4 y en la entrada por la puerta.
