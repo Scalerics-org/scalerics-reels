@@ -91,7 +91,7 @@ T.q4d = r2(T.meAvisaste - 0.06);   // contraplano de Agustina en "Me avisaste vo
 T.q5 = r2(T.a5 + LEN.a5 + 0.1); T.alq = r2(T.q5 + 0.4); T.verde = r2(T.q5 + 0.5); T.rotQ5 = r2(T.q5 + 0.6);
 // Z · el cierre: Silvana a cámara; J-cut: "Comentá" arranca sobre la ficha verde; el corte a Z y la tarjeta caen en "AVISAME"
 T.s7 = r2(T.q5 + 1.2); T.z = r2(T.s7 + PAL.s7[1].a - 0.06); T.palabra = T.z;
-const DUR = Math.ceil((Math.ceil((T.s7 + LEN.s7 + 0.22) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.s7 + LEN.s7 + 0.08) * 30) / 30) * 1e4) / 1e4;   // (r2) cierre ≤ 3,0 s
 T.cierre = r2(DUR - 1.3);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------

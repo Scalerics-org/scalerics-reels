@@ -279,7 +279,7 @@ const POSTIT_TXT = ["Buceo · garaje", "llamar a Rosa", "1 dorm. Centro", "mono.
   monS = new THREE.Group(); monS.position.set(MS.x, MESA_Y, MS.z); monS.rotation.y = MS.ry; OF.add(monS);
   monS.add(caja(0.08, 0.16, 0.06, M.navy, 0, 0.08, -0.05)); monS.add(caja(0.26, 0.018, 0.18, M.navy, 0, 0.009, -0.04));
   const CY = 0.17 + MS.H / 2;
-  monS.add(caja(MS.W + 0.05, MS.H + 0.05, 0.04, M.navy, 0, CY, 0, 0.016));
+  monS.add(caja(MS.W + 0.05, MS.H + 0.05, 0.04, M.edge, 0, CY, 0, 0.016));   // (r2) marco navy claro (de espaldas era un bloque negro)
   const pm = new THREE.Mesh(new THREE.PlaneGeometry(MS.W, MS.H), new THREE.MeshBasicMaterial({ map: pantMS, toneMapped: false })); pm.position.set(0, CY, 0.0205); monS.add(pm);
   monS.userData.centro = V3(0, CY, 0.0205); monS.userData.CY = CY;
   // los lugares del marco: arriba (sobresalen para arriba), a los costados (para afuera) y abajo (cuelgan)
@@ -636,7 +636,7 @@ function dibujarMS(t) {
     x.fillStyle = "#3fa60a"; x.font = F(900, 58); x.fillText("$ 38.000", 410, 430); x.fillStyle = "#1f3254"; x.font = F(700, 40); x.fillText("acepta mascotas", 410, 488);
     if (cargada) {
       rr(x, 30, 548, w - 60, 150, 30, nc ? "#5ce611" : "#d9d7c9", "#0b1220", 8);
-      x.fillStyle = "#0b1220"; x.font = F(900, 64); x.fillText(`Coincide con ${nc} búsquedas`, 60, 610); x.font = F(700, 46); x.fillText("de 63 búsquedas activas", 62, 666);
+      x.fillStyle = "#0b1220"; x.font = F(900, 64); x.fillText(`Coincide con ${nc} búsqueda${nc === 1 ? "" : "s"}`, 60, 610); x.font = F(700, 46); x.fillText("de 63 búsquedas activas", 62, 666);
     }
     COINC.forEach(([nom, det], i) => {
       if (i >= nf) return;
@@ -646,7 +646,7 @@ function dibujarMS(t) {
       if (env) { rr(x, w - 470, y + 30, 420, 92, 46, "#16243d"); x.fillStyle = "#5ce611"; x.font = F(800, 44); x.fillText("Aviso enviado", w - 444, y + 77); tilde(x, w - 90, y + 77, 34, "#5ce611", 9); }
       else { x.fillStyle = "#5ce611"; x.beginPath(); x.arc(w - 100, y + 76, 38, 0, 7); x.fill(); tilde(x, w - 100, y + 79, 40, "#0b1220"); }
     });
-    if (nf >= 4) { x.fillStyle = "#3d4450"; x.textAlign = "center"; ajustar(x, "No coinciden: 59 · no se les manda nada", 800, 54, w - 60); x.fillText("No coinciden: 59 · no se les manda nada", w / 2, 1440 + 30); x.textAlign = "left"; }
+    if (nf >= 4) { x.fillStyle = "#3d4450"; x.textAlign = "center"; ajustar(x, "No coinciden: 59 · no se les manda nada", 800, 62, w - 40); x.fillText("No coinciden: 59 · no se les manda nada", w / 2, 1440 + 30); x.textAlign = "left"; }
   } else {
     clave = modo; if (clave === claveMS) return; claveMS = clave;
     x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); cab("Búsquedas", "interesados · diciembre");
@@ -860,8 +860,8 @@ const AG1 = { x: 0.48, z: 1.6, giro: -0.8 };   // (r1) más a la derecha: no le 
 const AG2 = { x: -0.32, z: 1.95, giro: 0.62 };   // jueves: entra por la puerta y queda adelante a la izquierda
 const DGP = { x: 1.42, z: -2.18 };              // Diego en el panel (pega la ficha / el ALQUILADO)
 const DGA = { x: 0.68, z: 0.36 };   // (r1) más atrás: la cabeza ya no atraviesa el tablero                // Diego agachado detrás del escritorio de Silvana, a su izquierda (P6)
-const CAM_A = (k) => [lerp(0.12, 0.11, k), 1.45, lerp(4.1, 3.95, k), 0.08, 1.2, 0.6, 50];   // (r1) más atrás: Silvana entera, el monitor y Agustina de perfil          // el cuadro 0: los dos y el monitor
-const CAM_B = (k) => [1.15, 1.5, lerp(2.0, 1.94, k), 0.0, 1.24, 0.3, 44];                       // contraplano: por encima del hombro de Agustina
+const CAM_A = (k) => [lerp(0.04, 0.03, k), 1.45, lerp(4.15, 4.0, k), 0.02, 1.2, 0.6, 50];   // (r1) más atrás: Silvana entera, el monitor y Agustina de perfil          // el cuadro 0: los dos y el monitor
+const CAM_B = (k) => [1.45, 1.55, lerp(1.78, 1.72, k), 0.0, 1.22, 0.3, 40];   // (r2) más alta y a la derecha: se le ve la boca a Silvana                       // contraplano: por encima del hombro de Agustina
 const CAM_C = (k) => [lerp(0.98, 0.96, k), 1.45, lerp(-0.45, -0.62, k), 1.02, 1.35, -2.54, 46];       // (r1) el panel de cerca: Diego pega la ficha (≥ 35 % del ancho); "¡Divino!" de Silvana en off
 const CAM_D = (k) => [0.78, 1.6, lerp(-0.6, -0.45, k), -0.66, 1.05, 3.6, 30];   // (r1) más cerrado: Agustina entra más grande                    // la puerta, desde atrás de Silvana
 const CAM_SC = (k) => [0.06, 1.33, lerp(2.15, 2.05, k), 0.02, 1.27, 0.3, 40];                      // Silvana de cerca
@@ -869,7 +869,7 @@ const CAM_E = (k) => [lerp(-0.2, -0.18, k), 1.42, lerp(3.75, 3.68, k), 0.2, 1.3,
 const CAM_F = (k) => [0.55, 1.5, lerp(0.22, 0.3, k), -0.3, 1.43, 1.95, 40];                      // Agustina, desde al lado de Silvana
 const CAM_G = (k) => [0.45, 1.33, lerp(2.6, 2.42, k), 0.3, 1.33, -0.6, 52];   // (r1) Silvana entera y la ficha gris, con push-in                      // Silvana de cerca con la ficha atrás
 const CAM_H = (k) => [0.38, 1.36, lerp(2.95, 2.85, k), 0.33, 1.16, 0.5, 46];                      // Diego asoma (desde la izquierda)
-const CAM_I = (k) => [lerp(-0.02, -0.04, k), 1.24, lerp(3.35, 3.25, k), -0.06, 1.1, 0.9, 50];        // el cachorro ladra; Silvana con los ojos cerrados
+const CAM_I = (k) => [lerp(-0.1, -0.12, k), 1.26, lerp(3.45, 3.35, k), -0.08, 1.1, 0.9, 50];        // el cachorro ladra; Silvana con los ojos cerrados
 const CAM_J = (k) => [0.12, 1.34, lerp(2.5, 2.42, k), -0.12, 1.2, 0.5, 44];                        // Silvana con el monitor girado
 const CAM_PAL = (k) => [PX + 0.1, 1.3, lerp(3.3, 3.15, k), PX + 0.05, 1.0, 0.6, 46];
 const CAM_PAL2 = (k) => [PX + 0.3, 1.32, lerp(3.1, 3.0, k), PX + 0.14, 1.0, 0.6, 50];
@@ -1041,7 +1041,7 @@ function poseDiego(t) {
   const agachado = t >= T.p6 && t < P1;
   let pr;
   if (enPanel) {
-    pr = { x: t < P1 ? 1.62 : DGP.x, y: 0, z: DGP.z, giro: Math.PI - 0.55, sentado: 0, inclina: 0.03, ...aC(-0.35, 0.0), ...NADA, manoI: [0.19, 0.12, 0.1], codoI: [1, -0.6, -0.2], manoD: [-0.19, 0.12, 0.1], codoD: [-1, -0.6, -0.2], dedoI: 0, dedoD: 0, t };
+    pr = { x: t < P1 ? 1.62 : 1.66, y: 0, z: DGP.z, giro: Math.PI - 0.55, sentado: 0, inclina: 0.03, ...aC(-0.35, 0.0), ...NADA, manoI: [0.19, 0.12, 0.1], codoI: [1, -0.6, -0.2], manoD: [-0.19, 0.12, 0.1], codoD: [-1, -0.6, -0.2], dedoI: 0, dedoD: 0, t };
     Object.assign(pr, { ojos: { abiertos: 1, x: -0.3, y: 0.1, feliz: 0.2 }, cejas: { alto: 0.2, ang: 0 }, boca: { sonrisa: 0.3, abierta: 0, ancho: 1 } });
     pr.mano = "panel";
     { const u = t < P1 ? sube(t, T.pin - 0.45, 0.3) * (1 - sube(t, T.pin + 0.5, 0.3)) : sube(t, T.q5 - 0.05, 0.25) * (1 - sube(t, T.alq + 0.35, 0.3)); if (u > 0) { diego.poner({ ...pr }); const f = mundo(fichaPro, V3(t < P1 ? 0.15 : 0.16, t < P1 ? 0.12 : 0.17, 0.06)); pr.manoI = lerpV(pr.manoI, aCuerpo(diego, f), u); pr.codoI = [1, -0.4, -0.3]; } }
@@ -1065,7 +1065,7 @@ function poseDiego(t) {
 // dónde está: AG1 (octubre), entrando por la puerta (P4/Q4), AG2 (jueves), el palier (Q3)
 function raizAgustina(t) {
   const camina = (t >= T.p4 && t < T.p4b) || (t >= T.q4 && t < T.q4b);
-  if (camina) { const t0 = t < P1 ? T.p4 : T.q4, t1 = t < P1 ? T.p4b : T.q4b, u = sg(t, t0 + 0.12, t1 + 0.15); return { x: lerp(-0.72, -0.42, u), z: lerp(t < P1 ? 5.55 : 4.75, 2.7, u),   // (r1) el jueves de la parte 2 ya está en la puerta
+  if (camina) { const t0 = t < P1 ? T.p4 : T.q4, t1 = t < P1 ? T.p4b : T.q4b, u = sg(t, t0 + 0.12, t1 + 0.15); return { x: lerp(-0.72, -0.42, u), z: lerp(4.85, 2.7, u),   // (r1) el jueves de la parte 2 ya está en la puerta
  giro: Math.PI - 0.12, paso: u > 0 && u < 1 ? 1 : 0, y: 0 }; }
   if ((t >= T.p4b && t < P1) || (t >= T.q4b && t < T.q5)) return { x: AG2.x, z: AG2.z, giro: (t >= T.p5b && t < T.p5c) || t >= T.q4d - 0.02 ? 2.0 : AG2.giro, paso: 0, y: 0 };   // en el contraplano gira hacia Silvana
   return { x: AG1.x, z: AG1.z, giro: AG1.giro, paso: 0, y: 0 };
@@ -1077,7 +1077,7 @@ function poseAgustinaOf(t) {
     manoD: [-0.09, 0.06, 0.21], codoD: [-1, -0.5, 0.2], manoI: [0.08, 0.17, 0.25], codoI: [1, -0.5, 0.2], dedoI: 0, dedoD: 0, t };
   // a quién mira: a Silvana (cabeza a la cara de ella)
   pr.cabeza = { giro: 0, asiente: 0.04, ladea: 0.05 };
-  if (!r.paso) { const g = caraHacia({ raiz: agustina.raiz }, V3(SIL.x, 1.2, SIL.z)); pr.cabeza.giro = cl(g, -0.8, 0.8); pr.ojos.x = cl(g * 0.6, -0.6, 0.6); }
+  if (!r.paso) { const g = caraHacia({ raiz: agustina.raiz }, V3(SIL.x, 1.2, SIL.z)); pr.cabeza.giro = cl(g, (t < T.p2 || (t >= P2 && t < T.q2)) ? -0.55 : -0.8, 0.8); pr.ojos.x = cl(g * 0.6, -0.6, 0.6); }   // (r2) en octubre 3/4: se le ve la boca
   if (t < T.p2 || (t >= P2 && t < T.q2)) { pr.cejas = { alto: 0.55, ang: 0.15 }; pr.boca = { sonrisa: 0.5, abierta: 0, ancho: 1.04 }; }   // pidiendo el favor
   if (r.paso) { pr.ojos = { abiertos: 1, x: 0, y: 0.05, feliz: 0.6 }; pr.cejas = { alto: 0.75, ang: -0.05 }; pr.boca = { sonrisa: 0.8, abierta: 0, ancho: 1.12 }; pr.cabeza = { giro: 0.1, asiente: -0.04, ladea: 0.05 }; }
   // señala la ficha con la izquierda (P5 y Q4c), por encima del hombro de Silvana
@@ -1087,6 +1087,7 @@ function poseAgustinaOf(t) {
     pr.manoI = lerpV(pr.manoI, aCuerpo(agustina, d), sen); pr.dedoI = sen > 0.4 ? 1 : 0; pr.codoI = [1, -0.3, -0.2];
     pr.boca = { sonrisa: 0.75, abierta: 0, ancho: 1.1 }; pr.ojos = { abiertos: 1, x: 0.2, y: 0.05, feliz: 0.6 };
   }
+  if (t >= T.p6b && t < P1) { pr.cabeza = { giro: 0.25, asiente: 0.06, ladea: 0.04 }; pr.ojos = { abiertos: 1, x: 0.3, y: 0, feliz: 0.2 }; }   // (r2) en el ladrido, menos de perfil (el ojo se salía del contorno)
   bocaVoz(pr, t, T.a1, ENV.a1, 0.5); bocaVoz(pr, t, T.a2, ENV.a2, 0.55); bocaVoz(pr, t, T.a3, ENV.a3, 0.5);
   bocaVoz(pr, t, T.a1b, ENV.a1c, 0.5); bocaVoz(pr, t, T.a2b, ENV.a2, 0.55); bocaVoz(pr, t, T.a5, ENV.a5, 0.5);
   return pr;
@@ -1166,7 +1167,7 @@ function ponerPostitAg(t, pa) {
   }
   if (t >= T.p6 && diego.raiz.visible) {
     // entre dos dedos de Diego, de frente a la cámara
-    const h = manoW(diego, 1); g.visible = true; g.position.copy(h.add(V3(-0.04, 0.06, 0.06)));   // (r1) la esquina entre los dedos
+    const h = manoW(diego, 1); g.visible = true; g.position.copy(h.add(V3(-0.04, 0.06, 0.06)));   // (r2) la esquina detrás de los dedos   // (r1) la esquina entre los dedos
     g.rotation.set(-0.08, 0, -0.12);
   }
 }
@@ -1200,7 +1201,7 @@ function renderAt(tIn) {
   // el teléfono parado: vibra cuando llama don Alberto
   { const vb = (t >= T.vibra && t < T.atiende) || (t >= T.vibra2 && t < T.atiende2) ? Math.sin(t * 90) * 0.004 : 0; telS.position.x = TEL.x + vb; telS.rotation.y = -0.12 + vb * 4; }
   // la puerta y la campanita (P4, Q4)
-  { const ab = (t0) => (t >= t0 && t < t0 + 2.2 ? Math.sin(Math.PI * cl((t - t0) / 1.4)) : 0), a = Math.max(ab(T.abre), ab(T.abre2)); puertaOf.rotation.y = 1.3 * a;
+  { const ab = (t0) => (t >= t0 && t < t0 + 2.2 ? Math.sin(Math.PI * cl((t - t0) / 1.4)) : 0), a = Math.max(ab(T.abre), ab(T.abre2)); puertaOf.rotation.y = -1.3 * a;   // (r2) abre hacia afuera: la hoja queda detrás de Agustina
     const bt = t >= T.abre2 ? t - T.abre2 : t >= T.abre ? t - T.abre : 99; campana.rotation.x = bt < 2 ? Math.sin(bt * 22) * 0.5 * Math.exp(-bt * 2.6) : 0; }
   // ---- personajes ----
   for (const p of TODOS) p.raiz.visible = false;
@@ -1209,7 +1210,7 @@ function renderAt(tIn) {
     silvana.raiz.visible = !INS_MS.includes(pa) && pa !== "P5i" && pa !== "Q4i" && pa !== "Q5" && pa !== "P6i";
     sillaS.visible = silvana.raiz.visible || pa === "P5i" || pa === "Q5";
     const dPanel = (t >= T.p3b && t < T.p4) || (t >= T.q5 && t < T.z), dAgachado = t >= T.p6 && t < P1;
-    diego.raiz.visible = !INS_MS.includes(pa) && !["P3", "Q2", "P4", "Q4", "P4b", "Q4b", "P5b", "Q4d", "Q2b", "P5c", "Z", "Q4i"].includes(pa) || dPanel || dAgachado;
+    diego.raiz.visible = !INS_MS.includes(pa) && !["P1", "P1b", "Q1", "P3", "Q2", "P4", "Q4", "P4b", "Q4b", "P5b", "Q4d", "Q2b", "P5c", "Z", "Q4i"].includes(pa)   /* (r2) Diego fuera del cuadro 0: los post-its le caían en la cara */ || dPanel || dAgachado;
     if (["P1i", "P2", "Q1i", "Q2i"].includes(pa)) diego.raiz.visible = false;
     sillaD.visible = !dPanel || true;
     agustina.raiz.visible = ["P1", "P1b", "P4", "P4b", "P5", "P5b", "P5c", "P6", "P6b", "Q1", "Q1b", "Q4", "Q4b", "Q4c", "Q4d"].includes(pa);
@@ -1242,7 +1243,7 @@ function renderAt(tIn) {
     if (perro.raiz.visible) { correa.visible = true; perro.raiz.updateMatrixWorld(true); const c = perro.collar.getWorldPosition(new THREE.Vector3()); ponerCorrea(manoW(agustina, 1), c); }
   }
   ponerPostitAg(t, pa);
-  telS.visible = pa !== "P6i";   // en el inserto del post-it el celular parado quedaba delante
+  telS.visible = pa !== "P6i"; lapicero.visible = pa !== "P6";   // (r2) las biromes le cruzaban la boca a Diego   // en el inserto del post-it el celular parado quedaba delante
   scene.updateMatrixWorld(true);
   // ---- cámara ----
   if (pl[2]) ponerCam(catmull(pl[2], t), t);
@@ -1331,11 +1332,11 @@ function tarjetas(t, pa) {
   }
   if (pa === "Q2" && vivo(T.al1b, LEN.al1c)) altavozAbajo(GL.al1c, T.al1b - 0.04);
   if (pa === "Q2i") {
-    if (vivo(T.al1b, LEN.al1c)) ponerGlobo(GL.al1c, 540, 1680, 1, null, 2);
-    if (t >= T.rotQ2 && t < T.s5 - 0.05 && !vivo(T.al1b, LEN.al1c)) ponerGlobo(ROT.q2, 540, 1750, ent(T.rotQ2), null, 3);
+    if (vivo(T.al1b, LEN.al1c, T.fil[3] - 0.03)) ponerGlobo(GL.al1c, 540, 1680, 1, null, 2);   // (r2) se va antes de "No coinciden"
     if (vivo(T.s5, LEN.s5)) ponerGlobo(GL.s5a, 540, 1720, ent(T.s5 - 0.04), null, 2);
   }
   if (pa === "Q2b" && vivo(T.s5, LEN.s5)) hablar(GL.s5, silvana, 1, 2, 0, 200);
+  if (pa === "Q2b") ponerGlobo(ROT.q2, 540, 1750, ent(T.q2b + 0.08), null, 3);   // (r2) acá, entero (en Q2i parpadeaba 2 cuadros)
   if (pa === "Q3i" && t >= T.rotQ3) ponerGlobo(ROT.q3, 540, 1750, ent(T.rotQ3), null, 3);
   if (pa === "Q3b" && vivo(T.a4, LEN.a4 + 0.2)) hablar(GL.a4, agustina, ent(T.a4 - 0.04), 2, 0, 200);
   if (pa === "Q4" && vivo(T.a2b, LEN.a2)) hablar(GL.a2b, agustina, ent(T.a2b - 0.04), 2, 0, 200);
