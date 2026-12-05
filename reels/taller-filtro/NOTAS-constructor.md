@@ -192,3 +192,39 @@ Queda: el cartel se queda ~0,15 s (≈5 cuadros, 21,6-21,76) en verde con mancha
 que en la versión anterior); P4a con el piso vacío abajo (BAJA 15).
 **Render r1:** 1 render, 28 min 55 s (1385 cuadros, 2 workers) + paso10.sh. Final 46,19 s, -14,0 LUFS, pico -2,6 dBFS (TP de
 loudnorm -2,91), tramos sin voz máx -31,5. `check --json`: ok. Portada regenerada.
+
+## Corrección r2 (05-12, sobre revision-arte-r2.md y revision-sonido-guion-r2.md + decisiones del coordinador)
+**Duración 46,33 s.** Parte 1 0-19,99 · cartel 19,99-22,16 · parte 2 22,16-43,38 · cierre 43,38-46,33 (REPUESTO 43,79, línea
+chica 44,73). Parte 2 + cierre 24,17 s = 52,2 %. La solución en pantalla desde 22,16 (tarjeta de la orden en Q1).
+Cambios de tiempos: P2 la mano llega al estante en "…un filtro." (sube 3,5) · Q1m 25,35 (en "…un filtro."), Maxi levanta la
+caja llena después del pedido (25,79), el golpe sordo a los 26,01 solo, "Jefe… está llena." 26,31 · Q3 0,28 s más corto ·
+Q4 34,28 · Q4w 37,0 · Q4o 38,98 · Q5 40,77 · Q5t 41,99 · C 43,38.
+- **Arte M1 (la caja que volaba sola, P2 y Q1m):** Maxi más cerca del estante; la mano derecha se estira al hueco, agarra la
+  caja y la trae al pecho (la caja va pegada a la mano: `cajaEnMano`), en P2 subiendo de más y en Q1m con la mano que baja; la
+  izquierda se suma al final. La caja ya no cruza la cara.
+- **M2 (Q4 → Q4w):** Q4w es otro plano: cerrado sobre Walter de perfil a ¾ desde el lado de Óscar, con el brazo señalando la
+  estantería (fuera de cuadro a la izquierda). Q4 se abrió: el auto entero con "SBC 4127" entera.
+- **M3 (Q5):** cámara más atrás y a la derecha: la cara de Maxi entera, el tacho entero en primer plano, la placa cae adentro.
+- **M4 (P1/Q1):** la burbuja de Walter más arriba (la cola llega a la boca desde arriba) y el push-in más corto y corrido a la
+  derecha: la cabeza de Walter queda en cuadro.
+- **Sonido-guion M5 / B11:** "Veinte. Maxi, alcanzame un filtro." sigue arriba (cola hacia afuera, a la izquierda) en P2 y en
+  Q1m mientras se oye.
+- **M6 (coordinador):** en Q1, desde el primer cuadro de la parte 2, la tarjeta de la orden arriba a la derecha: "Turno 8:00 ·
+  SBC 4127 / Filtro de aceite / Reservado ✓".
+- **B12:** la píldora "Pedida el lunes · llega 7:30" a 62 px (antes 48) y "en el estante" / "Bajo el mínimo" / "En camino" /
+  "Comprado de apuro" del panel de Q5t a 84-88 px. **B14:** el sedán aparece recién en P4d (antes ya estaba detrás de Walter).
+  **B9:** el golpe de la caja llena queda en el hueco antes de "Jefe…" y Maxi levanta después del pedido. **B8/B10:** sacudida
+  y aplastado +3 dB; el whoosh de Q5 -4 dB.
+- **Arte BAJA:** P4b con el auto casi entero (cámara más atrás); P2k con el puño ×1,45 y la manga más corta, el punto de la guía
+  debajo de la etiqueta (ya no tapa la R); P5 la mano de la bolsita más abajo (lejos del mentón); Q4 matrícula entera; la tablet
+  sigue en la mano izquierda de Óscar en el cierre (sin salto entre Q5t y C). Sin hacer: P4a con el piso vacío abajo, el borde
+  de Maxi/Óscar en el primer cuadro de P6, el faro del auto junto a la mano de Walter en P5w.
+- Mezcla: voz-resto mín +7,7 LU (la cola de "¡Qué surtido…!" contra la cama a 39,0: la cama baja 70 % en Q4o), mediana 23,8;
+  tramos sin voz máx -31,7. `check --json`: ok.
+**Render r2:** 1 render, 28 min 28 s (1391 cuadros, 2 workers), posterior a todos los cambios de r2 (tres.js 13:02, gen.mjs y
+mezcla 13:05, render 13:06) + paso10.sh. Final `renders/taller-filtro-final.mp4`: 46,38 s, -14,0 LUFS, pico -2,6 dBFS (TP de
+loudnorm -2,82), tramos sin voz máx -31,5. Revisado a 15-30 fps en el mp4 final (`renders/qa2/a.png`, `b.png`, `c.png`): P1/Q1
+(burbuja y push-in, la tarjeta de la orden desde el primer cuadro de Q1), P2 y Q1m (la mano lleva la caja, la burbuja de
+"…alcanzame un filtro." mientras se oye), P2k, P4b, Q4 → Q4w, Q5 (la placa entra al tacho), Q5t → C (la tablet sigue): sin
+cuadros vacíos, sin texto fantasma ni saltos. Portada regenerada (cambió la pose de Maxi en P2): mismo encuadre, la caja abierta
+con "FILTRO DE ACEITE", TALLERES sin pisarla, todo dentro de 285-1635.

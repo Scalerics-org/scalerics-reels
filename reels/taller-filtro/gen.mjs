@@ -52,7 +52,7 @@ const silLargo = (k, n, d) => { const L = silencios(k, n, d); return L.length ? 
 T.w1 = 0.08; T.o2 = r2(fin("w1") + 0.1);
 // P2 · Maxi en la estantería: la caja sube de golpe (no pesa); "Jefe…" / (r1) en la pausa la sacude y la abre / "está
 // vacía."; la da vuelta
-T.p2 = r2(fin("o2") - 0.45); T.sube = r2(T.p2 + 0.18); T.m3 = r2(fin("o2") + 0.03);
+T.p2 = r2(fin("o2") - 0.45); T.sube = r2(fin("o2") - 0.05); T.m3 = r2(fin("o2") + 0.03);   // (r2) la mano llega al estante en "…un filtro." y la trae
 { const [a, b] = silLargo("m3"); T.sacude = r2(T.m3 + a + 0.02); T.abre = r2(T.m3 + b - 0.14); }
 T.vuelca = r2(T.abre + 0.62);
 // P2o · contraplano: Óscar debajo del auto: "Imposible." · (r1) P2k en el hueco antes de "De esos siempre hay." Maxi golpea
@@ -81,7 +81,7 @@ const P2 = r2(P1 + Math.max(2.0, LEN.nar + 0.1));
 // Q1 · el mismo cuadro 0: "Son veinte minutos, ¿no?" / "Veinte." · (r1) Q1m entra en "Maxi, alcanzame un filtro.": la caja
 // pesa, "Reservado · SBC 4127 · Walter": "Jefe… está llena." · Q1i la orden del turno: "De esos siempre hay."
 T.q1 = P2; T.w1b = r2(P2 + 0.1); T.o2b = r2(fin("w1b") + 0.14);
-T.q1m = r2(T.o2b + CORTE.o2 + 0.2); T.sube2 = r2(T.q1m + 0.18); T.pesa = r2(T.sube2 + 0.12); T.m10 = r2(Math.max(fin("o2b") + 0.1, T.pesa + 0.35));
+T.q1m = r2(fin("o2b") - 0.42); T.sube2 = r2(fin("o2b") + 0.02); T.pesa = r2(T.sube2 + 0.22); T.m10 = r2(T.pesa + 0.3);   // (r2) Maxi levanta después del pedido; el golpe sordo queda solo
 T.q1i = r2(fin("m10") + 0.08); T.o11 = r2(T.q1i + 0.1); T.rotQ1 = r2(T.q1i + 0.42);
 // Q2 · la tablet de mano (un solo plano): el dedo de Maxi en "Usado en la orden 1.530", 4 → 3, "Llegó al mínimo", el pedido
 // armado: "Jefe, quedan tres." · entra el dedo de Óscar: "Enviar" → "Enviado ✓": "Ya está pedido."
@@ -89,7 +89,7 @@ T.q2 = r2(Math.max(fin("o11") + 0.08, T.rotQ1 + 1.22)); T.usa = r2(T.q2 + 0.35);
 T.envia = r2(Math.max(fin("m12") + 0.4, T.pedido + 0.6)); T.q2o = r2(T.envia - 0.42); T.o13 = r2(T.envia + 0.3); T.rotQ2 = r2(T.pedido + 0.1);
 // Q3 · la tablet del banco: los turnos de mañana (la correa: pedida, llega 7:30) y "Comprado de apuro este mes: $ 0"
 T.q3 = r2(Math.max(fin("o13") + 0.1, T.rotQ2 + 1.22)); T.rotQ3 = r2(T.q3 + 0.25); T.cero0 = r2(T.q3 + 0.45); T.cero = r2(T.q3 + 1.0);
-T.q4 = r2(Math.max(T.rotQ3 + 1.22, T.cero + 0.35) + 0.4); T.q3c = T.q4;
+T.q4 = r2(Math.max(T.rotQ3 + 1.22, T.cero + 0.35) + 0.12); T.q3c = T.q4;
 // Q4 · 8:20: (r1) el auto ya abajo, Walter recibe la llave: "¿Ya? ¡Veinte minutos!" / "Veinte." · Q4w contraplano, Walter
 // señala la estantería: "¡Qué surtido tenés, Óscar!" · Q4o "Y con algo adentro."
 T.w14 = r2(T.q4 + 0.25); T.o15 = r2(fin("w14") + 0.04); T.q4w = r2(fin("o15") + 0.02); T.w7b = r2(T.q4w + 0.08);
@@ -317,7 +317,7 @@ voz("o2", T.o2, -1);
 // P2 · la caja que sube de golpe, (r1) la sacude y la abre en la pausa de "Jefe…", la da vuelta
 whoosh(T.p2 - 0.05, -46);
 s("sfx/k-cloth_1.wav", T.sube, 0, { techo: -41 });
-s("sfx/bsb-caja.wav", T.sacude, 0, { desde: 0.4, dur: 0.28, fin: 0.08, techo: -37 });     // la sacude: nada adentro
+s("sfx/bsb-caja.wav", T.sacude, 0, { desde: 0.4, dur: 0.28, fin: 0.08, techo: -34 });   // (r2) +3 dB     // la sacude: nada adentro
 s("sfx/bsb-caja.wav", T.abre - 0.02, 0, { desde: 0.9, dur: 0.3, fin: 0.1, techo: -39 });  // la tapa de cartón
 voz("m3", T.m3, -2);
 s("sfx/k-book_place_1.wav", T.vuelca + 0.2, 0, { techo: -44 });
@@ -365,7 +365,7 @@ s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3
 for (const d of [0.1, 0.28, 0.82, 1.0]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
-s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(T.c - P2 + 0.05), fi: 0.4, fin: 0.1, techo: -38, duck: [[T.q3 - 0.3, T.q4 + 0.4, 0.55], [T.q5 - 0.1, T.q5t + 0.1, 0.5]] });
+s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(T.c - P2 + 0.05), fi: 0.4, fin: 0.1, techo: -38, duck: [[T.q3 - 0.3, T.q4 + 0.4, 0.55], [T.q4o - 0.25, T.o16 + 0.3, 0.7], [T.q2 - 0.15, T.usa + 0.25, 0.4], [T.q5 - 0.1, T.q5t + 0.1, 0.5]] });
 s("bgm/pizzicato-lleno.wav", T.c - 0.05, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.05), fi: 0.1, fin: 0.6, techo: -38 });
 calle(P2, DUR, -48);
 goteo(P2 + 0.05, T.q1m, -48);
@@ -379,13 +379,13 @@ whoosh(T.q1i - 0.05, -45);
 ding(T.q1i + 0.37, -40); pop(T.rotQ1, -45);
 voz("o11", T.o11, -1);
 // Q2 · el toque en "Usado", el tic del 4 → 3, la notificación del mínimo, el pedido · Q2o el clic en "Enviar", el ding
-whoosh(T.q2 - 0.05, -46);
-tic(T.usa + 0.04, -42);
+whoosh(T.q2 - 0.05, -48);
+tic(T.usa + 0.04, -47);
 voz("m12", T.m12, -1);
 s("sfx/notification.mp3", T.minimo, 0, { techo: -41, dur: 0.35, fin: 0.12 });
 pop(T.pedido, -44);
 whoosh(T.q2o - 0.05, -47);
-toque(T.usa - 0.03, -40); toque(T.envia - 0.03, -39); ding(T.envia + 0.1, -38);
+toque(T.usa - 0.03, -45); toque(T.envia - 0.03, -39); ding(T.envia + 0.1, -38);
 voz("o13", T.o13, -1);
 pop(T.rotQ2, -46);
 // Q3 · el panel de mañana: tics de las filas, el contador a $ 0 · Q3c el casco y la moto
@@ -401,8 +401,8 @@ voz("o15", T.o15, 1);   // (r1) +2 dB
 voz("w7", T.w7b, -1);
 voz("o16", T.o16, -1);
 // Q5 · la caja que se aplasta, al tacho · Q5t la tablet
-whoosh(T.q5 - 0.05, -46);
-s("sfx/bsb-caja.wav", T.aplasta, 0, { desde: 0.0, dur: 0.45, fin: 0.1, techo: -38, vel: 0.8 });   // (r1) la caja que se aplasta, más fuerte (la cama baja en Q5)
+whoosh(T.q5 - 0.05, -50);
+s("sfx/bsb-caja.wav", T.aplasta, 0, { desde: 0.0, dur: 0.45, fin: 0.1, techo: -35, vel: 0.8 });   // (r2) +3 dB   // (r1) la caja que se aplasta, más fuerte (la cama baja en Q5)
 s("sfx/k-book_place_1.wav", T.tira + 0.28, 0, { techo: -42, vel: 0.85 });
 whoosh(T.q5t - 0.05, -45); toque(T.q5t + 0.05, -43);
 voz("o17", T.o17, -1);
@@ -422,6 +422,7 @@ const HUECO_K = Number(process.env.HUECO_K ?? 0.42);   // (r2) los huecos sin vo
   for (const [a0, b0] of V) { const a = a0 + 0.2, b = b0 - 0.25; if (a > c + 0.25) libres.push([c, a]); c = Math.max(c, b); } if (DUR > c + 0.25) libres.push([c, DUR]);
   for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.05, b + 0.05, HUECO_K, 0.12])];
 }
+if (process.env.DBG) { const [a, b] = process.env.DBG.split(",").map(Number); for (const x of S) { const e = x[1] + (x[3].dur ?? 1); if (x[1] < b && e > a) console.error(x[0], x[1], x[3].techo ?? "", x[3].dur ?? ""); } }
 // SFX: el archivo que no existe en assets falla acá, no en el render
 for (const x of S) if (!fs.existsSync(`assets/${x[0]}`)) throw new Error(`falta assets/${x[0]}`);
 
