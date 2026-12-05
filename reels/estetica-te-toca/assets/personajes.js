@@ -388,7 +388,8 @@ export function crearPersonaje(cfg) {
     if (clave !== bocaClave) {
       bocaClave = clave;
       const yAb = -abierta * 0.045;
-      const curva = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-w, k + yAb * 0.3, 0.004), new THREE.Vector3(0, -k + yAb * 0.2, 0.012), new THREE.Vector3(w, k + yAb * 0.3, 0.004));
+      const zc = -(w * w) / 0.5;   // (estetica-te-toca r2) las puntas siguen la curva de la cabeza: a 3/4 ya no salen del contorno
+      const curva = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-w, k + yAb * 0.3, 0.004 + zc), new THREE.Vector3(0, -k + yAb * 0.2, 0.012), new THREE.Vector3(w, k + yAb * 0.3, 0.004 + zc));
       bocaLinea.geometry.dispose();
       bocaLinea.geometry = new THREE.TubeGeometry(curva, 16, c.labios ? 0.014 : 0.011, 6, false);
     }
@@ -788,6 +789,8 @@ export function crearPersonaje(cfg) {
     ojos[0].g.getWorldPosition(_e0); ojos[1].g.getWorldPosition(_e1);
     const lejos = _e0.distanceTo(cam) > _e1.distanceTo(cam) ? 0 : 1;
     ojos[0].g.visible = ojos[1].g.visible = true; cejas[0].piv.visible = cejas[1].piv.visible = true;
+    // (estetica-te-toca r2) a 3/4 la boca se angosta un poco (la punta de atrás salía de la silueta)
+    bocaG.scale.x = ang > 0.45 ? Math.max(0.62, 1 - (ang - 0.45) * 0.9) : 1;
     if (ang > 0.62) { ojos[lejos].g.visible = false; if (ang > 0.8) cejas[lejos].piv.visible = false; }   // (me-haces-precio r2: de 3/4 se ven los dos ojos)   // la ceja de atrás sobresalía de la silueta
   }
   poner({});

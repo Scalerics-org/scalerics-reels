@@ -18,5 +18,5 @@ v ${L7:-12-lorena-a}   l7                   # "Que se casen tranquilas."
 v ${L8:-13-lorena-a}   l8                   # "¡Caro! ¿Qué te trae?"
 v ${C5:-14-carolina-a} c5                   # "Me tocaba."
 v ${L9:-15-lorena-b}   l9 "atempo=1.12"     # "Mirá vos. Sin casamiento."
-v ${L10:-16-lorena-a}  l10 "atempo=1.1"    # "Comentá AVISO y te mando cómo funciona para tu centro de estética."
+v ${L10:-16-lorena-a}  l10 "atempo=1.17"    # "Comentá AVISO y te mando cómo funciona para tu centro de estética."
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

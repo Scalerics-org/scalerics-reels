@@ -50,11 +50,11 @@ const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.16));
 // Q1 · el mismo encuadre del cuadro 0 (la visita del 14/03, la dice la ficha): Lorena apaga la lupa y toca la tablet del
 // carrito · inserto de la ficha (filas que entran, "Próximo aviso: 18 de abril", Guardar ✓) · el rótulo
 T.q1 = P2; T.apaga = r2(P2 + 0.15); T.toca1 = r2(P2 + 0.5); T.q1i = r2(P2 + 0.75);
-T.filasF = [0, 1, 2, 3, 4].map((i) => r2(T.q1i - 0.1 + i * 0.2)); T.rotFr = r2(T.q1i + 0.25); T.guarda = r2(T.q1i + 1.2);   // la primera fila ya está en el corte
+T.filasF = [0, 1, 2, 3, 4].map((i) => r2(T.q1i - 0.1 + i * 0.17)); T.rotFr = r2(T.q1i + 0.2); T.guarda = r2(T.q1i + 0.85);   // la primera fila ya está en el corte
 // Q2 · 18 de abril, el living de Carolina: vibra el celular en la mesita, lo agarra · inserto del aviso (llega el
 // mensaje) · su cara: "¿Ya? Si no se casa nadie." · inserto: toca Reservar, Reservado ✓ y el rótulo
-T.q2 = r2(T.q1i + 1.75); T.vibra = r2(T.q2 + 0.12); T.agarra = [r2(T.vibra + 0.15), r2(T.vibra + 0.55)];
-T.q2i = r2(T.q2 + 0.8); T.msg = r2(T.q2i); T.q2b = r2(T.q2i + 1.05); T.c4 = r2(T.q2b + 0.1);
+T.q2 = r2(T.q1i + 1.35); T.vibra = r2(T.q2 + 0.12); T.agarra = [r2(T.vibra + 0.15), r2(T.vibra + 0.55)];
+T.q2i = r2(T.q2 + 0.62); T.msg = r2(T.q2i); T.q2b = r2(T.q2i + 0.95); T.c4 = r2(T.q2b + 0.1);
 T.q2j = r2(T.c4 + LEN.c4 + 0.1); T.tocaR = r2(T.q2j + 0.3); T.reservado = r2(T.tocaR + 0.22); T.rotR = r2(T.reservado + 0.05);
 // Q3 · martes 10:00, la recepción: inserto del panel "Les toca esta semana · 18" (filas, Reservaron 10 → 13) · el
 // encuadre de P5: el MISMO "Vale, ¿alguna se comprometió?" · Vale gira la tablet · inserto de la agenda llena · "Que se
@@ -67,8 +67,8 @@ T.q3k = r2(T.gira[1] + 0.05); T.llena = r2(T.q3k + 0.12); T.l7 = r2(T.q3k + 0.75
 T.q4 = r2(T.l7 + LEN.l7 + 0.18); T.l8 = r2(T.q4 + 0.15); T.c5 = r2(T.l8 + LEN.l8 + 0.1); T.l9 = r2(T.c5 + LEN.c5 + 0.12);
 T.rotV = r2(T.c5 + 0.3);
 // C · Lorena a cámara en la recepción: "Comentá AVISO…" · la tarjeta desde el corte · la línea chica el último tramo
-T.c = r2(T.l9 + LEN.l9 + 0.25); T.l10 = r2(T.c + 0.08); T.palabra = r2(T.l10 + 0.36);
-const DUR = Math.ceil((Math.ceil((T.l10 + LEN.l10 + 0.05) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
+T.c = r2(T.l9 + LEN.l9 + 0.25); T.l10 = r2(T.c + 0.05); T.palabra = r2(T.l10 + 0.36);
+const DUR = Math.ceil((Math.ceil((T.l10 + LEN.l10 + 0.04) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
 T.cierre = r2(T.palabra + 0.95);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -315,7 +315,8 @@ s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3
 for (const d of [0.12, 0.4, 0.9, 1.4]) pop(P1 + d + 0.02, -38);
 s("sfx/whoosh.mp3", P2 - 0.05, 0, { techo: -41 });
 // ---- parte 2 ----
-s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.5, techo: -24.5 });
+s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(T.q2b - P2 + 0.2), fi: 0.3, fin: 0.2, techo: -21.5 });   // (r2) +3 dB en el tramo sin voz después del cartel
+s("bgm/pizzicato.wav", T.q2b, 0, { loop: true, desde: r2(1.0 + T.q2b - P2), dur: r2(DUR - T.q2b), fi: 0.2, fin: 0.5, techo: -24.5 });
 // Q1 · el chip (tic), la lupa se apaga (interruptor), toca la tablet, la ficha (whoosh, un tic por fila), Guardar
 tic(T.q1 + 0.02, -36, 0); s("sfx/interruptor2.wav", T.apaga, 0, { techo: -33, dur: 0.3, fin: 0.1 }); toque(T.toca1, -33);
 whoosh(T.q1i - 0.04, -34); T.filasF.forEach((f, i) => tic(f, -34, i)); pop(T.rotFr + 0.02, -34); toque(T.guarda, -31); ding(T.guarda + 0.12, -32);
