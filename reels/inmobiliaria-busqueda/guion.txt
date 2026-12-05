@@ -1,0 +1,40 @@
+[sin narrador Orus · voces por archivo en partes/*.txt · TIEMPOS REALES (constructor, r1 05-12): total 43,93 s: parte 1 0,00-19,61 · cartel 19,61-21,86 · parte 2 21,86-43,93 (50 %) · cierre Z 40,77-43,93 · cambios contra el plan: don Alberto dice solo "Silvana, te dejo el de Pocitos." (las dos veces); Silvana "Te anoto. Te aviso.", "¿Dónde?" (sin "¡Qué bueno!") y "Anotada." (no "Cargada."); la ficha la pega Diego en un plano del panel con "¡Divino!" en off; "Ese." en push-in a la ficha y "Me avisaste vos." en contraplano, como en la parte 1; en Q4 Agustina ya está en la puerta; la palabra es AVISAME]
+[parte 1 · el problema · 0,00-20,00 s · "Silvana Propiedades"]
+[0,00-5,40 · P1 · cuadro 0: arriba, gigante, "INMOBILIARIAS" (entero desde el cuadro 0) y el chip "Octubre." · la oficina de Silvana Propiedades (la de alquileres, de frente): Agustina de pie frente al escritorio con un cachorro en brazos; Silvana sentada, con el taco de post-its amarillo apagado y la birome ya escribiendo · en el escritorio de Silvana, un monitor con el borde ya salpicado de 5 o 6 post-its · la burbuja sale de Agustina en el cuadro 0]
+AGUSTINA: Dos dormitorios en Pocitos. Que acepte perro. ¿Me avisás?
+SILVANA: Te anoto. Te aviso.
+[en "te aviso" arranca el post-it del taco (riiip) y lo pega en el borde del monitor; inserto: "Agustina · Pocitos · 2 dorm. · perro · ¡AVISAR!" con "¡AVISAR!" subrayado dos veces]
+[5,40-7,60 · P2 · montaje mudo, plano fijo del monitor de Silvana · chips "Octubre." → "Noviembre." → "Diciembre." · por cada chip caen 4 o 5 post-its nuevos encima ("3 dorm. Malvín", "monoamb. Cordón", "casa con fondo · Prado", "local · 18 de Julio") hasta tapar el de Agustina · el de Agustina se despega, planea y se mete detrás del escritorio · rótulo con línea guía al monitor: "Búsquedas anotadas: 63 · en post-its, cuaderno y chats"]
+[7,60-11,60 · P3 · chip "Diciembre, lunes." · el celular de Silvana en el soporte, en altavoz: "Don Alberto · propietario" (avatar "DA") · Silvana de frente]
+ALBERTO (por el altavoz): Silvana, te dejo el de Pocitos.
+SILVANA: ¡Divino!
+[Diego pega en la vidriera la ficha nueva "ALQUILA · Pocitos · 2 dorm. · $ 38.000 · acepta mascotas" (borde verde, foto del living) · rótulo con guía a la ficha: "Lo tienen 3 inmobiliarias · cobra la que lo alquila" · Silvana no mira el monitor: el post-it ya no está]
+[11,60-14,60 · P4 · chip "Jueves." · se abre la puerta de la oficina (campanita): Agustina entra con el cachorro en brazos, radiante]
+AGUSTINA: ¡Silvana! ¡Conseguí!
+SILVANA: ¿Dónde?
+[14,60-17,20 · P5 · 14,60-15,30 pausita · Agustina, sin decir nada, señala por encima del hombro de Silvana: la ficha ALQUILA de la vidriera · Silvana sigue el dedo · push-in a la ficha]
+AGUSTINA: Ese. Me avisó otra inmobiliaria.
+[17,20-17,90 · la pausa · la música baja, no se corta · Silvana quieta, la sonrisa congelada · rótulo con guía a la ficha, rojo apagado: "Comisión de este alquiler: $ 38.000 · para otra inmobiliaria" · la ficha pierde el borde verde (pasa a gris)]
+[17,90-20,00 · P6 · remate del remate · Diego asoma desde atrás del escritorio de Silvana, agachado, con un post-it con pelusa entre dos dedos]
+DIEGO: Silvana. Se te cayó esto.
+[inserto del post-it ≥ 55 %: "Agustina · Pocitos · 2 dorm. · perro · ¡AVISAR!" · el cachorro le ladra al post-it (un ladrido) · Silvana cierra los ojos · stinger]
+NARRADOR: Un sistema más tarde.
+[cartel · 20,00-22,30 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "más tarde…" · audio reusado de reels/ya-lo-cargo/assets/voice/narrador.wav (Rasalgethi, 2,26 s) · nunca "Scalerics"]
+[parte 2 · la solución · 22,30-40,00 s]
+[22,30-26,80 · Q1 · el MISMO encuadre del cuadro 0, chip "Octubre." · el borde del monitor sin un solo post-it · el mismo audio de Agustina · Silvana, en vez del taco, carga la búsqueda en el monitor, inserto ≥ 60 %: "Nueva búsqueda · Agustina" · "Zona: Pocitos o Punta Carretas" · "Dormitorios: 2" · "Hasta: $ 40.000" · "Garantía: sí" · "Mascota: perro ✓" · botón "Guardar" → "Búsqueda guardada ✓ · le avisamos cuando entre" · rótulo: "Cada búsqueda, cargada con todo lo que pidió"]
+AGUSTINA: Que acepte perro. ¿Me avisás?
+SILVANA: Anotada.
+[26,80-32,00 · Q2 · chip "Diciembre, lunes." · el celular en altavoz, el mismo audio de don Alberto · Silvana carga la propiedad y el monitor se da vuelta hacia cámara, inserto ≥ 70 %: "Nueva propiedad · Pocitos · 2 dorm. · $ 38.000 · acepta mascotas" → "Coincide con 4 búsquedas (de 63)": "Agustina · 2 dorm. · perro ✓" · "Martín y Ana · 2 dorm. · Pocitos ✓" · "Valeria G. · gato ✓" · "Flia. Méndez · hasta $ 40.000 ✓" · cada renglón con "Aviso enviado ✓" que entra en cascada · abajo, en gris: "No coinciden: 59 · no se les manda nada" · rótulo: "Entra una propiedad: el sistema te dice a quién le sirve"]
+ALBERTO (por el altavoz): Silvana, te dejo el de Pocitos.
+SILVANA: Cuatro lo buscaban. Ya les llegó.
+[32,00-35,00 · Q3 · chip "Lunes, 10:02." · el palier 3B: Agustina con el cachorro con correa, saliendo a pasearlo · vibra · inserto ≥ 65 %: chat "Silvana Propiedades" · "Hola, Agustina. Entró uno como buscás:" · tarjeta con 3 fotos (living, dormitorio, balcón) · "Pocitos · 2 dorm. · $ 38.000 · acepta mascotas ✓" · botón verde "Quiero visitarla" · el pulgar toca → "Visita: martes 18:00 con Diego ✓" · rótulo: "El aviso le llega solo, con fotos y para agendar"]
+AGUSTINA: ¡Nos avisaron!
+[se lo dice al cachorro, que salta y ladra contento]
+[35,00-38,60 · Q4 · chip "Jueves." · el encuadre de P4: la puerta (campanita), Agustina entra con el cachorro, radiante · el mismo audio de "¡Silvana! ¡Conseguí!"]
+AGUSTINA: ¡Silvana! ¡Conseguí!
+SILVANA: ¿El de Pocitos?
+[Agustina señala la ficha de la vidriera, el mismo gesto de P4]
+AGUSTINA: Ese. Me avisaste vos.
+[38,60-40,00 · Q5 · sin voz · Diego despega el ÚLTIMO post-it del taco, escribe "ALQUILADO" y lo pega en diagonal sobre la ficha de la vidriera, que se prende en verde (pop) · rótulos: "Comisión de este alquiler: $ 38.000 ✓" (verde) y "Búsquedas activas: 63 · coincidencias avisadas esta semana: 11" · Diego tira el taco vacío al cajón]
+[40,00-43,60 · cierre · Silvana a cámara, la vidriera con la ficha ALQUILADO atrás · tarjeta "Comentá" / "AVISAME" (en el recuadro verde de selección) / "y te mando cómo funciona para tu inmobiliaria" desde "Comentá" · el último 1,5 s, abajo, chico: "Cada búsqueda cargada y el aviso solo cuando entra la propiedad" / "scalerics.com" en verde]
+SILVANA: Comentá AVISAME y te mando cómo funciona para tu inmobiliaria.

@@ -1,0 +1,107 @@
+const ladrido = (t, f = "corgi_fs630648", techo = -33) => s(`sfx/ladrido-${f}.wav`, t, 0, { techo });
+const campana = (t, techo = -36) => s("sfx/campanita.wav", t, 0, { techo, dur: 0.9, fin: 0.3 });
+// ---- parte 1 ----
+const amb = (a, b, desde = 0, techo = -52) => s("sfx/zumbido.wav", a, 0, { loop: true, desde, dur: r2(b - a), fi: 0.05, fin: 0.2, techo, lp: 600 });
+amb(0, P1);
+// la música: baja en "Ese." (P5), queda colgada en la pausa y se corta seca en "esto." (P6)
+s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.d1 + LEN.d1 - 0.05), fin: 0.03, techo: -37, duck: [[r2(T.a3 - 0.2), r2(T.p6 + 0.1), 0.5]] });
+// P1 · la birome, el riiip del post-it, el pegado
+s("sfx/papel.wav", 0.02, 0, { techo: -44, dur: 0.5, fin: 0.2, hp: 1500 });
+voz("a1", T.a1);
+s("sfx/whoosh-short.mp3", T.p1b - 0.05, 0, { techo: -48 });
+voz("s1", T.s1);
+s("sfx/k-page-turn.wav", T.rip, 0, { techo: -38, dur: 0.4, fin: 0.12 });
+toque(T.pega, -36);
+s("sfx/whoosh-short.mp3", T.p1i - 0.05, 0, { techo: -46 });
+// P2 · el montaje: un tic por mes, un pop bajito por post-it, el que cae
+s("sfx/whoosh.mp3", T.p2 - 0.1, 0, { techo: -42 });
+T.mes.forEach((t) => tic(t, -38));
+T.pi.forEach((t, i) => pop(t, -44 + (i % 3)));
+s("sfx/whoosh-short.mp3", T.cae + 0.15, 0, { techo: -42, lp: 3000 });
+pop(T.rot63, -40);
+// P3 · vibra, atiende; el altavoz; "¡Divino!"; la ficha al panel
+s("sfx/whoosh-short.mp3", T.p3 - 0.05, 0, { techo: -46 });
+vibra(T.vibra, -35, 0.26); toque(T.atiende, -38);
+voz("al1", T.al1, 1);
+s("sfx/whoosh-short.mp3", T.p3b - 0.04, 0, { techo: -48 });
+voz("s2", T.s2);
+s("sfx/whoosh.mp3", T.p3c - 0.08, 0, { techo: -42 });
+s("sfx/k-page-turn.wav", T.pin - 0.12, 0, { techo: -40, dur: 0.3, fin: 0.1 }); toque(T.pin, -36);
+pop(T.rot3, -40);
+// P4 · la puerta y la campanita; pasos; "¡Silvana! ¡Conseguí!" / "¡Qué bueno! ¿Dónde?"
+s("sfx/whoosh-short.mp3", T.p4 - 0.05, 0, { techo: -46 });
+s("sfx/puerta-abre.wav", T.abre, 0, { techo: -40, dur: 0.6, fin: 0.2 }); campana(T.abre + 0.06, -34);
+pasos(T.abre + 0.25, T.p4b, 3, -46);
+voz("a2", T.a2);
+s("sfx/whoosh-short.mp3", T.p4b - 0.04, 0, { techo: -48 }); s("sfx/k-creak.wav", T.s3 - 0.05, 0, { techo: -46, dur: 0.3, fin: 0.1 });
+voz("s3", T.s3);
+// P5 · señala; el push-in; "Ese. Me avisó otra inmobiliaria."; la ficha se apaga
+s("sfx/k-cloth_1.wav", T.senala, 0, { techo: -44 });
+s("sfx/whoosh.mp3", T.p5i - 0.08, 0, { techo: -42 });
+voz("a3", T.a3);
+s("sfx/whoosh-short.mp3", T.p5b - 0.04, 0, { techo: -50 });
+s("sfx/whoosh-short.mp3", T.p5c - 0.04, 0, { techo: -50 });
+s("sfx/k-tick-1.wav", T.gris, 0, { techo: -38 }); pop(T.rotCom, -40);
+// P6 · Diego asoma (silla), el papelito; la música se corta seca en "esto."; el ladrido
+s("sfx/k-creak.wav", T.p6, 0, { techo: -44, dur: 0.35, fin: 0.1 }); s("sfx/papel.wav", T.sube + 0.2, 0, { techo: -42, dur: 0.3, fin: 0.1, hp: 1200 });
+voz("d1", T.d1);
+s("sfx/whoosh-short.mp3", T.p6i - 0.05, 0, { techo: -46 });
+s("sfx/whoosh-short.mp3", T.p6b - 0.04, 0, { techo: -48 });
+ladrido(T.ladra, "corgi_fs630648", -31);
+// ---- cartel ----
+s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -39 });
+s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -31, dur: 0.6, fin: 0.25 });
+s("voice/narrador.wav", P1 + 0.04, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.04 + LEN.nar + 0.45)]);
+s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -40, sinDuck: true });
+for (const d of [0.12, 0.45, 0.95, 1.4]) pop(P1 + d + 0.02, -44);
+s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
+// ---- parte 2 ----
+s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -39 });
+amb(P2, T.q3, 2, -54); amb(T.q4, DUR, 5, -54);
+// Q1 · el mismo "¿Me avisás?"; los campos con tecla; Guardar; guardada
+voz("a1", T.a1b);
+s("sfx/whoosh.mp3", T.q1i - 0.1, 0, { techo: -42 });
+pop(T.rotQ1, -42);
+T.campo.forEach((t, i) => { tecla(t - 0.06, -40); tecla(t, -40); });
+toque(T.guarda, -35); ding(T.guardada, -36);
+s("sfx/whoosh-short.mp3", T.q1b - 0.04, 0, { techo: -48 });
+voz("s4", T.s4);
+// Q2 · vibra, atiende; el mismo don Alberto; el monitor que gira; el contador; las coincidencias; los avisos
+s("sfx/whoosh-short.mp3", T.q2 - 0.05, 0, { techo: -46 });
+vibra(T.vibra2, -35, 0.2); toque(T.atiende2, -38);
+voz("al1", T.al1b, 1);
+s("sfx/whoosh.mp3", T.q2i - 0.1, 0, { techo: -42 }); s("sfx/k-creak.wav", T.gira, 0, { techo: -46, dur: 0.35, fin: 0.1 });
+pop(T.rotQ2, -42);
+for (let k = 0; k < 5; k++) tic(T.cuenta[0] + (k * (T.cuenta[1] - T.cuenta[0])) / 4, -40);
+T.fil.forEach((t) => pop(t, -40));
+T.env.forEach((t, i) => s("sfx/whoosh-short.mp3", t, 0, { techo: -42 + (i % 2) }));
+ding(T.env[3] + 0.12, -36);
+s("sfx/whoosh-short.mp3", T.q2b - 0.04, 0, { techo: -48 });
+voz("s5", T.s5);
+// Q3 · el palier: la puerta, vibra + aviso, toca, visita; "¡Nos avisaron!"; el ladrido contento
+s("sfx/zumbido.wav", T.q3, 0, { loop: true, desde: 1, dur: r2(T.q4 - T.q3), fi: 0.1, fin: 0.1, techo: -56, lp: 500 });
+s("sfx/k-metal-click.wav", T.q3 + 0.04, 0, { techo: -42 });
+vibra(T.vibA, -35, 0.35); noti(T.vibA + 0.06, -35);
+s("sfx/whoosh-short.mp3", T.q3i - 0.06, 0, { techo: -44 });
+pop(T.rotQ3, -42); toque(T.toca, -34); ding(T.visita, -35);
+s("sfx/whoosh-short.mp3", T.q3b - 0.04, 0, { techo: -50 });
+voz("a4", T.a4);
+ladrido(T.ladra2, "fs261286_1", -32); ladrido(T.ladra2 + 0.3, "corgi_fs630648", -34);
+// Q4 · la puerta, la campanita, el mismo "¡Silvana! ¡Conseguí!"; "¿El de Pocitos?"; "Ese. Me avisaste vos."
+s("sfx/whoosh-short.mp3", T.q4 - 0.05, 0, { techo: -46 });
+s("sfx/puerta-abre.wav", T.abre2, 0, { techo: -40, dur: 0.6, fin: 0.2 }); campana(T.abre2 + 0.06, -34);
+pasos(T.abre2 + 0.25, T.q4b, 3, -46);
+voz("a2", T.a2b);
+s("sfx/whoosh-short.mp3", T.q4b - 0.04, 0, { techo: -48 });
+voz("s6", T.s6);
+s("sfx/whoosh-short.mp3", T.q4c - 0.04, 0, { techo: -50 }); s("sfx/k-cloth_1.wav", T.senala2, 0, { techo: -44 });
+voz("a5", T.a5);
+// Q5 · el riiip del último post-it, el pegado, la ficha en verde
+s("sfx/whoosh.mp3", T.q5 - 0.08, 0, { techo: -42 });
+s("sfx/k-page-turn.wav", T.q5 + 0.05, 0, { techo: -38, dur: 0.35, fin: 0.1 }); toque(T.alq, -35);
+s("sfx/cero.mp3", T.verde, 0, { techo: -35 }); ding(T.verde + 0.04, -37); pop(T.rotQ5, -40);
+// Z · el cierre: Silvana a cámara; pop en la tarjeta; la línea chica
+s("sfx/whoosh-short.mp3", T.z - 0.06, 0, { techo: -46 });
+voz("s7", T.s7);
+pop(T.palabra + 0.02, -40);
+pop(T.cierre + 0.05, -44);

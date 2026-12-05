@@ -1,0 +1,107 @@
+// Genera todo inmobiliaria-busqueda desde un solo lugar (correr desde la carpeta del reel): `node gen.mjs`
+//   - assets/tiempos3d.js: los beats (T), la duración, dónde termina la parte 1 y arranca la 2, las envolventes de las
+//     voces (bocas) y los tiempos de palabra que usa la escena
+//   - compositions/*.html: la capa plana de arriba (INMOBILIARIAS + "Octubre." del cuadro 0, los chips, el cartel "Un
+//     sistema más tarde…", "Comentá AVISAME" y la línea chica final); las burbujas, los rótulos y las tarjetas son 3D
+//     pegados a la cámara (assets/tres.js)
+//   - index.html: fondo + cartel (debajo) + canvas 3D + escenas + una sola pista de audio premezclada
+//   - assets/audio/mezcla.wav: ambiente, música, SFX y voces mezclados con ffmpeg (techo por efecto)
+// Base: reels/inmobiliaria-alquileres. Línea "ANTES QUE TODO": parte 1 (0 a P1), el cartel (P1 a P2, HTML debajo del
+// canvas) y la parte 2 (P2 a DUR, la solución funcionando, con el cierre adentro).
+// LIMPIO=1: sin capa plana ni burbujas (fondo de la portada). MEDIR=1: además stems voz / resto. SINAUDIO=1: no rehace la
+// mezcla. VER=portada: el plano de la portada.
+import fs from "node:fs";
+import { execSync, execFileSync } from "node:child_process";
+
+const r2 = (n) => Math.round(n * 100) / 100;
+const durWav = (f) => r2(Number(execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 ${f}`).toString()));
+
+// ================= LOS BEATS (segundos del video final) =================
+// Voces (assets/voice, ver partes/procesar.sh): a1 Agustina "Dos dormitorios en Pocitos. Que acepte perro. ¿Me avisás?" ·
+// s1 Silvana "Te anoto. Apenas entre algo, te aviso." · al1 don Alberto "Silvana, te dejo el de Pocitos. Dos dormitorios,
+// acepta perro." · s2 "¡Divino!" · a2 "¡Silvana! ¡Conseguí!" · s3 "¡Qué bueno! ¿Dónde?" · a3 "Ese. Me avisó otra
+// inmobiliaria." · d1 Diego "Silvana. Se te cayó esto." · nar "Un sistema más tarde." (reusado de ya-lo-cargo) · s4
+// "Cargada. Cuando entre, te llega." · s5 "Cuatro lo buscaban. Ya les llegó." · a4 "¡Nos avisaron!" · s6 "¿El de
+// Pocitos?" · a5 "Ese. Me avisaste vos." · s7 "Comentá: AVISAME. Y te mando cómo funciona para tu inmobiliaria."
+// En la parte 2 se reusan a1, al1 y a2.
+const VOCES = ["a1", "s1", "al1", "s2", "a2", "s3", "a3", "d1", "s4", "s5", "a4", "s6", "a5", "s7"];
+const LEN = Object.fromEntries([...VOCES, "nar"].map((v) => [v, durWav(`assets/voice/${v === "nar" ? "narrador" : v}.wav`)]));
+const PAL = {};
+for (const k of ["s7"]) PAL[k] = JSON.parse(fs.readFileSync(`assets/voice/palabras-${k}.json`, "utf8")).map((p) => ({ w: p.text ?? p.word, a: r2(p.start ?? p.a), b: r2(p.end ?? p.b) }));
+// dónde arranca la segunda frase de una toma de dos tiempos: el fin de la primera pausa interna (silencedetect)
+const pausas = (v, dmin = 0.12) => {
+  const txt = execSync(`ffmpeg -hide_banner -nostats -i assets/voice/${v}.wav -af silencedetect=noise=-34dB:d=0.08 -f null - 2>&1`).toString();
+  return [...txt.matchAll(/silence_end: ([\d.]+) \| silence_duration: ([\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]).filter(([e, d]) => e < LEN[v] - 0.2 && e > 0.25 && d >= dmin).map(([e]) => r2(e));
+};
+const pausa = (v, dmin = 0.12, i = 0) => { const p = pausas(v, dmin); if (!p.length) throw new Error(`sin pausa interna en ${v}`); return p[Math.min(i, p.length - 1)]; };
+const T = {};
+// ---- parte 1 · octubre ----
+// P1 · cuadro 0: Agustina con el cachorro en brazos, Silvana escribiendo el post-it; la burbuja de Agustina desde el cuadro 0
+T.a1 = 0.1;
+T.s1 = r2(T.a1 + LEN.a1 + 0.1);
+T.p1b = r2(T.s1 - 0.08);                       // contraplano: Silvana por encima del hombro de Agustina (el cachorro adelante)
+T.teAviso = r2(T.s1 + pausa("s1")); T.rip = r2(T.s1 + LEN.s1 - 0.5); T.pega = r2(T.s1 + LEN.s1 + 0.08);
+T.p1i = r2(T.pega + 0.12);                     // inserto: el post-it pegado en el monitor ("¡AVISAR!")
+// P2 · el montaje mudo: octubre → noviembre → diciembre; caen post-its; el de Agustina se despega y se va atrás del escritorio
+T.p2 = r2(T.p1i + 0.95);
+T.mes = [0, 0.72, 1.44].map((d) => r2(T.p2 + d));
+T.pi = []; for (let m = 0; m < 3; m++) for (let k = 0; k < 6; k++) T.pi.push(r2(T.mes[m] + 0.08 + k * 0.095));
+T.cae = r2(T.mes[2] + 0.1); T.rot63 = r2(T.p2 + 0.9);
+// P3 · diciembre, lunes: el celular en altavoz (don Alberto); "¡Divino!"; Diego pega la ficha en el panel
+T.p3 = r2(T.p2 + 2.25); T.vibra = r2(T.p3 + 0.05); T.atiende = r2(T.p3 + 0.3); T.al1 = r2(T.atiende + 0.08);
+T.p3b = r2(T.al1 + LEN.al1 + 0.04); T.s2 = r2(T.p3b + 0.08);
+T.p3c = r2(T.s2 + LEN.s2 + 0.08); T.pin = r2(T.p3c + 0.3); T.rot3 = r2(T.p3c + 0.55);
+// P4 · jueves: se abre la puerta (campanita), Agustina entra con el cachorro: "¡Silvana! ¡Conseguí!" / "¡Qué bueno! ¿Dónde?"
+T.p4 = r2(T.p3c + 1.75); T.abre = r2(T.p4 + 0.08); T.a2 = r2(T.p4 + 0.5);
+T.p4b = r2(T.a2 + LEN.a2 + 0.04); T.s3 = r2(T.p4b + 0.1);
+// P5 · la pausita (señala), push-in a la ficha, "Ese. Me avisó otra inmobiliaria.", la pausa (la ficha se apaga)
+T.p5 = r2(T.s3 + LEN.s3 + 0.08); T.senala = r2(T.p5 + 0.05);
+T.p5i = r2(T.p5 + 0.6); T.a3 = r2(T.p5i + 0.2); T.meAviso = r2(T.a3 + pausa("a3"));
+T.p5b = r2(T.meAviso - 0.06);
+T.p5c = r2(T.a3 + LEN.a3 + 0.08); T.gris = r2(T.p5c + 0.12); T.rotCom = r2(T.p5c + 0.2);
+// P6 · remate del remate: Diego asoma; el post-it con pelusa; el cachorro le ladra; Silvana cierra los ojos
+T.p6 = r2(T.p5c + 0.95); T.sube = r2(T.p6 + 0.02); T.d1 = r2(T.p6 + 0.42);
+T.p6i = r2(T.d1 + pausa("d1", 0.12, 1) - 0.08);   // la segunda: "Silvana." · silencio partido en dos · "Se te cayó esto."
+T.p6b = r2(Math.max(T.d1 + LEN.d1 + 0.55, T.p6i + 1.2)); T.ladra = r2(T.p6b + 0.12);
+const P1 = r2(T.p6b + 0.85);
+const P2 = r2(P1 + Math.max(2.25, LEN.nar - 0.1));   // la cola de "tarde" se pisa con el iris
+// ---- parte 2 ----
+// Q1 · octubre otra vez: el monitor limpio; el mismo "¿Me avisás?"; Silvana carga la búsqueda; "Cargada. Cuando entre, te llega."
+T.q1 = P2; T.a1b = r2(P2 + 0.22);
+T.q1i = r2(T.a1b + 1.25); T.campo = [0, 1, 2, 3, 4, 5].map((i) => r2(T.q1i + 0.18 + i * 0.2)); T.guarda = r2(T.campo[5] + 0.35); T.guardada = r2(T.guarda + 0.18); T.rotQ1 = r2(T.q1i + 0.3);
+T.q1b = r2(Math.max(T.guardada + 0.45, T.a1b + LEN.a1 + 0.1)); T.s4 = r2(T.q1b + 0.08);
+// Q2 · diciembre, lunes: el mismo audio de don Alberto; al cargar la propiedad, "Coincide con 4 búsquedas"; avisos
+T.q2 = r2(T.s4 + LEN.s4 + 0.12); T.vibra2 = r2(T.q2 + 0.04); T.atiende2 = r2(T.q2 + 0.24); T.al1b = r2(T.atiende2 + 0.08);
+T.q2i = r2(T.al1b + 1.25); T.gira = T.q2i;
+T.cuenta = [r2(T.q2i + 0.55), r2(T.q2i + 1.05)]; T.fil = [0, 1, 2, 3].map((i) => r2(T.q2i + 0.6 + i * 0.16)); T.env = [0, 1, 2, 3].map((i) => r2(T.fil[3] + 0.3 + i * 0.13)); T.rotQ2 = r2(T.q2i + 0.35);
+T.q2b = r2(Math.max(T.env[3] + 0.5, T.al1b + LEN.al1 + 0.12)); T.s5 = r2(T.q2b + 0.08);
+// Q3 · lunes 10:02, el palier 3B: a Agustina le llega el aviso con fotos; toca "Quiero visitarla"; "¡Nos avisaron!"
+T.q3 = r2(T.s5 + LEN.s5 + 0.12); T.vibA = r2(T.q3 + 0.25);
+T.q3i = r2(T.q3 + 0.62); T.rotQ3 = r2(T.q3i + 0.35); T.toca = r2(T.q3i + 0.95); T.visita = r2(T.toca + 0.28);
+T.q3b = r2(T.visita + 0.62); T.a4 = r2(T.q3b + 0.08); T.ladra2 = r2(T.a4 + LEN.a4 + 0.04);
+// Q4 · jueves: la puerta; el mismo "¡Silvana! ¡Conseguí!"; "¿El de Pocitos?"; "Ese. Me avisaste vos."
+T.q4 = r2(T.ladra2 + 0.55); T.abre2 = r2(T.q4 + 0.08); T.a2b = r2(T.q4 + 0.5);
+T.q4b = r2(T.a2b + LEN.a2 + 0.04); T.s6 = r2(T.q4b + 0.1);
+T.q4c = r2(T.s6 + LEN.s6 + 0.06); T.senala2 = r2(T.q4c + 0.02); T.a5 = r2(T.q4c + 0.22); T.meAvisaste = r2(T.a5 + pausa("a5"));
+// Q5 · Diego pega el último post-it, "ALQUILADO", en la ficha: se prende en verde
+T.q5 = r2(T.a5 + LEN.a5 + 0.12); T.alq = r2(T.q5 + 0.35); T.verde = r2(T.q5 + 0.55); T.rotQ5 = r2(T.q5 + 0.6);
+// Z · el cierre: Silvana a cámara; la tarjeta cae en "AVISAME"
+T.z = r2(T.q5 + 1.5); T.s7 = r2(T.z + 0.1); T.palabra = r2(T.s7 + PAL.s7[1].a - 0.04);   // PAL.s7[1] = "AVISAME" (STT)
+const DUR = Math.ceil((Math.ceil((T.s7 + LEN.s7 + 0.3) * 30) / 30) * 1e4) / 1e4;
+T.cierre = r2(DUR - 1.5);
+
+// ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
+function envolvente(archivo) {
+  const pcm = execFileSync("ffmpeg", ["-loglevel", "error", "-i", archivo, "-f", "s16le", "-ac", "1", "-ar", "8000", "-"], { maxBuffer: 1e8 });
+  const env = [];
+  for (let i = 0; (i * 8000) / 30 < pcm.length / 2; i++) {
+    let s = 0, c = 0;
+    for (let j = Math.floor((i * 8000) / 30); j < Math.min(pcm.length / 2, Math.floor(((i + 1) * 8000) / 30)); j++) { const v = pcm.readInt16LE(j * 2) / 32768; s += v * v; c++; }
+    env.push(Math.sqrt(s / Math.max(1, c)));
+  }
+  const mx = Math.max(...env);
+  return env.map((v) => { const k = v / mx; return r2(k < 0.1 ? 0 : Math.pow(k, 0.8)); });
+}
+const ENV = Object.fromEntries(VOCES.map((v) => [v, envolvente(`assets/voice/${v}.wav`)]));
+fs.writeFileSync("assets/tiempos3d.js", `// lo genera gen.mjs\nexport const DUR = ${DUR};\nexport const P1 = ${P1};\nexport const P2 = ${P2};\nexport const T = ${JSON.stringify(T)};\nexport const LEN = ${JSON.stringify(LEN)};\nexport const PAL = ${JSON.stringify(PAL)};\nexport const ENV = ${JSON.stringify(ENV)};\nexport const LIMPIO = ${!!process.env.LIMPIO}; // sin burbujas ni rótulos (fondo de la portada)\nexport const VER = ${JSON.stringify(process.env.VER || "")};\n`);
+
