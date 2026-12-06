@@ -1,32 +1,27 @@
 #!/bin/bash
 # arma las voces finales de assets/voice/ desde las tomas de partes/rec/ (recortadas a -45 dB por medir-tomas.sh)
+# elegidas por el "oyó:" del STT y la duración (no escuchadas)
 cd "$(dirname "$0")/.."
 mkdir -p assets/voice partes/tmp
 rm -f assets/voice/*.wav
 tal() { ffmpeg -loglevel error -y -i partes/rec/$1.wav -af "${3:-anull}" -ar 48000 -ac 1 assets/voice/$2.wav; }
 # ---- parte 1 (las marcadas con * se reusan en la parte 2 con el MISMO archivo) ----
-tal   01-hector-a      h1       "adeclip,atempo=1.12"   # * Héctor (Sadaltager) "Rubén, ¿me apartás un pallet de sidra?" (P1 y Q1)
-tal   02-ruben-a       r1       "atempo=1.08"   # * Rubén (Algenib) "Héctor. Es tuyo." (P1 y Q1)
-tal   03-graciela-c    g1       "atempo=1.1"   # * Graciela (Gacrux) "Nico, ¿y la sidra de las fiestas?" (P2 y Q2)
-tal   04-nico-b        n1       "anull"   # Nico (Fenrir) "Tuya, Graciela. Palabra."
-tal   05-marta-b       m1       "atempo=1.14"   # * Marta (Aoede) "Darío, ¿esa sidra es de alguien?" (P3 y Q3)
-tal   06-dario-a     d1                   # Darío (Schedar) "Ahora es suya."
-tal   07b-ruben-b      r2       "atempo=1.06"   # Rubén "Darío, cargá la de Héctor."
-tal   08-dario-b       d2       "atempo=1.1"   # Darío "¿Héctor? Es de Marta."
-tal   09-nico-b      n2                   # Nico "De Graciela."
-tal   10-nico-c        n3       "atempo=1.05"   # Nico "Tranquilo, jefe. Le queda un costado." (el remate)
-tal   11d-hector-pegado h2      "anull"        # (r2) 11-hector-a (adeclip, atempo 1,12) hasta 0,90 s + el "sidra?" de h1 (adeclip, atempo 1,12) desde 1,80 s, acrossfade 12 ms
-#   # * Héctor "Rubén, ¿y mi sidra?" (P5 y Q5)
-tal   12-ruben-a       r3       "atempo=1.25"   # Rubén "Héctor…"
-tal   13b-hector-a     h3       "adeclip"   # Héctor "Conseguí en otro lado." (recorte de voces.md)
-tal   14-hector-c    h4                   # Héctor "¿Te vendo?" (el remate del remate)
-tal   15-narrador-b    narrador "atempo=1.08"   # cartel (Rasalgethi) "Un sistema de reservas más tarde."
+tal 01-graciela-b g1 "atempo=1.08"   # * Graciela "Nico, con un diez te lo cierro." (P1 y Q1)
+tal 02-nico-b     n1                 # Nico "Hecho. Para cerrarlo."
+tal 03-hector-b   h1 "atempo=1.08"   # * Héctor "Graciela tiene diez. Yo, quince." (P2 y Q2)
+tal 04-nico-c     n2 "atempo=1.05"   # Nico "Quince. Y el flete te lo regalo."
+tal 05-ruben-b    r1                 # Rubén "Este Nico es un fenómeno."
+tal 06-ruben-c    r2 "atempo=1.1"              # Rubén "Nico. Vendimos más que nunca. Y ganamos menos."
+tal 07-ruben-c    r3 "atempo=1.05"   # Rubén "Con Héctor perdemos en cada caja."
+tal 08-nico-c     n3                 # Nico "Por eso hay que venderle más." (remate)
+tal 09-hector-c   h2 "atempo=1.05"   # * Héctor "Rubén, mandame lo mismo. Con el quince." (P5 y Q5, remate del remate)
+cp ../ya-lo-cargo/assets/voice/narrador.wav assets/voice/narrador.wav   # cartel "Un sistema más tarde." (Rasalgethi, reusado)
 # ---- parte 2 ----
-tal   16b-nico-cs      n4       "atempo=1.08"   # Nico "Esa es de Héctor. Te reservo otra." (recorte de voces.md)
-tal   17-dario-c       d3       "anull"   # Darío "De Héctor. De los cuatro lados."
-tal   18-ruben-a       r4       "atempo=1.1"   # Rubén "En el camión. ¿Te vendo pan dulce?"
-tal   19-hector-a      h5       "atempo=1.05"   # Héctor "Mandame dos cajas."
-tal   20-ruben-c       r5       "atempo=1.17"   # Rubén "Comentá reserva y te mando cómo funciona para tu distribuidora."
-# (r1) n3: 0,28 s más de aire antes de "Le queda un costado." (el hueco interno de la toma está en ~1,0 s)
-ffmpeg -loglevel error -y -i assets/voice/n3.wav -filter_complex "[0]atrim=0:1.0,asetpts=PTS-STARTPTS[a];[0]atrim=1.0,asetpts=PTS-STARTPTS[b];anullsrc=r=48000:cl=mono,atrim=0:0.25[s];[a][s][b]concat=n=3:v=0:a=1" -ar 48000 -ac 1 partes/tmp/n3.wav && mv partes/tmp/n3.wav assets/voice/n3.wav
+tal 11-nico-b     n4                 # Nico "Diez, si el jefe dice que sí."
+tal 12-ruben-b    r4                 # Rubén "Quince, ni a mi madre."
+tal 14-ruben-b    r5 "atempo=1.15"    # Rubén "Nico. Vendimos lo mismo. Y ganamos casi el doble."
+tal 15-nico-b     n5                 # Nico "Entonces vendamos menos."
+tal 16-ruben-b    r6                 # Rubén "Con el ocho."
+tal 17-hector-c   h3                 # Héctor "Mandá."
+tal 18-ruben-a    r7 "atempo=1.05"   # Rubén "Comentá descuento y te mando cómo funciona para tu distribuidora."
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

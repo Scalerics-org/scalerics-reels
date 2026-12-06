@@ -8,7 +8,7 @@
     [data-composition-id="cartel"] svg.manchas { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; }
     [data-composition-id="cartel"] .texto { position: absolute; left: 0; right: 0; top: 640px; text-align: center; transform: rotate(-4deg); }
     [data-composition-id="cartel"] .linea { display: block; font: 900 120px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
-    [data-composition-id="cartel"] .linea.b { font-size: 132px; margin-top: 12px; }
+    [data-composition-id="cartel"] .linea.b { font-size: 104px; margin-top: 12px; }
     [data-composition-id="cartel"] .linea.c { font-size: 146px; margin-top: 18px; }
     [data-composition-id="cartel"] .l { display: inline-block; position: relative; color: #efeee5; -webkit-text-stroke: 16px #0b1220; paint-order: stroke fill; text-shadow: 0 16px 0 #0b1220, 10px 16px 0 #0b1220; }
     [data-composition-id="cartel"] .esp { display: inline-block; width: 0.32em; }
@@ -35,8 +35,8 @@
         </g>
       </svg>
       <div class="texto" data-layout-allow-overlap data-layout-allow-overflow>
-        <span class="linea a"><span class="l">U</span><span class="l">n</span><span class="l">a</span><span class="esp"></span><span class="l">t</span><span class="l">i</span><span class="l">e</span><span class="l">n</span><span class="l">d</span><span class="l">a</span></span>
-        <span class="linea b"><span class="l">o</span><span class="l">n</span><span class="l">l</span><span class="l">i</span><span class="l">n</span><span class="l">e</span></span>
+        <span class="linea a"><span class="l">U</span><span class="l">n</span><span class="l">a</span></span>
+        <span class="linea b"><span class="l">a</span><span class="l">u</span><span class="l">t</span><span class="l">o</span><span class="l">m</span><span class="l">a</span><span class="l">t</span><span class="l">i</span><span class="l">z</span><span class="l">a</span><span class="l">c</span><span class="l">i</span><span class="l">ó</span><span class="l">n</span></span>
         <span class="linea c"><span class="l">m</span><span class="l">á</span><span class="l">s</span><span class="esp"></span><span class="l">t</span><span class="l">a</span><span class="l">r</span><span class="l">d</span><span class="l">e</span><span class="l">…</span></span>
       </div>
     </div>
@@ -53,7 +53,7 @@
       const letras = qa(".l");
       const nAB = qa(".linea.a .l, .linea.b .l").length;
       letras.forEach((l, i) => {
-        const t0 = i < nAB ? i * 0.03 : 1 + (i - nAB) * 0.03;
+        const t0 = i < nAB ? i * 0.03 : 1.1 + (i - nAB) * 0.03;
         tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: 0.32, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; k < 6; k++) {
           const s = k % 2 ? 1 : -1;

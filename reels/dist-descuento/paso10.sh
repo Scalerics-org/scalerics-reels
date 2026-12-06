@@ -2,10 +2,10 @@
 # paso10.sh: re-codificación del paso 10 (crf 16, hasta 14 Mbps). (r3) El audio NO sale del AAC del render (el sobrepico del
 # AAC hacía caer loudnorm en modo "dynamic", que subía los huecos sin voz): sale de assets/audio/mezcla.wav con UNA ganancia
 # lineal (volume=) calculada para -14 LUFS, sin loudnorm. Falla si el true peak del resultado pasa -1,5 dBTP.
-# Correr después de: flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/dist-sidra.mp4
+# Correr después de: flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/dist-descuento.mp4
 set -e
 cd "$(dirname "$0")"
-IN=renders/dist-sidra.mp4; WAV=assets/audio/mezcla.wav; OUT=renders/dist-sidra-final.mp4
+IN=renders/dist-descuento.mp4; WAV=assets/audio/mezcla.wav; OUT=renders/dist-descuento-final.mp4
 mide() { ffmpeg -hide_banner -nostats -i "$1" -vn -af ebur128=peak=true -f null - 2>&1 | python3 -c '
 import re,sys; t=sys.stdin.read()
 i=re.findall(r"I:\s+(-?[\d.]+) LUFS",t)[-1]; p=re.findall(r"Peak:\s+(-?[\d.]+) dBFS",t)[-1]; print(i,p)'; }

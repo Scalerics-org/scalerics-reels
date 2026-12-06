@@ -1,30 +1,36 @@
 #!/bin/bash
-# arma las voces finales de assets/voice/ desde las tomas elegidas de partes/tomas/ (completar al elegir las tomas)
+# arma las voces finales de assets/voice/ desde las tomas elegidas (partes/rec = tomas sin silencios en los bordes)
 cd "$(dirname "$0")/.."
 mkdir -p partes/tmp assets/voice
-CEL="highpass=f=260,lowpass=f=4200,acompressor=threshold=-24dB:ratio=2.5:attack=4:release=80:makeup=1.5"   # audio de chat (pasabanda leve)
-rec() { ffmpeg -loglevel error -y -i partes/tomas/$1.wav -af "silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.04,areverse" -ar 48000 -ac 1 partes/tmp/r-$1.wav; }
-v() { rec $1; ffmpeg -loglevel error -y -i partes/tmp/r-$1.wav -af "${3:-anull}" -ar 48000 -ac 1 assets/voice/$2.wav; }
-# hueco <toma> <salida> <a> <b> <silencio> [filtro]: corta el silencio interno [a, b] y deja <silencio> s
-hueco() { rec $1; ffmpeg -loglevel error -y -i partes/tmp/r-$1.wav -filter_complex "[0]atrim=0:$3,afade=t=out:st=$(printf "%.3f" $(echo "$3-0.03" | bc)):d=0.03,asetpts=PTS-STARTPTS[a];[0]atrim=$4,afade=t=in:st=0:d=0.02,asetpts=PTS-STARTPTS[b];anullsrc=r=48000:cl=mono,atrim=0:$5[s];[a][s][b]concat=n=3:v=0:a=1,${6:-anull}" -ar 48000 -ac 1 assets/voice/$2.wav; }
-hueco 01-paola-b pa1 0.6 1.0 0.24 "atempo=1.08"     # Paola (Aoede) "Graciela. Paysandú mil doscientos treinta y cuatro."
-v 02-paola-b   pa2 "atempo=1.04"            # Paola "¿Y esta transferencia de quién es?" (se reusa igual en Q2)
-v 03-mica-a    mi1                          # Mica (Zephyr) "De alguien que compró."
-v 04-graciela-c g1 "$CEL,atempo=1.12"       # Graciela (Gacrux, audio) "Pao, ¿cuándo llega el regalo de mi nieta?" (se reusa en Q4)
-v 05-paola-a   pa3                          # Paola "Ya llegó, Graciela."
-v 06-graciela-c g2 "$CEL,atempo=1.1"       # Graciela (audio) "¿Seguro? No tocaron el timbre."
-v 07-paola-a   pa4                          # Paola, seca "Tocaron. En Paysandú."
-# (r1) g3 = 08-graciela-a ("¡Paola! ¡Es la calle!", la más clara): tres tramos de partes/rec con 0,1 s entre medio
-ffmpeg -loglevel error -y -i partes/rec/08-graciela-a.wav -filter_complex "[0]atrim=0:1.43,asetpts=PTS-STARTPTS,afade=t=out:st=1.40:d=0.03[a];[0]atrim=1.66:2.16,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=0.47:d=0.03[b];[0]atrim=2.33,asetpts=PTS-STARTPTS,afade=t=in:d=0.02[c];anullsrc=r=48000:cl=mono,atrim=0:0.1[s1];anullsrc=r=48000:cl=mono,atrim=0:0.08[s2];[a][s1][b][s2][c]concat=n=5:v=0:a=1,$CEL,atempo=1.2" -ar 48000 -ac 1 assets/voice/g3.wav                   # Graciela (audio) "¡Paola! ¡Es la calle!"
-v 09-mica-a    mi2 "atempo=1.16"            # Mica "¿Y Colonia mil cuatrocientos cincuenta?" (se reusa en Q5)
-# (r2) pa5 = 10-paola-c (la [ʃ] de "llevala" más fuerte, recomendada por sonido r2): el hueco 1,22-1,47 de partes/rec queda en 0,18 s
-ffmpeg -loglevel error -y -i partes/rec/10-paola-c.wav -filter_complex "[0]atrim=0:1.23,asetpts=PTS-STARTPTS,afade=t=out:st=1.2:d=0.03[a];[0]atrim=1.46,asetpts=PTS-STARTPTS,afade=t=in:d=0.02[b];anullsrc=r=48000:cl=mono,atrim=0:0.18[s];[a][s][b]concat=n=3:v=0:a=1,atempo=1.06" -ar 48000 -ac 1 assets/voice/pa5.wav
-hueco 12-graciela-a g4 2.16 2.5 0.18 "atempo=1.07"   # Graciela en el sillón "Departamento: Montevideo. Que quede clarito."
-hueco 13-mica-a mi3 0.74 1.4 0.22                     # Mica "De Graciela. Entró paga."
-hueco 14-graciela-c g5 0.74 1.18 0.18                          # Graciela "¡El timbre! ¡El de casa!"
-hueco 15-paola-c pa6 0.84 1.47 0.24 "atempo=1.06"            # Paola "Montevideo. Sale con el resto."
-v 16-mica-a    mi4                          # Mica "Y yo que me puse championes."
-v 17-paola-a   pa7 "atempo=1.1"            # Paola a cámara "Comentá ENVÍOS y te mando cómo funciona para tu tienda."
-ffmpeg -loglevel error -y -i ../hacen-envios/assets/voice/narrador.wav -af "atempo=1.17" -ar 48000 -ac 1 assets/voice/narrador.wav   # Rasalgethi "Una tienda online más tarde."
-for k in pa7:17-paola mi2:09-mica pa1:01-paola; do a=${k%%:*}; b=${k##*:}; node ../../herramientas/tiempos.mjs assets/voice/$a.wav partes/$b.txt assets/voice/palabras-$a.json 2>&1 | grep -i "oyó" | sed "s/^/$a /"; done
+CEL="highpass=f=260,lowpass=f=4200,acompressor=threshold=-24dB:ratio=2.5:attack=4:release=80:makeup=1.5"   # audio de chat
+# cortar <toma> <salida> "<a:b:s> ..." [filtro] [desde]: saca los silencios internos [a,b] y deja s segundos; desde = recorte inicial
+cortar() {
+  local f=partes/rec/$1.wav out=assets/voice/$2.wav huecos="$3" filtro="${4:-anull}" desde="${5:-0}"
+  local fc="" ins="" n=0 prev=$desde
+  for h in $huecos; do IFS=: read a b s <<< "$h"
+    fc+="[0]atrim=$prev:$a,asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st=$(printf "%.3f" $(echo "$a-$prev-0.02" | bc)):d=0.02[p$n];anullsrc=r=48000:cl=mono,atrim=0:$s[s$n];"
+    ins+="[p$n][s$n]"; n=$((n+1)); prev=$b; done
+  fc+="[0]atrim=$prev,asetpts=PTS-STARTPTS,afade=t=in:d=0.015[p$n];"; ins+="[p$n]"
+  ffmpeg -loglevel error -y -i $f -filter_complex "${fc}${ins}concat=n=$((2*n+1)):v=0:a=1,$filtro" -ar 48000 -ac 1 $out
+}
+cortar 01-mica-b     mi1 ""                                      "atempo=1.05"        # Mica "Pao, ¿y estos quiénes son?" (se reusa en Q3)
+cortar 02-paola-b    pa2 "0.57:0.84:0.2"                          "atempo=1.06"        # Paola "Ni idea. Llenaron el carrito y se fueron."
+cortar 03-graciela-c g1  "3.16:3.73:0.22"                         "atempo=1.1"         # Graciela "La freidora para Susana, las copas para Marta… ¿y el envío cuánto sale?"
+cortar 03-graciela-c g1c ""                                       "atempo=1.1" 3.66    # Q1: la cola "¿Y el envío cuánto sale?" (mismo audio)
+cortar 04-graciela-c g2  ""                                       "anull"              # Graciela "¡Hola, mi amor!" (se reusa en Q1)
+cortar 05-graciela-c g3  ""                                       "$CEL,atempo=1.06"   # Graciela (audio de chat) "Pao, ¿cuánto salía el envío de la freidora? Es para Navidad."
+cortar 06-paola-a    pa3 ""                                       "anull"              # Paola, seca "¿Para la del año que viene?"
+cortar 07-mica-c     mi2 ""                                       "anull"              # Mica "¿Y estos veintidós?"
+cortar 08-paola-b    pa4 ""                                       "anull"              # Paola "Esos vuelven para Carnaval."
+cortar 09-graciela-a g4  "0.71:0.96:0.14"                         "atempo=1.04"        # Graciela "¡Justo! Eso iba a preguntar."
+cortar 10-paola-a    pa5 "0.77:1.10:0.2 1.78:2.18:0.2 2.88:3.17:0.22" "atempo=1.04"    # Paola "Graciela, Lucía, Rodrigo… Y pagaron."
+cortar 11-graciela-b g5  ""                                       "atempo=1.04"        # Graciela "¡Pao, llegó! Y es para Navidad."
+cortar 12-paola-c    pa6 ""                                       "anull"              # Paola "De esta."
+cortar 13-mica-c     mi3 ""                                       "anull"              # Mica "¿Y los de Carnaval?"
+cortar 14-paola-c    pa7 ""                                       "anull"              # Paola "Volvieron hoy."
+cortar 15-paola-b    pa8 ""                                       "atempo=1.13"        # Paola a cámara "Comentá CARRITO y te mando cómo funciona para tu tienda."
+# narrador del cartel: la toma de contable-papeles ("Una automatización más tarde.", Rasalgethi), tal cual
+cp ../contable-papeles/assets/voice/narrador.wav assets/voice/narrador.wav
+printf "%s\n" "Comentá CARRITO y te mando cómo funciona para tu tienda." > partes/tmp/pa8.txt
+node ../../herramientas/tiempos.mjs assets/voice/pa8.wav partes/tmp/pa8.txt assets/voice/palabras-pa8.json 2>&1 | grep -i "oyó" | sed "s/^/pa8 /"
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
