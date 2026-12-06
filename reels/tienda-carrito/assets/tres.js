@@ -903,7 +903,7 @@ const GRA_Q3 = { x: -0.12, z: -0.2 };              // el carrito de Graciela est
 // PLANOS: [nombre, desde, claves | null]; cada clave [t, px, py, pz, mx, my, mz, fov]. Entre planos, corte; dentro de un
 // plano, Catmull-Rom continua. Los null (insertos de pantallas) se arman en renderAt.
 const CAM_P1 = (k) => [lerp(-0.32, -0.24, k), lerp(1.82, 1.78, k), lerp(3.15, 2.9, k), 0.15, 1.36, -0.7, 48];
-const CAM_Q3 = (k) => [lerp(0.1, 0.1, k), 1.58, lerp(1.1, 0.98, k), 0.1, 1.26, -1.0, 46];
+const CAM_Q3 = (k) => [lerp(0.1, 0.1, k), 1.62, lerp(1.6, 1.48, k), 0.1, 1.28, -1.0, 46];
 const CAM_Q3W = (k) => [0.12, lerp(2.35, 2.28, k), lerp(4.4, 4.25, k), 0.08, 1.05, -0.4, 50];
 const CAM_LIV = (k) => [LX + lerp(0.62, 0.5, k), 1.32, lerp(2.25, 2.05, k), GS.x + 0.1, 0.92, GS.z, 46];
 const CAM_LIV2 = (k) => [LX + lerp(0.25, 0.22, k), 1.36, lerp(2.3, 2.2, k), GS.x + 0.02, 1.08, GS.z, 46];

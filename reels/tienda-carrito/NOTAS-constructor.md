@@ -80,3 +80,43 @@ mezcla nueva remuxada sobre el video del render (ver abajo).
   después `SINAUDIO=1 node gen.mjs` y, desde la raíz, `node herramientas/portada.mjs tienda-carrito` → `portada.png`
   ("23 carritos llenos." / "¿Quiénes son?" / sello TIENDAS ONLINE).
 - Si se re-renderiza: antes, `node gen.mjs` (normal) y volver a poner `IN=renders/tienda-carrito.mp4` en paso10.sh.
+
+## Corrección r1 (06-12, sobre revision-arte-r1, revision-sonido-r1, revision-guion-r1)
+**Altos de arte**
+- Patillas de los anteojos de Graciela: se esconden en cada cuadro (`PAT_G`, después de `ojoLejano`); queda solo el aro.
+- La llamada: ya no se lleva el celular a la oreja (el puño se metía en la cara y el celular era un palito): atiende en
+  altavoz, con el celular delante (la misma pose de "graba"), y la pantalla dice "Nieta · En llamada · 0:0x".
+- Los 9 que se van: salen RODANDO (`salida()`: avanzan al pasillo, giran la trompa a cámara y se van por abajo del cuadro),
+  escalonados cada 0,3 s, 1,2 s cada uno; son la columna de adentro (7), uno del medio por el hueco del de Graciela y el de
+  Graciela (estacionado en el pasillo en Q3, no lo agarra nadie). Nuevo plano general Q3w para verlo.
+- P1/Q3: P1 reencuadrado (cámara 3/4 desde la izquierda, más baja): Mica entera empujando el carrito de Graciela hacia
+  cámara (se ven las rueditas), Paola a la derecha sin taparla; el globo de Mica con la cola a ella. Q3: plano medio de las
+  dos al fondo del pasillo (Mica grande) y después el general de los carritos que se van.
+**Guion**
+- Paso 1 de la tienda: nombre, "Tu WhatsApp, para avisarte de tu compra" y "Departamento: Montevideo" (por eso el aviso
+  sabe el envío). El carrito de Graciela lleva la caja de la freidora y la de copas (sin el regalo). Q5: inserto de la
+  tablet "Recuperados 11 ✓ de 23" + rótulo "Recuperados: 9 → 11 / de 23" bajo "Volvieron hoy.".
+**Ritmo y sonido**
+- Pausas: 0,38 s antes de "Ni idea.", 0,36 s antes de "Esos vuelven para Carnaval.", 0,32 s (con el corte al inserto) antes
+  de "Volvieron hoy.", 0,3 s antes de "Graciela, Lucía, Rodrigo…".
+- Insertos del celular: en P2i se resalta la freidora, las copas y el total + botón con cada toque (3 cambios); en Q2i se
+  resalta "Envío a Montevideo: $ 190 / Llega el viernes 18" cuando dice "¡Justo!" y el rótulo pasó abajo.
+- Cierre 3,0 s (pa8 con atempo 1,2) con 0,2 s de aire al final. SFX de acción +3 dB (techo -31 respetado); carritos: una
+  ruedita + un golpe metálico por carrito que se va (sin pops). g5 = 11-graciela-a (con "Pao", hueco recortado).
+- Medido: sin voz máximo -31,2; voz-resto mínimo 1,7 LU en 23,0 (es el arranque de "¿Y el envío…" en la ventana de 400 ms,
+  con las teclas de los campos; el resto de los tramos con voz ≥ 6).
+**Medios de arte**
+- Mica ya no levita: P4s es un corte a ella ya sentada en la trompa. Carrito vacío a la derecha del pasillo y Paola a la
+  izquierda (ya no queda detrás de Mica); P4/P4s/Q5 más abiertos (nadie cortado en el borde); el empujón (Q5p) en 3/4
+  desde la derecha, 0,75 s.
+- Globos de los insertos del celular arriba (y 150) con el celular más abajo; rótulos abajo. Mica escondida en el inserto
+  de la tablet; Paola escondida en P2b (el cartelito) y P2b desde más arriba.
+- Q3m: 9 cajitas en 3 × 3, cámara que las encuadra; aparecen cada 0,05 s.
+- Alambre más grueso y menos denso (celda 7,8 cm, barras de 11/64): menos moiré.
+- P3c: la ceja de Paola sin la asimetría alta; Paola más lejos del carrito (no lo atraviesa). Expresiones de la parte 2
+  con cejas arriba (contentas). Cuello de Mica más corto. Calendario sin cruces antes del 26. "Pagado" tapa del todo lo de
+  abajo. Botones de la llamada con "Rechazar"/"Atender". Línea final "El carrito que vuelve solo". Sin tablet en el cierre.
+- Portada: fondo limpio nuevo (VER=portada): Mica de frente en el pasillo entre las dos filas de carritos llenos, Paola
+  afuera.
+**No tocado:** el "SCALERICS" chico de la portada (y ≈ 1656) es de la plantilla compartida `herramientas/portada.html`;
+  la falda en bloque de Graciela; el cartel de la pared cortado por el título en el cuadro 0.

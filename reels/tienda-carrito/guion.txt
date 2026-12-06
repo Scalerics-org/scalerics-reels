@@ -20,7 +20,7 @@ PAOLA: Esos vuelven para Carnaval.
 NARRADOR: Una automatización más tarde.
 [cartel · 21,0-23,2 · time card verde con manchas y burbujas: "Una automatización" / "más tarde…" (nunca "Scalerics") · toma reusada de contable-papeles (Rasalgethi)]
 [parte 2 · la solución · el mismo miércoles 16, 21:40]
-[23,2-26,6 · Q1 · el living de Graciela, el encuadre de P2 · inserto: la tienda pide primero "Tu nombre: Graciela" · "Tu WhatsApp, para avisarte del envío ✓" y después el carrito $ 4.380 · entra la llamada "Nieta" · el celular boca abajo · rótulo "Carrito guardado: Graciela"]
+[23,2-26,6 · Q1 · el living de Graciela, el encuadre de P2 · inserto: la tienda pide primero "Tu nombre: Graciela" · "Tu WhatsApp, para avisarte de tu compra ✓" · "Departamento: Montevideo ✓" y el carrito $ 4.380 · entra la llamada "Nieta" · el celular boca abajo · rótulo "Carrito guardado: Graciela"]
 GRACIELA: ¿Y el envío cuánto sale?
 GRACIELA: ¡Hola, mi amor!
 [26,6-31,0 · Q2 · chip "22:40." · el celular vibra en el almohadón; Graciela, ya colgada, lo da vuelta · inserto ≥ 60 %: chat genérico de "Casa Pao": "Graciela, te guardamos tu carrito:" · foto de la freidora y las copas · "$ 4.380 · Envío a Montevideo: $ 190 · llega el viernes 18" · botón verde "Terminar mi compra" → "Pagado ✓ · $ 4.570" · rótulo "Al rato le llega su carrito, solo, con el envío"]
@@ -31,7 +31,7 @@ PAOLA: Graciela, Lucía, Rodrigo… Y pagaron.
 [35,4-39,2 · Q4 · chip "Viernes 18." · el living de Graciela: la caja abierta con la freidora de aire y las copas · Graciela graba un audio · corte al depósito: Paola mira el calendario, el 18 marcado en verde]
 GRACIELA: ¡Pao, llegó! Y es para Navidad.
 PAOLA: De esta.
-[39,2-42,4 · Q5 · el depósito, el encuadre de P4 · quedan pocos carritos · tablet "Recuperados: 9 → 11 ✓"]
+[Q5 · el depósito · Mica sentada en la trompa del carrito vacío · pausa · inserto de la tablet "Recuperados: 9 → 11 ✓ de 23" con "Volvieron hoy."]
 MICA: ¿Y los de Carnaval?
 PAOLA: Volvieron hoy.
 [Mica se sienta en el carrito vacío y Paola lo empuja hacia la mesa de despacho]
