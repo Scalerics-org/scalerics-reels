@@ -362,7 +362,7 @@ voz("g13", T.g13, -1);
 for (let k = 0; k < 3; k++) tic(T.q2t + 0.02 + k * 0.07, -43);
 pop(T.rotQ2, -43);
 whoosh(T.q2r - 0.04, -50);
-pop(T.cuenta, -46);   // B1 r1: el celular entra con 1.080 fijo y el chip +120
+pop(T.cuenta, -46); for (let k = 0; k < 6; k++) tic2(T.cuenta + 0.12 + k * 0.07, -45);   // r4: cuenta 960 → 1.080
 ding(T.cuenta + 0.5, -40);
 // Q3 · tres semanas sin Rulo: el renglón rojo, "Aviso enviado ✓"; en la obra, el celular de Rulo vibra; "¡Uh, la cinta!"
 whoosh(T.q3 - 0.05, -45); pop(T.q3 + 0.03, -43);

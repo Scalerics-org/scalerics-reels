@@ -138,3 +138,7 @@ Solo SFX de assets/sfx (los de corralon-cuenta); la cinta usa k-metal-liviano-2 
 - SFX: sin la tecla de la registradora sobre los tickets; el chirrido de la tablet cuando entra el panel. Cartel: el iris
   abre en P2 − 0,02 (después de "…tarde"), el cartel queda debajo hasta que termina de abrir; chip "Otro sábado" en q1 + 0,3.
 - 45,93 s · 50,04 %. medir.py: único tramo bajo 6 LU a los 31,5 s = la cola de "…nota." (voz -26,9 LUFS apagándose).
+
+## Ronda r4 (06-12)
+- P5s: la stilson separada de la cabeza (de perfil, al costado, X 0,35) y la mano dentro del cuadro (cámara CS5 mirando a x 0,38, fov 54).
+- Q2r cuenta 960 → 1.080 con el chip +120 (6 tics). "Me escribieron." 0,15 s después (la caja ya cayó). "¡Rulo!" de Q4 abajo, sobre el mostrador (no tapa el pizarrón).

@@ -1047,7 +1047,7 @@ function ponerTablet3D(t) {
 function dibujarCelInserto(t, pa) {
   let I = CEL, e, f;
   if (pa === "Q1c") { e = { nombre: "Susana", puntos: Math.round(2 * q(sg(t, T.suma, T.suma + 0.24), 2)), mas: q(sg(t, T.escanea + 0.1, T.escanea + 0.3), 6), suma: 2 }; f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
-  else if (pa === "Q2r") { e = { nombre: "Rulo", puntos: 1080, mas: q(sg(t, T.cuenta, T.cuenta + 0.2), 6), suma: 120, barra: 0.9, premio: 0 }; f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
+  else if (pa === "Q2r") { const u = q(sg(t, T.cuenta + 0.1, T.cuenta + 0.55), 12); e = { nombre: "Rulo", puntos: Math.round(960 + 120 * u), mas: q(sg(t, T.cuenta, T.cuenta + 0.2), 6), suma: 120, barra: q(0.8 + 0.1 * u, 40), premio: 0 }; /* r4: cuenta 960 → 1.080 */ f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
   else if (pa === "Q4c") { const u = q(sg(t, T.mas120, T.mas120 + 0.45), 12); e = { nombre: "Rulo", puntos: Math.round(1080 + 120 * u), mas: q(sg(t, T.q4c + 0.06, T.q4c + 0.24), 6), suma: 120, barra: q(0.9 + 0.1 * u, 40), premio: t >= T.premio ? Math.max(0.17, q(sg(t, T.premio, T.premio + 0.22), 6)) : 0, canje: t >= T.canjeado ? 2 : t >= T.canjear - 0.06 ? 1 : 0 }; f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
   else if (pa === "Q3c") { I = CELO; e = { llega: q(sg(t, T.llega, T.llega + 0.3), 8) }; f = (x) => dibujarAvisoRulo(x, CW, CH, e); }
   else return;
@@ -1155,7 +1155,7 @@ const CRu = (k) => L2([GP.x + 0.4, 1.6, GP.z + 0.25, RV.x, 1.42, RV.z, 44], [GP.
 const CGp = (k) => L2([RV.x + 0.2, 1.1, RV.z - 0.8, GP.x, 1.5, GP.z, 42.5], [RV.x + 0.18, 1.1, RV.z - 0.7, GP.x, 1.51, GP.z, 41.5], k);   // cámara baja: el estante del fondo queda tapado por el torso      // Gustavo en el portón: "¿Y entonces?"
 const CRc = (k) => L2([GP.x + 0.3, 1.52, GP.z + 0.35, RV.x, 1.45, RV.z, 37], [GP.x + 0.34, 1.52, GP.z + 0.2, RV.x, 1.46, RV.z, 33], k);     // primer plano de Rulo: la pausa y "Eso. Nada."
 const CV5 = (k) => L2([4.6, 1.7, -7.4, 2.0, 1.3, -1.0, 40], [4.5, 1.69, -7.1, 2.0, 1.3, -1.0, 39], k);     // desde la vereda: Gustavo entero adelante, Susana al fondo (P5)
-const CS5 = (k) => L2([1.0, 1.55, -1.3, 0.22, 1.45, 0.74, 50], [0.97, 1.55, -1.18, 0.22, 1.46, 0.74, 48], k);     // P5s: Susana con la cajita y la stilson
+const CS5 = (k) => L2([1.0, 1.55, -1.3, 0.38, 1.45, 0.74, 54], [0.97, 1.55, -1.18, 0.38, 1.46, 0.74, 52], k);     // P5s: Susana con la cajita y la stilson
 const CG5 = (k) => L2([3.0, 1.55, -4.3, 2.75, 1.42, -2.2, 38], [2.98, 1.55, -4.05, 2.75, 1.43, -2.2, 35], k);  // P5g: push-in a Gustavo en "Diez por ciento."     // desde la vereda: Gustavo adelante, Susana al fondo (P5)
 const CQ = (k) => L2([0.35, 1.62, 1.85, -0.42, 1.3, -0.35, 50], [0.3, 1.6, 1.7, -0.42, 1.29, -0.35, 48], k);    // Gustavo señala el QR
 const CO = (k) => L2([RUO.x + 0.55, 1.5, RUO.z - 2.2, RUO.x - 0.02, 1.36, RUO.z, 46], [RUO.x + 0.5, 1.5, RUO.z - 2.05, RUO.x - 0.02, 1.37, RUO.z, 44], k);   // Rulo en la obra
@@ -1337,7 +1337,7 @@ function poseSusana(t) {
   if (!p2 && t >= T.p5) {
     // P5 · tres meses después, en el mostrador con su cajita de herramientas y una llave stilson en alto: la misma frase
     const p = poseEn(t, [
-      [0, { x: SUS5.x, z: SUS5.z, giro: Math.PI + 0.1, ...aC(0.1, -0.02), ...CARA.esperanza, ...BRAZOS.costado, manoD: [-0.6, 0.72, 0.4], codoD: [-1, -0.6, 0.0] }],
+      [0, { x: SUS5.x, z: SUS5.z, giro: Math.PI + 0.1, ...aC(0.1, -0.02), ...CARA.esperanza, ...BRAZOS.costado, manoD: [-0.4, 0.62, 0.46], codoD: [-1, -0.6, 0.0] }],
       [T.s1c + CORTE.s1 + 0.2, { ...aC(0.14, -0.04, 0.05), ...CARA.sonrisa, cejas: { alto: 0.5, ang: 0.1, asim: 0.3 } }, 0.25],
     ]);
     p.t = t; bocaVoz(p, t, T.s1c, ENV.s1, 0.55); return p;
@@ -1447,7 +1447,7 @@ function luces(lugar) {
   scene.background = TARDE_BG; cielo.color.set(0xf6e6d2); cielo.intensity = 1.7; relleno.intensity = 0.75; rim.intensity = 0.6; sol.intensity = 1.5; sol.color.set(0xffd9a8);
   sol.position.set(5.2, 4.6, lugar === "vereda" ? -7.5 : 1.5); sol.target.position.set(1.8, 0.6, -1.8); sol.target.updateMatrixWorld();
 }
-const STIL_Y = 2.81, STIL_X = -0.25;
+const STIL_Y = 2.81, STIL_X = 0.35;
 const LUGAR = { P4: "tarde", P4r: "tarde", P4g: "vereda", P4p: "tarde", P5: "vereda", P5s: "vereda", P5g: "vereda", Q3u: "calle" };
 // la caja de caños en los brazos de Rulo: entre las dos manos, contra el pecho
 function cajaEnBrazos() {
@@ -1606,9 +1606,9 @@ function renderAt(tIn) {
     if (pa === "Q2t") { uno("g13", T.g13, 540, 200, null, T.g13 + LEN.g13 + 0.35); rot("rotQ2", T.rotQ2, 1800); }
     if (pa === "Q3c") { rot("rotQ3", T.rotQ3, 1800); uno("r16", T.r16, 540, 200, null); }   // "¡Uh, la cinta!" arranca sobre el chat
     if (pa === "Q3u") uno("r16", T.r16, 560, 500, boca(rulo));
-    if (pa === "Q4") dos("g7", T.g7b, 300, 470, boca(gustavo));
+    if (pa === "Q4") dos("g7", T.g7b, 300, 1120, boca(gustavo));   // r4: abajo, sobre el mostrador (arriba tapaba el pizarrón)
     if (pa === "Q4g") dos("g7", T.g7b, 560, 330, boca(gustavo));
-    if (pa === "Q4r") uno("r17", T.r17, 540, 330, boca(rulo));
+    if (pa === "Q4r") uno("r17", T.r17 + 0.15, 540, 330, boca(rulo));   // r4: después de que cae la caja
     if (pa === "Q4m") rot("rotQ4", T.rotQ4, 300);
   }
   renderer.render(scene, camera);
