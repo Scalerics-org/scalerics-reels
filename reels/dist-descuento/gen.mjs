@@ -1,3 +1,4 @@
+// (r1) dist-descuento: el cartel es "Un sistema más tarde…" y el cierre "Comentá DESCUENTO".
 // Genera todo dist-descuento desde un solo lugar (correr desde la carpeta del reel): `node gen.mjs`
 //   - assets/tiempos3d.js: los beats (T), la duración, dónde termina la parte 1 y arranca la 2, las envolventes de las voces
 //     (bocas) y CORTE (el silencio interno de las líneas en dos tiempos)
@@ -40,57 +41,57 @@ const H2COLA = r2(CORTE.h2 - 0.06); CORTE.h2cola = H2COLA;   // Q5: solo "…Con
 // ---- parte 1 ----
 // P1 · noviembre, pantalla partida: arriba Graciela en la rotisería; abajo Nico en el muelle con el pedido de Graciela: pega
 // el sticker "−10 %"
-T.g1 = 0.08; T.n1 = r2(fin("g1") + 0.1); T.pegaG = r2(T.n1 + CORTE.n1 + 0.1);
+T.g1 = 0.08; T.n1 = r2(fin("g1") + 0.3); T.pegaG = r2(T.n1 + CORTE.n1 + 0.05);   // (r1) 0,32 s de aire
 T.p2 = r2(fin("n1") + 0.15);
 // P2 · partida: arriba Héctor en la vereda; abajo Nico frente al pedido de Héctor: "−15 %" y "FLETE GRATIS"
-T.h1 = r2(T.p2 + 0.06); T.n2 = r2(fin("h1") + 0.08); T.pegaH1 = r2(T.n2 + 0.45); T.pegaH2 = r2(fin("n2") - 0.2);
+T.h1 = r2(T.p2 + 0.08); T.n2 = r2(fin("h1") + 0.34); T.pegaH1 = r2(T.n2 + 0.45); T.pegaH2 = r2(fin("n2") - 0.2);
 T.p3 = r2(fin("n2") + 0.2);
 // P3 · la oficina: Rubén sentado con el celular, llegan tres "Pedido ✓" (solo el total) · burbuja muda "Este Nico es un
 // fenómeno."
-T.not1 = r2(T.p3 + 0.1); T.not2 = r2(T.p3 + 0.3); T.not3 = r2(T.p3 + 0.5); T.r1 = r2(T.p3 + 0.35);
-T.p4 = r2(T.p3 + 1.3);
+T.not1 = r2(T.p3 + 0.05); T.not2 = r2(T.p3 + 0.2); T.not3 = r2(T.p3 + 0.35); T.r1 = r2(T.p3 + 9);   // (r1) sin la burbuja muda
+T.p4 = r2(T.p3 + 0.72);
 // P4 · 30 de noviembre, 19:00: crecen las dos pilas · "Nico. Vendimos más que nunca. Y ganamos menos."
-T.crece = r2(T.p4 + 0.05); T.r2 = r2(T.p4 + 0.4);
+T.crece = r2(T.p4 - 0.12); T.r2 = r2(T.p4 + 0.22);   // (r1) la primera caja ya cayendo en el cuadro 0 del plano
 T.p4g = r2(fin("r2") + 0.08);
 // P4g · la grúa sobre el depósito lleno de stickers (descuentos de noviembre) que termina en el pedido de Héctor: "Con
 // Héctor perdemos en cada caja."
-T.rotDesc = r2(T.p4g + 0.15); T.r3 = r2(T.p4g + 0.2); T.rotHec = r2(T.rotDesc + 1.25);
-T.p4n = r2(fin("r3") + 0.1); T.n3 = r2(T.p4n + 0.62);
-T.p5 = r2(fin("n3") + 0.28);
+T.rotDesc = r2(T.p4g + 0.08); T.r3 = r2(T.p4g + 0.15); T.rotHec = r2(T.rotDesc + 1.25);
+T.p4n = r2(fin("r3") + 0.06); T.n3 = r2(T.p4n + 0.6);
+T.p5 = r2(fin("n3") + 0.25);
 // P5 · vibra: partida, arriba Héctor en la vereda; abajo Rubén entre las pilas · "Rubén, mandame lo mismo. Con el quince."
 T.vibra1 = r2(T.p5 - 0.22); T.h2 = r2(T.p5 + 0.08);
 T.rotPrecio = r2(fin("h2") + 0.06);
-const P1 = r2(T.rotPrecio + 1.2);
+const P1 = r2(T.rotPrecio + 0.95);
 const NAR0 = -0.1;
 const MAS_NAR = (() => { const txt = execSync(`ffmpeg -hide_banner -i assets/voice/narrador.wav -af silencedetect=n=-38dB:d=0.06 -f null - 2>&1`).toString(); const fn = [...txt.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]).filter((x) => x < LEN.nar - 0.3); return fn.length ? fn.at(-1) : LEN.nar * 0.72; })();
-const P2 = r2(P1 + Math.max(2.05, NAR0 + LEN.nar + 0.02));
+const P2 = r2(P1 + Math.max(2.0, NAR0 + LEN.nar + 0.02));
 // ---- parte 2 ----
 // Q1 · la partida de P1 (el mismo audio de Graciela), Nico mira el celular · Q1n el celular de Nico: el slider a 10 %,
 // "Tu tope: 5 %", Pedir aprobación → Enviado ✓ · "Diez, si el jefe dice que sí." · Q1r el celular de Rubén: Aprobar ✓
 T.q1 = P2; T.g1b = r2(P2 + 0.08);
-T.q1n = r2(fin("g1b") + 0.04); T.n4 = r2(T.q1n + 0.12); T.sl0 = r2(T.q1n + 0.15); T.sl1 = r2(T.q1n + 0.85);
+T.q1n = r2(T.g1b + 1.25); T.n4 = r2(fin("g1b") + 0.32); T.sl0 = r2(T.n4 - 0.1); T.sl1 = r2(T.n4 + 0.6);   // (r1) el audio de Graciela sigue sobre el celular de Nico
 T.toca1 = r2(Math.max(T.sl1 + 0.15, fin("n4") - 0.25)); T.env1 = r2(T.toca1 + 0.22); T.rotTope = r2(T.q1n + 0.1);
-T.q1r = r2(T.env1 + 0.4); T.toca2 = r2(T.q1r + 0.8); T.ok2 = r2(T.toca2 + 0.22); T.rotDecides = r2(T.q1r + 0.1);
-T.q2 = r2(T.ok2 + 0.5);
+T.q1r = r2(T.env1 + 0.2); T.toca2 = r2(T.q1r + 0.45); T.ok2 = r2(T.toca2 + 0.22); T.rotDecides = r2(T.q1r + 0.05);
+T.q2 = r2(T.ok2 + 0.38);
 // Q2 · la partida de P2 (el mismo audio de Héctor) · Q2r el celular de Rubén en rojo (15 % + flete: −$ 4.200) · Q2b Rubén
 // en la oficina: "Quince, ni a mi madre." · Q2c el celular: Contraoferta 8 % → Enviar → Aceptado ✓
 T.h1b = r2(T.q2 + 0.08);
-T.q2r = r2(fin("h1b") + 0.06); T.q2b = r2(T.q2r + 1.0); T.r4 = r2(T.q2b + 0.1);
-T.q2c = r2(fin("r4") + 0.05); T.toca3 = r2(T.q2c + 0.3); T.hoja3 = r2(T.toca3 + 0.15); T.env3 = r2(T.hoja3 + 0.65); T.ok3 = r2(T.env3 + 0.35); T.rotContra = r2(T.q2c + 0.1);
+T.q2r = r2(T.h1b + 1.25); T.r4 = r2(Math.max(fin("h1b") + 0.3, T.q2r + 0.45)); T.q2b = r2(T.r4 + 0.55);   // (r1) "Quince," sobre el celular rojo, corte a Rubén en "ni a mi madre"
+T.q2c = r2(fin("r4") + 0.05); T.toca3 = r2(T.q2c + 0.2); T.hoja3 = r2(T.toca3 + 0.15); T.env3 = r2(T.hoja3 + 0.45); T.ok3 = r2(T.env3 + 0.3); T.rotContra = r2(T.q2c + 0.1);
 T.q4 = r2(T.ok3 + 0.45);
 // Q4 · 30 de noviembre: las mismas pilas, los fajos pasan la marca de octubre · "Nico. Vendimos lo mismo. Y ganamos casi
 // el doble." · Q4m el panel por vendedor · Q4n Nico: "Entonces vendamos menos."
-T.crece2 = r2(T.q4 + 0.05); T.r5 = r2(T.q4 + 0.35);
+T.crece2 = r2(T.q4 - 0.12); T.r5 = r2(T.q4 + 0.2);
 T.q4m = r2(fin("r5") + 0.05); T.cuenta = r2(T.q4m + 0.1);
-T.q4n = r2(T.q4m + 0.95); T.n5 = r2(T.q4n + 0.22);
-T.q5 = r2(fin("n5") + 0.32);
+T.q4n = r2(T.q4m + 0.7); T.n5 = r2(T.q4n + 0.22);
+T.q5 = r2(fin("n5") + 0.26);
 // Q5 · partida: arriba Héctor (la cola del mismo audio: "…Con el quince."); abajo Rubén sentado con el mate: "Con el ocho." ·
 // "Mandá."
-T.vibra2 = r2(T.q5 - 0.2); T.h2b = r2(T.q5 + 0.06); T.r6 = r2(T.h2b + (LEN.h2 - H2COLA) + 0.1); T.h3 = r2(fin("r6") + 0.15);
+T.vibra2 = r2(T.q5 - 0.2); T.h2b = r2(T.q5 + 0.06); T.r6 = r2(T.h2b + (LEN.h2 - H2COLA) + 0.12); T.h3 = r2(fin("r6") + 0.36);   // (r1) "Mandá." después de un segundo
 // C · Rubén a cámara frente a la pila de fajos: "Comentá DESCUENTO y te mando cómo funciona para tu distribuidora."
-T.c = r2(fin("h3") + 0.22); T.r7 = r2(T.c + 0.05);
+T.c = r2(fin("h3") + 0.1); T.r7 = r2(T.c + 0.02);
 T.palabra = r2(T.r7 - 0.02);
-const DUR = Math.ceil((Math.ceil((T.r7 + LEN.r7 + 0.08) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.r7 + LEN.r7 + 0.05) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.r7 + 1.2, DUR - 1.8));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -349,7 +350,7 @@ whoosh(T.q2 - 0.03, -46); calle(T.q2, T.q2r, -48); deposito(T.q2, T.q2r, -49);
 voz("h1", T.h1b, -1);
 whoosh(T.q2r - 0.03, -46); s("sfx/glitch-1.mp3", T.q2r + 0.1, 0, { techo: -42, dur: 0.3, fin: 0.08 }); oficina(T.q2r, T.q4, -50);
 whoosh(T.q2b - 0.03, -48); voz("r4", T.r4, -1);
-whoosh(T.q2c - 0.03, -46); toque(T.toca3); toque(T.env3); noti(T.ok3, -42); pop(T.rotContra, -45);
+whoosh(T.q2c - 0.03, -46); s("sfx/whoosh-short.mp3", T.hoja3, 0, { techo: -48, vel: 1.2 }); toque(T.toca3); toque(T.env3); noti(T.ok3, -42); pop(T.rotContra, -45);
 // Q4: las pilas (los fajos crecen y pasan la marca), el panel, Nico
 whoosh(T.q4 - 0.03, -46); oficina(T.q4, T.q5, -50);
 for (let i = 0; i < 10; i++) s("sfx/k-tick-1.wav", T.crece2 + 0.15 + i * 0.07, 0, { techo: -47, vel: 0.8 + (i % 3) * 0.08 });
@@ -366,8 +367,9 @@ whoosh(T.c - 0.03, -48); oficina(T.c, DUR, -50);
 voz("r7", T.r7, -1);
 pop(T.palabra + 0.02, -42);
 pop(T.cierre + 0.05, -44);
+for (const t of [T.p4, T.q4, P2]) s("sfx/k-tick-1.wav", t + 0.02, 0, { techo: -45, vel: 0.9 });   // (r1) los chips
 // pop suave en la entrada de cada burbuja
-for (const t of [T.g1, T.n1, T.h1, T.n2, T.r1, T.r2, T.r3, T.n3, T.h2, T.g1b, T.n4, T.h1b, T.r4, T.r5, T.n5, T.h2b, T.r6, T.h3]) pop(t - 0.04, -46);
+for (const t of [T.g1, T.n1, T.h1, T.n2, T.r2, T.r3, T.n3, T.h2, T.g1b, T.n4, T.h1b, T.r4, T.r5, T.n5, T.h2b, T.r6, T.h3]) pop(t - 0.04, -46);
 // la cama se agacha bajo la voz
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + (x[3].dur ?? 99) + 0.5).map(([a, b]) => [a, b, 0.35])]; }
 // los tramos SIN voz: la cama más abajo (k = HUECO_K) para que los efectos manden y los huecos queden ≤ -31 LUFS
