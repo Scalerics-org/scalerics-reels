@@ -75,7 +75,7 @@ T.q5 = r2(Math.max(T.q4b + 1.35, T.i11 + LEN.i11 + 0.2)); T.q5b = r2(T.q5 + 0.75
 T.q5m = r2(T.g12 + LEN.g12 + 0.1); T.sac2 = r2(T.q5m + 0.08);
 T.q5c = r2(T.sac2 + 0.72); T.b13 = r2(T.q5c + 0.1); T.cae2 = r2(T.b13 + LEN.b13 - 0.05); T.plop2 = r2(T.cae2 + 0.4);
 // C · Inés a cámara en la recepción, Toto de moño en el mostrador: "Comentá AGENTE…"
-T.c = r2(T.plop2 + 0.25); T.i14 = r2(T.c - 0.3); T.palabraR = r2(T.c + 0.04);   // (r1) J-cut: "Comentá" arranca sobre el final de Q5
+T.c = r2(T.plop2 + 0.32); T.i14 = r2(T.c - 0.3); T.palabraR = r2(T.c + 0.04);   // (r1) J-cut: "Comentá" arranca sobre el final de Q5
 const DUR = Math.ceil((Math.ceil((T.i14 + LEN.i14 + 0.3) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 2.0);
 

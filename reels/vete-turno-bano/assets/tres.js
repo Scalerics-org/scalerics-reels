@@ -512,7 +512,7 @@ const COPOS_D = (() => {
   for (const [dx, dz, k] of [[-0.42, 0.1, 1.5], [0.4, -0.12, 1.3], [0.05, 0.45, 1.6], [-0.2, -0.46, 1.2], [0.36, 0.38, 1.0], [-0.52, -0.3, 1.1], [0.62, 0.05, 0.9]]) add(V3(BX + LAMP.x + dx, BH - 0.025, LAMP.z + dz), V3(0, -1, 0), k);
   add(TECHO_T.clone().add(V3(0.5, 0, 0.2)), V3(0, -1, 0), 1.1);
   // la pared del fondo (lejos del estante, del celular y de la cara de Bruno)
-  for (const [x, y, k] of [[-1.05, 1.78, 1.5], [-0.82, 2.2, 1.2], [-1.22, 2.05, 1.0], [0.05, 2.25, 1.3], [0.3, 1.72, 1.1], [-0.02, 1.6, 0.8], [0.72, 2.2, 1.0], [-0.95, 1.4, 0.9], [0.86, 1.72, 0.8]]) add(V3(BX + x, y, BZ + 0.02), V3(0, 0, 1), k);
+  for (const [x, y, k] of [[-0.5, 1.45, 1.5], [-0.42, 2.15, 1.2], [-1.95, 2.2, 1.0], [0.05, 2.25, 1.3], [0.3, 1.72, 1.1], [-0.02, 1.6, 0.8], [0.72, 2.2, 1.0], [-0.95, 1.4, 0.9], [0.86, 1.72, 0.8]]) add(V3(BX + x, y, BZ + 0.02), V3(0, 0, 1), k);
   // la pared izquierda
   for (const [z, y, k] of [[-1.2, 1.9, 1.3], [-0.5, 2.1, 1.1], [-0.1, 1.55, 1.0]]) add(V3(BX + BL + 0.02, y, z), V3(1, 0, 0), k);
   // la pared derecha, arriba de la puerta
@@ -967,7 +967,7 @@ const KP4C = CK.KP4C || [BX - 1.05, 1.52, 0.8, BX - 1.33, 1.4, -1.3, 42];       
 const KT = CK.KT || [BX - 0.6, 0.9, 0.55, BX - 0.5, 2.6, -1.1, 58];                 // contrapicado: el techo
 const KP5B = CK.KP5B || [BX - 1.3, 1.6, 1.55, BX - 1.62, 1.5, -1.0, 50];              // "No sale." y el copo
 const KQ1D = CK.KQ1D || [BX + 0.4, 1.44, -0.95, BX + 0.59, 1.36, -1.66, 38];           // el celular en el estante
-const KQ2B = CK.KQ2B || [BX - 0.05, 1.5, 1.3, BX - 0.18, 1.22, -1.2, 46];
+const KQ2B = CK.KQ2B || [BX - 0.05, 1.56, 1.38, BX - 0.18, 1.33, -1.2, 46];
 const KTAB0 = CK.KTAB0 || [TABP.x, 1.93, TABP.z + 1.02, TABP.x, 1.94, TABP.z, 40];              // la tablet de la pared
 const KTAB1 = CK.KTAB1 || [TABP.x, 1.94, TABP.z + 0.8, TABP.x, 1.94, TABP.z, 40];
 const KQ4B = CK.KQ4B || [-1.05, 1.6, 1.55, -0.02, 1.36, -0.85, 46];                    // Inés en el consultorio
@@ -1243,8 +1243,8 @@ function renderAt(tIn) {
   // la espuma que voló (parte 1, desde la sacudida) y el copo suelto
   ponerCopos(t, ban && !p2 && t >= T.sac);
   { let on = false; const c = COPO1;
-    if (ban && !p2 && t >= T.sac + 0.45) { on = true; const u = sg(t, T.cae, T.plop), top = coronilla(bruno, 0.1, 0.06); if (t < T.cae) { c.position.copy(TECHO_S); c.position.y -= 0.04; c.position.x += Math.sin(sg(t, T.cae - 0.35, T.cae) * 14) * 0.006; c.scale.setScalar(1.25); } else if (u < 1) { c.position.copy(TECHO_S).lerp(top, u * u); c.scale.setScalar(1.25); } else { c.position.copy(top); c.position.y += 0.025 * Math.exp(-(t - T.plop) * 8) * Math.abs(Math.sin((t - T.plop) * 18)); c.scale.setScalar(1.25); } }
-    if (q5 && t >= T.sac2 + 0.18) { on = true; const u = sg(t, T.sac2 + 0.18, T.sac2 + 0.6), v = sg(t, T.cae2, T.plop2); mora.cabeza.getWorldPosition(_a); const top = coronilla(bruno, 0.1, 0.06);
+    if (ban && !p2 && t >= T.sac + 0.45) { on = true; const u = sg(t, T.cae, T.plop), top = coronilla(bruno, 0.065, 0.05); if (t < T.cae) { c.position.copy(TECHO_S); c.position.y -= 0.04; c.position.x += Math.sin(sg(t, T.cae - 0.35, T.cae) * 14) * 0.006; c.scale.setScalar(1.25); } else if (u < 1) { c.position.copy(TECHO_S).lerp(top, u * u); c.scale.setScalar(1.25); } else { c.position.copy(top); c.position.y += 0.025 * Math.exp(-(t - T.plop) * 8) * Math.abs(Math.sin((t - T.plop) * 18)); c.scale.setScalar(1.25); } }
+    if (q5 && t >= T.sac2 + 0.18) { on = true; const u = sg(t, T.sac2 + 0.18, T.sac2 + 0.6), v = sg(t, T.cae2, T.plop2); mora.cabeza.getWorldPosition(_a); const top = coronilla(bruno, 0.065, 0.05);
       if (u < 1) { c.position.copy(_a).lerp(TECHO_T, 1 - Math.pow(1 - u, 2)); c.scale.setScalar(1.6); } else if (t < T.cae2) { c.position.copy(TECHO_T); c.position.y -= 0.05; c.scale.setScalar(1.6); } else if (v < 1) { c.position.copy(TECHO_T).lerp(top, v * v); c.scale.setScalar(1.25); } else { c.position.copy(top); c.position.y += 0.025 * Math.exp(-(t - T.plop2) * 8) * Math.abs(Math.sin((t - T.plop2) * 18)); c.scale.setScalar(1.25); } }
     c.visible = on; if (on) { c.updateMatrixWorld(true); DBG.copo = enPantalla(c.position).map(Math.round); } }
   // ---- cámara ----
@@ -1302,7 +1302,7 @@ function tarjetas(t) {
   if (pa === "Q4b" && t >= T.i11) hablar(GL.i11, ines, ent(T.i11), 1, 0);
   if (pa === "Q5" || pa === "Q5b") ponerGlobo(GL.c1230, 230, 230, 1, null);
   if (pa === "Q5b" && t >= T.g12) hablar(GL.g12, graciela, ent(T.g12), 1, 0);
-  if (pa === "Q5c" && t >= T.b13) hablar(GL.b13, bruno, ent(T.b13), 1, 0, -110);
+  if (pa === "Q5c" && t >= T.b13 && t < T.cae2 + 0.2) hablar(GL.b13, bruno, ent(T.b13), 1, 0, -70);   // (r1) se va cuando cae el copo: que no lo pise
 }
 
 window.__tresRender = renderAt;
