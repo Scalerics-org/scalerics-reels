@@ -1,0 +1,13 @@
+b1 oyó: toto no te muevas
+b2 oyó: moviste
+i3 oyó: Bruno contestaste el celular
+b4 oyó: Con qué mano
+g5 oyó: Gracias Bruno ya la bañé yo
+g6 oyó: una pregunta Cómo saco el jabón del techo
+b7 oyó: no sale
+b9 oyó: no te moviste
+b10 oyó: ninguna
+i11 oyó: a Luna la llamo yo
+g12 oyó: casi la baño yo
+b13 oyó: techo lo pongo yo
+i14 oyó: Comenta a gente y te mando cómo funciona para tu veterinaria

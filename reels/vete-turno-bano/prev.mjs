@@ -20,7 +20,7 @@ const port = srv.address().port;
 const nav = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome", args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 const pg = await nav.newPage({ viewport: { width: 1080, height: 1920 } });
 pg.on("pageerror", (e) => console.error("ERROR página:", e.message, e.stack));
-pg.on("console", (m) => { if (m.type() === "error") console.error("consola:", m.text()); });
+pg.on("console", (m) => { if (m.type() === "error" && !/404/.test(m.text())) console.error("consola:", m.text()); }); pg.on("response", (r) => { if (r.status() === 404 && !/favicon/.test(r.url())) console.error("404:", r.url()); });
 await pg.goto(`http://localhost:${port}/index.html`);
 if (process.env.OC) await pg.evaluate((v) => { window.__oc = v; }, process.env.OC);
 if (process.env.LAD) await pg.evaluate((v) => { const [a, b] = v.split(":").map(Number); window.__LAD = a; window.__GIR = b; }, process.env.LAD);
