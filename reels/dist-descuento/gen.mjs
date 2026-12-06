@@ -166,7 +166,7 @@ const CHIP = `
 }
 // los chips de fecha (arriba a la izquierda; en las partidas, en la mitad de abajo)
 const CHIPS = [
-  ["s01-chip", 0, T.p2, "Noviembre.", 990],
+  ["s01-chip", 0, T.n1 - 0.05, "Noviembre.", 990],   // (r1) se va antes de la burbuja de Nico
   ["s04-chip", T.p4, T.p4 + 1.6, "30 de noviembre, 19:00.", 96],
   ["s13-chip", T.q1, T.q1 + 1.5, "Noviembre.", 990],
   ["s16-chip", T.q4, T.q4 + 1.6, "30 de noviembre, 19:00.", 96],
