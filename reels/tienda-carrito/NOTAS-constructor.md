@@ -147,3 +147,15 @@ mezcla nueva remuxada sobre el video del render (ver abajo).
 - La explicación del tramo 23,0 s de r1 (voz-resto 1,7) estaba mal: era la cola del narrador del cartel en la ventana de
   400 ms; con los cambios ya no aparece.
 **Render r2:** 19 min 15 s · 48,38 s, -14,0 LUFS, pico -3,8 dBTP. Portada rehecha (el fondo cambió por los carritos).
+
+## Corrección r3 (acotada, 06-12)
+- Los carritos que salen se esconden apenas arranca el inserto de la tablet (desde Q3i) y no vuelven: en Q3i y Q3m no hay
+  ninguno cerca de la cámara (revisado cuadro por cuadro 35,8-38,2 a 30 fps sobre el render final).
+- Q3m: son 9 cajitas (verificado a tamaño completo en 37,8); ahora con más giro entre sí para que se cuenten. Las "dobles"
+  del fondo son las cajas de la pared del depósito, no regalos.
+- Graciela en Q2 y Q4: cejas arriba con el interior levantado (ang +0,5, alto 0,75), ojos menos entrecerrados; verificado en
+  primer plano sin globos (LIMPIO) en 39,0.
+- Mica: las sisas del chaleco un 12 % más grandes (sin dientes en los hombros).
+- Sonido: las ruedas de los carritos que arrancan después de Q3i ya no suenan (y las que vienen de antes se cortan en Q3i).
+  Voz-resto mínimo 6,9 LU; sin voz máximo -31,4.
+- Render r3: 48,38 s, -14,0 LUFS, pico -3,9 dBTP. Portada sin cambios (su fondo no cambió).
