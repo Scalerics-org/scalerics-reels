@@ -905,7 +905,7 @@ const marcaOct = new THREE.Group(); PODIO.add(marcaOct);
   for (const sx of [-1, 1]) marcaOct.add(cajaS(e * 1.6, e * 1.6, d + e, gm, sx * w / 2, h, 0));
   marcaOct.traverse((o) => { if (o.isMesh) o.castShadow = false; });
   const octT = lienzo(860, 200, (x, W, H) => { x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(6, 6, W - 12, H - 12, 34); x.fill(); x.strokeStyle = "#3fa60a"; x.lineWidth = 14; x.stroke(); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "Octubre: $ 615.000", 800, 92, W - 60); x.fillText("Octubre: $ 615.000", W / 2, H / 2 + 6); });
-  const et = plano(0.5, 0.116, octT, 0, h - 0.07, d / 2 + 0.014, true);   // (r2) pegada debajo del travesaño, adelante: la punta de los fajos pasa por arriba marcaOct.add(et); marcaOct.userData.et = et;   // (r1) arriba de la punta de los fajos, no encima del travesaño
+  const et = plano(0.5, 0.116, octT, 0, h - 0.07, d / 2 + 0.014, true); marcaOct.add(et); marcaOct.userData.et = et;   // (r2) pegada debajo del travesaño, adelante: la punta de los fajos pasa por arriba
   const guia = new THREE.Group(); marcaOct.userData.guia = guia;
   marcaOct.position.set(GAN.x, PLINTO, GAN.z);
 }
@@ -955,9 +955,9 @@ function dibujarCelR(t, pa) {
     tarjeta(x, 26, 232, w - 52, 230, "#ffffff");
     x.fillStyle = "#0b1220"; ajustar(x, "Rotisería Graciela", 900, 54, w - 110); x.fillText("Rotisería Graciela", 56, 296); x.fillStyle = "#1f3254"; x.font = F(800, 46); x.fillText("40 cajas · $ 48.000", 56, 366); x.fillText("Descuento: 10 %", 56, 426);
     barraMargen(x, w, 520, 5, false);
-    fila2(x, w, 690, "Te queda", "$ 2.400", 60, "#1f3254", "#0b1220");
+    fila2(x, w, 690, "Queda", "$ 2.400", 60, "#1f3254", "#0b1220");
     if (modo === "apG") { boton(x, 30, 775, 340, 130, "Aprobar", "#5ce611", "#0b1220", 66); boton(x, 390, 775, w - 420, 130, "No", "#efeee5", "#0b1220", 66); boton(x, 30, 930, w - 60, 130, "Contraoferta", "#efeee5", "#0b1220", 62); }
-    else { tarjeta(x, 26, 775, w - 52, 330, "#5ce611", "#0b1220"); tildeV(x, w - 96, 860, 50); x.fillStyle = "#0b1220"; x.font = F(900, 84); x.fillText("Aprobado", 56, 862); x.font = F(900, 66); x.fillText("Nico cierra", 56, 1000); }
+    else { tarjeta(x, 26, 775, w - 52, 330, "#5ce611", "#0b1220"); tildeV(x, w - 96, 995, 50); x.fillStyle = "#0b1220"; x.font = F(900, 84); x.fillText("Aprobado", 56, 862); x.font = F(900, 66); x.fillText("Nico cierra", 56, 1000); }
     if (anillo === T.toca2) toqueAnillo(x, t, T.toca2, 200, 840);
   } else {
     const rojo = modo === "apH";
@@ -981,7 +981,7 @@ function dibujarCelR(t, pa) {
       if (anillo === T.env3) toqueAnillo(x, t, T.env3, w / 2, 1030);
     } else {
       x.fillText("Contraoferta: 8 %", 56, 426);
-      tarjeta(x, 26, 500, w - 52, 380, "#5ce611", "#0b1220"); tildeV(x, w - 96, 588, 50);
+      tarjeta(x, 26, 500, w - 52, 380, "#5ce611", "#0b1220"); tildeV(x, w - 96, 700, 50);
       x.fillStyle = "#0b1220"; x.font = F(900, 84); x.fillText("Aceptado", 56, 590); x.font = F(900, 66); x.fillText("8 %", 56, 705); x.fillText("Queda $ 5.040", 56, 805);
       tarjeta(x, 26, 920, w - 52, 180, "#16243d"); x.fillStyle = "#5ce611"; x.font = F(900, 66); x.fillText("Sale mañana", 56, 1012);
     }

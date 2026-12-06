@@ -146,3 +146,4 @@ mezcla nueva remuxada sobre el video del render (ver abajo).
   departamento".
 - La explicación del tramo 23,0 s de r1 (voz-resto 1,7) estaba mal: era la cola del narrador del cartel en la ventana de
   400 ms; con los cambios ya no aparece.
+**Render r2:** 19 min 15 s · 48,38 s, -14,0 LUFS, pico -3,8 dBTP. Portada rehecha (el fondo cambió por los carritos).

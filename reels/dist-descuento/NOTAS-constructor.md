@@ -100,3 +100,24 @@ Planos: P1 0 · P2 4,27 · P3 9,11 · P4 9,83 · P4g 12,95 · P4n 15,45 · P5 17
   sello_top 292px (todo entre y 285 y 1635). Las chapas quedan algo oscurecidas por el velo de abajo.
 - No hecho: los insertos Q2n (celular de Nico 15 % + flete) y Q2h (celular de Héctor) ni el inserto chico de Q5 (opcionales,
   no hay tiempo); la grúa sigue con corte seco desde la oficina.
+
+## Ronda 2 (06-12) · correcciones de revision-arte-r2, revision-sonido-r2 y revision-guion-r2
+**48,27 s · parte 1 0-22,09 · cartel 22,09-24,12 · parte 2 + cierre 24,12-48,27 = 24,15 s (50 %) · cierre 3,01 s.**
+Planos: P1 0 · P2 4,18 · P3 8,98 · P4 10,48 · P4g 13,76 · P4n 16,21 · P5 18,47 · cartel 22,09 · Q1 24,12 · Q1n 25,45 ·
+Q1r 28,64 · Q2 29,69 · Q2r 31,02 · Q2b 32,74 · Q2c 34,2 · Q4 35,75 · Q4m 39,44 · Q4n 40,14 · Q5 42,44 · C 45,26.
+- P3 de 1,5 s: las tres notificaciones (+0,05/+0,25/+0,45) quietas ~1 s y la burbuja muda "Este Nico es un fenómeno."
+  desde +0,55. Compensado con aire más justo en P1/P2, r2 más temprano, P5 y la grúa.
+- Marca de octubre: escondida en P5 (cruzaba la cara de Rubén); "Octubre: $ 615.000" pegada debajo del travesaño, adelante
+  (la punta de los 11 fajos pasa por arriba en Q4); sin push-in en Q4 (cortaba las chapas y el poste cruzaba el ojo);
+  P4W final más abierto (z 3,6, fov 53): las dos chapas enteras.
+- Interfaz: celular a 0,66 del alto; tarjetas finales con texto ≥ 60 px ("Enviado", "Aprobado / Nico cierra", "Aceptado / 8 % /
+  Queda $ 5.040", "Sale mañana", "Queda $ 2.400"); botones "Aprobar / No" y "Contraoferta" con el mismo "No" en las dos
+  pantallas; "Flete: lo paga él".
+- Burbujas: "Quince, ni a mi madre." entra recién con el corte a Rubén (no tapa el título del celular); la de "Vendimos más
+  que nunca" en 5 líneas angostas (no tapa RÉCORD).
+- Sonido: sin `acorta` en la pausa antes de "Y ganamos menos." y r2 con atempo 1,1 (pausa 0,29 s); r7 atempo 1,13 y
+  arranca pegado a "Mandá." (cierre 3,01 s); "El quince ya es su precio." 1,05 s antes del cartel; 0,28 s antes de "Con el
+  ocho.". Mezcla: -14 LUFS, voz-resto mediana +24,8, mínimo +13,2; sin voz máximo -32,4.
+- Bajos: chip "Noviembre." de Q1 se va con el corte al celular; rótulo de P5 en y 1030 (no toca el mentón de Héctor);
+  calendario 12 en P3 / Q1r / Q2 y 30 desde P4 (30 de noviembre); portada con cámara desde la derecha
+  (VER=cam:0.3,1.4,5.6,-0.05,0.46,0.4,52) y sin los postes de la izquierda (solo con VER): la cara de Rubén libre.
