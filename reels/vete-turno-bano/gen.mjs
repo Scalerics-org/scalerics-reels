@@ -64,7 +64,7 @@ T.q2b = r2(T.q2 + 1.55); T.b9 = r2(T.q2b + 0.35);
 // brazos mojados en alto: "Con ninguna." · Q3t push-in a la tablet de la pared: el panel "Hoy · agente de IA"
 T.q3 = r2(T.b9 + LEN.b9 + 0.2); T.i3b = r2(T.q3 + 0.18);
 T.q3b = r2(T.i3b + LEN.i3 + 0.06); T.b10 = r2(T.q3b + 0.12);
-T.q3t = r2(T.b10 + LEN.b10 + 0.15); T.filas = [0.06, 0.3, 0.54, 0.78].map((d) => r2(T.q3t + d)); T.paravos = r2(T.q3t + 1.05); T.r77 = r2(T.q3t + 0.5);
+T.q3t = r2(T.b10 + LEN.b10 + 0.15); T.filas = [0, 0.3, 0.54, 0.78].map((d) => r2(T.q3t + d)); T.paravos = r2(T.q3t + 1.05); T.r77 = r2(T.q3t + 0.5);
 // Q4 · el celular de Inés (inserto): "Para vos · 1": Luna no come · el agente: "Eso lo ve la Dra. Inés…" · Q4b Inés en
 // el consultorio se saca un guante y toca "Llamar a Silvia": "A Luna la llamo yo."
 T.q4 = r2(T.q3t + 1.85); T.resp4 = r2(T.q4 + 0.3); T.boton4 = r2(T.q4 + 0.6); T.rmed = r2(T.q4 + 0.75);

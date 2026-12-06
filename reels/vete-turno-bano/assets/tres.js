@@ -584,7 +584,7 @@ TABM.position.set(VX - 0.38, MOS.alto, MOS.z + 0.05); TABM.rotation.y = 0.15;
 // LOS PERSONAJES Y LOS PERROS
 // =====================================================================================================
 // Bruno: recepción y baños. Sobre la chaqueta navy, el delantal impermeable verde apagado con pechera; arremangado
-const bruno = crearPersonaje({ ...ELENCO.bruno, mangas: "cortas", delantal: 0x47793a, delantalBorde: MARCA.cr, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p2b + 0.05), r2(T.plop + 0.22), r2(T.q2b + 0.25), r2(T.q3b + 0.05)] });
+const bruno = crearPersonaje({ ...ELENCO.bruno, mangas: "cortas", delantal: 0x47793a, delantalBorde: MARCA.cr, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.plop + 0.22), r2(T.p1c + 0.62 + LEN.b2 + 0.3)] });
 // Inés: ambo verde, estetoscopio, guantes de nitrilo (los pone guantes())
 const ines = crearPersonaje({ ...ELENCO.ines, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p2c + 0.1), r2(T.q4b + 0.1), r2(T.c + 2.2)] });
 // Graciela: la clienta (Q5)
@@ -960,10 +960,10 @@ const KBC = CK.KBC || [BX - 0.2, 1.56, 0.95, BX - 0.34, 1.5, -1.45, 44];        
 const KI = CK.KI || [BX - 0.25, 1.5, 0.7, BX + 0.9, 1.42, -0.95, 46];                 // Inés en la puerta
 const KBD = CK.KBD || [BX + 0.85, 1.58, 0.4, BX - 0.36, 1.44, -1.36, 50];               // Bruno desde la puerta ("¿Con qué mano?")
 const KN = CK.KN || [BX + 1.32, 1.6, -0.8, BX + 0.32, 1.46, -1.62, 54];                // la nariz en la pantalla
-const KP4 = CK.KP4 || [BX - 1.15, 1.45, 1.75, BX - 1.64, 1.18, -1.0, 46];                // la mesa de secado: Toto y Bruno
+const KP4 = CK.KP4 || [BX - 1.2, 1.45, 1.8, BX - 1.62, 1.18, -1.0, 48];                // la mesa de secado: Toto y Bruno
 const KP4C = CK.KP4C || [BX - 1.05, 1.52, 0.8, BX - 1.33, 1.4, -1.3, 42];              // Bruno con el celular
 const KT = CK.KT || [BX - 0.6, 0.9, 0.55, BX - 0.5, 2.6, -1.1, 58];                 // contrapicado: el techo
-const KP5B = CK.KP5B || [BX - 1.38, 1.6, 1.5, BX - 1.72, 1.5, -1.0, 46];              // "No sale." y el copo
+const KP5B = CK.KP5B || [BX - 1.3, 1.6, 1.55, BX - 1.62, 1.5, -1.0, 50];              // "No sale." y el copo
 const KQ1D = CK.KQ1D || [BX + 0.4, 1.44, -0.95, BX + 0.59, 1.36, -1.66, 38];           // el celular en el estante
 const KQ2B = CK.KQ2B || KBC;
 const KTAB0 = CK.KTAB0 || [TABP.x, 1.9, -0.62, TABP.x, 1.94, TABP.z, 40];              // la tablet de la pared
@@ -983,12 +983,12 @@ const PLANOS = [
   ["P2c", T.p2c, [[T.p2c, ...off(KI, [0.04, 0, -0.04, -0.08, 0, 0, -2])], [T.p3, ...off(KI, [0.06, 0, -0.06, -0.08, 0, 0, -3])]]],
   ["P3n", T.p3, [[T.p3, ...KN], [T.p3i, ...off(KN, [0, -0.04, -0.14, 0, 0, 0, -1])]]],
   ["P3i", T.p3i, null],
-  ["P4", T.p4, [[T.p4, ...KP4], [T.p4i, ...off(KP4, [0, 0, -0.1, 0, 0, 0, 0])]]],
+  ["P4", T.p4, [[T.p4, ...KP4], [T.p4i, ...off(KP4, [0, 0, -0.08, 0, 0, 0, 0])]]],
   ["P4i", T.p4i, null],
   ["P4c", T.p4c, [[T.p4c, ...KP4C], [T.rot, ...off(KP4C, [0, 0, -0.05, 0, 0, 0, -1])]]],
-  ["P4m", r2(T.rot - 0.05), [[r2(T.rot - 0.05), ...off(KP4, [0, 0, -0.1, 0, 0, 0, 0])], [T.p5, ...off(KP4, [0, 0, -0.22, 0, 0, 0, 0])]]],
+  ["P4m", r2(T.rot - 0.05), [[r2(T.rot - 0.05), ...off(KP4, [0, 0, -0.04, 0, 0, 0, 0])], [T.p5, ...off(KP4, [0, 0, -0.12, 0, 0, 0, 0])]]],
   ["P5", T.p5, [[T.p5, ...KP4C], [T.p5m, ...off(KP4C, [0, 0, -0.1, 0, 0, 0, -1])]]],
-  ["P5m", T.p5m, [[T.p5m, ...off(KP4, [0, 0, -0.2, 0, 0, 0, 0])], [T.techo, ...off(KP4, [0.02, 0.02, -0.42, 0, 0.05, 0, 0])]]],
+  ["P5m", T.p5m, [[T.p5m, ...off(KP4, [0, 0, -0.06, 0, 0, 0, 0])], [T.techo, ...off(KP4, [0.0, 0.02, -0.2, 0, 0.06, 0, 0])]]],
   ["P5t", T.techo, [[T.techo, ...KT], [T.p5b, ...off(KT, [0.02, 0.06, -0.1, 0, 0, 0, -2])]]],
   ["P5b", T.p5b, [[T.p5b, ...KP5B], [P1, ...off(KP5B, [0, 0, -0.08, 0, 0, 0, 0])]]],
   // ---- parte 2 ----
@@ -1040,7 +1040,7 @@ function poseBruno(t) {
   if (p2 && t >= T.q5) {
     const p = poseEn(t, [
       [0, { ...base, ...aC(0.25, 0.32), ...BUENA }],
-      [r2(T.q5b + 0.3), { ...aC(-0.55, 0.05), ...BUENA, cejas: { alto: 0.4, ang: 0.0 } }, 0.3],     // mira a Graciela en la puerta
+      [r2(T.q5b + 0.3), { ...aC(-0.3, 0.05), ...BUENA, cejas: { alto: 0.4, ang: 0.0 } }, 0.3],     // mira a Graciela en la puerta
       [r2(T.sac2 + 0.1), { ...aC(0.2, 0.25), ...SECO, ojos: { abiertos: 1, tension: 0.1 } }, 0.12],  // ni parpadea
       [T.q5c, { ...aC(0.0, 0.05), ...SECO, ojos: { abiertos: 0.95, tension: 0.1, x: 0, y: 0 }, cejas: { alto: 0.1, ang: 0.0 }, inclina: 0.24 }, 0.01],
       [r2(T.plop2 + 0.25), { boca: { sonrisa: 0.35, abierta: 0, ancho: 1 } }, 0.2],
