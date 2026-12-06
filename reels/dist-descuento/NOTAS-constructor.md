@@ -121,3 +121,18 @@ Q1r 28,64 · Q2 29,69 · Q2r 31,02 · Q2b 32,74 · Q2c 34,2 · Q4 35,75 · Q4m 3
 - Bajos: chip "Noviembre." de Q1 se va con el corte al celular; rótulo de P5 en y 1030 (no toca el mentón de Héctor);
   calendario 12 en P3 / Q1r / Q2 y 30 desde P4 (30 de noviembre); portada con cámara desde la derecha
   (VER=cam:0.3,1.4,5.6,-0.05,0.46,0.4,52) y sin los postes de la izquierda (solo con VER): la cara de Rubén libre.
+
+## Ronda 3 (06-12) · pulido final
+**48,93 s · parte 1 0-22,09 · cartel 22,09-24,12 · parte 2 + cierre 24,12-48,93 = 24,81 s (51 %) · cierre 3,27 s.**
+Cambios: Q1r 29,04 (antes 28,64), Q2 30,09, Q2r 31,42, Q2b 33,14, Q2c 34,6, Q4 36,15, Q4m 39,84, Q4n 40,54, Q5 42,84,
+C 45,66 (r7 en 45,91).
+- Insertos de celular: `camPantalla` con dy 0,016 (el celular más abajo) y llena 0,62: las burbujas de arriba ya no tapan
+  "Pedido nuevo" ni "Aprobar descuento"; los rótulos de abajo en un renglón ("Cada vendedor, con su tope", "Arriba del tope,
+  decidís vos", "Contraoferta en un toque") para no tapar los botones.
+- "Enviado" a la vista 0,6 s (Q1r = env1 + 0,6). Tilde de "Aprobado" chica y separada de "Nico cierra". "Queda $ 5.040" a
+  60 px sin tocar el borde.
+- Cierre: la tarjeta entra en T.c (fin de "Mandá." + 0,02) y r7 arranca en T.c + 0,25 (aire después de "Mandá.").
+- SFX: clicks de Contraoferta/Enviar y la notificación de Aceptado más bajos (el tramo de 35,0 s pasaba -31).
+- Medido: final -14,0 LUFS, TP -2,1 dBTP; voz-resto mediana +25,1, mínimo +13,3 LU; sin voz máximo -31,3 LUFS (mezcla).
+- Verificado cuadro por cuadro (30 fps): 25,35-25,75 (corte a Q1n), 28,3-29,2 (Enviado → Q1r), 31,3-31,7 (Q2r), 45,45-46,05
+  (Mandá → cierre), y hoja cada 0,5 s del final (renders/fin4/h.png). Render 20 min 32 s de captura.
