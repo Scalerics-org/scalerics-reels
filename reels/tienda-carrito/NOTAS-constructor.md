@@ -122,3 +122,27 @@ mezcla nueva remuxada sobre el video del render (ver abajo).
   la falda en bloque de Graciela; el cartel de la pared cortado por el título en el cuadro 0.
 **Render r1:** 19 min 10 s · `renders/tienda-carrito-final.mp4` 49,07 s, -14,0 LUFS, pico -4,5 dBTP (paso10.sh vuelve a leer
 `renders/tienda-carrito.mp4`). Portada rehecha con el fondo limpio nuevo.
+
+## Corrección r2 (06-12, sobre revision-arte-r2, revision-sonido-r2, revision-guion-r2)
+- **La barra en el lente derecho de Graciela era el PUENTE de los anteojos** (venía corrido 3,5 cm y se metía en el lente; ni
+  centrado entraba). Se esconde (con las patillas); quedan los dos aros. Verificado en primer plano con prev.mjs (Q2 27,0 s).
+- **Carritos que salen:** el contenido ahora va DENTRO del canasto (cajas apoyadas una sobre otra, sin pilas flotando sobre
+  la manija) y viaja con la misma matriz del carrito; el de Graciela sale primero (despeja el pasillo); salen cada 0,4 s y en
+  1,0 s, así ninguno alcanza al anterior ni roza a los estacionados (los de adentro avanzan al pasillo libre; los del medio
+  pasan por el hueco que dejó el de adelante).
+- **Inserto de la tablet (Q3i):** ningún carrito pasa por delante (el de Graciela, que era el que barría la cámara, ya se fue).
+- Cartelito del carrito de Graciela: cuelga POR FUERA de la trompa (sin rejilla encima): "Invitado · $ 4.380" en la parte 1,
+  "Graciela · Pagado ✓" en la parte 2. Sin la placa verde lisa del asiento. P2b de frente y más bajo: la caja "FREIDORA DE
+  AIRE" (arriba, sobre la de copas) y "SET DE 6 COPAS" se leen.
+- Q3m: exactamente 9 cajitas en una pila de 3 × 3, encuadre cerrado (sin el mantel vacío), aparecen cada 0,08 s; Q3m arranca
+  0,15 s antes.
+- Contador con el monto real acumulado (4.570 → 6.860 → … → 26.100 → 31.240) y arranca con el inserto; renglones de la
+  tablet más compactos: los rótulos ya no tapan "$ 1.490".
+- Mica: sin el cúter (era la "mota negra") y el chaleco 3,5 % más afuera del torso; manos en la manija (más cerca del carrito);
+  Q5p más abierto (la cara entera).
+- Sonido: pops de las 9 cajitas cada 0,08 s y -2 dB (sin voz máximo -31,4); "¿Para la del año que viene?" 0,05 s más tarde
+  (pausa ≥ 0,6). Recortes: Q1 -0,3 s, Q5p -0,25 s, cierre del empujón -0,2 s. Voz-resto mínimo 6,9 LU.
+- "Pagado ✓" con fondo navy opaco (sin "Terminar mi compra" fantasma). descripcion.txt: "su nombre, su WhatsApp y su
+  departamento".
+- La explicación del tramo 23,0 s de r1 (voz-resto 1,7) estaba mal: era la cola del narrador del cartel en la ventana de
+  400 ms; con los cambios ya no aparece.
