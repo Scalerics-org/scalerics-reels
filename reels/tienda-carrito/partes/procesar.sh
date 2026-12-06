@@ -24,11 +24,11 @@ cortar 07-mica-c     mi2 ""                                       "anull"       
 cortar 08-paola-b    pa4 ""                                       "anull"              # Paola "Esos vuelven para Carnaval."
 cortar 09-graciela-a g4  "0.71:0.96:0.14"                         "atempo=1.04"        # Graciela "¡Justo! Eso iba a preguntar."
 cortar 10-paola-a    pa5 "0.77:1.10:0.2 1.78:2.18:0.2 2.88:3.17:0.22" "atempo=1.04"    # Paola "Graciela, Lucía, Rodrigo… Y pagaron."
-cortar 11-graciela-b g5  ""                                       "atempo=1.04"        # Graciela "¡Pao, llegó! Y es para Navidad."
+cortar 11-graciela-a g5  "0.97:1.38:0.2"                          "atempo=1.04"        # Graciela "¡Pao, llegó! Y es para Navidad."
 cortar 12-paola-c    pa6 ""                                       "anull"              # Paola "De esta."
 cortar 13-mica-c     mi3 ""                                       "anull"              # Mica "¿Y los de Carnaval?"
 cortar 14-paola-c    pa7 ""                                       "anull"              # Paola "Volvieron hoy."
-cortar 15-paola-b    pa8 ""                                       "atempo=1.13"        # Paola a cámara "Comentá CARRITO y te mando cómo funciona para tu tienda."
+cortar 15-paola-b    pa8 ""                                       "atempo=1.2"        # Paola a cámara "Comentá CARRITO y te mando cómo funciona para tu tienda."
 # narrador del cartel: la toma de contable-papeles ("Una automatización más tarde.", Rasalgethi), tal cual
 cp ../contable-papeles/assets/voice/narrador.wav assets/voice/narrador.wav
 printf "%s\n" "Comentá CARRITO y te mando cómo funciona para tu tienda." > partes/tmp/pa8.txt
