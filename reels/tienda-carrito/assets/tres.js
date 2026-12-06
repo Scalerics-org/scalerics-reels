@@ -332,7 +332,6 @@ function crearCarrito() {
   tubo(g, [-0.17, 0.16, -0.32], [0.17, 0.16, -0.32], 0.01); tubo(g, [-0.14, 0.16, 0.3], [0.14, 0.16, 0.3], 0.01);
   // los paragolpes verdes de las esquinas de la trompa y la placa del asiento de chico (verde) atrás
   for (const s of [-1, 1]) g.add(caja(0.05, 0.06, 0.05, verdeCM, s * K.xt, K.ytF - 0.01, K.ztF, 0.012));
-  { const pl = caja(0.36, 0.13, 0.012, verdeCM, 0, K.ytB - 0.1, K.ztB + 0.03, 0.006); pl.rotation.x = -0.13; g.add(pl); }
   // las rueditas con su horquilla
   for (const [x, z] of [[-0.21, -0.4], [0.21, -0.4], [-0.16, 0.36], [0.16, 0.36]]) {
     g.add(mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.03, 16).rotateZ(Math.PI / 2), gomaCM, x, 0.048, z + 0.02));
@@ -368,14 +367,17 @@ const mCopas = (() => { const fr = new THREE.MeshStandardMaterial({ map: copasT,
 const mRegalo = (() => { const l = new THREE.MeshStandardMaterial({ map: regaloT, roughness: 0.85 }), tp = new THREE.MeshStandardMaterial({ map: regaloTopT, roughness: 0.85 }); return [l, l, tp, l, l, l]; })();
 const GEO_FR = new THREE.BoxGeometry(0.3, 0.32, 0.28), GEO_CO = new THREE.BoxGeometry(0.3, 0.19, 0.17), GEO_RE = new THREE.BoxGeometry(0.2, 0.13, 0.17);
 // el contenido de un carrito (local, con semilla): [tipo, x, y, z, ry]
-function contenido(sem, lleno = 1) {
-  semilla = sem; const L = [], y0 = CAR.yb + 0.005;
-  const conFr = az() < 0.75;
-  if (conFr) L.push(["fr", -0.08 + az() * 0.04, y0 + 0.16, -0.16, (az() - 0.5) * 0.4]);
-  L.push(["co", 0.06, y0 + 0.095, conFr ? 0.16 : -0.12, (az() - 0.5) * 0.5]);
-  const n = 2 + Math.floor(az() * 3 * lleno);
-  for (let i = 0; i < n; i++) L.push(["re", (az() - 0.5) * 0.24, y0 + 0.2 + 0.07 + i * 0.1 + (conFr ? 0.12 : 0), (az() - 0.5) * 0.5, az() * 3]);
-  if (!conFr) L.push(["co", -0.08, y0 + 0.285, 0.1, 0.3]);
+function contenido(sem) {
+  semilla = sem; const L = [], y0 = CAR.yb + 0.005, j = () => (az() - 0.5) * 0.04;
+  if (az() < 0.75) {
+    L.push(["fr", -0.04 + j(), y0 + 0.16, -0.14, j() * 4]);
+    L.push(["co", 0.04 + j(), y0 + 0.095, 0.18, j() * 4]);
+    L.push(["re", -0.04 + j(), y0 + 0.32 + 0.065, -0.14 + j(), az() * 3]);
+    if (az() < 0.6) L.push(["re", 0.04 + j(), y0 + 0.19 + 0.065, 0.18 + j(), az() * 3]);
+  } else {
+    L.push(["co", 0.0 + j(), y0 + 0.095, -0.15, j() * 4]); L.push(["co", 0.0 + j(), y0 + 0.285, -0.15, j() * 4]);
+    L.push(["re", -0.06 + j(), y0 + 0.065, 0.17, az() * 3]); L.push(["re", 0.07 + j(), y0 + 0.065, 0.17 + j(), az() * 3]); L.push(["re", 0.0 + j(), y0 + 0.195, 0.17, az() * 3]);
+  }
   return L;
 }
 // la plantilla del carrito (una malla por material) para instanciar
@@ -414,8 +416,8 @@ function ponerCarritos(desp, oculto) {
 // el carrito de Graciela (el que empuja Mica): la caja de la freidora, la de copas, un regalo y el cartelito en la manija
 const carroGra = new THREE.Group(); DEP.add(carroGra);
 { const b = CARRO_BASE.clone(); carroGra.add(b);
-  const fr = mesh(GEO_FR, mFrCaja, -0.02, CAR.yb + 0.165, -0.15); fr.rotation.y = 0.08; carroGra.add(fr);
-  const co = mesh(GEO_CO, mCopas, 0.03, CAR.yb + 0.1, 0.17); co.rotation.y = -0.1; carroGra.add(co);
+  const fr = mesh(GEO_FR, mFrCaja, 0.05, CAR.yb + 0.165, 0.06); fr.rotation.y = -0.05; carroGra.add(fr);
+  const co = mesh(GEO_CO, mCopas, 0.04, CAR.yb + 0.32 + 0.1, 0.02); co.rotation.y = 0.06; carroGra.add(co);
 }
 const cartelT = lienzo(520, 300, (x, w, h) => {
   x.fillStyle = "#fbfaf4"; x.fillRect(0, 0, w, h); x.strokeStyle = "#0b1220"; x.lineWidth = 12; x.strokeRect(6, 6, w - 12, h - 12);
@@ -423,17 +425,24 @@ const cartelT = lienzo(520, 300, (x, w, h) => {
   x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "Invitado", 900, 104, w - 60); x.fillText("Invitado", w / 2, 122);
   x.fillStyle = "#1f3254"; ajustar(x, "$ 4.380", 900, 96, w - 60); x.fillText("$ 4.380", w / 2, 226);
 });
-const cartel = new THREE.Group(); carroGra.add(cartel); cartel.position.set(0.0, CAR.yMan - 0.03, CAR.zMan - 0.01);
-{ const hoja = mesh(rbox(0.2, 0.115, 0.004, 0.006, 1), [mat(0xfbfaf4), mat(0xfbfaf4), mat(0xfbfaf4), mat(0xfbfaf4), new THREE.MeshStandardMaterial({ map: cartelT, roughness: 0.7 }), new THREE.MeshStandardMaterial({ map: cartelT, roughness: 0.7 })], 0, -0.1, 0);
-  hoja.rotation.y = Math.PI; cartel.add(hoja); tubo(cartel, [-0.03, 0, 0], [0, -0.04, 0], 0.003, M.navy); tubo(cartel, [0.03, 0, 0], [0, -0.04, 0], 0.003, M.navy); }
+const cartel2T = lienzo(520, 300, (x, w, h) => {
+  x.fillStyle = "#fbfaf4"; x.fillRect(0, 0, w, h); x.strokeStyle = "#3fa60a"; x.lineWidth = 12; x.strokeRect(6, 6, w - 12, h - 12);
+  x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "Graciela", 900, 104, w - 60); x.fillText("Graciela", w / 2, 108);
+  x.fillStyle = "#3fa60a"; ajustar(x, "Pagado ✓", 900, 90, w - 60); x.fillText("Pagado ✓", w / 2, 218);
+});
+// el cartelito cuelga del borde de la trompa, por FUERA de la rejilla (se lee de frente, sin barras encima)
+const cartel = new THREE.Group(); carroGra.add(cartel); cartel.position.set(-0.13, CAR.ytF + 0.005, CAR.ztF + 0.03);
+const cartelM = new THREE.MeshStandardMaterial({ map: cartelT, roughness: 0.7 });
+{ const hoja = mesh(rbox(0.2, 0.115, 0.004, 0.006, 1), [mat(0xfbfaf4), mat(0xfbfaf4), mat(0xfbfaf4), mat(0xfbfaf4), cartelM, cartelM], 0, -0.1, 0.012);
+  hoja.rotation.x = 0.22; cartel.add(hoja); tubo(cartel, [-0.03, 0, 0], [0, -0.04, 0.008], 0.003, M.navy); tubo(cartel, [0.03, 0, 0], [0, -0.04, 0.008], 0.003, M.navy); }
 // el carrito vacío (P4 y Q5: Mica se sube a la trompa)
 const carroVacio = CARRO_BASE.clone(); DEP.add(carroVacio);
 // las cajitas de regalo que aparecen en la mesa (Q3): 9, una por carrito recuperado
 const REGALOS_MESA = [];
-{ semilla = 88; for (let i = 0; i < 9; i++) { const c = crearCajita(1.0 + az() * 0.12); c.position.set(-0.31 + (i % 3) * 0.31 + (az() - 0.5) * 0.03, TOP, MZ - 0.27 + Math.floor(i / 3) * 0.27 + (az() - 0.5) * 0.03); c.rotation.y = (az() - 0.5) * 0.5; DEP.add(c); REGALOS_MESA.push(c); } }
+{ semilla = 88; for (let i = 0; i < 9; i++) { const c = crearCajita(0.95); c.position.set(-0.25 + (i % 3) * 0.25 + (az() - 0.5) * 0.02, TOP + Math.floor(i / 3) * 0.155, MZ + 0.1 + (az() - 0.5) * 0.02); c.rotation.y = (az() - 0.5) * 0.5; DEP.add(c); REGALOS_MESA.push(c); } }
 // los que se van en Q3 (9) y en Q5 (2 más): índices de los instanciados
-const SE_VAN = [15, 1, 3, 17, 16, 6, 19, -1, 4], VUELVEN = [7, 18];   // -1 = el carrito de Graciela (en el pasillo)
-const SAL_DUR = 1.2, SAL_PASO = 0.3;
+const SE_VAN = [-1, 15, 1, 3, 17, 16, 6, 19, 4], VUELVEN = [7, 18];   // -1 = el carrito de Graciela (en el pasillo)
+const SAL_DUR = 1.0, SAL_PASO = 0.4;
 // la salida rodando: a la mitad del pasillo (x = 0,1), gira la trompa hacia cámara y se va por abajo del cuadro
 function salida(x0, z0, ry0, u) {
   if (u <= 0) return [x0, z0, ry0];
@@ -533,7 +542,7 @@ const mica = crearPersonaje({ ...DEFECTO, nombre: "Mica", mejillasBajas: true, p
 const graciela = crearPersonaje({ ...ELENCO.clienta, pantalon: MARCA.navy3, zapatos: 0x6b3f2e, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 const PAT_G = graciela.cabeza.children.filter((o) => o.isMesh && Math.abs(o.scale.y - 0.26) < 0.02 && o.scale.x < 0.02);
 // el cúter navy colgado del bolsillo del chaleco de Mica (sin hoja)
-{ const c = caja(0.022, 0.1, 0.012, M.navy, -0.13, 0.2, 0.17, 0.005); c.rotation.z = 0.15; mica.cuerpo.add(c); }
+mica.cuerpo.children.forEach((o) => { if (o.isMesh && o.geometry && o.geometry.type === "LatheGeometry" && o.material.color && o.material.color.getHex() === MARCA.cr2) { o.scale.x *= 1.035; o.scale.z *= 1.035; } });
 const TODOS = [paola, mica, graciela];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // los celulares: el de Paola (funda verde de marca) y el de Graciela (funda verde oscuro)
@@ -679,7 +688,7 @@ function dibujarCelG(modo, u = 0) {
     x.fillStyle = "#3fa60a"; x.font = F(900, 42); x.fillText("Llega el viernes 18", 46, 790);
     pill(x, 46, 850, w - 92, 120, modo === "toca" ? "#3fa60a" : "#5ce611", "#0b1220", "Terminar mi compra", 52);
     if (modo === "pagado") {
-      x.fillStyle = "rgba(11,18,32,0.9)"; x.fillRect(0, 158, w, h - 158);
+      x.fillStyle = "#16243d"; x.fillRect(0, 158, w, h - 158);
       x.fillStyle = "#5ce611"; x.beginPath(); x.roundRect(40, 340, w - 80, 440, 40); x.fill();
       x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w / 2, 470, 84, 0, 7); x.fill(); tilde(x, w / 2, 476, 96, "#5ce611");
       x.textAlign = "center"; x.font = F(900, 92); x.fillText("Pagado", w / 2, 630); x.font = F(900, 60); x.fillText("$ 4.570", w / 2, 715); x.textAlign = "left";
@@ -721,15 +730,15 @@ function dibujarTablet(modo, n = 0, u = 1) {
     x.fillStyle = "#0b1220"; ajustar(x, "Recuperados", 800, 60, 380); x.fillText("Recuperados", 56, 300);
     x.font = F(900, 170); x.fillText(String(n) + (ok ? " ✓" : ""), 50, 420); const wn = x.measureText(String(n) + (ok ? " ✓" : "")).width;
     x.font = F(800, 52); x.fillStyle = "#1f3254"; x.fillText("de 23", 70 + wn, 440); x.fillStyle = "#0b1220";
-    const plata = { 0: "$ 0", 9: "$ 26.100", 11: "$ 31.240" }[n] ?? "$ " + (n * 2900).toLocaleString("es-UY");
+    const ACUM = [0, 4570, 6860, 8350, 11640, 14090, 18470, 20360, 23510, 26100, 28750, 31240]; const plata = "$ " + ACUM[n].toLocaleString("es-UY").replace(/,/g, ".");
     x.textAlign = "right"; x.font = F(900, 56); x.fillText(plata, w - 56, 300); x.textAlign = "left";
     const filas = [["Graciela", "$ 4.570"], ["Lucía", "$ 2.290"], ["Rodrigo", "$ 1.490"]];
     filas.forEach(([nm, m], i) => {
       if (n < 1 + i * 3) return;
-      const y = 532 + i * 196; tarjetaBlanca(x, 24, y, w - 48, 178, 28, i === 0 ? "#5ce611" : null);
-      if (i === 0) avatar(x, AVATAR.graciela, 96, y + 89, 56); else { x.fillStyle = "#b9cde0"; x.beginPath(); x.arc(96, y + 89, 56, 0, 7); x.fill(); x.fillStyle = "#16243d"; x.font = F(900, 56); x.textAlign = "center"; x.fillText(nm[0], 96, y + 93); x.textAlign = "left"; }
-      x.fillStyle = "#0b1220"; x.font = F(900, 54); x.fillText(nm, 172, y + 58); x.fillStyle = "#1f3254"; x.font = F(800, 46); x.fillText(m, 172, y + 124);
-      pill(x, w - 48 - 260, y + 46, 236, 86, "#5ce611", "#0b1220", "Pagado ✓", 44);
+      const y = 528 + i * 152; tarjetaBlanca(x, 24, y, w - 48, 140, 26, i === 0 ? "#5ce611" : null);
+      if (i === 0) avatar(x, AVATAR.graciela, 90, y + 70, 48); else { x.fillStyle = "#b9cde0"; x.beginPath(); x.arc(90, y + 70, 48, 0, 7); x.fill(); x.fillStyle = "#16243d"; x.font = F(900, 50); x.textAlign = "center"; x.fillText(nm[0], 90, y + 74); x.textAlign = "left"; }
+      x.fillStyle = "#0b1220"; x.font = F(900, 50); x.fillText(nm, 160, y + 46); x.fillStyle = "#1f3254"; x.font = F(800, 44); x.fillText(m, 160, y + 104);
+      pill(x, w - 48 - 250, y + 30, 226, 80, "#5ce611", "#0b1220", "Pagado ✓", 42);
     });
   }
   pantT.needsUpdate = true;
@@ -908,13 +917,13 @@ const CAM_Q3W = (k) => [0.12, lerp(2.35, 2.28, k), lerp(4.4, 4.25, k), 0.08, 1.0
 const CAM_LIV = (k) => [LX + lerp(0.62, 0.5, k), 1.32, lerp(2.25, 2.05, k), GS.x + 0.1, 0.92, GS.z, 46];
 const CAM_LIV2 = (k) => [LX + lerp(0.25, 0.22, k), 1.36, lerp(2.3, 2.2, k), GS.x + 0.02, 1.08, GS.z, 46];
 const CAM_LIVQ4 = (k) => [LX + lerp(0.36, 0.32, k), lerp(1.45, 1.42, k), lerp(2.85, 2.7, k), LX - 0.02, 0.98, -0.1, 48];
-const CAM_TAG = (k) => [lerp(-0.1, -0.12, k), lerp(1.58, 1.55, k), lerp(-1.55, -1.62, k), -0.12, 0.78, -0.4, 40];
+const CAM_TAG = (k) => [lerp(-0.2, -0.18, k), lerp(1.22, 1.2, k), lerp(1.2, 1.1, k), -0.1, 0.84, -0.3, 40];
 const CAM_P3 = (k) => [lerp(-0.12, -0.08, k), 1.55, lerp(2.3, 2.15, k), 0.72, 1.25, -0.95, 46];
 const CAM_P3C = (k) => [lerp(0.25, 0.27, k), 1.5, lerp(1.3, 1.22, k), PP3.x, 1.38, PP3.z, 38];
 const CAM_P4 = (k) => [lerp(0.25, 0.2, k), 1.9, lerp(4.55, 4.35, k), 0.1, 1.15, 0.45, 46];
 const CAM_P4S = (k) => [lerp(0.06, 0.04, k), 1.76, lerp(4.3, 4.15, k), 0.07, 1.3, 0.6, 44];
-const CAM_Q5P = (k) => [lerp(1.35, 1.3, k), 1.72, lerp(2.75, 2.6, k), 0.2, 1.0, 0.2, 46];
-const CAM_MESA = (k) => [lerp(0.06, 0.04, k), lerp(1.78, 1.72, k), lerp(MZ + 1.95, MZ + 1.8, k), 0.0, 0.9, MZ, 44];
+const CAM_Q5P = (k) => [lerp(1.6, 1.55, k), 1.9, lerp(3.4, 3.25, k), 0.15, 1.2, 0.2, 46];
+const CAM_MESA = (k) => [lerp(0.03, 0.02, k), lerp(1.2, 1.18, k), lerp(MZ + 1.62, MZ + 1.5, k), 0.0, 1.0, MZ + 0.1, 44];
 const CAM_C = (k) => [lerp(0.12, 0.13, k), 1.5, lerp(1.35, 1.25, k), 0.12, 1.18, -0.75, 44];
 const PLANOS = [
   ["P1", 0, [[0, ...CAM_P1(0)], [T.p1i, ...CAM_P1(1)]]],
@@ -1015,7 +1024,7 @@ function posePaola(t) {
     // P1 / Q3: con la tablet; mira la tablet, a Mica cuando pregunta, y contesta
     const q3 = t >= P2, P = q3 ? PQ3 : PA;
     Object.assign(pr, { x: P.x, z: P.z, giro: P.giro });
-    const micaW = q3 ? V3(MQ.x, 1.42, MQ.z) : V3(-0.12, 1.42, carroGraZ(t) - 0.88);
+    const micaW = q3 ? V3(MQ.x, 1.42, MQ.z) : V3(-0.12, 1.42, carroGraZ(t) - 0.8);
     pr.cabeza = { giro: 0.0, asiente: 0.34, ladea: 0.04 }; pr.ojos = { abiertos: 0.95, x: 0, y: -0.7, feliz: q3 ? 0.3 : 0.05 };
     pr.boca = { sonrisa: q3 ? 0.6 : 0.0, abierta: 0, ancho: 1 }; pr.cejas = q3 ? { alto: 0.4, ang: 0.3 } : { alto: 0.45, ang: 0.3 };
     const a = q3 ? T.mi1b : T.mi1, b = q3 ? T.pa5 + 0.3 : T.pa2 + LEN.pa2 * 0.35;
@@ -1068,7 +1077,7 @@ function poseMica(t) {
   pr.cabeza = { giro: 0.0, asiente: 0.05, ladea: 0.04 }; pr.ojos = { abiertos: 1, x: 0, y: 0, feliz: 0 }; pr.boca = { sonrisa: 0.05, abierta: 0, ancho: 1 }; pr.cejas = { alto: 0.3, ang: 0.2 };
   if (t < T.p3) {
     // P1: empuja el carrito de Graciela por el pasillo; pregunta mirando a Paola
-    Object.assign(pr, { x: -0.12, z: carroGraZ(t) - 0.88, giro: 0, inclina: 0.1, empuja: 1 });
+    Object.assign(pr, { x: -0.12, z: carroGraZ(t) - 0.8, giro: 0, inclina: 0.12, empuja: 1 });
     pr.paso = 1 - sg(t, T.p1i - 0.45, T.p1i - 0.15);
     const m = mirar(pr.x, pr.z, 0, V3(PA.x, 1.5, PA.z)); Object.assign(pr, m); pr.ojos = { ...m.ojos, abiertos: 1 }; pr.cejas = { alto: 0.7, ang: 0.45 };
     bocaVoz(pr, t, T.mi1, ENV.mi1, 0.6);
@@ -1183,8 +1192,9 @@ function renderAt(tIn) {
     else { const k = SE_VAN.indexOf(-1), u = sg(t, t0Sal(k), t0Sal(k) + SAL_DUR), [x, z, ry] = salida(GRA_Q3.x, GRA_Q3.z, 0, u); carroGra.position.set(x, 0, z); carroGra.rotation.y = ry; if (u >= 1) carroGra.visible = false; } }
   carroVacio.visible = (t >= T.p4 && t < P2) || (t >= T.q5 && t < T.qc);
   carroVacio.position.set(CV.x, 0, CV.z + (t >= T.q5p ? -0.5 * eio(sg(t, T.empuja, T.empuja + 0.75)) : 0)); carroVacio.rotation.set(0, 0, 0);
-  REGALOS_MESA.forEach((c, i) => { const a = T.q3m + 0.1 + i * 0.05; const u = parte2 ? (t >= T.q4 ? 1 : bk(sg(t, a, a + 0.25))) : 0; c.visible = u > 0.01; c.scale.setScalar(Math.max(0.001, u)); });
+  REGALOS_MESA.forEach((c, i) => { const a = T.q3m + 0.04 + i * 0.08; const u = parte2 ? (t >= T.q4 ? 1 : bk(sg(t, a, a + 0.2))) : 0; c.visible = u > 0.01; c.scale.setScalar(Math.max(0.001, u)); });
   LIVQ4.visible = t >= T.q4;
+  { const mp = parte2 ? cartel2T : cartelT; if (cartelM.map !== mp) { cartelM.map = mp; cartelM.needsUpdate = true; } }
   dibujarCalendario(t >= P2 ? "q4" : t >= T.p3 ? "p1" : "lim");
   // ---- pantallas ----
   if (!parte2) dibujarTablet("aband", 0, pa === "P1i" ? sg(t, T.p1i + 0.1, T.p1i + 0.7) : 1);

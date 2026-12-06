@@ -41,14 +41,14 @@ T.llamada = r2(T.g1 + LEN.g1 + 0.02); T.toques = [0.2, 1.1, 2.1].map((d) => r2(T
 // P2b · el carrito de Graciela en el depósito con el cartelito "Invitado · $ 4.380"
 T.p2b = r2(T.g2 + LEN.g2 + 0.03);
 // P3 · el 26: "Pao, ¿cuánto salía el envío…? Es para Navidad." · P3i el calendario · pausa · P3c "¿Para la del año que viene?"
-T.p3 = r2(T.p2b + 0.68); T.g3 = r2(T.p3 + 0.12); T.p3i = r2(T.g3 + LEN.g3 - 0.6); T.p3c = r2(T.p3i + 1.02); T.pa3 = r2(T.p3c + 0.14);
+T.p3 = r2(T.p2b + 0.68); T.g3 = r2(T.p3 + 0.12); T.p3i = r2(T.g3 + LEN.g3 - 0.6); T.p3c = r2(T.p3i + 1.02); T.pa3 = r2(T.p3c + 0.19);
 // P4 · "¿Y estos veintidós?" / pausa / "Esos vuelven para Carnaval." · P4s Mica ya sentada en la trompa del carrito vacío
 T.p4 = r2(T.pa3 + LEN.pa3 + 0.42); T.mi2 = r2(T.p4 + 0.08); T.pa4 = r2(T.mi2 + LEN.mi2 + 0.36); T.sube = r2(T.pa4 + LEN.pa4 * 0.55);
 const P1 = r2(T.pa4 + LEN.pa4 + 0.3);         // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + 2.3);                      // cartel de 2,3 s
 // ---- parte 2 ----
 // Q1i · la tienda pide nombre, WhatsApp y departamento; el mismo "¿Y el envío cuánto sale?"; la llamada · Q1c "¡Hola, mi amor!"
-T.q1 = P2; T.g1c = r2(P2 + 0.95); T.llamadaB = r2(T.g1c + LEN.g1c + 0.02); T.q1c = r2(T.llamadaB + 0.42); T.g2b = r2(T.q1c + 0.06);
+T.q1 = P2; T.g1c = r2(P2 + 0.65); T.llamadaB = r2(T.g1c + LEN.g1c + 0.02); T.q1c = r2(T.llamadaB + 0.42); T.g2b = r2(T.q1c + 0.06);
 // Q2 · 22:40: el celular vibra · Q2i el mensaje con el carrito; "¡Justo! Eso iba a preguntar." (se resalta el envío);
 // Terminar mi compra; Pagado ✓
 T.q2 = r2(T.g2b + LEN.g2 + 0.04); T.q2i = r2(T.q2 + 0.65); T.msg = r2(T.q2i + 0.1); T.g4 = r2(T.msg + 0.95);
@@ -56,14 +56,14 @@ T.toca = r2(T.g4 + LEN.g4 + 0.05); T.pagado = r2(T.toca + 0.15);
 // Q3 · jueves: el mismo "Pao, ¿y estos quiénes son?" / "Graciela, Lucía, Rodrigo… Y pagaron." · Q3w los 9 carritos se van
 // rodando por el pasillo · Q3i la tablet: Recuperados 0 → 9 · Q3m las 9 cajitas de regalo en la mesa
 T.q3 = r2(T.pagado + 0.62); T.mi1b = r2(T.q3 + 0.1); T.pa5 = r2(T.mi1b + LEN.mi1 + 0.3); T.vanse = r2(T.pa5 + 0.45);
-T.q3i = r2(T.vanse + 2.45); T.cuenta = r2(T.q3i + 0.15); T.q3m = r2(T.q3i + 1.15);
+T.q3i = r2(T.vanse + 2.45); T.cuenta = r2(T.q3i + 0.02); T.q3m = r2(T.q3i + 0.95);
 // Q4 · viernes 18: "¡Pao, llegó! Y es para Navidad." · Q4b Paola y el calendario: "De esta."
-T.q4 = r2(T.q3m + 0.9); T.g5 = r2(T.q4 + 0.12); T.q4b = r2(T.g5 + LEN.g5 + 0.05); T.pa6 = r2(T.q4b + 0.3);
+T.q4 = r2(T.q3m + 0.95); T.g5 = r2(T.q4 + 0.12); T.q4b = r2(T.g5 + LEN.g5 + 0.05); T.pa6 = r2(T.q4b + 0.3);
 // Q5 · Mica en la trompa: "¿Y los de Carnaval?" · pausa · Q5i la tablet 9 → 11 de 23: "Volvieron hoy." · Q5p Paola empuja
 T.q5 = r2(T.pa6 + LEN.pa6 + 0.35); T.mi3 = r2(T.q5 + 0.12); T.q5i = r2(T.mi3 + LEN.mi3 + 0.1); T.pa7 = r2(T.q5i + 0.32);
-T.q5p = r2(T.pa7 + LEN.pa7 + 0.3); T.empuja = r2(T.q5p + 0.1);
+T.q5p = r2(T.pa7 + LEN.pa7 + 0.25); T.empuja = r2(T.q5p + 0.05);
 // QC · el cierre: Paola a cámara: "Comentá CARRITO y te mando cómo funciona para tu tienda."
-T.qc = r2(T.empuja + 0.75); T.pa8 = r2(T.qc + 0.02); T.palabra = r2(T.qc + 0.01);
+T.qc = r2(T.empuja + 0.55); T.pa8 = r2(T.qc + 0.02); T.palabra = r2(T.qc + 0.01);
 const DUR = Math.ceil((Math.ceil((T.pa8 + LEN.pa8 + 0.2) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.pa8 + 0.9, DUR - 2.1));
 
@@ -331,12 +331,12 @@ toque(T.toca - 0.04, -42); ding(T.pagado + 0.08, -47);
 s("sfx/whoosh-short.mp3", T.q3 - 0.06, 0, { techo: -46 });
 voz("mi1", T.mi1b, -1);
 s("sfx/whoosh-short.mp3", T.vanse - 0.05, 0, { techo: -46 });
-for (let k = 0; k < 9; k++) { const a = r2(T.vanse + 0.15 + k * 0.36); ruedas(a, 1.0, -45 - (k % 3)); s("sfx/k-metal-click.wav", r2(a + 0.5), 0, { techo: -46 - (k % 2) }); }
+for (let k = 0; k < 9; k++) { const a = r2(T.vanse + 0.15 + k * 0.4); ruedas(a, 1.0, -45 - (k % 3)); s("sfx/k-metal-click.wav", r2(a + 0.5), 0, { techo: -46 - (k % 2) }); }
 voz("pa5", T.pa5, -1);
 s("sfx/whoosh-short.mp3", T.q3i - 0.05, 0, { techo: -48 });
 for (let i = 0; i < 9; i++) tic(r2(T.cuenta + i * 0.1), -46, i); ding(T.cuenta + 0.85, -44);
 s("sfx/whoosh-short.mp3", T.q3m - 0.05, 0, { techo: -46 });
-for (let i = 0; i < 9; i++) pop(r2(T.q3m + 0.15 + i * 0.05), -45 - (i % 2));
+for (let i = 0; i < 9; i++) pop(r2(T.q3m + 0.06 + i * 0.08), -47 - (i % 2));
 // Q4 · el living: la caja abierta; el audio; Paola y el calendario
 s("sfx/whoosh-short.mp3", T.q4 - 0.06, 0, { techo: -50 }); s("sfx/papel.wav", T.q4 + 0.02, 0, { techo: -52, dur: 0.35, fin: 0.1 });
 voz("g5", T.g5, -1);
