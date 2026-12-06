@@ -1207,9 +1207,9 @@ const ROTU = {
   desc: crearRotulo([["Descuentos de noviembre", null, 52], ["$ 410.000", ROJO, 76], ["Fletes regalados: 9", ROJO, 52]], 52),
   hec: crearRotulo([["Súper Héctor: 15 % + flete", null, 50], ["−$ 4.200 por pedido", ROJO, 62]], 50),
   precio: crearRotulo([["El quince", null, 66], ["ya es su precio.", ROJO, 66]], 66),
-  tope: crearRotulo([["Cada vendedor,", null, 56], ["con su tope", "#5ce611", 64]], 56),
-  decides: crearRotulo([["Arriba del tope,", null, 54], ["decidís vos", "#5ce611", 64]], 54),
-  contra: crearRotulo([["Contraoferta", null, 58], ["en un toque", "#5ce611", 64]], 58),
+  tope: crearRotulo([["Cada vendedor, con su tope", "#5ce611", 54]], 54),   // (r3) en un renglón: no tapa los botones del celular
+  decides: crearRotulo([["Arriba del tope, decidís vos", "#5ce611", 54]], 54),
+  contra: crearRotulo([["Contraoferta en un toque", "#5ce611", 54]], 54),
 };
 // las tres notificaciones de P3 ("Pedido ✓" con el total, sin el descuento)
 const NOTIS = [["Rotisería Graciela", "$ 43.200"], ["Súper Héctor", "$ 61.200"], ["Autoservicio Norte", "$ 88.000"]].map(([a, b]) => crearTarjeta(900, 150, (x, w, h) => {
@@ -1573,7 +1573,7 @@ function renderAt(tIn) {
   if (ins) {
     ins.cel.visible = true; ins.cel.scale.setScalar(1.25); ins.cel.position.copy(ins.p); ins.cel.rotation.set(...ins.r); ins.cel.updateMatrixWorld(true); ins.mano.visible = true;
     if (ins.fondo === "ofi") mateM.visible = true;
-    camPantalla(ins.cel, V3(0, 0, 0.0075), V3(0, 0, 1), 0.172 * 1.25, 0.66, 36, t, 0.03 * (1 - eo(sg(t, pl[1], pl[1] + 0.45))), 0.016);   // (r3) celular ~55 px más abajo: la burbuja de arriba no tapa su título
+    camPantalla(ins.cel, V3(0, 0, 0.0075), V3(0, 0, 1), 0.172 * 1.25, 0.62, 36, t, 0.03 * (1 - eo(sg(t, pl[1], pl[1] + 0.45))), 0.016);   // (r3) celular ~55 px más abajo: la burbuja de arriba no tapa su título
   }
   if (pa === "Q4m") {
     monitor.updateMatrixWorld(true);
