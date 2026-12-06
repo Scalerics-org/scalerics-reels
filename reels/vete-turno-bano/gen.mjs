@@ -77,7 +77,7 @@ T.q5c = r2(T.sac2 + 0.72); T.b13 = r2(T.q5c + 0.1); T.cae2 = r2(T.b13 + LEN.b13 
 // C · Inés a cámara en la recepción, Toto de moño en el mostrador: "Comentá AGENTE…"
 T.c = r2(T.plop2 + 0.4); T.i14 = r2(T.c + 0.08); T.palabraR = r2(T.i14 + 0.1);
 const DUR = Math.ceil((Math.ceil((T.i14 + LEN.i14 + 0.2) * 30) / 30) * 1e4) / 1e4;
-T.cierre = r2(DUR - 1.7);
+T.cierre = r2(DUR - 2.0);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
