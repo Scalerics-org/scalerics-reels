@@ -417,7 +417,7 @@ function ponerCarritos(desp, oculto) {
 const carroGra = new THREE.Group(); DEP.add(carroGra);
 { const b = CARRO_BASE.clone(); carroGra.add(b);
   const fr = mesh(GEO_FR, mFrCaja, 0.05, CAR.yb + 0.165, 0.06); fr.rotation.y = -0.05; carroGra.add(fr);
-  const co = mesh(GEO_CO, mCopas, 0.04, CAR.yb + 0.32 + 0.1, 0.02); co.rotation.y = 0.06; carroGra.add(co);
+  const co = mesh(GEO_CO, mCopas, 0.04, CAR.yb + 0.32 + 0.1, -0.06); co.rotation.y = 0.06; carroGra.add(co);
 }
 const cartelT = lienzo(520, 300, (x, w, h) => {
   x.fillStyle = "#fbfaf4"; x.fillRect(0, 0, w, h); x.strokeStyle = "#0b1220"; x.lineWidth = 12; x.strokeRect(6, 6, w - 12, h - 12);
@@ -541,6 +541,8 @@ const mica = crearPersonaje({ ...DEFECTO, nombre: "Mica", mejillasBajas: true, p
   pantalon: 0x3a3f4a, zapatos: 0xf6f5ee, labiosPegados: true, labios: 0xb35a5a, mejillas: 0xe8968a, panza: 0.96, nariz: 0.045, alto: 0.95, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 const graciela = crearPersonaje({ ...ELENCO.clienta, pantalon: MARCA.navy3, zapatos: 0x6b3f2e, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 const PAT_G = graciela.cabeza.children.filter((o) => o.isMesh && Math.abs(o.scale.y - 0.26) < 0.02 && o.scale.x < 0.02);
+// (r2) el puente de los anteojos venía corrido 3,5 cm hacia un lente y se veía como una barra dentro del lente derecho: centrado
+graciela.cabeza.children.filter((o) => o.isMesh && Math.abs(o.scale.y - 0.07) < 0.005 && Math.abs(o.scale.x - 0.011) < 0.002).forEach((o) => { o.visible = false; });   // (r2 b) ni centrado entraba: afuera, quedan los dos aros
 // el cúter navy colgado del bolsillo del chaleco de Mica (sin hoja)
 mica.cuerpo.children.forEach((o) => { if (o.isMesh && o.geometry && o.geometry.type === "LatheGeometry" && o.material.color && o.material.color.getHex() === MARCA.cr2) { o.scale.x *= 1.035; o.scale.z *= 1.035; } });
 const TODOS = [paola, mica, graciela];
@@ -917,13 +919,13 @@ const CAM_Q3W = (k) => [0.12, lerp(2.35, 2.28, k), lerp(4.4, 4.25, k), 0.08, 1.0
 const CAM_LIV = (k) => [LX + lerp(0.62, 0.5, k), 1.32, lerp(2.25, 2.05, k), GS.x + 0.1, 0.92, GS.z, 46];
 const CAM_LIV2 = (k) => [LX + lerp(0.25, 0.22, k), 1.36, lerp(2.3, 2.2, k), GS.x + 0.02, 1.08, GS.z, 46];
 const CAM_LIVQ4 = (k) => [LX + lerp(0.36, 0.32, k), lerp(1.45, 1.42, k), lerp(2.85, 2.7, k), LX - 0.02, 0.98, -0.1, 48];
-const CAM_TAG = (k) => [lerp(-0.2, -0.18, k), lerp(1.22, 1.2, k), lerp(1.2, 1.1, k), -0.1, 0.84, -0.3, 40];
+const CAM_TAG = (k) => [lerp(-0.18, -0.16, k), lerp(1.0, 0.99, k), lerp(1.22, 1.12, k), -0.08, 0.8, -0.3, 40];
 const CAM_P3 = (k) => [lerp(-0.12, -0.08, k), 1.55, lerp(2.3, 2.15, k), 0.72, 1.25, -0.95, 46];
 const CAM_P3C = (k) => [lerp(0.25, 0.27, k), 1.5, lerp(1.3, 1.22, k), PP3.x, 1.38, PP3.z, 38];
 const CAM_P4 = (k) => [lerp(0.25, 0.2, k), 1.9, lerp(4.55, 4.35, k), 0.1, 1.15, 0.45, 46];
 const CAM_P4S = (k) => [lerp(0.06, 0.04, k), 1.76, lerp(4.3, 4.15, k), 0.07, 1.3, 0.6, 44];
 const CAM_Q5P = (k) => [lerp(1.6, 1.55, k), 1.9, lerp(3.4, 3.25, k), 0.15, 1.2, 0.2, 46];
-const CAM_MESA = (k) => [lerp(0.03, 0.02, k), lerp(1.2, 1.18, k), lerp(MZ + 1.62, MZ + 1.5, k), 0.0, 1.0, MZ + 0.1, 44];
+const CAM_MESA = (k) => [lerp(0.03, 0.02, k), lerp(1.24, 1.22, k), lerp(MZ + 2.0, MZ + 1.88, k), 0.0, 1.04, MZ + 0.1, 44];
 const CAM_C = (k) => [lerp(0.12, 0.13, k), 1.5, lerp(1.35, 1.25, k), 0.12, 1.18, -0.75, 44];
 const PLANOS = [
   ["P1", 0, [[0, ...CAM_P1(0)], [T.p1i, ...CAM_P1(1)]]],
