@@ -416,8 +416,8 @@ function ponerCarritos(desp, oculto) {
 // el carrito de Graciela (el que empuja Mica): la caja de la freidora, la de copas, un regalo y el cartelito en la manija
 const carroGra = new THREE.Group(); DEP.add(carroGra);
 { const b = CARRO_BASE.clone(); carroGra.add(b);
-  const fr = mesh(GEO_FR, mFrCaja, 0.05, CAR.yb + 0.165, 0.06); fr.rotation.y = -0.05; carroGra.add(fr);
-  const co = mesh(GEO_CO, mCopas, 0.04, CAR.yb + 0.32 + 0.1, -0.06); co.rotation.y = 0.06; carroGra.add(co);
+  const co = mesh(GEO_CO, mCopas, 0.03, CAR.yb + 0.1, 0.12); co.rotation.y = 0.04; carroGra.add(co);
+  const fr = mesh(GEO_FR, mFrCaja, 0.04, CAR.yb + 0.19 + 0.165, 0.02); fr.rotation.y = -0.05; carroGra.add(fr);
 }
 const cartelT = lienzo(520, 300, (x, w, h) => {
   x.fillStyle = "#fbfaf4"; x.fillRect(0, 0, w, h); x.strokeStyle = "#0b1220"; x.lineWidth = 12; x.strokeRect(6, 6, w - 12, h - 12);
@@ -914,12 +914,12 @@ const GRA_Q3 = { x: -0.12, z: -0.2 };              // el carrito de Graciela est
 // PLANOS: [nombre, desde, claves | null]; cada clave [t, px, py, pz, mx, my, mz, fov]. Entre planos, corte; dentro de un
 // plano, Catmull-Rom continua. Los null (insertos de pantallas) se arman en renderAt.
 const CAM_P1 = (k) => [lerp(-0.32, -0.24, k), lerp(1.82, 1.78, k), lerp(3.15, 2.9, k), 0.15, 1.36, -0.7, 48];
-const CAM_Q3 = (k) => [lerp(0.1, 0.1, k), 1.62, lerp(1.6, 1.48, k), 0.1, 1.28, -1.0, 46];
+const CAM_Q3 = (k) => [lerp(0.08, 0.1, k), 1.66, lerp(2.45, 2.32, k), 0.1, 1.18, -0.9, 46];
 const CAM_Q3W = (k) => [0.12, lerp(2.35, 2.28, k), lerp(4.4, 4.25, k), 0.08, 1.05, -0.4, 50];
 const CAM_LIV = (k) => [LX + lerp(0.62, 0.5, k), 1.32, lerp(2.25, 2.05, k), GS.x + 0.1, 0.92, GS.z, 46];
 const CAM_LIV2 = (k) => [LX + lerp(0.25, 0.22, k), 1.36, lerp(2.3, 2.2, k), GS.x + 0.02, 1.08, GS.z, 46];
 const CAM_LIVQ4 = (k) => [LX + lerp(0.36, 0.32, k), lerp(1.45, 1.42, k), lerp(2.85, 2.7, k), LX - 0.02, 0.98, -0.1, 48];
-const CAM_TAG = (k) => [lerp(-0.18, -0.16, k), lerp(1.0, 0.99, k), lerp(1.22, 1.12, k), -0.08, 0.8, -0.3, 40];
+const CAM_TAG = (k) => [lerp(-0.16, -0.14, k), lerp(1.18, 1.16, k), lerp(1.3, 1.2, k), -0.08, 0.9, -0.3, 40];
 const CAM_P3 = (k) => [lerp(-0.12, -0.08, k), 1.55, lerp(2.3, 2.15, k), 0.72, 1.25, -0.95, 46];
 const CAM_P3C = (k) => [lerp(0.25, 0.27, k), 1.5, lerp(1.3, 1.22, k), PP3.x, 1.38, PP3.z, 38];
 const CAM_P4 = (k) => [lerp(0.25, 0.2, k), 1.9, lerp(4.55, 4.35, k), 0.1, 1.15, 0.45, 46];
