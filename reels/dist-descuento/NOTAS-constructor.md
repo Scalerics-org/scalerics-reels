@@ -71,3 +71,32 @@ final cada 0,5 s en renders/fin (h1.png, h2.png): sin cortes negros ni objetos f
 Portada: fondo limpio a 13,6 s (P4, Rubén entre la pila de RÉCORD y los fajos con la marca de octubre) en
 portada-src/fondo-limpio.png; portada.png con "30 de noviembre. / ¿Ganamos menos?" y sello DISTRIBUIDORAS. Queda floja: el
 texto tapa la pila de fajos y el "$ 333.700" (se ven Rubén, RÉCORD y "Octubre: $ 615.000").
+
+## Ronda 1 (06-12) · correcciones de revision-arte-r1, revision-sonido-r1 y revision-guion-r1
+**47,23 s · parte 1 0-21,21 · cartel 21,21-23,24 · parte 2 + cierre 23,24-47,23 = 23,99 s (51 %) · cierre 2,93 s.**
+Planos: P1 0 · P2 4,27 · P3 9,11 · P4 9,83 · P4g 12,95 · P4n 15,45 · P5 17,76 · cartel 21,21 · Q1 23,24 · Q1n 24,57 · Q1r
+27,76 · Q2 28,81 · Q2r 30,14 · Q2b 31,86 · Q2c 33,32 · Q4 34,87 · Q4m 38,56 · Q4n 39,26 · Q5 41,56 · C 44,3.
+- ALTOS: "El quince ya es su precio." en la costura de la partida (y 960), ya no sobre la cara de Rubén; las tildes de
+  "Enviado a Rubén" (ahora a la izquierda) y de "Aceptado" (al lado del título) no pisan texto.
+- Duración 52,2 → 47,23: pausas internas acortadas en procesar.sh (`acorta`: n1, r2, r5, h2), atempo r2 1,15 · r3 1,1 · n2
+  1,1 · h2 1,08 · r5 1,2 · r7 1,17 · narrador 1,08; P3 sin la burbuja muda (0,72 s, solo las tres notificaciones); cola de
+  P5 0,88 s; cartel 2,03 s; Q1 y Q2 sin repetir la partida entera (el audio de Graciela / Héctor sigue sobre el celular, con su
+  burbuja arriba); "Quince," sobre el celular rojo y corte a Rubén en "ni a mi madre"; Aprobar antes; contraoferta, panel y
+  cierre más cortos. Aire abierto: Graciela→Nico 0,3 · Héctor→Nico 0,34 · g1b→"Diez, si el jefe…" 0,32 · antes de
+  "Mandá." 0,36. Pausa antes del remate 0,6.
+- Números: chapas planas grandes en el frente de los plintos ("$ 4.800.000" navy sobre crema, "$ 333.700" crema sobre rojo
+  apagado, "$ 660.500" navy sobre verde). Parte 2 con 11 fajos: la punta pasa el travesaño de octubre por 2 fajos;
+  "Octubre: $ 615.000" más grande y arriba (con guía), sin tapar esa zona; en Q4, push-in a los fajos en "doble".
+- Medios: burbujas de Nico al costado en P1/P2 (y cámaras de abajo más altas); r2 en 4 líneas (no pisa RÉCORD); P5 abajo
+  reencuadrado (pilas y fajos en cuadro) y Rubén con el celular en la oreja izquierda (hacia cámara), el mate en la derecha;
+  calendario siempre 30; textos de interfaz más grandes ("Pedir ok a Rubén", "Nico pasó su tope", "No" / "Contraoferta",
+  "tope" 46 px) y el pulgar más abajo; el dedo de Nico separado de la sien; P4 y Q4 arrancan más cerca y con dos cajas ya
+  apiladas; Graciela "En llamada"; el celular de Héctor con Nico en P2/Q2; sin monitor ni etiqueta de octubre en el cierre
+  (texto fantasma); rótulo de la contraoferta arriba (no pisa "Enviar"); grúa que arranca más cerca; chip "Noviembre." de P1
+  se va antes de la burbuja de Nico; SFX en la hoja de contraoferta y en los chips; ambiente de P5 más bajo (voz-resto).
+- Mezcla: -14 LUFS, voz-resto mediana +24,8 LU, mínimo +7,1 (20,5 s, la cola de "quince"); sin voz máximo -32,4.
+- Portada: fondo limpio a 12,4 s con cámara alejada (VER=cam:-0.12,1.4,5.6,-0.12,0.46,0.4,52): las dos pilas, las chapas
+  "$ 4.800.000" / "$ 333.700", la marca de octubre y Rubén en la mitad de arriba; chica "30 de noviembre" (un renglón),
+  sello_top 292px (todo entre y 285 y 1635). Las chapas quedan algo oscurecidas por el velo de abajo.
+- No hecho: los insertos Q2n (celular de Nico 15 % + flete) y Q2h (celular de Héctor) ni el inserto chico de Q5 (opcionales,
+  no hay tiempo); la grúa sigue con corte seco desde la oficina.
