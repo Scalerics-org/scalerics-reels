@@ -10,7 +10,7 @@ tal() { ffmpeg -loglevel error -y -i partes/rec/$1.wav -af "${3:-anull}" -ar 480
 tal   ${S1:-01-susana-c}    s1 "atempo=1.04"      # Susana (Vindemiatrix) "Gustavo, ¿me hacés precio de gremio?" (cuadro 0, P5 y Q1: MISMO archivo)
 tal   ${G2:-02-gustavo-c}   g2                    # Gustavo (Alnilam) "¿Sos del gremio?"
 tal   ${S3:-03-susana-c}    s3                    # Susana "Cambié un cuerito."
-tal   ${G4:-04-gustavo-a}   g4                    # Gustavo "Diez por ciento." (P1, P2 y P5: MISMO archivo)
+tal   ${G4:-04-gustavo-a}   g4  # (r3: se rehace desde partes/tomas con 40 ms más de arranque, ver NOTAS)  # Gustavo "Diez por ciento." (P1, P2 y P5: MISMO archivo)
 tal   ${R5:-05-rulo-a}      r5 "atempo=1.07"      # Rulo (Achird) "¿Y a mí, que vengo todas las semanas?" (P2 y Q2: MISMO archivo)
 tal   ${S6:-06-susana-c}    s6                    # Susana "Colega."
 tal   ${G7:-07-gustavo-b}   g7                    # Gustavo "¡Rulo! ¿Qué te hicimos?" (P4 y Q4: MISMO archivo)

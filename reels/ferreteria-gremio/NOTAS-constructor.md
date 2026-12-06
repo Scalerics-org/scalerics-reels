@@ -125,3 +125,16 @@ Solo SFX de assets/sfx (los de corralon-cuenta); la cinta usa k-metal-liviano-2 
   hasta g7 + 0,1; sin música en el cartel; roce de tela antes de "Colega."; limitador 0,72; paso10.sh exige TP ≤ -1,8.
 - Guion: chip de Q1 "Otro sábado, 9:30."; portada "¿Sos del gremio?" con fondo limpio nuevo (VER=portada más abierto:
   las dos caras y el pizarrón entre y 285 y 1635); plan.md y guion.txt al día.
+
+## Ronda r3 (06-12)
+- Q4m arranca con la cinta ya en las manos de Rulo (sin vuelo desde el mostrador; Gustavo no la "pasa"). Q4r: la caja
+  cae derecha al mostrador en los primeros 6 cuadros (0,2 s) y el golpe suena al tocar (q4r + 0,2).
+- r8 "Nada." +2,5 dB. g4 rehecho desde partes/tomas/04-gustavo-a.wav con 40 ms más de arranque (la D estaba recortada
+  por el silenceremove a -45 dB): 0,95 s.
+- P4g 5 % más abierto; P5 sin globo en el general (entra con el corte a Susana, P5s = s1c + CORTE − 0,02); Susana con la
+  stilson de perfil (mango y mordaza) al costado, el puño lejos de la cabeza; rótulos de las 13 semanas a la izquierda
+  (sobre la espalda de Gustavo); "Tus puntos" en todas las tarjetas; panel y chip "+120" entran casi enseguida; Rulo de
+  espaldas en P2c más girado. Q4g arranca en g7b + CORTE (sin el globo "¡Rulo!" solo en el primer cuadro).
+- SFX: sin la tecla de la registradora sobre los tickets; el chirrido de la tablet cuando entra el panel. Cartel: el iris
+  abre en P2 − 0,02 (después de "…tarde"), el cartel queda debajo hasta que termina de abrir; chip "Otro sábado" en q1 + 0,3.
+- 45,93 s · 50,04 %. medir.py: único tramo bajo 6 LU a los 31,5 s = la cola de "…nota." (voz -26,9 LUFS apagándose).
