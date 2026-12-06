@@ -905,8 +905,8 @@ const marcaOct = new THREE.Group(); PODIO.add(marcaOct);
   for (const sx of [-1, 1]) marcaOct.add(cajaS(e * 1.6, e * 1.6, d + e, gm, sx * w / 2, h, 0));
   marcaOct.traverse((o) => { if (o.isMesh) o.castShadow = false; });
   const octT = lienzo(860, 200, (x, W, H) => { x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(6, 6, W - 12, H - 12, 34); x.fill(); x.strokeStyle = "#3fa60a"; x.lineWidth = 14; x.stroke(); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "Octubre: $ 615.000", 800, 92, W - 60); x.fillText("Octubre: $ 615.000", W / 2, H / 2 + 6); });
-  const et = plano(0.6, 0.14, octT, 0, h + 0.4, d / 2 + 0.01, true); marcaOct.add(et); marcaOct.userData.et = et;   // (r1) arriba de la punta de los fajos, no encima del travesaño
-  const guia = cajaS(0.014, 0.33, 0.014, gm, -0.2, h + 0.165, d / 2); marcaOct.add(guia); marcaOct.userData.guia = guia;
+  const et = plano(0.5, 0.116, octT, 0, h - 0.07, d / 2 + 0.014, true);   // (r2) pegada debajo del travesaño, adelante: la punta de los fajos pasa por arriba marcaOct.add(et); marcaOct.userData.et = et;   // (r1) arriba de la punta de los fajos, no encima del travesaño
+  const guia = new THREE.Group(); marcaOct.userData.guia = guia;
   marcaOct.position.set(GAN.x, PLINTO, GAN.z);
 }
 const numGan1 = chapa("$ 333.700", "#b3534a", "#efeee5"), numGan2 = chapa("$ 660.500", "#5ce611", "#0b1220");
@@ -914,7 +914,7 @@ PODIO.add(numGan1, numGan2);
 // el rollo de stickers y la caja de notificaciones no van en el podio; el podio solo se ve en P4, P5, Q4 y C
 // ================= LAS PANTALLAS (canvas, Lexend) =================
 function toqueAnillo(x, t, t0, cx, cy) { const u = (t - t0) / 0.3; if (u < 0 || u > 1) return; x.strokeStyle = `rgba(11,18,32,${0.75 * (1 - u)})`; x.lineWidth = 14; x.beginPath(); x.arc(cx, cy, 30 + 70 * u, 0, 7); x.stroke(); x.fillStyle = `rgba(92,230,17,${0.45 * (1 - u)})`; x.beginPath(); x.arc(cx, cy, 30 + 50 * u, 0, 7); x.fill(); }
-const cabCel = (x, w, a, b, col = "#16243d", colB = "#5ce611") => { x.fillStyle = col; x.fillRect(0, 0, w, 196); x.fillStyle = colB; x.fillRect(0, 196, w, 10); x.fillStyle = "#efeee5"; x.textAlign = "left"; ajustar(x, a, 900, 66, w - 70); x.fillText(a, 36, 70); x.fillStyle = colB; ajustar(x, b, 800, 50, w - 70); x.fillText(b, 36, 146); };
+const cabCel = (x, w, a, b, col = "#16243d", colB = "#5ce611") => { x.fillStyle = col; x.fillRect(0, 0, w, 196); x.fillStyle = colB; x.fillRect(0, 196, w, 10); x.fillStyle = "#efeee5"; x.textAlign = "left"; ajustar(x, a, 900, 66, w - 70); x.fillText(a, 36, 70); x.fillStyle = colB; ajustar(x, b, 800, 58, w - 70); x.fillText(b, 36, 146); };
 const tarjeta = (x, x0, y0, w, h, fondo, borde = null) => { x.fillStyle = fondo; x.beginPath(); x.roundRect(x0, y0, w, h, 28); x.fill(); if (borde) { x.strokeStyle = borde; x.lineWidth = 8; x.stroke(); } };
 const boton = (x, x0, y0, w, h, txt, fondo, tinta, px = 58) => { x.fillStyle = fondo; x.beginPath(); x.roundRect(x0, y0, w, h, h / 2); x.fill(); x.strokeStyle = "#0b1220"; x.lineWidth = 8; x.stroke(); x.fillStyle = tinta; x.textAlign = "center"; ajustar(x, txt, 900, px, w - 50); x.fillText(txt, x0 + w / 2, y0 + h / 2 + 3); x.textAlign = "left"; };
 const fila2 = (x, w, y, a, b, px = 48, colA = "#1f3254", colB = "#0b1220") => { x.textAlign = "left"; x.fillStyle = colA; x.font = F(800, px); x.fillText(a, 56, y); x.textAlign = "right"; x.fillStyle = colB; x.font = F(900, px); x.fillText(b, w - 56, y); x.textAlign = "left"; };
@@ -955,10 +955,10 @@ function dibujarCelR(t, pa) {
     tarjeta(x, 26, 232, w - 52, 230, "#ffffff");
     x.fillStyle = "#0b1220"; ajustar(x, "Rotisería Graciela", 900, 54, w - 110); x.fillText("Rotisería Graciela", 56, 296); x.fillStyle = "#1f3254"; x.font = F(800, 46); x.fillText("40 cajas · $ 48.000", 56, 366); x.fillText("Descuento: 10 %", 56, 426);
     barraMargen(x, w, 520, 5, false);
-    fila2(x, w, 690, "Te queda", "$ 2.400", 50, "#1f3254", "#0b1220");
-    if (modo === "apG") { boton(x, 30, 780, w - 60, 130, "Aprobar", "#5ce611", "#0b1220", 64); boton(x, 30, 930, 200, 120, "No", "#efeee5", "#0b1220", 54); boton(x, 250, 930, w - 280, 120, "Contraoferta", "#efeee5", "#0b1220", 46); }
-    else { tarjeta(x, 26, 780, w - 52, 300, "#5ce611", "#0b1220"); tildeV(x, w - 96, 990, 50); x.fillStyle = "#0b1220"; x.font = F(900, 74); x.fillText("Aprobado", 56, 866); x.font = F(800, 50); x.fillText("Nico ya cierra", 56, 980); }
-    if (anillo === T.toca2) toqueAnillo(x, t, T.toca2, w / 2, 845);
+    fila2(x, w, 690, "Te queda", "$ 2.400", 60, "#1f3254", "#0b1220");
+    if (modo === "apG") { boton(x, 30, 775, 340, 130, "Aprobar", "#5ce611", "#0b1220", 66); boton(x, 390, 775, w - 420, 130, "No", "#efeee5", "#0b1220", 66); boton(x, 30, 930, w - 60, 130, "Contraoferta", "#efeee5", "#0b1220", 62); }
+    else { tarjeta(x, 26, 775, w - 52, 330, "#5ce611", "#0b1220"); tildeV(x, w - 96, 860, 50); x.fillStyle = "#0b1220"; x.font = F(900, 84); x.fillText("Aprobado", 56, 862); x.font = F(900, 66); x.fillText("Nico cierra", 56, 1000); }
+    if (anillo === T.toca2) toqueAnillo(x, t, T.toca2, 200, 840);
   } else {
     const rojo = modo === "apH";
     cabCel(x, w, "Aprobar descuento", "Nico pasó su tope", rojo ? "#7a2f28" : "#16243d", rojo ? "#f0b8b0" : "#5ce611");
@@ -967,23 +967,23 @@ function dibujarCelR(t, pa) {
     if (rojo) {
       x.fillText("15 % + flete gratis", 56, 426);
       barraMargen(x, w, 520, -1.5, true);
-      tarjeta(x, 26, 640, w - 52, 120, "#c7655b"); x.fillStyle = "#ffffff"; x.font = F(800, 44); x.fillText("Te queda", 50, 700); x.textAlign = "right"; x.font = F(900, 56); x.fillText("−$ 4.200", w - 46, 700); x.textAlign = "left";
-      boton(x, 30, 790, (w - 80) / 2, 120, "Aprobar", "#efeee5", "#0b1220", 46); boton(x, 50 + (w - 80) / 2, 790, (w - 80) / 2, 120, "Rechazar", "#efeee5", "#0b1220", 46);
+      tarjeta(x, 26, 640, w - 52, 120, "#c7655b"); x.fillStyle = "#ffffff"; x.font = F(800, 50); x.fillText("Queda", 50, 700); x.textAlign = "right"; x.font = F(900, 64); x.fillText("−$ 4.200", w - 46, 700); x.textAlign = "left";
+      boton(x, 30, 790, 340, 125, "Aprobar", "#efeee5", "#0b1220", 62); boton(x, 390, 790, w - 420, 125, "No", "#efeee5", "#0b1220", 62);
       boton(x, 30, 935, w - 60, 130, "Contraoferta", "#5ce611", "#0b1220", 62);
       if (anillo === T.toca3) toqueAnillo(x, t, T.toca3, w / 2, 1000);
     } else if (modo === "contra") {
       x.fillText("Contraoferta", 56, 426);
       tarjeta(x, 18, 480, w - 36, 700, "#ffffff", "#0b1220");
       x.fillStyle = "#1f3254"; x.font = F(800, 46); x.fillText("Descuento", 50, 550); x.fillStyle = "#0b1220"; x.font = F(900, 120); x.fillText("8 %", 50, 660);
-      x.fillStyle = "#1f3254"; ajustar(x, "Flete a cargo del cliente", 800, 44, w - 110); x.fillText("Flete a cargo del cliente", 50, 760);
-      tarjeta(x, 40, 810, w - 80, 110, "#5ce611"); x.fillStyle = "#0b1220"; x.font = F(800, 42); x.fillText("Te queda", 64, 866); x.textAlign = "right"; x.font = F(900, 54); x.fillText("$ 5.040", w - 64, 866); x.textAlign = "left";
+      x.fillStyle = "#1f3254"; x.font = F(800, 54); x.fillText("Flete: lo paga él", 50, 750);
+      tarjeta(x, 40, 800, w - 80, 120, "#5ce611"); x.fillStyle = "#0b1220"; x.font = F(800, 50); x.fillText("Queda", 64, 862); x.textAlign = "right"; x.font = F(900, 64); x.fillText("$ 5.040", w - 64, 862); x.textAlign = "left";
       boton(x, 44, 960, w - 88, 140, "Enviar", "#5ce611", "#0b1220", 66);
       if (anillo === T.env3) toqueAnillo(x, t, T.env3, w / 2, 1030);
     } else {
       x.fillText("Contraoferta: 8 %", 56, 426);
       tarjeta(x, 26, 500, w - 52, 380, "#5ce611", "#0b1220"); tildeV(x, w - 96, 588, 50);
-      x.fillStyle = "#0b1220"; x.font = F(900, 74); x.fillText("Aceptado", 56, 588); x.font = F(800, 48); x.fillText("Súper Héctor · 8 %", 56, 700); x.fillText("Te queda $ 5.040", 56, 790);
-      tarjeta(x, 26, 910, w - 52, 200, "#16243d"); x.fillStyle = "#efeee5"; x.font = F(800, 46); x.fillText("Pedido confirmado", 56, 975); x.fillStyle = "#5ce611"; x.font = F(900, 52); x.fillText("Sale mañana ✓", 56, 1050);
+      x.fillStyle = "#0b1220"; x.font = F(900, 84); x.fillText("Aceptado", 56, 590); x.font = F(900, 66); x.fillText("8 %", 56, 705); x.fillText("Queda $ 5.040", 56, 805);
+      tarjeta(x, 26, 920, w - 52, 180, "#16243d"); x.fillStyle = "#5ce611"; x.font = F(900, 66); x.fillText("Sale mañana", 56, 1012);
     }
   }
   pantR.needsUpdate = true;
@@ -1024,7 +1024,7 @@ function dibujarCelN(t, pa) {
     x.fillStyle = "#ffffff"; x.beginPath(); x.arc(xp, Y, 34, 0, 7); x.fill(); x.lineWidth = 8; x.stroke();
     if (sobre) { tarjeta(x, 26, 760, w - 52, 130, "#f3d29a", "#d98c2b"); x.fillStyle = "#0b1220"; x.font = F(900, 54); x.fillText("Tu tope: 5 %", 56, 825); }
     if (!env) boton(x, 30, 930, w - 60, 150, sobre ? "Pedir ok a Rubén" : "Confirmar", sobre ? "#5ce611" : "#efeee5", "#0b1220", 56);
-    else { tarjeta(x, 26, 920, w - 52, 180, "#5ce611", "#0b1220"); tildeV(x, 96, 1010, 46); x.fillStyle = "#0b1220"; x.font = F(900, 54); ajustar(x, "Enviado a Rubén", 900, 54, w - 230); x.fillText("Enviado a Rubén", 160, 1010); }
+    else { tarjeta(x, 26, 920, w - 52, 180, "#5ce611", "#0b1220"); tildeV(x, 96, 1010, 46); x.fillStyle = "#0b1220"; x.font = F(900, 54); x.font = F(900, 72); x.fillText("Enviado", 160, 1012); }
     if (anillo) toqueAnillo(x, t, T.toca1, w / 2, 1005);
   }
   pantN.needsUpdate = true;
@@ -1181,7 +1181,7 @@ function globo2(lineas, px, vacias) { const g = crearGlobo(lineas, px); const a 
 
 // ================= GLOBOS Y RÓTULOS =================
 const [n1a, n1g] = globo2(["Hecho.", "Para [cerrarlo.]"], 82, [1]);
-const [r2a, r2g] = globo2(["Nico.", "Vendimos más", "que nunca.", "Y ganamos [menos.]"], 66, [3]);
+const [r2a, r2g] = globo2(["Nico.", "Vendimos más", "que nunca.", "Y ganamos", "[menos.]"], 62, [3, 4]);
 const [h2a, h2g] = globo2(["Rubén, mandame", "lo mismo.", "Con el [quince.]"], 70, [2]);
 const [r5a, r5g] = globo2(["Nico. Vendimos", "lo mismo.", "Y ganamos casi", "el [doble.]"], 66, [2, 3]);
 const GL = {
@@ -1277,7 +1277,7 @@ const CAM_N1 = (k) => [lerp(5.0, 4.9, k), Y + 1.55, lerp(-3.2, -3.95, k), lerp(4
 const CAM_N2 = (k) => [lerp(5.82, 5.92, k), Y + 1.55, lerp(-3.2, -3.9, k), lerp(5.9, 5.98, k), Y + 1.18, -5.7, 40];
 const CAM_NQ = (k) => [lerp(5.35, 5.4, k), Y + 1.45, lerp(-3.4, -3.75, k), 5.4, Y + 1.15, -5.6, 40];      // Q1 / Q2 abajo: Nico con el celular
 const CAM_P3 = (k) => [lerp(0.34, 0.3, k), 1.45, lerp(1.15, 0.85, k), 0.04, 1.22, RUB.z + 0.05, 44];
-const CAM_P4W = (k) => lerpV([0.18, 1.25, 3.75, 0.18, 1.1, 0.35, 54], [0.18, 1.3, 3.45, 0.18, 1.12, 0.35, 52], k);
+const CAM_P4W = (k) => lerpV([0.18, 1.25, 3.8, 0.18, 1.1, 0.35, 54], [0.18, 1.3, 3.6, 0.18, 1.12, 0.35, 53], k);
 const CAM_NOF = (k) => [NICO_OF.x - lerp(0.42, 0.36, k), 1.6, NICO_OF.z + lerp(2.45, 2.25, k), NICO_OF.x - 0.02, 1.62, NICO_OF.z, 40];
 const CAM_R5 = (k) => [lerp(0.5, 0.46, k), 1.25, lerp(2.95, 2.75, k), 0.34, 1.05, RUBP.z, 44];                 // P5 abajo: Rubén entre las pilas
 const CAM_Q2B = (k) => [lerp(0.42, 0.36, k), 1.42, lerp(0.75, 0.6, k), RUB.x - 0.05, 1.42, RUB.z + 0.05, 40];
@@ -1300,7 +1300,7 @@ const PLANOS = [
   ["Q2r", T.q2r, null],
   ["Q2b", T.q2b, [[T.q2b, ...CAM_Q2B(0)], [T.q2c, ...CAM_Q2B(1)]]],
   ["Q2c", T.q2c, null],
-  ["Q4", T.q4, [[T.q4, ...CAM_P4W(0.5)], [T.r5 + CORTE.r5, ...CAM_P4W(1)], [T.q4m, 0.42, 1.32, 2.85, 0.46, 1.12, 0.55, 46]]],   // (r1) en "doble", push-in a la pila de fajos
+  ["Q4", T.q4, [[T.q4, ...CAM_P4W(0.5)], [T.q4m, ...CAM_P4W(1)]]],   // (r1) en "doble", push-in a la pila de fajos
   ["Q4m", T.q4m, null],
   ["Q4n", T.q4n, [[T.q4n, ...CAM_NOF(0)], [T.q5, ...CAM_NOF(1)]]],
   ["Q5", T.q5, null],
@@ -1478,7 +1478,7 @@ function ponerPodio(t, pa, parte2) {
   ng.position.set(GAN.x, PLINTO / 2, GAN.z + 0.258);
   marcaOct.userData.et.visible = marcaOct.userData.guia.visible = pa !== "C";
   if (pa === "C") { numVentas.visible = false; placaRec.visible = false; }
-  marcaOct.visible = true;
+  marcaOct.visible = pa !== "P5";   // (r2) en P5 el marco cruzaba la cara de Rubén
 }
 // los insertos: el celular quieto en su lugar, la mano con dedos, la cámara de frente a la pantalla
 const INS = {
@@ -1509,12 +1509,13 @@ function renderAt(tIn) {
   for (const p of TODOS) { p.raiz.visible = false; p.cabeza.visible = true; }
   manoCelR.visible = manoCelN.visible = manoCelH.visible = false;
   mateM.visible = pa !== "Q5" && pa !== "P3";
-  for (const h of hojas) h.visible = h.userData.n === 30;   // (r1) siempre 30 en la oficina
+  { const fin = ["P4", "P4g", "P4n", "P5", "Q4", "Q4m", "Q4n", "Q5", "C"].includes(pa); for (const h of hojas) h.visible = h.userData.n === 30 ? fin : !fin; }   // (r2) 12 mientras entran los pedidos
   monitor.visible = pa !== "C";
   dibujarCelR(t, pa); dibujarCelN(t, pa); dibujarCelG(); dibujarCelH(pa); dibujarMon(t);
   for (const [i, b] of spiedoBarras.entries()) b.rotation.x = t * 1.6 + i * 0.9;
   ponerStickers(t, parte2);
   ponerPodio(t, pa, parte2);
+  if (VERM) marcaOct.children[0].visible = marcaOct.children[1].visible = false;   // (r2) portada: sin los postes de la izquierda sobre la cara de Rubén
   const enDep = lugar === "dep" || (sp && sp[1] === "dep");
   const enOfi = lugar === "ofi" || (sp && sp[1] === "ofi");
   const cpB = sp ? cB : cp;
@@ -1572,7 +1573,7 @@ function renderAt(tIn) {
   if (ins) {
     ins.cel.visible = true; ins.cel.scale.setScalar(1.25); ins.cel.position.copy(ins.p); ins.cel.rotation.set(...ins.r); ins.cel.updateMatrixWorld(true); ins.mano.visible = true;
     if (ins.fondo === "ofi") mateM.visible = true;
-    camPantalla(ins.cel, V3(0, 0, 0.0075), V3(0, 0, 1), 0.172 * 1.25, 0.6, 36, t, 0.03 * (1 - eo(sg(t, pl[1], pl[1] + 0.45))), 0.006);
+    camPantalla(ins.cel, V3(0, 0, 0.0075), V3(0, 0, 1), 0.172 * 1.25, 0.66, 36, t, 0.03 * (1 - eo(sg(t, pl[1], pl[1] + 0.45))), 0.006);
   }
   if (pa === "Q4m") {
     monitor.updateMatrixWorld(true);
@@ -1612,7 +1613,7 @@ function renderAt(tIn) {
       if (pa === "Q5") di("r6", ruben, T.r6, T.c, 1, 0, 990);
       PROY = null;
       ponerCostura(true);
-      if (pa === "P5") rot("precio", 960, T.rotPrecio, P1);   // (r1) en la costura: no tapa la cara de Rubén
+      if (pa === "P5") rot("precio", 1030, T.rotPrecio, P1);   // (r1) en la costura: no tapa la cara de Rubén
     }
     if (pa === "P3") {
       di("r1", ruben, T.r1, T.p4, 1, 0, 230);
@@ -1623,8 +1624,8 @@ function renderAt(tIn) {
     if (pa === "P4n") di("n3", nico, T.n3, T.p5, 1, 0, 230);
     if (pa === "Q1n") { if (t < T.n4 - 0.05) fijo("g1b", 540, 290, T.g1b, T.n4 - 0.05); else fijo("n4", 540, 290, T.n4, T.q1r); rot("tope", 1700, T.rotTope, T.q1r); }
     if (pa === "Q1r") rot("decides", 1700, T.rotDecides, T.q2);
-    if (pa === "Q2r") { if (t < T.r4 - 0.05) fijo("h1b", 540, 290, T.h1b, T.r4 - 0.05); else fijo("r4", 540, 290, T.r4, T.q2b); rot("contra", 1700, T.q2r + 0.1, T.q2b); }
-    if (pa === "Q2b") di("r4", ruben, T.q2b, T.q2c, 1, 0, 230, 1650, 110, 1);
+    if (pa === "Q2r") { fijo("h1b", 540, 290, T.h1b, T.h1b + LEN.h1 + 0.1); rot("contra", 1700, T.q2r + 0.1, T.q2b); }
+    if (pa === "Q2b") di("r4", ruben, T.q2b, T.q2c, 1, 0, 230, 1650, 110);
     if (pa === "Q2c") rot("contra", 300, T.q2c - 0.5, T.q4);   // (r1) arriba: no pisa "Enviar"
     if (pa === "Q4") dos("r5", ruben, T.r5, CORTE.r5, T.q4m, 1, 230, 230);
     if (pa === "Q4n") di("n5", nico, T.n5, T.q5, 1, 0, 230);

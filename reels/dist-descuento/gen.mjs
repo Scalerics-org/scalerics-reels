@@ -2,8 +2,8 @@
 // Genera todo dist-descuento desde un solo lugar (correr desde la carpeta del reel): `node gen.mjs`
 //   - assets/tiempos3d.js: los beats (T), la duración, dónde termina la parte 1 y arranca la 2, las envolventes de las voces
 //     (bocas) y CORTE (el silencio interno de las líneas en dos tiempos)
-//   - compositions/*.html: la capa plana de arriba (DISTRIBUIDORAS del cuadro 0, los chips de fecha, el marco de la
-//     llamada de Héctor, el cartel "Un sistema de reservas más tarde…", "Comentá RESERVA" y la línea chica final); las
+//   - compositions/*.html: la capa plana de arriba (DISTRIBUIDORAS del cuadro 0, los chips de fecha, el cartel
+//     "Un sistema más tarde…", "Comentá DESCUENTO" y la línea chica final); las
 //     burbujas y los rótulos son 3D pegados a la cámara
 //   - index.html: fondo + cartel (debajo) + canvas 3D + escenas + una sola pista de audio premezclada
 //   - assets/audio/mezcla.wav: ambiente, música, SFX y voces mezclados con ffmpeg (techo por efecto)
@@ -41,27 +41,27 @@ const H2COLA = r2(CORTE.h2 - 0.06); CORTE.h2cola = H2COLA;   // Q5: solo "…Con
 // ---- parte 1 ----
 // P1 · noviembre, pantalla partida: arriba Graciela en la rotisería; abajo Nico en el muelle con el pedido de Graciela: pega
 // el sticker "−10 %"
-T.g1 = 0.08; T.n1 = r2(fin("g1") + 0.3); T.pegaG = r2(T.n1 + CORTE.n1 + 0.05);   // (r1) 0,32 s de aire
-T.p2 = r2(fin("n1") + 0.15);
+T.g1 = 0.08; T.n1 = r2(fin("g1") + 0.26); T.pegaG = r2(T.n1 + CORTE.n1 + 0.05);   // (r1) 0,32 s de aire
+T.p2 = r2(fin("n1") + 0.1);
 // P2 · partida: arriba Héctor en la vereda; abajo Nico frente al pedido de Héctor: "−15 %" y "FLETE GRATIS"
-T.h1 = r2(T.p2 + 0.08); T.n2 = r2(fin("h1") + 0.34); T.pegaH1 = r2(T.n2 + 0.45); T.pegaH2 = r2(fin("n2") - 0.2);
+T.h1 = r2(T.p2 + 0.08); T.n2 = r2(fin("h1") + 0.3); T.pegaH1 = r2(T.n2 + 0.45); T.pegaH2 = r2(fin("n2") - 0.2);
 T.p3 = r2(fin("n2") + 0.2);
 // P3 · la oficina: Rubén sentado con el celular, llegan tres "Pedido ✓" (solo el total) · burbuja muda "Este Nico es un
 // fenómeno."
-T.not1 = r2(T.p3 + 0.05); T.not2 = r2(T.p3 + 0.2); T.not3 = r2(T.p3 + 0.35); T.r1 = r2(T.p3 + 9);   // (r1) sin la burbuja muda
-T.p4 = r2(T.p3 + 0.72);
+T.not1 = r2(T.p3 + 0.05); T.not2 = r2(T.p3 + 0.25); T.not3 = r2(T.p3 + 0.45); T.r1 = r2(T.p3 + 0.55);   // (r2) la burbuja muda vuelve
+T.p4 = r2(T.p3 + 1.5);
 // P4 · 30 de noviembre, 19:00: crecen las dos pilas · "Nico. Vendimos más que nunca. Y ganamos menos."
-T.crece = r2(T.p4 - 0.12); T.r2 = r2(T.p4 + 0.22);   // (r1) la primera caja ya cayendo en el cuadro 0 del plano
+T.crece = r2(T.p4 - 0.12); T.r2 = r2(T.p4 + 0.15);   // (r1) la primera caja ya cayendo en el cuadro 0 del plano
 T.p4g = r2(fin("r2") + 0.08);
 // P4g · la grúa sobre el depósito lleno de stickers (descuentos de noviembre) que termina en el pedido de Héctor: "Con
 // Héctor perdemos en cada caja."
-T.rotDesc = r2(T.p4g + 0.08); T.r3 = r2(T.p4g + 0.15); T.rotHec = r2(T.rotDesc + 1.25);
+T.rotDesc = r2(T.p4g + 0.06); T.r3 = r2(T.p4g + 0.1); T.rotHec = r2(T.rotDesc + 1.25);
 T.p4n = r2(fin("r3") + 0.06); T.n3 = r2(T.p4n + 0.6);
-T.p5 = r2(fin("n3") + 0.25);
+T.p5 = r2(fin("n3") + 0.2);
 // P5 · vibra: partida, arriba Héctor en la vereda; abajo Rubén entre las pilas · "Rubén, mandame lo mismo. Con el quince."
 T.vibra1 = r2(T.p5 - 0.22); T.h2 = r2(T.p5 + 0.08);
 T.rotPrecio = r2(fin("h2") + 0.14);
-const P1 = r2(T.rotPrecio + 0.88);
+const P1 = r2(T.rotPrecio + 1.05);
 const NAR0 = -0.1;
 const MAS_NAR = (() => { const txt = execSync(`ffmpeg -hide_banner -i assets/voice/narrador.wav -af silencedetect=n=-38dB:d=0.06 -f null - 2>&1`).toString(); const fn = [...txt.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]).filter((x) => x < LEN.nar - 0.3); return fn.length ? fn.at(-1) : LEN.nar * 0.72; })();
 const P2 = r2(P1 + Math.max(2.0, NAR0 + LEN.nar + 0.02));
@@ -87,9 +87,9 @@ T.q4n = r2(T.q4m + 0.7); T.n5 = r2(T.q4n + 0.22);
 T.q5 = r2(fin("n5") + 0.26);
 // Q5 · partida: arriba Héctor (la cola del mismo audio: "…Con el quince."); abajo Rubén sentado con el mate: "Con el ocho." ·
 // "Mandá."
-T.vibra2 = r2(T.q5 - 0.2); T.h2b = r2(T.q5 + 0.06); T.r6 = r2(T.h2b + (LEN.h2 - H2COLA) + 0.12); T.h3 = r2(fin("r6") + 0.36);   // (r1) "Mandá." después de un segundo
+T.vibra2 = r2(T.q5 - 0.2); T.h2b = r2(T.q5 + 0.06); T.r6 = r2(T.h2b + (LEN.h2 - H2COLA) + 0.28); T.h3 = r2(fin("r6") + 0.36);   // (r1) "Mandá." después de un segundo
 // C · Rubén a cámara frente a la pila de fajos: "Comentá DESCUENTO y te mando cómo funciona para tu distribuidora."
-T.c = r2(fin("h3") + 0.1); T.r7 = r2(T.c + 0.02);
+T.c = r2(fin("h3") + 0.02); T.r7 = r2(T.c + 0.0);
 T.palabra = r2(T.r7 - 0.02);
 const DUR = Math.ceil((Math.ceil((T.r7 + LEN.r7 + 0.05) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.r7 + 1.2, DUR - 1.8));
@@ -168,7 +168,7 @@ const CHIP = `
 const CHIPS = [
   ["s01-chip", 0, T.n1 - 0.05, "Noviembre.", 990],   // (r1) se va antes de la burbuja de Nico
   ["s04-chip", T.p4, T.p4 + 1.6, "30 de noviembre, 19:00.", 96],
-  ["s13-chip", T.q1, T.q1 + 1.5, "Noviembre.", 990],
+  ["s13-chip", T.q1, T.q1n, "Noviembre.", 990],   // (r2) se va con el corte al celular
   ["s16-chip", T.q4, T.q4 + 1.6, "30 de noviembre, 19:00.", 96],
 ];
 for (const [id, ini0, fin0, txt, top] of CHIPS) {
@@ -369,7 +369,7 @@ pop(T.palabra + 0.02, -42);
 pop(T.cierre + 0.05, -44);
 for (const t of [T.p4, T.q4, P2]) s("sfx/k-tick-1.wav", t + 0.02, 0, { techo: -45, vel: 0.9 });   // (r1) los chips
 // pop suave en la entrada de cada burbuja
-for (const t of [T.g1, T.n1, T.h1, T.n2, T.r2, T.r3, T.n3, T.h2, T.g1b, T.n4, T.h1b, T.r4, T.r5, T.n5, T.h2b, T.r6, T.h3]) pop(t - 0.04, -46);
+for (const t of [T.g1, T.n1, T.h1, T.n2, T.r1, T.r2, T.r3, T.n3, T.h2, T.g1b, T.n4, T.h1b, T.r4, T.r5, T.n5, T.h2b, T.r6, T.h3]) pop(t - 0.04, -46);
 // la cama se agacha bajo la voz
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + (x[3].dur ?? 99) + 0.5).map(([a, b]) => [a, b, 0.35])]; }
 // los tramos SIN voz: la cama más abajo (k = HUECO_K) para que los efectos manden y los huecos queden ≤ -31 LUFS
