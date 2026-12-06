@@ -306,6 +306,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-06T03:10 -->
+- 06-12 · `dist-descuento` · Distribuidoras · Sistema a medida de pedidos con tope de descuento por vendedor (arriba del tope, pedido de aprobación al celular del dueño con botón Aprobar/Rechazar; panel de descuentos y margen por vendedor) · Línea "ANTES QUE TODO", completo con Rubén y Nico: el descuento que Nico da por WhatsApp "para cerrarlo" y Rubén descubre a fin de mes · Comentá DESCUENTO
+- 06-12 · `tienda-carrito` · Importadoras y tiendas online · Tienda online + automatización de carrito abandonado (al que dejó el carrito le llega solo un WhatsApp con su carrito y botón para terminar la compra; panel de carritos recuperados) · Línea "ANTES QUE TODO", completo con Paola (Casa Pao): diciembre, carritos llenos que nunca se pagan · Comentá CARRITO
 
 
 
