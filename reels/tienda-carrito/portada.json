@@ -1,0 +1,16 @@
+{
+ "t": 1.2,
+ "chica": "23 carritos llenos.",
+ "grande": "¿Quiénes son?",
+ "sello": "TIENDAS ONLINE",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "20%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "sello_top": "312px",
+ "separacion": 34,
+ "nota": "fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 1.2 renders/prev/por → portada-src/fondo-limpio.png (el depósito con los carritos llenos en filas, Paola con la tablet y Mica empujando uno, en la mitad de arriba); después node gen.mjs normal. Ajustar t al cuadro limpio que mejor muestre los carritos y las dos caras."
+}
