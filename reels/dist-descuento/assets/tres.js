@@ -957,7 +957,7 @@ function dibujarCelR(t, pa) {
     barraMargen(x, w, 520, 5, false);
     fila2(x, w, 690, "Queda", "$ 2.400", 60, "#1f3254", "#0b1220");
     if (modo === "apG") { boton(x, 30, 775, 340, 130, "Aprobar", "#5ce611", "#0b1220", 66); boton(x, 390, 775, w - 420, 130, "No", "#efeee5", "#0b1220", 66); boton(x, 30, 930, w - 60, 130, "Contraoferta", "#efeee5", "#0b1220", 62); }
-    else { tarjeta(x, 26, 775, w - 52, 330, "#5ce611", "#0b1220"); tildeV(x, w - 96, 995, 50); x.fillStyle = "#0b1220"; x.font = F(900, 84); x.fillText("Aprobado", 56, 862); x.font = F(900, 66); x.fillText("Nico cierra", 56, 1000); }
+    else { tarjeta(x, 26, 775, w - 52, 330, "#5ce611", "#0b1220"); tildeV(x, w - 72, 995, 40); x.fillStyle = "#0b1220"; x.font = F(900, 84); x.fillText("Aprobado", 56, 862); x.font = F(900, 60); x.fillText("Nico cierra", 56, 1000); }
     if (anillo === T.toca2) toqueAnillo(x, t, T.toca2, 200, 840);
   } else {
     const rojo = modo === "apH";
@@ -982,7 +982,7 @@ function dibujarCelR(t, pa) {
     } else {
       x.fillText("Contraoferta: 8 %", 56, 426);
       tarjeta(x, 26, 500, w - 52, 380, "#5ce611", "#0b1220"); tildeV(x, w - 96, 700, 50);
-      x.fillStyle = "#0b1220"; x.font = F(900, 84); x.fillText("Aceptado", 56, 590); x.font = F(900, 66); x.fillText("8 %", 56, 705); x.fillText("Queda $ 5.040", 56, 805);
+      x.fillStyle = "#0b1220"; x.font = F(900, 84); x.fillText("Aceptado", 56, 590); x.font = F(900, 66); x.fillText("8 %", 56, 705); x.font = F(900, 60); x.fillText("Queda $ 5.040", 50, 805);
       tarjeta(x, 26, 920, w - 52, 180, "#16243d"); x.fillStyle = "#5ce611"; x.font = F(900, 66); x.fillText("Sale mañana", 56, 1012);
     }
   }
@@ -1573,7 +1573,7 @@ function renderAt(tIn) {
   if (ins) {
     ins.cel.visible = true; ins.cel.scale.setScalar(1.25); ins.cel.position.copy(ins.p); ins.cel.rotation.set(...ins.r); ins.cel.updateMatrixWorld(true); ins.mano.visible = true;
     if (ins.fondo === "ofi") mateM.visible = true;
-    camPantalla(ins.cel, V3(0, 0, 0.0075), V3(0, 0, 1), 0.172 * 1.25, 0.66, 36, t, 0.03 * (1 - eo(sg(t, pl[1], pl[1] + 0.45))), 0.006);
+    camPantalla(ins.cel, V3(0, 0, 0.0075), V3(0, 0, 1), 0.172 * 1.25, 0.66, 36, t, 0.03 * (1 - eo(sg(t, pl[1], pl[1] + 0.45))), 0.016);   // (r3) celular ~55 px más abajo: la burbuja de arriba no tapa su título
   }
   if (pa === "Q4m") {
     monitor.updateMatrixWorld(true);
