@@ -911,8 +911,8 @@ const CAM_LIVQ4 = (k) => [LX + lerp(0.36, 0.32, k), lerp(1.45, 1.42, k), lerp(2.
 const CAM_TAG = (k) => [lerp(-0.1, -0.12, k), lerp(1.58, 1.55, k), lerp(-1.55, -1.62, k), -0.12, 0.78, -0.4, 40];
 const CAM_P3 = (k) => [lerp(-0.12, -0.08, k), 1.55, lerp(2.3, 2.15, k), 0.72, 1.25, -0.95, 46];
 const CAM_P3C = (k) => [lerp(0.25, 0.27, k), 1.5, lerp(1.3, 1.22, k), PP3.x, 1.38, PP3.z, 38];
-const CAM_P4 = (k) => [lerp(0.25, 0.2, k), 1.72, lerp(3.75, 3.55, k), 0.08, 1.1, 0.45, 46];
-const CAM_P4S = (k) => [lerp(0.12, 0.1, k), 1.62, lerp(3.5, 3.38, k), 0.06, 1.2, 0.6, 44];
+const CAM_P4 = (k) => [lerp(0.25, 0.2, k), 1.9, lerp(4.55, 4.35, k), 0.1, 1.15, 0.45, 46];
+const CAM_P4S = (k) => [lerp(0.06, 0.04, k), 1.76, lerp(4.3, 4.15, k), 0.07, 1.3, 0.6, 44];
 const CAM_Q5P = (k) => [lerp(1.35, 1.3, k), 1.72, lerp(2.75, 2.6, k), 0.2, 1.0, 0.2, 46];
 const CAM_MESA = (k) => [lerp(0.06, 0.04, k), lerp(1.78, 1.72, k), lerp(MZ + 1.95, MZ + 1.8, k), 0.0, 0.9, MZ, 44];
 const CAM_C = (k) => [lerp(0.12, 0.13, k), 1.5, lerp(1.35, 1.25, k), 0.12, 1.18, -0.75, 44];
@@ -1183,7 +1183,7 @@ function renderAt(tIn) {
     else { const k = SE_VAN.indexOf(-1), u = sg(t, t0Sal(k), t0Sal(k) + SAL_DUR), [x, z, ry] = salida(GRA_Q3.x, GRA_Q3.z, 0, u); carroGra.position.set(x, 0, z); carroGra.rotation.y = ry; if (u >= 1) carroGra.visible = false; } }
   carroVacio.visible = (t >= T.p4 && t < P2) || (t >= T.q5 && t < T.qc);
   carroVacio.position.set(CV.x, 0, CV.z + (t >= T.q5p ? -0.5 * eio(sg(t, T.empuja, T.empuja + 0.75)) : 0)); carroVacio.rotation.set(0, 0, 0);
-  REGALOS_MESA.forEach((c, i) => { const a = T.q3m + 0.1 + i * 0.08; const u = parte2 ? (t >= T.q4 ? 1 : bk(sg(t, a, a + 0.25))) : 0; c.visible = u > 0.01; c.scale.setScalar(Math.max(0.001, u)); });
+  REGALOS_MESA.forEach((c, i) => { const a = T.q3m + 0.1 + i * 0.05; const u = parte2 ? (t >= T.q4 ? 1 : bk(sg(t, a, a + 0.25))) : 0; c.visible = u > 0.01; c.scale.setScalar(Math.max(0.001, u)); });
   LIVQ4.visible = t >= T.q4;
   dibujarCalendario(t >= P2 ? "q4" : t >= T.p3 ? "p1" : "lim");
   // ---- pantallas ----
@@ -1237,7 +1237,7 @@ function renderAt(tIn) {
   if (pa === "P3i") { inserto(CAL, CAL_H, T.p3i, T.p3c, 0.58, 0, V3(0, 0, 1), 0.004); paola.raiz.visible = false; }
   if (pa === "Q1i") { inserto(celG, CEL_H, P2, T.q1c, 0.8, 0.028); graciela.raiz.visible = false; }
   if (pa === "Q2i") { inserto(celG, CEL_H, T.q2i, T.q3, 0.8, 0.028); graciela.raiz.visible = false; }
-  if (pa === "Q3i" || pa === "Q5i") { inserto(tabP, TAB_H, pa === "Q3i" ? T.q3i : T.q5i, pa === "Q3i" ? T.q3m : T.q5p, 0.62, 0.012); paola.raiz.visible = mica.raiz.visible = false; }
+  if (pa === "Q3i" || pa === "Q5i") { inserto(tabP, TAB_H, pa === "Q3i" ? T.q3i : T.q5i, pa === "Q3i" ? T.q3m : T.q5p, 0.8, 0.012); paola.raiz.visible = mica.raiz.visible = false; }
   if (pa === "Q3i" || pa === "Q5i") carroGra.visible = carroVacio.visible = false;
   if (pa === "Q3m") { paola.raiz.visible = mica.raiz.visible = false; tabP.visible = false; }
   if (pa === "portada") {
@@ -1245,9 +1245,9 @@ function renderAt(tIn) {
     paola.raiz.visible = false; tabP.visible = false; mica.raiz.visible = true;
     const pm = { x: 0.1, y: 0, z: -0.15, giro: 0.0, inclina: 0.02, ...CARA.sorpresa, ...BRAZOS.costado, t: 1 };
     pm.cabeza = { giro: 0.12, asiente: -0.04, ladea: 0.12 }; pm.ojos = { abiertos: 1, x: -0.3, y: 0.05, feliz: 0 }; pm.cejas = { alto: 0.9, ang: 0.45, asim: 0.35 }; pm.boca = { sonrisa: 0.0, abierta: 0.35, ancho: 0.7 };
-    pm.manoI = [0.34, 0.22, 0.22]; pm.manoD = [-0.34, 0.22, 0.22]; pm.codoI = [1, -0.6, 0]; pm.codoD = [-1, -0.6, 0]; pm.dedoI = 0; pm.dedoD = 0;
+    pm.manoI = [0.36, 0.05, 0.12]; pm.manoD = [-0.36, 0.05, 0.12]; pm.codoI = [1, -0.4, 0]; pm.codoD = [-1, -0.4, 0]; pm.dedoI = 0; pm.dedoD = 0;
     mica.poner(pm);
-    ponerCam([0.1, 1.42, 2.15, 0.1, 1.2, -0.4, 52], t, true);
+    ponerCam([0.1, 2.25, 3.3, 0.1, 1.05, -0.5, 50], t, true);
   }
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);

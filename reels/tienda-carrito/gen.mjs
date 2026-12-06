@@ -336,7 +336,7 @@ voz("pa5", T.pa5, -1);
 s("sfx/whoosh-short.mp3", T.q3i - 0.05, 0, { techo: -48 });
 for (let i = 0; i < 9; i++) tic(r2(T.cuenta + i * 0.1), -46, i); ding(T.cuenta + 0.85, -44);
 s("sfx/whoosh-short.mp3", T.q3m - 0.05, 0, { techo: -46 });
-for (let i = 0; i < 9; i++) pop(r2(T.q3m + 0.15 + i * 0.09), -45 - (i % 2));
+for (let i = 0; i < 9; i++) pop(r2(T.q3m + 0.15 + i * 0.05), -45 - (i % 2));
 // Q4 · el living: la caja abierta; el audio; Paola y el calendario
 s("sfx/whoosh-short.mp3", T.q4 - 0.06, 0, { techo: -50 }); s("sfx/papel.wav", T.q4 + 0.02, 0, { techo: -52, dur: 0.35, fin: 0.1 });
 voz("g5", T.g5, -1);
