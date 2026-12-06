@@ -120,3 +120,5 @@ mezcla nueva remuxada sobre el video del render (ver abajo).
   afuera.
 **No tocado:** el "SCALERICS" chico de la portada (y ≈ 1656) es de la plantilla compartida `herramientas/portada.html`;
   la falda en bloque de Graciela; el cartel de la pared cortado por el título en el cuadro 0.
+**Render r1:** 19 min 10 s · `renders/tienda-carrito-final.mp4` 49,07 s, -14,0 LUFS, pico -4,5 dBTP (paso10.sh vuelve a leer
+`renders/tienda-carrito.mp4`). Portada rehecha con el fondo limpio nuevo.

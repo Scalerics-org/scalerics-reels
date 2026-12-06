@@ -60,8 +60,8 @@ T.p4n = r2(fin("r3") + 0.06); T.n3 = r2(T.p4n + 0.6);
 T.p5 = r2(fin("n3") + 0.25);
 // P5 · vibra: partida, arriba Héctor en la vereda; abajo Rubén entre las pilas · "Rubén, mandame lo mismo. Con el quince."
 T.vibra1 = r2(T.p5 - 0.22); T.h2 = r2(T.p5 + 0.08);
-T.rotPrecio = r2(fin("h2") + 0.06);
-const P1 = r2(T.rotPrecio + 0.95);
+T.rotPrecio = r2(fin("h2") + 0.14);
+const P1 = r2(T.rotPrecio + 0.88);
 const NAR0 = -0.1;
 const MAS_NAR = (() => { const txt = execSync(`ffmpeg -hide_banner -i assets/voice/narrador.wav -af silencedetect=n=-38dB:d=0.06 -f null - 2>&1`).toString(); const fn = [...txt.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]).filter((x) => x < LEN.nar - 0.3); return fn.length ? fn.at(-1) : LEN.nar * 0.72; })();
 const P2 = r2(P1 + Math.max(2.0, NAR0 + LEN.nar + 0.02));
@@ -323,7 +323,7 @@ whoosh(T.p4n - 0.03, -48); oficina(T.p4n, T.p5, -50);
 voz("n3", T.n3, 0);
 // P5: vibra, Héctor en la vereda, Rubén entre las pilas; stinger después de "Con el quince."
 vibra(T.vibra1, -42, 0.45);
-calle(T.p5, P1 + 0.02, -47); oficina(T.p5, P1, -50);
+calle(T.p5, P1 + 0.02, -51); oficina(T.p5, P1, -53);
 voz("h2", T.h2, -1);
 s("sfx/stinger.wav", T.rotPrecio, 0, { techo: -33, dur: 0.7, fin: 0.25 });
 pop(T.rotPrecio + 0.05, -44);

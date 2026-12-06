@@ -1024,7 +1024,7 @@ function dibujarCelN(t, pa) {
     x.fillStyle = "#ffffff"; x.beginPath(); x.arc(xp, Y, 34, 0, 7); x.fill(); x.lineWidth = 8; x.stroke();
     if (sobre) { tarjeta(x, 26, 760, w - 52, 130, "#f3d29a", "#d98c2b"); x.fillStyle = "#0b1220"; x.font = F(900, 54); x.fillText("Tu tope: 5 %", 56, 825); }
     if (!env) boton(x, 30, 930, w - 60, 150, sobre ? "Pedir ok a Rubén" : "Confirmar", sobre ? "#5ce611" : "#efeee5", "#0b1220", 56);
-    else { tarjeta(x, 26, 920, w - 52, 180, "#5ce611", "#0b1220"); tildeV(x, 96, 1010, 46); x.fillStyle = "#0b1220"; x.font = F(900, 54); x.fillText("Enviado a Rubén", 160, 1010); }
+    else { tarjeta(x, 26, 920, w - 52, 180, "#5ce611", "#0b1220"); tildeV(x, 96, 1010, 46); x.fillStyle = "#0b1220"; x.font = F(900, 54); ajustar(x, "Enviado a Rubén", 900, 54, w - 230); x.fillText("Enviado a Rubén", 160, 1010); }
     if (anillo) toqueAnillo(x, t, T.toca1, w / 2, 1005);
   }
   pantN.needsUpdate = true;
@@ -1273,11 +1273,11 @@ const HEC_I = { x: CX - 1.25, z: -1.55 };                           // Héctor e
 // ---- los encuadres [px, py, pz, mx, my, mz, fov] ----
 const CAM_ROT = (k) => [GRA.x + lerp(-0.32, -0.36, k), 2.0, lerp(0.35, 0.2, k), GRA.x - 0.05, 1.98, GRA.z, 40];
 const CAM_HEC = (k) => [HEC_I.x + lerp(0.34, 0.28, k), 1.9, HEC_I.z + lerp(2.9, 2.65, k), HEC_I.x - 0.04, 2.05, HEC_I.z, 40];
-const CAM_N1 = (k) => [lerp(4.98, 4.86, k), Y + 1.4, lerp(-3.25, -4.1, k), lerp(4.86, 4.72, k), Y + 1.05, -5.7, 40];   // P1 abajo: Nico y el pedido de Graciela (push-in al sticker)
-const CAM_N2 = (k) => [lerp(5.86, 6.0, k), Y + 1.4, lerp(-3.25, -4.0, k), lerp(5.95, 6.08, k), Y + 1.0, -5.7, 40];
+const CAM_N1 = (k) => [lerp(5.0, 4.9, k), Y + 1.55, lerp(-3.2, -3.95, k), lerp(4.9, 4.8, k), Y + 1.22, -5.7, 40];   // P1 abajo: Nico y el pedido de Graciela (push-in al sticker)
+const CAM_N2 = (k) => [lerp(5.82, 5.92, k), Y + 1.55, lerp(-3.2, -3.9, k), lerp(5.9, 5.98, k), Y + 1.18, -5.7, 40];
 const CAM_NQ = (k) => [lerp(5.35, 5.4, k), Y + 1.45, lerp(-3.4, -3.75, k), 5.4, Y + 1.15, -5.6, 40];      // Q1 / Q2 abajo: Nico con el celular
 const CAM_P3 = (k) => [lerp(0.34, 0.3, k), 1.45, lerp(1.15, 0.85, k), 0.04, 1.22, RUB.z + 0.05, 44];
-const CAM_P4W = (k) => lerpV([0.2, 1.25, 3.55, 0.2, 1.1, 0.35, 54], [0.2, 1.3, 3.2, 0.2, 1.12, 0.35, 52], k);
+const CAM_P4W = (k) => lerpV([0.18, 1.25, 3.75, 0.18, 1.1, 0.35, 54], [0.18, 1.3, 3.45, 0.18, 1.12, 0.35, 52], k);
 const CAM_NOF = (k) => [NICO_OF.x - lerp(0.42, 0.36, k), 1.6, NICO_OF.z + lerp(2.45, 2.25, k), NICO_OF.x - 0.02, 1.62, NICO_OF.z, 40];
 const CAM_R5 = (k) => [lerp(0.5, 0.46, k), 1.25, lerp(2.95, 2.75, k), 0.34, 1.05, RUBP.z, 44];                 // P5 abajo: Rubén entre las pilas
 const CAM_Q2B = (k) => [lerp(0.42, 0.36, k), 1.42, lerp(0.75, 0.6, k), RUB.x - 0.05, 1.42, RUB.z + 0.05, 40];
@@ -1300,7 +1300,7 @@ const PLANOS = [
   ["Q2r", T.q2r, null],
   ["Q2b", T.q2b, [[T.q2b, ...CAM_Q2B(0)], [T.q2c, ...CAM_Q2B(1)]]],
   ["Q2c", T.q2c, null],
-  ["Q4", T.q4, [[T.q4, ...CAM_P4W(0.5)], [T.r5 + CORTE.r5, ...CAM_P4W(1)], [T.q4m, 0.42, 1.28, 2.55, 0.48, 1.02, 0.55, 46]]],   // (r1) en "doble", push-in a la pila de fajos
+  ["Q4", T.q4, [[T.q4, ...CAM_P4W(0.5)], [T.r5 + CORTE.r5, ...CAM_P4W(1)], [T.q4m, 0.42, 1.32, 2.85, 0.46, 1.12, 0.55, 46]]],   // (r1) en "doble", push-in a la pila de fajos
   ["Q4m", T.q4m, null],
   ["Q4n", T.q4n, [[T.q4n, ...CAM_NOF(0)], [T.q5, ...CAM_NOF(1)]]],
   ["Q5", T.q5, null],
@@ -1462,12 +1462,12 @@ const stkW = (ped, i) => { ped.updateMatrixWorld(true); return ped.userData.stk[
 function ponerPodio(t, pa, parte2) {
   PODIO.visible = CON_PODIO.has(pa);
   if (!PODIO.visible) return;
-  const t0 = parte2 ? T.crece2 : T.crece;
+  const t0 = (parte2 ? T.crece2 : T.crece) - 0.2;   // (r1) al corte ya hay dos cajas
   const enCrece = pa === "P4" || pa === "Q4";
-  ventas.forEach((c, i) => { const ti = t0 + 0.1 + i * 0.13; const u = enCrece ? sg(t, ti, ti + 0.18) : 1; c.visible = u > 0; c.position.y = PLINTO + CJA.h / 2 + i * (CJA.h + 0.003) + (1 - eo(u)) * 0.5; });
+  ventas.forEach((c, i) => { const ti = t0 + 0.1 + i * 0.1; const u = enCrece ? sg(t, ti, ti + 0.18) : 1; c.visible = u > 0; c.position.y = PLINTO + CJA.h / 2 + i * (CJA.h + 0.003) + (1 - eo(u)) * 0.5; });
   const nF = parte2 ? 11 : 5;
   fajos.forEach((f, i) => { const ti = t0 + 0.25 + i * (parte2 ? 0.07 : 0.1); const u = enCrece ? sg(t, ti, ti + 0.12) : 1; f.visible = i < nF && u > 0; f.position.y = PLINTO + FAJO.h / 2 + i * (FAJO.h + 0.002) + (1 - eo(u)) * 0.3; });
-  const tn = t0 + 0.25 + 5 * 0.13;
+  const tn = t0 + 0.25 + 5 * 0.1;
   const pv = enCrece ? bk(sg(t, tn, tn + 0.25)) : 1;
   numVentas.visible = pv > 0.02; numVentas.scale.setScalar(Math.max(0.02, pv)); placaRec.visible = numVentas.visible;
   const topeF = PLINTO + nF * (FAJO.h + 0.002);

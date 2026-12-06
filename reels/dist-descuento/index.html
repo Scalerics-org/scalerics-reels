@@ -22,15 +22,15 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="47.2334" data-width="1080" data-height="1920">
       <div id="precarga">Distribuidoras</div>
       <div id="fondo" class="clip" data-start="0" data-duration="47.2334" data-track-index="0"></div>
-      <div id="el-cartel" class="scene" style="z-index:1" data-composition-id="cartel" data-composition-src="compositions/cartel.html" data-start="21.2" data-duration="2.03" data-track-index="22" data-track-kind="graphics"></div>
+      <div id="el-cartel" class="scene" style="z-index:1" data-composition-id="cartel" data-composition-src="compositions/cartel.html" data-start="21.21" data-duration="2.03" data-track-index="22" data-track-kind="graphics"></div>
       <div id="capa3d" class="clip" data-start="0" data-duration="47.2334" data-track-index="1"><canvas id="tres" width="1080" height="1920"></canvas></div>
       <div id="el-s00-rubro" class="scene" style="z-index:3" data-composition-id="s00-rubro" data-composition-src="compositions/s00-rubro.html" data-start="0" data-duration="4.27" data-track-index="2" data-track-kind="graphics"></div>
       <div id="el-s01-chip" class="scene" style="z-index:3" data-composition-id="s01-chip" data-composition-src="compositions/s01-chip.html" data-start="0" data-duration="4.27" data-track-index="3" data-track-kind="graphics"></div>
       <div id="el-s04-chip" class="scene" style="z-index:3" data-composition-id="s04-chip" data-composition-src="compositions/s04-chip.html" data-start="9.83" data-duration="1.6" data-track-index="4" data-track-kind="graphics"></div>
-      <div id="el-s13-chip" class="scene" style="z-index:3" data-composition-id="s13-chip" data-composition-src="compositions/s13-chip.html" data-start="23.23" data-duration="1.5" data-track-index="5" data-track-kind="graphics"></div>
-      <div id="el-s16-chip" class="scene" style="z-index:3" data-composition-id="s16-chip" data-composition-src="compositions/s16-chip.html" data-start="34.86" data-duration="1.6" data-track-index="6" data-track-kind="graphics"></div>
-      <div id="el-s10-palabra" class="scene" style="z-index:3" data-composition-id="s10-palabra" data-composition-src="compositions/s10-palabra.html" data-start="44.29" data-duration="2.95" data-track-index="7" data-track-kind="graphics"></div>
-      <div id="el-s11-cierre" class="scene" style="z-index:3" data-composition-id="s11-cierre" data-composition-src="compositions/s11-cierre.html" data-start="45.51" data-duration="1.73" data-track-index="8" data-track-kind="graphics"></div>
+      <div id="el-s13-chip" class="scene" style="z-index:3" data-composition-id="s13-chip" data-composition-src="compositions/s13-chip.html" data-start="23.24" data-duration="1.5" data-track-index="5" data-track-kind="graphics"></div>
+      <div id="el-s16-chip" class="scene" style="z-index:3" data-composition-id="s16-chip" data-composition-src="compositions/s16-chip.html" data-start="34.87" data-duration="1.6" data-track-index="6" data-track-kind="graphics"></div>
+      <div id="el-s10-palabra" class="scene" style="z-index:3" data-composition-id="s10-palabra" data-composition-src="compositions/s10-palabra.html" data-start="44.3" data-duration="2.94" data-track-index="7" data-track-kind="graphics"></div>
+      <div id="el-s11-cierre" class="scene" style="z-index:3" data-composition-id="s11-cierre" data-composition-src="compositions/s11-cierre.html" data-start="45.52" data-duration="1.72" data-track-index="8" data-track-kind="graphics"></div>
       <audio id="mezcla" src="assets/audio/mezcla.wav" data-start="0" data-duration="47.2334" data-track-index="40" data-volume="1"></audio>
     </div>
     <script>
@@ -44,10 +44,10 @@
       const tl = gsap.timeline({ paused: true });
       tl.to("#fondo", { opacity: 1, duration: 47.2334 }, 0);
       // corte seco al cartel; la parte 2 entra por un iris que se abre desde el piso del depósito
-      tl.set("#capa3d", { opacity: 0 }, 21.2);
-      tl.set("#capa3d", { scale: 1, rotation: 0, opacity: 1, clipPath: "circle(0px at 540px 1440px)" }, 21.47);
-      tl.fromTo("#capa3d", { clipPath: "circle(90px at 540px 1440px)" }, { clipPath: "circle(1900px at 540px 1440px)", duration: 0.25, ease: "power1.in", immediateRender: false }, 22.97);
-      tl.set("#capa3d", { clipPath: "none" }, 23.21);
+      tl.set("#capa3d", { opacity: 0 }, 21.21);
+      tl.set("#capa3d", { scale: 1, rotation: 0, opacity: 1, clipPath: "circle(0px at 540px 1440px)" }, 21.48);
+      tl.fromTo("#capa3d", { clipPath: "circle(90px at 540px 1440px)" }, { clipPath: "circle(1900px at 540px 1440px)", duration: 0.25, ease: "power1.in", immediateRender: false }, 22.98);
+      tl.set("#capa3d", { clipPath: "none" }, 23.22);
       window.__timelines["main"] = tl;
     </script>
   </body>
