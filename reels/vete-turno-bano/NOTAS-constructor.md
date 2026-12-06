@@ -27,3 +27,17 @@ voz-resto mínimo 14,7 LU (pareado), 7,1 criterio viejo · máximo sin voz -31,0
   "Sábado, 10:40." / "¿Con qué mano?" / VETERINARIAS. Regenerar: desde la raíz, flock ... node herramientas/portada.mjs vete-turno-bano.
 - Defectos menores que quedan: el copo que cae en P5 y Q5 se ve como un disco blanco chato un instante antes de caer;
   en el plano de la nariz (P3) la cabeza de Bruno toca el borde izquierdo (primer plano de perfil, a propósito).
+
+## Ronda 1 de correcciones (revisión independiente)
+- Copo de "No sale." y de Q5: volumen sin escalar en Y, apoyado arriba del pelo (coronilla 0,065 / adelante 0,05),
+  0,45 s en cuadro antes del corte; push-in en P5b; burbuja de Q5c se va cuando cae el copo. Copos de pared movidos
+  para que no se confundan con el de la cabeza.
+- Celular del estante entero en P1/Q1 (K0/K0b), soporte girado (CEL_YAW -0,45) y P3n con la pantalla a la vista y la
+  nariz tocando el vidrio abajo. Cresta de Toto y de Mora con racimos de esferas; la torcida cae hacia atrás.
+- Q2b, Q3t (panel ≥ 60 % desde el arranque), Q5c (Mora entera) con cámaras nuevas. Toto fuera de cuadro en Q5b.
+- Guion: tablet solo con la cabecera hasta Q3t; "Más horarios"; "5 baños que se fueron" / "5 × $ 950 = $ 4.750
+  perdidos"; "te llama ella."; "Hoy tengo lugar."; sin "¿Cómo se llama?"/"Mora".
+- Duración: recortes de la lista + J-cut de i14 (0,3 s) + i14 con atempo 1,12 (original en partes/i14-orig.wav).
+  DUR 46,77 s · solución 50,2 % (54,7 % con el cartel) · cierre 2,96 s.
+- Sonido: chorro real CC0 (BigSoundBank #0171, fuentes.md) en Q2b; EQ de parlante en g5/g6; cama -1,2 dB.
+- Render r1: 24 min 21 s de captura; paso 10: 48 s. Final 46,77 s, -14,0 LUFS, pico -4,7 dBFS, máximo sin voz -31,5.
