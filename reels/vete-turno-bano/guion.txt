@@ -1,0 +1,42 @@
+[sin narrador Orus: el chiste va en burbujas y en la comedia física (Toto enjabonado que se sacude apenas Bruno saca una mano, "¿Con qué mano?", la nariz en la pantalla, el jabón en el techo); la solución va en la interfaz recreada (el chat del agente de IA con precio, horarios de hoy y el baño agendado, el panel "Hoy" en la tablet de la pared, el "Para vos" de Inés) · voces por archivo en partes/*.txt (partes/voces.md) · estimado ~44,6 s: parte 1 0-19,8 · cartel 19,8-21,9 · parte 2 21,9-41,4 · cierre 41,4-44,6 (parte 2 + cierre = 22,7 s, 51 %)]
+[parte 1 · el problema · la sala de baño de "Veterinaria Inés", sábado de mañana]
+[0-5,0 · P1 · cuadro 0: "VETERINARIAS" gigante arriba y el chip "Sábado, 10:40." · Toto en la bañera de acero, enjabonado, con una cresta de espuma en la cabeza · Bruno con delantal impermeable y los dos brazos metidos en la espuma hasta el codo · en el estante de al lado, el celular de la veterinaria YA vibrando, con la burbuja del mensaje: "Graciela · ¿Cuánto sale el baño? ¿Tenés turno hoy?"]
+BRUNO: Toto. No te muevas.
+[Bruno saca UNA mano de la espuma, despacio, hacia la toalla · Toto lo mira de reojo · pausa de 0,6 s · Toto se sacude: espuma a las paredes, al celular, a la cara de Bruno y al techo]
+BRUNO: Te moviste.
+[5,0-8,0 · P2 · Inés se asoma por la puerta del consultorio, con los guantes puestos y las manos en alto]
+INES: Bruno, ¿contestaste el celular?
+[contraplano: Bruno, con espuma en la cara, levanta los dos brazos enjabonados; Toto, con otra cresta]
+BRUNO: ¿Con qué mano?
+[Inés se mira los guantes · se va]
+[8,0-11,6 · P3 · montaje sin voz, un chip por golpe · "11:10." el celular en el estante: rótulo rojo apagado "Sin contestar: 1 → 4 → 7" · Bruno, sin soltar a Toto, estira el cuello y aprieta la pantalla con la nariz · inserto del chat de Pablo: "¿Tenés turno hoy para un baño?" 11:08 · sale enviado "jjjjjnnnn" 11:10 · contesta Pablo: "¿Eso es un sí?" · Bruno queda con espuma en la nariz]
+[11,6-16,4 · P4 · remate · chip "12:20." · Toto seco, esponjado, con moño verde · Bruno, por fin con las manos secas, escribe · inserto: "Hola, Graciela. El baño sale $ 950. Hoy tengo lugar." enviado 12:21 · llega un audio de Graciela con su avatar]
+GRACIELA (audio): Gracias, Bruno. Ya la bañé yo.
+[rótulo rojo apagado: "Sábado de mañana: 7 sin contestar · 5 baños que se fueron · 5 × $ 950 = $ 4.750 perdidos"]
+[16,4-19,8 · P5 · remate del remate · llega otro audio · la música baja]
+GRACIELA (audio): Una pregunta: ¿cómo saco el jabón del techo?
+[pausa de 0,6 s · Bruno levanta la vista, despacio · contrapicado: SU techo, con copos de espuma pegados alrededor de la lámpara]
+BRUNO: No sale.
+[un copo de espuma se despega y le cae en la cabeza · Toto, con moño, mueve la cola · stinger]
+NARRADOR: Un agente de IA más tarde.
+[cartel · 19,8-21,9 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un agente de IA" / "más tarde…" (nunca "Scalerics") · toma reusada de contable-consultas (Rasalgethi)]
+[parte 2 · la solución · el mismo sábado, 10:40]
+[21,9-26,6 · Q1 · el mismo encuadre del cuadro 0, chip "Sábado, 10:40." · Toto enjabonado con la cresta, Bruno con los dos brazos en la espuma · el celular vibra en el estante y se contesta solo; Bruno ni lo mira]
+BRUNO: Toto. No te muevas.
+[el mismo audio de P1 · inserto ≥ 60 %: chat genérico "Veterinaria Inés · agente de IA" · Graciela 10:40: "¿Cuánto sale el baño? ¿Tenés turno hoy?" · 10:40: "¡Hola, Graciela! El baño sale $ 950. Hoy tengo lugar:" botones 12:30 · 15:00 · Más horarios · rótulo "Contesta al instante, con tus precios y tus horarios"]
+[26,6-29,4 · Q2 · Graciela toca 12:30 · tarjeta verde "Agendado ✓ · Mora · Baño · Hoy 12:30" · vuelta a la bañera: Bruno enjuaga a Toto con el duchador, las dos manos en el perro; Toto quieto, la cresta se le va con el agua]
+BRUNO: No te moviste.
+[29,4-34,0 · Q3 · Inés se asoma por la puerta, el encuadre de P2, los guantes en alto]
+INES: Bruno, ¿contestaste el celular?
+[el mismo audio de P2 · Bruno levanta los dos brazos mojados, tranquilo]
+BRUNO: Con ninguna.
+[push-in a la tablet de la pared: "Hoy · agente de IA" · "Contestó: 7 ✓" · "Baños agendados: 5 ✓ · $ 4.750" · renglones "Graciela · Mora · 12:30 ✓" · "Pablo · Rocco · 15:00 ✓" · "Para vos: 1" titilando · rótulo "7 de 7 contestados"]
+[34,0-37,2 · Q4 · el celular de Inés, inserto ≥ 60 %: "Para vos · 1" · Silvia 11:02: "Luna no come desde ayer." · el agente 11:02: "Eso lo ve la Dra. Inés. Ya le avisé: te llama ella." · rótulo "Lo médico te lo pasa a vos" · Inés se saca un guante y toca "Llamar a Silvia"]
+INES: A Luna la llamo yo.
+[37,2-41,4 · Q5 · chip "12:30." · campanita · Toto sale seco y con moño verde · Mora, la cachorra negra, ya en la bañera con espuma blanca hasta las orejas, las dos manos de Bruno encima · Graciela en la puerta con la correa en la mano]
+GRACIELA: Casi la baño yo.
+[Mora se sacude: un copo de espuma sube al techo · Bruno ni parpadea]
+BRUNO: El techo lo pongo yo.
+[el copo le cae en la cabeza · Graciela se ríe]
+[cierre · 41,4-44,6 · Inés a cámara en la recepción, sin guantes, con Toto esponjado y de moño verde sentado en el mostrador y la tablet con "Contestó: 7 ✓" al lado · tarjeta "Comentá" / "AGENTE" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · línea chica "Un agente de IA que contesta y agenda por vos · scalerics.com"]
+INES: Comentá AGENTE y te mando cómo funciona para tu veterinaria.
