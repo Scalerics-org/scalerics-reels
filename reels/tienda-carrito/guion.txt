@@ -1,0 +1,39 @@
+[sin narrador Orus: el chiste va en burbujas (los 23 carritos llenos en el depósito, la llamada que corta la compra, el calendario del 26 con el 25 tachado y el remate "¿Para la del año que viene?", el remate del remate "Esos vuelven para Carnaval."); la solución va en la interfaz recreada (la tienda que pide nombre y WhatsApp en el primer paso, el mensaje automático con el carrito, el envío y "Terminar mi compra", "Pagado ✓", el panel de carritos recuperados) · voces por archivo en partes/*.txt (partes/voces.md) · estimado ~45,4 s: parte 1 0-21,0 · cartel 21,0-23,2 · parte 2 + cierre 23,2-45,4 (22,2 s, 49 %; con Q1 corto, 51 %)]
+[parte 1 · el problema · el depósito de "Casa Pao · Importados", diciembre]
+[0-4,2 · P1 · cuadro 0: "TIENDAS ONLINE" gigante arriba y el chip "Jueves 17, 9:00." · el depósito ocupado por 23 carritos de compra de rejilla llenos de cajas (freidoras, copas, regalos con moño verde), en filas, sin nadie · Paola en el medio con la tablet · Mica empuja uno]
+MICA: Pao, ¿y estos quiénes son?
+PAOLA: Ni idea. Llenaron el carrito y se fueron.
+[4,2-5,6 · P1i · inserto de la tablet: "Carritos abandonados: 23" · "Invitado · $ 4.380 · Freidora de aire, Set de 6 copas · se fue en: Envío" · "Invitado · $ 2.290" · "Invitado · $ 1.490" · rótulo rojo apagado "23 carritos · $ 61.400 · ni un nombre"]
+[5,6-11,0 · P2 · uno de los 23 · chip "Miércoles 16, 21:40." · el living de Graciela, en el sillón · inserto del celular: la tienda "Casa Pao", carrito "Freidora de aire $ 3.290 · Set de 6 copas $ 1.090 · Total $ 4.380 · Siguiente: Envío"]
+GRACIELA: La freidora para Susana, las copas para Marta… ¿y el envío cuánto sale?
+[entra la llamada: "Nieta" con los botones de atender · Graciela atiende y deja el celular boca abajo en el almohadón]
+GRACIELA: ¡Hola, mi amor!
+[11,0-11,8 · P2b · corte de continuidad: del celular boca abajo a uno de los carritos del depósito, el de la freidora y las copas, con su cartelito "Invitado · $ 4.380"]
+[11,8-17,6 · P3 · chip "26 de diciembre, 11:00." · remate · el depósito con los carritos todavía ahí · burbuja de audio de Graciela con su avatar]
+GRACIELA (audio): Pao, ¿cuánto salía el envío de la freidora? Es para Navidad.
+[Paola mira el calendario de la pared: DICIEMBRE, el 24 y el 25 tachados · pausa de ~0,6 s · la música baja · primer plano de Paola, seco]
+PAOLA: ¿Para la del año que viene?
+[17,6-21,0 · P4 · remate del remate · Mica apoyada en la fila de carritos]
+MICA: ¿Y estos veintidós?
+PAOLA: Esos vuelven para Carnaval.
+[Mica se sienta adentro de un carrito vacío · stinger]
+NARRADOR: Una automatización más tarde.
+[cartel · 21,0-23,2 · time card verde con manchas y burbujas: "Una automatización" / "más tarde…" (nunca "Scalerics") · toma reusada de contable-papeles (Rasalgethi)]
+[parte 2 · la solución · el mismo miércoles 16, 21:40]
+[23,2-26,6 · Q1 · el living de Graciela, el encuadre de P2 · inserto: la tienda pide primero "Tu nombre: Graciela" · "Tu WhatsApp, para avisarte del envío ✓" y después el carrito $ 4.380 · entra la llamada "Nieta" · el celular boca abajo · rótulo "Carrito guardado: Graciela"]
+GRACIELA: ¿Y el envío cuánto sale?
+GRACIELA: ¡Hola, mi amor!
+[26,6-31,0 · Q2 · chip "22:40." · el celular vibra en el almohadón; Graciela, ya colgada, lo da vuelta · inserto ≥ 60 %: chat genérico de "Casa Pao": "Graciela, te guardamos tu carrito:" · foto de la freidora y las copas · "$ 4.380 · Envío a Montevideo: $ 190 · llega el viernes 18" · botón verde "Terminar mi compra" → "Pagado ✓ · $ 4.570" · rótulo "Al rato le llega su carrito, solo, con el envío"]
+GRACIELA: ¡Justo! Eso iba a preguntar.
+[31,0-35,4 · Q3 · chip "Jueves 17, 9:00." · el depósito, el encuadre de P1 · el MISMO audio de P1 · tablet: "Carritos de la semana: 23 · Recuperados: 0 → 9 ✓ · $ 26.100" · "Graciela · $ 4.570 · Pagado ✓", "Lucía · $ 2.290 · Pagado ✓", "Rodrigo · $ 1.490 · Pagado ✓" · 9 carritos salen rodando y en la mesa de despacho quedan 9 cajas de regalo con moño · rótulo "Cada carrito, con nombre y su aviso"]
+MICA: Pao, ¿y estos quiénes son?
+PAOLA: Graciela, Lucía, Rodrigo… Y pagaron.
+[35,4-39,2 · Q4 · chip "Viernes 18." · el living de Graciela: la caja abierta con la freidora de aire y las copas · Graciela graba un audio · corte al depósito: Paola mira el calendario, el 18 marcado en verde]
+GRACIELA: ¡Pao, llegó! Y es para Navidad.
+PAOLA: De esta.
+[39,2-42,4 · Q5 · el depósito, el encuadre de P4 · quedan pocos carritos · tablet "Recuperados: 9 → 11 ✓"]
+MICA: ¿Y los de Carnaval?
+PAOLA: Volvieron hoy.
+[Mica se sienta en el carrito vacío y Paola lo empuja hacia la mesa de despacho]
+[cierre · 42,4-45,4 · Paola a cámara en la mesa de despacho con las cajas de regalo listas, la tablet con "Recuperados: 11 ✓" · tarjeta "Comentá" / "CARRITO" (recuadro verde) / "y te mando cómo funciona para tu tienda" · línea chica "Tu tienda online, con el carrito que vuelve solo · scalerics.com"]
+PAOLA: Comentá CARRITO y te mando cómo funciona para tu tienda.

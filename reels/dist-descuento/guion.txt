@@ -1,0 +1,44 @@
+[sin narrador Orus: el chiste va en burbujas y en objetos: stickers redondos rojos de descuento que Nico pega en cada pedido ("−10 %", "−15 %", "FLETE GRATIS") y dos pilas el 30 de noviembre (cajas = ventas, récord; fajos = ganancia, debajo de la marca de octubre); remate "Por eso hay que venderle más." y remate del remate "Con el quince."; la solución en la interfaz recreada (slider de descuento con el tope del vendedor, aprobación al celular de Rubén con el margen que queda y Aprobar / Rechazar / Contraoferta, panel por vendedor) · estimado ~46 s: parte 1 0-21,2 · cartel 21,2-23,3 · parte 2 23,3-42,7 · cierre 42,7-46,0]
+[parte 1 · el problema · noviembre en la Distribuidora Rubén]
+[0-4,3 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante y el chip "Noviembre." · pantalla partida: arriba Graciela en la rotisería mandando un audio; abajo Nico en el muelle, apoyado en el pedido de Graciela, con el rollo de stickers]
+GRACIELA: Nico, con un diez te lo cierro.
+NICO: Hecho. Para cerrarlo.
+[Nico pega un sticker rojo "−10 %" en la caja de adelante, sin mirar · pop]
+[4,3-8,5 · P2 · partida: arriba Héctor en la vereda de Súper Héctor; abajo Nico frente al pedido de Héctor]
+HECTOR: Graciela tiene diez. Yo, quince.
+NICO: Quince. Y el flete te lo regalo.
+[pega "−15 %" y "FLETE GRATIS" · pop, pop]
+[8,5-10,0 · P3 · la oficina vidriada: Rubén con el mate, el celular suena tres veces: "Pedido ✓ Rotisería Graciela $ 43.200 · Pedido ✓ Súper Héctor $ 61.200 · Pedido ✓ Autoservicio Norte $ 88.000" (sin descuentos a la vista)]
+RUBEN: Este Nico es un fenómeno.
+[10,0-13,4 · P4 · chip "30 de noviembre, 19:00." · en el escritorio crecen dos pilas: VENTAS (cajas, pasa la cabeza de Rubén: "$ 4.800.000 · RÉCORD") y GANANCIA (fajos, baja: "$ 333.700"; marca fantasma "Octubre: $ 615.000" bien arriba)]
+RUBEN: Nico. Vendimos más que nunca. Y ganamos menos.
+[13,4-15,0 · P4g · grúa por el vidrio sobre el depósito: cada pedido con su sticker rojo · rótulo (rojo apagado): "Descuentos de noviembre: $ 410.000 · Fletes regalados: 9"]
+[15,0-17,3 · P4h · inserto: "Súper Héctor · 60 cajas · $ 72.000 · Descuento 15 % · Flete gratis · Te queda: −$ 4.200"]
+RUBEN: Con Héctor perdemos en cada caja.
+[pausa ≥ 0,6 s · primer plano de Nico pensando, se ilumina]
+NICO: Por eso hay que venderle más.
+[19,0-21,2 · P5 · vibra el celular · partida: arriba Héctor en su vereda al teléfono; abajo Rubén, cara quieta, mira a Nico]
+HECTOR: Rubén, mandame lo mismo. Con el quince.
+[stinger · rótulo (rojo apagado): "El quince ya es su precio."]
+NARRADOR: Un sistema más tarde.
+[cartel · 21,2-23,3 · "Un sistema / más tarde…" (nunca "Scalerics") · audio reusado de ya-lo-cargo]
+[parte 2 · la solución · 23,3-42,7]
+[23,3-28,4 · Q1 · la partida de P1 (el mismo audio de Graciela) · Q1n: el celular de Nico: 40 cajas · $ 48.000 · slider de descuento a 10 % → ámbar "Tu tope: 5 %" → "Pedir aprobación a Rubén" → "Enviado ✓" · rótulo "Cada vendedor, con su tope"]
+GRACIELA: Nico, con un diez te lo cierro.
+NICO: Diez, si el jefe dice que sí.
+[Q1r: el celular de Rubén: "Aprobación de descuento · Rotisería Graciela · 10 % · margen 15 % → 5 % · Te queda: $ 2.400" · Aprobar / Rechazar / Contraoferta → Aprobar → "Aprobado ✓" · rótulo "Arriba del tope, decidís vos, con el margen a la vista"]
+[28,4-33,8 · Q2 · la partida de P2 (el mismo audio de Héctor) · Nico pone 15 % + flete gratis → a Rubén le llega en rojo: "Te queda: −$ 4.200"]
+HECTOR: Graciela tiene diez. Yo, quince.
+RUBEN: Quince, ni a mi madre.
+[toca Contraoferta: "8 % · Flete a cargo del cliente · Te queda: $ 5.040" → el celular de Héctor: "Contraoferta: 8 %" → "Aceptado ✓" · rótulo "Contraoferta en un toque"]
+[33,8-39,2 · Q4 · chip "30 de noviembre, 19:00." · las mismas dos pilas: cajas "$ 4.800.000" igual de alta; los fajos pasan la marca de octubre: "$ 660.500" en verde · el monitor: "Descuentos por vendedor · Nico 1,9 % · tope 5 % · Javi 0,9 % · Arriba del tope: 14 · Aprobados 9 · Contraoferta 4 · Rechazados 1 · Margen 13,8 %"]
+RUBEN: Nico. Vendimos lo mismo. Y ganamos casi el doble.
+[pausa ≥ 0,5 s · Nico, con el mismo gesto iluminado de P4n]
+NICO: Entonces vendamos menos.
+[Rubén lo mira con el mate, sin decir nada]
+[39,2-42,7 · Q5 · partida como P5 (el mismo audio de Héctor): arriba Héctor; abajo Rubén con el mate · inserto chico "Pedido Súper Héctor · Descuento 8 % (aprobado) ✓"]
+HECTOR: Rubén, mandame lo mismo. Con el quince.
+RUBEN: Con el ocho.
+HECTOR: Mandá.
+[cierre · 42,7-46,0 · Rubén a cámara en la oficina, atrás la pila de fajos y el depósito · tarjeta "Comentá DESCUENTO y te mando cómo funciona para tu distribuidora" · línea chica "Cada descuento, con tope y con tu ok · scalerics.com"]
+RUBEN: Comentá DESCUENTO y te mando cómo funciona para tu distribuidora.
