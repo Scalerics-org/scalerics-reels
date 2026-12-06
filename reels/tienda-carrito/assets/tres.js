@@ -430,10 +430,10 @@ const cartel = new THREE.Group(); carroGra.add(cartel); cartel.position.set(0.0,
 const carroVacio = CARRO_BASE.clone(); DEP.add(carroVacio);
 // las cajitas de regalo que aparecen en la mesa (Q3): 9, una por carrito recuperado
 const REGALOS_MESA = [];
-{ semilla = 88; for (let i = 0; i < 9; i++) { const c = crearCajita(1.15 + az() * 0.2); c.position.set(-0.62 + (i % 5) * 0.31 + (az() - 0.5) * 0.04, TOP + Math.floor(i / 5) * 0.0, MZ + (i < 5 ? 0.17 : -0.17) + (az() - 0.5) * 0.04); c.rotation.y = (az() - 0.5) * 0.5; DEP.add(c); REGALOS_MESA.push(c); } }
+{ semilla = 88; for (let i = 0; i < 9; i++) { const c = crearCajita(1.0 + az() * 0.12); c.position.set(-0.31 + (i % 3) * 0.31 + (az() - 0.5) * 0.03, TOP, MZ - 0.27 + Math.floor(i / 3) * 0.27 + (az() - 0.5) * 0.03); c.rotation.y = (az() - 0.5) * 0.5; DEP.add(c); REGALOS_MESA.push(c); } }
 // los que se van en Q3 (9) y en Q5 (2 más): índices de los instanciados
-const SE_VAN = [15, 1, 3, 17, 6, 19, -1, 9, 21], VUELVEN = [4, 18];   // -1 = el carrito de Graciela (en el pasillo)
-const SAL_DUR = 1.2, SAL_PASO = 0.36;
+const SE_VAN = [15, 1, 3, 17, 16, 6, 19, -1, 4], VUELVEN = [7, 18];   // -1 = el carrito de Graciela (en el pasillo)
+const SAL_DUR = 1.2, SAL_PASO = 0.3;
 // la salida rodando: a la mitad del pasillo (x = 0,1), gira la trompa hacia cámara y se va por abajo del cuadro
 function salida(x0, z0, ry0, u) {
   if (u <= 0) return [x0, z0, ry0];
@@ -892,9 +892,9 @@ const PA = { x: 0.52, z: -0.78, giro: -0.4 };      // Paola a la derecha del pas
 const PQ3 = { x: 0.4, z: -0.98, giro: -0.12 };     // Paola al fondo del pasillo (Q3)
 const MQ = { x: -0.2, z: -0.98, giro: 0.15 };      // Mica al fondo del pasillo (Q3)
 const PP3 = { x: 0.35, z: -0.72, giro: -0.22 };    // Paola junto al pilar del calendario (P3, Q4b)
-const PB4 = { x: 0.56, z: 0.22, giro: -0.42 };     // Paola al costado del carrito vacío (P4, Q5)
+const PB4 = { x: -0.22, z: 0.18, giro: 0.4 };     // Paola al costado del carrito vacío (P4, Q5)
 const PC = { x: 0.12, z: -0.68, giro: 0.0 };       // Paola en el cierre, delante de la mesa
-const CV = { x: -0.02, z: 0.62 };                  // el carrito vacío en el pasillo (P4, Q5)
+const CV = { x: 0.3, z: 0.62 };                  // el carrito vacío en el pasillo (P4, Q5)
 const GS = { x: LX - 0.42, z: -0.42 };             // Graciela en el sillón
 const carroGraZ = (t) => lerp(-1.15, -0.4, eio(sg(t, 0.0, T.p1i - 0.15)));
 const GRA_Q3 = { x: -0.12, z: -0.2 };              // el carrito de Graciela estacionado en el pasillo (Q3)
@@ -902,18 +902,19 @@ const GRA_Q3 = { x: -0.12, z: -0.2 };              // el carrito de Graciela est
 // ================= CÁMARA =================
 // PLANOS: [nombre, desde, claves | null]; cada clave [t, px, py, pz, mx, my, mz, fov]. Entre planos, corte; dentro de un
 // plano, Catmull-Rom continua. Los null (insertos de pantallas) se arman en renderAt.
-const CAM_P1 = (k) => [lerp(-0.32, -0.24, k), lerp(1.95, 1.9, k), lerp(3.15, 2.9, k), 0.15, 1.08, -0.7, 48];
+const CAM_P1 = (k) => [lerp(-0.32, -0.24, k), lerp(1.82, 1.78, k), lerp(3.15, 2.9, k), 0.15, 1.36, -0.7, 48];
 const CAM_Q3 = (k) => [lerp(0.1, 0.1, k), 1.58, lerp(1.1, 0.98, k), 0.1, 1.26, -1.0, 46];
 const CAM_Q3W = (k) => [0.12, lerp(2.35, 2.28, k), lerp(4.4, 4.25, k), 0.08, 1.05, -0.4, 50];
 const CAM_LIV = (k) => [LX + lerp(0.62, 0.5, k), 1.32, lerp(2.25, 2.05, k), GS.x + 0.1, 0.92, GS.z, 46];
 const CAM_LIV2 = (k) => [LX + lerp(0.25, 0.22, k), 1.36, lerp(2.3, 2.2, k), GS.x + 0.02, 1.08, GS.z, 46];
-const CAM_LIVQ4 = (k) => [LX + lerp(0.42, 0.38, k), lerp(1.36, 1.33, k), lerp(2.8, 2.65, k), LX - 0.08, 0.86, -0.1, 48];
-const CAM_TAG = (k) => [lerp(-0.1, -0.12, k), lerp(1.3, 1.28, k), lerp(-1.25, -1.32, k), -0.12, 0.9, -0.2, 40];
+const CAM_LIVQ4 = (k) => [LX + lerp(0.36, 0.32, k), lerp(1.45, 1.42, k), lerp(2.85, 2.7, k), LX - 0.02, 0.98, -0.1, 48];
+const CAM_TAG = (k) => [lerp(-0.1, -0.12, k), lerp(1.58, 1.55, k), lerp(-1.55, -1.62, k), -0.12, 0.78, -0.4, 40];
 const CAM_P3 = (k) => [lerp(-0.12, -0.08, k), 1.55, lerp(2.3, 2.15, k), 0.72, 1.25, -0.95, 46];
 const CAM_P3C = (k) => [lerp(0.25, 0.27, k), 1.5, lerp(1.3, 1.22, k), PP3.x, 1.38, PP3.z, 38];
-const CAM_P4 = (k) => [lerp(0.82, 0.74, k), 1.75, lerp(3.55, 3.35, k), 0.12, 1.05, 0.45, 46];
-const CAM_P4S = (k) => [lerp(0.62, 0.56, k), 1.55, lerp(3.0, 2.88, k), 0.14, 1.2, 0.72, 44];
-const CAM_MESA = (k) => [lerp(0.08, 0.05, k), lerp(1.42, 1.38, k), lerp(-0.28, -0.38, k), 0.0, 0.92, MZ, 44];
+const CAM_P4 = (k) => [lerp(0.25, 0.2, k), 1.72, lerp(3.75, 3.55, k), 0.08, 1.1, 0.45, 46];
+const CAM_P4S = (k) => [lerp(0.12, 0.1, k), 1.62, lerp(3.5, 3.38, k), 0.06, 1.2, 0.6, 44];
+const CAM_Q5P = (k) => [lerp(1.35, 1.3, k), 1.72, lerp(2.75, 2.6, k), 0.2, 1.0, 0.2, 46];
+const CAM_MESA = (k) => [lerp(0.06, 0.04, k), lerp(1.78, 1.72, k), lerp(MZ + 1.95, MZ + 1.8, k), 0.0, 0.9, MZ, 44];
 const CAM_C = (k) => [lerp(0.12, 0.13, k), 1.5, lerp(1.35, 1.25, k), 0.12, 1.18, -0.75, 44];
 const PLANOS = [
   ["P1", 0, [[0, ...CAM_P1(0)], [T.p1i, ...CAM_P1(1)]]],
@@ -940,7 +941,7 @@ const PLANOS = [
   ["Q4b", T.q4b, [[T.q4b, ...CAM_P3(0.4)], [T.q5, ...CAM_P3(1)]]],
   ["Q5", T.q5, [[T.q5, ...CAM_P4S(0)], [T.q5i, ...CAM_P4S(1)]]],
   ["Q5i", T.q5i, null],     // la tablet: Recuperados 9 → 11 de 23
-  ["Q5p", T.q5p, [[T.q5p, ...CAM_P4(0)], [T.qc, ...CAM_P4(1)]]],
+  ["Q5p", T.q5p, [[T.q5p, ...CAM_Q5P(0)], [T.qc, ...CAM_Q5P(1)]]],
   ["QC", T.qc, [[T.qc, ...CAM_C(0)], [DUR, ...CAM_C(1)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.3) { console.error(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); } }
@@ -1076,8 +1077,8 @@ function poseMica(t) {
   if (t < P2) {
     // P4: parada al costado del carrito vacío; "¿Y estos veintidós?" mirando los carritos · P4s: ya sentada en la trompa
     if (t < T.sube) {
-      Object.assign(pr, { x: CV.x - 0.38, z: CV.z + 0.42, giro: 0.35 });
-      pr.cabeza = { giro: -0.5, asiente: 0.05, ladea: 0.04 }; pr.ojos = { abiertos: 1, x: -0.4, y: 0, feliz: 0 }; pr.cejas = { alto: 0.55, ang: 0.35 };
+      Object.assign(pr, { x: CV.x + 0.05, z: CV.z + 0.78, giro: -0.2 });
+      pr.cabeza = { giro: 0.55, asiente: 0.05, ladea: 0.04 }; pr.ojos = { abiertos: 1, x: 0.4, y: 0, feliz: 0 }; pr.cejas = { alto: 0.55, ang: 0.35 };
       if (t >= T.pa4 - 0.1) { const m = mirar(pr.x, pr.z, pr.giro, V3(PB4.x, 1.45, PB4.z)); Object.assign(pr, m); pr.ojos = { ...m.ojos, abiertos: 1 }; }
     } else {
       Object.assign(pr, MICA_SENT(CV.z)); pr.manoI = [0.28, 0.0, 0.05]; pr.manoD = [-0.28, 0.0, 0.05];
@@ -1237,6 +1238,7 @@ function renderAt(tIn) {
   if (pa === "Q1i") { inserto(celG, CEL_H, P2, T.q1c, 0.8, 0.028); graciela.raiz.visible = false; }
   if (pa === "Q2i") { inserto(celG, CEL_H, T.q2i, T.q3, 0.8, 0.028); graciela.raiz.visible = false; }
   if (pa === "Q3i" || pa === "Q5i") { inserto(tabP, TAB_H, pa === "Q3i" ? T.q3i : T.q5i, pa === "Q3i" ? T.q3m : T.q5p, 0.62, 0.012); paola.raiz.visible = mica.raiz.visible = false; }
+  if (pa === "Q3i" || pa === "Q5i") carroGra.visible = carroVacio.visible = false;
   if (pa === "Q3m") { paola.raiz.visible = mica.raiz.visible = false; tabP.visible = false; }
   if (pa === "portada") {
     // Mica de frente en el pasillo, entre las filas de carritos llenos, con cara de "¿y estos quiénes son?"; Paola afuera
@@ -1278,7 +1280,7 @@ function tarjetas(t, pa) {
   if (pa === "P4" && t >= T.mi2 - 0.04 && t < T.pa4 - 0.05) hablar(GL.mi2, mica, ent(T.mi2 - 0.04), 1, 0, 260);
   if ((pa === "P4" || pa === "P4s") && t >= T.pa4 - 0.05) hablar(GL.pa4, paola, ent(T.pa4 - 0.05), 1, 60, 260);
   // ---- parte 2 ----
-  if (pa === "Q1i") { if (t >= T.g1c - 0.04 && t < T.llamadaB) ponerGlobo(GL.g1c, 540, 150, ent(T.g1c - 0.04), null, 1); if (t >= P2 + 0.9 && t < T.llamadaB) ponerGlobo(ROT.guard, 540, 1770, ent(P2 + 0.9), null, 2); }
+  if (pa === "Q1i") { if (t >= T.g1c - 0.04 && t < T.llamadaB) ponerGlobo(GL.g1c, 540, 150, ent(T.g1c - 0.04), null, 1); if (t >= P2 + 0.9 && t < T.llamadaB) ponerGlobo(ROT.guard, 540, 1815, ent(P2 + 0.9), null, 2); }
   if (pa === "Q1c" && t >= T.g2b - 0.04) hablar(GL.g2b, graciela, ent(T.g2b - 0.04), 1, 0, 300);
   if (pa === "Q2i") { if (t >= T.g4 - 0.04) ponerGlobo(GL.g4, 540, 150, ent(T.g4 - 0.04), null, 1); if (t >= T.msg + 0.3 && t < T.toca) ponerGlobo(ROT.llega, 540, 1770, ent(T.msg + 0.3), null, 2); }
   if (pa === "Q3") {

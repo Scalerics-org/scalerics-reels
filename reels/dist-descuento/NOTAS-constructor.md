@@ -63,3 +63,11 @@ como cerrados al pensar; números de ventas cortados en el cierre (ocultos en C)
 - Héctor y Graciela con el celular en la oreja (no en la boca como audio): se lee como llamada.
 - El sticker "FLETE GRATIS" queda en parte detrás de la mano de Nico durante el gesto.
 - Voces no escuchadas (ver arriba).
+
+## Render y portada (06-12)
+Render 22 min 39 s (SwiftShader, 2 workers; antes esperó ~20 min el candado y un primer intento se cortó al 48 % por el
+límite de la tarea de fondo). `paso10.sh` → renders/dist-descuento-final.mp4: -14,0 LUFS, TP -2,8 dBTP. Cuadros del
+final cada 0,5 s en renders/fin (h1.png, h2.png): sin cortes negros ni objetos fuera de lugar en la primera pasada.
+Portada: fondo limpio a 13,6 s (P4, Rubén entre la pila de RÉCORD y los fajos con la marca de octubre) en
+portada-src/fondo-limpio.png; portada.png con "30 de noviembre. / ¿Ganamos menos?" y sello DISTRIBUIDORAS. Queda floja: el
+texto tapa la pila de fajos y el "$ 333.700" (se ven Rubén, RÉCORD y "Octubre: $ 615.000").
