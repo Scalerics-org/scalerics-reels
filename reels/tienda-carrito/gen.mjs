@@ -323,7 +323,7 @@ s("sfx/whoosh-short.mp3", T.q2 - 0.06, 0, { techo: -46 });
 noti(T.q2 + 0.25, -37);
 s("sfx/whoosh-short.mp3", T.q2i - 0.05, 0, { techo: -48 }); pop(T.msg + 0.05, -40); pop(T.msg + 0.35, -42);
 voz("g4", T.g4, -1);
-toque(T.toca - 0.04, -42); ding(T.pagado, -43);
+toque(T.toca - 0.04, -42); ding(T.pagado + 0.08, -47);
 // Q3 · jueves: los carritos que se van (rueditas, whoosh, pop por cada uno), el contador, las cajitas en la mesa
 s("sfx/whoosh-short.mp3", T.q3 - 0.06, 0, { techo: -46 });
 voz("mi1", T.mi1b, -1);

@@ -1,0 +1,72 @@
+# tienda-carrito · notas del constructor (06-12)
+
+Proyecto con la forma de tienda-paysandu: todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/*.html,
+index.html, assets/audio/mezcla.wav). La escena 3D entera está en `assets/tres.js`: se reusaron de tienda-paysandu el
+depósito de Casa Pao (piso, paredes, franja, pared de cajas, estantería, mesa de despacho), el living de Graciela, Paola,
+Mica y Graciela, el celular, las tarjetas pegadas a la cámara (globos, rótulos), la cámara por planos y las utilidades de
+pose. Se sacaron el mapa, el reloj, el carro, la impresora, la mochila, la lámpara luna, las etiquetas y el marcador.
+
+## Objetos nuevos (assets/tres.js)
+- **Carrito de compra** (`crearCarrito`): canasto de rejilla con la trompa más ancha arriba (planos con textura de alambre
+  y alphaTest, `quad` con UV por celda de 6,2 cm), marco de tubos, chasis con bandeja, 4 rueditas con horquilla, manija y
+  paragolpes verde de marca. Se fusiona una vez y se instancia (`InstancedMesh` por material): **22 instanciados + el de
+  Graciela** (`carroGra`, con la caja de la freidora, la de copas, un regalo y el cartelito "Invitado · $ 4.380") + el
+  carrito vacío de Mica (`carroVacio`). Contenido de cada uno con semilla (cajas de freidora, de copas y regalos, también
+  instanciadas). `ponerCarritos` mueve/encoge instancias: en Q3 se van 9 (salto + encogen, escalonados), en Q5 2 más.
+- Cajas "FREIDORA DE AIRE" y "SET DE 6 COPAS" (texturas canvas), regalos kraft con cinta verde.
+- **Calendario de pared** en el pilar (canvas: DICIEMBRE 2026, el 1 en martes; "p1" = 24 y 25 tachados y el 26 con
+  círculo, "q4" = el 18 en verde). **Guirnalda** verde con bolitas crema debajo de la franja.
+- **Freidora de aire** (la de tienda-tenes-stock) en la mesita del living con la caja abierta y la caja de copas (Q4).
+- **Tablet de mano** de Paola (vertical, `crearCelular` 0,20 × 0,28): Carritos abandonados 23 / Recuperados 0 → 9 → 11.
+- Pantallas del celular de Graciela: carrito, llamada entrante "Nieta", paso 1 (nombre + WhatsApp ✓), mensaje "te
+  guardamos tu carrito" con "Terminar mi compra", Pagado ✓ $ 4.570, grabando audio.
+
+## Comandos (desde reels/tienda-carrito)
+```
+TOMAS="a b c" bash partes/reintentar.sh        # tomas Gemini (partes/lineas.tsv)
+bash partes/medir-tomas.sh                      # recorta silencios a partes/rec/ y mide duración + "oyó:"
+bash partes/procesar.sh                         # assets/voice/ desde las tomas elegidas
+node gen.mjs                                    # todo; SINAUDIO=1 sin mezcla; MEDIR=1 stems; LIMPIO=1 / VER=portada
+python3 medir.py                                # voz contra resto por tramos de 0,5 s (después de MEDIR=1)
+./snap.sh "t1,t2,…" nombre   ·   ./pv.sh "t1,t2,…" nombre (solo 3D)
+bash paso10.sh                                  # paso 10 → renders/tienda-carrito-final.mp4
+```
+
+## Voces (partes/procesar.sh) · Paola Aoede · Mica Zephyr · Graciela Gacrux · cartel Rasalgethi (toma de contable-papeles)
+Elegidas por STT y duración (no se escucharon): mi1 01-mica-b · pa2 02-paola-b (hueco) · g1 03-graciela-c (hueco, atempo
+1,1) · g1c = la cola de 03-graciela-c desde 3,66 s · g2 04-graciela-c · g3 05-graciela-c (filtro de chat) · pa3
+06-paola-a · mi2 07-mica-c · pa4 08-paola-b · g4 09-graciela-a (hueco) · pa5 10-paola-a (3 huecos) · g5 11-graciela-b
+(el STT no oye "Pao") · pa6 12-paola-c · mi3 13-mica-c (STT "Hilos de carnaval") · pa7 14-paola-c · pa8 15-paola-b
+(atempo 1,13). Para escuchar: "Ni idea" (el STT oye "idea"), "Pao, llegó", "¿Y los de Carnaval?".
+
+## Tiempos (gen.mjs) · 47,5 s
+- parte 1 0-20,15: P1 0 (cuadro 0) · P1i 2,77 tablet · P2 4,27 living · P2i 5,02 carrito en el celular · llamada 8,78 ·
+  P2c 9,28 "¡Hola, mi amor!" · P2b 10,68 cartelito · P3 11,43 (26 de diciembre) · P3i 14,10 calendario · P3c 15,15
+  ("¿Para la del año que viene?" en 15,30; 0,6 s de silencio antes) · P4 17,09 · Mica se sube 19,60
+- cartel 20,15-22,45
+- parte 2 + cierre 22,45-47,5 (25,05 s, 53 %): Q1i 22,45 · llamada 24,69 · Q1c 25,14 · Q2 26,54 (22:40) · Q2i 27,24 ·
+  Terminar 30,76 · Pagado 30,91 · Q3 31,61 · se van 32,82 · Q3i 34,51 (contador) · Q3m 36,51 cajitas · Q4 37,76 · Q4b
+  40,30 "De esta." · Q5 41,70 · empuja 43,86 · QC 44,46 (3,04 s)
+
+## Sonido
+Mezcla -14 LUFS, pico -4,7 dBTP. Voz contra resto: mínimo 5,8 LU en el tramo 31,0 (es la cola de "¡Justo! Eso iba a
+preguntar." en la ventana de 400 ms, con la música de fondo); el resto ≥ 6. Sin voz: máximo -32,5. Sumados bsb-ring
+(dist-camion) y bsb-rueditas (dist-armado), ya acreditados en fuentes.md.
+La mezcla final se cambió (dings y papel más bajos) DESPUÉS de lanzar el render: el MP4 final lleva el audio de la
+mezcla nueva remuxada sobre el video del render (ver abajo).
+
+## Pasadas de snapshots
+- Pasada 1 (capa 3D): P1 con Paola tapando todo y Mica chiquita → Paola más atrás y cámara más lejos; P3 y P3c demasiado
+  cerca (cara cortada, globo sin lugar) → cámaras más abiertas; P4 con Mica cortada en el borde → Mica a la izquierda del
+  carrito y cámara 3/4 desde la derecha, más lejos; Q3m con la cámara dentro de la cabeza de Mica → se esconden los
+  personajes y la cámara sube; el celular de Graciela no se veía en la oreja → va en la mano.
+- Pasada 2 (todo, 34 cuadros): globos de Mica/Paola tapados por el chip "Jueves 17, 9:00." → globos más abajo y cámara de
+  P1 apuntando más alto (los personajes bajan en el cuadro); el globo de audio de P3 pisaba el chip → más abajo.
+- check: 0 errores.
+
+## Lo que sé que quedó flojo
+- Mica en P1/Q3 queda chica al fondo y el globo de "¿y estos quiénes son?" tapa parte de su cabeza.
+- En P4/Q5 Paola queda detrás de Mica (se ve su cabeza al costado); el empujón final es corto (0,7 s).
+- Q3m (las 9 cajitas en la mesa) es un plano correcto pero chato.
+- La tablet en el cierre queda debajo de la tarjeta CARRITO (no se lee "Recuperados 11" ahí; sí en Q5).
+- Las tomas se eligieron por STT, sin escuchar.
