@@ -71,7 +71,7 @@ const P2 = r2(P1 + Math.max(2.0, NAR0 + LEN.nar + 0.02));
 T.q1 = P2; T.g1b = r2(P2 + 0.08);
 T.q1n = r2(T.g1b + 1.25); T.n4 = r2(fin("g1b") + 0.32); T.sl0 = r2(T.n4 - 0.1); T.sl1 = r2(T.n4 + 0.6);   // (r1) el audio de Graciela sigue sobre el celular de Nico
 T.toca1 = r2(Math.max(T.sl1 + 0.15, fin("n4") - 0.25)); T.env1 = r2(T.toca1 + 0.22); T.rotTope = r2(T.q1n + 0.1);
-T.q1r = r2(T.env1 + 0.6);   // (r3) "Enviado" a la vista 0,6 s T.toca2 = r2(T.q1r + 0.45); T.ok2 = r2(T.toca2 + 0.22); T.rotDecides = r2(T.q1r + 0.05);
+T.q1r = r2(T.env1 + 0.6); T.toca2 = r2(T.q1r + 0.45); T.ok2 = r2(T.toca2 + 0.22); T.rotDecides = r2(T.q1r + 0.05);   // (r3) q1r: "Enviado" a la vista 0,6 s
 T.q2 = r2(T.ok2 + 0.38);
 // Q2 · la partida de P2 (el mismo audio de Héctor) · Q2r el celular de Rubén en rojo (15 % + flete: −$ 4.200) · Q2b Rubén
 // en la oficina: "Quince, ni a mi madre." · Q2c el celular: Contraoferta 8 % → Enviar → Aceptado ✓
@@ -350,7 +350,7 @@ whoosh(T.q2 - 0.03, -46); calle(T.q2, T.q2r, -48); deposito(T.q2, T.q2r, -49);
 voz("h1", T.h1b, -1);
 whoosh(T.q2r - 0.03, -46); s("sfx/glitch-1.mp3", T.q2r + 0.1, 0, { techo: -42, dur: 0.3, fin: 0.08 }); oficina(T.q2r, T.q4, -50);
 whoosh(T.q2b - 0.03, -48); voz("r4", T.r4, -1);
-whoosh(T.q2c - 0.03, -46); s("sfx/whoosh-short.mp3", T.hoja3, 0, { techo: -48, vel: 1.2 }); toque(T.toca3); toque(T.env3); noti(T.ok3, -42); pop(T.rotContra, -45);
+whoosh(T.q2c - 0.03, -46); s("sfx/whoosh-short.mp3", T.hoja3, 0, { techo: -48, vel: 1.2 }); toque(T.toca3, -44); toque(T.env3, -43); noti(T.ok3, -44.5); pop(T.rotContra, -45);
 // Q4: las pilas (los fajos crecen y pasan la marca), el panel, Nico
 whoosh(T.q4 - 0.03, -46); oficina(T.q4, T.q5, -50);
 for (let i = 0; i < 10; i++) s("sfx/k-tick-1.wav", T.crece2 + 0.15 + i * 0.07, 0, { techo: -47, vel: 0.8 + (i % 3) * 0.08 });

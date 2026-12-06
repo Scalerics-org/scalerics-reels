@@ -439,7 +439,7 @@ const cartelM = new THREE.MeshStandardMaterial({ map: cartelT, roughness: 0.7 })
 const carroVacio = CARRO_BASE.clone(); DEP.add(carroVacio);
 // las cajitas de regalo que aparecen en la mesa (Q3): 9, una por carrito recuperado
 const REGALOS_MESA = [];
-{ semilla = 88; for (let i = 0; i < 9; i++) { const c = crearCajita(0.95); c.position.set(-0.25 + (i % 3) * 0.25 + (az() - 0.5) * 0.02, TOP + Math.floor(i / 3) * 0.155, MZ + 0.1 + (az() - 0.5) * 0.02); c.rotation.y = (az() - 0.5) * 0.5; DEP.add(c); REGALOS_MESA.push(c); } }
+{ semilla = 88; for (let i = 0; i < 9; i++) { const c = crearCajita(0.95); c.position.set(-0.26 + (i % 3) * 0.26 + (az() - 0.5) * 0.02, TOP + Math.floor(i / 3) * 0.147, MZ + 0.1 + (az() - 0.5) * 0.02); c.rotation.y = (az() - 0.5) * 0.7; DEP.add(c); REGALOS_MESA.push(c); } }
 // los que se van en Q3 (9) y en Q5 (2 más): índices de los instanciados
 const SE_VAN = [-1, 15, 1, 3, 17, 16, 6, 19, 4], VUELVEN = [7, 18];   // -1 = el carrito de Graciela (en el pasillo)
 const SAL_DUR = 1.0, SAL_PASO = 0.4;
@@ -544,6 +544,7 @@ const PAT_G = graciela.cabeza.children.filter((o) => o.isMesh && Math.abs(o.scal
 // (r2) el puente de los anteojos venía corrido 3,5 cm hacia un lente y se veía como una barra dentro del lente derecho: centrado
 graciela.cabeza.children.filter((o) => o.isMesh && Math.abs(o.scale.y - 0.07) < 0.005 && Math.abs(o.scale.x - 0.011) < 0.002).forEach((o) => { o.visible = false; });   // (r2 b) ni centrado entraba: afuera, quedan los dos aros
 // el cúter navy colgado del bolsillo del chaleco de Mica (sin hoja)
+mica.cuerpo.children.forEach((o) => { if (o.isMesh && o.geometry && o.geometry.type === "TorusGeometry" && Math.abs((o.geometry.parameters.radius || 0) - 0.075) < 0.001) o.scale.multiplyScalar(1.12); });
 mica.cuerpo.children.forEach((o) => { if (o.isMesh && o.geometry && o.geometry.type === "LatheGeometry" && o.material.color && o.material.color.getHex() === MARCA.cr2) { o.scale.x *= 1.035; o.scale.z *= 1.035; } });
 const TODOS = [paola, mica, graciela];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
@@ -1119,10 +1120,10 @@ function poseGraciela(t) {
   pr.cabeza = { giro: 0.0, asiente: 0.28, ladea: 0.06 }; pr.ojos = { abiertos: 1, x: 0, y: -0.6, feliz: 0.25 }; pr.cejas = { alto: 0.35, ang: 0.25 }; pr.boca = { sonrisa: 0.45, abierta: 0, ancho: 1 };
   const enLlamada = (t >= T.p2c && t < T.p3) || (t >= T.q1c && t < T.q2);
   if (enLlamada) { pr.graba = 1; Object.assign(pr, CARA.feliz); pr.cabeza = { giro: 0.05, asiente: 0.12, ladea: -0.08 }; pr.ojos = { abiertos: 0.95, x: 0, y: -0.25, feliz: 0.6 }; pr.boca = { sonrisa: 0.85, abierta: 0, ancho: 1.1 }; pr.cejas = { alto: 0.6, ang: 0.35 }; }
-  if (t >= T.q2 && t < T.q3) { pr.cejas = { alto: 0.55, ang: 0.4 }; if (t >= T.g4 - 0.1) { pr.boca.sonrisa = 0.85; pr.ojos.feliz = 0.5; } }
+  if (t >= T.q2 && t < T.q3) { pr.cejas = { alto: 0.75, ang: 0.5, asim: 0 }; pr.ojos.feliz = 0.2; if (t >= T.g4 - 0.1) { pr.boca.sonrisa = 0.9; pr.ojos.feliz = 0.3; } }
   if (t >= T.q4) {
     // Q4: con la freidora en la mesita, graba el audio con el celular delante de la boca
-    pr.graba = 1; Object.assign(pr, CARA.feliz); pr.cabeza = { giro: 0.0, asiente: 0.12, ladea: 0.06 }; pr.ojos = { abiertos: 1, x: 0, y: -0.3, feliz: 0.5 }; pr.cejas = { alto: 0.55, ang: 0.35 }; pr.boca = { sonrisa: 0.75, abierta: 0, ancho: 1.08 };
+    pr.graba = 1; Object.assign(pr, CARA.feliz); pr.cabeza = { giro: 0.0, asiente: 0.12, ladea: 0.06 }; pr.ojos = { abiertos: 1, x: 0, y: -0.3, feliz: 0.3 }; pr.cejas = { alto: 0.75, ang: 0.5, asim: 0 }; pr.boca = { sonrisa: 0.85, abierta: 0, ancho: 1.08 };
   }
   bocaVoz(pr, t, T.g1, ENV.g1, 0.6); bocaVoz(pr, t, T.g2, ENV.g2, 0.65); bocaVoz(pr, t, T.g1c, ENV.g1c, 0.6); bocaVoz(pr, t, T.g2b, ENV.g2, 0.65);
   bocaVoz(pr, t, T.g4, ENV.g4, 0.6); bocaVoz(pr, t, T.g5, ENV.g5, 0.6);
@@ -1183,7 +1184,7 @@ function renderAt(tIn) {
     (i) => {
       if (!parte2 || pa === "portada") return [0, 0];
       const k = SE_VAN.indexOf(i);
-      if (k >= 0) { const [x0, z0, ry0] = LUGARES[i], u = sg(t, t0Sal(k), t0Sal(k) + SAL_DUR), [x, z, ry] = salida(x0, z0, ry0, u); return [x - x0, z - z0, ry - ry0, u >= 1 ? 0 : 1]; }
+      if (k >= 0) { const [x0, z0, ry0] = LUGARES[i], u = sg(t, t0Sal(k), t0Sal(k) + SAL_DUR), [x, z, ry] = salida(x0, z0, ry0, u); return [x - x0, z - z0, ry - ry0, u >= 1 || (u > 0 && t >= T.q3i) ? 0 : 1]; }
       if (VUELVEN.includes(i) && t >= T.q5) return [0, 0, 0, 0];
       return [0, 0];
     },

@@ -331,7 +331,7 @@ toque(T.toca - 0.04, -42); ding(T.pagado + 0.08, -47);
 s("sfx/whoosh-short.mp3", T.q3 - 0.06, 0, { techo: -46 });
 voz("mi1", T.mi1b, -1);
 s("sfx/whoosh-short.mp3", T.vanse - 0.05, 0, { techo: -46 });
-for (let k = 0; k < 9; k++) { const a = r2(T.vanse + 0.15 + k * 0.4); ruedas(a, 1.0, -45 - (k % 3)); s("sfx/k-metal-click.wav", r2(a + 0.5), 0, { techo: -46 - (k % 2) }); }
+for (let k = 0; k < 9; k++) { const a = r2(T.vanse + 0.15 + k * 0.4); if (a > T.q3i - 0.35) break; ruedas(a, Math.min(1.0, r2(T.q3i - a)), -45 - (k % 3)); if (a + 0.5 < T.q3i) s("sfx/k-metal-click.wav", r2(a + 0.5), 0, { techo: -46 - (k % 2) }); }
 voz("pa5", T.pa5, -1);
 s("sfx/whoosh-short.mp3", T.q3i - 0.05, 0, { techo: -48 });
 for (let i = 0; i < 9; i++) tic(r2(T.cuenta + i * 0.1), -46, i); ding(T.cuenta + 0.85, -44);
