@@ -37,23 +37,24 @@ const CORTE = { s1: 0.45, r5: 0.72, g7: 0.72, r10: 1.0, g12: 0.74 };
 T.s1 = 0.15;
 T.p1g = r2(fin("s1") + 0.04); T.g2 = r2(T.p1g + 0.1);
 T.p1s = r2(fin("g2") + 0.08); T.s3 = r2(T.p1s + 0.15);
-T.p1d = r2(fin("s3") + 0.12); T.g4 = r2(T.p1d + 0.3); T.marca = r2(T.g4 + 0.1);
+T.p1d = r2(fin("s3") + 0.12); T.g4 = r2(T.p1d + 0.2); T.marca = r2(T.g4 + 0.1);
 // P2 · Rulo apoya la caja de caños: "¿Y a mí, que vengo todas las semanas?" · P2g el mismo "Diez por ciento." · P2t los dos
 // tickets con el mismo −10 % · P2c Susana le ofrece el puño: "Colega."
-T.p2 = r2(fin("g4") + 0.15); T.caja = r2(T.p2 + 0.14); T.r5 = r2(T.p2 + 0.3);
-T.p2g = r2(fin("r5") + 0.06); T.g4b = r2(T.p2g + 0.12); T.marcaB = r2(T.g4b + 0.1);
-T.p2t = r2(fin("g4b") + 0.08); T.circ = [0.34, 0.52].map((d) => r2(T.p2t + d)); T.rotT = r2(T.p2t + 0.42);
-T.p2c = r2(T.p2t + 1.65); T.puno = r2(T.p2c + 0.08); T.s6 = r2(T.p2c + 0.26);
-// P3 + P4 · tres meses después (el chip y el rótulo de los $ 156.000 sobre Rulo que pasa por la vereda): "¡Rulo! ¿Qué te
+T.p2 = r2(fin("g4") + 0.1); T.caja = r2(T.p2 + 0.14); T.r5 = r2(T.p2 + 0.3);
+// (M3 r1: sin el contraplano P2g; el segundo "Diez por ciento." suena sobre los tickets, con su globo arriba)
+T.p2t = r2(fin("r5") + 0.06); T.p2g = T.p2t; T.g4b = r2(T.p2t + 0.12); T.marcaB = r2(T.g4b + 0.1);
+T.circ = [0.62, 0.8].map((d) => r2(T.p2t + d)); T.rotT = r2(T.p2t + 0.7);
+T.p2c = r2(T.p2t + 1.75); T.puno = r2(T.p2c + 0.08); T.s6 = r2(T.p2c + 0.26);
+// P3 + P4 · tres meses después (el chip y el rótulo de los $ 140.400 sobre Rulo que pasa por la vereda): "¡Rulo! ¿Qué te
 // hicimos?" · P4r "Nada." · P4g "¿Y entonces?" · P4p la pausa y "Eso. Nada."
-T.p4 = r2(fin("s6") + 0.42); T.rot3 = r2(T.p4 + 0.1); T.g7 = r2(T.p4 + 1.05);
+T.p4 = r2(fin("s6") + 0.25); T.rot3 = r2(T.p4 + 0.1); T.g7 = r2(T.p4 + 0.6);
 T.p4r = r2(fin("g7") + 0.08); T.r8 = r2(T.p4r + 0.14);
 T.p4g = r2(fin("r8") + 0.14); T.g9 = r2(T.p4g + 0.1);
 T.p4p = r2(fin("g9") + 0.06); T.r10 = r2(fin("g9") + 0.68);   // la pausa antes del remate: nunca menos de 0,6
 // P5 · el remate del remate, desde la vereda: Gustavo mirando la calle; al fondo Susana con su cajita de herramientas:
 // el mismo audio del cuadro 0 y el tercer "Diez por ciento."
-T.p5 = r2(fin("r10") + 0.45); T.s1c = r2(T.p5 + 0.12); T.g4c = r2(fin("s1c") + 0.22);
-const P1 = r2(fin("g4c") + 0.3);
+T.p5 = r2(fin("r10") + 0.35); T.s1c = r2(T.p5 + 0.12); T.g4c = r2(fin("s1c") + 0.22);
+const P1 = r2(fin("g4c") + 0.2);
 const P2 = r2(P1 + Math.max(2.0, LEN.nar + 0.12));
 // ---- parte 2 · el mismo sábado ----
 // Q1 · el encuadre del cuadro 0, el mismo audio: "Mejor. Sumás puntos." (señala el QR) · Q1c el celular de Susana: +2
@@ -305,7 +306,6 @@ voz("g4", T.g4, -1); marca(T.marca);
 // P2 · la caja de caños al mostrador (golpe); el mismo "Diez por ciento." con la misma tecla y el mismo pip; los tickets
 whoosh(T.p2 - 0.05, -47); cajaGolpe(T.caja);
 voz("r5", T.r5, -1);
-whoosh(T.p2g - 0.05, -48);
 voz("g4", T.g4b, -1); marca(T.marcaB);
 whoosh(T.p2t - 0.04, -47); s("sfx/bsb-imprime.wav", T.p2t + 0.02, 0, { techo: -40, dur: 0.36, fin: 0.08 });
 for (const t of T.circ) tic(t, -40);
@@ -361,7 +361,7 @@ voz("g13", T.g13, -1);
 for (let k = 0; k < 3; k++) tic(T.q2t + 0.1 + k * 0.13, -43);
 pop(T.rotQ2, -43);
 whoosh(T.q2r - 0.04, -47);
-for (let k = 0; k < 6; k++) tic2(T.cuenta + k * 0.07, -43);
+pop(T.cuenta, -43);   // B1 r1: el celular entra con 1.080 fijo y el chip +120
 ding(T.cuenta + 0.5, -40);
 // Q3 · tres semanas sin Rulo: el renglón rojo, "Aviso enviado ✓"; en la obra, el celular de Rulo vibra; "¡Uh, la cinta!"
 whoosh(T.q3 - 0.05, -45); pop(T.q3 + 0.03, -43);

@@ -10,10 +10,10 @@ del caso.
   porcentaje "del rubro").
 - Susana: cueritos ×2 + rollo de teflón = **$ 200** → con el 10 % **$ 180**.
 - Rulo: caños, codos y flexibles = **$ 12.000** → con el 10 % **$ 10.800**. Compra eso, más o menos, todas las semanas.
-- Tres meses después = **13 semanas** sin Rulo → $ 12.000 × 13 = **$ 156.000** (a precio de lista; es lo que dejó de
-  comprar, no ganancia).
+- Tres meses después = **13 semanas** sin Rulo → $ 10.800 × 13 = **$ 140.400** (lo que dejó de
+  pagarle a Gustavo, con el 10 % ya descontado, como en su ticket; es venta, no ganancia).
 - Puntos: **1 punto cada $ 100** de compra (regla de este local; se configura). Susana: $ 200 → **+2**, tiene **2**.
-  Rulo: $ 12.000 → **+120** por semana; con 9 compras, 9 × 120 = **1.080**. Premio a los **1.200**: cinta métrica de 8 m
+  Rulo: $ 12.000 → **+120** por semana; con 9 compras, 9 × 120 = **1.080**. En el panel después de canjear: 10 compras, **1.200**. Premio a los **1.200**: cinta métrica de 8 m
   (le faltan **120**, una compra). Tito en el panel: 4 compras, cada 2 semanas, **460** pts.
 - Parte 2: Rulo falta **3 semanas** → aviso automático → vuelve, compra otros $ 12.000, **+120 = 1.200** → canjea el
   premio. Rótulo "Semanas sin Rulo: 13 → 3" (13 es la parte 1, 3 es la parte 2).

@@ -3,7 +3,7 @@
 Tema (reservado por la corrida del 06-12): **FERRETERÍAS** · "Materiales Gustavo" (Gustavo y Susana, de
 `ferreteria-encargo`; Rulo, sanitario, personaje nuevo). El "precio de gremio" se da a ojo: 10 % al que lo pide, sea
 Susana que cambió un cuerito o Rulo, el sanitario que compra $ 12.000 todas las semanas. Al de todas las semanas nadie le
-dio nada distinto; un día deja de venir y nadie lo nota: 13 semanas, $ 156.000. Solución: **Scalerics Puntos** (suma con
+dio nada distinto; un día deja de venir y nadie lo nota: 13 semanas, $ 140.400. Solución: **Scalerics Puntos** (suma con
 cada compra en el celular, premio, aviso al que dejó de venir, panel "Quién vuelve y cada cuánto"). Cierre: **Comentá
 GREMIO**.
 

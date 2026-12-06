@@ -4,7 +4,7 @@
 con un cartoncito de cueritos: **"Gustavo, ¿me hacés precio de gremio?"** / **"¿Sos del gremio?"** / **"Cambié un
 cuerito."** / **"Diez por ciento."** Atrás espera Rulo, el sanitario, con una caja llena de caños: **"¿Y a mí, que vengo
 todas las semanas?"** / **"Diez por ciento."** (el mismo audio). Los dos tickets, lado a lado: $ 200 y $ 12.000, el
-mismo −10 %. Susana le ofrece el puño: **"Colega."** Tres meses después: "13 semanas sin Rulo · $ 156.000". Rulo pasa
+mismo −10 %. Susana le ofrece el puño: **"Colega."** Tres meses después: "13 semanas sin Rulo · $ 140.400". Rulo pasa
 por la vereda con su caja de herramientas: **"¡Rulo! ¿Qué te hicimos?"** / **"Nada."** / **"¿Y entonces?"** / pausa /
 **"Eso. Nada."** Remate del remate: Susana, ahora con cajita de herramientas, **"Gustavo, ¿me hacés precio de gremio?"**
 y Gustavo, mirando la calle: **"Diez por ciento."** Cartel **"Una tarjeta de puntos más tarde…"**. Parte 2: el mismo
@@ -25,7 +25,7 @@ Rulo: 13 → 3". Cierre: Gustavo a cámara, **"Comentá GREMIO y te mando cómo 
   del chiste. Si el coordinador prefiere PUNTOS, cambia en: guion (cierre), tarjeta, `18-gustavo` y `descripcion.txt`.
 - **Estructura:** parte 1 20,2 s + cartel 2,2 s + parte 2 19,4 s + cierre 3,0 s = **~44,8 s**; solución + cierre 22,4 s
   (50 %; 55 % con el cartel). **Si la parte 1 se alarga:** P3 se funde con el arranque de P4 (el chip y el rótulo de
-  los $ 156.000 quedan sobre Rulo pasando por la vereda, −1,2 s); después, el inserto de los tickets baja a 1,6 s;
+  los $ 140.400 quedan sobre Rulo pasando por la vereda, −1,2 s); después, el inserto de los tickets baja a 1,6 s;
   después se saca "¿Y entonces?" (Gustavo abre los brazos, burbuja muda "¿Y?"). **Nunca tocar:** la pausa antes de "Eso.
   Nada." (mín. 0,6 s) y el aire de después (mín. 0,4 s), ni P5 (el tercer "Diez por ciento."). **Si la parte 2 se
   alarga:** se saca "Dos puntos." / "Colega." de Q2 (−1,6 s); después, Q4 termina en "Canjeado ✓" sin el chasquido de la
@@ -71,7 +71,7 @@ Ver `partes/voces.md`. Gustavo Alnilam · Susana Vindemiatrix · Rulo Achird (nu
 |---|---|---|---|
 | **P1** 0-5,4 | General 3/4 del mostrador desde el lado del cliente: Susana en primer término a un lado, Gustavo atrás del mostrador, Rulo y su caja al fondo-costado, el pizarrón arriba legible. Cuadro 0 con todo en escena, el cartoncito ya en alto y la burbuja asomando. Corte a contraplano de Gustavo en "¿Sos del gremio?"; primer plano de Susana y los cueritos en "Cambié un cuerito." (push-in); vuelta a Gustavo y la registradora en "Diez por ciento.". | Mostrador de Materiales Gustavo. **Pizarrón versión A: "PRECIO DE GREMIO" / "10 %"** en tiza (el 10 % grande). **NUEVO: cartoncito "CUERITOS ×2"**, rollo de teflón, **caja de caños de Rulo**, **registradora** (ver objetos). | "FERRETERÍAS" 130-150 px (caja navy, recuadro verde), chip "Sábado, 9:30.". Burbujas de Susana y Gustavo (sin pisar caras ni el pizarrón). Que el título no corte el pizarrón (en corralon-cuenta quedó "…ECIOS" cortado arriba: bajar el pizarrón o subir la cámara). |
 | **P2** 5,4-10,6 | Plano medio de Rulo que apoya la caja (la caja entra grande, llena el ancho, con pop); contraplano corto de Gustavo (mismo gesto); inserto de los tickets (≥ 60 %, 2,0 s, push-in a los dos "−10 %"); dos tiros Susana / Rulo para el puño (1,4 s). | Caja de caños sobre el mostrador. Dos tickets de papel térmico saliendo de la registradora (o planos pegados a cámara como inserto). | Burbujas. **Tickets:** "Susana" · "Cueritos ×2 + teflón" · "$ 200" · "Gremio −10 %" · "$ 180" // "Rulo" · "Caños, codos y flexibles" · "$ 12.000" · "Gremio −10 %" · "$ 10.800". Círculo rojo apagado en cada "−10 %". Rótulo rojo apagado (1,4 s): "Una vez por año o todas las semanas: lo mismo". Burbuja "Colega.". |
-| **P3** 10,6-11,8 | El encuadre de P2, fijo, con el hueco de Rulo: la caja ya no está (queda la marca en el polvo del mostrador) y un push-in lento. | Mostrador sin caja; luz un poco más baja (otra estación: opcional). | Chip "Tres meses después.". Rótulo rojo apagado: "13 semanas sin Rulo" / "$ 12.000 × 13 = $ 156.000" (el total cuenta rápido). |
+| **P3** 10,6-11,8 | El encuadre de P2, fijo, con el hueco de Rulo: la caja ya no está (queda la marca en el polvo del mostrador) y un push-in lento. | Mostrador sin caja; luz un poco más baja (otra estación: opcional). | Chip "Tres meses después.". Rótulo rojo apagado: "13 semanas sin Rulo" / "$ 10.800 × 13 = $ 140.400" (el total cuenta rápido). |
 | **P4** 11,8-17,6 | Desde adentro del local hacia el portón: Rulo cruza la vereda de lado a lado (travelling corto que lo acompaña); Gustavo sale hasta el portón (plano de los dos, cada uno en un tercio); "Nada." en plano medio de Rulo; "¿Y entonces?" contraplano de Gustavo; pausa; primer plano de Rulo en "Eso. Nada."; general corto: Rulo se va, Gustavo queda. | Portón y vereda/calle (ya existen). **NUEVO: caja de herramientas navy de Rulo.** | Burbujas, una por vez. En la pausa, nada en cuadro más que Rulo. Ningún rótulo en este beat. |
 | **P5** 17,6-20,2 | Contraplano desde la vereda: Gustavo en primer término, de frente a cámara pero mirando a un costado (la calle); al fondo, enfocada, Susana en el mostrador. Push-in corto a Gustavo en "Diez por ciento.". | **NUEVO: cajita de herramientas verde de Susana y llave stilson.** El pizarrón "PRECIO DE GREMIO · 10 %" al fondo. | Burbuja de Susana (la misma del cuadro 0, mismo tamaño) y la de Gustavo. Stinger al terminar. |
 | **Cartel** 20,2-22,4 | - | - | Time card verde: "Una tarjeta" / "de puntos" / "más tarde…" (el de `parrilla-no-vuelve`/`me-haces-precio`; copiar el layout de 3 líneas). |
@@ -132,7 +132,7 @@ vez, sin pisar burbujas ni caras.
 - **Tablet (Q4):** la fila "Rulo · ✓ volvió" en verde.
 
 **Números idénticos en todas partes:** 10 % · Susana $ 200 → $ 180 · Rulo $ 12.000 → $ 10.800 · 13 semanas ·
-$ 156.000 · 1 punto cada $ 100 · Susana +2 = 2 · Rulo +120, 960 → 1.080 (9 compras) · premio a los 1.200, faltan 120 ·
+$ 10.800 × 13 = $ 140.400 · 1 punto cada $ 100 · Susana +2 = 2 · Rulo +120, 1.080 (9 compras; 10 después del canje) · premio a los 1.200, faltan 120 ·
 3 semanas sin venir · 1.080 + 120 = 1.200 · Tito 460 pts, 4 compras · "13 → 3".
 
 ## SFX (solo los que existen en `reels/corralon-cuenta/assets/sfx`; techo -31 LUFS por efecto, voz ≥ 6 LU arriba)
@@ -141,7 +141,7 @@ $ 156.000 · 1 punto cada $ 100 · Susana +2 = 2 · Rulo +120, 960 → 1.080 (9 
   `key-press` + `bsb-pip` (la registradora en "Diez por ciento.").
 - P2: `madera-golpe` + `k-metal-medio-1` (la caja de caños al mostrador), `key-press` + `bsb-pip` (el mismo, otra vez),
   `bsb-imprime` (los tickets), `k-tick-1` por cada círculo rojo, `glitch-1` suave con el rótulo.
-- P3: `whoosh-short` (el salto de tiempo), `k-tick-2` rápido en el contador de los $ 156.000.
+- P3: `whoosh-short` (el salto de tiempo), `k-tick-2` rápido en el contador de los $ 140.400.
 - P4: `paso-0..4` (Rulo en la vereda; frenan en "¡Rulo!"), `auto-pasa` lejos en la pausa; la música baja 0,5 s antes
   de "Eso. Nada."; nada encima del remate; `paso-*` cuando se va.
 - P5: `k-metal-click` (la stilson en el mostrador), `key-press` + `bsb-pip` NO (Gustavo no marca: está en el portón);

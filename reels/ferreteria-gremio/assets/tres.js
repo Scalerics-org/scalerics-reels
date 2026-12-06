@@ -941,7 +941,7 @@ function dibujarPanel(x, W, H, { n = 3, resalta = 0, volvio = 0 }) {
     x.fillStyle = on ? "#cfeebc" : "#ffffff"; x.strokeStyle = on ? "#3fa60a" : "#b4b2a3"; x.lineWidth = on ? 12 : 6; x.beginPath(); x.roundRect(30, y, W - 60, 340, 36); x.fill(); x.stroke();
     avatar(x, AVATAR[av], 140, y + 116, 84);
     x.fillStyle = "#0b1220"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 68); x.fillText(nombre, 252, y + 86);
-    x.fillStyle = "#3a4256"; ajustar(x, cada, 700, 50, W - 300); x.fillText(cada, 254, y + 164);
+    const cad = i === 0 && volvio ? "cada semana · 10 compras" : cada; x.fillStyle = "#3a4256"; ajustar(x, cad, 700, 50, W - 300); x.fillText(cad, 254, y + 164);
     if (i === 0 && volvio) {
       x.fillStyle = "#3fa60a"; x.beginPath(); x.roundRect(252, y + 220, 420, 92, 46); x.fill();
       x.fillStyle = "#0b1220"; x.font = F(900, 58); tilde(x, 304, y + 268, 46, "#0b1220", 12); x.fillText("volvió", 356, y + 269);
@@ -1044,7 +1044,7 @@ function ponerTablet3D(t) {
 function dibujarCelInserto(t, pa) {
   let I = CEL, e, f;
   if (pa === "Q1c") { e = { nombre: "Susana", puntos: Math.round(2 * q(sg(t, T.suma, T.suma + 0.24), 2)), mas: q(sg(t, T.escanea + 0.1, T.escanea + 0.3), 6), suma: 2 }; f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
-  else if (pa === "Q2r") { const u = q(sg(t, T.cuenta, T.cuenta + 0.45), 12); e = { nombre: "Rulo", puntos: Math.round(960 + 120 * u), mas: 1, suma: 120, barra: q(0.8 + 0.1 * u, 40), premio: 0 }; f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
+  else if (pa === "Q2r") { e = { nombre: "Rulo", puntos: 1080, mas: q(sg(t, T.cuenta, T.cuenta + 0.2), 6), suma: 120, barra: 0.9, premio: 0 }; f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
   else if (pa === "Q4c") { const u = q(sg(t, T.mas120, T.mas120 + 0.45), 12); e = { nombre: "Rulo", puntos: Math.round(1080 + 120 * u), mas: q(sg(t, T.q4c + 0.06, T.q4c + 0.24), 6), suma: 120, barra: q(0.9 + 0.1 * u, 40), premio: t >= T.premio ? Math.max(0.17, q(sg(t, T.premio, T.premio + 0.22), 6)) : 0, canje: t >= T.canjeado ? 2 : t >= T.canjear - 0.06 ? 1 : 0 }; f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
   else if (pa === "Q3c") { I = CELO; e = { llega: q(sg(t, T.llega, T.llega + 0.3), 8) }; f = (x) => dibujarAvisoRulo(x, CW, CH, e); }
   else return;
@@ -1079,7 +1079,7 @@ const GL = {
   r17: crearGlobo(["Me", "[escribieron.]"], 84),
   rotT: crearRotulo([["Una vez por año o", "#efeee5", 56], ["todas las semanas: lo mismo", "#efeee5", 56]], 56, ROJO),
   rot3: crearRotulo([["13 semanas sin Rulo", "#efeee5", 66]], 62, ROJO),
-  rot3b: crearRotulo([["$ 12.000 × 13 =", "#efeee5", 54], ["$ 156.000", "#efeee5", 84]], 60, ROJO),
+  rot3b: crearRotulo([["$ 10.800 × 13 =", "#efeee5", 54], ["$ 140.400", "#efeee5", 84]], 60, ROJO),
   rotQ1: crearRotulo([["Suma con cada compra,", null, 56], ["en el [celular]", null, 60]], 56),
   rotQ2: crearRotulo([["El dueño ve quién vuelve", null, 54], ["y [cada cuánto]", null, 60]], 54),
   rotQ3: crearRotulo([["Al que deja de venir,", null, 56], ["le llega un [aviso]", null, 60]], 56),
@@ -1088,11 +1088,11 @@ const GL = {
 // el número que cuenta en rot3b y el "13" tachado de rotQ4 se redibujan sobre la textura de la tarjeta
 let claveR3 = "";
 function contarRot3(u) {
-  const n = Math.round(156000 * cl(u) / 12000) * 12000, k = String(n); if (k === claveR3) return; claveR3 = k;
+  const n = Math.round(140400 * cl(u) / 10800) * 10800, k = String(n); if (k === claveR3) return; claveR3 = k;
   const g = GL.rot3b, tex = g.userData.tex, x = tex.userData.x, W = g.userData.W, H = g.userData.H;
   x.save(); x.setTransform(2, 0, 0, 2, 0, 0); x.fillStyle = "#c7655b"; x.fillRect(0, 0, W, H);
-  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#efeee5"; x.font = F(800, 54); x.fillText("$ 12.000 × 13 =", W / 2, 60 * 0.3 + 54 * 0.62);
-  x.font = F(800, 84); x.fillText(plata(Math.max(12000, n)), W / 2, 60 * 0.3 + 54 * 1.25 + 84 * 0.62);
+  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#efeee5"; x.font = F(800, 54); x.fillText("$ 10.800 × 13 =", W / 2, 60 * 0.3 + 54 * 0.62);
+  x.font = F(800, 84); x.fillText(plata(Math.max(10800, n)), W / 2, 60 * 0.3 + 54 * 1.25 + 84 * 0.62);
   x.restore(); tex.needsUpdate = true;
 }
 { // "13 → 3": el 13 en rojo apagado y tachado, el 3 en navy grande
@@ -1404,11 +1404,11 @@ function poseRulo(t) {
     p.t = t; bocaVoz(p, t, T.r16, ENV.r16, 0.6); return p;
   }
   if (p2 && t >= T.q4 - 0.5 && t < T.c) {
-    // Q4 · ENTRA por el portón con otra caja de caños; la apoya; levanta el celular: "Me escribieron." · recibe la cinta
+    // Q4 · ENTRA por el portón con el celular en alto (la caja recién aparece en el mostrador en Q4r): "Me escribieron." · recibe la cinta
     // métrica, la estira y se le enrolla sola
     const u = sg(t, T.q4 - 0.25, T.q4r - 0.02), c = camino([E_A, E_B, E_C], u);
     const p = poseEn(t, [
-      [0, { x: c.x, z: c.z, giro: c.dir, pasoVel: 10, ...aC(-0.2, 0.0), ...FELIZ, boca: { sonrisa: 0.8, abierta: 0, ancho: 1.1 }, ...ABRAZA }],
+      [0, { x: c.x, z: c.z, giro: c.dir, pasoVel: 10, ...aC(-0.2, 0.0), ...FELIZ, boca: { sonrisa: 0.8, abierta: 0, ancho: 1.1 }, manoI: [0.27, 0.3, 0.4], codoI: null, manoD: [-0.5, 0.72, 0.36], codoD: [-1, -0.6, 0.1] }],   // B2 r1: entra con el celular en alto, sin la caja
       [T.q4r, { giro: hG + 0.25, ...aC(-0.12, -0.02), ...FELIZ, boca: { sonrisa: 0.8, abierta: 0, ancho: 1.1 }, manoI: [0.27, 0.3, 0.4], codoI: null, manoD: [-0.5, 0.72, 0.36], codoD: [-1, -0.6, 0.1] }, 0.01],
       [T.q4m, { giro: -0.6, ...aC(0.35, 0.12), ...FELIZ, boca: { sonrisa: 0.9, abierta: 0, ancho: 1.1 }, manoI: [0.2, 0.34, 0.42], manoD: [-0.2, 0.34, 0.42], codoD: null }, 0.01],
     ]);
@@ -1484,9 +1484,9 @@ function renderAt(tIn) {
   gustavo.raiz.visible = lugar !== "calle" && !(pa === "P1s" || pa === "P4r" || pa === "P4p" || pa === "P2" || pa === "Q2" || pa === "Q4r");
   // ---- la caja de caños: en los brazos de Rulo (P1, Q1, entrando en Q4) o en el mostrador (P2, Q2, Q4r en adelante) ----
   {
-    const enBrazos = (!p2 && t < T.p2) || (p2 && t < T.q2) || (p2 && t >= T.q4 && t < T.q4r);
+    const enBrazos = (!p2 && t < T.p2) || (p2 && t < T.q2);
     const tc = !p2 ? T.caja : t < T.q3 ? T.cajaB : T.q4r - 0.02;
-    CAJA_C.visible = !meses && !(p2 && t >= T.q3 && t < T.q4) && pa !== "C" && !(enBrazos && !rulo.raiz.visible);
+    CAJA_C.visible = !meses && !(p2 && t >= T.q3 && t < T.q4r) && pa !== "C" && !(enBrazos && !rulo.raiz.visible);
     if (CAJA_C.visible) {
       if (enBrazos) cajaEnBrazos();
       else {
@@ -1516,7 +1516,7 @@ function renderAt(tIn) {
     if (t < T.q2) { enManoDe(CELU_S, susana, "D", V3(0, 0.07, 0)); CELU_S.rotation.set(-0.35, Math.atan2(QR_POS.x - CELU_S.position.x, QR_POS.z - CELU_S.position.z) + Math.PI, 0); }
     else { const a = manoMundo(susana, "I", new THREE.Vector3()), b = manoMundo(susana, "D", new THREE.Vector3()); const ry = susana.raiz.rotation.y; CELU_S.position.copy(a.add(b).multiplyScalar(0.5)).add(V3(Math.sin(ry) * 0.05, 0.09, Math.cos(ry) * 0.05)); CELU_S.rotation.set(-0.55, ry, 0); }
   }
-  CELU_R.visible = p2 && ((pa === "Q3u") || (pa === "Q4r")) && rulo.raiz.visible;
+  CELU_R.visible = p2 && ((pa === "Q3u") || (pa === "Q4") || (pa === "Q4r")) && rulo.raiz.visible;
   if (CELU_R.visible) {
     const ry = rulo.raiz.rotation.y;
     if (pa === "Q3u") { dibujarCel3("r", "aviso"); const a = manoMundo(rulo, "I", new THREE.Vector3()), b = manoMundo(rulo, "D", new THREE.Vector3()); CELU_R.position.copy(a.add(b).multiplyScalar(0.5)).add(V3(Math.sin(ry) * 0.05, 0.09, Math.cos(ry) * 0.05)); CELU_R.rotation.set(-0.55, ry, 0); }
@@ -1580,10 +1580,10 @@ function renderAt(tIn) {
     if (pa === "P1d") uno("g4", T.g4, 700, 330, boca(gustavo));
     if (pa === "P2") dos("r5", T.r5, 540, 330, boca(rulo));
     if (pa === "P2g") uno("g4", T.g4b, 700, 330, boca(gustavo));
-    if (pa === "P2t") rot("rotT", T.rotT, 1700);
+    if (pa === "P2t") { uno("g4", T.g4b, 540, 200, null); rot("rotT", T.rotT, 1700); }
     if (pa === "P2c") uno("s6", T.s6, 260, 420, boca(susana));
     if (pa === "P4") {
-      if (t < T.g7 - 0.1) { rot("rot3", T.rot3, 1450); contarRot3(sg(t, T.rot3 + 0.1, T.rot3 + 0.55)); rot("rot3b", T.rot3 + 0.08, 1640); }
+      rot("rot3", T.rot3, 1450); contarRot3(sg(t, T.rot3 + 0.1, T.rot3 + 0.55)); rot("rot3b", T.rot3 + 0.08, 1640);   // M1 r1: la plata queda durante "¡Rulo! ¿Qué te hicimos?"
       dos("g7", T.g7, 380, 520, boca(gustavo));
     }
     if (pa === "P4r") uno("r8", T.r8, 560, 430, boca(rulo));
