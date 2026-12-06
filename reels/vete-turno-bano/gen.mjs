@@ -28,38 +28,38 @@ const T = {};
 // P1 · cuadro 0, sábado 10:40, la sala de baño: Toto enjabonado en la bañera, Bruno con los dos brazos en la espuma, el
 // celular vibrando en el estante con el mensaje de Graciela · "Toto. No te muevas." · saca UNA mano hacia la toalla ·
 // pausa (≥ 0,6 s) · P1s Toto se sacude (plano abierto: la espuma vuela) · P1c primer plano de Bruno: "Te moviste."
-T.msg = 0.2; T.vib2 = 1.8; T.b1 = 0.4;
+T.msg = 0; T.vib2 = 1.8; T.b1 = 0.4;
 T.saca = r2(T.b1 + LEN.b1 - 0.3); T.sac = r2(T.saca + 0.65 + 0.62); T.p1s = r2(T.sac - 0.04);
-T.p1c = r2(T.sac + 0.8); T.b2 = r2(T.p1c + 0.15);
+T.p1c = r2(T.sac + 0.8); T.b2 = r2(T.p1c + 0.1);
 // P2 · Inés se asoma por la puerta del consultorio con los guantes puestos: "Bruno, ¿contestaste el celular?" · P2b
 // contraplano de Bruno con los brazos enjabonados en alto: "¿Con qué mano?" · P2c Inés se mira los guantes
-T.p2 = r2(T.b2 + LEN.b2 + 0.15); T.i3 = r2(T.p2 + 0.18);
+T.p2 = r2(T.b2 + LEN.b2 + 0.1); T.i3 = r2(T.p2 + 0.18);
 T.p2b = r2(T.i3 + LEN.i3 + 0.06); T.b4 = r2(T.p2b + 0.12);
-T.p2c = r2(T.b4 + LEN.b4 + 0.14);
+T.p2c = r2(T.b4 + LEN.b4 + 0.1);
 // P3 · montaje sin voz, 11:10: Bruno estira el cuello y aprieta la pantalla con la nariz (el contador "Sin contestar: 1 →
 // 4 → 7" arriba) · P3i el chat de Pablo: "jjjjjnnnn" / "¿Eso es un sí?"
-T.p3 = r2(T.p2c + 0.55); T.cont = [r2(T.p3 + 0.12), r2(T.p3 + 0.45), r2(T.p3 + 0.78)]; T.nariz = r2(T.p3 + 0.9);
+T.p3 = r2(T.p2c + 0.5); T.cont = [r2(T.p3 + 0.12), r2(T.p3 + 0.45), r2(T.p3 + 0.78)]; T.nariz = r2(T.p3 + 0.9);
 T.p3i = r2(T.p3 + 1.3); T.jj = r2(T.p3i + 0.12); T.si = r2(T.p3i + 0.62);
 // P4 · 12:20: Toto seco y con moño en la mesa de secado, Bruno con las manos secas escribe · P4i el chat de Graciela: su
 // respuesta (12:21) y llega el audio: "Gracias, Bruno. Ya la bañé yo." · P4c Bruno escuchando + el rótulo de la plata
-T.p4 = r2(T.p3i + 1.4); T.p4i = r2(T.p4 + 0.75); T.envia = r2(T.p4i + 0.12); T.audio1 = r2(T.p4i + 0.5);
+T.p4 = r2(T.p3i + 1.3); T.p4i = r2(T.p4 + 0.62); T.envia = r2(T.p4i + 0.12); T.audio1 = r2(T.p4i + 0.5);
 T.g5 = r2(T.p4i + 0.65); T.p4c = r2(T.p4i + 1.3); T.rot = r2(T.g5 + 1.3);
 // P5 · el remate del remate: otro audio: "Una pregunta: ¿cómo saco el jabón del techo?" · Bruno levanta la vista · P5t
 // contrapicado: SU techo con copos de espuma (≥ 1,0 s; es la pausa) · P5b "No sale." · el copo le cae en la cabeza
-T.p5 = r2(Math.max(T.rot + 1.45, T.g5 + LEN.g5 + 0.15)); T.g6 = r2(T.p5 + 0.15);
-T.p5m = r2(T.g6 + 1.0); T.mira = r2(T.g6 + LEN.g6 - 0.15); T.techo = r2(T.g6 + LEN.g6 + 0.3);
-T.p5b = r2(T.techo + 1.05); T.b7 = r2(T.p5b + 0.12); T.cae = r2(T.b7 + LEN.b7 + 0.05); T.plop = r2(T.cae + 0.42);
+T.p5 = r2(Math.max(T.rot + 1.15, T.g5 + LEN.g5 + 0.15)); T.g6 = r2(T.p5 + 0.15);
+T.p5m = r2(T.g6 + 1.0); T.mira = r2(T.g6 + LEN.g6 - 0.15); T.techo = r2(T.g6 + LEN.g6 + 0.4);
+T.p5b = r2(T.techo + 1.0); T.b7 = r2(T.p5b + 0.12); T.cae = r2(T.b7 + LEN.b7 + 0.05); T.plop = r2(T.cae + 0.42);
 const P1 = r2(T.plop + 0.45);   // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + Math.max(2.1, LEN.nar + 0.08));
 // ---- parte 2 ----
 // Q1 · el mismo sábado 10:40, el mismo encuadre: "Toto. No te muevas." (el mismo audio) · Q1d el celular se prende en el
 // estante · Q1i el chat "Veterinaria Inés · agente de IA": precio y horarios de hoy
 T.q1 = P2; T.b1b = r2(P2 + 0.3); T.q1d = r2(P2 + 1.6); T.q1i = r2(T.q1d + 0.55);
-T.resp = r2(T.q1i + 0.25); T.botones = r2(T.q1i + 0.7); T.rq1 = r2(T.q1i + 0.95);
+T.resp = r2(T.q1i + 0.25); T.botones = r2(T.q1i + 0.6); T.rq1 = r2(T.q1i + 0.65);
 // Q2 · sigue el inserto: toca 12:30 · "¿Cómo se llama?" · "Mora" · "Agendado ✓" · Q2b la bañera: Bruno enjuaga con el
 // duchador, Toto quieto: "No te moviste."
-T.q2 = r2(T.q1i + 2.35); T.toca = r2(T.q2 + 0.15); T.como = r2(T.q2 + 0.4); T.mora = r2(T.q2 + 0.7); T.agendado = r2(T.q2 + 1.0);
-T.q2b = r2(T.q2 + 1.55); T.b9 = r2(T.q2b + 0.35);
+T.q2 = r2(T.q1i + 1.9); T.toca = r2(T.q2 + 0.15); T.agendado = r2(T.q2 + 0.45);
+T.q2b = r2(T.q2 + 1.45); T.b9 = r2(T.q2b + 0.35);
 // Q3 · Inés en la puerta (el encuadre de P2): "Bruno, ¿contestaste el celular?" (el mismo audio) · Q3b Bruno con los
 // brazos mojados en alto: "Con ninguna." · Q3t push-in a la tablet de la pared: el panel "Hoy · agente de IA"
 T.q3 = r2(T.b9 + LEN.b9 + 0.2); T.i3b = r2(T.q3 + 0.18);
@@ -67,16 +67,16 @@ T.q3b = r2(T.i3b + LEN.i3 + 0.06); T.b10 = r2(T.q3b + 0.12);
 T.q3t = r2(T.b10 + LEN.b10 + 0.15); T.filas = [0, 0.3, 0.54, 0.78].map((d) => r2(T.q3t + d)); T.paravos = r2(T.q3t + 1.05); T.r77 = r2(T.q3t + 0.5);
 // Q4 · el celular de Inés (inserto): "Para vos · 1": Luna no come · el agente: "Eso lo ve la Dra. Inés…" · Q4b Inés en
 // el consultorio se saca un guante y toca "Llamar a Silvia": "A Luna la llamo yo."
-T.q4 = r2(T.q3t + 1.85); T.resp4 = r2(T.q4 + 0.3); T.boton4 = r2(T.q4 + 0.6); T.rmed = r2(T.q4 + 0.75);
-T.q4b = r2(T.q4 + 1.8); T.i11 = r2(T.q4b + 0.15); T.toca4 = r2(T.i11 + LEN.i11 - 0.1);
+T.q4 = r2(T.q3t + 1.95); T.resp4 = r2(T.q4 + 0.3); T.boton4 = r2(T.q4 + 0.6); T.rmed = r2(T.q4 + 0.75);
+T.q4b = r2(T.q4 + 1.5); T.i11 = r2(T.q4b + 0.15); T.toca4 = r2(T.i11 + LEN.i11 - 0.1);
 // Q5 · 12:30: Mora enjabonada en la bañera con Bruno · Q5b Graciela en la puerta (Toto sale de moño): "Casi la baño yo."
 // · Q5m Mora se sacude: un copo sube al techo · Q5c Bruno: "El techo lo pongo yo." · el copo le cae
 T.q5 = r2(Math.max(T.q4b + 1.35, T.i11 + LEN.i11 + 0.2)); T.q5b = r2(T.q5 + 0.75); T.g12 = r2(T.q5b + 0.12);
 T.q5m = r2(T.g12 + LEN.g12 + 0.1); T.sac2 = r2(T.q5m + 0.08);
 T.q5c = r2(T.sac2 + 0.72); T.b13 = r2(T.q5c + 0.1); T.cae2 = r2(T.b13 + LEN.b13 - 0.05); T.plop2 = r2(T.cae2 + 0.4);
 // C · Inés a cámara en la recepción, Toto de moño en el mostrador: "Comentá AGENTE…"
-T.c = r2(T.plop2 + 0.4); T.i14 = r2(T.c + 0.08); T.palabraR = r2(T.i14 + 0.1);
-const DUR = Math.ceil((Math.ceil((T.i14 + LEN.i14 + 0.2) * 30) / 30) * 1e4) / 1e4;
+T.c = r2(T.plop2 + 0.25); T.i14 = r2(T.c - 0.3); T.palabraR = r2(T.c + 0.04);   // (r1) J-cut: "Comentá" arranca sobre el final de Q5
+const DUR = Math.ceil((Math.ceil((T.i14 + LEN.i14 + 0.3) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 2.0);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -291,11 +291,11 @@ whoosh(T.p4, -44); pop(T.p4 + 0.08, -42);
 for (let i = 0; i < 4; i++) s("sfx/key-press.mp3", T.p4 + 0.2 + i * 0.13, 0, { techo: -42 });
 s("sfx/whoosh-short.mp3", T.envia, 0, { techo: -40, vel: 1.3 });
 noti(T.audio1 - 0.08, -37);
-voz("g5", T.g5, -1);
+voz("g5", T.g5, -1, { hp: 250, lp: 4000 });
 tic(T.rot, -38, 1); pop(T.rot, -40); tic(T.rot + 0.3, -38, 1); tic(T.rot + 0.6, -38, 2);
 // P5 · otro audio; nada encima de la pausa; "No sale."; el copo cae (gota) y el stinger
 noti(T.p5 + 0.02, -37);
-voz("g6", T.g6, -1);
+voz("g6", T.g6, -1, { hp: 250, lp: 4000 });
 voz("b7", T.b7, -1);
 gota(T.plop, -35, 0.85);
 s("sfx/stinger.wav", T.plop + 0.05, 0, { techo: -37, dur: 0.7, fin: 0.25 });
@@ -313,8 +313,8 @@ voz("b1", T.b1b, -1);
 vibra(T.q1d + 0.02, -39, 0.3); noti(T.q1d + 0.2, -40);
 whoosh(T.q1i, -46); pop(T.resp, -40); pop(T.botones, -42); ding(T.rq1, -37);
 // Q2 · toca 12:30, "¿Cómo se llama?", "Mora", "Agendado ✓"; la bañera: el enjuague
-toque(T.toca, -37); pop(T.como, -44); pop(T.mora, -44); ding(T.agendado, -38);
-whoosh(T.q2b, -44); gota(T.q2b + 0.15, -36, 1.1); gota(T.q2b + 0.5, -37, 0.9); gota(T.q2b + 0.95, -38, 1.25);
+toque(T.toca, -37); ding(T.agendado, -38);
+whoosh(T.q2b, -44); s("sfx/bsb-ducha.wav", T.q2b, 0, { techo: -37, dur: r2(Math.min(2.9, T.q3 - T.q2b + 0.1)), fi: 0.08, fin: 0.25 }); gota(T.q2b + 0.15, -36, 1.1); gota(T.q2b + 0.5, -37, 0.9); gota(T.q2b + 0.95, -38, 1.25);
 voz("b9", T.b9, -1);
 // Q3 · la puerta, "¿contestaste el celular?", "Con ninguna.", el panel de la tablet
 s("sfx/puerta-abre.wav", T.q3 - 0.12, 0, { techo: -36, dur: 0.6, fin: 0.15 });
@@ -340,7 +340,7 @@ voz("i14", T.i14, -1);
 pop(T.palabraR + 0.02, -38);
 pop(T.cierre + 0.05, -42);
 // la cama +4 dB (nunca por encima del techo)
-for (const x of S) { const [f, , , o] = x; if (o.voz || o.libre) continue; if (f.startsWith("bgm/")) o.techo = Math.min(TECHO, (o.techo ?? TECHO) + 4); }
+for (const x of S) { const [f, , , o] = x; if (o.voz || o.libre) continue; if (f.startsWith("bgm/")) o.techo = Math.min(TECHO - 1.2, (o.techo ?? TECHO) + 4); }
 // la música: duck debajo de cada voz para que la voz quede ≥ 6 LU arriba
 for (const x of S) if (x[0] === "bgm/pizzicato.wav" && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + x[3].dur + 0.5).map(([a, b]) => [a, b, 0.38])]; }   // (r1) la música se agacha menos (antes 0,5): se oye más
 

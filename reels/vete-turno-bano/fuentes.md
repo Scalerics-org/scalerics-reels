@@ -4,7 +4,7 @@
 los de `veterinaria-vacunas`, `vete-racion`, `vete-castracion` y `vete-historia`; Graciela del elenco, con Mora). El guion
 no afirma estadísticas, porcentajes, tiempos de respuesta de mercado ni nada médico: no se nombra ninguna enfermedad,
 medicamento, dosis ni consejo. "Luna no come desde ayer." es el mensaje de una clienta del caso; el agente NO opina ni
-aconseja: dice "Eso lo ve la Dra. Inés. Ya le avisé: te escribe ella." y se lo pasa a Inés.
+aconseja: dice "Eso lo ve la Dra. Inés. Ya le avisé: te llama ella." y se lo pasa a Inés.
 
 ## Números del caso (inventados, no se presentan como datos de mercado)
 - Sábado de mañana, de 10:40 a 12:20: **7 mensajes sin contestar** en el celular de la veterinaria (contador 1 → 4 → 7).
@@ -32,3 +32,8 @@ Todo de `reels/vete-historia/assets/sfx` (acreditados en `reels/vete-historia/fu
 Cartel: toma reusada `reels/contable-consultas/assets/voice/narrador.wav` ("Un agente de IA más tarde.", Gemini
 Rasalgethi, 2,03 s). Si el constructor suma un sonido real de agua o de sacudida (CC0), lo anota acá con autor, sitio y
 licencia.
+
+## Sonido sumado en la ronda 1 de correcciones
+- `assets/sfx/bsb-ducha.wav` (el chorro del duchador en Q2, 3 s recortados desde el segundo 10): "Woman takes a shower"
+  (#0171), Joseph Sardin · BigSoundBank · CC0 1.0, https://bigsoundbank.com/woman-takes-a-shower-s0171.html
+  (licencia: https://bigsoundbank.com/licenses.html).
