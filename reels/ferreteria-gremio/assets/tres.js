@@ -673,6 +673,9 @@ const AVATAR = {};
   y.fillStyle = "#b9c3d3"; y.fillRect(0, 0, 256, 256); y.fillStyle = "#efeee5"; y.beginPath(); y.arc(128, 310, 126, 0, 7); y.fill();
   y.fillStyle = "#96613f"; y.beginPath(); y.arc(128, 146, 64, 0, 7); y.fill();
   y.fillStyle = "#1f3254"; y.beginPath(); y.arc(128, 124, 70, Math.PI, 0); y.fill(); y.fillRect(56, 118, 144, 22);
+  for (const ex of [104, 152]) { y.fillStyle = "#ffffff"; y.beginPath(); y.arc(ex, 162, 15, 0, 7); y.fill(); y.fillStyle = "#0b1220"; y.beginPath(); y.arc(ex + 2, 164, 8, 0, 7); y.fill(); }
+  y.fillStyle = "#7d4f33"; y.beginPath(); y.arc(128, 184, 11, 0, 7); y.fill();
+  y.strokeStyle = "#0b1220"; y.lineWidth = 6; y.lineCap = "round"; y.beginPath(); y.arc(128, 192, 22, 0.25 * Math.PI, 0.75 * Math.PI); y.stroke();
   AVATAR.tito = cr;
 }
 // =====================================================================================================
@@ -858,7 +861,7 @@ function dibujarTickets(x, { sale = 1, circ = [0, 0] }) {
     x.closePath(); x.fill();
     x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle";
     x.font = F(900, 34); x.fillText("MATERIALES GUSTAVO", 0, 58);
-    x.font = FM(500, 36); x.fillStyle = "#3a4256"; x.fillText("Sábado 9:3" + (i ? "4" : "1"), 0, 112);
+    x.font = FM(600, 46); x.fillStyle = "#3a4256"; x.fillText("Sábado 9:3" + (i ? "4" : "1"), 0, 112);
     x.strokeStyle = "#0b1220"; x.lineWidth = 4; x.setLineDash([12, 9]); x.beginPath(); x.moveTo(-w / 2 + 26, 150); x.lineTo(w / 2 - 26, 150); x.stroke(); x.setLineDash([]);
     x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(-w / 2 + 26, 176, w - 52, 92, 14); x.fill();
     x.fillStyle = "#efeee5"; x.font = F(900, 60); x.fillText(k.quien, 0, 225);
@@ -873,7 +876,7 @@ function dibujarTickets(x, { sale = 1, circ = [0, 0] }) {
     x.textAlign = "right"; x.font = F(900, 74); x.fillText(plata(k.total), w / 2 - 28, 962);
     // el círculo rojo apagado sobre el −10 %
     const p = circ[i] ?? 0;
-    if (p > 0) { x.strokeStyle = "#c7655b"; x.lineWidth = 14; x.lineCap = "round"; x.beginPath(); x.ellipse(0, 716, 206, 104, i ? 0.04 : -0.04, Math.PI * 0.9, Math.PI * 0.9 + Math.PI * 2.08 * cl(p)); x.stroke(); }
+    if (p > 0) { x.strokeStyle = "#c7655b"; x.lineWidth = 14; x.lineCap = "round"; x.beginPath(); x.ellipse(0, 742, 200, 72, i ? 0.04 : -0.04, Math.PI * 0.9, Math.PI * 0.9 + Math.PI * 2.08 * cl(p)); x.stroke(); }
     x.restore();
   });
 }
@@ -885,7 +888,7 @@ function dibujarTarjetaPts(x, W, H, e) {
   x.fillStyle = "#0b1220"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 66); x.fillText("Hola, " + e.nombre, 36, 252);
   // la tarjeta navy con borde verde: "Tus puntos" y el número
   x.fillStyle = "#16243d"; x.strokeStyle = "#5ce611"; x.lineWidth = 12; x.beginPath(); x.roundRect(30, 312, W - 60, 300, 40); x.fill(); x.stroke();
-  x.fillStyle = "#efeee5"; x.font = F(800, 50); x.fillText("Tus puntos", 72, 378);
+  x.fillStyle = "#efeee5"; x.font = F(800, 50); x.fillText(e.total ? "Total" : "Tus puntos", 72, 378);
   x.fillStyle = "#5ce611"; x.textAlign = "right"; x.font = F(900, 170); x.fillText(pts(e.puntos), W - 76, 500);
   // el chip verde "Esta compra: +N"
   if (e.mas > 0) {
@@ -902,7 +905,7 @@ function dibujarTarjetaPts(x, W, H, e) {
     x.fillStyle = "#ffffff"; x.strokeStyle = "#b4b2a3"; x.lineWidth = 6; x.beginPath(); x.roundRect(30, 900, W - 60, 330, 34); x.fill(); x.stroke();
     x.fillStyle = "#3a4256"; x.font = F(800, 46); x.fillText("Premio a los 1.200 puntos:", 60, 962);
     dibCinta(x, 140, 1100, 1.0);
-    x.fillStyle = "#0b1220"; x.font = F(900, 44); x.fillText("Cinta métrica", 396, 1070); x.fillText("de 8 m", 396, 1130);
+    x.fillStyle = "#0b1220"; ajustar(x, "Cinta métrica", 900, 44, W - 52 - 372); x.fillText("Cinta métrica", 372, 1070); x.fillText("de 8 m", 372, 1130);
     return;
   }
   // Rulo: la barra hacia el premio
@@ -913,7 +916,7 @@ function dibujarTarjetaPts(x, W, H, e) {
     x.fillStyle = "#3a4256"; x.font = F(800, 42); x.fillText(e.puntos >= 1200 ? "¡Llegaste a 1.200!" : "Te faltan " + (1200 - e.puntos) + " para tu premio:", 36, 894);
     x.fillStyle = "#ffffff"; x.strokeStyle = "#b4b2a3"; x.lineWidth = 6; x.beginPath(); x.roundRect(30, 946, W - 60, 290, 34); x.fill(); x.stroke();
     dibCinta(x, 140, 1090, 1.0);
-    x.fillStyle = "#0b1220"; x.font = F(900, 44); x.fillText("Cinta métrica", 396, 1060); x.fillText("de 8 m", 396, 1120);
+    x.fillStyle = "#0b1220"; ajustar(x, "Cinta métrica", 900, 44, W - 52 - 372); x.fillText("Cinta métrica", 372, 1060); x.fillText("de 8 m", 372, 1120);
     return;
   }
   // el premio y el botón
@@ -1044,7 +1047,7 @@ function ponerTablet3D(t) {
 function dibujarCelInserto(t, pa) {
   let I = CEL, e, f;
   if (pa === "Q1c") { e = { nombre: "Susana", puntos: Math.round(2 * q(sg(t, T.suma, T.suma + 0.24), 2)), mas: q(sg(t, T.escanea + 0.1, T.escanea + 0.3), 6), suma: 2 }; f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
-  else if (pa === "Q2r") { e = { nombre: "Rulo", puntos: 1080, mas: q(sg(t, T.cuenta, T.cuenta + 0.2), 6), suma: 120, barra: 0.9, premio: 0 }; f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
+  else if (pa === "Q2r") { e = { nombre: "Rulo", total: 1, puntos: 1080, mas: q(sg(t, T.cuenta, T.cuenta + 0.2), 6), suma: 120, barra: 0.9, premio: 0 }; f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
   else if (pa === "Q4c") { const u = q(sg(t, T.mas120, T.mas120 + 0.45), 12); e = { nombre: "Rulo", puntos: Math.round(1080 + 120 * u), mas: q(sg(t, T.q4c + 0.06, T.q4c + 0.24), 6), suma: 120, barra: q(0.9 + 0.1 * u, 40), premio: t >= T.premio ? Math.max(0.17, q(sg(t, T.premio, T.premio + 0.22), 6)) : 0, canje: t >= T.canjeado ? 2 : t >= T.canjear - 0.06 ? 1 : 0 }; f = (x) => dibujarTarjetaPts(x, CW, CH, e); }
   else if (pa === "Q3c") { I = CELO; e = { llega: q(sg(t, T.llega, T.llega + 0.3), 8) }; f = (x) => dibujarAvisoRulo(x, CW, CH, e); }
   else return;
@@ -1141,33 +1144,36 @@ const CAJA_Q4 = V3(0.22, Y + 0.002, -0.08), CAJA_POS = V3(0.14, Y + 0.002, 0.03)
 const XO = XC + 1.0, ZO_ = 8.0, GIRO_O = 0.12;                              // la camioneta de Rulo estacionada frente a la obra (Q3u)
 const RUO = { x: XO - 1.13, z: ZO_ - 1.02 };                                 // Rulo apoyado en la caja de la camioneta, de espaldas a la obra
 // encuadres (px, py, pz, mx, my, mz, fov) · k: 0 → 1 a lo largo del plano (push-in suave)
-const CA = (k) => L2([-0.38, 1.95, 4.8, -0.38, 1.34, -0.2, 50], [-0.38, 1.93, 4.68, -0.38, 1.34, -0.2, 49.5], k);   // el cuadro 0 (P1, Q1)
+const CA = (k) => L2([-0.38, 1.93, 4.55, -0.38, 1.42, -0.2, 47], [-0.38, 1.91, 4.42, -0.38, 1.42, -0.2, 46.5], k);   // el cuadro 0 (P1, Q1): más cerrado, sin la franja de piso
 const CG = (k) => L2([-0.12, 1.6, 1.65, -0.44, 1.46, -0.6, 40], [-0.14, 1.6, 1.55, -0.44, 1.47, -0.6, 38], k);           // Gustavo: "¿Sos del gremio?"
 const CS = (k) => L2([-0.35, 1.5, -0.85, -0.87, 1.42, 0.8, 52], [-0.37, 1.5, -0.74, -0.87, 1.43, 0.8, 50], k);     // Susana y los cueritos, desde el lado de Gustavo
 const CD = (k) => L2([-0.7, 1.62, 2.0, -0.74, 1.32, -0.4, 46], [-0.7, 1.6, 1.87, -0.74, 1.32, -0.4, 45], k);    // Gustavo y la registradora: "Diez por ciento."
 const CR_ = (k) => L2([-0.3, 1.62, -1.35, 0.5, 1.3, 0.5, 50], [-0.27, 1.6, -1.25, 0.5, 1.31, 0.5, 48], k);        // Rulo y la caja de caños (P2, Q2, Q4r)
-const C2 = (k) => L2([0.14, 1.62, 3.7, 0.14, 1.32, 0.0, 56], [0.14, 1.6, 3.55, 0.14, 1.32, 0.0, 55], k);            // Susana y Rulo: el puño
-const CV = (k) => L2([0.9, 1.72, 1.15, 2.5, 1.3, -2.6, 54], [1.0, 1.7, 0.9, 2.5, 1.3, -2.6, 53], k);               // de adentro al portón: Rulo pasa por la vereda (P4)
+const C2 = (k) => L2([1.0, 1.8, 3.6, -0.1, 1.3, 0.0, 54], [0.98, 1.78, 3.45, -0.1, 1.3, 0.0, 53], k);            // Susana y Rulo: el puño (Gustavo asoma entre los dos)            // Susana y Rulo: el puño
+const CV = (k) => L2([0.2, 1.75, 2.4, 3.4, 1.2, -2.8, 48], [0.28, 1.74, 2.2, 3.4, 1.2, -2.8, 47], k);               // de adentro al portón, más abierto: Gustavo chico a la izquierda, Rulo entero caminando (P4)
 const CRu = (k) => L2([GP.x + 0.4, 1.6, GP.z + 0.25, RV.x, 1.42, RV.z, 44], [GP.x + 0.42, 1.6, GP.z + 0.15, RV.x, 1.42, RV.z, 43], k);   // Rulo: "Nada."
 const CGp = (k) => L2([RV.x + 0.2, 1.1, RV.z - 0.8, GP.x, 1.5, GP.z, 40], [RV.x + 0.18, 1.1, RV.z - 0.7, GP.x, 1.51, GP.z, 39], k);   // cámara baja: el estante del fondo queda tapado por el torso      // Gustavo en el portón: "¿Y entonces?"
 const CRc = (k) => L2([GP.x + 0.3, 1.52, GP.z + 0.35, RV.x, 1.45, RV.z, 37], [GP.x + 0.34, 1.52, GP.z + 0.2, RV.x, 1.46, RV.z, 33], k);     // primer plano de Rulo: la pausa y "Eso. Nada."
-const CV5 = (k) => L2([4.2, 1.65, -6.2, 1.5, 1.34, -0.6, 37], [4.1, 1.63, -5.9, 1.5, 1.34, -0.6, 35], k);     // desde la vereda: Gustavo adelante, Susana al fondo (P5)
+const CV5 = (k) => L2([4.6, 1.7, -7.4, 2.0, 1.3, -1.0, 40], [4.5, 1.69, -7.1, 2.0, 1.3, -1.0, 39], k);     // desde la vereda: Gustavo entero adelante, Susana al fondo (P5)
+const CS5 = (k) => L2([1.0, 1.55, -1.3, 0.3, 1.45, 0.74, 46], [0.97, 1.55, -1.18, 0.3, 1.46, 0.74, 44], k);     // P5s: Susana con la cajita y la stilson
+const CG5 = (k) => L2([3.0, 1.55, -4.3, 2.75, 1.42, -2.2, 38], [2.98, 1.55, -4.05, 2.75, 1.43, -2.2, 35], k);  // P5g: push-in a Gustavo en "Diez por ciento."     // desde la vereda: Gustavo adelante, Susana al fondo (P5)
 const CQ = (k) => L2([0.35, 1.62, 1.85, -0.42, 1.3, -0.35, 50], [0.3, 1.6, 1.7, -0.42, 1.29, -0.35, 48], k);    // Gustavo señala el QR
-const CO = (k) => L2([RUO.x + 0.55, 1.5, RUO.z - 2.2, RUO.x + 0.05, 1.36, RUO.z, 44], [RUO.x + 0.5, 1.5, RUO.z - 2.05, RUO.x + 0.05, 1.37, RUO.z, 42], k);   // Rulo en la obra
-const CE = (k) => L2([2.15, 1.7, 3.3, 2.6, 1.3, -1.6, 44], [2.1, 1.68, 3.2, 2.5, 1.3, -1.6, 43], k);           // Q4: Rulo entra por el portón (la cámara lo sigue)
+const CO = (k) => L2([RUO.x + 0.55, 1.5, RUO.z - 2.2, RUO.x - 0.02, 1.36, RUO.z, 46], [RUO.x + 0.5, 1.5, RUO.z - 2.05, RUO.x - 0.02, 1.37, RUO.z, 44], k);   // Rulo en la obra
+const CE = (k) => L2([-1.6, 1.75, 4.2, 1.0, 1.3, -1.2, 58], [-1.58, 1.75, 4.08, 1.0, 1.3, -1.2, 57], k);           // Q4: Gustavo en el mostrador (izquierda) y Rulo entero que entra por el portón
+const CGq = (k) => L2([1.3, 1.6, 0.9, -0.42, 1.45, -0.6, 38], [1.25, 1.6, 0.82, -0.42, 1.46, -0.6, 36], k);       // Q4g: contraplano de Gustavo: "¿Qué te hicimos?"           // Q4: Rulo entra por el portón (la cámara lo sigue)
 const CM = (k) => L2([0.3, 1.62, 3.7, 0.3, 1.34, 0.0, 54], [0.3, 1.6, 3.55, 0.3, 1.34, 0.0, 53], k);          // Gustavo le alcanza la cinta: de perfil, el mostrador al medio
-const CC = (k) => L2([-0.07, 1.55, 1.75, -0.52, 1.3, -0.6, 39], [-0.09, 1.54, 1.65, -0.52, 1.31, -0.6, 38], k);       // el cierre
+const CC = (k) => L2([-0.07, 1.66, 2.1, -0.5, 1.12, -0.6, 40], [-0.09, 1.65, 2.0, -0.5, 1.13, -0.6, 39], k);       // el cierre: la cara arriba de la tarjeta, la oreja adentro
 const PLANOS = [];
 function armarPlanos() {
   const P = (n, a, b, f) => PLANOS.push([n, a, f ? [[a, ...f(0)], [b, ...f(1)]] : null, f]);
   P("P1", 0, T.p1g, CA); P("P1g", T.p1g, T.p1s, CG); P("P1s", T.p1s, T.p1d, CS); P("P1d", T.p1d, T.p2, CD);
   P("P2", T.p2, T.p2g, CR_); P("P2g", T.p2g, T.p2t, CD); P("P2t", T.p2t, T.p2c); P("P2c", T.p2c, T.p4, C2);
-  P("P4", T.p4, T.p4r, CV); P("P4r", T.p4r, T.p4g, CRu); P("P4g", T.p4g, T.p4p, CGp); P("P4p", T.p4p, T.p5, CRc); P("P5", T.p5, P1, CV5);
+  P("P4", T.p4, T.p4r, CV); P("P4r", T.p4r, T.p4g, CRu); P("P4g", T.p4g, T.p4p, CGp); P("P4p", T.p4p, T.p5, CRc); P("P5", T.p5, T.p5s, CV5); P("P5s", T.p5s, T.p5g, CS5); P("P5g", T.p5g, P1, CG5);
   // ---- parte 2 ----
   P("Q1", P2, T.q1g, CA); P("Q1g", T.q1g, T.q1c, CQ); P("Q1c", T.q1c, T.q2);
   P("Q2", T.q2, T.q2t, CR_); P("Q2t", T.q2t, T.q2r); P("Q2r", T.q2r, T.q3);
   P("Q3", T.q3, T.q3c); P("Q3c", T.q3c, T.q3u); P("Q3u", T.q3u, T.q4, CO);
-  P("Q4", T.q4, T.q4r, CE); P("Q4r", T.q4r, T.q4c, CR_); P("Q4c", T.q4c, T.q4m); P("Q4m", T.q4m, T.c, CM);
+  P("Q4", T.q4, T.q4g, CE); P("Q4g", T.q4g, T.q4r, CGq); P("Q4r", T.q4r, T.q4c, CR_); P("Q4c", T.q4c, T.q4m); P("Q4m", T.q4m, T.c, CM);
   P("C", T.c, DUR, CC);
 }
 armarPlanos();
@@ -1260,7 +1266,7 @@ function poseGustavo(t) {
       [T.q1g, { giro: 0.15, ...aC(-0.1, 0.1), ...AMABLE, ojos: { abiertos: 0.95, feliz: 0.3, x: -0.5, y: -0.3 } }, 0.01],
     ]);
     const k = sg(t, T.g12 - 0.05, T.g12 + 0.3);
-    if (k > 0) manoA(gustavo, p, QR_POS.clone().add(V3(0.16, 0.2, -0.3)), k, "D");
+    if (k > 0) { manoA(gustavo, p, QR_POS.clone().add(V3(0.16, 0.2, -0.3)), k, "D"); p.dedoD = k; }
     p.t = t; bocaVoz(p, t, T.g12, ENV.g12, 0.55); return p;
   }
   if (t < T.q4) {
@@ -1292,7 +1298,7 @@ function poseGustavo(t) {
   p.t = t; bocaVoz(p, t, T.g18, ENV.g18, 0.6); return p;
 }
 // la cinta métrica en Q4m: de la mano de Gustavo (estirada sobre el mostrador) a las manos de Rulo
-const CINTA_G = V3(0.0, Y + 0.1, -0.12), CINTA_M = V3(0.42, Y + 0.1, 0.2), CINTA_R = V3(0.5, Y + 0.08, 1.08);   // adelante de Rulo (antes quedaba detrás de su cuerpo)
+const CINTA_G = V3(0.0, Y + 0.1, -0.12), CINTA_M = V3(0.42, Y + 0.1, 0.2), CINTA_R = V3(0.42, Y + 0.02, 1.08);   // adelante de Rulo (antes quedaba detrás de su cuerpo)
 function cintaEn(t) { const u = eio(sg(t, T.cinta + 0.1, T.cinta + 0.4)), v = eio(sg(t, T.cinta + 0.42, T.estira)); return CINTA_G.clone().lerp(CINTA_M, u).lerp(CINTA_R, v); }
 // ---- Susana ----
 const SUS_G = 0.85;   // de 3/4: mira a Gustavo y se le ve la cara desde la cámara general
@@ -1326,7 +1332,7 @@ function poseSusana(t) {
     ]);
     p.x = x; p.z = z; if (u > 0 && u < 1) p.paso = 0.8;
     const k = sg(t, T.puno - 0.02, T.puno + 0.22);
-    if (k > 0) { manoA(susana, p, V3(SUS1.x + 0.5, 1.22, SUS1.z + 0.12), k, "D"); p.codoD = [0, -1, 0]; }
+    if (k > 0) { manoA(susana, p, V3(SUS1.x + 0.46, 1.06, SUS1.z + 0.02), k, "D"); p.codoD = [0, -1, -0.4]; }
     p.t = t; bocaVoz(p, t, T.s6, ENV.s6, 0.5); return p;
   }
   if (!p2 && t >= T.p5) {
@@ -1442,7 +1448,7 @@ function luces(lugar) {
   scene.background = TARDE_BG; cielo.color.set(0xf6e6d2); cielo.intensity = 1.7; relleno.intensity = 0.75; rim.intensity = 0.6; sol.intensity = 1.5; sol.color.set(0xffd9a8);
   sol.position.set(5.2, 4.6, lugar === "vereda" ? -7.5 : 1.5); sol.target.position.set(1.8, 0.6, -1.8); sol.target.updateMatrixWorld();
 }
-const LUGAR = { P4: "tarde", P4r: "tarde", P4g: "vereda", P4p: "tarde", P5: "vereda", Q3u: "calle" };
+const LUGAR = { P4: "tarde", P4r: "tarde", P4g: "vereda", P4p: "tarde", P5: "vereda", P5s: "vereda", P5g: "vereda", Q3u: "calle" };
 // la caja de caños en los brazos de Rulo: entre las dos manos, contra el pecho
 function cajaEnBrazos() {
   const a = manoMundo(rulo, "I", new THREE.Vector3()), b = manoMundo(rulo, "D", new THREE.Vector3());
@@ -1460,7 +1466,7 @@ function renderAt(tIn) {
   // ---- cámara ----
   if (pl[2]) ponerCam(catmull(pl[2], t), t);
   if (VER && VER.startsWith("cam:")) ponerCam(VER.slice(4).split(",").map(Number), t);
-  if (VER === "portada") ponerCam([-0.38, 1.8, 3.9, -0.38, 1.0, -0.2, 50], t);   // el fondo de la portada: los tres en el mostrador (t 1,2)
+  if (VER === "portada") ponerCam([-0.38, 1.8, 4.5, -0.38, 1.05, -0.2, 52], t);   // el fondo de la portada: los tres en el mostrador (t 1,2)
   if (window.__cam) ponerCam(window.__cam, t);
   camera.updateMatrixWorld(true);
   // ---- el local ----
@@ -1472,7 +1478,8 @@ function renderAt(tIn) {
   if (TABLET.visible) {
     TABLET.position.copy(TAB_POS);
     const g0 = Math.PI - 0.25, g1 = giroHacia(TAB_POS, RU0) - 0.1;
-    TABLET.rotation.y = t >= T.q4 ? 0.35 : lerp(g0, g1, eio(sg(t, T.gira, T.gira + 0.4)));
+    TABLET.rotation.set(0, t >= T.q4 ? 0.35 : lerp(g0, g1, eio(sg(t, T.gira, T.gira + 0.4))), 0);
+    TABLET.userData.pivote.rotation.x = t < T.q2 ? -1.45 : -0.3;   // Q1: acostada en el atril (de canto tapaba el pecho de Gustavo); en Q2 la levanta y la gira   // Q1: acostada en el mostrador (de canto tapaba el pecho de Gustavo)
     ponerTablet3D(t);
   }
   // ---- personajes ----
@@ -1480,7 +1487,7 @@ function renderAt(tIn) {
   gustavo.poner(poseGustavo(t));
   const pr = poseRulo(t); rulo.poner(pr);
   susana.raiz.visible = Math.abs(susana.raiz.position.x - LEJOS.x) > 0.01 && lugar !== "calle" && !(pa === "P1d" || pa === "P2g" || pa === "P1g");
-  rulo.raiz.visible = Math.abs(rulo.raiz.position.x - LEJOS.x - 2) > 0.01 && !(pa === "P4g" || pa === "P5" || pa === "C" || pa === "P1s" || pa === "P1d" || pa === "P2g" || pa === "P1g" || pa === "Q1g");
+  rulo.raiz.visible = Math.abs(rulo.raiz.position.x - LEJOS.x - 2) > 0.01 && !(pa === "P4g" || pa === "P5" || pa === "P5s" || pa === "P5g" || pa === "Q4g" || pa === "C" || pa === "P1s" || pa === "P1d" || pa === "P2g" || pa === "P1g" || pa === "Q1g");
   gustavo.raiz.visible = lugar !== "calle" && !(pa === "P1s" || pa === "P4r" || pa === "P4p" || pa === "P2" || pa === "Q2" || pa === "Q4r");
   // ---- la caja de caños: en los brazos de Rulo (P1, Q1, entrando en Q4) o en el mostrador (P2, Q2, Q4r en adelante) ----
   {
@@ -1492,7 +1499,7 @@ function renderAt(tIn) {
       else {
         const u = eio(sg(t, tc - 0.14, tc));
         if (u < 1 && rulo.raiz.visible) { cajaEnBrazos(); CAJA_C.position.lerp(sabado2 ? CAJA_Q4 : CAJA_POS, u); CAJA_C.rotation.y = lerp(CAJA_C.rotation.y, Math.PI, u); }
-        else { CAJA_C.position.copy(sabado2 ? CAJA_Q4 : CAJA_POS); CAJA_C.rotation.set(0, pa === "Q4m" ? 0 : Math.PI, 0); }   // en Q4m los caños se inclinan hacia Rulo (del otro lado cruzaban la cara de Gustavo)
+        else { CAJA_C.position.copy(sabado2 ? CAJA_Q4 : CAJA_POS); CAJA_C.rotation.set(0, pa === "Q4m" || pa === "P2c" ? 0 : Math.PI, 0); }   // en Q4m los caños se inclinan hacia Rulo (del otro lado cruzaban la cara de Gustavo)
         const reb = sg(t, tc, tc + 0.16); if (reb > 0 && reb < 1) CAJA_C.position.y += Math.sin(reb * Math.PI) * 0.012;
       }
     }
@@ -1529,13 +1536,13 @@ function renderAt(tIn) {
     else { HERR.scale.setScalar(1.15); enManoDe(HERR, rulo, "D", V3(0, -(HERR.userData.manija + 0.012) * 1.15, 0)); HERR.rotation.set(0, rulo.raiz.rotation.y + Math.PI / 2, 0); }
   }
   // P5 · la cajita verde de Susana en el mostrador y la stilson en su mano
-  HERR_S.visible = STILSON.visible = pa === "P5";
-  if (pa === "P5") {
+  HERR_S.visible = STILSON.visible = pa === "P5" || pa === "P5s" || pa === "P5g";
+  if (HERR_S.visible) {
     HERR_S.position.set(SUS5.x + 0.56, Y + 0.002, -0.05); HERR_S.rotation.set(0, Math.PI + 0.35, 0); HERR_S.scale.setScalar(1.0);
     enManoDe(STILSON, susana, "D", V3(0, -0.1, 0)); STILSON.rotation.set(0, Math.PI, 0.12);
   }
   // el lápiz de carpintero: en la oreja, salvo cuando señala el QR (Q1)
-  LAPIZ_M.visible = p2 && t >= T.g12 - 0.05 && t < T.q2 && gustavo.raiz.visible; LAPIZ.visible = !LAPIZ_M.visible;
+  LAPIZ_M.visible = false; LAPIZ.visible = true;   // señala el QR con el índice (el lápiz en la mano se veía raro)
   if (LAPIZ_M.visible) { enManoDe(LAPIZ_M, gustavo, "D", V3(0, -0.02, 0)); LAPIZ_M.lookAt(QR_POS.clone().add(V3(0, 0.26, 0))); LAPIZ_M.rotateX(Math.PI / 2); }
   // la camioneta y la obra (Q3u)
   CAMTA_O.visible = lugar === "calle"; CAMTA_O.position.set(XO, 0, ZO_); CAMTA_O.rotation.y = GIRO_O;
@@ -1544,7 +1551,7 @@ function renderAt(tIn) {
   if (CINTA.visible) {
     const c = cintaEn(t), s = 2.2 * (0.6 + 0.4 * bk(sg(t, T.cinta - 0.02, T.cinta + 0.2)));
     CINTA.position.copy(c); CINTA.scale.setScalar(s); CINTA.rotation.set(0, 0, 0);
-    const L = 0.34 * eo(sg(t, T.estira, T.estira + 0.4)) * (1 - ei(sg(t, T.chasquido - 0.1, T.chasquido)));
+    const L = 0.2 * eo(sg(t, T.estira, T.estira + 0.4)) * (1 - ei(sg(t, T.chasquido - 0.1, T.chasquido)));
     CINTA.userData.sale(L);
     const k = sg(t, T.cinta + 0.32, T.cinta + 0.5);
     if (k > 0) {
@@ -1581,7 +1588,7 @@ function renderAt(tIn) {
     if (pa === "P2") dos("r5", T.r5, 540, 330, boca(rulo));
     if (pa === "P2g") uno("g4", T.g4b, 700, 330, boca(gustavo));
     if (pa === "P2t") { uno("g4", T.g4b, 540, 200, null); rot("rotT", T.rotT, 1700); }
-    if (pa === "P2c") uno("s6", T.s6, 260, 420, boca(susana));
+    if (pa === "P2c") uno("s6", T.s6, 300, 300, boca(susana));
     if (pa === "P4") {
       rot("rot3", T.rot3, 1450); contarRot3(sg(t, T.rot3 + 0.1, T.rot3 + 0.55)); rot("rot3b", T.rot3 + 0.08, 1640);   // M1 r1: la plata queda durante "¡Rulo! ¿Qué te hicimos?"
       dos("g7", T.g7, 380, 520, boca(gustavo));
@@ -1589,15 +1596,18 @@ function renderAt(tIn) {
     if (pa === "P4r") uno("r8", T.r8, 560, 430, boca(rulo));
     if (pa === "P4g") uno("g9", T.g9, 540, 430, boca(gustavo));
     if (pa === "P4p") dos("r10", T.r10, 560, 400, boca(rulo));
-    if (pa === "P5") { if (t < T.g4c - 0.06) dos("s1", T.s1c, 660, 560, boca(susana)); uno("g4", T.g4c, 420, 400, boca(gustavo)); }
+    if (pa === "P5") dos("s1", T.s1c, 660, 560, boca(susana));
+    if (pa === "P5s") dos("s1", T.s1c, 540, 330, boca(susana));
+    if (pa === "P5g") uno("g4", T.g4c, 540, 330, boca(gustavo));
     if (pa === "Q1") dos("s1", T.s1b, 400, 1580, boca(susana));
     if (pa === "Q1g") dos("g12", T.g12, 600, 400, boca(gustavo));
     if (pa === "Q1c") { dos("g12", T.g12, 540, 170, null); rot("rotQ1", T.rotQ1, 1800); }
     if (pa === "Q2") dos("r5", T.r5b, 540, 330, boca(rulo));
     if (pa === "Q2t") { uno("g13", T.g13, 540, 200, null, T.g13 + LEN.g13 + 0.35); rot("rotQ2", T.rotQ2, 1800); }
-    if (pa === "Q3c") rot("rotQ3", T.rotQ3, 1800);
+    if (pa === "Q3c") { rot("rotQ3", T.rotQ3, 1800); uno("r16", T.r16, 540, 200, null); }   // "¡Uh, la cinta!" arranca sobre el chat
     if (pa === "Q3u") uno("r16", T.r16, 560, 500, boca(rulo));
-    if (pa === "Q4") dos("g7", T.g7b, 330, 560, boca(gustavo));
+    if (pa === "Q4") dos("g7", T.g7b, 300, 470, boca(gustavo));
+    if (pa === "Q4g") dos("g7", T.g7b, 560, 330, boca(gustavo));
     if (pa === "Q4r") uno("r17", T.r17, 540, 330, boca(rulo));
     if (pa === "Q4m") rot("rotQ4", T.rotQ4, 300);
   }

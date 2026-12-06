@@ -1,4 +1,4 @@
-# ferreteria-gremio · plan · FERRETERÍAS (Materiales Gustavo), dolor + solución (3D real), ~44,8 s
+# ferreteria-gremio · plan · FERRETERÍAS (Materiales Gustavo), dolor + solución (3D real), 45,7 s (construido)
 
 **De qué trata.** Sábado, 9:30, el mostrador de "Materiales Gustavo". En el pizarrón: "PRECIO DE GREMIO · 10 %". Susana,
 con un cartoncito de cueritos: **"Gustavo, ¿me hacés precio de gremio?"** / **"¿Sos del gremio?"** / **"Cambié un
@@ -10,7 +10,7 @@ por la vereda con su caja de herramientas: **"¡Rulo! ¿Qué te hicimos?"** / **
 y Gustavo, mirando la calle: **"Diez por ciento."** Cartel **"Una tarjeta de puntos más tarde…"**. Parte 2: el mismo
 sábado; la misma pregunta de Susana / **"Mejor. Sumás puntos."** (+2 en su celular); la misma de Rulo / **"A vos se te
 nota."** (panel "Quién vuelve y cada cuánto": Rulo · cada semana · 1.080 pts; le faltan 120 para la cinta métrica);
-**"Dos puntos."** / **"Colega."** (ahora lo dice Rulo). Rulo falta tres semanas: el aviso le llega solo, **"¡Uh, la
+~~**"Dos puntos."** / **"Colega."** (ahora lo dice Rulo).~~ **(RECORTADO: no está en el video)** Rulo falta tres semanas: el aviso le llega solo, **"¡Uh, la
 cinta!"**; vuelve: **"¡Rulo! ¿Qué te hicimos?"** / **"Me escribieron."**, 1.200 puntos, premio canjeado, "Semanas sin
 Rulo: 13 → 3". Cierre: Gustavo a cámara, **"Comentá GREMIO y te mando cómo funciona para tu ferretería."**
 
@@ -23,7 +23,8 @@ Rulo: 13 → 3". Cierre: Gustavo a cámara, **"Comentá GREMIO y te mando cómo 
 - **Palabra del cierre: GREMIO** (propuesta; la reserva decía PUNTOS). PUNTOS ya se usó en `puntos-que-vuelven`,
   `descuentos` y `mesa-doce`; los otros de Puntos usaron PREMIO y VUELVE. GREMIO no se usó, es del rubro y es la palabra
   del chiste. Si el coordinador prefiere PUNTOS, cambia en: guion (cierre), tarjeta, `18-gustavo` y `descripcion.txt`.
-- **Estructura:** parte 1 20,2 s + cartel 2,2 s + parte 2 19,4 s + cierre 3,0 s = **~44,8 s**; solución + cierre 22,4 s
+- **Construido (r2, 06-12):** parte 1 0-20,65 · cartel 20,65-22,82 · parte 2 22,82-42,71 · cierre 42,71-45,7 = **45,7 s**; parte 2 + cierre 22,88 s = 50,07 %. "Dos puntos." / "Colega." de Q2 RECORTADAS; P2g sacado; P5 con tres planos (general, Susana, push-in a Gustavo); Q4 con contraplano de Gustavo (Q4g).
+- **Estructura (plan original):** parte 1 20,2 s + cartel 2,2 s + parte 2 19,4 s + cierre 3,0 s = **~44,8 s**; solución + cierre 22,4 s
   (50 %; 55 % con el cartel). **Si la parte 1 se alarga:** P3 se funde con el arranque de P4 (el chip y el rótulo de
   los $ 140.400 quedan sobre Rulo pasando por la vereda, −1,2 s); después, el inserto de los tickets baja a 1,6 s;
   después se saca "¿Y entonces?" (Gustavo abre los brazos, burbuja muda "¿Y?"). **Nunca tocar:** la pausa antes de "Eso.

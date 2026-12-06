@@ -1,6 +1,6 @@
 #!/bin/bash
 # paso10.sh: re-codificación del paso 10. El audio sale de assets/audio/mezcla.wav (no del AAC del render, que sube picos
-# y hacía caer loudnorm en modo dinámico) con una ganancia lineal a -14 LUFS. Falla si el true peak pasa -1,5 dBTP.
+# y hacía caer loudnorm en modo dinámico) con una ganancia lineal a -14 LUFS. Falla si el true peak pasa -1,8 dBTP.
 # Correr después de: flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/ferreteria-gremio.mp4
 cd "$(dirname "$0")"
 IN=renders/ferreteria-gremio.mp4; WAV=assets/audio/mezcla.wav; OUT=renders/ferreteria-gremio-final.mp4
@@ -10,4 +10,4 @@ ffmpeg -y -hide_banner -nostats -loglevel error -i $IN -i $WAV -map 0:v -map 1:a
 R=$(ffmpeg -hide_banner -nostats -i $OUT -af ebur128=peak=true -f null - 2>&1 | sed -n '/Summary/,$p')
 echo "$R" | grep -E "I:|Peak:"
 TP=$(echo "$R" | grep "Peak:" | tail -1 | grep -o -- '-\?[0-9.]*' | head -1)
-python3 -c "import sys; sys.exit(0 if $TP <= -1.5 else 1)" || { echo "TRUE PEAK $TP > -1,5"; exit 1; }
+python3 -c "import sys; sys.exit(0 if $TP <= -1.8 else 1)" || { echo "TRUE PEAK $TP > -1,8"; exit 1; }
