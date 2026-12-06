@@ -785,6 +785,11 @@ function dibujarPanel(x, W, H, e) {
   x.fillStyle = NAV2; x.fillRect(0, 0, W, 170); x.fillStyle = VRD; x.fillRect(0, 170, W, 10);
   avatar(x, AV_VET, 96, 86, 54); x.fillStyle = CRM; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 66); x.fillText("Hoy · agente de IA", 176, 90);
   let y = 214;
+  if (e.espera) {   // (r3) la mañana, antes de que entre nada: tenue, sin pantalla lisa
+    x.globalAlpha = 0.55; x.fillStyle = "#ffffff"; x.strokeStyle = NAV2; x.lineWidth = 6; x.beginPath(); x.roundRect(30, y, W - 60, 206, 28); x.fill(); x.stroke();
+    x.fillStyle = NAV2; x.font = F(800, 70); x.textAlign = "left"; x.fillText("Contestó:", 64, y + 106); x.font = F(900, 130); x.fillText("0", 440, y + 108);
+    x.font = F(700, 60); x.textAlign = "center"; x.fillText("Esperando mensajes…", W / 2, y + 340); x.globalAlpha = 1; return;
+  }
   const tarj = (h, on, f) => { if (on) { x.fillStyle = "#ffffff"; x.strokeStyle = NAV2; x.lineWidth = 6; x.beginPath(); x.roundRect(30, y, W - 60, h, 28); x.fill(); x.stroke(); f(y); } y += h + 20; };
   tarj(206, e.n >= 1, (yy) => { x.fillStyle = NAV2; x.font = F(800, 70); x.textAlign = "left"; x.fillText("Contestó:", 64, yy + 106); x.fillStyle = NAV; x.font = F(900, 130); x.fillText("7", 440, yy + 108); okCirc(x, W - 128, yy + 103, 62); });
   tarj(276, e.n >= 2, (yy) => { x.fillStyle = NAV2; x.font = F(800, 66); x.textAlign = "left"; x.fillText("Baños agendados:", 64, yy + 80); x.fillStyle = NAV; x.font = F(900, 112); x.fillText("5", 64, yy + 194); okCirc(x, 190, yy + 190, 48); x.fillStyle = VERD; x.font = F(900, 100); x.textAlign = "right"; x.fillText("$ 4.750", W - 64, yy + 194); });
@@ -837,11 +842,11 @@ function dibujarInterfaz(t) {
     k = JSON.stringify(e); if (k !== cI && t >= T.q4 - 0.1) { cI = k; dibujarParaVos(INS_I.tex.userData.x, 860, 1420, e); INS_I.tex.needsUpdate = true; const x = pantI.userData.x; x.save(); x.scale(520 / 860, 1060 / 1420); dibujarParaVos(x, 860, 1420, e); x.restore(); pantI.needsUpdate = true; } }
   // el celular de la veterinaria en 3D
   { const n = t < T.cont[1] ? 1 : t < T.cont[2] ? 4 : 7;
-    k = t < P1 ? (t < T.p4 ? (t < T.p3 ? "msg1" : "p3" + n) : "p47") : t < T.q1d + 0.12 ? "off" : "ok";
+    k = t < P1 ? (t < T.p4 ? (t < T.p3 ? "msg1" : "p3" + n) : "p47") : t < T.q1d - 0.02 ? "off" : "ok";
     if (k !== cS) { cS = k; dibujarCelS(pantS.userData.x, 520, 1060, k.startsWith("msg") ? "msg" : k.startsWith("p3") ? "p3" : k === "p47" ? "p4" : k, k === "p47" ? 7 : n); pantS.needsUpdate = true; } }
   // la tablet de la pared (parte 2) y la del mostrador (cierre)
   if (t >= P2) {
-    const e = pa === "Q3t" ? { n: T.filas.filter((f) => t >= f).length, pv: t >= T.paravos ? (Math.floor((t - T.paravos) / 0.22) % 2 ? 1 : 2) : 0 } : t < T.q3t ? { n: 0, pv: 0 } : { n: 4, pv: t >= T.q4b ? 0 : 1 };
+    const e = pa === "Q3t" ? { n: T.filas.filter((f) => t >= f).length, pv: t >= T.paravos ? (Math.floor((t - T.paravos) / 0.22) % 2 ? 1 : 2) : 0 } : t < T.q3t ? { n: 0, pv: 0, espera: 1 } : { n: 4, pv: t >= T.q4b ? 0 : 1 };
     k = JSON.stringify(e); if (k !== cW) { cW = k; dibujarPanel(pantW.userData.x, 900, 1272, e); pantW.needsUpdate = true; }
     if (cT !== "c") { cT = "c"; dibujarPanel(pantT.userData.x, 900, 1272, { n: 4, pv: 0 }); pantT.needsUpdate = true; }
   }
@@ -945,7 +950,7 @@ const MORA_B = { x: BX + TUB.x + 0.06, y: TUB.piso + 0.1, z: TUB.z, giro: 0.4 };
 const INES_D = { x: BX + BR + 0.02, z: (DR0 + DR1) / 2 - 0.05 };  // asomada a la puerta del consultorio
 const INES_C = { x: -0.2, z: -1.02 };                    // en el consultorio, detrás de la mesa
 const INES_R = { x: VX + 0.1, z: -0.5 };                 // delante del mostrador, a cámara (cierre)
-const TOTO_R = { x: VX + 0.5, y: MOS.alto, z: -0.98 };
+const TOTO_R = { x: VX + 0.4, y: MOS.alto, z: -0.98 };
 const GRA_P = { x: BX + (DB0 + DB1) / 2, z: BZ - 0.12 };   // Graciela en la puerta de la recepción
 const CELI_P = V3(0.16, MESA.alto + 0.17, -0.58);        // el celular de Inés en su soporte, sobre la mesa de acero
 const SOPI = new THREE.Group(); SOPI.position.set(CELI_P.x, MESA.alto + 0.01, CELI_P.z); SOPI.rotation.y = -1.15; scene.add(SOPI);
@@ -962,10 +967,10 @@ const KBC = CK.KBC || [BX - 0.2, 1.56, 0.95, BX - 0.34, 1.5, -1.45, 44];        
 const KI = CK.KI || [BX - 0.25, 1.5, 0.7, BX + 0.9, 1.42, -0.95, 46];                 // Inés en la puerta
 const KBD = CK.KBD || [BX + 0.85, 1.58, 0.4, BX - 0.36, 1.44, -1.36, 50];               // Bruno desde la puerta ("¿Con qué mano?")
 const KN = CK.KN || [BX + 0.98, 1.68, -0.6, BX + 0.4, 1.45, -1.62, 50];                // la nariz en la pantalla
-const KP4 = CK.KP4 || [BX - 1.2, 1.45, 1.8, BX - 1.62, 1.18, -1.0, 48];                // la mesa de secado: Toto y Bruno
+const KP4 = CK.KP4 || [BX - 1.45, 1.45, 1.9, BX - 1.72, 1.18, -1.0, 50];                // la mesa de secado: Toto y Bruno
 const KP4C = CK.KP4C || [BX - 1.05, 1.52, 0.8, BX - 1.33, 1.4, -1.3, 42];              // Bruno con el celular
 const KT = CK.KT || [BX - 0.6, 0.9, 0.55, BX - 0.5, 2.6, -1.1, 58];                 // contrapicado: el techo
-const KP5B = CK.KP5B || [BX - 1.3, 1.6, 1.55, BX - 1.62, 1.5, -1.0, 50];              // "No sale." y el copo
+const KP5B = CK.KP5B || [BX - 1.5, 1.6, 1.7, BX - 1.72, 1.45, -1.0, 52];              // "No sale." y el copo
 const KQ1D = CK.KQ1D || [BX + 0.4, 1.44, -0.95, BX + 0.59, 1.36, -1.66, 38];           // el celular en el estante
 const KQ2B = CK.KQ2B || [BX - 0.05, 1.56, 1.38, BX - 0.18, 1.33, -1.2, 46];
 const KTAB0 = CK.KTAB0 || [TABP.x, 1.93, TABP.z + 1.02, TABP.x, 1.94, TABP.z, 40];              // la tablet de la pared
@@ -1006,7 +1011,7 @@ const PLANOS = [
   ["Q5", T.q5, [[T.q5, ...KQ5], [T.q5b, ...off(KQ5, [0, 0, -0.08, 0, 0, 0, 0])]]],
   ["Q5b", T.q5b, [[T.q5b, ...KQ5B], [T.q5m, ...off(KQ5B, [0, 0, -0.08, 0, 0, 0, -1])]]],
   ["Q5m", T.q5m, [[T.q5m, ...KQ5], [r2(T.sac2 + 0.2), ...KQ5], [r2(T.sac2 + 0.6), ...KQ5M], [T.q5c, ...off(KQ5M, [0, 0, 0, 0, 0.03, 0, 0])]]],
-  ["Q5c", T.q5c, [[T.q5c, ...off(KBC, [0.12, 0, 0.05, 0.14, 0, 0, 4])], [T.c, ...off(KBC, [0.12, 0, -0.05, 0.14, 0, 0, 3])]]],
+  ["Q5c", T.q5c, [[T.q5c, ...off(KBC, [0.06, 0, 0.12, 0.08, 0, 0, 7])], [T.c, ...off(KBC, [0.06, 0, 0.02, 0.08, 0, 0, 6])]]],
   ["C", T.c, [[T.c, ...KC], [DUR, ...off(KC, [0, 0, -0.1, 0, 0, 0, 0])]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.3) { console.error(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s), se saca`); PLANOS.splice(i, 1); } }
@@ -1055,7 +1060,8 @@ function poseBruno(t) {
     const p = poseEn(t, [
       [0, { ...base, ...aC(0.22, 0.34), ...BUENA, ojos: { abiertos: 0.9, feliz: 0.2, y: -0.4, x: 0.15 } }],
       [r2(T.b9 + 0.1), { ...aC(0.25, 0.3), ...BUENA, cejas: { alto: 0.65, ang: 0.0 } }, 0.2],
-      [T.q3b, { giro: 0.62, inclina: 0.06, ...aC(0.3, 0.0), ...BUENA, ojos: { abiertos: 1, feliz: 0.3, x: 0.2, y: 0 }, cejas: { alto: 0.45, ang: 0.0 }, ...ARRIBA }, 0.01],
+      [T.q3b, { giro: 0.62, inclina: 0.06, ...aC(-0.55, 0.5), ...BUENA, ojos: { abiertos: 1, feliz: 0.3, x: -0.6, y: -0.5 }, cejas: { alto: 0.45, ang: 0.0 }, ...ARRIBA }, 0.01],
+      [r2(T.b10 - 0.06), { ...aC(0.3, 0.0), ojos: { abiertos: 1, feliz: 0.3, x: 0.2, y: 0 } }, 0.12],
       [r2(T.b10 + LEN.b10 + 0.12), { ...aC(-0.35, -0.14), ...MEDIA }, 0.25],   // señala la tablet con el mentón
     ]);
     if (t < T.q3b) {
@@ -1071,7 +1077,8 @@ function poseBruno(t) {
     [r2(T.saca + 0.65), { ...aC(0.2, 0.22), ojos: { abiertos: 0.95, y: -0.45, x: 0.25 }, cejas: { alto: 0.45, ang: 0.45 } }, 0.65],
     [r2(T.sac + 0.12), { cabeza: { giro: 0.0, asiente: -0.12, ladea: 0.05 }, ojos: { abiertos: 0.0 }, cejas: { alto: -0.3, ang: 0.3 }, boca: { sonrisa: -0.5, abierta: 0, ancho: 0.8 }, inclina: 0.16 }, 0.1],
     [r2(T.sac + 0.98), { ...aC(0.2, 0.2), ...CARA.resignado, ojos: { abiertos: 0.5, tension: 0.5, x: 0.2, y: -0.35 }, inclina: 0.26 }, 0.22],
-    [T.p2b, { giro: 0.62, inclina: 0.06, ...aC(0.3, 0.0), ...CARA.incredula, cejas: { alto: 0.45, ang: 0.2, asim: 0.5 }, ojos: { abiertos: 0.85, x: 0.2, y: 0, tension: 0 }, boca: { sonrisa: -0.15, abierta: 0, ancho: 0.9 }, ...ARRIBA }, 0.01],
+    [T.p2b, { giro: 0.62, inclina: 0.06, ...aC(-0.55, 0.5), ...CARA.incredula, cejas: { alto: 0.45, ang: 0.2, asim: 0.5 }, ojos: { abiertos: 0.85, x: -0.6, y: -0.5, tension: 0 }, boca: { sonrisa: -0.15, abierta: 0, ancho: 0.9 }, ...ARRIBA }, 0.01],
+    [r2(T.b4 - 0.06), { ...aC(0.3, 0.0), ojos: { abiertos: 0.85, x: 0.2, y: 0, tension: 0 } }, 0.12],
     [T.p3, { x: BX - 0.06, z: -1.6, giro: 1.4, inclina: 0.12, ...aC(0.12, 0.05), ...CARA.concentrada, ojos: { abiertos: 0.8, x: 0.3, y: -0.1 }, cejas: { alto: 0.3, ang: 0.3, asim: 0 }, manoI: [0.34, 0.52, 0.22], manoD: [-0.4, 0.4, 0.1], codoI: [0.9, -0.5, 0.0], codoD: null }, 0.01],
     [T.nariz, { inclina: 0.36, ...aC(0.14, 0.0), ojos: { abiertos: 0.45, x: 0.5, y: -0.2 }, cejas: { alto: 0.5, ang: 0.4 } }, 0.5],
     [r2(T.nariz + 0.3), { inclina: 0.3, ojos: { abiertos: 0.9, x: 0.5, y: -0.1 }, cejas: { alto: 0.7, ang: 0.2 } }, 0.15],
@@ -1208,7 +1215,7 @@ function renderAt(tIn) {
   ESP_MANOS.forEach((g) => { g.visible = (!p2 && t < T.p4) || (p2 && t < T.q2b) || q5; });
   ESP_CARA.visible = !p2 && t >= T.sac + 0.42 && t < T.p4; ESP_NARIZ.visible = !p2 && t >= T.nariz + 0.1 && t < T.p4;
   TOALLA_B.visible = ban && (p2 || t < T.p4); TOALLA_H.visible = !p2 && t >= T.p4;
-  TABW.visible = p2; ESP_CEL.visible = !p2 && t >= T.sac + 0.45;
+  TABW.visible = p2 && pa !== "Q2b"; ESP_CEL.visible = !p2 && t >= T.sac + 0.45;
   guantes(pa !== "C", pa !== "C" && !(pa === "Q4b" && t >= T.q4b + 0.32));
   // ---- poses (primero los perros: las manos de Bruno van al lomo) ----
   if (vis.toto) ponerPerro(toto, poseToto(t));

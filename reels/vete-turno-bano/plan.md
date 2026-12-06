@@ -138,7 +138,7 @@ Ver `partes/voces.md`. Bruno Schedar · Inés Sulafat · Graciela Gacrux · cart
      agenda por vos" / "scalerics.com"
 - Números idénticos en todas partes: sábado 10:40 · 7 mensajes · 5 baños · baño $ 950 · 5 × $ 950 = $ 4.750 · 7 = 5
   baños + 1 de horario + 1 para Inés · 11:02 (Silvia) · 11:08 / 11:10 (Pablo) · 12:20 / 12:21 (Bruno contesta) ·
-  turnos 12:30 · 15:00 · 16:30 · Mora 12:30 · Rocco 15:00. En la parte 2 quedan 12:30 y 15:00 tomados (los otros tres
+  turnos 12:30 · 15:00 · "Más horarios" · Mora 12:30 · Rocco 15:00. En la parte 2 quedan 12:30 y 15:00 tomados (los otros tres
   baños agendados no se listan: el panel muestra dos renglones y el total).
 
 ## SFX (solo de `reels/vete-historia/assets/sfx`; techo -31 LUFS por efecto, voz ≥ 6 LU arriba)

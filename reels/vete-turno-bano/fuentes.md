@@ -15,7 +15,7 @@ aconseja: dice "Eso lo ve la Dra. Inés. Ya le avisé: te llama ella." y se lo p
 - Parte 2: "Contestó: 7 ✓ · Baños agendados: 5 ✓ · $ 4.750 · Para vos: 1". No se muestra cuánto tardó más que "10:40 →
   10:40" (la hora del mensaje y la de la respuesta en el chat del caso).
 - Horas: 10:40 (mensaje de Graciela) · 11:02 (Silvia, por Luna) · 11:08 / 11:10 (Pablo y la nariz) · 12:20-12:21 (Bruno
-  contesta) · turnos libres de hoy 12:30 · 15:00 · 16:30 · Mora 12:30 · Rocco (de Pablo) 15:00.
+  contesta) · turnos libres de hoy 12:30 · 15:00 · "Más horarios" · Mora 12:30 · Rocco (de Pablo) 15:00.
 - "Sábado": sin fecha ni número de día en pantalla (no hay calendario que verificar).
 
 ## Lo que hace el producto (lo que vendemos, según CLAUDE.md, sin datos de afuera)

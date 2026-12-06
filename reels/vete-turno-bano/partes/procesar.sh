@@ -21,6 +21,6 @@ v ${B10:-10-bruno-d}    b10                    # Bruno "Con ninguna."
 v ${I11:-11-ines-b}     i11                    # Inés "A Luna la llamo yo."
 v ${G12:-12-graciela-e} g12                    # Graciela (en la puerta) "Casi la baño yo."
 v ${B13:-13-bruno-a}    b13                    # Bruno "El techo lo pongo yo."
-v ${I14:-14b-ines-e}   i14 "${I14F:-atempo=1.2}"   # Inés "Comentá AGENTE y te mando cómo funciona para tu veterinaria."
+v ${I14:-14b-ines-e}   i14 "${I14F:-atempo=1.2,silenceremove=stop_periods=-1:stop_duration=0.08:stop_threshold=-35dB:stop_silence=0.04}"   # (r3) sin el atempo extra: se achican los silencios internos   # Inés "Comentá AGENTE y te mando cómo funciona para tu veterinaria."
 ffmpeg -loglevel error -y -i ../contable-consultas/assets/voice/narrador.wav -ar 48000 -ac 1 assets/voice/narrador.wav   # reusada
 for f in assets/voice/*.wav; do printf "%s %s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f) "$(ffmpeg -hide_banner -nostats -i $f -af astats=metadata=0 -f null - 2>&1 | grep -m1 'Peak level' | sed 's/.*: //')"; done

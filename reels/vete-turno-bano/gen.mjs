@@ -34,7 +34,7 @@ T.p1c = r2(T.sac + 0.8); T.b2 = r2(T.p1c + 0.1);
 // P2 · Inés se asoma por la puerta del consultorio con los guantes puestos: "Bruno, ¿contestaste el celular?" · P2b
 // contraplano de Bruno con los brazos enjabonados en alto: "¿Con qué mano?" · P2c Inés se mira los guantes
 T.p2 = r2(T.b2 + LEN.b2 + 0.1); T.i3 = r2(T.p2 + 0.18);
-T.p2b = r2(T.i3 + LEN.i3 + 0.06); T.b4 = r2(T.p2b + 0.12);
+T.p2b = r2(T.i3 + LEN.i3 + 0.45); T.b4 = r2(T.p2b + 0.25);   // (r3) pausa antes de "¿Con qué mano?"
 T.p2c = r2(T.b4 + LEN.b4 + 0.1);
 // P3 · montaje sin voz, 11:10: Bruno estira el cuello y aprieta la pantalla con la nariz (el contador "Sin contestar: 1 →
 // 4 → 7" arriba) · P3i el chat de Pablo: "jjjjjnnnn" / "¿Eso es un sí?"
@@ -58,13 +58,13 @@ T.q1 = P2; T.b1b = r2(P2 + 0.3); T.q1d = r2(P2 + 1.6); T.q1i = r2(T.q1d + 0.55);
 T.resp = r2(T.q1i + 0.25); T.botones = r2(T.q1i + 0.6); T.rq1 = r2(T.q1i + 0.65);
 // Q2 · sigue el inserto: toca 12:30 · "¿Cómo se llama?" · "Mora" · "Agendado ✓" · Q2b la bañera: Bruno enjuaga con el
 // duchador, Toto quieto: "No te moviste."
-T.q2 = r2(T.q1i + 1.9); T.toca = r2(T.q2 + 0.15); T.agendado = r2(T.q2 + 0.45);
+T.q2 = r2(T.q1i + 1.55); T.toca = r2(T.q2 + 0.15); T.agendado = r2(T.q2 + 0.45);
 T.q2b = r2(T.q2 + 1.45); T.b9 = r2(T.q2b + 0.35);
 // Q3 · Inés en la puerta (el encuadre de P2): "Bruno, ¿contestaste el celular?" (el mismo audio) · Q3b Bruno con los
 // brazos mojados en alto: "Con ninguna." · Q3t push-in a la tablet de la pared: el panel "Hoy · agente de IA"
 T.q3 = r2(T.b9 + LEN.b9 + 0.2); T.i3b = r2(T.q3 + 0.18);
-T.q3b = r2(T.i3b + LEN.i3 + 0.06); T.b10 = r2(T.q3b + 0.12);
-T.q3t = r2(T.b10 + LEN.b10 + 0.15); T.filas = [0, 0.3, 0.54, 0.78].map((d) => r2(T.q3t + d)); T.paravos = r2(T.q3t + 1.05); T.r77 = r2(T.q3t + 0.5);
+T.q3b = r2(T.i3b + LEN.i3 + 0.3); T.b10 = r2(T.q3b + 0.15);
+T.q3t = r2(T.b10 + LEN.b10 + 0.15); T.filas = [-0.05, 0.3, 0.54, 0.78].map((d) => r2(T.q3t + d)); T.paravos = r2(T.q3t + 1.05); T.r77 = r2(T.q3t + 0.5);
 // Q4 · el celular de Inés (inserto): "Para vos · 1": Luna no come · el agente: "Eso lo ve la Dra. Inés…" · Q4b Inés en
 // el consultorio se saca un guante y toca "Llamar a Silvia": "A Luna la llamo yo."
 T.q4 = r2(T.q3t + 1.95); T.resp4 = r2(T.q4 + 0.3); T.boton4 = r2(T.q4 + 0.6); T.rmed = r2(T.q4 + 0.75);
@@ -75,7 +75,7 @@ T.q5 = r2(Math.max(T.q4b + 1.35, T.i11 + LEN.i11 + 0.2)); T.q5b = r2(T.q5 + 0.75
 T.q5m = r2(T.g12 + LEN.g12 + 0.1); T.sac2 = r2(T.q5m + 0.08);
 T.q5c = r2(T.sac2 + 0.72); T.b13 = r2(T.q5c + 0.1); T.cae2 = r2(T.b13 + LEN.b13 - 0.05); T.plop2 = r2(T.cae2 + 0.4);
 // C · Inés a cámara en la recepción, Toto de moño en el mostrador: "Comentá AGENTE…"
-T.c = r2(T.plop2 + 0.32); T.i14 = r2(T.c - 0.3); T.palabraR = r2(T.c + 0.04);   // (r1) J-cut: "Comentá" arranca sobre el final de Q5
+T.i14 = r2(T.plop2 + 0.37); T.c = r2(T.i14 + 0.4); T.palabraR = r2(T.c + 0.04);   // (r1) J-cut: "Comentá" arranca sobre el final de Q5
 const DUR = Math.ceil((Math.ceil((T.i14 + LEN.i14 + 0.3) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 2.0);
 
