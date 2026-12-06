@@ -21,7 +21,7 @@ flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json
 flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/ferreteria-gremio.mp4
 bash paso10.sh                            # → renders/ferreteria-gremio-final.mp4
 ```
-Sin render ni portada (pedido del coordinador). `VER=portada` tiene una cámara provisoria de P4 (sin probar).
+
 
 ## Voces (partes/procesar.sh) — elegidas por STT y duración, NO escuchadas
 Gustavo **Alnilam** · Susana **Vindemiatrix** · Rulo **Achird** · cartel **Rasalgethi** (toma reusada de parrilla-no-vuelve).
@@ -81,3 +81,23 @@ Solo SFX de assets/sfx (los de corralon-cuenta); la cinta usa k-metal-liviano-2 
 - Tiradores de Rulo y rulos: revisar en primer plano (P4r/P4p se ven bien en mis cuadros).
 - Cierre: 0,45 s de Gustavo antes de la tarjeta; QR y tablet ocultos en C.
 - Sin revisar cuadro por cuadro los cortes (solo cada 0,5 s).
+
+## Ronda de corrección r1 (06-12, otro constructor) · revision-guion-r1.md
+- **M1** `rot3` / `rot3b` quedan en pantalla todo P4 (hasta "Nada.", 13,69), durante "¡Rulo! ¿Qué te hicimos?".
+- **M2** "$ 10.800 × 13 =" / "$ 140.400" (contador en pasos de 10.800) en tres.js, descripcion.txt, fuentes.md, plan.md,
+  guion.txt y ganchos.md. **ideas.md lo cambia el coordinador.**
+- **M3** sin el contraplano P2g: el segundo "Diez por ciento." suena sobre los tickets (globo arriba, sin cola); círculos
+  y rótulo al terminar la voz; tickets 1,75 s. Entrada de P4 0,6 s; aire tras "Colega." 0,25; g4 +0,2; cola de P5 0,2;
+  P5 arranca 0,35 tras "Eso. Nada."; P2 0,1 tras g4. **46,93 s · parte 1 21,27 · cartel 21,27-23,44 · parte 2 + cierre
+  23,49 s = 50,06 %** (con cartel 54,7 %).
+- **M4** tablet con `volvio`: "cada semana · 10 compras".
+- **B1** Q2r: el celular entra con 1.080 fijo, chip "+120" con pop, barra 90 % quieta, "Te faltan 120" (sin contar; SFX: pop + ding).
+- **B2** Q4: Rulo entra con las manos libres y el celular en alto (CELU_R visible en Q4); la caja aparece en el mostrador
+  en Q4r con el golpe.
+- **B4** descripcion.txt: "le llega un aviso automático". **B5** guion.txt al día (tiempos, P3 fundido, sin "Dos puntos."
+  / "Colega." de la parte 2). **B6** la palabra es **GREMIO** (ideas.md dice PUNTOS: lo corrige el coordinador). B3, B7 no.
+- Arte (pasadas propias a1, a2 cada 0,5 s + cortes): la cinta de Q4m quedaba DETRÁS del cuerpo de Rulo (CINTA_R → adelante,
+  escala 2,2) y Rulo cortado en el borde derecho (CM corrida a x 0,3); rotQ4 arriba (y 300) para no tapar las manos; Q2:
+  Rulo giraba y agachaba la cabeza detrás de los caños (sin giro); P4g: el estante del fondo le cruzaba los hombros a
+  Gustavo como un yugo (cámara baja, 1,1 m).
+- Mezcla: -14,0 LUFS, pico -1,7 dBFS; voz − resto mínimo +9,6 LU (mediana +26,0); sin voz máx -32,4 LUFS.
