@@ -1460,7 +1460,7 @@ function renderAt(tIn) {
   // ---- cámara ----
   if (pl[2]) ponerCam(catmull(pl[2], t), t);
   if (VER && VER.startsWith("cam:")) ponerCam(VER.slice(4).split(",").map(Number), t);
-  if (VER === "portada") ponerCam([0.5, 1.72, 2.5, 2.45, 1.3, -2.3, 46], t);
+  if (VER === "portada") ponerCam([-0.38, 1.8, 3.9, -0.38, 1.0, -0.2, 50], t);   // el fondo de la portada: los tres en el mostrador (t 1,2)
   if (window.__cam) ponerCam(window.__cam, t);
   camera.updateMatrixWorld(true);
   // ---- el local ----

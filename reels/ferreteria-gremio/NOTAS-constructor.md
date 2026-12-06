@@ -100,4 +100,6 @@ Solo SFX de assets/sfx (los de corralon-cuenta); la cinta usa k-metal-liviano-2 
   escala 2,2) y Rulo cortado en el borde derecho (CM corrida a x 0,3); rotQ4 arriba (y 300) para no tapar las manos; Q2:
   Rulo giraba y agachaba la cabeza detrás de los caños (sin giro); P4g: el estante del fondo le cruzaba los hombros a
   Gustavo como un yugo (cámara baja, 1,1 m).
+- Render 41 min (capture 40m56s, software GPU) · paso10 1m43s · final 46,93 s, -14,0 LUFS, pico -1,6 dBFS.
+- Portada: VER=portada = los tres en el mostrador (cámara [-0,38, 1,8, 3,9 → -0,38, 1,0, -0,2], t 1,2), `portada-src/fondo-limpio.png`; "Sábado, 9:30." / "¿Me hacés precio?" / FERRETERÍAS.
 - Mezcla: -14,0 LUFS, pico -1,7 dBFS; voz − resto mínimo +9,6 LU (mediana +26,0); sin voz máx -32,4 LUFS.
