@@ -1,21 +1,21 @@
-[sin narrador Orus: el chiste va en burbujas ("Cambié un cuerito.", el "Diez por ciento." que se repite tres veces con el mismo audio, "Colega.", y el remate en dos tiempos "Nada." / "Eso. Nada."), el pizarrón "PRECIO DE GREMIO · 10 %" y los dos tickets con el mismo descuento; la solución va en la interfaz recreada (la tarjeta de puntos en el celular de Susana y de Rulo, el panel "Quién vuelve y cada cuánto" en la tablet, el aviso automático al que dejó de venir, el premio canjeado) · voces por archivo en partes/*.txt (partes/voces.md) · estimado ~44,8 s: parte 1 0-20,2 · cartel 20,2-22,4 · parte 2 22,4-41,8 · cierre 41,8-44,8 (parte 2 + cierre = 22,4 s, 50 %; con el cartel, 55 %)]
+[sin narrador Orus: el chiste va en burbujas ("Cambié un cuerito.", el "Diez por ciento." que se repite tres veces con el mismo audio, "Colega.", y el remate en dos tiempos "Nada." / "Eso. Nada."), el pizarrón "PRECIO DE GREMIO · 10 %" y los dos tickets con el mismo descuento; la solución va en la interfaz recreada (la tarjeta de puntos en el celular de Susana y de Rulo, el panel "Quién vuelve y cada cuánto" en la tablet, el aviso automático al que dejó de venir, el premio canjeado) · voces por archivo en partes/*.txt (partes/voces.md) · construido: 46,93 s · parte 1 0-21,27 · cartel 21,27-23,44 · parte 2 23,44-43,85 · cierre 43,85-46,93 (parte 2 + cierre = 23,49 s, 50,1 %; con el cartel, 54,7 %)]
 [parte 1 · el problema · el mostrador de "Materiales Gustavo" (el de ferreteria-encargo y corralon-cuenta), sábado de mañana]
-[0-5,4 · P1 · cuadro 0: "FERRETERÍAS" gigante arriba y el chip "Sábado, 9:30." · el mostrador con la pared de cajoncitos y el pizarrón de tiza "PRECIO DE GREMIO · 10 %" · Gustavo atrás del mostrador (chaleco acolchado navy, lápiz de carpintero en la oreja) · Susana adelante, con un cartoncito de "CUERITOS ×2" entre dos dedos, en alto, y un rollo de teflón en el mostrador · atrás de ella, esperando, Rulo (sanitario, mameluco navy, rulos canosos) abrazado a una caja llena de caños de PVC, codos y flexibles · la burbuja ya asomando]
+[0-6,02 · P1 · cuadro 0: "FERRETERÍAS" gigante arriba y el chip "Sábado, 9:30." · el mostrador con la pared de cajoncitos y el pizarrón de tiza "PRECIO DE GREMIO · 10 %" · Gustavo atrás del mostrador (chaleco acolchado navy, lápiz de carpintero en la oreja) · Susana adelante, con un cartoncito de "CUERITOS ×2" entre dos dedos, en alto, y un rollo de teflón en el mostrador · atrás de ella, esperando, Rulo (sanitario, mameluco navy, rulos canosos) abrazado a una caja llena de caños de PVC, codos y flexibles · la burbuja ya asomando]
 SUSANA (0,15): Gustavo, ¿me hacés precio de gremio?
 GUSTAVO: ¿Sos del gremio?
 [Susana levanta el cartoncito de los cueritos, orgullosa]
 SUSANA: Cambié un cuerito.
 [Gustavo la mira un segundo, suspira y marca en la caja registradora]
 GUSTAVO: Diez por ciento.
-[5,4-10,6 · P2 · Rulo apoya su caja de caños en el mostrador (golpe; llena el ancho) · plano medio de Rulo, tranquilo]
+[6,02-11,46 · P2 · Rulo apoya su caja de caños en el mostrador (golpe; llena el ancho) · plano medio de Rulo, tranquilo]
 RULO: ¿Y a mí, que vengo todas las semanas?
-[el mismo audio de P1, el mismo gesto en la registradora]
+[el mismo audio de P1, sobre el inserto de los tickets (sin contraplano de Gustavo), con su globo arriba]
 GUSTAVO: Diez por ciento.
-[inserto (≥ 60 % del cuadro), los dos tickets lado a lado: "Susana · Cueritos ×2 + teflón · $ 200 · Gremio −10 % · $ 180" y "Rulo · Caños, codos y flexibles · $ 12.000 · Gremio −10 % · $ 10.800" · los dos "−10 %" se marcan con un círculo rojo apagado · rótulo rojo apagado "Una vez por año o todas las semanas: lo mismo"]
+[8,41 · inserto (≥ 60 % del cuadro), los dos tickets lado a lado: "Susana · Cueritos ×2 + teflón · $ 200 · Gremio −10 % · $ 180" y "Rulo · Caños, codos y flexibles · $ 12.000 · Gremio −10 % · $ 10.800" · los dos "−10 %" se marcan con un círculo rojo apagado al terminar la voz · rótulo rojo apagado "Una vez por año o todas las semanas: lo mismo"]
 [vuelta a los dos clientes: Susana le ofrece el puño a Rulo; Rulo mira el puño, después a Gustavo]
 SUSANA: Colega.
-[10,6-11,8 · P3 · chip "Tres meses después." · el mismo encuadre de P2 con el lugar de Rulo vacío en el mostrador · rótulo rojo apagado "13 semanas sin Rulo · $ 12.000 × 13 = $ 156.000"]
-[11,8-17,6 · P4 · remate · el portón, desde adentro hacia la vereda: Rulo pasa caminando con su caja de herramientas navy · Gustavo sale hasta el portón]
+[11,46 · P3 fundido con el arranque de P4 · chip "Tres meses después." · rótulo rojo apagado "13 semanas sin Rulo" / "$ 10.800 × 13 = $ 140.400" (el total cuenta rápido) sobre Gustavo de espaldas y Rulo que pasa por la vereda; queda en pantalla durante "¡Rulo! ¿Qué te hicimos?" hasta 13,74]
+[11,46-17,86 · P4 · remate · el portón, desde adentro hacia la vereda: Rulo pasa caminando con su caja de herramientas navy · Gustavo sale hasta el portón]
 GUSTAVO: ¡Rulo! ¿Qué te hicimos?
 [Rulo frena, se da vuelta, tranquilo, sin reproche]
 RULO: Nada.
@@ -23,33 +23,31 @@ GUSTAVO: ¿Y entonces?
 [pausa de ~0,6 s · la música baja, solo la calle · primer plano de Rulo, seco, levanta un hombro]
 RULO: Eso. Nada.
 [Rulo saluda con la mano y sigue caminando · Gustavo queda en el portón]
-[17,6-20,2 · P5 · remate del remate · contraplano desde la vereda: Gustavo de espaldas al local, mirando por donde se fue Rulo · atrás, en el mostrador, Susana, ahora con una cajita de herramientas verde y una llave stilson en la mano · el mismo audio del cuadro 0]
+[17,86-21,27 · P5 · remate del remate · contraplano desde la vereda: Gustavo de espaldas al local, mirando por donde se fue Rulo · atrás, en el mostrador, Susana, ahora con una cajita de herramientas verde y una llave stilson en la mano · el mismo audio del cuadro 0]
 SUSANA: Gustavo, ¿me hacés precio de gremio?
 [Gustavo, sin darse vuelta ni sacar la vista de la calle · el mismo audio, por tercera vez]
 GUSTAVO: Diez por ciento.
 [stinger]
 NARRADOR: Una tarjeta de puntos más tarde.
-[cartel · 20,2-22,4 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una tarjeta" / "de puntos" / "más tarde…" (nunca "Scalerics") · toma reusada de reels/parrilla-no-vuelve/assets/voice/narrador.wav (Rasalgethi, 2,05 s)]
+[cartel · 21,27-23,44 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una tarjeta" / "de puntos" / "más tarde…" (nunca "Scalerics") · toma reusada de reels/parrilla-no-vuelve/assets/voice/narrador.wav (Rasalgethi, 2,05 s)]
 [parte 2 · la solución · el mismo sábado, 9:30]
-[22,4-26,8 · Q1 · chip "Sábado, 9:30." · el encuadre del cuadro 0 · en el mostrador, un atril con el QR "SUMÁ PUNTOS · Materiales Gustavo" y la tablet en su atril; el pizarrón ahora dice "SUMÁ PUNTOS CON CADA COMPRA" · Susana con el cartoncito de cueritos, Rulo atrás con la caja de caños · el mismo audio del cuadro 0]
+[23,44-28,35 · Q1 · chip "Sábado, 9:30." · el encuadre del cuadro 0 · en el mostrador, un atril con el QR "SUMÁ PUNTOS · Materiales Gustavo" y la tablet en su atril; el pizarrón ahora dice "SUMÁ PUNTOS CON CADA COMPRA" · Susana con el cartoncito de cueritos, Rulo atrás con la caja de caños · el mismo audio del cuadro 0]
 SUSANA: Gustavo, ¿me hacés precio de gremio?
 [Gustavo le señala el QR con el lápiz de carpintero]
 GUSTAVO: Mejor. Sumás puntos.
 [Susana escanea · inserto de su celular (≥ 60 %): la tarjeta "Materiales Gustavo · Hola, Susana" · "Esta compra: +2" · "Tenés 2 puntos" · renglón chico "1 punto cada $ 100" · rótulo verde "Suma con cada compra, en el celular"]
-[26,8-32,0 · Q2 · Rulo apoya la caja de caños (el encuadre y el audio de P2)]
+[28,35-33,7 · Q2 · Rulo apoya la caja de caños (el encuadre y el audio de P2)]
 RULO: ¿Y a mí, que vengo todas las semanas?
 [Gustavo gira la tablet hacia él]
 GUSTAVO: A vos se te nota.
-[inserto de la tablet (≥ 60 %): "Quién vuelve y cada cuánto" · "Rulo · sanitario · cada semana · 9 compras · 1.080 pts" (resaltado en verde) · "Tito · cada 2 semanas · 4 compras · 460 pts" · "Susana · 1 compra · 2 pts" · corte al celular de Rulo: "Hola, Rulo" · "Esta compra: +120" · "1.080 puntos" · barra casi llena "Te faltan 120 para tu premio: cinta métrica de 8 m" · rótulo verde "El dueño ve quién vuelve y cada cuánto"]
-[vuelta a los dos clientes: Susana le muestra su celular a Rulo; ahora el que ofrece el puño es Rulo]
-SUSANA: Dos puntos.
-RULO: Colega.
-[32,0-36,4 · Q3 · chip "Tres semanas sin Rulo." · la tablet sola en el mostrador, nadie la toca: "Dejaron de venir" · "Rulo · venía cada semana · hace 3 semanas que no viene" (rojo apagado) → "Aviso enviado ✓" (verde, automático) · corte: Rulo en una obra, apoyado en la camioneta, le vibra el celular · inserto (≥ 60 %), chat genérico de "Materiales Gustavo": "Rulo, hace 3 semanas que no te vemos. Te faltan 120 puntos para tu cinta métrica de 8 m." · rótulo verde "Al que deja de venir, le llega un aviso"]
+[inserto de la tablet (≥ 60 %): "Quién vuelve y cada cuánto" · "Rulo · sanitario · cada semana · 9 compras · 1.080 pts" (resaltado en verde) · "Tito · cada 2 semanas · 4 compras · 460 pts" · "Susana · 1 compra · 2 pts" · corte al celular de Rulo: "Hola, Rulo" · "1.080 puntos" fijo · chip "Esta compra: +120" que entra con un pop · barra al 90 % quieta "Te faltan 120 para tu premio: cinta métrica de 8 m" · rótulo verde "El dueño ve quién vuelve y cada cuánto"]
+[sin la vuelta a los dos clientes: "Dos puntos." / "Colega." se recortaron]
+[33,7-38,19 · Q3 · chip "Tres semanas sin Rulo." · la tablet sola en el mostrador, nadie la toca: "Dejaron de venir" · "Rulo · venía cada semana · hace 3 semanas que no viene" (rojo apagado) → "Aviso enviado ✓" (verde, automático) · corte: Rulo en una obra, apoyado en la camioneta, le vibra el celular · inserto (≥ 60 %), chat genérico de "Materiales Gustavo": "Rulo, hace 3 semanas que no te vemos. Te faltan 120 puntos para tu cinta métrica de 8 m." · rótulo verde "Al que deja de venir, le llega un aviso"]
 RULO: ¡Uh, la cinta!
-[36,4-41,8 · Q4 · chip "Ese sábado." · el encuadre de P4, al revés: Rulo entra por el portón con otra caja de caños y el celular en la mano · Gustavo en el mostrador · el mismo audio de P4]
+[38,19-43,85 · Q4 · chip "Ese sábado." · el encuadre de P4, al revés: Rulo entra por el portón con las manos libres y el celular en alto (la caja de caños aparece en el mostrador en el plano siguiente, con el golpe) · Gustavo en el mostrador · el mismo audio de P4]
 GUSTAVO: ¡Rulo! ¿Qué te hicimos?
 [Rulo levanta el celular con el aviso]
 RULO: Me escribieron.
-[escanea el QR · inserto de su celular: "+120" · "1.200 puntos" · la barra se llena · "¡Premio! Cinta métrica de 8 m" · botón verde "Canjear" → "Canjeado ✓" · Gustavo le alcanza la cinta métrica por el mostrador · en la tablet: "Rulo · ✓ volvió" · rótulo verde "Semanas sin Rulo: 13 → 3" · Rulo estira la cinta, la suelta y se enrolla sola de un chasquido]
-[cierre · 41,8-44,8 · Gustavo a cámara atrás del mostrador, el QR y la tablet a los lados · tarjeta "Comentá" / "GREMIO" (en el recuadro verde) / "y te mando cómo funciona para tu ferretería" · línea chica "Tarjeta de puntos con aviso al que deja de venir · scalerics.com"]
+[escanea el QR · inserto de su celular: "+120" · "1.200 puntos" · la barra se llena · "¡Premio! Cinta métrica de 8 m" · botón verde "Canjear" → "Canjeado ✓" · Gustavo le alcanza la cinta métrica por el mostrador · en la tablet: "Rulo · cada semana · 10 compras · ✓ volvió · 1.200 pts" · rótulo verde "Semanas sin Rulo: 13 → 3" · Rulo estira la cinta, la suelta y se enrolla sola de un chasquido]
+[cierre · 43,85-46,93 · Gustavo a cámara atrás del mostrador, el QR y la tablet a los lados · tarjeta "Comentá" / "GREMIO" (en el recuadro verde) / "y te mando cómo funciona para tu ferretería" · línea chica "Tarjeta de puntos con aviso al que deja de venir · scalerics.com"]
 GUSTAVO: Comentá GREMIO y te mando cómo funciona para tu ferretería.

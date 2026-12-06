@@ -1149,13 +1149,13 @@ const CR_ = (k) => L2([-0.3, 1.62, -1.35, 0.5, 1.3, 0.5, 50], [-0.27, 1.6, -1.25
 const C2 = (k) => L2([0.14, 1.62, 3.7, 0.14, 1.32, 0.0, 56], [0.14, 1.6, 3.55, 0.14, 1.32, 0.0, 55], k);            // Susana y Rulo: el puño
 const CV = (k) => L2([0.9, 1.72, 1.15, 2.5, 1.3, -2.6, 54], [1.0, 1.7, 0.9, 2.5, 1.3, -2.6, 53], k);               // de adentro al portón: Rulo pasa por la vereda (P4)
 const CRu = (k) => L2([GP.x + 0.4, 1.6, GP.z + 0.25, RV.x, 1.42, RV.z, 44], [GP.x + 0.42, 1.6, GP.z + 0.15, RV.x, 1.42, RV.z, 43], k);   // Rulo: "Nada."
-const CGp = (k) => L2([RV.x + 0.2, 1.6, RV.z - 0.8, GP.x, 1.42, GP.z, 40], [RV.x + 0.18, 1.6, RV.z - 0.7, GP.x, 1.43, GP.z, 39], k);      // Gustavo en el portón: "¿Y entonces?"
+const CGp = (k) => L2([RV.x + 0.2, 1.1, RV.z - 0.8, GP.x, 1.5, GP.z, 40], [RV.x + 0.18, 1.1, RV.z - 0.7, GP.x, 1.51, GP.z, 39], k);   // cámara baja: el estante del fondo queda tapado por el torso      // Gustavo en el portón: "¿Y entonces?"
 const CRc = (k) => L2([GP.x + 0.3, 1.52, GP.z + 0.35, RV.x, 1.45, RV.z, 37], [GP.x + 0.34, 1.52, GP.z + 0.2, RV.x, 1.46, RV.z, 33], k);     // primer plano de Rulo: la pausa y "Eso. Nada."
 const CV5 = (k) => L2([4.2, 1.65, -6.2, 1.5, 1.34, -0.6, 37], [4.1, 1.63, -5.9, 1.5, 1.34, -0.6, 35], k);     // desde la vereda: Gustavo adelante, Susana al fondo (P5)
 const CQ = (k) => L2([0.35, 1.62, 1.85, -0.42, 1.3, -0.35, 50], [0.3, 1.6, 1.7, -0.42, 1.29, -0.35, 48], k);    // Gustavo señala el QR
 const CO = (k) => L2([RUO.x + 0.55, 1.5, RUO.z - 2.2, RUO.x + 0.05, 1.36, RUO.z, 44], [RUO.x + 0.5, 1.5, RUO.z - 2.05, RUO.x + 0.05, 1.37, RUO.z, 42], k);   // Rulo en la obra
 const CE = (k) => L2([2.15, 1.7, 3.3, 2.6, 1.3, -1.6, 44], [2.1, 1.68, 3.2, 2.5, 1.3, -1.6, 43], k);           // Q4: Rulo entra por el portón (la cámara lo sigue)
-const CM = (k) => L2([0.05, 1.62, 3.65, 0.05, 1.34, 0.0, 54], [0.05, 1.6, 3.5, 0.05, 1.34, 0.0, 53], k);          // Gustavo le alcanza la cinta: de perfil, el mostrador al medio
+const CM = (k) => L2([0.3, 1.62, 3.7, 0.3, 1.34, 0.0, 54], [0.3, 1.6, 3.55, 0.3, 1.34, 0.0, 53], k);          // Gustavo le alcanza la cinta: de perfil, el mostrador al medio
 const CC = (k) => L2([-0.07, 1.55, 1.75, -0.52, 1.3, -0.6, 39], [-0.09, 1.54, 1.65, -0.52, 1.31, -0.6, 38], k);       // el cierre
 const PLANOS = [];
 function armarPlanos() {
@@ -1292,7 +1292,7 @@ function poseGustavo(t) {
   p.t = t; bocaVoz(p, t, T.g18, ENV.g18, 0.6); return p;
 }
 // la cinta métrica en Q4m: de la mano de Gustavo (estirada sobre el mostrador) a las manos de Rulo
-const CINTA_G = V3(0.0, Y + 0.1, -0.12), CINTA_M = V3(0.42, Y + 0.1, 0.2), CINTA_R = V3(0.36, Y + 0.36, 0.5);
+const CINTA_G = V3(0.0, Y + 0.1, -0.12), CINTA_M = V3(0.42, Y + 0.1, 0.2), CINTA_R = V3(0.5, Y + 0.08, 1.08);   // adelante de Rulo (antes quedaba detrás de su cuerpo)
 function cintaEn(t) { const u = eio(sg(t, T.cinta + 0.1, T.cinta + 0.4)), v = eio(sg(t, T.cinta + 0.42, T.estira)); return CINTA_G.clone().lerp(CINTA_M, u).lerp(CINTA_R, v); }
 // ---- Susana ----
 const SUS_G = 0.85;   // de 3/4: mira a Gustavo y se le ve la cara desde la cámara general
@@ -1369,8 +1369,8 @@ function poseRulo(t) {
       [T.p2c, { giro: -0.8, ...aC(-0.3, 0.2), ...CARA.neutra, ojos: { abiertos: 1, x: -0.4, y: -0.5 }, cejas: { alto: 0.4, ang: 0.1, asim: 0.5 }, manoI: [0.29, -0.08, 0.04], manoD: [-0.29, -0.08, 0.04] }, 0.01],
       [T.s6 + LEN.s6 + 0.12, { ...aC(-0.95, 0.0), ...CARA.neutra, ojos: { abiertos: 1, x: -0.6, y: 0 }, cejas: { alto: 1.0, ang: 0.3, asim: 0 }, boca: { sonrisa: 0.1, abierta: 0, ancho: 0.85 } }, 0.22]);
     else claves.push(
-      [T.gira + 0.4, { ...aC(0.35, 0.22), ...TRANQUI, cejas: { alto: 0.8, ang: 0.3, asim: 0 } }, 0.3],
-      [T.g13 + 0.5, { ...aC(0.2, 0.1), ...FELIZ }, 0.3]);
+      [T.gira + 0.4, { ...aC(-0.12, 0.0), ...TRANQUI, cejas: { alto: 0.8, ang: 0.3, asim: 0 } }, 0.3],   // sin girar ni agachar la cabeza: se metía detrás de los caños
+      [T.g13 + 0.5, { ...aC(-0.1, 0.0), ...FELIZ }, 0.3]);
     const p = poseEn(t, claves);
     p.t = t; bocaVoz(p, t, tv, ENV.r5, 0.55); return p;
   }
@@ -1542,7 +1542,7 @@ function renderAt(tIn) {
   // Q4m · la cinta métrica: de Gustavo a Rulo; Rulo la estira y se enrolla sola de un chasquido
   CINTA.visible = pa === "Q4m" && t >= T.cinta - 0.02;
   if (CINTA.visible) {
-    const c = cintaEn(t), s = 1.7 * (0.6 + 0.4 * bk(sg(t, T.cinta - 0.02, T.cinta + 0.2)));
+    const c = cintaEn(t), s = 2.2 * (0.6 + 0.4 * bk(sg(t, T.cinta - 0.02, T.cinta + 0.2)));
     CINTA.position.copy(c); CINTA.scale.setScalar(s); CINTA.rotation.set(0, 0, 0);
     const L = 0.34 * eo(sg(t, T.estira, T.estira + 0.4)) * (1 - ei(sg(t, T.chasquido - 0.1, T.chasquido)));
     CINTA.userData.sale(L);
@@ -1599,7 +1599,7 @@ function renderAt(tIn) {
     if (pa === "Q3u") uno("r16", T.r16, 560, 500, boca(rulo));
     if (pa === "Q4") dos("g7", T.g7b, 330, 560, boca(gustavo));
     if (pa === "Q4r") uno("r17", T.r17, 540, 330, boca(rulo));
-    if (pa === "Q4m") rot("rotQ4", T.rotQ4, 1640);
+    if (pa === "Q4m") rot("rotQ4", T.rotQ4, 300);
   }
   renderer.render(scene, camera);
 }
