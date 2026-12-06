@@ -41,3 +41,11 @@ voz-resto mínimo 14,7 LU (pareado), 7,1 criterio viejo · máximo sin voz -31,0
   DUR 46,77 s · solución 50,2 % (54,7 % con el cartel) · cierre 2,96 s.
 - Sonido: chorro real CC0 (BigSoundBank #0171, fuentes.md) en Q2b; EQ de parlante en g5/g6; cama -1,2 dB.
 - Render r1: 24 min 21 s de captura; paso 10: 48 s. Final 46,77 s, -14,0 LUFS, pico -4,7 dBFS, máximo sin voz -31,5.
+
+## Ronda 3
+- Pausa antes de "¿Con qué mano?" (p2b = fin i3 + 0,45; b4 = p2b + 0,25, Bruno mira sus brazos); en Q3 0,45 s antes de
+  "Con ninguna."; Q1i 0,35 s más corto. Tablet con "Contestó: 0 / Esperando mensajes…" antes de Q3t y oculta en Q2b.
+  KP4/KP5B más abiertos (Toto entero), Q5c corrido. 0,37 s libres entre plop2 y "Comentá" (J-cut 0,4 s sobre Q5).
+- i14 vuelve a la toma con atempo 1,2 (procesar.sh, sin el 1,12 extra; quitar silencios no achicó nada). Ojo: procesar.sh
+  necesita reels/contable-consultas para el narrador (no está en este checkout parcial; narrador.wav ya está en assets).
+- DUR 47,9 s · solución 50,3 % · cierre 3,2 s · render 23 min 53 s · -14,0 LUFS, pico -5,4, sin voz máx -31,5, voz-resto mín 7,5 LU.
