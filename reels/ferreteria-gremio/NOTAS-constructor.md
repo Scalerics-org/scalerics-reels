@@ -103,3 +103,25 @@ Solo SFX de assets/sfx (los de corralon-cuenta); la cinta usa k-metal-liviano-2 
 - Render 41 min (capture 40m56s, software GPU) · paso10 1m43s · final 46,93 s, -14,0 LUFS, pico -1,6 dBFS.
 - Portada: VER=portada = los tres en el mostrador (cámara [-0,38, 1,8, 3,9 → -0,38, 1,0, -0,2], t 1,2), `portada-src/fondo-limpio.png`; "Sábado, 9:30." / "¿Me hacés precio?" / FERRETERÍAS.
 - Mezcla: -14,0 LUFS, pico -1,7 dBFS; voz − resto mínimo +9,6 LU (mediana +26,0); sin voz máx -32,4 LUFS.
+
+## Ronda de corrección r2 (06-12) · revisores independientes r1 (arte, sonido, guion)
+- Q4: cámara CE desde el lado de los clientes: Gustavo en el mostrador a la izquierda (saluda, "¡Rulo!") y Rulo entero
+  que entra por el portón; contraplano nuevo **Q4g** (Gustavo de frente, "¿Qué te hicimos?") desde g7b + CORTE − 0,08.
+- P2c: cámara corrida (x 1,0, y 1,8): Gustavo asoma entre Susana y Rulo; la caja girada (los caños no le tapan la boca);
+  globo "Colega." arriba a la izquierda (no pisa el pizarrón); puño a la altura del pecho, hacia Rulo.
+- P4: plano más abierto (Gustavo chico a la izquierda, Rulo entero caminando). P5 en tres planos: general (Gustavo
+  entero), **P5s** Susana con la cajita y la stilson en su línea, **P5g** push-in a Gustavo en "Diez por ciento.".
+- Q2r: "Total 1.080" + "Esta compra: +120". Q1g: la tablet acostada en el atril hasta Q2 y Gustavo señala el QR con el
+  índice (sin lápiz en la mano). "Cinta métrica" con ajuste al ancho (≥ 22 px de margen). Q4m: la cinta más baja y
+  menos estirada (no sale por el borde). Cierre: cámara más alta (la cara arriba de la tarjeta, la oreja adentro),
+  tarjeta en top 1070 y línea chica en 1500. CA más cerrado (sin franja de piso). Chat del aviso ya escrito al entrar.
+  Avatar de Tito con ojos, nariz y boca. Tickets: círculo más chato (no corta "Gremio"), fecha a 46 px. Q3u: encuadre
+  corrido (la oreja adentro).
+- Tiempos: tickets 1,4 s; Q2t 1,45; Q2r 1,25; Q3 1,15; "¡Uh, la cinta!" arranca sobre el chat (q3c + 0,55, globo arriba;
+  el chip "Tres semanas sin Rulo." se va antes) → hueco sin voz 31,0-34,24 (3,2 s). Para mantener la solución ≥ 50 %:
+  Q1c 1,8 s, Q4r +0,25 (Rulo levanta el celular), Q4c 1,65, Q4m 1,85, hold de Q3u 0,45. g18 arranca 0,15 s antes del
+  corte; cola 0,2 s después de "ferretería"; cierre 2,99 s. **45,7 s · 50,07 %.**
+- Sonido: highpass 75 Hz en voces y camas de calle; duck de la música en el remate k 0,85 (queda en 15 %); pasos de P4
+  hasta g7 + 0,1; sin música en el cartel; roce de tela antes de "Colega."; limitador 0,72; paso10.sh exige TP ≤ -1,8.
+- Guion: chip de Q1 "Otro sábado, 9:30."; portada "¿Sos del gremio?" con fondo limpio nuevo (VER=portada más abierto:
+  las dos caras y el pizarrón entre y 285 y 1635); plan.md y guion.txt al día.
