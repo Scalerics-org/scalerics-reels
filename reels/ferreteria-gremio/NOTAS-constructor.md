@@ -1,0 +1,83 @@
+# ferreteria-gremio · notas del constructor (06-12)
+
+Proyecto con la forma de `reels/corralon-cuenta` (gen.mjs, mezcla bus → ganancia → limitador, prev.mjs / prev2.mjs / snap.sh /
+hojas.sh / medir.py / medir-sfx.py / paso10.sh). Todo sale de `node gen.mjs`. La escena 3D entera está en `assets/tres.js`
+(se armó una vez con trozos del tres.js de corralon-cuenta + secciones nuevas; desde ahí se edita DIRECTO).
+`assets/personajes.js` = el de corralon-cuenta + **ELENCO.rulo** y el peinado **"rulosCortos"** (bolitas chicas con la
+frente y las orejas libres). Susana es la de ferreteria-encargo (config en tres.js), con la cartera al hombro derecho.
+
+## Comandos (desde reels/ferreteria-gremio)
+```
+TOMAS="a b c" bash partes/reintentar.sh   # tomas Gemini (partes/lineas.tsv; LINEAS=partes/lineas-r10.tsv para "Eso. Nada.")
+bash partes/medir-tomas.sh                # recorta y mide "oyó:" (partes/rec/medidas.tsv)
+bash partes/procesar.sh                   # assets/voice/ desde las tomas elegidas (+ palabras-g18.json; copia el narrador)
+node gen.mjs                              # todo; SINAUDIO=1 no rehace la mezcla; MEDIR=1 stems; LIMPIO=1 / VER=portada
+python3 medir.py                          # voz contra resto por tramos de 0,5 s (después de MEDIR=1 node gen.mjs)
+python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav   # tramos sin voz (techo -31)
+flock /tmp/hyperframes.lock node prev.mjs "t1,t2" renders/prev/x         # solo la capa 3D (~16 s por 6 cuadros)
+flock /tmp/hyperframes.lock node prev2.mjs "t@px,py,pz,mx,my,mz,fov t" renders/prev/x   # una cámara por cuadro
+./snap.sh "t1,t2,…" nombre                # snapshots con la capa HTML, con el candado (~35 s por 24 cuadros; 98 en ~2,5 min)
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/ferreteria-gremio.mp4
+bash paso10.sh                            # → renders/ferreteria-gremio-final.mp4
+```
+Sin render ni portada (pedido del coordinador). `VER=portada` tiene una cámara provisoria de P4 (sin probar).
+
+## Voces (partes/procesar.sh) — elegidas por STT y duración, NO escuchadas
+Gustavo **Alnilam** · Susana **Vindemiatrix** · Rulo **Achird** · cartel **Rasalgethi** (toma reusada de parrilla-no-vuelve).
+s1 01-c (atempo 1,04; cuadro 0, P5 y Q1: MISMO archivo; "oyó: Gustavo me haces precio de gremio") · g2 02-c · s3 03-c
+("cambié un cuerito"; la b la oía "culito") · g4 04-a (0,86 s; P1, P2 y P5; el STT escribe "10%") · r5 05-a (atempo 1,07;
+P2 y Q2) · s6 06-c ("colega") · g7 07-b (P4 y Q4) · r8 08-b ("nada") · g9 09-c · **r10 10-c** ("eso nada", pausa interna
+0,43-1,04 s; hay 7 tomas a-g: a "eso no", b/g "hizo nada", d/e "eso nada", f "eso") · g12 12-c · g13 13-a · r16 16-a (el STT
+no oye el "¡Uh,") · r17 17-c · g18 18-a (3,02 s). s14 "Dos puntos." (14-b) y r15 "Colega." (15-a) están en assets/voice
+pero NO se usan (recorte de la parte 2 que prevé plan.md).
+CORTE (silencedetect -38 dB): s1 0,45 · r5 0,72 · g7 0,72 · r10 1,0 · g12 0,74.
+
+## Duración y planos (s): 48,87
+Parte 1 0-23,2 · cartel 23,2-25,37 · parte 2 25,37-45,78 · cierre 45,78-48,87 (parte 2 + cierre 23,5 s, 48 %; con el cartel 52 %).
+P1 0 (FERRETERÍAS + "Sábado, 9:30."; general de frente: Susana de perfil con el cartoncito en alto, Gustavo, Rulo con la
+caja, el pizarrón A) · P1g 2,25 · P1s 3,52 (Susana y "CUERITOS ×2") · P1d 4,86 (Gustavo marca: visor 180) · P2 6,17 (la caja
+al mostrador) · P2g 8,56 (el mismo gesto: visor 10.800) · P2t 9,62 (tickets; círculos 9,96/10,14; rótulo 10,04) · P2c 11,27
+(el puño, sin contacto) · P4 12,69 (P3 fundido acá: chip + "13 semanas sin Rulo" + contador; "¡Rulo!" 13,74) · P4r 15,42
+"Nada." · P4g 16,13 "¿Y entonces?" · P4p 17,13 (pausa 0,68 s; "Eso. Nada." 17,75) · P5 19,64 · cartel · Q1 25,37 · Q1g 27,6
+(señala el QR) · Q1c 28,38 (tarjeta de Susana) · Q2 29,98 · Q2t 32,28 (panel; "A vos se te nota." encima) · Q2r 33,93
+(tarjeta de Rulo 960 → 1.080) · Q3 35,33 (Dejaron de venir → Aviso enviado 36,03) · Q3c 36,73 (aviso, fondo de obra) · Q3u
+38,28 "¡Uh, la cinta!" · Q4 39,82 (Rulo ENTRA) · Q4r 41,67 "Me escribieron." · Q4c 42,78 (1.200, ¡Premio!, Canjeado ✓) ·
+Q4m 44,28 (la cinta + "Semanas sin Rulo: 13 → 3") · C 45,78 (GREMIO 46,24; línea chica 46,84).
+
+## Qué cambió respecto del plan
+- Recortes previstos en plan.md: P3 fundido con el arranque de P4; tickets 1,65 s; sin "Dos puntos." / "Colega." de Q2; Q4
+  termina con la cinta (el estirado y el chasquido van dentro de Q4m, 1,5 s). "¿Y entonces?" SE DEJÓ (0,84 s).
+- Aun así 48,9 s (el plan decía 44,8). Para bajar: sacar "¿Y entonces?" (-0,9), tickets a 1,4, Q3 y Q3c a 1,2, Q2r a 1,1.
+- El portón da a la vereda (antes patio); pizarrón entre Gustavo y el portón; pared de cajoncitos detrás de Gustavo.
+- La tablet no gira a la vista (Gustavo queda fuera de cuadro en Q2): el giro se cuenta con el k-creak y el inserto.
+- En P5 el pizarrón no se ve (está en la pared del portón, mirando hacia adentro).
+- Susana lleva el cartoncito en la izquierda (en el general queda entre ella y Gustavo) y la stilson de P5 en la derecha.
+- Tarjeta de Susana: se agregó "Premio a los 1.200 puntos: cinta métrica de 8 m" para no dejar media pantalla vacía.
+- "Te faltan N" cuenta con los puntos (240 → 120; en Q4c 120 → "¡Llegaste a 1.200!").
+
+## Mezcla (MEDIR=1 node gen.mjs)
+mezcla.wav -14,0 LUFS, pico -1,7 dBFS. Voz contra resto (ventanas pareadas): mediana +25,9 LU, mínimo +16,5 LU. Tramos sin
+voz: máximo -31,4 LUFS. La música (pizzicato) baja 0,45 s antes de la pausa y vuelve en P5; corta seca en el stinger.
+Solo SFX de assets/sfx (los de corralon-cuenta); la cinta usa k-metal-liviano-2 + k-tick-4 y k-metal-click (no bsb-cinta).
+
+## Pasadas propias
+- prev a/b/c (capa 3D, 5 rondas): general de frente rearmado tres veces (personajes de espaldas, cartoncito tapando a
+  Gustavo, Rulo cortado), P1s (el brazo cruzaba la cara), caños verticales que tapaban a Rulo → inclinados, P2c fuera de
+  la pared, P4/P5 reencuadrados, cámara dentro de la cabeza de Rulo en Q1g, cartel interior cortado → sacado, caja de caños
+  en la obra, caños cruzando la cara de Gustavo en Q4m (la caja se gira en ese plano).
+- renders/snap/p1a, p1b, p2a (pasada 1, cada 0,5 s) y pasa2 (pasada 2, 98 cuadros cada 0,5 s) + p2b, p2c, fin.
+- `check --json`: 0 errores (avisos de dead_stretch: no cuenta el canvas 3D; igual que la base).
+
+## Dudoso / para los revisores
+- Voces sin escuchar: sobre todo r10 "Eso. Nada." (que suene amable), g4, s6, r8.
+- Duración 48,9 s y parte 1 de 23,2 s.
+- P1: Susana y Rulo de perfil; Susana roza el borde izquierdo y Rulo el derecho; la burbuja tapa las piernas y parte de la caja.
+- P4: la espalda de Gustavo ocupa mucho; Rulo entra chico por la derecha. P5: Susana chica al fondo (cabeza ~200 px), la
+  stilson casi no se lee; un tercio derecho es pared navy.
+- Q1g: la tablet se ve de atrás (negra) delante de Gustavo. Q2 primer cuadro (29,98-30,15): Rulo agachado apoyando la caja.
+- Q4m: la cinta métrica queda chica en las manos de Rulo; revisar manos/cinta cuadro por cuadro (44,3-45,8) y la caja que
+  cambia de orientación entre Q4r y Q4m. Q4: la burbuja de Gustavo apunta fuera de cuadro.
+- Tiradores de Rulo y rulos: revisar en primer plano (P4r/P4p se ven bien en mis cuadros).
+- Cierre: 0,45 s de Gustavo antes de la tarjeta; QR y tablet ocultos en C.
+- Sin revisar cuadro por cuadro los cortes (solo cada 0,5 s).
