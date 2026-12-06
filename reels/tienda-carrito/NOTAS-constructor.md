@@ -70,3 +70,13 @@ mezcla nueva remuxada sobre el video del render (ver abajo).
 - Q3m (las 9 cajitas en la mesa) es un plano correcto pero chato.
 - La tablet en el cierre queda debajo de la tarjeta CARRITO (no se lee "Recuperados 11" ahí; sí en Q5).
 - Las tomas se eligieron por STT, sin escuchar.
+
+## Render y portada
+- Render `renders/tienda-carrito.mp4`: 20 min 17 s (1425 cuadros, 2 workers, SwiftShader). Audio final: la mezcla nueva
+  remuxada (`renders/tienda-carrito-audio.mov`, paso10.sh ya apunta ahí) → `bash paso10.sh` →
+  `renders/tienda-carrito-final.mp4`: 47,5 s, -14,0 LUFS, pico -4,6 dBTP. Hoja: `renders/hoja-final.png`.
+- Portada: `VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 1.2
+  renders/prev/por` → `portada-src/fondo-limpio.png` (los carritos, Mica empujando el de Graciela, Paola con la tablet);
+  después `SINAUDIO=1 node gen.mjs` y, desde la raíz, `node herramientas/portada.mjs tienda-carrito` → `portada.png`
+  ("23 carritos llenos." / "¿Quiénes son?" / sello TIENDAS ONLINE).
+- Si se re-renderiza: antes, `node gen.mjs` (normal) y volver a poner `IN=renders/tienda-carrito.mp4` en paso10.sh.
