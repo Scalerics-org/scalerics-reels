@@ -17,3 +17,13 @@ Cambios de esta mitad:
 
 Medidas: DUR 48,9 s · P1 21,86 · P2 23,97 · solución (P2..DUR) 24,93 s = 51 % (56 % con el cartel) ·
 voz-resto mínimo 14,7 LU (pareado), 7,1 criterio viejo · máximo sin voz -31,0 LUFS · integrado -14,0 · check 0 errores.
+
+## Estado final (corrida 06-12)
+- QA 3D cada 0,5 s (pasada p0), con capa HTML cada 0,5 s (s1/s2), cuadro a cuadro en los cortes de P1-P5 (c1) y de la
+  parte 2 (c2), y sobre el MP4 final cada 0,5 s desfasado (renders/qa2): sin defectos de gravedad alta.
+- Render: 34 min 17 s de captura (2 workers, SwiftShader, sin contar la espera del candado). Paso 10 (paso10.sh): 1 min 5 s.
+  renders/vete-turno-bano-final.mp4: 48,9 s, -14,0 LUFS, pico -5,0 dBFS, máximo sin voz -31,0 LUFS.
+- Portada: portada.json + portada-src/fondo-portada-7.9.png (LIMPIO=1, cámara 40.95,1.66,1.05 -> 39.68,0.72,-1.3, fov 60).
+  "Sábado, 10:40." / "¿Con qué mano?" / VETERINARIAS. Regenerar: desde la raíz, flock ... node herramientas/portada.mjs vete-turno-bano.
+- Defectos menores que quedan: el copo que cae en P5 y Q5 se ve como un disco blanco chato un instante antes de caer;
+  en el plano de la nariz (P3) la cabeza de Bruno toca el borde izquierdo (primer plano de perfil, a propósito).
