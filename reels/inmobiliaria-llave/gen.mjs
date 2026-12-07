@@ -36,28 +36,28 @@ const T = {};
 // ---- parte 1 · sábado 10:00, el portal del edificio de Punta Carretas ----
 // P1 · cuadro 0: el portal, Diego en el escalón, Ana (carpeta) y Martín (reloj); "¿Y la llave?" / "La tiene Romina. Ya viene."
 T.a1 = 0.1;
-T.d1 = r2(T.a1 + LEN.a1 + 0.14);
+T.d1 = r2(T.a1 + LEN.a1 + 0.1);
 T.yaViene = r2(T.d1 + 0.97);                     // d1 no tiene pausa: el valle de energía entre las dos frases (partes/env.py)
 T.rotR = r2(T.d1 + 0.5);                         // "Romina: en Carrasco" con la guía hacia afuera del cuadro
 // P2 · Carrasco: Romina con el llavero de 25 y el celular en altavoz; el inserto de la etiqueta "P. C."
 T.p2 = r2(Math.max(T.d1 + LEN.d1 + 0.25, T.rotR + 1.25));
-T.r1 = r2(T.p2 + 0.22); T.pc = r2(T.r1 + 0.88);  // "pe, ce" (palabras de r1)
+T.r1 = r2(T.p2 + 0.16); T.pc = r2(T.r1 + 0.88);  // "pe, ce" (palabras de r1)
 T.p2i = r2(T.pc - 0.06);                         // inserto: la etiqueta "P. C." (≥ 55 %)
 T.p2b = r2(T.r1 + LEN.r1 + 0.06);                // vuelve a Romina: "¡Esa!" por el altavoz / "¿Punta Carretas o Paso Carrasco?"
 T.d2 = r2(T.p2b + 0.04);
 T.r2 = r2(T.d2 + LEN.d2 + 0.06);
 // P3 · 10:40: el portal; Diego baja el celular; "Tenemos otra a las once."; se van por la izquierda saludando
-T.p3 = r2(T.r2 + LEN.r2 + 0.16);
+T.p3 = r2(T.r2 + LEN.r2 + 0.12);
 T.a2 = r2(T.p3 + 0.32); T.rotMA = r2(T.a2 + 0.5); T.seVan = r2(T.a2 + LEN.a2 - 0.25);
 // P4 · 10:55: Diego sentado en el escalón; Romina llega corriendo con el llavero en alto
 T.p4 = r2(Math.max(T.a2 + LEN.a2 + 0.45, T.rotMA + 1.3));
-T.r3 = r2(T.p4 + 0.62); T.yEllos = T.r3;   // r3c: solo "¿Y ellos?" (recorte 2 de plan.md)
-T.d3 = r2(T.r3 + LEN.r3c + 0.1);
+T.r3 = r2(T.p4 + 0.56); T.yEllos = T.r3;   // r3c: solo "¿Y ellos?" (recorte 2 de plan.md)
+T.d3 = r2(T.r3 + LEN.r3c + 0.08);
 T.p4r = r2(T.d3 + LEN.d3 + 0.02); T.r4 = r2(T.p4r + 0.08);   // plano medio de Romina: "¿Les mostraste algo?"
 T.p4d = r2(T.r4 + LEN.r4 + 0.3); T.d4 = r2(T.r4 + LEN.r4 + 0.68);   // primer plano de Diego: la pausa y "La puerta."
-T.p4g = r2(T.d4 + LEN.d4 + 0.35); T.rotP = r2(T.p4g + 0.1); T.rotP2 = r2(T.rotP + 0.45);   // los dos quietos; el rótulo de a una línea
+T.p4g = r2(T.d4 + LEN.d4 + 0.35); T.rotP = r2(T.p4g + 0.1); T.rotP2 = r2(T.rotP + 0.25);   // los dos quietos; el rótulo de a una línea
 // P5 · el portal se abre desde adentro: Ramón, el portero: "¿Para el 4A? Yo tengo copia."
-T.p5 = r2(T.rotP + 1.4); T.abre = r2(T.p5 + 0.05);
+T.p5 = r2(T.rotP + 1.45); T.abre = r2(T.p5 + 0.05);
 T.ra = r2(T.p5 + 0.4); T.yoTengo = r2(T.ra + pausa("ra"));
 T.p5b = r2(T.yoTengo - 0.08);                    // Ramón de frente, el llavero del cinturón
 T.rotC = r2(T.yoTengo + 0.3);
@@ -90,7 +90,7 @@ T.q4d = r2(T.r4b + LEN.r4 + 0.02); T.d6 = r2(T.q4d + 0.08); T.lunes = r2(T.d6 + 
 T.q4i = r2(T.d6 + LEN.d6 + 0.12); T.pip = r2(T.q4i - 0.05);
 T.num = [0, 1, 2].map((i) => r2(T.q4i + 0.25 + i * 0.12)); T.fila = r2(T.q4i + 0.62); T.reserv = r2(T.q4i + 0.85); T.comV = r2(T.q4i + 1.05);
 // Z · el cierre: Silvana a cámara; la tarjeta "Comentá LLAVES" desde "Comentá"
-T.s1 = r2(T.q4i + 1.42); T.z = r2(T.s1 + 0.38); T.palabra = T.z;   // J-cut: "Comentá" sobre el monitor; el corte y la tarjeta en "LLAVES"
+T.s1 = r2(T.q4i + 1.5); T.z = r2(T.s1 + 0.38); T.palabra = T.z;   // J-cut: "Comentá" sobre el monitor; el corte y la tarjeta en "LLAVES"
 const DUR = Math.ceil((Math.ceil((T.s1 + LEN.s1 + 0.12) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 1.5);
 

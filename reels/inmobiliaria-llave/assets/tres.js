@@ -977,7 +977,7 @@ const C_Q1 = (k) => [DG.x + lerp(0.3, 0.28, k), 1.36, lerp(0.95, 0.85, k), DG.x 
 const C_Q2 = (k) => [TAB.x + lerp(0.12, 0.16, k), 1.55, lerp(0.75, 0.62, k), TAB.x + 0.62, 1.28, OFI.z0, 52];
 const C_Q4 = (k) => [lerp(1.2, 1.25, k), 1.5, lerp(4.25, 4.15, k), 1.32, 1.12, 0.5, 52];
 const C_Q4d = (k) => [1.78, 1.55, lerp(2.05, 1.98, k), 0.78, 1.4, 0.5, 46];
-const C_Z = (k) => [0.12, 1.28, lerp(2.45, 2.37, k), 0.16, 0.9, 0.3, 48];
+const C_Z = (k) => [0.12, 1.3, lerp(2.7, 2.62, k), 0.16, 0.98, 0.3, 48];
 const dos = (a, b, f) => [[a, ...f(0)], [b, ...f(1)]];
 const PLANOS = [
   ["P1", 0, dos(0, T.p2, (k) => (k ? C_P1(1) : C_P1(0)))],
@@ -1305,7 +1305,7 @@ function renderAt(tIn) {
   if (pa === "Q4i" || pa === "Q4d" || pa === "Q4") silvana.raiz.visible = false;
   if (pa === "Q2i") romina.raiz.visible = false;
   if (pa === "Q2si") diego.raiz.visible = false;
-  sillaS.visible = true; cartelNombre.visible = pa !== "Z";   // en el cierre el cartel de la pared quedaba cortado arriba
+  sillaS.visible = true; cartelNombre.visible = pa !== "Z"; tablet.visible = pa !== "Z";   // en el cierre el cartel de la pared quedaba cortado arriba
   scene.updateMatrixWorld(true);
   // ---- utilería ----
   llavero1.visible = false; llavero2.visible = false; llavePTC.visible = false; celD.visible = false; celR.visible = false; carpeta.visible = false; escoba.visible = false;
