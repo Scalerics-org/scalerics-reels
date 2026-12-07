@@ -84,3 +84,26 @@ corriéndolo 7 cm).
   (Diego -34, Ramón -35); S5 réplicas entre personajes ≥ 0,15 s (a1→d1, d2→r2, r3c→d3, d3→r4, a1→d5, r4→d6).
 - plan.md quedó como estaba (es el plan original: todavía nombra RESERVADO y el retiro del sábado).
 
+## Ronda 2 de revisión
+Duración 46,20 s · parte 1 0-20,51 · cartel 20,51-22,71 · parte 2 22,71-43,09 · cierre 43,09-46,20 · parte 2 + cierre
+23,49 s = 50,8 %. Planos: P1 0 · P2 2,82 · P2i 3,76 · P2b 5,12 · P3 8,28 · P4 10,30 · P4r 12,47 · P4d 14,18 · P4g 15,88 ·
+P5 17,36 · P5b 18,71 · P5c 19,71 · Q1i 22,71 · Q1b 25,69 · Q1bi 26,49 · Q1be 28,29 · Q1bf 30,06 · Q2 31,17 · Q2i 32,07 ·
+Q3 33,87 · Q3i 34,94 · Q3b 35,84 · Q4 36,99 · Q4d 38,71 · Q4i 40,79 · Z 43,09. (Los tiempos de la sección "Duración" de
+arriba son los de la ronda 1.)
+Mezcla: -14,0 LUFS, pico -5,8, voz − resto mín. +10,6 LU, máximo sin voz -31,6. Barrido controlCaras cada 0,1 s: sin avisos.
+- Regla nueva: ningún texto por debajo de y 1560 (la interfaz de Instagram lo tapa). Rótulos en y ≈ 1465-1492; "¡Esa!"
+  con tope en 1554 y P2b con cámara propia más abierta (C_P2b); el cierre: tarjeta en top 1150 que sube a 950 cuando
+  entra la barra de scalerics.com (top 1362); C_Z más abierto para que no tape la cara de Silvana.
+- Q1i: "Aviso enviado a Romina" queda 0,95 s (Diego toca el botón 0,3 s antes de terminar la frase). El chip "Viernes,
+  17:00." dura todo el plano. Ya NO hay globo de Diego: la línea "La tiene Romina" está resaltada en verde en la pantalla.
+- Panel de Silvana: lienzo 1000 × 1470 (MS.H 0,5); sello RESERVADO ✓ (otra vez), sin miniatura, los tres números entran
+  juntos, la comisión verde va adentro del panel (la tarjeta COMV ya no se usa).
+- Tablet más chica (margen a los lados) y con el contenido repartido; aviso del celular de Romina llena la pantalla.
+- P4: Romina llega antes de hablar y dice "¿Y ellos?" de 3/4 de frente; espera "La puerta." seria; cabeza de 3/4 en P4g/P5c.
+  En P4r se ocultan las plantas del cantero derecho (plantasD).
+- P5: la hoja se abre en el fondo de P4g (T.abre = p5 - 0,3); al corte ya está abierta y Ramón sale por el vano.
+- Q3i: inserto sobre navy liso (PT y Diego ocultos): solo la llave y su etiqueta. Q3b: Diego al costado de la hoja abierta,
+  Ana y Martín entran escalonados; Ramón ya no aparece en la parte 2.
+- Portada: en VER=portada los tres se juntan (overrides en las poses) y Ana va de 3/4; cámara nueva.
+- Sonido: segundo tintineo en el inserto (q3i + 0,44, techo -34); stinger en P1 - 0,22.
+
