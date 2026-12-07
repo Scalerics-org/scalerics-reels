@@ -147,3 +147,9 @@ Q4 38,74 (m3b 38,89) · Q4c 40,37 (a5 40,47) · **Q4i 41,09** · Q4m 42,24 (m7 4
 
 **Flojo:** en el inserto del chat el celular ocupa ~48 % del ancho (el precio de dejar el rótulo y la cabecera a la vez); Q3b: la lámpara
 sigue asomando cortada a la izquierda; el dedo de Q1i es un cilindro simple; en Q2/Q3 el tercio de abajo sigue siendo escritorio (con el rótulo).
+
+## Render final (07-12, antes de la ronda 3)
+`node gen.mjs` no cambió nada (reproducible), `check` 0 errores. Render: 18 min 44 s (WebGL por software, 2 workers; más 10 min de
+espera del candado). `paso10.sh` → `renders/contable-honorarios-final.mp4`: 48,17 s, 1080x1920, 30 fps (1445 cuadros), -14,1 LUFS,
+pico real -4,6 dBFS, sin clipping; voz−resto mínimo +17,5 LU. Hoja de cuadros (1 por segundo) mirada: sin cuadros negros, vacíos ni
+textos cortados. Portada sin cambios (cumple). Falta la ronda 3 de revisores independientes.
