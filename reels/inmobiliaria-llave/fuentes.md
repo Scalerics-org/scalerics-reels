@@ -1,7 +1,7 @@
 # inmobiliaria-llave · fuentes
 
 Comedia de situación con personajes inventados (Silvana Propiedades: Silvana, Diego y Romina de `inmobiliaria-visitas`;
-Ana y Martín, la pareja; Ramón, portero, nuevo). **Sin datos de afuera:** no hay estadísticas, ni porcentajes de visitas
+Ana y Martín, la pareja; Ramón, portero, nuevo; Agustina, que solo figura en el panel). **Sin datos de afuera:** no hay estadísticas, ni porcentajes de visitas
 perdidas, ni comisiones "del mercado", ni nada sobre inmobiliarias en general. No nombra ni dibuja empresas reales. Todo
 número en pantalla es del caso.
 
@@ -21,8 +21,11 @@ número en pantalla es del caso.
 - **Comisión de este alquiler: $ 32.000** (la de este caso; no se dice cómo se calcula ni que sea "un mes" en general).
 - Llavero de Romina: **25 llaves**; en la parte 2, panel: **23 en el tablero + 2 afuera = 25**, atrasadas 0.
 - Copias de la llave del 4A: **3** (oficina, portero, propietario); anotadas en la parte 1: 0.
-- Llave **PTC-07**: la tiene Romina desde jue 16:20; aviso vie 17:00; devuelta vie 18:30; retirada sáb 9:30; devolver
-  antes de 13:00.
+- Llave **PTC-07**: la tiene Romina desde jue 16:20; aviso vie 17:00; devuelta vie 18:30 (gancho 5) y reservada para
+  Diego, sáb 10:00; devuelta sáb 11:10.
+- Panel, "Afuera 2": **PCA-03** · Paso Carrasco · Romina · visita 12:00 · hasta 13:00, y **CEN-11** · Centro ·
+  **Agustina** (corredora inventada, solo un nombre en el panel) · visita 11:30 · hasta 12:30.
+- Rótulo de la parte 1: "11:40 · señaron el de las once" (la pareja seña el otro apartamento; no se dice de quién es).
 
 ## Lo que hace el producto (lo que vendemos, sin prometer de más)
 Sistema a medida de llaves y visitas: etiqueta impresa con QR para cada llave y copia; escanear al sacar y devolver del

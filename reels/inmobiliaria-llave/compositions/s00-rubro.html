@@ -28,7 +28,7 @@
       tl.fromTo(q(".caja"), { scale: 1 }, { scale: 1.03, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.25);
       tl.to(q(".caja"), { y: -460, duration: 0.22, ease: "power2.in" }, 1.19);
       tl.to(q(".chip"), { y: -228, duration: 0.22, ease: "power2.inOut" }, 1.31);
-      tl.to(q(".chip"), { scale: 0.6, opacity: 0, transformOrigin: "0% 50%", duration: 0.14, ease: "power2.in" }, 2.66);
+      // (ronda 3) el chip dura hasta el corte a Carrasco (sin salida: desaparecía un cuadro antes)
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();

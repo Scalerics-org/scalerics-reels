@@ -8,10 +8,10 @@ v() { rec $1; ffmpeg -loglevel error -y -i partes/tmp/r-$1.wav -af "highpass=f=7
 v ${A1:-01-ana-a}      a1                    # Ana (Sulafat) "¿Y la llave?" (P1 y Q3)
 v ${D1:-02-diego-a}    d1                    # Diego (Achird) "La tiene Romina. Ya viene."
 v ${R1:-03-romina-a}   r1 "atempo=1.05"      # Romina (Pulcherrima) "Tengo una que dice «P. C.»."
-v ${D2:-04-diego-a}    d2 "$TEL"             # Diego por el altavoz "¡Esa!"
+v ${D2:-20-diego-c}    d2 "$TEL"             # Diego por el altavoz "¡Sí, esa!" (ronda 3: "¡Esa!" sonaba "¡Isa!" en las tres tomas de 04-diego)
 v ${R2:-05-romina-b}   r2                    # "¿Punta Carretas o Paso Carrasco?"
 v ${A2:-06-ana-c}      a2                    # Ana "Tenemos otra a las once."
-v ${R3:-07-romina-a}   r3                    # "¡Llegué! ¿Y ellos?"
+v ${R3:-07-romina-a}   r3                    # "¡Llegué! ¿Y ellos?" (NO se usa: la línea es r3c, 17-romina)
 v ${D3:-08-diego-a}    d3                    # "Se fueron."
 v ${R4:-09-romina-b}   r4                    # "¿Les mostraste algo?" (P4 y Q4)
 v ${D4:-10-diego-a}    d4                    # "La puerta." (el remate)

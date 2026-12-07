@@ -654,21 +654,22 @@ function dibujarPantD(t) {
     // el aviso baja desde arriba y tapa la agenda (ronda 1: llega hasta abajo, sin bloque gris vacío; textos más grandes)
     const y0 = lerp(-760, 172, avU);
     x.fillStyle = `rgba(11,18,32,${0.45 * avU})`; x.fillRect(0, 158, w, h);
-    rr(x, 18, y0, w - 36, 800, 34, "#ffffff", "#c7655b", 12);
+    // (ronda 3) la tarjeta termina arriba del rótulo (740 de alto) y el resaltado queda adentro de su borde
+    rr(x, 18, y0, w - 36, 740, 34, "#ffffff", "#c7655b", 12);
     x.fillStyle = "#c7655b"; x.beginPath(); x.arc(88, y0 + 104, 54, 0, 7); x.fill(); iconoLlave(x, 90, y0 + 104, 52);
     x.fillStyle = "#c7655b"; x.textAlign = "left"; ajustar(x, "Llave PTC-07:", 900, 54, w - 200); x.fillText("Llave PTC-07:", 160, y0 + 74); ajustar(x, "afuera", 900, 64, w - 200); x.fillText("afuera", 160, y0 + 140);
-    // (ronda 2) "La tiene Romina" es la línea que Diego lee en voz alta: grande, en el recuadro verde de selección (ya no va en un globo que tapaba la interfaz)
-    x.font = F(900, 60); { const tw = x.measureText("La tiene Romina").width; rr(x, 34, y0 + 226, tw + 36, 88, 12, "#5ce611", "#0b1220", 6); }
-    x.fillStyle = "#0b1220"; x.fillText("La tiene Romina", 52, y0 + 273); x.fillStyle = "#1f3254"; x.font = F(700, 44); x.fillText("desde jue 16:20", 44, y0 + 356);
-    x.strokeStyle = "#d9d7c9"; x.lineWidth = 4; x.beginPath(); x.moveTo(40, y0 + 410); x.lineTo(w - 40, y0 + 410); x.stroke();
-    x.fillStyle = "#59606c"; ajustar(x, "Copia: Ramón, portero", 700, 42, w - 170); x.fillText("Copia: Ramón, portero", 44, y0 + 468); x.fillStyle = "#3fa60a"; x.beginPath(); x.arc(w - 74, y0 + 468, 28, 0, 7); x.fill(); tilde(x, w - 74, y0 + 470, 30, "#0b1220");
+    // (ronda 2) "La tiene Romina" es la línea que Diego lee en voz alta: grande, en el recuadro verde de selección
+    ajustar(x, "La tiene Romina", 900, 60, w - 132); { const tw = x.measureText("La tiene Romina").width; rr(x, 44, y0 + 204, tw + 36, 88, 12, "#5ce611", "#0b1220", 6); }
+    x.fillStyle = "#0b1220"; x.fillText("La tiene Romina", 62, y0 + 251); x.fillStyle = "#1f3254"; x.font = F(700, 44); x.fillText("desde jue 16:20", 48, y0 + 334);
+    x.strokeStyle = "#d9d7c9"; x.lineWidth = 4; x.beginPath(); x.moveTo(44, y0 + 380); x.lineTo(w - 44, y0 + 380); x.stroke();
+    x.fillStyle = "#59606c"; ajustar(x, "Copia: Ramón, portero", 700, 42, w - 180); x.fillText("Copia: Ramón, portero", 48, y0 + 432); x.fillStyle = "#3fa60a"; x.beginPath(); x.arc(w - 78, y0 + 432, 28, 0, 7); x.fill(); tilde(x, w - 78, y0 + 434, 30, "#0b1220");
     if (!env) {
-      rr(x, 40, y0 + 548, w - 80, 200, 30, pide ? "#3fa60a" : "#5ce611", "#0b1220", 7); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 54); x.fillText("Pedirle que", w / 2, y0 + 614); x.fillText("la devuelva", w / 2, y0 + 684); x.textAlign = "left";
-      if (pide) { x.strokeStyle = "rgba(11,18,32,0.5)"; x.lineWidth = 8; x.beginPath(); x.arc(w / 2 + 170, y0 + 650, 40, 0, 7); x.stroke(); }
+      rr(x, 44, y0 + 496, w - 88, 200, 30, pide ? "#3fa60a" : "#5ce611", "#0b1220", 7); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 54); x.fillText("Pedirle que", w / 2, y0 + 562); x.fillText("la devuelva", w / 2, y0 + 632); x.textAlign = "left";
+      if (pide) { x.strokeStyle = "rgba(11,18,32,0.5)"; x.lineWidth = 8; x.beginPath(); x.arc(w / 2 + 170, y0 + 598, 40, 0, 7); x.stroke(); }
     } else {
-      rr(x, 40, y0 + 548, w - 80, 200, 30, "#16243d", "#5ce611", 7);
-      x.fillStyle = "#5ce611"; x.beginPath(); x.arc(110, y0 + 648, 46, 0, 7); x.fill(); tilde(x, 110, y0 + 651, 50, "#0b1220");
-      x.fillStyle = "#5ce611"; x.font = F(900, 50); x.fillText("Aviso enviado", 176, y0 + 616); x.fillStyle = "#efeee5"; x.font = F(800, 48); x.fillText("a Romina", 176, y0 + 680);
+      rr(x, 44, y0 + 496, w - 88, 200, 30, "#16243d", "#5ce611", 7);
+      x.fillStyle = "#5ce611"; x.beginPath(); x.arc(114, y0 + 596, 46, 0, 7); x.fill(); tilde(x, 114, y0 + 599, 50, "#0b1220");
+      x.fillStyle = "#5ce611"; ajustar(x, "Aviso enviado", 900, 50, w - 88 - 136 - 28); x.fillText("Aviso enviado", 180, y0 + 564); x.fillStyle = "#efeee5"; x.font = F(800, 46); x.fillText("a Romina", 180, y0 + 626);
     }
   }
   pantD.needsUpdate = true;
@@ -726,7 +727,7 @@ function dibujarPantT(t) {
   }
   // la ficha de la llave (ronda 2: el contenido reparte todo el alto)
   rr(x, 30, 196, w - 60, 236, 30, "#ffffff", "#16243d", 7);
-  rr(x, 56, 224, 330, 104, 16, "#16243d"); x.fillStyle = "#5ce611"; x.textAlign = "left"; x.font = F(900, 80); x.fillText("PTC-07", 80, 279);
+  x.font = F(900, 80); { const tw = x.measureText("PTC-07").width; rr(x, 56, 224, tw + 64, 104, 16, "#16243d"); } x.fillStyle = "#5ce611"; x.textAlign = "left"; x.fillText("PTC-07", 88, 279);   // (ronda 3) la pastilla mide lo que el texto
   x.fillStyle = "#0b1220"; x.font = F(800, 58); x.fillText("Punta Carretas 4A", 60, 384);
   const fila = (y, txt, sub, ok, color = "#0b1220") => {
     rr(x, 30, y, w - 60, 200, 28, ok ? "#e9f8dc" : "#ffffff", ok ? "#5ce611" : "#d9d7c9", ok ? 9 : 5);
@@ -938,9 +939,9 @@ const GL = {
   a1: crearGlobo(["¿Y la [llave?]"], 84),
   d1a: crearGlobo(["La tiene Romina."], 76, { minW: 700 }),
   d1: crearGlobo(["La tiene Romina.", "Ya [viene.]"], 76, { minW: 700 }),
-  r1a: crearGlobo(["Tengo una", "que dice…"], 74, { minW: 620 }),
-  r1: crearGlobo(["Tengo una", "que dice [«P. C.»]"], 74, { minW: 620 }),
-  d2: crearGlobo(["¡[Esa!]"], 88, { cab: ALT }),
+  r1a: crearGlobo(["Tengo una", "que dice…"], 74, { minW: 660 }),
+  r1: crearGlobo(["Tengo una", "que dice [«P. C.».]"], 74, { minW: 660 }),
+  d2: crearGlobo(["¡Sí, [esa!]"], 88, { cab: ALT }),
   r2: crearGlobo(["¿Punta Carretas", "o [Paso Carrasco?]"], 68),
   a2: crearGlobo(["Tenemos otra", "a las [once.]"], 74),
   r3: crearGlobo(["¿Y [ellos?]"], 90),
@@ -962,7 +963,7 @@ const ROJO = "#e0857b", VERDE = "#5ce611";
 const ROT = {
   rotR: crearRotulo([["Romina: en Carrasco", null, 58]], 58),
   ma: crearRotulo([["Martín y Ana", null, 54], ["se mudan el 1°", ROJO, 56]], 54),
-  p: crearRotulo([["11:40 · alquilaron el de las once", ROJO, 46], ["Comisión de este alquiler:", null, 54], ["$ 32.000", ROJO, 76]], 52, { minW: 900 }),   // (ronda 1) uno solo, de una vez
+  p: crearRotulo([["11:40 · señaron el de las once", ROJO, 54], ["Comisión de este alquiler:", null, 54], ["$ 32.000", ROJO, 76]], 52, { minW: 900 }),   // (ronda 1) uno solo, de una vez
   c: crearRotulo([["Copias de la llave del 4A: 3", null, 50], ["anotadas: 0", ROJO, 58]], 52),
   q1: crearRotulo([["Al agendar, te avisa", null, 54], ["si la llave está afuera", VERDE, 54]], 54),
   q2: crearRotulo([["Cada llave: quién la tiene", null, 52], ["y para qué visita", VERDE, 56]], 54),
@@ -1194,7 +1195,7 @@ function poseRomina(t, pa) {
       pr = pie(lerp(PRP.x + 1.7, PRP.x, u), 0, lerp(PRP.z + 0.15, PRP.z, u), lerp(-0.75, -1.3, sube(t, T.d3 - 0.12, 0.3)), cara({ ojos: { abiertos: 1 }, cejas: { alto: 0.55, ang: 0.1 }, boca: { sonrisa: 0.35, ancho: 1 } }));
       pr.paso = 1 - sube(t, T.r3 - 0.2, 0.16); pr.pasoVel = 15; pr.inclina = 0.08 * pr.paso;
       const ALTO = [0.3, 0.52, 0.3], MEDIO = [0.34, 0.36, 0.24];
-      pr.manoI = ALTO.slice(); pr.codoI = [1, -0.4, -0.1]; pr.manoD = [-0.24, 0.16, 0.12];
+      pr.manoI = ALTO.slice(); pr.codoI = [1, -0.4, -0.1];   // (ronda 3) la mano derecha cuelga al costado en todo el tramo: de lado parecía abrazar el llavero y de frente era mano en la cadera
       pr.cabeza = { giro: t >= T.yEllos ? lerp(0.1, 0.4, sube(t, T.yEllos, 0.3)) : 0.1, asiente: 0.0, ladea: 0.03 }; pr.ojos.x = t >= T.yEllos + 0.3 ? 0.4 : -0.4;
       if (t >= T.d3) { pr.manoI = lerpV(ALTO, MEDIO, sube(t, T.d3, 0.3)); pr.cabeza = { giro: 0.3, asiente: 0.05, ladea: 0.03 }; pr.ojos.x = -0.75; pr.cejas = { alto: 0.35, ang: 0.4 }; pr.boca = { sonrisa: 0.0, ancho: 0.95 }; }
       if (t >= T.r4 - 0.1) { Object.assign(pr, cara(CARA.esperanza)); pr.cejas = { alto: 0.75, ang: 0.45 }; pr.cabeza = { giro: 0.3, asiente: 0.0, ladea: 0.08 }; pr.ojos.x = -0.75; }
@@ -1298,9 +1299,11 @@ function ponerLuces(lug) {
   for (const l of [solCA, cieloCA]) l.visible = lug === "ca";
 }
 const INSERTOS = ["P2i", "Q1i", "Q1bi", "Q1be", "Q2i", "Q3i", "Q4i"];
-const llaveroEnMano = (ll, per, mira, t, mano = 1) => {
-  const h = manoW(per, mano); ll.position.copy(h).add(V3(0, 0.035, 0));
-  const d = mira.clone().sub(ll.position); ll.rotation.set(0, Math.atan2(d.x, d.z), Math.sin(t * 3.1) * 0.05);
+const llaveroEnMano = (ll, per, mira, t, mano = 1, dy = 0.035, afuera = 0) => {
+  const h = manoW(per, mano); ll.position.copy(h).add(V3(0, dy, 0));
+  if (afuera) { const d0 = h.clone().sub(per.raiz.position).setY(0).normalize(); ll.position.addScaledVector(d0, afuera); }   // (ronda 3) separado del antebrazo
+  const d = mira ? mira.clone().sub(ll.position) : ll.position.clone().sub(per.raiz.position).setY(0);   // sin mira: el abanico de etiquetas mira hacia afuera del cuerpo, perpendicular al antebrazo
+  ll.rotation.set(0, Math.atan2(d.x, d.z), Math.sin(t * 3.1) * 0.05);
 };
 function renderAt(tIn) {
   AVISOS.length = 0;
@@ -1338,16 +1341,16 @@ function renderAt(tIn) {
   llavero1.visible = false; llavero2.visible = false; llavePTC.visible = false; celD.visible = false; celR.visible = false; carpeta.visible = false; escoba.visible = false;
   const vis = (per) => per.raiz.visible || INSERTOS.includes(pa);
   if (lug === "ca" && vis(romina)) {
-    const ll = p1 ? llavero1 : llavero2; ll.visible = true; llaveroEnMano(ll, romina, V3(PRO.x + 0.55, 1.5, 3.2), t);
+    const ll = p1 ? llavero1 : llavero2; ll.visible = true; llaveroEnMano(ll, romina, V3(PRO.x + 0.55, 1.5, 3.2), t, 1, !p1 && t < T.q1be ? -0.05 : 0.035);   // (ronda 3) Q1b: con el brazo bajo, la mano agarra el aro por arriba (antes le rodeaba la muñeca)
     if (!p1 && t >= T.q1be) ll.position.y += 0.0;
     const hI = manoW(romina, 0); celR.visible = pa !== "Q1be"; celR.position.copy(hI).add(V3(0.0, 0.05, 0.03));
     celR.lookAt(V3(PRO.x + 0.3, 2.0, 2.6)); if (t >= T.vibra && t < T.vibra + 0.4) celR.position.x += Math.sin(t * 90) * 0.004;
   }
-  if (lug === "pt" && p1 && romina.raiz.visible) { llavero1.visible = true; llaveroEnMano(llavero1, romina, V3(PTX - 0.9, 1.4, 4.8), t, 0); }
+  if (lug === "pt" && p1 && romina.raiz.visible) { llavero1.visible = true; llaveroEnMano(llavero1, romina, null, t, 0, -0.08, 0.05); }   // (ronda 3) más abajo y hacia afuera: las etiquetas no atraviesan la manga
   if (lug === "pt" && p1 && pa === "P3" && t < T.p3 + 0.55) { const c = diego.cabeza.localToWorld(V3(-0.27, 0.12, 0.06)); celD.visible = true; celD.position.copy(c); diego.raiz.getWorldQuaternion(_q); celD.quaternion.copy(_q); celD.rotateY(-Math.PI / 2); celD.rotateX(-0.2); }
   if (pa === "Q1i") { celD.visible = true; celEnManos(celD, diego, cabezaW(diego).add(V3(0, 0.05, 0.12)), 0.06, 0.05); }
   if (ana.raiz.visible) { const a = manoW(ana, 0), b = manoW(ana, 1); carpeta.visible = true; carpeta.position.copy(a.add(b).multiplyScalar(0.5)).add(V3(0, 0.03, 0)); ana.cuerpo.getWorldQuaternion(_q); carpeta.quaternion.copy(_q); carpeta.translateZ(0.03); carpeta.rotateX(-0.12); }
-  if (ramon.raiz.visible) { const h = manoW(ramon, 1); escoba.visible = true; escoba.position.copy(h).add(V3(0, -0.85, 0.0)); ramon.raiz.getWorldQuaternion(_q); escoba.quaternion.copy(_q); escoba.rotateZ(-0.1); escoba.rotateY(0.6); }
+  if (ramon.raiz.visible) { const h = manoW(ramon, 1); escoba.visible = true; ramon.raiz.getWorldQuaternion(_q); escoba.quaternion.copy(_q); escoba.rotateZ(-0.1); escoba.rotateY(0.6); escoba.position.copy(h).add(V3(0, 0.02, 0.0)).sub(V3(0, 0.85, 0).applyQuaternion(escoba.quaternion)); }   // (ronda 3) el palo pasa por el puño (con la inclinación quedaba al lado de la mano)
   // la PTC-07 en la mano: Romina (Q2, hasta que la cuelga), Diego (Q3, Q4)
   { let per = null;
     if ((pa === "Q2" || pa === "Q2i") && t < T.cuelga) per = romina;
@@ -1398,11 +1401,11 @@ function tarjetas(t, pa) {
   if (pa === "P1") {
     const minY = t < T.d1 + 0.5 ? 450 : CH;   // el rubro (INMOBILIARIAS) y el chip ocupan arriba hasta que Diego contesta
     if (t < T.d1 - 0.02) hablar(GL.a1, ana, 1, 2, -150, minY);   // desde el cuadro 0
-    dos(GL.d1a, GL.d1, diego, T.d1, T.yaViene, LEN.d1, 0, minY);
+    dos(GL.d1a, GL.d1, diego, T.d1, T.yaViene, LEN.d1 + 0.3, 0, minY);   // (ronda 3) hasta el corte
     if (t >= T.rotR) { ponerGlobo(ROT.rotR, 716, 1492, ent(T.rotR), null, 3); ponerGuia(GUIAS[0], 1000, 1492, 1110, 1452, sg(t, T.rotR, T.rotR + 0.2)); }
   }
   if (pa === "P2") dos(GL.r1a, GL.r1, romina, T.r1, T.pc, LEN.r1, -60, SIN);
-  if (pa === "P2i") arriba(GL.r1, T.r1, LEN.r1, 320);
+  if (pa === "P2i") arriba(t < T.pc ? GL.r1a : GL.r1, T.r1, LEN.r1, 320);   // (ronda 3) «P. C.» se resalta cuando la voz lo dice
   if (pa === "P2b") {
     if (vivo(T.d2, LEN.d2, T.r2 - 0.02)) { const [cx, cy] = objPx(celR, V3(0, -0.09, 0.01)); ponerGlobo(GL.d2, cx + 40, Math.min(cy + 235, 1560 - GL.d2.userData.H / 2 - 6), ent(T.d2 - 0.04), [cx, cy + 10], 2); }
     if (vivo(T.r2, LEN.r2)) hablar(GL.r2, romina, ent(T.r2 - 0.04), 2, -40, SIN);

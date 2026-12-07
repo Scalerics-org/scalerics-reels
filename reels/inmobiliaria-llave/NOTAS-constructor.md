@@ -113,3 +113,31 @@ Mezcla: -14,0 LUFS, pico -5,8, voz − resto mín. +10,6 LU, máximo sin voz -31
 `renders/inmobiliaria-llave-final.mp4`: 46,20 s, 1080x1920, 30 fps (1386 cuadros), H.264 ~4,4 Mbps. Audio: -14,1 LUFS
 integrado, pico real -4,7 dBTP, LRA 6,9 LU, loudnorm lineal, sin clipping. Hoja de cuadros y cuadros 0 / cartel / panel /
 último mirados: sin negros, vacíos ni textos cortados. portada.png sin cambios (cumple).
+
+## Ronda 3 de revisión (ningún defecto alto) · render final
+Duración 46,40 s · parte 1 0-20,62 · cartel 20,62-22,82 · parte 2 22,82-43,20 · cierre 43,20-46,40 (3,2 s) · parte 2 +
+cierre 23,58 s = 50,8 %. Planos: P1 0 · P2 2,82 · P2i 3,76 · P2b 5,12 · P3 8,39 · P4 10,41 · P4r 12,58 · P4d 14,29 ·
+P4g 15,99 · P5 17,47 · P5b 18,82 · P5c 19,82 · Q1i 22,82 · Q1b 25,80 · Q1bi 26,60 · Q1be 28,40 · Q1bf 30,17 · Q2 31,28 ·
+Q2i 32,18 · Q3 33,98 · Q3i 35,05 · Q3b 35,95 · Q4 37,10 · Q4d 38,82 · Q4i 40,90 · Z 43,20.
+Render: 10 min 54 s. Final: 1080x1920, 30 fps, -14,1 LUFS, pico real -5,8 dBTP, voz − resto mín. +6,4 LU, máximo sin voz
+-31,1 LUFS. `check` 0 errores. Verificado con cuadros del MP4 final (renders/ver3/).
+- A1/A2/A3 (llavero de Romina): `llaveroEnMano(ll, per, mira, t, mano, dy, afuera)`. En el portal el aro va agarrado por
+  arriba (dy -0,08), 5 cm hacia afuera del cuerpo y con el abanico mirando hacia afuera (mira = null): las etiquetas
+  cuelgan debajo del antebrazo. La mano derecha cuelga al costado en todo P4-P5c (una sola pose: de lado parecía abrazar
+  el llavero y de frente era mano en la cadera). En Q1b (brazo bajo) el aro cuelga de la mano (dy -0,05).
+- A4: la pastilla de "PTC-07" de la tablet mide lo que el texto. A5: la tarjeta del aviso mide 740 (termina arriba del
+  rótulo), el resaltado "La tiene Romina" y "Aviso enviado" se ajustan al ancho.
+- A6: el globo de Diego y el chip "Sábado, 10:00." duran hasta el corte (el chip ya no tiene salida).
+- A7: rótulo "11:40 · señaron el de las once" a 54 px. A8: "que dice «P. C.»." con punto; `T.pc` = r1 + 1,02 (la voz dice
+  "pe" en r1 + 1,04); el corte al inserto (`T.p2i`) no se movió: en el inserto el globo dice "que dice…" hasta `T.pc`.
+- A9: la escoba se ubica por el punto del palo que va en el puño (antes, con la inclinación, quedaba al lado de la mano).
+- A10: el cartel centrado de verdad (.texto con left/right -300 px y nowrap; 138 y 126 px).
+- S1: d2 = 20-diego-c "¡Sí, esa!" (STT "Sí esa"; a también, b "sí Isa"; 19-diego "¡Esa es!": a sí, b y c no), +3 dB;
+  globo "¡Sí, esa!". S2 "Acá." +3 dB. S3 pasos de la corrida hasta ~10,7 (5 pasos) y llaves 0,6 s. S4 puerta-abre en
+  q3b - 0,14. S5 cola +0,08 s (0,2 s de aire; más rompía el cierre de 3,2 s). S6: en la parte 2 los SFX pueden subir
+  hasta su techo (antes la ganancia máxima era 0 dB) y los de interfaz van con techos de -33 a -39 (sumados: -31,0 a -33
+  en los tramos sin voz).
+- Se deja como está (decisión del coordinador): la franja inferior del cierre, los rótulos que tapan cuerpos pero no
+  caras, el fondo borroso de la tablet y el tercio inferior del formulario de la agenda.
+- snap.sh busca rutas "/home…" en la salida de snapshot: en un worktree fuera de /home no encuentra los PNG (están en
+  .hyperframes/artifacts/snapshots/<id>/).
