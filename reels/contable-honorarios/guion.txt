@@ -1,0 +1,40 @@
+[sin narrador Orus: el chiste va en burbujas (los números de memoria contra "¿Me pagaste noviembre?", "Vos sos la contadora.", el mensaje de cobro que se escribe, se borra y termina en "¡Buen fin de semana, Marcelo!", "Le deseé buen fin de semana."), en el extracto con siete "TRANSF. RECIBIDA $ 4.500" sin nombre y en el rótulo de lo que falta cobrar; la solución va en la interfaz recreada (el honorario que le llega solo a Marcelo el día 1 con el botón "Pagar", "Pagado ✓ · Recibo ✓", el panel "Honorarios de diciembre" que se marca solo, el recordatorio amable a los que faltan) · voces por archivo en partes/*.txt (partes/voces.md) · tiempos ESTIMADOS (los reales los da el constructor): parte 1 0-20,0 · cartel 20,0-22,2 · parte 2 22,2-41,1 · cierre 41,1-44,6 = ~44,6 s (parte 2 + cierre = 22,4 s, 50 %; con el cartel 55 %)]
+[parte 1 · el problema · "Estudio Adriana" (la casona del Cordón de contable-papeles, contable-consultas y contable-quien-presento), noviembre]
+[0-6,9 · P1 · cuadro 0: "ESTUDIOS CONTABLES" gigante arriba y el chip "Día 10, 9:00." · plano 3/4: Adriana (lentes finos, camisa blanca, cárdigan navy) en su escritorio; enfrente, sentado, Marcelo (el panadero: campera verde oscuro, barba candado) que acaba de dejar una bandeja de bizcochos sobre el escritorio · el monitor de Adriana de costado · Lucas al fondo en su escritorio · la burbuja de Marcelo ya asomando]
+MARCELO (0,15): Adri, ¿cómo vengo este mes?
+[Adriana contesta al instante, sin mirar el monitor ni un papel, como quien recita: contraplano de Adriana · rótulo verde chico con línea guía a su cabeza: "Sabe los números de 60 empresas"]
+ADRIANA: IVA, catorce mil trescientos. Vence el veintitrés.
+[Marcelo, encantado, la señala con el bizcocho]
+MARCELO: ¡Qué crack!
+MARCELO: ¿Y a vos cuánto te debo?
+[pausa ~0,7 s · la música baja · Adriana se congela con media sonrisa · push-in a su monitor que gira hacia cámara: el extracto genérico "Movimientos · Cuenta del estudio" con siete "TRANSF. RECIBIDA · $ 4.500" sin nombre · rótulo rojo apagado "7 pagos de $ 4.500 · ninguno dice de quién"]
+ADRIANA: ¿Me pagaste noviembre?
+[Marcelo, de buena fe, abre las manos: lógica impecable]
+MARCELO: No sé. Vos sos la contadora.
+[6,9-11,3 · aire 0,4 s después del remate · Lucas, al fondo, levanta la vista del monitor y la vuelve a bajar · rótulo rojo apagado sobre Adriana: "Los suyos: ni idea"]
+[11,3-20,0 · P3 · remate del remate · chip "Día 10, 21:40." · el estudio de noche, la lámpara de banquero verde · Adriana sola en su escritorio con el celular; Lucas poniéndose la campera atrás · rótulo rojo apagado (queda todo el beat, arriba): "Honorarios de noviembre: cobrados 38 de 60 · faltan $ 99.000" · inserto del celular (≥ 60 %), chat "Marcelo · Panadería": se escribe "Hola, Marcelo. Perdón que te moleste con esto, pero…" y se borra · se escribe "Marcelo, ¿me podrás mandar el comprobante de…" y se borra · se escribe y se manda "¡Buen fin de semana, Marcelo!" ✓✓]
+[Lucas, pasando por atrás, mira el celular por encima del hombro de Adriana]
+LUCAS: ¿Le cobraste?
+[Adriana deja el celular, digna]
+ADRIANA: Le deseé buen fin de semana.
+[pausa 0,4 · vibra el celular: burbuja de audio de Marcelo "0:03"]
+MARCELO (audio de WhatsApp): ¡Igualmente, Adri! Che, una consultita…
+[Adriana cierra los ojos · Lucas se va de puntillas · stinger]
+NARRADOR: Un cobro automático más tarde.
+[cartel · 20,0-22,2 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un cobro" / "automático" / "más tarde…" (nunca "Scalerics") · toma REUSADA de reels/pilates-cuota/assets/voice/narrador.wav (Rasalgethi)]
+[parte 2 · la solución · diciembre]
+[22,2-26,0 · Q1 · chip "Día 1, 7:00." · la panadería de Marcelo (azulejo blanco con guarda verde, la vitrina con bizcochos) · Marcelo con las manos con harina; vibra el celular en el mostrador · inserto (≥ 60 %), chat genérico "Estudio Adriana": "Hola, Marcelo. Tus honorarios de diciembre: $ 4.500. Vencen el día 10." · botón verde "Pagar" · chico: "Tarjeta, débito o transferencia" · Marcelo toca "Pagar" con el nudillo (sin harina) → "Pagado ✓" · "Recibo enviado ✓" · rótulo verde "El día 1 le llega solo a cada cliente"]
+MARCELO: Ahí va, Adri.
+[26,0-29,0 · Q2 · sin voz · el estudio de día · push-in al monitor de Adriana (≥ 60 %): panel "Honorarios de diciembre" · contador grande "Cobrados 0 → 41 de 60" · las filas se marcan solas, una tras otra, con nombre: "Panadería Marcelo · $ 4.500 · Pagado ✓ · recibo ✓" / "Ferretería Fernández · Pagado ✓" / "Taller Rolo · Pagado ✓" · el extracto de la parte 1 ya no aparece · rótulo verde "Cada pago se marca solo, con nombre y recibo"]
+[29,0-35,3 · Q3 · chip "Día 7." · el panel: renglón "Faltan 19 · Recordatorio amable enviado ✓" · inserto chico (≥ 45 % del ancho) del mensaje: "Hola, Héctor. Te dejamos de nuevo el link de tus honorarios de diciembre. ¡Buen fin de semana!" · rótulo verde "A los que faltan, un recordatorio amable. Solo." · chip "Día 10, 18:00." (de día todavía, no 21:40) · el contador "Cobrados 58 de 60 · $ 261.000" en verde · Adriana se pone el saco · Lucas pasa por atrás (el mismo encuadre de P3, callback)]
+LUCAS: ¿Le cobraste?
+[Adriana apaga la lámpara verde con la cadenita, tranquila]
+ADRIANA: Sí. Y le deseé buen fin de semana.
+[35,3-41,1 · Q4 · chip "Día 10, 9:00." · el encuadre del cuadro 0 (callback): Marcelo sentado frente a Adriana, la bandeja de bizcochos · el mismo audio de P1]
+MARCELO: ¿Y a vos cuánto te debo?
+[Adriana, sin mirar el monitor, como cuando recitó el IVA · en el monitor, de reojo, la fila "Panadería Marcelo · Pagado ✓ 01/12"]
+ADRIANA: Nada. Pagaste el día uno.
+[Marcelo asiente, convencido, se lleva un bizcocho]
+MARCELO: Claro. Vos sos la contadora.
+[cierre · 41,1-44,6 · Adriana a cámara en su escritorio, la bandeja de bizcochos a un lado, el monitor con el panel en verde al otro · tarjeta que arranca sobre "Comentá": "Comentá" / "HONORARIOS" (recuadro verde de selección) / "y te mando cómo funciona para tu estudio" · el último segundo, abajo: "Cobro de honorarios automático, con recibo y recordatorio" / "scalerics.com" en verde]
+ADRIANA: Comentá HONORARIOS y te mando cómo funciona para tu estudio.
