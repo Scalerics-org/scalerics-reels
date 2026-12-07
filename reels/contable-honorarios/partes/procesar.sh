@@ -8,14 +8,14 @@ v() { local src=partes/rec/$1.wav; if [ -n "$4" ]; then python3 -I partes/compri
 # el ALTAVOZ DEL CELULAR (audio de WhatsApp de Marcelo), el de contable-papeles
 ALT="highpass=f=200,lowpass=f=5000,acompressor=threshold=-24dB:ratio=3:attack=4:release=80:makeup=2"
 v ${M1:-01-marcelo-c} m1                         # Marcelo (Enceladus) "Adri, ¿cómo vengo este mes?"
-v ${A1:-02-adriana-a} a1 anull 0.2               # Adriana (Autonoe) "IVA, catorce mil trescientos. Vence el veintitrés."
+v ${A1:-02-adriana-a} a1 "atempo=1.08" 0.2              # Adriana (Autonoe) "IVA, catorce mil trescientos. Vence el veintitrés."
 v ${M2:-03-marcelo-b} m2                         # "¡Qué crack!"
 v ${M3:-04-marcelo-e} m3                         # "¿Y a vos cuánto te debo?" (P1 y Q4)
 v ${A2:-05-adriana-c} a2                         # "¿Me pagaste noviembre?"
 v ${M4:-06-marcelo-b} m4 anull 0.28              # "No sé. Vos sos la contadora."
 v ${L1:-07-lucas-b}   l1                         # Lucas (Sadaltager) "¿Le cobraste?" (P3 y Q3)
-v ${A3:-08-adriana-e} a3 "atempo=1.08" 0.15      # "Le deseé buen fin de semana."
-v ${M5:-09-marcelo-b} m5 "$ALT" 0.25             # audio: "¡Igualmente, Adri! Che, una consultita…"
+v ${A3:-08-adriana-e} a3 "atempo=1.14" 0.12      # "Le deseé buen fin de semana."
+v ${M5:-09-marcelo-b} m5 "atempo=1.05,$ALT" 0.25            # audio: "¡Igualmente, Adri! Che, una consultita…"
 v ${M6:-10-marcelo-b} m6                         # "Ahí va, Adri."
 v ${A4:-11-adriana-a} a4 "atempo=1.05" 0.26      # "Sí. Y le deseé buen fin de semana."
 v ${A5:-12-adriana-b} a5 anull 0.22              # "Nada. Pagaste el día uno."
