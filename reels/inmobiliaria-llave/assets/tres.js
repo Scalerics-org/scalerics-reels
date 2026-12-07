@@ -272,7 +272,7 @@ const LLAVES = [
   ["P. Rodó", "PARQUE RODÓ|1B", "PRO-02"], ["Aguada", "AGUADA|5D", "AGU-01"], ["Tres X", "TRES CRUCES|7A", "TCR-03"], ["Unión", "UNIÓN|casa", "UNI-02"],
   ["Malvín", "MALVÍN|2A", "MAL-08"], ["Blanqueada", "LA BLANQUEADA|3B", "BLA-01"], ["C. Vieja", "CIUDAD VIEJA|6A", "CVI-04"], ["Carrasco", "CARRASCO|casa", "CAR-09"],
   ["P. Gorda", "PUNTA GORDA|casa", "PGO-02"], ["Goes", "GOES|1A", "GOE-01"], ["Reducto", "REDUCTO|PH", "RED-03"], ["Palermo", "PALERMO|2C", "PAL-02"],
-  ["Larrañaga", "LARRAÑAGA|casa", "LAR-01"], ["P.C. 2", "PASO CARRASCO|casa", "PCA-03"], ["Sayago", "SAYAGO|casa", "SAY-01"], ["Atahualpa", "ATAHUALPA|3A", "ATA-02"], ["Capurro", "CAPURRO|PH", "CAP-01"],
+  ["Larrañaga", "LARRAÑAGA|casa", "LAR-01"], ["Casa J.", "PASO CARRASCO|casa", "PCA-03"], ["Sayago", "SAYAGO|casa", "SAY-01"], ["Atahualpa", "ATAHUALPA|3A", "ATA-02"], ["Capurro", "CAPURRO|PH", "CAP-01"],
 ];
 const I_PTC = 2;
 
@@ -510,7 +510,7 @@ const llaveroR = new THREE.Group();
   }
   sombras(llaveroR);
 }
-ramon.cuerpo.add(llaveroR); llaveroR.position.set(-0.215, -0.05, 0.1); llaveroR.rotation.set(0, -0.9, 0); llaveroR.scale.setScalar(1.15);
+ramon.cuerpo.add(llaveroR); llaveroR.position.set(-0.2, -0.04, 0.13); llaveroR.rotation.set(0, -0.6, 0); llaveroR.scale.setScalar(1.7);
 // la escoba de Ramón (mango navy, cepillo de paja)
 const escoba = new THREE.Group();
 {
@@ -960,24 +960,24 @@ const GUIAS = [crearGuia(), crearGuia()];
 const PD = { x: PTX + 0.22, z: 0.3 };              // Diego en la plataforma del portal
 const PANA = { x: PTX - 0.66, z: 1.4 }, PMAR = { x: PTX - 1.22, z: 1.1 };
 const PRO = { x: CAX - 0.02, z: 1.0 };             // Romina en la vereda de Carrasco
-const PRP = { x: PTX + 1.08, z: 1.12 };            // Romina al llegar al portal
-const PRA = { x: PTX + 0.52, z: -0.72 };           // Ramón en el hall
-const C_P1 = (k) => [lerp(-0.5, -0.4, k) + PTX, 1.6, lerp(6.2, 5.9, k), lerp(-0.42, -0.32, k) + PTX, 1.2, 0.6, 44];
+const PRP = { x: PTX - 0.68, z: 1.28 };            // Romina al llegar al portal (al lado del cantero donde está sentado Diego)
+const PRA = { x: PTX + 0.52, z: -0.5 };           // Ramón en el hall
+const C_P1 = (k) => [lerp(-0.48, -0.4, k) + PTX, 1.52, lerp(5.75, 5.5, k), lerp(-0.4, -0.3, k) + PTX, 1.16, 0.6, 44];
 const C_P1b = (k) => [PTX - 0.2, 1.64, lerp(5.0, 4.8, k), PTX - 0.05, 1.36, 0.4, 42];   // push-in a Diego en "La tiene Romina."
 const C_P2 = (k) => [CAX + lerp(0.5, 0.46, k), 1.5, lerp(3.55, 3.42, k), CAX - 0.06, 1.3, 1.0, 42];
 const C_P3 = (k) => [PTX - 0.6, 1.58, lerp(5.3, 5.15, k), PTX - 0.38, 1.2, 0.6, 48];
-const C_P4 = (k) => [PTX + lerp(0.45, 0.5, k), 1.35, lerp(4.6, 4.5, k), PTX + 0.62, 1.0, 0.6, 46];
-const C_P4r = (k) => [PTX + 0.3, 1.5, lerp(3.35, 3.25, k), PRP.x - 0.1, 1.38, PRP.z, 42];
-const C_P4d = (k) => [PTX + lerp(0.26, 0.28, k), 1.26, lerp(2.75, 2.6, k), PTX + 0.08, 1.08, 0.45, 42];
-const C_P4g = (k) => [PTX + 0.55, 1.38, lerp(4.3, 4.2, k), PTX + 0.55, 1.0, 0.6, 46];
+const C_P4 = (k) => [PTX + lerp(-0.7, -0.78, k), 1.35, lerp(4.55, 4.45, k), PTX - 0.82, 1.0, 0.75, 46];
+const C_P4r = (k) => [PTX - 1.25, 1.5, lerp(3.55, 3.45, k), PRP.x + 0.05, 1.38, PRP.z, 42];
+const C_P4d = (k) => [PTX + lerp(-1.18, -1.16, k), 1.26, lerp(2.95, 2.8, k), PTX - 1.38, 1.08, 0.62, 42];
+const C_P4g = (k) => [PTX - 0.92, 1.38, lerp(4.3, 4.2, k), PTX - 1.0, 1.0, 0.75, 46];
 const C_P5 = (k) => [PTX - 0.55, PLAT + 1.5, lerp(-4.25, -4.1, k), PTX + 0.32, PLAT + 1.0, 0.9, 46];
-const C_P5b = (k) => [PTX + 0.6, PLAT + 1.36, lerp(0.85, 0.78, k), PRA.x - 0.02, PLAT + 1.15, PRA.z, 46];
-const C_P5c = (k) => [PTX + 0.1, 1.5, lerp(3.45, 3.38, k), PTX + 0.0, 1.28, 0.2, 48];
+const C_P5b = (k) => [PTX + 0.44, PLAT + 1.42, lerp(1.75, 1.66, k), PRA.x + 0.02, PLAT + 1.16, PRA.z, 46];
+const C_P5c = (k) => [PTX + 0.5, 1.5, lerp(4.3, 4.22, k), PTX + 0.48, 1.25, 0.2, 48];
 const C_Q1 = (k) => [DG.x + lerp(0.3, 0.28, k), 1.36, lerp(0.95, 0.85, k), DG.x - 0.02, 1.05, DG.z, 40];
 const C_Q2 = (k) => [TAB.x + lerp(0.12, 0.16, k), 1.55, lerp(0.75, 0.62, k), TAB.x + 0.62, 1.28, OFI.z0, 52];
-const C_Q4 = (k) => [lerp(1.25, 1.3, k), 1.5, lerp(4.15, 4.05, k), 1.35, 1.12, 0.5, 50];
+const C_Q4 = (k) => [lerp(1.2, 1.25, k), 1.5, lerp(4.25, 4.15, k), 1.32, 1.12, 0.5, 52];
 const C_Q4d = (k) => [1.78, 1.55, lerp(2.05, 1.98, k), 0.78, 1.4, 0.5, 46];
-const C_Z = (k) => [0.1, 1.32, lerp(2.4, 2.32, k), 0.14, 1.08, 0.3, 48];
+const C_Z = (k) => [0.12, 1.28, lerp(2.45, 2.37, k), 0.16, 0.9, 0.3, 48];
 const dos = (a, b, f) => [[a, ...f(0)], [b, ...f(1)]];
 const PLANOS = [
   ["P1", 0, dos(0, T.p2, (k) => (k ? C_P1(1) : C_P1(0)))],
@@ -1004,6 +1004,7 @@ const PLANOS = [
   ["Q2s", T.q2s, dos(T.q2s, T.q2si, C_Q2)],
   ["Q2si", T.q2si, null],   // la tablet
   ["Q3", T.q3, null],       // el mismo encuadre del cuadro 0 + push-in a la llave en "Acá."
+  ["Q3b", T.abre2 - 0.1, dos(T.abre2 - 0.1, T.q4, (k) => [PTX - lerp(0.3, 0.26, k), 1.55, lerp(4.05, 3.9, k), PTX - 0.05, 1.3, 0.2, 46])],   // corte al general: abre el portal y entran
   ["Q4", T.q4, dos(T.q4, T.q4d, C_Q4)],
   ["Q4d", T.q4d, dos(T.q4d, T.q4i, C_Q4d)],
   ["Q4i", T.q4i, null],     // el monitor de Silvana
@@ -1076,7 +1077,7 @@ function callada(pr) { if (pr.boca && !((pr.boca.abierta ?? 0) > 0.02)) pr.boca 
 const manoW = (per, i) => per.brazos[i].mano.getWorldPosition(new THREE.Vector3());
 const _q = new THREE.Quaternion(), _e = new THREE.Euler();
 // el lugar de cada plano
-const LUGAR = (pa) => (["P2", "P2i", "P2b", "Q1b", "Q1bi", "Q1be", "Q1bf"].includes(pa) ? "ca" : ["P1", "P3", "P4", "P4r", "P4d", "P4g", "P5", "P5b", "P5c", "Q3"].includes(pa) ? "pt" : "of");
+const LUGAR = (pa) => (["P2", "P2i", "P2b", "Q1b", "Q1bi", "Q1be", "Q1bf"].includes(pa) ? "ca" : ["P1", "P3", "P4", "P4r", "P4d", "P4g", "P5", "P5b", "P5c", "Q3", "Q3b"].includes(pa) ? "pt" : "of");
 const MANO_I0 = [0.29, -0.06, 0.06], MANO_D0 = [-0.29, -0.06, 0.06];
 const pie = (x, y, z, giro, extra = {}) => ({ x, y, z, giro, sentado: 0, inclina: 0.02, ...aC(0, 0.04), ...NADA, manoI: MANO_I0.slice(), codoI: [1, -0.6, -0.2], manoD: MANO_D0.slice(), codoD: [-1, -0.6, -0.2], dedoI: 0, dedoD: 0, ...extra });
 const cara = (o) => ({ ojos: { abiertos: 1, x: 0, y: 0, feliz: 0, ...(o.ojos || {}) }, cejas: { alto: 0.1, ang: 0, ...(o.cejas || {}) }, boca: { sonrisa: 0.2, abierta: 0, ancho: 1, ...(o.boca || {}) } });
@@ -1100,8 +1101,8 @@ function poseDiego(t, pa) {
       }
     } else if (t < T.p5) {
       // P4: sentado en el borde de la plataforma, los codos en las rodillas; mira a Romina cuando llega
-      pr = pie(PTX + 0.0, PLAT - 0.55, 0.45, 0.12, cara({ ojos: { abiertos: 0.9 }, boca: { sonrisa: 0.05 } }));
-      pr.sentado = 1; pr.inclina = 0.22; pr.manoI = [0.14, 0.02, 0.4]; pr.manoD = [-0.14, 0.02, 0.4]; pr.codoI = [1, -0.6, 0.2]; pr.codoD = [-1, -0.6, 0.2];
+      pr = pie(PTX - 1.45, 0.42 - 0.55, 0.6, 0.25, cara({ ojos: { abiertos: 0.9 }, boca: { sonrisa: 0.05 } }));   // sentado en el borde del cantero
+      pr.sentado = 1; pr.inclina = 0.2; pr.manoI = [0.05, 0.06, 0.42]; pr.manoD = [-0.05, 0.06, 0.42]; pr.codoI = [1, -0.6, 0.2]; pr.codoD = [-1, -0.6, 0.2];
       const mira = sube(t, T.r3 - 0.3, 0.35);
       pr.cabeza = { giro: lerp(0.0, 0.62, mira), asiente: lerp(0.18, 0.04, mira), ladea: 0.02 }; pr.ojos.x = 0.5 * mira;
       if (pa === "P4d" || pa === "P4g") { pr.cabeza = { giro: 0.55, asiente: 0.02, ladea: 0 }; pr.ojos = { abiertos: 0.82, x: 0.45, y: 0, tension: 0, feliz: 0 }; pr.cejas = { alto: 0.2, ang: 0.15, asim: t >= T.d4 - 0.1 ? 0.35 : 0 }; pr.boca = { sonrisa: 0.02, abierta: 0, ancho: 0.96 }; }
@@ -1109,14 +1110,15 @@ function poseDiego(t, pa) {
       // P5: de pie frente al portal (de espaldas a la calle); P5c: se da vuelta hacia Romina
       pr = pie(PTX + 0.12, PLAT, 0.3, Math.PI + 0.1, cara({ ojos: { abiertos: 1 }, cejas: { alto: 0.4 }, boca: { sonrisa: 0.05 } }));
       pr.cabeza = { giro: 0, asiente: -0.05, ladea: 0 };
+      if (pa === "P5b") pr.x = PTX - 0.4;   // (cambio de lugar entre cortes: que no tape a Ramón)
       if (pa === "P5c") { const u = sube(t, T.p5c, 0.25); pr.giro = lerp(Math.PI + 0.1, -1.0, u); pr.cabeza = { giro: 0.3 * u, asiente: 0.02, ladea: 0.02 }; pr.ojos = { abiertos: 1, x: 0.5, y: 0 }; pr.cejas = { alto: 0.55, ang: 0.1 }; }
     }
   } else if (lug === "pt") {
     // Q3: el mismo lugar del cuadro 0; levanta la llave en "Acá."; abre el portal
     pr = pie(PD.x, PLAT, PD.z, -0.45, sonr(0.7, 0.4)); pr.cabeza = { giro: -0.25, asiente: 0.03, ladea: 0.04 }; pr.ojos.x = -0.35;
-    const up = sube(t, T.levanta, 0.25) * (1 - sube(t, T.abre2 - 0.25, 0.25));
+    const up = sube(t, T.levanta, 0.25) * (1 - sube(t, T.abre2 - 0.1, 0.25));
     pr.manoD = lerpV(MANO_D0, [-0.36, 0.8, 0.32], up); pr.codoD = [-1, -0.4, -0.1];
-    if (t >= T.abre2 - 0.25) { const u = sube(t, T.abre2 - 0.25, 0.3); pr.giro = lerp(-0.45, 2.6, u); pr.x = lerp(PD.x, PTX + 0.5, u); pr.manoI = lerpV(MANO_I0, [0.3, 0.32, 0.35], u); }
+    if (t >= T.abre2 - 0.1) { const u = sube(t, T.abre2 - 0.1, 0.3); pr.giro = lerp(-0.45, 2.6, u); pr.x = lerp(PD.x, PTX + 0.5, u); pr.manoI = lerpV(MANO_I0, [0.3, 0.32, 0.35], u); }
   } else if (lug === "of") {
     if (pa === "Q1" || pa === "Q1i") {
       pr = { ...pie(DG.x, -0.08, DG.z, 0, sonr(0.45, 0.25)), sentado: 1, inclina: 0.06, ...BRAZOS.celular };
@@ -1166,7 +1168,7 @@ function poseRomina(t, pa) {
     if (t < T.p5) {
       // P4: llega corriendo por la derecha con el llavero en alto; se frena al lado del escalón, mirando a Diego
       const u = sube2(t, T.p4, T.r3 + 0.15);
-      pr = pie(lerp(PRP.x + 2.4, PRP.x, u), 0, lerp(PRP.z + 0.2, PRP.z, u), lerp(-1.5, -0.95, sube(t, T.r3, 0.3)), cara({ ojos: { abiertos: 1 }, cejas: { alto: 0.55, ang: 0.1 }, boca: { sonrisa: 0.35, ancho: 1 } }));
+      pr = pie(lerp(PRP.x + 2.4, PRP.x, u), 0, lerp(PRP.z + 0.2, PRP.z, u), lerp(-1.5, -1.15, sube(t, T.r3, 0.3)), cara({ ojos: { abiertos: 1 }, cejas: { alto: 0.55, ang: 0.1 }, boca: { sonrisa: 0.35, ancho: 1 } }));
       pr.paso = 1 - sube(t, T.r3 - 0.05, 0.2); pr.pasoVel = 15; pr.inclina = 0.08 * pr.paso;
       pr.manoD = [-0.46, 0.84, 0.16]; pr.codoD = [-1, -0.2, -0.1]; pr.manoI = [0.22, 0.18, 0.12];
       pr.cabeza = { giro: t >= T.yEllos ? lerp(-0.1, 0.55, sube(t, T.yEllos, 0.3)) : -0.1, asiente: 0.0, ladea: 0.03 };
@@ -1177,6 +1179,7 @@ function poseRomina(t, pa) {
       // P5: en la plataforma, de cara al portal; P5c: se da vuelta hacia Diego y baja el llavero despacio
       pr = pie(PTX + 0.98, PLAT, 0.42, Math.PI - 0.35, cara({ ojos: { abiertos: 1 }, cejas: { alto: 0.55, ang: 0.15 }, boca: { sonrisa: 0.05 } }));
       pr.manoD = [-0.27, 0.5, 0.25]; pr.codoD = [-1, -0.4, -0.2];
+      if (pa === "P5b") pr.x = PTX + 1.4;
       if (pa === "P5c") { const u = sube(t, T.p5c, 0.25), b = sube(t, T.p5c + 0.15, 0.45); pr.giro = lerp(Math.PI - 0.35, 1.3, u); pr.cabeza = { giro: -0.3 * u, asiente: 0.03, ladea: -0.05 }; pr.ojos = { abiertos: 1, x: -0.5, y: 0 }; pr.manoD = lerpV([-0.27, 0.5, 0.25], [-0.28, -0.04, 0.1], b); pr.cejas = { alto: 0.6, ang: 0.3 }; }
     }
   } else if (lug === "of") {
@@ -1254,7 +1257,7 @@ function poseSilvana(t, pa) {
   if (!(pa === "Q4" || pa === "Q4d" || pa === "Z" || pa === "Q1" || pa === "Q2" || pa === "Q2s")) return null;
   const pr = { ...pie(SIL.x, -0.08, SIL.z, 0, sonr(0.55, 0.3)), sentado: 1, inclina: 0.03, manoI: [0.2, 0.32, 0.36], codoI: [1, -0.6, -0.2], manoD: [-0.2, 0.32, 0.36], codoD: [-1, -0.6, -0.2] };
   pr.cabeza = { giro: -0.45, asiente: 0.1, ladea: 0.03 }; pr.ojos = { abiertos: 1, x: -0.4, y: -0.1, feliz: 0.2 };
-  if (pa === "Z") { pr.cabeza = { giro: -0.04, asiente: 0.02, ladea: 0.04 }; pr.ojos = { abiertos: 1, x: 0, y: 0.05, feliz: 0.3 }; pr.cejas = { alto: 0.25, ang: 0 }; pr.inclina = 0.06; pr.boca = { sonrisa: 0.6, abierta: 0, ancho: 1.08 }; pr.manoI = [0.16, 0.34, 0.4]; pr.manoD = [-0.16, 0.34, 0.4]; }
+  if (pa === "Z") { pr.cabeza = { giro: -0.04, asiente: 0.02, ladea: 0.04 }; pr.ojos = { abiertos: 1, x: 0, y: 0.05, feliz: 0.35 }; pr.cejas = { alto: 0.15, ang: -0.12 }; pr.inclina = 0.06; pr.boca = { sonrisa: 0.6, abierta: 0, ancho: 1.08 }; pr.manoI = [0.16, 0.34, 0.4]; pr.manoD = [-0.16, 0.34, 0.4]; }
   bocaVoz(pr, t, T.s1, ENV.s1, 0.45);
   return pr;
 }
@@ -1267,7 +1270,7 @@ function ponerLuces(lug) {
 const INSERTOS = ["P2i", "Q1i", "Q1bi", "Q1be", "Q2i", "Q2si", "Q4i"];
 const CAMQ3 = () => {
   const ancho = C_P1(0), cerca = C_P1b(1), ancho2 = [PTX - 0.3, 1.55, 4.0, PTX - 0.05, 1.3, 0.2, 46];
-  return [[T.q3, ...ancho], [T.levanta, ...ancho], [T.d5 + 0.32, ...cerca], [T.abre2 - 0.05, ...cerca], [T.entran + 0.4, ...ancho2], [T.q4, ...ancho2]];
+  return [[T.q3, ...ancho], [T.levanta, ...ancho], [T.d5 + 0.32, ...cerca], [T.abre2, ...cerca]];
 };
 const llaveroEnMano = (ll, per, mira, t) => {
   const h = manoW(per, 1); ll.position.copy(h).add(V3(0, 0.035, 0));
@@ -1299,10 +1302,10 @@ function renderAt(tIn) {
   }
   if (["P2i", "Q1bi", "Q1be"].includes(pa)) romina.raiz.visible = false;
   if (pa === "Q1i") diego.raiz.visible = false;
-  if (pa === "Q4i" || pa === "Q4d") silvana.raiz.visible = false;
+  if (pa === "Q4i" || pa === "Q4d" || pa === "Q4") silvana.raiz.visible = false;
   if (pa === "Q2i") romina.raiz.visible = false;
   if (pa === "Q2si") diego.raiz.visible = false;
-  sillaS.visible = true;
+  sillaS.visible = true; cartelNombre.visible = pa !== "Z";   // en el cierre el cartel de la pared quedaba cortado arriba
   scene.updateMatrixWorld(true);
   // ---- utilería ----
   llavero1.visible = false; llavero2.visible = false; llavePTC.visible = false; celD.visible = false; celR.visible = false; carpeta.visible = false; escoba.visible = false;
@@ -1333,7 +1336,7 @@ function renderAt(tIn) {
   if (pa === "Q3") {
     ponerCam(catmull(CAMQ3(), t), t);
     // "Acá.": push-in hasta la etiqueta impresa de la PTC-07 (que se lea), y de vuelta al general cuando abre el portal
-    const u = sube2(t, T.d5 - 0.12, T.d5 + 0.28) * (1 - sube2(t, T.abre2 - 0.15, T.abre2 + 0.3));
+    const u = sube2(t, T.d5 - 0.12, T.d5 + 0.28);
     if (u > 0 && llavePTC.visible) {
       const et = llavePTC.userData.et; et.updateMatrixWorld(true);
       const { v, up } = vistaPantalla(et, V3(0, 0, 0), V3(0, 0, 1), ET.H * 2.0, 0.19, 34);
@@ -1373,7 +1376,7 @@ function tarjetas(t, pa) {
   // ---- parte 1 ----
   if (pa === "P1") {
     const minY = t < T.d1 + 0.5 ? 450 : 250;
-    if (vivo(T.a1, LEN.a1, T.d1 - 0.02)) hablar(GL.a1, ana, t < 0.05 ? 1 : 1, 2, -40, minY);
+    if (t < T.d1 - 0.02) hablar(GL.a1, ana, 1, 2, -100, minY);   // desde el cuadro 0
     dos(GL.d1a, GL.d1, diego, T.d1, T.yaViene, LEN.d1, 30, minY);
     if (t >= T.rotR) { ponerGlobo(ROT.rotR, 560, 1560, ent(T.rotR), null, 3); ponerGuia(GUIAS[0], 840, 1560, 1110, 1500, sg(t, T.rotR, T.rotR + 0.2)); }
   }

@@ -68,7 +68,7 @@ const P2 = r2(P1 + Math.max(2.2, LEN.nar - 0.1));   // la cola de "tarde" se pis
 // Q1 · viernes 17:00, la oficina: Diego agenda la visita en el celular; al guardar, "Llave PTC-07: afuera · la tiene Romina"
 T.q1 = P2; T.q1i = r2(P2 + 0.5);
 T.campo = [0, 1, 2].map((i) => r2(T.q1i + 0.12 + i * 0.12)); T.guarda = r2(T.q1i + 0.55); T.aviso = r2(T.guarda + 0.16);
-T.d1c = r2(T.aviso + 0.18); T.pide = r2(T.d1c + LEN.d1c + 0.15); T.enviado = r2(T.pide + 0.18); T.rotQ1 = r2(T.d1c + LEN.d1c + 0.05);
+T.d1c = r2(T.aviso + 0.18); T.pide = r2(T.d1c + LEN.d1c + 0.15); T.enviado = r2(T.pide + 0.18); T.rotQ1 = r2(T.aviso + 0.3);
 // Q1b · Carrasco: le vibra el celular a Romina; el aviso; la etiqueta nueva; "Dice «Punta Carretas». Entero."
 T.q1b = r2(Math.max(T.enviado + 0.45, T.rotQ1 + 1.25)); T.vibra = r2(T.q1b + 0.04);
 T.q1bi = r2(T.q1b + 0.36);
@@ -363,7 +363,7 @@ s("voice/narrador.wav", P1 + 0.04, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P
 for (const d of [0.12, 0.45, 0.95, 1.4]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
-s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -37 });
+s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -40 });
 amb(P2, T.q1b); calle(T.q1b, T.q2, 9, -53); amb(T.q2, T.q3); calle(T.q3, T.q4, 2); amb(T.q4, DUR);
 // Q1 · el celular de Diego: los campos, Guardar, el aviso, "La tiene Romina.", pedirle que la devuelva
 s("sfx/whoosh.mp3", T.q1i - 0.1, 0, { techo: -42 });

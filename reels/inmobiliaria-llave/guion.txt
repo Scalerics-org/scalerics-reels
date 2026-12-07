@@ -14,7 +14,8 @@ ROMINA: ¿Punta Carretas o Paso Carrasco?
 ANA: Tenemos otra a las once.
 [se van saludando · Diego saluda · rótulo rojo apagado: "Martín y Ana · se mudan el 1°"]
 [12,8-17,4 · P4 · chip "10:55." · Diego sentado en el escalón, solo · Romina entra corriendo por la vereda con el llavero en alto, agitada]
-ROMINA: ¡Llegué! ¿Y ellos?
+ROMINA: ¿Y ellos?
+[constructor: "¡Llegué!" recortado (recorte 2 de plan.md) para que la parte 2 + cierre quede en el 50 %; Romina llega corriendo con el llavero en alto]
 DIEGO: Se fueron.
 ROMINA: ¿Les mostraste algo?
 [pausa ~0,6 s · la música baja, no se corta · primer plano de Diego, seco]
