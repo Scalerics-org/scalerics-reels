@@ -88,7 +88,7 @@ const LAMP = { x: -0.68, z: 0.8 };   // a la derecha de Adriana, atrás del moni
 const TEC = { x: 0.04, z: 0.92 };
 const BANDEJA = { x: 0.26, z: 1.13 };
 // el monitor de Adriana (a su derecha): gira sobre el pie hacia la cámara de los generales en P2 y queda así
-const MONA = { x: -0.46, z: 1.06, W: 0.6, H: 0.44, Y0: 0.13, ry0: -3.85 + Math.PI * 2, ry1: Number(G_.__ry1 ?? 1.25) };
+const MONA = { x: -0.46, z: 1.06, W: 0.6, H: 0.5, Y0: 0.13, ry0: -3.85 + Math.PI * 2, ry1: Number(G_.__ry1 ?? 1.25) };
 // Lucas, al fondo contra la pared x0, mirando a +x (hacia la cámara de los planos generales)
 const LDZ = Number(G_.__ldz ?? -0.6);   // r1: corrido a -z para que no asome pegado detrás de la cabeza de Marcelo en los generales
 const LUC = { x: -2.36, z: 0.98 + LDZ };
@@ -169,7 +169,7 @@ estanteria(1.65, 5); estanteria(-0.75, 13); estanteria(2.9, 9);
 estanteria(EST.x0 + 0.2, 17, -0.55, Math.PI / 2); estanteria(EST.x0 + 0.2, 21, 3.55, Math.PI / 2);
 // ---- el almanaque de pared (en la pared de Lucas, arriba de su escritorio): noviembre / diciembre ----
 const almT = lienzo(600, 680, () => {});
-let claveAlm = "";
+let claveAlm = "", almG;
 function dibujarAlmanaque(dic) {
   if (claveAlm === String(dic)) return; claveAlm = String(dic);
   const x = almT.userData.x, w = 600, h = 680;
@@ -181,7 +181,7 @@ function dibujarAlmanaque(dic) {
   almT.needsUpdate = true;
 }
 {
-  const g = new THREE.Group(); g.position.set(EST.x0 + 0.09, 1.8, 1.25); g.rotation.y = Math.PI / 2; OF.add(g);   // r1: z 1,25: entero en los generales y fuera de los encuadres de noche y de Q3b (antes asomaba cortado)
+  const g = new THREE.Group(); almG = g; g.position.set(EST.x0 + 0.09, 1.8, 1.25); g.rotation.y = Math.PI / 2; OF.add(g);   // r1: z 1,25: entero en los generales y fuera de los encuadres de noche y de Q3b (antes asomaba cortado)
   g.add(caja(0.56, 0.66, 0.02, M.navy3, 0, 0, 0, 0.01));
   g.add(plano(0.52, 0.59, almT, 0, -0.02, 0.012));
   g.add(mesh(new THREE.SphereGeometry(0.012, 10, 8), M.gris, 0, 0.36, 0.01));
@@ -262,7 +262,7 @@ function crearMonitor(W, H, Y0, tex) {
   sombras(g); pm.castShadow = false;
   return g;
 }
-const MW = 1440, MH = 1056;
+const MW = 1440, MH = 1200;   // r2: monitor 6:5 (0,6 × 0,5): el panel llena más alto en los insertos
 const pantMon = lienzo(MW, MH, () => {});
 const monA = crearMonitor(MONA.W, MONA.H, MONA.Y0, pantMon); monA.position.set(MONA.x, MESA_Y, MONA.z); monA.rotation.y = MONA.ry0; OF.add(monA);
 const pantGen = (sem) => lienzo(512, 320, (x, w, h) => {
@@ -320,7 +320,7 @@ let cartelPan;   // el cartel de la pared: en Q1m (contrapicado) no va, quedaba 
   can.add(caja(0.7, 0.18, 0.28, mat(0xb08c58, 0.8), 0, 0.09, 0, 0.03));
   for (let i = 0; i < 6; i++) { const f = crearPanFlauta(0.56); f.position.set(-0.2 + i * 0.08, 0.2 + (i % 2) * 0.03, (i % 3 - 1) * 0.06); f.rotation.set(0, 0.2, 0.9 + (i % 2) * 0.12); can.add(f); }
   const cT = lienzo(1024, 220, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.strokeStyle = "#16243d"; x.lineWidth = 16; x.strokeRect(8, 8, w - 16, h - 16); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "PANADERÍA MARCELO", 900, 120, w - 80); x.fillText("PANADERÍA MARCELO", w / 2, h / 2 + 6); });
-  cartelPan = plano(0.6, 0.13, cT, 0.43, 2.0, -0.47); PAN.add(cartelPan);   // r1: más chico y a la derecha del chip (quedaba detrás del chip y pegado al borde) PAN.add(cartelPan);
+  cartelPan = plano(0.6, 0.13, cT, 0.47, 1.86, -0.47); PAN.add(cartelPan);   // r1: más chico y a la derecha del chip (quedaba detrás del chip y pegado al borde) PAN.add(cartelPan);
   PAN.add(caja(1.0, 0.04, 0.3, mad, 0.35, 1.36, -0.34, 0.01));
   const can2 = new THREE.Group(); can2.position.set(0.35, 1.38, -0.34); PAN.add(can2);
   can2.add(caja(0.8, 0.16, 0.26, mat(0xb08c58, 0.8), 0, 0.08, 0, 0.03));
@@ -347,7 +347,8 @@ const solPan = new THREE.DirectionalLight(0xfff4e2, 1.8); solPan.position.set(PX
 const cieloPan = new THREE.HemisphereLight(0xf8f6ef, 0x6a6458, 2.0); scene.add(cieloPan);
 // el resplandor del celular y de la lámpara en la cara de Adriana (de noche)
 const luzCara = new THREE.PointLight(0xffe2c0, 1.6, 2.2, 1.4); luzCara.position.set(0.55, 1.35, 0.95); scene.add(luzCara);
-const LUZ = { noche: [nocheAmb, nocheKey, nocheRel, luzCara], dia: [diaSol, diaCielo, diaVentana, luzFrente], pan: [solPan, cieloPan] };
+const luzLucas = new THREE.PointLight(0xffe2c0, Number(G_.__ll ?? 1.8), 2.6, 1.3); luzLucas.position.set(0.9, 1.55, -0.7); scene.add(luzLucas);   // r2: la cara de Lucas de noche
+const LUZ = { noche: [nocheAmb, nocheKey, nocheRel, luzCara, luzLucas], dia: [diaSol, diaCielo, diaVentana, luzFrente], pan: [solPan, cieloPan] };
 function ponerLuces(modo, lampOn) {
   for (const k in LUZ) for (const l of LUZ[k]) l.visible = false;
   const base = modo === "tarde" ? "dia" : modo;
@@ -373,6 +374,9 @@ const marcelo = crearPersonaje({ ...DEFECTO, nombre: "Marcelo", mejillasBajas: t
   barba: 0x4a4644, barbaLarga: 0.3, barbaOpacidad: 0.7, barbaBigote: true, cejasColor: 0x3a3634, cejaGruesa: true,
   camisa: MARCA.cr2, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, campera: { color: 0x2f5a1c, cuello: 0x2f5a1c, cierre: MARCA.navy3, abierta: true },
   pantalon: 0x3a3f4a, zapatos: 0x3b2a20, panza: 1.1, nariz: 0.06, mejillas: 0xd98a78, alto: 1.0, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
+// r2: el pelo de Marcelo dependía demasiado de la luz de cada plano (gris claro en los generales, casi negro en la panadería):
+// base más oscura + emisivo propio para que quede el mismo gris en todos los planos
+marcelo.raiz.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => { if (m.color && m.color.getHex() === 0x55524f && !m.userData.fijo) { m.userData.fijo = true; m.color.setHex(Number(G_.__pc ?? 0x33312f)); m.emissive = new THREE.Color(0x55524f); m.emissiveIntensity = Number(G_.__pe ?? 0.5); } }); });
 const TODOS = [adriana, lucas, marcelo];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 if (adriana.ponerCampera) adriana.ponerCampera(true);
@@ -383,6 +387,10 @@ const pantA = lienzo(CW, CH, () => {}), pantMar = lienzo(CW, CH, () => {});
 const CELA_S = 1.3, CELM_S = 1.3;
 const celA = crearCelular(pantA, MARCA.navy3, 0.08 * CELA_S, 0.162 * CELA_S); scene.add(celA);
 const celM = crearCelular(pantMar, 0x2f5a1c, 0.08 * CELM_S, 0.162 * CELM_S); scene.add(celM);
+// r2: el dedo de Marcelo que toca "Pagar" en el inserto Q1i (el nudillo, sin harina)
+const dedoTap = new THREE.Group(); scene.add(dedoTap);
+{ const piel = mat(PIEL.media, 0.6); const d = mesh(new THREE.CapsuleGeometry(0.0115, 0.075, 8, 16), piel, 0, 0.049, 0); dedoTap.add(d);
+  const u = mesh(new THREE.SphereGeometry(0.0085, 14, 10), mat(0xf2d9c8, 0.5), 0, 0.008, 0.0075); u.scale.set(1, 1.25, 0.5); dedoTap.add(u); sombras(dedoTap); }
 
 // ---- avatares: la cara renderizada chica en un círculo ----
 const AVATAR = {};
@@ -441,18 +449,18 @@ function dibujarExtracto(x, w, h, rojos) {
   x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; ajustar(x, "Movimientos · Cuenta del estudio", 900, 62, XR - XL); x.fillText("Movimientos · Cuenta del estudio", XL, 78);
   x.fillStyle = "#e4e2d6"; x.fillRect(0, 158, w, 84);
   x.fillStyle = "#3a4256"; x.font = F(800, 44); x.fillText("FECHA", XL, 202); x.fillText("CONCEPTO", XL + 250, 202); x.textAlign = "right"; x.fillText("IMPORTE", XR, 202);
-  const y0 = 242, fh = 112;
+  const y0 = 242, fh = 136;
   EXT.forEach(([f, c], i) => {
     const y = y0 + i * fh, rojo = i < rojos;
     if (rojo) { x.fillStyle = "#f3dcd8"; x.fillRect(0, y, w, fh); }
     x.strokeStyle = "#d9d7c9"; x.lineWidth = 3; x.beginPath(); x.moveTo(0, y + fh); x.lineTo(w, y + fh); x.stroke();
-    x.fillStyle = "#3a4256"; x.textAlign = "left"; x.font = F(700, 52); x.fillText(f, XL, y + fh / 2 + 2);
-    x.fillStyle = "#0b1220"; x.font = F(800, 54); x.fillText(c, XL + 250, y + fh / 2 + 2);
-    x.textAlign = "right"; x.fillStyle = rojo ? "#a8443a" : "#0b1220"; x.font = F(900, rojo ? 62 : 58); x.fillText("$ 4.500", XR, y + fh / 2 + 2);
+    x.fillStyle = "#3a4256"; x.textAlign = "left"; x.font = F(700, 56); x.fillText(f, XL, y + fh / 2 + 2);
+    x.fillStyle = "#0b1220"; x.font = F(800, 58); x.fillText(c, XL + 250, y + fh / 2 + 2);
+    x.textAlign = "right"; x.fillStyle = rojo ? "#a8443a" : "#0b1220"; x.font = F(900, rojo ? 68 : 62); x.fillText("$ 4.500", XR, y + fh / 2 + 2);
   });
 }
 const PANEL = [["Panadería Marcelo", "01/12"], ["Ferretería Fernández", "02/12"], ["Taller Rolo", "02/12"], ["Súper Héctor", "07/12"]];
-function dibujarPanelH(x, w, h, { cob, marcadas, rec, hector, fin, faltan = 19 }) {
+function dibujarPanelH(x, w, h, { cob, marcadas, rec, hector, fin, faltan = 19, resalta = false }) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 236); x.fillStyle = "#5ce611"; x.fillRect(0, 236, w, 10);
   x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 66); x.fillText("Honorarios de diciembre", XL, 74);
@@ -461,33 +469,33 @@ function dibujarPanelH(x, w, h, { cob, marcadas, rec, hector, fin, faltan = 19 }
   const wC = x.measureText("Cobrados ").width; x.font = F(900, 92); x.fillStyle = "#5ce611"; x.fillText(String(cob), XL + wC, 168);
   const wN = x.measureText(String(cob) + " ").width; x.font = F(800, 52); x.fillStyle = "#b9c3d3"; x.fillText("de 60", XL + wC + wN, 172);
   if (fin) { x.textAlign = "right"; x.font = F(900, 80); x.fillStyle = "#5ce611"; x.fillText("$ 261.000", XR, 168); }
-  const y0 = 266, fh = rec ? 150 : 186;
+  const y0 = 266, fh = rec ? 186 : 226;
   PANEL.forEach(([n, fecha], i) => {
     const y = y0 + i * fh, ok = i < marcadas || (i === 3 && hector);
-    x.fillStyle = ok ? "#e3f7d4" : "#ffffff"; x.strokeStyle = ok ? "#3fa60a" : "#0b1220"; x.lineWidth = ok ? 8 : 4; x.beginPath(); x.roundRect(XL - 20, y + 8, XR - XL + 40, fh - 16, 26); x.fill(); x.stroke();
-    x.fillStyle = "#0b1220"; x.textAlign = "left"; ajustar(x, n, 900, 58, 600); x.fillText(n, XL + 8, y + fh * 0.36);
-    x.fillStyle = "#3a4256"; x.font = F(800, 48); x.fillText(ok ? `$ 4.500 · recibo ✓` : "$ 4.500", XL + 8, y + fh * 0.72);
-    const txt = ok ? `Pagado ✓ ${fecha}` : "Pendiente"; x.font = F(900, 46); const pw = x.measureText(txt).width + 52, ph = 80;
+    x.fillStyle = ok ? "#e3f7d4" : "#ffffff"; x.strokeStyle = ok ? "#3fa60a" : "#0b1220"; x.lineWidth = ok ? 8 : 4; if (resalta && i === 0) { x.strokeStyle = "#0b1220"; x.lineWidth = 14; x.fillStyle = "#c9f2ae"; } x.beginPath(); x.roundRect(XL - 20, y + 8, XR - XL + 40, fh - 16, 26); x.fill(); x.stroke();
+    x.fillStyle = "#0b1220"; x.textAlign = "left"; ajustar(x, n, 900, 62, 600); x.fillText(n, XL + 8, y + fh * 0.36);
+    x.fillStyle = "#3a4256"; x.font = F(800, 50); x.fillText(ok ? `$ 4.500 · recibo ✓` : "$ 4.500", XL + 8, y + fh * 0.72);
+    const txt = ok ? `Pagado ✓ ${fecha}` : "Pendiente"; x.font = F(900, 48); const pw = x.measureText(txt).width + 52, ph = 86;
     x.fillStyle = ok ? "#5ce611" : "#e4e2d6"; x.strokeStyle = ok ? "#0b1220" : "#8a93a3"; x.lineWidth = 5; x.beginPath(); x.roundRect(XR - pw, y + fh / 2 - ph / 2, pw, ph, ph / 2); x.fill(); x.stroke();
     x.fillStyle = ok ? "#0b1220" : "#3a4256"; x.textAlign = "center"; x.fillText(txt, XR - pw / 2, y + fh / 2 + 2);
   });
   if (rec) {
     const y = y0 + 4 * fh + 8;
     x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(XL - 20, y, XR - XL + 40, h - y - 24, 26); x.fill();
-    x.fillStyle = "#5ce611"; x.textAlign = "left"; x.font = F(900, 50); x.fillText(`Día 7 · Faltan ${faltan}`, XL + 10, y + 46);
-    x.fillStyle = "#efeee5"; x.font = F(800, 46); x.fillText("Recordatorio amable enviado ✓", XL + 10, y + 104);
+    x.fillStyle = "#5ce611"; x.textAlign = "left"; x.font = F(900, 50); x.fillText(`Día 7 · Faltan ${faltan}`, XL + 10, y + 52);
+    x.fillStyle = "#efeee5"; x.font = F(800, 46); x.fillText("Recordatorio amable enviado ✓", XL + 10, y + 114);
   }
 }
 let claveMon = "";
 function dibujarMon(t) {
   let modo, args;
-  if (t < P2) { modo = "ext"; args = { rojos: t < T.rojo ? 0 : Math.min(7, 1 + Math.floor((t - T.rojo) / 0.085)) }; }
+  if (t < P2) { modo = "ext"; args = { rojos: t < T.rojo ? 0 : Math.min(7, 1 + Math.floor((t - T.rojo) / 0.06)) }; }
   else if (t < T.q3) {
     const marcadas = [T.f1, T.f2, T.f3].filter((f) => t >= f).length;
     const cob = t < T.q2 ? 0 : Math.round(eo(sg(t, T.q2 + 0.4, T.q2 + 1.8)) * 41);
     modo = "pan"; args = { cob, marcadas, rec: false, hector: false, fin: false };
   } else if (t < T.q3b) { modo = "pan"; args = { cob: t >= T.hector ? 42 : 41, marcadas: 3, rec: t >= T.recRow, hector: t >= T.hector, fin: false, faltan: t >= T.hector ? 18 : 19 }; }
-  else { modo = "pan"; args = { cob: 58, marcadas: 3, rec: false, hector: true, fin: true }; }
+  else { modo = "pan"; args = { cob: 58, marcadas: 3, rec: false, hector: true, fin: true, resalta: t >= T.q4i }; }   // Q4i: la fila de Marcelo resaltada
   const clave = `${modo}|${JSON.stringify(args)}`; if (clave === claveMon) return; claveMon = clave;
   const { x } = pantMon.userData;
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1;
@@ -500,7 +508,7 @@ function cabecera(x, W, cv, nombre, sub, subVerde = false) {
   x.strokeStyle = "#efeee5"; x.lineWidth = 9; x.lineCap = "round"; x.beginPath(); x.moveTo(52, 70); x.lineTo(30, 92); x.lineTo(52, 114); x.stroke();
   avatar(x, cv, 124, 92, 54);
   x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = "#efeee5"; ajustar(x, nombre, 800, 52, W - 230); x.fillText(nombre, 196, 70);
-  x.fillStyle = subVerde ? "#5ce611" : "#b9c3d3"; x.font = F(700, 38); x.fillText(sub, 198, 126);
+  x.fillStyle = subVerde ? "#5ce611" : "#b9c3d3"; x.font = F(700, 46); x.fillText(sub, 198, 128);
 }
 function burbujaAudio(x, X, Y, w, dur, avance = 0, cv = null) {
   x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 5; x.beginPath(); x.roundRect(X, Y, w, 132, [8, 32, 32, 32]); x.fill(); x.stroke();
@@ -532,17 +540,18 @@ function envolver(x, txt, ancho) {
   return ls;
 }
 // ---- el celular de Adriana (P3): el chat "Marcelo · Panadería"; la caja de escribir crece y muestra el texto ----
-const TX1 = "Hola, Marcelo. Perdón que te moleste con esto, pero…", TX2 = "Marcelo, ¿me podrás mandar el comprobante de…", TX3 = "¡Buen fin de semana, Marcelo!";
+const TX1 = "Hola, Marcelo. Perdón que te moleste, pero…", TX2 = "Marcelo, ¿me mandás el comprobante de…", TX3 = "¡Buen fin de semana, Marcelo!";
+// r2: cada borrador se tipea rápido (lineal), queda COMPLETO ≥ 0,7 s (f → b) y se borra (b → e)
 function escribiendo(t) {
   const E = T.esc, u = t - T.p3i;
-  const tipea = (txt, a, b) => txt.slice(0, Math.round(txt.length * eo(sg(u, a, b))));
+  const tipea = (txt, a, b) => txt.slice(0, Math.round(txt.length * sg(u, a, b)));
   const borra = (txt, a, b) => txt.slice(0, Math.round(txt.length * (1 - sg(u, a, b))));
   if (u < E.t1) return "";
-  if (u < E.b1) return tipea(TX1, E.t1, E.b1 - 0.1);
-  if (u < E.t2) return borra(TX1, E.b1, E.t2 - 0.06);
-  if (u < E.b2) return tipea(TX2, E.t2, E.b2 - 0.1);
-  if (u < E.t3) return borra(TX2, E.b2, E.t3 - 0.06);
-  if (u < E.env) return tipea(TX3, E.t3, E.env - 0.1);
+  if (u < E.b1) return tipea(TX1, E.t1, E.f1);
+  if (u < E.t2) return borra(TX1, E.b1, E.e1);
+  if (u < E.b2) return tipea(TX2, E.t2, E.f2);
+  if (u < E.t3) return borra(TX2, E.b2, E.e2);
+  if (u < E.env) return tipea(TX3, E.t3, E.f3);
   return "";
 }
 let claveA = "";
@@ -556,9 +565,11 @@ function dibujarPantA(t) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H);
   x.font = F(800, 50);
   const ls = input ? envolver(x, input, W - 210) : [];
-  const nL = Math.max(1, ls.length), cajaH = 60 + nL * 62, piso = H - cajaH - (audio ? 150 : 40);
-  // con el audio ya recibido el chat se corrió: los mensajes de ayer quedan arriba, fuera de la pantalla
-  const msgs = audio ? [M_.dia("Hoy"), M_.el(["¡Gracias, Adri!", "Mañana te llevo", "bizcochos."], { px: 56 })] : [M_.dia("Ayer"), M_.yo(["Marcelo, ya te mandé", "lo del IVA."], { px: 52, tilde: true }), M_.dia("Hoy"), M_.el(["¡Gracias, Adri!", "Mañana te llevo", "bizcochos."], { px: 56 })];
+  const nL = audio ? 1 : 3, cajaH = 60 + nL * 62, piso = H - cajaH - (audio ? 150 : 40);   // r2: la caja reserva 3 renglones desde el principio (el chat no salta)
+  // r2: "Mañana te llevo bizcochos" es de AYER (los llevó hoy a las 9); "Hoy" aparece recién con lo que manda Adriana
+  const gracias = M_.el(["¡Gracias, Adri!", "Mañana te llevo", "bizcochos."], { px: 56 });
+  const msgs = audio ? [gracias, M_.dia("Hoy")] : [M_.dia("Ayer"), M_.yo(["Marcelo, ya te mandé", "lo del IVA."], { px: 52, tilde: true }), gracias];
+  if (enviado && !audio) msgs.push(M_.dia("Hoy"));
   if (enviado) msgs.push(M_.yo(["¡Buen fin de semana,", "Marcelo!"], { px: 52, tilde: true }));
   if (audio) msgs.push(M_.audio("0:03", prog));
   const med = document.createElement("canvas").getContext("2d");
@@ -568,7 +579,7 @@ function dibujarPantA(t) {
   x.fillStyle = "#d9d7c9"; x.fillRect(0, H - cajaH - 22, W, cajaH + 22);
   x.fillStyle = "#ffffff"; x.strokeStyle = input ? "#16243d" : "#8a93a3"; x.lineWidth = 5; x.beginPath(); x.roundRect(20, H - cajaH - 8, W - 150, cajaH - 8, 36); x.fill(); x.stroke();
   x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(800, 50);
-  if (!input) { x.fillStyle = "#8a93a3"; x.fillText("Mensaje", 52, H - cajaH / 2 - 10); }
+  if (!input) { x.fillStyle = "#8a93a3"; x.fillText("Mensaje", 52, H - cajaH + 28); }
   ls.forEach((l, i) => { x.fillStyle = "#0b1220"; x.fillText(l, 50, H - cajaH + 28 + i * 62); });
   if (input && cursor) { const ul = ls[ls.length - 1]; const cx = 52 + x.measureText(ul).width + 4; x.fillStyle = "#3fa60a"; x.fillRect(cx, H - cajaH + 28 + (ls.length - 1) * 62 - 26, 6, 52); }
   x.fillStyle = "#5ce611"; x.beginPath(); x.arc(W - 70, H - 66, 46, 0, 7); x.fill(); x.fillStyle = "#0b1220"; x.beginPath(); x.moveTo(W - 90, H - 90); x.lineTo(W - 44, H - 66); x.lineTo(W - 90, H - 42); x.closePath(); x.fill();
@@ -600,8 +611,8 @@ function dibujarPantMar(t) {
   if (fase <= 2) {
     x.fillStyle = fase === 2 ? "#3fa60a" : "#5ce611"; x.strokeStyle = "#0b1220"; x.lineWidth = 7; x.beginPath(); x.roundRect(X + 40, Y + 560, w - 80, 170, 85); x.fill(); x.stroke();
     x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 92); x.fillText("Pagar", X + w / 2, Y + 648);
-    x.fillStyle = "#3a4256"; ajustar(x, "Tarjeta, débito o transferencia", 800, 48, w - 70); x.fillText("Tarjeta, débito o transferencia", X + w / 2, Y + 800);
-    if (fase === 2) { x.fillStyle = "rgba(239,238,229,0.6)"; x.beginPath(); x.arc(X + w / 2 + 110, Y + 645, 74, 0, 7); x.fill(); }
+    x.fillStyle = "#3a4256"; x.font = F(800, 58); x.fillText("Tarjeta, débito", X + w / 2, Y + 792); x.fillText("o transferencia", X + w / 2, Y + 862);
+    if (fase === 2) { x.strokeStyle = "rgba(239,238,229,0.9)"; x.lineWidth = 12; x.beginPath(); x.arc(X + w / 2 + 40, Y + 645, 96, 0, 7); x.stroke(); }
   } else {
     x.fillStyle = "#5ce611"; x.strokeStyle = "#0b1220"; x.lineWidth = 7; x.beginPath(); x.roundRect(X + 40, Y + 560, w - 80, 170, 85); x.fill(); x.stroke();
     x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 88); x.fillText("Pagado ✓", X + w / 2, Y + 648);
@@ -783,24 +794,25 @@ const GUIA = crearGuia();
 // CÁMARA
 // =====================================================================================================
 // [px, py, pz, mx, my, mz, fov]
-const CAM_P1 = (k) => [lerp(3.5, 3.35, k), 1.75, lerp(1.95, 1.88, k), -0.05, 1.2, 1.2, 44];
+const CAM_P1 = (k) => [lerp(3.95, 3.85, k), 1.5, lerp(1.55, 1.52, k), 0.0, 1.5, 1.04, 46];   // r2: el general del cuadro 0: los dos ENTEROS, abajo del título, el chip y la burbuja
+const CAM_P1D = (k) => [lerp(3.9, 3.75, k), 1.6, lerp(1.55, 1.5, k), 0.0, 1.12, 1.04, 44];   // P1d y Q4: el mismo general, sin título
 const CAM_A = (k) => [lerp(1.75, 1.68, k), 1.62, lerp(3.2, 3.08, k), 0.03, 1.34, 0.5, 28];      // contraplano de Adriana por encima del hombro de Marcelo
 const CAM_P2 = (k) => [lerp(1.85, 1.75, k), 1.5, lerp(2.9, 2.78, k), 0.0, 1.24, 0.45, 30];  // Adriana, plano medio
 const CAM_M = (k) => [lerp(1.4, 1.34, k), 1.62, lerp(-1.25, -1.15, k), 0.04, 1.3, 1.62, 32];   // Marcelo, plano medio (desde el lado de Adriana)
 const CAM_W = (k) => [lerp(3.55, 3.7, k), 1.85, lerp(2.0, 2.05, k), -0.7, 1.05, 0.8, 42];      // el general con Lucas al fondo
-const CAM_N = (k) => [lerp(2.45, 2.35, k), 1.5, lerp(1.6, 1.55, k), 0.08, 1.36, 0.4, 36];  // de noche: Adriana con el celular
-const CAM_NW = (k) => [lerp(3.3, 3.2, k), 1.6, lerp(1.2, 1.16, k), -0.15, 1.22, 0.22, 40];  // Adriana y Lucas por encima del hombro
+const CAM_N = (k) => [lerp(2.45, 2.35, k), 1.5, lerp(1.6, 1.55, k), 0.08, 1.2, 0.4, 36];  // de noche: Adriana con el celular
+const CAM_NW = (k) => [lerp(3.55, 3.45, k), 1.6, lerp(0.95, 0.92, k), -0.2, 1.22, -0.02, 47];  // Adriana y Lucas por encima del hombro (r2: Lucas entero y separado)
 const CAM_NA = (k) => [lerp(2.3, 2.2, k), 1.45, lerp(1.5, 1.45, k), 0.0, 1.38, 0.5, 27];  // "Le deseé…"
 const CAM_NE = (k) => [lerp(2.15, 2.05, k), 1.4, lerp(1.4, 1.35, k), 0.03, 1.16, 0.5, 30];
-const CAM_QA = (k) => [lerp(2.35, 2.25, k), 1.45, lerp(1.55, 1.5, k), 0.0, 1.31, 0.47, 26];   // Q3a (r1): Adriana de 3/4 a cámara, "Sí. Y le deseé…" // primer plano: cierra los ojos
+const CAM_QA = (k) => [lerp(2.35, 2.25, k), 1.45, lerp(1.55, 1.5, k), 0.0, 1.22, 0.47, 32];   // Q3a: Adriana de 3/4 a cámara, "Sí. Y le deseé…" (r2: más abierto: la burbuja con cola arriba y el rótulo en el pecho)
 const CAM_PAN = (k) => [PX + lerp(0.4, 0.37, k), 1.8, lerp(2.9, 2.8, k), PX + 0.22, 1.25, 0.5, 40];   // r1: el celular del mostrador entero
-const CAM_PAN2 = (k) => [PX + lerp(0.5, 0.48, k), 1.15, lerp(2.35, 2.28, k), PX + 0.34, 1.52, 0.3, 38];   // r1: desde abajo (se le ve la cara y el cartel no queda detrás de la burbuja)
+const CAM_PAN2 = (k) => [PX + lerp(0.42, 0.4, k), 1.3, lerp(2.5, 2.42, k), PX + 0.2, 1.58, 0.3, 38];   // contrapicado suave (r2: cabeza entera, el bollo debajo del mentón)
 const CAM_C = (k) => [lerp(1.7, 1.6, k), 1.48, lerp(2.3, 2.2, k), 0.02, 1.08, 0.46, 34];
 const pl2 = (nombre, a, b, f) => [nombre, a, [[a, ...f(0)], [b, ...f(1)]]];
 const PLANOS = [
   pl2("P1", 0, T.p1c, CAM_P1),
   pl2("P1c", T.p1c, T.p1d, CAM_A),
-  pl2("P1d", T.p1d, T.p2, (k) => CAM_P1(1 + k * 0.4)),
+  pl2("P1d", T.p1d, T.p2, CAM_P1D),
   ["P2", T.p2, null],
   pl2("P2m", T.p2m, T.p2w, CAM_M),
   pl2("P2w", T.p2w, T.p3, CAM_W),
@@ -818,8 +830,9 @@ const PLANOS = [
   ["Q3", T.q3, null],
   pl2("Q3b", T.q3b, T.q3a, CAM_NW),
   pl2("Q3a", T.q3a, T.q4, CAM_QA),
-  pl2("Q4", T.q4, T.q4c, CAM_P1),
-  pl2("Q4c", T.q4c, T.q4m, CAM_A),
+  pl2("Q4", T.q4, T.q4c, CAM_P1D),
+  pl2("Q4c", T.q4c, T.q4i, CAM_A),
+  ["Q4i", T.q4i, null],   // r2: inserto del panel: la fila "Panadería Marcelo · Pagado ✓ 01/12" resaltada
   pl2("Q4m", T.q4m, T.c, CAM_M),
   pl2("C", T.c, DUR, CAM_C),
 ];
@@ -871,6 +884,8 @@ function vistaMon(c, alto, fov = 36, ry = null) {
 }
 const MON_C = () => monA.userData.centro.clone();
 const P2_CORTE = 0.85;   // s después de T.p2: el corte del plano de Adriana al inserto del monitor
+const ALTO_EXT = 1.04;   // el extracto (P2): el monitor entre la burbuja de arriba y el rótulo de abajo
+const ALTO_PAN = 0.98, PAN_DY = -0.107;   // r2: el panel (Q2/Q3) con ≥ 50 px de margen a los costados y corrido arriba (el rótulo va debajo)
 const ALTO_INS = Number(G_.__altoIns ?? 0.9);   // el inserto del monitor: el ancho visible ≈ 0,51 m (contenido x 150-1290)
 
 // =====================================================================================================
@@ -891,6 +906,7 @@ const noche = (t) => t >= T.p3 && t < P2;
 const GA = Number(G_.__ga ?? 0.42);
 const GN = Number(G_.__gn ?? 0.85);             // de noche gira la silla hacia la cámara (se le ve la cara de 3/4)             // Adriana girada hacia la cámara de los generales ("de teatro")
 const GM = Math.PI - Number(G_.__gm ?? 0.75);    // Marcelo, ídem
+const PORT = VERM === "portada";               // el fondo de la portada: los dos de 3/4 a cámara
 
 // ---------- Adriana (sentada; mira a +z hacia Marcelo, el cuerpo 3/4 hacia la cámara de los generales) ----------
 function poseAdriana(t) {
@@ -898,6 +914,12 @@ function poseAdriana(t) {
   const pr = { x: ADR.x, y: -0.08, z: ADR.z, giro: GA, sentado: 1, inclina: 0.06, t };
   pr.manoI = [0.2, 0.3, 0.4]; pr.codoI = [1, -0.6, -0.2]; pr.manoD = [-0.2, 0.3, 0.4]; pr.codoD = [-1, -0.6, -0.2]; pr.dedoI = 0; pr.dedoD = 0;
   const aMarcelo = -0.3;   // la cabeza hacia Marcelo
+  if (PORT) {   // congelada con la media sonrisa, casi a cámara
+    pr.giro = Number(G_.__pga ?? 0.95);
+    Object.assign(pr, { ...CARA.sonrisa, cejas: { alto: 0.75, ang: 0.1 }, boca: { sonrisa: 0.45, abierta: 0, ancho: 1.04 } }, mira(Number(G_.__pha ?? 0.12), 0.0));
+    pr.ojos = { abiertos: 1.08, x: 0.1, y: 0.04, feliz: 0 };
+    return pr;
+  }
   if (!p2) {
     if (t < T.p3) {
       // P1: sonríe, segura; recita el IVA SIN mirar nada (a Marcelo)
@@ -937,7 +959,7 @@ function poseAdriana(t) {
       pr.manoI = lerpV(pr.manoI, [0.16, 0.25, 0.46], d); pr.manoD = lerpV(pr.manoD, [-0.2, 0.3, 0.4], d);
       bocaVoz(pr, t, T.a3, ENV.a3, 0.5);
     }
-    if (t >= T.vib) { Object.assign(pr, mira(0.05, 0.22)); pr.ojos = { abiertos: 0.9, x: 0.05, y: -0.5 }; }
+    if (t >= T.p3c) { Object.assign(pr, mira(0.05, 0.22)); pr.ojos = { abiertos: 0.9, x: 0.05, y: -0.5 }; }
     if (t >= T.p3e) {
       // el audio: cierra los ojos, resignada (sonrisa chiquita)
       Object.assign(pr, { ...CARA.resignado, cejas: { alto: 0.4, ang: 0.6 }, boca: { sonrisa: 0.15, abierta: 0, ancho: 0.95 } }, mira(0.05, 0.08));
@@ -982,6 +1004,12 @@ function poseMarcelo(t) {
   pr.manoI = [0.22, 0.24, 0.36]; pr.manoD = [-0.22, 0.24, 0.36]; pr.codoI = [1, -0.6, -0.2]; pr.codoD = [-1, -0.6, -0.2]; pr.dedoI = 0; pr.dedoD = 0;
   const aAdr = 0.3;
   Object.assign(pr, mira(aAdr, 0.02)); pr.ojos = { abiertos: 1, x: 0.25, y: 0.0, feliz: 0.3 };
+  if (PORT) {   // de 3/4 a cámara, preguntando, con el bizcocho en la mano
+    pr.giro = Math.PI - Number(G_.__pgm ?? 1.25); pr.z = MAR.z - 0.18; Object.assign(pr, mira(Number(G_.__phm ?? 0.0), 0.0));
+    pr.ojos = { abiertos: 1, x: 0.35, y: 0.0, feliz: 0.3 }; pr.cejas = { alto: 0.65, ang: 0.15 }; pr.boca = { sonrisa: 0.5, abierta: 0.4, ancho: 1.05 };
+    pr.manoD = [-0.2, 0.52, 0.42]; pr.codoD = [-1, -0.5, -0.2];
+    return pr;
+  }
   if (t < P2) {
     bocaVoz(pr, t, T.m1, ENV.m1, 0.6);
     // escucha el IVA, admirado: cejas arriba; levanta un bizcocho de la bandeja
@@ -1027,11 +1055,11 @@ function armarMarcelo(t) {
 }
 // ---------- Marcelo en la panadería (Q1): detrás del mostrador, las manos en la masa ----------
 function poseMarceloPan(t) {
-  const pr = { x: MPAN.x, y: 0, z: MPAN.z, giro: 0.1, inclina: 0.1, t, ...CARA.sonrisa, cejas: { alto: 0.3, ang: 0.05 }, boca: { sonrisa: 0.45, abierta: 0, ancho: 1.02 } };
-  Object.assign(pr, mira(-0.05, 0.42)); pr.ojos = { abiertos: 0.9, x: -0.05, y: -0.7, feliz: 0.3 };
+  const pr = { x: MPAN.x, y: 0, z: MPAN.z, giro: 0.1, inclina: 0.1, t, ...CARA.sonrisa, cejas: { alto: 0.6, ang: 0.35 }, boca: { sonrisa: 0.7, abierta: 0, ancho: 1.05 } };   // r2: cejas arriba y sonrisa (mirando abajo parecía enojado)
+  Object.assign(pr, mira(-0.05, 0.32)); pr.ojos = { abiertos: 1, x: -0.05, y: -0.6, feliz: 0.45 };
   const amasa = Math.sin(t * 7) * 0.025;
   pr.manoI = [0.08, 0.16 + Math.max(0, amasa), 0.42]; pr.manoD = [-0.14, 0.16 + Math.max(0, -amasa), 0.42]; pr.codoI = [0.8, -0.6, -0.2]; pr.codoD = [-0.8, -0.6, -0.2]; pr.dedoI = 0; pr.dedoD = 0;
-  if (t >= T.vibQ + 0.1) { Object.assign(pr, mira(-0.42, 0.5)); pr.ojos = { abiertos: 1, x: -0.6, y: -0.7, feliz: 0.3 }; pr.manoI[1] = 0.16; pr.manoD[1] = 0.16; }
+  if (t >= T.vibQ + 0.1) { Object.assign(pr, mira(-0.42, 0.4)); pr.cejas = { alto: 0.8, ang: 0.3 }; pr.ojos = { abiertos: 1, x: -0.6, y: -0.6, feliz: 0.3 }; pr.manoI[1] = 0.16; pr.manoD[1] = 0.16; }
   if (t >= T.q1m) {
     // "Ahí va, Adri.": sonríe mirando el celular (que ya pagó)
     Object.assign(pr, { ...CARA.sonrisa, cejas: { alto: 0.45, ang: 0.05 }, boca: { sonrisa: 0.7, abierta: 0, ancho: 1.05 } }, mira(-0.35, 0.3));
@@ -1041,7 +1069,7 @@ function poseMarceloPan(t) {
   return pr;
 }
 // ---------- Lucas: sentado en su escritorio (mira a +x) · de noche, con la campera, se asoma por encima del hombro ----------
-const LEAN = { x: Number(G_.__lx ?? -0.25), z: Number(G_.__lz ?? -0.45), giro: Number(G_.__lg ?? 0.95) };
+const LEAN = { x: Number(G_.__lx ?? -0.3), z: Number(G_.__lz ?? -0.72), giro: Number(G_.__lg ?? 1.05) };
 function poseLucas(t) {
   const pr = { x: LUC.x, y: -0.08, z: LUC.z, giro: Math.PI / 2 - 0.25, sentado: 1, inclina: 0.04, ...CARA.neutra, ...mira(0.15, 0.3), ...TECLEA(t, 0.6), t };
   pr.ojos = { abiertos: 0.85, x: 0.2, y: -0.4 };
@@ -1095,6 +1123,7 @@ function renderAt(tIn) {
   ponerLuces(pan ? "pan" : noche(t) ? "noche" : tarde ? "tarde" : "dia", lampOn);
   scene.background.setHex(noche(t) ? 0x0b1220 : 0x16243d);
   dibujarAlmanaque(parte2);
+  almG.visible = !PORT; lampara.visible = !PORT;   // en la portada no van: el almanaque quedaba detrás del sello y la lámpara delante de Adriana
   bandeja.visible = !noche(t) && !(t >= P2 && t < T.q4);
   bizQ4.visible = !(t >= T.q4 && t >= T.toma - 0.05);
   // el monitor: gira hacia la cámara en P2 y queda así (en la parte 2 ya está girado)
@@ -1105,7 +1134,7 @@ function renderAt(tIn) {
   dibujarPantMar(t);
   cadena.position.y = 0.33 - 0.03 * Math.sin(Math.PI * sg(t, T.cadena - 0.1, T.cadena + 0.15)) * (tarde ? 1 : 0);
   // ---- personajes ----
-  const insEst = ["P3i", "Q2", "Q3", "P3c"].includes(pa) || (pa === "P2" && t >= T.p2 + P2_CORTE);
+  const insEst = ["P3i", "Q2", "Q3", "P3c", "Q4i"].includes(pa) || (pa === "P2" && t >= T.p2 + P2_CORTE);
   adriana.raiz.visible = !insEst && !pan; sillaA.visible = !pan;
   armarAdriana(t);
   sillaA.rotation.y = adriana.raiz.rotation.y;
@@ -1115,14 +1144,14 @@ function renderAt(tIn) {
   else { marcelo.raiz.visible = mEst && !insEst; if (mEst) armarMarcelo(t); }
   const L = poseLucas(t);
   lucas.poner(L.pr); if (lucas.ponerCampera) lucas.ponerCampera(L.campera);
-  lucas.raiz.visible = !pan && !insEst && !(t >= P2 && t < T.q3b) && !(t >= T.q4) && pa !== "portada";
+  lucas.raiz.visible = !(t < T.p3) && !pan && !insEst && !(t >= P2 && t < T.q3b) && !(t >= T.q4) && pa !== "portada";
   sillaL.rotation.y = L.campera ? Math.PI / 2 - 0.25 : lucas.raiz.rotation.y;
   // el bizcocho en la mano de Marcelo (P1, desde el final del IVA; Q4 el que se lleva)
   bizMano.visible = false;
   if (mEst && marcelo.raiz.visible) {
     const enP1 = !parte2 && t >= T.a1 + LEN.a1 - 0.45 && t < T.m3 + LEN.m3 + 0.2;
     const enQ4 = parte2 && t >= T.toma - 0.05;
-    if (enP1 || enQ4) { const h = manoW(marcelo, "D"); bizMano.position.copy(h).add(V3(0, 0.035, 0)); bizMano.rotation.set(0.2, 0.6, 0.1); bizMano.visible = true; }
+    if (enP1 || enQ4 || PORT) { const h = manoW(marcelo, "D"); bizMano.position.copy(h).add(V3(0, 0.035, 0)); bizMano.rotation.set(0.2, 0.6, 0.1); bizMano.visible = true; }
   }
   // el celular de Adriana: en sus manos (P3) o sobre el escritorio (después de dejarlo)
   celA.visible = noche(t);
@@ -1142,26 +1171,37 @@ function renderAt(tIn) {
   celM.position.set(CELM.x, MOST_Y + 0.008, CELM.z); celM.rotation.set(-Math.PI / 2, 0, -0.35);
   if (pan && en(t, T.vibQ, T.vibQ + 0.5)) celM.position.x += Math.sin(t * 95) * 0.004;
   scene.updateMatrixWorld(true);
+  // el dedo que toca "Pagar" (Q1i): entra desde abajo a la derecha, toca y se va
+  { const u = pa === "Q1i" ? eo(sg(t, T.toque - 0.3, T.toque - 0.03)) * (1 - eio(sg(t, T.pagado + 0.12, T.pagado + 0.4))) : 0;
+    dedoTap.visible = u > 0.02;
+    if (dedoTap.visible) {
+      const toca = 1 - Math.sin(Math.PI * sg(t, T.toque - 0.03, T.toque + 0.14)) * 0.5;
+      const punta = celM.localToWorld(V3(0.012 + (1 - u) * 0.07, -0.036 - (1 - u) * 0.1, 0.012 + 0.012 * toca + (1 - u) * 0.03));
+      const dir = V3(0.5, -0.8, 0.42).normalize().transformDirection(celM.matrixWorld);
+      dedoTap.position.copy(punta); dedoTap.quaternion.setFromUnitVectors(V3(0, 1, 0), dir);
+    } }
   // ---- cámara ----
   if (pl[2] && pa !== "portada") ponerCam(catmull(pl[2], t), t);
   if (pa === "P2") {
     // Adriana se congela (plano medio con push-in) y la cámara viaja a su monitor, que gira hacia acá
     // r1: CORTE al monitor (antes la cámara viajaba y pasaba pegada a las cabezas: cuadros feos en 6,9-7,2)
     if (t < T.p2 + P2_CORTE) ponerCam(CAM_P2(sg(t, T.p2, T.p2 + P2_CORTE)), t);
-    else { const k = eo(sg(t, T.p2 + P2_CORTE, T.p2 + P2_CORTE + 0.5)); ponerCam(lerpV(vistaMon(MON_C(), ALTO_INS * 1.3, 36, MONA.ry1), vistaMon(MON_C(), ALTO_INS, 36, MONA.ry1), k), t, true); }
+    else { const k = eo(sg(t, T.p2 + P2_CORTE, T.p2 + P2_CORTE + 0.5)); ponerCam(lerpV(vistaMon(MON_C(), ALTO_EXT * 1.3, 36, MONA.ry1), vistaMon(MON_C(), ALTO_EXT, 36, MONA.ry1), k), t, true); }
   }
   if (pa === "P3i" || pa === "P3c" || pa === "Q1i") {
-    const [cel, S, llena, t0, t1] = pa === "P3i" ? [celA, CELA_S, 0.84, T.p3i, T.p3w] : pa === "P3c" ? [celA, CELA_S, 0.78, T.p3c, T.p3e] : [celM, CELM_S, 0.7, T.q1i, T.q1m];
-    const { v, up } = vistaPantalla(cel, V3(0, 0, 0.007), V3(0, 0, 1), 0.162 * S, llena, 40, pa === "P3c" ? -0.012 : pa === "Q1i" ? 0.021 : 0.0);
+    const [cel, S, llena, t0, t1] = pa === "P3i" ? [celA, CELA_S, 0.615, T.p3i, T.p3w] : pa === "P3c" ? [celA, CELA_S, 0.78, T.p3c, T.p3e] : [celM, CELM_S, 0.7, T.q1i, T.q1m];
+    const { v, up } = vistaPantalla(cel, V3(0, 0, 0.007), V3(0, 0, 1), 0.162 * S, llena, 40, pa === "P3c" ? -0.012 : pa === "Q1i" ? 0.021 : 0.0232);   // P3i (r2): el celular más chico y abajo: arriba quedan el chip y el rótulo de noviembre
     const k = sg(t, t0, t1); const v2 = v.slice(); for (let i = 0; i < 3; i++) v2[i] += (v[i] - v[i + 3]) * 0.08 * (1 - k);
     ponerVista(v2, v2, 0, up, up);
   }
   if (pa === "Q2" || pa === "Q3") {
     const k = eio(sg(t, pl[1], pl[1] + (pa === "Q2" ? 0.6 : 0.4)));
-    const a = vistaMon(MON_C(), ALTO_INS * (pa === "Q2" ? 1.3 : 1.0), 36), b = vistaMon(MON_C(), ALTO_INS, 36);
+    const c = MON_C().add(V3(0, PAN_DY, 0));
+    const a = vistaMon(c, ALTO_PAN * (pa === "Q2" ? 1.3 : 1.0), 36), b = vistaMon(c, ALTO_PAN, 36);
     ponerCam(lerpV(a, b, k), t, true);
   }
-  if (pa === "portada") ponerCam(G_.__camPortada ?? [4.0, 1.7, 1.5, 0.0, 0.72, 1.04, 46], t, true);
+  if (pa === "Q4i") { const k = eo(sg(t, T.q4i, T.q4i + 0.5)); const c = MON_C().add(V3(0, 0.07, 0)); ponerCam(lerpV(vistaMon(c, ALTO_PAN * 1.08, 36), vistaMon(c, ALTO_PAN, 36), k), t, true); }
+  if (pa === "portada") ponerCam(G_.__camPortada ?? [3.95, 1.55, 1.2, 0.05, 0.86, 0.93, 46], t, true);
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
   camera.updateMatrixWorld(true);
@@ -1177,7 +1217,7 @@ function renderAt(tIn) {
 function tarjetas(t, pa) {
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   // P1 · Marcelo (la burbuja ya asoma en el cuadro 0) · P1c Adriana + rótulo con guía · P1d Marcelo
-  if (pa === "P1") hablar(GL.m1, marcelo, t < T.m1 - 0.12 ? 0.8 : ent(T.m1 - 0.12), 1, 0, 600);   // debajo de ESTUDIOS CONTABLES y del chip
+  if (pa === "P1") hablar(GL.m1, marcelo, t < T.m1 - 0.12 ? 0.8 : ent(T.m1 - 0.12), 1, 0, 590);   // debajo de ESTUDIOS CONTABLES y del chip
   if (pa === "P1c" && t >= T.a1 - 0.04) hablar(GL.a1, adriana, ent(T.a1 - 0.04), 1, 0, 280);
   if (pa === "P1c" && t >= T.rot60) {
     ponerGlobo(ROT.r60, 540, 1560, ent(T.rot60), null, 2);
@@ -1191,7 +1231,7 @@ function tarjetas(t, pa) {
   if (pa === "P2m" && t >= T.m4 - 0.04) hablar(t < T.m4 + CORTE.m4 ? GL.m4a : GL.m4b, marcelo, ent(T.m4 - 0.04), 1, 0, 280);
   if (pa === "P2w" && t >= T.rotIdea) { const [hx, hy] = coronillaPx(adriana); ponerGlobo(ROT.idea, hx + Number(G_.__idx ?? 0), hy - 235, ent(T.rotIdea), [hx, hy + 6], 2); }   // r1: arriba de Adriana, con la cola a ella
   // P3 · el rótulo de noviembre arriba (P3 y el inserto) · burbujas · el audio
-  if (pa === "P3" && t >= T.p3 + 0.15) ponerGlobo(ROT.r38, 540, 400, ent(T.p3 + 0.1), null, 2);
+  if ((pa === "P3" || pa === "P3i") && t >= T.p3 + 0.1) ponerGlobo(ROT.r38, 540, 348, ent(T.p3 + 0.1), null, 2);   // r2: fijo arriba en P3 y en todo el inserto (la plata del dolor)
   if (pa === "P3w" && t >= T.l1 - 0.04) hablar(GL.l1, lucas, ent(T.l1 - 0.04), 1, 0, 280);
   if (pa === "P3a" && t >= T.a3 - 0.04) hablar(GL.a3, adriana, ent(T.a3 - 0.04), 1, 0, 280);
   if (pa === "P3c" && t >= T.m5 - 0.05) ponerGlobo(GL.m5, 540, 1560, ent(T.m5 - 0.05), null, 2);
@@ -1200,19 +1240,23 @@ function tarjetas(t, pa) {
   if (pa === "Q1i" && t >= T.rotDia1) ponerGlobo(ROT.dia1, 540, 296, ent(T.rotDia1), null, 2);
   if (pa === "Q1m" && t >= T.m6 - 0.04) hablar(GL.m6, marcelo, ent(T.m6 - 0.04), 1, 0, 280);
   // Q2 · el rótulo · Q3 el recordatorio que sale volando y su rótulo
-  if (pa === "Q2" && t >= T.rotMarca) ponerGlobo(ROT.marca, 540, 1600, ent(T.rotMarca), null, 2);
+  if (pa === "Q2" && t >= T.rotMarca) ponerGlobo(ROT.marca, 540, 1470, ent(T.rotMarca), null, 2);
   if (pa === "Q3" && t >= T.envio && t < T.hector - 0.1) {
-    const k = eo(sg(t, T.envio, T.envio + 0.35)), sale = eio(sg(t, T.hector - 0.55, T.hector - 0.15));
-    ponerGlobo(REC, 540, lerp(1300, 940, k) + sale * 240, Math.max(0.86, lerp(0.86, 1, k) - sale * 0.14), null, 3);   // y se mete en la fila de Héctor
+    // r2: se va desvaneciéndose en el lugar junto con el velo (antes viajaba opaco por encima de las otras filas)
+    const k = eo(sg(t, T.envio, T.envio + 0.35)), sale = sg(t, T.hector - 0.32, T.hector - 0.14);
+    ponerGlobo(REC, 540, lerp(1100, 780, k) + sale * 50, lerp(0.86, 1, k), null, 3);
+    if (sale > 0) REC.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => (m.opacity = 1 - sale)); });
+    REC.visible = sale < 0.97;
     VELO.visible = true; VELO.material.opacity = 0.72 * k * (1 - sale);
   }
-  if (pa === "Q3" && t >= T.rotRec) ponerGlobo(ROT.rec, 540, 350, ent(T.rotRec), null, 2);
+  if (pa === "Q3" && t >= T.rotRec) ponerGlobo(ROT.rec, 540, 1470, ent(T.rotRec), null, 2);
   // Q3b · 58 de 60 (abajo) · burbujas
   if ((pa === "Q3b" || pa === "Q3a") && t >= T.r58) ponerGlobo(ROT.r58, 540, 1560, ent(T.r58), null, 2);
   if (pa === "Q3b" && t >= T.l1b - 0.04 && t < T.a4 - 0.06) hablar(GL.l1, lucas, ent(T.l1b - 0.04), 1, 0, 280);
   if ((pa === "Q3b" || pa === "Q3a") && t >= T.a4 - 0.04) hablar(t < T.a4 + CORTE.a4 ? GL.a4a : GL.a4b, adriana, ent(T.a4 - 0.04), 1, 0, 280);
   // Q4 · la misma burbuja de P1 · Q4c · Q4m
   if (pa === "Q4" && t >= T.m3b - 0.04) hablar(GL.m3, marcelo, ent(T.m3b - 0.04), 1, 0, 300);
+  if (pa === "Q4i") ponerGlobo(GL.a5b, 540, 330, 1, null, 1);
   if (pa === "Q4c" && t >= T.a5 - 0.04) hablar(t < T.a5 + CORTE.a5 ? GL.a5a : GL.a5b, adriana, ent(T.a5 - 0.04), 1, 0, 280);
   if (pa === "Q4m" && t >= T.m7 - 0.04) hablar(t < T.m7 + CORTE.m7 ? GL.m7a : GL.m7b, marcelo, ent(T.m7 - 0.04), 1, 0, 280);
 }

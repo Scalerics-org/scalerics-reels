@@ -49,17 +49,17 @@ if (CON_M2) { T.m2 = r2(T.p1d + 0.08); T.m3 = r2(fin("m2") + 0.15); } else { T.m
 // los siete importes en rojo · rótulo "7 pagos de $ 4.500 · ninguno dice de quién"
 T.p2 = r2(fin("m3") + 0.04); T.mgira = r2(T.p2 + 0.55); T.p2i = r2(T.p2 + 1.3);
 T.a2 = r2(fin("m3") + 0.6);
-T.rojo = r2(fin("a2") + 0.04); T.rot7 = r2(fin("a2") + 0.12);
+T.rojo = r2(T.a2 + 0.5); T.rot7 = r2(T.a2 + 0.6);   // r2: las filas se ponen rojas MIENTRAS pregunta (0,06 s cada una) y el rótulo dura 1,34 s
 // P2m · Marcelo, de buena fe: "No sé. Vos sos la contadora." · P2w el aire, Lucas levanta la vista · "Los suyos: ni idea"
-T.p2m = r2(fin("a2") + 0.75); T.m4 = r2(T.p2m + 0.08);
-T.p2w = r2(fin("m4") + 0.15); T.rotIdea = r2(T.p2w + 0.0);   // r1: el general dura 1,3 s para que el rótulo se lea (1,24 s)
+T.p2m = r2(fin("a2") + 0.5); T.m4 = r2(T.p2m + 0.08);
+T.p2w = r2(fin("m4") + 0.1); T.rotIdea = r2(T.p2w + 0.0);   // r1: el general dura 1,3 s para que el rótulo se lea (1,24 s)
 // P3 · Día 10, 21:40: Adriana sola con el celular bajo la lámpara · P3i el chat: escribe, borra, escribe, borra, manda ·
 // P3w Lucas por encima del hombro: "¿Le cobraste?" · P3a "Le deseé buen fin de semana." (deja el celular) · P3c el
 // celular vibra: el audio de Marcelo · P3e cierra los ojos; Lucas se va de puntillas · stinger
-T.p3 = r2(T.p2w + 1.2); T.p3i = r2(T.p3 + 0.55);
-T.esc = { t1: 0.08, b1: 0.62, t2: 0.86, b2: 1.36, t3: 1.56, env: 1.98 };   // dentro del inserto (s desde p3i)
+T.p3 = r2(T.p2w + 1.2); T.p3i = r2(T.p3 + 0.45);
+T.esc = { t1: 0.05, f1: 0.4, b1: 1.12, e1: 1.25, t2: 1.28, f2: 1.6, b2: 2.32, e2: 2.45, t3: 2.48, f3: 2.76, env: 2.94 };   // r2: tipea (t→f), queda completo 0,72 s (f→b), borra (b→e)   // dentro del inserto (s desde p3i)
 T.envia = r2(T.p3i + T.esc.env);
-T.p3w = r2(T.envia + 0.25); T.l1 = r2(T.p3w + 0.15);
+T.p3w = r2(T.envia + 0.2); T.l1 = r2(T.p3w + 0.1);
 T.p3a = r2(fin("l1") + 0.04); T.a3 = r2(T.p3a + 0.08); T.deja = r2(T.a3 + 0.25);
 T.p3c = r2(fin("a3") + 0.18); T.vib = r2(fin("a3") + 0.12); T.m5 = r2(T.vib + 0.32);   // r1 (sonido): el celular vibra antes y la voz entra 0,32 s después
 T.p3e = r2(T.m5 + CORTE.m5 + 0.0);
@@ -74,17 +74,18 @@ T.q1m = r2(T.q1i + 2.45); T.m6 = r2(T.q1m + 0.12);
 // Q2 · el panel "Honorarios de diciembre" en el monitor de Adriana: las filas se marcan solas, 0 → 41 de 60
 T.q2 = r2(fin("m6") + 0.38); T.f1 = r2(T.q2 + 0.5); T.f2 = r2(T.q2 + 0.85); T.f3 = r2(T.q2 + 1.2); T.rotMarca = r2(T.q2 + 1.15);
 // Q3 · Día 7: "Faltan 19 · Recordatorio amable enviado ✓"; el mensaje a Héctor sale volando; Héctor paga
-T.q3 = r2(T.q2 + 3.0); T.recRow = r2(T.q3 + 0.2); T.envio = r2(T.q3 + 0.45); T.rotRec = r2(T.q3 + 0.55); T.hector = r2(T.q3 + 2.05);
+T.q3 = r2(T.q2 + 3.0); T.recRow = r2(T.q3 + 0.2); T.envio = r2(T.q3 + 0.45); T.rotRec = r2(T.q3 + 0.55); T.hector = r2(T.q3 + 2.2);
 // Q3b · Día 10, 18:00: el encuadre de P3 de día: "Cobrados 58 de 60 · $ 261.000" · "¿Le cobraste?" · "Sí. Y le deseé buen
 // fin de semana." · apaga la lámpara con la cadenita
-T.q3b = r2(T.q3 + 2.75); T.r58 = r2(T.q3b + 0.1); T.l1b = r2(T.q3b + 0.45);
+T.q3b = r2(T.q3 + 2.97); T.r58 = r2(T.q3b + 0.1); T.l1b = r2(T.q3b + 0.45);
 T.a4 = r2(fin("l1b") + 0.14); T.q3a = r2(T.a4 - 0.1);   // Q3a (r1): corte a Adriana de 3/4 cuando dice "Sí."
 T.cadena = r2(T.a4 + CORTE.a4 + 0.55);
 // Q4 · Día 10, 9:00 (el encuadre del cuadro 0): "¿Y a vos cuánto te debo?" · Q4c "Nada. Pagaste el día uno." · Q4m "Claro.
 // Vos sos la contadora."
 T.q4 = r2(fin("a4") + 0.52); T.m3b = r2(T.q4 + 0.15);   // r1: +0,2 de aire para que se vea apagar la lámpara
 T.q4c = r2(fin("m3b") + 0.08); T.a5 = r2(T.q4c + 0.1);
-T.q4m = r2(fin("a5") + 0.08); T.m7 = r2(T.q4m + 0.1); T.toma = r2(T.m7 + CORTE.m7 - 0.1);
+T.q4i = r2(T.a5 + CORTE.a5 - 0.02);   // Q4i (r2): inserto del panel sobre "Pagaste el día uno."
+T.q4m = r2(fin("a5") + 0.12); T.m7 = r2(T.q4m + 0.1); T.toma = r2(T.m7 + CORTE.m7 - 0.1);
 // C · Adriana a cámara: "Comentá HONORARIOS…"
 // r1 (sonido): J-cut: "Comentá" arranca sobre el plano de Marcelo y el corte al cierre cae 3,2 s antes del final
 T.a6 = r2(fin("m7") + 0.14);
@@ -171,7 +172,7 @@ const CHIP = `
 }
 // los chips de día y hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", T.p3, T.p3i, "Día 10, 21:40."],
+  ["s01-chip", T.p3, T.p3 + 1.4, "Día 10, 21:40."],   // r2: 1,4 s (sigue sobre el inserto del chat)
   ["s02-chip", P2 + 0.02, T.q1i, "Día 1, 7:00."],
   ["s03-chip", T.q3, T.q3 + 1.5, "Día 7."],
   ["s04-chip", T.q3b, T.l1b + 0.1, "Día 9, 18:00."],   // r1: el día 9 (antes "Día 10, 18:00." iba antes de "Día 10, 9:00." de Q4)
@@ -209,7 +210,7 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
         <g class="giraA" style="transform-origin: 740px 1160px">
           <path d="M260 300 C 420 150, 640 260, 600 430 C 570 590, 330 640, 230 520 C 130 410, 140 380, 260 300 Z" fill="#3fa60a"/>
           <path d="M1080 420 C 1280 330, 1420 520, 1320 660 C 1220 800, 1000 760, 960 620 C 930 520, 980 470, 1080 420 Z" fill="${CR}" opacity="0.9"/>
-          <path d="M180 1500 C 330 1380, 560 1460, 540 1640 C 520 1800, 300 1840, 200 1730 C 110 1630, 90 1570, 180 1500 Z" fill="${CR}" opacity="0.9"/>
+          <path transform="translate(-40 330)" d="M180 1500 C 330 1380, 560 1460, 540 1640 C 520 1800, 300 1840, 200 1730 C 110 1630, 90 1570, 180 1500 Z" fill="${CR}" opacity="0.9"/>
           <path d="M1000 1680 C 1180 1580, 1380 1700, 1330 1880 C 1280 2050, 1040 2070, 960 1940 C 900 1840, 900 1740, 1000 1680 Z" fill="#3fa60a"/>
           <path d="M620 2040 C 760 1980, 880 2060, 850 2160 C 820 2260, 660 2270, 610 2190 C 570 2130, 560 2070, 620 2040 Z" fill="#16243d" opacity="0.85"/>
           <path d="M700 120 C 820 70, 920 140, 890 230 C 860 320, 720 320, 680 250 C 650 200, 640 150, 700 120 Z" fill="#16243d" opacity="0.85"/>
@@ -249,7 +250,7 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 44px; right: 44px; top: 1010px; padding: 14px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 44px; right: 44px; top: 1040px; padding: 14px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 86px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 108px/1.1 "Lexend", sans-serif; letter-spacing: -0.03em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 20px; margin-top: 6px; }
@@ -267,9 +268,9 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 50px; right: 50px; top: 1462px; padding: 12px 22px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
-    P .a { font: 700 42px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; }
-    P .b { margin-top: 8px; font: 800 60px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
+    P .caja { position: absolute; left: 44px; right: 44px; top: 1470px; padding: 10px 10px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .a { font: 700 50px/1.18 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
+    P .b { margin-top: 6px; font: 800 60px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Cobro de honorarios automático,</div><div class="a">con recibo y recordatorio</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
@@ -326,7 +327,7 @@ voz("m3", T.m3, -1);
 plastico(T.mgira + 0.05, -46); s("sfx/k-creak.wav", T.mgira + 0.1, 0, { techo: -50, dur: 0.5, fin: 0.2 });
 wh(T.p2 + 0.8, -46);   // el corte al monitor
 voz("a2", T.a2, -1);
-for (let i = 0; i < 7; i++) tick(T.rojo + i * 0.085, -46 + (i % 2));
+for (let i = 0; i < 7; i++) tick(T.rojo + i * 0.06, -47 + (i % 2));
 s("sfx/glitch-1.mp3", T.rot7, 0, { techo: -48, dur: 0.25, fin: 0.1 });
 // P2m · "No sé. Vos sos la contadora." (nada encima) · P2w el aire, el rótulo
 wh(T.p2m - 0.04, -46);
@@ -335,11 +336,11 @@ pop(T.rotIdea + 0.02, -46);
 // P3 · el salto a la noche (whoosh), el chat: una tecla por letra, el borrado rápido (tick 2), enviado (whoosh corto + pop)
 wh(T.p3 - 0.05, -46); s("sfx/interruptor.wav", T.p3 + 0.02, 0, { techo: -50 });
 wh(T.p3i - 0.04, -50);
-teclas(T.p3i + E.t1, T.p3i + E.b1 - 0.1, -46, 0.05);
-for (let x = T.p3i + E.b1; x < T.p3i + E.t2 - 0.05; x += 0.045) tick2(x, -50);
-teclas(T.p3i + E.t2, T.p3i + E.b2 - 0.1, -46, 0.05);
-for (let x = T.p3i + E.b2; x < T.p3i + E.t3 - 0.05; x += 0.045) tick2(x, -50);
-teclas(T.p3i + E.t3, T.envia - 0.08, -46, 0.05);
+teclas(T.p3i + E.t1, T.p3i + E.f1, -46, 0.04);
+for (let x = T.p3i + E.b1; x < T.p3i + E.e1; x += 0.04) tick2(x, -50);
+teclas(T.p3i + E.t2, T.p3i + E.f2, -46, 0.04);
+for (let x = T.p3i + E.b2; x < T.p3i + E.e2; x += 0.04) tick2(x, -50);
+teclas(T.p3i + E.t3, T.p3i + E.f3, -46, 0.04);
 s("sfx/whoosh-short.mp3", T.envia, 0, { techo: -44, vel: 1.2 }); pop(T.envia + 0.04, -44);
 // P3w · Lucas se asoma (tela de la campera) · "¿Le cobraste?" · P3a "Le deseé…" · deja el celular (plástico)
 tela(T.p3w - 0.1, -46);
@@ -352,13 +353,13 @@ voz("m5", T.m5, 0);
 for (let i = 0; i < 4; i++) s(`sfx/paso-${i}.wav`, T.p3e + 0.35 + i * 0.32, 0, { techo: -47, dur: 0.25, fin: 0.08 });
 // ---- cartel ----
 s("sfx/whoosh-cinematic.mp3", P1 - 0.12, 0, { techo: -37 });
-s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -31, dur: 0.6, fin: 0.25 });
+s("sfx/stinger.wav", P1 - 0.17, 0, { techo: -31, dur: 0.6, fin: 0.25 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.06 + LEN.nar + 0.45)]);
 s("bgm/pizzicato.wav", r2(P1 + 0.45), 0, { desde: 4.0, dur: r2(P2 - P1 - 0.45), fi: 0.15, fin: 0.3, techo: -40 });
 for (const d of [0.12, 0.45, 1.15, 1.45]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -47 });
 // ---- parte 2 ----
-s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -38, duck: [[r2(P2 + 0.3), r2(T.q2 - 0.1), 0.25], [r2(T.q3b), r2(DUR), 0.2]], sube: [[r2(T.q2 - 0.2), r2(T.q3b + 0.2), Number(process.env.SUBE ?? 0.1)]] });   // r1 (sonido): Q2+Q3 van sin voz: la música sube ahí
+s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -38, duck: [[r2(P2 + 0.3), r2(T.q2 - 0.1), 0.25], [r2(T.q3b), r2(DUR), 0.2]], sube: [[r2(T.q2 - 0.2), r2(T.q3b + 0.2), Number(process.env.SUBE ?? 0.04)]] });   // r1 (sonido): Q2+Q3 van sin voz: la música sube ahí
 // la panadería: el ventilador del horno, bajo · el estudio de día: zumbido y calle (desde Q2)
 s("sfx/ventilador.wav", P2, 0, { loop: true, dur: r2(T.q2 - P2 + 0.05), fi: 0.2, fin: 0.15, techo: -52, lp: 1200 });
 s("sfx/zumbido-largo.wav", T.q2, 0, { loop: true, dur: r2(DUR - T.q2), fi: 0.15, fin: 0.3, techo: -54, lp: 700 });
@@ -384,12 +385,14 @@ tela(T.q3b + 0.2, -47);
 voz("l1", T.l1b, -1);
 wh(T.q3a - 0.03, -48);
 voz("a4", T.a4, -1);
-s("sfx/interruptor.wav", T.cadena, 0, { techo: -40 });   // r1 (sonido): la cadenita apaga la lámpara (asoma a la izquierda y cambia la luz)
+// r2 (sonido): sin interruptor: la lámpara no se ve en Q3a y el sonido quedaba tapado por "deseé"
+//   // r1 (sonido): la cadenita apaga la lámpara (asoma a la izquierda y cambia la luz)
 // Q4 · el mismo encuadre del cuadro 0 (la misma voz), contraplano, Marcelo se lleva un bizcocho
 wh(T.q4 - 0.05, -46);
 voz("m3", T.m3b, -1);
 wh(T.q4c - 0.03, -48);
 voz("a5", T.a5, -1);
+wh(T.q4i - 0.03, -48); pop(T.q4i + 0.1, -47);
 wh(T.q4m - 0.03, -48);
 voz("m7", T.m7, -1);
 tela(T.toma - 0.1, -50);

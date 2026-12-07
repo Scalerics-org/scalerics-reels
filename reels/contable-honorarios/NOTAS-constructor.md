@@ -66,7 +66,7 @@ Pagado 26,25, Recibo 26,65) · Q1m 27,23 (m6) · Q2 28,45 · Q3 31,45 (Héctor p
 Todo sigue saliendo de `node gen.mjs` + `assets/tres.js`. Vista rápida con ajustes: `X='{"__ldz":-0.6}' flock /tmp/hyperframes.lock node prev.mjs "t|cam;t|cam" renders/prev/x`
 (prev.mjs ahora acepta X = JSON de globales `__x` de tres.js; FULL=1 no achica).
 
-**Tiempos vigentes (47,40 s; parte 1 0-21,39 · cartel 21,39-23,69 · parte 2 + cierre 23,71 s = 50,0 %):**
+**Tiempos de la ronda 1 (VIEJOS; los vigentes están en "Ronda 2") (47,40 s; parte 1 0-21,39 · cartel 21,39-23,69 · parte 2 + cierre 23,71 s = 50,0 %):**
 P1 0 (m1 0,10) · P1c 1,88 (a1 1,96) · P1d 4,70 (m3 4,80) · P2 6,24 (Adriana congelada; a2 6,80; CORTE al monitor 7,09; rojos 8,28;
 rótulo 8,36) · P2m 8,99 (m4 9,07) · P2w 11,04-12,24 (rótulo "Los suyos: ni idea" 1,2 s) · P3 12,24 · P3i 12,79 (envía 14,77) · P3w 15,02
 (l1 15,17) · P3a 16,04 (a3 16,12) · vibra 18,38 · P3c 18,44 (m5 18,70) · P3e 19,87 · cartel 21,39-23,69 · Q1 23,69 · Q1i 24,44 (Pagar
@@ -106,3 +106,44 @@ rótulo 8,36) · P2m 8,99 (m4 9,07) · P2w 11,04-12,24 (rótulo "Los suyos: ni i
 
 **Pendiente / flojo:** Lucas en P1d asoma justo arriba del monitor (cabeza apoyada en el borde); en Q3a el rótulo "Cobrados 58 de 60"
 queda pegado al mentón de Adriana; la portada tiene a los dos enteros pero chicos (la escena ocupa todo el ancho).
+
+## Ronda 2 de revisión (07-12)
+**Tiempos vigentes (48,13 s; parte 1 0-21,74 · cartel 21,74-24,04 · parte 2 + cierre 24,09 s = 50,1 %; cierre 3,2 s):**
+P1 0 (m1 0,10) · P1c 1,77 (a1 1,85) · P1d 4,59 (m3 4,69) · P2 6,13 (a2 6,69; corte al monitor 6,98; rojos 7,19-7,55; rótulo 7,29-8,63) ·
+P2m 8,63 (m4 8,71) · P2w 10,63-11,83 · P3 11,83 · P3i 12,28 (borrador 1 completo 12,68-13,40; borrador 2 13,88-14,60; envía 15,22) · P3w 15,42
+(l1 15,52) · P3a 16,39 (a3 16,47) · vibra 18,73 · P3c 18,79 (m5 19,05) · P3e 20,22 · cartel 21,74-24,04 · Q1 24,04 · Q1i 24,79 (toque 26,04,
+Pagado 26,26, Recibo 26,66) · Q1m 27,24 (m6 27,36) · Q2 28,54 · Q3 31,54 (Héctor paga 33,74) · Q3b 34,51 (l1b 34,96) · Q3a 35,83 (a4 35,93) ·
+Q4 38,74 (m3b 38,89) · Q4c 40,37 (a5 40,47) · **Q4i 41,09** · Q4m 42,24 (m7 42,34) · a6 44,61 · C 44,93 (tarjeta 45,13; línea chica 46,63).
+
+**Arte:**
+- El rótulo rojo de noviembre queda fijo arriba en P3 y en TODO el inserto del chat (11,93-15,42 = 3,5 s); el celular del inserto va más
+  chico y abajo (61,5 % del alto) para no tapar la cabecera. El chip "Día 10, 21:40." dura 1,4 s (sigue sobre el inserto).
+- "7 pagos de $ 4.500…": las filas se ponen rojas mientras Adriana pregunta (0,06 s cada una) y el rótulo dura 1,34 s.
+- Chat: borradores más cortos ("…Perdón que te moleste, pero…", "…¿me mandás el comprobante de…"), tipeo lineal rápido, cada uno
+  COMPLETO 0,72 s (T.esc t/f/b/e); la caja reserva 3 renglones desde el principio (los mensajes no saltan); "Mañana te llevo bizcochos"
+  está bajo "Ayer" y "Hoy" aparece con lo que manda Adriana.
+- Cuadro 0: CAM_P1 nuevo (los dos enteros debajo del título, el chip y la burbuja, que ahora tiene cola a Marcelo); P1d y Q4 usan CAM_P1D.
+  Lucas NO aparece de día en la parte 1 (quedaba como cara suelta); se perdió su "levanta la vista" de P2w.
+- P3w/Q3b: Lucas más lejos de Adriana (LEAN z -0,72), cámara fov 47, luz propia en su cara de noche (luzLucas).
+- La pose de Adriana al vibrar el celular cambia en T.p3c (el corte), no 2 cuadros antes.
+- Pelo de Marcelo: base más oscura + emisivo (mismo gris en estudio, primeros planos y panadería).
+- Monitor de Adriana 6:5 (0,6 × 0,5; lienzo 1440×1200): el panel de Q2/Q3 va con ALTO_PAN 0,98 (≥ 50 px de margen a los costados; el
+  marco lateral sigue fuera: mostrarlo dejaba la letra en ~30 px), corrido arriba, con los rótulos debajo. El extracto usa ALTO_EXT 1,04.
+- Q4i (nuevo): inserto del panel con la fila "Panadería Marcelo · Pagado ✓ 01/12" resaltada sobre "Pagaste el día uno." (en el general no se leía).
+- El recordatorio a Héctor se desvanece en el lugar con el velo (0,18 s) en vez de viajar por encima de las filas.
+- Q3a más abierto (fov 32): burbuja con cola y el rótulo de 58 de 60 en el pecho. Q1m: cabeza entera, el bollo debajo del mentón.
+- Panadería: cejas arriba y sonrisa, cartel más abajo (no alineado con el chip), dedo que toca "Pagar" (dedoTap) + anillo en el botón,
+  "Tarjeta, débito / o transferencia" 58 px y "mensaje automático" 46 px.
+- Cierre: tarjeta 30 px más abajo; línea chica a 50 px. Cartel verde: la mancha crema corrida de debajo de "más".
+- Portada: modo PORT en tres.js (poses propias de 3/4 a cámara, sin lámpara ni almanaque ni Lucas); `titulo_bottom` nuevo en
+  herramientas/portada.mjs + portada.html (opcional, por defecto 320px: no cambia las otras portadas).
+
+**Sonido:**
+- m3 sigue con 04-marcelo-e: la f da "ya bus Cuánto te debo" en es-UY (arranque raro), se dejó la e.
+- a6 = 14-adriana-b (comprimir 0,06 + atempo 1,15 = 3,36 s; es-UY "Comenta honorarios y te mando cómo funciona para tu estudio");
+  palabras-a6.json rehecho; cierre 3,2 s con J-cut de 0,32 s. m1 con atempo 1,06.
+- Sin interruptor (la lámpara no se ve en Q3a). Stinger 0,2 s antes (P1 - 0,17). Teclas y borrados del chat con los tiempos nuevos.
+- Medido: -14,0 LUFS, pico -4,3 dBFS, voz−resto mínimo +17,5 LU, máximo sin voz -31,0 o menos (SUBE 0,04).
+
+**Flojo:** en el inserto del chat el celular ocupa ~48 % del ancho (el precio de dejar el rótulo y la cabecera a la vez); Q3b: la lámpara
+sigue asomando cortada a la izquierda; el dedo de Q1i es un cilindro simple; en Q2/Q3 el tercio de abajo sigue siendo escritorio (con el rótulo).

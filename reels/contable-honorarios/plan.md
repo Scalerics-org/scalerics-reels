@@ -110,8 +110,8 @@ HONORARIOS). Chat, extracto y panel genéricos, sin logos ni colores de ningún 
   TRANSF. RECIBIDA · $ 4.500" / "10/11 · TRANSF. RECIBIDA · $ 4.500". Los siete importes en rojo apagado al terminar
   "¿Me pagaste noviembre?" (uno tras otro, k-tick).
 - **Chat de Adriana (P3), "Marcelo · Panadería":** arriba, el último globo de Marcelo (gris crema): "¡Gracias, Adri!
-  Mañana te llevo bizcochos." · barra de escribir: (1) "Hola, Marcelo. Perdón que te moleste con esto, pero…" → se borra
-  de atrás para adelante; (2) "Marcelo, ¿me podrás mandar el comprobante de…" → se borra; (3) "¡Buen fin de semana,
+  Mañana te llevo bizcochos." · barra de escribir: (1) "Hola, Marcelo. Perdón que te moleste, pero…" → se borra
+  de atrás para adelante; (2) "Marcelo, ¿me mandás el comprobante de…" → se borra; (3) "¡Buen fin de semana,
   Marcelo!" → enviado, globo verde claro con ✓✓. Después, globo de audio de Marcelo "0:03" (ícono de micrófono genérico).
 - **Honorario de Marcelo (Q1), chat genérico "Estudio Adriana":** "Hola, Marcelo." / "Tus honorarios de diciembre:" /
   **"$ 4.500"** (grande) / "Vencen el día 10." · botón verde "Pagar" · debajo, chico: "Tarjeta, débito o transferencia" →
