@@ -1,3 +1,4 @@
+[tiempos REALES (constructor): parte 1 0-22,08 · cartel 22,08-24,38 · parte 2 24,38-44,78 · cierre 44,78-48,30 = 48,3 s (parte 2 + cierre 23,92 s = 50 %) · "¡Qué crack!" NO se usa (recorte del plan por largo)]
 [sin narrador Orus: el chiste va en burbujas (los números de memoria contra "¿Me pagaste noviembre?", "Vos sos la contadora.", el mensaje de cobro que se escribe, se borra y termina en "¡Buen fin de semana, Marcelo!", "Le deseé buen fin de semana."), en el extracto con siete "TRANSF. RECIBIDA $ 4.500" sin nombre y en el rótulo de lo que falta cobrar; la solución va en la interfaz recreada (el honorario que le llega solo a Marcelo el día 1 con el botón "Pagar", "Pagado ✓ · Recibo ✓", el panel "Honorarios de diciembre" que se marca solo, el recordatorio amable a los que faltan) · voces por archivo en partes/*.txt (partes/voces.md) · tiempos ESTIMADOS (los reales los da el constructor): parte 1 0-20,0 · cartel 20,0-22,2 · parte 2 22,2-41,1 · cierre 41,1-44,6 = ~44,6 s (parte 2 + cierre = 22,4 s, 50 %; con el cartel 55 %)]
 [parte 1 · el problema · "Estudio Adriana" (la casona del Cordón de contable-papeles, contable-consultas y contable-quien-presento), noviembre]
 [0-6,9 · P1 · cuadro 0: "ESTUDIOS CONTABLES" gigante arriba y el chip "Día 10, 9:00." · plano 3/4: Adriana (lentes finos, camisa blanca, cárdigan navy) en su escritorio; enfrente, sentado, Marcelo (el panadero: campera verde oscuro, barba candado) que acaba de dejar una bandeja de bizcochos sobre el escritorio · el monitor de Adriana de costado · Lucas al fondo en su escritorio · la burbuja de Marcelo ya asomando]
@@ -5,7 +6,7 @@ MARCELO (0,15): Adri, ¿cómo vengo este mes?
 [Adriana contesta al instante, sin mirar el monitor ni un papel, como quien recita: contraplano de Adriana · rótulo verde chico con línea guía a su cabeza: "Sabe los números de 60 empresas"]
 ADRIANA: IVA, catorce mil trescientos. Vence el veintitrés.
 [Marcelo, encantado, la señala con el bizcocho]
-MARCELO: ¡Qué crack!
+MARCELO: ¡Qué crack!   [NO SE USA: recorte por largo]
 MARCELO: ¿Y a vos cuánto te debo?
 [pausa ~0,7 s · la música baja · Adriana se congela con media sonrisa · push-in a su monitor que gira hacia cámara: el extracto genérico "Movimientos · Cuenta del estudio" con siete "TRANSF. RECIBIDA · $ 4.500" sin nombre · rótulo rojo apagado "7 pagos de $ 4.500 · ninguno dice de quién"]
 ADRIANA: ¿Me pagaste noviembre?
