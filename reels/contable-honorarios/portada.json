@@ -1,5 +1,5 @@
 {
- "t": 6.2,
+ "t": 6.4,
  "chica": "Día 10, 9:00.",
  "grande": "¿Cuánto te debo?",
  "sello": "CONTABLES",
@@ -10,7 +10,7 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "t y fondo_limpio los define el constructor: cuadro limpio (VER=portada, sin título, burbujas ni logo) de Marcelo y Adriana frente a frente con la bandeja de bizcochos, Adriana congelada con la sonrisa puesta, justo después de '¿Y a vos cuánto te debo?'. Copiado de contable-quien-presento.",
+ "nota": "fondo_limpio: VER=portada LIMPIO=1 (cámara propia del general, Adriana congelada con la sonrisa después de \"¿Y a vos cuánto te debo?\", t 6,4), sin título, burbujas ni logo.",
  "escala_grande": 0.86,
  "sello_top": "330px"
 }

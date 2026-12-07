@@ -1142,7 +1142,7 @@ function renderAt(tIn) {
     const a = vistaMon(MON_C(), ALTO_INS * (pa === "Q2" ? 1.5 : 1.06), 36), b = vistaMon(MON_C(), ALTO_INS, 36);
     ponerCam(lerpV(a, b, k), t, true);
   }
-  if (pa === "portada") ponerCam(G_.__camPortada ?? [2.35, 1.5, 1.85, -0.12, 1.08, 1.0, 50], t, true);
+  if (pa === "portada") ponerCam(G_.__camPortada ?? [3.3, 1.68, 1.75, -0.05, 0.98, 1.02, 36], t, true);
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
   camera.updateMatrixWorld(true);
