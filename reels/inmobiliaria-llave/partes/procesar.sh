@@ -19,7 +19,7 @@ v ${RA:-11-ramon-c}    ra                    # Ramón (Zubenelgenubi) "¿Para el
 v ${R5:-13-romina-a}   r5 "atempo=1.08"      # "Dice «Punta Carretas». Entero."
 v ${D5:-14-diego-b}    d5                    # "Acá."
 v ${D6:-15-diego-a}    d6                    # "Todo. El lunes firman."
-v ${S1:-16-silvana-c}  s1 "atempo=1.06"      # Silvana (Erinome) "Comentá LLAVES y te mando cómo funciona para tu inmobiliaria."
+v ${S1:-16-silvana-c}  s1 "atempo=1.1"      # Silvana (Erinome) "Comentá LLAVES y te mando cómo funciona para tu inmobiliaria."
 cp ../inmobiliaria-busqueda/assets/voice/narrador.wav assets/voice/narrador.wav   # "Un sistema más tarde." (Rasalgethi, reusado)
 # las pausas internas largas, más cortas (silencedetect a -34 dB): apretar <voz> <objetivo s>
 apretar() {
@@ -36,5 +36,7 @@ apretar d6 0.28    # "Todo." · "El lunes firman."
 # d1c: "La tiene Romina." sola (Q1): la toma no tiene pausa; corte en el valle de energía (partes/env.py: -36 dB a 0,96 s)
 pz() { ffmpeg -hide_banner -nostats -i assets/voice/$1.wav -af silencedetect=noise=-34dB:d=0.12 -f null - 2>&1 | grep -o "silence_$2: [0-9.]*" | sed -n "${3}p" | awk '{print $2}'; }
 fin=${D1C:-0.93}; ffmpeg -loglevel error -y -i assets/voice/d1.wav -af "atrim=end=$(python3 -c "print($fin + 0.03)"),afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse" -ar 48000 -ac 1 assets/voice/d1c.wav
+# r3c: solo "¿Y ellos?" (recorte 2 de plan.md: Romina llega ya caminando; la parte 2 queda en el 50 %)
+ffmpeg -loglevel error -y -i assets/voice/r3.wav -af "atrim=start=${R3C:-0.69},asetpts=PTS-STARTPTS,afade=t=in:d=0.02" -ar 48000 -ac 1 assets/voice/r3c.wav
 python3 partes/reparar.py assets/voice/*.wav
 for f in assets/voice/*.wav; do printf "%s %s  pausas:%s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f) "$(ffmpeg -hide_banner -nostats -i $f -af silencedetect=noise=-34dB:d=0.1 -f null - 2>&1 | grep -o 'silence_end: [0-9.]* | silence_duration: [0-9.]*' | tr '\n' ';')"; done
