@@ -1,0 +1,14 @@
+{
+ "t": 0.05,
+ "chica": "Sábado, 10:00.",
+ "grande": "¿Y la llave?",
+ "sello": "INMOBILIARIAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "t y fondo_limpio a definir por el constructor: cuadro 0 limpio (sin título, chip, burbujas ni logo), el portal con Diego en el escalón y Ana y Martín llenando la mitad de arriba (cámara de portada más alta, como VER=portada de inmobiliaria-busqueda)."
+}
