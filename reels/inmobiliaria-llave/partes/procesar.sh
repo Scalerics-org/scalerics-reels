@@ -33,10 +33,10 @@ apretar d1 0.25    # "La tiene Romina." · "Ya viene."
 apretar r3 0.25    # "¡Llegué!" · "¿Y ellos?"
 apretar r5 0.3     # "Dice Punta Carretas." · "Entero." (la pausita queda)
 apretar d6 0.28    # "Todo." · "El lunes firman."
-# d1c: "La tiene Romina." sola (Q1): la toma no tiene pausa; corte en el valle de energía (partes/env.py: -36 dB a 0,96 s)
-pz() { ffmpeg -hide_banner -nostats -i assets/voice/$1.wav -af silencedetect=noise=-34dB:d=0.12 -f null - 2>&1 | grep -o "silence_$2: [0-9.]*" | sed -n "${3}p" | awk '{print $2}'; }
-fin=${D1C:-0.93}; ffmpeg -loglevel error -y -i assets/voice/d1.wav -af "atrim=end=$(python3 -c "print($fin + 0.03)"),afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse" -ar 48000 -ac 1 assets/voice/d1c.wav
-# r3c: solo "¿Y ellos?" (recorte 2 de plan.md: Romina llega ya caminando; la parte 2 queda en el 50 %)
-ffmpeg -loglevel error -y -i assets/voice/r3.wav -af "atrim=start=${R3C:-0.69},asetpts=PTS-STARTPTS,afade=t=in:d=0.02" -ar 48000 -ac 1 assets/voice/r3c.wav
+# (ronda 1, revisor de sonido) d1c y r3c son líneas propias (antes eran recortes de d1 y r3):
+#   d1c = 18-diego-b "La tiene Romina." (STT "la tiene Romina", 1,00 s; a: "latina Romina", c: 0,85 s más apurada)
+#   r3c = 17-romina-d "¿Y ellos?" (STT "ellos"; a, c, e, f: "y eso"; b: "Jesús"), nivelada con r4 (volume)
+v ${D1C:-18-diego-b}   d1c
+v ${R3C:-17-romina-d}  r3c "volume=${R3C_DB:-3}dB"
 python3 partes/reparar.py assets/voice/*.wav
 for f in assets/voice/*.wav; do printf "%s %s  pausas:%s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f) "$(ffmpeg -hide_banner -nostats -i $f -af silencedetect=noise=-34dB:d=0.1 -f null - 2>&1 | grep -o 'silence_end: [0-9.]* | silence_duration: [0-9.]*' | tr '\n' ';')"; done

@@ -22,7 +22,7 @@ const pg = await nav.newPage({ viewport: { width: 1080, height: 1920 } });
 pg.on("pageerror", (e) => console.error("ERROR página:", e.message));
 pg.on("console", (m) => { if (m.type() === "error") console.error("consola:", m.text()); }); pg.on("response", (r) => { if (r.status() >= 400) console.error("404:", r.url()); });
 await pg.goto(`http://localhost:${port}/index.html`);
-await pg.waitForFunction(() => !!window.__tresRender, null, { timeout: 120000 });
+await pg.waitForFunction(() => !!window.__tresRender, null, { timeout: 60000 });
 fs.mkdirSync(out, { recursive: true });
 for (const f of fs.readdirSync(out)) if (f.endsWith(".png")) fs.unlinkSync(path.join(out, f));
 const lista = ts.split(";").length > 1 || ts.includes("|") ? ts.split(";").map((x) => x.split("|")) : ts.split(",").map((x) => [x]);

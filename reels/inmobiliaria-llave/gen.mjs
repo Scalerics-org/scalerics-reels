@@ -1,12 +1,12 @@
 // Genera todo inmobiliaria-llave desde un solo lugar (correr desde la carpeta del reel): `node gen.mjs`
 //   - assets/tiempos3d.js: los beats (T), la duración, dónde termina la parte 1 y arranca la 2, las envolventes de las
 //     voces (bocas) y los tiempos de palabra que usa la escena
-//   - compositions/*.html: la capa plana de arriba (INMOBILIARIAS + "Octubre." del cuadro 0, los chips, el cartel "Un
-//     sistema más tarde…", "Comentá AVISAME" y la línea chica final); las burbujas, los rótulos y las tarjetas son 3D
-//     pegados a la cámara (assets/tres.js)
+//   - compositions/*.html: la capa plana de arriba (INMOBILIARIAS + "Sábado, 10:00." del cuadro 0, los chips de día y
+//     hora, el cartel "Un sistema más tarde…", "Comentá LLAVES" y la línea chica final); las burbujas, los rótulos y las
+//     tarjetas son 3D pegados a la cámara (assets/tres.js)
 //   - index.html: fondo + cartel (debajo) + canvas 3D + escenas + una sola pista de audio premezclada
 //   - assets/audio/mezcla.wav: ambiente, música, SFX y voces mezclados con ffmpeg (techo por efecto)
-// Base: reels/inmobiliaria-alquileres. Línea "ANTES QUE TODO": parte 1 (0 a P1), el cartel (P1 a P2, HTML debajo del
+// Base: reels/inmobiliaria-busqueda. Línea "ANTES QUE TODO": parte 1 (0 a P1), el cartel (P1 a P2, HTML debajo del
 // canvas) y la parte 2 (P2 a DUR, la solución funcionando, con el cierre adentro).
 // LIMPIO=1: sin capa plana ni burbujas (fondo de la portada). MEDIR=1: además stems voz / resto. SINAUDIO=1: no rehace la
 // mezcla. VER=portada: el plano de la portada.
@@ -19,9 +19,9 @@ const durWav = (f) => r2(Number(execSync(`ffprobe -v error -show_entries format=
 // ================= LOS BEATS (segundos del video final) =================
 // Voces (assets/voice, ver partes/procesar.sh): a1 Ana "¿Y la llave?" (P1 y Q3) · d1 Diego "La tiene Romina. Ya viene." ·
 // r1 Romina "Tengo una que dice «P. C.»." · d2 Diego por el altavoz "¡Esa!" · r2 "¿Punta Carretas o Paso Carrasco?" ·
-// a2 "Tenemos otra a las once." · r3 "¡Llegué! ¿Y ellos?" · d3 "Se fueron." · r4 "¿Les mostraste algo?" (P4 y Q4) ·
+// a2 "Tenemos otra a las once." · r3c "¿Y ellos?" · d3 "Se fueron." · r4 "¿Les mostraste algo?" (P4 y Q4) ·
 // d4 "La puerta." · ra Ramón "¿Para el 4A? Yo tengo copia." · nar "Un sistema más tarde." (reusado) · d1c "La tiene
-// Romina." (Q1, recorte de d1) · r5 "Dice «Punta Carretas». Entero." · d5 "Acá." · d6 "Todo. El lunes firman." ·
+// Romina." (Q1, línea propia: 18-diego) · r5 "Dice «Punta Carretas». Entero." · d5 "Acá." · d6 "Todo. El lunes firman." ·
 // s1 Silvana "Comentá LLAVES y te mando cómo funciona para tu inmobiliaria."
 const VOCES = ["a1", "d1", "r1", "d2", "r2", "a2", "r3c", "d3", "r4", "d4", "ra", "d1c", "r5", "d5", "d6", "s1"];
 const LEN = Object.fromEntries([...VOCES, "nar"].map((v) => [v, durWav(`assets/voice/${v === "nar" ? "narrador" : v}.wav`)]));
@@ -36,61 +36,63 @@ const T = {};
 // ---- parte 1 · sábado 10:00, el portal del edificio de Punta Carretas ----
 // P1 · cuadro 0: el portal, Diego en el escalón, Ana (carpeta) y Martín (reloj); "¿Y la llave?" / "La tiene Romina. Ya viene."
 T.a1 = 0.1;
-T.d1 = r2(T.a1 + LEN.a1 + 0.1);
+T.d1 = r2(T.a1 + LEN.a1 + 0.15);
 T.yaViene = r2(T.d1 + 0.97);                     // d1 no tiene pausa: el valle de energía entre las dos frases (partes/env.py)
 T.rotR = r2(T.d1 + 0.5);                         // "Romina: en Carrasco" con la guía hacia afuera del cuadro
 // P2 · Carrasco: Romina con el llavero de 25 y el celular en altavoz; el inserto de la etiqueta "P. C."
-T.p2 = r2(Math.max(T.d1 + LEN.d1 + 0.25, T.rotR + 1.25));
-T.r1 = r2(T.p2 + 0.16); T.pc = r2(T.r1 + 0.88);  // "pe, ce" (palabras de r1)
+T.p2 = r2(Math.max(T.d1 + LEN.d1 + 0.14, T.rotR + 1.2));
+T.r1 = r2(T.p2 + 0.12); T.pc = r2(T.r1 + 0.88);  // "pe, ce" (palabras de r1)
 T.p2i = r2(T.pc - 0.06);                         // inserto: la etiqueta "P. C." (≥ 55 %)
 T.p2b = r2(T.r1 + LEN.r1 + 0.06);                // vuelve a Romina: "¡Esa!" por el altavoz / "¿Punta Carretas o Paso Carrasco?"
 T.d2 = r2(T.p2b + 0.04);
-T.r2 = r2(T.d2 + LEN.d2 + 0.06);
+T.r2 = r2(T.d2 + LEN.d2 + 0.15);
 // P3 · 10:40: el portal; Diego baja el celular; "Tenemos otra a las once."; se van por la izquierda saludando
 T.p3 = r2(T.r2 + LEN.r2 + 0.12);
-T.a2 = r2(T.p3 + 0.32); T.rotMA = r2(T.a2 + 0.5); T.seVan = r2(T.a2 + LEN.a2 - 0.25);
+T.a2 = r2(T.p3 + 0.32); T.rotMA = r2(T.a2 + 0.4); T.seVan = r2(T.a2 + LEN.a2 - 0.25);
 // P4 · 10:55: Diego sentado en el escalón; Romina llega corriendo con el llavero en alto
-T.p4 = r2(Math.max(T.a2 + LEN.a2 + 0.45, T.rotMA + 1.3));
-T.r3 = r2(T.p4 + 0.56); T.yEllos = T.r3;   // r3c: solo "¿Y ellos?" (recorte 2 de plan.md)
-T.d3 = r2(T.r3 + LEN.r3c + 0.08);
-T.p4r = r2(T.d3 + LEN.d3 + 0.02); T.r4 = r2(T.p4r + 0.08);   // plano medio de Romina: "¿Les mostraste algo?"
+T.p4 = r2(Math.max(T.a2 + LEN.a2 + 0.3, T.rotMA + 1.25));
+T.r3 = r2(T.p4 + 0.48); T.yEllos = T.r3;   // r3c: "¿Y ellos?" (línea propia: 17-romina)
+T.d3 = r2(T.r3 + LEN.r3c + 0.15);
+T.p4r = r2(T.d3 + LEN.d3 + 0.05); T.r4 = r2(T.p4r + 0.1);   // plano medio de Romina: "¿Les mostraste algo?"
 T.p4d = r2(T.r4 + LEN.r4 + 0.3); T.d4 = r2(T.r4 + LEN.r4 + 0.68);   // primer plano de Diego: la pausa y "La puerta."
-T.p4g = r2(T.d4 + LEN.d4 + 0.35); T.rotP = r2(T.p4g + 0.1); T.rotP2 = r2(T.rotP + 0.25);   // los dos quietos; el rótulo de a una línea
-// P5 · el portal se abre desde adentro: Ramón, el portero: "¿Para el 4A? Yo tengo copia."
-T.p5 = r2(T.rotP + 1.45); T.abre = r2(T.p5 + 0.05);
-T.ra = r2(T.p5 + 0.4); T.yoTengo = r2(T.ra + pausa("ra"));
+T.p4g = r2(T.d4 + LEN.d4 + 0.32); T.rotP = r2(T.p4g + 0.06);   // los dos quietos; UN rótulo (11:40 + la comisión), arriba
+// P5 · desde la vereda (Diego sigue sentado en el cantero, Romina al lado): el portal se abre desde adentro y sale Ramón,
+// el portero: "¿Para el 4A? Yo tengo copia."
+T.p5 = r2(T.rotP + 1.42); T.abre = r2(T.p5 + 0.03);
+T.ra = r2(T.p5 + 0.36); T.yoTengo = r2(T.ra + pausa("ra"));
 T.p5b = r2(T.yoTengo - 0.08);                    // Ramón de frente, el llavero del cinturón
 T.rotC = r2(T.yoTengo + 0.3);
-T.p5c = r2(T.ra + LEN.ra + 0.04);                // los dos se miran; Romina baja el llavero
-const P1 = r2(Math.max(T.p5c + 0.56, T.rotC + 1.25));
+T.p5c = r2(T.ra + LEN.ra - 0.2);                 // (ronda 1) vuelve a los tres sobre "copia.": los dos se miran; Romina baja el llavero
+const P1 = r2(Math.max(T.p5c + 0.8, T.rotC + 1.25));
 const P2 = r2(P1 + Math.max(2.2, LEN.nar - 0.1));   // la cola de "tarde" se pisa con el iris
 // ---- parte 2 ----
 // Q1 · viernes 17:00, la oficina: Diego agenda la visita en el celular; al guardar, "Llave PTC-07: afuera · la tiene Romina"
-T.q1 = P2; T.q1i = r2(P2 + 0.5);
-T.campo = [0, 1, 2].map((i) => r2(T.q1i + 0.12 + i * 0.12)); T.guarda = r2(T.q1i + 0.55); T.aviso = r2(T.guarda + 0.16);
+T.q1 = P2; T.q1i = P2;   // (ronda 1) el iris abre directo sobre el celular (sin el plano corto de Diego mirándolo)
+T.campo = [0, 1, 2].map((i) => r2(T.q1i + 0.2 + i * 0.14)); T.guarda = r2(T.q1i + 0.75); T.aviso = r2(T.guarda + 0.16);
 T.d1c = r2(T.aviso + 0.18); T.pide = r2(T.d1c + LEN.d1c + 0.15); T.enviado = r2(T.pide + 0.18); T.rotQ1 = r2(T.aviso + 0.3);
 // Q1b · Carrasco: le vibra el celular a Romina; el aviso; la etiqueta nueva; "Dice «Punta Carretas». Entero."
-T.q1b = r2(Math.max(T.enviado + 0.45, T.rotQ1 + 1.25)); T.vibra = r2(T.q1b + 0.04);
-T.q1bi = r2(T.q1b + 0.36);
-T.q1be = r2(T.q1bi + 1.1); T.r5 = r2(T.q1be + 0.12); T.entero = r2(T.r5 + pausa("r5", 0.2));
+T.q1b = r2(Math.max(T.enviado + 0.36, T.rotQ1 + 1.25)); T.vibra = r2(T.q1b + 0.04);
+T.q1bi = r2(T.q1b + 0.8);
+T.q1be = r2(T.q1bi + 1.8); T.r5 = r2(T.q1be + 0.12); T.entero = r2(T.r5 + pausa("r5", 0.2));
 T.q1bf = r2(T.entero - 0.06);                    // vuelve a Romina en "Entero." (sonríe con el llavero en alto)
-// Q2 · viernes 18:30, el tablero: Romina cuelga la PTC-07 y escanea; el registro de la tablet
-T.q2 = r2(T.r5 + LEN.r5 + 0.2); T.escanea = r2(T.q2 + 0.32); T.cuelga = r2(T.q2 + 0.64);   // escanea en la tablet y la cuelga
-T.q2i = r2(T.cuelga + 0.1); T.devuelta = r2(T.escanea + 0.04); T.reservada = r2(T.q2i + 0.35); T.rotQ2 = r2(T.q2i + 0.3);
-// Q2s · sábado 9:30: Diego la retira escaneando (el mismo tablero) y el registro
-T.q2s = r2(T.q2i + 1.15); T.saca = r2(T.q2s + 0.2); T.escanea2 = r2(T.q2s + 0.44); T.q2si = r2(T.escanea2 + 0.1); T.retirada = r2(T.q2si + 0.1);
-// Q3 · sábado 10:00: el MISMO encuadre del cuadro 0; el mismo "¿Y la llave?"; "Acá." (la llave en alto); entran; Ramón saluda
-T.q3 = r2(T.q2si + 1.1); T.a1b = r2(T.q3 + 0.15);
-T.d5 = r2(T.a1b + LEN.a1 + 0.1); T.levanta = r2(T.d5 - 0.15);
-T.abre2 = r2(T.d5 + LEN.d5 + 0.3); T.entran = r2(T.abre2 + 0.35);
+// Q2 · viernes 18:30, el tablero: Romina escanea la PTC-07 en la tablet y la cuelga; el registro de la tablet (devuelta y
+//      reservada para la visita del sábado). (ronda 1) Sin el retiro del sábado: ese tiempo va a los insertos.
+T.q2 = r2(T.r5 + LEN.r5 + 0.18); T.escanea = r2(T.q2 + 0.4); T.cuelga = r2(T.q2 + 0.72);
+T.q2i = r2(T.q2 + 0.9); T.devuelta = r2(T.escanea + 0.04); T.reservada = r2(T.q2i + 0.3); T.rotQ2 = r2(T.q2i + 0.45);
+// Q3 · sábado 10:00: el MISMO encuadre del cuadro 0; el mismo "¿Y la llave?"; "Acá." (la llave en alto) y corte limpio al
+//      inserto de la llave con su etiqueta impresa; Q3b: abre el portal, entran, Ramón saluda al fondo
+T.q3 = r2(T.q2i + 1.8); T.a1b = r2(T.q3 + 0.15);
+T.d5 = r2(T.a1b + LEN.a1 + 0.15); T.levanta = r2(T.d5 - 0.22);
+T.q3i = r2(T.d5 + 0.06); T.q3b = r2(T.q3i + 0.9);
+T.abre2 = r2(T.q3b + 0.1); T.entran = r2(T.abre2 + 0.3);
 // Q4 · sábado 11:10, la oficina: Diego entra; el mismo "¿Les mostraste algo?"; "Todo. El lunes firman."; cuelga y escanea;
-//      el monitor de Silvana: "Dónde está cada llave", RESERVADO ✓, la comisión en verde
-T.q4 = r2(T.entran + 0.95); T.r4b = r2(T.q4 + 0.45);
-T.q4d = r2(T.r4b + LEN.r4 + 0.02); T.d6 = r2(T.q4d + 0.08); T.lunes = r2(T.d6 + pausa("d6", 0.2));
+//      el monitor de Silvana: "Dónde está cada llave", ALQUILADO ✓, la comisión en verde (completo ≥ 1,5 s)
+T.q4 = r2(T.entran + 0.75); T.r4b = r2(T.q4 + 0.36);
+T.q4d = r2(T.r4b + LEN.r4 + 0.05); T.d6 = r2(T.q4d + 0.1); T.lunes = r2(T.d6 + pausa("d6", 0.2));
 T.q4i = r2(T.d6 + LEN.d6 + 0.12); T.pip = r2(T.q4i - 0.05);
-T.num = [0, 1, 2].map((i) => r2(T.q4i + 0.25 + i * 0.12)); T.fila = r2(T.q4i + 0.62); T.reserv = r2(T.q4i + 0.85); T.comV = r2(T.q4i + 1.05);
+T.num = [0, 1, 2].map((i) => r2(T.q4i + 0.12 + i * 0.08)); T.fila = r2(T.q4i + 0.36); T.reserv = r2(T.q4i + 0.48); T.comV = r2(T.q4i + 0.6);
 // Z · el cierre: Silvana a cámara; la tarjeta "Comentá LLAVES" desde "Comentá"
-T.s1 = r2(T.q4i + 1.5); T.z = r2(T.s1 + 0.38); T.palabra = T.z;   // J-cut: "Comentá" sobre el monitor; el corte y la tarjeta en "LLAVES"
+T.s1 = r2(T.q4i + 1.92); T.z = r2(T.s1 + 0.38); T.palabra = T.z;   // J-cut: "Comentá" sobre el monitor; el corte y la tarjeta en "LLAVES"
 const DUR = Math.ceil((Math.ceil((T.s1 + LEN.s1 + 0.12) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 1.5);
 
@@ -148,8 +150,8 @@ const ESC = [];     // [id, inicio, duración, capa]  capa: "arriba" (sobre el c
 const CHIP = `
     P .chip { position: absolute; left: 44px; padding: 14px 30px 18px; border-radius: 22px; background: ${NAVY}; border: 6px solid ${CR}; font: 900 62px/1 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; box-shadow: 10px 12px 0 rgba(3,6,12,0.55); }`;
 
-// P1 · el rubro: "INMOBILIARIAS" enorme arriba, entero desde el cuadro 0, y el chip "Octubre." debajo; el rubro se va
-// antes del corte a Silvana; el chip se queda hasta noviembre (montaje)
+// P1 · el rubro: "INMOBILIARIAS" enorme arriba, entero desde el cuadro 0, y el chip "Sábado, 10:00." debajo; el rubro se
+// va cuando Diego dice "La tiene Romina." y el chip sube a su lugar hasta el corte a Carrasco
 {
   const id = "s00-rubro", ini = 0, dur = r2(T.p2), sale = r2(T.d1 + 0.45);
   ESC.push([id, ini, dur, "arriba"]);
@@ -174,17 +176,15 @@ const CHIPS = [
   ["s02-chip", T.p3, T.p4, "10:40."],
   ["s03-chip", T.p4, T.p4r, "10:55."],
   ["s04-chip", P2, r2(T.q1i + 0.9), "Viernes, 17:00."],
-  ["s05-chip", T.q2, T.q2s, "Viernes, 18:30."],
-  ["s06-chip", T.q2s, T.q3, "Sábado, 9:30."],
+  ["s05-chip", T.q2, T.q3, "Viernes, 18:30."],
   ["s07-chip", T.q3, T.q4, "Sábado, 10:00."],
   ["s08-chip", T.q4, T.q4d, "Sábado, 11:10."],
 ];
 for (const [id, a, b, txt] of CHIPS) {
   const ini = r2(a), dur = r2(b - a);
   ESC.push([id, ini, dur, "arriba"]);
-  const entra = id === "s06-chip" ? `tl.fromTo(q(".chip"), { rotationX: 90, transformOrigin: "50% 50%" }, { rotationX: 0, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);`
-    : `tl.fromTo(q(".chip"), { scale: 0.6, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);`;
-  const sale = id === "s05-chip" ? "" : `tl.to(q(".chip"), { scale: 0.6, opacity: 0, duration: 0.14, ease: "power2.in" }, ${r2(dur - 0.16)});`;
+  const entra = `tl.fromTo(q(".chip"), { scale: 0.6, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);`;
+  const sale = `tl.to(q(".chip"), { scale: 0.6, opacity: 0, duration: 0.14, ease: "power2.in" }, ${r2(dur - 0.16)});`;
   escena(id, dur, {
     css: `${CHIP}
     P .chip { top: 96px; }`,
@@ -246,7 +246,8 @@ for (const [id, a, b, txt] of CHIPS) {
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.08, ease: "power2.in" }, ${r2(dur - 0.36)});   // se va antes del iris`,
+      tl.to(q(".texto"), { scale: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.42)});   // se va antes del iris, achicándose (sin fundido: no queda un cuadro semitransparente)
+      tl.set(q(".texto"), { opacity: 0 }, ${r2(dur - 0.32)});`,
   });
 }
 
@@ -346,10 +347,10 @@ voz("r4", T.r4);
 s("sfx/whoosh-short.mp3", T.p4d - 0.04, 0, { techo: -52 });
 voz("d4", T.d4);
 // los rótulos (nada encima del remate)
-tick(T.rotP, -40); tick(T.rotP2, -40);
+tick(T.rotP, -40);
 // P5 · el portal se abre desde adentro; Ramón y su llavero del cinturón (más grave); el stinger
 s("sfx/whoosh-short.mp3", T.p5 - 0.04, 0, { techo: -48 });
-s("sfx/puerta-abre.wav", T.abre, 0, { techo: -38 });
+s("sfx/puerta-abre.wav", T.abre, 0, { techo: -35 });
 llaves(T.abre + 0.25, -44, { vel: 0.8, lp: 3000 });
 voz("ra", T.ra);
 s("sfx/whoosh-short.mp3", T.p5b - 0.04, 0, { techo: -50 });
@@ -366,7 +367,6 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -40 });
 amb(P2, T.q1b); calle(T.q1b, T.q2, 9, -53); amb(T.q2, T.q3); calle(T.q3, T.q4, 2); amb(T.q4, DUR);
 // Q1 · el celular de Diego: los campos, Guardar, el aviso, "La tiene Romina.", pedirle que la devuelva
-s("sfx/whoosh.mp3", T.q1i - 0.1, 0, { techo: -42 });
 T.campo.forEach((t) => pop(t, -42));
 toque(T.guarda, -36); s("sfx/k-tono.wav", T.aviso, 0, { techo: -40 });
 voz("d1c", T.d1c);
@@ -379,19 +379,18 @@ s("sfx/whoosh-short.mp3", T.q1bi - 0.05, 0, { techo: -46 });
 s("sfx/whoosh-short.mp3", T.q1be - 0.05, 0, { techo: -46 }); llaves(T.q1be - 0.02, -42, { dur: 0.7, fin: 0.25 }); pop(T.q1be + 0.08, -42);
 voz("r5", T.r5);
 s("sfx/whoosh-short.mp3", T.q1bf - 0.04, 0, { techo: -50 });
-// Q2 · el tablero: la llave al gancho, el escaneo (pip + ding); el sábado: la retira y escanea
+// Q2 · el tablero: el escaneo (pip + ding) y la llave al gancho; el registro en la tablet
 s("sfx/whoosh-short.mp3", T.q2 - 0.05, 0, { techo: -46 });
-s("sfx/k-metal-click.wav", T.cuelga, 0, { techo: -40 }); pip(T.escanea, -38);
-s("sfx/whoosh-short.mp3", T.q2i - 0.05, 0, { techo: -48 }); ding(T.devuelta, -38); pop(T.reservada, -42); pop(T.rotQ2, -42);
-s("sfx/whoosh.mp3", T.q2s - 0.08, 0, { techo: -42 });
-s("sfx/k-metal-click.wav", T.saca, 0, { techo: -40 }); llaves(T.saca + 0.05, -46, { dur: 0.5, fin: 0.2 }); pip(T.escanea2, -38);
-s("sfx/whoosh-short.mp3", T.q2si - 0.05, 0, { techo: -48 }); ding(T.retirada, -38);
+pip(T.escanea, -38); ding(T.devuelta, -38); s("sfx/k-metal-click.wav", T.cuelga, 0, { techo: -40 });
+s("sfx/whoosh-short.mp3", T.q2i - 0.05, 0, { techo: -48 }); pop(T.reservada, -42); pop(T.rotQ2, -42);
 // Q3 · el mismo portal: "¿Y la llave?" / "Acá." (tintinea); abre el portal; entran; el ascensor lejos
 s("sfx/whoosh-short.mp3", T.q3 - 0.05, 0, { techo: -46 });
 voz("a1", T.a1b);
-llaves(T.levanta, -38, { dur: 0.8, fin: 0.3 });
+llaves(T.d5 - 0.42, -34, { dur: 0.8, fin: 0.3 });
 voz("d5", T.d5);
-s("sfx/puerta-abre.wav", T.abre2, 0, { techo: -40 });
+s("sfx/whoosh-short.mp3", T.q3i - 0.04, 0, { techo: -48 }); pop(T.q3i + 0.06, -42);
+s("sfx/whoosh-short.mp3", T.q3b - 0.04, 0, { techo: -48 });
+s("sfx/puerta-abre.wav", T.abre2, 0, { techo: -34 });
 pasos(T.entran, T.q4 - 0.1, 4, -46);
 s("sfx/elevador.wav", T.entran + 0.1, 0, { techo: -52, dur: 1.2, fin: 0.4, lp: 2500 });
 // Q4 · la oficina: pasos de Diego; "¿Les mostraste algo?" / "Todo. El lunes firman."; cuelga (click + pip); el panel

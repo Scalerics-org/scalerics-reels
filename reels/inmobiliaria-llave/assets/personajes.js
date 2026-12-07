@@ -325,7 +325,7 @@ export function crearPersonaje(cfg) {
     const k = c.campera; campera = new THREE.Group(); cuerpo.add(campera);
     M2.campera = mat(k.color, 0.75); M2.solapa = mat(new THREE.Color(k.color).multiplyScalar(0.82).getHex(), 0.7); M2.cuello = mat(k.cuello ?? k.color, 0.6); M2.cierre = mat(k.cierre ?? k.cuello ?? k.color, 0.5);
     const pc = perfil.filter((v) => v.y > -0.01 && v.y < 0.47).map((v) => new THREE.Vector2(v.x * 1.09 + 0.006, v.y));
-    pc.unshift(new THREE.Vector2(pc[0].x, -0.03)); pc.push(new THREE.Vector2(0.15, 0.47));
+    pc.unshift(new THREE.Vector2(pc[0].x, -0.03)); pc.push(new THREE.Vector2(0.178, 0.47), new THREE.Vector2(0.142, 0.506));   // (inmobiliaria-llave r1) la campera cubre el hombro hasta abajo del cuello: la camisa asomaba como astillas blancas
     const gap = k.abierta ? 0.42 : 0;
     const geo = new THREE.LatheGeometry(pc, 32, gap, Math.PI * 2 - 2 * gap);
     const sh = mesh(geo, M2.campera); sh.scale.z = 0.86; sh.material.side = THREE.DoubleSide; campera.add(sh);
