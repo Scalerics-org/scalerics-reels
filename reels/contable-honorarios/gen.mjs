@@ -47,7 +47,7 @@ T.p1d = r2(fin("a1") + 0.03);
 if (CON_M2) { T.m2 = r2(T.p1d + 0.08); T.m3 = r2(fin("m2") + 0.15); } else { T.m2 = -1; T.m3 = r2(T.p1d + 0.1); }
 // P2 · Adriana se congela; la cámara viaja a su monitor, que gira hacia cámara: el extracto · "¿Me pagaste noviembre?" ·
 // los siete importes en rojo · rótulo "7 pagos de $ 4.500 · ninguno dice de quién"
-T.p2 = r2(fin("m3") + 0.04); T.mgira = r2(T.p2 + 0.3); T.p2i = r2(T.p2 + 1.05);
+T.p2 = r2(fin("m3") + 0.04); T.mgira = r2(T.p2 + 0.55); T.p2i = r2(T.p2 + 1.3);
 T.a2 = r2(fin("m3") + 0.72);
 T.rojo = r2(fin("a2") + 0.04); T.rot7 = r2(fin("a2") + 0.12);
 // P2m · Marcelo, de buena fe: "No sé. Vos sos la contadora." · P2w el aire, Lucas levanta la vista · "Los suyos: ni idea"
@@ -322,7 +322,7 @@ voz("m3", T.m3, -1);
 // P2 · se congela (la música baja); el monitor gira sobre el pie (plástico + creak); la cámara entra al monitor (whoosh);
 // los siete importes en rojo (un tick cada uno); el rótulo (glitch suave)
 plastico(T.mgira + 0.05, -46); s("sfx/k-creak.wav", T.mgira + 0.1, 0, { techo: -50, dur: 0.5, fin: 0.2 });
-wh(T.p2 + 0.45, -48);
+wh(T.p2 + 0.7, -48);
 voz("a2", T.a2, -1);
 for (let i = 0; i < 7; i++) tick(T.rojo + i * 0.085, -46 + (i % 2));
 s("sfx/glitch-1.mp3", T.rot7, 0, { techo: -48, dur: 0.25, fin: 0.1 });
@@ -381,7 +381,6 @@ wh(T.q3b - 0.05, -46); pop(T.r58 + 0.02, -46);
 tela(T.q3b + 0.2, -47);
 voz("l1", T.l1b, -1);
 voz("a4", T.a4, -1);
-s("sfx/k-metal-click.wav", T.cadena, 0, { techo: -46 }); s("sfx/interruptor.wav", T.cadena + 0.02, 0, { techo: -46 });
 // Q4 · el mismo encuadre del cuadro 0 (la misma voz), contraplano, Marcelo se lleva un bizcocho
 wh(T.q4 - 0.05, -46);
 voz("m3", T.m3b, -1);
