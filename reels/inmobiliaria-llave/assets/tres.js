@@ -267,7 +267,7 @@ function crearLlave({ tipo = "kraft", txt = "", codigo = "", sem = 1, metal = 0,
 function cambiarEtiqueta(ll, tipo, txt, codigo = "", sem = 1) { const m = ll.userData.et.material; const t = texEtiqueta(tipo, txt, codigo, sem); if (m.map !== t) { m.map = t; m.needsUpdate = true; } }
 // los barrios del llavero (25) y sus códigos de la parte 2
 const LLAVES = [
-  ["Pocitos", "POCITOS|2B", "POC-03"], ["Comercial", "LA COMERCIAL|1A", "LCO-02"], ["P. C.", "PUNTA CARRETAS|4A", "PTC-07"], ["Cordón 2°", "CORDÓN|2° piso", "COR-05"],
+  ["P. Batlle", "PARQUE BATLLE|2B", "PBA-03"], ["Comercial", "LA COMERCIAL|1A", "LCO-02"], ["P. C.", "PUNTA CARRETAS|4A", "PTC-07"], ["Cordón 2°", "CORDÓN|2° piso", "COR-05"],
   ["¿?", "BUCEO|casa", "BUC-01"], ["Prado", "PRADO|casa", "PRA-04"], ["Centro", "CENTRO|local", "CEN-11"], ["Buceo", "BUCEO|3C", "BUC-06"],
   ["P. Rodó", "PARQUE RODÓ|1B", "PRO-02"], ["Aguada", "AGUADA|5D", "AGU-01"], ["Tres X", "TRES CRUCES|7A", "TCR-03"], ["Unión", "UNIÓN|casa", "UNI-02"],
   ["Jacinto V.", "JACINTO VERA|2A", "JVE-08"], ["Blanqueada", "LA BLANQUEADA|3B", "BLA-01"], ["C. Vieja", "CIUDAD VIEJA|6A", "CVI-04"], ["Carrasco", "CARRASCO|casa", "CAR-09"],
@@ -705,7 +705,7 @@ function dibujarPantR(t) {
   }
   pantR.needsUpdate = true;
 }
-// ---- la tablet del tablero (800 × 1100): el registro al escanear (Q2 y Q2s) ----
+// ---- la tablet del tablero (800 × 1100): el registro al escanear (Q2 y Q4) ----
 let claveT = "";
 function dibujarPantT(t) {
   let modo = "espera";
@@ -999,7 +999,7 @@ const C_P5 = (k) => [PTX + 1.5, 1.5, lerp(3.05, 2.9, k), PTX + 0.68, PLAT + 1.2,
 const C_P5b = (k) => [PTX + 0.5, PLAT + 1.45, lerp(2.3, 2.22, k), PRA.x + 0.0, PLAT + 1.36, PRA.z, 46];
 const C_P5c = (k) => [PTX - 0.72, 1.3, lerp(4.8, 4.7, k), PTX - 0.72, 0.92, 0.85, 46];
 const C_Q2 = (k) => [TAB.x + lerp(0.12, 0.16, k), 1.55, lerp(0.75, 0.62, k), TAB.x + 0.62, 1.28, OFI.z0, 52];
-const PD4 = { x: 0.95, z: 1.2 };                  // Diego frente al escritorio de Romina (Q4)
+const PD4 = { x: 0.88, z: 1.2 };                  // Diego frente al escritorio de Romina (Q4)
 const C_Q4 = (k) => [lerp(0.5, 0.55, k), 1.5, lerp(3.1, 3.0, k), 1.5, 1.26, 0.75, 52];   // (ronda 1) por encima del hombro de Diego, Romina de frente
 const C_Q4d = (k) => [2.62, 1.5, lerp(1.62, 1.57, k), PD4.x, 1.52, PD4.z, 50];
 const C_Z = (k) => [0.12, 1.3, lerp(2.7, 2.62, k), 0.16, 0.98, 0.3, 48];
@@ -1324,7 +1324,7 @@ function renderAt(tIn) {
   if (pa === "Q1i") diego.raiz.visible = false;
   if (pa === "Q4i" || pa === "Q4d" || pa === "Q4") silvana.raiz.visible = false;
   if (pa === "Q2i") romina.raiz.visible = false;
-  if (pa === "Q3i") for (const p of [ana, martin]) p.raiz.visible = false;
+  if (pa === "Q3i") for (const p of [ana, martin, ramon]) p.raiz.visible = false;
   if (pa === "P5c") ramon.raiz.visible = false;   // quedaba media cabeza asomando por el borde derecho
   sillaS.visible = true; cartelNombre.visible = pa !== "Z"; tablet.visible = pa !== "Z";   // en el cierre el cartel de la pared quedaba cortado arriba
   scene.updateMatrixWorld(true);
@@ -1342,7 +1342,7 @@ function renderAt(tIn) {
   if (pa === "Q1i") { celD.visible = true; celEnManos(celD, diego, cabezaW(diego).add(V3(0, 0.05, 0.12)), 0.06, 0.05); }
   if (ana.raiz.visible) { const a = manoW(ana, 0), b = manoW(ana, 1); carpeta.visible = true; carpeta.position.copy(a.add(b).multiplyScalar(0.5)).add(V3(0, 0.03, 0)); ana.cuerpo.getWorldQuaternion(_q); carpeta.quaternion.copy(_q); carpeta.translateZ(0.03); carpeta.rotateX(-0.12); }
   if (ramon.raiz.visible) { const h = manoW(ramon, 1); escoba.visible = true; escoba.position.copy(h).add(V3(0, -0.85, 0.0)); ramon.raiz.getWorldQuaternion(_q); escoba.quaternion.copy(_q); escoba.rotateZ(-0.1); escoba.rotateY(0.6); }
-  // la PTC-07 en la mano: Romina (Q2, hasta que la cuelga), Diego (Q2s desde que la saca, Q3, Q4)
+  // la PTC-07 en la mano: Romina (Q2, hasta que la cuelga), Diego (Q3, Q4)
   { let per = null;
     if ((pa === "Q2" || pa === "Q2i") && t < T.cuelga) per = romina;
     else if (lug === "pt" && !p1) per = diego;
@@ -1353,7 +1353,7 @@ function renderAt(tIn) {
   // ---- cámara ----
   if (pl[2]) ponerCam(catmull(pl[2], t), t);
   if (pa === "P1") ponerCam(catmull([[0, ...C_P1(0)], [T.d1, ...C_P1(0.5)], [T.p2, ...C_P1b(1)]], t), t);
-  if (portada) ponerCam([PTX - 0.32, 1.95, 4.3, PTX - 0.22, 1.05, 0.6, 44], t, true);
+  if (portada) ponerCam([PTX - 0.5, 1.72, 5.25, PTX - 0.48, 0.94, 0.6, 44], t, true);   // (ronda 1) los tres en la mitad de arriba, el texto de la portada abajo
   const ins = (obj, centro, alto, llena, fov, t0, t1, empuje = 0.12, dy = 0) => {
     obj.updateMatrixWorld(true);
     const { v, up } = vistaPantalla(obj, centro, V3(0, 0, 1), alto, llena, fov, dy);
