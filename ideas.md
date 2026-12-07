@@ -310,6 +310,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-07T03:10 -->
+- 07-12 · `inmobiliaria-llave` · **Inmobiliarias** · Sistema a medida de llaves y visitas (cada llave con su QR: al sacarla del tablero queda quién la tiene y para qué visita; la agenda avisa si la llave ya está comprometida; panel "Dónde está cada llave") · Línea "ANTES QUE TODO": el corredor llega a la visita con los interesados y la llave la tiene otro en la otra punta de la ciudad · Cierre "Comentá LLAVES" · (reservado)
+- 07-12 · `contable-honorarios` · **Estudios contables** · Automatización de cobro de honorarios (el día 1 a cada cliente le llega su honorario con link de pago, queda marcado pagado solo, recordatorio amable a los que faltan; panel "Cobrados") · Línea "ANTES QUE TODO": día 10, la contadora frente al homebanking con transferencias sin nombre y persiguiendo honorarios por WhatsApp · Cierre "Comentá HONORARIOS" · (reservado)
 
 
 
