@@ -32,7 +32,7 @@ otras (y en una toma de control que dice "deseo") cae a -40 dB enseguida. **Hay 
 - El rótulo "Los suyos: ni idea" queda en P2w (no encima de P3, chocaba con el chip y el rótulo de noviembre).
 - El chat de P3 escribe y borra dos veces (2,0 s).
 
-## Tiempos (48,30 s; parte 2 + cierre 23,92 s = 50 %; desde P3c todo +0,15 s respecto de la lista, por a3 con atempo 1,06)
+## Tiempos de la entrega original (VIEJOS; los vigentes están en "Ronda 1 de revisión") (48,30 s; parte 2 + cierre 23,92 s = 50 %; desde P3c todo +0,15 s respecto de la lista, por a3 con atempo 1,06)
 P1 0 · P1c 1,93 (a1 2,01) · P1d 4,75 (m3 4,85) · P2 6,29 (se congela, gira la cabeza 6,74; el monitor gira 6,84; la cámara
 entra 6,99-7,59; a2 6,97; rojos 8,45) · P2m 9,31 (m4 9,39) · P2w 11,73 · P3 12,35 · P3i 12,95 (envía 14,93) · P3w 15,35 (l1
 15,55) · P3a 16,42 (a3 16,5) · P3c 18,67 (m5 18,89) · P3e 20,06 · cartel 21,93-24,23 · Q1 24,23 · Q1i 24,98 (Pagar 26,03,
@@ -61,3 +61,48 @@ Pagado 26,25, Recibo 26,65) · Q1m 27,23 (m6) · Q2 28,45 · Q3 31,45 (Héctor p
 - Q3b: la cadenita de la lámpara no se ve (la lámpara queda detrás del monitor en ese encuadre); la luz se apaga igual, sin SFX.
 - Sin el saco de Adriana en Q3b (el plan lo permitía omitir).
 - El Marcelo de la panadería mira hacia abajo a la izquierda (al celular y al bollo, que están juntos).
+
+## Ronda 1 de revisión (07-12, otro constructor)
+Todo sigue saliendo de `node gen.mjs` + `assets/tres.js`. Vista rápida con ajustes: `X='{"__ldz":-0.6}' flock /tmp/hyperframes.lock node prev.mjs "t|cam;t|cam" renders/prev/x`
+(prev.mjs ahora acepta X = JSON de globales `__x` de tres.js; FULL=1 no achica).
+
+**Tiempos vigentes (47,40 s; parte 1 0-21,39 · cartel 21,39-23,69 · parte 2 + cierre 23,71 s = 50,0 %):**
+P1 0 (m1 0,10) · P1c 1,88 (a1 1,96) · P1d 4,70 (m3 4,80) · P2 6,24 (Adriana congelada; a2 6,80; CORTE al monitor 7,09; rojos 8,28;
+rótulo 8,36) · P2m 8,99 (m4 9,07) · P2w 11,04-12,24 (rótulo "Los suyos: ni idea" 1,2 s) · P3 12,24 · P3i 12,79 (envía 14,77) · P3w 15,02
+(l1 15,17) · P3a 16,04 (a3 16,12) · vibra 18,38 · P3c 18,44 (m5 18,70) · P3e 19,87 · cartel 21,39-23,69 · Q1 23,69 · Q1i 24,44 (Pagar
+25,69, Pagado 25,91, Recibo 26,31) · Q1m 26,89 (m6 27,01) · Q2 28,19 · Q3 31,19 (Héctor paga 33,24) · Q3b 33,94 (l1b 34,39) · **Q3a 35,26**
+(a4 35,36; cadenita 36,61) · Q4 38,17 (m3b 38,32) · Q4c 39,80 · Q4m 41,63 · a6 44,00 (J-cut) · C 44,20 (tarjeta 44,40; línea chica 45,90).
+
+**Arte:**
+- Cortes limpios: las poses de Adriana ("Le deseé…") y de Lucas (levanta la vista) cambian en T.p3a, el mismo cuadro del corte; en Q3b
+  Lucas interpola. s00 (título + chip) dura hasta T.p1c y corta seco (sin fundido que cruce el corte).
+- De noche Adriana gira la silla a cámara (GN 0,85), menos cabeza gacha y ojos más abiertos; CAM_N/NW/NA/NE nuevas. Lucas parado espera
+  FUERA de cuadro en P3 (x -1,25, z 1,25) y en P3w/Q3b se ve entero (cámara más lejos, x 3,3). El monitor de Adriana vuelve a ry0 de
+  noche y el día 9 a la tarde (asomaba cortado con texto a medias).
+- P2: ya no viaja la cámara al monitor (pasaba pegada a las cabezas): Adriana congelada (CAM_P2 más de frente, gira menos la cabeza) y
+  CORTE al inserto con push-in (P2_CORTE 0,85).
+- P2w: 1,2 s; el rótulo va arriba de Adriana con la cola a ella. P1c/Q4c: CAM_A más al costado (Adriana entera, Marcelo apenas en el borde).
+- P3c: celular al 78 % del alto, el audio es una burbuja recibida en el chat (0:03, "en línea", sin "grabando audio…"; el chat se corre y
+  quedan los mensajes de hoy), y lo que dice va en un globo (GL.m5) debajo. AUD (la tarjeta "Marcelo · audio") queda solo en P3e.
+- Panel: fila del recordatorio más baja (entra entera), nombres hasta 600 px y píldora 46 px (no chocan), Héctor "07/12" y "Faltan 18" al
+  pagar; el recordatorio a Héctor tiene un VELO navy detrás (72 %); Q3 arranca sin el salto de 6 %; Q2 entra desde 1,3 (no 1,5).
+- Q3a (nuevo): corte a Adriana de 3/4 a cámara cuando dice "Sí." (CAM_QA, fov 26).
+- Lucas y su escritorio corridos 0,6 m a -z (LDZ): en los generales asoma sobre el monitor, ya no pegado a la cabeza de Marcelo.
+- Almanaque: sin días de la semana ni números (solo mes y grilla), en z 1,25 (entero en los generales, fuera de los planos de noche/Q3b).
+- Panadería: CAM_PAN nueva (celular entero), frente del mostrador con azulejos y guarda verde, cartel más chico a la derecha del chip;
+  Q1m en contrapicado (se le ve la cara) y SIN el cartel (quedaba detrás de la burbuja). Q1i: celular al 70 % más abajo, el rótulo arriba
+  sin tapar la cabecera, barra "Mensaje" abajo.
+- Cartel "Un cobro automático más tarde…": más grande y centrado (top 690). Chip de Q3b: "Día 9, 18:00.".
+- Portada: fondo nuevo (ver "nota" de portada.json), sin Lucas, "separacion" 34.
+
+**Sonido:**
+- a4 = 11-adriana-b (comprimir 0,26 + atempo 1,05; 2,29 s) y m4 con atempo 1,06 (procesar.sh). NO se generaron tomas nuevas: en es-UY el
+  revisor oía "le dice" en 11-b; hay que escucharla.
+- J-cut del cierre (3,2 s). Vibración antes (18,38, techo -34) y m5 0,32 s después. interruptor.wav en la cadenita (36,61, techo -40).
+- Q2+Q3 (sin voz): no se acortaron (rompía el 50 %); la música sube ahí solo +0,8 dB (`sube` en gen.mjs, SUBE=0,1): con más pasaba el
+  techo de -31 (con SUBE 0,3 daba -30,0). Q1i +0,2 s y Q3a +0,2 s para sostener el 50 %.
+- Dings +3 dB, pasos, teclas y whooshes de corte +6 dB.
+- Medido: -14,0 LUFS, pico -4,5 dBFS, voz−resto mínimo +11,5 LU, máximo sin voz -31,1.
+
+**Pendiente / flojo:** Lucas en P1d asoma justo arriba del monitor (cabeza apoyada en el borde); en Q3a el rótulo "Cobrados 58 de 60"
+queda pegado al mentón de Adriana; la portada tiene a los dos enteros pero chicos (la escena ocupa todo el ancho).

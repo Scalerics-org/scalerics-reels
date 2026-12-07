@@ -6,11 +6,12 @@
  "acento": "#5ce611",
  "sello_color": "#5ce611",
  "zoom": 1.0,
- "foco": "30%",
+ "foco": "22%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "fondo_limpio: VER=portada LIMPIO=1 (cámara propia del general, Adriana congelada con la sonrisa después de \"¿Y a vos cuánto te debo?\", t 6,4), sin título, burbujas ni logo.",
+ "nota": "fondo_limpio (r1): VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs; ./snap.sh \"6.4\" port; copiar el frame a portada-src/fondo-limpio.png; después node gen.mjs normal. Cámara propia [4.0,1.7,1.5 → 0,0.72,1.04, fov 46]: Marcelo y Adriana enteros (congelada con la sonrisa después de \"¿Y a vos cuánto te debo?\"), sin Lucas, sin título, burbujas ni logo.",
  "escala_grande": 0.86,
- "sello_top": "330px"
+ "sello_top": "330px",
+ "separacion": 34
 }

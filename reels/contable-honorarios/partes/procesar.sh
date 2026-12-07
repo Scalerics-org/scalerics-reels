@@ -12,12 +12,12 @@ v ${A1:-02-adriana-a} a1 "atempo=1.08" 0.2              # Adriana (Autonoe) "IVA
 v ${M2:-03-marcelo-b} m2                         # "¡Qué crack!"
 v ${M3:-04-marcelo-e} m3                         # "¿Y a vos cuánto te debo?" (P1 y Q4)
 v ${A2:-05-adriana-c} a2                         # "¿Me pagaste noviembre?"
-v ${M4:-06-marcelo-b} m4 anull 0.28              # "No sé. Vos sos la contadora."
+v ${M4:-06-marcelo-b} m4 "atempo=1.06" 0.28              # "No sé. Vos sos la contadora."
 v ${L1:-07-lucas-b}   l1                         # Lucas (Sadaltager) "¿Le cobraste?" (P3 y Q3)
 v ${A3:-08-adriana-e} a3 "atempo=1.06" 0.12      # "Le deseé buen fin de semana."
 v ${M5:-09-marcelo-b} m5 "atempo=1.05,$ALT" 0.25            # audio: "¡Igualmente, Adri! Che, una consultita…"
 v ${M6:-10-marcelo-b} m6                         # "Ahí va, Adri."
-v ${A4:-11-adriana-a} a4 "atempo=1.05" 0.26      # "Sí. Y le deseé buen fin de semana."
+v ${A4:-11-adriana-b} a4 "atempo=1.05" 0.26      # "Sí. Y le deseé buen fin de semana." (r1: 11-b; con 11-a el STT oía "deseo"; 11-b da "desee" en es-ES)
 v ${A5:-12-adriana-b} a5 anull 0.22              # "Nada. Pagaste el día uno."
 v ${M7:-13-marcelo-b} m7 anull 0.26              # "Claro. Vos sos la contadora."
 v ${A6:-14-adriana-c} a6                         # "Comentá honorarios y te mando cómo funciona para tu estudio."
