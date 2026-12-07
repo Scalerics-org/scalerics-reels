@@ -107,3 +107,9 @@ Mezcla: -14,0 LUFS, pico -5,8, voz − resto mín. +10,6 LU, máximo sin voz -31
 - Portada: en VER=portada los tres se juntan (overrides en las poses) y Ana va de 3/4; cámara nueva.
 - Sonido: segundo tintineo en el inserto (q3i + 0,44, techo -34); stinger en P1 - 0,22.
 
+
+## Render final (después de la ronda 2; ronda 3 de revisión pendiente)
+`check`: 0 errores. Render (SwiftShader, --workers 2, con otro render en la máquina): 10 min 31 s (captura 10 min 20 s).
+`renders/inmobiliaria-llave-final.mp4`: 46,20 s, 1080x1920, 30 fps (1386 cuadros), H.264 ~4,4 Mbps. Audio: -14,1 LUFS
+integrado, pico real -4,7 dBTP, LRA 6,9 LU, loudnorm lineal, sin clipping. Hoja de cuadros y cuadros 0 / cartel / panel /
+último mirados: sin negros, vacíos ni textos cortados. portada.png sin cambios (cumple).
