@@ -13,8 +13,9 @@ Sin datos de afuera. Todo es del caso inventado, y las cuentas cierran entre sí
   día. Panel del lunes: Lun 6/6 · Mar 6/6 · Mié 6/6 · Jue 5/6 · Vie 6/6. El miércoles Daniel toma el último lugar del
   jueves 10:30 ("1 lugar") y el jueves queda 6/6. Viernes: 6 de 6. Lunes 8:00: 2 de 2 (Walter y Graciela); "los otros
   siete" (9 − 2) tienen turno en otros días u horas.
-- Matrículas SBC 4127 (Walter, la de la serie), SAF 2290 (Daniel) y SCD 7315 (el sedán del viernes): inventadas, formato
-  uruguayo genérico, sin escudo. "Mecánica Óscar" es inventado.
+- Matrículas SBC 4127 (Walter, la de la serie), SAF 2290 (Daniel), SAB 7702 (Graciela), SCD 7315 (el sedán del elevador
+  en la parte 2), SBA 5518 (el auto en caballetes), SDA 6182 (el que espera en la vereda) y las de la fila (SCA 1185,
+  SAD 4410, SBE 9031, SAC 6623, SBF 3057, SAA 8146): inventadas, formato uruguayo genérico, sin escudo. "Mecánica Óscar" es inventado.
 
 **Ninguna afirmación general.** No se dice cuántos talleres tienen este problema, cuánto pierden, ni que los lunes sean
 los días más cargados en general: es lo que pasa en este taller porque el dueño dijo "traelo el lunes" a todos. No se usó
@@ -37,7 +38,14 @@ cobro anticipado, lista de espera, ni que sea un agente de IA (nadie conversa co
 `reels/estetica-turnos/assets/voice/narrador.wav`, "Una agenda online más tarde."). Textos en `partes/NN-<personaje>.txt`
 (los arma el constructor; lista en `plan.md`).
 
-## Música y efectos
-A completar en la etapa 2 con lo que se use. La base es la de `reels/taller-filtro/fuentes.md` (pizzicato de younoise,
-BigSoundBank, Kenney, Freesound, todos CC0, copiados de otros reels del repo). Nuevos que hagan falta (la cortina
-metálica que sube, el celular que suena), reales y CC0, con autor, sitio y licencia anotados acá; nunca sintetizados.
+## Música y efectos (usados)
+Todos son grabaciones reales con licencia libre; nada sintetizado con ffmpeg.
+- **Nuevo en este reel:** `sfx/bsb-cortina.wav` (la cortina metálica del portón que sube; tramo 5,0-5,95 s): "Manual roller
+  shutter, opening out #1" (#2470), BigSoundBank, CC0 1.0, https://bigsoundbank.com/manual-roller-shutter-opening-out-1-s2470.html
+- Copiados de otros reels del repo (allí está su crédito):
+  - `sfx/bsb-ring.wav` (el celular de Óscar que suena en el banco): "Phone Ring #5" (#0375), BigSoundBank, CC0 1.0, https://bigsoundbank.com/phone-ring-5-s0375.html (de reels/contable-honorarios).
+  - `sfx/bsb-fibron.wav` (el décimo palito en la pizarra): "Whiteboard marker" (#0807), BigSoundBank, CC0 1.0, https://bigsoundbank.com/whiteboard-marker-s0807.html (de reels/dist-descuento).
+  - `sfx/bsb-rueditas.wav` (la camilla con rueditas): "Trash can rolling on a road #1" (#1287), BigSoundBank, CC0 1.0, https://bigsoundbank.com/trash-can-rolling-on-a-road-1-s1287.html (de reels/dist-armado y taller-esta-pronto).
+  - Del proyecto de taller-filtro (créditos en `reels/taller-filtro/fuentes.md`): `bgm/pizzicato*.wav` (younoise, Freesound, CC0), `calle-tramo.wav`, `stinger.wav`, `cero.mp3` (Freesound, CC0), `bocina.wav`, `bsb-neumatica.wav`, `auto-pasa.wav`, `llaves.wav` (BigSoundBank, CC0), `k-tick-1.wav`, `k-metal-click.wav`, `k-plastico.wav` (Kenney, CC0), `sorbo.wav`, `vibra.wav`, y la biblioteca de HyperFrames (`whoosh`, `whoosh-short`, `pop`, `notification`, `click-soft`, `glitch-1`).
+- Voces: Gemini TTS (`herramientas/voz.mjs`): Charon, Umbriel, Puck, Gacrux, Schedar; el cartel reusa la toma de
+  Rasalgethi de `reels/estetica-turnos/assets/voice/narrador.wav`.

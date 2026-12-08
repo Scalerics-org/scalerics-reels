@@ -1,5 +1,13 @@
 # taller-el-lunes · plan · TALLERES MECÁNICOS, dolor + solución (3D real), ~43,6 s (estimado)
 
+> **Estado (constructor, etapa 2, 08-12):** ~51,8 s (parte 1 0-23,33 · cartel 23,33-25,52 · parte 2 25,52-48,35 · cierre
+> 48,35-51,8; parte 2 + cierre 26,3 s = 51 %). Cortes y cambios respecto del plan: sin "Lunes, seis. Viernes, seis." (el
+> panel lo dice); sin el plano de Graciela a las 13:00 (Graciela espera en las cubiertas a las 17:00, P3d); el "¡A mí
+> también!" de Graciela y el "¡Y a mí!" de Daniel van en el plano de afuera (P1f), al lado de sus autos y no asomados por la
+> ventanilla; P4 en tres planos (general vacío con la camilla · Óscar en el banco atiende · primer plano); Q5 igual (general
+> lleno · banco · Maxi sentado en la camilla, fuera del auto); la pizarra no aparece en la parte 2; el auto en caballetes y
+> el que espera en la vereda solo en Q3/Q5. Ver NOTAS-constructor.md.
+
 **De qué trata.** Lunes 8:00, "Mecánica Óscar". Maxi sube la cortina del portón y en la vereda hay **nueve autos en fila
 hasta la esquina**, para un solo elevador. Walter, adelante, con la llave en alto: **"¡Óscar! Me dijiste el lunes."** /
 **"Y es lunes, Walter."** / Graciela: **"¡A mí también!"** / Daniel: **"¡Y a mí!"** (y cinco "¡Y a mí!" mudos que se

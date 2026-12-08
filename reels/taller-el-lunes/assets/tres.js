@@ -782,8 +782,8 @@ function dibujarLink(t) {
   franja(722, "8:00", "Completo", false); franja(824, "10:30", "1 lugar", true); franja(926, "14:00", "Completo", false);
   if (listo) {
     x.fillStyle = "#16243d"; rr(x, 20, 760, w - 40, 420, 30);
-    x.fillStyle = "#5ce611"; x.font = F(900, 62); x.textAlign = "left"; x.fillText("Turno reservado", 50, 840);
-    tick(x, 50 + x.measureText("Turno reservado").width + 20 + 32, 840, 32);
+    x.fillStyle = "#5ce611"; x.font = F(900, 52); x.textAlign = "left"; x.fillText("Turno reservado", 44, 840);
+    tick(x, 44 + x.measureText("Turno reservado").width + 46, 840, 30);
     x.fillStyle = "#efeee5"; x.font = F(900, 64); x.fillText("Jueves 10:30", 50, 950);
     x.font = F(800, 46); x.fillText("SAF 2290 · Frenos", 50, 1040);
     x.fillStyle = "#c9d3df"; x.font = F(700, 38); x.fillText("Te avisamos el día antes", 50, 1120);
@@ -903,18 +903,18 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 const CAM_P1a = [1.45, 1.05, 0.55, 1.55, 1.3, -5.6, 56], CAM_P1b = [1.45, 1.07, 0.2, 1.5, 1.32, -5.6, 55];
 const CAM_P1F = [-1.0, 3.4, ZF - 7.4, 12, 0.4, ZF - 2.6, 46];
 const CAM_P4 = [0.6, 1.8, 3.9, -1.3, 1.4, -3.2, 58];
-const CAM_OSCP = [0.62, 1.38, ZF - 1.0, 0.35, 1.3, ZF + 1.45, 40];
+const CAM_OSCP = [0.95, 1.38, ZF - 0.95, 0.7, 1.3, ZF + 1.6, 40];
 const CAM_MAXP = [1.85, 1.5, ZF + 2.55, MAX_P.x + 0.05, 1.45, MAX_P.z, 44];
 const CAM_GEN = [2.6, 2.0, 4.2, -1.7, 1.7, -3.2, 58];
-const CAM_TIRES = [3.05, 1.3, 0.3, 5.6, 1.5, -4.6, 50];
+const CAM_TIRES = [3.6, 1.3, 0.5, 5.25, 1.5, -4.6, 50];
 const CAM_DANIN = [1.55, 1.4, ZF + 3.9, 2.2, 1.3, ZF + 0.8, 44];
 const CAM_OSCB = [2.48, 1.38, 2.35, 2.55, 1.42, 0.42, 38];
 const CAM_BANCO = [2.25, 1.55, 3.0, 2.55, 1.28, 0.42, 42];
 const CAM_PIZ = [PIZ.x, PIZ.y, ZF + 2.75, PIZ.x, PIZ.y, ZF + 0.12, 44];
 const CAM_Q1F = CAM_P1F;
-const CAM_DAN = [60.25, 1.5, 1.75, 60.0, 1.32, -0.05, 42];
+const CAM_DAN = [60.2, 1.42, 2.5, 60.0, 1.22, -0.05, 42];
 const CAM_Q5M = [0.5, 1.05, 4.5, 0.95, 0.8, 1.5, 46];
-const CAM_C = [-0.25, 1.42, 1.35, -0.85, 1.32, -1.75, 46];
+const CAM_C = [-0.25, 1.3, 1.6, -0.8, 1.02, -1.75, 46];
 const PLANOS = [
   ["P1", 0, [[0, ...CAM_P1a], [T.p1f, ...CAM_P1b]]],
   ["P1f", T.p1f, [[T.p1f, ...CAM_P1F], [T.p2, ...L(CAM_P1F, [-0.8, 3.3, ZF - 7.2, 12, 0.45, ZF - 2.6, 44], 1)]]],
@@ -1142,7 +1142,7 @@ function renderAt(tIn) {
   if (pl[2] && !PORT) { ponerCam(camPre, t); camera.updateMatrixWorld(true); }
   if (PORT) { ponerCam(CAM_PORTADA, t, true); camera.updateMatrixWorld(true); }
   ponerLuz(pa === "P4" || pa === "P4b" || pa === "P4o" ? "viernes" : pa === "P3d" ? "tarde" : "");
-  SET.userData.cartelIn.visible = true; SET.userData.cartelAf.visible = true;
+  SET.userData.cartelIn.visible = false; SET.userData.cartelAf.visible = true;   // el de adentro quedaba cortado arriba en casi todos los planos
   ponerCortina(cortinaU(tt));
   // ---- la calle: la fila de autos según el momento ----
   if (!parte2) {
@@ -1194,7 +1194,7 @@ function renderAt(tIn) {
     mate.visible = termo.visible = true; oscar.raiz.updateMatrixWorld(true);
     mate.position.copy(oscar.brazos[0].mano.localToWorld(V3(0, 0.0, 0.02))); mate.position.y -= 0.07; mate.rotation.set(0, 0.6, 0);
     const vierte = eio(sg(tt, T.p5o + 0.05, T.p5o + 0.4)) * (1 - eio(sg(tt, T.o11 + 0.9, T.o11 + 1.3)));
-    termo.position.copy(oscar.brazos[1].mano.localToWorld(V3(0, -0.06, 0.02))); termo.position.y -= 0.12; termo.rotation.set(0, 0, -1.25 * vierte); termo.position.x += 0.06 * vierte;
+    termo.position.copy(oscar.brazos[1].mano.localToWorld(V3(0, -0.06, 0.02))); termo.position.y -= 0.12; termo.rotation.set(0, 0, -0.85 * vierte); termo.position.y += 0.08 * vierte;
   }
   if (!oscar.raiz.visible && ["P4", "Q3", "Q5"].includes(pa)) { celO.visible = true; celO.position.copy(CEL_BANCO); celO.rotation.set(-Math.PI / 2, 0, 0.4); }
   // el celular de Daniel (en la izquierda, Q3d) y el inserto (Q3p, Q4)
@@ -1227,13 +1227,13 @@ function renderAt(tIn) {
   if (!(pa === "Q5m")) llaveM.visible = false;
   // ---- cámara de los insertos ----
   if (pa === "Q2") {
-    tabletO.visible = true; tabletO.position.set(MAX_F.x - 0.3, 1.3, MAX_F.z + 0.5); tabletO.rotation.set(-0.25, 0.15, 0, "YXZ");
+    tabletO.visible = true; tabletO.position.set(0.0, 1.3, 0.6); tabletO.rotation.set(-0.25, 0.15, 0, "YXZ");
     dibujarSemana(t);
     camPantalla(tabletO, V3(0, 0, 0.0075), V3(0, 0, 1), 0.33, 0.68, 40, t, 0.05 * (1 - eo(sg(t, pl[1], pl[1] + 0.5))));
   }
   if (pa === "Q3p" || pa === "Q4") {
     celD.updateMatrixWorld(true);
-    camPantalla(celD, V3(0, 0, 0.0075), V3(0, 0, 1), 0.172 * 1.15, 0.62, 40, t, 0.03 * (1 - eo(sg(t, pl[1], pl[1] + 0.5))));
+    camPantalla(celD, V3(0, 0, 0.0075), V3(0, 0, 1), 0.172 * 1.15, 0.6, 40, t, 0.03 * (1 - eo(sg(t, pl[1], pl[1] + 0.5))));
     const [t0, t1, y] = pa === "Q3p" ? [T.tap1 - 0.35, T.tap1, (608 - 824 - 46) / 1215] : [T.tap2 - 0.35, T.tap2, (608 - 802) / 1215];
     const u = eio(sg(t, t0, t1)), sal = eio(sg(t, t1 + 0.2, t1 + 0.5));
     if (u > 0 && sal < 1) {
@@ -1277,7 +1277,7 @@ function renderAt(tIn) {
     if (pa === "Q1") { if (t < T.o13 - 0.02) habla("w12", walter, T.w12, 110, false, 560); else habla("o13", oscar, T.o13, 100, false, 560); rot("q1", T.rotQ1, 1660); }
     if (pa === "P1f") {
       if (t < T.d4 - 0.02) habla("g3", graciela, T.g3, 90, false, 260); else habla("d4", daniel, T.d4, 90, false, 260);
-      T.yami.forEach((ty, i) => { if (t >= ty - 0.02) { const a = FILA[4 + i]; a.updateMatrixWorld(true); const [x, y] = enPantalla(a.localToWorld(V3(0, 1.35, 0))); ponerGlobo(YAMI[i], 150 + i * 195, 560 + (i % 2) * 110, ent(ty - 0.02), [x, y], 2); } });
+      T.yami.forEach((ty, i) => { if (t >= ty - 0.02) { const a = FILA[4 + i]; a.updateMatrixWorld(true); const [x, y] = enPantalla(a.localToWorld(V3(0, 1.35, 0))); ponerGlobo(YAMI[i], 150 + i * 195, 545 + (i % 2) * 135, ent(ty - 0.02), [x, y], 2); } });
       rot("nueve", T.rot9, 1560);
     }
     if (pa === "P2") habla("o5", oscar, T.o5, 100, false, 250);
@@ -1294,8 +1294,8 @@ function renderAt(tIn) {
     if (pa === "Q2o") { if (t >= T.o17 - 0.04) fija(GL.o17, ent(T.o17 - 0.04), 540, 560, enPantalla(bocaW(oscar))); }
     if (pa === "Q3") habla("o18", oscar, T.o18, 110, true, 250);
     if (pa === "Q3d" && t < T.o18 + LEN.o18 + 0.1) { const [g, e] = fase("o18", T.o18); techo(g, e); }
-    if (pa === "Q3p") { if (t >= T.d19 - 0.04) { const [g, e] = fase("d19", T.d19); techo(g, e); } rot("q3", T.rotQ3, 1690); }
-    if (pa === "Q4") rot("q4", T.rotQ4, 1690);
+    if (pa === "Q3p") { if (t >= T.d19 - 0.04) { const [g, e] = fase("d19", T.d19); fija(g, e, 540, 1800, null); } rot("q3", T.rotQ3, 300); }
+    if (pa === "Q4") rot("q4", T.rotQ4, 300);
     if (pa === "Q5") rot("q5", T.rotQ5, 1640);
     if (pa === "Q5b") { if (t >= T.o8b - 0.04) { const [g, e] = fase("o8b", T.o8b); hablar(g, oscar, e, 1, -60, 250, 1860, 110); } }
     if (pa === "Q5m") habla("m20", maxi, T.m20, 120, false, 250);

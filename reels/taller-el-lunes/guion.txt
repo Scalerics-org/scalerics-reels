@@ -32,7 +32,7 @@ WALTER: ¡Óscar! Tengo turno a las ocho.
 MAXI: ¿Y los otros siete?
 ÓSCAR: En su día.
 [25,8-29,4 · Q2 · zambullida a la tablet del banco, ≥ 70 % del cuadro: panel "Turnos de la semana" · franjas 8:00 · 10:30 · 14:00 · cupo: 2 autos por franja · cinco columnas parejas que se llenan en verde: Lun 6/6 · Mar 6/6 · Mié 6/6 · Jue 5/6 · Vie 6/6 · rótulo: "Vos decidís cuántos entran por franja"]
-MAXI: Lunes, seis. Viernes, seis.
+[MAXI: "Lunes, seis. Viernes, seis." · cortada por duración (plan.md lo preveía): el panel lo dice en la franja de abajo, "Lunes 6 · Viernes 6"]
 ÓSCAR: El lunes ya no es largo.
 [29,4-34,0 · Q3 · chip "Miércoles, 17:00." · el encuadre de P4 pero con el taller trabajando: un auto en el elevador, otro esperando adentro · suena el celular de Óscar en el banco; atiende y, por costumbre, arranca]
 ÓSCAR: Traelo el lu… Te mando el link y elegís.
