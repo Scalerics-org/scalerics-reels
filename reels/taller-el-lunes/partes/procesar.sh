@@ -14,18 +14,18 @@ v() {
   fc+="[0]atrim=$prev,asetpts=PTS-STARTPTS$([ $n -gt 0 ] && echo ",afade=t=in:st=0:d=0.02")[pf];${cat}[pf]concat=n=$((2*n+1)):v=0:a=1,atempo=$at"
   ffmpeg -loglevel error -y -i $in -filter_complex "$fc" -ar 48000 -ac 1 $out
 }
-v ${W1:-01-walter-c}    w1  1.05                       # Walter "¡Óscar! Me dijiste el lunes."
+v ${W1:-01-walter-c}    w1  1.1                        # Walter "¡Óscar! Me dijiste el lunes."
 v ${O2:-02-oscar-a}     o2  1.0                        # Óscar "Y es lunes, Walter."
 v ${G3:-03-graciela-b}  g3  1.0                        # Graciela "¡A mí también!"
 v ${D4:-04-daniel-c}    d4  1.0                        # Daniel "¡Y a mí!"
-v ${O5:-05-oscar-c}     o5  1.08                       # Óscar "Maxi, ¿a cuántos les dije el lunes?"
+v ${O5:-05-oscar-c}     o5  1.12                       # Óscar "Maxi, ¿a cuántos les dije el lunes?"
 v ${M6:-06-maxi-b}      m6  1.0                        # Maxi "A todos."
-v ${D7:-07-daniel-b}    d7  1.05 0.822:1.008:0.15      # Daniel "Óscar, me voy. Tengo que trabajar."
-v ${O8:-08-oscar-b}     o8  1.05 0.395:0.754:0.22      # Óscar "¿Hoy? Uh, imposible. Estoy tapado." (se reusa en Q5)
+v ${D7:-07-daniel-b}    d7  1.1  0.822:1.008:0.15      # Daniel "Óscar, me voy. Tengo que trabajar."
+v ${O8:-08-oscar-b}     o8  1.1  0.395:0.754:0.22      # Óscar "¿Hoy? Uh, imposible. Estoy tapado." (se reusa en Q5)
 v ${O9:-09-oscar-c}     o9  1.0                        # Óscar "Traelo el lunes." (EL remate: sin acelerar)
 v ${M10:-10-maxi-a}     m10 1.05                       # Maxi "Van diez, jefe."
-v ${O11:-11-oscar-c}    o11 1.05 0.742:1.019:0.2       # Óscar "Tranquilo. El lunes es largo."
-v ${W12:-12-walter-c}   w12 1.08                       # Walter "¡Óscar! Tengo turno a las ocho."
+v ${O11:-11-oscar-c}    o11 1.1  0.742:1.019:0.2       # Óscar "Tranquilo. El lunes es largo."
+v ${W12:-12-walter-c}   w12 1.15                       # Walter "¡Óscar! Tengo turno a las ocho."
 v ${O13:-13-oscar-b}    o13 1.0                        # Óscar "Y son las ocho, Walter."
 v ${M14:-14-maxi-c}     m14 1.0                        # Maxi "¿Y los otros siete?"
 v ${O15:-15-oscar-c}    o15 1.0                        # Óscar "En su día."
