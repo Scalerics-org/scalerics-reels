@@ -51,7 +51,7 @@ T.p2m = r2(fin("n2") + 0.18); T.r3 = r2(T.p2m + 0.08); T.gira = r2(T.r3 + 0.15);
 // P2n · Nico, pausa y el remate: "Ah. En tu compu. Ahí no vendo."
 T.p2n = r2(fin("r3") + 0.12); T.n3 = r2(T.p2n + 0.65);
 // P3i · inserto de la calculadora: el papel imprime la cuenta · "Veinticuatro pesos por caja."
-T.p3i = r2(fin("n3") + 0.45); T.imp = r2(T.p3i + 0.05); T.r4 = r2(T.p3i + 0.55);
+T.p3i = r2(fin("n3") + 0.45); T.imp = r2(T.p3i - 0.45); T.r4 = r2(T.p3i + 0.55);
 // P3 · Rubén sentado: "Dos semanas laburando para el proveedor." · rótulo $ 318.000
 T.p3 = r2(T.r4 + CORTE.r4 - 0.08); T.rotPlata = r2(T.p3 + 0.1);
 // P4 · vibra: partida, arriba Héctor en la vereda; abajo Rubén con el mate · remate del remate
@@ -158,7 +158,7 @@ const CHIP = `
 const CHIPS = [
   ["s01-chip", 0, T.p1f, "15 de noviembre, 9:00.", 990],
   ["s04-chip", T.q1, T.q1i, "1 de noviembre, 8:00.", 96],
-  ["s13-chip", T.q4, T.r2b, "15 de noviembre, 9:00.", 990],
+  ["s13-chip", T.q4, T.n5 - 0.05, "15 de noviembre, 9:00.", 990],
 ];
 for (const [id, ini0, fin0, txt, top] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
@@ -309,8 +309,8 @@ voz("r3", T.r3, -1);
 deposito(T.p2n, T.p3i, -47);
 voz("n3", T.n3, 0);
 // P3i: la calculadora imprime; P3: Rubén
-s("sfx/bsb-calculadora.wav", T.imp - 0.1, 0, { desde: 0.2, dur: 1.4, fi: 0.03, fin: 0.2, techo: -41 });
-s("sfx/bsb-calc-impresora.wav", T.imp + 0.25, 0, { dur: 1.5, fin: 0.25, techo: -40 });
+s("sfx/bsb-calculadora.wav", T.p3i - 0.04, 0, { desde: 0.2, dur: 1.2, fi: 0.03, fin: 0.2, techo: -41 });
+s("sfx/bsb-calc-impresora.wav", T.p3i + 0.1, 0, { dur: 1.5, fin: 0.25, techo: -40 });
 oficina(T.p3i, T.p4, -50);
 voz("r4", T.r4, -1);
 whoosh(T.p3 - 0.03, -48); s("sfx/glitch-1.mp3", T.rotPlata, 0, { techo: -44, dur: 0.22, fin: 0.06 }); pop(T.rotPlata + 0.02, -44);
