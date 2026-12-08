@@ -1,15 +1,14 @@
 {
- "t": 2.4,
+ "t": 5.9,
  "chica": "Lunes, 8:00.",
  "grande": "¿Todos el lunes?",
  "sello": "TALLERES",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
  "zoom": 1.0,
- "foco": "30%",
+ "foco": "25%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "PROVISIONAL (etapa 1). Fondo limpio a generar en la etapa 2 con cámara propia CAM_PORTADA en tres.js: P1 con la cortina ya arriba, la fila de nueve autos en la vereda hasta la esquina llenando la mitad de arriba, Walter en la puerta con la llave en alto y Graciela asomada por la ventanilla del segundo auto; sin título, chips, burbujas ni rótulos. Regenerar como en taller-filtro: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs <t> renders/prev/por && cp renders/prev/por/t-<t>.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs. Afinar t y sello_top con el render. Alternativa de grande: '¡Y a mí!'.",
- "sello_top": "1090px"
+ "nota": "Fondo limpio: VER=portada LIMPIO=1 (P1f con CAM_PORTADA en tres.js: la fila de autos hasta la esquina, Graciela saludando y Daniel al lado de su auto, sin burbujas ni rótulos). Regenerar: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 2.0 renders/prev/por && cp renders/prev/por/t-002.00.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs"
 }

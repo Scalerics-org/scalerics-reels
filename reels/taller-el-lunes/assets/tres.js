@@ -1106,7 +1106,7 @@ function poseMaxiCamilla(t, x, z, ry, inc, mira, cp) {
 }
 
 // ================= RENDER =================
-const CAM_PORTADA = [-0.9, 2.05, ZF - 6.6, 5.6, 1.05, ZF - 2.3, 46];
+const CAM_PORTADA = [-0.6, 2.7, ZF - 7.0, 12, -0.9, ZF - 2.6, 42];
 function cortinaU(t) {
   // P1: del cuadro 0 a medio subir hasta arriba del todo · Q1: lo mismo · el resto, arriba
   if (t < T.p1f) return lerp(0.45, 1, eio(sg(t, 0, 1.05)));
