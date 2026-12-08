@@ -1,0 +1,17 @@
+{
+ "t": 1.0,
+ "chica": "Día 15, 9:00.",
+ "grande": "¿Qué lista?",
+ "sello": "DISTRIBUIDORAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "sello_top": "318px",
+ "nota": "fondo_limpio: LIMPIO=1 SINAUDIO=1 VER=\"cam:0.72,1.62,1.05,0.26,1.08,-1.36,44\" node gen.mjs; ./snap.sh \"1.0\" port; copiar el cuadro a portada-src/fondo-limpio.png; después SINAUDIO=1 node gen.mjs normal. Con VER=cam la partida de P1 se apaga (una sola cámara): Rubén con la factura (+12 %) y la calculadora. (ronda 1: sin termo ni mate en el plano y sin las hojas del almanaque en modo VER; sello más abajo y 36 px entre chica y grande)",
+ "titulo_bottom": "290px",
+ "separacion": 36
+}
