@@ -54,3 +54,22 @@ máx -31,6 LUFS. SFX nuevo: la cortina metálica (BigSoundBank #2470, CC0).
   → tablet adentro del taller; Q3d cabeza de Daniel cortada → cámara más atrás; Q3p la burbuja de Daniel tapaba la cabecera
   del link y "Turno reservado ✓" se cortaba → burbuja abajo, rótulo arriba, texto más chico; C la tarjeta tapaba la boca de
   Óscar → cámara más baja (la cara arriba de la tarjeta); P3d Graciela cortada a la derecha → cámara corrida.
+
+## Ronda 1 (revisores de arte, sonido y guion)
+Duración 45,0 s (era 51,8): parte 1 0-20,28 · cartel 20,28-22,47 · parte 2 22,47-41,97 · cierre 41,97-45,0; parte 2 +
+cierre 22,5 s = 50,0 %. Recortes: sin Q1f ("¿Y los otros siete?" / "En su día."), sin P3d (17:00; "Pasan al martes: 3" va
+apilado debajo de "Se fueron sin atender: 2" en P3c), sin el plano de Daniel en la oficina (directo al link con la
+vibración), timbres y atenciones más cortos (P4, Q3, Q5), "¡A mí también!" pasa a burbuja muda (Daniel dice "¡Y a mí!" a
+la par), "¡Y a mí!" mudos cada 0,065 s, panel Q2 1,5 s, recordatorio con "Confirmo" a 0,7 s, cierre con la pausa
+"Comentá… LUNES" acortada, o5/o8/o11/d7 un poco más rápidas. La pausa de 0,56 s antes de "Traelo el lunes." no se tocó.
+Voces nuevas: o2 = toma 02-f ("Y ES lunes", el STT oye "y es lunes Walter"); m10 = toma 10-f ("van 10 jefe", "diez" 0,3 s);
+w1 y w12 recortadas desde 40 ms antes del ataque; o18 con el "lu" cortado a 0,15 s + pausa 0,3.
+Planos nuevos: Q1o (contraplano de Óscar en "Y son las ocho, Walter."), P5 con Maxi entero de 3/4 y el fibrón en la mano,
+Q5 general propio (abierto), Q5m desde arriba con Maxi acostado saliendo de abajo del auto en caballetes, la llave en la
+mano y la mancha chica en la frente. P3a con Óscar debajo del auto y Walter esperando. P4 con la camilla en cuadro desde
+el primer cuadro (y fuera de P4b). Cuadro 0 con la cortina más arriba, cámara baja con push-in lento, Walter y Graciela en
+Q1. Pizarra con los días en Lexend (LUN). Panel: jueves libre a las 10:30 y totales que cuentan. Link y recordatorio
+con celular más ancho y textos ≥ 44 px de lienzo; el recordatorio desde el primer cuadro. Rótulo "Tu cliente elige día y
+hora desde un link". Guías en "Autos en la puerta: 9" y "Viernes: 0 autos". Óscar sin perfiles 3/4 (P2, P4b, Q3, Q5b).
+Tarjeta de cierre: "Comentá" con la voz y LUNES con pop sobre la palabra; sin el sedán cortado. Portada: "Viernes, vacío." /
+"¡Traelo el lunes!" sobre Óscar con el celular.
