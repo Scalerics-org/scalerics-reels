@@ -1,0 +1,18 @@
+{
+ "t": 5.2,
+ "chica": "Día 10, 9:00.",
+ "grande": "¿Cuánto te debo?",
+ "sello": "CONTABLES",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "22%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "fondo_limpio (r2): VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs; ./snap.sh \"5.2\" port; copiar el frame a portada-src/fondo-limpio.png; después node gen.mjs normal. En modo portada (PORT en tres.js) los dos posan de 3/4 a cámara (Adriana congelada con la media sonrisa, Marcelo preguntando con el bizcocho, 18 cm más cerca), sin Lucas, sin lámpara ni almanaque. Cámara propia [3.95,1.55,1.2 → 0.05,0.86,0.93, fov 46].",
+ "escala_grande": 0.86,
+ "sello_top": "330px",
+ "separacion": 34,
+ "titulo_bottom": "372px"
+}
