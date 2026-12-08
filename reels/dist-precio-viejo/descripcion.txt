@@ -1,6 +1,6 @@
 Comentá LISTA y te mando cómo funciona para tu distribuidora.
 
-"¿A cuánto vendiste el aceite?" "A lista." ¿A cuál? El proveedor aumentó el día 1, tu Excel está al día, pero cada vendedor sigue con el PDF del mes pasado en el celular. Te enterás con la factura.
+"¿A cuánto vendiste el aceite?" "A lista." ¿A cuál? El proveedor aumentó el día 1, tu Excel está al día, pero cada vendedor sigue con el PDF del mes pasado en el celular. Te enterás cuando ya vendieron.
 Hacemos el sistema de lista de precios de tu distribuidora: cargás el aumento del proveedor una vez y el precio nuevo está al instante en el celular de cada vendedor y en el catálogo de cada cliente, con aviso de lo que quedó sin margen. Cada pedido sale con el precio del día.
 
 Agendá una videollamada gratis en scalerics.com (link en el perfil)

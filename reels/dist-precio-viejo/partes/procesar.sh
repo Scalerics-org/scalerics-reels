@@ -13,7 +13,7 @@ tal 03-ruben-b  r2                 # * Rubén "¿Qué lista?" (P1 y Q4)
 tal 04-nico-b   n2                 # Nico "La que me mandaste."
 tal 05-ruben-a  r3 "atempo=1.14"    # Rubén "Esa es la vieja. La nueva la tengo acá."
 tal 06-nico-c   n3 "atempo=1.04"   # Nico "Ah. En tu compu. Ahí no vendo." (remate)
-tal 07-ruben-b  r4 "atempo=1.14"    # Rubén "Veinticuatro pesos por caja. Dos semanas laburando para el proveedor."
+tal 07b-ruben-c r4 "atempo=1.06"   # (ronda 1) Rubén "Veinticuatro pesos por caja. Laburamos para el proveedor."
 tal 08-hector-a h1 "atempo=1.14"    # Héctor "Rubén, sos el único que no aumentó. Les pasé tu número a todos." (remate del remate)
 # ---- parte 2 ----
 tal 09-ruben-c  r5 "atempo=1.08"   # Rubén "Doce por ciento. Cargado."
@@ -24,7 +24,7 @@ tal 13-nico-b   n6                 # Nico "La única que hay."
 tal 14-hector-b h2 "atempo=1.1"   # Héctor "Rubén, subiste el aceite."
 tal 15-ruben-b  r6 "atempo=1.1"   # Rubén "El día uno. Como el proveedor."
 tal 16-hector-b h3                 # Héctor "Mandá igual."
-tal 17-ruben-c  r7 "atempo=1.1"   # Rubén "Comentá lista y te mando cómo funciona para tu distribuidora."
+tal 17b-ruben-a r7 "atempo=1.12"   # (ronda 1) Rubén "Comentá lista…": acento en co-men-TÁ (elegida por energía y F0 de la 3.ª sílaba)
 saca() { ffmpeg -loglevel error -y -i assets/voice/$1.wav -filter_complex "[0]atrim=0:$2,asetpts=PTS-STARTPTS[a];[0]atrim=$3,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.01" -ar 48000 -ac 1 partes/tmp/c.wav && mv partes/tmp/c.wav assets/voice/$1.wav; }
 # acorta el silencio interno n.º $2 (desde 0) de la voz $1 en $3 s (saca el centro del silencio)
 acorta() { read a b <<< "$(ffmpeg -hide_banner -i assets/voice/$1.wav -af silencedetect=n=-38dB:d=0.1 -f null - 2>&1 | python3 -c '
