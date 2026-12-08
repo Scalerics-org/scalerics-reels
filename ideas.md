@@ -310,7 +310,7 @@
 - 08-12 · `inmobiliaria-llave` · Inmobiliarias · Sistema a medida de llaves y visitas (cada llave con su QR: al sacarla del tablero queda quién la tiene y para qué visita; la agenda avisa al agendar si la llave está afuera; panel "Dónde está cada llave") · Línea "ANTES QUE TODO", completo con Diego (corredor), Romina, Ana y Martín (la pareja), Ramón el portero y Silvana: sábado 10:00 en el portal de Punta Carretas, "¿Y la llave?" / "La tiene Romina. Ya viene."; Romina en Carrasco con un llavero de 25 y la etiqueta "P. C.": "¿Punta Carretas o Paso Carrasco?"; "Tenemos otra a las once."; "¿Les mostraste algo?" / "La puerta."; 11:40 señaron el de las once, comisión $ 32.000 · remate del remate: el portero "¿Para el 4A? Yo tengo copia." (copias 3 · anotadas 0) · cartel "Un sistema más tarde…" · parte 2: al agendar avisa "Llave PTC-07: afuera · La tiene Romina", aviso a Romina, etiqueta nueva con QR, tablet del tablero, "¿Y la llave?" / "Acá.", "Todo. El lunes firman.", panel "Dónde está cada llave" · Comentá LLAVES · 46,4 s · 3 rondas de revisión + pasada final de arte con 2 arreglos [formato completo con cartel · estilo portal de edificio y oficina inmobiliaria, celular, tablet y panel recreados · fondo navy #0b1220]
 
 ## En curso
-<!-- corrida-activa: 2026-12-08T03:10 -->
+<!-- corrida-activa: 2026-12-08T03:58 -->
 - 07-12 · `contable-honorarios` · **Estudios contables** · Automatización de cobro de honorarios (el día 1 a cada cliente le llega su honorario con link de pago, queda marcado pagado solo, recordatorio amable a los que faltan; panel "Cobrados") · Línea "ANTES QUE TODO": día 10, la contadora frente al homebanking con transferencias sin nombre y persiguiendo honorarios por WhatsApp · Cierre "Comentá HONORARIOS" · (reservado)
 
 
