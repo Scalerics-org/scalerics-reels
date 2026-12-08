@@ -1,9 +1,8 @@
-// (r1) dist-descuento: el cartel es "Un sistema más tarde…" y el cierre "Comentá DESCUENTO".
-// Genera todo dist-descuento desde un solo lugar (correr desde la carpeta del reel): `node gen.mjs`
+// Genera todo dist-precio-viejo desde un solo lugar (correr desde la carpeta del reel): `node gen.mjs`
 //   - assets/tiempos3d.js: los beats (T), la duración, dónde termina la parte 1 y arranca la 2, las envolventes de las voces
 //     (bocas) y CORTE (el silencio interno de las líneas en dos tiempos)
 //   - compositions/*.html: la capa plana de arriba (DISTRIBUIDORAS del cuadro 0, los chips de fecha, el cartel
-//     "Un sistema más tarde…", "Comentá DESCUENTO" y la línea chica final); las
+//     "Un sistema más tarde…", "Comentá LISTA" y la línea chica final); las
 //     burbujas y los rótulos son 3D pegados a la cámara
 //   - index.html: fondo + cartel (debajo) + canvas 3D + escenas + una sola pista de audio premezclada
 //   - assets/audio/mezcla.wav: ambiente, música, SFX y voces mezclados con ffmpeg (techo por efecto)
@@ -16,17 +15,17 @@ const r2 = (n) => Math.round(n * 100) / 100;
 const durWav = (f) => r2(Number(execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 ${f}`).toString()));
 
 // ================= LOS BEATS (segundos del video final) =================
-// Voces (assets/voice, ver partes/procesar.sh). Parte 1: g1 Graciela "Nico, con un diez te lo cierro." · n1 Nico "Hecho.
-// Para cerrarlo." · h1 Héctor "Graciela tiene diez. Yo, quince." · n2 Nico "Quince. Y el flete te lo regalo." · (P3 muda:
-// "Este Nico es un fenómeno.") · r2 Rubén "Nico. Vendimos más que nunca. Y ganamos menos." · r3 "Con Héctor perdemos en
-// cada caja." · n3 "Por eso hay que venderle más." (remate) · h2 Héctor "Rubén, mandame lo mismo. Con el quince." (remate
-// del remate) · nar "Un sistema más tarde." · Parte 2 (g1, h1 y la cola de h2 son el MISMO archivo): n4 "Diez, si el jefe
-// dice que sí." · r4 "Quince, ni a mi madre." · r5 "Nico. Vendimos lo mismo. Y ganamos casi el doble." · n5 "Entonces
-// vendamos menos." · r6 "Con el ocho." · h3 "Mandá." · r7 "Comentá descuento y te mando cómo funciona para tu distribuidora."
-const VOCES = ["g1", "n1", "h1", "n2", "r2", "r3", "n3", "h2", "n4", "r4", "r5", "n5", "r6", "h3", "r7"];
+// Voces (assets/voice, ver partes/procesar.sh). Parte 1: r1 Rubén "Nico, ¿a cuánto vendiste el aceite?" · n1 Nico "A lista.
+// Mil doscientos." · r2 "¿Qué lista?" · n2 "La que me mandaste." · r3 "Esa es la vieja. La nueva la tengo acá." · n3 "Ah. En
+// tu compu. Ahí no vendo." (remate) · r4 "Veinticuatro pesos por caja. Dos semanas laburando para el proveedor." · h1 Héctor
+// "Rubén, sos el único que no aumentó. Les pasé tu número a todos." (remate del remate) · nar "Un sistema más tarde." ·
+// Parte 2 (r1 y r2 son el MISMO archivo): r5 "Doce por ciento. Cargado." · n4 "Ya me llegó." · g1 Graciela "¿Subió el
+// aceite? Bueno. Mandame veinte." · n5 "A lista. Mil trescientos cuarenta y cuatro." · n6 "La única que hay." · h2 "Rubén,
+// subiste el aceite." · r6 "El día uno. Como el proveedor." · h3 "Mandá igual." · r7 "Comentá lista y te mando…"
+const VOCES = ["r1", "n1", "r2", "n2", "r3", "n3", "r4", "h1", "r5", "n4", "n5", "n6", "h2", "r6", "h3", "r7"];
 const LEN = Object.fromEntries([...VOCES, "nar"].map((v) => [v, durWav(`assets/voice/${v === "nar" ? "narrador" : v}.wav`)]));
 const T = {};
-const ALIAS = { g1b: "g1", h1b: "h1" };
+const ALIAS = { r1b: "r1", r2b: "r2" };
 const fin = (k) => r2(T[k] + LEN[ALIAS[k] ?? k]);
 function silencios(k) {
   const txt = execSync(`ffmpeg -hide_banner -i assets/voice/${k}.wav -af silencedetect=n=-38dB:d=0.1 -f null - 2>&1`).toString();
@@ -36,63 +35,54 @@ function silencios(k) {
 }
 const corteVoz = (k) => { const L = silencios(k); if (!L.length) return r2(LEN[k] * 0.45); const s = L.reduce((m, x) => (x[1] - x[0] > m[1] - m[0] ? x : m)); return r2(s[1] - 0.02); };
 const corteUlt = (k) => { const L = silencios(k); if (!L.length) return r2(LEN[k] * 0.6); return r2(L.at(-1)[1] - 0.02); };
-const CORTE = { n1: corteVoz("n1"), r2: corteUlt("r2"), h2: corteVoz("h2"), r5: corteUlt("r5") };
-const H2COLA = r2(CORTE.h2 - 0.06); CORTE.h2cola = H2COLA;   // Q5: solo "…Con el quince." (la cola del mismo archivo)
-// ---- parte 1 ----
-// P1 · noviembre, pantalla partida: arriba Graciela en la rotisería; abajo Nico en el muelle con el pedido de Graciela: pega
-// el sticker "−10 %"
-T.g1 = 0.08; T.n1 = r2(fin("g1") + 0.26); T.pegaG = r2(T.n1 + CORTE.n1 + 0.05);   // (r1) 0,32 s de aire
-T.p2 = r2(fin("n1") + 0.1);
-// P2 · partida: arriba Héctor en la vereda; abajo Nico frente al pedido de Héctor: "−15 %" y "FLETE GRATIS"
-T.h1 = r2(T.p2 + 0.08); T.n2 = r2(fin("h1") + 0.3); T.pegaH1 = r2(T.n2 + 0.45); T.pegaH2 = r2(fin("n2") - 0.2);
-T.p3 = r2(fin("n2") + 0.2);
-// P3 · la oficina: Rubén sentado con el celular, llegan tres "Pedido ✓" (solo el total) · burbuja muda "Este Nico es un
-// fenómeno."
-T.not1 = r2(T.p3 + 0.05); T.not2 = r2(T.p3 + 0.25); T.not3 = r2(T.p3 + 0.45); T.r1 = r2(T.p3 + 0.55);   // (r2) la burbuja muda vuelve
-T.p4 = r2(T.p3 + 1.5);
-// P4 · 30 de noviembre, 19:00: crecen las dos pilas · "Nico. Vendimos más que nunca. Y ganamos menos."
-T.crece = r2(T.p4 - 0.12); T.r2 = r2(T.p4 + 0.15);   // (r1) la primera caja ya cayendo en el cuadro 0 del plano
-T.p4g = r2(fin("r2") + 0.08);
-// P4g · la grúa sobre el depósito lleno de stickers (descuentos de noviembre) que termina en el pedido de Héctor: "Con
-// Héctor perdemos en cada caja."
-T.rotDesc = r2(T.p4g + 0.06); T.r3 = r2(T.p4g + 0.1); T.rotHec = r2(T.rotDesc + 1.25);
-T.p4n = r2(fin("r3") + 0.06); T.n3 = r2(T.p4n + 0.6);
-T.p5 = r2(fin("n3") + 0.2);
-// P5 · vibra: partida, arriba Héctor en la vereda; abajo Rubén entre las pilas · "Rubén, mandame lo mismo. Con el quince."
-T.vibra1 = r2(T.p5 - 0.22); T.h2 = r2(T.p5 + 0.08);
-T.rotPrecio = r2(fin("h2") + 0.14);
-const P1 = r2(T.rotPrecio + 1.05);
+const CORTE = { r3: corteVoz("r3"), n3: corteUlt("n3"), r4: corteVoz("r4"), h1: corteVoz("h1"), r5: corteVoz("r5") };
+// ---- parte 1 · 15 de noviembre, 9:00 ----
+// P1 · pantalla partida: arriba Rubén en la oficina, de pie detrás del escritorio con la factura del proveedor; abajo Nico en
+// el muelle con el celular · "Nico, ¿a cuánto vendiste el aceite?"
+T.r1 = 0.1;
+// P1f · inserto de la factura (sello +12 % · desde el 01/11) mientras Nico contesta "A lista. Mil doscientos."
+T.p1f = r2(fin("r1") + 0.08); T.n1 = r2(T.p1f + 0.18);
+// P1b · la partida otra vez: "¿Qué lista?"
+T.p1b = r2(fin("n1") + 0.1); T.r2 = r2(T.p1b + 0.12);
+// P2 · inserto del celular de Nico: el chat "Rubén" con "Lista octubre.pdf" → el renglón $ 1.200 · "La que me mandaste."
+T.p2 = r2(fin("r2") + 0.12); T.n2 = r2(T.p2 + 0.15); T.pdf = r2(T.p2 + 0.85);
+// P2m · Rubén gira el monitor: "Esa es la vieja. La nueva la tengo acá." → push-in a la planilla "Lista noviembre"
+T.p2m = r2(fin("n2") + 0.18); T.r3 = r2(T.p2m + 0.08); T.gira = r2(T.r3 + 0.15); T.push = r2(T.r3 + CORTE.r3 - 0.2);
+// P2n · Nico, pausa y el remate: "Ah. En tu compu. Ahí no vendo."
+T.p2n = r2(fin("r3") + 0.12); T.n3 = r2(T.p2n + 0.65);
+// P3i · inserto de la calculadora: el papel imprime la cuenta · "Veinticuatro pesos por caja."
+T.p3i = r2(fin("n3") + 0.45); T.imp = r2(T.p3i + 0.05); T.r4 = r2(T.p3i + 0.55);
+// P3 · Rubén sentado: "Dos semanas laburando para el proveedor." · rótulo $ 318.000
+T.p3 = r2(T.r4 + CORTE.r4 - 0.08); T.rotPlata = r2(T.p3 + 0.1);
+// P4 · vibra: partida, arriba Héctor en la vereda; abajo Rubén con el mate · remate del remate
+T.p4 = r2(fin("r4") + 0.2); T.vibra1 = r2(T.p4 - 0.22); T.h1 = r2(T.p4 + 0.1);
+T.rotVienen = r2(fin("h1") + 0.35);
+const P1 = r2(T.rotVienen + 0.85);
 const NAR0 = -0.1;
 const MAS_NAR = (() => { const txt = execSync(`ffmpeg -hide_banner -i assets/voice/narrador.wav -af silencedetect=n=-38dB:d=0.06 -f null - 2>&1`).toString(); const fn = [...txt.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]).filter((x) => x < LEN.nar - 0.3); return fn.length ? fn.at(-1) : LEN.nar * 0.72; })();
 const P2 = r2(P1 + Math.max(2.0, NAR0 + LEN.nar + 0.02));
-// ---- parte 2 ----
-// Q1 · la partida de P1 (el mismo audio de Graciela), Nico mira el celular · Q1n el celular de Nico: el slider a 10 %,
-// "Tu tope: 5 %", Pedir aprobación → Enviado ✓ · "Diez, si el jefe dice que sí." · Q1r el celular de Rubén: Aprobar ✓
-T.q1 = P2; T.g1b = r2(P2 + 0.08);
-T.q1n = r2(T.g1b + 1.25); T.n4 = r2(fin("g1b") + 0.32); T.sl0 = r2(T.n4 - 0.1); T.sl1 = r2(T.n4 + 0.6);   // (r1) el audio de Graciela sigue sobre el celular de Nico
-T.toca1 = r2(Math.max(T.sl1 + 0.15, fin("n4") - 0.25)); T.env1 = r2(T.toca1 + 0.22); T.rotTope = r2(T.q1n + 0.1);
-T.q1r = r2(T.env1 + 0.6); T.toca2 = r2(T.q1r + 0.45); T.ok2 = r2(T.toca2 + 0.22); T.rotDecides = r2(T.q1r + 0.05);   // (r3) q1r: "Enviado" a la vista 0,6 s
-T.q2 = r2(T.ok2 + 0.38);
-// Q2 · la partida de P2 (el mismo audio de Héctor) · Q2r el celular de Rubén en rojo (15 % + flete: −$ 4.200) · Q2b Rubén
-// en la oficina: "Quince, ni a mi madre." · Q2c el celular: Contraoferta 8 % → Enviar → Aceptado ✓
-T.h1b = r2(T.q2 + 0.08);
-T.q2r = r2(T.h1b + 1.25); T.r4 = r2(Math.max(fin("h1b") + 0.3, T.q2r + 0.45)); T.q2b = r2(T.r4 + 0.55);   // (r1) "Quince," sobre el celular rojo, corte a Rubén en "ni a mi madre"
-T.q2c = r2(fin("r4") + 0.05); T.toca3 = r2(T.q2c + 0.2); T.hoja3 = r2(T.toca3 + 0.15); T.env3 = r2(T.hoja3 + 0.45); T.ok3 = r2(T.env3 + 0.3); T.rotContra = r2(T.q2c + 0.1);
-T.q4 = r2(T.ok3 + 0.45);
-// Q4 · 30 de noviembre: las mismas pilas, los fajos pasan la marca de octubre · "Nico. Vendimos lo mismo. Y ganamos casi
-// el doble." · Q4m el panel por vendedor · Q4n Nico: "Entonces vendamos menos."
-T.crece2 = r2(T.q4 - 0.12); T.r5 = r2(T.q4 + 0.2);
-T.q4m = r2(fin("r5") + 0.05); T.cuenta = r2(T.q4m + 0.1);
-T.q4n = r2(T.q4m + 0.7); T.n5 = r2(T.q4n + 0.22);
-T.q5 = r2(fin("n5") + 0.26);
-// Q5 · partida: arriba Héctor (la cola del mismo audio: "…Con el quince."); abajo Rubén sentado con el mate: "Con el ocho." ·
-// "Mandá."
-T.vibra2 = r2(T.q5 - 0.2); T.h2b = r2(T.q5 + 0.06); T.r6 = r2(T.h2b + (LEN.h2 - H2COLA) + 0.28); T.h3 = r2(fin("r6") + 0.36);   // (r1) "Mandá." después de un segundo
-// C · Rubén a cámara frente a la pila de fajos: "Comentá DESCUENTO y te mando cómo funciona para tu distribuidora."
-T.c = r2(fin("h3") + 0.02); T.r7 = r2(T.c + 0.25);   // (r3) aire después de "Mandá."; la tarjeta entra en T.c
+// ---- parte 2 · el mismo noviembre, desde el día 1 ----
+// Q1 · 1 de noviembre, 8:00: Rubén sentado con la tablet; en el monitor el aviso del proveedor · "Doce por ciento. Cargado."
+T.q1 = P2; T.r5 = r2(P2 + 0.25);
+// Q1i · inserto de la tablet: +12 % → Aplicar → las filas → "38 productos actualizados ✓"
+T.q1i = r2(T.r5 + CORTE.r5 - 0.25); T.aplica = r2(T.r5 + CORTE.r5 + 0.15); T.filas = r2(T.aplica + 0.25); T.ok38 = r2(T.filas + 0.8);
+// Q2 · la misma tablet: aviso de margen bajo (precio especial de Súper Héctor −2 %) → Actualizar → $ 1.290 ✓
+T.q2 = r2(T.ok38 + 0.45); T.toca2 = r2(T.q2 + 0.8); T.ok2 = r2(T.toca2 + 0.25);
+// Q3 · partida: arriba Nico en la vereda de un cliente (le llega la lista nueva); abajo Graciela en la rotisería
+T.q3 = r2(T.ok2 + 0.4); T.notiN = r2(T.q3 + 0.15); T.n4 = r2(T.q3 + 0.45);
+// Q3i · inserto del catálogo de Graciela: $ 1.344 precio de hoy → 20 → Pedido ✓
+T.q3i = r2(fin("n4") + 0.3); T.veinte = r2(T.q3i + 0.45); T.pide = r2(T.q3i + 0.85); T.okPed = r2(T.pide + 0.22);
+// Q4 · 15 de noviembre, 9:00: el encuadre del cuadro 0 (callback), la misma factura y los mismos audios
+T.q4 = r2(T.okPed + 0.45); T.r1b = r2(T.q4 + 0.1); T.n5 = r2(fin("r1b") + 0.2); T.r2b = r2(fin("n5") + 0.15);
+// Q4i · inserto del celular de Nico: la lista al día, $ 1.344 · "La única que hay." · rótulo del margen
+T.q4i = r2(fin("r2b") + 0.12); T.n6 = r2(T.q4i + 0.15); T.rotMes = r2(T.q4i + 0.2);
+// Q5 · partida: Héctor / Rubén con el mate: "Rubén, subiste el aceite." / "El día uno. Como el proveedor." / "Mandá igual."
+T.q5 = r2(fin("n6") + 0.45); T.vibra2 = r2(T.q5 - 0.2); T.h2 = r2(T.q5 + 0.1); T.r6 = r2(fin("h2") + 0.22); T.h3 = r2(fin("r6") + 0.38); T.pedH = r2(T.h3 + 0.05);
+// C · Rubén a cámara: "Comentá LISTA y te mando cómo funciona para tu distribuidora."
+T.c = r2(fin("h3") + 0.28); T.r7 = r2(T.c + 0.2);
 T.palabra = r2(T.c);
-const DUR = Math.ceil((Math.ceil((T.r7 + LEN.r7 + 0.05) * 30) / 30) * 1e4) / 1e4;
-T.cierre = r2(Math.max(T.r7 + 1.2, DUR - 1.8));
+const DUR = Math.ceil((Math.ceil((T.r7 + LEN.r7 + 0.25) * 30) / 30) * 1e4) / 1e4;
+T.cierre = r2(Math.max(T.r7 + 1.2, DUR - 1.5));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
   const pcm = execFileSync("ffmpeg", ["-loglevel", "error", "-i", archivo, "-f", "s16le", "-ac", "1", "-ar", "8000", "-"], { maxBuffer: 1e8 });
@@ -151,7 +141,7 @@ const CHIP = `
 // P1 · el rubro: "DISTRIBUIDORAS" enorme arriba (navy en el recuadro verde de selección, caja navy con borde crema), entero
 // desde el cuadro 0; se va con el corte a P2
 {
-  const id = "s00-rubro", ini = 0, dur = r2(T.p2);
+  const id = "s00-rubro", ini = 0, dur = r2(T.p1f);
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
@@ -166,10 +156,9 @@ const CHIP = `
 }
 // los chips de fecha (arriba a la izquierda; en las partidas, en la mitad de abajo)
 const CHIPS = [
-  ["s01-chip", 0, T.n1 - 0.05, "Noviembre.", 990],   // (r1) se va antes de la burbuja de Nico
-  ["s04-chip", T.p4, T.p4 + 1.6, "30 de noviembre, 19:00.", 96],
-  ["s13-chip", T.q1, T.q1n, "Noviembre.", 990],   // (r2) se va con el corte al celular
-  ["s16-chip", T.q4, T.q4 + 1.6, "30 de noviembre, 19:00.", 96],
+  ["s01-chip", 0, T.p1f, "15 de noviembre, 9:00.", 990],
+  ["s04-chip", T.q1, T.q1i, "1 de noviembre, 8:00.", 96],
+  ["s13-chip", T.q4, T.r2b, "15 de noviembre, 9:00.", 990],
 ];
 for (const [id, ini0, fin0, txt, top] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
@@ -238,7 +227,7 @@ for (const [id, ini0, fin0, txt, top] of CHIPS) {
   });
 }
 
-// C · "Comentá DESCUENTO" + "y te mando cómo funciona para tu distribuidora", debajo de la cara de Rubén
+// C · "Comentá LISTA" + "y te mando cómo funciona para tu distribuidora", debajo de la cara de Rubén
 {
   const id = "s10-palabra", ini = T.palabra, dur = Math.ceil((DUR - T.palabra) * 100) / 100;
   ESC.push([id, ini, dur, "arriba"]);
@@ -251,7 +240,7 @@ for (const [id, ini0, fin0, txt, top] of CHIPS) {
     P .sel b { position: absolute; inset: 6px 0 -4px; background: ${G}; border: 8px solid ${NAVY}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }
     P .c { margin-top: 10px; font: 700 50px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
-    html: `      <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>DESCUENTO</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu distribuidora</div></div>`,
+    html: `      <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>LISTA</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu distribuidora</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
       tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.06, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.5);`,
   });
@@ -265,7 +254,7 @@ for (const [id, ini0, fin0, txt, top] of CHIPS) {
     P .caja { position: absolute; left: 70px; right: 70px; top: 1610px; padding: 12px 18px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 50px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 8px; font: 800 60px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
-    html: `      <div class="caja"><div class="a">Cada descuento, con tope</div><div class="a">y con tu ok</div><div class="b">scalerics.com</div></div>`,
+    html: `      <div class="caja"><div class="a">Una sola lista, al día,</div><div class="a">en cada celular</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
   });
@@ -300,33 +289,37 @@ const imprime = (t, techo = -44) => s("sfx/k-tick-1.wav", t, 0, { techo });
 const sticker = (t, techo = -42) => { s("sfx/bsb-cinta.wav", t - 0.12, 0, { techo: techo - 2, dur: 0.22, fin: 0.08 }); pop(t + 0.01, techo); };
 const caeCaja = (t, techo = -45) => s("sfx/k-book_place_1.wav", t, 0, { techo });
 // ---- parte 1 ----
-s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.p4 + 0.02), fin: 0.1, techo: -40 });
-rotiseria(0, T.p2); deposito(0, T.p3, -49); calle(T.p2, T.p3, -48);
-voz("g1", T.g1, -1); voz("n1", T.n1, 0);
-sticker(T.pegaG);
-whoosh(T.p2 - 0.04, -46);
-voz("h1", T.h1, -1); voz("n2", T.n2, 0);
-sticker(T.pegaH1); sticker(T.pegaH2);
-// P3: la oficina, tres notificaciones
-whoosh(T.p3 - 0.04, -46); oficina(T.p3, T.p4g, -49);
-for (const k of ["not1", "not2", "not3"]) noti(T[k], -43);
-// P4: crecen las pilas (las cajas caen de a una; los fajos)
-for (let i = 0; i < 5; i++) caeCaja(T.crece + 0.1 + i * 0.13, -46);
-for (let i = 0; i < 5; i++) s("sfx/k-tick-1.wav", T.crece + 0.25 + i * 0.1, 0, { techo: -47, vel: 0.8 });
+s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.p2n + 0.02), fin: 0.12, techo: -40 });   // la cama se corta en la pausa del remate
+oficina(0, T.p1f, -50); deposito(0, T.p1f, -49);
+voz("r1", T.r1, -1);
+// P1f: la factura
+s("sfx/papel.wav", T.p1f - 0.05, 0, { techo: -42, dur: 0.6, fin: 0.15 }); oficina(T.p1f, T.p1b, -50);
+voz("n1", T.n1, 0);
+// P1b
+whoosh(T.p1b - 0.03, -47); oficina(T.p1b, T.p2, -50); deposito(T.p1b, T.p2, -49);
 voz("r2", T.r2, -1);
-// P4g: la grúa sobre el depósito
-s("sfx/whoosh.mp3", T.p4g - 0.05, 0, { techo: -41, vel: 0.9 }); deposito(T.p4g, T.p4n, -48);
-s("sfx/glitch-1.mp3", T.rotDesc, 0, { techo: -44, dur: 0.22, fin: 0.06 }); pop(T.rotDesc + 0.02, -44); pop(T.rotHec, -44);
+// P2: el celular de Nico (abre el PDF)
+whoosh(T.p2 - 0.03, -46); deposito(T.p2, T.p2m, -48);
+voz("n2", T.n2, 0); toque(T.pdf - 0.08); s("sfx/k-page-turn.wav", T.pdf, 0, { techo: -44 }); pop(T.pdf + 0.35, -45);
+// P2m: el monitor que gira y el push-in
+whoosh(T.p2m - 0.03, -47); oficina(T.p2m, T.p2n, -50);
+s("sfx/k-book_place_1.wav", T.gira + 0.45, 0, { techo: -46, vel: 1.2 }); s("sfx/whoosh-short.mp3", T.push, 0, { techo: -46, vel: 0.9 }); pop(T.push + 0.3, -45);
 voz("r3", T.r3, -1);
-// P4n: silencio y el remate
-whoosh(T.p4n - 0.03, -48); oficina(T.p4n, T.p5, -50);
+// P2n: silencio (solo el depósito) y el remate
+deposito(T.p2n, T.p3i, -47);
 voz("n3", T.n3, 0);
-// P5: vibra, Héctor en la vereda, Rubén entre las pilas; stinger después de "Con el quince."
+// P3i: la calculadora imprime; P3: Rubén
+s("sfx/bsb-calculadora.wav", T.imp - 0.1, 0, { desde: 0.2, dur: 1.4, fi: 0.03, fin: 0.2, techo: -41 });
+s("sfx/bsb-calc-impresora.wav", T.imp + 0.25, 0, { dur: 1.5, fin: 0.25, techo: -40 });
+oficina(T.p3i, T.p4, -50);
+voz("r4", T.r4, -1);
+whoosh(T.p3 - 0.03, -48); s("sfx/glitch-1.mp3", T.rotPlata, 0, { techo: -44, dur: 0.22, fin: 0.06 }); pop(T.rotPlata + 0.02, -44);
+// P4: vibra, Héctor en la vereda, Rubén con el mate; stinger y "Y vienen más"
 vibra(T.vibra1, -42, 0.45);
-calle(T.p5, P1 + 0.02, -51); oficina(T.p5, P1, -53);
-voz("h2", T.h2, -1);
-s("sfx/stinger.wav", T.rotPrecio, 0, { techo: -33, dur: 0.7, fin: 0.25 });
-pop(T.rotPrecio + 0.05, -44);
+calle(T.p4, P1 + 0.02, -51); oficina(T.p4, P1, -53);
+voz("h1", T.h1, -1);
+s("sfx/stinger.wav", T.rotVienen - 0.05, 0, { techo: -33, dur: 0.7, fin: 0.25 });
+pop(T.rotVienen + 0.05, -44);
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -39, vel: 0.8 });
 s("voice/narrador.wav", P1 + NAR0, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 + NAR0 - 0.3), r2(P1 + NAR0 + LEN.nar + 0.45)]);
@@ -334,42 +327,39 @@ s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3
 for (const d of [0.12, 0.4, MAS_NAR + NAR0, MAS_NAR + NAR0 + 0.25]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.28, 0, { techo: -38, vel: 1.15 });
 // ---- parte 2 ----
-s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(T.c - P2 + 0.1), fi: 0.4, fin: 0.1, techo: -37 });
+s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(T.c - P2 + 0.1), fi: 0.4, fin: 0.1, techo: -38.5 });
 s("bgm/pizzicato-lleno.wav", T.c - 0.05, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.05), fi: 0.1, fin: 0.6, techo: -38 });
-// Q1: la partida, el celular de Nico (slider, tope, Enviado), el de Rubén (Aprobar)
-rotiseria(P2, T.q1n); deposito(P2, T.q1r, -49);
-voz("g1", T.g1b, -1);
-whoosh(T.q1n - 0.03, -46); for (let i = 0; i < 4; i++) s("sfx/k-tick-1.wav", T.sl0 + 0.1 + i * 0.16, 0, { techo: -46, vel: 1.2 });
-s("sfx/glitch-1.mp3", r2((T.sl0 + T.sl1) / 2), 0, { techo: -45, dur: 0.18, fin: 0.05 });
-voz("n4", T.n4, 0);
-toque(T.toca1); noti(T.env1, -43);
-whoosh(T.q1r - 0.03, -46); oficina(T.q1r, T.q2, -50); toque(T.toca2); ding(T.ok2, -42);
-pop(T.rotTope, -45); pop(T.rotDecides, -45);
-// Q2: la partida (Héctor), el celular de Rubén en rojo, Rubén, la contraoferta
-whoosh(T.q2 - 0.03, -46); calle(T.q2, T.q2r, -48); deposito(T.q2, T.q2r, -49);
-voz("h1", T.h1b, -1);
-whoosh(T.q2r - 0.03, -46); s("sfx/glitch-1.mp3", T.q2r + 0.1, 0, { techo: -42, dur: 0.3, fin: 0.08 }); oficina(T.q2r, T.q4, -50);
-whoosh(T.q2b - 0.03, -48); voz("r4", T.r4, -1);
-whoosh(T.q2c - 0.03, -46); s("sfx/whoosh-short.mp3", T.hoja3, 0, { techo: -48, vel: 1.2 }); toque(T.toca3, -44); toque(T.env3, -43); noti(T.ok3, -44.5); pop(T.rotContra, -45);
-// Q4: las pilas (los fajos crecen y pasan la marca), el panel, Nico
-whoosh(T.q4 - 0.03, -46); oficina(T.q4, T.q5, -50);
-for (let i = 0; i < 10; i++) s("sfx/k-tick-1.wav", T.crece2 + 0.15 + i * 0.07, 0, { techo: -47, vel: 0.8 + (i % 3) * 0.08 });
-ding(T.crece2 + 0.9, -43);
+// Q1: Rubén con la tablet; Q1i: Aplicar, las filas, 38 ✓
+oficina(P2, T.q3, -50); noti(P2 + 0.2, -44);
 voz("r5", T.r5, -1);
-whoosh(T.q4m - 0.02, -46); s("sfx/k-tick-1.wav", T.cuenta + 0.12, 0, { techo: -44 }); s("sfx/k-tick-1.wav", T.cuenta + 0.28, 0, { techo: -44 }); s("sfx/cero.mp3", T.cuenta + 0.4, 0, { techo: -40 });
-whoosh(T.q4n - 0.03, -48); voz("n5", T.n5, 0);
-// Q5: vibra; la cola de Héctor; Rubén con el mate
-vibra(T.vibra2, -42, 0.4); calle(T.q5, T.c, -47.5);
-s("voice/h2.wav", T.h2b, -1, { voz: true, fin: 0.04, desde: H2COLA, tel: true }); VOZ.push([r2(T.h2b - 0.3), r2(T.h2b + LEN.h2 - H2COLA + 0.4)]);
-voz("r6", T.r6, 0); voz("h3", T.h3, -1);
+whoosh(T.q1i - 0.03, -47); toque(T.aplica);
+for (let i = 0; i < 3; i++) s("sfx/k-tick-1.wav", T.filas + i * 0.22, 0, { techo: -45, vel: 1.1 });
+ding(T.ok38, -42); pop(T.q1i + 0.3, -45);
+// Q2: el aviso de margen bajo (ámbar), Actualizar, ✓
+s("sfx/glitch-1.mp3", T.q2 + 0.1, 0, { techo: -46, dur: 0.16, fin: 0.05 }); pop(T.q2 + 0.12, -45); toque(T.toca2); ding(T.ok2, -42); pop(T.q2 + 0.5, -45);
+// Q3: la partida: a Nico le llega la lista, Graciela manda el audio
+whoosh(T.q3 - 0.03, -46); calle(T.q3, T.q3i, -48); rotiseria(T.q3, T.q4);
+noti(T.notiN, -43); voz("n4", T.n4, 0);
+pop(T.q3 + 0.4, -45);
+// Q3i: el catálogo de Graciela: 20 → Pedir → Pedido ✓
+whoosh(T.q3i - 0.03, -47); toque(T.veinte, -43); toque(T.pide, -42); ding(T.okPed, -43);
+// Q4: el callback (mismos audios)
+whoosh(T.q4 - 0.03, -46); oficina(T.q4, T.q4i, -50); deposito(T.q4, T.q5, -49);
+s("sfx/k-tick-1.wav", T.q4 + 0.02, 0, { techo: -45, vel: 0.9 });
+voz("r1", T.r1b, -1); voz("n5", T.n5, 0); voz("r2", T.r2b, -1);
+whoosh(T.q4i - 0.03, -47); voz("n6", T.n6, 0); ding(T.rotMes + 0.05, -43);
+// Q5: vibra; Héctor; Rubén con el mate
+vibra(T.vibra2, -42, 0.4); calle(T.q5, T.c, -47.5); oficina(T.q5, T.c, -52);
+voz("h2", T.h2, -1); voz("r6", T.r6, 0); voz("h3", T.h3, -1);
+noti(T.pedH + 0.05, -44);
 // C: Rubén a cámara
 whoosh(T.c - 0.03, -48); oficina(T.c, DUR, -50);
 voz("r7", T.r7, -1);
 pop(T.palabra + 0.02, -42);
 pop(T.cierre + 0.05, -44);
-for (const t of [T.p4, T.q4, P2]) s("sfx/k-tick-1.wav", t + 0.02, 0, { techo: -45, vel: 0.9 });   // (r1) los chips
+for (const t of [T.q1]) s("sfx/k-tick-1.wav", t + 0.02, 0, { techo: -45, vel: 0.9 });   // los chips
 // pop suave en la entrada de cada burbuja
-for (const t of [T.g1, T.n1, T.h1, T.n2, T.r1, T.r2, T.r3, T.n3, T.h2, T.g1b, T.n4, T.h1b, T.r4, T.r5, T.n5, T.h2b, T.r6, T.h3]) pop(t - 0.04, -46);
+for (const t of [T.r1, T.n1, T.r2, T.n2, T.r3, T.n3, T.r4, T.h1, T.r5, T.n4, T.r1b, T.n5, T.r2b, T.n6, T.h2, T.r6, T.h3]) pop(t - 0.04, -46);
 // la cama se agacha bajo la voz
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + (x[3].dur ?? 99) + 0.5).map(([a, b]) => [a, b, 0.35])]; }
 // los tramos SIN voz: la cama más abajo (k = HUECO_K) para que los efectos manden y los huecos queden ≤ -31 LUFS
@@ -459,7 +449,7 @@ const host = ([id, a, d], i, z) => `      <div id="el-${id}" class="scene" style
 const abajo = ESC.filter((e) => e[3] === "abajo").map((e, i) => host(e, 20 + i, 1)).join("\n"); // el cartel va siempre
 const arriba = capa("arriba").map((e, i) => host(e, i, 3)).join("\n");
 const ROT = r2(P1), IRIS = r2(P2 - 0.26);
-const IRIS_C = "540px 1440px";   // el iris abre sobre el pedido de Graciela
+const IRIS_C = "540px 960px";   // el iris abre sobre la tablet de Rubén
 fs.writeFileSync("index.html", `<!doctype html>
 <html lang="es">
   <head>
