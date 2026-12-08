@@ -1,0 +1,15 @@
+{
+ "t": 6.0,
+ "chica": "15 de noviembre.",
+ "grande": "¿Qué lista?",
+ "sello": "DISTRIBUIDORAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "sello_top": "292px",
+ "nota": "PROVISIONAL (etapa 1): t y fondo_limpio los fija el constructor con el render. Cuadro limpio de P1/P2: Rubén en el rellano con la factura y el sello rojo legible, Nico abajo con el celular en alto, llenando la mitad de arriba; sin gancho, subtítulos ni logo. Alternativa: P3, Rubén con el papel de la calculadora enrulado."
+}

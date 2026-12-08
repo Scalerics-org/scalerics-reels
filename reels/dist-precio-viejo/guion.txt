@@ -1,0 +1,43 @@
+[sin narrador Orus: el chiste va en burbujas y en objetos: la factura del proveedor con el sello "+12 % · desde el 01/11", el mismo renglón del aceite con dos precios (el PDF de octubre en el celular de Nico, $ 1.200; el Excel de Rubén, $ 1.344) y la calculadora con rollo que escupe "24 por caja"; remate "Ah. En tu compu. Ahí no vendo." y remate del remate el elogio de Héctor; la solución en la interfaz recreada (aumento cargado una vez, 38 productos actualizados, aviso de margen bajo, el precio nuevo en el celular de Nico y en el catálogo de Graciela) · voces por archivo en partes/*.txt (partes/lineas.tsv) · tiempos ESTIMADOS: parte 1 0-22,4 · cartel 22,4-24,5 · parte 2 24,5-44,8 · cierre 44,8-48,3 = ~48,3 s (parte 2 + cierre 23,8 s, 49 %; 54 % con el cartel)]
+[parte 1 · el problema · Distribuidora Rubén, noviembre]
+[0-5,2 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba y chip "15 de noviembre, 9:00." · contrapicado desde el muelle: Rubén en el rellano de la oficina vidriada con la factura del proveedor en la mano (sello rojo apagado "+12 % · DESDE EL 01/11"), Nico abajo en primer término con el celular, pallets de cajas de aceite · la burbuja de Rubén ya entrando · inserto de la factura 1,2 s: "Aceites del Sur · Factura 15/11 · Aceite girasol 900 ml ×12 · $ 1.176"]
+RUBEN: Nico, ¿a cuánto vendiste el aceite?
+[contraplano de Nico, tranquilo, sin dudar]
+NICO: A lista. Mil doscientos.
+[vuelta a Rubén, cejas arriba]
+RUBEN: ¿Qué lista?
+[5,2-12,6 · P2 · Nico levanta el celular hacia Rubén · inserto (≥ 60 %): chat "Rubén", fijado "Lista octubre.pdf" → el renglón "Aceite girasol 900 ml ×12 · $ 1.200" · rótulo rojo apagado "La que tiene cada vendedor"]
+NICO: La que me mandaste.
+[Rubén gira el monitor de la oficina · push-in: planilla "Lista noviembre · actualizada 01/11", "Aceite girasol 900 ml ×12 · $ 1.344" en verde · rótulo "La que tiene Rubén"]
+RUBEN: Esa es la vieja. La nueva la tengo acá.
+[pausa ≥ 0,6 s · plano medio de Nico: mira el monitor, mira a Rubén · hombros arriba, manos abiertas, lógica impecable]
+NICO: Ah. En tu compu. Ahí no vendo.
+[aire 0,4 s · Rubén mira el monitor, no a Nico]
+[12,6-18,0 · P3 · Rubén sentado; la calculadora con rollo de papel imprime: "1.176 costo / 1.200 venta / 24 por caja / × 420" (el 24 en rojo apagado) · rótulo rojo apagado: "38 productos · 2 semanas · $ 318.000 sin cobrar" · push-in a Rubén]
+RUBEN: Veinticuatro pesos por caja. Dos semanas laburando para el proveedor.
+[18,0-22,4 · P4 · vibra el celular · pantalla partida: arriba Héctor en la vereda de Súper Héctor, encantado, al teléfono; abajo Rubén, cara quieta, el mate a medio camino]
+HECTOR (llamada): Rubén, sos el único que no aumentó. Les pasé tu número a todos.
+[aire ≥ 0,6 s · Rubén no se mueve · stinger · rótulo rojo apagado "Y vienen más, a lista vieja."]
+NARRADOR: Un sistema más tarde.
+[cartel · 22,4-24,5 · time card verde de marca: "Un sistema" / "más tarde…" (nunca "Scalerics") · toma reusada assets/voice/narrador.wav (Rasalgethi)]
+[parte 2 · la solución · el mismo noviembre, desde el día 1]
+[24,5-29,6 · Q1 · chip "1 de noviembre, 8:00." · la oficina de día; en el monitor el aviso del proveedor "Aceites del Sur · Aumento 12 % desde hoy" · Rubén toma la tablet · inserto (≥ 65 %): "Lista de precios · Aumento de proveedor · Aceites del Sur · +12 %" → "Aplicar" → filas que recalculan: "Aceite girasol 900 ml ×12 · 1.050 → 1.176 · 1.200 → 1.344 ✓" y dos más → "38 productos actualizados ✓" · chico: "Catálogo de clientes ✓ · Celulares de vendedores ✓" · rótulo verde "Lo cargás una vez"]
+RUBEN: Doce por ciento. Cargado.
+[29,6-32,2 · Q2 · sin voz · la tablet: aviso ámbar "Margen bajo · 1" → "Súper Héctor · precio especial · Aceite $ 1.150 · margen −2 %" → "Actualizar" → "$ 1.290 · 8,8 % ✓" · rótulo verde "Te avisa lo que quedó sin margen"]
+[32,2-36,8 · Q3 · pantalla partida: arriba Nico en la vereda de un cliente, vibra el celular: "Lista actualizada · 38 productos · Aceite girasol 900 ml ×12 · $ 1.344"; abajo Graciela en la rotisería con el catálogo "Distribuidora Rubén": "Aceite girasol 900 ml ×12 · $ 1.344 · precio de hoy" → "20" → "Pedido ✓ · $ 26.880" · rótulo verde "Al instante, en cada celular y en cada catálogo"]
+NICO: Ya me llegó.
+GRACIELA (audio): ¿Subió el aceite? Bueno. Mandame veinte.
+[36,8-41,6 · Q4 · chip "15 de noviembre, 9:00." · EL ENCUADRE DEL CUADRO 0 (callback): Rubén en el rellano con la MISMA factura y el mismo sello, Nico abajo · el mismo audio de P1]
+RUBEN: Nico, ¿a cuánto vendiste el aceite?
+NICO: A lista. Mil trescientos cuarenta y cuatro.
+[el mismo audio de P1]
+RUBEN: ¿Qué lista?
+[Nico levanta el celular con el mismo gesto de P2 · insertos lado a lado: su celular y el monitor de Rubén, $ 1.344 en los dos · rótulo verde "Margen de noviembre: 12,5 % ✓"]
+NICO: La única que hay.
+[41,6-44,8 · Q5 · vibra el celular · partida como P4: arriba Héctor al teléfono; abajo Rubén con el mate, media sonrisa · inserto chico "Pedido Súper Héctor · Aceite $ 1.290 · precio del día ✓"]
+HECTOR (llamada): Rubén, subiste el aceite.
+RUBEN: El día uno. Como el proveedor.
+[Héctor, un segundo, resignado y cordial]
+HECTOR (llamada): Mandá igual.
+[cierre · 44,8-48,3 · Rubén a cámara en la oficina, la factura sobre el escritorio, atrás el vidrio con el depósito · tarjeta que arranca sobre "Comentá": "Comentá" / "LISTA" (recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último segundo: "Una sola lista, al día, en cada celular · scalerics.com"]
+RUBEN: Comentá LISTA y te mando cómo funciona para tu distribuidora.
