@@ -41,26 +41,26 @@ const CORTE = Object.fromEntries(["o8", "o11", "d7", "o18", "d19"].map((k) => [k
 // ---- parte 1 ----
 // P1 · cuadro 0, lunes 8:00: la cortina del portón a medio subir (se ven las ruedas de la fila), Maxi la termina de subir;
 // Walter en la vereda con la llave en alto: "¡Óscar! Me dijiste el lunes." / Óscar, con el mate: "Y es lunes, Walter."
-T.cortina = 0; T.w1 = 0.12; T.o2 = r2(fin("w1") + 0.1);
+T.cortina = 0; T.w1 = 0.12; T.o2 = r2(fin("w1") + 0.05);
 // P1f · afuera: la fila de nueve autos hasta la esquina: "¡A mí también!" / "¡Y a mí!" y cinco "¡Y a mí!" mudos
 T.p1f = r2(fin("o2") + 0.1); T.g3 = r2(T.p1f + 0.08); T.d4 = r2(T.p1f + 0.3);   // (r1) "¡A mí también!" queda en burbuja muda (Graciela) y Daniel dice "¡Y a mí!" enseguida
-T.yami = [0, 1, 2, 3, 4, 5].map((i) => r2(fin("d4") + 0.02 + i * 0.065)); T.rot9 = r2(T.p1f + 0.3);
+T.yami = [0, 1, 2, 3, 4, 5].map((i) => r2(fin("d4") + 0.02 + i * 0.065)); T.rot9 = r2(T.p1f + 0.15);
 // P2 · Óscar en el portón (contraplano desde la vereda): "Maxi, ¿a cuántos les dije el lunes?" · P2m Maxi: "A todos."
 T.p2 = r2(Math.max(fin("d4") + 0.3, T.rot9 + 1.2, T.yami[5] + 0.3)); T.o5 = r2(T.p2 + 0.06);
-T.p2m = r2(fin("o5") - 0.04); T.m6 = r2(fin("o5") + 0.05);
+T.p2m = r2(fin("o5")); T.m6 = r2(fin("o5") + 0.22);   // (r2) "A todos." con aire
 // P3 · montaje: P3a 11:00, el auto de Walter arriba y la fila igual · P3c 13:00, Daniel: "Óscar, me voy. Tengo que
 // trabajar." y dos autos que se van ("Se fueron sin atender: 2") · P3d 17:00: "Pasan al martes: 3"
-T.p3a = r2(fin("m6") + 0.15); T.p3c = r2(T.p3a + 0.55); T.d7 = r2(T.p3c + 0.08);
+T.p3a = r2(fin("m6") + 0.15); T.p3c = r2(T.p3a + 0.4); T.d7 = r2(T.p3c + 0.08);
 T.salen = r2(fin("d7") - 0.25); T.rotFue = r2(T.salen + 0.15); T.rotMar = r2(T.rotFue + 0.6);   // (r1) sin P3d: "Pasan al martes: 3" es el 2.º rótulo de P3c
 
 // P4 · viernes 10:00, el mismo taller vacío: Maxi cruza en la camilla; suena el celular: "¿Hoy? Uh, imposible. Estoy tapado."
 // · P4o primer plano, la pausa: "Traelo el lunes."
-T.p4 = r2(T.rotMar + 1.0); T.rotVie = r2(T.p4 + 0.05); T.ring1 = r2(T.p4 + 0.35); T.atiende1 = r2(T.ring1 + 0.35);
-T.p4b = r2(Math.max(T.atiende1 + 0.15, T.rotVie + 0.95)); T.o8 = r2(T.p4b + 0.05); T.p4o = r2(fin("o8") + 0.12); T.o9 = r2(fin("o8") + 0.68);
+T.p4 = r2(T.rotMar + 0.9); T.rotVie = r2(T.p4 + 0.05); T.ring1 = r2(T.p4 + 0.65); T.atiende1 = r2(T.ring1 + 0.35);   // (r2) el taller vacío ~1,3 s
+T.p4b = r2(Math.max(T.atiende1 + 0.15, T.rotVie + 1.25)); T.o8 = r2(T.p4b + 0.05); T.p4o = r2(fin("o8") + 0.12); T.o9 = r2(fin("o8") + 0.68);
 // P5 · la pizarra: el décimo palito en el LUNES: "Van diez, jefe." · P5o Óscar ceba un mate: "Tranquilo. El lunes es largo."
-T.p5 = r2(fin("o9") + 0.3); T.palito = r2(T.p5 + 0.12); T.m10 = r2(T.p5 + 0.42);
-T.p5o = r2(fin("m10") + 0.06); T.o11 = r2(T.p5o + 0.1);
-const P1 = r2(fin("o11") + 0.2);
+T.p5 = r2(fin("o9") + 0.25); T.palito = r2(T.p5 + 0.12); T.m10 = r2(T.p5 + 0.42);
+T.p5o = r2(fin("m10") + 0.03); T.o11 = r2(T.p5o + 0.1);
+const P1 = r2(fin("o11") + 0.12);
 const P2 = r2(P1 + Math.max(2.0, LEN.nar + 0.1));
 // ---- parte 2 ----
 // Q1 · el mismo cuadro 0: la cortina sube y hay DOS autos: "¡Óscar! Tengo turno a las ocho." / "Y son las ocho, Walter."
@@ -74,7 +74,7 @@ T.q2o = r2(T.q2 + 1.5); T.o17 = r2(T.q2o + 0.1);
 // trabajo con el celular · Q3p el link: lunes y martes completos, toca jueves 10:30 → "Turno reservado ✓": "Jueves diez y
 // media. Ahí puedo."
 T.q3 = r2(fin("o17") + 0.2); T.ring2 = r2(T.q3 + 0.15); T.atiende2 = r2(T.ring2 + 0.3); T.o18 = r2(T.atiende2 + 0.2);
-T.q3p = r2(fin("o18") + 0.08); T.d19 = r2(T.q3p + 0.54);   // (r1) sin el plano de Daniel: directo al link con la vibración
+T.q3p = r2(fin("o18") + 0.08); T.d19 = r2(T.q3p + 0.57);   // (r1) sin el plano de Daniel: directo al link con la vibración
 T.tap1 = r2(T.d19 + CORTE.d19 - 0.35); T.reserva = r2(T.tap1 + 0.15); T.rotQ3 = r2(T.q3p + 0.3);
 // Q4 · miércoles 19:00: le llega solo el recordatorio; toca "Confirmo" → "Confirmado ✓"
 T.q4 = r2(Math.max(fin("d19") + 0.15, T.reserva + 0.8)); T.notif = r2(T.q4 + 0.05); T.tap2 = r2(T.q4 + 0.7); T.confirma = r2(T.tap2 + 0.15); T.rotQ4 = r2(T.q4 + 0.1);
@@ -256,8 +256,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
     P .c { margin-top: 8px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>LUNES</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu taller</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: true }, ${dl});
-      qa(".c").forEach((c) => tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, ${r2(dl + 0.15)}));`,
+      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.12, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, ${dl});   // (r2) la tarjeta entra completa; LUNES late sobre la palabra`,
   });
 }
 // la línea chica final: qué es y la web
@@ -317,7 +316,7 @@ voz("m6", T.m6, -1);
 whoosh(T.p3a - 0.05, -47); for (const f of [0.1, 0.3, 0.5]) tic(T.p3a + f, -46);
 whoosh(T.p3c - 0.05, -45);
 voz("d7", T.d7, -1);
-s("sfx/auto-pasa.wav", T.salen, 0, { techo: -40 }); s("sfx/auto-pasa.wav", T.salen + 0.55, 0, { techo: -42, vel: 0.95 });
+s("sfx/auto-pasa.wav", T.salen, 0, { techo: -41 }); s("sfx/auto-pasa.wav", T.salen + 0.55, 0, { techo: -43, vel: 0.95 });
 s("sfx/glitch-1.mp3", T.rotFue + 0.1, 0, { desde: 0.2, techo: -46, dur: 0.22, fin: 0.06 });
 s("sfx/glitch-1.mp3", T.rotMar + 0.1, 0, { desde: 0.2, techo: -46, dur: 0.22, fin: 0.06 });
 // P4 · el taller vacío: solo las rueditas de la camilla; el timbre; la música se va antes de "Traelo el lunes."

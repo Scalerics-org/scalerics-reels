@@ -73,3 +73,14 @@ con celular más ancho y textos ≥ 44 px de lienzo; el recordatorio desde el pr
 hora desde un link". Guías en "Autos en la puerta: 9" y "Viernes: 0 autos". Óscar sin perfiles 3/4 (P2, P4b, Q3, Q5b).
 Tarjeta de cierre: "Comentá" con la voz y LUNES con pop sobre la palabra; sin el sedán cortado. Portada: "Viernes, vacío." /
 "¡Traelo el lunes!" sobre Óscar con el celular.
+
+## Ronda 2
+45,0 s, parte 2 + cierre 50,0 %. Q5m: Maxi parado de frente junto al auto en caballetes, la llave en alto, la camilla en el
+piso asomando (la opción de respaldo: acostado de costado no se leía). P4: el general vacío dura 1,3 s (timbre a +0,65,
+atiende a +1,0), la camilla entera desde el primer cuadro, cámara más alta y atrás, la guía de "Viernes: 0 autos" al
+travesaño del elevador sin cruzar a Maxi. Q5 general sin Óscar. P3a más abierto (se ve la fila por el portón). P1f: los
+"¡Y a mí!" en dos filas de tres sin solapes; la guía de "Autos en la puerta: 9" al auto de adelante. Tarjeta de cierre
+entera desde "Comentá" y LUNES late sobre la palabra. Burbuja de Daniel más chica en Q3p. auto-pasa −1 dB. "A todos." a
+fin(o5) + 0,22 con el corte a Maxi en fin(o5). "lu" cortado en 0,60. Óscar con más perfil en el cuadro 0. Portada con el
+elevador vacío detrás de Óscar. Para compensar en la parte 1: o2 0,05 antes, rótulo de los 9 antes, P3a 0,4 s, P5 y P5o
+más pegados, cola de la parte 1 0,12.

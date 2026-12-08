@@ -12,8 +12,8 @@
     [data-composition-id="s10-palabra"] .sel em { position: relative; font-style: normal; }
     [data-composition-id="s10-palabra"] .c { margin-top: 8px; font: 700 48px/1.2 "Lexend", sans-serif; color: #0b1220; white-space: nowrap; } [data-composition-id="s10-palabra"] .c + .c { margin-top: 0; }
   </style>
-  <div id="root" data-composition-id="s10-palabra" data-width="1080" data-height="1920" data-duration="2.98">
-    <div id="s10-palabra-esc" class="esc clip" data-start="0" data-duration="2.98" data-track-index="0">
+  <div id="root" data-composition-id="s10-palabra" data-width="1080" data-height="1920" data-duration="2.99">
+    <div id="s10-palabra-esc" class="esc clip" data-start="0" data-duration="2.99" data-track-index="0">
       <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>LUNES</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu taller</div></div>
     </div>
   </div>
@@ -25,8 +25,7 @@
       const qa = (s) => Array.from(root.querySelectorAll(s));
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: true }, 0.43);
-      qa(".c").forEach((c) => tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, 0.58));
+      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.12, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.43);   // (r2) la tarjeta entra completa; LUNES late sobre la palabra
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();

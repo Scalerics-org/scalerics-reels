@@ -31,7 +31,7 @@ v ${M14:-14-maxi-c}     m14 1.0                        # Maxi "¿Y los otros sie
 v ${O15:-15-oscar-c}    o15 1.0                        # Óscar "En su día."
 v ${M16:-16-maxi-a}     m16 1.1  1.169:1.562:0.28      # Maxi "Lunes, seis. Viernes, seis."
 v ${O17:-17-oscar-c}    o17 1.0                        # Óscar "El lunes ya no es largo."
-v ${O18:-18-oscar-c}    o18 1.05 0.68:1.473:0.3       # Óscar "Traelo el lu… Te mando el link y elegís."
+v ${O18:-18-oscar-c}    o18 1.05 0.63:1.473:0.3       # Óscar "Traelo el lu… Te mando el link y elegís."
 v ${D19:-19-daniel-b}   d19 1.08 1.012:1.478:0.22      # Daniel "Jueves diez y media. Ahí puedo."
 v ${M20:-20-maxi-a}     m20 1.0                        # Maxi "Esta vez es verdad."
 v ${O21:-21-oscar-a}    o21 1.1 0.411:0.745:0.15 1.212:1.587:0.18 # Óscar a cámara "Comentá LUNES y te mando cómo funciona para tu taller."
