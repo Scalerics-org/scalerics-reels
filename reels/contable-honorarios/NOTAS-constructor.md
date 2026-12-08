@@ -181,3 +181,13 @@ a6 45,11 · tarjeta 45,17 · C 45,43 · línea chica 47,13.
   con la toma más larga la cadenita queda 2 s antes del corte y Q3a dura 3,19 s).
 - Medido: -13,9 LUFS (mezcla), pico real -4,3 dBTP, voz−resto mínimo +17,5 LU, máximo sin voz -31,3. `check`: 0 errores (sigue el
   aviso "scalerics.com 1,47 s en pantalla", igual que antes).
+
+### Ronda 3b (pasada final de arte sobre el render de 48,68 s)
+- Motas en el lente derecho de Adriana (Q3a, cierre, P3e): eran las cejas Y las puntas de los tres trazos de pestañas que asomaban por
+  el flequillo (que le llega a los lentes). De raíz: opciones nuevas en assets/personajes.js, `sinCejas` (esconde la barra de la ceja) y
+  `sinPestanasTrazos` (esconde los tres trazos; el delineado y el arco del ojo cerrado quedan); Adriana las lleva las dos. Las otras
+  personas no cambian (por defecto false). Las cejas de Adriana nunca se veían bajo el flequillo, así que no se pierde expresión.
+- Q3a: la mano que va a la cadenita barría la taza → antes de ir SUBE 0,28 (cadena-0,62 → -0,42) y al volver baja al final
+  (+0,62 → +0,82) (`__lev`); la taza sigue en su lugar (en x 0,3 chocaba con la otra mano).
+- Q4m: la medialuna pasa adelante de la palma en 0,22 s (toma+0,08 → +0,3) en vez de 0,5 s: ya no cuelga debajo del puño.
+- `check` 0 errores; snapshots en renders/snap/r3b y r3c (lentes ampliados: limpios). Tiempos y mezcla sin cambios (48,63 s).

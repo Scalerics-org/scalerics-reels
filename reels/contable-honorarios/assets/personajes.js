@@ -426,6 +426,7 @@ export function crearPersonaje(cfg) {
         const d = new THREE.Vector3(s * Math.sin(a), Math.cos(a), 0.3).normalize();
         const m = mesh(G.cil, pm, s * Math.sin(a) * 0.066, Math.cos(a) * 0.074, 0.026, 0.005, L, 0.005);
         m.quaternion.setFromUnitVectors(abajo, d); g.add(m);
+        if (c.sinPestanasTrazos) m.visible = false;   // (contable-honorarios r3) bajo un flequillo largo las puntas asomaban como motas
       }
       // delineado arriba
       const del = mesh(new THREE.TorusGeometry(0.073, 0.008, 6, 24, Math.PI * 0.75), pm, 0, 0.004, 0.02); del.rotation.z = Math.PI * 0.125; g.add(del);
@@ -441,6 +442,7 @@ export function crearPersonaje(cfg) {
   const cejas = [-1, 1].map((s) => {
     const piv = new THREE.Group(); sobre(piv, s * 0.34, 0.33, 1.0); cabeza.add(piv);
     const b = c.cejaFina ? mesh(rbox(0.115, 0.022, 0.022, 0.01), M.cejas) : c.cejaGruesa ? mesh(rbox(0.14, 0.044, 0.034, 0.016), M.cejas) : mesh(rbox(0.13, 0.034, 0.03, 0.014), M.cejas); piv.add(b);
+    if (c.sinCejas) b.visible = false;   // (contable-honorarios r3) flequillo hasta los lentes: la ceja solo asomaba como motas
     return { piv, b, s, base: piv.position.clone() };
   });
   // boca: curva de tubo (se rehace si cambia) + interior oscuro cuando se abre

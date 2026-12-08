@@ -365,7 +365,7 @@ function ponerLuces(modo, lampOn) {
 const adriana = crearPersonaje({ ...DEFECTO, nombre: "Adriana", mejillasBajas: true, piel: PIEL.clara, pelo: 0x5a4a40, peinado: "melena", lentes: MARCA.navy3, lentesFinos: true,
   cejasColor: 0x4a3c34, cejaFina: true, pestanas: 0x1a1414, cuelloFino: true, camisa: 0xf7f7f2, mangas: "largas", cuello: 0xf7f7f2, cuelloBotones: false,
   campera: { color: MARCA.navy3, cuello: MARCA.navy3, cierre: MARCA.navy2, abierta: true }, pantalon: MARCA.navy, zapatos: MARCA.navy2, aros: MARCA.cr,
-  labiosPegados: true, labios: 0xa8585a, mejillas: 0xe39282, panza: 1.0, nariz: 0.05, alto: 0.97, dedos: true, parpadeoCada: 999, parpadeosExtra: [], sinPatillas: true });
+  labiosPegados: true, labios: 0xa8585a, mejillas: 0xe39282, panza: 1.0, nariz: 0.05, alto: 0.97, dedos: true, parpadeoCada: 999, parpadeosExtra: [], sinPatillas: true, sinCejas: true, sinPestanasTrazos: true });   // r3: sin cejas (el flequillo llega a los lentes; asomaban como motas)
 const lucas = crearPersonaje({ ...DEFECTO, nombre: "Lucas", mejillasBajas: true, piel: PIEL.trigueña, pelo: PELO.negro, peinado: "corto", cortoMechas: true, cejasColor: 0x1e1a18,
   lentes: MARCA.navy2, lentesFinos: true, sinPatillas: true, camisa: 0xb9cde0, mangas: "largas", cuello: 0xb9cde0, cuelloBotones: false, pantalon: MARCA.cr2, zapatos: MARCA.navy,
   campera: { color: MARCA.navy2, cuello: MARCA.navy2, cierre: MARCA.g, abierta: true },
@@ -993,7 +993,10 @@ function armarAdriana(t) {
     lampara.updateMatrixWorld(true);
     const w = cadena.localToWorld(V3(0, -0.105, 0));
     const u = eio(sg(t, T.cadena - 0.45, T.cadena - 0.08)) * (1 - eio(sg(t, T.cadena + 0.25, T.cadena + 0.6)));
-    if (u > 0) { pr.manoD = lerpV(pr.manoD, aCuerpo(adriana, w.add(V3(0, -0.05 - 0.03 * Math.sin(Math.PI * sg(t, T.cadena - 0.1, T.cadena + 0.15)), 0))), u); pr.codoD = [-1, -0.3, -0.3]; adriana.poner(pr); }
+    // r3: antes de ir a la cadenita la mano SUBE (y al volver baja al final): ya no barre la taza que tiene al lado
+    const lev = Number(G_.__lev ?? 0.28) * eio(sg(t, T.cadena - 0.62, T.cadena - 0.42)) * (1 - eio(sg(t, T.cadena + 0.62, T.cadena + 0.82)));
+    if (lev > 0 && u <= 0) { pr.manoD = [pr.manoD[0], pr.manoD[1] + lev, pr.manoD[2]]; pr.codoD = [-1, -0.3, -0.3]; adriana.poner(pr); }
+    if (u > 0) { pr.manoD = lerpV([pr.manoD[0], pr.manoD[1] + lev, pr.manoD[2]], aCuerpo(adriana, w.add(V3(0, -0.05 - 0.03 * Math.sin(Math.PI * sg(t, T.cadena - 0.1, T.cadena + 0.15)), 0))), u); pr.codoD = [-1, -0.3, -0.3]; adriana.poner(pr); }
   }
   adriana.raiz.updateMatrixWorld(true);
   return pr;
@@ -1217,7 +1220,7 @@ function renderAt(tIn) {
       if (enQ4) {   // sale de la bandeja (su lugar exacto) y sube con la mano
         bandeja.updateMatrixWorld(true);
         const en0 = bizQ4.getWorldPosition(new THREE.Vector3());
-        k = eio(sg(t, T.toma + 0.1, T.toma + 0.6));
+        k = eio(sg(t, T.toma + 0.08, T.toma + 0.3));   // r3b: pasa rápido adelante de la palma (no cuelga debajo del puño)
         bizMano.position.copy(en0).lerp(sost, k);
       } else bizMano.position.copy(sost);
       bizMano.rotation.set(lerp(0, -0.5, k), bandeja.rotation.y + bizQ4.rotation.y + lerp(0, 0.6, k), 0);
