@@ -1,3 +1,4 @@
+[tiempos REALES (etapa 2): parte 1 0-22,62 · cartel 22,62-24,65 · parte 2 24,65-44,43 · cierre 44,43-47,67 = 47,67 s · sin la línea de Graciela]
 [sin narrador Orus: el chiste va en burbujas y en objetos: la factura del proveedor con el sello "+12 % · desde el 01/11", el mismo renglón del aceite con dos precios (el PDF de octubre en el celular de Nico, $ 1.200; el Excel de Rubén, $ 1.344) y la calculadora con rollo que escupe "24 por caja"; remate "Ah. En tu compu. Ahí no vendo." y remate del remate el elogio de Héctor; la solución en la interfaz recreada (aumento cargado una vez, 38 productos actualizados, aviso de margen bajo, el precio nuevo en el celular de Nico y en el catálogo de Graciela) · voces por archivo en partes/*.txt (partes/lineas.tsv) · tiempos ESTIMADOS: parte 1 0-22,4 · cartel 22,4-24,5 · parte 2 24,5-44,8 · cierre 44,8-48,3 = ~48,3 s (parte 2 + cierre 23,8 s, 49 %; 54 % con el cartel)]
 [parte 1 · el problema · Distribuidora Rubén, noviembre]
 [0-5,2 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba y chip "15 de noviembre, 9:00." · contrapicado desde el muelle: Rubén en el rellano de la oficina vidriada con la factura del proveedor en la mano (sello rojo apagado "+12 % · DESDE EL 01/11"), Nico abajo en primer término con el celular, pallets de cajas de aceite · la burbuja de Rubén ya entrando · inserto de la factura 1,2 s: "Aceites del Sur · Factura 15/11 · Aceite girasol 900 ml ×12 · $ 1.176"]
@@ -26,7 +27,7 @@ RUBEN: Doce por ciento. Cargado.
 [29,6-32,2 · Q2 · sin voz · la tablet: aviso ámbar "Margen bajo · 1" → "Súper Héctor · precio especial · Aceite $ 1.150 · margen −2 %" → "Actualizar" → "$ 1.290 · 8,8 % ✓" · rótulo verde "Te avisa lo que quedó sin margen"]
 [32,2-36,8 · Q3 · pantalla partida: arriba Nico en la vereda de un cliente, vibra el celular: "Lista actualizada · 38 productos · Aceite girasol 900 ml ×12 · $ 1.344"; abajo Graciela en la rotisería con el catálogo "Distribuidora Rubén": "Aceite girasol 900 ml ×12 · $ 1.344 · precio de hoy" → "20" → "Pedido ✓ · $ 26.880" · rótulo verde "Al instante, en cada celular y en cada catálogo"]
 NICO: Ya me llegó.
-GRACIELA (audio): ¿Subió el aceite? Bueno. Mandame veinte.
+[GRACIELA (audio): "¿Subió el aceite? Bueno. Mandame veinte." · NO SE USA: recorte por duración; Graciela pide en silencio desde el catálogo]
 [36,8-41,6 · Q4 · chip "15 de noviembre, 9:00." · EL ENCUADRE DEL CUADRO 0 (callback): Rubén en el rellano con la MISMA factura y el mismo sello, Nico abajo · el mismo audio de P1]
 RUBEN: Nico, ¿a cuánto vendiste el aceite?
 NICO: A lista. Mil trescientos cuarenta y cuatro.

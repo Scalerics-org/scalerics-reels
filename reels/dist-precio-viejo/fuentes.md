@@ -36,7 +36,14 @@ mensajería), planilla genérica (sin el verde ni el logo de ninguna planilla de
 sin logo de ningún lector, celulares, tablet, monitor y calculadora sin marca.
 
 ## Sonido
-SFX de `assets/sfx` (copiados de `reels/dist-descuento`, con su origen anotado en los reels de donde vienen). Si se suma un
-sonido de impresora de calculadora, va uno real con licencia CC0 y se anota acá autor, sitio y licencia. Cartel: toma
-reusada `assets/voice/narrador.wav` ("Un sistema más tarde.", Gemini Rasalgethi, de `reels/ya-lo-cargo`). Voces: Gemini
-TTS (Algenib, Fenrir, Sadaltager, Gacrux).
+SFX de `assets/sfx` copiados de `reels/dist-descuento` (con su origen anotado en los reels de donde vienen) y, nuevos acá:
+- `assets/sfx/bsb-calculadora.wav` y `assets/sfx/bsb-calc-impresora.wav` (la calculadora con rollo de P3i), copiados de
+  `reels/dist-comisiones`: BigSoundBank, Joseph Sardin, CC0 1.0: "Old calculator, calculation and ticket #1" (#3265,
+  https://bigsoundbank.com/old-calculator-calculation-and-ticket-1-s3265.html) y "Calculator printer #1" (#3553,
+  https://bigsoundbank.com/calculator-printer-1-s3553.html).
+- `assets/sfx/papel.wav` (la factura) y `assets/sfx/k-page-turn.wav` (el PDF que se abre), copiados de `reels/anotamelo`:
+  "Paper slide", Kingofgamers_cz, Freesound (https://freesound.org/people/Kingofgamers_cz/sounds/352914/), CC0 1.0, y
+  "Page turn", Kenney (pack "Everyday objects"), CC0 1.0.
+Cartel: toma reusada `assets/voice/narrador.wav` ("Un sistema más tarde.", Gemini Rasalgethi, de `reels/ya-lo-cargo`).
+Voces: Gemini TTS (Algenib, Fenrir, Sadaltager). La línea de Graciela ("¿Subió el aceite? Bueno. Mandame veinte.") se
+generó pero no va: recorte por duración (Graciela pide en silencio desde el catálogo).

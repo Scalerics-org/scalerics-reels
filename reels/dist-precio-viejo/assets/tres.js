@@ -1401,8 +1401,9 @@ function renderAt(tIn) {
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
   const parte2 = parte2De(t);
   const pl = planoEn(t); planoActual = pl[0];
-  const pa = planoActual, lugar = LUGAR[pa], sp = SPLIT[pa];
-  let cp = pl[2] ? catmull(pl[2], t) : [0, 0, 0, 0, 0, 0, 50];
+  const camFija = window.__cam || (VERM && VERM.startsWith("cam:") ? VERM.slice(4).split(",").map(Number) : null);   // portada: una cámara fija, sin partida
+  const pa = planoActual, lugar = LUGAR[pa], sp = camFija && SPLIT[pa] ? null : SPLIT[pa];
+  let cp = camFija && SPLIT[pa] ? camFija : pl[2] ? catmull(pl[2], t) : [0, 0, 0, 0, 0, 0, 50];
   let cA = null, cB = null;
   if (sp) {
     const k = sg(t, pl[1], pl[1] + 2.6);

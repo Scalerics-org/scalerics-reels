@@ -1,6 +1,6 @@
 {
- "t": 6.0,
- "chica": "15 de noviembre.",
+ "t": 1.0,
+ "chica": "Día 15, 9:00.",
  "grande": "¿Qué lista?",
  "sello": "DISTRIBUIDORAS",
  "acento": "#5ce611",
@@ -11,5 +11,6 @@
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "sello_top": "292px",
- "nota": "PROVISIONAL (etapa 1): t y fondo_limpio los fija el constructor con el render. Cuadro limpio de P1/P2: Rubén en el rellano con la factura y el sello rojo legible, Nico abajo con el celular en alto, llenando la mitad de arriba; sin gancho, subtítulos ni logo. Alternativa: P3, Rubén con el papel de la calculadora enrulado."
+ "nota": "fondo_limpio: LIMPIO=1 SINAUDIO=1 VER=\"cam:0.72,1.62,1.05,0.26,1.08,-1.36,44\" node gen.mjs; ./snap.sh \"1.0\" port; copiar el cuadro a portada-src/fondo-limpio.png; después SINAUDIO=1 node gen.mjs normal. Con VER=cam la partida de P1 se apaga (una sola cámara): Rubén con la factura (+12 %) y la calculadora.",
+ "titulo_bottom": "290px"
 }
