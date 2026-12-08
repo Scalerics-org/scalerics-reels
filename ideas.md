@@ -312,6 +312,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-08T06:09 -->
+- 08-12 · `taller-el-lunes` · **Talleres mecánicos** · Agenda online de turnos por franja con cupo (el cliente elige día y hora libre desde un link, recordatorio automático el día antes, el taller ve cuántos autos entran cada día y no da más turnos de los que puede atender; panel "Turnos de la semana") · Línea "ANTES QUE TODO": Óscar le dijo a todos "traelo el lunes" y el lunes a las 8 hay nueve autos en la puerta, un solo elevador, y el viernes el taller vacío · Cierre "Comentá LUNES" (a confirmar en el guion) · (reservado)
+- 08-12 · `dist-precio-viejo` · **Distribuidoras** · Sistema a medida de lista de precios (cargás el aumento del proveedor una vez y se actualiza en el catálogo de cada cliente y en el celular de cada vendedor; aviso de los productos que quedaron con margen bajo) · Línea "ANTES QUE TODO", con Rubén: el proveedor aumentó el día 1 y los vendedores siguieron vendiendo con la lista vieja dos semanas; Rubén se entera con la factura del proveedor · Cierre "Comentá PRECIOS" (a confirmar en el guion) · (reservado)
 
 
 
