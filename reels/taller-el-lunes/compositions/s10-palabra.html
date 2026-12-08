@@ -26,7 +26,7 @@
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
       tl.fromTo(q(".sel"), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: true }, 0.43);
-      tl.fromTo(q(".c"), { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, 0.58);
+      qa(".c").forEach((c) => tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, 0.58));
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();

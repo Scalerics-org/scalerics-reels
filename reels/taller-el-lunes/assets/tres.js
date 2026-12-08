@@ -1114,7 +1114,7 @@ function poseMaxiCamilla(t, x, z, ry, inc, mira, cp) {
 }
 
 // ================= RENDER =================
-const CAM_PORTADA = [2.48, 1.15, 2.6, 2.55, 0.95, 0.42, 40];   // (r1) Óscar con el celular, en la mitad de arriba ("¡Traelo el lunes!")
+const CAM_PORTADA = [2.62, 1.18, 3.55, 2.55, 1.0, 0.42, 40];   // (r1) Óscar con el celular, en la mitad de arriba ("¡Traelo el lunes!")
 function cortinaU(t) {
   // P1: del cuadro 0 a medio subir hasta arriba del todo · Q1: lo mismo · el resto, arriba
   if (t < T.p1f) return lerp(0.62, 1, eio(sg(t, 0, 0.9)));   // (r1) más arriba en el cuadro 0: no le corta la cabeza a Walter
@@ -1219,7 +1219,7 @@ function renderAt(tIn) {
   }
   if (pa === "Q5" || pa === "Q5m") {
     // (r1) abajo del auto en caballetes (Q5: se le ven las piernas) y en Q5m sale rodando, acostado, con la llave en la mano
-    const z0 = AUTO_C.z + 0.55, z1 = AUTO_C.z + 2.65, u = pa === "Q5m" ? eio(sg(tt, T.sale, T.sale + 0.75)) : 0, z = lerp(z0, z1, u);
+    const z0 = AUTO_C.z + 1.0, z1 = AUTO_C.z + 2.65, u = pa === "Q5m" ? eio(sg(tt, T.sale, T.sale + 0.75)) : 0, z = lerp(z0, z1, u);
     ponerCamilla(AUTO_C.x, z, 0, z, 1);
     maxi.raiz.visible = true; for (const o of peloMaxi) o.visible = true;
     const pr = poseMaxiCamilla(tt, AUTO_C.x, z, 0, pa === "Q5m" ? 0.12 * eio(sg(tt, T.sale + 0.7, T.sale + 0.95)) : 0, null, cp);

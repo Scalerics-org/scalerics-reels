@@ -257,7 +257,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>LUNES</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu taller</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
       tl.fromTo(q(".sel"), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: true }, ${dl});
-      tl.fromTo(q(".c"), { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, ${r2(dl + 0.15)});`,
+      qa(".c").forEach((c) => tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, ${r2(dl + 0.15)}));`,
   });
 }
 // la línea chica final: qué es y la web
