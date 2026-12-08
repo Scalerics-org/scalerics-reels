@@ -191,3 +191,7 @@ a6 45,11 · tarjeta 45,17 · C 45,43 · línea chica 47,13.
   (+0,62 → +0,82) (`__lev`); la taza sigue en su lugar (en x 0,3 chocaba con la otra mano).
 - Q4m: la medialuna pasa adelante de la palma en 0,22 s (toma+0,08 → +0,3) en vez de 0,5 s: ya no cuelga debajo del puño.
 - `check` 0 errores; snapshots en renders/snap/r3b y r3c (lentes ampliados: limpios). Tiempos y mezcla sin cambios (48,63 s).
+
+## Render final (08-12, después de la ronda 3 y la pasada final de arte)
+Render: 18 min aprox. (SwiftShader, 2 workers). Final 48,68 s, -14,1 LUFS, pico -4,6 dBFS. Revisados Q3a y cierre: lentes limpios, la mano pasa por encima de la taza.
+Queda sin resolver: a3 "Le deseé buen fin de semana" (P3) se oye como "deseo/dice" en todas las tomas; la burbuja lo dice bien.
