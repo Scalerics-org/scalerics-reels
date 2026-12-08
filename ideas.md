@@ -311,6 +311,7 @@
 - 08-12 · `contable-honorarios` · Estudios contables · Automatización de cobro de honorarios (el día 1 a cada cliente le llega su honorario con link de pago, queda marcado pagado solo con recibo, recordatorio amable a los que faltan; panel "Honorarios de diciembre") · Línea "ANTES QUE TODO", completo con Adriana (la contadora), Lucas y Marcelo el panadero: día 10, 9:00, "Adri, ¿cómo vengo este mes?" / "IVA, catorce mil trescientos. Vence el veintitrés." (sabe los números de 60 empresas) / "¿Y a vos cuánto te debo?" / "¿Me pagaste noviembre?" / "No sé. Vos sos la contadora."; extracto con 7 "TRANSF. RECIBIDA $ 4.500" sin nombre; día 10, 21:40: cobrados 38 de 60, faltan $ 99.000, el mensaje de cobro que se escribe y se borra y sale "¡Buen fin de semana, Marcelo!" · "¿Le cobraste?" / "Le deseé buen fin de semana." · audio de Marcelo "¡Igualmente, Adri! Che, una consultita…" · cartel "Un cobro automático más tarde…" · parte 2: el día 1 le llega solo, "Pagar" → "Pagado ✓", panel que se marca solo, recordatorio a Héctor, 58 de 60 · $ 261.000, "Sí. Y le deseé buen fin de semana.", "Nada. Pagaste el día uno." / "Claro. Vos sos la contadora." · Comentá HONORARIOS · 48,7 s · 3 rondas de revisión + pasada final de arte con 2 arreglos [formato completo con cartel · estilo estudio contable en casona, monitor, extracto, chat y panel recreados · fondo navy #0b1220]
 
 ## En curso
+<!-- corrida-activa: 2026-12-08T06:09 -->
 
 
 
