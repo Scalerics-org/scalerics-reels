@@ -3,7 +3,7 @@
 Tema (reservado el 08-12): **DISTRIBUIDORAS** · el proveedor de aceite aumentó 12 % el día 1; Rubén actualizó SU Excel,
 pero los vendedores siguieron vendiendo dos semanas con el PDF de la lista de octubre que tenían en el WhatsApp. Rubén se
 entera el 15, con la factura del proveedor: el aceite le cuesta $ 1.176 y lo vendieron a $ 1.200 (le quedan $ 24 por
-caja en vez de $ 168; 420 cajas); en los 38 productos del proveedor, $ 318.000 sin cobrar. Producto: **sistema a medida
+caja en vez de $ 168; 420 cajas); en los 38 productos del proveedor, $ 318.000 que no cobraste. Producto: **sistema a medida
 de lista de precios** (el aumento se carga una vez, se actualiza al instante en el catálogo de cada cliente y en el
 celular de cada vendedor, aviso de margen bajo, el pedido sale con el precio del día). Cartel "Un sistema más tarde…".
 Cierre: Rubén, "Comentá LISTA…".
@@ -56,5 +56,5 @@ Sadaltager), **Graciela** (`ELENCO.clienta`, Gacrux).
   caja") lo hace concreto.
 - **"Sos el único que no aumentó. Les pasé tu número a todos."** es el remate del remate: lo que debería ser un elogio es
   la peor noticia (más pedidos a pérdida), y Héctor lo dice de corazón.
-- En la parte 2, **"El día uno. Como el proveedor."** y **"Mandá igual."** dan vuelta la llamada de Héctor sin pelearse con
+- En la parte 2, **"El día uno. Como el proveedor."** da vuelta la llamada de Héctor sin pelearse con
   nadie.

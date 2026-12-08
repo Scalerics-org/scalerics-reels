@@ -79,7 +79,7 @@ T.q4i = r2(fin("r2b") + 0.12); T.n6 = r2(T.q4i + 0.15); T.rotMes = r2(T.q4i + 0.
 // Q5 · partida: Héctor / Rubén con el mate: "Rubén, subiste el aceite." / "El día uno. Como el proveedor." / "Mandá igual."
 T.q5 = r2(fin("n6") + 0.35); T.vibra2 = r2(T.q5 - 0.2); T.h2 = r2(T.q5 + 0.1); T.r6 = r2(fin("h2") + 0.22); T.pedH = r2(T.r6 + 0.9);   // (ronda 1) sin "Mandá igual." (recorte por duración)
 // C · Rubén a cámara: "Comentá LISTA y te mando cómo funciona para tu distribuidora."
-T.c = r2(fin("r6") + 0.3); T.r7 = r2(T.c + 0.15);
+T.c = r2(fin("r6") + 0.3); T.r7 = r2(T.c + 0.12);
 T.palabra = r2(T.r7 + 0.4);   // (ronda 1) la tarjeta entra sobre "Comentá" y dura ≤ 3 s
 const DUR = Math.ceil((Math.ceil((T.r7 + LEN.r7 + 0.4) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.r7 + 1.2, DUR - 1.5));
@@ -344,8 +344,8 @@ pop(T.q3 + 0.4, -45);
 // Q3i: el catálogo de Graciela: 20 → Pedir → Pedido ✓
 whoosh(T.q3i - 0.03, -47); toque(T.veinte, -43); toque(T.pide, -42); ding(T.okPed, -45);
 // Q4: el callback (mismos audios)
-whoosh(T.q4 - 0.03, -47.5); oficina(T.q4, T.q4i, -50); deposito(T.q4, T.q5, -49);
-s("sfx/k-tick-1.wav", T.q4 + 0.02, 0, { techo: -47, vel: 0.9 });
+whoosh(T.q4 - 0.03, -50); oficina(T.q4, T.q4i, -50); deposito(T.q4, T.q5, -49);
+s("sfx/k-tick-1.wav", T.q4 + 0.02, 0, { techo: -50, vel: 0.9 });
 voz("r1", T.r1b, -1); voz("n5", T.n5, 0); voz("r2", T.r2b, -1);
 whoosh(T.q4i - 0.03, -47); voz("n6", T.n6, 0); ding(T.rotMes + 0.05, -43);
 // Q5: vibra; Héctor; Rubén con el mate
@@ -434,7 +434,7 @@ if (!process.env.SINAUDIO) {
   let usada = gan;
   for (let k = 0; k < 3; k++) {
     usada = gan;
-    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", "assets/audio/mezcla-bus.wav", "-af", `volume=${gan}dB,alimiter=limit=0.675:attack=1:release=50:level=false,atrim=duration=${DUR}`, "-ar", "48000", "-c:a", "pcm_s16le", "assets/audio/mezcla.wav"]);
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", "assets/audio/mezcla-bus.wav", "-af", `volume=${gan}dB,alimiter=limit=0.6:attack=1:release=50:level=false,atrim=duration=${DUR}`, "-ar", "48000", "-c:a", "pcm_s16le", "assets/audio/mezcla.wav"]);
     const I = medirI("assets/audio/mezcla.wav");
     if (Math.abs(OBJ - I) <= 0.1) break;   // (r3) 0,1 LU
     gan = r2(gan + (OBJ - I));
@@ -448,7 +448,7 @@ const capa = (c) => (LIMPIO ? [] : ESC.filter((e) => e[3] === c));
 const host = ([id, a, d], i, z) => `      <div id="el-${id}" class="scene" style="z-index:${z}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${a}" data-duration="${d}" data-track-index="${2 + i}" data-track-kind="graphics"></div>`;
 const abajo = ESC.filter((e) => e[3] === "abajo").map((e, i) => host(e, 20 + i, 1)).join("\n"); // el cartel va siempre
 const arriba = capa("arriba").map((e, i) => host(e, i, 3)).join("\n");
-const ROT = r2(P1), IRIS = r2(P2 - 0.16);
+const ROT = r2(P1), IRIS = r2(P2 - 0.09);   // (ronda 2) arranca cuando el texto del cartel ya se fue (P2 − 0,10)
 const IRIS_C = "540px 960px";   // el iris abre sobre la tablet de Rubén
 fs.writeFileSync("index.html", `<!doctype html>
 <html lang="es">
@@ -492,7 +492,7 @@ ${arriba}
       // corte seco al cartel; la parte 2 entra por un iris que se abre desde el piso del depósito
       tl.set("#capa3d", { opacity: 0 }, ${ROT});
       tl.set("#capa3d", { scale: 1, rotation: 0, opacity: 1, clipPath: "circle(0px at ${IRIS_C})" }, ${r2(ROT + 0.27)});
-      tl.fromTo("#capa3d", { clipPath: "circle(0px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.15, ease: "power1.in", immediateRender: false }, ${IRIS});
+      tl.fromTo("#capa3d", { clipPath: "circle(0px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.09, ease: "power1.in", immediateRender: false }, ${IRIS});
       tl.set("#capa3d", { clipPath: "none" }, ${r2(P2 - 0.02)});
       window.__timelines["main"] = tl;
     </script>

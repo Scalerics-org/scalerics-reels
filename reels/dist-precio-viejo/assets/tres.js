@@ -6,7 +6,7 @@
 //            octubre) · el monitor con la lista nueva · "Ahí no vendo." · la calculadora: 24 por caja · Héctor: "el único
 //            que no aumentó"
 //   PARTE 2: el 1 de noviembre Rubén carga el +12 % en la tablet (38 productos, aviso de margen bajo) · a Nico le llega la
-//            lista y Graciela pide con el precio de hoy · el 15: "La única que hay." · Héctor: "Mandá igual."
+//            lista y Graciela pide con el precio de hoy · el 15: "La única que hay." · Héctor: "Rubén, subiste el aceite." · "El día uno. Como el proveedor."
 import * as THREE from "./vendor/three/three.module.js";
 import { RoundedBoxGeometry } from "./vendor/three/RoundedBoxGeometry.js";
 import { TextGeometry } from "./vendor/three/TextGeometry.js";
@@ -914,7 +914,7 @@ function dibujarCelN(t, pa) {
     x.fillStyle = "#ffffff"; x.fillRect(30, 240, w - 60, 940);
     x.fillStyle = "#0b1220"; ajustar(x, "LISTA DE PRECIOS", 900, 56, w - 120); x.fillText("LISTA DE PRECIOS", 60, 310); x.fillStyle = "#c7655b"; x.font = F(900, 52); x.fillText("OCTUBRE", 60, 376);
     for (let i = 0; i < 3; i++) { const y = 440 + i * 56; x.fillStyle = "#c9c6b8"; x.fillRect(60, y, 260 + ((i * 71) % 120), 22); x.fillRect(w - 190, y, 130, 22); }
-    tarjeta(x, 44, 610, w - 88, 230, "#fbe8e4", "#c7655b"); renglonAceite(x, 70, 660, w - 140, "$ 1.200", "#c7655b", 96, 38);
+    tarjeta(x, 44, 610, w - 88, 230, "#fbe8e4", "#c7655b"); renglonAceite(x, 70, 660, w - 140, "$ 1.200", "#c7655b", 96, 34);
     for (let i = 0; i < 4; i++) { const y = 890 + i * 56; x.fillStyle = "#c9c6b8"; x.fillRect(60, y, 240 + ((i * 53) % 140), 22); x.fillRect(w - 190, y, 130, 22); }
   } else {
     cabCel(x, w, "Lista de precios", "Al día · Distribuidora Rubén");
@@ -1223,16 +1223,16 @@ const NIC_C = { x: CX + 6.6, z: -1.45 };                            // Nico en l
 const CAM_RP = (k) => [lerp(0.46, 0.4, k), 1.74, lerp(1.25, 1.05, k), 0.02, 1.86, RUBS.z, 40];            // arriba: Rubén de pie con la factura
 const CAM_NB = (k) => [lerp(5.45, 5.38, k), Y + 1.52, lerp(-2.95, -3.2, k), NIC.x, Y + 1.42, NIC.z, 40];   // abajo: Nico en el muelle
 const CAM_ROT = (k) => [GRA.x + lerp(-0.32, -0.36, k), 2.0, lerp(0.35, 0.2, k), GRA.x - 0.05, 1.98, GRA.z, 40];
-const CAM_HEC = (k) => [HEC_I.x + lerp(0.62, 0.56, k), 2.2, HEC_I.z + lerp(3.95, 3.7, k), HEC_I.x + 0.5, 2.52, HEC_I.z, 40];
+const CAM_HEC = (k) => [HEC_I.x + lerp(1.0, 0.94, k), 2.08, HEC_I.z + lerp(4.35, 4.1, k), HEC_I.x + 0.9, 2.32, HEC_I.z, 40];
 const CAM_NC = (k) => [NIC_C.x + lerp(0.3, 0.24, k), 1.76, NIC_C.z + lerp(2.45, 2.3, k), NIC_C.x - 0.02, 1.74, NIC_C.z, 40];
 const CAM_ROT2 = (k) => [GRA.x + lerp(-0.32, -0.36, k), 1.82, lerp(0.45, 0.3, k), GRA.x - 0.05, 1.66, GRA.z, 40];
 const CAM_OFIC = [0.3, 1.42, -0.42, RUB.x + 0.05, 1.38, RUB.z, 40];   // (ronda 1) push-in a la cara de Rubén al teléfono
-const CAM_NBC = [5.22, Y + 1.5, -3.55, NIC.x, Y + 1.5, NIC.z, 40];   // (ronda 1) push-in a Nico en "Mil trescientos…"
+const CAM_NBC = [5.22, Y + 1.56, -3.55, NIC.x, Y + 1.6, NIC.z, 40];   // (ronda 1) push-in a Nico en "Mil trescientos…"
 const CAM_OFI = (k) => [lerp(0.34, 0.24, k), 1.4, lerp(0.85, 0.45, k), RUB.x - 0.45, 1.45, RUB.z + 0.1, 46];   // abajo: Rubén sentado al teléfono
-const CAM_NF = (k) => [lerp(5.25, 5.2, k), Y + 1.45, lerp(-1.8, -2.1, k), NIC.x, Y + 1.25, NIC.z, 40];      // P2n: Nico solo
+const CAM_NF = (k) => [lerp(5.25, 5.2, k), Y + 1.45, lerp(-1.55, -1.85, k), NIC.x, Y + 1.22, NIC.z, 40];      // P2n: Nico solo
 const CAM_P2M = (k) => [lerp(0.0, -0.08, k), 1.55, lerp(1.45, 1.2, k), -0.22, 1.32, -1.15, 46];            // P2m: Rubén y el monitor
 const CAM_P3 = (k) => [lerp(0.5, 0.42, k), 1.45, lerp(0.95, 0.62, k), 0.16, 1.28, RUB.z + 0.1, 42];       // P3: Rubén sentado, la tira de la calculadora
-const CAM_Q1 = (k) => [lerp(0.42, 0.36, k), 1.42, lerp(0.75, 0.55, k), RUB.x - 0.02, 1.32, RUB.z + 0.1, 42];  // Q1: Rubén con la tablet
+const CAM_Q1 = (k) => [lerp(-0.36, -0.4, k), 1.48, lerp(1.25, 1.05, k), lerp(-0.42, -0.38, k), 1.24, -1.3, 48];  // Q1: Rubén con la tablet
 const CAM_C = (k) => [lerp(0.34, 0.3, k), 1.5, lerp(1.35, 1.12, k), 0.08, 1.22, RUBS.z, 44];
 const PLANOS = [
   ["P1", 0, null],
@@ -1245,7 +1245,7 @@ const PLANOS = [
   ["P3", T.p3, [[T.p3, ...CAM_P3(0)], [T.p4, ...CAM_P3(1)]]],
   ["P4", T.p4, null],
   // ---- parte 2 ----
-  ["Q1", P2, [[P2, ...CAM_Q1(0)], [T.q1i, ...CAM_Q1(1)]]],
+  ["Q1", P2, [[P2, 0.32, 1.32, 1.02, -0.58, 1.215, -1.0, 46], [P2 + 0.85, 0.27, 1.31, 0.9, -0.58, 1.215, -1.0, 46], [T.q1i, 0.36, 1.42, 0.55, RUB.x - 0.02, 1.32, RUB.z + 0.1, 42]]],   // (ronda 2) el aviso del proveedor en el monitor y paneo a Rubén
   ["Q1i", T.q1i, null],
   ["Q2", T.q2, null],
   ["Q3", T.q3, null],
@@ -1269,7 +1269,7 @@ function alOido(per, cel, lado = -1, sube = 0.2, z = 0.04, gira = 0.32) {
   cel.position.copy(per.cabeza.localToWorld(V3(lado * 0.34, sube, z)));
   cel.quaternion.copy(per.cabeza.getWorldQuaternion(_q)); cel.rotateY(-lado * Math.PI * gira); cel.rotateX(-0.3);
   cel.updateMatrixWorld(true);
-  return aCuerpo(per, cel.localToWorld(V3(0, -0.06, -0.025)));
+  return aCuerpo(per, cel.localToWorld(V3(per === ruben ? 0.045 : 0, per === ruben ? -0.08 : -0.06, -0.025)));
 }
 // un objeto plano (celular, factura) en la mano, delante del pecho, con la cara hacia `mira`
 function celEnMano(cel, per, mira, local, giro = 0, agarre = null) {
@@ -1349,8 +1349,8 @@ function poseNico(t, pa, cp) {
     cara(pr, { ...CARA.neutra, ojos: { x: 0, y: 0.1, abiertos: 0.95 }, cejas: { alto: 0.45, ang: 0.2 }, boca: { sonrisa: 0.05, abierta: 0, ancho: 0.9 } });
     pr.cabeza = { giro: t < T.n3 ? 0.25 : 0.0, asiente: -0.06, ladea: t >= c ? 0.12 : 0.04 };
     const u = eio(sg(t, c - 0.35, c - 0.05));
-    pr.manoD = [lerp(-0.29, -0.46, u), lerp(-0.06, 0.16, u), lerp(0.04, 0.26, u)]; pr.codoD = [-1, -0.3, 0];
-    pr.manoI = [lerp(0.29, 0.46, u), lerp(-0.06, 0.16, u), lerp(0.04, 0.26, u)]; pr.codoI = [1, -0.3, 0];
+    pr.manoD = [lerp(-0.29, -0.41, u), lerp(-0.06, 0.16, u), lerp(0.04, 0.28, u)]; pr.codoD = [-1, -0.3, 0];
+    pr.manoI = [lerp(0.29, 0.41, u), lerp(-0.06, 0.16, u), lerp(0.04, 0.28, u)]; pr.codoI = [1, -0.3, 0];
   }
   bocaVoz(pr, t, T.n1, ENV.n1, 0.7); bocaVoz(pr, t, T.n2, ENV.n2, 0.7); bocaVoz(pr, t, T.n3, ENV.n3, 0.7); bocaVoz(pr, t, T.n5, ENV.n5, 0.7); bocaVoz(pr, t, T.n6, ENV.n6, 0.7);
   return pr;
@@ -1449,7 +1449,7 @@ function renderAt(tIn) {
       pr.manoI = [0.4, 0.56, 0.3]; pr.codoI = [1, -0.6, -0.1]; pr.dedoI = 0;
       ruben.poner(pr);
       factura.position.copy(manoW(ruben, 0)); factura.lookAt(mira); factura.rotateZ(-0.06);
-      factura.translateX(-FACT.W * 1.3 * 0.3); factura.translateY(FACT.H * 1.3 * 0.4); factura.translateZ(-0.035);
+      factura.translateX(-FACT.W * 1.3 * 0.16); factura.translateY(FACT.H * 1.3 * 0.4); factura.translateZ(-0.035);
     } else if (pa === "P2m") {
       // la mano derecha en el borde del monitor mientras lo gira
       monitor.updateMatrixWorld(true); const borde = monitor.localToWorld(V3(MON.W / 2 + 0.02, 0.14 + MON.H * 0.45, 0));
@@ -1526,7 +1526,7 @@ function renderAt(tIn) {
       if (pa === "Q3") di("n4", nico, T.n4, T.q3i, 1, 0, 200, 930, 60);
       PROY = [camB, 1];
       if (pa === "Q4") di("n5", nico, T.n5, T.r2b - 0.05, 1, 0, 990);
-      if (pa === "Q5") di("r6", ruben, T.r6, T.c, 1, 0, 990);
+      if (pa === "Q5") di("r6", ruben, T.r6, T.c, 1, 0, 990, 1650, 135);
       PROY = null;
       ponerCostura(true);
       if (pa === "P4") rot("vienen", 1030, T.rotVienen, P1);

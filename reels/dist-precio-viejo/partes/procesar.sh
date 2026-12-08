@@ -24,7 +24,7 @@ tal 13-nico-b   n6                 # Nico "La única que hay."
 tal 14-hector-b h2 "atempo=1.1"   # Héctor "Rubén, subiste el aceite."
 tal 15-ruben-b  r6 "atempo=1.1"   # Rubén "El día uno. Como el proveedor."
 tal 16-hector-b h3                 # Héctor "Mandá igual."
-tal 17b-ruben-a r7 "atempo=1.12"   # (ronda 1) Rubén "Comentá lista…": acento en co-men-TÁ (elegida por energía y F0 de la 3.ª sílaba)
+tal 17b-ruben-a r7 "atempo=1.12,adelay=30"   # (ronda 1) Rubén "Comentá lista…": acento en co-men-TÁ (elegida por energía y F0 de la 3.ª sílaba)
 saca() { ffmpeg -loglevel error -y -i assets/voice/$1.wav -filter_complex "[0]atrim=0:$2,asetpts=PTS-STARTPTS[a];[0]atrim=$3,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.01" -ar 48000 -ac 1 partes/tmp/c.wav && mv partes/tmp/c.wav assets/voice/$1.wav; }
 # acorta el silencio interno n.º $2 (desde 0) de la voz $1 en $3 s (saca el centro del silencio)
 acorta() { read a b <<< "$(ffmpeg -hide_banner -i assets/voice/$1.wav -af silencedetect=n=-38dB:d=0.1 -f null - 2>&1 | python3 -c '
