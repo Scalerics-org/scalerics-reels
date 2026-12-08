@@ -1,0 +1,48 @@
+[sin narrador Orus: el chiste va en burbujas (remate: en el taller vacío del viernes, "¿Hoy? Uh, imposible. Estoy tapado." / pausa / "Traelo el lunes."; remate del remate: el décimo palito en la pizarra del LUNES, "Van diez, jefe." / "Tranquilo. El lunes es largo."), la cortina del portón que sube y descubre la fila de nueve autos, el único elevador, el reloj, la camilla con rueditas que cruza el taller vacío; la solución va en la interfaz recreada (el link de turnos con franjas y cupo en el celular del cliente, "Completo" en gris y "1 lugar" en verde, "Turno reservado ✓", el recordatorio del día antes con "Confirmo", el panel "Turnos de la semana" parejo); voces por archivo en partes/*.txt · total estimado ~43,6 s · parte 1 0-18,6 · cartel 18,6-20,8 · parte 2 20,8-40,4 · cierre 40,4-43,6 (parte 2 + cierre = 22,8 s, 52 %)]
+[parte 1 · el problema · "Mecánica Óscar" (el taller de taller-presupuestos, taller-esta-pronto, taller-service, taller-garantia y taller-filtro) · un lunes de diciembre y el viernes de esa semana]
+[0-4,2 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba y el chip "Lunes, 8:00." · Maxi termina de subir la cortina metálica del portón (ya por la mitad en el cuadro 0) y aparece la vereda: NUEVE autos en fila hasta la esquina, el hatchback blanco de Walter adelante · Walter en la puerta con la llave en alto · Óscar en primer plano, con el mate, de espaldas al elevador vacío · rótulo con guía (1,3 s): "Autos en la puerta: 9 · elevadores: 1"]
+WALTER: ¡Óscar! Me dijiste el lunes.
+ÓSCAR: Y es lunes, Walter.
+[atrás de Walter, en la fila, Graciela asoma por la ventanilla y Daniel se baja de su auto]
+GRACIELA: ¡A mí también!
+DANIEL: ¡Y a mí!
+[burbujas mudas que se encienden auto por auto hacia la esquina: "¡Y a mí!" × 5, cada una con su pop]
+[4,2-7,2 · P2 · contraplano: Óscar, sin dejar el mate, se da vuelta hacia Maxi, que todavía tiene la mano en la cadena de la cortina]
+ÓSCAR: Maxi, ¿a cuántos les dije el lunes?
+MAXI: A todos.
+[7,2-10,8 · P3 · montaje · chip "11:00." el auto de Walter arriba del elevador; la fila sigue en la vereda; Graciela sentada en la pila de cubiertas mirando el reloj · chip "13:00." el reloj de pared gira · Daniel, con la llave en la mano, amable, mirando el reloj]
+DANIEL: Óscar, me voy. Tengo que trabajar.
+[Daniel se va con su auto; otro de la fila sale detrás · rótulos rojo apagado con guía, uno por vez (1,3 s): "Se fueron sin atender: 2" · chip "17:00." "Pasan al martes: 3"]
+[10,8-15,2 · P4 · remate · chip "Viernes, 10:00." · plano general del MISMO taller, vacío: el elevador sin auto con los brazos abiertos, el portón abierto a una vereda sin autos · Maxi cruza el cuadro acostado en la camilla con rueditas, despacio, sin nada que arreglar · rótulo rojo apagado con guía al elevador: "Viernes: 0 autos" · suena el celular de Óscar en el banco; atiende, mirando alrededor el taller vacío]
+ÓSCAR: ¿Hoy? Uh, imposible. Estoy tapado.
+[pausa de ~0,6 s · la música baja · Maxi frena la camilla y lo mira desde el piso · primer plano de Óscar, seco]
+ÓSCAR: Traelo el lunes.
+[15,2-18,6 · P5 · remate del remate · la pizarra de turnos de la pared: el LUNES lleno de palitos y el resto de la semana en blanco · Maxi, con el fibrón, agrega el décimo palito (contador "Lunes que viene: 9 → 10" con guía a la pizarra)]
+MAXI: Van diez, jefe.
+[Óscar, tranquilo, ceba un mate]
+ÓSCAR: Tranquilo. El lunes es largo.
+[stinger]
+NARRADOR: Una agenda online más tarde.
+[cartel · 18,6-20,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una agenda online" / "más tarde…" (nunca "Scalerics") · audio reusado de reels/estetica-turnos/assets/voice/narrador.wav (Rasalgethi)]
+[parte 2 · la solución · el mismo taller, otra semana]
+[20,8-25,8 · Q1 · callback del cuadro 0 · el MISMO encuadre, chip "Lunes, 8:00." · Maxi sube la cortina y en la vereda hay DOS autos: el de Walter y el de Graciela · rótulo verde con guía (1,3 s): "Turno 8:00 · 2 de 2 ✓"]
+WALTER: ¡Óscar! Tengo turno a las ocho.
+ÓSCAR: Y son las ocho, Walter.
+[Maxi se asoma por el portón y mira la vereda vacía hasta la esquina]
+MAXI: ¿Y los otros siete?
+ÓSCAR: En su día.
+[25,8-29,4 · Q2 · zambullida a la tablet del banco, ≥ 70 % del cuadro: panel "Turnos de la semana" · franjas 8:00 · 10:30 · 14:00 · cupo: 2 autos por franja · cinco columnas parejas que se llenan en verde: Lun 6/6 · Mar 6/6 · Mié 6/6 · Jue 5/6 · Vie 6/6 · rótulo: "Vos decidís cuántos entran por franja"]
+[MAXI: "Lunes, seis. Viernes, seis." · cortada por duración (plan.md lo preveía): el panel lo dice en la franja de abajo, "Lunes 6 · Viernes 6"]
+ÓSCAR: El lunes ya no es largo.
+[29,4-34,0 · Q3 · chip "Miércoles, 17:00." · el encuadre de P4 pero con el taller trabajando: un auto en el elevador, otro esperando adentro · suena el celular de Óscar en el banco; atiende y, por costumbre, arranca]
+ÓSCAR: Traelo el lu… Te mando el link y elegís.
+[pantalla partida: abajo, Daniel en su trabajo con el celular a ≥ 60 % del cuadro: "Mecánica Óscar · Elegí tu turno" · días con franjas: Lunes "Completo" (gris) · Martes "Completo" (gris) · Jueves 10:30 "1 lugar" (verde) · Daniel toca Jueves 10:30 → "Turno reservado ✓ · Jueves 10:30 · SAF 2290 · Frenos" · rótulo: "Elige día y hora libre desde un link"]
+DANIEL: Jueves diez y media. Ahí puedo.
+[34,0-36,6 · Q4 · sin voz · chip "Miércoles, 19:00." · el celular de Daniel a pantalla llena, le llega solo: "Mecánica Óscar · Mañana jueves 10:30 te esperamos (SAF 2290) · [Confirmo] [Cambiar día]" · Daniel toca "Confirmo" → "Confirmado ✓" · rótulo: "Recordatorio automático el día antes" · el panel de la tablet, en el inserto: Jue 6/6 ✓]
+[36,6-40,4 · Q5 · callback del remate · chip "Viernes, 10:00." · el MISMO encuadre general de P4, ahora lleno: el sedán del turno de las 8:00 (SCD 7315) arriba del elevador, dos autos con su turno esperando adentro · rótulo verde con guía: "Viernes: 6 de 6 ✓" · suena el celular; Óscar atiende, mirando el taller lleno (el mismo audio de P4)]
+ÓSCAR: ¿Hoy? Uh, imposible. Estoy tapado.
+[Maxi sale rodando en la camilla de abajo del sedán, con la llave en la mano y la cara manchada · el mismo encuadre de "Traelo el lunes."]
+MAXI: Esta vez es verdad.
+[Óscar, media sonrisa, toca "Enviar link" en el celular · al fondo, la pizarra de los palitos ya no está: en su lugar, la tablet en el atril]
+[cierre · 40,4-43,6 · Óscar a cámara, apoyado en la columna del elevador con el sedán arriba · tarjeta "Comentá" / "LUNES" (en el recuadro verde) / "y te mando cómo funciona para tu taller" desde "Comentá" · el último 1,5 s, abajo, chico: "Turnos online con cupo y recordatorio para tu taller" / "scalerics.com" en verde]
+ÓSCAR: Comentá LUNES y te mando cómo funciona para tu taller.
