@@ -250,7 +250,7 @@ function crearTaza(m = M.cr) {
 // ---- la bandeja de bizcochos (P1, Q4 y cierre; de noche ya no está) y el bizcocho en la mano de Marcelo ----
 const bandeja = crearBandejaBizcochos(); bandeja.position.set(BANDEJA.x, MESA_Y, BANDEJA.z); bandeja.rotation.y = 0.35; bandeja.scale.setScalar(1.15); OF.add(bandeja);
 const bizMano = crearBizcocho("med"); bizMano.scale.setScalar(1.15); scene.add(bizMano);
-const bizQ4 = bandeja.userData.bizcochos[5];   // el que se lleva en Q4 (ese lugar queda vacío)
+const bizQ4 = bandeja.userData.bizcochos[0];   // r3: la medialuna del borde del lado de Marcelo (ese lugar queda vacío); bizMano es igual (med, 1,15)
 // ---- LOS MONITORES ----
 function crearMonitor(W, H, Y0, tex) {
   const g = new THREE.Group();
@@ -683,7 +683,7 @@ function crearAudio(cv, quien, lineas, dur, px = 62) {
     avatar(x, cv, 58, 50, 38); micro(x, w - 50, 50, 50, "#3fa60a");
     x.fillStyle = "#1f3254"; x.font = F(800, 44); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(quien, 110, 52);
     const y0 = cabH + 4; x.fillStyle = "#16243d"; x.beginPath(); x.moveTo(34, y0 + 18); x.lineTo(72, y0 + 44); x.lineTo(34, y0 + 70); x.closePath(); x.fill();
-    semilla = 77; for (let bx = 98, i = 0; bx < w - 130; bx += 16, i++) { const hh = 12 + Math.abs(Math.sin(i * 0.9) * 26) + az() * 16; x.fillStyle = "#16243d"; rr(x, bx, y0 + 44 - hh / 2, 9, hh, 4); }
+    semilla = 77; for (let bx = 98, i = 0; bx < w - 166; bx += 16, i++) { const hh = 12 + Math.abs(Math.sin(i * 0.9) * 26) + az() * 16; x.fillStyle = "#16243d"; rr(x, bx, y0 + 44 - hh / 2, 9, hh, 4); }
     x.fillStyle = "#16243d"; x.textAlign = "right"; x.font = F(800, 44); x.fillText(dur, w - 26, y0 + 46);
     x.fillStyle = "#d9d7c9"; x.fillRect(24, cabH + ondaH - 4, w - 48, 4);
     lineas.forEach((l, i) => textoSel(x, l, w / 2, cabH + ondaH + px * 0.5 + i * px * 1.22 + px * 0.36, px));
@@ -962,7 +962,7 @@ function poseAdriana(t) {
     if (t >= T.p3c) { Object.assign(pr, mira(0.05, 0.22)); pr.ojos = { abiertos: 0.9, x: 0.05, y: -0.5 }; }
     if (t >= T.p3e) {
       // el audio: cierra los ojos, resignada (sonrisa chiquita)
-      Object.assign(pr, { ...CARA.resignado, cejas: { alto: 0.4, ang: 0.6 }, boca: { sonrisa: 0.15, abierta: 0, ancho: 0.95 } }, mira(0.05, 0.08));
+      Object.assign(pr, { ...CARA.resignado, cejas: { alto: Number(G_.__cja ?? 0.0), ang: Number(G_.__cjg ?? 0.2) }, boca: { sonrisa: 0.15, abierta: 0, ancho: 0.95 } }, mira(0.05, 0.08));   // r3: cejas más bajas (con 0,4/0,6 asomaban como dos motas por el flequillo)
       pr.ojos = { abiertos: lerp(0.8, 0.0, eio(sg(t, T.p3e + 0.1, T.p3e + 0.5))), x: 0, y: -0.1, tension: 0.3 };
     }
     return pr;
@@ -1045,7 +1045,8 @@ function armarMarcelo(t) {
   // Q4: la mano va a la bandeja y se lleva el bizcocho al pecho
   if (t >= T.q4 && t >= T.toma - 0.45) {
     bandeja.updateMatrixWorld(true);
-    const w = bandeja.localToWorld(V3(-0.15, 0.06, -0.06));
+    // r3: la mano baja ENCIMA de la medialuna del borde (no entre las otras): la palma queda apoyada arriba, sin atravesar la masa
+    const w = bandeja.localToWorld(V3(-0.14, Number(G_.__bzy ?? 0.1), 0.07));
     const ida = eio(sg(t, T.toma - 0.45, T.toma - 0.05)), vuelta = eio(sg(t, T.toma + 0.1, T.toma + 0.6));
     pr.manoD = lerpV(lerpV(pr.manoD, aCuerpo(marcelo, w), ida), [-0.14, 0.46, 0.3], vuelta); pr.codoD = [-1, -0.5, -0.2];
     marcelo.poner(pr);
@@ -1147,11 +1148,12 @@ function renderAt(tIn) {
   lucas.raiz.visible = !(t < T.p3) && !pan && !insEst && !(t >= P2 && t < T.q3b) && !(t >= T.q4) && pa !== "portada";
   sillaL.rotation.y = L.campera ? Math.PI / 2 - 0.25 : lucas.raiz.rotation.y;
   // el bizcocho en la mano de Marcelo (P1, desde el final del IVA; Q4 el que se lleva)
-  bizMano.visible = false;
+  bizMano.visible = false; let bizPend = null;
   if (mEst && marcelo.raiz.visible) {
     const enP1 = !parte2 && t >= T.a1 + LEN.a1 - 0.45 && t < T.m3 + LEN.m3 + 0.2;
     const enQ4 = parte2 && t >= T.toma - 0.05;
-    if (enP1 || enQ4 || PORT) { const h = manoW(marcelo, "D"); bizMano.position.copy(h).add(V3(0, 0.035, 0)); bizMano.rotation.set(0.2, 0.6, 0.1); bizMano.visible = true; }
+    if (PORT) { const h = manoW(marcelo, "D"); bizMano.position.copy(h).add(V3(0, 0.035, 0)); bizMano.rotation.set(0.2, 0.6, 0.1); bizMano.visible = true; }
+    else if (enP1 || enQ4) bizPend = { enQ4 };   // se ubica después de la cámara (va del lado de la cámara)
   }
   // el celular de Adriana: en sus manos (P3) o sobre el escritorio (después de dejarlo)
   celA.visible = noche(t);
@@ -1204,6 +1206,23 @@ function renderAt(tIn) {
   if (pa === "portada") ponerCam(G_.__camPortada ?? [3.95, 1.55, 1.2, 0.05, 0.86, 0.93, 46], t, true);
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
+  if (bizPend) {
+    const { enQ4 } = bizPend; camera.updateMatrixWorld(true);
+      // r3: la medialuna se ve entera, sostenida DELANTE de la palma (del lado de la cámara), no hundida en la mano
+      const mano = marcelo.brazos[1].mano; mano.updateMatrixWorld(true);
+      const palma = mano.localToWorld(V3(0, -0.045, 0));
+      const aCam = V3(1.37, palma.y, -1.2).sub(palma); aCam.y = 0; aCam.normalize();   // hacia la cámara de Q4m (fija: sin saltos entre cortes)
+      const sost = palma.clone().addScaledVector(aCam, Number(G_.__bzd ?? 0.075)).add(V3(0, 0.02, 0));
+      let k = 1;
+      if (enQ4) {   // sale de la bandeja (su lugar exacto) y sube con la mano
+        bandeja.updateMatrixWorld(true);
+        const en0 = bizQ4.getWorldPosition(new THREE.Vector3());
+        k = eio(sg(t, T.toma + 0.1, T.toma + 0.6));
+        bizMano.position.copy(en0).lerp(sost, k);
+      } else bizMano.position.copy(sost);
+      bizMano.rotation.set(lerp(0, -0.5, k), bandeja.rotation.y + bizQ4.rotation.y + lerp(0, 0.6, k), 0);
+      bizMano.visible = true;
+    }
   camera.updateMatrixWorld(true);
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
 

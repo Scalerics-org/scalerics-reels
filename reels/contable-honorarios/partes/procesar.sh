@@ -17,7 +17,7 @@ v ${L1:-07-lucas-b}   l1                         # Lucas (Sadaltager) "¿Le cobr
 v ${A3:-08-adriana-e} a3 "atempo=1.06" 0.12      # "Le deseé buen fin de semana."
 v ${M5:-09-marcelo-b} m5 "atempo=1.05,$ALT" 0.25            # audio: "¡Igualmente, Adri! Che, una consultita…"
 v ${M6:-10-marcelo-b} m6                         # "Ahí va, Adri."
-v ${A4:-11-adriana-b} a4 "atempo=1.05" 0.26      # "Sí. Y le deseé buen fin de semana." (r1: 11-b; con 11-a el STT oía "deseo"; 11-b da "desee" en es-ES)
+v ${A4:-11-adriana-h} a4 "atempo=1.05,deesser=i=0.5:m=0.5:f=0.5:s=o" 0.26      # "Sí. Y le deseé buen fin de semana." (r3: 11-h, la única de 24 tomas en que el STT es-UY oye "desee"; de-esser suave en la "S" de "Sí.")
 v ${A5:-12-adriana-b} a5 anull 0.22              # "Nada. Pagaste el día uno."
 v ${M7:-13-marcelo-b} m7 anull 0.26              # "Claro. Vos sos la contadora."
 v ${A6:-14-adriana-b} a6 "atempo=1.15" 0.06   # r2: 14-b (la c: es-ES oía "un horario"); comprimir 0,06 + atempo 1,15 = 3,36 s

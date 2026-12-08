@@ -153,3 +153,31 @@ sigue asomando cortada a la izquierda; el dedo de Q1i es un cilindro simple; en 
 espera del candado). `paso10.sh` → `renders/contable-honorarios-final.mp4`: 48,17 s, 1080x1920, 30 fps (1445 cuadros), -14,1 LUFS,
 pico real -4,6 dBFS, sin clipping; voz−resto mínimo +17,5 LU. Hoja de cuadros (1 por segundo) mirada: sin cuadros negros, vacíos ni
 textos cortados. Portada sin cambios (cumple). Falta la ronda 3 de revisores independientes.
+
+## Ronda 3 de revisión (08-12)
+**Tiempos vigentes (48,63 s; parte 1 0-21,74 · cartel 21,74-24,04 · parte 2 + cierre 24,59 s = 50,6 %; cierre 3,2 s):** sin cambios hasta
+Q3a 35,83 (a4 35,93; cadenita 36,99) · Q4 39,02 (m3b 39,17) · Q4c 40,65 (a5 40,75) · Q4i 41,37 · Q4m 42,52 (m7 42,84; toma 43,52) ·
+a6 45,11 · tarjeta 45,17 · C 45,43 · línea chica 47,13.
+
+**Arte:**
+- Q4m: la mano baja ENCIMA de la medialuna del borde del lado de Marcelo (`bizQ4` = bizcochos[0]; destino local (-0,14, 0,10, 0,07),
+  `__bzy`), sin meterse entre las otras. La medialuna sale de su lugar exacto en la bandeja y sube con la mano (toma+0,1 → +0,6) y queda
+  sostenida DELANTE de la palma (7,5 cm hacia la cámara de Q4m, `__bzd`, dirección fija: no salta entre cortes): se ve entera, mismo tipo
+  y tamaño (med, 1,15) que las de la bandeja. Lo mismo en P1 (antes quedaba hundida en la mano como un pulgar). La portada (PORT) sin cambios.
+  El posicionamiento va DESPUÉS de ponerCam en renderAt (bizPend).
+- P3e: cejas de Adriana alto 0 / ang 0,2 (con 0,4 / 0,6 asomaban como dos motas marrones por el flequillo). Tarjeta "Marcelo · audio":
+  la onda termina 36 px antes ("0:03" con aire).
+- Cierre: la tarjeta "Comentá / HONORARIOS" entra en a6 + 0,06 (sobre "Comentá", todavía en el plano de Marcelo, 0,26 s antes del corte);
+  el pulso de HONORARIOS sigue cayendo sobre la palabra. El corte al plano de cierre sigue en DUR - 3,2 (el J-cut de 0,32 s se mantiene:
+  acortarlo llevaba el cierre a 3,4-3,5 s).
+
+**Sonido:**
+- "deseé": 18 tomas nuevas (08 g-r, 11 g-l; tono con "de-se-É, rima con llamé/café" y el texto con coma o puntos suspensivos). Para 11,
+  **11-h** es la única de 24 en que el STT es-UY oye "desee" (también después de comprimir + atempo + de-esser): a4 = 11-h (2,77 s, +0,48).
+  Para 08 ninguna: todas "deseo/dice/decía/desea"; también se probó recortar "le deseé buen fin de semana" de 11-h (oye "deseo" sin el
+  "Sí. Y" delante). **a3 queda con 08-e** (sin cambio). Hay que escucharla.
+- a4: `deesser=i=0.5:m=0.5:f=0.5:s=o` en procesar.sh (la "S" de "Sí.").
+- Aire antes de "Claro.": m7 = q4m + 0,32 (0,44 s después de "Pagaste el día uno."; era 0,22). Aire después de a4: 0,32 (era 0,52;
+  con la toma más larga la cadenita queda 2 s antes del corte y Q3a dura 3,19 s).
+- Medido: -13,9 LUFS (mezcla), pico real -4,3 dBTP, voz−resto mínimo +17,5 LU, máximo sin voz -31,3. `check`: 0 errores (sigue el
+  aviso "scalerics.com 1,47 s en pantalla", igual que antes).

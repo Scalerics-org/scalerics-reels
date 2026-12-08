@@ -82,10 +82,10 @@ T.a4 = r2(fin("l1b") + 0.14); T.q3a = r2(T.a4 - 0.1);   // Q3a (r1): corte a Adr
 T.cadena = r2(T.a4 + CORTE.a4 + 0.55);
 // Q4 · Día 10, 9:00 (el encuadre del cuadro 0): "¿Y a vos cuánto te debo?" · Q4c "Nada. Pagaste el día uno." · Q4m "Claro.
 // Vos sos la contadora."
-T.q4 = r2(fin("a4") + 0.52); T.m3b = r2(T.q4 + 0.15);   // r1: +0,2 de aire para que se vea apagar la lámpara
+T.q4 = r2(fin("a4") + 0.32); T.m3b = r2(T.q4 + 0.15);   // r1: +0,2 de aire para que se vea apagar la lámpara
 T.q4c = r2(fin("m3b") + 0.08); T.a5 = r2(T.q4c + 0.1);
 T.q4i = r2(T.a5 + CORTE.a5 - 0.02);   // Q4i (r2): inserto del panel sobre "Pagaste el día uno."
-T.q4m = r2(fin("a5") + 0.12); T.m7 = r2(T.q4m + 0.1); T.toma = r2(T.m7 + CORTE.m7 - 0.1);
+T.q4m = r2(fin("a5") + 0.12); T.m7 = r2(T.q4m + 0.32); T.toma = r2(T.m7 + CORTE.m7 - 0.1);   // r3: 0,44 s de aire antes de "Claro." (era 0,22)
 // C · Adriana a cámara: "Comentá HONORARIOS…"
 // r1 (sonido): J-cut: "Comentá" arranca sobre el plano de Marcelo y el corte al cierre cae 3,2 s antes del final
 T.a6 = r2(fin("m7") + 0.14);
@@ -246,7 +246,7 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
 }
 // C · "Comentá HONORARIOS" + "y te mando cómo funciona para tu estudio", debajo de la cara de Adriana
 {
-  const id = "s10-palabra", ini = r2(Math.max(T.palabra - 0.14, DUR - 3.0)), dur = r2(DUR - ini + 0.1);
+  const id = "s10-palabra", ini = r2(T.a6 + 0.06), dur = r2(DUR - ini + 0.1);   // r3: entra sobre "Comentá" (antes 0,5 s tarde, en DUR - 3,0)
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
@@ -259,7 +259,7 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
     P .c { margin-top: 10px; font: 700 50px/1.2 "Lexend", sans-serif; color: ${NAVY}; } P .c + .c { margin-top: 0; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>HONORARIOS</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu estudio</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.06, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.14);`,
+      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.06, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, ${r2(Math.max(0.32, T.palabra - ini + 0.02))});`,
   });
 }
 // la línea chica final: qué es y la web
