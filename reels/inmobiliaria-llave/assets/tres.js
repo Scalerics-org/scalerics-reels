@@ -1194,7 +1194,7 @@ function poseRomina(t, pa) {
       const u = sube2(t, T.p4, T.r3 - 0.06);
       pr = pie(lerp(PRP.x + 1.7, PRP.x, u), 0, lerp(PRP.z + 0.15, PRP.z, u), lerp(-0.75, -1.3, sube(t, T.d3 - 0.12, 0.3)), cara({ ojos: { abiertos: 1 }, cejas: { alto: 0.55, ang: 0.1 }, boca: { sonrisa: 0.35, ancho: 1 } }));
       pr.paso = 1 - sube(t, T.r3 - 0.2, 0.16); pr.pasoVel = 15; pr.inclina = 0.08 * pr.paso;
-      const ALTO = [0.3, 0.52, 0.3], MEDIO = [0.34, 0.36, 0.24];
+      const ALTO = [0.32, 0.42, 0.32], MEDIO = [0.36, 0.3, 0.26];   // (final) más abajo: con 0,52 los nudillos tocaban el mentón
       pr.manoI = ALTO.slice(); pr.codoI = [1, -0.4, -0.1];   // (ronda 3) la mano derecha cuelga al costado en todo el tramo: de lado parecía abrazar el llavero y de frente era mano en la cadera
       pr.cabeza = { giro: t >= T.yEllos ? lerp(0.1, 0.4, sube(t, T.yEllos, 0.3)) : 0.1, asiente: 0.0, ladea: 0.03 }; pr.ojos.x = t >= T.yEllos + 0.3 ? 0.4 : -0.4;
       if (t >= T.d3) { pr.manoI = lerpV(ALTO, MEDIO, sube(t, T.d3, 0.3)); pr.cabeza = { giro: 0.3, asiente: 0.05, ladea: 0.03 }; pr.ojos.x = -0.75; pr.cejas = { alto: 0.35, ang: 0.4 }; pr.boca = { sonrisa: 0.0, ancho: 0.95 }; }
@@ -1241,7 +1241,7 @@ function poseAna(t, pa) {
     }
   } else if (pa === "Q3b") {
     const u = sube2(t, T.q3b + 0.05, T.q3b + 1.05);
-    pr.giro = lerp(0.55, 2.75, sube(t, T.q3b + 0.02, 0.18)); pr.x = lerp(PANA.x, PTX + 0.12, u); pr.z = lerp(PANA.z, 0.2, u); pr.y = pisoPT(pr.z) * 0.95; pr.paso = 1;
+    pr.giro = lerp(0.55, 2.75, sube(t, T.q3b + 0.02, 0.18)); pr.x = lerp(PANA.x, PTX - 0.08, u); pr.z = lerp(PANA.z, 0.12, u);   // (final) más lejos de Diego: la cabeza le pisaba la cara pr.y = pisoPT(pr.z) * 0.95; pr.paso = 1;
   }
   if (VERM === "portada") { pr.x = PTX - 0.42; pr.giro = 0.3; pr.cabeza = { giro: 0.3, asiente: 0.02, ladea: 0.04 }; pr.ojos.x = 0.7; }   // (ronda 2) de 3/4: de perfil la boca son dos puntitos
   bocaVoz(pr, t, T.a1, ENV.a1, 0.55); bocaVoz(pr, t, T.a2, ENV.a2, 0.5); bocaVoz(pr, t, T.a1b, ENV.a1, 0.55);

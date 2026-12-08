@@ -141,3 +141,10 @@ Render: 10 min 54 s. Final: 1080x1920, 30 fps, -14,1 LUFS, pico real -5,8 dBTP, 
   caras, el fondo borroso de la tablet y el tercio inferior del formulario de la agenda.
 - snap.sh busca rutas "/home…" en la salida de snapshot: en un worktree fuera de /home no encuentra los PNG (están en
   .hyperframes/artifacts/snapshots/<id>/).
+
+## Pasada final del director de arte (08-12, sobre el render final)
+Ningún defecto alto. Corregidos los dos medios: Romina en P4/P4g llevaba el aro a la altura del mentón (ALTO 0,52 → 0,42,
+MEDIO 0,36 → 0,30) y en Q3b la cabeza de Ana pisaba la cara de Diego (destino PTX + 0,12, z 0,2 → PTX − 0,08, z 0,12).
+Re-render: 11 min 12 s (SwiftShader, 2 workers). Final -14,1 LUFS, pico real -7,0 dBTP, 46,40 s. Quedan bajos: pelo de Romina
+tocando el borde en P4g, aro cortado y agujero macizo en los insertos de la llave, fila "Reservada" que entra 0,2 s tarde en la
+tablet, salto de mirada de Diego en el primer cuadro de Q4d.
