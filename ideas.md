@@ -316,6 +316,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-09T12:10 -->
+- 09-12 · `dist-vacaciones` · Distribuidoras · Sistema a medida de gestión (precios por cliente, stock, cuentas y pedidos a mano de todo el equipo, sin depender de Rubén) · Rubén se va unos días a la playa y el celular no para: "Rubén, ¿a cuánto le vendo a Héctor?" · reservado por la corrida de las 12:10 UTC
+- 09-12 · `parrilla-para-llevar` · Restaurantes y parrillas · Pedidos online para llevar (menú en el celular, franja de retiro, pago, el pedido cae ordenado en la pantalla de la parrilla, aviso de listo) · domingo 12:30, el teléfono no para, comandas en servilletas, dos Martínez · reservado por la corrida de las 12:10 UTC
 
 
 
