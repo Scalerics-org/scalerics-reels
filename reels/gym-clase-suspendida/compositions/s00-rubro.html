@@ -16,8 +16,8 @@
     [data-composition-id="s00-rubro"] .chip.der { left: auto; right: 44px; }
     [data-composition-id="s00-rubro"] .chip { top: 300px; }
   </style>
-  <div id="root" data-composition-id="s00-rubro" data-width="1080" data-height="1920" data-duration="5.81">
-    <div id="s00-rubro-esc" class="esc clip" data-start="0" data-duration="5.81" data-track-index="0">
+  <div id="root" data-composition-id="s00-rubro" data-width="1080" data-height="1920" data-duration="5.71">
+    <div id="s00-rubro-esc" class="esc clip" data-start="0" data-duration="5.71" data-track-index="0">
       <div class="caja"><div class="tx"><span class="sel"><b></b><em>GIMNASIOS</em></span></div></div>
       <div class="chip">Martes, 6:10.</div>
     </div>
@@ -30,7 +30,7 @@
       const qa = (s) => Array.from(root.querySelectorAll(s));
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(q(".caja"), { scale: 1 }, { scale: 1.03, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.25);
-      tl.to([q(".caja"), q(".chip")], { y: -60, opacity: 0, duration: 0.16, ease: "power1.in" }, 3.93);
+      tl.to([q(".caja"), q(".chip")], { y: -60, opacity: 0, duration: 0.16, ease: "power1.in" }, 3.88);
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();

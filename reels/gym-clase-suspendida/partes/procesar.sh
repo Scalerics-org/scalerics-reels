@@ -17,9 +17,10 @@ tal() { ffmpeg -loglevel error -y -i partes/rec/$1.wav -af "atempo=${4:-$AT},${3
 WA="highpass=f=300,lowpass=f=3400,acompressor=threshold=-20dB:ratio=3:attack=3:release=80,volume=-2dB"   # audio de WhatsApp
 MIC="highpass=f=120,aecho=0.85:0.5:22:0.1"                                                                 # micrófono de vincha
 huecos ${R1:-01-romi-b}      r1 "0.642:1.205:0.3 2.555:3.155:0.28" "atempo=${AR:-1.12},$WA"   # Romi (Achernar) "Mauro… me quedé sin voz. La de las siete no la doy."
-tal    ${M2:-02-mauro-c}     m2                                                    # Mauro (Sadaltager) "Tranquila, Romi. Yo aviso."
+tal    ${M2:-02-mauro-e}     m2                                                    # Mauro (Sadaltager) "Tranquila, Romi. Yo aviso."
 tal    ${G3:-03-graciela-a}  g3                                                    # Graciela (Gacrux) "Mauro, ¿y la clase?"
-tal    ${M4:-04-mauro-c}     m4                                                    # Mauro "¡La suspendí! ¿No vieron el grupo?"
+huecos ${M4:-04-mauro-d}     m4 "0.988:1.391:0.34" "atempo=1.04"   # (r1 S1) retoma con "¡La suspendí!" marcado y hueco 0,32 antes de "¿No vieron…"
+#                                                   # Mauro "¡La suspendí! ¿No vieron el grupo?"
 tal    ${G5:-05-graciela-a}  g5                                                    # Graciela "¿Cuál de los cuatro?" (P3 y Q4)
 tal    ${N6:-06-nacho-a}     n6                                                    # Nacho (Achird) "¿No estaba suspendida?"
 tal    ${M7:-07-mauro-a}     m7 "$MIC"                                             # Mauro por el micrófono "La de las siete."
@@ -27,8 +28,8 @@ tal    ${NAR:-08-narrador-b} narrador anull ${AN:-1.18}                         
 huecos ${G9:-09-graciela-c}  g9 "0.583:0.996:0.28" "atempo=$AT"                                  # Graciela "Bueno. Vuelvo a la cama."
 tal    ${G10:-10-graciela-b} g10                                                   # Graciela "Mauro, ¿y el grupo?"
 tal    ${M11:-11-mauro-b}    m11 "$MIC"                                            # Mauro (mic) "Quedó para los memes."
-tal    ${M12:-12-mauro-b}    m12 "$MIC"                                            # Mauro (mic) "Los cuatro."
-tal    ${M13:-13-mauro-c}    m13 anull 1.08                                                  # Mauro a cámara "Comentá PIJAMA y te mando cómo funciona para tu gimnasio."
+tal    ${M12:-12-mauro-d}    m12 "$MIC"                                            # Mauro (mic) "Los cuatro."
+tal    ${M13:-13-mauro-c}    m13 anull 1.16                                                  # Mauro a cámara "Comentá PIJAMA y te mando cómo funciona para tu gimnasio."
 # cada voz a -16 LUFS integrados, con limitador a -1,5 dBFS (los picos de las consonantes)
 for f in r1 m2 g3 m4 g5 n6 m7 narrador g9 g10 m11 m12 m13; do
   txt=$(ffmpeg -hide_banner -nostats -i assets/voice/$f.wav -af ebur128=peak=true -f null - 2>&1)

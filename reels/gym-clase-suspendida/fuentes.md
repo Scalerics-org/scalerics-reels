@@ -23,5 +23,7 @@ Nuevos en este reel (BigSoundBank, Joseph Sardin, licencia CC0 1.0; bajados en m
 De otros reels del repo:
 - `assets/sfx/bsb-ronquido.wav` (Mauro dormido, Q3d): de `reels/dist-comisiones`, "Man snoring" (#0170), BigSoundBank,
   Joseph Sardin, CC0 1.0, https://bigsoundbank.com/man-snoring-s0170.html
-- `assets/sfx/llaves.wav` (de `reels/gym-prueba` / `inmobiliaria-llave`) y el resto de `assets/sfx` y `assets/bgm`
+- `assets/sfx/llaves.wav` (las llaves de Mauro, P3m): "Keys in a hand" (#0445), BigSoundBank, Joseph Sardin, CC0 1.0,
+  https://bigsoundbank.com/keys-in-a-hand-s0445.html (acreditado también en `reels/taller-presupuestos/fuentes.md`)
+- El resto de `assets/sfx` y `assets/bgm`
   (spinning.mp3, pizzicato.wav): los de `reels/gym-prueba` (créditos en los `fuentes.md` de los reels de donde vienen).

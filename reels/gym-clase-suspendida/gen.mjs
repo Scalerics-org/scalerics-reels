@@ -34,31 +34,32 @@ const R1_CORTO = process.env.R1_ENTERO ? LEN.r1 : r2(CORTE.r1[1] - 0.04);
 // ---- parte 1 · martes de lluvia ----
 // P1 · cuadro 0: el dormitorio a oscuras, Mauro sentado en la cama en pijama, el audio de Romi · se para de un salto: "Tranquila,
 // Romi. Yo aviso."
-T.r1 = 0.2;
+T.r1 = 0.15;
 T.para = r2(fin("r1") + 0.02); T.m2 = r2(fin("r1") + 0.24);
 // P2 · el montaje de los avisos (el celular de Mauro ≥ 65 %): el grupo SOCIOS (183) que tapa el aviso · la historia con 3 vistas
 // · la lista a mano (6:20 → 6:51, 5 de 14) · la foto de Nacho, "¿Abrís?"
 T.p2 = r2(fin("m2") + 0.12);
-T.envia = r2(T.p2 + 0.12); T.tapan = r2(T.p2 + 0.4); T.rotAviso = r2(T.p2 + 1.1);
-T.p2l = r2(T.p2 + 1.65);   // (duración) sin la historia de 3 vistas: plan.md, "si la parte 1 se alarga"
-T.marcas = [0.12, 0.31, 0.5, 0.69, 0.88].map((d) => r2(T.p2l + d));
-T.p2f = r2(T.p2l + 1.15); T.foto = r2(T.p2f + 0.08);
-T.p3 = r2(T.p2f + 0.82);
+T.envia = r2(T.p2 + 0.02); T.tapan = r2(T.p2 + 0.3); T.rotAviso = r2(T.p2 + 0.95);   // (r1 A11) el aviso ya está al entrar: la pantalla no arranca vacía
+ T.tapan = r2(T.p2 + 0.3); T.rotAviso = r2(T.p2 + 0.85);
+T.p2l = r2(T.p2 + 1.45);   // (duración) sin la historia de 3 vistas: plan.md, "si la parte 1 se alarga"
+T.marcas = [0.1, 0.27, 0.44, 0.61, 0.78].map((d) => r2(T.p2l + d));
+T.p2f = r2(T.p2l + 1.02); T.foto = r2(T.p2f + 0.08);
+T.p3 = r2(T.p2f + 0.78);
 // P3 · 7:00, la vereda bajo la lluvia: Mauro llega corriendo en pijama, el paraguas se da vuelta; los nueve bajo el alero; el
 // contador rojo · P3b contraplano: "Mauro, ¿y la clase?" / "¡La suspendí! ¿No vieron el grupo?" · pausa (solo la lluvia) · P3g
 // primer plano de Graciela: "¿Cuál de los cuatro?" · P3m Mauro con la llave a medio meter y los cuatro chips de grupo
 T.paraguas = r2(T.p3 + 0.55); T.cont = [0.25, 0.55, 0.85].map((d) => r2(T.p3 + d));
-T.p3b = r2(T.p3 + 1.05); T.g3 = r2(T.p3b + 0.1);
-T.m4 = r2(fin("g3") + 0.06);
+T.p3b = r2(T.p3 + 0.95); T.g3 = r2(T.p3b + 0.1);
+T.m4 = r2(fin("g3") + 0.06); T.p3c = r2(T.m4 - 0.08);   // (r1 S9) P3c: el contraplano de Mauro (de frente) para su línea
 T.p3g = r2(fin("m4") + 0.62); T.g5 = r2(T.p3g + 0.1);
-T.p3m = r2(fin("g5") + 0.06); T.chips = [0.08, 0.2, 0.32, 0.44].map((d) => r2(T.p3m + d));
+T.p3m = r2(fin("g5") + 0.06); T.chips = [0.06, 0.16, 0.26, 0.36].map((d) => r2(T.p3m + d));
 T.p4 = r2(T.chips[3] + 0.45);
 // P4 · 7:10, la sala con luz de mañana: los nueve pedaleando mojados; Mauro en pijama con la vincha: "¿No estaba suspendida?" /
 // pausa / "La de las siete." (gira la perilla: arranca la música; stinger)
-T.n6 = r2(T.p4 + 0.32);
-T.p4b = r2(fin("n6") + 0.1); T.m7 = r2(fin("n6") + 0.42); T.musica = r2(fin("m7") + 0.02);
-const P1 = r2(fin("m7") + 0.38);
-const P2 = r2(P1 + Math.max(2.3, LEN.nar + 0.15));
+T.n6 = r2(T.p4 + 0.25);
+T.p4b = r2(fin("n6") + 0.1); T.m7 = r2(fin("n6") + 0.42); T.musica = r2(T.m7 + 0.2);   // (r1 S5) la música arranca con la línea y se oye ~0,8 s antes del corte
+const P1 = r2(fin("m7") + 0.42);
+const P2 = r2(P1 + Math.max(2.3, LEN.nar + 0.05));
 // ---- parte 2 · el mismo martes, otra vez ----
 // Q1 · el MISMO encuadre de P1; el mismo audio (cortado) y el mismo "Tranquila, Romi. Yo aviso." · zambullida al celular: la app
 // de reservas, "Suspender clase" → "Avisar a los 14" → "Enviado a 14 ✓ · 6:11"
@@ -70,27 +71,27 @@ T.q2 = r2(T.enviado + 0.66);
 // Q2 · 6:14, la casa de Graciela: piloto y bidón; vibra · Q2i su WhatsApp: [Pasarme a las 19] → "Listo ✓" · Q2b "Bueno. Vuelvo a la
 // cama." y cuelga el piloto
 T.vibraG = r2(T.q2 + 0.2); T.q2i = r2(T.q2 + 0.5); T.rotQ2 = r2(T.q2i + 0.2);
-T.tocaG = r2(T.q2i + 1.05); T.listo = r2(T.tocaG + 0.14);
-T.q2b = r2(T.listo + 0.5); T.g9 = r2(T.q2b + 0.1); T.cuelga = r2(T.q2b + 0.35);
+T.tocaG = r2(T.q2i + 1.12); T.listo = r2(T.tocaG + 0.14);
+T.q2b = r2(T.listo + 0.5); T.g9 = r2(T.q2b + 0.1); T.cuelga = r2(T.q2b - 0.3);   // (r1 A3) el piloto se cuelga durante el inserto: el corte esconde el gesto
 T.q3 = r2(fin("g9") + 0.22);
 // Q3 · el panel "Clase suspendida" en el celular de Mauro · Q3p la misma puerta a las 7:00, vacía · Q3d Mauro dormido otra vez
-T.filas = [0.1, 0.36, 0.98, 1.2].map((d) => r2(T.q3 + d));
-T.q3p = r2(T.q3 + 1.5); T.q3d = r2(T.q3p + 0.78);
+T.filas = [0.0, 0.0, 0.98, 1.2].map((d) => r2(T.q3 + d));   // (r1 A11) la primera fila ya al entrar
+T.q3p = r2(T.q3 + 1.8); T.q3d = r2(T.q3p + 0.78);
 T.q4 = r2(T.q3d + 0.8);
 // Q4 · 19:00, la sala llena y seca: "Mauro, ¿y el grupo?" / "Quedó para los memes." / "¿Cuál de los cuatro?" / "Los cuatro." ·
 // Q4c el celular en el soporte del manubrio: el grupo con "¡Feliz cumple, Graciela!"
-T.g10 = r2(T.q4 + 0.3);
+T.g10 = r2(T.q4 + 0.45);
 T.q4b = r2(fin("g10") + 0.04); T.m11 = r2(fin("g10") + 0.15);
 T.q4g = r2(fin("m11") + 0.1); T.g5b = r2(T.q4g + 0.18);
 T.q4m = r2(fin("g5b") + 0.04); T.m12 = r2(fin("g5b") + 0.14);
 T.q4c = r2(T.m12 - 0.06);   // el celular del manubrio entra con "Los cuatro."
-T.c = r2(fin("m12") + 0.45);
+T.c = r2(fin("m12") + 0.45);   // (r1 A2) la voz del cierre arranca 0,22 s antes del corte: el cierre queda en ~3,0 s
 // C · Mauro a cámara en la bici de instructor: "Comentá PIJAMA y te mando cómo funciona para tu gimnasio."
-T.m13 = r2(T.c + 0.12);
+T.m13 = r2(T.c - 0.22);
 const iPal = PAL.m13.findIndex((w) => /PIJAMA/i.test(w.text ?? w.word ?? ""));
-T.palabra = r2(T.m13 + Math.max(0.1, (PAL.m13[iPal >= 0 ? iPal : 1].start ?? 0.4) - 0.12));
-const DUR = Math.ceil((Math.ceil((fin("m13") + 0.36) * 30) / 30) * 1e4) / 1e4;
-T.chica = r2(DUR - 1.55);
+T.palabra = r2(Math.max(T.c + 0.03, T.m13 + Math.max(0.1, (PAL.m13[iPal >= 0 ? iPal : 1].start ?? 0.4) - 0.12)));
+const DUR = Math.ceil((Math.ceil((fin("m13") + 0.15) * 30) / 30) * 1e4) / 1e4;
+T.chica = r2(DUR - 1.5);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -176,7 +177,7 @@ const CHIPS = [
   ["s05-chip", T.q2, T.q2i, "6:14.", "", 96],
   ["s06-chip", T.q2b, T.q3, "6:14.", "", 96],
   ["s07-chip", T.q3p, T.q3d, "7:00.", "verde", 96],
-  ["s08-chip", T.q3d, T.q4, "6:15 · Mauro: durmiendo", "chico", 96],
+  ["s08-chip", T.q3d, T.q4, "7:00 · Mauro: durmiendo", "chico", 96],
   ["s09-chip", T.q4, T.q4b, "Martes, 19:00.", "", 96],
 ];
 for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
@@ -249,7 +250,7 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
 
 // C · "Comentá PIJAMA" + "y te mando cómo funciona para tu gimnasio", debajo de la cara de Mauro
 {
-  const id = "s20-palabra", ini = T.palabra, dur = r2(T.chica - T.palabra);
+  const id = "s20-palabra", ini = T.palabra, dur = Math.ceil((DUR - T.palabra) * 100) / 100;   // (r1 A2) la tarjeta queda entera hasta el final
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
@@ -263,7 +264,7 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>PIJAMA</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu gimnasio</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
       tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.08, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.32);
-      tl.to(q(".caja"), { y: -170, scale: 0.86, duration: 0.25, ease: "power2.inOut" }, ${r2(Math.max(0.6, T.chica - T.palabra - 0.3))});`,
+`,
   });
 }
 // la línea chica final: qué es y la web (el último 1,5 s)
@@ -294,10 +295,10 @@ const s = (f, t, db, o = {}) => S.push([f, r2(t), db, o]);
 const pop = (t, techo = -40) => s("sfx/pop.mp3", t, 0, { desde: 0.11, techo });
 const VOZ = [];
 const voz = (f, t, db = -1, o = {}) => { s(`voice/${f}.wav`, t, db, { voz: true, fin: 0.04, ...o }); VOZ.push([r2(t - 0.3), r2(t + (o.dur ?? LEN[f]) + 0.4)]); };
-const noti = (t, techo = -40) => s("sfx/notification.mp3", t - 0.05, 0, { techo, dur: 0.35, fin: 0.12 });
+const noti = (t, techo = -40, full = false) => s("sfx/notification.mp3", t - 0.05, 0, { techo, dur: 0.35, fin: 0.12, full });
 const vibra = (t, techo = -42) => s("sfx/vibra.wav", t, 0, { techo, dur: 0.5, fin: 0.1 });
-const ding = (t, techo = -39) => s("sfx/cero.mp3", t, 0, { techo });
-const toque = (t, techo = -38) => s("sfx/click-soft.mp3", t, 0, { techo });
+const ding = (t, techo = -39) => s("sfx/cero.mp3", t, 0, { techo, full: true });
+const toque = (t, techo = -41) => s("sfx/click-soft.mp3", t, 0, { techo, full: true });
 const tic = (t, techo = -41) => s("sfx/k-tick-1.wav", t, 0, { techo });
 const whoosh = (t, techo = -40) => s("sfx/whoosh-short.mp3", t, 0, { techo: Math.max(techo, -40) });
 const tecla = (t, techo = -43) => s("sfx/key-press.mp3", t, 0, { desde: 0.1, techo, dur: 0.15, fin: 0.05 });
@@ -315,12 +316,12 @@ voz("m2", T.m2, -1);
 // P2 · el montaje: el aviso sale (whoosh), lo tapan las notificaciones, la historia, las tildes a mano, la foto que vibra
 whoosh(T.p2 - 0.04, -44);
 tecla(T.p2 + 0.02, -45); s("sfx/whoosh.mp3", T.envia, 0, { techo: -46, vel: 1.5, dur: 0.4, fin: 0.1 });
-for (let i = 0; i < 6; i++) noti(T.tapan + i * 0.14, -47 - (i % 3));
+for (let i = 0; i < 6; i++) noti(T.tapan + i * 0.14, -45 - (i % 3), true);
 s("sfx/whoosh-short.mp3", T.tapan + 0.55, 0, { techo: -45 });
 pop(T.rotAviso, -44);
 whoosh(T.p2l - 0.03, -46);
 T.marcas.forEach((t, i) => { for (let k = 0; k < 3; k++) tecla(t - 0.15 + k * 0.05, -47); tic(t, -43); });
-vibra(T.p2f - 0.05, -42); noti(T.foto, -41);
+vibra(T.p2f - 0.05, -42); noti(T.foto, -42, true);
 // P3 · la vereda: la lluvia fuerte, los pasos en el charco, el paraguas que se da vuelta, las llaves, los chips
 lluvia("bsb-lluvia-vereda", T.p3, T.p4, -41, { fi: 0.05 });
 pasos(T.p3 + 0.05, T.p3 + 1.1, -46, 0.22);
@@ -339,7 +340,7 @@ s("sfx/fs-bici-fija.mp3", T.p4, 0, { loop: true, dur: r2(P1 - T.p4), fi: 0.1, fi
 voz("n6", T.n6, -1);
 s("sfx/k-switch-3.wav", T.musica - 0.12, 0, { techo: -42 });
 voz("m7", T.m7, -1);
-MUS(T.musica, P1, { fi: 0.03, fin: 0.02, techo: -40, sinDuck: true });
+MUS(T.musica, P1, { fi: 0.05, fin: 0.02, techo: -39, full: true, duck: [[T.musica - 0.3, fin("m7") + 0.1, 0.35]] });
 // ---- cartel ----
 s("sfx/stinger.wav", P1 + 0.02, 0, { techo: -38, dur: 0.6, fin: 0.25 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.2), r2(P1 + 0.06 + LEN.nar + 0.3)]);
@@ -353,20 +354,20 @@ voz("r1", T.r1b, -1, { dur: R1_CORTO, fin: 0.08 });
 voz("m2", T.m2b, -1);
 whoosh(T.q1i - 0.25, -44); pop(T.rotQ1, -46);
 toque(T.suspende - 0.04, -42); tic(T.suspende + 0.1, -45);
-toque(T.avisar - 0.04, -42); s("sfx/whoosh.mp3", T.avisar + 0.03, 0, { techo: -45, vel: 1.5, dur: 0.4, fin: 0.1 }); ding(T.enviado + 0.03, -42);
+toque(T.avisar - 0.04, -42); s("sfx/whoosh.mp3", T.avisar + 0.03, 0, { techo: -45, vel: 1.5, dur: 0.4, fin: 0.1 }); ding(T.enviado + 0.03, -44);
 // Q2 · la casa de Graciela: la lluvia en su ventana, vibra, el chat, el toque, "Listo", el piloto en el perchero
 lluvia("bsb-lluvia-ventana", T.q2, T.q3, -46, { lp: 2200 });
-vibra(T.vibraG, -42); noti(T.vibraG + 0.2, -42);
+vibra(T.vibraG, -42); noti(T.vibraG + 0.2, -42, true);
 whoosh(T.q2i - 0.04, -45); pop(T.rotQ2, -46);
 toque(T.tocaG - 0.04, -42); ding(T.listo + 0.03, -42);
 voz("g9", T.g9, -1);
-s("sfx/k-cloth_2.wav", T.cuelga, 0, { techo: -43, dur: 0.35, fin: 0.1 }); s("sfx/k-plastico.wav", T.cuelga + 0.45, 0, { techo: -44 });
+s("sfx/k-cloth_2.wav", T.cuelga, 0, { techo: -43, dur: 0.35, fin: 0.1 }); s("sfx/k-plastico.wav", T.cuelga + 0.2, 0, { techo: -44 });
 // Q3 · el panel: un tic por fila (el 0 → 12 en tics); la puerta vacía con la lluvia sola; Mauro dormido, un ronquido corto
 whoosh(T.q3 - 0.04, -45);
 T.filas.forEach((t, i) => { tic(t, -44); if (i === 1) for (let k = 1; k < 6; k++) tic(t + k * 0.12, -47); if (i === 3) ding(t + 0.05, -44); });
 lluvia("bsb-lluvia-vereda", T.q3p, T.q3d, -41, { fi: 0.05, fin: 0.05 });
 lluvia("bsb-lluvia-ventana", T.q3d, T.q4, -47, { fi: 0.05, lp: 2000 });
-s("sfx/bsb-ronquido.wav", T.q3d + 0.12, 0, { desde: 4.2, dur: 0.75, fi: 0.04, fin: 0.15, techo: -40 });
+s("sfx/bsb-ronquido.wav", T.q3d + 0.05, 0, { desde: 0.45, dur: 0.75, fi: 0.04, fin: 0.15, techo: -40, full: true });   // (r1 S2; el archivo ya venía recortado: "desde 4,2" caía en silencio) que se oiga sobre la lluvia
 // Q4 · 19:00: la música de la clase (baja bajo las voces), las bicis; el celular en el soporte (notificación)
 MUS(T.q4, DUR, { techo: -41, fi: 0.2 });
 s("sfx/fs-bici-fija.mp3", T.q4, 0, { loop: true, dur: r2(T.c - T.q4), fi: 0.1, fin: 0.15, techo: -46 });
@@ -375,7 +376,8 @@ voz("g10", T.g10, -1);
 voz("m11", T.m11, -1);
 voz("g5", T.g5b, -1);
 voz("m12", T.m12, -1);
-noti(T.q4c + 0.05, -44);
+noti(T.q4c + 0.05, -44, true);
+pop(T.q3p + 0.12, -43); pop(T.q4 + 0.05, -44);   // (r1 S10) "En la puerta: 0" y "Vinieron 14 ✓"
 // C · Mauro a cámara: pop en PIJAMA, la línea chica
 voz("m13", T.m13, -1);
 pop(T.palabra + 0.02, -40);
@@ -415,7 +417,7 @@ const PICO = Number(process.env.PICO ?? -19);
 // medir-sfx.py (≤ -31)
 const CAMA = Number(process.env.CAMA ?? 2.5);
 SFX_DB = Number(process.env.SFX_DB ?? -4);   // todo lo que no es voz baja 4 dB: los efectos que se pisan (catarata de notificaciones, lluvia + pasos) quedaban sobre -31
-const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, (o.techoPropio ? o.techo : Math.min(o.techo ?? TECHO, TECHO)) - 6 - L.M, (o.pico ?? PICO) - L.pk) + (esCama(f) ? CAMA : 0) + (o.extra ?? 0) + SFX_DB); };
+const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, (o.techoPropio ? o.techo : Math.min(o.techo ?? TECHO, TECHO)) - 6 - L.M, (o.pico ?? PICO) - L.pk) + (esCama(f) ? CAMA : 0) + (o.extra ?? 0) + (o.full ? 0 : SFX_DB)); };   // full: sin el -4 parejo (r1 S2/S3)
 var SFX_DB;
 function mezcla(lista, salida, dur) {
   const args = ["-y", "-loglevel", "error"];

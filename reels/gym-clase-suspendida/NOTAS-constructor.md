@@ -115,3 +115,31 @@ real CC0 (de dist-comisiones). Música: spinning.mp3 arranca seca en 19,06 y cor
 - Graciela en P3 no se ve "chorreando" salvo las gotas de la capucha en P3g; el pelo de los socios no está mojado.
 - Q4c: el celular está "en el soporte del manubrio" como inserto, no se ve el soporte.
 - No se miró cuadro por cuadro a 30 fps en los cortes.
+
+## Ronda 1 de corrección (09-12, sobre qa-arte, qa-sonido y qa-guion)
+**Duración nueva: 43,53 s.** Parte 1 0-19,40 · cartel 19,40-21,73 · parte 2 21,73-40,54 · cierre 40,54-43,53 (2,99 s; la
+voz del cierre arranca 0,22 s antes del corte) · parte 2 + cierre 21,8 s (50,1 %). Beats: p2 5,71 · p2l 7,16 · p2f 8,18 ·
+p3 8,96 · p3b 9,91 · p3c 11,38 · p3g 14,61 · p3m 15,62 · p4 16,43 · p4b 17,92 · música 18,44 · q1 21,73 · q1i 25,71 ·
+q2 27,45 · q2i 27,95 · q2b 29,71 · q3 31,72 · q3p 33,52 · q3d 34,30 · q4 35,10 · q4b 36,79 · q4g 38,23 · q4c 39,34 · c 40,54 ·
+tarjeta 40,57-fin · línea chica 42,03-fin.
+- Voces: m4 = retoma 04-mauro-d ("¡La suspendí!" marcado, hueco 0,34, atempo 1,04: el STT oye "la suspendí No vieron el
+  grupo"); m2 = 02-mauro-e (oye "yo aviso"); m12 = 12-mauro-d; m13 atempo 1,16 (3,06 s). `partes/lineas-r.tsv`.
+- Arte: P3b del otro lado (Graciela a la vista, la cola a ella) + P3c contraplano de Mauro de frente por encima de los socios;
+  socia A más lejos de la capucha; cola de las burbujas siempre hacia abajo; tarjeta PIJAMA entera hasta el final con la línea
+  chica abajo; el piloto y el bidón se cuelgan/dejan durante el inserto (Q2b sin gestos de brazo); sin zambullida 3D en Q1
+  (push-in y corte al celular); auriculares propios de Mauro (solo P4: antes se veían siempre, el "semidisco verde"); mechones
+  en la nuca; Mauro dormido sin auriculares, tapado por una frazada propia (guarda plana) y el celular boca abajo en la mesita;
+  P4 por encima del hombro de Mauro (pijama + vincha adelante, los nueve de frente); lluvia más fina (9 mm) que se saca a ≤ 1,2 m
+  de cámara y en pantalla sobre las caras; horas del grupo 6:12 → 6:20; mensajes de la noche antes del aviso; la app con "Más
+  tarde"; la primera fila del panel al entrar; contador que crece por filas; P3m más baja (sin el cartel), chips debajo de la
+  cara; CERRADO más grande arriba de las cabezas y Q3p más cerca; toques con dedo (círculo) en la app y el WhatsApp; el
+  cuadrito verde del dormitorio corrido; reloj oculto en P4 y Q4g; P1 push-in; la burbuja-audio más abajo (no tapa el
+  despertador).
+- Sonido: SFX_DB -4 no aplica a notificaciones/toques/dings/ronquido/música de P4 (`full`); ronquido arreglado (el archivo ya
+  venía recortado: "desde 4,2" caía en silencio); la música arranca con "La de las siete." (18,44) y suena hasta el stinger;
+  pops en "En la puerta: 0" y "Vinieron 14 ✓". Mezcla: voz-resto mínimo +13,2 LU (mediana 28,2), sin voz máximo -31,1,
+  paso10 PRUEBA linear -13,94 / TP -2,46.
+- Guion: lista tildada Marta/Fede/Lucía/Carlos/Rosa; "A cada uno le llega un mensaje con su nombre." (42 px); chip "7:00 ·
+  Mauro: durmiendo"; la burbuja de Romi en Q1 solo hasta "sin voz."; descripcion.txt sin la historia; portada "¿Y la clase?"
+  con fondo limpio nuevo (cámara más baja: el cartel no asoma); crédito de llaves.wav; encabezado de guion.txt.
+- `check --json` ok. Pasada completa cada 0,5 s (renders/snap/r1pasa) + controles (r1b, r1c, r1d, prev r1c-r1e).
