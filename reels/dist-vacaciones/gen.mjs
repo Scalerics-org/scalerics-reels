@@ -40,44 +40,44 @@ const CORTE = { g1: corteUlt("g1"), g2: corteUlt("g2"), n4: corteVoz("n4"), r7: 
 // P1 · cuadro 0: Rubén acostado en la reposera · "Diez días sin la distribuidora." · se baja el sombrero · vibra
 T.r1 = 0.15; T.baja = r2(fin("r1") - 0.3); T.vibra1 = r2(fin("r1") + 0.15);
 // P1i · inserto del celular en la heladerita: "Nico · llamando" → atiende · Nico ya habla
-T.p1i = r2(T.vibra1 + 0.25); T.atiende = r2(T.p1i + 0.22); T.n1 = r2(T.atiende + 0.05);
+T.p1i = r2(T.vibra1 + 0.2); T.atiende = r2(T.p1i + 0.22); T.n1 = r2(T.atiende + 0.05);
 // P2 · pantalla partida: arriba Nico en la vereda de Súper Héctor (Héctor espera de brazos cruzados); abajo Rubén
-T.p2 = r2(T.n1 + 0.4); T.r2 = r2(fin("n1") + 0.03); T.n2 = r2(fin("r2") + 0.03); T.r3 = r2(fin("n2") + 0.03);
+T.p2 = r2(T.n1 + 0.35); T.r2 = r2(fin("n1") + 0.03); T.n2 = r2(fin("r2") + 0.03); T.r3 = r2(fin("n2") + 0.03);
 // P2c · Rubén solo: mira el bolso, saca el cuaderno y lo levanta (pausa ≥ 0,6 s) · "Que está acá." · push-in al cuaderno
-T.p2c = r2(fin("r3") + 0.06); T.saca = r2(T.p2c + 0.08); T.r4 = r2(fin("r3") + 0.6); T.rotCuad = r2(fin("r4") - 0.1);
+T.p2c = r2(fin("r3") + 0.06); T.saca = r2(T.p2c + 0.3); T.r4 = r2(fin("r3") + 0.56); T.rotCuad = r2(fin("r4") - 0.2);
 // P3 · montaje mudo: la playa se vuelve oficina (Día 1 → Día 3, llamadas 3 → 17 → 41)
-T.p3 = r2(fin("r4") + 0.4); T.p4 = r2(T.p3 + 1.42);
+T.p3 = r2(fin("r4") + 0.5); T.p4 = r2(T.p3 + 1.36);
 // P4 · Día 3: Rubén con la laptop en las rodillas · rótulo de la plata · vibra · partida con Graciela
-T.vibra2 = r2(T.p4 + 0.85); T.p4b = r2(T.vibra2 + 0.15); T.g1 = r2(T.p4b + 0.06);
+T.vibra2 = r2(T.p4 + 0.76); T.p4b = r2(T.vibra2 + 0.15); T.g1 = r2(T.p4b + 0.06);
 // P4c · Rubén solo, push-in en la pausa (≥ 0,7 s) · "¡No! ¡Molestame!" · tono de cortado · rótulo "a otro"
 T.p4c = r2(fin("g1") + 0.05); T.r5 = r2(fin("g1") + 0.7); T.cortado = r2(fin("r5") + 0.05); T.rotOtro = r2(fin("r5") + 0.08);
 // P5 · Día 4, 8:00, la oficina: Rubén con el sombrero y la nariz roja; Nico en la puerta (los dos en cuadro) · P5r push-in a
 // Rubén: "Acá descanso más."
-T.p5 = r2(fin("r5") + 0.52); T.n3 = r2(T.p5 + 0.25);
+T.p5 = r2(fin("r5") + 0.92); T.n3 = r2(T.p5 + 0.25);
 T.p5r = r2(fin("n3") + 0.15); T.r6 = r2(fin("n3") + 0.5); T.rotVac = r2(fin("r6") + 0.1);
-const P1 = r2(fin("r6") + 0.78);
+const P1 = r2(fin("r6") + 0.72);
 const NAR0 = -0.1;
 const MAS_NAR = (() => { const txt = execSync(`ffmpeg -hide_banner -i assets/voice/nar.wav -af silencedetect=n=-38dB:d=0.06 -f null - 2>&1`).toString(); const fn = [...txt.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]).filter((x) => x < LEN.nar - 0.3); return fn.length ? fn.at(-1) : LEN.nar * 0.72; })();
-const P2 = r2(P1 + Math.max(1.72, NAR0 + LEN.nar + 0.02));
+const P2 = r2(P1 + Math.max(1.6, NAR0 + LEN.nar + 0.02));
 // ---- parte 2 · el mismo 2 de enero, desde las 10:00 ----
 // Q1 · EL ENCUADRE DEL CUADRO 0 (callback), el mismo audio · el celular no vibra · levanta el sombrero: nada
-T.q1 = P2; T.r1b = r2(P2 + 0.2); T.baja2 = r2(fin("r1b") - 0.3); T.levanta = r2(fin("r1b") + 0.55); T.rotCada = r2(T.levanta + 0.05);
+T.q1 = P2; T.r1b = r2(P2 + 0.2); T.baja2 = r2(fin("r1b") - 0.3); T.levanta = r2(fin("r1b") + 0.55); 
 // Q2 · la vereda de Súper Héctor: Nico con la ficha en el celular · inserto · contraplano de Héctor · "Lo tengo acá."
-T.q2 = r2(T.levanta + 0.65); T.n4 = r2(T.q2 + 0.2); T.q2i = r2(T.q2 + 0.4);
-T.q2h = r2(fin("n4") + 0.04); T.h1 = r2(T.q2h + 0.06); T.q2n = r2(fin("h1") + 0.06); T.n5 = r2(T.q2n + 0.22);
+T.q2 = r2(T.levanta + 0.5); T.n4 = r2(T.q2 + 0.1); T.q2i = r2(T.q2 + 0.4);
+T.q2h = r2(fin("n4") + 0.04); T.rotCada = r2(T.q2h + 0.1); T.h1 = r2(T.q2h + 0.06); T.q2n = r2(fin("h1") + 0.06); T.n5 = r2(T.q2n + 0.22);
 T.tocaH = r2(fin("n5") + 0.05); T.okH = r2(T.tocaH + 0.2);
 // Q3 · el depósito, sin voz: Darío con la tablet, el pedido de Súper Héctor que acaba de tomar Nico (B-3, inserto 1 s) →
 // Q3b escanea la caja (se ve la caja PED. 215 y el lector) → tarjeta "Armado ✓"
-T.q3 = r2(T.okH + 0.38); T.q3i = r2(T.q3 + 0.35); T.q3b = r2(T.q3i + 1.0); T.escanea = r2(T.q3b + 0.1); T.armado = r2(T.q3b + 0.42);
+T.q3 = r2(T.okH + 0.33); T.q3i = r2(T.q3 + 0.35); T.q3b = r2(T.q3i + 1.0); T.escanea = r2(T.q3b + 0.1); T.armado = r2(T.q3b + 0.42);
 // Q4 · vibra UNA vez: partida, Graciela arriba, Rubén relajado abajo · "Le pido a Nico." / "Eso. Molestalo a él."
-T.q4 = r2(T.q3b + 0.95); T.vibra4 = r2(T.q4 - 0.12); T.g2 = r2(T.q4 + 0.1); T.r7 = r2(fin("g2") + 0.4); T.cortado2 = r2(fin("r7") + 0.05); T.pedG = r2(fin("r7") - 0.3);
+T.q4 = r2(T.q3b + 0.85); T.vibra4 = r2(T.q4 - 0.12); T.g2 = r2(T.q4 + 0.1); T.r7 = r2(fin("g2") + 0.5); T.cortado2 = r2(fin("r7") + 0.05); T.pedG = r2(fin("r7") - 0.3);
 // Q5 · el atardecer: el resumen del día en el celular (inserto ≥ 2,2 s) · "Dieciocho pedidos. Ninguno me esperó." · al hielo
-T.q5 = r2(fin("r7") + 0.45); T.noti5 = r2(T.q5 + 0.08); T.q5i = r2(T.q5 + 0.35); T.r8 = r2(T.q5 + 0.25);
-T.q5h = r2(Math.max(T.q5i + 2.2, fin("r8") + 0.12)); T.abre = r2(T.q5h + 0.22); T.mete = r2(T.q5h + 0.5); T.cierra = r2(T.q5h + 0.88);
+T.q5 = r2(fin("r7") + 0.38); T.noti5 = r2(T.q5 + 0.08); T.q5i = r2(T.q5 + 0.35); T.r8 = r2(T.q5 + 0.12);
+T.q5h = r2(Math.max(T.q5i + 2.2, fin("r8") + 0.12)); T.abre = r2(T.q5h + 0.14); T.mete = r2(T.q5h + 0.38); T.cierra = r2(T.q5h + 0.72);
 // C · Rubén a cámara: "Comentá PLAYA y te mando cómo funciona para tu distribuidora."
-T.c = r2(T.q5h + 1.05); T.r9 = r2(T.c + 0.08);
+T.c = r2(T.q5h + 0.98); T.r9 = r2(T.c + 0.08);
 T.palabra = r2(T.r9 + 0.3);
-const DUR = Math.ceil((Math.ceil((T.r9 + LEN.r9 + 0.3) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.r9 + LEN.r9 + 0.2) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.r9 + 1.2, DUR - 1.4));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {

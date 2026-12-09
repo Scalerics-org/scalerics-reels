@@ -138,3 +138,33 @@ Q5h 41,91 · C 42,96 (r9 43,04; PLAYA 43,34; línea chica 44,6).
   corte). check --json: 0 errores.
 - Queda: los pies con ojotas siguen siendo bloques (navy); en Q3b Darío se ve solo de brazo; "ENERO" del calendario cortado
   en P5r (fondo); P3 1,42 s (el coordinador pedía 1,6-1,8).
+
+## Ronda 2 de corrección (09-12)
+**45,97 s.** Parte 1 0-21,2 · cartel 21,2-22,82 · parte 2 22,82-45,97 = 23,15 s (50,4 %) · cierre 42,65 (3,32 s).
+Beats: r1 0,15 · vibra 2,63 · P1i 2,83 (atiende 3,05) · P2 3,45 · P2c 7,85 (apoya el mate en el asiento hasta 8,15; "Que
+está acá." 8,35; rótulo del cuaderno 9,15-9,85) · P3 9,85-11,21 · P4 11,21 (vibra 11,97) · P4b 12,12 · P4c 14,77
+("¡Molestame!" 15,42; "a otro" 16,91-17,75, 0,84 s) · P5 17,75 (n3 18,0) · P5r 19,02 (r6 19,37; "3 de 10" 20,58) · cartel
+21,2 · Q1 22,82 (r1b 23,02; burbuja hasta 25,5; levanta 25,9) · Q2 26,4 (n4 26,5) · Q2i 26,8 · Q2h 28,78 (rótulo "Cada uno
+tiene lo suyo en el celular" 28,88-31,49, con su pop) · Q2n 30,35 · Pedido ✓ 31,49 · Q3 31,82 · Q3i 32,17 · Q3b 33,17
+(Armado 33,59) · Q4 34,02 (g2 34,12; pausa 0,5; r7 37,06) · Q5 38,87 (r8 38,99) · Q5i 39,22-41,67 · Q5h 41,67 (la mano con
+el celular levanta la tapa 41,81, el celular al hielo 42,05, cierra 42,39-42,61) · C 42,65 (r9 42,73; PLAYA 43,03).
+- Medios: (arte 1) en P2c Rubén primero apoya el mate en el asiento, al lado de la cadera, y queda a la vista (no
+  desaparece en el corte de 7,85); (arte 2) la laptop cae hacia el costado de la heladerita, por arriba, sin pasar por los
+  pies; los pies dejaron de ser bloques: pie descalzo chico (planta color piel, cinco dedos arriba), se lee como pie con las
+  piernas estiradas; (arte 3) Q5 arranca con el celular ya en la mano (sin el salto desde la heladerita) y la pantalla en las
+  19:00 con la notificación; (arte 4) al levantar el sombrero (2,63 y 25,9) el sombrero sube y va atrás a mitad de la
+  transición: el ala ya no cruza la cara (transición de 0,4 s). (guion 1) "Cada uno tiene lo suyo en el celular" 2,6 s sobre
+  Héctor y Nico, con el pop a su entrada (ya no en el silencio de Q1); (guion 2) "Rotisería Graciela · $ 86.000 · a otro"
+  0,84 s y "Precios, saldos, pedidos: acá" 0,7 s; (sonido 3) r9 a ×1,15; (sonido 4) n4 con la toma 11b-nico-c ×1,25 y el
+  silencio interno acortado: el STT oye "1150 Héctor y estás al día" (la b a ×1,25 oía "está salía").
+- Bajos: burbuja de Nico arriba de Nico con su cola (cámara de la vereda más baja); ficha "Diciembre: 3 pedidos"; resumen
+  "Sin armar: 0"; 0,5 s antes de "Eso. Molestalo a él."; fuentes.md "Números del caso" al día; la burbuja de Q1 se va al
+  terminar la frase; Javi con su avatar de cara (ELENCO.javi); la mano levanta la tapa de la heladerita y cierra antes del
+  corte; cejas contentas en el cierre; portada con sello y título 30 px más adentro (fondo limpio de 7,88 s con los pies
+  nuevos); comentarios viejos de tres.js corregidos.
+- Para entrar en 46 s: narrador ×1,25 (cartel 1,62 s), gaps de Q2/Q3/Q4/Q5 y del final apretados, P3 1,36 s.
+- Mezcla: voz-resto mínimo +10,6 LU; huecos ≤ −31,9 LUFS; −14,1 LUFS, pico −3,6 dBFS. check: 0 errores.
+- Verificación: renders/snap/r2a y r2b (cada cosa tocada y los cortes de 2,83 · 7,85 · 9,85 · 14,77 · 17,75 · 22,82 · 25,9 ·
+  26,4 · 28,78 · 30,35 · 38,87 · 41,67 · 42,65).
+- Queda: P3 en 1,36 s (no se pudo estirar sin pasar 46 s); "ENERO" cortado en P5r (fondo); pizarrón de Graciela tapado por
+  su burbuja; lector de Darío chico.

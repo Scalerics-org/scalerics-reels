@@ -1,4 +1,4 @@
-> **Estado (constructor, ronda 1 de correcciones, 09-12):** 46,0 s; parte 1 0-21,0 · cartel 21,0-22,72 · parte 2
+> **Estado (constructor, ronda 2 de correcciones, 09-12):** 45,97 s; parte 1 0-21,2 · cartel 21,2-22,82 · parte 2 22,82-45,97 (50,4 %). Antes (r1): parte 2
 > 22,72-46,0 (50,6 %) · cierre 42,96. Cambios de guion de la ronda 1: "Dieciocho pedidos. Ninguno me esperó." (panel
 > "Pedidos que esperaron a Rubén: 0"); la ficha de Héctor es Arroz 10 × 1 kg a $ 1.150 ("Mil ciento cincuenta, Héctor.");
 > Darío arma el pedido 215 de Súper Héctor (B-3); cuaderno "PRECIOS · CLIENTES · SALDOS"; burbuja "¿Héctor está al día?".

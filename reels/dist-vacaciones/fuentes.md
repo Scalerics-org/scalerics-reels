@@ -12,12 +12,13 @@ no pueda irse porque la información vive en su cuaderno no se presenta como dat
 - Llamadas: **3** (día 1, 10:30) → **17** (fin del día 1) → **41** (día 3).
 - **6 pedidos frenados** (esperando un precio, una ubicación o un saldo): **$ 380.000** en total.
 - Graciela le pide a otro: **$ 86.000** (Rotisería Graciela). En la parte 2 el mismo pedido lo toma Nico: **$ 86.000**.
-- Súper Héctor: precio especial del aceite girasol 900 ml ×12 **$ 1.290** (el mismo de `dist-precio-viejo`, por
-  continuidad de la serie); saldo **al día**; último pedido **26/12**; pedido de la parte 2 **$ 112.000**.
-- Depósito: **Pedido 214 · Rotisería Graciela · Pallet 3 · estante B**.
-- Resumen del día 1 (parte 2): **18 pedidos · $ 640.000 · Cobrado $ 410.000 · Pendientes: 0 · Llamadas a Rubén: 0** (los
-  $ 112.000 de Héctor y los $ 86.000 de Graciela están dentro de los $ 640.000; "Llamadas a Rubén: 0" es el chiste del
-  caso, no una función que cuente llamadas).
+- Súper Héctor: precio especial del arroz 10 × 1 kg **$ 1.150** (r1: ya no el aceite a $ 1.290 de `dist-precio-viejo`);
+  saldo **al día**; último pedido **26/12** (3 pedidos en diciembre); pedido de la parte 2 **$ 112.000** (arroz 40, fideos
+  25, aceite 10).
+- Depósito: **Pedido 215 · Súper Héctor · B-3** (pasillo 4, estante B): el mismo pedido que Nico acaba de cargar.
+- Resumen del día 1 (parte 2): **18 pedidos · $ 640.000 · Cobrado $ 410.000 · Sin armar: 0 · Pedidos que esperaron a
+  Rubén: 0** (los $ 112.000 de Héctor y los $ 86.000 de Graciela están dentro de los $ 640.000; "Pedidos que esperaron a
+  Rubén: 0" es el chiste del caso, no una función que mida algo). Rubén lo dice: "Dieciocho pedidos. Ninguno me esperó."
 - Precios en pesos uruguayos, verosímiles para una distribuidora mayorista; son del caso, no precios de mercado.
 
 ## Lo que se dice del producto

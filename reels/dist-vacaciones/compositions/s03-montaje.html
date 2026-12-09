@@ -11,8 +11,8 @@
     [data-composition-id="s03-montaje"] .cont b { display: block; margin-top: 6px; font: 900 96px/1 "Lexend", sans-serif; color: #e7a59d; }
     [data-composition-id="s03-montaje"] .n { position: absolute; right: 30px; top: 60px; opacity: 0; } [data-composition-id="s03-montaje"] .n0 { opacity: 1; } [data-composition-id="s03-montaje"] .cont .f { visibility: hidden; }
   </style>
-  <div id="root" data-composition-id="s03-montaje" data-width="1080" data-height="1920" data-duration="1.42">
-    <div id="s03-montaje-esc" class="esc clip" data-start="0" data-duration="1.42" data-track-index="0">
+  <div id="root" data-composition-id="s03-montaje" data-width="1080" data-height="1920" data-duration="1.36">
+    <div id="s03-montaje-esc" class="esc clip" data-start="0" data-duration="1.36" data-track-index="0">
       <div class="chip"><span class="d d0">Día 1</span><span class="d d1" style="display:none">Día 2</span><span class="d d2" style="display:none">Día 3</span></div>
       <div class="cont"><small>Llamadas</small><b><span class="v v0">3</span><span class="v v1" style="display:none">17</span><span class="v v2" style="display:none">41</span></b></div>
     </div>
@@ -27,10 +27,10 @@
       tl.fromTo(q(".chip"), { scale: 0.9, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);
       tl.fromTo(q(".cont"), { scale: 0.9, transformOrigin: "100% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);
       for (let i = 1; i < 3; i++) {
-        tl.set(q(".d" + (i - 1)), { display: "none" }, i * 0.47); tl.set(q(".d" + i), { display: "inline" }, i * 0.47);
-        tl.set(q(".v" + (i - 1)), { display: "none" }, i * 0.47 + 0.06); tl.set(q(".v" + i), { display: "inline" }, i * 0.47 + 0.06);
-        tl.fromTo(q(".cont"), { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, i * 0.47 + 0.06);
-        tl.fromTo(q(".chip"), { scale: 1.08 }, { scale: 1, duration: 0.16, ease: "back.out(2)", immediateRender: false }, i * 0.47);
+        tl.set(q(".d" + (i - 1)), { display: "none" }, i * 0.45); tl.set(q(".d" + i), { display: "inline" }, i * 0.45);
+        tl.set(q(".v" + (i - 1)), { display: "none" }, i * 0.45 + 0.06); tl.set(q(".v" + i), { display: "inline" }, i * 0.45 + 0.06);
+        tl.fromTo(q(".cont"), { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, i * 0.45 + 0.06);
+        tl.fromTo(q(".chip"), { scale: 1.08 }, { scale: 1, duration: 0.16, ease: "back.out(2)", immediateRender: false }, i * 0.45);
       }
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
