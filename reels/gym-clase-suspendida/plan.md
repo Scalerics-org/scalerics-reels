@@ -1,7 +1,11 @@
 # gym-clase-suspendida · plan · GIMNASIOS, dolor + solución (3D real), ~43,0 s (estimado)
 
-> **Estado (guionista, 09-12):** guion, ganchos, plan, descripción, fuentes y portada borrador escritos. Falta todo lo
-> demás: voces, tiempos, gen.mjs, tres.js, capas HTML, sonido, render, revisión, portada final.
+> **Estado (constructor, 09-12):** voces, tiempos, gen.mjs, tres.js, capas HTML, mezcla, check (ok), dos pasadas completas
+> de snapshots cada 0,5 s + una de control, fondo limpio y portada.json (t 16,2) hechos. Duración real **44,00 s** (parte 1
+> 0-19,42 · cartel 19,42-21,85 · parte 2 21,85-40,22 · cierre 40,22-44,00; parte 2 + cierre 50,3 %). Sin la historia de 3
+> vistas; en Q1 el audio de Romi cortado. Falta: render, paso 10, portada.png (portada.mjs pide el mp4), revisión
+> independiente. Ver NOTAS-constructor.md.
+> (Antes, guionista 09-12: guion, ganchos, plan, descripción, fuentes y portada borrador.)
 
 **De qué trata.** Martes de lluvia, 6:10. Mauro, dueño y profe de Estudio Mauro, sentado en la cama en pijama, escucha
 el audio de Romi, la profe de la de las 7: **"Mauro… me quedé sin voz. La de las siete no la doy."** / **"Tranquila,

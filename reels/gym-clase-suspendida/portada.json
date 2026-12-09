@@ -1,14 +1,13 @@
 {
- "t": 13.9,
+ "t": 16.2,
  "chica": "Martes, 7:00.",
  "grande": "¿Abrís?",
  "sello": "GIMNASIOS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
  "zoom": 1.0,
- "foco": "25%",
+ "foco": "22%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
- "fondo_limpio": "portada-src/fondo-limpio-13.9.png",
- "nota": "BORRADOR (guionista): t provisional, el plano de P3 en la pausa antes de '¿Cuál de los cuatro?': la puerta de Estudio Mauro bajo la lluvia con el cartelito CERRADO, los nueve mojados bajo el alero (Graciela adelante con el bidón y la toalla en la cabeza) y Mauro en pijama con el paraguas dado vuelta, llenando la mitad de arriba; sin chips, contador, burbujas ni logo (fondo_limpio). 'grande' en 2-3 palabras (CLAUDE.md): '¿Abrís?' es lo que le escriben al dueño (la foto de las 6:58). Alternativa si el coordinador acepta 4 palabras: '¿Cuál de los cuatro?'."
+ "fondo_limpio": "portada-src/fondo-limpio.png"
 }

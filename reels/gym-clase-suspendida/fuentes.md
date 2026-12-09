@@ -10,9 +10,18 @@ Sin marcas: "Estudio Mauro" es inventado (el de `reels/gym-cupo`, `gym-baja` y `
 sticker del perro con la pesa es un dibujo propio.
 
 ## Voces
-Gemini TTS (`herramientas/voz.mjs`): Mauro Sadaltager, Graciela Gacrux, Nacho Achird, Romi Achernar (nueva), narrador
-del cartel Rasalgethi. Ver `partes/` (lo completa el constructor).
+Gemini TTS (`herramientas/voz.mjs`, tomas en `partes/tomas/`, elegidas en `partes/procesar.sh`): Mauro Sadaltager, Graciela
+Gacrux, Nacho Achird, Romi Achernar (nueva; filtro de audio de WhatsApp), narrador del cartel Rasalgethi (la toma
+`11-narrador-b` de `reels/vete-castracion`, mismo texto "Unos avisos automáticos más tarde.").
 
 ## Música y efectos
-Pendiente (constructor): la lluvia y el ronquido tienen que ser grabaciones reales con licencia CC0; anotar acá autor,
-sitio, link y licencia de cada una. Lo que venga de otros reels del repo, con el nombre del reel de origen.
+Nuevos en este reel (BigSoundBank, Joseph Sardin, licencia CC0 1.0; bajados en mp3 y recortados a .wav sin procesar):
+- `assets/sfx/bsb-lluvia-vereda.wav` (la vereda, P3 y Q3p; 5-35 s): "Rain on concrete" (#1289),
+  https://bigsoundbank.com/rain-on-concrete-s1289.html
+- `assets/sfx/bsb-lluvia-ventana.wav` (la lluvia en la ventana: dormitorio, casa de Graciela, sala; 10-40 s): "Summer Rain on
+  Terrace" (#1019), https://bigsoundbank.com/summer-rain-on-terrace-s1019.html
+De otros reels del repo:
+- `assets/sfx/bsb-ronquido.wav` (Mauro dormido, Q3d): de `reels/dist-comisiones`, "Man snoring" (#0170), BigSoundBank,
+  Joseph Sardin, CC0 1.0, https://bigsoundbank.com/man-snoring-s0170.html
+- `assets/sfx/llaves.wav` (de `reels/gym-prueba` / `inmobiliaria-llave`) y el resto de `assets/sfx` y `assets/bgm`
+  (spinning.mp3, pizzicato.wav): los de `reels/gym-prueba` (créditos en los `fuentes.md` de los reels de donde vienen).
