@@ -943,7 +943,7 @@ const GL = {
   l8: crearGlobo(["Vale, [¿vale?]"], 120),
   l9: crearGlobo(["¿Cuántos [hicimos?]"], 86),
   l10: crearGlobo(["Están dando [cría.]"], 96),
-  g11: crearGlobo(["El mío es el", "[original,] eh."], 88),
+  g11: crearGlobo(["El mío es el", "[original,] eh."], 70),
   l12: crearGlobo(["Escaneá el código,", "[Walter.]"], 80),
   g13: crearGlobo(["¡Ay, Walter!", "Con [código] y todo."], 78, { cab: { cv: AVATAR.graciela, nombre: "Graciela" } }),
   l14: crearGlobo(["[Vale.]"], 124),
@@ -958,7 +958,7 @@ const GL = {
 };
 // el contador del mostrador (19 → 26) y los "¡El mío también!" mudos de la fila
 const R_MOSTR = []; for (let n = 19; n <= 26; n++) R_MOSTR.push(crearRotulo([["En el mostrador:", null, 50], [String(n), n > 19 ? RJ : "#efeee5", 110]], 50));
-const MUDOS = [0, 1, 2, 3, 4].map(() => crearGlobo(["¡El mío también!"], 46));
+const MUDOS = [0, 1, 2, 3, 4].map(() => crearGlobo(["¡El mío también!"], 42));
 // las notificaciones del celular de Lorena (P1: tres "¿Tenés gift card?"; Q1: tres "Gift card vendida ✓")
 const NOT_P = [0, 1, 2].map(() => crearGlobo(["¿Tenés [gift card?]"], 44));
 const NOT_Q = [0, 1, 2].map(() => crearRotulo([["Gift card vendida ✓", GV, 42], ["Pagada ✓", null, 40]], 40));
@@ -1147,8 +1147,8 @@ function poseLorena(t) {
     else { bocaVoz(p, t, T.l6, ENV.l6, 0.6); bocaVoz(p, t, T.l8, ENV.l8, 0.6); bocaVoz(p, t, T.l9, ENV.l9, 0.6); bocaVoz(p, t, T.l10, ENV.l10, 0.6); }
     if (t >= T.c) {
       p = poseEn(t, [
-        [0, { x: REC_L.x, z: REC_L.z, giro: Math.PI, inclina: 0.02, ...aC(0, 0.05), ...SONRIE, ...BRAZOS.apoyado, manoI: [0.26, -0.2, 0.06], codoI: [0.9, -0.5, 0], manoD: [-0.36, 0.5, 0.42], codoD: [-0.9, -0.6, 0] }],
-        [T.l16 + 0.4, { ...aC(0, 0.06), ...SONRIE, ojos: { x: 0, y: -0.05, abiertos: 0.95, feliz: 0.4 } }, 0.3],
+        [0, { x: REC_L.x, z: REC_L.z, giro: Math.PI, inclina: 0.02, ...aC(0, 0.05), ...SONRIE, cejas: { alto: 0.0, ang: -0.22, asim: 0 }, ...BRAZOS.apoyado, manoI: [0.26, -0.2, 0.06], codoI: [0.9, -0.5, 0], manoD: [-0.36, 0.5, 0.42], codoD: [-0.9, -0.6, 0] }],
+        [T.l16 + 0.4, { ...aC(0, 0.06), ...SONRIE, ojos: { x: 0, y: -0.05, abiertos: 0.95, feliz: 0.4 }, cejas: { alto: 0.0, ang: -0.22, asim: 0 } }, 0.3],
       ]);
       bocaVoz(p, t, T.l16, ENV.l16, 0.6);
     }
@@ -1337,7 +1337,7 @@ function ponerObjetos(t) {
   if (TAB_V.visible) { celEnManos(TAB_V, vale, false, 0.05); TAB_V.rotateX(0.25); }
   tablet.visible = t >= T.q4 && t < T.c;
   TAB_L.visible = lorena.raiz.visible && t >= T.c;
-  if (TAB_L.visible) { enMano(TAB_L, lorena, "D", 0.2); TAB_L.lookAt(camera.position); TAB_L.scale.setScalar(1.35); }
+  if (TAB_L.visible) { enMano(TAB_L, lorena, "D", 0.25); TAB_L.lookAt(camera.position); TAB_L.scale.setScalar(1.35); }
   tablet.rotation.y = lerp(0.35, Math.PI, eio(sg(t, T.gira[0], T.gira[1])));
   const on = enGab(t);
   guantes(on); for (const r of PUNOS) r.visible = on;
@@ -1381,6 +1381,7 @@ function renderAt(tIn) {
   if (VER && VER.startsWith("cam:")) ponerCam(VER.slice(4).split(",").map(Number), t);
   if (window.__cam) ponerCam(window.__cam, t);   // depuración (prev.mjs)
   camera.updateMatrixWorld(true);
+  ponerObjetos(t);   // (p3) otra vez con la cámara ya puesta: lo que mira a cámara (tablet de C, block, celular de Vale) no arrastra la del plano anterior
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
 
   // ---- tarjetas ----
@@ -1420,13 +1421,13 @@ function renderAt(tIn) {
     }
     if (pa === "P4r") { habla(GL.l10, T.l10, 540, 360, bL, 1e6, 1); off(GL.rPlata, T.rotPlata, 540, 1600, 1e6, 2); }
     if (pa === "P5") {
-      habla(GL.g11, T.g11, 270, 420, bG, 1e6, 1);
+      habla(GL.g11, T.g11, 235, 420, bG, 1e6, 1);
       MUDOS.forEach((g, i) => { const t0 = T.burbujas[i]; if (t >= t0) { FILA[i].raiz.updateMatrixWorld(true); const [hx, hy] = objPx(FILA[i].cabeza, V3(0, 0.3, 0)); ponerGlobo(g, 850, 250 + i * 116, ent(t0), i === 4 ? [hx, hy - 20] : null, 2 + i); } });
     }
     if (pa === "Q2" && t >= T.rotTienda) ponerGlobo(GL.rTienda, 540, 215, ent(T.rotTienda), null, 1);
     if (pa === "Q2g") { if (t >= T.rotGift) ponerGlobo(GL.rGift, 540, 205, ent(T.rotGift), null, 1); off(GL.g13, T.g13, 540, 1720, 1e6, 2); }
     if (pa === "Q3b") habla(GL.l14, T.l14, 560, 1560, bL, 1e6, 1);
-    if (pa === "Q4") habla(GL.g11, T.g11b, 270, 420, bG, 1e6, 1);
+    if (pa === "Q4") habla(GL.g11, T.g11b, 235, 420, bG, 1e6, 1);
     if (pa === "Q4i") { off(GL.l15, T.l15, 540, 1730, 1e6, 2); if (t >= T.rotCada) ponerGlobo(GL.rCada, 540, 205, ent(T.rotCada), null, 1); }
   }
   renderer.render(scene, camera);

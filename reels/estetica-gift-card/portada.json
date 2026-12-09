@@ -1,5 +1,5 @@
 {
- "t": 8.6,
+ "t": 18.95,
  "chica": "Marzo, 10:00.",
  "grande": "¿Esto vale?",
  "sello": "ESTÉTICA",
@@ -10,5 +10,5 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "cam": "PROVISIONAL: t 8,6 (P3, Graciela muestra el papelito arrugado a Lorena, la fila todavía no) o t ~14,2 (P4, la pila de 26 en abanico con la fila detrás); renderizar el fondo limpio (LIMPIO=1 SINAUDIO=1 node gen.mjs) y elegir mirando la hoja"
+ "cam": "LIMPIO=1 SINAUDIO=1 node gen.mjs; FULL=1 flock /tmp/hyperframes.lock node prev.mjs \"18.95@0.5,1.85,4.45,0.25,0.72,1.8,54\" renders/prev/port → portada-src/fondo-limpio.png (P5: Graciela levanta el papelito a birome, la fila detrás, el pelo de Lorena en primer término; sin globos)"
 }

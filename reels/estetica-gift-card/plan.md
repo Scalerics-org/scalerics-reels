@@ -1,7 +1,8 @@
 # estetica-gift-card · plan plano por plano · CENTROS DE ESTÉTICA, dolor + solución (3D real), ~43,2 s
 
-**Estado (09-12):** guion, ganchos, plan, descripción, fuentes y portada borrador escritos. Falta todo lo demás: voces,
-tiempos, `reel.json`, escena 3D, capas HTML, revisión, render, portada final. Sin commits (los hace el coordinador).
+**Estado (09-12, constructor):** voces, tiempos, gen.mjs, escena 3D (assets/tres.js), capas HTML, mezcla, fondo limpio y
+portada.png hechos; check 0 errores; 3 pasadas de snapshots (ver NOTAS-constructor.md). 44,0 s, parte 2 + cierre 50 %.
+Falta: revisión independiente, render y paso 10 (los hace el coordinador). Sin commits.
 
 **De qué trata.** 23 de diciembre, 19:50, en "Lorena Estética" (el centro de la serie). Lorena con guantes, Carolina en la
 camilla, la lámpara lupa prendida; el celular del carrito vibra con "¿Tenés gift card?". Walter asoma la cabeza por la
