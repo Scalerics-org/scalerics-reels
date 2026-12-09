@@ -1,7 +1,8 @@
-> **Estado (constructor, 09-12):** construido (pasos 3-9 + portada), sin render final. 45,7 s; parte 1 0-21,0 · cartel
-> 21,0-22,85 · parte 2 22,85-45,7 (50 %) · cierre 42,34. `check` 0 errores; 2 pasadas completas de snapshots (cada 0,5 s).
-> Mezcla: voz-resto ≥ +8,3 LU, huecos ≤ −31,5 LUFS, −14,1 LUFS. Portada: Rubén en la reposera (fondo limpio, t 0,1).
-> Detalle, comandos y lo dudoso en `NOTAS-constructor.md`. Falta: render (paso 10) y revisión independiente.
+> **Estado (constructor, ronda 1 de correcciones, 09-12):** 46,0 s; parte 1 0-21,0 · cartel 21,0-22,72 · parte 2
+> 22,72-46,0 (50,6 %) · cierre 42,96. Cambios de guion de la ronda 1: "Dieciocho pedidos. Ninguno me esperó." (panel
+> "Pedidos que esperaron a Rubén: 0"); la ficha de Héctor es Arroz 10 × 1 kg a $ 1.150 ("Mil ciento cincuenta, Héctor.");
+> Darío arma el pedido 215 de Súper Héctor (B-3); cuaderno "PRECIOS · CLIENTES · SALDOS"; burbuja "¿Héctor está al día?".
+> Detalle en `NOTAS-constructor.md`. Falta: render (paso 10) y la ronda 2 de revisión.
 
 # dist-vacaciones · plan · DISTRIBUIDORAS, dolor + solución (3D real), ~45 s (estimado)
 

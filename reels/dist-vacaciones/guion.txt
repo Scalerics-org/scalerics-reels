@@ -11,7 +11,7 @@ RUBEN: Está en el cuaderno.
 [pausa ≥ 0,6 s · Rubén mira el bolso de playa · mete la mano y saca el cuaderno de tapa dura navy con el elástico, gastado, lleno de señaladores · lo levanta a cámara]
 RUBEN: Que está acá.
 [aire 0,4 s · rótulo rojo apagado con guía al cuaderno: "Precios, saldos, pedidos: acá"]
-[10,6-12,4 · P3 · montaje mudo 1,8 s, la cámara gira despacio alrededor de la reposera: el chip pasa "Día 1" → "Día 2" → "Día 3", la sombra de la sombrilla gira, burbujas mudas que se apilan sobre el celular ("¿Dónde quedó lo de Graciela?" · Darío / "¿Héctor nos debe?" · Nico / "¿Le hago precio a Walter?" · Javi) · la playa se vuelve oficina: la laptop abierta arriba de la heladerita, la calculadora en la arena, post-its pegados en el palo de la sombrilla, una birome en la cinta del sombrero · contador "Llamadas: 3 → 17 → 41"]
+[10,6-12,4 · P3 · montaje mudo 1,8 s, la cámara gira despacio alrededor de la reposera: el chip pasa "Día 1" → "Día 2" → "Día 3", la sombra de la sombrilla gira, burbujas mudas que se apilan sobre el celular ("¿Dónde quedó lo de Graciela?" · Darío / "¿Héctor está al día?" · Nico / "¿Le hago precio a Walter?" · Javi) · la playa se vuelve oficina: la laptop abierta arriba de la heladerita, la calculadora en la arena, post-its pegados en el palo de la sombrilla, una birome en la cinta del sombrero · contador "Llamadas: 3 → 17 → 41"]
 [12,4-17,0 · P4 · Día 3, Rubén sentado en la reposera como en un escritorio, la laptop en las rodillas · rótulo rojo apagado arriba: "Día 3 · 41 llamadas · 6 pedidos frenados · $ 380.000" · vibra · pantalla partida: arriba Graciela en la rotisería, celular al oído, dulce; abajo Rubén]
 GRACIELA (llamada): ¿Estás de vacaciones? No te molesto. Le pido a otro.
 [pausa ≥ 0,7 s · Rubén se incorpora de golpe, la laptop se desliza · el mate a medio camino]
@@ -28,19 +28,19 @@ NARRADOR: Un sistema más tarde.
 [22,6-26,0 · Q1 · EL ENCUADRE DEL CUADRO 0 (callback): chip "2 de enero, 10:00 · Día 1 de 10", la misma playa, la misma reposera, el mismo sombrero · el mismo audio de P1]
 RUBEN: Diez días sin la distribuidora.
 [se baja el sombrero · silencio de 1,2 s: solo las olas · el celular boca abajo en la heladerita NO vibra · Rubén levanta el sombrero con un dedo, lo mira, nada · no hay bolso con cuaderno: el cuaderno quedó en la oficina · rótulo verde: "Cada uno tiene lo suyo en el celular"]
-[26,0-31,6 · Q2 · la vereda de Súper Héctor: Nico con el celular, Héctor en la puerta · inserto del celular de Nico (≥ 60 % del alto): ficha "Súper Héctor" · "Precio especial · Aceite girasol 900 ml ×12 · $ 1.290" · "Saldo: al día ✓" · "Último pedido: 26/12" · botón verde "Nuevo pedido"]
-NICO: Mil doscientos noventa, Héctor. Y estás al día.
+[26,0-31,6 · Q2 · la vereda de Súper Héctor: Nico con el celular, Héctor en la puerta · inserto del celular de Nico (≥ 60 % del alto): ficha "Súper Héctor" · "Precio especial · Arroz 10 × 1 kg · $ 1.150" · "Saldo: al día ✓" · "Último pedido: 26/12" · botón verde "Nuevo pedido"]
+NICO: Mil ciento cincuenta, Héctor. Y estás al día.
 HECTOR: ¿Sin llamar a Rubén?
 [Nico levanta el celular con la ficha (callback del cuaderno que levantó Rubén)]
 NICO: Lo tengo acá.
 [toca "Nuevo pedido" → "Pedido ✓ · Súper Héctor · $ 112.000"]
-[31,6-33,4 · Q3 · sin voz · el depósito: Darío con la tablet · inserto: "Pedido 214 · Rotisería Graciela" · "Pallet 3 · estante B" → Darío va al pallet, escanea · "Armado ✓" · rótulo verde: "Cada pedido, con su lugar en el depósito"]
+[31,6-33,4 · Q3 · sin voz · el depósito: Darío con la tablet · inserto: "Pedido 215 · Súper Héctor" (el que acaba de tomar Nico) · "B-3 · pasillo 4 · estante B" → Darío va al pallet, escanea · "Armado ✓" · rótulo verde: "Cada pedido, con su lugar en el depósito"]
 [33,4-38,2 · Q4 · vibra el celular de Rubén, UNA vez · pantalla partida: arriba Graciela en la rotisería, abajo Rubén en la reposera, relajado, el mate]
 GRACIELA (llamada): ¿Estás de vacaciones? No te molesto. Le pido a Nico.
 RUBEN: Eso. Molestalo a él.
 [Graciela corta contenta · inserto chico: "Pedido ✓ · Rotisería Graciela · $ 86.000 · tomado por Nico"]
-[38,2-41,6 · Q5 · atardecer en la playa (19:00) · vibra suave: la notificación "Resumen de hoy" · inserto (≥ 60 %): "Mientras no estabas" · "18 pedidos · $ 640.000" · "Cobrado: $ 410.000" · "Pendientes: 0" · "Llamadas a Rubén: 0" (en verde) · Rubén lo lee, sonríe]
-RUBEN: Dieciocho pedidos. Cero llamadas.
+[38,2-41,6 · Q5 · atardecer en la playa (19:00) · vibra suave: la notificación "Resumen de hoy" · inserto (≥ 60 %): "Mientras no estabas" · "18 pedidos · $ 640.000" · "Cobrado: $ 410.000" · "Pendientes: 0" · "Pedidos que esperaron a Rubén: 0" (en verde) · Rubén lo lee, sonríe]
+RUBEN: Dieciocho pedidos. Ninguno me esperó.
 [abre la heladerita y mete el celular adentro, entre el hielo y las botellas genéricas · cierra la tapa · rótulo verde: "Te llega lo del día, en un mensaje"]
 [cierre · 41,6-45,4 · Rubén a cámara en la reposera, atardecer, el sombrero, el mate · la heladerita cerrada al lado · tarjeta que arranca sobre "Comentá": "Comentá" / "PLAYA" (recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último segundo: "Tu distribuidora en el celular de cada uno · scalerics.com"]
 RUBEN: Comentá PLAYA y te mando cómo funciona para tu distribuidora.

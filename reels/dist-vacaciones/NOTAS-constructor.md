@@ -96,3 +96,45 @@ pasabajos. Cama pizzicato cortada en la pausa antes de "¡Molestame!"; vuelve en
   estante). El panel dice "Consultas a Rubén: 0" (la variante del plan), la burbuja dice "Cero llamadas".
 - El calendario de la oficina ("ENERO", 5) queda cortado en el borde izquierdo en P5r (fondo).
 - Montaje P3 de 1,15 s (el plan pedía 1,8; recortado por duración): tres burbujas mudas de ~0,38 s cada una.
+
+## Ronda 1 de corrección (revisores de guion, sonido y arte; decisiones del coordinador, 09-12)
+**46,0 s.** Parte 1 0-21,0 · cartel 21,0-22,72 · parte 2 22,72-46,0 = 23,28 s (50,6 %) · cierre 42,96-46,0 (3,04 s).
+Beats nuevos: r1 0,15 · vibra 2,63 · P1i 2,88 (atiende 3,1 → "En llamada · 0:01") · P2 3,55 · P2c 7,9 (saca 7,98, "Que
+está acá." 8,44) · P3 9,84-11,26 (1,42 s) · P4 11,26 (vibra 12,11) · P4b 12,26 · P4c 14,91 ("¡Molestame!" 15,56) · P5
+17,49 (n3 17,74) · P5r 18,76 (pausa 0,5 s; r6 19,11; rótulo 20,32, 0,7 s) · cartel 21,0 · Q1 22,72 (silencio 1,2 s: levanta
+25,8) · Q2 26,45 (rótulo "Cada uno tiene lo suyo…" acá, no en la playa) · Q2i 26,85 · Q2h 28,77 · Q2n 30,34 (Pedido ✓
+31,48) · Q3 31,86 · Q3i tablet 32,21-33,21 (1,0 s) · Q3b 33,21 (bip 33,43, "Armado ✓" 33,57) · Q4 34,1 (g2 34,2; pausa
+0,4 s; r7 37,04; tono de cortado 38,52; tarjeta del pedido arriba 38,17) · Q5 38,98 (r8 39,23) · Q5i 39,33-41,91 (2,6 s) ·
+Q5h 41,91 · C 42,96 (r9 43,04; PLAYA 43,34; línea chica 44,6).
+- Guion: r8 regenerado "Dieciocho pedidos. Ninguno me esperó." (16b-ruben-d ×1,25) y panel "Pedidos que esperaron a
+  Rubén: 0"; n4 regenerado "Mil ciento cincuenta, Héctor. Y estás al día." (11b-nico-b ×1,38) con la ficha Arroz 10 × 1 kg
+  $ 1.150 (ya no el aceite a $ 1.290 de dist-precio-viejo); h1 regenerado marcando el SIN (12b-hector-c ×1,2, el STT oye
+  "sin llamar a Rubén" con silencio adelante); Darío arma el Pedido 215 · Súper Héctor (arroz 40 · fideos 25 · aceite 10;
+  caja de ARROZ con etiqueta "PED. 215" en B-3) → tarjeta "Pedido 215 · Súper Héctor · B-3 · Armado ✓"; cuaderno
+  "PRECIOS · CLIENTES · SALDOS" (sin rojo), páginas "Rotis. Ana saldo", "Héctor · arroz 1.150", "saldo 0 · 26/12",
+  "Súper Ana 1.340"; post-it "¿saldo?"; burbuja muda "¿Héctor está al día?"; pantalla bloqueada "2 de enero" (sin día de la
+  semana); descripcion.txt "quién está al día". guion.txt y plan.md al día.
+- Tiempos: P3 1,15 → 1,42 s; pausa antes de "Acá descanso más." 0,16 → 0,5 s; "Vacaciones: 3 de 10" 0,47 → 0,7 s; Q1 1,2 s de
+  olas; Q3i 0,5 → 1,0 s; Q5i 1,3 → 2,6 s (r8 entera sobre el resumen); pausa antes de "Eso. Molestalo a él." 0,12 → 0,4 s.
+  Para entrar en 46 s: atempo de r2/r3 ×1,25, n1 ×1,33, g1 ×1,3, r5 ×1,15, n3 ×1,15, r6 ×1,12, g2 ×1,28, r7 ×1,2, r9 ×1,3 y
+  el narrador ×1,18; gaps de P1/P1i/P4/P5 apretados. No llegó al 52 %: con los tiempos pedidos y el tope de 46 s queda 50,6 %.
+- Sonido: k-tono suave cuando corta Graciela en Q4; bip y pop del Armado; olas más bajas debajo de r1b y la gaviota después
+  de la frase; olas y cama agachadas debajo de la cola de r8; la tapa de la heladerita después de la voz. medir.py: mínimo
+  +8,2 LU; huecos ≤ −31,6 LUFS; −14,0 LUFS, pico −3,6 dBFS.
+- Arte: rótulo de la plata solo en P4 (no tapa la cara en la partida); el cuaderno sale del bolso ya en la mano (no flota),
+  agarrado por el canto con los dedos detrás de la tapa, más abajo y al costado de la cara, la cabeza casi derecha; textos del
+  resumen sin pisarse (monto alineado a la derecha en su renglón, el renglón del chiste en dos líneas, la pantalla llena) y
+  de las tarjetas de pedido (monto aparte); Q3b nuevo: la caja con "PED. 215" entera, "B-3", el lector y el haz, y la
+  tarjeta "Armado ✓"; ojotas navy en vez de los pies color piel; burbujas: si bajan hasta la cara se corren de costado y
+  van sin cola, y las colas apuntan arriba del pelo (Nico, Graciela, Rubén); mate en la mano en P2 y en la arena en Q5;
+  inserto P1i sin la mano que aparecía y pantalla "En llamada · 0:01" al atender; P5 más abierto (entran Rubén y Nico),
+  P5r más abierto; z-fighting del estante (largueros corridos unos mm de los parantes); Héctor menos girado (los anteojos
+  ya no se leen como monóculo); "AUTOSERVICIO" fuera de cuadro; Graciela sin el guiño; Rubén sin parpadeo en el cierre;
+  línea chica del cierre más arriba (no asoma la mano); DISTRIBUIDORAS con 40 px de margen; Darío sin cejas fruncidas ni
+  pulgar sobre la pantalla; push-in lento abajo en Q4 desde "Eso.".
+- Portada: fondo limpio de 7,93 s (Rubén en la reposera con el celular al oído, preocupado), "Primer día de playa." /
+  "Jefe, ¿a cuánto?" con espacio duro ("¿A CUÁNTO?" en un renglón), escala_grande 0,8.
+- Verificación: renders/snap/r1a (pasada completa cada 0,5 s), r1b (cámaras retocadas), r1c (±0,04 s alrededor de cada
+  corte). check --json: 0 errores.
+- Queda: los pies con ojotas siguen siendo bloques (navy); en Q3b Darío se ve solo de brazo; "ENERO" del calendario cortado
+  en P5r (fondo); P3 1,42 s (el coordinador pedía 1,6-1,8).

@@ -1,7 +1,7 @@
 {
- "t": 0.1,
+ "t": 7.92,
  "chica": "Primer día de playa.",
- "grande": "Jefe, ¿a cuánto?",
+ "grande": "Jefe, ¿a cuánto?",
  "sello": "DISTRIBUIDORAS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
@@ -10,7 +10,8 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "fondo_limpio: LIMPIO=1 SINAUDIO=1 VER=\"cam:161.55,1.12,2.0,160.05,0.86,0.1,50\" node gen.mjs; ./snap.sh \"0.1\" port; copiar el cuadro a portada-src/fondo-limpio.png; después SINAUDIO=1 node gen.mjs normal. Rubén en la reposera con el sombrero de paja y el mate, la sombrilla arriba y la heladerita con el celular.",
+ "nota": "fondo_limpio: LIMPIO=1 SINAUDIO=1 VER=\"cam:161.0,1.15,2.25,160.0,0.72,0.1,48\" node gen.mjs; ./snap.sh \"7.93\" port; copiar el cuadro a portada-src/fondo-limpio.png; después SINAUDIO=1 node gen.mjs normal. (r1) Rubén en la reposera con el celular al oído, preocupado (justo antes de sacar el cuaderno); \"¿a cuánto?\" con espacio duro para que no se corte.",
  "sello_top": "300px",
- "titulo_bottom": "300px"
+ "titulo_bottom": "300px",
+ "escala_grande": 0.8
 }
