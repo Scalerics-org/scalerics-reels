@@ -40,3 +40,17 @@ falten (olas, tono de llamada cortada, hielo, lector de códigos) los suma el co
 sitio y licencia; si se copian de `reels/vete-historia` (la playa), con el origen que figura en su `fuentes.md`.
 Cartel: toma reusada `assets/voice/narrador.wav` ("Un sistema más tarde.", Gemini Rasalgethi, de `reels/ya-lo-cargo`).
 Voces: Gemini TTS (Algenib, Fenrir, Gacrux, Sadaltager).
+
+## Sonido (constructor, 09-12)
+Todos reales, copiados de otros reels del repo donde ya están acreditados; ninguno sintetizado:
+- `bsb-olas.wav` (las olas: "Beach - small waves", BigSoundBank #0265, CC0) y `bsb-viento.wav` ("Wind", BigSoundBank #0595,
+  CC0): de `reels/vete-historia` (ver su fuentes.md).
+- `gaviota.wav` (recorte de "Gulls on the Harbor", BigSoundBank #2573, CC0): de `reels/contable-papeles`.
+- `bsb-tapa.wav` (la tapa de la heladerita: "Plastic cover #1", BigSoundBank #2895, CC0): de `reels/estetica-consultas`.
+- `k-pep.wav` (el bip del lector de Darío: "pepSound1", Kenney, Digital Audio, CC0 1.0): de `reels/contable-consultas`.
+- `k-tono.wav` (el tono de la llamada cortada: "tone1", Kenney, Digital Audio, CC0 1.0): de `reels/contable-honorarios`.
+- `k-plastico.wav`, `k-book_open/close/flip_1.wav` (Kenney, CC0): de `reels/como-viene-el-mes` y `reels/anotamelo`.
+- `puerta-abre.wav`, `key-press.mp3`: de `reels/anotamelo` y `reels/vete-historia` (acreditados ahí).
+- El resto (`vibra`, `pop`, `whoosh*`, `click-soft`, `cero`, `glitch-1`, `stinger`, `k-tick-1`, `k-cloth_1`,
+  `k-book_place_1`, `calle-tramo`, `chisporroteo`, `notification`, `bgm/pizzicato*`) viene de `reels/dist-precio-viejo`.
+- No hay sonido de hielo propio: el celular que entra a la heladerita usa `k-plastico` (más agudo).

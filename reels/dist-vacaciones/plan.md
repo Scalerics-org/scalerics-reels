@@ -1,3 +1,8 @@
+> **Estado (constructor, 09-12):** construido (pasos 3-9 + portada), sin render final. 45,7 s; parte 1 0-21,0 · cartel
+> 21,0-22,85 · parte 2 22,85-45,7 (50 %) · cierre 42,34. `check` 0 errores; 2 pasadas completas de snapshots (cada 0,5 s).
+> Mezcla: voz-resto ≥ +8,3 LU, huecos ≤ −31,5 LUFS, −14,1 LUFS. Portada: Rubén en la reposera (fondo limpio, t 0,1).
+> Detalle, comandos y lo dudoso en `NOTAS-constructor.md`. Falta: render (paso 10) y revisión independiente.
+
 # dist-vacaciones · plan · DISTRIBUIDORAS, dolor + solución (3D real), ~45 s (estimado)
 
 **De qué trata.** **2 de enero, 10:00, día 1 de 10**: Rubén, por fin, en la playa (genérica, sin nombre de balneario).
