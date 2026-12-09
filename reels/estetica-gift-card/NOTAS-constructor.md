@@ -92,3 +92,34 @@ parte 2 hasta -25,6 (cama +3 como en te-toca). Mezcla -14,0 LUFS, pico -3,4 dBFS
 - Walter queda parado en la puerta (cuerpo entero visible), no "asomado" solo con la cabeza.
 - Portada: portada.png armada con un mp4 provisorio de un cuadro (herramientas/portada.mjs exige el mp4 aunque use
   fondo_limpio); rehacer después del render (mismo resultado).
+
+## Ronda 1 de corrección (revisores de arte, guion y sonido, 09-12)
+**44,0 s.** Parte 1 0-19,57 · cartel 19,57-22,01 · parte 2 22,01-44,0 = 22,0 s (50 %) · cierre 40,98-44,0 (3,0 s; "Comentá…"
+arranca 0,42 s antes, sobre el panel, y la tarjeta entra con "REGALO" a 40,82).
+Arte: pila nueva (P4p 13,62-15,02, cenital a 36-40 cm, sin personajes; las 19 de Vale en 0,3 s y las 7 copias de a una
+cada 0,08 s; la fotocopia, "Lorena Estétika" y la de crayola ("VALE POR UNA / LIMPIESA", letras llenas) caen primero, en
+columna, al centro, y quedan ≥ 0,8 s; contador abajo a la derecha) · inserto nuevo del block vacío con los 19 talones y la
+mano de Vale (P4b 13,02-13,62, "Hicimos: 19") · P4 desde detrás del mostrador (la fila de frente en diagonal hasta la
+puerta de la calle) · Graciela con labiosPegados (la boca abierta ya no deja el labio rojo flotando) y la boca menos
+abierta · Graciela levanta el papelito/celular con la mano izquierda, al costado de la cara, de frente a cámara y más
+grande (×1,9 / ×1,5) · el papelito en su mano desde P3 y el celular con la gift card en Q3 · Vale pasa la tablet por
+encima del celular (34,6-35,2) · Lorena gira el cuerpo y la cabeza hacia Vale en "Vale, ¿vale?" · Walter: el celular
+delante del pecho, apuntando al cartelito · cuadro 0: Lorena más de frente, la lupa detrás, el celular del carrito ×2
+a la vista, los avisos debajo del celular con la cola a él · el cartel "Lorena Estética" de la pared bajado y a la
+derecha (entero), el reloj de la recepción fuera · mudos: uno arriba de cada clienta con la cola a su cabeza, 42 px · la
+fila con los papelitos de frente a cámara ×1,6 · "Elegís, pagás y listo," · living con manta sobre las piernas, cámara más
+abierta (el arbolito y la cortina) · globos sin cola cuando la boca queda fuera de cuadro; avisos de Q1 sin cola ·
+globos "en off" sin pop · P2 sin guía, los globos arriba (uno por vez) y el rótulo abajo · gift card más arriba (Reservar
+libre) · cierre más abierto, la tablet ×1,75 en la mano (se lee "$ 72.800") · QR ×1,45 · Graciela sin Graciela ni fila en
+P4r (ni el brazo verde ni la cabeza cortada) · la tablet del cierre ya no arranca de espaldas.
+Guion: rótulo de la plata 15,47-17,3 (1,8 s) sobre "Están dando cría."; el 26 sostenido en P4p (0,5 s) y sigue en P4r
+hasta la voz (0,9 s más); los 7 tics suenan con cada número (14,06-14,58); guirnalda solo en diciembre (P1, P2, Q1);
+la gift card muestra el mensaje de Walter "Feliz Navidad, suegra." (se escribe) y "Walter te regaló" una sola vez; panel
+con "Limpieza facial + masaje · $ 2.800"; tienda "Le llega a Graciela el 24/12"; fuentes.md con los créditos correctos.
+Sonido: g5 con otro corte de la pausa (0,88-1,12) y ×1,08 (el STT oye "Lorena esto vale" sobre la MEZCLA final) + cama
+casi muda debajo + presencia (+5 dB a 3,2 kHz); l8 con el "-le" subido (rubberband); g13 retoma j; l16 retoma g ×1,1;
+dings de "Gift card vendida", vibraciones del cuadro 0, ding de Canjeada, montaje, teclas y whoosh del living más altos
+(y la cama baja debajo de los que venden); whoosh del iris a P2-0,2; sin whoosh en el giro de la tablet; "Dale, dale."
+se va 0,15 s después de la voz. Gift card con push-in (1,0 → 1,1). Q3 con push-in a Lorena y Vale en "Vale, ¿vale?" y
+vuelve a abrir para el pase de la tablet.
+Mezcla: voz-resto mínimo +7,1 LU; SFX máximo -31,0 LUFS en todo el reel; -14,0 LUFS, pico -3,4 dBFS.

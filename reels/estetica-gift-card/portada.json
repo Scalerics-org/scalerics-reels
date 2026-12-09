@@ -1,5 +1,5 @@
 {
- "t": 18.95,
+ "t": 19.0,
  "chica": "Marzo, 10:00.",
  "grande": "¿Esto vale?",
  "sello": "ESTÉTICA",
@@ -10,5 +10,5 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "cam": "LIMPIO=1 SINAUDIO=1 node gen.mjs; FULL=1 flock /tmp/hyperframes.lock node prev.mjs \"18.95@0.5,1.85,4.45,0.25,0.72,1.8,54\" renders/prev/port → portada-src/fondo-limpio.png (P5: Graciela levanta el papelito a birome, la fila detrás, el pelo de Lorena en primer término; sin globos)"
+ "cam": "LIMPIO=1 SINAUDIO=1 node gen.mjs; FULL=1 flock /tmp/hyperframes.lock node prev.mjs \"19.0@0.45,1.8,4.42,0.6,0.85,1.8,58\" renders/prev/port2 → portada-src/fondo-limpio.png (r1: P5, Graciela levanta el papelito, la fila detrás; sin globos)"
 }

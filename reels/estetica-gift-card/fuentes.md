@@ -34,13 +34,16 @@ Gemini TTS con `herramientas/voz.mjs`: Lorena = Kore, Walter = Umbriel, Graciela
 Carolina sin voz; narrador del cartel = Rasalgethi, audio REUSADO de `reels/tienda-tenes-stock/assets/voice/narrador.wav`
 ("Una tienda online más tarde.", 2,55 s). Detalle en `plan.md` (tabla de voces).
 
-## Música y efectos (para el constructor)
-Todos ya en el repo, en `reels/estetica-te-toca/assets/sfx` y `assets/bgm` (con su crédito en los `fuentes.md` de
-`estetica-te-toca`, `estetica-sesiones`, `estetica-turnos` y `resto-reservas`; BigSoundBank, Joseph Sardin, CC0 1.0):
-cama `bgm/pizzicato.wav`; `papel.wav` (arrancar y alisar el papelito), `vibra.wav`, `notification.mp3`, `pop.mp3`,
-`ding.mp3`, `cero.mp3`, `click-soft.mp3`, `key-press.mp3`, `k-tick-1/2/4.wav`, `whoosh.mp3`, `whoosh-short.mp3`,
-`stinger.wav`. Si hace falta uno que no esté (p. ej. una birome raspando el papel), real con licencia CC0 (BigSoundBank o
-Freesound CC0) y se anota acá autor, sitio y licencia. Nada sintetizado con ffmpeg.
-- Sumado por el constructor: `birome.wav` (Vale escribe el papelito a birome, P2): "Pencil signature 1" (#3236),
-  BigSoundBank (Joseph Sardin), CC0 1.0, https://bigsoundbank.com/ (el mismo archivo de reels/dist-camion,
-  reels/contable-honorarios y reels/ferreteria-encargo).
+## Música y efectos (todos grabaciones reales con licencia CC0; ninguno sintetizado con ffmpeg)
+Copiados de `reels/estetica-te-toca/assets` (y antes de estetica-turnos, estetica-sesiones, dist-camion, anotamelo):
+- `bgm/pizzicato.wav` (la cama): "Pizzicato Intrigue.wav", younoise, Freesound, CC0 1.0,
+  https://freesound.org/people/younoise/sounds/569642/ (ver reels/dist-camion/fuentes.md).
+- `papel.wav` (arrancar, alisar y los papelitos de la pila): "Paper slide", Kingofgamers_cz, Freesound, CC0 1.0,
+  https://freesound.org/people/Kingofgamers_cz/sounds/352914/ (ver reels/estetica-sesiones/fuentes.md).
+- `vibra.wav` (el celular de Lorena y el de Graciela): "Cell phone vibrate, on table hard surface.wav", SpliceSound,
+  Freesound, CC0 1.0, https://freesound.org/people/SpliceSound/sounds/369839/ (ver reels/dist-camion/fuentes.md).
+- `k-tick-1/2/4.wav`, `k-cloth_1/2.wav`: Kenney (kenney.nl), CC0 1.0.
+- `birome.wav` (Vale escribe el papelito a birome, P2): "Pencil signature 1" (#3236), BigSoundBank (Joseph Sardin),
+  CC0 1.0, https://bigsoundbank.com/pencil-signature-1-s3236.html (de reels/dist-camion y reels/contable-honorarios).
+- `pop.mp3`, `ding.mp3`, `cero.mp3`, `click-soft.mp3`, `key-press.mp3`, `notification.mp3`, `whoosh.mp3`,
+  `whoosh-short.mp3`, `stinger.wav`: de reels/estetica-turnos, con su crédito en ese `fuentes.md`.
