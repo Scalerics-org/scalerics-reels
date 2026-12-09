@@ -1,0 +1,40 @@
+[sin narrador Orus: el chiste va en burbujas (remate: en la puerta, bajo la lluvia, "¿No vieron el grupo?" / pausa / "¿Cuál de los cuatro?" y los cuatro grupos que aparecen; remate del remate: 7:10, Mauro da la clase en pijama, "¿No estaba suspendida?" / "La de las siete."), el despertador en 6:10, el aviso que se hunde entre cumpleaños, la historia con 3 vistas, el contador "Avisados a mano 5 de 14", la foto "¿Abrís?" y los nueve mojados; la solución va en la interfaz recreada (la clase en el sistema de reservas con "Suspender clase", el WhatsApp personal que le llega a cada reservado con [Pasarme a las 19] [Usar otro día], "Listo ✓", el panel "Clase suspendida · avisados 14/14 · reprogramados 12"); voces por archivo en partes/*.txt · estimado 43,0 s · parte 1 0-18,9 · cartel 18,9-21,2 · parte 2 21,2-39,6 · cierre 39,6-43,0 (parte 2 + cierre = 21,8 s, 51 %) · 14 parlamentos, 66 palabras habladas nuevas + 3 audios repetidos (19 palabras)]
+[parte 1 · el problema · "Estudio Mauro" (el de gym-cupo, gym-baja y gym-prueba) · un martes de lluvia]
+[0-5,0 · P1 · cuadro 0: "GIMNASIOS" gigante arriba y el chip "Martes, 6:10." · el dormitorio de Mauro, todavía oscuro, la luz del velador: Mauro sentado en el borde de la cama, en pijama a rayas crema y navy, despeinado, con el celular en la mano · en la mesita de luz el despertador en 6:10 · la ventana con lluvia · en el celular, un audio de "Romi · profe" que avanza]
+ROMI (audio de WhatsApp, afónica): Mauro… me quedé sin voz. La de las siete no la doy.
+[Mauro se para de un salto, ya en modo dueño]
+MAURO: Tranquila, Romi. Yo aviso.
+[5,0-9,8 · P2 · montaje sin voz, el celular ≥ 65 % del cuadro, Mauro desenfocado detrás · 5,0 · grupo "ESTUDIO MAURO · SOCIOS (183)": Mauro manda "HOY NO HAY SPINNING 7:00. Romi está enferma." · en un segundo lo tapan: "Buen día" × 4, un sticker de un perro con una pesa, "¿Alguien perdió una toalla azul?", y "¡Feliz cumple, Graciela!" × 12 · el aviso se va por arriba de la pantalla · rótulo rojo apagado: "Tu aviso: 40 mensajes más arriba" · 6,9 · la historia "HOY NO HAY 7:00" con el ojito: "Vistas: 3" · 7,8 · la lista "Spinning 7:00 · Reservados: 14" y Mauro escribiendo uno por uno; el chip del reloj corre 6:20 → 6:51 y el contador sube "Avisados a mano: 1 … 5 de 14" (rojo apagado) · 9,2 · vibra: llega una foto de Nacho: nueve socios mojados bajo el alero de la puerta del estudio, "¿Abrís?" · Mauro levanta la vista del celular]
+[9,8-15,9 · P3 · chip "Martes, 7:00." · la vereda de Estudio Mauro bajo la lluvia (la fachada de gym-prueba, de día y gris): la puerta de vidrio cerrada con el cartelito "CERRADO", nueve socios apretados bajo el alero, Graciela adelante con el bidón y la toalla en la cabeza, Nacho con la mochila · Mauro llega corriendo por la vereda en pijama, pantuflas y campera, con un paraguas que se le da vuelta y las llaves en la mano · contador arriba, uno por vez: "Reservados 14 · avisados 5 · en la puerta 9" (rojo apagado)]
+GRACIELA: Mauro, ¿y la clase?
+MAURO: ¡La suspendí! ¿No vieron el grupo?
+[pausa de ~0,7 s · la lluvia · los nueve lo miran · primer plano de Graciela, chorreando, seca]
+GRACIELA: ¿Cuál de los cuatro?
+[aparecen al lado de Mauro, con pop, cuatro chips de grupo: "SOCIOS (183)" · "SPINNING MAÑANA" · "FUNCIONAL" · "AVISOS (silenciado)" · Mauro mira los chips con la llave a medio meter]
+[15,9-18,9 · P4 · remate del remate · chip "7:10." · la sala de spinning (la de gym-cupo), luz fría de mañana: los nueve pedaleando mojados, toallas en el cuello, charquitos debajo de las bicis · Mauro en la bici de instructor, en pijama y pantuflas, con la vincha del micrófono puesta encima del pelo despeinado · Nacho, en la primera fila]
+NACHO: ¿No estaba suspendida?
+[pausa de ~0,4 s · Mauro sube la música]
+MAURO (por el micrófono): La de las siete.
+[stinger]
+NARRADOR: Unos avisos automáticos más tarde.
+[cartel · 18,9-21,2 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Unos avisos automáticos" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · el mismo martes de lluvia, otra vez]
+[21,2-26,6 · Q1 · callback del cuadro 0 · el MISMO encuadre del dormitorio, chip "Martes, 6:10." · el mismo audio de Romi]
+ROMI (audio de WhatsApp, el mismo): Mauro… me quedé sin voz. La de las siete no la doy.
+MAURO: Tranquila, Romi. Yo aviso.
+[pero esta vez no se para: zambullida al celular (≥ 70 %): "Estudio Mauro · Reservas" · "Hoy · Spinning 7:00 · Romi · Reservados 14" · toca "Suspender clase" → "Ofrecerles: Hoy 19:00 (12 lugares) · Otro día" → toca "Avisar a los 14" → "Enviado a 14 ✓ · 6:11" · rótulo con guía: "Un toque: le avisa a cada reservado"]
+[26,6-30,8 · Q2 · chip "6:14." · la cocina de Graciela (el living de gym-cupo con otra lámpara y un perchero), Graciela ya con el piloto puesto y el bidón en la mano, la ventana con lluvia · vibra su celular; inserto (≥ 60 %): "Estudio Mauro · Hola, Graciela. Hoy la clase de las 7 no va: Romi está enferma. ¿Te pasamos a la de las 19?" · botones [Pasarme a las 19] [Usar otro día] · toca "Pasarme a las 19" → "Listo ✓ · Spinning 19:00 · bici 2" · rótulo: "Le llega a cada uno, con su nombre"]
+GRACIELA: Bueno. Vuelvo a la cama.
+[cuelga el piloto en el perchero y deja el bidón]
+[30,8-34,4 · Q3 · sin voz · 30,8 · el celular de Mauro (≥ 70 %), panel "Clase suspendida · Spinning martes 7:00" · "Avisados 14/14 ✓" · "Se pasaron a las 19: 12 ✓" (cuenta de 0 a 12) · "Eligieron otro día: 2" · debajo "Spinning 19:00 · 14/14 · llena ✓" · rótulo: "Cada uno elige con un toque" · 32,6 · el MISMO encuadre de P3, chip "7:00.": la vereda bajo la lluvia, la puerta con "CERRADO", nadie · rótulo verde: "En la puerta: 0" · 33,5 · el dormitorio: Mauro dormido otra vez, en pijama, el celular boca abajo en la mesita · rótulo "6:15 · Mauro: durmiendo"]
+[34,4-39,6 · Q4 · callback del remate · chip "Martes, 19:00." · la sala de spinning llena, las 14 bicis ocupadas, secos; Mauro en la bici de instructor con la remera navy de franja verde y la vincha; Graciela en la bici 2, Nacho en la primera fila · contador "Reservados 14 · vinieron 14 ✓"]
+GRACIELA: Mauro, ¿y el grupo?
+MAURO: Quedó para los memes.
+[pausa corta · Graciela, el mismo audio de la puerta]
+GRACIELA: ¿Cuál de los cuatro?
+MAURO (por el micrófono): Los cuatro.
+[en la pantalla del celular de Mauro, en el soporte del manubrio, el grupo SOCIOS: "¡Feliz cumple, Graciela!" × 12 · Graciela se ríe y pedalea]
+[cierre · 39,6-43,0 · Mauro a cámara en la bici de instructor, toalla al cuello, la sala llena detrás · tarjeta "Comentá" / "PIJAMA" (en el recuadro verde) / "y te mando cómo funciona para tu gimnasio" · el último 1,5 s, abajo, chico: "Avisos automáticos de clases suspendidas" / "scalerics.com" en verde]
+MAURO: Comentá PIJAMA y te mando cómo funciona para tu gimnasio.
+
+Comentá PIJAMA y te mando cómo funciona para tu gimnasio.
