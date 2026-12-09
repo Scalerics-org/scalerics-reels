@@ -1,0 +1,42 @@
+# dist-vacaciones · fuentes
+
+Reel de la línea "ANTES QUE TODO" (rubro + dolor + solución), comedia de situación con personajes inventados de la serie
+de la distribuidora (Rubén, Nico, Héctor de Súper Héctor, Graciela de la rotisería, Darío del depósito). **No afirma
+estadísticas, años, datos del mercado, de la temporada ni de empresas reales**, así que no hubo afirmaciones para
+verificar con WebSearch: todo lo que se dice es lo que le pasa a Rubén en sus primeras vacaciones de enero. La playa no
+tiene nombre (no se nombra ningún balneario real) y no se dice nada sobre feriados ni sobre "la temporada". Que un dueño
+no pueda irse porque la información vive en su cuaderno no se presenta como dato ni como porcentaje del sector.
+
+## Números del caso (inventados, coherentes entre sí; no son estadísticas ni promesas de resultado)
+- Vacaciones de **10 días**, del **2 al 11 de enero**; en la parte 1 Rubén vuelve el **día 4** ("Vacaciones: 3 de 10").
+- Llamadas: **3** (día 1, 10:30) → **17** (fin del día 1) → **41** (día 3).
+- **6 pedidos frenados** (esperando un precio, una ubicación o un saldo): **$ 380.000** en total.
+- Graciela le pide a otro: **$ 86.000** (Rotisería Graciela). En la parte 2 el mismo pedido lo toma Nico: **$ 86.000**.
+- Súper Héctor: precio especial del aceite girasol 900 ml ×12 **$ 1.290** (el mismo de `dist-precio-viejo`, por
+  continuidad de la serie); saldo **al día**; último pedido **26/12**; pedido de la parte 2 **$ 112.000**.
+- Depósito: **Pedido 214 · Rotisería Graciela · Pallet 3 · estante B**.
+- Resumen del día 1 (parte 2): **18 pedidos · $ 640.000 · Cobrado $ 410.000 · Pendientes: 0 · Llamadas a Rubén: 0** (los
+  $ 112.000 de Héctor y los $ 86.000 de Graciela están dentro de los $ 640.000; "Llamadas a Rubén: 0" es el chiste del
+  caso, no una función que cuente llamadas).
+- Precios en pesos uruguayos, verosímiles para una distribuidora mayorista; son del caso, no precios de mercado.
+
+## Lo que se dice del producto
+Que cada vendedor tiene en su celular la ficha de sus clientes con el precio especial, el saldo de la cuenta corriente y
+los últimos pedidos, y carga el pedido desde ahí; que el pedido entra al depósito con su ubicación (pallet, estante) y se
+marca armado en la tablet; que el stock por depósito está al día; que al dueño le llega el resumen del día (pedidos,
+ventas, cobrado, pendientes). Son funciones de un sistema a medida de los que arma Scalerics ("Sistemas a medida" en
+CLAUDE.md: stock, pedidos, proveedores, caja, varios locales); no se presentan como de ningún producto del mercado. **No se
+dice** que el sistema venda, negocie o cobre solo, que facture, que se conecte con bancos, ni resultados en números fuera
+del caso.
+
+## Sin marcas
+"Distribuidora Rubén", "Súper Héctor" y "Rotisería Graciela" son inventados. Celulares, tablet, laptop, calculadora,
+heladerita, botellas (sin etiqueta), sombrilla, reposera, sombrero y cuaderno genéricos, sin marca. Pantallas con los
+colores de Scalerics (sin el verde ni los íconos de ninguna app de mensajería ni de ninguna planilla).
+
+## Sonido
+SFX de `assets/sfx` copiados de `reels/dist-precio-viejo` (con su origen anotado en los reels de donde vienen). Los que
+falten (olas, tono de llamada cortada, hielo, lector de códigos) los suma el constructor: reales y CC0, anotando acá autor,
+sitio y licencia; si se copian de `reels/vete-historia` (la playa), con el origen que figura en su `fuentes.md`.
+Cartel: toma reusada `assets/voice/narrador.wav` ("Un sistema más tarde.", Gemini Rasalgethi, de `reels/ya-lo-cargo`).
+Voces: Gemini TTS (Algenib, Fenrir, Gacrux, Sadaltager).
