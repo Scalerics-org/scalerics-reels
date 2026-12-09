@@ -1,7 +1,7 @@
 #!/bin/bash
 # paso10.sh (r2): re-codificación del paso 10 con loudnorm en DOS PASADAS lineal (mismos objetivos: -14 LUFS, TP -1,5, LRA 11)
 cd "$(dirname "$0")"
-IN=renders/parrilla-fin-de-ano.mp4; OUT=renders/parrilla-fin-de-ano-final.mp4
+IN=renders/parrilla-para-llevar.mp4; OUT=renders/parrilla-para-llevar-final.mp4
 J=$(ffmpeg -hide_banner -nostats -i $IN -vn -af loudnorm=I=-14:TP=-1.7:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 v() { echo "$J" | python3 -c "import json,sys; print(json.load(sys.stdin)['$1'])"; }
 # (r2) ganancia lineal pura (el loudnorm "linear" generaba un pico de -0,4 dBTP en un clic del celular a 24,7 s)

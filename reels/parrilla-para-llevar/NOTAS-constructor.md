@@ -1,0 +1,102 @@
+# parrilla-para-llevar · notas del constructor (09-12)
+
+Proyecto con la forma de parrilla-fin-de-ano: todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/*.html,
+index.html, assets/audio/mezcla.wav). La escena 3D entera está en `assets/tres.js` (set de la parrilla de Raúl reusado:
+parrilla, brasero, campana, lámparas, mesas chicas; nuevo: mostrador largo, teléfono de pared con cable en espiral,
+servilletas, corcho, pantalla de pedidos colgada, bandejas "MARTÍNEZ", bolsas con etiqueta, puerta y ventana en la pared
+derecha). `assets/personajes.js` = el de parrilla-fin-de-ano + `ELENCO.perez` (canoso, bigote gris, chomba celeste
+apagado, bermuda beige; la gorrita navy la pone tres.js con el código de dist-armado).
+
+## Comandos (desde reels/parrilla-para-llevar)
+```
+TOMAS="a b" bash partes/reintentar.sh     # tomas Gemini (partes/lineas.tsv)
+bash partes/medir-tomas.sh                # recorta silencios a partes/rec/ y mide duración + "oyó:"
+bash partes/procesar.sh                   # assets/voice/ (compresión de silencios + atempo; Ana con filtro de teléfono)
+node gen.mjs                              # todo; SINAUDIO=1 no rehace la mezcla; MEDIR=1 stems; LIMPIO=1; VER=portada
+python3 medir.py                          # voz contra resto por tramos de 0,5 s (después de MEDIR=1 node gen.mjs)
+python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav
+flock /tmp/hyperframes.lock node prev.mjs "t|px,py,pz,mx,my,mz,fov;…" renders/prev/x   # solo 3D (FULL=1 a 1080)
+./snap.sh "t1,t2,…" nombre && bash hojas.sh renders/snap/nombre
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/parrilla-para-llevar.mp4
+bash paso10.sh                            # → renders/parrilla-para-llevar-final.mp4
+```
+Portada: `VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 10.75 renders/prev/por`
+→ `cp renders/prev/por/t-010.75-0.png portada-src/fondo-limpio.png`; `SINAUDIO=1 node gen.mjs` (¡sin LIMPIO!) y desde la
+raíz `flock /tmp/hyperframes.lock node herramientas/portada.mjs parrilla-para-llevar` (pide un mp4 en renders/ aunque use
+fondo_limpio: se hizo con uno provisorio de 1 s y se borró; rehacer después del render final, da lo mismo).
+
+## Voces (tomas elegidas en partes/procesar.sh)
+Fabián Achird · Raúl Iapetus · Pérez Enceladus · Ana Aoede con filtro de línea (pasabanda 300-3400 Hz) · cartel Rasalgethi
+(toma nueva "Unos pedidos online más tarde.", ×1,1). f01a = toma 01a-a recortada desde 1,58 s: queda solo "¿A nombre de
+quién?" (el pedido "2 ASADO 1 CHORIZO" ya está escrito en la servilleta del cuadro 0). STT de r20 oye "Comenta" (como
+siempre sin tilde; la toma b se eligió por duración, escuchar el acento). a08b = toma a (la b el STT la oía "perido").
+f18 "Con nombre y apellido." quedó AFUERA (el plan la daba como lo primero que sale): está generada en assets/voice/f18.wav.
+
+## Recortes contra el guion aprobado (para entrar en 46 s con la parte 2 ≥ 50 %)
+Con las tomas reales el guion entero daba ~52 s. Afuera: "Dos de asado y un chorizo." (va escrito), la segunda llamada
+"¿A nombre de quién?… Martínez." (la segunda servilleta se escribe muda: "1 VACÍO 1 MORCILLA / MARTÍ…" y ahí "¿También
+Martínez?"), el corte a la parrilla "Listo a las 12:55: se seca" (las tiras secas se ven en la parrilla desde P3, sin
+rótulo), "Con nombre y apellido." y el gag mudo del tono en Q3. "Descolgalo." va en el mismo primer plano que "Preguntale…".
+
+## Duración y beats (45,97 s · parte 1 0-20,60 · cartel 20,60-22,96 · parte 2 + cierre 22,96-45,97 = 23,0 s, 50,05 %)
+P1 0 (cuadro 0: PARRILLAS + "Domingo, 12:30.") · "¿A nombre de quién?" 0,12 · "Martínez." 1,22 (push-in a la servilleta)
+· cuelga 1,94 / riiing 2,08 / atiende 2,28 · escribe la 2ª servilleta · "¿También Martínez?" 2,94 · P1b primer plano de Raúl
+4,08: "Preguntale el segundo apellido." 4,20 · riiing riiing 5,96/6,34 · "Descolgalo." 6,56 · P2 7,51: el tubo cae y cuelga
+del cable (péndulo) + celular de Ana "ocupado" × 6 + rótulo "Teléfono descolgado: 12:50 a 13:30" · P3 9,01 ("Domingo,
+13:20.", la fila desde atrás del mostrador, rótulo "Esperando en la puerta: 40 min") "¿Martínez?" 9,26 · manos 10,08 /
+10,26 / 10,48 (la tercera es Pérez) · "Yo soy Pérez. Pero ya me da igual." 10,68 · entrega ~13,1 · P4 ~13,44 Raúl cuelga el
+tubo, riiing, atiende: "¡Por fin!" / "Soy Martínez. ¿Y mi pedido?" · P4b ~16,9 lo que ve Raúl: Pérez en la puerta saluda
+con la bandeja (campanita) · P4c ~17,6 primer plano de Raúl: "Se lo llevó Pérez." ~17,8 · rótulos de la plata ~19,3 / +0,45
+· cartel 20,60 · Q1 22,96 "Tres Martínez." · "¿Segundo apellido?" · "Nombre, hora y pagado." (Q1b ~25,3: la pantalla de
+pedidos desde atrás, legible) · Q2 ~27,5 el link de Pérez (menú → carrito → 13:00 → Pagar → confirmado) · Q3 ~29,8 Raúl:
+"Una menos cuarto: cuatro de asado." (caen 4 tiras) · Q4 ~32,3 "Pérez." / "Carlos Pérez, la una." (la bolsa, etiqueta grande)
+/ "¿La mía, mía?" · Q5 ~36,5 panel del domingo · Q6 ~38,3 riiing, "Soy Martínez. ¿Y mi pedido?" / "Mirá el celular." · Q6i
+~41,6 el aviso en el celular de Ana · C 42,42 "Comentá LLEVAR…" (tarjeta desde "llevar"; línea chica 44,47).
+(Los valores exactos: assets/tiempos3d.js.)
+
+## Mundo / planos
+Pared del fondo (z -3): parrilla (x -1,3) con Raúl en x -0,66; corcho con servilletas viejas (x -0,12, solo parte 1);
+mostrador largo x -0,3..1,6 (alto 0,86); teléfono de pared x 0,98 (escala 1,3, tubo escala 1,3; cable en espiral que se
+rehace por cuadro, ponerCable); estante de botellas x 2,3. Pantalla de pedidos (parte 2) colgada del techo delante del
+mostrador (x 0,08, y 2,0, z -1,6) mirando a la pared: desde el salón se ve su dorso negro; se lee en Q1b (contraplano desde
+la pared). Puerta en la pared derecha (z 2,5) y ventana (z -0,6). Fila de 6 (Jorge, Pérez, Luis, 3 extras) en diagonal
+frente al extremo derecho del mostrador, mirando al mostrador. El tubo tiene estados (F oreja de Fabián, R oreja de Raúl,
+B horquilla, H colgando con péndulo amortiguado) mezclados por claves (TK).
+Planos: P1/Q1 general desde el salón (Raúl izq., Fabián centro, teléfono der.) con push-in a la servilleta · P1b CU Raúl ·
+P2 el teléfono · P3 alto por encima del hombro de Fabián hacia la fila · P4/Q6 Raúl en el teléfono · P4b POV de Raúl a la
+puerta · P4c CU Raúl · Q1b pantalla · Q2/Q5/Q6i insertos · Q3 Raúl de frente en la parrilla · Q4 desde atrás del mostrador:
+Pérez de frente con la bolsa · C Raúl a cámara en la parrilla.
+
+## Mezcla
+TECHO como fin-de-ano (por efecto antes del bus +6; cama -45,5, ambientes -48). Ring = bsb-ring cortado a 0,22-0,32 s.
+Medido: voz-resto mínimo +19,6 LU (ventanas pareadas); mezcla -14,0 LUFS, pico -2,2 dBFS. Tramos sin voz: máximo -30,8 a
+13,5 s (falso positivo: la ventana agarra el arranque de "¡Por fin!" a 13,96; el resto ≤ -31).
+
+## Pasadas propias
+- r0 (prev 3D, hojas renders/prev/a-k): la fila miraba para el otro lado (giro mal calculado) → giro hacia el mostrador por
+  atan2; P3 desde el salón mostraba nucas → plano alto desde atrás del mostrador; P4b con la cámara adentro de la cabeza de
+  Jorge/Fabián → POV de Raúl alto y Fabián oculto en P4-P4c; Q4 con Pérez de espaldas → cámara desde atrás del mostrador y
+  Pérez corrido a la punta; cuadro 0 con Raúl o Fabián cortados → Fabián y el teléfono corridos a la izquierda (x 0,36 /
+  0,98), corcho a x -0,12, fov 60; tubo invisible en el hombro → tubo y teléfono ×1,3, cable más grueso; el tubo colgado
+  quedaba debajo del mostrador → cable de 0,36 m; la tarjeta de llamadas tapaba el tubo → más chica (solo hora + "ocupado",
+  ≥ 40 px) a la izquierda; la mano tapaba la servilleta → la birome escribe por encima del renglón y cámara más alta;
+  KDS con ítems encimados al nombre → filas solo hora · nombre · "pagado ✓" (48-50 px); bandeja de Pérez atravesando su cara
+  al saludar → la lleva en la mano derecha; texto MARTÍNEZ espejado → tapas giradas según quién la mira.
+- Pasada 1 (renders/snap/p1, 92 cuadros cada 0,5 s): globo "Martínez." pisaba el chip → más abajo; Raúl cortado en Q1 →
+  cámara corrida; Fabián asomando cortado en P2 y Q3 → cámara a la derecha / oculto; parpadeo de Raúl en el primer cuadro
+  de Q3 → movido; panel de Q5 vacío el primer cuadro → la primera caja desde el corte; tarjeta LLEVAR tapando la boca de Raúl
+  → cámara del cierre más baja (la cara más arriba); bandejas del mostrador con MARTÍNEZ al revés → giradas.
+- Pasada 2 (renders/snap/p3, 92 cuadros cada 0,5 s desde 0,25): sin cortes vacíos ni texto fantasma; solo se movió el globo
+  de Q3 arriba (tapaba las tiras que caen).
+- check --json: ok, 0 errores.
+
+## Dudoso / para los revisores
+- P3: Fabián no entra en cuadro (el plano es por encima de su hombro): el globo "¿Martínez?" apunta a la fila; se ve su
+  pelo en el borde de abajo. Las tapas MARTÍNEZ del mostrador sí se leen.
+- P4b (0,7 s): Pérez en la puerta con la bandeja en alto, pero con cabezas de la fila en primer plano.
+- La pantalla de pedidos se ve solo de dorso desde el salón (Q1, Q3); el contenido se lee en Q1b.
+- Q4: Fabián casi fuera de cuadro (se ve su mano); el globo "Carlos Pérez, la una." apunta al borde derecho.
+- Parpadeos sueltos de los extras/Pérez en algunos cuadros (normales, no hablan).
+- Las 4 tiras que caen en Q3 se ven chicas (la parrilla está abajo del cuadro).
+- Portada: Pérez con la mano arriba y la fila; la bandeja MARTÍNEZ no entra (zoom de la herramienta).

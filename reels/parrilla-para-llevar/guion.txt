@@ -1,11 +1,12 @@
 [sin narrador Orus: el chiste va en burbujas, en el apellido que se repite ("¿A nombre de quién?" / "Martínez." tres veces, las tres tapas "MARTÍNEZ", las tres manos levantadas y una es de Pérez) y en el teléfono de pared descolgado con el tubo colgando del cable; los objetos del dolor son las servilletas escritas a birome, el teléfono descolgado, la fila en la puerta, el asado que se seca y la bolsa que se va en la mano equivocada; la solución va en la interfaz recreada (el link para llevar en el celular de Pérez con menú, hora de retiro y pago; la pantalla de pedidos de la parrilla ordenada por hora de retiro; el aviso "Tu pedido está listo"; el panel del domingo); voces por archivo en partes/*.txt · objetivo 45,3 s: parte 1 0,0-20,2 · cartel 20,2-22,4 · parte 2 22,4-41,9 · cierre 41,9-45,3 (parte 2 + cierre = 22,9 s, 50,6 %) · 22 parlamentos, ~86 palabras habladas]
 [parte 1 · el problema · 0,0-20,2 s · la parrilla de Raúl, un domingo al mediodía]
 [0,0-6,6 · P1 · cuadro 0: arriba, gigante, "PARRILLAS" y el chip "Domingo, 12:30." · la parrilla a pleno con brasas, tiras de asado y chorizos, Raúl con la pinza entre el humo · en primer plano Fabián con el tubo del teléfono de pared apretado entre la oreja y el hombro, el cable en espiral estirado, la birome sobre una servilleta de papel · la burbuja de Fabián ya asomando]
-FABIAN: Dos de asado y un chorizo. ¿A nombre de quién?
+[la servilleta ya dice "2 ASADO 1 CHORIZO" (recorte del constructor: el pedido va escrito, no dicho)]
+FABIAN: ¿A nombre de quién?
 [escribe en la servilleta, repitiendo]
 FABIAN: Martínez.
 [cuelga; riiing al instante; atiende]
-FABIAN: ¿A nombre de quién?… Martínez.
+[recorte del constructor: la segunda llamada es muda: escribe "1 VACÍO 1 MORCILLA / MARTÍ…"]
 [segunda servilleta · riiing · atiende · la birome en el aire]
 FABIAN: ¿También Martínez?
 [6,6-8,2 · P1b · primer plano de Raúl de 3/4, dando vuelta un chorizo, sin mirarlo · seco]
@@ -43,7 +44,7 @@ PEREZ: Pérez.
 FABIAN: Carlos Pérez, la una.
 [Pérez lee la etiqueta, cejas arriba]
 PEREZ: ¿La mía, mía?
-FABIAN: Con nombre y apellido.
+[recorte del constructor: "Con nombre y apellido." afuera por duración]
 [36,7-39,1 · Q5 · sin voz · la tablet de Raúl en el mostrador, panel "Domingo · para llevar": "46 pedidos · $ 87.400" · "De 12:50 a 13:30: 14 pedidos · $ 26.600" · "Pedidos cambiados: 0" · "Llamadas: 1" · rótulo: "14 pedidos a la hora en que antes daba ocupado"]
 [39,1-41,9 · Q6 · riiing, una vez · Raúl atiende con la pinza en la otra mano · el mismo audio de la parte 1]
 ANA: Soy Martínez. ¿Y mi pedido?

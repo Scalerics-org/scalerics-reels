@@ -156,6 +156,13 @@ export const ELENCO = {
     camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: true, pantalon: 0x40444c, zapatos: 0x2a2220,
     campera: { color: 0x7d838c, cuello: 0x6a7079, cierre: 0x7d838c, abierta: true },
     panza: 1.02, nariz: 0.057, mejillas: 0xe8968a, alto: 1.01 },
+  // parrilla-para-llevar (09-12): Carlos Pérez, el cliente que retira (~55, nuevo): canoso con entradas (costados
+  // cortos debajo de la gorrita), bigote corto gris, chomba celeste apagado de manga corta, bermuda beige, zapatillas
+  // crema. La gorrita navy sin logo se la pone tres.js. Cara de paciencia infinita, simpático, nunca enojado. No es Héctor
+  // (boina, chaleco mostaza, lentes) ni Raúl (barba canosa, delantal) ni Rubén (pelado, camisa navy3).
+  perez: { nombre: "Pérez", piel: PIEL.media, pelo: 0x9e9a93, peinado: "costados", bigote: 0x9a968f, cejasColor: 0x8d8880,
+    camisa: 0x8fa9bb, mangas: "cortas", cuello: 0x8fa9bb, cuelloBotones: true, pantalon: 0xc9b48c, zapatos: MARCA.cr2,
+    panza: 1.1, nariz: 0.062, mejillas: 0xd98a78, alto: 1.0 },
 };
 
 // valores neutros para lo que un personaje no define (sin bigote, sin lentes, sin delantal...)

@@ -1,3 +1,7 @@
+> **Estado (09-12, constructor):** construido (pasos 3-9 + portada). 45,97 s · parte 2 + cierre 23,0 s (50 %) · check 0
+> errores · 2 pasadas de snapshots · portada.png lista. Recortes contra el guion: ver NOTAS-constructor.md. Falta: render
+> (paso 10) y revisión independiente.
+
 # parrilla-para-llevar · plan · RESTAURANTES Y PARRILLAS, dolor + solución (3D real), ~45 s
 
 **De qué trata.** Domingo, 12:30, la parrilla de Raúl a pleno con los pedidos para llevar. Fabián, con el tubo del
