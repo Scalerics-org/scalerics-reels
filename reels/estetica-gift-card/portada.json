@@ -1,0 +1,14 @@
+{
+ "t": 9.5,
+ "chica": "Marzo, 10:00.",
+ "grande": "¿Esto vale?",
+ "sello": "ESTÉTICA",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "cam": "LIMPIO=1 SINAUDIO=1 node gen.mjs; FULL=1 flock /tmp/hyperframes.lock node prev.mjs \"9.5@0.45,1.8,4.42,0.6,0.85,1.8,58\" renders/prev/port4 → portada-src/fondo-limpio.png (r3: Graciela de frente con los lentes nuevos; sin globos)"
+}
