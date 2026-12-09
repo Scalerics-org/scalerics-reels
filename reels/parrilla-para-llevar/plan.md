@@ -1,6 +1,6 @@
-> **Estado (09-12, constructor):** construido (pasos 3-9 + portada). 45,97 s · parte 2 + cierre 23,0 s (50 %) · check 0
-> errores · 2 pasadas de snapshots · portada.png lista. Recortes contra el guion: ver NOTAS-constructor.md. Falta: render
-> (paso 10) y revisión independiente.
+> **Estado (09-12, constructor, ronda 1 hecha):** 46,00 s · parte 2 + cierre 23,33 s (50,7 %) · check 0 errores ·
+> 2 pasadas de snapshots por ronda · portada.png rehecha. Correcciones r1 en NOTAS-constructor.md. Falta: render (paso 10)
+> y la revisión r2.
 
 # parrilla-para-llevar · plan · RESTAURANTES Y PARRILLAS, dolor + solución (3D real), ~45 s
 

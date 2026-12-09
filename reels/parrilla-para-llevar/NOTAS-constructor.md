@@ -100,3 +100,53 @@ Medido: voz-resto mínimo +19,6 LU (ventanas pareadas); mezcla -14,0 LUFS, pico 
 - Parpadeos sueltos de los extras/Pérez en algunos cuadros (normales, no hablan).
 - Las 4 tiras que caen en Q3 se ven chicas (la parrilla está abajo del cuadro).
 - Portada: Pérez con la mano arriba y la fila; la bandeja MARTÍNEZ no entra (zoom de la herramienta).
+
+## Ronda 1 de corrección (revisiones de arte, sonido y guion r1)
+**46,00 s** · parte 1 0-20,44 · cartel 20,44-22,67 · parte 2 + cierre 22,67-46,00 = 23,33 s (50,7 %) · check 0 errores.
+Beats nuevos: "¿A nombre de quién?" 0,12 · "Martínez." 1,22 · cuelga 1,92 / riiing 2,04 (0,4 s, con el rótulo "riiing") /
+atiende 2,40 · "¿También Martínez?" 2,96 · P1b 4,08, "Preguntale…" 4,38 (pausa 0,36 → 0,58 s) · riiing 6,18 / 6,56 ·
+"Descolgalo." 6,78 · P2 7,71 el tubo cae (7,81) y se balancea SOLO 0,62 s · P2i 8,43 el celular de Ana en la mano (6 "ocupado",
+tono de ocupado real) · P3 9,38 "Domingo, 13:30." · "¿Martínez?" 9,58 · manos 10,38 / 10,54 / 10,72 · "Yo soy Pérez…" 10,90 ·
+entrega 13,14 (de la mano de Fabián a las de Pérez) · P4 13,52 cuelga / riiing 13,72 (0,5 s) / atiende 14,14 · "¡Por fin!"
+14,24 · "Soy Martínez…" 15,21 · P4b 16,97 Pérez en la puerta con la bandeja MARTÍNEZ de frente · P4c 17,59 "Se lo llevó Pérez."
+17,79 · rótulos 19,32 · cartel 20,44 · Q1 22,67 "Domingo, 12:15." "Tres Martínez." 23,01 · "¿Segundo apellido?" 24,10 · Q1b
+25,24 la pantalla · "Nombre, hora y pagado." 25,62 (pausa 0,5) · Q2 27,69 "Domingo, 11:40." · Q3 29,89 "Domingo, 12:30." "Una
+menos cuarto…" 30,03, tiras 30,73-31,48 · Q4 32,23 "Domingo, 13:00." "Pérez." 32,43 · "Carlos Pérez, la una." 33,10 (la bolsa
+de mano en mano 33,05-33,75) · "¿La mía, mía?" 34,96 (pausa 0,45) · Q6 36,61 "Domingo, 13:10." riiing (0,42 s) · "Soy
+Martínez…" 37,15 · "Mirá el celular." 39,45 (pausa 0,6) · Q6i 40,39 · Q5 41,05 "Domingo, 16:00." el panel (llamadas 1 = la de
+Ana) · C 42,55 (tarjeta 43,24; línea chica 44,50).
+Para pagar las pausas (+1,5 s): atempo de Pérez 1,1 → 1,18 y de Ana 1,12 → 1,18 (STT las oye enteras), cartel 2,36 → 2,23
+(narrador ×1,16), aire de P2-P4 y de los rótulos de la plata, Q5 1,85 → 1,5 y Q6i 0,85 → 0,66.
+
+Arte:
+- Pantalla de pedidos: ya no cuelga de dorso; está en la pared, donde estaba el corcho (callback), de cara al salón y con
+  la interfaz visible en Q1, Q1b, Q3, Q6 y C (a las 16:00 dice "retirado ✓"). Fabián (Q1) y Raúl (Q3) se dan vuelta a
+  mirarla. Q1b push-in de frente, sin cabezas cortadas.
+- P3 nuevo: desde la punta del mostrador (Fabián 3/4 con la bandeja en alto, la fila de frente); la mano de Pérez en alto
+  por fuera de la gorra y la baja por el costado; Jorge levanta la otra; rótulo "40 min" arriba a la derecha; globo
+  "¿Martínez?" con la cola a Fabián. Fabián camina a la punta y le pasa la bandeja de mano en mano.
+- P4b: Pérez grande en la puerta, muestra la bandeja con las dos manos, MARTÍNEZ de frente y legible; no desaparece antes
+  del corte. Estante de botellas sacado (estorbaba los planos).
+- P2: el tubo cae y cuelga solo 0,62 s; después el celular de Ana como inserto con mano (textos 52-70 px). Mano también en
+  Q2 y Q6i.
+- Globo "Martínez." se va antes de la salida de cámara; la segunda servilleta entra deslizando mientras cuelga (sin salto);
+  el tubo apoyado sobre la oreja (más afuera); plano general más bajo (menos frente de mostrador); Raúl a la izquierda del
+  teléfono (se ve colgar y levantar; la mano agarra el tubo arriba, no la boca); Q4 desde la punta del mostrador con los
+  dos enteros, bolsa con manija de mano en mano y una sola etiqueta (la 3D se oculta cuando entra la grande); Q3 con los
+  rótulos arriba (las tiras se ven); cierre con la cámara más atrás (la tarjeta no tapa la boca y la pantalla entra entera);
+  "riiing" no pisa globos; parpadeos movidos fuera de las líneas habladas; panel y aviso llenos desde el primer cuadro;
+  carrito sin pisarse; rótulos de la plata a 52-76 px.
+- Portada nueva: fondo limpio de P4b (Pérez con la bandeja MARTÍNEZ de frente), `grande` "¿Martínez?", `chica` "Domingo,
+  13:30.", sello PARRILLAS.
+
+Guion: panel después de Q6 con "Domingo, 16:00."; chips 12:50 (P2), 13:30 (P3), 12:15 (Q1), 11:40 (Q2), 12:30 (Q3), 13:00
+(Q4), 13:10 (Q6); rótulo Q3 "Sale justo para la hora de retiro"; "Listo ✓ · avisado"; "riiing" también en la 2ª llamada.
+
+Sonido: r04 sin atempo (el STT oye "preguntale el segundo apellido"); f13 ×1,04 (oye "nombre hora y pagado"); r09 toma nueva
+c (la única en que el STT oye "se lo llevó"; "Pérez" lo oye "peles": escuchar); adeclip en r05, f06, f15, f16; tono de
+ocupado real CC0 (bsb-ocupado, BigSoundBank #1610, en fuentes.md); rings de 0,34-0,5 s; tubo con golpecitos en el vaivén;
+toques con click-soft; cama más arriba en los huecos (P2i, Q2, Q6i-Q5); créditos de sonido en fuentes.md. Voz-resto mínimo
++19,9 LU; sin voz máximo -31,0; -14,1 LUFS, pico -2,5 dBFS.
+Pasadas: snapshots completos renders/snap/r1b (cada 0,5) y r1c (desde 0,25), cortes en r1d / r1e, previas renders/prev/r1a-i.
+Quedan: la mano del celular es de bloques simples; en Q1 Raúl queda medio cortado a la izquierda; el rótulo "Teléfono
+descolgado" pisa una esquina del teléfono en P2; Luis (la tercera mano) queda tapado por Pérez en P3.

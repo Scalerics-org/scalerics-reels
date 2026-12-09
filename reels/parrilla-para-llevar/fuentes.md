@@ -41,3 +41,16 @@ Lo pone el constructor. Base: los mismos de `reels/parrilla-fin-de-ano/fuentes.m
 `bsb-ring.wav` (el teléfono de pared): "Phone Ring #5" (#0375), BigSoundBank, CC0 1.0,
 https://bigsoundbank.com/phone-ring-5-s0375.html (copiado de reels/contable-honorarios). Si se suma un tono de ocupado
 real, anotar acá autor, sitio y licencia CC0.
+
+## Sonido (constructor, 09-12)
+- `bsb-ocupado.wav` (el tono de ocupado del celular de Ana, P2): "Tone, busy 1" (#1610), BigSoundBank, CC0 1.0,
+  https://bigsoundbank.com/tone-busy-1-s1610.html (440 Hz, medio segundo cada segundo; se usan 0,9 s).
+- `bsb-ring.wav`: "Phone Ring #5" (#0375), BigSoundBank, CC0 1.0, https://bigsoundbank.com/phone-ring-5-s0375.html.
+- Kenney (kenney.nl), CC0 1.0: `k-tono.wav`, `k-plastico.wav` ("impact_generic_light_002": el tubo), `k-metal-click.wav`,
+  `k-metal-liviano-2.wav` (la bandeja de aluminio), `k-page-turn.wav` ("Page turn": la bolsa de papel), `k-cloth_1/2.wav`,
+  `k-tick-1/2/4.wav`, `puerta-abre.wav` ("door_open_1", RPG Audio). Mismos créditos que reels/contable-papeles y
+  reels/como-viene-el-mes.
+- El resto (`birome.wav`, `campanita.wav`, `fuego.wav`, `chisporroteo.wav`, `salon.wav`, `madera-golpe.wav`, `paso-*.wav`,
+  `vibra.wav`, `stinger.wav`, `whoosh*.mp3`, `pop.mp3`, `cero.mp3`, `ding.mp3`, `notification.mp3`, `click-soft.mp3`,
+  `bgm/pizzicato.wav`): los de reels/parrilla-fin-de-ano/fuentes.md (BigSoundBank y Kenney CC0; los de la biblioteca de
+  HyperFrames, como allí).
