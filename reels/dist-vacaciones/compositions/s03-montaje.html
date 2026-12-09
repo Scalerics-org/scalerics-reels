@@ -1,0 +1,39 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Lexend"; font-weight: 100 900; font-display: block; src: url("assets/fonts/Lexend-var.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+    [data-composition-id="s03-montaje"] .esc { position: absolute; inset: 0; }
+    [data-composition-id="s03-montaje"] .chip { position: absolute; left: 44px; padding: 14px 30px 18px; border-radius: 22px; background: #0b1220; border: 6px solid #efeee5; font: 900 62px/1 "Lexend", sans-serif; color: #efeee5; letter-spacing: -0.01em; box-shadow: 10px 12px 0 rgba(3,6,12,0.55); white-space: nowrap; }
+    [data-composition-id="s03-montaje"] .chip { top: 96px; }
+    [data-composition-id="s03-montaje"] .cont { position: absolute; right: 44px; top: 96px; padding: 14px 30px 18px; border-radius: 22px; background: #0b1220; border: 6px solid #efeee5; box-shadow: 10px 12px 0 rgba(3,6,12,0.55); text-align: right; }
+    [data-composition-id="s03-montaje"] .cont small { display: block; font: 800 44px/1 "Lexend", sans-serif; color: #efeee5; }
+    [data-composition-id="s03-montaje"] .cont b { display: block; margin-top: 6px; font: 900 96px/1 "Lexend", sans-serif; color: #e7a59d; }
+    [data-composition-id="s03-montaje"] .n { position: absolute; right: 30px; top: 60px; opacity: 0; } [data-composition-id="s03-montaje"] .n0 { opacity: 1; } [data-composition-id="s03-montaje"] .cont .f { visibility: hidden; }
+  </style>
+  <div id="root" data-composition-id="s03-montaje" data-width="1080" data-height="1920" data-duration="1.36">
+    <div id="s03-montaje-esc" class="esc clip" data-start="0" data-duration="1.36" data-track-index="0">
+      <div class="chip"><span class="d d0">Día 1</span><span class="d d1" style="display:none">Día 2</span><span class="d d2" style="display:none">Día 3</span></div>
+      <div class="cont"><small>Llamadas</small><b><span class="v v0">3</span><span class="v v1" style="display:none">17</span><span class="v v2" style="display:none">41</span></b></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s03-montaje";
+      const root = document.querySelector('[data-composition-id="' + ID + '"]');
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => Array.from(root.querySelectorAll(s));
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(q(".chip"), { scale: 0.9, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);
+      tl.fromTo(q(".cont"), { scale: 0.9, transformOrigin: "100% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);
+      for (let i = 1; i < 3; i++) {
+        tl.set(q(".d" + (i - 1)), { display: "none" }, i * 0.45); tl.set(q(".d" + i), { display: "inline" }, i * 0.45);
+        tl.set(q(".v" + (i - 1)), { display: "none" }, i * 0.45 + 0.06); tl.set(q(".v" + i), { display: "inline" }, i * 0.45 + 0.06);
+        tl.fromTo(q(".cont"), { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, i * 0.45 + 0.06);
+        tl.fromTo(q(".chip"), { scale: 1.08 }, { scale: 1, duration: 0.16, ease: "back.out(2)", immediateRender: false }, i * 0.45);
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

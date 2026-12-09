@@ -1,0 +1,17 @@
+{
+ "t": 7.92,
+ "chica": "Primer día de playa.",
+ "grande": "Jefe, ¿a cuánto?",
+ "sello": "DISTRIBUIDORAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "12%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "fondo_limpio: LIMPIO=1 SINAUDIO=1 VER=\"cam:161.0,1.15,2.25,160.0,0.72,0.1,48\" node gen.mjs; ./snap.sh \"7.88\" port; copiar el cuadro a portada-src/fondo-limpio.png; después SINAUDIO=1 node gen.mjs normal. (r1) Rubén en la reposera con el celular al oído, preocupado (justo antes de sacar el cuaderno); \"¿a cuánto?\" con espacio duro para que no se corte.",
+ "sello_top": "330px",
+ "titulo_bottom": "330px",
+ "escala_grande": 0.8
+}
