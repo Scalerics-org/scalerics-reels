@@ -739,7 +739,8 @@ const AUR_P = new THREE.Group(); mauroP.cabeza.add(AUR_P);
   AUR_P.add(mesh(new THREE.SphereGeometry(0.017, 10, 8), am, R0 * 0.44, CC0 - 0.13, R0 * 1.11)); }
 // (r1 A7) mechones atrás y a los costados: de espaldas el pelo era un casquete liso
 { const pm = mat(0x231a16, 0.8), g = new THREE.IcosahedronGeometry(1, 1); let sd = 5; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < 26; i++) { const a = Math.PI * (0.55 + 0.9 * rnd()), e = 0.35 + 0.9 * rnd(); const p = V3(Math.sin(a) * Math.sin(e), Math.cos(e), Math.cos(a) * Math.sin(e)).multiplyScalar(0.3 * 1.03); const m = mesh(g, pm, p.x, 0.276 + p.y + 0.02, p.z); m.scale.setScalar(0.045 + 0.025 * rnd()); m.castShadow = false; mauroP.cabeza.add(m); } }
+  for (let i = 0; i < 46; i++) { const a = Math.PI * (0.5 + 1.0 * rnd()), e = 0.35 + 1.45 * rnd();   // (r3) baja por la nuca y detrás de las orejas
+    const p = V3(Math.sin(a) * Math.sin(e), Math.cos(e), Math.cos(a) * Math.sin(e)).multiplyScalar(0.3 * 1.03); const m = mesh(g, pm, p.x, 0.276 + p.y + 0.02, p.z); m.scale.setScalar(0.045 + 0.025 * rnd()); m.castShadow = false; mauroP.cabeza.add(m); } }
 mauroP.ponerCampera(false);
 const mauroG = crearPersonaje({ ...ELENCO.mauro, peinado: "corto", cortoMechas: true, franja: null, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 { const f = mesh(new THREE.TorusGeometry(0.222, 0.011, 6, 40, Math.PI * 0.9), mat(MARCA.g, 0.5), 0, 0.33, 0); f.rotation.set(Math.PI / 2, 0, Math.PI * 0.05); f.scale.set(1, 0.875, 2.6); f.castShadow = false; mauroG.cuerpo.add(f); }
@@ -776,6 +777,7 @@ const EN_BICI_2 = [...EN_BICI_1, [RELLENO[7], 5], [RELLENO[8], 9], [RELLENO[9], 
 for (const [, n] of EN_BICI_1) { const b = BICIS[n - 1]; const d = mesh(new THREE.CircleGeometry(1, 24), CHARCO_M, b.position.x + 0.05 * Math.sin(n), 0.006, b.position.z - 0.05); d.rotation.x = -Math.PI / 2; d.scale.set(0.34 + 0.05 * Math.sin(n * 3), 0.22, 1); d.castShadow = false; CHARQUITOS.add(d); }
 // los nueve en la puerta (P3): dónde está cada uno bajo el alero (relativo a XC)
 const PUERTA9 = new Map([[graciela, [-0.05, 1.0]], [nacho, [0.62, 0.86]], [RELLENO[0], [-0.9, 0.78]], [RELLENO[1], [-1.25, 0.45]], [RELLENO[2], [-0.4, 0.42]], [RELLENO[3], [0.25, 0.4]], [RELLENO[4], [0.95, 0.45]], [RELLENO[5], [1.42, 0.82]], [RELLENO[6], [-1.42, 0.98]]]);
+let LADO_PAR = "D";
 const MP = { x0: XC - 4.3, x: XC + 0.5, z: 2.0 };     // Mauro corre por la vereda y se para frente a ellos
 
 // =====================================================================================================
@@ -839,13 +841,14 @@ function poseMauroP(t, pa) {
     const u = sg(t, T.p3, T.p3 + 1.0), x = lerp(MP.x0, MP.x, eo(u));
     const corre = t < T.p3 + 0.95 ? 1 : 0;
     const claves = [
-      [T.p3, { x, z: MP.z, giro: Math.PI / 2, paso: corre, pasoVel: 24, inclina: 0.18, ...aC(0, 0.05), ...AGITADO, manoD: [-0.34, 0.66, 0.16], codoD: [-0.9, -0.2, 0.0], manoI: [0.25, 0.3, 0.2], respira: 2.5 }],
+      [T.p3, { x, z: MP.z, giro: Math.PI / 2, paso: corre, pasoVel: 24, inclina: 0.18, ...aC(0, 0.05), ...AGITADO, manoD: [-0.3, 1.22, 0.06], codoD: [-0.9, 0.2, -0.1],   /* (r3) el puño arriba de la cabeza: el palo sale del puño hacia arriba, nunca por detrás del pelo */ manoI: [0.25, 0.3, 0.2], respira: 2.5 }],
       [T.p3 + 1.1, { giro: Math.PI + 0.12, inclina: 0.04, ...aC(0.0, 0.0), ...AGITADO, manoD: [-0.32, 0.12, 0.08], codoD: [-0.9, -0.5, 0.0] }, 0.35],
       [T.m4 - 0.05, { ...aC(0.0, -0.05, 0.05), ...CARA.sorpresa, boca: { sonrisa: 0.3, abierta: 0, ancho: 1 } }, 0.2],
       [fin("m4") + 0.2, { ...aC(-0.05, 0.0, 0.04), ...PERDIDO }, 0.3],
       [T.p3m + 0.05, { giro: 1.2, ...aC(0.3, -0.08, 0.08), ...PERDIDO, manoI: [0.2, 0.42, 0.3], codoI: [0.9, -0.5, 0.0], dedoI: 0.3 }, 0.25],
     ];
     const p = poseEn(t, claves); p.x = x; p.paso = corre;
+    LADO_PAR = "D";
     if (VER === "portada") { p.manoD = [-0.36, 0.7, 0.14]; p.codoD = [-0.9, -0.2, 0.0]; }
     p.t = t; bocaVoz(p, t, T.m4, ENV.m4, 0.6); return p;
   }
@@ -1069,7 +1072,7 @@ function dibujarApp(x, W, H, { paso = 0, pulsa = 0 } = {}) {
 function dibujarWaG(x, W, H, { pulsa = 0, ok = 0 } = {}) {
   x.fillStyle = "#e4e1d4"; x.fillRect(0, 0, W, H);
   let Y = 236;   // (r2 A4) más grande: la pantalla entra llena
-  Y += burbuja(x, Y, ["Hola, Graciela.", "Hoy la clase de las 7", "no va: Romi está", "enferma. ¿Te pasamos", "a la de las 19?"], { px: 58, hora: "6:11" }) + 30;
+  Y += burbuja(x, Y, ["Hola, Graciela.", "Hoy la clase de las 7", "no va: Romi está", "enferma. ¿Te pasamos", "a la de las 19?"], { px: 52, hora: "6:11" }) + 30;
   if (!ok) {
     pill(x, 24, Y, W - 48, 160, pulsa ? "#3fa60a" : "#5ce611", "Pasarme a las 19", "#0b1220", 64, "#0b1220"); if (pulsa) dedo(x, W / 2 + 150, Y + 80, 1); Y += 184;
     pill(x, 24, Y, W - 48, 140, "#ffffff", "Usar otro día", "#3a4256", 58, "#b4b2a3");
@@ -1254,9 +1257,9 @@ function armarPlanos() {
   P("Q2b", T.q2b, [[T.q2b, XG + 0.25, 1.5, 2.75, XG - 0.68, 1.25, -0.1, 44], [T.q3, XG + 0.22, 1.5, 2.62, XG - 0.68, 1.25, -0.1, 43]]);
   P("Q3", T.q3, [[T.q3, XD + 2.0, 1.4, 1.0, XD + 0.3, 0.8, -1.0, 44]]);
   P("Q3p", T.q3p, [[T.q3p, XC + 0.05, 2.0, 6.4, XC + 0.0, 1.74, 0.0, 44], [T.q3d, XC + 0.05, 2.0, 6.2, XC + 0.0, 1.76, 0.0, 43.5]]);   // (r1 A14) más cerca de la puerta: se lee CERRADO
-  P("Q3d", T.q3d, [[T.q3d, XD + 1.75, 1.95, CAMA.z0 + 3.0, XD + 0.4, 0.95, CAMA.z0 + 0.5, 48], [T.q4, XD + 1.7, 1.92, CAMA.z0 + 2.85, XD + 0.4, 0.95, CAMA.z0 + 0.5, 47]]);   // (r2 A5) desde los pies de la cama: Mauro dormido sentado, en pijama, la mesita con el celular
+  P("Q3d", T.q3d, [[T.q3d, XD + 2.05, 2.05, CAMA.z0 + 3.55, XD + 0.62, 0.95, CAMA.z0 + 0.5, 56], [T.q4, XD + 2.02, 2.04, CAMA.z0 + 3.5, XD + 0.62, 0.95, CAMA.z0 + 0.5, 55.5]]);   // (r2 A5) desde los pies de la cama: Mauro dormido sentado, en pijama, la mesita con el celular
   P("Q4", T.q4, [[T.q4, 2.05, 2.25, -4.75, -0.2, 1.1, -0.8, 52], [T.q4b, 1.98, 2.2, -4.6, -0.2, 1.1, -0.8, 50]]);   // (r2 A3) de frente: caras, no nucas
-  P("Q4b", T.q4b, [[T.q4b, 0.32, 1.78, -2.45, -0.12, 1.8, -4.35, 46], [T.q4g, 0.3, 1.78, -2.6, -0.12, 1.8, -4.35, 45]]);
+  P("Q4b", T.q4b, [[T.q4b, 0.32, 1.78, -2.45, -0.02, 1.8, -4.35, 46], [T.q4g, 0.3, 1.78, -2.6, -0.02, 1.8, -4.35, 45]]);
   P("Q4g", T.q4g, [[T.q4g, 1.05, 1.7, -3.85, 0.45, 1.6, -1.9, 40], [T.q4c, 1.02, 1.7, -3.75, 0.45, 1.6, -1.9, 39]]);
   P("Q4c", T.q4c, [[T.q4c, 0.52, 1.78, -2.6, 0.0, 1.8, -4.35, 45]]);
   P("C", T.c, [[T.c, 0.3, 1.72, -2.2, 0.0, 1.66, -4.35, 44], [DUR, 0.28, 1.72, -2.45, 0.0, 1.66, -4.35, 42]]);
@@ -1314,8 +1317,8 @@ function ponerObjetos(t, pa) {
     // (r2 A1/A2) el mango SIEMPRE en el puño derecho; se da vuelta mientras corre lejos de la gente y baja al costado (afuera)
     const f = eio(sg(t, T.paraguas, T.paraguas + 0.3)), baja = VER === "portada" ? 0 : eio(sg(t, T.p3 + 0.7, T.p3 + 1.0));   // la portada (una foto): el paraguas dado vuelta en alto
     COPA.scale.set(1 + 0.15 * f, 1 - 2.1 * f, 1 + 0.15 * f);
-    PARAGUAS.rotation.set(0.12 * (1 - baja), mauroP.raiz.rotation.y, lerp(0.3 + 0.12 * Math.sin(t * 9) * f, 2.36, baja), "YXZ");
-    mauroP.raiz.updateMatrixWorld(true); const grip = mauroP.mano("D").localToWorld(V3(0, -0.05, 0.01));
+    PARAGUAS.rotation.set(0.12 * (1 - baja), mauroP.raiz.rotation.y, lerp((LADO_PAR === "I" ? 0.2 : -0.2) + 0.12 * Math.sin(t * 9) * f, LADO_PAR === "I" ? -2.36 : 2.36, baja), "YXZ");   // (r3) ladeado hacia afuera
+    mauroP.raiz.updateMatrixWorld(true); const grip = mauroP.mano(LADO_PAR).localToWorld(V3(0, -0.05, 0.01));
     PARAGUAS.position.copy(grip).sub(V3(0, -0.76, 0).applyEuler(PARAGUAS.rotation));
   }
   // ---- las llaves (P3m) ----
