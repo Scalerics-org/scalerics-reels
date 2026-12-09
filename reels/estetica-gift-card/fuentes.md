@@ -41,3 +41,6 @@ cama `bgm/pizzicato.wav`; `papel.wav` (arrancar y alisar el papelito), `vibra.wa
 `ding.mp3`, `cero.mp3`, `click-soft.mp3`, `key-press.mp3`, `k-tick-1/2/4.wav`, `whoosh.mp3`, `whoosh-short.mp3`,
 `stinger.wav`. Si hace falta uno que no esté (p. ej. una birome raspando el papel), real con licencia CC0 (BigSoundBank o
 Freesound CC0) y se anota acá autor, sitio y licencia. Nada sintetizado con ffmpeg.
+- Sumado por el constructor: `birome.wav` (Vale escribe el papelito a birome, P2): "Pencil signature 1" (#3236),
+  BigSoundBank (Joseph Sardin), CC0 1.0, https://bigsoundbank.com/ (el mismo archivo de reels/dist-camion,
+  reels/contable-honorarios y reels/ferreteria-encargo).
