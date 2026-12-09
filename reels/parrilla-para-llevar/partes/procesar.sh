@@ -12,13 +12,15 @@ ffmpeg -loglevel error -y -i partes/rec/${F01A:-01a-fabian-a}.wav -af "atrim=sta
 ffmpeg -loglevel error -y -i partes/tmp/f01a.wav -af "$CS,atempo=1.08" -ar 48000 -ac 1 assets/voice/f01a.wav
 v ${F01B:-01b-fabian-a}  f01b "$CS"                 # Fabián (Achird) "Martínez."
 v ${F03:-03-fabian-a}    f03  "$CS,atempo=1.06"     # "¿También Martínez?"
+# (r2) el empalme de r09
+ffmpeg -loglevel error -y -i partes/rec/09-raul-c.wav -i partes/rec/09-raul-f.wav -filter_complex "[0]atrim=0:0.755,afade=t=out:st=0.74:d=0.015[x];[1]atrim=start=0.72,asetpts=PTS-STARTPTS,afade=t=in:d=0.012[y];[x][y]concat=n=2:v=0:a=1" -ar 48000 -ac 1 partes/rec/09-raul-m.wav
 v ${R04:-04-raul-b}      r04  "silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-46dB:stop_silence=0.16"   # (r1) sin atempo: el "el" se perdía     # Raúl (Iapetus) "Preguntale el segundo apellido."
 v ${R05:-05-raul-b}      r05  "adeclip,$CS"   # (r1) la toma viene clipeada de Gemini                 # "Descolgalo."
 v ${F06:-06-fabian-a}    f06  "adeclip,$CS"                 # "¿Martínez?"
 v ${P07:-07-perez-b}     p07  "$CS,atempo=1.18"      # Pérez (Enceladus) "Yo soy Pérez. Pero ya me da igual."
 v ${A08A:-08a-ana-a}     a08a "$CS,atempo=1.1,$TEL"   # Ana (Aoede, por teléfono) "¡Por fin!"
 v ${A08B:-08b-ana-a}     a08b "$CS,atempo=1.18,$TEL"   # "Soy Martínez. ¿Y mi pedido?" (P4 y Q6)
-v ${R09:-09-raul-c}      r09  "$CS"   # (r1) toma c: la única donde el STT oye "se lo llevó"                 # "Se lo llevó Pérez."
+v ${R09:-09-raul-m}      r09  "$CS"   # (r2) empalme: "Se lo llevó" de la toma c (0-0,755) + "Pérez" de la f (desde 0,72); ver NOTAS                 # "Se lo llevó Pérez."
 v ${NA:-10-narrador-a}   narrador "$CS,atempo=1.16"  # Rasalgethi "Unos pedidos online más tarde."
 v ${F11:-11-fabian-b}    f11  "$CS,atempo=1.08"     # "Tres Martínez."
 v ${R12:-12-raul-a}      r12  "$CS,atempo=1.05"     # "¿Segundo apellido?"

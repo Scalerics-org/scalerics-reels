@@ -40,7 +40,7 @@ T.cuelga1 = r2(fin("f01b") + 0.08); T.ring1 = r2(T.cuelga1 + 0.12); T.atiende1 =
 T.escribe2 = [r2(T.atiende1 + 0.05), r2(T.atiende1 + 0.38)]; T.f03 = r2(T.atiende1 + 0.56);   // escucha y escribe (el pedido y "MARTÍ…")
 // P1b · primer plano de Raúl en la parrilla, sin darse vuelta: "Preguntale el segundo apellido." · riiing, riiing ·
 // "Descolgalo."
-T.p1b = r2(fin("f03") + 0.06); T.r04 = r2(T.p1b + 0.3);   // (r1) pausa ≥ 0,5 s antes del remate
+T.p1b = r2(fin("f03") + 0.06); T.r04 = r2(fin("f03") + 0.52);   // (r1) pausa ≥ 0,5 s antes del remate
 T.ring2 = r2(fin("r04") + 0.08); T.ring3 = r2(T.ring2 + 0.38); T.r05 = r2(T.ring3 + 0.22);
 // P2 · el teléfono: Fabián deja el tubo colgando del cable (se balancea solo 0,6 s) · P2i el celular de Ana en la mano:
 // "ocupado" × 6 y el tono de ocupado; el rótulo "Teléfono descolgado: 12:50 a 13:30"
@@ -55,12 +55,12 @@ T.entrega = r2(fin("p07") + 0.05);
 // P4 · Raúl cuelga el tubo que colgaba y suena al instante; atiende: "¡Por fin!" / "Soy Martínez. ¿Y mi pedido?" · P4b
 // contraplano: Pérez en la puerta saluda con la bandeja (la campanita) · P4c Raúl con el tubo en la oreja: "Se lo llevó
 // Pérez." · después, el rótulo de la plata
-T.p4 = r2(T.entrega + 0.38); T.cuelga2 = r2(T.p4 + 0.12); T.ring4 = r2(T.cuelga2 + 0.08); T.atiende2 = r2(T.ring4 + 0.42);
+T.p4 = r2(T.entrega + 0.3); T.cuelga2 = r2(T.p4 + 0.02); T.ring4 = r2(T.cuelga2 + 0.08); T.atiende2 = r2(T.ring4 + 0.42);
 T.a08a = r2(T.atiende2 + 0.1); T.a08b = r2(fin("a08a") + 0.05);
 T.p4b = r2(fin("a08b") + 0.06); T.campana = r2(T.p4b + 0.08);
-T.p4c = r2(T.p4b + 0.62); T.r09 = r2(T.p4c + 0.2);
-T.rotPlata = r2(fin("r09") + 0.25);
-const P1 = r2(T.rotPlata + 1.12);   // termina la parte 1 (arranca el cartel)
+T.p4c = r2(T.p4b + 0.58); T.r09 = r2(T.p4c + 0.2);
+T.rotPlata = r2(fin("r09") + 0.2);
+const P1 = r2(T.rotPlata + 1.08);   // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + Math.max(2.22, LEN.nar + 0.02));
 T.mas = r2(PALN[3].start);   // "más" en el audio del cartel
 // ---- parte 2 ----
@@ -316,7 +316,7 @@ amb("sfx/chisporroteo.wav", 0, P1 + 0.05, -42, { fi: 0.05, fin: 0.2 });
 amb("sfx/fuego.wav", 0, P1 + 0.05, -46, { fi: 0.05 });
 s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.p07 + LEN.p07 * 0.45), fin: 0.3, techo: -36 });
 s("bgm/pizzicato.wav", T.p4, 0, { desde: 6, dur: r2(T.r09 - 0.5 - T.p4), fi: 0.3, fin: 0.3, techo: -48 });
-s("bgm/pizzicato.wav", T.rotPlata - 0.1, 0, { desde: 9, dur: r2(P1 - T.rotPlata + 0.1), fi: 0.2, fin: 0.1, techo: -38 });
+s("bgm/pizzicato.wav", T.rotPlata - 0.1, 0, { desde: 9, dur: r2(P1 - T.rotPlata + 0.05), fi: 0.2, fin: 0.06, techo: -43, hueco: true, sinDuck: true });
 // P1 · "¿A nombre de quién?" / "Martínez." (la birome) · cuelga, riiing, atiende · "¿También Martínez?"
 voz("f01a", T.f01a, -1);
 voz("f01b", T.f01b, -1);
@@ -335,7 +335,7 @@ tubo(T.suelta + 0.16, -42); s("sfx/madera-golpe.wav", T.suelta + 0.18, 0, { tech
 tubo(T.suelta + 0.62, -45); tubo(T.suelta + 1.02, -47);
 pop(T.rotDesc, -45);
 whoosh(T.p2i - 0.04, -47);
-s("sfx/bsb-ocupado.wav", T.p2i + 0.04, 0, { techo: -44, dur: 0.9, fi: 0.01, fin: 0.06, forzar: true });
+s("sfx/bsb-ocupado-corto.wav", T.p2i + 0.04, 0, { techo: -45.5, fi: 0.005, fin: 0.03, forzar: true });   // (r2) tres pitidos cortos del tono real
 T.ocupado.forEach((t, i) => tic(t, -51, i));
 // P3 · el chip; la fila (el salón); el rótulo; la bandeja de aluminio; "¿Martínez?"; tres manos (pop); "Yo soy Pérez…"
 whoosh(T.p3 - 0.04, -46); tic(T.p3 + 0.02, -42);
@@ -352,7 +352,7 @@ voz("a08a", T.a08a, -1);
 voz("a08b", T.a08b, -1);
 campana(T.campana, -40); paso(T.p4b + 0.1, 1, -46); paso(T.p4b + 0.45, 2, -46);
 voz("r09", T.r09, -1);
-pop(T.rotPlata, -39);
+pop(T.rotPlata, -39); pop(T.rotPlata + 0.35, -41);
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -39 });
 s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -41, dur: 0.6, fin: 0.25 });

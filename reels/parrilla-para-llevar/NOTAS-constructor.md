@@ -150,3 +150,34 @@ toques con click-soft; cama más arriba en los huecos (P2i, Q2, Q6i-Q5); crédit
 Pasadas: snapshots completos renders/snap/r1b (cada 0,5) y r1c (desde 0,25), cortes en r1d / r1e, previas renders/prev/r1a-i.
 Quedan: la mano del celular es de bloques simples; en Q1 Raúl queda medio cortado a la izquierda; el rótulo "Teléfono
 descolgado" pisa una esquina del teléfono en P2; Luis (la tercera mano) queda tapado por Pérez en P3.
+
+## Ronda 2 de corrección (arte r2, guion y sonido r2)
+**45,90 s** · parte 1 0-20,35 · cartel 20,35-22,58 · parte 2 + cierre 22,58-45,90 = 23,32 s (50,8 %) · check 0 errores.
+Beats que cambiaron: "Preguntale…" 4,54 (pausa 0,52 s desde el final de "¿También Martínez?") · P2 7,87 · P2i 8,59 · P3 9,54 ·
+"¿Martínez?" 9,74 · manos 10,54 / 10,70 / 10,88 · "Yo soy Pérez…" 11,06 · entrega 13,30 · P4 13,60 (arranca con el tubo
+llegando a la horquilla) · "¡Por fin!" ~14,2 · P4b ~16,95 · "Se lo llevó Pérez." ~17,73 · cartel 20,35 · Q1 22,58 · Q3 29,80
+(tiras 30,64-31,39) · Q4 32,14 ("Pérez." 32,34, bolsa 33,36) · Q6 36,52 · "Mirá el celular." ~39,36 · Q5 40,96 · C 42,46.
+- ALTA 1: Fabián baja la bandeja a la cadera antes de caminar; la entrega va a la altura de la cintura (30 fps 12,4-13,6: ya no
+  cruza ninguna cara).
+- ALTA 2: las 4 tiras caen en el medio de la parrilla (local x 0,28), la cámara de Q3 mira la parrilla de arriba con Raúl a
+  la derecha; las tiras del "sábado" se esconden en la parte 2 (la parrilla espera las 4); rótulo y globo arriba.
+- ALTA 3: Q4 con cámara nueva de costado (desde la pared de la derecha): Fabián desliza la bolsa parada por el mostrador con
+  la mano en la manija (IK), Pérez la agarra de la manija y la baja al costado (cuelga de su mano); ningún antebrazo pasa
+  por delante de la cara; Pérez se da vuelta 3/4 para "¿La mía, mía?"; sin parpadeo de Pérez en Q4; guía de la etiqueta
+  sacada (queda la tarjeta grande).
+- Medios: P3 más abierto (fov 82-76) con Fabián entero y Pérez que gira 3/4 a cámara mientras dice "Yo soy Pérez…" (cola a
+  su cabeza; Luis serio); parpadeo de Fabián fuera de "¿Martínez?"; Raúl: la mano va al tubo por afuera de la mejilla y el
+  plano P4 arranca con el tubo ya en la horquilla (30 fps 13,5-13,8 y 36,5-37,1 sin manos en la boca); P4c con la cara arriba
+  y los rótulos de la plata abajo (1400 / 1730 px); celulares SIN mano (solo el celular con marco y sombra) y sin el puntito
+  de cámara (la "mota"); P2 sin el brazo de Fabián y el rótulo por arriba de la horquilla.
+- Bajos: tono de ocupado = 3 pitidos cortos del archivo real (bsb-ocupado-corto.wav, recortado de #1610); la servilleta 2
+  entra deslizando con el cuelgue (sin mostrador pelado); pantalla de Q1 llena desde el corte; panel lleno al primer cuadro;
+  plano general más abierto (fov 66: Raúl entero); tubo más cerca de la oreja; comentarios "13:20" actualizados; cama de los
+  rótulos de la plata hasta el final con un pop en la segunda línea.
+- Sonido: r09 = empalme "Se lo llevó" (toma c, 0-0,755 s) + "Pérez" (toma f, desde 0,72 s), crossfade 12-15 ms (procesar.sh lo
+  arma). El STT sobre el empalme oye "sí lo llevo Pérez"; por mitades oye "se lo llevo" y "Pérez": ESCUCHAR. r04 con pausa
+  ≥ 0,5. Voz-resto mínimo +12,3 LU; sin voz máximo -31,1; -14,1 LUFS, pico -2,5 dBFS.
+- Pasadas: renders/snap/r2f (cada 0,5) y r2h (desde 0,25); 30 fps en renders/prev/r2c, r2d, r2g y renders/snap/r2g (P3, Q3,
+  P4, Q4, Q6).
+- Quedan: en Q4 la bolsa colgada queda en el borde de abajo a la izquierda después de "la una"; las tiras nuevas se ven
+  rosadas (crudas: es correcto, recién puestas); Pérez en P3 sigue de 3/4 trasero antes de hablar.
