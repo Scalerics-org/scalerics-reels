@@ -19,7 +19,7 @@ MIC="highpass=f=120,aecho=0.85:0.5:22:0.1"                                      
 huecos ${R1:-01-romi-b}      r1 "0.642:1.205:0.3 2.555:3.155:0.28" "atempo=${AR:-1.12},$WA"   # Romi (Achernar) "Mauro… me quedé sin voz. La de las siete no la doy."
 tal    ${M2:-02-mauro-e}     m2                                                    # Mauro (Sadaltager) "Tranquila, Romi. Yo aviso."
 tal    ${G3:-03-graciela-a}  g3                                                    # Graciela (Gacrux) "Mauro, ¿y la clase?"
-huecos ${M4:-04-mauro-d}     m4 "0.988:1.391:0.34" "atempo=1.04"   # (r1 S1) retoma con "¡La suspendí!" marcado y hueco 0,32 antes de "¿No vieron…"
+huecos ${M4:-04-mauro-d}     m4 "0.988:1.391:0.45" "atempo=1.04"   # (r1 S1) retoma con "¡La suspendí!" marcado y hueco 0,32 antes de "¿No vieron…"
 #                                                   # Mauro "¡La suspendí! ¿No vieron el grupo?"
 tal    ${G5:-05-graciela-a}  g5                                                    # Graciela "¿Cuál de los cuatro?" (P3 y Q4)
 tal    ${N6:-06-nacho-a}     n6                                                    # Nacho (Achird) "¿No estaba suspendida?"

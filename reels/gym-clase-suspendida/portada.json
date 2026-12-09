@@ -1,12 +1,12 @@
 {
- "t": 16.2,
+ "t": 16.3,
  "chica": "Martes, 7:00.",
  "grande": "¿Y la clase?",
  "sello": "GIMNASIOS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
  "zoom": 1.0,
- "foco": "22%",
+ "foco": "30%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png"

@@ -48,7 +48,7 @@ T.p3 = r2(T.p2f + 0.78);
 // P3 · 7:00, la vereda bajo la lluvia: Mauro llega corriendo en pijama, el paraguas se da vuelta; los nueve bajo el alero; el
 // contador rojo · P3b contraplano: "Mauro, ¿y la clase?" / "¡La suspendí! ¿No vieron el grupo?" · pausa (solo la lluvia) · P3g
 // primer plano de Graciela: "¿Cuál de los cuatro?" · P3m Mauro con la llave a medio meter y los cuatro chips de grupo
-T.paraguas = r2(T.p3 + 0.55); T.cont = [0.25, 0.55, 0.85].map((d) => r2(T.p3 + d));
+T.paraguas = r2(T.p3 + 0.3); T.cont = [0.15, 0.35, 0.55].map((d) => r2(T.p3 + d));   // (r2) el paraguas se da vuelta lejos de la gente; el 9 se lee ≥ 0,4 s
 T.p3b = r2(T.p3 + 0.95); T.g3 = r2(T.p3b + 0.1);
 T.m4 = r2(fin("g3") + 0.06); T.p3c = r2(T.m4 - 0.08);   // (r1 S9) P3c: el contraplano de Mauro (de frente) para su línea
 T.p3g = r2(fin("m4") + 0.62); T.g5 = r2(T.p3g + 0.1);
@@ -76,7 +76,7 @@ T.q2b = r2(T.listo + 0.5); T.g9 = r2(T.q2b + 0.1); T.cuelga = r2(T.q2b - 0.3);  
 T.q3 = r2(fin("g9") + 0.22);
 // Q3 · el panel "Clase suspendida" en el celular de Mauro · Q3p la misma puerta a las 7:00, vacía · Q3d Mauro dormido otra vez
 T.filas = [0.0, 0.0, 0.98, 1.2].map((d) => r2(T.q3 + d));   // (r1 A11) la primera fila ya al entrar
-T.q3p = r2(T.q3 + 1.8); T.q3d = r2(T.q3p + 0.78);
+T.q3p = r2(T.q3 + 1.9); T.q3d = r2(T.q3p + 0.78);
 T.q4 = r2(T.q3d + 0.8);
 // Q4 · 19:00, la sala llena y seca: "Mauro, ¿y el grupo?" / "Quedó para los memes." / "¿Cuál de los cuatro?" / "Los cuatro." ·
 // Q4c el celular en el soporte del manubrio: el grupo con "¡Feliz cumple, Graciela!"
@@ -340,7 +340,7 @@ s("sfx/fs-bici-fija.mp3", T.p4, 0, { loop: true, dur: r2(P1 - T.p4), fi: 0.1, fi
 voz("n6", T.n6, -1);
 s("sfx/k-switch-3.wav", T.musica - 0.12, 0, { techo: -42 });
 voz("m7", T.m7, -1);
-MUS(T.musica, P1, { fi: 0.05, fin: 0.02, techo: -39, full: true, duck: [[T.musica - 0.3, fin("m7") + 0.1, 0.35]] });
+MUS(T.musica, P1, { fi: 0.05, fin: 0.02, techo: -38, full: true, sinDuck: true, duck: [[T.musica - 0.3, fin("m7") + 0.1, 0.35]] });   // (r2) después de la línea sube hasta el stinger
 // ---- cartel ----
 s("sfx/stinger.wav", P1 + 0.02, 0, { techo: -38, dur: 0.6, fin: 0.25 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.2), r2(P1 + 0.06 + LEN.nar + 0.3)]);
@@ -376,7 +376,7 @@ voz("g10", T.g10, -1);
 voz("m11", T.m11, -1);
 voz("g5", T.g5b, -1);
 voz("m12", T.m12, -1);
-noti(T.q4c + 0.05, -44, true);
+noti(T.q4c - 0.1, -44, true);
 pop(T.q3p + 0.12, -43); pop(T.q4 + 0.05, -44);   // (r1 S10) "En la puerta: 0" y "Vinieron 14 ✓"
 // C · Mauro a cámara: pop en PIJAMA, la línea chica
 voz("m13", T.m13, -1);

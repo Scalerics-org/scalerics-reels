@@ -143,3 +143,15 @@ tarjeta 40,57-fin · línea chica 42,03-fin.
   Mauro: durmiendo"; la burbuja de Romi en Q1 solo hasta "sin voz."; descripcion.txt sin la historia; portada "¿Y la clase?"
   con fondo limpio nuevo (cámara más baja: el cartel no asoma); crédito de llaves.wav; encabezado de guion.txt.
 - `check --json` ok. Pasada completa cada 0,5 s (renders/snap/r1pasa) + controles (r1b, r1c, r1d, prev r1c-r1e).
+
+## Ronda 2 de corrección (09-12)
+Duración 43,73 s (P1 19,50 · P2 21,83 · cierre 40,74-43,73, 2,99 s · parte 2 + cierre 50,1 %). m4 con hueco 0,45 (+0,1 s).
+Paraguas agarrado del puño (posición = mano − vástago rotado), se da vuelta a 9,26 lejos de la gente y baja al costado de
+afuera antes de P3b; contador 9,11/9,31/9,51; Q4 de frente (caras); P3c más alta; P3m de costado con Graciela; Q3d Mauro
+dormido sentado contra el respaldo (acostado se despegaba la cabeza); pantallas que entran llenas (foto 652×700, WhatsApp
+más grande, panel entero desde el primer cuadro); fondos planos detrás de los insertos Q2i (living) y Q4c (sala); CERRADO
+oculto en los planos cerrados de la puerta; textos de interfaz ≥ 38 px; sin gotas redondas en las ventanas; "Le avisa a
+cada reservado"; "Spinning 19:00 · 14/14 ✓"; reloj oculto en Q4; música de P4 sin duck después de la línea; notificación
+del manubrio −0,15 s; fuentes.md con la tabla de SFX; portada: fondo limpio nuevo (16,3, foco 30 %, sin cartel).
+BUG pagado: una pared de "la cuadra sigue" (x 17-47) para la portada tapaba la casa de Graciela (x 40): ahora solo con
+VER=portada y angosta. Cuadros: renders/snap/r2cortes (4 cuadros a 30 fps en cada corte), r2pasa (cada 0,5 s), r2fix.
