@@ -1,0 +1,14 @@
+{
+ "t": 8.6,
+ "chica": "Marzo, 10:00.",
+ "grande": "¿Esto vale?",
+ "sello": "ESTÉTICA",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "cam": "PROVISIONAL: t 8,6 (P3, Graciela muestra el papelito arrugado a Lorena, la fila todavía no) o t ~14,2 (P4, la pila de 26 en abanico con la fila detrás); renderizar el fondo limpio (LIMPIO=1 SINAUDIO=1 node gen.mjs) y elegir mirando la hoja"
+}

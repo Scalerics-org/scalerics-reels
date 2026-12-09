@@ -1,0 +1,50 @@
+[sin narrador Orus: el chiste va en burbujas (remate: la pila de 26 papelitos cuando Vale hizo 19, pausa, "Están dando cría."; remate del remate: "El mío es el original, eh." y la fila entera levantando su papelito), en el papelito a birome "VALE POR UNA LIMPIEZA FACIAL + MASAJE ♥ · Vale", en el block con 19 talones y en el celular de Vale con transferencias sin nombre; la solución va en la interfaz recreada (el código de la puerta de vidrio, la tienda de gift cards en el celular de Walter con tratamiento, para quién y pago, la gift card que le llega a Graciela con código y vencimiento, la tablet que busca el código y canjea, el panel "Gift cards de diciembre"); voces por archivo en partes/*.txt · total estimado ~43,2 s · parte 1 0-18,4 · cartel 18,4-21,0 · parte 2 21,0-39,6 · cierre 39,6-43,2 (parte 2 + cierre = 22,2 s, 51 %) · 19 parlamentos, ~85 palabras habladas]
+[parte 1 · el problema · "Lorena Estética" (el centro de la serie) · 23 de diciembre y un martes de marzo]
+[0-4,6 · P1 · cuadro 0: "CENTROS DE ESTÉTICA" gigante arriba y el chip "23 de diciembre, 19:50." · el gabinete: Carolina en la camilla con la toalla en el pecho, la lámpara lupa prendida, Lorena con guantes acercando la lupa · en el carrito, el celular de Lorena vibrando con burbujas que se apilan: "¿Tenés gift card?" × 3 · Walter asoma la cabeza por la puerta entreabierta del gabinete, camisa y corbata, la billetera en la mano · Vale al fondo con el bol]
+WALTER: Lorena, ¿tenés gift card? Es para mi suegra.
+[Lorena no suelta la lupa · mira a Vale por encima del aro]
+LORENA: Vale, hacele una.
+[4,6-7,6 · P2 · inserto (≥ 65 % del cuadro): la mano de Vale arranca una hoja de un block cuadriculado y escribe a birome, rápido: "VALE POR UNA LIMPIEZA FACIAL + MASAJE" · un corazoncito · firma "Vale" · sin número, sin fecha · Walter con el celular en la otra mano]
+WALTER: ¿Te transfiero?
+LORENA: Dale, dale.
+[nadie anota nada · rótulo rojo apagado con guía al papelito: "Sin código · sin vencimiento · ¿pagó?" · montaje de 0,8 s: la mano de Vale escribe otro, y otro, y otro (el block se adelgaza) · chip "Diciembre: 19 papelitos"]
+[7,6-11,8 · P3 · chip "Marzo, 10:00." · la recepción · Graciela en el mostrador con el papelito arrugado y doblado en cuatro, lo alisa con la mano · Lorena detrás del mostrador, sin guantes · Vale al costado con su celular]
+GRACIELA: Lorena, ¿esto vale?
+[Lorena lee el papelito · inserto corto: "VALE POR UNA LIMPIEZA FACIAL + MASAJE ♥ · Vale"]
+LORENA: Lo firmó Vale.
+GRACIELA: ¿Y vale?
+[Lorena se da vuelta despacio hacia Vale]
+LORENA: Vale, ¿vale?
+[Vale se encoge de hombros y da vuelta el celular: una lista de transferencias de diciembre sin nombre ni detalle ("Transferencia recibida $ 2.800" × 6) · rótulo rojo apagado: "¿Pagó? · ¿Ya se usó? · ¿Quién lo compró?"]
+[11,8-16,2 · P4 · remate · la cámara se abre: detrás de Graciela, una fila de seis clientas hasta la puerta de vidrio, cada una con su papelito · en el mostrador, la pila de papelitos que se juntaron en la semana]
+LORENA: ¿Cuántos hicimos?
+[Vale muestra el block vacío: 19 talones (contador con guía "Hicimos: 19") · la cámara baja a la pila del mostrador: los papelitos se abren en abanico, uno por vez con su pop: una fotocopia gris, uno que dice "Lorena Estétika", uno escrito en crayola verde · contador "En el mostrador: 19 → 26" (rojo apagado)]
+[pausa de ~0,6 s · la música baja · primer plano de Lorena, seca]
+LORENA: Están dando cría.
+[rótulo rojo apagado: "Hicimos 19 · volvieron 26 · 7 × $ 2.800 = $ 19.600 que nadie pagó"]
+[16,2-18,4 · P5 · remate del remate · Graciela, ofendida, levanta su papelito arrugado a la altura de la cara de Lorena]
+GRACIELA: El mío es el original, eh.
+[atrás, la fila entera levanta su papelito a la vez · burbujas mudas que se encienden de adelante hacia la puerta: "¡El mío también!" × 5, cada una con su pop · Lorena cierra los ojos · stinger]
+NARRADOR: Una tienda online más tarde.
+[cartel · 18,4-21,0 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una tienda online" / "más tarde…" (nunca "Scalerics") · audio reusado de reels/tienda-tenes-stock/assets/voice/narrador.wav (Rasalgethi, 2,55 s)]
+[parte 2 · la solución · el mismo centro, otro diciembre · sin block ni papelitos]
+[21,0-24,6 · Q1 · callback del cuadro 0 · el MISMO encuadre, chip "23 de diciembre, 19:50." · Carolina en la camilla, la lupa prendida, Lorena con guantes · en el carrito, el celular de Lorena se prende solo con avisos verdes que se apilan: "Gift card vendida ✓ · Pagada ✓" × 3 · en la puerta de vidrio del gabinete, un cartelito con un código: "Gift cards · Regalá online" · Walter asoma la cabeza (el mismo plano)]
+WALTER: Lorena, ¿tenés gift card? Es para mi suegra.
+[Lorena no suelta la lupa · señala la puerta con el mentón]
+LORENA: Escaneá el código, Walter.
+[24,6-30,2 · Q2 · zambullida al celular de Walter (≥ 70 % del cuadro): "Lorena Estética · Gift cards" · tarjetas de tratamientos: "Limpieza facial + masaje · $ 2.800" (la toca, se marca en verde) · "Para: Graciela" · "De: Walter" · "Mensaje: Feliz Navidad, suegra." · botón verde "Pagar $ 2.800" → "Pago aprobado ✓" · rótulo: "Elige, paga y listo, en un minuto" · whoosh · chip "24 de diciembre." · el living de Graciela, ella en el sillón · vibra su celular: inserto (≥ 60 %): la gift card crema con borde verde "Walter te regaló · Limpieza facial + masaje · Lorena Estética" · "Código: LE-4821" · "Vence: 30/06" · botón "Reservar"]
+GRACIELA: ¡Ay, Walter! Con código y todo.
+[rótulo: "Le llega por WhatsApp, con código y vencimiento"]
+[30,2-35,0 · Q3 · callback de P3 · chip "Marzo, 10:00." · el MISMO encuadre de la recepción · Graciela en el mostrador, ahora con el celular en la mano (la gift card en pantalla) · Vale al costado con la tablet]
+GRACIELA: Lorena, ¿esto vale?
+[el mismo audio de P3 · Lorena se da vuelta, el mismo gesto]
+LORENA: Vale, ¿vale?
+[el mismo audio de P3 · Vale pasa la tablet sobre el celular de Graciela · inserto de la tablet (≥ 65 %): "LE-4821 · Limpieza facial + masaje" · "Pagada ✓ · 23/12 · Walter" · "Sin usar ✓" · "Vence: 30/06" · botón verde "Canjear" · Vale lo toca → "Canjeada ✓ · hoy 10:02" · Vale asiente con la cabeza, sin hablar]
+LORENA: Vale.
+[35,0-39,6 · Q4 · callback del remate del remate · la cámara se abre como en P4: detrás de Graciela, dos clientas con el celular en la mano, ordenadas · en el mostrador, nada de pila: la tablet en el atril · Graciela, por costumbre, levanta el celular a la altura de la cara de Lorena]
+GRACIELA: El mío es el original, eh.
+[el mismo audio de P5 · Lorena gira la tablet hacia cámara: panel "Gift cards de diciembre" (≥ 65 %): "Vendidas: 26" · "Cobradas: 26 ✓" · "Canjeadas: 9" · "Sin usar: 17 · vencen el 30/06" · abajo, grande y verde, "Entró en diciembre: $ 72.800" que sube con tic]
+LORENA: Acá son todos originales.
+[rótulo: "Cada gift card, cobrada y con su código"]
+[cierre · 39,6-43,2 · Lorena a cámara, detrás del mostrador, la tablet con el panel verde al costado (que se lea "$ 72.800"), la puerta de vidrio con "Lorena Estética" y el cartelito del código detrás · tarjeta "Comentá" / "REGALO" (en el recuadro verde) / "y te mando cómo funciona para tu centro de estética" desde "Comentá" · el último 1,5 s, abajo, chico: "Tu tienda online de gift cards" / "scalerics.com" en verde]
+LORENA: Comentá REGALO y te mando cómo funciona para tu centro de estética.
