@@ -123,3 +123,27 @@ dings de "Gift card vendida", vibraciones del cuadro 0, ding de Canjeada, montaj
 se va 0,15 s después de la voz. Gift card con push-in (1,0 → 1,1). Q3 con push-in a Lorena y Vale en "Vale, ¿vale?" y
 vuelve a abrir para el pase de la tablet.
 Mezcla: voz-resto mínimo +7,1 LU; SFX máximo -31,0 LUFS en todo el reel; -14,0 LUFS, pico -3,4 dBFS.
+
+## Ronda 2 de corrección (09-12)
+44,0 s · parte 1 0-19,47 · cartel 19,47-21,77 · parte 2 21,77-44,0 = 22,23 s (51 %) · cierre 40,97-44,0 (3,0 s).
+- P5 y Q4 con una cámara nueva de costado (desde la pared izquierda): la fila (recta detrás de Graciela, hacia la puerta)
+  se ve entera, de 3/4, con los papelitos en alto por encima de la cabeza (×2,3, de frente a cámara); Graciela gira 3/4 y
+  levanta el papelito con la derecha (la mano de adelante). Tres "¡El mío también!" de a uno (0,3 s cada uno, a 18,8 /
+  19,0 / 19,2), arriba de SU clienta, con la cola a su cabeza, a la izquierda; el de Graciela arriba a la derecha. Sin
+  la espalda de Lorena. En Q4 las dos clientas con celular son la 2ª y la 3ª.
+- Lentes de Graciela sin patillas (la de atrás se veía por dentro del aro). La tablet de Vale ya no se despega: Vale se
+  inclina y la acerca al celular. Las claves de pose del corte a Q4 arrancan después del corte (sin el cuadro cambiado).
+- QR más arriba (no lo tapa Carolina) y push-in a él; avisos de Q1 se van con "Escaneá…"; el globo de "¿esto vale?" se va
+  cuando arranca "Vale, ¿vale?" en Q3; manos de Graciela más bajas en P3/Q3 (no tapan a Lorena); living de la cintura
+  para arriba (sin la manta); block más cerca (llena el cuadro); la mano se va de cuadro (no desaparece); celular de
+  Walter hacia cámara; sin parpadeo de Graciela al hablar en Q4; la gift card ya está en el primer cuadro; la tarjeta
+  REGALO entra con el corte y la línea chica 0,35 s después; estante del fondo fuera del cierre y cámara corrida.
+- Sonido: avisos de Q1 antes de que hable Walter (+0,17 s), hojas del montaje con k-page-turn, tela al levantar el
+  celular, teclas en el mensaje, whoosh del iris a P2-0,33, pausa de 0,38 s antes de "Acá son todos originales." y 0,16 s
+  antes de "Comentá…". Voz-resto ≥ +6 LU (salvo un falso positivo a 13,5 s: la ventana de 400 ms agarra la cola de "¿Cuántos
+  hicimos?", la voz ya está en silencio); SFX máx -30,8; -14,0 LUFS; el STT oye "Lorena esto vale" en la mezcla (6,4 y 31,3).
+- fuentes.md: stinger y cero con su crédito; k-page-turn Kenney; los 7 de la biblioteca de HyperFrames anotados como
+  "licencia no documentada en el repo". guion.txt y plan.md: "Elegís, pagás y listo".
+- Verificación r2 (renders/snap/r2c pasada completa cada 0,5 s; r2d ±2 cuadros a 30 fps en 3,87 · 6,17 · 13,52 · 14,92 ·
+  17,2 · 28,04 · 31,16 · 36,6 · 38,33 · 40,97; r2e). Portada: se mantiene el fondo limpio de la r1 (Graciela de frente
+  con el papelito, P3/P5 de la versión anterior): el plano nuevo de costado no da una cara de frente para la portada.

@@ -32,7 +32,7 @@ NARRADOR: Una tienda online más tarde.
 WALTER: Lorena, ¿tenés gift card? Es para mi suegra.
 [Lorena no suelta la lupa · señala la puerta con el mentón]
 LORENA: Escaneá el código, Walter.
-[24,6-30,2 · Q2 · zambullida al celular de Walter (≥ 70 % del cuadro): "Lorena Estética · Gift cards" · tarjetas de tratamientos: "Limpieza facial + masaje · $ 2.800" (la toca, se marca en verde) · "Para: Graciela" · "De: Walter" · "Mensaje: Feliz Navidad, suegra." · botón verde "Pagar $ 2.800" → "Pago aprobado ✓" · rótulo: "Elige, paga y listo, en un minuto" · whoosh · chip "24 de diciembre." · el living de Graciela, ella en el sillón · vibra su celular: inserto (≥ 60 %): la gift card crema con borde verde "Walter te regaló · Limpieza facial + masaje · Lorena Estética" · "Código: LE-4821" · "Vence: 30/06" · botón "Reservar"]
+[24,6-30,2 · Q2 · zambullida al celular de Walter (≥ 70 % del cuadro): "Lorena Estética · Gift cards" · tarjetas de tratamientos: "Limpieza facial + masaje · $ 2.800" (la toca, se marca en verde) · "Para: Graciela" · "De: Walter" · "Mensaje: Feliz Navidad, suegra." · botón verde "Pagar $ 2.800" → "Pago aprobado ✓" · rótulo: "Elegís, pagás y listo, en un minuto" · whoosh · chip "24 de diciembre." · el living de Graciela, ella en el sillón · vibra su celular: inserto (≥ 60 %): la gift card crema con borde verde "Walter te regaló · Limpieza facial + masaje · Lorena Estética" · "Código: LE-4821" · "Vence: 30/06" · botón "Reservar"]
 GRACIELA: ¡Ay, Walter! Con código y todo.
 [rótulo: "Le llega por WhatsApp, con código y vencimiento"]
 [30,2-35,0 · Q3 · callback de P3 · chip "Marzo, 10:00." · el MISMO encuadre de la recepción · Graciela en el mostrador, ahora con el celular en la mano (la gift card en pantalla) · Vale al costado con la tablet]

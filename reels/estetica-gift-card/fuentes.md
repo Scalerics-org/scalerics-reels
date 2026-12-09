@@ -34,7 +34,7 @@ Gemini TTS con `herramientas/voz.mjs`: Lorena = Kore, Walter = Umbriel, Graciela
 Carolina sin voz; narrador del cartel = Rasalgethi, audio REUSADO de `reels/tienda-tenes-stock/assets/voice/narrador.wav`
 ("Una tienda online más tarde.", 2,55 s). Detalle en `plan.md` (tabla de voces).
 
-## Música y efectos (todos grabaciones reales con licencia CC0; ninguno sintetizado con ffmpeg)
+## Música y efectos (grabaciones reales; ninguno sintetizado con ffmpeg)
 Copiados de `reels/estetica-te-toca/assets` (y antes de estetica-turnos, estetica-sesiones, dist-camion, anotamelo):
 - `bgm/pizzicato.wav` (la cama): "Pizzicato Intrigue.wav", younoise, Freesound, CC0 1.0,
   https://freesound.org/people/younoise/sounds/569642/ (ver reels/dist-camion/fuentes.md).
@@ -45,5 +45,10 @@ Copiados de `reels/estetica-te-toca/assets` (y antes de estetica-turnos, estetic
 - `k-tick-1/2/4.wav`, `k-cloth_1/2.wav`: Kenney (kenney.nl), CC0 1.0.
 - `birome.wav` (Vale escribe el papelito a birome, P2): "Pencil signature 1" (#3236), BigSoundBank (Joseph Sardin),
   CC0 1.0, https://bigsoundbank.com/pencil-signature-1-s3236.html (de reels/dist-camion y reels/contable-honorarios).
-- `pop.mp3`, `ding.mp3`, `cero.mp3`, `click-soft.mp3`, `key-press.mp3`, `notification.mp3`, `whoosh.mp3`,
-  `whoosh-short.mp3`, `stinger.wav`: de reels/estetica-turnos, con su crédito en ese `fuentes.md`.
+- `stinger.wav` (el corte al cartel): "Vibraphone Transition Music Cue", DanJFilms, Freesound, CC0 1.0,
+  https://freesound.org/people/DanJFilms/sounds/528980/.
+- `cero.mp3` (Pago aprobado, el panel): "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, Freesound, CC0 1.0,
+  https://freesound.org/people/GabFitzgerald/sounds/625174/.
+- `k-page-turn.wav` (las hojas del montaje): Kenney (kenney.nl), CC0 1.0.
+- `pop.mp3`, `whoosh.mp3`, `whoosh-short.mp3`, `click-soft.mp3`, `key-press.mp3`, `notification.mp3`, `ding.mp3`: biblioteca
+  de sonidos de HyperFrames (vienen con el molde del repo); licencia no documentada en el repo.

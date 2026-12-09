@@ -154,7 +154,7 @@ mostrador: 19 → 26"** y abajo **"Hicimos 19 · volvieron 26 · 7 × $ 2.800 = 
 tratamiento con ícono plano: **"Limpieza facial · $ 1.800"**, **"Limpieza facial + masaje · $ 2.800"** (la que toca, se
 marca con borde verde y ✓), **"Cejas y pestañas · $ 1.500"**; campos **"Para: Graciela"**, **"De: Walter"**,
 **"Mensaje: Feliz Navidad, suegra."** (se tipea); botón verde **"Pagar $ 2.800"** → **"Pago aprobado ✓"**. Rótulo
-**"Elige, paga y listo, en un minuto"**.
+**"Elegís, pagás y listo, en un minuto"**.
 **Q2 · la gift card (celular de Graciela, ≥ 60 %):** chat genérico con encabezado navy "Lorena Estética"; la gift card
 como tarjeta crema con borde verde: **"Walter te regaló"** / **"Limpieza facial + masaje"** / "Lorena Estética" /
 **"Código: LE-4821"** (Lexend mono grande) / **"Vence: 30/06"** / botón **"Reservar"**. Rótulo **"Le llega por

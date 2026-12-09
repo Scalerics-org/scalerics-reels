@@ -37,7 +37,7 @@ T.arranca = r2(Math.max(T.escribe[1] + 0.05, T.l4 + LEN.l4 + 0.02)); T.rotSin = 
 T.montaje = [0, 1, 2].map((i) => r2(T.arranca + 0.24 + i * 0.15));
 // P3 · marzo, la recepción: "Lorena, ¿esto vale?" · inserto del papelito arrugado: "Lo firmó Vale." · "¿Y vale?" ·
 // push-in: "Vale, ¿vale?" · Vale se encoge de hombros y da vuelta el celular (inserto: transferencias sin nombre)
-T.p3 = r2(T.montaje[2] + 0.3); T.g5 = r2(T.p3 + 0.3); T.alisa = r2(T.p3 + 0.05);
+T.p3 = r2(T.montaje[2] + 0.26); T.g5 = r2(T.p3 + 0.24); T.alisa = r2(T.p3 + 0.05);
 T.p3i = r2(T.g5 + LEN.g5 + 0.02); T.l6 = r2(T.p3i + 0.1);
 T.p3b = r2(T.l6 + LEN.l6 + 0.04); T.g7 = r2(T.p3b + 0.04); T.l8 = r2(T.g7 + LEN.g7 + 0.1);
 T.encoge = r2(T.l8 + LEN.l8 - 0.15); T.p3v = r2(T.encoge + 0.3); T.rotPago = r2(T.p3v + 0.12);
@@ -52,34 +52,34 @@ T.p4r = r2(T.extras[6] + 0.5);   /* (r1) el 26 sigue arriba en el plano de Loren
 // P5 · el remate del remate: Graciela levanta su papelito a la cara de Lorena: "El mío es el original, eh." · la fila
 // entera levanta el suyo, "¡El mío también!" × 5 mudos de adelante hacia la puerta · Lorena cierra los ojos
 T.p5 = r2(T.l10 + LEN.l10 + 0.85); T.g11 = r2(T.p5 + 0.1); T.levanta = r2(T.p5 + 0.02);
-T.fila = r2(T.g11 + LEN.g11 - 0.35); T.burbujas = [0, 1, 2, 3, 4].map((i) => r2(T.fila + 0.1 + i * 0.085)); T.cierra = r2(T.burbujas[4] + 0.1);
-const P1 = r2(T.burbujas[4] + 0.38);    // termina la parte 1 (arranca el cartel)
-const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.14));
+T.fila = r2(T.g11 + LEN.g11 - 0.35); T.burbujas = [0, 1, 2].map((i) => r2(T.fila + 0.06 + i * 0.2)); T.cierra = r2(T.burbujas[2] + 0.1);   // (r2) tres "¡El mío también!", de a una
+const P1 = r2(T.burbujas[2] + 0.36);    // termina la parte 1 (arranca el cartel)
+const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.0));
 // ---- parte 2 ----
 // Q1 · el MISMO encuadre del cuadro 0: el celular del carrito con "Gift card vendida ✓ · Pagada ✓" · la puerta con el
 // cartelito del código · el MISMO "Lorena, ¿tenés gift card?…" · "Escaneá el código, Walter." (push-in al cartelito)
-T.q1 = P2; T.avisos2 = [r2(P2), r2(P2 + 0.3), r2(P2 + 0.9)]; T.w1b = r2(P2 + 0.15); T.l12 = r2(T.w1b + LEN.w1 + 0.06);
+T.q1 = P2; T.avisos2 = [r2(P2), r2(P2 + 0.16), r2(P2 + 0.32)]; T.w1b = r2(P2 + 0.32);   /* (r2) los tres avisos antes de que hable Walter */ T.l12 = r2(T.w1b + LEN.w1 + 0.04);
 // Q2 · inserto del celular de Walter: la tienda (elige el tratamiento, para quién, el mensaje, Pagar → Pago aprobado) ·
 // 24 de diciembre, el living de Graciela: vibra · inserto de la gift card (código, vencimiento) · su cara: "¡Ay, Walter!…"
 T.q2 = r2(T.l12 + LEN.l12 + 0.06); T.tocaTr = r2(T.q2 + 0.25); T.tipea = [r2(T.q2 + 0.45), r2(T.q2 + 1.0)];
 T.tocaPagar = r2(T.q2 + 1.15); T.aprobado = r2(T.tocaPagar + 0.2); T.rotTienda = r2(T.q2 + 0.15);
-T.q2l = r2(T.aprobado + 0.36); T.vibra = r2(T.q2l + 0.1);
-T.q2g = r2(T.q2l + 0.56); T.llega = r2(T.q2g + 0.02); T.rotGift = r2(T.q2g + 0.2);
+T.q2l = r2(T.aprobado + 0.26); T.vibra = r2(T.q2l + 0.1);
+T.q2g = r2(T.q2l + 0.5); T.llega = r2(T.q2g - 0.03); T.rotGift = r2(T.q2g + 0.2);
 T.g13 = r2(T.q2g + 0.4);   // la dice sobre la gift card (globo con su avatar)
 // Q3 · marzo, el MISMO encuadre de P3: Graciela con el celular · "Lorena, ¿esto vale?" · "Vale, ¿vale?" · Vale pasa la
 // tablet por el celular · inserto del canje (Pagada ✓ · Sin usar ✓ · Vence → Canjear → Canjeada ✓) · Vale asiente · "Vale."
-T.q3 = r2(T.g13 + LEN.g13 + 0.06); T.g5b = r2(T.q3 + 0.1); T.l8b = r2(T.g5b + LEN.g5 + 0.08);
-T.pasa = r2(T.l8b + LEN.l8 + 0.15);   /* (r1) se ve a Vale pasar la tablet por el celular */ T.q3i = r2(T.pasa + 0.3); T.filasC = [0, 1, 2].map((i) => r2(T.q3i - 0.05 + i * 0.16));
+T.q3 = r2(T.g13 + LEN.g13 + 0.02); T.g5b = r2(T.q3 + 0.1); T.l8b = r2(T.g5b + LEN.g5 + 0.08);
+T.pasa = r2(T.l8b + LEN.l8 + 0.05);   /* (r1) se ve a Vale pasar la tablet por el celular */ T.q3i = r2(T.pasa + 0.3); T.filasC = [0, 1, 2].map((i) => r2(T.q3i - 0.05 + i * 0.16));
 T.tocaC = r2(T.q3i + 0.62); T.canjeada = r2(T.tocaC + 0.18);
-T.q3b = r2(T.canjeada + 0.32); T.l14 = r2(T.q3b + 0.12); T.asiente = r2(T.q3b + 0.02);
+T.q3b = r2(T.canjeada + 0.28); T.l14 = r2(T.q3b + 0.12); T.asiente = r2(T.q3b + 0.02);
 // Q4 · la MISMA grúa de P4: dos clientas con el celular, el mostrador sin pila · "El mío es el original, eh." · Lorena gira
 // la tablet · inserto del panel (8 → 9 canjeadas, $ 72.800) · "Acá son todos originales." · el rótulo
-T.q4 = r2(T.l14 + LEN.l14 + 0.06); T.g11b = r2(T.q4 + 0.08); T.gira = [r2(T.g11b + LEN.g11 - 0.42), r2(T.g11b + LEN.g11 - 0.1)];
-T.q4i = r2(T.gira[1] + 0.05); T.suma = [r2(T.q4i + 0.15), r2(T.q4i + 0.75)]; T.l15 = r2(T.q4i + 0.05); T.rotCada = r2(T.l15 + 0.5);
+T.q4 = r2(T.l14 + LEN.l14 + 0.02); T.g11b = r2(T.q4 + 0.08); T.gira = [r2(T.g11b + LEN.g11 - 0.42), r2(T.g11b + LEN.g11 - 0.1)];
+T.q4i = r2(T.gira[1] + 0.05); T.suma = [r2(T.q4i + 0.15), r2(T.q4i + 0.75)]; T.l15 = r2(Math.max(T.q4i + 0.05, T.g11b + LEN.g11 + 0.38));   /* (r2) pausa de ~0,4 s después del remate */ T.rotCada = r2(T.l15 + 0.5);
 // C · Lorena a cámara en la recepción: "Comentá REGALO…" · la tarjeta desde el corte · la línea chica el último tramo
-T.l16 = r2(T.l15 + LEN.l15 + 0.08); T.c = r2(T.l16 + 0.42);   /* (r1) "Comentá…" arranca sobre el panel: el cierre en ≤ 3,0 s */ T.palabra = r2(T.l16 + 0.3);
+T.l16 = r2(T.l15 + LEN.l15 + 0.16); T.c = r2(T.l16 + 0.42);   /* (r1) "Comentá…" arranca sobre el panel: el cierre en ≤ 3,0 s */ T.palabra = r2(T.l16 + 0.3);
 const DUR = Math.ceil((Math.ceil((T.l16 + LEN.l16 + 0.06) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
-T.cierre = r2(Math.max(T.palabra + 0.9, DUR - 1.5));
+T.cierre = r2(T.c + 0.35);   // (r2) la línea chica casi con el corte: sin franja navy vacía
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -232,7 +232,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
 // C · la tarjeta de cierre abajo de la cara de Lorena: "Comentá" / REGALO (recuadro verde) / "y te mando cómo funciona
 // para tu centro de estética"; desde el primer cuadro de C, con un pop en la palabra
 {
-  const id = "s05-palabra", ini = r2(Math.min(T.c, T.palabra - 0.04)), dur = r2(DUR - ini + 0.05);   // (r1) entra con "REGALO" (la voz arranca sobre el panel)
+  const id = "s05-palabra", ini = T.c, dur = r2(DUR - ini + 0.05);   // (r2) la tarjeta entra con el corte   // (r1) entra con "REGALO" (la voz arranca sobre el panel)
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
@@ -245,7 +245,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
     P .c { margin-top: 18px; font: 700 54px/1.18 "Lexend", sans-serif; color: ${NAVY}; letter-spacing: -0.01em; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>REGALO</em></span></div><div class="c">y te mando cómo funciona<br>para tu centro de estética</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 80 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.08, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, ${r2(T.palabra - ini + 0.05)});`,
+      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.08, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, ${r2(Math.max(0.05, T.palabra - ini + 0.05))});`,
   });
 }
 // la línea chica final (abajo de la tarjeta, nunca sobre la cara): qué es y la web
@@ -299,7 +299,7 @@ birome(T.p2 - 0.02, r2(T.escribe[1] - T.p2 + 0.02), -37);
 voz("w3", T.w3, -1);
 voz("l4", T.l4, -1);
 papel(T.arranca - 0.02, -33); pop(T.rotSin + 0.02, -33);
-T.montaje.forEach((m, i) => { papel(m - 0.02, -32, { desde: 0.05, dur: 0.22 }); }); tic(T.montaje[0] + 0.03, -37, 0);
+T.montaje.forEach((m, i) => { s("sfx/k-page-turn.wav", m - 0.01, 0, { techo: -33, dur: 0.2, fin: 0.06 }); });   // (r2) ataque en cada hoja tic(T.montaje[0] + 0.03, -37, 0);
 // P3 · el corte a marzo (whoosh), el chip (tic), Graciela alisa el papelito (papel), "Lorena, ¿esto vale?", el inserto
 // (whoosh corto), "Lo firmó Vale.", "¿Y vale?", "Vale, ¿vale?", Vale se encoge (tela), el celular (whoosh + tic), el rótulo
 s("sfx/whoosh.mp3", T.p3 - 0.03, 0, { techo: -36 }); tic(T.p3 + 0.05, -38, 1);
@@ -316,7 +316,7 @@ tela(T.encoge, -37, 1); whoosh(T.p3v - 0.04, -37); pop(T.rotPago + 0.02, -36);
 s("sfx/whoosh.mp3", T.p4 - 0.05, 0, { techo: -37, vel: 0.85 });
 voz("l9", T.l9, -1);
 tela(T.block - 0.05, -38, 2); pop(T.block + 0.12, -36);
-whoosh(T.p4p - 0.04, -39);
+whoosh(T.p4p - 0.04, -42);
 for (let i = 0; i < 19; i++) { const ti = T.abanico[0] + (i / 18) * (T.abanico[1] - T.abanico[0]); if (i % 2 === 0) papel(ti, -45 - (i % 3), { desde: 0.08 + (i % 4) * 0.03, dur: 0.12 }); else pop(ti, -42 - Math.min(4, i / 8)); }
 T.extras.forEach((ti, k) => { papel(ti, -44, { desde: 0.08 + (k % 4) * 0.03, dur: 0.14 }); pop(ti + 0.01, -44); tic(ti + 0.02, -38.5, k); });   // (r1) un tic por cada número del contador
 tic(T.p4r - 0.02, -40, 2);
@@ -332,20 +332,22 @@ s("sfx/stinger.wav", P1 - 0.02, 0, { techo: -33, dur: 0.65, fin: 0.25 });
 s("voice/narrador.wav", P1 + 0.04, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.04 + LEN.nar + 0.4)]);
 s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -28, sinDuck: true });
 for (const d of [0.12, 0.4, 0.9, 1.4]) pop(P1 + d + 0.02, -38);
-s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -38 });
+s("sfx/whoosh.mp3", P2 - 0.33, 0, { techo: -38 });
 // ---- parte 2 ----
 s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.3, fin: 0.5, techo: -24.5 });
 // Q1 · los avisos verdes (ding suave), "Lorena, ¿tenés gift card?…" (el mismo audio), "Escaneá el código, Walter."
-T.avisos2.forEach((a, i) => s("sfx/ding.mp3", a + 0.03, 0, { techo: -31 - i * 0.5 }));
+T.avisos2.forEach((a, i) => s("sfx/ding.mp3", a + 0.03, 0, { techo: -33.5, dur: 0.5, fin: 0.2 }));
 voz("w1", T.w1b, -1);
 voz("l12", T.l12, -1);
+tela(T.l12 + LEN.l12 - 0.38, -36, 2);   // (r2) Walter levanta el celular
 // Q2 · la tienda (whoosh, toque, teclas, Pagar, aprobado), el living (whoosh, chip, vibra), la gift card (notificación),
 // su cara (tic), "¡Ay, Walter!…"
 whoosh(T.q2 - 0.04, -36); pop(T.rotTienda + 0.02, -37); toque(T.tocaTr, -34);
 for (let k = 0; k < 6; k++) tecla(T.tipea[0] + k * ((T.tipea[1] - T.tipea[0]) / 6), -33);
 toque(T.tocaPagar, -34); ding(T.aprobado, -33);
 whoosh(T.q2l - 0.04, -33); vibra(T.vibra, -35); vibra(T.vibra + 0.4, -37);
-whoosh(T.q2g - 0.04, -37); noti(T.llega + 0.03, -33); pop(T.rotGift + 0.02, -34);
+whoosh(T.q2g - 0.04, -39); noti(T.llega + 0.03, -34); pop(T.rotGift + 0.02, -34);
+for (let k = 0; k < 5; k++) tecla(T.q2g + 0.17 + k * 0.14, -40);   // (r2) "Feliz Navidad, suegra." se escribe
 voz("g13", T.g13, -1);
 // Q3 · el corte (whoosh, chip), el MISMO "Lorena, ¿esto vale?" y "Vale, ¿vale?", la tablet (whoosh corto), las filas
 // (tics), Canjear (toque) → Canjeada (ding), la recepción (tic), "Vale."
@@ -379,7 +381,7 @@ for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) x[3].duck = [..
 
 // SFX: el archivo que no existe en assets falla acá, no en el render
 for (const x of S) if (!fs.existsSync(`assets/${x[0]}`)) throw new Error(`falta assets/${x[0]}`);
-for (const x of S) if (x[1] < 0) throw new Error(`tiempo negativo: ${x[0]} ${x[1]}`);
+for (const x of S) { if (x[1] < 0) throw new Error(`tiempo negativo: ${x[0]} ${x[1]}`); if (Object.is(x[1], -0)) x[1] = 0; }
 
 for (const x of S) { const o = x[3]; if (o.fin && !o.dur) o.dur = r2(Number(execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 assets/${x[0]}`).toString()) / (o.vel ?? 1) - (o.desde ?? 0)); }
 const filtroVel = (o) => (o.vel && o.vel !== 1 ? `asetrate=${Math.round(48000 * o.vel)},aresample=48000,` : "");

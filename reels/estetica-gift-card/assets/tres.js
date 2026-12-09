@@ -332,7 +332,7 @@ const qrT = lienzo(640, 880, dibujarCartelQR);
   // la pared del fondo de la recepción: "Lorena Estética" en letras navy arriba, el estante con frascos a la derecha
   // (r1) sin el cartel "Lorena Estética" en la pared del fondo: en los planos de la recepción quedaba cortado o tapado por el chip y los globos
   {
-    const g = new THREE.Group(); g.position.set(1.05, 0, RZ - 0.2); g.rotation.y = Math.PI; SET.add(g);
+    const g = new THREE.Group(); g.position.set(1.55, -5, RZ - 0.2); g.rotation.y = Math.PI; SET.add(g);   // (r2) el estante, fuera (asomaba en el cierre)
     for (const y of [1.35, 1.75]) g.add(caja(0.9, 0.035, 0.26, M.navy3, 0, y, 0, 0.01));
     for (const y of [1.35, 1.75]) for (let i = 0; i < 6; i++) { const h = 0.12 + ((i * 7 + y * 10) % 3) * 0.03; g.add(mesh(new THREE.CylinderGeometry(0.032, 0.032, h, 16), [mat(0xf4f2ea, 0.3), mat(C.gp, 0.35), M.cr][(i + Math.round(y * 10)) % 3], -0.35 + i * 0.14, y + 0.0175 + h / 2, 0)); g.add(mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.03, 14), i % 2 ? M.navy : M.gd, -0.35 + i * 0.14, y + 0.0175 + h + 0.015, 0)); }
   }
@@ -388,7 +388,7 @@ LAMPARA.traverse((o) => { if (o.isMesh) o.castShadow = false; });
 // el cartelito del código: en la hoja de la puerta del gabinete (a la altura de los ojos) y en un atril de acrílico
 // sobre el mostrador; solo en la parte 2
 const QR_PUERTA = new THREE.Group();
-{ const p = plano(0.26, 0.3575, qrT, 0, 0, 0); p.material = new THREE.MeshStandardMaterial({ map: qrT, roughness: 0.6, emissive: 0xffffff, emissiveMap: qrT, emissiveIntensity: 0.2 }); QR_PUERTA.add(p); QR_PUERTA.add(caja(0.27, 0.3675, 0.004, M.navy, 0, 0, -0.003, 0.002)); QR_PUERTA.position.set(PUERTA.x + PUERTA.w / 2 + 0.32, 1.55, GZ + 0.06); QR_PUERTA.scale.setScalar(1.45); scene.add(QR_PUERTA); }
+{ const p = plano(0.26, 0.3575, qrT, 0, 0, 0); p.material = new THREE.MeshStandardMaterial({ map: qrT, roughness: 0.6, emissive: 0xffffff, emissiveMap: qrT, emissiveIntensity: 0.2 }); QR_PUERTA.add(p); QR_PUERTA.add(caja(0.27, 0.3675, 0.004, M.navy, 0, 0, -0.003, 0.002)); QR_PUERTA.position.set(PUERTA.x + PUERTA.w / 2 + 0.24, 1.84, GZ + 0.06); QR_PUERTA.scale.setScalar(1.45); scene.add(QR_PUERTA); }
 const QR_MOSTR = new THREE.Group();
 {
   const p = plano(0.16, 0.22, qrT, 0, 0.125, 0.004); p.material = new THREE.MeshStandardMaterial({ map: qrT, roughness: 0.4, emissive: 0xffffff, emissiveMap: qrT, emissiveIntensity: 0.2 }); QR_MOSTR.add(p);
@@ -446,7 +446,7 @@ const vale = crearPersonaje({ ...ELENCO.vale, dedos: true, parpadeoCada: 4.3 });
 const carolina = crearPersonaje({ ...ELENCO.carolina, cuello: null, dedos: true, parpadeoCada: 999, parpadeosExtra: [1.6, r2(P2 + 1.2)] });
 // Walter: camisa blanca y corbata navy, sin campera (diciembre); solo asoma cabeza y hombro por la puerta
 const walter = crearPersonaje({ ...ELENCO.walter, campera: null, dedos: true, parpadeoCada: 999, parpadeosExtra: [1.2, r2(P2 + 1.8)] });
-const graciela = crearPersonaje({ ...ELENCO.clienta, labiosPegados: true, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p3 + 0.1), r2(T.q2l + 0.3), r2(T.q4 + 0.05)] });
+const graciela = crearPersonaje({ ...ELENCO.clienta, labiosPegados: true, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p3 + 0.1)] });
 // la fila de clientas con su papelito (P4-P5); dos de ellas, ordenadas y con el celular, en Q4. Sin caras de pícaras:
 // caras de "¿y el mío?"
 const FILA_CFG = [
@@ -456,6 +456,8 @@ const FILA_CFG = [
   { ...ELENCO.mariana, nombre: "Nora", piel: PIEL.clara, pelo: PELO.canoso, peinado: "rulos", lentes: MARCA.navy3, camisa: 0x9fbe8a, cejasColor: 0x8d8c8c, alto: 0.95 },
   { ...ELENCO.jimena, nombre: "Pau", piel: PIEL.trigueña, pelo: 0x3a2418, peinado: "rodete", camisa: MARCA.navy3, cejasColor: 0x2a2220 },
 ];
+// (r2) sin las patillas de los lentes de Graciela: a 3/4 la de atrás se veía por dentro del aro, hasta la pupila
+graciela.cabeza.children.forEach((o) => { if (o.isMesh && Math.abs(o.scale.y - 0.26) < 1e-6 && Math.abs(o.scale.x - 0.01) < 1e-6) o.visible = false; });
 const FILA = FILA_CFG.map((c, i) => crearPersonaje({ ...c, dedos: true, parpadeoCada: 3.3 + i * 0.37 }));
 const TODOS = [lorena, vale, carolina, walter, graciela, ...FILA];
 lorena.cabeza.children.forEach((o) => { if (o.isMesh && Math.abs(o.scale.x - 0.05) < 1e-6 && Math.abs(o.scale.y - 0.075) < 1e-6) o.visible = false; });
@@ -950,7 +952,7 @@ function dibujarPanelGC(x, W, H, canj, monto) {
 const RJ = "#ff9d92";   // el rojo apagado, más claro sobre la caja navy (que se lea)
 const GV = "#5ce611";
 const GL = {
-  w1: crearGlobo(["Lorena, ¿tenés", "[gift card?]", "Es para", "mi suegra."], 60),
+  w1: crearGlobo(["Lorena, ¿tenés", "[gift card?]", "Es para", "mi suegra."], 54),
   l2: crearGlobo(["Vale, hacele [una.]"], 80),
   w3: crearGlobo(["¿Te [transfiero?]"], 84),
   l4: crearGlobo(["Dale, [dale.]"], 92),
@@ -978,7 +980,7 @@ const R_MOSTR = []; for (let n = 19; n <= 26; n++) R_MOSTR.push(crearRotulo([["E
 const MUDOS = [0, 1, 2, 3, 4].map(() => crearGlobo(["¡El mío también!"], 42));
 // las notificaciones del celular de Lorena (P1: tres "¿Tenés gift card?"; Q1: tres "Gift card vendida ✓")
 const NOT_P = [0, 1, 2].map(() => crearGlobo(["¿Tenés [gift card?]"], 40));
-const NOT_Q = [0, 1, 2].map(() => crearRotulo([["Gift card vendida ✓", GV, 42], ["Pagada ✓", null, 40]], 40));
+const NOT_Q = [0, 1, 2].map(() => crearRotulo([["Gift card vendida ✓", GV, 36], ["Pagada ✓", null, 36]], 36));
 const GUIAS = [crearGuia(), crearGuia()];
 
 // =====================================================================================================
@@ -1103,8 +1105,8 @@ const LORC = (k) => [lerp(-0.12, -0.28, k), lerp(1.52, 1.3, k), lerp(0.55, 1.3, 
 const GRUA = (k) => [lerp(0.45, 0.3, k), lerp(2.15, 2.1, k), lerp(-0.85, -0.65, k), 0.0, 0.75, 3.3, 44];   // desde el arco: la fila de perfil hasta el mostrador
 const PILAC = (k) => [PILA_C.x, lerp(TOPE + 0.4, TOPE + 0.36, k), lerp(PILA_C.z - 0.085, PILA_C.z - 0.075, k), PILA_C.x, TOPE, PILA_C.z - 0.008, 50];   // (r1) cenital cerca: la pila llena el cuadro
 const LORR = (k) => [0.0, 1.25, lerp(1.5, 1.6, k), -0.02, 1.02, 3.65, 44];   // primer plano de Lorena (P4r)
-const OTS = (k) => [lerp(0.6, 0.56, k), 1.9, lerp(4.4, 4.32, k), 0.9, 0.98, 1.6, 58];   // desde detrás del mostrador: Graciela de frente, la fila en diagonal hacia la puerta (P5, Q4)
-const BLKC = (k) => [-30.0, lerp(0.4, 0.38, k), lerp(0.1, 0.09, k), -30.0, 0.0, 0.015, 40];
+const OTS = (k) => [lerp(-1.85, -1.83, k), 1.62, lerp(2.3, 2.25, k), 0.6, 1.16, lerp(2.3, 2.25, k), lerp(68, 66, k)];   // (r2) de costado desde la pared izquierda: Graciela con el papelito y la fila detrás, todas a la vista (P5, Q4)
+const BLKC = (k) => [-30.0, lerp(0.31, 0.29, k), lerp(0.085, 0.08, k), -30.0, 0.0, 0.02, 40];   // (r2) más cerca: el block y la pilita llenan el cuadro
 const PLANOS = [
   ["P1", 0, [[0, ...P1C(0)], [T.p2, ...P1C(1)]]],
   ["P2", T.p2, [[T.p2, ...BLKC(0)], [T.p3, ...BLKC(1)]]],
@@ -1112,22 +1114,22 @@ const PLANOS = [
   ["P3i", T.p3i, null],
   ["P3b", T.p3b, [[T.p3b, ...RECC(0.5)], [T.l8, ...RECC(0.7)], [T.l8 + 0.9, ...LORC(1)], [T.p3v, ...LORC(1)]]],
   ["P3v", T.p3v, null],
-  ["P4", T.p4, [[T.p4, 0.7, 2.25, 4.42, 0.95, 0.95, 1.4, 58], [T.p4b, 0.62, 2.1, 4.35, 0.9, 0.98, 1.5, 56]]],   // (r1) desde detrás del mostrador, alto: la fila entera de frente hasta la puerta
+  ["P4", T.p4, [[T.p4, 0.25, 2.25, 4.42, 0.55, 0.95, 1.4, 58], [T.p4b, 0.2, 2.1, 4.35, 0.52, 0.98, 1.5, 56]]],   // (r1) desde detrás del mostrador, alto: la fila entera de frente hasta la puerta
   ["P4b", T.p4b, null],
   ["P4p", T.p4p, [[T.p4p, ...PILAC(0)], [T.p4r, ...PILAC(1)]]],
   ["P4r", T.p4r, [[T.p4r, ...LORR(0)], [T.p5, ...LORR(1)]]],
   ["P5", T.p5, [[T.p5, ...OTS(0)], [P1, ...OTS(1)]]],
   // ---- parte 2 ----
-  ["Q1", P2, [[P2, ...P1C(0)], [T.l12, ...P1C(0.5)], [T.q2, -0.85, 1.36, -0.3, -0.85, 1.25, -3.0, 42]]],   // push-in al cartelito del código (al lado de la puerta)
+  ["Q1", P2, [[P2, ...P1C(0)], [T.l12, ...P1C(0.5)], [T.q2, -0.72, 1.62, -0.5, -0.72, 1.78, -3.0, 42]]],   // push-in al cartelito del código (al lado de la puerta)
   ["Q2", T.q2, null],
-  ["Q2l", T.q2l, [[T.q2l, 30.55, 1.35, 2.3, 30.4, 0.95, -0.6, 54], [T.q2g, 30.5, 1.32, 2.1, 30.4, 0.97, -0.6, 52]]],   // (r1) más abierto: el arbolito y la cortina
+  ["Q2l", T.q2l, [[T.q2l, 30.2, 1.32, 1.7, 30.15, 1.15, -0.6, 40], [T.q2g, 30.2, 1.32, 1.55, 30.15, 1.16, -0.6, 38]]],   // (r2) de la cintura para arriba (sin la manta)   // (r1) más abierto: el arbolito y la cortina
   ["Q2g", T.q2g, null],
   ["Q3", T.q3, [[T.q3, ...RECC(0)], [T.l8b, ...RECC(0.5)], [T.l8b + 0.8, ...LORC(1)], [T.pasa - 0.3, ...LORC(0.6)], [T.q3i, ...RECC(0.6)]]],   // (r1) push-in en "Vale, ¿vale?" y vuelve a abrir para ver a Vale pasar la tablet   // (r1) el mismo push-in de P3b en "Vale, ¿vale?"
   ["Q3i", T.q3i, null],
   ["Q3b", T.q3b, [[T.q3b, ...RECC(0.5)], [T.q4, ...RECC(0.8)]]],
   ["Q4", T.q4, [[T.q4, ...OTS(0)], [T.q4i, ...OTS(1)]]],   // (p1) desde detrás del mostrador: Graciela de frente con el celular, las dos clientas detrás
   ["Q4i", T.q4i, null],
-  ["C", T.c, [[T.c, 0.02, 1.24, 1.05, 0.02, 1.02, 3.6, 48], [DUR, 0.02, 1.24, 1.2, 0.02, 1.02, 3.6, 47]]],
+  ["C", T.c, [[T.c, 0.1, 1.2, 0.95, 0.1, 0.98, 3.6, 50], [DUR, 0.1, 1.2, 1.1, 0.1, 0.98, 3.6, 49]]],
 ];
 const aC = (giro = 0, asiente = 0, ladea = 0.03) => ({ cabeza: { giro, asiente, ladea }, ojos: { x: giro * 0.6, y: -asiente * 0.8, abiertos: 0.95 } });
 const BUENA = { ...CARA.sonrisa, ojos: { abiertos: 1, feliz: 0.35 }, boca: { sonrisa: 0.75, abierta: 0, ancho: 1.1 } };
@@ -1147,7 +1149,7 @@ const MANOS_JUNTAS = { manoI: [0.1, 0.16, 0.3], manoD: [-0.1, 0.16, 0.3], codoI:
 const REC_L = { x: -0.02, z: MOSTR.z + 0.45 };   // Lorena detrás del mostrador
 const REC_V = { x: -0.66, z: MOSTR.z + 0.42 };  // Vale a su izquierda (en cuadro, a la derecha)
 const GRA_R = { x: 0.42, z: MOSTR.z - 0.62 };   // Graciela en el mostrador (lado de las clientas)
-const FILA_P = [[0.82, 2.22], [1.12, 1.86], [1.4, 1.5], [1.6, 1.12], [1.74, 0.76]];   // (r1) en diagonal hacia la puerta de la calle
+const FILA_P = [[0.5, 2.16], [0.58, 1.76], [0.5, 1.36], [0.6, 0.96], [0.52, 0.56]];   // (r2) en fila recta detrás de Graciela, hacia la puerta: de costado en P5/Q4, en profundidad en P4
 const enGab = (t) => t < T.p2 || (t >= P2 && t < T.q2);
 const enRec = (t) => (t >= T.p3 && t < P1) || (t >= T.q3);
 const MANOS_CARA = { manoI: [0.12, 0.42, 0.36], manoD: [-0.12, 0.42, 0.36], codoI: [0.9, -0.4, -0.1], codoD: [-0.9, -0.4, -0.1] };   // trabajando en la cara de Carolina
@@ -1174,7 +1176,7 @@ function poseLorena(t) {
       [lv - 0.1, { ...lorMira(0.15, 0.1), ...MEDIA }, 0.2],
       [lv + 0.55, { giro: Math.PI + 0.25, ...lorMira(0.95, 0.06), ...CARA.incredula, ojos: { abiertos: 0.85, x: 0.6, tension: 0.1 }, cejas: { alto: 0.35, ang: 0.15, asim: 0.8 } }, 0.5],
       ...(b
-        ? [[T.q3b, { giro: Math.PI - 0.32, ...lorMira(0.45, 0.08), ...SONRIE }, 0.25], [T.q4, { giro: Math.PI - 0.2, ...lorMira(-0.1, 0.1), ...SONRIE }, 0.01],
+        ? [[T.q3b, { giro: Math.PI - 0.32, ...lorMira(0.45, 0.08), ...SONRIE }, 0.25], [T.q4 + 0.012, { giro: Math.PI - 0.2, ...lorMira(-0.1, 0.1), ...SONRIE }, 0.01],
            [T.gira[0], { manoD: [-0.3, 0.2, 0.42], codoD: [-0.9, -0.4, 0.1], ...lorMira(0.2, 0.3) }, 0.25], [T.gira[1] + 0.1, { ...BRAZOS.apoyado, manoI: [0.26, 0.1, 0.32], codoI: [0.9, -0.5, 0], manoD: [-0.26, 0.1, 0.32], codoD: [-0.9, -0.5, 0], ...lorMira(0, 0.1) }, 0.3]]
         : [[T.l9 - 0.05, { giro: Math.PI, ...lorMira(0.5, 0.08), ...CARA.esperanza, cejas: { alto: 0.5, ang: 0.4 } }, 0.25],
            // la pila: la mira; "Están dando cría." seca, a cámara
@@ -1226,10 +1228,10 @@ function poseVale(t) {
   return poseEn(t, [
     [0, { ...base, ...CARA.sonrisa, manoI: [0.12, 0.3, 0.3], manoD: [-0.12, 0.3, 0.3], codoI: [0.8, -0.6, -0.2], codoD: [-0.8, -0.6, -0.2] }],
     // pasa la tablet por el celular de Graciela
-    [T.pasa, { inclina: 0.12, manoI: [0.16, 0.38, 0.5], manoD: [-0.06, 0.38, 0.52], ...aC(0.3, 0.4) }, 0.3],
+    [T.pasa, { inclina: 0.3, giro: Math.PI - 0.9, manoI: [0.12, 0.42, 0.55], manoD: [-0.12, 0.42, 0.55], ...aC(0.35, 0.5) }, 0.35],
     [T.q3b, { inclina: 0.03, manoI: [0.12, 0.3, 0.3], manoD: [-0.12, 0.3, 0.3], ...aC(0.0, 0.1), ...SONRIE }, 0.01],
     [T.asiente + 0.12, { ...aC(0.05, 0.35), ...SONRIE }, 0.12], [T.asiente + 0.28, { ...aC(0.05, 0.0) }, 0.12], [T.asiente + 0.44, { ...aC(0.05, 0.3) }, 0.12], [T.asiente + 0.6, { ...aC(-0.1, 0.1) }, 0.12],
-    [T.q4, { ...aC(-0.1, 0.1), ...SONRIE, ...BRAZOS.costado }, 0.01],
+    [T.q4 + 0.012, { ...aC(-0.1, 0.1), ...SONRIE, ...BRAZOS.costado }, 0.01],
   ]);
 }
 // Carolina en la camilla
@@ -1257,12 +1259,12 @@ function poseGraciela(t) {
   const b = t >= T.q3;
   const g5 = b ? T.g5b : T.g5, g11 = b ? T.g11b : T.g11;
   const p = poseEn(t, [
-    [0, { x: GRA_R.x, z: GRA_R.z, giro: -0.3, inclina: 0.06, ...aC(0.0, -0.05), ...CARA.sonrisa, ojos: { abiertos: 1, feliz: 0.2 }, ...BRAZOS.apoyado, manoD: [-0.24, 0.58, 0.44], codoD: [-0.9, -0.5, 0], manoI: [0.22, 0.32, 0.36], codoI: [0.9, -0.5, 0] }],
-    ...(b ? [[0.01, { manoD: [-0.32, 0.46, 0.4], codoD: [-0.9, -0.3, 0.1] }, 0.01]] : []),
+    [0, { x: GRA_R.x, z: GRA_R.z, giro: -0.3, inclina: 0.06, ...aC(0.0, -0.05), ...CARA.sonrisa, ojos: { abiertos: 1, feliz: 0.2 }, ...BRAZOS.apoyado, manoD: [-0.24, 0.4, 0.48], codoD: [-0.9, -0.5, 0], manoI: [0.22, 0.32, 0.36], codoI: [0.9, -0.5, 0] }],
+    ...(b ? [[0.01, { manoD: [-0.3, 0.34, 0.46], codoD: [-0.9, -0.3, 0.1] }, 0.01]] : []),
     [g5 + LEN.g5, { ...aC(0.0, 0.0), ...CARA.esperanza }, 0.3],
-    ...(!b ? [[T.g7, { ...aC(-0.05, -0.08), ...CARA.esperanza, cejas: { alto: 0.7, ang: 0.4 } }, 0.25]] : [[T.q3b, { ...aC(0.0, 0.0), ...BUENA, manoD: [-0.32, 0.46, 0.4] }, 0.3]]),
+    ...(!b ? [[T.g7, { ...aC(-0.05, -0.08), ...CARA.esperanza, cejas: { alto: 0.7, ang: 0.4 } }, 0.25]] : [[T.q3b, { ...aC(0.0, 0.0), ...BUENA, manoD: [-0.3, 0.34, 0.46] }, 0.3]]),
     // P5 / Q4: levanta su papelito (o su celular) a la altura de la cara de Lorena, medio ofendida, con dignidad
-    [b ? T.q4 : T.p5, { ...aC(0.0, -0.12, 0.08), ...CARA.neutra, ojos: { abiertos: 1, tension: 0 }, boca: { sonrisa: -0.25, abierta: 0, ancho: 0.85 }, cejas: { alto: 0.6, ang: 0.15, asim: 0.5 }, manoI: [0.34, 0.74, 0.36], codoI: [0.9, -0.3, 0.0], manoD: [-0.08, 0.34, 0.4], codoD: [-0.9, -0.5, 0] }, 0.01],
+    [b ? T.q4 : T.p5, { giro: -0.3, ...aC(-0.45, -0.12, 0.08), ...CARA.neutra, ojos: { abiertos: 1, tension: 0 }, boca: { sonrisa: -0.25, abierta: 0, ancho: 0.85 }, cejas: { alto: 0.6, ang: 0.15, asim: 0.5 }, manoD: [-0.38, 1.08, 0.5], codoD: [-0.9, 0.0, 0.0], manoI: [0.22, 0.32, 0.36], codoI: [0.9, -0.5, 0] }, 0.01],
     [g11 + LEN.g11 + 0.2, { ...aC(0.12, -0.1, 0.1), ...(b ? BUENA : { ojos: { abiertos: 1 }, cejas: { alto: 0.7, ang: 0.1, asim: 0.6 }, boca: { sonrisa: -0.3, abierta: 0, ancho: 0.8 } }) }, 0.3],
   ]);
   bocaVoz(p, t, g5, ENV.g5, 0.55); bocaVoz(p, t, g11, ENV.g11, 0.55); if (!b) bocaVoz(p, t, T.g7, ENV.g7, 0.55);
@@ -1275,7 +1277,7 @@ function poseFila(i, t) {
   const sube = q ? 1e9 : T.fila + i * 0.085;
   return poseEn(t, [
     [0, { x, z, giro: -0.3 + (i % 2 ? 0.1 : -0.05), inclina: 0.03, ...aC((i % 3 - 1) * 0.15, q ? 0.45 : 0.0), ...CARA.neutra, ojos: { abiertos: 0.95, y: q ? -0.6 : 0 }, cejas: { alto: 0.35, ang: 0.35 }, ...BRAZOS.costado, manoD: q ? [-0.08, 0.32, 0.32] : [-0.14, 0.24, 0.3], codoD: [-0.9, -0.5, -0.1], ...(q ? { manoI: [0.08, 0.3, 0.3], codoI: [0.9, -0.5, -0.1] } : {}) }],
-    [sube, { manoD: [-0.16, 0.82, 0.28], codoD: [-0.9, 0.1, 0.1], ...aC((i % 3 - 1) * 0.1, -0.15), ...CARA.esperanza, cejas: { alto: 0.7, ang: 0.4 } }, 0.18],
+    [sube, { giro: -0.7, manoD: [-0.22, 1.02, 0.22], codoD: [-0.9, 0.2, 0.1], ...aC(-0.2, -0.15), ...CARA.esperanza, cejas: { alto: 0.7, ang: 0.4 } }, 0.18],
   ]);
 }
 
@@ -1319,8 +1321,8 @@ function ponerObjetos(t) {
     const [px, py] = PUNTA, w = Math.sin(t * 37) * 0.0012, w2 = Math.cos(t * 29) * 0.0009;
     const tip = V3(BLOCK.position.x + (px / 1000 - 0.5) * 0.1 + w, BLOCK.position.y + thBlock + 0.0012, BLOCK.position.z + (py / 700 - 0.5) * 0.07 + w2);
     const fuera = eio(sg(t, T.escribe[1], T.escribe[1] + 0.25)) * (1 - eio(sg(t, T.montaje[0] - 0.25, T.montaje[0] - 0.05)) * 0) ;
-    MANO_B.position.copy(tip).add(V3(0.12 * fuera, 0.05 * fuera, 0.16 * fuera));
-    MANO_B.visible = fuera < 0.98;
+    MANO_B.position.copy(tip).add(V3(0.32 * fuera, 0.12 * fuera, 0.4 * fuera));
+    MANO_B.visible = true;
   }
   const t0s = [T.arranca, ...T.montaje.map((m) => m + 0.02)];
   VUELA.forEach((m, i) => {
@@ -1348,11 +1350,11 @@ function ponerObjetos(t) {
   PAP_G.visible = graciela.raiz.visible && t < P2;
   if (PAP_G.visible) {
     // (r1) siempre en su mano, de frente a cámara (P3: se lo muestra a Lorena por encima del mostrador; P5: en alto, al costado de la cara)
-    enMano(PAP_G, graciela, t < T.levanta ? "D" : "I", t < T.levanta ? 0.07 : 0.1); PAP_G.lookAt(camera.position);
+    enMano(PAP_G, graciela, "D", t < T.levanta ? 0.07 : 0.1); PAP_G.lookAt(camera.position);
     PAP_G.scale.setScalar(t < T.levanta ? 1.5 : 1.9);
   }
   // los papelitos de la fila (P4-P5)
-  PAP_F.forEach((m, i) => { m.visible = FILA[i].raiz.visible && t < P2; if (m.visible) { enMano(m, FILA[i], "D", 0.08); m.lookAt(camera.position); m.scale.setScalar(1.6); } });
+  PAP_F.forEach((m, i) => { m.visible = FILA[i].raiz.visible && t < P2; if (m.visible) { enMano(m, FILA[i], "D", 0.09); m.lookAt(camera.position); m.scale.setScalar(2.3); } });
   // el block vacío de Vale (P4), con los 19 talones
   BLOCK_V.visible = vale.raiz.visible && t >= T.p4 && t < T.p4r;
   if (BLOCK_V.visible) { enMano(BLOCK_V, vale, "I", 0.08); BLOCK_V.lookAt(camera.position); BLOCK_V.scale.setScalar(1.8); }
@@ -1367,24 +1369,24 @@ function ponerObjetos(t) {
   CELU_G.visible = graciela.raiz.visible && t >= T.q2;
   if (CELU_G.visible) {
     if (t < T.q3) { celEnManos(CELU_G, graciela, true); if (t >= T.vibra && t < T.vibra + 0.5) CELU_G.position.x += Math.sin(t * 120) * 0.002; }
-    else { enMano(CELU_G, graciela, t >= T.q4 ? "I" : "D", 0.1); CELU_G.lookAt(camera.position); CELU_G.scale.setScalar(1.5); }
+    else { enMano(CELU_G, graciela, "D", 0.1); CELU_G.lookAt(camera.position); CELU_G.scale.setScalar(1.5); }
   }
   // el celular de Walter (Q1, al final: lo levanta para escanear el cartelito)
   CELU_W.visible = walter.raiz.visible && t >= T.l12 + LEN.l12 - 0.35 && t < T.q2;
-  if (CELU_W.visible) { enMano(CELU_W, walter, "D", 0.07); CELU_W.lookAt(QR_PUERTA.position); CELU_W.rotateY(Math.PI); }   // (r1) delante del pecho, la cámara del celular hacia el cartelito
+  if (CELU_W.visible) { enMano(CELU_W, walter, "D", 0.07); CELU_W.lookAt(camera.position); CELU_W.rotateY(0.7); }   // (r1) delante del pecho, la cámara del celular hacia el cartelito
   // los celulares de las dos clientas ordenadas (Q4)
-  CELU_F.forEach((c, i) => { c.visible = FILA[i].raiz.visible && t >= P2; if (c.visible) celEnManos(c, FILA[i]); });
+  CELU_F.forEach((c, i) => { const f = FILA[i + 1]; c.visible = f.raiz.visible && t >= P2; if (c.visible) celEnManos(c, f); });
   // la tablet de Vale (Q3) y la del atril (Q4 y el cierre; Lorena la gira hacia la clienta)
   TAB_V.visible = vale.raiz.visible && t >= T.q3 && t < T.q4;
   if (TAB_V.visible) {
     celEnManos(TAB_V, vale, false, 0.05); TAB_V.rotateX(0.25);
     // (r1) la pasa por encima del celular de Graciela (la pantalla hacia abajo, sobre el código)
-    const k = eio(sg(t, T.pasa - 0.35, T.pasa)) * (1 - eio(sg(t, T.q3b - 0.1, T.q3b + 0.2)));
+    const k = 0;   // (r2) la tablet no se despega de las manos: Vale se inclina y la acerca
     if (k > 0) { const q0 = TAB_V.quaternion.clone(), p0 = TAB_V.position.clone(); CELU_G.updateMatrixWorld(true); const obj = CELU_G.position.clone().add(V3(0, 0.15, 0)); TAB_V.position.copy(p0.lerp(obj, k)); TAB_V.lookAt(CELU_G.position); TAB_V.rotateY(Math.PI); TAB_V.quaternion.copy(q0.slerp(TAB_V.quaternion, k)); }
   }
   tablet.visible = t >= T.q4 && t < T.c;
   TAB_L.visible = lorena.raiz.visible && t >= T.c;
-  if (TAB_L.visible) { enMano(TAB_L, lorena, "D", 0.3); TAB_L.lookAt(camera.position); TAB_L.scale.setScalar(1.75); }
+  if (TAB_L.visible) { enMano(TAB_L, lorena, "D", 0.3); TAB_L.position.x -= 0.08; TAB_L.lookAt(camera.position); TAB_L.scale.setScalar(1.75); }
   tablet.rotation.y = lerp(0.35, Math.PI, eio(sg(t, T.gira[0], T.gira[1])));
   GUIRN.visible = t < T.p3 || (t >= P2 && t < T.q2);
   const on = enGab(t);
@@ -1408,14 +1410,15 @@ function renderAt(tIn) {
   dibujarPantallas(t);
   // ---- personajes ----
   const gab = PL_GAB.includes(pa), rec = PL_REC.includes(pa);
-  lorena.raiz.visible = gab || rec; lorena.poner({ ...poseLorena(t), t });
+  lorena.raiz.visible = gab || rec;   // (r2) en P5/Q4 su espalda era un bloque navy
+  lorena.poner({ ...poseLorena(t), t });
   carolina.raiz.visible = gab; carolina.poner({ ...poseCarolina(t), t });
   walter.raiz.visible = gab; walter.poner({ ...poseWalter(t), t });
   vale.raiz.visible = gab || (rec && pa !== "C"); vale.poner({ ...poseVale(t), t });
   graciela.raiz.visible = living || (rec && pa !== "C" && pa !== "P4r"); graciela.poner({ ...poseGraciela(t), t });
-  FILA.forEach((f, i) => { f.raiz.visible = (["P4", "P5"].includes(pa)) || (pa === "Q4" && i < 2); f.poner({ ...poseFila(i, t), t }); });
+  FILA.forEach((f, i) => { f.raiz.visible = (["P4", "P5"].includes(pa)) || (pa === "Q4" && (i === 1 || i === 2)); f.poner({ ...poseFila(i, t), t }); });
   TOALLA_P.visible = gab;
-  MANTA.visible = living;
+  MANTA.visible = false;
   ponerObjetos(t);
   // ---- cámara ----
   if (Array.isArray(pl[2])) ponerCam(catmull(pl[2], t), t);
@@ -1449,18 +1452,18 @@ function renderAt(tIn) {
       const [cx, cy] = objPx(CELU_L);
       const NOT = q ? NOT_Q : NOT_P, tt = q ? T.avisos2 : T.avisos1;
       // (r1) los avisos apilados justo arriba del celular del carrito (el último, con la cola al celular); en Q1 sin cola
-      NOT.forEach((g, i) => { if (t >= tt[i] && (!q || t < T.l12 + 0.3)) ponerGlobo(g, 830, cy + 190 + i * (q ? 128 : 104), i < 2 && !q ? 1 : ent(tt[i]), !q && i === 0 && cx < 1050 ? [cx, cy + 60] : null, 1 + i); });
-      habla(GL.w1, w, 290, 1440, bW, q ? T.l12 - 0.02 : T.l2 - 0.02, 4);
-      if (!q) habla(GL.l2, T.l2, 330, 1720, bL, 1e6, 5);
+      NOT.forEach((g, i) => { if (t >= tt[i] && (!q || t < T.l12)) ponerGlobo(g, 960, cy + 230 + i * (q ? 128 : 104), i < 2 && !q ? 1 : ent(tt[i]), !q && i === 0 && cx < 1050 ? [cx, cy + 60] : null, 1 + i); });
+      habla(GL.w1, w, 220, 1440, bW, q ? T.l12 - 0.02 : T.l2 - 0.02, 4);
+      if (!q) habla(GL.l2, T.l2, 300, 1720, bL, 1e6, 5);
       else habla(GL.l12, T.l12, 330, 1720, bL, 1e6, 5);
     }
     if (pa === "P2") {
       // (r1) los globos arriba (uno por vez) y el rótulo abajo, sin guía; la pilita de hojas arrancadas a la derecha
-      off(GL.w3, T.w3, 540, 330, T.l4 - 0.02, 1);
-      off(GL.l4, T.l4, 540, 330, T.l4 + LEN.l4 + 0.15, 2);
-      if (t >= T.rotSin) ponerGlobo(GL.rSin, 540, 1640, ent(T.rotSin), null, 3);
+      off(GL.w3, T.w3, 540, 1740, T.l4 - 0.02, 1);
+      off(GL.l4, T.l4, 540, 1740, Math.min(T.l4 + LEN.l4 + 0.15, T.rotSin), 2);   // (r2) abajo: no tapan el papelito
+      if (t >= T.rotSin) ponerGlobo(GL.rSin, 540, 1740, ent(T.rotSin), null, 3);
     }
-    if (pa === "P3" || pa === "Q3") { const b = pa === "Q3"; habla(GL.g5, b ? T.g5b : T.g5, 330, 440, bG, 1e6, 1); if (b) habla(GL.l8, T.l8b, 560, 1560, bL, 1e6, 2); }
+    if (pa === "P3" || pa === "Q3") { const b = pa === "Q3"; habla(GL.g5, b ? T.g5b : T.g5, 330, 440, bG, b ? T.l8b - 0.02 : 1e6, 1); if (b) habla(GL.l8, T.l8b, 560, 1560, bL, 1e6, 2); }
     if (pa === "P3i") off(GL.l6, T.l6, 540, 1680, 1e6, 1);
     if (pa === "P3b") { habla(GL.g7, T.g7, 330, 420, bG, T.l8 - 0.02, 1); habla(GL.l8, T.l8, 560, 1560, bL, 1e6, 2); }
     if (pa === "P3v" && t >= T.rotPago) ponerGlobo(GL.rPago, 540, 225, ent(T.rotPago), null, 1);
@@ -1472,16 +1475,18 @@ function renderAt(tIn) {
       const n = PILA.filter((m) => t >= popPila(m.userData.i) + 0.02).length;
       const g = R_MOSTR[Math.max(19, n) - 19]; ponerGlobo(g, 860, 1740, 1, null, 1);   // (r1) abajo a la derecha: no tapa la fotocopia
     }
-    if (pa === "P4r") { if (t < T.l10) ponerGlobo(R_MOSTR[7], 540, 1600, 1, null, 1); habla(GL.l10, T.l10, 540, 360, bL, 1e6, 1); if (t >= T.rotPlata) ponerGlobo(GL.rPlata, 540, 1600, ent(T.rotPlata), null, 2); }   // (r1) el 26 sigue hasta la voz
+    if (pa === "P4r") { if (t < T.l10 + 0.05) ponerGlobo(R_MOSTR[7], 540, 1600, 1, null, 1); habla(GL.l10, T.l10, 540, 360, bL, 1e6, 1); if (t >= T.rotPlata) ponerGlobo(GL.rPlata, 540, 1600, ent(T.rotPlata), null, 2); }   // (r1) el 26 sigue hasta la voz
     if (pa === "P5") {
-      habla(GL.g11, T.g11, 235, 420, bG, 1e6, 1);
+      habla(GL.g11, T.g11, 800, 330, bG, 1e6, 1);
       // (r1) cada "¡El mío también!" arriba de SU clienta, con la cola a su cabeza, en tres alturas para no pisarse
-      MUDOS.forEach((g, i) => { const t0 = T.burbujas[i]; if (t >= t0) { FILA[i].raiz.updateMatrixWorld(true); const [hx, hy] = objPx(FILA[i].cabeza, V3(0, 0.32, 0)); ponerGlobo(g, hx, hy - 120 - (i % 3) * 100, ent(t0), [hx, hy], 2 + i); } });
+      // (r2) tres "¡El mío también!" de a uno (cada uno 0,3 s), arriba de SU clienta (la 1, 2 y 3 de la fila), con la cola a
+      // su cabeza; a la izquierda del globo de Graciela, sin pisarse
+      [1, 2, 3].forEach((f, i) => { const t0 = T.burbujas[i]; if (t >= t0 && t < t0 + 0.3) { FILA[f].raiz.updateMatrixWorld(true); const [hx, hy] = objPx(FILA[f].cabeza, V3(0, 0.32, 0)); ponerGlobo(MUDOS[i], cl(hx, 200, 360), hy - 150, ent(t0), [hx, hy], 2 + i); } });
     }
     if (pa === "Q2" && t >= T.rotTienda) ponerGlobo(GL.rTienda, 540, 215, ent(T.rotTienda), null, 1);
     if (pa === "Q2g") { if (t >= T.rotGift) ponerGlobo(GL.rGift, 540, 205, ent(T.rotGift), null, 1); off(GL.g13, T.g13, 540, 1770, 1e6, 2); }
     if (pa === "Q3b") habla(GL.l14, T.l14, 560, 1560, bL, 1e6, 1);
-    if (pa === "Q4") habla(GL.g11, T.g11b, 235, 420, bG, 1e6, 1);
+    if (pa === "Q4") habla(GL.g11, T.g11b, 800, 330, bG, 1e6, 1);
     if (pa === "Q4i") { off(GL.l15, T.l15, 540, 1730, 1e6, 2); if (t >= T.rotCada) ponerGlobo(GL.rCada, 540, 205, ent(T.rotCada), null, 1); }
   }
   renderer.render(scene, camera);
