@@ -73,7 +73,7 @@ distribuidora."**
 Rubén **Algenib** · Nico **Fenrir** · Darío **Schedar** · Héctor **Sadaltager** (filtro de teléfono) · el de la papelera
 **Iapetus** (filtro de teléfono / altavoz; no se ve; no es Schedar, que en `la-lista` era el proveedor y ahora es Darío) ·
 cartel: `assets/voice/narrador.wav` reusado. Se reusa con el MISMO audio en la parte 2: `01-nico` y `02-ruben` (Q4).
-16 tomas a generar, 78 palabras; con las reusadas se oyen 88 (más la del cartel).
+17 tomas a generar, 82 palabras; con las reusadas se oyen 92 (más la del cartel).
 
 | archivo | texto | quién · voz | uso |
 |---|---|---|---|
@@ -95,7 +95,7 @@ cartel: `assets/voice/narrador.wav` reusado. Se reusa con el MISMO audio en la p
 | 16-ruben | Quince empleados. Y nadie se tiene que acordar. | Rubén · Algenib | Q5 |
 | 17-ruben | Comentá reponer y te mando cómo funciona para tu distribuidora. | Rubén · Algenib | cierre |
 
-(01 y 02 se generan una vez y se usan dos veces; son 15 tomas nuevas más las 2 compartidas = 17 archivos.)
+(01 y 02 se generan una vez y se oyen dos veces.)
 
 ## Personajes
 - **Rubén = `ELENCO.ruben`** (NO `almacenero`): camisa navy arremangada, mate. P1 en el pasillo del depósito, mate en la

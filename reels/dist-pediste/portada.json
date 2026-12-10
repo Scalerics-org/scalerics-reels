@@ -1,0 +1,14 @@
+{
+ "t": 6.6,
+ "chica": "Lunes, 8 de la mañana.",
+ "grande": "¿Pediste?",
+ "sello": "DISTRIBUIDORAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "PROVISIONAL (guion): t y fondo_limpio a definir con el render. Cuadro limpio de P2: Rubén y Darío frente al hueco del rack, el rollo solo en el piso entre los dos, llenando la mitad de arriba (alternativa: el cenital del triángulo de dedos si las caras se leen)."
+}
