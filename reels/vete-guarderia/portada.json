@@ -1,0 +1,15 @@
+{
+ "t": 1.0,
+ "chica": "24 de diciembre.",
+ "grande": "¿Hasta cuándo?",
+ "sello": "VETERINARIAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "50%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "Fondo: cuadro limpio de P1 t=1,0 (LIMPIO=1, VER=cam:0.2,1.3,3.3,-0.45,0.55,-1.8,52: Walter con la bolsa, Simón y la pizarrita arriba del texto).",
+ "foco_x": "50%"
+}
