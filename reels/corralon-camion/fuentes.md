@@ -44,7 +44,7 @@ Gemini TTS (herramientas/voz.mjs): Gustavo Alnilam, Mónica Laomedeia, Pepe Algi
 - Freesound, CC0 1.0:
   - `sfx/calle-tramo.wav` (la calle de fondo en el galpón): "Small quiet street ambience", Oper8, https://freesound.org/people/Oper8/sounds/241135/
   - `sfx/stinger.wav` (la entrada del cartel): "Vibraphone Transition Music Cue", DanJFilms, https://freesound.org/people/DanJFilms/sounds/528980/
-  - `sfx/cero.mp3` (los dings): "[UI Sound] Approved" (de corralon-presupuesto, ver su fuentes.md)
+  - `sfx/cero.mp3` (los dings): "[UI Sound] Approved", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/
   - `sfx/vibra.wav` (los celulares que vibran): "Cell phone vibrate, on table hard surface", SpliceSound, https://freesound.org/people/SpliceSound/sounds/369839/
   - `sfx/pajaro.wav` (los pájaros de la mañana): "Bird Chirp", swiftoid, https://freesound.org/people/swiftoid/sounds/182507/
   - `sfx/papel.wav` (la hoja de reparto): "Paper slide", Kingofgamers_cz, https://freesound.org/people/Kingofgamers_cz/sounds/352914/

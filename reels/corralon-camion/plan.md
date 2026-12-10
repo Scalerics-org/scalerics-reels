@@ -1,6 +1,6 @@
 # corralon-camion · plan · CORRALONES, dolor + solución (3D real), ~47 s
 
-**De qué trata.** Martes, 9:40, la obra de Mónica (la de `corralon-presupuesto` y `corralon-cuenta`, que se está
+**De qué trata.** Martes, 10:05, la obra de Mónica (la de `corralon-presupuesto` y `corralon-cuenta`, que se está
 haciendo la casa): la hormigonera quieta, la lona de la arena vacía y Pepe (el peón de `corralon-cuenta`) sentado en un
 balde dado vuelta, abrazado a la pala. Mónica al celular: **"Gustavo, ¿y la arena? Tengo a Pepe abrazado a la pala."**
 En el mostrador de "Materiales Gustavo", Gustavo con el tubo: **"Salió a las ocho."** Le vibra el celular: Cacho, el

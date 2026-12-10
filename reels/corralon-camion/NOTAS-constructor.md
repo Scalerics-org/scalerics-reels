@@ -153,3 +153,28 @@ Informes: revision-arte-r1.md, revision-sonido-r1.md, revision-guion-r1.md.
 - `check --json`: 0 errores. Snapshots mirados: renders/snap/r1a (30 cuadros en todas las zonas tocadas), r1b, r1c.
 - Sin arreglar (bajos): sombras de las copas en el camino; P5 arranca 0,3 s con Mónica cortada a la izquierda mientras
   la cámara gira; Q1t 0,3 s con la tablet en blanco abajo; Mónica no se ve mandando la ubicación; Tito no se asoma en Q4.
+
+## Corrección ronda 2 · 46,97 s (parte 2 + cierre 24,2 s = 52 %; cierre 2,97 s)
+Informes: revision-arte-r2.md, revision-sonido-guion-r2.md.
+- Parte 1 de 21,11 → 20,15 s sin tocar las pausas de los remates: menos aire entre la primera línea y el mostrador
+  (p2 = fin(m1) + 0,03, g2 + 0,08), arranque de P3 (vibra + 0,32, c3 + 0,06), "Gustavo." → "Acá dice" (pausa 0,3 → 0,22),
+  "¿y la arena?" → "Tengo a Pepe" (0,2 → 0,15), g4 pegado a c3 (+0,07), P4 y P5 con menos aire, cola de P5 1,0 → 0,8.
+  El total queda en 46,97 porque la toma nueva de "Era este… eucalipto." es 0,58 s más larga (y q3 + 0,1 s para no pisar
+  "Suelto la pala.").
+- c16: toma 16b-g. Sin pistas, el STT oye "era este eucalipto" (la toma a se oía "será este"); pausa 0,44 → 0,25.
+- g19 con 0,17 s de cola después de "corralón" (cierre 2,97 s).
+- Cartel: "más tarde…" visible hasta que termina el narrador (sale a dur − 0,12; P2 = P1 + nar + 0,22; iris en P2 − 0,22).
+- Cama (música, motor y viento) −3 dB bajo "Sí. Después del eucalipto." por el altavoz.
+- Limitador 0,76 (pico −2,0 dBFS en la mezcla) y paso10.sh falla si el true peak pasa −2,0 dBTP.
+- Sin la paleada (nadie palea en cuadro) ni la birome de la firma (no se ve el trazo); whoosh y madera de Q5 más bajos.
+- fuentes.md: cero.mp3 = "[UI Sound] Approved", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/.
+  plan.md y gen.mjs sin "9:40".
+- Arte: el pin aparece en su lugar con un pop (no nace detrás del chip "10:38.") · Tito en Q5 con contraluz crema desde
+  atrás (el gorro navy se despega de la chapa) · arena que cae opaca, angosta arriba y abierta abajo · tapa del mango de la
+  pala de madera (no la rayita negra) · esperas de hierro más bajas (no asoman sobre la medianera) · Pepe más en cuadro en P4
+  y Q2m · "Ya no.": cámara más a la derecha, sin la losa negra de la tablet · el pin de la tablet cae desde menos alto
+  (no pisa "esperando…") · inserto "Entregado" con "Tu pedido salió · Llega 10:40" a 46 px y "Firma:" a 52 px.
+- Mezcla (MEDIR=1): −14,1 LUFS, pico −2,0 dBFS, mediana voz-resto +24,6 LU, tramos sin voz máx −32,2. medir.py marca dos
+  ventanas en +5,6 (32,0 s: la cola de "Suelto la pala." apagándose) y +5,3 (38,5 s: el arranque de "Gustavo, ¿no…"
+  cruzando el umbral); en ambas la voz hablando queda > 15 LU arriba un cuadro antes/después (mismo artefacto de la
+  ventana que en corralon-cuenta).
