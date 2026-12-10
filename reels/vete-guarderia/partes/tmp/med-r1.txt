@@ -1,0 +1,9 @@
+04-walter-e	1.03	oyó: ese está vacío
+04-walter-f	1.60	oyó: Y si está vacío
+04-walter-g	1.77	oyó: ese está vacío
+17-bruno-e	2.25	oyó: reservado
+17-bruno-f	2.34	oyó: reservado
+17-bruno-g	0.87	oyó: reservado
+18-ines-e	3.97	oyó: Comenta guardería y te mando cómo funciona para tu veterinaria
+18-ines-f	3.74	oyó: Comenta guardería y te mando cómo funciona para tu veterinaria
+18-ines-g	3.77	oyó: Comenta guardería y te mando cómo funciona para tu veterinaria

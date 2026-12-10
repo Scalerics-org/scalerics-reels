@@ -65,3 +65,66 @@ inserto del cuaderno (P2i 1,2 s) y el aire de Q1.
 - Cortes cuadro por cuadro (`cortes.sh c1`): revisados los cortes P1 → P2e (hojas c1-00..02), limpios. El resto quedó
   sin correr: el candado de Chrome lo tenía el render de corralon-camion (~25 min); correr `bash cortes.sh c2 < /dev/null`
   antes de la revisión de arte.
+
+## Ronda 1 de correcciones (revision-arte-r1, revision-sonido-r1, revision-guion-r1)
+DUR **48,7 s** (antes 52,7) · parte 1 0-22,12 · cartel 22,12-24,29 · parte 2 + cierre 24,29-48,73 = 24,4 s (**50,2 %**) ·
+cierre 3,2 s (i18 arranca sobre la cola del aullido, J-cut 0,2 s). Pausas intactas: "Viene." 0,62 s, la tiza ≥ 1,2 s.
+- **Arte (altos):**
+  - El pelo de Bruno ya no atraviesa el gorro: el pelo de arriba se esconde con el gorro puesto (`PELO_ARRIBA`); el
+    cono y el borde son un poco más grandes y la tapa de adentro es roja y de dos caras.
+  - El detalle de la tiza quedó limpio: Bruno más a la derecha, cámara nueva y sin cabeza en ese plano. El globo
+    "Reservado." apunta a la mano con la tiza.
+  - Simón queda adentro del canil 6 (al 0,72, echado y más atrás); el cartel impreso SIMÓN se lee.
+  - La reserva de Turismo es una tarjeta grande (84/64 px) debajo de la cabecera. Queda quieta 1,45 s antes de cortar.
+  - Coco ya no tapa la boca: más abajo y al costado, entre los brazos de Gerardo.
+  - El check-in muestra la foto de Simón (`FOTO.simon`), no la cara de Walter.
+- **Arte (medios y bajos):**
+  - Cuaderno: queda abierto (tapa a 0,9 π).
+  - Cuadro 0: cámara más alta y a la izquierda; se lee la pizarrita entera (RESERVADO · COCO · FIESTAS) y Simón
+    entra entero. La camita ahora es roja apagada y se ve.
+  - Contraplanos nuevos: Q1b (Bruno de frente, "Te mando el link.") y Q4b (Bruno de 3/4, "Avisó.").
+  - El tubo del teléfono se ve en la oreja de Bruno a las 21:30.
+  - Check-in más largo (1,6 s) y con 3 renglones grandes (60 px).
+  - Foto de la playa con la tela de la sombrilla en cuadro y anteojos de sol para Coco. La hora del audio ya no se
+    pisa con el texto.
+  - Cartel GUARDERÍA escondido donde quedaba cortado o debajo de un chip (P1, P2e, Q1, Q1b, Q3, Q4, C). El chip
+    "00:00." de los aullidos pasó a y 560.
+  - Rótulos a ≤ 1600 px ("6 de 6…" arriba).
+  - Toto con moño siempre, y en el cierre a la izquierda de Inés.
+  - Inés: ojos abiertos en "¿Y Coco?"; en el cierre señala la tarjeta con el índice.
+  - Sacado el brindis con el mate (la mano aparecía de golpe).
+  - Panel: las noches del 24 al 1 en 5 de 6 hasta que el 9 pasa a 0.
+  - Chip "Walter · 20 de diciembre." en el celular de Walter.
+  - Etiqueta del cuaderno cerrado que entra entera.
+- **Sonido:**
+  - Sacada la bolsa fantasma de Q4 (ahora suena la puerta cuando se asoma Inés).
+  - Tiza y borrado a -31/-32: el tramo mide -33 LUFS momentánea, antes -40.
+  - "Viene." +2 dB (b7: volume=2dB y voz +1); "¿Hasta cuándo?" y "Es de Coco." +0,5 dB.
+  - Limitador del bus a 0,8: pico -3,0 dBFS.
+  - Rótulo de la plata 1,75 s: "Canil 6 vacío: 9 noches × $ 900" / "$ 8.100 perdidos" / "y les dijimos que no a 3".
+  - Tomas nuevas: w4 = 04-walter-e (STT: "ese está vacío"); b17 = 17-bruno-g ("reservado");
+    i18 = 18-ines-f con atempo 1,15 (3,24 s; el tono pide "co-men-TÁ" aguda; el STT sigue normalizando a "Comenta",
+    hay que oírla).
+  - Para bajar la duración: w1 ×1,06, g8 ×1,07, g12 ×1,08 y b14 ×1,06.
+  - Medidas: -14,0 LUFS, pico -3,0 dBFS, máximo sin voz -31,8, voz sobre el resto: mínimo 13,8 LU.
+- **Guion:**
+  - Contador 1 → 2 → 3, uno por cada negativa visible: Walter se va, el teléfono, Lucía. Rótulo con "les… a 3".
+  - "Lista de espera: 2".
+  - Rocco pasó a Lupe.
+  - Cabecera del chat de las 00:00: "24 de diciembre".
+  - Puntos de "quedan pocos" en crema con borde navy, y "ene" sobre el 1.
+  - "Seña ✓" con mayúscula.
+  - Rótulo "El lugar que se libera / le llega a la lista de espera".
+  - fuentes.md con todos los SFX (puerta-abre y bsb-bolsa-piso incluidos).
+- **Portada:**
+  - `portada.json`: t 1,0 · chica "24 de diciembre." · grande "¿Hasta cuándo?" · sello VETERINARIAS · zoom 1,42,
+    foco 100 %, foco_x 52 %.
+  - Fondo limpio `portada-src/fondo-limpio.png` (LIMPIO=1, prev FULL=1 en t=1,0): Walter, la bolsa y la pizarrita
+    entera.
+  - `portada.png` regenerada y mirada achicada.
+- **Verificación:** `check --json` 0 errores. Pasada completa de snapshots cada 0,5 s (r1s) y prev de cada zona tocada
+  (r1a, r1b, r1c, r1fin), mirados cuadro por cuadro.
+- **Pendiente:**
+  - Oír "Comentá" (i18-f) y el "Ese" de w4.
+  - Los cortes cuadro por cuadro (`cortes.sh`) no se volvieron a correr.
+  - Toto está en el canil 1 durante los aullidos y en el mostrador en el cierre (el cierre es atemporal).
