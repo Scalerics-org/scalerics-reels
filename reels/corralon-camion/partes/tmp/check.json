@@ -1,0 +1,910 @@
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
+
+   ⚠ Runtime did not become render-ready within 3000ms — checking the current page state
+
+   ⚠ Runtime did not become render-ready within 3000ms — checking the current page state
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: craft 1/376
+[hyperframes] check: craft 2/376
+[hyperframes] check: craft 3/376
+[hyperframes] check: craft 4/376
+[hyperframes] check: craft 5/376
+[hyperframes] check: craft 6/376
+[hyperframes] check: craft 7/376
+[hyperframes] check: craft 8/376
+[hyperframes] check: craft 9/376
+[hyperframes] check: craft 10/376
+[hyperframes] check: craft 11/376
+[hyperframes] check: craft 12/376
+[hyperframes] check: craft 13/376
+[hyperframes] check: craft 14/376
+[hyperframes] check: craft 15/376
+[hyperframes] check: craft 16/376
+[hyperframes] check: craft 17/376
+[hyperframes] check: craft 18/376
+[hyperframes] check: craft 19/376
+[hyperframes] check: craft 20/376
+[hyperframes] check: craft 21/376
+[hyperframes] check: craft 22/376
+[hyperframes] check: craft 23/376
+[hyperframes] check: craft 24/376
+[hyperframes] check: craft 25/376
+[hyperframes] check: craft 26/376
+[hyperframes] check: craft 27/376
+[hyperframes] check: craft 28/376
+[hyperframes] check: craft 29/376
+[hyperframes] check: craft 30/376
+[hyperframes] check: craft 31/376
+[hyperframes] check: craft 32/376
+[hyperframes] check: craft 33/376
+[hyperframes] check: craft 34/376
+[hyperframes] check: craft 35/376
+[hyperframes] check: craft 36/376
+[hyperframes] check: craft 37/376
+[hyperframes] check: craft 38/376
+[hyperframes] check: craft 39/376
+[hyperframes] check: craft 40/376
+[hyperframes] check: craft 41/376
+[hyperframes] check: craft 42/376
+[hyperframes] check: craft 43/376
+[hyperframes] check: craft 44/376
+[hyperframes] check: craft 45/376
+[hyperframes] check: craft 46/376
+[hyperframes] check: craft 47/376
+[hyperframes] check: craft 48/376
+[hyperframes] check: craft 49/376
+[hyperframes] check: craft 50/376
+[hyperframes] check: craft 51/376
+[hyperframes] check: craft 52/376
+[hyperframes] check: craft 53/376
+[hyperframes] check: craft 54/376
+[hyperframes] check: craft 55/376
+[hyperframes] check: craft 56/376
+[hyperframes] check: craft 57/376
+[hyperframes] check: craft 58/376
+[hyperframes] check: craft 59/376
+[hyperframes] check: craft 60/376
+[hyperframes] check: craft 61/376
+[hyperframes] check: craft 62/376
+[hyperframes] check: craft 63/376
+[hyperframes] check: craft 64/376
+[hyperframes] check: craft 65/376
+[hyperframes] check: craft 66/376
+[hyperframes] check: craft 67/376
+[hyperframes] check: craft 68/376
+[hyperframes] check: craft 69/376
+[hyperframes] check: craft 70/376
+[hyperframes] check: craft 71/376
+[hyperframes] check: craft 72/376
+[hyperframes] check: craft 73/376
+[hyperframes] check: craft 74/376
+[hyperframes] check: craft 75/376
+[hyperframes] check: craft 76/376
+[hyperframes] check: craft 77/376
+[hyperframes] check: craft 78/376
+[hyperframes] check: craft 79/376
+[hyperframes] check: craft 80/376
+[hyperframes] check: craft 81/376
+[hyperframes] check: craft 82/376
+[hyperframes] check: craft 83/376
+[hyperframes] check: craft 84/376
+[hyperframes] check: craft 85/376
+[hyperframes] check: craft 86/376
+[hyperframes] check: craft 87/376
+[hyperframes] check: craft 88/376
+[hyperframes] check: craft 89/376
+[hyperframes] check: craft 90/376
+[hyperframes] check: craft 91/376
+[hyperframes] check: craft 92/376
+[hyperframes] check: craft 93/376
+[hyperframes] check: craft 94/376
+[hyperframes] check: craft 95/376
+[hyperframes] check: craft 96/376
+[hyperframes] check: craft 97/376
+[hyperframes] check: craft 98/376
+[hyperframes] check: craft 99/376
+[hyperframes] check: craft 100/376
+[hyperframes] check: craft 101/376
+[hyperframes] check: craft 102/376
+[hyperframes] check: craft 103/376
+[hyperframes] check: craft 104/376
+[hyperframes] check: craft 105/376
+[hyperframes] check: craft 106/376
+[hyperframes] check: craft 107/376
+[hyperframes] check: craft 108/376
+[hyperframes] check: craft 109/376
+[hyperframes] check: craft 110/376
+[hyperframes] check: craft 111/376
+[hyperframes] check: craft 112/376
+[hyperframes] check: craft 113/376
+[hyperframes] check: craft 114/376
+[hyperframes] check: craft 115/376
+[hyperframes] check: craft 116/376
+[hyperframes] check: craft 117/376
+[hyperframes] check: craft 118/376
+[hyperframes] check: craft 119/376
+[hyperframes] check: craft 120/376
+[hyperframes] check: craft 121/376
+[hyperframes] check: craft 122/376
+[hyperframes] check: craft 123/376
+[hyperframes] check: craft 124/376
+[hyperframes] check: craft 125/376
+[hyperframes] check: craft 126/376
+[hyperframes] check: craft 127/376
+[hyperframes] check: craft 128/376
+[hyperframes] check: craft 129/376
+[hyperframes] check: craft 130/376
+[hyperframes] check: craft 131/376
+[hyperframes] check: craft 132/376
+[hyperframes] check: craft 133/376
+[hyperframes] check: craft 134/376
+[hyperframes] check: craft 135/376
+[hyperframes] check: craft 136/376
+[hyperframes] check: craft 137/376
+[hyperframes] check: craft 138/376
+[hyperframes] check: craft 139/376
+[hyperframes] check: craft 140/376
+[hyperframes] check: craft 141/376
+[hyperframes] check: craft 142/376
+[hyperframes] check: craft 143/376
+[hyperframes] check: craft 144/376
+[hyperframes] check: craft 145/376
+[hyperframes] check: craft 146/376
+[hyperframes] check: craft 147/376
+[hyperframes] check: craft 148/376
+[hyperframes] check: craft 149/376
+[hyperframes] check: craft 150/376
+[hyperframes] check: craft 151/376
+[hyperframes] check: craft 152/376
+[hyperframes] check: craft 153/376
+[hyperframes] check: craft 154/376
+[hyperframes] check: craft 155/376
+[hyperframes] check: craft 156/376
+[hyperframes] check: craft 157/376
+[hyperframes] check: craft 158/376
+[hyperframes] check: craft 159/376
+[hyperframes] check: craft 160/376
+[hyperframes] check: craft 161/376
+[hyperframes] check: craft 162/376
+[hyperframes] check: craft 163/376
+[hyperframes] check: craft 164/376
+[hyperframes] check: craft 165/376
+[hyperframes] check: craft 166/376
+[hyperframes] check: craft 167/376
+[hyperframes] check: craft 168/376
+[hyperframes] check: craft 169/376
+[hyperframes] check: craft 170/376
+[hyperframes] check: craft 171/376
+[hyperframes] check: craft 172/376
+[hyperframes] check: craft 173/376
+[hyperframes] check: craft 174/376
+[hyperframes] check: craft 175/376
+[hyperframes] check: craft 176/376
+[hyperframes] check: craft 177/376
+[hyperframes] check: craft 178/376
+[hyperframes] check: craft 179/376
+[hyperframes] check: craft 180/376
+[hyperframes] check: craft 181/376
+[hyperframes] check: craft 182/376
+[hyperframes] check: craft 183/376
+[hyperframes] check: craft 184/376
+[hyperframes] check: craft 185/376
+[hyperframes] check: craft 186/376
+[hyperframes] check: craft 187/376
+[hyperframes] check: craft 188/376
+[hyperframes] check: craft 189/376
+[hyperframes] check: craft 190/376
+[hyperframes] check: craft 191/376
+[hyperframes] check: craft 192/376
+[hyperframes] check: craft 193/376
+[hyperframes] check: craft 194/376
+[hyperframes] check: craft 195/376
+[hyperframes] check: craft 196/376
+[hyperframes] check: craft 197/376
+[hyperframes] check: craft 198/376
+[hyperframes] check: craft 199/376
+[hyperframes] check: craft 200/376
+[hyperframes] check: craft 201/376
+[hyperframes] check: craft 202/376
+[hyperframes] check: craft 203/376
+[hyperframes] check: craft 204/376
+[hyperframes] check: craft 205/376
+[hyperframes] check: craft 206/376
+[hyperframes] check: craft 207/376
+[hyperframes] check: craft 208/376
+[hyperframes] check: craft 209/376
+[hyperframes] check: craft 210/376
+[hyperframes] check: craft 211/376
+[hyperframes] check: craft 212/376
+[hyperframes] check: craft 213/376
+[hyperframes] check: craft 214/376
+[hyperframes] check: craft 215/376
+[hyperframes] check: craft 216/376
+[hyperframes] check: craft 217/376
+[hyperframes] check: craft 218/376
+[hyperframes] check: craft 219/376
+[hyperframes] check: craft 220/376
+[hyperframes] check: craft 221/376
+[hyperframes] check: craft 222/376
+[hyperframes] check: craft 223/376
+[hyperframes] check: craft 224/376
+[hyperframes] check: craft 225/376
+[hyperframes] check: craft 226/376
+[hyperframes] check: craft 227/376
+[hyperframes] check: craft 228/376
+[hyperframes] check: craft 229/376
+[hyperframes] check: craft 230/376
+[hyperframes] check: craft 231/376
+[hyperframes] check: craft 232/376
+[hyperframes] check: craft 233/376
+[hyperframes] check: craft 234/376
+[hyperframes] check: craft 235/376
+[hyperframes] check: craft 236/376
+[hyperframes] check: craft 237/376
+[hyperframes] check: craft 238/376
+[hyperframes] check: craft 239/376
+[hyperframes] check: craft 240/376
+[hyperframes] check: craft 241/376
+[hyperframes] check: craft 242/376
+[hyperframes] check: craft 243/376
+[hyperframes] check: craft 244/376
+[hyperframes] check: craft 245/376
+[hyperframes] check: craft 246/376
+[hyperframes] check: craft 247/376
+[hyperframes] check: craft 248/376
+[hyperframes] check: craft 249/376
+[hyperframes] check: craft 250/376
+[hyperframes] check: craft 251/376
+[hyperframes] check: craft 252/376
+[hyperframes] check: craft 253/376
+[hyperframes] check: craft 254/376
+[hyperframes] check: craft 255/376
+[hyperframes] check: craft 256/376
+[hyperframes] check: craft 257/376
+[hyperframes] check: craft 258/376
+[hyperframes] check: craft 259/376
+[hyperframes] check: craft 260/376
+[hyperframes] check: craft 261/376
+[hyperframes] check: craft 262/376
+[hyperframes] check: craft 263/376
+[hyperframes] check: craft 264/376
+[hyperframes] check: craft 265/376
+[hyperframes] check: craft 266/376
+[hyperframes] check: craft 267/376
+[hyperframes] check: craft 268/376
+[hyperframes] check: craft 269/376
+[hyperframes] check: craft 270/376
+[hyperframes] check: craft 271/376
+[hyperframes] check: craft 272/376
+[hyperframes] check: craft 273/376
+[hyperframes] check: craft 274/376
+[hyperframes] check: craft 275/376
+[hyperframes] check: craft 276/376
+[hyperframes] check: craft 277/376
+[hyperframes] check: craft 278/376
+[hyperframes] check: craft 279/376
+[hyperframes] check: craft 280/376
+[hyperframes] check: craft 281/376
+[hyperframes] check: craft 282/376
+[hyperframes] check: craft 283/376
+[hyperframes] check: craft 284/376
+[hyperframes] check: craft 285/376
+[hyperframes] check: craft 286/376
+[hyperframes] check: craft 287/376
+[hyperframes] check: craft 288/376
+[hyperframes] check: craft 289/376
+[hyperframes] check: craft 290/376
+[hyperframes] check: craft 291/376
+[hyperframes] check: craft 292/376
+[hyperframes] check: craft 293/376
+[hyperframes] check: craft 294/376
+[hyperframes] check: craft 295/376
+[hyperframes] check: craft 296/376
+[hyperframes] check: craft 297/376
+[hyperframes] check: craft 298/376
+[hyperframes] check: craft 299/376
+[hyperframes] check: craft 300/376
+[hyperframes] check: craft 301/376
+[hyperframes] check: craft 302/376
+[hyperframes] check: craft 303/376
+[hyperframes] check: craft 304/376
+[hyperframes] check: craft 305/376
+[hyperframes] check: craft 306/376
+[hyperframes] check: craft 307/376
+[hyperframes] check: craft 308/376
+[hyperframes] check: craft 309/376
+[hyperframes] check: craft 310/376
+[hyperframes] check: craft 311/376
+[hyperframes] check: craft 312/376
+[hyperframes] check: craft 313/376
+[hyperframes] check: craft 314/376
+[hyperframes] check: craft 315/376
+[hyperframes] check: craft 316/376
+[hyperframes] check: craft 317/376
+[hyperframes] check: craft 318/376
+[hyperframes] check: craft 319/376
+[hyperframes] check: craft 320/376
+[hyperframes] check: craft 321/376
+[hyperframes] check: craft 322/376
+[hyperframes] check: craft 323/376
+[hyperframes] check: craft 324/376
+[hyperframes] check: craft 325/376
+[hyperframes] check: craft 326/376
+[hyperframes] check: craft 327/376
+[hyperframes] check: craft 328/376
+[hyperframes] check: craft 329/376
+[hyperframes] check: craft 330/376
+[hyperframes] check: craft 331/376
+[hyperframes] check: craft 332/376
+[hyperframes] check: craft 333/376
+[hyperframes] check: craft 334/376
+[hyperframes] check: craft 335/376
+[hyperframes] check: craft 336/376
+[hyperframes] check: craft 337/376
+[hyperframes] check: craft 338/376
+[hyperframes] check: craft 339/376
+[hyperframes] check: craft 340/376
+[hyperframes] check: craft 341/376
+[hyperframes] check: craft 342/376
+[hyperframes] check: craft 343/376
+[hyperframes] check: craft 344/376
+[hyperframes] check: craft 345/376
+[hyperframes] check: craft 346/376
+[hyperframes] check: craft 347/376
+[hyperframes] check: craft 348/376
+[hyperframes] check: craft 349/376
+[hyperframes] check: craft 350/376
+[hyperframes] check: craft 351/376
+[hyperframes] check: craft 352/376
+[hyperframes] check: craft 353/376
+[hyperframes] check: craft 354/376
+[hyperframes] check: craft 355/376
+[hyperframes] check: craft 356/376
+[hyperframes] check: craft 357/376
+[hyperframes] check: craft 358/376
+[hyperframes] check: craft 359/376
+[hyperframes] check: craft 360/376
+[hyperframes] check: craft 361/376
+[hyperframes] check: craft 362/376
+[hyperframes] check: craft 363/376
+[hyperframes] check: craft 364/376
+[hyperframes] check: craft 365/376
+[hyperframes] check: craft 366/376
+[hyperframes] check: craft 367/376
+[hyperframes] check: craft 368/376
+[hyperframes] check: craft 369/376
+[hyperframes] check: craft 370/376
+[hyperframes] check: craft 371/376
+[hyperframes] check: craft 372/376
+[hyperframes] check: craft 373/376
+[hyperframes] check: craft 374/376
+[hyperframes] check: craft 375/376
+[hyperframes] check: craft 376/376
+[hyperframes] check: overlap 1/23
+[hyperframes] check: overlap 2/23
+[hyperframes] check: overlap 3/23
+[hyperframes] check: overlap 4/23
+[hyperframes] check: overlap 5/23
+[hyperframes] check: overlap 6/23
+[hyperframes] check: overlap 7/23
+[hyperframes] check: overlap 8/23
+[hyperframes] check: overlap 9/23
+[hyperframes] check: overlap 10/23
+[hyperframes] check: overlap 11/23
+[hyperframes] check: overlap 12/23
+[hyperframes] check: overlap 13/23
+[hyperframes] check: overlap 14/23
+[hyperframes] check: overlap 15/23
+[hyperframes] check: overlap 16/23
+[hyperframes] check: overlap 17/23
+[hyperframes] check: overlap 18/23
+[hyperframes] check: overlap 19/23
+[hyperframes] check: overlap 20/23
+[hyperframes] check: overlap 21/23
+[hyperframes] check: overlap 22/23
+[hyperframes] check: overlap 23/23
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"capa3d\"> is a timeline element that contains nested <canvas id=\"tres\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#capa3d",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/scalerics-reels/reels/corralon-camion/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"capa3d\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 11
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "[.WebGL-0x24440019ba00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "46.9667",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:38169/"
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "[.WebGL-0x24440019ba00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "46.9667",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:38169/"
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "[.WebGL-0x24440019ba00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "46.9667",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:38169/"
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "[.WebGL-0x24440019ba00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "46.9667",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:38169/"
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 2,
+    "findings": [
+      {
+        "code": "canvas_content_at_edge",
+        "severity": "warning",
+        "time": 2.609,
+        "selector": "#tres",
+        "message": "Canvas content touches the frame edge (left, right, top).",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#root",
+        "fixHint": "Keep drawn text inside the visible part of the canvas, or mark intentional full-bleed art with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "dataAttributes": {
+          "data-engine": "three.js r170"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 2.609,
+        "lastSeen": 44.357,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.609,
+          13.046,
+          18.265,
+          23.483,
+          28.702,
+          33.92,
+          39.139,
+          44.357
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 2.609,
+        "selector": "#precarga",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -9999,
+          "top": 0,
+          "right": -9712.75,
+          "bottom": 50,
+          "width": 286.25,
+          "height": 50
+        },
+        "containerSelector": "#root",
+        "text": "CORRALONES",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 9999
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -9999,
+          "y": 0,
+          "width": 286.25,
+          "height": 50
+        },
+        "firstSeen": 2.609,
+        "lastSeen": 44.357,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.609,
+          7.828,
+          13.046,
+          18.265,
+          23.483,
+          28.702,
+          33.92,
+          39.139,
+          44.357
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 2.609,
+        "selector": "#precarga2",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -9999,
+          "top": 0,
+          "right": -9831.62,
+          "bottom": 50,
+          "width": 167.38,
+          "height": 50
+        },
+        "containerSelector": "#root",
+        "text": "Pepe 20.800",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 9999
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -9999,
+          "y": 0,
+          "width": 167.38,
+          "height": 50
+        },
+        "firstSeen": 2.609,
+        "lastSeen": 44.357,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.609,
+          7.828,
+          13.046,
+          18.265,
+          23.483,
+          28.702,
+          33.92,
+          39.139,
+          44.357
+        ]
+      }
+    ],
+    "duration": 46.9667,
+    "samples": [
+      2.609,
+      7.828,
+      13.046,
+      18.265,
+      23.483,
+      28.702,
+      33.92,
+      39.139,
+      44.357
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.609,
+      13.046,
+      23.483,
+      33.92,
+      44.357
+    ],
+    "checked": 7,
+    "passed": 7
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 9.74 s (3.62–13.37 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 3.622,
+        "seconds": 9.744,
+        "floorSeconds": 3,
+        "until": 13.366
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.00 s (13.62–17.61 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 13.615,
+        "seconds": 3.998,
+        "floorSeconds": 3,
+        "until": 17.613
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"d e r e p a r t o\" (9 words) is on screen 1.90 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "d e r e p a r t o",
+        "selector": "span.linea.b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cartel.html",
+        "bbox": {
+          "x": 200.77,
+          "y": 810.01,
+          "width": 155.32999999999996,
+          "height": 149.36
+        },
+        "time": 20.837,
+        "words": 9,
+        "seconds": 1.897,
+        "floorSeconds": 2.4
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"m á s t a r d e …\" (8 words) is on screen 1.03 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "text": "m á s t a r d e …",
+        "selector": "span.linea.c",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cartel.html",
+        "bbox": {
+          "x": 163.39,
+          "y": 941.26,
+          "width": 210.79000000000002,
+          "height": 166.19000000000005
+        },
+        "time": 21.704,
+        "words": 8,
+        "seconds": 1.03,
+        "floorSeconds": 2.175
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.50 s (22.98–26.48 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 22.984,
+        "seconds": 3.497,
+        "floorSeconds": 3,
+        "until": 26.481
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.12 s (28.86–31.98 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 28.855,
+        "seconds": 3.122,
+        "floorSeconds": 3,
+        "until": 31.977
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.87 s (38.97–42.84 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 38.972,
+        "seconds": 3.873,
+        "floorSeconds": 3,
+        "until": 42.845
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 376
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "2f5938b4-d35c-4dab-952b-0fb20cc53ca3",
+    "revision": null,
+    "report": "/home/user/scalerics-reels/reels/corralon-camion/.hyperframes/artifacts/checks/2f5938b4-d35c-4dab-952b-0fb20cc53ca3.json",
+    "attribution": "inputs-changed"
+  },
+  "_meta": {
+    "version": "0.8.206",
+    "latestVersion": "0.10.29",
+    "updateAvailable": true
+  }
+}

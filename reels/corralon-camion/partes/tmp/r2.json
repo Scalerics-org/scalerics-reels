@@ -1,0 +1,1 @@
+[["alimiter=limit=0.76:attack=3", "alimiter=limit=0.74:attack=3"], ["s(\"sfx/vibra.wav\", T.g13 + LEN.g13 - 0.1, 0, { techo: -44, dur: 0.35, fin: 0.1 });   // M\u00f3nica manda la ubicaci\u00f3n\n", ""]]

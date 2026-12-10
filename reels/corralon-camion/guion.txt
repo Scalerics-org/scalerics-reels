@@ -1,0 +1,43 @@
+[sin narrador Orus: el chiste va en burbujas (remate: "Son todos eucaliptos." y el remate del remate: la arena llegó "Al de al lado." y Tito la agradece), la hoja de reparto escrita a mano con "después del eucalipto" y la fila de eucaliptos; la solución va en la interfaz recreada (la entrega con la ubicación del cliente en la tablet, la hoja de ruta en el celular del chofer, el aviso "Tu pedido salió · Llega 10:40" con el camión en el mapa, la entrega con foto y firma, el panel "Entregas de hoy"); voces por archivo en partes/*.txt (ver partes/lineas.tsv) · duración estimada ~47,0 s · parte 1 0-19,6 · cartel 19,6-21,8 · parte 2 21,8-43,6 · cierre 43,6-47,0 (parte 2 + cierre = 25,2 s, 54 %) · los segundos entre corchetes son estimados: los reales salen de las tomas]
+[parte 1 · el problema · martes de mañana]
+[0-4,0 · P1 · cuadro 0: "CORRALONES" gigante arriba y el chip "Martes, 10:05." · la obra de Mónica (cimientos, primeras hiladas, la hormigonera quieta, una lona estirada donde tendría que estar la arena, vacía) · Pepe (casco crema, camisa navy de trabajo) sentado en un balde dado vuelta, ABRAZADO A LA PALA, la mejilla en el mango · Mónica con el casco en la mano y el celular al oído · push-in lento a Pepe]
+MÓNICA (0,15): Gustavo, ¿y la arena? Tengo a Pepe abrazado a la pala.
+[4,0-5,6 · P2 · el mostrador de Materiales Gustavo · Gustavo con el tubo del teléfono de pared en la oreja]
+GUSTAVO (4,10): Salió a las ocho.
+[le vibra el celular en la otra mano: "Cacho" · whoosh: la cámara entra al celular y sale por el parabrisas del camión]
+[5,6-12,4 · P3 · la cabina del camión volcador navy "MATERIALES GUSTAVO", parado en un camino de balasto · Cacho (chofer ~55, bigote canoso, gorra navy) lee la hoja de reparto sujeta al parasol: "REPARTO · MARTES · 1. Mónica · arena 3 m³ · camino viejo, después del eucalipto" (subrayado dos veces) · rótulo "La dirección: en un papel"]
+CACHO (5,70): Gustavo. Acá dice: después del eucalipto.
+GUSTAVO (por el altavoz, 8,20): Sí. Después del eucalipto.
+[grúa: la cámara sale por el parabrisas y sube: el camión en el medio del camino y una fila de eucaliptos idénticos a los dos lados, hasta el horizonte · viento en las hojas · baja al primer plano de Cacho]
+CACHO (11,00): Son todos eucaliptos.
+[12,4-13,0 · pausa · Cacho mirando los árboles · solo el viento y el motor en ralentí]
+[13,0-16,8 · P4 · chip "10:30." · la obra de Mónica · Pepe sigue abrazado a la pala · Mónica al celular]
+MÓNICA (13,10): Gustavo, llegó la arena.
+GUSTAVO (por el teléfono, 14,80): ¿Viste?
+[Mónica sube en puntas de pie y mira por arriba de la medianera]
+MÓNICA (15,70): Al de al lado.
+[16,8-19,6 · P5 · remate del remate · la cámara cruza la medianera: en la obra de Tito, una montaña de arena ocre recién descargada, el peón de Tito paleando a la hormigonera que gira, el camión navy yéndose al fondo · Tito, con la pala llena, saluda]
+TITO (16,90): ¡Gracias, Gustavo!
+[rótulos (rojo apagado, guía a la arena): "Arena al vecino: $ 7.200" · "Segundo viaje: 2 horas de camión, sin cobrar" · "Pepe: desde las 8 con la pala" · el camión vuelve a salir cargado · stinger (19,40)]
+NARRADOR (19,70): Un sistema de reparto más tarde.
+[cartel · 19,6-21,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema de reparto" / "más tarde…" (nunca "Scalerics") · toma nueva de Rasalgethi]
+[parte 2 · la solución]
+[21,8-27,0 · Q1 · chip "Lunes, 18:00." · el mostrador · Mónica encarga la arena para el martes · Gustavo con la tablet en su atril: "Nueva entrega · Obra Casa Mónica · Arena gruesa 3 m³ · Ubicación: esperando…"]
+GUSTAVO (22,00): ¿Dirección?
+MÓNICA (23,10): Después del eucalipto.
+[Gustavo levanta una ceja]
+GUSTAVO (24,80): Mandame la ubicación.
+[Mónica toca su celular · ding: el pin verde cae en el mapa de la tablet, justo en su terreno · la tarjeta se llena: "Contacto: Mónica · Recibe: Pepe · Franja: 10:00 a 11:00 · Ubicación ✓" → "Entrega agendada ✓" · rótulo "Cada entrega con ubicación, contacto y franja"]
+[27,0-31,6 · Q2 · chip "Martes, 8:00." · el camión cargado sale del patio · el celular de Cacho en el soporte: "Hoja de ruta · Martes · 1 Casa Mónica 10:40 · 2 Rulo 11:30 · 3 …" con la línea del recorrido en el mapa · toca "Salgo" · el pin pasa al celular de Mónica, en su obra: "Materiales Gustavo · Tu pedido salió · Arena gruesa 3 m³ · Llega 10:40" con el camioncito moviéndose en el mapa · rótulo "Al cliente le avisa solo: sale y a qué hora llega"]
+MÓNICA (29,40): Pepe: diez y cuarenta.
+PEPE (30,60): Suelto la pala.
+[Pepe apoya la pala contra la pared y se estira]
+[31,6-35,0 · Q3 · chip "10:38." · el camino viejo, el plano de la grúa ahora bajando · un pin verde flota sobre UN eucalipto, el de la entrada de lo de Mónica · el camión dobla ahí · primer plano de Cacho mirando el árbol · rótulo "El chofer va al pin, no al eucalipto"]
+CACHO (33,00): Era este eucalipto.
+[35,0-38,8 · Q4 · chip "10:41." · la obra de Mónica · la batea se inclina y la arena cae sobre la lona · Pepe firma con el dedo en el celular de Cacho · flash de la foto · el celular de Mónica: "Entregado 10:41 · Recibió: Pepe" con la foto ✓ · Tito se asoma por la medianera con la pala vacía y vuelve a bajar · rótulo "Foto y firma de cada entrega"]
+[38,8-43,6 · Q5 · el mostrador · Tito con los codos en el mostrador · el teléfono de pared callado]
+TITO (39,00): Gustavo, ¿no se te pierde otra arena?
+GUSTAVO (41,10): Ya no. Mandame la ubicación.
+[inserto del monitor: "Entregas de hoy · Martes" · 9 entregas con ✓ · "9 de 9 a la primera" (verde) · "Segundos viajes: 0" · rótulo "Todas las entregas del día, a la vista"]
+[cierre · 43,6-47,0 · Gustavo a cámara atrás del mostrador, la tablet con el mapa y el pin · tarjeta "Comentá" / "REPARTO" (en el recuadro verde) / "y te mando cómo funciona para tu corralón" · línea chica "Reparto a obra con ubicación, aviso al cliente y foto de la entrega · scalerics.com"]
+GUSTAVO (43,75): Comentá REPARTO y te mando cómo funciona para tu corralón.
