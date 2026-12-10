@@ -295,7 +295,7 @@ function crearPala() {
   const hoja = caja(0.24, 0.3, 0.025, M.pala, 0, 0.15, 0, 0.03); hoja.scale.set(1, 1, 1); g.add(hoja);
   g.add(mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.12, 10), M.pala, 0, 0.34, 0));
   g.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.0, 10), M.madera, 0, 0.88, 0));
-  g.add(caja(0.15, 0.035, 0.035, M.navy, 0, 1.4, 0, 0.012));
+  g.add(caja(0.15, 0.035, 0.035, M.madera, 0, 1.4, 0, 0.012));   // (r2) la tapa del mango de madera (no una rayita negra)
   return sombras(g);
 }
 // ---- el balde (dado vuelta es el asiento de Pepe) ----
@@ -385,7 +385,7 @@ function crearCamionVolcador() {
   const base = caja(B.w - 0.14, 0.38, BL - 0.14, M.arenaO, 0, B.y + 0.28, bz, 0.03); bat.add(base);
   g.userData.piv = piv; g.userData.carga = [carga, base]; g.userData.compuerta = comp;
   // el chorro de arena que cae de la batea (cilindro ocre; se estira en renderAt)
-  const chorro = mesh(new THREE.CylinderGeometry(0.55, 0.85, 1, 7, 3, true), M.arenaO, 0, 0, 0); chorro.scale.z = 0.35; chorro.material = mat(0xd9bb7c, 0.95, { flatShading: true, side: THREE.DoubleSide, transparent: true, opacity: 0.92 }); chorro.visible = false; g.add(chorro); g.userData.chorro = chorro;
+  const chorro = mesh(new THREE.CylinderGeometry(0.35, 0.85, 1, 7, 3, true), M.arenaO, 0, 0, 0); chorro.scale.z = 0.35; chorro.material = mat(0xd9bb7c, 0.95, { flatShading: true, side: THREE.DoubleSide }); /* (r2) opaca */ chorro.visible = false; g.add(chorro); g.userData.chorro = chorro;
   return sombras(g);
 }
 // carga 0..1 (1 llena) e inclinación 0..1 de la batea
@@ -454,7 +454,7 @@ function muro(grupo, w, h, x, z, ry = 0, y0 = 0.0, tex = ladMurT, rw = 0.5, rh =
   const viga = (w, d, x, z) => g.add(caja(w, 0.2, d, M.hormigon, x, 0.1, z, 0.01));
   viga(7.3, 0.28, XO - 0.4, -3.3); viga(0.28, 6.6, XO - 4.0, 0.0);
   muro(g, 7.2, 1.15, XO - 0.4, -3.3, 0, 0.2); muro(g, 4.0, 0.62, XO - 4.0, -1.3, Math.PI / 2, 0.2);
-  for (const [x, z] of [[XO - 4.0, -3.3], [XO - 4.0, 2.6], [XO + 3.0, -3.3]]) for (const d of [-0.05, 0.05]) { const e = cil(0.012, 0.012, 1.8, M.navy3, 6); e.position.set(x + d, 0.9, z + d); g.add(e); }
+  for (const [x, z] of [[XO - 4.0, -3.3], [XO - 4.0, 2.6], [XO + 3.0, -3.3]]) for (const d of [-0.05, 0.05]) { const e = cil(0.012, 0.012, 1.0, M.navy3, 6); /* (r2) más bajas */ e.position.set(x + d, 0.5, z + d); g.add(e); }
   // la medianera de bloques grises (con el revoque sin hacer) entre las dos obras
   muro(g, MED.z1 - MED.z0, MED.alto, MED.x, (MED.z0 + MED.z1) / 2, Math.PI / 2, 0, bloqT, 0.8, 0.4, M.bloque);
   g.add(caja(0.24, 0.06, MED.z1 - MED.z0 + 0.04, M.hormigon, MED.x, MED.alto + 0.03, (MED.z0 + MED.z1) / 2, 0.01));
@@ -587,7 +587,7 @@ const tito = crearPersonaje({ nombre: "Tito", piel: PIEL.morena, pelo: 0xb9b6b0,
   campera: { color: MARCA.cr, cuello: MARCA.navy3, cierre: 0xb4b2a3, abierta: false },
   pantalon: 0x5a5550, zapatos: 0x3b2a20, panza: 1.05, nariz: 0.066, mejillas: 0xa8604a, alto: 0.97,
   dedos: true, parpadeoCada: 999, parpadeosExtra: [] });   // (r2) sin parpadeos: caían en sus sílabas
-gorro(tito, C.navy3);
+{ const gt = gorro(tito, C.navy3); const ar = mesh(new THREE.TorusGeometry(R0 * 1.115, 0.018, 8, 40), mat(C.cr, 0.8), 0, 0.085, 0); ar.rotation.x = Math.PI / 2; gt.add(ar); }   // (r2) borde crema en el gorro: se despega de la chapa navy
 { const mp = mat(0xc9c6bd, 0.95); for (const [x, y, z, s] of [[0.11, 0.24, 0.225, 0.05], [-0.07, 0.1, 0.245, 0.04], [0.05, -0.02, 0.25, 0.035], [-0.15, 0.3, 0.18, 0.03]]) { const d = mesh(new THREE.SphereGeometry(1, 12, 8), mp, x, y, z); d.scale.set(s, s * 0.75, 0.012); d.lookAt(d.position.clone().multiplyScalar(3)); d.scale.set(s, s * 0.75, 0.012); tito.cuerpo.add(d); } }
 // Mónica (nueva, ELENCO.monica en assets/personajes.js): ~40, castaño oscuro en coleta alta, campera crema con cuello navy
 const monica = crearPersonaje({ ...ELENCO.monica, dedos: true, parpadeoCada: 999, parpadeosExtra: parp(T.p4 + 1.0, T.q2m + 0.75) });
@@ -829,7 +829,7 @@ function camioncito(x, cx, cy, s, dir = 1) {
 // el pin dibujado (gota verde con el punto crema y borde navy); caer 0..1 (cae desde arriba con rebote)
 function pinDib(x, px, py, R, caer = 1) {
   if (caer <= 0) return;
-  const dy = (1 - bk(caer)) * -R * 5;
+  const dy = (1 - bk(caer)) * -R * 2.2;
   x.save(); x.translate(px, py + dy);
   x.fillStyle = "rgba(11,18,32,0.25)"; x.beginPath(); x.ellipse(0, -dy, R * 0.6 * caer, R * 0.22 * caer, 0, 0, 7); x.fill();
   x.fillStyle = "#0b1220"; x.beginPath(); x.arc(0, -R * 1.35, R * 1.12, Math.PI * 0.82, Math.PI * 0.18); x.lineTo(0, R * 0.12); x.closePath(); x.fill();
@@ -939,7 +939,7 @@ function dibujarEntregado(x, W, H, { llega = 1 }) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H);
   // el aviso de antes, arriba y chico
   x.fillStyle = "#ffffff"; x.strokeStyle = "#b4b2a3"; x.lineWidth = 4; x.beginPath(); x.roundRect(26, 214, W - 52, 110, [8, 26, 26, 26]); x.fill(); x.stroke();
-  x.fillStyle = "#3a4256"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(800, 42); x.fillText("Tu pedido salió · Llega 10:40", 50, 270);
+  x.fillStyle = "#3a4256"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(800, 46); x.fillText("Tu pedido salió · Llega 10:40", 46, 270);
   fecha(x, W, 350, "HOY 10:41");
   const dy = (1 - eo(Math.min(1, llega))) * 60, X = 26, Y = 436 + dy, w = W - 52;
   x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(X, Y, w, 800, [8, 34, 34, 34]); x.fill(); x.stroke();
@@ -947,7 +947,7 @@ function dibujarEntregado(x, W, H, { llega = 1 }) {
   x.fillStyle = "#0b1220"; x.font = F(900, 58); x.fillText("Entregado 10:41", X + 44, Y + 70); tilde(x, X + w - 76, Y + 70, 50, "#0b1220", 13);
   x.save(); x.beginPath(); x.roundRect(X + 20, Y + 136, w - 40, 380, 20); x.clip(); x.drawImage(AVATAR.foto, X + 20, Y + 136, w - 40, (w - 40) * 0.75); x.restore();
   x.fillStyle = "#0b1220"; x.font = F(900, 56); x.fillText("Recibió: Pepe", X + 30, Y + 576);
-  x.fillStyle = "#3a4256"; x.font = F(800, 44); x.fillText("Firma:", X + 30, Y + 680);
+  x.fillStyle = "#3a4256"; x.font = F(800, 52); x.fillText("Firma:", X + 30, Y + 680);
   x.strokeStyle = "#c9c6bb"; x.lineWidth = 4; x.beginPath(); x.moveTo(X + 190, Y + 730); x.lineTo(X + w - 40, Y + 730); x.stroke();
   firmaCorta(x, X + 400, Y + 690, 150, 1);
   cabecera(x, W, AVATAR.gustavo, "Materiales Gustavo", "en línea");
@@ -1087,17 +1087,17 @@ const CP1 = (k) => L2([XO + 0.6, 1.95, 6.1, XO + 1.2, 1.25, 1.6, 48], [XO + 0.72
 const CP2 = (k) => L2([-0.05, 1.5, 2.0, -0.5, 1.33, -0.6, 44], [-0.08, 1.5, 1.85, -0.5, 1.34, -0.6, 42], k);                       // Gustavo con el tubo
 const CP3 = (k) => L2([XK + 0.62, 2.28, -0.5, XK - 0.55, 2.18, 0.35, 52], [XK + 0.56, 2.27, -0.42, XK - 0.55, 2.2, 0.35, 48], k);     // la cabina: Cacho y el parasol
 const CP3c = (k) => L2([XK + 0.95, 2.28, -0.55, XK - 0.55, 2.12, 0.38, 54], [XK + 0.9, 2.27, -0.5, XK - 0.55, 2.13, 0.38, 50], k);       // primer plano de Cacho
-const CP4 = (k) => L2([XO + 1.2, 1.6, 5.4, XO + 1.9, 1.15, 2.0, 46], [XO + 2.2, 1.55, 4.4, XO + 2.85, 1.2, 1.4, 44], eio(k));       // Mónica va a la medianera
+const CP4 = (k) => L2([XO + 1.1, 1.6, 5.6, XO + 1.6, 1.15, 2.0, 46], [XO + 2.2, 1.55, 4.4, XO + 2.85, 1.2, 1.4, 44], eio(k));       // Mónica va a la medianera
 const CQ1 = (k) => L2([0.95, 1.95, 3.15, -0.2, 1.15, -0.1, 48], [0.8, 1.85, 2.65, -0.22, 1.18, -0.15, 46], eio(k));
 const CQ1m = (k) => L2([-0.42, 1.62, -1.4, 0.38, 1.38, 0.62, 42], [-0.4, 1.62, -1.3, 0.38, 1.38, 0.62, 40], k);   // Mónica desde el lado de Gustavo
 const CQ1g = (k) => L2([-0.2, 1.55, 1.55, -0.55, 1.36, -0.6, 44], [-0.22, 1.55, 1.42, -0.55, 1.38, -0.6, 42], k);   // Gustavo: "Mandame la ubicación."
 const CP4m = (k) => L2([XO + 4.4, 1.52, 2.25, XO + 2.85, 1.38, 1.3, 44], [XO + 4.3, 1.5, 2.15, XO + 2.85, 1.4, 1.3, 42], k);   // del lado de Tito: Mónica asomada                  // el mostrador: Mónica y Gustavo
-const CQ2m = (k) => L2([XO + 0.4, 1.62, 5.6, XO + 1.5, 1.05, 1.9, 46], [XO + 0.5, 1.58, 5.2, XO + 1.45, 1.05, 1.8, 44], k);          // la obra: Mónica avisa, Pepe se levanta
+const CQ2m = (k) => L2([XO + 0.25, 1.62, 5.7, XO + 1.3, 1.05, 1.9, 46], [XO + 0.35, 1.58, 5.35, XO + 1.3, 1.05, 1.8, 44], k);          // la obra: Mónica avisa, Pepe se levanta
 const CQ3c = (k) => L2([XK + 0.6, 2.27, -42.45, XK - 0.55, 2.2, -41.62, 52], [XK + 0.55, 2.27, -42.4, XK - 0.55, 2.2, -41.62, 48], k);   // (r1) 3/4 de frente, el eucalipto atrás   // Cacho y el eucalipto por la ventanilla
 const CQ4 = (k) => L2([XO - 1.7, 3.2, -2.9, XO - 0.25, 1.25, 2.7, 50], [XO - 1.6, 3.05, -2.6, XO - 0.25, 1.25, 2.7, 48], k);   // la descarga, de costado
 const CQ4f = (k) => L2([XO + 2.2, 1.75, -3.0, XO + 1.45, 1.12, -0.2, 46], [XO + 2.15, 1.72, -2.8, XO + 1.45, 1.12, -0.2, 44], k);   // Pepe firma en el celular de Cacho        // la descarga en lo de Mónica
 const CQ5 = (k) => L2([0.3, 1.55, -1.45, -0.45, 1.3, 0.6, 46], [0.18, 1.5, -1.1, -0.5, 1.33, 0.6, 42], k);                          // Tito desde el lado de Gustavo
-const CQ5g = (k) => L2([0.45, 1.55, 1.0, -0.55, 1.38, -0.6, 44], [0.4, 1.55, 0.9, -0.55, 1.4, -0.6, 42], k);                   // Gustavo: "Ya no."
+const CQ5g = (k) => L2([0.5, 1.55, 1.05, -0.65, 1.38, -0.6, 44], [0.44, 1.55, 0.97, -0.65, 1.4, -0.6, 42], k);   // (r2) la tablet fuera de cuadro                   // Gustavo: "Ya no."
 const CC = (k) => L2([-0.55, 1.55, 1.7, -0.55, 1.3, -0.6, 42], [-0.55, 1.54, 1.6, -0.55, 1.31, -0.6, 41], k);                       // el cierre
 const PLANOS = [];
 function armarPlanos() {
@@ -1313,6 +1313,12 @@ function luces(lugar, cx = 0, cz = 0) {
   }
   Object.assign(sol.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5 }); sol.shadow.camera.updateProjectionMatrix();
   relleno.position.set(1.5, 3.6, 9); relleno.target.position.set(0, 1, 0); relleno.target.updateMatrixWorld(); rim.position.set(-4, 5, -10);
+  if (lugar === "tito") {   // (r2) Q5: contraluz crema desde atrás de Tito: el gorro navy se despega de la chapa
+    scene.background = TARDE_BG; cielo.color.set(0xf6e6d2); cielo.intensity = 1.6; relleno.intensity = 0.75; sol.intensity = 1.55; sol.color.set(0xffd9a8);
+    sol.position.set(4.6, 3.6, 4.2); sol.target.position.set(-0.6, 0.6, -0.2); sol.target.updateMatrixWorld(); rim.position.set(-0.6, 3.2, 6.0); rim.intensity = 2.6; rim.color.set(0xfff0d8);
+    return;
+  }
+  rim.color.set(0xfff6e6);
   if (lugar === "manana") {
     scene.background = DIA_BG; cielo.color.set(0xf7f4ea); cielo.intensity = 1.75; relleno.intensity = 0.8; rim.intensity = 0.45; sol.intensity = 1.35; sol.color.set(0xfff4e2);
     sol.position.set(3.2, 6.5, 5); sol.target.position.set(-0.8, 0.6, 0); sol.target.updateMatrixWorld();
@@ -1341,7 +1347,7 @@ function renderAt(tIn) {
   const pl = planoEn(t); planoActual = pl[0];
   const pa = planoActual;
   const afuera = OBRA_P.has(pa) || CAMINO_P.has(pa);
-  luces(afuera ? "afuera" : pa.startsWith("Q1") || pa.startsWith("Q5") || pa === "C" ? "tarde" : "manana", CAMINO_P.has(pa) ? XK : XO + 1, CAMINO_P.has(pa) ? (pa.startsWith("Q") ? -35 : 0) : 1.5);
+  luces(afuera ? "afuera" : pa === "Q5" ? "tito" : pa.startsWith("Q1") || pa.startsWith("Q5") || pa === "C" ? "tarde" : "manana", CAMINO_P.has(pa) ? XK : XO + 1, CAMINO_P.has(pa) ? (pa.startsWith("Q") ? -35 : 0) : 1.5);
   const cam = ponerCamionPara(t, pa);
   // ---- cámara ----
   if (pl[2]) ponerCam(catmull(pl[2], t), t);
@@ -1359,7 +1365,7 @@ function renderAt(tIn) {
   PILA_M.visible = pa === "Q4" || pa === "Q4f"; if (PILA_M.visible) { PILA_M.position.x = PILA_Q4.x; PILA_M.position.z = PILA_Q4.z; const k = eo(sg(t, T.descarga + 0.35, T.descarga + 1.5)); PILA_M.scale.set(Math.max(0.01, 0.4 + 1.0 * k), Math.max(0.01, 1.1 * k), Math.max(0.01, 0.4 + 1.0 * k)); PILA_M.position.y = 0.52 * k; }
   BALDE.visible = pa !== "Q4" && pa !== "Q4f";
   PIN.visible = pa === "Q3" || pa === "Q3c";
-  if (PIN.visible) { const b = Math.sin(t * 4) * 0.08; const lleg = eo(sg(t, T.q3 + 0.45, T.q3 + 0.85)); PIN.position.set(EU_M.x + 0.9, (pa === "Q3c" ? 2.5 : 5.4) + b + (1 - lleg) * 4, EU_M.z + 1.4); PIN.rotation.y = Math.atan2(camera.position.x - PIN.position.x, camera.position.z - PIN.position.z); PIN.scale.setScalar(pa === "Q3c" ? 1.0 : 1.6); }
+  if (PIN.visible) { const b = Math.sin(t * 4) * 0.08; const lleg = pa === "Q3c" ? 1 : bk(sg(t, T.q3 + 0.45, T.q3 + 0.8)); PIN.position.set(EU_M.x + 0.9, (pa === "Q3c" ? 2.5 : 5.4) + b, EU_M.z + 1.4); /* (r2) aparece en su lugar con un pop: ya no baja desde arriba del chip */ PIN.rotation.y = Math.atan2(camera.position.x - PIN.position.x, camera.position.z - PIN.position.z); PIN.scale.setScalar(Math.max(0.001, (pa === "Q3c" ? 1.0 : 1.6) * lleg)); }
   // la pala de Pepe: apoyada en él (o caída cuando la suelta)
   { const cae = pa === "Q2m" ? ei(sg(t, T.levanta - 0.3, T.levanta)) : 0; PALA_P.visible = P1P.has(pa) || pa === "Q2m";
     PALA_P.position.copy(PALA_PIE); PALA_P.rotation.set(PALA_INC * (1 - cae), 0, -cae * (Math.PI / 2 - 0.05)); }   // (r1) cae de costado, lejos de la cara
