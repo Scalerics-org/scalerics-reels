@@ -71,3 +71,5 @@ Reales, ninguno sintetizado; créditos completos en los fuentes.md indicados.
   `ladrido-golden_fs146343_2.wav`, `bgm/pizzicato.wav`: ver reels/vete-turno-bano/fuentes.md, reels/vete-historia/fuentes.md y
   reels/vete-castracion/fuentes.md (BigSoundBank, Kenney y Freesound, todos CC0).
 - `tiza.wav`, `bsb-fuegos-lejos.wav`, `bsb-aullido-1/2.wav`: arriba.
+- `k-page-turn.wav` (la hoja del cuaderno, P2): "Page turn", Kenney, vía el pack "Everyday objects" de
+  https://github.com/Asion001/mangarr-sounds, CC0 1.0 (reels/anotamelo/fuentes.md). (r2)

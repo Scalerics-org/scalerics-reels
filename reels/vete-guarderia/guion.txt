@@ -1,4 +1,4 @@
-[sin narrador Orus: el chiste va en burbujas y en la situación (el que cae el 24 con el perro y la bolsa de ración, "una noche nomás… hasta el dos", el canil vacío reservado de palabra, la tiza que pasa de FIESTAS a TURISMO); la solución va en la interfaz recreada (el link de reserva con cupo y seña, el recordatorio con "No vamos", la lista de espera, el check-in con la ficha, el panel de ocupación) · voces por archivo en partes/*.txt (tonos en partes/lineas.tsv) · r1: 48,7 s: parte 1 0-22,1 · cartel 22,1-24,3 · parte 2 24,3-45,5 · cierre 45,5-48,7 (parte 2 + cierre = 24,4 s, 50,2 %)]
+[sin narrador Orus: el chiste va en burbujas y en la situación (el que cae el 24 con el perro y la bolsa de ración, "una noche nomás… hasta el dos", el canil vacío reservado de palabra, la tiza que pasa de FIESTAS a TURISMO); la solución va en la interfaz recreada (el link de reserva con cupo y seña, el recordatorio con "No vamos", la lista de espera, el check-in con la ficha, el panel de ocupación) · voces por archivo en partes/*.txt (tonos en partes/lineas.tsv) · r2: 50,0 s: parte 1 0-22,5 · cartel 22,5-24,7 · parte 2 24,7-47,0 · cierre 47,0-50,0 (parte 2 + cierre = 25,3 s, 50,6 %); los corchetes de tiempo de abajo son del plan original, ver assets/tiempos3d.js]
 [parte 1 · el problema · la recepción y la guardería de "Veterinaria Inés", 24 de diciembre]
 [0-5,4 · P1 · cuadro 0: "VETERINARIAS" gigante arriba y el chip "24 de diciembre, 20:10." · Walter en la puerta con Simón, la bolsa de ración de 15 kg al hombro y la camita bajo el brazo · Bruno con gorro de Navidad detrás del mostrador · por el vidrio, la fila de seis caniles: cinco con perro, el 6 vacío con la pizarrita "RESERVADO · COCO · FIESTAS"]
 WALTER: Bruno, ¿me lo cuidás? Es una noche nomás.
@@ -10,7 +10,7 @@ BRUNO: Es de Coco.
 WALTER: ¿Y Coco?
 [pausa de 0,6 s · Bruno mira la puerta]
 BRUNO: Viene.
-[Walter se va con Simón, la bolsa y la camita · campanita]
+[Walter se va por la puerta de vidrio con Simón, la bolsa y la camita · campanita · contador "Dijimos que no: 1"]
 [10,6-13,0 · P3 · montaje sin voz (el contador arranca en 1 cuando se va Walter) · "21:30." el teléfono suena, Bruno con el tubo: "Lleno." · "22:40." chat de Lucía: "¿Tenés lugar del 24 al 2 para Lupe?" / "Lleno." · contador rojo apagado "Dijimos que no: 1 → 2 → 3"]
 [13,0-17,4 · P4 · remate · chip "23:58." · Bruno con el celular · inserto del chat "Papá de Coco": foto de Coco bajo una sombrilla, con anteojos de sol · llega un audio]
 PAPÁ DE COCO (audio): ¡Felices fiestas, Bruno! Al final a Coco lo llevamos a la playa.
@@ -32,7 +32,7 @@ BRUNO: Te mando el link.
 WALTER: Bruno, ¿me lo cuidás? Es una noche nomás.
 [el mismo audio de P1 · Bruno con la tablet]
 BRUNO: Nueve. Ya las reservaste.
-[check-in en la tablet: "Simón · Canil 6 · 24/12 → 2/1 · 9 noches" · "Vacunas al día ✓" · "Comida: la trae ✓" · "Seña ✓" · Ingresó · Simón entra al canil 6, cartel "SIMÓN · 24 → 2"]
+[check-in en la tablet: "Simón · Canil 6 · 24/12 → 2/1 · 9 noches" · "Vacunas al día ✓" · "Comida: la trae · 2 tazas ✓" · "Seña ✓" · Ingresó · Simón entra al canil 6, cartel "SIMÓN · 24 → 2"]
 [36,5-39,7 · Q4 · Inés se asoma por la puerta de la guardería, los seis caniles ocupados]
 INES: ¿Y Coco?
 BRUNO: Avisó.
@@ -41,6 +41,6 @@ BRUNO: Avisó.
 PAPÁ DE COCO (audio): ¿Me lo guardás para Turismo?
 [el mismo audio de P5 · encima cae la notificación verde "Nueva reserva · Coco · Semana de Turismo · Seña ✓"]
 BRUNO: Reservado.
-[los seis perros aúllan, ningún canil vacío · Bruno brinda con el mate]
-[cierre · 43,5-46,9 · Inés a cámara en la recepción, Toto de moño verde sentado en el mostrador, la tablet con el panel verde · tarjeta "Comentá" / "GUARDERÍA" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · línea chica "Una agenda online para tu guardería, con cupo y seña · scalerics.com"]
+[los seis perros aúllan, ningún canil vacío]
+[cierre · 43,5-46,9 · Inés a cámara en la recepción, Toto en su canil, con moño verde, la tablet con el panel verde · tarjeta "Comentá" / "GUARDERÍA" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · línea chica "Una agenda online para tu guardería, con cupo y seña · scalerics.com"]
 INES: Comentá GUARDERÍA y te mando cómo funciona para tu veterinaria.
