@@ -14,10 +14,10 @@ Sin datos de afuera. Todo es del caso inventado, y las cuentas cierran entre sí
   $ 71.800. En la parte 2 entró todo: 9.300 + 71.800 = $ 81.100; paga $ 64.000 y le quedan $ 17.100 (no se dice en
   voz; si se muestra un saldo, que sea ese).
 - App del banco de P3: último movimiento "Jue 26/11 · Pago a proveedor −$ 12.400", inventado.
-- Matrículas (SBC 4127, la de la serie), órdenes 1.598, 1.612 y 1.613, los nombres de talleres en la libreta de Hugo
-  ("Taller Ruta 8", "Lubricentro Sayago", "Mecánica Gómez", "Taller El Cerro") y "Mecánica Óscar": inventados. Antes del
-  render, confirmar que ninguno de esos cuatro nombres coincide con un comercio real conocido; si alguno coincide,
-  cambiarlo por otro genérico ("Taller Norte", "Gomería Centro"…).
+- Matrículas (SBC 4127, la de la serie; SAF 2290 Graciela, SDA 6182 Daniel, SDB 3381 el furgón de Hugo), órdenes 1.598,
+  1.612 y 1.613 y "Mecánica Óscar": inventados. Los nombres de la libreta de Hugo son de pila genéricos, sin barrio ni
+  apellido, para que no apunten a ningún comercio real: "Taller Carlos", "Gomería Pepe", "Mecánica Luis", "Taller Néstor"
+  (se cambiaron los del guion, que llevaban barrio o apellido; pedido del coordinador: nombres de pila genéricos).
 - "Te transfiero" es la frase del caso, no una afirmación de cuántos clientes no pagan ni de cuánto pierde un taller.
 
 **Ninguna afirmación general.** No se dice cuántos talleres lo sufren, ni cuánto se pierde por cobrar tarde, ni nada
@@ -39,21 +39,19 @@ proveedor (eso es Óscar con su banco, en Q4).
 Sadachbia · narrador del cartel Rasalgethi (audio reusado de `reels/contable-honorarios/assets/voice/narrador.wav`,
 "Un cobro automático más tarde."). Textos en `partes/NN-<personaje>.txt`; tonos en `partes/lineas.tsv`.
 
-## Música y efectos (previstos)
-Todos son grabaciones reales con licencia libre que ya están en el repo, con su licencia anotada en el `fuentes.md` del
-reel de donde se copian; nada sintetizado con ffmpeg. No hace falta bajar nada nuevo. El constructor copia aquí la
-línea de licencia de cada uno que use:
-- `bgm/pizzicato*.wav` ("Pizzicato Intrigue", younoise, Freesound, CC0 1.0), de reels/taller-filtro.
-- `sfx/llaves.wav` ("Keys in a hand", BigSoundBank #0445, CC0 1.0), de reels/taller-filtro: la llave y el tironcito.
-- `sfx/bocina.wav` ("Car horn #4", BigSoundBank #0260, CC0 1.0), de reels/taller-filtro: el saludo de Walter al irse.
-- `sfx/bsb-marcador.wav` ("Whiteboard marker", BigSoundBank #0807, Joseph Sardin, CC0 1.0), de reels/importadora-dolar:
-  cada renglón de la pizarra y el borrado.
-- `sfx/birome.wav` ("Pencil signature 1", BigSoundBank #3236, CC0 1.0), de reels/importadora-dolar o el que lo tenga:
-  la libreta de Hugo (escribe y tacha).
-- `sfx/bsb-camion.wav` ("Truck engine #1", BigSoundBank #1442, CC0 1.0), de reels/taller-service: la camioneta de
-  reparto que estaciona.
-- `sfx/auto-pasa.wav` / `sfx/puerta-auto.wav`, de reels/contable-papeles (licencia en su `fuentes.md`): el auto que sale.
-- `sfx/calle-tramo.wav` (Oper8, Freesound, CC0 1.0), `sfx/stinger.wav` (DanJFilms, Freesound, CC0 1.0), `sfx/cero.mp3`
-  (GabFitzgerald, Freesound, CC0 1.0), `sfx/k-tick-1.wav` (Kenney, CC0 1.0), de reels/taller-filtro.
-- Biblioteca de HyperFrames del repo (`molde/assets/sfx`): `whoosh.mp3`, `whoosh-short.mp3`, `pop.mp3`,
-  `notification.mp3`, `click-soft.mp3`.
+## Música y efectos (usados)
+Todos son grabaciones reales con licencia libre que ya estaban en el repo; nada sintetizado con ffmpeg. No se bajó nada nuevo.
+- `bgm/pizzicato.wav` y `bgm/pizzicato-lleno.wav`: "Pizzicato Intrigue", younoise, Freesound, CC0 1.0 (https://freesound.org/people/younoise/sounds/569642/), de reels/taller-filtro.
+- BigSoundBank (bigsoundbank.com), CC0 1.0:
+  - `sfx/llaves.wav` (la llave en el tironcito y cuando pasa de mano): "Keys in a hand" (#0445), https://bigsoundbank.com/keys-in-a-hand-s0445.html (de reels/taller-filtro).
+  - `sfx/bocina.wav` (el bocinazo de saludo de Walter): "Car horn #4" (#0260), https://bigsoundbank.com/car-horn-4-s0260.html (de reels/taller-filtro).
+  - `sfx/bsb-camion.wav` (el furgón de Hugo que estaciona): "Truck engine #1" (#1442), https://bigsoundbank.com/truck-engine-1-s1442.html (de reels/taller-filtro / taller-service).
+  - `sfx/bsb-marcador.wav` (Maxi escribe cada renglón de la pizarra, el total y el borrado): "Whiteboard marker" (#0807), Joseph Sardin, https://bigsoundbank.com/search?q=marker (de reels/importadora-dolar).
+  - `sfx/birome.wav` (Hugo escribe "Óscar" en la libreta y lo tacha): "Pencil signature 1" (#3236), Joseph Sardin (de reels/contable-honorarios).
+- `sfx/auto-pasa.wav` y `sfx/puerta-auto.wav` (el auto de Walter que se va): de reels/taller-filtro (créditos en reels/taller-filtro y reels/contable-papeles).
+- `sfx/papel.wav` (la orden de papel, la factura, la libreta): "Paper slide", Kingofgamers_cz, Freesound, CC0 1.0 (https://freesound.org/people/Kingofgamers_cz/sounds/352914/).
+- Freesound, CC0 1.0: `sfx/calle-tramo.wav` ("Small quiet street ambience", Oper8, https://freesound.org/people/Oper8/sounds/241135/), `sfx/stinger.wav` ("Vibraphone Transition Music Cue", DanJFilms, https://freesound.org/people/DanJFilms/sounds/528980/), `sfx/cero.mp3` (los dings de "Pagado"; "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/).
+- Kenney (kenney.nl), CC0 1.0: `sfx/k-tick-1.wav` (cada tirón del pulgar en la app, cada renglón del panel), `sfx/k-cloth_1.wav` (el tirón de la manga), `sfx/paso-0..4.wav` (los pasos de Hugo).
+- `sfx/vibra.wav` (el celular de Walter que vibra): "Cell phone vibrate, on table hard surface.wav", SpliceSound, Freesound (https://freesound.org/people/SpliceSound/sounds/369839/; licencia en reels/abren-hoy/fuentes.md).
+- Biblioteca de HyperFrames del repo (`molde/assets/sfx`): `whoosh.mp3`, `whoosh-short.mp3`, `pop.mp3`, `notification.mp3`, `click-soft.mp3`, `glitch-1.mp3`.
+- Voces: Gemini TTS (Charon, Umbriel, Puck, Gacrux, Schedar, Sadachbia), `herramientas/voz.mjs`; el narrador del cartel ("Un cobro automático más tarde.", Rasalgethi) es el audio de `reels/contable-honorarios/assets/voice/narrador.wav`.

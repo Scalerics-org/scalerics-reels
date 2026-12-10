@@ -1,0 +1,19 @@
+// P1 · el rubro: "TALLERES / MECÁNICOS" enorme arriba (navy en el recuadro verde de selección, caja navy con borde crema),
+// entero desde el cuadro 0, y el chip "Martes, 8:00." debajo; se van con el corte a Maxi
+{
+  const id = "s00-rubro", ini = 0, dur = r2(T.p2);
+  ESC.push([id, ini, dur, "arriba"]);
+  escena(id, dur, {
+    css: `
+    P .caja { position: absolute; left: 60px; right: 60px; top: 78px; padding: 18px 4px 26px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
+    P .tx { font: 900 118px/1.1 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
+    P .tx + .tx { margin-top: 14px; }
+    P .sel { position: relative; display: inline-block; padding: 0 22px; }
+    P .sel b { position: absolute; inset: -6px 0 -4px; background: ${G}; border: 7px solid ${CR}; border-radius: 12px; }
+    P .sel em { position: relative; font-style: normal; }${CHIP}
+    P .chip { top: 420px; }`,
+    html: `      <div class="caja"><div class="tx"><span class="sel"><b></b><em>TALLERES</em></span></div><div class="tx"><span class="sel"><b></b><em>MECÁNICOS</em></span></div></div>
+      <div class="chip">Martes, 8:00.</div>`,
+    js: `      tl.fromTo(q(".caja"), { scale: 1 }, { scale: 1.03, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.25);`,
+  });
+}

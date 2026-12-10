@@ -1,14 +1,14 @@
 {
- "t": 4.6,
+ "t": 4.0,
  "chica": "Viernes, 18:30.",
  "grande": "¡Te transfiero!",
  "sello": "TALLERES",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
  "zoom": 1.0,
- "foco": "30%",
+ "foco": "35%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "BORRADOR (fase guion): t y fondo a fijar con el render. Fondo limpio = el tironcito de la llave en P1: Óscar y Walter a dos, la llave con el llavero estirado entre las manos, el hatchback blanco atrás, llenando la mitad de arriba (LIMPIO=1, sin gancho, burbujas ni logo)."
+ "nota": "Fondo limpio: VER=portada LIMPIO=1 (P1 en el tironcito, cámara CAM_K alejada: Walter tira del cartón, Óscar no suelta la llave). Regenerar: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 4.0 renders/prev/por && cp renders/prev/por/t-004.00.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs"
 }
