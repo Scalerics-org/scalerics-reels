@@ -29,23 +29,23 @@ const T = {};
 const ALIAS = {};
 const fin = (k) => r2(T[k] + LEN[ALIAS[k] ?? k]);
 // dónde arranca la segunda mitad de las líneas en dos tiempos (los huecos de partes/procesar.sh)
-const CORTE = { m1: 1.76, c3: 0.95, g4: 0.39, t17: 0.96, g18: 0.86 };
+const CORTE = { m1: 1.76, c3: 0.95, g4: 0.39, t17: 0.91, g18: 0.86 };
 // ---- parte 1 · martes de mañana ----
 // P1 · cuadro 0: la obra de Mónica parada, Pepe abrazado a la pala: "Gustavo, ¿y la arena? Tengo a Pepe abrazado a la pala."
 T.m1 = 0.12;
 // P2 · el mostrador: Gustavo con el tubo: "Salió a las ocho." · le vibra el celular ("Cacho") y la cámara entra
 T.p2 = r2(fin("m1") + 0.1); T.g2 = r2(T.p2 + 0.12); T.vibra = r2(fin("g2") + 0.05);
 // P3 · la cabina: Cacho con la hoja en el parasol: "Gustavo. Acá dice: después del eucalipto." · P3h el inserto de la hoja
-T.p3 = r2(T.vibra + 0.5); T.c3 = r2(T.p3 + 0.15); T.p3h = r2(T.c3 + CORTE.c3 - 0.08); T.rotP3 = r2(T.p3h + 0.35);
+T.p3 = r2(T.vibra + 0.4); T.c3 = r2(T.p3 + 0.15); T.p3h = r2(T.c3 + CORTE.c3 + 0.75); T.rotP3 = r2(T.p3h + 0.35);
 // P3g · "Sí. Después del eucalipto." por el altavoz y la grúa: la cámara sale por el parabrisas y sube: la fila de eucaliptos
 T.g4 = r2(fin("c3") + 0.12); T.grua = r2(T.g4 - 0.05);
 // P3c · primer plano de Cacho: "Son todos eucaliptos." · la pausa
 T.p3c = r2(fin("g4") + 0.75); T.c5 = r2(T.p3c + 0.3);
 // P4 · 10:30, la obra: "Gustavo, llegó la arena." / "¿Viste?" / sube en puntas de pie: "Al de al lado."
-T.p4 = r2(fin("c5") + 0.55); T.m6 = r2(T.p4 + 0.15); T.g7 = r2(fin("m6") + 0.12); T.puntas = r2(fin("g7") + 0.05); T.m8 = r2(fin("g7") + 0.35);
+T.p4 = r2(fin("c5") + 0.55); T.m6 = r2(T.p4 + 0.15); T.g7 = r2(fin("m6") + 0.12); T.puntas = r2(fin("g7") + 0.12); T.m8 = r2(fin("g7") + 0.7);   // (r1) pausa antes del remate
 // P5 · la cámara cruza la medianera: la arena en la obra de Tito: "¡Gracias, Gustavo!" · el rótulo de la plata · el camión se va
-T.p5 = r2(fin("m8") + 0.08); T.t9 = r2(T.p5 + 0.6); T.rotP5 = r2(fin("t9") + 0.08);
-const P1 = r2(T.rotP5 + 1.25);
+T.p5 = r2(fin("m8") + 0.08); T.t9 = r2(T.p5 + 0.6); T.rotP5 = r2(T.t9 + 0.15);   // (r1) el rótulo de la plata entra con "¡Gracias,"
+const P1 = r2(fin("t9") + 1.0);
 const P2 = r2(P1 + Math.max(2.0, LEN.nar + 0.12));
 // ---- parte 2 ----
 // Q1 · lunes 18:00, el mostrador: "¿Dirección?" / "Después del eucalipto." / "Mandame la ubicación." · Q1t la tablet: el pin cae
@@ -53,18 +53,18 @@ T.q1 = P2; T.g11 = r2(P2 + 0.25); T.m12 = r2(fin("g11") + 0.12); T.ceja = r2(fin
 T.q1t = r2(fin("g13") + 0.04); T.pin = r2(T.q1t + 0.3); T.rotQ1 = r2(T.q1t + 0.55); T.agendada = r2(T.q1t + 1.05);
 // Q2c · martes 8:00: el aviso en el celular de Mónica ("Tu pedido salió · Llega 10:40") · Q2m la obra: "Pepe: diez y cuarenta."
 // / "Suelto la pala."
-T.q2c = r2(T.q1t + 1.6); T.llega = r2(T.q2c + 0.1); T.rotQ2 = r2(T.q2c + 0.35);
-T.q2m = r2(T.q2c + 1.45); T.m14 = r2(T.q2m + 0.12); T.p15 = r2(fin("m14") + 0.1); T.levanta = r2(T.p15 - 0.1);
+T.q2c = r2(T.q1t + 1.2); T.llega = r2(T.q2c + 0.1); T.rotQ2 = r2(T.q2c + 0.35);
+T.q2m = r2(T.q2c + 1.1); T.m14 = r2(T.q2m + 0.12); T.p15 = r2(fin("m14") + 0.1); T.levanta = r2(T.p15 - 0.1);
 // Q3 · 10:38, el camino: el pin sobre UN eucalipto · Q3c Cacho: "Era este eucalipto."
-T.q3 = r2(fin("p15") + 0.3); T.rotQ3 = r2(T.q3 + 0.45); T.q3c = r2(T.q3 + 1.55); T.c16 = r2(T.q3c + 0.12);
+T.q3 = r2(fin("p15") + 0.25); T.rotQ3 = r2(T.q3 + 0.45); T.q3c = r2(T.q3 + 1.35); T.c16 = r2(T.q3c + 0.12);
 // Q4 · 10:41, la obra: la batea descarga en lo de Mónica, Pepe firma, la foto · Q4i el celular de Mónica: "Entregado"
-T.q4 = r2(fin("c16") + 0.3); T.descarga = r2(T.q4 + 0.05); T.firma = r2(T.q4 + 0.95); T.foto = r2(T.q4 + 1.45); T.tito4 = r2(T.q4 + 0.4);
-T.q4i = r2(T.q4 + 1.75); T.entregado = r2(T.q4i + 0.2); T.rotQ4 = r2(T.q4i + 0.3);
+T.q4 = r2(fin("c16") + 0.25); T.descarga = r2(T.q4 + 0.05); T.firma = r2(T.q4 + 0.85); T.foto = r2(T.q4 + 1.25); T.tito4 = r2(T.q4 + 0.4);
+T.q4i = r2(T.q4 + 1.5); T.entregado = r2(T.q4i + 0.2); T.rotQ4 = r2(T.q4i + 0.3);
 // Q5 · el mostrador: Tito "Gustavo, ¿no se te pierde otra arena?" / "Ya no. Mandame la ubicación." · Q5i el panel del día
-T.q5 = r2(T.q4i + 1.3); T.t17 = r2(T.q5 + 0.12); T.g18 = r2(fin("t17") + 0.1);
+T.q5 = r2(T.q4i + 1.0); T.t17 = r2(T.q5 + 0.12); T.g18 = r2(fin("t17") + 0.1);
 T.q5i = r2(fin("g18") + 0.03); T.rotQ5 = r2(T.q5i + 0.3);
 // C · Gustavo a cámara: "Comentá REPARTO…"
-T.c = r2(T.q5i + 1.35); T.g19 = r2(T.c + 0.04);
+T.c = r2(T.q5i + 1.1); T.g19 = r2(T.c + 0.04);
 const iCom = PAL.g19.findIndex((w) => /REPARTO/i.test(w.text ?? w.word ?? ""));
 T.palabra = r2(T.g19 + Math.max(0.2, (PAL.g19[iCom >= 0 ? iCom : 1].start ?? 0.2) + 0.02));
 const DUR = Math.ceil((Math.ceil((T.g19 + LEN.g19) * 30) / 30) * 1e4) / 1e4;
@@ -139,7 +139,7 @@ const CHIP = `
     P .sel em { position: relative; font-style: normal; }${CHIP}
     P .chip { top: 284px; font-size: 70px; }`,
     html: `      <div class="caja"><div class="tx"><span class="sel"><b></b><em>CORRALONES</em></span></div></div>
-      <div class="chip">Martes, 9:40.</div>`,
+      <div class="chip">Martes, 10:05.</div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 1 }, { scale: 1.03, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.25);`,
   });
 }
@@ -150,6 +150,7 @@ const CHIPS = [
   ["s03-chip", T.q2c, T.q2m, "Martes, 8:00.", "verde"],
   ["s04-chip", T.q3, T.q3c, "10:38.", "verde"],
   ["s05-chip", T.q4, T.q4i, "10:41.", "verde"],
+  ["s06-chip", T.q5, T.q5i, "Martes, 18:00.", "verde"],
 ];
 for (const [id, ini0, fin0, txt, cls] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
@@ -220,7 +221,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
 
 // C · "Comentá REPARTO" + "y te mando cómo funciona para tu corralón", debajo de la cara de Gustavo
 {
-  const id = "s10-palabra", ini = T.palabra, dur = Math.ceil((DUR - T.palabra) * 100) / 100;   // hasta el último cuadro
+  const id = "s10-palabra", ini = r2(T.g19 - 0.02), dur = Math.ceil((DUR - ini) * 100) / 100;   // (r1) la tarjeta entra con "Comentá"   // hasta el último cuadro
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
@@ -233,7 +234,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
     P .c { margin-top: 8px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>REPARTO</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu corralón</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.06, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.32);`,
+      tl.fromTo(q(".sel"), { scale: 1 }, { scale: 1.06, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, ${r2(T.palabra - T.g19 + 0.04)});`,
   });
 }
 // la línea chica final: qué es y la web
@@ -306,12 +307,12 @@ viento(T.p4, P1 + 0.02, -48);
 s("sfx/bsb-hormigonera.wav", T.p4, 0, { dur: r2(P1 - T.p4 + 0.02), fi: 0.3, fin: 0.15, techo: -48, lp: 1600 });
 voz("m6", T.m6, -1);
 voz("g7", T.g7, -1, { hp: 320, lp: 3400 });
-s("sfx/k-tierra-2.wav", T.puntas, 0, { techo: -46 });
+pasos(T.g7 - 0.05, T.puntas - 0.05, -47, 0.3); s("sfx/k-tierra-2.wav", T.puntas, 0, { techo: -46 });
 voz("m8", T.m8, -1);
 // P5 · la cámara cruza la medianera: la pala en la arena, el camión que se va, el rótulo; stinger al cartel
 s("sfx/whoosh.mp3", T.p5 - 0.12, 0, { techo: -44 });
-s("sfx/bsb-pala.wav", T.p5 + 0.15, 0, { techo: -44, dur: 1.3, fin: 0.2 });
-s("sfx/bsb-camion.wav", T.p5 + 0.2, 0, { techo: -43, dur: r2(P1 - T.p5 - 0.2), fi: 0.2, fin: 0.5, lp: 1200 });
+s("sfx/bsb-pala.wav", T.p5 + 0.15, 0, { techo: -45, dur: 0.5, fin: 0.15 });
+s("sfx/bsb-camion.wav", T.p5 + 0.2, 0, { techo: -44, dur: 1.6, fi: 0.2, fin: 0.6, lp: 1200 });   // (r1) el camión que se va (se ve al fondo)
 voz("t9", T.t9, -1);
 pop(T.rotP5, -40); for (let k = 1; k < 3; k++) tic(T.rotP5 + k * 0.18, -44);
 // ---- cartel ----
@@ -343,7 +344,7 @@ viento(T.q2m, T.q3, -48); s("sfx/pajaro.wav", T.q2m + 0.2, 0, { techo: -47, dur:
 whoosh(T.q2m - 0.05, -48);
 voz("m14", T.m14, -1);
 voz("p15", T.p15, -1);
-s("sfx/madera-golpe.wav", fin("p15") + 0.05, 0, { techo: -45, dur: 0.25, fin: 0.06 });   // la pala contra la pared
+s("sfx/k-metal-medio-1.wav", T.levanta - 0.05, 0, { techo: -44 });   // (r1) la pala que cae al piso, con el gesto
 // Q3 · el camino: el camión llega, viento en los eucaliptos, el pin; "Era este eucalipto."
 s("sfx/whoosh.mp3", T.q3 - 0.15, 0, { techo: -45, vel: 0.85 });
 viento(T.q3, T.q4, -45);
@@ -353,7 +354,7 @@ whoosh(T.q3c - 0.05, -48);
 voz("c16", T.c16, -1);
 // Q4 · la obra: la batea hidráulica y la arena que cae, la firma, el obturador; el celular de Mónica: "Entregado"
 whoosh(T.q4 - 0.05, -46);
-s("sfx/bsb-descarga.wav", T.descarga, 0, { techo: -40, dur: 1.9, fi: 0.05, fin: 0.35 });
+s("sfx/bsb-descarga.wav", T.descarga, 0, { techo: -40, dur: r2(T.firma - T.descarga - 0.05), fi: 0.05, fin: 0.3 });
 s("sfx/k-tierra-4.wav", T.descarga + 0.6, 0, { techo: -44 });
 toque(T.firma, -43); s("sfx/birome.wav", T.firma + 0.05, 0, { techo: -47, dur: 0.4, fin: 0.1, hp: 900 });
 s("sfx/bsb-foto.wav", T.foto - 0.02, 0, { techo: -40 });

@@ -371,7 +371,7 @@ function crearCamionVolcador() {
   g.userData.parasol = para; g.userData.vol = vol;
   // LA BATEA: pivota en el borde de atrás (z1, y)
   const piv = new THREE.Group(); piv.position.set(0, B.y, B.z1); g.add(piv);
-  const bat = new THREE.Group(); bat.position.set(0, 0, -B.z1); piv.add(bat);
+  const bat = new THREE.Group(); bat.position.set(0, -B.y, -B.z1); piv.add(bat);   // (r1) sin el doble alto: la batea apoya en el chasis
   const BL = B.z1 - B.z0, bz = (B.z0 + B.z1) / 2;
   bat.add(caja(B.w, 0.1, BL, mc, 0, B.y + 0.05, bz, 0.02));
   for (const s of [-1, 1]) { bat.add(caja(0.08, B.h, BL, mc, s * B.w / 2, B.y + B.h / 2, bz, 0.02)); bat.add(caja(0.12, 0.1, BL + 0.06, M.cr, s * B.w / 2, B.y + B.h, bz, 0.02)); for (let k = 0; k < 4; k++) bat.add(caja(0.04, B.h - 0.15, 0.06, mc2, s * (B.w / 2 + 0.04), B.y + B.h / 2, B.z0 + 0.5 + k * 0.95, 0.01)); }
@@ -385,7 +385,7 @@ function crearCamionVolcador() {
   const base = caja(B.w - 0.14, 0.38, BL - 0.14, M.arenaO, 0, B.y + 0.28, bz, 0.03); bat.add(base);
   g.userData.piv = piv; g.userData.carga = [carga, base]; g.userData.compuerta = comp;
   // el chorro de arena que cae de la batea (cilindro ocre; se estira en renderAt)
-  const chorro = mesh(new THREE.CylinderGeometry(0.2, 0.34, 1, 12, 1, true), M.arenaO, 0, 0, 0); chorro.material = mat(0xc9a86a, 0.95, { flatShading: true, side: THREE.DoubleSide }); chorro.visible = false; g.add(chorro); g.userData.chorro = chorro;
+  const chorro = mesh(new THREE.CylinderGeometry(0.55, 0.85, 1, 7, 3, true), M.arenaO, 0, 0, 0); chorro.scale.z = 0.35; chorro.material = mat(0xd9bb7c, 0.95, { flatShading: true, side: THREE.DoubleSide, transparent: true, opacity: 0.92 });   // (r1) cortina de arena, no un poste chorro.visible = false; g.add(chorro); g.userData.chorro = chorro;
   return sombras(g);
 }
 // carga 0..1 (1 llena) e inclinación 0..1 de la batea
@@ -402,7 +402,7 @@ const hojaRepT = lienzo(HJ.W, HJ.H, (x, w, h) => {
   x.fillStyle = "#16243d"; x.textBaseline = "middle"; x.textAlign = "left"; x.font = F(900, 62); x.fillText("REPARTO · MARTES", 44, 110);
   x.fillStyle = "#16243d"; x.fillRect(30, 170, w - 60, 7);
   const T2 = "#22325a"; x.fillStyle = T2;
-  x.font = CAV(108); x.fillText("1. Mónica · arena 3 m³", 40, 240);
+  x.font = CAV(96); x.fillText("1. Mónica · arena 3 m³", 40, 240);
   x.font = CAV(96); x.fillText("camino viejo,", 80, 380);
   x.font = CAV(112); x.fillText("después del eucalipto", 40, 520);
   x.strokeStyle = "#c7655b"; x.lineWidth = 9; x.lineCap = "round"; for (const dy of [0, 22]) { x.beginPath(); x.moveTo(40, 580 + dy); x.bezierCurveTo(300, 572 + dy, 600, 590 + dy, 860, 576 + dy); x.stroke(); }
@@ -425,8 +425,6 @@ function crearPin(R = 0.5) {
   const s = mesh(new THREE.SphereGeometry(R, 28, 20), mg, 0, R * 1.6, 0); g.add(s);
   const c = mesh(new THREE.ConeGeometry(R * 0.78, R * 1.5, 28), mg, 0, R * 0.75, 0); c.rotation.x = Math.PI; g.add(c);
   const p = mesh(new THREE.SphereGeometry(R * 0.38, 18, 14), M.cr, 0, R * 1.65, R * 0.72); p.scale.z = 0.4; g.add(p);
-  const p2 = p.clone(); p2.position.z = -R * 0.72; g.add(p2);
-  const b = mesh(new THREE.TorusGeometry(R * 1.02, R * 0.07, 8, 32), M.navy, 0, R * 1.6, 0); g.add(b);
   return sombras(g);
 }
 
@@ -462,7 +460,7 @@ function muro(grupo, w, h, x, z, ry = 0, y0 = 0.0, tex = ladMurT, rw = 0.5, rh =
   g.add(caja(0.24, 0.06, MED.z1 - MED.z0 + 0.04, M.hormigon, MED.x, MED.alto + 0.03, (MED.z0 + MED.z1) / 2, 0.01));
   // la obra de Tito: hiladas atrás, el andamio
   muro(g, 7.5, 1.6, XO + 7.2, -3.3, 0, 0.2); viga(7.5, 0.28, XO + 7.2, -3.3);
-  { const an = new THREE.Group(); an.position.set(XO + 8.6, 0, -2.6); g.add(an);
+  if (false) { const an = new THREE.Group(); an.position.set(XO + 8.6, 0, -2.6); g.add(an);   // (r1) sin el andamio: sus caños asomaban como motas
     for (const [x, z] of [[0, 0], [1.6, 0], [0, 0.9], [1.6, 0.9]]) an.add(caja(0.06, 3.0, 0.06, M.navy3, x, 1.5, z, 0.01));
     for (const y of [1.0, 2.0]) { an.add(caja(1.7, 0.05, 0.05, M.navy3, 0.8, y, 0, 0.01)); an.add(caja(1.6, 0.04, 0.9, M.madera, 0.8, y + 0.03, 0.45, 0.01)); } }
   // los vecinos de enfrente (casas bajas del otro lado de la calle) y una fila de eucaliptos atrás de las obras
@@ -474,7 +472,7 @@ function muro(grupo, w, h, x, z, ry = 0, y0 = 0.0, tex = ladMurT, rw = 0.5, rh =
 fusionar(OBRA);
 const HORM_M = crearHormigonera(); HORM_M.position.set(XO - 2.6, 0, -1.6); HORM_M.rotation.y = 0.5; scene.add(HORM_M);
 const HORM_T = crearHormigonera(); HORM_T.position.set(XO + 7.2, 0, -0.9); HORM_T.rotation.y = -0.6; scene.add(HORM_T);
-const LONA = new THREE.Group(); LONA.position.set(XO - 0.25, 0.012, 2.2); scene.add(LONA);
+const LONA = new THREE.Group(); LONA.position.set(XO - 0.25, 0.012, 2.35); scene.add(LONA);
 { const l = mesh(new THREE.PlaneGeometry(2.4, 2.4), M.lona, 0, 0, 0); l.rotation.x = -Math.PI / 2; l.castShadow = false; LONA.add(l);
   for (const [x, z, w, d] of [[0, 1.2, 2.44, 0.06], [0, -1.2, 2.44, 0.06], [1.2, 0, 0.06, 2.44], [-1.2, 0, 0.06, 2.44]]) LONA.add(caja(w, 0.03, d, M.navy3, x, 0.012, z, 0.005));
   for (const [x, z] of [[1.15, 1.15], [-1.15, 1.15], [1.15, -1.15], [-1.15, -1.15]]) LONA.add(caja(0.12, 0.08, 0.12, M.ladrillo, x, 0.04, z, 0.01)); }
@@ -528,13 +526,13 @@ const PIN = crearPin(0.55); scene.add(PIN);
 // ---- el camión (uno solo: va al camino, a la obra de Tito y a la de Mónica) ----
 const CAMV = crearCamionVolcador(); scene.add(CAMV);
 HOJA.position.set(0.0, -0.2, 0.02); HOJA.rotation.set(0, 0, 0.04); CAMV.userData.parasol.add(HOJA);
-{ const br = caja(0.06, 0.04, 0.02, M.navy, -0.08, -0.01, 0.03, 0.005); CAMV.userData.parasol.add(br); }
+{ const br = caja(0.05, 0.035, 0.02, M.navy, 0.11, 0.0, 0.03, 0.005); CAMV.userData.parasol.add(br); }   // (r1) el broche a la derecha del título
 CEL_CA.position.set(-0.05, CAMION.cab.piso + 1.0, CAMION.cab.z0 + 0.4); CEL_CA.rotation.set(-0.35, 0, 0); CAMV.add(CEL_CA);
 // pone el camión: (x, z) del centro de la cabina, rumbo (0 = mira a -z)
 function ponerCamionEn(x, z, rumbo = 0) { CAMV.position.set(x, 0, z); CAMV.rotation.set(0, rumbo, 0); CAMV.updateMatrixWorld(true); }
 const enCamion = (v) => { CAMV.updateMatrixWorld(true); return CAMV.localToWorld(v.clone()); };
 // dónde cae la arena en lo de Mónica (Q4): la boca de la batea inclinada del todo, proyectada al piso
-const PILA_Q4 = { x: XO - 0.25, z: 2.25 };
+const PILA_Q4 = { x: XO - 0.25, z: 2.55 };
 scene.attach(CAMV.userData.chorro);
 // =====================================================================================================
 // LOS PERSONAJES (Gustavo, Tito, Mónica y Pepe)
@@ -610,6 +608,10 @@ function gorra(per, color = C.navy3, visera = C.cr) {
   return sombras(g);
 }
 gorra(cacho, C.navy3, C.cr);
+// (r1) el bigote canoso más tupido (que se lea de perfil)
+cacho.cabeza.traverse((o) => { if (o.isMesh && o.material && o.material.color && o.material.color.getHex() === 0xd8d4cc) { o.scale.multiplyScalar(1.45); o.position.z += 0.012; } });
+// (r1) el flash de la foto de la entrega (Q4f): un destello blanco de 3 cuadros pegado a la cámara
+const FLASH = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 })); FLASH.position.z = -0.5; pegarACamara(FLASH, camera, 60); FLASH.visible = false;
 { const pa = lienzo(128, 96, (x, w, h) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 54); x.fillText("MG", w / 2, h / 2 + 3); });
   const p = plano(0.09, 0.065, pa, -0.13, 0.33, 0.255); p.rotation.y = -0.35; cacho.cuerpo.add(p); }
 // el peón de Tito (sin voz): casco, camisa gris
@@ -697,12 +699,17 @@ function textoSel(x, l, cx, y, px, tinta = "#0b1220", tintaPlano = tinta) {
   });
 }
 // globo de diálogo (texto grande)
-function crearGlobo(lineas, px = 80, { tinta = "#0b1220", fondo = "#efeee5", borde = C.navy } = {}) {
+function crearGlobo(lineas, px = 80, { tinta = "#0b1220", fondo = "#efeee5", borde = C.navy, tel = false } = {}) {
   const med = document.createElement("canvas").getContext("2d"); med.font = F(800, px);
   const limpio = (l) => l.replace(/[[\]]/g, "");
   const anchoT = Math.max(...lineas.map((l) => med.measureText(limpio(l)).width + (l.includes("[") ? px * 0.5 : 0)));
-  const Wg = Math.round(anchoT + px * 1.2), H = Math.round(lineas.length * px * 1.22 + px * 0.75);
-  return crearTarjeta(Wg, H, (x, w, h) => { lineas.forEach((l, i) => textoSel(x, l, w / 2, h / 2 + (i - (lineas.length - 1) / 2) * px * 1.22, px, tinta)); }, { fondo, borde });
+  const ex = tel ? px * 1.25 : 0;   // (r1) la voz por teléfono: ícono de tubo verde a la izquierda
+  const Wg = Math.round(anchoT + px * 1.2 + ex), H = Math.round(lineas.length * px * 1.22 + px * 0.75);
+  return crearTarjeta(Wg, H, (x, w, h) => {
+    lineas.forEach((l, i) => textoSel(x, l, w / 2 + ex / 2, h / 2 + (i - (lineas.length - 1) / 2) * px * 1.22, px, tinta));
+    if (tel) { const cx = px * 0.95, cy = h / 2, r = px * 0.5; x.fillStyle = "#5ce611"; x.strokeStyle = "#0b1220"; x.lineWidth = px * 0.08; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.stroke();
+      x.save(); x.translate(cx, cy); x.rotate(-0.75); x.fillStyle = "#0b1220"; x.beginPath(); x.roundRect(-r * 0.62, -r * 0.16, r * 1.24, r * 0.32, r * 0.14); x.fill(); x.beginPath(); x.roundRect(-r * 0.66, -r * 0.16, r * 0.34, r * 0.56, r * 0.12); x.fill(); x.beginPath(); x.roundRect(r * 0.32, -r * 0.16, r * 0.34, r * 0.56, r * 0.12); x.fill(); x.restore(); }
+  }, { fondo, borde });
 }
 // el rótulo con línea guía: caja navy, texto crema (problema: caja rojo apagado)
 function crearRotulo(lineas, px = 50, { fondo = "#0b1220", borde = C.cr } = {}) {
@@ -877,8 +884,8 @@ function dibujarEntrega(x, W, H, { pin = 0, datos = 0, agendada = 0 }) {
   x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(36, 214, W - 72, 120, 24); x.fill(); x.stroke();
   x.fillStyle = "#0b1220"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 54); x.fillText("Arena gruesa 3 m³", 68, 274); x.textAlign = "right"; x.fillStyle = "#3a4256"; x.font = F(800, 48); x.fillText("$ 7.200", W - 66, 276);
   // el mapa con la ubicación
-  x.textAlign = "left"; x.fillStyle = "#16243d"; x.font = F(800, 46); x.fillText(pin > 0.9 ? "Ubicación" : "Ubicación: esperando…", 44, 384);
-  if (pin > 0.9) tilde(x, 44 + x.measureText("Ubicación").width + 40, 384, 42, "#3fa60a", 11);
+  x.textAlign = "left"; x.fillStyle = "#16243d"; x.font = F(800, 46); x.fillText(pin >= 0.6 ? "Ubicación" : "Ubicación: esperando…", 44, 384);
+  if (pin >= 0.6) tilde(x, 44 + x.measureText("Ubicación").width + 40, 384, 42, "#3fa60a", 11);
   mapaCamino(x, 36, 420, W - 72, 520, { pin });
   if (pin <= 0) { x.fillStyle = "rgba(239,238,229,0.55)"; x.beginPath(); x.roundRect(36, 420, W - 72, 520, 26); x.fill(); }
   const rows = [["Contacto:", "Mónica · 099 3·· ···"], ["Recibe:", "Pepe"], ["Franja:", "10:00 a 11:00"]];
@@ -1005,7 +1012,7 @@ function dibujarTabInserto(t, pa) {
 }
 // la tablet 3D del mostrador: en Q1 muestra la entrega nueva; en Q5 y el cierre el panel
 function ponerTablet3D(t) {
-  const e = t >= T.q5i ? "pan" : t >= T.q5 ? "ent0" : t >= T.q1t ? "ent2" : "ent0";
+  const e = t >= T.q5 ? "pan" : t >= T.q1t ? "ent2" : "ent0";
   if (e === claveTab3) return; claveTab3 = e;
   const x = tabT.userData.x;
   if (e === "pan") dibujarPanel(x, TW, TH, { n: 9, numero: 1 }); else dibujarEntrega(x, TW, TH, e === "ent2" ? { pin: 1, datos: 3, agendada: 1 } : { pin: 0, datos: 0 });
@@ -1028,10 +1035,10 @@ const GL = {
   m1a: crearGlobo(["Gustavo,", "¿y la [arena?]"], 76), m1: crearGlobo(["Gustavo, ¿y la arena?", "Tengo a Pepe", "abrazado a la [pala.]"], 64),
   g2: crearGlobo(["Salió a las [ocho.]"], 76),
   c3a: crearGlobo(["Gustavo."], 80), c3: crearGlobo(["Gustavo.", "Acá dice: después", "del [eucalipto.]"], 64),
-  g4a: crearGlobo(["Sí."], 84), g4: crearGlobo(["Sí. Después", "del [eucalipto.]"], 76),
+  g4a: crearGlobo(["Sí."], 84, { tel: true }), g4: crearGlobo(["Sí. Después", "del [eucalipto.]"], 76, { tel: true }),
   c5: crearGlobo(["Son todos", "[eucaliptos.]"], 86),
   m6: crearGlobo(["Gustavo,", "llegó la [arena.]"], 76),
-  g7: crearGlobo(["¿[Viste?]"], 86),
+  g7: crearGlobo(["¿[Viste?]"], 86, { tel: true }),
   m8: crearGlobo(["Al de [al lado.]"], 86),
   t9: crearGlobo(["¡Gracias,", "[Gustavo!]"], 86),
   g11: crearGlobo(["¿[Dirección?]"], 86),
@@ -1043,7 +1050,7 @@ const GL = {
   t17a: crearGlobo(["Gustavo,"], 80), t17: crearGlobo(["Gustavo, ¿no", "se te pierde", "otra [arena?]"], 70),
   g18a: crearGlobo(["Ya no."], 86), g18: crearGlobo(["Ya no.", "Mandame la", "[ubicación.]"], 76),
   rotP3: crearRotulo([["La dirección:", "#efeee5", 56], ["en un papel", "#efeee5", 56]], 56, ROJO),
-  rotP5: crearRotulo([["Arena al vecino: $ 7.200", "#efeee5", 52], ["Segundo viaje: sin cobrar", "#efeee5", 46], ["Pepe: desde las 8 con la pala", "#efeee5", 46]], 46, ROJO),
+  rotP5: crearRotulo([["Arena regalada:", "#efeee5", 58], ["$ 7.200", "#efeee5", 86], ["Segundo viaje: sin cobrar", "#efeee5", 54]], 56, ROJO),
   rotQ1: crearRotulo([["Cada entrega con [ubicación],", null, 50], ["contacto y franja", null, 50]], 50),
   rotQ2: crearRotulo([["Al cliente le avisa solo:", null, 52], ["sale y a qué [hora] llega", null, 52]], 52),
   rotQ3: crearRotulo([["El chofer va al [pin],", null, 56], ["no al eucalipto", null, 56]], 56),
@@ -1086,7 +1093,7 @@ const CQ1m = (k) => L2([-0.42, 1.62, -1.4, 0.38, 1.38, 0.62, 42], [-0.4, 1.62, -
 const CQ1g = (k) => L2([-0.2, 1.55, 1.55, -0.55, 1.36, -0.6, 44], [-0.22, 1.55, 1.42, -0.55, 1.38, -0.6, 42], k);   // Gustavo: "Mandame la ubicación."
 const CP4m = (k) => L2([XO + 4.4, 1.52, 2.25, XO + 2.85, 1.38, 1.3, 44], [XO + 4.3, 1.5, 2.15, XO + 2.85, 1.4, 1.3, 42], k);   // del lado de Tito: Mónica asomada                  // el mostrador: Mónica y Gustavo
 const CQ2m = (k) => L2([XO + 0.4, 1.62, 5.6, XO + 1.5, 1.05, 1.9, 46], [XO + 0.5, 1.58, 5.2, XO + 1.45, 1.05, 1.8, 44], k);          // la obra: Mónica avisa, Pepe se levanta
-const CQ3c = (k) => L2([XK + 0.92, 2.32, -35.0, XK - 1.1, 2.2, -35.7, 50], [XK + 0.86, 2.31, -35.05, XK - 1.1, 2.2, -35.75, 47], k);   // Cacho y el eucalipto por la ventanilla
+const CQ3c = (k) => L2([XK + 0.6, 2.27, -42.45, XK - 0.55, 2.2, -41.62, 52], [XK + 0.55, 2.27, -42.4, XK - 0.55, 2.2, -41.62, 48], k);   // (r1) 3/4 de frente, el eucalipto atrás   // Cacho y el eucalipto por la ventanilla
 const CQ4 = (k) => L2([XO - 1.7, 3.2, -2.9, XO - 0.25, 1.25, 2.7, 50], [XO - 1.6, 3.05, -2.6, XO - 0.25, 1.25, 2.7, 48], k);   // la descarga, de costado
 const CQ4f = (k) => L2([XO + 2.2, 1.75, -3.0, XO + 1.45, 1.12, -0.2, 46], [XO + 2.15, 1.72, -2.8, XO + 1.45, 1.12, -0.2, 44], k);   // Pepe firma en el celular de Cacho        // la descarga en lo de Mónica
 const CQ5 = (k) => L2([0.3, 1.55, -1.45, -0.45, 1.3, 0.6, 46], [0.18, 1.5, -1.1, -0.5, 1.33, 0.6, 42], k);                          // Tito desde el lado de Gustavo
@@ -1098,11 +1105,9 @@ function armarPlanos() {
   P("P1", 0, T.p2, CP1); P("P2", T.p2, T.p3, CP2); P("P3", T.p3, T.p3h, CP3); P("P3h", T.p3h, T.grua);
   // la grúa: sale por el parabrisas y sube hasta ver el camión chico en el camino y las dos filas de eucaliptos
   P("P3g", T.grua, T.p3c, null, [
-    [T.grua, XK + 0.5, 2.3, 0.1, XK - 0.1, 2.2, -6, 54],
-    [T.grua + 0.45, XK + 0.15, 2.3, -0.6, XK, 2.2, -8, 56],
-    [T.grua + 0.95, XK + 0.1, 3.6, -3.2, XK, 1.6, -16, 56],
-    [T.grua + 1.6, XK + 0.8, 7.2, 2.5, XK, 0.8, -14, 54],
-    [T.p3c, XK + 1.2, 7.6, 12.0, XK, 0.5, -14, 52]]);
+    [T.grua, XK + 0.8, 2.2, 9.0, XK, 1.6, 0.5, 50],
+    [T.grua + 0.9, XK + 1.0, 4.4, 10.5, XK, 1.1, -4, 52],
+    [T.p3c, XK + 1.2, 7.6, 12.5, XK, 0.6, -12, 52]]);   // (r1) la grúa arranca detrás del camión y sube con el camión en cuadro
   P("P3c", T.p3c, T.p4, CP3c); P("P4", T.p4, r2(T.m8 - 0.12), null, [[T.p4, ...CP4(0)], [r2(T.g7 - 0.05), ...CP4(0.15)], [r2(T.m8 - 0.12), ...CP4(1)]]); P("P4m", r2(T.m8 - 0.12), T.p5, CP4m);
   // la cámara, del lado de Tito (Mónica asomada), gira hacia la montaña de arena y Tito
   P("P5", T.p5, P1, null, [
@@ -1152,10 +1157,10 @@ const MON0 = { x: 0.38, z: 0.62 }, TITO0 = { x: -0.6, z: 0.72, giro: Math.PI - 0
 const MON_O = { x: XO + 1.75, z: 2.05 }, MED_P = { x: MED.x - 0.42, z: 1.35 };
 const PEPE_O = { x: XO + 1.05, z: 1.25 }, TITO_O = { x: XO + 4.9, z: 2.1 }, PEON_O = { x: XO + 6.2, z: 0.0 };
 const CACHO_C = { x: -0.55, z: 0.42, y: CAMION.cab.piso + 0.52 - 0.6 };   // sentado al volante (local del camión)
-const CACHO_O = { x: XO + 1.18, z: -0.35 }, PEPE_Q4 = { x: XO + 1.85, z: -0.12 };
+const CACHO_O = { x: XO + 1.05, z: -0.35 }, PEPE_Q4 = { x: XO + 2.0, z: -0.12 };   // (r1) más separados: las cabezas no se tocan
 const FIRMA_P = V3((CACHO_O.x + PEPE_Q4.x) / 2, 0.84, (CACHO_O.z + PEPE_Q4.z) / 2 - 0.12);   // el celular de Cacho, entre los dos
 // la pala de Pepe: la punta en el piso adelante del balde, el mango hacia su cara
-const PALA_PIE = V3(PEPE_O.x, 0, PEPE_O.z + 0.62), PALA_INC = -0.3;
+const PALA_PIE = V3(PEPE_O.x + 0.16, 0, PEPE_O.z + 0.45), PALA_INC = -0.06;   // (r1) el mango al costado de la cara, no adentro
 const palaPunto = (s) => V3(PALA_PIE.x, s * Math.cos(PALA_INC), PALA_PIE.z + s * Math.sin(PALA_INC));
 // ---- Gustavo ----
 function poseGustavo(t) {
@@ -1208,7 +1213,7 @@ function poseMonica(t, pa) {
   if (pa === "Q2m") {
     // en su obra con el celular en las manos: "Pepe: diez y cuarenta."
     const hP = giroHacia(MON_O, PEPE_O);
-    const p = poseEn(t, [[0, { x: MON_O.x, z: MON_O.z, giro: hP + 0.35, ...aC(0.1, 0.35), ...MEDIA, ...BRAZOS.celular }], [T.m14 + 0.2, { ...aC(0.35, 0.05), ...AMABLE }, 0.25]]);
+    const p = poseEn(t, [[0, { x: MON_O.x, z: MON_O.z, giro: -0.55, ...aC(0.0, 0.35), ...MEDIA, ...BRAZOS.celular }], [T.m14 + 0.2, { ...aC(-0.55, 0.05), ...AMABLE }, 0.25]]);   // (r1) de 3/4 a cámara, el celular a la vista
     p.t = t; bocaVoz(p, t, T.m14, ENV.m14, 0.5); return p;
   }
   return lejos(0);
@@ -1217,13 +1222,14 @@ function poseMonica(t, pa) {
 function posePepe(t, pa) {
   if (P1P.has(pa) || pa === "Q2m") {
     // sentado en el balde dado vuelta, abrazado a la pala (la mejilla en el mango); Q2m: se levanta y suelta la pala
-    const up = pa === "Q2m" ? eio(sg(t, T.levanta, T.levanta + 0.4)) : 0;
+    const up = pa === "Q2m" ? eio(sg(t, T.levanta + 0.05, T.levanta + 0.45)) : 0;
     const p = poseEn(t, [[0, { x: PEPE_O.x, z: PEPE_O.z, giro: -0.15, sentado: 1, inclina: 0.12, ...aC(0.1, 0.02, 0.22), ...ABURRIDO, ...BRAZOS.costado }],
       ...(pa !== "P1" && pa !== "Q2m" ? [[T.m8 + 0.3, { ...aC(0.75, 0.0, 0.1), ...DUDA }, 0.3]] : []),
       ...(pa === "Q2m" ? [[T.m14 + 0.3, { ...aC(0.6, 0.0, 0.05), ...CARA.sorpresa }, 0.25], [T.p15 + 0.1, { ...aC(0.2, -0.05, 0.0), ...FELIZ }, 0.25]] : [])]);
-    p.y = lerp(-0.25, 0, up); p.sentado = 1 - up; p.inclina = lerp(p.inclina, 0.0, up);
-    const suelta = pa === "Q2m" ? sg(t, T.levanta + 0.15, T.levanta + 0.35) : 0;
-    if (suelta < 1) { manoA(pepe, p, palaPunto(0.82), 1 - suelta, "D"); manoA(pepe, p, palaPunto(1.0), 1 - suelta, "I"); }
+    p.y = lerp(-0.25, 0, up); p.sentado = 1 - up; p.inclina = lerp(p.inclina, 0.0, up); p.z = PEPE_O.z + 0.5 * up;   // (r1) se para y da un paso adelante del balde
+    if (up > 0 && up < 1) p.paso = 1;
+    const suelta = pa === "Q2m" ? sg(t, T.levanta - 0.4, T.levanta - 0.25) : 0;   // (r1) suelta la pala ANTES de pararse
+    if (suelta < 1) { manoA(pepe, p, palaPunto(0.68), 1 - suelta, "D"); manoA(pepe, p, palaPunto(0.86), 1 - suelta, "I"); }
     if (pa === "Q2m" && t >= T.levanta + 0.45) { const s = Math.sin((t - T.levanta) * 3) * 0.03; p.manoI = [0.22, 0.95 + s, 0.05]; p.manoD = [-0.22, 0.95 - s, 0.05]; p.codoI = [1, 0.2, -0.2]; p.codoD = [-1, 0.2, -0.2]; }   // se estira
     p.t = t; bocaVoz(p, t, T.p15, ENV.p15, 0.6); return p;
   }
@@ -1320,9 +1326,9 @@ const OBRA_P = new Set(["P1", "P4", "P4m", "P5", "Q2m", "Q4", "Q4f"]), CAMINO_P 
 function ponerCamionPara(t, pa) {
   CAMV.visible = true; let incl = 0, carga = 1;
   if (pa === "P3" || pa === "P3h" || pa === "P3g" || pa === "P3c") ponerCamionEn(XK, 0, 0);
-  else if (pa === "P5") { const u = sg(t, T.p5 + 0.3, P1 + 0.5); ponerCamionEn(XO + 6.0 + 9.0 * ei(u), 7.1, -Math.PI / 2); carga = 0; }
-  else if (pa === "Q3" || pa === "Q3c") { const u = pa === "Q3c" ? 1 : eo(sg(t, T.q3, T.q3c + 0.1)); ponerCamionEn(XK, lerp(-19, -35.5, u), 0); }
-  else if (pa === "Q4" || pa === "Q4f") { ponerCamionEn(XO - 0.25, 7.95, Math.PI); incl = eio(sg(t, T.descarga, T.descarga + 0.9)); carga = 1 - eo(sg(t, T.descarga + 0.4, T.descarga + 1.6)); }
+  else if (pa === "P5") { const u = sg(t, T.p5, P1 + 0.8); ponerCamionEn(XO + 3.5 + 9.0 * ei(u), -5.6, -Math.PI / 2); carga = 0; }   // (r1) se va por atrás de la obra de Tito, a la vista
+  else if (pa === "Q3" || pa === "Q3c") { const u = pa === "Q3c" ? 1 : eo(sg(t, T.q3, T.q3c + 0.1)); ponerCamionEn(XK, lerp(-22, -42, u), 0); }
+  else if (pa === "Q4" || pa === "Q4f") { ponerCamionEn(XO - 0.25, 8.45, Math.PI); incl = eio(sg(t, T.descarga, T.descarga + 0.9)); carga = 1 - eo(sg(t, T.descarga + 0.4, T.descarga + 1.6)); }
   else { CAMV.visible = false; }
   ponerBatea(CAMV, incl, carga);
   { const ch = CAMV.userData.chorro; ch.visible = CAMV.visible && incl > 0.45 && carga > 0.04 && carga < 0.98;
@@ -1335,11 +1341,11 @@ function renderAt(tIn) {
   const pl = planoEn(t); planoActual = pl[0];
   const pa = planoActual;
   const afuera = OBRA_P.has(pa) || CAMINO_P.has(pa);
-  luces(afuera ? "afuera" : pa.startsWith("Q1") ? "tarde" : "manana", CAMINO_P.has(pa) ? XK : XO + 1, CAMINO_P.has(pa) ? (pa.startsWith("Q") ? -35 : 0) : 1.5);
+  luces(afuera ? "afuera" : pa.startsWith("Q1") || pa.startsWith("Q5") || pa === "C" ? "tarde" : "manana", CAMINO_P.has(pa) ? XK : XO + 1, CAMINO_P.has(pa) ? (pa.startsWith("Q") ? -35 : 0) : 1.5);
   const cam = ponerCamionPara(t, pa);
   // ---- cámara ----
   if (pl[2]) ponerCam(catmull(pl[2], t), t);
-  if (pa === "P3h") { HOJA.updateMatrixWorld(true); const h = HOJA.getWorldPosition(new THREE.Vector3()); const k = sg(t, T.p3h, T.grua); ponerCam([h.x, h.y - lerp(0.26, 0.2, eo(k)), h.z + lerp(0.95, 0.8, eo(k)), h.x, h.y - 0.02, h.z, 38], t); }
+  if (pa === "P3h") { HOJA.updateMatrixWorld(true); const h = HOJA.getWorldPosition(new THREE.Vector3()); const k = sg(t, T.p3h, T.grua); ponerCam([h.x + 0.04, h.y - lerp(0.3, 0.22, eo(k)), h.z + lerp(1.3, 0.98, eo(k)), h.x + 0.02, h.y - 0.07, h.z, 38], t); }   // (r1) más lejos: se ve el parasol y el parabrisas; push-in lento
   if (pa === "P2" && t >= T.vibra - 0.05) { CEL_GU.updateMatrixWorld(true); const c = CEL_GU.getWorldPosition(new THREE.Vector3()); const k = eio(sg(t, T.vibra + 0.05, T.p3)); const a = CP2(1); ponerCam([lerp(a[0], c.x + 0.03, k), lerp(a[1], c.y + 0.06, k), lerp(a[2], c.z + 0.34, k), lerp(a[3], c.x, k), lerp(a[4], c.y, k), lerp(a[5], c.z, k), lerp(44, 36, k)], t); }
   if (VER && VER.startsWith("cam:")) ponerCam(VER.slice(4).split(",").map(Number), t);
   if (VER === "portada") ponerCam([XO + 1.2, 1.65, 4.9, XO + 1.25, 1.05, 1.6, 44], t);
@@ -1350,18 +1356,18 @@ function renderAt(tIn) {
   TABLET.visible = p2; TABLET.position.set(pa === "C" ? -0.12 : -0.3, Y, 0.0); TABLET.rotation.y = pa === "Q5" || pa === "Q5g" ? Math.PI - 0.15 : 0.75; if (pa === "C") TABLET.rotation.y = -0.4;
   ponerTablet3D(t); pantallasCel(t, pa);
   HORM_T.userData.eje.rotation.y = t * 3.2; HORM_M.userData.eje.rotation.y = 0;
-  PILA_M.visible = pa === "Q4" || pa === "Q4f"; if (PILA_M.visible) { PILA_M.position.x = PILA_Q4.x; PILA_M.position.z = PILA_Q4.z; const k = eo(sg(t, T.descarga + 0.35, T.descarga + 1.5)); PILA_M.scale.set(Math.max(0.01, 0.3 + 0.7 * k), Math.max(0.01, k), Math.max(0.01, 0.3 + 0.7 * k)); PILA_M.position.y = 0.47 * k; }
+  PILA_M.visible = pa === "Q4" || pa === "Q4f"; if (PILA_M.visible) { PILA_M.position.x = PILA_Q4.x; PILA_M.position.z = PILA_Q4.z; const k = eo(sg(t, T.descarga + 0.35, T.descarga + 1.5)); PILA_M.scale.set(Math.max(0.01, 0.4 + 1.0 * k), Math.max(0.01, 1.1 * k), Math.max(0.01, 0.4 + 1.0 * k)); PILA_M.position.y = 0.52 * k; }
   BALDE.visible = pa !== "Q4" && pa !== "Q4f";
   PIN.visible = pa === "Q3" || pa === "Q3c";
-  if (PIN.visible) { const b = Math.sin(t * 4) * 0.08; const lleg = eo(sg(t, T.q3 + 0.2, T.q3 + 0.6)); PIN.position.set(EU_M.x + 0.9, (pa === "Q3c" ? 3.1 : 5.4) + b + (1 - lleg) * 4, EU_M.z + 1.4); PIN.rotation.y = t * 1.5; PIN.scale.setScalar(pa === "Q3c" ? 1.0 : 1.6); }
+  if (PIN.visible) { const b = Math.sin(t * 4) * 0.08; const lleg = eo(sg(t, T.q3 + 0.45, T.q3 + 0.85)); PIN.position.set(EU_M.x + 0.9, (pa === "Q3c" ? 2.5 : 5.4) + b + (1 - lleg) * 4, EU_M.z + 1.4); PIN.rotation.y = Math.atan2(camera.position.x - PIN.position.x, camera.position.z - PIN.position.z); PIN.scale.setScalar(pa === "Q3c" ? 1.0 : 1.6); }
   // la pala de Pepe: apoyada en él (o caída cuando la suelta)
-  { const cae = pa === "Q2m" ? ei(sg(t, T.levanta + 0.25, T.levanta + 0.6)) : 0; PALA_P.visible = P1P.has(pa) || pa === "Q2m";
-    PALA_P.position.copy(PALA_PIE); PALA_P.rotation.set(lerp(PALA_INC, Math.PI / 2 - 0.04, cae), 0, 0); }
+  { const cae = pa === "Q2m" ? ei(sg(t, T.levanta - 0.3, T.levanta)) : 0; PALA_P.visible = P1P.has(pa) || pa === "Q2m";
+    PALA_P.position.copy(PALA_PIE); PALA_P.rotation.set(PALA_INC * (1 - cae), 0, -cae * (Math.PI / 2 - 0.05)); }   // (r1) cae de costado, lejos de la cara
   // ---- personajes ----
   gustavo.poner(poseGustavo(t));
   monica.poner(poseMonica(t, pa));
   cacho.poner(poseCacho(t, pa));
-  CEL_CAM.visible = pa === "Q4" || pa === "Q4f"; if (CEL_CAM.visible) { CEL_CAM.position.copy(FIRMA_P); CEL_CAM.rotation.set(-1.15, Math.PI + 0.1, 0, "YXZ"); CEL_CAM.scale.setScalar(1.35); CEL_CAM.updateMatrixWorld(true); }
+  CEL_CAM.visible = pa === "Q4" || pa === "Q4f"; if (CEL_CAM.visible) { CEL_CAM.position.copy(FIRMA_P); CEL_CAM.lookAt(camera.position); CEL_CAM.scale.setScalar(1.9); CEL_CAM.updateMatrixWorld(true); CEL_CAM.scale.setScalar(1.35); CEL_CAM.updateMatrixWorld(true); }
   { const pp = posePepe(t, pa); pepe.poner(pp); }
   tito.poner(poseTito(t, pa));
   peonT.poner(posePeon(t, pa));
@@ -1379,7 +1385,7 @@ function renderAt(tIn) {
     else { const a = manoMundo(monica, "I", new THREE.Vector3()), b = manoMundo(monica, "D", new THREE.Vector3()); const ry = monica.raiz.rotation.y; CEL_MO.position.copy(a.add(b).multiplyScalar(0.5)).add(V3(Math.sin(ry) * 0.04, 0.07, Math.cos(ry) * 0.04)); CEL_MO.rotation.set(-0.55, ry, 0, "YXZ"); }
     CEL_MO.scale.setScalar(1.25);
   }
-  PALA_T.visible = pa === "P5"; if (PALA_T.visible) { enManoDe(PALA_T, tito, "D", V3(0, -0.85, 0)); PALA_T.rotation.set(0, tito.raiz.rotation.y, 0.1); }
+  PALA_T.visible = pa === "P5"; if (PALA_T.visible) { PALA_T.rotation.set(0, tito.raiz.rotation.y, 0.1); PALA_T.updateMatrixWorld(true); const m = manoMundo(tito, "D", new THREE.Vector3()); const h = PALA_T.localToWorld(V3(0, 0.95, 0)).sub(PALA_T.position); PALA_T.position.copy(m).sub(h); }   // (r1) el mango en el puño
   PALA_PE.visible = pa === "P5"; if (PALA_PE.visible) { const a = manoMundo(peonT, "D", new THREE.Vector3()), b = manoMundo(peonT, "I", new THREE.Vector3()); const d = b.clone().sub(a).normalize(); PALA_PE.position.copy(a).addScaledVector(d, -0.75); PALA_PE.quaternion.setFromUnitVectors(V3(0, 1, 0), d); }
   // ---- insertos ----
   const INS = { Q1t: INS_T, Q5i: INS_T, Q2c: INS_O, Q4i: INS_O }[pa];
@@ -1391,6 +1397,7 @@ function renderAt(tIn) {
     INS.g.position.set(0, 0, -1); INS.g.scale.setScalar(kk * PXK * lerp(1.0, 1.035, eo(k)));
   }
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
+  FLASH.visible = pa === "Q4f" && t >= T.foto && t < T.foto + 0.1; if (FLASH.visible) FLASH.material.opacity = 0.75 * (1 - (t - T.foto) / 0.1);
 
   // ---- tarjetas ----
   for (const k in GL) GL[k].visible = false;
@@ -1402,14 +1409,14 @@ function renderAt(tIn) {
     const dos = (k, ti, cx, cy, obj, kc = k) => { if (t < ti - 0.04) return; const tc = ti + CORTE[kc]; if (t < tc) ponerGlobo(GL[k + "a"], cx, cy, ent(ti - 0.04), obj, 1); else ponerGlobo(GL[k], cx, cy, 0.94 + 0.06 * bk(sg(t, tc, tc + 0.18)), obj, 1); };
     const rot = (k, ti, cy = 1790) => { if (t >= ti) ponerGlobo(GL[k], 540, cy, ent(ti), null, 1); };
     if (pa === "P1") dos("m1", T.m1, 620, 1420, boca(monica));
-    if (pa === "P2") uno("g2", T.g2, 560, 430, boca(gustavo));
+    if (pa === "P2") uno("g2", T.g2, 560, 430, boca(gustavo), T.vibra + 0.12);
     if (pa === "P3") dos("c3", T.c3, 600, 1380, boca(cacho));
-    if (pa === "P3h") { ponerGlobo(GL.c3, 540, 1450, 1, null, 1); rot("rotP3", T.rotP3, 1740); }
+    if (pa === "P3h") { ponerGlobo(GL.c3, 540, 1580, 1, null, 1); rot("rotP3", T.rotP3 + 0.4, 1790); }
     if (pa === "P3g") { CEL_CA.updateMatrixWorld(true); dos("g4", T.g4, 540, 1500, t < T.grua + 0.5 ? objPx(CEL_CA) : null); }
-    if (pa === "P3c") uno("c5", T.c5, 560, 1420, boca(cacho));
+    if (pa === "P3c") uno("c5", T.c5 + 0.14, 560, 1420, boca(cacho));
     if (pa === "P4") { uno("m6", T.m6, 560, 430, boca(monica), T.g7 - 0.02); CEL_MO.updateMatrixWorld(true); uno("g7", T.g7, 380, 420, objPx(CEL_MO), T.m8 - 0.02); }
     if (pa === "P4m") uno("m8", T.m8, 540, 1300, boca(monica));
-    if (pa === "P5") { uno("t9", T.t9, 560, 420, boca(tito)); rot("rotP5", T.rotP5, 1640); }
+    if (pa === "P5") { uno("t9", T.t9, 560, 420, boca(tito)); rot("rotP5", T.rotP5, 1600); if (t >= T.rotP5) { const [ax, ay] = enPantalla(V3(PILA_T.position.x - 0.4, 0.9, PILA_T.position.z + 0.8)); ponerGuia(GUIAS[0], 540, 1480, ax, ay, eo(sg(t, T.rotP5, T.rotP5 + 0.25))); } }
     if (pa === "Q1") uno("g11", T.g11, 420, 380, boca(gustavo));
     if (pa === "Q1m") uno("m12", T.m12, 560, 420, boca(monica));
     if (pa === "Q1g") uno("g13", T.g13, 560, 400, boca(gustavo));
