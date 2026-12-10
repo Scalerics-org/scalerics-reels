@@ -72,3 +72,26 @@ triángulo y en la pausa antes de "No. Es un equipo." (no se corta seca); stinge
 - Las voces se eligieron por el STT, no al oído: confirmar "cargale", "pedías", "Pidió este" (que no suene "esto") y
   "el stock".
 - No hay render todavía (el render final va después de la revisión).
+
+## Ronda 2 de corrección (10-12, sobre revision-arte-r1, revision-guion-r1, revision-sonido-r1)
+**46,9 s.** Parte 1 0-25,1 · cartel 25,1-26,72 · parte 2 26,72-46,9 (43 %; 47 % con el cartel) · cierre 43,93 (2,97 s).
+Render final: `renders/r2/dist-pediste-final.mp4` (-14,0 LUFS, TP -1,9 dBTP). Render SwiftShader ~12,5-13 min.
+- Voces: 07-hector nueva ("Rubén, el papel se te acaba todos los primeros lunes.", toma e ×1,2); 02-ruben nueva (toma c,
+  "veinte" claro, ×1,06); r8 ×1,05; r10 con 0,45 s entre "No." y "Es un equipo." (+2,5 dB); d3 y d15 +1,5 dB; r17 ×1,24.
+- Puesta: Rubén atrás al medio, Darío adelante a la izquierda (junto a la bahía A-4), Nico adelante a la derecha; el rollo
+  rueda desde la cámara y frena en la punta del zapato de Rubén, en el medio de los tres. Cuadro 0 con rótulo "PAPEL
+  HIGIÉNICO · 0" con guía al hueco, chip arriba (262 px), inserto del celular de Nico (1,27-2,12).
+- Planos sueltos (P2, P2d, P2n, P4, P4r, P4c, P5r) muestran solo al que está en cuadro (sin nucas en primer término).
+- Triángulo de frente en picado (1,32 s): cada uno señala de costado al siguiente, caras a 3/4, rollo en el medio.
+- Sin el montaje P3: "La papelera tarda 5 días" + 14 pedidos + $ 312.000 en el rótulo de la partida con Héctor.
+- "Quince empleados." push-in limpio + corte a un plano medio en "Y el stock…" con las tres órdenes; suena el celular,
+  "Papelera · llamando…" legible (17,5-18,0), "¿Es un error?" / pausa 0,62 / "No." / 0,45 / "Es un equipo.";
+  "Cinco días después.": la montaña (40 pallets, viga de techo, rollo arriba) llena el cuadro con Rubén chiquito al pie,
+  rótulo de $ 630.000 1,42 s.
+- Q1: aviso con "Punto de pedido", "200 fardos" que entra, "Enviada" + rótulo 1,3 s (60 px). Q2: Nico y Darío junto a
+  Rubén; Q2f: el celular grande ("En camino · 200 fardos · Llega el lunes 7:00") con los dedos entrando. Q3 1,5 s.
+- Q4 arranca en "Darío, cargale veinte."; Q4b primer plano del rollo frenado por el pie de Darío en "Hay."; Pedido ✓
+  1,3 s; panel de la semana 1,6 s; cierre con la cara arriba, tarjeta en 960 y línea chica en 1420 ("Un sistema que
+  avisa antes de que se acabe · scalerics.com"). Calendario MAYO 27 (miércoles 27/05/2026 → lunes 1/06/2026).
+- Sonido: el rollo y su frenazo más arriba, sin marcha atrás, ring + vibra antes de la papelera, descarga en la montaña,
+  limitador 0,75. medir.py: voz-resto mínimo +7,3 LU; tramos sin voz ≤ -32,4 LUFS.

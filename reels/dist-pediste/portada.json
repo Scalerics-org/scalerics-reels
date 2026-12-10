@@ -1,14 +1,14 @@
 {
- "t": 0.6,
+ "t": 10.3,
  "chica": "Lunes, 8 de la mañana.",
  "grande": "¿Pediste?",
  "sello": "DISTRIBUIDORAS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
- "zoom": 1.0,
+ "zoom": 1.25,
  "foco": "30%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "Cuadro limpio del cuadro 0 (P1, ~0,6 s): Rubén con el mate al centro, Darío frente al hueco del rack (PAPEL HIGIÉNICO · A-4) a la izquierda, Nico con el celular a la derecha, el portón claro atrás. Fondo limpio: LIMPIO=1 SINAUDIO=1 node gen.mjs; ./snap.sh \"0.6\" port; copiar renders/snap/port/frame-*.png a portada-src/fondo-limpio.png; SINAUDIO=1 node gen.mjs. Alternativa más fuerte si se lee: P1b (4,6-5,4 s), el rollo contra el zapato. Afinar zoom/foco mirando la portada."
+ "nota": "(r2) Fondo limpio del triángulo (P2t, 10,3 s: los tres señalándose con el rollo en el medio): LIMPIO=1 SINAUDIO=1 node gen.mjs; ./snap.sh \"10.3\" port; copiar renders/snap/port/frame-*.png a portada-src/fondo-limpio.png; SINAUDIO=1 node gen.mjs."
 }

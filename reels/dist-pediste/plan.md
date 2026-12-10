@@ -34,7 +34,7 @@ distribuidora."**
   proveedor, que compre sin aprobación, que adivine la demanda, conexión automática con el sistema del proveedor, ni
   resultados en números fuera del caso. No es agente de IA; nunca "agente", "bot" ni "chatbot". "Pidió este." es un
   chiste de Rubén: en pantalla queda claro que el sistema **armó** la orden y Rubén la **aprobó** ("Yo dije que sí.").
-  Se nombra en el cartel ("Un sistema más tarde…"), en la línea chica final ("Un sistema que pide antes de que se acabe ·
+  Se nombra en el cartel ("Un sistema más tarde…"), en la línea chica final ("Un sistema que avisa antes de que se acabe ·
   scalerics.com") y en `descripcion.txt`. El cartel nunca dice "Scalerics".
 - **Palabra del cierre: REPONER.** No se usó nunca (STOCK sí, una vez). Es el verbo de la parte 2 y el del panel.
 - **Estructura (estimada, ~0,34 s por palabra + 0,35 s entre parlamentos + pausas):** parte 1 **0-22,0** + cartel
@@ -127,7 +127,7 @@ cartel: `assets/voice/narrador.wav` reusado. Se reusa con el MISMO audio en la p
 | **Q3** | 31,6-34,6 | Sin voz: el monitor de la oficina con el panel "A reponer" (≥ 70 % del ancho), push-in; el renglón del aceite pasa a "A reponer" y el cursor/dedo toca "Aprobar" → ✓; inserto chico de la papelera recibiendo: "Orden 0412 · 200 fardos · recibida ✓"; la línea del stock del papel baja y vuelve a subir antes de tocar el cero. | Monitor de la oficina (el de los dist-*), pantalla con la interfaz. | Interfaz Q3. Rótulo verde: "Avisa antes de que se acabe. La orden sale armada." |
 | **Q4** | 34,6-39,0 | **El encuadre del cuadro 0** (callback): chip "Lunes 1, 8:00", el mismo pasillo y la misma cámara baja, ahora el rack lleno de fardos y, al fondo por el muelle, el camión de la papelera que se va. Mismo audio de Nico y de Rubén; un rollo se escapa de un paquete abierto y rueda; Darío lo frena con el pie: "Hay." | Rack lleno (los fardos de P5), camión genérico crema y navy sin marca, el rollo. | Chip. Burbujas. Inserto chico (0,8 s): "Pedido ✓ · Súper Héctor · 20 fardos". |
 | **Q5** | 39,0-43,2 | Plano medio de Rubén en la baranda de la oficina, mate, mirando el depósito lleno; inserto del celular (≥ 60 % del alto) con el panel de la semana; "Quince empleados. Y nadie se tiene que acordar." | Oficina, baranda, depósito abajo. | Interfaz Q5. Burbuja Rubén. |
-| **Cierre** | 43,2-47,0 | Rubén a cámara, plano medio, en la baranda con el depósito lleno atrás; el mate. | Oficina/depósito. | Tarjeta desde "Comentá": "Comentá" / "REPONER" (recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último segundo: "Un sistema que pide antes de que se acabe · scalerics.com". |
+| **Cierre** | 43,2-47,0 | Rubén a cámara, plano medio, en la baranda con el depósito lleno atrás; el mate. | Oficina/depósito. | Tarjeta desde "Comentá": "Comentá" / "REPONER" (recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último segundo: "Un sistema que avisa antes de que se acabe · scalerics.com". |
 
 ## Objetos nuevos (específicos, que no se confundan con otra cosa)
 - **Rollo de papel higiénico:** cilindro blanco crema (`#f4f1e6` aprox.) de radio ~1,4 veces su alto/2, con el **tubo de
