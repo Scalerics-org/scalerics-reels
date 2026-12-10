@@ -320,6 +320,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-10T12:15 -->
+- 10-12 · `taller-te-transfiero` · Talleres mecánicos · Automatización de cobro (al cerrar la orden le llega al cliente el total con el detalle y link de pago o transferencia; el pago se marca solo; Pagado ✓ en la tablet antes de dar la llave; panel "Por cobrar") · Línea "ANTES QUE TODO", completo con Óscar · cierre "Comentá COBRO" (a confirmar en el guion) · reservado por la corrida de contacto@ 10-12 12:15 UTC
+- 10-12 · `dist-pediste` · Distribuidoras · Sistema a medida de compras y reposición (aviso de punto de pedido según lo que se vende por semana y la demora del proveedor; la orden al proveedor sale armada y Rubén la aprueba con un toque; panel "A reponer") · Línea "ANTES QUE TODO", completo con Rubén: "¿Pediste?" / "Pensé que pedías vos." · cierre a confirmar en el guion · reservado por la corrida de contacto@ 10-12 12:15 UTC
 
 
 
