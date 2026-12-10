@@ -1,4 +1,4 @@
-[sin narrador Orus: el chiste va en burbujas (la llave que Óscar no suelta, "Te transfiero." en tres bocas, la pizarra "ME TRANSFIEREN", la app del banco "cargando", remate: Óscar se lo dice al proveedor, "Te transfiero."; remate del remate: la libreta del proveedor con el mismo título y "Sos el quinto hoy."); la solución va en la interfaz recreada (la orden que se cierra en la tablet, el WhatsApp del cliente con el detalle y "Pagar", "Pagado ✓" antes de dar la llave, el recordatorio amable a Daniel, el panel "Por cobrar" que baja a $ 0) · voces por archivo en partes/*.txt · TIEMPOS REALES (construcción r0): total 52,07 s · parte 1 0-25,51 · cartel 25,51-27,79 · parte 2 27,79-48,57 · cierre 48,57-52,07 (COBRO desde 48,95; línea chica desde 50,47) · parte 2 + cierre 24,28 s (47 %; con el cartel, 51 %) · la solución en pantalla desde 28,14 (la orden en la tablet) · Sergio sin burbuja: va solo escrito en la pizarra; Hugo sin carpeta (lleva la factura en la mano)]
+[sin narrador Orus: el chiste va en burbujas (la llave que Óscar no suelta, "Te transfiero." en tres bocas, la pizarra "ME TRANSFIEREN", la app del banco "cargando", remate: Óscar se lo dice al proveedor, "Te transfiero."; remate del remate: la libreta del proveedor con el mismo título y "Sos el quinto hoy."); la solución va en la interfaz recreada (la orden que se cierra en la tablet, el WhatsApp del cliente con el detalle y "Pagar", "Pagado ✓" antes de dar la llave, el recordatorio amable a Daniel, el panel "Por cobrar" que baja a $ 0) · voces por archivo en partes/*.txt · TIEMPOS REALES (r1): total 49,0 s · parte 1 0-24,07 · cartel 24,07-26,33 · parte 2 26,33-46,07 · cierre 46,07-49,0 · sin el plano del auto que se va ni el de Hugo entrando ni el de Graciela en la silla · la pizarra de la parte 2 solo tiene el título viejo y Maxi lo borra · Sergio sin burbuja: va solo escrito en la pizarra]
 [parte 1 · el problema · "Mecánica Óscar" · viernes 27/11/2026 → lunes 30/11/2026]
 [0-6,4 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba y el chip "Viernes, 18:30." · el hatchback blanco de Walter (SBC 4127) ya abajo del elevador, rueda delantera recién puesta · Óscar en el banco de trabajo con la orden de trabajo (papel) en una mano y la llave con llavero de cartón "SBC 4127" en la otra · Walter, campera, estira la mano]
 WALTER: ¿Cuánto es, Óscar?
@@ -10,7 +10,7 @@ WALTER: Te transfiero.
 GRACIELA: Te transfiero a la noche.
 [Maxi: "Graciela · 9.200" · Daniel, ya arriba de su camioneta]
 DANIEL: Te transfiero mañana.
-[Maxi: "Daniel · 31.500" · Sergio, burbuja muda sin voz: "Mañana sin falta." · Maxi: "Sergio · 12.700" · Maxi subraya y suma: "TOTAL $ 71.800" · rótulo rojo apagado con guía a la pizarra (1,4 s): "De esto, $ 38.600 son repuestos que pagaste vos"]
+[Maxi: "Daniel · 31.500" · Sergio, burbuja muda sin voz: "Mañana sin falta." · Maxi: "Sergio · 12.700" · Maxi subraya y suma: "TOTAL $ 71.800" · rótulo rojo apagado con guía a la pizarra (1,4 s): "De esto, $ 38.600 son repuestos que le debés al proveedor"]
 [11,4-15,0 · P3 · sábado (chip "Sábado, 10:00.") · Maxi con el mate al lado de la pizarra]
 MAXI: Jefe, ¿transfirieron?
 [Óscar con el celular: inserto ≥ 60 % de la app del banco genérica, "Movimientos" con el circulito girando · el pulgar tira para abajo, una, dos, tres veces · el circulito sigue · nada nuevo]
@@ -22,8 +22,8 @@ HUGO: Óscar, son sesenta y cuatro mil.
 [remate del remate · Hugo, sin sorpresa, saca del bolsillo de la camisa una libreta · inserto ≥ 60 %: el título a mano es el mismo, "ME TRANSFIEREN", cuatro nombres de talleres arriba y escribe "Óscar" abajo]
 HUGO: Sos el quinto hoy.
 [Óscar mira la pizarra de él, mira la libreta de Hugo · stinger]
-NARRADOR: Un cobro automático más tarde.
-[cartel · 21,0-23,2 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un cobro automático" / "más tarde…" (nunca "Scalerics") · audio reusado de reels/contable-honorarios/assets/voice/narrador.wav (Rasalgethi, 2,18 s)]
+NARRADOR: Un link de pago más tarde.
+[cartel · 21,0-23,2 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un link de pago" / "más tarde…" (nunca "Scalerics") · audio nuevo de la r1 (Rasalgethi, 12-narrador-e, 2,16 s)]
 [parte 2 · la solución · el mismo taller, el mismo viernes]
 [23,2-29,4 · Q1 · el mismo encuadre del cuadro 0, chip "Viernes, 18:30." · antes de que Walter llegue al banco, Óscar toca en la tablet "Cerrar orden" (orden 1.612) · suena el celular de Walter en su bolsillo]
 WALTER: ¿Cuánto es, Óscar?

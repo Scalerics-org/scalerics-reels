@@ -36,8 +36,8 @@ proveedor (eso es Óscar con su banco, en Q4).
 
 ## Voces (Gemini TTS)
 Óscar Charon · Walter Umbriel · Maxi Puck · Graciela Gacrux · Daniel Schedar · Hugo (nuevo, el de los repuestos)
-Sadachbia · narrador del cartel Rasalgethi (audio reusado de `reels/contable-honorarios/assets/voice/narrador.wav`,
-"Un cobro automático más tarde."). Textos en `partes/NN-<personaje>.txt`; tonos en `partes/lineas.tsv`.
+Sadachbia · narrador del cartel Rasalgethi (toma nueva en la r1,
+"Un link de pago más tarde.", toma nueva 12-narrador-e, r1). Textos en `partes/NN-<personaje>.txt`; tonos en `partes/lineas.tsv`.
 
 ## Música y efectos (usados)
 Todos son grabaciones reales con licencia libre que ya estaban en el repo; nada sintetizado con ffmpeg. No se bajó nada nuevo.
@@ -54,4 +54,7 @@ Todos son grabaciones reales con licencia libre que ya estaban en el repo; nada 
 - Kenney (kenney.nl), CC0 1.0: `sfx/k-tick-1.wav` (cada tirón del pulgar en la app, cada renglón del panel), `sfx/k-cloth_1.wav` (el tirón de la manga), `sfx/paso-0..4.wav` (los pasos de Hugo).
 - `sfx/vibra.wav` (el celular de Walter que vibra): "Cell phone vibrate, on table hard surface.wav", SpliceSound, Freesound (https://freesound.org/people/SpliceSound/sounds/369839/; licencia en reels/abren-hoy/fuentes.md).
 - Biblioteca de HyperFrames del repo (`molde/assets/sfx`): `whoosh.mp3`, `whoosh-short.mp3`, `pop.mp3`, `notification.mp3`, `click-soft.mp3`, `glitch-1.mp3`.
-- Voces: Gemini TTS (Charon, Umbriel, Puck, Gacrux, Schedar, Sadachbia), `herramientas/voz.mjs`; el narrador del cartel ("Un cobro automático más tarde.", Rasalgethi) es el audio de `reels/contable-honorarios/assets/voice/narrador.wav`.
+- Voces: Gemini TTS (Charon, Umbriel, Puck, Gacrux, Schedar, Sadachbia), `herramientas/voz.mjs`; el narrador del cartel ("Un link de pago más tarde.", Rasalgethi) es una toma nueva de la r1 (partes/12-narrador.txt), con el mismo tono que el de contable-honorarios.
+
+- (r1) `sfx/motor.mp3` (la camioneta de Daniel en marcha, debajo de "Te transfiero mañana."), `sfx/k-cloth_1/2.wav` (Maxi borra la pizarra con la manga): ya estaban en el repo (créditos en reels/taller-filtro/fuentes.md).
+- (r1) El rótulo dice "De esto, $ 38.600 son repuestos que le debés al proveedor" (antes "que pagaste vos"): los repuestos se los fió Hugo, por eso el lunes viene a cobrar $ 64.000 (los $ 38.600 de estos cuatro autos más otros repuestos del mes; no se dice en el reel).

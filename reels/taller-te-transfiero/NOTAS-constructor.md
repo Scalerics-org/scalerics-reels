@@ -90,3 +90,54 @@ es el de la revisión: hecho después de las dos pasadas, con la mezcla corregid
   Maxi la borra en Q3b: es la del "antes").
 - Duración 52 s (plan ~45-48).
 - Voces sin oído humano; h9 ("Óscar, son…") el STT la transcribe "Buscar son".
+
+## Corrección r1 (10-12, sobre revision-arte-r1.md, revision-sonido-r1.md y revision-guion-r1.md + decisiones del coordinador)
+Duración 52,07 → **49,0 s** (parte 1 0-24,07 · cartel 24,07-26,33 · parte 2 26,33-46,07 · cierre 46,07-49,0, 2,93 s).
+- Tironcito (arte 1, guion 1, guion 6): la llave, el piolín y el cartón son un solo objeto (`ponerLlave` ata el piolín
+  al aro y al agujero después de ubicar las piezas: no hay saltos). Inserto P1k/Q1k con dos manos de inserto enfrentadas
+  (Walter desde la izquierda con el cartón, Óscar desde la derecha con la llave), sin personajes en cuadro (no asoma la
+  cabeza de Óscar); el piolín tenso entre los pulgares, Walter tira en pulsos, Óscar suelta y la llave cae colgando del
+  cartón. En el plano a dos las manos quedan a ~20 cm (no un apretón) y el cartón pasa de colgar de la llave a la mano de
+  Walter sin teletransporte. Q1k: la mano de Óscar entra con la llave y la deja de una; corte al plano a dos apenas pasa
+  (arte 15). Portada rehecha con esa toma (Walter entero, cartón legible).
+- Dedo de la tablet (arte 2): mano con antebrazo que entra por la derecha y adelante; la punta del índice sobre "Cerrar
+  orden" (`tocar()` ubica la punta exacta).
+- Notificación de Hugo (arte 3): "Transferencia / recibida ✓" en dos renglones, mano que sostiene el celular, 1,2 s quieta.
+- Globos fantasma (arte 4): sacados todos los globos que seguían en el plano siguiente.
+- Q4 (arte 5): Óscar tiene el celular en la mano izquierda (del lado de cámara), no agarra la factura; inserto Q4t de su
+  celular con el dedo tocando "Confirmar" → "Enviado ✓" mientras dice "Te transfiero.".
+- Manos de inserto (arte 6): todas con antebrazo; el dedo tira de verdad sobre la pantalla en la app (tres tirones), toca
+  "Pagar" (Walter, Daniel) y "Confirmar"; una mano sostiene cada celular desde abajo; la birome en la mano con la punta
+  sobre el renglón 5 al escribir y al tachar (no tapa los otros renglones).
+- Pizarra (arte 7, guion 3): en la parte 2 solo tiene el título viejo "ME TRANSFIEREN" y en Q3b Maxi lo borra con la manga.
+- Panel "Por cobrar" (arte 8, guion 4): el total baja con cada tilde con las sumas reales 71.800 → 53.400 → 44.200 →
+  12.700 → 0; el globo arriba de la tablet; la tablet más arriba de las manos.
+- App del banco (arte 9, guion 9): hora 10:00, "Proveedor −$ 12.400" alineado, renglones ≥ 36 px, circulito más grande,
+  celular más grande. Todos los celulares con la hora de su escena (10:00 sábado, 18:31 viernes, 9:01 lunes) y textos ≥ 36 px.
+- Recordatorio de Daniel (arte 10): hora 10:00, renglones cortados antes; el inserto ahora es en la vereda con su camioneta
+  atrás (el sábado), el globo arriba del celular.
+- WhatsApp de Walter (arte 11): celular ≥ 65 % del ancho, textos ≥ 38 px, "Pago recibido ✓" 0,8 s.
+- Maxi y la pizarra (arte 12): Maxi ya no tapa: la escritura es un plano de la pizarra con la mano de Maxi (inserto) y el
+  marcador sobre la letra; el renglón entero en cuadro (montos al lado de los nombres); P2f se abre a la pizarra entera
+  con el rótulo.
+- Maxi cortado (arte 13): cámara corrida en P3/Q3.
+- Graciela en la silla (arte 14): plano sacado (pasa a "Pagado" en el panel).
+- BAJA: paneo de vuelta (18) sin el parpadeo (corta en la pizarra); "ME TRANSFIEREN" de la libreta dentro de la hoja (19);
+  línea chica del cierre a 1430 px y más grande (20, guion 13); sin el plano del auto que se va (17) ni el de Hugo entrando.
+- Contraplano de Óscar en "Dieciocho mil cuatrocientos." (sonido 10): P1o.
+- Voces: h9 = 09-hugo-e (el STT oye "Óscar son 64000"; la c daba "64 coma" procesada), o13 = 13-oscar-f ("llegó el celular"),
+  g5 = 05-graciela-e ("a la noche"), w1 cortado en 0,84 s (sin la vocal de cola); o2 ×1,12, o4/d14/o15/h16/m7 ×1,05,
+  o17 ×1,1 para bajar la duración. Niveles: d6, o4, o4b, d14 +1,5 dB; h11 -1 dB (sonido 11).
+- Cartel nuevo (guion 7): "Un link de pago más tarde…", toma nueva de Rasalgethi (12-narrador-e, ×1,15).
+- Rótulo de plata (guion 2): "De esto, $ 38.600 son repuestos que le debés al proveedor"; descripcion.txt igual y sin
+  prometer que una transferencia común se marca sola (el pago con link se marca solo; la transferencia lleva la referencia).
+- Sonido: borrado con roce de manga (k-cloth) en vez de marcador (7); sin el ding de la libreta (8); motor de la camioneta
+  de Daniel (9); birome +4 dB (4); whoosh en el salto al sábado (5); sin ding/vibración/whoosh pisando la cola de "Te
+  transfiero." en Q4. Mezcla: la cama baja más bajo la voz (duck 0,2 → 0,5) y CAMA 9 → 7,5: mínimo voz-resto 7,0 LU,
+  mediana 28,5.
+- No hecho: montos de mano de obra (guion 11, opcional); "delanteros" en la tablet (guion 14); cartel MECÁNICA ÓSCAR cortado
+  en P4/Q4 (arte 21); plano final de P4 (arte 22).
+**Render r1 (para la revisión r2):** 24 min 55 s (1470 cuadros, 2 workers); paso10 → `renders/r2/taller-te-transfiero-final.mp4`: 49,00 s,
+-14,0 LUFS, pico -2,9 dBFS, máximo sin voz -32,6 LUFS (medir-sfx.py), voz-resto mínimo 7,0 LU (medir.py). Pasada propia: cuadros
+cada 0,5 s del mp4 (`renders/qa-r1/h*.png`) y 36 cortes a 30 fps (`renders/qa-r1/cortes0..2.png`): sin globos fantasma ni
+saltos de la llave.
