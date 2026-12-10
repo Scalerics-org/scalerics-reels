@@ -939,7 +939,7 @@ function dibujarEntregado(x, W, H, { llega = 1 }) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H);
   // el aviso de antes, arriba y chico
   x.fillStyle = "#ffffff"; x.strokeStyle = "#b4b2a3"; x.lineWidth = 4; x.beginPath(); x.roundRect(26, 214, W - 52, 110, [8, 26, 26, 26]); x.fill(); x.stroke();
-  x.fillStyle = "#3a4256"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(800, 46); x.fillText("Tu pedido salió · Llega 10:40", 46, 270);
+  x.fillStyle = "#3a4256"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(800, 46); x.fillText("Salió · Llega 10:40", 46, 270);   /* (r3) entra en el globo */
   fecha(x, W, 350, "HOY 10:41");
   const dy = (1 - eo(Math.min(1, llega))) * 60, X = 26, Y = 436 + dy, w = W - 52;
   x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(X, Y, w, 800, [8, 34, 34, 34]); x.fill(); x.stroke();
@@ -1155,7 +1155,7 @@ const LEJOS = { x: 12, z: 6 };
 const lejos = (k = 0) => ({ x: LEJOS.x + k, y: 0, z: LEJOS.z, giro: 0, ...BRAZOS.costado });
 const MON0 = { x: 0.38, z: 0.62 }, TITO0 = { x: -0.6, z: 0.72, giro: Math.PI - 0.55 };
 const MON_O = { x: XO + 1.75, z: 2.05 }, MED_P = { x: MED.x - 0.42, z: 1.35 };
-const PEPE_O = { x: XO + 1.05, z: 1.25 }, TITO_O = { x: XO + 4.9, z: 2.1 }, PEON_O = { x: XO + 6.2, z: 0.0 };
+const PEPE_O = { x: XO + 1.05, z: 1.25 }, TITO_O = { x: XO + 4.9, z: 2.1 }, PEON_O = { x: XO + 8.0, z: -0.2 };
 const CACHO_C = { x: -0.55, z: 0.42, y: CAMION.cab.piso + 0.52 - 0.6 };   // sentado al volante (local del camión)
 const CACHO_O = { x: XO + 1.05, z: -0.35 }, PEPE_Q4 = { x: XO + 2.0, z: -0.12 };   // (r1) más separados: las cabezas no se tocan
 const FIRMA_P = V3((CACHO_O.x + PEPE_Q4.x) / 2, 0.84, (CACHO_O.z + PEPE_Q4.z) / 2 - 0.12);   // el celular de Cacho, entre los dos
@@ -1420,7 +1420,7 @@ function renderAt(tIn) {
     if (pa === "P3h") { ponerGlobo(GL.c3, 540, 1420, 1, null, 1); rot("rotP3", T.rotP3 + 0.4, 1790); }
     if (pa === "P3g") { CEL_CA.updateMatrixWorld(true); dos("g4", T.g4, 540, 1500, t < T.grua + 0.5 ? objPx(CEL_CA) : null); }
     if (pa === "P3c") uno("c5", T.c5 + 0.14, 560, 1420, boca(cacho));
-    if (pa === "P4") { uno("m6", T.m6, 560, 430, boca(monica), T.g7 - 0.02); CEL_MO.updateMatrixWorld(true); uno("g7", T.g7, 380, 420, objPx(CEL_MO), T.m8 - 0.02); }
+    if (pa === "P4") { uno("m6", T.m6, 560, 430, boca(monica), T.g7 - 0.06); CEL_MO.updateMatrixWorld(true); uno("g7", T.g7, 380, 420, objPx(CEL_MO), T.m8 - 0.02); }
     if (pa === "P4m") uno("m8", T.m8, 540, 1300, boca(monica));
     if (pa === "P5") { uno("t9", T.t9, 560, 420, boca(tito)); rot("rotP5", T.rotP5, 1600); if (t >= T.rotP5) { const [ax, ay] = enPantalla(V3(PILA_T.position.x - 0.4, 0.9, PILA_T.position.z + 0.8)); ponerGuia(GUIAS[0], 540, 1480, ax, ay, eo(sg(t, T.rotP5, T.rotP5 + 0.25))); } }
     if (pa === "Q1") uno("g11", T.g11, 420, 380, boca(gustavo));
@@ -1428,7 +1428,7 @@ function renderAt(tIn) {
     if (pa === "Q1g") uno("g13", T.g13, 560, 400, boca(gustavo));
     if (pa === "Q1t") rot("rotQ1", T.rotQ1);
     if (pa === "Q2c") rot("rotQ2", T.rotQ2);
-    if (pa === "Q2m") { uno("m14", T.m14, 640, 400, boca(monica), T.p15 - 0.02); uno("p15", T.p15, 460, 420, boca(pepe)); }
+    if (pa === "Q2m") { uno("m14", T.m14, 640, 400, boca(monica), T.p15 - 0.06); uno("p15", T.p15, 460, 420, boca(pepe)); }
     if (pa === "Q3") rot("rotQ3", T.rotQ3, 1700);
     if (pa === "Q3c") uno("c16", T.c16, 560, 1420, boca(cacho));
     if (pa === "Q4f") rot("rotQ4", T.foto - 0.1, 1700);
