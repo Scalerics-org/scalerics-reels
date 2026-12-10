@@ -5,11 +5,11 @@
  "sello": "VETERINARIAS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
- "zoom": 1.42,
+ "zoom": 1.15,
  "foco": "100%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "nota": "Fondo: cuadro limpio (LIMPIO=1, sin chip, título ni globos) de P1 en t=1,0: Walter con la bolsa de 15 kg, Simón y la pizarrita RESERVADO · COCO · FIESTAS entera.",
- "foco_x": "52%"
+ "foco_x": "45%"
 }
