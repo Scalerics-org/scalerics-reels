@@ -597,7 +597,7 @@ const bolsaT = lienzo(320, 460, (x, w, h) => { x.fillStyle = "#e8d9b4"; x.fillRe
 const BOLSA = new THREE.Group(); scene.add(BOLSA);
 { BOLSA.add(caja(0.34, 0.5, 0.15, M.bolsa, 0, 0, 0, 0.05)); const f = plano(0.3, 0.43, bolsaT, 0, 0, 0.0755); BOLSA.add(f); const f2 = plano(0.3, 0.43, bolsaT, 0, 0, -0.0755); f2.rotation.y = Math.PI; BOLSA.add(f2); BOLSA.add(caja(0.3, 0.05, 0.1, M.bolsa, 0, 0.27, 0, 0.02)); sombras(BOLSA); }
 const CAMITA = new THREE.Group(); scene.add(CAMITA);
-{ const t = mesh(new THREE.TorusGeometry(0.2, 0.075, 12, 28), mat(0x1f3254, 0.9)); CAMITA.add(t); const b = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 28), mat(0xd9d7c9, 0.95)); b.rotation.x = Math.PI / 2; CAMITA.add(b); sombras(CAMITA); }
+{ const t = mesh(new THREE.TorusGeometry(0.2, 0.075, 12, 28), mat(0xc7655b, 0.95)); CAMITA.add(t); const b = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 28), mat(0xd9d7c9, 0.95)); b.rotation.x = Math.PI / 2; CAMITA.add(b); sombras(CAMITA); }
 // la correa de Simón (de la mano de Walter al collar)
 const CORREA = mesh(CIL1, mat(0x365f28, 0.7)); scene.add(CORREA);
 // =====================================================================================================
@@ -913,7 +913,7 @@ const SI_P = { x: -0.88, z: -0.12 };                    // Simón, sentado al la
 const GE_P = { x: 0.62, z: -0.55 };                    // el papá de Coco en el mostrador (Q1)
 const IN_D = { x: XR - 0.35, z: (DZ0 + DZ1) / 2 };     // Inés en la puerta del consultorio (Q4)
 const IN_C = { x: 0.62, z: 0.98 };                     // Inés a cámara (cierre), delante del mostrador
-const BR_6 = { x: 0.62, z: -2.3 };                    // Bruno frente al canil 6 (la tiza)
+const BR_6 = { x: 0.78, z: -2.42 };   // (r1) más a la derecha: la cabeza queda fuera del detalle de la tiza                    // Bruno frente al canil 6 (la tiza)
 const giroA = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
 CUAD.position.set(0.55, MOS.alto, MOS.z + 0.05); CUAD.rotation.y = Math.PI + 0.2;
 TEL.position.set(1.32, MOS.alto, MOS.z - 0.02); TEL.rotation.y = Math.PI - 0.3;
@@ -923,20 +923,20 @@ MATE.position.set(1.42, MOS.alto, MOS.z + 0.14);
 // CÁMARA: PLANOS [nombre, desde, claves | null (inserto)]; clave [t, px, py, pz, mx, my, mz, fov]
 // =====================================================================================================
 const CK = (globalThis.__CK || {});
-const K0 = CK.K0 || [0.2, 1.6, 2.85, -0.5, 1.32, -1.8, 48];          // el cuadro 0 (y Q3): por encima del hombro de Bruno
-const K0b = CK.K0b || [0.18, 1.6, 2.5, -0.5, 1.32, -1.8, 47];
+const K0 = CK.K0 || [0.2, 1.72, 2.85, -0.5, 1.36, -1.8, 48];          // el cuadro 0 (y Q3): por encima del hombro de Bruno
+const K0b = CK.K0b || [0.18, 1.72, 2.5, -0.5, 1.36, -1.8, 47];
 const KB = CK.KB || [-1.05, 1.78, -0.6, 0.85, 1.5, 0.6, 48];      // contraplano: Bruno (por detrás de Walter)
 const KW = CK.KW || [0.4, 1.75, 1.4, -0.3, 1.2, -0.72, 48];      // Walter de frente (desde el mostrador)
 const KB2 = CK.KB2 || [-0.2, 1.8, -1.3, 0.75, 1.25, 0.35, 42];    // Bruno abre el cuaderno
 const KC6 = CK.KC6 || [0.32, 1.0, -0.95, 0.03, 0.62, -2.75, 44];    // el canil 6 vacío
 const KTEL = CK.KTEL || [0.05, 1.72, -1.15, 0.85, 1.38, 0.55, 46];    // Bruno con el tubo
 const KB3 = CK.KB3 || [0.1, 1.72, -1.4, 0.85, 1.36, 0.55, 46];       // Bruno de cerca con el celular
-const KPIZ = CK.KPIZ || [-0.22, 0.98, -1.55, 0.12, 0.66, -2.72, 48]; // la pizarrita del 6
+const KPIZ = CK.KPIZ || [-0.32, 0.92, -1.6, 0.08, 0.66, -2.72, 46]; // la pizarrita del 6
 const KG = CK.KG || [-0.25, 1.35, 0.9, -0.63, 1.45, -2.9, 54];      // la guardería entera con la ventana (los aullidos)
 const KQ1 = CK.KQ1 || [2.3, 1.75, 1.4, 0.6, 1.3, -0.1, 52];        // el papá de Coco con Coco en brazos
 const KQ4 = CK.KQ4 || [1.25, 1.9, 3.2, 1.0, 1.25, -0.6, 50];     // Inés en la puerta, Bruno, los caniles
-const KQ1B = CK.KQ1B || [-0.05, 1.7, -1.15, 0.85, 1.42, 0.55, 46];   // (r1) contraplano de Bruno en Q1 ("Te mando el link.")
-const KQ4B = CK.KQ4B || [1.85, 1.72, -0.75, 0.85, 1.45, 0.58, 46];   // (r1) Bruno de 3/4 para "Avisó."
+const KQ1B = CK.KQ1B || [-0.2, 1.7, -0.9, 0.85, 1.42, 0.58, 46];   // (r1) contraplano de Bruno en Q1 ("Te mando el link.")
+const KQ4B = CK.KQ4B || [1.5, 1.85, -1.1, 0.85, 1.45, 0.58, 44];   // (r1) Bruno de 3/4 para "Avisó."
 const KC = CK.KC || [0.55, 1.4, 3.6, 0.5, 1.0, -0.2, 44];        // el cierre
 const off = (k, d) => k.map((v, i) => v + (d[i] ?? 0));
 const PLANOS = [
@@ -989,7 +989,7 @@ function poseBruno(t) {
   // ---- frente al canil 6: borra y escribe con la tiza (P5p, P5g) ----
   if (pa === "P5p" || pa === "P5g") {
     const p = poseEn(t, [
-      [0, { x: BR_6.x, z: BR_6.z, giro: -2.1, inclina: 0.4, ...aC(0.0, 0.35), ...CARA.resignado, ojos: { abiertos: 0.6, tension: 0.4, y: -0.6 }, manoD: [-0.2, 0.2, 0.3], manoI: [0.25, 0.05, 0.12], codoD: [-0.8, -0.5, 0], codoI: [0.8, -0.6, 0] }],
+      [0, { x: BR_6.x, z: BR_6.z, giro: -1.95, inclina: 0.3, ...aC(0.0, 0.35), ...CARA.resignado, ojos: { abiertos: 0.6, tension: 0.4, y: -0.6 }, manoD: [-0.2, 0.2, 0.3], manoI: [0.25, 0.05, 0.12], codoD: [-0.8, -0.5, 0], codoI: [0.8, -0.6, 0] }],
       [r2(T.p5g), { inclina: 0.05, ...aC(-0.4, 0.0), ...CARA.resignado, ojos: { abiertos: 0.55, tension: 0.5 }, manoD: [-0.26, 0.0, 0.1] }, 0.3],
     ]);
     if (pa === "P5p") {   // la mano derecha sobre la pizarrita: primero borra (zigzag), después escribe (avanza)
@@ -1070,7 +1070,7 @@ function poseWalter(t) {
   return p;
 }
 function poseGerardo(t) {
-  const p = poseEn(t, [[0, { x: GE_P.x, z: GE_P.z, giro: G_GB, ...aC(0.0, 0.05), ...BUENA, manoI: [0.26, 0.04, 0.3], manoD: [-0.02, 0.0, 0.36], codoI: [0.8, -0.6, 0], codoD: [-0.8, -0.6, 0] }], [r2(T.g12 + LEN.g12), { ...aC(0.15, 0.2, 0.1), ...FELIZ }, 0.3]]);
+  const p = poseEn(t, [[0, { x: GE_P.x, z: GE_P.z, giro: G_GB, ...aC(0.0, 0.05), ...BUENA, manoI: [0.3, 0.16, 0.28], manoD: [0.02, 0.14, 0.36], codoI: [0.8, -0.6, 0], codoD: [-0.8, -0.6, 0] }], [r2(T.g12 + LEN.g12), { ...aC(0.15, 0.2, 0.1), ...FELIZ }, 0.3]]);
   p.t = t; bocaVoz(p, t, T.g12, ENV.g12, 0.6); return p;
 }
 function poseInes(t) {
@@ -1128,7 +1128,7 @@ function renderAt(tIn) {
   bruno.raiz.visible = vis.bruno; walter.raiz.visible = vis.walter; gerardo.raiz.visible = vis.gerardo; ines.raiz.visible = vis.ines;
   simon.raiz.visible = vis.simon; coco.raiz.visible = vis.coco;
   for (const d of HUESPED) d.raiz.visible = !ins;
-  for (const o of CARTEL_G) o.visible = !(pa === "P1" || pa === "Q3" || pa === "C" || pa === "Q4" || pa === "P2e");   // (r1) donde quedaba cortado o debajo de un chip
+  for (const o of CARTEL_G) o.visible = !(pa === "P1" || pa === "Q3" || pa === "C" || pa === "Q4" || pa === "P2e" || pa === "Q1" || pa === "Q1b");   // (r1) donde quedaba cortado o debajo de un chip
   GORRO.visible = !dia; for (const o of PELO_ARRIBA) o.visible = dia;
   // ---- los perros de la guardería ----
   const aulla = pa === "P5g" ? T.aulla : pa === "Q5g" ? T.aulla2 : -1;
@@ -1152,7 +1152,7 @@ function renderAt(tIn) {
     CAMITA.position.copy(walter.cuerpo.localToWorld(CAMITA_L.clone())); CAMITA.quaternion.copy(_q); CAMITA.rotateY(Math.PI / 2);
     if (vis.simon) { simon.collar.updateMatrixWorld(true); entre(CORREA, manoMundo(walter, "I", _a).add(V3(0, -0.02, 0.02)), simon.collar.localToWorld(V3(0, -0.02, 0.1)), 0.008); } else CORREA.visible = false;
   }
-  if (vis.coco) { gerardo.raiz.updateMatrixWorld(true); gerardo.cuerpo.getWorldQuaternion(_q); const c = gerardo.cuerpo.localToWorld(V3(0.12, -0.04, 0.25)); ponerPerro(coco, { x: c.x, y: c.y, z: c.z, giro: G_GB + 0.4, sentado: 1, cola: 0.9, orejas: 1, jadeo: 0.6, cejas: 0.4, cabeza: { giro: -0.3, asiente: -0.05, ladea: 0.15 }, t }); }
+  if (vis.coco) { gerardo.raiz.updateMatrixWorld(true); gerardo.cuerpo.getWorldQuaternion(_q); const c = gerardo.cuerpo.localToWorld(V3(0.17, 0.1, 0.25)); ponerPerro(coco, { x: c.x, y: c.y, z: c.z, giro: G_GB + 0.4, sentado: 1, cola: 0.9, orejas: 1, jadeo: 0.6, cejas: 0.4, cabeza: { giro: -0.3, asiente: -0.05, ladea: 0.15 }, t }); }
   CUAD.visible = !p2; { const u = pa === "P2" ? eio(sg(t, T.abre, T.abre + 0.35)) : t >= T.p2 && !p2 ? 1 : 0; CUAD_TAPA.rotation.z = -u * Math.PI * 0.9; CUAD_TAPA.position.x = 0; }
   TEL.visible = true; TUBO.visible = true;
   if (pa === "P3" && vis.bruno) { bruno.raiz.updateMatrixWorld(true); const w = bruno.cabeza.localToWorld(V3(0.31, 0.2, 0.1)); TEL.updateMatrixWorld(true); bruno.cabeza.getWorldQuaternion(_qh); TUBO.position.copy(TEL.worldToLocal(w)); TUBO.quaternion.copy(TEL.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(_qh)); TUBO.rotateZ(Math.PI / 2 - 0.25); }

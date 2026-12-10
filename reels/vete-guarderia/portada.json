@@ -1,7 +1,7 @@
 {
- "t": 9.2,
+ "t": 1.0,
  "chica": "24 de diciembre.",
- "grande": "¿Y Coco?",
+ "grande": "¿Hasta cuándo?",
  "sello": "VETERINARIAS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
@@ -10,5 +10,5 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "t PROVISORIO. Fondo: cuadro limpio de P2 (LIMPIO=1, sin chip ni burbujas): Walter en la puerta con Simón, la bolsa de ración al hombro y la camita, Bruno con el cuaderno, y el canil 6 vacío con el cartel de tiza RESERVADO · COCO · FIESTAS legible, llenando la mitad de arriba. Alternativa: grande \"¿Hasta cuándo?\" con el mismo cuadro."
+ "nota": "Fondo: cuadro limpio (LIMPIO=1, sin chip, título ni globos) de P1 en t=1,0: Walter con la bolsa de 15 kg, Simón y la pizarrita RESERVADO · COCO · FIESTAS entera."
 }

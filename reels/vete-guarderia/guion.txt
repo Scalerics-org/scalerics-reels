@@ -1,4 +1,4 @@
-[sin narrador Orus: el chiste va en burbujas y en la situación (el que cae el 24 con el perro y la bolsa de ración, "una noche nomás… hasta el dos", el canil vacío reservado de palabra, la tiza que pasa de FIESTAS a TURISMO); la solución va en la interfaz recreada (el link de reserva con cupo y seña, el recordatorio con "No vamos", la lista de espera, el check-in con la ficha, el panel de ocupación) · voces por archivo en partes/*.txt (tonos en partes/lineas.tsv) · estimado ~46,9 s: parte 1 0-21,2 · cartel 21,2-23,3 · parte 2 23,3-43,5 · cierre 43,5-46,9 (parte 2 + cierre = 23,6 s, 50,3 %)]
+[sin narrador Orus: el chiste va en burbujas y en la situación (el que cae el 24 con el perro y la bolsa de ración, "una noche nomás… hasta el dos", el canil vacío reservado de palabra, la tiza que pasa de FIESTAS a TURISMO); la solución va en la interfaz recreada (el link de reserva con cupo y seña, el recordatorio con "No vamos", la lista de espera, el check-in con la ficha, el panel de ocupación) · voces por archivo en partes/*.txt (tonos en partes/lineas.tsv) · r1: 48,7 s: parte 1 0-22,1 · cartel 22,1-24,3 · parte 2 24,3-45,5 · cierre 45,5-48,7 (parte 2 + cierre = 24,4 s, 50,2 %)]
 [parte 1 · el problema · la recepción y la guardería de "Veterinaria Inés", 24 de diciembre]
 [0-5,4 · P1 · cuadro 0: "VETERINARIAS" gigante arriba y el chip "24 de diciembre, 20:10." · Walter en la puerta con Simón, la bolsa de ración de 15 kg al hombro y la camita bajo el brazo · Bruno con gorro de Navidad detrás del mostrador · por el vidrio, la fila de seis caniles: cinco con perro, el 6 vacío con la pizarrita "RESERVADO · COCO · FIESTAS"]
 WALTER: Bruno, ¿me lo cuidás? Es una noche nomás.
@@ -11,10 +11,10 @@ WALTER: ¿Y Coco?
 [pausa de 0,6 s · Bruno mira la puerta]
 BRUNO: Viene.
 [Walter se va con Simón, la bolsa y la camita · campanita]
-[10,6-13,0 · P3 · montaje sin voz · "21:30." el teléfono suena, burbuja "Lleno." · "22:40." chat: "¿Tenés lugar del 24 al 2?" / "Lleno." · "23:30." el canil 6 vacío, el cuenco intacto · contador rojo apagado "Dijimos que no: 1 → 3 → 4"]
+[10,6-13,0 · P3 · montaje sin voz (el contador arranca en 1 cuando se va Walter) · "21:30." el teléfono suena, Bruno con el tubo: "Lleno." · "22:40." chat de Lucía: "¿Tenés lugar del 24 al 2 para Lupe?" / "Lleno." · contador rojo apagado "Dijimos que no: 1 → 2 → 3"]
 [13,0-17,4 · P4 · remate · chip "23:58." · Bruno con el celular · inserto del chat "Papá de Coco": foto de Coco bajo una sombrilla, con anteojos de sol · llega un audio]
 PAPÁ DE COCO (audio): ¡Felices fiestas, Bruno! Al final a Coco lo llevamos a la playa.
-[el canil 6 vacío · rótulo rojo apagado: "Canil 6: vacío del 24 al 2 · 9 noches × $ 900 = $ 8.100 · y le dijimos que no a 4"]
+[el canil 6 vacío · rótulo rojo apagado: "Canil 6 vacío: 9 noches × $ 900 · $ 8.100 perdidos · y les dijimos que no a 3"]
 [17,4-21,2 · P5 · remate del remate · llega otro audio · la música baja]
 PAPÁ DE COCO (audio): ¿Me lo guardás para Turismo?
 [pausa de 0,6 s · Bruno va al canil 6, borra FIESTAS con la manga y escribe con la tiza: "RESERVADO · COCO · TURISMO"]
@@ -36,10 +36,10 @@ BRUNO: Nueve. Ya las reservaste.
 [36,5-39,7 · Q4 · Inés se asoma por la puerta de la guardería, los seis caniles ocupados]
 INES: ¿Y Coco?
 BRUNO: Avisó.
-[push-in a la tablet: "Guardería · diciembre" · "6 de 6" cada noche del 20/12 al 2/1 · "Noches vacías: 9 → 0" · "Lista de espera: 3" · rótulo "6 de 6, todas las noches"]
+[push-in a la tablet: "Guardería · diciembre" · "6 de 6" cada noche del 20/12 al 2/1 · "Noches vacías: 9 → 0" · "Lista de espera: 2" · rótulo "6 de 6, todas las noches"]
 [39,7-43,5 · Q5 · chip "00:00." · fuegos por la vidriera · llega el audio desde la playa]
 PAPÁ DE COCO (audio): ¿Me lo guardás para Turismo?
-[el mismo audio de P5 · encima cae la notificación verde "Nueva reserva · Coco · Semana de Turismo · seña ✓"]
+[el mismo audio de P5 · encima cae la notificación verde "Nueva reserva · Coco · Semana de Turismo · Seña ✓"]
 BRUNO: Reservado.
 [los seis perros aúllan, ningún canil vacío · Bruno brinda con el mate]
 [cierre · 43,5-46,9 · Inés a cámara en la recepción, Toto de moño verde sentado en el mostrador, la tablet con el panel verde · tarjeta "Comentá" / "GUARDERÍA" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · línea chica "Una agenda online para tu guardería, con cupo y seña · scalerics.com"]
