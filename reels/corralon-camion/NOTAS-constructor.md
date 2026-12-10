@@ -178,3 +178,10 @@ Informes: revision-arte-r2.md, revision-sonido-guion-r2.md.
   ventanas en +5,6 (32,0 s: la cola de "Suelto la pala." apagándose) y +5,3 (38,5 s: el arranque de "Gustavo, ¿no…"
   cruzando el umbral); en ambas la voz hablando queda > 15 LU arriba un cuadro antes/después (mismo artefacto de la
   ventana que en corralon-cuenta).
+- Después de mirar renders/snap/r2a: el gorro de Tito sumó un borde crema (aro fino) además del contraluz de Q5 (el
+  contraluz solo no alcanzaba) · "Ya no." con la cámara corregida (Gustavo centrado; el dorso de la tablet queda chico
+  abajo). Snapshots: renders/snap/r2a (23 cuadros) y r2b.
+- Portada rehecha (el cuadro 0 cambió: tapa del mango y esperas): portada-src/fondo-limpio.png y portada.png.
+- `check --json`: 0 errores.
+- Sin arreglar (bajos): Pepe "sentado en el aire" de frente en Q2m (el balde queda tapado por las piernas); la cámara
+  rozando el mentón de Gustavo en el push-in al celular; ~0,15 s de pared al cruzar la medianera; la pala de Tito vacía.
