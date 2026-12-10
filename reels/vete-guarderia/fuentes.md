@@ -50,3 +50,12 @@ Lo que haya en `reels/vete-turno-bano/assets/sfx` y `reels/vete-historia/assets/
 Cartel: toma reusada `reels/estetica-turnos/assets/voice/narrador.wav` ("Una agenda online más tarde.", Gemini
 Rasalgethi, 2,09 s). **Faltan y hay que sumar reales CC0** (anotar acá autor, sitio y licencia): tiza en pizarrón, fuegos
 artificiales lejanos, aullido de perro (si el de la carpeta no alcanza), reja de canil que se cierra.
+
+## Sonido sumado por el constructor (reales, CC0, ninguno sintetizado)
+- `assets/sfx/bsb-fuegos-lejos.wav` (los fuegos de las 00:00; 6 s desde el segundo 8): "Fireworks far Away" (#1050),
+  Joseph Sardin · BigSoundBank · CC0 1.0, https://bigsoundbank.com/fireworks-far-away-s1050.html
+- `assets/sfx/bsb-aullido-1.wav` y `bsb-aullido-2.wav` (el aullido a coro): "Dog singing" (#2450 y #2451), Joseph
+  Sardin · BigSoundBank · CC0 1.0, https://bigsoundbank.com/dog-singing-1-s2450.html
+- `assets/sfx/tiza.wav` (Bruno escribe TURISMO): "Chalk on blackboard" (#0541), Joseph Sardin · BigSoundBank · CC0 1.0,
+  https://bigsoundbank.com/chalk-on-blackboard-s0541.html (copiado de reels/corralon-cuenta).
+- Licencia de BigSoundBank: https://bigsoundbank.com/licenses.html
