@@ -1251,7 +1251,7 @@ function poseCacho(t, pa) {
     const w = enCamion(V3(CACHO_C.x, CACHO_C.y, CACHO_C.z));
     const giroCam = CAMV.rotation.y + Math.PI;
     const claves = pa === "Q3c" || pa === "Q3"
-      ? [[0, { ...aC(0.3, 0.0), ...CARA.neutra }], [T.c16 - 0.25, { ...aC(0.75, 0.02), ...IRONICA, cejas: { alto: 0.35, ang: 0.05, asim: 0.6 } }, 0.3], [T.c16 + 0.7, { ...aC(0.55, 0.05), ...MEDIA }, 0.3]]
+      ? [[0, { ...aC(0.1, 0.0), ...CARA.neutra }], [T.c16 - 0.25, { ...aC(-0.2, 0.02), ...IRONICA, cejas: { alto: 0.35, ang: 0.05, asim: 0.6 } }, 0.3], [T.c16 + 0.9, { ...aC(-0.1, 0.05), ...MEDIA }, 0.3]]
       : [[0, { ...aC(0.0, -0.32), ...DUDA, ojos: { abiertos: 0.85, y: 0.6 } }], [T.c3 + CORTE.c3, { ...aC(0.05, -0.38), ...DUDA, cejas: { alto: 0.5, ang: 0.3 }, ojos: { abiertos: 0.95, y: 0.7 } }, 0.25],
         [T.g4 + 0.3, { ...aC(0.35, -0.05), ...CARA.neutra }, 0.3], [T.p3c, { ...aC(-0.12, -0.04), ...ABURRIDO, ojos: { abiertos: 0.7, tension: 0.4 } }, 0.01], [T.c5 + LEN.c5 + 0.25, { ...aC(-0.05, 0.05), ...ABURRIDO, ojos: { abiertos: 0.6 } }, 0.4]];
     const p = poseEn(t, [[0, { x: w.x, y: w.y, z: w.z, giro: giroCam, sentado: 1, inclina: 0.04, ...BRAZOS.costado, ...claves[0][1] }], ...claves.slice(1)]);
@@ -1367,7 +1367,7 @@ function renderAt(tIn) {
   gustavo.poner(poseGustavo(t));
   monica.poner(poseMonica(t, pa));
   cacho.poner(poseCacho(t, pa));
-  CEL_CAM.visible = pa === "Q4" || pa === "Q4f"; if (CEL_CAM.visible) { CEL_CAM.position.copy(FIRMA_P); CEL_CAM.lookAt(camera.position); CEL_CAM.scale.setScalar(1.9); CEL_CAM.updateMatrixWorld(true); CEL_CAM.scale.setScalar(1.35); CEL_CAM.updateMatrixWorld(true); }
+  CEL_CAM.visible = pa === "Q4" || pa === "Q4f"; if (CEL_CAM.visible) { CEL_CAM.position.copy(FIRMA_P); CEL_CAM.lookAt(camera.position); CEL_CAM.scale.setScalar(2.5); CEL_CAM.updateMatrixWorld(true); CEL_CAM.scale.setScalar(1.35); CEL_CAM.updateMatrixWorld(true); }
   { const pp = posePepe(t, pa); pepe.poner(pp); }
   tito.poner(poseTito(t, pa));
   peonT.poner(posePeon(t, pa));
@@ -1411,7 +1411,7 @@ function renderAt(tIn) {
     if (pa === "P1") dos("m1", T.m1, 620, 1420, boca(monica));
     if (pa === "P2") uno("g2", T.g2, 560, 430, boca(gustavo), T.vibra + 0.12);
     if (pa === "P3") dos("c3", T.c3, 600, 1380, boca(cacho));
-    if (pa === "P3h") { ponerGlobo(GL.c3, 540, 1580, 1, null, 1); rot("rotP3", T.rotP3 + 0.4, 1790); }
+    if (pa === "P3h") { ponerGlobo(GL.c3, 540, 1420, 1, null, 1); rot("rotP3", T.rotP3 + 0.4, 1790); }
     if (pa === "P3g") { CEL_CA.updateMatrixWorld(true); dos("g4", T.g4, 540, 1500, t < T.grua + 0.5 ? objPx(CEL_CA) : null); }
     if (pa === "P3c") uno("c5", T.c5 + 0.14, 560, 1420, boca(cacho));
     if (pa === "P4") { uno("m6", T.m6, 560, 430, boca(monica), T.g7 - 0.02); CEL_MO.updateMatrixWorld(true); uno("g7", T.g7, 380, 420, objPx(CEL_MO), T.m8 - 0.02); }
