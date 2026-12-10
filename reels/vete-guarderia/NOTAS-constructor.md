@@ -163,7 +163,8 @@ largos que pidió arte. Pausas intactas: "Viene." 0,62 s, la tiza 1,3 s.
   - Rótulo "Tu cliente ve el cupo / y reserva con seña".
   - Crédito de k-page-turn en fuentes.md.
   - guion.txt al día (salida por la puerta, sin brindis, check-in, Toto en el canil).
-  - Portada con zoom 1,15.
+  - Portada: fondo limpio nuevo con la cámara más baja (el VER está en portada.json) y zoom 1,0. Walter, la bolsa de
+    15 kg y Simón quedan arriba del texto; el sello no pisa a Walter.
   - Aullido de Q5 a -35.
 - **Medidas:** -14,0 LUFS, pico -3,1 dBFS, máximo sin voz -31,7, voz sobre el resto mínimo 13,0 LU (pareado).
 - **Verificación:** `check` 0 errores. Pasada completa de snapshots cada 0,5 s (r2s), prev de cada zona tocada (r2a, r2b,
