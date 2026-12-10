@@ -1,0 +1,47 @@
+[sin narrador Orus: el chiste va en burbujas y en objetos: el rack del papel higiénico vacío y el único rollo que cruza el depósito rodando, la ronda de culpas ("¿No pediste?" / "Pensé que pedías vos." / "Pensé que pedía Darío.") con los tres señalándose en triángulo, remate "Quince empleados. Y el stock lo lleva Héctor." (el que avisa que no hay papel es el cliente) y remate del remate "No. Es un equipo." (del susto los tres pidieron por su lado: 600 fardos hasta el techo); la solución en la interfaz recreada (el aviso de punto de pedido con lo que se vende por semana y lo que tarda la papelera, la orden armada que Rubén aprueba con un toque, el panel "A reponer" en el monitor, el panel de la semana) · voces por archivo en partes/*.txt (partes/lineas.tsv) · tiempos ESTIMADOS: parte 1 0-22,0 · cartel 22,0-23,6 · parte 2 23,6-43,2 · cierre 43,2-47,0 = ~47 s (parte 2 + cierre 23,4 s, 50 %; 53 % con el cartel) · 17 archivos (15 tomas nuevas + 01 y 02 que se oyen dos veces), 88 palabras habladas con las reusadas (más la del cartel)]
+[parte 1 · el problema · Distribuidora Rubén, primera semana del mes]
+[0-6,0 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba y chip "Lunes 1, 8:00" · el depósito en plano bajo, a ras del piso: el hueco del rack con el cartel "PAPEL HIGIÉNICO · A-4" y el film colgando, los estantes vecinos llenos de cajas kraft · un solo rollo de papel higiénico ya rodando por el pasillo hacia cámara, con la tira suelta flameando · viento suave · Rubén al fondo con el mate · Darío junto a la zorra vacía · Nico entra con el celular: inserto "Súper Héctor · 20 fardos de papel"]
+NICO: Jefe, Héctor quiere veinte fardos de papel.
+RUBEN: Darío, cargale veinte.
+[Darío mira el hueco del rack]
+DARIO: No hay.
+[el rollo se frena contra el zapato de Rubén]
+[6,0-11,4 · P2 · plano medio Rubén / Darío]
+RUBEN: ¿No pediste?
+DARIO: Pensé que pedías vos.
+[Rubén se da vuelta hacia Nico]
+NICO: Pensé que pedía Darío.
+[pausa ≥ 0,8 s · grúa a cenital inclinado: los tres en triángulo señalándose (Darío a Rubén, Rubén a Nico, Nico a Darío), el rollo en el medio del piso · solo el viento · rótulo rojo apagado chico: "¿Quién pide?"]
+[11,4-13,0 · P3 · montaje mudo 1,6 s: inserto "Papelera · llega en 5 días" · burbujas mudas que se apilan sobre el rack vacío: "¿Y el papel?" · Graciela / "¿Y el papel?" · Marta / "¿Y el papel?" · Walter · contador "Pedidos sin papel: 3 → 9 → 14"]
+[13,0-17,6 · P4 · rótulo rojo apagado: "14 pedidos · $ 312.000 · a otra distribuidora" · vibra · pantalla partida: arriba Héctor en Súper Héctor frente a la góndola del papel vacía, celular al oído, de buena onda; abajo Rubén en el pasillo]
+HECTOR (llamada): Rubén, ¿sabías que no tenés papel?
+[pausa ≥ 0,6 s · Rubén baja el celular y mira a Nico y Darío, que siguen ahí]
+RUBEN: Quince empleados. Y el stock lo lleva Héctor.
+[17,6-22,0 · P5 · montaje 1,0 s en tres franjas: Rubén al teléfono, Nico en el celular, Darío en la compu del depósito, cada uno con su burbuja "200 fardos de papel" → "Enviado" (gris) · chip "Cinco días después." · el muelle de carga: la montaña de 600 fardos en pallets hasta el techo, la cámara sube por la pila, el rollo solo arriba de todo · Rubén abajo con el celular en altavoz: "Papelera · llamando"]
+PAPELERA (altavoz): Rubén, tres pedidos iguales. ¿Es un error?
+[pausa ≥ 0,6 s · Rubén mira la montaña, el mate a medio camino]
+RUBEN: No. Es un equipo.
+[rótulo rojo apagado: "600 fardos · $ 630.000 parados" · stinger]
+NARRADOR: Un sistema más tarde.
+[cartel · 22,0-23,6 · time card verde de marca: "Un sistema" / "más tarde…" (nunca "Scalerics") · toma reusada assets/voice/narrador.wav (Rasalgethi)]
+[parte 2 · la solución · la misma semana, desde antes]
+[23,6-27,4 · Q1 · chip "Miércoles, 9:00." · la oficina vidriada, atrás por el vidrio el rack del papel a media altura · vibra el celular en el escritorio · inserto (≥ 60 % del alto): "A reponer · Papel higiénico" · "Quedan 160 fardos" · "Se venden 200 por semana" · "La papelera tarda 5 días" · barra de stock que tocó el "Punto de pedido" · "Orden sugerida: 200 fardos · Papelera · $ 210.000 · Llega: lunes 7:00" · botones "Cambiar" y "Aprobar"]
+RUBEN: ¿Doscientos? Dale.
+[el pulgar toca "Aprobar" → "Enviada a la papelera ✓" · rótulo verde: "Lo que se vende por semana + lo que tarda el proveedor"]
+[27,4-31,6 · Q2 · en la puerta de la oficina, Nico y Darío]
+NICO: Jefe, ¿pediste el papel?
+DARIO: Pensé que pedías vos.
+[los dedos de Nico y Darío empiezan a subir, como en el triángulo · Rubén levanta el celular: "Pedido en camino · 200 fardos · Llega el lunes 7:00"]
+RUBEN: Pidió este. Yo dije que sí.
+[plano a tres: los tres índices terminan apuntando al celular]
+[31,6-34,6 · Q3 · sin voz · el monitor de la oficina, panel "A reponer": papel higiénico "En camino · lunes 7:00 ✓"; el aceite pasa a "A reponer", toque en "Aprobar" → "En camino · viernes ✓"; arroz y yerba "OK"; la línea del stock del papel baja, toca el punto de pedido y sube antes de llegar a cero · inserto: "Papelera · Orden 0412 · 200 fardos · recibida ✓" · rótulo verde: "Avisa antes de que se acabe. La orden sale armada."]
+[34,6-39,0 · Q4 · EL ENCUADRE DEL CUADRO 0 (callback): chip "Lunes 1, 8:00", el mismo pasillo, la misma cámara baja · el rack lleno de fardos · al fondo, por el muelle, se va el camión de la papelera · el mismo audio de P1]
+NICO: Jefe, Héctor quiere veinte fardos de papel.
+RUBEN: Darío, cargale veinte.
+[un rollo se escapa de un paquete abierto y rueda · Darío lo frena con el pie]
+DARIO: Hay.
+[inserto chico: "Pedido ✓ · Súper Héctor · 20 fardos"]
+[39,0-43,2 · Q5 · Rubén en la baranda de la oficina con el mate, el depósito lleno abajo · inserto del celular: "Primera semana del mes" · "Papel: 14 de 14 pedidos ✓" · "Sin stock: 0" · "Pedidos dobles: 0" · "$ 312.000 que se quedaron"]
+RUBEN: Quince empleados. Y nadie se tiene que acordar.
+[cierre · 43,2-47,0 · Rubén a cámara en la baranda, el depósito lleno atrás, el mate · tarjeta que arranca sobre "Comentá": "Comentá" / "REPONER" (recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último segundo: "Un sistema que pide antes de que se acabe · scalerics.com"]
+RUBEN: Comentá REPONER y te mando cómo funciona para tu distribuidora.
