@@ -20,13 +20,13 @@ v ${W3:-03-walter-a}    w3  1.0                                     # Walter "Te
 v ${O4:-04-oscar-c}     o4  1.05 0.493:0.697:0.28                    # Óscar "Nada. Andá con cuidado." (Q1: solo "Andá con cuidado.", o4b)
 v ${G5:-05-graciela-e}  g5  1.0                                     # Graciela (Gacrux) "Te transfiero a la noche."
 v ${D6:-06-daniel-c}    d6  1.0  0.044:0.198:0.0                    # Daniel (Schedar) "Te transfiero mañana."
-v ${M7:-07-maxi-a}      m7  1.05                                    # Maxi (Puck) "Jefe, ¿transfirieron?" (se reusa en Q3)
+v ${M7:-07-maxi-b}      m7  1.15 0.623:0.962:0.12                                    # Maxi (Puck) "Jefe, ¿transfirieron?" (se reusa en Q3)
 v ${O8:-08-oscar-b}     o8  1.0                                     # Óscar "Está cargando."
 v ${H9:-09-hugo-e}      h9  1.0  0.51:0.719:0.15                   # Hugo (Sadachbia) "Óscar, son sesenta y cuatro mil." (se reusa en Q4)
 v ${O10:-10-oscar-b}    o10 1.0                                     # Óscar "Te transfiero." (EL remate; se reusa en Q4)
 v ${H11:-11-hugo-a}     h11 1.0                                     # Hugo "Sos el quinto hoy."
 v ${O13:-13-oscar-f}    o13 1.0                                     # Óscar "Te llegó al celular."
-v ${D14:-14-daniel-c}   d14 1.05 0.823:1.078:0.16                   # Daniel "Uh, cierto. Ahí va."
+v ${D14:-14-daniel-b}   d14 1.05 0.003:0.2:0.0 1.177:1.53:0.18                   # Daniel "Uh, cierto. Ahí va."
 v ${O15:-15-oscar-b}    o15 1.05 0.542:1.024:0.28                   # Óscar "Ya cargó. Todos."
 v ${H16:-16-hugo-a}     h16 1.05 0.428:0.684:0.2                   # Hugo "¿Ya? Sos el primero."
 v ${O17:-17-oscar-c}    o17 1.1 0.392:0.556:0.1                    # Óscar a cámara "Comentá COBRO y te mando cómo funciona para tu taller."

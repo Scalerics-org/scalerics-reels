@@ -256,8 +256,8 @@ let luzPorton;
   SET.add(caja(PORTON.x1 - PORTON.x0, 0.05, 0.12, M.cr3, PCX, 0.025, ZF + 0.12, 0.01));
   // el cartel "MECÁNICA ÓSCAR" arriba del portón (inventado; navy con letras crema)
   const nomT = lienzo(1024, 200, (x, w, h) => { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 22, w, 22); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "MECÁNICA ÓSCAR", 900, 120, w - 80); x.fillText("MECÁNICA ÓSCAR", w / 2, h / 2 - 4); });
-  const cartelIn = plano(2.9, 0.56, nomT, PCX, 3.72, ZF + 0.12); SET.add(cartelIn); SET.userData.cartelIn = cartelIn;
-  { const af2 = plano(3.2, 0.62, nomT, PCX, 3.62, ZF - 0.12); af2.rotation.y = Math.PI; SET.add(af2); SET.userData.cartelAf = af2; }   // (r2) el cartel de afuera
+  const cartelIn = plano(2.9, 0.56, nomT, PCX, 3.72, ZF + 0.12); SET.add(cartelIn); SET.userData.cartelIn = cartelIn; cartelIn.visible = false;   // (r2) fuera: siempre quedaba cortado
+  { const af2 = plano(3.2, 0.62, nomT, PCX, 3.62, ZF - 0.12); af2.rotation.y = Math.PI; SET.add(af2); SET.userData.cartelAf = af2; af2.visible = false; }   // (r2) el cartel de afuera
   // la calle: vereda, asfalto, vereda de enfrente, fachadas
   const af = (w, d, x, z, m, y = 0) => { const p = mesh(new THREE.PlaneGeometry(w, d), m, x, y, z); p.rotation.x = -Math.PI / 2; p.castShadow = false; SET.add(p); };
   af(30, 1.8, 0, ZF - 1.0, M.cr, 0.12); SET.add(caja(30, 0.12, 0.14, M.cr3, 0, 0.06, ZF - 1.93, 0.02));
@@ -685,7 +685,6 @@ function dibujarPizarra(n, frac, total, borrado) {
     // la manga barre de izquierda a derecha: queda un velo gris de marcador mal borrado
     const bx = w * borrado;
     x.fillStyle = "#fbfbf8"; x.fillRect(0, 0, bx, h);
-    x.fillStyle = "rgba(93,107,128,0.10)"; for (let i = 0; i < 9; i++) x.fillRect(0, 120 + i * 98, bx, 22);
   }
   pizT.needsUpdate = true;
 }
@@ -698,6 +697,8 @@ const PIZARRA = new THREE.Group(); PIZARRA.position.set(PIZ.x, PIZ.y, PIZ.z); sc
 }
 const pizW = (u, v) => V3(PIZ.x + (u - 0.5) * PIZ.W, PIZ.y + (0.5 - v) * PIZ.H, PIZ.z + 0.02);   // u, v del lienzo (0..1) → mundo
 // el marcador (navy con tapa verde) en la mano de Maxi
+const BORRADOR = new THREE.Group(); scene.add(BORRADOR);
+{ BORRADOR.add(caja(0.16, 0.06, 0.045, M.navy3, 0, 0, 0.012, 0.01)); BORRADOR.add(caja(0.155, 0.055, 0.016, M.cr2, 0, 0, -0.016, 0.004)); BORRADOR.add(caja(0.1, 0.012, 0.02, M.g, 0, 0.031, 0.012, 0.004)); sombras(BORRADOR); }
 const MARCADOR = new THREE.Group(); scene.add(MARCADOR);
 { MARCADOR.add(mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.12, 12), M.navy, 0, 0, 0)); MARCADOR.add(mesh(new THREE.CylinderGeometry(0.0125, 0.0125, 0.035, 12), M.g, 0, 0.065, 0)); MARCADOR.add(mesh(new THREE.ConeGeometry(0.009, 0.02, 10), M.navy, 0, -0.068, 0).rotateX(Math.PI)); sombras(MARCADOR); }
 // el mate de Maxi
@@ -753,11 +754,21 @@ const celD = crearCelular(pantDT, MARCA.gd, 0.075, 0.152); scene.add(celD);
 const celH = crearCelular(pantHT, 0x6b3f2e, 0.075, 0.152); scene.add(celH);
 const CLAVES = new Map();
 const yaDib = (tex, k) => { if (CLAVES.get(tex) === k) return true; CLAVES.set(tex, k); return false; };
+// (r2) el toque como un círculo verde de pulso sobre el botón (estilo tutorial de app): sin dedos 3D sueltos
+function pulso(x, cx, cy, u) {
+  if (u < 0 || u > 1) return;
+  x.save();
+  x.globalAlpha = 0.5 * (1 - u); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(cx, cy, 34 + 70 * u, 0, 7); x.fill();
+  x.globalAlpha = 1 - u * 0.6; x.strokeStyle = "#0b1220"; x.lineWidth = 8; x.beginPath(); x.arc(cx, cy, 30 + 40 * u, 0, 7); x.stroke();
+  x.globalAlpha = 0.9 * (1 - u); x.fillStyle = "#ffffff"; x.beginPath(); x.arc(cx, cy, 22, 0, 7); x.fill();
+  x.restore();
+}
+const pu = (v) => (v < 0 || v > 1 ? -1 : Math.round(v * 12) / 12);
 // (r1) barra de estado con la hora de la escena; textos de interfaz ≥ 36 px en el lienzo (el celular se ve ~1:1)
 const barraCel = (x, w, hora = "18:30") => { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, 56); x.fillStyle = "#efeee5"; x.font = F(700, 36); x.textBaseline = "middle"; x.textAlign = "left"; x.fillText(hora, 24, 30); };
 // ---- Óscar · la app del banco (genérica, sin marca): el circulito de actualizar gira y el contenido baja con el dedo ----
-function dibujarBanco(ang, baja) {
-  const k = `b|${Math.round(ang * 10)}|${Math.round(baja)}`; if (yaDib(pantOT, k)) return;
+function dibujarBanco(ang, baja, dedo = -1) {
+  const k = `b|${Math.round(ang * 10)}|${Math.round(baja)}|${Math.round(dedo)}`; if (yaDib(pantOT, k)) return;
   const { x } = pantOT.userData, w = 600, h = 1200;
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
   const y0 = 220 + baja;
@@ -771,12 +782,13 @@ function dibujarBanco(ang, baja) {
   // la cabecera tapa el contenido que baja
   x.fillStyle = "#16243d"; x.fillRect(0, 56, w, 164); barraCel(x, w, "10:00"); x.fillStyle = "#efeee5"; x.font = F(900, 60); x.textBaseline = "middle"; x.fillText("Mi banco", 30, 140);
   if (baja > 4 || ang > 0) { const cx = w / 2, cy = 220 + Math.max(56, baja * 0.6); x.fillStyle = "#efeee5"; x.beginPath(); x.arc(cx, cy, 62, 0, 7); x.fill(); x.strokeStyle = "#16243d"; x.lineWidth = 16; x.lineCap = "round"; x.beginPath(); x.arc(cx, cy, 40, ang, ang + 4.6); x.stroke(); }
+  if (dedo >= 0) { x.save(); x.globalAlpha = 0.45; x.fillStyle = "#5ce611"; x.beginPath(); x.arc(330, dedo, 50, 0, 7); x.fill(); x.globalAlpha = 1; x.strokeStyle = "#0b1220"; x.lineWidth = 7; x.beginPath(); x.arc(330, dedo, 38, 0, 7); x.stroke(); x.restore(); }   // (r2) el dedo que tira: un círculo de toque
   pantOT.needsUpdate = true;
 }
 // ---- Óscar · transferir $ 64.000 a Hugo (Q4) ----
 const BTN = { conf: 665, pagarW: 660, pagarD: 726 };   // la y (lienzo 600 × 1200) de cada botón, para que el dedo toque ahí
-function dibujarTransferir(estado) {
-  if (yaDib(pantOT, `t|${estado}`)) return;
+function dibujarTransferir(estado, p = -1) {
+  if (yaDib(pantOT, `t|${estado}|${p}`)) return;
   const { x } = pantOT.userData, w = 600, h = 1200;
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); barraCel(x, w, "9:01");
   x.fillStyle = "#16243d"; x.fillRect(0, 56, w, 150); x.fillStyle = "#efeee5"; x.font = F(900, 58); x.textBaseline = "middle"; x.textAlign = "left"; x.fillText("Transferir", 30, 132);
@@ -784,6 +796,7 @@ function dibujarTransferir(estado) {
   x.fillStyle = "#0b1220"; x.font = F(900, 100); x.fillText("$ 64.000", 50, 430);
   if (estado < 2) { x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 40, BTN.conf - 65, w - 80, 130, 65); x.fillStyle = "#0b1220"; x.font = F(900, 56); x.textAlign = "center"; x.fillText("Confirmar", w / 2, BTN.conf); x.textAlign = "left"; }
   else { x.fillStyle = "#5ce611"; rr(x, 40, BTN.conf - 65, w - 80, 130, 30); x.fillStyle = "#0b1220"; x.font = F(900, 56); x.fillText("Enviado", 80, BTN.conf); tick(x, 80 + x.measureText("Enviado").width + 50, BTN.conf, 32); }
+  pulso(x, 300, BTN.conf, p);
   pantOT.needsUpdate = true;
 }
 // ---- un chat genérico (no es WhatsApp: sin logo ni su verde): cabecera "Mecánica Óscar" y burbujas ----
@@ -794,8 +807,8 @@ function chatCab(x, w, hora) {
   x.fillStyle = "#e4e2d6"; x.fillRect(0, 186, w, 1014);
 }
 // ---- Walter · el detalle de la orden con "Pagar" (Q1) · estado: 0 detalle, 1 el botón apretado, 2 "Pago recibido ✓" ----
-function dibujarWalter(estado) {
-  if (yaDib(pantWT, `w|${estado}`)) return;
+function dibujarWalter(estado, p = -1) {
+  if (yaDib(pantWT, `w|${estado}|${p}`)) return;
   const { x } = pantWT.userData, w = 600;
   chatCab(x, w, "18:31");
   x.fillStyle = "#ffffff"; rr(x, 18, 206, w - 36, 680, 28);
@@ -808,11 +821,12 @@ function dibujarWalter(estado) {
   x.fillStyle = estado >= 1 ? "#3fa60a" : "#5ce611"; rr(x, 40, BTN.pagarW - 60, w - 80, 120, 60); x.fillStyle = "#0b1220"; x.font = F(900, 58); x.textAlign = "center"; x.fillText("Pagar", w / 2, BTN.pagarW);
   x.strokeStyle = "#16243d"; x.lineWidth = 5; x.beginPath(); x.roundRect(40, 744, w - 80, 104, 52); x.stroke(); x.font = F(800, 38); x.fillStyle = "#16243d"; x.fillText("Datos para transferir", w / 2, 797); x.textAlign = "left";
   if (estado >= 2) { x.fillStyle = "#5ce611"; rr(x, 40, 920, w - 60, 170, 28); x.fillStyle = "#0b1220"; x.font = F(900, 52); x.fillText("Pago recibido", 70, 984); tick(x, 70 + x.measureText("Pago recibido").width + 40, 984, 28); x.font = F(700, 38); x.fillText("$ 18.400 · Orden 1.612", 70, 1050); }
+  pulso(x, 300, BTN.pagarW, p);
   pantWT.needsUpdate = true;
 }
 // ---- Daniel · el recordatorio amable (Q2) · 0, 1 apretado, 2 pagado ----
-function dibujarDaniel(estado) {
-  if (yaDib(pantDT, `d|${estado}`)) return;
+function dibujarDaniel(estado, p = -1) {
+  if (yaDib(pantDT, `d|${estado}|${p}`)) return;
   const { x } = pantDT.userData, w = 600;
   chatCab(x, w, "10:00");
   x.fillStyle = "#ffffff"; rr(x, 18, 206, w - 36, 660, 28);
@@ -822,6 +836,7 @@ function dibujarDaniel(estado) {
   x.font = F(700, 40); x.fillStyle = "#1f3254"; x.fillText("Cuando puedas:", 40, 612);
   x.fillStyle = estado >= 1 ? "#3fa60a" : "#5ce611"; rr(x, 40, BTN.pagarD - 60, w - 80, 120, 60); x.fillStyle = "#0b1220"; x.font = F(900, 58); x.textAlign = "center"; x.fillText("Pagar", w / 2, BTN.pagarD); x.textAlign = "left";
   if (estado >= 2) { x.fillStyle = "#5ce611"; rr(x, 40, 900, w - 60, 170, 28); x.fillStyle = "#0b1220"; x.font = F(900, 52); x.fillText("Pago recibido", 70, 964); tick(x, 70 + x.measureText("Pago recibido").width + 40, 964, 28); x.font = F(700, 38); x.fillText("$ 31.500 · Orden 1.598", 70, 1030); }
+  pulso(x, 300, BTN.pagarD, p);
   pantDT.needsUpdate = true;
 }
 // ---- Hugo · la notificación de la transferencia (Q4): "Transferencia" / "recibida ✓" en dos renglones ----
@@ -841,9 +856,9 @@ function dibujarHugo(llego) {
 // ---- la tablet del banco (en el atril): la orden 1.612 · Cerrar orden y enviar → Enviada → Pagado ✓; 1.613; Por cobrar $ 0 ----
 const pantBancoT = lienzo(960, 1280, () => {});
 const tabletBanco = crearTablet(pantBancoT, 0.25, 0.35, 0.3); scene.add(tabletBanco);
-function dibujarOrdenTablet(estado, orden = "1.612") {
+function dibujarOrdenTablet(estado, orden = "1.612", p = -1) {
   // estado: 0 abierta (botón), 1 apretado, 2 enviada (esperando pago), 3 pagado
-  if (yaDib(pantBancoT, `o|${estado}|${orden}`)) return;
+  if (yaDib(pantBancoT, `o|${estado}|${orden}|${p}`)) return;
   const { x } = pantBancoT.userData, w = 960, h = 1280;
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
   const g = orden === "1.613";
@@ -851,7 +866,7 @@ function dibujarOrdenTablet(estado, orden = "1.612") {
   const fila = (y, a, b) => { x.fillStyle = "#ffffff"; rr(x, 26, y, w - 52, 130, 26); x.fillStyle = "#0b1220"; x.font = F(800, 54); x.textBaseline = "middle"; x.fillText(a, 56, y + 66); x.textAlign = "right"; x.font = F(900, 58); x.fillText(b, w - 56, y + 66); x.textAlign = "left"; };
   if (g) { fila(240, "Aceite y filtros", "$ 5.100"); fila(390, "Mano de obra", "$ 4.100"); } else { fila(240, "Pastillas y discos", "$ 9.800"); fila(390, "Mano de obra", "$ 8.600"); }
   x.fillStyle = "#16243d"; rr(x, 26, 540, w - 52, 150, 26); x.fillStyle = "#efeee5"; x.font = F(900, 70); x.fillText("Total", 56, 616); x.textAlign = "right"; x.fillText(g ? "$ 9.200" : "$ 18.400", w - 56, 616); x.textAlign = "left";
-  if (estado <= 1) { x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 40, 760, w - 80, 190, 95); x.fillStyle = "#0b1220"; x.font = F(900, 64); x.textAlign = "center"; x.fillText("Cerrar orden", w / 2, 830); x.font = F(800, 50); x.fillText("y enviar al cliente", w / 2, 892); x.textAlign = "left"; }
+  if (estado <= 1) { x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 40, 760, w - 80, 190, 95); x.fillStyle = "#0b1220"; x.font = F(900, 64); x.textAlign = "center"; x.fillText("Cerrar orden", w / 2, 830); x.font = F(800, 50); x.fillText("y enviar al cliente", w / 2, 892); x.textAlign = "left"; pulso(x, w / 2, 855, p); }
   else if (estado === 2) { x.fillStyle = "#ffffff"; rr(x, 26, 760, w - 52, 300, 30); x.fillStyle = "#0b1220"; x.font = F(900, 62); x.fillText("Enviada al cliente", 60, 840); tick(x, 60 + x.measureText("Enviada al cliente").width + 56, 840, 34); x.fillStyle = "#5d6b80"; x.font = F(700, 52); x.fillText("Esperando el pago…", 60, 950); }
   else { x.fillStyle = "#5ce611"; rr(x, 26, 760, w - 52, 330, 30); x.fillStyle = "#0b1220"; x.font = F(900, 120); x.fillText("Pagado", 66, 880); tick(x, 66 + x.measureText("Pagado").width + 80, 880, 62); x.font = F(800, 56); x.fillText(g ? "18:41 · ya podés dar la llave" : "18:31 · ya podés dar la llave", 66, 1010, w - 120); }
   pantBancoT.needsUpdate = true;
@@ -870,10 +885,10 @@ const tabletO = new THREE.Group(); scene.add(tabletO);
 { tabletO.add(caja(0.235, 0.33, 0.014, M.navy, 0, 0, 0, 0.014)); const p = new THREE.Mesh(new THREE.PlaneGeometry(0.215, 0.31), new THREE.MeshBasicMaterial({ map: pantTabT, toneMapped: false })); p.position.z = 0.0075; tabletO.add(p); sombras(tabletO); }
 const COBRAR = [["Walter", 18400], ["Graciela", 9200], ["Daniel", 31500], ["Sergio", 12700]];
 const TOT_PARCIAL = [71800, 53400, 44200, 12700, 0];   // (r1) el total baja con cada tilde, con las sumas de verdad
-function dibujarPorCobrar(n) {
+function dibujarPorCobrar(n, tex = pantBancoT) {
   const total = TOT_PARCIAL[n];
-  if (yaDib(pantTabT, `p|${n}`)) return;
-  const { x } = pantTabT.userData, w = 900, h = 1280;
+  if (yaDib(tex, `p|${n}`)) return;
+  const { x } = tex.userData, w = tex.userData.c.width, h = 1280;
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
   cabecera(x, w, 170, "Por cobrar");
   COBRAR.forEach(([nom, m], i) => {
@@ -887,7 +902,7 @@ function dibujarPorCobrar(n) {
   x.fillStyle = "#16243d"; x.fillRect(0, 870, w, 410);
   x.textAlign = "center"; x.fillStyle = "#efeee5"; x.font = F(800, 58); x.fillText("Te deben", w / 2, 940);
   x.fillStyle = total > 0 ? "#c7655b" : "#5ce611"; x.font = F(900, 160); x.fillText("$ " + pesos(total), w / 2, 1065);
-  x.textAlign = "left"; pantTabT.needsUpdate = true;
+  x.textAlign = "left"; tex.needsUpdate = true;
 }
 // ================= CÁMARA: utilidades =================
 const _m = new THREE.Vector3();
@@ -1038,11 +1053,10 @@ const PLANOS = [
   ["Q1b", T.q1b, [[T.q1b, ...CAM_A], [T.q1w, ...CAM_A2]]],
   ["Q1w", T.q1w, "celW"],
   ["Q1p", T.q1p, "tablet"],
-  ["Q1k", T.q1k, "llave"],
-  ["Q1r", T.q1r, [[T.q1r, ...CAM_A2], [T.q2d, ...push(CAM_A2, 0.06)]]],
+  ["Q1r", T.q1k, [[T.q1k, ...CAM_A], [T.q2d, ...push(CAM_A, 0.1)]]],   // (r2) la llave pasa en el plano a dos (sin inserto)
   ["Q2d", T.q2d, "celD"],
   ["Q3", T.q3, [[T.q3, ...CAM_M], [T.q3t, ...push(CAM_M, 0.05)]]],
-  ["Q3t", T.q3t, "tabletO"],
+  ["Q3t", T.q3t, "panel"],
   ["Q3b", T.q3b, "piz"],
   ["Q4", T.q4, [[T.q4, ...CAM_A], [T.q4t, ...CAM_A2]]],
   ["Q4t", T.q4t, "celO"],                                    // inserto: Óscar toca "Confirmar"
@@ -1077,7 +1091,7 @@ function poseOscar(t, pa) {
     let ext = q ? eio(sg(t, T.da - 0.45, T.da)) : eio(sg(t, T.o2 + 0.3, T.w3));   // el brazo se estira con la llave
     let tir = q ? 0 : Math.max(0, Math.sin(Math.PI * sg(t, T.agarra + 0.1, T.suelta))) * 0.05;   // el tironcito lo arrastra un poco
     const after = eio(sg(t, tS, tS + 0.3));
-    const pM = M0.clone().add(V3(0.1, 0.03, -0.02)).add(V3(-tir * 0.4, 0, 0));   // (r1) las manos separadas ~20 cm: la llave y el cartón entre las dos, no un apretón
+    const pM = M0.clone().add(V3(q ? 0.15 : 0.1, 0.03, -0.02)).add(V3(-tir * 0.4, 0, 0));   // (r2) en la parte 2, más separadas: la llave pasa, no chocan   // (r1) las manos separadas ~20 cm: la llave y el cartón entre las dos, no un apretón
     const reposo = [-0.18, 0.2, 0.3];
     const hacia = manoMundo(oscar, pr, pM);
     pr.manoD = lerpV(lerpV(reposo, hacia, ext), [-0.29, -0.08, 0.05], after); pr.codoD = [-0.9, -0.5, -0.1];
@@ -1139,7 +1153,7 @@ function poseWalter(t, pa) {
   const tA = q ? T.da : T.agarra;
   const va = eio(sg(t, tA - 0.4, tA));
   const tir = q ? 0 : 0.07 * eio(sg(t, T.agarra + 0.05, T.agarra + 0.25)) + 0.012 * Math.sin((t - T.agarra) * 30) * sg(t, T.agarra + 0.2, T.agarra + 0.3) * (1 - sg(t, T.suelta - 0.1, T.suelta));
-  const pM = M0.clone().add(V3(-0.1 - tir, -0.02, 0.0));
+  const pM = M0.clone().add(V3((q ? -0.15 : -0.1) - tir, -0.02, 0.0));
   pr.manoD = lerpV([-0.29, -0.08, 0.05], manoMundo(walter, pr, pM), va); pr.codoD = va > 0.05 ? [-0.9, -0.5, 0] : null;
   { const tR = q ? T.da + 0.2 : T.suelta + 0.05, r = eio(sg(t, tR, tR + 0.35)); if (r > 0) pr.manoD = lerpV(pr.manoD, [-0.2, 0.18, 0.22], r); }   // con la llave, la mano vuelve al cuerpo
   // en el tironcito: levanta las cejas, mira a Óscar, sin enojo
@@ -1213,10 +1227,10 @@ function escrituraEn(t) {
   const RV = (i) => (318 + i * 136 - 50) / 1008;
   if (t >= T.q3b) { const u = sg(t, T.q3b + 0.1, T.q3b + 0.75); return { u: lerp(0.04, 0.68, u), v: 0.12 + 0.025 * Math.sin(u * 14), activo: u > 0 && u < 1 }; }
   const tw = [T.wr0, T.wr1, T.wr2, T.wr3];
-  let i = 0; for (let k = 0; k < 4; k++) if (t >= tw[k] - 0.2) i = k;
+  let i = 0; for (let k = 0; k < 4; k++) if (t >= tw[k] - 0.02) i = k;   // (r2) no salta antes de terminar el monto
   if (t >= T.tot - 0.1) { const u = sg(t, T.tot, T.tot + 0.45); return { u: lerp(0.3, 0.74, u), v: 0.92, activo: t < T.tot + 0.5 }; }
   const u = sg(t, tw[i], tw[i] + 0.45);
-  return { u: lerp(0.08, 0.74, u), v: RV(i), activo: t >= tw[i] - 0.2 && t < tw[i] + 0.5 };
+  return { u: lerp(0.08, 0.74, u), v: RV(i), activo: t >= tw[i] - 0.15 && t < tw[i] + 0.5 };
 }
 // ================= RENDER =================
 const pizEstado = (t) => {
@@ -1265,10 +1279,10 @@ function renderAt(tIn) {
   silla.visible = false;
   // ---- personajes ----
   for (const p of TODOS) { p.raiz.visible = false; }
-  for (const o of [LLAVE, ORDEN, FACTURA, CARPETA, MARCADOR, MATE, LIBRETA, BIROME, celO, celW, celD, celH, tabletO, manoDedoO, manoDedoW, manoDedoD, manoW, manoD, manoO, manoH, manoM]) o.visible = false;
+  for (const o of [BORRADOR, LLAVE, ORDEN, FACTURA, CARPETA, MARCADOR, MATE, LIBRETA, BIROME, celO, celW, celD, celH, tabletO, manoDedoO, manoDedoW, manoDedoD, manoW, manoD, manoO, manoH, manoM]) o.visible = false;
   for (const m of [manoW, manoD, manoO, manoH, manoM]) m.scale.setScalar(1);
   LIB_BOLS.visible = true;
-  const conO = ["P1", "P1o", "P1b", "P1r", "P3o", "P4", "P4h", "P4o", "Q1", "Q1b", "Q1r", "Q3t", "Q4", "C"].includes(pa);
+  const conO = ["P1", "P1o", "P1b", "P1r", "P3o", "P4", "P4h", "P4o", "Q1", "Q1b", "Q1r", "Q4", "C"].includes(pa);
   const conW = ["P1", "P1o", "P1b", "P1r", "Q1", "Q1b", "Q1r"].includes(pa);
   const conH = ["P4", "P4h", "P4l", "P4u", "Q4", "Q4h"].includes(pa);
   const conM = ["P3", "Q3"].includes(pa);
@@ -1312,20 +1326,22 @@ function renderAt(tIn) {
       dibujarLibreta(pa === "P4u" ? 1 : 0, 0);
     }
   }
+  if (hugo.raiz.visible && pa === "Q4h") { celH.visible = true; hugo.raiz.updateMatrixWorld(true); celH.position.copy(hugo.brazos[1].mano.getWorldPosition(new THREE.Vector3())).add(V3(0, 0.08, 0.02)); celH.rotation.set(-0.5, hugo.raiz.rotation.y, 0, "YXZ"); celH.scale.setScalar(1.3); dibujarHugo(1); } else celH.scale.setScalar(1);   // (r2) el celular no desaparece
   // ---- Maxi: el mate ----
   if (maxi.raiz.visible) { maxi.raiz.updateMatrixWorld(true); MATE.visible = true; MATE.position.copy(maxi.brazos[0].mano.getWorldPosition(new THREE.Vector3())).add(V3(0, 0.02, 0)); MATE.rotation.set(0, maxi.raiz.rotation.y, 0); MATE.scale.setScalar(1.1); }
   // (r1) los celulares en las manos (P3o Óscar mira la app; Q1b Walter saca el celular en "Te llegó al celular.")
   const enManos = (cel, per, inc = -1.0) => { per.raiz.updateMatrixWorld(true); const a = per.brazos[0].mano.getWorldPosition(new THREE.Vector3()), b = per.brazos[1].mano.getWorldPosition(new THREE.Vector3()); cel.position.copy(a).add(b).multiplyScalar(0.5).add(V3(0, 0.07, 0)).add(V3(Math.sin(per.raiz.rotation.y), 0, Math.cos(per.raiz.rotation.y)).multiplyScalar(0.07)); cel.rotation.set(inc, per.raiz.rotation.y, 0, "YXZ"); cel.scale.setScalar(1.3); };
-  if (oscar.raiz.visible && pa === "P3o") { celO.visible = true; enManos(celO, oscar); dibujarBanco(tt * 7, 0); }
+  if (oscar.raiz.visible && pa === "P3o") { celO.visible = true; enManos(celO, oscar, -0.55); celO.position.add(V3(Math.sin(oscar.raiz.rotation.y), 0, Math.cos(oscar.raiz.rotation.y)).multiplyScalar(0.08)).add(V3(0, 0.05, 0)); dibujarBanco(tt * 7, 0); }   // (r2) delante de los puños: ningún dedo atraviesa la pantalla
   if (walter.raiz.visible && pa.startsWith("Q1") && tt >= T.o13 && tt < T.da - 0.4) { celW.visible = true; enManos(celW, walter); celW.scale.setScalar(1.3); dibujarWalter(tt >= T.recibido ? 2 : tt >= T.paga ? 1 : 0); } else celW.scale.setScalar(1);
   // ---- el celular de Óscar en Q4 (en la mano, se ve antes del inserto) ----
   if (oscar.raiz.visible && pa === "Q4") { celO.visible = true; oscar.raiz.updateMatrixWorld(true); celO.position.copy(oscar.brazos[0].mano.getWorldPosition(new THREE.Vector3())).add(V3(0, 0.09, 0.03)); celO.rotation.set(-0.35, oscar.raiz.rotation.y + 0.6, 0, "YXZ"); celO.scale.setScalar(1.4); dibujarTransferir(0); } else if (pa !== "P3o") celO.scale.setScalar(1);
   // ---- la tablet del banco (en el atril) ----
   tabletBanco.position.set(BANCO.x - 0.32, BANCO.alto, BANCO.z + 0.1); tabletBanco.rotation.set(0, -0.3, 0);
   if (parte2) {
-    if (pa === "Q1" || pa === "Q1t") dibujarOrdenTablet(tt >= T.tap + 0.25 ? 2 : tt >= T.tap ? 1 : 0);
+    if (pa === "Q1" || pa === "Q1t") dibujarOrdenTablet(tt >= T.tap + 0.25 ? 2 : tt >= T.tap ? 1 : 0, "1.612", pu(sg(tt, T.tap - 0.15, T.tap + 0.4)));
     else if (["Q1b", "Q1w"].includes(pa)) dibujarOrdenTablet(tt >= T.recibido ? 3 : 2);
-    else if (["Q1p", "Q1k", "Q1r"].includes(pa)) dibujarOrdenTablet(3);
+    else if (["Q1p", "Q1r"].includes(pa)) dibujarOrdenTablet(3);
+    else if (pa === "Q3t") dibujarPorCobrar([0.3, 0.65, 1.0, 1.35].filter((d) => tt >= T.q3t + d).length);   // (r2) un renglón cada 0,35 s, en la tablet del banco
     else dibujarCeroTablet();
   } else dibujarOrdenTablet(0);
   tabletBanco.visible = parte2 && pa !== "Q3b";
@@ -1335,7 +1351,7 @@ function renderAt(tIn) {
   // el tironcito / la llave que pasa (inserto): dos manos de inserto enfrentadas, la llave rígida entre las dos
   if (pl[2] === "llave") {
     const q = pa === "Q1k", M0 = puntoLlave().add(V3(0, 0, 0.35));
-    ponerCam([M0.x, M0.y + 0.03, M0.z + 1.0, M0.x, M0.y - 0.06, M0.z, 36], t, true); camera.updateMatrixWorld(true);
+    ponerCam([M0.x, M0.y + 0.06, M0.z + 0.9, M0.x, M0.y - 0.02, M0.z, 36], t, true); camera.updateMatrixWorld(true);
     const tir = q ? 0 : 0.03 * eio(sg(t, T.agarra, T.agarra + 0.12)) + 0.018 * Math.abs(Math.sin((t - T.agarra) * 13)) * sg(t, T.agarra + 0.1, T.agarra + 0.2) * (1 - sg(t, T.suelta - 0.08, T.suelta));
     const entraW = q ? 1 : eio(sg(t, T.p1k, T.agarra)), entraO = q ? eio(sg(t, T.q1k, T.da)) : 1;
     const sale = eio(sg(t, q ? T.da + 0.05 : T.suelta, (q ? T.da + 0.05 : T.suelta) + 0.22));
@@ -1360,55 +1376,48 @@ function renderAt(tIn) {
     ponerCam(c, t, true); camera.updateMatrixWorld(true);
     const borra = pa === "Q3b", activo = esc.activo || (pa === "P2f" && t < T.ancho + 0.2);
     if (activo || borra) {
-      manoM.visible = true; manoM.quaternion.copy(camera.quaternion); manoM.rotateZ(0.5); manoM.scale.setScalar(borra ? 1.4 : 1.25);
+      // (r2) inserto sin brazo: el marcador solo escribe (la punta sobre la letra); al borrar, el borrador de pizarra
       if (!borra) {
-        MARCADOR.visible = true; MARCADOR.rotation.set(Math.PI / 2 - 0.45, 0.35, 0); MARCADOR.updateMatrixWorld();
-        const tipo = V3(0, -0.078, 0).applyEuler(MARCADOR.rotation); MARCADOR.position.copy(w).add(V3(0, 0, 0.004)).sub(tipo);
-        manoM.position.copy(MARCADOR.position).add(V3(0.03, -0.04, 0.03));
-      } else manoM.position.copy(w).add(V3(0.04, -0.03, 0.05));
+        MARCADOR.visible = true; MARCADOR.scale.setScalar(1.6); MARCADOR.rotation.set(Math.PI / 2 - 0.5, 0.4, 0); MARCADOR.updateMatrixWorld();
+        const tipo = V3(0, -0.078 * 1.6, 0).applyEuler(MARCADOR.rotation); MARCADOR.position.copy(w).add(V3(0, 0, 0.004)).sub(tipo);
+      } else { BORRADOR.visible = true; BORRADOR.position.copy(w).add(V3(0, 0, 0.035)); BORRADOR.rotation.set(0, 0, 0.08 * Math.sin(t * 25)); }
     }
   }
   if (pl[2] === "tablet") {
     tabletBanco.updateMatrixWorld(true);
     const piv = tabletBanco.userData.pivote, [, H] = tabletBanco.userData.tam;
     camPantalla(piv, V3(0, H / 2 + 0.012, 0.0065), V3(0, 0, 1), H, 0.62, 40, t, 0.06 * (1 - eo(sg(t, pl[1], pl[1] + 0.5))));
-    if (pa === "Q1t") tocar(manoDedoO, piv, V3(0, H / 2 - 0.06, 0.012), eio(sg(t, T.tap - 0.3, T.tap)), eio(sg(t, T.tap + 0.15, T.tap + 0.4)), V3(0.16, -0.06, 0.1), 0.6);
+    if (false) tocar(manoDedoO, piv, V3(0, H / 2 - 0.06, 0.012), eio(sg(t, T.tap - 0.3, T.tap)), eio(sg(t, T.tap + 0.15, T.tap + 0.4)), V3(0.16, -0.06, 0.1), 0.6);
   }
   const celInserto = (cel, llena = 0.7) => { cel.updateMatrixWorld(true); camPantalla(cel, V3(0, 0, 0.007), V3(0, 0, 1), 0.152, llena, 40, t, 0.04 * (1 - eo(sg(t, pl[1], pl[1] + 0.5)))); };
   if (pl[2] === "celO") {
     celO.visible = true; celO.position.set(3.3, 1.15, -1.25); celO.rotation.set(-0.3, 0.25, 0, "YXZ");
     if (pa === "P3i") {
       // tres tirones del dedo de arriba para abajo: el contenido baja y el circulito gira
-      const ti = [T.p3i + 0.12, T.p3i + 0.47, T.p3i + 0.82];
+      const ti = [T.p3i + 0.08, T.p3i + 0.48];   // (r2) dos tirones
       let baja = 0, k = -1; ti.forEach((a, i) => { const v = cl((t - a) / 0.34); if (v > 0 && v < 1) k = i; baja = Math.max(baja, Math.sin(Math.PI * v) * 120); });
-      dibujarBanco((t - T.p3i) * 9, baja);
+      const v = k >= 0 ? cl((t - ti[k]) / 0.34) : -1;
+      dibujarBanco((t - T.p3i) * 9, baja, v >= 0 ? Math.round(lerp(330, 600, Math.sin(Math.PI * 0.5 * Math.min(1, v * 1.3)))) : -1);   // (r2) el tirón: un círculo de toque que baja, sin dedo 3D
       celInserto(celO);
       sostener(manoO, celO, 0.45);
-      const v = k >= 0 ? cl((t - ti[k]) / 0.34) : (t < ti[0] ? 0 : 1);
-      const y = lerp(330, 560, Math.sin(Math.PI * 0.5 * Math.min(1, v * 1.3)));
-      const pegado = k >= 0 && v > 0.05 && v < 0.85 ? 1 : 0.35;
-      tocar(manoDedoO, celO, celLocal(y, 330), 1, 0, V3(0.03, -0.03, 0.03 * (1 - pegado)), 0.5, 0.42);
     } else {
-      dibujarTransferir(t >= T.transf + 0.2 ? 2 : t >= T.transf ? 1 : 0);
-      celInserto(celO);
+      dibujarTransferir(t >= T.transf + 0.2 ? 2 : t >= T.transf ? 1 : 0, pu(sg(t, T.transf - 0.15, T.transf + 0.45)));
+      celInserto(celO, 0.62);
       sostener(manoO, celO, 0.45);
-      tocar(manoDedoO, celO, celLocal(BTN.conf), eio(sg(t, T.transf - 0.3, T.transf)), eio(sg(t, T.transf + 0.15, T.transf + 0.4)), V3(0.06, -0.14, 0.08), 0.45, 0.42);
     }
   }
   if (pl[2] === "celW") {
     celW.visible = true; celW.position.set(2.0, 1.15, -1.3); celW.rotation.set(-0.3, 0.2, 0, "YXZ");
-    dibujarWalter(t >= T.recibido ? 2 : t >= T.paga ? 1 : 0);
+    dibujarWalter(t >= T.recibido ? 2 : t >= T.paga ? 1 : 0, pu(sg(t, T.paga - 0.15, T.paga + 0.45)));
     celInserto(celW);
     sostener(manoW, celW, 0.45);
-    tocar(manoDedoW, celW, celLocal(BTN.pagarW), eio(sg(t, T.paga - 0.3, T.paga)), eio(sg(t, T.paga + 0.15, T.paga + 0.4)), V3(0.06, -0.14, 0.08), 0.45, 0.42);
   }
   if (pl[2] === "celD") {
     // Daniel, el sábado, al lado de su camioneta: el recordatorio
     celD.visible = true; celD.position.set(0.4, 1.2, -6.35); celD.rotation.set(-0.25, 0.15, 0, "YXZ");
-    dibujarDaniel(t >= T.dpaga + 0.25 ? 2 : t >= T.dpaga ? 1 : 0);
+    dibujarDaniel(t >= T.dpaga + 0.25 ? 2 : t >= T.dpaga ? 1 : 0, pu(sg(t, T.dpaga - 0.15, T.dpaga + 0.45)));
     celInserto(celD, 0.6);
     sostener(manoD, celD, 0.45);
-    tocar(manoDedoD, celD, celLocal(BTN.pagarD), eio(sg(t, T.dpaga - 0.3, T.dpaga)), eio(sg(t, T.dpaga + 0.15, T.dpaga + 0.4)), V3(0.06, -0.14, 0.08), 0.45, 0.42);
   }
   if (pl[2] === "celH") {
     celH.visible = true; celH.position.set(2.0, 1.25, -1.4); celH.rotation.set(-0.2, 0.25, 0, "YXZ");
@@ -1420,7 +1429,7 @@ function renderAt(tIn) {
     LIBRETA.visible = true; BIROME.visible = true; LIB_BOLS.visible = false;
     LIBRETA.position.set(2.0, 1.12, -1.4); LIBRETA.rotation.set(-0.35, 0.35, 0, "YXZ");
     const q = pa === "Q4l";
-    const u = q ? 1 : eio(sg(t, T.escribe, T.escribe + 0.7)), ta = q ? eio(sg(t, T.q4l + 0.2, T.q4l + 0.6)) : 0;
+    const u = q ? 1 : eio(sg(t, T.escribe, T.escribe + 0.7)), ta = q ? eio(sg(t, T.q4l + 0.05, T.q4l + 0.32)) : 0;
     dibujarLibreta(u, ta);
     LIBRETA.updateMatrixWorld(true);
     camPantalla(LIBRETA, V3(0, -0.005, 0.001), V3(0, 0, 1), LIB.H, 0.6, 40, t, 0.05 * (1 - eo(sg(t, pl[1], pl[1] + 0.5))));
@@ -1435,10 +1444,10 @@ function renderAt(tIn) {
     manoH.visible = true; manoH.scale.setScalar(0.6); manoH.quaternion.copy(camera.quaternion); manoH.rotateZ(0.5);
     manoH.position.copy(BIROME.localToWorld(V3(0, 0.01, 0))).add(V3(0.0, -0.02, 0.015));
   }
-  if (pa === "Q3t" && oscar.raiz.visible) {
-    tabletO.visible = true; tabletO.scale.setScalar(1.5); ponerEnManos(tabletO, oscar, 0.3, 0.06); tabletO.rotation.set(-0.08, oscar.raiz.rotation.y, 0, "YXZ");
-    const n = [0.12, 0.27, 0.42, 0.57].filter((d) => t >= T.q3t + d).length; dibujarPorCobrar(n);
-    tabletO.updateMatrixWorld(true); camPantalla(tabletO, V3(0, 0, 0.0075), V3(0, 0, 1), 0.33 * 1.5, lerp(0.35, 0.62, eio(sg(t, T.q3t, T.q3t + 0.5))), 38, t);
+  if (pl[2] === "panel") {
+    tabletBanco.updateMatrixWorld(true);
+    const piv = tabletBanco.userData.pivote, [, H] = tabletBanco.userData.tam;
+    camPantalla(piv, V3(0, H / 2 + 0.012, 0.0065), V3(0, 0, 1), H, 0.58, 40, t, 0.05 * (1 - eo(sg(t, pl[1], pl[1] + 0.3))));   // el push-in termina antes del primer tilde
   }
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
@@ -1481,12 +1490,11 @@ function renderAt(tIn) {
     if (pa === "P4u") habla("h11", hugo, T.h11, { sobre: 100 });
     if (pa === "Q1b") { if (t < T.o13 - 0.02) habla("w1b", walter, T.w1b, {}); else habla("o13", oscar, T.o13, {}); }
     if (pa === "Q1w" || pa === "Q1p") rot("q1", T.rotQ1, 1600);
-    if (pa === "Q1k" && t >= T.o4b - 0.04) techo(GL.o4b, ent(T.o4b - 0.04), null, 230);
     if (pa === "Q1r") habla("o4b", oscar, T.o4b, { hasta: T.o4b + LEN.o4b + 0.3 });
     if (pa === "Q2d") { if (t >= T.d14 - 0.04) { const [g, e] = fase("d14", T.d14); techo(g, e, null, 215); } rot("q2", T.rotQ2, 1600); }
-    if (pa === "Q3t" && t >= T.o15 - 0.04) { const [g, e] = fase("o15", T.o15); techo(g, e, null, 170); }
+    if (pa === "Q3t" && t >= T.o15 - 0.04) { const [g, e] = fase("o15", T.o15); techo(g, e, null, 150); }
     if (pa === "Q4") { if (t < T.o10b - 0.02) habla("h9b", hugo, T.h9b, {}); else habla("o10b", oscar, T.o10b, {}); }
-    if (pa === "Q4t" && t < T.o10b + LEN.o10 + 0.05) techo(GL.o10b, 1, null, 160);
+    if (pa === "Q4t" && t < T.o10b + LEN.o10 + 0.05) techo(GL.o10b, 1, null, 150);
     if (pa === "Q4h") habla("h16", hugo, T.h16, { dual: true, sobre: 100 });
   }
   renderer.render(scene, camera);

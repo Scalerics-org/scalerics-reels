@@ -141,3 +141,19 @@ Duración 52,07 → **49,0 s** (parte 1 0-24,07 · cartel 24,07-26,33 · parte 2
 -14,0 LUFS, pico -2,9 dBFS, máximo sin voz -32,6 LUFS (medir-sfx.py), voz-resto mínimo 7,0 LU (medir.py). Pasada propia: cuadros
 cada 0,5 s del mp4 (`renders/qa-r1/h*.png`) y 36 cortes a 30 fps (`renders/qa-r1/cortes0..2.png`): sin globos fantasma ni
 saltos de la llave.
+
+## Corrección r2 (revision-arte-r2.md, revision-sonido-guion-r2.md)
+- ALTA 1 (dedos sueltos en los insertos de pantalla): sin dedos 3D. Un círculo verde pulsa sobre el botón (Pagar,
+  Transferir, Cerrar orden, el pulgar en el banco) y el celular lo sostiene la mano de siempre.
+- ALTA 2 (brazo-tubo de Maxi): la pizarra la escribe el marcador solo (inserto, escala 1,6, punta sobre la letra); cada
+  renglón se revela detrás de la punta y el renglón siguiente arranca recién cuando el anterior terminó. El borrado es con
+  un borrador (objeto nuevo), sin mano.
+- ALTA 3 (dedos de Óscar atravesando el celular en P3): el celular adelante de las manos (inclinado, 8 cm hacia cámara).
+- ALTA 4 (Q1k, el cartón flotando): Q1k sacado; la llave pasa en el plano a dos (Q1r), con las manos a ~30 cm.
+- MEDIA: cartel MECÁNICA ÓSCAR fuera (no se ve cortado); Hugo con el celular en la mano en Q4h; panel "Por cobrar" en la
+  tablet del atril (sin cara cortada ni manos), globo arriba, montos cada 0,35 s con el push-in terminado; rótulo $38.600
+  1,45 s; d14 = 14-daniel-b (+1,5 dB); m7 = 07-maxi-b ("jefe transfirieron"); o17 con 0,24 s de aire (para quedar ≤ 49,5 s
+  con el cierre ~3 s); tachado de "Óscar" completo ~0,4 s y visible ~0,65 s.
+- BAJA: P1k más cerca; sin rayas en la pizarra borrada; globo de Q4t más arriba (no tapa la hora); guion.txt actualizado;
+  portada zoom 1.25 foco 55 %.
+- Duración: 49,4 s (P1 23,89 · P2 26,15 · cierre 46,35, 3,05 s · parte 2 47 %).
