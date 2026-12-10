@@ -217,7 +217,7 @@ const ESC = [];     // [id, inicio, duración, capa]  capa: "arriba" (sobre el c
 
 // C · "Comentá GUARDERÍA" + "y te mando cómo funciona para tu veterinaria", debajo de la cara de Inés (en la recepción)
 {
-  const id = "s05-palabra", ini = r2(T.palabraR - 0.04), dur = r2(DUR - ini + 0.1);
+  const id = "s05-palabra", ini = r2(T.c + 0.04), dur = r2(DUR - ini + 0.1);   // (r3) arranca después del corte a Inés
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `

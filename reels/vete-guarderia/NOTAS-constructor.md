@@ -169,3 +169,14 @@ largos que pidió arte. Pausas intactas: "Viene." 0,62 s, la tiza 1,3 s.
 - **Medidas:** -14,0 LUFS, pico -3,1 dBFS, máximo sin voz -31,7, voz sobre el resto mínimo 13,0 LU (pareado).
 - **Verificación:** `check` 0 errores. Pasada completa de snapshots cada 0,5 s (r2s), prev de cada zona tocada (r2a, r2b,
   r2c) y `cortes.sh r2c` (cuadro por cuadro en cada corte), mirados.
+
+## Corrección ronda 3 (revision-arte-r3)
+Sin cambios de tiempos ni de cámaras. DUR 50,0 s.
+- ALTO, 26,93-27,16: la mano de Bruno ya no atraviesa el mostrador. El gesto de agarrar el celular arranca en el corte
+  a Q1b (clave en T.q1b, 0,01 s), así que en Q1 las manos quedan apoyadas.
+- MEDIO, 10,43-10,50: Simón se para en 0,4 s con easing (antes en 0,2 s).
+- MEDIO, 46,94-46,97: la tarjeta "Comentá GUARDERÍA" arranca 0,04 s después del corte a Inés (en `gen.mjs`, s05-palabra
+  ini = T.c + 0,04).
+- BAJO: los globos de Bruno con gorro van sin cola. La cola partía la punta del gorro en 3,0-3,7, 7,6-8,2 y 36-37,9.
+- Verificación: prev a 30 fps en 26,87-27,14 y 10,33-10,80; snapshots en 46,90-47,07 y en los tres globos; `check` 0
+  errores.

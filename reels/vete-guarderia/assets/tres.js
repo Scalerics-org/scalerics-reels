@@ -274,7 +274,8 @@ function hablar(g, per, s, orden = 1, dx = 0, dy = 0) {
   const cy = hy - 100 - H / 2 + dy;
   if (cy - H / 2 < 250) AVISOS.push(`burbuja de ${per.cfg.nombre} no entra: arriba en ${Math.round(cy - H / 2)} px`);
   if (mx < 70 || mx > 1010 || hy < 0 || my > 1850) AVISOS.push(`${per.cfg.nombre} cortado/afuera mientras habla: boca ${Math.round(mx)},${Math.round(my)}`);
-  ponerGlobo(g, hx + dx, Math.max(cy, H / 2 + 260), s, [hx, hy + 6], orden);
+  const gorro = per === bruno && GORRO.visible;   // (r3) con el gorro, sin cola (partía la punta del gorro)
+  ponerGlobo(g, hx + dx, Math.max(cy, H / 2 + 260), s, gorro ? null : [hx, hy + 6], orden);
 }
 
 M.gaz = mat(0x365f28, 0.85); M.acero = mat(0xb9bec4, 0.45, { metalness: 0.35 }); M.goma = mat(0xe4e0d0, 0.95); M.kraft = mat(0xc9a774, 0.85);
@@ -1029,7 +1030,7 @@ function poseBruno(t) {
   }
   // ---- parte 2 ----
   if (p2 && t < T.q3) {   // Q1 (noviembre): con el papá de Coco
-    const p = poseEn(t, [[0, { ...base, giro: G_BG, ...aC(0.0, 0.05), ...BUENA, ...BRAZOS.apoyado }], [r2(T.b13 - 0.1), { ...aC(0.0, 0.2), ...MEDIA, ...BRAZOS.celular, manoI: [0.075, 0.46, 0.3], manoD: [-0.075, 0.46, 0.3] }, 0.3]]);
+    const p = poseEn(t, [[0, { ...base, giro: G_BG, ...aC(0.0, 0.05), ...BUENA, ...BRAZOS.apoyado }], [T.q1b, { ...aC(0.0, 0.2), ...MEDIA, ...BRAZOS.celular, manoI: [0.075, 0.46, 0.3], manoD: [-0.075, 0.46, 0.3] }, 0.01]]);   // (r3) el gesto arranca después del corte a Q1b
     p.t = t; bocaVoz(p, t, T.b13, ENV.b13, 0.55); return p;
   }
   if (p2 && t >= T.q4) {   // Q4: con la tablet del mostrador, Inés en la puerta
@@ -1100,7 +1101,7 @@ function poseSimon(t) {
   if (p2 && t >= T.q4) { const p = poseHuesped(5, t, pa === "Q5g" ? T.aulla2 : -1); return { ...p, giro: 0.0, echado: 1, sentado: 0, z: ZC - CD / 2 - 0.08, enCanil: true }; }
   const g = 0.4;
   const p = { x: SI_P.x, z: SI_P.z, giro: g, sentado: 1, cola: 0.7, orejas: 0.6, cejas: 0.3, jadeo: 0.55, cabeza: { giro: 0.25, asiente: -0.1, ladea: 0.12 }, t };
-  if (!p2 && t >= T.vase) { const u = sg(t, T.vase + 0.05, T.vase + 1.0); p.x = lerp(SI_P.x, XL + 0.45, eio(u)); p.z = lerp(SI_P.z, (PZ0 + PZ1) / 2 + 0.3, eio(u)); p.sentado = 1 - sg(t, T.vase, T.vase + 0.2); p.paso = p.sentado < 0.5 ? 1 : 0; p.giro = lerp(g, -1.6, eio(sg(u, 0, 0.3))); }
+  if (!p2 && t >= T.vase) { const u = sg(t, T.vase + 0.05, T.vase + 1.0); p.x = lerp(SI_P.x, XL + 0.45, eio(u)); p.z = lerp(SI_P.z, (PZ0 + PZ1) / 2 + 0.3, eio(u)); p.sentado = 1 - eio(sg(t, T.vase, T.vase + 0.4)); /* (r3) se para en 0,4 s */ p.paso = p.sentado < 0.5 ? 1 : 0; p.giro = lerp(g, -1.6, eio(sg(u, 0, 0.3))); }
   return p;
 }
 
