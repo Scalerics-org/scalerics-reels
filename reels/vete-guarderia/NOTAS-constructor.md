@@ -128,3 +128,44 @@ cierre 3,2 s (i18 arranca sobre la cola del aullido, J-cut 0,2 s). Pausas intact
   - Oír "Comentá" (i18-f) y el "Ese" de w4.
   - Los cortes cuadro por cuadro (`cortes.sh`) no se volvieron a correr.
   - Toto está en el canil 1 durante los aullidos y en el mostrador en el cierre (el cierre es atemporal).
+
+## Corrección ronda 2 (revision-arte-r2, revision-sonido-guion-r2)
+DUR **50,0 s** · parte 1 0-22,52 · cartel 22,52-24,69 · parte 2 + cierre 24,69-50,0 = 25,3 s (**50,6 %**) · cierre 3,0 s
+(i18 entra 0,65 s después del aullido de Q5: los seis perros se ven ~0,85 s). Subió 1,3 s por los insertos más
+largos que pidió arte. Pausas intactas: "Viene." 0,62 s, la tiza 1,3 s.
+- **Altos:**
+  - Toto sale del cierre: queda en su canil 1, con moño, en los aullidos y en todo el reel.
+  - Los perros de los caniles están 14 cm más al fondo y el cuello sube menos en el aullido (asiente -0,45). Las
+    pizarritas cuelgan del travesaño de arriba: las cabezas quedan detrás de la reja y no tapan los nombres.
+- **Medios:**
+  - "Reservado." de P5: el globo va abajo con la cola a la mano, y la tiza (blanca, más grande) se ve en la mano.
+    Probé un plano de 3/4 de Bruno, pero el marco de la abertura lo tapaba.
+  - Bruno en Q5: cejas arriba (alto 0,55-0,6).
+  - Walter:
+    - Las manos agarran la bolsa por los costados.
+    - Sin el asa larga, sin los puños de la campera (eran los "aros").
+    - La camita va plana bajo el brazo derecho, crema con borde rojo.
+    - La correa sale de la mano derecha.
+  - Simón entero en P1/Q3 (SI_P más atrás).
+  - Walter se va por la puerta de vidrio: P2e con cámara nueva (KSAL) y camino hacia la puerta.
+  - Inserto del cuaderno 1,1 s; "Reservado ✓ Coco" 1,2 s; recordatorio de Gerardo 1,5 s.
+  - Inés sin flequillo (cejas en la frente, menos casco).
+  - Tarjeta "Comentá GUARDERÍA" y línea chica más arriba: termina en ~1630 px.
+  - Tubo del teléfono navy, más largo, con auricular y micrófono anchos y cable a la base.
+  - La tablet del mostrador muestra 9 hasta el 0 del inserto.
+- **Bajos:**
+  - "Ese está vacío." con el globo fijo arriba (no salta).
+  - "Seña ✓" con espacio.
+  - Cartel GUARDERÍA escondido en los aullidos.
+  - Fuegos más grandes.
+  - Textos del check-in (60 px) y del panel (54-60 px) agrandados; "0:04" separado de la onda.
+  - El ring suena antes del corte al teléfono (y 3 dB más bajo: voz sobre el resto con el criterio viejo 6,3 LU).
+  - Rótulo "Tu cliente ve el cupo / y reserva con seña".
+  - Crédito de k-page-turn en fuentes.md.
+  - guion.txt al día (salida por la puerta, sin brindis, check-in, Toto en el canil).
+  - Portada: fondo limpio nuevo con la cámara más baja (el VER está en portada.json) y zoom 1,0. Walter, la bolsa de
+    15 kg y Simón quedan arriba del texto; el sello no pisa a Walter.
+  - Aullido de Q5 a -35.
+- **Medidas:** -14,0 LUFS, pico -3,1 dBFS, máximo sin voz -31,7, voz sobre el resto mínimo 13,0 LU (pareado).
+- **Verificación:** `check` 0 errores. Pasada completa de snapshots cada 0,5 s (r2s), prev de cada zona tocada (r2a, r2b,
+  r2c) y `cortes.sh r2c` (cuadro por cuadro en cada corte), mirados.
