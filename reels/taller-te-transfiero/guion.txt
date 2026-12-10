@@ -1,0 +1,49 @@
+[sin narrador Orus: el chiste va en burbujas (la llave que Óscar no suelta, "Te transfiero." en tres bocas, la pizarra "ME TRANSFIEREN", la app del banco "cargando", remate: Óscar se lo dice al proveedor, "Te transfiero."; remate del remate: la libreta del proveedor con el mismo título y "Sos el quinto hoy."); la solución va en la interfaz recreada (la orden que se cierra en la tablet, el WhatsApp del cliente con el detalle y "Pagar", "Pagado ✓" antes de dar la llave, el recordatorio amable a Daniel, el panel "Por cobrar" que baja a $ 0) · voces por archivo en partes/*.txt · TIEMPOS ESTIMADOS: total ~45,5 s · parte 1 0-21,0 · cartel 21,0-23,2 · parte 2 23,2-42,5 · cierre 42,5-45,5 · parte 2 + cierre ≈ 22,3 s (49 %; con el cartel, 54 %) · la solución en pantalla desde 23,2]
+[parte 1 · el problema · "Mecánica Óscar" · viernes 27/11/2026 → lunes 30/11/2026]
+[0-6,4 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba y el chip "Viernes, 18:30." · el hatchback blanco de Walter (SBC 4127) ya abajo del elevador, rueda delantera recién puesta · Óscar en el banco de trabajo con la orden de trabajo (papel) en una mano y la llave con llavero de cartón "SBC 4127" en la otra · Walter, campera, estira la mano]
+WALTER: ¿Cuánto es, Óscar?
+ÓSCAR: Dieciocho mil cuatrocientos.
+WALTER: Te transfiero.
+[Walter agarra la llave; Óscar no la suelta: medio segundo de tironcito, el llavero se estira entre las dos manos (inserto 0,8 s) · Walter lo mira, sonriente, sin entender · Óscar suelta]
+ÓSCAR: Nada. Andá con cuidado.
+[6,4-11,4 · P2 · montaje con la misma frase · Walter sale por el portón tocando bocina de saludo · la pizarra blanca de la pared, título a marcador "ME TRANSFIEREN", Maxi escribe "Walter · 18.400" · Graciela en la vereda con la llave de su auto]
+GRACIELA: Te transfiero a la noche.
+[Maxi: "Graciela · 9.200" · Daniel, ya arriba de su camioneta]
+DANIEL: Te transfiero mañana.
+[Maxi: "Daniel · 31.500" · Sergio, burbuja muda sin voz: "Mañana sin falta." · Maxi: "Sergio · 12.700" · Maxi subraya y suma: "TOTAL $ 71.800" · rótulo rojo apagado con guía a la pizarra (1,4 s): "De esto, $ 38.600 son repuestos que pagaste vos"]
+[11,4-15,0 · P3 · sábado (chip "Sábado, 10:00.") · Maxi con el mate al lado de la pizarra]
+MAXI: Jefe, ¿transfirieron?
+[Óscar con el celular: inserto ≥ 60 % de la app del banco genérica, "Movimientos" con el circulito girando · el pulgar tira para abajo, una, dos, tres veces · el circulito sigue · nada nuevo]
+ÓSCAR: Está cargando.
+[15,0-21,0 · P4 · remate · chip "Lunes 30, 9:00." · entra Hugo, el de los repuestos (camioneta de reparto en la vereda, carpeta con facturas) · le da la factura]
+HUGO: Óscar, son sesenta y cuatro mil.
+[rótulo rojo apagado (1,3 s), tres renglones: "Al proveedor: $ 64.000" / "En la cuenta: $ 9.300" / "Te deben: $ 71.800" · pausa de ~0,7 s: Óscar mira la pizarra "ME TRANSFIEREN", mira a Hugo · la música baja]
+ÓSCAR: Te transfiero.
+[remate del remate · Hugo, sin sorpresa, saca del bolsillo de la camisa una libreta · inserto ≥ 60 %: el título a mano es el mismo, "ME TRANSFIEREN", cuatro nombres de talleres arriba y escribe "Óscar" abajo]
+HUGO: Sos el quinto hoy.
+[Óscar mira la pizarra de él, mira la libreta de Hugo · stinger]
+NARRADOR: Un cobro automático más tarde.
+[cartel · 21,0-23,2 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un cobro automático" / "más tarde…" (nunca "Scalerics") · audio reusado de reels/contable-honorarios/assets/voice/narrador.wav (Rasalgethi, 2,18 s)]
+[parte 2 · la solución · el mismo taller, el mismo viernes]
+[23,2-29,4 · Q1 · el mismo encuadre del cuadro 0, chip "Viernes, 18:30." · antes de que Walter llegue al banco, Óscar toca en la tablet "Cerrar orden" (orden 1.612) · suena el celular de Walter en su bolsillo]
+WALTER: ¿Cuánto es, Óscar?
+ÓSCAR: Te llegó al celular.
+[inserto ≥ 60 % del celular de Walter, WhatsApp de "Mecánica Óscar": "Tu auto está pronto ✓ · SBC 4127" · "Pastillas y discos delanteros $ 9.800" · "Mano de obra $ 8.600" · "Total $ 18.400" · botones [Pagar] [Datos para transferir] · el pulgar toca "Pagar" → "Pago recibido ✓" · corte a la tablet en el atril: "Orden 1.612 · Pagado ✓ · 18:31" (ding) · rótulo verde: "Al cerrar la orden, le llega el detalle y cómo pagar"]
+[Óscar le da la llave sin tironcito, de una · el mismo audio de P1, sin "Nada."]
+ÓSCAR: Andá con cuidado.
+[29,4-33,8 · Q2 · Graciela en la silla de espera paga desde el celular (chip "18:40.") y la tablet marca "Orden 1.613 · Pagado ✓" (mudo, 1,0 s) · chip "Sábado, 10:00." · Daniel en su casa, el celular: inserto ≥ 60 % del recordatorio automático: "Hola Daniel, ¿cómo anda la camioneta? Te quedó pendiente la orden 1.598: $ 31.500. Cuando puedas: [Pagar]"]
+DANIEL: Uh, cierto. Ahí va.
+[toca "Pagar" → "Pago recibido ✓" · rótulo verde: "Al que quedó debiendo, se lo recuerda solo, con buena onda"]
+[33,8-37,4 · Q3 · el taller, la pizarra al fondo · el mismo audio de P3]
+MAXI: Jefe, ¿transfirieron?
+[Óscar gira la tablet a cámara, ≥ 60 %: panel "Por cobrar" con Walter, Graciela, Daniel y Sergio que pasan a "Pagado ✓" uno por uno · el total $ 71.800 (rojo apagado) baja y queda "$ 0" en verde · abajo: "Repuestos que pusiste vos: recuperados ✓"]
+ÓSCAR: Ya cargó. Todos.
+[Maxi borra la pizarra "ME TRANSFIEREN" con la manga, de una pasada]
+[37,4-42,5 · Q4 · callback del remate · chip "Lunes 30, 9:00." · Hugo con la factura, el mismo audio]
+HUGO: Óscar, son sesenta y cuatro mil.
+[Óscar ya con el celular en la mano, el mismo audio de P4, sin pausa]
+ÓSCAR: Te transfiero.
+[suena el celular de Hugo: inserto ≥ 50 %, "Transferencia recibida · $ 64.000 · Mecánica Óscar ✓" · Hugo mira el celular, mira a Óscar · abre la libreta y tacha "Óscar"]
+HUGO: ¿Ya? Sos el primero.
+[cierre · 42,5-45,5 · Óscar a cámara, apoyado en el banco, la tablet en el atril con "Por cobrar $ 0" y la pizarra limpia atrás · tarjeta "Comentá" / "COBRO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" desde "Comentá" · el último 1,5 s, abajo, chico: "El cobro de tu taller, automático: detalle, link de pago y recordatorio" / "scalerics.com" en verde]
+ÓSCAR: Comentá COBRO y te mando cómo funciona para tu taller.

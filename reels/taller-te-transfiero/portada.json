@@ -1,0 +1,14 @@
+{
+ "t": 4.6,
+ "chica": "Viernes, 18:30.",
+ "grande": "¡Te transfiero!",
+ "sello": "TALLERES",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "BORRADOR (fase guion): t y fondo a fijar con el render. Fondo limpio = el tironcito de la llave en P1: Óscar y Walter a dos, la llave con el llavero estirado entre las manos, el hatchback blanco atrás, llenando la mitad de arriba (LIMPIO=1, sin gancho, burbujas ni logo)."
+}
