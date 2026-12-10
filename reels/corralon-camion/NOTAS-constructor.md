@@ -185,3 +185,14 @@ Informes: revision-arte-r2.md, revision-sonido-guion-r2.md.
 - `check --json`: 0 errores.
 - Sin arreglar (bajos): Pepe "sentado en el aire" de frente en Q2m (el balde queda tapado por las piernas); la cámara
   rozando el mentón de Gustavo en el push-in al celular; ~0,15 s de pared al cruzar la medianera; la pala de Tito vacía.
+
+## Arreglo puntual ronda 3 (sin tocar tiempos ni cámaras) · 46,97 s
+- Inserto "Entregado": el aviso viejo dice "Salió · Llega 10:40" (ya no se sale del globo).
+- Sin cuadros con dos burbujas: "Gustavo, llegó la arena." se va en g7 − 0,06 y "Pepe: diez y cuarenta." en p15 − 0,06
+  (queda un cuadro sin globo entre las dos).
+- El peón de Tito más a la derecha (XO + 8,0, z −0,2): ya no asoma detrás del gorro de Tito.
+- Limitador 0,74: mezcla −14,1 LUFS, pico −2,2 dBFS.
+- Sin la vibración de 26,37 s (no había celular en cuadro).
+- fuentes.md: sin "2 horas de camión" ni "desde las 8" (el rótulo ya no los dice); sin los créditos de bsb-pala (borrado
+  de assets) y birome (ya no suenan); la hormigonera sigue acreditada (suena en P4/P5).
+- Snapshots: renders/snap/r3a y r3b. `check --json`: 0 errores.

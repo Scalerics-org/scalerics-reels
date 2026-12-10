@@ -332,7 +332,6 @@ calle(P2, T.q2c, -48);
 voz("g11", T.g11, -1);
 voz("m12", T.m12, -1);
 voz("g13", T.g13, -1);
-s("sfx/vibra.wav", T.g13 + LEN.g13 - 0.1, 0, { techo: -44, dur: 0.35, fin: 0.1 });   // Mónica manda la ubicación
 whoosh(T.q1t - 0.04, -48); toque(T.q1t + 0.1, -42);
 s("sfx/whoosh-short.mp3", T.pin - 0.15, 0, { techo: -45, vel: 1.3 }); ding(T.pin + 0.12, -40); pop(T.rotQ1, -43);
 toque(T.agendada - 0.08, -42); ding(T.agendada + 0.02, -41);
@@ -443,7 +442,7 @@ if (!process.env.SINAUDIO) {
   let usada = gan;
   for (let k = 0; k < 3; k++) {
     usada = gan;
-    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", "assets/audio/mezcla-bus.wav", "-af", `volume=${gan}dB,alimiter=limit=0.76:attack=3:release=60:level=false,atrim=duration=${DUR}`, "-ar", "48000", "-c:a", "pcm_s16le", "assets/audio/mezcla.wav"]);
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", "assets/audio/mezcla-bus.wav", "-af", `volume=${gan}dB,alimiter=limit=0.74:attack=3:release=60:level=false,atrim=duration=${DUR}`, "-ar", "48000", "-c:a", "pcm_s16le", "assets/audio/mezcla.wav"]);
     const I = medirI("assets/audio/mezcla.wav");
     if (Math.abs(OBJ - I) <= 0.2) break;
     gan = r2(gan + (OBJ - I));
