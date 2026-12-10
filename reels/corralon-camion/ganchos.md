@@ -25,7 +25,7 @@ Lo que NO se repite (leído en "Hechos" y en los guiones vecinos):
   "Un sistema de reparto más tarde…".
 
 ## A · "Gustavo, ¿y la arena?" (LA ELEGIDA)
-- **Cuadro 0:** "CORRALONES" gigante + chip "Martes, 9:40.". La obra de Mónica: Pepe sentado en un balde dado vuelta,
+- **Cuadro 0:** "CORRALONES" gigante + chip "Martes, 10:05.". La obra de Mónica: Pepe sentado en un balde dado vuelta,
   abrazado a la pala; la hormigonera quieta; el lugar de la arena vacío (una lona estirada sin nada encima); Mónica con
   el celular al oído y el casco en la mano: **"Gustavo, ¿y la arena? Tengo a Pepe abrazado a la pala."**
 - Sigue: Gustavo en el mostrador, "Salió a las ocho."; la cabina de Cacho con el papel: **"Acá dice: después del

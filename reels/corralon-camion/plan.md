@@ -1,6 +1,6 @@
 # corralon-camion · plan · CORRALONES, dolor + solución (3D real), ~47 s
 
-**De qué trata.** Martes, 9:40, la obra de Mónica (la de `corralon-presupuesto` y `corralon-cuenta`, que se está
+**De qué trata.** Martes, 10:05, la obra de Mónica (la de `corralon-presupuesto` y `corralon-cuenta`, que se está
 haciendo la casa): la hormigonera quieta, la lona de la arena vacía y Pepe (el peón de `corralon-cuenta`) sentado en un
 balde dado vuelta, abrazado a la pala. Mónica al celular: **"Gustavo, ¿y la arena? Tengo a Pepe abrazado a la pala."**
 En el mostrador de "Materiales Gustavo", Gustavo con el tubo: **"Salió a las ocho."** Le vibra el celular: Cacho, el
@@ -108,7 +108,7 @@ Gustavo a cámara, **"Comentá REPARTO y te mando cómo funciona para tu corral�
   canvas, letra manuscrita legible ≥ 44 px en el inserto.
 - **P1 · cuadro 0 · la obra parada:** plano general con Pepe abrazado a la pala en el centro (≥ 40 % del alto), la lona
   vacía adelante, la hormigonera quieta, Mónica a la derecha con el celular. "CORRALONES" gigante arriba + chip
-  "Martes, 9:40.". Push-in lento a Pepe.
+  "Martes, 10:05.". Push-in lento a Pepe.
 - **P2 · el mostrador** (corto): Gustavo con el tubo; el celular le vibra en la mano: "Cacho". Whoosh: la cámara
   "entra" al celular y sale por el parabrisas (transición con el celular llenando el cuadro, nunca pantalla lisa).
 - **P3 · la cabina:** plano desde el asiento del acompañante: Cacho de 3/4, la hoja de reparto en el parasol (inserto
