@@ -52,6 +52,12 @@ export const ELENCO = {
   pepe: { nombre: "Pepe", piel: PIEL.trigueña, pelo: PELO.negro, peinado: "corto", cortoMechas: true, cejasColor: 0x1e1814, cejaGruesa: true,
     camisa: MARCA.navy3, mangas: "largas", cuello: MARCA.navy3, cuelloBotones: true, cuelloAlto: 0.05,
     pantalon: 0x6b6e75, zapatos: 0x3b2a20, panza: 0.95, nariz: 0.058, mejillas: 0xb8705a, alto: 1.03 },
+  // corralon-camion (10-12): Cacho, el chofer del camión de Materiales Gustavo (~55): cara ancha y curtida, bigote canoso
+  // tupido, costados grises, camisa crema de trabajo de manga corta, pantalón navy, panza. La gorra navy con visera crema y el
+  // parche "MG" los pone tres.js. Distinto del Ruso de dist-camion (rubio rapado con barba) y de Gustavo (sin bigote).
+  cacho: { nombre: "Cacho", mejillasBajas: true, piel: 0xc9956d, pelo: PELO.gris, peinado: "costados", bigote: 0xd8d4cc, cejasColor: 0x9a968e, cejaGruesa: true,
+    camisa: MARCA.cr, mangas: "cortas", cuello: MARCA.cr2, cuelloBotones: true, pantalon: MARCA.navy2, zapatos: 0x3b2a20,
+    panza: 1.16, nariz: 0.07, mejillas: 0xc0705c, alto: 1.0 },
   // importadora-dolar (26-11): Paola, la dueña de Casa Pao · Importados (de tienda-tenes-stock, ~38): morocha de rodete
   // atrás, buzo canguro verde de marca, jean oscuro, zapatillas crema. Mica, la del depósito (~23): castaño claro de
   // coleta baja, remera navy3 y chaleco crema (el cúter lo cuelga tres.js). Seba, el vendedor de calle de la importadora

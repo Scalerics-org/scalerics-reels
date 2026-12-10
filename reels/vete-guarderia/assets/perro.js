@@ -35,6 +35,12 @@ export const PERROS = {
   // Coco: perro chico blanco, las dos orejas paradas
   coco: { color: 0xf4f1e8, claro: 0xffffff, oscuro: 0xd9d2c2, orejaD: "parada", orejaI: "parada", escala: 0.62, collar: 0x5ce611, chapita: 0xefeee5, mancha: false },
   // Mora: cachorra negra (en brazos), las dos orejas caídas
+  // (vete-guarderia) Simón: el perro grande de Walter, negro con pecho y medias crema, las dos orejas caídas
+  simon: { color: 0x2b2726, claro: 0xe9dcc4, oscuro: 0x1a1716, orejaD: "caida", orejaI: "caida", escala: 1.3, collar: 0x365f28, chapita: 0xefeee5, mancha: false },
+  // (vete-guarderia) los huéspedes de la guardería: Lola (gris claro), Negro (negro grande) y Pancho (crema)
+  lola: { color: 0xa9adb3, claro: 0xf2f0ea, oscuro: 0x7c8087, orejaD: "parada", orejaI: "parada", escala: 0.8, collar: 0xc7655b, chapita: 0xefeee5, mancha: true },
+  negro: { color: 0x3a3330, claro: 0x5a504a, oscuro: 0x241f1d, orejaD: "parada", orejaI: "caida", escala: 1.05, collar: 0x5ce611, chapita: 0xefeee5, mancha: false },
+  pancho: { color: 0xe3c79a, claro: 0xf6ead3, oscuro: 0xc4a274, orejaD: "caida", orejaI: "caida", escala: 0.9, collar: 0x16243d, chapita: 0xefeee5, mancha: false },
   mora: { color: 0x2a2624, claro: 0x4a4440, oscuro: 0x1a1716, orejaD: "caida", orejaI: "caida", escala: 0.5, collar: 0xc7655b, chapita: 0xefeee5, mancha: false, cachorro: true },
 };
 

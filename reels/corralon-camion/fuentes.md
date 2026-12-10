@@ -30,3 +30,10 @@ Gemini TTS (herramientas/voz.mjs): Gustavo Alnilam, Mónica Laomedeia, Pepe Algi
 ## Música y efectos
 A completar por el constructor: reusar los de corralon-cuenta / corralon-presupuesto / dist-camion con su crédito; los
 nuevos (viento en eucaliptos, batea y arena que cae, hormigonera), CC0 reales con autor, sitio y licencia aquí.
+- Nuevos en este reel (BigSoundBank, CC0 1.0): `assets/sfx/bsb-descarga.wav` (la batea que descarga; 8 s desde 140 s de
+  "Truck maneuvering and unloading" #1449, https://bigsoundbank.com/truck-maneuvering-and-unloading-s1449.html),
+  `assets/sfx/bsb-pala.wav` (la pala de Tito; 2,6 s desde 63,4 s de "Dig with a shovel" #1305,
+  https://bigsoundbank.com/dig-with-a-shovel-s1305.html), `assets/sfx/bsb-hormigonera.wav` (la hormigonera de Tito;
+  10 s desde 4 s de "Electric cement mixer #1" #0946, https://bigsoundbank.com/electric-cement-mixer-1-s0946.html).
+- Copiados de otros reels: `assets/sfx/bsb-viento.wav` ("Wind" #0595, BigSoundBank, CC0, https://bigsoundbank.com/wind-s0595.html,
+  de reels/dist-vacaciones) y `assets/sfx/bsb-ring.wav` ("Phone Ring #5" #0375, BigSoundBank, CC0, de reels/contable-honorarios; sin usar).

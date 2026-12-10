@@ -142,6 +142,11 @@ export const ELENCO = {
   fede: { nombre: "Fede", piel: PIEL.trigueña, pelo: PELO.negro, peinado: "corto", cejasColor: 0x221a16,
     barba: 0x241a15, barbaLarga: 0.3, barbaOpacidad: 0.6, lentes: MARCA.navy, camisa: MARCA.cr, mangas: "cortas", cuello: MARCA.navy3, cuelloBotones: false, cuelloAlto: 0.06,
     franja: null, pantalon: MARCA.cr2, zapatos: MARCA.navy3, panza: 0.96, nariz: 0.056, mejillas: 0xc07a62, alto: 1.03, lentesSimples: true },
+  // vete-guarderia (10-12): Gerardo, el papá de Coco (~50, canoso de costados con la coronilla rala, bigote gris,
+  // camisa de manga corta crema con cuello crema, bermuda navy: ya en modo vacaciones). Cálido y bonachón.
+  gerardo: { nombre: "Gerardo", piel: PIEL.media, pelo: PELO.canoso, peinado: "costados", cejasColor: 0x8d8c8c, bigote: PELO.gris,
+    camisa: 0xf3e6c8, mangas: "cortas", cuello: 0xf3e6c8, cuelloBotones: true, pantalon: MARCA.navy3, zapatos: 0x6b3f2e,
+    panza: 1.14, nariz: 0.062, mejillas: 0xd98a78, alto: 1.0 },
 
 };
 

@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 N=${1:-cortes}
 node --input-type=module -e '
 import { T, P1, P2, DUR } from "./assets/tiempos3d.js";
-const c = [T.p1s, T.p1c, T.p2, T.p2b, T.p2c, T.p3, T.p3i, T.p4, T.p4i, T.p4c, T.rot - 0.05, T.p5, T.p5m, T.techo, T.p5b, P1, P2, T.q1d, T.q1i, T.q2b, T.q3, T.q3b, T.q3t, T.q4, T.q4b, T.q5, T.q5b, T.q5m, T.q5c, T.c];
+const c = [T.p1b, T.p1c, T.p2, T.p2i, T.p2v, T.p2b, T.p2c, T.p2d, T.p2e, T.p3, T.p3i, T.p4i, T.p4b, T.p4c, T.p5, T.p5p, T.p5g, P1, P2, T.q1i, T.q2, T.q2w, T.q3, T.q3b, T.q3i, T.q4, T.q4t, T.q5, T.q5b, T.aulla2 - 0.15, T.c];
 const f = (x) => Math.round(x * 30) / 30;
 for (let i = 0; i < c.length; i += 3) console.log(c.slice(i, i + 3).flatMap((t) => [-2, -1, 0, 1, 2, 4].map((d) => (f(t) + d / 30).toFixed(3))).join(","));
 ' > /tmp/claude-0/cortes-$$.txt
