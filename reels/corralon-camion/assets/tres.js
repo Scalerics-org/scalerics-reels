@@ -385,7 +385,7 @@ function crearCamionVolcador() {
   const base = caja(B.w - 0.14, 0.38, BL - 0.14, M.arenaO, 0, B.y + 0.28, bz, 0.03); bat.add(base);
   g.userData.piv = piv; g.userData.carga = [carga, base]; g.userData.compuerta = comp;
   // el chorro de arena que cae de la batea (cilindro ocre; se estira en renderAt)
-  const chorro = mesh(new THREE.CylinderGeometry(0.55, 0.85, 1, 7, 3, true), M.arenaO, 0, 0, 0); chorro.scale.z = 0.35; chorro.material = mat(0xd9bb7c, 0.95, { flatShading: true, side: THREE.DoubleSide, transparent: true, opacity: 0.92 });   // (r1) cortina de arena, no un poste chorro.visible = false; g.add(chorro); g.userData.chorro = chorro;
+  const chorro = mesh(new THREE.CylinderGeometry(0.55, 0.85, 1, 7, 3, true), M.arenaO, 0, 0, 0); chorro.scale.z = 0.35; chorro.material = mat(0xd9bb7c, 0.95, { flatShading: true, side: THREE.DoubleSide, transparent: true, opacity: 0.92 }); chorro.visible = false; g.add(chorro); g.userData.chorro = chorro;
   return sombras(g);
 }
 // carga 0..1 (1 llena) e inclinación 0..1 de la batea
