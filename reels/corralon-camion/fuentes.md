@@ -27,13 +27,29 @@ texto de descripcion.txt).
 Gemini TTS (herramientas/voz.mjs): Gustavo Alnilam, Mónica Laomedeia, Pepe Algieba, Tito Enceladus, Cacho Schedar
 (nuevo; fallback Umbriel), narrador Rasalgethi. Ver partes/lineas.tsv.
 
-## Música y efectos
-A completar por el constructor: reusar los de corralon-cuenta / corralon-presupuesto / dist-camion con su crédito; los
-nuevos (viento en eucaliptos, batea y arena que cae, hormigonera), CC0 reales con autor, sitio y licencia aquí.
-- Nuevos en este reel (BigSoundBank, CC0 1.0): `assets/sfx/bsb-descarga.wav` (la batea que descarga; 8 s desde 140 s de
-  "Truck maneuvering and unloading" #1449, https://bigsoundbank.com/truck-maneuvering-and-unloading-s1449.html),
-  `assets/sfx/bsb-pala.wav` (la pala de Tito; 2,6 s desde 63,4 s de "Dig with a shovel" #1305,
-  https://bigsoundbank.com/dig-with-a-shovel-s1305.html), `assets/sfx/bsb-hormigonera.wav` (la hormigonera de Tito;
-  10 s desde 4 s de "Electric cement mixer #1" #0946, https://bigsoundbank.com/electric-cement-mixer-1-s0946.html).
-- Copiados de otros reels: `assets/sfx/bsb-viento.wav` ("Wind" #0595, BigSoundBank, CC0, https://bigsoundbank.com/wind-s0595.html,
-  de reels/dist-vacaciones) y `assets/sfx/bsb-ring.wav` ("Phone Ring #5" #0375, BigSoundBank, CC0, de reels/contable-honorarios; sin usar).
+## Música y efectos (todos reales, ninguno sintetizado; cada archivo que usa gen.mjs)
+- Música: `bgm/pizzicato.wav` y `bgm/pizzicato-lleno.wav`: "Pizzicato Intrigue", younoise, Freesound, CC0 1.0,
+  https://freesound.org/people/younoise/sounds/569642/
+- BigSoundBank (Joseph Sardin), CC0 1.0:
+  - `sfx/bsb-descarga.wav` (la batea que descarga): 8 s desde 140 s de "Truck maneuvering and unloading" (#1449),
+    https://bigsoundbank.com/truck-maneuvering-and-unloading-s1449.html (nuevo en este reel)
+  - `sfx/bsb-pala.wav` (la pala de Tito): 2,6 s desde 63,4 s de "Dig with a shovel" (#1305),
+    https://bigsoundbank.com/dig-with-a-shovel-s1305.html (nuevo)
+  - `sfx/bsb-hormigonera.wav` (la hormigonera de Tito): 10 s desde 4 s de "Electric cement mixer #1" (#0946),
+    https://bigsoundbank.com/electric-cement-mixer-1-s0946.html (nuevo)
+  - `sfx/bsb-viento.wav` (el viento en los eucaliptos): "Wind" (#0595), https://bigsoundbank.com/wind-s0595.html (de reels/dist-vacaciones)
+  - `sfx/bsb-camion.wav` (el camión que llega y se va): "Truck engine #1" (#1442), https://bigsoundbank.com/truck-engine-1-s1442.html
+  - `sfx/bsb-foto.wav` (el obturador de la foto de la entrega): "Trigger of camera #1" (#2394), https://bigsoundbank.com/trigger-of-camera-1-s2394.html
+  - `sfx/birome.wav` (la firma con el dedo, con pasaaltos): "Pencil signature 1" (#3236), https://bigsoundbank.com/pencil-signature-1-s3236.html
+- Freesound, CC0 1.0:
+  - `sfx/calle-tramo.wav` (la calle de fondo en el galpón): "Small quiet street ambience", Oper8, https://freesound.org/people/Oper8/sounds/241135/
+  - `sfx/stinger.wav` (la entrada del cartel): "Vibraphone Transition Music Cue", DanJFilms, https://freesound.org/people/DanJFilms/sounds/528980/
+  - `sfx/cero.mp3` (los dings): "[UI Sound] Approved" (de corralon-presupuesto, ver su fuentes.md)
+  - `sfx/vibra.wav` (los celulares que vibran): "Cell phone vibrate, on table hard surface", SpliceSound, https://freesound.org/people/SpliceSound/sounds/369839/
+  - `sfx/pajaro.wav` (los pájaros de la mañana): "Bird Chirp", swiftoid, https://freesound.org/people/swiftoid/sounds/182507/
+  - `sfx/papel.wav` (la hoja de reparto): "Paper slide", Kingofgamers_cz, https://freesound.org/people/Kingofgamers_cz/sounds/352914/
+  - `sfx/zumbido.wav` (el tono del galpón, con pasabajos): "Room Tone Ambience Medium Control Low Hum", gchase, https://freesound.org/people/gchase/sounds/144046/
+- Kenney (kenney.nl, "Impact Sounds" / "Interface Sounds" / "Sci-fi Sounds"), CC0 1.0: `sfx/k-tierra-2.wav`, `sfx/k-tierra-4.wav`
+  ("footstep_grass"), `sfx/paso-0..4.wav` ("footstep_concrete"), `sfx/madera-golpe.wav`, `sfx/k-metal-medio-1.wav` (la pala que
+  cae), `sfx/k-tick-1.wav` (los tics), `sfx/k-motor-bajo.wav` ("spaceEngineLow_000", con pasabajos: el motor en ralentí).
+- Biblioteca de HyperFrames del repo (`molde/assets/sfx`): `whoosh.mp3`, `whoosh-short.mp3`, `pop.mp3`, `notification.mp3`, `click-soft.mp3`.

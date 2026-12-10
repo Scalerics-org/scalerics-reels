@@ -22,9 +22,9 @@ tal   ${M12:-12-monica-a}   m12                           # Mónica "Después de
 tal   ${G13:-13-gustavo-c}  g13                           # Gustavo "Mandame la ubicación."
 tal   ${M14:-14-monica-b}   m14                           # Mónica "Pepe: diez y cuarenta."
 tal   ${P15:-15-pepe-a}     p15                           # Pepe (Algieba) "Suelto la pala."
-tal   ${C16:-16-cacho-a}    c16                           # Cacho "Era este eucalipto."
-hueco ${T17:-17-tito-b}     t17 0.76 1.11 0.2             # Tito "Gustavo, ¿no se te pierde otra arena?" (pausa 0,39 → 0,2)
+hueco ${C16:-16b-cacho-a}   c16 0.7 1.56 0.2            # Cacho "Era este… eucalipto." (r1: retoma lineas-r2.tsv, toma a: el STT oye "era este eucalipto"; pausa 0,89 → 0,28; "eucalipto" ~0,9 s)
+hueco ${T17:-17-tito-b}     t17 0.76 1.11 0.2 "atempo=1.05" # Tito "Gustavo, ¿no se te pierde otra arena?" (pausa 0,39 → 0,2)
 hueco ${G18:-18-gustavo-b}  g18 0.56 0.99 0.3             # Gustavo "Ya no. Mandame la ubicación." (pausa 0,47 → 0,3)
-tal   ${G19:-19-gustavo-b}  g19 "atempo=1.06,apad=pad_dur=0.06"       # Gustavo a cámara "Comentá REPARTO y te mando cómo funciona para tu corralón."
+tal   ${G19:-19-gustavo-b}  g19 "atempo=1.1,apad=pad_dur=0.06"       # Gustavo a cámara "Comentá REPARTO y te mando cómo funciona para tu corralón."
 node ../../herramientas/tiempos.mjs assets/voice/g19.wav partes/19-gustavo.txt assets/voice/palabras-g19.json 2>&1 | grep -i "oyó"
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

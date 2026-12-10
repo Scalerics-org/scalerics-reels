@@ -112,3 +112,44 @@ tramos sin voz máx -32,7 LUFS. silencedetect (-50 dB, 0,12 s): ningún silencio
 - Q1t: 0,3 s con la tablet en blanco abajo antes de que se completen los datos.
 - `assets/sfx` trae todos los SFX de corralon-cuenta (25 MB) aunque muchos no se usan.
 - Sin render ni portada (pedido del coordinador). fuentes.md todavía sin los créditos de los SFX nuevos (están arriba).
+
+## Corrección ronda 1 · 47,03 s (antes 48,43)
+Informes: revision-arte-r1.md, revision-sonido-r1.md, revision-guion-r1.md.
+- Tiempos (gen.mjs): pausa antes de "Al de al lado." 0,37 → 0,7 s (T.m8 = fin(g7) + 0,7) · rótulo de la plata desde
+  "¡Gracias," (t9 + 0,15) hasta el cartel · aire sin voz recortado: tablet 1,6 → 1,2, aviso 1,45 → 1,1, Q3 1,55 → 1,35,
+  descarga + firma 1,75 → 1,5, "Entregado" 1,3 → 1,0, panel 1,35 → 1,1, cola de P5 1,25 → 1,0, push-in al celular 0,5 → 0,4 ·
+  P3h arranca en "después" (c3 + CORTE + 0,75) y es un push-in lento desde más lejos (se ve el parasol) · la tarjeta
+  REPARTO entra con "Comentá" (pop en REPARTO) · chip nuevo "Martes, 18:00." en Q5 · chip del cuadro 0 "Martes, 10:05."
+  (no repetir el 9:40 de dist-camion; también en portada.json, guion.txt, plan.md, ganchos.md).
+- Voces: c16 retomada (`partes/lineas-r2.tsv`, "Era este… eucalipto.", toma 16b-a: el STT oye "era este eucalipto",
+  "eucalipto" ~0,9 s; pausa interna 0,89 → 0,2) · g19 atempo 1,1 (2,80 s; el STT sigue escribiendo "Comenta", que no
+  marca acentos; el revisor de sonido midió el acento en "tá") · t17 atempo 1,05.
+- Arte (assets/tres.js): batea con el alto bien (bat.position.y = -B.y: ya no flota; se inclina sobre la bisagra de atrás)
+  · arena que cae como cortina ancha (cono abierto achatado, semitransparente) y montaña final ~1,4 m · camión con las
+  ruedas fuera de la lona · Pepe: la pala al costado de la cara (sin atravesarla), las manos en el mango; en Q2m la suelta
+  y cae de costado ANTES de pararse, y al pararse da un paso adelante del balde (sin piernas adentro) · firma: Cacho y Pepe
+  0,95 separados, el celular grande entre los dos mirando a cámara, flash de la foto (3 cuadros) · grúa desde atrás del
+  camión, con el camión en cuadro todo el tiempo · globos de la voz por teléfono ("Sí. Después del eucalipto.",
+  "¿Viste?") con ícono de tubo verde · "Era este eucalipto.": Cacho de 3/4 de frente, el camión frena pasando el
+  eucalipto que queda atrás con el pin · pin sin el aro negro, siempre de frente, entra más tarde (no cruza el chip) ·
+  Tito con el mango de la pala en el puño · bigote de Cacho ×1,45 · hoja: broche a la derecha, "1. Mónica · arena 3 m³"
+  más chico (no se corta), globo y rótulo más abajo · Mónica en Q2m de 3/4 a cámara con el celular · el globo "Salió a las
+  ocho." se va antes del push-in · tablet del mostrador en Q5 y el cierre con el panel del día · "Ubicación ✓" apenas
+  el pin toca el mapa · rótulo de la plata más corto y grande ("Arena regalada:" / "$ 7.200" / "Segundo viaje: sin
+  cobrar", 54-86 px) con línea guía a la montaña · el camión se va por atrás de la obra de Tito (a la vista) · sin el
+  andamio de Tito (motas) · galpón de tarde en Q5 y el cierre.
+- Sonido: la pala que cae con golpe metálico (k-metal-medio-1) en el gesto · pasos de Mónica a la medianera · motor de P5
+  1,6 s (el camión se ve) · paleada corta (0,5 s) · la descarga se corta antes de la firma.
+- fuentes.md con el crédito de TODOS los SFX y la música que usa gen.mjs; bsb-ring.wav borrado. descripcion.txt: "el
+  chofer va con el mapa y el pin de cada entrega" (en vez de la hoja de ruta, que no se ve).
+- Mezcla (MEDIR=1): -14 LUFS, mediana voz-resto +24,3 LU, mínimo +11,5, tramos sin voz máx -32,2.
+- Ajustes después de la primera mirada de r1 (renders/snap/r1a, r1b, r1c): el código del chorro había quedado comentado
+  (rompía el arranque: arreglado) · globo de P3h más arriba (no pisa el rótulo) · "Era este eucalipto." con la cara de
+  Cacho de 3/4 (la cabeza ya no gira hacia la ventanilla; el pin se ve en Q3, no en Q3c) · celular de la firma más grande
+  (×2,5) · mango de la pala de Pepe 0,26 al costado (no cruza el ala del casco).
+- Portada: `portada-src/fondo-limpio.png` (LIMPIO=1 VER=portada, t 1,0: Pepe en el balde con la pala y Mónica al
+  teléfono, las caras en la mitad de arriba) y `portada.png` con portada.mjs ("Martes, 10:05." / "¿Y la arena?" / sello
+  CORRALONES, zoom 1,08, foco 28 %): todo dentro del recorte 4:5.
+- `check --json`: 0 errores. Snapshots mirados: renders/snap/r1a (30 cuadros en todas las zonas tocadas), r1b, r1c.
+- Sin arreglar (bajos): sombras de las copas en el camino; P5 arranca 0,3 s con Mónica cortada a la izquierda mientras
+  la cámara gira; Q1t 0,3 s con la tablet en blanco abajo; Mónica no se ve mandando la ubicación; Tito no se asoma en Q4.
