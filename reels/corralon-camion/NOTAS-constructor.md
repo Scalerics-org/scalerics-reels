@@ -143,3 +143,13 @@ Informes: revision-arte-r1.md, revision-sonido-r1.md, revision-guion-r1.md.
 - fuentes.md con el crédito de TODOS los SFX y la música que usa gen.mjs; bsb-ring.wav borrado. descripcion.txt: "el
   chofer va con el mapa y el pin de cada entrega" (en vez de la hoja de ruta, que no se ve).
 - Mezcla (MEDIR=1): -14 LUFS, mediana voz-resto +24,3 LU, mínimo +11,5, tramos sin voz máx -32,2.
+- Ajustes después de la primera mirada de r1 (renders/snap/r1a, r1b, r1c): el código del chorro había quedado comentado
+  (rompía el arranque: arreglado) · globo de P3h más arriba (no pisa el rótulo) · "Era este eucalipto." con la cara de
+  Cacho de 3/4 (la cabeza ya no gira hacia la ventanilla; el pin se ve en Q3, no en Q3c) · celular de la firma más grande
+  (×2,5) · mango de la pala de Pepe 0,26 al costado (no cruza el ala del casco).
+- Portada: `portada-src/fondo-limpio.png` (LIMPIO=1 VER=portada, t 1,0: Pepe en el balde con la pala y Mónica al
+  teléfono, las caras en la mitad de arriba) y `portada.png` con portada.mjs ("Martes, 10:05." / "¿Y la arena?" / sello
+  CORRALONES, zoom 1,08, foco 28 %): todo dentro del recorte 4:5.
+- `check --json`: 0 errores. Snapshots mirados: renders/snap/r1a (30 cuadros en todas las zonas tocadas), r1b, r1c.
+- Sin arreglar (bajos): sombras de las copas en el camino; P5 arranca 0,3 s con Mónica cortada a la izquierda mientras
+  la cámara gira; Q1t 0,3 s con la tablet en blanco abajo; Mónica no se ve mandando la ubicación; Tito no se asoma en Q4.

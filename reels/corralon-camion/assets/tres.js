@@ -1160,7 +1160,7 @@ const CACHO_C = { x: -0.55, z: 0.42, y: CAMION.cab.piso + 0.52 - 0.6 };   // sen
 const CACHO_O = { x: XO + 1.05, z: -0.35 }, PEPE_Q4 = { x: XO + 2.0, z: -0.12 };   // (r1) más separados: las cabezas no se tocan
 const FIRMA_P = V3((CACHO_O.x + PEPE_Q4.x) / 2, 0.84, (CACHO_O.z + PEPE_Q4.z) / 2 - 0.12);   // el celular de Cacho, entre los dos
 // la pala de Pepe: la punta en el piso adelante del balde, el mango hacia su cara
-const PALA_PIE = V3(PEPE_O.x + 0.16, 0, PEPE_O.z + 0.45), PALA_INC = -0.06;   // (r1) el mango al costado de la cara, no adentro
+const PALA_PIE = V3(PEPE_O.x + 0.26, 0, PEPE_O.z + 0.42), PALA_INC = -0.06;   // (r1) el mango al costado de la cara, no adentro
 const palaPunto = (s) => V3(PALA_PIE.x, s * Math.cos(PALA_INC), PALA_PIE.z + s * Math.sin(PALA_INC));
 // ---- Gustavo ----
 function poseGustavo(t) {
