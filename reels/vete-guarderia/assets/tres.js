@@ -528,7 +528,7 @@ function dibujarPiz6(e) {
   piz6.needsUpdate = true;
 }
 // la tiza en la mano de Bruno
-const TIZA = mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.09, 8), mat(0xf4f2ea, 0.9)); scene.add(TIZA);
+const TIZA = mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.12, 10), new THREE.MeshBasicMaterial({ color: 0xffffff })); scene.add(TIZA);
 // ---- la calle detrás de la puerta (de noche: navy con luces; de día: celeste) y el cielo de la ventana alta ----
 const CALLE = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.6), new THREE.MeshBasicMaterial({ color: 0x16243d })); CALLE.position.set(XL - 1.2, 1.3, (PZ0 + PZ1) / 2); CALLE.rotation.y = Math.PI / 2; scene.add(CALLE);
 const CIELO = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.4), new THREE.MeshBasicMaterial({ color: 0x0f1a30 })); CIELO.position.set(-0.65, 2.4, ZG - 0.6); scene.add(CIELO);
@@ -911,7 +911,7 @@ const GUIAS = [crearGuia(), crearGuia()];
 // =====================================================================================================
 const BR_M = { x: 0.85, z: 0.58 };                     // Bruno detrás del mostrador
 const WA_P = { x: -0.4, z: -0.72 };                    // Walter, recién entrado
-const SI_P = { x: -0.72, z: 0.02 };                    // Simón, sentado al lado
+const SI_P = { x: -0.95, z: -0.5 };                    // Simón, sentado al lado
 const GE_P = { x: 0.62, z: -0.55 };                    // el papá de Coco en el mostrador (Q1)
 const IN_D = { x: XR - 0.35, z: (DZ0 + DZ1) / 2 };     // Inés en la puerta del consultorio (Q4)
 const IN_C = { x: 0.62, z: 0.98 };                     // Inés a cámara (cierre), delante del mostrador
@@ -938,7 +938,7 @@ const KG = CK.KG || [-0.25, 1.35, 0.9, -0.63, 1.45, -2.9, 54];      // la guarde
 const KQ1 = CK.KQ1 || [2.3, 1.75, 1.4, 0.6, 1.3, -0.1, 52];        // el papá de Coco con Coco en brazos
 const KQ4 = CK.KQ4 || [1.25, 1.9, 3.2, 1.0, 1.25, -0.6, 50];     // Inés en la puerta, Bruno, los caniles
 const KP5R = CK.KP5R || [-0.05, 1.35, -1.55, 0.6, 1.1, -2.55, 44];   // (r2) Bruno de 3/4 escribiendo: "Reservado."
-const KSAL = CK.KSAL || [0.7, 1.7, 1.4, -1.7, 1.2, -1.25, 54];   // (r2) Walter sale por la puerta de vidrio
+const KSAL = CK.KSAL || [1.0, 1.75, 2.3, -1.45, 1.15, -1.2, 50];   // (r2) Walter sale por la puerta de vidrio
 const KQ1B = CK.KQ1B || [-0.2, 1.7, -0.9, 0.85, 1.42, 0.58, 46];   // (r1) contraplano de Bruno en Q1 ("Te mando el link.")
 const KQ4B = CK.KQ4B || [1.5, 1.85, -1.1, 0.85, 1.45, 0.58, 44];   // (r1) Bruno de 3/4 para "Avisó."
 const KC = CK.KC || [0.55, 1.4, 3.6, 0.5, 1.0, -0.2, 44];        // el cierre
@@ -1012,8 +1012,8 @@ function poseBruno(t) {
       [r2(T.g9 + 0.9), { ...aC(0.0, 0.25), ...CARA.incredula, ojos: { abiertos: 0.85, y: -0.3 } }, 0.3],
       [r2(T.g9 + LEN.g9 + 0.15), { ...aC(-0.1, 0.05), ...CARA.resignado, ojos: { abiertos: 0.55, tension: 0.5, y: 0 } }, 0.3],
     ] : [
-      [0, { ...base, giro: gC, ...aC(0.0, 0.3), ...BUENA, cejas: { alto: 0.45, ang: 0.1, asim: 0 }, ...BRAZOS.celular }],
-      [r2(T.b17 + LEN.b17 + 0.05), { ...aC(-0.1, 0.2), ...FELIZ, cejas: { alto: 0.5, ang: 0.15, asim: 0 } }, 0.3],
+      [0, { ...base, giro: gC, ...aC(0.0, 0.3), ...BUENA, cejas: { alto: 0.55, ang: 0.4, asim: 0 }, ...BRAZOS.celular }],
+      [r2(T.b17 + LEN.b17 + 0.05), { ...aC(-0.1, 0.2), ...FELIZ, cejas: { alto: 0.6, ang: 0.4, asim: 0 } }, 0.3],
     ]);
     p.t = t; bocaVoz(p, t, T.b17, ENV.b17, 0.55); return p;
   }
@@ -1170,7 +1170,7 @@ function renderAt(tIn) {
   if (celB.visible) { bruno.cuerpo.getWorldQuaternion(_q); const a = manoMundo(bruno, "I", _a), b = manoMundo(bruno, "D", _b); celB.position.copy(a).add(b).multiplyScalar(0.5).add(V3(0, 0.05, 0)); celB.quaternion.copy(_q); celB.rotateY(Math.PI); celB.rotateX(0.35);  }
   MATE.visible = pa !== "Q1" && pa !== "Q1b";
   if (pa === "Q5b" && vis.bruno && t >= T.b17 + LEN.b17 + 0.1) { bruno.cuerpo.getWorldQuaternion(_q); MATE.position.copy(manoMundo(bruno, "D", _a)).add(V3(0, -0.06, 0)); MATE.quaternion.identity(); } else { MATE.position.set(1.42, MOS.alto, MOS.z + 0.14); MATE.rotation.set(0, 0, 0); }
-  TIZA.visible = (pa === "P5p" || pa === "P5r") && vis.bruno; if (TIZA.visible) { TIZA.position.copy(manoMundo(bruno, "D", _a)).add(V3(-0.05, -0.02, 0.06)); TIZA.rotation.set(1.3, 0, 1.0); }
+  TIZA.visible = (pa === "P5p" || pa === "P5r") && vis.bruno; if (TIZA.visible) { TIZA.position.copy(manoMundo(bruno, "D", _a)).add(V3(-0.07, -0.015, 0.05)); TIZA.rotation.set(0.3, 0, Math.PI / 2 - 0.25); }
   // los fuegos (00:00)
   ponerFuegos(t, pa === "P5g" ? T.fuegos - 0.3 : T.q5 - 0.3, (pa === "P5g") || (p2 && t >= T.q5 && !ins));
   // ---- cámara ----
@@ -1213,7 +1213,7 @@ function tarjetas(t) {
   if (pa === "P4b") { const [cx, cy] = objPx(celB, V3(0, 0.08, 0)); ponerGlobo(GL.c2358, 230, 230, 1, null); ponerGlobo(GL.g8, 540, 1520, 1, [cx, cy], 1); }
   if (pa === "P4c") { ponerGlobo(GL.c2358, 230, 230, 1, null); ponerGlobo(GL.rPlata, 540, 1520, ent(T.rot), null, 2); }
   if (pa === "P5" && t >= T.g9) { const [cx, cy] = objPx(celB, V3(0, 0.08, 0)); ponerGlobo(GL.g9, 540, 1520, ent(T.g9), [cx, cy], 1); }
-  if (pa === "P5p" && t >= T.b10) { const [hx, hy] = objPx(TIZA); ponerGlobo(GL.b10, Math.min(hx - 120, 700), 1500, ent(T.b10), [hx, hy + 30], 1); }   // (r2) el globo abajo, con la cola a la mano con la tiza
+  if (pa === "P5p" && t >= T.b10) { const [hx, hy] = objPx(TIZA); ponerGlobo(GL.b10, Math.min(hx - 260, 640), 1500, ent(T.b10), [hx, hy + 30], 1); }   // (r2) el globo abajo, con la cola a la mano con la tiza
   if (pa === "P5g") ponerGlobo(GL.c0000, 230, 560, ent(T.p5g), null);
   if (pa === "Q1") { ponerGlobo(GL.nov, 260, 230, 1, null); habla(GL.g12, gerardo, T.g12); }
   if (pa === "Q1b") { ponerGlobo(GL.nov, 260, 230, 1, null); habla(GL.b13, bruno, T.b13); }
