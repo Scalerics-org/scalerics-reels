@@ -931,7 +931,7 @@ const KB2 = CK.KB2 || [-0.2, 1.8, -1.3, 0.75, 1.25, 0.35, 42];    // Bruno abre 
 const KC6 = CK.KC6 || [0.32, 1.0, -0.95, 0.03, 0.62, -2.75, 44];    // el canil 6 vacío
 const KTEL = CK.KTEL || [0.05, 1.72, -1.15, 0.85, 1.38, 0.55, 46];    // Bruno con el tubo
 const KB3 = CK.KB3 || [0.1, 1.72, -1.4, 0.85, 1.36, 0.55, 46];       // Bruno de cerca con el celular
-const KPIZ = CK.KPIZ || [-0.32, 0.92, -1.6, 0.08, 0.66, -2.72, 46]; // la pizarrita del 6
+const KPIZ = CK.KPIZ || [-0.34, 0.9, -1.62, 0.1, 0.66, -2.72, 49]; // la pizarrita del 6
 const KG = CK.KG || [-0.25, 1.35, 0.9, -0.63, 1.45, -2.9, 54];      // la guardería entera con la ventana (los aullidos)
 const KQ1 = CK.KQ1 || [2.3, 1.75, 1.4, 0.6, 1.3, -0.1, 52];        // el papá de Coco con Coco en brazos
 const KQ4 = CK.KQ4 || [1.25, 1.9, 3.2, 1.0, 1.25, -0.6, 50];     // Inés en la puerta, Bruno, los caniles
@@ -1132,7 +1132,7 @@ function renderAt(tIn) {
   GORRO.visible = !dia; for (const o of PELO_ARRIBA) o.visible = dia;
   // ---- los perros de la guardería ----
   const aulla = pa === "P5g" ? T.aulla : pa === "Q5g" ? T.aulla2 : -1;
-  HUESPED.forEach((d, i) => { if (i === 0 && pa === "C") { ponerPerro(d, { x: 0.08, y: MOS.alto, z: MOS.z, giro: 0.15, sentado: 1, cola: 0.9, orejas: 0.95, cejas: 0.5, jadeo: 0.45, cabeza: { giro: -0.1, asiente: -0.06, ladea: 0.14 + 0.05 * Math.sin(t * 2) }, t }); return; } ponerPerro(d, poseHuesped(i, t, aulla)); });
+  HUESPED.forEach((d, i) => { if (i === 0 && pa === "C") { ponerPerro(d, { x: -0.12, y: MOS.alto, z: MOS.z, giro: 0.15, sentado: 1, cola: 0.9, orejas: 0.95, cejas: 0.5, jadeo: 0.45, cabeza: { giro: -0.1, asiente: -0.06, ladea: 0.14 + 0.05 * Math.sin(t * 2) }, t }); return; } ponerPerro(d, poseHuesped(i, t, aulla)); });
   MONO.visible = true;
   if (vis.simon) { const ps = poseSimon(t); simon.raiz.scale.setScalar(ps.enCanil ? 0.72 : 1); ponerPerro(simon, ps); }
   // ---- las pizarritas y la reja del 6 ----
@@ -1140,6 +1140,7 @@ function renderAt(tIn) {
   dibujarPiz6(t >= P2 ? { modo: (t >= T.q3 || dia) ? "impreso" : "impreso" } : { modo: "tiza", borra: Math.round(sg(t, T.borra, T.escribe) * 10) / 10, escribe: Math.round(sg(t, T.escribe, T.escribe + 0.85) * 14) / 14 });
   // ---- poses ----
   if (vis.bruno) bruno.poner(poseBruno(t));
+  bruno.cabeza.visible = pa !== "P5p";   // (r1) en el detalle de la tiza solo entra el brazo: la cabeza asomaba cortada en la esquina
   if (vis.walter) walter.poner(poseWalter(t));
   if (vis.gerardo) gerardo.poner(poseGerardo(t));
   if (vis.ines) ines.poner(poseInes(t));
@@ -1218,7 +1219,7 @@ function tarjetas(t) {
   if (pa === "Q3b") habla(GL.b14, bruno, T.b14);
   if (pa === "Q4") habla(GL.i15, ines, T.i15);
   if (pa === "Q4b") habla(GL.b16, bruno, T.b16);
-  if (pa === "Q4t" && t >= T.rq4) ponerGlobo(GL.rq4, 540, 1560, ent(T.rq4), null, 1);
+  if (pa === "Q4t" && t >= T.rq4) ponerGlobo(GL.rq4, 540, 150, ent(T.rq4), null, 1);
   if (pa === "Q5") ponerGlobo(GL.c0000b, 230, 150, 1, null);
   if (pa === "Q5b" && t >= T.b17) habla(GL.b17, bruno, T.b17);
   if (pa === "Q5g") ponerGlobo(GL.c0000b, 230, 560, 1, null);
