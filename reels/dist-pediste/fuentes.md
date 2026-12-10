@@ -48,3 +48,13 @@ número de cada uno al copiarlos, de su `fuentes.md` de origen). Si el rollo rod
 nunca sintetizado.
 Cartel: toma reusada `assets/voice/narrador.wav` ("Un sistema más tarde.", Gemini Rasalgethi, de `reels/ya-lo-cargo`).
 Voces: Gemini TTS (Algenib, Fenrir, Schedar, Sadaltager, Iapetus).
+
+## Sonido (constructor, 10-12)
+Todos reales, copiados de otros reels del repo donde ya están acreditados; ninguno sintetizado ni descargado nuevo:
+- `bsb-viento.wav` (el viento del "western" mientras rueda el rollo): "Wind", BigSoundBank #0595, CC0, https://bigsoundbank.com/wind-s0595.html (de `reels/dist-vacaciones`).
+- `bsb-rueditas.wav` (el rollo rodando, con pasabajos y más lento): "Trash can rolling on a road #1", BigSoundBank #1287, CC0 1.0, https://bigsoundbank.com/trash-can-rolling-on-a-road-1-s1287.html (de `reels/dist-armado`).
+- `bsb-descarga.wav` (los pallets en el muelle): 8 s desde 140 s de "Truck maneuvering and unloading", BigSoundBank #1449, CC0, https://bigsoundbank.com/truck-maneuvering-and-unloading-s1449.html (de `reels/corralon-camion`).
+- `bsb-marcha-atras.wav` (el camión en el muelle): BigSoundBank #1298, CC0 (de `reels/corralon-camion` / `reels/taller-service`).
+- `bsb-camion.wav` (el camión de la papelera que se va en Q4): "Truck engine #1", BigSoundBank #1442, CC0, https://bigsoundbank.com/truck-engine-1-s1442.html (de `reels/dist-armado`).
+- El resto (`vibra`, `pop`, `whoosh*`, `click-soft`, `cero`, `glitch-1`, `stinger`, `k-tick-1`, `k-plastico`, `k-book_place_1`, `paso-*`, `puerta-abre`, `calle-tramo`, `notification`, `bgm/pizzicato*`) viene de `reels/dist-vacaciones` (acreditados en los reels de origen).
+- El rollo que frena contra el zapato: `k-book_place_1.wav` acelerado (Kenney, CC0).
