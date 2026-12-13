@@ -1,0 +1,14 @@
+{
+ "t": 10.1,
+ "chica": "Lunes, 8:00.",
+ "grande": "¿Pediste?",
+ "sello": "DISTRIBUIDORAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.08,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "(r3: el triángulo ahora va de 9,13 a 10,45; el fondo limpio es el mismo cuadro) Fondo limpio del triángulo (P2t, 10,1 s: los tres señalándose con el rollo en el medio): LIMPIO=1 SINAUDIO=1 node gen.mjs; ./snap.sh \"10.1\" port; copiar renders/snap/port/frame-*.png a portada-src/fondo-limpio.png; SINAUDIO=1 node gen.mjs."
+}
