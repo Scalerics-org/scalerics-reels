@@ -149,3 +149,24 @@ Aprobar 27,66, Enviada 27,86) · Q2 29,16 (n12 29,21) · Q2d 30,60 (d13 30,66) �
   no quedó nada cortado ni pisado; lo corregido entre pasadas: PO con las cabezas cortadas por los bordes y las tarjetas
   sobre los mentones (cámara más atrás), P5n con la cara demasiado abajo, Q2d con la burbuja baja, Q2f con el celular
   tapando la boca / chico / dedos sobre el texto, chip de la montaña sobre el rollo, fardo del primer término cortado.
+
+## Arreglo puntual (13-12, sobre revision-arte-r3 y revision-sonido-guion-r3)
+Sin cambios de tiempos ni de duración (**45,9667 s**, mismos beats de `assets/tiempos3d.js`) ni de encuadres. Sin render.
+`check`: 0 errores. medir.py: voz-resto mínimo +14,0 LU (mediana +24,0); medir-sfx.py: tramos sin voz ≤ -32,4 LUFS;
+mezcla.wav -14,0 LUFS. Snapshots: renders/snap/ap0 (antes), ap1-ap3 (zonas tocadas), ap4 (repaso de todo el reel).
+- **Arte M1 (31,82-33,77):** pantalla "En camino" del celular: "En camino" a 72 px y tilde más chica (aire de ~30 px de
+  lienzo); "fardos" a 24 px del "200" (medido con measureText).
+- **Arte M2 (17,70-19,86):** en PO Nico ya no tiene el celular en la mano; las tres tarjetas bajan 66 px (1186 + i·166):
+  tapan los zapatos; "Enviado" a 48 px en navy sobre la píldora crema (tarjetas 32 px más anchas).
+- **Sonido B3 (34,67-35,67):** tarjeta "Papelera · orden 0412 · 200 fardos · confirmada ✓" (tarjeta de 1000 px).
+- **Arte B1 (6,38-7,54):** burbuja de Darío 50 px más arriba (minY 200): la cola se ve entera. **B2 (7,76-9,13):** burbuja
+  de Nico 50 px más arriba y con cola corta hacia su cabeza (`GL.n6.userData.colaMin`, solo esa burbuja: va corrida de
+  costado y antes iba sin cola). **B8 (40,08-41,68):** las dos burbujas del inserto de la semana con cola hacia Rubén.
+- **Arte B3 (16,77-22,28):** "altavoz" a 104 px de lienzo (≈ 32 px en el cuadro; "En llamada" 78). **B9 (22,0-22,28):**
+  Rubén ya no baja los párpados al terminar "Es un equipo." (abiertos 0,85 hasta el corte).
+- **Sonido B1:** los frenazos del rollo en 4,56 y 37,60, a -34 (`extra: 4` sobre el techo general de -38; +6 dB en el stem
+  contra r3). **B2:** el pop de cada orden (17,85 / 18,01 / 18,17) a -36 (+5-6 dB en el stem).
+- **Documentación:** guion.txt (Q4 sin el camión, "confirmada"); fuentes.md (B5: venta a $ 1.500 → 208 fardos = $ 312.000 ≤
+  215; `bsb-ring.wav` = "Phone Ring #5", BigSoundBank #0375, CC0 1.0, mismo md5 que en dist-camion; camión y marcha atrás
+  anotados como que ya no suenan).
+- **No tocado:** arte B4-B7, B10, B11; sonido B4, B6, B8 (nadie escuchó las voces al oído; r17 a ×1,24).

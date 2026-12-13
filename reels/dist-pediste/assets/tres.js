@@ -907,7 +907,8 @@ function hablar(g, per, s, orden = 1, dx = 0, minY = 250, maxY = 1650, sobre = 1
   if (mx < 70 || mx > 1010 || hy < (PROY && PROY[1] ? 960 : 0) || my > 1850) AVISOS.push(`${per.cfg.nombre} cortado/afuera mientras habla: boca ${Math.round(mx)},${Math.round(my)}`);
   // (r1) si la burbuja baja hasta la cara, se corre de costado (la cola apunta arriba del pelo, nunca a la cara)
   if (!dx && cy + H / 2 > hy + 20) dx = (hx < 540 ? 1 : -1) * Math.min(330, g.userData.W / 2 + 60);
-  ponerGlobo(g, hx + dx, cy, s, dx && cy + H / 2 > hy + 20 ? null : [hx, hy - 6], orden);   // (r1) corrida de costado: sin cola (no se clava en la cara)
+  const cm = g.userData.colaMin;   // (13-12) burbuja corrida de costado con cola corta hacia la cabeza (solo donde se pide)
+  ponerGlobo(g, hx + dx, cy, s, dx && cy + H / 2 > hy + 20 ? (cm ? [hx, cy + H / 2 + cm] : null) : [hx, hy - 6], orden);   // (r1) corrida de costado: sin cola (no se clava en la cara)
 }
 // las líneas en dos tiempos: la burbuja "a" con la primera mitad; la completa cuando suena la segunda (CORTE de gen.mjs)
 function globo2(lineas, px, vacias) { const g = crearGlobo(lineas, px); const a = crearGlobo(lineas.filter((l, i) => !vacias.includes(i)), px); return [a, g]; }
@@ -972,7 +973,7 @@ function pantPapelera(x, w, h) {
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h);
   avPapel(x, w / 2, 300, 150);
   x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "Papelera", 900, 118, w - 50); x.fillText("Papelera", w / 2, 560);
-  x.fillStyle = "#5ce611"; x.font = F(900, 74); x.fillText("En llamada", w / 2, 690); x.font = F(800, 60); x.fillText("altavoz", w / 2, 780);
+  x.fillStyle = "#5ce611"; x.font = F(900, 78); x.fillText("En llamada", w / 2, 672); x.font = F(800, 104); x.fillText("altavoz", w / 2, 792);   // (13-12) "altavoz" ≥ 30 px en el cuadro
   x.fillStyle = "#c7655b"; x.beginPath(); x.arc(w / 2, 1030, 84, 0, 7); x.fill();
   x.strokeStyle = "#efeee5"; x.lineWidth = 20; x.lineCap = "round"; x.beginPath(); x.arc(w / 2, 1052, 46, Math.PI * 1.15, Math.PI * 1.85); x.stroke(); x.textAlign = "left";
 }
@@ -993,7 +994,7 @@ function dibujarCelR(t, pa) {
   x.textBaseline = "middle"; x.textAlign = "left";
   if (modo === "hector") pantLlamada(x, w, h, AVATAR.hector, "Súper Héctor", "En llamada");
   else if (modo === "papelera") pantPapelera(x, w, h);
-  else if (modo === "llamando") { pantPapelera(x, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 630, w, 200); x.fillStyle = "#5ce611"; x.textAlign = "center"; x.font = F(900, 96); x.fillText("llamando…", w / 2, 720); x.textAlign = "left"; }
+  else if (modo === "llamando") { pantPapelera(x, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 624, w, 240); x.fillStyle = "#5ce611"; x.textAlign = "center"; x.font = F(900, 96); x.fillText("llamando…", w / 2, 720); x.textAlign = "left"; }
   else if (modo === "reposo" || modo === "noti") {
     x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h);
     x.fillStyle = "#efeee5"; x.textAlign = "center"; x.font = F(800, 190); x.fillText("9:00", w / 2, 300); x.font = F(700, 46); x.fillText("Miércoles", w / 2, 450);
@@ -1020,8 +1021,8 @@ function dibujarCelR(t, pa) {
     cabCel(x, w, "Papel higiénico", "Pedido a la papelera");
     // (r3) compacta: todo lo importante en los dos tercios de arriba (el tercio de abajo lo tapa la mano)
     tarjeta(x, 22, 232, w - 44, 560, "#5ce611", "#0b1220");
-    x.fillStyle = "#0b1220"; x.font = F(900, 80); x.fillText("En camino", 46, 316); tildeV(x, w - 76, 312, 40);
-    x.fillStyle = "#0b1220"; x.font = F(900, 150); x.fillText("200", 46, 470); x.font = F(800, 64); x.fillText("fardos", 346, 494);
+    x.fillStyle = "#0b1220"; x.font = F(900, 72); x.fillText("En camino", 46, 316); tildeV(x, w - 76, 312, 36);   // (13-12) aire entre el texto y la tilde
+    x.fillStyle = "#0b1220"; x.font = F(900, 150); x.fillText("200", 46, 470); const w200 = x.measureText("200").width; x.font = F(800, 58); x.fillText("fardos", 46 + w200 + 24, 496);   // (13-12) "fardos" separado del número
     x.fillStyle = "#16243d"; x.fillRect(50, 572, w - 100, 8);
     x.fillStyle = "#0b1220"; x.font = F(800, 60); x.fillText("Llega el lunes", 50, 648); x.font = F(900, 92); x.fillText("7:00", 50, 734);
   } else {
@@ -1101,6 +1102,7 @@ const GL = {
   par("r16", ["Quince empleados.", "Y nadie se tiene", "que [acordar.]"], 74, [1, 2]);
   GL.r16b = crearGlobo(["Y nadie se tiene", "que [acordar.]"], 74);   // (r3) el inserto de la semana: solo la segunda frase (no tapa el título del celular)
 }
+GL.n6.userData.colaMin = 96;   // (13-12) la burbuja de Nico va corrida de costado: cola corta hacia su cabeza
 const ROTU = {
   quien: crearRotulo([["¿Quién pide?", ROJO, 86]], 86),
   plata: crearRotulo([["La papelera tarda 5 días", null, 50], ["14 pedidos sin papel", null, 50], ["$ 312.000", ROJO, 84], ["a otra distribuidora", null, 50]], 50),
@@ -1112,16 +1114,16 @@ const ROTU = {
 };
 // las burbujas mudas del montaje (P3): los clientes preguntan por el papel; y las tres órdenes iguales (P5)
 function crearMuda(cv, nombre, txt, extra = null, dibAv = null) {
-  const med = document.createElement("canvas").getContext("2d"); med.font = F(800, 52); const Wg = Math.round(Math.max(560, med.measureText(txt).width + 210 + (extra ? 230 : 0)));
+  const med = document.createElement("canvas").getContext("2d"); med.font = F(800, 52); const Wg = Math.round(Math.max(560, med.measureText(txt).width + 210 + (extra ? 262 : 0)));
   return crearTarjeta(Wg, 156, (x, w, h) => {
     if (dibAv) dibAv(x, 74, h / 2, 52); else avatar(x, cv, 74, h / 2, 52);
     x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = "#3fa60a"; x.font = F(800, 40); x.fillText(nombre, 148, 46); x.fillStyle = "#0b1220"; x.font = F(800, 52); x.fillText(txt, 148, 108);
-    if (extra) { x.fillStyle = "#e9e6d8"; x.beginPath(); x.roundRect(w - 230, h / 2 - 34, 200, 68, 34); x.fill(); x.fillStyle = "#5a6472"; x.font = F(800, 40); x.textAlign = "center"; x.fillText(extra, w - 130, h / 2 + 2); x.textAlign = "left"; }
+    if (extra) { x.fillStyle = "#e9e6d8"; x.beginPath(); x.roundRect(w - 266, h / 2 - 40, 240, 80, 40); x.fill(); x.fillStyle = "#0b1220"; x.font = F(800, 48); x.textAlign = "center"; x.fillText(extra, w - 146, h / 2 + 2);   /* (13-12) "Enviado" más grande, navy sobre crema */ x.textAlign = "left"; }
   }, { fondo: "#ffffff" });
 }
 const MUDAS = [crearMuda(AVATAR.graciela, "Rotisería Graciela", "¿Y el papel?"), crearMuda(AVATAR.marta, "Cafetería Marta", "¿Y el papel?"), crearMuda(AVATAR.walter, "Walter", "¿Y el papel?")];
 const ORDENES = [crearMuda(AVATAR.ruben, "Rubén · a la papelera", "200 fardos de papel", "Enviado"), crearMuda(AVATAR.nico, "Nico · a la papelera", "200 fardos de papel", "Enviado"), crearMuda(AVATAR.dario, "Darío · a la papelera", "200 fardos de papel", "Enviado")];
-const REC = crearTarjeta(980, 176, (x, w, h) => { avPapel(x, 82, h / 2, 54); x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#1f3254"; x.font = F(800, 44); x.fillText("Papelera · orden 0412", 160, 54); x.fillStyle = "#0b1220"; x.font = F(900, 58); x.fillText("200 fardos · recibida", 160, 122); tildeV(x, w - 70, h / 2, 40); }, { fondo: "#ffffff" });
+const REC = crearTarjeta(1000, 176, (x, w, h) => { avPapel(x, 82, h / 2, 54); x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#1f3254"; x.font = F(800, 44); x.fillText("Papelera · orden 0412", 160, 54); x.fillStyle = "#0b1220"; ajustar(x, "200 fardos · confirmada", 900, 58, w - 160 - 136); x.fillText("200 fardos · confirmada", 160, 122); tildeV(x, w - 70, h / 2, 40); }, { fondo: "#ffffff" });
 const PED_H = crearTarjeta(860, 170, (x, w, h) => { tildeV(x, 76, h / 2, 46); x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#1f3254"; x.font = F(800, 42); x.fillText("Pedido · Súper Héctor", 140, 52); x.fillStyle = "#0b1220"; x.font = F(900, 58); x.fillText("20 fardos · al camión", 140, 118); }, { fondo: "#ffffff" });
 
 // ================= LUGARES, LUCES =================
@@ -1278,7 +1280,7 @@ function poseRuben(t, pa) {
     if (pa === "P2t") { pr.giro = g0 + 0.25; cara(pr, { ...CARA.incredula, ojos: { x: -0.5, y: 0.1, abiertos: 0.75 }, cejas: { alto: 0.45, ang: 0.15, asim: 0.8 }, boca: { sonrisa: -0.2, abierta: 0, ancho: 0.85 } }); pr.cabeza = { giro: -0.45, asiente: -0.08, ladea: 0.06 }; }
     if (pa === "P4") { cara(pr, { ...CARA.neutra, ojos: { x: 0.1, y: 0, abiertos: 0.95 }, cejas: { alto: 0.3, ang: 0.15 }, boca: { sonrisa: 0.05, abierta: 0, ancho: 0.95 } }); if (t >= T.h7 + 1.4) cara(pr, { ...CARA.resignado, ojos: { x: 0, y: -0.2, abiertos: 0.65, tension: 0.3 }, cejas: { alto: 0.35, ang: 0.6 }, boca: { sonrisa: -0.35, abierta: 0, ancho: 0.95 } }); }
     if (pa === "P4r" || pa === "P4c") { cara(pr, { ...CARA.resignado, ojos: { x: 0, y: 0, abiertos: 0.6, tension: 0.3 }, cejas: { alto: 0.35, ang: 0.6 }, boca: { sonrisa: -0.35, abierta: 0, ancho: 0.95 } }); pr.cabeza = { giro: 0, asiente: 0.06, ladea: 0.06 }; if (pa === "P4c") cara(pr, { ...CARA.incredula, ojos: { x: 0, y: 0, abiertos: 0.6 }, cejas: { alto: 0.2, ang: 0, asim: 0.9 }, boca: { sonrisa: -0.3, abierta: 0, ancho: 0.85 } }); }
-    if (pa === "P5r" || pa === "P5n") { cara(pr, { ...CARA.neutra, ojos: { x: 0, y: -0.6, abiertos: 0.9 }, cejas: { alto: 0.4, ang: 0.2 }, boca: { sonrisa: 0, abierta: 0, ancho: 0.9 } }); pr.cabeza = { giro: 0, asiente: 0.2, ladea: 0.04 }; if (t >= T.r10 - 0.1) { cara(pr, { ...CARA.resignado, ojos: { x: 0, y: 0, abiertos: 0.6, tension: 0.3 }, cejas: { alto: 0.4, ang: 0.7 }, boca: { sonrisa: -0.4, abierta: 0, ancho: 0.95 } }); pr.cabeza = { giro: 0, asiente: 0.06, ladea: 0.06 }; } if (t >= T.r10 + CORTE.r10) cara(pr, { ...CARA.incredula, ojos: { x: 0, y: 0, abiertos: 0.55 }, cejas: { alto: 0.2, ang: 0, asim: 0.9 }, boca: { sonrisa: -0.3, abierta: 0, ancho: 0.85 } }); }
+    if (pa === "P5r" || pa === "P5n") { cara(pr, { ...CARA.neutra, ojos: { x: 0, y: -0.6, abiertos: 0.9 }, cejas: { alto: 0.4, ang: 0.2 }, boca: { sonrisa: 0, abierta: 0, ancho: 0.9 } }); pr.cabeza = { giro: 0, asiente: 0.2, ladea: 0.04 }; if (t >= T.r10 - 0.1) { cara(pr, { ...CARA.resignado, ojos: { x: 0, y: 0, abiertos: 0.6, tension: 0.3 }, cejas: { alto: 0.4, ang: 0.7 }, boca: { sonrisa: -0.4, abierta: 0, ancho: 0.95 } }); pr.cabeza = { giro: 0, asiente: 0.06, ladea: 0.06 }; } if (t >= T.r10 + CORTE.r10) cara(pr, { ...CARA.incredula, ojos: { x: 0, y: 0, abiertos: 0.85 }, cejas: { alto: 0.2, ang: 0, asim: 0.9 }, boca: { sonrisa: -0.3, abierta: 0, ancho: 0.85 } }); }
   }
   bocaVoz(pr, t, T.r2, ENV.r2, 0.6); bocaVoz(pr, t, T.r4, ENV.r4, 0.65); bocaVoz(pr, t, T.r8, ENV.r8, 0.6); bocaVoz(pr, t, T.r10, ENV.r10, 0.65); bocaVoz(pr, t, T.r2b, ENV.r2b, 0.6);
   return pr;
@@ -1388,7 +1390,7 @@ function renderAt(tIn) {
     // el mate de Rubén a la altura del pecho (derecha)
     pr.manoD = [-0.13, 0.18, 0.3]; pr.codoD = [-1, -0.5, -0.2]; ruben.poner(pr);
     // el celular de Nico en la izquierda (P1)
-    if (!parte2 && ["P1", "P1v", "P1b", "PO"].includes(pa)) { celN.visible = true; celN.scale.setScalar(1.25); const mira = nico.cabeza.localToWorld(V3(0, 0.1, 0.5)); pn.manoI = enMano(celN, nico, mira, V3(0.12, 0.33, 0.32), 0); pn.codoI = [1, -0.6, -0.2]; nico.poner(pn); enMano(celN, nico, mira, V3(0.12, 0.33, 0.32), 0); }
+    if (!parte2 && ["P1", "P1v", "P1b"].includes(pa)) { celN.visible = true; celN.scale.setScalar(1.25); const mira = nico.cabeza.localToWorld(V3(0, 0.1, 0.5)); pn.manoI = enMano(celN, nico, mira, V3(0.12, 0.33, 0.32), 0); pn.codoI = [1, -0.6, -0.2]; nico.poner(pn); enMano(celN, nico, mira, V3(0.12, 0.33, 0.32), 0); }
     // el triángulo (de frente a la cámara, cada uno señala de costado): Darío → Rubén (izquierda), Rubén → Nico
     // (izquierda), Nico → Darío (derecha, por delante de Rubén)
     if (TRI(pa, t)) {
@@ -1492,13 +1494,13 @@ function renderAt(tIn) {
     if (pa === "P1" || pa === "P1v") { const [hx, hy] = enPantalla(V3(RP_.xf, DEP_Y + 0.9, bahiaP(2) - 0.4)); ponerGlobo(ROTU.hueco, 210, Math.min(1500, Math.max(1180, hy + 330)), 1, [hx, hy + 60], 3); }
     if (pa === "P1b") { fijo("r2", 540, 330, T.r2, T.d3 - 0.08); fijo("d3", 540, 330, T.d3, T.p2, [140, 60]); }   // (r3) la cola hacia Darío, arriba a la izquierda
     if (pa === "P2") di("r4", ruben, T.r4, T.p2d, 1, 0, 250);
-    if (pa === "P2d") di("d5", dario, T.d5, T.p2n, 1, 0, 250);
-    if (pa === "P2n") di("n6", nico, T.n6, T.p2t, 1, 0, 250);
+    if (pa === "P2d") di("d5", dario, T.d5, T.p2n, 1, 0, 200);
+    if (pa === "P2n") di("n6", nico, T.n6, T.p2t, 1, 0, 200);
     if (pa === "P2t") rot("quien", 300, T.rotQuien, T.p3);
     if (pa === "P4r") di("r8a", ruben, T.r8, T.p4c, 1, 0, 250);
     if (pa === "P4c") di("r8", ruben, T.p4c, T.p5r, 1, 0, 250, 1600, 110, 1);
     if (pa === "P5r" || pa === "PO") fijo2("p9", 540, 300, T.p9, CORTE.p9, T.p5n);
-    if (pa === "PO") ORDENES.forEach((m, i) => { const ti = T.ordenes + i * 0.16; if (t >= ti) ponerGlobo(m, 540, 1120 + i * 166, ent(ti), null, 2 + i); });
+    if (pa === "PO") ORDENES.forEach((m, i) => { const ti = T.ordenes + i * 0.16; if (t >= ti) ponerGlobo(m, 540, 1186 + i * 166, ent(ti), null, 2 + i); });
     if (pa === "P5n") dos("r10", ruben, T.r10, CORTE.r10, T.p5, 1, 0, 240, 1600, 50);
     if (pa === "P5") rot("equipo", 700, T.rotEq, P1);
     if (pa === "Q1i") { fijo("r11", 540, 290, T.r11, T.enviada); rot("punto", 300, T.enviada, T.q2); }
@@ -1511,7 +1513,7 @@ function renderAt(tIn) {
     if (pa === "Q4b") fijo("d15", 540, 330, T.d15, T.q4c, [540, 60]);
     if (pa === "Q4c") { di("d15", dario, T.d15, T.q5, 1, 0, 300, 1600, 60); tarj(PED_H, 1330, T.pedH, T.q5); }
     if (pa === "Q5") dos("r16", ruben, T.r16, CORTE.r16, T.q5i, 1, 0, 270);
-    if (pa === "Q5i") { if (t < T.r16 + CORTE.r16 - 0.04) fijo("r16a", 540, 290, T.r16, T.q5b); else ponerGlobo(GL.r16b, 540, 290, 1, null, 1); }
+    if (pa === "Q5i") { if (t < T.r16 + CORTE.r16 - 0.04) fijo("r16a", 540, 290, T.r16, T.q5b, [70, 640]); else ponerGlobo(GL.r16b, 540, 290, 1, [70, 640], 1); }   // (13-12) con cola hacia Rubén
     if (pa === "Q5b") dos("r16", ruben, T.r16, CORTE.r16, T.c, 1, 0, 270);
   }
   // ---- pasadas: el 3D (capa 0), las tarjetas pegadas a la cámara (capa 1) ----

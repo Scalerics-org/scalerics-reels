@@ -36,8 +36,8 @@ DARIO: Pensé que pedías vos.
 [los dedos de Nico y Darío empiezan a subir, como en el triángulo · Rubén levanta el celular: "Pedido en camino · 200 fardos · Llega el lunes 7:00"]
 RUBEN: Pidió este. Yo dije que sí.
 [plano a tres: los tres índices terminan apuntando al celular]
-[31,6-34,6 · Q3 · sin voz · el monitor de la oficina, panel "A reponer": papel higiénico "En camino · lunes 7:00 ✓"; el aceite pasa a "A reponer", toque en "Aprobar" → "En camino · viernes ✓"; arroz y yerba "OK"; la línea del stock del papel baja, toca el punto de pedido y sube antes de llegar a cero · inserto: "Papelera · Orden 0412 · 200 fardos · recibida ✓" · rótulo verde: "Avisa antes de que se acabe. La orden sale armada."]
-[34,6-39,0 · Q4 · EL ENCUADRE DEL CUADRO 0 (callback): chip "Lunes 1, 8:00", el mismo pasillo, la misma cámara baja · el rack lleno de fardos · al fondo, por el muelle, se va el camión de la papelera · el mismo audio de P1]
+[31,6-34,6 · Q3 · sin voz · el monitor de la oficina, panel "A reponer": papel higiénico "En camino · lunes 7:00 ✓"; el aceite pasa a "A reponer", toque en "Aprobar" → "En camino · viernes ✓"; arroz y yerba "OK"; la línea del stock del papel baja, toca el punto de pedido y sube antes de llegar a cero · inserto: "Papelera · orden 0412 · 200 fardos · confirmada ✓" · rótulo verde: "Avisa antes de que se acabe. La orden sale armada."]
+[34,6-39,0 · Q4 · EL ENCUADRE DEL CUADRO 0 (callback): chip "Lunes 1, 8:00", el mismo pasillo, la misma cámara baja · el rack lleno de fardos · rótulo verde "PAPEL HIGIÉNICO · 215" · el mismo audio de P1]
 [r2: sin la línea de Nico; arranca en la orden de Rubén]
 RUBEN: Darío, cargale veinte.
 [un rollo se escapa de un paquete abierto y rueda · Darío lo frena con el pie]

@@ -296,7 +296,7 @@ const oficina = (a, b, techo = -48) => s("sfx/calle-tramo.wav", a, 0, { loop: tr
 const deposito = (a, b, techo = -47) => s("sfx/calle-tramo.wav", a, 0, { loop: true, desde: 3.0, dur: r2(b - a), fi: 0.06, fin: 0.06, techo, lp: 700 });
 const viento = (a, b, techo = -46) => s("sfx/bsb-viento.wav", a, 0, { loop: true, desde: 2.0, dur: r2(b - a), fi: 0.3, fin: 0.25, techo, lp: 1500 });
 const rueda = (a, b, techo = -50) => s("sfx/bsb-rueditas.wav", a, 0, { desde: 0.5, dur: r2(b - a), fi: 0.15, fin: 0.12, techo, lp: 800, vel: 0.8 });
-const golpecito = (t, techo = -45) => s("sfx/k-book_place_1.wav", t, 0, { techo, vel: 1.3 });
+const golpecito = (t, techo = -45, extra = 0) => s("sfx/k-book_place_1.wav", t, 0, { techo, vel: 1.3, extra });   // extra: dB sobre el techo general (-38)
 const tic = (t, techo = -45) => s("sfx/k-tick-1.wav", t, 0, { techo });
 // ---- parte 1 ----
 s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.rotEq + 0.02), fin: 0.1, techo: -40, duck: [[T.p2t, T.p3 - 0.1, 0.8], [r2(fin("p9") - 0.1), r2(T.r10 + LEN.r10 + 0.1), 0.8]] });   // la cama baja a casi nada en el triángulo y antes del remate del remate
@@ -305,7 +305,7 @@ rueda(0.0, T.frena, -40); pasos(0.05, 0.9, -48);
 voz("n1", T.n1, 0);
 whoosh(T.p1i - 0.03, -45); vibra(T.p1i - 0.1, -44, 0.3); pop(T.p1i + 0.1, -45); whoosh(T.p1v - 0.03, -47);
 voz("r2", T.r2, -1);
-whoosh(T.p1b - 0.03, -44); golpecito(T.frena, -38);
+whoosh(T.p1b - 0.03, -44); golpecito(r2(T.d3 - 0.06), -38, 4);   // (13-12) el frenazo a -34, en el hueco antes de "No hay."
 voz("d3", T.d3, 1.5);
 // P2: los planos de a uno
 whoosh(T.p2 - 0.03, -46); voz("r4", T.r4, -1);
@@ -322,7 +322,7 @@ whoosh(T.p4r - 0.03, -47); voz("r8", T.r8, -1); whoosh(T.p4c - 0.03, -47);
 vibra(T.ring, -40, 0.4); s("sfx/bsb-ring.wav", T.ring + 0.02, 0, { dur: 0.4, fin: 0.12, techo: -40 });
 whoosh(T.p5r - 0.03, -47); toque(T.p9 - 0.1, -43);
 voz("p9", T.p9, 0, tel);
-whoosh(T.po - 0.03, -47); for (let i = 0; i < 3; i++) { toque(T.ordenes + i * 0.16, -43); pop(T.ordenes + i * 0.16 + 0.03, -45); }
+whoosh(T.po - 0.03, -47); for (let i = 0; i < 3; i++) { toque(T.ordenes + i * 0.16, -43); s("sfx/pop.mp3", T.ordenes + i * 0.16 + 0.03, 0, { desde: 0.11, techo: -38, extra: 2 }); }   // (13-12) el pop de cada orden a -36
 whoosh(T.p5n - 0.03, -47);
 voz("r10", T.r10, 2.5);
 // P5: cinco días después, la montaña: el golpe de la revelación, la descarga lejos, stinger con el rótulo
@@ -349,13 +349,13 @@ pasos(T.q2 - 0.05, T.q2 + 0.35, -48);
 voz("n12", T.n12, 0); whoosh(T.q2d - 0.03, -47); voz("d13", T.d13, 0);
 whoosh(T.q2f - 0.03, -46); voz("r14", T.r14, -1);
 for (let i = 0; i < 3; i++) pop(T.tres + i * 0.12, -44);
-// Q3: el monitor: el aceite (toque → ✓), la papelera recibió
+// Q3: el monitor: el aceite (toque → ✓), la papelera confirmó
 whoosh(T.q3 - 0.03, -46); toque(T.aceite, -41); ding(T.aceiteOk, -40); noti(T.recibida, -42);
-// Q4: el callback: el depósito, el camión de la papelera que se va, el rollo que se escapa, "Hay."
+// Q4: el callback: el depósito, el rollo que se escapa, "Hay."
 deposito(T.q4, DUR, -47);   // (r3) sin el camión (no se veía)
 whoosh(T.q4 - 0.03, -45);
 voz("r2", T.r2b, -1);
-rueda(r2(T.frena2 - 1.0), T.frena2, -40); whoosh(T.q4b - 0.03, -46); golpecito(T.frena2, -38);
+rueda(r2(T.frena2 - 1.0), T.frena2, -40); whoosh(T.q4b - 0.03, -46); golpecito(r2(T.frena2 - 0.05), -38, 4);   // (13-12) ídem, antes de "Hay."
 voz("d15", T.d15, 1.5); whoosh(T.q4c - 0.03, -50); ding(T.pedH + 0.1, -45); pop(T.pedH + 0.12, -49);
 // Q5: el panel de la semana, "Quince empleados. Y nadie se tiene que acordar."
 whoosh(T.q5 - 0.03, -50); noti(T.q5i, -47); whoosh(T.q5b - 0.03, -47);

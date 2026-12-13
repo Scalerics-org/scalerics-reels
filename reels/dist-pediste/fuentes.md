@@ -9,18 +9,18 @@ ni como porcentaje del sector. "Punto de pedido" se usa en su sentido de manual 
 mientras llega el pedido, más un margen), sin cifras de afuera.
 
 ## Números del caso (inventados, coherentes entre sí; no son estadísticas ni promesas de resultado)
-- Producto: papel higiénico, **fardo de 48 rollos** (12 paquetes de 4). Venta a clientes **$ 1.300** el fardo; costo de
+- Producto: papel higiénico, **fardo de 48 rollos** (12 paquetes de 4). Venta a clientes **$ 1.500** el fardo; costo de
   compra **$ 1.050** el fardo.
 - Se venden **200 fardos por semana**; la papelera **tarda 5 días**.
-- Parte 1: lunes 1, 8:00, stock **0**. Héctor pide **20 fardos** ($ 26.000). En los 5 días: **14 pedidos sin papel**
-  (contador 3 → 9 → 14), **240 fardos × $ 1.300 = $ 312.000** que se llevó otra distribuidora.
+- Parte 1: lunes 1, 8:00, stock **0**. Héctor pide **20 fardos** ($ 30.000). En los 5 días: **14 pedidos sin papel**
+  **208 fardos × $ 1.500 = $ 312.000** que se llevó otra distribuidora (el precio y los 208 no salen en pantalla).
 - Remate del remate: **3 pedidos de 200 = 600 fardos × $ 1.050 = $ 630.000 parados** (tres semanas de papel).
 - Parte 2: miércoles 9:00 quedan **160** (lo que se vende en 5 días, ~143, más un margen) → orden sugerida **200 fardos ×
-  $ 1.050 = $ 210.000**, llega el **lunes 7:00**. Lunes 1, 8:00: hay (≈ 215). Panel de la primera semana: **14 de 14
+  $ 1.050 = $ 210.000**, llega el **lunes 7:00**. Lunes 1, 8:00: hay **215** (160 − ~143 vendidos en los 5 días + 200; en pantalla "PAPEL HIGIÉNICO · 215"), que alcanzan para los 208 fardos de los 14 pedidos. Panel de la primera semana: **14 de 14
   pedidos ✓ · Sin stock: 0 · Pedidos dobles: 0 · $ 312.000 que se quedaron**.
 - Panel "A reponer" (solo en pantalla): aceite girasol 900 ml ×12 (quedan 48, se venden 60 por semana, tarda 2 días →
   orden 60 cajas, llega el viernes); arroz 1 kg ×10 (310 · 120 · 3 días · OK); yerba 1 kg ×10 (260 · 90 · 7 días · OK).
-  Orden a la papelera **0412**.
+  Orden a la papelera **0412** ("confirmada ✓": la papelera confirmó la orden, todavía no llegó la mercadería).
 - Precios en pesos uruguayos, verosímiles para una distribuidora mayorista; son del caso, no precios de mercado.
 
 ## Lo que se dice del producto
@@ -35,15 +35,14 @@ en números fuera del caso. No es agente de IA (no se dice "agente", "bot" ni "c
 
 ## Sin marcas
 "Distribuidora Rubén" y "Súper Héctor" son inventados; "la papelera" no tiene nombre. Papel higiénico, fardos, aceite,
-arroz y yerba genéricos, sin marca (la banda del fardo dice solo "PAPEL HIG. · 48"). Camión, celulares, monitor y racks
+arroz y yerba genéricos, sin marca (la banda del fardo dice solo "PAPEL HIG. · 48"). Celulares, monitor y racks
 genéricos. Pantallas con los colores de Scalerics (sin el verde ni los íconos de ninguna app de mensajería ni de ninguna
 planilla).
 
 ## Sonido
 SFX de `assets/sfx` copiados de los dist-* (con su origen anotado en los reels de donde vienen). Para el rollo que rueda
 y el muelle, de los que ya están acreditados en el repo: `bsb-viento.wav` ("Wind", BigSoundBank #0595, CC0, de
-`reels/vete-historia`), `bsb-camion.wav`, `bsb-marcha-atras.wav` y `bsb-descarga.wav` (BigSoundBank, CC0; anotar acá el
-número de cada uno al copiarlos, de su `fuentes.md` de origen). Si el rollo rodando no se resuelve bien con `k-cloth_1` /
+`reels/vete-historia`) y `bsb-descarga.wav` (BigSoundBank, CC0; detalle abajo). Si el rollo rodando no se resuelve bien con `k-cloth_1` /
 `papel`, el constructor suma uno real CC0 (un tubo de cartón o rollo de papel rodando) y anota acá autor, sitio y licencia;
 nunca sintetizado.
 Cartel: toma reusada `assets/voice/narrador.wav` ("Un sistema más tarde.", Gemini Rasalgethi, de `reels/ya-lo-cargo`).
@@ -54,7 +53,7 @@ Todos reales, copiados de otros reels del repo donde ya están acreditados; ning
 - `bsb-viento.wav` (el viento del "western" mientras rueda el rollo): "Wind", BigSoundBank #0595, CC0, https://bigsoundbank.com/wind-s0595.html (de `reels/dist-vacaciones`).
 - `bsb-rueditas.wav` (el rollo rodando, con pasabajos y más lento): "Trash can rolling on a road #1", BigSoundBank #1287, CC0 1.0, https://bigsoundbank.com/trash-can-rolling-on-a-road-1-s1287.html (de `reels/dist-armado`).
 - `bsb-descarga.wav` (los pallets en el muelle): 8 s desde 140 s de "Truck maneuvering and unloading", BigSoundBank #1449, CC0, https://bigsoundbank.com/truck-maneuvering-and-unloading-s1449.html (de `reels/corralon-camion`).
-- `bsb-marcha-atras.wav` (el camión en el muelle): BigSoundBank #1298, CC0 (de `reels/corralon-camion` / `reels/taller-service`).
-- `bsb-camion.wav` (el camión de la papelera que se va en Q4): "Truck engine #1", BigSoundBank #1442, CC0, https://bigsoundbank.com/truck-engine-1-s1442.html (de `reels/dist-armado`).
-- El resto (`vibra`, `pop`, `whoosh*`, `click-soft`, `cero`, `glitch-1`, `stinger`, `k-tick-1`, `k-plastico`, `k-book_place_1`, `paso-*`, `puerta-abre`, `calle-tramo`, `notification`, `bgm/pizzicato*`) viene de `reels/dist-vacaciones` (acreditados en los reels de origen).
+- `bsb-ring.wav` (el celular de Rubén que suena cuando llama la papelera, 16,75 s; 0,4 s): "Phone Ring #5", BigSoundBank #0375, CC0 1.0, https://bigsoundbank.com/phone-ring-5-s0375.html (el mismo archivo de `reels/dist-camion` y `reels/taller-esta-pronto`; timbre electrónico genérico, no el tono de ninguna marca).
+- (13-12) `bsb-camion.wav` y `bsb-marcha-atras.wav` siguen en `assets/sfx` pero YA NO SUENAN (el camión se sacó en r3); tampoco `puerta-abre`.
+- El resto (`vibra`, `pop`, `whoosh*`, `click-soft`, `cero`, `glitch-1`, `stinger`, `k-tick-1`, `k-plastico`, `k-book_place_1`, `paso-*`, `calle-tramo`, `notification`, `bgm/pizzicato*`) viene de `reels/dist-vacaciones` (acreditados en los reels de origen).
 - El rollo que frena contra el zapato: `k-book_place_1.wav` acelerado (Kenney, CC0).
