@@ -33,10 +33,10 @@ WALTER: ¿Cuánto es, Óscar?
 ÓSCAR: Andá con cuidado.
 [33,1-36,5 · Q2 · chip "Sábado, 10:00." · Daniel en la vereda con su camioneta, el celular: inserto ≥ 60 % del recordatorio automático: "Hola Daniel, ¿cómo anda la camioneta? Te quedó pendiente la orden 1.598: $ 31.500. Cuando puedas: [Pagar]"]
 DANIEL: Uh, cierto. Ahí va.
-[pulso en "Pagar" → "Pago recibido ✓" · rótulo verde: "Al que quedó debiendo, se lo recuerda solo, con buena onda"]
+[pulso en "Pagar" → "Pago recibido ✓" · rótulo verde: "Al que quedó debiendo, se lo recuerda solo y con buena onda"]
 [36,5-39,1 · Q3 · el taller, la pizarra al fondo · el mismo audio de P3]
 MAXI: Jefe, ¿transfirieron?
-[la tablet del atril a cámara, ≥ 60 %: panel "Por cobrar" con Walter, Graciela, Daniel y Sergio que pasan a "Pagado ✓" uno por uno, cada 0,35 s · el total $ 71.800 (rojo apagado) baja y queda "$ 0" en verde · abajo: "Repuestos que pusiste vos: recuperados ✓"]
+[la tablet del atril a cámara, ≥ 60 %: panel "Por cobrar" con Walter, Graciela, Daniel y Sergio que pasan a "Pagado ✓" uno por uno, cada 0,3 s · el total $ 71.800 (rojo apagado) baja y queda "$ 0" en verde · abajo: "Repuestos que pusiste vos: recuperados ✓"]
 ÓSCAR: Ya cargó. Todos.
 [la pizarra "ME TRANSFIEREN" se borra de una pasada con el borrador]
 [39,1-46,4 · Q4 · callback del remate · chip "Lunes 30, 9:00." · Hugo con la factura, el mismo audio]

@@ -157,3 +157,29 @@ saltos de la llave.
 - BAJA: P1k más cerca; sin rayas en la pizarra borrada; globo de Q4t más arriba (no tapa la hora); guion.txt actualizado;
   portada zoom 1.25 foco 55 %.
 - Duración: 49,4 s (P1 23,89 · P2 26,15 · cierre 46,35, 3,05 s · parte 2 47 %).
+
+## Corrección r3 (revision-arte-r3.md, revision-sonido-guion-r3.md) · sin render ni commit
+Duración 49,4 → **49,8 s** (P1 23,89 · P2 26,15 sin cambios · cierre 46,76-49,8 = 3,04 s). La parte 1 no cambia de tiempos
+(solo el plano de Daniel y el globo del inserto); todo lo de después de 33,36 se corre (+0,30 en Q3, +0,24 en el panel,
++0,41 desde Q3b en adelante).
+- **d14 (33,36-34,96):** ahora sí es 14-daniel-b. La línea de `v()` en `partes/procesar.sh` fallaba (afade con st negativo) y
+  quedaba el wav viejo; reemplazada por un ffmpeg directo: cabeza fuera en 0,14 s, silencio interno 1,177-1,53 → 0,12 s,
+  ×1,08. `assets/voice/d14.wav` cambió (1,295 → 1,60 s; md5 10c4137d…). STT sin sesgo (es-UY y es-AR) del wav: "un cierto /
+  es cierto / y cierto ahí va"; del stem y de la mezcla: "Uy cierto… ahí va" / "cierto o cierto ahí va"; nunca "Por". Sin
+  oído humano. En la mezcla va a -1 dB (la toma b es ~4,5 LU más fuerte que la vieja; con +0,5 quedaba la más alta): la
+  línea mide -14,5 LUFS (d6 -14,7, o15 -14,8). CORTE.d14 sale solo de `corteVoz` (0,9 → 1,04). No corrí procesar.sh
+  entero (vuelve a llamar al STT de o17 y del narrador): corrí solo la línea nueva.
+- **Círculo de tocar:** `pulso()` es un anillo navy sin relleno apoyado en el borde derecho del botón (x 500-506 en los
+  celulares, w - 130 en la tablet), al tocar se abre y se va; no tapa letras en reposo ni al apretar.
+- **Globo de Daniel (8,57-9,54):** CAM_DAN 0,34 m más alta (cámara y mira): la cabeza baja en cuadro y el globo queda entero
+  arriba, sin tocar frente ni anteojos (se ve que Daniel es pelado arriba, peinado "costados").
+- **"$ 0" del panel:** tildes cada 0,3 s desde 0,2 (`T.tildes`, antes 0,3/0,65/1,0/1,35), push-in del panel en 0,2 s,
+  o15 adelantada para que "Todos." caiga con el $ 0 (37,88) y el plano se sostiene hasta 38,88: **1,0 s** (antes 0,58).
+- **"Pago recibido ✓" de Daniel:** el toque va 0,28 s antes de "Ahí va." (34,12) → tarjeta 34,37-35,16 = **0,79 s**
+  (antes 0,2); rótulo de Q2 70 px más abajo (cy 1670).
+- BAJA: sin el globo "Te transfiero." en el inserto de la llave (corta en el corte, 3,50); el borrador termina en 0,44 s
+  (pizarra limpia desde 39,32; el plano corta en 39,48); guion.txt con el rótulo de Q2 igual a la pantalla y "cada 0,3 s".
+- Medidas (mezcla.wav, sin render): -14,1 LUFS, pico -3,4 dBFS; medir.py mediana 28,5 LU, mínimo voz-resto 14,5 (criterio
+  viejo 12,6); medir-sfx.py sobre mezcla.wav: máximo sin voz -31,5 LUFS. `check --json`: 0 errores. Snapshots:
+  `renders/snap/r3c/h0.png`, `h24.png` (40 cuadros de las zonas tocadas), capa 3D en `renders/prev/r3a`, `r3b`.
+- No tocado: portada.json/notas (zoom/foco), "Pagado ✓" de la tablet (0,47 s), o13 "al/el", proporción parte 2 (47 %).

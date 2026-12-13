@@ -83,11 +83,13 @@ T.q1w = r2(fin("o13") + 0.05); T.rotQ1 = r2(T.q1w + 0.2); T.paga = r2(T.q1w + 0.
 T.q1p = r2(T.recibido + 0.8); T.q1k = r2(T.q1p + 0.45); T.da = r2(T.q1k + 0.4); T.o4b = r2(T.da + 0.05); T.q1r = T.q1k;   // (r2) la llave pasa en el plano a dos
 // Q2d · sábado 10:00, al lado de su camioneta: el recordatorio a Daniel: "Uh, cierto. Ahí va." y paga (sin el plano de
 // Graciela en la silla: ella pasa a "Pagado" en el panel)
-T.q2d = r2(fin("o4b") + 0.15); T.d14 = r2(T.q2d + 0.3); T.dpaga = r2(T.d14 + CORTE.d14 + 0.1); T.rotQ2 = r2(T.q2d + 0.2);
+T.q2d = r2(fin("o4b") + 0.15); T.d14 = r2(T.q2d + 0.3); T.dpaga = r2(T.d14 + CORTE.d14 - 0.28); T.rotQ2 = r2(T.q2d + 0.2);   // (r3) toca "Pagar" antes de "Ahí va.": "Pago recibido ✓" se lee ≥ 0,7 s
 // Q3 · "Jefe, ¿transfirieron?" · Q3t el panel "Por cobrar" baja con cada tilde: "Ya cargó. Todos." · Q3b Maxi borra el título
-T.q3 = r2(Math.max(fin("d14") + 0.2, T.rotQ2 + 1.3)); T.m7b = r2(T.q3 + 0.1);
-T.q3t = r2(fin("m7b") + 0.05); T.o15 = r2(T.q3t + 0.6); T.cero = r2(T.q3t + 1.35);   // (r2) un tilde cada 0,35 s
-T.q3b = r2(Math.max(fin("o15") + 0.1, T.cero + 0.3)); T.q4 = r2(T.q3b + 0.6);
+T.q3 = r2(Math.max(fin("d14") + 0.2, T.rotQ2 + 1.3)); T.m7b = r2(T.q3 + 0.04);
+// (r3) un tilde cada 0,3 s desde 0,2 (TILDES, también en tres.js vía T.tildes): el "$ 0" verde queda ≥ 1 s; "Todos." cae con el $ 0
+const TILDES = [0.2, 0.5, 0.8, 1.1]; T.tildes = TILDES;
+T.q3t = r2(fin("m7b") + 0.05); T.cero = r2(T.q3t + TILDES[3]); T.o15 = r2(T.cero - CORTE.o15);
+T.q3b = r2(Math.max(fin("o15") + 0.1, T.cero + 1.0)); T.q4 = r2(T.q3b + 0.6);
 // Q4 · lunes 30, 9:00: "Óscar, son sesenta y cuatro mil." / "Te transfiero." con el celular · Q4t toca "Confirmar" · Q4n le
 // llega a Hugo (≥ 1,2 s quieta) · Q4h "¿Ya? Sos el primero." · Q4l tacha "Óscar" en la libreta
 T.h9b = r2(T.q4 + 0.15); T.o10b = r2(fin("h9b") + 0.08); T.q4t = r2(T.o10b + 0.28); T.transf = r2(T.q4t + 0.4);
@@ -365,15 +367,15 @@ s("sfx/llaves.wav", T.da - 0.05, 0, { dur: 0.45, fin: 0.12, techo: -42 });
 voz("o4b", T.o4b, 0.5);
 // Q2 · Graciela paga (ding de la tablet) · el recordatorio a Daniel, "Pagar", el ding
 whoosh(T.q2d - 0.04, -46); noti(T.q2d + 0.12, -41); pop(T.rotQ2, -45);
-voz("d14", T.d14, 0.5);
+voz("d14", T.d14, -1);   // (r3) 14-daniel-b es ~4,5 LU más fuerte que la toma vieja
 toque(T.dpaga - 0.02, -40); ding(T.dpaga + 0.25, -39);
 // Q3 · "Jefe, ¿transfirieron?" · el panel: un tic por renglón pagado, el ding del $ 0 · el borrado de la pizarra
 voz("m7", T.m7b);
 whoosh(T.q3t - 0.04, -46);
-for (const d of [0.3, 0.65, 1.0, 1.35]) tic(T.q3t + d, -45);
+for (const d of TILDES) tic(T.q3t + d, -45);
 ding(T.cero, -42);   // (r2) más bajos: caen sobre "Ya cargó. Todos."
 voz("o15", T.o15);
-whoosh(T.q3b - 0.04, -47); s("sfx/k-cloth_1.wav", T.q3b + 0.12, 0, { techo: -40, vel: 0.85 }); s("sfx/k-cloth_2.wav", T.q3b + 0.42, 0, { techo: -41, vel: 0.8 });   // (r1) el roce de la manga, no el marcador
+whoosh(T.q3b - 0.04, -47); s("sfx/k-cloth_1.wav", T.q3b + 0.08, 0, { techo: -40, vel: 0.85 }); s("sfx/k-cloth_2.wav", T.q3b + 0.3, 0, { techo: -41, vel: 0.8 });   // (r1) el roce de la manga, no el marcador
 // Q4 · el lunes: "Óscar, son sesenta y cuatro mil." / "Te transfiero." (toca Confirmar) · le suena a Hugo · tacha
 voz("h9", T.h9b); voz("o10", T.o10b);
 whoosh(T.q4t - 0.04, -49); toque(T.transf - 0.02, -46);   // (r1) sin ding: pisaba la cola de "Te transfiero."

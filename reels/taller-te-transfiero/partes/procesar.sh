@@ -26,7 +26,10 @@ v ${H9:-09-hugo-e}      h9  1.0  0.51:0.719:0.15                   # Hugo (Sadac
 v ${O10:-10-oscar-b}    o10 1.0                                     # Óscar "Te transfiero." (EL remate; se reusa en Q4)
 v ${H11:-11-hugo-a}     h11 1.0                                     # Hugo "Sos el quinto hoy."
 v ${O13:-13-oscar-f}    o13 1.0                                     # Óscar "Te llegó al celular."
-v ${D14:-14-daniel-b}   d14 1.05 0.003:0.2:0.0 1.177:1.53:0.18                   # Daniel "Uh, cierto. Ahí va."
+# d14 · Daniel "Uh, cierto. Ahí va." (r3): 14-daniel-b. v() no sirve para recortar la cabeza de una toma (afade con st negativo:
+# ffmpeg fallaba y quedaba el wav viejo, 14-daniel-c, que suena "Por cierto"). Cabeza fuera en 0,14 s (la voz arranca en ~0,17),
+# el silencio interno 1,177-1,53 a 0,12 s, ×1,08. STT sin sesgo: "un cierto / es cierto / y cierto ahí va", nunca "Por".
+ffmpeg -loglevel error -y -i partes/rec/${D14:-14-daniel-b}.wav -filter_complex "[0]atrim=0.14:1.177,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.015,afade=t=out:st=1.012:d=0.025[p0];anullsrc=r=48000:cl=mono,atrim=0:0.12[s0];[0]atrim=1.53,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.02[pf];[p0][s0][pf]concat=n=3:v=0:a=1,atempo=1.08" -ar 48000 -ac 1 assets/voice/d14.wav
 v ${O15:-15-oscar-b}    o15 1.05 0.542:1.024:0.28                   # Óscar "Ya cargó. Todos."
 v ${H16:-16-hugo-a}     h16 1.05 0.428:0.684:0.2                   # Hugo "¿Ya? Sos el primero."
 v ${O17:-17-oscar-c}    o17 1.1 0.392:0.556:0.1                    # Óscar a cámara "Comentá COBRO y te mando cómo funciona para tu taller."
