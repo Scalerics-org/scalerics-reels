@@ -1,0 +1,44 @@
+[sin narrador Orus: el chiste va en burbujas (la fila de cambios del 26, "¿Tenés el ticket?" / "Es un regalo.", "¿Cuánto salió?" / "No se pregunta.", la pila DESPUÉS, la caja de Walter con el precio en reales y el remate del remate "El Chuy me queda lejos."); la solución va en la interfaz recreada (la tarjeta "Ticket de cambio" con QR y sin precio dentro del regalo, la pantalla "Cambiá tu regalo" en el celular, "Cambio confirmado ✓", la tablet del local que lee el código, el stock que se mueve solo y el panel "Cambios") · voces por archivo en partes/*.txt (Paola Aoede · Mica Zephyr · Graciela Gacrux · Walter Umbriel · cartel Rasalgethi reusado) · estimado ~47,4 s: parte 1 0-22,0 · cartel 22,0-24,2 · parte 2 24,2-44,2 · cierre 44,2-47,4 (solución + cierre 23,2 s, 49 %; con el cartel 25,4 s, 54 %)]
+[parte 1 · el problema · el local de "Casa Pao · Importados", sábado 26 de diciembre]
+[0-7,4 · P1 · cuadro 0: "TIENDAS ONLINE" gigante arriba y el chip "26 de diciembre, 10:00." · el local lleno: una fila de gente con cajas y bolsas de regalo que sale por la puerta, cartel a mano "CAMBIOS" sobre el mostrador · Graciela primera, apoyando la caja de una freidora verde con el moño todavía puesto · Paola del otro lado, Mica atrás con la planilla]
+GRACIELA: Pao, vengo a cambiar esto.
+PAOLA: ¿Tenés el ticket?
+GRACIELA: ¿Qué ticket? Es un regalo.
+PAOLA: ¿Y cuánto salió?
+GRACIELA: Es un regalo. No se pregunta.
+[7,4-10,0 · P2 · montaje mudo de la búsqueda: Paola baja por un chat genérico lleno de "¿tenés stock?", Mica pasa el dedo por la planilla "DICIEMBRE · 214 ventas" · el reloj de pared salta de 10:00 a 10:25 · la fila no se movió · rótulo rojo apagado "18 en la fila · 25 minutos cada cambio"]
+[10,0-12,6 · P3 · Mica con la freidora verde que volvió en los brazos; detrás, una pila de cajas devueltas con un cartel de cinta de papel]
+MICA: ¿Y esta dónde la anoto?
+PAOLA: Después.
+[la cámara baja a la pila: el cartel dice "DESPUÉS" · rótulo rojo apagado "Volvieron 4 · en el stock: ninguna"]
+[12,6-22,0 · P4 · chip "11:40." · remate · Walter llega al mostrador y apoya una caja con moño rojo apagado]
+WALTER: Vengo a cambiar esto.
+PAOLA: Walter. Esto no es de acá.
+WALTER: ¿Segura?
+[Paola da vuelta la caja · inserto de la etiqueta de precio: "R$ 189,90" · pausa de ~0,7 s · la música baja · primer plano de Paola, seca]
+PAOLA: Tiene el precio en reales.
+[pausa de ~0,5 s · Walter mira la etiqueta, mira a Paola, no se inmuta]
+WALTER: El Chuy me queda lejos.
+[Mica deja caer la frente sobre la planilla · la fila entera se asoma a mirar · stinger]
+NARRADOR: Una tienda online más tarde.
+[cartel · 22,0-24,2 · time card verde con manchas y burbujas: "Una tienda online" / "más tarde…" (nunca "Scalerics") · toma reusada de tienda-paysandu (Rasalgethi)]
+[parte 2 · la solución · el mismo sábado 26]
+[24,2-30,6 · Q1 · chip "26 de diciembre, 10:00." · el living de Graciela: la caja de la freidora abierta en la mesita, adentro una tarjeta crema "Ticket de cambio · Casa Pao · PAO-3907" con su QR y ningún precio · Graciela la levanta]
+GRACIELA: ¡Mirá! Tenía ticket. Y sin precio.
+[apunta el celular al QR · inserto ≥ 60 %: "Cambiá tu regalo · Freidora de aire verde" (sin precio) · tres botones "Otro color" / "Otro producto" / "Saldo a favor" · toca "Otro color" → "Azul · quedan 3" → "Retiro en el local, hoy" → "Cambio confirmado ✓ · Tu azul está reservada" · rótulo verde "Elige el cambio desde su casa"]
+[30,6-36,4 · Q2 · chip "10:30." · el local, el encuadre del cuadro 0: el mismo mostrador, sin fila, sin el cartel CAMBIOS · Graciela entra con la caja verde y el celular en alto]
+PAOLA: ¿El código, Graciela?
+[la tablet del mostrador lee el QR: "Cambio PAO-3907 ✓ · Vuelve: Freidora verde · Sale: Freidora azul" · Mica ya trae la caja azul · rótulo "Cambio hecho: 2 minutos"]
+GRACIELA: ¿Ya está? ¿Y mi nuera se entera?
+PAOLA: Es un regalo. No se pregunta.
+[36,4-40,2 · Q3 · Mica con la freidora verde en los brazos, el encuadre de P3: donde estaba la pila DESPUÉS hay un estante ordenado · el MISMO audio de P3]
+MICA: ¿Y esta dónde la anoto?
+PAOLA: Ya se anotó sola.
+[inserto de la tablet, panel "Cambios · 26 de diciembre": "Volvió: Freidora verde · stock 4 → 5 ✓" · "Salió: Freidora azul · stock 3 → 2 ✓" · arriba "Cambios de hoy: 18 confirmados · Retirados: 1 · Sin anotar: 0" · rótulo "El stock se actualiza solo"]
+[40,2-44,2 · Q4 · callback del remate · Walter llega al mostrador vacío con la misma caja del moño rojo apagado]
+PAOLA: ¿El código, Walter?
+[Walter mira la caja, mira la tablet · pausa de ~0,5 s]
+WALTER: Me voy al Chuy.
+[Walter sale con su caja abajo del brazo · Mica saluda con la mano]
+[cierre · 44,2-47,4 · Paola a cámara en el mostrador sin fila, chip "11:10." · la tablet con "Cambios de hoy: 18 de 18 ✓ · Sin anotar: 0" · tarjeta "Comentá" / "CAMBIO" (recuadro verde) / "y te mando cómo funciona para tu tienda" · línea chica "Tu tienda online, con el ticket de cambio en cada regalo · scalerics.com"]
+PAOLA: Comentá CAMBIO y te mando cómo funciona para tu tienda.
