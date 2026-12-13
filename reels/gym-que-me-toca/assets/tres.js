@@ -674,7 +674,7 @@ function poseMauro(t, pa) {
   if (t >= T.q2 && t < T.q3) {
     // Q2: en la tablet; "Nacho. Semana cuatro. Te toca cambio." / "Cuatro." (el dedo ya en "Cambiar")
     const claves = [
-      [T.q2, { x: TAB.x + 0.52, z: MAUC.z - 0.05, giro: -0.6, inclina: 0.12, ...aC(0.0, 0.5, 0.0), ...CONTENTO, ojos: { abiertos: 1, y: -0.5, feliz: 0.1 }, manoI: [0.26, 0.3, 0.38], codoI: [0.9, -0.5, 0.0], manoD: [-0.06, 0.36, 0.46], codoD: [-0.9, -0.4, 0.0], dedoD: 1 }],
+      [T.q2, { x: TAB.x + 0.4, z: MAUC.z + 0.05, giro: -0.6, inclina: 0.2, ...aC(0.0, 0.5, 0.0), ...CONTENTO, ojos: { abiertos: 1, y: -0.5, feliz: 0.1 }, manoI: [0.26, 0.3, 0.38], codoI: [0.9, -0.5, 0.0], manoD: [-0.06, 0.36, 0.46], codoD: [-0.9, -0.4, 0.0], dedoD: 1 }],
       [T.q2i + 0.02, { x: TAB.x, giro: 0 }, 0.01],
       [T.q2n + 0.1, { giro: -0.45, inclina: 0.08, ...aC(-0.45, 0.02, 0.04), ...SONRIE }, 0.3],
       [T.m13 - 0.1, { giro: -0.4, ...aC(-0.12, 0.03, -0.03), ...CONTENTO, boca: { sonrisa: 0.35, abierta: 0, ancho: 1 }, cejas: { alto: 0.3, ang: 0, asim: 0.4 } }, 0.25],
@@ -816,7 +816,7 @@ function lugarSocio(i, t, pa) {
   if (pa === "C") return { 5: [1.85, 0.2, Math.PI, "curl"], 6: [1.15, 1.25, Math.PI - 0.2, "sent"], 8: [2.35, 1.7, Math.PI + 0.2, "sent"], 9: [3.0, 0.1, Math.PI + 0.4, "espera"], 0: [0.45, -0.3, Math.PI - 0.3, "espera"] }[i] ?? BASE_R[i] ?? null;
   if (pa === "P2b") { const k = COLA_QUIEN.indexOf(i); if (k >= 0) return [COLA[k][0], COLA[k][1], Math.PI + (k % 2 ? 0.12 : -0.1), "cola", k]; }
   if (pa === "P1" || pa === "Q1" || pa === "P2a") { if (i === 0) return [-1.2, -2.45, 0.1, q ? "curl" : "mano", 0]; if (i === 1) return [1.0, -2.35, -0.15, q ? "sent" : "mano", 1]; if (i === 5) return [2.5, -2.8, Math.PI, q ? "sent" : "espera"]; if (i === 6) return [1.9, -3.05, Math.PI, q ? "curl" : "espera"]; }
-  if (pa === "P4s") { if (i === 0) return [-1.02, -2.75, 0.05, "sigue", 0]; if (i === 1) return [0.96, -2.75, -0.05, "sigue", 1]; }
+  if (pa === "P4s") { if (i === 0) return [-0.92, -2.75, 0.05, "sigue", 0]; if (i === 1) return [0.88, -2.75, -0.05, "sigue", 1]; }
   if (pa === "Q3s") { if (i === 0) return [0.3, -3.3, 0.2, "curl"]; if (i === 1) return [1.0, -2.2, 0, "sent"]; if (i === 2 || i === 4) return null; }
   if (!q) { if (i === 0) return [-1.3, -2.3, 0.2, "espera"]; if (i === 1) return [-0.45, -1.25, 0.5, "espera"]; if (i === 5) return [2.95, -2.45, Math.PI + 0.3, "espera"]; if (i === 6) return [2.55, -3.1, Math.PI + 0.15, "espera"]; }
   else { if (i === 0) return [-1.12, -2.95, 0.05, "curl"]; if (i === 1) return [2.1, -0.9, -0.6, "sent"]; if (i === 5) return [2.6, -1.9, Math.PI, "sent"]; if (i === 6) return [2.9, -2.9, Math.PI, "curl"]; }
@@ -919,7 +919,7 @@ function fondoInserto(g, tipo) {
   if (tipo === "sala") { P(1500, 2600, 0x16243d, 0, 0, -0.06); P(2800, 240, 0x1f3254, 0, 380, -0.059, 0.42); P(1500, 16, 0x5ce611, 0, 930, -0.058); P(1500, 520, 0x0b1220, 0, -1020, -0.0585); }
   if (tipo === "mostrador") { P(1500, 2600, 0x16243d, 0, 0, -0.06); P(1500, 760, 0xd9d7c9, 0, -1000, -0.059); P(1500, 30, 0x5ce611, 0, -625, -0.058); }
 }
-const ESC_I = { Q1i: 0.98, Q4c: 0.98, Q2c: 0.98, Q2i: 1.0, Q2e: 1.0, Q3: 0.92 }, CY_I = { Q1i: 1050, Q4c: 1000, Q2c: 1000, Q2i: 1046, Q2e: 1046, Q3: 1085 };   // (r1) más grandes: sin franja lisa abajo
+const ESC_I = { Q1i: 0.98, Q4c: 1.04, Q2c: 1.04, Q2i: 1.0, Q2e: 1.0, Q3: 0.92 }, CY_I = { Q1i: 1050, Q4c: 985, Q2c: 985, Q2i: 1046, Q2e: 1046, Q3: 1085 };   // (r1) más grandes: sin franja lisa abajo
 const inserto = (k, tipo, IW, IH, marcoR, opc) => { const I = { g: new THREE.Group() }; if (tipo) fondoInserto(I.g, tipo); I.cel = crearCelInserto(IW, IH, 540, 960 + (CY_I[k] - 960) / ESC_I[k], marcoR, opc); I.g.add(I.cel.g); pegarACamara(I.g, camera, 10); I.g.visible = false; return I; };
 const INS = {
   Q1i: inserto("Q1i", "sala", CW, CH, 34, { camara: true, funda: 0x8f7fa6 }),
@@ -1051,7 +1051,7 @@ const CAM0 = [-0.1, 1.25, 2.6, -0.15, 1.1, -1.3, 50];   // (r1) más abierto: la
 const CAM_2S = [1.06, 1.45, -0.6, 1.06, 1.12, -4.2, 44];      // plano a dos en la esquina del mostrador
 const CAM_N = [2.6, 1.5, -1.6, 0.64, 1.24, -3.82, 36];        // contraplano del que está en la esquina (Nacho / Graciela)
 const CAM_M = [1.1, 1.5, -1.45, 1.46, 1.2, -4.5, 38];        // primer plano de Mauro detrás del mostrador
-const CAM_SQ = [-0.05, 1.2, 1.75, -0.05, 0.98, -2.0, 50];       // la sentadilla a la par / la pesa rusa
+const CAM_SQ = [-0.05, 1.2, 1.45, -0.05, 0.98, -2.0, 50];       // la sentadilla a la par / la pesa rusa
 const PLANOS = [];
 function armarPlanos() {
   const P = (n, a, claves) => PLANOS.push([n, a, claves]);
@@ -1068,10 +1068,10 @@ function armarPlanos() {
   P("P4", T.p4, [[T.p4, BOX.x + 0.3, Y + 1.5, BOX.z + 1.05, BOX.x + 0.1, Y, BOX.z + 0.05, 40], [T.p4m, BOX.x + 0.28, Y + 1.42, BOX.z + 1.0, BOX.x + 0.1, Y, BOX.z + 0.05, 39]]);
   P("P4m", T.p4m, [[T.p4m, ...mv(CAM_2S, [0, 0, 0.2], 1)], [T.p4g, ...CAM_2S]]);
   P("P4g", T.p4g, [[T.p4g, ...CAM_N], [T.p4s, ...mv(CAM_N, [-0.06, 0, -0.08], -0.8)]]);
-  P("P4s", T.p4s, [[T.p4s, -0.02, 1.25, 2.75, -0.02, 0.98, -2.0, 50], [P1, -0.02, 1.25, 2.55, -0.02, 0.98, -2.0, 49]]);   // (r1) más abierto: los dos que copian, enteros
+  P("P4s", T.p4s, [[T.p4s, -0.02, 1.2, 2.2, -0.02, 0.92, -2.0, 50], [P1, -0.02, 1.2, 2.02, -0.02, 0.92, -2.0, 49.5]]);   // (r1) más abierto: los dos que copian, enteros
   P("Q1", P2, [[P2, ...CAM0], [T.sube, ...mv(CAM0, [0, 0, -0.12], -1)], [T.sube + 0.5, -0.2, 1.5, 2.2, -0.3, 1.22, -1.4, 50], [T.q1i, -0.25, 1.52, 2.05, -0.32, 1.25, -1.5, 48]]);
   P("Q1i", T.q1i, [[T.q1i, ...CAM0]]);
-  P("Q2", T.q2, [[T.q2, TAB.x - 0.3, 1.78, -5.05, TAB.x - 0.2, 1.0, -3.9, 52], [T.q2i, TAB.x - 0.28, 1.74, -4.98, TAB.x - 0.2, 1.0, -3.9, 50]]);   // (r1) desde el lado de Mauro: la pantalla prendida con su dedo, la caja con BANDAS y la sala tranquila al fondo
+  P("Q2", T.q2, [[T.q2, TAB.x - 0.38, 1.8, -5.08, TAB.x - 0.26, 1.0, -3.9, 54], [T.q2i, TAB.x - 0.37, 1.77, -5.03, TAB.x - 0.26, 1.0, -3.9, 53]]);   // (r1) desde el lado de Mauro: la pantalla prendida con su dedo, la caja con BANDAS y la sala tranquila al fondo
   P("Q2i", T.q2i, [[T.q2i, ...CAM_2S]]);
   P("Q2n", T.q2n, [[T.q2n, ...mv(CAM_2S, [0, 0, 0.2], 1)], [T.q2m, ...CAM_2S]]);
   P("Q2m", T.q2m, [[T.q2m, ...mv(CAM_M, [0.12, 0, 0, 0.12])], [T.q2e, ...mv(CAM_M, [0.12, 0, -0.08, 0.12], -0.6)]]);
@@ -1207,7 +1207,8 @@ function renderAt(tIn) {
     const crono = (q) => { const [hx, hy] = enPantalla(manoMundo(mauro, "D", _a)); const cx = hx + 250, cy = hy - 30; ponerCrono(t, q, cx, cy); ponerGuia(GUIAS[0], cx - 150, cy + 20, hx + 30, hy + 10, 1); };
     if (pa === "P1") {
       if (t < T.para - 0.05) crono(false);
-      if (t < T.g1 - 0.02) { muda(MUDAS[0], RELLENO[0], 0, -40, 0); muda(MUDAS[1], RELLENO[1], 0, 60, -40); }
+      if (t < T.g1 - 0.02) muda(MUDAS[0], RELLENO[0], 0, -40, 0);
+      if (t < T.m2 - 0.06) { const [hx, hy] = coronillaPx(RELLENO[1]); ponerGlobo(MUDAS[1], 905, Math.max(470, hy - 110), 0.76, [hx, hy + 4], 0); }   // (r1) la de la derecha queda (chica, al costado de la burbuja de Graciela)
       decir("g1", graciela, { minArriba: 420 }); decir("m2", mauro, { minArriba: 420 });
     }
     if (pa === "P2b") {
