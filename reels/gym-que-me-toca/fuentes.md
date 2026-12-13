@@ -17,7 +17,17 @@ Gemini TTS (`herramientas/voz.mjs`): Mauro Sadaltager, Graciela Gacrux, Nacho Ac
 Narrador del cartel Rasalgethi: se reusa la toma "Un sistema más tarde." que ya está en el repo
 (`reels/dist-pediste/assets/voice/nar.wav`).
 
-## Música y efectos
-A completar por el constructor con cada archivo que suene en la mezcla (origen, autor, sitio y licencia), como en
-`reels/gym-clase-suspendida/fuentes.md`. Si hace falta un sonido que no está en `assets/sfx` (el cartón de las fichas,
-el golpe de la pesa rusa en el piso de goma), uno real con licencia CC0, nunca sintetizado.
+## Música y efectos (cada archivo que suena en la mezcla; ver `gen.mjs`)
+Todos venían ya en el repo (copiados de `reels/gym-clase-suspendida/assets` y, los `k-book_*`, de `reels/anotamelo`); no se
+bajó ni se sintetizó ningún sonido nuevo.
+| archivo | dónde | origen | autor · sitio · licencia |
+|---|---|---|---|
+| `bgm/spinning.mp3` | la música de la sala (baja en la parte 1, más llena en la 2) | "The Room - 1 Min. EDM Loop", https://freesound.org/people/Cloud-10/sounds/634684/ | Cloud-10 · Freesound · CC0 1.0 |
+| `bgm/pizzicato.wav` | el cartel | "Pizzicato Intrigue", https://freesound.org/people/younoise/sounds/569642/ | younoise · Freesound · CC0 |
+| `sfx/bsb-murmullo.wav` | el murmullo de la sala | "Small Restaurant Conversations" #3542, https://bigsoundbank.com/small-restaurant-conversations-s3542.html | Joseph Sardin · BigSoundBank · CC0 1.0 |
+| `sfx/stinger.wav` | el corte al cartel | "Vibraphone Transition Music Cue" (primeros 2,2 s) | DanJFilms · Freesound · CC0 1.0 |
+| `sfx/vibra.wav` | el celular de Nacho | "Cell phone vibrate, on table hard surface", https://freesound.org/people/SpliceSound/sounds/369839/ | SpliceSound · Freesound · CC0 1.0 |
+| `sfx/cero.mp3` | los dings (0:30 ✓, Enviada ✓, 23 de 23 ✓) | "[UI Sound] Approval - High Pitched Bell Synth", https://freesound.org/people/GabFitzgerald/sounds/625174/ | GabFitzgerald · Freesound (en el repo desde gym-cupo; licencia: la de esa página) |
+| `sfx/papel.wav` | la ficha que sale de un tirón, las fichas volcadas | "Paper slide", https://freesound.org/people/Kingofgamers_cz/sounds/352914/ | Kingofgamers_cz · Freesound · CC0 1.0 |
+| `sfx/k-book_flip_1.wav`, `k-book_place_1.wav`, `k-page-turn.wav`, `k-tick-1.wav`, `k-cloth_1.wav`, `k-cloth_2.wav`, `k-metal-pesado-0/2.wav`, `k-metal-medio-1/3.wav`, `paso-0..4.wav` | el cartón de cada ficha, el golpe de Nacho en la colchoneta y la caja volcada, la ficha que se da vuelta, tics (cronómetro, contador, tildes), tela, hierros lejos, pasos de Mauro | Kenney, packs "RPG Audio", "Interface Sounds", "Impact Sounds", https://kenney.nl | Kenney · kenney.nl · CC0 1.0 |
+| `sfx/pop.mp3`, `whoosh.mp3`, `whoosh-short.mp3`, `click-soft.mp3`, `notification.mp3`, `glitch-1.mp3` | pops, transiciones, el aire de la pesa rusa, toques, la notificación, el rótulo de la plata | la biblioteca de sonidos de HyperFrames que trae el molde del repo | HyperFrames (banco del molde) |
