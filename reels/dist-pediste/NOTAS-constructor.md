@@ -95,3 +95,57 @@ Render final: `renders/r2/dist-pediste-final.mp4` (-14,0 LUFS, TP -1,9 dBTP). Re
   avisa antes de que se acabe · scalerics.com"). Calendario MAYO 27 (miércoles 27/05/2026 → lunes 1/06/2026).
 - Sonido: el rollo y su frenazo más arriba, sin marcha atrás, ring + vibra antes de la papelera, descarga en la montaña,
   limitador 0,75. medir.py: voz-resto mínimo +7,3 LU; tramos sin voz ≤ -32,4 LUFS.
+
+## Ronda 3 de corrección (13-12, sobre revision-arte-r2 y revision-sonido-guion-r2)
+**45,97 s** (45,9667). Parte 1 0-23,78 · cartel 23,78-25,40 · parte 2 + cierre 25,40-45,97 = 20,57 s (44,7 %; 48,3 % con
+el cartel) · cierre 42,76 (3,21 s; "Comentá REPONER" 43,07; línea chica 44,52; 0,3 s de aire después de la última sílaba).
+Sin render (lo hace el coordinador). Sin voces nuevas. `check`: 0 errores. medir.py: voz-resto mínimo +14,0 LU (mediana
++24,3); medir-sfx.py: tramos sin voz ≤ -32,4 LUFS; mezcla.wav -14,0 LUFS, pico -2,0 dBFS.
+Beats: n1 0,12 · P1i 1,27 · P1v 2,12 · r2 2,79 · P1b 4,42 (d3 4,62, frena 4,72) · P2 5,18 · P2d 6,33 · P2n 7,54 · P2t 9,13
+· P4 10,45 (h7 10,60) · P4r 13,24 (r8 13,76) · P4c 15,03 · ring 16,73 · P5r 16,77 (p9 17,12) · PO 17,70 (órdenes 17,82 /
+17,98 / 18,14) · P5n 19,86 (r10 20,40) · P5 22,28 (rótulo 22,36) · cartel 23,78 · Q1 25,40 · Q1i 25,73 (r11 26,03,
+Aprobar 27,66, Enviada 27,86) · Q2 29,16 (n12 29,21) · Q2d 30,60 (d13 30,66) · Q2f 31,82 (r14 31,92, índices 32,12) · Q3
+33,77 (aceite 34,17 ✓ 34,42, recibida 34,67) · Q4 35,67 (r2b 35,82) · Q4b 37,40 (frena 37,65, d15 37,71) · Q4c 38,48
+(Pedido ✓ 38,53) · Q5 39,83 (r16 39,93) · Q5i 40,08 · Q5b 41,68 · C 42,76 (r17 42,82).
+- **Voces (procesar.sh, sin tomas nuevas):** r2 con 0,25 s entre "Darío," y "cargale veinte." (`acorta r2 0 0.3`; P1 y Q4);
+  r10 con ~0,5 s entre "No." y "Es un equipo." (`acorta r10 0 0.48`). Corrección de lo que decían estas notas: n1 va a
+  ×1,28 y p9 (la papelera) a ×1,3 (la más acelerada: escucharla); en r2 el silencio interno de r10 era ~0,85 s, no 0,45.
+  `partes/rec/medidas.tsv` no tiene las filas de 02-ruben-c/d/e: están en `partes/tmp/voces-r2.log`.
+- **M1/M2 (15,03-22,28):** ya no hay un plano de 6 s. P4c "Y el stock lo lleva Héctor." (1,74 s, sin las órdenes encima)
+  → suena el celular (pre-roll 0,35 s) → P5r Rubén con "Papelera · llamando…" (0,93 s) → **PO**, inserto nuevo sobre
+  "tres pedidos iguales. ¿Es un error?": Nico y Darío de frente y las tres órdenes "200 fardos de papel · Enviado"
+  (las tres juntas 18,14-19,86 = 1,72 s) → **P5n**, primer plano de Rubén con push-in (2,42 s): pausa 0,54, "No.", ~0,5,
+  "Es un equipo." con la burbuja ARRIBA de la cabeza y con cola (la cara baja en el cuadro).
+- **M3:** −0,85 s en el tramo de las órdenes y el ring, −0,28 en r10, −0,31 en cada "Darío, cargale veinte."; +0,12 para
+  que Rubén no pise a Nico (B4: 0,2 s entre líneas); Q3 pasa de 1,5 a 1,9 s; +0,2 s de cola (B3).
+- **Arte 1 (Q2, 29,16-31,82):** planos sueltos. Q2 = Rubén + Nico separados (Nico en x 0,86), sin Darío; **Q2d** = plano
+  corto de Darío solo en su línea (30,60-31,82), con la burbuja arriba y cola, el índice que empieza a subir. La cámara
+  de Q2 más baja y apuntando arriba: el frente del escritorio empieza en y ≈ 1630.
+- **Arte 2 (0,12-2,79):** chip de un renglón ("Lunes 1, 8:00 · Primera semana del mes", y 214-300) para que la burbuja de
+  Nico suba (y ≈ 330-540) con cola a su cabeza; la cara queda libre. Nico entra desde más adentro (entero en el cuadro 0).
+- **Arte 3 (Q2f, 31,82-33,77):** otra puesta: la cara de Rubén entera arriba (boca libre), la burbuja arriba con cola
+  (72 px), el celular grande debajo de la cara (escala 2,8; pantalla "En camino" compacta) y dos índices que entran de
+  los costados (`crearDedo`: Nico manga verde por la derecha 32,12, Darío manga navy por la izquierda 32,24). Nico y
+  Darío no están en el plano (solo sus manos); sin el talonario en primer término. El celular apoya en el escritorio.
+- **Arte 5 (22,28-23,78):** cámara más baja y gran angular (fov 66): la cara de Rubén en y ≈ 1300-1420; el rollo de
+  arriba agrandado (×3,2) y a la vista sobre la pila; rótulo "600 fardos · $ 630.000 parados" en y ≈ 590-820; chip en 64.
+- **Arte 6 (Q5i, 40,08-41,68):** en el inserto la burbuja muestra solo la frase que suena ("Quince empleados." y después
+  "Y nadie se tiene que acordar.", `GL.r16b`): no tapa "Primera semana".
+- **Arte 7:** Q3 (33,77-35,67) con push-in hasta que el monitor va de borde a borde (filas más grandes: renglones chicos
+  ≥ 40 px), el rótulo verde arriba (y ≈ 260-440) y la tarjeta "Papelera · orden 0412 · 200 fardos · recibida ✓" abajo
+  (34,67); sin el reloj. B5: el aceite dice "2 días" → "En camino · viernes" (también en fuentes.md).
+- **Arte 8:** CAM0 más atrás y más de frente (Darío entero en P1, P1v, Q4 y Q4c); "Hay." con cola a Darío; en Q4 el
+  rótulo del cuadro 0 en verde ("PAPEL HIGIÉNICO · 215", 35,67-37,40) y un fardo abierto con rollos sueltos en el piso
+  del primer término, de donde sale el rollo que frena Darío. "No hay." (4,62-5,18) con cola hacia arriba a la izquierda.
+- **BAJA:** monitor prendido con el panel en Q1/Q2 (el papel pasa de "Aprobar" a "En camino" al aprobar); Héctor sin el
+  parpadeo del arranque; cartel "PAPEL HIGIÉNICO · A-4" oculto en Q5/Q5b/C; en el cierre el mate queda detrás de la
+  tarjeta; inserto del celular de Nico con "Entrega: hoy" y botón "Cargar pedido"; contraplano de Nico más centrado; sin
+  el camión (ni visual ni sonido); chip de la parte 2 "Miércoles, 9:00. · Con el sistema" (B7); guion.txt con el
+  encabezado al día (B9).
+- **No tocado:** B1 (los frenazos del rollo siguen bajos), B6, B8, arte 12 (manos del triángulo) y 13 (el hueco del
+  rack en el cuadro 0).
+- **Portada:** el cuadro del triángulo no cambió de encuadre; `t` pasó de 10,3 a 10,1 (el triángulo ahora es 9,13-10,45).
+- Pasadas: renders/prev/r3a y r3b (solo 3D), renders/snap/r3c (zonas tocadas), **r3d (todo cada 0,5 s)** y r3e. En r3d
+  no quedó nada cortado ni pisado; lo corregido entre pasadas: PO con las cabezas cortadas por los bordes y las tarjetas
+  sobre los mentones (cámara más atrás), P5n con la cara demasiado abajo, Q2d con la burbuja baja, Q2f con el celular
+  tapando la boca / chico / dedos sobre el texto, chip de la montaña sobre el rollo, fardo del primer término cortado.

@@ -34,12 +34,15 @@ function silencios(k) {
   return L;
 }
 const corteVoz = (k) => { const L = silencios(k); if (!L.length) return r2(LEN[k] * 0.45); const s = L.reduce((m, x) => (x[1] - x[0] > m[1] - m[0] ? x : m)); return r2(s[1] - 0.02); };
-const CORTE = { r8: corteVoz("r8"), p9: corteVoz("p9"), r10: corteVoz("r10"), r14: corteVoz("r14"), r16: corteVoz("r16"), r11: corteVoz("r11") };
+// (r3) p9 "Rubén, | tres pedidos iguales. | ¿Es un error?": el corte al inserto de las órdenes va después de "Rubén," (P9A) y la
+// burbuja completa entra con "¿Es un error?" (CORTE.p9, el segundo silencio)
+const P9S = silencios("p9"); const P9A = r2((P9S[0]?.[1] ?? 0.6) - 0.04);
+const CORTE = { r8: corteVoz("r8"), p9: r2((P9S.at(-1)?.[1] ?? 2.0) - 0.02), r10: corteVoz("r10"), r14: corteVoz("r14"), r16: corteVoz("r16"), r11: corteVoz("r11") };
 // ---- parte 1 · lunes 1, 8:00 · el depósito, el pasillo del papel ----
 // P1 · cuadro 0: el rollo grande en primer término rueda hacia Rubén dejando la tira; Nico entra con el celular ·
 // P1i inserto del celular de Nico ("Súper Héctor · 20 fardos") · "Darío, cargale veinte." · P1b primer plano: el rollo
 // frena en el zapato de Rubén · "No hay."
-T.n1 = 0.12; T.p1i = r2(T.n1 + 1.15); T.p1v = r2(T.p1i + 0.85); T.r2 = r2(fin("n1") + 0.08);
+T.n1 = 0.12; T.p1i = r2(T.n1 + 1.15); T.p1v = r2(T.p1i + 0.85); T.r2 = r2(fin("n1") + 0.2);   // (r3) Rubén ya no pisa a Nico
 T.p1b = r2(fin("r2") - 0.1); T.d3 = r2(fin("r2") + 0.1); T.frena = r2(T.d3 + 0.1);
 // P2 · Rubén se da vuelta: "¿No pediste?" · P2d Darío: "Pensé que pedías vos." · P2n Nico: "Pensé que pedía Darío."
 T.p2 = r2(fin("d3") + 0.12); T.r4 = r2(T.p2 + 0.08);
@@ -55,10 +58,14 @@ T.h7 = r2(T.p4 + 0.15);
 // P4r · Rubén limpio, push-in: "Quince empleados." · P4c contraplano de Nico y Darío: "Y el stock lo lleva Héctor."
 T.p4r = r2(fin("h7") + 0.08); T.r8 = r2(fin("h7") + 0.6); T.p4c = r2(T.r8 + CORTE.r8 - 0.08);
 // P4c sigue: cada uno pide por su lado (tres órdenes mudas "200 fardos de papel · Enviado") · suena el celular
-T.ordenes = r2(fin("r8") + 0.08); T.ring = r2(T.ordenes + 0.55);
+// (r3) suena el celular apenas termina el remate (pre-roll 0,35 s)
+T.ring = r2(fin("r8") + 0.08);
 // P5r · Rubén con el celular en altavoz ("Papelera · llamando" → en llamada): "Rubén, tres pedidos iguales. ¿Es un
 // error?" · pausa ≥ 0,6 s · "No. Es un equipo."
-T.p5r = r2(T.ordenes + 0.62); T.p9 = r2(T.p5r + 0.62); T.r10 = r2(fin("p9") + 0.62);
+// (r3) PO · inserto sobre "tres pedidos iguales. ¿Es un error?": Nico y Darío con las tres órdenes "200 fardos · Enviado"
+// (≥ 1,2 s las tres) · P5n · primer plano de Rubén con push-in: pausa, "No." / "Es un equipo."
+T.p5r = r2(fin("r8") + 0.12); T.p9 = r2(T.p5r + 0.35); T.po = r2(T.p9 + P9A); T.ordenes = r2(T.po + 0.12);
+T.p5n = r2(fin("p9") + 0.08); T.r10 = r2(fin("p9") + 0.62);
 // P5 · "Cinco días después.": la montaña de 600 fardos que llena el cuadro, el rollo arriba, Rubén chiquito al pie ·
 // rótulo "600 fardos · $ 630.000 parados" (≥ 1,4 s)
 T.p5 = r2(fin("r10") + 0.25); T.rotEq = r2(T.p5 + 0.08);
@@ -73,20 +80,21 @@ T.q1 = P2; T.vibraQ = r2(P2 + 0.2); T.q1i = r2(P2 + 0.33); T.r11 = r2(T.q1i + 0.
 // Q2 · Nico y Darío junto a Rubén · "¿Pediste el papel?" / "Pensé que pedías vos." · Q2f el celular grande: "Pidió este.
 // Yo dije que sí." y los tres índices terminan en el celular
 T.q2 = r2(T.enviada + 1.3); T.n12 = r2(T.q2 + 0.05); T.d13 = r2(fin("n12") + 0.05);
+T.q2d = r2(T.d13 - 0.06);   // (r3) plano corto de Darío en su línea
 T.q2f = r2(fin("d13") + 0.02); T.r14 = r2(fin("d13") + 0.12); T.tres = r2(T.r14 + 0.2);
 // Q3 · el monitor, panel "A reponer" (1,9 s): el aceite → Aprobar ✓ · la papelera recibió la orden
-T.q3 = r2(fin("r14") + 0.15); T.aceite = r2(T.q3 + 0.35); T.aceiteOk = r2(T.aceite + 0.25); T.recibida = r2(T.q3 + 0.75);
-T.q4 = r2(T.q3 + 1.5);
+T.q3 = r2(fin("r14") + 0.15); T.aceite = r2(T.q3 + 0.4); T.aceiteOk = r2(T.aceite + 0.25); T.recibida = r2(T.q3 + 0.9);
+T.q4 = r2(T.q3 + 1.9);   // (r3) 1,9 s: el panel, el aceite y la orden recibida se llegan a leer
 // Q4 · EL ENCUADRE DEL CUADRO 0 (callback): lunes 1, 8:00, el rack lleno · "Darío, cargale veinte." (mismo audio) · un
 // rollo se escapa · Q4b primer plano: Darío lo frena con el pie · "Hay." · Pedido ✓ (≥ 1,2 s)
-T.r2b = r2(T.q4 + 0.15); T.q4b = r2(fin("r2b") - 0.15); T.d15 = r2(fin("r2b") + 0.1); T.frena2 = r2(T.d15 - 0.06); T.q4c = r2(fin("d15") + 0.2); T.pedH = r2(T.q4c + 0.05);
+T.r2b = r2(T.q4 + 0.15); T.q4b = r2(fin("r2b") - 0.15); T.d15 = r2(fin("r2b") + 0.16); T.frena2 = r2(T.d15 - 0.06); T.q4c = r2(fin("d15") + 0.2); T.pedH = r2(T.q4c + 0.05);
 // Q5 · Rubén frente al rack lleno · inserto del panel de la semana (≥ 1,6 s) · "Quince empleados. Y nadie se tiene que
 // acordar."
 T.q5 = r2(T.pedH + 1.3); T.r16 = r2(T.q5 + 0.1); T.q5i = r2(T.q5 + 0.25); T.q5b = r2(T.q5i + 1.6);
 // C · Rubén a cámara: "Comentá REPONER y te mando cómo funciona para tu distribuidora."
 T.c = r2(Math.max(fin("r16") + 0.15, T.q5b + 0.5)); T.r17 = r2(T.c + 0.06);
 T.palabra = r2(T.r17 + 0.25);
-const DUR = Math.ceil((Math.ceil((T.r17 + LEN.r17 + 0.08) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.r17 + LEN.r17 + 0.3) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.r17 + 1.1, DUR - 1.45));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -161,9 +169,9 @@ const CHIP = `
 }
 // los chips (dos renglones): la fecha y la aclaración
 const CHIPS = [
-  ["s01-chip", 0, T.p1i, "Lunes 1, 8:00.", "Primera semana del mes", 262],
-  ["s05-chip", T.p5, P1, "Cinco días después.", "El muelle", 96],
-  ["s13-chip", T.q1, T.q1i, "Miércoles, 9:00.", "Cinco días antes", 96],
+  ["s01-chip", 0, T.p1i, "Lunes 1, 8:00 <i>· Primera semana del mes</i>", "", 214],   // (r3) un renglón: la burbuja de Nico sube y no le tapa la cara
+  ["s05-chip", T.p5, P1, "Cinco días después.", "El muelle", 64],
+  ["s13-chip", T.q1, T.q1i, "Miércoles, 9:00.", "Con el sistema", 96],
   ["s16-chip", T.q4, T.q4b, "Lunes 1, 8:00.", "Primera semana del mes", 96],
 ];
 for (const [id, ini0, fin0, txt, dia, top] of CHIPS) {
@@ -171,8 +179,8 @@ for (const [id, ini0, fin0, txt, dia, top] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `${CHIP}
-    P .chip { top: ${top}px; } P .chip small { display: block; margin-top: 10px; font: 800 46px/1 "Lexend", sans-serif; color: ${G}; }`,
-    html: `      <div class="chip">${txt}<small>${dia}</small></div>`,
+    P .chip { top: ${top}px; ${dia ? "" : "font-size: 50px; padding: 14px 24px 16px; border-width: 5px;"} } P .chip i { font-style: normal; font-size: 40px; font-weight: 800; color: ${G}; } P .chip small { display: block; margin-top: 10px; font: 800 46px/1 "Lexend", sans-serif; color: ${G}; }`,
+    html: `      <div class="chip">${txt}${dia ? `<small>${dia}</small>` : ""}</div>`,
     js: `      tl.fromTo(q(".chip"), { scale: 0.9, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);`,
   });
 }
@@ -311,10 +319,11 @@ s("sfx/glitch-1.mp3", T.p4 + 0.08, 0, { techo: -45, dur: 0.22, fin: 0.06 }); pop
 voz("h7", T.h7, 0, tel);
 whoosh(T.p4r - 0.03, -47); voz("r8", T.r8, -1); whoosh(T.p4c - 0.03, -47);
 // las tres órdenes (click + pop cada una), el celular que suena (vibra + ring corto), el altavoz
-for (let i = 0; i < 3; i++) { toque(T.ordenes + i * 0.18, -43); pop(T.ordenes + i * 0.18 + 0.03, -45); }
-vibra(T.ring, -40, 0.5); s("sfx/bsb-ring.wav", T.ring + 0.02, 0, { dur: 0.45, fin: 0.12, techo: -40 });
-whoosh(T.p5r - 0.03, -47); toque(T.p9 - 0.12, -43);
+vibra(T.ring, -40, 0.4); s("sfx/bsb-ring.wav", T.ring + 0.02, 0, { dur: 0.4, fin: 0.12, techo: -40 });
+whoosh(T.p5r - 0.03, -47); toque(T.p9 - 0.1, -43);
 voz("p9", T.p9, 0, tel);
+whoosh(T.po - 0.03, -47); for (let i = 0; i < 3; i++) { toque(T.ordenes + i * 0.16, -43); pop(T.ordenes + i * 0.16 + 0.03, -45); }
+whoosh(T.p5n - 0.03, -47);
 voz("r10", T.r10, 2.5);
 // P5: cinco días después, la montaña: el golpe de la revelación, la descarga lejos, stinger con el rótulo
 s("sfx/whoosh.mp3", T.p5 - 0.05, 0, { techo: -40, vel: 0.8 });
@@ -337,19 +346,19 @@ voz("r11", T.r11, -1);
 toque(T.aprueba, -41); ding(T.enviada, -40); pop(T.enviada + 0.05, -45);
 // Q2: los pasos, "¿Pediste?", el inserto del celular, los tres dedos
 pasos(T.q2 - 0.05, T.q2 + 0.35, -48);
-voz("n12", T.n12, 0); voz("d13", T.d13, 0);
+voz("n12", T.n12, 0); whoosh(T.q2d - 0.03, -47); voz("d13", T.d13, 0);
 whoosh(T.q2f - 0.03, -46); voz("r14", T.r14, -1);
 for (let i = 0; i < 3; i++) pop(T.tres + i * 0.12, -44);
 // Q3: el monitor: el aceite (toque → ✓), la papelera recibió
 whoosh(T.q3 - 0.03, -46); toque(T.aceite, -41); ding(T.aceiteOk, -40); noti(T.recibida, -42);
 // Q4: el callback: el depósito, el camión de la papelera que se va, el rollo que se escapa, "Hay."
-deposito(T.q4, DUR, -47); s("sfx/bsb-camion.wav", T.q4, 0, { desde: 2.0, dur: 2.2, fi: 0.2, fin: 1.0, techo: -46, lp: 1800 });
+deposito(T.q4, DUR, -47);   // (r3) sin el camión (no se veía)
 whoosh(T.q4 - 0.03, -45);
 voz("r2", T.r2b, -1);
 rueda(r2(T.frena2 - 1.0), T.frena2, -40); whoosh(T.q4b - 0.03, -46); golpecito(T.frena2, -38);
-voz("d15", T.d15, 1.5); whoosh(T.q4c - 0.03, -47); ding(T.pedH + 0.1, -41); pop(T.pedH + 0.12, -46);
+voz("d15", T.d15, 1.5); whoosh(T.q4c - 0.03, -50); ding(T.pedH + 0.1, -45); pop(T.pedH + 0.12, -49);
 // Q5: el panel de la semana, "Quince empleados. Y nadie se tiene que acordar."
-whoosh(T.q5 - 0.03, -46); noti(T.q5i, -43); whoosh(T.q5b - 0.03, -47);
+whoosh(T.q5 - 0.03, -50); noti(T.q5i, -47); whoosh(T.q5b - 0.03, -47);
 voz("r16", T.r16, -1);
 // C: Rubén a cámara
 whoosh(T.c - 0.03, -46);

@@ -31,8 +31,9 @@ acorta() { read a b <<< "$(ffmpeg -hide_banner -i assets/voice/$1.wav -af silenc
 import re,sys; t=sys.stdin.read(); i=[float(x) for x in re.findall(r"silence_start: ([\d.]+)",t)]; f=[float(x) for x in re.findall(r"silence_end: ([\d.]+)",t)]
 L=[(x,y) for x,y in zip(i,f) if x>0.05]; x,y=L[int(sys.argv[1])]; c=(x+y)/2; d=float(sys.argv[2])/2; print(round(c-d,3), round(c+d,3))' $2 $3)"; saca $1 $a $b; }
 acorta n1 0 0.2
+acorta r2 0 0.3     # (r3) "Darío, [0,25 s] cargale veinte." (P1 y Q4)
 acorta p9 0 0.25
-acorta r10 0 0.2
+acorta r10 0 0.48   # (r3) ~0,5 s entre "No." y "Es un equipo."
 acorta r16 0 0.2
 ffmpeg -loglevel error -y -i partes/narrador-original.wav -af "atempo=1.25" -ar 48000 -ac 1 assets/voice/nar.wav
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

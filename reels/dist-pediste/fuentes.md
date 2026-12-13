@@ -18,7 +18,7 @@ mientras llega el pedido, más un margen), sin cifras de afuera.
 - Parte 2: miércoles 9:00 quedan **160** (lo que se vende en 5 días, ~143, más un margen) → orden sugerida **200 fardos ×
   $ 1.050 = $ 210.000**, llega el **lunes 7:00**. Lunes 1, 8:00: hay (≈ 215). Panel de la primera semana: **14 de 14
   pedidos ✓ · Sin stock: 0 · Pedidos dobles: 0 · $ 312.000 que se quedaron**.
-- Panel "A reponer" (solo en pantalla): aceite girasol 900 ml ×12 (quedan 48, se venden 60 por semana, tarda 4 días →
+- Panel "A reponer" (solo en pantalla): aceite girasol 900 ml ×12 (quedan 48, se venden 60 por semana, tarda 2 días →
   orden 60 cajas, llega el viernes); arroz 1 kg ×10 (310 · 120 · 3 días · OK); yerba 1 kg ×10 (260 · 90 · 7 días · OK).
   Orden a la papelera **0412**.
 - Precios en pesos uruguayos, verosímiles para una distribuidora mayorista; son del caso, no precios de mercado.
