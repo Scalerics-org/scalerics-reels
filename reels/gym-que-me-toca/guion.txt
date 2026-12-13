@@ -1,0 +1,44 @@
+[sin narrador Orus: el chiste va en burbujas y en objetos (la caja de zapatos con 180 fichas de cartón, la ficha de Nacho que dice "Cambiar en 4 semanas" con 35 semanas tildadas y una segunda ficha abrochada; remate: "¿Y cuántas van?" / pausa / "…Treinta y cinco."; remate del remate: la ficha de Graciela no aparece, "Hacé la de Nacho." / "Esa la sé de memoria." y los dos haciendo la sentadilla a la par); la solución va en la interfaz recreada (la rutina de Graciela en su celular con la nota de Mauro, el panel "Rutinas" en la tablet con "Hoy les toca cambio: 3", el editor con "Guardar y enviar", la rutina nueva en el celular de Nacho, el panel del turno) · voces por archivo en partes/*.txt · estimado ~47 s · parte 1 0-22,0 · cartel 22,0-23,7 · parte 2 23,7-43,6 · cierre 43,6-47,0 (parte 2 + cierre = 23,3 s, 49,6 %; 53 % con el cartel) · 18 parlamentos + el cartel, 82 palabras habladas (más 4 del cartel)]
+[parte 1 · el problema · "Estudio Mauro" (el de gym-cupo, gym-baja, gym-prueba y gym-clase-suspendida) · la sala de musculación, lunes, turno de las 19]
+[0-4,4 · P1 · cuadro 0: "GIMNASIOS" gigante arriba y el chip "Lunes, 19:00." · la sala llena: Mauro agachado con el cronómetro en la mano al lado de Nacho, que está en plancha sobre la colchoneta; Graciela ya le toca el hombro, toalla al cuello y bidón; detrás de ella dos socios con la mano levantada y dos burbujas mudas chicas "¿Qué me toca?" · el cronómetro en 0:14]
+GRACIELA: Mauro, ¿qué me toca hoy?
+[Mauro se para; el cronómetro queda corriendo en su mano]
+MAURO: Ya te digo. Busco tu ficha.
+[4,4-7,8 · P2 · montaje sin voz · el mostrador de la sala: una CAJA DE ZAPATOS crema con "FICHAS" escrito a marcador y 180 fichas de cartón apretadas, puntas dobladas · 4,4 los dedos de Mauro pasan fichas (≥ 60 % del cuadro): "Gabriel", "Gimena", "Gonzalo", "Gustavo"… ninguna dice Graciela · 5,6 plano general: la cola de socios frente al mostrador (cinco a la vista), burbujas mudas "¿Qué me toca?" que se apilan; contador arriba "¿Qué me toca?: 1 … 9 … 23" (rojo apagado) y el chip del reloj 19:00 → 19:35 · al fondo, Nacho sigue en plancha, tiembla y se desploma (golpe sordo) · 7,0 rótulo rojo apagado: "23 socios · 35 min buscando fichas"]
+[7,8-16,0 · P3 · chip "19:35." · el mostrador: Mauro con la caja; Nacho llega secándose con la toalla]
+NACHO: Mauro, ¿me cambiás la rutina?
+[Mauro saca la ficha de Nacho de un tirón: es la más gastada de la caja, blanda, con una segunda ficha abrochada · inserto de la ficha (≥ 65 %): "NACHO · RUTINA A · 13/4" y arriba, subrayado: "Cambiar en 4 semanas"]
+MAURO: Acá dice: cambiar en cuatro semanas.
+NACHO: ¿Y cuántas van?
+[pausa de ~0,7 s · Mauro da vuelta la ficha: la grilla de semanas llena de tildes, que sigue en la ficha abrochada · el dedo recorre las tildes]
+MAURO: …Treinta y cinco.
+[primer plano de Nacho, quieto · rótulo rojo apagado, de a uno: "La misma rutina hace 8 meses" → "Este año se fueron 4 con la rutina del primer día" → "4 × $ 1.900 = $ 7.600 por mes"]
+[16,0-22,0 · P4 · remate del remate · la caja dada vuelta sobre el mostrador, las fichas desparramadas; Graciela sigue esperando con la toalla al cuello]
+MAURO: Graciela, la tuya no aparece. Hacé la de Nacho.
+[pausa de ~0,4 s · Graciela mira a Nacho, mira a Mauro]
+GRACIELA: Esa la sé de memoria.
+[corte a la sala: Graciela y Nacho hacen la sentadilla a la par, mismo ritmo, sin mirarse; detrás, dos socios más la siguen sin darse cuenta · Mauro con la caja vacía en las manos]
+[stinger]
+NARRADOR: Un sistema más tarde.
+[cartel · 22,0-23,7 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · el mismo lunes, otra vez]
+[23,7-28,8 · Q1 · callback del cuadro 0 · el MISMO encuadre, chip "Lunes, 19:00." · Mauro agachado con el cronómetro al lado de Nacho en plancha; esta vez el cronómetro llega a 0:30 ✓ y Nacho se levanta entero · entra Graciela, toalla al cuello y bidón, mirando su celular; no pregunta nada · pregunta Mauro]
+MAURO: Graciela, ¿qué te toca hoy?
+[Graciela le muestra el celular sin dejar de caminar]
+GRACIELA: Piernas. Acá la tengo.
+[inserto del celular de Graciela (≥ 65 %): "Estudio Mauro · Hola, Graciela" · "Hoy te toca: Día 2 · Piernas · Semana 2 de 4" · "Sentadilla con mancuerna · 3 × 12 · 8 kg" · "Estocadas · 3 × 10" · "Puente de glúteos · 3 × 15" · "Gemelos · 3 × 15" · "Plancha · 3 × 30 s" · "Nota de Mauro: cuidá la rodilla, bajá hasta el banco." · toca el primero → ✓ "1 de 5" · rótulo con guía: "Cada socio, su rutina en el celular"]
+[28,8-35,3 · Q2 · el mostrador: donde estaba la caja, la tablet en su atril; la caja de zapatos sigue ahí, con "FICHAS" tachado y "BANDAS" abajo, llena de bandas elásticas verdes · en la tablet: "Rutinas · Turno 19:00 · 23 en sala" · "Hoy les toca cambio: 3" · "Nacho · Rutina A · semana 4 de 4 · hizo 11 de 12 [Cambiar]"]
+MAURO: Nacho. Semana cuatro. Te toca cambio.
+NACHO: ¿Ya? ¿Cuántas van?
+MAURO: Cuatro.
+[Mauro toca "Cambiar": el editor (≥ 70 %): "Sentadilla 3 × 12" → la arrastra y queda "Balanceo con pesa rusa 3 × 15" · "Remo 40 kg" → "45 kg" · "Plancha 30 s" → "45 s" · toca "Guardar y enviar" → "Enviada a Nacho ✓ · 19:02" · vibra el celular de Nacho: "Rutina B · nueva · de Mauro · Semana 1 de 4" · rótulo: "El profe la cambia desde el panel"]
+[35,3-38,0 · Q3 · sin voz · chip "19:35." · la tablet (≥ 70 %), panel del turno: "Turno 19:00 · 23 en sala" · "¿Qué me toca?: 0" (verde; el mismo contador de la parte 1) · "Ya marcaron ejercicios: 23 de 23 ✓" (cuenta) · "Con la rutina vencida: 0" · 36,8 la sala: Mauro al lado de Graciela, que baja en sentadilla hasta el banco; él le acomoda la postura con dos dedos en el hombro · rótulo verde: "19:35 · Mauro: enseñando"]
+[38,0-43,6 · Q4 · callback del remate · Nacho balancea la pesa rusa verde; Graciela, a su lado como siempre, arranca a copiarlo por costumbre y se frena a mitad de camino]
+GRACIELA: Nacho, ¿y eso?
+NACHO: Rutina nueva.
+GRACIELA: Esa no la sé.
+[pausa corta · Mauro pasa por detrás con la tablet bajo el brazo]
+MAURO: Dale cuatro semanas.
+[Graciela se ríe y vuelve a su celular: "Piernas · 3 de 5 ✓"]
+[cierre · 43,6-47,0 · Mauro a cámara, apoyado en el mostrador con la tablet, la sala llena detrás · tarjeta "Comentá" / "RUTINA" (en el recuadro verde) / "y te mando cómo funciona para tu gimnasio" · el último 1,5 s, abajo, chico: "La rutina de cada socio, en su celular" / "scalerics.com" en verde]
+MAURO: Comentá RUTINA y te mando cómo funciona para tu gimnasio.
