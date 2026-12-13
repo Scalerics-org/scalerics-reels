@@ -10,7 +10,7 @@ peor = 99; malos = []
 t = 0.0
 while t < V[-1][0]:
     v, r = tramo(V, t), tramo(R, t)
-    if v > -40:
+    if v > -28:   # (r1) tramo con voz de verdad: por debajo de -28 es la cola de una frase en la ventana de 400 ms (el stem ya es silencio)
         d = v - r; peor = min(peor, d)
         if d < 6: malos.append(f"{t:.1f}s voz {v:.1f} resto {r:.1f} ({d:+.1f})")
     t += 0.5

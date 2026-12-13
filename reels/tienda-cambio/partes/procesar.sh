@@ -12,27 +12,35 @@ cortar() {
   fc+="[0]atrim=$prev,asetpts=PTS-STARTPTS,afade=t=in:d=0.015[p$n];"; ins+="[p$n]"
   ffmpeg -loglevel error -y -i $f -filter_complex "${fc}${ins}concat=n=$((2*n+1)):v=0:a=1,$filtro" -ar 48000 -ac 1 $out
 }
-V="atempo=1.07"
-cortar 01-graciela-c g1   ""                              "$V"            # Graciela "Pao, vengo a cambiar esto."
+# (r1) -3 dB antes de atempo (sin muestras recortadas) y, al final, cada voz normalizada por SONORIDAD (momentánea máxima
+# a -15 LUFS, no por pico): Paola queda al nivel de Graciela, Mica y Walter. extra = dB de más para esa línea.
+V="volume=-3dB,atempo=1.07"; N="volume=-3dB"
+norm() { local f=assets/voice/$1.wav extra=${2:-0}
+  local m=$(ffmpeg -hide_banner -nostats -i $f -af "apad=pad_dur=0.6,ebur128" -f null - 2>&1 | grep -o "M: *-[0-9.]*" | sed 's/M: *//' | sort -n | tail -1)
+  local g=$(echo "-15 - ($m) + $extra" | bc -l)
+  ffmpeg -loglevel error -y -i $f -af "volume=${g}dB,alimiter=limit=0.89:attack=2:release=40:level=false" -ar 48000 -ac 1 partes/tmp/n.wav && mv partes/tmp/n.wav $f; }
+cortar 01-graciela-b g1   ""                              "volume=-3dB,atempo=1.03"            # Graciela "Pao, vengo a cambiar esto." (r1: la toma b, con la "P" de "Pao")
 cortar 02-paola-b    pa1  ""                              "$V"            # Paola "¿Tenés el ticket?"
-cortar 03-graciela-a g2   "0.62:0.86:0.16"                "$V"            # Graciela "¿Qué ticket? Es un regalo."
+cortar 03-graciela-a g2   ""                              "$V" 0.87       # Graciela "Es un regalo." (r1: sin "¿Qué ticket?"; la cola de la misma toma)
 cortar 04-paola-b    pa2  ""                              "$V"            # Paola "¿Y cuánto salió?"
-cortar 05-graciela-c g3   ""                              "atempo=1.04"   # Graciela "Es un regalo. No se pregunta."
-cortar 06-mica-b     mi1  ""                              "anull"         # Mica "¿Y esta dónde la anoto?" (se reusa en Q3)
-cortar 07-paola-a    pa3  ""                              "anull"         # Paola "Después."
-cortar 08-walter-b   w1   ""                              "anull"         # Walter "Vengo a cambiar esto."
+cortar 05-graciela-c g3   ""                              "volume=-3dB,atempo=1.07"   # Graciela "Es un regalo. No se pregunta."
+cortar 06-mica-b     mi1  ""                              "$N"            # Mica "¿Y esta dónde la anoto?" (se reusa en Q3)
+cortar 07-paola-a    pa3  ""                              "$N"            # Paola "Después."
 cortar 09-paola-b    pa4  "0.62:1.05:0.22"                "$V"            # Paola "Walter. Esto no es de acá."
-cortar 10-walter-c   w2   ""                              "anull"         # Walter "¿Segura?"
-cortar 11-paola-c    pa5  ""                              "anull"         # Paola, seca "Tiene el precio en reales." (el remate)
-cortar 12-walter-c   w3   ""                              "anull"         # Walter "El Chuy me queda lejos." (el remate del remate)
-cortar 13-graciela-c g4   ""                              "atempo=1.1"    # Graciela "¡Mirá! Tenía ticket. Y sin precio."
+cortar 10-walter-c   w2   ""                              "$N"            # Walter "¿Segura?"
+cortar 11-paola-c    pa5  ""                              "$N"            # Paola, seca "Tiene el precio en reales." (el remate)
+cortar 12-walter-c   w3   ""                              "$N"            # Walter "El Chuy me queda lejos." (el remate del remate)
+cortar 13-graciela-a g4   "0.88:1.08:0.12 2.08:2.66:0.18" "$V"            # Graciela "¡Mirá! Tenía ticket. Y sin precio." (r1: la toma a, "ticket" bien acentuado)
 cortar 14-paola-b    pa6  ""                              "$V"            # Paola "¿El código, Graciela?"
-cortar 15-graciela-c g5   "0.72:1.25:0.2 2.02:2.38:0.08"  "$V"            # Graciela "¿Ya está? ¿Y mi nuera se entera?"
-cortar 16-paola-a    pa7  ""                              "atempo=1.04"   # Paola "Es un regalo. No se pregunta."
-cortar 17-paola-f    pa8  ""                              "anull"         # Paola "Ya se anotó sola."
-cortar 18-paola-a    pa9  ""                              "anull"         # Paola "¿El código, Walter?"
-cortar 19-walter-a   w4   ""                              "anull"         # Walter "Me voy al Chuy."
-cortar 20-paola-b    pa10 ""                              "anull"         # Paola a cámara "Comentá CAMBIO y te mando cómo funciona para tu tienda."
+cortar 15-graciela-c g5   "0.72:1.25:0.2 2.02:2.38:0.08"  "volume=enable='lt(t,0.74)':volume=3.5dB,$V"   # Graciela "¿Ya está? ¿Y mi nuera se entera?" (r1: "¿Ya está?" +3,5 dB)
+cortar 16-paola-a    pa7  ""                              "volume=-3dB,atempo=1.04"   # Paola "Es un regalo. No se pregunta."
+cortar 17-paola-f    pa8  ""                              "$N"            # Paola "Ya se anotó sola."
+cortar 18-paola-a    pa9  ""                              "$N"            # Paola "¿El código, Walter?"
+cortar 19-walter-a   w4   ""                              "$N"            # Walter "Me voy al Chuy."
+cortar 20-paola-b    pa10 ""                              "$N"            # Paola a cámara "Comentá CAMBIO y te mando cómo funciona para tu tienda."
+rm -f assets/voice/w1.wav
+for v in g1 pa1 g2 pa2 g3 mi1 pa4 w2 pa5 w3 g4 pa6 g5 pa7 pa8 pa9 w4 pa10; do norm $v; done
+norm pa3 2     # "Después." va fuera de cuadro: 2 dB más
 # narrador del cartel: la toma de tienda-paysandu ("Una tienda online más tarde.", Rasalgethi), tal cual
 cp ../tienda-paysandu/assets/voice/narrador.wav assets/voice/narrador.wav
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

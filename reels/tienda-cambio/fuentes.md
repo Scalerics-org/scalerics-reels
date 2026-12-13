@@ -23,7 +23,7 @@ se usó WebSearch porque el guion no afirma ningún hecho externo.**
 - Etiqueta de la caja de Walter: "R$ 189,90" (utilería; no es el precio de ningún producto real).
 
 ## Fechas (calendario 2026, verificado con python `datetime`)
-- 26 de diciembre de 2026 es sábado. En pantalla: "26 de diciembre, 10:00.", "11:40.", "10:30.". No se dice el día de la
+- 26 de diciembre de 2026 es sábado. En pantalla: "26 de diciembre, 10:00.", "11:40." y "10:30." (r1: el chip "11:10." del cierre se sacó; a las 11:10 corresponde el rótulo "Cambios de hoy: 18 de 18 ✓"). No se dice el día de la
   semana.
 
 ## Lo único "de afuera": el Chuy
@@ -44,6 +44,31 @@ genérico (burbujas crema/navy), lector de QR genérico, "Cambio confirmado ✓"
 Freidoras, cajas, bolsas y moños genéricos. La caja de Walter no tiene marca ni logo, solo la etiqueta de precio.
 
 ## Sonido
-SFX de `assets/sfx` de `reels/tienda-carrito` (heredados, con su origen anotado en su `fuentes.md`): no hace falta ninguno
-nuevo. Cartel: toma reusada `reels/tienda-paysandu/assets/voice/narrador.wav` ("Una tienda online más tarde.", Gemini
-Rasalgethi); verificar el texto de la toma antes de copiarla.
+Cartel: toma reusada `reels/tienda-paysandu/assets/voice/narrador.wav` ("Una tienda online más tarde.", Gemini Rasalgethi;
+texto verificado por STT). Voces: Gemini TTS (Aoede, Zephyr, Gacrux, Umbriel). Ningún sonido sintetizado.
+
+Sonidos que usa `gen.mjs` (todos en `assets/`), con autor, sitio y licencia:
+- `bgm/pizzicato.wav` y `bgm/pizzicato-lleno.wav` (derivado del mismo archivo): "Pizzicato Intrigue", younoise, Freesound, CC0.
+- `sfx/bsb-murmullo.wav` (r1: el murmullo de la fila, solo en la parte 1): "Small Restaurant Conversations" (#3542),
+  Joseph Sardin, BigSoundBank (https://bigsoundbank.com/small-restaurant-conversations-s3542.html), CC0 1.0. Copiado de
+  `reels/gym-prueba/assets/sfx`.
+- `sfx/calle.wav`: Oper8, Freesound, CC0.
+- `sfx/zumbido.wav`: "Room Tone Ambience Medium Control Low Hum", gchase, Freesound
+  (https://freesound.org/people/gchase/sounds/144046/), CC0 1.0.
+- `sfx/campanita.wav`: "Shop door bell.wav", 775noise, Freesound (https://freesound.org/people/775noise/sounds/494565/), CC0.
+- `sfx/papel.wav`: "Paper slide", Kingofgamers_cz, Freesound (https://freesound.org/people/Kingofgamers_cz/sounds/352914/),
+  CC0 1.0.
+- `sfx/cero.mp3`: "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, Freesound
+  (https://freesound.org/people/GabFitzgerald/sounds/625174/), CC0 1.0.
+- `sfx/stinger.wav`: "Vibraphone Transition Music Cue", DanJFilms, Freesound, CC0 1.0 (primeros 2,2 s).
+- `sfx/tic-real.mp3`: recorte de "Clock ticking", olver, Freesound, CC0 1.0.
+- Kenney (kenney.nl), CC0 1.0: `sfx/paso-0..4.wav` ("footstep_concrete_000..004", Impact Sounds), `sfx/madera-golpe.wav`
+  (Impact Sounds), `sfx/k-bolsa-0.wav` ("impactSoft_heavy_000", Impact Sounds), `sfx/k-tick-1/2/4.wav` ("tick_001/002/004",
+  Interface Sounds, https://kenney.nl/assets/interface-sounds), `sfx/k-book_place_1/2.wav` y `sfx/puerta-abre.wav`
+  ("door_open_1") (RPG Audio), `sfx/k-page-turn.wav` ("Page turn"), `sfx/k-pep.wav` ("pepSound1", Digital Audio; r1: es el
+  bip del lector, en lugar de `k-dos-tonos.wav`, que no tenía el origen anotado).
+- `sfx/pop.mp3`, `sfx/whoosh.mp3`, `sfx/whoosh-short.mp3`, `sfx/click-soft.mp3`, `sfx/ding.mp3`, `sfx/glitch-1.mp3`: la
+  biblioteca de sonidos de HyperFrames que trae el molde del repo (los mismos de todos los reels; así los anotan
+  `reels/anotamelo/fuentes.md` y `reels/tienda-tenes-stock/fuentes.md`). No tienen autor individual anotado en el repo.
+- r1: se dejaron de usar `rasgado.wav`, `k-dos-tonos.wav` y `key-press.mp3` (los dos primeros sin origen anotado en este
+  árbol de `fuentes.md`; el tercero se fue con el chat).
