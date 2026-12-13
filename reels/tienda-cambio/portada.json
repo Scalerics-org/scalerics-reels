@@ -1,0 +1,16 @@
+{
+ "t": 1.0,
+ "chica": "26 de diciembre.",
+ "grande": "¿Tenés el ticket?",
+ "sello": "TIENDAS ONLINE",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "20%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "sello_top": "312px",
+ "separacion": 34,
+ "nota": "fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 1.0 renders/prev/por → portada-src/fondo-limpio.png (la fila de cambios hasta la puerta, Graciela con la caja verde en el mostrador, Paola y Mica; el cartel CAMBIOS); después node gen.mjs normal. La portada (node herramientas/portada.mjs tienda-cambio, desde la raíz, con el candado) queda para después del render."
+}

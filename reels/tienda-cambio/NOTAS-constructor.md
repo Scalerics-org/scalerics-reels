@@ -1,0 +1,108 @@
+# tienda-cambio · notas del constructor (13-12)
+
+Proyecto con la forma de tienda-carrito: todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/*.html, index.html,
+assets/audio/mezcla.wav). La escena 3D entera está en `assets/tres.js`. De tienda-carrito se reusaron Paola, Mica, Graciela,
+el living, los celulares, las tarjetas pegadas a la cámara (globos, rótulos), la cámara por planos y las utilidades de pose;
+de tienda-tenes-stock, la freidora por colores y Walter (`ELENCO.walter` sin corbata). El local es nuevo (no se usa el
+depósito ni nada de los carritos).
+
+## El local (assets/tres.js)
+- Mostrador a lo largo de z en el origen (tapa a 0,99): Paola detrás (x = -0,6), el cliente delante (x = 0,72). Pared
+  izquierda (x = -1,9) con el estante: exhibición (tres freidoras) y stock (verdes abajo, azules arriba). Puerta a la calle
+  al fondo (z = -4,9) con el reloj arriba. Tablet vertical del mostrador (`tabL`, 800 × 1120).
+- **La fila:** 8 extras del elenco (oscar, lorena, jimena, sergio, vero, carolina, joaco, alicia) con ropa navy / crema /
+  gris, cada uno con caja de regalo o bolsa (una con lámpara), y 3 siluetas simples afuera de la puerta. Solo parte 1.
+- Objetos nuevos: cartel "CAMBIOS" (cartón pegado con cinta en la punta del mostrador; en carpa sobre la tapa tapaba los
+  planos cortos y el inserto de la etiqueta), caja de freidora con franja y palabra VERDE / AZUL, pila DESPUÉS (regalo
+  grande + copas + regalo chico; la verde cae arriba en P3d = 4), caja de Walter (azul acero, moño rojo apagado, etiqueta
+  dentada "R$ 189,90" en la base), planilla en tabla "DICIEMBRE · 214 ventas" con dedo, reloj (`crearReloj`), tarjeta
+  "Ticket de cambio" con QR inventado y PAO-3907, caja azul con tira "RESERVADA".
+- Pantallas: chat genérico (Paola), lector / "Cambiá tu regalo" / "Otro color" (Azul · quedan 3, Retiro en el local, hoy) /
+  "Cambio confirmado ✓" (Graciela), tablet: apagada (parte 1), "Leé el código del ticket", "Cambio PAO-3907 ✓" (Vuelve /
+  Sale / Entregado), panel "Cambios · 26 de diciembre" (4 → 5, 3 → 2), "18 de 18 ✓".
+
+## Comandos (desde reels/tienda-cambio)
+```
+TOMAS="a b c" bash partes/reintentar.sh        # tomas Gemini (partes/lineas.tsv; LINEAS=partes/l2.tsv para las extra)
+bash partes/medir-tomas.sh                      # recorta silencios a partes/rec/ y mide duración + "oyó:" (medidas.tsv)
+bash partes/procesar.sh                         # assets/voice/ desde las tomas elegidas
+node gen.mjs                                    # todo; SINAUDIO=1 sin mezcla; MEDIR=1 stems; LIMPIO=1 / VER=portada
+python3 medir.py                                # voz contra resto por tramos de 0,5 s (después de MEDIR=1)
+python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav   # máximo en tramos sin voz
+./snap.sh "t1,t2,…" nombre   ·   flock /tmp/hyperframes.lock node prev.mjs "t1,…" renders/prev/x (solo 3D)
+bash paso10.sh                                  # paso 10 → renders/tienda-cambio-final.mp4 (después del render)
+```
+
+## Voces (partes/procesar.sh) · Paola Aoede · Mica Zephyr · Graciela Gacrux · Walter Umbriel · cartel Rasalgethi
+Elegidas por STT y duración (NO se escucharon): g1 01-graciela-c · pa1 02-paola-b · g2 03-graciela-a (hueco recortado) ·
+pa2 04-paola-b · g3 05-graciela-c · mi1 06-mica-b (se reusa en Q3) · pa3 07-paola-a · w1 08-walter-b · pa4 09-paola-b
+(hueco) · w2 10-walter-c · pa5 11-paola-c · w3 12-walter-c · g4 13-graciela-c (atempo 1,1) · pa6 14-paola-b · g5
+15-graciela-c (dos huecos) · pa7 16-paola-a · pa8 17-paola-f · pa9 18-paola-a · w4 19-walter-a · pa10 20-paola-b. Atempo
+1,04-1,07 en las líneas que no son remate; los remates (pa5, w3, w4, pa3, w2) tal cual. Narrador: copia de
+`tienda-paysandu/assets/voice/narrador.wav` ("una tienda online más tarde", verificado por STT).
+Para escuchar: el STT no oye "Pao," en g1 (igual que en reels anteriores); mi1 lo oye "y está donde la noto"; en g4 no
+oye "¡Mirá!"; en pa9 oye "wolter"; en pa10 oye "comentá cambió" en las 7 tomas, pero cortando desde "CAMBIO" oye "cambio"
+(sesgo del STT, no de la voz). "Chuy" se oye bien las dos veces; "reales" y "nuera" también.
+
+## Tiempos (gen.mjs) · 47,93 s
+- parte 1 0-22,67: P1 general 0 (g1 0,30) · P1b Paola 1,96 · P1c Graciela 2,98 · P1d Paola 4,78 · P1e Graciela 5,82 ·
+  P2 chat 8,11 · planilla 8,61 · reloj 9,06 (salto 9,18) · P3 Mica 10,01 · P3d pila 11,50 ("Después." 11,56) · P4 Walter
+  12,75 · P4b 14,12 · P4c "¿Segura?" 16,10 · P4i etiqueta 17,00-18,15 · P4e Paola 18,15 ("Tiene el precio en reales."
+  18,35; 1,47 s después de "¿Segura?") · P4f Walter 20,07 ("El Chuy…" 20,49; pausa 0,52) · P4g 21,97 (stinger)
+- cartel 22,67-25,02
+- parte 2 + cierre 25,02-47,93 (22,91 s, 48 %; 53 % con el cartel): Q1 25,02 · tarjeta 25,97 · celular 27,05 (lector) ·
+  27,47 Cambiá tu regalo · 28,02 Otro color · 28,52 Azul + retiro · 28,94 Confirmado · Q1v 29,74 · Q2 general 30,24 ·
+  tablet 31,81 · Q2c dos 33,06 · Q2d Paola 35,04 · Q3 Mica 37,37 · panel 38,84 (contadores 39,34 / 39,64) · estante 40,54 ·
+  Q4 41,22 · Q4c 42,73 ("Me voy al Chuy." 43,28; pausa 0,55) · Q4g 44,33 · cierre 45,03 (2,9 s)
+- No se aplicó el recorte de "¿Qué ticket?": entró en 48 s con P2 a 1,9 s, la pila en corte directo (Paola dice "Después."
+  fuera de cuadro, burbuja con su avatar) y atempo.
+
+## Sonido
+Mezcla -14,0 LUFS, pico -4,7 dBTP. Voz contra resto (medir.py): mínimo 5,7 LU en el tramo 28,5 (es la cola de "Y sin
+precio." en la ventana de 400 ms; la voz terminó en 28,18); todos los demás ≥ 6. Sin voz: máximo -31,0 (9,5 s, el reloj).
+Música en -35 (más baja que en tienda-carrito: en los montajes mudos sumaba con los SFX y pasaba -31). La música baja
+desde el inserto de la etiqueta y se corta seca en el stinger. Todos los SFX son de assets/sfx (los de tienda-carrito),
+ninguno sintetizado ni nuevo.
+
+## check
+`flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json`: ok, 0 errores (advertencias de siempre: canvas
+anidado, clips +0,1 s, "dead_stretch" porque no ve el canvas, líneas del cartel).
+
+## Pasadas de snapshots
+- Previas (solo 3D, prev.mjs): los planos cortos estaban al doble de cerca (cabezas cortadas) → cámaras a 2,45 m; el
+  general se rehízo tres veces hasta que la fila se lee (cámara alta, la fila en profundidad hacia la puerta); el cartel
+  CAMBIOS en carpa tapaba los planos cortos y el inserto → pegado en la punta del mostrador; el inserto del chat caía
+  dentro de la caja de Graciela; en el inserto de la etiqueta asomaban Mica y un puño de Paola → cámara un poco desde
+  arriba y los dos escondidos; pila DESPUÉS rehecha y girada hacia la cámara; reloj más grande; Walter con la boca casi
+  cerrada (cara de póker).
+- Pasada 1 (96 cuadros cada 0,5 s, con capa HTML; renders/snap/p1a, p1b): la mano de Graciela tapaba su boca (manos a los
+  costados de la caja); el primer extra de la fila se pegaba a la cabeza del cliente en los planos cortos (corrido al
+  costado; primero Óscar, de pelo gris); el título tapaba la puerta y el fondo de la fila (cámara apuntando más arriba);
+  reloj con una cabeza cortada por los ojos (cámara más abajo); la verde cortada arriba en la pila; P4g no se leía (plano
+  más cerrado: Mica con la frente en la planilla y la fila asomada); la tarjeta tapada por la mano (más grande y tomada de
+  abajo); la azul no se veía llegar (ahora espera en el mostrador con la tira RESERVADA y Q2c es un plano de dos con AZUL |
+  VERDE); la caja azul tapaba la boca de Paola en "Es un regalo. No se pregunta." (cámara más de costado, mano fuera);
+  estante con el hueco de la azul arriba de la verde nueva; cierre reencuadrado, con el rótulo "18 de 18 ✓ · Sin anotar: 0".
+- Pasada 2 (95 cuadros corridos 0,25 s; renders/snap/p2a, p2b): el rótulo "Volvieron 4" pisaba la cinta DESPUÉS (más
+  abajo); "MBIOS" cortado en el borde en P4g (cámara más arriba). Revisados después solo esos dos planos.
+
+## Lo que sé que quedó flojo
+- 0-1,96 s: el general llena el ancho, pero el tercio de abajo es piso; los personajes miden ~560 px. La burbuja de
+  Graciela tapa un par de cabezas del fondo de la fila.
+- Graciela también viste de verde (es su ropa de siempre); al lado de Paola hay dos buzos verdes en cuadro. Sin cartera.
+- 9,06-10,01 s (reloj): las cabezas de la fila quedan grandes y cortadas abajo; el salto 10:00 → 10:25 dura 0,6 s.
+- 13,0 s y 41,5 s: el brazo de Walter se estira largo al apoyar la caja. La caja "abajo del brazo" va pegada al costado.
+- 17,0 s: la caja de Walter ya está dada vuelta cuando entra el inserto (Paola la gira durante "¿Segura?", fuera de cuadro).
+- 25,97-27,05 s (tarjeta): detrás se ve la cara de Graciela muy cerca (un ojo y la boca) y su mano abajo a la izquierda.
+- 30,24-31,81 s (Q2 general): mucho piso vacío (es el callback sin fila, pero queda chato).
+- 33,06-35,04 s: el celular de Graciela casi no se ve en el plano de dos.
+- 40,54-41,22 s (estante): plano oscuro; de Mica solo se ve una mano en el borde izquierdo.
+- 42,7-43,3 s: Walter mira la caja y la tablet girando la cabeza; la tablet no está en ese cuadro.
+- 44,33-45,03 s: el saludo de Mica es chico en el general. En el cierre la tablet no entra en cuadro (va el rótulo).
+- Título a 98 px en una línea (como el resto de la serie), no 130.
+- Las tomas se eligieron por STT, sin escuchar. No se revisó cuadro por cuadro a 30 fps en los cortes (falta el render).
+
+## Portada
+`portada.json` listo ("26 de diciembre." / "¿Tenés el ticket?" / sello TIENDAS ONLINE) y el cuadro limpio en
+`portada-src/fondo-limpio.png` (VER=portada: la fila hasta la puerta, Graciela con la caja verde, Paola y Mica). Falta
+correr `node herramientas/portada.mjs tienda-cambio` desde la raíz (con el candado) y mirarla.
