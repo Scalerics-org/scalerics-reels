@@ -204,4 +204,4 @@ en el local o se lo envían". Duración 47,7 s: no se recortó (el cartel creci�
 Bajos: no se tocaron el ojo de Walter de espaldas (ya pasa por `ojoLejano`), ni la separación del "¿" y la "T" de la portada
 (`separacion` solo separa la chica de la grande; habría que tocar herramientas/portada.html, que es de todos los reels). El
 murmullo de la parte 1 no subió: ya está en el techo de -31 por efecto. Stems regenerados (MEDIR=1).
-Tiempos: 47,53 s (g5 0,12 s más corta) · cierre 3,0 s.
+Tiempos: 47,53 s (g5 0,12 s más corta) · cierre 3,0 s. Render final 747 s; MP4 -14,0 LUFS, pico -4,3 dBTP; voz-resto mínimo 12,7 LU; sin voz máximo -31,3.
