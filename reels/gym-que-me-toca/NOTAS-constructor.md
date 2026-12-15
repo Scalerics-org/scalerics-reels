@@ -201,3 +201,7 @@ caras); P4s y el cierre dejan la franja de abajo (y > 1500) lisa.
   m7 no se corrió 0,2 s (también alargaría); "4 se fueron así" queda (arte 20, bajo; la r2 de guion lo dio por bueno);
   Q1 Nacho que se levanta rápido (arte 14), botellas detrás de las orejas en Q2m (19), Graciela con las manos en la cintura
   en Q4g (guion 5): bajos, sin tocar. `n3` "Mauro" flojo: sin escuchar no se toca.
+Mediciones r2 (MEDIR=1 node gen.mjs): mezcla -14,0 LUFS, pico verdadero -2,4 dBFS; voz contra resto mediana +27,1 LU, mínimo
++14,3 LU; tramos sin voz máx -31,0 LUFS. `check --json` 0 errores. Render final 2.064 s (~34 min); paso10: linear, -13,97
+LUFS, TP -2,37, 45,00 s. STT del mp4: 14,2-17,4 s "Graciela la tuya no aparece hace la de Nacho"; 28,9-30,85 s "ya cuentas
+van". Portada: `sello_top` 285px (arriba del pelo de Graciela, dentro del recorte 4:5).
