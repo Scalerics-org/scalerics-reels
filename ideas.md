@@ -324,6 +324,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-15T09:14 -->
+- 15-12 · `contable-certificado` · Estudios contables · Sistema a medida de legajo de clientes con vencimiento de certificados (DGI/BPS) y aviso antes de que venzan · reservado 15-12 (corrida 09:14)
+- 15-12 · `parrilla-abren-el-24` · Restaurantes y parrillas · Agente de IA (contesta en fiestas horarios, para llevar y reservas mientras el parrillero está en la parrilla) · reservado 15-12 (corrida 09:14)
 
 
 
