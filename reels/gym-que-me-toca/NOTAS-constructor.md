@@ -205,3 +205,13 @@ Mediciones r2 (MEDIR=1 node gen.mjs): mezcla -14,0 LUFS, pico verdadero -2,4 dBF
 +14,3 LU; tramos sin voz máx -31,0 LUFS. `check --json` 0 errores. Render final 2.064 s (~34 min); paso10: linear, -13,97
 LUFS, TP -2,37, 45,00 s. STT del mp4: 14,2-17,4 s "Graciela la tuya no aparece hace la de Nacho"; 28,9-30,85 s "ya cuentas
 van". Portada: `sello_top` 285px (arriba del pelo de Graciela, dentro del recorte 4:5).
+
+## Arreglo final (después de la ronda 3)
+- Q4/Q4n (35,84-38,5): la pesa rusa de Nacho está arriba, a la altura del pecho, desde el primer cuadro de Q4 y quieta hasta
+  después de "Rutina nueva."; recién ahí sigue el balanceo (fase continua). Ya no cuelga entre las piernas en ningún cuadro.
+- Sonido: el aire de la pesa (whoosh-short) solo suena mientras balancea y Nacho está en cuadro (de fin de n15 + 0,25 a
+  T.q4g); con la pesa quieta arriba no queda ninguno en Q4/Q4n.
+- P4 (14,18-14,58): Graciela queda oculta en ese plano (estaba fuera de cuadro y solo asomaba su mano debajo de la caja).
+- Mediciones: mezcla -14,0 LUFS, pico verdadero -2,4 dBFS; voz contra resto mediana +27,3 LU, mínimo +14,3 LU; tramos sin voz
+  máx -31,0 LUFS; `check` 0 errores. Render 2.025 s (~34 min); paso10 linear, -13,97 LUFS, TP -2,37, 45,00 s. Revisado cuadro
+  por cuadro a 30 fps en 35,8-38,6 (la pesa arriba en todos) y 13,9-14,6 (sin la mano), y la hoja entera cada 1 s.
