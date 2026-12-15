@@ -120,3 +120,43 @@ de pantalla 1,5 dB más abajo (pasaban -31 por 0,2-0,5). La música baja 85 % en
 - El chip rojo "19:35." de P3 queda pegado al reloj 3D que dice lo mismo. La línea chica final va en y 1600-1740.
 - Los insertos de celular y tablet tienen fondo plano (navy con franja); la zona de abajo (y > 1700) queda lisa.
 - guion.txt y plan.md conservan los tiempos ESTIMADOS del guionista; los reales son los de arriba.
+
+## Corrección ronda 1 (revision-guion-r1.md = G, revision-sonido-r1.md = S)
+Hecho en dos tandas: la corrida cortada (guardados automáticos después de 0fd6d6eb) y esta. Duración final **45,00 s**
+(P1 20,42 · cartel 20,42-22,16 · cierre 42,19-45,00 = 2,81 s · parte 2 + cierre 22,84 s = 51 %). Los tiempos de la sección
+"Duración y planos" de arriba son los VIEJOS; los reales están en `assets/tiempos3d.js`.
+- G1/G2 (plata ilegible y ambigua) → dos pasos: "La misma rutina / hace 8 meses" (11,93-13,23) y "4 se fueron así / $ 7.600
+  por mes" de 13,23 a 14,78 (1,55 s): sigue sobre la caja dada vuelta (P4) y el arranque de P4m.
+- G3 → la tarjeta "Comentá RUTINA" sube a top 930 y la línea chica a top 1348 (termina ~y 1470).
+- G4/G9 → el panel del turno ya no tiene el contador: "Ya marcaron ejercicios 23 de 23 ✓" / "Les toca cambio 0 ✓" / "Al día
+  23"; "¿Qué me toca?: 0" (verde) es la tarjeta CONT de la parte 1, arriba, con el reloj 19:35 verde al lado.
+- G5 (47,97 s) → 45,00 s sin tocar las pausas obligatorias: se sacó el plano Q2c (el celular de Nacho; "Enviada a Nacho ✓ ·
+  19:02" queda 0,7 s), el editor con un arrastre y un toque, Q3 1,5 s, Q1i 0,94 s, Q2 arranca la voz 0,3 s después del corte,
+  Q4c 0,92 s, rótulos de la plata superpuestos al corte, voces del arranque y de Q1 más juntas. Pausas: antes de "Treinta y
+  cinco." 0,88 s (≥ 0,7) · antes de "Esa la sé de memoria." 0,40 s · antes de "Dale cuatro semanas." 0,30 s.
+- G6 portada → otro fondo limpio (CAM_PORTADA: Graciela preguntando a la izquierda, Mauro con la ficha "Gustavo" sobre la caja
+  FICHAS, cabezas enteras, mano en la ficha). En esta tanda: Graciela con la mano abierta (con el índice solo, en miniatura
+  se podía leer como un gesto grosero). portada.png generada.
+- G7 → fuera el rótulo "Le llega al instante" (y su plano). G8 → "cumplió la semana 4 · hizo 11 de 12 sesiones" (contadas
+  hasta el viernes). G10 → el dedo va por debajo de las tildes (no las tapa). G11 → tres fichas (Gabriel, Gimena, Gustavo),
+  0,34 s cada una, el nombre corrido a la derecha y la mano al costado. G12 → fuera los chips "19:02." y "19:35." (el reloj
+  3D da la hora; en P1/Q1 la da el chip "Lunes, 19:00." y el reloj 3D se oculta). G13 → Q4c abre con el toque en curso:
+  "3 de 5 ✓" 0,78 s + la voz del cierre encima. G14 → cero.mp3 y pizzicato con CC0 1.0; vibra.wav marcado como sin uso.
+  Sin corregir: el link de stinger.wav (no está en ningún fuentes.md del repo; autor y licencia sí) y las licencias del banco
+  de HyperFrames (igual que en todos los reels).
+- G15/S5/S6/S12 voces → retomas: n12 en dos tomas pegadas ("¿Ya?" 12a-d, STT "ya" + 0,22 s + "¿Cuántas van?" 12b-d, sin
+  atempo); m7 en dos tomas (07a-g + 0,2 s + 07b-e, STT "hacé la de Nacho"); m18 retoma 18-mauro-d (3,23 s, ~6,5 síl/s; el STT
+  oye "Comenta rutina", como todas las tomas: el acento de "Comentá" no se puede confirmar sin escuchar). Ninguna se escuchó.
+- S1/S2 → `desde: 0.5` en el cartón y la ficha que se da vuelta. S3 → stinger 0,24 s antes del narrador, con la música
+  cortada ahí. S4 → el tirón: papel desde 0,26 + chasquido de cartón, al techo. S7 → la sentadilla a la par 1,4 s (dos
+  sentadillas, roce de ropa en cada una). S8 → vibración al techo con hp 150 (después se sacó el plano). S9 → el rótulo de
+  P2b entra antes del golpe y su pop 4 dB más abajo; el golpe sin pasabajos de 1800 (2500). S10 → HUECO_K 0,27 → 0,12. S11 →
+  la voz del cierre arranca 0,42 s después de "Dale cuatro semanas.". S13 → Q2 0,92 s (cámara nueva: la tablet entera con
+  la mano de Mauro y la caja BANDAS; antes la cortaba el borde y después la tapaba la cabeza), Q3 1,5 s, Q2c fuera.
+- S14 (atempo 1,2-1,25 en m9, m11, g14, g16): sin cambiar; no se puede escuchar acá y acelerarlas menos alarga el reel.
+- Otros de esta tanda: P1 más abierto (plancha entera), la burbuja muda de la derecha queda chica al costado, burbujas de P2b
+  en casilleros (no se enciman), la tablet con funda verde, TAB2 bajo el brazo de verdad en Q4g, cámara del cierre más baja.
+
+Mezcla final (MEDIR=1 node gen.mjs): -14,0 LUFS, pico verdadero -2,4 dBFS; voz contra resto (ventanas pareadas) mediana +26,8
+LU, mínimo +6,2 LU (14,5 s: el ataque de "Graciela, la tuya…", -29,9 LUFS; en habla plena el mínimo es mayor); tramos sin
+voz: máximo -31,0 LUFS. `check --json`: 0 errores.

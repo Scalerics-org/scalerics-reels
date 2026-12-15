@@ -706,7 +706,7 @@ function poseMauro(t, pa) {
 }
 // ---- Graciela ----
 function poseGraciela(t, pa) {
-  if (VER === "portada") { const p = poseEn(t, [[0, { x: BOX.x - 0.74, z: BOX.z + 0.42, giro: 1.0, ...aC(0.25, 0.0, 0.05), ...CARA.neutra, cejas: { alto: 0.6, ang: 0.3, asim: 0.3 }, boca: { sonrisa: 0.25, abierta: 0.25, ancho: 0.9 }, manoD: [-0.3, 0.0, 0.1], manoI: [0.34, 0.62, 0.3], codoI: [0.9, -0.5, -0.1], dedoI: 1 }]]); p.t = t; return p; }
+  if (VER === "portada") { const p = poseEn(t, [[0, { x: BOX.x - 0.74, z: BOX.z + 0.42, giro: 1.0, ...aC(0.25, 0.0, 0.05), ...CARA.neutra, cejas: { alto: 0.6, ang: 0.3, asim: 0.3 }, boca: { sonrisa: 0.25, abierta: 0.25, ancho: 0.9 }, manoD: [-0.3, 0.0, 0.1], manoI: [0.34, 0.5, 0.3], codoI: [0.9, -0.5, -0.1], dedoI: 0 }]]); p.t = t; return p; }   // (r2) mano abierta: con el índice solo, en miniatura se leía como un gesto grosero
   if (pa === "P1") {
     // le toca el hombro a Mauro (cuadro 0 con el gesto en curso); cuando él se para, lo sigue con la mirada
     const claves = [
@@ -1149,7 +1149,7 @@ function ponerObjetos(t, pa) {
   let k = 0; for (const [i, r] of RELLENO.entries()) { const L = lugarSocio(i, t, pa); if (L && L[3] === "curl" && k < 4) { for (const lado of ["I", "D"]) { const m = MANCS[k++]; if (!m) break; m.visible = true; enManoDe(m, r, lado, V3(0, 0, 0)); m.rotation.set(0, r.raiz.rotation.y + Math.PI / 2, 0); } } }
   for (; k < 4; k++) MANCS[k].visible = false;
   ponerReloj(19, !q ? (t >= T.p3 ? 35 : 0) : t >= T.q3 ? 35 : t >= T.q2 ? 2 : 0);
-  EST.visible = pa !== "P2b" && pa !== "C" && pa !== "Q2"; RELOJ.visible = EST.visible && pa !== "P1" && pa !== "Q1";   // (r1 G12) en P1/Q1 la hora la da el chip
+  EST.visible = pa !== "P2b" && pa !== "C" && pa !== "Q2"; RELOJ.visible = EST.visible && pa !== "P1" && pa !== "Q1" && pa !== "Q4" && pa !== "Q4g";   // (r2) en Q4/Q4g quedaba cortado en el borde   // (r1 G12) en P1/Q1 la hora la da el chip
 }
 
 // =====================================================================================================
@@ -1208,7 +1208,7 @@ function renderAt(tIn) {
     if (pa === "P1") {
       if (t < T.para - 0.05) crono(false);
       if (t < T.g1 - 0.02) muda(MUDAS[0], RELLENO[0], 0, -40, 0);
-      if (t < T.m2 - 0.06) { const [hx, hy] = coronillaPx(RELLENO[1]); ponerGlobo(MUDAS[1], 905, Math.max(470, hy - 110), 0.76, [hx, hy + 4], 0); }   // (r1) la de la derecha queda (chica, al costado de la burbuja de Graciela)
+      if (t < T.g1 - 0.02) { const [hx, hy] = coronillaPx(RELLENO[1]); ponerGlobo(MUDAS[1], 905, Math.max(470, hy - 110), 0.76, [hx, hy + 4], 0); }   // (r1) la de la derecha queda (chica, al costado de la burbuja de Graciela)
       decir("g1", graciela, { minArriba: 420 }); decir("m2", mauro, { minArriba: 420 });
     }
     if (pa === "P2b") {
