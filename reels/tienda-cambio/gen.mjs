@@ -47,7 +47,7 @@ T.p3 = r2(T.p2c + 0.75); T.mi1 = r2(T.p3 + 0.1); T.p3d = r2(T.mi1 + LEN.mi1 + 0.
 T.p4 = r2(T.p3d + 1.4); T.apoya = r2(T.p4 + 0.3);
 T.p4b = r2(T.p4 + 0.5); T.pa4 = r2(T.p4b + 0.1);
 T.p4c = r2(T.pa4 + LEN.pa4 + 0.14); T.w2 = r2(T.p4c + 0.2);       // 0,34
-T.p4i = r2(T.w2 + LEN.w2 + 0.12); T.gira = r2(T.p4i - 0.04);
+T.p4i = r2(T.w2 + LEN.w2 + 0.12); T.gira = r2(T.p4i - 0.16);   // (r2) el giro termina apenas entra el inserto
 T.p4e = r2(T.p4i + 1.05); T.pa5 = r2(T.p4e + 0.16);
 T.p4f = r2(T.pa5 + LEN.pa5 + 0.1); T.w3 = r2(T.p4f + 0.42);
 T.p4g = r2(T.w3 + LEN.w3 + 0.06);
@@ -231,7 +231,7 @@ const T_CAMBIO = 0.42;   // cuándo dice "CAMBIO" dentro de pa10
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 50px; right: 50px; top: 1200px; padding: 14px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 50px; right: 50px; top: 1160px; padding: 14px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 86px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 140px/1.1 "Lexend", sans-serif; letter-spacing: -0.03em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 22px; margin-top: 6px; }
@@ -249,7 +249,7 @@ const T_CAMBIO = 0.42;   // cuándo dice "CAMBIO" dentro de pa10
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 60px; right: 60px; top: 1606px; padding: 12px 22px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 60px; right: 60px; top: 1566px; padding: 12px 22px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 40px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; }
     P .b { margin-top: 6px; font: 800 60px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Tu tienda online, con el ticket<br>de cambio en cada regalo</div><div class="b">scalerics.com</div></div>`,

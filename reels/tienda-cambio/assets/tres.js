@@ -15,7 +15,7 @@
 //            azul 3 → 2) · "¿El código, Walter?" / "Me voy al Chuy." · "Comentá CAMBIO"
 import * as THREE from "./vendor/three/three.module.js";
 import { RoundedBoxGeometry } from "./vendor/three/RoundedBoxGeometry.js";
-import { crearPersonaje, ELENCO, DEFECTO, PIEL, PELO, MARCA, CARA, BRAZOS, saludo, FACEPALM, pegarACamara, crearCelular, crearTablet, crearReloj, crearBolsa } from "./personajes.js";
+import { crearPersonaje, ELENCO, DEFECTO, PIEL, PELO, MARCA, CARA, BRAZOS, saludo, pegarACamara, crearCelular, crearTablet, crearReloj, crearBolsa } from "./personajes.js";
 import { T, DUR, P1, P2, ENV, LEN, LIMPIO, VER as VERM } from "./tiempos3d.js";
 await Promise.all([...["500", "600", "700", "800", "900"].map((w) => document.fonts.load(w + ' 60px "Lexend"')), document.fonts.load('700 60px "Caveat"')]);
 
@@ -835,14 +835,14 @@ const ENTRA_G = [1.42, -2.3], ENTRA_W = [1.7, 0.95], SALE_W = [1.44, -2.9];
 // plano, Catmull-Rom continua. Los null (insertos) se arman en renderAt.
 const dirC = (P, ang, d) => [P.x + Math.sin(ang) * d, P.z + Math.cos(ang) * d];   // un punto a d metros de P hacia el ángulo ang (0 = +z)
 const CAM_GEN = (k) => [0.28, lerp(2.5, 2.46, k), lerp(4.45, 4.3, k), 0.3, 1.46, -0.8, 55];   // (r1) más baja y más cerca: los personajes más grandes, menos piso
-const CAM_P4G = (k) => [-0.25, 1.85, lerp(3.4, 3.25, k), 0.45, 1.4, -1.4, 48];   // (r2) más bajo y del lado de Paola: Mica, Paola y la fila asomada, sin techo vacío
+const CAM_P4G = (k) => [0.25, 2.2, lerp(2.15, 2.0, k), 0.4, 1.4, -1.8, 38];   // (r2) por arriba del hombro de Walter: Mica al centro y la fila asomada en la puerta   // (r2) más bajo y del lado de Paola: Mica, Paola y la fila asomada, sin techo vacío
 const CAM_GEN2 = (k) => [0.3, lerp(1.8, 1.76, k), lerp(3.4, 3.25, k), 0.3, 1.18, -0.9, 52];   // (r2) Q2: el local sin fila, más bajo y más cerca (menos piso)
 const CAM_DOS2 = (k) => [0.1, 1.95, lerp(4.0, 3.85, k), 0.12, 1.22, -0.4, 44];   // (r2) Q2c: desde más arriba, Mica por encima de las cajas
 const camA = (P, ang, d, y, my, fov) => (k) => { const [x, z] = dirC(P, ang, d * (1 - 0.05 * k)); return [x, y, z, P.x, my, P.z, fov]; };
 const CAM_PAO = camA(PA, 0.93, 2.45, 1.56, 1.42, 40);        // Paola desde el lado del cliente (3/4)
-const CAM_GRA = camA(CL, -1.2, 2.45, 1.56, 1.42, 40);   // (r2) más de frente: los dos ojos y la boca adentro de la cara
+const CAM_GRA = camA(CL, -1.2, 2.45, 1.72, 1.42, 40);   // (r2) más de frente: los dos ojos y la boca adentro de la cara
 const CAM_PAO_ALTA = camA(PA, 0.85, 2.5, 1.72, 1.42, 40);   // (r2) más de frente   // Q2d: por arriba de las cajas del mostrador (la boca de Paola libre)       // el cliente desde el lado de Paola (3/4)
-const CAM_GRA2 = (k) => { const [x, z] = dirC(CL, -1.2, lerp(2.3, 2.0, k)); return [x, 1.56, z, CL.x, 1.45, CL.z, 38]; };
+const CAM_GRA2 = (k) => { const [x, z] = dirC(CL, -1.2, lerp(2.3, 2.0, k)); return [x, 1.72, z, CL.x, 1.45, CL.z, 38]; };   // (r2) más alta: el moño de la caja queda debajo de la boca
 const CAM_DOS = (k) => [0.1, 1.58, lerp(4.5, 4.35, k), 0.12, 1.26, 0.1, 44];
 const CAM_WAL = camA(CL, -1.15, 2.5, 1.58, 1.5, 30);   // (r2) más de frente
 const CAM_PAOCU = camA(PA, 0.85, 2.5, 1.58, 1.5, 30);
@@ -1022,8 +1022,8 @@ function poseMica(t, pa) {
     if (t >= T.p4 && t < T.p4g) { mirarA(pr, cabezaDe(CL)); pr.cejas = { alto: 0.55, ang: 0.35, asim: 0.3 }; }
     if (t >= T.p4g) {
       const u = eio(sg(t, T.p4g + 0.08, T.p4g + 0.32));
-      pr.facepalm = u; pr.inclina = lerp(0.04, 0.16, u); pr.cabeza = { giro: 0, asiente: lerp(0.1, 0.45, u), ladea: 0 };   // (r2) facepalm (antes: la frente en la planilla, se leía como el brazo atravesando la cara)
-      pr.manoD = pr.manoD.map((v, k) => lerp(v, FACEPALM.manoD[k], u)); pr.codoD = FACEPALM.codoD; pr.dedoD = 0; pr.ojos = { abiertos: lerp(1, 0.25, u), x: 0, y: -0.4, feliz: 0 }; pr.cejas = { alto: 0.5, ang: 0.7 };
+      pr.inclina = lerp(0.04, 0.14, u); pr.cabeza = { giro: 0, asiente: lerp(0.1, 0.6, u), ladea: lerp(0, 0.12, u) };   // (r2) la cabeza cae sobre la planilla, los ojos cerrados (antes la tabla subía a la frente y el brazo cruzaba la cara)
+      pr.ojos = { abiertos: lerp(1, 0.08, u), x: 0, y: -0.4, feliz: 0 }; pr.cejas = { alto: 0.5, ang: 0.7 };
     }
     return pr;
   }
@@ -1295,7 +1295,7 @@ function renderAt(tIn) {
     const c = V3(ETQ_C.x + 0.02, ETQ_C.y, ETQ_C.z + WB.h / 2);
     const dd = d * (1.06 - 0.06 * k), an = 0.3;   // un poco desde arriba: detrás de la caja queda la tapa del mostrador, no la gente
     camera.up.set(0, 1, 0); camera.position.set(c.x, c.y + Math.sin(an) * dd, c.z + Math.cos(an) * dd); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(c.x, c.y - 0.012, c.z);
-    walter.raiz.visible = mica.raiz.visible = tabla.visible = false; paola.cabeza.visible = false;   // (r1) se ven las manos de Paola girando la caja
+    walter.raiz.visible = mica.raiz.visible = tabla.visible = paola.raiz.visible = false;   // (r2) sin las manos de Paola: en el inserto se veían dedos sueltos
   }
   if (pa === "Q1t") inserto(ticket, TK_H, T.q1t, T.q1i, 0.56, 0.0, V3(0, 0, 1), 0.002);
   if (pa === "Q1i") { inserto(celG, CEL_H, T.q1i, T.q2, 0.8, 0.03); graciela.raiz.visible = false; }

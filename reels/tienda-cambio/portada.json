@@ -1,7 +1,7 @@
 {
  "t": 1.0,
  "chica": "26 de diciembre.",
- "grande": "¿Tenés el ticket?",
+ "grande": "¿Tenés el ticket?",
  "sello": "TIENDAS ONLINE",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
@@ -12,5 +12,6 @@
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "sello_top": "312px",
  "separacion": 34,
- "nota": "fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 1.0 renders/prev/por → portada-src/fondo-limpio.png (la fila de cambios hasta la puerta, Graciela con la caja verde en el mostrador, Paola y Mica; el cartel CAMBIOS); después node gen.mjs normal. La portada (node herramientas/portada.mjs tienda-cambio, desde la raíz, con el candado) queda para después del render."
+ "nota": "fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 1.0 renders/prev/por → portada-src/fondo-limpio.png (la fila de cambios hasta la puerta, Graciela con la caja verde en el mostrador, Paola y Mica; el cartel CAMBIOS); después node gen.mjs normal. La portada (node herramientas/portada.mjs tienda-cambio, desde la raíz, con el candado) queda para después del render. (r2) \"¿Tenés el\" en un renglón (espacio duro) y \"ticket?\" abajo: el \"¿\" ya no cae sobre la \"E\" de \"EL\"; el título más bajo no tapa la cara de Paola.",
+ "escala_grande": 0.72
 }
