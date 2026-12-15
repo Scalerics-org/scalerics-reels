@@ -1,0 +1,1 @@
+function dedo(x, cx, cy, k = 1) { x.save(); x.globalAlpha = 0.35 * k; x.fillStyle = "#0b1220"; x.beginPath(); x.arc(cx, cy, 52, 0, 7); x.fill(); x.globalAlpha = 0.8 * k; x.strokeStyle = "#efeee5"; x.lineWidth = 7; x.beginPath(); x.arc(cx, cy, 52 + 22 * (1 - k), 0, 7); x.stroke(); x.restore(); }
