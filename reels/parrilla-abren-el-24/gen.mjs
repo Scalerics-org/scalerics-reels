@@ -27,30 +27,30 @@ const LEN = Object.fromEntries([...VOCES, "nar"].map((v) => [v, durWav(`assets/v
 const PALN = JSON.parse(fs.readFileSync("assets/voice/palabras-nar.json", "utf8"));
 const PAL14 = JSON.parse(fs.readFileSync("assets/voice/palabras-v14.json", "utf8"));
 // v01: dónde arranca cada respuesta (medido en la envolvente: "Sí." · "Hasta las diez." · "Sí." · "Mil cuatrocientos.")
-const W01 = [0.08, 0.5, 1.42, 1.87];
+const W01 = [0.08, 0.48, 1.33, 1.75];
 const W10 = [0.33, 0.85];   // v10: "Sí." · "Hasta las..."
 const T = {};
 // ---- parte 1 ----
 // P1 · cuadro 0, sábado 21:30: Raúl en la parrilla (pinza y tenedor con un chorizo), el celular de pie en el mostrador;
 // las preguntas entran de a una (la primera ya está en el cuadro 0) · P1b plano medio: Raúl le contesta al aire, cada
 // respuesta vuela al celular, rebota y cae
-T.burb = [0, 0.42, 0.84, 1.26];
-T.p1b = 1.34; T.v01 = 1.42; T.resp = W01.map((w) => r2(T.v01 + w));
+T.burb = [0, 0.32, 0.64, 0.96];
+T.p1b = 1.0; T.v01 = 1.05; T.resp = W01.map((w) => r2(T.v01 + w));
 // P2 · Fabián con cuatro platos: "Raúl, no te escucha." / "Contestale vos." · P2b contraplano: "¿Con qué mano?"
-T.p2 = r2(T.v01 + LEN.v01 + 0.12); T.vib2 = r2(T.p2 + 0.1); T.v02 = r2(T.p2 + 0.32); T.v03 = r2(T.v02 + LEN.v02 + 0.1);
+T.p2 = r2(T.v01 + LEN.v01 + 0.08); T.vib2 = r2(T.p2 + 0.1); T.v02 = r2(T.p2 + 0.25); T.v03 = r2(T.v02 + LEN.v02 + 0.06);
 T.p2b = r2(T.v03 + LEN.v03 + 0.04); T.v04 = r2(T.p2b + 0.1);
 // P3 · montaje mudo: el celular, el contador 9 → 23 → 47, las burbujas que se apagan
-T.p3 = r2(T.v04 + LEN.v04 + 0.28); T.c23 = r2(T.p3 + 0.12); T.c47 = r2(T.p3 + 0.72); T.gris = [0.22, 0.5, 0.82].map((d) => r2(T.p3 + d));
+T.p3 = r2(T.v04 + LEN.v04 + 0.18); T.c23 = r2(T.p3 + 0.1); T.c47 = r2(T.p3 + 0.55); T.gris = [0.15, 0.38, 0.62].map((d) => r2(T.p3 + d));
 // P4 · domingo 1:40: el salón vacío y Raúl con el celular · P4i el celular: "¡Sí, abrimos el 24! ¿Te guardo?", las
 // respuestas en cascada, la nota de voz de Walter · P4c la pizarra con 3 renglones (la pausa) · P4d "Ahora, nada." y los
 // rótulos rojos
-T.p4 = r2(T.p3 + 1.2); T.p4i = r2(T.p4 + 0.5); T.envia = r2(T.p4i + 0.22); T.respuestas = [0.48, 0.7, 0.92, 1.14].map((d) => r2(T.p4i + d)); T.mas7 = r2(T.p4i + 1.32);
-T.nota = r2(T.p4i + 1.5); T.v05 = r2(T.nota + 0.08);
+T.p4 = r2(T.p3 + 0.85); T.p4i = r2(T.p4 + 0.32); T.envia = r2(T.p4i + 0.2); T.respuestas = [0.38, 0.54, 0.7, 0.86].map((d) => r2(T.p4i + d)); T.mas7 = r2(T.p4i + 1.0);
+T.nota = r2(T.p4i + 1.15); T.v05 = r2(T.nota + 0.06);
 T.p4j = r2(T.v05 + 1.3); T.p4c = r2(T.v05 + LEN.v05 + 0.05); T.p4d = r2(T.p4c + 0.72); T.v06 = r2(T.p4d + 0.1);
-T.rotV1 = r2(T.v06 + LEN.v06 + 0.08); T.rotV2 = r2(T.rotV1 + 0.38);
+T.rotV1 = r2(T.v06 + LEN.v06 + 0.06); T.rotV2 = r2(T.rotV1 + 0.3);
 // P5 · remate del remate: "¿Abren el 31?" en el mostrador / "Sí." (al aire) / "No te escucha."
-T.p5 = r2(T.rotV2 + 0.7); T.vib31 = r2(T.p5 + 0.12); T.v07 = r2(T.p5 + 0.5); T.v08 = r2(T.v07 + LEN.v07 + 0.28);
-const P1 = r2(T.v08 + LEN.v08 + 0.32);   // termina la parte 1 (arranca el cartel)
+T.p5 = r2(T.rotV2 + 0.45); T.vib31 = r2(T.p5 + 0.12); T.v07 = r2(T.p5 + 0.5); T.v08 = r2(T.v07 + LEN.v07 + 0.45);
+const P1 = r2(T.v08 + LEN.v08 + 0.25);   // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + Math.max(2.25, LEN.nar + 0.04));
 T.mas = r2(PALN[4].start);   // "más" en el audio del cartel
 // ---- parte 2 ----
@@ -59,18 +59,18 @@ T.mas = r2(PALN[4].start);   // "más" en el audio del cartel
 T.q1 = P2; T.qb = [0.12, 0.42, 0.85, 1.15].map((d) => r2(P2 + d)); T.rotQ1 = r2(P2 + 0.6);
 T.q1b = r2(P2 + 1.75); T.v10 = r2(T.q1b - 0.22); T.corta = r2(T.v10 + W10[1] + 0.55); T.v11 = r2(T.v10 + LEN.v10 + 0.08); T.v12 = r2(T.v11 + LEN.v11 + 0.1);
 // Q2 · inserto: el chat de Walter con el agente: el encargo para 12 con hora y cantidad
-T.q2 = r2(T.v12 + LEN.v12 + 0.22); T.c2 = [0.12, 0.62, 1.75, 2.15].map((d) => r2(T.q2 + d)); T.rotQ2 = r2(T.q2 + 0.4);
+T.q2 = r2(T.v12 + LEN.v12 + 0.22); T.c2 = [0, 0.5, 1.6, 2.0].map((d) => r2(T.q2 + d)); T.escribiendo = r2(T.q2 + 0.12); T.rotQ2 = r2(T.q2 + 0.4);
 // Q3 · inserto: la tablet "Encargos · jueves 24": las franjas se llenan (3 → 38), el asado a pedir, "Para vos, Raúl"
 T.q3 = r2(T.q2 + 3.5); T.filas = [0.18, 0.42, 0.66, 0.9].map((d) => r2(T.q3 + d)); T.cuentaQ3 = [r2(T.q3 + 0.15), r2(T.q3 + 1.15)];
 T.kg = r2(T.q3 + 1.3); T.paravos = r2(T.q3 + 1.75); T.rotQ3 = r2(T.q3 + 2.0);
 // Q4 · domingo 1:40, el encuadre de P4: Fabián borra los renglones y escribe "38"; el MISMO audio de Walter · Q4b
 // primer plano: "Tu asado." y los rótulos verdes; "¿Abren el 31?" se contesta solo
-T.q4 = r2(T.q3 + 3.6); T.borra = [r2(T.q4 + 0.1), r2(T.q4 + 0.5)]; T.escribe = [r2(T.q4 + 0.55), r2(T.q4 + 1.25)];
+T.q4 = r2(T.q3 + 3.8); T.borra = [r2(T.q4 + 0.1), r2(T.q4 + 0.5)]; T.escribe = [r2(T.q4 + 0.55), r2(T.q4 + 1.25)];
 T.nota2 = r2(T.q4 + 0.7); T.v05_b = r2(T.nota2 + 0.08);
-T.q4b = r2(T.v05_b + 1.5); T.v13 = r2(T.v05_b + LEN.v05 + 0.17);
-T.rotQ4a = r2(T.v13 + LEN.v13 + 0.05); T.rotQ4b = r2(T.rotQ4a + 0.38); T.q31 = r2(T.rotQ4b + 0.55); T.q31r = r2(T.q31 + 0.32);
+T.q4b = r2(T.v05_b + 1.5); T.v13 = r2(T.v05_b + LEN.v05 + 0.75);   // (r1) la pausa antes de "Tu asado."
+T.rotQ4a = r2(T.v13 + LEN.v13 + 0.05); T.rotQ4b = r2(T.rotQ4a + 0.38);
 // C · Raúl a cámara: "Comentá FIESTAS…" · la tarjeta entra con la palabra
-T.c = r2(T.q31r + 0.85); T.v14 = r2(T.c + 0.1); T.palabra = r2(T.v14 + PAL14[1].start - 0.02);
+T.c = r2(T.rotQ4b + 0.75); T.v14 = r2(T.c + 0.1); T.palabra = r2(T.v14 + PAL14[1].start - 0.02);
 const DUR = Math.ceil((Math.ceil((T.v14 + LEN.v14 + 0.15) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
 T.cierre = r2(DUR - 1.45);
 
@@ -290,15 +290,15 @@ const paso = (t, k = 0, techo = -46) => s(`sfx/paso-${k % 5}.wav`, t, 0, { techo
 // el sábado: el salón lleno, el fuego, el chisporroteo de la carne; la cama: el pizzicato, que se va antes de cada remate
 // y se corta seco en el stinger. Domingo 1:40: el salón vacío (solo el fuego bajo y los grillos de la calle).
 const VACIO1 = T.p4;
-amb("sfx/salon.wav", 0, VACIO1 + 0.05, -38, { fi: 0.02, fin: 0.2, lp: 5000 });
-amb("sfx/chisporroteo.wav", 0, VACIO1 + 0.05, -40, { fi: 0.02, fin: 0.2 });
+amb("sfx/salon.wav", 0, VACIO1 + 0.7, -38, { fi: 0.02, fin: 0.8, lp: 5000 });   // (r1) se va de a poco, no de golpe
+amb("sfx/chisporroteo.wav", 0, VACIO1 + 0.5, -40, { fi: 0.02, fin: 0.6 });
 amb("sfx/fuego.wav", 0, P1 + 0.05, -47, { fi: 0.02 });
-amb("sfx/grillos.wav", VACIO1, P1 + 0.05, -50, { fi: 0.15, fin: 0.2 });
+amb("sfx/grillos.wav", VACIO1 - 0.2, P1 + 0.05, -48, { fi: 0.6, fin: 0.2 });
 s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.p4c - 0.1), fin: 0.3, techo: -36 });
 s("bgm/pizzicato.wav", T.rotV1 - 0.1, 0, { desde: 9, dur: r2(P1 - T.rotV1 + 0.1), fi: 0.2, fin: 0.1, techo: -38 });
 // P1 · las preguntas: vibra + pop cada una; las respuestas de Raúl: pop al salir y golpecito al rebotar en el celular
-T.burb.forEach((t, i) => { if (i) { vibra(t - 0.08, -42); pop(t, -41); } });
-vibra(0.02, -44);
+T.burb.forEach((t, i) => { if (i) { vibra(t - 0.08, -45); pop(t, -45); } });
+vibra(0.02, -46); pop(0.04, -48);
 voz("v01", T.v01, -1);
 T.resp.forEach((t) => { pop(t + 0.02, -45); s("sfx/k-plastico.wav", t + 0.3, 0, { techo: -43, dur: 0.25, fin: 0.05 }); });
 pinza(T.v01 + 0.9, -44); chis(T.v01 + 1.0, -41, 1.0);
@@ -312,8 +312,8 @@ s("sfx/k-plato-001.wav", T.v04 - 0.05, 0, { techo: -44, dur: 0.4, fin: 0.1 });
 voz("v04", T.v04, -1);
 // P3 · el celular: vibra en cada salto del contador; las burbujas grises
 whoosh(T.p3 - 0.04, -46); tic(T.p3 + 0.02, -42);
-vibra(T.c23 - 0.05, -40); tic(T.c23, -44, 2);
-vibra(T.c47 - 0.05, -38); tic(T.c47, -43, 0);
+vibra(T.c23 - 0.05, -43); tic(T.c23, -46, 2); s("sfx/notification.mp3", T.c23 + 0.02, 0, { techo: -47, dur: 0.3, fin: 0.1 });
+vibra(T.c47 - 0.05, -42); tic(T.c47, -45, 0); s("sfx/notification.mp3", T.c47 + 0.02, 0, { techo: -46, dur: 0.3, fin: 0.1 });
 T.gris.forEach((t, i) => pop(t, -44 - (i % 2)));
 // P4 · el salón vacío; el inserto: tecleo, enviar, las respuestas (notificación apagada), la nota de voz; la pizarra (la
 // pausa, sin música); "Ahora, nada."; los rótulos rojos
@@ -348,26 +348,31 @@ s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0
 amb("sfx/salon.wav", P2, VACIO2, -38, { desde: 12, fi: 0.15, fin: 0.3, lp: 5000 });
 amb("sfx/chisporroteo.wav", P2, VACIO2, -42, { desde: 2 });
 amb("sfx/fuego.wav", P2, DUR, -47, { desde: 10 });
-amb("sfx/grillos.wav", VACIO2, T.c, -51, { desde: 3, fi: 0.15, fin: 0.25 });
+amb("sfx/grillos.wav", VACIO2, T.c, -48, { desde: 3, fi: 0.15, fin: 0.25 });
 amb("sfx/chisporroteo.wav", T.c, DUR, -44, { desde: 5, fi: 0.15 });
 // Q1 · las preguntas (vibra + pop) y cada respuesta del agente (ding suave); "Sí. Hasta las..."; "Ya le contestó."; "Me ganó de mano."
-T.qb.forEach((t, i) => (i % 2 ? s("sfx/cero.mp3", t, 0, { techo: -47 }) : (vibra(t - 0.06, -46), pop(t, -45))));
+T.qb.forEach((t, i) => (i % 2 ? s("sfx/cero.mp3", t, 0, { techo: -43 }) : (vibra(t - 0.06, -45), pop(t, -44))));
 pop(T.rotQ1, -45);
 whoosh(T.q1b - 0.04, -49);
 voz("v10", T.v10, -1);
 s("sfx/k-cloth_1.wav", T.corta, 0, { techo: -46, dur: 0.3, fin: 0.1 });
+s("sfx/k-plato-001.wav", T.v11 - 0.12, 0, { techo: -43, dur: 0.4, fin: 0.1 });
 voz("v11", T.v11, -1);
 voz("v12", T.v12, -1);
 // Q2 · el chat de Walter: pop por mensaje, ding en el ✓
 whoosh(T.q2 - 0.04, -45);
-T.c2.forEach((t, i) => (i === 3 ? s("sfx/cero.mp3", t + 0.02, 0, { techo: -38, forzar: true }) : pop(t, -42)));
+T.c2.forEach((t, i) => (i === 3 ? s("sfx/cero.mp3", t + 0.02, 0, { techo: -42, forzar: true }) : pop(t + 0.02, -43)));
+[0, 0.1, 0.2, 0.31].forEach((d, i) => tecla(T.escribiendo + d, -50 - (i % 2)));
+[0, 0.1, 0.21].forEach((d, i) => tecla(T.c2[2] - 0.4 + d, -50 - (i % 2)));   // Walter escribe "A las 20:00"
+// (r1) la cama arriba en la demo sin voz (Q2-Q3): una capa propia, sin duck
+s("bgm/pizzicato.wav", T.q2 - 0.2, 0, { desde: 6, dur: r2(T.q4 - T.q2 + 0.2), fi: 0.3, fin: 0.4, techo: -46, sinDuck: true });
 pop(T.rotQ2, -42);
 // Q3 · la tablet: tic por franja, el asado a pedir, la tarjeta "Para vos"
 whoosh(T.q3 - 0.04, -45);
-T.filas.forEach((t, i) => tic(t, -44, i));
-for (let i = 0; i < 10; i++) tic(T.cuentaQ3[0] + i * 0.1, -52, i);
+T.filas.forEach((t, i) => tic(t, -47, i));
+for (let i = 0; i < 10; i++) tic(T.cuentaQ3[0] + i * 0.1, -50, i);
 ding(T.kg + 0.03, -41);
-noti(T.paravos, -42);
+noti(T.paravos, -45);
 pop(T.rotQ3, -42);
 // Q4 · el chip; el trapo, la tiza; el MISMO audio de Walter (su nota de voz); "Tu asado."; los rótulos; "¿Abren el 31?" y la respuesta sola
 tic(T.q4 + 0.02, -42); whoosh(T.q4 - 0.04, -46);
@@ -378,7 +383,6 @@ voz("v05", T.v05_b, -1);
 whoosh(T.q4b - 0.04, -49);
 voz("v13", T.v13, -1);
 pop(T.rotQ4a, -40); pop(T.rotQ4b, -41);
-vibra(T.q31 - 0.06, -44); pop(T.q31, -44); s("sfx/cero.mp3", T.q31r, 0, { techo: -44 });
 // C · whoosh al plano de Raúl, pop en FIESTAS, la línea chica
 whoosh(T.c - 0.06, -44);
 voz("v14", T.v14, -1);
@@ -386,7 +390,8 @@ pop(T.palabra + 0.02, -39);
 pop(T.cierre + 0.05, -44);
 // en los tramos sin voz (la escalada muda, la demo de la interfaz) los SFX hasta el techo
 for (const x of S) { const [f, t0, , o] = x; if (o.voz || o.loop || f.startsWith("bgm/")) continue;
-  if (en(t0, T.p3, T.p4) || en(t0, T.q2, T.q4)) o.techo = Math.min(TECHO - 2.5, o.techo ?? TECHO); }   // (r1) sin subir: la mezcla entera de esos tramos pasaba -31
+  if (en(t0, T.p3, T.p4)) o.techo = Math.min(TECHO - 4.5, o.techo ?? TECHO);   // (r1) muchos efectos juntos en 0,5 s: cada uno más abajo para que la suma no pase -31
+  if (en(t0, T.q2, T.q4)) o.techo = Math.min(TECHO - 2.2, o.techo ?? TECHO); }
 
 // (r2) la cama arriba en la demo sin voz de Q2 (un tramo propio, sin duck)
 // la cama +6 dB (con su duck)
@@ -439,6 +444,7 @@ function mezcla(lista, salida, dur) {
   args.push("-filter_complex", filtros.join(";"), "-map", "[m]", "-ar", "48000", "-c:a", "pcm_f32le", salida);
   execFileSync("ffmpeg", args, { maxBuffer: 1e8 });
 }
+if (process.env.DEBUGT) { const [a, b] = process.env.DEBUGT.split(",").map(Number); for (const x of S) { const d = x[3].dur ?? 99; if (x[1] <= b && x[1] + d >= a) console.log(x[0], x[1], x[3].techo, ganancia(x)); } process.exit(0); }
 if (!process.env.SINAUDIO) {
   fs.mkdirSync("assets/audio", { recursive: true });
   mezcla(S, "assets/audio/mezcla-cruda.wav", DUR);

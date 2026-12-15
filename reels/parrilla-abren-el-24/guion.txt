@@ -10,7 +10,7 @@ RAUL: Contestale vos.
 [contraplano: Fabián levanta apenas los brazos con los cuatro platos]
 FABIAN: ¿Con qué mano?
 [8,2-10,0 · P3 · montaje mudo, tres golpes · el celular vibrando en primer plano, el contador sube 9 → 23 → 47 · burbujas que se apagan en gris: "¿Hola?" · "¿Están?" · "Bueno, gracias igual" · chip "Sábado, 23:50." · humo]
-[10,0-15,0 · P4 · chip "Domingo, 1:40." · el salón vacío, sillas arriba de las mesas, la mitad de las lámparas apagadas · Raúl sentado en el mostrador, por fin con el celular en las dos manos; atrás la pizarra de tiza "ENCARGOS 24/12" con solo 3 renglones · inserto del celular: Raúl escribe "¡Sí, abrimos el 24! ¿Te guardo?" y lo manda · las respuestas caen en cascada (rojo apagado): "Ya encargué, gracias" · "Gracias, ya está" · "Ya encargué en otro lado" · "Ya encargué, igual gracias" ·entra una nota de voz de Walter, "Walter · 1:41"]
+[10,0-15,0 · P4 · chip "Domingo, 1:40." · el salón vacío, sillas arriba de las mesas, la mitad de las lámparas apagadas · Raúl sentado en el mostrador, por fin con el celular en las dos manos; atrás la pizarra de tiza "ENCARGOS 24/12" con solo 3 renglones · inserto del celular: Raúl escribe "¡Sí, abrimos el 24! ¿Te guardo?" y lo manda · las respuestas caen en cascada (rojo apagado): "Ya encargué, gracias" · "Gracias, ya está" · "Ya encargué en otro lado" · "Ya encargué, igual gracias" · chip "+ 6 más: ya encargué" (con Walter son 11) · entra una nota de voz de Walter, "Walter · 1:41"]
 WALTER: Raúl, ya encargué. ¿Y vos qué hacés el veinticuatro?
 [pausa · Raúl levanta la vista a la pizarra con 3 renglones · primer plano de Raúl, seco]
 RAUL: Ahora, nada.
@@ -35,6 +35,6 @@ RAUL: Me ganó de mano.
 WALTER: Raúl, ya encargué. ¿Y vos qué hacés el veinticuatro?
 [Raúl mira la tablet llena, media sonrisa]
 RAUL: Tu asado.
-[rótulos verdes, de a uno: "Encargos del 24: 38 ✓" · "38 × $ 4.200 = $ 159.600" · el celular vibra "¿Abren el 31?" y se contesta solo en el acto: "Sí: el 31 de 11 a 20, para llevar. ¿Te anoto?" · Raúl ni lo mira]
+[rótulos verdes, de a uno: "Encargos del 24: 38 ✓" · "38 × $ 4.200 = $ 159.600"]
 [cierre · 38,5-42,0 · Raúl a cámara detrás de la parrilla, la pinza en la mano, el celular contestando solo atrás · tarjeta debajo de la cara desde "Comentá": "Comentá" / "FIESTAS" (en el recuadro verde de selección) / "y te mando cómo funciona para tu parrilla" · el último 1,5 s, abajo, chico: "Un agente de IA que contesta y toma los encargos por vos" / "scalerics.com" en verde]
 RAUL: Comentá FIESTAS y te mando cómo funciona para tu parrilla.

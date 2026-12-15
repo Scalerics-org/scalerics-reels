@@ -13,7 +13,7 @@ no se presenta como dato ni porcentaje: es lo que le pasa a Raúl ese sábado.
   `reels/parrilla-para-llevar`). No se cita como precio de mercado.
 - **Sin contestar: 4 → 9 → 23 → 47** (sábado de 21:30 a 23:50).
 - **Encargo promedio del 24: $ 4.200** (3 kg de asado para una familia). **Encargos anotados en la pizarra: 3.**
-  **Los que encargaron en otro lado: 11 → 11 × $ 4.200 = $ 46.200** (las 11 respuestas "ya encargué" del domingo 1:40).
+  **Los que encargaron en otro lado: 11 → 11 × $ 4.200 = $ 46.200** (las 11 respuestas "ya encargué" del domingo 1:40: Marcelo, Ana, Rosa, Diego, "+ 6 más" y Walter).
 - **Walter, 12 personas:** 5 kg de asado + 12 chorizos = 5 × 1.400 + 12 × 300 = **$ 10.600**, retira a las 20:00.
 - Parte 2: **Encargos: 3 → 38**; **38 × $ 4.200 = $ 159.600** (con el mismo promedio de la parte 1; el de Walter está
   adentro y es más grande que el promedio, se redondea con el promedio a propósito para no sumar a mano en pantalla);
