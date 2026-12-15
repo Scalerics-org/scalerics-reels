@@ -83,3 +83,8 @@ el plano de Lucas y la tarjeta entra con el corte a Adriana, C 41,95).
   daban "renovado/renovarlo"). a8 = 14-a con atempo 1,08 sin comprimir (3,59 s; STT "Comenta certificado…").
 - Mezcla: la cola del whoosh-cinematic (5,5 s) del cartel tapaba la voz del narrador al abrir la parte 2 → dur 1,6 con
   fundido; whoosh de la parte 2 y notificación del aviso más bajos. Voz-resto mínimo +13,7 LU, máximo sin voz -31,2.
+
+## Revisión final (ronda 3, 15-12)
+- La tarjeta "Comentá CERTIFICADO" vuelve a entrar con "Comentá" (41,14) sobre el plano de Lucas: le tapa solo el pecho.
+- Panel "Vencen pronto": Gustavo ya figura "Renovó Lucas ✓" al abrir; por renovar 3 → 0 (tres pasos).
+- El elástico de la carpeta va al borde (no tapa la O de GUSTAVO). La tarjeta del callback dice 0:04, como el chat.

@@ -297,7 +297,7 @@ const papeles = [];
   const tapaT = lienzo(512, 680, (x, w, h) => { x.fillStyle = "#c9a46a"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; rr(x, 70, 120, w - 140, 170, 18); x.strokeStyle = "#16243d"; x.lineWidth = 8; x.strokeRect(70, 120, w - 140, 170); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "GUSTAVO", 900, 110, w - 180); x.fillText("GUSTAVO", w / 2, 210); });
   const tapa = mesh(new THREE.BoxGeometry(CWD, 0.005, CHD), [carton, carton, new THREE.MeshStandardMaterial({ map: tapaT, roughness: 0.85 }), carton, carton, carton], CWD / 2, 0, 0); tapaCarp.add(tapa);
   // el elástico verde
-  const elas = caja(0.012, 0.03, CHD + 0.004, M.gd, CWD - 0.05, 0.0, 0, 0.004); tapaCarp.add(elas);
+  const elas = caja(0.01, 0.03, CHD + 0.004, M.gd, CWD - 0.012, 0.0, 0, 0.004); tapaCarp.add(elas);   // (revisión final) al borde: no tapa la O de GUSTAVO
   sombras(carpeta);
 }
 function ponerCarpeta(t) {
@@ -543,7 +543,7 @@ const VENCEN = [["Limpiezas Gustavo", "BPS", "Lucas"], ["Ferretería Fernández"
 function dibujarPanelV(x, w, h, { pend, hechas }) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 236); x.fillStyle = "#5ce611"; x.fillRect(0, 236, w, 10);
-  x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 66); x.fillText("Vencen este mes", XL, 74);
+  x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 66); x.fillText("Vencen pronto", XL, 74);
   x.font = F(800, 52); x.fillStyle = "#b9c3d3"; x.fillText("Por renovar:", XL, 172);
   const wC = x.measureText("Por renovar: ").width; x.font = F(900, 96); x.fillStyle = pend ? "#e08a7e" : "#5ce611"; x.fillText(String(pend), XL + wC, 166);
   const y0 = 270, fh = 222;
@@ -569,7 +569,7 @@ function dibujarMon(t) {
   if (t >= T.p2 && t < T.p2b + 0.6) { modo = "buscar"; args = { letras: Math.round(11 * sg(t, T.tip0, T.tip1)), res: t < T.res ? 0 : Math.min(5, 1 + Math.floor((t - T.res) / 0.07)) }; }
   else if (t >= T.p3 && t < P1) modo = "pdf";
   else if (t >= T.q2 && t < T.q2b) { modo = "legajo"; args = { filas: Math.min(4, Math.floor(sg(t, T.q2 + 0.35, T.q2 + 0.95) * 4.999)), enviar: false }; }
-  else if (t >= T.q2b && t < T.q3) { modo = "panel"; const h = [0, 1, 2, 3].filter((i) => t >= T.f0 + i * T.fpaso).length; args = { pend: 4 - h, hechas: h }; }   // (r1) de a uno, con quién lo renovó
+  else if (t >= T.q2b && t < T.q3) { modo = "panel"; const h = 1 + [0, 1, 2].filter((i) => t >= T.f0 + i * T.fpaso).length; args = { pend: 4 - h, hechas: h }; }   // (r1) de a uno, con quién lo renovó · (revisión final) Gustavo ya renovado al abrir: 3 → 0
   else if (t >= T.q3 && t < T.c) { modo = "legajo"; args = { filas: 4, enviar: t >= T.envia, cur: t >= T.q3m && t < T.envia + 0.4 ? Math.round(sg(t, T.q3m + 0.25, T.envia - 0.08) * 20) / 20 : -1 }; }
   const clave = `${modo}|${JSON.stringify(args)}`; if (clave === claveMon) return; claveMon = clave;
   const { x } = pantMon.userData;
@@ -864,7 +864,7 @@ const GL = {
 const AUD = {
   g1: crearAudio(AVATAR.gustavo, "Gustavo · audio", ["Adri, hoy cobro lo", "de la licitación.", "¿Me mandás el", "[certificado] del BPS?"], "0:04", 64),
   g2: crearAudio(AVATAR.gustavo, "Gustavo · audio", ["¡Dale, Adri!", "Ya estoy en", "la [ventanilla.]"], "0:02", 70),
-  g1c: crearAudio(AVATAR.gustavo, "Gustavo · audio", ["¿Me mandás el", "[certificado] del BPS?"], "0:02", 76),
+  g1c: crearAudio(AVATAR.gustavo, "Gustavo · audio", ["¿Me mandás el", "[certificado] del BPS?"], "0:04", 76),
   g3: crearAudio(AVATAR.gustavo, "Gustavo · audio", ["¡[Cobré], Adri!", "¿Cómo hiciste?"], "0:02", 76),
 };
 const ROT = {

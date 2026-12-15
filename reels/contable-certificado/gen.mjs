@@ -233,7 +233,7 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
 }
 // C · "Comentá HONORARIOS" + "y te mando cómo funciona para tu estudio", debajo de la cara de Adriana
 {
-  const id = "s10-palabra", ini = r2(T.c), dur = r2(DUR - ini + 0.1);   // r3: entra sobre "Comentá" (antes 0,5 s tarde, en DUR - 3,0)
+  const id = "s10-palabra", ini = r2(T.a8 - 0.02), dur = r2(DUR - ini + 0.1);   // (r3 de la revisión final) entra con "Comentá" sobre el plano de Lucas (le tapa solo el pecho)
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
@@ -354,7 +354,7 @@ wh(T.q2 - 0.05, -50);
 for (let i = 0; i < 4; i++) tick(T.q2 + 0.35 + (i * 0.6) / 4, -51);
 pop(T.q2 + 0.42, -51);
 wh(T.q2b - 0.05, -51);
-for (let i = 0; i < 4; i++) { tick(T.f0 + i * T.fpaso, -54); s("sfx/ping.mp3", T.f0 + i * T.fpaso + 0.02, 0, { techo: -55 }); }
+for (let i = 0; i < 3; i++) { tick(T.f0 + i * T.fpaso, -54); s("sfx/ping.mp3", T.f0 + i * T.fpaso + 0.02, 0, { techo: -55 }); }
 // Q3 · el mismo encuadre del cuadro 0 y el mismo audio · "Ya te lo mandé." · el PDF sale (click + whoosh agudo + pop)
 wh(T.q3 - 0.05, -46); vibra(T.q3 + 0.02, -42); noti(T.q3 + 0.06, -45);
 voz("g1c", T.g1b, 1.5);
@@ -373,7 +373,7 @@ voz("l3", T.l3, -1);
 // C · el cierre: la tarjeta (pop en CERTIFICADO), la línea chica
 wh(T.c - 0.06, -48);
 voz("a8", T.a8, -1);
-pop(T.c + 0.0, -44); pop(T.cierre + 0.05, -46);   // (r1) el pop cae cuando aparece CERTIFICADO (con la tarjeta)
+pop(T.a8 + 0.0, -44); pop(T.cierre + 0.05, -46);   // (r1) el pop cae cuando aparece CERTIFICADO (con la tarjeta)
 
 // (r1) un pop chico por burbuja de diálogo
 for (const k of ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "l3"]) pop(T[k] - 0.04, -49);
