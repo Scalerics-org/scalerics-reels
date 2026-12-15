@@ -1,0 +1,14 @@
+{
+ "t": 6.6,
+ "chica": "Sábado, 21:30.",
+ "grande": "¿Abren el 24?",
+ "sello": "PARRILLAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "Fondo limpio: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs 6.6 renders/prev/por && cp renders/prev/por/t-006.60-0.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs (CAM_PORTADA = el plano de dos de P2: Raúl en la parrilla, Fabián con los cuatro platos y el celular en el atril)"
+}

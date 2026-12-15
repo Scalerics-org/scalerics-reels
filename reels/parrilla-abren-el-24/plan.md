@@ -1,168 +1,117 @@
-# parrilla-abren-el-24 · plan · RESTAURANTES Y PARRILLAS, dolor + solución (3D real), ~43 s
+# parrilla-abren-el-24 · plan plano por plano · RESTAURANTES Y PARRILLAS, dolor + solución (3D real), ~42 s
 
-**De qué trata.** Miércoles 23 de diciembre, 12:30, la parrilla de Raúl a pleno. En el mostrador, el celular vibra y se
-corre solo con las notificaciones apiladas: "¿Abren el 24?" · "¿Hasta qué hora?" · "¿Hacen para llevar?" · "¿Tienen
-lugar para 8?". Fabián: **"Raúl, te escriben."** / **"Tengo las manos en el asado."** / **"Preguntan si abren el
-veinticuatro."** / **"Les contesto a la noche."**. Montaje mudo de la tarde: la torre de notificaciones sube (sin
-contestar: 62) y Raúl nunca tiene una mano libre. 23:40, salón cerrado, sillas arriba: Raúl con un solo dedo contesta
-"Sí. ¿A qué hora?" a la mesa de 8 y le responden al instante: **"Reservaron en otro lado."**; "Sí." al encargo para
-llevar: **"Encargaron en otro lado."** / Fabián: **"¿Y los otros sesenta?"** / **"Felices fiestas."**. Vibra: nota de voz
-del Gallego, la parrilla de la esquina: **"Raúl, ¿me prestás carbón para mañana? Se me llenó todo."** / pausa / Raúl
-escribe "No." en un segundo / Fabián: **"A ese le contestaste rápido."** (mesa de 8 para el 24: $ 12.000; 3 encargos de
-Nochebuena: $ 5.700). Cartel **"Un agente de IA más tarde…"**. Parte 2: el mismo miércoles 12:30, el celular vibra y se
-prende verde solo: **"Raúl, te escriben."** / **"Contesta él."**; el chat contesta los horarios de fiestas (lo de la
-pizarra vuela al celular), reserva la mesa de 8 y toma el encargo para la noche del 24; panel del jueves 24 (mesas 14 de
-14, 38 encargos, 62 chats contestados): **"¿Y los otros sesenta?"** / **"Contestados."**; jueves 24, 13:00, salón lleno, la
-mesa de 8 sentada; "Para vos, Raúl": la nota del Gallego: **"Raúl, ¿cómo hacés para contestar a todos?"** / Raúl, con
-las dos manos en el asado: **"Le contesto a la noche."**. Cierre: Raúl a cámara, **"Comentá FIESTAS…"**.
+**De qué trata.** Sábado 12 de diciembre, 21:30, la parrilla de Raúl llena. Raúl, con la pinza en una mano y un chorizo
+pinchado en el tenedor en la otra, no puede tocar el celular apoyado en el borde de ladrillo de la parrilla, que vibra
+sin parar: "¿Abren el 24?", "¿Hasta qué hora?", "¿Hacen para llevar?", "¿Cuánto el kilo de asado?". Les contesta EN VOZ
+ALTA, en fila: **"Sí. Hasta las diez. Sí. Mil cuatrocientos."** Fabián, con cuatro platos: **"Raúl, no te escucha."** /
+**"Contestale vos."** / **"¿Con qué mano?"**. A las 23:50 son 47 sin contestar. Domingo 1:40, el salón vacío: Raúl
+contesta todo de una ("¡Sí, abrimos el 24! ¿Te guardo?") y le llueven "ya encargué"; nota de voz de Walter: **"Raúl, ya
+encargué. ¿Y vos qué hacés el 24?"** / pausa / la pizarra de ENCARGOS con 3 renglones / **"Ahora, nada."** (11 × $ 4.200
+= $ 46.200 que encargaron en otro lado). Remate del remate: "¿Abren el 31?" / **"Sí."** (al aire) / **"No te
+escucha."**. Cartel **"Un agente de IA más tarde…"**. Parte 2 (más de la mitad): el mismo sábado, el agente contesta cada
+pregunta al instante con los datos reales (horario de fiestas, para llevar, precio del kilo); Raúl arranca **"Sí. Hasta
+las…"** / **"Ya le contestó."** / **"Me ganó de mano."**; el chat de Walter: encargo de 12 con hora y cantidad
+confirmado; la tablet "Encargos · 24 de diciembre" se llena (3 → 38) y aparte la tarjeta "Para vos, Raúl" (el lechón
+entero); domingo 1:40, el MISMO audio de Walter: **"Tu asado."** Cierre: Raúl a cámara, **"Comentá FIESTAS y te mando
+cómo funciona para tu parrilla."**
 
-- **Producto: agente de IA** (atiende el WhatsApp de la parrilla al instante y a cualquier hora con los horarios de
-  fiestas, el menú para llevar y los lugares reales; reserva mesas; toma encargos; le pasa al dueño la conversación
-  cuando es para él). Se dice **"agente de IA"**, nunca "bot" ni "chatbot". Se nombra en el cartel ("Un agente de IA más
-  tarde…", nunca "Scalerics"), en el encabezado del chat ("Parrilla Raúl · agente de IA"), en la línea chica final y en
-  `descripcion.txt`. Sin nombre de app de mensajería en pantalla: chat genérico, sin logo ni colores de ninguna app.
-- **Estructura:** parte 1 19,2 s (P1 6,2 + P2 1,6 + P3 5,2 + P4 6,2) + cartel 2,2 s + parte 2 18,2 s + cierre 3,4 s =
-  43,0 s. **Parte 2 + cierre = 21,6 s (50,2 %).** Si las tomas alargan la parte 1, se recorta primero P2 (montaje mudo,
-  mínimo 1,2 s) y después "Tengo las manos en el asado." pasa a gesto (Raúl levanta las dos manos ocupadas, burbuja muda);
-  nunca la pausa antes del "No." ni "A ese le contestaste rápido.". Si la parte 2 queda corta, Q3 se estira (el encargo
-  para la noche es lo que más vende).
-- **Nadie queda mal parado:** Raúl no contesta porque tiene las dos manos en el fuego, no por dejado; contesta todo, tarde,
-  con un dedo y lentes. Los clientes tienen razón (preguntaron y nadie les dijo nada) y se despiden con "¡Felices
-  fiestas!". El Gallego es un colega simpático, no un villano: se llenó y pide carbón, y en la parte 2 pregunta el
-  secreto. El chiste es contra el celular de la semana de fiestas, no contra nadie.
-- Proyecto 3D con `gen.mjs` + `assets/tres.js` + `assets/personajes.js` copiados de `reels/parrilla-para-llevar` (el
-  último de la parrilla, mismo set: brasas, brasero, campana, mostrador, pizarra, puerta con campanita, lámparas, mesas,
-  `crearTira`, `crearCelular`, tablet). **Sacar** el teléfono de pared, las servilletas, las bandejas MARTÍNEZ, la
-  pantalla de pedidos y la fila de la puerta. **Agregar** el adorno de fiestas sobrio (ver "Objetos nuevos").
+- **Producto: agente de IA** en el WhatsApp e Instagram de la parrilla (chat genérico): contesta al instante con el
+  **horario de fiestas** (24 de 11 a 22, 31 de 11 a 20, solo para llevar), **menú y precios**, sugiere cantidades, **toma
+  el encargo con hora de retiro y cantidad**, lo deja en el **panel de encargos** por hora y **le pasa al dueño solo lo
+  que es para él** (lechón entero, fuera de menú). Se dice "agente de IA" en el cartel, en el encabezado del chat
+  ("Parrilla Raúl · agente de IA"), en la línea chica final y en `descripcion.txt`. Nunca bot ni chatbot. El cartel nunca
+  dice "Scalerics".
+- **Estructura:** parte 1 **17,6 s** + cartel **2,4 s** + parte 2 **18,5 s** + cierre **3,5 s** = **~42,0 s**. Parte 2 +
+  cierre = 22,0 s (52 %). Si las tomas estiran la parte 1, recortar primero P3 (montaje mudo, mínimo 1,4 s) y la cascada
+  de "ya encargué" de P4; nunca la pausa antes de "Ahora, nada." (≥ 0,5 s) ni la de antes de "No te escucha." de P5.
+  Medir que el cartel arranque antes de los 18 s y que parte 2 + cierre duren ≥ 21 s. Si se pasa de 45 s, sale el
+  "¿Abren el 31?" mudo del final de Q4.
+- **Base técnica:** proyecto 3D con `gen.mjs` + `assets/tres.js` + `assets/personajes.js` copiados de
+  `reels/parrilla-fin-de-ano` (el último set de NOCHE de la parrilla: brasas, brasero, campana, mostrador, pizarra de
+  tiza, puerta con campanita, lámparas, mesas con mantel a cuadros, comensales, sillas, `crearCelInserto`, `crearGlobo`,
+  `crearRotulo`, `crearGuia`, tablet). Sacar la mesa larga de 30 y el cajón de asado de fin-de-ano. Personajes:
+  `ELENCO.raul`, `ELENCO.fabian`; Walter (`ELENCO.walter`) no aparece en cuerpo, solo nota de voz y nombre en el chat.
+- **Nadie queda mal parado:** Raúl trabaja (no deja en visto por vago: no tiene manos) y contesta a todos apenas puede;
+  Walter es cariñoso y pregunta por las fiestas de Raúl; Fabián lo banca. El chiste es contra la situación: el celular no
+  escucha y diciembre no espera. La otra parrilla no se nombra ni se muestra.
+- **Sin marcas:** "Parrilla Raúl" inventado, chat genérico (burbujas crema/navy, nada del verde de ninguna app), celular
+  y tablet sin logo, sifones y botellas sin etiqueta.
 
-## Voces
-Raúl **Iapetus** · Fabián **Achird** (los de siempre en la serie de la parrilla) · el Gallego **Algieba** (nuevo; dueño de
-parrilla uruguayo de ~50, canchero y amistoso, solo por nota de voz: pasarlo por un filtro de nota de audio, highpass
-200 Hz + lowpass 5000 Hz y un poco de compresión, para que se entienda que sale del celular; fallback Charon) · cartel
-**Rasalgethi**: se reusa `reels/resto-reservas/assets/voice/narrador.wav` ("Un agente de IA más tarde."), no hace falta
-toma nueva.
+## Voces (Gemini TTS; tonos en `partes/lineas.tsv`, generar con `TOMAS="a b c" bash partes/reintentar.sh`)
+Raúl **Iapetus** · Fabián **Achird** · Walter **Umbriel** (los de siempre en la serie) · cartel **Rasalgethi**: audio
+REUSADO de `reels/abren-hoy-completo/assets/voice/narrador.wav` ("Un agente de IA más tarde", como resto-reservas); el
+`09-narrador.txt` queda solo por si hace falta regenerarlo.
 
 | archivo · texto | quién | ~dur | uso |
 |---|---|---|---|
-| 01-fabian · "Raúl, te escriben." | Fabián | 1,0 s | P1 y Q1 (el mismo audio) |
-| 02-raul · "Tengo las manos en el asado." | Raúl | 1,5 s | P1 (sin darse vuelta, levanta la pinza y la tira) |
-| 03-fabian · "Preguntan si abren el veinticuatro." | Fabián | 1,7 s | P1 (leyendo el celular que frenó con un plato) |
-| 04-raul · "Les contesto a la noche." | Raúl | 1,3 s | P1 (seco, dando vuelta la tira) |
-| 05-raul · "Reservaron en otro lado." | Raúl | 1,3 s | P3 (leyendo, plano, sin chiste en la voz) |
-| 06-raul · "Encargaron en otro lado." | Raúl | 1,3 s | P3 (igual, un poco más bajo) |
-| 07-fabian · "¿Y los otros sesenta?" | Fabián | 1,1 s | P3 y Q4 (el mismo audio) |
-| 08-raul · "Felices fiestas." | Raúl | 0,9 s | P3 (leyendo, resignado: es lo que le escriben todos) |
-| 09-gallego · "Raúl, ¿me prestás carbón para mañana? Se me llenó todo." | Gallego | 3,0 s | P4, el remate (nota de voz) |
-| 10-fabian · "A ese le contestaste rápido." | Fabián | 1,4 s | P4, remate del remate |
-| narrador.wav (reuso) · "Un agente de IA más tarde." | narrador | 2,1 s | cartel |
-| 11-raul · "Contesta él." | Raúl | 0,8 s | Q1 (señala el celular con la pinza, media sonrisa) |
-| 12-raul · "Contestados." | Raúl | 0,8 s | Q4 (tranquilo, sin mirar) |
-| 13-gallego · "Raúl, ¿cómo hacés para contestar a todos?" | Gallego | 2,2 s | Q5 (nota de voz, curioso, medio envidioso) |
-| 14-raul · "Le contesto a la noche." | Raúl | 1,3 s | Q5 (callback de 04, ahora con media sonrisa) |
-| 15-raul · "Comentá fiestas y te mando cómo funciona para tu parrilla." | Raúl | 3,0 s | cierre |
+| 01-raul · "Sí. Hasta las diez. Sí. Mil cuatrocientos." | Raúl | 2,6 s | P1 (cada respuesta en su burbuja) |
+| 02-fabian · "Raúl, no te escucha." | Fabián | 1,1 s | P2 |
+| 03-raul · "Contestale vos." | Raúl | 0,8 s | P2 |
+| 04-fabian · "¿Con qué mano?" | Fabián | 0,8 s | P2 |
+| 05-walter · "Raúl, ya encargué. ¿Y vos qué hacés el veinticuatro?" | Walter | 2,6 s | P4 y Q4 (el MISMO audio) |
+| 06-raul · "Ahora, nada." | Raúl | 0,9 s | P4, el remate |
+| 07-raul · "Sí." | Raúl | 0,4 s | P5 |
+| 08-fabian · "No te escucha." | Fabián | 0,8 s | P5, remate del remate |
+| 09-narrador · "Un agente de IA más tarde." | narrador | 2,4 s | cartel (reusado) |
+| 10-raul · "Sí. Hasta las..." | Raúl | 0,9 s | Q1 (se corta seco) |
+| 11-fabian · "Ya le contestó." | Fabián | 0,8 s | Q1 |
+| 12-raul · "Me ganó de mano." | Raúl | 0,9 s | Q1 |
+| 13-raul · "Tu asado." | Raúl | 0,6 s | Q4 |
+| 14-raul · "Comentá fiestas y te mando cómo funciona para tu parrilla." | Raúl | 3,0 s | cierre (FIESTAS en mayúsculas en pantalla) |
 
-Ojo con el STT: "veinticuatro" (puede salir "24": aceptarlo), "contesto" (no "contestó"), "Gallego" no se dice, "carbón",
-"contestaste", "contestados", "FIESTAS" (generar en minúscula, como la 17 de parrilla-fin-de-ano; acento fuerte en
-co-men-TÁ). Si 14-raul sale igual que 04-raul en el tono, regenerar con más sonrisa: es el mismo texto con otro sentido.
-NO se reusa 04 en Q5: 04 dice "Les" (a los clientes), 14 dice "Le" (al Gallego).
+Subtítulos: en pantalla los números van en cifras ("24", "$ 1.400") aunque la voz diga "veinticuatro". Ojo STT: "Comentá"
+(acento), "mano" y "nada"; si "Mil cuatrocientos" sale corrido, aceptarlo (las burbujas lo dicen igual).
 
-## Personajes
-- **Raúl = `ELENCO.raul`** (camisa navy, delantal crema, pinza). Parte 1: en la parrilla con las DOS manos ocupadas todo
-  el tiempo (pinza + tira, cuchillo + tabla, bandeja de chorizos), de 3/4 o de espaldas; P3 sentado en una mesa del salón
-  cerrado, el delantal colgado en la silla, lentes de leer en la punta de la nariz (accesorio nuevo, sencillo: dos aros
-  navy finos de 6-8 px de trazo), un solo dedo índice sobre el celular. Parte 2: tranquilo, media sonrisa, sigue con las
-  dos manos en el asado (el punto es que NO las suelta).
-- **Fabián = `ELENCO.fabian`** (chaleco navy). P1 con platos, frena el celular con el borde de un plato antes de que se
-  caiga del mostrador; P3 sube sillas a las mesas; Q1 con platos, mira el celular que se prende solo; Q4 con la tablet.
-- **El Gallego:** NO aparece en cuerpo: solo su voz y su chat (avatar redondo con la inicial "G" en crema sobre navy,
-  nombre "Gallego · Parrilla de la esquina"). Así no se suma un personaje 3D.
-- **Extras:** la mesa de 8 de Q5 (familia en ropa de verano, uno con gorro de Papá Noel genérico SIN logo; usar
-  `crearComensal` y variantes de Héctor, Jimena, Mariana, Nélida; NO Walter, Susana, Pérez ni Leandro), y el salón lleno
-  de fondo.
+## Paleta y set (para "Hechos")
+La parrilla de noche de la serie (paredes navy claro `#16243d`, madera oscura `#3b2a20`, manteles crema `#efeee5` a
+cuadros navy, lámparas de chapa navy con luz crema, brasas `#d9772f` apagado como único naranja). Lo nuevo: **el
+celular apoyado de pie contra el borde de ladrillo de la parrilla** (protagonista, con el humo pasando adelante), **las
+burbujas de chat 3D** encima (crema las de los clientes, navy con "agente de IA" las del agente, crema con borde navy y
+cola hacia Raúl las que dice él en voz alta), **el contador "Sin contestar"** (rojo apagado en la parte 1, verde en 0 en
+la parte 2), **la pizarra de tiza "ENCARGOS 24/12"**, la **tablet de encargos** y el salón de madrugada con sillas
+arriba y la mitad de las lámparas apagadas. Fondo de chips y rótulos navy `#0b1220`.
 
-## Planos, objetos e insertos por beat
-| beat | cámara | 3D | capa plana |
-|---|---|---|---|
-| **P1** 0-6,2 | Plano medio desde el salón, a la altura del mostrador: el celular en primer plano (≥ 25 % del ancho) vibrando y corriéndose hacia el borde; detrás Raúl en la parrilla con el humo, a la izquierda la pizarra; Fabián entra por la derecha con platos. Push-in corto al celular en "Preguntan si abren el veinticuatro." y vuelta a Raúl en "Les contesto a la noche.". Cuadro 0 con todo en escena y la primera notificación ya arriba del celular. | **Celular** (`crearCelular`) boca arriba que vibra (sacudida de alta frecuencia y avance de ~1 cm por vibración, función pura del tiempo) y frena contra el plato de Fabián. **Torre de notificaciones** saliendo del celular: tarjetitas 3D crema apiladas (RoundedBox finas con canvas de texto). Parrilla con **brasas**, **tiras** y **chorizos**. **Pizarra** de tiza: "FIESTAS · 24 y 31: 11 a 15 · PARA LLEVAR hasta las 20". | "PARRILLAS" 130 px + chip "Miércoles 23, 12:30." desde el cuadro 0. Las 4 notificaciones, legibles (≥ 40 px), con pop: "¿Abren el 24?" · "¿Hasta qué hora?" · "¿Hacen para llevar?" · "¿Tienen lugar para 8?". Burbujas de Fabián y Raúl. |
-| **P2** 6,2-7,8 | Montaje mudo, el mismo encuadre con saltos de luz (sol de la tarde → luz de lámparas): chips "15:00." · "18:00." · "20:00."; la torre de notificaciones crece hasta salir de cuadro por arriba; Raúl siempre con las dos manos ocupadas (corta, carga una bandeja, raspa la parrilla). | Torre que crece (de 4 a ~20 tarjetas visibles, el resto se sale por arriba). | Rótulo rojo apagado: "Sin contestar: 62". |
-| **P3** 7,8-13,0 | Chip "Miércoles 23, 23:40.". General del salón cerrado: sillas arriba de las mesas, una sola lámpara prendida sobre la mesa de Raúl (fondo navy claro, NO negro: compresión). Push-in a Raúl con lentes y un dedo; inserto del celular (≥ 60 %) para cada chat; contraplano de Fabián subiendo una silla. | Celular, lentes, sillas arriba, parrilla con brasas apagándose. | Inserto chat 1: "¿Tienen lugar para 8 el 24? · 12:41" → Raúl: "Sí. ¿A qué hora? · 23:41" → al instante: "Gracias, ya reservamos en otro lado. ¡Felices fiestas! · 23:41". Chat 2: "¿Hacen para llevar para la noche del 24? · 13:05" → "Sí. · 23:42" → "Ya encargamos en otro lado. ¡Felices fiestas! · 23:42". Burbujas de Raúl y Fabián. |
-| **P4** 13,0-19,2 | Vibra: primer plano del celular con la nota de voz entrando (onda que se mueve); plano medio de Raúl escuchando; pausa (0,6 s) con la cara seca; inserto: el dedo escribe "No." y "Enviado ✓✓ · 23:43" en un segundo; contraplano de Fabián con la silla en el aire. | Celular, el dedo. | Chat del Gallego: avatar "G", "Gallego · Parrilla de la esquina", nota de voz 0:03 con la transcripción en la burbuja: "Raúl, ¿me prestás carbón para mañana? Se me llenó todo." → "No." (verde). Después del remate, nunca encima, rótulos rojo apagado de a uno: "Mesa de 8 para el 24: se fue · $ 12.000" · "Encargos de Nochebuena: 3 se fueron · $ 5.700". Stinger. |
-| **Cartel** 19,2-21,4 | - | - | Time card verde con manchas y burbujas: "Un agente de IA" / "más tarde…" (el de resto-reservas). |
-| **Q1** 21,4-23,8 | El encuadre del cuadro 0 (callback visible): el celular vibra, pero NO se corre: la pantalla se prende verde y las notificaciones se convierten en tildes; Fabián con los platos lo mira; Raúl, sin soltar nada, señala con la pinza. | Celular con la pantalla verde que late; la torre NO crece: cada tarjeta que sale se da vuelta y muestra un ✓ verde y baja. | Chip "Miércoles 23, 12:30.". Burbujas. |
-| **Q2** 23,8-27,2 | Push-in a la pizarra y travelling hasta el celular: lo escrito con tiza se despega en líneas y vuela a la pantalla. Inserto del chat (≥ 65 %). Sin voz. | Pizarra, líneas de tiza que vuelan (planos con textura de tiza). | Encabezado "Parrilla Raúl · agente de IA". "¿Abren el 24? · 12:31" → "¡Hola! El 24 y el 31 abrimos de 11 a 15. Para llevar, retirás hasta las 20. El 25 y el 1, cerrado. ¿Querés reservar o encargar? · 12:31". Rótulo: "Contesta al instante, con tus horarios de fiestas". |
-| **Q3** 27,2-31,4 | Inserto del chat, dos conversaciones seguidas (whoosh de una a otra); corte corto de 0,8 s a Raúl que da vuelta la tira, con las dos manos, tranquilo. Sin voz. | Celular. | Chat 1: "¿Tienen lugar para 8 el 24?" → "Para 8 me queda una mesa a las 12:30. ¿La querés?" → "¡Sí!" → "Listo ✓ Jueves 24 · 12:30 · 8 personas". Chat 2: "¿Hacen para llevar para la noche?" → "Sí: asado $ 800 · vacío $ 850 · chorizo $ 300. ¿Qué te anoto?" → "2 asado y 1 vacío" → "Anotado ✓ Retirás el 24 a las 19:00 · $ 2.450". Rótulo: "Reserva y toma encargos con tu menú y tus lugares". |
-| **Q4** 31,4-34,4 | Fabián con la tablet de Raúl junto al mostrador; push-in a la tablet (≥ 70 %). | Tablet (la de resto-reservas / parrilla-para-llevar). | Panel "Jueves 24": "Mesas: 14 de 14 ✓" · "Encargos para la noche: 38 · $ 72.200" · "Chats contestados: 62 ✓" · "Para vos, Raúl: 1". Burbujas: Fabián "¿Y los otros sesenta?" / Raúl "Contestados.". |
-| **Q5** 34,4-39,6 | Chip "Jueves 24, 13:00.". General del salón lleno: la mesa de 8 en primer plano con la tira y la provoleta, uno con gorro rojo de fiestas; Raúl en la parrilla con las dos manos ocupadas; el celular en el mostrador muestra la tarjeta "Para vos, Raúl"; plano medio de Raúl escuchando la nota; media sonrisa. | Mesa de 8 con comida, celular, parrilla llena. | Rótulo verde: "Mesa de 8 · $ 12.000 ✓". Tarjeta del agente: "Para vos, Raúl · Gallego · nota de voz" con la transcripción "Raúl, ¿cómo hacés para contestar a todos?". Burbuja de Raúl. |
-| **Cierre** 39,6-43,0 | Raúl a cámara, plano medio, la parrilla y la pizarra atrás, la pinza en la mano. | Pinza. | Tarjeta "Comentá" / "FIESTAS" (recuadro verde) / "y te mando cómo funciona para tu parrilla" desde "Comentá" · el último 1,5 s, abajo, chico: "Un agente de IA que contesta por tu parrilla: horarios, reservas y encargos" / "scalerics.com" en verde. |
+## Plano por plano (segundos objetivo; el constructor los ajusta a las tomas)
 
-## Objetos nuevos (específicos, que no se confundan con otra cosa)
-- **El celular que vibra y se corre:** boca arriba en el mostrador de madera, la pantalla prendida con la notificación de
-  arriba; con cada vibración salta un poco y avanza hacia el borde (ruido con semilla, nunca azar libre). Se frena contra
-  el plato de Fabián justo en el borde. ¿Se confunde? No: es el celular del local en diciembre.
-- **Torre de notificaciones:** tarjetitas crema con borde redondeado y texto navy (canvas Lexend ≥ 40 px), que salen del
-  celular y se apilan hacia arriba, cada una un poco torcida. En la parte 2 las mismas tarjetas se dan vuelta y muestran
-  el ✓ verde: el mismo objeto hace otra cosa (8c).
-- **Pizarra de fiestas:** la pizarra de tiza de la serie, con "FIESTAS" arriba y "24 y 31: 11 a 15 · PARA LLEVAR hasta
-  las 20" en letra de tiza (Caveat, ≥ 56 px en el cuadro). En la parte 2 las líneas se despegan y vuelan al celular.
-- **Adorno de fiestas sobrio:** una guirnalda de luces cálidas sobre la campana y una estrella de cartón verde `#5ce611`
-  arriba de la pizarra. Nada de Papá Noel 3D ni pinos de colores fuera de la marca. El gorro rojo de la mesa de 8 es el
-  único rojo de "fiesta" (rojo apagado, sin logo).
-- **Lentes de leer de Raúl** (P3, 23:40): dos aros finos navy en la punta de la nariz. Detalle que vende el "ahora sí,
-  con tiempo".
-- **Salón cerrado:** sillas patas arriba sobre las mesas (grilla fija), una lámpara colgante prendida, el resto en penumbra
-  azul (navy claro `#16243d`, nunca negro liso).
-- Se reutiliza sin tocar: set de la parrilla, brasero, campana, mostrador, pizarra, puerta con campanita, lámparas, mesas,
-  `crearTira`, `crearCelular`, `crearGlobo`, `crearRotulo`, `crearGuia`, `crearTarjeta`, la tablet, el cartel verde.
+### Parte 1 · el problema (0,0-17,6)
+| plano | t | qué se ve (objetos 3D) | cámara | audio |
+|---|---|---|---|---|
+| P1a | 0,0-2,4 | **Cuadro 0:** "PARRILLAS" gigante arriba + chip "Sábado 12, 21:30.". La parrilla a pleno (tiras de asado, 6 chorizos, provoleta, brasas, humo en planos), Raúl detrás con la pinza (der.) y un chorizo pinchado en el tenedor (izq.), comensales desenfocados al fondo. En el borde de ladrillo, el **celular de pie** (≥ 25 % del alto) con la burbuja "¿Abren el 24?" ya en pantalla; contador "Sin contestar: 1". | general 3/4 desde el salón, a la altura del mostrador, push-in lento hacia el celular | salón, chisporroteo, vibra |
+| P1b | 2,4-4,6 | Pop de 3 burbujas (cada 0,4 s) sobre el celular: "¿Hasta qué hora?", "¿Hacen para llevar?", "¿Cuánto el kilo de asado?" (contador 4). Raúl, mirando la carne, contesta: cada respuesta ("Sí." · "Hasta las 22." · "Sí." · "$ 1.400.") sale de su boca en una burbuja crema chica que vuela al celular, **rebota en la pantalla y cae al humo** (pop + golpecito). | plano medio de Raúl con el celular en primer plano a la izquierda (≥ 40 % del cuadro entre los dos) | 01-raul, pop ×4, vibra |
+| P2a | 4,6-6,4 | Fabián entra por la derecha con **cuatro platos** (dos por brazo, con tira y papas). El celular vibra: contador 9. | plano de dos, Raúl y Fabián, celular entre ellos | 02-fabian, 03-raul |
+| P2b | 6,4-8,2 | Contraplano: Fabián levanta un poco los brazos con los platos, cara obvia. | plano medio de Fabián desde atrás de la parrilla (humo en primer plano) | 04-fabian |
+| P3 | 8,2-10,0 | Montaje mudo de tres golpes: el celular en primer plano vibrando, contador 9 → 23 → 47 (cada número con pop); burbujas que entran y se apagan en gris: "¿Hola?", "¿Están?", "Bueno, gracias igual"; chip "Sábado, 23:50.". | primer plano del celular, tres empujes cortos de cámara | vibra ×3, tick del contador |
+| P4a | 10,0-11,8 | Chip "Domingo, 1:40.". El salón vacío, **sillas arriba** de las mesas, la mitad de las lámparas apagadas, brasas casi apagadas. Raúl sentado en un banco del mostrador con el celular en las dos manos; atrás la **pizarra "ENCARGOS 24/12"** con 3 renglones de tiza. Inserto del celular (≥ 60 %): escribe "¡Sí, abrimos el 24! ¿Te guardo?" → enviar; caen 4 respuestas en cascada, rojo apagado: "Ya encargué, gracias" · "Gracias, ya está" · "Ya encargué en otro lado" · "Ya encargué, igual gracias". | general del salón vacío → corte (o grúa) al inserto | tecleo, whoosh enviar, pop ×4 |
+| P4b | 11,8-15,0 | Entra la nota de voz "Walter · 1:41" (onda verde que avanza) mientras se oye; pausa; Raúl levanta la vista a la pizarra de 3 renglones; primer plano de Raúl. Después: rótulos rojo apagado, de a uno: "Encargos del 24: 3" · "Encargaron en otro lado: 11 × $ 4.200 = $ 46.200". | inserto → plano de la pizarra por encima del hombro → primer plano de Raúl (push-in corto en la pausa) | 05-walter, silencio, 06-raul, golpe grave suave en cada rótulo |
+| P5 | 15,0-17,6 | Remate del remate: Fabián baja sillas al fondo. El celular, en el mostrador, vibra: burbuja "¿Abren el 31?". Raúl, sin tocarlo: "Sí." (su burbuja rebota otra vez en la pantalla). Fabián, sin mirar, con una silla en la mano. | plano de dos desde la punta del mostrador, celular en primer plano | vibra, 07-raul, 08-fabian, stinger |
 
-## Interfaz: reglas
-- Chats genéricos (sin logo, sin el verde de ninguna app de mensajería: fondo crema, burbujas blancas y navy, la del
-  agente con borde verde de marca). Textos ≥ 36 px en el cuadro final, horas y montos en mono.
-- Rojo apagado `#c7655b` SOLO para el problema ("Sin contestar: 62", "se fue", "$ 12.000", "$ 5.700"); verde `#5ce611`
-  para lo resuelto (✓, "Listo", "Anotado", "14 de 14", "62 ✓", FIESTAS).
-- Cada rótulo ≥ 1,2 s en pantalla, uno por vez, sin pisar burbujas ni caras.
-- **Coherencia de datos:** horarios de Raúl: 24 y 31 de 11 a 15, para llevar retiro hasta las 20, 25 y 1 cerrado. Precios
-  de la serie: asado $ 800 · vacío $ 850 · chorizo $ 300 · provoleta $ 450 · cubierto de salón $ 1.500 por persona. Mesa
-  de 8 = 8 × $ 1.500 = $ 12.000. Encargo "2 asado y 1 vacío" = $ 2.450. Encargos perdidos en P4: 3 × $ 1.900 (ticket de
-  para llevar de la serie) = $ 5.700. Panel Q4: 38 encargos × $ 1.900 = $ 72.200; "Chats contestados: 62 ✓" (los mismos 62
-  que en P2 quedaban sin contestar) + "Para vos, Raúl: 1" (el del Gallego). "¿Y los otros sesenta?": de 62 sin
-  contestar, Raúl contestó 2 en P3.
-- Fechas: 2026, miércoles 23 y jueves 24 de diciembre (verificado con `date`).
+### Cartel (17,6-20,0)
+Time card de siempre (fondo verde de marca con manchas y burbujas, letras que rebotan): **"Un agente de IA" / "más
+tarde…"**. Entrada girando desde el último cuadro de P5, salida con iris al primer cuadro de Q1. Audio reusado.
 
-## SFX (de `assets/sfx`; techo -31 LUFS por efecto, voz ≥ 6 LU arriba)
-- P1: `fuego` y `chisporroteo` de fondo, `salon` bajo, **`vibra`** en cada vibración (es el ritmo de la escena: una por
-  notificación), `k-tick-1` por tarjeta que se apila, `k-plastico` cuando el celular choca con el plato, `pop` (título,
-  burbujas).
-- P2: `whoosh` corto por salto de hora, `vibra` acelerándose en ráfaga, `glitch-1` suave en "Sin contestar: 62".
-- P3: ambiente vacío (sin `salon`; reloj de pared o heladera de fondo si hay uno CC0), `click-soft` por toque del dedo,
-  `notification` en cada respuesta que llega al instante, `madera-golpe` suave con la silla que sube.
-- P4: `vibra` + `notification` (la nota de voz), la voz del Gallego con filtro, silencio en la pausa (la música baja
-  0,5 s antes), `click-soft` en el "No." y `ding` seco de enviado, nada encima de "A ese le contestaste rápido.",
-  `stinger`.
-- Cartel: `whoosh` + `pop` por palabra (los del cartel de resto-reservas).
-- Q1: `vibra` una vez y `cero`/`ding` cuando la pantalla se prende verde; `k-tick-2` por tarjeta que se da vuelta.
-- Q2: `whoosh` de las líneas de tiza (y `k-page-turn` suave), `notification` en la respuesta.
-- Q3: `key-press` por toque, `ding` en "Listo ✓" y en "Anotado ✓", `chisporroteo` en el corte a Raúl.
-- Q4: `k-tick-2` por número del panel. Q5: `salon` lleno, `campanita`, `vibra` + `notification` en la tarjeta "Para
-  vos". Cierre: `pop` (tarjeta). Música `bgm/pizzicato` (la de la serie), cortada seca en el stinger; más llena en la
-  parte 2; si hay un cascabel CC0, un toque en el cartel (anotarlo en fuentes.md).
+### Parte 2 · la solución (20,0-38,5)
+| plano | t | qué se ve (objetos 3D) | cámara | audio |
+|---|---|---|---|---|
+| Q1a | 20,0-22,4 | Chip "Sábado 12, 21:30.". **El MISMO encuadre del cuadro 0** (callback): Raúl con la pinza y el chorizo, el celular de pie en el ladrillo. Las mismas burbujas entran y **cada una trae su respuesta al instante** en burbuja navy con "agente de IA": "¿Abren el 24?" → "¡Hola! El 24 abrimos de 11 a 22, solo para llevar." · "¿Cuánto el kilo de asado?" → "Asado $ 1.400 el kilo. ¿Para cuántos?". Contador **"Sin contestar: 0"** en verde, quieto aunque entren mensajes. | general 3/4, push-in al celular | salón, vibra, pop + ding suave por respuesta |
+| Q1b | 22,4-24,6 | Raúl arranca "Sí. Hasta las…" (su burbuja sale y se frena en el aire, se desinfla), mira el celular ya contestado; Fabián pasa con los cuatro platos y señala con el mentón; Raúl, media sonrisa, vuelve a la carne. | plano de dos (el de P2a, callback) | 10-raul, 11-fabian, 12-raul |
+| Q2 | 24,6-28,6 | Inserto del celular a casi toda la pantalla (≥ 65 %), encabezado **"Parrilla Raúl · agente de IA"**: Walter "Raúl, ¿abren el 24? Somos 12." → agente "¡Hola, Walter! El 24 abrimos de 11 a 22, para llevar. Para 12 te sugiero 5 kg de asado y 12 chorizos: $ 10.600. ¿A qué hora retirás?" → Walter "20:00" → tarjeta "Encargo confirmado ✓ · jueves 24 · 20:00 · Walter · 12 personas". Rótulo con guía: "Contesta con tus horarios y precios, y toma el encargo con hora y cantidad". | push-in sobre el celular; cada burbuja nueva empuja la anterior hacia arriba | tecleo, pop, ding en el ✓ |
+| Q3 | 28,6-32,8 | La **tablet** de Raúl apoyada en la pizarra, panel **"Encargos · 24 de diciembre"**: franjas 18:00 · 19:00 · 20:00 · 21:00 que se llenan en cascada con tildes verdes (nombres y cantidades inventados; "Walter · 12 · 20:00 ✓" en la de las 20), contador arriba **"Encargos: 3 → 38"**, abajo **"Asado a pedir: 114 kg"**. Entra aparte una tarjeta crema **"Para vos, Raúl · Lechón entero para el 31 · no está en el menú: lo decidís vos"**. Rótulo: "Te pasa solo lo que es para vos". Al final, contraplano corto: Raúl la mira de reojo y sigue con la pinza. | travelling desde el celular a la tablet (sin corte), push-in a la tarjeta | ticks en cascada, pop de la tarjeta |
+| Q4a | 32,8-35,4 | Chip "Domingo, 1:40.". **El MISMO encuadre de P4** (sillas arriba, lámparas a medias), pero Raúl tranquilo en el mostrador con la tablet llena; Fabián borra los 3 renglones de la pizarra y escribe **"38"** grande. El celular: "Sin contestar: 0". Llega la nota de voz de Walter (el MISMO audio). | general del salón → plano medio de Raúl | tiza, 05-walter |
+| Q4b | 35,4-38,5 | Raúl, media sonrisa: "Tu asado." Rótulos verdes de a uno: "Encargos del 24: 38 ✓" · "38 × $ 4.200 = $ 159.600". El celular vibra "¿Abren el 31?" y se contesta solo al instante: "Sí: el 31 de 11 a 20, para llevar. ¿Te anoto?"; Raúl ni lo mira. | primer plano de Raúl → plano del celular en el mostrador | 13-raul, ding ×2, vibra |
+| cierre | 38,5-42,0 | Raúl a cámara detrás de la parrilla, la pinza en la mano, el celular de pie contestando solo atrás (burbujas navy que entran). Tarjeta debajo de la cara desde "Comentá": "Comentá" / **"FIESTAS"** (recuadro verde de selección) / "y te mando cómo funciona para tu parrilla". El último 1,5 s, abajo, chico: "Un agente de IA que contesta y toma los encargos por vos" / "scalerics.com" en verde. | plano medio de frente, push-in lento | 14-raul, música sube y corta |
 
-## Portada (propuesta)
-Cuadro del **P1** con fondo limpio y cámara propia: Raúl en la parrilla con las dos manos ocupadas (pinza y tira, humo)
-en la mitad de arriba y el celular en primer plano con la torre de notificaciones. `chica` "Miércoles 23, 12:30." ·
-`grande` "¿Abren el 24?" (lo que el dueño lee cincuenta veces esa semana, entre signos, 3 palabras) · `sello`
-"PARRILLAS". Copiar el `portada.json` de `anotamelo` y cambiar solo `t`, textos y `fondo_limpio`. Alternativa si el P1
-queda muy parecido a la portada de parrilla-para-llevar: Raúl a las 23:40 con lentes y el dedo sobre el celular,
-`grande` "¿Abren el 24?" igual.
-
-## Riesgos para el constructor
-- Que se lean las notificaciones en el cuadro 0: grandes y de a una con pop, no una pila ilegible. La primera ("¿Abren
-  el 24?") ya está arriba en el cuadro 0.
-- Que se entienda que Raúl NO puede contestar: las dos manos ocupadas en todo P1 y P2 (nunca una mano libre colgando).
-- Que se entienda que el Gallego es otra parrilla: el nombre del chat "Gallego · Parrilla de la esquina" grande, y la
-  transcripción de la nota en la burbuja (se entiende sin sonido).
-- P3 de noche: fondo navy claro con la lámpara, nunca negro con degradé (bandas en Instagram).
-- La pausa antes del "No." (0,6 s) y que el "No." salga rápido en pantalla (escrito en 0,3 s, enviado ✓✓ al toque): es
-  el contraste que hace el chiste.
-- Continuidad: P1 y Q1 el mismo encuadre y la misma luz; en Q1 la torre no crece. P3/P4 con el delantal en la silla;
-  Q5 con el salón lleno de mediodía.
-- 14-raul ≠ 04-raul: en Q5 Raúl tiene media sonrisa y mira el celular, no la parrilla.
+## Objetos 3D nuevos o que cambian (lista para el constructor)
+1. **Celular de pie en el borde de ladrillo** de la parrilla (RoundedBox, pantalla canvas con varias pantallas por T,
+   leve tembleque al vibrar, sin logo). Que no atraviese el ladrillo al vibrar.
+2. **Burbujas de chat 3D** sobre el celular (las del cliente crema, las del agente navy con "agente de IA", las de Raúl
+   crema con cola hacia él que vuelan, rebotan en la pantalla y caen al humo; en Q1b la de Raúl se frena y se desinfla).
+   Texto ≥ 36 px en el cuadro final.
+3. **Contador "Sin contestar: N"** pegado arriba del celular (rojo apagado 1 → 4 → 9 → 23 → 47; verde 0 en la parte 2).
+4. **Raúl con pinza (der.) y tenedor con chorizo (izq.)**: que el chorizo no atraviese la cara ni la panza.
+5. **Fabián con cuatro platos** (dos por antebrazo, con tira y papas): manos que no atraviesen los platos.
+6. **Pizarra de tiza "ENCARGOS 24/12"**: 3 renglones (parte 1: "Gómez · 2 kg", "Lucía · 3 kg", "Sosa · 4 kg"), en Q4
+   borrada con "38".
+7. **Salón de madrugada**: sillas arriba de las mesas, mitad de las lámparas apagadas, brasas bajas (reusar de
+   fin-de-ano / resto-reservas).
+8. **Tablet de encargos** (panel por franjas horarias) y **tarjeta "Para vos, Raúl"**.
+9. **Humo** en planos que pase delante del celular en la parte 1 (sin tapar la burbuja de turno).

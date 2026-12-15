@@ -1,6 +1,6 @@
 Comentá FIESTAS y te mando cómo funciona para tu parrilla.
-"¿Abren el 24?", "¿Hasta qué hora?", "¿Tienen lugar para 8?"… y vos con las dos manos en el asado. "Les contesto a la noche." A la noche ya reservaron en otro lado.
-Armamos un agente de IA que atiende el WhatsApp de tu parrilla o restaurante al instante: contesta tus horarios de fiestas, reserva con tus lugares reales, toma los encargos para llevar y te pasa solo lo que es para vos.
+Sábado de diciembre, la parrilla llena y el celular: "¿Abren el 24?", "¿Hasta qué hora?", "¿Hacen para llevar?". Raúl contesta en voz alta, con la pinza en la mano. El celular no lo escucha. A la 1:40, once ya habían encargado en otro lado.
+Armamos un agente de IA para el WhatsApp y el Instagram de tu parrilla o restaurante: contesta al instante con tus horarios de fiestas, tu menú y tus precios, toma el encargo del 24 o del 31 con hora de retiro y cantidad, te lo deja ordenado en un panel y te pasa solo lo que es para vos.
 
 Agendá una videollamada gratis en scalerics.com (link en el perfil)
 
