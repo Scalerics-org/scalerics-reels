@@ -1,0 +1,40 @@
+[sin narrador Orus: el chiste va en burbujas, en Raúl contestándole EN VOZ ALTA al celular que vibra (no tiene manos: la pinza en una, el chorizo en la otra) y en "No te escucha." que vuelve; los objetos del dolor son el celular apoyado en el borde de la parrilla con las burbujas que se apilan, el contador "Sin contestar" que sube a 47 y la pizarra "ENCARGOS 24/12" con 3 renglones; la solución va en la interfaz recreada (chat del agente de IA en el celular con horario de fiestas, precios y encargo con hora y cantidad; tablet "Encargos · 24 de diciembre" que se llena; tarjeta "Para vos, Raúl"); voces por archivo en partes/*.txt, ver plan.md · objetivo ~42 s: parte 1 0,0-17,6 · cartel 17,6-20,0 · parte 2 20,0-38,5 · cierre 38,5-42,0 (parte 2 + cierre = 22,0 s, 52 %) · 14 archivos de voz, ~65 palabras habladas]
+[parte 1 · el problema · 0,0-17,6 s · la parrilla de Raúl, sábado 12 de diciembre]
+[0,0-4,6 · P1 · cuadro 0: arriba, gigante, "PARRILLAS" y el chip "Sábado 12, 21:30." · la parrilla llena de tiras y chorizos entre el humo, Raúl con la pinza en la derecha y un chorizo pinchado en el tenedor en la izquierda · al lado, de pie en un atril del mostrador, su celular vibrando, y sobre él las burbujas de WhatsApp genérico: "¿Abren el 24?" (ya en pantalla en el cuadro 0) · pop "¿Hasta qué hora?" · pop "¿Hacen para llevar?" · pop "¿Cuánto el kilo de asado?" · contador chico arriba del celular: "Sin contestar: 4"]
+[Raúl, sin mirar el celular, dando vuelta la carne, le contesta al aire: cada respuesta sale en una burbuja crema de Raúl que va hacia el celular, rebota en la pantalla y cae al humo]
+RAUL: Sí. Hasta las diez. Sí. Mil cuatrocientos.
+[4,6-8,2 · P2 · Fabián entra a cuadro con cuatro platos (dos en cada brazo) y frena al lado · el celular vibra otra vez: "Sin contestar: 9"]
+FABIAN: Raúl, no te escucha.
+[Raúl, sin darse vuelta]
+RAUL: Contestale vos.
+[contraplano: Fabián levanta apenas los brazos con los cuatro platos]
+FABIAN: ¿Con qué mano?
+[8,2-10,0 · P3 · montaje mudo, tres golpes · el celular vibrando en primer plano, el contador sube 9 → 23 → 47 · burbujas que se apagan en gris: "¿Hola?" · "¿Están?" · "Bueno, gracias igual" · chip "Sábado, 23:50." · humo]
+[10,0-15,0 · P4 · chip "Domingo, 1:40." · el salón vacío, sillas arriba de las mesas, la mitad de las lámparas apagadas · Raúl sentado en el mostrador, por fin con el celular en las dos manos; atrás la pizarra de tiza "ENCARGOS 24/12" con solo 3 renglones · inserto del celular: Raúl escribe "¡Sí, abrimos el 24! ¿Te guardo?" y lo manda · las respuestas caen en cascada (rojo apagado): "Ya encargué, gracias" · "Gracias, ya está" · "Ya encargué en otro lado" · "Ya encargué, igual gracias" · chip "+ 6 más: ya encargué" (con Walter son 11) · entra una nota de voz de Walter, "Walter · 1:41"]
+WALTER: Raúl, ya encargué. ¿Y vos qué hacés el veinticuatro?
+[pausa · Raúl levanta la vista a la pizarra con 3 renglones · primer plano de Raúl, seco]
+RAUL: Ahora, nada.
+[después del remate, nunca encima: rótulos en rojo apagado, de a uno: "Encargos del 24: 3" · "Los que encargaron en otro lado: 11 × $ 4.200 = $ 46.200"]
+[15,0-17,6 · P5 · remate del remate · Fabián con el trapo en el salón · el celular vibra en el atril del mostrador: "¿Abren el 31?" · Raúl, sin tocarlo, en voz alta, cansado]
+RAUL: Sí.
+[Fabián, sin mirar, con el trapo]
+FABIAN: No te escucha.
+[stinger]
+NARRADOR: Un agente de IA más tarde.
+[cartel · 17,6-20,0 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un agente de IA" / "más tarde…" (nunca "Scalerics") · audio reusado de reels/abren-hoy-completo/assets/voice/narrador.wav]
+[parte 2 · la solución · 20,0-38,5 s]
+[20,0-24,6 · Q1 · chip "Sábado 12, 21:30." · el MISMO encuadre del cuadro 0 (callback): Raúl con la pinza y el chorizo, el celular en el atril · entran las mismas preguntas, pero ahora cada una tiene su respuesta al instante, en burbuja navy con "agente de IA": "¿Abren el 24?" → "¡Hola! El 24 abrimos de 11 a 22, solo para llevar." · "¿Cuánto el kilo de asado?" → "Asado $ 1.400 el kilo. ¿Para cuántos?" · contador: "Sin contestar: 0" (verde) · Raúl arranca, por costumbre]
+RAUL: Sí. Hasta las...
+[se corta: mira el celular, ya contestado · Fabián pasa con los cuatro platos, señala con el mentón]
+FABIAN: Ya le contestó.
+[Raúl, media sonrisa, vuelve a la carne]
+RAUL: Me ganó de mano.
+[24,6-28,6 · Q2 · sin voz · inserto del celular a casi toda la pantalla (≥ 65 %), encabezado "Parrilla Raúl · agente de IA": Walter: "Raúl, ¿abren el 24? Somos 12." → "¡Hola, Walter! El 24 abrimos de 11 a 22, para llevar. Para 12 te sugiero 5 kg de asado y 12 chorizos: $ 10.600. ¿A qué hora retirás?" → Walter: "20:00" → "Encargo confirmado ✓ · jueves 24 · 20:00 · Walter · 12 personas" · rótulo: "Contesta con tus horarios y precios, y toma el encargo con hora y cantidad"]
+[28,6-32,8 · Q3 · sin voz · la tablet de Raúl apoyada en la pizarra, panel "Encargos · 24 de diciembre", franjas por hora (18:00 · 19:00 · 20:00 · 21:00) que se llenan en cascada con tildes verdes, "Walter · 12 · 20:00 ✓" entre ellos · contador arriba "Encargos: 3 → 38" · "Asado a pedir: 114 kg" · entra una tarjeta aparte, en crema: "Para vos, Raúl · Lechón entero para el 31 · no está en el menú: lo decidís vos" · rótulo: "Te pasa solo lo que es para vos" · Raúl la mira de reojo y sigue con la pinza]
+[32,8-38,5 · Q4 · chip "Domingo, 1:40." · el MISMO encuadre de P4: el salón vacío, sillas arriba, Raúl en el mostrador, tranquilo; en el celular, "Sin contestar: 0"; atrás, en la pizarra, Fabián borra los 3 renglones y escribe "38" grande · entra la nota de voz de Walter (el MISMO audio de la parte 1)]
+WALTER: Raúl, ya encargué. ¿Y vos qué hacés el veinticuatro?
+[Raúl mira la tablet llena, media sonrisa]
+RAUL: Es tu asado.
+[rótulos verdes, de a uno: "Encargos del 24: 38 ✓" · "38 × $ 4.200 = $ 159.600"]
+[cierre · 38,5-42,0 · Raúl a cámara detrás de la parrilla, la pinza en la mano, el celular contestando solo atrás · tarjeta debajo de la cara desde "Comentá": "Comentá" / "FIESTAS" (en el recuadro verde de selección) / "y te mando cómo funciona para tu parrilla" · el último 1,5 s, abajo, chico: "Un agente de IA que contesta y toma los encargos por vos" / "scalerics.com" en verde]
+RAUL: Comentá FIESTAS y te mando cómo funciona para tu parrilla.
