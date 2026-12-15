@@ -1057,7 +1057,7 @@ function ponerCrono(t, q, cx, cy, desde) {
   ponerGlobo(CRONO_C, cx, cy, 1, null, 2);
 }
 const GUIAS = [crearGuia(), crearGuia()];
-const SLOT_M = [[875, 470], [175, 770], [875, 570], [175, 870], [175, 970]];   // (r2) a los costados, chicas: no tapan caras
+const SLOT_M = [[875, 500], [175, 790], [875, 615], [175, 900], [175, 1010]];   // (r2) a los costados, chicas: no tapan caras
 
 // =====================================================================================================
 // PLANOS (px, py, pz, mx, my, mz, fov) · cada plano: claves [t, ...cámara] (Catmull-Rom)
@@ -1165,7 +1165,7 @@ function ponerObjetos(t, pa) {
   let k = 0; for (const [i, r] of RELLENO.entries()) { const L = lugarSocio(i, t, pa); if (L && L[3] === "curl" && k < 4) { for (const lado of ["I", "D"]) { const m = MANCS[k++]; if (!m) break; m.visible = true; enManoDe(m, r, lado, V3(0, 0, 0)); m.rotation.set(0, r.raiz.rotation.y + Math.PI / 2, 0); } } }
   for (; k < 4; k++) MANCS[k].visible = false;
   ponerReloj(19, !q ? (t >= T.p3 ? 35 : 0) : t >= T.q3 ? 35 : t >= T.q2 ? 2 : 0);
-  EST.visible = pa !== "P2b" && pa !== "C"; RELOJ.visible = EST.visible && !["P1", "Q1", "Q4", "Q4n", "Q4g", "P4m", "P4s", "C"].includes(pa);   // (r2) en Q4/Q4g quedaba cortado en el borde   // (r1 G12) en P1/Q1 la hora la da el chip
+  EST.visible = pa !== "P2b" && pa !== "C"; RELOJ.visible = EST.visible && !["P1", "Q1", "Q4", "Q4n", "Q4g", "P4m", "P4s", "C"].includes(pa) && VER !== "portada";   // (r2) en Q4/Q4g quedaba cortado en el borde   // (r1 G12) en P1/Q1 la hora la da el chip
 }
 
 // =====================================================================================================
@@ -1257,7 +1257,7 @@ function renderAt(tIn) {
   luces(pa);
   renderer.render(scene, camera);
 }
-const CAM_PORTADA = [0.93, 1.5, -0.75, 0.93, 0.72, -3.9, 47];   // (r1 G6) el fondo de la portada: Graciela preguntando y Mauro con la ficha equivocada sobre la caja de FICHAS, todo en la mitad de arriba   // el fondo de la portada (P2a más abierto: Mauro buscando en la caja de FICHAS, en la mitad de arriba)
+const CAM_PORTADA = [0.83, 1.45, -0.3, 0.88, 0.92, -3.9, 47];   // (r2) más lejos y más bajo: Graciela entera y aire arriba para el sello   // (r1 G6) el fondo de la portada: Graciela preguntando y Mauro con la ficha equivocada sobre la caja de FICHAS, todo en la mitad de arriba   // el fondo de la portada (P2a más abierto: Mauro buscando en la caja de FICHAS, en la mitad de arriba)
 
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
