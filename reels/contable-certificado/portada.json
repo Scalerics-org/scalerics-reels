@@ -1,0 +1,16 @@
+{
+ "t": 5.2,
+ "chica": "Jueves, 11:40.",
+ "grande": "¿Me lo mandás?",
+ "sello": "CONTABLES",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "25%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "Fondo limpio (t 5,2, P1b \"¡Ya te lo mando!\", sin título, burbujas ni chip): LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs \"5.2\" renders/prev/por && cp renders/prev/por/t-005.20-0.png portada-src/fondo-limpio.png && SINAUDIO=1 node gen.mjs",
+ "escala_grande": 0.86,
+ "sello_top": "330px"
+}
