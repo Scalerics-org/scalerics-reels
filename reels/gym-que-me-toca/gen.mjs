@@ -375,7 +375,8 @@ for (let k = 0; k < 6; k++) tic(T.q3 + 0.27 + k * 0.11, -45); ding(T.q3 + 1.0, -
 whoosh(T.q3s - 0.04, -45); pop(T.q3s + 0.1, -46);
 // Q4 · el aire de la pesa rusa (en ritmo), los pasos de Mauro, el celular de Graciela (✓)
 whoosh(T.q4 - 0.04, -45);
-for (let t = T.q4 + 0.35; t < T.q4c - 0.2; t += (2 * Math.PI) / 5.2) s("sfx/whoosh-short.mp3", t, 0, { techo: -47, lp: 1800 });
+{ const per = (2 * Math.PI) / 5.2, b0 = fin("n15") + 0.25;   // (arreglo final) la pesa quieta arriba hasta b0: el aire solo cuando balancea y Nacho está en cuadro (antes de Q4g)
+  for (let t = b0 + per / 2; t < T.q4g - 0.1; t += per) s("sfx/whoosh-short.mp3", t, 0, { techo: -47, lp: 1800 }); }
 voz("g14", T.g14, -1);
 voz("n15", T.n15, -1);
 voz("g16", T.g16, -1);

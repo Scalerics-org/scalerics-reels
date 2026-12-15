@@ -812,8 +812,9 @@ function poseNacho(t, pa) {
   if (t >= T.q4 && t < T.c) {
     const p = poseEn(t, [[T.q4, { x: SQ_N.x, z: SQ_N.z, giro: -0.12, ...aC(0, 0, 0), ...CONTENTO }], [T.n15 - 0.1, { ...aC(-0.55, 0, 0.04), ...SONRIE }, 0.25], [fin("n15") + 0.4, { ...aC(0, 0, 0), ...CONTENTO }, 0.3]]);
     // (r2) durante el diálogo la pesa queda arriba, a la altura del pecho (quieta abajo se leía con doble sentido)
-    const per = (2 * Math.PI) / 5.2, a0 = T.q4 + per / 2 + Math.ceil((T.g14 - 0.5 - T.q4 - per / 2) / per) * per, b0 = fin("n15") + 0.25;
-    const tt = t < a0 ? t : t < b0 ? a0 : t - (b0 - a0);
+    // (arreglo final) desde el primer cuadro de Q4: la pesa ya arriba, quieta, hasta después de "Rutina nueva."
+    const per = (2 * Math.PI) / 5.2, a0 = T.q4 + per / 2, b0 = fin("n15") + 0.25;
+    const tt = t < b0 ? a0 : t - (b0 - a0);
     const g = p.cabeza.giro; balanceo(p, tt, T.q4); p.cabeza.giro = g; if (pa === "Q4g") p.x = 1.05;
     p.t = t; bocaVoz(p, t, T.n15, ENV.n15, 0.55); return p;
   }
@@ -1189,6 +1190,7 @@ function renderAt(tIn) {
   nacho.poner(poseNacho(t, pa));
   RELLENO.forEach((r, i) => r.poner(poseSocio(r, i, t, pa)));
   for (const p of TODOS) { p.raiz.rotation.x = TUMBA.get(p) ?? 0; p.raiz.visible = p.raiz.position.x < 100; p.raiz.updateMatrixWorld(true); }
+  if (pa === "P4") graciela.raiz.visible = false;   // (arreglo final) fuera de cuadro: solo asomaba su mano debajo de la caja dada vuelta
   if (VER === "portada") for (const r of RELLENO) r.raiz.visible = false;
   ponerObjetos(t, pa);
   // ---- cámara ----
