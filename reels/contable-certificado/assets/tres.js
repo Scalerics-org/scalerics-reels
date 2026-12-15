@@ -539,7 +539,7 @@ function dibujarLegajo(x, w, h, { filas, enviar, cur = -1 }) {
     x.beginPath(); x.moveTo(0, 0); x.lineTo(0, 36); x.lineTo(9, 28); x.lineTo(16, 43); x.lineTo(22, 40); x.lineTo(15, 25); x.lineTo(27, 25); x.closePath(); x.fill(); x.stroke(); x.restore();
   }
 }
-const VENCEN = [["Limpiezas Gustavo", "BPS"], ["Ferretería Fernández", "DGI"], ["Taller Rolo", "BPS"], ["Súper Héctor", "DGI"]];
+const VENCEN = [["Limpiezas Gustavo", "BPS", "Lucas"], ["Ferretería Fernández", "DGI", "Belén"], ["Taller Rolo", "BPS", "Lucas"], ["Súper Héctor", "DGI", "Adriana"]];
 function dibujarPanelV(x, w, h, { pend, hechas }) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 236); x.fillStyle = "#5ce611"; x.fillRect(0, 236, w, 10);
@@ -547,12 +547,12 @@ function dibujarPanelV(x, w, h, { pend, hechas }) {
   x.font = F(800, 52); x.fillStyle = "#b9c3d3"; x.fillText("Por renovar:", XL, 172);
   const wC = x.measureText("Por renovar: ").width; x.font = F(900, 96); x.fillStyle = pend ? "#e08a7e" : "#5ce611"; x.fillText(String(pend), XL + wC, 166);
   const y0 = 270, fh = 222;
-  VENCEN.forEach(([n, org], i) => {
+  VENCEN.forEach(([n, org, quien], i) => {
     const y = y0 + i * fh, ok = i < hechas;
     x.fillStyle = ok ? "#e3f7d4" : "#ffffff"; x.strokeStyle = ok ? "#3fa60a" : "#0b1220"; x.lineWidth = ok ? 8 : 4; x.beginPath(); x.roundRect(XL - 20, y + 8, XR - XL + 40, fh - 16, 26); x.fill(); x.stroke();
     x.fillStyle = "#0b1220"; x.textAlign = "left"; ajustar(x, n, 900, 60, 620); x.fillText(n, XL + 8, y + fh * 0.36);
     x.fillStyle = "#3a4256"; x.font = F(800, 50); x.fillText(`Certificado ${org}`, XL + 8, y + fh * 0.72);
-    const txt = ok ? "Renovado ✓" : "Vence pronto"; x.font = F(900, 48); const pw = x.measureText(txt).width + 52, ph = 86;
+    const txt = ok ? `Renovó ${quien} ✓` : "Vence pronto"; x.font = F(900, 48); const pw = x.measureText(txt).width + 52, ph = 86;
     x.fillStyle = ok ? "#5ce611" : "#f3dcd8"; x.strokeStyle = ok ? "#0b1220" : "#a8443a"; x.lineWidth = 5; x.beginPath(); x.roundRect(XR - pw, y + fh / 2 - ph / 2, pw, ph, ph / 2); x.fill(); x.stroke();
     x.fillStyle = ok ? "#0b1220" : "#a8443a"; x.textAlign = "center"; x.fillText(txt, XR - pw / 2, y + fh / 2 + 2);
   });
@@ -569,7 +569,7 @@ function dibujarMon(t) {
   if (t >= T.p2 && t < T.p2b + 0.6) { modo = "buscar"; args = { letras: Math.round(11 * sg(t, T.tip0, T.tip1)), res: t < T.res ? 0 : Math.min(5, 1 + Math.floor((t - T.res) / 0.07)) }; }
   else if (t >= T.p3 && t < P1) modo = "pdf";
   else if (t >= T.q2 && t < T.q2b) { modo = "legajo"; args = { filas: Math.min(4, Math.floor(sg(t, T.q2 + 0.35, T.q2 + 0.95) * 4.999)), enviar: false }; }
-  else if (t >= T.q2b && t < T.q3) { modo = "panel"; const h = Math.min(4, Math.floor(sg(t, T.q2b + 0.3, T.q2b + 1.2) * 4.999)); args = { pend: Math.max(0, Math.round(9 - 9 * eo(sg(t, T.q2b + 0.3, T.q2b + 1.35)))), hechas: h }; }
+  else if (t >= T.q2b && t < T.q3) { modo = "panel"; const h = [0, 1, 2, 3].filter((i) => t >= T.f0 + i * T.fpaso).length; args = { pend: 4 - h, hechas: h }; }   // (r1) de a uno, con quién lo renovó
   else if (t >= T.q3 && t < T.c) { modo = "legajo"; args = { filas: 4, enviar: t >= T.envia, cur: t >= T.q3m && t < T.envia + 0.4 ? Math.round(sg(t, T.q3m + 0.25, T.envia - 0.08) * 20) / 20 : -1 }; }
   const clave = `${modo}|${JSON.stringify(args)}`; if (clave === claveMon) return; claveMon = clave;
   const { x } = pantMon.userData;
@@ -624,11 +624,15 @@ function burbujaDoc(x, X, Y, w, nombre, sub, { yo = true, ok = true } = {}) {
   if (yo) { const cx = X + w - 52, cy = Y + h - 26; tilde(x, cx, cy, 28, "#3fa60a", 7); tilde(x, cx + 16, cy, 28, "#3fa60a", 7); }
   return h;
 }
-function burbujaFoto(x, X, Y, w, h, yo = false) {
+function burbujaFoto(x, X, Y, w, h, yo = false) {   // (r1) la foto de un comprobante (ticket recreado), no un ícono gris
   x.fillStyle = yo ? "#dff5cf" : "#ffffff"; x.strokeStyle = yo ? "#3fa60a" : "#16243d"; x.lineWidth = 5; x.beginPath(); x.roundRect(X, Y, w, h, 28); x.fill(); x.stroke();
-  x.fillStyle = "#c9ccd2"; rr(x, X + 16, Y + 16, w - 32, h - 32, 18);
-  x.fillStyle = "#8a93a3"; x.beginPath(); x.moveTo(X + 40, Y + h - 30); x.lineTo(X + w * 0.4, Y + h * 0.4); x.lineTo(X + w * 0.6, Y + h * 0.62); x.lineTo(X + w * 0.75, Y + h * 0.5); x.lineTo(X + w - 40, Y + h - 30); x.closePath(); x.fill();
-  x.beginPath(); x.arc(X + w * 0.72, Y + h * 0.3, 22, 0, 7); x.fill();
+  x.fillStyle = "#8a7a62"; rr(x, X + 16, Y + 16, w - 32, h - 32, 18);
+  x.save(); x.translate(X + w / 2, Y + h / 2); x.rotate(-0.08);
+  const tw = w * 0.52, th = h - 50; x.fillStyle = "#fbfaf4"; x.fillRect(-tw / 2, -th / 2, tw, th);
+  x.fillStyle = "#0b1220"; x.font = F(900, 26); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("FACTURA", 0, -th / 2 + 30);
+  x.fillStyle = "#8a93a3"; for (let k = 0; k < 4; k++) rr(x, -tw / 2 + 16, -th / 2 + 58 + k * 30, tw - 32 - (k % 2) * 40, 10, 4);
+  x.fillStyle = "#0b1220"; x.font = F(900, 30); x.fillText("$ 12.400", 0, th / 2 - 34);
+  x.restore();
   return h;
 }
 // el historial del chat con Gustavo (P2t: pasa rápido de abajo para arriba; nada es el certificado)
@@ -638,7 +642,7 @@ const HIST = [];
   M2((x, y) => burbujaDoc(x, 24, y, 600, "factura-octubre.pdf", "PDF · 2 págs.", { yo: false, ok: false }));
   M2((x, y) => burbujaFoto(x, CW - 24 - 420, y, 420, 300, true));
   M2((x, y) => burbujaAudio(x, 24, y, 600, "0:41", 1, AVATAR.gustavo));
-  M2((x, y) => burbujaTexto(x, 24, y, 560, ["Adri, ¿te llegó", "lo de la DGI?"], { px: 48 }));
+  M2((x, y) => burbujaTexto(x, 24, y, 560, ["¡Gracias, Adri!", "Buen finde."], { px: 48 }));
   M2((x, y) => burbujaDoc(x, CW - 24 - 620, y, 620, "recibo-sueldos.pdf", "PDF · 1 pág.", { yo: true, ok: false }));
   M2((x, y) => burbujaFoto(x, 24, y, 440, 320, false));
   M2((x, y) => burbujaAudio(x, 24, y, 600, "1:12", 1, AVATAR.gustavo));
@@ -646,16 +650,17 @@ const HIST = [];
   M2((x, y) => burbujaTexto(x, CW - 24 - 520, y, 520, ["Te lo mando", "después."], { yo: true, px: 48 }));
   M2((x, y) => burbujaFoto(x, 24, y, 420, 300, false));
 }
-let HIST_H = 0;
-{ const med = document.createElement("canvas").getContext("2d"); for (const f of HIST) HIST_H += f(med, 0) + 30; }
+let HIST_H = 0; const HIST_C = [0];
+{ const med = document.createElement("canvas").getContext("2d"); for (const f of HIST) { HIST_H += f(med, 0) + 30; HIST_C.push(HIST_H); } }
 let claveA = "";
 function dibujarPantA(t) {
   const x = pantA.userData.x, W = CW, H = CH;
   const enScroll = t >= T.p2t && t < T.p3;
   const q3 = t >= P2;
-  const tg = q3 ? T.g1b : T.g1, prog = cl((t - tg) / LEN.g1);
+  const tg = q3 ? T.g1b : T.g1, prog = cl((t - tg) / (q3 ? LEN.g1c : LEN.g1));
   const doc = q3 && t >= T.docA;
-  const off = enScroll ? Math.round(eio(sg(t, T.p2t, T.p3 - 0.1)) * HIST_H) : 0;
+  // (r1) el scroll va de a un mensaje (cada uno queda quieto y entero un instante)
+  let off = 0; if (enScroll) { const u = (t - T.p2t) / 0.24, k = Math.floor(u), f = eio(cl((u - k) / 0.55)); off = Math.round(lerp(HIST_C[Math.min(k, HIST.length)], HIST_C[Math.min(k + 1, HIST.length)], f)); }
   const clave = enScroll ? `s${off}` : `c${Math.round(prog * 12)}|${doc}`; if (clave === claveA) return; claveA = clave;
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H);
@@ -664,7 +669,7 @@ function dibujarPantA(t) {
     for (let k = 0; k < 2; k++) for (const f of HIST) { const med = document.createElement("canvas").getContext("2d"); const hh = f(med, 0); if (y > -400 && y < H) f(x, y); y += hh + 30; }
   } else {
     const msgs = [];
-    msgs.push((x, y) => burbujaTexto(x, 24, y, 560, ["Adri, ¿te llegó", "lo de la DGI?"], { px: 48 }));
+    msgs.push((x, y) => burbujaTexto(x, 24, y, 560, ["¡Gracias, Adri!", "Buen finde."], { px: 48 }));
     msgs.push((x, y) => M_.dia("Hoy").dibujar(x, y));
     msgs.push((x, y) => burbujaAudio(x, 24, y, 640, "0:04", prog, AVATAR.gustavo));
     if (doc) msgs.push((x, y) => burbujaDoc(x, CW - 24 - 660, y, 660, "Certificado común BPS", "Vigente ✓", { yo: true }));
@@ -855,11 +860,12 @@ const GL = {
 const AUD = {
   g1: crearAudio(AVATAR.gustavo, "Gustavo · audio", ["Adri, hoy cobro lo", "de la licitación.", "¿Me mandás el", "[certificado] del BPS?"], "0:04", 64),
   g2: crearAudio(AVATAR.gustavo, "Gustavo · audio", ["¡Dale, Adri!", "Ya estoy en", "la [ventanilla.]"], "0:02", 70),
+  g1c: crearAudio(AVATAR.gustavo, "Gustavo · audio", ["¿Me mandás el", "[certificado] del BPS?"], "0:02", 76),
   g3: crearAudio(AVATAR.gustavo, "Gustavo · audio", ["¡[Cobré], Adri!", "¿Cómo hiciste?"], "0:02", 76),
 };
 const ROT = {
   r214: crearRotulo([["214 mails dicen", null, 60], ["«certificado»", "#e08a7e", 76]], 60, C.red),
-  plata: crearRotulo([["Factura de la licitación:", null, 54], ["$ 380.000", null, 96], ["hoy no se cobra", "#e08a7e", 70]], 54, C.red),
+  plata: crearRotulo([["Factura de la licitación:", null, 54], ["$ 380.000", null, 96], ["hoy no se cobra", "#e08a7e", 70], ["Para renovarlo falta la", null, 46], ["planilla de noviembre", null, 46]], 54, C.red),
   ok: crearRotulo([["Factura de la licitación:", null, 54], ["$ 380.000", "#5ce611", 96], ["cobrada ✓", "#5ce611", 76]], 54),
   leg: crearRotulo([["Cada cliente: sus papeles", null, 56], ["y sus fechas", "#5ce611", 72]], 56),
 };
@@ -872,19 +878,20 @@ const AVISO = crearTarjeta(AVISO_W, AVISO_H, (x, w, h) => {
   x.fillStyle = "#0b1220"; x.font = F(900, 70); x.fillText("Limpiezas Gustavo", 44, 196);
   x.fillStyle = "#3a4256"; x.font = F(800, 52); x.fillText("Certificado común · BPS", 44, 280);
   x.fillStyle = "#f3dcd8"; rr(x, 34, 330, w - 68, 110, 22); x.fillStyle = "#a8443a"; x.font = F(900, 66); x.fillText("vence en 10 días", 64, 388);
-  x.fillStyle = "#5ce611"; x.strokeStyle = "#0b1220"; x.lineWidth = 6; x.beginPath(); x.roundRect(44, 474, 380, 118, 59); x.fill(); x.stroke();
-  x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 60); x.fillText("Renovar", 234, 534);
+  // (r1) el aviso no renueva nada: dice quién lo hace
+  x.fillStyle = "#e3f7d4"; x.strokeStyle = "#3fa60a"; x.lineWidth = 6; x.beginPath(); x.roundRect(44, 474, w - 88, 118, 59); x.fill(); x.stroke();
+  inicial(x, "L", 112, 533, 40); x.fillStyle = "#0b1220"; x.textAlign = "left"; x.font = F(900, 58); x.fillText("Lo renueva: Lucas", 172, 535);
 });
-const DORSO_LINEAS = ["Datos de la empresa", "Último certificado", "Fecha en el legajo"];
+const DORSO_LINEAS = ["Planilla de noviembre", "Pago al día", "Listo para renovar"];
 const dorsoTex = (n, renov) => (x, w, h) => {
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 120);
-  x.fillStyle = "#efeee5"; x.font = F(800, 46); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText("Trámite listo · Limpiezas Gustavo", 40, 62);
+  x.fillStyle = "#efeee5"; x.font = F(800, 46); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText("Para renovar · Limpiezas Gustavo", 40, 62);
   DORSO_LINEAS.forEach((l, i) => { const y = 200 + i * 104; const ok = i < n;
     x.fillStyle = ok ? "#5ce611" : "#ffffff"; x.strokeStyle = "#0b1220"; x.lineWidth = 6; x.beginPath(); x.roundRect(44, y - 38, 76, 76, 16); x.fill(); x.stroke();
     if (ok) tilde(x, 82, y, 44, "#0b1220", 10);
-    x.fillStyle = "#0b1220"; x.font = F(800, 54); x.fillText(l, 150, y + 2); });
+    x.fillStyle = "#0b1220"; x.font = F(800, 54); x.fillText(renov && i === 2 ? "Nuevo PDF en el legajo" : l, 150, y + 2); });
   x.fillStyle = renov ? "#5ce611" : "#e4e2d6"; x.strokeStyle = "#0b1220"; x.lineWidth = 6; x.beginPath(); x.roundRect(44, 500, w - 88, 110, 55); x.fill(); x.stroke();
-  x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 62); x.fillText(renov ? "Renovado ✓" : "Renovando…", w / 2, 557);
+  x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 62); ajustar(x, renov ? "Renovado por Lucas ✓" : "Lo renueva Lucas", 900, 58, w - 140); x.fillText(renov ? "Renovado por Lucas ✓" : "Lo renueva Lucas", w / 2, 557);
 };
 const DORSOS = [0, 1, 2, 3].map((n) => crearTarjeta(AVISO_W, AVISO_H, dorsoTex(n, false)));
 DORSOS.push(crearTarjeta(AVISO_W, AVISO_H, dorsoTex(3, true)));
@@ -921,6 +928,7 @@ const CAM_C = (k) => J(k, "cc", (k) => [lerp(1.7, 1.6, k), 1.4, lerp(2.3, 2.2, k
 const pl2 = (nombre, a, b, f) => [nombre, a, [[a, ...f(0)], [b, ...f(1)]]];
 const PLANOS = [
   pl2("P1", 0, T.p1b, CAM_P1),
+  ["P1i", T.p1i, null],
   pl2("P1b", T.p1b, T.p2, CAM_P1B),
   ["P2", T.p2, null],
   pl2("P2b", T.p2b, T.p2l, CAM_QA),
@@ -933,14 +941,16 @@ const PLANOS = [
   pl2("P3e", T.p3e, P1, CAM_NE),
   // ---- parte 2 ----
   pl2("Q1", P2, T.q1a, CAM_L2),
-  pl2("Q1a", T.q1a, T.q2, CAM_A),
+  pl2("Q1a", T.q1a, T.q1l, CAM_A),
+  pl2("Q1l", T.q1l, T.q2, CAM_L2),
   ["Q2", T.q2, null],
   pl2("Q3", T.q3, T.q3b, CAM_P1),
   ["Q3m", T.q3m, null],
   pl2("Q3b", T.q3b, T.q3i, CAM_P1B),
   ["Q3i", T.q3i, null],
   pl2("Q4", T.q4, T.q4b, CAM_VEN2),
-  pl2("Q4b", T.q4b, T.c, CAM_W),
+  pl2("Q4b", T.q4b, T.q4l, CAM_P1B),
+  pl2("Q4l", T.q4l, T.c, CAM_L),
   pl2("C", T.c, DUR, CAM_C),
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.3) console.error(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
@@ -991,8 +1001,8 @@ function vistaMon(c, alto, fov = 36, ry = null) {
 }
 const MON_C = () => monA.userData.centro.clone();
 const P2_CORTE = 0.85;   // s después de T.p2: el corte del plano de Adriana al inserto del monitor
-const ALTO_EXT = Number(G_.__altoExt ?? 0.88);   // el extracto (P2): el monitor entre la burbuja de arriba y el rótulo de abajo
-const ALTO_PAN = Number(G_.__altoPan ?? 0.86), PAN_DY = Number(G_.__panDy ?? -0.075);   // r2: el panel (Q2/Q3) con ≥ 50 px de margen a los costados y corrido arriba (el rótulo va debajo)
+const ALTO_EXT = Number(G_.__altoExt ?? 0.98);   // el extracto (P2): el monitor entre la burbuja de arriba y el rótulo de abajo
+const ALTO_PAN = Number(G_.__altoPan ?? 0.98), PAN_DY = Number(G_.__panDy ?? -0.1);   // r2: el panel (Q2/Q3) con ≥ 50 px de margen a los costados y corrido arriba (el rótulo va debajo)
 const ALTO_INS = Number(G_.__altoIns ?? 0.9);   // el inserto del monitor: el ancho visible ≈ 0,51 m (contenido x 150-1290)
 const bocaVoz = (p, t, t0, env, k = 0.7) => {
   if (!env || t0 === undefined || t0 < 0) return;
@@ -1059,10 +1069,10 @@ function poseAdriana(t) {
   // Q4b: "Lo encontré." divertida (mira a Lucas de reojo) · C: a cámara
   Object.assign(pr, { ...CARA.sonrisa, cejas: { alto: 0.35, ang: 0 }, boca: { sonrisa: 0.75, abierta: 0, ancho: 1.05 } }, mira(0.25, 0.02));
   pr.ojos = { abiertos: 1, x: 0.3, y: 0.02, feliz: 0.5 };
-  if (t >= T.q4b) { pr.giro = lerp(GA, 0.1, 0); Object.assign(pr, mira(-0.55, 0.02)); pr.ojos = { abiertos: 1, x: -0.7, y: 0.0, feliz: 0.5 }; pr.manoD = [-0.2, 0.3, 0.42]; pr.manoI = [0.2, 0.3, 0.42]; }
+  if (t >= T.q4b) { Object.assign(pr, mira(-0.18, 0.02)); pr.ojos = { abiertos: 1, x: -0.65, y: 0.0, feliz: 0.5 }; pr.manoD = [-0.2, 0.3, 0.42]; pr.manoI = [0.2, 0.3, 0.42]; }
   bocaVoz(pr, t, T.a7, ENV.a7, 0.5);
   if (t >= T.c) {
-    const k = eio(sg(t, T.c, T.c + 0.4));
+    const k = 1;   // (r1) ya de frente desde el corte (girando se veían los lentes de perfil)
     pr.giro = lerp(GA, 0.85, k); Object.assign(pr, mira(lerp(-0.55, 0.0, k), -0.03)); pr.ojos = { abiertos: 1, x: 0, y: 0.08, feliz: 0.3 }; pr.boca = { sonrisa: 0.5, abierta: 0, ancho: 1.0 };
     bocaVoz(pr, t, T.a8, ENV.a8, 0.55);
   }
@@ -1075,11 +1085,11 @@ function poseLucas(t) {
   const p2 = t >= P2;
   if (!p2 && t >= T.p2b) {
     // P2b-P2l: levanta la vista hacia Adriana y enumera con los dedos, cada vez menos seguro
-    Object.assign(pr, { ...CARA.neutra, cejas: { alto: 0.5, ang: 0.15 }, boca: { sonrisa: 0.25, abierta: 0, ancho: 0.95 } }, mira(0.55, 0.0));
-    pr.ojos = { abiertos: 1, x: 0.5, y: 0.05 };
+    Object.assign(pr, { ...CARA.neutra, cejas: { alto: 0.5, ang: 0.15 }, boca: { sonrisa: 0.25, abierta: 0, ancho: 0.95 } }, mira(-0.12, 0.0));
+    pr.ojos = { abiertos: 1, x: 0.3, y: 0.05 };
     pr.manoD = [-0.22, 0.3, 0.4]; pr.codoD = [-1, -0.6, -0.2];
     if (t >= T.l1 - 0.1) {
-      const n = t < T.l1 + CORTE.l1b ? 1 : t < T.l1 + CORTE.l1c ? 2 : 3;
+      const n = t < T.p2c ? 1 : t < T.p2t ? 2 : 3;
       pr.manoI = [0.18, 0.5 + n * 0.02, 0.36]; pr.codoI = [1, -0.4, -0.2];
       pr.cejas = { alto: 0.5 + n * 0.15, ang: 0.15 + n * 0.12 }; pr.boca.sonrisa = 0.3 - n * 0.12;
       pr.cabeza.ladea = 0.02 + n * 0.04;
@@ -1089,16 +1099,18 @@ function poseLucas(t) {
   }
   if (p2 && t < T.q2) {
     // Q1: mira su monitor y le avisa a Adriana sin drama
-    Object.assign(pr, { ...CARA.sonrisa, cejas: { alto: 0.3, ang: 0 }, boca: { sonrisa: 0.4, abierta: 0, ancho: 1.0 } }, mira(t >= T.l2 - 0.15 ? 0.5 : 0.1, t >= T.l2 - 0.15 ? 0.02 : 0.25));
-    pr.ojos = { abiertos: 1, x: t >= T.l2 - 0.15 ? 0.5 : 0.1, y: -0.2, feliz: 0.25 };
+    Object.assign(pr, { ...CARA.sonrisa, cejas: { alto: 0.3, ang: 0 }, boca: { sonrisa: 0.4, abierta: 0, ancho: 1.0 } }, mira(t >= T.l2 - 0.15 ? -0.12 : -0.05, t >= T.l2 - 0.15 ? 0.02 : 0.25));
+    pr.ojos = { abiertos: 1, x: t >= T.l2 - 0.15 ? 0.35 : 0.1, y: -0.2, feliz: 0.25 };
     pr.manoI = [0.16, 0.3, 0.42]; pr.manoD = [-0.22, 0.3, 0.42];
     bocaVoz(pr, t, T.l2, ENV.l2, 0.55);
+    // (r1) Q1l: la renovación la hace él: teclea mirando su monitor
+    if (t >= T.q1l) { Object.assign(pr, TECLEA(t, 1)); Object.assign(pr, mira(-0.2, 0.28)); pr.ojos = { abiertos: 0.95, x: -0.2, y: -0.5, feliz: 0.2 }; pr.boca = { sonrisa: 0.35, abierta: 0, ancho: 0.95 }; }
     return pr;
   }
   if (p2 && t >= T.q4b) {
     // Q4b: por lo bajo, de costado, cómplice: "Y no venció."
-    Object.assign(pr, { ...CARA.sonrisa, cejas: { alto: 0.35, ang: 0.1 }, boca: { sonrisa: 0.6, abierta: 0, ancho: 1.0 } }, mira(0.45, 0.06));
-    pr.ojos = { abiertos: 0.9, x: 0.5, y: 0.0, feliz: 0.45 };
+    Object.assign(pr, { ...CARA.sonrisa, cejas: { alto: 0.35, ang: 0.1 }, boca: { sonrisa: 0.6, abierta: 0, ancho: 1.0 } }, mira(-0.1, 0.06));
+    pr.ojos = { abiertos: 0.9, x: 0.35, y: 0.0, feliz: 0.45 };
     bocaVoz(pr, t, T.l3, ENV.l3, 0.55);
   }
   return pr;
@@ -1109,14 +1121,17 @@ function poseGustavo(t) {
   const pr = { x: GUS.x, y: 0, z: GUS.z, giro: GG, inclina: 0.03, t, ...CARA.sonrisa, cejas: { alto: 0.4, ang: 0.05 }, boca: { sonrisa: 0.7, abierta: 0, ancho: 1.05 } };
   Object.assign(pr, mira(0.0, 0.08)); pr.ojos = { abiertos: 1, x: 0.0, y: -0.2, feliz: 0.4 };
   pr.manoI = [0.27, -0.05, 0.06]; pr.codoI = [1, -0.3, 0]; pr.dedoI = 0;
-  pr.manoD = (G_.__gmd ?? [-0.07, 0.6, 0.27]); pr.codoD = [-1, -0.6, -0.1]; pr.dedoD = 0;
+  pr.manoD = (G_.__gmd ?? [-0.05, 0.5, 0.42]); pr.codoD = [-1, -0.7, -0.1]; pr.dedoD = 0;   // (r1) el celular frente a la boca, a un palmo (antes se metía en el cachete)
   const p2 = t >= P2;
   const tv = p2 ? T.g3 : T.g2;
   bocaVoz(pr, t, tv, ENV[p2 ? "g3" : "g2"], 0.6);
   if (p2) {
     // primero mira el celular (le llegó el certificado), lo muestra en la ranura, y festeja
-    if (t < T.g3 - 0.2) { pr.manoD = [-0.12, 0.42, 0.34]; Object.assign(pr, mira(0.1, 0.3)); pr.ojos = { abiertos: 1, x: 0.1, y: -0.6, feliz: 0.3 }; }
-    else { Object.assign(pr, BRAZOS.puno); pr.boca = { sonrisa: 0.9, abierta: 0.1, ancho: 1.15 }; pr.cejas = { alto: 0.7, ang: 0.15 }; pr.manoI = [0.14, 0.42, 0.34]; pr.codoI = [0.9, -0.7, -0.2]; }
+    // (r1) el celular en la mano IZQUIERDA (frente al pecho): lo lee y después lo muestra a cámara; el puño derecho, vacío
+    pr.manoD = [-0.27, -0.05, 0.06]; pr.codoD = [-1, -0.3, 0];
+    pr.manoI = [0.1, 0.4, 0.4]; pr.codoI = [0.9, -0.7, -0.2];
+    if (t < T.g3 - 0.2) { Object.assign(pr, mira(0.1, 0.3)); pr.ojos = { abiertos: 1, x: 0.1, y: -0.6, feliz: 0.3 }; }
+    else { Object.assign(pr, BRAZOS.puno); pr.boca = { sonrisa: 0.9, abierta: 0.1, ancho: 1.15 }; pr.cejas = { alto: 0.7, ang: 0.15 }; pr.manoI = [0.16, 0.36, 0.42]; pr.codoI = [0.9, -0.7, -0.2]; }
   }
   return pr;
 }
@@ -1140,10 +1155,11 @@ function renderAt(tIn) {
   // la carpeta: cerrada hasta P2c, abierta el resto de la parte 1; en la parte 2 no está
   carpeta.visible = !parte2; ponerCarpeta(t);
   // ---- personajes ----
-  const insEst = ["P2", "P3i", "Q2", "P2t", "Q3i", "Q3m", "P2c"].includes(pa);
+  const insEst = ["P1i", "P2", "P3i", "Q2", "P2t", "Q3i", "Q3m", "P2c"].includes(pa);
   adriana.raiz.visible = !insEst && !ven; sillaA.visible = !ven;
   const pa_ = poseAdriana(t); adriana.poner(pa_); sillaA.rotation.y = adriana.raiz.rotation.y;
-  lucas.poner(poseLucas(t)); lucas.raiz.visible = !ven && !insEst && pa !== "portada";
+  lucas.poner(poseLucas(t)); lucas.raiz.visible = ["P2l", "Q1", "Q1l", "Q4l"].includes(pa);
+  lampara.visible = !insEst;
   gustavo.poner(poseGustavo(t)); gustavo.raiz.visible = ven;
   scene.updateMatrixWorld(true);
   // el celular de Adriana: en sus manos (P1, Q3) o sobre el escritorio
@@ -1155,22 +1171,21 @@ function renderAt(tIn) {
     celA.lookAt(adriana.cabeza.localToWorld(V3(0, 0.25, 0.3)));
     if (en(t, T.vib, T.vib + 0.5)) celA.position.x += Math.sin(t * 95) * 0.003;
   } else { celA.position.set(0.36, MESA_Y + 0.008, 1.1); celA.rotation.set(-Math.PI / 2, 0, 0.25); }
-  // el celular de Gustavo: en la mano derecha, la pantalla hacia su cara
   celG.visible = ven;
-  if (ven) {
-    const h = manoW(gustavo, "D");
-    celG.position.copy(h).add(V3(0, 0.08, 0));
-    celG.lookAt(gustavo.cabeza.localToWorld(V3(0, 0.2, 0.4)));
-  }
+  const ponerCelG = () => { if (!ven) return;
+    const q4 = t >= P2, h = manoW(gustavo, q4 ? "I" : "D");
+    celG.position.copy(h).add(V3(0, 0.07, 0));
+    if (q4 && t >= T.g3 - 0.2) celG.lookAt(camera.position); else celG.lookAt(gustavo.cabeza.localToWorld(V3(0, 0.2, 0.4)));
+  };
   scene.updateMatrixWorld(true);
   // ---- cámara ----
   if (pl[2] && pa !== "portada") ponerCam(catmull(pl[2], t), t);
   if (pa === "P2") { const k = eo(sg(t, T.p2, T.p2 + 0.5)); const c = MON_C().add(V3(0, PAN_DY, 0)); ponerCam(lerpV(vistaMon(c, ALTO_EXT * 1.25, 36), vistaMon(c, ALTO_EXT, 36), k), t, true); }
   if (pa === "P3i") {
     // la hoja de arriba para abajo: arranca en el título y baja hasta "Vigente hasta: 02/12"
-    const k = eio(sg(t, T.p3i + 0.1, T.sello - 0.05));
-    const c = MON_C().add(V3(0, lerp(0.07, -0.085, k), 0));
-    ponerCam(vistaMon(c, lerp(0.95, 0.82, k), 36), t, true);
+    const k = eo(sg(t, T.p3i, T.p3i + 0.6));
+    const c = MON_C().add(V3(0, -0.07, 0));
+    ponerCam(vistaMon(c, lerp(1.12, 1.02, k), 36), t, true);
   }
   if (pa === "Q2" || pa === "Q3m") {
     const b = t >= T.q2b, t0 = pa === "Q3m" ? T.q3m : b ? T.q2b : T.q2;
@@ -1184,9 +1199,9 @@ function renderAt(tIn) {
     const k = sg(t, T.p2c, T.p2t);
     ponerCam([c.x + 0.55 - 0.05 * k, c.y + 0.62 - 0.05 * k, c.z + 0.22, c.x - 0.02, c.y, c.z, 40], t, true);
   }
-  if (pa === "P2t" || pa === "Q3i") {
-    const [t0, t1] = pa === "P2t" ? [T.p2t, T.p3] : [T.q3i, T.q4];
-    const { v, up } = vistaPantalla(celA, V3(0, 0, 0.007), V3(0, 0, 1), 0.162 * CELA_S, 0.8, 40, 0.024);
+  if (pa === "P2t" || pa === "Q3i" || pa === "P1i") {
+    const [t0, t1] = pa === "P2t" ? [T.p2t, T.p3] : pa === "P1i" ? [T.p1i, T.p1b] : [T.q3i, T.q4];
+    const { v, up } = pa === "P1i" ? vistaPantalla(celA, V3(0, 0, 0.007), V3(0, 0, 1), 0.162 * CELA_S, 0.58, 40, -0.056) : vistaPantalla(celA, V3(0, 0, 0.007), V3(0, 0, 1), 0.162 * CELA_S, 0.8, 40, 0.024);
     const k = sg(t, t0, t1); const v2 = v.slice(); for (let i = 0; i < 3; i++) v2[i] += (v[i] - v[i + 3]) * 0.08 * (1 - k);
     ponerVista(v2, v2, 0, up, up);
   }
@@ -1194,6 +1209,7 @@ function renderAt(tIn) {
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
   camera.updateMatrixWorld(true);
+  ponerCelG();
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
 
   // ---- globos y rótulos ----
@@ -1205,16 +1221,16 @@ function renderAt(tIn) {
   renderer.render(scene, camera);
 }
 function tarjetas(t, pa) {
-  progAudio(AUD.g1, (t - (t >= P2 ? T.g1b : T.g1)) / LEN.g1);
+  progAudio(AUD.g1, (t - T.g1) / LEN.g1); progAudio(AUD.g1c, (t - T.g1b) / LEN.g1c);
   progAudio(AUD.g2, (t - T.g2) / LEN.g2); progAudio(AUD.g3, (t - T.g3) / LEN.g3);
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   // P1 · el audio de Gustavo, abajo (arriba están ESTUDIOS CONTABLES y el chip), ya asomando en el cuadro 0
-  if (pa === "P1") ponerGlobo(AUD.g1, 540, Number(G_.__ag1 ?? 1540), t < 0.1 ? 0.85 : ent(0.0), null, 2);
+  if (pa === "P1" || pa === "P1i") ponerGlobo(AUD.g1, 540, Number(G_.__ag1 ?? 1540), t < 0.1 ? 0.85 : ent(0.0), null, 2);
   if (pa === "P1b" && t >= T.a1 - 0.04) hablar(GL.a1, adriana, ent(T.a1 - 0.04), 1, 0, 280);
   // P2 · el buscador: el rótulo de los 214 · P2b "Lucas, ¿el certificado…?" · P2l Lucas enumera
   if (pa === "P2" && t >= T.r214) ponerGlobo(ROT.r214, 540, 1580, ent(T.r214), null, 2);
   if (pa === "P2b" && t >= T.a2 - 0.04) hablar(GL.a2, adriana, ent(T.a2 - 0.04), 1, 0, 280);
-  const l1g = t < T.l1 + CORTE.l1b ? GL.l1a : t < T.l1 + CORTE.l1c ? GL.l1b : GL.l1c;
+  const l1g = t < T.p2c ? GL.l1a : t < T.p2t ? GL.l1b : GL.l1c;
   if (pa === "P2l" && t >= T.l1 - 0.04) hablar(l1g, lucas, ent(T.l1 - 0.04), 1, 0, 280);
   if ((pa === "P2c" || pa === "P2t") && t >= T.l1) ponerGlobo(l1g, 540, 330, 1, null, 1);
   // P3 · "Lo encontré." · P3i "Venció el dos." (arriba, sobre la hoja) · P3v el audio · P3e la plata
@@ -1223,21 +1239,21 @@ function tarjetas(t, pa) {
   if (pa === "P3v" && t >= T.g2 - 0.15) ponerGlobo(AUD.g2, 540, Number(G_.__ag2 ?? 1640), ent(T.g2 - 0.15), null, 2);
   if (pa === "P3e") ponerGlobo(ROT.plata, 540, 1450, ent(T.p3e + 0.05), null, 2);
   // Q1 · el aviso (arriba) y Lucas · Q1a Adriana sin levantar la vista; el aviso se da vuelta
-  if (pa === "Q1" || pa === "Q1a") ponerAviso(t, 540, Number(G_.__avy ?? 440));
+  if (pa === "Q1" || pa === "Q1a" || pa === "Q1l") ponerAviso(t, 540, Number(G_.__avy ?? 440));
   if (pa === "Q1" && t >= T.l2 - 0.04) ponerGlobo(GL.l2, 540, 1590, ent(T.l2 - 0.04), null, 1);
   if (pa === "Q1a" && t >= T.a5 - 0.04) ponerGlobo(t < T.a5 + CORTE.a5 ? GL.a5a : GL.a5b, 540, 1470, ent(T.a5 - 0.04), null, 2);
   // Q2 · el rótulo del legajo
   if (pa === "Q2" && t < T.q2b && t >= T.q2 + 0.4) ponerGlobo(ROT.leg, 540, 1640, ent(T.q2 + 0.4), null, 2);
   // Q3 · el mismo audio · "Ya te lo mandé."
-  if (pa === "Q3") ponerGlobo(AUD.g1, 540, Number(G_.__ag1 ?? 1540), ent(T.q3 + 0.02), null, 2);
+  if (pa === "Q3") ponerGlobo(AUD.g1c, 540, Number(G_.__ag1 ?? 1540), ent(T.q3 + 0.02), null, 2);
   if (pa === "Q3m") ponerGlobo(GL.g1m, 540, 1560, 1, null, 2);
   if (pa === "Q3b" && t >= T.a6 - 0.04) hablar(GL.a6, adriana, ent(T.a6 - 0.04), 1, 0, 280);
   if (pa === "Q3i") ponerGlobo(GL.a6, 540, 300, 1, null, 1);
   // Q4 · cobró · Q4b "Lo encontré." / "Y no venció."
   if (pa === "Q4" && t >= T.rOk) ponerGlobo(ROT.ok, 540, 400, ent(T.rOk), null, 2);
   if (pa === "Q4" && t >= T.g3 - 0.15) ponerGlobo(AUD.g3, 540, 1500, ent(T.g3 - 0.15), null, 2);
-  if (pa === "Q4b" && t >= T.a7 - 0.04 && t < T.l3 - 0.05) hablar(GL.a7, adriana, ent(T.a7 - 0.04), 1, 0, 280);
-  if (pa === "Q4b" && t >= T.l3 - 0.04) hablar(GL.l3, lucas, ent(T.l3 - 0.04), 2, 0, 280);
+  if (pa === "Q4b" && t >= T.a7 - 0.04) hablar(GL.a7, adriana, ent(T.a7 - 0.04), 1, 0, 280);
+  if (pa === "Q4l" && t >= T.l3 - 0.04 && t < T.a8 - 0.02) hablar(GL.l3, lucas, ent(T.l3 - 0.04), 2, 0, 280);
 }
 
 window.__tresRender = renderAt;

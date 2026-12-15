@@ -11,16 +11,19 @@ v ${A2:-03-adriana-a} a2 "atempo=1.05" 0.15       # "Lucas, ¿el certificado de 
 v ${L1:-04-lucas-c}   l1 anull 0.3                # Lucas (Sadaltager) "En el mail. O en la carpeta. O en el celular."
 v ${A3:-05-adriana-a} a3                          # "Lo encontré."
 v ${A4:-06-adriana-a} a4                          # "Venció el dos."
-v ${G2:-07-gustavo-b} g2 "$ALT"                   # audio "¡Dale, Adri! Ya estoy en la ventanilla."
+v ${G2:-07-gustavo-c} g2 "$ALT" 0.15              # (r1: 07-c; la b sonaba "Yo estoy") audio "¡Dale, Adri! Ya estoy en la ventanilla."
 v ${L2:-08-lucas-a}   l2                          # "Lo de Gustavo vence en diez días."
 v ${A5:-09-adriana-a} a5 anull 0.25               # "Renovalo. Está todo listo."
 v ${A6:-10-adriana-a} a6                          # "Ya te lo mandé."
 v ${G3:-11-gustavo-b} g3 "$ALT" 0.2               # audio "¡Cobré, Adri! ¿Cómo hiciste?"
 v ${A7:-12-adriana-c} a7                          # "Lo encontré." (divertida)
 v ${L3:-13-lucas-b}   l3                          # "Y no venció."
-v ${A8:-14-adriana-c} a8 "atempo=1.1" 0.08        # "Comentá certificado y te mando cómo funciona para tu estudio."
+v ${A8:-14-adriana-c} a8 "atempo=1.16" 0.06       # "Comentá certificado y te mando cómo funciona para tu estudio."
+ffmpeg -loglevel error -y -i assets/voice/g1.wav -af "atrim=start=2.36,asetpts=PTS-STARTPTS" assets/voice/g1c.wav   # (r1) el callback de Q3: solo "¿Me mandás el certificado del BPS?"
 cp ../ya-lo-cargo/assets/voice/narrador.wav assets/voice/narrador.wav   # Rasalgethi "Un sistema más tarde.", toma reusada de ya-lo-cargo
 node ../../herramientas/tiempos.mjs assets/voice/a8.wav partes/14-adriana.txt assets/voice/palabras-a8.json 2>&1 | grep -i "oyó"
 node ../../herramientas/tiempos.mjs assets/voice/l1.wav partes/04-lucas.txt assets/voice/palabras-l1.json 2>&1 | grep -i "oyó"
 node ../../herramientas/tiempos.mjs assets/voice/g1.wav partes/01-gustavo.txt assets/voice/palabras-g1.json 2>&1 | grep -i "oyó"
+node ../../herramientas/tiempos.mjs assets/voice/g2.wav partes/07-gustavo.txt partes/tmp/pal-g2.json 2>&1 | grep -i "oyó"
+node ../../herramientas/tiempos.mjs assets/voice/g1c.wav partes/tmp/g1c.txt partes/tmp/pal-g1c.json 2>&1 | grep -i "oyó"
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

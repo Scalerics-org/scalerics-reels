@@ -49,3 +49,24 @@ Q3b 35,69 (a6) · Q3i 36,77 (el PDF en el chat) · Q4 38,07 (cobrada ✓, g3) ·
   SFX con ella); el historial del chat dejaba un hueco vacío arriba al final del scroll → arranca un largo de historial
   más arriba; el mentón de Lucas asomaba cortado arriba en el inserto de la carpeta → Lucas oculto en P2c.
 - Sonido: teclas/ticks del buscador, notificación del aviso y ticks del panel bajados (pasaban -31 / voz-resto +5).
+
+## Ronda 1 de revisión (15-12)
+**Tiempos vigentes (44,23 s; parte 1 0-19,75 · cartel 19,75-22,13 · parte 2 + cierre 22,1 s = 50 %; cierre 2,97 s):**
+P1 0 (g1 0,15) · P1i 2,48 (inserto del celular) · P1b 4,63 · P2 5,61 · P2b 6,99 · P2l 9,21 · P2c 10,22 · P2t 11,52 · P3 12,68 ·
+P3i 13,61 (sello 14,18; a4 14,41) · P3v 15,74 · P3e 18,47 · cartel 19,75 · Q1 22,13 (aviso 22,43) · Q1a 24,51 · Q1l 26,84 (Lucas
+teclea; Renovado por Lucas 27,39) · Q2 27,94 · Q2b 29,54 (de a uno desde 29,84, cada 0,36) · Q3 31,59 (g1c 31,69) · Q3m 32,31 (click
+33,69) · Q3b 33,89 · Q3i 34,97 · Q4 36,17 · Q4b 38,68 (Adriana) · Q4l 39,84 (Lucas) · a8 40,96 (tarjeta con "Comentá") · C 41,26.
+
+- Arte: celular de Gustavo a un palmo de la boca (P3v) y en la mano izquierda de frente a cámara en Q4 (puño derecho
+  vacío); iris de la parte 2 desde la camisa de Lucas (y 1480); PDF entero con margen (sin paneo) y la burbuja arriba de la
+  pantalla; insertos del monitor con ALTO 0,98 (legajo y "Enviar al cliente" con margen); la lámpara fuera en los insertos;
+  Lucas de cara (cabeza hacia la cámara) en P2l/Q1/Q1l/Q4l y oculto en los planos de Adriana; Adriana ya de frente en el
+  cierre; subtítulo de Lucas cambia en el cuadro del corte; el chat del celular va de a un mensaje y las fotos son
+  comprobantes recreados ("FACTURA $ 12.400"); "¡Gracias, Adri! Buen finde." en lugar del mensaje de la DGI.
+- Guion: el aviso dice "Lo renueva: Lucas" y el dorso "Planilla de noviembre ✓ / Pago al día ✓ / Listo para renovar" →
+  Lucas teclea → "Renovado por Lucas ✓ · Nuevo PDF en el legajo"; el panel baja de a uno con "Renovó Lucas/Belén/Adriana";
+  el rótulo de la parte 1 suma "Para renovarlo falta la planilla de noviembre" (el motivo, sin plazos); remate en dos
+  planos; P1 con inserto del celular a los 2,5 s; callback solo con "¿Me mandás el certificado del BPS?" (g1c, recorte de g1).
+- Sonido: g2 = 07-c ("Ya estoy"); a8 = 14-c con atempo 1,16 (3,13 s); la cama sube SUBIR 1,5 dB y los ambientes +4 (los
+  efectos sueltos ≤ -50 suben 2), sin ducking automático debajo de la voz; pop por burbuja; pop de CERTIFICADO con la
+  tarjeta. Medido: voz-resto mínimo +7,4 LU (mediana +21,7), máximo sin voz -31,3 (total, no por efecto).
