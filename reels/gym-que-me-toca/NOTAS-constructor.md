@@ -160,3 +160,11 @@ Hecho en dos tandas: la corrida cortada (guardados automáticos después de 0fd6
 Mezcla final (MEDIR=1 node gen.mjs): -14,0 LUFS, pico verdadero -2,4 dBFS; voz contra resto (ventanas pareadas) mediana +26,8
 LU, mínimo +6,2 LU (14,5 s: el ataque de "Graciela, la tuya…", -29,9 LUFS; en habla plena el mínimo es mayor); tramos sin
 voz: máximo -31,0 LUFS. `check --json`: 0 errores.
+
+Render (esta tanda): dos renders completos, 1.914 s y 2.007 s (~32-33 min cada uno, sin espera de candado), `paso10.sh`: linear,
+-13,96 LUFS, TP -2,35, 45,00 s. QA del primer render (hoja cada 1 s + cuadros sueltos): la burbuja muda de la derecha quedaba
+DEBAJO de la de Graciela (asomaba "e toca?") → se va cuando habla Graciela; el reloj 3D cortado en el borde en Q4 y Q4g →
+oculto ahí. Fondo de la portada: Graciela con el puño apoyado en vez del índice levantado.
+Para la ronda 2 (visto y no corregido): el reloj 3D asoma cortado arriba en Q4n (37,3-38,5) y en P4m; en la portada el sello
+GIMNASIOS cae sobre la vincha de Graciela y las cabezas tocan el borde de arriba (dentro del recorte 4:5 se leen enteras las
+caras); P4s y el cierre dejan la franja de abajo (y > 1500) lisa.
