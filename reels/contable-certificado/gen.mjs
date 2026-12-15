@@ -57,7 +57,7 @@ T.p3i = r2(fin("a3") + 0.05); T.sello = r2(fin("a3") + 0.62); T.a4 = r2(fin("a3"
 // P3v · la ventanilla: Gustavo, contento, grabando el audio · P3e Adriana cierra los ojos; la plata
 T.p3v = r2(fin("a4") + 0.5); T.g2 = r2(T.p3v + 0.28);
 T.p3e = r2(fin("g2") + 0.1);
-const P1 = r2(T.p3e + 1.28);                                  // termina la parte 1 (arranca el cartel)
+const P1 = r2(T.p3e + 1.42);   // (r2) el rótulo de la plata se lee 1,4 s                                  // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + Math.max(2.3, LEN.nar + 0.12));
 // ---- parte 2 ----
 // Q1 · Día 22, 9:00: el aviso salta del monitor de Lucas: "Lo de Gustavo vence en diez días." · Q1a "Renovalo. Está todo
@@ -70,7 +70,7 @@ T.renov = r2(T.q1l + 0.55);
 T.q2 = r2(T.renov + 0.55); T.q2b = r2(T.q2 + 1.6);
 // Q3 · Otro jueves, 11:40 (el encuadre del cuadro 0): el mismo audio · Q3b "Ya te lo mandé." · Q3i el PDF sale por el chat
 T.f0 = r2(T.q2b + 0.3); T.fpaso = 0.36;   // (r1) el panel baja de a uno, con quién lo renovó
-T.q3 = r2(T.q2b + 2.05); T.g1b = r2(T.q3 + 0.1);   // (r1) el callback solo con "¿Me mandás el certificado del BPS?"
+T.q3 = r2(T.q2b + 1.95); T.g1b = r2(T.q3 + 0.1);   // (r1) el callback solo con "¿Me mandás el certificado del BPS?"
 T.q3m = r2(T.g1b + 0.62);   // corte al monitor: el cursor va a "Enviar al cliente"
 T.envia = r2(fin("g1b") - 0.08);
 T.q3b = r2(fin("g1b") + 0.12); T.a6 = r2(T.q3b + 0.1);
@@ -79,13 +79,13 @@ T.q3i = r2(fin("a6") + 0.05); T.docA = r2(T.q3i + 0.18);
 T.q4 = r2(T.q3i + 1.2); T.rOk = r2(T.q4 + 0.3); T.g3 = r2(T.q4 + 0.6);
 // Q4b · el estudio: "Lo encontré." · "Y no venció."
 T.q4b = r2(fin("g3") + 0.1); T.a7 = r2(T.q4b + 0.12);   // (r1) el remate en dos planos: Adriana · Lucas
-T.q4l = r2(fin("a7") + 0.22); T.l3 = r2(T.q4l + 0.1);
+T.q4l = r2(fin("a7") + 0.15); T.l3 = r2(T.q4l + 0.1);
 // C · Adriana a cámara: "Comentá CERTIFICADO…" (J-cut: arranca 0,3 s antes del corte)
-T.a8 = r2(fin("l3") + 0.25);
+T.a8 = r2(fin("l3") + 0.1);
 const iPal = PAL.a8.findIndex((w) => /certificado/i.test(w.text ?? w.word ?? ""));
 T.palabra = r2(T.a8 + (iPal >= 0 ? PAL.a8[iPal].start : 0.3) - 0.04);
 const DUR = Math.ceil((Math.ceil((fin("a8") + 0.12) * 30) / 30) * 1e4) / 1e4;
-T.c = r2(T.a8 + 0.3);   // (r1) la tarjeta entra con "Comentá" (sobre el plano de Lucas, ya sin su burbuja) y el corte cae 0,3 s después
+T.c = r2(DUR - 2.95);   // (r2) cierre de 2,95 s: "Comentá" arranca sobre el plano de Lucas (J-cut) y la tarjeta entra recién con el corte a Adriana
 T.cierre = r2(Math.max(T.palabra + 0.9, DUR - 1.6));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -233,7 +233,7 @@ for (const [id, ini0, fin0, txt] of CHIPS) {
 }
 // C · "Comentá HONORARIOS" + "y te mando cómo funciona para tu estudio", debajo de la cara de Adriana
 {
-  const id = "s10-palabra", ini = r2(T.a8 - 0.02), dur = r2(DUR - ini + 0.1);   // r3: entra sobre "Comentá" (antes 0,5 s tarde, en DUR - 3,0)
+  const id = "s10-palabra", ini = r2(T.c), dur = r2(DUR - ini + 0.1);   // r3: entra sobre "Comentá" (antes 0,5 s tarde, en DUR - 3,0)
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
@@ -328,20 +328,20 @@ wh(T.p3v - 0.04, -46); s("sfx/campanita.wav", T.p3v + 0.08, 0, { techo: -44 });
 voz("g2", T.g2, 0);
 wh(T.p3e - 0.03, -48); s("sfx/glitch-1.mp3", T.p3e + 0.08, 0, { techo: -46, dur: 0.25, fin: 0.1 });
 // ---- cartel ----
-s("sfx/whoosh-cinematic.mp3", P1 - 0.12, 0, { techo: -37 });
+s("sfx/whoosh-cinematic.mp3", P1 - 0.12, 0, { techo: -37, dur: 1.6, fin: 0.5 });
 s("sfx/stinger.wav", P1 - 0.17, 0, { techo: -31, dur: 0.6, fin: 0.25 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.06 + LEN.nar + 0.45)]);
-s("bgm/pizzicato.wav", r2(P1 + 0.45), 0, { desde: 4.0, dur: r2(P2 - P1 - 0.45), fi: 0.15, fin: 0.3, techo: -40 });
+s("bgm/pizzicato.wav", r2(P1 + 0.45), 0, { desde: 4.0, dur: r2(P2 - P1 - 0.85), fi: 0.15, fin: 0.45, techo: -40 });
 for (const d of [0.1, 0.3, 0.95, 1.2]) pop(P1 + d + 0.02, -44);
-s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -47 });
+s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -53 });
 // ---- parte 2 ----
-s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -38, duck: [[r2(P2 + 0.3), r2(T.q2 - 0.1), 0.2], [r2(T.q3 - 0.4), r2(T.g1b + LEN.g1c), 0.55], [r2(T.g1b + LEN.g1c), r2(DUR), 0.2]], sube: [[r2(T.renov + 0.2), r2(T.q3 - 0.5), Number(process.env.SUBE ?? 0)]] });
+s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.6, fin: 0.8, techo: -38, duck: [[r2(P2 - 0.4), r2(T.l2 + 0.6), 0.6], [r2(T.l2 + 0.2), r2(T.q2 - 0.1), 0.2], [r2(T.q3 - 0.4), r2(T.g1b + LEN.g1c), 0.55], [r2(T.g1b + LEN.g1c), r2(DUR), 0.2]], sube: [[r2(T.renov + 0.2), r2(T.q3 - 0.5), Number(process.env.SUBE ?? 0)]] });
 s("sfx/zumbido-largo.wav", P2, 0, { loop: true, dur: r2(T.q4 - P2), fi: 0.15, fin: 0.1, techo: -54, lp: 700 });
 s("sfx/calle.wav", P2, 0, { loop: true, desde: 6, dur: r2(T.q4 - P2), fi: 0.15, fin: 0.1, techo: -54, lp: 900 });
 s("sfx/salon.wav", T.q4, 0, { loop: true, desde: 15, dur: r2(T.q4b - T.q4 + 0.05), fi: 0.05, fin: 0.05, techo: -50, lp: 1500 });
 s("sfx/zumbido-largo.wav", T.q4b, 0, { loop: true, dur: r2(DUR - T.q4b), fi: 0.05, fin: 0.3, techo: -54, lp: 700 });
 // Q1 · el aviso salta del monitor (notificación + pop) · "Lo de Gustavo…" · Q1a "Renovalo…" · el aviso se da vuelta, tres tildes, Renovado ✓
-noti(T.aviso - 0.02, -47); pop(T.aviso + 0.03, -48);
+noti(T.aviso - 0.02, -53);
 voz("l2", T.l2, -1);
 wh(T.q1a - 0.04, -48);
 voz("a5", T.a5, -1);
@@ -373,10 +373,10 @@ voz("l3", T.l3, -1);
 // C · el cierre: la tarjeta (pop en CERTIFICADO), la línea chica
 wh(T.c - 0.06, -48);
 voz("a8", T.a8, -1);
-pop(T.a8 + 0.0, -44); pop(T.cierre + 0.05, -46);   // (r1) el pop cae cuando aparece CERTIFICADO (con la tarjeta)
+pop(T.c + 0.0, -44); pop(T.cierre + 0.05, -46);   // (r1) el pop cae cuando aparece CERTIFICADO (con la tarjeta)
 
 // (r1) un pop chico por burbuja de diálogo
-for (const k of ["a1", "a2", "a3", "a4", "l2", "a5", "a6", "a7", "l3"]) pop(T[k] - 0.04, -49);
+for (const k of ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "l3"]) pop(T[k] - 0.04, -49);
 pop(T.l1 - 0.04, -49); pop(T.p2c, -50); pop(T.p2t, -50);
 // (r1) la música baja sola debajo de cada voz (la cama y los efectos subieron SUBIR dB)
 for (const x of S) if (x[0].startsWith("bgm/")) { x[3].duck = [...(x[3].duck || []), ...VOZ.map(([a, b]) => [r2(a + 0.6), r2(b - 0.55), Number(process.env.DUCK ?? 0)])]; }

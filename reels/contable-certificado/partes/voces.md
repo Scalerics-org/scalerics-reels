@@ -36,7 +36,7 @@ VENCIDO); 0,5 s de aire después de "Venció el dos." antes del audio de Gustavo
 | 06-adriana · "Venció el dos." | Adriana | Autonoe | 0,9 s | P3, EL remate |
 | 07-gustavo · "¡Dale, Adri! Ya estoy en la ventanilla." | Gustavo (audio WA) | Algieba | 2,0 s | P3, remate del remate |
 | 08-lucas · "Lo de Gustavo vence en diez días." | Lucas | Sadaltager | 1,6 s | Q1 |
-| 09-adriana · "Renovalo. Está todo listo." | Adriana | Autonoe | 1,5 s | Q1 |
+| 09-adriana · "Dale, renovalo vos. Está todo listo." | Adriana | Autonoe | 1,5 s | Q1 |
 | 10-adriana · "Ya te lo mandé." | Adriana | Autonoe | 0,9 s | Q3 |
 | 11-gustavo · "¡Cobré, Adri! ¿Cómo hiciste?" | Gustavo (audio WA) | Algieba | 1,6 s | Q4 |
 | 12-adriana · "Lo encontré." | Adriana | Autonoe | 0,7 s | Q4 (callback, divertida) |

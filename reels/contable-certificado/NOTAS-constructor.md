@@ -70,3 +70,16 @@ teclea; Renovado por Lucas 27,39) · Q2 27,94 · Q2b 29,54 (de a uno desde 29,84
 - Sonido: g2 = 07-c ("Ya estoy"); a8 = 14-c con atempo 1,16 (3,13 s); la cama sube SUBIR 1,5 dB y los ambientes +4 (los
   efectos sueltos ≤ -50 suben 2), sin ducking automático debajo de la voz; pop por burbuja; pop de CERTIFICADO con la
   tarjeta. Medido: voz-resto mínimo +7,4 LU (mediana +21,7), máximo sin voz -31,3 (total, no por efecto).
+
+## Ronda 2 de revisión (15-12)
+44,9 s (parte 1 0-19,89 · cartel 19,89-22,27 · parte 2 + cierre 22,63 s = 50 %; cierre 2,95 s: "Comentá" arranca en a8 41,16 sobre
+el plano de Lucas y la tarjeta entra con el corte a Adriana, C 41,95).
+- Cartel "PAGOS A PROVEEDORES" más chico (1,3 m) y corrido: entra entero. Celular de Gustavo en P3v delante del pecho, de 3/4 a
+  cámara (mano [0, 0,36, 0,5]); la tarjeta del audio corrida a la izquierda (cx 450) para que se vea.
+- Q3m: la misma tarjeta de audio (AUD.g1c) en vez de la barra crema. Chats de P1i y Q3i con mensajes de antes (entran solo
+  los que caben enteros). "Lo renueva: Lucas" igual en frente y dorso. "Planilla del mes" (rótulo y check-list). Rótulo de
+  la plata en dos líneas y 1,4 s.
+- Voces: a5 = 09c-b "Dale, renovalo vos. Está todo listo." (STT "Dale renovalo vos está todo listo"; las tomas de "Renovalo."
+  daban "renovado/renovarlo"). a8 = 14-a con atempo 1,08 sin comprimir (3,59 s; STT "Comenta certificado…").
+- Mezcla: la cola del whoosh-cinematic (5,5 s) del cartel tapaba la voz del narrador al abrir la parte 2 → dur 1,6 con
+  fundido; whoosh de la parte 2 y notificación del aviso más bajos. Voz-resto mínimo +13,7 LU, máximo sin voz -31,2.

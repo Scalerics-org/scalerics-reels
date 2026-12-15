@@ -6,7 +6,7 @@ Busca: el mail (214 resultados para "certificado"), la carpeta de cartón de Gus
 de Gustavo?"** / **"En el mail. O en la carpeta. O en el celular."** Aparece el PDF: **"Lo encontré."** (pausa, el sello rojo
 VENCIDO · 02/12) **"Venció el dos."** Y llega el otro audio: **"¡Dale, Adri! Ya estoy en la ventanilla."** (rótulo
 "Factura de la licitación: $ 380.000 · hoy no se cobra"). Cartel **"Un sistema más tarde…"**. Parte 2: diez días antes,
-el aviso en el monitor de Lucas: **"Lo de Gustavo vence en diez días."** / **"Renovalo. Está todo listo."** (trámite con
+el aviso en el monitor de Lucas: **"Lo de Gustavo vence en diez días."** / **"Dale, renovalo vos. Está todo listo."** (trámite con
 check-list lista, Renovado ✓); el legajo de Gustavo con todos sus documentos y fechas, panel "Vencen este mes" 9 → 0; el
 mismo audio de Gustavo y **"Ya te lo mandé."** (botón Enviar, el PDF "Vigente ✓" le llega al celular de Gustavo en la fila);
 Gustavo en la ventanilla, "Cobrado ✓": **"¡Cobré, Adri! ¿Cómo hiciste?"** / **"Lo encontré."** / **"Y no venció."** Cierre:

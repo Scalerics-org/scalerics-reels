@@ -364,7 +364,7 @@ function dibujarTurnero(n) {
   // el cabezal con el cartel "PAGOS A PROVEEDORES"
   VEN.add(caja(MW_ + 0.06, 0.42, 0.08, M.navy, CX, MOST.y + 1.28, 0.17, 0.01));
   const cT = lienzo(1600, 220, (x, w, h) => { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "PAGOS A PROVEEDORES", 900, 130, w - 120); x.fillText("PAGOS A PROVEEDORES", w / 2, h / 2 + 6); });
-  VEN.add(plano(1.9, 0.26, cT, CX - 0.2, MOST.y + 1.28, 0.215));
+  VEN.add(plano(1.3, 0.178, cT, CX + 0.08, MOST.y + 1.28, 0.215));   // (r2) más chico y corrido: entra entero en los planos de Gustavo
   // el turnero (arriba a la derecha del mostrador)
   VEN.add(caja(0.62, 0.34, 0.08, M.navy2, 1.38, 2.25, -0.88, 0.02));
   const tp = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.28), new THREE.MeshBasicMaterial({ map: turneroT, toneMapped: false })); tp.position.set(1.38, 2.25, -0.835); VEN.add(tp);
@@ -669,12 +669,16 @@ function dibujarPantA(t) {
     for (let k = 0; k < 2; k++) for (const f of HIST) { const med = document.createElement("canvas").getContext("2d"); const hh = f(med, 0); if (y > -400 && y < H) f(x, y); y += hh + 30; }
   } else {
     const msgs = [];
+    // (r2) mensajes de antes arriba (la mitad de arriba no queda vacía): entran solo los que caben enteros
+    const previos = [(x, y) => burbujaFoto(x, 24, y, 440, 300, false), (x, y) => burbujaDoc(x, CW - 24 - 620, y, 620, "recibo-sueldos.pdf", "PDF · 1 pág.", { yo: true, ok: false }), (x, y) => burbujaTexto(x, 24, y, 560, ["Te mando la factura", "de octubre."], { px: 48 })];
+    msgs.push(...previos);
     msgs.push((x, y) => burbujaTexto(x, 24, y, 560, ["¡Gracias, Adri!", "Buen finde."], { px: 48 }));
     msgs.push((x, y) => M_.dia("Hoy").dibujar(x, y));
     msgs.push((x, y) => burbujaAudio(x, 24, y, 640, "0:04", prog, AVATAR.gustavo));
     if (doc) msgs.push((x, y) => burbujaDoc(x, CW - 24 - 660, y, 660, "Certificado común BPS", "Vigente ✓", { yo: true }));
     const med = document.createElement("canvas").getContext("2d");
-    const hs = msgs.map((m) => m(med, 0)), gap = 30;
+    let hs = msgs.map((m) => m(med, 0)); const gap = 30;
+    while (H - 150 - hs.reduce((a, b) => a + b + gap, 0) < 205 && msgs.length > 1) { msgs.shift(); hs.shift(); }
     let y = H - 150 - hs.reduce((a, b) => a + b + gap, 0);
     msgs.forEach((m, i) => { m(x, y); y += hs[i] + gap; });
     x.fillStyle = "#d9d7c9"; x.fillRect(0, H - 118, W, 118);
@@ -850,8 +854,8 @@ const GL = {
   a3: crearGlobo(["Lo [encontré.]"], 104),
   a4: crearGlobo(["Venció el [dos.]"], 104),
   l2: crearGlobo(["Lo de Gustavo vence", "en [diez días.]"], 84),
-  a5a: crearGlobo(["Renovalo."], 104),
-  a5b: crearGlobo(["Renovalo.", "Está todo [listo.]"], 92),
+  a5a: crearGlobo(["Dale, renovalo vos."], 92),
+  a5b: crearGlobo(["Dale, renovalo vos.", "Está todo [listo.]"], 88),
   a6: crearGlobo(["Ya te lo [mandé.]"], 100),
   a7: crearGlobo(["Lo [encontré.]"], 104),
   l3: crearGlobo(["Y no [venció.]"], 104),
@@ -865,7 +869,7 @@ const AUD = {
 };
 const ROT = {
   r214: crearRotulo([["214 mails dicen", null, 60], ["«certificado»", "#e08a7e", 76]], 60, C.red),
-  plata: crearRotulo([["Factura de la licitación:", null, 54], ["$ 380.000", null, 96], ["hoy no se cobra", "#e08a7e", 70], ["Para renovarlo falta la", null, 46], ["planilla de noviembre", null, 46]], 54, C.red),
+  plata: crearRotulo([["$ 380.000 · hoy no se cobra", "#e08a7e", 66], ["falta la planilla del mes", null, 58]], 62, C.red),   // (r2) dos líneas
   ok: crearRotulo([["Factura de la licitación:", null, 54], ["$ 380.000", "#5ce611", 96], ["cobrada ✓", "#5ce611", 76]], 54),
   leg: crearRotulo([["Cada cliente: sus papeles", null, 56], ["y sus fechas", "#5ce611", 72]], 56),
 };
@@ -882,7 +886,7 @@ const AVISO = crearTarjeta(AVISO_W, AVISO_H, (x, w, h) => {
   x.fillStyle = "#e3f7d4"; x.strokeStyle = "#3fa60a"; x.lineWidth = 6; x.beginPath(); x.roundRect(44, 474, w - 88, 118, 59); x.fill(); x.stroke();
   inicial(x, "L", 112, 533, 40); x.fillStyle = "#0b1220"; x.textAlign = "left"; x.font = F(900, 58); x.fillText("Lo renueva: Lucas", 172, 535);
 });
-const DORSO_LINEAS = ["Planilla de noviembre", "Pago al día", "Listo para renovar"];
+const DORSO_LINEAS = ["Planilla del mes", "Pago al día", "Listo para renovar"];
 const dorsoTex = (n, renov) => (x, w, h) => {
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 120);
   x.fillStyle = "#efeee5"; x.font = F(800, 46); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText("Para renovar · Limpiezas Gustavo", 40, 62);
@@ -891,7 +895,7 @@ const dorsoTex = (n, renov) => (x, w, h) => {
     if (ok) tilde(x, 82, y, 44, "#0b1220", 10);
     x.fillStyle = "#0b1220"; x.font = F(800, 54); x.fillText(renov && i === 2 ? "Nuevo PDF en el legajo" : l, 150, y + 2); });
   x.fillStyle = renov ? "#5ce611" : "#e4e2d6"; x.strokeStyle = "#0b1220"; x.lineWidth = 6; x.beginPath(); x.roundRect(44, 500, w - 88, 110, 55); x.fill(); x.stroke();
-  x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 62); ajustar(x, renov ? "Renovado por Lucas ✓" : "Lo renueva Lucas", 900, 58, w - 140); x.fillText(renov ? "Renovado por Lucas ✓" : "Lo renueva Lucas", w / 2, 557);
+  x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 62); ajustar(x, renov ? "Renovado por Lucas ✓" : "Lo renueva: Lucas", 900, 58, w - 140); x.fillText(renov ? "Renovado por Lucas ✓" : "Lo renueva: Lucas", w / 2, 557);
 };
 const DORSOS = [0, 1, 2, 3].map((n) => crearTarjeta(AVISO_W, AVISO_H, dorsoTex(n, false)));
 DORSOS.push(crearTarjeta(AVISO_W, AVISO_H, dorsoTex(3, true)));
@@ -1121,7 +1125,7 @@ function poseGustavo(t) {
   const pr = { x: GUS.x, y: 0, z: GUS.z, giro: GG, inclina: 0.03, t, ...CARA.sonrisa, cejas: { alto: 0.4, ang: 0.05 }, boca: { sonrisa: 0.7, abierta: 0, ancho: 1.05 } };
   Object.assign(pr, mira(0.0, 0.08)); pr.ojos = { abiertos: 1, x: 0.0, y: -0.2, feliz: 0.4 };
   pr.manoI = [0.27, -0.05, 0.06]; pr.codoI = [1, -0.3, 0]; pr.dedoI = 0;
-  pr.manoD = (G_.__gmd ?? [-0.05, 0.5, 0.42]); pr.codoD = [-1, -0.7, -0.1]; pr.dedoD = 0;   // (r1) el celular frente a la boca, a un palmo (antes se metía en el cachete)
+  pr.manoD = (G_.__gmd ?? [0.0, 0.36, 0.5]); pr.codoD = [-1, -0.7, -0.1]; pr.dedoD = 0;   // (r1) el celular frente a la boca, a un palmo (antes se metía en el cachete)
   const p2 = t >= P2;
   const tv = p2 ? T.g3 : T.g2;
   bocaVoz(pr, t, tv, ENV[p2 ? "g3" : "g2"], 0.6);
@@ -1175,7 +1179,7 @@ function renderAt(tIn) {
   const ponerCelG = () => { if (!ven) return;
     const q4 = t >= P2, h = manoW(gustavo, q4 ? "I" : "D");
     celG.position.copy(h).add(V3(0, 0.07, 0));
-    if (q4 && t >= T.g3 - 0.2) celG.lookAt(camera.position); else celG.lookAt(gustavo.cabeza.localToWorld(V3(0, 0.2, 0.4)));
+    if (q4 && t >= T.g3 - 0.2) celG.lookAt(camera.position); else celG.lookAt(gustavo.cabeza.localToWorld(V3(0, 0.2, 0.4)).lerp(camera.position, q4 ? 0 : 0.55));   // (r2) en P3v de 3/4: se ve la pantalla
   };
   scene.updateMatrixWorld(true);
   // ---- cámara ----
@@ -1236,7 +1240,7 @@ function tarjetas(t, pa) {
   // P3 · "Lo encontré." · P3i "Venció el dos." (arriba, sobre la hoja) · P3v el audio · P3e la plata
   if (pa === "P3" && t >= T.a3 - 0.04) hablar(GL.a3, adriana, ent(T.a3 - 0.04), 1, 0, 280);
   if (pa === "P3i" && t >= T.a4 - 0.04) ponerGlobo(GL.a4, 540, 330, ent(T.a4 - 0.04), null, 1);
-  if (pa === "P3v" && t >= T.g2 - 0.15) ponerGlobo(AUD.g2, 540, Number(G_.__ag2 ?? 1640), ent(T.g2 - 0.15), null, 2);
+  if (pa === "P3v" && t >= T.g2 - 0.15) ponerGlobo(AUD.g2, 450, Number(G_.__ag2 ?? 1640), ent(T.g2 - 0.15), null, 2);
   if (pa === "P3e") ponerGlobo(ROT.plata, 540, 1450, ent(T.p3e + 0.05), null, 2);
   // Q1 · el aviso (arriba) y Lucas · Q1a Adriana sin levantar la vista; el aviso se da vuelta
   if (pa === "Q1" || pa === "Q1a" || pa === "Q1l") ponerAviso(t, 540, Number(G_.__avy ?? 440));
@@ -1246,7 +1250,7 @@ function tarjetas(t, pa) {
   if (pa === "Q2" && t < T.q2b && t >= T.q2 + 0.4) ponerGlobo(ROT.leg, 540, 1640, ent(T.q2 + 0.4), null, 2);
   // Q3 · el mismo audio · "Ya te lo mandé."
   if (pa === "Q3") ponerGlobo(AUD.g1c, 540, Number(G_.__ag1 ?? 1540), ent(T.q3 + 0.02), null, 2);
-  if (pa === "Q3m") ponerGlobo(GL.g1m, 540, 1560, 1, null, 2);
+  if (pa === "Q3m") ponerGlobo(AUD.g1c, 540, 1600, 1, null, 2);   // (r2) el mismo estilo (tarjeta de audio) que en Q3
   if (pa === "Q3b" && t >= T.a6 - 0.04) hablar(GL.a6, adriana, ent(T.a6 - 0.04), 1, 0, 280);
   if (pa === "Q3i") ponerGlobo(GL.a6, 540, 300, 1, null, 1);
   // Q4 · cobró · Q4b "Lo encontré." / "Y no venció."
