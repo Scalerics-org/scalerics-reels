@@ -478,6 +478,14 @@ voces suelen desfasarse: verificalos y, si hace falta, armá `palabras.json` a m
 que oíste. Si una palabra clave sale mal pronunciada ("bobo" sonaba "vos"), regenerá SOLO esa
 frase y pegala en su lugar con ffmpeg.
 
+**Speech-to-Text se paga por segundo** (Gonzalo, 15-12-2026: del 1 al 15-12 la rutina hizo 7.707
+llamadas, 345 min, casi todas tomas cortas medidas más de una vez). Si generás varias tomas por
+parlamento: **cada toma se mide una sola vez** (`medir-tomas.sh` deja el "oyó:" en
+`partes/rec/medidas.tsv`) y de ahí en adelante se lee ese archivo. Los revisores y las rondas de
+corrección no vuelven a correr `tiempos.mjs` sobre tomas ya medidas: leen `medidas.tsv` y los
+`pal-*.json`. `tiempos.mjs` guarda cada respuesta por el hash del audio y no vuelve a cobrar el mismo
+audio, pero una toma regenerada es audio nuevo y se cobra entera.
+
 **Estilos visuales** (no repetir en la misma tanda; cada uno con paleta propia de 3 a 6 colores en
 el SPEC, fondo en `armar.mjs` y `compositions/ambiente.html`): tipografía gigante; papel y
 collage; guarida con monitores de vigilancia; plano de atraco; estudio de TV; telenovela con
@@ -631,7 +639,8 @@ coordinador, y cada reel pasa por un equipo, no por un solo subagente:
      y la ruta del cuadro. Un reel con un solo defecto de gravedad alta no se entrega.
    - **Sonido y ritmo:** mide la mezcla por tramos (voz ≥ 6 LU sobre el resto, -14 LUFS, sin
      clipping), SFX que falten en acciones visibles, escenas de más de 3 s, cierre de más de 3 s,
-     subtítulos mal cortados o grises, que el "oyó:" coincida con el guion.
+     subtítulos mal cortados o grises, que el "oyó:" coincida con el guion (leelo de
+     `partes/rec/medidas.tsv` o del log del constructor: no vuelvas a correr `tiempos.mjs`).
    - **Guion y datos:** cada afirmación contra `fuentes.md`, que el cierre se conecte con la historia
      y no sea "medio random", gancho en el cuadro 0, nada de logos ni colores de marcas, nada que
      compare o se presente como competencia de una empresa real, voseo y plural.

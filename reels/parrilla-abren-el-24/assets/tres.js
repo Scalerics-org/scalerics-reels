@@ -306,7 +306,8 @@ const AFUERA = mat(0x0f1a2e, 0.9);
 const tiraT = lienzo(512, 128, (x, w, h) => {
   const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#7a4420"); g.addColorStop(1, "#6a3a1a"); x.fillStyle = g; x.fillRect(0, 0, w, h);
   semilla = 41; for (let i = 0; i < 90; i++) { x.fillStyle = i % 3 ? "rgba(40,18,8,0.35)" : "rgba(190,120,60,0.35)"; x.beginPath(); x.ellipse(az() * w, az() * h, 4 + az() * 10, 2 + az() * 5, az() * 3, 0, 7); x.fill(); }
-  x.fillStyle = "rgba(40,18,6,0.3)"; for (let k = 0; k < 6; k++) x.fillRect(30 + k * 86, 0, 8, h);   // marcas de la parrilla
+  for (let k = 0; k < 8; k++) { x.fillStyle = k % 2 ? "rgba(60,26,8,0.55)" : "rgba(150,90,40,0.25)"; x.beginPath(); x.moveTo(k * 64, 0); x.bezierCurveTo(k * 64 + 20, h * 0.3, k * 64 - 10, h * 0.6, k * 64 + 12, h); x.lineTo(k * 64 + 44, h); x.bezierCurveTo(k * 64 + 30, h * 0.6, k * 64 + 54, h * 0.3, k * 64 + 36, 0); x.fill(); }
+  x.fillStyle = "#d8c08c"; for (let k = 0; k < 8; k++) { x.beginPath(); x.ellipse(32 + k * 64, h * 0.45, 5, h * 0.3, 0.1, 0, 7); x.fill(); }   // vetas de grasa   // marcas de la parrilla
   x.fillStyle = "#e6cf9a"; x.fillRect(0, h - 22, w, 22); x.fillStyle = "#c9a96a"; x.fillRect(0, h - 26, w, 5);   // la grasa
 });
 const TIRA_C = new THREE.MeshStandardMaterial({ map: tiraT, color: 0x6e5040, roughness: 0.95 }), TIRA_T = mat(0x45200c, 0.9), TIRA_G = mat(0xe0c690, 0.85), HUESO = mat(0xe6d8b8, 0.85), MEDULA = mat(0xb5705a, 0.85);
@@ -318,7 +319,7 @@ function crearTira(L = 0.5, W = 0.14) {
   const n = Math.max(2, Math.round(L / 0.12));
   for (let i = 0; i < n; i++) {
     const x = -L / 2 + (L / n) * (i + 0.5);
-    const h = mesh(new THREE.CylinderGeometry(0.012, 0.012, H + 0.004, 16), HUESO, x, H / 2 + 0.001, -0.01); h.scale.z = 1.6; g.add(h);
+    const h = mesh(new THREE.CylinderGeometry(0.016, 0.016, H + 0.008, 16), HUESO, x, H / 2 + 0.002, -W / 2 + 0.006); h.scale.z = 1.25; g.add(h);   // (r3) los huesos en el borde, sobresalen
   }
   return g;
 }
@@ -709,7 +710,7 @@ function dibujarP4(x, W, H, t) {
     x.fillStyle = "#ffffff"; x.strokeStyle = "#d9b3ad"; x.lineWidth = 4; x.beginPath(); x.roundRect(20, y, W - 40, 108, 24); x.fill(); x.stroke();
     avatar(x, { fondo: col, tinta: "#ffffff", ini }, 74, y + 54, 36);
     x.fillStyle = NV; x.font = F(900, 42); x.fillText(nom, 128, y + 32);
-    x.fillStyle = "#b5483e"; x.font = F(800, 40); x.fillText(msg, 128, y + 78);
+    x.fillStyle = "#b5483e"; ajustar(x, msg, 800, 40, W - 40 - 128 - 20); x.fillText(msg, 128, y + 78);
   }));
   entra(x, t, T.mas7, 0, W, () => { chipTx(x, "+ 6 más: «ya encargué»", W / 2 - 230, 910, 38, RED, "#ffffff"); });
   // Walter: la nota de voz (avanza con su audio)
@@ -987,7 +988,9 @@ function poseFabian(t) {
     p = poseEn(t, [
       [0, { x: FAB_PAS.x, z: FAB_PAS.z, giro: -1.05, inclina: 0.02, ...aC(-0.2, 0.05), ...CARA.neutra, ...PLATOS_P }],
       [T.v02, { ...aC(-0.3, 0.12), ...CARA.neutra, cejas: { alto: 0.45, ang: 0.15 } }, 0.25],
-      [T.v04, { ...aC(-0.15, 0.0), ...OBVIO, ...PLATOS_ARRIBA }, 0.2],
+      [T.p2b, { giro: -0.5, ...aC(-0.1, 0.05) }, 0.01],   // (r3) a 3/4 hacia la cámara del contraplano
+      [T.v04, { ...aC(-0.1, 0.0), ...OBVIO, ...PLATOS_ARRIBA }, 0.2],
+      [T.p3, { giro: -1.05 }, 0.01],
       [T.v04 + LEN.v04 + 0.15, { ...PLATOS_P }, 0.3],
       // P4-P5: el domingo, con el trapo, en el salón
       [T.p4, { x: FAB_SAL.x, z: FAB_SAL.z, giro: -1.45, inclina: 0.05, ...aC(0.2, 0.25), ...CARA.neutra, manoD: [-0.2, 0.25, 0.4], codoD: [-0.9, -0.6, 0], manoI: [0.29, -0.08, 0.04] }, 0.01],
@@ -1070,7 +1073,7 @@ function renderAt(tIn) {
   fabian.raiz.visible = !insert && ["P2", "P2b", "P4", "P5", "Q1b", "Q4"].includes(pa);
   fabian.poner(poseFabian(t));
   PINZA.visible = !vacio && !(p2 && t >= T.q4 && t < T.c);
-  TENEDOR.visible = !vacio && t < (p2 ? T.c : P1);
+  TENEDOR.visible = !vacio && t < (p2 ? T.c : P1) && !["P1", "P3", "Q1"].includes(pa);   // (r3) en los planos del celular el tenedor cruzaba la pantalla
   const conTrapo = !p2 && t >= T.p4;
   const borrando = p2 && t >= T.q4 - 0.01 && t < T.escribe[0];
   TRAPO_M.visible = conTrapo || borrando; TRAPO_H.visible = !(conTrapo || borrando);
@@ -1094,7 +1097,7 @@ function renderAt(tIn) {
     celuR.visible = raul.raiz.visible;
   } else {
     const enMos = vacio; CEL_POS.copy(enMos ? CEL_MOS : CEL_PAR); ATRIL.position.set(CEL_POS.x, CEL_POS.y - 0.13, CEL_POS.z);
-    celuR.scale.setScalar(enMos ? 1.6 : 2.6); celuR.position.copy(CEL_POS); if (!enMos) celuR.position.y += 0.03; celuR.rotation.set(-0.16, enMos ? -0.12 : 0.1, 0);
+    const esc = enMos ? 1.6 : 2.6, apoyo = enMos ? MOS.alto : GRILL.base + 0.045; celuR.scale.setScalar(esc); celuR.position.copy(CEL_POS); celuR.position.y = apoyo + 0.081 * esc + 0.014; ATRIL.position.y = apoyo;   // (r3) el celular apoyado en el atril: el borde del atril cruzaba la pantalla celuR.rotation.set(-0.16, enMos ? -0.12 : 0.1, 0);
     const vibs = p2 ? [...T.qb.filter((_, i) => i % 2 === 0)] : [...T.burb, T.vib2, T.c23, T.c47, T.vib31];
     for (const v of vibs) if (t >= v - 0.08 && t < v + 0.3) celuR.position.x += Math.sin(t * 95) * 0.004;
   }
@@ -1151,7 +1154,7 @@ function renderAt(tIn) {
     if (pa === "P5") {
       const [cx, cy] = celPx();
       if (t >= T.vib31) ponerGlobo(GL.q31, cx + 330, cy + 300, ent(T.vib31), [cx + 40, cy + 120], 1);
-      const b = bR(); vuelo(GL.ra31, t, T.v07, [b[0] - 40, b[1] - 200], [cx + 10, cy - 160]);
+      const b = bR(); vuelo(GL.ra31, t, T.v07, [b[0] - 190, b[1] + 30], [cx - 30, cy + 60]);
       if (t >= T.v08) { const [x, y] = bF(); ponerGlobo(GL.v08, 640, 420, ent(T.v08), [x, y - 30], 5); }
     }
     // parte 2
@@ -1174,7 +1177,7 @@ function renderAt(tIn) {
     if (pa === "Q4" && t >= T.nota2) { ponerNota(t, T.v05_b); ponerGlobo(GL.nota, 540, 1640, ent(T.nota2), null, 2); if (t >= T.v05_b) ponerGlobo(GL.v05, 540, 1380, ent(T.v05_b), null, 3); }
     if (pa === "Q4b") {
       if (t < T.v13) { ponerNota(t, T.v05_b); ponerGlobo(GL.nota, 540, 1640, 1, null, 1); ponerGlobo(GL.v05, 540, 380, 1, null, 2); }
-      if (t >= T.v13 && t < T.rotQ4a + 0.1) { const [x, y] = bR(); ponerGlobo(GL.v13, 540, 380, ent(T.v13), [x, y - 40]); }
+      if (t >= T.v13 && t < T.rotQ4a) { const [x, y] = bR(); ponerGlobo(GL.v13, 540, 380, t < T.rotQ4a - 0.15 ? ent(T.v13) : 0.85 * (1 - sg(t, T.rotQ4a - 0.15, T.rotQ4a)), [x, y - 40]); }
       if (t >= T.rotQ4a) ponerGlobo(GL.rotQ4a, 540, 380, ent(T.rotQ4a), null, 1);
       if (t >= T.rotQ4b) ponerGlobo(GL.rotQ4b, 540, 530, ent(T.rotQ4b), null, 2);
     }

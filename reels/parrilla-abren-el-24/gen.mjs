@@ -44,7 +44,7 @@ T.p3 = r2(T.v04 + LEN.v04 + 0.18); T.c23 = r2(T.p3 + 0.1); T.c47 = r2(T.p3 + 0.5
 // P4 · domingo 1:40: el salón vacío y Raúl con el celular · P4i el celular: "¡Sí, abrimos el 24! ¿Te guardo?", las
 // respuestas en cascada, la nota de voz de Walter · P4c la pizarra con 3 renglones (la pausa) · P4d "Ahora, nada." y los
 // rótulos rojos
-T.p4 = r2(T.p3 + 0.85); T.p4i = r2(T.p4 + 0.32); T.envia = r2(T.p4i + 0.2); T.respuestas = [0.38, 0.54, 0.7, 0.86].map((d) => r2(T.p4i + d)); T.mas7 = r2(T.p4i + 1.0);
+T.p4 = r2(T.p3 + 0.85); T.p4i = T.p4; /* (r3) sin el general de 0,3 s (era un flash) */ T.envia = r2(T.p4i + 0.2); T.respuestas = [0.38, 0.54, 0.7, 0.86].map((d) => r2(T.p4i + d)); T.mas7 = r2(T.p4i + 1.0);
 T.nota = r2(T.p4i + 1.15); T.v05 = r2(T.nota + 0.06);
 T.p4j = r2(T.v05 + 1.3); T.p4c = r2(T.v05 + LEN.v05 + 0.05); T.p4d = r2(T.p4c + 0.72); T.v06 = r2(T.p4d + 0.1);
 T.rotV1 = r2(T.v06 + LEN.v06 + 0.06); T.rotV2 = r2(T.rotV1 + 0.3);
@@ -267,7 +267,7 @@ const S = [];
 const s = (f, t, db, o = {}) => S.push([f, r2(t), db, o]);
 const pop = (t, techo = -40) => s("sfx/pop.mp3", t, 0, { desde: 0.11, techo });
 const VOZ = [];
-const voz = (f, t, db = -1, o = {}) => { s(`voice/${f}.wav`, t, db, { voz: true, fin: 0.04, ...o }); VOZ.push([r2(t - 0.6), r2(t + LEN[f] + 0.4)]); };
+const voz = (f, t, db = -1, o = {}) => { s(`voice/${f}.wav`, t, db, { voz: true, fin: 0.04, ...o }); VOZ.push([r2(t - 0.9), r2(t + LEN[f] + 0.4)]); };
 const noti = (t, techo = -36) => { s("sfx/vibra.wav", t - 0.2, 0, { techo: techo - 2, dur: 0.5, fin: 0.1 }); s("sfx/notification.mp3", t - 0.05, 0, { techo, dur: 0.35, fin: 0.12 }); };
 const vibra = (t, techo = -38) => s("sfx/vibra.wav", t, 0, { techo, dur: 0.45, fin: 0.1 });
 const ding = (t, techo = -38) => s("sfx/cero.mp3", t, 0, { techo });
