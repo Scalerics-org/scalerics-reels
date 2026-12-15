@@ -457,6 +457,13 @@ mica.cuerpo.children.forEach((o) => { if (o.isMesh && o.geometry && o.geometry.t
 mica.cuerpo.children.forEach((o) => { if (o.isMesh && o.geometry && o.geometry.type === "LatheGeometry" && o.material.color && o.material.color.getHex() === MARCA.cr2) { o.scale.x *= 1.035; o.scale.z *= 1.035; } });
 const TODOS = [paola, mica, graciela, walter];
 { const pn = mica.poner; mica.poner = (p) => { pn(p); for (const b of mica.brazos) b.bola.scale.multiplyScalar(1.2); }; }   // (r3) el hombro de la manga más grande: tapa el borde del chaleco (asomaban astillas crema)
+{ const cr2 = new THREE.Color(MARCA.cr2).getHex(), cr2o = new THREE.Color(MARCA.cr2).multiplyScalar(0.8).getHex();
+  mica.cuerpo.traverse((o) => {
+    if (!o.isMesh || !o.material || !o.material.color) return;
+    const h = o.material.color.getHex();
+    if (o.geometry.type === "TorusGeometry" && Math.abs((o.geometry.parameters.radius ?? 0) - 0.075) < 1e-3) { o.visible = false; return; }   // (r3) sin las sisas: sus aros atravesaban la manga
+    if (h === cr2 || h === cr2o) { o.material = o.material.clone(); o.material.polygonOffset = true; o.material.polygonOffsetFactor = 2; o.material.polygonOffsetUnits = 8; }   // el chaleco pierde contra la manga donde se cruzan
+  }); }
 // ---- LA FILA (extras mudos): 8 personajes del elenco con ropa de la paleta (navy, crema, gris; nadie de verde), cada uno
 // con una caja o una bolsa de regalo. Quietos, con un balanceo mínimo; ojos abiertos.
 const GRIS = 0x9aa3b0;

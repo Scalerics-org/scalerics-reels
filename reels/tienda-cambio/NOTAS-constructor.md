@@ -193,7 +193,8 @@ en el local o se lo envían". Duración 47,7 s: no se recortó (el cartel creci�
 1. (ALTA) Mano suelta de Mica detrás de las copas (40,8-41,0) → Mica no suelta la caja dentro del plano: las manos quedan
    en la verde hasta el corte.
 2. Astillas del chaleco en el hombro de Mica → la bola del hombro de la manga 20 % más grande (envuelve `mica.poner`): tapa
-   el borde del chaleco.
+   el borde del chaleco; sin las sisas (aros crema que atravesaban la manga) y el chaleco con polygonOffset (pierde contra
+   la manga donde se cruzan). En el preview a tamaño completo queda una muesca chica en un hombro.
 3. Caja RESERVADA sobre la boca de Paola (Q2d) → cámara más alta (y 2,1, mira a 1,4): la caja queda debajo del mentón.
 4. Anteojo de Graciela como monóculo → Graciela 0,3 rad (17°) hacia cámara en el mostrador y, en los generales (cuadro 0 /
    portada, Q2, Q2c), la cabeza 0,45 rad más hacia cámara. Fondo limpio de la portada regenerado.
