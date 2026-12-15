@@ -1071,7 +1071,7 @@ function armarPlanos() {
   P("P4s", T.p4s, [[T.p4s, -0.02, 1.2, 2.2, -0.02, 0.92, -2.0, 50], [P1, -0.02, 1.2, 2.02, -0.02, 0.92, -2.0, 49.5]]);   // (r1) más abierto: los dos que copian, enteros
   P("Q1", P2, [[P2, ...CAM0], [T.sube, ...mv(CAM0, [0, 0, -0.12], -1)], [T.sube + 0.5, -0.2, 1.5, 2.2, -0.3, 1.22, -1.4, 50], [T.q1i, -0.25, 1.52, 2.05, -0.32, 1.25, -1.5, 48]]);
   P("Q1i", T.q1i, [[T.q1i, ...CAM0]]);
-  P("Q2", T.q2, [[T.q2, TAB.x - 0.38, 1.8, -5.08, TAB.x - 0.26, 1.0, -3.9, 54], [T.q2i, TAB.x - 0.37, 1.77, -5.03, TAB.x - 0.26, 1.0, -3.9, 53]]);   // (r1) desde el lado de Mauro: la pantalla prendida con su dedo, la caja con BANDAS y la sala tranquila al fondo
+  P("Q2", T.q2, [[T.q2, TAB.x - 0.85, 1.95, -5.0, TAB.x - 0.3, 0.86, -3.9, 52], [T.q2i, TAB.x - 0.83, 1.92, -4.95, TAB.x - 0.3, 0.86, -3.9, 51]]);   // (r1) desde el lado de Mauro: la pantalla prendida con su dedo, la caja con BANDAS y la sala tranquila al fondo
   P("Q2i", T.q2i, [[T.q2i, ...CAM_2S]]);
   P("Q2n", T.q2n, [[T.q2n, ...mv(CAM_2S, [0, 0, 0.2], 1)], [T.q2m, ...CAM_2S]]);
   P("Q2m", T.q2m, [[T.q2m, ...mv(CAM_M, [0.12, 0, 0, 0.12])], [T.q2e, ...mv(CAM_M, [0.12, 0, -0.08, 0.12], -0.6)]]);
