@@ -1165,7 +1165,7 @@ function ponerObjetos(t, pa) {
   let k = 0; for (const [i, r] of RELLENO.entries()) { const L = lugarSocio(i, t, pa); if (L && L[3] === "curl" && k < 4) { for (const lado of ["I", "D"]) { const m = MANCS[k++]; if (!m) break; m.visible = true; enManoDe(m, r, lado, V3(0, 0, 0)); m.rotation.set(0, r.raiz.rotation.y + Math.PI / 2, 0); } } }
   for (; k < 4; k++) MANCS[k].visible = false;
   ponerReloj(19, !q ? (t >= T.p3 ? 35 : 0) : t >= T.q3 ? 35 : t >= T.q2 ? 2 : 0);
-  EST.visible = pa !== "P2b" && pa !== "C"; RELOJ.visible = EST.visible && !["P1", "Q1", "Q4", "Q4n", "Q4g", "P4m", "P4s", "C"].includes(pa) && VER !== "portada";   // (r2) en Q4/Q4g quedaba cortado en el borde   // (r1 G12) en P1/Q1 la hora la da el chip
+  EST.visible = pa !== "P2b" && pa !== "C"; RELOJ.visible = EST.visible && !["P1", "Q1", "Q2n", "Q4", "Q4n", "Q4g", "P4m", "P4s", "C"].includes(pa) && VER !== "portada";   // (r2) en Q4/Q4g quedaba cortado en el borde   // (r1 G12) en P1/Q1 la hora la da el chip
 }
 
 // =====================================================================================================

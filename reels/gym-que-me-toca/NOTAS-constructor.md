@@ -168,3 +168,36 @@ oculto ahí. Fondo de la portada: Graciela con el puño apoyado en vez del índi
 Para la ronda 2 (visto y no corregido): el reloj 3D asoma cortado arriba en Q4n (37,3-38,5) y en P4m; en la portada el sello
 GIMNASIOS cae sobre la vincha de Graciela y las cabezas tocan el borde de arriba (dentro del recorte 4:5 se leen enteras las
 caras); P4s y el cierre dejan la franja de abajo (y > 1500) lisa.
+
+## Corrección ronda 2 (revision-sonido-r2.md, revision-arte-r2.md, revision-guion-r2.md)
+- ALTA sonido: "Graciela, la tuya no aparece." y "¿Ya?" estaban mudas (`pega()` con `afade ... curve=nofade` dejaba en cero
+  la primera toma). Filtro → `[0]atempo=$2,apad=pad_dur=$5[a]`; `bash partes/procesar.sh`: el STT oye m7 "Graciela la tuya no
+  aparece hace la de Nacho" y n12 "ya cuentas van" (el "Cuántas" sale "cuentas" en el STT, como antes). Mismas duraciones.
+  El tramo de 14,5 s ahora da voz +14,3 LU sobre el resto (mínimo del reel).
+- Arte (medios):
+  - Q3s: Mauro ya no toca a Graciela (el brazo rígido se metía en el hombro): a su lado le marca la bajada con la mano
+    señalando abajo, de frente (se le ven los dos ojos); Graciela baja a la sentadilla enseguida; cámara nueva con los dos enteros.
+  - Q4: cámara más abierta (z 1,95 → 1,8, fov 52): Graciela y Nacho enteros. Nacho sostiene la pesa ARRIBA (a la altura del
+    pecho) durante "Nacho, ¿y eso?" / "Rutina nueva." (el balanceo se congela en el punto alto y sigue después).
+  - P3 / P4m / Q2n / Q2e / Q3 (CAM_2S): más abierta (fov 44 → 49, un poco más atrás): Nacho y Graciela enteros. La burbuja
+    de "Mauro, ¿me cambiás la rutina?" baja (no pisa el reloj).
+  - Reloj 3D: oculto en P4m, P4s, Q2n, Q4, Q4n, Q4g, C y en la portada (quedaba cortado o tapado por burbujas).
+  - P4s: push-in (z 2,2 → 1,75): Graciela y Nacho llenan el cuadro; las burbujas "1…" "2…" ya no pisan el reloj.
+  - Cartel: las letras entran más rápido y el texto queda hasta que lo tapa el iris: "Un sistema / más tarde…" completo
+    ~1 s, sin verde vacío.
+  - P2b: cámara más baja y cerrada (sin el techo de afuera); las 5 burbujas mudas a los costados, más chicas (no tapan
+    caras); Mauro tiene pelo en la nuca (casco de pelo atrás de la cabeza, `nuca` en tres.js; de frente no cambia).
+  - Mauro "cíclope": la cabeza y el cuerpo giran menos hacia el otro en P1 (Ya te digo), P3, P3m, P4 y Q2n (`menosGiro`):
+    se le ven los dos ojos.
+  - P3f/P3d: la ficha más abajo (FCY 810 → 870) y fondo del inserto sin la franja crema lisa (navy con franja verde).
+  - Q2: cámara de frente desde el lado del socio, con EST visible: Mauro entero mirando la tablet, la caja con FICHAS
+    tachado → BANDAS adelante (se lee).
+  - Cierre: cámara más baja (my 0,40 → 0,56, fov 44): aire arriba de Mauro. La franja de abajo (y > 1500) sigue siendo
+    piso: la tarjeta y la línea chica no pueden bajar más (G3, y ≤ 1500).
+  - Portada: CAM_PORTADA más lejos y más baja: Graciela entera, el sello cae arriba de su pelo, sin el reloj.
+- Bajos: cronómetro del pecho dice "0:30" en la parte 2; marco de los celulares de Graciela (insertos y 3D) navy en vez de
+  lila; "Al día: 20" en navy; pesa arriba en el diálogo (guion 3).
+- No corregido: m18 sigue ×1,12 (a 1,0 el reel pasa de 45 s; el STT oye la línea entera y la envolvente marca "comen-TÁ");
+  m7 no se corrió 0,2 s (también alargaría); "4 se fueron así" queda (arte 20, bajo; la r2 de guion lo dio por bueno);
+  Q1 Nacho que se levanta rápido (arte 14), botellas detrás de las orejas en Q2m (19), Graciela con las manos en la cintura
+  en Q4g (guion 5): bajos, sin tocar. `n3` "Mauro" flojo: sin escuchar no se toca.
