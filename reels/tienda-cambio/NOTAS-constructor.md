@@ -146,3 +146,45 @@ Mezcla: -14,0 LUFS, pico -4,4 dBTP; voz contra resto mínimo 6,5 LU (medir.py, t
 Además: Mica guarda la verde en el estante (Q3e, 40,0-40,5 s) más cerca (x -1,42): los brazos ya no se estiran largos.
 Quedan flojos (de "Lo que sé que quedó flojo"): el cartel CASA PAO cortado en el borde en algunos planos de la puerta, Mica
 chica en el general de Q4g; Walter estira el brazo al apoyar la caja (13,0 s).
+
+## Corrección ronda 2 (15-12)
+Tiempos: **47,67 s** · P1 0-21,50 · cartel 21,50-23,92 (2,42 s) · parte 2 + cierre 23,75 s (50 %) · cierre 44,65 (3,02 s).
+
+Arte (revision-arte-r2.md):
+1. Dedos de Mica en la caja verde (40-40,5) → las manos agarran la caja por el costado de su lado y hacia atrás (por fuera
+   del volumen); Mica ya estaba más cerca del estante (brazos cortos). Las astillas del hombro no se ven en el preview.
+2. Walter: aro negro en la cadera → era el ruedo navy de la campera (torus): oculto para Walter. Walter un paso más cerca
+   del mostrador (x 0,60) y la caja baja del brazo al mostrador en 0,24 s, con la mano pasando de abajo a la tapa (#11).
+3. Remate del remate (21,25) → sin la tabla en la frente (el brazo cruzaba la cara): Mica deja caer la cabeza sobre la
+   planilla con los ojos cerrados. Cámara nueva por arriba del hombro de Walter: Mica al centro, la fila asomada en la
+   puerta, sin techo vacío ni la manga de Paola en el borde.
+4. Portada → "¿Tenés el" en un renglón (espacio duro) y "ticket?" abajo, escala 0,72: el "¿" ya no cae sobre la "E" y el
+   título más bajo deja libre la cara de Paola.
+5. Saludo de Mica → la mano al costado de la cabeza (más afuera y más abajo), no en el rodete.
+6. Contraplanos de perfil → cámaras de Graciela y Walter 9-17° más de frente (-1,08 / -1,15 rad) y la de Graciela más alta (el moño de
+   la caja queda debajo de la boca); Paola en Q2d de 0,42 a 0,85 rad.
+7. Burbuja de Q1 → cámara del living apuntando más arriba: Graciela más abajo, la burbuja arriba con la cola hacia ella.
+8. Tarjeta del ticket → título 58 (antes 68, tocaba el borde), QR más chico, "Cambialo desde tu casa" a 50 y más arriba.
+9. Piso vacío en Q2 → cámara propia más baja y más cerca; Q2c desde más arriba: Mica por encima de las cajas.
+10. Cierre → Paola más abajo y más grande (el rótulo no le pisa la cabeza); tarjeta y línea chica bajadas (1160 / 1566).
+12. Dedos sueltos en el inserto de la etiqueta → Paola oculta en el inserto; el giro de la caja termina apenas entra.
+13. "CAMBIOS" se ajusta al ancho del cartón. El cartel "CASA PAO · IMPORTADOS" sigue cortado en el borde en el reloj (9 s)
+    y en P4g (baja, decorado de fondo: no se tocó).
+14. Panel → "Pendientes:" con "Lucía · Saldo a favor" / "Rodrigo · Otro producto" a 50 px (≥ 32 en pantalla); avatar de
+    Paola en "Ya se anotó sola." y de Graciela en su burbuja fuera de cuadro (Q2i).
+
+Sonido (revision-sonido-r2.md):
+1. Cama → murmullo comprimido (acompressor, opción `comp`) y más alto en toda la parte 1; música con ducking 0,5 (antes
+   0,3) y antes del stinger 0,62; parte 2 +2 dB. Resto: parte 1 -38,6 LUFS (stem) contra -42,9 de la parte 2.
+2. Cierre 3,02 s (cola 0,27 s).  3. "El Chuy me queda lejos." → toma 12-walter-a (STT sin contexto: "el Chuy me queda
+   lejos" 0,91).  4. "¿Ya está?" → +5,5 dB en ese tramo (antes 3,5). Se probaron 3 tomas nuevas solo de "¿Ya está?"
+   (partes/21-graciela, l3.tsv): el STT no reconoce ninguna (tampoco la vieja), así que no hay con qué elegir sin oído;
+   la burbuja lo escribe.  5. "¿Tenés el ticket?" → el STT sin contexto da "tienes" en las 3 tomas y en la final (el modelo
+   es-UY tira a "tienes"); "tenés" aparece como alternativa. No se cambió: hay que escucharlo.  6. Narrador 0,08 s antes
+   y cartel 0,12 s más largo: termina 0,1 s antes del corte; Graciela entra 0,48 s después.  7. Pausa del callback "Es un
+   regalo. No se pregunta." 0,58 s.  8. Sin el bip del lector sin acción.  9. Sin la campanita del cuadro 0.
+10. Limitador por voz a 0,95.  11. Burbuja "¿Ya está? / ¿Y mi nuera se entera?".
+Mezcla: -14,0 LUFS, pico -4,4 dBTP (mezcla.wav); voz contra resto mínimo 12,7 LU (medir.py); sin voz máximo -31,3.
+
+Guion (revision-guion-r2.md): panel sin "retirar" un saldo a favor; descripcion.txt con "¿Y cuánto salió?" y "lo retira
+en el local o se lo envían". Duración 47,7 s: no se recortó (el cartel creció 0,12 s y la pausa del callback 0,2 s).

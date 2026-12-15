@@ -840,9 +840,9 @@ const CAM_GEN2 = (k) => [0.3, lerp(1.8, 1.76, k), lerp(3.4, 3.25, k), 0.3, 1.18,
 const CAM_DOS2 = (k) => [0.1, 1.95, lerp(4.0, 3.85, k), 0.12, 1.22, -0.4, 44];   // (r2) Q2c: desde más arriba, Mica por encima de las cajas
 const camA = (P, ang, d, y, my, fov) => (k) => { const [x, z] = dirC(P, ang, d * (1 - 0.05 * k)); return [x, y, z, P.x, my, P.z, fov]; };
 const CAM_PAO = camA(PA, 0.93, 2.45, 1.56, 1.42, 40);        // Paola desde el lado del cliente (3/4)
-const CAM_GRA = camA(CL, -1.2, 2.45, 1.72, 1.42, 40);   // (r2) más de frente: los dos ojos y la boca adentro de la cara
+const CAM_GRA = camA(CL, -1.08, 2.45, 1.86, 1.42, 40);   // (r2) más de frente: los dos ojos y la boca adentro de la cara
 const CAM_PAO_ALTA = camA(PA, 0.85, 2.5, 1.72, 1.42, 40);   // (r2) más de frente   // Q2d: por arriba de las cajas del mostrador (la boca de Paola libre)       // el cliente desde el lado de Paola (3/4)
-const CAM_GRA2 = (k) => { const [x, z] = dirC(CL, -1.2, lerp(2.3, 2.0, k)); return [x, 1.72, z, CL.x, 1.45, CL.z, 38]; };   // (r2) más alta: el moño de la caja queda debajo de la boca
+const CAM_GRA2 = (k) => { const [x, z] = dirC(CL, -1.08, lerp(2.3, 2.0, k)); return [x, 1.88, z, CL.x, 1.47, CL.z, 38]; };   // (r2) más alta: el moño de la caja queda debajo de la boca
 const CAM_DOS = (k) => [0.1, 1.58, lerp(4.5, 4.35, k), 0.12, 1.26, 0.1, 44];
 const CAM_WAL = camA(CL, -1.15, 2.5, 1.58, 1.5, 30);   // (r2) más de frente
 const CAM_PAOCU = camA(PA, 0.85, 2.5, 1.58, 1.5, 30);
