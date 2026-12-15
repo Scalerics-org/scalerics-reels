@@ -8,7 +8,7 @@ mkdir -p assets/voice partes/tmp
 AT=${AT:-1.1}   # Gemini habla lento: todas un 10 % más rápidas
 tal() { local h=""; [ -n "$4" ] && h="silenceremove=stop_periods=-1:stop_duration=$4:stop_threshold=-40dB,"; ffmpeg -loglevel error -y -i partes/rec/$1.wav -af "${h}atempo=${3:-$AT}" -ar 48000 -ac 1 assets/voice/$2.wav; }
 # pega <tomaA> <atempoA> <tomaB> <atempoB> <hueco> <salida>: dos tomas pegadas con un silencio en el medio
-pega() { ffmpeg -loglevel error -y -i partes/rec/$1.wav -i partes/rec/$3.wav -filter_complex "[0]atempo=$2,afade=t=out:st=0:d=0.001:curve=nofade,apad=pad_dur=$5[a];[1]atempo=$4[b];[a][b]concat=n=2:v=0:a=1" -ar 48000 -ac 1 assets/voice/$6.wav; }
+pega() { ffmpeg -loglevel error -y -i partes/rec/$1.wav -i partes/rec/$3.wav -filter_complex "[0]atempo=$2,apad=pad_dur=$5[a];[1]atempo=$4[b];[a][b]concat=n=2:v=0:a=1" -ar 48000 -ac 1 assets/voice/$6.wav; }
 tal ${G1:-01-graciela-b}  g1                 # Graciela (Gacrux) "Mauro, ¿qué me toca hoy?"
 tal ${M2:-02-mauro-a}     m2  $AT 0.28       # Mauro (Sadaltager) "Ya te digo. Busco tu ficha."
 tal ${N3:-03-nacho-a}     n3                 # Nacho (Achird) "Mauro, ¿me cambiás la rutina?"

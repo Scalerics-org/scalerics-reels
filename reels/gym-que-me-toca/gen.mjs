@@ -201,7 +201,7 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
   ESC.push([id, P1, dur, "abajo"]);
   const palabraL = (w) => [...w].map((ch) => `<span class="l">${ch}</span>`).join("");
   const lin = (cls, ws) => `<span class="linea ${cls}">${ws.map(palabraL).join('<span class="esp"></span>')}</span>`;
-  const LB = Number(process.env.LB ?? 0.45), LC = Number(process.env.LC ?? 0.78);   // "más tarde…" entra con la voz
+  const LB = Number(process.env.LB ?? 0.45), LC = Number(process.env.LC ?? 0.22);   // "más tarde…" entra con la voz
   escena(id, dur, {
     css: `
     P .fondo { position: absolute; inset: -200px; background: ${G}; }
@@ -239,14 +239,14 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
       qa(".bu").forEach((b, i) => tl.fromTo(b, { y: 0 }, { y: -220 - i * 30, duration: ${dur}, ease: "none", immediateRender: true }, 0));
       const nA = qa(".linea.a .l").length, nB = qa(".linea.b .l").length;
       qa(".l").forEach((l, i) => {
-        const t0 = i < nA ? i * 0.025 : i < nA + nB ? ${LB} + (i - nA) * 0.025 : ${LC} + (i - nA - nB) * 0.03;
+        const t0 = i < nA ? i * 0.02 : i < nA + nB ? ${LB} + (i - nA) * 0.02 : ${LC} + (i - nA - nB) * 0.02;   // (r2) la frase entera a los ~0,6 s: se lee completa ~1 s
         tl.fromTo(l, { scale: 0.35, opacity: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, opacity: 1, y: 0, rotation: 0, duration: 0.3, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; t0 + 0.32 + k * 0.2 < ${r2(dur - 0.25)}; k++) {
           const s = k % 2 ? 1 : -1;
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.32 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { opacity: 0, duration: 0.08, ease: "none" }, ${r2(dur - 0.45)});   // el texto se va antes de que abra el iris`,
+      tl.to(q(".texto"), { opacity: 0, duration: 0.06, ease: "none" }, ${r2(dur - 0.08)});   // (r2) el texto queda hasta que el iris lo tapa: sin verde vacío`,
   });
 }
 
@@ -347,7 +347,7 @@ for (const t of [T.p4s + 0.35, T.p4s + 0.97]) s("sfx/k-cloth_1.wav", t, 0, { tec
 s("sfx/stinger.wav", P1 - 0.24, 0, { techo: -36, dur: 0.7, fin: 0.25, full: true });   // (r1 S3) el stinger ANTES del narrador, con la música cortada ahí
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 + 0.02), r2(P1 + 0.06 + LEN.nar + 0.3)]);
 s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -42, sinDuck: true, sinHueco: true });
-for (const d of [0.02, Number(process.env.LC ?? 0.78)]) pop(P1 + d + 0.04, -44);
+for (const d of [0.02, Number(process.env.LC ?? 0.22)]) pop(P1 + d + 0.04, -44);
 s("sfx/whoosh.mp3", P2 - 0.3, 0, { techo: -44 });
 // ---- parte 2 ----
 // la sala otra vez: la música más llena, menos murmullo

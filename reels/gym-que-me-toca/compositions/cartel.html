@@ -51,14 +51,14 @@
       qa(".bu").forEach((b, i) => tl.fromTo(b, { y: 0 }, { y: -220 - i * 30, duration: 1.74, ease: "none", immediateRender: true }, 0));
       const nA = qa(".linea.a .l").length, nB = qa(".linea.b .l").length;
       qa(".l").forEach((l, i) => {
-        const t0 = i < nA ? i * 0.025 : i < nA + nB ? 0.45 + (i - nA) * 0.025 : 0.78 + (i - nA - nB) * 0.03;
+        const t0 = i < nA ? i * 0.02 : i < nA + nB ? 0.45 + (i - nA) * 0.02 : 0.22 + (i - nA - nB) * 0.02;   // (r2) la frase entera a los ~0,6 s: se lee completa ~1 s
         tl.fromTo(l, { scale: 0.35, opacity: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, opacity: 1, y: 0, rotation: 0, duration: 0.3, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; t0 + 0.32 + k * 0.2 < 1.49; k++) {
           const s = k % 2 ? 1 : -1;
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.32 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { opacity: 0, duration: 0.08, ease: "none" }, 1.29);   // el texto se va antes de que abra el iris
+      tl.to(q(".texto"), { opacity: 0, duration: 0.06, ease: "none" }, 1.66);   // (r2) el texto queda hasta que el iris lo tapa: sin verde vacío
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();
