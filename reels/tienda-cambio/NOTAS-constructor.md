@@ -188,3 +188,19 @@ Mezcla: -14,0 LUFS, pico -4,4 dBTP (mezcla.wav); voz contra resto mínimo 12,7 L
 
 Guion (revision-guion-r2.md): panel sin "retirar" un saldo a favor; descripcion.txt con "¿Y cuánto salió?" y "lo retira
 en el local o se lo envían". Duración 47,7 s: no se recortó (el cartel creció 0,12 s y la pausa del callback 0,2 s).
+
+## Corrección ronda 3 (15-12)
+1. (ALTA) Mano suelta de Mica detrás de las copas (40,8-41,0) → Mica no suelta la caja dentro del plano: las manos quedan
+   en la verde hasta el corte.
+2. Astillas del chaleco en el hombro de Mica → la bola del hombro de la manga 20 % más grande (envuelve `mica.poner`): tapa
+   el borde del chaleco.
+3. Caja RESERVADA sobre la boca de Paola (Q2d) → cámara más alta (y 2,1, mira a 1,4): la caja queda debajo del mentón.
+4. Anteojo de Graciela como monóculo → Graciela 0,3 rad (17°) hacia cámara en el mostrador y, en los generales (cuadro 0 /
+   portada, Q2, Q2c), la cabeza 0,45 rad más hacia cámara. Fondo limpio de la portada regenerado.
+5. "¿Ya está?" → g5 armada con "¿Ya está?" de 21-graciela-b + 0,22 s + "¿Y mi nuera se entera?" de 15-graciela-c (desde
+   1,25 s), cada mitad normalizada aparte, sin el refuerzo de +5,5 dB. STT es-US latest_long: "ya está y mi nuera se entera"
+   (0,92). "Tenés" no se tocó.
+Bajos: no se tocaron el ojo de Walter de espaldas (ya pasa por `ojoLejano`), ni la separación del "¿" y la "T" de la portada
+(`separacion` solo separa la chica de la grande; habría que tocar herramientas/portada.html, que es de todos los reels). El
+murmullo de la parte 1 no subió: ya está en el techo de -31 por efecto. Stems regenerados (MEDIR=1).
+Tiempos: 47,53 s (g5 0,12 s más corta) · cierre 3,0 s.

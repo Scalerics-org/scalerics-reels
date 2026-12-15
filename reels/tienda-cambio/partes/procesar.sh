@@ -32,14 +32,18 @@ cortar 11-paola-c    pa5  ""                              "$N"            # Paol
 cortar 12-walter-a   w3   ""                              "$N"            # Walter "El Chuy me queda lejos." (r2: la toma a, "Chuy" más claro sin contexto)
 cortar 13-graciela-a g4   "0.88:1.08:0.12 2.08:2.66:0.18" "$V"            # Graciela "¡Mirá! Tenía ticket. Y sin precio." (r1: la toma a, "ticket" bien acentuado)
 cortar 14-paola-b    pa6  ""                              "$V"            # Paola "¿El código, Graciela?"
-cortar 15-graciela-c g5   "0.72:1.25:0.2 2.02:2.38:0.08"  "volume=enable='lt(t,0.74)':volume=5.5dB,$V"   # Graciela "¿Ya está? ¿Y mi nuera se entera?" (r1: "¿Ya está?" +3,5 dB)
+# (r3) g5 = "¿Ya está?" de la toma 21-graciela-b (la única que el STT es-US oye "ya está") + 0,22 s + "¿Y mi nuera se entera?"
+# de 15-graciela-c (desde 1,25 s, con su hueco recortado); cada mitad normalizada por separado, sin el refuerzo de +5,5 dB
+cortar 21-graciela-b g5ya ""                              "$V"
+cortar 15-graciela-c g5cola "2.02:2.38:0.08"              "$V" 1.25
 cortar 16-paola-a    pa7  ""                              "volume=-3dB,atempo=1.04"   # Paola "Es un regalo. No se pregunta."
 cortar 17-paola-f    pa8  ""                              "$N"            # Paola "Ya se anotó sola."
 cortar 18-paola-a    pa9  ""                              "$N"            # Paola "¿El código, Walter?"
 cortar 19-walter-a   w4   ""                              "$N"            # Walter "Me voy al Chuy."
 cortar 20-paola-b    pa10 ""                              "$N"            # Paola a cámara "Comentá CAMBIO y te mando cómo funciona para tu tienda."
 rm -f assets/voice/w1.wav
-for v in g1 pa1 g2 pa2 g3 mi1 pa4 w2 pa5 w3 g4 pa6 g5 pa7 pa8 pa9 w4 pa10; do norm $v; done
+for v in g1 pa1 g2 pa2 g3 mi1 pa4 w2 pa5 w3 g4 pa6 g5ya g5cola pa7 pa8 pa9 w4 pa10; do norm $v; done
+ffmpeg -loglevel error -y -i assets/voice/g5ya.wav -i assets/voice/g5cola.wav -filter_complex "[0]apad=pad_dur=0.22[a];[a][1]concat=n=2:v=0:a=1" -ar 48000 -ac 1 assets/voice/g5.wav && rm -f assets/voice/g5ya.wav assets/voice/g5cola.wav
 norm pa3 2     # "Después." va fuera de cuadro: 2 dB más
 # narrador del cartel: la toma de tienda-paysandu ("Una tienda online más tarde.", Rasalgethi), tal cual
 cp ../tienda-paysandu/assets/voice/narrador.wav assets/voice/narrador.wav

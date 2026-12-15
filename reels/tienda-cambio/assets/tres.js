@@ -456,6 +456,7 @@ graciela.cabeza.children.filter((o) => o.isMesh && Math.abs(o.scale.y - 0.07) < 
 mica.cuerpo.children.forEach((o) => { if (o.isMesh && o.geometry && o.geometry.type === "TorusGeometry" && Math.abs((o.geometry.parameters.radius || 0) - 0.075) < 0.001) o.scale.multiplyScalar(1.12); });
 mica.cuerpo.children.forEach((o) => { if (o.isMesh && o.geometry && o.geometry.type === "LatheGeometry" && o.material.color && o.material.color.getHex() === MARCA.cr2) { o.scale.x *= 1.035; o.scale.z *= 1.035; } });
 const TODOS = [paola, mica, graciela, walter];
+{ const pn = mica.poner; mica.poner = (p) => { pn(p); for (const b of mica.brazos) b.bola.scale.multiplyScalar(1.2); }; }   // (r3) el hombro de la manga más grande: tapa el borde del chaleco (asomaban astillas crema)
 // ---- LA FILA (extras mudos): 8 personajes del elenco con ropa de la paleta (navy, crema, gris; nadie de verde), cada uno
 // con una caja o una bolsa de regalo. Quietos, con un balanceo mínimo; ojos abiertos.
 const GRIS = 0x9aa3b0;
@@ -841,7 +842,7 @@ const CAM_DOS2 = (k) => [0.1, 1.95, lerp(4.0, 3.85, k), 0.12, 1.22, -0.4, 44];  
 const camA = (P, ang, d, y, my, fov) => (k) => { const [x, z] = dirC(P, ang, d * (1 - 0.05 * k)); return [x, y, z, P.x, my, P.z, fov]; };
 const CAM_PAO = camA(PA, 0.93, 2.45, 1.56, 1.42, 40);        // Paola desde el lado del cliente (3/4)
 const CAM_GRA = camA(CL, -1.08, 2.45, 1.86, 1.42, 40);   // (r2) más de frente: los dos ojos y la boca adentro de la cara
-const CAM_PAO_ALTA = camA(PA, 0.85, 2.5, 1.72, 1.42, 40);   // (r2) más de frente   // Q2d: por arriba de las cajas del mostrador (la boca de Paola libre)       // el cliente desde el lado de Paola (3/4)
+const CAM_PAO_ALTA = camA(PA, 0.85, 2.5, 2.1, 1.4, 40);   // (r3) más alta: la caja RESERVADA queda debajo de la boca   // (r2) más de frente   // Q2d: por arriba de las cajas del mostrador (la boca de Paola libre)       // el cliente desde el lado de Paola (3/4)
 const CAM_GRA2 = (k) => { const [x, z] = dirC(CL, -1.08, lerp(2.3, 2.0, k)); return [x, 1.88, z, CL.x, 1.47, CL.z, 38]; };   // (r2) más alta: el moño de la caja queda debajo de la boca
 const CAM_DOS = (k) => [0.1, 1.58, lerp(4.5, 4.35, k), 0.12, 1.26, 0.1, 44];
 const CAM_WAL = camA(CL, -1.15, 2.5, 1.58, 1.5, 30);   // (r2) más de frente
@@ -1055,7 +1056,8 @@ function poseGraciela(t) {
     bocaVoz(pr, t, T.g4, ENV.g4, 0.6);
     return pr;
   }
-  const pr = { x: CL.x, y: 0, z: CL.z, giro: CL.giro, inclina: 0.03, ...CARA.sonrisa, ...BRAZOS.costado, t };
+  const GG = CL.giro + 0.3;   // (r3) Graciela en el mostrador 17° hacia la cámara: de 3/4 de espaldas el anteojo se leía como monóculo
+  const pr = { x: CL.x, y: 0, z: CL.z, giro: GG, inclina: 0.03, ...CARA.sonrisa, ...BRAZOS.costado, t };
   pr.cabeza = { giro: 0, asiente: 0.02, ladea: 0.04 }; pr.ojos = { abiertos: 1, x: 0, y: 0, feliz: 0.25 }; pr.cejas = { alto: 0.4, ang: 0.25 }; pr.boca = { sonrisa: 0.5, abierta: 0, ancho: 1 };
   if (t < P2) {
     // P1: primera en la fila, las manos en la caja apoyada
@@ -1063,18 +1065,20 @@ function poseGraciela(t) {
     if (t >= T.pa1 + 0.3 && t < T.pa2) { pr.cejas = { alto: 0.95, ang: 0.4 }; pr.boca = { sonrisa: 0.15, abierta: 0, ancho: 0.95 }; pr.cabeza.ladea = 0.1; }
     if (t >= T.pa2 + 0.3) { pr.cabeza = { giro: 0, asiente: -0.1, ladea: -0.05 }; pr.ojos = { abiertos: 0.82, x: 0, y: 0.05, feliz: 0.1 }; pr.cejas = { alto: 0.75, ang: 0.1 }; pr.boca = { sonrisa: 0.4, abierta: 0, ancho: 0.95 }; }
     bocaVoz(pr, t, T.g1, ENV.g1, 0.6); bocaVoz(pr, t, T.g2, ENV.g2, 0.6); bocaVoz(pr, t, T.g3, ENV.g3, 0.55);
+    if (t < T.p1b) pr.cabeza = { ...pr.cabeza, giro: (pr.cabeza.giro || 0) + 0.45 };   // (r3) el general del cuadro 0 (y la portada)
     return pr;
   }
   // Q2: entra caminando con la caja; la apoya; muestra el código en el celular
   const u = sg(t, T.q2 + 0.05, T.q2 + 1.05), e = u * u * (3 - 2 * u);
   pr.x = lerp(ENTRA_G[0], CL.x, e); pr.z = lerp(ENTRA_G[1], CL.z, e);
-  pr.giro = lerp(Math.atan2(CL.x - ENTRA_G[0], CL.z - ENTRA_G[1]), CL.giro + 0.0, eio(sg(u, 0.7, 1))) ; pr.paso = sg(u, 0, 0.08) * (1 - sg(u, 0.86, 1));
+  pr.giro = lerp(Math.atan2(CL.x - ENTRA_G[0], CL.z - ENTRA_G[1]), GG, eio(sg(u, 0.7, 1))) ; pr.paso = sg(u, 0, 0.08) * (1 - sg(u, 0.86, 1));
   if (u < 1) { pr.lleva = "verde"; pr.boca.sonrisa = 0.75; pr.ojos.feliz = 0.4; }
   else { pr.muestra = 1; }
   if (t >= T.q2c) { pr.cejas = { alto: 0.9, ang: 0.45 }; pr.boca = { sonrisa: 0.45, abierta: 0, ancho: 1 }; }
   if (t >= T.g5 + LEN.g5 * 0.36) { const k = eio(sg(t, T.g5 + LEN.g5 * 0.36, T.g5 + LEN.g5 * 0.36 + 0.3)); pr.inclina = lerp(0.03, 0.09, k); pr.cabeza = { giro: 0, asiente: 0.0, ladea: lerp(0.04, -0.1, k) }; pr.cejas = { alto: 0.7, ang: 0.6 }; pr.ojos = { abiertos: 0.95, x: 0, y: 0, feliz: 0.1 }; }
   if (t >= T.pa7 + LEN.pa7 * 0.5) { pr.boca = { sonrisa: 0.9, abierta: 0, ancho: 1.1 }; pr.ojos.feliz = 0.55; }
   bocaVoz(pr, t, T.g5, ENV.g5, 0.6);
+  if (t < T.q2d) pr.cabeza = { ...pr.cabeza, giro: (pr.cabeza.giro || 0) + 0.45 };   // (r3) en los generales mira un poco hacia cámara: el anteojo queda sobre la cara
   return pr;
 }
 // ---------- Walter ----------
@@ -1247,7 +1251,7 @@ function renderAt(tIn) {
         // la verde entra en su hueco del estante (el 5.º): se ven los brazos de Mica
         mica.poner(pm); const u = eo(sg(t, T.q3e + 0.05, T.q3e + 0.36));
         cajaVerde.visible = true; cajaVerde.position.set(lerp(EST.x + 0.4, EST.x + 0.02, u), EST.y[1] + 0.001, SLOT_Z(4)); cajaVerde.rotation.set(0, Math.PI / 2, 0); cajaVerde.updateMatrixWorld(true);
-        const k = 1 - sg(t, T.q3e + 0.42, T.q3e + 0.6);
+        const k = 1;   // (r3) las manos quedan en la caja hasta el corte (al soltar, la mano quedaba suelta detrás de las copas)
         const a = aCuerpo(mica, cajaVerde.localToWorld(V3(-FRW / 2 - 0.035, 0.2, -0.06))), b = aCuerpo(mica, cajaVerde.localToWorld(V3(-FRW / 2 - 0.035, 0.08, -0.12)));   // (r2) del lado de Mica y hacia atrás: los dedos no salen por la cara de la caja
         pm.manoI = a.map((v, j) => lerp(BRAZOS.costado.manoI[j], v, k)); pm.manoD = b.map((v, j) => lerp(BRAZOS.costado.manoD[j], v, k)); mica.poner(pm);
       } else {
