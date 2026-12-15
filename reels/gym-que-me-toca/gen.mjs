@@ -53,8 +53,9 @@ T.p3d = r2(fin("n5") + 0.08);
 T.m6 = r2(Math.max(T.p3d + 0.8, fin("n5") + 0.75)); T.p3m = r2(T.m6 - 0.12);
 T.p3x = r2(fin("m6") + 0.22);
 // (r1 G1) la plata en dos pasos legibles: "La misma rutina hace 8 meses" (≥ 1,4 s, cruza el corte) → "4 se fueron así · $ 7.600 por mes" (≥ 1,4 s)
-T.rot = [r2(T.m6 + 0.25), r2(Math.max(T.m6 + 0.25 + 1.42, T.p3x + 0.3))]; T.rot[2] = T.rot[1];
-T.p4 = r2(T.rot[1] + 1.42);
+T.rot = [r2(T.m6 + 0.25), r2(Math.max(T.m6 + 0.25 + 1.3, T.p3x + 0.15))]; T.rot[2] = T.rot[1];
+// (r2 dur) el rótulo de la plata sigue sobre la caja dada vuelta: visible de rot[1] a p4 + 0,6 (≥ 1,5 s)
+T.p4 = r2(T.rot[1] + 0.95); T.rot[3] = r2(T.p4 + 0.6);
 // P4 · la caja dada vuelta: "Graciela, la tuya no aparece. Hacé la de Nacho." / pausa / "Esa la sé de memoria." · P4s la
 // sentadilla a la par (dos socios más los siguen); stinger
 T.p4m = r2(T.p4 + 0.4); T.m7 = r2(T.p4 + 0.2);
@@ -66,25 +67,25 @@ const P2 = r2(P1 + Math.max(1.7, LEN.nar + 0.04));
 // Q1 · el MISMO encuadre del cuadro 0: el cronómetro llega a 0:30 ✓, Nacho se levanta; entra Graciela mirando su celular;
 // pregunta Mauro: "Graciela, ¿qué te toca hoy?" / "Piernas. Acá la tengo." · Q1i su celular: toca el primero → 1 de 5
 T.q1 = P2; T.crono = r2(P2 + 0.3); T.levanta = r2(T.crono + 0.08); T.sube = r2(T.crono + 0.1);
-T.m9 = r2(P2 + 0.52); T.g10 = r2(fin("m9") + 0.12);
+T.m9 = r2(P2 + 0.42); T.g10 = r2(fin("m9") + 0.12);
 // (r1) la línea entera se dice en el plano (con su burbuja); el celular entra al final y el rótulo está todo el inserto
 T.q1i = r2(fin("g10") - 0.12);
-T.toca = r2(T.q1i + 0.6); T.ok1 = r2(T.toca + 0.12); T.rotQ1 = r2(T.q1i + 0.1);
-T.q2 = r2(T.ok1 + 0.5);
+T.toca = r2(T.q1i + 0.5); T.ok1 = r2(T.toca + 0.12); T.rotQ1 = r2(T.q1i + 0.1);
+T.q2 = r2(T.ok1 + 0.42);
 // Q2 · el mostrador: la tablet donde estaba la caja (la caja dice BANDAS) · Q2i el panel: "Nacho. Semana cuatro. Te toca
 // cambio." · Q2n a dos con Nacho: "¿Ya? ¿Cuántas van?" · Q2m "Cuatro." · Q2e el editor: tres cambios, Guardar y enviar →
 // Enviada a Nacho ✓ · 19:02 · Q2c el celular de Nacho: Rutina B
 // (r1) Q2 ≥ 0,9 s: "Nacho." lo dice todavía en el plano de la tablet; el panel entra con "Semana cuatro."
-T.m11 = r2(T.q2 + 0.45); T.q2i = r2(Math.max(T.q2 + 0.92, T.m11 + CORTE.m11[0] - 0.1));
+T.m11 = r2(T.q2 + 0.3); T.q2i = r2(Math.max(T.q2 + 0.92, T.m11 + CORTE.m11[0] - 0.1));
 T.n12 = r2(fin("m11") + 0.15); T.q2n = r2(T.n12 - 0.18);
 T.q2m = r2(fin("n12") + 0.08); T.m13 = r2(fin("n12") + 0.22);
 T.q2e = r2(fin("m13") + 0.22);
 // (r1 G5) el editor más rápido: la sentadilla se arrastra y queda la pesa rusa; los otros dos cambian juntos; Guardar y enviar
 T.ed = [0.4, 0.72, 0.72].map((d) => r2(T.q2e + d)); T.guarda = r2(T.q2e + 1.0); T.enviada = r2(T.guarda + 0.12);
-T.q2c = r2(T.enviada + 0.45);
-T.q3 = r2(T.q2c + 1.2);
+// (r2 dur, G5) sin el plano Q2c (el celular de Nacho): "Enviada a Nacho ✓ · 19:02" queda 0,7 s y se pasa al panel del turno
+T.q3 = r2(T.enviada + 0.7); T.q2c = T.q3;
 // Q3 · 19:35, el panel del turno: "¿Qué me toca?: 0", 23 de 23, vencidas 0 · Q3s Mauro le acomoda la sentadilla a Graciela
-T.q3s = r2(T.q3 + 1.8);
+T.q3s = r2(T.q3 + 1.5);
 T.q4 = r2(T.q3s + 0.85);
 // Q4 · Nacho balancea la pesa rusa; Graciela arranca a copiarlo y se frena: "Nacho, ¿y eso?" / "Rutina nueva." / "Esa no la
 // sé." / Mauro pasa por detrás: "Dale cuatro semanas." · Q4c el celular de Graciela: 3 de 5 ✓
@@ -93,9 +94,9 @@ T.q4n = r2(fin("g14") + 0.06); T.n15 = r2(fin("g14") + 0.15);
 T.q4g = r2(fin("n15") + 0.08); T.g16 = r2(fin("n15") + 0.18);
 T.m17 = r2(fin("g16") + 0.3);
 T.q4c = r2(fin("m17") + 0.12); T.ok3 = r2(T.q4c + 0.14);   // (r1 G13) el inserto abre con el toque en curso: "3 de 5 ✓" ≥ 0,9 s
-T.c = r2(T.ok3 + 0.92);
+T.c = r2(T.ok3 + 0.78);
 // C · Mauro a cámara, apoyado en el mostrador con la tablet: "Comentá RUTINA y te mando cómo funciona para tu gimnasio."
-T.m18 = r2(T.c - 0.6);   // (r1 S11) la voz del cierre arranca sobre el celular: el hueco sin voz queda en ~0,6 s
+T.m18 = r2(T.c - 0.62);   // (r1 S11) la voz del cierre arranca sobre el celular: el hueco sin voz queda en ~0,6 s
 const iPal = PAL.m18.findIndex((w) => /rutina/i.test(w.text ?? w.word ?? ""));
 T.palabra = r2(Math.max(T.c + 0.03, T.m18 + Math.max(0.05, (PAL.m18[iPal >= 0 ? iPal : 1].start ?? 0.4) - 0.3)));
 const DUR = Math.ceil((Math.ceil((fin("m18") + 0.2) * 30) / 30) * 1e4) / 1e4;
@@ -368,7 +369,6 @@ whoosh(T.q2e - 0.04, -45); pop(T.q2e + 0.3, -46);
 s("sfx/whoosh-short.mp3", T.ed[0] - 0.22, 0, { techo: -46 }); pop(T.ed[0], -47);
 toque(T.ed[1] - 0.04, -42); tic(T.ed[1] + 0.05, -44);
 toque(T.guarda - 0.04, -43); ding(T.enviada + 0.03, -43);
-vibra(T.q2c - 0.02, -38); noti(T.q2c + 0.3, -41, true);
 // Q3 · el panel del turno: el 23 de 23 en tics, el ✓; la sala
 whoosh(T.q3 - 0.04, -45); pop(T.q3 + 0.05, -44);
 for (let k = 0; k < 6; k++) tic(T.q3 + 0.27 + k * 0.11, -45); ding(T.q3 + 1.0, -43); pop(T.q3 + 1.3, -44);

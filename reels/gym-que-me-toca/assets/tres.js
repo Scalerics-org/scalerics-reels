@@ -1221,6 +1221,7 @@ function renderAt(tIn) {
     if (pa === "P3n") decir("n5", nacho);
     if (pa === "P3m") { decir("m6", mauro, { hasta: T.p3x }); rot(ROT.r1, T.rot[0], 540, 1470); }
     if (pa === "P3x") { if (t < T.rot[1]) ponerGlobo(ROT.r1, 540, 1470, 1, null, 2); rot(ROT.r2, T.rot[1], 540, 1470); }
+    if ((pa === "P4" || pa === "P4m") && t < T.rot[3]) ponerGlobo(ROT.r2, 540, 1470, 1, null, 2);   // (r2) la plata sigue ≥ 1,5 s
     if (pa === "P4m") decir("m7", mauro);
     if (pa === "P4g") decir("g8", graciela);
     if (pa === "P4s") [graciela, nacho].forEach((p, i) => { const k = t < T.p4s + 0.72 ? 0 : 1; muda(NUMS[i][k], p, k ? T.p4s + 0.72 : T.p4s + 0.1, 0, -20); });
