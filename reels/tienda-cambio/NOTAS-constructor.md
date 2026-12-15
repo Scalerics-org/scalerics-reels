@@ -106,3 +106,43 @@ anidado, clips +0,1 s, "dead_stretch" porque no ve el canvas, líneas del cartel
 `portada.json` listo ("26 de diciembre." / "¿Tenés el ticket?" / sello TIENDAS ONLINE) y el cuadro limpio en
 `portada-src/fondo-limpio.png` (VER=portada: la fila hasta la puerta, Graciela con la caja verde, Paola y Mica). Falta
 correr `node herramientas/portada.mjs tienda-cambio` desde la raíz (con el candado) y mirarla.
+
+## Corrección ronda 1 (14-12 / 15-12)
+Tiempos nuevos (gen.mjs): **47,47 s** · P1 0-21,43 · cartel 21,43-23,73 · parte 2 + cierre 23,73-47,47 (23,74 s, **50 %**;
+55 % con el cartel) · cierre 44,22 (3,25 s, 0,5 s de cola después de "para tu tienda").
+
+Guion y datos (revision-guion-r1.md):
+1. pa10 "CAMBIO" → no se regrabó: el revisor de sonido verificó que sin `speechContexts` el STT oye "cambio" en las 7 tomas
+   y en el recorte de la palabra (0,86); el acento está en "cam".
+2. Rótulo "Volvieron 4 · en el stock: ninguna" → entra con el plano P3d (11,22) y queda hasta 12,55: 1,33 s, abajo (y 1640),
+   sin pisar la cinta DESPUÉS (visto en snapshot 11,6 s).
+3. Estructura → fuera "Vengo a cambiar esto." de Walter (w1) y "¿Qué ticket?" (g2 = "Es un regalo.", cola de la toma a).
+   Parte 2 + cierre 50 %. Total 47,5 s (dentro del ~45-48 de diálogos; no se recortó más para no tocar las pausas del remate).
+4. Celular de Graciela → lector 0,9 s · "Cambiá tu regalo" 1,1 s · "Otro color"/Azul 1,1 s · "Cambio confirmado ✓" 1,1 s.
+5. Rótulo "Elige el cambio desde su casa" → un solo lugar (arriba, en Q1i, desde el toque de Azul hasta el corte): 1,6 s.
+6. Planilla → 0,9 s, sin el chat de Paola (el montaje es planilla + reloj).
+7. Hora → chip "11:40." desde P3d y reloj en 11:40 desde P3 (ya no 11:20).
+8. CHATS → "¡Gracias!" (el chat ya no sale en pantalla, quedó corregido igual).
+9. Panel → "Rodrigo · Lámpara → Otro producto".
+10. Cierre → sin el chip "11:10."; el rótulo "Cambios de hoy: 18 de 18 ✓" subió a y 230 y la tarjeta y la línea chica
+    subieron (1030 / 1436) para no amontonarse abajo.
+11. "TIENDAS ONLINE" → 110 px (en una línea, la caja de 30 px de margen).
+12-13. fuentes.md → lista de cada SFX con autor, sitio y licencia; "11:10." anotado como sacado.
+14. Portada → regenerada (ver abajo).
+15. Voces → g1 toma b (STT del recorte 0-0,8 s: "Pao"); g4 toma a (STT "Mira tenía ticket y sin precio"); mi1: el revisor
+    de sonido confirmó "esta" por acústica.
+
+Sonido (revision-sonido-r1.md):
+1. g4 "ticket" → toma 13-graciela-a con huecos recortados, atempo 1,07.  2. g1 → toma b (atempo 1,03).
+3/4. celular y montaje → ver arriba.  5. Huecos entre parlamentos 0,28-0,40 s variados.
+6/7. Voces normalizadas por sonoridad (M máx -15 LUFS cada una, no por pico); "Después." +2 dB.
+8. g5 "¿Ya está?" +3,5 dB en ese tramo.  9. Música: baja recién 0,3 s antes de "Tiene el precio en reales." y solo a x0,45;
+   techo -41; se corta seca en el stinger.  10. Murmullo real CC0 (bsb-murmullo, BigSoundBank) en toda la parte 1, más
+   alto en el montaje y cuando la fila se asoma; parte 2 sin él.  11. Toque de "Azul" a -44.  12. 0,5 s de cola y fundido
+   de música de 0,3 s.  13. 47,5 s (ver 3).  14. Stinger y golpe de la frente -1 dB.  15. -3 dB antes de atempo (sin
+   muestras recortadas).  16. g4 a 0,38 s del corte (0,8 s después del narrador).
+Mezcla: -14,0 LUFS, pico -4,4 dBTP; voz contra resto mínimo 6,5 LU (medir.py, tramos con voz); sin voz máximo -31,9.
+
+Además: Mica guarda la verde en el estante (Q3e, 40,0-40,5 s) más cerca (x -1,42): los brazos ya no se estiran largos.
+Quedan flojos (de "Lo que sé que quedó flojo"): el cartel CASA PAO cortado en el borde en algunos planos de la puerta, Mica
+chica en el general de Q4g; Walter estira el brazo al apoyar la caja (13,0 s).
