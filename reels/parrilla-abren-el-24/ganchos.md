@@ -33,7 +33,7 @@ Lo que NO se repite de los otros de restaurantes:
   (remate) → "¿Abren el 31?" / "Sí." (en voz alta, otra vez) / **"No te escucha."** (remate del remate).
 - **Parte 2, las mismas frases cambian de sentido:** "Sí. Hasta las…" se corta porque el agente ya contestó: **"Ya le
   contestó."** / **"Me ganó de mano."**; y el MISMO audio de Walter, "ya encargué. ¿Y vos qué hacés el 24?", ahora
-  quiere decir que encargó con Raúl: **"Tu asado."**
+  quiere decir que encargó con Raúl: **"Es tu asado."**
 - **Por qué es la más fuerte:** es exactamente lo que hace un parrillero (contestar mentalmente, o en voz alta, mientras
   da vuelta la carne); "¿Con qué mano?" es la verdad de cualquier sábado; la plata está en escena (11 encargos que se
   fueron, $ 46.200) y el remate "Ahora, nada." es seco y sin insulto: el dueño queda bien parado, el chiste es contra la

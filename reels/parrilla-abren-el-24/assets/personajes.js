@@ -510,21 +510,19 @@ export function crearPersonaje(cfg) {
     const cap = mesh(new THREE.SphereGeometry(1, 40, 18, 0, Math.PI * 2, 0, Math.PI * 0.4), M.pelo, 0, CC + 0.004, -0.012, R * 1.03, R * 1.015, R * 1.03); cap.rotation.x = -0.32; cabeza.add(cap);
     const cano = mat(c.peloSienes ?? 0xa39d94, 0.8);
     const nuca = mesh(new THREE.SphereGeometry(1, 32, 12, Math.PI + 0.35, Math.PI - 0.7, Math.PI * 0.3, Math.PI * 0.28), cano, 0, CC, -0.005, R * 1.02, R * 0.99, R * 1.0); cabeza.add(nuca);
-    // (parrilla-abren-el-24 r1) volumen: el casquete liso se leía como una cúpula de borde duro. Mechones cortos y
-    // opacos sobre la línea del pelo (borde irregular) y arriba (textura), entrecanos; mate
-    cap.material = mat(c.pelo, 0.92);
-    const pm = cap.material, pc = mat(c.peloSienes ?? 0xa39d94, 0.92);
+    // (parrilla-abren-el-24 r2) volumen: el casquete liso se leía como gorro. Mechones mate del mismo gris (sin manchas
+    // canosas arriba), que sobresalen del casquete y cortan su borde: la línea del pelo irregular, la coronilla con
+    // textura y la silueta de arriba quebrada
+    cap.material = mat(c.pelo, 0.95);
+    const pm = cap.material, pm2 = mat(new THREE.Color(c.pelo).multiplyScalar(0.88).getHex(), 0.95), pc = mat(c.peloSienes ?? 0xa39d94, 0.95);
     let sd = 23; const rn = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
     const tufo = (az, el, sx, sy, sz, k, m, rz = 0) => { const t = mesh(G.esfera, m, 0, 0, 0, sx, sy, sz); sobre(t, az, el, k); t.rotation.z += rz; cabeza.add(t); return t; };
-    // la línea del pelo: de sien a sien por la frente, puntas que bajan apenas y cortan el borde recto
-    for (let i = 0; i <= 18; i++) {
-      const az = -1.45 + (i / 18) * 2.9, el = 0.5 + 0.2 * Math.cos(az * 0.9) + (rn() - 0.5) * 0.05;
-      tufo(az, el, 0.042 + rn() * 0.02, 0.03 + rn() * 0.015, 0.02, 1.012, Math.abs(az) > 1.0 ? pc : pm, (rn() - 0.5) * 0.9);
+    for (let i = 0; i <= 20; i++) {
+      const az = -1.45 + (i / 20) * 2.9, el = 0.5 + 0.2 * Math.cos(az * 0.9) + (rn() - 0.5) * 0.06;
+      tufo(az, el, 0.05 + rn() * 0.02, 0.035 + rn() * 0.015, 0.024, 1.02, Math.abs(az) > 1.1 ? pc : (i % 2 ? pm : pm2), (rn() - 0.5) * 0.9);
     }
-    // arriba: textura de pelo corto
-    for (let i = 0; i < 30; i++) { const az = (rn() - 0.5) * Math.PI * 2, el = 0.82 + rn() * 0.7; tufo(az, el, 0.038 + rn() * 0.014, 0.03 + rn() * 0.01, 0.012, 1.018, rn() > 0.85 ? pc : pm, rn() * 3); }
-    // sienes y nuca: un poco más canosas y con borde irregular
-    for (let i = 0; i < 16; i++) { const az = 1.5 + (i / 15) * (Math.PI * 2 - 3.0), el = 0.22 + (rn() - 0.5) * 0.08; tufo(az, el, 0.05, 0.04, 0.02, 1.0, pc, (rn() - 0.5)); }
+    for (let i = 0; i < 40; i++) { const az = (rn() - 0.5) * Math.PI * 2, el = 0.75 + rn() * 0.8; tufo(az, el, 0.06 + rn() * 0.025, 0.045 + rn() * 0.02, 0.026, 1.035, i % 3 ? pm : pm2, rn() * 3); }
+    for (let i = 0; i < 16; i++) { const az = 1.5 + (i / 15) * (Math.PI * 2 - 3.0), el = 0.22 + (rn() - 0.5) * 0.08; tufo(az, el, 0.05, 0.04, 0.022, 1.005, pc, (rn() - 0.5)); }
   } else if (c.peinado === "coleta") {
     // casquete con raya al costado, flequillo de lado y coleta alta que cae atrás
     cabeza.add(mesh(new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.44), M.pelo, 0, CC + 0.008, -0.012, R * 1.05, R * 1.03, R * 1.03));

@@ -34,7 +34,7 @@ RAUL: Me ganó de mano.
 [32,8-38,5 · Q4 · chip "Domingo, 1:40." · el MISMO encuadre de P4: el salón vacío, sillas arriba, Raúl en el mostrador, tranquilo; en el celular, "Sin contestar: 0"; atrás, en la pizarra, Fabián borra los 3 renglones y escribe "38" grande · entra la nota de voz de Walter (el MISMO audio de la parte 1)]
 WALTER: Raúl, ya encargué. ¿Y vos qué hacés el veinticuatro?
 [Raúl mira la tablet llena, media sonrisa]
-RAUL: Tu asado.
+RAUL: Es tu asado.
 [rótulos verdes, de a uno: "Encargos del 24: 38 ✓" · "38 × $ 4.200 = $ 159.600"]
 [cierre · 38,5-42,0 · Raúl a cámara detrás de la parrilla, la pinza en la mano, el celular contestando solo atrás · tarjeta debajo de la cara desde "Comentá": "Comentá" / "FIESTAS" (en el recuadro verde de selección) / "y te mando cómo funciona para tu parrilla" · el último 1,5 s, abajo, chico: "Un agente de IA que contesta y toma los encargos por vos" / "scalerics.com" en verde]
 RAUL: Comentá FIESTAS y te mando cómo funciona para tu parrilla.

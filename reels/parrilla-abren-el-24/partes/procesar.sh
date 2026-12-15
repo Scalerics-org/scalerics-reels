@@ -16,7 +16,7 @@ v ${V08:-08-fabian-c} v08 "$CS"               # "No te escucha."
 v ${V10:-10-raul-b}   v10 "$CS"               # "Sí. Hasta las..."
 v ${V11:-11-fabian-b} v11 "$CS"               # "Ya le contestó."
 v ${V12:-12-raul-b}   v12 "$CS"               # "Me ganó de mano."
-v ${V13:-13-raul-d}   v13 "$CS"               # "Tu asado."
+v ${V13:-13d-raul-b}  v13 "$CS"               # "Es tu asado." (r2: la STT oye "y tú asado"; "Tu asado." solo daba "asado")
 v ${V14:-14-raul-c}   v14 "$CS,atempo=1.06"               # "Comentá fiestas y te mando cómo funciona para tu parrilla."
 cp ../abren-hoy-completo/assets/voice/narrador.wav assets/voice/narrador.wav   # Rasalgethi "Un agente de IA más tarde." (reusado)
 node ../../herramientas/tiempos.mjs assets/voice/narrador.wav partes/09-narrador.txt assets/voice/palabras-nar.json 2>&1 | grep -i "oyó"

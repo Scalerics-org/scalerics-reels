@@ -49,7 +49,7 @@ T.nota = r2(T.p4i + 1.15); T.v05 = r2(T.nota + 0.06);
 T.p4j = r2(T.v05 + 1.3); T.p4c = r2(T.v05 + LEN.v05 + 0.05); T.p4d = r2(T.p4c + 0.72); T.v06 = r2(T.p4d + 0.1);
 T.rotV1 = r2(T.v06 + LEN.v06 + 0.06); T.rotV2 = r2(T.rotV1 + 0.3);
 // P5 · remate del remate: "¿Abren el 31?" en el mostrador / "Sí." (al aire) / "No te escucha."
-T.p5 = r2(T.rotV2 + 0.45); T.vib31 = r2(T.p5 + 0.12); T.v07 = r2(T.p5 + 0.5); T.v08 = r2(T.v07 + LEN.v07 + 0.45);
+T.p5 = r2(T.rotV2 + 0.45); T.vib31 = r2(T.p5 + 0.12); T.v07 = r2(T.p5 + 0.5); T.v08 = r2(T.v07 + LEN.v07 + 0.6);
 const P1 = r2(T.v08 + LEN.v08 + 0.25);   // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + Math.max(2.25, LEN.nar + 0.04));
 T.mas = r2(PALN[4].start);   // "más" en el audio del cartel
@@ -364,8 +364,6 @@ whoosh(T.q2 - 0.04, -45);
 T.c2.forEach((t, i) => (i === 3 ? s("sfx/cero.mp3", t + 0.02, 0, { techo: -42, forzar: true }) : pop(t + 0.02, -43)));
 [0, 0.1, 0.2, 0.31].forEach((d, i) => tecla(T.escribiendo + d, -50 - (i % 2)));
 [0, 0.1, 0.21].forEach((d, i) => tecla(T.c2[2] - 0.4 + d, -50 - (i % 2)));   // Walter escribe "A las 20:00"
-// (r1) la cama arriba en la demo sin voz (Q2-Q3): una capa propia, sin duck
-s("bgm/pizzicato.wav", T.q2 - 0.2, 0, { desde: 6, dur: r2(T.q4 - T.q2 + 0.2), fi: 0.3, fin: 0.4, techo: -46, sinDuck: true });
 pop(T.rotQ2, -42);
 // Q3 · la tablet: tic por franja, el asado a pedir, la tarjeta "Para vos"
 whoosh(T.q3 - 0.04, -45);
@@ -395,9 +393,9 @@ for (const x of S) { const [f, t0, , o] = x; if (o.voz || o.loop || f.startsWith
 
 // (r2) la cama arriba en la demo sin voz de Q2 (un tramo propio, sin duck)
 // la cama +6 dB (con su duck)
-for (const x of S) { const [f, , , o] = x; if (o.voz) continue; if (f.startsWith("bgm/")) o.techo = Math.min(-45.5, o.techo ?? -45.5); if (/salon|fuego|chisporroteo|grillos/.test(f) && o.loop) o.techo = Math.min(-48, o.techo ?? -48); }
+for (const x of S) { const [f, , , o] = x; if (o.voz) continue; if (f.startsWith("bgm/")) { o.techo = Math.min(-32, (o.techo ?? -32) + 4); o.forzar = true; o.pico = -8; } if (/salon|fuego|chisporroteo|grillos/.test(f) && o.loop) { o.techo = -43; o.forzar = true; o.pico = -12; } }   // (r2) la cama (música y ambiente) por encima del techo de efectos: es cama, no efecto; voz +10/+12
 // la música: duck debajo de cada voz (~0,6) para que la voz quede ≥ 6 LU arriba
-for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + x[3].dur + 0.5).map(([a, b]) => [a, b, 0.6])]; }
+for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + x[3].dur + 0.5).map(([a, b]) => [a, b, 0.88])]; }
 function en(t, a, b) { return t >= a && t < b; }
 
 // SFX: el archivo que no existe en assets falla acá, no en el render

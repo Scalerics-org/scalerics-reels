@@ -12,7 +12,7 @@ escucha."**. Cartel **"Un agente de IA más tarde…"**. Parte 2 (más de la mit
 pregunta al instante con los datos reales (horario de fiestas, para llevar, precio del kilo); Raúl arranca **"Sí. Hasta
 las…"** / **"Ya le contestó."** / **"Me ganó de mano."**; el chat de Walter: encargo de 12 con hora y cantidad
 confirmado; la tablet "Encargos · 24 de diciembre" se llena (3 → 38) y aparte la tarjeta "Para vos, Raúl" (el lechón
-entero); domingo 1:40, el MISMO audio de Walter: **"Tu asado."** Cierre: Raúl a cámara, **"Comentá FIESTAS y te mando
+entero); domingo 1:40, el MISMO audio de Walter: **"Es tu asado."** Cierre: Raúl a cámara, **"Comentá FIESTAS y te mando
 cómo funciona para tu parrilla."**
 
 - **Producto: agente de IA** en el WhatsApp e Instagram de la parrilla (chat genérico): contesta al instante con el
@@ -56,7 +56,7 @@ REUSADO de `reels/abren-hoy-completo/assets/voice/narrador.wav` ("Un agente de I
 | 10-raul · "Sí. Hasta las..." | Raúl | 0,9 s | Q1 (se corta seco) |
 | 11-fabian · "Ya le contestó." | Fabián | 0,8 s | Q1 |
 | 12-raul · "Me ganó de mano." | Raúl | 0,9 s | Q1 |
-| 13-raul · "Tu asado." | Raúl | 0,6 s | Q4 |
+| 13-raul · "Es tu asado." | Raúl | 0,6 s | Q4 |
 | 14-raul · "Comentá fiestas y te mando cómo funciona para tu parrilla." | Raúl | 3,0 s | cierre (FIESTAS en mayúsculas en pantalla) |
 
 Subtítulos: en pantalla los números van en cifras ("24", "$ 1.400") aunque la voz diga "veinticuatro". Ojo STT: "Comentá"
@@ -97,7 +97,7 @@ tarde…"**. Entrada girando desde el último cuadro de P5, salida con iris al p
 | Q2 | 24,6-28,6 | Inserto del celular a casi toda la pantalla (≥ 65 %), encabezado **"Parrilla Raúl · agente de IA"**: Walter "Raúl, ¿abren el 24? Somos 12." → agente "¡Hola, Walter! El 24 abrimos de 11 a 22, para llevar. Para 12 te sugiero 5 kg de asado y 12 chorizos: $ 10.600. ¿A qué hora retirás?" → Walter "20:00" → tarjeta "Encargo confirmado ✓ · jueves 24 · 20:00 · Walter · 12 personas". Rótulo con guía: "Contesta con tus horarios y precios, y toma el encargo con hora y cantidad". | push-in sobre el celular; cada burbuja nueva empuja la anterior hacia arriba | tecleo, pop, ding en el ✓ |
 | Q3 | 28,6-32,8 | La **tablet** de Raúl apoyada en la pizarra, panel **"Encargos · 24 de diciembre"**: franjas 18:00 · 19:00 · 20:00 · 21:00 que se llenan en cascada con tildes verdes (nombres y cantidades inventados; "Walter · 12 · 20:00 ✓" en la de las 20), contador arriba **"Encargos: 3 → 38"**, abajo **"Asado a pedir: 114 kg"**. Entra aparte una tarjeta crema **"Para vos, Raúl · Lechón entero para el 31 · no está en el menú: lo decidís vos"**. Rótulo: "Te pasa solo lo que es para vos". Al final, contraplano corto: Raúl la mira de reojo y sigue con la pinza. | travelling desde el celular a la tablet (sin corte), push-in a la tarjeta | ticks en cascada, pop de la tarjeta |
 | Q4a | 32,8-35,4 | Chip "Domingo, 1:40.". **El MISMO encuadre de P4** (sillas arriba, lámparas a medias), pero Raúl tranquilo en el mostrador con la tablet llena; Fabián borra los 3 renglones de la pizarra y escribe **"38"** grande. El celular: "Sin contestar: 0". Llega la nota de voz de Walter (el MISMO audio). | general del salón → plano medio de Raúl | tiza, 05-walter |
-| Q4b | 35,4-38,5 | Raúl, media sonrisa: "Tu asado." Rótulos verdes de a uno: "Encargos del 24: 38 ✓" · "38 × $ 4.200 = $ 159.600". El celular vibra "¿Abren el 31?" y se contesta solo al instante: "Sí: el 31 de 11 a 20, para llevar. ¿Te anoto?"; Raúl ni lo mira. | primer plano de Raúl → plano del celular en el mostrador | 13-raul, ding ×2, vibra |
+| Q4b | 35,4-38,5 | Raúl, media sonrisa: "Es tu asado." Rótulos verdes de a uno: "Encargos del 24: 38 ✓" · "38 × $ 4.200 = $ 159.600". El celular vibra "¿Abren el 31?" y se contesta solo al instante: "Sí: el 31 de 11 a 20, para llevar. ¿Te anoto?"; Raúl ni lo mira. | primer plano de Raúl → plano del celular en el mostrador | 13-raul, ding ×2, vibra |
 | cierre | 38,5-42,0 | Raúl a cámara detrás de la parrilla, la pinza en la mano, el celular de pie contestando solo atrás (burbujas navy que entran). Tarjeta debajo de la cara desde "Comentá": "Comentá" / **"FIESTAS"** (recuadro verde de selección) / "y te mando cómo funciona para tu parrilla". El último 1,5 s, abajo, chico: "Un agente de IA que contesta y toma los encargos por vos" / "scalerics.com" en verde. | plano medio de frente, push-in lento | 14-raul, música sube y corta |
 
 ## Objetos 3D nuevos o que cambian (lista para el constructor)
