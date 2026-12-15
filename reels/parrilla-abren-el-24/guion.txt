@@ -1,0 +1,44 @@
+[sin narrador Orus: el chiste va en burbujas, en "Les contesto a la noche." y en lo que pasa cuando por fin contesta ("Reservaron en otro lado." / "Encargaron en otro lado." / "Felices fiestas."), y en el Gallego de la parrilla de la esquina que se llenó y le pide carbón; los objetos del dolor son el celular que vibra y se corre solo por el mostrador, la torre de notificaciones y la pizarra con los horarios que nadie ve; la solución va en la interfaz recreada (chat "Parrilla Raúl · agente de IA" que contesta horarios de fiestas, reserva la mesa de 8 y toma el encargo para la noche; panel del jueves 24; tarjeta "Para vos, Raúl"); voces por archivo en partes/*.txt · objetivo 43,0 s: parte 1 0,0-19,2 · cartel 19,2-21,4 · parte 2 21,4-39,6 · cierre 39,6-43,0 (parte 2 + cierre = 21,6 s, 50,2 %) · 16 parlamentos (2 reusados), ~75 palabras habladas]
+[parte 1 · el problema · 0,0-19,2 s · la parrilla de Raúl, la semana de Nochebuena]
+[0,0-6,2 · P1 · cuadro 0: arriba, gigante, "PARRILLAS" y el chip "Miércoles 23, 12:30." · la parrilla a pleno, Raúl con la pinza en una mano y una tira en la otra, humo · en primer plano, en el mostrador, el celular vibrando y corriéndose solo hacia el borde, con la primera notificación ya arriba: "¿Abren el 24?" · detrás, la pizarra "FIESTAS · 24 y 31: 11 a 15 · PARA LLEVAR hasta las 20" · Fabián entra con platos]
+[pop, pop, pop: "¿Hasta qué hora?" · "¿Hacen para llevar?" · "¿Tienen lugar para 8?"]
+FABIAN: Raúl, te escriben.
+[Raúl, sin darse vuelta, levanta la pinza y la tira]
+RAUL: Tengo las manos en el asado.
+[el celular llega al borde; Fabián lo frena con el plato y lee]
+FABIAN: Preguntan si abren el veinticuatro.
+[Raúl da vuelta la tira, seco]
+RAUL: Les contesto a la noche.
+[6,2-7,8 · P2 · montaje mudo, el mismo encuadre: chips "15:00." · "18:00." · "20:00." · la torre de notificaciones crece hasta salirse por arriba · Raúl siempre con las dos manos ocupadas · rótulo: "Sin contestar: 62"]
+[7,8-13,0 · P3 · chip "Miércoles 23, 23:40." · el salón cerrado, sillas arriba, una sola lámpara · Raúl sentado, el delantal en la silla, lentes en la punta de la nariz, un dedo · inserto: "¿Tienen lugar para 8 el 24? · 12:41" → "Sí. ¿A qué hora? · 23:41" → al instante: "Gracias, ya reservamos en otro lado. ¡Felices fiestas!"]
+RAUL: Reservaron en otro lado.
+[inserto: "¿Hacen para llevar para la noche del 24? · 13:05" → "Sí. · 23:42" → "Ya encargamos en otro lado. ¡Felices fiestas!"]
+RAUL: Encargaron en otro lado.
+[contraplano: Fabián subiendo una silla]
+FABIAN: ¿Y los otros sesenta?
+[Raúl hace scroll: "¡Felices fiestas!" · "¡Felices fiestas!" · "¡Felices fiestas!"]
+RAUL: Felices fiestas.
+[13,0-19,2 · P4 · vibra: nota de voz · "Gallego · Parrilla de la esquina" · la transcripción en la burbuja]
+GALLEGO: Raúl, ¿me prestás carbón para mañana? Se me llenó todo.
+[pausa · la cara de Raúl · el dedo escribe "No." y sale enviado en un segundo · Fabián con la silla en el aire]
+FABIAN: A ese le contestaste rápido.
+[después del remate, nunca encima: rótulos en rojo apagado, de a uno: "Mesa de 8 para el 24: se fue · $ 12.000" · "Encargos de Nochebuena: 3 se fueron · $ 5.700" · stinger]
+NARRADOR: Un agente de IA más tarde.
+[cartel · 19,2-21,4 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un agente de IA" / "más tarde…" (nunca "Scalerics") · audio reusado de reels/resto-reservas]
+[parte 2 · la solución · 21,4-39,6 s]
+[21,4-23,8 · Q1 · chip "Miércoles 23, 12:30." · el MISMO encuadre del cuadro 0: el celular vibra pero no se corre, la pantalla se prende verde y cada notificación se da vuelta y muestra un ✓ · el mismo audio de Fabián]
+FABIAN: Raúl, te escriben.
+[Raúl, sin soltar nada, señala el celular con la pinza, media sonrisa]
+RAUL: Contesta él.
+[23,8-27,2 · Q2 · sin voz · lo escrito en la pizarra se despega y vuela al celular · chat "Parrilla Raúl · agente de IA": "¿Abren el 24? · 12:31" → "¡Hola! El 24 y el 31 abrimos de 11 a 15. Para llevar, retirás hasta las 20. El 25 y el 1, cerrado. ¿Querés reservar o encargar? · 12:31" · rótulo: "Contesta al instante, con tus horarios de fiestas"]
+[27,2-31,4 · Q3 · sin voz · "¿Tienen lugar para 8 el 24?" → "Para 8 me queda una mesa a las 12:30. ¿La querés?" → "¡Sí!" → "Listo ✓ Jueves 24 · 12:30 · 8 personas" · "¿Hacen para llevar para la noche?" → "Sí: asado $ 800 · vacío $ 850 · chorizo $ 300. ¿Qué te anoto?" → "2 asado y 1 vacío" → "Anotado ✓ Retirás el 24 a las 19:00 · $ 2.450" · corte corto: Raúl da vuelta la tira con las dos manos · rótulo: "Reserva y toma encargos con tu menú y tus lugares"]
+[31,4-34,4 · Q4 · la tablet, panel "Jueves 24": "Mesas: 14 de 14 ✓" · "Encargos para la noche: 38 · $ 72.200" · "Chats contestados: 62 ✓" · "Para vos, Raúl: 1" · el mismo audio de Fabián]
+FABIAN: ¿Y los otros sesenta?
+[Raúl, sin mirar, en la parrilla]
+RAUL: Contestados.
+[34,4-39,6 · Q5 · chip "Jueves 24, 13:00." · el salón lleno, la mesa de 8 en primer plano con la tira y la provoleta · rótulo verde "Mesa de 8 · $ 12.000 ✓" · Raúl con las dos manos en la parrilla · en el mostrador, la tarjeta del agente "Para vos, Raúl · Gallego · nota de voz"]
+GALLEGO: Raúl, ¿cómo hacés para contestar a todos?
+[Raúl, media sonrisa, sin soltar la pinza]
+RAUL: Le contesto a la noche.
+[cierre · 39,6-43,0 · Raúl a cámara detrás de la parrilla, la pinza en la mano, la pizarra atrás · tarjeta debajo de la cara desde "Comentá": "Comentá" / "FIESTAS" (en el recuadro verde de selección) / "y te mando cómo funciona para tu parrilla" · el último 1,5 s, abajo, chico: "Un agente de IA que contesta por tu parrilla: horarios, reservas y encargos" / "scalerics.com" en verde]
+RAUL: Comentá FIESTAS y te mando cómo funciona para tu parrilla.
