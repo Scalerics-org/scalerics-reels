@@ -2,7 +2,7 @@
 //   - assets/tiempos3d.js: los beats (T), la duración, dónde termina la parte 1 y arranca la 2, las envolventes de las voces
 //     (bocas) y CORTE (el silencio interno de las líneas en dos tiempos)
 //   - compositions/*.html: la capa plana de arriba (DISTRIBUIDORAS del cuadro 0, los chips, el contador del montaje, el
-//     cartel "Un sistema más tarde…", "Comentá REPONER" y la línea chica final); las burbujas, los rótulos y las
+//     cartel "Un sistema más tarde…", "Comentá INVENTARIO" y la línea chica final); las burbujas, los rótulos y las
 //     tarjetas son 3D pegados a la cámara (assets/tres.js)
 //   - index.html: fondo + cartel (debajo) + canvas 3D + escenas + una sola pista de audio premezclada
 //   - assets/audio/mezcla.wav: ambiente, música, SFX y voces mezclados con ffmpeg (techo por efecto)
@@ -16,7 +16,7 @@ const durWav = (f) => r2(Number(execSync(`ffprobe -v error -show_entries format=
 
 // ================= LOS BEATS (segundos del video final) =================
 // Voces (assets/voice, ver partes/procesar.sh). Parte 1: r1 Rubén "Cada uno, su planilla. Y a las nueve, la cena." · n2 Nico
-// "Treinta y ocho." · d3 Darío "Cuarenta y uno." · r4 "¿El mismo pallet?" · r5 "Recuenten." · c6 el contador (altavoz)
+// "Treinta y ocho." · d3 Darío "Cuarenta y uno." · r4 "¿El mismo pallet?" · c6 el contador (altavoz)
 // "Rubén, ¿y el inventario?" · r7 "Tengo cuatro. Elegí uno." (remate) · n8 "Jefe, ¿y la cena?" · r9 "Abrí una de
 // galletitas. Total, nadie sabe cuántas hay." (remate del remate) · nar "Un sistema más tarde." · Parte 2: r10 "Cada uno,
 // su pasillo." · n2b (el MISMO n2) · d11 "¿Recontamos?" · r12 "No. Coincide." · r13 "¿Tres? Esas sí: recuenten." · c6b (el
@@ -41,7 +41,7 @@ const CORTE = { r1: corte1("r1"), r7: corte1("r7"), r9: corte1("r9"), r12: corte
 // (el volante de la cena) sobre "la cena."
 T.r1 = 0.15; T.papel1 = 0.55; T.papel2 = 1.25; T.p1c = r2(fin("r1") - 0.62);
 // P2 · el pallet de galletitas: Nico "Treinta y ocho." / Darío "Cuarenta y uno." · P2i inserto de las dos tablas ·
-// P2r Rubén con las dos tablas, Nico y Darío atrás: "¿El mismo pallet?" (asienten) "Recuenten."
+// P2r Rubén con las dos tablas, Nico y Darío atrás: "¿El mismo pallet?" (asienten; sin "Recuenten." desde r1)
 T.p2 = r2(fin("r1") + 0.18); T.n2 = r2(T.p2 + 0.28); T.d3 = r2(fin("n2") + 0.4);
 T.p2i = r2(fin("d3") + 0.06); T.p2r = r2(T.p2i + 0.62); T.r4 = r2(T.p2r + 0.1); T.asiente = r2(fin("r4") + 0.02);   // (r1) sin "Recuenten.": asienten y corte seco al reloj
 // P3 · montaje mudo: el reloj salta 9:00 → 14:00 → 19:30 → 21:00 (se cae el volante) · P3b la planilla: 38 41 39 43 tachados ·
@@ -301,7 +301,7 @@ whoosh(T.p1c - 0.03, -46); s("sfx/k-tick-1.wav", T.p1c + 0.05, 0, { techo: -47, 
 // P2: el pallet, las lapiceras, el inserto de las tablas, los dos que asienten
 whoosh(T.p2 - 0.03, -45);
 voz("n2", T.n2, 0); lapicera(r2(fin("n2") + 0.02));
-voz("d3", T.d3, 3.5);   // (r1) +2,5 dB: pesa igual que "Treinta y ocho." lapicera(r2(fin("d3") + 0.0));
+voz("d3", T.d3, 3.5); lapicera(r2(fin("d3") + 0.0));   // (r1) +2,5 dB: pesa igual que "Treinta y ocho."; (r2) la lapicera de Darío había quedado comentada
 whoosh(T.p2i - 0.03, -46); pop(T.p2i + 0.06, -45); s("sfx/k-page-turn.wav", T.p2i + 0.02, 0, { techo: -46 });
 whoosh(T.p2r - 0.03, -47);
 voz("r4", T.r4, -1);

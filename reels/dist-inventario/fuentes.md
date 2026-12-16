@@ -16,7 +16,7 @@ no se presenta como dato del sector: es el caso.
   **22:40**; la caja de galletitas se abre a las **23:50**.
 - Pallet de **galletitas surtidas, caja ×20 paquetes**: conteos **38 (Nico) · 41 (Darío) · 39 · 43**; hay **38** (lo
   confirma la parte 2).
-- Parte 2: conteo desde las **7:00**; Nico **38 = 38 ✓ Coincide**; **1.240 productos · Coinciden 1.237 · Diferencias: 3**:
+- Parte 2: **12 pasillos, uno por empleado** (el celular de Rubén: "12 pasillos · 12 personas", "Cada uno, su pasillo."); conteo desde las **7:00**; Nico **38 = 38 ✓ Coincide**; **1.240 productos · Coinciden 1.237 · Diferencias: 3**:
   aceite girasol 900 ml ×12 (sistema 52 · contado 50 → recontado 52 ✓), arroz 1 kg ×10 (30 · 31 → recontado 30 ✓),
   fideos 500 g ×20 (64 · 60 → recontado 60 · ajustado) → **Diferencias: 0 · 1 ajuste** → **Inventario cerrado ✓ 11:40**;
   al contador **recibido 11:41**; **Horas extra: $ 0 · Abrimos 12:00**.

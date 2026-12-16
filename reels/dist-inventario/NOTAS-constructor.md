@@ -127,3 +127,35 @@ Q3 29,87 (r13 29,99) · Q3b 32,32 · Q4 33,58 (c6b 33,70, recibido 34,70, r14 35
   izquierda comiendo, libre); Q4 y Q1g ver arriba; parpadeos de Rubén en Q3 (30,0) y en el cierre (43,4, hablando)
   sacados; pulgar del inserto P4t más abajo (no tapa el 39).
 - **Pendiente para el arte del render:** P5b sigue siendo un plano abstracto (cúter y cinta); Q1g muestra 5 personas chicas.
+
+## Ronda 2 de corrección (16-12, sobre revision-arte-r1 y revision-sonido-guion-r2)
+Sin cambios de tiempos: **45,47 s**, parte 2 + cierre 50,5 %, cierre 2,99 s (mismos beats de la ronda 1). Sin render.
+`check`: 0 errores. Mezcla: −14,0 LUFS, pico −1,9 dBFS; medir.py voz-resto mínimo +6,5 LU (mediana +23,7);
+medir-sfx.py tramos sin voz ≤ −31,4 LUFS. Pasada completa con `hyperframes snapshot` cada 0,5 s: renders/snap/r2
+(h0/h24/h48/h72) + renders/snap/r2b (Q5/Q5b/C después del último retoque). Pruebas de cámara: renders/prev/r2a-r2d.
+- **ALTA, el contador:** `ELENCO.contador` rehecho con las proporciones, la nariz, las cejas y los lentes finos cerca de la
+  cara de Héctor (lentesCerca 1,05: los aros siguen a los ojos), pelo gris oscuro a los costados, camisa celeste pálida
+  (los brazos se separan del escritorio crema hasta las manos) y chaleco navy2; sin corbata. En Q4 la cabeza gira como
+  mucho 0,22 y los ojos 0,3 (antes 0,45 y 0,6: la pupila se salía del aro).
+- **Bug gen.mjs:304:** `lapicera(...)` de Darío vuelve a su línea (estaba detrás del comentario). Buscado con un script
+  todo código detrás de `//` en gen.mjs, tres.js y de `#` en procesar.sh: era el único caso. Comentarios viejos
+  ("Recuenten.", "REPONER", "ENERO") corregidos.
+- **Medias:** P2 más baja y cerca + tres cajas de galletitas en el piso en primer término (el tercio de abajo ya no es
+  piso); P3 más cerca (reloj ≈ 2/3 del ancho) y el rótulo de la plata entre el reloj y el corcho, sin pisar ninguno; P5
+  más baja y cerca, la caja "PASAR A LA PLANILLA · ENERO" grande en primer término; P5b cenital, el cúter entero (×1,6)
+  corre la cinta, sin brazo, y las solapas se abren al final del plano; el MISMO cúter en la mano de Rubén en P5c/P5d
+  (ya no el paquete que parecía un resaltador); P5d el paquete de Darío a la altura del mentón delante de la cara, la
+  burbuja "Total, nadie sabe cuántas hay." arriba a la derecha con cola a Rubén, Rubén entero; Q1g más baja y cerca (la
+  bandera PASILLO B grande, Nico de cuerpo entero con el celular, otros dos en el pasillo); Q2 el brazo de Nico extendido
+  con el celular hacia una caja del frente, haz verde grueso y marco verde sobre la caja (25,0-25,6), cámara desde
+  adelante a la izquierda; Q3b "60 · ajustado" con ajustar() dentro de la píldora; Q3 cámara más alta y a la derecha
+  (la cara de Rubén entera); Q5/Q5b/C: Rubén junto al corcho (el volante de la cena "HOY 21:00" a la vista atrás, el
+  reloj marcando 12:00), Nico bajo la persiana, y afuera del portón un muro con portón de rejas, árboles y las casas de
+  enfrente (sin celeste liso).
+- **Bajas:** P2r tablas invertidas (38 a la izquierda como en el inserto) y agarradas más abajo; la hoja que reparte Rubén
+  en P1 se ve de frente; P3b tacha más rápido (el 43 entra tachado antes del corte); la burbuja del contador termina en
+  el corte a P4t; P5c sin el empleado de atrás ni Darío asomando; Q1 rótulo del stock más abajo (no tapa el celular);
+  Q5p sin cola; "900 ml" también en las planillas de papel; guion.txt (encabezado: 16 líneas, 86 palabras, 45,47 s);
+  fuentes.md "12 pasillos, uno por empleado".
+- **No tocado:** cartel (el común de los dist-*), burbuja de Q4 sobre el "30" del calendario, raya del techo en P3,
+  texto chico del celular en P4r (diegético), Q4 arriba sigue fijo (abajo hay push-in).

@@ -80,11 +80,13 @@ export const ELENCO = {
   ruben: { nombre: "Rubén", piel: PIEL.media, pelo: PELO.canoso, peinado: "pelado", bigote: PELO.gris, cejasColor: 0x5b5048,
     camisa: MARCA.navy3, mangas: "largas", cuello: MARCA.cr, pantalon: 0x3a3f4a, zapatos: 0x2a2220,
     panza: 1.18, nariz: 0.068, mejillas: 0xd98a78, alto: 1.0 },
-  // dist-inventario (16-12): el contador de Rubén (estudio contable genérico, sin nombre ni cara real): ~50, pelo gris
-  // oscuro corto y prolijo, lentes navy, camisa crema con corbata navy y chaleco navy2 de lana; afeitado. Voz Gemini Algieba.
-  contador: { nombre: "Contador", piel: PIEL.clara, pelo: 0x6d6a66, peinado: "corto", cejasColor: 0x4f4b47, lentes: MARCA.navy,
-    camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, corbata: MARCA.navy, chaleco: { color: MARCA.navy2, botones: MARCA.cr },
-    pantalon: MARCA.navy2, zapatos: 0x2a2220, panza: 1.04, nariz: 0.06, mejillas: 0xe39282, alto: 1.0 },
+  // dist-inventario (16-12, r2): el contador de Rubén (estudio contable genérico, sin nombre ni cara real): mismas
+  // proporciones, nariz, cejas y lentes finos cerca de la cara que Héctor (los aros siguen a los ojos al girar); pelo gris
+  // oscuro a los costados, camisa celeste pálida (se separa del escritorio crema) y chaleco navy2. Voz Gemini Algieba.
+  contador: { nombre: "Contador", piel: PIEL.clara, pelo: 0x6d6a66, peinado: "costados", cejasColor: 0x4f4b47, cejaGruesa: true,
+    bigote: null, camisa: 0xdfe6ee, mangas: "largas", cuello: 0xdfe6ee, pantalon: MARCA.navy2, zapatos: 0x3b2a20,
+    panza: 0.94, nariz: 0.064, mejillas: 0xe8968a, alto: 1.03, lentes: MARCA.navy, lentesFinos: true, lentesCerca: 1.05,
+    chaleco: { color: MARCA.navy2, botones: MARCA.cr } },
   // Darío, el armador del depósito de Rubén (dist-armado, 03-12; el `operario` de reels/dice-cuarenta, que era mudo):
   // ~35, piel morena, pelo negro corto, bigote negro, camisa navy3 de manga larga con cuello verde. La gorra navy de
   // visera verde se la pone tres.js (como en dice-cuarenta). Parpadeo normal: ahora habla (voz Gemini Schedar).
