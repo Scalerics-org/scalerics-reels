@@ -43,3 +43,16 @@ de ninguna app); celulares, heladera, paraguas y baldes sin logo.
 Los de la serie (ver `reels/inmobiliaria-alquileres/fuentes.md` y `reels/inmobiliaria-llave/fuentes.md`, todos CC0). Si
 hacen falta la gota, el timbre o la lluvia sobre el paraguas y no están en `assets/sfx`, uno real CC0 (Freesound o
 Kenney) con autor, link y licencia anotados acá. Nada sintetizado con ffmpeg.
+
+### Efectos usados (constructor, 16-12)
+Reusados del repo, todos CC0 y ya acreditados en otros reels:
+- `assets/sfx/gota.wav` (la gota en el balde, la olla, el paraguas y el 2B): "Drops of water #1" (#1384), Joseph Sardin,
+  BigSoundBank, CC0 1.0 (de `reels/taller-presupuestos` / `reels/contable-papeles`).
+- `assets/sfx/bsb-lluvia-ventana.wav` (la gota sobre la tela del paraguas, P4b, muy bajo): "Summer Rain on Terrace"
+  (#1019), https://bigsoundbank.com/summer-rain-on-terrace-s1019.html, Joseph Sardin, BigSoundBank, CC0 1.0 (de
+  `reels/gym-clase-suspendida`).
+- `assets/sfx/bsb-timbre.wav` (el timbre del 3B, Q4): "Doorbell house #1" (#0159),
+  https://bigsoundbank.com/doorbell-house-1-s0159.html, BigSoundBank, CC0 1.0 (de `reels/vete-racion`).
+- El resto (pop, whoosh, whoosh-short, vibra, notification, tic-real, k-tick-1, k-tono, click-soft, ding, cero,
+  k-cloth_*, k-metal-medio-1, k-plastico, puerta-abre, zumbido, zumbido-largo, stinger, pizzicato, pizzicato-lleno):
+  los de `reels/inmobiliaria-llave` (ver su `fuentes.md`). Nada sintetizado con ffmpeg.
