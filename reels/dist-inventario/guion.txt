@@ -1,0 +1,46 @@
+[sin narrador Orus: el chiste va en burbujas y en objetos: la persiana a media altura con "CERRADO POR INVENTARIO", todo el equipo con tablas y planillas, el pallet de galletitas que Nico cuenta 38 y Darío 41 (las dos hojas dicen "PASILLO B"), los dos asienten y el reloj que corre hasta que se cae el volante de la cena; remate "Tengo cuatro. Elegí uno." (al contador, con los cuatro números tachados) y remate del remate "Abrí una de galletitas. Total, nadie sabe cuántas hay." (la cena es la caja del pallet); la solución en la interfaz recreada (cada uno cuenta su pasillo con el celular, "✓ Coincide", el panel con solo 3 diferencias, "Inventario cerrado ✓ 11:40", el monitor del contador que lo recibe) · voces por archivo en partes/*.txt (partes/lineas.tsv) · 16 líneas (sin "Recuenten." desde r1), 02 y 06 se oyen dos veces: 86 palabras habladas más las 4 del cartel · 45,47 s: parte 1 0-20,89 · cartel 20,89-22,51 · parte 2 22,51-42,48 · cierre 42,48-45,47 (tiempos de cada plano en NOTAS-constructor.md; los de los corchetes de abajo son los del plan)]
+[parte 1 · el problema · Distribuidora Rubén, inventario de fin de año a mano]
+[0-4,6 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba y chip "30 de diciembre, 7:00" · el depósito desde adentro hacia la entrada: la persiana a media altura con el cartel crema "CERRADO POR INVENTARIO", luz de mañana por abajo · el equipo con tablas de broche y lapiceras · Rubén de frente, mate y una pila de planillas, repartiendo · corte corto al corcho: "CENA DE FIN DE AÑO · HOY 21:00"]
+RUBEN: Cada uno, su planilla. Y a las nueve, la cena.
+[4,6-10,2 · P2 · plano bajo del pallet de galletitas surtidas: Nico de un lado, Darío del otro, contando con la lapicera]
+NICO: Treinta y ocho.
+[≥ 0,4 s]
+DARIO: Cuarenta y uno.
+[inserto de las dos tablas lado a lado: las dos dicen "PASILLO B · Galletitas surtidas ×20", una 38 y la otra 41 · rótulo rojo apagado "38" / "41"]
+RUBEN: ¿El mismo pallet?
+[los dos asienten]
+[(r1) sin "Recuenten.": los dos asienten y corte seco al reloj]
+[10,2-12,0 · P3 · montaje mudo: el reloj de pared salta 9:00 → 14:00 → 19:30 → 21:00 y el volante de la cena se despega del corcho y cae · la planilla: 38 → 41 → 39 → 43, cada uno tachado · rótulo rojo apagado: "12 empleados · 17 horas · $ 54.000 en horas extra"]
+[12,0-16,6 · P4 · chip "22:40" · Rubén en el pasillo con luz de noche · vibra el celular: "Contador · llamando" · altavoz]
+CONTADOR (altavoz): Rubén, ¿y el inventario?
+[pausa ≥ 0,6 s · inserto de la planilla en la mano de Rubén: "Galletitas surtidas ×20" con 38, 41, 39 y 43 tachados]
+RUBEN: Tengo cuatro. Elegí uno.
+[16,6-21,2 · P5 · chip "23:50" · el equipo sentado en cajas y pallets, tablas en el piso · en primer término la caja de archivo "PASAR A LA PLANILLA · ENERO" llena de hojas · rótulo rojo apagado: "40 planillas · a mano en enero"]
+NICO: Jefe, ¿y la cena?
+[pausa ≥ 0,7 s · Rubén mira el pallet, saca el cúter y corta la cinta de una caja]
+RUBEN: Abrí una de galletitas. Total, nadie sabe cuántas hay.
+[los paquetes pasan de mano en mano · Darío come sentado arriba del pallet · stinger]
+NARRADOR: Un sistema más tarde.
+[cartel · 21,2-22,8 · time card verde de marca: "Un sistema" / "más tarde…" (nunca "Scalerics") · toma reusada de narrador (Rasalgethi)]
+[parte 2 · la solución · el mismo 30 de diciembre]
+[22,8-26,6 · Q1 · chip "30 de diciembre, 7:00 · Con el sistema" · EL ENCUADRE DEL CUADRO 0 (callback): la misma persiana, el mismo cartel, el volante en el corcho · Rubén sin planillas, con el celular · el equipo sin tablas, cada uno con el celular · rótulo verde: "Todo el año, cada venta y cada entrada ya movieron el stock"]
+RUBEN: Cada uno, su pasillo.
+[grúa corta sobre los racks: cada pasillo con una persona y su celular]
+[26,6-30,4 · Q2 · el pallet de galletitas, el mismo plano bajo de P2, solo Nico · escanea la caja con el celular y carga la cantidad · inserto: "Galletitas surtidas ×20 · Contaste: 38 · ✓ Coincide" · el mismo audio de P2]
+NICO: Treinta y ocho.
+[Darío asoma del otro lado con la lapicera, por costumbre]
+DARIO: ¿Recontamos?
+RUBEN: No. Coincide.
+[Darío guarda la lapicera en el bolsillo]
+[30,4-34,0 · Q3 · la oficina vidriada, el monitor: panel "Inventario 30/12" · barras por pasillo al 100 % · "1.240 productos · Coinciden 1.237 · Diferencias: 3" · rótulo verde: "Compara solo. Recontás solo lo distinto."]
+RUBEN: ¿Tres? Esas sí: recuenten.
+[aceite 52 ✓ · arroz 30 ✓ · fideos 60 · ajustado · "Diferencias: 0" · sello "Inventario cerrado ✓ 11:40" · "Mandar al contador" → "Enviado ✓"]
+[34,0-38,2 · Q4 · pantalla partida: arriba el contador en su estudio, en su monitor "Inventario al 30/12 · Distribuidora Rubén · recibido 11:41 ✓"; abajo Rubén recostado con el mate · el mismo audio de P4]
+CONTADOR (altavoz): Rubén, ¿y el inventario?
+RUBEN: Ya te llegó. No tenés que elegir.
+[38,2-42,2 · Q5 · chip "12:00" · la persiana sube, entra la luz del mediodía, el volante de la cena sigue en el corcho · Nico asomado a la oficina]
+NICO: Jefe, ¿y la cena?
+[Rubén en la baranda mira abajo el pallet de galletitas entero, con la etiqueta verde "38 ✓" en el film · inserto: "Inventario cerrado ✓ 11:40 · Horas extra: $ 0 · Abrimos 12:00"]
+RUBEN: A las nueve. Y las galletitas, contadas.
+[cierre · 42,2-45,6 · Rubén a cámara en la baranda, el depósito abierto atrás, el mate · tarjeta que arranca sobre "Comentá": "Comentá" / "INVENTARIO" (recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último segundo: "Un sistema que sabe cuánto tenés · scalerics.com"]
+RUBEN: Comentá INVENTARIO y te mando cómo funciona para tu distribuidora.
