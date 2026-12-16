@@ -39,7 +39,7 @@ T.p3 = r2(T.p2c + 2.2); T.l4 = r2(T.p3 + 0.2); T.toma = r2(T.p3 + 0.35); T.rot30
 // colorada + la nota de voz "Lore, ¿esto era lo de siempre?" · el aviso tardío de Vale · P4r primer plano de Lorena: pausa,
 // "Gracias, Vale." · el rótulo de la plata (de a una línea)
 T.p4 = r2(T.rot30 + 0.6); T.vibraF = r2(T.p4 + 0.08);
-T.p4i = r2(T.p4 + 0.45); T.foto = r2(T.p4i + 0.02); T.c5 = r2(T.p4i + 0.2);
+T.p4i = r2(T.p4 + 0.45); T.foto = r2(T.p4i); T.c5 = r2(T.p4i + 0.2);
 T.chatV = r2(T.c5 + LEN.c5 + 0.15);
 T.p4r = r2(T.chatV + 0.95); T.l6 = r2(T.p4r + 0.45);
 T.rp1 = r2(T.l6 + LEN.l6 + 0.1); T.rp2 = r2(T.rp1 + 0.5);
@@ -53,18 +53,18 @@ const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.02));
 // toca la tablet · Q1b inserto de la ficha (la alerta roja primero, las sesiones) · "El de veinte. Cuatro minutos." · Q1c
 // el gabinete: toma el de 20 % · "Gracias, Vale." (sincero)
 T.q1 = P2; T.c1b = r2(P2 + 0.2); T.toca = r2(T.c1b + LEN.c1 - 0.2);
-T.q1b = r2(T.c1b + LEN.c1 + 0.08); T.alerta = r2(T.q1b + 0.0); T.sesiones = [0, 1, 2].map((i) => r2(T.q1b + 0.15 + i * 0.1)); T.l10 = r2(T.q1b + 0.5);
+T.q1b = r2(T.c1b + LEN.c1 + 0.08); T.alerta = r2(T.q1b + 0.0); T.sesiones = [0, 1, 2].map((i) => r2(T.q1b + i * 0.1)); T.l10 = r2(T.q1b + 0.5);
 T.q1c = r2(T.l10 + LEN.l10 + 0.18); T.toma20 = r2(T.q1c + 0.12); T.l11 = r2(T.q1c + 0.3);
 // Q2 · la MISMA playa: Vale dormida, el celular boca abajo en la arena · el rótulo
 T.q2 = r2(T.l11 + LEN.l11 + 0.25); T.rotCual = r2(T.q2 + 0.25);
 // Q3 · inserto de la tablet: la sesión de hoy se escribe sola → "Guardar" → ✓ · Q3c el celular del sábado: la selfie
 // pareja + "Divina. Reservame para el mes que viene." → "Reservado ✓"
 T.q3 = r2(T.q2 + 1.85); T.escribe = [r2(T.q3 + 0.08), r2(T.q3 + 0.6)]; T.guarda = r2(T.q3 + 0.72); T.guardado = r2(T.guarda + 0.15);
-T.q3c = r2(T.guardado + 0.32); T.foto2 = r2(T.q3c + 0.02); T.c12 = r2(T.q3c + 0.15); T.reserva = r2(T.c12 + LEN.c12 + 0.3);
+T.q3c = r2(T.guardado + 0.32); T.foto2 = r2(T.q3c); T.c12 = r2(T.q3c + 0.15); T.reserva = r2(T.c12 + LEN.c12 + 0.3);
 // Q4 · jueves siguiente 9:00, el MISMO plano de P5: "Lorena, lo de siempre." (el mismo audio) · Q4i inserto: el panel del
 // día con la ficha de Graciela · "Sin vapor. ¿Y los nietos?" · Q4b el plano de dos: "¡Ay! Te cuento."
 T.q4 = r2(T.reserva + 0.65); T.g7b = r2(T.q4 + 0.1);
-T.q4i = r2(T.g7b + LEN.g7 + 0.02); T.filas = [0, 1, 2, 3].map((i) => r2(T.q4i + 0.05 + i * 0.08)); T.l13 = r2(T.q4i + 0.25); T.rotTurno = r2(T.q4i + 0.4);
+T.q4i = r2(T.g7b + LEN.g7 + 0.02); T.filas = [0, 1, 2, 3].map((i) => r2(T.q4i + i * 0.08)); T.l13 = r2(T.q4i + 0.25); T.rotTurno = r2(T.q4i + 0.4);
 T.q4b = r2(T.l13 + LEN.l13 + 0.1); T.g14 = r2(T.q4b + 0.08);
 // C · Lorena a cámara en la recepción: "Comentá FICHA…" · la tarjeta desde el corte · la línea chica el último tramo
 T.c = r2(T.g14 + LEN.g14 + 0.2); T.l15 = r2(T.c + 0.08); T.palabra = r2(T.l15 + 0.45);

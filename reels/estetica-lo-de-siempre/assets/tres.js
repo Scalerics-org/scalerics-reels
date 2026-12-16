@@ -400,7 +400,7 @@ const camL = (lx, ly, lz) => V3(CAMILLA.x + lx * CR_ + lz * SR_, ly, CAMILLA.z -
 // =====================================================================================================
 // LOS PERSONAJES
 // =====================================================================================================
-const lorena = crearPersonaje({ ...ELENCO.lorena, franja: MARCA.navy2, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p3 + 0.1), r2(T.p5 + 0.05), r2(T.q1c + 0.05), r2(T.q4 + 0.6)] });   // nunca mientras habla
+const lorena = crearPersonaje({ ...ELENCO.lorena, franja: MARCA.navy2, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p3 + 0.1), r2(T.p5 + 0.05), r2(T.q4 + 0.6)] });   // nunca mientras habla
 // Vale en la playa: remera verde, sombrero de paja, lentes de sol navy
 const CFG_VALEP = { ...ELENCO.vale, camisa: MARCA.g, franja: null, mangas: "cortas", pantalon: MARCA.navy2, lentes: MARCA.navy };
 const valeP = crearPersonaje({ ...CFG_VALEP, dedos: true, parpadeoCada: 999 });
@@ -515,7 +515,7 @@ const FOTO = {};
   {
     const x = FOTO.roja.getContext("2d"), [a, b, f] = FOTO.roja.userData;
     const rubor = (cx, cy, rx, ry, k) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, rx); g.addColorStop(0, `rgba(231,122,110,${k})`); g.addColorStop(0.6, `rgba(231,140,125,${k * 0.6})`); g.addColorStop(1, "rgba(231,154,140,0)"); x.save(); x.translate(cx, cy); x.scale(1, ry / rx); x.translate(-cx, -cy); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, rx, 0, 7); x.fill(); x.restore(); };
-    rubor(a[0], a[1], 62, 46, 0.85); rubor(b[0], b[1], 62, 46, 0.85); rubor(f[0], f[1] + 6, 80, 34, 0.6);
+    rubor(a[0], a[1], 74, 54, 1.0); rubor(b[0], b[1], 74, 54, 1.0); rubor(f[0], f[1] + 6, 92, 38, 0.8);
   }
 }
 function avatar(x, cv, cx, cy, r) {
