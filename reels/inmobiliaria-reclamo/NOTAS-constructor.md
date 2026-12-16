@@ -21,7 +21,7 @@ bash paso10.sh                           # → renders/inmobiliaria-reclamo-fina
 ## Voces (3 tomas por línea, 36 medidas una sola vez; elegidas por STT y duración, NO escuchadas)
 Ver `partes/voces.md`. a1 01-c ×1,06 · s2 02-c ×1,08 · d3 03-b · s4 04-c ×1,06 (s4t = la misma con filtro de celular, Q5) ·
 a5 05-b (la pausita "No." / "Ahora llueve." es de la toma: 0,38 s) · al6 06-b con filtro de altavoz (pausas 0,3 y 0,5 s) ·
-a7 07-c · d8 08-a · al10 10-c · a11 11-c · a12 12-b · s13 13-a ×1,08 · narrador reusado de inmobiliaria-busqueda.
+a7 07-c · d8 08-a · al10 10-c · a11 11-c · a12 12-b · s13 13-a ×1,07 (ronda 3: antes ×1,08 y ×1,14 en la ronda 2) · narrador reusado de inmobiliaria-busqueda.
 
 ## Duración: 48,07 s
 Parte 1 0-21,54 · cartel 21,54-23,74 · parte 2 23,74-44,5 · cierre 44,5-48,07 (3,57 s; "Comentá" entra en J-cut sobre el
@@ -101,3 +101,10 @@ sin voz máx. -31,5.
   33,5 · 35,2 · 39,5) son el rebote de entrada de globos y rótulos (mirados cuadro a cuadro: el fondo no cambia).
 - gen.mjs: dos tiempos habían quedado comentados en la ronda 1 (T.palangana/T.chat3 y T.rotQ2): la tarjeta de las tres
   fotos y el rótulo de Q2 no salían. Arreglado.
+
+## Ronda 3 (pasada final corta) · 44,07 s
+Parte 1 0-19,58 · cartel 19,58-21,78 · parte 2 21,78-40,56 · cierre 40,56-44,07 (tarjeta 3,51 s; s13 ×1,07 con 0,3 s de
+aire después de "RECLAMOS"; cola 0,3 s) · parte 2 + cierre 50,6 %. Render 8 min 57 s. -14,0 LUFS, voz − resto ≥ +15,2 LU,
+sin voz máx. -32,5. titila.py: las únicas marcas son la gota de la olla (8,17 · 8,87 · 9,57) y rebotes de globos.
+Celular de Agustina en altavoz apoyado en la isla (P4b, Q5); lámpara del 3B fuera de cuadro; olla del sábado adelante a la
+derecha con su gota y su plic; globo de Diego en Q2i anclado arriba; SOP x 0,3; vecino con las manos en el asa.

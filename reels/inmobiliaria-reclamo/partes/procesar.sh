@@ -16,7 +16,7 @@ v ${D8:-08-diego-a}      d8          # "Viene el jueves. A las diez."
 v ${AL10:-10-alberto-c}  al10        # don Alberto "Seis mil ochocientos. Aprobado."
 v ${A11:-11-agustina-c}  a11         # "¡Vino el sanitario!"
 v ${A12:-12-agustina-b}  a12         # "No. Guardé el paraguas."
-v ${S13:-13-silvana-a}   s13 "atempo=1.14" # "Comentá RECLAMOS y te mando cómo funciona para tu inmobiliaria."
+v ${S13:-13-silvana-a}   s13 "atempo=1.07" # "Comentá RECLAMOS y te mando cómo funciona para tu inmobiliaria."
 cp /home/user/scalerics-reels/reels/inmobiliaria-busqueda/assets/voice/narrador.wav assets/voice/narrador.wav   # "Un sistema más tarde." (Rasalgethi, reusado)
 # las pausas internas largas, más cortas (silencedetect a -34 dB): apretar <voz> <objetivo s>
 apretar() {
@@ -30,7 +30,6 @@ apretar al6 0.3     # "Silvana." · "Me llamó el de abajo."
 apretar al6 0.5     # · (aire) "¿Qué gotera?"
 apretar d8 0.3      # "Viene el jueves." · "A las diez."
 apretar al10 0.32   # "Seis mil ochocientos." · "Aprobado."
-apretar s13 0.08    # (r2) "Comentá RECLAMOS" · "y te mando…": la tarjeta del cierre más corta
 python3 partes/reparar.py assets/voice/*.wav
 for f in assets/voice/*.wav; do printf "%s %s  pausas:%s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f) "$(ffmpeg -hide_banner -nostats -i $f -af silencedetect=noise=-34dB:d=0.1 -f null - 2>&1 | grep -o 'silence_end: [0-9.]* | silence_duration: [0-9.]*' | tr '\n' ';')"; done
 # (constructor) el MISMO "Agustina, ¿sigue goteando?" en Q5 se oye por el celular de Agustina: copia con filtro de altavoz
@@ -39,3 +38,10 @@ ffmpeg -loglevel error -y -i assets/voice/s4.wav -af "$TEL" -ar 48000 -ac 1 asse
 read -r fin dur <<< "$(ffmpeg -hide_banner -nostats -i assets/voice/a5.wav -af silencedetect=noise=-34dB:d=0.1 -f null - 2>&1 | grep -o 'silence_end: [0-9.]* | silence_duration: [0-9.]*' | awk '{ print $2, $5; exit }')"
 m=$(python3 -c "print(round($fin - $dur / 2, 3))")
 ffmpeg -loglevel error -y -i assets/voice/a5.wav -filter_complex "[0]atrim=0:$m[x];aevalsrc=0:d=0.14:s=48000[z];[0]atrim=start=$m,asetpts=PTS-STARTPTS[y];[x][z][y]concat=n=3:v=0:a=1" -ar 48000 -ac 1 partes/tmp/a5.wav && mv partes/tmp/a5.wav assets/voice/a5.wav
+# (r3) aire después de "RECLAMOS": la pausa entre "reclamos" y "y te mando" llevada a 0,24 s (se agrega silencio en su medio)
+read -r fin dur <<< "$(ffmpeg -hide_banner -nostats -i assets/voice/s13.wav -af silencedetect=noise=-34dB:d=0.05 -f null - 2>&1 | grep -o 'silence_end: [0-9.]* | silence_duration: [0-9.]*' | awk '$2 > 0.8 && $2 < 1.6 { print $2, $5; exit }')"
+if [ -n "$fin" ]; then
+  m=$(python3 -c "print(round($fin - $dur / 2, 3))"); extra=$(python3 -c "print(round(max(0.0, 0.24 - $dur), 3))")
+  ffmpeg -loglevel error -y -i assets/voice/s13.wav -filter_complex "[0]atrim=0:$m[x];aevalsrc=0:d=$extra:s=48000[z];[0]atrim=start=$m,asetpts=PTS-STARTPTS[y];[x][z][y]concat=n=3:v=0:a=1" -ar 48000 -ac 1 partes/tmp/s13.wav && mv partes/tmp/s13.wav assets/voice/s13.wav
+  echo "s13: pausa en $m (era $dur s, +$extra s)"
+fi

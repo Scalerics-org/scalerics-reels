@@ -54,7 +54,7 @@ T.p5 = r2(T.a5 + LEN.a5 + 0.3); T.rot2B = r2(T.p5 + 0.2);
 T.vibra = r2(T.p5 + 0.4); T.altavoz = r2(T.p5 + 0.5); T.al6 = r2(T.p5 + 0.6);
 T.meLlamo = r2(T.al6 + pausa("al6", 0.2, 0)); T.queGotera = r2(T.al6 + pausa("al6", 0.35, 1)); T.p5b = r2(T.meLlamo - 0.05);
 T.rotA = r2(T.al6 + LEN.al6 + 0.05);
-const P1 = r2(T.rotA + 1.35);
+const P1 = r2(T.rotA + 1.1);   // (r3) el aire después de "¿Qué gotera?" (con el rótulo) más corto: compensa la voz del cierre más lenta
 const P2 = r2(P1 + Math.max(2.2, LEN.nar - 0.1));   // la cola de "tarde" se pisa con el iris
 // ---- parte 2 ----
 // Q1 · lunes 23:40 (la primera gota): el iris abre sobre el celular de Agustina: el link de reclamos → N.º 128
@@ -75,8 +75,8 @@ T.q5p = r2(T.guarde + 0.42);   // (r1) push-in al paraguas colgado en "paraguas"
 // Q5c · el monitor: "Reclamos abiertos: 0", la fila resuelta y los rótulos verdes (completo ≥ 1,3 s antes del cierre)
 T.q5c = r2(T.a12 + LEN.a12 + 0.12); T.cero = r2(T.q5c + 0.2); T.rotV2 = r2(T.q5c + 0.3);   // (r1) un solo rótulo verde
 // Z · el cierre: Silvana a cámara; la tarjeta "Comentá RECLAMOS" desde "Comentá" (J-cut sobre el monitor)
-T.s13 = r2(T.q5c + 1.1); T.z = r2(T.s13 + 0.6); T.palabra = T.z;   // (r2) el corte y la tarjeta en "RECLAMOS"
-const DUR = Math.ceil((Math.ceil((T.s13 + LEN.s13 + 0.42) * 30) / 30) * 1e4) / 1e4;   // (r1) ≥ 0,5 s de cola
+T.s13 = r2(T.q5c + 1.1); T.z = r2(T.s13 + 0.62); T.palabra = T.z;   // (r2) el corte y la tarjeta en "RECLAMOS"
+const DUR = Math.ceil((Math.ceil((T.s13 + LEN.s13 + 0.3) * 30) / 30) * 1e4) / 1e4;   // (r1) ≥ 0,5 s de cola
 T.cierre = r2(DUR - 1.5);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -302,10 +302,11 @@ const fase = (a) => r2(Math.ceil((a - 0.15) / 0.7) * 0.7 + 0.15);   // (r1) fase
 heladera(0, T.p2); gotas(fase(0.0), T.p2, -32);
 amb(T.p2, T.p3);
 heladera(T.p3, T.p4); gotas(fase(T.p3), T.p4, -33, 0.7);
+{ const f2 = (a) => r2(Math.ceil((a - 0.5) / 0.7) * 0.7 + 0.5); gotas(f2(T.olla + 0.15), T.p4, -36, 0.7, { vel: 1.12 }); }   // (r3) el plic de la olla (fase de su gota 3D: 0,5)
 amb(T.p4, T.p4b, 0, -56);
 heladera(T.p4b, T.p5b, -52);
 s("sfx/bsb-lluvia-ventana.wav", T.p4b, 0, { desde: 3, dur: r2(T.p5 - T.p4b + 0.2), fi: 0.06, fin: 0.25, techo: -42 });   // la gota que pega en la tela del paraguas
-gotas(fase(T.p4b), T.p5, -38, 0.7, { lp: 2200 });
+gotas(fase(T.p4b), T.p5, -42, 0.7, { lp: 2200 });   // (r3) el balde fuera de cuadro: más bajo
 // (r1) el tap seco de cada gota en la tela del paraguas (la gota 3D pega con fase 0,5), después de "llueve"
 for (let t = r2(Math.ceil((T.p4b + 0.2 - 0.5) / 0.7) * 0.7 + 0.5); t < T.p5 + 0.3; t = r2(t + 0.7)) s("sfx/gota.wav", t, 0, { techo: -36, dur: 0.3, fin: 0.1, vel: 1.35, hp: 900 });   // (r2) solo sobre el paraguas
 gotas(fase(T.p5 + 0.2), T.p5b, -38);

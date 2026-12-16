@@ -222,7 +222,7 @@ const tuboD = new THREE.Group();
   sombras(base); sombras(tuboD); scene.add(tuboD);
 }
 // el soporte del celular de Silvana (a la derecha de su escritorio, mirando a la cámara del cierre)
-const SOP = V3(0.42, MESA_Y, 1.28);
+const SOP = V3(0.3, MESA_Y, 1.28);   // (r3) más al centro: el celular en altavoz entra entero en P5b/P5c
 { const g = new THREE.Group(); g.position.copy(SOP); OF.add(g); g.add(caja(0.1, 0.012, 0.09, M.navy3, 0, 0.006, 0, 0.004)); const b = caja(0.07, 0.11, 0.01, M.navy3, 0, 0.06, -0.025, 0.004); b.rotation.x = -0.3; g.add(b); sombras(g); }
 const lamparaOf = new THREE.PointLight(0xffd9a0, 0, 4, 1.6); lamparaOf.position.set(0.55, MESA_Y + 0.6, 1.1); scene.add(lamparaOf);
 if (false) { const g = new THREE.Group(); g.position.set(0.62, MESA_Y, 0.95); OF.add(g); g.add(mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.02, 20), M.navy, 0, 0.01, 0)); const brazo = mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.4, 8), M.navy, 0, 0.2, 0); g.add(brazo); const pant = mesh(new THREE.ConeGeometry(0.08, 0.1, 20, 1, true), M.navy, -0.05, 0.42, 0.05); pant.rotation.z = 0.6; g.add(pant); sombras(g); }
@@ -338,7 +338,7 @@ function cocina(y0, tres) {
   g.add(caja(0.7, 0.01, 0.01, M.cr3, hx, 1.25, ZB + 0.695, 0.003));
   g.add(caja(0.03, 0.34, 0.04, M.gris, hx + (tres ? 0.28 : -0.28), 1.5, ZB + 0.71, 0.01)); g.add(caja(0.03, 0.22, 0.04, M.gris, hx + (tres ? 0.28 : -0.28), 1.02, ZB + 0.71, 0.01));
   // la lámpara colgante (cable, pantalla navy, foco cálido)
-  const lx = tres ? -0.45 : -0.2, lz = tres ? -0.9 : -0.6;
+  const lx = tres ? 0.95 : -0.2, lz = tres ? 0.4 : -0.6;   // (r3) a la derecha: no queda como sombrero sobre Agustina
   g.add(mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.55, 6), M.navy, lx, HAB - 0.275, lz));
   const pan = mesh(new THREE.ConeGeometry(0.2, 0.16, 24, 1, true), mat(C.navy, 0.5), lx, HAB - 0.6, lz); pan.material.side = THREE.DoubleSide; g.add(pan);
   g.add(mesh(new THREE.SphereGeometry(0.05, 14, 10), new THREE.MeshStandardMaterial({ color: 0xfff1cc, emissive: 0xffd88a, emissiveIntensity: 1.2 }), lx, HAB - 0.68, lz));
@@ -938,10 +938,10 @@ function controlCaras() {
 const MIC = { icono: "micro", nombre: "Nota de voz" };
 const ALT = { icono: "parlante", nombre: "Don Alberto · altavoz" };
 const TEL_A = { cv: AVATAR.agustina, nombre: "Agustina" };
-const TEL_S = { cv: AVATAR.silvana, nombre: "Silvana" };
+const TEL_S = { icono: "parlante", nombre: "Silvana · altavoz" };
 const GL = {
   a1: crearGlobo(["Silvana, ¿vino", "el [sanitario?]"], 68, { cab: MIC }),
-  a1b: crearGlobo(["Silvana, ¿vino", "el [sanitario?]"], 78, { cab: MIC }),
+  a1b: crearGlobo(["Silvana, ¿vino", "el [sanitario?]"], 68, { cab: MIC }),
   s2: crearGlobo(["Diego, ¿vino", "el [sanitario?]"], 80),
   d3a: crearGlobo(["Mandó presupuesto."], 74, { minW: 760 }),
   d3: crearGlobo(["Mandó presupuesto.", "Lo tengo [acá.]"], 74, { minW: 760 }),
@@ -1195,7 +1195,7 @@ function poseAgustina(t, pa) {
     }
   } else if (pa === "P4b" || pa === "P5" || pa === "Q5" || pa === "Q5p") {
     pr = pie(AGC.x, Y3, AGC.z, 0, cara({ ojos: { abiertos: 0.85, x: 0.1, y: 0.05 }, cejas: { alto: 0.15, ang: 0.1 }, boca: { sonrisa: 0.0, ancho: 0.95 } }));
-    pr.cabeza = { giro: 0.08, asiente: 0.05, ladea: -0.2 };   // el celular entre el hombro y la oreja
+    pr.cabeza = { giro: 0.08, asiente: 0.08, ladea: 0.03 };   // (r3) el celular en altavoz sobre la isla
     if (pa === "P4b" || pa === "P5") { pr.manoI = [0.2, 0.34, 0.14]; pr.codoI = [1, -0.6, -0.2]; }   // el paraguas
     else { pr.manoI = [0.27, -0.02, 0.1]; Object.assign(pr, sonr(0.55, 0.35)); pr.cejas = { alto: 0.3, ang: 0 }; }
     if (pa === "Q5" && t >= T.a12) Object.assign(pr, sonr(0.7, 0.45));
@@ -1261,9 +1261,10 @@ function renderAt(tIn) {
   dibujarPantS(t); dibujarPantDg(t); dibujarPantA(t); dibujarPantAl(t); dibujarMS(t);
   // ---- la cocina: la mancha, los recipientes, la puerta ----
   const dia = p1 ? (t < T.p3 ? 0 : t < T.lunes ? 1 : t < T.p4b ? 2 : 3) : -1;   // jueves · sábado · lunes · martes (P4b); -1 = parte 2
-  const mk = [1.0, 1.08, 1.18, 1.22][dia] ?? (t < T.q2 ? 0.34 : 0);
+  const mk = [1.0, 1.4, 1.48, 1.55][dia] ?? (t < T.q2 ? 0.34 : 0);
   COC.mancha.visible = mk > 0; COC.mancha.scale.set(mk, mk, 1);
-  COC.mancha.position.set(dia >= 1 ? -0.7 : -0.8, HAB - 0.008, dia >= 1 ? -0.4 : -0.35);
+  COC.mancha.position.set(dia >= 1 ? -0.38 : -0.8, HAB - 0.008, dia >= 1 ? -0.22 : -0.35);
+  balde.position.x = dia >= 1 ? -0.95 : -0.8; olla.position.set(0.22, Y3, 0.08);   // (r3) la olla adelante a la derecha de Agustina
   COC.mancha2.visible = dia === 3; COC.mancha2.scale.set(0.95, 0.85, 1);
   balde.visible = lug === "ed" && (p1 || t < T.q2); olla.visible = p1 && dia >= 1; palangana.visible = p1 && dia >= 2;
   balde.userData.nivel([0.5, 0.72, 0.86, 0.94][dia] ?? 0.08); olla.userData.nivel([0, 0.35, 0.55, 0.7][dia] ?? 0); palangana.userData.nivel([0, 0, 0.18, 0.4][dia] ?? 0);
@@ -1293,7 +1294,7 @@ function renderAt(tIn) {
     if (pa === "P3" && t >= T.lunes) { const h = manoW(agustina, 1); trapo.visible = true; trapo.position.copy(h).add(V3(0, 0.02, 0.03)); trapo.rotation.set(0.1, 0.5, 0); const hI = manoW(agustina, 0); celA.visible = true; celA.position.copy(hI).add(V3(0, 0.03, 0.03)); celA.lookAt(V3(AG1.x, Y3 + 1.9, AG1.z + 2)); }
     if (["Q1i", "Q1b", "Q4i", "Q4b"].includes(pa)) { celEnManos(celA, agustina, cabezaW(agustina).add(V3(0, 0.05, 0.1)), 0.06, 0.05); celA.visible = true; if (pa === "Q4b" && t >= T.a11 - 0.2) { const h = manoW(agustina, 0); celA.position.copy(h).add(V3(0, 0.05, 0.02)); } if (pa === "Q1b" && t > T.q1b + 0.2) { const h = manoW(agustina, 0); celA.position.copy(h).add(V3(0, 0.06, 0.02)); celA.lookAt(cabezaW(agustina)); } }
     if (pa === "P4b" || pa === "P5" || pa === "Q5" || pa === "Q5p") {
-      alOido(celA, agustina, -1);
+      { celA.visible = true; celA.scale.setScalar(1.45); celA.position.copy(mundo(COC.isla, V3(0.12, 0.94, 0.27))); celA.rotation.set(-1.0, -0.15, 0); }   // (r3) en altavoz, apoyado en la isla
       // la cuchara en la olla (la mano derecha revuelve)
       const olla2 = mundo(COC.ollaG, V3(0, 0.12, 0)), u = t * 5.5;
       const pt = olla2.clone().add(V3(Math.cos(u) * 0.035, 0.0, Math.sin(u) * 0.035));
@@ -1323,7 +1324,7 @@ function renderAt(tIn) {
   }
   if (pa === "P2di") { diego.raiz.visible = false; tuboD.visible = false; }
   // el vecino con su balde (el 2B), la gota del 2B
-  if (vecino.raiz.visible) { const a = manoW(vecino, 0), b = manoW(vecino, 1); const m = a.add(b).multiplyScalar(0.5); C2B.balde.position.set(m.x - EDX - 0.12, m.y - 0.22, m.z + 0.05); }
+  if (vecino.raiz.visible) { const a = manoW(vecino, 0), b = manoW(vecino, 1); const m = a.add(b).multiplyScalar(0.5); C2B.balde.position.set(m.x - EDX - 0.12, m.y - 0.44, m.z + 0.05); }   // (r3) las manos en el asa
   else C2B.balde.position.set(-0.4, 0, -0.1);
   // Julio y su caja; don Alberto y su celular
   if (julio.raiz.visible) { const h = manoW(julio, 1); cajaH.visible = true; cajaH.position.copy(h).add(V3(0, -0.02, 0)); julio.raiz.getWorldQuaternion(_q); cajaH.quaternion.copy(_q); }
@@ -1384,7 +1385,7 @@ function tarjetas(t, pa) {
   if (pa === "P2d") dos(GL.d3a, GL.d3, diego, T.d3, T.loTengo, LEN.d3 + 0.2, 0, CH);
   if (pa === "P2di" && t >= T.rotPdf) ponerGlobo(ROT.pdf, 540, 330, ent(T.rotPdf), null, 3);
   if (pa === "P3") {
-    if (vivo(T.a1b, LEN.a1)) hablar(GL.a1b, agustina, ent(T.a1b - 0.04), 2, 120, CH);
+    if (vivo(T.a1b, LEN.a1)) { const [mx, my] = bocaPx(agustina); ponerGlobo(GL.a1b, 1030 - GL.a1b.userData.W / 2, 560, ent(T.a1b - 0.04), [mx + 20, my], 2); }
     if (t >= T.chat3) ponerGlobo(CHAT3, 205, 1150, ent(T.chat3), null, 3, 0.62);   // (r2) a la izquierda, debajo de la mancha: el globo de la nota de voz ocupa arriba a la derecha
   }
   if (pa === "P4") { if (t >= T.rot5) ponerGlobo(ROT.r5, 540, 1440, ent(T.rot5), null, 3); if (vivo(T.s4, LEN.s4)) hablar(GL.s4, silvana, ent(T.s4 - 0.04), 2, 0, CH); }
@@ -1397,10 +1398,10 @@ function tarjetas(t, pa) {
   if (pa === "Q1i" && vivo(T.a7, LEN.a7)) ponerGlobo(t < T.a7 + 0.7 ? GL.a7a : GL.a7, 540, 1470, ent(T.a7 - 0.04), null, 2);   // (r1) abajo: no tapa la tarjeta
   if (pa === "Q2" && vivo(T.s2b, LEN.s2, T.d8 - 0.06)) hablar(GL.s2b, silvana, ent(T.s2b - 0.04), 2, 0, CH);
   if (pa === "Q2" && vivo(T.d8, LEN.d8)) hablar(GL.d8a, diego, ent(T.d8 - 0.04), 2, 0, CH);
-  if (pa === "Q2i") { if (vivo(T.d8, LEN.d8)) ponerGlobo(t < T.aLasDiez ? GL.d8a : GL.d8, 600, 290, 1, null, 2, 0.72); if (t >= T.rotQ2) ponerGlobo(ROT.q2, 540, 1470, ent(T.rotQ2), null, 3); }
+  if (pa === "Q2i") { if (vivo(T.d8, LEN.d8)) { const g = t < T.aLasDiez ? GL.d8a : GL.d8; ponerGlobo(g, 660, 232 + (g.userData.H * 0.62) / 2, 1, null, 2, 0.62); } if (t >= T.rotQ2) ponerGlobo(ROT.q2, 540, 1470, ent(T.rotQ2), null, 3); }   // (r3) el globo de Diego, arriba fijo bajo el chip: crece hacia abajo
   if (pa === "Q3") { if (vivo(T.al10, LEN.al10)) ponerGlobo(t < T.aprobado ? GL.al10a : GL.al10, 540, 380, ent(T.al10 - 0.04), null, 2); }
   if (pa === "Q4b" && vivo(T.a11, LEN.a11 + 0.2)) hablar(GL.a11, agustina, ent(T.a11 - 0.04), 2, 0, CH);
-  if (pa === "Q5" && vivo(T.s4b, LEN.s4)) ponerGlobo(GL.s4t, 540, 360, ent(T.s4b - 0.04), null, 2);   // (r1) sin cola: es la voz del teléfono
+  if (pa === "Q5" && vivo(T.s4b, LEN.s4)) { const [cx, cy] = objPx(celA); ponerGlobo(GL.s4t, 540, 360, ent(T.s4b - 0.04), [cx, cy - 20], 2); }   // (r3) la cola al celular en altavoz
   if (pa === "Q5") dos(GL.a12a, GL.a12, agustina, T.a12, T.guarde, LEN.a12, 0, CH);
   if (pa === "Q5p" && vivo(T.a12, LEN.a12)) ponerGlobo(GL.a12, 540, 330, 1, null, 2);
   if (pa === "Q5c") { if (t >= T.rotV2) ponerGlobo(ROT.v2, 540, 1440, ent(T.rotV2), null, 3); }
