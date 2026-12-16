@@ -103,3 +103,24 @@ Render 1: 1035 s (17 min, 2 workers, SwiftShader). Render 2 (final): 999 s (16,7
   -40, olas/ronquido/gaviota de Q2 más bajos: SFX máx -31,3. B11/B12 tono de sala (zumbido-largo, -47/-50) en P1 y en la
   pausa del aviso: sin silencio digital. B13 las letras del cartel entran casi juntas (0,018 s entre letras).
 - Mezcla: voz-resto mínimo +6,9 LU en todos los tramos. Render r1: 1010 s; paso10 -13,9 LUFS, TP -2,7. check: 0 errores.
+
+## Ronda 2 de corrección
+**42,6 s.** Parte 1 0-18,91 · cartel 18,91-21,19 · parte 2 21,19-42,6 = 21,41 s (50 %) · cierre 39,38-42,6 (3,2 s; "Comentá"
+arranca con el corte; 0,45 s de cola).
+1. Q1c: cámara corrida (Lorena centrada, el gotero delante del pecho; Carolina fuera de cuadro).
+2. La guía del rótulo "Piel normal…" al cuello del gotero (no tapa el "30"); el gotero centrado en la mano (la mano
+   rodea el cuerpo del frasco) en P3 y Q1c.
+3. Cierre: "Comentá" arranca con el corte (el globo "¡Ay! Te cuento." se va antes), la tarjeta queda 3,2 s; cámara que
+   mira más abajo: la cabeza de Lorena arranca en y ≈ 260, sin franja de pared vacía; la tablet al costado sin tapar la cara.
+4. Graciela más a cámara (giro -1,3) y lentes más chicos (×0,68) y pegados a la cara.
+5. -0,3 s de aire: playa 0,55 s antes del chat, P4 0,3 s antes del inserto. Pausas de los remates sin tocar.
+6. Parpadeos de Lorena en P3 y P5 fuera; los que quedan, 0,12 s (≤ 4 cuadros).
+7. Q4: las manos de Lorena arriba del mostrador (no quedan muñones).
+8. Burbujas del cartel lejos de los bordes. 9. El texto del cartel se va 0,4 s antes del final (antes de que arranque el iris).
+10. Miniaturas: "antes" = Carolina neutra, "después" = sonriente. 11. Vale con chancletas navy. 12. "sáb 11:02" con 16 px de
+    margen. 13. El ronquido más agudo (×1,22), con pasabajos y bajo (-39). 14. La selfie buena con las mejillas casi del
+    color de la piel.
+15. "Comentá": la toma b ya tiene el pico de energía en "tá" (perfil de energía por 20 ms: co 79 · me 79 · tá 80, la sílaba
+    más fuerte), así que se dejó. Por las dudas se generaron dos tomas nuevas (15-lorena-d/e, partes/lineas-r2.tsv,
+    medidas una vez): el STT las oye igual "Comenta" (no marca tildes) y la e perdió "FICHA"; no se usan.
+- Render r2: 1032 s; paso10 -13,9 LUFS, TP -2,7. Voz-resto mínimo +7,5 LU; SFX máx -31,3. Portada sin cambios (el fondo limpio de P1 no cambió).
