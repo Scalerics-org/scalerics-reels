@@ -1,0 +1,81 @@
+# estetica-lo-de-siempre · notas del constructor (16-12)
+
+Proyecto con la forma de estetica-gift-card: todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/*.html,
+index.html, assets/audio/mezcla.wav). La escena 3D entera está en `assets/tres.js` (armada con las utilidades, el set
+del centro, los globos/rótulos pegados a la cámara y los insertos de gift-card + lo nuevo). `assets/personajes.js` = el
+de gift-card sin cambios (Vale de playa, el sombrero, los lentes de sol y la vincha de Carolina se arman en tres.js).
+
+## Comandos (desde reels/estetica-lo-de-siempre)
+```
+LINEAS=partes/lineas-gen.tsv TOMAS="a b c" bash partes/reintentar.sh    # tomas Gemini (sin el 09: el cartel es reusado)
+bash partes/medir-tomas.sh      # recorta y mide UNA vez cada toma → partes/rec/medidas.tsv (no volver a correr sobre tomas medidas)
+bash partes/procesar.sh         # assets/voice/ desde las tomas elegidas (ver partes/voces.md)
+node gen.mjs                    # todo; SINAUDIO=1 no rehace la mezcla; MEDIR=1 stems; LIMPIO=1 sin globos (portada)
+python3 medir.py ; python3 medir-huecos.py
+./snap.sh "t1,t2,…" nombre      # snapshots con el candado
+./pv.sh "t1;t2@px,py,pz,mx,my,mz,fov" nombre   # solo la capa 3D (prev.mjs con el candado)
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/estetica-lo-de-siempre.mp4
+bash paso10.sh                  # → renders/estetica-lo-de-siempre-final.mp4
+flock /tmp/hyperframes.lock node herramientas/portada.mjs estetica-lo-de-siempre   # desde la raíz del worktree
+```
+
+## Voces
+Ver `partes/voces.md`. Lorena Kore · Carolina Leda · Graciela Gacrux · Vale muda (solo chat) · cartel Rasalgethi reusado
+de ya-lo-cargo ("Un sistema más tarde.", 2,26 s). c1 y g7 son el MISMO audio en la parte 1 y en la 2. Atempo: c1 1,06 ·
+c5 1,08 · g7 1,1 · c12 1,06; l13 con la pausa interna acortada. 42 tomas, medidas una vez cada una (medidas.tsv).
+
+## Duración y beats
+**42,17 s.** Parte 1 0-18,71 · cartel 18,71-20,99 · parte 2 20,99-42,17 = 21,18 s (50 %) · cierre 38,92 (3,25 s).
+P1 0 (c1 0,15 · l2 1,91 · c3 2,84) · P2 playa 3,99 · P2c chat 4,69 (envía 5,37 · "Lo de siempre." 5,81 · rótulo 6,19) ·
+P3 carrito 6,89 (toma el 30 % 7,24 · l4 7,09 · rótulo 30 % 8,21) · P4 sábado 8,81 · P4i foto + nota 9,26 (c5 9,46) · aviso
+de Vale 11,67 · P4r 12,62 (pausa 1,4 s desde el aviso; l6 13,07) · plata 14,16 / 14,66 · P5 15,31 (g7 15,43 · pausa
+0,42 · l8 17,33) · Q1 20,99 (c1 21,19 · toca la tablet 22,69) · Q1b ficha 22,97 (l10 23,47) · Q1c 25,34 (toma el 20 %
+25,46 · l11 25,64) · Q2 playa 26,99 · Q3 ficha nueva 28,84 (Guardado 29,71) · Q3c 30,03 (c12 30,18 · Reservado 32,97) · Q4
+33,62 (g7 33,72) · Q4i panel 35,22 (l13 35,47) · Q4b 37,18 (g14 37,26) · C 38,92 (l15 39,0; línea chica 39,97).
+El cartel arranca a 18,71 (el plan pedía antes de 18 s): las tomas reales son más largas que las estimadas; para dejar la
+parte 2 en 50 % se sumaron unas décimas en Q1c, Q2, Q4.
+
+## Mundo / planos
+Gabinete: Carolina en la camilla (vincha crema), Lorena en la cabecera (0,5, -2,2), el carrito al lado (0,8, -1,4) con
+los TRES GOTEROS (ámbar, tapa navy, pera negra, cinta de papel Caveat "10 %"/"20 %"/"30 %", escala 1,9) y en la parte 2 la
+tablet de la ficha en un atril. P1/Q1 desde los pies, más cerca que en gift-card (los goteros entran a la derecha). P3/Q1c
+Lorena al lado del carrito (0,3, -1,35), plano de dos con el carrito; el gotero va a su mano derecha, a la altura del pecho.
+Playa (x = 30): arena, mar navy plano con espuma, cielo liso, reposera verde, sombrilla navy/verde, bolso crema; Vale con
+remera verde, sombrero de paja y lentes de sol; Q2 dormida, el sombrero sobre la cara y el celular boca abajo en la arena.
+Recepción: P4 Lorena con el celular; P4r primer plano; P5/Q4/Q4b de costado desde la pared izquierda (Graciela y Lorena).
+Insertos: chat con Vale (P2c), chat con Carolina (selfie renderizada del personaje + rubor pintado, nota de voz, aviso de
+Vale que baja; Q3 "Reservado ✓"), ficha en la tablet (alerta roja + sesiones con antes/después; Q3 la sesión de hoy +
+Guardar → Guardado ✓), panel del día (Graciela abierta: Sin vapor · nietos). Sin "glicólico": "Peeling 20 %".
+
+## Mezcla
+Como gift-card (bus +6 → compresor → -14 LUFS → limitador). Cama pizzicato, se corta en el aviso de Vale (la pausa antes
+de "Gracias, Vale." va en silencio), vuelve en P5. SFX nuevos (CC0, fuentes.md): olas, gaviota, ronquido, copas (vidrio
+del gotero). Notas de voz con un poco de filtro de teléfono (220 Hz-6,5 kHz). medir.py: todos los tramos ≥ +6 LU salvo
+33,0 s (+0,2): la ventana de 400 ms agarra la cola de "Divina. Reservame…" (la voz ya en -32) con el ding de Reservado;
+falso positivo como el de gift-card. SFX máx -30,4 LUFS. Final -13,9 LUFS, pico -2,7 dBFS.
+
+## Pasadas propias
+- Armado (prev a-f): P1 lejos y los goteros mínimos → cámara más cerca y corrida a la derecha; playa con Vale llenando todo
+  → plano más abierto (se ve la sombrilla y el mar); P3 con la cámara dentro del paño del arco (cuadro beige) y el carrito
+  tapando a Lorena → Lorena al costado del carrito y cámara de frente; el gotero le tapaba la cara → a la altura del
+  pecho; P5 con caras cortadas → más abierto (fov 62); Q2 el sombrero no tapaba la cara → tirado sobre la cara; ficha con
+  "Atendió: Vale" pisando las miniaturas → texto ajustado al ancho; la tablet del inserto pisada por el globo → más arriba.
+- Pasada 1 (snapshots s1, 34 cuadros): push-in de Q1 a la tablet metía la cabeza de Lorena en cámara → push-in suave del
+  mismo plano y corte al inserto; P4 con la cabeza cortada → más lejos; ficha vacía en el primer cuadro de Q1b → alerta y
+  sesiones desde el corte; globo de c1 desde el cuadro 0; línea chica final que tocaba el borde → 40 px; chips "Vale: de
+  licencia." y "Sábado, 11:00." más largos (1,4 s+); la línea final 2,2 s.
+- Pasada 2 (render 1, hoja cada 0,5 s y ±1 cuadro alrededor de 17 cortes, renders/cortes1): chat de Carolina y panel del
+  día vacíos en el primer cuadro del inserto → contenido desde el corte; parpadeo de Lorena justo en el corte a Q1c → fuera;
+  rubor de la selfie poco visible → más fuerte. Re-render.
+- check --json: 0 errores (warnings: lint 1, runtime 4 GPU stall, layout 1, craft "dead_stretch"/"line_unread").
+
+## Render
+Render 1: 1035 s (17 min, 2 workers, SwiftShader). Render 2 (final): 999 s (16,7 min). paso10: -13,9 LUFS, TP -2,7 dBFS. Verificado el render 2 en los cortes corregidos (renders/cortes2).
+
+## Flojo / para los revisores
+- Personajes chibi; Carolina se ve sentada más que recostada en la camilla.
+- Lentes de sol de Vale: discos navy grandes (de dibujito).
+- En P3/Q1c el gotero entra a la mano con un lerp de 0,25 s (no hay dedos que lo agarren).
+- En Q1 Lorena se da vuelta y estira la mano a la tablet, pero no la toca exactamente.
+- El cartel arranca a 18,7 s (plan: antes de 18).
+- Portada: fondo limpio del P1 (Carolina, Lorena y los goteros), "Jueves, 18:00." / "¿Lo de siempre?" / ESTÉTICA.
