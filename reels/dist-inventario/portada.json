@@ -1,14 +1,14 @@
 {
- "t": 7.3,
+ "t": 7.7,
  "chica": "30 de diciembre.",
  "grande": "¿Cuántas hay?",
  "sello": "DISTRIBUIDORAS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
- "zoom": 1.15,
- "foco": "45%",
+ "zoom": 1.0,
+ "foco": "40%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "Fondo limpio de P2r (7,3 s: Rubén con las dos tablas \"PASILLO B\" 38 y 41, Nico y Darío atrás): LIMPIO=1 SINAUDIO=1 node gen.mjs; ./snap.sh \"7.3\" port; cp renders/snap/port/frame-*.png portada-src/fondo-limpio.png; SINAUDIO=1 node gen.mjs. Después node herramientas/portada.mjs dist-inventario desde la raíz, con el candado."
+ "nota": "Fondo limpio: P2r en 7,7 con cámara fija (VER=cam:3.1,-1.5,-5.5,3.1,-2.6,-8.3,46, LIMPIO=1): Rubén con las tablas 38 y 41, Nico y Darío atrás."
 }
