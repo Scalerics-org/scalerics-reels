@@ -64,7 +64,7 @@ T.q2 = r2(T.a7 + LEN.a7 + 0.2); T.s2b = r2(T.q2 + 0.12); T.d8 = r2(T.s2b + LEN.s
 T.q2i = r2(T.aLasDiez - 0.04); T.asigna = r2(T.q2i + 0.2); T.rotQ2 = r2(T.q2i + 0.45);
 // Q3 · martes 12:10, el living de don Alberto: su mano con el celular, el reclamo con la foto y el presupuesto → Aprobar
 T.q3 = r2(T.q2i + 1.45); T.tarjAl = r2(T.q3 + 0.1); T.al10 = r2(T.q3 + 0.3); T.aprobado = r2(T.al10 + pausa("al10", 0.2));
-T.toque = r2(T.aprobado - 0.08); T.okAl = r2(T.toque + 0.12); T.rotQ3 = r2(T.al10 + LEN.al10 + 0.05);
+T.toque = r2(T.aprobado - 0.08); T.okAl = r2(T.toque + 0.12); T.rotQ3 = r2(T.al10 + LEN.al10 + 0.2);
 // Q4 · jueves 10:00: el seguimiento en el celular de Agustina ("En camino"); el timbre; la puerta; "¡Vino el sanitario!"
 T.q4 = r2(T.al10 + LEN.al10 + 0.95); T.enCamino = r2(T.q4 + 0.3); T.timbre = r2(T.q4 + 0.7);
 T.q4b = r2(T.q4 + 0.95); T.abre = r2(T.q4b - 0.05); T.a11 = r2(T.q4b + 0.4);

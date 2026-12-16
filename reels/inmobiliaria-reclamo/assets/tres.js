@@ -1076,7 +1076,7 @@ const C_P4b = (k) => [EDX + 0.42, Y3 + 1.55, lerp(1.3, 1.15, k), EDX + 0.4, Y3 +
 const C_P5a = [EDX + 0.15, Y3 + 1.5, 4.7, EDX - 0.35, Y3 + 1.05, -0.6, 50];
 const C_P5z = [EDX + 0.15, 1.45, 3.9, EDX - 0.35, 1.15, -0.3, 50];
 const C_Q4b = (k) => [EDX + lerp(-1.0, -0.85, k), Y3 + 1.6, lerp(-1.4, -1.3, k), EDX + 1.7, Y3 + 1.2, 0.7, 50];
-const C_Q5 = (k) => [EDX + lerp(-0.4, -0.2, k), Y3 + 1.4, lerp(2.6, 2.3, k), EDX + lerp(0.75, 0.95, k), Y3 + 1.22, -0.5, 50];
+const C_Q5 = (k) => [EDX + lerp(-0.4, -0.2, k), Y3 + 1.4, lerp(2.6, 2.3, k), EDX + lerp(0.68, 0.85, k), Y3 + 1.22, -0.5, 57];
 const C_P2s = (k) => [lerp(0.8, 0.75, k), 1.38, lerp(3.3, 3.15, k), -0.5, 1.0, -0.3, 44];
 const C_P2d = (k) => [-1.05, 1.35, lerp(1.95, 1.8, k), -1.62, 1.05, -1.25, 44];
 const C_P4 = (k) => [0.3, 1.3, lerp(2.95, 2.8, k), 0.0, 1.02, 0.3, 40];
@@ -1334,7 +1334,7 @@ function renderAt(tIn) {
   }
   // ---- cámara ----
   if (pl[2]) ponerCam(catmull(pl[2], t), t);
-  if (portada) ponerCam([EDX + 0.2, Y3 + 1.0, 3.4, EDX - 0.6, Y3 + 1.2, -0.4, 50], t, true);
+  if (portada) ponerCam([EDX + 0.15, Y3 + 1.55, 5.4, EDX - 0.55, Y3 + 0.75, -0.4, 50], t, true);
   const ins = (obj, centro, alto, llena, fov, t0, t1, empuje = 0.12, dy = 0) => {
     obj.updateMatrixWorld(true);
     const { v, up } = vistaPantalla(obj, centro, V3(0, 0, 1), alto, llena, fov, dy);
