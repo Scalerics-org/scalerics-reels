@@ -1,0 +1,14 @@
+{
+ "t": 6.2,
+ "chica": "30 de diciembre.",
+ "grande": "¿Cuántas hay?",
+ "sello": "DISTRIBUIDORAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "t estimado (P2: Nico y Darío a los dos lados del pallet de galletitas con las tablas, Rubén entre los dos mirando las dos planillas). Afinar con el render y sacar el cuadro limpio (sin título, burbujas, rótulos ni logo) a portada-src/fondo-limpio.png."
+}
