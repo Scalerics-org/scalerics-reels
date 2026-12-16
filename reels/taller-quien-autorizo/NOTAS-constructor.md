@@ -174,3 +174,37 @@ pausa del remate (0,75 s) ni "Walter siempre dice que sí".
 - La mano de Walter en Q3w queda de costado sobre la mejilla y la boca (se le ve la sonrisa): se lee como secreto, no tapa
   del todo.
 - La burbuja de Daniel dura 0,56 s (10,96-11,52).
+
+## Corrección r2 (revision-arte-r2.md, revision-sonido-guion-r2.md) · sin render ni commit
+Duración y planos sin cambios: **51,00 s**, parte 2 + cierre 50,0 % (Q4i ahora en o17 + CORTE - 0,02 = 43,00).
+- **ALTA sonido:** en gen.mjs el comentario de w7 se había tragado `voz("o8", T.o8); voz("w9", T.w9);` (o8 y w9 no sonaban).
+  Ahora van en su propia línea. Revisé gen.mjs y todas las partes de tres.js con un script (código detrás de `//`): había un
+  segundo caso en t-poses.js (P3c: la mano izquierda de Walter quedaba comentada) y uno que hice yo en esta ronda
+  (t-render.js, el celular de Óscar); los tres corregidos y el script ya no encuentra ninguno.
+  Medido: o8 -14,1 LUFS, w9 -14,7, w10 -12,0; **pausa del remate: silencio de voz 17,39-18,31 (0,92 s)**, -36,1 LUFS.
+- **ALTA arte N1/N2 (Walter de frente):** el cheat del cuerpo no se veía porque `mirar()` le devolvía la cabeza a Óscar con
+  lim 0,8. Ahora el cuerpo va 80 % a cámara y la cabeza mira a Óscar con lim 0,3 → 3/4 de frente con la boca a la vista en
+  P3w, P3c (el remate: cara grande de frente), Q4 y Q4w. En P3 mira el auto con la cabeza (lim 0,45) y el giro dura ≥ 10
+  cuadros. Verificado con snapshots de la página completa (hyperframes snapshot, no prev.mjs): `renders/snap/r2/h0.png`
+  (12,8-19,8), `h24.png` (40,0-46,6).
+- N3: sin la mano: susurra agachado sobre el celular, mirando de reojo (inclina 0,16, cabeza baja). N4: sin el pie (era la
+  base de la columna detrás), las manos a los costados de la tablet y el obturador a la derecha, a la vista (los puños se
+  ven grandes por estar cerca de cámara). N5: el celular de Óscar en la oreja del lado de cámara (derecha en P1n, izquierda
+  en P3l/P3u) con la pantalla hacia afuera. N6: Daniel (ELENCO.daniel) al volante, del lado de cámara, con anteojos, la
+  burbuja con cola a su boca; cámara más cerrada (CAM_DANV). N7: el general más bajo (el auto sube en cuadro): el rótulo ya
+  no tapa la patente; la guía va a la columna del elevador.
+- N8: el chat queda centrado hasta el corte (verificado 35,5-36,0). N9: sin la mano de Maxi en Q1t. N10: el push-in de P1/Q1
+  entra por la izquierda de Maxi (CAM_P1B -1,65) y arranca recién en pas - 0,2 (antes había un push lento que lo cortaba);
+  la burbuja de Maxi se va cuando arranca. N11: cierre sin Maxi, cámara 0,15 más atrás y la mira 0,05 más arriba. N12: la
+  tablet de Óscar ×1,35 y el giro en 0,22 s. N13: en Q4o solo "Vos."; en Q4i la burbuja entera desde el corte. N14: lo dejé.
+- Sonido: w15 -2 dB (antes -0,5), w7 +2,5 (antes +1,5), w11 +0,5 (antes -0,5), m3 -4 (antes -3). k-cloth_1 cuando Walter
+  guarda el celular (P3u) y k-cloth_2 cuando gira el compañero (Q3w).
+- fuentes.md: motor.mp3 (looneybits, OpenGameArt, CC0) y k-cloth_1/2 (Kenney, CC0); "bajá el auto". descripcion.txt: "Jefe,
+  las pastillas de adelante: en el hierro."
+- Medido (MEDIR=1, medir.py, medir-sfx.py sobre mezcla.wav): -14,2 LUFS, pico -3,1 dBFS, mediana voz-resto 29,4 LU, mínimo
+  en tramos con voz ≥ 6 salvo el falso positivo de 30,5 s (cola de la ventana de o13 contra el obturador, ver r1); máximo
+  sin voz -31,4 LUFS.
+- `check --json`: 0 errores. Snapshots de lo tocado: `renders/snap/r2/h0.png`, `h24.png`, `h48.png`, `renders/snap/r2b/hoja.png`;
+  capa 3D `renders/prev/l`.
+- Falta (no es del constructor): `portada.png` (paso 10b, después del render). Lo dudoso: los puños de Maxi en Q1f se ven
+  grandes; el celular de Óscar en P1n se ve en ángulo, no de frente.

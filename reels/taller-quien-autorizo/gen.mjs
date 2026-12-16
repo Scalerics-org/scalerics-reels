@@ -102,7 +102,7 @@ T.q3t = r2(fin("w15") + 0.12); T.dingT = r2(T.q3t + 0.12); T.panel = r2(T.q3t + 
 // Walter · 10:42" en "A las diez y cuarenta y dos." · Q4w Walter, puño arriba: "¡Viste! Yo siempre digo que sí." · Q4c
 // Óscar: "Y ahora queda con hora."
 T.q4 = r2(T.rotQ3 + 1.55); T.w16 = r2(T.q4 + 0.1);
-T.q4o = r2(fin("w16") + 0.04); T.o17 = r2(T.q4o + 0.12); T.q4i = r2(T.o17 + CORTE.o17 + 0.02);
+T.q4o = r2(fin("w16") + 0.04); T.o17 = r2(T.q4o + 0.12); T.q4i = r2(T.o17 + CORTE.o17 - 0.02);
 T.q4w = r2(fin("o17") + 0.33); T.w18 = r2(T.q4w + 0.05);
 T.q4c = r2(fin("w18") + 0.06); T.o19 = r2(T.q4c + 0.06);
 // C · Óscar a cámara: "Comentá APROBADO…" (cierre de 3,0 s)
@@ -355,7 +355,7 @@ s("sfx/glitch-1.mp3", T.pas + 0.05, 0, { desde: 0.2, techo: -46, dur: 0.2, fin: 
 whoosh(T.p1v - 0.04, -46);
 tono(T.p1v + 0.02, -36); tono(T.p1v + 0.62, -37);
 vibra(T.vib, 0.42, -34); vibra(T.vib + 0.6, 0.42, -34);   // (r1) más audibles
-voz("o2", T.o2); voz("m3", T.m3, -3);   // (r1) m3 era la más fuerte
+voz("o2", T.o2); voz("m3", T.m3, -4);   // (r1) m3 era la más fuerte
 // FL · el recuerdo: whoosh de entrada y de salida; la música se apaga
 s("sfx/whoosh.mp3", T.fl - 0.12, 0, { techo: -42 });
 s("bgm/pizzicato.wav", T.fl, 0, { desde: 2.0, dur: r2(T.p1e - T.fl), fi: 0.1, fin: 0.2, techo: -44, lp: 1200 });
@@ -378,15 +378,17 @@ s("sfx/auto-pasa.wav", T.p2r - 0.05, 0, { dur: 0.9, fi: 0.05, fin: 0.4, techo: -
 s("sfx/glitch-1.mp3", T.rot1 + 0.05, 0, { desde: 0.2, techo: -44, dur: 0.22, fin: 0.06 });
 // P3 · 18:10: Walter entra (pasos), el diálogo, la pausa en seco, el remate; Óscar marca, el celular de Walter vibra, corta
 pasos(T.p3 + 0.02, T.p3 + 0.9, -45, 0.3);
-voz("w7", T.w7, 0.5);   // (r1) +1,5 dB: es un llamado voz("o8", T.o8); voz("w9", T.w9);
+voz("w7", T.w7, 1.5);   // (r1/r2) +2,5 dB: es un llamado
+voz("o8", T.o8); voz("w9", T.w9);   // (r2) estaban dentro del comentario de arriba: no sonaban
 voz("w10", T.w10, 0.5);   // el remate: +1,5 dB
 s("bgm/pizzicato.wav", T.p3l + 0.05, 0, { desde: 5.0, dur: r2(P1 - T.p3l - 0.05), fi: 0.15, fin: 0.1, techo: -42 });
 s("sfx/click-soft.mp3", T.p3l + 0.02, 0, { techo: -46 });   // marca
 tono(T.tonoW, -40);   // (r1) el tono de la llamada saliente
 vibra(T.vibW, 0.5, -35);
 whoosh(T.p3i - 0.04, -47); vibra(T.p3i + 0.05, 0.4, -35);
-voz("w11", T.w11, -0.5);
+voz("w11", T.w11, 0.5);
 toque(T.corta, -39);
+s("sfx/k-cloth_1.wav", T.p3u + 0.25, 0, { techo: -46 });   // (r2) Walter guarda el celular
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -39 });
 s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -31, dur: 0.6, fin: 0.25 });
@@ -416,7 +418,8 @@ s("sfx/bsb-murmullo.wav", T.q3 - 0.05, 0, { desde: 3.0, dur: r2(T.q3t - T.q3 + 0
 noti(T.notiW, -40);
 whoosh(T.q3i - 0.04, -47);
 toque(T.aprueba - 0.02, -40); ding(T.aprobado, -41);
-voz("w15", T.w15, -0.5);   // (r1) el susurro, más bajo que el diálogo
+voz("w15", T.w15, -2);
+s("sfx/k-cloth_2.wav", T.w15 + 0.15, 0, { techo: -47 });   // (r2) el compañero que gira   // (r1) el susurro, más bajo que el diálogo
 whoosh(T.q3t - 0.04, -46); ding(T.dingT, -40);
 s("sfx/k-plastico.wav", T.panel - 0.03, 0, { techo: -46 });
 for (const d of [0.1, 0.25, 0.4]) tic(T.panel + d, -46);

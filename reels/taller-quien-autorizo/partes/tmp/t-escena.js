@@ -40,7 +40,8 @@ const graciela = mkP(ELENCO.clienta);
 // los compañeros de la reunión (de espaldas, sin cara visible): mismo estilo
 const comp1 = mkP({ ...DEFECTO, nombre: "Compañero", pelo: PELO.negro, peinado: "corto", camisa: 0x8fa3bf, mangas: "largas", pantalon: MARCA.navy2 });
 const comp2 = mkP({ ...DEFECTO, nombre: "Compañera", piel: PIEL.clara, pelo: 0x7a4a2e, peinado: "rodete", camisa: MARCA.cr2, mangas: "largas", pantalon: 0x3a3f4a });
-const TODOS = [oscar, maxi, walter, graciela, comp1, comp2];
+const daniel = mkP(ELENCO.daniel);   // (r2) al volante de su camioneta (P2d)
+const TODOS = [oscar, maxi, walter, graciela, comp1, comp2, daniel];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 { const mp = mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.6, transparent: true, opacity: 0.7, depthWrite: false }), 0.11, 0.18, 0.215); mp.scale.set(0.035, 0.022, 0.01); oscar.cuerpo.add(mp); }
 // la mano que sostiene el celular en los insertos (con antebrazo: entra desde el borde, no flota)
@@ -99,12 +100,12 @@ const GUIAS = [crearGuia(), crearGuia()];
 // ================= CÁMARA =================
 let planoActual = "P1";
 const CAM_P1 = [-0.2, 1.45, 1.6, -2.1, 1.35, -2.3, 50];
-const CAM_P1B = [-1.2, 1.2, -0.72, -1.95, 1.1, -1.8, 34];      // el push-in a la pinza ("en el hierro")
+const CAM_P1B = [-1.65, 1.2, -0.62, -1.95, 1.1, -1.8, 34];      // (r2) el push-in entra por la izquierda de Maxi: no lo corta en el borde      // el push-in a la pinza ("en el hierro")
 const CAM_ON = [0.54, 1.4, 1.2, -0.42, 1.22, -1.0, 36];         // Óscar (P1n con el celular; Q1o)
 const CAM_MX = [-0.01, 1.4, 1.1, -1.28, 1.2, -1.72, 36];        // Maxi se encoge de hombros
 const CAM_FL = [4.85, 1.35, -4.3, 4.5, 1.2, -1.72, 38];         // el recuerdo, desde atrás del banco
 const CAM_OE = [-1.5, 1.0, 1.6, -0.42, 1.15, -1.0, 40];   // desde abajo, adelante a la izquierda: Óscar mira para arriba al auto   // desde abajo del auto: Óscar mira para arriba, hacia cámara         // "Esperamos.": Óscar mira para arriba, desde abajo
-const CAM_GEN = [-2.5, 1.45, 2.15, -2.75, 2.05, -3.5, 50];      // (r1) el general cerrado: el auto arriba llena el ancho, el reloj grande arriba       // el general: el auto arriba, el portón y el reloj
+const CAM_GEN = [-2.5, 1.35, 2.15, -2.75, 1.75, -3.5, 50];   // (r2) el auto más arriba en cuadro: el rótulo no tapa la patente      // (r1) el general cerrado: el auto arriba llena el ancho, el reloj grande arriba       // el general: el auto arriba, el portón y el reloj
 const CAM_GRA = [1.15, 1.22, -2.4, 1.55, 1.12, -6.0, 44];
 const CAM_ENTRA = [0.15, 1.25, -0.6, 0.65, 1.3, -3.6, 46];
 const CAM_D = [-1.3, 1.1, 3.3, -1.3, 1.3, -0.8, 56];          // el plano a dos (el auto arriba atrás de Walter)
@@ -115,10 +116,11 @@ const CAM_Q1F = [-0.2, 1.35, 0.6, -1.5, 1.2, -1.75, 42];        // Maxi levanta 
 const CAM_Q2 = [1.15, 1.22, -2.4, 1.55, 1.12, -6.0, 44];
 const CAM_OF = [OFX + 0.3, 1.25, 2.35, OFX, 0.92, -0.4, 40];    // la reunión
 const CAM_OFW = [OFX + 0.35, 1.25, 2.3, OFX, 1.0, -0.66, 36];    // Walter de cerca, se tapa la boca
-const CAM_C = [-0.75, 1.3, 2.0, -1.02, 0.98, -0.62, 38];         // Óscar a cámara
+const CAM_DANV = [2.0, 1.2, -3.4, 2.15, 1.0, -8.3, 46];      // (r2) la camioneta de Daniel, más cerrado
+const CAM_C = [-0.75, 1.32, 2.15, -1.02, 1.03, -0.62, 38];   // (r2) un poco más atrás y la mira más arriba: el pelo no toca el borde         // Óscar a cámara
 const PLANOS = [
   // ---- parte 1 ----
-  ["P1", 0, [[0, ...CAM_P1], [T.pas - 0.35, ...push(CAM_P1, 0.06)], [T.pas + 0.5, ...CAM_P1B], [T.p1v, ...push(CAM_P1B, 0.06)]]],
+  ["P1", 0, [[0, ...CAM_P1], [T.pas - 0.22, ...CAM_P1], [T.pas - 0.2, ...CAM_P1], [T.pas + 0.3, ...CAM_P1B], [T.p1v, ...push(CAM_P1B, 0.06)]]],
   ["P1v", T.p1v, "mesa"],                                      // inserto: el celular de Walter boca abajo vibra
   ["P1n", T.p1n, [[T.p1n, ...CAM_ON], [T.p1m, ...push(CAM_ON, 0.06)]]],
   ["P1m", T.p1m, [[T.p1m, ...CAM_MX], [T.fl, ...push(CAM_MX, 0.06)]]],
@@ -126,7 +128,7 @@ const PLANOS = [
   ["P1e", T.p1e, [[T.p1e, ...CAM_OE], [T.p2, ...push(CAM_OE, 0.08)]]],
   ["P2", T.p2, [[T.p2, ...CAM_GEN], [T.p2g, ...push(CAM_GEN, 0.03)]]],
   ["P2g", T.p2g, [[T.p2g, ...CAM_GRA], [T.p2r, ...push(CAM_GRA, 0.05)]]],
-  ["P2d", T.p2d, [[T.p2d, ...CAM_GRA], [T.p2r, ...push(CAM_GRA, 0.04)]]],   // (r1) la camioneta de Daniel frena: "¿Hay lugar?"
+  ["P2d", T.p2d, [[T.p2d, ...CAM_DANV], [T.p2r, ...push(CAM_DANV, 0.04)]]],   // (r1) la camioneta de Daniel frena: "¿Hay lugar?"
   ["P2r", T.p2r, [[T.p2r, ...push(CAM_GEN, 0.03)], [T.p3, ...push(CAM_GEN, 0.08)]]],
   ["P3", T.p3, [[T.p3, ...CAM_ENTRA], [T.p3o, ...push(CAM_ENTRA, 0.12)]]],   // (r1) un solo plano: "¡Óscar! ¿Todavía arriba?"
   ["P3o", T.p3o, [[T.p3o, ...CAM_O3], [T.p3w, ...push(CAM_O3, 0.05)]]],
@@ -137,7 +139,7 @@ const PLANOS = [
   ["P3i", T.p3i, "llamada"],                                   // inserto: "Mecánica Óscar · llamando" y el pulgar corta
   ["P3u", T.p3u, [[T.p3u, ...push(CAM_D, 0.04)], [P1, ...push(CAM_D, 0.09)]]],
   // ---- parte 2 ----
-  ["Q1", T.q1, [[T.q1, ...CAM_P1], [T.pasb - 0.35, ...push(CAM_P1, 0.06)], [T.pasb + 0.5, ...CAM_P1B], [T.q1o, ...push(CAM_P1B, 0.06)]]],
+  ["Q1", T.q1, [[T.q1, ...CAM_P1], [T.pasb - 0.22, ...CAM_P1], [T.pasb - 0.2, ...CAM_P1], [T.pasb + 0.3, ...CAM_P1B], [T.q1o, ...push(CAM_P1B, 0.06)]]],
   ["Q1o", T.q1o, [[T.q1o, ...CAM_ON], [T.q1f, ...push(CAM_ON, 0.06)]]],
   ["Q1f", T.q1f, "visor"],                                     // (r1) por encima del hombro de Maxi: la tablet con la pastilla en pantalla
   ["Q1t", T.q1t, "tabletO"],                                   // inserto: la orden 1.640 con la foto, [Enviar a Walter]

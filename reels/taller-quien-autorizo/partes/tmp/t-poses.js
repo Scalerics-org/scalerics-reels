@@ -17,8 +17,10 @@ function poseOscar(t, pa) {
       // marca y se lleva el celular a la oreja (en el plano ya está en la oreja): mira a Maxi, sin enojo
       pr.giro = cheat(OSC_1.x, OSC_1.z, MAX_1.x, MAX_1.z, CAM_ON, 0.85);
       Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(MAX_1.x, 1.15, MAX_1.z), 1.2, 0.5));
-      pr.manoI = OREJA_I; pr.codoI = CODO_OREJA_I; pr.manoD = [-0.29, -0.08, 0.05];
-      const baja = eio(sg(t, T.o2 + LEN.o2 - 0.1, T.o2 + LEN.o2 + 0.35)); if (baja > 0) { pr.manoI = lerpV(OREJA_I, [0.16, 0.28, 0.3], baja); pr.codoI = [0.9, -0.6, -0.1]; }
+      // (r2) en la oreja DERECHA: mira a Maxi (a la izquierda de cámara) y esa oreja queda del lado de cámara
+      const OD = [-OREJA_I[0], OREJA_I[1], OREJA_I[2]];
+      pr.manoD = OD; pr.codoD = [-1, -0.3, 0.0]; pr.manoI = [0.29, -0.08, 0.05]; pr.codoI = null;
+      const baja = eio(sg(t, T.o2 + LEN.o2 - 0.1, T.o2 + LEN.o2 + 0.35)); if (baja > 0) { pr.manoD = lerpV(OD, [-0.16, 0.28, 0.3], baja); pr.codoD = [-0.9, -0.6, -0.1]; }
       Object.assign(pr, { ...SECO, ojos: { ...SECO.ojos, x: pr.ojos.x, y: pr.ojos.y, abiertos: 0.8 }, cejas: { alto: 0.1, ang: 0.3, asim: 0.2 }, boca: { sonrisa: -0.1, abierta: 0, ancho: 0.92 } });
     }
     if (pa === "Q1o") {
@@ -97,7 +99,7 @@ function poseMaxi(t, pa) {
       // levanta la tablet con las dos manos hacia la rueda (saca la foto)
       pr.giro = giroA(MAX_1.x, MAX_1.z, fr.x, fr.z) + 0.35;
       Object.assign(pr, mirar(pr.x, pr.z, pr.giro, fr, 1.2, 0.9));
-      Object.assign(pr, BRAZOS.ofrece(0.26, 0.42, 0.4));
+      Object.assign(pr, BRAZOS.ofrece(0.27, 0.42, 0.4));   // (r2) las manos a los costados de la tablet: el obturador a la vista
     }
     SPK(pr, [T.m1, "m1", 0.65], [T.m1b, "m1", 0.65], [T.m3, "m3", 0.65]);
     return pr;
@@ -153,9 +155,9 @@ function poseWalter(t, pa) {
     const k = eo(sg(t, T.p3, T.p3 + 0.75));
     const pr = BASE(lerp(1.3, 0.62, k), lerp(-5.75, -3.05, k), 0, t); pr.y = lerp(0.12, 0, sg(k, 0.2, 0.35));
     pr.giro = giroA(1.3, -5.75, 0.62, -3.05); pr.paso = 1 - sg(t, T.p3 + 0.6, T.p3 + 0.78);
-    const u = eio(sg(t, T.p3 + 0.55, T.p3 + 0.85));
-    pr.giro = lerp(pr.giro, giroA(0.62, -3.05, CAM_ENTRA[0], CAM_ENTRA[2]) - 0.45, u);
-    Object.assign(pr, mirarMix({ cabeza: { giro: 0, asiente: 0.02, ladea: 0.02 }, ojos: { x: 0, y: 0 } }, mirar(pr.x, pr.z, pr.giro, AUTO_ARRIBA, 1.2, 1.0), u));
+    const u = eio(sg(t, T.p3 + 0.5, T.p3 + 0.85));   // (r2) el giro dura ≥ 10 cuadros
+    pr.giro = lerp(pr.giro, giroA(0.62, -3.05, CAM_ENTRA[0], CAM_ENTRA[2]) - 0.25, u);
+    Object.assign(pr, mirarMix({ cabeza: { giro: 0, asiente: 0.02, ladea: 0.02 }, ojos: { x: 0, y: 0 } }, mirar(pr.x, pr.z, pr.giro, AUTO_ARRIBA, 1.2, 0.45), u));   // (r2) mira el auto con la cabeza (lim 0,45), de 3/4
     Object.assign(pr, { ...CARA.sonrisa, ojos: { ...pr.ojos, abiertos: 1, feliz: 0.35 }, cejas: { alto: 0.5, ang: 0.1 }, boca: { sonrisa: 0.65, abierta: 0, ancho: 1.06 } });
     SPK(pr, [T.w7, "w7", 0.7]);
     return pr;
@@ -163,8 +165,9 @@ function poseWalter(t, pa) {
   if (["P3a", "P3o", "P3w", "P3p", "P3c", "P3l", "P3i", "P3u", "Q4", "Q4o", "Q4w", "Q4c"].includes(pa)) {
     const pr = BASE(WAL_3.x, WAL_3.z, 0, t);
     const cam = pa === "P3c" ? CAM_WC : pa === "Q4w" ? CAM_W3 : CAM_D;
-    pr.giro = cheat(WAL_3.x, WAL_3.z, OSC_3.x, OSC_3.z, cam, cam === CAM_D ? 0.62 : 0.85);   // (r1) Walter de frente cuando habla
-    Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(OSC_3.x, 1.18, OSC_3.z), 1.2, 0.8));
+    // (r2) Walter de 3/4 de frente: el cuerpo casi a cámara y la cabeza apenas hacia Óscar (lim 0,3: con 0,8 volvía al perfil)
+    pr.giro = cheat(WAL_3.x, WAL_3.z, OSC_3.x, OSC_3.z, cam, 0.8);
+    Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(OSC_3.x, 1.18, OSC_3.z), 1.2, 0.3));
     Object.assign(pr, { ...CARA.sonrisa, ojos: { ...pr.ojos, abiertos: 1, feliz: 0.35 }, cejas: { alto: 0.4, ang: 0.1 }, boca: { sonrisa: 0.6, abierta: 0, ancho: 1.06 } });
     if (pa === "P3a") { const u = 1 - eio(sg(t, T.p3a + 0.4, T.p3a + 0.7)); Object.assign(pr, mirarMix(mirar(pr.x, pr.z, pr.giro, V3(OSC_3.x, 1.18, OSC_3.z), 1.2, 0.8), mirar(pr.x, pr.z, pr.giro, AUTO_ARRIBA, 1.2, 1.0), u)); }
     if (pa === "P3w") {
@@ -177,7 +180,7 @@ function poseWalter(t, pa) {
     if (pa === "P3c") {
       // la mano en el pecho, convencido
       const u = eio(sg(t, T.w10 - 0.15, T.w10 + 0.2));
-      pr.manoD = lerpV([-0.42, 0.22, 0.26], [-0.1, 0.34, 0.44], u); pr.codoD = [-0.9, -0.6, -0.1];   // (r1) apoyada delante de la solapa pr.manoI = [0.36, 0.12, 0.2]; pr.codoI = [1, -0.5, -0.2];
+      pr.manoD = lerpV([-0.42, 0.22, 0.26], [-0.1, 0.34, 0.44], u); pr.codoD = [-0.9, -0.6, -0.1]; pr.manoI = [0.36, 0.12, 0.2]; pr.codoI = [1, -0.5, -0.2];   // (r1) apoyada delante de la solapa
       Object.assign(pr, { ojos: { ...pr.ojos, abiertos: 1, feliz: 0.1 }, cejas: { alto: 0.85, ang: 0.45 }, boca: { sonrisa: 0.35, abierta: 0, ancho: 1.0 } });
     }
     if (pa === "P3l" || pa === "P3i" || pa === "P3u") {
@@ -203,13 +206,13 @@ function poseWalter(t, pa) {
     pr.cabeza = { giro: 0.05, asiente: 0.3, ladea: 0.02 };
     pr.manoI = [0.24, 0.1, 0.36]; pr.manoD = [-0.24, 0.1, 0.36]; pr.codoI = [0.8, -0.7, -0.2]; pr.codoD = [-0.8, -0.7, -0.2];   // los antebrazos en la mesa
     if (pa === "Q3w") {
-      // se tapa la boca de costado y susurra, contento; mira para arriba a los otros
+      // (r2) sin la mano: susurra agachado sobre el celular de la mesa, cómplice, mirando de reojo a los otros
       const u = eio(sg(t, T.q3w, T.q3w + 0.25));
-      pr.manoD = lerpV([-0.24, 0.1, 0.36], [-0.13, 0.6, 0.5], u); pr.codoD = [-1, -0.5, 0];   // (r1) delante de la boca, de costado, sin meterse en la cara
-      pr.cabeza = { giro: 0.12, asiente: 0.08, ladea: 0.06 }; pr.ojos = { x: 0.35, y: 0.1, abiertos: 0.9, feliz: 0.5 };
-      Object.assign(pr, { cejas: { alto: 0.5, ang: 0.0, asim: 0.4 }, boca: { sonrisa: 0.7, abierta: 0, ancho: 1.05 } });
+      pr.inclina = 0.16 * u; pr.manoD = [-0.12, 0.08, 0.42]; pr.codoD = [-0.8, -0.7, -0.2];
+      pr.cabeza = { giro: 0.05, asiente: 0.32, ladea: 0.06 }; pr.ojos = { x: 0.4, y: 0.35, abiertos: 0.8, feliz: 0.55 };
+      Object.assign(pr, { cejas: { alto: 0.45, ang: 0.0, asim: 0.4 }, boca: { sonrisa: 0.65, abierta: 0, ancho: 0.95 } });
     }
-    SPK(pr, [T.w15, "w15", 0.4]);
+    SPK(pr, [T.w15, "w15", 0.3]);
     return pr;
   }
   return null;

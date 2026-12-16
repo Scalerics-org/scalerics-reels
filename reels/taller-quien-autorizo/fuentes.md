@@ -35,7 +35,7 @@ Walter.
 **No se promete nada fuera del producto:** el mecánico carga en la orden la foto, el repuesto y el precio; al cliente le
 llega por WhatsApp con [Aprobar] y [Solo lo pedido]; la respuesta queda registrada en la orden con fecha y hora; el panel
 muestra qué autos esperan respuesta. El sistema no diagnostica, no mueve autos, no cobra ni le pide la tarjeta al
-cliente, no hace llamadas. Que el auto se baje mientras espera es una decisión del taller (Óscar: "bajalo"), no algo que
+cliente, no hace llamadas. Que el auto se baje mientras espera es una decisión del taller (Óscar: "bajá el auto"), no algo que
 haga el sistema.
 
 ## Voces (Gemini TTS)
@@ -50,6 +50,10 @@ Todo real y con licencia, ya en el repo; no hay nada sintetizado con ffmpeg.
   `auto-pasa.wav`, `elevador.wav` (BigSoundBank, CC0), `vibra.wav` (SpliceSound, Freesound, CC0), `k-tick-1.wav`,
   `k-metal-click.wav`, `k-plastico.wav`, `k-cloth_1.wav` (Kenney, CC0), `papel.wav`, `paso-*.wav`, y la biblioteca de
   HyperFrames (`whoosh`, `whoosh-short`, `pop`, `notification`, `click-soft`, `glitch-1`).
+- (r2) `sfx/motor.mp3` (la camioneta de Daniel que frena en P2d): "Car engine Start Up 02", looneybits, OpenGameArt,
+  https://opengameart.org/content/car-engine-start-up-02, CC0 1.0 (mismo archivo que en reels/por-que-las-tarjetas).
+- (r2) `sfx/k-cloth_2.wav` (el puño de "¡Viste!", el compañero que gira) y `k-cloth_1.wav` (Walter guarda el celular):
+  Kenney (kenney.nl), "RPG Audio", CC0 1.0.
 - `sfx/k-tono.wav` (el tono de la llamada saliente de Óscar): "tone1", Kenney (kenney.nl), CC0 1.0 (de reels/corralon-presupuesto).
 - `sfx/bsb-foto.wav` (el obturador de la tablet en Q1): "Trigger of camera #1" (#2394), BigSoundBank, CC0 1.0,
   https://bigsoundbank.com/trigger-of-camera-1-s2394.html (de reels/corralon-camion).
