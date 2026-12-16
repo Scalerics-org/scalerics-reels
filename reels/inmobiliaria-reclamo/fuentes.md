@@ -19,7 +19,7 @@ porque el reel lo enseñe como regla.
   lunes (5); la llamada es el martes siguiente: **"Reclamos del 3B: 5 · 9 días"** (del lunes al martes de la otra
   semana).
 - **Presupuesto del sanitario: $ 6.800** (techo de la cocina del 3B; precio del caso, no de mercado). En la parte 1 llega
-  el lunes 10:12 al chat de Diego y queda ahí.
+  el martes 10:12 al chat de Diego (el día después del primer reclamo, lunes 23:40) y queda ahí: "En un chat desde el martes · don Alberto no lo vio".
 - **Administración de don Alberto: 3 apartamentos × $ 2.400 por mes = $ 7.200 por mes.** Los $ 2.400 son la comisión de
   administración del 3B que ya se mostró en la liquidación de `reels/inmobiliaria-alquileres` (alquiler $ 30.000); los
   otros dos apartamentos se toman con el mismo monto. Uno de ellos es el **2B** (el de abajo).

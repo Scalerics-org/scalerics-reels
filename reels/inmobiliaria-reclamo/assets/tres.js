@@ -225,7 +225,7 @@ const tuboD = new THREE.Group();
 const SOP = V3(0.42, MESA_Y, 1.28);
 { const g = new THREE.Group(); g.position.copy(SOP); OF.add(g); g.add(caja(0.1, 0.012, 0.09, M.navy3, 0, 0.006, 0, 0.004)); const b = caja(0.07, 0.11, 0.01, M.navy3, 0, 0.06, -0.025, 0.004); b.rotation.x = -0.3; g.add(b); sombras(g); }
 const lamparaOf = new THREE.PointLight(0xffd9a0, 0, 4, 1.6); lamparaOf.position.set(0.55, MESA_Y + 0.6, 1.1); scene.add(lamparaOf);
-{ const g = new THREE.Group(); g.position.set(0.62, MESA_Y, 0.95); OF.add(g); g.add(mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.02, 20), M.navy, 0, 0.01, 0)); const brazo = mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.4, 8), M.navy, 0, 0.2, 0); g.add(brazo); const pant = mesh(new THREE.ConeGeometry(0.08, 0.1, 20, 1, true), M.navy, -0.05, 0.42, 0.05); pant.rotation.z = 0.6; g.add(pant); sombras(g); }
+if (false) { const g = new THREE.Group(); g.position.set(0.62, MESA_Y, 0.95); OF.add(g); g.add(mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.02, 20), M.navy, 0, 0.01, 0)); const brazo = mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.4, 8), M.navy, 0, 0.2, 0); g.add(brazo); const pant = mesh(new THREE.ConeGeometry(0.08, 0.1, 20, 1, true), M.navy, -0.05, 0.42, 0.05); pant.rotation.z = 0.6; g.add(pant); sombras(g); }
 
 // =====================================================================================================
 // EL EDIFICIO DE POCITOS EN CORTE (x = EDX): la cocina del 3B arriba (piso y = Y3) y la del 2B abajo (piso y = 0), la losa
@@ -240,11 +240,11 @@ const ED = new THREE.Group(); ED.position.x = EDX; scene.add(ED);
 const COC = {};   // referencias de la cocina del 3B
 const C2B = {};   // y del 2B
 const aguaM = new THREE.MeshStandardMaterial({ color: 0x8fb3c6, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.9 });
-const gotaM = new THREE.MeshStandardMaterial({ color: 0xdff1fb, roughness: 0.05, metalness: 0.1, emissive: 0x9cc4da, emissiveIntensity: 0.9 });
+const gotaM = new THREE.MeshStandardMaterial({ color: 0xe8f6ff, roughness: 0.04, metalness: 0.1, emissive: 0xb6dcf0, emissiveIntensity: 1.3 });
 // la mancha de humedad: aureolas irregulares marrón grisáceo / rojo apagado (nunca madera), con borde más oscuro
 function dibujarMancha(x, cx, cy, R, sem = 3) {
   let k = sem * 7919 + 11; const rnd = () => ((k = (k * 16807) % 2147483647) / 2147483647);
-  const capas = [[1.0, "rgba(150,118,104,0.55)"], [0.93, "rgba(171,140,124,0.75)"], [0.72, "rgba(128,96,86,0.55)"], [0.64, "rgba(176,146,130,0.8)"], [0.4, "rgba(140,106,94,0.6)"], [0.33, "rgba(182,154,138,0.85)"], [0.14, "rgba(120,88,80,0.8)"]];
+  const capas = [[1.0, "rgba(112,80,68,0.8)"], [0.93, "rgba(150,112,96,0.9)"], [0.72, "rgba(96,64,56,0.85)"], [0.64, "rgba(140,102,88,0.92)"], [0.4, "rgba(92,60,52,0.85)"], [0.33, "rgba(130,92,80,0.95)"], [0.14, "rgba(80,50,44,0.9)"]];   // (r1) más oscura: que se lea en el techo
   const fase = [0, 1, 2, 3, 4, 5, 6, 7].map(() => rnd() * 6.28), amp = [0, 1, 2, 3, 4, 5, 6, 7].map(() => 0.04 + rnd() * 0.1);
   for (const [f, c] of capas) {
     x.fillStyle = c; x.beginPath();
@@ -270,22 +270,26 @@ function recipiente(tipo) {
   if (tipo.startsWith("olla")) for (const s of [-1, 1]) g.add(caja(0.06, 0.022, 0.04, M.navy, s * (r1 + 0.03), h - 0.03, 0, 0.008));
   const agua = new THREE.Mesh(new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2), aguaM); g.add(agua);
   const anillo = new THREE.Mesh(new THREE.RingGeometry(0.8, 1, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xeaf4fa, transparent: true, opacity: 0.8, depthWrite: false })); g.add(anillo);
-  g.userData = { r1, r0, h, agua, anillo,
+  const salp = []; for (let i = 0; i < 5; i++) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 6), gotaM); sp.visible = false; g.add(sp); salp.push(sp); }
+  g.userData = { r1, r0, h, agua, anillo, salp,
     nivel(u) { agua.visible = u > 0.01; const y = Math.max(0.006, h * u); agua.position.y = y; const r = lerp(r0, r1, u) - 0.004; agua.scale.setScalar(r); anillo.position.y = y + 0.002; return y; } };
   return sombras(g);
 }
 // el paraguas navy liso: abierto (casquete, varillas, caño y mango en J) y cerrado (huso con el mango); origen en el mango
 function paraguasAbierto() {
   const g = new THREE.Group();
-  const tela = new THREE.Mesh(new THREE.SphereGeometry(0.58, 32, 10, 0, Math.PI * 2, 0, 1.0), mat(0x2c4268, 0.6)); tela.material.side = THREE.DoubleSide; tela.scale.y = 0.55; tela.position.y = 0.86 - 0.58 * 0.55; g.add(tela);
-  const T0 = 0.86 - 0.58 * 0.55;
-  { const rb = mesh(new THREE.TorusGeometry(0.58 * Math.sin(1.0), 0.012, 6, 48), M.g, 0, T0 + 0.58 * 0.55 * Math.cos(1.0), 0); rb.rotation.x = Math.PI / 2; g.add(rb); }
-  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; const v = mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.5, 4), M.gris, Math.cos(a) * 0.25, T0 + 0.22, Math.sin(a) * 0.25); v.lookAt(V3(Math.cos(a) * 0.6, T0 + 0.02, Math.sin(a) * 0.6)); v.rotateX(Math.PI / 2); g.add(v); }
+  // (r1) tela abovedada con 8 gajos de dos navy y costuras crema (antes se leía como sombrero chino)
+  const gajosT = lienzo(1024, 64, (x, w, h) => { for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? "#2c4268" : "#1f3254"; x.fillRect((i * w) / 8, 0, w / 8, h); x.fillStyle = "#efeee5"; x.fillRect((i * w) / 8 - 3, 0, 6, h); } });
+  const R = 0.52, TH = 1.2, SY = 0.85;
+  const tela = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 14, 0, Math.PI * 2, 0, TH), new THREE.MeshStandardMaterial({ map: gajosT, roughness: 0.6, side: THREE.DoubleSide })); tela.scale.y = SY; tela.position.y = 0.86 - R * SY; g.add(tela);
+  const T0 = 0.86 - R * SY;
+  { const rb = mesh(new THREE.TorusGeometry(R * Math.sin(TH), 0.012, 6, 48), M.g, 0, T0 + R * SY * Math.cos(TH), 0); rb.rotation.x = Math.PI / 2; g.add(rb); }
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; g.add(mesh(new THREE.SphereGeometry(0.012, 6, 4), M.gris, Math.cos(a) * R * Math.sin(TH), T0 + R * SY * Math.cos(TH) - 0.005, Math.sin(a) * R * Math.sin(TH))); }   // las puntas de las varillas
   g.add(mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.9, 8), M.gris, 0, 0.45, 0));
   g.add(mesh(new THREE.SphereGeometry(0.014, 8, 6), M.navy, 0, 0.9, 0));
   const j = mesh(new THREE.TorusGeometry(0.045, 0.014, 8, 20, Math.PI), M.navy, 0.045, 0, 0); j.rotation.z = Math.PI; g.add(j);
   g.add(mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.12, 10), M.navy, 0, 0.05, 0));
-  g.userData.tela = tela; g.userData.altoTela = T0 + 0.58 * 0.55;
+  g.userData.tela = tela; g.userData.altoTela = 0.86;
   return sombras(g);
 }
 function paraguasCerrado() {
@@ -382,8 +386,8 @@ function cocina(y0, tres) {
   // la mancha (en el techo) y la gota
   R.mancha = manchaPlano(tres ? manchaT : mancha2T); R.mancha.position.set(tres ? -0.95 : -0.25, HAB - 0.004, tres ? -0.35 : -0.2); g.add(R.mancha);
   if (tres) { R.mancha2 = manchaPlano(mancha2T); R.mancha2.position.set(0.45, HAB - 0.005, -1.6); g.add(R.mancha2); }
-  R.gota = mesh(new THREE.SphereGeometry(0.045, 14, 10), gotaM, 0, 0, 0); R.gota.scale.set(0.8, 1.35, 0.8); R.gota.castShadow = false; g.add(R.gota);
-  R.gota2 = mesh(new THREE.SphereGeometry(0.045, 14, 10), gotaM, 0, 0, 0); R.gota2.scale.set(0.8, 1.35, 0.8); R.gota2.castShadow = false; g.add(R.gota2);
+  R.gota = mesh(new THREE.SphereGeometry(0.065, 16, 12), gotaM, 0, 0, 0); R.gota.scale.set(0.8, 1.35, 0.8); R.gota.castShadow = false; g.add(R.gota);
+  R.gota2 = mesh(new THREE.SphereGeometry(0.065, 16, 12), gotaM, 0, 0, 0); R.gota2.scale.set(0.8, 1.35, 0.8); R.gota2.castShadow = false; g.add(R.gota2);
   R.y0 = y0;
   sombras(g);
   for (const o of [piso, techo, az, sup]) o.castShadow = false;
@@ -451,7 +455,7 @@ const agustina = crearPersonaje({ ...DEFECTO, nombre: "Agustina", mejillasBajas:
   pantalon: 0x2c4268, zapatos: C.cr, pantuflas: { color: 0x2c4268, borde: C.cr, suela: C.navy }, aros: C.g, labiosPegados: true, labios: 0xb5555a, mejillas: 0xe39282, panza: 0.95, nariz: 0.046, alto: 0.96, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 const vecino = crearPersonaje({ ...DEFECTO, nombre: "Vecino", mejillasBajas: true, piel: PIEL.clara, pelo: 0xc9c6bf, peinado: "costados", cejasColor: 0xb9b5ad, cejaGruesa: true,
   camisa: 0x8a909a, mangas: "largas", cuello: 0x777d87, cuelloBotones: false, cuelloAlto: 0.06, pantalon: C.navy2, zapatos: 0x2a2220, panza: 1.1, nariz: 0.064, mejillas: 0xe39282, alto: 0.98, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
-const julio = crearPersonaje({ ...DEFECTO, nombre: "Julio", mejillasBajas: true, piel: PIEL.trigueña, pelo: PELO.negro, peinado: "corto", cejasColor: 0x2a2220, barba: 0x2a2220, barbaLarga: 0.35, barbaOpacidad: 0.6,
+const julio = crearPersonaje({ ...DEFECTO, nombre: "Julio", mejillasBajas: true, piel: PIEL.trigueña, pelo: PELO.negro, peinado: "texturado", texturaAlto: 0.5, cejasColor: 0x2a2220, barba: 0x2a2220, barbaLarga: 0.35, barbaOpacidad: 0.6,
   camisa: C.navy3, mangas: "largas", cuello: C.navy2, cuelloBotones: false, cuelloAlto: 0.06, pantalon: 0x3a3f4a, zapatos: 0x2a2220, panza: 1.04, nariz: 0.06, mejillas: 0xc9785e, alto: 1.02, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 const alberto = crearPersonaje({ ...DEFECTO, nombre: "Alberto", mejillasBajas: true, piel: PIEL.clara, pelo: 0xd3cfc6, peinado: "costados", cejasColor: 0xe0dcd4,
   camisa: 0xdfe6ee, mangas: "largas", cuello: 0xdfe6ee, campera: { color: C.navy2, cuello: C.navy2, cierre: C.navy3, abierta: true }, pantalon: C.navy2, zapatos: 0x6b3f2e, panza: 1.06, nariz: 0.064, mejillas: 0xe8968a, alto: 1.0, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
@@ -463,10 +467,10 @@ const cajaH = new THREE.Group();
 // los recipientes del 3B (en el piso, alrededor de la mancha) y el paraguas
 const balde = recipiente("balde"), olla = recipiente("olla"), palangana = recipiente("palangana");
 for (const r of [balde, olla, palangana]) { ED.add(r); }
-balde.position.set(-0.95, Y3, -0.35); olla.position.set(-0.55, Y3, 0.05); palangana.position.set(-1.3, Y3, 0.25);
+balde.position.set(-0.95, Y3, -0.35); olla.position.set(-0.5, Y3, -0.45); palangana.position.set(-1.0, Y3, 0.5); balde.scale.setScalar(1.35);
 const paraguas = paraguasAbierto(); scene.add(paraguas);
-const paraguasC = paraguasCerrado(); scene.add(paraguasC);
-const trapo = caja(0.22, 0.015, 0.16, mat(0xc7655b, 0.95), 0, 0, 0, 0.006); scene.add(trapo);
+const paraguasC = paraguasCerrado(); paraguasC.scale.setScalar(1.45); scene.add(paraguasC);
+const trapo = new THREE.Group(); { const tela = caja(0.2, 0.26, 0.012, mat(0xc7655b, 0.95), 0, -0.13, 0, 0.004); tela.rotation.z = 0.08; trapo.add(tela); trapo.add(caja(0.2, 0.02, 0.014, mat(0xefeee5, 0.9), 0, -0.25, 0.001, 0.004)); sombras(trapo); } scene.add(trapo);
 // los celulares
 const pantA = lienzo(600, 1200, () => {});        // el de Agustina
 const pantS = lienzo(600, 1200, () => {});        // el de Silvana
@@ -610,7 +614,7 @@ function dibujarPantS(t) {
   // la lista de chats: entran de a uno arriba y el de Agustina (con la miniatura de la foto) baja hasta perderse; "+40"
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 150); x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 64); x.fillText("Chats", 36, 78);
-  rr(x, w - 190, 40, 156, 76, 38, "#c7655b"); x.fillStyle = "#efeee5"; x.font = F(900, 50); x.textAlign = "center"; x.fillText(`+${Math.min(40, 4 + n * 4)}`, w - 112, 80); x.textAlign = "left";
+  rr(x, w - 190, 40, 156, 76, 38, "#c7655b"); x.fillStyle = "#efeee5"; x.font = F(900, 50); x.textAlign = "center"; x.fillText(`+${Math.min(40, 24 + n * 2)}`, w - 112, 80); x.textAlign = "left";
   const fila = (y, titulo, sub, ag) => {
     if (y > h || y < 100) return;
     x.fillStyle = ag ? "#fff6e8" : "#ffffff"; x.fillRect(0, y, w, 150); x.fillStyle = "#d9d7c9"; x.fillRect(0, y + 148, w, 3);
@@ -630,10 +634,10 @@ function dibujarPantDg(t) {
   const { x } = pantDg.userData, w = 600, h = 1200;
   if (clave === "hora") { pantHora(x, w, h, "9:03", "viernes"); pantDg.needsUpdate = true; return; }
   x.fillStyle = "#e6e4da"; x.fillRect(0, 0, w, h);
-  cabChat(x, w, AVATAR.julio, "Julio · sanitario", "lunes");
+  cabChat(x, w, AVATAR.julio, "Julio · sanitario", "martes");
   x.textAlign = "left"; x.textBaseline = "middle";
   let y = 190;
-  y += globoChat(x, w, y, "in", ["Te paso el presupuesto", "del 3B de Pocitos"], { px: 40, hora: "lun 10:11", horaPx: 34 }) + 18;
+  y += globoChat(x, w, y, "in", ["Te paso el presupuesto", "del 3B de Pocitos"], { px: 40, hora: "mar 10:11", horaPx: 34 }) + 18;
   // el PDF: tarjeta grande
   rr(x, 22, y, w - 90, 520, 26, "#ffffff", "#d9d7c9", 4);
   rr(x, 44, y + 22, w - 134, 120, 16, "#c7655b"); x.fillStyle = "#efeee5"; x.font = F(900, 62); x.fillText("PDF", 70, y + 84);
@@ -641,7 +645,7 @@ function dibujarPantDg(t) {
   x.fillStyle = "#0b1220"; x.font = F(900, 50); x.fillText("Presupuesto", 44, y + 196);
   x.fillStyle = "#1f3254"; x.font = F(800, 42); x.fillText("3B Pocitos", 44, y + 256); x.fillText("Techo cocina", 44, y + 310);
   rr(x, 44, y + 350, w - 134, 110, 18, "#16243d"); x.fillStyle = "#5ce611"; x.font = F(900, 76); x.fillText("$ 6.800", 70, y + 408);
-  x.fillStyle = "#59606c"; x.font = F(700, 36); x.textAlign = "right"; x.fillText("lun 10:12", w - 80, y + 494); x.textAlign = "left";
+  x.fillStyle = "#59606c"; x.font = F(700, 36); x.textAlign = "right"; x.fillText("mar 10:12", w - 80, y + 494); x.textAlign = "left";
   y += 540;
   x.fillStyle = "#59606c"; x.font = F(800, 40); x.textAlign = "right"; x.fillText("Visto", w - 36, y + 30); x.textAlign = "left";
   pantDg.needsUpdate = true;
@@ -725,7 +729,7 @@ function dibujarPantAl(t) {
   x.textAlign = "left"; x.textBaseline = "middle";
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 150); x.fillStyle = "#5ce611"; x.fillRect(0, 150, w, 8);
-  avatar(x, AVATAR.sp, 74, 76, 48); x.fillStyle = "#efeee5"; x.font = F(900, 46); x.fillText("Silvana Propiedades", 138, 60); x.fillStyle = "#b9cde0"; x.font = F(700, 38); x.fillText("Reclamo N.º 128", 138, 112);
+  avatar(x, AVATAR.sp, 74, 76, 48); x.fillStyle = "#efeee5"; ajustar(x, "Silvana Propiedades", 900, 46, w - 160); x.fillText("Silvana Propiedades", 138, 60); x.fillStyle = "#b9cde0"; x.font = F(700, 38); x.fillText("Reclamo N.º 128", 138, 112);
   x.fillStyle = "#0b1220"; x.font = F(900, 52); x.fillText("3B · Pocitos", 30, 214);
   fotoMancha(x, 22, 252, w - 44, 300, 0.75);
   x.fillStyle = "#1f3254"; x.font = F(800, 42); x.fillText("Sanitario: Julio", 30, 600); x.fillText("jueves 10:00", 30, 652);
@@ -934,7 +938,7 @@ const ALT = { icono: "parlante", nombre: "Don Alberto · altavoz" };
 const TEL_A = { cv: AVATAR.agustina, nombre: "Agustina" };
 const TEL_S = { cv: AVATAR.silvana, nombre: "Silvana" };
 const GL = {
-  a1: crearGlobo(["Silvana, ¿vino", "el [sanitario?]"], 78, { cab: MIC }),
+  a1: crearGlobo(["Silvana, ¿vino", "el [sanitario?]"], 68, { cab: MIC }),
   a1b: crearGlobo(["Silvana, ¿vino", "el [sanitario?]"], 78, { cab: MIC }),
   s2: crearGlobo(["Diego, ¿vino", "el [sanitario?]"], 80),
   d3a: crearGlobo(["Mandó presupuesto."], 74, { minW: 760 }),
@@ -974,7 +978,7 @@ function crearRotuloOK(lineas, px = 54, minW = 0) {
   }, { fondo: "#16243d", borde: C.cr });
 }
 const ROT = {
-  pdf: crearRotulo([["En el celular de Diego", ROJO, 54], ["desde el lunes", null, 54], ["Don Alberto no lo vio", ROJO, 54]], 54),
+  pdf: crearRotulo([["En un chat desde el martes", null, 54], ["Don Alberto no lo vio", ROJO, 58]], 54),
   r5: crearRotulo([["Reclamos del 3B: 5", ROJO, 60], ["en 9 días", null, 54]], 56),
   b2: crearRotulo([["2B · también", null, 56], ["de don Alberto", ROJO, 56]], 56),
   al: crearRotulo([["Don Alberto: 3 apartamentos", null, 52], ["administración", null, 52], ["$ 7.200 por mes", ROJO, 70]], 52, { minW: 860 }),
@@ -985,10 +989,10 @@ const ROT = {
 };
 // el chat con la MISMA foto mandada otra vez (P3, lunes): tres fotos iguales, la mancha cada vez más grande, sin respuesta
 const CHAT3 = crearTarjeta(520, 760, (x, w, h) => {
-  x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 96); x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; ajustar(x, "Silvana Propiedades", 800, 40, w - 40); x.fillText("Silvana Propiedades", 24, 50);
+  x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 96); x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; ajustar(x, "Silvana Propiedades", 800, 52, w - 40); x.fillText("Silvana Propiedades", 24, 50);
   [["jue 23:40", 0.8], ["sáb 22:15", 1.0], ["lun 21:30", 1.25]].forEach(([hora, k], i) => {
-    const y = 112 + i * 214; rr(x, 70, y, w - 86, 200, 20, "#dfe9f2", "#b9cde0", 4); fotoMancha(x, 82, y + 10, w - 110, 146, k, 3);
-    x.fillStyle = "#1f3254"; x.font = F(700, 34); x.textAlign = "right"; x.fillText(hora, w - 66, y + 180); tildes(x, w - 36, y + 180, 22, "#59606c"); x.textAlign = "left";
+    const y = 112 + i * 214; rr(x, 70, y, w - 86, 200, 20, "#dfe9f2", "#b9cde0", 4); fotoMancha(x, 82, y + 10, w - 110, 136, k, 3);
+    x.fillStyle = "#1f3254"; x.font = F(800, 50); x.textAlign = "right"; x.fillText(hora, w - 66, y + 182); tildes(x, w - 36, y + 182, 26, "#59606c"); x.textAlign = "left";
   });
 }, { fondo: "#e6e4da" });
 const GUIAS = [crearGuia(), crearGuia()];
@@ -1075,14 +1079,15 @@ const C_P3 = (k) => [EDX + 0.3, Y3 + 0.85, lerp(4.4, 4.1, k), EDX - 0.3, Y3 + 1.
 const C_P4b = (k) => [EDX + 0.42, Y3 + 1.55, lerp(1.3, 1.15, k), EDX + 0.4, Y3 + 1.5, -1.6, 50];
 const C_P5a = [EDX + 0.15, Y3 + 1.5, 4.7, EDX - 0.35, Y3 + 1.05, -0.6, 50];
 const C_P5z = [EDX + 0.15, 1.45, 3.9, EDX - 0.35, 1.15, -0.3, 50];
-const C_Q4b = (k) => [EDX + lerp(-1.0, -0.85, k), Y3 + 1.6, lerp(-1.4, -1.3, k), EDX + 1.7, Y3 + 1.2, 0.7, 50];
-const C_Q5 = (k) => [EDX + lerp(-0.4, -0.2, k), Y3 + 1.4, lerp(2.6, 2.3, k), EDX + lerp(0.68, 0.85, k), Y3 + 1.22, -0.5, 57];
-const C_P2s = (k) => [lerp(0.8, 0.75, k), 1.38, lerp(3.3, 3.15, k), -0.5, 1.0, -0.3, 44];
-const C_P2d = (k) => [-1.05, 1.35, lerp(1.95, 1.8, k), -1.62, 1.05, -1.25, 44];
-const C_P4 = (k) => [0.3, 1.3, lerp(2.95, 2.8, k), 0.0, 1.02, 0.3, 40];
-const C_P4n = (k) => [0.2, 1.28, lerp(2.75, 2.65, k), 0.0, 1.1, 0.3, 38];
-const C_P5b = (k) => [lerp(0.85, 0.82, k), 1.15, lerp(2.6, 2.5, k), 0.15, 0.98, 0.7, 40];
-const C_P5c = (k) => [0.06, 1.24, lerp(2.4, 2.2, k), 0.0, 1.12, 0.3, 40];
+const C_Q4b = (k) => [EDX + lerp(-1.0, -0.85, k), Y3 + 1.6, lerp(-1.4, -1.3, k), EDX + 1.7, Y3 + 1.2, 0.7, 55];
+const C_Q5 = (k) => [EDX + 0.3, Y3 + 1.6, lerp(1.75, 1.4, k), EDX + 0.4, Y3 + 1.42, -1.6, 52];   // (r1) más cerca: Agustina cocina en la cocina seca
+const C_Q5p = (k) => [EDX + lerp(0.0, 0.3, k), Y3 + 1.25, lerp(0.6, 0.35, k), EDX + 1.68, Y3 + 1.0, -0.55, 50];   // el paraguas colgado
+const C_P2s = (k) => [lerp(0.8, 0.75, k), 1.38, lerp(3.3, 3.15, k), -0.5, 1.12, -0.3, 44];
+const C_P2d = (k) => [-1.05, 1.38, lerp(1.95, 1.8, k), -1.62, 1.15, -1.25, 44];
+const C_P4 = (k) => [0.25, 1.35, lerp(3.45, 3.3, k), 0.0, 1.08, 0.3, 40];
+const C_P4n = (k) => [0.18, 1.32, lerp(3.05, 2.95, k), 0.0, 1.12, 0.3, 38];
+const C_P5b = (k) => [lerp(0.32, 0.3, k), 1.22, lerp(3.05, 2.9, k), 0.12, 1.0, 0.6, 38];
+const C_P5c = (k) => [0.05, 1.27, lerp(2.85, 2.65, k), 0.0, 1.12, 0.3, 38];
 const C_Z = (k) => [0.12, 1.3, lerp(3.3, 3.2, k), 0.16, 0.72, 0.3, 48];
 const dos = (a, b, f) => [[a, ...f(0)], [b, ...f(1)]];
 const PLANOS = [
@@ -1100,30 +1105,32 @@ const PLANOS = [
   ["P5c", r2(T.queGotera - 0.06), dos(T.queGotera - 0.06, P1, C_P5c)],
   // ---- parte 2 ----
   ["Q1i", P2, null],          // el celular de Agustina: el link de reclamos
-  ["Q1b", T.q1b, dos(T.q1b, T.q2, C_P1)],
-  ["Q2", T.q2, dos(T.q2, T.d8 - 0.04, C_P2s)],
-  ["Q2d", r2(T.d8 - 0.04), dos(T.d8 - 0.04, T.q2i, C_P2d)],
+  ["Q2", T.q2, dos(T.q2, T.q2i, C_P2s)],
   ["Q2i", T.q2i, null],       // el monitor: "Reclamos abiertos"
   ["Q3", T.q3, null],         // el celular de don Alberto (su punto de vista)
   ["Q4i", T.q4, null],        // el celular de Agustina: el seguimiento
   ["Q4b", T.q4b, dos(T.q4b, T.q5, C_Q4b)],
-  ["Q5", T.q5, dos(T.q5, T.a12 - 0.05, C_Q5)],
-  ["Q5a", r2(T.a12 - 0.05), dos(T.a12 - 0.05, T.q5c, C_P4b)],
+  ["Q5", T.q5, dos(T.q5, T.q5p, C_Q5)],
+  ["Q5p", T.q5p, dos(T.q5p, T.q5c, C_Q5p)],
   ["Q5c", T.q5c, null],       // el monitor: "Reclamos abiertos: 0"
   ["Z", T.z, dos(T.z, DUR, C_Z)],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.78) console.error(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); if (d > 3.05) console.warn(`plano largo: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
-const LUGAR = (pa) => (["P1", "P3", "P4b", "P5", "Q1i", "Q1b", "Q4i", "Q4b", "Q5", "Q5a"].includes(pa) ? "ed" : pa === "Q3" ? "al" : "of");
+const LUGAR = (pa) => (["P1", "P3", "P4b", "P5", "Q1i", "Q4i", "Q4b", "Q5", "Q5p"].includes(pa) ? "ed" : pa === "Q3" ? "al" : "of");
 const INSERTOS = ["P2i", "P2di", "Q1i", "Q2i", "Q3", "Q4i", "Q5c"];
 
 // ================= LA GOTA =================
 // cae cada `per` s; toca el agua en fase + k·per (el plic de gen.mjs suena ahí); se forma en el techo antes de caer
-function gotaEn(t, gota, x, z, yTop, yHit, per = 0.7, fase = 0.55, rec = null) {
+function gotaEn(t, gota, x, z, yTop, yHit, per = 0.7, fase = 0.15, rec = null) {
   const k = Math.ceil((t - fase) / per), th = fase + k * per, dt = th - t, CAE = 0.32;
   gota.visible = true;
   if (dt < CAE) { const u = 1 - dt / CAE; gota.position.set(x, yTop - (yTop - yHit) * u * u, z); gota.scale.set(0.75, 1.5, 0.75); }
   else { const s = sg(per - dt, 0, per - CAE); gota.position.set(x, yTop - 0.015 - 0.02 * s, z); gota.scale.set(0.5 + 0.35 * s, 0.5 + 0.55 * s, 0.5 + 0.35 * s); }
-  if (rec) { const e = t - (th - per), an = rec.userData.anillo; an.visible = e >= 0 && e < 0.35; if (an.visible) { an.scale.setScalar(lerp(0.03, rec.userData.r1 * 0.8, e / 0.35)); an.material.opacity = 0.85 * (1 - e / 0.35); } }
+  if (rec) {
+    const e = t - (th - per), an = rec.userData.anillo; an.visible = e >= 0 && e < 0.4; if (an.visible) { an.scale.setScalar(lerp(0.03, rec.userData.r1 * 0.9, e / 0.4)); an.material.opacity = 0.95 * (1 - e / 0.4); }
+    // (r1) la salpicadura: cinco gotitas que saltan y caen
+    rec.userData.salp.forEach((sp, i) => { sp.visible = e >= 0 && e < 0.3; if (!sp.visible) return; const a = i * 1.257 + 0.4, v = 0.55 + (i % 2) * 0.2; sp.position.set(Math.cos(a) * 0.35 * e, an.position.y + v * e - 4.9 * e * e, Math.sin(a) * 0.35 * e); });
+  }
 }
 
 // ================= POSES =================
@@ -1137,7 +1144,7 @@ function poseSilvana(t, pa) {
     if (pa === "P2s") { const u = sube(t, T.p2s + 0.05, 0.3); pr.cabeza = { giro: lerp(0.05, -0.75, u), asiente: lerp(0.3, 0.02, u), ladea: 0.03 }; pr.ojos = { abiertos: 1, x: -0.7 * u, y: lerp(-0.7, 0, u), feliz: 0 }; pr.cejas = { alto: 0.45, ang: 0.35 }; }
   } else if (pa === "P4" || pa === "P4n") {
     // la noche del martes: el celular en la oreja derecha, preocupada; en "No." levanta las cejas, aliviada
-    pr.manoD = [-0.17, 0.66, 0.12]; pr.codoD = [-1, -0.5, -0.1];
+    pr.manoD = [-0.2, 0.58, 0.2]; pr.codoD = [-1, -0.6, 0.1];
     pr.cabeza = { giro: -0.1, asiente: 0.08, ladea: -0.08 }; pr.ojos = { abiertos: 0.95, x: -0.1, y: -0.15, feliz: 0 }; pr.cejas = { alto: 0.4, ang: 0.55 }; pr.boca = { sonrisa: -0.1, abierta: 0, ancho: 0.95 };
     if (t >= T.a5 - 0.02) { const u = sube(t, T.a5 - 0.02, 0.2); pr.cejas = { alto: lerp(0.4, 0.85, u), ang: lerp(0.55, 0.1, u) }; pr.boca = { sonrisa: lerp(-0.1, 0.35, u), abierta: 0, ancho: 1 }; pr.ojos = { abiertos: 1, x: 0, y: 0, feliz: 0.25 * u }; }
   } else if (pa === "P5b" || pa === "P5c") {
@@ -1154,7 +1161,7 @@ function poseSilvana(t, pa) {
   return pr;
 }
 function poseDiego(t, pa) {
-  if (!["P2s", "P2d", "P2di", "Q2", "Q2d", "Z"].includes(pa)) return null;
+  if (!["P2s", "P2d", "P2di", "Q2", "Z"].includes(pa)) return null;
   const pr = { ...pie(DG.x, -0.08, DG.z, 0, cara({ ojos: { abiertos: 1, y: -0.5 }, cejas: { alto: 0.1 }, boca: { sonrisa: 0.1 } })), sentado: 1, inclina: 0.05 };
   pr.manoI = [0.12, 0.3, 0.32]; pr.codoI = [0.7, -0.8, -0.3]; pr.manoD = [-0.2, 0.3, 0.36]; pr.codoD = [-1, -0.6, -0.2];
   pr.cabeza = { giro: 0.0, asiente: 0.25, ladea: 0.03 };
@@ -1184,12 +1191,12 @@ function poseAgustina(t, pa) {
       Object.assign(pr, BRAZOS.celular); pr.cabeza = { giro: 0.0, asiente: 0.3, ladea: 0.03 }; pr.ojos = { abiertos: 0.9, x: 0, y: -0.7, feliz: 0.2 };
       if (pa === "Q1b") { const u = sube(t, T.q1b + 0.1, 0.35); pr.manoI = lerpV(BRAZOS.celular.manoI, [0.2, 0.2, 0.28], u); pr.manoD = lerpV(BRAZOS.celular.manoD, MANO_D0, u); pr.cabeza = { giro: lerp(0, 0.15, u), asiente: lerp(0.3, 0.02, u), ladea: 0.04 }; Object.assign(pr, sonr(lerp(0.3, 0.7, u), 0.35)); pr.ojos.x = 0.2 * u; }
     }
-  } else if (pa === "P4b" || pa === "Q5" || pa === "Q5a") {
+  } else if (pa === "P4b" || pa === "P5" || pa === "Q5" || pa === "Q5p") {
     pr = pie(AGC.x, Y3, AGC.z, 0, cara({ ojos: { abiertos: 0.85, x: 0.1, y: 0.05 }, cejas: { alto: 0.15, ang: 0.1 }, boca: { sonrisa: 0.0, ancho: 0.95 } }));
     pr.cabeza = { giro: 0.08, asiente: 0.05, ladea: -0.2 };   // el celular entre el hombro y la oreja
-    if (pa === "P4b") { pr.manoI = [0.2, 0.34, 0.14]; pr.codoI = [1, -0.6, -0.2]; }   // el paraguas
+    if (pa === "P4b" || pa === "P5") { pr.manoI = [0.2, 0.34, 0.14]; pr.codoI = [1, -0.6, -0.2]; }   // el paraguas
     else { pr.manoI = [0.27, -0.02, 0.1]; Object.assign(pr, sonr(0.55, 0.35)); pr.cejas = { alto: 0.3, ang: 0 }; }
-    if (pa === "Q5a") Object.assign(pr, sonr(0.7, 0.45));
+    if (pa === "Q5" && t >= T.a12) Object.assign(pr, sonr(0.7, 0.45));
   } else if (pa === "Q4b" || pa === "Q4i") {
     pr = pie(AGP.x, Y3, AGP.z, -2.6, sonr(0.6, 0.3)); pr.cabeza = { giro: 0.0, asiente: 0.0, ladea: 0.04 }; pr.ojos.x = 0.5;
     pr.manoI = [0.33, 0.36, 0.32]; pr.codoI = [1, -0.5, -0.1];
@@ -1203,8 +1210,8 @@ function poseAgustina(t, pa) {
 function poseVecino(t, pa) {
   if (pa !== "P5") return null;
   const pr = pie(VEC.x, 0, VEC.z, 0.25, cara({ ojos: { abiertos: 1, y: 0.6 }, cejas: { alto: 0.75, ang: 0.35 }, boca: { sonrisa: -0.25, ancho: 0.85 } }));
-  pr.manoI = [0.17, 0.12, 0.32]; pr.manoD = [-0.17, 0.12, 0.32]; pr.codoI = [1, -0.6, -0.1]; pr.codoD = [-1, -0.6, -0.1];
-  pr.cabeza = { giro: -0.15, asiente: -0.45, ladea: 0.02 };
+  pr.manoI = [-0.1, 0.22, 0.42]; pr.manoD = [-0.4, 0.2, 0.3]; pr.codoI = [1, -0.6, -0.1]; pr.codoD = [-1, -0.6, -0.1];
+  pr.cabeza = { giro: -0.4, asiente: -0.45, ladea: 0.02 };
   return pr;
 }
 function poseJulio(t, pa) {
@@ -1245,19 +1252,21 @@ function renderAt(tIn) {
   const noche = lug === "of" && t >= T.p4 && t < P1;
   ponerLuces(lug, noche);
   scene.background = new THREE.Color(lug === "of" ? (noche ? 0x0b1220 : 0x16243d) : lug === "ed" ? 0x0b1220 : 0xcfe3ee);
+  cartelNombre.visible = !(["P2s", "P2d", "Q2"].includes(pa));
   OF.visible = lug === "of"; ED.visible = lug === "ed"; AL.visible = lug === "al";
   diaCocina(!p1 && t >= T.q4);
   // ---- pantallas ----
   dibujarPantS(t); dibujarPantDg(t); dibujarPantA(t); dibujarPantAl(t); dibujarMS(t);
   // ---- la cocina: la mancha, los recipientes, la puerta ----
   const dia = p1 ? (t < T.p3 ? 0 : t < T.lunes ? 1 : t < T.p4b ? 2 : 3) : -1;   // jueves · sábado · lunes · martes (P4b); -1 = parte 2
-  const mk = [0.8, 0.95, 1.1, 1.15][dia] ?? (t < T.q2 ? 0.34 : 0);
+  const mk = [1.0, 1.08, 1.18, 1.22][dia] ?? (t < T.q2 ? 0.34 : 0);
   COC.mancha.visible = mk > 0; COC.mancha.scale.set(mk, mk, 1);
   COC.mancha.position.set(dia >= 1 ? -0.78 : -0.95, HAB - 0.004, dia >= 1 ? -0.4 : -0.35);
   COC.mancha2.visible = dia === 3; COC.mancha2.scale.set(0.95, 0.85, 1);
   balde.visible = lug === "ed" && (p1 || t < T.q2); olla.visible = p1 && dia >= 1; palangana.visible = p1 && dia >= 2;
   balde.userData.nivel([0.5, 0.72, 0.86, 0.94][dia] ?? 0.08); olla.userData.nivel([0, 0.35, 0.55, 0.7][dia] ?? 0); palangana.userData.nivel([0, 0, 0.18, 0.4][dia] ?? 0);
   if (pa === "P3") { olla.scale.setScalar(t < T.olla ? 0.001 : bk(sg(t, T.olla, T.olla + 0.2))); palangana.scale.setScalar(t < T.palangana ? 0.001 : bk(sg(t, T.palangana, T.palangana + 0.2))); } else { olla.scale.setScalar(1); palangana.scale.setScalar(1); }
+  balde.scale.setScalar(1.35);
   COC.filtra.visible = p1;
   COC.muroFrente.visible = pa !== "Q4b"; COC.fachadaD.visible = pa !== "Q4b";
   COC.puerta.rotation.y = pa === "Q4b" ? 1.3 * eio(sg(t, T.abre, T.abre + 0.4)) : 0; COC.luzPal.intensity = pa === "Q4b" ? 9 : 0;
@@ -1272,37 +1281,38 @@ function renderAt(tIn) {
   scene.updateMatrixWorld(true);
   // ---- utilería ----
   for (const o of [celA, celS, celD, celAl, tuboD, cajaH, paraguas, paraguasC, trapo, COC.cuchara]) o.visible = false;
+  celS.scale.setScalar(1);
   for (const g of [COC.gota, COC.gota2, C2B.gota, C2B.gota2]) g.visible = false;
-  balde.userData.anillo.visible = false; olla.userData.anillo.visible = false; C2B.balde.userData.anillo.visible = false;
+  balde.userData.anillo.visible = false; olla.userData.anillo.visible = false; palangana.userData.anillo.visible = false; C2B.balde.userData.anillo.visible = false;
   const alOido = (cel, per, lado = -1) => { const c = per.cabeza.localToWorld(V3(lado * 0.27, 0.12, 0.06)); cel.visible = true; cel.position.copy(c); per.raiz.getWorldQuaternion(_q); cel.quaternion.copy(_q); cel.rotateY(lado * Math.PI / 2); cel.rotateX(-0.2); };
   // Agustina
   if (agustina.raiz.visible || pa === "Q1i" || pa === "Q4i") {
     if (pa === "P1" || (pa === "P3" && t < T.lunes)) { const h = manoW(agustina, 0); celA.visible = true; celA.position.copy(h).add(V3(-0.02, 0.05, 0.02)); celA.lookAt(V3(AG1.x - 0.5, Y3 + 2.4, AG1.z + 1.6)); celA.rotateZ(Math.PI / 2 - 0.2); }
-    if (pa === "P3" && t >= T.lunes) { const h = manoW(agustina, 1); trapo.visible = true; trapo.position.copy(h).add(V3(0, -0.03, 0.02)); trapo.rotation.set(0.3, 0.4, 1.2); const hI = manoW(agustina, 0); celA.visible = true; celA.position.copy(hI).add(V3(0, 0.03, 0.03)); celA.lookAt(V3(AG1.x, Y3 + 1.9, AG1.z + 2)); }
+    if (pa === "P3" && t >= T.lunes) { const h = manoW(agustina, 1); trapo.visible = true; trapo.position.copy(h).add(V3(0, 0.02, 0.03)); trapo.rotation.set(0.1, 0.5, 0); const hI = manoW(agustina, 0); celA.visible = true; celA.position.copy(hI).add(V3(0, 0.03, 0.03)); celA.lookAt(V3(AG1.x, Y3 + 1.9, AG1.z + 2)); }
     if (["Q1i", "Q1b", "Q4i", "Q4b"].includes(pa)) { celEnManos(celA, agustina, cabezaW(agustina).add(V3(0, 0.05, 0.1)), 0.06, 0.05); celA.visible = true; if (pa === "Q4b" && t >= T.a11 - 0.2) { const h = manoW(agustina, 0); celA.position.copy(h).add(V3(0, 0.05, 0.02)); } if (pa === "Q1b" && t > T.q1b + 0.2) { const h = manoW(agustina, 0); celA.position.copy(h).add(V3(0, 0.06, 0.02)); celA.lookAt(cabezaW(agustina)); } }
-    if (pa === "P4b" || pa === "Q5" || pa === "Q5a") {
+    if (pa === "P4b" || pa === "P5" || pa === "Q5" || pa === "Q5p") {
       alOido(celA, agustina, -1);
       // la cuchara en la olla (la mano derecha revuelve)
       const olla2 = mundo(COC.ollaG, V3(0, 0.12, 0)), u = t * 5.5;
       const pt = olla2.clone().add(V3(Math.cos(u) * 0.035, 0.0, Math.sin(u) * 0.035));
-      COC.cuchara.visible = true; const hD = pt.clone().add(V3(-0.02, 0.3, 0.06)); COC.cuchara.position.copy(hD);
+      COC.cuchara.visible = true; const hD = pt.clone().add(V3(-0.05, 0.17, 0.14)); COC.cuchara.position.copy(hD);
       COC.cuchara.quaternion.setFromUnitVectors(V3(0, -1, 0), pt.clone().sub(hD).normalize());
     }
-    if (pa === "P4b") {
+    if (pa === "P4b" || pa === "P5") {
       const h = manoW(agustina, 0); paraguas.visible = true;
-      const dir = V3(-0.22, 1, -0.14).normalize(); paraguas.quaternion.setFromUnitVectors(_up, dir); paraguas.position.copy(h).addScaledVector(dir, -0.1);
+      const dir = V3(-0.22, 1, -0.14).normalize(); paraguas.quaternion.setFromUnitVectors(_up, dir); paraguas.position.copy(h).addScaledVector(dir, 0.1);   // (r1) más alto: el borde de la tela no le tapa los ojos
     }
   }
-  if (pa === "Q5" || pa === "Q5a") { paraguasC.visible = true; paraguasC.position.copy(COC.gancho).add(V3(EDX, 0, 0)); paraguasC.rotation.set(0, Math.PI / 2, 0); }
+  if (pa === "Q5" || pa === "Q5p") { paraguasC.visible = true; paraguasC.position.copy(COC.gancho).add(V3(EDX, 0, 0)); paraguasC.rotation.set(0, Math.PI / 2, 0); }
   // las manos con el celular: la nota de voz necesita la mano izquierda en la pose; en P4b/Q5 la derecha revuelve
-  if (pa === "P4b" || pa === "Q5" || pa === "Q5a") {
+  if (pa === "P4b" || pa === "P5" || pa === "Q5" || pa === "Q5p") {
     const pr = poseAgustina(t, pa); const olla2 = mundo(COC.ollaG, V3(0, 0.12, 0)), u = t * 5.5; const pt = olla2.clone().add(V3(Math.cos(u) * 0.035, 0.0, Math.sin(u) * 0.035));
-    pr.manoD = aCuerpo(agustina, pt.add(V3(-0.02, 0.3, 0.06))); pr.codoD = [-1, -0.6, -0.2]; agustina.poner({ ...callada(pr), t }); scene.updateMatrixWorld(true);
+    pr.manoD = aCuerpo(agustina, pt.add(V3(-0.05, 0.17, 0.14))); pr.codoD = [-1, -0.7, -0.1]; agustina.poner({ ...callada(pr), t }); scene.updateMatrixWorld(true);
   }
   // Silvana y Diego
   if (pa === "P2i" || pa === "P2s") { celEnManos(celS, silvana, cabezaW(silvana).add(V3(0, 0.05, 0.12)), 0.06, 0.05); celS.visible = true; }
-  if (pa === "P4" || pa === "P4n") alOido(celS, silvana, -1);
-  if (["P5b", "P5c", "Z", "Q2", "Q2i", "Q5c"].includes(pa) || (t >= T.p5b && lug === "of")) { celS.visible = true; celS.position.copy(SOP).add(V3(0, 0.1, -0.02)); celS.rotation.set(-0.3, 0, 0); if (t >= T.vibra && t < T.altavoz) celS.position.x += Math.sin(t * 90) * 0.004; }
+  if (pa === "P4" || pa === "P4n") { const h = manoW(silvana, 1); celS.visible = true; celS.position.copy(h).add(V3(-0.02, 0.07, 0.03)); silvana.raiz.getWorldQuaternion(_q); celS.quaternion.copy(_q); celS.rotateY(-1.1); celS.rotateZ(0.25); celS.scale.setScalar(1.25); }
+  if (["P5b", "P5c", "Z", "Q2", "Q2i", "Q5c"].includes(pa) || (t >= T.p5b && lug === "of")) { celS.visible = true; celS.scale.setScalar(1.6); celS.position.copy(SOP).add(V3(0, 0.15, -0.02)); celS.rotation.set(-0.3, 0, 0); if (t >= T.vibra && t < T.altavoz) celS.position.x += Math.sin(t * 90) * 0.004; }
   if (diego.raiz.visible && (pa === "P2s" || pa === "P2d" || pa === "P2di")) {
     const h = manoW(diego, 0); celD.visible = true; celD.position.copy(h).add(V3(0, 0.06, 0.02));
     const vuelta = sube(t, T.loTengo - 0.15, 0.3);
@@ -1311,7 +1321,7 @@ function renderAt(tIn) {
   }
   if (pa === "P2di") { diego.raiz.visible = false; tuboD.visible = false; }
   // el vecino con su balde (el 2B), la gota del 2B
-  if (vecino.raiz.visible) { const a = manoW(vecino, 0), b = manoW(vecino, 1); const m = a.add(b).multiplyScalar(0.5); C2B.balde.position.set(m.x - EDX, m.y - 0.2, m.z + 0.06); }
+  if (vecino.raiz.visible) { const a = manoW(vecino, 0), b = manoW(vecino, 1); const m = a.add(b).multiplyScalar(0.5); C2B.balde.position.set(m.x - EDX - 0.05, m.y - 0.22, m.z + 0.1); }
   else C2B.balde.position.set(-0.4, 0, -0.1);
   // Julio y su caja; don Alberto y su celular
   if (julio.raiz.visible) { const h = manoW(julio, 1); cajaH.visible = true; cajaH.position.copy(h).add(V3(0, -0.02, 0)); julio.raiz.getWorldQuaternion(_q); cajaH.quaternion.copy(_q); }
@@ -1323,18 +1333,17 @@ function renderAt(tIn) {
   // ---- las gotas ----
   if (lug === "ed") {
     const yTop = HAB - 0.02;
-    if (p1 && pa !== "P5") {
+    if (p1) {
       const yb = balde.userData.nivel([0.5, 0.72, 0.86, 0.94][dia] ?? 0.5);
-      gotaEn(t, COC.gota, balde.position.x, balde.position.z, yTop, yb, 0.7, 0.55, balde);
-      if (dia >= 1 && pa === "P3") { const yo = olla.userData.nivel([0, 0.35, 0.55, 0.7][dia]); gotaEn(t, COC.gota2, olla.position.x, olla.position.z, yTop, yo, 0.7, 0.9, olla); }
-      if (pa === "P4b" && paraguas.visible) { const top = paraguas.localToWorld(V3(0, paraguas.userData.altoTela, 0)); gotaEn(t, COC.gota2, top.x - EDX, top.z, yTop, top.y - Y3 + 0.01, 0.7, 0.9); }
+      gotaEn(t, COC.gota, balde.position.x, balde.position.z, yTop, yb, 0.7, 0.15, balde);
+      if (dia >= 1 && pa === "P3") { const yo = olla.userData.nivel([0, 0.35, 0.55, 0.7][dia]); gotaEn(t, COC.gota2, olla.position.x, olla.position.z, yTop, yo, 0.7, 0.5, olla); }
+      if ((pa === "P4b" || pa === "P5") && paraguas.visible) { const top = paraguas.localToWorld(V3(0, paraguas.userData.altoTela, 0)); gotaEn(t, COC.gota2, top.x - EDX, top.z, yTop, top.y - Y3 + 0.01, 0.7, 0.5); }
     }
-    if (pa === "Q1b") gotaEn(t, COC.gota, balde.position.x, balde.position.z, yTop, balde.userData.nivel(0.08), 1.4, T.gotaQ1, balde);
-    if (pa === "P5") { const b = C2B.balde; const yb = b.position.y + b.userData.nivel(0.25); C2B.mancha.position.set(b.position.x, HAB - 0.004, b.position.z); gotaEn(t, C2B.gota, b.position.x, b.position.z, HAB - 0.02, yb, 0.7, 0.2, b); }
+    if (pa === "P5") { const b = C2B.balde; const yb = b.position.y + b.userData.nivel(0.25); C2B.mancha.position.set(b.position.x, HAB - 0.004, b.position.z); gotaEn(t, C2B.gota, b.position.x, b.position.z, HAB - 0.02, yb, 0.7, 0.15, b); }
   }
   // ---- cámara ----
   if (pl[2]) ponerCam(catmull(pl[2], t), t);
-  if (portada) ponerCam([EDX + 0.15, Y3 + 1.55, 5.4, EDX - 0.55, Y3 + 0.75, -0.4, 50], t, true);
+  if (portada) ponerCam([EDX - 0.25, Y3 + 1.75, 2.75, EDX + 0.05, Y3 + 0.95, -1.1, 52], t, true);
   const ins = (obj, centro, alto, llena, fov, t0, t1, empuje = 0.12, dy = 0) => {
     obj.updateMatrixWorld(true);
     const { v, up } = vistaPantalla(obj, centro, V3(0, 0, 1), alto, llena, fov, dy);
@@ -1342,10 +1351,10 @@ function renderAt(tIn) {
     ponerVista(v2, v2, 0, up, up);
   };
   if (pa === "P2i") ins(celS, V3(0, 0, 0.007), 0.18, 0.78, 40, T.p2, T.p2 + 0.4, 0.1);
-  if (pa === "P2di") ins(celD, V3(0, 0, 0.007), 0.18, 0.74, 40, T.p2di, T.p2di + 0.4, 0.1, -0.006);
+  if (pa === "P2di") ins(celD, V3(0, 0, 0.007), 0.18, 0.66, 40, T.p2di, T.p2di + 0.4, 0.1, 0.014);
   if (pa === "Q1i") ins(celA, V3(0, 0, 0.007), 0.18, 0.78, 40, P2 - 0.25, P2 + 0.35, 0.1);
   if (pa === "Q4i") ins(celA, V3(0, 0, 0.007), 0.18, 0.78, 40, T.q4, T.q4 + 0.4, 0.1);
-  if (pa === "Q3") ins(celAl, V3(0, 0, 0.007), 0.18, 0.64, 44, T.q3, T.q3 + 0.6, 0.12, 0.012);
+  if (pa === "Q3") ins(celAl, V3(0, 0, 0.007), 0.18, 0.62, 44, T.q3, T.q4, 0.2, 0.04);   // (r1) push-in lento todo el plano
   if (pa === "Q2i") ins(monS, monS.userData.centro, MS.H, 0.7, 40, T.q2i, T.q2i + 0.45, 0.1, -0.03);
   if (pa === "Q5c") ins(monS, monS.userData.centro, MS.H, 0.7, 40, T.q5c, T.q5c + 0.45, 0.1, -0.03);
   if (window.__cam) ponerCam(window.__cam, t, true);
@@ -1367,32 +1376,32 @@ function tarjetas(t, pa) {
   const arriba = (g, t0, len, y = 330, b = Infinity) => { if (vivo(t0, len, b)) ponerGlobo(g, 540, y, ent(t0 - 0.04), null, 2); };
   const CH = 250, SIN = 90;
   // ---- parte 1 ----
-  if (pa === "P1" && t < T.a1 + LEN.a1 + 0.15) hablar(GL.a1, agustina, 1, 2, 360, 450);   // desde el cuadro 0, al costado
+  if (pa === "P1" && t < T.a1 + LEN.a1 + 0.15) { const [mx, my] = bocaPx(agustina); ponerGlobo(GL.a1, 1030 - GL.a1.userData.W / 2, 610, 1, [mx + 20, my], 2); }   // (r1) arriba a la derecha: la mancha queda libre a la izquierda
   if (pa === "P2i") arriba(GL.s2, T.s2, LEN.s2, 340);
   if (pa === "P2s" && vivo(T.s2, LEN.s2)) hablar(GL.s2, silvana, 1, 2, 0, CH);
   if (pa === "P2d") dos(GL.d3a, GL.d3, diego, T.d3, T.loTengo, LEN.d3 + 0.2, 0, CH);
-  if (pa === "P2di" && t >= T.rotPdf) ponerGlobo(ROT.pdf, 540, 1440, ent(T.rotPdf), null, 3);
+  if (pa === "P2di" && t >= T.rotPdf) ponerGlobo(ROT.pdf, 540, 330, ent(T.rotPdf), null, 3);
   if (pa === "P3") {
     if (vivo(T.a1b, LEN.a1)) hablar(GL.a1b, agustina, ent(T.a1b - 0.04), 2, 120, CH);
-    if (t >= T.chat3) ponerGlobo(CHAT3, 255, 1010, ent(T.chat3), null, 3, 0.85);
+    if (t >= T.chat3) ponerGlobo(CHAT3, 860, 640, ent(T.chat3), null, 3, 0.68);
   }
   if (pa === "P4") { if (t >= T.rot5) ponerGlobo(ROT.r5, 540, 1440, ent(T.rot5), null, 3); if (vivo(T.s4, LEN.s4)) hablar(GL.s4, silvana, ent(T.s4 - 0.04), 2, 0, CH); }
-  if (pa === "P4n" && vivo(T.a5, 0.45)) { const [cx, cy] = objPx(celS); ponerGlobo(GL.a5a, 300, 360, ent(T.a5 - 0.04), [cx - 40, cy - 60], 2); }
+  if (pa === "P4n" && vivo(T.a5, 0.45)) { const [cx, cy] = objPx(celS); ponerGlobo(GL.a5a, 280, 300, ent(T.a5 - 0.04), [cx - 40, cy - 60], 2); }
   if (pa === "P4b" && vivo(T.a5, LEN.a5)) hablar(GL.a5, agustina, 1, 2, 0, SIN);
-  if (pa === "P5" && t >= T.rot2B) ponerGlobo(ROT.b2, 540, 330, ent(T.rot2B), null, 3);
+  if (pa === "P5") { if (t >= T.rot2B) ponerGlobo(ROT.b2, 540, 330, ent(T.rot2B), null, 3); if (vivo(T.al6, LEN.al6)) ponerGlobo(GL.al6a, 540, 560, ent(T.al6 - 0.04), null, 2); }   // (r1) "Silvana." en J-cut sobre la grúa
   if (pa === "P5b" && vivo(T.al6, LEN.al6)) { const [cx, cy] = objPx(celS); const g = t < T.meLlamo ? GL.al6a : GL.al6b; ponerGlobo(g, 600, 250, ent(T.al6 - 0.04), [cx, cy - 120], 2); }
   if (pa === "P5c") { if (vivo(T.queGotera, LEN.al6 - (T.queGotera - T.al6))) ponerGlobo(GL.al6, 540, 250, ent(T.queGotera - 0.04), null, 2); if (t >= T.rotA) ponerGlobo(ROT.al, 540, 1420, ent(T.rotA), null, 3); }
   // ---- parte 2 ----
-  if (pa === "Q1i") arriba(GL.a7a, T.a7, LEN.a7, 330);
-  if (pa === "Q1b" && vivo(T.a7, LEN.a7)) hablar(GL.a7, agustina, 1, 2, 120, CH);
+  if (pa === "Q1i" && vivo(T.a7, LEN.a7)) ponerGlobo(t < T.a7 + 0.7 ? GL.a7a : GL.a7, 540, 1440, ent(T.a7 - 0.04), null, 2);   // (r1) abajo: no tapa la tarjeta
   if (pa === "Q2" && vivo(T.s2b, LEN.s2)) hablar(GL.s2b, silvana, ent(T.s2b - 0.04), 2, 0, CH);
-  if (pa === "Q2d") dos(GL.d8a, GL.d8, diego, T.d8, T.aLasDiez, LEN.d8, 0, SIN);
-  if (pa === "Q2i") { if (t >= T.rotQ2) ponerGlobo(ROT.q2, 540, 1470, ent(T.rotQ2), null, 3); }
-  if (pa === "Q3") { if (vivo(T.al10, LEN.al10)) ponerGlobo(t < T.aprobado ? GL.al10a : GL.al10, 540, 340, ent(T.al10 - 0.04), null, 2); if (t >= T.rotQ3) ponerGlobo(ROT.q3, 540, 350, ent(T.rotQ3), null, 3); }
+  if (pa === "Q2" && vivo(T.d8, LEN.d8)) hablar(GL.d8a, diego, ent(T.d8 - 0.04), 2, 0, CH);
+  if (pa === "Q2i") { if (vivo(T.d8, LEN.d8)) ponerGlobo(t < T.aLasDiez ? GL.d8a : GL.d8, 600, 340, 1, null, 2, 0.75); if (t >= T.rotQ2) ponerGlobo(ROT.q2, 540, 1470, ent(T.rotQ2), null, 3); }
+  if (pa === "Q3") { if (vivo(T.al10, LEN.al10)) ponerGlobo(t < T.aprobado ? GL.al10a : GL.al10, 540, 380, ent(T.al10 - 0.04), null, 2); }
   if (pa === "Q4b" && vivo(T.a11, LEN.a11 + 0.2)) hablar(GL.a11, agustina, ent(T.a11 - 0.04), 2, 0, CH);
-  if (pa === "Q5" && vivo(T.s4b, LEN.s4)) { const [cx, cy] = objPx(celA); ponerGlobo(GL.s4t, 540, 360, ent(T.s4b - 0.04), [cx, cy - 40], 2); }
-  if (pa === "Q5a") dos(GL.a12a, GL.a12, agustina, T.a12, T.guarde, LEN.a12, 0, SIN);
-  if (pa === "Q5c") { if (t >= T.rotV1) ponerGlobo(ROT.v1, 540, 1310, ent(T.rotV1), null, 3); if (t >= T.rotV2) ponerGlobo(ROT.v2, 540, 1460, ent(T.rotV2), null, 3); }
+  if (pa === "Q5" && vivo(T.s4b, LEN.s4)) ponerGlobo(GL.s4t, 540, 360, ent(T.s4b - 0.04), null, 2);   // (r1) sin cola: es la voz del teléfono
+  if (pa === "Q5") dos(GL.a12a, GL.a12, agustina, T.a12, T.guarde, LEN.a12, 0, CH);
+  if (pa === "Q5p" && vivo(T.a12, LEN.a12)) ponerGlobo(GL.a12, 540, 330, 1, null, 2);
+  if (pa === "Q5c") { if (t >= T.rotV2) ponerGlobo(ROT.v2, 540, 1440, ent(T.rotV2), null, 3); }
 }
 
 window.__tresRender = renderAt;

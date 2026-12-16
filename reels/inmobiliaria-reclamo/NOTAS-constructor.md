@@ -80,3 +80,12 @@ Pasada 3 (hojas cada 0,5 s del MP4, renders/ver/): el rótulo de Q3 entraba enci
 Agustina tocaba el borde izquierdo → cámara más abierta (fov 57) que muestra a la vez a Agustina y el paraguas colgado.
 Portada: `portada-src/fondo-limpio-0.05.png` (VER=portada LIMPIO=1: cámara más lejos y alta, la cocina en corte con el 2B
 abajo) + `node herramientas/portada.mjs inmobiliaria-reclamo`; la mancha del techo queda fuera del recorte de la portada.
+
+## Ronda 1 de corrección (renders/QA-ronda1.md) · 44,63 s
+Parte 1 0-20,09 · cartel 20,09-22,29 · parte 2 22,29-40,75 · cierre 40,75-44,63 (voz termina 0,5 s antes del final) ·
+parte 2 + cierre 22,34 s = 50,1 %. Render 8 min 43 s. Mezcla -14,0 LUFS, voz − resto mín. +13,2 LU, sin voz máx. -31,3.
+Planos: P1 0 · P2i 1,99 · P2s 2,84 · P2d 4,21 · P2di 6,16 · P3 7,61 (lunes 9,54) · P4 10,09 · P4n 12,36 · P4b 13,28 · P5
+14,59 (grúa con "Silvana." en J-cut) · P5b 16,23 · P5c 17,68 · Q1i 22,29 · Q2 25,43 · Q2i 28,11 · Q3 29,54 · Q4i 32,59 ·
+Q4b 33,44 · Q5 35,24 · Q5p 38,56 (el paraguas colgado) · Q5c 39,35 · Z 40,75.
+Ver la respuesta al coordinador para el detalle por punto. Q1b, Q2d y Q5a ya no existen; el rótulo de Q3 y "Agustina
+renueva en marzo" se sacaron. Portada nueva desde P4b (portada-src/fondo-limpio-14.2.png).
