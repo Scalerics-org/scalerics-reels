@@ -179,3 +179,17 @@ Verificado con `hyperframes snapshot` (página completa) en cada tramo tocado: r
   recorre de punta a punta: al abrirse, queda cortada. **B7:** la burbuja del contador 35 px más arriba (la cola no entra
   en la coronilla).
 - **No tocado:** B2 (rayas de banderas arriba), B8, B9.
+
+## Arreglo final (16-12, sobre revision-arte-r3)
+Sin cambios de tiempos ni de audio (45,47 s; mezcla.wav la misma). Sin render. `check`: 0 errores. tiempos3d.js con
+LIMPIO = false y VER = "". Verificado con `hyperframes snapshot` cada 0,1 s en 14,8-16,4 (renders/snap/fd) y en 19,0 / 20,0
+/ 24,2-24,9 / 37,8-39,0 (renders/snap/fb, fe).
+- **M6 (P5):** la burbuja "Jefe, / ¿y la cena?" en dos renglones (66 px), arriba a la izquierda, a la izquierda de la cara
+  de Darío y con cola a Nico; Darío corrido 0,14 m a la derecha sobre el pallet (también en P5c/P5d, sin cambio visible de
+  continuidad). Ninguna cara tapada.
+- **B12:** sin Leo ni Mica en P5 (como en P5c/P5d).
+- **B11:** Nico en Q1g 0,14 m más adentro (ya no toca el borde derecho).
+- **B13:** la franja del pie del portón pasa de verde de marca a un verde apagado oscuro (no asoma la cuña entre los
+  tobillos de Rubén en Q5).
+- Al editar se repitió el bug del comentario que se come el código (la franja del portón quedó detrás de `//` y tres.js no
+  cargaba): corregido y vuelto a pasar el detector de código detrás de `//` en gen.mjs y tres.js (0 casos).

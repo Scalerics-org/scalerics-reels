@@ -307,7 +307,7 @@ const RELOJ = { x: 3.35, y: Y + 2.4, z: -2.79, r: 0.27 };
   for (const x of [DOCK.x0, DOCK.x1]) g.add(caja(0.2, DOCK.alto, 0.4, M.navy3, x, Y0 + DOCK.alto / 2, Z - 0.05, 0.01));
   g.add(caja(DOCK.x1 - DOCK.x0 + 0.4, 0.42, 0.5, mat(0x2a3b58, 0.8), (DOCK.x0 + DOCK.x1) / 2, Y0 + DOCK.alto - 0.1, Z - 0.1, 0.03));
   for (const x of [DOCK.x0 + 0.35, DOCK.x1 - 0.35]) g.add(caja(0.3, 0.4, 0.16, M.goma, x, Y0 + 1.1, Z - 0.24, 0.03));
-  { const f = mesh(new THREE.PlaneGeometry(DOCK.x1 - DOCK.x0, 0.5), M.g, (DOCK.x0 + DOCK.x1) / 2, Y0 + 0.005, Z - 0.5); f.rotation.x = -Math.PI / 2; f.castShadow = false; g.add(f); }
+  { const f = mesh(new THREE.PlaneGeometry(DOCK.x1 - DOCK.x0, 0.5), mat(0x2f4a3a, 0.8), (DOCK.x0 + DOCK.x1) / 2, Y0 + 0.005, Z - 0.5); f.rotation.x = -Math.PI / 2; f.castShadow = false; g.add(f); }   // (final) franja del pie del portón apagada
   // afuera: el patio y el cielo de la mañana (lo que entra por abajo de la persiana)
   { const p = mesh(new THREE.PlaneGeometry(14, 16), mat(0xb9b5a8, 0.92), (DOCK.x0 + DOCK.x1) / 2, Y0 - 0.002, Z + 8); p.rotation.x = -Math.PI / 2; p.castShadow = false; g.add(p); }
   { const s = new THREE.Mesh(new THREE.PlaneGeometry(30, 14), new THREE.MeshBasicMaterial({ color: 0xc9d8e4, toneMapped: false })); s.position.set((DOCK.x0 + DOCK.x1) / 2, Y0 + 5, Z + 14); s.rotation.y = Math.PI; g.add(s); }
@@ -1021,7 +1021,7 @@ const GL = {
   n2: crearGlobo(["Treinta y [ocho.]"], 100), d3: crearGlobo(["Cuarenta y [uno.]"], 100),
   r4: crearGlobo(["¿El mismo [pallet?]"], 96),
   c6: crearGlobo(["Rubén, ¿y el [inventario?]"], 72), c6b: crearGlobo(["Rubén, ¿y el [inventario?]"], 66),
-  n8: crearGlobo(["Jefe, ¿y la [cena?]"], 84),
+  n8: crearGlobo(["Jefe,", "¿y la [cena?]"], 66),
   r10: crearGlobo(["Cada uno, su [pasillo.]"], 86),
   n2b: crearGlobo(["Treinta y [ocho.]"], 100),
   d11: crearGlobo(["¿[Recontamos?]"], 104),
@@ -1059,7 +1059,7 @@ function verLugares(L) { for (const k in GRUPOS) for (const g of GRUPOS[k]) g.vi
 const R1 = { x: 5.6, z: -3.75 };
 const EQ1 = { nico: [4.72, -4.55], dario: [6.48, -4.55], javi: [4.45, -5.75], mica: [6.75, -5.75], leo: [4.45, -3.2], seba: [6.8, -3.2] };
 // Q1g: cada uno entra a su pasillo (x del pasillo, z de arranque)
-const EQG = { nico: [3.98, -9.95], dario: [PAS.C - 0.15, -9.7], javi: [PAS.A + 0.4, -9.75], mica: [PAS.A - 0.35, -10.8],  };   // (r3) Leo y Seba fuera de cuadro
+const EQG = { nico: [3.72, -9.95], dario: [PAS.C - 0.15, -9.7], javi: [PAS.A + 0.4, -9.75], mica: [PAS.A - 0.35, -10.8],  };   // (r3) Leo y Seba fuera de cuadro
 // P2 / Q2: el pallet (PG); Nico a la izquierda, Darío a la derecha
 const N2 = { x: 2.27, z: -9.12 }, D2 = { x: 3.93, z: -9.12 };
 const RP2 = { x: 3.1, z: -8.02 }, NP2 = { x: 2.56, z: -8.62 }, DP2 = { x: 3.64, z: -8.62 };
@@ -1254,7 +1254,7 @@ function poseDario(t, pa, cv) {
   }
   if (pa === "P2r") { const pr = pose(DP2.x, Y, DP2.z, -0.38, t); cara(pr, { ...CARA.neutra, ojos: { x: -0.4, y: -0.1, abiertos: 0.97 }, cejas: { alto: 0.5, ang: 0.25 }, boca: { sonrisa: 0.0, abierta: 0, ancho: 0.9 } }); const a = sg(t, T.asiente + 0.06, T.asiente + 0.51); pr.cabeza = { giro: -0.3, asiente: 0.06 + 0.22 * Math.sin(a * Math.PI * 2) * (a < 1 ? 1 : 0), ladea: 0.04 }; return pr; }
   if (pa.startsWith("P5")) {
-    const pr = pose(PG.x + 0.22, Y + PAL_TOP - 0.62, PG.z + 0.32, 0.1, t, { sentado: 1, inclina: 0.1 });
+    const pr = pose(PG.x + 0.36, Y + PAL_TOP - 0.62, PG.z + 0.32, 0.05, t, { sentado: 1, inclina: 0.1 });   // (final) más a la derecha: la burbuja de Nico no le tapa la cara
     cara(pr, { ...CANSADO, ojos: { x: 0, y: -0.1, abiertos: 0.7, tension: 0.2 } }); pr.cabeza = { giro: 0.0, asiente: 0.08, ladea: 0.06 };
     pr.manoI = [0.24, 0.08, 0.3]; pr.codoI = [1, -0.5, -0.2]; pr.manoD = [-0.24, 0.08, 0.3]; pr.codoD = [-1, -0.5, -0.2];
     if (pa === "P5d") { cara(pr, { ...SONRIE(0.6), ojos: { x: 0, y: -0.1, abiertos: 0.85, feliz: 0.25 } }); }
@@ -1408,7 +1408,7 @@ function renderAt(tIn) {
     CAJA_AB.visible = true; CAJA_AB.position.copy(CAJA_AB0); CAJA_AB.rotation.set(0, 0.15, 0);
     const ab = eo(sg(t, T.corta + 0.3, T.corta + 0.48)); for (const s of solapas) s.rotation.x = s.userData.s * ab * 2.1;
     for (const [k, per] of [["R", ruben], ["N", nico], ["D", dario], ["L", leo], ["M", mica]]) {
-      per.raiz.visible = pa === "P5b" ? false : pa === "P5c" ? k === "R" || k === "N" : pa === "P5d" ? k !== "L" && k !== "M" : true;   // (r3) en P5d sin los de atrás
+      per.raiz.visible = pa === "P5b" ? false : pa === "P5c" ? k === "R" || k === "N" : pa === "P5d" || pa === "P5" ? k !== "L" && k !== "M" : true;   // (final) sin los de atrás cortados   // (r3) en P5d sin los de atrás
       let pr;
       if (k === "R") pr = poseRuben(t, pa, cp); else if (k === "N") pr = poseNico(t, pa, cp); else if (k === "D") pr = poseDario(t, pa, cp);
       else { const s = SEAT[k]; pr = pose(s[0], Y - 0.18, s[1], k === "L" ? 0.55 : -0.5, t, { sentado: 1, inclina: 0.16 }); cara(pr, { ...CANSADO, ojos: { x: 0, y: -0.3, abiertos: 0.6, tension: 0.2 } }); pr.cabeza = { giro: 0, asiente: 0.2, ladea: k === "L" ? 0.12 : -0.1 }; pr.manoI = [0.22, 0.12, 0.34]; pr.codoI = [1, -0.5, -0.2]; pr.manoD = [-0.22, 0.12, 0.34]; pr.codoD = [-1, -0.5, -0.2]; if (pa === "P5d") cara(pr, { ...SONRIE(0.3), ojos: { x: 0, y: -0.2, abiertos: 0.8, feliz: 0.1 } }); }
@@ -1504,7 +1504,10 @@ function renderAt(tIn) {
     if (pa === "P3b") rot("horas", 300, T.rot54, T.p4);
     if (pa === "P4") { const [hx, hy] = enPantalla(celR.getWorldPosition(new THREE.Vector3())); fijo("c6", 540, 330, T.c6, T.p4t + 0.01, [hx, hy - 250]); }
     if (pa === "P4r") dos("r7", ruben, T.r7, CORTE.r7, T.p5, 1, 0, 230, 1600, 50);
-    if (pa === "P5") di("n8", nico, T.n8, T.p5b, 1, 0, 300, 1600, 30);
+    if (pa === "P5" && t >= T.n8 - 0.04 && t < T.p5b) {   // (final) la burbuja entre el mentón de Darío y la cabeza de Nico: ninguna cara tapada
+      const [dx] = aPx(dario.cabeza.localToWorld(V3(0, 0.1, 0))), [nx, ny] = coronillaPx(nico), W = GL.n8.userData.W;
+      ponerGlobo(GL.n8, Math.min(W / 2 + 50, dx - 120 - W / 2 + 200), Math.min(ny - 200, 430), ent(T.n8 - 0.04), [nx, ny - 6], 1);   // arriba a la izquierda, a la izquierda de la cara de Darío
+    }
     if (pa === "P5c") di("r9a", ruben, T.r9, T.p5d, 1, 0, 250, 1600, 60);
     if (pa === "P5d" && t >= T.p5d - 0.04 && t < T.stinger) { const [hx, hy] = coronillaPx(ruben); ponerGlobo(GL.r9b, Math.min(1030 - GL.r9b.userData.W / 2, hx + 80), Math.max(330, hy - 250), ent(T.p5d - 0.04, 1), [hx, hy - 10], 1); }
     if (pa === "P5d") { rot("plan38", 1470, T.rot38, P1, 400); }
