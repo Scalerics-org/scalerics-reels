@@ -31,7 +31,7 @@ const T = {};
 T.c1 = 0.15; T.l2 = r2(T.c1 + LEN.c1 + 0.06); T.c3 = r2(T.l2 + LEN.l2 + 0.06);
 // P2 · la playa: Vale en la reposera con el celular (chip "Vale: de licencia.") · P2c inserto del celular de Lorena: escribe
 // "Vale, ¿qué le ponés a Caro?" → enviar → Vale: "Lo de siempre." → el rótulo rojo
-T.p2 = r2(T.c3 + LEN.c3 + 0.1); T.p2c = r2(T.p2 + 0.7);
+T.p2 = r2(T.c3 + LEN.c3 + 0.1); T.p2c = r2(T.p2 + 0.55); /* (r2) menos aire en la playa */
 T.tipea = [r2(T.p2c + 0.05), r2(T.p2c + 0.62)]; T.envia = r2(T.p2c + 0.68); T.resp = r2(T.p2c + 1.12); T.rotQue = r2(T.p2c + 1.5);
 // P3 · el gabinete, plano de dos con el carrito: Lorena mira los tres goteros, toma el de 30 % · "Lo de siempre, entonces."
 T.p3 = r2(T.p2c + 2.2); T.l4 = r2(T.p3 + 0.2); T.mira = T.p3; T.toma = r2(T.p3 + 0.75); T.rot30 = r2(T.l4 + LEN.l4 - 0.3);   // (r1) primero mira la cara de Carolina, después toma su gotero
@@ -39,7 +39,7 @@ T.p3 = r2(T.p2c + 2.2); T.l4 = r2(T.p3 + 0.2); T.mira = T.p3; T.toma = r2(T.p3 +
 // colorada + la nota de voz "Lore, ¿esto era lo de siempre?" · el aviso tardío de Vale · P4r primer plano de Lorena: pausa,
 // "Gracias, Vale." · el rótulo de la plata (de a una línea)
 T.p4 = r2(T.rot30 + 0.6); T.vibraF = r2(T.p4 + 0.08);
-T.p4i = r2(T.p4 + 0.45); T.foto = r2(T.p4i); T.c5 = r2(T.p4i + 0.2);
+T.p4i = r2(T.p4 + 0.3); /* (r2) menos aire antes del inserto */ T.foto = r2(T.p4i); T.c5 = r2(T.p4i + 0.2);
 T.chatV = r2(T.c5 + LEN.c5 + 0.15);
 T.p4r = r2(T.chatV + 0.95); T.l6 = r2(T.p4r + 0.45);
 T.rp1 = r2(T.l6 + LEN.l6 + 0.1); T.rp2 = r2(T.rp1 + 0.5);
@@ -67,7 +67,7 @@ T.q4 = r2(T.reserva + 0.65); T.g7b = r2(T.q4 + 0.1);
 T.q4i = r2(T.g7b + LEN.g7 + 0.02); T.filas = [0, 1, 2, 3].map((i) => r2(T.q4i + i * 0.08)); T.l13 = r2(T.q4i + 0.25); T.rotTurno = r2(T.q4i + 0.4);
 T.q4b = r2(T.l13 + LEN.l13 + 0.1); T.g14 = r2(T.q4b + 0.08);
 // C · Lorena a cámara en la recepción: "Comentá FICHA…" · la tarjeta desde el corte · la línea chica el último tramo
-T.l15 = r2(T.g14 + LEN.g14 + 0.3); T.c = r2(T.l15 + 0.3); T.palabra = r2(T.l15 + 0.45);   // (r1) "Comentá…" arranca sobre el plano de dos: la tarjeta queda en ~3 s
+T.l15 = r2(T.g14 + LEN.g14 + 0.22); T.c = r2(T.l15 - 0.02); T.palabra = r2(T.l15 + 0.45);   // (r2) "Comentá" arranca con el corte al cierre (no sobre el plano de Graciela); la tarjeta ~3,2 s
 const DUR = Math.ceil((Math.ceil((T.l15 + LEN.l15 + 0.45) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
 T.cierre = r2(DUR - 2.2);
 
@@ -189,10 +189,10 @@ for (const [id, ini0, fin, txt] of CHIPS) {
           <path d="M700 120 C 820 70, 920 140, 890 230 C 860 320, 720 320, 680 250 C 650 200, 640 150, 700 120 Z" fill="#16243d" opacity="0.85"/>
         </g>
         <g class="burbujas">
-          <circle class="bu" cx="240" cy="1500" r="34" fill="none" stroke="${CR}" stroke-width="10"/>
-          <circle class="bu" cx="1270" cy="1560" r="26" fill="none" stroke="${CR}" stroke-width="9"/>
-          <circle class="bu" cx="330" cy="1620" r="18" fill="none" stroke="${NAVY}" stroke-width="8"/>
-          <circle class="bu" cx="1290" cy="1400" r="40" fill="none" stroke="${NAVY}" stroke-width="10"/>
+          <circle class="bu" cx="330" cy="1500" r="34" fill="none" stroke="${CR}" stroke-width="10"/>
+          <circle class="bu" cx="1160" cy="1560" r="26" fill="none" stroke="${CR}" stroke-width="9"/>
+          <circle class="bu" cx="420" cy="1620" r="18" fill="none" stroke="${NAVY}" stroke-width="8"/>
+          <circle class="bu" cx="1150" cy="1400" r="40" fill="none" stroke="${NAVY}" stroke-width="10"/>
           <circle class="bu" cx="500" cy="1960" r="22" fill="none" stroke="${CR}" stroke-width="8"/>
           <circle class="bu" cx="560" cy="560" r="30" fill="none" stroke="${CR}" stroke-width="9"/>
         </g>
@@ -212,7 +212,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.22)});   // sale mientras crece el iris`,
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.4)});   // (r2) sale antes de que arranque el iris`,
   });
 }
 
@@ -328,7 +328,7 @@ voz("l11", T.l11, -1);
 // Q2 · la playa: olas, gaviota, un ronquido suave, el rótulo
 whoosh(T.q2 - 0.04, -36); tic(T.q2 + 0.03, -38, 1);
 olas(T.q2, r2(T.q3 - T.q2 + 0.05), -34.5); s("sfx/gaviota.wav", T.q2 + 0.8, 0, { techo: -39, dur: 0.6, fin: 0.15 });
-s("sfx/bsb-ronquido.wav", T.q2 + 0.1, 0, { techo: -35.5, dur: 1.0, fin: 0.2 }); pop(T.rotCual + 0.02, -35);
+s("sfx/bsb-ronquido.wav", T.q2 + 0.1, 0, { techo: -39, dur: 1.0, fin: 0.2, vel: 1.22, lp: 2500 });   // (r2) más agudo, filtrado y bajo: respiración de dormida pop(T.rotCual + 0.02, -35);
 // Q3 · la tablet: la sesión se escribe (teclas), "Guardar" (toque) → ✓ (ding); el celular (whoosh, vibra, la foto), "Divina…",
 // "Reservado ✓" (ding)
 whoosh(T.q3 - 0.04, -35);

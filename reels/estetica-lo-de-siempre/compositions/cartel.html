@@ -25,10 +25,10 @@
           <path d="M700 120 C 820 70, 920 140, 890 230 C 860 320, 720 320, 680 250 C 650 200, 640 150, 700 120 Z" fill="#16243d" opacity="0.85"/>
         </g>
         <g class="burbujas">
-          <circle class="bu" cx="240" cy="1500" r="34" fill="none" stroke="#efeee5" stroke-width="10"/>
-          <circle class="bu" cx="1270" cy="1560" r="26" fill="none" stroke="#efeee5" stroke-width="9"/>
-          <circle class="bu" cx="330" cy="1620" r="18" fill="none" stroke="#0b1220" stroke-width="8"/>
-          <circle class="bu" cx="1290" cy="1400" r="40" fill="none" stroke="#0b1220" stroke-width="10"/>
+          <circle class="bu" cx="330" cy="1500" r="34" fill="none" stroke="#efeee5" stroke-width="10"/>
+          <circle class="bu" cx="1160" cy="1560" r="26" fill="none" stroke="#efeee5" stroke-width="9"/>
+          <circle class="bu" cx="420" cy="1620" r="18" fill="none" stroke="#0b1220" stroke-width="8"/>
+          <circle class="bu" cx="1150" cy="1400" r="40" fill="none" stroke="#0b1220" stroke-width="10"/>
           <circle class="bu" cx="500" cy="1960" r="22" fill="none" stroke="#efeee5" stroke-width="8"/>
           <circle class="bu" cx="560" cy="560" r="30" fill="none" stroke="#efeee5" stroke-width="9"/>
         </g>
@@ -57,7 +57,7 @@
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, 2.06);   // sale mientras crece el iris
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, 1.88);   // (r2) sale antes de que arranque el iris
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();

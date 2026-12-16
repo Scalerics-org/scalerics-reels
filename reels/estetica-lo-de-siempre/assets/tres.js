@@ -400,9 +400,9 @@ const camL = (lx, ly, lz) => V3(CAMILLA.x + lx * CR_ + lz * SR_, ly, CAMILLA.z -
 // =====================================================================================================
 // LOS PERSONAJES
 // =====================================================================================================
-const lorena = crearPersonaje({ ...ELENCO.lorena, franja: MARCA.navy2, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p3 + 0.1), r2(T.p5 + 0.05), r2(T.q4 + 0.6)] });   // nunca mientras habla
+const lorena = crearPersonaje({ ...ELENCO.lorena, franja: MARCA.navy2, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.q4 + 0.6)], parpadeoDur: 0.12 });   // (r2) fuera de la entrada de las burbujas   // nunca mientras habla
 // Vale en la playa: remera verde, sombrero de paja, lentes de sol navy
-const CFG_VALEP = { ...ELENCO.vale, camisa: MARCA.g, franja: null, mangas: "cortas", pantalon: MARCA.navy2, lentes: MARCA.navy };
+const CFG_VALEP = { ...ELENCO.vale, camisa: MARCA.g, franja: null, mangas: "cortas", pantalon: MARCA.navy2, lentes: MARCA.navy, zapatos: MARCA.navy3 };   // (r2) chancletas navy (no dos bloques blancos)
 const valeP = crearPersonaje({ ...CFG_VALEP, dedos: true, parpadeoCada: 999 });
 const carolina = crearPersonaje({ ...ELENCO.carolina, cuello: null, dedos: true, parpadeoCada: 999, parpadeosExtra: [1.6, r2(P2 + 1.2)] });
 const graciela = crearPersonaje({ ...ELENCO.clienta, aros: null, labiosPegados: true, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p5 + 0.9)] });
@@ -413,9 +413,9 @@ graciela.cabeza.children.forEach((o) => { if (o.isMesh && Math.abs(o.scale.y - 0
 {
   const aros = graciela.cabeza.children.filter((o) => o.isMesh && o.geometry.type === "TorusGeometry" && Math.abs(o.geometry.parameters.radius - 0.088) < 1e-6);
   graciela.cabeza.children.forEach((o) => { if (o.isMesh && Math.abs(o.scale.y - 0.07) < 1e-6 && Math.abs(o.scale.x - 0.011) < 1e-6) o.visible = false; });
-  for (const a of aros) { a.scale.setScalar(0.8); a.position.y += 0.035; a.position.z += 0.012; }
+  for (const a of aros) { a.scale.setScalar(0.68); a.position.y += 0.035; a.position.z += 0.004; }   // (r2) más chicos y pegados a la cara
   if (aros.length === 2) {
-    const [p0, p1] = aros.map((a) => a.position.clone()); const dx = Math.abs(p1.x - p0.x) - 2 * 0.088 * 0.8;
+    const [p0, p1] = aros.map((a) => a.position.clone()); const dx = Math.abs(p1.x - p0.x) - 2 * 0.088 * 0.68;
     const pu = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, Math.max(0.02, dx + 0.01), 10), aros[0].material);
     pu.rotation.z = Math.PI / 2; pu.position.set((p0.x + p1.x) / 2, (p0.y + p1.y) / 2 + 0.02, Math.max(p0.z, p1.z) + 0.01); graciela.cabeza.add(pu);
   }
@@ -511,7 +511,9 @@ const FOTO = {};
   const caroF = crearPersonaje({ ...ELENCO.carolina, parpadeoCada: 999 });
   const DUDA = { ojos: { abiertos: 1, feliz: 0, tension: 0 }, cejas: { alto: 0.75, ang: 0.35, asim: 0.6 }, boca: { sonrisa: -0.1, abierta: 0.12, ancho: 0.75 } };
   FOTO.roja = leer(caroF, 0xdfe3d6, { N: 512, dist: 2.35, cara: DUDA, dx: 0.0, dy: 0.02, my: -0.08, cab: { giro: 0.12, asiente: -0.02, ladea: 0.08 }, puntos: PUNTOS });
-  FOTO.bien = leer(caroF, 0xdfe3d6, { N: 512, dist: 2.35, cara: { ...CARA.sonrisa, ojos: { abiertos: 1, feliz: 0.5 }, boca: { sonrisa: 1, abierta: 0.1, ancho: 1.1 } }, dx: 0.0, dy: 0.02, my: -0.08, cab: { giro: -0.08, asiente: -0.05, ladea: -0.06 }, puntos: PUNTOS });
+  const caroB = crearPersonaje({ ...ELENCO.carolina, mejillas: 0xe2ac8c, parpadeoCada: 999 });   // (r2) la selfie buena casi sin rubor (contrasta con la colorada)
+  FOTO.antes = leer(caroB, 0xdfe3d6, { N: 512, dist: 2.35, cara: { ...CARA.neutra, ojos: { abiertos: 1, feliz: 0.1 }, boca: { sonrisa: 0.25, abierta: 0, ancho: 0.95 } }, dx: 0.0, dy: 0.02, my: -0.08, cab: { giro: 0.05, asiente: -0.02, ladea: 0.02 }, puntos: PUNTOS });
+  FOTO.bien = leer(caroB, 0xdfe3d6, { N: 512, dist: 2.35, cara: { ...CARA.sonrisa, ojos: { abiertos: 1, feliz: 0.5 }, boca: { sonrisa: 1, abierta: 0.1, ancho: 1.1 } }, dx: 0.0, dy: 0.02, my: -0.08, cab: { giro: -0.08, asiente: -0.05, ladea: -0.06 }, puntos: PUNTOS });
   {
     const x = FOTO.roja.getContext("2d"), [a, b, f] = FOTO.roja.userData;
     const rubor = (cx, cy, rx, ry, k) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, rx); g.addColorStop(0, `rgba(231,122,110,${k})`); g.addColorStop(0.6, `rgba(231,140,125,${k * 0.6})`); g.addColorStop(1, "rgba(231,154,140,0)"); x.save(); x.translate(cx, cy); x.scale(1, ry / rx); x.translate(-cx, -cy); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, rx, 0, 7); x.fill(); x.restore(); };
@@ -715,7 +717,7 @@ function dibujarChatCaro(x, W, H, e) {
     const X = 40, Y = 226, w = 560, h = 560;
     x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 6; x.beginPath(); x.roundRect(X - 12, Y - 12, w + 24, h + 74, [34, 34, 34, 8]); x.fill(); x.stroke();
     fotoEn(x, e.q ? FOTO.bien : FOTO.roja, X, Y, w, h, 24);
-    x.fillStyle = "#4a5a74"; x.font = F(700, 38); x.textAlign = "right"; x.textBaseline = "middle"; x.fillText(e.q ? "sáb 11:01" : "sáb 11:02", X + w, Y + h + 32); x.textAlign = "left";
+    x.fillStyle = "#4a5a74"; x.font = F(700, 38); x.textAlign = "right"; x.textBaseline = "middle"; x.fillText(e.q ? "sáb 11:01" : "sáb 11:02", X + w - 16, Y + h + 34); x.textAlign = "left";
     notaVoz(x, W, Y + h + 96, e.prog);
   }
   if (e.reserva) pagada(x, W, 1046, "Reservado ✓", "jueves 14/1 · 18:00");
@@ -741,7 +743,7 @@ function tarjetaSesion(x, W, Y, h, fecha, quien, linea3, { verde = false, k = 1,
   x.fillStyle = "#0b1220"; fit(x, "Peeling 20 %", 900, 58, anchoT); x.fillText("Peeling 20 %", 50, Y + 110);
   x.fillStyle = verde ? "#2d7a08" : "#16243d"; fit(x, linea3, 700, 42, anchoT); x.fillText(linea3, 50, Y + 170);
   // antes / después (la cara de Carolina, pareja)
-  for (let i = 0; i < 2; i++) { fotoEn(x, FOTO.bien, X2 + i * (s + 10), Y + 22, s, s, 16); x.strokeStyle = "#16243d"; x.lineWidth = 4; x.beginPath(); x.roundRect(X2 + i * (s + 10), Y + 22, s, s, 16); x.stroke(); }
+  for (let i = 0; i < 2; i++) { fotoEn(x, i ? FOTO.bien : FOTO.antes, X2 + i * (s + 10), Y + 22, s, s, 16); x.strokeStyle = "#16243d"; x.lineWidth = 4; x.beginPath(); x.roundRect(X2 + i * (s + 10), Y + 22, s, s, 16); x.stroke(); }
   if (tl) { x.fillStyle = "#5ce611"; x.beginPath(); x.arc(W - 70, Y + h - 38, 28, 0, 7); x.fill(); tilde(x, W - 70, Y + h - 36, 30, "#0b1220", 7); }
 }
 function dibujarFicha(x, W, H, e) {
@@ -890,7 +892,7 @@ function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1
 // los encuadres que se repiten: el cuadro 0 (P1 = Q1), el carrito (P3 = Q1c), la playa (P2 = Q2), el mostrador de costado
 // (P5 = Q4)
 const P1C = (k) => [lerp(0.38, 0.32, k), lerp(1.42, 1.4, k), lerp(1.25, 1.0, k), lerp(0.4, 0.36, k), 0.98, -2.0, lerp(55, 53, k)];
-const CARRC = (k) => [lerp(0.95, 0.88, k), lerp(1.36, 1.34, k), lerp(1.05, 0.85, k), 0.7, 1.0, -1.5, 52];
+const CARRC = (k) => [lerp(0.62, 0.58, k), lerp(1.36, 1.34, k), lerp(1.05, 0.88, k), 0.52, 1.0, -1.5, 50];   // (r2) Lorena centrada con el gotero delante del pecho, Carolina fuera
 const P3C = (k) => [lerp(-0.1, -0.02, k), 1.45, lerp(1.4, 1.2, k), 0.4, 1.0, -1.6, 54];   // (r1) P3: Carolina, Lorena y el carrito (Lorena la mira antes de elegir)
 const PLAYAC = (k, a = 0) => [lerp(30.5, 30.38, k) + a, lerp(1.1, 1.06, k), lerp(3.6, 3.2, k), 30.05, 0.7, -0.4, 44];
 const RECC = (k) => [lerp(0.05, 0.02, k), lerp(1.4, 1.38, k), lerp(0.75, 0.95, k), -0.02, 1.0, 3.65, 46];
@@ -916,7 +918,7 @@ const PLANOS = [
   ["Q4", T.q4, [[T.q4, ...COST(0)], [T.q4i, ...COST(1)]]],
   ["Q4i", T.q4i, null],
   ["Q4b", T.q4b, [[T.q4b, ...COST(1)], [T.c, ...COST(1.6)]]],
-  ["C", T.c, [[T.c, 0.2, 1.2, 0.95, 0.2, 1.07, 3.6, 50], [DUR, 0.2, 1.2, 1.1, 0.2, 1.07, 3.6, 49]]],
+  ["C", T.c, [[T.c, 0.16, 1.2, 0.95, 0.16, 0.86, 3.6, 50], [DUR, 0.16, 1.2, 1.1, 0.16, 0.86, 3.6, 49]]],   // (r2) la cabeza de Lorena arriba (y ≈ 250), la tarjeta debajo
 ];
 const aC = (giro = 0, asiente = 0, ladea = 0.03) => ({ cabeza: { giro, asiente, ladea }, ojos: { x: giro * 0.6, y: -asiente * 0.8, abiertos: 0.95 } });
 const BUENA = { ...CARA.sonrisa, ojos: { abiertos: 1, feliz: 0.35 }, boca: { sonrisa: 0.75, abierta: 0, ancho: 1.1 } };
@@ -994,7 +996,7 @@ function poseLorena(t) {
   if (t < T.c) {
     // Q4 · jueves siguiente, detrás del mostrador; "Lorena, lo de siempre.": mira la tablet del atril; "Sin vapor. ¿Y los nietos?"
     p = poseEn(t, [
-      [0, { x: REC_L.x, z: REC_L.z, giro: Math.PI + 0.25, inclina: 0.04, ...lorMira(-0.2, 0.1), ...SONRIE, ...BRAZOS.apoyado, manoI: [0.26, 0.1, 0.32], codoI: [0.9, -0.5, 0], manoD: [-0.26, 0.1, 0.32], codoD: [-0.9, -0.5, 0] }],
+      [0, { x: REC_L.x, z: REC_L.z, giro: Math.PI + 0.25, inclina: 0.04, ...lorMira(-0.2, 0.1), ...SONRIE, ...BRAZOS.apoyado, manoI: [0.26, 0.24, 0.36], codoI: [0.9, -0.5, 0], manoD: [-0.26, 0.24, 0.36], codoD: [-0.9, -0.5, 0] }],   // (r2) las manos arriba del mostrador (no muñón)
       [T.g7b + LEN.g7 * 0.7, { ...lorMira(-0.45, 0.4), ...MEDIA, ojos: { abiertos: 0.9, y: -0.6, x: -0.5 } }, 0.25],
       [T.q4b, { ...lorMira(0.1, 0.08), ...SONRIE }, 0.01],
     ]);
@@ -1032,7 +1034,7 @@ function poseCarolina(t) {
 function poseGraciela(t) {
   const q = t >= P2, g7 = q ? T.g7b : T.g7;
   const p = poseEn(t, [
-    [0, { x: GRA_R.x, z: GRA_R.z, giro: -1.0, inclina: 0.05, ...aC(0.05, -0.05), ...CARA.sonrisa, ojos: { abiertos: 1, feliz: 0.3 }, ...BRAZOS.apoyado, manoD: [-0.24, 0.36, 0.44], codoD: [-0.9, -0.5, 0], manoI: [0.22, 0.3, 0.36], codoI: [0.9, -0.5, 0] }],
+    [0, { x: GRA_R.x, z: GRA_R.z, giro: -1.3, inclina: 0.05, ...aC(0.05, -0.05), ...CARA.sonrisa, ojos: { abiertos: 1, feliz: 0.3 }, ...BRAZOS.apoyado, manoD: [-0.24, 0.36, 0.44], codoD: [-0.9, -0.5, 0], manoI: [0.22, 0.3, 0.36], codoI: [0.9, -0.5, 0] }],
     [g7 + LEN.g7, { ...aC(0.05, -0.02), ...BUENA }, 0.3],
     ...(q ? [[T.l13 + LEN.l13 - 0.2, { ...aC(0.1, -0.12), ...CARA.feliz, boca: { sonrisa: 1, abierta: 0.2, ancho: 1.15 } }, 0.2]] : [[T.l8 + 0.3, { ...aC(0.1, 0.0), ...CARA.esperanza }, 0.3]]),
   ]);
@@ -1065,7 +1067,7 @@ function ponerObjetos(t) {
     if (tm !== null && t >= tm) {
       const u = eio(sg(t, tm + 0.05, tm + 0.3));
       const m = manoMundo(lorena, "D", _a); lorena.cuerpo.getWorldQuaternion(_q);
-      const enM = m.clone().add(V3(0, -0.05 * GSC, 0.03).applyQuaternion(_q));
+      const enM = m.clone().add(V3(0, -0.06 * GSC, 0.0).applyQuaternion(_q));   // (r2) la mano rodea el cuerpo del frasco
       if (u <= 0) return;
       g.position.lerp(enM, u);
     }
@@ -1086,7 +1088,7 @@ function ponerObjetos(t) {
   // la tablet del atril (parte 2) y la de la mano de Lorena en el cierre
   tablet.visible = q && t < T.c;
   TAB_L.visible = lorena.raiz.visible && t >= T.c;
-  if (TAB_L.visible) { enMano(TAB_L, lorena, "D", 0.12); TAB_L.position.x += 0.12; TAB_L.position.y -= 0.02; TAB_L.lookAt(camera.position); TAB_L.scale.setScalar(1.75); }
+  if (TAB_L.visible) { enMano(TAB_L, lorena, "D", 0.12); TAB_L.position.x += 0.1; TAB_L.position.y -= 0.02; TAB_L.lookAt(camera.position); TAB_L.scale.setScalar(1.75); }
   const on = enGab(t);
   guantes(on); for (const r of PUNOS) r.visible = on;
 }
@@ -1147,7 +1149,7 @@ function renderAt(tIn) {
     if (pa === "P2c") rot(GL.rQue, T.rotQue, 540, 210);
     if (pa === "P3") {
       habla(GL.l4, T.l4, 540, 330, bL, 1e6, 1);
-      if (t >= T.rot30) { const [gx, gy] = objPx(GOT[2], V3(0, 0.05, 0)); ponerGlobo(GL.r30, 290, 1560, ent(T.rot30), null, 2); ponerGuia(GUIAS[0], 290 + 120, 1560 - 130, gx - 30, gy + 20, eo(sg(t, T.rot30, T.rot30 + 0.2))); }
+      if (t >= T.rot30) { const [gx, gy] = objPx(GOT[2], V3(0, 0.125, 0)); /* (r2) la guía al cuello (no tapa el "30") */ ponerGlobo(GL.r30, 290, 1560, ent(T.rot30), null, 2); ponerGuia(GUIAS[0], 290 + 120, 1560 - 130, gx - 30, gy + 20, eo(sg(t, T.rot30, T.rot30 + 0.2))); }
     }
     if (pa === "P4i") off(GL.c5, T.c5, 540, 1770, 1e6, 1);
     if (pa === "P4r") { habla(GL.l6, T.l6, 540, 330, bL, 1e6, 1); rot(GL.rp1, T.rp1, 540, 1430, 1e6, 2); rot(GL.rp2, T.rp2, 540, 1700, 1e6, 3); }
@@ -1155,7 +1157,7 @@ function renderAt(tIn) {
       const q = pa !== "P5";
       habla(GL.g7, q ? T.g7b : T.g7, 760, 380, bG, q ? T.q4i : T.l8 - 0.02, 1);
       if (!q) habla(GL.l8, T.l8, 330, 380, bL, 1e6, 2);
-      if (pa === "Q4b") habla(GL.g14, T.g14, 760, 380, bG, 1e6, 2);
+      if (pa === "Q4b") habla(GL.g14, T.g14, 760, 380, bG, T.l15 - 0.02, 2);
     }
     if (pa === "Q1b") { rot(GL.rFicha, T.q1b + 0.55, 540, 190); off(GL.l10, T.l10, 540, 1790, 1e6, 2); }
     if (pa === "Q1c") habla(GL.l11, T.l11, 540, 330, bL, 1e6, 1);
