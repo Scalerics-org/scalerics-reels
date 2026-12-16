@@ -1,0 +1,41 @@
+[sin narrador Orus: el chiste va en burbujas, en el chat con Vale (que no habla nunca: contesta desde la playa "Lo de siempre." y el dato llega dos días tarde) y en "lo de siempre" que no quiere decir nada porque cada una tiene el suyo; los objetos del dolor son los tres goteros con cinta de papel (10 %, 20 %, 30 %), el chat de Vale y la foto de Carolina con los cachetes colorados; la solución va en la interfaz recreada (la ficha por sesión en la tablet con la alerta roja que escribió Vale, cada sesión con producto, %, minutos, foto antes/después y quién atendió; la sesión de hoy guardada; el panel del día con la ficha de cada turno); voces por archivo en partes/*.txt, ver plan.md · objetivo ~40,5 s: parte 1 0,0-17,4 · cartel 17,4-19,7 · parte 2 19,7-36,9 · cierre 36,9-40,5 (parte 2 + cierre = 20,8 s, 51 %) · 15 archivos de voz, ~52 palabras habladas]
+[parte 1 · el problema · 0,0-17,4 s · el gabinete de "Lorena Estética" (el de la serie), jueves 17 de diciembre]
+[0,0-4,2 · P1 · cuadro 0: arriba, gigante, "CENTROS DE ESTÉTICA" y el chip "Jueves, 18:00." · Carolina recostada en la camilla con la vincha y la toalla, la lámpara lupa prendida · Lorena con guantes al lado del carrito con tres goteros con cinta de papel: "10 %" · "20 %" · "30 %" · la burbuja de Carolina ya asomando]
+CAROLINA: Lore, haceme lo de siempre.
+LORENA: ¿Qué es lo de siempre?
+CAROLINA: Lo que me hace Vale.
+[4,2-7,6 · P2 · chip "Vale: de licencia." · corte a la playa: Vale en la reposera, sombrero de paja, el celular en la mano · inserto del celular de Lorena: "Vale, ¿qué le ponés a Caro?" → la respuesta de Vale: "Lo de siempre." · rótulo rojo apagado con guía a los goteros: "¿Producto? ¿Concentración? ¿Minutos?"]
+[7,6-9,8 · P3 · Lorena mira los tres goteros y toma, segura, el de 30 % · rótulo chico: "El de siempre de Lorena: 30 %"]
+LORENA: Lo de siempre, entonces.
+[9,8-15,2 · P4 · chip "Sábado, 11:00." · la recepción, Lorena con el celular · entra la foto de Carolina con los cachetes colorados y su nota de voz]
+CAROLINA: Lore, ¿esto era lo de siempre?
+[vibra: chat de Vale, en rojo apagado: "Ah: a Caro el de 30 no, que se pone colorada." · pausa · primer plano de Lorena, seca]
+LORENA: Gracias, Vale.
+[después del remate, nunca encima: rótulos en rojo apagado, de a uno: "Sesión devuelta: $ 2.600" · "Carolina venía cada mes · enero: sin reservar"]
+[15,2-17,4 · P5 · remate del remate · campanita de la puerta · Graciela en el mostrador, la cartera al brazo]
+GRACIELA: Lorena, lo de siempre.
+[Lorena se congela con el celular en la mano · pausa]
+LORENA: ¿Vale cuándo vuelve?
+[stinger]
+NARRADOR: Un sistema más tarde.
+[cartel · 17,4-19,7 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "más tarde…" (nunca "Scalerics") · audio reusado de reels/ya-lo-cargo/assets/voice/narrador.wav]
+[parte 2 · la solución · 19,7-36,9 s · el mismo centro, con la tablet en el carrito]
+[19,7-22,0 · Q1 · chip "Jueves, 18:00." · el MISMO encuadre del cuadro 0 (callback): Carolina en la camilla con la vincha, Lorena con guantes, los tres goteros y ahora una tablet en el carrito · el mismo audio]
+CAROLINA: Lore, haceme lo de siempre.
+[Lorena toca "Carolina" en la tablet · inserto de la ficha: franja roja "! Piel sensible: el de 30 % no · se pone colorada · nota de Vale, agosto" · las sesiones: "12/11 · Peeling glicólico 20 % · 4 min · Atendió: Vale ✓" con foto antes/después · "15/10 · Peeling glicólico 20 % · 4 min · Vale ✓"]
+LORENA: El de veinte. Cuatro minutos.
+[toma el gotero de 20 % · mira la tablet, sincera]
+LORENA: Gracias, Vale.
+[rótulo: "Qué, cuánto, cuántos minutos y quién: cada sesión"]
+[25,6-27,8 · Q2 · chip "Vale: de licencia." · la misma playa: Vale dormida en la reposera, el sombrero en la cara, el celular boca abajo en la arena, quieto · rótulo: "La ficha la abre cualquiera, en la tablet"]
+[27,8-31,6 · Q3 · inserto de la tablet: "17/12 · Peeling glicólico 20 % · 4 min · Atendió: Lorena · Sin reacción ✓" + foto después → "Guardar ✓" · chip "Sábado, 11:00." · el celular de Lorena: la selfie de Carolina con la piel pareja, sonriendo, y su nota de voz]
+CAROLINA: Divina. Reservame para el mes que viene.
+["Reservado ✓ · Carolina · jueves 14/01 · 18:00"]
+[31,6-36,9 · Q4 · chip "Jueves siguiente, 9:00." · la recepción, la tablet del atril con el panel del día: "Jueves · 8 turnos", cada uno con "ficha ✓" y uno con "! piel sensible" · rótulo verde: "Cada turno, con su ficha lista" · Graciela en el mostrador (el mismo encuadre de P5, el mismo audio)]
+GRACIELA: Lorena, lo de siempre.
+[Lorena mira la ficha de Graciela: "Limpieza facial · sin vapor · le encanta contar de los nietos"]
+LORENA: Sin vapor. ¿Y los nietos?
+[Graciela se ilumina y saca el celular con fotos]
+GRACIELA: ¡Ay! Te cuento.
+[cierre · 36,9-40,5 · Lorena a cámara detrás del mostrador, la tablet con la ficha al costado · tarjeta debajo de la cara desde "Comentá": "Comentá" / "FICHA" (en el recuadro verde de selección) / "y te mando cómo funciona para tu centro" · el último 1,5 s, abajo, chico: "La ficha de cada clienta, sesión por sesión" / "scalerics.com" en verde]
+LORENA: Comentá FICHA y te mando cómo funciona para tu centro.
