@@ -1,44 +1,47 @@
-[sin narrador Orus: el chiste va en burbujas (el celular de Walter que vibra boca abajo y nadie atiende, el recuerdo de "¿Y quién te autorizó?", el auto clavado en el elevador todo el día mientras los otros se van, remate: "¡Si yo siempre digo que sí!"; remate del remate: Óscar lo llama delante suyo y Walter le corta: "Uh, el taller. Después llamo."); la solución va en la interfaz recreada (la foto de la pastilla cargada en la orden, el WhatsApp de Walter con la foto, el precio y los botones [Aprobar] [Solo lo pedido], "Aprobado por Walter · 10:42 ✓" en la tablet, el panel "Esperando aprobación") · voces por archivo en partes/*.txt · TIEMPOS ESTIMADOS: ~46,3 s · parte 1 0-20,6 · cartel 20,6-22,8 · parte 2 22,8-43,3 · cierre 43,3-46,3]
+[sin narrador Orus: el chiste va en burbujas (el celular de Walter que vibra boca abajo y nadie atiende, el recuerdo de "¿Y quién te autorizó?", el auto clavado en el elevador todo el día mientras los otros se van, remate: "¡Si yo siempre digo que sí!"; remate del remate: Óscar lo llama delante suyo y Walter le corta: "Uh, el taller. Después llamo."); la solución va en la interfaz recreada (la foto de la pastilla en la orden 1.640 de la tablet, el chat de "Mecánica Óscar" con la foto, el precio y [Aprobar] [Solo lo pedido], "Aprobado por Walter · 10:42 ✓" en la tablet del atril, el panel "Esperando aprobación") · voces por archivo en partes/*.txt · DURACIÓN (r1): 51,0 s · parte 1 0-22,87 · cartel 22,87-25,50 · parte 2 25,50-47,99 · cierre 47,99-51,00 · parte 2 + cierre 50 %]
 [parte 1 · el problema · "Mecánica Óscar" · martes 15/12/2026]
-[0-6,2 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba y el chip "Martes, 9:40." · el hatchback blanco de Walter (SBC 4127) arriba del elevador, la rueda delantera izquierda sacada, el disco y la pinza a la vista · Maxi abajo, alumbrando con la linterna la pastilla · Óscar al lado con la orden de papel "Cambio de aceite y filtro"]
+[0-3,02 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba y el chip "Martes, 9:40." · el hatchback blanco de Walter (SBC 4127) arriba del elevador, la rueda delantera izquierda sacada, el disco y la pinza a la vista, el reloj de pared atrás · Maxi alumbra la pastilla con la linterna · push-in a la pinza y etiqueta "Pastilla: en el hierro"]
 MAXI: Jefe, las pastillas de adelante: en el hierro.
-[Óscar marca · tono, tono · inserto ≥ 60 % (1,2 s): en un escritorio de oficina, un celular boca abajo que vibra y se corre solo sobre la mesa, el borde iluminado; al lado una taza · vuelta a Óscar con el celular en la oreja]
+[3,02-4,02 · inserto: en un escritorio de oficina, un celular boca abajo que vibra y se corre solo sobre la mesa, el borde iluminado; tono de llamada · 4,02 Óscar con el celular en la oreja]
 ÓSCAR: No atiende.
+[4,91 · Maxi se encoge de hombros]
 MAXI: Walter siempre dice que sí.
-[6,2-7,9 · flash · chip "La otra vez." · el mismo mostrador en gris azulado desaturado (recuerdo): Walter con una boleta en la mano, "Correa · $ 5.400" a mano, la levanta]
+[6,56-8,06 · flash · chip "La otra vez." · Walter del otro lado del banco, en gris azulado con viñeta (recuerdo), con una boleta "Correa · $ 5.400" a mano]
 WALTER: ¿Y quién te autorizó?
-[7,9-8,6 · vuelta al color · primer plano de Óscar, mira el auto arriba · la música baja]
+[8,06 · vuelta al color · Óscar mira el auto arriba]
 ÓSCAR: Esperamos.
-[8,6-12,2 · P2 · montaje · el reloj de pared del taller gira rápido: 10:00 → 12:30 → 15:40 · el auto de Walter sigue arriba, quieto · Graciela en el portón con su auto atrás, burbuja muda: "¿Hay lugar?" · Maxi la atiende y señala con el pulgar el elevador]
+[8,94-12,77 · montaje · el general del auto arriba con el reloj grande en la pared: 9:40 → 12:30 · chip "12:30.": Graciela en el portón, burbuja muda "¿Hay lugar?" · Maxi señala con el pulgar el elevador]
 MAXI: Está Walter.
-[Graciela se va · la camioneta de Daniel frena en la vereda, burbuja muda "Lo llevo a otro lado." y arranca · rótulo rojo apagado con guía al elevador (1,4 s): "Elevador parado: 8 h 30 min" / "2 autos que no entraron: $ 31.200"]
-[12,2-20,6 · P3 · remate · chip "18:10." · Walter entra al taller de campera, contento, y ve su auto arriba]
+[10,90 · chip "15:40." · la camioneta de Daniel frena en la vereda, burbuja muda "¿Hay lugar?", y sigue · 11,52 el general: el reloj gira a 18:05 · rótulo rojo con guía al elevador: "Elevador parado: 8 h 30 min" / "2 autos que no entraron: $ 31.200"]
+[12,77-22,87 · P3 · remate · chip "18:10." · un solo plano: Walter entra por el portón, contento, y mira su auto arriba]
 WALTER: ¡Óscar! ¿Todavía arriba?
 ÓSCAR: Te llamé cinco veces.
 WALTER: ¿Y por qué no las cambiaste?
-[pausa de ~0,8 s: Óscar mira a Maxi, Maxi mira a Óscar · la música se corta seca]
+[pausa de 0,75 s: Óscar mira a Maxi, Maxi mira a Óscar · la música se corta seca]
 WALTER: ¡Si yo siempre digo que sí!
-[remate del remate · Óscar, sin decir nada, marca en su celular y se lo lleva a la oreja · vibra el celular en la mano de Walter · inserto ≥ 60 % (0,8 s): "Mecánica Óscar · llamando" con el botón rojo · el pulgar de Walter corta sin mirar a Óscar, que lo tiene a un metro]
+[remate del remate · Óscar, sin decir nada, marca (tono) y se lleva el celular a la oreja · enseguida vibra el celular en la mano de Walter · inserto: "Mecánica Óscar · llamando…" · el pulgar de Walter toca el rojo: "Llamada rechazada"]
 WALTER: Uh, el taller. Después llamo.
-[Óscar baja el celular despacio · stinger]
+[Walter lo guarda; Óscar baja el celular · stinger]
 NARRADOR: Una aprobación con foto más tarde.
-[cartel · 20,6-22,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una aprobación con foto" / "más tarde…" (nunca "Scalerics")]
+[cartel · 22,87-25,50 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una" / "aprobación" / "con foto" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución · el mismo taller, el mismo martes]
-[22,8-28,0 · Q1 · el mismo encuadre del cuadro 0, chip "Martes, 9:40." · el mismo audio de P1]
+[25,50 · Q1 · el mismo encuadre del cuadro 0, chip "Martes, 9:40." · el mismo audio de P1]
 MAXI: Jefe, las pastillas de adelante: en el hierro.
-ÓSCAR: Sacale foto, cargalo y bajalo.
-[Maxi saca la foto con la tablet (flash blanco corto) · inserto ≥ 60 % de la tablet: orden 1.640 · "SBC 4127 · Walter" · "Pedido: cambio de aceite y filtro $ 7.300" · abajo, en recuadro: la foto de la pastilla con el hierro marcado en un círculo verde · "Encontrado: pastillas delanteras $ 6.800 + mano de obra $ 2.400 = $ 9.200" · botón [Enviar a Walter] → "Enviado 9:42 · Esperando aprobación" · el elevador baja el auto (whoosh hidráulico) y Maxi lo corre a un costado]
-[28,0-30,6 · Q2 · chip "10:00." · Graciela en el portón, la misma burbuja muda "¿Hay lugar?"]
+ÓSCAR: Sacale foto y bajá el auto.
+[30,23 · por encima del hombro de Maxi: la tablet como cámara, la pastilla en el visor, flash · 30,83 inserto de la tablet: orden 1.640 · "SBC 4127 · Walter" · "Pedido: aceite y filtro $ 7.300" · recuadro "Encontrado": la foto de la pastilla con el hierro marcado en un círculo verde · "Pastillas delanteras $ 6.800" · "Mano de obra $ 2.400" · "Total encontrado $ 9.200" · [Enviar a Walter] → "Enviado 9:42 · Esperando aprobación…" · rótulo verde "Foto, repuesto y precio, en la orden" · el elevador baja fuera de cuadro]
+[32,63 · Q2 · chip "10:00." · Graciela en el portón, la misma burbuja muda "¿Hay lugar?"]
 MAXI: Pasá, Graciela.
-[el auto de Graciela entra y sube al elevador · rótulo verde (1,3 s): "Mientras espera la respuesta, el elevador trabaja"]
-[30,6-37,4 · Q3 · chip "10:42." · Walter en una reunión: mesa, dos compañeros de espaldas, una pantalla con un gráfico genérico · su celular boca arriba sobre la mesa se ilumina · inserto ≥ 60 % con push-in: chat de "Mecánica Óscar": la foto de la pastilla · "Encontramos las pastillas delanteras en el hierro. Cambio: $ 9.200 (repuesto y mano de obra)." · "Total con lo pedido: $ 16.500" · botones [Aprobar] [Solo lo pedido] · el círculo verde pulsa en Aprobar → "Aprobado ✓"]
+[34,49 · Q3 · chip "10:42." · inserto del celular de Walter boca arriba en la mesa de su reunión: chat de "Mecánica Óscar": la foto de la pastilla · "Pastillas delanteras: en el hierro." · "Cambio: $ 9.200" · "Total con lo pedido: $ 16.500" · botones [Aprobar] [Solo lo pedido] · toca Aprobar → "Aprobado ✓ · 10:42 · queda en la orden"]
+[36,24 · Walter en la reunión, sentado, la mano de costado delante de la boca, un compañero gira la cabeza]
 WALTER: Aprobado.
-[en voz baja, tapándose la boca, un compañero lo mira · corte a la tablet en el atril del taller: "Orden 1.640 · Aprobado por Walter · 10:42 ✓" (ding) · Maxi vuelve a subir el auto de Walter al elevador de al lado · push-in a la tablet, panel "Esperando aprobación": Walter · pastillas $ 9.200 · Aprobado 10:42 ✓ · Daniel · bujes $ 7.900 · Solo lo pedido 11:15 · Sergio · correa $ 12.600 · Esperando (enviado 12:05) · rótulo verde: "Elevador parado: 0 horas"]
-[37,4-43,3 · Q4 · callback del remate · chip "18:10." · Walter en el mostrador, sonriente, el auto abajo y listo]
+[37,32 · la tablet en el atril del taller: "Orden 1.640 · Aprobado por Walter · 10:42 ✓" (ding) · 38,17 el panel "Esperando aprobación": "SBC 4127 · Walter · Pastillas $ 9.200 · Aprobado 10:42 ✓" · "SAF 2290 · Graciela · Filtro de aire $ 1.900 · Solo lo pedido 10:20" · "SAF 7713 · Sergio · Correa $ 12.600 · Enviado 10:35" · rótulo: "Mientras esperaba, el elevador trabajó" / "Elevador parado: 0 horas"]
+[40,02 · Q4 · callback del remate · chip "18:10." · plano a dos, el auto de Graciela arriba del elevador y el de Walter abajo, listo]
 WALTER: ¿Y las pastillas? ¿Quién te autorizó?
-[Óscar gira la tablet hacia él · inserto ≥ 60 %: "Aprobado por Walter · 10:42 ✓" con la foto de la pastilla]
+[42,13 · Óscar gira la tablet hacia él]
 ÓSCAR: Vos. A las diez y cuarenta y dos.
+[43,02 · inserto en "A las diez y cuarenta y dos.": "Orden 1.640 · Aprobado por Walter · 10:42 · martes 15/12 · con foto"]
 WALTER: ¡Viste! Yo siempre digo que sí.
+[44,78 · Walter con el puño arriba]
 ÓSCAR: Y ahora queda con hora.
-[cierre · 43,3-46,3 · Óscar a cámara, apoyado en el banco, la tablet en el atril con el panel "Esperando aprobación: 0" y los dos elevadores trabajando atrás · tarjeta "Comentá" / "APROBADO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" desde "Comentá" · el último 1,5 s, abajo, chico: "Lo que aparece en el elevador, aprobado con foto por WhatsApp" / "scalerics.com" en verde]
+[cierre · 47,99-51,00 · Óscar a cámara · tarjeta "Comentá" / "APROBADO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" desde "Comentá" · 49,40 abajo, chico: "Lo que encontrás en el elevador," / "aprobado por WhatsApp, con foto" / "scalerics.com" en verde]
 ÓSCAR: Comentá APROBADO y te mando cómo funciona para tu taller.

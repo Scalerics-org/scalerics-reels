@@ -77,14 +77,14 @@ const ORDEN = new THREE.Group(); scene.add(ORDEN);
 { const p = plano(0.12, 0.168, ordenT, 0, 0, 0); p.material.side = THREE.DoubleSide; ORDEN.add(p); }
 // ---- la boleta del recuerdo: "Correa · $ 5.400" a mano ----
 const boletaT = lienzo(320, 440, (x, w, h) => {
-  x.fillStyle = "#fbf8ec"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.font = F(900, 34); x.textBaseline = "middle"; x.fillText("MECÁNICA ÓSCAR", 22, 44);
+  x.fillStyle = "#fbf8ec"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.textBaseline = "middle"; ajustar(x, "MECÁNICA ÓSCAR", 900, 32, w - 40); x.fillText("MECÁNICA ÓSCAR", 20, 44);   // (r1) entero
   x.fillStyle = "#c9d3e2"; for (let i = 0; i < 6; i++) x.fillRect(22, 120 + i * 52, w - 44, 3);
-  x.fillStyle = "#0b1220"; x.font = CAVF(62); x.fillText("Correa", 30, 160); x.font = CAVF(78); x.fillText("$ 5.400", 60, 300);
+  x.fillStyle = "#0b1220"; x.font = CAVF(70); x.fillText("Correa", 30, 140); x.font = CAVF(92); x.fillText("$ 5.400", 40, 232);   // (r1) el monto arriba del pulgar
 });
 const BOLETA = new THREE.Group(); scene.add(BOLETA);
 { const p = plano(0.15, 0.206, boletaT, 0, 0, 0); p.material.side = THREE.DoubleSide; BOLETA.add(p); }
 // ---- el reloj de pared, arriba del portón ----
-const RELOJ = crearReloj(0.34); RELOJ.position.set(-0.2, 3.62, ZF + 0.14); scene.add(RELOJ);
+const RELOJ = crearReloj(0.44); RELOJ.position.set(LX, 3.0, ZF + 0.14); scene.add(RELOJ);   // (r1) grande, en la pared detrás del elevador (el general lo ve entero)
 // =====================================================================================================
 // LA OFICINA DE WALTER (lejos del taller, x = 20): piso, pared con una pantalla con un gráfico genérico, la mesa de
 // reunión de madera clara, sillas, la taza y el cuaderno. Walter sentado de frente; dos compañeros de espaldas.
@@ -112,5 +112,5 @@ const MESA = { x: OFX, z: 0, y: 0.72 };
   OF.add(caja(0.15, 0.004, 0.21, mat(0xf6f5f0, 0.8), OFX + 0.38, MESA.y + 0.039, -0.22, 0.002));
   sombras(OF);
 }
-const sillaW = crearSilla(); sillaW.position.set(OFX, 0, -0.78); scene.add(sillaW);
-const sillasC = [-0.55, 0.55].map((dx) => { const s = crearSilla(); s.position.set(OFX + dx, 0, 0.8); s.rotation.y = Math.PI; scene.add(s); return s; });
+const sillaW = crearSilla(); sillaW.position.set(OFX, 0, -0.71); scene.add(sillaW);
+const sillasC = [-0.55, 0.55].map((dx) => { const s = crearSilla(); s.position.set(OFX + dx, 0, 0.67); s.rotation.y = Math.PI; scene.add(s); return s; });

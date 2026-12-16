@@ -60,13 +60,13 @@ function dibujarEntrante(cortada, p = -1) {
   x.fillStyle = "#5ce611"; x.beginPath(); x.arc(w / 2, 300, 92, 0, 7); x.fill(); x.fillStyle = "#0b1220"; x.font = F(900, 74); x.fillText("MÓ", w / 2, 304);
   x.fillStyle = "#efeee5"; x.font = F(900, 60); x.fillText("Mecánica Óscar", w / 2, 480, w - 40);
   x.font = F(700, 42); x.fillStyle = cortada ? "#c7655b" : "#efeee5"; x.fillText(cortada ? "Llamada rechazada" : "llamando…", w / 2, 556);
-  x.fillStyle = "#c9ccd2"; x.font = F(700, 38); x.fillText(cortada ? "6 llamadas perdidas" : "5 llamadas perdidas", w / 2, 660);
+  if (!cortada) { x.fillStyle = "#c9ccd2"; x.font = F(700, 38); x.fillText("5 llamadas perdidas", w / 2, 660); }   // (r1) rechazada no suma perdidas
   if (!cortada) {
     x.fillStyle = "#c7655b"; x.beginPath(); x.arc(BTN_ROJO.x, BTN_ROJO.y, 78, 0, 7); x.fill();
     x.strokeStyle = "#efeee5"; x.lineWidth = 14; x.lineCap = "round"; x.beginPath(); x.moveTo(BTN_ROJO.x - 32, BTN_ROJO.y + 8); x.quadraticCurveTo(BTN_ROJO.x, BTN_ROJO.y - 18, BTN_ROJO.x + 32, BTN_ROJO.y + 8); x.stroke();
     x.fillStyle = "#3fa60a"; x.beginPath(); x.arc(w - BTN_ROJO.x, BTN_ROJO.y, 78, 0, 7); x.fill();
     x.strokeStyle = "#efeee5"; x.beginPath(); x.moveTo(w - BTN_ROJO.x - 32, BTN_ROJO.y - 8); x.quadraticCurveTo(w - BTN_ROJO.x, BTN_ROJO.y + 18, w - BTN_ROJO.x + 32, BTN_ROJO.y - 8); x.stroke();
-    pulso(x, BTN_ROJO.x + 96, BTN_ROJO.y, p);
+    // (r1) sin anillo: el pulgar 3D toca el rojo
   }
   x.textAlign = "left"; pantWT.needsUpdate = true;
 }
@@ -103,7 +103,9 @@ function dibujarChat(estado, p = -1) {
 // ---- las tablets: la de mano (Maxi saca la foto, Óscar la gira en Q4) y la del atril en el banco (Q3t) ----
 const pantTabT = lienzo(900, 1280, () => {});
 const tabletO = new THREE.Group(); scene.add(tabletO);
-{ tabletO.add(caja(0.235, 0.33, 0.014, M.navy, 0, 0, 0, 0.014)); const p = new THREE.Mesh(new THREE.PlaneGeometry(0.215, 0.31), new THREE.MeshBasicMaterial({ map: pantTabT, toneMapped: false })); p.position.z = 0.0075; tabletO.add(p); tabletO.add(mesh(new THREE.CircleGeometry(0.008, 12), mat(0x1d2026, 0.3), 0.07, 0.135, -0.0075).rotateY(Math.PI)); sombras(tabletO); }
+// (r1) el dorso de la tablet: navy con borde crema, la cámara y la etiqueta "MECÁNICA ÓSCAR" (no un rectángulo negro)
+const dorsoT = lienzo(470, 660, (x, w, h) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, h); x.strokeStyle = "#b4b2a3"; x.lineWidth = 14; x.beginPath(); x.roundRect(7, 7, w - 14, h - 14, 34); x.stroke(); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(70, 70, 30, 0, 7); x.fill(); x.fillStyle = "#3a5480"; x.beginPath(); x.arc(70, 70, 14, 0, 7); x.fill(); x.fillStyle = "#5ce611"; rr(x, 60, h / 2 - 60, w - 120, 120, 24); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "MECÁNICA ÓSCAR", 900, 52, w - 160); x.fillText("MECÁNICA ÓSCAR", w / 2, h / 2 + 2); x.textAlign = "left"; });
+{ tabletO.add(caja(0.235, 0.33, 0.014, M.navy3, 0, 0, 0, 0.014)); { const d = plano(0.225, 0.32, dorsoT, 0, 0, -0.0075); d.rotation.y = Math.PI; tabletO.add(d); } const p = new THREE.Mesh(new THREE.PlaneGeometry(0.215, 0.31), new THREE.MeshBasicMaterial({ map: pantTabT, toneMapped: false })); p.position.z = 0.0075; tabletO.add(p); tabletO.add(mesh(new THREE.CircleGeometry(0.008, 12), mat(0x1d2026, 0.3), 0.07, 0.135, -0.0075).rotateY(Math.PI)); sombras(tabletO); }
 const pantBancoT = lienzo(960, 1280, () => {});
 const tabletBanco = crearTablet(pantBancoT, 0.25, 0.35, 0.3); scene.add(tabletBanco);
 // la orden 1.640 en la tablet de mano (Q1t): estado 0 lo pedido, la foto que entra (f 0..1), lo encontrado y el botón;
@@ -125,8 +127,20 @@ function dibujarOrden(estado, f = 1, p = -1, tex = pantTabT) {
   x.fillStyle = "#d9d7c9"; x.fillRect(52, 928, w - 104, 4);
   fila(990, "Total encontrado", "$ 9.200", 54, 900);
   if (estado < 2) { x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 40, 1086, w - 80, 150, 75); x.fillStyle = "#0b1220"; x.font = F(900, 64); x.textAlign = "center"; x.fillText("Enviar a Walter", w / 2, 1162); x.textAlign = "left"; pulso(x, w - 120, 1161, p, 1.4); }
-  else { x.fillStyle = "#c9ccd2"; rr(x, 40, 1086, w - 80, 150, 30); x.fillStyle = "#0b1220"; x.font = F(900, 50); x.fillText("Enviado 9:42", 74, 1136); x.font = F(700, 42); x.fillStyle = "#1f3254"; x.fillText("Esperando aprobación…", 74, 1196); }
+  else { x.fillStyle = "#16243d"; rr(x, 40, 1076, w - 80, 170, 30); x.fillStyle = "#efeee5"; x.font = F(900, 54); x.fillText("Enviado 9:42", 74, 1126); x.font = F(800, 46); x.fillStyle = "#5ce611"; x.fillText("Esperando aprobación…", 74, 1194); }   // (r1) más contraste
   tex.needsUpdate = true;
+}
+// Q1f · la tablet de Maxi como cámara: el visor con la pastilla (u = el obturador)
+function dibujarVisor(u) {
+  const k = `v|${u > 0 ? 1 : 0}`; if (yaDib(pantTabT, k)) return;
+  const { x } = pantTabT.userData, w = 900, h = 1280;
+  x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h);
+  dibujarFoto(x, 0, 120, w, 900, 0);
+  x.strokeStyle = "#efeee5"; x.lineWidth = 12; const c = (X, Y, sx, sy) => { x.beginPath(); x.moveTo(X, Y + sy * 90); x.lineTo(X, Y); x.lineTo(X + sx * 90, Y); x.stroke(); };
+  c(90, 210, 1, 1); c(w - 90, 210, -1, 1); c(90, 930, 1, -1); c(w - 90, 930, -1, -1);
+  x.fillStyle = "#efeee5"; x.font = F(800, 46); x.textBaseline = "middle"; x.textAlign = "center"; x.fillText("FOTO · Orden 1.640", w / 2, 60);
+  x.beginPath(); x.arc(w / 2, 1150, 78, 0, 7); x.fill(); x.fillStyle = u > 0 ? "#5ce611" : "#0b1220"; x.beginPath(); x.arc(w / 2, 1150, 60, 0, 7); x.fill(); x.textAlign = "left";
+  pantTabT.needsUpdate = true;
 }
 // Q3t: la tablet del atril: "Aprobado por Walter · 10:42 ✓" (u: el verde que entra) y después el panel "Esperando aprobación"
 function dibujarAprobadoBanco(u) {
@@ -146,7 +160,7 @@ function dibujarAprobadoBanco(u) {
   pantBancoT.needsUpdate = true;
 }
 // el panel "Esperando aprobación": un renglón por auto, cada uno con su estado y su hora
-const PANEL = [["SBC 4127 · Walter", "Pastillas $ 9.200", "Aprobado 10:42", "ok"], ["SDA 6182 · Daniel", "Bujes $ 7.900", "Solo lo pedido 10:20", "cr"], ["SAF 7713 · Sergio", "Correa $ 12.600", "Esperando · 10:35", "gris"]];
+const PANEL = [["SBC 4127 · Walter", "Pastillas $ 9.200", "Aprobado 10:42", "ok"], ["SAF 2290 · Graciela", "Filtro de aire $ 1.900", "Solo lo pedido 10:20", "cr"], ["SAF 7713 · Sergio", "Correa $ 12.600", "Enviado 10:35", "gris"]];
 function dibujarPanel(n) {
   if (yaDib(pantBancoT, `p|${n}`)) return;
   const { x } = pantBancoT.userData, w = 960;

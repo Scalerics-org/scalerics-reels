@@ -113,3 +113,64 @@ Hojas: `renders/snap/p1/h0…h96.png`, `renders/snap/p2/h0…h96.png`, `renders/
 - Q4c: Óscar baja la tablet de canto (se ve el dorso negro) en "Y ahora queda con hora."
 - Voces sin oído humano: o8 ("Te" suave), o13 ("cárgalo"), m14 ("pasa a Graciela").
 - guion.txt no se actualizó con los recortes (Daniel sin burbuja, Q2 sin el plano del elevador, rótulo de Q2 en Q3t).
+
+## Corrección r1 (revision-arte-r1.md, revision-sonido-r1.md, revision-guion-r1.md + decisiones del coordinador) · sin render ni commit
+**Duración 54,63 → 51,00 s** · parte 1 0-22,87 · cartel 22,87-25,50 (narrador + 0,05) · parte 2 25,50-47,99 · cierre
+47,99-51,00 (3,0 s) · **parte 2 + cierre 25,50 s = 50,0 %**. Planos nuevos (s): P1 0 · P1v 3,02 · P1n 4,02 · P1m 4,91 · FL 6,56
+· P1e 8,06 · P2 8,94 · P2g 9,36 · P2d 10,90 · P2r 11,52 · P3 12,77 (un solo plano) · P3o 14,82 · P3w 16,23 · P3p 17,50 ·
+P3c 18,25 · P3l 19,79 · P3i 20,29 (corta 21,93) · P3u 22,23 · Q1 25,50 · Q1o 28,46 · Q1f 30,23 (flash 30,53) · Q1t 30,83 ·
+Q2 32,63 · Q3i 34,49 (Aprobar 35,54) · Q3w 36,24 · Q3t 37,32 (panel 38,17, rótulo 38,47) · Q4 40,02 · Q4o 42,13 · Q4i 43,02
+· Q4w 44,78 · Q4c 46,58 · C 47,99.
+Recortes: "¡Óscar! ¿Todavía arriba?" en un plano; montaje con el reloj más corto (P2 0,42 s, rótulo 1,25 s); la vibración
+de Walter 0,13 s después de marcar (antes 0,5); sin el plano de la reunión (Q3 arranca en el chat con el chip "10:42.");
+Q1t 1,8 s; aire entre líneas de la parte 1 ajustado; atempo 1,06 en o2, w4, o5, m6, o8, w9; cierre 3,0 s. No se tocó la
+pausa del remate (0,75 s) ni "Walter siempre dice que sí".
+- **o13 nueva** (decisión 2): "Sacale foto y bajá el auto." (partes/13-oscar.txt, partes/lineas-r1.tsv, tono con "ba-JÁ").
+  Tomas 13-oscar-d/e/f medidas una vez (medidas.tsv): d "sacale foto y bájale Auto", e "sacale foto y baja la Auto",
+  **f "sacale foto y baja el auto"** (1,69 s) → elegida. El STT no pone tildes (lo mismo con "Comentá"); sin oído humano.
+  Las tomas viejas de la 13 están en partes/tomas-viejas/. Burbuja y guion.txt al día.
+- **Daniel** (decisión 3): P2d, su camioneta llega por la calle, frena frente al portón 0,6 s con la burbuja muda "¿Hay
+  lugar?" (cola a la ventanilla) y sigue (motor + whoosh). Chips "12:30." (Graciela) y "15:40." (Daniel).
+- **Panel** (guion 9, 10): el renglón de Daniel pasó a Graciela "SAF 2290 · Filtro de aire $ 1.900 · Solo lo pedido 10:20";
+  Sergio "Enviado 10:35". **Llamada rechazada** sin "6 llamadas perdidas" (guion 11). fuentes.md al día.
+- Línea chica (guion 6): "Lo que encontrás en el elevador, / aprobado por WhatsApp, con foto". **Portada** (guion 13):
+  chica "Pastillas en el hierro.", fondo limpio nuevo (P1 con CAM_PORTADA: el auto arriba con la rueda sacada y la pinza,
+  Maxi con la linterna, el reloj), t 1,2, zoom 1,1, foco 40 %. guion.txt reescrito con los recortes (guion 14).
+### Arte
+- A1: el chip "La otra vez." ahora crema sobre navy y la viñeta del recuerdo va DEBAJO de los chips (la viñeta lo apagaba).
+- A2: el reloj (R 0,44) en la pared detrás del elevador, a 3,0 m, fuera del rollo del portón; el general nuevo (CAM_GEN) es
+  cerrado: el auto arriba llena el ancho y el reloj entero arriba, sin piso vacío. Chips de hora en el montaje.
+- M1: el remate con cámara nueva CAM_WC (3/4 de frente) y cheat 0,85; la mano en el pecho por delante de la solapa.
+- M2: Walter con cheat 0,62 en los planos a dos y 0,85 en sus primeros planos.
+- M3: Graciela ya no se da vuelta (pone cara de "uh").
+- M4: pulgar 3D (dos falanges con uña) que entra desde el borde y toca el rojo; la mano detrás del borde izquierdo (sin la
+  bolita del pulgar de inserto); sin el anillo de pulso.
+- M5: Walter y los compañeros sentados con y = -0,1 (cadera sobre el asiento a 0,46) y las sillas debajo.
+- M6: la mano de costado delante de la boca (-0,13, 0,6, 0,5), sin entrar en la cara.
+- M7: el dorso de la tablet es navy con borde crema, cámara y etiqueta verde "MECÁNICA ÓSCAR".
+- M8: Q1f por encima del hombro derecho de Maxi: la tablet como cámara con el visor (la pastilla, esquinas, obturador) llena
+  la mitad del cuadro y al lado se ve la pinza de verdad.
+- M9: P3 más cerca (Walter termina a ~2,6 m de cámara).
+- Bajas: B1 boleta con "MECÁNICA ÓSCAR" entero y el monto arriba del pulgar; B2 celular de Óscar sobre la oreja del lado de
+  cámara; B3 sin el plano de la reunión; B5 "Enviado 9:42 / Esperando aprobación…" crema y verde sobre navy, ≥ 46 px; B6 las
+  tablets agarradas del borde; B7 push final 0,06; B8 Óscar fuera de P1/Q1; B9 en la pausa se miran de perfil entre ellos.
+  B4 (el chat que sube) no lo pude reproducir en el preview (el celular queda quieto y centrado).
+### Sonido
+- 2: pops del cartel en MAS y MAS + 0,18. 3: vibraciones -34/-35 y tono -36/-37 antes del techo (tono también en P3l). 4:
+  HUECO_K 0,42 → 0,3. 5/6: empalmes de o17 (b 1,000) y w11 (b 0,760) con fundido de entrada de 10 ms en cada segmento después
+  de un silencio (procesar.sh, v()). 7: m3 -3 dB, w7 +1,5, w11/o13/o17 +0,5. 8: w15 -0,5. 9: cierre 3,0 s. 10: la burbuja de
+  Graciela en Q2 0,77 s. 11: sin cortes con burbuja vieja: P3 es un plano solo y Q4i arranca 0,02 s después del silencio de
+  o17. 13: whoosh + tres tics en el salto a 18:10. 14: elevador.wav al bajar (fuera de cuadro, Q1t). 15: k-cloth_2 en el puño
+  de "¡Viste!". 16: el texto del cartel se va a dur - 0,14 (después de "tarde.").
+- Medido (MEDIR=1 + medir.py, sobre mezcla.wav): -14,1 LUFS, pico -3,1 dBFS, mediana voz-resto 29,1 LU; máximo sin voz
+  -31,4 LUFS (35,5-36,0, el chat). medir.py marca 30,5 s con +4,7 LU: es la cola de la ventana de 400 ms de o13 (termina en
+  30,21; el stem de voz da -29,5, apenas arriba del umbral de -30) contra el obturador de la foto (ya bajado a techo -42); no
+  hay voz real en ese tramo. Todos los demás tramos con voz ≥ 11 LU.
+- `check --json`: 0 errores. Snapshots de lo que cambió cada 0,5 s: `renders/snap/r1/h0.png`, `h24.png`, `h48.png`, `h72.png`
+  (+ `renders/snap/r1b`, `r1c`: el chip del recuerdo y la pausa P3p corregidos); capa 3D `renders/prev/i`, `j`, `k`.
+### Lo dudoso que queda
+- o13 sin oído humano ("baja"/"bajá": el STT nunca pone la tilde).
+- El pulgar 3D se lee como dedo grande, piel lisa; la mano detrás casi no se ve.
+- La mano de Walter en Q3w queda de costado sobre la mejilla y la boca (se le ve la sonrisa): se lee como secreto, no tapa
+  del todo.
+- La burbuja de Daniel dura 0,56 s (10,96-11,52).

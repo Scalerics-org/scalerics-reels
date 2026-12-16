@@ -1,14 +1,14 @@
 {
- "t": 18.56,
- "chica": "Martes, 18:10.",
+ "t": 1.2,
+ "chica": "Pastillas en el hierro.",
  "grande": "¿Quién te autorizó?",
  "sello": "TALLERES",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
- "zoom": 1.2,
- "foco": "45%",
+ "zoom": 1.1,
+ "foco": "40%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "t 18,56 (P3w, '¿Y por qué no las cambiaste?'): Walter con las manos abiertas a la izquierda, Óscar y Maxi a la derecha, el elevador atrás. Fondo limpio en portada-src/fondo-limpio.png (LIMPIO=1 VER=portada: la cámara push(CAM_D, 0,06), sin capa plana ni burbujas)."
+ "nota": "(r1) t 1,2 (P1, cámara CAM_PORTADA): el auto de Walter arriba del elevador con la rueda sacada y la pinza, Maxi con la linterna, el reloj en la pared. Fondo limpio en portada-src/fondo-limpio.png (LIMPIO=1 VER=portada, sin capa plana ni burbujas)."
 }

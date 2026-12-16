@@ -49,6 +49,9 @@ const manoW = conBrazo(crearManoInserto(ELENCO.walter.piel, MARCA.cr2), MARCA.cr
 const manoM = conBrazo(crearManoInserto(ELENCO.maxi.piel, MARCA.gd), MARCA.gd); scene.add(manoM);
 const manoO = conBrazo(crearManoInserto(ELENCO.oscar.piel, MARCA.navy2), MARCA.navy2); scene.add(manoO);
 for (const m of [manoW, manoM, manoO]) m.userData.pulgar.visible = true;
+// (r1) el pulgar de Walter que corta la llamada (P3i): dos falanges con uña, entra desde el borde del celular y toca el rojo
+const PULGAR = new THREE.Group(); scene.add(PULGAR);
+{ const pm = mat(ELENCO.walter.piel, 0.55); const f1 = mesh(new THREE.CapsuleGeometry(0.0105, 0.03, 4, 12), pm, 0, -0.03, 0); PULGAR.add(f1); const f2 = mesh(new THREE.CapsuleGeometry(0.0095, 0.022, 4, 12), pm, 0, 0.0, 0.001); PULGAR.add(f2); const un = mesh(new THREE.SphereGeometry(1, 12, 8), mat(0xf2d9c8, 0.35), 0, 0.008, 0.0085); un.scale.set(0.0065, 0.008, 0.0016); PULGAR.add(un); PULGAR.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } }); }
 // dónde está cada uno
 const FW = V3(0, 0, 0); autoW.updateMatrixWorld(true);
 const FRENO_W = () => { autoW.updateMatrixWorld(true); return FRENO.localToWorld(V3(0.02, 0.0, 0.0)); };
@@ -60,7 +63,8 @@ const OSC_3 = { x: -1.02, z: -0.62 };
 const MAX_3 = { x: -0.32, z: -1.0 };
 const WAL_B = { x: 4.5, z: -1.72 };      // el recuerdo: Walter del otro lado del banco
 const GRA_V = { x: 1.3, z: -6.15 };      // Graciela en la vereda (y = 0,12)
-const MAX_G = { x: 1.95, z: -5.0 };      // Maxi en el portón
+const MAX_G = { x: 1.95, z: -5.0 };
+const CAM_WC = [-0.85, 1.35, 1.55, -1.95, 1.2, -0.35, 36];      // (r1) Walter de 3/4 de frente (remate)      // Maxi en el portón
 const WAL_OF = { x: OFX, z: -0.66 };     // Walter en la reunión (sentado)
 // ================= GLOBOS Y RÓTULOS =================
 const GL = {};
@@ -70,14 +74,14 @@ GL.o2 = crearGlobo(["No [atiende.]"], 86);
 GL.m3 = crearGlobo(["Walter siempre", "[dice que sí.]"], 78);
 GL.w4 = crearGlobo(["¿Y quién te", "[autorizó?]"], 84);
 GL.o5 = crearGlobo(["[Esperamos.]"], 88);
-GL.gr = crearGlobo(["¿Hay [lugar?]"], 80); GL.grb = crearGlobo(["¿Hay [lugar?]"], 80);
+GL.gr = crearGlobo(["¿Hay [lugar?]"], 80); GL.grb = crearGlobo(["¿Hay [lugar?]"], 80); GL.dan = crearGlobo(["¿Hay [lugar?]"], 80);
 GL.m6 = crearGlobo(["Está [Walter.]"], 84);
 G2("w7", ["¡Óscar!", "¿Todavía [arriba?]"], 80, [1]);
 GL.o8 = crearGlobo(["Te llamé", "[cinco veces.]"], 80);
 GL.w9 = crearGlobo(["¿Y por qué no", "las [cambiaste?]"], 78);
 GL.w10 = crearGlobo(["¡Si yo siempre", "[digo que sí!]"], 84);
 G2("w11", ["Uh, el taller.", "[Después llamo.]"], 78, [1]);
-GL.o13 = crearGlobo(["Sacale [foto,]", "cargalo y bajalo."], 76);
+GL.o13 = crearGlobo(["Sacale [foto]", "y bajá el auto."], 78);
 GL.m14 = crearGlobo(["Pasá, [Graciela.]"], 80);
 GL.w15 = crearGlobo(["[Aprobado.]"], 84);
 G2("w16", ["¿Y las pastillas?", "¿Quién te [autorizó?]"], 74, [1]);
@@ -100,13 +104,13 @@ const CAM_ON = [0.54, 1.4, 1.2, -0.42, 1.22, -1.0, 36];         // Óscar (P1n c
 const CAM_MX = [-0.01, 1.4, 1.1, -1.28, 1.2, -1.72, 36];        // Maxi se encoge de hombros
 const CAM_FL = [4.85, 1.35, -4.3, 4.5, 1.2, -1.72, 38];         // el recuerdo, desde atrás del banco
 const CAM_OE = [-1.5, 1.0, 1.6, -0.42, 1.15, -1.0, 40];   // desde abajo, adelante a la izquierda: Óscar mira para arriba al auto   // desde abajo del auto: Óscar mira para arriba, hacia cámara         // "Esperamos.": Óscar mira para arriba, desde abajo
-const CAM_GEN = [-1.8, 1.05, 4.6, -1.8, 2.0, -4.5, 54];       // el general: el auto arriba, el portón y el reloj
+const CAM_GEN = [-2.5, 1.45, 2.15, -2.75, 2.05, -3.5, 50];      // (r1) el general cerrado: el auto arriba llena el ancho, el reloj grande arriba       // el general: el auto arriba, el portón y el reloj
 const CAM_GRA = [1.15, 1.22, -2.4, 1.55, 1.12, -6.0, 44];
-const CAM_ENTRA = [-0.6, 1.2, 0.3, 0.5, 1.4, -4.2, 46];
+const CAM_ENTRA = [0.15, 1.25, -0.6, 0.65, 1.3, -3.6, 46];
 const CAM_D = [-1.3, 1.1, 3.3, -1.3, 1.3, -0.8, 56];          // el plano a dos (el auto arriba atrás de Walter)
 const CAM_O3 = [-2.07, 1.4, 2.2, -1.02, 1.22, -0.62, 36];
 const CAM_W3 = [-0.54, 1.4, 2.29, -1.95, 1.22, -0.35, 36];
-const CAM_OM = [-0.7, 1.35, 2.9, -0.7, 1.15, -0.7, 40];        // la pausa: Óscar y Maxi se miran
+const CAM_OM = [-0.15, 1.35, 2.75, -0.68, 1.15, -0.8, 40];        // la pausa: Óscar y Maxi se miran
 const CAM_Q1F = [-0.2, 1.35, 0.6, -1.5, 1.2, -1.75, 42];        // Maxi levanta la tablet hacia la rueda
 const CAM_Q2 = [1.15, 1.22, -2.4, 1.55, 1.12, -6.0, 44];
 const CAM_OF = [OFX + 0.3, 1.25, 2.35, OFX, 0.92, -0.4, 40];    // la reunión
@@ -122,23 +126,22 @@ const PLANOS = [
   ["P1e", T.p1e, [[T.p1e, ...CAM_OE], [T.p2, ...push(CAM_OE, 0.08)]]],
   ["P2", T.p2, [[T.p2, ...CAM_GEN], [T.p2g, ...push(CAM_GEN, 0.03)]]],
   ["P2g", T.p2g, [[T.p2g, ...CAM_GRA], [T.p2r, ...push(CAM_GRA, 0.05)]]],
+  ["P2d", T.p2d, [[T.p2d, ...CAM_GRA], [T.p2r, ...push(CAM_GRA, 0.04)]]],   // (r1) la camioneta de Daniel frena: "¿Hay lugar?"
   ["P2r", T.p2r, [[T.p2r, ...push(CAM_GEN, 0.03)], [T.p3, ...push(CAM_GEN, 0.08)]]],
-  ["P3", T.p3, [[T.p3, ...CAM_ENTRA], [T.p3a, ...push(CAM_ENTRA, 0.05)]]],
-  ["P3a", T.p3a, [[T.p3a, ...CAM_D], [T.p3o, ...push(CAM_D, 0.04)]]],
+  ["P3", T.p3, [[T.p3, ...CAM_ENTRA], [T.p3o, ...push(CAM_ENTRA, 0.12)]]],   // (r1) un solo plano: "¡Óscar! ¿Todavía arriba?"
   ["P3o", T.p3o, [[T.p3o, ...CAM_O3], [T.p3w, ...push(CAM_O3, 0.05)]]],
   ["P3w", T.p3w, [[T.p3w, ...push(CAM_D, 0.04)], [T.p3p, ...push(CAM_D, 0.08)]]],
   ["P3p", T.p3p, [[T.p3p, ...CAM_OM], [T.p3c, ...CAM_OM]]],
-  ["P3c", T.p3c, [[T.p3c, ...CAM_W3], [T.p3l, ...push(CAM_W3, 0.1)]]],
+  ["P3c", T.p3c, [[T.p3c, ...CAM_WC], [T.p3l, ...push(CAM_WC, 0.08)]]],   // (r1) Walter de frente en el remate
   ["P3l", T.p3l, [[T.p3l, ...CAM_D], [T.p3i, ...push(CAM_D, 0.04)]]],
   ["P3i", T.p3i, "llamada"],                                   // inserto: "Mecánica Óscar · llamando" y el pulgar corta
   ["P3u", T.p3u, [[T.p3u, ...push(CAM_D, 0.04)], [P1, ...push(CAM_D, 0.09)]]],
   // ---- parte 2 ----
   ["Q1", T.q1, [[T.q1, ...CAM_P1], [T.pasb - 0.35, ...push(CAM_P1, 0.06)], [T.pasb + 0.5, ...CAM_P1B], [T.q1o, ...push(CAM_P1B, 0.06)]]],
   ["Q1o", T.q1o, [[T.q1o, ...CAM_ON], [T.q1f, ...push(CAM_ON, 0.06)]]],
-  ["Q1f", T.q1f, [[T.q1f, ...CAM_Q1F], [T.q1t, ...push(CAM_Q1F, 0.05)]]],
+  ["Q1f", T.q1f, "visor"],                                     // (r1) por encima del hombro de Maxi: la tablet con la pastilla en pantalla
   ["Q1t", T.q1t, "tabletO"],                                   // inserto: la orden 1.640 con la foto, [Enviar a Walter]
   ["Q2", T.q2, [[T.q2, ...CAM_Q2], [T.q3, ...push(CAM_Q2, 0.04)]]],
-  ["Q3", T.q3, [[T.q3, ...CAM_OF], [T.q3i, ...push(CAM_OF, 0.08)]]],
   ["Q3i", T.q3i, "chat"],                                      // inserto: el chat con la foto y [Aprobar]
   ["Q3w", T.q3w, [[T.q3w, ...CAM_OFW], [T.q3t, ...push(CAM_OFW, 0.06)]]],
   ["Q3t", T.q3t, "banco"],                                     // la tablet del atril: "Aprobado" y el panel
@@ -147,7 +150,7 @@ const PLANOS = [
   ["Q4i", T.q4i, "registro"],                                  // inserto: "Aprobado por Walter · 10:42"
   ["Q4w", T.q4w, [[T.q4w, ...CAM_W3], [T.q4c, ...push(CAM_W3, 0.08)]]],
   ["Q4c", T.q4c, [[T.q4c, ...CAM_O3], [T.c, ...push(CAM_O3, 0.06)]]],
-  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.1)]]],
+  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.06)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
 function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1][1] <= t) pi++; return PLANOS[pi]; }

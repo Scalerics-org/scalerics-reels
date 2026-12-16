@@ -49,67 +49,67 @@ const CORTE = Object.fromEntries(["w7", "w11", "w16", "o17", "w18"].map((k) => [
 // ---- parte 1 · martes 15/12, 9:40 ----
 // P1 · cuadro 0: el auto de Walter arriba del elevador, la rueda sacada, Maxi alumbra la pinza: "Jefe, las pastillas de
 // adelante: en el hierro." · push-in a la pinza y la etiqueta "Pastilla: en el hierro" en "en el hierro"
-T.m1 = 0.12; T.pas = r2(fin("m1") - 0.85);
+T.m1 = 0.1; T.pas = r2(fin("m1") - 0.85);
 // P1v · inserto: el celular de Walter boca abajo en su escritorio, vibra y se corre (el tono de la llamada de Óscar)
-T.p1v = r2(fin("m1") + 0.3); T.vib = r2(T.p1v + 0.1);
+T.p1v = r2(fin("m1") + 0.18); T.vib = r2(T.p1v + 0.06);
 // P1n · Óscar con el celular en la oreja: "No atiende." · P1m Maxi se encoge de hombros: "Walter siempre dice que sí."
-T.p1n = r2(T.p1v + 1.25); T.o2 = r2(T.p1n + 0.12);
-T.p1m = r2(fin("o2") + 0.08); T.m3 = r2(T.p1m + 0.1);
+T.p1n = r2(T.p1v + 1.0); T.o2 = r2(T.p1n + 0.08);
+T.p1m = r2(fin("o2") + 0.06); T.m3 = r2(T.p1m + 0.07);
 // FL · el recuerdo (gris azulado, "La otra vez."): Walter en el banco levanta la boleta: "¿Y quién te autorizó?"
-T.fl = r2(fin("m3") + 0.12); T.w4 = r2(T.fl + 0.32); T.p1e = r2(Math.max(fin("w4") + 0.3, T.fl + 1.55));
+T.fl = r2(fin("m3") + 0.1); T.w4 = r2(T.fl + 0.25); T.p1e = r2(Math.max(fin("w4") + 0.22, T.fl + 1.5));
 // P1e · vuelta al color: Óscar mira el auto arriba: "Esperamos."
-T.o5 = r2(T.p1e + 0.15);
-// P2 · montaje: el reloj de pared gira 9:40 → 12:30 (el auto sigue arriba) · P2g Graciela en el portón ("¿Hay lugar?",
-// muda) / Maxi: "Está Walter." · P2r el reloj gira a 18:05, pasa la camioneta de Daniel, rótulo rojo con guía al elevador
-T.p2 = r2(fin("o5") + 0.18);
-T.p2g = r2(T.p2 + 0.62); T.gr = r2(T.p2g + 0.06); T.m6 = r2(T.p2g + 0.72);
-T.p2r = r2(fin("m6") + 0.12); T.rot1 = r2(T.p2r + 0.35);
-// P3 · 18:10: Walter entra por el portón mirando para arriba: "¡Óscar!" · P3a plano a dos: "¿Todavía arriba?" · P3o
-// contraplano de Óscar: "Te llamé cinco veces." · P3w Walter abre las manos: "¿Y por qué no las cambiaste?" · P3p la pausa:
-// Óscar y Maxi se miran (la música se corta) · P3c primer plano de Walter, mano en el pecho: "¡Si yo siempre digo que sí!"
-T.p3 = r2(T.rot1 + 1.4); T.w7 = r2(T.p3 + 0.45); T.p3a = r2(T.w7 + CORTE.w7 - 0.06);
+T.o5 = r2(T.p1e + 0.1);
+// P2 · montaje (r1): el general del auto arriba con el reloj grande arriba: 9:40 → 12:30 · P2g Graciela en el portón
+// ("¿Hay lugar?", muda) / Maxi: "Está Walter." · P2d la camioneta de Daniel frena en el portón ("¿Hay lugar?", muda) y
+// sigue · P2r el mismo general: el reloj gira a 18:05, rótulo rojo con guía al elevador
+T.p2 = r2(fin("o5") + 0.08);
+T.p2g = r2(T.p2 + 0.42); T.gr = r2(T.p2g + 0.05); T.m6 = r2(T.p2g + 0.66);
+T.p2d = r2(fin("m6") + 0.08); T.dan = r2(T.p2d + 0.06); T.p2r = r2(T.p2d + 0.62); T.rot1 = r2(T.p2r + 0.15);
+// P3 · 18:10 (r1: un solo plano): Walter entra mirando para arriba: "¡Óscar! ¿Todavía arriba?" · P3o contraplano de
+// Óscar: "Te llamé cinco veces." · P3w Walter abre las manos: "¿Y por qué no las cambiaste?" · P3p la pausa: Óscar y Maxi
+// se miran (la música se corta) · P3c Walter de frente, mano en el pecho: "¡Si yo siempre digo que sí!"
+T.p3 = r2(T.rot1 + 1.1); T.w7 = r2(T.p3 + 0.15);
 T.p3o = r2(fin("w7") + 0.05); T.o8 = r2(T.p3o + 0.05);
 T.p3w = r2(fin("o8") + 0.05); T.w9 = r2(T.p3w + 0.05);
 T.p3p = r2(fin("w9") + 0.08);
-T.p3c = r2(T.p3p + 0.78); T.w10 = r2(T.p3c + 0.05);
-// P3l · plano a dos: Óscar, sin decir nada, marca y se lleva el celular a la oreja; vibra el celular en la mano de Walter ·
-// P3i inserto: "Mecánica Óscar · llamando"; "Uh, el taller." y el pulgar corta · P3u "Después llamo." y lo guarda
-T.p3l = r2(fin("w10") + 0.22); T.vibW = r2(T.p3l + 0.5);
-T.p3i = r2(T.p3l + 0.8); T.w11 = r2(T.p3i + 0.28); T.corta = r2(T.w11 + CORTE.w11 - 0.12);
+T.p3c = r2(T.p3p + 0.75); T.w10 = r2(T.p3c + 0.05);
+// P3l · plano a dos: Óscar marca (tono) y se lleva el celular a la oreja; enseguida vibra el de Walter · P3i inserto:
+// "Mecánica Óscar · llamando"; "Uh, el taller." y el pulgar corta · P3u "Después llamo." y lo guarda
+T.p3l = r2(fin("w10") + 0.12); T.tonoW = r2(T.p3l + 0.1); T.vibW = r2(T.p3l + 0.25);
+T.p3i = r2(T.p3l + 0.5); T.w11 = r2(T.p3i + 0.22); T.corta = r2(T.w11 + CORTE.w11 - 0.12);
 T.p3u = r2(T.corta + 0.3);
-const P1 = r2(fin("w11") + 0.35);
-const P2 = r2(P1 + Math.max(2.0, LEN.nar + 0.15));
+const P1 = r2(fin("w11") + 0.2);
+const P2 = r2(P1 + Math.max(2.0, LEN.nar + 0.05));
 // ---- parte 2 · el mismo martes ----
-// Q1 · el mismo cuadro 0: "Jefe, las pastillas de adelante: en el hierro." · Q1o Óscar: "Sacale foto, cargalo y bajalo." ·
-// Q1f Maxi levanta la tablet: flash · Q1t inserto de la tablet: la orden 1.640 con la foto, [Enviar a Walter] → "Esperando
-// aprobación"
+// Q1 · el mismo cuadro 0: "Jefe, las pastillas de adelante: en el hierro." · Q1o Óscar: "Sacale foto y bajá el auto." ·
+// Q1f por encima del hombro de Maxi: la tablet con la pastilla en pantalla, flash · Q1t inserto de la tablet: la orden 1.640
+// con la foto, [Enviar a Walter] → "Esperando aprobación" (el elevador baja fuera de cuadro)
 T.q1 = P2; T.m1b = r2(P2 + 0.12); T.pasb = r2(fin("m1b") - 0.85);
-T.q1o = r2(fin("m1b") + 0.12); T.o13 = r2(T.q1o + 0.06);
-T.q1f = r2(fin("o13") + 0.02); T.foto = r2(T.q1f + 0.28);
-T.q1t = r2(T.q1f + 0.6); T.cargaFoto = r2(T.q1t + 0.12); T.envia = r2(T.q1t + 1.0); T.enviado = r2(T.envia + 0.28); T.rotQ1 = r2(T.q1t + 0.3);
-// Q2 · 10:00: el auto de Walter abajo a un costado; Graciela en el portón ("¿Hay lugar?", muda) / "Pasá, Graciela." y su
-// auto sube al elevador
-T.q2 = r2(T.q1t + 1.9); T.grb = r2(T.q2 + 0.06); T.m14 = r2(T.q2 + 0.5);
-T.q2e = r2(fin("m14") + 0.1);   // (sin plano propio: el auto de Graciela ya está arriba en Q3t/Q4)
-// Q3 · 10:42: Walter en una reunión, el celular boca arriba se ilumina · Q3i inserto del chat: la foto, el precio, [Aprobar]
-// [Solo lo pedido] → "Aprobado ✓" · Q3w primer plano de Walter, se tapa la boca: "Aprobado." · Q3t la tablet del taller:
-// "Aprobado por Walter · 10:42 ✓" y el panel "Esperando aprobación", rótulo "Elevador parado: 0 horas"
-T.q3 = r2(T.q2e + 0.05); T.notiW = r2(T.q3 + 0.22);
-T.q3i = r2(T.q3 + 0.7); T.aprueba = r2(T.q3i + 1.25); T.aprobado = r2(T.aprueba + 0.25);
-T.q3w = r2(T.q3i + 1.95); T.w15 = r2(T.q3w + 0.1);
-T.q3t = r2(fin("w15") + 0.15); T.dingT = r2(T.q3t + 0.12); T.panel = r2(T.q3t + 0.95); T.rotQ3 = r2(T.panel + 0.35);
+T.q1o = r2(fin("m1b") + 0.1); T.o13 = r2(T.q1o + 0.06);
+T.q1f = r2(fin("o13") + 0.02); T.foto = r2(T.q1f + 0.3);
+T.q1t = r2(T.q1f + 0.6); T.cargaFoto = r2(T.q1t + 0.1); T.envia = r2(T.q1t + 0.8); T.enviado = r2(T.envia + 0.25); T.rotQ1 = r2(T.q1t + 0.25);
+// Q2 · 10:00: Graciela en el portón ("¿Hay lugar?", muda, ≥ 0,7 s) / "Pasá, Graciela."
+T.q2 = r2(T.q1t + 1.8); T.grb = r2(T.q2 + 0.05); T.m14 = r2(T.q2 + 0.82);
+T.q2e = r2(fin("m14") + 0.08);
+// Q3 · 10:42 (r1: sin el plano de la reunión): el chat en el celular de Walter: la foto, el precio, [Aprobar] → "Aprobado ✓" ·
+// Q3w Walter en la reunión, se tapa la boca: "Aprobado." · Q3t la tablet del taller: "Aprobado por Walter · 10:42 ✓" y el
+// panel "Esperando aprobación", rótulo "Elevador parado: 0 horas"
+T.q3 = T.q2e; T.notiW = r2(T.q3 + 0.08);
+T.q3i = T.q3; T.aprueba = r2(T.q3i + 1.05); T.aprobado = r2(T.aprueba + 0.25);
+T.q3w = r2(T.q3i + 1.75); T.w15 = r2(T.q3w + 0.1);
+T.q3t = r2(fin("w15") + 0.12); T.dingT = r2(T.q3t + 0.12); T.panel = r2(T.q3t + 0.85); T.rotQ3 = r2(T.panel + 0.3);
 // Q4 · 18:10: "¿Y las pastillas? ¿Quién te autorizó?" · Q4o Óscar gira la tablet: "Vos." · Q4i inserto: "Aprobado por
-// Walter · mar 15/12 · 10:42 ✓" en "A las diez y cuarenta y dos." · Q4w Walter, dedo en alto: "¡Viste! Yo siempre digo que
-// sí." · Q4c Óscar: "Y ahora queda con hora."
-T.q4 = r2(T.rotQ3 + 1.45); T.w16 = r2(T.q4 + 0.1);
-T.q4o = r2(fin("w16") + 0.04); T.o17 = r2(T.q4o + 0.12); T.q4i = r2(T.o17 + CORTE.o17 - 0.08);
-T.q4w = r2(fin("o17") + 0.25); T.w18 = r2(T.q4w + 0.05);
+// Walter · 10:42" en "A las diez y cuarenta y dos." · Q4w Walter, puño arriba: "¡Viste! Yo siempre digo que sí." · Q4c
+// Óscar: "Y ahora queda con hora."
+T.q4 = r2(T.rotQ3 + 1.55); T.w16 = r2(T.q4 + 0.1);
+T.q4o = r2(fin("w16") + 0.04); T.o17 = r2(T.q4o + 0.12); T.q4i = r2(T.o17 + CORTE.o17 + 0.02);
+T.q4w = r2(fin("o17") + 0.33); T.w18 = r2(T.q4w + 0.05);
 T.q4c = r2(fin("w18") + 0.06); T.o19 = r2(T.q4c + 0.06);
-// C · Óscar a cámara: "Comentá APROBADO…"
+// C · Óscar a cámara: "Comentá APROBADO…" (cierre de 3,0 s)
 T.c = r2(fin("o19") + 0.2); T.o20 = r2(T.c + 0.05);
 const iCom = PAL.o20.findIndex((w) => /APROBADO/i.test(w.word ?? w.w ?? w.text ?? ""));
 T.palabra = r2(T.o20 + Math.max(0.3, (PAL.o20[iCom >= 0 ? iCom : 1].start ?? 0.3) - 0.05));
-const DUR = Math.ceil((Math.ceil(Math.max(T.o20 + LEN.o20 + 0.3, T.c + 3.0) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.c + 3.0) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.6));
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -190,11 +190,13 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", r2(T.fl), r2(T.p1e), "La otra vez.", "gris"],
+  ["s01-chip", r2(T.fl), r2(T.p1e), "La otra vez.", ""],   // (r1) crema sobre navy, fuera del filtro gris
+  ["s01b-chip", r2(T.p2g), r2(T.p2d), "12:30.", "rojo"],
+  ["s01c-chip", r2(T.p2d), r2(T.p2r), "15:40.", "rojo"],
   ["s02-chip", r2(T.p3), r2(T.p3 + 1.25), "18:10.", "rojo"],
   ["s03-chip", r2(P2 + 0.02), r2(T.q1o), "Martes, 9:40.", ""],
   ["s04-chip", r2(T.q2), r2(T.q2e), "10:00.", "verde"],
-  ["s05-chip", r2(T.q3), r2(T.q3i), "10:42.", "verde"],
+  ["s05-chip", r2(T.q3), r2(T.q3w), "10:42.", "verde"],
   ["s06-chip", r2(T.q4), r2(T.q4 + 1.25), "18:10.", "verde"],
 ];
 for (const [id, ini0, fin0, txt, cls] of CHIPS) {
@@ -210,7 +212,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
 // el recuerdo: viñeta navy alrededor (la capa 3D pasa a gris azulado desde index.html)
 {
   const id = "s01-vineta", ini = r2(T.fl), dur = r2(T.p1e - T.fl);
-  ESC.push([id, ini, dur, "arriba"]);
+  ESC.splice(1, 0, [id, ini, dur, "arriba"]);   // (r1) DEBAJO de los chips: la viñeta apagaba "La otra vez."
   escena(id, dur, {
     css: `
     P .v { position: absolute; inset: 0; background: radial-gradient(ellipse 62% 48% at 50% 52%, rgba(11,18,32,0) 58%, rgba(11,18,32,0.55) 82%, rgba(11,18,32,0.85) 100%); }`,
@@ -284,7 +286,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.42)});   // se va antes de que abra el iris`,
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.14)});   // (r1) se va recién después de "tarde."`,
   });
 }
 // C · "Comentá APROBADO" + "y te mando cómo funciona para tu taller", debajo de la cara de Óscar
@@ -315,7 +317,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
     P .caja { position: absolute; left: 80px; right: 80px; top: 1475px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 42px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
-    html: `      <div class="caja"><div class="a">Lo que aparece en el elevador,</div><div class="a">aprobado con foto por WhatsApp</div><div class="b">scalerics.com</div></div>`,
+    html: `      <div class="caja"><div class="a">Lo que encontrás en el elevador,</div><div class="a">aprobado por WhatsApp, con foto</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
   });
@@ -351,9 +353,9 @@ voz("m1", T.m1);
 s("sfx/glitch-1.mp3", T.pas + 0.05, 0, { desde: 0.2, techo: -46, dur: 0.2, fin: 0.06 });   // la etiqueta de la pastilla
 // P1v · el celular boca abajo: el tono de la llamada de Óscar y la vibración en la mesa (de a saltitos)
 whoosh(T.p1v - 0.04, -46);
-tono(T.p1v + 0.02, -44); tono(T.p1v + 0.66, -45);
-vibra(T.vib, 0.42, -38); vibra(T.vib + 0.6, 0.42, -38);
-voz("o2", T.o2); voz("m3", T.m3);
+tono(T.p1v + 0.02, -36); tono(T.p1v + 0.62, -37);
+vibra(T.vib, 0.42, -34); vibra(T.vib + 0.6, 0.42, -34);   // (r1) más audibles
+voz("o2", T.o2); voz("m3", T.m3, -3);   // (r1) m3 era la más fuerte
 // FL · el recuerdo: whoosh de entrada y de salida; la música se apaga
 s("sfx/whoosh.mp3", T.fl - 0.12, 0, { techo: -42 });
 s("bgm/pizzicato.wav", T.fl, 0, { desde: 2.0, dur: r2(T.p1e - T.fl), fi: 0.1, fin: 0.2, techo: -44, lp: 1200 });
@@ -366,28 +368,31 @@ s("bgm/pizzicato.wav", T.p2 - 0.02, 0, { desde: 1.0, dur: r2(T.p3p - T.p2 + 0.02
 whoosh(T.p2 - 0.04, -47);
 for (let t = T.p2 + 0.05; t < T.p2g - 0.05; t += 0.12) tic(t, -46);
 for (let t = T.p2r + 0.05; t < T.rot1 + 0.9; t += 0.12) tic(t, -46);
+// P2d · la camioneta de Daniel frena en el portón y sigue
+whoosh(T.p2d - 0.04, -47); s("sfx/motor.mp3", T.p2d - 0.05, 0, { desde: 1.2, dur: 0.75, fi: 0.08, fin: 0.25, techo: -46, lp: 1500 }); pop(T.dan - 0.02, -44);
 whoosh(T.p2g - 0.04, -47); pop(T.gr - 0.02, -44);
 s("sfx/paso-1.wav", T.p2g + 0.2, 0, { techo: -46 });
 voz("m6", T.m6);
 whoosh(T.p2r - 0.04, -47);
-s("sfx/auto-pasa.wav", T.p2r + 0.1, 0, { dur: 1.2, fi: 0.1, fin: 0.4, techo: -46, lp: 1800 });   // la camioneta de Daniel pasa de largo
+s("sfx/auto-pasa.wav", T.p2r - 0.05, 0, { dur: 0.9, fi: 0.05, fin: 0.4, techo: -47, lp: 1800 });   // la camioneta de Daniel se va
 s("sfx/glitch-1.mp3", T.rot1 + 0.05, 0, { desde: 0.2, techo: -44, dur: 0.22, fin: 0.06 });
 // P3 · 18:10: Walter entra (pasos), el diálogo, la pausa en seco, el remate; Óscar marca, el celular de Walter vibra, corta
-pasos(T.p3 + 0.05, T.w7 + 0.5, -45, 0.32);
-voz("w7", T.w7); voz("o8", T.o8); voz("w9", T.w9);
+pasos(T.p3 + 0.02, T.p3 + 0.9, -45, 0.3);
+voz("w7", T.w7, 0.5);   // (r1) +1,5 dB: es un llamado voz("o8", T.o8); voz("w9", T.w9);
 voz("w10", T.w10, 0.5);   // el remate: +1,5 dB
 s("bgm/pizzicato.wav", T.p3l + 0.05, 0, { desde: 5.0, dur: r2(P1 - T.p3l - 0.05), fi: 0.15, fin: 0.1, techo: -42 });
-s("sfx/click-soft.mp3", T.p3l + 0.12, 0, { techo: -46 }); s("sfx/click-soft.mp3", T.p3l + 0.26, 0, { techo: -47 });   // marca
-vibra(T.vibW, 0.5, -39);
-whoosh(T.p3i - 0.04, -47); vibra(T.p3i + 0.05, 0.4, -40);
-voz("w11", T.w11);
+s("sfx/click-soft.mp3", T.p3l + 0.02, 0, { techo: -46 });   // marca
+tono(T.tonoW, -40);   // (r1) el tono de la llamada saliente
+vibra(T.vibW, 0.5, -35);
+whoosh(T.p3i - 0.04, -47); vibra(T.p3i + 0.05, 0.4, -35);
+voz("w11", T.w11, -0.5);
 toque(T.corta, -39);
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -39 });
 s("sfx/stinger.wav", P1 + 0.03, 0, { techo: -31, dur: 0.6, fin: 0.25 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.06 + LEN.nar + 0.45)]);
 s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -40, sinDuck: true });
-for (const d of [0.1, 0.28, 1.12, 1.3]) pop(P1 + d + 0.02, -44);
+for (const d of [0.1, 0.28, MAS, MAS + 0.18]) pop(P1 + d + 0.02, -44);   // (r1) los pops de "más tarde…" con las letras
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
 s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(T.c - P2 + 0.05), fi: 0.4, fin: 0.1, techo: -38 });
@@ -397,9 +402,10 @@ calle(P2, T.q3, -50); calle(T.q3t, DUR, -50);
 s("sfx/k-metal-click.wav", P2 + 0.02, 0, { techo: -46 });
 voz("m1", T.m1b);
 s("sfx/glitch-1.mp3", T.pasb + 0.05, 0, { desde: 0.2, techo: -46, dur: 0.2, fin: 0.06 });
-voz("o13", T.o13);
-whoosh(T.q1f - 0.04, -47); s("sfx/bsb-foto.wav", T.foto - 0.04, 0, { techo: -38 });
+voz("o13", T.o13, -0.5);
+whoosh(T.q1f - 0.04, -47); s("sfx/bsb-foto.wav", T.foto - 0.04, 0, { techo: -42 });
 whoosh(T.q1t - 0.04, -46); pop(T.cargaFoto, -45); pop(T.rotQ1, -46);
+s("sfx/elevador.wav", T.q1t + 0.3, 0, { desde: 1.0, dur: 1.2, fi: 0.1, fin: 0.3, techo: -45, lp: 2000 });   // (r1) "bajá el auto": el elevador baja fuera de cuadro
 toque(T.envia - 0.02, -40); ding(T.enviado, -41);
 // Q2 · 10:00: Graciela, "Pasá, Graciela.", su auto sube al elevador
 whoosh(T.q2 - 0.04, -46); pop(T.grb - 0.02, -44);
@@ -410,16 +416,18 @@ s("sfx/bsb-murmullo.wav", T.q3 - 0.05, 0, { desde: 3.0, dur: r2(T.q3t - T.q3 + 0
 noti(T.notiW, -40);
 whoosh(T.q3i - 0.04, -47);
 toque(T.aprueba - 0.02, -40); ding(T.aprobado, -41);
-voz("w15", T.w15, 1.5);   // el susurro: +2,5 dB (sale más bajo)
+voz("w15", T.w15, -0.5);   // (r1) el susurro, más bajo que el diálogo
 whoosh(T.q3t - 0.04, -46); ding(T.dingT, -40);
 s("sfx/k-plastico.wav", T.panel - 0.03, 0, { techo: -46 });
 for (const d of [0.1, 0.25, 0.4]) tic(T.panel + d, -46);
 ding(T.rotQ3 + 0.05, -42);
 // Q4 · 18:10: "¿Y las pastillas?…", Óscar gira la tablet, el inserto, "¡Viste!…", "Y ahora queda con hora."
+whoosh(T.q4 - 0.04, -46); for (const d of [0.05, 0.17, 0.29]) tic(T.q4 + d, -46);   // (r1) el salto a las 18:10
 voz("w16", T.w16);
 s("sfx/k-plastico.wav", T.q4o + 0.25, 0, { techo: -45 });
-voz("o17", T.o17);
+voz("o17", T.o17, -0.5);
 whoosh(T.q4i - 0.04, -48);
+s("sfx/k-cloth_2.wav", T.w18 - 0.1, 0, { techo: -44 });   // el puño arriba
 voz("w18", T.w18); voz("o19", T.o19);
 s("sfx/k-cloth_1.wav", T.o19 + 0.2, 0, { techo: -46 });
 // C · Óscar a cámara: pop en APROBADO, la línea chica
@@ -432,7 +440,7 @@ for (const t of [T.m1, T.o2, T.m3, T.w4, T.o5, T.m6, T.w7, T.w7 + CORTE.w7, T.o8
 // duck de la cama (~-7 dB) mientras habla alguien
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a < 0.4 ? -1 : a, b, 0.5])]; }
 // en los tramos SIN voz la cama baja (HUECO_K): los huecos quedan ≤ -31 LUFS con los efectos adelante
-const HUECO_K = Number(process.env.HUECO_K ?? 0.42);
+const HUECO_K = Number(process.env.HUECO_K ?? 0.3);   // (r1) 0,42 → 0,3: los huecos no quedan en pozo
 {
   const V = VOZ.slice().sort((a, b) => a[0] - b[0]); const libres = []; let c = 0;
   for (const [a0, b0] of V) { const a = a0 + 0.2, b = b0 - 0.25; if (a > c + 0.25) libres.push([c, a]); c = Math.max(c, b); } if (DUR > c + 0.25) libres.push([c, DUR]);

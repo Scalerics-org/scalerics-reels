@@ -23,8 +23,9 @@ pastillas se cambian de a pares (por eso "las pastillas de adelante", el juego d
   "no entraron" ese día.
 - "Te llamé cinco veces.": la cuenta del caso (el inserto del final puede mostrar "Mecánica Óscar (5)" en las perdidas).
 - La boleta del recuerdo ("Correa · $ 5.400") es de otra vez, inventada; no se suma a nada.
-- Panel de la parte 2: Daniel bujes $ 7.900 "Solo lo pedido 10:20"; Sergio correa $ 12.600 "Esperando · 10:35". Inventados.
-  (Constructor: el plan decía 11:15 y 12:05, pero el panel se ve a las 10:42: se pasaron a horas anteriores para que cierre.)
+- Panel de la parte 2 (r1): Graciela (SAF 2290, la que entró a las 10:00) "Filtro de aire $ 1.900 · Solo lo pedido 10:20";
+  Sergio correa $ 12.600 "Enviado 10:35". Inventados. (Antes: Daniel "Bujes", que chocaba con su tren delantero de la parte 1.)
+- "Llamada rechazada" sin sumar perdidas (quedan las 5 de "Te llamé cinco veces").
 - Matrículas SBC 4127 (la de la serie), SDA 6182 (Daniel, la de taller-te-transfiero) y SAF 7713 (Sergio), orden 1.640 y "Mecánica Óscar": inventados.
 
 **Sin marcas.** Ni de autos (hatchback blanco genérico, sin logo), ni de repuestos, ni de chat (WhatsApp se nombra en
