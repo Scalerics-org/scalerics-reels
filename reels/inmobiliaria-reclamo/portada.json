@@ -1,0 +1,14 @@
+{
+ "t": 0.05,
+ "chica": "Jueves, 23:40.",
+ "grande": "¿Vino el sanitario?",
+ "sello": "INMOBILIARIAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio-0.05.png",
+ "nota": "ESTIMACIÓN del guionista: el fondo limpio es el cuadro 0 (la cocina del 3B: Agustina con el celular en alto, la mancha en el techo, la gota y el balde) con cámara propia de portada (VER=portada en tres.js, como inmobiliaria-llave) para que Agustina, la mancha y el balde llenen la mitad de arriba; sin título, chip, burbuja, pastilla ni logo. Alternativa más fuerte si queda bien: P4b (t ~12,2), Agustina bajo el paraguas abierto en la cocina con los tres recipientes. Regenerar como en inmobiliaria-llave: VER=portada LIMPIO=1 SINAUDIO=1 node gen.mjs && FULL=1 flock /tmp/hyperframes.lock node prev.mjs <t> renders/prev/portada && cp ... portada-src/ && SINAUDIO=1 node gen.mjs; después, desde la raíz: flock /tmp/hyperframes.lock node herramientas/portada.mjs inmobiliaria-reclamo"
+}
