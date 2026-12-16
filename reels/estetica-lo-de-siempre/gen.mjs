@@ -39,7 +39,7 @@ T.p3 = r2(T.p2c + 2.2); T.l4 = r2(T.p3 + 0.2); T.mira = T.p3; T.toma = r2(T.p3 +
 // colorada + la nota de voz "Lore, ¿esto era lo de siempre?" · el aviso tardío de Vale · P4r primer plano de Lorena: pausa,
 // "Gracias, Vale." · el rótulo de la plata (de a una línea)
 T.p4 = r2(T.rot30 + 0.6); T.vibraF = r2(T.p4 + 0.08);
-T.p4i = r2(T.p4 + 0.3); /* (r2) menos aire antes del inserto */ T.foto = r2(T.p4i); T.c5 = r2(T.p4i + 0.2);
+T.p4i = r2(T.p4); /* (r3) sin el plano de 0,3 s: directo al chat */ T.foto = r2(T.p4i); T.c5 = r2(T.p4i + 0.2);
 T.chatV = r2(T.c5 + LEN.c5 + 0.15);
 T.p4r = r2(T.chatV + 0.95); T.l6 = r2(T.p4r + 0.45);
 T.rp1 = r2(T.l6 + LEN.l6 + 0.1); T.rp2 = r2(T.rp1 + 0.5);
@@ -60,7 +60,7 @@ T.q2 = r2(T.l11 + LEN.l11 + 0.25); T.rotCual = r2(T.q2 + 0.25);
 // Q3 · inserto de la tablet: la sesión de hoy se escribe sola → "Guardar" → ✓ · Q3c el celular del sábado: la selfie
 // pareja + "Divina. Reservame para el mes que viene." → "Reservado ✓"
 T.q3 = r2(T.q2 + 1.95); T.escribe = [r2(T.q3 + 0.08), r2(T.q3 + 0.6)]; T.guarda = r2(T.q3 + 0.72); T.guardado = r2(T.guarda + 0.15);
-T.q3c = r2(T.guardado + 0.32); T.foto2 = r2(T.q3c); T.c12 = r2(T.q3c + 0.15); T.zoomSelfie = r2(T.q3c + 1.1); T.reserva = r2(T.c12 + LEN.c12 + 0.4);   // (r1) push-in a la selfie a mitad de la nota
+T.q3c = r2(T.guardado + 0.32); T.foto2 = r2(T.q3c); T.c12 = r2(T.q3c + 0.15); T.zoomSelfie = r2(T.q3c + 1.1); T.reserva = r2(T.c12 + LEN.c12 + 0.55);   // (r1) push-in a la selfie a mitad de la nota
 // Q4 · jueves siguiente 9:00, el MISMO plano de P5: "Lorena, lo de siempre." (el mismo audio) · Q4i inserto: el panel del
 // día con la ficha de Graciela · "Sin vapor. ¿Y los nietos?" · Q4b el plano de dos: "¡Ay! Te cuento."
 T.q4 = r2(T.reserva + 0.65); T.g7b = r2(T.q4 + 0.1);
@@ -69,7 +69,7 @@ T.q4b = r2(T.l13 + LEN.l13 + 0.1); T.g14 = r2(T.q4b + 0.08);
 // C · Lorena a cámara en la recepción: "Comentá FICHA…" · la tarjeta desde el corte · la línea chica el último tramo
 T.l15 = r2(T.g14 + LEN.g14 + 0.22); T.c = r2(T.l15 - 0.02); T.palabra = r2(T.l15 + 0.45);   // (r2) "Comentá" arranca con el corte al cierre (no sobre el plano de Graciela); la tarjeta ~3,2 s
 const DUR = Math.ceil((Math.ceil((T.l15 + LEN.l15 + 0.45) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
-T.cierre = r2(DUR - 2.2);
+T.cierre = r2(T.c + 0.12);   // (r3) la línea chica entra con la tarjeta
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -192,7 +192,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
           <circle class="bu" cx="330" cy="1500" r="34" fill="none" stroke="${CR}" stroke-width="10"/>
           <circle class="bu" cx="1160" cy="1560" r="26" fill="none" stroke="${CR}" stroke-width="9"/>
           <circle class="bu" cx="420" cy="1620" r="18" fill="none" stroke="${NAVY}" stroke-width="8"/>
-          <circle class="bu" cx="1150" cy="1400" r="40" fill="none" stroke="${NAVY}" stroke-width="10"/>
+          <circle class="bu" cx="1150" cy="1640" r="40" fill="none" stroke="${NAVY}" stroke-width="10"/>
           <circle class="bu" cx="500" cy="1960" r="22" fill="none" stroke="${CR}" stroke-width="8"/>
           <circle class="bu" cx="560" cy="560" r="30" fill="none" stroke="${CR}" stroke-width="9"/>
         </g>
@@ -223,7 +223,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 100px; right: 100px; top: 1000px; padding: 14px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 100%; }
+    P .caja { position: absolute; left: 100px; right: 100px; top: 1050px; padding: 14px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 100%; }
     P .a { font: 800 88px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 150px/1.08 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 26px; margin-top: 6px; }
@@ -241,7 +241,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 70px; right: 70px; top: 1600px; padding: 14px 22px 18px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 70px; right: 70px; top: 1660px; padding: 14px 22px 18px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 40px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; white-space: nowrap; }
     P .b { margin-top: 8px; font: 800 62px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">La ficha de cada clienta, sesión por sesión</div><div class="b">scalerics.com</div></div>`,
@@ -299,7 +299,7 @@ pop(T.rot30 + 0.02, -34);
 // silencio; primer plano (tic); "Gracias, Vale."; el rótulo de la plata (pop por línea)
 s("sfx/whoosh.mp3", T.p4 - 0.04, 0, { techo: -36 }); tic(T.p4 + 0.04, -38, 0);
 vibra(T.vibraF, -33);
-whoosh(T.p4i - 0.04, -37); noti(T.foto + 0.02, -34);
+noti(T.foto + 0.06, -35);   // (r3) sin whoosh: el corte al chat es directo
 voz("c5", T.c5, -1, { tel: true });
 vibra(T.chatV - 0.02, -32); pop(T.chatV + 0.02, -33);
 tic(T.p4r - 0.02, -40, 2);
@@ -354,6 +354,8 @@ pop(T.cierre + 0.05, -32);
 for (const x of S) { const [f, , , o] = x; if (f.startsWith("bgm/")) o.musica = true; }
 // la música: duck debajo de cada voz (~0,35) para que la voz quede ≥ 6 LU arriba
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => a >= x[1] - 0.5 && b <= x[1] + x[3].dur + 0.5).map(([a, b]) => [a, b, 0.35])]; }
+// (r3) la cama casi muda en la cola de "Divina. Reservame…" (la ventana de 400 ms agarraba la cola de la voz con la música)
+for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck && T.c12 > x[1] && T.c12 < x[1] + x[3].dur) x[3].duck.push([r2(T.c12 + LEN.c12 - 0.5), r2(T.c12 + LEN.c12 + 1.0), 0.75]);
 // la música baja alrededor de cada toque y ding que vende (que se oigan)
 const VENDE = [T.resp, T.alerta, T.guardado, T.reserva, T.tipea[0], T.tipea[0] + 0.4];
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) x[3].duck = [...x[3].duck, ...VENDE.filter((v) => v > x[1] && v < x[1] + x[3].dur).map((v) => [r2(v - 0.35), r2(v + 0.7), 0.65])];

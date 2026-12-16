@@ -405,6 +405,7 @@ const lorena = crearPersonaje({ ...ELENCO.lorena, franja: MARCA.navy2, dedos: tr
 const CFG_VALEP = { ...ELENCO.vale, camisa: MARCA.g, franja: null, mangas: "cortas", pantalon: MARCA.navy2, lentes: MARCA.navy, zapatos: MARCA.navy3 };   // (r2) chancletas navy (no dos bloques blancos)
 const valeP = crearPersonaje({ ...CFG_VALEP, dedos: true, parpadeoCada: 999 });
 const carolina = crearPersonaje({ ...ELENCO.carolina, cuello: null, dedos: true, parpadeoCada: 999, parpadeosExtra: [1.6, r2(P2 + 1.2)] });
+const GRA_AROS = [];   // (r3) los aros de los lentes de Graciela: a 3/4 se esconde el de atrás
 const graciela = crearPersonaje({ ...ELENCO.clienta, aros: null, labiosPegados: true, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p5 + 0.9)] });
 // (r2) sin las patillas de los lentes de Graciela: a 3/4 la de atrás se veía por dentro del aro, hasta la pupila
 graciela.cabeza.children.forEach((o) => { if (o.isMesh && Math.abs(o.scale.y - 0.26) < 1e-6 && Math.abs(o.scale.x - 0.01) < 1e-6) o.visible = false; });
@@ -413,6 +414,7 @@ graciela.cabeza.children.forEach((o) => { if (o.isMesh && Math.abs(o.scale.y - 0
 {
   const aros = graciela.cabeza.children.filter((o) => o.isMesh && o.geometry.type === "TorusGeometry" && Math.abs(o.geometry.parameters.radius - 0.088) < 1e-6);
   graciela.cabeza.children.forEach((o) => { if (o.isMesh && Math.abs(o.scale.y - 0.07) < 1e-6 && Math.abs(o.scale.x - 0.011) < 1e-6) o.visible = false; });
+  GRA_AROS.push(...aros);
   for (const a of aros) { a.scale.setScalar(0.68); a.position.y += 0.035; a.position.z += 0.004; }   // (r2) más chicos y pegados a la cara
   if (aros.length === 2) {
     const [p0, p1] = aros.map((a) => a.position.clone()); const dx = Math.abs(p1.x - p0.x) - 2 * 0.088 * 0.68;
@@ -897,7 +899,7 @@ const P3C = (k) => [lerp(-0.1, -0.02, k), 1.45, lerp(1.4, 1.2, k), 0.4, 1.0, -1.
 const PLAYAC = (k, a = 0) => [lerp(30.5, 30.38, k) + a, lerp(1.1, 1.06, k), lerp(3.6, 3.2, k), 30.05, 0.7, -0.4, 44];
 const RECC = (k) => [lerp(0.05, 0.02, k), lerp(1.4, 1.38, k), lerp(0.75, 0.95, k), -0.02, 1.0, 3.65, 46];
 const LORR = (k) => [0.0, 1.25, lerp(1.5, 1.6, k), -0.02, 1.02, 3.65, 44];   // primer plano de Lorena (P4r)
-const COST = (k) => [lerp(-1.6, -1.55, k), 1.5, lerp(1.7, 1.78, k), 0.3, 1.02, 3.15, lerp(60, 57, k)];   // (r1) más de frente: las dos caras enteras   // el mostrador de costado: Graciela y Lorena
+const COST = (k) => [lerp(-1.75, -1.7, k), 1.52, lerp(1.6, 1.66, k), 0.28, 1.0, 3.15, lerp(68, 66, k)];   // (r3) más abierto: las dos cabezas y la tablet enteras   // (r1) más de frente: las dos caras enteras   // el mostrador de costado: Graciela y Lorena
 const TABC = () => { const p = TAB_C.position; return [p.x + 0.06, p.y + 0.62, p.z + 1.05, p.x, p.y + 0.12, p.z, 40]; };
 const PLANOS = [
   ["P1", 0, [[0, ...P1C(0)], [T.p2, ...P1C(1)]]],
@@ -1005,10 +1007,10 @@ function poseLorena(t) {
   }
   // C · a cámara, con la tablet de la ficha al costado
   p = poseEn(t, [
-    [0, { x: REC_L.x, z: REC_L.z, giro: Math.PI, inclina: 0.02, ...aC(0, 0.05), ...SONRIE, cejas: { alto: 0.25, ang: 0.0, asim: 0 }, ...BRAZOS.apoyado, manoI: [0.26, -0.2, 0.06], codoI: [0.9, -0.5, 0], manoD: [-0.36, 0.5, 0.42], codoD: [-0.9, -0.6, 0] }],
-    [T.l15 + 0.4, { ...aC(0, 0.06), ...SONRIE, ojos: { x: 0, y: -0.05, abiertos: 0.95, feliz: 0.4 }, cejas: { alto: 0.25, ang: 0.0, asim: 0 } }, 0.3],
+    [0, { x: REC_L.x, z: REC_L.z, giro: Math.PI, inclina: 0.02, ...aC(0, 0.05), ...SONRIE, ojos: { abiertos: 0.95, feliz: 0.55 }, boca: { sonrisa: 1.0, abierta: 0, ancho: 1.15 }, cejas: { alto: 0.18, ang: -0.04, asim: 0 }, ...BRAZOS.apoyado, manoI: [0.26, -0.2, 0.06], codoI: [0.9, -0.5, 0], manoD: [-0.36, 0.5, 0.42], codoD: [-0.9, -0.6, 0] }],
+    [T.l15 + 0.4, { ...aC(0, 0.06), ...SONRIE, ojos: { x: 0, y: -0.05, abiertos: 0.95, feliz: 0.55 }, boca: { sonrisa: 1.0, abierta: 0, ancho: 1.15 }, cejas: { alto: 0.18, ang: -0.04, asim: 0 } }, 0.3],   // (r3) sonrisa desde el arranque
   ]);
-  bocaVoz(p, t, T.l15, ENV.l15, 0.6);
+  bocaVoz(p, t, T.l15, ENV.l15, 0.42);   // (r3) boca menos abierta: que no tape la sonrisa
   return p;
 }
 // Vale en la reposera: P2 con el celular (contesta); Q2 dormida, el sombrero sobre la cara
@@ -1089,6 +1091,8 @@ function ponerObjetos(t) {
   tablet.visible = q && t < T.c;
   TAB_L.visible = lorena.raiz.visible && t >= T.c;
   if (TAB_L.visible) { enMano(TAB_L, lorena, "D", 0.12); TAB_L.position.x += 0.1; TAB_L.position.y -= 0.02; TAB_L.lookAt(camera.position); TAB_L.scale.setScalar(1.75); }
+  // (r3) a 3/4 el aro de atrás de los lentes de Graciela flotaba fuera de la silueta: se esconde el más lejano a la cámara
+  if (GRA_AROS.length === 2 && graciela.raiz.visible) { graciela.raiz.updateMatrixWorld(true); const d = GRA_AROS.map((a) => a.getWorldPosition(_b).distanceTo(camera.position)); GRA_AROS.forEach((a, i) => { a.visible = Math.abs(d[0] - d[1]) < 0.06 || d[i] <= Math.min(...d); }); }
   const on = enGab(t);
   guantes(on); for (const r of PUNOS) r.visible = on;
 }
