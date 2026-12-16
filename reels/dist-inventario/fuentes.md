@@ -45,3 +45,17 @@ acá autor, sitio y licencia; nunca sintetizado.
 Cartel: toma reusada de narrador ("Un sistema más tarde.", Gemini Rasalgethi, de `reels/ya-lo-cargo`, también en
 `reels/dist-pediste/assets/voice/nar.wav`).
 Voces: Gemini TTS (Algenib, Fenrir, Schedar, Algieba).
+
+## Sonido (constructor, 16-12)
+- `sfx/bsb-cortina.wav` (la persiana que sube en Q5; tramo 5,0-6,35 s): "Manual roller shutter, opening out #1" (#2470),
+  BigSoundBank, CC0 1.0, https://bigsoundbank.com/manual-roller-shutter-opening-out-1-s2470.html (de `reels/taller-el-lunes`).
+- `sfx/bsb-cinta.wav` (el cúter en la cinta de la caja de galletitas): "Adhesive tape #2" (#0298), BigSoundBank, CC0 1.0
+  (de `reels/dist-armado` / `corralon-camion`, crédito completo allí).
+- `sfx/bsb-fibron.wav` (la lapicera que anota y los tachones; recortes cortos, pasaaltos): "Whiteboard marker" (#0807),
+  BigSoundBank, CC0 1.0, https://bigsoundbank.com/whiteboard-marker-s0807.html (de `reels/dist-descuento`).
+- `sfx/reloj.wav` (el tic del reloj de noche, P4): "Clock ticking", Mortifreshman, Freesound
+  (https://freesound.org/people/Mortifreshman/sounds/237210/), CC0 1.0 (de `reels/anotamelo`).
+- `sfx/k-bolsa-m.wav` (las solapas de la caja): "impactSoft_medium_001", Kenney (kenney.nl), CC0 1.0 (de `reels/corralon-camion`).
+- `sfx/k-plastico.wav` (los paquetes de galletitas), `k-tick-1`, `k-cloth_1`, `k-page-turn`, `papel.wav`, `pop`, `whoosh*`,
+  `cero.mp3`, `click-soft`, `notification`, `vibra`, `glitch-1`, `stinger`, `calle-tramo` (ambiente de la nave con pasabajos):
+  los mismos de `reels/dist-pediste` (créditos allí). Ningún sonido sintetizado.

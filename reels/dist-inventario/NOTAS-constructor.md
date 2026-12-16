@@ -1,0 +1,94 @@
+# dist-inventario · notas del constructor (16-12)
+
+Proyecto con la forma de dist-pediste: todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/*.html, index.html,
+assets/audio/mezcla.wav). La escena 3D entera está en `assets/tres.js`: de dist-pediste quedan las utilidades, la oficina
+vidriada (calendario DICIEMBRE 30, reloj 11:40, monitor más grande 1,0 × 0,7), el descanso y la escalera, el depósito
+(paredes, portón del muelle), las tarjetas pegadas a la cámara, la pantalla partida y los insertos. Lo nuevo: la persiana
+de lamas (InstancedMesh) en el portón con el cartel "CERRADO POR INVENTARIO" (cartón, letra a mano), el corcho con el
+volante "CENA DE FIN DE AÑO · HOY 21:00" (se despega y cae a las 21:00), el reloj de pared grande (salta 7:00 → 9:00 →
+14:00 → 19:30 → 21:00 → 22:40 → 23:50; 7:00 y 12:00 en la parte 2), cuatro filas de racks con las banderas PASILLO A/B/C,
+el pallet de 38 cajas de galletitas (6 capas de 6 + 2 arriba, dos corridas, film hasta la mitad, etiqueta verde "38 ✓" en
+la parte 2), las tablas de broche con las planillas (Nico 38, Darío 41, la de Rubén con 38 41 39 43 tachados que se van
+tachando en P3b), la caja de planillas "PASAR A LA PLANILLA · ENERO", la caja de galletitas que se abre (cinta, solapas,
+paquetes), el puño con el cúter, los paquetes en las manos, el haz verde del escaneo, el estudio del contador (x = 100) y
+el contador. `assets/personajes.js`: se sumó `ELENCO.contador` (pelo gris oscuro, lentes navy, camisa crema, corbata navy,
+chaleco navy2). Equipo de fondo: Javi, Leo, Mica y Seba del elenco (sin nombre ni línea).
+
+## Comandos (desde reels/dist-inventario)
+```
+TOMAS="a b" bash partes/reintentar.sh       # tomas Gemini (partes/lineas.tsv); LINEAS=partes/tmp/l2.tsv TOMAS="c d" para las extra
+bash partes/medir-tomas.sh                  # recorta silencios a partes/rec/ y mide UNA vez (partes/rec/medidas.tsv)
+bash partes/procesar.sh                     # assets/voice/ (tomas elegidas, atempo, silencios internos)
+node gen.mjs                                # todo; SINAUDIO=1 no rehace la mezcla; MEDIR=1 stems; LIMPIO=1 sin capa plana ni globos
+python3 medir.py                            # voz contra resto por tramos de 0,5 s (después de MEDIR=1 node gen.mjs)
+python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav
+./snap.sh "t1,t2,…" nombre && bash hojas.sh renders/snap/nombre           # snapshots con el candado
+flock /tmp/hyperframes.lock node prev.mjs "t1,t2" renders/prev/x          # solo la capa 3D ("t|cam" para probar cámaras)
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/dist-inventario.mp4
+bash paso10.sh                              # paso 10 → renders/dist-inventario-final.mp4
+```
+Portada: `portada-src/fondo-limpio.png` ya está (P2r, 7,3 s, LIMPIO=1); `portada.json` con t 7,3. Falta correr
+`node herramientas/portada.mjs dist-inventario` desde la raíz (con el candado; necesita el mp4).
+
+## Voces (elegidas por el "oyó:" de partes/rec/medidas.tsv, medidas una sola vez; no escuchadas)
+Rubén Algenib · Nico Fenrir · Darío Schedar · contador Algieba (filtro de teléfono) · cartel: narrador reusado ×1,25.
+42 tomas medidas (a/b de todas; c/d de 01, 05, 13; e/f de 05 con otro tono).
+- r1 01-c ×1,1 "cada uno su planilla y a las 9 la cena" (a: "la Sedena", b: "plan Isa")
+- n2 02-a "treinta y ocho" (el MISMO archivo en P2 y Q2) · d3 03-a "cuarenta y 1"
+- r4 04-a ×1,05 "el mismo palet" · **r5 05-a "recuente"** (DUDOSO: las seis tomas dan "recuente/recuerden/frecuente"; elegí
+  la más cercana; escucharla: que se oiga la ene final)
+- c6 06-b ×1,08 "Rubén y el inventario" (el MISMO en P4 y Q4) · r7 07-b "tengo 4 elegí uno" (0,5 s entre las frases)
+- n8 08-a "jefe y la cena" (b decía "la china") · r9 09-a ×1,12 "abrí una de galletitas total nadie sabe Cuántas hay"
+- r10 10-a ×1,05 · d11 11-b "re contamos" (a decía "contamos de contamos") · r12 12-b ×1,05 "no coincide"
+- r13 13-c ×1,05 "tres es así recuenten" (silencio interno −0,4 s; a/b/d: "Tris/Chris/gris") · r14 14-a ×1,05 (−0,2 s)
+- n15 15-b ×1,05 · r16 16-a ×1,12 · r17 17-a ×1,26 "Comenta inventario y te mando cómo funciona para tu distribuidora"
+
+## Duración y planos
+**48,0 s** (tope duro del plan). Parte 1 0-22,87 · cartel 22,87-24,49 · parte 2 24,49-44,64 · cierre 44,64-48,0 (3,36 s;
+"Comentá INVENTARIO" 44,92; línea chica 46,55). Parte 2 + cierre = 23,5 s (49 %; 52 % con el cartel).
+P1 0 (r1 0,15; las dos hojas que reparte 0,55 / 1,25) · P1c 2,41 corcho/volante · P2 3,25 pallet (n2 3,53, d3 4,77) · P2i
+5,85 las dos tablas · P2r 6,65 Rubén con las dos tablas (r4 6,75, asienten 7,96, r5 8,30) · P3 9,54 reloj + corcho (saltos
+9,76 / 9,98 / 10,20, el volante cae; rótulo $ 54.000 9,89-11,34) · P3b 10,62 la planilla se tacha · P4 11,34 22:40, vibra,
+"Contador" (c6 11,72) · P4t 13,06 inserto de la planilla tachada (la pausa) · P4r 13,88 (r7 13,94) · P5 16,41 23:50 (n8
+16,61) · P5b 18,12 el cúter (corta 18,24) · P5c 18,78 (r9 18,84) · P5d 20,30 Darío come arriba del pallet, rótulo 38
+planillas 20,45, stinger 22,09 · cartel 22,87 · Q1 24,49 mismo encuadre (r10 24,64, rótulo stock 25,81) · Q1g 26,15 los
+pasillos A/B/C · Q2 27,07 escaneo (n2b 27,45) · Q2i 28,31 "Coincide" · Q2d 29,11 (d11) · Q2r 30,26 (r12) · Q3 31,81 (r13)
+· Q3b 34,32 monitor (tildes 34,40/56/72, 0 34,88, cerrado 35,02, Mandar 35,32, Enviado 35,44, rótulo) · Q4 35,82 partida
+(c6b 35,94, recibido 36,94, r14 37,62) · Q5 39,78 la persiana sube, Nico (n15 40,03) · Q5b 41,61 (r16) · Q5p 42,52 pallet
+"38 ✓" + "Horas extra: $ 0 · Abrimos 12:00" · C 44,64.
+Cambio de puesta respecto del plan: Q5 y el cierre no van en la baranda sino en el encuadre del cuadro 0 (tercera vez:
+la persiana sube con la luz del mediodía, Nico de 3/4 a la derecha de Rubén); desde el depósito la baranda quedaba con
+los dos de espaldas y chicos. El rótulo "Horas extra" va en Q5p (no hay inserto de celular en Q5).
+
+## Mezcla
+mezcla.wav −14,1 LUFS, pico −1,9 dBFS. medir.py: voz-resto mínimo +8,6 LU (mediana +25,0); medir-sfx.py: tramos sin voz
+≤ −31,2 LUFS. Cama pizzicato que baja de noche y casi se va en la pausa antes de "Tengo cuatro." y antes de "Abrí una de
+galletitas." (no se corta seca); reloj (tic) de noche; stinger al final de la parte 1. SFX nuevos anotados en fuentes.md
+(persiana, cinta, lapicera, reloj, solapas). `check`: 0 errores (warnings de siempre: dead_stretch del canvas, ReadPixels).
+
+## Pasadas propias
+- Armado (renders/prev/a-h, solo 3D): P1 con Rubén chico y el cartel tapado por la burbuja → Rubén más cerca de la
+  persiana, equipo en ronda, cámara más baja, cartel más arriba en la persiana; corcho centrado en el volante; P2 con
+  Nico y Darío de nuca → de 3/4 a cámara, lapicera del lado del pallet; "PASILLO B" que no entraba en la bandera
+  (ajustar); las tablas del inserto pisadas por la caja corrida → más adelante; paquetes que asomaban por las solapas →
+  parados; P4 celular chico y P4t con el brazo cruzando la planilla → inserto sin cuerpo con la mano en el borde; P4r cara
+  cortada → más atrás; P5 personajes cortados → más abierto; P5d Darío tapado por la burbuja → otro ángulo (Darío arriba a
+  la izquierda, Rubén abajo a la derecha); Q1g grúa que mostraba un solo pasillo → plano alto de frente a A/B/C; "Coincide"
+  que se salía; Q2r celular sobre la boca; Q3 monitor cortado (cuatro cámaras probadas); Q4 contador tapado por su burbuja
+  y su monitor detrás de la cabeza; Q5 en la baranda reemplazado; cierre con la tarjeta sobre la boca → cara más arriba.
+- Pasada 1 (renders/snap/p1, cada 0,5 s): ajustes de P4/P4r (más lejos), P5b (cámara baja al costado, cúter ×1,6), P5d,
+  Q1g (franja vacía abajo), Q2d/Q2r (burbujas sobre la cabeza), Q3, Q4 (cámaras de las dos mitades), Q5, C.
+- Pasada 2 (renders/snap/p3, cada 0,5 s desde 0,25): burbujas de Nico y Darío que se pisaban en P2 (4,75) → la de Nico
+  termina antes; pulgar de la mano del inserto sobre el 38 → más abajo; parpadeo del contador en Q4 sacado; Q2 recentrado
+  (Nico entero); rótulo del stock abajo y también en Q1 (≥ 1,2 s).
+- Pasada 3 (renders/snap/p4, cada 0,5 s, + renders/snap/p5 de las zonas tocadas): sin cortes ni pisados nuevos.
+
+## Dudoso / para los revisores
+- r5 "Recuenten." (ver arriba). Nadie escuchó las voces.
+- P5b (18,12-18,78): el cúter se lee pero el plano es abstracto (cartón, puño, cinta).
+- P5d (20,30-22,09): mientras está la burbuja de 3 renglones, Darío arriba del pallet queda medio tapado; se ve comiendo
+  en el último segundo (stinger).
+- Q1g (26,15-27,07): en los pasillos se ven 2-3 personas, no las seis.
+- Q4 abajo: la burbuja de dos renglones de Rubén apoya sobre la coronilla.
+- Q3: el frente del escritorio (navy) ocupa el tercio de abajo.
+- Sin render todavía (lo hace el coordinador).

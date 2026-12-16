@@ -1,5 +1,5 @@
 {
- "t": 6.2,
+ "t": 7.3,
  "chica": "30 de diciembre.",
  "grande": "¿Cuántas hay?",
  "sello": "DISTRIBUIDORAS",
@@ -10,5 +10,5 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "t estimado (P2: Nico y Darío a los dos lados del pallet de galletitas con las tablas, Rubén entre los dos mirando las dos planillas). Afinar con el render y sacar el cuadro limpio (sin título, burbujas, rótulos ni logo) a portada-src/fondo-limpio.png."
+ "nota": "Fondo limpio de P2r (7,3 s: Rubén con las dos tablas \"PASILLO B\" 38 y 41, Nico y Darío atrás): LIMPIO=1 SINAUDIO=1 node gen.mjs; ./snap.sh \"7.3\" port; cp renders/snap/port/frame-*.png portada-src/fondo-limpio.png; SINAUDIO=1 node gen.mjs. Después node herramientas/portada.mjs dist-inventario desde la raíz, con el candado."
 }

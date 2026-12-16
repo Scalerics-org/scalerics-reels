@@ -632,7 +632,7 @@ const cieloE = new THREE.HemisphereLight(0xf3f1ea, 0x7a6a58, 1.8); scene.add(cie
 const ruben = crearPersonaje({ ...ELENCO.ruben, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.r1 + 1.45), r2(T.p2r - 0.3), r2(T.p5 + 0.2), r2(T.q3 + 0.05), r2(T.c + 0.9)] });
 const nico = crearPersonaje({ ...ELENCO.empleado, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.r1 + 0.8), r2(T.p2 + 0.1), r2(T.q2d - 0.5)] });
 const dario = crearPersonaje({ ...ELENCO.dario, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.r1 + 1.9), r2(T.p2 + 0.15), r2(T.p5 + 0.5)] });
-const contador = crearPersonaje({ ...ELENCO.contador, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.r14 + 0.5)] });
+const contador = crearPersonaje({ ...ELENCO.contador, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 const EXTRAS = ["javi", "leo", "mica", "seba"].map((k) => crearPersonaje({ ...ELENCO[k], parpadeoCada: 999, parpadeosExtra: [] }));
 const [javi, leo, mica, seba] = EXTRAS;
 // la gorra de Darío (de dist-armado)
@@ -1057,21 +1057,21 @@ const PLANOS = [
   ["P5", T.p5, [[T.p5, 3.12, Y + 2.05, -3.75, 3.1, Y + 1.0, -8.6, 58], [T.p5b, 3.12, Y + 2.02, -3.95, 3.1, Y + 1.0, -8.6, 58]]],
   ["P5b", T.p5b, [[T.p5b, CAJA_AB0.x - 0.42, Y + 0.62, CAJA_AB0.z + 0.42, CAJA_AB0.x, Y + 0.24, CAJA_AB0.z - 0.02, 44], [T.p5c, CAJA_AB0.x - 0.4, Y + 0.6, CAJA_AB0.z + 0.38, CAJA_AB0.x, Y + 0.24, CAJA_AB0.z - 0.02, 44]]],
   ["P5c", T.p5c, [[T.p5c, 3.6, Y + 1.25, -5.3, 3.95, Y + 1.0, -8.0, 44], [T.p5d, 3.61, Y + 1.25, -5.5, 3.95, Y + 1.0, -8.0, 44]]],
-  ["P5d", T.p5d, [[T.p5d, 2.6, Y + 1.1, -5.4, 3.72, Y + 1.5, -8.4, 56], [P1, 2.66, Y + 1.1, -5.66, 3.72, Y + 1.5, -8.4, 56]]],
+  ["P5d", T.p5d, [[T.p5d, 2.75, Y + 1.15, -5.2, 3.55, Y + 1.55, -8.5, 58], [P1, 2.8, Y + 1.15, -5.45, 3.55, Y + 1.55, -8.5, 58]]],
   // ---- parte 2 ----
   ["Q1", P2, [[P2, ...CAM0], [T.q1g, ...CAM0b]]],
   ["Q1g", T.q1g, [[T.q1g, 3.1, Y + 3.9, -6.6, 3.1, Y + 0.2, -12.2, 72], [T.q2, 3.1, Y + 3.6, -7.0, 3.1, Y + 0.2, -12.2, 72]]],
-  ["Q2", T.q2, [[T.q2, ...CAM_P2b], [T.q2i, ...CAM_P2]]],
+  ["Q2", T.q2, [[T.q2, 2.85, Y + 0.98, -5.0, 2.85, Y + 1.22, -9.3, 56], [T.q2i, 2.85, Y + 0.98, -4.8, 2.85, Y + 1.22, -9.3, 56]]],
   ["Q2i", T.q2i, null],
   ["Q2d", T.q2d, [[T.q2d, 4.75, Y + 1.55, -6.55, 3.95, Y + 1.4, -8.9, 42], [T.q2r, 4.7, Y + 1.55, -6.7, 3.95, Y + 1.4, -8.9, 42]]],
   ["Q2r", T.q2r, [[T.q2r, RQ2.x - 0.25, Y + 1.5, -5.4, RQ2.x, Y + 1.32, RQ2.z, 42], [T.q3, RQ2.x - 0.25, Y + 1.5, -5.6, RQ2.x, Y + 1.32, RQ2.z, 42]]],
-  ["Q3", T.q3, [[T.q3, 0.55, 1.32, 2.3, -0.36, 1.1, -1.35, 48], [T.q3b, 0.54, 1.31, 2.1, -0.36, 1.1, -1.35, 48]]],
+  ["Q3", T.q3, [[T.q3, -0.36, 1.38, 2.8, -0.5, 1.02, -1.3, 42], [T.q3b, -0.36, 1.37, 2.6, -0.5, 1.03, -1.3, 42]]],
   ["Q3b", T.q3b, null],
   ["Q4", T.q4, null],
   ["Q5", T.q5, [[T.q5, 5.6, Y + 1.45, -6.1, 5.95, Y + 1.4, -3.2, 48], [T.q5b, 5.62, Y + 1.45, -5.85, 5.95, Y + 1.4, -3.2, 48]]],
   ["Q5b", T.q5b, [[T.q5b, R1.x - 0.1, Y + 1.55, -6.2, R1.x, Y + 1.45, R1.z, 40], [T.q5p, R1.x - 0.1, Y + 1.56, -6.0, R1.x, Y + 1.46, R1.z, 40]]],
   ["Q5p", T.q5p, [[T.q5p, PG.x + 0.2, Y + 1.05, -6.35, PG.x + 0.1, Y + 0.68, PG.z, 46], [T.c, PG.x + 0.18, Y + 1.04, -6.55, PG.x + 0.1, Y + 0.68, PG.z, 46]]],
-  ["C", T.c, [[T.c, R1.x - 0.05, Y + 1.5, -6.6, R1.x, Y + 1.0, R1.z, 40], [DUR, R1.x - 0.05, Y + 1.5, -6.3, R1.x, Y + 1.02, R1.z, 40]]],
+  ["C", T.c, [[T.c, R1.x - 0.05, Y + 1.58, -5.95, R1.x, Y + 0.95, R1.z, 44], [DUR, R1.x - 0.05, Y + 1.58, -5.75, R1.x, Y + 0.96, R1.z, 44]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
 const LUGAR = { Q3: "ofi", Q3b: "ofi" };
@@ -1134,9 +1134,9 @@ const manoCelN = crearManoCel(ELENCO.empleado.piel, C.g); celN.add(manoCelN);
 const MANO_TAB = new THREE.Group(); TAB_R.add(MANO_TAB); MANO_TAB.visible = false;
 {
   const m = mat(ELENCO.ruben.piel, 0.55);
-  const pal = mesh(new THREE.SphereGeometry(1, 18, 12), m, -TB.W / 2 - 0.01, -0.06, -0.03); pal.scale.set(0.05, 0.06, 0.022); MANO_TAB.add(pal);
-  const pu = mesh(new THREE.CapsuleGeometry(0.011, 0.05, 4, 10), m, -TB.W / 2 + 0.03, -0.04, 0.012); pu.rotation.z = -1.1; MANO_TAB.add(pu);
-  const mg = mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.26, 16), mat(C.navy3, 0.6), -TB.W / 2 - 0.1, -0.16, -0.05); mg.rotation.z = 0.9; MANO_TAB.add(mg);
+  const pal = mesh(new THREE.SphereGeometry(1, 18, 12), m, -TB.W / 2 - 0.01, -0.13, -0.03); pal.scale.set(0.05, 0.06, 0.022); MANO_TAB.add(pal);
+  const pu = mesh(new THREE.CapsuleGeometry(0.011, 0.04, 4, 10), m, -TB.W / 2 + 0.02, -0.135, 0.012); pu.rotation.z = -1.1; MANO_TAB.add(pu);
+  const mg = mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.26, 16), mat(C.navy3, 0.6), -TB.W / 2 - 0.1, -0.23, -0.05); mg.rotation.z = 0.9; MANO_TAB.add(mg);
   MANO_TAB.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
 }
 const CAMS = { mira: (cv) => V3(cv[0], cv[1], cv[2]) };
@@ -1467,7 +1467,7 @@ function renderAt(tIn) {
     }
     if (pa === "P1") dos("r1", ruben, T.r1, CORTE.r1, T.p1c, 1, 0, 400, 1600, 70);
     if (pa === "P1c") fijo("r1b", 540, 330, T.p1c, T.p2, [300, 1920]);
-    if (pa === "P2") { di("n2", nico, T.n2, T.p2i, 1, 0, 250, 1600, 60); di("d3", dario, T.d3, T.p2i, 2, 0, 250, 1600, 60); }
+    if (pa === "P2") { di("n2", nico, T.n2, T.d3 - 0.06, 1, 0, 250, 1600, 60); di("d3", dario, T.d3, T.p2i, 2, 0, 250, 1600, 60); }
     if (pa === "P2r") { di("r4", ruben, T.r4, T.r5 - 0.1, 1, 0, 250, 1600, 60); di("r5", ruben, T.r5, T.p3, 1, 0, 250, 1600, 60); }
     if (pa === "P3" || pa === "P3b") rot("horas", pa === "P3" ? 168 : 300, T.rot54, T.p4);
     if (pa === "P4") { const [hx, hy] = enPantalla(celR.getWorldPosition(new THREE.Vector3())); fijo("c6", 540, 330, T.c6, T.p4t + 0.01, [hx, hy - 250]); }
@@ -1477,7 +1477,7 @@ function renderAt(tIn) {
     if (pa === "P5c") di("r9a", ruben, T.r9, T.p5d, 1, 0, 250, 1600, 60);
     if (pa === "P5d") { di("r9", ruben, T.p5d, T.stinger, 1, 0, 250, 1600, 70, 1); rot("plan38", 1470, T.rot38, P1, 400); }
     if (pa === "Q1") di("r10", ruben, T.r10, T.q1g, 1, 0, 420, 1600, 70);
-    if (pa === "Q1g") rot("stock", 330, T.rotStock, T.q2);
+    if (pa === "Q1g" || pa === "Q1") rot("stock", 1480, T.rotStock, T.q2);
     if (pa === "Q2") di("n2b", nico, T.n2b, T.q2i, 1, 0, 250, 1600, 60);
     if (pa === "Q2d") di("d11", dario, T.d11, T.q2r, 1, 0, 250, 1600, 60);
     if (pa === "Q2r") dos("r12", ruben, T.r12, CORTE.r12, T.q3, 1, 0, 250, 1600, 50);
