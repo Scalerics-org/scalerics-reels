@@ -1254,7 +1254,7 @@ function poseDario(t, pa, cv) {
   }
   if (pa === "P2r") { const pr = pose(DP2.x, Y, DP2.z, -0.38, t); cara(pr, { ...CARA.neutra, ojos: { x: -0.4, y: -0.1, abiertos: 0.97 }, cejas: { alto: 0.5, ang: 0.25 }, boca: { sonrisa: 0.0, abierta: 0, ancho: 0.9 } }); const a = sg(t, T.asiente + 0.06, T.asiente + 0.51); pr.cabeza = { giro: -0.3, asiente: 0.06 + 0.22 * Math.sin(a * Math.PI * 2) * (a < 1 ? 1 : 0), ladea: 0.04 }; return pr; }
   if (pa.startsWith("P5")) {
-    const pr = pose(PG.x + 0.36, Y + PAL_TOP - 0.62, PG.z + 0.32, 0.05, t, { sentado: 1, inclina: 0.1 });   // (final) más a la derecha: la burbuja de Nico no le tapa la cara
+    const pr = pose(PG.x + (pa === "P5" ? 0.36 : 0.22), Y + PAL_TOP - 0.62, PG.z + 0.32, pa === "P5" ? 0.05 : 0.1, t, { sentado: 1, inclina: 0.1 });   // (final) más a la derecha: la burbuja de Nico no le tapa la cara
     cara(pr, { ...CANSADO, ojos: { x: 0, y: -0.1, abiertos: 0.7, tension: 0.2 } }); pr.cabeza = { giro: 0.0, asiente: 0.08, ladea: 0.06 };
     pr.manoI = [0.24, 0.08, 0.3]; pr.codoI = [1, -0.5, -0.2]; pr.manoD = [-0.24, 0.08, 0.3]; pr.codoD = [-1, -0.5, -0.2];
     if (pa === "P5d") { cara(pr, { ...SONRIE(0.6), ojos: { x: 0, y: -0.1, abiertos: 0.85, feliz: 0.25 } }); }

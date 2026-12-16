@@ -193,3 +193,7 @@ LIMPIO = false y VER = "". Verificado con `hyperframes snapshot` cada 0,1 s en 1
   tobillos de Rubén en Q5).
 - Al editar se repitió el bug del comentario que se come el código (la franja del portón quedó detrás de `//` y tres.js no
   cargaba): corregido y vuelto a pasar el detector de código detrás de `//` en gen.mjs y tres.js (0 casos).
+
+## Retoque del coordinador (16-12, sobre revision-arte-final M7)
+Darío vuelve a su posición de r3 (PG.x + 0,22, giro 0,1) en P5c/P5d; el corrimiento de +0,14 m queda solo en P5. Así la
+burbuja "Total, nadie sabe cuántas hay." de P5d ya no le tapa el ojo y el bigote (snapshots en renders/snap/m7). check ok.
