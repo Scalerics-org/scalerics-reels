@@ -131,6 +131,6 @@ arranca con el corte; 0,45 s de cola).
   y la tablet del atril enteras; el aro lejano de los lentes de Graciela se esconde (el más lejos de la cámara).
 - M2 sin el plano de 0,3 s de Lorena con el celular: a 8,66 corte directo al chat de Carolina (sin whoosh).
 - M3 la línea chica entra con la tarjeta (39,29); tarjeta (top 1050) y línea (top 1660) más abajo.
-- B1 la burbuja que pisaba "tarde…" más abajo (cy 1640). B2 sonrisa de Lorena desde el corte (39,17), boca menos abierta.
+- B1 la burbuja que pisaba "tarde…" más abajo (cy 1640). B2 sonrisa de Lorena desde el corte (39,17): ojos felices, cejas relajadas y, en el cierre, labios sin "pegar" (al hablar la sonrisa no se aplana). Render final 997 s.
 - Mezcla: voz-resto ≥ +6 LU salvo 33,0 s (+3,1): la ventana de 400 ms agarra la cola de "Divina…" (ya en -32) y el ding de
   Reservado (33,22); falso positivo. SFX máx -30,9. Render r3: 990 s; paso10 -13,9 LUFS, TP -2,7.

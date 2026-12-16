@@ -1007,8 +1007,8 @@ function poseLorena(t) {
   }
   // C · a cámara, con la tablet de la ficha al costado
   p = poseEn(t, [
-    [0, { x: REC_L.x, z: REC_L.z, giro: Math.PI, inclina: 0.02, ...aC(0, 0.05), ...SONRIE, ojos: { abiertos: 0.95, feliz: 0.55 }, boca: { sonrisa: 1.0, abierta: 0, ancho: 1.15 }, cejas: { alto: 0.18, ang: -0.04, asim: 0 }, ...BRAZOS.apoyado, manoI: [0.26, -0.2, 0.06], codoI: [0.9, -0.5, 0], manoD: [-0.36, 0.5, 0.42], codoD: [-0.9, -0.6, 0] }],
-    [T.l15 + 0.4, { ...aC(0, 0.06), ...SONRIE, ojos: { x: 0, y: -0.05, abiertos: 0.95, feliz: 0.55 }, boca: { sonrisa: 1.0, abierta: 0, ancho: 1.15 }, cejas: { alto: 0.18, ang: -0.04, asim: 0 } }, 0.3],   // (r3) sonrisa desde el arranque
+    [0, { x: REC_L.x, z: REC_L.z, giro: Math.PI, inclina: 0.02, ...aC(0, 0.05), ...SONRIE, ojos: { abiertos: 0.9, feliz: 0.75 }, boca: { sonrisa: 1.0, abierta: 0, ancho: 1.15 }, cejas: { alto: 0.08, ang: -0.12, asim: 0 }, ...BRAZOS.apoyado, manoI: [0.26, -0.2, 0.06], codoI: [0.9, -0.5, 0], manoD: [-0.36, 0.5, 0.42], codoD: [-0.9, -0.6, 0] }],
+    [T.l15 + 0.4, { ...aC(0, 0.06), ...SONRIE, ojos: { x: 0, y: -0.05, abiertos: 0.9, feliz: 0.75 }, boca: { sonrisa: 1.0, abierta: 0, ancho: 1.15 }, cejas: { alto: 0.08, ang: -0.12, asim: 0 } }, 0.3],   // (r3) sonrisa desde el arranque
   ]);
   bocaVoz(p, t, T.l15, ENV.l15, 0.42);   // (r3) boca menos abierta: que no tape la sonrisa
   return p;
@@ -1112,6 +1112,7 @@ function renderAt(tIn) {
   dibujarPantallas(t);
   // ---- personajes ----
   const gab = PL_GAB.includes(pa), rec = PL_REC.includes(pa);
+  lorena.cfg.labiosPegados = t < T.c;   // (r3) en el cierre la sonrisa no se aplana al hablar
   lorena.raiz.visible = gab || rec; lorena.poner({ ...poseLorena(t), t });
   carolina.raiz.visible = gab; carolina.poner({ ...poseCarolina(t), t });
   valeP.raiz.visible = playa; valeP.poner({ ...poseVale(t), t });
