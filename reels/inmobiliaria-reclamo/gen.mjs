@@ -39,22 +39,22 @@ T.a1 = 0.03;
 // P2 · viernes 9:00, la oficina: el inserto del celular de Silvana (el chat de Agustina se hunde); "Diego, ¿vino...?" en
 //      J-cut sobre el inserto; Silvana levanta la vista; Diego: "Mandó presupuesto. Lo tengo acá."; el inserto del PDF
 T.p2 = r2(T.a1 + LEN.a1 + 0.1);
-T.s2 = r2(T.p2 + 0.3); T.p2s = r2(T.s2 + 0.55);
+T.s2 = r2(T.p2 + 0.25); T.p2s = r2(T.s2 + 0.55);
 T.p2d = r2(T.s2 + LEN.s2 + 0.02); T.d3 = r2(T.p2d + 0.1); T.loTengo = r2(T.d3 + pausa("d3", 0.15));
 T.p2di = r2(T.d3 + LEN.d3 + 0.02); T.rotPdf = r2(T.p2di + 0.05);
 // P3 · sábado: la olla al lado del balde (el MISMO audio de Agustina); lunes: la palangana (corte de chip en el plano)
 T.p3 = r2(T.p2di + 1.45); T.a1b = r2(T.p3 + 0.05); T.olla = r2(T.p3 + 0.05);
-T.lunes = r2(T.a1b + LEN.a1 + 0.02); T.palangana = r2(T.lunes + 0.05); T.chat3 = r2(T.lunes + 0.1);
+T.lunes = r2(T.a1b + 1.2); T.palangana = r2(T.lunes + 0.05); T.chat3 = r2(T.lunes + 0.1);   // (r2) a mitad del audio repetido: el lunes se lee
 // P4 · martes 21:00, la oficina de noche: "Agustina, ¿sigue goteando?" / pausa / "No." sobre Silvana / corte en "Ahora"
-T.p4 = r2(T.lunes + 0.55); T.rot5 = r2(T.p4 + 0.1); T.s4 = r2(T.p4 + 0.15);
-T.a5 = r2(T.s4 + LEN.s4 + 0.52); T.ahora = r2(T.a5 + pausa("a5", 0.2) - 0.04); T.p4b = r2(T.ahora - 0.03);
+T.p4 = r2(T.a1b + LEN.a1 + 0.57); T.rot5 = r2(T.p4 + 0.1); T.s4 = r2(T.p4 + 0.15);
+T.a5 = r2(T.s4 + LEN.s4 + 0.45); T.ahora = r2(T.a5 + pausa("a5", 0.2) - 0.04); T.p4b = r2(T.ahora - 0.03);
 // P5 · la grúa baja por el corte del edificio al 2B (el vecino con otro balde); la oficina: don Alberto por el altavoz
 // (r1) "Silvana." entra en J-cut sobre la grúa (vibra y altavoz fuera de cuadro); el corte a la oficina cae en "Me llamó"
-T.p5 = r2(T.a5 + LEN.a5 + 0.38); T.rot2B = r2(T.p5 + 0.2);
-T.vibra = r2(T.p5 + 0.5); T.altavoz = r2(T.p5 + 0.65); T.al6 = r2(T.p5 + 0.75);
+T.p5 = r2(T.a5 + LEN.a5 + 0.3); T.rot2B = r2(T.p5 + 0.2);
+T.vibra = r2(T.p5 + 0.4); T.altavoz = r2(T.p5 + 0.5); T.al6 = r2(T.p5 + 0.6);
 T.meLlamo = r2(T.al6 + pausa("al6", 0.2, 0)); T.queGotera = r2(T.al6 + pausa("al6", 0.35, 1)); T.p5b = r2(T.meLlamo - 0.05);
 T.rotA = r2(T.al6 + LEN.al6 + 0.05);
-const P1 = r2(T.rotA + 1.4);
+const P1 = r2(T.rotA + 1.35);
 const P2 = r2(P1 + Math.max(2.2, LEN.nar - 0.1));   // la cola de "tarde" se pisa con el iris
 // ---- parte 2 ----
 // Q1 · lunes 23:40 (la primera gota): el iris abre sobre el celular de Agustina: el link de reclamos → N.º 128
@@ -62,7 +62,7 @@ T.q1 = P2; T.campo = [0, 1, 2].map((i) => r2(T.q1 + 0.15 + i * 0.22)); T.enviar 
 T.a7 = r2(T.q1 + 1.15);   // (r1) sin el plano de Agustina: "Listo. Ciento veintiocho." sobre el formulario
 // Q2 · martes 9:00, la oficina: el MISMO "Diego, ¿vino el sanitario?" / "Viene el jueves. A las diez." · el monitor
 T.q2 = r2(T.a7 + LEN.a7 + 0.12); T.s2b = r2(T.q2 + 0.12); T.d8 = r2(T.s2b + LEN.s2 + 0.06); T.aLasDiez = r2(T.d8 + pausa("d8", 0.2));
-T.q2i = r2(T.d8 + 0.6); T.asigna = r2(T.q2i + 0.2); T.rotQ2 = r2(T.q2i + 0.05);   // (r1) el monitor entra sobre "…jueves"
+T.q2i = r2(T.d8 + 0.6); T.asigna = T.q2i; T.rotQ2 = r2(T.q2i + 0.05);   // (r1) el monitor entra sobre "…jueves" · (r2) ya con Julio asignado
 // Q3 · martes 12:10, el living de don Alberto: su mano con el celular, el reclamo con la foto y el presupuesto → Aprobar
 T.q3 = r2(T.d8 + LEN.d8 + 0.1); T.tarjAl = r2(T.q3 + 0.05); T.al10 = r2(T.q3 + 0.15); T.aprobado = r2(T.al10 + pausa("al10", 0.2));
 T.toque = r2(T.aprobado - 0.08); T.okAl = r2(T.toque + 0.12);
@@ -75,8 +75,8 @@ T.q5p = r2(T.guarde + 0.42);   // (r1) push-in al paraguas colgado en "paraguas"
 // Q5c · el monitor: "Reclamos abiertos: 0", la fila resuelta y los rótulos verdes (completo ≥ 1,3 s antes del cierre)
 T.q5c = r2(T.a12 + LEN.a12 + 0.12); T.cero = r2(T.q5c + 0.2); T.rotV2 = r2(T.q5c + 0.3);   // (r1) un solo rótulo verde
 // Z · el cierre: Silvana a cámara; la tarjeta "Comentá RECLAMOS" desde "Comentá" (J-cut sobre el monitor)
-T.s13 = r2(T.q5c + 1.1); T.z = r2(T.s13 + 0.3); T.palabra = T.z;
-const DUR = Math.ceil((Math.ceil((T.s13 + LEN.s13 + 0.5) * 30) / 30) * 1e4) / 1e4;   // (r1) ≥ 0,5 s de cola
+T.s13 = r2(T.q5c + 1.1); T.z = r2(T.s13 + 0.6); T.palabra = T.z;   // (r2) el corte y la tarjeta en "RECLAMOS"
+const DUR = Math.ceil((Math.ceil((T.s13 + LEN.s13 + 0.42) * 30) / 30) * 1e4) / 1e4;   // (r1) ≥ 0,5 s de cola
 T.cierre = r2(DUR - 1.5);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -161,7 +161,7 @@ const CHIPS = [
   ["s03-chip", T.p3, T.lunes, "Sábado.", "Reclamo 4"],
   ["s04-chip", T.lunes, T.p4, "Lunes.", "Reclamo 5"],
   ["s05-chip", T.p4, T.p5, "Martes, 21:00.", ""],
-  ["s06-chip", P2, T.q2, "Lunes, 23:40.", ""],
+  ["s06-chip", r2(P2 - 0.3), T.q2, "Lunes, 23:40.", ""],
   ["s07-chip", T.q2, T.q3, "Martes, 9:00.", ""],
   ["s08-chip", T.q3, T.q4, "Martes, 12:10.", ""],
   ["s10-chip", T.q4, T.q5, "Jueves, 10:00.", ""],
@@ -170,8 +170,8 @@ const CHIPS = [
 for (const [id, a, b, txt, pill] of CHIPS) {
   const ini = r2(a), dur = r2(b - a);
   ESC.push([id, ini, dur, "arriba"]);
-  const entra = `tl.fromTo(q(".chip"), { scale: 0.6, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);` +
-    (pill ? `\n      tl.fromTo(q(".pill"), { scale: 0.5, transformOrigin: "100% 50%" }, { scale: 1, duration: 0.22, ease: "back.out(2)", immediateRender: true }, 0.0);` : "");
+  const entra = `tl.fromTo(q(".chip"), { scale: 0.88, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.16, ease: "back.out(1.6)", immediateRender: true }, 0.0);` +
+    (pill ? `\n      tl.fromTo(q(".pill"), { scale: 0.85, transformOrigin: "100% 50%" }, { scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: true }, 0.0);` : "");
   escena(id, dur, {
     css: `${CHIP}${PILL}
     P .chip { top: 96px; } P .pill { top: 96px; }`,
@@ -307,7 +307,7 @@ heladera(T.p4b, T.p5b, -52);
 s("sfx/bsb-lluvia-ventana.wav", T.p4b, 0, { desde: 3, dur: r2(T.p5 - T.p4b + 0.2), fi: 0.06, fin: 0.25, techo: -42 });   // la gota que pega en la tela del paraguas
 gotas(fase(T.p4b), T.p5, -38, 0.7, { lp: 2200 });
 // (r1) el tap seco de cada gota en la tela del paraguas (la gota 3D pega con fase 0,5), después de "llueve"
-for (let t = r2(Math.ceil((T.a5 + LEN.a5 - 0.5) / 0.7) * 0.7 + 0.5); t < T.p5b - 0.1; t = r2(t + 0.7)) s("sfx/gota.wav", t, 0, { techo: -34, dur: 0.3, fin: 0.1, vel: 1.35, hp: 900 });
+for (let t = r2(Math.ceil((T.p4b + 0.2 - 0.5) / 0.7) * 0.7 + 0.5); t < T.p5 + 0.3; t = r2(t + 0.7)) s("sfx/gota.wav", t, 0, { techo: -36, dur: 0.3, fin: 0.1, vel: 1.35, hp: 900 });   // (r2) solo sobre el paraguas
 gotas(fase(T.p5 + 0.2), T.p5b, -38);
 amb(T.p5b, P1);
 // la música: baja antes de la pausa de "No." (no se corta), queda baja en el remate y corta seca en el stinger
@@ -359,7 +359,7 @@ voz("a7", T.a7);
 s("sfx/whoosh-short.mp3", T.q2 - 0.05, 0, { techo: -46 });
 voz("s2", T.s2b);
 voz("d8", T.d8);
-s("sfx/whoosh-short.mp3", T.q2i - 0.05, 0, { techo: -48 }); toque(T.asigna - 0.1, -36); ding(T.asigna + 0.06, -35); pop(T.rotQ2, -38);
+s("sfx/whoosh-short.mp3", T.q2i - 0.05, 0, { techo: -48 }); ding(T.asigna + 0.06, -35); pop(T.rotQ2, -38);
 // Q3 · el living de don Alberto: la tarjeta, "Seis mil ochocientos. Aprobado.", el toque y el ✓
 s("sfx/whoosh-short.mp3", T.q3 - 0.05, 0, { techo: -46 }); noti(T.tarjAl, -36);
 voz("al10", T.al10);
@@ -378,7 +378,7 @@ s("sfx/whoosh.mp3", T.q5c - 0.08, 0, { techo: -42 });
 s("sfx/cero.mp3", T.cero, 0, { techo: -34 }); ding(T.rotV2, -36);
 // Z · el cierre: Silvana a cámara; pop en la tarjeta; la línea chica
 s("sfx/whoosh-short.mp3", T.z - 0.06, 0, { techo: -46 });
-voz("s13", T.s13);
+voz("s13", T.s13); VOZ[VOZ.length - 1][1] = r2(T.s13 + LEN.s13 + 0.1);
 pop(T.palabra + 0.02, -40);
 pop(T.cierre + 0.05, -44);
 // (ronda 3) en la parte 2 los SFX pueden subir hasta su techo (antes la ganancia máxima era 0 dB y quedaban en -32 a -36)

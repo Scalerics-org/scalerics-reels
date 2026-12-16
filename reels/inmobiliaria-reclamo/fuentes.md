@@ -25,7 +25,7 @@ porque el reel lo enseñe como regla.
   otros dos apartamentos se toman con el mismo monto. Uno de ellos es el **2B** (el de abajo).
 - **Parte 2:** reclamo **N.º 128** (lunes 23:40) · asignado el martes 9:00 a Julio para el **jueves 10:00** · presupuesto
   $ 6.800 aprobado el martes 12:10 · resuelto el jueves → **"resuelto en 3 días"** (lunes a jueves) · "Reclamos
-  abiertos: 0" · "Agustina renueva en marzo" (lo que avisa ella en el caso; su contrato vence en marzo).
+  abiertos: 0" (ronda 1: se sacó el rótulo "Agustina renueva en marzo": la parte 1 nunca planteó que se iba).
 
 ## Lo que se dice del producto
 Un sistema a medida de reclamos de mantenimiento para la inmobiliaria: el inquilino carga el reclamo desde un link (con

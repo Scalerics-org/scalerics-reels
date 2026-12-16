@@ -1,38 +1,32 @@
-[sin narrador Orus: el chiste va en burbujas, en la gota que cae y los recipientes que crecen (balde → olla → palangana → paraguas), en la MISMA foto mandada otra vez y en el presupuesto trabado en el celular de Diego; la solución va en la interfaz recreada (formulario de reclamo con foto y número, panel "Reclamos abiertos" con técnico asignado, presupuesto que el propietario aprueba con un toque, seguimiento del reclamo en el celular de la inquilina) · voces por archivo en partes/*.txt, ver plan.md · objetivo ~43,0 s: parte 1 0,0-18,6 · cartel 18,6-20,9 · parte 2 20,9-39,6 · cierre 39,6-43,0 (parte 2 + cierre = 22,1 s, 51 %) · 12 tomas nuevas + cartel reusado, ~62 palabras oídas]
-[parte 1 · el problema · 0,0-18,6 s · "Silvana Propiedades" y el 3B de Pocitos de don Alberto]
-[0,0-3,0 · P1 · cuadro 0: arriba, gigante, "INMOBILIARIAS" y el chip "Jueves, 23:40." · la cocina del 3B de noche: Agustina en pijama con el celular en alto grabando una nota de voz · en el techo, la mancha de humedad; la gota cae en un balde a medio llenar (plic) · pastilla roja apagada "Reclamo 3" · la burbuja de Agustina ya en pantalla, al costado, nunca sobre la cara]
+[sin narrador Orus: el chiste va en burbujas, en la gota que cae y los recipientes que crecen (balde → olla → palangana → paraguas), en la MISMA foto mandada otra vez y en el presupuesto perdido en un chat; la solución va en la interfaz recreada (formulario de reclamo con foto y número, panel "Reclamos abiertos" con técnico asignado, presupuesto que el propietario aprueba con un toque, seguimiento del reclamo en el celular de la inquilina) · voces por archivo en partes/*.txt · lo que quedó en el video (ronda 2): 44,1 s · parte 1 0-19,83 · cartel 19,83-22,03 · parte 2 22,03-40,79 · cierre 40,79-44,1]
+[parte 1 · el problema]
+[0,0 · P1 · INMOBILIARIAS, "Jueves, 23:40.", "Reclamo 3" · la cocina del 3B de noche: Agustina graba la nota de voz mirando la mancha del techo; la gota cae en el balde · globo "Nota de voz" arriba a la derecha]
 AGUSTINA (nota de voz): Silvana, ¿vino el sanitario?
-[3,0-6,8 · P2 · chip "Viernes, 9:00." · la oficina · inserto del celular de Silvana: el chat "Agustina · 3B Pocitos" (con la foto) se hunde debajo de 40 chats ("Propietario 5C", "¿Me pasás el contrato?", "Comprobante", "Visita sábado"…), pastilla "+40" · Silvana levanta la vista]
+[1,99 · "Viernes, 9:00." · el celular de Silvana: el chat de Agustina se hunde debajo de los chats que entran ("+40") · "Diego, ¿vino…?" en J-cut · Silvana se da vuelta hacia Diego]
 SILVANA: Diego, ¿vino el sanitario?
-[Diego, el celular en la mano y el fijo en el hombro, lo da vuelta y se lo muestra · inserto: chat "Julio · sanitario", PDF "Presupuesto · 3B Pocitos · Techo cocina · $ 6.800", lunes 10:12, "Visto"]
+[4,16 · Diego en su escritorio con el celular · 6,11 · inserto: chat "Julio · sanitario" (martes), PDF "Presupuesto · 3B Pocitos · Techo cocina · $ 6.800", mar 10:12, "Visto" · rótulo arriba: "En un chat desde el martes · Don Alberto no lo vio"]
 DIEGO: Mandó presupuesto. Lo tengo acá.
-[rótulo rojo apagado con guía al PDF: "En el celular de Diego desde el lunes · don Alberto no lo vio"]
-[6,8-9,2 · P3 · montaje, la cocina del 3B, dos golpes: chip "Sábado." olla al lado del balde, la mancha más grande, en el chat la MISMA foto otra vez, "Reclamo 4" · chip "Lunes." palangana + balde + olla, la foto por tercera vez, "Reclamo 5" · el MISMO audio de Agustina sobre el primer golpe]
+[7,56 · "Sábado." "Reclamo 4": la olla al lado del balde, el MISMO audio · 8,81 · "Lunes." "Reclamo 5": la palangana, el trapo, el chat con la misma foto tres veces]
 AGUSTINA (nota de voz): Silvana, ¿vino el sanitario?
-[9,2-13,2 · P4 · chip "Martes, 21:00." · la oficina de noche, Silvana sola con el celular en la oreja (la cocina todavía no se ve)]
+[10,04 · "Martes, 21:00." · la oficina de noche, Silvana con el celular en la oreja · rótulo "Reclamos del 3B: 5 en 9 días" · la pausa · "No." sobre Silvana · corte en "Ahora" a la cocina: Agustina cocina bajo el paraguas abierto, la gota pega en la tela]
 SILVANA: Agustina, ¿sigue goteando?
-[pausa ≥ 0,5 s, la música baja · "No." sobre Silvana, que levanta las cejas, aliviada · corte en "Ahora" a la cocina: Agustina revuelve una olla bajo un paraguas abierto, la gota pega en la tela (tap-tap), balde, olla y palangana alrededor]
 AGUSTINA (al teléfono): No. Ahora llueve.
-[13,2-18,6 · P5 · remate del remate · grúa que baja por el corte del edificio: la losa entre el 3B y el 2B y, abajo, la cocina del 2B: el vecino con otro balde mirando una mancha nueva en su techo · rótulo con guía: "2B · también de don Alberto" · la oficina: vibra el celular de Silvana, "Don Alberto · propietario" (avatar "DA"), altavoz]
+[14,53 · la grúa baja por la losa cortada: arriba Agustina con el paraguas, abajo el 2B: el vecino con otro balde · rótulo "2B · también de don Alberto" · "Silvana." de don Alberto en J-cut · 16,02 · la oficina: el celular en el soporte, altavoz · en "¿Qué gotera?" Silvana cierra los ojos · rótulo "Don Alberto: 3 apartamentos · administración $ 7.200 por mes"]
 ALBERTO (por el altavoz): Silvana. Me llamó el de abajo. ¿Qué gotera?
-[Silvana cierra los ojos · después del remate, nunca encima, rótulos rojo apagado de a uno: "Reclamos del 3B: 5 · 9 días" · "Don Alberto: 3 apartamentos · administración $ 7.200 por mes" · stinger]
 NARRADOR: Un sistema más tarde.
-[cartel · 18,6-20,9 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "más tarde…" (nunca "Scalerics") · toma REUSADA de reels/inmobiliaria-busqueda/assets/voice/narrador.wav · el iris abre sobre el celular de Agustina]
-[parte 2 · la solución · 20,9-39,6 s]
-[20,9-24,5 · Q1 · chip "Lunes, 23:40." (la primera gota: balde casi vacío, mancha chica) · inserto del celular de Agustina: el mensaje fijado "Reclamos del 3B: tocá acá" → formulario "Reclamos · Silvana Propiedades": "3B · Pocitos · Agustina" (ya cargado) · tipo "Agua / humedad" · la foto de la mancha · "Gotea el techo de la cocina" · "Enviar" → tarjeta "Reclamo N.º 128 · Recibido ✓ · Te avisamos cada paso" · el plano abre a Agustina, tranquila]
+[cartel · 19,83 · "Un sistema más tarde…" (toma reusada) · el iris abre sobre el celular de Agustina]
+[parte 2 · la solución]
+[22,03 · "Lunes, 23:40." · el link de reclamos: "3B · Pocitos · Agustina", "Agua / humedad", la foto, "Gotea el techo de la cocina", Enviar → "Reclamo N.º 128 · Recibido"]
 AGUSTINA: Listo. Ciento veintiocho.
-[24,5-28,0 · Q2 · chip "Martes, 9:00." · la oficina, el encuadre de P2 · el monitor de Silvana: panel "Reclamos abiertos", la fila "N.º 128 · 3B Pocitos · Agua / humedad · foto · Recibido" · Silvana toca "Asignar" → "Julio · sanitario · jueves 10:00 ✓ · avisado" · rótulo verde: "Cada reclamo con número, foto y estado" · el MISMO audio de Silvana]
+[25,17 · "Martes, 9:00." · Silvana y Diego · el MISMO audio de Silvana · 27,85 · el monitor: "Reclamos abiertos", N.º 128 con "Julio · jue 10:00 ✓ avisado" · rótulo "Cada reclamo con número, foto y estado"]
 SILVANA: Diego, ¿vino el sanitario?
-[Diego, sin levantar la vista, señala el monitor]
 DIEGO: Viene el jueves. A las diez.
-[28,0-31,6 · Q3 · chip "Martes, 12:10." · inserto corto del celular de Julio: "N.º 128 · Presupuesto: $ 6.800 → Enviado ✓" · travelling al celular de don Alberto, en su mano, sobre la mesa del living con un mate (sin cara): "Silvana Propiedades · Reclamo N.º 128 · 3B Pocitos" · la foto · "Sanitario: Julio · jueves 10:00" · "Presupuesto: $ 6.800" · botones "Aprobar" (verde) y "Llamame" · el pulgar toca "Aprobar" → "Aprobado ✓" · rótulo verde: "El propietario ve la foto y aprueba con un toque"]
+[29,28 · "Martes, 12:10." · el celular de don Alberto: el reclamo con la foto, "Presupuesto $ 6.800", Aprobar → "Aprobado"]
 ALBERTO: Seis mil ochocientos. Aprobado.
-[31,6-35,2 · Q4 · chip "Jueves, 10:00." · inserto del celular de Agustina, el seguimiento del N.º 128: "Recibido ✓ · Técnico: Julio, jueves 10:00 ✓ · Presupuesto aprobado ✓ · En camino" · suena el timbre: la puerta del 3B, Julio en el umbral con la caja de herramientas]
+[32,33 · "Jueves, 10:00." · el seguimiento: Recibido, Técnico, Presupuesto aprobado, "En camino" · el timbre · 33,18 · la puerta: Julio con la caja de herramientas]
 AGUSTINA: ¡Vino el sanitario!
-[el estado pasa a "Resuelto ✓"]
-[35,2-39,6 · Q5 · chip "Viernes." · la cocina del 3B seca: techo pintado, el paraguas cerrado colgado de la manija de la puerta · Silvana en inserto chico con el celular · el MISMO audio de Silvana · Agustina cocina sin paraguas, sonríe]
+[34,98 · "Viernes." · la cocina seca, Agustina cocina sin paraguas · el MISMO audio de Silvana por el celular · 38,3 · el paraguas cerrado colgado de la manija de la puerta · 39,09 · el monitor: "Reclamos abiertos: 0", N.º 128 resuelto en 3 días · rótulo "Don Alberto: sus 3 apartamentos, con Silvana"]
 SILVANA: Agustina, ¿sigue goteando?
 AGUSTINA (al teléfono): No. Guardé el paraguas.
-[grúa que baja otra vez por el corte del edificio: el 2B seco, el vecino leyendo el diario, sin balde · el monitor de Silvana: "Reclamos abiertos: 0" · "N.º 128 · 3B Pocitos · resuelto en 3 días ✓" · rótulos verdes de a uno: "Agustina renueva en marzo ✓" · "Don Alberto: sus 3 apartamentos, con Silvana ✓"]
-[cierre · 39,6-43,0 · Silvana a cámara en la oficina, el monitor en verde atrás · tarjeta "Comentá" / "RECLAMOS" (en el recuadro verde de selección) / "y te mando cómo funciona para tu inmobiliaria" desde "Comentá" · el último 1,5 s, abajo, chico: "Reclamos de mantenimiento con foto, técnico y aprobación" / "scalerics.com" en verde]
+[cierre · 40,79 · Silvana a cámara · la tarjeta entra en "RECLAMOS" · el último 1,5 s: "Reclamos de mantenimiento con foto, técnico y aprobación" / "scalerics.com"]
 SILVANA: Comentá RECLAMOS y te mando cómo funciona para tu inmobiliaria.

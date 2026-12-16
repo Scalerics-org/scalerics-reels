@@ -1,5 +1,14 @@
 # inmobiliaria-reclamo · plan plano por plano · INMOBILIARIAS (Silvana Propiedades), dolor + solución (3D real), ~43 s
 
+> **Lo que quedó en el video (después de las rondas 1 y 2 de revisión; el plan de abajo es el original):** 44,1 s. El
+> presupuesto llega el **martes** 10:12 y el rótulo dice "En un chat desde el martes · Don Alberto no lo vio" (sin culpar a
+> Diego, sin teléfono fijo). P3 es un plano con cambio de chip sábado → lunes. "Silvana." de don Alberto entra en J-cut sobre
+> la grúa, que muestra a Agustina con el paraguas arriba y al vecino abajo. Sin Q1b (el "Listo. N.º 128" va sobre el
+> formulario), sin el inserto del celular de Julio, sin la segunda grúa al 2B seco, sin el rótulo de Q3 ni "Agustina renueva
+> en marzo". Q3 es el celular de don Alberto desde sus ojos (sin manos). Q5 termina en el paraguas cerrado colgado de la manija
+> de la puerta. El monitor de Q2 ya entra con Julio asignado. Ver guion.txt y NOTAS-constructor.md.
+
+
 **De qué trata.** Jueves, 23:40, la cocina del 3B de Pocitos. Agustina, la inquilina, en pijama, graba una nota de voz con
 el celular en alto mientras una gota cae del techo manchado a un balde a medio llenar: **"Silvana, ¿vino el
 sanitario?"** (es el reclamo 3: en el chat se ve la foto del lunes). Viernes 9:00, la oficina: el chat de Agustina se

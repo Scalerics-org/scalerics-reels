@@ -89,3 +89,15 @@ Planos: P1 0 · P2i 1,99 · P2s 2,84 · P2d 4,21 · P2di 6,16 · P3 7,61 (lunes 
 Q4b 33,44 · Q5 35,24 · Q5p 38,56 (el paraguas colgado) · Q5c 39,35 · Z 40,75.
 Ver la respuesta al coordinador para el detalle por punto. Q1b, Q2d y Q5a ya no existen; el rótulo de Q3 y "Agustina
 renueva en marzo" se sacaron. Portada nueva desde P4b (portada-src/fondo-limpio-14.2.png).
+
+## Ronda 2 de corrección (renders/QA-ronda2.md) · 44,10 s
+Parte 1 0-19,83 · cartel 19,83-22,03 · parte 2 22,03-40,79 · cierre 40,79-44,1 (la tarjeta y el corte en "RECLAMOS"; voz
+termina 0,42 s antes del final) · parte 2 + cierre 50,05 %. Render 8 min 45 s. Mezcla -14,0 LUFS, voz − resto ≥ +13,4 LU,
+sin voz máx. -31,5.
+- Parpadeo (z-fighting): las losas eran coplanares con el piso del 3B y con los techos del 2B y del 3B; ahora 2,5 cm de
+  separación (BoxGeometry LOSA - 0,05) y las dos manchas a 8 y 16 mm del techo (ya no coplanares entre sí); near 0,05.
+  `titila.py <mp4> [a-b …]`: compara cada cuadro con sus vecinos por franjas de 1/10 del alto. Sobre el MP4 final: 0 marcas
+  en 0,1-1,95 · 7,6-10 · 13,35-14,5 · 14,55-16 · 22,1-25,1 · 32,4-33,15; las únicas marcas de todo el reel (17,6 · 29,5 ·
+  33,5 · 35,2 · 39,5) son el rebote de entrada de globos y rótulos (mirados cuadro a cuadro: el fondo no cambia).
+- gen.mjs: dos tiempos habían quedado comentados en la ronda 1 (T.palangana/T.chat3 y T.rotQ2): la tarjeta de las tres
+  fotos y el rótulo de Q2 no salían. Arreglado.
