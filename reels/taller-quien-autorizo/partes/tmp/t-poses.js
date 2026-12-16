@@ -2,7 +2,7 @@
 const mirarMix = (a, b, u) => ({ cabeza: { giro: lerp(a.cabeza.giro, b.cabeza.giro, u), asiente: lerp(a.cabeza.asiente, b.cabeza.asiente, u), ladea: 0.02 }, ojos: { x: lerp(a.ojos.x, b.ojos.x, u), y: lerp(a.ojos.y, b.ojos.y, u) } });
 const manoMundo = (per, pr, w) => { per.poner({ ...pr }); return aCuerpo(per, w); };
 const AUTO_ARRIBA = V3(LX, 1.75, LZ);
-const OREJA_I = [0.36, 0.8, 0.06], CODO_OREJA_I = [1, -0.3, 0.0];   // el celular en la oreja (mano izquierda, del lado de cámara)
+const OREJA_I = [0.36, 0.8, 0.06], CODO_OREJA_I = [0.55, -0.8, 0.35];   // (final) el codo para abajo y adelante: no pasa delante de la cara de Maxi   // el celular en la oreja (mano izquierda, del lado de cámara)
 const SPK = (p, ...ks) => { for (const [t0, k, f = 0.65] of ks) bocaVoz(p, p.t, t0, ENV[k], f); };
 function poseOscar(t, pa) {
   const q = pa.startsWith("Q") || pa === "C";
@@ -15,12 +15,12 @@ function poseOscar(t, pa) {
     pr.manoI = [0.2, 0.22, 0.3]; pr.codoI = [0.9, -0.6, -0.1];   // la orden de papel
     if (pa === "P1n") {
       // marca y se lleva el celular a la oreja (en el plano ya está en la oreja): mira a Maxi, sin enojo
-      pr.giro = cheat(OSC_1.x, OSC_1.z, MAX_1.x, MAX_1.z, CAM_ON, 0.85);
-      Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(MAX_1.x, 1.15, MAX_1.z), 1.2, 0.5));
-      // (r2) en la oreja DERECHA: mira a Maxi (a la izquierda de cámara) y esa oreja queda del lado de cámara
-      const OD = [-OREJA_I[0], OREJA_I[1], OREJA_I[2]];
-      pr.manoD = OD; pr.codoD = [-1, -0.3, 0.0]; pr.manoI = [0.29, -0.08, 0.05]; pr.codoI = null;
-      const baja = eio(sg(t, T.o2 + LEN.o2 - 0.1, T.o2 + LEN.o2 + 0.35)); if (baja > 0) { pr.manoD = lerpV(OD, [-0.16, 0.28, 0.3], baja); pr.codoD = [-0.9, -0.6, -0.1]; }
+      // (final) la misma pose de P3u: de frente a cámara, la cabeza apenas hacia Maxi, el celular en la oreja izquierda
+      // (del lado de cámara), el codo para abajo y adelante: la mano entera dentro del cuadro
+      pr.giro = cheat(OSC_1.x, OSC_1.z, MAX_1.x, MAX_1.z, CAM_ON, 1.0);
+      Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(MAX_1.x, 1.15, MAX_1.z), 1.2, 0.25));
+      pr.manoI = OREJA_I; pr.codoI = CODO_OREJA_I; pr.manoD = [-0.29, -0.08, 0.05]; pr.codoD = null;
+      const baja = eio(sg(t, T.o2 + LEN.o2 - 0.1, T.o2 + LEN.o2 + 0.35)); if (baja > 0) { pr.manoI = lerpV(OREJA_I, [0.16, 0.28, 0.3], baja); pr.codoI = [0.9, -0.6, -0.1]; }
       Object.assign(pr, { ...SECO, ojos: { ...SECO.ojos, x: pr.ojos.x, y: pr.ojos.y, abiertos: 0.8 }, cejas: { alto: 0.1, ang: 0.3, asim: 0.2 }, boca: { sonrisa: -0.1, abierta: 0, ancho: 0.92 } });
     }
     if (pa === "Q1o") {
@@ -37,7 +37,7 @@ function poseOscar(t, pa) {
     SPK(pr, [T.o2, "o2", 0.55], [T.o5, "o5", 0.55], [T.o13, "o13", 0.6]);
     return pr;
   }
-  if (["P3a", "P3o", "P3w", "P3p", "P3l", "P3u", "Q4", "Q4o", "Q4c", "C", "P3", "P3c", "Q4w"].includes(pa)) {
+  if (["P3a", "P3o", "P3w", "P3p", "P3l", "P3u", "Q4", "Q4o", "Q4i", "Q4c", "C", "P3", "P3c", "Q4w"].includes(pa)) {
     const pr = BASE(OSC_3.x, OSC_3.z, 0, t);
     const cam = pa === "P3o" || pa === "Q4o" || pa === "Q4c" ? CAM_O3 : CAM_D;
     pr.giro = cheat(OSC_3.x, OSC_3.z, WAL_3.x, WAL_3.z, cam, cam === CAM_O3 ? 0.8 : 0.4);
@@ -58,9 +58,9 @@ function poseOscar(t, pa) {
       if (t < T.p3l + 0.35) { pr.cabeza = { giro: 0, asiente: 0.3, ladea: 0.03 }; pr.ojos = { ...pr.ojos, y: -0.6 }; }
       pr.cejas = { alto: 0.15 + 0.3 * sg(t, T.corta - 0.1, T.corta + 0.2), ang: 0.2, asim: 0.3 }; pr.boca = { sonrisa: 0.0, abierta: 0, ancho: 0.9 };
     }
-    if (pa === "Q4o" || pa === "Q4c" || (pa === "Q4" && t >= T.q4o - 0.3)) {
+    if (pa === "Q4o" || pa === "Q4i" || pa === "Q4c" || (pa === "Q4" && t >= T.q4o - 0.3)) {
       // la tablet en las dos manos; en "Vos." la gira hacia Walter
-      Object.assign(pr, BRAZOS.ofrece(0.24, 0.32, 0.34));
+      Object.assign(pr, BRAZOS.ofrece(pa === "Q4i" ? 0.4 : 0.24, 0.32, 0.34));   // (final) en el inserto las manos quedan afuera de la pantalla
     }
     if (pa === "C") {
       pr.giro = giroA(pr.x, pr.z, CAM_C[0], CAM_C[2]) - 0.08;
@@ -74,7 +74,7 @@ function poseOscar(t, pa) {
   return null;
 }
 function poseMaxi(t, pa) {
-  if (["P1", "P1m", "Q1", "Q1f", "Q1o"].includes(pa)) {
+  if (["P1", "P1p", "P1m", "Q1", "Q1p", "Q1f", "Q1o"].includes(pa)) {
     const pr = BASE(MAX_1.x, MAX_1.z, 0, t);
     const fr = FRENO_W();
     pr.giro = cheat(MAX_1.x, MAX_1.z, fr.x, fr.z, CAM_P1, 0.6);
@@ -99,7 +99,8 @@ function poseMaxi(t, pa) {
       // levanta la tablet con las dos manos hacia la rueda (saca la foto)
       pr.giro = giroA(MAX_1.x, MAX_1.z, fr.x, fr.z) + 0.35;
       Object.assign(pr, mirar(pr.x, pr.z, pr.giro, fr, 1.2, 0.9));
-      Object.assign(pr, BRAZOS.ofrece(0.27, 0.42, 0.4));   // (r2) las manos a los costados de la tablet: el obturador a la vista
+      // (final) la tablet a la derecha de la cabeza (los brazos estirados hacia adelante y a la derecha), las manos en los bordes
+      pr.manoI = [-0.16, 0.5, 0.44]; pr.manoD = [-0.46, 0.5, 0.4]; pr.codoI = [0.4, -0.8, -0.2]; pr.codoD = [-1, -0.6, -0.2]; pr.dedoI = 0; pr.dedoD = 0;   // (r2) las manos a los costados de la tablet: el obturador a la vista
     }
     SPK(pr, [T.m1, "m1", 0.65], [T.m1b, "m1", 0.65], [T.m3, "m3", 0.65]);
     return pr;

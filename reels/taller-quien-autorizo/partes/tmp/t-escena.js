@@ -70,6 +70,7 @@ const WAL_OF = { x: OFX, z: -0.66 };     // Walter en la reunión (sentado)
 // ================= GLOBOS Y RÓTULOS =================
 const GL = {};
 const G2 = (k, lineas, px, vacias) => { const [a, g] = globo2(lineas, px, vacias); GL[k] = g; GL[k + "a"] = a; };
+GL.m1c = crearGlobo(["[en el hierro.]"], 70);   // (final) durante el push-in: la cola de la frase arriba, sin cola
 GL.m1 = crearGlobo(["Jefe, las pastillas", "de adelante:", "[en el hierro.]"], 70); GL.m1b = crearGlobo(["Jefe, las pastillas", "de adelante:", "[en el hierro.]"], 70);
 GL.o2 = crearGlobo(["No [atiende.]"], 86);
 GL.m3 = crearGlobo(["Walter siempre", "[dice que sí.]"], 78);
@@ -101,7 +102,8 @@ const GUIAS = [crearGuia(), crearGuia()];
 let planoActual = "P1";
 const CAM_P1 = [-0.2, 1.45, 1.6, -2.1, 1.35, -2.3, 50];
 const CAM_P1B = [-1.65, 1.2, -0.62, -1.95, 1.1, -1.8, 34];      // (r2) el push-in entra por la izquierda de Maxi: no lo corta en el borde      // el push-in a la pinza ("en el hierro")
-const CAM_ON = [0.54, 1.4, 1.2, -0.42, 1.22, -1.0, 36];         // Óscar (P1n con el celular; Q1o)
+const CAM_P1M = [-0.95, 1.95, 0.45, -1.95, 1.15, -1.8, 40];      // (final) el push-in pasa por arriba de Maxi
+const CAM_ON = [0.75, 1.42, 1.65, -0.35, 1.22, -1.0, 40];   // (final) más abierto: la mano y el celular enteros         // Óscar (P1n con el celular; Q1o)
 const CAM_MX = [-0.01, 1.4, 1.1, -1.28, 1.2, -1.72, 36];        // Maxi se encoge de hombros
 const CAM_FL = [4.85, 1.35, -4.3, 4.5, 1.2, -1.72, 38];         // el recuerdo, desde atrás del banco
 const CAM_OE = [-1.5, 1.0, 1.6, -0.42, 1.15, -1.0, 40];   // desde abajo, adelante a la izquierda: Óscar mira para arriba al auto   // desde abajo del auto: Óscar mira para arriba, hacia cámara         // "Esperamos.": Óscar mira para arriba, desde abajo
@@ -120,7 +122,8 @@ const CAM_DANV = [2.0, 1.2, -3.4, 2.15, 1.0, -8.3, 46];      // (r2) la camionet
 const CAM_C = [-0.75, 1.32, 2.15, -1.02, 1.03, -0.62, 38];   // (r2) un poco más atrás y la mira más arriba: el pelo no toca el borde         // Óscar a cámara
 const PLANOS = [
   // ---- parte 1 ----
-  ["P1", 0, [[0, ...CAM_P1], [T.pas - 0.22, ...CAM_P1], [T.pas - 0.2, ...CAM_P1], [T.pas + 0.3, ...CAM_P1B], [T.p1v, ...push(CAM_P1B, 0.06)]]],
+  ["P1", 0, [[0, ...CAM_P1], [T.pas - 0.18, ...CAM_P1]]],
+  ["P1p", T.pas - 0.18, [[T.pas - 0.18, ...push(CAM_P1B, -0.25, -6)], [T.pas + 0.3, ...CAM_P1B], [T.p1v, ...push(CAM_P1B, 0.06)]]],   // (final) corte a la pinza (el push-in cortaba a Maxi)
   ["P1v", T.p1v, "mesa"],                                      // inserto: el celular de Walter boca abajo vibra
   ["P1n", T.p1n, [[T.p1n, ...CAM_ON], [T.p1m, ...push(CAM_ON, 0.06)]]],
   ["P1m", T.p1m, [[T.p1m, ...CAM_MX], [T.fl, ...push(CAM_MX, 0.06)]]],
@@ -139,7 +142,8 @@ const PLANOS = [
   ["P3i", T.p3i, "llamada"],                                   // inserto: "Mecánica Óscar · llamando" y el pulgar corta
   ["P3u", T.p3u, [[T.p3u, ...push(CAM_D, 0.04)], [P1, ...push(CAM_D, 0.09)]]],
   // ---- parte 2 ----
-  ["Q1", T.q1, [[T.q1, ...CAM_P1], [T.pasb - 0.22, ...CAM_P1], [T.pasb - 0.2, ...CAM_P1], [T.pasb + 0.3, ...CAM_P1B], [T.q1o, ...push(CAM_P1B, 0.06)]]],
+  ["Q1", T.q1, [[T.q1, ...CAM_P1], [T.pasb - 0.18, ...CAM_P1]]],
+  ["Q1p", T.pasb - 0.18, [[T.pasb - 0.18, ...push(CAM_P1B, -0.25, -6)], [T.pasb + 0.3, ...CAM_P1B], [T.q1o, ...push(CAM_P1B, 0.06)]]],
   ["Q1o", T.q1o, [[T.q1o, ...CAM_ON], [T.q1f, ...push(CAM_ON, 0.06)]]],
   ["Q1f", T.q1f, "visor"],                                     // (r1) por encima del hombro de Maxi: la tablet con la pastilla en pantalla
   ["Q1t", T.q1t, "tabletO"],                                   // inserto: la orden 1.640 con la foto, [Enviar a Walter]

@@ -7,6 +7,11 @@ const ROJO = "#c7655b", VERDE = "#5ce611";
 const autoW = crearAuto(0xf3f2ec, "SBC 4127", { hatch: true, puerta: true }); scene.add(autoW);
 const autoG = crearAuto(0xe2dfcf, "SAF 2290", {}); scene.add(autoG);
 const autoD = crearAuto(0x9fb3cc, "SDA 6182", { util: true }); scene.add(autoD);
+// (final) la cabina de la camioneta de Daniel con los vidrios oscuros (no se ve el chofer) y un reflejo en la ventanilla
+{ const osc = new THREE.MeshStandardMaterial({ color: 0x141a26, roughness: 0.12, metalness: 0.6 }); autoD.traverse((o) => { if (o.isMesh && o.material === ML.vidrio) o.material = osc; });
+  const reflT = lienzo(256, 128, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "rgba(239,238,229,0.55)"; x.beginPath(); x.moveTo(40, h); x.lineTo(110, 0); x.lineTo(150, 0); x.lineTo(80, h); x.fill(); x.fillStyle = "rgba(239,238,229,0.3)"; x.beginPath(); x.moveTo(130, h); x.lineTo(190, 0); x.lineTo(205, 0); x.lineTo(145, h); x.fill(); });
+  const zA = autoD.userData.zA, W = autoD.userData.W;
+  for (const [zc, L] of [[zA - 0.38, 0.6], [zA - 1.14, 0.74]]) { const r = new THREE.Mesh(new THREE.PlaneGeometry(L, 0.32), new THREE.MeshBasicMaterial({ map: reflT, transparent: true, depthWrite: false, toneMapped: false })); r.position.set(-(W / 2 - 0.08) - 0.018, 1.02, zc); r.rotation.y = -Math.PI / 2; autoD.add(r); } }
 const CAR_Y = 0.78, H_ELEV = CAR_Y + 0.085;          // el auto arriba: la panza a 1,04 (la rueda a la altura del pecho)
 const CAR_P = { x: -0.3, z: -3.4 };                  // parte 2: el auto de Walter abajo, a un costado del portón
 // ---- el freno de la rueda delantera izquierda (la rueda sacada): disco, campana con espárragos, pinza, pastilla en el hierro ----

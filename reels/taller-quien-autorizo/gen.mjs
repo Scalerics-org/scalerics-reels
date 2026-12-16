@@ -351,6 +351,7 @@ s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.p1v + 0.02), fin: 0.12, techo: -3
 s("sfx/k-metal-click.wav", 0.02, 0, { techo: -46 });   // la linterna
 voz("m1", T.m1);
 s("sfx/glitch-1.mp3", T.pas + 0.05, 0, { desde: 0.2, techo: -46, dur: 0.2, fin: 0.06 });   // la etiqueta de la pastilla
+whoosh(T.pas - 0.2, -47);   // (final) el corte a la pinza
 // P1v · el celular boca abajo: el tono de la llamada de Óscar y la vibración en la mesa (de a saltitos)
 whoosh(T.p1v - 0.04, -46);
 tono(T.p1v + 0.02, -36); tono(T.p1v + 0.62, -37);
@@ -404,6 +405,7 @@ calle(P2, T.q3, -50); calle(T.q3t, DUR, -50);
 s("sfx/k-metal-click.wav", P2 + 0.02, 0, { techo: -46 });
 voz("m1", T.m1b);
 s("sfx/glitch-1.mp3", T.pasb + 0.05, 0, { desde: 0.2, techo: -46, dur: 0.2, fin: 0.06 });
+whoosh(T.pasb - 0.2, -47);
 voz("o13", T.o13, -0.5);
 whoosh(T.q1f - 0.04, -47); s("sfx/bsb-foto.wav", T.foto - 0.04, 0, { techo: -42 });
 whoosh(T.q1t - 0.04, -46); pop(T.cargaFoto, -45); pop(T.rotQ1, -46);

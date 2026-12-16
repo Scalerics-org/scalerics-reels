@@ -208,3 +208,24 @@ Duración y planos sin cambios: **51,00 s**, parte 2 + cierre 50,0 % (Q4i ahora 
   capa 3D `renders/prev/l`.
 - Falta (no es del constructor): `portada.png` (paso 10b, después del render). Lo dudoso: los puños de Maxi en Q1f se ven
   grandes; el celular de Óscar en P1n se ve en ángulo, no de frente.
+
+## Arreglo final (revision-arte-r3.md) · sin render ni commit
+Tiempos sin cambios (51,00 s; parte 2 + cierre 50,0 %). Audio: solo dos whoosh nuevos en el corte a la pinza (P1p y Q1p);
+mezcla re-medida: -14,2 LUFS, pico -3,1 dBFS, mediana voz-resto 29,4 LU, máximo sin voz -31,4 LUFS (el 30,5 s sigue siendo
+el falso positivo de la cola de o13).
+- **A-R3-1 (Daniel):** sacado. La camioneta tiene los vidrios de la cabina oscuros (0x141a26, metálico) con dos reflejos crema
+  en las ventanillas del lado de cámara; la burbuja "¿Hay lugar?" apunta a la ventanilla del conductor. No queda nada del
+  cuerpo (el personaje no se dibuja en ningún plano).
+- **M-R3-1 (P1n):** la misma pose de P3u: Óscar de frente, la cabeza apenas hacia Maxi, el celular en la oreja izquierda (la
+  del lado de cámara) con el codo para abajo; CAM_ON más abierta (fov 40, más atrás): mano y celular enteros en cuadro.
+- **M-R3-2 (Q1f):** la tablet estirada hacia la derecha de la cabeza de Maxi, las manos en los bordes laterales; la cámara
+  detrás de la tablet (fov 34): la cabeza queda fuera de cuadro y el visor llena ~85 % del ancho, obturador a la vista.
+- Bajas: el push-in de P1/Q1 ahora es un corte a la pinza (planos P1p/Q1p, con whoosh): Maxi ya no queda cortado; la burbuja
+  de Maxi sigue hasta el final de "en el hierro." como "[en el hierro.]" arriba, sin cola (y 560 con el rubro, 215 en Q1);
+  Q1t: la orden aparece en la tablet del atril del banco (apoyada); Q4i: la tablet en las manos de verdad de Óscar, las manos
+  debajo del borde (unidas a las mangas), la tablet un poco más abajo; Q3w: el celular en la mesa delante de Walter con
+  "Aprobado ✓"; P3l/P3u: el codo de Óscar para abajo y adelante, no pasa delante de la cara de Maxi.
+- Verificado con `hyperframes snapshot` (página completa) cada 0,1 s en 1,7-2,8 · 4,0-4,9 · 10,9-11,5 · 22,3-22,9 · 27,2-28,3
+  · 30,2-32,6 · 36,2-37,3 · 43,0-44,8: `renders/snap/fin/h0…h96.png`, `renders/snap/fin2/h0.png`, `h24.png`,
+  `renders/snap/fin3/hoja.png` (Q4i corregido). `check --json`: 0 errores.
+- Queda: detrás de la tablet de Q4i asoma desenfocada la cabeza de Óscar arriba a la derecha (es él quien la sostiene).
