@@ -44,7 +44,7 @@ Rubén Algenib · Nico Fenrir · Darío Schedar · contador Algieba (filtro de t
 - n15 15-b ×1,05 · r16 16-a ×1,12 · r17 17-a ×1,26 "Comenta inventario y te mando cómo funciona para tu distribuidora"
 
 ## Duración y planos
-**48,0 s** (tope duro del plan). Parte 1 0-22,87 · cartel 22,87-24,49 · parte 2 24,49-44,64 · cierre 44,64-48,0 (3,36 s;
+**48,0 s en el armado; 45,47 s después de la ronda 1 (ver abajo)**. Parte 1 0-22,87 · cartel 22,87-24,49 · parte 2 24,49-44,64 · cierre 44,64-48,0 (3,36 s;
 "Comentá INVENTARIO" 44,92; línea chica 46,55). Parte 2 + cierre = 23,5 s (49 %; 52 % con el cartel).
 P1 0 (r1 0,15; las dos hojas que reparte 0,55 / 1,25) · P1c 2,41 corcho/volante · P2 3,25 pallet (n2 3,53, d3 4,77) · P2i
 5,85 las dos tablas · P2r 6,65 Rubén con las dos tablas (r4 6,75, asienten 7,96, r5 8,30) · P3 9,54 reloj + corcho (saltos
@@ -92,3 +92,38 @@ galletitas." (no se corta seca); reloj (tic) de noche; stinger al final de la pa
 - Q4 abajo: la burbuja de dos renglones de Rubén apoya sobre la coronilla.
 - Q3: el frente del escritorio (navy) ocupa el tercio de abajo.
 - Sin render todavía (lo hace el coordinador).
+
+## Ronda 1 de corrección (16-12, sobre revision-guion-r1 y revision-sonido-r1, con las decisiones del coordinador)
+**45,47 s** (antes 48,0). Parte 1 0-20,89 · cartel 20,89-22,51 · parte 2 22,51-42,48 · cierre 42,48-45,47 (**2,99 s**;
+"Comentá INVENTARIO" 42,66; línea chica 44,02). Parte 2 + cierre = 22,96 s (**50,5 %**; 54 % con el cartel). Sin render.
+`check`: 0 errores. Mezcla: −14,0 LUFS, pico −1,9 dBFS; medir.py voz-resto mínimo +6,5 LU (único tramo bajo +9: 32,5 s,
+la cola de r13), mediana +23,7; medir-sfx.py tramos sin voz ≤ −31,4 LUFS. Pasada completa cada 0,5 s:
+renders/snap/r1a (h0/h24/h48/h72) + renders/snap/r1b (zonas retocadas después).
+Beats nuevos: P2 3,21 (n2 3,49, d3 4,73) · P2i 5,81 (0,62 s) · P2r 6,43 (r4 6,53, asienten 7,74) · P3 8,24 · P3b 9,14 ·
+P4 9,76 (c6 10,14) · P4t 11,48 · P4r 12,26 (r7 12,32) · P5 14,79 (n8 14,94) · P5b 16,45 · P5c 17,07 (r9 17,13) · P5d 18,59
+· cartel 20,89 · Q1 22,51 (r10 22,66) · Q1g 24,17 · Q2 24,97 (n2b 25,29) · Q2i 26,15 · Q2d 26,87 (d11) · Q2r 28,02 (r12) ·
+Q3 29,87 (r13 29,99) · Q3b 32,32 · Q4 33,58 (c6b 33,70, recibido 34,70, r14 35,38) · Q5 37,54 (n15 37,74) · Q5b 39,32 (r16)
+· Q5p 40,21 · C 42,48 (r17 42,54).
+- **Guion 1 / coordinador 2 (r12):** "No." [0,49 s] "Coincide." (`estira r12 0 0.3` en procesar.sh, sin toma nueva).
+- **Guion 2 / coordinador 1 (r5):** sacada "Recuenten."; después de "¿El mismo pallet?" los dos asienten (con roce de
+  tela) y corte seco al reloj (P3 = fin(r4) + 0,52). En Q3 queda "¿Tres? Esas sí: recuenten." (13-c oyó "recuenten").
+- **Duración (coordinador 3):** P2i 0,8 → 0,62; Q1g 0,92 → 0,8; Q3b 1,5 → 1,26; P3 1,8 → 1,52; la parte 1 termina en
+  fin(r9) + 0,55; gaps de 0,02-0,06 en P1, P4t (pausa 0,62 ≥ 0,6), P5 (pausa 0,72 ≥ 0,7), Q2, Q3, Q5; cola final 0,07 s.
+  CTA entero con **toma nueva 17-c** ("ritmo ágil", 3,26 s, oyó "Comenta inventario y te mando cómo funciona para tu
+  distribuidora", medida una sola vez) a **×1,15** (2,85 s); 0,32 s de aire entre "contadas." y "Comentá" con el corte a C
+  en la pausa (sonido 8).
+- **Guion 4 (Q1):** el celular de Rubén dice "12 pasillos · 12 personas" con las tarjetas Pasillo A Javi / B Nico / C Darío /
+  D Mica; Q1g más alto y más atrás: se ven los pasillos A, B y C con cinco personas entrando, cada una con su celular.
+- **Guion 5:** rótulo "12 empleados · 17 horas · $ 54.000 en horas extra"; fuentes.md: 12 empleados × 9 h × $ 500, más
+  Rubén (sus horas no cuentan). **Guion 7:** "40 planillas · a mano en enero" (y fuentes.md, guion.txt). **Guion 9:**
+  "Aceite girasol 900 ml ×12". **Guion 11:** "DISTRIBUIDORAS" a 108 px (letter-spacing −0,055 em, entra en la caja).
+  **Guion 12:** portada.json zoom 1,15 y foco 45 % (falta generarla sobre el mp4 y mirarla).
+- **Sonido 5:** d3 a +3,5 dB (+2,5). **6:** Q4 con push-in en la mitad de abajo desde "Ya te llegó." (y la cara más baja:
+  la burbuja ya no apoya en la coronilla). **7:** ding de "cero" −42, de "Inventario cerrado" −40, noti de "Enviado" −43
+  (−1 dB). **10:** crujido real CC0 de Darío mordiendo (bsb-masticar, "Eating potato chips #2", BigSoundBank, en
+  fuentes.md) a 19,2 y 20,1 s; tres clics + ticks de escaneo en Q1g. **11:** el hueco de burbuja de 8,2 ya no existe
+  (sin r5). **12:** la cama sube ~2,5 dB solo bajo la voz (duck 0,35 → 0,12), voz ≥ 6 LU en todos los tramos.
+- **Defectos propios:** P5d muestra solo "Total, nadie sabe cuántas hay." corrida a la derecha (Darío arriba a la
+  izquierda comiendo, libre); Q4 y Q1g ver arriba; parpadeos de Rubén en Q3 (30,0) y en el cierre (43,4, hablando)
+  sacados; pulgar del inserto P4t más abajo (no tapa el 39).
+- **Pendiente para el arte del render:** P5b sigue siendo un plano abstracto (cúter y cinta); Q1g muestra 5 personas chicas.

@@ -1,4 +1,4 @@
-[sin narrador Orus: el chiste va en burbujas y en objetos: la persiana a media altura con "CERRADO POR INVENTARIO", todo el equipo con tablas y planillas, el pallet de galletitas que Nico cuenta 38 y Darío 41 (las dos hojas dicen "PASILLO B"), "Recuenten." y el reloj que corre hasta que se cae el volante de la cena; remate "Tengo cuatro. Elegí uno." (al contador, con los cuatro números tachados) y remate del remate "Abrí una de galletitas. Total, nadie sabe cuántas hay." (la cena es la caja del pallet); la solución en la interfaz recreada (cada uno cuenta su pasillo con el celular, "✓ Coincide", el panel con solo 3 diferencias, "Inventario cerrado ✓ 11:40", el monitor del contador que lo recibe) · voces por archivo en partes/*.txt (partes/lineas.tsv) · 17 tomas, 02 y 06 se oyen dos veces: 87 palabras habladas más las 4 del cartel]
+[sin narrador Orus: el chiste va en burbujas y en objetos: la persiana a media altura con "CERRADO POR INVENTARIO", todo el equipo con tablas y planillas, el pallet de galletitas que Nico cuenta 38 y Darío 41 (las dos hojas dicen "PASILLO B"), los dos asienten y el reloj que corre hasta que se cae el volante de la cena; remate "Tengo cuatro. Elegí uno." (al contador, con los cuatro números tachados) y remate del remate "Abrí una de galletitas. Total, nadie sabe cuántas hay." (la cena es la caja del pallet); la solución en la interfaz recreada (cada uno cuenta su pasillo con el celular, "✓ Coincide", el panel con solo 3 diferencias, "Inventario cerrado ✓ 11:40", el monitor del contador que lo recibe) · voces por archivo en partes/*.txt (partes/lineas.tsv) · 17 tomas, 02 y 06 se oyen dos veces: 87 palabras habladas más las 4 del cartel]
 [parte 1 · el problema · Distribuidora Rubén, inventario de fin de año a mano]
 [0-4,6 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba y chip "30 de diciembre, 7:00" · el depósito desde adentro hacia la entrada: la persiana a media altura con el cartel crema "CERRADO POR INVENTARIO", luz de mañana por abajo · el equipo con tablas de broche y lapiceras · Rubén de frente, mate y una pila de planillas, repartiendo · corte corto al corcho: "CENA DE FIN DE AÑO · HOY 21:00"]
 RUBEN: Cada uno, su planilla. Y a las nueve, la cena.
@@ -9,13 +9,13 @@ DARIO: Cuarenta y uno.
 [inserto de las dos tablas lado a lado: las dos dicen "PASILLO B · Galletitas surtidas ×20", una 38 y la otra 41 · rótulo rojo apagado "38" / "41"]
 RUBEN: ¿El mismo pallet?
 [los dos asienten]
-RUBEN: Recuenten.
-[10,2-12,0 · P3 · montaje mudo: el reloj de pared salta 9:00 → 14:00 → 19:30 → 21:00 y el volante de la cena se despega del corcho y cae · la planilla: 38 → 41 → 39 → 43, cada uno tachado · rótulo rojo apagado: "12 personas · 17 horas · $ 54.000 en horas extra"]
+[(r1) sin "Recuenten.": los dos asienten y corte seco al reloj]
+[10,2-12,0 · P3 · montaje mudo: el reloj de pared salta 9:00 → 14:00 → 19:30 → 21:00 y el volante de la cena se despega del corcho y cae · la planilla: 38 → 41 → 39 → 43, cada uno tachado · rótulo rojo apagado: "12 empleados · 17 horas · $ 54.000 en horas extra"]
 [12,0-16,6 · P4 · chip "22:40" · Rubén en el pasillo con luz de noche · vibra el celular: "Contador · llamando" · altavoz]
 CONTADOR (altavoz): Rubén, ¿y el inventario?
 [pausa ≥ 0,6 s · inserto de la planilla en la mano de Rubén: "Galletitas surtidas ×20" con 38, 41, 39 y 43 tachados]
 RUBEN: Tengo cuatro. Elegí uno.
-[16,6-21,2 · P5 · chip "23:50" · el equipo sentado en cajas y pallets, tablas en el piso · en primer término la caja de archivo "PASAR A LA PLANILLA · ENERO" llena de hojas · rótulo rojo apagado: "38 planillas · a mano en enero"]
+[16,6-21,2 · P5 · chip "23:50" · el equipo sentado en cajas y pallets, tablas en el piso · en primer término la caja de archivo "PASAR A LA PLANILLA · ENERO" llena de hojas · rótulo rojo apagado: "40 planillas · a mano en enero"]
 NICO: Jefe, ¿y la cena?
 [pausa ≥ 0,7 s · Rubén mira el pallet, saca el cúter y corta la cinta de una caja]
 RUBEN: Abrí una de galletitas. Total, nadie sabe cuántas hay.

@@ -9,9 +9,9 @@ de ejercicio", ni "balance", ni la DGI). Que el inventario a mano lleve un día 
 no se presenta como dato del sector: es el caso.
 
 ## Números del caso (inventados, coherentes entre sí; no son estadísticas ni promesas de resultado)
-- Depósito con **1.240 productos** (artículos distintos); **38 planillas** impresas; **12 personas** contando (Rubén y 11
-  del equipo).
-- Parte 1: de **7:00 a 23:50** (casi **17 horas**). Horas extra: **12 personas × 9 horas × $ 500 = $ 54.000** (valor
+- Depósito con **1.240 productos** (artículos distintos); **40 planillas** impresas; **12 empleados** contando, más Rubén
+  (sus horas no se cuentan).
+- Parte 1: de **7:00 a 23:50** (casi **17 horas**). Horas extra: **12 empleados × 9 horas × $ 500 = $ 54.000** (a Rubén nadie le paga horas extra) (valor
   hora extra del caso, en pesos uruguayos; no es un salario de convenio). Cena prevista **21:00**; llamada del contador
   **22:40**; la caja de galletitas se abre a las **23:50**.
 - Pallet de **galletitas surtidas, caja ×20 paquetes**: conteos **38 (Nico) · 41 (Darío) · 39 · 43**; hay **38** (lo
@@ -59,3 +59,7 @@ Voces: Gemini TTS (Algenib, Fenrir, Schedar, Algieba).
 - `sfx/k-plastico.wav` (los paquetes de galletitas), `k-tick-1`, `k-cloth_1`, `k-page-turn`, `papel.wav`, `pop`, `whoosh*`,
   `cero.mp3`, `click-soft`, `notification`, `vibra`, `glitch-1`, `stinger`, `calle-tramo` (ambiente de la nave con pasabajos):
   los mismos de `reels/dist-pediste` (créditos allí). Ningún sonido sintetizado.
+- `sfx/bsb-masticar.wav` (Darío muerde la galletita arriba del pallet, P5d; una mordida, 1,33-1,69 s): "Eating potato chips #2"
+  (#1432), Joseph Sardin, BigSoundBank, https://bigsoundbank.com/eating-potato-chips-2-s1432.html, CC0 1.0 (de
+  `reels/pizzeria-pedidos`; crédito original en `reels/vete-racion/fuentes.md`).
+- (r1) Sacada la línea "Recuenten." (r5): la parte 1 corta seco al reloj después de que Nico y Darío asienten.
