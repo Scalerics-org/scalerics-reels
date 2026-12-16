@@ -53,23 +53,23 @@ const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.02));
 // toca la tablet · Q1b inserto de la ficha (la alerta roja primero, las sesiones) · "El de veinte. Cuatro minutos." · Q1c
 // el gabinete: toma el de 20 % · "Gracias, Vale." (sincero)
 T.q1 = P2; T.c1b = r2(P2 + 0.2); T.toca = r2(T.c1b + LEN.c1 - 0.2);
-T.q1b = r2(T.c1b + LEN.c1 + 0.08); T.alerta = r2(T.q1b + 0.1); T.sesiones = [0, 1, 2].map((i) => r2(T.q1b + 0.3 + i * 0.12)); T.l10 = r2(T.q1b + 0.5);
+T.q1b = r2(T.c1b + LEN.c1 + 0.08); T.alerta = r2(T.q1b + 0.0); T.sesiones = [0, 1, 2].map((i) => r2(T.q1b + 0.15 + i * 0.1)); T.l10 = r2(T.q1b + 0.5);
 T.q1c = r2(T.l10 + LEN.l10 + 0.18); T.toma20 = r2(T.q1c + 0.12); T.l11 = r2(T.q1c + 0.3);
 // Q2 · la MISMA playa: Vale dormida, el celular boca abajo en la arena · el rótulo
 T.q2 = r2(T.l11 + LEN.l11 + 0.25); T.rotCual = r2(T.q2 + 0.25);
 // Q3 · inserto de la tablet: la sesión de hoy se escribe sola → "Guardar" → ✓ · Q3c el celular del sábado: la selfie
 // pareja + "Divina. Reservame para el mes que viene." → "Reservado ✓"
 T.q3 = r2(T.q2 + 1.85); T.escribe = [r2(T.q3 + 0.08), r2(T.q3 + 0.6)]; T.guarda = r2(T.q3 + 0.72); T.guardado = r2(T.guarda + 0.15);
-T.q3c = r2(T.guardado + 0.32); T.foto2 = r2(T.q3c + 0.02); T.c12 = r2(T.q3c + 0.15); T.reserva = r2(T.c12 + LEN.c12 + 0.05);
+T.q3c = r2(T.guardado + 0.32); T.foto2 = r2(T.q3c + 0.02); T.c12 = r2(T.q3c + 0.15); T.reserva = r2(T.c12 + LEN.c12 + 0.3);
 // Q4 · jueves siguiente 9:00, el MISMO plano de P5: "Lorena, lo de siempre." (el mismo audio) · Q4i inserto: el panel del
 // día con la ficha de Graciela · "Sin vapor. ¿Y los nietos?" · Q4b el plano de dos: "¡Ay! Te cuento."
-T.q4 = r2(T.reserva + 0.75); T.g7b = r2(T.q4 + 0.1);
+T.q4 = r2(T.reserva + 0.65); T.g7b = r2(T.q4 + 0.1);
 T.q4i = r2(T.g7b + LEN.g7 + 0.02); T.filas = [0, 1, 2, 3].map((i) => r2(T.q4i + 0.05 + i * 0.08)); T.l13 = r2(T.q4i + 0.25); T.rotTurno = r2(T.q4i + 0.4);
 T.q4b = r2(T.l13 + LEN.l13 + 0.1); T.g14 = r2(T.q4b + 0.08);
 // C · Lorena a cámara en la recepción: "Comentá FICHA…" · la tarjeta desde el corte · la línea chica el último tramo
 T.c = r2(T.g14 + LEN.g14 + 0.2); T.l15 = r2(T.c + 0.08); T.palabra = r2(T.l15 + 0.45);
 const DUR = Math.ceil((Math.ceil((T.l15 + LEN.l15 + 0.15) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
-T.cierre = r2(DUR - 1.6);
+T.cierre = r2(DUR - 2.2);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -144,8 +144,8 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", T.p2, T.p2c, "Vale: de licencia."],
-  ["s02-chip", T.p4, T.p4i, "Sábado, 11:00."],
+  ["s01-chip", T.p2, T.rotQue, "Vale: de licencia."],
+  ["s02-chip", T.p4, T.p4r, "Sábado, 11:00."],
   ["s11-chip", P2, T.q1b, "Jueves, 18:00."],
   ["s12-chip", T.q2, T.q3, "Vale: de licencia."],
   ["s13-chip", T.q3c, T.reserva, "Sábado, 11:00."],
@@ -242,7 +242,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
   escena(id, dur, {
     css: `
     P .caja { position: absolute; left: 70px; right: 70px; top: 1490px; padding: 14px 22px 18px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
-    P .a { font: 700 44px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; white-space: nowrap; }
+    P .a { font: 700 40px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; white-space: nowrap; }
     P .b { margin-top: 8px; font: 800 62px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">La ficha de cada clienta, sesión por sesión</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(1.4)", immediateRender: true }, 0.0);
@@ -313,7 +313,7 @@ s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3
 for (const d of [0.12, 0.4, 0.9, 1.4]) pop(P1 + d + 0.02, -38);
 s("sfx/whoosh.mp3", P2 - 0.33, 0, { techo: -38 });
 // ---- parte 2 ----
-s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.3, fin: 0.5, techo: -24.5 });
+s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0.3, fin: 0.5, techo: -25.5 });
 // Q1 · el MISMO "Lore, haceme lo de siempre.", el toque en la tablet, el inserto (whoosh, la alerta con pop, las sesiones
 // con tics), "El de veinte. Cuatro minutos.", el gabinete (whoosh, vidrio), "Gracias, Vale."
 voz("c1", T.c1b, -1);

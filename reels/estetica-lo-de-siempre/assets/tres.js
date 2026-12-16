@@ -890,7 +890,7 @@ function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1
 const P1C = (k) => [lerp(0.38, 0.32, k), lerp(1.42, 1.4, k), lerp(1.25, 1.0, k), lerp(0.4, 0.36, k), 0.98, -2.0, lerp(55, 53, k)];
 const CARRC = (k) => [lerp(0.78, 0.72, k), lerp(1.36, 1.34, k), lerp(1.05, 0.82, k), 0.58, 1.0, -1.5, 52];
 const PLAYAC = (k, a = 0) => [lerp(30.5, 30.38, k) + a, lerp(1.1, 1.06, k), lerp(3.6, 3.2, k), 30.05, 0.7, -0.4, 44];
-const RECC = (k) => [lerp(0.05, 0.02, k), lerp(1.42, 1.4, k), lerp(1.85, 2.05, k), -0.02, 1.0, 3.65, 46];
+const RECC = (k) => [lerp(0.05, 0.02, k), lerp(1.4, 1.38, k), lerp(0.75, 0.95, k), -0.02, 1.0, 3.65, 46];
 const LORR = (k) => [0.0, 1.25, lerp(1.5, 1.6, k), -0.02, 1.02, 3.65, 44];   // primer plano de Lorena (P4r)
 const COST = (k) => [lerp(-1.8, -1.75, k), 1.55, lerp(1.95, 2.0, k), 0.42, 1.0, 3.2, lerp(62, 59, k)];   // el mostrador de costado: Graciela y Lorena
 const TABC = () => { const p = TAB_C.position; return [p.x + 0.06, p.y + 0.62, p.z + 1.05, p.x, p.y + 0.12, p.z, 40]; };
@@ -904,7 +904,7 @@ const PLANOS = [
   ["P4r", T.p4r, [[T.p4r, ...LORR(0)], [T.p5, ...LORR(1)]]],
   ["P5", T.p5, [[T.p5, ...COST(0)], [P1, ...COST(1)]]],
   // ---- parte 2 ----
-  ["Q1", P2, [[P2, ...P1C(0)], [T.toca - 0.3, ...P1C(0.6)], [T.q1b, ...TABC()]]],
+  ["Q1", P2, [[P2, ...P1C(0)], [T.q1b, ...P1C(1)]]],
   ["Q1b", T.q1b, null],
   ["Q1c", T.q1c, [[T.q1c, ...CARRC(0)], [T.q2, ...CARRC(1)]]],
   ["Q2", T.q2, [[T.q2, ...PLAYAC(0, 0.35)], [T.q3, ...PLAYAC(0.6, -0.1)]]],
@@ -999,8 +999,8 @@ function poseLorena(t) {
   }
   // C · a cámara, con la tablet de la ficha al costado
   p = poseEn(t, [
-    [0, { x: REC_L.x, z: REC_L.z, giro: Math.PI, inclina: 0.02, ...aC(0, 0.05), ...SONRIE, cejas: { alto: 0.0, ang: -0.22, asim: 0 }, ...BRAZOS.apoyado, manoI: [0.26, -0.2, 0.06], codoI: [0.9, -0.5, 0], manoD: [-0.36, 0.5, 0.42], codoD: [-0.9, -0.6, 0] }],
-    [T.l15 + 0.4, { ...aC(0, 0.06), ...SONRIE, ojos: { x: 0, y: -0.05, abiertos: 0.95, feliz: 0.4 }, cejas: { alto: 0.0, ang: -0.22, asim: 0 } }, 0.3],
+    [0, { x: REC_L.x, z: REC_L.z, giro: Math.PI, inclina: 0.02, ...aC(0, 0.05), ...SONRIE, cejas: { alto: 0.25, ang: 0.0, asim: 0 }, ...BRAZOS.apoyado, manoI: [0.26, -0.2, 0.06], codoI: [0.9, -0.5, 0], manoD: [-0.36, 0.5, 0.42], codoD: [-0.9, -0.6, 0] }],
+    [T.l15 + 0.4, { ...aC(0, 0.06), ...SONRIE, ojos: { x: 0, y: -0.05, abiertos: 0.95, feliz: 0.4 }, cejas: { alto: 0.25, ang: 0.0, asim: 0 } }, 0.3],
   ]);
   bocaVoz(p, t, T.l15, ENV.l15, 0.6);
   return p;
@@ -1082,7 +1082,7 @@ function ponerObjetos(t) {
   // la tablet del atril (parte 2) y la de la mano de Lorena en el cierre
   tablet.visible = q && t < T.c;
   TAB_L.visible = lorena.raiz.visible && t >= T.c;
-  if (TAB_L.visible) { enMano(TAB_L, lorena, "D", 0.12); TAB_L.position.x += 0.22; TAB_L.position.y -= 0.02; TAB_L.lookAt(camera.position); TAB_L.scale.setScalar(1.75); }
+  if (TAB_L.visible) { enMano(TAB_L, lorena, "D", 0.12); TAB_L.position.x += 0.12; TAB_L.position.y -= 0.02; TAB_L.lookAt(camera.position); TAB_L.scale.setScalar(1.75); }
   const on = enGab(t);
   guantes(on); for (const r of PUNOS) r.visible = on;
 }
@@ -1137,7 +1137,7 @@ function renderAt(tIn) {
     const rot = (g, t0, cx, cy, fin = 1e6, orden = 1) => { if (t >= t0 && t < fin) ponerGlobo(g, cx, cy, ent(t0), null, orden); };
     if (pa === "P1" || pa === "Q1") {
       const q = pa === "Q1", c1 = q ? T.c1b : T.c1;
-      habla(GL.c1, c1, 330, 1500, bC, q ? 1e6 : T.l2 - 0.02, 1);
+      habla(GL.c1, q ? c1 : 0, 330, 1500, bC, q ? 1e6 : T.l2 - 0.02, 1);
       if (!q) { habla(GL.l2, T.l2, 740, 1520, bL, T.c3 - 0.02, 2); habla(GL.c3, T.c3, 330, 1500, bC, 1e6, 3); }
     }
     if (pa === "P2c") rot(GL.rQue, T.rotQue, 540, 210);
