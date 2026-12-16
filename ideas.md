@@ -326,6 +326,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-16T03:14 -->
+- 16-12 · `inmobiliaria-reclamo` · Inmobiliarias · Sistema a medida de reclamos de mantenimiento (el inquilino carga el reclamo con foto desde un link; queda con número, propiedad y estado; se asigna al técnico, el propietario aprueba el presupuesto con un toque y el inquilino ve en qué quedó; panel "Reclamos abiertos") · Línea "ANTES QUE TODO" · cierre "Comentá RECLAMOS" · reservado por la corrida 16-12 03:14
+- 16-12 · `estetica-lo-de-siempre` · Centros de estética · Sistema a medida de ficha de clienta por sesión (cada sesión con tratamiento, producto y concentración, foto antes/después, reacción y quién atendió; la ve cualquier cosmetóloga en la tablet; aviso de alergia) · Línea "ANTES QUE TODO" · cierre "Comentá FICHA" · reservado por la corrida 16-12 03:14
 
 
 
