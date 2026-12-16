@@ -124,3 +124,13 @@ arranca con el corte; 0,45 s de cola).
     más fuerte), así que se dejó. Por las dudas se generaron dos tomas nuevas (15-lorena-d/e, partes/lineas-r2.tsv,
     medidas una vez): el STT las oye igual "Comenta" (no marca tildes) y la e perdió "FICHA"; no se usan.
 - Render r2: 1032 s; paso10 -13,9 LUFS, TP -2,7. Voz-resto mínimo +7,5 LU; SFX máx -31,3. Portada sin cambios (el fondo limpio de P1 no cambió).
+
+## Ronda 3 (pasada final de arte)
+**42,47 s.** Parte 1 0-18,61 · cartel 18,61-20,89 · parte 2 20,89-42,47 = 21,58 s (51 %) · cierre 39,17-42,47.
+- M1 P5 (14,71-18,61) y Q4/Q4b (33,87-35,47 y 37,43-39,17): cámara más abierta (fov 68 → 66, más atrás): las dos cabezas
+  y la tablet del atril enteras; el aro lejano de los lentes de Graciela se esconde (el más lejos de la cámara).
+- M2 sin el plano de 0,3 s de Lorena con el celular: a 8,66 corte directo al chat de Carolina (sin whoosh).
+- M3 la línea chica entra con la tarjeta (39,29); tarjeta (top 1050) y línea (top 1660) más abajo.
+- B1 la burbuja que pisaba "tarde…" más abajo (cy 1640). B2 sonrisa de Lorena desde el corte (39,17), boca menos abierta.
+- Mezcla: voz-resto ≥ +6 LU salvo 33,0 s (+3,1): la ventana de 400 ms agarra la cola de "Divina…" (ya en -32) y el ding de
+  Reservado (33,22); falso positivo. SFX máx -30,9. Render r3: 990 s; paso10 -13,9 LUFS, TP -2,7.
