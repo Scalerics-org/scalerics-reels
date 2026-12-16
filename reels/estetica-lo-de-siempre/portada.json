@@ -1,0 +1,17 @@
+{
+ "t": 1.6,
+ "chica": "Jueves, 18:00.",
+ "grande": "¿Lo de siempre?",
+ "sello": "ESTÉTICA",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "20%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "cam": "LIMPIO=1 SINAUDIO=1 node gen.mjs; FULL=1 flock /tmp/hyperframes.lock node prev.mjs \"1.6@0.3,1.45,1.15,0.33,1.0,-2.0,56\" renders/prev/port3 → portada-src/fondo-limpio.png (Carolina con la vincha, Lorena con guantes y los tres goteros 10/20/30 %; sin globos) · (r1) más abierto: las dos caras y los tres goteros enteros",
+ "escala_grande": 0.84,
+ "separacion": 10,
+ "interlineado": 1.08
+}
