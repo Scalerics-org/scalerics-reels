@@ -1,0 +1,14 @@
+{
+ "t": 1.2,
+ "chica": "Pastillas en el hierro.",
+ "grande": "¿Quién te autorizó?",
+ "sello": "TALLERES",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.1,
+ "foco": "40%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "(r1) t 1,2 (P1, cámara CAM_PORTADA): el auto de Walter arriba del elevador con la rueda sacada y la pinza, Maxi con la linterna, el reloj en la pared. Fondo limpio en portada-src/fondo-limpio.png (LIMPIO=1 VER=portada, sin capa plana ni burbujas)."
+}
