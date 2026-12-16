@@ -79,3 +79,27 @@ Render 1: 1035 s (17 min, 2 workers, SwiftShader). Render 2 (final): 999 s (16,7
 - En Q1 Lorena se da vuelta y estira la mano a la tablet, pero no la toca exactamente.
 - El cartel arranca a 18,7 s (plan: antes de 18).
 - Portada: fondo limpio del P1 (Carolina, Lorena y los goteros), "Jueves, 18:00." / "¿Lo de siempre?" / ESTÉTICA.
+
+## Ronda 1 de corrección (revisores de arte, sonido y guion)
+**43,0 s.** Parte 1 0-19,21 · cartel 19,21-21,49 · parte 2 21,49-43,0 = 21,51 s (50 %) · tarjeta de cierre 40,02-43,0
+(2,98 s; "Comentá…" arranca 0,3 s antes, sobre el plano de dos; l15 ×1,07; 0,45 s de cola).
+- A1 Vale en Q2: el sombrero apoyado sobre la cara (la copa hacia afuera) y la tapa entera; lentes de sol más chicos.
+- M1 P3 nuevo plano (Carolina, Lorena y el carrito): Lorena mira la cara de Carolina ~0,4 s y recién después toma su
+  gotero (7,64); rótulo "Piel normal: / el de Lorena, / 30 %".
+- M2 P5/Q4/Q4b: Graciela a 3/4 (giro -1,0), sin aros; Lorena girada hacia cámara; cámara más de frente: las dos caras
+  enteras.
+- M3 pausa antes de "¿Vale cuándo vuelve?" 0,72 s y 0,5 s de aire antes del cartel.
+- M4 Q3c: push-in a la selfie a mitad de la nota (zoom 1 → 1,12) con un whoosh suave; "Reservado ✓" 0,4 s después de la voz.
+- M5 l15 ×1,07, cola 0,45 s, tarjeta 2,98 s.
+- M6 portada: fondo limpio más abierto (las dos caras y los tres goteros enteros); "interlineado" 1,08 (opción nueva y
+  opcional en herramientas/portada.mjs, por defecto igual que antes) para que el "¿" no pise la S; escala 0,84.
+- M7 iris desde la cara de Lorena (520, 700) y más rápido (0,22 s).
+- B1 "Producto, %, minutos y quién: / en cada sesión". B2 la sesión de hoy entra entera (pop) y "Peeling 20 %" ajustado al
+  ancho (no toca las miniaturas). B3 el aviso de Vale dice "sáb 11:04 · dos días después". B4 Lorena menos agachada (P4,
+  Q1, Q1c). B5 Q1c encuadre corrido a la derecha (sin el ojo de Carolina en el borde). B6 goteros más separados y la cinta
+  con letra más chica: se lee "10 %", "20 %", "30 %". B7 el celular de la arena con funda navy, más grande y a la vista.
+  B8 textos de la ficha ≥ 40 px de lienzo (×1,22 en pantalla): "12/11 · atendió Vale", "jueves 14/1 · 18:00", "En su
+  ficha". B9 cierre: cámara mira más arriba (Lorena baja), tarjeta y línea chica más abajo. B10 pop de la alerta -36, tics
+  -40, olas/ronquido/gaviota de Q2 más bajos: SFX máx -31,3. B11/B12 tono de sala (zumbido-largo, -47/-50) en P1 y en la
+  pausa del aviso: sin silencio digital. B13 las letras del cartel entran casi juntas (0,018 s entre letras).
+- Mezcla: voz-resto mínimo +6,9 LU en todos los tramos. Render r1: 1010 s; paso10 -13,9 LUFS, TP -2,7. check: 0 errores.
