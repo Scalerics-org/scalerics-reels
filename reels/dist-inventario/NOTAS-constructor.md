@@ -159,3 +159,23 @@ medir-sfx.py tramos sin voz ≤ −31,4 LUFS. Pasada completa con `hyperframes s
   fuentes.md "12 pasillos, uno por empleado".
 - **No tocado:** cartel (el común de los dist-*), burbuja de Q4 sobre el "30" del calendario, raya del techo en P3,
   texto chico del celular en P4r (diegético), Q4 arriba sigue fijo (abajo hay push-in).
+
+## Ronda 3 (16-12, sobre revision-arte-r2)
+Sin cambios de tiempos ni de audio (45,47 s; mezcla.wav la misma de la ronda 2). Sin render. `check`: 0 errores.
+Verificado con `hyperframes snapshot` (página completa) en cada tramo tocado: renders/snap/r3a (0 · 1,5 · 8,3 · 8,9 · 15,0 ·
+16,0 · 16,6 · 16,9 · 19,0 · 24,3 · 24,9 · 25,3 · 25,8 · 30,2 · 31,5 · 34,0 · 37,0 · 38,0 · 38,8), r3b (P5b 16,5-16,8, Q1g
+24,2-24,95, Q3) y r3c (Q3 29,9-32,3, después del último retoque).
+- **M1 (P3):** cámara un poco más atrás y más arriba (fov 54): el reloj entero; el rótulo sigue entre el reloj y el corcho.
+- **M2 (P5):** más abierta (fov 62): las caras de Nico y Rubén dentro del cuadro; la caja "PASAR A LA PLANILLA" grande.
+- **M3 (Q1g):** sin push-in (un leve retroceso) y mirando un poco más arriba: "PASILLO B" entera todo el plano; Nico de 3/4
+  mirando el celular (quieto, a la derecha del pallet); Leo y Seba fuera de cuadro.
+- **M4 (Q2):** la pantalla del celular de Nico girada hacia cámara (mira al punto medio entre su cabeza y la cámara): se
+  ve el celular con su pantalla, el haz y el marco verde.
+- **M5 (Q3):** cámara más alta y más atrás (fov 38): el monitor entero, la cara de Rubén entera, el frente del escritorio
+  baja a ~28 % del cuadro.
+- **B1:** cuadro 0 un paso más cerca (Rubén más grande, "DISTRIBUIDORAS" libre). **B3:** en P5d ya no están Leo ni Mica
+  atrás. **B4:** las casas de afuera con ventanas con marco crema, puerta navy y toldo verde apagado. **B5:** Nico de 3/4
+  en Q5. **B6:** la cinta va sobre la unión de las solapas (a lo largo de x, media cinta en cada solapa) y el cúter la
+  recorre de punta a punta: al abrirse, queda cortada. **B7:** la burbuja del contador 35 px más arriba (la cola no entra
+  en la coronilla).
+- **No tocado:** B2 (rayas de banderas arriba), B8, B9.

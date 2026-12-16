@@ -400,7 +400,8 @@ const AFUERA = new THREE.Group(); scene.add(AFUERA);
   for (let i = 0; i < 6; i++) {
     const w = 3.2, h = 3.6 + (i % 3) * 0.9, x = -2.5 + i * 3.25, z = Z0 + 9.5;
     AFUERA.add(caja(w - 0.1, h, 2.5, mat(cols[i], 0.9), x, Y + h / 2, z, 0.02)); AFUERA.add(caja(w, 0.22, 2.6, M.navy3, x, Y + h + 0.08, z, 0.02));
-    for (const dx of [-0.75, 0.75]) for (const dy of [1.3, 2.7]) if (dy < h - 0.6) AFUERA.add(caja(0.8, 0.85, 0.05, mat(0x2c4268, 0.3), x + dx, Y + dy, z - 1.26, 0.01));
+    for (const dx of [-0.85, 0.85]) for (const dy of [1.35, 2.75, 4.0]) if (dy < h - 0.55) { AFUERA.add(caja(0.95, 0.95, 0.06, M.cr, x + dx, Y + dy, z - 1.27, 0.01)); AFUERA.add(caja(0.8, 0.8, 0.07, mat(0x2c4268, 0.3), x + dx, Y + dy, z - 1.28, 0.01)); }
+    AFUERA.add(caja(0.9, 1.9, 0.07, M.navy3, x, Y + 0.95, z - 1.28, 0.01)); AFUERA.add(caja(w + 0.1, 0.3, 0.4, M.toldo, x, Y + 2.15, z - 1.45, 0.02));   // (r3) puerta y toldo
   }
   const copa = new THREE.IcosahedronGeometry(1, 0);
   for (const x of [1.2, 9.6]) { AFUERA.add(mesh(new THREE.CylinderGeometry(0.1, 0.13, 2.4, 8), mat(0x6b4f3a, 0.9), x, Y + 1.2, Z0 + 7.0)); const c = mesh(copa, M.hoja, x, Y + 2.9, Z0 + 7.0); c.scale.set(1.1, 1.0, 1.1); AFUERA.add(c); }
@@ -489,9 +490,10 @@ function crearPaquete() { const m = new THREE.Mesh(PAQ_GEO, PAQ_MAT); m.castShad
   for (const s of [-1, 1]) { const piv = new THREE.Group(); piv.position.set(0, h, s * d / 2); CAJA_AB.add(piv); const sp = cajaS(w - 0.01, 0.006, d / 2 - 0.004, km, 0, 0, -s * (d / 4)); piv.add(sp); piv.userData.s = s; solapas.push(piv); }
   // la cinta: dos mitades (se separan cuando el cúter pasa)
   const cm = mat(0xd8c49a, 0.3);
-  cintaA = cajaS(0.05, 0.004, d / 2, cm, 0, 0.005, -d / 4); cintaB = cajaS(0.05, 0.004, d / 2, cm, 0, 0.005, d / 4);
+  // (r3) la cinta va sobre la unión de las solapas (a lo largo de x): media cinta en cada solapa, así al abrir queda cortada
+  cintaA = cajaS(w - 0.02, 0.004, 0.026, cm, 0, 0.005, 0); cintaB = cajaS(w - 0.02, 0.004, 0.026, cm, 0, 0.005, 0);
   solapas[0].children[0].add(cintaA); solapas[1].children[0].add(cintaB);
-  cintaA.position.set(0, 0.005, 0); cintaB.position.set(0, 0.005, 0);
+  cintaA.position.set(0, 0.005, d / 4 - 0.013); cintaB.position.set(0, 0.005, -(d / 4 - 0.013));
   sombras(CAJA_AB);
 }
 const CAJA_AB0 = V3(3.68, Y, -7.42);
@@ -1057,7 +1059,7 @@ function verLugares(L) { for (const k in GRUPOS) for (const g of GRUPOS[k]) g.vi
 const R1 = { x: 5.6, z: -3.75 };
 const EQ1 = { nico: [4.72, -4.55], dario: [6.48, -4.55], javi: [4.45, -5.75], mica: [6.75, -5.75], leo: [4.45, -3.2], seba: [6.8, -3.2] };
 // Q1g: cada uno entra a su pasillo (x del pasillo, z de arranque)
-const EQG = { nico: [3.82, -9.55], dario: [PAS.C - 0.15, -9.7], javi: [PAS.A + 0.4, -9.75], mica: [PAS.A - 0.35, -10.8], seba: [PAS.B + 0.1, -11.3], leo: [PAS.B - 0.6, -10.2] };
+const EQG = { nico: [3.98, -9.95], dario: [PAS.C - 0.15, -9.7], javi: [PAS.A + 0.4, -9.75], mica: [PAS.A - 0.35, -10.8],  };   // (r3) Leo y Seba fuera de cuadro
 // P2 / Q2: el pallet (PG); Nico a la izquierda, Darío a la derecha
 const N2 = { x: 2.27, z: -9.12 }, D2 = { x: 3.93, z: -9.12 };
 const RP2 = { x: 3.1, z: -8.02 }, NP2 = { x: 2.56, z: -8.62 }, DP2 = { x: 3.64, z: -8.62 };
@@ -1065,7 +1067,7 @@ const R4 = { x: 4.35, z: -7.55 };
 const RQ2 = { x: 4.9, z: -8.05 };
 const RC = { x: 4.02, z: -3.55 }, NB = { x: 4.9, z: -3.35 };   // (r2) Q5/C: Rubén junto al corcho; Nico a su lado, bajo la persiana   // Q5: Nico atrás a la derecha de Rubén (de frente a la cámara, mira a Rubén)
 // ================= LOS ENCUADRES [px, py, pz, mx, my, mz, fov] =================
-const CAM0 = [5.6, Y + 1.62, -8.6, 5.6, Y + 1.98, -3.0, 54], CAM0b = [5.6, Y + 1.62, -8.1, 5.6, Y + 1.98, -3.0, 54];
+const CAM0 = [5.6, Y + 1.62, -8.15, 5.6, Y + 1.98, -3.0, 54], CAM0b = [5.6, Y + 1.62, -7.7, 5.6, Y + 1.98, -3.0, 54];
 const CAM_P2 = [3.1, Y + 0.72, -5.15, 3.1, Y + 1.02, -9.3, 60], CAM_P2b = [3.1, Y + 0.72, -5.4, 3.1, Y + 1.02, -9.3, 60];   // (r2) más baja y cerca: el grupo llena hasta abajo
 const PLANOS = [
   ["P1", 0, [[0, ...CAM0], [T.p1c, ...CAM0b]]],
@@ -1073,23 +1075,23 @@ const PLANOS = [
   ["P2", T.p2, [[T.p2, ...CAM_P2b], [T.p2i, ...CAM_P2]]],
   ["P2i", T.p2i, [[T.p2i, PG.x, Y + 1.21, -6.8, PG.x, Y + 1.19, -8.6, 40], [T.p2r, PG.x, Y + 1.21, -6.92, PG.x, Y + 1.19, -8.6, 40]]],
   ["P2r", T.p2r, [[T.p2r, RP2.x, Y + 1.5, -5.5, RP2.x, Y + 1.32, -8.3, 44], [T.p3, RP2.x, Y + 1.52, -6.0, RP2.x, Y + 1.38, -8.3, 44]]],
-  ["P3", T.p3, [[T.p3, CORCHO.x, Y + 1.88, -4.35, CORCHO.x, Y + 1.88, CORCHO.z, 52], [T.p3b, CORCHO.x, Y + 1.88, -4.28, CORCHO.x, Y + 1.88, CORCHO.z, 52]]],
+  ["P3", T.p3, [[T.p3, CORCHO.x, Y + 1.98, -4.5, CORCHO.x, Y + 1.98, CORCHO.z, 54], [T.p3b, CORCHO.x, Y + 1.98, -4.45, CORCHO.x, Y + 1.98, CORCHO.z, 54]]],
   ["P3b", T.p3b, null],
   ["P4", T.p4, [[T.p4, R4.x + 0.05, Y + 1.5, -4.75, R4.x, Y + 1.3, R4.z, 42], [T.p4t, R4.x + 0.05, Y + 1.5, -4.95, R4.x, Y + 1.3, R4.z, 42]]],
   ["P4t", T.p4t, null],
   ["P4r", T.p4r, [[T.p4r, R4.x + 0.03, Y + 1.55, -5.0, R4.x, Y + 1.38, R4.z, 42], [T.p5, R4.x + 0.03, Y + 1.55, -5.25, R4.x, Y + 1.39, R4.z, 42]]],
-  ["P5", T.p5, [[T.p5, 3.15, Y + 1.35, -4.6, 3.12, Y + 1.0, -8.6, 56], [T.p5b, 3.15, Y + 1.34, -4.8, 3.12, Y + 1.0, -8.6, 56]]],
+  ["P5", T.p5, [[T.p5, 3.12, Y + 1.38, -4.35, 3.1, Y + 1.0, -8.6, 62], [T.p5b, 3.12, Y + 1.37, -4.5, 3.1, Y + 1.0, -8.6, 62]]],
   ["P5b", T.p5b, [[T.p5b, CAJA_AB0.x, Y + 1.02, CAJA_AB0.z + 0.16, CAJA_AB0.x, Y + 0.22, CAJA_AB0.z, 44], [T.p5c, CAJA_AB0.x, Y + 0.97, CAJA_AB0.z + 0.15, CAJA_AB0.x, Y + 0.22, CAJA_AB0.z, 44]]],
   ["P5c", T.p5c, [[T.p5c, 3.6, Y + 1.25, -5.3, 3.95, Y + 1.0, -8.0, 44], [T.p5d, 3.61, Y + 1.25, -5.5, 3.95, Y + 1.0, -8.0, 44]]],
   ["P5d", T.p5d, [[T.p5d, 2.95, Y + 1.15, -5.1, 3.82, Y + 1.5, -8.5, 58], [P1, 3.0, Y + 1.15, -5.35, 3.82, Y + 1.5, -8.5, 58]]],
   // ---- parte 2 ----
   ["Q1", P2, [[P2, ...CAM0], [T.q1g, ...CAM0b]]],
-  ["Q1g", T.q1g, [[T.q1g, 3.25, Y + 2.05, -6.4, 3.1, Y + 1.25, -10.5, 64], [T.q2, 3.25, Y + 2.0, -6.7, 3.1, Y + 1.25, -10.5, 64]]],
+  ["Q1g", T.q1g, [[T.q1g, 3.3, Y + 2.0, -6.55, 3.2, Y + 1.5, -10.5, 64], [T.q2, 3.3, Y + 2.02, -6.4, 3.2, Y + 1.5, -10.5, 64]]],
   ["Q2", T.q2, [[T.q2, 1.55, Y + 1.3, -7.35, 2.55, Y + 1.05, -9.15, 54], [T.q2i, 1.6, Y + 1.3, -7.5, 2.55, Y + 1.05, -9.15, 54]]],   // (r2) más cerca: el celular apuntando a la caja y el haz
   ["Q2i", T.q2i, null],
   ["Q2d", T.q2d, [[T.q2d, 4.75, Y + 1.55, -6.55, 3.95, Y + 1.4, -8.9, 42], [T.q2r, 4.7, Y + 1.55, -6.7, 3.95, Y + 1.4, -8.9, 42]]],
   ["Q2r", T.q2r, [[T.q2r, RQ2.x - 0.25, Y + 1.5, -5.4, RQ2.x, Y + 1.32, RQ2.z, 42], [T.q3, RQ2.x - 0.25, Y + 1.5, -5.6, RQ2.x, Y + 1.32, RQ2.z, 42]]],
-  ["Q3", T.q3, [[T.q3, 0.15, 1.55, 2.6, -0.36, 1.06, -1.3, 40], [T.q3b, 0.15, 1.54, 2.4, -0.36, 1.07, -1.3, 40]]],
+  ["Q3", T.q3, [[T.q3, -0.25, 2.3, 3.2, -0.42, 1.14, -1.25, 38], [T.q3b, -0.25, 2.28, 3.05, -0.42, 1.15, -1.25, 38]]],
   ["Q3b", T.q3b, null],
   ["Q4", T.q4, null],
   ["Q5", T.q5, [[T.q5, 4.4, Y + 1.5, -7.0, 4.2, Y + 1.55, -3.0, 58], [T.q5b, 4.38, Y + 1.5, -6.75, 4.2, Y + 1.55, -3.0, 58]]],
@@ -1235,7 +1237,7 @@ function poseNico(t, pa, cv) {
     return pr;
   }
   if (pa === "Q5" || pa === "Q5b") {
-    const pr = pose(NB.x, Y, NB.z, giroA(NB.x, NB.z, RC.x, RC.z) + 0.75, t);
+    const pr = pose(NB.x, Y, NB.z, giroA(NB.x, NB.z, RC.x, RC.z) - 0.75, t);
     cara(pr, SONRIE(0.6)); pr.cabeza = { giro: 0.3, asiente: 0.02, ladea: -0.05 };
     bocaVoz(pr, t, T.n15, ENV.n15, 0.7);
     return pr;
@@ -1277,7 +1279,9 @@ function poseContador(t) {
 function poseExtra(per, k, t, pa) {
   if (pa === "Q1g") {
     const [x, z0] = EQG[k], u = sg(t, T.q1g - 0.2, T.q2 + 0.3), z = z0 - 0.7 * u;
-    const pr = pose(x, Y, z, Math.PI * 0.62 * (x < 3.1 ? -1 : 1) + (x < 3.1 ? -0.2 : 0.2), t, { paso: 1 }); cara(pr, SONRIE(0.4)); pr.cabeza = { giro: 0, asiente: 0.25, ladea: 0 }; return pr;   // (r2) de costado, el celular a la vista
+    const pr = pose(x, Y, z, Math.PI * 0.62 * (x < 3.1 ? -1 : 1) + (x < 3.1 ? -0.2 : 0.2), t, { paso: 1 }); cara(pr, SONRIE(0.4)); pr.cabeza = { giro: 0, asiente: 0.25, ladea: 0 };
+    if (k === "nico") { pr.z = z0; pr.giro = 0.95; pr.paso = 0; pr.cabeza = { giro: 0.2, asiente: 0.28, ladea: 0.04 }; }   // (r3) de 3/4, mirando el celular
+    return pr;   // (r2) de costado, el celular a la vista
   }
   const [x, z] = EQ1[k];
   const pr = pose(x, Y, z, giroA(x, z, R1.x, R1.z), t);
@@ -1360,7 +1364,8 @@ function renderAt(tIn) {
       // marco verde sobre la caja (0,05 → 0,55 s del plano), después baja el celular para cargar el 38
       const box = V3(PG.x - 0.28, Y + 1.12, PG.z + 1.5 * GB.d + 0.012);   // una caja del frente, la esquina de Nico
       const u = eio(sg(t, T.q2, T.q2 + 0.12)) * (1 - eio(sg(t, T.scan + 0.5, T.scan + 0.75)));
-      sostener(nico, pn, "D", celN, cabezaW(nico).add(V3(0, 0.05, 0)), V3(lerp(-0.12, -0.02, u), lerp(0.32, 0.42, u), lerp(0.32, 0.5, u)), 1.25);
+      const mN = cabezaW(nico).add(V3(0, 0.05, 0)).lerp(V3(cp[0], cp[1], cp[2]), 0.45);   // (r3) la pantalla girada ~35° hacia cámara
+      sostener(nico, pn, "D", celN, mN, V3(lerp(-0.12, -0.02, u), lerp(0.32, 0.42, u), lerp(0.32, 0.5, u)), 1.25);
       if (t >= T.q2 + 0.05 && t < T.scan + 0.5) { celN.updateMatrixWorld(true); const top = celN.localToWorld(V3(0, 0.07, -0.01)); apuntar(top, box); HAZ_P.visible = true; HAZ_P.position.copy(box); HAZ_P.rotation.set(0, 0, 0); }
     }
   }
@@ -1403,7 +1408,7 @@ function renderAt(tIn) {
     CAJA_AB.visible = true; CAJA_AB.position.copy(CAJA_AB0); CAJA_AB.rotation.set(0, 0.15, 0);
     const ab = eo(sg(t, T.corta + 0.3, T.corta + 0.48)); for (const s of solapas) s.rotation.x = s.userData.s * ab * 2.1;
     for (const [k, per] of [["R", ruben], ["N", nico], ["D", dario], ["L", leo], ["M", mica]]) {
-      per.raiz.visible = pa === "P5c" ? k === "R" || k === "N" : pa !== "P5b";
+      per.raiz.visible = pa === "P5b" ? false : pa === "P5c" ? k === "R" || k === "N" : pa === "P5d" ? k !== "L" && k !== "M" : true;   // (r3) en P5d sin los de atrás
       let pr;
       if (k === "R") pr = poseRuben(t, pa, cp); else if (k === "N") pr = poseNico(t, pa, cp); else if (k === "D") pr = poseDario(t, pa, cp);
       else { const s = SEAT[k]; pr = pose(s[0], Y - 0.18, s[1], k === "L" ? 0.55 : -0.5, t, { sentado: 1, inclina: 0.16 }); cara(pr, { ...CANSADO, ojos: { x: 0, y: -0.3, abiertos: 0.6, tension: 0.2 } }); pr.cabeza = { giro: 0, asiente: 0.2, ladea: k === "L" ? 0.12 : -0.1 }; pr.manoI = [0.22, 0.12, 0.34]; pr.codoI = [1, -0.5, -0.2]; pr.manoD = [-0.22, 0.12, 0.34]; pr.codoD = [-1, -0.5, -0.2]; if (pa === "P5d") cara(pr, { ...SONRIE(0.3), ojos: { x: 0, y: -0.2, abiertos: 0.8, feliz: 0.1 } }); }
@@ -1421,9 +1426,8 @@ function renderAt(tIn) {
       ruben.raiz.visible = false; CUTER.visible = true; CUTER.scale.setScalar(1.6);
       const u = eio(sg(t, T.corta - 0.08, T.corta + 0.3)), up = sg(t, T.corta + 0.3, T.corta + 0.45);
       CAJA_AB.updateMatrixWorld(true);
-      const p = CAJA_AB.localToWorld(V3(0.0, GB.h + 0.06 + 0.18 * up, lerp(GB.d / 2 + 0.02, -GB.d / 2 - 0.02, u)));
-      CUTER.position.copy(p); CUTER.rotation.set(0.55, CAJA_AB.rotation.y + Math.PI, 0);
-      cintaA.visible = cintaB.visible = true; cintaB.scale.z = 1; cintaA.scale.z = 1;
+      const p = CAJA_AB.localToWorld(V3(lerp(GB.w / 2 + 0.03, -GB.w / 2 - 0.03, u), GB.h + 0.06 + 0.18 * up, 0));
+      CUTER.rotation.order = "YXZ"; CUTER.position.copy(p); CUTER.rotation.set(0.55, CAJA_AB.rotation.y - Math.PI / 2, 0);   // (r3) por la unión de las solapas
     }
   }
   // ================= Q2d: Darío asoma con la lapicera · Q2r: Rubén con el celular =================
@@ -1488,7 +1492,7 @@ function renderAt(tIn) {
     const fijo = (k, x, y, ti, fin, obj = null) => { if (t >= ti - 0.04 && t < fin) ponerGlobo(GL[k], x, y, ent(ti - 0.04), obj, 1); };
     const rot = (k, y, ti, fin, x = 540) => { if (t >= ti && t < fin) ponerGlobo(ROTU[k], x, y, ent(ti), null, 2); };
     if (sp) {
-      PROY = [camA, 0]; di("c6b", contador, T.c6b, T.q5, 1, 0, 40, 930, 60);
+      PROY = [camA, 0]; di("c6b", contador, T.c6b, T.q5, 1, 0, 40, 930, 95);
       PROY = [camB, 1]; if (t >= T.r14 - 0.04) dos("r14", ruben, T.r14, CORTE.r14, T.q5, 1, 0, 990, 1880, 40);
       PROY = null; ponerCostura(true);
     }
