@@ -23,8 +23,8 @@ pastillas se cambian de a pares (por eso "las pastillas de adelante", el juego d
   "no entraron" ese día.
 - "Te llamé cinco veces.": la cuenta del caso (el inserto del final puede mostrar "Mecánica Óscar (5)" en las perdidas).
 - La boleta del recuerdo ("Correa · $ 5.400") es de otra vez, inventada; no se suma a nada.
-- Panel de la parte 2: Daniel bujes $ 7.900 "Solo lo pedido" 11:15; Sergio correa $ 12.600 "Esperando" (enviado 12:05).
-  Inventados.
+- Panel de la parte 2: Daniel bujes $ 7.900 "Solo lo pedido 10:20"; Sergio correa $ 12.600 "Esperando · 10:35". Inventados.
+  (Constructor: el plan decía 11:15 y 12:05, pero el panel se ve a las 10:42: se pasaron a horas anteriores para que cierre.)
 - Matrículas SBC 4127 (la de la serie), SDA 6182 (Daniel, la de taller-te-transfiero) y SAF 7713 (Sergio), orden 1.640 y "Mecánica Óscar": inventados.
 
 **Sin marcas.** Ni de autos (hatchback blanco genérico, sin logo), ni de repuestos, ni de chat (WhatsApp se nombra en
@@ -43,7 +43,14 @@ mudas) · narrador del cartel Rasalgethi, toma nueva ("Una aprobación con foto 
 `partes/NN-<personaje>.txt`; tonos en `partes/lineas.tsv`.
 
 ## Música y efectos
-A completar por el constructor. Todo real y con licencia, reusando lo que ya está en el repo (créditos en
-`reels/taller-te-transfiero/fuentes.md` y `reels/taller-filtro/fuentes.md`): pizzicato de taller-filtro, vibración del
-celular (`vibra.wav`), tono de llamada, `notification.mp3`, `cero.mp3` (dings de "Aprobado"), elevador/hidráulico si hay
-uno real, `bocina.wav`, `motor.mp3`, `whoosh`, `stinger.wav`, `calle-tramo.wav`. Nada sintetizado con ffmpeg.
+Todo real y con licencia, ya en el repo; no hay nada sintetizado con ffmpeg.
+- Del proyecto de taller-te-transfiero (créditos en `reels/taller-te-transfiero/fuentes.md` y `reels/taller-filtro/fuentes.md`):
+  `bgm/pizzicato*.wav` (younoise, Freesound, CC0), `calle-tramo.wav`, `stinger.wav`, `cero.mp3`, `bsb-neumatica.wav`,
+  `auto-pasa.wav`, `elevador.wav` (BigSoundBank, CC0), `vibra.wav` (SpliceSound, Freesound, CC0), `k-tick-1.wav`,
+  `k-metal-click.wav`, `k-plastico.wav`, `k-cloth_1.wav` (Kenney, CC0), `papel.wav`, `paso-*.wav`, y la biblioteca de
+  HyperFrames (`whoosh`, `whoosh-short`, `pop`, `notification`, `click-soft`, `glitch-1`).
+- `sfx/k-tono.wav` (el tono de la llamada saliente de Óscar): "tone1", Kenney (kenney.nl), CC0 1.0 (de reels/corralon-presupuesto).
+- `sfx/bsb-foto.wav` (el obturador de la tablet en Q1): "Trigger of camera #1" (#2394), BigSoundBank, CC0 1.0,
+  https://bigsoundbank.com/trigger-of-camera-1-s2394.html (de reels/corralon-camion).
+- `sfx/bsb-murmullo.wav` (el murmullo de la reunión de Walter): "Small Restaurant Conversations" (#3542), Joseph Sardin,
+  BigSoundBank, CC0 1.0, https://bigsoundbank.com/small-restaurant-conversations-s3542.html (copiado de reels/gym-clase-suspendida).

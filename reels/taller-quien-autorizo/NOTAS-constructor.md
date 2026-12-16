@@ -1,0 +1,115 @@
+# taller-quien-autorizo · notas del constructor (16-12)
+
+Proyecto con la forma de taller-te-transfiero: todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/*.html,
+index.html, assets/audio/mezcla.wav). La escena 3D está en `assets/tres.js`, que se ARMA concatenando las partes de
+`partes/tmp/` (editar ahí y volver a concatenar; o editar `assets/tres.js` directo y dejar de usar las partes):
+```
+cat partes/tmp/t-head.js partes/tmp/t-mundo.js partes/tmp/t-pantallas.js partes/tmp/t-escena.js partes/tmp/t-poses.js partes/tmp/t-render.js > assets/tres.js
+```
+- `t-head.js`: infraestructura de taller-te-transfiero (render, luces, auto, taller "Mecánica Óscar", elevador, banco,
+  estantería, manos de inserto, tarjetas/globos/rótulos/guías). Cambio: `tick()` con save/restore (el texto después del
+  tilde salía verde sobre verde).
+- `t-mundo.js`: el auto de Walter arriba del elevador (CAR_Y 0,78) con la rueda delantera izquierda sacada: **FRENO** (disco
+  con rayas y borde oxidado, campana con 4 espárragos, pinza roja apagada con ventana, la pastilla: chapa de acero brillante
+  sin material y el filo raspado), el **hueco** de la rueda (semicírculo oscuro), la rueda acostada en el piso, la
+  **linterna** de Maxi (haz cónico aditivo + SpotLight suave), la orden de papel 1.640, la **boleta** "Correa · $ 5.400", el
+  **reloj de pared** (arriba del portón, a la izquierda), y la **oficina de Walter** en x = 20 (pantalla "Ventas ·
+  trimestre", mesa de madera clara, taza, cuaderno, sillas; en la oficina el sol y su sombra se mudan a la mesa).
+- `t-pantallas.js`: celular de Óscar ("Walter · llamando…"), celular de Walter (dorso con cámara; brillo azulado en el
+  borde cuando vibra boca abajo; llamada entrante "Mecánica Óscar · llamando…" → "Llamada rechazada · 6 llamadas
+  perdidas"; chat genérico con la FOTO, "Pastillas delanteras: en el hierro.", "Cambio: $ 9.200", "Total con lo pedido:
+  $ 16.500", [Aprobar] [Solo lo pedido] → "Aprobado ✓ 10:42 · queda en la orden"), la tablet de mano (orden 1.640 con lo
+  pedido, el recuadro "Encontrado" con la foto, [Enviar a Walter] → "Enviado 9:42 · Esperando aprobación…"; y en Q4 el
+  registro "Aprobado por Walter 10:42 · martes 15/12 · con foto") y la tablet del atril (Q3t: "Aprobado por Walter · 10:42"
+  y el panel **"Esperando aprobación"** con tres autos). `dibujarFoto()` es la misma foto en las tres pantallas. Distinto de
+  taller-esta-pronto: orden de trabajo en tablet, panel de espera, registro con hora; no es un botón suelto en un chat.
+- `t-escena.js` (cámaras, PLANOS, personajes, globos), `t-poses.js`, `t-render.js` (renderAt).
+- `assets/personajes.js` = el de taller-te-transfiero (Óscar, Maxi, Walter, Graciela = ELENCO.clienta). Los dos compañeros
+  de la reunión son DEFECTO con otra ropa, siempre de espaldas.
+
+## Comandos (desde reels/taller-quien-autorizo)
+```
+TOMAS="a b c" bash partes/reintentar.sh    # tomas Gemini (20 líneas × 3 = 60, ya hechas)
+bash partes/medir-tomas.sh                 # recorta y mide "oyó:" UNA vez (partes/rec/medidas.tsv; ya hecho, no repetir)
+bash partes/procesar.sh                    # assets/voice/ desde las tomas elegidas (no llama al STT: las palabras de o20 y
+                                           # del narrador salen de partes/tmp/pal-*.json escaladas por el atempo)
+node gen.mjs                               # todo; SINAUDIO=1 no rehace la mezcla; MEDIR=1 stems; LIMPIO=1 / VER=portada
+python3 medir.py                           # voz contra resto por tramos de 0,5 s (después de MEDIR=1 node gen.mjs)
+python3 medir-sfx.py <mp4 o mezcla.wav> assets/audio/stem-voz.wav   # tramos sin voz (techo -31)
+./snap.sh "t1,t2,…" nombre && ./hojas.sh renders/snap/nombre        # snapshots con el candado
+./pv.sh "t1,t2,…" nombre                   # solo la capa 3D (prev.mjs con el candado)
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/taller-quien-autorizo.mp4
+bash paso10.sh                             # paso 10 (loudnorm en dos pasadas) → renders/taller-quien-autorizo-final.mp4
+```
+Portada: `portada-src/fondo-limpio.png` ya está (LIMPIO=1 VER=portada, snapshot en 18,56: el plano a dos de P3w, Walter con
+las manos abiertas, Óscar y Maxi, el elevador atrás). portada.json: t 18,56, zoom 1,2, foco 45 % (el auto arriba casi no
+se ve en ese cuadro: si la portada pide "el objeto que duele", alternativa = P1 en 1,0 con la rueda sacada y la linterna).
+Ojo: después de LIMPIO=1 hay que volver a correr `SINAUDIO=1 node gen.mjs` (ya hecho: tiempos3d.js tiene LIMPIO = false).
+
+## Voces (partes/procesar.sh; "oyó:" en partes/rec/medidas.tsv, medido una sola vez; elegidas por STT y duración, sin oído humano)
+Óscar Charon · Walter Umbriel · Maxi Puck · narrador Rasalgethi (toma nueva). Graciela muda (burbuja "¿Hay lugar?").
+m1 01-maxi-c ×1,12 (pausa de "Jefe," a 0,2) · o2 02-oscar-b · m3 03-maxi-b · w4 04-walter-b · o5 05-oscar-c · m6 06-maxi-c ·
+w7 07-walter-b ×1,1 (la única que dice "Óscar"; pausa 0,18) · o8 08-oscar-b (STT: "llamé 5 veces": el "Te" suena suave en
+las tres) · w9 09-walter-a · w10 10-walter-a ("sí Yo siempre digo que sí") · w11 11-walter-c ×1,1 (pausas a 0,14 y 0,28) ·
+narrador 12-narrador-c ×1,1 · o13 13-oscar-c ×1,08 ("cárgalo": el STT pone el acento; revisar con oído) · m14 14-maxi-a
+("pasa a Graciela") · w15 15-walter-a (susurro, +2,5 dB en la mezcla) · w16 16-walter-b ×1,1 (pausa 0,24) · o17
+17-oscar-a ×1,06 (la micro pausa después de "Vos." queda en 0,32) · w18 18-walter-b ×1,06 · o19 19-oscar-c (la única que
+dice "con hora") · o20 20-oscar-b ×1,1. m1 se reusa igual en Q1.
+
+## Duración y planos (s): 54,63
+Parte 1 0-25,04 · cartel 25,04-27,77 · parte 2 27,77-51,39 · cierre 51,39-54,63 (APROBADO 51,74; línea chica 53,03).
+Parte 2 + cierre 26,86 s (49 %; con el cartel 54 %). **Más largo que los ~46 s del plan**: las 20 líneas suman ~33 s de
+voz aun con atempo 1,06-1,12 en las largas. Ya recortado: sin la burbuja de Daniel (su camioneta pasa de largo en P2r, sin
+plano propio), sin el plano del elevador que baja (Q1b) ni el del auto de Graciela subiendo (Q2e): el rótulo de Q2 pasó a
+Q3t ("Mientras esperaba, el elevador trabajó / Elevador parado: 0 horas"), y en Q4/C el auto de Graciela está arriba del
+elevador y el de Walter abajo, listo.
+P1 0 (TALLERES MECÁNICOS + "Martes, 9:40.", Maxi con la linterna, el auto arriba; push-in a la pinza, etiqueta "Pastilla:
+en el hierro" 2,01) · P1v 3,16 (inserto: el celular boca abajo vibra y se corre, borde iluminado, tono de llamada) · P1n
+4,41 ("No atiende.", celular en la oreja) · P1m 5,38 (Maxi se encoge de hombros) · FL 7,08 (gris azulado + viñeta, chip "La
+otra vez.", Walter con la boleta) · P1e 8,77 ("Esperamos.", Óscar mira para arriba) · P2 9,84 (general: reloj 10:00 → 12:30)
+· P2g 10,46 (Graciela "¿Hay lugar?" / "Está Walter.") · P2r 12,14 (reloj → 18:05, pasa la camioneta, rótulo rojo 12,49) ·
+P3 13,89 ("18:10.", Walter entra: "¡Óscar!") · P3a 15,11 · P3o 16,24 · P3w 17,71 · P3p 19,05 (la pausa, 0,78 s, música
+cortada) · P3c 19,83 (remate) · P3l 21,47 (Óscar marca; vibra el de Walter 21,97) · P3i 22,27 (inserto "Mecánica Óscar ·
+llamando", "Uh, el taller.", corta 23,95) · P3u 24,25 ("Después llamo.") · cartel · Q1 27,77 · Q1o 30,75 ("Sacale
+foto…") · Q1f 32,92 (flash 33,2) · Q1t 33,52 (orden 1.640, Enviar 34,52, Enviado 34,8) · Q2 35,42 ("10:00.", "Pasá,
+Graciela.") · Q3 37,03 ("10:42.", la reunión) · Q3i 37,73 (chat, Aprobar 38,98) · Q3w 39,68 ("Aprobado.", se tapa la boca;
+el compañero gira) · Q3t 40,79 (tablet del atril: "Aprobado por Walter · 10:42"; panel 41,74; rótulo 42,09) · Q4 43,54
+("18:10.") · Q4o 45,65 ("Vos.") · Q4i 46,42 (registro "10:42") · Q4w 48,18 ("¡Viste!…", puño arriba) · Q4c 49,98 · C 51,39.
+
+## Mezcla
+Como taller-te-transfiero (TECHO -38 antes del bus +6, CAMA 7,5, HUECO_K 0,42). `MEDIR=1 node gen.mjs` + medir.py: mediana
+voz-resto 29,2 LU, **mínimo 14,1 LU** en tramos con voz. medir-sfx.py sobre mezcla.wav: **máximo sin voz -32,3 LUFS**.
+mezcla.wav: -14,2 LUFS, pico -2,7 dBFS. Falta medir sobre el mp4 final (paso10).
+SFX nuevos (todos reales, anotados en fuentes.md): k-tono (tono de la llamada), bsb-foto (obturador), bsb-murmullo
+(reunión). Sin tono de "llamada rechazada" (el toque es click-soft).
+
+## Pasadas propias (sin render; snapshots del preview con el candado)
+- Armado (pv.sh a-h): los personajes miden ~1,4 m con cabezas de 0,6: las cámaras de primer plano a 1,4 m cortaban las
+  caras → todas a ~2,4-3 m y la mira a 1,2; el general no mostraba el auto (portrait angosto) → cámara a z 4,6 mirando al
+  elevador, reloj movido a la izquierda del portón; Maxi y Óscar quedaban de espaldas en P1/P1n/P3o/P1e → cheat a cámara y
+  P1e desde adelante a la izquierda; el celular de Óscar quedaba en el mentón → en la oreja (cabeza local 0,33/0,27);
+  la pinza se quemaba con la luz focal → foco 1,3 y haz más suave; el brillo del celular boca abajo se leía como un papel
+  (rotación al revés) → orientado y azulado con borde difuso.
+- Pasada 1 (renders/snap/p1, cada 0,5 s desde 0): primeros planos con la burbuja sobre la frente → `sobre` 140 (P1e 190);
+  Walter cortado en el plano a dos → WAL_3 x -1,95 y CAM_D fov 56; la pausa P3p con Óscar de nuca → Maxi al lado de Óscar y
+  cámara de frente; "por Walter · 10:42" y "10:42 · queda en la orden" invisibles (verde sobre verde, el bug de tick());
+  Q1t: el rótulo tapaba el botón → rótulo arriba (cy 275) y tablet al 60 %; Q2: el auto de Walter estacionado tapaba a
+  Graciela → no se ve en Q2 (está atrás en Q4); el dedo en alto de "¡Viste!" se podía leer mal → puño arriba.
+- Pasada 2 (renders/snap/p2, cada 0,5 s desde 0,25): el celular del inserto P1v cortado en el borde → cámara cenital
+  centrada; Óscar de nuca en "Esperamos." → frente; CAM_OM corrida.
+- Pasada 3 (renders/snap/p3, cada 0,5 s desde 0): sin cortes, sin texto fantasma, burbujas fuera de las caras.
+- `check --json`: 0 errores.
+Hojas: `renders/snap/p1/h0…h96.png`, `renders/snap/p2/h0…h96.png`, `renders/snap/p3/h0…h96.png`; capa 3D `renders/prev/a…h`.
+
+## Lo que queda dudoso (para los revisores)
+- Duración 54,6 s (plan ~46). Lo que se puede sacar sin tocar el chiste: P1m (Maxi, 1,6 s) quedaría sin contraplano; el
+  plano de la reunión Q3 (0,7 s) arrancando directo en el chat.
+- La pinza es una pieza roja en bloques: se lee como freno junto al disco y la etiqueta, pero no es una pinza "de catálogo";
+  la pastilla en sí es una chapa clara chica que asoma por la ventana (se lee mejor en la FOTO de las pantallas).
+- P1: el auto arriba se ve de frente arriba a la izquierda, no llena la mitad de arriba (Maxi y la rueda ocupan el centro).
+- El general P2/P2r tiene piso vacío en el tercio de abajo (el rótulo lo ocupa en P2r).
+- Q1f: Maxi de espaldas sacando la foto (plano sobre el hombro), la tablet chica; el flash es una capa blanca HTML.
+- Q4c: Óscar baja la tablet de canto (se ve el dorso negro) en "Y ahora queda con hora."
+- Voces sin oído humano: o8 ("Te" suave), o13 ("cárgalo"), m14 ("pasa a Graciela").
+- guion.txt no se actualizó con los recortes (Daniel sin burbuja, Q2 sin el plano del elevador, rótulo de Q2 en Q3t).
