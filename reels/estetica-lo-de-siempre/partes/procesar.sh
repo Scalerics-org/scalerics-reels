@@ -17,5 +17,5 @@ v 11-lorena-c   l11                # "Gracias, Vale." (sincero)
 v 12-carolina-c c12 "atempo=1.06"  # "Divina. Reservame para el mes que viene." (nota de voz)
 pausa 13-lorena-b 0.70 1.03; v 13-lorena-b-p l13   # "Sin vapor. ¿Y los nietos?" (pausa 0,58 → 0,25)
 v 14-graciela-c g14                # "¡Ay! Te cuento."
-v 15-lorena-b   l15                # "Comentá FICHA y te mando cómo funciona para tu centro."
+v 15-lorena-b   l15 "atempo=1.07"  # "Comentá FICHA y te mando cómo funciona para tu centro."
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

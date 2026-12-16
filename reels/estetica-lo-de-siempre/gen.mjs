@@ -34,7 +34,7 @@ T.c1 = 0.15; T.l2 = r2(T.c1 + LEN.c1 + 0.06); T.c3 = r2(T.l2 + LEN.l2 + 0.06);
 T.p2 = r2(T.c3 + LEN.c3 + 0.1); T.p2c = r2(T.p2 + 0.7);
 T.tipea = [r2(T.p2c + 0.05), r2(T.p2c + 0.62)]; T.envia = r2(T.p2c + 0.68); T.resp = r2(T.p2c + 1.12); T.rotQue = r2(T.p2c + 1.5);
 // P3 · el gabinete, plano de dos con el carrito: Lorena mira los tres goteros, toma el de 30 % · "Lo de siempre, entonces."
-T.p3 = r2(T.p2c + 2.2); T.l4 = r2(T.p3 + 0.2); T.toma = r2(T.p3 + 0.35); T.rot30 = r2(T.l4 + LEN.l4 - 0.3);
+T.p3 = r2(T.p2c + 2.2); T.l4 = r2(T.p3 + 0.2); T.mira = T.p3; T.toma = r2(T.p3 + 0.75); T.rot30 = r2(T.l4 + LEN.l4 - 0.3);   // (r1) primero mira la cara de Carolina, después toma su gotero
 // P4 · sábado 11:00, la recepción: Lorena detrás del mostrador con el celular (vibra) · P4i inserto: la foto de Carolina
 // colorada + la nota de voz "Lore, ¿esto era lo de siempre?" · el aviso tardío de Vale · P4r primer plano de Lorena: pausa,
 // "Gracias, Vale." · el rótulo de la plata (de a una línea)
@@ -45,8 +45,8 @@ T.p4r = r2(T.chatV + 0.95); T.l6 = r2(T.p4r + 0.45);
 T.rp1 = r2(T.l6 + LEN.l6 + 0.1); T.rp2 = r2(T.rp1 + 0.5);
 // P5 · el remate del remate: Graciela en el mostrador: "Lorena, lo de siempre." · Lorena congelada · pausa · "¿Vale
 // cuándo vuelve?"
-T.p5 = r2(T.rp2 + 0.65); T.g7 = r2(T.p5 + 0.12); T.l8 = r2(T.g7 + LEN.g7 + 0.42);
-const P1 = r2(T.l8 + LEN.l8 + 0.3);    // termina la parte 1 (arranca el cartel)
+T.p5 = r2(T.rp2 + 0.65); T.g7 = r2(T.p5 + 0.12); T.l8 = r2(T.g7 + LEN.g7 + 0.72);   // (r1) pausa más larga antes del remate
+const P1 = r2(T.l8 + LEN.l8 + 0.5);   // (r1) aire antes del cartel    // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.02));
 // ---- parte 2 ----
 // Q1 · el MISMO encuadre del cuadro 0, ahora con la tablet en el carrito: el MISMO "Lore, haceme lo de siempre." · Lorena
@@ -59,16 +59,16 @@ T.q1c = r2(T.l10 + LEN.l10 + 0.18); T.toma20 = r2(T.q1c + 0.12); T.l11 = r2(T.q1
 T.q2 = r2(T.l11 + LEN.l11 + 0.25); T.rotCual = r2(T.q2 + 0.25);
 // Q3 · inserto de la tablet: la sesión de hoy se escribe sola → "Guardar" → ✓ · Q3c el celular del sábado: la selfie
 // pareja + "Divina. Reservame para el mes que viene." → "Reservado ✓"
-T.q3 = r2(T.q2 + 1.85); T.escribe = [r2(T.q3 + 0.08), r2(T.q3 + 0.6)]; T.guarda = r2(T.q3 + 0.72); T.guardado = r2(T.guarda + 0.15);
-T.q3c = r2(T.guardado + 0.32); T.foto2 = r2(T.q3c); T.c12 = r2(T.q3c + 0.15); T.reserva = r2(T.c12 + LEN.c12 + 0.3);
+T.q3 = r2(T.q2 + 1.95); T.escribe = [r2(T.q3 + 0.08), r2(T.q3 + 0.6)]; T.guarda = r2(T.q3 + 0.72); T.guardado = r2(T.guarda + 0.15);
+T.q3c = r2(T.guardado + 0.32); T.foto2 = r2(T.q3c); T.c12 = r2(T.q3c + 0.15); T.zoomSelfie = r2(T.q3c + 1.1); T.reserva = r2(T.c12 + LEN.c12 + 0.4);   // (r1) push-in a la selfie a mitad de la nota
 // Q4 · jueves siguiente 9:00, el MISMO plano de P5: "Lorena, lo de siempre." (el mismo audio) · Q4i inserto: el panel del
 // día con la ficha de Graciela · "Sin vapor. ¿Y los nietos?" · Q4b el plano de dos: "¡Ay! Te cuento."
 T.q4 = r2(T.reserva + 0.65); T.g7b = r2(T.q4 + 0.1);
 T.q4i = r2(T.g7b + LEN.g7 + 0.02); T.filas = [0, 1, 2, 3].map((i) => r2(T.q4i + i * 0.08)); T.l13 = r2(T.q4i + 0.25); T.rotTurno = r2(T.q4i + 0.4);
 T.q4b = r2(T.l13 + LEN.l13 + 0.1); T.g14 = r2(T.q4b + 0.08);
 // C · Lorena a cámara en la recepción: "Comentá FICHA…" · la tarjeta desde el corte · la línea chica el último tramo
-T.c = r2(T.g14 + LEN.g14 + 0.2); T.l15 = r2(T.c + 0.08); T.palabra = r2(T.l15 + 0.45);
-const DUR = Math.ceil((Math.ceil((T.l15 + LEN.l15 + 0.15) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
+T.l15 = r2(T.g14 + LEN.g14 + 0.3); T.c = r2(T.l15 + 0.3); T.palabra = r2(T.l15 + 0.45);   // (r1) "Comentá…" arranca sobre el plano de dos: la tarjeta queda en ~3 s
+const DUR = Math.ceil((Math.ceil((T.l15 + LEN.l15 + 0.45) * 30) / 30) * 1e4) / 1e4;   // múltiplo de un cuadro
 T.cierre = r2(DUR - 2.2);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -205,7 +205,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
       qa(".bu").forEach((b, i) => tl.fromTo(b, { y: 0 }, { y: -220 - i * 30, duration: ${dur}, ease: "none", immediateRender: true }, 0));
       const letras = qa(".l");
       letras.forEach((l, i) => {
-        const t0 = 0.0 + i * 0.035;
+        const t0 = 0.0 + i * 0.018;   // (r1) las letras entran casi juntas (no queda una "U" sola)
         tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: 0.32, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; k < 6; k++) {
           const s = k % 2 ? 1 : -1;
@@ -223,7 +223,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 100px; right: 100px; top: 930px; padding: 14px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 100%; }
+    P .caja { position: absolute; left: 100px; right: 100px; top: 1000px; padding: 14px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 100%; }
     P .a { font: 800 88px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 150px/1.08 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 26px; margin-top: 6px; }
@@ -241,7 +241,7 @@ for (const [id, ini0, fin, txt] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 70px; right: 70px; top: 1490px; padding: 14px 22px 18px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 70px; right: 70px; top: 1600px; padding: 14px 22px 18px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 40px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; white-space: nowrap; }
     P .b { margin-top: 8px; font: 800 62px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">La ficha de cada clienta, sesión por sesión</div><div class="b">scalerics.com</div></div>`,
@@ -277,7 +277,10 @@ const olas = (t, d, techo = -33) => s("sfx/bsb-olas.wav", t, 0, { techo, desde: 
 // ---- parte 1 ----
 s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.chatV + 0.3), fin: 0.3, techo: -26.5 });   // se corta en el aviso de Vale: la pausa antes de "Gracias, Vale." en silencio
 s("bgm/pizzicato.wav", T.p5, 0, { loop: true, desde: 2.0, dur: r2(P1 - T.p5 + 0.02), fi: 0.05, fin: 0.06, techo: -27 });
-// P1 · "Lore, haceme lo de siempre." · "¿Qué es lo de siempre?" · "Lo que me hace Vale."
+// (r1) tono de sala muy bajo: el gabinete (P1) y la pausa antes de "Gracias, Vale." (sin silencio digital)
+s("sfx/zumbido-largo.wav", 0, 0, { techo: -47, dur: r2(T.p2 + 0.1), fi: 0.05, fin: 0.3 });
+s("sfx/zumbido-largo.wav", r2(T.chatV + 0.1), 0, { techo: -50, desde: 5, dur: r2(T.p5 - T.chatV), fi: 0.3, fin: 0.2 });
+// P1 · "Lore, haceme lo de siempre."  · "¿Qué es lo de siempre?" · "Lo que me hace Vale."
 voz("c1", T.c1, -1);
 voz("l2", T.l2, -1);
 voz("c3", T.c3, -1);
@@ -318,27 +321,28 @@ s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(DUR - P2), fi: 0
 // con tics), "El de veinte. Cuatro minutos.", el gabinete (whoosh, vidrio), "Gracias, Vale."
 voz("c1", T.c1b, -1);
 toque(T.toca, -34);
-whoosh(T.q1b - 0.04, -35); pop(T.alerta + 0.02, -32); T.sesiones.forEach((f, i) => tic(f + 0.02, -37, i));
+whoosh(T.q1b - 0.04, -35); pop(T.alerta + 0.02, -36); T.sesiones.forEach((f, i) => tic(f + 0.02, -40, i));
 voz("l10", T.l10, -1);
 whoosh(T.q1c - 0.04, -38); copa(T.toma20 + 0.15, -35);
 voz("l11", T.l11, -1);
 // Q2 · la playa: olas, gaviota, un ronquido suave, el rótulo
 whoosh(T.q2 - 0.04, -36); tic(T.q2 + 0.03, -38, 1);
-olas(T.q2, r2(T.q3 - T.q2 + 0.05), -31.5); s("sfx/gaviota.wav", T.q2 + 0.8, 0, { techo: -37, dur: 0.6, fin: 0.15 });
-s("sfx/bsb-ronquido.wav", T.q2 + 0.1, 0, { techo: -34, dur: 1.0, fin: 0.2 }); pop(T.rotCual + 0.02, -35);
+olas(T.q2, r2(T.q3 - T.q2 + 0.05), -34.5); s("sfx/gaviota.wav", T.q2 + 0.8, 0, { techo: -39, dur: 0.6, fin: 0.15 });
+s("sfx/bsb-ronquido.wav", T.q2 + 0.1, 0, { techo: -35.5, dur: 1.0, fin: 0.2 }); pop(T.rotCual + 0.02, -35);
 // Q3 · la tablet: la sesión se escribe (teclas), "Guardar" (toque) → ✓ (ding); el celular (whoosh, vibra, la foto), "Divina…",
 // "Reservado ✓" (ding)
 whoosh(T.q3 - 0.04, -35);
-for (let k = 0; k < 5; k++) tecla(T.escribe[0] + k * ((T.escribe[1] - T.escribe[0]) / 5), -35);
+pop(T.escribe[0] + 0.02, -35);   // (r1) la sesión de hoy entra entera
 toque(T.guarda, -33); ding(T.guardado, -31);
 whoosh(T.q3c - 0.04, -36); tic(T.q3c + 0.03, -39, 0); noti(T.foto2 + 0.02, -35);
 voz("c12", T.c12, -1, { tel: true });
+s("sfx/whoosh-short.mp3", T.zoomSelfie - 0.05, 0, { techo: -42, vel: 0.8 });
 ding(T.reserva, -31);
 // Q4 · la campanita, el MISMO "Lorena, lo de siempre.", el panel (whoosh, tics por fila), "Sin vapor. ¿Y los nietos?",
 // el plano de dos (whoosh), "¡Ay! Te cuento."
 s("sfx/campanita.wav", T.q4 - 0.02, 0, { techo: -35, dur: 0.9, fin: 0.3 });
 voz("g7", T.g7b, -1);
-whoosh(T.q4i - 0.04, -35); T.filas.forEach((f, i) => tic(f + 0.02, -37, i)); pop(T.rotTurno + 0.02, -35);
+whoosh(T.q4i - 0.04, -35); T.filas.forEach((f, i) => tic(f + 0.02, -40, i)); pop(T.rotTurno + 0.02, -36.5);
 voz("l13", T.l13, -1);
 whoosh(T.q4b - 0.04, -39);
 voz("g14", T.g14, -1);
@@ -354,6 +358,7 @@ for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [
 const VENDE = [T.resp, T.alerta, T.guardado, T.reserva, T.tipea[0], T.tipea[0] + 0.4];
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) x[3].duck = [...x[3].duck, ...VENDE.filter((v) => v > x[1] && v < x[1] + x[3].dur).map((v) => [r2(v - 0.35), r2(v + 0.7), 0.65])];
 
+for (const x of S) if (JSON.stringify(x).includes("null") || Number.isNaN(x[1])) console.error("NaN:", JSON.stringify(x));
 // SFX: el archivo que no existe en assets falla acá, no en el render
 for (const x of S) if (!fs.existsSync(`assets/${x[0]}`)) throw new Error(`falta assets/${x[0]}`);
 for (const x of S) { if (x[1] < 0) throw new Error(`tiempo negativo: ${x[0]} ${x[1]}`); if (Object.is(x[1], -0)) x[1] = 0; }
@@ -436,7 +441,7 @@ const host = ([id, a, d], i, z) => `      <div id="el-${id}" class="scene" style
 const abajo = ESC.filter((e) => e[3] === "abajo").map((e, i) => host(e, 20 + i, 1)).join("\n"); // el cartel va siempre
 const arriba = capa("arriba").map((e, i) => host(e, i, 3)).join("\n");
 const ROT = r2(P1), IRIS = r2(P2 - 0.3);
-const IRIS_C = "540px 1000px";   // el iris se abre desde la camilla (Q1 = el cuadro 0)
+const IRIS_C = "520px 700px";   // (r1) desde la cara de Lorena (antes: su chaqueta navy)   // el iris se abre desde la camilla (Q1 = el cuadro 0)
 fs.writeFileSync("index.html", `<!doctype html>
 <html lang="es">
   <head>
@@ -479,7 +484,7 @@ ${arriba}
       // corte seco al cartel; la parte 2 entra por un iris que se abre desde la camilla
       tl.set("#capa3d", { opacity: 0 }, ${ROT});
       tl.set("#capa3d", { scale: 1, rotation: 0, opacity: 1, clipPath: "circle(0px at ${IRIS_C})" }, ${r2(ROT + 0.27)});
-      tl.fromTo("#capa3d", { clipPath: "circle(90px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.3, ease: "power1.in", immediateRender: false }, ${IRIS});
+      tl.fromTo("#capa3d", { clipPath: "circle(90px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.22, ease: "power2.in", immediateRender: false }, ${IRIS});
       tl.set("#capa3d", { clipPath: "none" }, ${r2(P2 + 0.01)});
       window.__timelines["main"] = tl;
     </script>
