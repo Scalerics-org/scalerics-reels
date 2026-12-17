@@ -45,7 +45,8 @@ con las gotas hasta el jueves, aunque lo veas bien."
   https://www.amcny.org/pet_health_library/ear-infections-causes-and-treatments/
 
 ### 3. Los signos que se ven en Coco: se rasca la oreja y sacude la cabeza
-Lo que se ve: en P2 Coco se rasca la oreja con la pata de atrás y sacude la cabeza; en Q4, tranquilo.
+Lo que se ve: en P2 Coco se rasca la base de la oreja con la pata de ADELANTE (la cabeza ladeada hacia la pata) y sacude la
+cabeza; en Q4, tranquilo. En pantalla, el contador del jueves 3/12 dice "Vinieron a control: 6 → 20 de 22" (números del caso).
 - Manual MSD (propietarios, español): entre los signos, "sacudidas de cabeza, mal olor, enrojecimiento de la piel,
   hinchazón, rascado".
   https://www.msdvetmanual.com/es/propietarios-de-perros/trastornos-del-o%C3%ADdo-en-perros/infecciones-del-o%C3%ADdo-y-otitis-externa-en-los-perros

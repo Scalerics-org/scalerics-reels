@@ -817,14 +817,14 @@ const AG_MESA = V3(0.9, ESC.alto + 0.006, ESC.z - 0.04);   // la agenda sobre el
 // =====================================================================================================
 const CK = (globalThis.__CK || {});
 const K0 = CK.K0 || [-0.35, 1.8, 2.9, 0.25, 1.0, -0.9, 52];          // el cuadro 0 (y Q4): la mesa vacía, Inés, Bruno en la puerta
-const KQ4 = CK.KQ4 || [-0.2, 1.8, 3.2, 0.35, 1.0, -0.9, 52];          // Q4: el mismo lugar, más abierto (entra Bruno detrás de Gerardo)
+const KQ4 = CK.KQ4 || [-0.05, 1.8, 3.35, 0.5, 1.0, -0.95, 52];   // (r2) Bruno entero y separado          // Q4: el mismo lugar, más abierto (entra Bruno detrás de Gerardo)
 const KB = CK.KB || [-0.1, 1.6, 0.9, 1.0, 1.3, -1.2, 40];        // Bruno en la puerta
 const KI = CK.KI || [1.05, 1.55, -0.3, -0.42, 1.35, -1.0, 46];   // (r1 arte) 3/4 de frente           // Inés
 const KG = CK.KG || [0.1, 1.55, 1.95, 0.45, 1.1, -0.85, 48];           // Gerardo entra con Coco
 const KCO = CK.KCO || [-0.32, 1.5, 0.85, 0.06, 1.3, -0.5, 44];   // (r1 arte) Coco más abajo: el globo va arriba        // Coco de cerca
 const KD = CK.KD || [0.05, 1.75, 3.6, 0.05, 1.15, -0.5, 50];   // (r1 arte) más abierto: Gerardo entero            // los dos, de frente
 const KF = CK.KF || [0.05, 1.7, 3.4, 0.05, 1.15, -0.5, 50];          // el frasco (por encima del hombro de Inés)
-const KOTS = CK.KOTS || [-0.3, 1.5, 1.35, 0.55, 1.1, -0.56, 46];   // (r1) Gerardo recibe el frasco, por encima del hombro de Inés
+const KOTS = CK.KOTS || [-0.3, 1.5, 1.35, 0.72, 1.1, -0.62, 46];   // (r1) Gerardo recibe el frasco, por encima del hombro de Inés
 const KGE = CK.KGE || [-0.45, 1.75, 0.5, 0.84, 1.36, -0.68, 42];   // (r1 arte) 3/4 de frente, desde el lado de Inés       // Gerardo
 const KAG = CK.KAG || [0.35, 1.55, -1.2, 0.9, 0.78, -1.75, 34];         // la agenda sobre el escritorio (desde arriba)
 const KI2 = CK.KI2 || [0.6, 1.55, 0.45, -0.64, 1.35, -0.4, 46];   // (r1 arte) de frente       // Inés en la mesa (P2f, P4c)
@@ -832,7 +832,7 @@ const KI3 = CK.KI3 || [-0.15, 1.75, 2.1, -0.05, 1.25, -0.95, 44];   // Q4f: Iné
 const KBE = CK.KBE || [0.2, 1.45, 0.15, 1.36, 1.15, -1.32, 46];   // (r1 arte) Bruno de frente, más cerca        // Bruno en el escritorio
 const KQ1C = CK.KQ1C || [-0.55, 1.55, 0.55, -0.27, 1.36, -1.35, 44];   // (r1 arte) Bruno de frente, Gerardo fuera      // Bruno con la tablet (Q1)
 const KQ3 = CK.KQ3 || [0.55, 1.55, 0.95, 0.6, 1.38, -1.08, 42];        // Inés al teléfono
-const KQ4C = CK.KQ4C || [0.15, 1.45, 1.4, -0.36, 1.25, -0.42, 46];   // (r1 arte) del lado de Coco: Inés le mira el oído      // el otoscopio en la oreja de Coco
+const KQ4C = CK.KQ4C || [0.75, 1.45, 1.25, -0.2, 1.2, -0.45, 44];   // (r1 arte) del lado de Coco: Inés le mira el oído      // el otoscopio en la oreja de Coco
 const KQ4E = CK.KQ4E || [1.5, 1.35, -0.35, 0.9, 0.6, -1.4, 42];       // el cajón del escritorio
 const KC = CK.KC || [-0.3, 1.45, 2.6, -0.2, 1.15, -0.2, 44];           // el cierre
 const KK = CK.KK || [KX - 0.6, 1.5, 1.2, KX + 0.6, 0.95, -1.0, 48];  // la cocina
@@ -853,8 +853,8 @@ const PLANOS = [
   ["P2f", T.p2f, [[T.p2f, ...KI2], [T.p4, ...off(KI2, [0.03, 0, 0.06, 0, 0, 0, -2])]]],
   ["P4", T.p4, [[T.p4, ...KF], [T.p4b, ...off(KF, [0.04, 0, -0.08, 0, 0, 0, -1])]]],
   // (r1 sonido/arte) en el pase del frasco corta a Gerardo por encima del hombro de Inés y empuja hasta su 3/4 de frente
-  ["P4b", T.pase, [[T.pase, ...KOTS], [T.p4b, ...off(KGE, [-0.2, 0.02, 0.25, 0, 0, 0, 2])], [T.p4c, ...off(KGE, [0.05, 0, -0.05, 0, 0, 0, -1])]]],
-  ["P4c", T.p4c, [[T.p4c, ...KI2], [T.p4d, ...off(KI2, [0.04, 0, 0.08, 0, 0, 0, -3])]]],
+  ["P4b", T.pase, [[T.pase, ...KOTS], [T.p4b, ...off(KGE, [-0.05, 0.02, 0.25, 0.12, 0, 0, 2])], [T.p4c, ...off(KGE, [0.05, 0, -0.05, 0, 0, 0, -1])]]],
+  ["P4c", T.p4c, [[T.p4c, 0.66, 1.58, 0.62, -0.58, 1.3, -0.55, 50], [T.p4d, 0.7, 1.58, 0.68, -0.58, 1.3, -0.55, 47]]],   // (r2) Coco (echado) fuera del cuadro
   ["P4d", T.p4d, [[T.p4d, ...KAG], [T.p4e, ...off(KAG, [0, -0.04, 0.0, 0, 0, 0, -2])]]],
   ["P4e", T.p4e, [[T.p4e, ...KBE], [P1, ...off(KBE, [0.03, 0, -0.08, 0, 0, 0, -1])]]],
   // ---- parte 2 ----
@@ -868,7 +868,7 @@ const PLANOS = [
   ["Q3b", T.q3b, [[T.q3b, ...KQ3], [T.q4, ...off(KQ3, [0.02, 0, -0.1, 0, 0, 0, -1])]]],
   ["Q4", T.q4, [[T.q4, ...KQ4], [T.q4b, ...off(KQ4, [0.06, 0, -0.12, 0, 0, 0, -1])]]],
   ["Q4b", T.q4b, [[T.q4b, ...off(KB, [0.38, 0, -0.27, 0.38, 0, -0.27, 0])], [T.q4f, ...off(KB, [0.41, 0, -0.22, 0.38, 0, -0.27, -1])]]],
-  ["Q4f", T.q4f, [[T.q4f, ...off(KI, [0.05, 0, 0.05, 0, 0, 0, 0])], [T.q4g, ...off(KI, [0.02, 0, 0.0, 0, 0, 0, -2])]]],   // (r1 arte) el mismo contraplano de "¿Pancho?" de P1c: Inés de frente
+  ["Q4f", T.q4f, [[T.q4f, 1.15, 1.55, -0.75, -0.42, 1.33, -1.0, 46], [T.q4g, 1.12, 1.55, -0.78, -0.42, 1.33, -1.0, 44]]],   // (r2 arte) desde más atrás: Coco fuera del cuadro   // (r1 arte) el mismo contraplano de "¿Pancho?" de P1c: Inés de frente
   ["Q4g", T.q4g, [[T.q4g, ...off(KB, [0.43, 0, -0.19, 0.38, 0, -0.27, -2])], [T.q4c, ...off(KB, [0.46, 0, -0.15, 0.38, 0, -0.27, -3])]]],
   ["Q4c", T.q4c, [[T.q4c, ...KQ4C], [T.q4d, ...off(KQ4C, [0.03, 0, -0.06, 0, 0, 0, -1])]]],
   ["Q4d", T.q4d, [[T.q4d, ...KGE], [T.q4e, ...off(KGE, [0.03, 0, 0.05, 0, 0, 0, -1])]]],
@@ -915,7 +915,8 @@ function poseBruno(t) {
   }
   // ---- Q4: en la puerta con la tablet ----
   if (p2) {
-    const BQ4 = { x: 1.38, z: -1.45 }; const p = poseEn(t, [[0, { x: BQ4.x, z: BQ4.z, giro: giroA(BQ4, IN_P) - 0.2, ...aC(0.0, 0.32), ...BUENA, ojos: { abiertos: 0.85, y: -0.6 }, ...BRAZOS.celular, manoI: [0.12, 0.42, 0.32], manoD: [-0.12, 0.42, 0.32] }],
+    const BQ4 = { x: 1.78, z: -1.7 };   // (r2 arte) separado de Gerardo
+    const p = poseEn(t, [[0, { x: BQ4.x, z: BQ4.z, giro: giroA(BQ4, IN_P) - 0.2, ...aC(0.0, 0.32), ...BUENA, ojos: { abiertos: 0.85, y: -0.6 }, ...BRAZOS.celular, manoI: [0.12, 0.42, 0.32], manoD: [-0.12, 0.42, 0.32] }],
       [r2(T.b18 - 0.05), { ...aC(0.15, 0.05), ...FELIZ }, 0.2], [r2(T.b19 + LEN.b19 + 0.1), { ...aC(0.0, 0.3), ...BUENA }, 0.3]]);
     p.t = t; bocaVoz(p, t, T.b18, ENV.b18, 0.55); bocaVoz(p, t, T.b19, ENV.b19, 0.55); return p;
   }
@@ -978,7 +979,7 @@ function poseGerardo(t) {
   }
   // el frasco: lo recibe (P4 en T.da + 0,5) y lo levanta para mirarlo (P4b); en Q1 lo mismo
   const tDa = p2 ? T.q1 : r2(T.i11 + 1.4);
-  if (t >= tDa - 0.45 && t < (p2 ? T.q2 : P1)) { const k = eio(sg(t, tDa - 0.45, tDa)), k2 = eio(sg(t, tDa + 0.35, tDa + 0.75)); p.manoD = [lerp(lerp(-0.22, -0.04, k), -0.08, k2), lerp(lerp(0.26, 0.42, k), 0.56, k2), lerp(lerp(0.3, 0.55, k), 0.34, k2)]; p.codoD = [-0.8, -0.6, 0]; p.dedoD = 0; }
+  if (t >= tDa - 0.45 && t < (p2 ? T.q2 : P1)) { const k = eio(sg(t, tDa - 0.45, tDa)), k2 = eio(sg(t, tDa + 0.35, tDa + 0.75)); p.manoD = [lerp(lerp(-0.22, -0.04, k), -0.08, k2), lerp(lerp(0.26, 0.42, k), p2 ? 0.56 : 0.44, k2), lerp(lerp(0.3, 0.55, k), p2 ? 0.34 : 0.4, k2)]   /* (r2) en P4 el frasco más bajo */; p.codoD = [-0.8, -0.6, 0]; p.dedoD = 0; }
   p.t = t;
   for (const [v, t0] of [["g7", T.g7], ["g9", T.g9], ["g12", T.g12], ["g12", T.g12b], ["g21", T.g21]]) bocaVoz(p, t, t0, ENV[v], 0.6);
   return p;
@@ -1021,13 +1022,14 @@ function poseInes0(t) {
   ];
   else claves = [
     [0, { x: IN_P.x, z: IN_P.z, giro: G_IP, ...aC(0.3, -0.05), ...CARA.sonrisa, ojos: { abiertos: 1, x: 0.4 }, manoD: [-0.25, 0.4, 0.3], codoD: [-0.9, -0.5, 0], dedoD: 0, manoI: [0.27, 0.02, 0.1] }],
-    [r2(T.q4c), { x: -0.64, z: -0.42, giro: 1.5, ...aC(0.0, 0.32), ...CARA.concentrada, ojos: { abiertos: 0.8, y: -0.4 } }, 0.01],
+    [r2(T.q4c), { x: -0.68, z: -0.46, giro: 1.05, manoI: [0.16, 0.42, 0.36], codoI: [0.9, -0.6, 0], ...aC(0.0, 0.32), ...CARA.concentrada, ojos: { abiertos: 0.8, y: -0.4 } }, 0.01],
     [r2(T.i20 - 0.05), { ...aC(0.05, 0.2), ...BUENA }, 0.25],
     [r2(T.g21 + 0.1), { ...aC(0.55, 0.1), ...MEDIA, ojos: { abiertos: 0.85, x: 0.6 } }, 0.3],
   ];
   const p = poseEn(t, claves);
   // Q4c: el otoscopio en la oreja derecha de Coco
-  if (p2 && t >= T.q4c && t < T.c) { ponerPerro(coco, poseCoco(t)); const w = coco.cabeza.localToWorld(V3(-0.13, 0.1, 0.0)); manoA(ines, p, "D", w.add(V3(-0.07, -0.05, 0.0)), 1, [-0.9, -0.3, 0.1]);   window.__dbgX = { w: w.toArray().map(r2), mano: p.manoD.map(r2), cab: coco.cabeza.getWorldPosition(V3(0,0,0)).toArray().map(r2) }; }   // (r1 arte) la mano al lado de la oreja de Coco
+  // (r2 arte) Q4c: terminó de revisarlo: la mano derecha sobre el lomo de Coco (del lado de Inés), el otoscopio bajado en la izquierda
+  if (p2 && t >= T.q4c && t < T.c) { ponerPerro(coco, poseCoco(t)); const w = coco.raiz.localToWorld(V3(-0.1, 0.27, -0.02)); manoA(ines, p, "D", w, 1, [-0.9, -0.4, 0.1]); window.__dbgX = { w: w.toArray().map(r2) }; }
   p.t = t;
   for (const [v, t0] of [["i1", T.i1], ["i3", T.i3], ["i5", T.i5], ["i8", T.i8], ["i10", T.i10], ["i11", T.i11], ["i13", T.i13], ["i1", T.i1b], ["i3", T.i3b], ["i20", T.i20]]) bocaVoz(p, t, t0, ENV[v], 0.55);
   return p;
@@ -1049,18 +1051,19 @@ function poseCoco(t) {
     // los dos rascados (P2c, P2e) y las sacudidas de cabeza; en P3/P4 quieto, las orejas un poco gachas
     const r1 = sg(t, T.rasca1, T.rasca1 + 0.15) * (1 - sg(t, T.rasca1 + 0.95, T.rasca1 + 1.1));
     const r2b = sg(t, T.rasca2 + 0.3, T.rasca2 + 0.42) * (1 - sg(t, T.p2f - 0.05, T.p2f + 0.1));
-    const s1 = sg(t, T.rasca1 + 1.1, T.rasca1 + 1.15) * (1 - sg(t, T.rasca1 + 1.45, T.rasca1 + 1.5));
-    const s2 = sg(t, T.rasca2, T.rasca2 + 0.05) * (1 - sg(t, T.rasca2 + 0.3, T.rasca2 + 0.35));
+    const s1 = sg(t, T.rasca1 + 1.1, T.rasca1 + 1.22) * (1 - sg(t, T.rasca1 + 1.45, T.rasca1 + 1.5));
+    const s2 = sg(t, T.rasca2, T.rasca2 + 0.12) * (1 - sg(t, T.rasca2 + 0.3, T.rasca2 + 0.4));   // (r2) sin orejas que saltan
     const ras = Math.max(r1, r2b), sac = Math.max(s1, s2);
-    if (t >= T.p4) return { ...base, sentado: 0, echado: 1, orejas: 0.35, cola: 0.15, ojos: { abiertos: 0.8 }, cabeza: { giro: -0.15, asiente: 0.1, ladea: 0.05 } };   // (r1 arte) en P4 se echa: no tapa la cara de Gerardo
+    if (t >= T.p4) return { ...base, x: COCO_M.x - 0.2, sentado: 0, echado: 1, orejas: 0.35, cola: 0.15, ojos: { abiertos: 0.8 }, cabeza: { giro: -0.15, asiente: 0.1, ladea: 0.05 } };   // (r1 arte) en P4 se echa: no tapa la cara de Gerardo
     // (r1 arte) la pata de adelante llega a la base de la oreja derecha (pataCab, en el espacio de la cabeza) y la cabeza se
     // ladea HACIA la pata; la pata rasca arriba y abajo
-    const w = Math.sin(t * 24); return { ...base, pata: ras, pataCab: [-0.15, 0.04 + w * 0.035, 0.0 + w * 0.01], orejas: 0.55 - 0.25 * ras + 0.3 * Math.sin(t * 42) * sac, ojos: { abiertos: lerp(1, 0.35, ras) }, jadeo: 0.25 * ras,
+    const w = Math.sin(t * 24); return { ...base, pata: ras, pataCab: [-0.15, 0.04 + w * 0.035, 0.0 + w * 0.01], orejas: 0.55 - 0.25 * ras + 0.2 * Math.sin(t * 42) * sac, ojos: { abiertos: lerp(1, 0.35, ras) }, jadeo: 0.25 * ras,
       cabeza: { giro: lerp(-0.2, -0.35, ras), asiente: lerp(0.0, 0.1, ras), ladea: lerp(0, 0.38, ras) + Math.sin(t * 38) * 0.38 * sac }, cola: 0.2 };
   }
   // parte 2: en la mesa, contento; Q4c quieto con el otoscopio, mueve la cola
-  if (t >= T.q4c) return { ...base, x: COCO_M.x - 0.21, cola: 0.8, orejas: 0.85, cejas: 0.25, jadeo: t >= T.q4d - 0.15 ? 0.6 : 0.1, cabeza: { giro: -0.1, asiente: -0.05, ladea: 0.12 }, ojos: { abiertos: 0.9 } };
-  return { ...base, x: t >= T.q4 ? COCO_M.x - 0.21 : COCO_M.x, cola: 0.85, orejas: 0.85, cejas: 0.3, jadeo: 0.45, cabeza: { giro: -0.25, asiente: -0.05, ladea: 0.1 } };   // (r1 arte) en Q4, más cerca de Inés (el otoscopio llega a la oreja)
+  if (t >= T.q4c) return { ...base, x: COCO_M.x - 0.14, cola: 0.8,   // (r2) un poco hacia Inés (Q4d: no asoma junto a Gerardo)
+    orejas: 0.85, cejas: 0.25, jadeo: t >= T.q4d - 0.15 ? 0.6 : 0.1, cabeza: { giro: -0.1, asiente: -0.05, ladea: 0.12 }, ojos: { abiertos: 0.9 } };
+  return { ...base, x: COCO_M.x, cola: 0.85, orejas: 0.85, cejas: 0.3, jadeo: 0.45, cabeza: { giro: -0.25, asiente: -0.05, ladea: 0.1 } };   // (r1 arte) en Q4, más cerca de Inés (el otoscopio llega a la oreja)
 }
 
 // =====================================================================================================
@@ -1093,7 +1096,7 @@ function renderAt(tIn) {
     bruno: !ins && !cocina && !["C", "P2", "P2c", "P2d", "P2e", "P2f", "P4", "P4b", "P4c", "Q4c", "Q3b", "Q4d"].includes(pa),
     gerardo: !ins && (cocina || (t >= T.entra && !["C", "Q3b", "P4e", "P4d", "Q4e", "Q4b", "Q4g", "P2c", "P2e", "Q1c", "Q4f"].includes(pa))),
     ines: !ins && !cocina && pa !== "P4d" && pa !== "Q4e" && pa !== "P2c" && pa !== "P2e" && pa !== "Q1c",
-    coco: !ins && (cocina || (t >= T.entra && pa !== "Q3b" && pa !== "P4d" && pa !== "Q4e")),
+    coco: !ins && (cocina || (t >= T.entra && pa !== "Q3b" && pa !== "P4d" && pa !== "Q4e" && pa !== "Q4f" && pa !== "Q1c")),   // (r2) en "¿Pancho?" quedaba una masa blanca cortada
   };
   bruno.raiz.visible = vis.bruno; gerardo.raiz.visible = vis.gerardo; ines.raiz.visible = vis.ines; coco.raiz.visible = vis.coco;
   for (const o of CARTEL) o.visible = pa === "C";   // solo en el cierre (en los otros planos quedaba cortado arriba)   // debajo del título / del chip
@@ -1118,7 +1121,7 @@ function renderAt(tIn) {
   // el otoscopio: en la mano de Inés (P1; Q4); en el bolsillo del ambo en el resto (no se ve)
   OTO.visible = vis.ines && ((!p2 && t < T.baja + 1.0) || (p2 && t >= T.q4 && pa !== "C"));
   if (OTO.visible) { const m = manoMundo(ines, "D", _a); ines.cuerpo.getWorldQuaternion(_q); OTO.quaternion.copy(_q);
-    if (p2 && t >= T.q4c) { coco.cabeza.updateMatrixWorld(true); const oreja = coco.cabeza.localToWorld(V3(-0.13, 0.1, 0.0)); OTO.position.copy(m).add(V3(0, 0.02, 0)); OTO.lookAt(oreja); }
+    if (p2 && t >= T.q4c) { const mi = manoMundo(ines, "I", _b); OTO.position.copy(mi).add(V3(0, 0.03, 0)); OTO.rotateX(1.25); }
     else { OTO.position.copy(m).add(V3(0, 0.05, 0)); OTO.rotateX(-0.25); } }
   // el frasco: en la mano de Inés → en la de Gerardo (P4, Q1); en la cocina, en la mano de Gerardo (y al cajón)
   FRASCO.visible = false;

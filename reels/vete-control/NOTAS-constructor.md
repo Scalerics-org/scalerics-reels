@@ -170,3 +170,24 @@ cartel 25,40-27,60 · parte 2 + cierre 27,60-53,17 = 25,57 s (**50,2 %** sin el 
 - Snapshots con capa HTML mirados: `renders/snap/r2a`-`r2g` (~75 cuadros en cada plano tocado y alrededor de sus cortes).
   Queda: el inserto Q2i antes de tocar "Bien" (0,55 s) con media pantalla libre; P4b es un plano de 4,3 s pero con la
   cámara viajando (por encima del hombro → 3/4 de Gerardo).
+
+## Corrección ronda 2 · 17-12
+Sobre `revision-arte-r2.md` (y `revision-sonido-guion-r2.md`, solo bajos). Sin voces nuevas ni STT; duración igual (53,17 s,
+solución 50,2 %). Verificado con cuadros 3D reales a 1080x1920 (`FULL=1 node prev.mjs`, `renders/prev/c1`-`c8`): cada plano
+tocado y ±0,1 s de sus cortes; más snapshots con la capa HTML (`renders/snap/r3a`).
+- **N1 (Q4c):** se deja de forzar el brazo a la oreja. Inés 3/4 de frente con la cara entera, 0,13 m más lejos (x -0,68,
+  giro 1,05), la mano derecha apoyada en el costado/lomo de Coco y el otoscopio bajado y visible en la izquierda, a la
+  altura del pecho; cámara KQ4C nueva del lado de Coco (0,75, 1,45, 1,25), plano más abierto. Se lee "terminó de
+  revisarlo, está bien". Nada atraviesa nada (recorte a resolución completa mirado).
+- **N2 (Q4 "¿Coco?"):** Coco vuelve al centro de la mesa (ya no tapa a Inés); Bruno en (1,78, -1,7), separado de
+  Gerardo; KQ4 un poco más a la derecha y atrás.
+- **N3 (Q4f "¿Pancho?"):** cámara propia de frente a Inés y Coco fuera del plano (no queda la masa blanca cortada).
+- **Bajos:** N5: en P4 Coco echado 0,2 m hacia Inés, el frasco de Gerardo más bajo, P4b apunta más a la derecha (sin Coco
+  pegado a la mano ni frasco-cuerno) y el SFX del frasco a T.pase + 0,6; P4c ("Venís.") reencuadrado como plano de Inés
+  con Coco echado entero al lado. N4: Coco fuera de Q1c. N6: la cara de Coco ya no asoma en el plano de Gerardo (P4b, Q4d:
+  en Q4c/Q4d Coco 0,14 m hacia Inés). N7: la sacudida arranca en 0,12 s (no en 0,05) y con menos amplitud: las orejas no
+  saltan.
+- `guion.txt` (tiempos de r1, P4 con el corte en el pase, Q4c nuevo) y `fuentes.md` (pata de adelante, "Vinieron a
+  control") actualizados.
+- Mezcla regenerada: -14,0 LUFS, pico -4,1 dBFS, sin voz máx. -32,6 LUFS, voz sobre el resto mín. 16,4 LU (mediana 29,7).
+  `check --json`: 0 errores.

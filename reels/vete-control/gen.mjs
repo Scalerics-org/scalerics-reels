@@ -303,7 +303,7 @@ voz("g9", T.g9, -1);
 orejas(T.rasca2, -38); rascado(T.rasca2 + 0.25, 0.45, -38);
 voz("i10", T.i10, -1);
 // P4 · el frasco en la mano, "Venís.", la pausa, la birome que escribe y la cruz (más rápida); la música se corta en el stinger
-s("sfx/k-plastico.wav", T.pase + 0.3, 0, { techo: -40 });   // (r1) el frasco suena cuando pasa de mano
+s("sfx/k-plastico.wav", T.pase + 0.6, 0, { techo: -40 });   // (r1) el frasco suena cuando pasa de mano
 voz("i11", T.i11, -1);
 voz("g12", T.g12, -1);
 voz("i13", T.i13, 1);
