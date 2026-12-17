@@ -226,7 +226,8 @@ export function crearPerro(cfg) {
       if (p.paso > 0) { const w = Math.sin(fase + (s > 0 ? 0 : Math.PI)); pie.z += w * 0.07 * p.paso; pie.y += Math.max(0, w) * 0.05 * p.paso; }
       if (s < 0 && p.pata > 0) {
         // dar la pata: la pata derecha sube hacia adelante (o a pataA)
-        const arriba = p.pataA ? V(...p.pataA) : V(s * 0.06, hombro.y - 0.03, hombro.z + 0.3);
+        // (vete-control r1 arte) pataCab: [x, y, z] en el espacio de la CABEZA (sigue el ladeo): la pata llega a la base de la oreja
+        const arriba = p.pataCab ? V(...p.pataCab).multiplyScalar(K.cab).applyEuler(cabeza.rotation).add(cc) : p.pataA ? V(...p.pataA) : V(s * 0.06, hombro.y - 0.03, hombro.z + 0.3);
         const u = p.pata, mid = pie.clone().lerp(arriba, u); mid.y += Math.sin(u * Math.PI) * 0.06;
         pie = mid;
       }

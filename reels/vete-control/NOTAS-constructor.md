@@ -140,3 +140,33 @@ Sobre `revision-guion-r1.md`. Sin voces nuevas ni Speech-to-Text (se reusan las 
   cajón. Nada cortado ni vacío. Para el revisor de arte: en Q2 (33,3-33,6) la mano izquierda de Gerardo pasa cerca de la
   cabeza de Coco al abrir el cajón (ya estaba; ahora el plano entra con el cajón abriéndose).
 - Falta (coordinador): render, `paso10.sh`, `node herramientas/portada.mjs vete-control` (con el mp4 final).
+
+## Corrección ronda 1 (arte y sonido) · 17-12
+Sobre `revision-arte-r1.md` y `revision-sonido-r1.md`. Sin voces nuevas ni Speech-to-Text. **DUR 53,17 s** · parte 1 0-25,40 ·
+cartel 25,40-27,60 · parte 2 + cierre 27,60-53,17 = 25,57 s (**50,2 %** sin el cartel). Cierre 49,56-53,17 = **3,6 s**.
+- **ALTA 1 (entrada de Gerardo):** Bruno no está en P2, P2c-P2f ni P4-P4c (salto de "Tres semanas después."; reaparece en
+  P4d en el escritorio). Gerardo entra solo y el globo "Doctora…" apunta a él.
+- **ALTA 2 (Q4c):** en Q4 Coco está 0,21 m más cerca de Inés (x -0,15) e Inés en (-0,64, -0,42) de perfil hacia él; la mano
+  va al lado de la oreja de Coco (local -0,13, 0,1) y el otoscopio la apunta: ojo de Inés → otoscopio → oreja (como se usa
+  de verdad); cámara KQ4C nueva del lado de Coco, más abierta (Coco entero). Inés no alcanza más lejos: la cabeza es enorme
+  y el brazo corto (medido con `__tresDbg`).
+- **Medios de arte:** P2c: Coco más abajo (KCO) y el globo a y 190, Gerardo fuera de los primeros planos de Coco (P2c,
+  P2e). Rascado: `perro.js` acepta `pataCab` (punto en el espacio de la cabeza): la pata de adelante llega a la base de la
+  oreja derecha y la cabeza se ladea HACIA la pata. Inés 3/4 de frente al hablar: KI (P1c, P1e) y KI2 (P2f, P4c) nuevas.
+  Cejas de Inés 0,035 más abajo y `alto` ≤ 0,1 (quedan bajo el flequillo). Gerardo 3/4 de frente en P4b y Q4d (KGE
+  nueva, más alta) y Bruno fuera de esos planos; en P4 Coco se echa en la mesa (no le tapa la cara a Gerardo). Q1: Bruno
+  detrás de la mesa entre Inés y Coco (BR_Q1 -0,25, -1,35), con la cara libre y la tablet; Q1c de frente a Bruno sin
+  Gerardo ni Inés (y el frasco solo se dibuja si quien lo tiene está en cuadro). KD/KF más abiertos (fov 50): Gerardo entero en los planos de
+  mesa; Q4f sin Gerardo (quedaba media cara) y con la cámara de "¿Pancho?" de P1c (Inés de frente; con KI3 quedaba de espaldas).
+  P2: el chip "Tres semanas después." abajo (el globo de Gerardo lo pisaba arriba). Q2: Coco 0,22 m más lejos del cajón (la mano ya no le pega en el hocico).
+  Celulares de Q1i/Q2i 1180 de alto (antes 1420), textos de Q2i más grandes, "Bien" y la respuesta 0,15-0,17 s antes.
+- **Sonido / ritmo:** P4 se corta en el pase del frasco (`T.pase` 17,41): P4b arranca por encima del hombro, ve a Gerardo
+  recibir el frasco y empuja hasta su 3/4 (4,3 s con la cámara en movimiento); `k-plastico` en el pase (17,71). Q3b 3,02 s
+  (aire después de "Traelo hoy." 0,15). Cierre: "Comentá CONTROL" a +0,03 del corte y 0,08 s de cola (3,6 s).
+- **Bajos:** horas del chat a 50 px; Q4 (KQ4) con Inés entera; P4d la mano más abajo y la escritura más rápida (la cruz
+  queda terminada ~0,45 s antes de P4e); P4e de frente a Bruno, más cerca, encogimiento más amplio.
+- Mezcla (`MEDIR=1 node gen.mjs`): -14,0 LUFS, pico -4,1 dBFS, sin voz máx. -32,6 LUFS, voz sobre el resto mín. 16,4 LU
+  (mediana 29,7). `check --json`: 0 errores. `prev.mjs` acepta `CK='{"KD":[...]}'` para probar cámaras sin tocar tres.js.
+- Snapshots con capa HTML mirados: `renders/snap/r2a`-`r2g` (~75 cuadros en cada plano tocado y alrededor de sus cortes).
+  Queda: el inserto Q2i antes de tocar "Bien" (0,55 s) con media pantalla libre; P4b es un plano de 4,3 s pero con la
+  cámara viajando (por encima del hombro → 3/4 de Gerardo).

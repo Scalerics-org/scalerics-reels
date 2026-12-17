@@ -639,6 +639,8 @@ const MATE = crearMate(); MATE.position.set(0.24, ESC.alto, ESC.z + 0.12); scene
 const bruno = crearPersonaje({ ...ELENCO.bruno, dedos: true, parpadeoCada: 999 });
 const gerardo = crearPersonaje({ ...ELENCO.gerardo, dedos: true, parpadeoCada: 999 });
 const ines = crearPersonaje({ ...ELENCO.ines, sinFlequillo: true, dedos: true, parpadeoCada: 999 });
+// (r1 arte) las cejas de Inés quedaban dibujadas encima del flequillo: más abajo (y en poseInes, alto ≤ 0,1)
+ines.cabeza.traverse((o) => { if (o.isMesh && o.material?.color?.getHex?.() === 0x5a4636) o.position.y -= 0.035; });
 const TODOS = [bruno, gerardo, ines];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // el estetoscopio navy de Inés (al cuello)
@@ -662,12 +664,12 @@ function boton(x, X, Y, w, h, txt, { on = false, apretado = 0, px = 60, fondo = 
 // la burbuja de la veterinaria (entrante, a la izquierda, navy con texto crema) o la del dueño (saliente, derecha, crema)
 function burbujaV(x, W, y, lineas, { px = 54, hora = "", sale = false, ok = false } = {}) {
   x.font = F(700, px); const ancho = Math.min(W - 60, Math.max(...lineas.map((l) => x.measureText(l).width), 150) + 64);
-  const h = lineas.length * px * 1.24 + 36 + (hora ? 48 : 0), X = sale ? W - 26 - ancho : 26;
+  const h = lineas.length * px * 1.24 + 36 + (hora ? 58 : 0), X = sale ? W - 26 - ancho : 26;
   x.fillStyle = sale ? CRM : NAV2; x.strokeStyle = NAV; x.lineWidth = 5;
   x.beginPath(); x.roundRect(X, y, ancho, h, sale ? [30, 8, 30, 30] : [8, 30, 30, 30]); x.fill(); x.stroke();
   x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = sale ? NAV : CRM; x.font = F(700, px);
   lineas.forEach((l, i) => x.fillText(l, X + 32, y + 18 + px * 0.62 + i * px * 1.24));
-  if (hora) { x.fillStyle = sale ? "#5a6070" : "#b9c2d4"; x.font = F(700, 40); x.textAlign = "right"; x.fillText(hora, X + ancho - (ok ? 70 : 24), y + h - 28); if (ok) tilde(x, X + ancho - 42, y + h - 29, 24, VRD, 7); }
+  if (hora) { x.fillStyle = sale ? "#5a6070" : "#b9c2d4"; x.font = F(700, 50); x.textAlign = "right"; x.fillText(hora, X + ancho - (ok ? 70 : 24), y + h - 32); if (ok) tilde(x, X + ancho - 42, y + h - 29, 24, VRD, 7); }
   return h + 22;
 }
 function tarjetaOk2(x, X, Y, w, h, l1, l2) {
@@ -690,11 +692,11 @@ function dibujarIndicacion(x, W, H, e) {
 function dibujarSeguimiento(x, W, H, e) {
   cabChat(x, W, H, "Veterinaria Inés", "Domingo 29/11", AV_VET);
   let y = 222;
-  y += burbujaV(x, W, y, ["¿Cómo sigue Coco?"], { px: 72, hora: "21:00" });
+  y += burbujaV(x, W, y, ["¿Cómo sigue Coco?"], { px: 74, hora: "21:00" }) + 8;
   const bw = (W - 100) / 3;
-  if (!e.bien) { ["Bien", "Igual", "Peor"].forEach((b, i) => boton(x, 30 + i * (bw + 20), y + 6, bw, 130, b, { px: 60, fondo: i === 0 ? VRD : CRM, apretado: i === 0 ? e.toque : 0 })); y += 170; }
-  else { y += burbujaV(x, W, y, ["Bien"], { px: 72, sale: true, hora: "21:01", ok: true }); }
-  if (e.resp) burbujaV(x, W, y, ["¡Qué bueno! Seguí con", "las gotas hasta el jueves,", "aunque lo veas bien.", "Te esperamos 10:00."], { px: 56, hora: "21:01" });
+  if (!e.bien) { ["Bien", "Igual", "Peor"].forEach((b, i) => boton(x, 30 + i * (bw + 20), y + 6, bw, 160, b, { px: 66, fondo: i === 0 ? VRD : CRM, apretado: i === 0 ? e.toque : 0 })); y += 200; }
+  else { y += burbujaV(x, W, y, ["Bien"], { px: 76, sale: true, hora: "21:01", ok: true }) + 8; }
+  if (e.resp) burbujaV(x, W, y, ["¡Qué bueno! Seguí con", "las gotas hasta el jueves,", "aunque lo veas bien.", "Te esperamos 10:00."], { px: 58, hora: "21:01" });
 }
 // la tablet de Bruno: Q1 "Enviar indicaciones y control" (toca → Enviado ✓); Q4 los controles de hoy
 function dibujarTabBruno(x, W, H, e) {
@@ -737,7 +739,7 @@ function dibujarPanel(x, W, H, e) {
 }
 // P1g · la agenda a pantalla (papel con sombra dura)
 const INS_AG = (() => { const I = { g: new THREE.Group() }; crearFondoInserto(I.g, [0x0b1220, 0x16243d, 0x16243d]); const c = crearCelInserto(900, 1200, 540, 1010, 22, { funda: 0x16243d }); I.g.add(c.g); I.tex = c.tex; pegarACamara(I.g, camera, 10); I.g.visible = false; return I; })();
-const INS_P = inserto([0x16243d, 0x365f28, 0x365f28], 860, 1420, 1010, 34, { camara: true, funda: 0xefeee5 });   // el celular de Gerardo
+const INS_P = inserto([0x16243d, 0x365f28, 0x365f28], 860, 1180, 1010, 34, { camara: true, funda: 0xefeee5 });   // el celular de Gerardo
 const INS_T = inserto([0x0b1220, 0x1f3254, 0x1f3254], 900, 1272, 1000, 46, { funda: 0x0b1220 });              // la tablet del escritorio
 const INSERTOS = [INS_AG, INS_P, INS_T];
 let cI = "", cPa = "", cTa = "", cTh = "", cG = "", cTm = "";
@@ -745,7 +747,7 @@ function upd(I, W, H, f, e, kk, prev) { const k = kk + JSON.stringify(e); if (k 
 const tq = (t, t0) => Math.round(Math.sin(sg(t, t0 - 0.12, t0 + 0.1) * Math.PI) * 4) / 4;
 // el estado de la agenda de papel en t
 function estadoAgenda(t) {
-  if (t >= T.p4d - 0.01 && t < P1) return { modo: "sig", esc: Math.round(sg(t, T.escribe, T.escribe + 0.8) * 16) / 16, cruz: Math.round(sg(t, T.cruz, T.cruz + 0.3) * 8) / 8 };
+  if (t >= T.p4d - 0.01 && t < P1) return { modo: "sig", esc: Math.round(sg(t, T.escribe, T.escribe + 0.65) * 16) / 16, cruz: Math.round(sg(t, T.cruz, T.cruz + 0.3) * 8) / 8 };
   if (t >= P2) return { modo: "sig", esc: 1, cruz: 1 };
   const k = (a, d) => Math.round(sg(t, a, a + d) * 8) / 8;
   const r = (i) => k(T.tachaR + i * 0.12, 0.16);
@@ -754,8 +756,8 @@ function estadoAgenda(t) {
 function dibujarInterfaz(t) {
   const pa = planoActual;
   if (pa === "P1g") cI = upd(INS_AG, 900, 1200, dibujarAgenda, estadoAgenda(t), "ag", cI);
-  if (pa === "Q1i") cPa = upd(INS_P, 860, 1420, dibujarIndicacion, { toque: tq(t, T.reservar), ok: t >= T.reservado }, "in", cPa);
-  if (pa === "Q2i") cPa = upd(INS_P, 860, 1420, dibujarSeguimiento, { toque: tq(t, T.bien), bien: t >= T.bien + 0.1, resp: t >= T.resp }, "se", cPa);
+  if (pa === "Q1i") cPa = upd(INS_P, 860, 1180, dibujarIndicacion, { toque: tq(t, T.reservar), ok: t >= T.reservado }, "in", cPa);
+  if (pa === "Q2i") cPa = upd(INS_P, 860, 1180, dibujarSeguimiento, { toque: tq(t, T.bien), bien: t >= T.bien + 0.1, resp: t >= T.resp }, "se", cPa);
   if (pa === "Q3i") cTa = upd(INS_T, 900, 1272, dibujarPanel, { toque: tq(t, T.llamar) }, "pa", cTa);
   // las pantallas en 3D
   { const e = t < T.q2 ? { modo: "q1", toque: tq(t, T.toca), ok: t >= T.enviado } : { modo: "q4", n: t >= T.b18 ? 1 : 0 }; const k = JSON.stringify(e); if (k !== cTh) { cTh = k; dibujarTabBruno(pantH.userData.x, 900, 1272, e); pantH.needsUpdate = true; } }
@@ -803,7 +805,7 @@ const GE_M = { x: 0.74, z: -0.56 };     // Gerardo a la derecha de la mesa
 const BR_P = { x: 1.0, z: -1.18 };      // Bruno delante del escritorio, al lado de la puerta (P1, Q4)
 const IN_P = { x: -0.42, z: -1.0 };     // Inés detrás de la mesa, a la izquierda (P1, Q4)
 const BR_E = { x: 1.36, z: -1.32 };     // Bruno en la punta del escritorio (escribe; el cajón)
-const BR_Q1 = { x: 1.3, z: -1.02 };     // Bruno con la tablet detrás de Gerardo (Q1)
+const BR_Q1 = { x: -0.25, z: -1.35 };     // (r1 arte) Bruno con la tablet detrás de la mesa, entre Coco y Gerardo (Q1): se lo ve entero
 const IN_E = { x: 0.62, z: -1.08 };     // Inés delante del escritorio, al teléfono (Q3)
 const IN_C = { x: -0.42, z: 0.28 };     // Inés a cámara (cierre)
 const GE_K = { x: KX + 0.98, z: -0.92 };// Gerardo en la cocina, en la punta de la mesada
@@ -815,21 +817,22 @@ const AG_MESA = V3(0.9, ESC.alto + 0.006, ESC.z - 0.04);   // la agenda sobre el
 // =====================================================================================================
 const CK = (globalThis.__CK || {});
 const K0 = CK.K0 || [-0.35, 1.8, 2.9, 0.25, 1.0, -0.9, 52];          // el cuadro 0 (y Q4): la mesa vacía, Inés, Bruno en la puerta
-const KQ4 = CK.KQ4 || [0.0, 1.8, 3.1, 0.5, 1.0, -0.9, 52];          // Q4: el mismo lugar, más abierto (entra Bruno detrás de Gerardo)
+const KQ4 = CK.KQ4 || [-0.2, 1.8, 3.2, 0.35, 1.0, -0.9, 52];          // Q4: el mismo lugar, más abierto (entra Bruno detrás de Gerardo)
 const KB = CK.KB || [-0.1, 1.6, 0.9, 1.0, 1.3, -1.2, 40];        // Bruno en la puerta
-const KI = CK.KI || [0.5, 1.55, 0.95, -0.4, 1.32, -1.02, 42];           // Inés
+const KI = CK.KI || [1.05, 1.55, -0.3, -0.42, 1.35, -1.0, 46];   // (r1 arte) 3/4 de frente           // Inés
 const KG = CK.KG || [0.1, 1.55, 1.95, 0.45, 1.1, -0.85, 48];           // Gerardo entra con Coco
-const KCO = CK.KCO || [-0.3, 1.38, 0.7, 0.06, 1.2, -0.5, 42];        // Coco de cerca
-const KD = CK.KD || [0.0, 1.75, 3.6, 0.0, 1.15, -0.5, 46];            // los dos, de frente
-const KF = CK.KF || [0.0, 1.7, 3.3, -0.05, 1.15, -0.5, 46];          // el frasco (por encima del hombro de Inés)
-const KGE = CK.KGE || [-0.35, 1.6, 0.9, 0.74, 1.45, -0.56, 40];       // Gerardo
+const KCO = CK.KCO || [-0.32, 1.5, 0.85, 0.06, 1.3, -0.5, 44];   // (r1 arte) Coco más abajo: el globo va arriba        // Coco de cerca
+const KD = CK.KD || [0.05, 1.75, 3.6, 0.05, 1.15, -0.5, 50];   // (r1 arte) más abierto: Gerardo entero            // los dos, de frente
+const KF = CK.KF || [0.05, 1.7, 3.4, 0.05, 1.15, -0.5, 50];          // el frasco (por encima del hombro de Inés)
+const KOTS = CK.KOTS || [-0.3, 1.5, 1.35, 0.55, 1.1, -0.56, 46];   // (r1) Gerardo recibe el frasco, por encima del hombro de Inés
+const KGE = CK.KGE || [-0.45, 1.75, 0.5, 0.84, 1.36, -0.68, 42];   // (r1 arte) 3/4 de frente, desde el lado de Inés       // Gerardo
 const KAG = CK.KAG || [0.35, 1.55, -1.2, 0.9, 0.78, -1.75, 34];         // la agenda sobre el escritorio (desde arriba)
-const KI2 = CK.KI2 || [0.55, 1.6, 0.85, -0.64, 1.4, -0.4, 42];       // Inés en la mesa (P2f, P4c)
+const KI2 = CK.KI2 || [0.6, 1.55, 0.45, -0.64, 1.35, -0.4, 46];   // (r1 arte) de frente       // Inés en la mesa (P2f, P4c)
 const KI3 = CK.KI3 || [-0.15, 1.75, 2.1, -0.05, 1.25, -0.95, 44];   // Q4f: Inés, Coco y la mesa (de frente; de cerca Coco la tapaba)
-const KBE = CK.KBE || [0.0, 1.55, 0.9, 1.3, 1.25, -1.32, 44];        // Bruno en el escritorio
-const KQ1C = CK.KQ1C || [1.7, 1.6, 1.1, 1.25, 1.35, -1.02, 42];      // Bruno con la tablet (Q1)
+const KBE = CK.KBE || [0.2, 1.45, 0.15, 1.36, 1.15, -1.32, 46];   // (r1 arte) Bruno de frente, más cerca        // Bruno en el escritorio
+const KQ1C = CK.KQ1C || [-0.55, 1.55, 0.55, -0.27, 1.36, -1.35, 44];   // (r1 arte) Bruno de frente, Gerardo fuera      // Bruno con la tablet (Q1)
 const KQ3 = CK.KQ3 || [0.55, 1.55, 0.95, 0.6, 1.38, -1.08, 42];        // Inés al teléfono
-const KQ4C = CK.KQ4C || [0.2, 1.75, 0.55, -0.2, 1.3, -0.75, 44];      // el otoscopio en la oreja de Coco
+const KQ4C = CK.KQ4C || [0.15, 1.45, 1.4, -0.36, 1.25, -0.42, 46];   // (r1 arte) del lado de Coco: Inés le mira el oído      // el otoscopio en la oreja de Coco
 const KQ4E = CK.KQ4E || [1.5, 1.35, -0.35, 0.9, 0.6, -1.4, 42];       // el cajón del escritorio
 const KC = CK.KC || [-0.3, 1.45, 2.6, -0.2, 1.15, -0.2, 44];           // el cierre
 const KK = CK.KK || [KX - 0.6, 1.5, 1.2, KX + 0.6, 0.95, -1.0, 48];  // la cocina
@@ -849,7 +852,8 @@ const PLANOS = [
   ["P2e", T.p2e, [[T.p2e, ...off(KCO, [0, 0, 0.03, 0, 0, 0, 0])], [T.p2f, ...off(KCO, [0, 0, -0.05, 0, 0, 0, -1])]]],
   ["P2f", T.p2f, [[T.p2f, ...KI2], [T.p4, ...off(KI2, [0.03, 0, 0.06, 0, 0, 0, -2])]]],
   ["P4", T.p4, [[T.p4, ...KF], [T.p4b, ...off(KF, [0.04, 0, -0.08, 0, 0, 0, -1])]]],
-  ["P4b", T.p4b, [[T.p4b, ...KGE], [T.p4c, ...off(KGE, [0.03, 0, 0.05, 0, 0, 0, -1])]]],
+  // (r1 sonido/arte) en el pase del frasco corta a Gerardo por encima del hombro de Inés y empuja hasta su 3/4 de frente
+  ["P4b", T.pase, [[T.pase, ...KOTS], [T.p4b, ...off(KGE, [-0.2, 0.02, 0.25, 0, 0, 0, 2])], [T.p4c, ...off(KGE, [0.05, 0, -0.05, 0, 0, 0, -1])]]],
   ["P4c", T.p4c, [[T.p4c, ...KI2], [T.p4d, ...off(KI2, [0.04, 0, 0.08, 0, 0, 0, -3])]]],
   ["P4d", T.p4d, [[T.p4d, ...KAG], [T.p4e, ...off(KAG, [0, -0.04, 0.0, 0, 0, 0, -2])]]],
   ["P4e", T.p4e, [[T.p4e, ...KBE], [P1, ...off(KBE, [0.03, 0, -0.08, 0, 0, 0, -1])]]],
@@ -864,7 +868,7 @@ const PLANOS = [
   ["Q3b", T.q3b, [[T.q3b, ...KQ3], [T.q4, ...off(KQ3, [0.02, 0, -0.1, 0, 0, 0, -1])]]],
   ["Q4", T.q4, [[T.q4, ...KQ4], [T.q4b, ...off(KQ4, [0.06, 0, -0.12, 0, 0, 0, -1])]]],
   ["Q4b", T.q4b, [[T.q4b, ...off(KB, [0.38, 0, -0.27, 0.38, 0, -0.27, 0])], [T.q4f, ...off(KB, [0.41, 0, -0.22, 0.38, 0, -0.27, -1])]]],
-  ["Q4f", T.q4f, [[T.q4f, ...KI3], [T.q4g, ...off(KI3, [0.03, 0, 0.05, 0, 0, 0, -1])]]],
+  ["Q4f", T.q4f, [[T.q4f, ...off(KI, [0.05, 0, 0.05, 0, 0, 0, 0])], [T.q4g, ...off(KI, [0.02, 0, 0.0, 0, 0, 0, -2])]]],   // (r1 arte) el mismo contraplano de "¿Pancho?" de P1c: Inés de frente
   ["Q4g", T.q4g, [[T.q4g, ...off(KB, [0.43, 0, -0.19, 0.38, 0, -0.27, -2])], [T.q4c, ...off(KB, [0.46, 0, -0.15, 0.38, 0, -0.27, -3])]]],
   ["Q4c", T.q4c, [[T.q4c, ...KQ4C], [T.q4d, ...off(KQ4C, [0.03, 0, -0.06, 0, 0, 0, -1])]]],
   ["Q4d", T.q4d, [[T.q4d, ...KGE], [T.q4e, ...off(KGE, [0.03, 0, 0.05, 0, 0, 0, -1])]]],
@@ -886,15 +890,15 @@ function poseBruno(t) {
     const gE = giroA(BR_E, { x: AG_MESA.x, z: AG_MESA.z }) + 0.25;
     const p = poseEn(t, pa === "Q4e" ? [[0, { x: BR_E.x, z: BR_E.z, giro: gE, inclina: 0.28, ...aC(0.0, 0.4), ...BUENA, ...BRAZOS.costado }]] : [
       [0, { x: BR_E.x, z: BR_E.z, giro: gE, inclina: 0.32, ...aC(0.0, 0.42), ...SECO, ojos: { abiertos: 0.6, y: -0.8 }, ...BRAZOS.costado }],
-      [r2(T.p4e + 0.05), { inclina: 0.06, ...aC(0.6, 0.05), ...SECO, ojos: { abiertos: 0.95, x: 0.6 }, cejas: { alto: 0.45, ang: 0.0 } }, 0.3],
-      [r2(T.hombros + 0.25), { ...aC(0.55, 0.0, 0.12), ...MEDIA, cejas: { alto: 0.65, ang: 0.3 }, manoI: [0.36, 0.3, 0.24], manoD: [-0.36, 0.3, 0.24], codoI: [1, -0.4, 0], codoD: [-1, -0.4, 0], aplasta: 0.06 }, 0.25],
+      [r2(T.p4e + 0.05), { giro: -0.75, inclina: 0.06, ...aC(0.0, 0.05), ...SECO, ojos: { abiertos: 0.95, x: 0.6 }, cejas: { alto: 0.45, ang: 0.0 } }, 0.3],
+      [r2(T.hombros + 0.25), { ...aC(0.0, -0.05, 0.15), ...MEDIA, cejas: { alto: 0.75, ang: 0.3 }, manoI: [0.44, 0.4, 0.26], manoD: [-0.44, 0.4, 0.26], codoI: [1, -0.4, 0], codoD: [-1, -0.4, 0], aplasta: 0.1 }, 0.22],
       [r2(T.hombros + 0.75), { ...aC(0.55, 0.0, 0.05), ...MEDIA, ...BRAZOS.costado, aplasta: 0 }, 0.3],
     ]);
     if (pa === "P4d") {   // la mano derecha con la birome sobre la hoja; la izquierda sostiene la tabla
       AGENDA.position.copy(AG_MESA); AGENDA.rotation.set(-Math.PI / 2, 0, 0.12);
-      const [u, v] = t < T.cruz ? plumaAgenda(null, 0, sg(t, T.escribe, T.escribe + 0.8), "esc") : plumaAgenda(null, 0, sg(t, T.cruz, T.cruz + 0.3), "cruz");
-      const levanta = t < T.escribe ? 0.06 * (1 - sg(t, T.p4d, T.escribe)) : t > T.escribe + 0.8 && t < T.cruz ? 0.025 : 0;
-      const va = eio(sg(t, T.cruz + 0.32, T.cruz + 0.5)); PUNTA.copy(enHoja(u + 0.3 * va, v + 0.3 * va, 0.002 + levanta + 0.12 * va)); MANOP.copy(enHoja(u + 0.28 + 0.5 * va, v + 0.24 + 0.4 * va, 0.08 + levanta + 0.15 * va));
+      const [u, v] = t < T.cruz ? plumaAgenda(null, 0, sg(t, T.escribe, T.escribe + 0.65), "esc") : plumaAgenda(null, 0, sg(t, T.cruz, T.cruz + 0.3), "cruz");
+      const levanta = t < T.escribe ? 0.06 * (1 - sg(t, T.p4d, T.escribe)) : t > T.escribe + 0.65 && t < T.cruz ? 0.025 : 0;
+      const va = eio(sg(t, T.cruz + 0.32, T.cruz + 0.5)); PUNTA.copy(enHoja(u + 0.3 * va, v + 0.3 * va, 0.002 + levanta + 0.12 * va)); MANOP.copy(enHoja(u + 0.2 + 0.5 * va, v + 0.36 + 0.3 * va, 0.08 + levanta + 0.15 * va));   // (r1 arte) la mano más abajo: no tapa "Coco · control"
       manoA(bruno, p, "D", MANOP, 1, [-0.8, -0.3, -0.2]);
     }
     if (pa === "Q4e") {   // la agenda va al cajón
@@ -905,7 +909,7 @@ function poseBruno(t) {
   }
   // ---- Q1: con la tablet detrás de Gerardo ----
   if (pa === "Q1" || pa === "Q1b" || pa === "Q1c") {
-    const p = poseEn(t, [[0, { x: BR_Q1.x, z: BR_Q1.z, giro: giroA(BR_Q1, { x: 0.3, z: 0.6 }), ...aC(0.0, 0.35), ...BUENA, ojos: { abiertos: 0.85, y: -0.6 }, ...BRAZOS.celular, manoI: [0.12, 0.42, 0.32], manoD: [-0.12, 0.42, 0.32] }],
+    const p = poseEn(t, [[0, { x: BR_Q1.x, z: BR_Q1.z, giro: giroA(BR_Q1, { x: 0.1, z: 0.6 }), ...aC(0.0, 0.35), ...BUENA, ojos: { abiertos: 0.85, y: -0.6 }, ...BRAZOS.celular, manoI: [0.12, 0.42, 0.32], manoD: [-0.12, 0.42, 0.32] }],
       [r2(T.toca - 0.15), { ...aC(0.0, 0.38), manoD: [-0.03, 0.47, 0.37], dedoD: 1 }, 0.2], [r2(T.toca + 0.25), { ...aC(0.0, 0.2), ...MEDIA, manoD: [-0.12, 0.42, 0.32], dedoD: 0 }, 0.25]]);
     p.t = t; bocaVoz(p, t, T.b15, ENV.b15, 0.55); return p;
   }
@@ -979,7 +983,8 @@ function poseGerardo(t) {
   for (const [v, t0] of [["g7", T.g7], ["g9", T.g9], ["g12", T.g12], ["g12", T.g12b], ["g21", T.g21]]) bocaVoz(p, t, t0, ENV[v], 0.6);
   return p;
 }
-function poseInes(t) {
+function poseInes(t) { const p = poseInes0(t); if (p.cejas) p.cejas = { ...p.cejas, alto: Math.min(p.cejas.alto ?? 0, 0.1) }; return p; }   // (r1 arte) cejas bajo el flequillo
+function poseInes0(t) {
   const pa = planoActual, p2 = t >= P2;
   if (pa === "C") {
     const p = poseEn(t, [[0, { x: IN_C.x, z: IN_C.z, giro: 0.1, ...aC(0.0, 0.02), ...CARA.sonrisa, ...BRAZOS.costado }], [r2(T.i22 + 1.3), { ...aC(0.05, 0.0, 0.06), ...BUENA }, 0.5], [r2(T.i22 + 2.6), { ...aC(0.0, 0.02, 0.0), ...FELIZ }, 0.5]]);
@@ -1016,13 +1021,13 @@ function poseInes(t) {
   ];
   else claves = [
     [0, { x: IN_P.x, z: IN_P.z, giro: G_IP, ...aC(0.3, -0.05), ...CARA.sonrisa, ojos: { abiertos: 1, x: 0.4 }, manoD: [-0.25, 0.4, 0.3], codoD: [-0.9, -0.5, 0], dedoD: 0, manoI: [0.27, 0.02, 0.1] }],
-    [r2(T.q4c), { x: -0.34, z: -0.86, giro: 0.83, ...aC(0.0, 0.32), ...CARA.concentrada, ojos: { abiertos: 0.8, y: -0.4 } }, 0.01],
+    [r2(T.q4c), { x: -0.64, z: -0.42, giro: 1.5, ...aC(0.0, 0.32), ...CARA.concentrada, ojos: { abiertos: 0.8, y: -0.4 } }, 0.01],
     [r2(T.i20 - 0.05), { ...aC(0.05, 0.2), ...BUENA }, 0.25],
     [r2(T.g21 + 0.1), { ...aC(0.55, 0.1), ...MEDIA, ojos: { abiertos: 0.85, x: 0.6 } }, 0.3],
   ];
   const p = poseEn(t, claves);
   // Q4c: el otoscopio en la oreja derecha de Coco
-  if (p2 && t >= T.q4c && t < T.c) { ponerPerro(coco, poseCoco(t)); const w = coco.cabeza.localToWorld(V3(-0.2, 0.08, 0.02).multiplyScalar(1)); manoA(ines, p, "D", w.add(V3(-0.1, -0.14, -0.02)), 1, [-0.9, -0.3, 0.1]); }
+  if (p2 && t >= T.q4c && t < T.c) { ponerPerro(coco, poseCoco(t)); const w = coco.cabeza.localToWorld(V3(-0.13, 0.1, 0.0)); manoA(ines, p, "D", w.add(V3(-0.07, -0.05, 0.0)), 1, [-0.9, -0.3, 0.1]);   window.__dbgX = { w: w.toArray().map(r2), mano: p.manoD.map(r2), cab: coco.cabeza.getWorldPosition(V3(0,0,0)).toArray().map(r2) }; }   // (r1 arte) la mano al lado de la oreja de Coco
   p.t = t;
   for (const [v, t0] of [["i1", T.i1], ["i3", T.i3], ["i5", T.i5], ["i8", T.i8], ["i10", T.i10], ["i11", T.i11], ["i13", T.i13], ["i1", T.i1b], ["i3", T.i3b], ["i20", T.i20]]) bocaVoz(p, t, t0, ENV[v], 0.55);
   return p;
@@ -1032,7 +1037,7 @@ function poseCoco(t) {
   const pa = planoActual, p2 = t >= P2;
   const base = { x: COCO_M.x, y: COCO_M.y, z: COCO_M.z, giro: 0.35, sentado: 1, cola: 0.35, orejas: 0.55, cejas: 0.0, jadeo: 0, cabeza: { giro: -0.2, asiente: 0.0, ladea: 0.0 }, t };
   if (pa === "Q2" || pa === "Q2b") {
-    const p = { ...base, x: KX + 0.42, y: 0, z: -0.62, giro: 0.95, cola: 0.7, orejas: 0.9, cejas: 0.4, jadeo: 0.35, cabeza: { giro: 0.25, asiente: -0.28, ladea: 0.18 } };
+    const p = { ...base, x: KX + 0.2, y: 0, z: -0.45, giro: 0.95, cola: 0.7, orejas: 0.9, cejas: 0.4, jadeo: 0.35, cabeza: { giro: 0.25, asiente: -0.28, ladea: 0.18 } };
     if (pa === "Q2b") { const s = eio(sg(t, T.q2b + 0.1, T.q2b + 0.5)); p.sentado = s; p.cola = 0.9; p.paso = 0; p.jadeo = 0.6; p.cabeza = { giro: 0.2, asiente: -0.32, ladea: 0.1 + 0.08 * Math.sin(t * 3) }; }
     return p;
   }
@@ -1047,12 +1052,15 @@ function poseCoco(t) {
     const s1 = sg(t, T.rasca1 + 1.1, T.rasca1 + 1.15) * (1 - sg(t, T.rasca1 + 1.45, T.rasca1 + 1.5));
     const s2 = sg(t, T.rasca2, T.rasca2 + 0.05) * (1 - sg(t, T.rasca2 + 0.3, T.rasca2 + 0.35));
     const ras = Math.max(r1, r2b), sac = Math.max(s1, s2);
-    const w = Math.sin(t * 24); return { ...base, pata: ras, pataA: [-0.12 + w * 0.015, 0.63 + w * 0.035, 0.1 + w * 0.01], orejas: 0.55 - 0.3 * ras + 0.3 * Math.sin(t * 42) * sac, ojos: { abiertos: lerp(1, 0.35, ras) }, jadeo: 0.25 * ras,
-      cabeza: { giro: lerp(-0.2, -0.1, ras), asiente: lerp(0.0, 0.15, ras), ladea: lerp(0, -0.55, ras) + Math.sin(t * 38) * 0.38 * sac }, cola: 0.2 };
+    if (t >= T.p4) return { ...base, sentado: 0, echado: 1, orejas: 0.35, cola: 0.15, ojos: { abiertos: 0.8 }, cabeza: { giro: -0.15, asiente: 0.1, ladea: 0.05 } };   // (r1 arte) en P4 se echa: no tapa la cara de Gerardo
+    // (r1 arte) la pata de adelante llega a la base de la oreja derecha (pataCab, en el espacio de la cabeza) y la cabeza se
+    // ladea HACIA la pata; la pata rasca arriba y abajo
+    const w = Math.sin(t * 24); return { ...base, pata: ras, pataCab: [-0.15, 0.04 + w * 0.035, 0.0 + w * 0.01], orejas: 0.55 - 0.25 * ras + 0.3 * Math.sin(t * 42) * sac, ojos: { abiertos: lerp(1, 0.35, ras) }, jadeo: 0.25 * ras,
+      cabeza: { giro: lerp(-0.2, -0.35, ras), asiente: lerp(0.0, 0.1, ras), ladea: lerp(0, 0.38, ras) + Math.sin(t * 38) * 0.38 * sac }, cola: 0.2 };
   }
   // parte 2: en la mesa, contento; Q4c quieto con el otoscopio, mueve la cola
-  if (t >= T.q4c) return { ...base, cola: 0.8, orejas: 0.85, cejas: 0.25, jadeo: t >= T.q4d - 0.15 ? 0.6 : 0.1, cabeza: { giro: -0.1, asiente: -0.05, ladea: 0.12 }, ojos: { abiertos: 0.9 } };
-  return { ...base, cola: 0.85, orejas: 0.85, cejas: 0.3, jadeo: 0.45, cabeza: { giro: -0.25, asiente: -0.05, ladea: 0.1 } };
+  if (t >= T.q4c) return { ...base, x: COCO_M.x - 0.21, cola: 0.8, orejas: 0.85, cejas: 0.25, jadeo: t >= T.q4d - 0.15 ? 0.6 : 0.1, cabeza: { giro: -0.1, asiente: -0.05, ladea: 0.12 }, ojos: { abiertos: 0.9 } };
+  return { ...base, x: t >= T.q4 ? COCO_M.x - 0.21 : COCO_M.x, cola: 0.85, orejas: 0.85, cejas: 0.3, jadeo: 0.45, cabeza: { giro: -0.25, asiente: -0.05, ladea: 0.1 } };   // (r1 arte) en Q4, más cerca de Inés (el otoscopio llega a la oreja)
 }
 
 // =====================================================================================================
@@ -1080,9 +1088,11 @@ function renderAt(tIn) {
   dibujarInterfaz(t);
   // ---- quién está ----
   const vis = {
-    bruno: !ins && !cocina && pa !== "C" && pa !== "P2c" && pa !== "P2e" && pa !== "Q4c" && pa !== "Q3b",
-    gerardo: !ins && (cocina || (t >= T.entra && pa !== "C" && pa !== "Q3b" && pa !== "P4e" && pa !== "P4d" && pa !== "Q4e" && pa !== "Q4b" && pa !== "Q4g")),
-    ines: !ins && !cocina && pa !== "P4d" && pa !== "Q4e" && pa !== "P2c" && pa !== "P2e",
+    // (r1 arte) Bruno no está de P2 a P4c (Gerardo entraba atravesándolo; después asomaba pegado a la cabeza de Gerardo) ni
+    // en el contraplano final de Gerardo; Gerardo no está en los primeros planos de Coco ni en el de Bruno con la tablet
+    bruno: !ins && !cocina && !["C", "P2", "P2c", "P2d", "P2e", "P2f", "P4", "P4b", "P4c", "Q4c", "Q3b", "Q4d"].includes(pa),
+    gerardo: !ins && (cocina || (t >= T.entra && !["C", "Q3b", "P4e", "P4d", "Q4e", "Q4b", "Q4g", "P2c", "P2e", "Q1c", "Q4f"].includes(pa))),
+    ines: !ins && !cocina && pa !== "P4d" && pa !== "Q4e" && pa !== "P2c" && pa !== "P2e" && pa !== "Q1c",
     coco: !ins && (cocina || (t >= T.entra && pa !== "Q3b" && pa !== "P4d" && pa !== "Q4e")),
   };
   bruno.raiz.visible = vis.bruno; gerardo.raiz.visible = vis.gerardo; ines.raiz.visible = vis.ines; coco.raiz.visible = vis.coco;
@@ -1113,7 +1123,7 @@ function renderAt(tIn) {
   // el frasco: en la mano de Inés → en la de Gerardo (P4, Q1); en la cocina, en la mano de Gerardo (y al cajón)
   FRASCO.visible = false;
   { const tDa = p2 ? T.q1 : r2(T.i11 + 1.4), fin = p2 ? T.q1i : T.p4d;
-    if (!ins && t >= (p2 ? T.q1 : T.p4) && t < fin && pa !== "P4d") { FRASCO.visible = true; const de = t < tDa + 0.35; const per = de ? ines : gerardo; const m = manoMundo(per, "D", _a); per.cuerpo.getWorldQuaternion(_q); FRASCO.position.copy(m).add(V3(0, -0.02, 0)); FRASCO.quaternion.copy(_q); }
+    if (!ins && t >= (p2 ? T.q1 : T.p4) && t < fin && pa !== "P4d") { const de = t < tDa + 0.35; const per = de ? ines : gerardo; FRASCO.visible = per.raiz.visible; const m = manoMundo(per, "D", _a); per.cuerpo.getWorldQuaternion(_q); FRASCO.position.copy(m).add(V3(0, -0.02, 0)); FRASCO.quaternion.copy(_q); }
     if (cocina) { FRASCO.visible = true; const m = manoMundo(gerardo, "D", _a); FRASCO.position.copy(m).add(V3(0, -0.03, 0)); FRASCO.rotation.set(0, 0, 0); } }
   // la tablet de Bruno (Q1, Q4)
   TABH.visible = vis.bruno && p2 && pa !== "Q4e";
@@ -1157,12 +1167,12 @@ function tarjetas(t) {
   if (pa === "P1f") habla(GL.b6, bruno, T.b6);
   if (pa === "P1g" && t >= T.rot0) ponerGlobo(GL.rot0, 540, 1700, ent(T.rot0), null, 2);
   if (pa === "P1g" && t >= T.rotP) ponerGlobo(GL.rotP, 540, 215, ent(T.rotP), null, 2);   // la plata del mes, arriba de la agenda
-  if (pa === "P2") { ponerGlobo(GL.c3s, 540, 230, 1, null); if (t >= T.g7) habla(GL.g7, gerardo, T.g7); }
-  if (pa === "P2c") fijo(GL.g7, T.g7, 540, 330);
+  if (pa === "P2") { ponerGlobo(GL.c3s, 540, 1760, 1, null); if (t >= T.g7) habla(GL.g7, gerardo, T.g7); }
+  if (pa === "P2c") fijo(GL.g7, T.g7, 540, 190);
   if (pa === "P2d") { if (t < T.g9) habla(GL.i8, ines, T.i8); else habla(GL.g9, gerardo, T.g9); }
   if (pa === "P2f") habla(GL.i10, ines, T.i10);
   if (pa === "P4") { if (t < T.i11 + 2.2) habla(GL.i11a, ines, T.i11); else habla(GL.i11b, ines, T.i11 + 2.2); }
-  if (pa === "P4b") habla(GL.g12, gerardo, T.g12);
+  if (pa === "P4b") { if (t < T.i11 + 2.2) habla(GL.i11a, ines, T.i11); else if (t < T.g12) habla(GL.i11b, ines, T.i11 + 2.2); else habla(GL.g12, gerardo, T.g12); }
   if (pa === "P4c") habla(GL.i13, ines, T.i13);
   if (pa === "Q1") { ponerGlobo(GL.cCons, 540, 230, 1, null); habla(GL.g12b, gerardo, T.g12b); }
   if (pa === "Q1c") habla(GL.b15, bruno, T.b15);
@@ -1182,6 +1192,6 @@ function tarjetas(t) {
 
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
-window.__tresDbg = (t) => { renderAt(t); return { plano: planoActual, avisos: AVISOS.slice() }; };
+window.__tresDbg = (t) => { renderAt(t); return { plano: planoActual, avisos: AVISOS.slice(), x: window.__dbgX, ines: ines.cabeza.getWorldPosition(V3(0,0,0)).toArray().map(r2), manoI: manoMundo(ines, "D", V3(0,0,0)).toArray().map(r2) }; };
 renderAt(window.__hfThreeTime || 0);
 if (window.__tresListo) window.__tresListo();

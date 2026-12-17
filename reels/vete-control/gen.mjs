@@ -52,10 +52,10 @@ T.p2f = r2(T.p2e + 0.52); T.i10 = r2(T.p2f + 0.12);   // la pausa antes de "Se l
 // Gerardo con el frasco: "¿Y si se le ve bien, no vengo?" · P4c Inés: "Venís." · pausa · P4d la agenda en el escritorio:
 // Bruno escribe "10:00 Coco · control" y le pone la cruz · P4e Bruno levanta la vista y se encoge de hombros; el rótulo de
 // la plata del mes ("22 controles · vinieron 6" / "16 × $ 900 = $ 14.400")
-T.p4 = r2(T.i10 + LEN.i10 + 0.35); T.da = r2(T.p4 + 0.1); T.i11 = r2(T.p4 + 0.2);
+T.p4 = r2(T.i10 + LEN.i10 + 0.35); T.da = r2(T.p4 + 0.1); T.i11 = r2(T.p4 + 0.2); T.pase = r2(T.i11 + 1.4);   // (r1) en el pase del frasco corta a Gerardo (P4b, push-in)
 T.p4b = r2(T.i11 + LEN.i11 + 0.06); T.g12 = r2(T.p4b + 0.08);
 T.p4c = r2(T.g12 + LEN.g12 + 0.04); T.i13 = r2(T.p4c + 0.1);
-T.p4d = r2(T.i13 + LEN.i13 + 0.55); T.escribe = r2(T.p4d + 0.15); T.cruz = r2(T.p4d + 1.05);   // pausa ≥ 0,5 s; el inserto ≥ 1,4 s
+T.p4d = r2(T.i13 + LEN.i13 + 0.55); T.escribe = r2(T.p4d + 0.12); T.cruz = r2(T.p4d + 0.85);   // (r1) la cruz terminada ~0,45 s antes de P4e   // pausa ≥ 0,5 s; el inserto ≥ 1,4 s
 T.p4e = r2(T.p4d + 1.6); T.hombros = r2(T.p4e + 0.15);   // P4e: solo el encogimiento de hombros (la plata pasó a P1g)
 const P1 = r2(T.p4e + 0.9);   // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + Math.max(2.15, LEN.nar + 0.08));
@@ -71,7 +71,7 @@ T.q1i = r2(T.b15 + LEN.b15 + 0.1); T.vibra1 = r2(T.q1i - 0.08); T.rq1 = r2(T.q1i
 // Q2i "¿Cómo sigue Coco?" [Bien] [Igual] [Peor] → toca Bien → "Seguí con las gotas…" · Q2b saca la mano con el frasco, Coco
 // se sienta: "Dale, Coco. Hasta el jueves."
 T.q2 = r2(T.q1i + 2.3); T.cajon = r2(T.q2 + 0.0); T.vibra2 = r2(T.q2 + 0.35);
-T.q2i = r2(T.q2 + 0.65); T.rq2 = r2(T.q2i + 0.25); T.bien = r2(T.q2i + 0.7); T.resp = r2(T.q2i + 0.92);
+T.q2i = r2(T.q2 + 0.65); T.rq2 = r2(T.q2i + 0.25); T.bien = r2(T.q2i + 0.55); T.resp = r2(T.q2i + 0.75);
 T.q2b = r2(T.q2i + 2.15); T.g16 = r2(T.q2b + 0.15); T.cierraC = r2(T.g16 + LEN.g16 + 0.02);
 // Q3 · "Lunes.": el panel en la tablet del escritorio: "Para llamar: 2" · Inés toca Llamar en Pancho · Q3b Inés al
 // teléfono: "Hola. ¿Pancho está peor? Traelo hoy."
@@ -80,7 +80,7 @@ T.q3b = r2(T.q3 + 1.6); T.i17 = r2(T.q3b + 0.18);
 // Q4 · "Jueves, 10:00. Controles.": el encuadre del cuadro 0 con Coco en la mesa y Gerardo: "¿Coco?" · Q4b Bruno con la
 // tablet: "Llegó." · Q4f "¿Pancho?" · Q4g "Vino el lunes." · Q4c el otoscopio en la oreja de Coco, el contador 6 → 20 de
 // 22: "Ahora sí. Está bien." · Q4d Gerardo: "Se le veía." · Q4e la agenda de papel al cajón
-T.q4 = r2(T.i17 + LEN.i17 + 0.3); T.i1b = r2(T.q4 + 0.3);
+T.q4 = r2(T.i17 + LEN.i17 + 0.15); T.i1b = r2(T.q4 + 0.3);   // (r1) Q3b ≤ 3 s
 T.q4b = r2(T.i1b + LEN.i1 + 0.04); T.b18 = r2(T.q4b + 0.08);
 T.q4f = r2(T.b18 + LEN.b18 + 0.08); T.i3b = r2(T.q4f + 0.08);
 T.q4g = r2(T.i3b + LEN.i3 + 0.04); T.b19 = r2(T.q4g + 0.08);
@@ -88,8 +88,8 @@ T.q4c = r2(T.b19 + LEN.b19 + 0.08); T.cont = r2(T.q4c + 0.2); T.i20 = r2(T.q4c +
 T.q4d = r2(T.i20 + LEN.i20 + 0.08); T.g21 = r2(T.q4d + 0.12);
 // (ronda 1: sin Q4e, el cajón: de "Se le veía." directo al cierre; q4e = c para lo que todavía lo nombra)
 // C · Inés a cámara en el consultorio, Coco en la mesa: "Comentá CONTROL…"
-T.c = r2(T.g21 + LEN.g21 + 0.2); T.q4e = T.c; T.i22 = r2(T.c + 0.1); T.palabraR = r2(T.c + 0.06);
-const DUR = Math.ceil((Math.ceil((T.i22 + LEN.i22 + 0.35) * 30) / 30) * 1e4) / 1e4;
+T.c = r2(T.g21 + LEN.g21 + 0.2); T.q4e = T.c; T.i22 = r2(T.c + 0.03); T.palabraR = r2(T.c + 0.06);
+const DUR = Math.ceil((Math.ceil((T.i22 + LEN.i22 + 0.08) * 30) / 30) * 1e4) / 1e4;   // (r1) cierre ≤ 3,6 s
 T.cierre = r2(DUR - 1.9);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -303,11 +303,11 @@ voz("g9", T.g9, -1);
 orejas(T.rasca2, -38); rascado(T.rasca2 + 0.25, 0.45, -38);
 voz("i10", T.i10, -1);
 // P4 · el frasco en la mano, "Venís.", la pausa, la birome que escribe y la cruz (más rápida); la música se corta en el stinger
-s("sfx/k-plastico.wav", T.da + 0.35, 0, { techo: -40 });
+s("sfx/k-plastico.wav", T.pase + 0.3, 0, { techo: -40 });   // (r1) el frasco suena cuando pasa de mano
 voz("i11", T.i11, -1);
 voz("g12", T.g12, -1);
 voz("i13", T.i13, 1);
-whoosh(T.p4d, -48); birome(T.escribe, 0.85, -34, 0.2); birome(T.cruz, 0.25, -33, 1.2);
+whoosh(T.p4d, -48); birome(T.escribe, 0.7, -34, 0.2); birome(T.cruz, 0.25, -33, 1.2);
 s("sfx/k-cloth_1.wav", T.hombros, 0, { techo: -42, dur: 0.4, fin: 0.1 });
 s("sfx/stinger.wav", P1 - 0.55, 0, { techo: -38, dur: 0.6, fin: 0.25 });
 // ---- cartel ----
