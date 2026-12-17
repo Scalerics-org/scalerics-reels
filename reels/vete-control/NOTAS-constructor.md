@@ -103,3 +103,40 @@ frasco), whoosh, tick/pop (rótulos), stinger, click-soft (Enviar, Reservar, Bie
   t ≈ 9,6-12,3 (P2d, plano de dos). Falta el fondo limpio (LIMPIO=1 + prev FULL=1).
 - Las tomas cortas (i1 "coco", b18 "llegó") el STT las oyó bien; no se escucharon una por una. Las voces de Gemini salen
   con picos a 0 dBFS (la cadena de voz las comprime y limita).
+
+## Corrección ronda 1 (guion) · 17-12
+Sobre `revision-guion-r1.md`. Sin voces nuevas ni Speech-to-Text (se reusan las tomas medidas).
+- **Duración nueva: 53,67 s** (antes 56,03) · parte 1 0-25,40 · cartel 25,40-27,60 · parte 2 + cierre 27,60-53,67 =
+  26,07 s (**50,7 %** sin contar el cartel). No llega a 52: el rubro más largo (+0,6) y la plata legible en P1g (+1,2)
+  cuestan 1,8 s que los recortes no compensan del todo sin tocar lo sagrado.
+- **ALTA 1 portada:** `portada.json` con `t` en el plano de dos de P2d (Inés, Gerardo y Coco en la mesa) y
+  `portada-src/fondo-limpio.png` sacado con `LIMPIO=1 node gen.mjs` + `FULL=1 node prev.mjs` (capa 3D sola, 1080x1920, sin
+  globos ni capa HTML). `portada.png` se genera después del render (portada.mjs pide el mp4 final).
+- **MEDIA 2 rubro:** "No vino." (b2) se demora 0,6 s (pausa de 0,7 s después de "¿Coco?"); VETERINARIAS queda entero hasta
+  1,36 s y sale (0,18 s) a 1,54 s, antes del globo.
+- **MEDIA 3 plata:** el rótulo pasa a P1g, arriba de la agenda (y 215, sobre el celular-inserto que arranca en y 410):
+  "Este mes: 22 controles" / "vinieron 6" / "16 × $ 900 = $ 14.400" (rojo apagado), de 6,59 a 8,44 (1,85 s); "Vinieron: 0
+  de 6" abajo desde 6,39. P1g dura 2,35 s. P4e queda solo con el encogimiento de hombros (0,9 s, hombros a +0,15).
+- **MEDIA 4 recortes:** Q1 sin "Aunque lo veas bien." (i11c) ni el plano Q1b: el plano de dos con el chip "Jueves 26/11,
+  18:00. Consulta.", el frasco pasa de mano y Gerardo pregunta a +0,35 s del iris (−1,35 s); Q4e (el cajón) sacado, de "Se le
+  veía." (Q4d) al cierre con 0,2 s de aire (−0,58 s); Q2 entra 0,35 s más tarde (el cajón abre en el corte, vibra a +0,35,
+  inserto a +0,65) y Q1i 0,15 s más corto (2,3 s; "Control reservado ✓" sigue 1,0 s); pausa antes de "Se le veía." 0,70 s
+  (antes 0,90); "Doctora," a +0,2 s de la entrada de P2 (antes +0,4); contador y "Ahora sí" de Q4c 0,12 s antes. Sin tocar:
+  la regla de tres, "Venís." + 0,55 s + la cruz, Q3, "¿Pancho?" / "Vino el lunes.".
+- **BAJA 5:** contador "Vinieron a control: 6 → 20 de 22". **BAJA 7:** `guion.txt` reescrito con lo que dice y muestra el
+  reel y los tiempos nuevos. **BAJA 10:** "Simón" → "Kira" en la agenda.
+- Sonido: sacados la voz i11c, el k-book_place y el cajón que cierra de Q4e; tic + pop al entrar el rótulo de la plata en P1g
+  (y un tic a +0,3). Mezcla regenerada (`MEDIR=1 node gen.mjs`): integrado **-14,0 LUFS**, pico -4,1 dBFS, sin clipping,
+  máximo sin voz -32,6 LUFS (techo -31), voz sobre el resto por tramos de 0,5 s: **mínimo 16,4 LU** (ventanas pareadas;
+  13,1 con el criterio viejo), mediana 29,6 LU.
+- `cortes.sh`: la lista de cortes de este reel (32 cortes, 11 hojas; temporal con mktemp). `paso10.sh`: IN/OUT por variable
+  (por defecto renders/vete-control*.mp4) y avisa si falta el render; probado con un mp4 de prueba de 53,67 s: sale
+  -14,0 LUFS, lineal, 53,667 s.
+- Verificado: `check --json` 0 errores (avisos de siempre: craft 7, runtime 7, lint 3, layout 1). Snapshots con la capa HTML
+  (`renders/snap/r1a`, `renders/snap/r1b`, 42 cuadros en las escenas tocadas): VETERINARIAS entero a 1,2 y 1,45 s sin globo
+  encima, "No vino." a 1,6; P1g con la agenda (Kira), "Vinieron: 0 de 6" abajo y la plata arriba sin pisarse; P2 chip +
+  "Doctora…"; "Se le veía." tras la pausa; P4e solo hombros; Q1 desde el iris con chip, frasco y "¿Y si se le ve bien, no
+  vengo?" en el plano de dos; Q1i/Q2/Q2i; contador "Vinieron a control: 20 de 22" entra en la tarjeta; Q4d → cierre sin
+  cajón. Nada cortado ni vacío. Para el revisor de arte: en Q2 (33,3-33,6) la mano izquierda de Gerardo pasa cerca de la
+  cabeza de Coco al abrir el cajón (ya estaba; ahora el plano entra con el cajón abriéndose).
+- Falta (coordinador): render, `paso10.sh`, `node herramientas/portada.mjs vete-control` (con el mp4 final).

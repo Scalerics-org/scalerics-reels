@@ -1,5 +1,5 @@
 {
- "t": 7.6,
+ "t": 13.0,
  "chica": "Tres semanas después.",
  "grande": "¿Y las gotas?",
  "sello": "VETERINARIAS",
@@ -10,5 +10,5 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "t estimado (P2, 'Las dejé. Se le veía bien.'): cuadro limpio (LIMPIO=1) con Inés, Gerardo y Coco rascándose la oreja en la mesa de acero llenando la mitad de arriba; afinar con la hoja de cuadros. Alternativa de grande: '¿Coco?' con la mesa vacía no sirve (portada sin el dolor a la vista)."
+ "nota": "Fondo limpio: portada-src/fondo-limpio.png = capa 3D sola en t 13,0 (P2d: Inés, Coco en la mesa de acero y Gerardo, después de 'Se le veía bien'), sacada con LIMPIO=1 SINAUDIO=1 node gen.mjs y FULL=1 node prev.mjs \"13.0\" renders/prev/fondo \"0.08,1.45,3.1,0.08,0.6,-0.5,58\" (cámara propia, más abierta y baja que KD, para que los tres llenen la mitad de arriba). Después volver a correr SINAUDIO=1 node gen.mjs sin LIMPIO."
 }

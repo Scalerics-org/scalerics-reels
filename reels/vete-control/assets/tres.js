@@ -546,7 +546,7 @@ const AGENDA = new THREE.Group(); scene.add(AGENDA);
 { AGENDA.add(caja(0.25, 0.335, 0.012, M.navy2, 0, 0, -0.006, 0.01)); const p = plano(0.226, 0.301, agT, 0, -0.008, 0.0015, true); AGENDA.add(p);
   const clip = new THREE.Group(); clip.position.set(0, 0.16, 0.006); AGENDA.add(clip); clip.add(caja(0.1, 0.035, 0.012, M.metal, 0, 0, 0.004, 0.006)); clip.add(caja(0.06, 0.015, 0.02, M.metal, 0, 0.012, 0.01, 0.005)); sombras(AGENDA); }
 // e = { modo: "jueves" | "sig", t: [6 tachones 0..1], esc: 0..1 (escribe "Coco · control"), cruz: 0..1 }
-const FILAS_J = [["10:00", "Coco · oído"], ["10:20", "Pancho · piel"], ["10:40", "Luna · puntos"], ["11:00", "Negro"], ["11:20", "Lola"], ["11:40", "Simón"]];
+const FILAS_J = [["10:00", "Coco · oído"], ["10:20", "Pancho · piel"], ["10:40", "Luna · puntos"], ["11:00", "Negro"], ["11:20", "Lola"], ["11:40", "Kira"]];
 const FILAS_S = [["10:00", ""], ["10:20", "Toto · vacuna"], ["10:40", "Mora · puntos"], ["11:00", "Negro · piel"], ["11:20", ""], ["11:40", ""]];
 const AG_Y0 = 300, AG_DY = 118, AG_X = 210;
 function dibujarAgenda(x, W, H, e) {
@@ -776,8 +776,8 @@ const GL = {
   i10: crearGlobo(["Se le [veía.]"], 84),
   i11a: crearGlobo(["Gotas hasta el", "control del [jueves.]"], 70), i11b: crearGlobo(["Aunque lo", "veas [bien.]"], 76),
   g12: crearGlobo(["¿Y si se le ve bien,", "no [vengo?]"], 68), i13: crearGlobo(["[Venís.]"], 92),
-  rotP: crearRotulo([["Controles del mes: 22", null, 54], ["vinieron 6", null, 54], ["16 × $ 900 = $ 14.400", ROJO_T, 66]], 54),
-  i11c: crearGlobo(["Aunque lo", "veas [bien.]"], 76), g12b: crearGlobo(["¿Y si se le ve bien,", "no [vengo?]"], 68), b15: crearGlobo(["Ya tenés [turno.]"], 76),
+  rotP: crearRotulo([["Este mes: 22 controles", null, 58], ["vinieron 6", null, 58], ["16 × $ 900 = $ 14.400", ROJO_T, 76]], 58),
+  g12b: crearGlobo(["¿Y si se le ve bien,", "no [vengo?]"], 68), b15: crearGlobo(["Ya tenés [turno.]"], 76),
   rq1: crearRotulo([["Sale de la consulta", "#5ce611", 54], ["con el control reservado", "#5ce611", 54]], 54),
   rq2: crearRotulo([["A los días", "#5ce611", 56], ["le pregunta cómo sigue", "#5ce611", 56]], 56),
   g16: crearGlobo(["Dale, Coco.", "Hasta el [jueves.]"], 72),
@@ -790,7 +790,7 @@ const GL = {
 let contK = -1;
 function ponerCont(t, cx, cy, orden = 2) {
   const u = eio(sg(t, T.cont, T.cont + 0.5)), n = Math.round(lerp(6, 20, u));
-  if (n !== contK) { contK = n; redibujar(GL.cont, (x, W, H) => { x.textBaseline = "middle"; x.textAlign = "left"; x.font = F(800, 56); x.fillStyle = "#efeee5"; const a = "Controles del mes: ", b = String(n), c2 = " de 22"; x.font = F(800, 56); const wa = x.measureText(a).width; x.font = F(900, 96); const wb = x.measureText("20").width; x.font = F(800, 56); const wc = x.measureText(c2).width; let X = (W - wa - wb - wc) / 2; x.fillText(a, X, H / 2 + 4); X += wa; x.font = F(900, 96); x.fillStyle = n >= 20 ? "#5ce611" : "#ff9d92"; x.textAlign = "center"; x.fillText(b, X + wb / 2, H / 2 + 6); X += wb; x.textAlign = "left"; x.font = F(800, 56); x.fillStyle = "#efeee5"; x.fillText(c2, X, H / 2 + 4); }); }
+  if (n !== contK) { contK = n; redibujar(GL.cont, (x, W, H) => { x.textBaseline = "middle"; x.textAlign = "left"; x.font = F(800, 56); x.fillStyle = "#efeee5"; const a = "Vinieron a control: ", b = String(n), c2 = " de 22"; x.font = F(800, 56); const wa = x.measureText(a).width; x.font = F(900, 96); const wb = x.measureText("20").width; x.font = F(800, 56); const wc = x.measureText(c2).width; let X = (W - wa - wb - wc) / 2; x.fillText(a, X, H / 2 + 4); X += wa; x.font = F(900, 96); x.fillStyle = n >= 20 ? "#5ce611" : "#ff9d92"; x.textAlign = "center"; x.fillText(b, X + wb / 2, H / 2 + 6); X += wb; x.textAlign = "left"; x.font = F(800, 56); x.fillStyle = "#efeee5"; x.fillText(c2, X, H / 2 + 4); }); }
   ponerGlobo(GL.cont, cx, cy, t < T.cont ? 0 : 0.75 + 0.25 * bk(sg(t, T.cont, T.cont + 0.18)), null, orden);
 }
 const GUIAS = [crearGuia()];
@@ -854,8 +854,7 @@ const PLANOS = [
   ["P4d", T.p4d, [[T.p4d, ...KAG], [T.p4e, ...off(KAG, [0, -0.04, 0.0, 0, 0, 0, -2])]]],
   ["P4e", T.p4e, [[T.p4e, ...KBE], [P1, ...off(KBE, [0.03, 0, -0.08, 0, 0, 0, -1])]]],
   // ---- parte 2 ----
-  ["Q1", P2, [[P2, ...KD], [T.q1b, ...off(KD, [0, 0, -0.1, 0, 0, 0, -1])]]],
-  ["Q1b", T.q1b, [[T.q1b, ...KGE], [T.q1c, ...off(KGE, [0.03, 0, 0.05, 0, 0, 0, -1])]]],
+  ["Q1", P2, [[P2, ...KD], [T.q1c, ...off(KD, [0, 0, -0.14, 0, 0, 0, -1])]]],   // (ronda 1: sin "Aunque lo veas bien." ni Q1b)
   ["Q1c", T.q1c, [[T.q1c, ...KQ1C], [T.q1i, ...off(KQ1C, [0.03, 0, 0.06, 0, 0, 0, -2])]]],
   ["Q1i", T.q1i, null],
   ["Q2", T.q2, [[T.q2, ...KK], [T.q2i, ...off(KK, [-0.03, 0, -0.1, 0, 0, 0, -1])]]],
@@ -869,7 +868,7 @@ const PLANOS = [
   ["Q4g", T.q4g, [[T.q4g, ...off(KB, [0.43, 0, -0.19, 0.38, 0, -0.27, -2])], [T.q4c, ...off(KB, [0.46, 0, -0.15, 0.38, 0, -0.27, -3])]]],
   ["Q4c", T.q4c, [[T.q4c, ...KQ4C], [T.q4d, ...off(KQ4C, [0.03, 0, -0.06, 0, 0, 0, -1])]]],
   ["Q4d", T.q4d, [[T.q4d, ...KGE], [T.q4e, ...off(KGE, [0.03, 0, 0.05, 0, 0, 0, -1])]]],
-  ["Q4e", T.q4e, [[T.q4e, ...KQ4E], [T.c, ...off(KQ4E, [0, 0, 0.04, 0, 0, 0, -1])]]],
+  // (ronda 1: sin Q4e, la agenda al cajón)
   ["C", T.c, [[T.c, ...KC], [DUR, ...off(KC, [0, 0, -0.12, 0, 0, 0, 0])]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.3) { console.error(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s), se saca`); PLANOS.splice(i, 1); } }
@@ -1025,7 +1024,7 @@ function poseInes(t) {
   // Q4c: el otoscopio en la oreja derecha de Coco
   if (p2 && t >= T.q4c && t < T.c) { ponerPerro(coco, poseCoco(t)); const w = coco.cabeza.localToWorld(V3(-0.2, 0.08, 0.02).multiplyScalar(1)); manoA(ines, p, "D", w.add(V3(-0.1, -0.14, -0.02)), 1, [-0.9, -0.3, 0.1]); }
   p.t = t;
-  for (const [v, t0] of [["i1", T.i1], ["i3", T.i3], ["i5", T.i5], ["i8", T.i8], ["i10", T.i10], ["i11", T.i11], ["i13", T.i13], ["i11c", T.i11b], ["i1", T.i1b], ["i3", T.i3b], ["i20", T.i20]]) bocaVoz(p, t, t0, ENV[v], 0.55);
+  for (const [v, t0] of [["i1", T.i1], ["i3", T.i3], ["i5", T.i5], ["i8", T.i8], ["i10", T.i10], ["i11", T.i11], ["i13", T.i13], ["i1", T.i1b], ["i3", T.i3b], ["i20", T.i20]]) bocaVoz(p, t, t0, ENV[v], 0.55);
   return p;
 }
 // Coco: en brazos (P2), en la mesa (rascándose, sacudiendo la cabeza), en la cocina (Q2), quieto con el otoscopio (Q4)
@@ -1157,6 +1156,7 @@ function tarjetas(t) {
   if (pa === "P1e") habla(GL.i5, ines, T.i5);
   if (pa === "P1f") habla(GL.b6, bruno, T.b6);
   if (pa === "P1g" && t >= T.rot0) ponerGlobo(GL.rot0, 540, 1700, ent(T.rot0), null, 2);
+  if (pa === "P1g" && t >= T.rotP) ponerGlobo(GL.rotP, 540, 215, ent(T.rotP), null, 2);   // la plata del mes, arriba de la agenda
   if (pa === "P2") { ponerGlobo(GL.c3s, 540, 230, 1, null); if (t >= T.g7) habla(GL.g7, gerardo, T.g7); }
   if (pa === "P2c") fijo(GL.g7, T.g7, 540, 330);
   if (pa === "P2d") { if (t < T.g9) habla(GL.i8, ines, T.i8); else habla(GL.g9, gerardo, T.g9); }
@@ -1164,9 +1164,7 @@ function tarjetas(t) {
   if (pa === "P4") { if (t < T.i11 + 2.2) habla(GL.i11a, ines, T.i11); else habla(GL.i11b, ines, T.i11 + 2.2); }
   if (pa === "P4b") habla(GL.g12, gerardo, T.g12);
   if (pa === "P4c") habla(GL.i13, ines, T.i13);
-  if (pa === "P4e" && t >= T.rotP) ponerGlobo(GL.rotP, 540, 1560, ent(T.rotP), null, 2);
-  if (pa === "Q1") { ponerGlobo(GL.cCons, 540, 230, 1, null); habla(GL.i11c, ines, T.i11b); }
-  if (pa === "Q1b") habla(GL.g12b, gerardo, T.g12b);
+  if (pa === "Q1") { ponerGlobo(GL.cCons, 540, 230, 1, null); habla(GL.g12b, gerardo, T.g12b); }
   if (pa === "Q1c") habla(GL.b15, bruno, T.b15);
   if (pa === "Q1i" && t >= T.rq1) ponerGlobo(GL.rq1, 540, 160, ent(T.rq1), null, 1);
   if (pa === "Q2") ponerGlobo(GL.cDom, 540, 230, 1, null);
