@@ -1,0 +1,16 @@
+{
+ "t": 20.4,
+ "chica": "Lunes, 8:30.",
+ "grande": "¿Qué señora?",
+ "sello": "FERRETERÍAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "titulo_bottom": "380px",
+ "marca_bottom": "310px",
+ "interlineado": 1.08
+}

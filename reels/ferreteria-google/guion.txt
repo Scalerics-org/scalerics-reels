@@ -1,0 +1,43 @@
+[sin narrador Orus: el chiste va en burbujas (la ficha del celular con "Cerrado · Abre a las 10:00", "Ese es el horario del padre.", la señora que atiende el fijo viejo, y el remate en dos tiempos "Linda bolsa." y "Avisale a la señora." / "¿Qué señora?"); la solución va en la interfaz recreada (la ficha del buscador corregida en la tablet, la página web de Materiales Gustavo en el celular de Rulo con horario, rubros, mapa y botón de WhatsApp, el chat "Te lo separo.", el ticket de $ 3.990); voces por archivo en partes/*.txt (ver partes/lineas.tsv) · duración estimada ~46,2 s · parte 1 0-20,6 · cartel 20,6-22,8 · parte 2 22,8-42,8 · cierre 42,8-46,2 (parte 2 + cierre = 23,4 s, 50,6 %) · los segundos entre corchetes son estimados: los reales salen de las tomas] · CONSTRUIDO (r1): 44,9 s · parte 1 0-21,97 · cartel 21,97-24,31 · parte 2 24,31-41,91 · cierre 41,91-44,9
+[parte 1 · el problema · lunes de mañana]
+[0-4,6 · P1 · cuadro 0: "FERRETERÍAS" gigante arriba y el chip "Lunes, 7:40." · el baño de Susana: la pileta con el mueble abierto, un caño roto tirando un chorro de agua, Rulo (mameluco navy, rulos canosos) arrodillado TAPANDO EL CAÑO CON EL PULGAR, el agua saliendo para los costados, en la otra mano el celular · Susana atrás con un balde y un trapo, el piso mojado · push-in lento a Rulo]
+RULO (0,15): Acá dice que Gustavo abre a las diez.
+[inserto del celular (≥ 60 %), el buscador genérico: "ferretería" · la ficha "Materiales Gustavo · Ferretería y corralón" · "Cerrado · Abre a las 10:00" (rojo apagado) · "Lun a vie 10:00 a 19:00" · "Sitio web: no tiene" · "Llamar" con un fijo de 8 cifras · rótulo "El horario: de hace once años"]
+SUSANA (2,55): Ese es el horario del padre.
+[4,6-8,8 · P2 · Rulo toca "Llamar" con la nariz (el pulgar sigue en el caño), el celular en altavoz apoyado en la pileta · tono de llamada de fijo · burbuja con el iconito de teléfono]
+SEÑORA (por el altavoz, 5,50): No, m'hijo. Hace años que me piden tornillos.
+[Rulo cierra los ojos · el pulgar se le resbala y el chorro le da en la cara · Susana le alcanza el trapo]
+[8,8-10,4 · P3 · chip "7:45." · Materiales Gustavo desde la vereda: la cortina arriba, las luces prendidas, el cartel ABIERTO crema, Gustavo atrás del mostrador con el mate, solo · sobre el plano, flotando, la ficha del celular: "Cerrado" (rojo apagado) · silencio, un pájaro, la bombilla]
+[10,4-20,6 · P4 · chip "8:30." · el mostrador · entra Rulo, mojado, con una bolsa rojo apagado lisa de "la otra" (asoman una llave de paso y dos flexibles) · la apoya en el mostrador]
+RULO (10,50): Gustavo, ¿tenés teflón?
+[Gustavo mira la bolsa, despacio, de arriba abajo]
+GUSTAVO (12,10): Linda bolsa.
+RULO (13,30): Abrías a las diez.
+GUSTAVO (14,70): Hace once años que abro a las siete y media.
+RULO (17,40): Avisale a la señora.
+[pausa de ~0,6 s · la música baja · primer plano de Gustavo, la bombilla quieta en la boca]
+GUSTAVO (19,10): ¿Qué señora?
+[rótulo (rojo apagado, guía a la bolsa): "En la otra: $ 3.900" · "Acá: un teflón, $ 90" · stinger (20,40)]
+NARRADOR (20,70): Una página web más tarde.
+[cartel · 20,6-22,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una página web" / "más tarde…" (nunca "Scalerics") · toma nueva de Rasalgethi]
+[parte 2 · la solución]
+[22,8-27,4 · Q1 · chip "Esa tarde." · el mostrador · Gustavo con la tablet en su atril (push-in hasta ≥ 60 %): "Tu ficha en el buscador" · "Horario: Lun a vie 10:00 a 19:00" (tachado rojo apagado) → "Lun a vie 7:30 a 18:30 · Sáb 8:00 a 13:00" ✓]
+GUSTAVO (23,00): Chau, horario de papá.
+[tap · "Teléfono: fijo viejo" (tachado) → "WhatsApp de Materiales Gustavo" ✓ · "Sitio web: agregado ✓" · la página aparece al costado en un celular de muestra]
+[recortado en r1 por duración: "Y el teléfono, el mío." no está en el video; el fijo → WhatsApp se ve en la tablet]
+[rótulo "El horario de verdad, en el buscador y en el mapa"]
+[27,4-33,8 · Q2 · chip "Otro lunes, 7:40." · la obra de Tito: un flexible que pierde debajo de una pileta nueva, Tito (gorro de lana navy) con el balde, Rulo con el celular]
+TITO (27,57): Rulo, ¿quién abre tan temprano?
+[inserto del celular de Rulo (≥ 60 %): la ficha "Materiales Gustavo · Abierto · Cierra 18:30" (verde) → toca "Sitio web" → la página abre al toque: "Materiales Gustavo · Ferretería y corralón" · "Abierto ahora · Lun a vie 7:30 a 18:30 · Sáb 8:00 a 13:00" · "Sanitaria · Electricidad · Pinturas · Herramientas · Materiales" · mapa con el pin · botón grande "Escribinos por WhatsApp" · rótulo "Horario, rubros, mapa y WhatsApp: en el celular"]
+RULO (30,00): Gustavo. Abierto.
+[toca el botón · chat genérico: "Gustavo, ¿tenés llave de paso de 3/4, dos flexibles y teflón?" → la respuesta con la voz]
+GUSTAVO (por el chat, 32,40): Te lo separo.
+[33,8-39,6 · Q3 · chip "7:55." · el mostrador · entra Rulo · en el mostrador ya está la bolsa navy "MATERIALES GUSTAVO" preparada · Gustavo la levanta, orgulloso]
+GUSTAVO (34,00): Linda bolsa.
+RULO (35,20): Y con teflón.
+[inserto del ticket: "Rulo · Llave de paso 3/4 · Flexibles ×2 · Codos ×2 · Teflón · $ 3.990" · rótulo verde "Todo acá: $ 3.990"]
+RULO (36,80): ¿Y la señora?
+GUSTAVO (38,00): Duerme hasta las diez.
+[39,6-42,8 · Q4 · un living con carpetita: el teléfono fijo crema en la mesita, callado; una taza de té humeando, un tejido a medio hacer; el reloj de pared marca 7:55 · tic tac · rótulo verde "Llamadas por tornillos: 0" · vuelta al mostrador: la tablet con la ficha "Abierto ahora"]
+[cierre · 42,8-46,2 · Gustavo a cámara atrás del mostrador, la tablet con la página al lado · tarjeta "Comentá" / "WEB" (en el recuadro verde) / "y te mando cómo funciona para tu ferretería" · línea chica "Página web con horario, rubros y WhatsApp, y tu ficha al día · scalerics.com"]
+GUSTAVO (42,95): Comentá WEB y te mando cómo funciona para tu ferretería.
