@@ -1059,10 +1059,12 @@ function partir(x, txt, ancho) { const ws = txt.split(" "), ls = []; let l = "";
 function dibujarChat(x, W, H, { ox = 0, msg = 1, resp = 0 } = {}) {
   x.save(); x.translate(ox, 0);
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H);
-  fecha(x, W, 214, "HOY 7:41");
-  // la de Rulo (saliente, a la derecha, navy claro)
+  // la de Rulo (saliente, a la derecha, navy claro) · (r3) los mensajes apoyados abajo, sobre la barra (como un chat de
+  // verdad): sola queda pegada a la barra; cuando llega la respuesta, sube (antes quedaba el 35 % de abajo vacío)
   x.font = F(800, 56); const ls = partir(x, "Gustavo, ¿tenés llave de paso de 3/4, dos flexibles y teflón?", W - 200);
-  const hR = ls.length * 72 + 120, Xr = 110, Yr = 316 + (1 - eo(cl(msg))) * 60;
+  const hR = ls.length * 72 + 120, Xr = 110, piso = H - 175, Ysola = piso - hR, Yfin = piso - 290 - hR;
+  const Yr = lerp(Ysola, Yfin, eio(cl(resp * 1.4))) + (1 - eo(cl(msg))) * 60;
+  fecha(x, W, Math.max(214, Yr - 100), "HOY 7:41");
   if (msg > 0) {
     x.globalAlpha = cl(msg * 2);
     x.fillStyle = "#d9e6c9"; x.strokeStyle = NAVY2_T; x.lineWidth = 5; x.beginPath(); x.roundRect(Xr, Yr, W - Xr - 26, hR, [34, 8, 34, 34]); x.fill(); x.stroke();
@@ -1287,6 +1289,12 @@ const RB = { x: XB - 0.38, z: ZB + 0.72, giro: 1.15 };
 const SB = { x: XB + 0.8, z: ZB + 0.76, giro: -1.05 };
 // EL LOCAL
 const RU0 = { x: 0.62, z: 0.78 };
+// (r3) en los generales del mostrador (P4, Q3) Rulo frena más cerca de Gustavo (RU_G), a la derecha y delante: entran los
+// dos enteros en un plano más cerrado; en los contraplanos (desde el corte) vuelve a RU0
+const RU_G = { x: 0.27, z: 0.62 };
+const ruG = () => window.__ruG || RU_G;
+const entraR = () => [{ x: ruG().x + 0.9, z: ruG().z - 0.25 }, { x: ruG().x + 0.4, z: ruG().z - 0.06 }, ruG()];   // entra por la derecha, ya en cuadro cuando habla
+const GIRO_RG = -0.4, HEAD_RG = -0.15;
 const E_A = { x: 2.9, z: -2.7 }, E_B = { x: 2.55, z: -1.0 }, E_C = { x: 1.6, z: 0.85 };   // Rulo ENTRA por el portón
 const BOLSA_POS = V3(0.2, Y + 0.002, 0.04), TAB_POS = V3(0.05, Y, -0.02), TAB_C = V3(-1.25, Y, 0.0);
 // (r2) la tablet de Q1 parada en su atril, a la izquierda de Gustavo, de 3/4 a cámara; Gustavo la toca de costado
@@ -1303,7 +1311,9 @@ const CB3 = (k) => L2([XB + 0.45, 1.3, 1.9, XB - 0.3, 0.98, -0.35, 42], [XB + 0.
 const CB2s = (k) => L2([XB - 0.6, 1.25, 1.5, XB + 0.75, 1.0, -0.3, 46], [XB - 0.57, 1.25, 1.4, XB + 0.75, 1.02, -0.3, 45], k);      // P2s: contraplano de Susana entera con el balde
 const CB3c = (k) => L2([XB + 0.6, 1.22, 1.85, XB - 0.15, 0.85, -0.4, 44], [XB + 0.55, 1.2, 1.7, XB - 0.15, 0.86, -0.4, 43], k);     // P2c: el chorro a la cara, el trapo         // P2: primer plano de Rulo (la nariz, el chorro a la cara)
 const CA = (k) => L2([-0.35, 1.42, 1.75, -0.4, 1.42, -0.5, 46], [-0.36, 1.42, 1.5, -0.4, 1.43, -0.5, 44], k);   // (r2) más cerca y más bajo: menos frente del mostrador                    // P3: el local abierto, Gustavo solo
-const CE = (k) => L2([-0.05, 1.6, 3.3, 0.15, 1.38, -0.1, 50], [-0.05, 1.58, 3.05, 0.15, 1.4, -0.1, 48], k);   // (r2) más cerrado; Rulo cruza de izquierda a derecha por delante del mostrador                            // Rulo entra por el portón (P4, Q3)
+// (r3) los generales del mostrador con tele desde lejos (sin pasar la pared del frente): Gustavo y Rulo enteros, lado a lado,
+// Gustavo ~23 % del alto (antes ~15 %); Rulo frena en RU_G
+const CE = (k) => L2([0.05, 1.65, 6.2, 0.0, 1.5, -0.3, 22], [0.05, 1.64, 6.0, 0.0, 1.5, -0.3, 21.5], k);   // (r2) más cerrado; Rulo cruza de izquierda a derecha por delante del mostrador                            // Rulo entra por el portón (P4, Q3)
 const CG = (k) => L2([0.05, 1.55, 1.55, -0.42, 1.45, -0.6, 40], [0.02, 1.55, 1.45, -0.42, 1.46, -0.6, 38], k);                     // Gustavo de frente
 const CGb = (k) => L2([0.1, 1.5, 1.75, -0.3, 1.18, -0.4, 44], [0.08, 1.5, 1.6, -0.3, 1.2, -0.4, 42], k);                            // Gustavo y la bolsa (el tilt de "Linda bolsa.")
 const CR_ = (k) => L2([0.34, 1.72, -1.25, 0.6, 1.45, 0.78, 48], [0.33, 1.71, -1.12, 0.6, 1.46, 0.78, 46], k);                         // Rulo desde el lado de Gustavo
@@ -1325,7 +1335,8 @@ function armarPlanos() {
   // ---- parte 2 ----
   P("Q1", P2, T.q1i, CQ); P("Q1i", T.q1i, T.q2);
   P("Q2", T.q2, T.q2i, CT); P("Q2i", T.q2i, T.q3);
-  P("Q3", T.q3, T.q3l, CE); P("Q3l", T.q3l, T.q3r, (k) => L2([-0.5, 1.55, 2.05, -0.82, 1.36, -0.45, 48], [-0.52, 1.55, 1.9, -0.82, 1.38, -0.45, 46], k)); P("Q3r", T.q3r, T.q3k, CR_); P("Q3k", T.q3k, T.q3b); P("Q3b", T.q3b, T.q3g, CR_); P("Q3g", T.q3g, T.q4, CG);
+  // (r3) Q3l: Gustavo entero y la bolsa que sube a su derecha
+  P("Q3", T.q3, T.q3l, CE); P("Q3l", T.q3l, T.q3r, (k) => L2([-0.76, 1.46, 1.95, -0.61, 1.36, -0.5, 47], [-0.77, 1.46, 1.84, -0.61, 1.37, -0.5, 45], k));   P("Q3r", T.q3r, T.q3k, CR_); P("Q3k", T.q3k, T.q3b); P("Q3b", T.q3b, T.q3g, CR_); P("Q3g", T.q3g, T.q4, CG);
   P("Q4", T.q4, T.c, CL);
   P("C", T.c, DUR, CC);
 }
@@ -1405,8 +1416,9 @@ function poseGustavo(t, pa) {
       [T.g19 + 0.2, { ...aC(hR * 0.35, 0.02, 0.05), ...MEDIA }, 0.3],
     ]);
     // agarra la manija de la bolsa (agarra) y la levanta al costado de la cara (levanta); la suelta en el corte al ticket
-    const kA = sg(t, T.agarra - 0.3, T.agarra) * (t < T.q3k ? 1 : 0), kL = sg(t, T.levanta - 0.4, T.levanta);
-    if (kA > 0) { const h = aCuerpo(gustavo, p, MANIJA_N()); p.manoD = lerp3(p.manoD, lerp3(h, ALZA_N, eio(kL)), eio(kA)); p.codoD = [-1, -0.4, 0]; }
+    // (r3) la bolsa está ESCONDIDA detrás del mostrador: la saca de abajo y la sube al costado (se la ve subir ~0,45 m)
+    const kA = sg(t, T.agarra - 0.3, T.agarra) * (t < T.q3k ? 1 : 0), kL = sg(t, T.levanta - 0.45, T.levanta + 0.05);
+    if (kA > 0) { const h = aCuerpo(gustavo, p, MANIJA_N()), a = aCuerpo(gustavo, p, window.__alzaW ? V3(...window.__alzaW) : ALZA_W); p.manoD = lerp3(p.manoD, lerp3(h, a, eio(kL)), eio(kA)); p.codoD = window.__codo || CODO_ALZA; }
     p.t = t; bocaVoz(p, t, T.g16, ENV.g16, 0.6); bocaVoz(p, t, T.g19, ENV.g19, 0.55); return p;
   }
   // C · a cámara, de colega
@@ -1415,7 +1427,9 @@ function poseGustavo(t, pa) {
   p.t = t; bocaVoz(p, t, T.g20, ENV.g20, 0.6); return p;
 }
 const lerp3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
-const BOLSA_N_POS = V3(-0.72, Y + 0.002, -0.2), ALZA_N = [-0.5, 0.8, 0.36];   // (r2) a la altura del hombro, lejos de la cara
+// (r3) la bolsa navy arranca escondida detrás del mostrador (no asoma en el general) y termina colgando de la mano al
+// costado, con el fondo bien arriba del mostrador
+const BOLSA_N_POS = V3(-0.8, 0.56, -0.47), ALZA_W = V3(-0.95, 1.5, -0.42), CODO_ALZA = [-1, -0.2, 0];
 const MANIJA_N = () => BOLSA_N_POS.clone().add(V3(0, BOLSA_N.userData.manija, 0));
 // ---- Susana (el baño) ----
 function poseSusana(t, pa) {
@@ -1461,17 +1475,17 @@ function poseRulo(t, pa) {
     const hG = giroHacia(RU0, G0);
     // (r2) camina menos (entra ya en cuadro), frena ANTES de terminar la pregunta y gira despacio a perfil (se le ve la cara
     // de costado); la bolsa sigue en su mano hasta el corte y aparece apoyada en el contraplano (sin brazo que salte)
-    const fC = r2(T.p4g - 0.55), u = sg(t, T.p4 - 0.35, fC), c = camino([{ x: 1.25, z: 1.45 }, { x: 0.85, z: 1.0 }, RU0], u);   // (r2) entra por la derecha y frena de 3/4 a cámara
+    const fC = r2(T.p4g - 0.95), u = sg(t, T.p4 - 1.2, fC), c = camino(entraR(), u);   // (r3) entra desde el portón (derecha, al fondo): no pasa pegado a la cámara   // (r2) entra por la derecha y frena de 3/4 a cámara
     const p = poseEn(t, [
       [0, { x: c.x, z: c.z, giro: c.dir, ...aC(0, 0.0), ...TRANQUI, ...BRAZOS.costado, manoD: [-0.3, -0.02, 0.06] }],
-      [fC + 0.45, { giro: 0.45, ...aC(-0.4, 0.02), ...TRANQUI }, 0.45],
+      [fC + 0.35, { giro: GIRO_RG, ...aC(HEAD_RG, 0.02), ...TRANQUI }, 0.35],
       [T.p4g, { giro: hG - 0.35, ...aC(0.05, 0.0), ...TRANQUI, ...BRAZOS.apoyado, manoI: [0.29, -0.08, 0.04], codoI: null }, 0.01],
       [T.r6 - 0.05, { ...aC(-0.12, -0.02, 0.06), ...TRANQUI, cejas: { alto: 0.7, ang: 0.3 } }, 0.25],
       [T.g7 + 0.6, { ...aC(-0.1, 0.06), ...CARA.neutra, cejas: { alto: 0.95, ang: 0.4, asim: 0.4 }, boca: { sonrisa: 0.0, abierta: 0, ancho: 0.85 } }, 0.3],
       [T.r8 - 0.05, { ...aC(-0.15, -0.02, 0.05), ...AMABLE, cejas: { alto: 0.6, ang: 0.3 } }, 0.25],
     ]);
-    if (u > 0 && u < 1) { p.x = c.x; p.z = c.z; p.paso = 1; p.giro = c.dir; } else if (u >= 1) { p.x = RU0.x; p.z = RU0.z; }
-    if (u >= 1 && t < fC + 0.45) { const w = sg(t, fC, fC + 0.45); p.giro = lerp(c.dir, 0.45, eio(w)); }
+    if (u > 0 && u < 1) { p.x = c.x; p.z = c.z; p.paso = 1; p.giro = c.dir; } else if (u >= 1) { const q = t >= T.p4g ? RU0 : ruG(); p.x = q.x; p.z = q.z; }   // (r3) en el general queda más cerca de Gustavo; en los contraplanos, en RU0
+    if (u >= 1 && t < fC + 0.35) { const w = sg(t, fC, fC + 0.35); p.giro = lerp(c.dir, GIRO_RG, eio(w)); }
     p.t = t; bocaVoz(p, t, T.r4, ENV.r4, 0.55); bocaVoz(p, t, T.r6, ENV.r6, 0.55); bocaVoz(p, t, T.r8, ENV.r8, 0.55); return p;
   }
   if (t < T.q2 || t >= T.q4) return lejos(t, 2);
@@ -1487,15 +1501,16 @@ function poseRulo(t, pa) {
   }
   // Q3 · entra seco y contento, sin bolsa: "Y con teflón." · "¿Y la señora?"
   const hG = giroHacia(RU0, G0);
-  const u = sg(t, T.q3 - 0.15, T.q3 + 0.85), c = camino([{ x: -1.15, z: 1.35 }, { x: -0.15, z: 1.05 }, RU0], u);   // (r1) entra desde adelante a la derecha: se lo ve en el general
+  const u = sg(t, T.q3 - 0.5, T.q3 + 0.75), c = camino(entraR(), u);   // (r3) entra por el mismo camino que en P4 (desde el portón): ya no pasa por delante de Gustavo
   const p = poseEn(t, [
     [0, { x: c.x, z: c.z, giro: c.dir, ...aC(0, 0.0), ...FELIZ, ...BRAZOS.costado }],
-    [T.q3 + 0.85, { giro: hG - 0.35, ...aC(0.05, 0.02), ...FELIZ }, 0.25],
+    [T.q3 + 0.75, { giro: GIRO_RG, ...aC(HEAD_RG, 0.02), ...FELIZ }, 0.3],
+    [T.q3l, { giro: hG - 0.35, ...aC(0.05, 0.02), ...FELIZ }, 0.01],
     [T.r17 - 0.05, { ...aC(-0.12, -0.02, 0.06), ...TRANQUI, boca: { sonrisa: 0.7, abierta: 0, ancho: 1.05 } }, 0.25],
     [T.r18 - 0.05, { ...aC(-0.1, 0.0, 0.05), ...TRANQUI, cejas: { alto: 0.9, ang: 0.3, asim: 0.4 }, boca: { sonrisa: 0.5, abierta: 0, ancho: 1 } }, 0.25],
     [T.g19 + 0.4, { ...aC(-0.12, 0.02), ...FELIZ }, 0.3],
   ]);
-  if (u > 0 && u < 1) { p.x = c.x; p.z = c.z; p.paso = 1; p.giro = c.dir; } else if (u >= 1) { p.x = RU0.x; p.z = RU0.z; }
+  if (u > 0 && u < 1) { p.x = c.x; p.z = c.z; p.paso = 1; p.giro = c.dir; } else if (u >= 1) { const q = t >= T.q3l ? RU0 : ruG(); p.x = q.x; p.z = q.z; }
   p.t = t; bocaVoz(p, t, T.r17, ENV.r17, 0.55); bocaVoz(p, t, T.r18, ENV.r18, 0.55); return p;
 }
 // ---- Tito (la obra) ----
@@ -1624,7 +1639,8 @@ function renderAt(tIn) {
     if (INS === INS_T) dibujarTabInserto(t); else if (INS === INS_K) dibujarTicketInserto(t); else dibujarCelInserto(t, pa);
     ponerCam([0, 1.5, 3, 0, 1.5, 0, 50], t); camera.updateMatrixWorld(true);
     const k = sg(t, pl[1], pl[1] + 1.5), kk = halfK();
-    INS.g.position.set(0, 0, -1); INS.g.scale.setScalar(kk * PXK * (INS === INS_K ? lerp(1.0, 1.06, eo(k)) : INS === INS_T ? lerp(1.08, 1.11, eo(k)) : lerp(1.1, 1.14, eo(k))));
+    // (r3) la tablet un poco más chica y más abajo: el globo "Chau, horario de papá." no tapa "Tu ficha en el buscador"
+    INS.g.position.set(0, INS === INS_T ? -48 * kk : 0, -1); INS.g.scale.setScalar(kk * PXK * (INS === INS_K ? lerp(1.0, 1.06, eo(k)) : INS === INS_T ? lerp(0.99, 1.02, eo(k)) : lerp(1.1, 1.14, eo(k))));
   }
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
 
@@ -1643,7 +1659,7 @@ function renderAt(tIn) {
     if (pa === "P2") { if (t >= T.v3 - 0.04) dos("v3", T.v3, 560, 1560, objPx(CELU_R)); }   // (r2) abajo, la cola sube al celular
     if (pa === "P2s" || (pa === "P2c" && t < T.v3 + LEN.v3)) dos("v3", T.v3, 540, pa === "P2c" ? 1560 : 1640, pa === "P2c" ? objPx(CELU_R) : null);
     if (pa === "P3") { rot("rotP3a", T.rotP3, 1470, 290); rot("rotP3b", T.rotP3, 1470, 790); }
-    if (pa === "P4") uno("r4", T.r4, 640, 1250, boca(rulo));   // (r2) abajo: no tapa el pizarrón
+    if (pa === "P4") uno("r4", T.r4, 330, 1580, boca(rulo));   // (r3) abajo a la izquierda, sobre el frente del mostrador: no tapa ni el pizarrón ni la cara de Rulo
     if (pa === "P4g") uno("g5", T.g5, 560, 380, boca(gustavo));
     if (pa === "P4r") uno("r6", T.r6, 540, 360, boca(rulo));
     if (pa === "P4g2") uno("g7", T.g7, 540, 380, boca(gustavo));
@@ -1665,6 +1681,6 @@ function renderAt(tIn) {
 
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
-window.__tresDbg = (t) => { renderAt(t); const hw = (per) => per.cabeza.getWorldPosition(new THREE.Vector3()).toArray().map(r2); return { plano: planoActual, cam: camera.position.toArray().map(r2), rulo: hw(rulo), gus: hw(gustavo), sus: hw(susana), tito: hw(tito) }; };
+window.__tresDbg = (t) => { renderAt(t); const hw = (per) => per.cabeza.getWorldPosition(new THREE.Vector3()).toArray().map(r2); return { plano: planoActual, cam: camera.position.toArray().map(r2), rulo: hw(rulo), gus: hw(gustavo), bolsaN: BOLSA_N.position.toArray().map(r2), manoG: manoMundo(gustavo, "D", new THREE.Vector3()).toArray().map(r2), cuerpoG: gustavo.cuerpo.getWorldPosition(new THREE.Vector3()).toArray().map(r2) }; };
 renderAt(window.__hfThreeTime || 0);
 if (window.__tresListo) window.__tresListo();

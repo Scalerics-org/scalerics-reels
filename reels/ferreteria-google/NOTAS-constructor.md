@@ -188,3 +188,27 @@ Informes: revision-arte-r2.md, revision-sonido-guion-r2.md + decisiones del coor
   `marca_bottom` 310 px (el wordmark adentro de y 1635). Para eso se sumó a herramientas/portada.mjs/.html la opción
   `marca_bottom` (por defecto 250 px, como antes: no cambia las otras portadas).
 - `check --json`: 0 errores. Snapshots: renders/snap/r2a, r2b, r2c.
+
+## Corrección ronda 3 · 44,9 s (tiempos de voz y duración sin cambios)
+Informes: revision-arte-r3.md, revision-sonido-guion-r3.md.
+- (arte 1) "Linda bolsa." (Q3l): la bolsa navy arranca ESCONDIDA detrás del mostrador (BOLSA_N_POS -0,8 / 0,56 / -0,47:
+  ya no asoma cortada en el general); Gustavo la saca de abajo y la sube a su derecha (ALZA_W en coordenadas de mundo,
+  -0,95 / 1,5 / -0,42, codo afuera): se la ve subir ~0,5 m (34,4-34,84) y queda con el fondo arriba del mostrador, el
+  brazo blanco visible del hombro a la mano en la manija. Cámara Q3l nueva (-0,76 1,46 1,95 → -0,61 1,36 -0,5, fov 47→45):
+  Gustavo entero, la bolsa entera a la izquierda. (Los personajes no llegan más alto: la mano topa en ~1,5 m.)
+- (arte 2) Inserto de la tablet (Q1i) al 99-102 % (antes 108-111 %) y 48 px más abajo: el globo "Chau, horario de
+  papá." ya no pisa "Tu ficha en el buscador"; "Guardar" sigue arriba del rótulo.
+- (arte 3) Generales del mostrador (P4, Q3) con tele desde lejos: CE = (0,05 1,65 6,2 → 0 1,5 -0,3, fov 22→21,5).
+  Rulo frena en RU_G (0,27 / 0,62), más cerca de Gustavo, y vuelve a RU0 en el corte al contraplano (P4g / Q3l): los dos
+  enteros lado a lado, la cara de Gustavo ~23 % del alto (antes ~15 %), el pizarrón arriba; el frente navy queda
+  tapado en buena parte por Rulo. Rulo entra por la derecha (camino entraR, desde el lado del portón) ya en cuadro en
+  10,13 y de frente desde ~11,0; en Q3 ya no cruza por delante de Gustavo. Globo "Gustavo, ¿tenés teflón?" abajo a la
+  izquierda (330, 1580), sobre el frente del mostrador: no tapa la cara de Rulo ni el pizarrón.
+  (Límite físico: con cabezas de ~0,55 m, en vertical no entran los dos más grandes sin pisarse.)
+- Bajos: pop huérfano de T.g12 sacado (gen.mjs); chat con los mensajes apoyados sobre la barra (sube cuando llega
+  "Te lo separo."): sin el 35 % de abajo vacío. El pizarrón cortado de P3 NO se tocó (correr la cámara saca a Gustavo).
+- Bug propio arreglado en el camino: un comentario en la línea de PLANOS se había comido Q3r-Q3g (verificado 36,06-38,9).
+- Mezcla regenerada (MEDIR=1): -14,1 LUFS, pico -2,2 dBFS, voz-resto mediana +26,7, mínimo +10,9; sin voz máx -31,1.
+- Snapshots: renders/snap/r3a-r3e (cortes 10,13 / 11,6 / 24,34 / 33,39 / 34,29 / 36,06 ±0,1). `check --json`: 0 errores.
+- prev.mjs: su hoja.png recorta los cuadros (muestra la mitad izquierda); mirar los t-*.png sueltos.
+- Si se rehace la portada: el fondo limpio usa otra cámara (VER=portada), no cambia.

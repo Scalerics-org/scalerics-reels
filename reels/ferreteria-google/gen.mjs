@@ -375,7 +375,7 @@ voz("g20", T.g20, -1, { fin: 0.1 });
 pop(T.palabra + 0.02, -40);
 pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja (y de la segunda mitad de las líneas en dos tiempos)
-for (const t of [T.r1, T.s2, T.v3, T.v3 + CORTE.v3, T.r4, T.g5, T.r6, T.g7, T.r8, T.g9, T.g11, T.g11 + CORTE.g11, T.g12, T.t13, T.t13 + CORTE.t13, T.r14, T.r14 + CORTE.r14, T.g16, T.r17, T.r18, T.g19]) pop(t - 0.04, -45);
+for (const t of [T.r1, T.s2, T.v3, T.v3 + CORTE.v3, T.r4, T.g5, T.r6, T.g7, T.r8, T.g9, T.g11, T.g11 + CORTE.g11, T.t13, T.t13 + CORTE.t13, T.r14, T.r14 + CORTE.r14, T.g16, T.r17, T.r18, T.g19]) pop(t - 0.04, -45);
 // duck de la cama (~-7 dB) mientras habla alguien
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a, b, 0.2])]; }
 // en los tramos SIN voz la cama baja (HUECO_K): los huecos quedan ≤ -31 LUFS con los efectos adelante
