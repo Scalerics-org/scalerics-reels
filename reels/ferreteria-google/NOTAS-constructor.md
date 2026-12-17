@@ -1,0 +1,126 @@
+# ferreteria-google · notas del constructor (17-12)
+
+Proyecto copiado de `reels/corralon-camion` (gen.mjs, prev.mjs, snap.sh, hojas.sh, medir.py, medir-sfx.py, paso10.sh,
+partes/*.sh). La escena 3D `assets/tres.js` se armó UNA vez concatenando `partes/tmp/t3/*.js` (trozos del tres.js de
+`reels/ferreteria-gremio`: base, local con la pared de cajoncitos, registradora, teflón, tarjetas/globos/insertos; + Tito
+de corralon-camion; + todo lo nuevo). Desde ahí se edita DIRECTO en `assets/tres.js`: no volver a concatenar.
+`assets/personajes.js` = el de ferreteria-gremio (trae ELENCO.rulo y el peinado "rulosCortos"; sin Cacho).
+Lo de corralon-camion que no se usa se sacó: camión, eucaliptos, obra de Mónica, Pepe, Cacho, Mónica, la calle con la
+fachada (y los SFX bsb-camion, bsb-descarga, bsb-hormigonera, bsb-marcha-atras, bsb-carretilla).
+
+## Comandos (desde reels/ferreteria-google)
+```
+TOMAS="a b c" bash partes/reintentar.sh                    # tomas Gemini (partes/lineas.tsv)
+TOMAS="d e f" LINEAS=partes/lineas-r1.tsv bash partes/reintentar.sh   # retomas de 02, 04, 09, 11
+bash partes/medir-tomas.sh       # recorta y mide "oyó:" UNA vez por toma → partes/rec/medidas.tsv + partes/tmp/pal-<toma>.json
+bash partes/procesar.sh          # assets/voice/ desde las tomas elegidas (NO llama al STT: copia pal-*.json de g20 y del narrador)
+node gen.mjs                     # todo; SINAUDIO=1 no rehace la mezcla; MEDIR=1 stems; LIMPIO=1 / VER=portada
+python3 medir.py                 # voz contra resto por tramos de 0,5 s (después de MEDIR=1 node gen.mjs)
+python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav   # tramos sin voz (techo -31)
+flock /tmp/hyperframes.lock node prev.mjs "t1,t2" renders/prev/x [px,py,pz,mx,my,mz,fov]   # solo la capa 3D
+./snap.sh "t1,t2,…" nombre && ./hojas.sh renders/snap/nombre                              # snapshots con el candado
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/ferreteria-google.mp4
+```
+`bash paso10.sh` → renders/ferreteria-google-final.mp4 (ya apunta a este reel).
+Ediciones en bloque: `python3 partes/tmp/rep.py assets/tres.js partes/tmp/r.json` (lista JSON de [viejo, nuevo]).
+
+## Voces (partes/procesar.sh) — elegidas por STT y duración, NO escuchadas
+Rulo **Achird** · Susana **Vindemiatrix** · la señora **Gacrux** (con pasaaltos 300 Hz + pasabajos 3,4 kHz en la mezcla:
+altavoz) · Gustavo **Alnilam** · Tito **Enceladus** · cartel **Rasalgethi** (toma nueva). 3 tomas por línea (a-c) y
+retomas d-f de 02, 04, 09, 11 (`partes/lineas-r1.tsv`). Cada toma se midió una sola vez (medidas.tsv, 72 tomas).
+| clave | toma | "oyó:" (STT) | guion |
+|---|---|---|---|
+| r1 | 01-rulo-a | acá dice que Gustavo Abre a las 10 | Acá dice que Gustavo abre a las diez. |
+| s2 | 02-susana-d | Ese es el horario del padre | ✓ (a-c leían el tono: "del padre del padre claro") |
+| v3 | 03-senora-c (pausa 0,37 → 0,28) | No mi hijo hace años que me piden tornillos | No, m'hijo. Hace años… ✓ |
+| r4 | 04-rulo-f | Gustavo tenés teflón | ✓ (a-e: "tenés que hacer", "te metes flor"…) |
+| g5 | 05-gustavo-b | linda bolsa | ✓ |
+| r6 | 06-rulo-a | abrías a las 10 | ✓ |
+| g7 | 07-gustavo-a (atempo 1,06) | hace 11 años que abro a las 7:30 | ✓ |
+| r8 | 08-rulo-a | avísale a la señora | ✓ (el STT pone tilde) |
+| g9 | 09-gustavo-d | qué señora | ✓ (a-c, e, f solo "señora": falta escuchar que la d diga "qué") |
+| nar | 10-narrador-b | una página web más tarde | ✓ |
+| g11 | 11-gustavo-e (pausa 0,44 → 0,2) | Chau horario de papa | ✓ |
+| g12 | 12-gustavo-b | y el teléfono el mío | ✓ |
+| t13 | 13-tito-a (pausa 0,44 → 0,2) | rulo quién Abre hasta ahora | "a esta hora": a escuchar |
+| r14 | 14-rulo-b | Gustavo abierto | ✓ |
+| g15 | 15-gustavo-b | te lo separó | ✓ (tilde del STT) |
+| g16 | 16-gustavo-c | linda bolsa | ✓ (otra toma que g5; no se escuchó si suena "orgulloso") |
+| r17 | 17-rulo-a | y con teflón | ✓ |
+| r18 | 18-rulo-a | y la señora | ✓ |
+| g19 | 19-gustavo-a | duerme hasta las 10 | ✓ |
+| g20 | 20-gustavo-a (atempo 1,1) | Comenta web y te mando cómo funciona para tu ferretería | ✓ ("web" en minúscula en el .txt; el STT no marca acentos) |
+CORTE (globos en dos tiempos, en gen.mjs): v3 1,27 · g11 0,5 · t13 0,68 · r14 0,9.
+
+## Duración y planos (s): 46,93
+Parte 1 0-21,63 · cartel 21,63-23,86 · parte 2 23,86-43,58 · cierre 43,58-46,93 (3,35 s). Parte 2 + cierre 23,07 s (49 %;
+con el cartel 54 %).
+P1 0 (FERRETERÍAS + "Lunes, 7:40."; el baño: Rulo sentado en un balde dado vuelta con la mano en el caño roto y el abanico
+de agua, el celular con "Cerrado", Susana con el balde y el trapo) · P1i 1,2 (inserto de la ficha vieja; rótulo "El
+horario: de hace once años") · P1s 2,42 (Susana por encima del hombro de Rulo: "Ese es el horario del padre.") · P2 4,54
+(Rulo toca Llamar con la nariz 4,94, tono 5,04, la señora 5,6 con el globo del tubo, se le resbala la mano 8,31, chorro a la
+cara 8,41, Susana le alcanza el trapo 8,91) · P3 9,43 ("7:45." Gustavo solo con el mate; "En el buscador: Cerrado" /
+"Abierto desde las 7:30") · P4 10,68 ("8:30." entra mojado con la bolsa roja; golpe 11,58) · P4g 12,25 (tilt cara → bolsa →
+cara; "Linda bolsa." 12,85) · P4r 14 · P4g2 15,38 · P4rc 18,22 · P4gc 19,46 (pausa; "¿Qué señora?" 20,03; rótulo de la
+plata 20,89) · cartel "Una página / web / más tarde…" · Q1 23,86 ("Esa tarde." la tablet acostada) · Q1i 24,56 (editor:
+tachón 24,76, teléfono 26,02, sitio 27,32, Guardado 27,62) · Q2 28,24 ("Otro lunes, 7:40." la obra de Tito, el goteo) · Q2i
+30,34 (ficha "Abierto" → toca Sitio web 30,74 → página 30,86 → toca WhatsApp 32,7 → chat 32,8, mensaje 33,08, "Te lo
+separo." 33,58) · Q3 34,77 ("7:55.") · Q3l 35,15 (Gustavo levanta la bolsa navy) · Q3r 36,79 · Q3k 37,75 (ticket $ 3.990)
+· Q3b 38,9 · Q3g 39,76 · Q4 41,43 (living, el reloj 7:58, "Llamadas por tornillos: 0") · C 43,58 (WEB 44,1; línea 44,7).
+
+## Mundo (assets/tres.js)
+- EL BAÑO (x = XB = -40): azulejos crema con junta gris (textura), guarda navy, mueble crema con las puertas abiertas y
+  fondo navy, mesada y bacha blancas, grifería cromada, espejo, sifón de PVC, el caño cromado que sale de la pared con la
+  punta mellada (PIPE), llave de paso en la pared, inodoro, toallero con toalla verde, charco, balde de Susana con agua,
+  balde navy dado vuelta (el asiento de Rulo), el trapo.
+- EL AGUA (función pura de t): ABANICO de 7 chorros de gotas alargadas (12 por chorro) alrededor de la mano; el chorro a la
+  cara (40 gotas) de PIPE a la boca de Rulo en `slip`; salpicadura; la gota de la nariz de Rulo mojado (P4); el goteo del
+  flexible de la obra. Rulo mojado: el pelo un 42 % más oscuro + 8 gotitas pegadas (mojarRulo).
+- EL LOCAL (origen, de ferreteria-gremio): mostrador, cajoncitos, registradora, pizarrón "ABRIMOS 7:30 · LUN A VIE · HASTA
+  18:30 · SÁB 8 A 13", portón y vereda; el mate en la mano de Gustavo (P3, P4); bolsa ROJO APAGADO lisa (BOLSA_R) y bolsa
+  NAVY "MATERIALES GUSTAVO" (BOLSA_N), misma forma, con llave de paso y flexibles asomando; tablet acostada (Q1).
+  El cartel ABIERTO existe pero está oculto (asomaba cortado).
+- LA OBRA DE TITO (x = XT = 60): pared de bloque con el revoque a medio hacer, pileta blanca colgada, flexible y llave de
+  paso, desagüe, bolsas de portland, escalera, regla, vano de ventana; balde de Tito con agua.
+- EL LIVING (x = XL = 100): empapelado con rayas, parquet, alfombra navy, mesita con carpetita tejida, teléfono fijo crema
+  de teclas con cable rulo, taza con raya verde y vapor (crearVapor ×0,55), tejido navy con agujas y ovillo, sillón navy,
+  aparador con portarretrato y planta, reloj (crearReloj) en 7:58.
+- Pantallas (09-pantallas): ficha del buscador genérico vieja/nueva (sin logo ni colores de Google), página de Materiales
+  Gustavo (horario, rubros en chips, mapa dibujado, botón "Escribinos por WhatsApp"), chat genérico, editor de la ficha
+  (tablet), ticket. Transiciones del celular en Q2i: la pantalla se desliza (nunca pantalla lisa).
+
+## Sonido
+SFX nuevos (BigSoundBank CC0, créditos en fuentes.md): bsb-riego (agua a presión), bsb-canilla, bsb-salpica, bsb-tono-fijo
+(tono de llamada, con filtro de altavoz), bsb-reloj (tic tac). El resto, de assets/sfx (gota, campanita, sorbo, bolsas,
+pasos, impresora, tiza, k-pep, notification, dings, whoosh, stinger). Los tramos se eligieron por perfil de volumen, SIN
+escuchar. Música pizzicato: baño (baja bajo la llamada), P4 (se va 0,2 s antes de la pausa y vuelve en el cartel), parte 2
+pizzicato-lleno en vueltas.
+Mezcla (MEDIR=1): -14,1 LUFS, pico -2,4 dBFS, voz-resto mediana +26,3 LU; medir.py marca un mínimo +3,0 a 27,5 s: es la
+ventana de 0,5 s donde termina "el mío." (voz apagándose) y entran el toque y el ding de "Guardado" (corridos 0,1 s después
+de la voz); con la voz hablando, > 18 LU. Tramos sin voz: máx -33,2 LUFS (techo -31).
+
+## Pasadas propias
+- prev a-h (capa 3D): P1 rearmado (Susana del otro lado del mueble mirando a Rulo; cámara más lejos: antes Rulo cortado y
+  Susana fuera), P2 menos cerrado (la cabeza cortada y el globo sobre los ojos), CR_/CRc desde el lado del mostrador con la
+  bolsa al costado (antes la bolsa le tapaba la cara y se le veía la nuca), P4g (el tilt cortaba la cara), P4gc, Q1, Q2 (Tito
+  y Rulo cortados en los bordes), Q3 (dos planos: el general y Q3l con la bolsa levantada al lado de la cara), Q3b, Q4.
+- pasa1 (renders/snap/pasa1, 94 cuadros cada 0,5 s): la tarjeta "Comentá WEB" entraba en "Duerme hasta las diez" (usaba
+  T.g19 de corralon-camion) → T.g20; el iris del cartel abría sobre "más tarde…" → IRIS_C 540 1450; cartel ABIERTO cortado
+  abajo en P3 y en el cierre → oculto; gotas de Rulo mojado como espuma → 8 chicas; vapor grande → ×0,55; guía del rótulo
+  de P1i cruzando la ficha → sin guía; rótulos de P3 encimados; living que no encuadraba el teléfono.
+- pasa2 (renders/snap/pasa2, 93 cuadros): P4rc demasiado cerca, Q1 con la cara cortada, la bolsa de Q3 escondida detrás del
+  mostrador (después le tapaba la cara) → Q3l; globo de la señora más arriba. Verificado en renders/prev/g y h.
+- `check --json`: 0 errores (warnings: dead_stretch de la capa HTML, ReadPixels, canvas anidado, como en los anteriores).
+
+## Pendiente / para los revisores
+- Voces sin escuchar: sobre todo g9 "¿Qué señora?" (que se oiga el "qué"), t13 ("a esta hora"), g16 (que suene orgulloso y
+  distinto de g5), r4 "teflón", y el "web" de g20.
+- SFX elegidos sin escuchar (riego como "agua a presión", tono francés de llamada).
+- Rulo está SENTADO en un balde dado vuelta (no arrodillado como decía el plan): más estable y se lee como plomero.
+- P2 dura ~4,9 s en un solo plano (push-in lento + el chorro): puede pedir un contraplano.
+- Q3: Rulo entra de espaldas a cámara; Q3k y Q3b sin Gustavo.
+- En C no se ve la tablet con la página (quedó fuera de cuadro).
+- No hay portada (`portada.json` es el borrador del guionista; VER=portada apunta a CB1(0), el cuadro 0 del baño).
+- Parte 2 + cierre 49 % sin contar el cartel (54 % con el cartel).
+- `assets/sfx` trae SFX de corralon-camion que no se usan.
