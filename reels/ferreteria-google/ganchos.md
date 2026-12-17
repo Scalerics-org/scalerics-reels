@@ -55,6 +55,6 @@ Lo que NO se repite (leído en "Hechos" y en los guiones vecinos):
    cosas que todo local viejo tiene cargadas en internet y nadie revisó ("che, fijate tu ficha, capaz te atiende una
    señora"). ¿El remate pega? "¿Qué señora?" con pausa, sí; y "Linda bolsa." vuelve en la parte 2 con la bolsa propia.
 5. **Parte 2 con callbacks uno a uno:** "horario del padre" → "Chau, horario de papá." (Gustavo lo corrige); la señora →
-   su teléfono callado y "Llamadas por tornillos: 0", y "¿Y la señora?" / "Descansa."; "¿Quién abre a esta hora?" →
+   su teléfono callado y "Llamadas por tornillos: 0", y "¿Y la señora?" / "Duerme hasta las diez."; "¿Quién abre tan temprano?" →
    "Gustavo. Abierto." en la ficha y la página; "Linda bolsa." → Gustavo le da la suya, "Y con teflón.", $ 3.990 todo acá.
 6. **Portada:** "¿A las diez?" sobre Rulo con el pulgar en el caño y el chorro, Susana con el balde.

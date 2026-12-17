@@ -9,8 +9,8 @@ prendidas, Gustavo con el mate y nadie (y flotando, la ficha: "Cerrado"). 8:30: 
 apagado de la otra: **"Gustavo, ¿tenés teflón?"** / **"Linda bolsa."** / "Abrías a las diez." / "Hace once años que abro
 a las siete y media." / **"Avisale a la señora."** / pausa / **"¿Qué señora?"** (rótulo: "En la otra: $ 3.900 · Acá: un
 teflón, $ 90"). Cartel **"Una página web más tarde…"**. Parte 2: Gustavo en la tablet corrige la ficha: **"Chau,
-horario de papá."** / "Y el teléfono, el mío." y se agrega la página. Otro lunes, 7:40, en la obra de Tito un flexible
-que pierde: "Rulo, ¿quién abre a esta hora?"; la ficha dice "Abierto · Cierra 18:30", la página abre al toque con
+horario de papá."** (r1: "Y el teléfono, el mío." recortada) y se agrega la página. Otro lunes, 7:40, en la obra de Tito un flexible
+que pierde: "Rulo, ¿quién abre tan temprano?"; la ficha dice "Abierto · Cierra 18:30", la página abre al toque con
 horario, rubros, mapa y botón de WhatsApp: **"Gustavo. Abierto."**; el chat: "¿Tenés llave de paso de 3/4, dos flexibles
 y teflón?" → **"Te lo separo."**. 7:55, en el mostrador la bolsa navy MATERIALES GUSTAVO ya armada: **"Linda bolsa."**
 (ahora orgulloso) / **"Y con teflón."** (ticket $ 3.990) / "¿Y la señora?" / **"Duerme hasta las diez."** y el living de la señora
@@ -56,7 +56,7 @@ para tu ferretería."**
 | Rulo (sanitario, ~45) | **Achird** (el de ferreteria-gremio) | "Acá dice que Gustavo abre a las diez." · "Gustavo, ¿tenés teflón?" · "Abrías a las diez." · "Avisale a la señora." · "Gustavo. Abierto." · "Y con teflón." · "¿Y la señora?" | casual, tranquilo, nunca culpable. "¿Tenés teflón?" como si nada (la gracia es la bolsa). |
 | Susana (clienta, ~60) | **Vindemiatrix** (la de siempre) | "Ese es el horario del padre." | sabida, segura, explica algo obvio. |
 | La señora del fijo (~75, NUEVA, solo voz) | **Gacrux** (fallback Sulafat) | "No, m'hijo. Hace años que me piden tornillos." | dulce, paciente, resignada; por el altavoz del celular (highpass 300 Hz + lowpass 3400 Hz). No se modela: no aparece en cuadro. |
-| Tito (albañil, ~65) | **Enceladus** (el de siempre) | "Rulo, ¿quién abre a esta hora?" | preocupado sin drama. |
+| Tito (albañil, ~65) | **Enceladus** (el de siempre) | "Rulo, ¿quién abre tan temprano?" | preocupado sin drama. |
 | Narrador del cartel | **Rasalgethi** | "Una página web más tarde." | caricaturesco; toma nueva (no hay una reusable con esta frase); atempo 1,1 si pasa de 2,3 s. |
 
 - 15-gustavo "Te lo separo." se oye como respuesta del chat: limpia, con un "pop" de burbuja; la burbuja en el inserto del
@@ -158,7 +158,7 @@ con crédito en `fuentes.md`, nunca sintetizados.
 años que me piden tornillos." · 04-rulo "Gustavo, ¿tenés teflón?" · 05-gustavo "Linda bolsa." · 06-rulo "Abrías a las
 diez." · 07-gustavo "Hace once años que abro a las siete y media." · 08-rulo "Avisale a la señora." · 09-gustavo "¿Qué
 señora?" · 10-narrador "Una página web más tarde." · 11-gustavo "Chau, horario de papá." · 12-gustavo "Y el teléfono,
-el mío." · 13-tito "Rulo, ¿quién abre a esta hora?" · 14-rulo "Gustavo. Abierto." · 15-gustavo "Te lo separo." ·
+el mío." · 13-tito "Rulo, ¿quién abre tan temprano?" · 14-rulo "Gustavo. Abierto." · 15-gustavo "Te lo separo." ·
 16-gustavo "Linda bolsa." (toma orgullosa, distinta de 05) · 17-rulo "Y con teflón." · 18-rulo "¿Y la señora?" ·
 19-gustavo "Duerme hasta las diez." · 20-gustavo "Comentá web y te mando cómo funciona para tu ferretería."
 `partes/procesar.sh`, `medir-tomas.sh` y `reintentar.sh` son los de corralon-camion: reescribir sus listas de tomas

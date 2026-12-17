@@ -124,3 +124,40 @@ de la voz); con la voz hablando, > 18 LU. Tramos sin voz: máx -33,2 LUFS (techo
 - No hay portada (`portada.json` es el borrador del guionista; VER=portada apunta a CB1(0), el cuadro 0 del baño).
 - Parte 2 + cierre 49 % sin contar el cartel (54 % con el cartel).
 - `assets/sfx` trae SFX de corralon-camion que no se usan.
+
+## Corrección ronda 1 · 44,9 s (antes 46,93)
+Informes: revision-arte-r1.md, revision-sonido-r1.md, revision-guion-r1.md + decisiones del coordinador.
+Parte 1 0-21,97 · cartel 21,97-24,31 · parte 2 24,31-41,91 · cierre 41,91-44,9 (2,99 s). Parte 2 + cierre 46 % (51 % con el cartel).
+- Voces: línea 13 nueva "Rulo, ¿quién abre tan temprano?" (`partes/13b-tito.txt`, `partes/lineas-r2.tsv`, Enceladus,
+  3 tomas medidas una vez: las tres "rulo quién Abre tan temprano"; elegida 13b-tito-c, 1,86 s). "Y el teléfono, el mío."
+  RECORTADA (duración): el fijo → WhatsApp se tacha en la tablet sin voz. g20: sin el hueco de 0,14 s después de "web" y
+  atempo 1,15 (2,99 s). Narrador atempo 1,08.
+- Tiempos (gen.mjs): el chorro a la cara DESPUÉS de "tornillos" (slip = fin de v3 + 0,04); la bolsa contra el mostrador
+  DESPUÉS de "¿tenés teflón?"; +0,3 s después del primer "Linda bolsa."; el rótulo de la plata entra con "¿Qué" y queda
+  1,65 s antes del cartel; el narrador 0,36 s después del stinger; menos aire antes de la llamada (nariz p2+0,22), P2 con
+  contraplano P2s de Susana entera (con el balde y el trapo) y P2c (el chorro); P3 0,95 s; Q3 general ~0,9 s con Rulo que
+  entra desde adelante; ticket 0,92 s; Q4 1,6 s. Pausa antes de "¿Qué señora?" intacta (0,57 s de silencio).
+- Iris del cartel: dura 0,2 s y termina antes de P2 (antes el tween seguía después del clipPath none: el agujero navy).
+- Gustavo: en la parte 2 sin manos apoyadas en el mostrador (la "mano suelta"); en Q1 la derecha siempre sobre la tablet.
+  Q3: agarra la manija de la bolsa navy (que ahora está al lado suyo en el mostrador) y la levanta al costado de la cara; la
+  bolsa sigue a la mano (ya no se mueve sola).
+- Rulo de frente a la cámara del mostrador (giro hG - 0,35) en P4 y Q3; entra en P4 desde adelante a la derecha (se lo ve
+  mojado con la bolsa roja); el celular a la nariz más adelante (no se mete en la boca); "Llamando" a 60 px en la textura.
+- Planos: P3 y el general de P4 más cerrados; globo de la señora a la derecha con la cola al celular; Q1 con la cabeza
+  adentro; Q3 general más abierto.
+- Interfaz: botón "Sitio web" ancho (58 px) y "WhatsApp" / "Cómo llegar" a 48 px; "MATERIALES GUSTAVO" de la foto más
+  grande; "Escribinos por WhatsApp" a 52 px sin ícono; horas del chat 46 px; ticket "Abrimos 7:30" 50 px y el círculo que
+  no pisa el "$"; los insertos de celular al 110-114 % (llenan la pantalla).
+- Living: sin vapor ni té (taza vacía), luz fría y baja (nadie levantado), el reloj grande en la pared detrás del fijo en
+  7:55 (segundero escondido bajo el minutero), el fijo grande desde el arranque, sin la línea guía.
+- Sonido: chorro y salpicadura a -33/-32 (ya sin voz encima), bolsa -36 + golpe -39, ding en "Página agregada ✓", ding del
+  ticket antes de "¿Y la señora?". Mezcla: -14,0 LUFS, pico -2,2 dBFS, voz-resto mediana +27,0; mínimo +5,3 a 37,5 s (la
+  ventana donde arranca "¿Y la señora?": con la voz hablando > 20 dB arriba); sin voz máx -31,5.
+- Portada: `portada.json` "Lunes, 8:30." / "¿Qué señora?" / FERRETERÍAS, t 20,4; `portada-src/fondo-limpio.png` (LIMPIO=1
+  VER=portada: Gustavo con el mate y la bolsa roja) y `portada.png`. Todo entre y 285 y 1635. (portada.mjs exige
+  renders/ferreteria-google-final.mp4 aunque haya fondo_limpio: se usó un enlace temporal al mp4 de prueba.)
+- ganchos.md, guion.txt y plan.md al día (13 nueva, 12 recortada, "Duerme hasta las diez.").
+- Snapshots: renders/snap/r1a-r1e.
+- Después del primer render de r1 (renders/snap/mp4r1, cuadros del MP4 cada 0,5 s): Q3 general con la cámara CE y Rulo que
+  entra por la derecha (antes no se lo veía); el living encuadrado de frente (el reloj y el fijo enteros); rótulo de Q4 más
+  abajo. Snapshot renders/snap/r1f. Render final de prueba: renders/ferreteria-google.mp4 (44,9 s).

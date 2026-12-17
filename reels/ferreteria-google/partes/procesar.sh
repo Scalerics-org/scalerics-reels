@@ -16,17 +16,17 @@ tal   ${R6:-06-rulo-a}       r6                 # Rulo "Abrías a las diez."
 tal   ${G7:-07-gustavo-a}    g7 "atempo=1.06"   # (atempo 1,06) Gustavo "Hace once años que abro a las siete y media."
 tal   ${R8:-08-rulo-a}       r8                 # Rulo "Avisale a la señora."
 tal   ${G9:-09-gustavo-d}    g9                 # Gustavo "¿Qué señora?" (la única que el STT oye "qué señora")
-tal   ${NAR:-10-narrador-b}  narrador           # Rasalgethi "Una página web más tarde."
+tal   ${NAR:-10-narrador-b}  narrador "atempo=1.08"   # (atempo 1,08) Rasalgethi "Una página web más tarde."
 hueco ${G11:-11-gustavo-e}   g11 0.33 0.75 0.2  # Gustavo "Chau, horario de papá." (pausa 0,44 → 0,2)
 tal   ${G12:-12-gustavo-b}   g12                # Gustavo "Y el teléfono, el mío."
-hueco ${T13:-13-tito-a}      t13 0.51 0.93 0.2  # Tito (Enceladus) "Rulo, ¿quién abre a esta hora?" (pausa 0,44 → 0,2)
+tal   ${T13:-13b-tito-c}     t13                # Tito (Enceladus) "Rulo, ¿quién abre tan temprano?" (r1: línea nueva; la vieja 13-tito-a el STT la oía "hasta ahora")
 tal   ${R14:-14-rulo-b}      r14                # Rulo "Gustavo. Abierto."
 tal   ${G15:-15-gustavo-b}   g15                # Gustavo (por el chat) "Te lo separo."
 tal   ${G16:-16-gustavo-c}   g16                # Gustavo "Linda bolsa." (orgulloso, otra toma)
 tal   ${R17:-17-rulo-a}      r17                # Rulo "Y con teflón."
 tal   ${R18:-18-rulo-a}      r18                # Rulo "¿Y la señora?"
 tal   ${G19:-19-gustavo-a}   g19                # Gustavo "Duerme hasta las diez."
-tal   ${G20:-20-gustavo-a}   g20 "atempo=1.1,apad=pad_dur=0.15"   # Gustavo a cámara "Comentá web y te mando cómo funciona para tu ferretería."
+hueco ${G20:-20-gustavo-a}   g20 0.82 0.96 0.04 "atempo=1.15,apad=pad_dur=0.04"   # Gustavo a cámara "Comentá web y te mando cómo funciona para tu ferretería."
 cp partes/tmp/pal-${G20:-20-gustavo-a}.json assets/voice/palabras-g20.json
 cp partes/tmp/pal-${NAR:-10-narrador-b}.json assets/voice/palabras-nar.json
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
