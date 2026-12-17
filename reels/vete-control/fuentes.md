@@ -10,7 +10,7 @@ afirmación. No se nombra ningún remedio, droga ni marca; no se da ninguna indi
 
 ### 1. La otitis externa del perro se controla: el veterinario vuelve a revisar el oído hasta que se resuelve
 Lo que dice el reel: Inés indica "Gotas hasta el control del jueves" (control a la semana); la agenda "CONTROLES ·
-JUEVES"; en la parte 2 Inés revisa el oído de Coco con el otoscopio en el control: "Ahora sí. Está bien."
+JUEVES"; en la parte 2 Inés termina de revisarle el oído a Coco en el control (otoscopio bajado en la mano): "Ahora sí. Está bien."
 - MSD Veterinary Manual (versión profesional), "Otitis externa in animals": el tratamiento "should continue until
   infection is resolved, as determined by clinical reexamination and repeat cytological testing"; las citologías "should
   [be] performed weekly to every other week until there is no evidence of infection"; "For most acute cases, this takes
@@ -73,7 +73,7 @@ cada consulta. https://dvm360.com/view/otitis-case-changed-my-business
 - Parte 2: la consulta es el **jueves 26/11 a las 18:00**; el control queda reservado para el **jueves 3/12 a las
   10:00** (2026: el 3/12 es jueves). El "¿Cómo sigue Coco?" llega el **domingo 29/11**. Pancho responde "Peor" y Inés lo
   llama: "Vino el lunes" (30/11).
-- Panel del mes en la parte 2: "Controles hechos: 6 → 20 de 22" (los 2 que faltan quedan en "Para llamar: 2").
+- Contador del mes en la parte 2: "Vinieron a control: 6 → 20 de 22". El panel de la semana (Q3) es otro número: "Para llamar: 2" (Pancho peor y Luna sin reservar).
 - Esta semana en el panel: 6 controles · reservados 5 · "Peor: 1 (Pancho)" · "Sin reservar: 1 (Luna)".
 
 ## Sonidos

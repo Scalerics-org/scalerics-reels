@@ -832,7 +832,7 @@ const KI3 = CK.KI3 || [-0.15, 1.75, 2.1, -0.05, 1.25, -0.95, 44];   // Q4f: Iné
 const KBE = CK.KBE || [0.2, 1.45, 0.15, 1.36, 1.15, -1.32, 46];   // (r1 arte) Bruno de frente, más cerca        // Bruno en el escritorio
 const KQ1C = CK.KQ1C || [-0.55, 1.55, 0.55, -0.27, 1.36, -1.35, 44];   // (r1 arte) Bruno de frente, Gerardo fuera      // Bruno con la tablet (Q1)
 const KQ3 = CK.KQ3 || [0.55, 1.55, 0.95, 0.6, 1.38, -1.08, 42];        // Inés al teléfono
-const KQ4C = CK.KQ4C || [0.75, 1.45, 1.25, -0.2, 1.2, -0.45, 44];   // (r1 arte) del lado de Coco: Inés le mira el oído      // el otoscopio en la oreja de Coco
+const KQ4C = CK.KQ4C || [0.55, 1.5, 1.45, -0.35, 1.2, -0.45, 48];   // (r1 arte) del lado de Coco: Inés le mira el oído      // el otoscopio en la oreja de Coco
 const KQ4E = CK.KQ4E || [1.5, 1.35, -0.35, 0.9, 0.6, -1.4, 42];       // el cajón del escritorio
 const KC = CK.KC || [-0.3, 1.45, 2.6, -0.2, 1.15, -0.2, 44];           // el cierre
 const KK = CK.KK || [KX - 0.6, 1.5, 1.2, KX + 0.6, 0.95, -1.0, 48];  // la cocina
@@ -1189,7 +1189,7 @@ function tarjetas(t) {
   if (pa === "Q4b") habla(GL.b18, bruno, T.b18);
   if (pa === "Q4f") habla(GL.i3b, ines, T.i3b);
   if (pa === "Q4g") habla(GL.b19, bruno, T.b19);
-  if (pa === "Q4c") { ponerCont(t, 540, 1640); if (t >= T.i20) fijo(GL.i20, T.i20, 540, 330); }
+  if (pa === "Q4c") { ponerCont(t, 540, 1640); if (t >= T.i20) habla(GL.i20, ines, T.i20); }
   if (pa === "Q4d") habla(GL.g21, gerardo, T.g21);
 }
 

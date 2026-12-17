@@ -191,3 +191,8 @@ tocado y ±0,1 s de sus cortes; más snapshots con la capa HTML (`renders/snap/r
   control") actualizados.
 - Mezcla regenerada: -14,0 LUFS, pico -4,1 dBFS, sin voz máx. -32,6 LUFS, voz sobre el resto mín. 16,4 LU (mediana 29,7).
   `check --json`: 0 errores.
+
+## Corrección ronda 3 (coordinador)
+- R3-1 (media): el globo "Ahora sí. Está bien." de Q4c pasa de `fijo` centrado (se leía como que hablaba Coco) a `habla(GL.i20, ines, …)`, con cola a Inés.
+- R3-2 (baja): KQ4C más a la izquierda y más abierta ([0.55, 1.5, 1.45, -0.35, 1.2, -0.45, 48]): la cara de Inés entera y la cola del globo apuntándole. Verificado con prev FULL en 46,4 y 47,2 (renders/prev/k2).
+- R3-3/4/5 (bajos) quedan.
