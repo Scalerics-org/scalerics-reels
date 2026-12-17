@@ -1,2 +1,13 @@
-[["camino([{ x: 1.9, z: 2.6 }, { x: 1.2, z: 1.3 }, RU0], u);","camino([{ x: 2.3, z: 1.25 }, { x: 1.35, z: 0.95 }, RU0], u);"],
-["const CE = (k) => L2([-0.75, 1.68, 3.1, 0.45, 1.28, -0.6, 54], [-0.7, 1.66, 2.85, 0.35, 1.3, -0.4, 54], k);","const CE = (k) => L2([-0.35, 1.72, 3.9, 0.55, 1.25, 0.0, 54], [-0.3, 1.7, 3.6, 0.45, 1.27, 0.0, 52], k);"]]
+[["const NAR = 0.36;","const NAR = 0.32;"],
+["T.p2 = r2(fin(\"s2\") + 0.04); T.nariz = r2(T.p2 + 0.22); T.ring = r2(T.nariz + 0.1); T.v3 = r2(T.ring + 0.5);","T.p2 = r2(fin(\"s2\") + 0.04); T.nariz = r2(T.p2 + 0.2); T.ring = r2(T.nariz + 0.1); T.v3 = r2(T.ring + 0.44);"],
+["T.p2s = r2(T.v3 + CORTE.v3 + 0.15);","T.p2s = r2(T.v3 + CORTE.v3 + 0.75);   // (r2) el contraplano de Susana más corto: el globo de la señora se lee con el celular en cuadro"],
+["T.p3 = r2(T.cara + 0.66); T.rotP3 = r2(T.p3 + 0.12);","T.p3 = r2(T.cara + 0.52); T.rotP3 = r2(T.p3 + 0.08);"],
+["T.p4 = r2(T.p3 + 0.95); T.r4 = r2(T.p4 + 0.3); T.bolsa = r2(fin(\"r4\") + 0.05);\nT.p4g = r2(T.bolsa + 0.18);","T.p4 = r2(T.p3 + 0.85); T.r4 = r2(T.p4 + 0.22); T.p4g = r2(fin(\"r4\") + 0.06); T.bolsa = r2(T.p4g + 0.02);   // (r2) la bolsa cae en el mostrador con el corte (el golpe en el contraplano)"],
+["const P2 = r2(P1 + Math.max(2.0, NAR + LEN.nar + 0.12));","const P2 = r2(P1 + Math.max(2.0, NAR + LEN.nar + 0.06));"],
+["T.q2 = r2(T.guarda + 0.42); T.t13 = r2(T.q2 + 0.18);","T.q2 = r2(T.guarda + 0.36); T.t13 = r2(T.q2 + 0.14);"],
+["T.q2i = r2(fin(\"t13\") + 0.06); T.toca = r2(T.q2i + 0.4); T.pag = r2(T.toca + 0.12); T.r14 = r2(T.pag + 0.15); T.rotQ2 = r2(T.q2i + 0.2);","T.q2i = r2(fin(\"t13\") + 0.06); T.toca = r2(T.q2i + 0.34); T.pag = r2(T.toca + 0.12); T.r14 = r2(T.pag + 0.15); T.rotQ2 = r2(T.pag + 0.1);"],
+["T.wa = r2(fin(\"r14\") + 0.15);","T.wa = r2(fin(\"r14\") + 0.85);   // (r2) la página web entera ~2,5 s"],
+["T.q3 = r2(fin(\"g15\") + 0.32); T.agarra = r2(T.q3 + 0.42); T.levanta = r2(T.q3 + 0.85); T.q3l = r2(T.q3 + 0.9); T.g16 = r2(T.q3 + 1.0);","T.q3 = r2(fin(\"g15\") + 0.26); T.q3l = r2(T.q3 + 0.9); T.agarra = r2(T.q3l + 0.12); T.levanta = r2(T.q3l + 0.5); T.g16 = r2(T.q3l + 0.45);   // (r2) agarra y levanta la bolsa en el plano cerrado"],
+["T.q3b = r2(T.q3k + 0.92);","T.q3b = r2(T.q3k + 0.85);"],
+["T.c = r2(T.q4 + 1.6);","T.c = r2(T.q4 + 1.45);"],
+["T.rotP4 = r2(T.g9 + 0.12);","T.rotP4 = r2(T.g9 + 0.12);"]]

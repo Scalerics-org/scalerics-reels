@@ -161,3 +161,30 @@ Parte 1 0-21,97 · cartel 21,97-24,31 · parte 2 24,31-41,91 · cierre 41,91-44,
 - Después del primer render de r1 (renders/snap/mp4r1, cuadros del MP4 cada 0,5 s): Q3 general con la cámara CE y Rulo que
   entra por la derecha (antes no se lo veía); el living encuadrado de frente (el reloj y el fijo enteros); rótulo de Q4 más
   abajo. Snapshot renders/snap/r1f. Render final de prueba: renders/ferreteria-google.mp4 (44,9 s).
+
+## Corrección ronda 2 · 44,9 s (parte 2 + cierre 47 %, 52 % con el cartel; cierre 3,05 s con 0,2 s de cola)
+Informes: revision-arte-r2.md, revision-sonido-guion-r2.md + decisiones del coordinador.
+- P4 (arte 1): Rulo entra por la derecha (camino corto, ya en movimiento antes del corte), frena y gira despacio a 3/4 de
+  cámara (sin giro de 180°, sin verse la coronilla de espaldas); la bolsa roja sigue en su mano hasta el corte y aparece
+  apoyada en el contraplano P4g con el golpe (T.bolsa = T.p4g + 0,02). Globo "¿tenés teflón?" abajo (no tapa el pizarrón).
+- Globo de la señora (arte 2-3): encabezado navy "Por el altavoz:"; en P2 y P2c abajo con la cola que sube al celular; en
+  el contraplano de Susana (más corto, 0,86 s) abajo, sobre el cuerpo, sin cola.
+- Tablet de Q1 (arte 4): parada en su atril, a la izquierda de Gustavo, de 3/4 a cámara (se ve la pantalla); la toca con
+  la izquierda (tabQ1 / TAB_TOQUE). Sin bloque atravesando la mano. Inserto de la tablet al 108-111 %.
+- "Linda bolsa." (arte 5): la bolsa navy al lado de Gustavo; en el plano cerrado Q3l agarra la manija (34,41) y la levanta
+  a la altura del hombro (34,79) con "Linda bolsa." encima; la bolsa girada 180° (los flexibles hacia afuera, lejos de la
+  cara); sin el rollo de teflón (el "disco crema"); la registradora oculta en ese plano. Después del ticket la bolsa no
+  está (se la llevó Rulo: ya no asoma "MATE / GUS").
+- Planos (arte 6-8): general del mostrador más cerrado; P3 más cerca y más bajo, los dos rótulos juntos; living: el
+  rótulo en la pared entre el reloj y el fijo, ovillo verde al costado, la taza adentro del cuadro.
+- Bajos: chat con textos más grandes (56 / 80 px); el caño roto más grueso y el balde de Susana corrido (el caño se ve en
+  el cuadro 0); el cartel con "Una página" ya visible en el primer cuadro; Tito con los brazos al costado y la cámara de
+  la obra más alta (se ve la pileta); el parpadeo largo de P3 sacado.
+- Ritmo y sonido: la página web entera ~2,5 s (T.wa = fin(r14) + 0,85), compensado en la parte 1 (llamada, P3, P4 y
+  cartel más cortos; la pausa de "¿Qué señora?" y el rótulo de la plata intactos); "Comentá web…" atempo 1,2 + 0,22 s de
+  cola; rótulo de Q2 cuando abre la página. Gota/bombilla: no (no hay gota que caiga en cuadro ni Gustavo toma mate en P4).
+- Mezcla: -14,1 LUFS, pico -2,2 dBFS, voz-resto mediana +26,7, mínimo +10,9; sin voz máx -31,1.
+- Portada regenerada (fondo limpio de nuevo): `titulo_bottom` 380 px, `interlineado` 1,08 (la tilde de la Ñ separada) y
+  `marca_bottom` 310 px (el wordmark adentro de y 1635). Para eso se sumó a herramientas/portada.mjs/.html la opción
+  `marca_bottom` (por defecto 250 px, como antes: no cambia las otras portadas).
+- `check --json`: 0 errores. Snapshots: renders/snap/r2a, r2b, r2c.

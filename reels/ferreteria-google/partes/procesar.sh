@@ -26,7 +26,7 @@ tal   ${G16:-16-gustavo-c}   g16                # Gustavo "Linda bolsa." (orgull
 tal   ${R17:-17-rulo-a}      r17                # Rulo "Y con teflón."
 tal   ${R18:-18-rulo-a}      r18                # Rulo "¿Y la señora?"
 tal   ${G19:-19-gustavo-a}   g19                # Gustavo "Duerme hasta las diez."
-hueco ${G20:-20-gustavo-a}   g20 0.82 0.96 0.04 "atempo=1.15,apad=pad_dur=0.04"   # Gustavo a cámara "Comentá web y te mando cómo funciona para tu ferretería."
+hueco ${G20:-20-gustavo-a}   g20 0.82 0.96 0.04 "atempo=1.2,apad=pad_dur=0.22"   # Gustavo a cámara "Comentá web y te mando cómo funciona para tu ferretería."
 cp partes/tmp/pal-${G20:-20-gustavo-a}.json assets/voice/palabras-g20.json
 cp partes/tmp/pal-${NAR:-10-narrador-b}.json assets/voice/palabras-nar.json
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
