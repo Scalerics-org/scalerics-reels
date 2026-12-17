@@ -1,0 +1,105 @@
+# vete-control · notas del constructor (corrida 17-12)
+
+Base: copia de `reels/vete-guarderia` (gen.mjs, prev.mjs, prevcam.mjs, snap.sh, hojas.sh, pasada*.sh, cortes.sh,
+medir*.py, paso10.sh, assets/ con personajes.js, perro.js, vendor, sfx, bgm, fonts). `assets/tres.js` es nuevo sobre los
+utilitarios de guarderia (globos pegados a la cámara, insertos, Catmull-Rom, bocas por envolvente). Se sacó todo lo de
+guarderia (caniles, pizarritas, gorro, fuegos, bolsa, Walter, Simón, cuaderno, teléfono de mostrador).
+
+## Sets y objetos
+- **Consultorio** (x = 0): el de `vete-historia` (mesa de acero con goma crema, mesada con pileta, azulejo verde, pared navy,
+  puerta a la sala de espera, estante con frascos, póster, cartel VETERINARIA INÉS) + el **escritorio de Bruno** contra el
+  fondo (tapa crema, cajonera navy) con un **cajón** que se abre (`CAJON`, Q4e) y el mate. La hoja de la puerta quedó
+  abierta contra la pared derecha (rot 1,5) para no cruzarse con nadie. El cartel VETERINARIA INÉS solo se ve en el cierre
+  (en los demás planos quedaba cortado arriba).
+- **Cocina de Gerardo** (x = KX = 40): la de `vete-racion` (pared navy claro, damero, azulejo crema, alacena, heladera,
+  ventana con luna, lámpara verde con luz cálida) con un **cajón** en la punta derecha de la mesada (`KCAJON`, Q2).
+- Objetos nuevos: **otoscopio** (mango negro con estrías, cabeza crema, cono negro), **frasco de gotas** sin marca (blanco,
+  gotero crema, etiqueta "COCO · OÍDO / 2 por día" con huella verde), **agenda de papel** en tabla con clip (textura que
+  cambia con t: tachones de P1; en P4 "Coco · control" que se escribe y la cruz roja apagada), **birome** que va de la mano a
+  la punta, **tablet de Bruno** (Q1: "Enviar indicaciones y control" → Enviado; Q4: "Controles · hoy"), **tablet en
+  atril** del escritorio (el panel, parte 2), celular de Gerardo en la mesada (vibra, "¿Cómo sigue Coco?") y el de Inés a la
+  oreja (Q3).
+- Interfaz 2D (insertos): P1g la agenda a pantalla ("Vinieron: 0 de 6"), Q1i el WhatsApp genérico de "Veterinaria Inés"
+  (indicación + control + [Reservar] [Otro horario] → "Control reservado ✓ · Jueves 3/12 · 10:00"), Q2i "¿Cómo sigue
+  Coco?" [Bien] [Igual] [Peor] → "Bien" → respuesta, Q3i el panel "Controles · esta semana · 6" / "Para llamar: 2"
+  (Pancho Peor + Llamar, Luna Sin reservar + Llamar). La veterinaria entra a la izquierda en navy; lo del dueño, a la
+  derecha en crema.
+- Contador de Q4c: tarjeta "Controles del mes: 6 → 20 de 22" (el número rueda y queda verde).
+- **Coco** (`PERROS.coco`, escala 0,74). Se agregó `rasca` a `perro.js` (la pata de atrás derecha a la mejilla, función
+  pura de t), pero de costado la caña recta se leía como un caño: se usa la **opción B del pedido**: se rasca la oreja con
+  la **pata de adelante** (`pata` + `pataA` oscilando a 24 rad/s), la cabeza ladeada hacia la pata y los ojos
+  entrecerrados, y **sacude la cabeza** (ladeo ±0,38 a 38 rad/s + orejas). `rasca` queda en perro.js sin uso.
+
+## Comandos (desde reels/vete-control; todo lo que abre Chrome con `flock /tmp/hyperframes.lock`)
+- Voces: `LINEAS=partes/lineas-gen.tsv TOMAS="a b" bash partes/reintentar.sh` (sin la 14: el narrador se reusa), medir
+  UNA vez con `bash partes/medir-tomas.sh` (queda en `partes/rec/medidas.tsv`), armar con `bash partes/procesar.sh`
+  (también corta `i11c` = "Aunque lo veas bien." desde 2,32 s de i11, para Q1, y copia el narrador de
+  `reels/contable-papeles`).
+- `node gen.mjs` (MEDIR=1 escribe stems; SINAUDIO=1 no rehace la mezcla; LIMPIO=1 sin capa plana ni burbujas;
+  VER=cam:px,py,pz,mx,my,mz,fov fija la cámara).
+- `python3 medir.py` · `python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav`
+- `flock /tmp/hyperframes.lock node prev.mjs "t1,t2" renders/prev/x` (3D + globos) · `prevcam.mjs "t@cam;t@cam"` ·
+  `bash pasada-snap.sh <n> 0.5 0.25` (snapshots con HTML cada 0,5 s).
+- Render: `flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/vete-control.mp4`;
+  después `paso10.sh` (hay que cambiarle IN/OUT a vete-control).
+
+## Voces (Gemini; 2 tomas por línea, 4 en la 15; cada toma medida una vez)
+i1 01-a · b2 02-a · i3 03-b · b4 04-b · i5 05-a · b6 06-b · g7 07-b · i8 08-a · g9 09-a · i10 10-a · i11 11-a (atempo 1,08) ·
+g12 12-b · i13 13-a · b15 15-d · g16 16-b · i17 17-a · b18 18-a · b19 19-a · i20 20-b · g21 21-a · i22 22-b · narrador reusado.
+Las elecciones salen del "oyó:" de `partes/rec/medidas.tsv` (07-a "orillo", 08-b "otas", 09-b "las bici", 11-b "vea",
+12-a "venga", 15-a/b sin "ya": descartadas).
+
+## Duración y estructura
+DUR **56,0 s** · parte 1 0-25,09 · cartel 25,09-27,29 · parte 2 + cierre 27,29-56,03 = 28,7 s (**51 %**; 55 % con el
+cartel). Más largo que el plan (43,4 s): las tomas reales son más largas y la parte 2 tiene cuatro momentos. Recortes ya
+hechos: P1t (inserto de la agenda entre los "No vino.") sacado, P3 (agenda del mes) sacado y el rótulo de la plata pasó a
+P4e (sobre Bruno después de la cruz), "Doctora," arranca sobre la entrada y el primer plano de Coco entra en "volvió", en Q1
+se usa solo "Aunque lo veas bien." (i11c). Si hay que bajar más: Q2b (aire tras "Hasta el jueves"), Q4e (cajón), P1g.
+Pausas sagradas: antes de "Se le veía." (P2e, Coco sacude y se rasca) 0,90 s; entre "Venís." y la cruz 0,55 s + el inserto
+de la agenda 1,6 s.
+
+## Sonido
+Medidas (gen.mjs MEDIR=1): integrado -14,0 LUFS, pico -4,1 dBFS, máximo sin voz -32,5 LUFS (techo -31), voz sobre el
+resto: mínimo 18,9 LU (ventanas pareadas; 14,3 con el criterio viejo), mediana 30,2 LU.
+SFX: campanita y puerta (entra Gerardo, Q4), birome (tachones, escribe, cruz), rascado y orejas (k-cloth), k-plastico (el
+frasco), whoosh, tick/pop (rótulos), stinger, click-soft (Enviar, Reservar, Bien, Llamar), vibra, notification, cero
+(Reservado, el 20), cajón abre/cierra (BigSoundBank CC0, en fuentes.md), k-tono (llamada), ladrido corto, k-book_place
+(la agenda al cajón). Música pizzicato con duck bajo cada voz; se agacha en la pausa de "Se le veía." y en "Venís.".
+
+## Lo que se corrigió en cada pasada
+- **Armado (prev.mjs / prevcam.mjs, 4 rondas de cámaras):** todos los primeros planos estaban pegados a las caras (fov 40 a
+  0,7 m): se alejaron; el cuadro 0 cortaba a Inés: Inés pasa detrás de la mesa (IN_P) en P1 y Q4 y Bruno al lado del
+  escritorio, cerca de la puerta (BR_P), para que entren los tres (mesa vacía, Inés, Bruno); el plano del frasco quedaba
+  con Coco pegado a la cara de Inés: P4 es un plano de dos de frente; los planos de Inés en la mesa (P2f, P4c) tenían a
+  Coco delante: cámara propia KI2; en P4d la mano de Bruno tapaba la agenda: cámara desde la izquierda, la mano queda
+  abajo a la derecha de la punta, la birome va de la mano a la punta y la mano se aparta después de la cruz; Q1c y
+  Q4b/Q4g atravesaban la cabeza de Gerardo: cámaras nuevas y Gerardo fuera de cuadro en los contraplanos de Bruno de Q4;
+  Q4f (¿Pancho?) con Coco tapando a Inés: cámara KI3 desde la izquierda; el otoscopio quedaba metido en la mano: ahora
+  apunta con lookAt a la oreja de Coco; Coco con la pata de atrás se leía como un caño: rascado con la pata de adelante.
+- **Pasada de snapshots s1 (cada 0,5 s, con la capa HTML):** el globo "¿Coco?" quedaba debajo del título VETERINARIAS → globo
+  fijo en y 480 con cola a Inés y el chip "Jueves, 10:00. Controles." abajo (y 1760, también en Q4); Inés en P1 con el
+  otoscopio en el mentón → más abajo; los planos de dos (P2d, P4, Q1) cortaban a los dos → más abiertos; el cartel
+  VETERINARIA INÉS cortado arriba → solo en el cierre; Q1i con media pantalla vacía → textos y botones más grandes; Q3 sin
+  celular a la vista → el celular entre la mano y la oreja; Q4f tapada por Coco → KI3; cierre: las manos señalaban para
+  abajo → brazos al costado.
+- **Pasada de snapshots s2:** el título VETERINARIAS tapaba el globo "No vino." de Bruno (t 1,0) → el título sale antes
+  (termina en T.p1b + 0,05); los planos de dos todavía cortaban las caras → KD y KF más lejos (3,3-3,6 m). Verificado con prev
+  (a5).
+- `check --json`: 0 errores (3 avisos de siempre: capa3d anidada y dos escenas que terminan 0,1 s después del final).
+- **Render de prueba** `renders/vete-control.mp4` (56,07 s, 1682 cuadros, `--workers 2`, con el candado): **30 min**
+  (capture 29m55s, SwiftShader). Hoja del MP4 (`renders/hoja-mp4.png`) mirada.
+- **Después del render** (NO está en el MP4 de prueba): Q4f "¿Pancho?" (46,29-47,03) se veía a Inés de espaldas → KI3 es
+  ahora un push-in frontal a Inés, Coco y la mesa (prev a6). Hay que re-renderizar.
+
+## Pendientes / riesgos para la revisión
+- Coco se rasca con la pata de ADELANTE (opción B del pedido) y sacude la cabeza; la de atrás no se lee bien en este
+  estilo (`rasca` quedó en perro.js sin uso).
+- 56 s: más largo que el plan (43 s). Si el revisor pide bajar: Q2b, Q4e, P1g.
+- P4d: la mano de Bruno tapa parte de "Coco · control" mientras escribe; la cruz se ve completa ~0,25 s antes de P4e.
+- P4e (el encogimiento de hombros) es un plano medio: el gesto se ve chico.
+- Los cortes cuadro por cuadro (`cortes.sh`) no se corrieron (cortes.sh todavía lista los T de guarderia: hay que
+  actualizarlo). El MP4 no pasó por `paso10.sh` (IN/OUT ya apuntan a vete-control).
+- Portada: `portada.json` tiene t 7,6 (estimado del plan); el mejor cuadro limpio con los tres y Coco en la mesa está en
+  t ≈ 9,6-12,3 (P2d, plano de dos). Falta el fondo limpio (LIMPIO=1 + prev FULL=1).
+- Las tomas cortas (i1 "coco", b18 "llegó") el STT las oyó bien; no se escucharon una por una. Las voces de Gemini salen
+  con picos a 0 dBFS (la cadena de voz las comprime y limita).

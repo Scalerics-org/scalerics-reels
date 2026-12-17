@@ -82,3 +82,13 @@ constructor suma uno real CC0 (p. ej. sacudida de orejas, birome tachando), lo a
 ## Voz del cartel
 REUSADA de `reels/contable-papeles/assets/voice/narrador.wav` (Gemini Rasalgethi, "Una automatización más tarde.",
 2,12 s). No se genera.
+
+### Sonidos que sumó el constructor
+- `assets/sfx/bsb-cajon-abre.wav` (el cajón de la cocina que se abre, Q2): "Wooden drawer #1" (#1267), BigSoundBank,
+  CC0, https://bigsoundbank.com/wooden-drawer-1-s1267.html (copiado de reels/estetica-consultas).
+- `assets/sfx/bsb-cajon-cierra.wav` (el cajón de la cocina y el del escritorio que se cierran, Q2 y Q4e): "Wooden
+  drawer, closing" (#1500), BigSoundBank, CC0, https://bigsoundbank.com/wooden-drawer-closing-s1500.html (de
+  reels/corralon-camion).
+- El rascado de la pata y las orejas que flamean: `k-cloth_1.wav` / `k-cloth_2.wav` (Kenney, kenney.nl, CC0) con cambio
+  de velocidad; la birome que tacha y escribe: `birome.wav` (la de los vete anteriores); el ladrido contento de Q4:
+  `ladrido-corgi_fs630648.wav` (ya documentado en los vete anteriores). Ninguno sintetizado.

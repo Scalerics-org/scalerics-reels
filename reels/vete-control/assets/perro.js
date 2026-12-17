@@ -258,10 +258,10 @@ export function crearPerro(cfg) {
       // la rodilla va afuera del cuerpo (x -0,22) para que la caña no lo atraviese
       if (s < 0 && p.rasca > 0) {
         const k = p.rasca, w = Math.sin(t * (p.rascaVel ?? 24));
-        const rodT = V(s * (p.rascaX ?? 0.23), cad.y + 0.2, cad.z + 0.24);
-        const pieT = V(s * (p.rascaX ?? 0.23) + s * 0.01, cc.y - 0.07 + w * 0.028, cc.z - 0.02 + w * 0.012);
+        const rodT = V(s * 0.27, cad.y + 0.1, cad.z + 0.36);
+        const pieT = V(s * 0.21, cc.y - 0.13 + w * 0.03, cc.z - 0.03 + w * 0.012);
         rod = rod.lerp(rodT, k); pie = pie.lerp(pieT, k);
-        L.muslo.position.x += s * 0.03 * k; L.muslo.rotation.x -= 0.7 * k;
+        L.muslo.position.x += s * 0.03 * k; L.muslo.position.y += 0.05 * k; L.muslo.position.z += 0.08 * k; L.muslo.rotation.x -= 0.9 * k;
       }
       entre(L.caña, rod, pie, 0.04 * tc);
       L.pie.position.copy(pie);
