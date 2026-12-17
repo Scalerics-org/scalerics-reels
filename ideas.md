@@ -330,7 +330,7 @@
 - 17-12 · `ferreteria-google` · Ferreterías y corralones · Sitio web (rápido en el celular, horario real, rubros, mapa y botón a WhatsApp; ficha del buscador al día) · Línea "ANTES QUE TODO", completo con Gustavo, Rulo, Susana y la señora del altavoz: lunes 7:40 caño roto, el buscador dice "Cerrado · Abre a las 10:00" (el horario del padre) y el teléfono de la ficha lo atiende una señora ("No, m'hijo. Hace años que me piden tornillos."); Rulo compra en la otra; "¿Qué señora?" / "Hace once años que abro a las siete y media" · cartel "Una página web más tarde…" · parte 2: ficha corregida en la tablet ("Chau, horario de papá."), "Gustavo. Abierto." en el celular, WhatsApp, Rulo a las 7:55, ticket $ 3.990 "Todo acá", la señora duerme hasta las diez · cierre Gustavo "Comentá WEB" · portada "Lunes, 8:30. / ¿Qué señora?" sello FERRETERÍAS · 44,9 s · 3 rondas de revisión independiente + corrección r3 + arte final sobre el render (solo bajos) · render ~30 min por ronda (SwiftShader) · [formato completo · estilo 3D mostrador de ferretería con casillero de tornillos, pizarrón de horario, living de la señora con el fijo, interfaz de ficha y web recreada, navy #0b1220]
 
 ## En curso
-<!-- corrida-activa: 2026-12-17T11:40 -->
+<!-- corrida-activa: 2026-12-17T12:20 -->
 - 17-12 · `vete-control` · Veterinarias · Automatización de controles (al alta le llega al dueño el recordatorio del control con botón de turno; a los días "¿Cómo sigue?" con botones; los que no reservaron quedan en el panel) · el control que nadie vuelve a pedir · Comentá CONTROL · reservado por la corrida 2026-12-17T03:15
 
 
