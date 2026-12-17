@@ -1,0 +1,49 @@
+[lo que dice y muestra el reel (ronda 2 de correcciones, 17-12) · sin narrador Orus salvo la toma del cartel: el chiste va en burbujas (la regla de tres "No vino. / No vino. / Tampoco.", "Se le veía.", "¿Y si se le ve bien, no vengo?" / "Venís."), en la mesa de acero vacía del jueves de controles, en Coco que vuelve rascándose y en la cruz que Bruno pone por adelantado; la solución va en la interfaz recreada (la tablet de Bruno "Enviar indicaciones y control", el WhatsApp con el control para reservar, el "¿Cómo sigue Coco?" con Bien / Igual / Peor, el panel de controles con "Para llamar") · voces por archivo en partes/*.txt (voz y tono en partes/lineas.tsv) · tiempos de assets/tiempos3d.js: total 53,2 s · parte 1 0-25,4 · cartel 25,4-27,6 · parte 2 + cierre 27,6-53,2 (25,6 s, 50,2 % sin contar el cartel)]
+[parte 1 · el problema · el consultorio de "Veterinaria Inés" (mesa de acero, azulejo verde, pared navy) · jueves de controles]
+[0-6,1 · P1 · cuadro 0: "VETERINARIAS" gigante arriba (hasta 1,5 s) y el chip "Jueves, 10:00. Controles." · la mesa de acero VACÍA en el centro · Inés con el otoscopio, lista · Bruno en la puerta con la agenda de papel "CONTROLES · JUEVES" (Coco 10:00, Pancho 10:20, Luna 10:40, Negro, Lola, Kira) · un tachón de birome por cada "no vino"]
+INES: ¿Coco?
+[pausa de 0,7 s]
+BRUNO: No vino.
+INES: ¿Pancho?
+BRUNO: No vino.
+INES: ¿Luna?
+BRUNO: Tampoco.
+[Inés baja el otoscopio]
+[6,1-8,4 · P1g · sin voz · la agenda a pantalla: las tres que faltan se tachan solas · rótulo rojo apagado "Vinieron: 0 de 6" (abajo) y arriba la plata del mes: "Este mes: 22 controles" / "vinieron 6" / "16 × $ 900 = $ 14.400" (1,85 s en pantalla)]
+[8,4-15,8 · P2 · chip "Tres semanas después." · campanita · Gerardo entra con Coco en brazos y lo apoya en la mesa · Coco se rasca la oreja con la pata de ADELANTE y sacude la cabeza]
+GERARDO: Doctora, volvió lo del oído.
+INES: ¿Y las gotas?
+GERARDO: Las dejé. Se le veía bien.
+[pausa de 0,7 s · Coco sacude la cabeza y se vuelve a rascar]
+INES: Se le veía.
+[15,8-25,4 · P4 · remate del remate · Coco echado en la mesa · Inés le da a Gerardo un frasco de gotas nuevo; en el pase (17,4) corta a Gerardo, que recibe el frasco]
+INES: Gotas hasta el control del jueves. Aunque lo veas bien.
+GERARDO: ¿Y si se le ve bien, no vengo?
+INES: Venís.
+[pausa · inserto de la agenda del jueves que viene: Bruno escribe "Coco · control" y, ya que está, le pone la cruz · P4e (0,9 s): Bruno levanta la vista y se encoge de hombros · stinger]
+NARRADOR: Una automatización más tarde.
+[cartel · 25,4-27,6 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una" / "automatización" / "más tarde…" (nunca "Scalerics") · toma reusada de contable-papeles (Rasalgethi)]
+[parte 2 · la solución · el mismo consultorio · entra por un iris que se abre desde Coco]
+[27,6-30,7 · Q1 · chip "Jueves 26/11, 18:00. Consulta." · Inés, Bruno con la tablet detrás de la mesa, Coco y Gerardo · Inés le da el frasco a Gerardo]
+GERARDO: ¿Y si se le ve bien, no vengo?
+[el mismo audio de P4 · Bruno toca en la tablet "Enviar indicaciones y control" → "Enviado"]
+BRUNO: Ya tenés turno.
+[30,7-33,0 · Q1i · el celular de Gerardo a pantalla: "Veterinaria Inés · Coco · Gotas en el oído, 2 veces por día, hasta el control (aunque lo veas bien) · Control: jueves 3/12 · 10:00" · [Reservar] [Otro horario] · toca Reservar → "Control reservado ✓ · Jueves 3/12 · 10:00" · rótulo verde "Sale de la consulta con el control reservado"]
+[33,0-38,5 · Q2 · chip "Domingo, 21:00." · la cocina de Gerardo · va a guardar el frasco en el cajón · vibra el celular · inserto: "¿Cómo sigue Coco?" [Bien] [Igual] [Peor] · toca Bien → "¡Qué bueno! Seguí con las gotas hasta el jueves, aunque lo veas bien. Te esperamos 10:00." · rótulo verde "A los días le pregunta cómo sigue" · Gerardo saca la mano del cajón con el frasco]
+GERARDO: Dale, Coco. Hasta el jueves.
+[38,5-43,1 · Q3 · chip "Lunes." · la tablet del escritorio a pantalla: "Controles · esta semana · 6" · "Para llamar: 2" · "Coco · Reservado ✓ · Bien" · "Pancho · Reservado ✓ · Peor" (rojo apagado) · "Luna · Sin reservar" · rótulo verde "Los que no reservaron o están peor, para llamar" · Inés toca "Llamar" en Pancho, celular a la oreja]
+INES: Hola. ¿Pancho está peor? Traelo hoy.
+[43,1-49,6 · Q4 · chip "Jueves, 10:00. Controles." · el encuadre del cuadro 0, pero con Coco en la mesa · Bruno en la puerta con la tablet "Controles · hoy"]
+INES: ¿Coco?
+[el mismo audio de P1]
+BRUNO: Llegó.
+INES: ¿Pancho?
+[el mismo audio de P1]
+BRUNO: Vino el lunes.
+[terminó de revisarlo: Inés, con el otoscopio bajado en una mano, apoya la otra en Coco · Coco contento · contador verde "Vinieron a control: 6 → 20 de 22"]
+INES: Ahora sí. Está bien.
+[ladrido contento]
+GERARDO: Se le veía.
+[Gerardo, orgulloso · corte directo al cierre]
+[cierre · 49,6-53,2 · Inés a cámara en el consultorio, Coco en la mesa · tarjeta "Comentá" / "CONTROL" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · línea chica "El control y el seguimiento, automáticos · scalerics.com"]
+INES: Comentá CONTROL y te mando cómo funciona para tu veterinaria.
