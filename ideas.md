@@ -332,6 +332,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-21T16:40 -->
+- 21-12 · `taller-el-repuesto` · Talleres mecánicos · Sistema a medida de pedidos de repuestos atados a la orden (cada repuesto pedido al proveedor queda en la orden con fecha prometida; al llegar se escanea y avisa al mecánico y al cliente solo; panel "Esperando repuesto") · Línea "ANTES QUE TODO", completo con Óscar, Walter y Maxi · cierre "Comentá REPUESTO" · reservado por la corrida del 21-12
+- 21-12 · `dist-devoluciones` · Distribuidoras · Sistema a medida de devoluciones y notas de crédito (el cliente carga la devolución con foto, el chofer la retira y la escanea, la nota de crédito sale sola y el stock se ajusta; panel "Devoluciones") · Línea "ANTES QUE TODO", completo con Rubén · cierre "Comentá DEVOLUCIÓN" · reservado por la corrida del 21-12
 
 
 
