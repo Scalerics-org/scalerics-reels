@@ -54,3 +54,10 @@ taller-quien-autorizo. Los que usa este reel y ya están: `bsb-caja.wav` (la caj
 (younoise, Freesound, CC0).
 **Faltaría (opcional):** una sombrilla que se abre o se sacude (tela), CC0 de Freesound/BigSoundBank con autor y link
 anotados acá; si no aparece, `k-cloth_2.wav` alcanza. Nada sintetizado con ffmpeg.
+
+**Lo que quedó en la mezcla (constructor, 21-12):** además de los de arriba, `k-cloth_1.wav` y `k-cloth_2.wav` (ropa,
+sombrilla al hombro y arriba, puño; Kenney, CC0), `k-plastico.wav` (el celular, la heladerita, la tablet; Kenney, CC0),
+`k-tick-1.wav` (los tildes del panel; Kenney, CC0), `paso-0..4.wav` (pasos de Walter y Hugo), `click-soft.mp3`, `pop.mp3`,
+`whoosh.mp3`, `glitch-1.mp3` (biblioteca de HyperFrames) y `bgm/pizzicato*.wav`. La sombrilla usa `k-cloth_2.wav` (no se
+bajó ningún sonido nuevo). Créditos de cada archivo en `reels/taller-quien-autorizo/fuentes.md` y
+`reels/taller-filtro/fuentes.md`. `auto-pasa.wav` al final no se usa (el auto de Walter sale con `motor.mp3`).

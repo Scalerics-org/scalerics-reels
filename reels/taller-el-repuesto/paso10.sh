@@ -1,7 +1,13 @@
 #!/bin/bash
 # paso10.sh: re-codificación del paso 10 con loudnorm en DOS PASADAS lineal (mismos objetivos: -14 LUFS, TP -1,5, LRA 11)
-# Correr después de: flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/taller-el-repuesto.mp4
+# Hace el render (con el candado de Chrome) y después la re-codificación. SINRENDER=1 salta el render.
 cd "$(dirname "$0")"
+set -e
+if [ -z "$SINRENDER" ]; then
+  SINAUDIO=1 node gen.mjs   # por las dudas: tiempos3d.js con LIMPIO = false y VER vacío
+  mkdir -p renders
+  time flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 render --workers 2 -o renders/taller-el-repuesto.mp4
+fi
 IN=renders/taller-el-repuesto.mp4; OUT=renders/taller-el-repuesto-final.mp4
 J=$(ffmpeg -hide_banner -nostats -i $IN -vn -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 v() { echo "$J" | python3 -c "import json,sys; print(json.load(sys.stdin)['$1'])"; }
