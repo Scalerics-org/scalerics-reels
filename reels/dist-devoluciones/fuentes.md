@@ -55,3 +55,11 @@ cada uno con `ls reels/*/assets/sfx/<nombre>`; `bsb-caja`, `sello.wav`: `dist-ve
 por una escalera), https://freesound.org/s/43596/ (caja grande que cae sobre hormigón),
 https://freesound.org/people/farbin/sounds/36787/ (caja vacía que cae), pack https://freesound.org/people/AxelSpeller/packs/20800/.
 Anotar acá autor, link y licencia del que se use. Nunca sintetizado con ffmpeg.
+
+## Sonidos usados (constructor, 21-12)
+Todos salen de `reels/*/assets/sfx` del repo (ya usados y anotados en otros reels); no se bajó ningún sonido nuevo ni se
+sintetizó nada: `bsb-caja` (dist-camion), `bsb-murmullo` (dist-cartera), `zumbido-largo` (contable-consultas, no usado al
+final), `sorbo` y `campanita` (abren-hoy-2), `bsb-foto` (corralon-camion), `ding` (anotamelo), `scan` (caso-pedidosya),
+`beep` (aerobicos, no usado), `sello` (dist-vencido), y el resto de dist-inventario (pop, whoosh, vibra, notification,
+cero, k-tick-1, k-cloth_1, papel, paso-*, puerta-abre, chisporroteo, calle-tramo, bsb-camion, stinger, cama pizzicato).
+La caja que cae sobre la pila (P5) es `bsb-caja` doble (dos golpes con distinto tono); no hizo falta uno CC0 nuevo.
