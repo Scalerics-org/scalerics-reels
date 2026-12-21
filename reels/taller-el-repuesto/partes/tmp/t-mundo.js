@@ -31,6 +31,8 @@ const RAD_PUESTO = new THREE.Group();   // el radiador nuevo (parte 2, Q4: el au
   // el papel "ESPERA RADIADOR" pegado en el parabrisas (adentro, de cara a la cámara)
   const papT = lienzo(512, 300, (x, w, h) => { x.fillStyle = "#fbf8ec"; x.fillRect(0, 0, w, h); x.fillStyle = "#c7655b"; x.fillRect(0, 0, w, 26); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "ESPERA", 900, 104, w - 50); x.fillText("ESPERA", w / 2, 108); ajustar(x, "RADIADOR", 900, 96, w - 40); x.fillText("RADIADOR", w / 2, 216); });
   const pap = plano(0.56, 0.33, papT, 0.2, 0.03, 0.022); pap.castShadow = false; ud.para.add(pap); SIN_RAD.userData.papel = pap;   // (r1) más grande
+  // (r2) otro papel pegado del lado de adentro del capó abierto (se lee en el cuadro 0)
+  const pap2 = plano(0.62, 0.36, papT, 0, -0.046, 0.62); pap2.rotation.x = Math.PI / 2; pap2.rotation.z = Math.PI; pap2.castShadow = false; pap2.visible = false; ud.capot.add(pap2); SIN_RAD.userData.papel2 = pap2;   // (r2) probado: desde el general se lee espejado y cortado; queda apagado
 }
 // ---- la caja del radiador: chata, ancha y larga (0,8 × 0,24 × 0,55 m), cartón kraft con cinta; arriba la etiqueta
 // "RADIADOR · MECÁNICA ÓSCAR" y el remito de Hugo pegado; el círculo del mate (parte 1) ----
@@ -142,7 +144,7 @@ const TRAPO = new THREE.Group(); scene.add(TRAPO);
 { const tp = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.2, 4, 4), new THREE.MeshStandardMaterial({ map: trapoT, roughness: 0.95, side: THREE.DoubleSide })); const pp = tp.geometry.attributes.position; for (let i = 0; i < pp.count; i++) pp.setZ(i, Math.sin(pp.getX(i) * 30) * 0.012 + Math.cos(pp.getY(i) * 20) * 0.01); tp.geometry.computeVertexNormals(); tp.position.y = -0.09; TRAPO.add(tp); sombras(TRAPO); }
 const LECTOR = new THREE.Group(); scene.add(LECTOR);
 {
-  LECTOR.add(caja(0.05, 0.056, 0.15, M.navy3, 0, 0, 0.04, 0.016));
+  LECTOR.add(caja(0.05, 0.056, 0.15, M.cr2, 0, 0, 0.04, 0.016)); LECTOR.add(caja(0.052, 0.012, 0.12, M.g, 0, 0.03, 0.03, 0.004));   // (r2) cuerpo crema con franja verde: se distingue del mostrador navy
   const mg = caja(0.04, 0.12, 0.046, M.navy, 0, -0.07, -0.005, 0.012); mg.rotation.x = 0.38; LECTOR.add(mg);
   LECTOR.add(caja(0.014, 0.034, 0.02, M.g, 0, -0.035, 0.05, 0.004));
   LECTOR.add(caja(0.044, 0.04, 0.008, mat(0xc7655b, 0.3, { emissive: 0xc7655b, emissiveIntensity: 0.5 }), 0, 0.0, 0.116, 0.004));

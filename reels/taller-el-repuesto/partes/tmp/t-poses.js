@@ -7,7 +7,8 @@ const MATE_D = [-0.24, 0.14, 0.3], CODO_MATE_D = [-0.9, -0.6, -0.1];    // el ma
 const MATE_I = [0.22, 0.16, 0.3], CODO_MATE_I = [0.9, -0.6, -0.1];
 const Y_CAJA = CAJA_D.h + 0.035 - 0.56 * (ELENCO.oscar.alto ?? 1);      // sentado en la caja: la cadera apenas arriba de la tapa
 const Y_BANQ = BANQ_ALTO + 0.02 - 0.56 * (ELENCO.oscar.alto ?? 1);
-const OSC_DE = { x: 1.6, z: -2.95 };   // (r1) Óscar de pie detrás de la caja (entre la caja y el portón)
+const OSC_DE = { x: 1.6, z: -2.95 };
+const OSC_K = { x: 0.82, z: -1.95 };   // (r2) parado al lado de la caja, después de pararse
 const P1_O = ["P1", "P1o", "P1m", "P1x", "P1p", "P1g"];
 const SENT = ["P2a", "P2c", "P3", "P3h", "P3p", "P3m"];
 function poseOscar(t, pa) {
@@ -56,10 +57,13 @@ function poseOscar(t, pa) {
         pr.manoI = [0.3, 0.3, 0.28];
       }
       if (pa === "P3s") {
-        // (r1) se para despacio en cuadro y da un paso atrás: queda de pie detrás de la caja (la caja a la vista)
-        const u = eio(sg(t, T.p3s + 0.02, T.p3s + 0.5)), v = eio(sg(t, T.p3s + 0.3, T.p3s + 0.75));
-        pr.sentado = 1 - u; pr.y = lerp(Y_CAJA, 0, u); pr.inclina = 0.25 * Math.sin(Math.PI * u);
-        pr.x = lerp(CAJA_POS.x, OSC_DE.x, v); pr.z = lerp(CAJA_POS.z, OSC_DE.z, v); pr.paso = Math.sin(Math.PI * v) * 0.6;
+        // (r2) se para de forma continua hacia adelante (los pies ya están fuera de la caja), sin inclinarse sobre la tapa, y
+        // da un paso al costado izquierdo: termina parado al lado de la caja, que queda libre para el push-in
+        const u = eio(sg(t, T.p3s + 0.02, T.p3s + 0.4)), v = eio(sg(t, T.p3s + 0.3, T.p3s + 0.68));
+        pr.sentado = 1 - u; pr.y = lerp(Y_CAJA, 0, u); pr.inclina = -0.04 * Math.sin(Math.PI * u);
+        pr.x = lerp(CAJA_POS.x, OSC_K.x, v); pr.z = lerp(CAJA_POS.z, -1.9, u) + (OSC_K.z + 1.9) * v; pr.paso = Math.sin(Math.PI * v) * 0.6;
+        pr.giro = lerp(pr.giro, giroA(OSC_K.x, OSC_K.z, CAJA_POS.x, CAJA_POS.z), v);
+        const ub = sg(u, 0.55, 1); pr.manoD = lerpV(MATE_D, [-0.29, -0.08, 0.05], ub); pr.manoI = lerpV([0.24, 0.12, 0.34], [0.29, -0.08, 0.05], ub); if (ub > 0.5) { pr.codoI = null; pr.codoD = null; }   // las manos sobre las rodillas hasta que ya está casi parado (no tocan la tapa)
         pr.cabeza = { giro: -0.2, asiente: 0.5, ladea: 0.04 }; pr.ojos = { ...pr.ojos, y: -0.8 };
         pr.manoI = [0.28, 0.0, 0.18];
       }
@@ -71,7 +75,7 @@ function poseOscar(t, pa) {
     // (r1) de pie detrás de la caja (entre la caja y Walter); en "Recién" se corre un paso y la tapa con el cuerpo, sonrisa
     // forzada con una ceja arriba
     const u = pa === "P3r" ? eio(sg(t, T.p3r, T.o13 + 0.2)) : 0;
-    const x = lerp(OSC_DE.x, 1.5, u), z = lerp(OSC_DE.z, -2.85, u);
+    const x = pa === "P3k" ? OSC_K.x : lerp(1.15, 1.5, u), z = pa === "P3k" ? OSC_K.z : lerp(-2.95, -2.85, u);   // (r2) P3k al lado de la caja; P3r ya detrás (cambió durante el plano de Walter)
     const pr = BASE(x, z, 0, t); pr.paso = Math.sin(Math.PI * u) * 0.5;
     pr.giro = pa === "P3k" ? giroA(x, z, CAJA_POS.x, CAJA_POS.z) : giroA(x, z, WAL_P.x, WAL_P.z) + 0.15;
     if (pa === "P3k") { pr.cabeza = { giro: 0, asiente: 0.55, ladea: 0.04 }; Object.assign(pr, { ...CARA.sorpresa }); }
@@ -125,7 +129,7 @@ function poseOscar(t, pa) {
     Object.assign(pr, mirar(pr.x, pr.z, pr.giro, pa === "C" ? V3(cam[0], cam[1], cam[2]) : V3(0.8, 1.05, -1.4), lerp(1.2, 0.95, u), 0.9));   // (r1) mira a Maxi, no al techo
     Object.assign(pr, { ...CARA.sonrisa, ojos: { ...pr.ojos, abiertos: 0.95, feliz: 0.4 }, cejas: { alto: 0.4, ang: 0.05 }, boca: { sonrisa: 0.7, abierta: 0, ancho: 1.06 } });
     if (pa === "Q4b" && t < T.sienta) Object.assign(pr, { cejas: { alto: 0.5, ang: -0.1, asim: 0.3 }, boca: { sonrisa: 0.4, abierta: 0, ancho: 0.95 } });   // "Tirala." seco
-    pr.manoD = MATE_D; pr.codoD = CODO_MATE_D; pr.manoI = [0.26, 0.04, 0.32]; pr.codoI = [0.9, -0.6, -0.1];
+    pr.manoD = pa === "C" ? [-0.2, 0.3, 0.32] : MATE_D; pr.codoD = CODO_MATE_D; pr.manoI = [0.26, 0.04, 0.32]; pr.codoI = [0.9, -0.6, -0.1];   // (r2) en el cierre el mate a la altura del pecho (arriba de la tarjeta)
     SPK(pr, [T.o25, "o25", 0.6], [T.o26, "o26", 0.55]);
     return pr;
   }
@@ -295,5 +299,5 @@ function cajaHugo(t) {
   const x = lerp(2.4, CAJA_BANCO.x - 0.05, k), z = lerp(-4.5, -3.28, k) + 0.42;
   const enBanco = V3(CAJA_BANCO.x, BANCO.alto, CAJA_BANCO.z);
   const u = eio(sg(t, T.apoya - 0.25, T.apoya));
-  return V3(lerp(x, enBanco.x, u), lerp(1.08, enBanco.y, u), lerp(z, enBanco.z, u));
+  return V3(lerp(x, enBanco.x, u), lerp(0.98, enBanco.y, u), lerp(z, enBanco.z, u));   // (r2) a la altura del pecho, no de la cara
 }

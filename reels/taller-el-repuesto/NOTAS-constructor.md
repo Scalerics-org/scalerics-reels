@@ -174,3 +174,23 @@ rótulo); Q4a solo entra el de Graciela; cierre 2,99 s. La pausa antes de "Jefe�
 - Mezcla (MEDIR=1): -14,1 LUFS, pico -3,0, mediana voz-resto 30,8, mínimo 6,0 LU; máximo sin voz -31,2.
 - check: 0 errores. Snapshots: renders/snap/r1 (cada 0,5 s desde 0,25), renders/snap/o10.
 - Dudoso: el lector de Maxi en Q2 se lee poco; o10/w1 sin oído humano (w1 es un empalme de dos tomas).
+
+## Corrección r2 (revision-arte-r2.md, revision-sonido-guion-r2.md)
+Duración 53,17 s · parte 1 0-24,00 · cartel 24,00-26,55 · parte 2 26,55-50,19 · cierre 50,19-53,17 (2,98 s) · parte 2 +
+cierre 26,62 s = 50,1 %. (P3s +0,25 s para pararse entero; compensado con P3k→P3w 1,2 s y el chat 0,65 s.)
+- **A1** la burbuja "Mañana." del jueves vive hasta el fin de o9 + 0,1 s.
+- **A2** P3s: Óscar se para hacia adelante sin inclinarse sobre la tapa (las manos en las rodillas hasta que está casi
+  parado), y después da un paso al costado izquierdo (OSC_K 0,82 / -1,95); termina antes del cambio a P3k (sin salto). En
+  P3k queda parado en el mismo lugar. P3r (después del plano de Walter) ya está detrás de la caja.
+- **M1 (arte)** Q2: cámara nueva (mostrador al tercio de abajo), la caja a la altura del pecho de Hugo, la burbuja más
+  arriba, el lector crema con franja verde ×2,2. **M2** P1p desde el costado (fov 66): los dos enteros. **M3** portada: fondo
+  limpio nuevo (Walter con la sombrilla arriba a la izquierda, Óscar entero de 3/4 a la derecha), chica "Jueves, 18:00." (un
+  renglón), zoom 1,0, foco 40 %; portada.png rehecha y mirada. **M4** Q1t: la orden con tres renglones grises (líquido
+  refrigerante, mano de obra, mangueras) antes de la tarjeta.
+- **Sonido/guion** M1 w1 re-empalmada en la /r/ de "radiador" (b hasta 1,142 con su "el" + d desde 0,975), sin STT. M2 el
+  audio del chat de la parte 1 dice 17:02. Bajos: sin el pop de "Jefe…" (la pausa queda muda), room tone (calle -58, lp
+  1200) bajo m12, m16 -3,5 dB, h11 +1 dB, la cama de la parte 2 desde 0,8 (la costura del loop cae en otro lugar).
+- Bajos de arte: "11:14" a 56 px, el mate a la altura del pecho en el cierre, "Pedido." con el toque (T.pide = q1t + 0,12),
+  guías más gruesas (20/10), llave ×2,2, burbuja de "¡A La Paloma!" más a la derecha. El papel "ESPERA RADIADOR" en el
+  capó se probó y se leía espejado y cortado desde el general: queda apagado (B1 sin cambio).
+- Mezcla (MEDIR=1): -14,1 LUFS, pico -3,0, mínimo voz-resto 8,4 LU, máximo sin voz -31,3.

@@ -46,7 +46,7 @@ function renderAt(tIn) {
   autoW.position.set(xW, 0, zW);
   for (const r of uw.ruedas) r.rotation.x = -zW * 3.3;
   uw.capot.rotation.x = armado ? 0 : -1.05; uw.vano.visible = !armado; uw.varilla.visible = !armado;
-  SIN_RAD.visible = !armado; RAD_PUESTO.visible = armado; SIN_RAD.userData.papel.visible = !armado;
+  SIN_RAD.visible = !armado; RAD_PUESTO.visible = armado; SIN_RAD.userData.papel.visible = !armado; SIN_RAD.userData.papel2.visible = false;
   // el de Graciela entra al lugar (Q4a) y queda (Q4m, Q4b, C)
   autoG.visible = (pa === "Q4a" && tt >= T.entraG - 0.15) || ["Q4m", "Q4b", "C"].includes(pa);
   { const k = pa === "Q4a" ? eo(sg(tt, T.entraG - 0.15, T.q4m - 0.05)) : 1; { const zg = lerp(-9.5, CARW.z, k); autoG.position.set(CARW.x + 1.5 * sg(zg, CARW.z, -5.2), 0, zg); } autoG.rotation.set(0, 0, 0); for (const r of autoG.userData.ruedas) r.rotation.x = autoG.position.z * 3.3; }
@@ -100,11 +100,11 @@ function renderAt(tIn) {
     else { HELADERA.visible = true; HELADERA.position.set(WAL_4.x + 0.35, 0.31, WAL_4.z - 0.1); HELADERA.rotation.set(0, 0.3, 0); }
   }
   // Q4d: la llave pasa de Óscar a Walter
-  if (pa === "Q4d") { const k = sg(tt, T.llave + 0.15, T.llave + 0.35); LLAVE.visible = true; LLAVE.position.copy(manoPos(k < 0.5 ? oscar : walter, k < 0.5 ? 1 : 0)).add(V3(0, 0.05, 0)); LLAVE.rotation.set(0, 0.3, 0.2); }
+  if (pa === "Q4d") { const k = sg(tt, T.llave + 0.15, T.llave + 0.35); LLAVE.visible = true; LLAVE.scale.setScalar(2.2); LLAVE.position.copy(manoPos(k < 0.5 ? oscar : walter, k < 0.5 ? 1 : 0)).add(V3(0, 0.05, 0)); LLAVE.rotation.set(0, 0.3, 0.2); }
   // Q2: el lector de Maxi (la luz roja sobre la etiqueta)
   if (maxi.raiz.visible && pa === "Q2") {
     LECTOR.visible = true; const h = manoPos(maxi, 1), cj = V3(CAJA_BANCO.x - 0.1, BANCO.alto + CAJA_D.h, CAJA_BANCO.z);
-    LECTOR.scale.setScalar(1.7); LECTOR.position.copy(h).add(V3(0, 0.05, 0)); orientar(LECTOR, V3(0, 1, 0), cj.clone().sub(LECTOR.position).setY(0));
+    LECTOR.scale.setScalar(2.2); LECTOR.position.copy(h).add(V3(0, 0.05, 0)); orientar(LECTOR, V3(0, 1, 0), cj.clone().sub(LECTOR.position).setY(0));
     LECTOR.lookAt(cj); LECTOR.rotateY(0);
     if (en(tt, T.scan - 0.05, T.scan + 0.3)) { const a = LECTOR.localToWorld(V3(0, 0, 0.12)); const d = cj.clone().sub(a); HAZ_L.visible = true; HAZ_L.position.copy(a).addScaledVector(d, 0.5); HAZ_L.scale.set(1, d.length(), 1); HAZ_L.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); LINEA_L.visible = true; LINEA_L.position.copy(cj).add(V3(0, 0.004, 0)); LINEA_L.rotation.set(-Math.PI / 2, 0, 0.3); }
   }
@@ -162,7 +162,7 @@ function renderAt(tIn) {
     if (pa === "P1x") habla("o4", oscar, T.o4, { sobre: 140 });
     if (pa === "P1g") habla("o5", oscar, T.o5, { sobre: 120 });
     if (pa === "P2a") { habla("w6", walter, T.w6, { hasta: T.o7 - 0.05 }); habla("o7", oscar, T.o7, { sobre: 100 }); }
-    if (pa === "P2c") { habla("w8", walter, T.w8, { hasta: T.o9 - 0.05, dx: 200 }); habla("o9", oscar, T.o9, { sobre: 100, hasta: T.rot1 + 0.05 }); rot("p2", T.rot1, 1700, 99, 380); guia(0, T.rot1, 380, 1700 - ROT_.p2.userData.H / 2 - 6, V3(CARW.x + 0.2, 0.85, CARW.z + 1.3)); }   // (r1) el rótulo abajo a la izquierda, sobre el auto: no tapa la caja
+    if (pa === "P2c") { habla("w8", walter, T.w8, { hasta: T.o9 - 0.05, dx: 200 }); habla("o9", oscar, T.o9, { sobre: 100, hasta: fin("o9") + 0.1 }); rot("p2", T.rot1, 1700, 99, 380); guia(0, T.rot1, 380, 1700 - ROT_.p2.userData.H / 2 - 6, V3(CARW.x + 0.2, 0.85, CARW.z + 1.3)); }   // (r1) el rótulo abajo a la izquierda, sobre el auto: no tapa la caja · (r2) la burbuja de "Mañana." vive hasta el fin de la línea
     if (pa === "P3") habla("o10", oscar, T.o10, { dual: true, sobre: 130 });
     if (pa === "P3h") habla("h11", hugo, T.h11, { sobre: 130 });
     if (pa === "P3m") habla("m12", maxi, T.m12, { dual: true, sobre: 130 });
@@ -171,11 +171,11 @@ function renderAt(tIn) {
     if (pa === "Q1") habla("o15", oscar, T.o15, { dual: true, sobre: 120 });
     if (pa === "Q1t") { if (t < T.o15 + LEN.o15 + 0.05) techo(GL.o15, 1, null, 200); rot("q1", T.rotQ1, 1700); }
     if (pa === "Q1d") { habla("m16", maxi, T.m16, { hasta: T.o17 - 0.05, sobre: 120 }); habla("o17", oscar, T.o17, { dual: true, sobre: 120 }); }
-    if (pa === "Q2") habla("h18", hugo, T.h18, { sobre: 120 });
+    if (pa === "Q2") habla("h18", hugo, T.h18, { sobre: 190 });   // (r2) arriba de la cabeza
     if (pa === "Q2p") habla("w19", walter, T.w19, { sobre: 130 });
     if (pa === "Q3") rot("q3", T.rotQ3, 250);   // (r1) arriba: no tapa el renglón de Daniel
     if (pa === "Q4") habla("w21", walter, T.w21, { dual: true, sobre: 120 });
-    if (pa === "Q4d") { habla("o22", oscar, T.o22, { hasta: T.w23 - 0.05, sobre: 120 }); habla("w23", walter, T.w23, { sobre: 120, dx: 150 }); }
+    if (pa === "Q4d") { habla("o22", oscar, T.o22, { hasta: T.w23 - 0.05, sobre: 120 }); habla("w23", walter, T.w23, { sobre: 120, dx: 280 }); }
     if (pa === "Q4a") { rot("q4", T.rotQ4, 1560); guia(0, T.rotQ4, 540, 1560 - ROT_.q4.userData.H / 2 - 6, V3(CARW.x, 0.9, CARW.z + 0.8)); }
     if (pa === "Q4m") habla("m24", maxi, T.m24, { dual: true, sobre: 120 });
     if (pa === "Q4b") habla("o25", oscar, T.o25, { dual: true, sobre: 120 });
@@ -183,7 +183,7 @@ function renderAt(tIn) {
   renderer.render(scene, camera);
 }
 const fin = (k) => T[k] + LEN[k];
-const CAM_PORTADA = [0.2, 1.3, -0.1, 1.35, 1.05, -3.3, 50];   // jueves: Walter con la sombrilla en el portón y Óscar sentado en la caja con el mate
+const CAM_PORTADA = [0.6, 1.65, 0.6, 1.5, 0.95, -3.4, 48];   // (r2) Walter con la sombrilla arriba y Óscar entero sentado en la caja   // jueves: Walter con la sombrilla en el portón y Óscar sentado en la caja con el mate
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
 window.__tresDbg = (t) => { renderAt(t); const cab = (p) => p.raiz.visible ? enPantalla(p.cabeza.getWorldPosition(new THREE.Vector3())).map((v) => Math.round(v)) : null; return { plano: planoActual, cam: camera.position.toArray().map((v) => +v.toFixed(2)), avisos: AVISOS.slice(), oscar: cab(oscar), walter: cab(walter), maxi: cab(maxi), hugo: cab(hugo) }; };

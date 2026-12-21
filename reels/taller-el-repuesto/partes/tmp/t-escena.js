@@ -103,7 +103,7 @@ let planoActual = "P1";
 const CAM_GEN = [-0.45, 1.75, 2.4, 1.3, 0.95, -3.4, 50];          // el general desde adentro hacia el portón
 const CAM_O1 = [3.0, 1.45, -4.3, 1.45, 1.2, -1.85, 38];        // Óscar de pie con el mate
 const CAM_M1 = [1.7, 1.5, -0.6, 2.4, 1.2, -3.05, 40];       // Maxi al fondo
-const CAM_PA = [4.74, 1.45, -0.22, 1.85, 1.2, -2.4, 50];          // la pausa: Óscar y Maxi se miran
+const CAM_PA = [5.3, 1.55, -2.2, 1.95, 1.2, -2.45, 66];   // (r2) desde el costado: los dos enteros, se miran   // (r2) más atrás: los dos enteros   // (r2) más abierto y centrado: los dos enteros   // (r2) más abierto: los dos enteros          // la pausa: Óscar y Maxi se miran
 const CAM_O3 = [2.75, 0.98, 0.8, 1.62, 1.0, -2.3, 42];         // Óscar sentado en la caja (P3)
 const CAM_O3P = [2.75, 1.55, -3.35, 1.62, 0.95, -2.3, 50];       // primer plano: Óscar levanta la vista
 const CAM_M3 = [1.6, 1.0, -1.2, 2.4, 1.3, -3.05, 46];      // contraplano bajo: Maxi baja la vista
@@ -118,13 +118,13 @@ const CAM_P3W = [0.9, 1.45, -1.9, 1.05, 1.25, -4.55, 38];
 const CAM_P3R = [1.1, 1.5, -5.2, 1.5, 1.28, -2.6, 46];
 const CAM_Q4 = [1.2, 1.55, 2.9, 1.3, 1.2, -1.6, 54];
 const CAM_Q1D = [1.6, 1.45, 1.3, 1.55, 1.3, -1.9, 46];           // plano a dos en la tablet
-const CAM_Q2 = [3.15, 2.05, 0.15, 3.1, 1.05, -2.6, 44];           // Hugo apoya la caja en el banco
+const CAM_Q2 = [3.15, 1.7, -0.6, 3.15, 1.35, -2.7, 46];   // (r2) el mostrador al tercio de abajo, el lector a la vista   // (r2) el mostrador abajo, Hugo y la caja arriba   // (r2) el mostrador abajo, Hugo y la caja arriba   // (r2) más cerrado: el mostrador al tercio de abajo           // Hugo apoya la caja en el banco
 const CAM_Q2P = [OFX + 0.25, 1.35, 2.4, OFX, 1.05, -0.6, 42];      // Walter en su escritorio
 const CAM_Q4D = [1.3, 1.55, 2.7, 1.2, 1.5, -1.1, 56];         // la llave
 const CAM_Q4M = [1.5, 1.4, 1.5, 1.0, 1.1, -2.0, 44];        // Maxi con la caja aplastada
 const CAM_Q4B = [2.3, 1.35, 1.2, 1.62, 1.3, -2.3, 44];         // Óscar se sienta en el banquito
 const CAM_C = [1.75, 1.18, 0.35, 1.62, 1.0, -2.3, 42];          // Óscar a cámara (cierre)
-const CAM_SK = [[T.p3s, ...CAM_OS], [T.p3s + 0.55, ...CAM_K0], [T.p3s + 0.95, ...CAM_K1], [T.p3w, ...push(CAM_K1, 0.04)]];
+const CAM_SK = [[T.p3s, ...CAM_OS], [T.p3s + 0.25, ...CAM_OS], [T.p3s + 0.85, ...CAM_K0], [T.p3s + 1.2, ...CAM_K1], [T.p3w, ...push(CAM_K1, 0.04)]];
 const PLANOS = [
   // ---- parte 1 ----
   ["P1", 0, [[0, ...CAM_GEN], [T.p1o, ...push(CAM_GEN, 0.1)]]],

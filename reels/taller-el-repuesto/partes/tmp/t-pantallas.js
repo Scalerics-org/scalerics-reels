@@ -35,7 +35,7 @@ function dibujarChatHugo() {
   x.fillStyle = "#ffffff"; rr(x, 70, 340, w - 96, 190, 34);
   x.fillStyle = "#16243d"; x.beginPath(); x.arc(150, 425, 48, 0, 7); x.fill(); x.fillStyle = "#efeee5"; x.beginPath(); x.moveTo(135, 400); x.lineTo(135, 450); x.lineTo(176, 425); x.closePath(); x.fill();
   x.fillStyle = "#5d6b80"; semilla = 42; for (let i = 0; i < 17; i++) { const hh = 14 + az() * 54; x.fillRect(222 + i * 18, 425 - hh / 2, 9, hh); }
-  x.fillStyle = "#0b1220"; x.font = F(900, 46); x.textAlign = "left"; x.fillText("0:42", 222, 498); x.fillStyle = "#5d6b80"; x.font = F(700, 34); x.textAlign = "right"; x.fillText("9:12", w - 48, 498);
+  x.fillStyle = "#0b1220"; x.font = F(900, 46); x.textAlign = "left"; x.fillText("0:42", 222, 498); x.fillStyle = "#5d6b80"; x.font = F(700, 34); x.textAlign = "right"; x.fillText("17:02", w - 48, 498);   // (r2) el mismo pedido que la parte 2
   // y nada más: el resto del chat vacío; abajo, el aviso en rojo apagado
   x.textAlign = "center"; x.fillStyle = "#c7655b"; x.font = F(900, 50); x.fillText("Sin respuesta", w / 2, 640);
   x.fillStyle = "#ffffff"; rr(x, 24, 1100, w - 48, 76, 38); x.fillStyle = "#b4b2a3"; x.font = F(700, 34); x.textAlign = "left"; x.fillText("Mensaje", 60, 1138);
@@ -91,6 +91,9 @@ function dibujarOrden(estado, p = -1) {
   if (estado < 2) {
     x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 40, 450, w - 80, 170, 85); x.fillStyle = "#0b1220"; x.font = F(900, 66); x.textAlign = "center"; x.fillText("Pedir al proveedor", w / 2 - 40, 536); x.textAlign = "left";
     pulso(x, w - 100, 535, p, 1.1);
+    // (r2) el resto de la orden (la pantalla no queda lisa antes de la tarjeta)
+    const gris = (y, a, b) => { x.fillStyle = "#ffffff"; rr(x, 26, y, w - 52, 130, 26); x.fillStyle = "#1f3254"; x.font = F(800, 54); x.textAlign = "left"; x.fillText(a, 60, y + 66); x.textAlign = "right"; x.fillStyle = "#5d6b80"; x.font = F(800, 50); x.fillText(b, w - 60, y + 66); x.textAlign = "left"; };
+    gris(670, "Líquido refrigerante", "en stock"); gris(830, "Mano de obra", "2 h"); gris(990, "Mangueras", "revisar");
   } else {
     const s = 0.9 + 0.1 * bk(Math.min(1, estado - 1));
     x.fillStyle = "#16243d"; rr(x, 26, 440, w - 52, 520, 34);
@@ -142,7 +145,7 @@ function dibujarPanel(estado, pulsa = 0, p = -1) {
   x.fillStyle = "#5d6b80"; x.font = F(800, 52); x.fillText("Prometido: lun 14/12", 54, y + 184);
   x.font = F(900, 50); tw = x.measureText("Atrasado 1 día").width + 60; x.fillStyle = "#c7655b"; rr(x, 54, y + 222, tw, 84, 42); x.fillStyle = "#ffffff"; x.fillText("Atrasado 1 día", 84, y + 266);
   if (estado < 2) { x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 54, y + 330, w - 156, 110, 55); x.fillStyle = "#0b1220"; x.font = F(900, 56); x.textAlign = "center"; x.fillText("Avisar a Sergio", w / 2 - 24, y + 386); x.textAlign = "left"; pulso(x, w - 170, y + 385, p, 1.3); }
-  else { x.fillStyle = "#16243d"; rr(x, 54, y + 330, w - 156, 110, 30); x.fillStyle = "#5ce611"; x.font = F(900, 56); x.fillText("Avisado", 92, y + 386); tick(x, 92 + x.measureText("Avisado").width + 50, y + 384, 30); x.fillStyle = "#efeee5"; x.font = F(700, 40); x.fillText("11:14", w - 250, y + 388); }
+  else { x.fillStyle = "#16243d"; rr(x, 54, y + 330, w - 156, 110, 30); x.fillStyle = "#5ce611"; x.font = F(900, 56); x.fillText("Avisado", 92, y + 386); tick(x, 92 + x.measureText("Avisado").width + 50, y + 384, 30); x.fillStyle = "#efeee5"; x.font = F(800, 56); x.fillText("11:14", w - 290, y + 388); }   // (r2) ≥ 36 px
   // Daniel: en camino (crema)
   y = 972;
   x.fillStyle = "#ffffff"; rr(x, 24, y, w - 48, 250, 28);

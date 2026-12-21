@@ -60,7 +60,7 @@ T.p1m = r2(fin("o2") + 0.05); T.m3 = r2(T.p1m + 0.05);
 T.p1x = r2(fin("m3") + 0.05); T.o4 = r2(T.p1x + 0.05);
 T.p1p = r2(fin("o4") + 0.05);
 T.p1c = r2(T.p1p + 0.4);
-T.p1g = r2(T.p1c + 0.7); T.o5 = r2(T.p1g + 0.08); T.pulgar = r2(fin("o5") - 0.35);
+T.p1g = r2(T.p1c + 0.65); T.o5 = r2(T.p1g + 0.08); T.pulgar = r2(fin("o5") - 0.35);
 // P2 · el montaje, el mismo general: martes (Walter con la mochila; Óscar ya sentado en la caja, con el mate) · jueves
 // (Walter con lentes de sol, sombrilla al hombro y heladerita) · rótulo rojo con guía al auto
 T.p2a = r2(fin("o5") + 0.04); T.w6 = r2(T.p2a + 0.12); T.o7 = r2(fin("w6") + 0.1); // (r1) corta sobre el pulgar
@@ -75,8 +75,8 @@ T.p3h = r2(fin("o10") + 0.05); T.h11 = r2(T.p3h + 0.08);
 T.p3p = r2(fin("h11") + 0.06);
 T.p3m = r2(T.p3p + 0.45); T.m12 = r2(T.p3m + 0.4);   // (r1) la pausa: 0,91 s sin voz (≥ 0,8)
 T.p3s = r2(fin("m12") + 0.05);
-T.p3k = r2(T.p3s + 0.45);   // (r1) el push-in arranca mientras Óscar se para
-T.p3w = r2(T.p3k + 1.4); T.w6b = r2(T.p3w + 0.1);
+T.p3k = r2(T.p3s + 0.7);   // (r2) se para entero en cuadro (0,7 s) mientras la cámara ya sube a la tapa
+T.p3w = r2(T.p3k + 1.2); T.w6b = r2(T.p3w + 0.1);
 T.p3r = r2(fin("w6b") + 0.05); T.o13 = r2(T.p3r + 0.08);   // (r1) contraplano desde el portón: Óscar tapa la caja
 T.sting = r2(fin("o13") - 0.08);   // (r1) el stinger sobre "Recién." (sin el plano de Maxi a cámara)
 const P1 = r2(fin("o13") + 0.25);
@@ -86,7 +86,7 @@ const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.1));
 // tablet: la orden 1.652, [Pedir al proveedor] → "Pedido a: Hugo Repuestos · Pidió: Óscar · Llega: mar 15/12" ·
 // "Esperando repuesto" · Q1d plano a dos: "¿Quién lo pidió?" / "Yo. Dice acá." (señala la tablet con el mate)
 T.q1 = P2; T.o15 = r2(P2 + 0.15);
-T.q1t = r2(fin("o15") - 0.55); T.pide = r2(T.q1t + 0.42); T.tarjeta = r2(T.pide + 0.25); T.espera = r2(T.tarjeta + 0.45); T.rotQ1 = r2(T.tarjeta + 0.3);
+T.q1t = r2(fin("o15") - 0.55); T.pide = r2(T.q1t + 0.12); T.tarjeta = r2(T.pide + 0.25); T.espera = r2(T.tarjeta + 0.45); T.rotQ1 = r2(T.tarjeta + 0.3);   // (r2) el toque con "Pedido."
 T.q1d = r2(T.q1t + 1.6); T.m16 = r2(T.q1d + 0.08); T.o17 = r2(fin("m16") + 0.1);
 // Q2 · martes 11:10: Hugo apoya la caja en el banco: "Óscar, el radiador." · Maxi le pasa el lector (pip) · Q2t inserto de
 // la tablet: "Recibido ✓", "Avisado: Maxi ✓ · Walter ✓" · Q2w la oficina de Walter: el celular en el escritorio se prende,
@@ -109,7 +109,7 @@ T.q4b = r2(fin("m24") + 0.05); T.o25 = r2(T.q4b + 0.12); T.sienta = r2(T.o25 + C
 // C · Óscar a cámara, sentado en el banquito: "Comentá LLEGÓ…" (cierre de ~3,2 s)
 T.c = r2(fin("o25") + 0.15); T.o26 = r2(T.c + 0.05);
 T.palabra = r2(T.o26 + Math.max(0.3, palT("o26", /LLEG/i, 0.38) - 0.05));
-const DUR = Math.ceil((Math.ceil((T.c + Math.min(3.0, LEN.o26 + 0.13)) * 30) / 30) * 1e4) / 1e4;   // (r1) cierre ≤ 3,0 s
+const DUR = Math.ceil((Math.ceil((T.c + Math.min(2.97, LEN.o26 + 0.13)) * 30) / 30) * 1e4) / 1e4;   // (r1) cierre ≤ 3,0 s
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.6));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -345,8 +345,9 @@ s("sfx/glitch-1.mp3", T.rot1 + 0.05, 0, { desde: 0.2, techo: -44, dur: 0.22, fin
 // P3 · viernes: la llamada (tono), Hugo, la pausa en seco, el remate, Óscar se para (cartón), el push-in, "¿Llegó?"
 whoosh(T.p3 - 0.04, -45); tono(T.p3 + 0.02, -42);
 voz("o10", T.o10);
-whoosh(T.p3h - 0.04, -48); voz("h11", T.h11);
+whoosh(T.p3h - 0.04, -48); voz("h11", T.h11, 0);   // (r2) +1 dB
 voz("m12", T.m12, 0.5);
+s("sfx/calle-tramo.wav", T.m12, 0, { loop: true, desde: 6.0, dur: r2(T.p3s - T.m12 + 0.1), fi: 0.15, fin: 0.1, techo: -58, lp: 1200, sinHueco: true });   // (r2) room tone bajo "Jefe… │ está sentado arriba." (el hueco no queda en silencio digital)
 s("sfx/bsb-caja.wav", T.p3s + 0.1, 0, { desde: 0.0, dur: 0.6, fin: 0.2, techo: -40 });   // el cartón cruje cuando se para
 s("sfx/whoosh.mp3", T.p3k - 0.08, 0, { techo: -42 });                                     // el push-in a la caja
 s("sfx/glitch-1.mp3", T.p3k + 0.3, 0, { desde: 0.2, techo: -44, dur: 0.2, fin: 0.06 });
@@ -362,13 +363,13 @@ s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3
 for (const d of [0.1, r2(palT("nar", /^con$/i, 0.56) + 0.04), MAS + 0.02, MAS + 0.2]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
-s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(T.c - P2 + 0.05), fi: 0.4, fin: 0.1, techo: -38 });
+s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 0.8, dur: r2(T.c - P2 + 0.05), fi: 0.4, fin: 0.1, techo: -38 });
 s("bgm/pizzicato-lleno.wav", T.c - 0.05, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.05), fi: 0.1, fin: 0.6, techo: -38 });
 calle(P2, T.q2w, -50); calle(T.q3, DUR, -50);
 // Q1 · la tablet: el toque en [Pedir al proveedor], la tarjeta, "Esperando repuesto"
 voz("o15", T.o15, 0.5);   // (r1) +1,5 dB
 whoosh(T.q1t - 0.04, -46); toque(T.pide - 0.02, -40); pop(T.tarjeta, -45); ding(T.espera, -44); pop(T.rotQ1, -46);
-whoosh(T.q1d - 0.04, -52); voz("m16", T.m16, -2.5); voz("o17", T.o17);   // (r1) m16 -3: era la más fuerte del reel
+whoosh(T.q1d - 0.04, -52); voz("m16", T.m16, -3.5); voz("o17", T.o17);   // (r1) m16 -3: era la más fuerte del reel
 // Q2 · Hugo apoya la caja, el lector (pip), la tablet (ding, ✓ ✓), la oficina de Walter (notificación), "¡Llegó!"
 whoosh(T.q2 - 0.04, -46); pasos(T.q2 + 0.02, T.apoya - 0.1, -46, 0.26);
 s("sfx/bsb-caja.wav", T.apoya, 0, { desde: 0.0, dur: 0.5, fin: 0.15, techo: -41 });
@@ -404,7 +405,7 @@ voz("o26", T.o26, 0.5);   // (r1) +1,5 dB
 pop(T.palabra + 0.02, -40);
 pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja (y de la segunda mitad de las líneas en dos tiempos)
-for (const t of [T.w1, T.o2, T.m3, T.o4, T.o5, T.w6, T.o7, T.w8, T.o9, T.o10, T.h11, T.m12, T.w6b, T.o13, T.o13 + CORTE.o13, T.o15, T.o17, T.o17 + CORTE.o17, T.h18, T.w19, T.w21, T.o22, T.w23, T.m24, T.o25, T.o25 + CORTE.o25]) pop(t - 0.04, -43);
+for (const t of [T.w1, T.o2, T.m3, T.o4, T.o5, T.w6, T.o7, T.w8, T.o9, T.o10, T.h11, T.w6b, T.o13, T.o13 + CORTE.o13, T.o15, T.o17, T.o17 + CORTE.o17, T.h18, T.w19, T.w21, T.o22, T.w23, T.m24, T.o25, T.o25 + CORTE.o25]) pop(t - 0.04, -43);
 // duck de la cama (~-7 dB) mientras habla alguien
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a < 0.4 ? -1 : a, b, 0.6])]; }
 // en los tramos SIN voz la cama baja (HUECO_K): los huecos quedan ≤ -31 LUFS con los efectos adelante
