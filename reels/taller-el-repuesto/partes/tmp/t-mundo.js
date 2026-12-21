@@ -30,7 +30,7 @@ const RAD_PUESTO = new THREE.Group();   // el radiador nuevo (parte 2, Q4: el au
   RAD_PUESTO.add(caja(W - 0.34, 0.03, 0.1, M.navy3, 0, 0.795, L / 2 - 0.15, 0.008));
   // el papel "ESPERA RADIADOR" pegado en el parabrisas (adentro, de cara a la cámara)
   const papT = lienzo(512, 300, (x, w, h) => { x.fillStyle = "#fbf8ec"; x.fillRect(0, 0, w, h); x.fillStyle = "#c7655b"; x.fillRect(0, 0, w, 26); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "ESPERA", 900, 104, w - 50); x.fillText("ESPERA", w / 2, 108); ajustar(x, "RADIADOR", 900, 96, w - 40); x.fillText("RADIADOR", w / 2, 216); });
-  const pap = plano(0.4, 0.234, papT, 0.22, 0.02, 0.022); pap.castShadow = false; ud.para.add(pap); SIN_RAD.userData.papel = pap;
+  const pap = plano(0.56, 0.33, papT, 0.2, 0.03, 0.022); pap.castShadow = false; ud.para.add(pap); SIN_RAD.userData.papel = pap;   // (r1) más grande
 }
 // ---- la caja del radiador: chata, ancha y larga (0,8 × 0,24 × 0,55 m), cartón kraft con cinta; arriba la etiqueta
 // "RADIADOR · MECÁNICA ÓSCAR" y el remito de Hugo pegado; el círculo del mate (parte 1) ----
@@ -164,7 +164,7 @@ const MOSTR = { x: HX, z: 0.5, alto: 1.0 };
   const arriba = mesh(new THREE.BoxGeometry(8, 2.6, 0.12), M.pared, HX, 2.5, -1.4); arriba.castShadow = false; HUGOS.add(arriba);
   HUGOS.add(caja(8, 0.05, 0.14, M.g, HX, 1.2, -1.38, 0.01));
   const carT = lienzo(1024, 220, (x, w, h) => { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 22, w, 22); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "HUGO REPUESTOS", 900, 130, w - 70); x.fillText("HUGO REPUESTOS", w / 2, h / 2 - 8); });
-  HUGOS.add(plano(2.3, 0.5, carT, HX, 2.55, -1.33));
+  HUGOS.add(plano(2.0, 0.43, carT, HX, 2.28, -1.33));   // (r1) más bajo: entra en cuadro
   // la estantería con cajas crema (etiquetas del atlas)
   for (const y of [0.95, 1.45, 1.95]) HUGOS.add(caja(3.2, 0.035, 0.42, M.navy3, HX, y, -1.1, 0.006));
   semilla = 77; let k = 5;
@@ -189,8 +189,8 @@ const MESA = { x: OFX, z: 0, y: 0.72 };
   const pared = (w, x, z, ry) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; OF.add(g); const b = mesh(new THREE.BoxGeometry(w, 1.1, 0.12), M.navy3, 0, 0.55, 0); b.castShadow = false; g.add(b); const c = mesh(new THREE.BoxGeometry(w, 2.4, 0.12), M.pared, 0, 2.3, 0); c.castShadow = false; g.add(c); g.add(caja(w, 0.05, 0.14, M.g, 0, 1.1, 0, 0.01)); };
   pared(9, OFX, -2.0, 0); pared(9, OFX - 3.2, 0, Math.PI / 2); pared(9, OFX + 3.2, 0, -Math.PI / 2); pared(9, OFX, 4.0, Math.PI);
   const grafT = lienzo(800, 450, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.font = F(800, 44); x.textBaseline = "middle"; x.fillText("Ventas · trimestre", 40, 56); const hs = [120, 170, 150, 230, 260, 300]; hs.forEach((v, i) => { x.fillStyle = i === 5 ? "#5ce611" : "#2c4268"; x.fillRect(70 + i * 115, 410 - v, 80, v); }); x.fillStyle = "#b4b2a3"; x.fillRect(50, 412, w - 100, 4); });
-  OF.add(caja(1.62, 0.94, 0.05, M.navy, OFX - 0.9, 1.75, -1.9, 0.02));
-  OF.add(plano(1.54, 0.866, grafT, OFX - 0.9, 1.75, -1.87, true));
+  OF.add(caja(1.62, 0.94, 0.05, M.navy, OFX - 2.0, 1.75, -1.9, 0.02));
+  OF.add(plano(1.54, 0.866, grafT, OFX - 2.0, 1.75, -1.87, true));   // (r1) fuera del cuadro de Walter
   OF.add(caja(1.6, 0.05, 0.8, mat(0xd9b98a, 0.65), MESA.x, MESA.y, MESA.z, 0.02));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) OF.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, MESA.y, 10), M.navy3, MESA.x + sx * 0.72, MESA.y / 2, MESA.z + sz * 0.32));
   const taza = new THREE.Group(); taza.position.set(OFX - 0.45, MESA.y + 0.025, -0.1); OF.add(taza);

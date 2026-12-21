@@ -62,11 +62,11 @@ function dibujarLlamaH() {
   x.fillStyle = "#c7655b"; x.beginPath(); x.arc(w / 2, 1000, 70, 0, 7); x.fill(); x.textAlign = "left"; pantHT.needsUpdate = true;
 }
 // ---- Q2w · el celular de Walter: el aviso del taller (chat genérico de "Mecánica Óscar") ----
-function dibujarAvisoW(u) {
+function dibujarAvisoW(u, t = 0) {
   // u: 0 apagado (pantalla navy con la hora), 1 el mensaje
   const k = `aw|${u > 0 ? 1 : 0}`; if (yaDib(pantWT, k)) return;
   const { x } = pantWT.userData, w = 600;
-  if (u <= 0) { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, 1200); x.fillStyle = "#2c4268"; x.font = F(800, 120); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("11:11", w / 2, 380); x.textAlign = "left"; pantWT.needsUpdate = true; return; }
+  if (u <= 0) { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, 1200); x.fillStyle = "#efeee5"; x.font = F(800, 120); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("11:11", w / 2, 380); x.textAlign = "left"; pantWT.needsUpdate = true; return; }
   chatCab(x, w, "11:11", "Mecánica Óscar", "MÓ");
   x.fillStyle = "#ffffff"; rr(x, 22, 230, w - 60, 600, 34);
   x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = "#0b1220";
@@ -87,16 +87,16 @@ function dibujarOrden(estado, p = -1) {
   cabecera(x, w, 200, "Orden 1.652", "SBC 4127 · Walter");
   x.fillStyle = "#ffffff"; rr(x, 26, 236, w - 52, 170, 28);
   x.fillStyle = "#0b1220"; x.font = F(900, 70); x.textBaseline = "middle"; x.textAlign = "left"; x.fillText("Radiador", 60, 322);
-  x.textAlign = "right"; x.font = F(900, 46); x.fillStyle = estado >= 2 ? "#3fa60a" : "#c7655b"; x.fillText(estado >= 2 ? "Pedido" : "Falta", w - 60, 322); x.textAlign = "left";
+  x.textAlign = "right"; x.font = F(900, 60); x.fillStyle = estado >= 2 ? "#3fa60a" : "#c7655b"; x.fillText(estado >= 2 ? "Pedido" : "Falta", w - 60, 322); x.textAlign = "left";
   if (estado < 2) {
-    x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 40, 450, w - 80, 170, 85); x.fillStyle = "#0b1220"; x.font = F(900, 70); x.textAlign = "center"; x.fillText("Pedir al proveedor", w / 2, 536); x.textAlign = "left";
-    pulso(x, w - 95, 535, p, 1.3);
+    x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 40, 450, w - 80, 170, 85); x.fillStyle = "#0b1220"; x.font = F(900, 66); x.textAlign = "center"; x.fillText("Pedir al proveedor", w / 2 - 40, 536); x.textAlign = "left";
+    pulso(x, w - 100, 535, p, 1.1);
   } else {
     const s = 0.9 + 0.1 * bk(Math.min(1, estado - 1));
     x.fillStyle = "#16243d"; rr(x, 26, 440, w - 52, 520, 34);
-    const fila = (y, a, b, ca = "#b4b2a3", cb = "#efeee5", pb = 62) => { x.textAlign = "left"; x.fillStyle = ca; x.font = F(700, 46); x.fillText(a, 66, y); x.fillStyle = cb; x.font = F(900, pb); x.fillText(b, 66, y + 64); };
+    const fila = (y, a, b, ca = "#b4b2a3", cb = "#efeee5", pb = 62) => { x.textAlign = "left"; x.fillStyle = ca; x.font = F(800, 56); x.fillText(a, 66, y - 4); x.fillStyle = cb; x.font = F(900, pb); x.fillText(b, 66, y + 66); };   // (r1) rotulitos ≥ 36 px en pantalla
     fila(510, "Pedido a:", "Hugo Repuestos");
-    fila(660, "Pidió:", "Óscar · lun 14/12 · 8:32", "#b4b2a3", "#5ce611", 56);
+    fila(660, "Pidió:", "Óscar · vie 11/12 · 17:02", "#b4b2a3", "#5ce611", 54);
     fila(810, "Llega:", "mar 15/12");
   }
   if (estado >= 3) { x.fillStyle = "#e2dfcf"; rr(x, 26, 1000, w - 52, 150, 75); x.fillStyle = "#0b1220"; x.font = F(900, 62); x.textAlign = "center"; x.fillText("Esperando repuesto", w / 2, 1076); x.textAlign = "left"; }
@@ -115,10 +115,10 @@ function dibujarRecibido(u, n) {
   x.font = F(800, 60); x.fillText("Radiador", 66, 460); x.font = F(700, 50); x.fillStyle = "#1f3254"; x.fillText("mar 15/12 · 11:10", 66, 540);
   x.restore();
   x.fillStyle = "#ffffff"; rr(x, 26, 650, w - 52, 520, 34);
-  x.fillStyle = "#1f3254"; x.font = F(800, 56); x.textAlign = "left"; x.fillText("Avisado por WhatsApp:", 66, 730);
+  x.fillStyle = "#1f3254"; x.font = F(800, 60); x.textAlign = "left"; x.fillText("Avisado por WhatsApp:", 66, 730);
   [["Maxi", "mecánico"], ["Walter", "cliente"]].forEach(([a, b], i) => {
     const y = 860 + i * 170;
-    x.fillStyle = "#0b1220"; x.font = F(900, 74); x.fillText(a, 66, y); x.fillStyle = "#5d6b80"; x.font = F(700, 46); x.fillText(b, 66 + 74 * a.length * 0.66 + 30, y + 6);
+    x.fillStyle = "#0b1220"; x.font = F(900, 74); x.fillText(a, 66, y); x.fillStyle = "#5d6b80"; x.font = F(800, 54); x.fillText(b, 66 + 74 * a.length * 0.66 + 30, y + 6);
     if (i < n) tick(x, w - 130, y, 48); else { x.strokeStyle = "#c9ccd2"; x.lineWidth = 8; x.beginPath(); x.arc(w - 130, y, 44, 0, 7); x.stroke(); }
   });
   pantBancoT.needsUpdate = true;
@@ -139,7 +139,7 @@ function dibujarPanel(estado, pulsa = 0, p = -1) {
   y = 476;
   x.fillStyle = "#ffffff"; rr(x, 24, y, w - 48, 470, 28); x.strokeStyle = "#c7655b"; x.lineWidth = 8 + 4 * pulsa; x.beginPath(); x.roundRect(24, y, w - 48, 470, 28); x.stroke();
   x.fillStyle = "#0b1220"; x.font = F(900, 56); x.fillText("SAF 7713 · Sergio", 54, y + 56); x.fillStyle = "#1f3254"; x.font = F(700, 48); x.fillText("Kit de embrague", 54, y + 120);
-  x.fillStyle = "#5d6b80"; x.font = F(700, 42); x.fillText("Prometido: lun 14/12", 54, y + 182);
+  x.fillStyle = "#5d6b80"; x.font = F(800, 52); x.fillText("Prometido: lun 14/12", 54, y + 184);
   x.font = F(900, 50); tw = x.measureText("Atrasado 1 día").width + 60; x.fillStyle = "#c7655b"; rr(x, 54, y + 222, tw, 84, 42); x.fillStyle = "#ffffff"; x.fillText("Atrasado 1 día", 84, y + 266);
   if (estado < 2) { x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 54, y + 330, w - 156, 110, 55); x.fillStyle = "#0b1220"; x.font = F(900, 56); x.textAlign = "center"; x.fillText("Avisar a Sergio", w / 2 - 24, y + 386); x.textAlign = "left"; pulso(x, w - 170, y + 385, p, 1.3); }
   else { x.fillStyle = "#16243d"; rr(x, 54, y + 330, w - 156, 110, 30); x.fillStyle = "#5ce611"; x.font = F(900, 56); x.fillText("Avisado", 92, y + 386); tick(x, 92 + x.measureText("Avisado").width + 50, y + 384, 30); x.fillStyle = "#efeee5"; x.font = F(700, 40); x.fillText("11:14", w - 250, y + 388); }

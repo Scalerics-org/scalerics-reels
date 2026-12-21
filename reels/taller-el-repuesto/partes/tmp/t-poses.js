@@ -7,6 +7,7 @@ const MATE_D = [-0.24, 0.14, 0.3], CODO_MATE_D = [-0.9, -0.6, -0.1];    // el ma
 const MATE_I = [0.22, 0.16, 0.3], CODO_MATE_I = [0.9, -0.6, -0.1];
 const Y_CAJA = CAJA_D.h + 0.035 - 0.56 * (ELENCO.oscar.alto ?? 1);      // sentado en la caja: la cadera apenas arriba de la tapa
 const Y_BANQ = BANQ_ALTO + 0.02 - 0.56 * (ELENCO.oscar.alto ?? 1);
+const OSC_DE = { x: 1.6, z: -2.95 };   // (r1) Óscar de pie detrás de la caja (entre la caja y el portón)
 const P1_O = ["P1", "P1o", "P1m", "P1x", "P1p", "P1g"];
 const SENT = ["P2a", "P2c", "P3", "P3h", "P3p", "P3m"];
 function poseOscar(t, pa) {
@@ -55,11 +56,10 @@ function poseOscar(t, pa) {
         pr.manoI = [0.3, 0.3, 0.28];
       }
       if (pa === "P3s") {
-        // se para despacio, hacia adelante y a la izquierda (deja la caja a la vista)
-        const u = eio(sg(t, T.p3s + 0.05, T.p3s + 0.62));
-        pr.sentado = 1 - u; pr.y = lerp(Y_CAJA, 0, u); pr.inclina = 0.3 * Math.sin(Math.PI * u);
-        pr.x = lerp(CAJA_POS.x, 0.85, u); pr.z = lerp(CAJA_POS.z, -1.55, u);
-        pr.giro = lerp(pr.giro, giroA(0.85, -1.55, CAJA_POS.x, CAJA_POS.z) + 0.6, u);
+        // (r1) se para despacio en cuadro y da un paso atrás: queda de pie detrás de la caja (la caja a la vista)
+        const u = eio(sg(t, T.p3s + 0.02, T.p3s + 0.5)), v = eio(sg(t, T.p3s + 0.3, T.p3s + 0.75));
+        pr.sentado = 1 - u; pr.y = lerp(Y_CAJA, 0, u); pr.inclina = 0.25 * Math.sin(Math.PI * u);
+        pr.x = lerp(CAJA_POS.x, OSC_DE.x, v); pr.z = lerp(CAJA_POS.z, OSC_DE.z, v); pr.paso = Math.sin(Math.PI * v) * 0.6;
         pr.cabeza = { giro: -0.2, asiente: 0.5, ladea: 0.04 }; pr.ojos = { ...pr.ojos, y: -0.8 };
         pr.manoI = [0.28, 0.0, 0.18];
       }
@@ -67,13 +67,14 @@ function poseOscar(t, pa) {
     SPK(pr, [T.o7, "o7", 0.55], [T.o9, "o9", 0.4], [T.o10, "o10", 0.6]);
     return pr;
   }
-  if (pa === "P3k" || pa === "P3w") {
-    // de pie; en "¿Llegó?" da el paso y se pone entre la caja y el portón (la tapa), sonrisa forzada con una ceja arriba
-    const u = pa === "P3w" ? eio(sg(t, T.w6b + 0.05, T.o13 - 0.05)) : 0;
-    const x = lerp(0.85, 1.45, u), z = lerp(-1.55, -3.0, u);
-    const pr = BASE(x, z, 0, t); pr.paso = Math.sin(Math.PI * u) * 0.8;
-    pr.giro = pa === "P3k" ? giroA(0.85, -1.55, CAJA_POS.x, CAJA_POS.z) + 0.6 : cheat(x, z, WAL_P.x, WAL_P.z, CAM_GEN, 0.8);
-    if (pa === "P3k") { pr.cabeza = { giro: -0.2, asiente: 0.5, ladea: 0.04 }; Object.assign(pr, { ...CARA.sorpresa }); }
+  if (pa === "P3k" || pa === "P3w" || pa === "P3r") {
+    // (r1) de pie detrás de la caja (entre la caja y Walter); en "Recién" se corre un paso y la tapa con el cuerpo, sonrisa
+    // forzada con una ceja arriba
+    const u = pa === "P3r" ? eio(sg(t, T.p3r, T.o13 + 0.2)) : 0;
+    const x = lerp(OSC_DE.x, 1.5, u), z = lerp(OSC_DE.z, -2.85, u);
+    const pr = BASE(x, z, 0, t); pr.paso = Math.sin(Math.PI * u) * 0.5;
+    pr.giro = pa === "P3k" ? giroA(x, z, CAJA_POS.x, CAJA_POS.z) : giroA(x, z, WAL_P.x, WAL_P.z) + 0.15;
+    if (pa === "P3k") { pr.cabeza = { giro: 0, asiente: 0.55, ladea: 0.04 }; Object.assign(pr, { ...CARA.sorpresa }); }
     else {
       Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(WAL_P.x, 1.3, WAL_P.z), 1.2, 0.9));
       Object.assign(pr, { ...CARA.sonrisa, ojos: { ...pr.ojos, abiertos: 0.9, feliz: 0.25 }, cejas: { alto: 0.55, ang: 0.0, asim: 0.85 }, boca: { sonrisa: 0.75, abierta: 0, ancho: 1.12 } });
@@ -86,7 +87,7 @@ function poseOscar(t, pa) {
     // en la tablet del atril (la derecha toca la pantalla); en Q1d se da vuelta hacia Maxi y señala la tablet con el mate
     const pr = BASE(OSC_T.x, OSC_T.z, 0, t);
     const tab = V3(tabletBanco.position.x, 1.05, tabletBanco.position.z);
-    pr.giro = cheat(OSC_T.x, OSC_T.z, tab.x, tab.z, pa === "Q1d" ? CAM_Q1D : pa === "Q1" ? CAM_Q1D : CAM_GEN, pa === "Q1" ? 0.75 : 0.45);
+    pr.giro = cheat(OSC_T.x, OSC_T.z, tab.x, tab.z, pa === "Q1d" ? CAM_Q1D : pa === "Q1" ? CAM_Q1 : CAM_GEN, pa === "Q1" ? 0.15 : 0.45);
     Object.assign(pr, mirar(pr.x, pr.z, pr.giro, tab, 1.2, pa === "Q1" ? 0.45 : 0.6));
     Object.assign(pr, { ...CARA.sonrisa, ojos: { ...pr.ojos, abiertos: 0.95, feliz: 0.3 }, cejas: { alto: 0.3, ang: 0.05 }, boca: { sonrisa: 0.45, abierta: 0, ancho: 1.0 } });
     pr.manoI = MATE_I; pr.codoI = CODO_MATE_I;
@@ -121,7 +122,7 @@ function poseOscar(t, pa) {
     pr.z = lerp(CAJA_POS.z + 0.22, CAJA_POS.z + 0.02, u);
     const cam = pa === "C" ? CAM_C : CAM_Q4B;
     pr.giro = pa === "C" ? giroA(pr.x, pr.z, cam[0], cam[2]) - 0.05 : cheat(pr.x, pr.z, MAX_Q.x, MAX_Q.z, cam, 0.7);
-    Object.assign(pr, mirar(pr.x, pr.z, pr.giro, pa === "C" ? V3(cam[0], cam[1], cam[2]) : V3(1.1, 1.3, -1.6), lerp(1.2, 0.95, u), 0.9));
+    Object.assign(pr, mirar(pr.x, pr.z, pr.giro, pa === "C" ? V3(cam[0], cam[1], cam[2]) : V3(0.8, 1.05, -1.4), lerp(1.2, 0.95, u), 0.9));   // (r1) mira a Maxi, no al techo
     Object.assign(pr, { ...CARA.sonrisa, ojos: { ...pr.ojos, abiertos: 0.95, feliz: 0.4 }, cejas: { alto: 0.4, ang: 0.05 }, boca: { sonrisa: 0.7, abierta: 0, ancho: 1.06 } });
     if (pa === "Q4b" && t < T.sienta) Object.assign(pr, { cejas: { alto: 0.5, ang: -0.1, asim: 0.3 }, boca: { sonrisa: 0.4, abierta: 0, ancho: 0.95 } });   // "Tirala." seco
     pr.manoD = MATE_D; pr.codoD = CODO_MATE_D; pr.manoI = [0.26, 0.04, 0.32]; pr.codoI = [0.9, -0.6, -0.1];
@@ -143,9 +144,9 @@ function poseMaxi(t, pa) {
     SPK(pr, [T.m3, "m3", 0.65]);
     return pr;
   }
-  if (["P3", "P3p", "P3m", "P3s", "P3k", "P3w", "P3x"].includes(pa)) {
+  if (["P3", "P3p", "P3m", "P3s", "P3k", "P3w", "P3r", "P3x"].includes(pa)) {
     const pr = BASE(MAX_3.x, MAX_3.z, 0, t);
-    const cam = pa === "P3m" ? CAM_M3 : pa === "P3x" ? CAM_MX : CAM_GEN;
+    const cam = pa === "P3m" ? CAM_M3 : pa === "P3x" ? CAM_MX : pa === "P3r" ? CAM_P3R : CAM_GEN;
     pr.giro = cheat(MAX_3.x, MAX_3.z, CAJA_POS.x, CAJA_POS.z, cam, 0.5);
     Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(CAJA_POS.x, 1.0, CAJA_POS.z), 1.2, 0.9));
     Object.assign(pr, { ...CARA.neutra, ojos: { ...pr.ojos, abiertos: 0.95, feliz: 0.05 }, cejas: { alto: 0.3, ang: 0.2 }, boca: { sonrisa: 0.05, abierta: 0, ancho: 0.95 } });
@@ -193,7 +194,7 @@ function poseMaxi(t, pa) {
     pr.giro = pa === "Q4b" ? cheat(1.05, -1.75, CAJA_POS.x, CAJA_POS.z, CAM_Q4B, 0.4) : giroA(0.75, -2.9, CAM_Q4M[0], CAM_Q4M[2]) + 0.25;
     Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(CAJA_POS.x, 1.2, CAJA_POS.z), 1.2, 0.9));
     Object.assign(pr, { ...CARA.neutra, ojos: { ...pr.ojos, abiertos: 0.95, feliz: 0.2 }, cejas: { alto: 0.55, ang: 0.3 }, boca: { sonrisa: 0.25, abierta: 0, ancho: 1.0 } });
-    pr.manoI = [0.3, 0.08, 0.12]; pr.codoI = [1, -0.3, -0.2];
+    pr.manoI = [0.4, 0.22, 0.3]; pr.manoD = [-0.4, 0.22, 0.3]; pr.codoI = [1, -0.6, -0.1]; pr.codoD = [-1, -0.6, -0.1];   // (r1) la caja aplastada en las dos manos, adelante
     SPK(pr, [T.m24, "m24", 0.65]);
     return pr;
   }
@@ -205,7 +206,7 @@ function posWalterQ4(t, pa) {
   return { x: WAL_4.x, z: WAL_4.z, k: 1 };
 }
 function poseWalter(t, pa) {
-  if (["P1", "P1g", "P2a", "P2c", "P3w"].includes(pa)) {
+  if (["P1", "P1g", "P2a", "P2c", "P3w", "P3r"].includes(pa)) {
     let x = WAL_P.x, z = WAL_P.z;
     const pr = BASE(x, z, 0, t);
     pr.giro = cheat(x, z, OSC_1.x, OSC_1.z, CAM_GEN, 0.55);
@@ -219,7 +220,7 @@ function poseWalter(t, pa) {
       const s = eio(sg(t, T.pulgar + 0.45, T.pulgar + 1.3));
       if (s > 0) { pr.giro = lerp(pr.giro, Math.PI / 2, Math.min(1, s * 3)); pr.x = lerp(x, x + 1.6, s); pr.z = lerp(z, z - 0.6, s); pr.paso = 1; }
     }
-    if (pa === "P2c" || pa === "P3w") {
+    if (pa === "P2c" || pa === "P3w" || pa === "P3r") {
       // la sombrilla al hombro izquierdo (el derecho lo tapa el capó abierto), la heladerita en la derecha
       pr.manoI = [0.27, 0.42, 0.12]; pr.codoI = [1, -0.7, 0.1];
       pr.manoD = [-0.31, -0.1, 0.02]; pr.codoD = null;
@@ -263,9 +264,9 @@ function poseWalter(t, pa) {
 function poseHugo(t, pa) {
   if (pa === "P3h") {
     const pr = BASE(HUG_S.x, HUG_S.z, 0, t);
-    pr.giro = giroA(HUG_S.x, HUG_S.z, CAM_HS[0], CAM_HS[2]) - 0.25;
+    pr.giro = giroA(HUG_S.x, HUG_S.z, CAM_HS[0], CAM_HS[2]) - 0.75;   // (r1) de 3/4 con el lado del celular a cámara
     Object.assign(pr, { ...CARA.neutra, ojos: { x: 0.2, y: 0, abiertos: 0.95, feliz: 0.2 }, cejas: { alto: 0.35, ang: 0.1 }, boca: { sonrisa: 0.3, abierta: 0, ancho: 1.0 } });
-    pr.cabeza = { giro: 0.25, asiente: 0.02, ladea: 0.05 };
+    pr.cabeza = { giro: 0.55, asiente: 0.02, ladea: 0.05 };
     pr.manoI = OREJA_I; pr.codoI = CODO_OREJA_I; pr.manoD = [-0.28, 0.32, 0.36]; pr.codoD = [-0.9, -0.6, -0.1];   // la otra mano en el mostrador
     SPK(pr, [T.h11, "h11", 0.65]);
     return pr;

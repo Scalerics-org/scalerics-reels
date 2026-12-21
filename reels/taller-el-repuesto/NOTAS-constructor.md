@@ -137,3 +137,40 @@ taller-el-repuesto` (paso 10b) y mirarla.
 - Walter en el general se ve chico (cabeza ~110 px) en el portón; en P1 hay un push-in lento hacia él.
 - La sombrilla en Q4 (Walter caminando hacia cámara) se ve grande en diagonal sobre su hombro.
 - El brazo del inserto del chat (P1c) es un cilindro navy que entra por abajo a la izquierda.
+
+## Corrección r1 (revision-arte-r1.md, revision-sonido-r1.md, revision-guion-r1.md + decisiones del coordinador)
+**Duración 58,57 → 53,23 s** · parte 1 0-24,05 · cartel 24,05-26,60 · parte 2 26,60-50,24 · cierre 50,24-53,23 (2,99 s) ·
+**parte 2 + cierre 26,63 s = 50,0 %** (52,6 % sin el cartel). Se mantuvo "¡Óscar! Vine a las doce." / "Y sale a las doce."
+(sin ellos la parte 2 bajaba del 50 %).
+Recortes: "¿Sale o no sale?" fuera (o10 nueva: "Hugo, ¿y el radiador de Walter?", tomas 10-oscar-c/d medidas una vez,
+elegida la c); "Mañana llega, Walter." corta sobre el pulgar; P1p 0,4 y el chat 0,7; rótulo del jueves 1,0 s; el push-in a la
+tapa arranca mientras Óscar se para (un solo movimiento de cámara, 1,85 s en total, la tapa legible 1,4 s); sin el plano de
+Maxi a cámara (stinger sobre "Recién."); Q1t 1,6; Q2t/Q2w acortados; Q3 sin la línea de Óscar (o20, panel mudo con el
+rótulo); Q4a solo entra el de Graciela; cierre 2,99 s. La pausa antes de "Jefe…": 0,91 s sin voz.
+- **Voces:** w1 empalmada ("Óscar, ¿llegó" de 01-walter-b + "el radiador?" de 01-walter-d, toma nueva medida una vez; ver
+  procesar.sh); o17 empalmada ("Yo." de la b + "Dice acá." de la a, ya medidas); o26 ×1,1; o13/o15/o25/o26 +1,5 dB; m16
+  -2,5 dB (en vez de -3: con -3 quedaba dentro del pop/ding; se quitó el pop de su burbuja y el ding de "Esperando
+  repuesto" bajó). **STT total 125 s** (4 tomas nuevas).
+- **Música (alto):** la cama del montaje en loop llega entera hasta T.p3p y corta seca; bajo "Te lo dejé el martes." el
+  ambiente del mostrador (calle-tramo -50, lp 1800); en la pausa, nada; la calle vuelve en T.p3s; sin el whoosh de T.p3m.
+  Duck de la música bajo la voz 0,5 → 0,6.
+- **A1:** Hugo con el celular en la mano contra la oreja, la pantalla "Mecánica Óscar · en llamada" hacia cámara, 3/4.
+- **M1** caja aplastada en las dos manos de Maxi, adelante. **M2** Q2 cámara alta: se ven las manos de Hugo con la caja y la
+  tapa; el lector ×1,7 (sigue chico, ver dudoso). **M3** P1p más cerrado: los dos enteros, sin el árbol. **M4** P3w primer
+  plano de Walter con la sombrilla ("¿Llegó?") y P3r contraplano: Óscar de pie DELANTE de la caja (desde el portón) con
+  sonrisa forzada. **M5** Q1 por encima del hombro: la tablet entera, el dedo en el botón. **M6** Óscar se para en cuadro
+  (0,5 s) y da un paso atrás detrás de la caja; la cámara sube a la tapa. **M7** sombrilla de Q4 más vertical y afuera, cámara
+  nueva con los dos enteros. **M8** rótulo de Q3 arriba. **M9** rótulo del jueves abajo a la izquierda con guía al auto.
+  **M10** cejas: de perfil se angostan y se hunden (personajes.js, ojoLejano).
+- **Bajos:** B1 papel "ESPERA RADIADOR" más grande; B2 cartel de Hugo más bajo (entra entero); B4 rotulitos de la tablet a
+  52-60 px de lienzo (≥ 36 px en pantalla) y el cursor sin pisar "proveedor"; B5 cierre más abierto (cabeza entera) y la tilde
+  de LLEGÓ dentro del recuadro; B7 pantalla de la oficina fuera de cuadro; B8 resuelto (no sale el auto de Walter); B9 la hora
+  en crema; B10 Óscar mira a Maxi en "Tirala.". B3 y B6 sin cambios (B6 ya no aplica: P3w es otro plano).
+- **Guion:** chips "Martes, 18:00." y "Jueves, 18:00."; Q1 "Viernes, 17:00." y "Pidió: Óscar · vie 11/12 · 17:02";
+  plan.md con LLEGÓ; portada.json sin "nota"; descripcion.txt "Toda la semana así, cinco días… Se pidió por un audio y nadie
+  sabe quién ni cuándo."
+- **Portada:** fondo limpio nuevo (CAM_PORTADA: Walter con lentes y sombrilla y Óscar de cara, arriba), zoom 1,08, foco
+  36 %; portada.png hecha y mirada.
+- Mezcla (MEDIR=1): -14,1 LUFS, pico -3,0, mediana voz-resto 30,8, mínimo 6,0 LU; máximo sin voz -31,2.
+- check: 0 errores. Snapshots: renders/snap/r1 (cada 0,5 s desde 0,25), renders/snap/o10.
+- Dudoso: el lector de Maxi en Q2 se lee poco; o10/w1 sin oído humano (w1 es un empalme de dos tomas).

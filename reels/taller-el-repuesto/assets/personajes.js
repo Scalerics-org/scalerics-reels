@@ -880,6 +880,9 @@ export function crearPersonaje(cfg) {
     const lejos = _e0.distanceTo(cam) > _e1.distanceTo(cam) ? 0 : 1;
     ojos[0].g.visible = ojos[1].g.visible = true; cejas[0].piv.visible = cejas[1].piv.visible = true;
     if (ang > 0.62) { ojos[lejos].g.visible = false; cejas[lejos].piv.visible = false; }   // (veterinaria r4) la ceja de atrás se va con el ojo
+    // (taller-el-repuesto r1) de perfil la ceja de adelante (una barra recta) salía por delante de la frente: se angosta y se
+    // hunde hacia la cabeza a medida que gira
+    { const k = cl((ang - 0.7) / 0.5); for (const e of cejas) { e.b.scale.set(lerp(1, 0.6, k), 1, lerp(1, 0.5, k)); e.b.position.z = -0.012 * k; } }
     mejillas.forEach((m, i) => (m.visible = !(ang > 0.45 && i === lejos)));   // (veterinaria r4) el rubor de atrás salía del contorno
     // (veterinaria r3) de 3/4 o perfil (> ~30°) la boca se aplasta contra la cara: no asoma del contorno
     { const k = cl((ang - 0.4) / 0.6); bocaG.scale.set(lerp(1, 0.62, k), lerp(1, 0.8, k), lerp(1, 0.3, k)); }

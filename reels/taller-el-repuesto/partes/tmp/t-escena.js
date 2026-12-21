@@ -53,7 +53,7 @@ const manoOD = crearManoDedo(ELENCO.oscar.piel, MARCA.navy2); scene.add(manoOD);
 // dónde está cada uno
 const WAL_P = { x: 1.05, z: -4.55 };      // Walter en el portón (lunes, montaje, P3w)
 const OSC_1 = { x: 1.45, z: -1.85 };     // Óscar de pie, con el mate (P1)
-const MAX_1 = { x: 2.6, z: -3.45 };    // Maxi al fondo, con el trapo (P1)
+const MAX_1 = { x: 2.4, z: -3.05 };   // (r1) más cerca de Óscar (el plano a dos de la pausa)    // Maxi al fondo, con el trapo (P1)
 const MAX_3 = { x: 2.4, z: -3.05 };     // Maxi al lado de la caja (P3)
 const OSC_T = { x: 1.72, z: -1.92 };     // Óscar en la tablet del atril (Q1, Q3)
 const MAX_Q = { x: 0.85, z: -1.45 };      // Maxi en Q1d
@@ -76,7 +76,7 @@ GL.w6 = crearGlobo(["¿[Llegó?]"], 92); GL.w6b = crearGlobo(["¿[Llegó?]"], 92
 GL.o7 = crearGlobo(["[Mañana.]"], 92);
 GL.w8 = crearGlobo(["El sábado me voy", "a [La Paloma], eh."], 76);
 GL.o9 = crearGlobo(["Mañana."], 80);
-G2("o10", ["Hugo, el radiador", "de Walter.", "¿Sale o [no sale?]"], 70, [2]);
+G2("o10", ["Hugo,", "¿y el radiador", "de [Walter?]"], 76, [1, 2]);   // (r1) la línea nueva
 GL.h11 = crearGlobo(["Te lo dejé", "el [martes.]"], 84);
 G2("m12", ["Jefe…", "está [sentado arriba.]"], 76, [1]);
 G2("o13", ["Recién, Walter.", "[Recién.]"], 80, [1]);
@@ -102,25 +102,29 @@ const GUIAS = [crearGuia(), crearGuia()];
 let planoActual = "P1";
 const CAM_GEN = [-0.45, 1.75, 2.4, 1.3, 0.95, -3.4, 50];          // el general desde adentro hacia el portón
 const CAM_O1 = [3.0, 1.45, -4.3, 1.45, 1.2, -1.85, 38];        // Óscar de pie con el mate
-const CAM_M1 = [2.3, 1.5, -1.1, 2.6, 1.2, -3.45, 38];       // Maxi al fondo
-const CAM_PA = [5.6, 1.55, 0.3, 2.0, 1.15, -2.65, 56];          // la pausa: Óscar y Maxi se miran
+const CAM_M1 = [1.7, 1.5, -0.6, 2.4, 1.2, -3.05, 40];       // Maxi al fondo
+const CAM_PA = [4.74, 1.45, -0.22, 1.85, 1.2, -2.4, 50];          // la pausa: Óscar y Maxi se miran
 const CAM_O3 = [2.75, 0.98, 0.8, 1.62, 1.0, -2.3, 42];         // Óscar sentado en la caja (P3)
 const CAM_O3P = [2.75, 1.55, -3.35, 1.62, 0.95, -2.3, 50];       // primer plano: Óscar levanta la vista
 const CAM_M3 = [1.6, 1.0, -1.2, 2.4, 1.3, -3.05, 46];      // contraplano bajo: Maxi baja la vista
 const CAM_OS = [2.85, 1.25, 0.35, 1.62, 0.9, -2.3, 42];         // Óscar se para
-const CAM_K0 = [1.62, 2.65, -0.85, 1.62, 0.24, -2.3, 40];       // la caja desde arriba (empieza el push-in)
+const CAM_K0 = [1.62, 2.3, -1.05, 1.62, 0.24, -2.3, 40];       // la caja desde arriba (empieza el push-in)
 const CAM_K1 = [1.62, 2.08, -1.25, 1.62, 0.24, -2.3, 40];
 const CAM_MX = [1.75, 1.35, -1.45, 2.4, 1.3, -3.05, 44];       // Maxi mira a cámara
-const CAM_HS = [HX + 0.3, 1.45, 2.6, HX, 1.25, -0.2, 40];       // Hugo en su mostrador
-const CAM_Q1 = [2.6, 1.6, -3.55, 2.05, 1.05, -2.15, 56];
+const CAM_HS = [HX + 0.25, 1.5, 2.6, HX, 1.5, -0.2, 44];       // Hugo en su mostrador
+const CAM_Q1 = [2.0, 2.1, -0.3, 2.28, 1.05, -2.45, 44];   // (r1) por encima del hombro derecho de Óscar: la tablet entera
 const CAM_Q4A = [2.4, 1.6, 2.6, 0.0, 1.0, -4.5, 50];
+const CAM_P3W = [0.9, 1.45, -1.9, 1.05, 1.25, -4.55, 38];
+const CAM_P3R = [1.1, 1.5, -5.2, 1.5, 1.28, -2.6, 46];
+const CAM_Q4 = [1.2, 1.55, 2.9, 1.3, 1.2, -1.6, 54];
 const CAM_Q1D = [1.6, 1.45, 1.3, 1.55, 1.3, -1.9, 46];           // plano a dos en la tablet
-const CAM_Q2 = [2.7, 1.5, 0.6, 3.2, 1.1, -2.6, 46];           // Hugo apoya la caja en el banco
+const CAM_Q2 = [3.15, 2.05, 0.15, 3.1, 1.05, -2.6, 44];           // Hugo apoya la caja en el banco
 const CAM_Q2P = [OFX + 0.25, 1.35, 2.4, OFX, 1.05, -0.6, 42];      // Walter en su escritorio
 const CAM_Q4D = [1.3, 1.55, 2.7, 1.2, 1.5, -1.1, 56];         // la llave
 const CAM_Q4M = [1.5, 1.4, 1.5, 1.0, 1.1, -2.0, 44];        // Maxi con la caja aplastada
 const CAM_Q4B = [2.3, 1.35, 1.2, 1.62, 1.3, -2.3, 44];         // Óscar se sienta en el banquito
-const CAM_C = [1.72, 1.12, 0.1, 1.62, 0.95, -2.3, 38];          // Óscar a cámara (cierre)
+const CAM_C = [1.75, 1.18, 0.35, 1.62, 1.0, -2.3, 42];          // Óscar a cámara (cierre)
+const CAM_SK = [[T.p3s, ...CAM_OS], [T.p3s + 0.55, ...CAM_K0], [T.p3s + 0.95, ...CAM_K1], [T.p3w, ...push(CAM_K1, 0.04)]];
 const PLANOS = [
   // ---- parte 1 ----
   ["P1", 0, [[0, ...CAM_GEN], [T.p1o, ...push(CAM_GEN, 0.1)]]],
@@ -136,12 +140,12 @@ const PLANOS = [
   ["P3h", T.p3h, [[T.p3h, ...CAM_HS], [T.p3p, ...push(CAM_HS, 0.06)]]],
   ["P3p", T.p3p, [[T.p3p, ...CAM_O3P], [T.p3m, ...push(CAM_O3P, 0.04)]]],
   ["P3m", T.p3m, [[T.p3m, ...CAM_M3], [T.p3s, ...push(CAM_M3, 0.06)]]],
-  ["P3s", T.p3s, [[T.p3s, ...CAM_OS], [T.p3k, ...push(CAM_OS, 0.05)]]],
-  ["P3k", T.p3k, [[T.p3k, ...CAM_K0], [T.p3k + 0.6, ...CAM_K1], [T.p3w, ...push(CAM_K1, 0.04)]]],
-  ["P3w", T.p3w, [[T.p3w, ...push(CAM_GEN, 0.06)], [T.p3x, ...push(CAM_GEN, 0.12)]]],
-  ["P3x", T.p3x, [[T.p3x, ...CAM_MX], [P1, ...push(CAM_MX, 0.05)]]],
+  ["P3s", T.p3s, CAM_SK],                                     // (r1) un solo movimiento: se para y la cámara sube a la tapa
+  ["P3k", T.p3k, CAM_SK],
+  ["P3w", T.p3w, [[T.p3w, ...CAM_P3W], [T.p3r, ...push(CAM_P3W, 0.06)]]],   // (r1) Walter con la sombrilla, cerca
+  ["P3r", T.p3r, [[T.p3r, ...CAM_P3R], [P1, ...push(CAM_P3R, 0.08)]]],     // (r1) contraplano: lo que ve Walter desde el portón (Óscar tapa la caja)
   // ---- parte 2 ----
-  ["Q1", T.q1, [[T.q1, ...push(CAM_Q1D, 0.08)], [T.q1t, ...push(CAM_Q1D, 0.16)]]],
+  ["Q1", T.q1, [[T.q1, ...CAM_Q1], [T.q1t, ...push(CAM_Q1, 0.08)]]],   // (r1) por encima del hombro: la tablet entera
   ["Q1t", T.q1t, "orden"],
   ["Q1d", T.q1d, [[T.q1d, ...CAM_Q1D], [T.q2, ...push(CAM_Q1D, 0.06)]]],
   ["Q2", T.q2, [[T.q2, ...CAM_Q2], [T.q2t, ...push(CAM_Q2, 0.07)]]],
@@ -149,7 +153,7 @@ const PLANOS = [
   ["Q2w", T.q2w, "avisoW"],
   ["Q2p", T.q2p, [[T.q2p, ...CAM_Q2P], [T.q3, ...push(CAM_Q2P, 0.06)]]],
   ["Q3", T.q3, "panel"],
-  ["Q4", T.q4, [[T.q4, ...CAM_GEN], [T.q4d, ...push(CAM_GEN, 0.12)]]],
+  ["Q4", T.q4, [[T.q4, ...CAM_Q4], [T.q4d, ...push(CAM_Q4, 0.08)]]],
   ["Q4d", T.q4d, [[T.q4d, ...CAM_Q4D], [T.q4a, ...push(CAM_Q4D, 0.06)]]],
   ["Q4a", T.q4a, [[T.q4a, ...CAM_Q4A], [T.q4m, ...push(CAM_Q4A, 0.05)]]],
   ["Q4m", T.q4m, [[T.q4m, ...CAM_Q4M], [T.q4b, ...push(CAM_Q4M, 0.05)]]],

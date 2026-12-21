@@ -617,7 +617,7 @@ const RAD_PUESTO = new THREE.Group();   // el radiador nuevo (parte 2, Q4: el au
   RAD_PUESTO.add(caja(W - 0.34, 0.03, 0.1, M.navy3, 0, 0.795, L / 2 - 0.15, 0.008));
   // el papel "ESPERA RADIADOR" pegado en el parabrisas (adentro, de cara a la cámara)
   const papT = lienzo(512, 300, (x, w, h) => { x.fillStyle = "#fbf8ec"; x.fillRect(0, 0, w, h); x.fillStyle = "#c7655b"; x.fillRect(0, 0, w, 26); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "ESPERA", 900, 104, w - 50); x.fillText("ESPERA", w / 2, 108); ajustar(x, "RADIADOR", 900, 96, w - 40); x.fillText("RADIADOR", w / 2, 216); });
-  const pap = plano(0.4, 0.234, papT, 0.22, 0.02, 0.022); pap.castShadow = false; ud.para.add(pap); SIN_RAD.userData.papel = pap;
+  const pap = plano(0.56, 0.33, papT, 0.2, 0.03, 0.022); pap.castShadow = false; ud.para.add(pap); SIN_RAD.userData.papel = pap;   // (r1) más grande
 }
 // ---- la caja del radiador: chata, ancha y larga (0,8 × 0,24 × 0,55 m), cartón kraft con cinta; arriba la etiqueta
 // "RADIADOR · MECÁNICA ÓSCAR" y el remito de Hugo pegado; el círculo del mate (parte 1) ----
@@ -751,7 +751,7 @@ const MOSTR = { x: HX, z: 0.5, alto: 1.0 };
   const arriba = mesh(new THREE.BoxGeometry(8, 2.6, 0.12), M.pared, HX, 2.5, -1.4); arriba.castShadow = false; HUGOS.add(arriba);
   HUGOS.add(caja(8, 0.05, 0.14, M.g, HX, 1.2, -1.38, 0.01));
   const carT = lienzo(1024, 220, (x, w, h) => { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 22, w, 22); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "HUGO REPUESTOS", 900, 130, w - 70); x.fillText("HUGO REPUESTOS", w / 2, h / 2 - 8); });
-  HUGOS.add(plano(2.3, 0.5, carT, HX, 2.55, -1.33));
+  HUGOS.add(plano(2.0, 0.43, carT, HX, 2.28, -1.33));   // (r1) más bajo: entra en cuadro
   // la estantería con cajas crema (etiquetas del atlas)
   for (const y of [0.95, 1.45, 1.95]) HUGOS.add(caja(3.2, 0.035, 0.42, M.navy3, HX, y, -1.1, 0.006));
   semilla = 77; let k = 5;
@@ -776,8 +776,8 @@ const MESA = { x: OFX, z: 0, y: 0.72 };
   const pared = (w, x, z, ry) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; OF.add(g); const b = mesh(new THREE.BoxGeometry(w, 1.1, 0.12), M.navy3, 0, 0.55, 0); b.castShadow = false; g.add(b); const c = mesh(new THREE.BoxGeometry(w, 2.4, 0.12), M.pared, 0, 2.3, 0); c.castShadow = false; g.add(c); g.add(caja(w, 0.05, 0.14, M.g, 0, 1.1, 0, 0.01)); };
   pared(9, OFX, -2.0, 0); pared(9, OFX - 3.2, 0, Math.PI / 2); pared(9, OFX + 3.2, 0, -Math.PI / 2); pared(9, OFX, 4.0, Math.PI);
   const grafT = lienzo(800, 450, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.font = F(800, 44); x.textBaseline = "middle"; x.fillText("Ventas · trimestre", 40, 56); const hs = [120, 170, 150, 230, 260, 300]; hs.forEach((v, i) => { x.fillStyle = i === 5 ? "#5ce611" : "#2c4268"; x.fillRect(70 + i * 115, 410 - v, 80, v); }); x.fillStyle = "#b4b2a3"; x.fillRect(50, 412, w - 100, 4); });
-  OF.add(caja(1.62, 0.94, 0.05, M.navy, OFX - 0.9, 1.75, -1.9, 0.02));
-  OF.add(plano(1.54, 0.866, grafT, OFX - 0.9, 1.75, -1.87, true));
+  OF.add(caja(1.62, 0.94, 0.05, M.navy, OFX - 2.0, 1.75, -1.9, 0.02));
+  OF.add(plano(1.54, 0.866, grafT, OFX - 2.0, 1.75, -1.87, true));   // (r1) fuera del cuadro de Walter
   OF.add(caja(1.6, 0.05, 0.8, mat(0xd9b98a, 0.65), MESA.x, MESA.y, MESA.z, 0.02));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) OF.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, MESA.y, 10), M.navy3, MESA.x + sx * 0.72, MESA.y / 2, MESA.z + sz * 0.32));
   const taza = new THREE.Group(); taza.position.set(OFX - 0.45, MESA.y + 0.025, -0.1); OF.add(taza);
@@ -865,11 +865,11 @@ function dibujarLlamaH() {
   x.fillStyle = "#c7655b"; x.beginPath(); x.arc(w / 2, 1000, 70, 0, 7); x.fill(); x.textAlign = "left"; pantHT.needsUpdate = true;
 }
 // ---- Q2w · el celular de Walter: el aviso del taller (chat genérico de "Mecánica Óscar") ----
-function dibujarAvisoW(u) {
+function dibujarAvisoW(u, t = 0) {
   // u: 0 apagado (pantalla navy con la hora), 1 el mensaje
   const k = `aw|${u > 0 ? 1 : 0}`; if (yaDib(pantWT, k)) return;
   const { x } = pantWT.userData, w = 600;
-  if (u <= 0) { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, 1200); x.fillStyle = "#2c4268"; x.font = F(800, 120); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("11:11", w / 2, 380); x.textAlign = "left"; pantWT.needsUpdate = true; return; }
+  if (u <= 0) { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, 1200); x.fillStyle = "#efeee5"; x.font = F(800, 120); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("11:11", w / 2, 380); x.textAlign = "left"; pantWT.needsUpdate = true; return; }
   chatCab(x, w, "11:11", "Mecánica Óscar", "MÓ");
   x.fillStyle = "#ffffff"; rr(x, 22, 230, w - 60, 600, 34);
   x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = "#0b1220";
@@ -890,16 +890,16 @@ function dibujarOrden(estado, p = -1) {
   cabecera(x, w, 200, "Orden 1.652", "SBC 4127 · Walter");
   x.fillStyle = "#ffffff"; rr(x, 26, 236, w - 52, 170, 28);
   x.fillStyle = "#0b1220"; x.font = F(900, 70); x.textBaseline = "middle"; x.textAlign = "left"; x.fillText("Radiador", 60, 322);
-  x.textAlign = "right"; x.font = F(900, 46); x.fillStyle = estado >= 2 ? "#3fa60a" : "#c7655b"; x.fillText(estado >= 2 ? "Pedido" : "Falta", w - 60, 322); x.textAlign = "left";
+  x.textAlign = "right"; x.font = F(900, 60); x.fillStyle = estado >= 2 ? "#3fa60a" : "#c7655b"; x.fillText(estado >= 2 ? "Pedido" : "Falta", w - 60, 322); x.textAlign = "left";
   if (estado < 2) {
-    x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 40, 450, w - 80, 170, 85); x.fillStyle = "#0b1220"; x.font = F(900, 70); x.textAlign = "center"; x.fillText("Pedir al proveedor", w / 2, 536); x.textAlign = "left";
-    pulso(x, w - 95, 535, p, 1.3);
+    x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 40, 450, w - 80, 170, 85); x.fillStyle = "#0b1220"; x.font = F(900, 66); x.textAlign = "center"; x.fillText("Pedir al proveedor", w / 2 - 40, 536); x.textAlign = "left";
+    pulso(x, w - 100, 535, p, 1.1);
   } else {
     const s = 0.9 + 0.1 * bk(Math.min(1, estado - 1));
     x.fillStyle = "#16243d"; rr(x, 26, 440, w - 52, 520, 34);
-    const fila = (y, a, b, ca = "#b4b2a3", cb = "#efeee5", pb = 62) => { x.textAlign = "left"; x.fillStyle = ca; x.font = F(700, 46); x.fillText(a, 66, y); x.fillStyle = cb; x.font = F(900, pb); x.fillText(b, 66, y + 64); };
+    const fila = (y, a, b, ca = "#b4b2a3", cb = "#efeee5", pb = 62) => { x.textAlign = "left"; x.fillStyle = ca; x.font = F(800, 56); x.fillText(a, 66, y - 4); x.fillStyle = cb; x.font = F(900, pb); x.fillText(b, 66, y + 66); };   // (r1) rotulitos ≥ 36 px en pantalla
     fila(510, "Pedido a:", "Hugo Repuestos");
-    fila(660, "Pidió:", "Óscar · lun 14/12 · 8:32", "#b4b2a3", "#5ce611", 56);
+    fila(660, "Pidió:", "Óscar · vie 11/12 · 17:02", "#b4b2a3", "#5ce611", 54);
     fila(810, "Llega:", "mar 15/12");
   }
   if (estado >= 3) { x.fillStyle = "#e2dfcf"; rr(x, 26, 1000, w - 52, 150, 75); x.fillStyle = "#0b1220"; x.font = F(900, 62); x.textAlign = "center"; x.fillText("Esperando repuesto", w / 2, 1076); x.textAlign = "left"; }
@@ -918,10 +918,10 @@ function dibujarRecibido(u, n) {
   x.font = F(800, 60); x.fillText("Radiador", 66, 460); x.font = F(700, 50); x.fillStyle = "#1f3254"; x.fillText("mar 15/12 · 11:10", 66, 540);
   x.restore();
   x.fillStyle = "#ffffff"; rr(x, 26, 650, w - 52, 520, 34);
-  x.fillStyle = "#1f3254"; x.font = F(800, 56); x.textAlign = "left"; x.fillText("Avisado por WhatsApp:", 66, 730);
+  x.fillStyle = "#1f3254"; x.font = F(800, 60); x.textAlign = "left"; x.fillText("Avisado por WhatsApp:", 66, 730);
   [["Maxi", "mecánico"], ["Walter", "cliente"]].forEach(([a, b], i) => {
     const y = 860 + i * 170;
-    x.fillStyle = "#0b1220"; x.font = F(900, 74); x.fillText(a, 66, y); x.fillStyle = "#5d6b80"; x.font = F(700, 46); x.fillText(b, 66 + 74 * a.length * 0.66 + 30, y + 6);
+    x.fillStyle = "#0b1220"; x.font = F(900, 74); x.fillText(a, 66, y); x.fillStyle = "#5d6b80"; x.font = F(800, 54); x.fillText(b, 66 + 74 * a.length * 0.66 + 30, y + 6);
     if (i < n) tick(x, w - 130, y, 48); else { x.strokeStyle = "#c9ccd2"; x.lineWidth = 8; x.beginPath(); x.arc(w - 130, y, 44, 0, 7); x.stroke(); }
   });
   pantBancoT.needsUpdate = true;
@@ -942,7 +942,7 @@ function dibujarPanel(estado, pulsa = 0, p = -1) {
   y = 476;
   x.fillStyle = "#ffffff"; rr(x, 24, y, w - 48, 470, 28); x.strokeStyle = "#c7655b"; x.lineWidth = 8 + 4 * pulsa; x.beginPath(); x.roundRect(24, y, w - 48, 470, 28); x.stroke();
   x.fillStyle = "#0b1220"; x.font = F(900, 56); x.fillText("SAF 7713 · Sergio", 54, y + 56); x.fillStyle = "#1f3254"; x.font = F(700, 48); x.fillText("Kit de embrague", 54, y + 120);
-  x.fillStyle = "#5d6b80"; x.font = F(700, 42); x.fillText("Prometido: lun 14/12", 54, y + 182);
+  x.fillStyle = "#5d6b80"; x.font = F(800, 52); x.fillText("Prometido: lun 14/12", 54, y + 184);
   x.font = F(900, 50); tw = x.measureText("Atrasado 1 día").width + 60; x.fillStyle = "#c7655b"; rr(x, 54, y + 222, tw, 84, 42); x.fillStyle = "#ffffff"; x.fillText("Atrasado 1 día", 84, y + 266);
   if (estado < 2) { x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 54, y + 330, w - 156, 110, 55); x.fillStyle = "#0b1220"; x.font = F(900, 56); x.textAlign = "center"; x.fillText("Avisar a Sergio", w / 2 - 24, y + 386); x.textAlign = "left"; pulso(x, w - 170, y + 385, p, 1.3); }
   else { x.fillStyle = "#16243d"; rr(x, 54, y + 330, w - 156, 110, 30); x.fillStyle = "#5ce611"; x.font = F(900, 56); x.fillText("Avisado", 92, y + 386); tick(x, 92 + x.measureText("Avisado").width + 50, y + 384, 30); x.fillStyle = "#efeee5"; x.font = F(700, 40); x.fillText("11:14", w - 250, y + 388); }
@@ -1018,7 +1018,7 @@ const manoOD = crearManoDedo(ELENCO.oscar.piel, MARCA.navy2); scene.add(manoOD);
 // dónde está cada uno
 const WAL_P = { x: 1.05, z: -4.55 };      // Walter en el portón (lunes, montaje, P3w)
 const OSC_1 = { x: 1.45, z: -1.85 };     // Óscar de pie, con el mate (P1)
-const MAX_1 = { x: 2.6, z: -3.45 };    // Maxi al fondo, con el trapo (P1)
+const MAX_1 = { x: 2.4, z: -3.05 };   // (r1) más cerca de Óscar (el plano a dos de la pausa)    // Maxi al fondo, con el trapo (P1)
 const MAX_3 = { x: 2.4, z: -3.05 };     // Maxi al lado de la caja (P3)
 const OSC_T = { x: 1.72, z: -1.92 };     // Óscar en la tablet del atril (Q1, Q3)
 const MAX_Q = { x: 0.85, z: -1.45 };      // Maxi en Q1d
@@ -1041,7 +1041,7 @@ GL.w6 = crearGlobo(["¿[Llegó?]"], 92); GL.w6b = crearGlobo(["¿[Llegó?]"], 92
 GL.o7 = crearGlobo(["[Mañana.]"], 92);
 GL.w8 = crearGlobo(["El sábado me voy", "a [La Paloma], eh."], 76);
 GL.o9 = crearGlobo(["Mañana."], 80);
-G2("o10", ["Hugo, el radiador", "de Walter.", "¿Sale o [no sale?]"], 70, [2]);
+G2("o10", ["Hugo,", "¿y el radiador", "de [Walter?]"], 76, [1, 2]);   // (r1) la línea nueva
 GL.h11 = crearGlobo(["Te lo dejé", "el [martes.]"], 84);
 G2("m12", ["Jefe…", "está [sentado arriba.]"], 76, [1]);
 G2("o13", ["Recién, Walter.", "[Recién.]"], 80, [1]);
@@ -1067,25 +1067,29 @@ const GUIAS = [crearGuia(), crearGuia()];
 let planoActual = "P1";
 const CAM_GEN = [-0.45, 1.75, 2.4, 1.3, 0.95, -3.4, 50];          // el general desde adentro hacia el portón
 const CAM_O1 = [3.0, 1.45, -4.3, 1.45, 1.2, -1.85, 38];        // Óscar de pie con el mate
-const CAM_M1 = [2.3, 1.5, -1.1, 2.6, 1.2, -3.45, 38];       // Maxi al fondo
-const CAM_PA = [5.6, 1.55, 0.3, 2.0, 1.15, -2.65, 56];          // la pausa: Óscar y Maxi se miran
+const CAM_M1 = [1.7, 1.5, -0.6, 2.4, 1.2, -3.05, 40];       // Maxi al fondo
+const CAM_PA = [4.74, 1.45, -0.22, 1.85, 1.2, -2.4, 50];          // la pausa: Óscar y Maxi se miran
 const CAM_O3 = [2.75, 0.98, 0.8, 1.62, 1.0, -2.3, 42];         // Óscar sentado en la caja (P3)
 const CAM_O3P = [2.75, 1.55, -3.35, 1.62, 0.95, -2.3, 50];       // primer plano: Óscar levanta la vista
 const CAM_M3 = [1.6, 1.0, -1.2, 2.4, 1.3, -3.05, 46];      // contraplano bajo: Maxi baja la vista
 const CAM_OS = [2.85, 1.25, 0.35, 1.62, 0.9, -2.3, 42];         // Óscar se para
-const CAM_K0 = [1.62, 2.65, -0.85, 1.62, 0.24, -2.3, 40];       // la caja desde arriba (empieza el push-in)
+const CAM_K0 = [1.62, 2.3, -1.05, 1.62, 0.24, -2.3, 40];       // la caja desde arriba (empieza el push-in)
 const CAM_K1 = [1.62, 2.08, -1.25, 1.62, 0.24, -2.3, 40];
 const CAM_MX = [1.75, 1.35, -1.45, 2.4, 1.3, -3.05, 44];       // Maxi mira a cámara
-const CAM_HS = [HX + 0.3, 1.45, 2.6, HX, 1.25, -0.2, 40];       // Hugo en su mostrador
-const CAM_Q1 = [2.6, 1.6, -3.55, 2.05, 1.05, -2.15, 56];
+const CAM_HS = [HX + 0.25, 1.5, 2.6, HX, 1.5, -0.2, 44];       // Hugo en su mostrador
+const CAM_Q1 = [2.0, 2.1, -0.3, 2.28, 1.05, -2.45, 44];   // (r1) por encima del hombro derecho de Óscar: la tablet entera
 const CAM_Q4A = [2.4, 1.6, 2.6, 0.0, 1.0, -4.5, 50];
+const CAM_P3W = [0.9, 1.45, -1.9, 1.05, 1.25, -4.55, 38];
+const CAM_P3R = [1.1, 1.5, -5.2, 1.5, 1.28, -2.6, 46];
+const CAM_Q4 = [1.2, 1.55, 2.9, 1.3, 1.2, -1.6, 54];
 const CAM_Q1D = [1.6, 1.45, 1.3, 1.55, 1.3, -1.9, 46];           // plano a dos en la tablet
-const CAM_Q2 = [2.7, 1.5, 0.6, 3.2, 1.1, -2.6, 46];           // Hugo apoya la caja en el banco
+const CAM_Q2 = [3.15, 2.05, 0.15, 3.1, 1.05, -2.6, 44];           // Hugo apoya la caja en el banco
 const CAM_Q2P = [OFX + 0.25, 1.35, 2.4, OFX, 1.05, -0.6, 42];      // Walter en su escritorio
 const CAM_Q4D = [1.3, 1.55, 2.7, 1.2, 1.5, -1.1, 56];         // la llave
 const CAM_Q4M = [1.5, 1.4, 1.5, 1.0, 1.1, -2.0, 44];        // Maxi con la caja aplastada
 const CAM_Q4B = [2.3, 1.35, 1.2, 1.62, 1.3, -2.3, 44];         // Óscar se sienta en el banquito
-const CAM_C = [1.72, 1.12, 0.1, 1.62, 0.95, -2.3, 38];          // Óscar a cámara (cierre)
+const CAM_C = [1.75, 1.18, 0.35, 1.62, 1.0, -2.3, 42];          // Óscar a cámara (cierre)
+const CAM_SK = [[T.p3s, ...CAM_OS], [T.p3s + 0.55, ...CAM_K0], [T.p3s + 0.95, ...CAM_K1], [T.p3w, ...push(CAM_K1, 0.04)]];
 const PLANOS = [
   // ---- parte 1 ----
   ["P1", 0, [[0, ...CAM_GEN], [T.p1o, ...push(CAM_GEN, 0.1)]]],
@@ -1101,12 +1105,12 @@ const PLANOS = [
   ["P3h", T.p3h, [[T.p3h, ...CAM_HS], [T.p3p, ...push(CAM_HS, 0.06)]]],
   ["P3p", T.p3p, [[T.p3p, ...CAM_O3P], [T.p3m, ...push(CAM_O3P, 0.04)]]],
   ["P3m", T.p3m, [[T.p3m, ...CAM_M3], [T.p3s, ...push(CAM_M3, 0.06)]]],
-  ["P3s", T.p3s, [[T.p3s, ...CAM_OS], [T.p3k, ...push(CAM_OS, 0.05)]]],
-  ["P3k", T.p3k, [[T.p3k, ...CAM_K0], [T.p3k + 0.6, ...CAM_K1], [T.p3w, ...push(CAM_K1, 0.04)]]],
-  ["P3w", T.p3w, [[T.p3w, ...push(CAM_GEN, 0.06)], [T.p3x, ...push(CAM_GEN, 0.12)]]],
-  ["P3x", T.p3x, [[T.p3x, ...CAM_MX], [P1, ...push(CAM_MX, 0.05)]]],
+  ["P3s", T.p3s, CAM_SK],                                     // (r1) un solo movimiento: se para y la cámara sube a la tapa
+  ["P3k", T.p3k, CAM_SK],
+  ["P3w", T.p3w, [[T.p3w, ...CAM_P3W], [T.p3r, ...push(CAM_P3W, 0.06)]]],   // (r1) Walter con la sombrilla, cerca
+  ["P3r", T.p3r, [[T.p3r, ...CAM_P3R], [P1, ...push(CAM_P3R, 0.08)]]],     // (r1) contraplano: lo que ve Walter desde el portón (Óscar tapa la caja)
   // ---- parte 2 ----
-  ["Q1", T.q1, [[T.q1, ...push(CAM_Q1D, 0.08)], [T.q1t, ...push(CAM_Q1D, 0.16)]]],
+  ["Q1", T.q1, [[T.q1, ...CAM_Q1], [T.q1t, ...push(CAM_Q1, 0.08)]]],   // (r1) por encima del hombro: la tablet entera
   ["Q1t", T.q1t, "orden"],
   ["Q1d", T.q1d, [[T.q1d, ...CAM_Q1D], [T.q2, ...push(CAM_Q1D, 0.06)]]],
   ["Q2", T.q2, [[T.q2, ...CAM_Q2], [T.q2t, ...push(CAM_Q2, 0.07)]]],
@@ -1114,7 +1118,7 @@ const PLANOS = [
   ["Q2w", T.q2w, "avisoW"],
   ["Q2p", T.q2p, [[T.q2p, ...CAM_Q2P], [T.q3, ...push(CAM_Q2P, 0.06)]]],
   ["Q3", T.q3, "panel"],
-  ["Q4", T.q4, [[T.q4, ...CAM_GEN], [T.q4d, ...push(CAM_GEN, 0.12)]]],
+  ["Q4", T.q4, [[T.q4, ...CAM_Q4], [T.q4d, ...push(CAM_Q4, 0.08)]]],
   ["Q4d", T.q4d, [[T.q4d, ...CAM_Q4D], [T.q4a, ...push(CAM_Q4D, 0.06)]]],
   ["Q4a", T.q4a, [[T.q4a, ...CAM_Q4A], [T.q4m, ...push(CAM_Q4A, 0.05)]]],
   ["Q4m", T.q4m, [[T.q4m, ...CAM_Q4M], [T.q4b, ...push(CAM_Q4M, 0.05)]]],
@@ -1132,6 +1136,7 @@ const MATE_D = [-0.24, 0.14, 0.3], CODO_MATE_D = [-0.9, -0.6, -0.1];    // el ma
 const MATE_I = [0.22, 0.16, 0.3], CODO_MATE_I = [0.9, -0.6, -0.1];
 const Y_CAJA = CAJA_D.h + 0.035 - 0.56 * (ELENCO.oscar.alto ?? 1);      // sentado en la caja: la cadera apenas arriba de la tapa
 const Y_BANQ = BANQ_ALTO + 0.02 - 0.56 * (ELENCO.oscar.alto ?? 1);
+const OSC_DE = { x: 1.6, z: -2.95 };   // (r1) Óscar de pie detrás de la caja (entre la caja y el portón)
 const P1_O = ["P1", "P1o", "P1m", "P1x", "P1p", "P1g"];
 const SENT = ["P2a", "P2c", "P3", "P3h", "P3p", "P3m"];
 function poseOscar(t, pa) {
@@ -1180,11 +1185,10 @@ function poseOscar(t, pa) {
         pr.manoI = [0.3, 0.3, 0.28];
       }
       if (pa === "P3s") {
-        // se para despacio, hacia adelante y a la izquierda (deja la caja a la vista)
-        const u = eio(sg(t, T.p3s + 0.05, T.p3s + 0.62));
-        pr.sentado = 1 - u; pr.y = lerp(Y_CAJA, 0, u); pr.inclina = 0.3 * Math.sin(Math.PI * u);
-        pr.x = lerp(CAJA_POS.x, 0.85, u); pr.z = lerp(CAJA_POS.z, -1.55, u);
-        pr.giro = lerp(pr.giro, giroA(0.85, -1.55, CAJA_POS.x, CAJA_POS.z) + 0.6, u);
+        // (r1) se para despacio en cuadro y da un paso atrás: queda de pie detrás de la caja (la caja a la vista)
+        const u = eio(sg(t, T.p3s + 0.02, T.p3s + 0.5)), v = eio(sg(t, T.p3s + 0.3, T.p3s + 0.75));
+        pr.sentado = 1 - u; pr.y = lerp(Y_CAJA, 0, u); pr.inclina = 0.25 * Math.sin(Math.PI * u);
+        pr.x = lerp(CAJA_POS.x, OSC_DE.x, v); pr.z = lerp(CAJA_POS.z, OSC_DE.z, v); pr.paso = Math.sin(Math.PI * v) * 0.6;
         pr.cabeza = { giro: -0.2, asiente: 0.5, ladea: 0.04 }; pr.ojos = { ...pr.ojos, y: -0.8 };
         pr.manoI = [0.28, 0.0, 0.18];
       }
@@ -1192,13 +1196,14 @@ function poseOscar(t, pa) {
     SPK(pr, [T.o7, "o7", 0.55], [T.o9, "o9", 0.4], [T.o10, "o10", 0.6]);
     return pr;
   }
-  if (pa === "P3k" || pa === "P3w") {
-    // de pie; en "¿Llegó?" da el paso y se pone entre la caja y el portón (la tapa), sonrisa forzada con una ceja arriba
-    const u = pa === "P3w" ? eio(sg(t, T.w6b + 0.05, T.o13 - 0.05)) : 0;
-    const x = lerp(0.85, 1.45, u), z = lerp(-1.55, -3.0, u);
-    const pr = BASE(x, z, 0, t); pr.paso = Math.sin(Math.PI * u) * 0.8;
-    pr.giro = pa === "P3k" ? giroA(0.85, -1.55, CAJA_POS.x, CAJA_POS.z) + 0.6 : cheat(x, z, WAL_P.x, WAL_P.z, CAM_GEN, 0.8);
-    if (pa === "P3k") { pr.cabeza = { giro: -0.2, asiente: 0.5, ladea: 0.04 }; Object.assign(pr, { ...CARA.sorpresa }); }
+  if (pa === "P3k" || pa === "P3w" || pa === "P3r") {
+    // (r1) de pie detrás de la caja (entre la caja y Walter); en "Recién" se corre un paso y la tapa con el cuerpo, sonrisa
+    // forzada con una ceja arriba
+    const u = pa === "P3r" ? eio(sg(t, T.p3r, T.o13 + 0.2)) : 0;
+    const x = lerp(OSC_DE.x, 1.5, u), z = lerp(OSC_DE.z, -2.85, u);
+    const pr = BASE(x, z, 0, t); pr.paso = Math.sin(Math.PI * u) * 0.5;
+    pr.giro = pa === "P3k" ? giroA(x, z, CAJA_POS.x, CAJA_POS.z) : giroA(x, z, WAL_P.x, WAL_P.z) + 0.15;
+    if (pa === "P3k") { pr.cabeza = { giro: 0, asiente: 0.55, ladea: 0.04 }; Object.assign(pr, { ...CARA.sorpresa }); }
     else {
       Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(WAL_P.x, 1.3, WAL_P.z), 1.2, 0.9));
       Object.assign(pr, { ...CARA.sonrisa, ojos: { ...pr.ojos, abiertos: 0.9, feliz: 0.25 }, cejas: { alto: 0.55, ang: 0.0, asim: 0.85 }, boca: { sonrisa: 0.75, abierta: 0, ancho: 1.12 } });
@@ -1211,7 +1216,7 @@ function poseOscar(t, pa) {
     // en la tablet del atril (la derecha toca la pantalla); en Q1d se da vuelta hacia Maxi y señala la tablet con el mate
     const pr = BASE(OSC_T.x, OSC_T.z, 0, t);
     const tab = V3(tabletBanco.position.x, 1.05, tabletBanco.position.z);
-    pr.giro = cheat(OSC_T.x, OSC_T.z, tab.x, tab.z, pa === "Q1d" ? CAM_Q1D : pa === "Q1" ? CAM_Q1D : CAM_GEN, pa === "Q1" ? 0.75 : 0.45);
+    pr.giro = cheat(OSC_T.x, OSC_T.z, tab.x, tab.z, pa === "Q1d" ? CAM_Q1D : pa === "Q1" ? CAM_Q1 : CAM_GEN, pa === "Q1" ? 0.15 : 0.45);
     Object.assign(pr, mirar(pr.x, pr.z, pr.giro, tab, 1.2, pa === "Q1" ? 0.45 : 0.6));
     Object.assign(pr, { ...CARA.sonrisa, ojos: { ...pr.ojos, abiertos: 0.95, feliz: 0.3 }, cejas: { alto: 0.3, ang: 0.05 }, boca: { sonrisa: 0.45, abierta: 0, ancho: 1.0 } });
     pr.manoI = MATE_I; pr.codoI = CODO_MATE_I;
@@ -1246,7 +1251,7 @@ function poseOscar(t, pa) {
     pr.z = lerp(CAJA_POS.z + 0.22, CAJA_POS.z + 0.02, u);
     const cam = pa === "C" ? CAM_C : CAM_Q4B;
     pr.giro = pa === "C" ? giroA(pr.x, pr.z, cam[0], cam[2]) - 0.05 : cheat(pr.x, pr.z, MAX_Q.x, MAX_Q.z, cam, 0.7);
-    Object.assign(pr, mirar(pr.x, pr.z, pr.giro, pa === "C" ? V3(cam[0], cam[1], cam[2]) : V3(1.1, 1.3, -1.6), lerp(1.2, 0.95, u), 0.9));
+    Object.assign(pr, mirar(pr.x, pr.z, pr.giro, pa === "C" ? V3(cam[0], cam[1], cam[2]) : V3(0.8, 1.05, -1.4), lerp(1.2, 0.95, u), 0.9));   // (r1) mira a Maxi, no al techo
     Object.assign(pr, { ...CARA.sonrisa, ojos: { ...pr.ojos, abiertos: 0.95, feliz: 0.4 }, cejas: { alto: 0.4, ang: 0.05 }, boca: { sonrisa: 0.7, abierta: 0, ancho: 1.06 } });
     if (pa === "Q4b" && t < T.sienta) Object.assign(pr, { cejas: { alto: 0.5, ang: -0.1, asim: 0.3 }, boca: { sonrisa: 0.4, abierta: 0, ancho: 0.95 } });   // "Tirala." seco
     pr.manoD = MATE_D; pr.codoD = CODO_MATE_D; pr.manoI = [0.26, 0.04, 0.32]; pr.codoI = [0.9, -0.6, -0.1];
@@ -1268,9 +1273,9 @@ function poseMaxi(t, pa) {
     SPK(pr, [T.m3, "m3", 0.65]);
     return pr;
   }
-  if (["P3", "P3p", "P3m", "P3s", "P3k", "P3w", "P3x"].includes(pa)) {
+  if (["P3", "P3p", "P3m", "P3s", "P3k", "P3w", "P3r", "P3x"].includes(pa)) {
     const pr = BASE(MAX_3.x, MAX_3.z, 0, t);
-    const cam = pa === "P3m" ? CAM_M3 : pa === "P3x" ? CAM_MX : CAM_GEN;
+    const cam = pa === "P3m" ? CAM_M3 : pa === "P3x" ? CAM_MX : pa === "P3r" ? CAM_P3R : CAM_GEN;
     pr.giro = cheat(MAX_3.x, MAX_3.z, CAJA_POS.x, CAJA_POS.z, cam, 0.5);
     Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(CAJA_POS.x, 1.0, CAJA_POS.z), 1.2, 0.9));
     Object.assign(pr, { ...CARA.neutra, ojos: { ...pr.ojos, abiertos: 0.95, feliz: 0.05 }, cejas: { alto: 0.3, ang: 0.2 }, boca: { sonrisa: 0.05, abierta: 0, ancho: 0.95 } });
@@ -1318,7 +1323,7 @@ function poseMaxi(t, pa) {
     pr.giro = pa === "Q4b" ? cheat(1.05, -1.75, CAJA_POS.x, CAJA_POS.z, CAM_Q4B, 0.4) : giroA(0.75, -2.9, CAM_Q4M[0], CAM_Q4M[2]) + 0.25;
     Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(CAJA_POS.x, 1.2, CAJA_POS.z), 1.2, 0.9));
     Object.assign(pr, { ...CARA.neutra, ojos: { ...pr.ojos, abiertos: 0.95, feliz: 0.2 }, cejas: { alto: 0.55, ang: 0.3 }, boca: { sonrisa: 0.25, abierta: 0, ancho: 1.0 } });
-    pr.manoI = [0.3, 0.08, 0.12]; pr.codoI = [1, -0.3, -0.2];
+    pr.manoI = [0.4, 0.22, 0.3]; pr.manoD = [-0.4, 0.22, 0.3]; pr.codoI = [1, -0.6, -0.1]; pr.codoD = [-1, -0.6, -0.1];   // (r1) la caja aplastada en las dos manos, adelante
     SPK(pr, [T.m24, "m24", 0.65]);
     return pr;
   }
@@ -1330,7 +1335,7 @@ function posWalterQ4(t, pa) {
   return { x: WAL_4.x, z: WAL_4.z, k: 1 };
 }
 function poseWalter(t, pa) {
-  if (["P1", "P1g", "P2a", "P2c", "P3w"].includes(pa)) {
+  if (["P1", "P1g", "P2a", "P2c", "P3w", "P3r"].includes(pa)) {
     let x = WAL_P.x, z = WAL_P.z;
     const pr = BASE(x, z, 0, t);
     pr.giro = cheat(x, z, OSC_1.x, OSC_1.z, CAM_GEN, 0.55);
@@ -1344,7 +1349,7 @@ function poseWalter(t, pa) {
       const s = eio(sg(t, T.pulgar + 0.45, T.pulgar + 1.3));
       if (s > 0) { pr.giro = lerp(pr.giro, Math.PI / 2, Math.min(1, s * 3)); pr.x = lerp(x, x + 1.6, s); pr.z = lerp(z, z - 0.6, s); pr.paso = 1; }
     }
-    if (pa === "P2c" || pa === "P3w") {
+    if (pa === "P2c" || pa === "P3w" || pa === "P3r") {
       // la sombrilla al hombro izquierdo (el derecho lo tapa el capó abierto), la heladerita en la derecha
       pr.manoI = [0.27, 0.42, 0.12]; pr.codoI = [1, -0.7, 0.1];
       pr.manoD = [-0.31, -0.1, 0.02]; pr.codoD = null;
@@ -1388,9 +1393,9 @@ function poseWalter(t, pa) {
 function poseHugo(t, pa) {
   if (pa === "P3h") {
     const pr = BASE(HUG_S.x, HUG_S.z, 0, t);
-    pr.giro = giroA(HUG_S.x, HUG_S.z, CAM_HS[0], CAM_HS[2]) - 0.25;
+    pr.giro = giroA(HUG_S.x, HUG_S.z, CAM_HS[0], CAM_HS[2]) - 0.75;   // (r1) de 3/4 con el lado del celular a cámara
     Object.assign(pr, { ...CARA.neutra, ojos: { x: 0.2, y: 0, abiertos: 0.95, feliz: 0.2 }, cejas: { alto: 0.35, ang: 0.1 }, boca: { sonrisa: 0.3, abierta: 0, ancho: 1.0 } });
-    pr.cabeza = { giro: 0.25, asiente: 0.02, ladea: 0.05 };
+    pr.cabeza = { giro: 0.55, asiente: 0.02, ladea: 0.05 };
     pr.manoI = OREJA_I; pr.codoI = CODO_OREJA_I; pr.manoD = [-0.28, 0.32, 0.36]; pr.codoD = [-0.9, -0.6, -0.1];   // la otra mano en el mostrador
     SPK(pr, [T.h11, "h11", 0.65]);
     return pr;
@@ -1465,7 +1470,7 @@ function renderAt(tIn) {
   let zW = CARW.z;
   let xW = CARW.x;
   if (pa === "Q4a") { zW = lerp(CARW.z, -9.5, Math.pow(sg(tt, T.q4a + 0.05, T.entraG - 0.05), 1.6)); xW = CARW.x + 1.5 * sg(zW, CARW.z, -5.2); }
-  autoW.visible = !(pa === "Q4a" && tt >= T.entraG - 0.05) && !["Q4m", "Q4b", "C"].includes(pa);
+  autoW.visible = !["Q4a", "Q4m", "Q4b", "C"].includes(pa);   // (r1) en Q4a el de Walter ya se fue
   autoW.position.set(xW, 0, zW);
   for (const r of uw.ruedas) r.rotation.x = -zW * 3.3;
   uw.capot.rotation.x = armado ? 0 : -1.05; uw.vano.visible = !armado; uw.varilla.visible = !armado;
@@ -1486,10 +1491,10 @@ function renderAt(tIn) {
   const ponerP = (per, pr) => { if (pr) { per.raiz.visible = true; per.poner(pr); } };
   const enTaller = !enOficina && !enHugo;
   MOCHILA.visible = !parte2 && ["P1", "P1g", "P2a"].includes(pa);
-  LENTES.visible = parte2 || ["P2c", "P3w"].includes(pa);
+  LENTES.visible = parte2 || ["P2c", "P3w", "P3r"].includes(pa);
   const inserto = typeof pl[2] === "string";
   if (enTaller && !inserto) {
-    if (pa !== "Q2" && pa !== "Q4m" && pa !== "P3x" && pa !== "P3h" && pa !== "P3m" && pa !== "P3k" && pa !== "Q4a") ponerP(oscar, poseOscar(tt, pa));
+    if (pa !== "Q2" && pa !== "Q4m" && pa !== "P3h" && pa !== "P3m" && pa !== "Q4a") ponerP(oscar, poseOscar(tt, pa));
     if (pa !== "P3p" && pa !== "P3k") ponerP(maxi, poseMaxi(tt, pa));
     if (["P1", "P1g", "P2a", "P2c", "P3w", "Q4", "Q4d"].includes(pa)) ponerP(walter, poseWalter(tt, pa));
     if (pa === "Q2") ponerP(hugo, poseHugo(tt, pa));
@@ -1497,24 +1502,26 @@ function renderAt(tIn) {
   else ponerP(hugo, poseHugo(tt, pa));
   // ---- utilería en las manos ----
   // el mate de Óscar (izquierda de pie en P1/Q1/Q4; derecha sentado)
-  if (oscar.raiz.visible && pa !== "P3k" && pa !== "P3w" && !(pa === "P3s")) {
+  if (oscar.raiz.visible && !["P3k", "P3w", "P3r", "P3s"].includes(pa)) {
     const izq = P1_O.includes(pa) || ["Q1", "Q1d", "Q3", "Q4", "Q4d", "Q4a"].includes(pa);
     const h = manoPos(oscar, izq ? 0 : 1); MATE.visible = true; MATE.position.copy(h).add(V3(0, -0.07, 0.0)); MATE.rotation.set(0, oscar.raiz.rotation.y + (izq ? -0.6 : 0.6), 0);
   }
   if (pa === "P3s" && oscar.raiz.visible) { MATE.visible = true; MATE.position.set(BANCO.x - 0.6, BANCO.alto, BANCO.z + 0.1); MATE.rotation.set(0, 0.4, 0); }
-  if (pa === "P3k" || pa === "P3w") { MATE.visible = true; MATE.position.set(BANCO.x - 0.6, BANCO.alto, BANCO.z + 0.1); MATE.rotation.set(0, 0.4, 0); }
+  if (pa === "P3k" || pa === "P3w" || pa === "P3r") { MATE.visible = true; MATE.position.set(BANCO.x - 0.6, BANCO.alto, BANCO.z + 0.1); MATE.rotation.set(0, 0.4, 0); }
   // el celular de Óscar en la oreja (P3: llama a Hugo); en la pausa lo baja
   if (oscar.raiz.visible && ["P3", "P3p", "P3m"].includes(pa)) { celEnOreja(celO, oscar); dibujarLlamaO(); }
-  if (hugo.raiz.visible && pa === "P3h") { celEnOreja(celH, hugo); dibujarLlamaH(); }
+  if (hugo.raiz.visible && pa === "P3h") {   // (r1) el celular de Hugo en la mano, contra la oreja, con la pantalla hacia la cámara
+    const h = manoPos(hugo, 0), ore = hugo.cabeza.localToWorld(V3(0.3, 0.27, 0.05)); celH.visible = true; celH.scale.setScalar(1.5);
+    celH.position.copy(h).lerp(ore, 0.45).add(V3(0, 0.03, 0.06)); celH.lookAt(CAM_HS[0], celH.position.y, CAM_HS[2]); celH.rotateZ(-0.25); dibujarLlamaH(); }
   // el trapo de Maxi (P1)
   if (maxi.raiz.visible && ["P1", "P1m", "P1p", "P1g"].includes(pa)) { TRAPO.visible = true; TRAPO.position.copy(manoPos(maxi, 1)); TRAPO.rotation.set(0.2, maxi.raiz.rotation.y, 0.3); }
   // Walter: la sombrilla al hombro (o arriba) y la heladerita
-  if (walter.raiz.visible && ["P2c", "P3w", "Q4", "Q4d"].includes(pa)) {
-    SOMBRILLA.visible = true; const izqM = pa === "P2c" || pa === "P3w"; const h = manoPos(walter, izqM ? 0 : 1), g = walter.raiz.rotation.y;
+  if (walter.raiz.visible && ["P2c", "P3w", "P3r", "Q4", "Q4d"].includes(pa)) {
+    SOMBRILLA.visible = true; const izqM = pa === "P2c" || pa === "P3w" || pa === "P3r"; const h = manoPos(walter, izqM ? 0 : 1), g = walter.raiz.rotation.y;
     const fwd = V3(Math.sin(g), 0, Math.cos(g)), izq = V3(Math.cos(g), 0, -Math.sin(g));
     const arriba = pa === "Q4d" ? eio(sg(tt, T.w23 - 0.15, T.w23 + 0.2)) : 0;
     // al hombro: el palo sube hacia atrás y afuera (no cruza la cabeza); levantada: casi vertical, inclinada afuera
-    const atr = pa === "Q4" || pa === "Q4d" ? -0.3 : -0.6, lat = pa === "Q4" || pa === "Q4d" ? -0.18 : -0.22;
+    const atr = pa === "Q4" || pa === "Q4d" ? -0.12 : pa === "P3r" ? 0.12 : -0.6, lat = pa === "Q4" || pa === "Q4d" ? -0.42 : -0.22;   // (r1) en P3r (desde atrás) inclinada hacia adelante: no tapa la cámara   // (r1) en Q4 más vertical y afuera: no toca la nuca
     const dir = V3(0, 0.78, 0).addScaledVector(fwd, lerp(atr, 0.12, arriba)).addScaledVector(izq, lerp(izqM ? 0.3 : lat, -0.06, arriba));
     SOMBRILLA.position.copy(h); orientar(SOMBRILLA, dir, izqM ? izq.clone() : izq.clone().negate());
     if (!(pa === "Q4d" && tt > T.llave - 0.3)) { HELADERA.visible = true; HELADERA.position.copy(manoPos(walter, izqM ? 1 : 0)).add(V3(0, 0.02, 0)); HELADERA.rotation.set(0, g, 0); }
@@ -1525,12 +1532,12 @@ function renderAt(tIn) {
   // Q2: el lector de Maxi (la luz roja sobre la etiqueta)
   if (maxi.raiz.visible && pa === "Q2") {
     LECTOR.visible = true; const h = manoPos(maxi, 1), cj = V3(CAJA_BANCO.x - 0.1, BANCO.alto + CAJA_D.h, CAJA_BANCO.z);
-    LECTOR.position.copy(h).add(V3(0, 0.04, 0)); orientar(LECTOR, V3(0, 1, 0), cj.clone().sub(LECTOR.position).setY(0));
+    LECTOR.scale.setScalar(1.7); LECTOR.position.copy(h).add(V3(0, 0.05, 0)); orientar(LECTOR, V3(0, 1, 0), cj.clone().sub(LECTOR.position).setY(0));
     LECTOR.lookAt(cj); LECTOR.rotateY(0);
     if (en(tt, T.scan - 0.05, T.scan + 0.3)) { const a = LECTOR.localToWorld(V3(0, 0, 0.12)); const d = cj.clone().sub(a); HAZ_L.visible = true; HAZ_L.position.copy(a).addScaledVector(d, 0.5); HAZ_L.scale.set(1, d.length(), 1); HAZ_L.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); LINEA_L.visible = true; LINEA_L.position.copy(cj).add(V3(0, 0.004, 0)); LINEA_L.rotation.set(-Math.PI / 2, 0, 0.3); }
   }
   // Q4m / Q4b: la caja aplastada bajo el brazo de Maxi
-  if (maxi.raiz.visible && (pa === "Q4m" || pa === "Q4b")) { CAJA_PLANA.visible = true; const h = manoPos(maxi, 0), g = maxi.raiz.rotation.y; CAJA_PLANA.position.copy(h).add(V3(0, 0.2, 0)).addScaledVector(V3(Math.cos(g), 0, -Math.sin(g)), 0.12).addScaledVector(V3(Math.sin(g), 0, Math.cos(g)), 0.05); CAJA_PLANA.rotation.set(0, g + 0.35, 0.06, "YXZ"); }
+  if (maxi.raiz.visible && pa === "Q4m") { CAJA_PLANA.visible = true; const g = maxi.raiz.rotation.y, h = manoPos(maxi, 0).add(manoPos(maxi, 1)).multiplyScalar(0.5); CAJA_PLANA.position.copy(h).add(V3(0, 0.02, 0)).addScaledVector(V3(Math.sin(g), 0, Math.cos(g)), 0.04); CAJA_PLANA.rotation.set(-0.12, g, 0, "YXZ"); }   // (r1) en las dos manos, adelante
   // ---- las pantallas de la tablet del atril ----
   if (parte2) {
     if (pa === "Q1" || pa === "Q1t" || pa === "Q1d") dibujarOrden(tt >= T.espera ? 3 : tt >= T.tarjeta ? 2 : tt >= T.pide ? 1 : 0, pu(sg(tt, T.pide - 0.15, T.pide + 0.45)));
@@ -1556,7 +1563,7 @@ function renderAt(tIn) {
   if (pl[2] === "avisoW") {
     // el celular de Walter boca arriba en el escritorio: se prende con el aviso; push-in
     celW.visible = true; celW.scale.setScalar(1); celW.position.set(OFX + 0.22, MESA.y + 0.025 + 0.0068, 0.05); celW.rotation.set(-Math.PI / 2, 0, Math.PI + 0.1, "XYZ");
-    dibujarAvisoW(tt >= T.notiW ? 1 : 0);
+    dibujarAvisoW(tt >= T.notiW ? 1 : 0, tt);
     camPantalla(celW, V3(0, 0, 0.007), V3(0, 0, 1), 0.152, lerp(0.74, 0.9, eio(sg(t, pl[1], pl[1] + 1.4))), 40, t);
   }
   if (pa === "Q2p" && walter.raiz.visible) { celW.visible = true; celW.scale.setScalar(1.25); celW.position.set(OFX + 0.22, MESA.y + 0.025 + 0.0068, 0.05); celW.rotation.set(-Math.PI / 2, 0, Math.PI + 0.1, "XYZ"); dibujarAvisoW(1); }
@@ -1583,17 +1590,18 @@ function renderAt(tIn) {
     if (pa === "P1x") habla("o4", oscar, T.o4, { sobre: 140 });
     if (pa === "P1g") habla("o5", oscar, T.o5, { sobre: 120 });
     if (pa === "P2a") { habla("w6", walter, T.w6, { hasta: T.o7 - 0.05 }); habla("o7", oscar, T.o7, { sobre: 100 }); }
-    if (pa === "P2c") { habla("w8", walter, T.w8, { hasta: T.o9 - 0.05, dx: 200 }); habla("o9", oscar, T.o9, { sobre: 100, hasta: T.rot1 + 0.05 }); rot("p2", T.rot1, 1560); guia(0, T.rot1, 540, 1560 - ROT_.p2.userData.H / 2 - 6, V3(CARW.x, 1.0, CARW.z + 1.2)); }
+    if (pa === "P2c") { habla("w8", walter, T.w8, { hasta: T.o9 - 0.05, dx: 200 }); habla("o9", oscar, T.o9, { sobre: 100, hasta: T.rot1 + 0.05 }); rot("p2", T.rot1, 1700, 99, 380); guia(0, T.rot1, 380, 1700 - ROT_.p2.userData.H / 2 - 6, V3(CARW.x + 0.2, 0.85, CARW.z + 1.3)); }   // (r1) el rótulo abajo a la izquierda, sobre el auto: no tapa la caja
     if (pa === "P3") habla("o10", oscar, T.o10, { dual: true, sobre: 130 });
     if (pa === "P3h") habla("h11", hugo, T.h11, { sobre: 130 });
     if (pa === "P3m") habla("m12", maxi, T.m12, { dual: true, sobre: 130 });
-    if (pa === "P3w") { habla("w6b", walter, T.w6b, { hasta: T.o13 - 0.05 }); habla("o13", oscar, T.o13, { dual: true, sobre: 120 }); }
+    if (pa === "P3w") habla("w6b", walter, T.w6b, { sobre: 130 });
+    if (pa === "P3r") habla("o13", oscar, T.o13, { dual: true, sobre: 120 });
     if (pa === "Q1") habla("o15", oscar, T.o15, { dual: true, sobre: 120 });
     if (pa === "Q1t") { if (t < T.o15 + LEN.o15 + 0.05) techo(GL.o15, 1, null, 200); rot("q1", T.rotQ1, 1700); }
     if (pa === "Q1d") { habla("m16", maxi, T.m16, { hasta: T.o17 - 0.05, sobre: 120 }); habla("o17", oscar, T.o17, { dual: true, sobre: 120 }); }
     if (pa === "Q2") habla("h18", hugo, T.h18, { sobre: 120 });
     if (pa === "Q2p") habla("w19", walter, T.w19, { sobre: 130 });
-    if (pa === "Q3") { if (t >= T.o20 - 0.04) { const [g, e] = fase("o20", T.o20); techo(g, e, null, 200); } rot("q3", T.rotQ3, 1700); }
+    if (pa === "Q3") rot("q3", T.rotQ3, 250);   // (r1) arriba: no tapa el renglón de Daniel
     if (pa === "Q4") habla("w21", walter, T.w21, { dual: true, sobre: 120 });
     if (pa === "Q4d") { habla("o22", oscar, T.o22, { hasta: T.w23 - 0.05, sobre: 120 }); habla("w23", walter, T.w23, { sobre: 120, dx: 150 }); }
     if (pa === "Q4a") { rot("q4", T.rotQ4, 1560); guia(0, T.rotQ4, 540, 1560 - ROT_.q4.userData.H / 2 - 6, V3(CARW.x, 0.9, CARW.z + 0.8)); }
@@ -1603,7 +1611,7 @@ function renderAt(tIn) {
   renderer.render(scene, camera);
 }
 const fin = (k) => T[k] + LEN[k];
-const CAM_PORTADA = [1.0, 1.35, 0.6, 1.35, 1.05, -3.2, 48];   // jueves: Walter con la sombrilla en el portón y Óscar sentado en la caja con el mate
+const CAM_PORTADA = [0.2, 1.3, -0.1, 1.35, 1.05, -3.3, 50];   // jueves: Walter con la sombrilla en el portón y Óscar sentado en la caja con el mate
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
 window.__tresDbg = (t) => { renderAt(t); const cab = (p) => p.raiz.visible ? enPantalla(p.cabeza.getWorldPosition(new THREE.Vector3())).map((v) => Math.round(v)) : null; return { plano: planoActual, cam: camera.position.toArray().map((v) => +v.toFixed(2)), avisos: AVISOS.slice(), oscar: cab(oscar), walter: cab(walter), maxi: cab(maxi), hugo: cab(hugo) }; };

@@ -1,3 +1,7 @@
+> (constructor, r1) La palabra del cierre es **LLEGÓ** (decisión del coordinador). Lo construido difiere de este plan: ver
+> NOTAS-constructor.md (recortes de la ronda 1: sin el miércoles, sin "¿Sale o no sale?", sin la línea de Óscar en Q3,
+> el pedido de la parte 2 el viernes 11/12 a las 17:00).
+
 # taller-el-repuesto · plan · TALLERES MECÁNICOS, dolor + solución (3D real), ~51,8 s
 
 **De qué trata.** "Mecánica Óscar", la semana del lunes 14/12/2026. El hatchback blanco de Walter (SBC 4127) está
@@ -17,7 +21,7 @@ la caja, Maxi la escanea y a Walter le llega solo "Llegó tu radiador. Tu auto s
 el panel "Esperando repuesto" marca el atrasado de Sergio (**"Lo de Sergio viene atrasado. Ya le aviso."**); el miércoles
 12:00 Walter entra con la sombrilla (**"¡Óscar! Vine a las doce."** / **"Y sale a las doce."** / **"¡A La Paloma!"**),
 entra otro auto al lugar, y Maxi con la caja aplastada: **"Jefe, ¿y la caja?"** / **"Tirala. Me compré un banquito."**.
-Cierre: Óscar a cámara: **"Comentá REPUESTO y te mando cómo funciona para tu taller."**
+Cierre: Óscar a cámara: **"Comentá LLEGÓ y te mando cómo funciona para tu taller."**
 
 - **Producto: sistema a medida de pedidos de repuestos atados a la orden de trabajo** (sistema a medida; NO es agente de
   IA y no se lo llama así, ni "bot"). Lo que hace y se muestra: desde la orden, el taller registra el pedido del repuesto
@@ -91,7 +95,7 @@ Hugo como en `taller-te-transfiero`) · cartel = **Rasalgethi**, toma nueva ("Un
 | 23-walter | Walter | Umbriel | ¡A La Paloma! | Q4 |
 | 24-maxi | Maxi | Puck | Jefe, ¿y la caja? | Q4 |
 | 25-oscar | Óscar | Charon | Tirala. Me compré un banquito. | Q4 (remate chico) |
-| 26-oscar | Óscar | Charon | Comentá REPUESTO y te mando cómo funciona para tu taller. | cierre |
+| 26-oscar | Óscar | Charon | Comentá LLEGÓ y te mando cómo funciona para tu taller. | cierre |
 
 Palabras habladas: ~107 en 26 archivos (con 06 y 07 reusados: ~111 dichas). **26 tomas a generar.** Graciela, Sergio y
 Daniel sin voz (Graciela solo entra con su auto en Q4; Sergio y Daniel solo en el panel).
@@ -134,7 +138,7 @@ Daniel sin voz (Graciela solo entra con su auto en Q4; Sergio y Daniel solo en e
 | **Q2** 31,0-37,2 | Chip "Martes, 11:10."; plano medio del mostrador del taller: Hugo apoya la caja "RADIADOR". Maxi pasa el lector por la etiqueta (pip, luz roja del lector). **Inserto de la tablet (1,6 s).** Corte a la oficina de Walter: el celular boca arriba en el escritorio se ilumina; **inserto del celular ≥ 60 % con push-in (1,8 s)**. Walter levanta el puño, la sombrilla apoyada atrás. | Mostrador, caja, lector de mano (pistola de código de barras navy). Escritorio de oficina de Walter (de taller-quien-autorizo). | Tablet: "Recibido ✓ · Radiador · Orden 1.652 · Walter" / "Avisado: Maxi ✓ · Walter ✓". **Chat genérico de "Mecánica Óscar"** (sin logo ni verde de WhatsApp): "Hola Walter. Llegó tu radiador. Tu auto sale mañana a las 12." |
 | **Q3** 37,2-41,4 | La tablet del atril a pantalla, **push-in al panel (2,5 s)**; el dedo de Óscar toca "Avisar a Sergio" → "Avisado ✓". | Tablet. | **Panel "Esperando repuesto":** "SBC 4127 · Walter · Radiador · Llegó mar 11:10 ✓" (verde) · "SAF 7713 · Sergio · Kit de embrague · Prometido lun 14/12 · Atrasado 1 día" (rojo apagado, aviso que pulsa) + botón [Avisar a Sergio] · "SDA 6182 · Daniel · Rótulas · Llega jue 17/12" (crema). Rótulo verde (1,3 s): "Si el proveedor se atrasa, te enterás antes que el cliente". |
 | **Q4** 41,4-48,6 | Chip "Miércoles, 12:00."; el plano general del portón (el de P2): el auto de Walter armado, capó cerrado. Walter entra con la sombrilla y la heladerita; Óscar le da la llave (plano a dos). Walter levanta la sombrilla. El auto sale por el portón (1,0 s) y entra el de Graciela al lugar (1,0 s). Maxi cruza con la caja aplastada; Óscar se sienta en el banquito nuevo (plano medio, push-in corto). | Banquito de taller (asiento redondo navy, tres patas metálicas). Caja aplastada. Llave. Auto de Graciela. | Burbujas. Rótulo verde con guía al lugar (1,3 s): "Salió al otro día · el lugar, libre". |
-| **Cierre** 48,6-51,8 | Óscar a cámara, sentado en el banquito, mate en mano; la tablet en el atril atrás con "Esperando repuesto: 2"; push-in suave. | Taller. | Tarjeta "Comentá" / "REPUESTO" (recuadro verde) / "y te mando cómo funciona para tu taller" desde "Comentá" · el último 1,5 s, línea chica "Cada repuesto pedido, en la orden y con aviso cuando llega" / "scalerics.com" en verde. |
+| **Cierre** 48,6-51,8 | Óscar a cámara, sentado en el banquito, mate en mano; la tablet en el atril atrás con "Esperando repuesto: 2"; push-in suave. | Taller. | Tarjeta "Comentá" / "LLEGÓ" (recuadro verde) / "y te mando cómo funciona para tu taller" desde "Comentá" · el último 1,5 s, línea chica "Cada repuesto pedido, en la orden y con aviso cuando llega" / "scalerics.com" en verde. |
 
 ## Objetos nuevos (que no se confundan con otra cosa)
 - **El frente del auto sin radiador**: capó abierto con la varilla, el hueco donde va el radiador (rectángulo oscuro

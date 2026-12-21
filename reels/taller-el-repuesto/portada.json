@@ -5,10 +5,9 @@
  "sello": "TALLERES",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
- "zoom": 1.0,
- "foco": "35%",
+ "zoom": 1.08,
+ "foco": "36%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
- "fondo_limpio": "portada-src/fondo-limpio-JUEVES.png",
- "nota": "t 11,5 (jueves, P2c) con CAM_PORTADA: Walter con lentes, sombrilla y heladerita en el portón, Óscar sentado en la caja del radiador con el mate (de espaldas a 3/4). Fondo limpio: LIMPIO=1 VER=portada SINAUDIO=1 node gen.mjs + ./snap.sh 11.5 portada (después volver a correr SINAUDIO=1 node gen.mjs)."
+ "fondo_limpio": "portada-src/fondo-limpio-JUEVES.png"
 }
