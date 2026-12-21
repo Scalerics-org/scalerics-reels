@@ -1,0 +1,48 @@
+[sin narrador Orus: el chiste va en burbujas y en objetos: Héctor paga "menos las devoluciones", la montaña de cajas sin nombre en "el rincón" del depósito (con una guirnalda arriba, como un arbolito), Graciela que también descuenta "las del rincón", el aceite que está en el rincón pero no en el stock ("Cuenta. En contra.") y el remate del remate "Al rincón. Se descuenta solo."; la solución en la interfaz recreada (Graciela carga la devolución con foto y motivo, el chofer la retira y la escanea, la nota de crédito le llega sola atada a esa devolución, el stock se ajusta: lo aplastado a merma, el aceite sano vuelve a la venta, el saldo de Héctor ya descontado, el panel "Devoluciones · diciembre") · voces por archivo en partes/*.txt (partes/lineas.tsv) · 19 tomas, 89 palabras; 01, 07, 09 y 11 se oyen dos veces (mismo audio en la parte 2): 109 palabras oídas con las 5 del cartel · estimado ~47,2 s: parte 1 0-21,6 · cartel 21,6-23,4 · parte 2 23,4-43,8 · cierre 43,8-47,2 (parte 2 + cierre 23,8 s = 50 %; 54 % con el cartel)]
+[parte 1 · el problema · Distribuidora Rubén, 29 de diciembre, cobranza de fin de año]
+[0-5,2 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba y chip "29 de diciembre · Cobranza" · la oficina vidriada de Rubén: Héctor sentado del otro lado del escritorio con el celular en una mano y la tira de la calculadora en la otra ("412.000 − 48.000 devol. = 364.000"), Rubén con el mate · por el vidrio, atrás y desenfocada, una montaña de cajas en un rincón del depósito con una guirnalda arriba]
+HECTOR: Rubén, te pago. Menos las devoluciones.
+RUBEN: ¿Qué devoluciones?
+[pausa 0,5 s · Héctor señala con el pulgar por el vidrio, sin darse vuelta]
+HECTOR: Las del rincón.
+[5,2-6,8 · P2 · grúa por el vidrio hacia abajo: EL RINCÓN llena el cuadro: cajas kraft apiladas hasta el techo, abolladas, con cinta rota, sin nombre (pan dulce, aceite, galletitas, una caja de sidra con una mancha), un cartón con fibrón "DEVOLUCIONES" y la guirnalda con una estrella arriba, como un arbolito · rótulos rojo apagado con guía: "¿De quién?" · "¿Nota de crédito? No"]
+[6,8-11,4 · P3 · vuelve a Rubén en la baranda de la oficina · vibra el celular: "Rotisería Graciela" · altavoz]
+GRACIELA (altavoz): Rubén, te descuento seis de pan dulce.
+RUBEN: ¿Las del rincón?
+GRACIELA (altavoz): Esas.
+[rótulo rojo apagado: "Descontado este mes: − $ 84.000 · Notas de crédito: 0"]
+[11,4-17,0 · P4 · el depósito: Nico frente al estante del aceite VACÍO, con la tablet que dice "Aceite girasol ×12 · Stock: 0"]
+NICO: Jefe, no hay aceite. ¿Pido?
+[Rubén, sin mirar, señala el rincón con el mate: asoman diez cajas de aceite sanas en la base de la pila]
+RUBEN: Hay. En el rincón.
+NICO: ¿Eso cuenta?
+[pausa ≥ 0,6 s · Rubén mira la pila]
+RUBEN: Cuenta. En contra.
+[rótulo rojo apagado: "Aceite ×10: devuelto, descontado… y comprado otra vez"]
+[17,0-21,6 · P5 · Héctor ya en la puerta de la oficina, yéndose, el celular con "Transferido $ 364.000"]
+HECTOR: Y en enero te devuelvo lo de las fiestas.
+[pausa ≥ 0,7 s · Rubén mira el rincón]
+RUBEN: Al rincón. Se descuenta solo.
+[Darío pasa y tira una caja más arriba de la pila; la estrella de la guirnalda se ladea · stinger]
+NARRADOR: Un sistema de devoluciones más tarde.
+[cartel · 21,6-23,4 · time card verde de marca: "Un sistema de devoluciones" / "más tarde…" (nunca "Scalerics") · Rasalgethi]
+[parte 2 · la solución · el mismo diciembre]
+[23,4-27,0 · Q1 · la Rotisería Graciela: en el mostrador, una caja de pan dulce aplastada · Graciela le saca una foto con el celular · inserto: "Nueva devolución · Pan dulce 400 g ×12 · 6 cajas · Motivo: Llegó aplastado · [miniatura de la foto] · Enviar" → "Devolución D-118 enviada ✓ · La retira el chofer el jueves"]
+GRACIELA: Seis de pan dulce, aplastados. Foto y listo.
+[27,0-29,4 · Q2 · la vereda de la rotisería: el Ruso (chofer, mudo) escanea cada caja con el celular, beep por caja · inserto "D-118 · Retiradas 6 de 6 ✓" · corte al celular de Graciela que vibra: "Nota de crédito NC-0412 · Devolución D-118 · − $ 36.000 ✓" · Graciela asiente]
+[29,4-35,6 · Q3 · la oficina, el monitor (≥ 70 % del ancho): "Stock ajustado" · "D-118 Rotisería Graciela · Pan dulce ×6 · aplastado → merma" · "D-121 Súper Héctor · Aceite girasol ×12 · 10 cajas · mal enviado, sano → vuelve a la venta" · "Aceite girasol: 0 → 10" · Nico frente al mismo estante]
+NICO: Jefe, no hay aceite. ¿Pido?
+RUBEN: Hay. Volvió a la venta.
+[Darío ya está poniendo las diez cajas en el estante, cada una con la etiqueta verde "D-121 ✓"]
+NICO: ¿Eso cuenta?
+RUBEN: Cuenta. A favor.
+[35,6-39,6 · Q4 · la oficina, el mismo encuadre del cuadro 0 (callback): Héctor sentado con el celular · por el vidrio, EL RINCÓN VACÍO: piso limpio con la franja verde pintada "DEVOLUCIONES" y un estante chico con dos cajas etiquetadas "A MERMA" / "A LA VENTA"]
+HECTOR: Rubén, te pago. Menos las devoluciones.
+RUBEN: Ya están descontadas.
+[inserto del celular de Héctor: "Súper Héctor · Diciembre · Facturas $ 412.000 · Devoluciones: 4 (D-121 aceite y 3 más) · Notas de crédito − $ 48.000 · A pagar $ 364.000" → "Pagado ✓"]
+[39,6-43,8 · Q5 · Héctor en la puerta, yéndose (mismo audio de P5)]
+HECTOR: Y en enero te devuelvo lo de las fiestas.
+RUBEN: Cargalo. Se descuenta solo.
+[inserto del monitor: panel "Devoluciones · diciembre": "23 devoluciones · Por motivo: vencido 9 · roto 8 · mal enviado 6 · Por cliente: Cafetería Marta 5 · Súper Héctor 4 · Rotisería Graciela 1 · … · Notas de crédito: 23 de 23 ✓ · Descontado sin nota: $ 0"]
+[cierre · 43,8-47,2 · Rubén a cámara en la baranda, el depósito atrás con el rincón ordenado, el mate · tarjeta que arranca sobre "Comentá": "Comentá" / "DEVOLUCIÓN" (recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último segundo: "Un sistema para tus devoluciones · scalerics.com"]
+RUBEN: Comentá DEVOLUCIÓN y te mando cómo funciona para tu distribuidora.

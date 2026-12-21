@@ -1,0 +1,14 @@
+{
+ "t": 6.0,
+ "chica": "29 de diciembre.",
+ "grande": "¿Qué devoluciones?",
+ "sello": "DISTRIBUIDORAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "35%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "BORRADOR: t y fondo_limpio los fija el constructor. Cuadro limpio de P2/P3 (~5,5-7,5 s): el rincón (la montaña de cajas con la guirnalda y el cartón DEVOLUCIONES) llenando la mitad de arriba, con Rubén en la baranda de espaldas o Héctor señalando con el pulgar; sin burbujas, rótulos, chip ni título."
+}
