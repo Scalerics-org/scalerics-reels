@@ -1,0 +1,67 @@
+[lo que dice y muestra el reel (borrador del guionista, 21-12) · sin narrador Orus salvo la toma del cartel: el chiste va en burbujas (el "¿Llegó?" / "Mañana." de cada día con Walter cada vez más de playa, la caja donde Óscar se sienta a tomar mate, "Te lo dejé el martes.", "Jefe… está sentado arriba.", "Recién, Walter. Recién."); la solución va en la interfaz recreada (la orden 1.652 con el pedido al proveedor, quién lo pidió y cuándo llega; el escaneo en la recepción; el WhatsApp a Walter "Llegó tu radiador. Tu auto sale mañana a las 12."; el panel "Esperando repuesto" con el atrasado) · voces por archivo en partes/*.txt (voz y tono en partes/lineas.tsv) · DURACIÓN ESTIMADA: ~51,8 s · parte 1 0-24,0 · cartel 24,0-26,2 · parte 2 26,2-48,6 · cierre 48,6-51,8 · parte 2 + cierre 25,6 s = 51,6 % sin contar el cartel]
+[parte 1 · el problema · "Mecánica Óscar" · la semana del lunes 14/12/2026 · el hatchback blanco de Walter (SBC 4127) estacionado ADENTRO, en el lugar al lado del elevador, con el capó abierto, el frente desarmado y el hueco del radiador vacío · en el parabrisas un papel "ESPERA RADIADOR"]
+[0-7,5 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y el chip "Lunes, 8:30." · plano general desde adentro hacia el portón: el auto de Walter con el capó abierto en primer término, Walter asomado al portón con la mochila del trabajo, Óscar con el mate al lado del banco, Maxi al fondo con un trapo · Walter ya está hablando]
+WALTER: Óscar, ¿llegó el radiador?
+[Óscar gira la cabeza hacia el fondo]
+ÓSCAR: Maxi, ¿llegó?
+[contraplano de Maxi]
+MAXI: ¿Usted lo pidió?
+[contraplano de Óscar]
+ÓSCAR: Lo pediste vos.
+[pausa de 0,7 s · plano a dos: Óscar y Maxi se miran · inserto chico (0,8 s) de un chat genérico en el celular de Óscar: "Hugo Repuestos" · un audio de 0:42 del viernes 11/12 · sin respuesta · se entiende "lo pedimos por audio y no sabemos ni cuándo ni quién"]
+ÓSCAR: Mañana llega, Walter.
+[Óscar le sonríe a Walter; Walter levanta el pulgar y se va]
+[7,5-14,1 · P2 · montaje, el MISMO plano general cada día (la regla de tres): cambia el chip, Walter en el portón cada vez más de vacaciones, Óscar sentado en una caja de cartón grande al lado del banco, con el mate (la caja con la etiqueta de costado, no se lee) · el auto de Walter sigue con el capó abierto]
+[7,5 · chip "Martes." · Walter con la mochila]
+WALTER: ¿Llegó?
+ÓSCAR: Mañana.
+[9,1 · chip "Miércoles." · Walter con lentes de sol en la cabeza · el mismo audio]
+WALTER: ¿Llegó?
+ÓSCAR: Mañana.
+[10,6 · chip "Jueves." · Walter con lentes de sol, sombrilla de playa al hombro y una heladerita · Óscar ya sentado en la caja, mate en mano]
+WALTER: El sábado me voy a La Paloma, eh.
+ÓSCAR: Mañana.
+[13,2-14,1 · rótulo rojo apagado con guía al auto (1,4 s, entra sobre "Mañana."): "Lugar ocupado: 5 días" / "3 trabajos que no entraron: $ 44.400"]
+[14,1-24,0 · P3 · remate · chip "Viernes, 9:00." · plano medio de Óscar sentado en la caja, celular en la oreja, mate en la otra mano]
+ÓSCAR: Hugo, el radiador de Walter. ¿Sale o no sale?
+[inserto chico de Hugo en su mostrador de repuestos, por teléfono (0,9 s), con una pantalla de llamada encima "Óscar Mecánica"]
+HUGO: Te lo dejé el martes.
+[pausa de 0,8 s · la música se corta seca · Óscar levanta la vista hacia Maxi; Maxi baja la vista despacio a la caja donde está sentado Óscar]
+MAXI: Jefe… está sentado arriba.
+[Óscar se para despacio · push-in a la caja: la etiqueta del costado, ahora de frente: "RADIADOR · MECÁNICA ÓSCAR" y el remito pegado "Entregado: mar 15/12 · 11:10" · el círculo del mate marcado en la tapa]
+[remate del remate · en ese instante Walter se asoma al portón con la sombrilla]
+WALTER: ¿Llegó?
+[el mismo audio · Óscar se pone delante de la caja, la tapa con el cuerpo]
+ÓSCAR: Recién, Walter. Recién.
+[Maxi mira a cámara · stinger]
+NARRADOR: Un pedido con aviso más tarde.
+[cartel · 24,0-26,2 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un pedido" / "con aviso" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · el mismo taller, la misma semana]
+[26,2-31,0 · Q1 · chip "Lunes, 8:30." · el mismo encuadre del cuadro 0, pero Óscar está en la tablet del atril]
+ÓSCAR: Radiador para Walter. Pedido.
+[inserto de la tablet ≥ 60 % con push-in (2,0 s): "Orden 1.652 · Walter · SBC 4127" · renglón "Radiador" · botón [Pedir al proveedor] → tarjeta "Pedido a: Hugo Repuestos" · "Pidió: Óscar · lun 14/12 · 8:32" · "Llega: mar 15/12" · el estado de la orden pasa a "Esperando repuesto" · rótulo verde "El pedido queda en la orden"]
+MAXI: ¿Quién lo pidió?
+[Óscar señala la tablet con el mate]
+ÓSCAR: Yo. Dice acá.
+[31,0-37,2 · Q2 · chip "Martes, 11:10." · Hugo deja la caja grande "RADIADOR" en el mostrador]
+HUGO: Óscar, el radiador.
+[Maxi le pasa el lector a la etiqueta: pip · inserto de la tablet (1,6 s): "Recibido ✓ · Radiador · Orden 1.652 · Walter" y abajo "Avisado: Maxi ✓ · Walter ✓" · corte: el celular de Walter en su escritorio de oficina, boca arriba, se ilumina · inserto del celular ≥ 60 % (1,8 s): chat genérico de "Mecánica Óscar": "Hola Walter. Llegó tu radiador. Tu auto sale mañana a las 12."]
+WALTER: ¡Llegó!
+[Walter, en su escritorio, levanta el puño · la sombrilla apoyada contra la pared atrás]
+[37,2-41,4 · Q3 · la tablet del atril a pantalla, push-in al panel "Esperando repuesto": "SBC 4127 · Walter · Radiador · Llegó mar 11:10 ✓" (verde) · "SAF 7713 · Sergio · Kit de embrague · Prometido lun 14/12 · Atrasado 1 día" (rojo apagado, con un aviso que pulsa) · "SDA 6182 · Daniel · Rótulas · Llega jue 17/12" (crema) · Óscar toca "Avisar a Sergio"]
+ÓSCAR: Lo de Sergio viene atrasado. Ya le aviso.
+[rótulo verde (1,3 s): "Si el proveedor se atrasa, te enterás antes que el cliente"]
+[41,4-48,6 · Q4 · chip "Miércoles, 12:00." · el mismo plano general del portón · el lugar del auto de Walter con su auto armado, el capó cerrado · Walter entra con la sombrilla y la heladerita]
+WALTER: ¡Óscar! Vine a las doce.
+[Óscar le da la llave]
+ÓSCAR: Y sale a las doce.
+[Walter levanta la sombrilla]
+WALTER: ¡A La Paloma!
+[el auto sale por el portón y entra otro (el de Graciela) al lugar · rótulo verde con guía al lugar (1,3 s): "Salió al otro día · el lugar, libre"]
+[Maxi pasa con la caja del radiador vacía y aplastada]
+MAXI: Jefe, ¿y la caja?
+[Óscar se sienta en un banquito de taller nuevo, con el mate]
+ÓSCAR: Tirala. Me compré un banquito.
+[corte directo al cierre]
+[cierre · 48,6-51,8 · Óscar a cámara, sentado en el banquito, la tablet en el atril atrás con "Esperando repuesto: 2" · tarjeta "Comentá" / "LLEGÓ" (en el recuadro verde) / "y te mando cómo funciona para tu taller" desde "Comentá" · el último 1,5 s, abajo chico: "Cada repuesto pedido, en la orden y con aviso cuando llega" / "scalerics.com" en verde]
+ÓSCAR: Comentá LLEGÓ y te mando cómo funciona para tu taller.
