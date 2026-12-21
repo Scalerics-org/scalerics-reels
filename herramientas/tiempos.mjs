@@ -7,32 +7,45 @@
 // y del pedido (en $STT_CACHE, o en la carpeta temporal de la máquina): volver a correrlo sobre el
 // mismo audio con el mismo guion no llama a Google y da exactamente lo mismo. El 1 al 15-12-2026 la
 // rutina hizo 7.707 llamadas (345 min, US$ 6,86), casi todas tomas cortas medidas más de una vez.
+// Cada tramo queda anotado en reels/<slug>/stt-uso.tsv y hay un tope por reel: ver stt-uso.mjs.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { llamar } from "./google.mjs";
+import { abrirRegistro, TOPE_SEG } from "./stt-uso.mjs";
 
 const CACHE = process.env.STT_CACHE || path.join(os.tmpdir(), "scalerics-stt");
 const BYTES_POR_SEGUNDO = 16000 * 2; // LINEAR16 mono a 16 kHz
+const SIN_TOPE = 3; // código de salida cuando el reel ya gastó su tope
 
 // Devuelve la respuesta de Speech-to-Text para un tramo, de la caché si ya se pidió igual.
-async function reconocer(pcm, config, uso) {
+async function reconocer(pcm, config, uso, registro) {
   const clave = crypto.createHash("sha256").update(JSON.stringify(config)).update(pcm).digest("hex");
   const archivo = path.join(CACHE, clave + ".json");
   try {
     const guardada = JSON.parse(fs.readFileSync(archivo, "utf8"));
     uso.cache++;
+    registro.anotar(0, "cache");
     return guardada;
   } catch {
     // no estaba (o quedó a medio escribir): se pide de nuevo
+  }
+  const seg = Math.ceil(pcm.length / BYTES_POR_SEGUNDO);
+  if (!registro.alcanza(seg)) {
+    // "oyó:" a stdout para que quede en medidas.tsv aunque el que llama filtre la salida
+    console.log(`oyó: (SIN MEDIR: el reel ya gastó ${registro.usados()} s de Speech-to-Text y el tope es ${TOPE_SEG} s; ver ${registro.archivo})`);
+    console.error("Tope de Speech-to-Text del reel: no midas variantes ni recortes, elegí con lo ya medido (partes/rec/medidas.tsv). " +
+      "Si de verdad hace falta más, corré con STT_TOPE_SEG=<segundos> y anotá por qué en NOTAS-constructor.md.");
+    process.exit(SIN_TOPE);
   }
   const j = await llamar("https://speech.googleapis.com/v1/speech:recognize", {
     config,
     audio: { content: pcm.toString("base64") },
   });
-  uso.segundos += Math.ceil(pcm.length / BYTES_POR_SEGUNDO);
+  uso.segundos += seg;
+  registro.anotar(seg, "google");
   try {
     fs.mkdirSync(CACHE, { recursive: true });
     const tmp = `${archivo}.${process.pid}.tmp`;
@@ -59,6 +72,7 @@ const TRAMO = 50, SOLAPE = 5;
 const frases = [...new Set(G.map((g) => g.replace(/[^\p{L}\p{N}]/gu, "")).filter(Boolean))].slice(0, 500);
 const oidas = [];
 const uso = { segundos: 0, cache: 0 };
+const registro = abrirRegistro(audio, CACHE);
 for (let desde = 0; desde < dur; desde += TRAMO) {
   const tmp = path.join(os.tmpdir(), `tramo-${process.pid}-${desde}.raw`);
   execSync(`ffmpeg -hide_banner -loglevel error -y -ss ${desde} -t ${TRAMO + SOLAPE} -i "${audio}" -ac 1 -ar 16000 -f s16le "${tmp}"`);
@@ -70,7 +84,7 @@ for (let desde = 0; desde < dur; desde += TRAMO) {
     languageCode: "es-UY",
     enableWordTimeOffsets: true,
     speechContexts: [{ phrases: frases }],
-  }, uso);
+  }, uso, registro);
   const seg = (s) => Number(String(s ?? "0s").replace("s", ""));
   for (const r of j.results ?? []) {
     for (const w of r.alternatives?.[0]?.words ?? []) {
@@ -82,7 +96,8 @@ for (let desde = 0; desde < dur; desde += TRAMO) {
   }
 }
 console.log("oyó:", oidas.map((w) => w.t).join(" "));
-console.log(`Speech-to-Text: ${uso.segundos} s cobrados` + (uso.cache ? `, ${uso.cache} tramo(s) de la caché (gratis)` : ""));
+console.log(`Speech-to-Text: ${uso.segundos} s cobrados` + (uso.cache ? `, ${uso.cache} tramo(s) de la caché (gratis)` : "") +
+  (registro.reel ? ` · el reel lleva ${registro.usados()} de ${TOPE_SEG} s` : ""));
 
 // Speech-to-Text pega el silencio de una pausa al principio de la palabra que sigue: si dentro
 // de una palabra termina un silencio, la palabra en realidad arranca ahí.
