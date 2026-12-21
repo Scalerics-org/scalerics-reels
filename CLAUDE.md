@@ -485,6 +485,14 @@ parlamento: **cada toma se mide una sola vez** (`medir-tomas.sh` deja el "oyó:"
 corrección no vuelven a correr `tiempos.mjs` sobre tomas ya medidas: leen `medidas.tsv` y los
 `pal-*.json`. `tiempos.mjs` guarda cada respuesta por el hash del audio y no vuelve a cobrar el mismo
 audio, pero una toma regenerada es audio nuevo y se cobra entera.
+**No midas con Speech-to-Text variantes de una toma** (tempos con `atempo`, recortes, pruebas en
+`partes/tmp/`): con la toma original ya medida, la variante dice lo mismo; elegí por duración.
+Del 15 al 17-12, ~1.300 de ~1.640 llamadas no fueron tomas medidas una vez (lo más probable,
+estas pruebas). **Tope por reel:** `tiempos.mjs`
+anota cada tramo en `reels/<slug>/stt-uso.tsv` (va a git con el reel) y corta en 300 s cobrados
+por reel (medir una vez todas las tomas cuesta 18 a 214 s). Si corta, imprime "oyó: (SIN
+MEDIR...)" y sale con código 3: elegí con lo ya medido. Subirlo (`STT_TOPE_SEG=<segundos>`) solo
+si de verdad falta medir algo, y anotá por qué en `NOTAS-constructor.md`.
 
 **Estilos visuales** (no repetir en la misma tanda; cada uno con paleta propia de 3 a 6 colores en
 el SPEC, fondo en `armar.mjs` y `compositions/ambiente.html`): tipografía gigante; papel y
