@@ -305,7 +305,7 @@ const CAJON = new THREE.Group();
   CAJON.add(caja(0.4, 0.16, 0.5, M.madera, 0, 0, -0.26, 0.01));
   sombras(CAJON);
   // el atril con las llaves ordenadas y unas llaves combinadas sueltas
-  for (let i = 0; i < 5; i++) { const k = caja(0.03, 0.012, 0.2, M.acero, 0.1 + i * 0.07, H + 0.006, 0.12, 0.004); k.rotation.y = 0.1 * (i - 2); g.add(k); }
+  if (false) for (let i = 0; i < 5; i++) { const k = caja(0.03, 0.012, 0.2, M.acero, 0.1 + i * 0.07, H + 0.006, 0.12, 0.004); k.rotation.y = 0.1 * (i - 2); g.add(k); }
 }
 const panelT = lienzo(1024, 586, (x, w, h) => {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);

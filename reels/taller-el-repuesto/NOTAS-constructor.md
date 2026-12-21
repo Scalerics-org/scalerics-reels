@@ -194,3 +194,16 @@ cierre 26,62 s = 50,1 %. (P3s +0,25 s para pararse entero; compensado con P3k→
   guías más gruesas (20/10), llave ×2,2, burbuja de "¡A La Paloma!" más a la derecha. El papel "ESPERA RADIADOR" en el
   capó se probó y se leía espejado y cortado desde el general: queda apagado (B1 sin cambio).
 - Mezcla (MEDIR=1): -14,1 LUFS, pico -3,0, mínimo voz-resto 8,4 LU, máximo sin voz -31,3.
+
+## Corrección r3 (revision-arte-r3.md, revision-sonido-guion-r3.md)
+Duración 53,20 s · P1 24,02 · P2 26,57 · cierre 50,21 (2,99 s) · parte 2 + cierre 26,63 s = 50,06 %.
+- **A1** P3w: Óscar se queda al costado (OSC_K) durante el plano de Walter y la cámara nueva [1,2, 1,45, -2,6 → Walter]
+  queda detrás de él: la cara de Walter entera. P3s no se tocó; P3r sigue arrancando detrás de la caja.
+- **M1** "Tirala. / Me compré / un banquito." en tres renglones (no toca los bordes). **M2** Q2: cámara desde arriba;
+  Hugo, después de apoyar la caja, da un paso a su izquierda y apoya las manos en el banco (torso y brazos a la vista); sin
+  las llaves sueltas del banco (los "palitos"). **M3** Q4a: cámara baja y cerrada sobre el lugar: el auto de Graciela
+  entra y queda grande y entero.
+- Bajos: Q1d más abierto (Maxi entero); cartel de Hugo más chico y más bajo; P3p corrido para que el celular no se corte;
+  w1 con crossfade de 12 ms en la /r/ (y los primeros 50 ms de d a -3 dB); Q1t arranca 0,2 s antes: la tablet dice
+  "Pedido" antes que la burbuja (q1d = q1t + 1,8 para no cambiar la duración).
+- Mezcla: -14,1 LUFS (mezcla.wav), mínimo voz-resto 9,9 LU, máximo sin voz -31,4.

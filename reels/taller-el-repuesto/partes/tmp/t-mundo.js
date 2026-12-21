@@ -166,7 +166,7 @@ const MOSTR = { x: HX, z: 0.5, alto: 1.0 };
   const arriba = mesh(new THREE.BoxGeometry(8, 2.6, 0.12), M.pared, HX, 2.5, -1.4); arriba.castShadow = false; HUGOS.add(arriba);
   HUGOS.add(caja(8, 0.05, 0.14, M.g, HX, 1.2, -1.38, 0.01));
   const carT = lienzo(1024, 220, (x, w, h) => { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 22, w, 22); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "HUGO REPUESTOS", 900, 130, w - 70); x.fillText("HUGO REPUESTOS", w / 2, h / 2 - 8); });
-  HUGOS.add(plano(2.0, 0.43, carT, HX, 2.28, -1.33));   // (r1) más bajo: entra en cuadro
+  HUGOS.add(plano(1.7, 0.37, carT, HX, 2.12, -1.33));   // (r1) más bajo: entra en cuadro
   // la estantería con cajas crema (etiquetas del atlas)
   for (const y of [0.95, 1.45, 1.95]) HUGOS.add(caja(3.2, 0.035, 0.42, M.navy3, HX, y, -1.1, 0.006));
   semilla = 77; let k = 5;

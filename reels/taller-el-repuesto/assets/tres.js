@@ -318,7 +318,7 @@ const CAJON = new THREE.Group();
   CAJON.add(caja(0.4, 0.16, 0.5, M.madera, 0, 0, -0.26, 0.01));
   sombras(CAJON);
   // el atril con las llaves ordenadas y unas llaves combinadas sueltas
-  for (let i = 0; i < 5; i++) { const k = caja(0.03, 0.012, 0.2, M.acero, 0.1 + i * 0.07, H + 0.006, 0.12, 0.004); k.rotation.y = 0.1 * (i - 2); g.add(k); }
+  if (false) for (let i = 0; i < 5; i++) { const k = caja(0.03, 0.012, 0.2, M.acero, 0.1 + i * 0.07, H + 0.006, 0.12, 0.004); k.rotation.y = 0.1 * (i - 2); g.add(k); }
 }
 const panelT = lienzo(1024, 586, (x, w, h) => {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h);
@@ -753,7 +753,7 @@ const MOSTR = { x: HX, z: 0.5, alto: 1.0 };
   const arriba = mesh(new THREE.BoxGeometry(8, 2.6, 0.12), M.pared, HX, 2.5, -1.4); arriba.castShadow = false; HUGOS.add(arriba);
   HUGOS.add(caja(8, 0.05, 0.14, M.g, HX, 1.2, -1.38, 0.01));
   const carT = lienzo(1024, 220, (x, w, h) => { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 22, w, 22); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "HUGO REPUESTOS", 900, 130, w - 70); x.fillText("HUGO REPUESTOS", w / 2, h / 2 - 8); });
-  HUGOS.add(plano(2.0, 0.43, carT, HX, 2.28, -1.33));   // (r1) más bajo: entra en cuadro
+  HUGOS.add(plano(1.7, 0.37, carT, HX, 2.12, -1.33));   // (r1) más bajo: entra en cuadro
   // la estantería con cajas crema (etiquetas del atlas)
   for (const y of [0.95, 1.45, 1.95]) HUGOS.add(caja(3.2, 0.035, 0.42, M.navy3, HX, y, -1.1, 0.006));
   semilla = 77; let k = 5;
@@ -1060,7 +1060,7 @@ G2("w21", ["¡Óscar!", "Vine a las [doce.]"], 80, [1]);
 GL.o22 = crearGlobo(["Y sale a las [doce.]"], 80);
 GL.w23 = crearGlobo(["¡A [La Paloma!]"], 88);
 G2("m24", ["Jefe,", "¿y la [caja?]"], 84, [1]);
-G2("o25", ["Tirala.", "Me compré un [banquito.]"], 74, [1]);
+G2("o25", ["Tirala.", "Me compré", "un [banquito.]"], 76, [1, 2]);   // (r3) tres renglones: no toca los bordes
 const ROT_ = {
   p2: crearRotulo([["Lugar ocupado: 5 días", ROJO, 58], ["3 trabajos que no entraron:", null, 46], ["$ 44.400", ROJO, 66]], 50),
   q1: crearRotulo([["El pedido queda", null, 52], ["en la orden", VERDE, 64]], 52),
@@ -1075,7 +1075,7 @@ const CAM_O1 = [3.0, 1.45, -4.3, 1.45, 1.2, -1.85, 38];        // Óscar de pie 
 const CAM_M1 = [1.7, 1.5, -0.6, 2.4, 1.2, -3.05, 40];       // Maxi al fondo
 const CAM_PA = [5.3, 1.55, -2.2, 1.95, 1.2, -2.45, 66];   // (r2) desde el costado: los dos enteros, se miran   // (r2) más atrás: los dos enteros   // (r2) más abierto y centrado: los dos enteros   // (r2) más abierto: los dos enteros          // la pausa: Óscar y Maxi se miran
 const CAM_O3 = [2.75, 0.98, 0.8, 1.62, 1.0, -2.3, 42];         // Óscar sentado en la caja (P3)
-const CAM_O3P = [2.75, 1.55, -3.35, 1.62, 0.95, -2.3, 50];       // primer plano: Óscar levanta la vista
+const CAM_O3P = [2.75, 1.55, -3.35, 1.7, 0.95, -2.3, 52];       // primer plano: Óscar levanta la vista
 const CAM_M3 = [1.6, 1.0, -1.2, 2.4, 1.3, -3.05, 46];      // contraplano bajo: Maxi baja la vista
 const CAM_OS = [2.85, 1.25, 0.35, 1.62, 0.9, -2.3, 42];         // Óscar se para
 const CAM_K0 = [1.62, 2.3, -1.05, 1.62, 0.24, -2.3, 40];       // la caja desde arriba (empieza el push-in)
@@ -1083,12 +1083,12 @@ const CAM_K1 = [1.62, 2.08, -1.25, 1.62, 0.24, -2.3, 40];
 const CAM_MX = [1.75, 1.35, -1.45, 2.4, 1.3, -3.05, 44];       // Maxi mira a cámara
 const CAM_HS = [HX + 0.25, 1.5, 2.6, HX, 1.5, -0.2, 44];       // Hugo en su mostrador
 const CAM_Q1 = [2.0, 2.1, -0.3, 2.28, 1.05, -2.45, 44];   // (r1) por encima del hombro derecho de Óscar: la tablet entera
-const CAM_Q4A = [2.4, 1.6, 2.6, 0.0, 1.0, -4.5, 50];
-const CAM_P3W = [0.9, 1.45, -1.9, 1.05, 1.25, -4.55, 38];
+const CAM_Q4A = [0.15, 1.35, 3.9, -0.6, 0.8, -2.6, 44];   // (r3) el auto de Graciela grande y entero   // (r3) el auto de Graciela grande y entero
+const CAM_P3W = [1.2, 1.45, -2.6, 1.05, 1.28, -4.55, 40];
 const CAM_P3R = [1.1, 1.5, -5.2, 1.5, 1.28, -2.6, 46];
 const CAM_Q4 = [1.2, 1.55, 2.9, 1.3, 1.2, -1.6, 54];
-const CAM_Q1D = [1.6, 1.45, 1.3, 1.55, 1.3, -1.9, 46];           // plano a dos en la tablet
-const CAM_Q2 = [3.15, 1.7, -0.6, 3.15, 1.35, -2.7, 46];   // (r2) el mostrador al tercio de abajo, el lector a la vista   // (r2) el mostrador abajo, Hugo y la caja arriba   // (r2) el mostrador abajo, Hugo y la caja arriba   // (r2) más cerrado: el mostrador al tercio de abajo           // Hugo apoya la caja en el banco
+const CAM_Q1D = [1.6, 1.45, 1.6, 1.5, 1.3, -1.9, 50];           // plano a dos en la tablet
+const CAM_Q2 = [2.8, 2.5, -0.35, 2.78, 1.0, -3.0, 48];   // (r3) desde arriba: Hugo con las manos sobre el banco, la caja y el lector; poco frente de mostrador
 const CAM_Q2P = [OFX + 0.25, 1.35, 2.4, OFX, 1.05, -0.6, 42];      // Walter en su escritorio
 const CAM_Q4D = [1.3, 1.55, 2.7, 1.2, 1.5, -1.1, 56];         // la llave
 const CAM_Q4M = [1.5, 1.4, 1.5, 1.0, 1.1, -2.0, 44];        // Maxi con la caja aplastada
@@ -1209,7 +1209,7 @@ function poseOscar(t, pa) {
     // (r1) de pie detrás de la caja (entre la caja y Walter); en "Recién" se corre un paso y la tapa con el cuerpo, sonrisa
     // forzada con una ceja arriba
     const u = pa === "P3r" ? eio(sg(t, T.p3r, T.o13 + 0.2)) : 0;
-    const x = pa === "P3k" ? OSC_K.x : lerp(1.15, 1.5, u), z = pa === "P3k" ? OSC_K.z : lerp(-2.95, -2.85, u);   // (r2) P3k al lado de la caja; P3r ya detrás (cambió durante el plano de Walter)
+    const x = pa !== "P3r" ? OSC_K.x : lerp(1.15, 1.5, u), z = pa !== "P3r" ? OSC_K.z : lerp(-2.95, -2.85, u);   // (r3) en P3w sigue al costado (fuera de la línea a Walter)   // (r2) P3k al lado de la caja; P3r ya detrás (cambió durante el plano de Walter)
     const pr = BASE(x, z, 0, t); pr.paso = Math.sin(Math.PI * u) * 0.5;
     pr.giro = pa === "P3k" ? giroA(x, z, CAJA_POS.x, CAJA_POS.z) : giroA(x, z, WAL_P.x, WAL_P.z) + 0.15;
     if (pa === "P3k") { pr.cabeza = { giro: 0, asiente: 0.55, ladea: 0.04 }; Object.assign(pr, { ...CARA.sorpresa }); }
@@ -1421,7 +1421,9 @@ function poseHugo(t, pa) {
     pr.inclina = 0.22 * baja * (1 - suelta);
     const cj = cajaHugo(t);
     pr.manoI = manoMundo(hugo, pr, cj.clone().add(V3(0.4, 0.12, 0))); pr.manoD = manoMundo(hugo, pr, cj.clone().add(V3(-0.4, 0.12, 0))); pr.codoI = [0.9, -0.6, -0.1]; pr.codoD = [-0.9, -0.6, -0.1];
-    if (suelta > 0) { pr.manoI = lerpV(pr.manoI, [0.29, -0.08, 0.05], suelta); pr.manoD = lerpV(pr.manoD, [-0.29, -0.08, 0.05], suelta); }
+    // (r3) suelta la caja, da un paso a su izquierda (la caja deja de taparle el torso) y apoya las manos en el banco
+    const paso = eio(sg(t, T.apoya + 0.1, T.apoya + 0.5)); pr.x -= 0.55 * paso; pr.paso = Math.max(pr.paso, Math.sin(Math.PI * paso) * 0.6);
+    if (suelta > 0) { pr.manoI = lerpV(pr.manoI, [0.3, 0.3, 0.34], suelta); pr.manoD = lerpV(pr.manoD, [-0.3, 0.3, 0.34], suelta); pr.codoI = [0.9, -0.6, -0.1]; pr.codoD = [-0.9, -0.6, -0.1]; }
     SPK(pr, [T.h18, "h18", 0.65]);
     return pr;
   }

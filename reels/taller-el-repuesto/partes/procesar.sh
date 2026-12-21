@@ -18,7 +18,7 @@ v() {
 # (r1) w1: "Óscar, ¿llegó" de 01-walter-b (pausa de "Óscar," a 0,2) + "el radiador?" de 01-walter-d (la que dice "radiador"
 # claro; STT de d: "Óscar soy un radiador", de b: "llegó el rallador"). (r2) Empalme en la /r/ de "radiador": b hasta 1,142
 # (con su "el") + d desde 0,975 (el golpe de la r): sin salto de tono en vocal.
-ffmpeg -loglevel error -y -i partes/rec/01-walter-b.wav -i partes/rec/01-walter-d.wav -filter_complex "[0]atrim=0:0.453,asetpts=PTS-STARTPTS,afade=t=out:st=0.43:d=0.02[a];anullsrc=r=48000:cl=mono,atrim=0:0.2[s];[0]atrim=0.809:1.142,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.01,afade=t=out:st=0.32:d=0.013[b];[1]atrim=start=0.975,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008[c];[a][s][b][c]concat=n=4:v=0:a=1" -ar 48000 -ac 1 assets/voice/w1.wav
+ffmpeg -loglevel error -y -i partes/rec/01-walter-b.wav -i partes/rec/01-walter-d.wav -filter_complex "[0]atrim=0:0.453,asetpts=PTS-STARTPTS,afade=t=out:st=0.43:d=0.02[a];anullsrc=r=48000:cl=mono,atrim=0:0.2[s];[0]atrim=0.809:1.154,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.01[b];[1]atrim=start=0.963,asetpts=PTS-STARTPTS,volume=enable='lt(t,0.05)':volume=0.7[c];[a][s][b]concat=n=3:v=0:a=1[ab];[ab][c]acrossfade=d=0.012:c1=tri:c2=tri" -ar 48000 -ac 1 assets/voice/w1.wav
 v ${O2:-02-oscar-a}    o2  1.08                         # Óscar (Charon) "Maxi, ¿llegó?"
 v ${M3:-03-maxi-a}     m3  1.0                          # Maxi (Puck) "¿Usted lo pidió?"
 v ${O4:-04-oscar-a}    o4  1.0                          # Óscar "Lo pediste vos."

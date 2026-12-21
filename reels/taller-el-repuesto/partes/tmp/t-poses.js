@@ -75,7 +75,7 @@ function poseOscar(t, pa) {
     // (r1) de pie detrás de la caja (entre la caja y Walter); en "Recién" se corre un paso y la tapa con el cuerpo, sonrisa
     // forzada con una ceja arriba
     const u = pa === "P3r" ? eio(sg(t, T.p3r, T.o13 + 0.2)) : 0;
-    const x = pa === "P3k" ? OSC_K.x : lerp(1.15, 1.5, u), z = pa === "P3k" ? OSC_K.z : lerp(-2.95, -2.85, u);   // (r2) P3k al lado de la caja; P3r ya detrás (cambió durante el plano de Walter)
+    const x = pa !== "P3r" ? OSC_K.x : lerp(1.15, 1.5, u), z = pa !== "P3r" ? OSC_K.z : lerp(-2.95, -2.85, u);   // (r3) en P3w sigue al costado (fuera de la línea a Walter)   // (r2) P3k al lado de la caja; P3r ya detrás (cambió durante el plano de Walter)
     const pr = BASE(x, z, 0, t); pr.paso = Math.sin(Math.PI * u) * 0.5;
     pr.giro = pa === "P3k" ? giroA(x, z, CAJA_POS.x, CAJA_POS.z) : giroA(x, z, WAL_P.x, WAL_P.z) + 0.15;
     if (pa === "P3k") { pr.cabeza = { giro: 0, asiente: 0.55, ladea: 0.04 }; Object.assign(pr, { ...CARA.sorpresa }); }
@@ -287,7 +287,9 @@ function poseHugo(t, pa) {
     pr.inclina = 0.22 * baja * (1 - suelta);
     const cj = cajaHugo(t);
     pr.manoI = manoMundo(hugo, pr, cj.clone().add(V3(0.4, 0.12, 0))); pr.manoD = manoMundo(hugo, pr, cj.clone().add(V3(-0.4, 0.12, 0))); pr.codoI = [0.9, -0.6, -0.1]; pr.codoD = [-0.9, -0.6, -0.1];
-    if (suelta > 0) { pr.manoI = lerpV(pr.manoI, [0.29, -0.08, 0.05], suelta); pr.manoD = lerpV(pr.manoD, [-0.29, -0.08, 0.05], suelta); }
+    // (r3) suelta la caja, da un paso a su izquierda (la caja deja de taparle el torso) y apoya las manos en el banco
+    const paso = eio(sg(t, T.apoya + 0.1, T.apoya + 0.5)); pr.x -= 0.55 * paso; pr.paso = Math.max(pr.paso, Math.sin(Math.PI * paso) * 0.6);
+    if (suelta > 0) { pr.manoI = lerpV(pr.manoI, [0.3, 0.3, 0.34], suelta); pr.manoD = lerpV(pr.manoD, [-0.3, 0.3, 0.34], suelta); pr.codoI = [0.9, -0.6, -0.1]; pr.codoD = [-0.9, -0.6, -0.1]; }
     SPK(pr, [T.h18, "h18", 0.65]);
     return pr;
   }

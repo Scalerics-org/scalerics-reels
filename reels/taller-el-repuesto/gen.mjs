@@ -86,8 +86,8 @@ const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.1));
 // tablet: la orden 1.652, [Pedir al proveedor] → "Pedido a: Hugo Repuestos · Pidió: Óscar · Llega: mar 15/12" ·
 // "Esperando repuesto" · Q1d plano a dos: "¿Quién lo pidió?" / "Yo. Dice acá." (señala la tablet con el mate)
 T.q1 = P2; T.o15 = r2(P2 + 0.15);
-T.q1t = r2(fin("o15") - 0.55); T.pide = r2(T.q1t + 0.12); T.tarjeta = r2(T.pide + 0.25); T.espera = r2(T.tarjeta + 0.45); T.rotQ1 = r2(T.tarjeta + 0.3);   // (r2) el toque con "Pedido."
-T.q1d = r2(T.q1t + 1.6); T.m16 = r2(T.q1d + 0.08); T.o17 = r2(fin("m16") + 0.1);
+T.q1t = r2(fin("o15") - 0.75); T.pide = r2(T.q1t + 0.06); T.tarjeta = r2(T.pide + 0.12); T.espera = r2(T.tarjeta + 0.45); T.rotQ1 = r2(T.tarjeta + 0.3);   // (r2) el toque con "Pedido."
+T.q1d = r2(T.q1t + 1.8); T.m16 = r2(T.q1d + 0.08); T.o17 = r2(fin("m16") + 0.1);   // (r3) la tablet dice "Pedido" antes que la burbuja
 // Q2 · martes 11:10: Hugo apoya la caja en el banco: "Óscar, el radiador." · Maxi le pasa el lector (pip) · Q2t inserto de
 // la tablet: "Recibido ✓", "Avisado: Maxi ✓ · Walter ✓" · Q2w la oficina de Walter: el celular en el escritorio se prende,
 // push-in al chat "Llegó tu radiador. Tu auto sale mañana a las 12." · Q2p Walter levanta el puño: "¡Llegó!"
