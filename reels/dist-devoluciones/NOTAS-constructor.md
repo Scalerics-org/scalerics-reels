@@ -68,3 +68,34 @@ cama bajo la voz 0,25 s más tarde para que no tape el arranque de n7b en 31,3.)
 - Q3: Darío siempre de espaldas.
 - Los textos chicos diegéticos (celular de Rubén en P3, tablet en Q3) no se leen: los que importan van en insertos.
 - Sin render todavía (lo hace el coordinador).
+
+## Ronda 1 de corrección (21-12, sobre revision-arte-r1, revision-sonido-r1, revision-guion-r1)
+**50,77 s.** Parte 1 0-23,61 · cartel 23,61-25,23 (1,62) · parte 2 25,23-47,33 · cierre 47,33-50,77 (3,44 s; 0,3 s de cola
+después de la voz). Parte 2 + cierre 25,54 s = 50,3 %. Pausas: 0,52 / 0,62 / 0,72 s (sin tocar).
+- Voz: r2 = 02-ruben-a SIN atempo + 50 ms de aire después del "qué" (las tomas nuevas 02-e/f, medidas una vez, también
+  oyeron solo "devoluciones" y por envolvente pegan el "qué": la -a es la que lo separa). h11 = toma nueva 11-hector-e
+  "Y en enero te devuelvo el pan dulce que sobre." (oyó "…al pan dulce que sobre"), ×1,06. r12 ×1,06. STT total 125 s.
+  Cartel: se probó la toma "Un sistema de devoluciones más tarde" (2,9 s): con lo anterior daba < 50 % aun a 52 s;
+  queda "Un sistema más tarde." y guion.txt + partes/13 dicen eso.
+- A1 luz de frente en el depósito (frenteDep) y relleno en la oficina (frenteOfi): Rubén de piel normal en P3.
+  P5r ya no es a través del vidrio (Rubén sentado, primer plano con luz de la oficina).
+- A2 P5: Rubén sentado, Héctor de pie en la puerta (1,1 m de distancia, sin taparse). Q5: Héctor ya del otro lado de la
+  puerta, otro plano (de frente, más cerca).
+- A3 / guion M4: "DEVOLUCIONES" se ajusta al cartón con margen (pila, P2-P5c y portada).
+- M1 P3b sin la nuca de Rubén (cámara alta). M2 la burbuja de Héctor se apaga en el corte; grúa por el centro de la
+  puerta (sube por encima de Héctor). M3 Q2n el celular en la mano de Graciela con la rotisería atrás. M4 la confirmación
+  reemplaza toda la ficha, "La retira el chofer hoy" adentro. M5 Q4 encuadre que muestra el rincón vacío (estante con
+  D-118 A MERMA / D-121 A LA VENTA arriba, franja) por el vidrio. M6 Q3 más abierto (Nico, Darío de 3/4 apoyando cajas,
+  Rubén), push-in en "Volvió a la venta." M7 Q4i la mano agarra el celular; "Pagado" más arriba. M8 cierre con el estante
+  alto y las dos etiquetas grandes detrás de Rubén. M9 / guion M1: burbujas del altavoz con "Graciela · en altavoz" y la
+  cola al celular ("Esas." también).
+- Guion M2 rótulo "Aceite ×10: devuelto, descontado… y el stock dice 0". M3 "hoy". M5 línea nueva de Héctor + motivo
+  "Sobrante de fiestas" en el formulario.
+- Sonido: cama sin pozo en la solución (enviada → Q3) y en la revelación del rincón (HUECO 0,5 ahí), scan/caja más
+  presentes; las cajas de Darío a -46; burbuja de n9b se va 0,1 s antes de "Cuenta."; cola final 0,3 s.
+- Bajos: B1 la mano de la tira sin el pulgar suelto; B3 Rubén entra sin cruzar a Nico; B4 "Hay. En el rincón." fija; B5
+  cinta corrida (se lee "PAN DULCE ×12"), más abollada; B6 sin calendario en los insertos del monitor, subtextos 60 px
+  de lienzo; B7 textos del celular ≥ 46-48 px de lienzo; B8 Q2 más cerca; guion B1 NC con margen; B2 el 0 tachado en
+  diagonal. NO: B2 de arte (monitor de cobranza cortado en el borde de P1: el revisor dijo que no molesta y correrlo
+  cambiaba el cuadro 0).
+- Mezcla: -14,1 LUFS, pico -1,9; voz−resto mínimo +6,1 LU; sin voz ≤ -31,1. check: 0 errores.

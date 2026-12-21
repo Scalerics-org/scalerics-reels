@@ -18,7 +18,7 @@ const durWav = (f) => r2(Number(execSync(`ffprobe -v error -show_entries format=
 // Voces (assets/voice, ver partes/procesar.sh). Parte 1: h1 Héctor "Rubén, te pago. Menos las devoluciones." · r2 Rubén
 // "¿Qué devoluciones?" · h3 "Las del rincón." · g4 Graciela (altavoz) "Rubén, te descuento seis de pan dulce." · r5 "¿Las
 // del rincón?" · g6 "Esas." · n7 Nico "Jefe, no hay aceite. ¿Pido?" · r8 "Hay. En el rincón." · n9 "¿Eso cuenta?" · r10
-// "Cuenta. En contra." (remate) · h11 "Y en enero te devuelvo lo de las fiestas." · r12 "Al rincón. Se descuenta solo."
+// "Cuenta. En contra." (remate) · h11 "Y en enero te devuelvo el pan dulce que sobre." · r12 "Al rincón. Se descuenta solo."
 // (remate del remate) · nar "Un sistema más tarde." · Parte 2: g14 Graciela "Seis de pan dulce, aplastados. Foto y listo." ·
 // n7b (el MISMO n7) · r15 "Hay. Volvió a la venta." · n9b (el MISMO n9) · r16 "Cuenta. A favor." · h1b (el MISMO h1) · r17
 // "Ya están descontadas." · h11b (el MISMO h11) · r18 "Cargalo. Se descuenta solo." · r19 "Comentá devolución y te mando
@@ -76,14 +76,14 @@ T.q3 = r2(T.q3m + 1.0); T.n7b = r2(T.q3 + 0.14); T.r15 = r2(fin("n7b") + 0.14); 
 // Q4 · el encuadre del cuadro 0: "Rubén, te pago. Menos las devoluciones." (MISMO) · "Ya están descontadas." · Q4i el
 // celular de Héctor con el saldo → "Pagado ✓" · por el vidrio, el rincón vacío
 T.q4 = r2(fin("r16") + 0.24); T.h1b = r2(T.q4 + 0.12); T.r17 = r2(fin("h1b") + 0.12); T.q4i = r2(T.r17 + 0.5); T.pagado = r2(fin("r17") + 0.12);
-// Q5 · la puerta: "Y en enero te devuelvo lo de las fiestas." (MISMO) · "Cargalo. Se descuenta solo." · Q5m el monitor: el
+// Q5 · la puerta: "Y en enero te devuelvo el pan dulce que sobre." (MISMO) · "Cargalo. Se descuenta solo." · Q5m el monitor: el
 // panel "Devoluciones · diciembre"
 T.q5 = r2(T.pagado + 0.4); T.h11b = r2(T.q5 + 0.12); T.r18 = r2(fin("h11b") + 0.16); T.q5m = r2(T.r18 + CORTE.r18 - 0.1);
 T.bar1 = r2(T.q5m + 0.1); T.bar2 = r2(T.q5m + 0.2); T.bar3 = r2(T.q5m + 0.3); T.v23 = r2(T.q5m + 0.55);
 // C · Rubén a cámara en la baranda: "Comentá DEVOLUCIÓN y te mando cómo funciona para tu distribuidora."
 T.c = r2(Math.max(fin("r18") + 0.36, T.v23 + 0.3)); T.r19 = r2(T.c + 0.06);
 T.palabra = r2(T.r19 + 0.1);
-const DUR = Math.ceil((Math.ceil((T.r19 + LEN.r19 + 0.05) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.r19 + LEN.r19 + 0.3) * 30) / 30) * 1e4) / 1e4;   // (r1) 0,3 s de cola después de la voz
 T.cierre = r2(Math.max(T.r19 + 1.1, DUR - 1.7));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -267,6 +267,7 @@ for (const [id, ini0, fin0, txt, dia, top] of CHIPS) {
 const TECHO = -38;
 const esCama = (f) => f.startsWith("bgm/") || /calle|pajaro|omnibus|cafeteria|chisporroteo|motor-bajo|olas|viento|murmullo|zumbido|bsb-camion/.test(f);
 const S = [];
+const DEJA_Q3 = [0.45, 1.5, 2.6, 3.7];   // (r1) Darío apoya cada caja (tres.js usa los mismos)
 const s = (f, t, db, o = {}) => S.push([f, r2(t), db, o]);
 const pop = (t, techo = -40) => s("sfx/pop.mp3", t, 0, { desde: 0.11, techo });
 const VOZ = [];
@@ -302,7 +303,7 @@ whoosh(T.p1h - 0.03, -48); tela(T.pulgar + 0.05, -46); voz("h3", T.h3, 0);
 // P2: la grúa por el vidrio hasta el rincón; el cartón cruje al llegar; los dos rótulos
 s("sfx/whoosh.mp3", T.p2 - 0.05, 0, { techo: -41, vel: 0.85 });
 deposito(T.p2, P1, -47);
-cajaG(T.p2 + 0.86, -44, 0.85); pop(T.rotQuien + 0.02, -44); pop(T.rotNota + 0.02, -45);
+cajaG(T.p2 + 0.86, -40, 0.85); cajaG(T.p2 + 0.98, -45, 1.1);   // (r1) la revelación del rincón suena pop(T.rotQuien + 0.02, -44); pop(T.rotNota + 0.02, -45);
 // P3: la baranda, vibra, altavoz
 vibra(T.vibra, -40, 0.3); toque(T.atiende, -43);
 voz("g4", T.g4, 0, tel);
@@ -339,15 +340,15 @@ s("sfx/bsb-foto.wav", T.foto, 0, { techo: -40 });
 whoosh(T.q1i - 0.03, -47); for (const t of [T.ui1, T.ui2, T.ui3, T.envia]) toque(t, -44); ding(T.enviada, -41);
 // Q2: la vereda (calle, el camión en ralentí), seis beeps, la nota de crédito
 calle(T.q2, T.q2n, -45); s("sfx/bsb-camion.wav", T.q2, 0, { loop: true, desde: 1.0, dur: r2(T.q2n - T.q2), fi: 0.05, fin: 0.08, techo: -49, lp: 900 });
-whoosh(T.q2 - 0.03, -46); for (let i = 0; i < 6; i++) s("sfx/scan.mp3", T.scan0 + i * 0.11, 0, { techo: -45, dur: 0.12, fin: 0.03 });
-whoosh(T.q2i - 0.03, -48); ding(T.q2i + 0.08, -42);
-murmullo(T.q2n, T.q3m, -49); whoosh(T.q2n - 0.03, -47); noti(T.nota, -41);
+whoosh(T.q2 - 0.03, -46); for (let i = 0; i < 6; i++) s("sfx/scan.mp3", T.scan0 + i * 0.11, 0, { techo: -43, dur: 0.12, fin: 0.03 });
+whoosh(T.q2i - 0.03, -47); ding(T.q2i + 0.08, -44);
+murmullo(T.q2n, T.q3m, -48); whoosh(T.q2n - 0.03, -48); noti(T.nota, -42);
 // Q3: el monitor (un tic por renglón, ding en 0 → 10) y el pasillo (Darío apoya las cajas)
 oficina(T.q3m, T.q3, -49);
-whoosh(T.q3m - 0.03, -46); for (const t of [T.st1, T.st2, T.st3]) s("sfx/k-tick-1.wav", t, 0, { techo: -42 }); ding(T.st10, -41);
+whoosh(T.q3m - 0.03, -45); for (const t of [T.st1, T.st2, T.st3]) s("sfx/k-tick-1.wav", t, 0, { techo: -42 }); ding(T.st10, -42);
 deposito(T.q3, T.q4, -47);
 whoosh(T.q3 - 0.03, -49); voz("n7", T.n7b, 0);
-for (const d of [0.35, 1.45, 2.55, 3.65]) cajaG(T.q3 + d, -50, 1.1);
+for (const d of DEJA_Q3) cajaG(T.q3 + d, -46, 1.1);
 voz("r15", T.r15, -1);
 whoosh(T.q3d - 0.03, -48); voz("n9", T.n9b, 0);
 voz("r16", T.r16, -1);
@@ -377,7 +378,8 @@ const HUECO_K = Number(process.env.HUECO_K ?? 0.6);
 {
   const V = VOZ.slice().sort((a, b) => a[0] - b[0]); const libres = []; let c = 0;
   for (const [a0, b0] of V) { const a = a0 + 0.45, b = b0 - 0.25; if (a > c + 0.25) libres.push([c, a]); c = Math.max(c, b); } if (DUR > c + 0.25) libres.push([c, DUR]);
-  for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.05, b + 0.05, HUECO_K, 0.12])];
+  const kHueco = (a, b) => (a >= T.enviada - 0.6 && b <= T.q3 + 0.6) || (a >= T.p2 - 0.6 && b <= T.p3 + 0.6) ? 0.5 : HUECO_K;   // (r1) sin pozo en la solución ni en la revelación del rincón
+  for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.05, b + 0.05, kHueco(a, b), 0.12])];
 }
 // SFX: el archivo que no existe en assets falla acá, no en el render
 for (const x of S) if (!fs.existsSync(`assets/${x[0]}`)) throw new Error(`falta assets/${x[0]}`);
