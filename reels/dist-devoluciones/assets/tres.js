@@ -165,7 +165,7 @@ const VID0 = 0.0, PU0 = 0.78, PU1 = 1.62;             // vidrio desde VID0; la p
 const DESK = { x0: -1.0, x1: 0.8, z0: -1.32, z1: -0.5, y: 0.76 };
 const RUB = { x: 0.12, z: -1.72 };                    // Rubén sentado detrás del escritorio
 const MON = { x: -0.78, z: -1.0, ry: 0.42, W: 1.0, H: 0.7 };
-const CALE = { x: -0.62, y: 1.99, W: 0.56, H: 0.72 };
+const CALE = { x: -1.55, y: 1.99, W: 0.56, H: 0.72 };   // (r2) más a la izquierda: no queda cortado en P5
 const DEP_Y = 0;                                      // (dist-devoluciones) la oficina A NIVEL del depósito
 const HEC = { x: 0.55, z: 0.12 };                     // Héctor sentado del otro lado del escritorio
 const OF = new THREE.Group(); scene.add(OF);
@@ -248,7 +248,7 @@ const paredM = mat(C.cr, 0.9);
   for (const [n, rojo, dz] of [[29, false, 0.012]]) { const hg = new THREE.Group(); hg.position.set(0, CALE.H * 0.28, dz); cal.add(hg); const pl = plano(CALE.W - 0.02, CALE.H * 0.76, hojaT(n, rojo), 0, -CALE.H * 0.38, 0, false); pl.material.side = THREE.DoubleSide; hg.add(pl); hg.userData.n = n; hojas.push(hg); }
   cal.add(mesh(new THREE.SphereGeometry(0.014, 8, 6), M.gris, 0, CALE.H / 2 + 0.03, 0.02));
   // EL RELOJ de pared navy
-  reloj = new THREE.Group(); reloj.position.set(-1.5, 2.2, PARED + 0.02); OF.add(reloj);
+  reloj = new THREE.Group(); reloj.position.set(-2.25, 2.2, PARED + 0.02); OF.add(reloj);
   reloj.add(mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.04, 32), M.navy, 0, 0, 0).rotateX(Math.PI / 2));
   const esfera = new THREE.Mesh(new THREE.CircleGeometry(0.16, 32), mat(C.cr, 0.7)); esfera.position.z = 0.021; reloj.add(esfera);
   for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; reloj.add(caja(0.014, i % 3 ? 0.025 : 0.04, 0.004, M.navy, Math.sin(a) * 0.135, Math.cos(a) * 0.135, 0.024, 0.002).rotateZ(-a)); }
@@ -457,13 +457,13 @@ let GUIR2;
   for (const [w, d, x, z] of [[4.8, 0.08, RIN.x - 0.1, RIN.z + 1.6], [0.08, 3.5, RIN.x - 2.5, RIN.z - 0.15]]) { const l = mesh(new THREE.PlaneGeometry(w, d), M.g, x, Y + 0.006, z); l.rotation.x = -Math.PI / 2; l.castShadow = false; g.add(l); }
   // el estante bajo (navy3) contra la pared del fondo con las dos cajas etiquetadas
   const bal = mat(0x9aa3b1, 0.5, { metalness: 0.3 });
-  for (const x of [RIN.x - 1.2, RIN.x + 1.2]) for (const dz of [-0.22, 0.22]) g.add(caja(0.05, 1.5, 0.05, M.navy3, x, Y + 0.45, RW.zf + 0.4 + dz, 0.008));
-  for (const yy of [0.12, 0.62, 1.2]) g.add(caja(2.5, 0.035, 0.5, bal, RIN.x, Y + yy, RW.zf + 0.4, 0.006));   // (r1) más alto: se ve atrás de Rubén
+  for (const x of [RIN.x - 0.8, RIN.x + 1.6]) for (const dz of [-0.22, 0.22]) g.add(caja(0.05, 1.5, 0.05, M.navy3, x, Y + 0.45, RW.zf + 0.4 + dz, 0.008));
+  for (const yy of [0.12, 0.62, 1.2]) g.add(caja(2.5, 0.035, 0.5, bal, RIN.x + 0.4, Y + yy, RW.zf + 0.4, 0.006));   // (r1) más alto: se ve atrás de Rubén
   const etq = (a, b, col) => lienzo(700, 300, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.strokeStyle = col; x.lineWidth = 22; x.strokeRect(11, 11, w - 22, h - 22); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, a, 900, 96, w - 60); x.fillText(a, w / 2, 100); x.fillStyle = col === "#5ce611" ? "#2f7a08" : "#9c3f36"; ajustar(x, b, 900, 84, w - 60); x.fillText(b, w / 2, 210); });
-  const cajaE = (tipo, x, txtA, txtB, col) => { const N = Y + 1.2, c = tipo === "pan" ? crearCajaPan(true) : crearCajaAceiteMarca(); c.scale.setScalar(1.3); c.position.set(x, N + 0.02 + 1.3 * (tipo === "pan" ? CP.h : CA.h) / 2, RW.zf + 0.42); g.add(c); const e = plano(0.78, 0.33, etq(txtA, txtB, col), x, 0, RW.zf + 0.75); e.position.y = N + 1.3 * (tipo === "pan" ? CP.h : CA.h) + 0.24; g.add(e); for (const s of [-1, 1]) g.add(caja(0.02, 0.36, 0.02, M.navy3, x + s * 0.3, e.position.y - 0.06, RW.zf + 0.73, 0.004)); };   // (r1) arriba y grandes: se leen atrás de Rubén
-  cajaE("pan", RIN.x - 0.6, "D-118", "A MERMA", "#c7655b"); cajaE("ace", RIN.x + 0.6, "D-121", "A LA VENTA", "#5ce611");
+  const cajaE = (tipo, x, txtA, txtB, col) => { const N = Y + 1.2, c = tipo === "pan" ? crearCajaPan(true) : crearCajaAceiteMarca(); c.scale.setScalar(1.3); c.position.set(x, N + 0.02 + 1.3 * (tipo === "pan" ? CP.h : CA.h) / 2, RW.zf + 0.42); g.add(c); const e = plano(0.95, 0.4, etq(txtA, txtB, col), x, Y + 2.75, RW.zf + 0.13); g.add(e); g.add(caja(0.99, 0.44, 0.02, M.navy3, x, Y + 2.75, RW.zf + 0.115, 0.01)); };   // (r2) carteles colgados en la pared, arriba de la cabeza de Rubén en el cierre   // (r1) arriba y grandes: se leen atrás de Rubén
+  cajaE("pan", RIN.x - 0.3, "D-118", "A MERMA", "#c7655b"); cajaE("ace", RIN.x + 0.75, "D-121", "A LA VENTA", "#5ce611");   // (r2) a la derecha: Rubén no las tapa en el cierre
   // la guirnalda, derecha, en catenaria sobre la pared del fondo, con la estrella en el medio
-  const a = V3(RIN.x - 2.6, Y + 3.1, RW.zf + 0.16), b = V3(RIN.x + 2.4, Y + 3.1, RW.zf + 0.16), m = a.clone().lerp(b, 0.5); m.y -= 0.42;
+  const a = V3(RIN.x - 2.6, Y + 3.95, RW.zf + 0.16), b = V3(RIN.x + 2.4, Y + 3.95, RW.zf + 0.16), m = a.clone().lerp(b, 0.5); m.y -= 0.3;   // (r2) más alta: no pisa los carteles
   const curva = new THREE.QuadraticBezierCurve3(a, m, b);
   GUIR2 = new THREE.Group(); g.add(GUIR2);
   GUIR2.add(mesh(new THREE.TubeGeometry(curva, 60, 0.05, 8), mat(C.g, 0.5)));
@@ -797,7 +797,7 @@ const TILDES = CAJAS_D118.map((c) => { const p = new THREE.Mesh(new THREE.Circle
 // LOS PERSONAJES: Rubén (ELENCO.ruben), Héctor (ELENCO.hector, campera crema abierta), Graciela (ELENCO.clienta, delantal),
 // Nico (ELENCO.empleado), Darío (ELENCO.dario, gorra) y el Ruso (ELENCO.ruso, chaleco con franjas)
 // =====================================================================================================
-const ruben = crearPersonaje({ ...ELENCO.ruben, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p1h + 0.05), r2(T.p4d + 0.35)] });
+const ruben = crearPersonaje({ ...ELENCO.ruben, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p1h + 0.05)] });
 const hector = crearPersonaje({ ...ELENCO.hector, cuello: null, lentesCerca: 1.05, campera: { color: C.cr, cuello: C.cr2, cierre: C.cr3, abierta: true }, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.p1h + 0.2), r2(T.q4 + 1.1)] });
 const graciela = crearPersonaje({ ...ELENCO.clienta, lentesFinos: true, sinPatillas: true, delantal: C.cr, delantalBorde: C.navy3, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.q1 + 0.15)] });
 const nico = crearPersonaje({ ...ELENCO.empleado, dedos: true, parpadeoCada: 999, parpadeosExtra: [r2(T.r8 + 0.3), r2(T.r15 + 0.3)] });
@@ -1131,7 +1131,7 @@ function dibujarCelH(t, pa) {
     fila(386, "Devoluciones: 4", "D-121 aceite y 3 más", "#0b1220", 50);
     fila(546, "Notas de crédito", "− $ 48.000", "#2f7a08");
     tarjeta(x, 22, 706, w - 44, 180, "#16243d"); x.fillStyle = "#efeee5"; x.font = F(800, 48); x.fillText("A pagar", 46, 752); x.fillStyle = "#5ce611"; x.font = F(900, 88); x.fillText("$ 364.000", 46, 836);
-    if (modo === "pagado") { tarjeta(x, 22, 906, w - 44, 170, "#5ce611", "#0b1220"); tildeV(x, 104, 991, 52); x.fillStyle = "#0b1220"; x.font = F(900, 88); x.fillText("Pagado", 180, 997); }
+    if (modo === "pagado") { tarjeta(x, 22, 906, w - 44, 170, "#5ce611", "#0b1220"); tildeV(x, 92, 991, 46); x.fillStyle = "#0b1220"; x.font = F(900, 80); x.fillText("Pagado", 152, 995); }
   }
   pantH.needsUpdate = true;
 }
@@ -1188,7 +1188,7 @@ function dibujarCelRu(t, pa) {
   cabCel(x, w, "Retiro D-118", "Rotisería Graciela");
   tarjeta(x, 22, 230, w - 44, 270, n === 6 ? "#5ce611" : "#ffffff", "#0b1220");
   x.fillStyle = "#0b1220"; x.font = F(800, 54); x.fillText("Retiradas", 50, 290); x.font = F(900, 120); x.fillText(`${n} de 6`, 50, 420); if (n === 6) tildeV(x, w - 78, 300, 44);
-  for (let i = 0; i < 6; i++) { const y = 526 + i * 106; tarjeta(x, 22, y, w - 44, 94, "#ffffff"); x.fillStyle = "#0b1220"; x.font = F(800, 52); x.fillText(`Caja ${i + 1} · pan dulce`, 46, y + 49); if (i < n) tildeV(x, w - 76, y + 47, 34); }
+  for (let i = 0; i < 6; i++) { const y = 526 + i * 106; tarjeta(x, 22, y, w - 44, 94, "#ffffff"); x.fillStyle = "#0b1220"; x.font = F(800, 52); x.font = F(800, 46); x.fillText(`Caja ${i + 1} · pan dulce`, 46, y + 49); if (i < n) tildeV(x, w - 66, y + 47, 30); }   // (r2) la tilde no pisa el texto
   pantRu.needsUpdate = true;
 }
 // el monitor de la oficina: la cobranza (parte 1, de fondo) · Q3m "Stock ajustado" · Q5m el panel "Devoluciones · diciembre"
@@ -1212,14 +1212,14 @@ function dibujarMon(t, pa) {
     x.fillStyle = "#efeee5"; x.font = F(900, 74); x.fillText("Stock ajustado", 40, 64);
     const fila = (y, a, b, pill, col, tinta, on) => {
       tarjeta(x, 30, y, w - 60, 200, "#ffffff", on ? "#0b1220" : null);
-      x.fillStyle = on ? "#0b1220" : "#b9b6a8"; ajustar(x, a, 900, 66, 820); x.fillText(a, 62, y + 62); x.fillStyle = on ? "#1f3254" : "#c9c6b8"; ajustar(x, b, 800, 60, 820); x.fillText(b, 62, y + 142);
-      if (on) { tarjeta(x, w - 360, y + 46, 310, 108, col, "#0b1220"); x.fillStyle = tinta; x.textAlign = "center"; ajustar(x, pill, 900, 56, 270); x.fillText(pill, w - 205, y + 102); x.textAlign = "left"; }
+      x.fillStyle = on ? "#0b1220" : "#b9b6a8"; ajustar(x, a, 900, 66, 780); x.fillText(a, 62, y + 62); x.fillStyle = on ? "#1f3254" : "#c9c6b8"; ajustar(x, b, 800, 60, 780); x.fillText(b, 62, y + 142);
+      if (on) { tarjeta(x, w - 400, y + 46, 350, 108, col, "#0b1220"); x.fillStyle = tinta; x.textAlign = "center"; x.font = F(900, 50); x.fillText(pill, w - 225, y + 102); x.textAlign = "left"; }   // (r2) los dos chips iguales
     };
     fila(160, "D-118 · Rotisería Graciela", "Pan dulce ×6 · aplastado", "→ merma", "#f3d6d2", "#9c3f36", s1);
     fila(380, "D-121 · Súper Héctor", "10 cajas · mal enviado, sano", "→ a la venta", "#5ce611", "#0b1220", s2);
     if (s3) {
       tarjeta(x, 30, 600, w - 60, 270, "#16243d", "#5ce611"); x.fillStyle = "#efeee5"; x.font = F(900, 60); x.fillText("Aceite girasol 900 ×12", 62, 664);
-      x.font = F(900, 150); x.fillStyle = "#e7a59d"; x.fillText("0", 70, 790); x.strokeStyle = "#e7a59d"; x.lineWidth = 12; x.lineCap = "round"; x.beginPath(); x.moveTo(52, 840); x.lineTo(176, 732); x.stroke();
+      x.font = F(900, 150); x.fillStyle = "#e7a59d"; x.fillText("0", 70, 790);   // (r2) el 0 sin tachar, en rojo apagado: se lee cero
       x.fillStyle = "#efeee5"; x.fillText("→", 230, 790); x.fillStyle = s10 ? "#5ce611" : "#efeee5"; x.fillText("10", 430, 790); if (s10) tildeV(x, 700, 782, 60);
     }
   } else {
@@ -1227,7 +1227,7 @@ function dibujarMon(t, pa) {
     x.fillStyle = "#efeee5"; x.font = F(900, 74); x.fillText("Devoluciones · diciembre", 40, 64);
     tarjeta(x, 30, 158, 380, 300, "#ffffff", "#0b1220"); x.fillStyle = "#0b1220"; x.font = F(900, 190); x.fillText("23", 66, 300); x.fillStyle = "#1f3254"; x.font = F(800, 46); x.fillText("devoluciones", 66, 410);
     tarjeta(x, 440, 158, w - 470, 300, "#ffffff"); x.fillStyle = "#56607a"; x.font = F(800, 50); x.fillText("Por motivo", 470, 200);
-    [["Vencido", 9], ["Roto", 8], ["Mal enviado", 6]].forEach(([m, n], i) => { const y = 240 + i * 72, L = (n / 9) * 300 * k; x.fillStyle = "#0b1220"; x.font = F(800, 56); x.fillText(m, 470, y + 28); x.fillStyle = ["#1f3254", "#3fa60a", "#5ce611"][i]; x.fillRect(820, y + 6, L, 46); x.fillStyle = "#0b1220"; x.font = F(900, 58); x.fillText(String(n), 830 + L, y + 30); });
+    [["Vencido", 9], ["Roto", 8], ["Mal enviado", 6]].forEach(([m, n], i) => { const y = 240 + i * 72, L = (n / 9) * 260 * k; x.fillStyle = "#0b1220"; x.font = F(800, 56); x.fillText(m, 470, y + 28); x.fillStyle = ["#1f3254", "#3fa60a", "#5ce611"][i]; x.fillRect(860, y + 6, L, 46); x.fillStyle = "#0b1220"; x.font = F(900, 58); x.fillText(String(n), 870 + L, y + 30); });   // (r2) la barra no pisa "Mal enviado"
     tarjeta(x, 30, 480, w - 60, 204, "#ffffff"); x.fillStyle = "#56607a"; x.font = F(800, 50); x.fillText("Por cliente", 62, 524);
     x.fillStyle = "#0b1220"; ajustar(x, "Cafetería Marta 5 · Súper Héctor 4", 800, 60, w - 130); x.fillText("Cafetería Marta 5 · Súper Héctor 4", 62, 590); x.fillText("Rotisería Graciela 1 · …", 62, 654);
     if (ok) { tarjeta(x, 30, 700, w - 60, 176, "#5ce611", "#0b1220"); tildeV(x, 100, 788, 48); x.fillStyle = "#0b1220"; ajustar(x, "Notas de crédito: 23 de 23", 900, 64, w - 230); x.fillText("Notas de crédito: 23 de 23", 168, 760); ajustar(x, "Descontado sin nota: $ 0", 800, 60, w - 230); x.fillText("Descontado sin nota: $ 0", 168, 830); }
@@ -1327,13 +1327,13 @@ const NIC = { x: ACE.x - 0.95, z: EST.z + 0.95 };    // P4/Q3: Nico frente al es
 const RUB4 = { x: -1.35, z: -6.85 };                 // P4/Q3: Rubén entra con el mate
 const DAR3 = { x: ACE.x + 0.05, z: EST.z + 0.6 };   // Q3: Darío repone el estante
 const DAR5 = { x: RIN.x - 1.45, z: RIN.z + 2.15 };   // P5c: Darío tira la caja
-const RC = { x: 2.0, z: -8.3 };                     // C: Rubén a cámara, el rincón ordenado atrás
+const RC = { x: 1.9, z: -8.3 };                     // C: Rubén a cámara, el rincón ordenado atrás
 const RUS = { x: CX - 0.28, z: -0.62 };              // Q2: el Ruso en la vereda
 // ================= LOS ENCUADRES [px, py, pz, mx, my, mz, fov] =================
 const CAM_P1 = [-0.9, 1.6, 2.2, 0.5, 1.2, -1.8, 42], CAM_P1b = [-0.86, 1.6, 2.05, 0.5, 1.2, -1.8, 42];
 const CAM_P1H = [-0.84, 1.6, 2.0, 0.55, 1.2, -1.8, 42];
-const CAM_P5 = [1.85, 1.6, 1.05, 0.7, 1.3, -1.95, 48], CAM_P5b = [1.8, 1.6, 0.92, 0.7, 1.3, -1.95, 48];
-const CAM_P4 = [-1.75, 1.6, -4.4, -2.45, 1.2, -8.4, 44];
+const CAM_P5 = [1.85, 1.6, 1.25, 0.6, 1.3, -1.95, 52], CAM_P5b = [1.8, 1.6, 1.12, 0.6, 1.3, -1.95, 52];
+const CAM_P4 = [-2.05, 1.6, -4.3, -2.7, 1.2, -8.4, 46];   // (r2) Nico entero
 const PLANOS = [
   ["P1", 0, [[0, ...CAM_P1], [T.p1i, ...CAM_P1b]]],
   ["P1i", T.p1i, null],
@@ -1346,7 +1346,7 @@ const PLANOS = [
   ["P4", T.p4, [[T.p4, ...CAM_P4], [T.p4b, -1.74, 1.6, -4.43, -2.43, 1.2, -8.4, 44], [T.paneo, -1.72, 1.6, -4.45, -2.4, 1.2, -8.4, 44], [r2(T.paneo + 0.5), -0.3, 1.35, -5.9, 2.4, 0.6, -9.3, 44], [T.p4d, -0.25, 1.35, -5.95, 2.4, 0.6, -9.3, 44]]],
   ["P4i", T.p4i, null],
   ["P4b", T.p4b, null],
-  ["P4d", T.p4d, [[T.p4d, -2.15, 1.65, -3.85, -2.2, 1.3, -7.5, 48], [T.p4r, -2.15, 1.65, -3.97, -2.2, 1.3, -7.5, 48]]],
+  ["P4d", T.p4d, [[T.p4d, -2.05, 1.65, -3.2, -2.05, 1.3, -7.4, 54], [T.p4r, -2.05, 1.65, -3.32, -2.05, 1.3, -7.4, 54]]],
   ["P4r", T.p4r, [[T.p4r, -1.95, 1.85, -4.55, -1.55, 1.3, -7.25, 42], [T.p5, -1.94, 1.85, -4.7, -1.55, 1.3, -7.25, 42]]],
   ["P5", T.p5, [[T.p5, ...CAM_P5], [T.p5r, ...CAM_P5b]]],
   ["P5r", T.p5r, [[T.p5r, 1.3, 1.6, 1.25, 0.25, 1.32, -1.72, 34], [T.p5c, 1.27, 1.6, 1.12, 0.25, 1.32, -1.72, 34]]],
@@ -1358,16 +1358,17 @@ const PLANOS = [
   ["Q2i", T.q2i, null],
   ["Q2n", T.q2n, null],
   ["Q3m", T.q3m, null],
-  ["Q3", T.q3, [[T.q3, -2.0, 1.75, -2.8, -2.0, 1.3, -7.6, 54], [T.r15, -2.0, 1.72, -2.9, -2.0, 1.3, -7.6, 54], [T.q3d, -2.0, 1.68, -3.45, -2.0, 1.3, -7.6, 52]]],
-  ["Q3d", T.q3d, [[T.q3d, -1.95, 1.7, -3.45, -1.95, 1.32, -7.6, 52], [T.q4, -1.95, 1.7, -3.6, -1.95, 1.32, -7.6, 52]]],
+  ["Q3", T.q3, [[T.q3, -2.0, 1.75, -2.8, -2.0, 1.3, -7.6, 54], [T.r15, -2.0, 1.72, -2.9, -2.0, 1.3, -7.6, 54], [T.q3d, -1.75, 1.7, -3.2, -1.8, 1.3, -7.6, 52]]],   // (r2) el push-in termina centrado (entran Nico y Rubén)
+  ["Q3d", T.q3d, [[T.q3d, -1.85, 1.7, -3.05, -1.85, 1.32, -7.6, 54], [T.q4, -1.85, 1.7, -3.2, -1.85, 1.32, -7.6, 54]]],
   ["Q4", T.q4, [[T.q4, -1.05, 1.45, 2.25, 0.75, 1.25, -1.8, 42], [T.q4i, -1.0, 1.45, 2.1, 0.75, 1.25, -1.8, 42]]],
+  ["Q4v", T.q4v, [[T.q4v, 1.92, 1.62, -1.95, RIN.x + 0.4, 1.3, -12.0, 25], [T.q4i, 1.92, 1.6, -2.1, RIN.x + 0.4, 1.3, -12.0, 24]]],
   ["Q4i", T.q4i, null],
   ["Q5", T.q5, [[T.q5, 0.35, 1.6, 1.5, 0.8, 1.35, -2.6, 50], [T.q5m, 0.36, 1.6, 1.35, 0.8, 1.35, -2.6, 50]]],
   ["Q5m", T.q5m, null],
-  ["C", T.c, [[T.c, RC.x + 0.15, 1.45, -5.6, RC.x + 0.55, 0.95, -10.5, 48], [DUR, RC.x + 0.15, 1.45, -5.75, RC.x + 0.55, 0.95, -10.5, 48]]],
+  ["C", T.c, [[T.c, RC.x + 0.1, 1.5, -5.6, RC.x + 0.5, 0.78, -10.5, 48], [DUR, RC.x + 0.1, 1.5, -5.75, RC.x + 0.5, 0.78, -10.5, 48]]],   // (r2) la cara arriba de la tarjeta
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
-const LUGAR = { P1: "ofi", P1i: "ofi", P1r: "ofi", P1h: "ofi", P2: "ofi", P3: "dep", P3b: "ofi", P3c: "dep", P4: "dep", P4i: "dep", P4b: "dep", P4d: "dep", P4r: "dep", P5: "ofi", P5r: "ofi", P5c: "dep", Q1: "rot", Q1i: "rot", Q2: "cal", Q2i: "cal", Q2n: "rot", Q3m: "ofi", Q3: "dep", Q3d: "dep", Q4: "ofi", Q4i: "ofi", Q5: "ofi", Q5m: "ofi", C: "dep" };
+const LUGAR = { Q4v: "dep", P1: "ofi", P1i: "ofi", P1r: "ofi", P1h: "ofi", P2: "ofi", P3: "dep", P3b: "ofi", P3c: "dep", P4: "dep", P4i: "dep", P4b: "dep", P4d: "dep", P4r: "dep", P5: "ofi", P5r: "ofi", P5c: "dep", Q1: "rot", Q1i: "rot", Q2: "cal", Q2i: "cal", Q2n: "rot", Q3m: "ofi", Q3: "dep", Q3d: "dep", Q4: "ofi", Q4i: "ofi", Q5: "ofi", Q5m: "ofi", C: "dep" };
 // ================= LAS POSES =================
 function poseRuben(t, pa, cv) {
   // sentado detrás del escritorio (P1, Q4)
@@ -1633,9 +1634,9 @@ function renderAt(tIn) {
   }
   if (pa === "Q3m" || pa === "Q5m") ins(monitor, monitor.userData.centro, MON.H, lerp(0.36, 0.38, eo(sg(t, pl[1], pl[1] + 0.6))), 36, pa === "Q5m" ? 0.06 : -0.16, 0);
   if (pa === "Q4i") {
-    celH.visible = true; celH.scale.setScalar(1); celH.position.set(0.85, 1.55, 0.55); celH.rotation.set(-0.15, -0.9, 0.02); celH.updateMatrixWorld(true);
-    manoH.visible = true; manoH.position.copy(celH.localToWorld(V3(0.03, -0.112, 0.004))); manoH.userData.pulgar.rotation.set(0, 0, 0.35); manoH.quaternion.copy(celH.getWorldQuaternion(_q));
-    hector.raiz.visible = false; ruben.raiz.visible = false;
+    celH.visible = true; celH.scale.setScalar(1); celH.position.set(0.75, 1.5, 0.35); celH.rotation.set(-0.15, 0.35, 0.02);   // (r2) atrás, el estante y el calendario (no la pared lisa) celH.updateMatrixWorld(true);
+    manoH.visible = true; manoH.position.copy(celH.localToWorld(V3(0.034, -0.118, 0.004))); manoH.userData.pulgar.rotation.set(0, 0, -0.05); manoH.userData.pulgar.position.set(0.03, 0, 0.006); manoH.quaternion.copy(celH.getWorldQuaternion(_q));
+    hector.raiz.visible = false; ruben.raiz.visible = true;   // (r2) atrás, Rubén y el vidrio (no la pared lisa)
     ins(celH, V3(0, 0, 0.0075), 0.172, 0.54, 36, 0.012, 0.02 * (1 - eo(sg(t, T.q4i, T.q4i + 0.4))));
   }
   if (camFija) ponerCam(camFija, t, true);

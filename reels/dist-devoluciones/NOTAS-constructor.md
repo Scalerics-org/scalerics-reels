@@ -99,3 +99,23 @@ después de la voz). Parte 2 + cierre 25,54 s = 50,3 %. Pausas: 0,52 / 0,62 / 0,
   diagonal. NO: B2 de arte (monitor de cobranza cortado en el borde de P1: el revisor dijo que no molesta y correrlo
   cambiaba el cuadro 0).
 - Mezcla: -14,1 LUFS, pico -1,9; voz−resto mínimo +6,1 LU; sin voz ≤ -31,1. check: 0 errores.
+
+## Ronda 2 (21-12, sobre revision-arte-r2 y revision-sonido-guion-r2)
+**50,3 s** (antes 50,77). Parte 1 0-23,37 · cartel 23,37-24,99 · parte 2 24,99-47,09 · cierre 47,09-50,3 (3,21 s: el corte
+cae en el arranque de la voz, cola 0,12). Parte 2 + cierre 25,31 s = 50,3 % (igual). Para compensar el cierre más corto:
+grúa 1,12 → 1,0 s, P4 entra 0,04 s antes, el final de la parte 1 0,38 → 0,3 s. Pausas de los remates sin tocar.
+- Arte M1 renglones del retiro a 46 px con la tilde corrida afuera. M2 P4 y P4d más abiertos: Nico y Rubén enteros
+  (sin el parpadeo de Rubén en P4d). M3 el push-in de Q3 termina centrado (Nico y Rubén adentro), Q3d más abierto.
+  M4 plano nuevo Q4v (sin sumar tiempo, sobre "Ya están descontadas."): el rincón vacío por el vidrio, carteles D-118 A
+  MERMA / D-121 A LA VENTA colgados en la pared (grandes), estante y franja. M5 cierre: Rubén centrado, los carteles arriba
+  de su cabeza (ya no tapa "A MERMA").
+- Sonido M1: la cama sube a ~-28 LUFS en 28,8-32,3 (tramo de cama musical; los efectos siguen bajo su techo). B1 golpe de
+  caja a -38 al asentarse la grúa. B2 cierre 3,21 s.
+- Guion M2 barras del panel corridas (no pisan "Mal enviado"). B3/B9 "Pagado" sin dedo encima, Rubén y el vidrio atrás del
+  celular. B5 chips del monitor iguales; el 0 sin tachar. B6 descripcion.txt "el pan dulce que sobró". portada.json sin
+  "nota"; fondo limpio nuevo (estrella dentro de y ≥ 285, queda debajo del sello DISTRIBUIDORAS) y portada.png regenerada.
+- Bajos de arte: B5 P5 más abierto (Rubén entero); B6 calendario y reloj corridos a la izquierda (no quedan cortados en P5/
+  P5r); B10 barras. NO: B1 parante en la grúa (cambiar la trayectoria arriesga más que lo que arregla), B8 caja crema (es la
+  del plan: crema con franja navy).
+- Mezcla: -14,1 LUFS, pico -1,9; voz−resto pareado mínimo +6,1 (criterio viejo 3,5 en 10,5 s: la cola de "Esas." contra el
+  whoosh de P4, no es habla). check 0 errores.

@@ -47,19 +47,19 @@ T.p1h = r2(fin("r2") + 0.06); T.pulgar = r2(fin("r2") + 0.1); T.h3 = r2(fin("r2"
 T.p2 = r2(fin("h3") - 0.05); T.rotQuien = r2(T.p2 + 0.62); T.rotNota = r2(T.p2 + 0.78);
 // P3 · Rubén en la baranda: vibra el celular, Graciela en altavoz · P3b de atrás de Rubén "¿Las del rincón?" · P3c push-in
 // a la pila "Esas." · rótulo "Descontado este mes: − $ 84.000 · Notas de crédito: 0"
-T.p3 = r2(T.p2 + 1.12); T.vibra = r2(T.p3 - 0.08); T.atiende = r2(T.p3 + 0.16); T.g4 = r2(T.p3 + 0.24);
+T.p3 = r2(T.p2 + 1.0); T.vibra = r2(T.p3 - 0.08); T.atiende = r2(T.p3 + 0.16); T.g4 = r2(T.p3 + 0.24);
 T.p3b = r2(fin("g4") + 0.02); T.r5 = r2(fin("g4") + 0.1); T.p3c = r2(fin("r5") + 0.04); T.g6 = r2(fin("r5") + 0.1); T.rot84 = r2(T.g6 + 0.05);
 // P4 · el pasillo: Nico frente al estante del aceite vacío (tablet "Stock: 0") · Rubén entra con el mate y señala el rincón
 // ("Hay. En el rincón.", paneo a las diez cajas de aceite de la base) · P4d a dos "¿Eso cuenta?" · P4r la pausa y el
 // primer plano "Cuenta. En contra." · rótulo "Aceite ×10: devuelto, descontado… y comprado otra vez"
-T.p4 = r2(fin("g6") + 0.38); T.n7 = r2(T.p4 + 0.16); T.p4i = r2(T.n7 + CORTE.n7 - 0.05); T.p4b = r2(T.n7 + CORTE.n7z - 0.02); T.r8 = r2(fin("n7") + 0.14); T.paneo = r2(T.r8 + CORTE.r8 - 0.12);
+T.p4 = r2(fin("g6") + 0.34); T.n7 = r2(T.p4 + 0.16); T.p4i = r2(T.n7 + CORTE.n7 - 0.05); T.p4b = r2(T.n7 + CORTE.n7z - 0.02); T.r8 = r2(fin("n7") + 0.14); T.paneo = r2(T.r8 + CORTE.r8 - 0.12);
 T.p4d = r2(fin("r8") + 0.05); T.n9 = r2(fin("r8") + 0.12); T.p4r = r2(fin("n9") + 0.12); T.r10 = r2(fin("n9") + 0.62);
 T.rotAceite = r2(T.r10 + CORTE.r10 - 0.04);
 // P5 · la puerta de la oficina: Héctor yéndose ("Transferido $ 364.000") · P5r la pausa: Rubén mira por el vidrio ·
 // "Al rincón." · P5c "Se descuenta solo.": Darío tira una caja arriba de la pila, la estrella se ladea · stinger
 T.p5 = r2(fin("r10") + 0.38); T.h11 = r2(T.p5 + 0.2); T.p5r = r2(fin("h11") + 0.05); T.r12 = r2(fin("h11") + 0.72);
 T.p5c = r2(T.r12 + CORTE.r12 - 0.1); T.tira = r2(T.p5c + 0.02); T.cae = r2(T.tira + 0.55); T.stinger = r2(fin("r12") + 0.04);
-const P1 = r2(Math.max(fin("r12") + 0.38, T.cae + 0.35));
+const P1 = r2(Math.max(fin("r12") + 0.3, T.cae + 0.3));
 const NAR0 = -0.1;
 const MAS_NAR = (() => { const txt = execSync(`ffmpeg -hide_banner -i assets/voice/nar.wav -af silencedetect=n=-38dB:d=0.06 -f null - 2>&1`).toString(); const fn = [...txt.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]).filter((x) => x < LEN.nar - 0.3); return fn.length ? fn.at(-1) : LEN.nar * 0.72; })();
 const P2 = r2(P1 + Math.max(1.6, NAR0 + LEN.nar + 0.02));
@@ -75,15 +75,16 @@ T.q3m = r2(T.q2n + 0.9); T.st1 = r2(T.q3m + 0.12); T.st2 = r2(T.q3m + 0.34); T.s
 T.q3 = r2(T.q3m + 1.0); T.n7b = r2(T.q3 + 0.14); T.r15 = r2(fin("n7b") + 0.14); T.q3d = r2(fin("r15") + 0.04); T.n9b = r2(fin("r15") + 0.1); T.r16 = r2(fin("n9b") + 0.14);
 // Q4 · el encuadre del cuadro 0: "Rubén, te pago. Menos las devoluciones." (MISMO) · "Ya están descontadas." · Q4i el
 // celular de Héctor con el saldo → "Pagado ✓" · por el vidrio, el rincón vacío
-T.q4 = r2(fin("r16") + 0.24); T.h1b = r2(T.q4 + 0.12); T.r17 = r2(fin("h1b") + 0.12); T.q4i = r2(T.r17 + 0.5); T.pagado = r2(fin("r17") + 0.12);
+T.q4 = r2(fin("r16") + 0.24); T.h1b = r2(T.q4 + 0.12); T.r17 = r2(fin("h1b") + 0.12); T.q4v = r2(T.r17 - 0.06); T.q4i = r2(T.r17 + 0.7); T.pagado = r2(fin("r17") + 0.12);
 // Q5 · la puerta: "Y en enero te devuelvo el pan dulce que sobre." (MISMO) · "Cargalo. Se descuenta solo." · Q5m el monitor: el
 // panel "Devoluciones · diciembre"
 T.q5 = r2(T.pagado + 0.4); T.h11b = r2(T.q5 + 0.12); T.r18 = r2(fin("h11b") + 0.16); T.q5m = r2(T.r18 + CORTE.r18 - 0.1);
 T.bar1 = r2(T.q5m + 0.1); T.bar2 = r2(T.q5m + 0.2); T.bar3 = r2(T.q5m + 0.3); T.v23 = r2(T.q5m + 0.55);
 // C · Rubén a cámara en la baranda: "Comentá DEVOLUCIÓN y te mando cómo funciona para tu distribuidora."
-T.c = r2(Math.max(fin("r18") + 0.36, T.v23 + 0.3)); T.r19 = r2(T.c + 0.06);
+T.c = r2(Math.max(fin("r18") + 0.36, T.v23 + 0.3)); T.r19 = r2(T.c + 0.0);   // (r2) el corte cae en la voz
 T.palabra = r2(T.r19 + 0.1);
-const DUR = Math.ceil((Math.ceil((T.r19 + LEN.r19 + 0.3) * 30) / 30) * 1e4) / 1e4;   // (r1) 0,3 s de cola después de la voz
+// (r2) Q4v: el rincón vacío por el vidrio sobre "Ya están descontadas."; el cierre corta en la voz y deja 0,12 s de cola
+const DUR = Math.ceil((Math.ceil((T.r19 + LEN.r19 + 0.12) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.r19 + 1.1, DUR - 1.7));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -303,7 +304,7 @@ whoosh(T.p1h - 0.03, -48); tela(T.pulgar + 0.05, -46); voz("h3", T.h3, 0);
 // P2: la grúa por el vidrio hasta el rincón; el cartón cruje al llegar; los dos rótulos
 s("sfx/whoosh.mp3", T.p2 - 0.05, 0, { techo: -41, vel: 0.85 });
 deposito(T.p2, P1, -47);
-cajaG(T.p2 + 0.86, -40, 0.85); cajaG(T.p2 + 0.98, -45, 1.1);   // (r1) la revelación del rincón suena pop(T.rotQuien + 0.02, -44); pop(T.rotNota + 0.02, -45);
+cajaG(T.p2 + 0.78, -40, 0.85); cajaG(T.p3 - 0.1, -38, 0.95);   // (r2) la grúa se asienta con un golpe de caja   // (r1) la revelación del rincón suena pop(T.rotQuien + 0.02, -44); pop(T.rotNota + 0.02, -45);
 // P3: la baranda, vibra, altavoz
 vibra(T.vibra, -40, 0.3); toque(T.atiende, -43);
 voz("g4", T.g4, 0, tel);
@@ -354,7 +355,7 @@ whoosh(T.q3d - 0.03, -48); voz("n9", T.n9b, 0);
 voz("r16", T.r16, -1);
 // Q4: el encuadre del cuadro 0, el saldo, "Pagado ✓"
 oficina(T.q4, T.c, -49);
-whoosh(T.q4 - 0.03, -46); voz("h1", T.h1b, 0);
+whoosh(T.q4 - 0.03, -46); voz("h1", T.h1b, 0); whoosh(T.q4v - 0.03, -48);
 voz("r17", T.r17, -1);
 whoosh(T.q4i - 0.03, -48); noti(T.q4i + 0.12, -45); s("sfx/sello.wav", T.pagado, 0, { techo: -40 });
 // Q5: la puerta, el panel del mes
@@ -378,7 +379,7 @@ const HUECO_K = Number(process.env.HUECO_K ?? 0.6);
 {
   const V = VOZ.slice().sort((a, b) => a[0] - b[0]); const libres = []; let c = 0;
   for (const [a0, b0] of V) { const a = a0 + 0.45, b = b0 - 0.25; if (a > c + 0.25) libres.push([c, a]); c = Math.max(c, b); } if (DUR > c + 0.25) libres.push([c, DUR]);
-  const kHueco = (a, b) => (a >= T.enviada - 0.6 && b <= T.q3 + 0.6) || (a >= T.p2 - 0.6 && b <= T.p3 + 0.6) ? 0.5 : HUECO_K;   // (r1) sin pozo en la solución ni en la revelación del rincón
+  const kHueco = (a, b) => (a >= T.enviada - 0.6 && b <= T.q3 + 0.6) || (a >= T.p2 - 0.6 && b <= T.p3 + 0.6) ? (a >= T.enviada - 0.6 ? 0.2 : 0.5) : HUECO_K;   // (r2) en la solución la cama SUBE (tramo de cama musical, ~-28 LUFS)   // (r1) sin pozo en la solución ni en la revelación del rincón
   for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.05, b + 0.05, kHueco(a, b), 0.12])];
 }
 // SFX: el archivo que no existe en assets falla acá, no en el render
