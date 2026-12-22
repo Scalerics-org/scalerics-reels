@@ -49,6 +49,7 @@ const CORTE = Object.fromEntries(["w1", "o7", "m9", "m11", "o14", "m15", "o17", 
 // con la llave, Maxi al fondo · P1o contraplano de Óscar · P1w plano a dos: Walter se para · P1p la pausa (Óscar mira a
 // Maxi, Maxi se encoge) · P1h inserto: la hoja de ingreso vacía
 T.w1 = 0.15;
+T.p1r = r2(T.w1 + 0.85);   // (r1) inserto del dedo sobre el rayón, desde "rayón"
 T.p1o = r2(fin("w1") + 0.06); T.o2 = r2(T.p1o + 0.05);
 T.p1w = r2(fin("o2") + 0.05); T.w3 = r2(T.p1w + 0.08);
 T.p1p = r2(fin("w3") + 0.05); T.encoge = r2(T.p1p + 0.2);
@@ -56,10 +57,10 @@ T.p1h = r2(T.p1p + 0.6);
 // P2 · al volante (el interior): "¡Y lo dejé con medio tanque!" · P2t inserto del tablero (la aguja en la E, la luz de
 // reserva) con "Entró en reserva." en off · P2q "¿Y quién lo dice?" (el mismo audio) · P2g abre la guantera · P2i inserto
 // de la guantera (cargador y papeles) · P2r revuelve, los lentes en la cabeza
-T.p2 = r2(T.p1h + 0.85); T.w4 = r2(T.p2 + 0.12);
+T.p2 = r2(T.p1h + 0.7); T.w4 = r2(T.p2 + 0.12);   // (r1) hoja de ingreso 0,7 s
 T.p2t = r2(fin("w4") + 0.03); T.reserva = r2(T.p2t + 0.15); T.o5 = r2(T.p2t + 0.22);
-T.p2q = r2(fin("o5") + 0.1); T.w3b = r2(T.p2q + 0.06);
-T.p2g = r2(fin("w3b") + 0.05); T.w6 = r2(T.p2g + 0.1); T.abre = r2(T.p2g + 0.3);
+// (r1) sin el segundo "¿Y quién lo dice?": de "Entró en reserva." directo a la guantera
+T.p2g = r2(fin("o5") + 0.1); T.w6 = r2(T.p2g + 0.1); T.abre = r2(T.p2g + 0.3);
 T.p2i = r2(T.abre + 0.42); T.p2r = r2(T.p2i + 0.9);
 // P3 · el portón: "Está bien, Walter. Lo pago yo." (rótulo rojo) · "¿Y los lentes?" · P3p la pausa: Maxi sube la vista
 // (música cortada) · P3v la cabeza de Walter desde Maxi: "Walter… los tenés puestos." · P3a "Ah." (se toca la cabeza) ·
@@ -70,10 +71,10 @@ T.rot1 = r2(T.o7 + CORTE.o7 + 0.1);
 T.w8 = r2(fin("o7") + 0.12);
 T.p3p = r2(fin("w8") + 0.08); T.p3v = r2(T.p3p + 0.45); T.m9 = r2(Math.max(fin("w8") + 0.9, T.p3v + 0.3));
 T.p3a = r2(fin("m9") + 0.05); T.w10 = r2(T.p3a + 0.2); T.toca = r2(T.p3a + 0.05);
-T.p3k = r2(fin("w10") + 0.12); T.p3l = r2(T.p3k + 0.7); T.raya = r2(T.p3l + 0.12);
+T.p3k = r2(fin("w10") + 0.12); T.p3l = r2(T.p3k + 0.5); T.raya = r2(T.p3l + 0.12);
 T.p3m = r2(T.p3l + 1.2); T.m11 = r2(T.p3m + 0.1);
 T.p3x = r2(fin("m11") + 0.08); T.sting = r2(T.p3x + 0.04);
-const P1 = r2(T.p3x + 0.6);
+const P1 = r2(T.p3x + 0.45);
 const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.1));
 // ---- parte 2 · lunes 8:30, la recepción ----
 // Q1 · el portón con luz de mañana: Walter le da la llave a Óscar: "Antes de entrarlo, le damos la vuelta." · Q1f Óscar en
@@ -82,29 +83,30 @@ const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.1));
 T.q1 = P2; T.o13 = r2(P2 + 0.2); T.daLlave = r2(P2 + 0.5);
 T.q1f = r2(fin("o13") + 0.08); T.o14 = r2(T.q1f + 0.1); T.flash1 = r2(T.o14 + CORTE.o14 + 0.05);
 T.q1m = r2(fin("o14") + 0.1); T.m15 = r2(T.q1m + 0.1); T.flash2 = r2(T.m15 + CORTE.m15 + 0.05);
-T.q1t = r2(fin("m15") + 0.1); T.marca = r2(T.q1t + 0.35); T.rotQ1 = r2(T.q1t + 0.45); T.envia = r2(T.q1t + 1.75); T.enviado = r2(T.envia + 0.18);
+T.q1t = r2(fin("m15") + 0.1); T.marca = r2(T.q1t + 0.35); T.rotQ1 = r2(T.q1t + 0.45); T.envia = r2(T.q1t + 1.35); T.enviado = r2(T.envia + 0.18);
 // Q2 · 8:41, Walter en su escritorio: vibra el celular · Q2c inserto del chat: toca [Confirmo] ("Confirmo.") · Q2t la tablet
 // del taller: "Confirmado por Walter · lun 8:41 ✓"
-T.q2 = r2(T.q1t + 2.35); T.vibra = r2(T.q2 + 0.2);
-T.q2c = r2(T.q2 + 0.8); T.w16 = r2(T.q2c + 1.0); T.toca2 = r2(T.w16 - 0.05); T.confirmado = r2(T.toca2 + 0.18);
-T.q2t = r2(Math.max(T.q2c + 1.95, fin("w16") + 0.3)); T.ding2 = r2(T.q2t + 0.2);
+T.q2 = r2(T.q1t + 1.9); T.vibra = r2(T.q2 + 0.2);
+T.q2c = r2(T.q2 + 0.8); T.w16 = r2(T.q2c + 0.7); T.toca2 = r2(T.w16 - 0.05); T.confirmado = r2(T.toca2 + 0.18);
+T.q2t = r2(Math.max(T.q2c + 1.55, fin("w16") + 0.3)); T.ding2 = r2(T.q2t + 0.2);
 // Q3 · el panel "Recepciones de hoy" en la tablet del atril: el renglón de Daniel pasa a ✓
-T.q3 = r2(T.q2t + 1.0); T.rotQ3 = r2(T.q3 + 0.35); T.daniel = r2(T.q3 + 1.35);
+T.q3 = r2(T.q2t + 0.8); T.rotQ3 = r2(T.q3 + 0.35); T.daniel = r2(T.q3 + 1.1);
 // Q4 · viernes 18:10, el mismo plano del cuadro 0: "Óscar. Este rayón no estaba." · Q4t la tablet gira: entrada / salida:
 // "Estaba. Lo confirmaste vos." · Q4w pausa, Walter mira de cerca: "…Qué buena foto." · Q4k Walter con la llave en la
 // puerta, Maxi levanta la tablet: "Walter. Foto de salida." · Q4b "Con el botón, mejor." pip pip, las luces de giro, los
 // lentes a los ojos · Q4s el auto sale por el portón, rótulo verde
-T.q4 = r2(T.q3 + 2.3); T.w1b = r2(T.q4 + 0.15);
+T.q4 = r2(T.q3 + 1.8); T.w1b = r2(T.q4 + 0.15);
+T.q4r = r2(T.w1b + 0.85);   // (r1) el mismo inserto en el callback
 T.q4t = r2(fin("w1b") + 0.05); T.o17 = r2(T.q4t + 0.15);
 T.q4w = r2(fin("o17") + 0.06); T.w18 = r2(fin("o17") + 0.72);
 T.q4k = r2(fin("w18") + 0.08); T.m19 = r2(T.q4k + 0.22);
 T.q4b = r2(fin("m19") + 0.03); T.w20 = r2(T.q4b + 0.08); T.aleja = r2(T.q4b + 0.05);
-T.pip = r2(fin("w20") + 0.08); T.lentes = r2(T.pip + 0.35);
-T.q4s = r2(T.pip + 0.95); T.rotQ4 = r2(T.q4s + 0.15);
+T.pip = r2(fin("w20") + 0.08); T.q4g = r2(T.pip - 0.06); T.q4l = r2(T.pip + 0.5); T.lentes = r2(T.q4l + 0.1);   // (r1) Q4g: la óptica que parpadea
+T.q4s = r2(T.lentes + 0.6); T.rotQ4 = r2(T.q4s + 0.15);
 // C · Óscar a cámara en el portón vacío, la tablet bajo el brazo: "Comentá RAYÓN…"
-T.c = r2(T.q4s + 1.4); T.o21 = r2(T.c + 0.05);
+T.c = r2(T.q4s + 1.25); T.o21 = r2(T.c);
 T.palabra = r2(T.o21 + Math.max(0.3, palT("o21", /RAY/i, 0.37) - 0.05));
-const DUR = Math.ceil((Math.ceil((T.c + Math.min(2.98, LEN.o21 + 0.1)) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.c + Math.min(2.97, LEN.o21 + 0.09)) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.5));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -317,7 +319,7 @@ const flash = (t, techo = -40) => s("sfx/bsb-foto.wav", t - 0.03, 0, { techo, du
 calle(0, T.p3p, -47);
 s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.p1p + 0.02), fin: 0.15, techo: -38 });
 s("sfx/bsb-neumatica.wav", 1.0, 0, { desde: 0.1, dur: 0.6, fi: 0.05, fin: 0.25, techo: -50, lp: 2200 });
-voz("w1", T.w1, 0.5);
+voz("w1", T.w1, 2);
 whoosh(T.p1o - 0.04, -48); voz("o2", T.o2);
 whoosh(T.p1w - 0.04, -48); s("sfx/k-cloth_2.wav", T.w3 - 0.05, 0, { techo: -46 });   // Walter se para
 voz("w3", T.w3, 0.5);
@@ -326,12 +328,11 @@ s("bgm/pizzicato.wav", T.p1p, 0, { desde: 2.0, dur: r2(T.p2 - T.p1p + 0.1), fi: 
 s("sfx/k-cloth_1.wav", T.encoge, 0, { techo: -46 });
 whoosh(T.p1h - 0.04, -46); s("sfx/papel.wav", T.p1h + 0.05, 0, { techo: -44, dur: 0.6, fin: 0.2 });
 // P2 · al volante: la puerta, el tablero (tic de la luz de reserva), la guantera
-s("bgm/pizzicato-lleno.wav", T.p2 - 0.02, 0, { loop: true, desde: 3.0, dur: r2(T.p3p - T.p2 + 0.02), fi: 0.1, fin: 0.03, techo: -40 });   // corta seco en la pausa de P3
+s("bgm/pizzicato-lleno.wav", T.p2 - 0.02, 0, { loop: true, desde: 3.0, dur: r2(T.p3p - T.p2 + 0.02), fi: 0.1, fin: 0.02, techo: -40, sinDuckDesde: r2(T.w8 - 0.5) });   // (r1) llena hasta el corte seco   // corta seco en la pausa de P3
 whoosh(T.p2 - 0.04, -48); s("sfx/puerta-auto.wav", T.p2 - 0.1, 0, { techo: -44, dur: 0.6, fin: 0.2 });
 voz("w4", T.w4, 0.5);
 whoosh(T.p2t - 0.04, -46); tic(T.reserva, -42); s("sfx/glitch-1.mp3", T.reserva + 0.02, 0, { desde: 0.2, techo: -47, dur: 0.18, fin: 0.06 });
 voz("o5", T.o5);
-whoosh(T.p2q - 0.04, -48); voz("w3", T.w3b, 0.5);
 whoosh(T.p2g - 0.04, -48); s("sfx/k-plastico.wav", T.abre, 0, { techo: -42 }); s("sfx/bsb-cajon-cierra.wav", T.abre + 0.05, 0, { techo: -46, dur: 0.35, fin: 0.12 });
 voz("w6", T.w6);
 whoosh(T.p2i - 0.04, -48); s("sfx/papel.wav", T.p2i + 0.15, 0, { techo: -47, dur: 0.5, fin: 0.2 });
@@ -340,14 +341,14 @@ whoosh(T.p2r - 0.04, -50); s("sfx/k-cloth_1.wav", T.p2r + 0.1, 0, { techo: -47 }
 whoosh(T.p3 - 0.04, -46); s("sfx/k-cloth_1.wav", T.o7 + 0.2, 0, { techo: -46 });
 voz("o7", T.o7);
 s("sfx/glitch-1.mp3", T.rot1 + 0.05, 0, { desde: 0.2, techo: -44, dur: 0.22, fin: 0.06 });
-voz("w8", T.w8, 0.5);
+voz("w8", T.w8, 2);
 s("sfx/calle-tramo.wav", T.p3p, 0, { loop: true, desde: 6.0, dur: r2(fin("m9") - T.p3p + 0.1), fi: 0.15, fin: 0.1, techo: -58, lp: 1200, sinHueco: true });   // room tone bajo la pausa
 voz("m9", T.m9, 0.5);
 calle(fin("m9"), P1 + 0.02, -49);
-s("sfx/k-plastico.wav", T.toca + 0.1, 0, { techo: -45 });   // se toca los lentes
-voz("w10", T.w10, 0.5);
+s("sfx/k-plastico.wav", T.toca + 0.35, 0, { techo: -46 });   // se toca los lentes
+voz("w10", T.w10, 4);
 pasos(T.p3k + 0.05, T.p3l - 0.05, -46, 0.27);
-s("sfx/fs-llave-raya.wav", T.raya - 0.02, 0, { desde: 2.0, dur: 0.95, fi: 0.03, fin: 0.12, techo: -36 });   // el chirrido de la llave
+s("sfx/fs-llave-raya.wav", T.raya - 0.02, 0, { desde: 2.0, dur: 0.95, fi: 0.03, fin: 0.12, techo: -33 });   // el chirrido de la llave
 s("bgm/pizzicato.wav", T.p3m, 0, { desde: 5.0, dur: r2(P1 - T.p3m), fi: 0.12, fin: 0.1, techo: -44 });
 voz("m11", T.m11, 0.5);
 s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.6, fin: 0.25 });
@@ -365,12 +366,12 @@ calle(P2, T.q2, -50); calle(T.q4, DUR, -50);
 s("sfx/llaves.wav", T.daLlave, 0, { desde: 0.1, dur: 0.6, fin: 0.2, techo: -42 });
 voz("o13", T.o13, 0.5);
 whoosh(T.q1f - 0.04, -48); pasos(T.q1f + 0.02, T.flash1 - 0.15, -47, 0.28);
-voz("o14", T.o14, 0.5); flash(T.flash1);
+voz("o14", T.o14, 2); flash(T.flash1);
 whoosh(T.q1m - 0.04, -48); voz("m15", T.m15, -0.5); flash(T.flash2);
 whoosh(T.q1t - 0.04, -46); tic(T.marca, -44); pop(T.rotQ1, -46); toque(T.envia - 0.02, -40); ding(T.enviado, -44);
 // Q2 · el celular de Walter: vibra, la notificación, [Confirmo], "Confirmado ✓"; la tablet: ding
 whoosh(T.q2 - 0.04, -46); noti(T.vibra + 0.2, -38);
-whoosh(T.q2c - 0.04, -48); toque(T.toca2, -40); voz("w16", T.w16, 0.5); ding(T.confirmado + 0.05, -45);
+whoosh(T.q2c - 0.04, -48); toque(T.toca2, -40); voz("w16", T.w16, 2.5); ding(T.confirmado + 0.05, -45);
 whoosh(T.q2t - 0.04, -48); ding(T.ding2, -42);
 // Q3 · el panel: los tics de los renglones, Daniel pasa a ✓
 whoosh(T.q3 - 0.04, -46); s("sfx/k-plastico.wav", T.q3 + 0.1, 0, { techo: -47 });
@@ -378,14 +379,14 @@ for (const d of [0.15, 0.3, 0.45]) tic(T.q3 + d, -46);
 pop(T.rotQ3, -46); ding(T.daniel, -42);
 // Q4 · viernes: el mismo audio, la tablet que gira, la pausa, la llave, pip pip, los lentes, el auto que sale
 whoosh(T.q4 - 0.04, -46); s("sfx/k-cloth_1.wav", T.q4 + 0.05, 0, { techo: -47 });
-voz("w1", T.w1b, 0.5);
+voz("w1", T.w1b, 2);
 s("sfx/whoosh.mp3", T.q4t - 0.08, 0, { techo: -44 }); s("sfx/k-plastico.wav", T.q4t + 0.05, 0, { techo: -46 });
-voz("o17", T.o17, 0.5);
+voz("o17", T.o17, 2);
 whoosh(T.q4w - 0.04, -50); voz("w18", T.w18, 0.5);
 whoosh(T.q4k - 0.04, -48); s("sfx/llaves.wav", T.q4k + 0.05, 0, { desde: 0.1, dur: 0.4, fin: 0.15, techo: -46 });
 voz("m19", T.m19, -0.5);
 whoosh(T.q4b - 0.04, -50); s("sfx/k-cloth_2.wav", T.aleja, 0, { techo: -44 }); voz("w20", T.w20, 0.5);
-pip(T.pip, -40); s("sfx/k-plastico.wav", T.lentes + 0.15, 0, { techo: -44 });
+pip(T.pip, -36); s("sfx/k-plastico.wav", T.lentes + 0.15, 0, { techo: -44 });
 whoosh(T.q4s - 0.04, -47); s("sfx/puerta-auto.wav", T.q4s - 0.15, 0, { techo: -46, dur: 0.5, fin: 0.2 });
 s("sfx/motor.mp3", T.q4s + 0.1, 0, { desde: 0.3, dur: 1.2, fi: 0.06, fin: 0.4, techo: -42, lp: 2500 });
 pop(T.rotQ4, -44);
@@ -395,15 +396,15 @@ voz("o21", T.o21, 0.5);
 pop(T.palabra + 0.02, -40);
 pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja (y de la segunda mitad de las líneas en dos tiempos)
-for (const t of [T.w1, T.o2, T.w3, T.w4, T.w3b, T.w6, T.o7, T.w8, T.w10, T.o13, T.w1b, T.w18, T.w20, T.m19 + CORTE.m19]) pop(t - 0.04, -43);
+for (const t of [T.w1, T.o2, T.w3, T.w4, T.w6, T.o7, T.w8, T.w10, T.o13, T.w1b, T.w18, T.w20, T.m19 + CORTE.m19]) pop(t - 0.04, -43);
 // duck de la cama (~-7 dB) mientras habla alguien
-for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a < 0.4 ? -1 : a, b, 0.6])]; }
+for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99) && !(x[3].sinDuckDesde !== undefined && b > x[3].sinDuckDesde)).map(([a, b]) => [a < 0.4 ? -1 : a, b, 0.6])]; }
 // en los tramos SIN voz la cama baja (HUECO_K): los huecos quedan ≤ -31 LUFS con los efectos adelante
 const HUECO_K = Number(process.env.HUECO_K ?? 0.3);   // (r1) 0,42 → 0,3: los huecos no quedan en pozo
 {
   const V = VOZ.slice().sort((a, b) => a[0] - b[0]); const libres = []; let c = 0;
   for (const [a0, b0] of V) { const a = a0 + 0.2, b = b0 - 0.25; if (a > c + 0.25) libres.push([c, a]); c = Math.max(c, b); } if (DUR > c + 0.25) libres.push([c, DUR]);
-  for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.05, b + 0.05, HUECO_K, 0.12])];
+  for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99) && !(x[3].sinDuckDesde !== undefined && b > x[3].sinDuckDesde)).map(([a, b]) => [a - 0.05, b + 0.05, HUECO_K, 0.12])];
 }
 if (process.env.DBG) { const [a, b] = process.env.DBG.split(",").map(Number); for (const x of S) { const e = x[1] + (x[3].dur ?? 1); if (x[1] < b && e > a) console.error(x[0], x[1], x[3].techo ?? "", x[3].dur ?? ""); } }
 // SFX: el archivo que no existe en assets falla acá, no en el render
@@ -459,8 +460,8 @@ if (!process.env.SINAUDIO) {
   mezcla(S, "assets/audio/mezcla-cruda.wav", DUR);
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", "assets/audio/mezcla-cruda.wav", "-af", "volume=6dB,acompressor=threshold=-24dB:ratio=1.5:attack=30:release=400:makeup=1", "-ar", "48000", "-c:a", "pcm_f32le", "assets/audio/mezcla-bus.wav"]);
   if (process.env.MEDIR) {
-    mezcla(S.filter((x) => x[3].voz), "assets/audio/stem-voz.wav", DUR);
-    mezcla(S.filter((x) => !x[3].voz), "assets/audio/stem-resto.wav", DUR);
+    // (r1) los stems pasan por el MISMO bus que la mezcla (volumen +6 y compresor): medir.py mide lo que suena
+    for (const [f, filt] of [["voz", (x) => x[3].voz], ["resto", (x) => !x[3].voz]]) { mezcla(S.filter(filt), `assets/audio/stem-${f}-crudo.wav`, DUR); execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", `assets/audio/stem-${f}-crudo.wav`, "-af", "volume=6dB,acompressor=threshold=-24dB:ratio=1.5:attack=30:release=400:makeup=1", "-ar", "48000", "-c:a", "pcm_f32le", `assets/audio/stem-${f}.wav`]); fs.unlinkSync(`assets/audio/stem-${f}-crudo.wav`); }
   }
   const OBJ = Number(process.env.OBJ ?? -14);
   const medirI = (f) => Number([...execSync(`ffmpeg -hide_banner -i ${f} -af ebur128 -f null - 2>&1`).toString().matchAll(/I:\s+(-?[\d.]+) LUFS/g)].at(-1)[1]);

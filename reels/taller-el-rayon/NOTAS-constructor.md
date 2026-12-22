@@ -117,3 +117,40 @@ pasos, flash bsb-foto, notificación + vibra, dings, motor, stinger, whoosh, pop
 - Q1m: el flash de Maxi en el interior se ve poco (la tablet queda de canto).
 - P3p y P3v sin Walter / sin Maxi en cuadro (planos subjetivos).
 - Las luces de giro con el pip pip casi no se ven en Q4b (el repetidor del espejo queda fuera del encuadre).
+
+## Corrección r1 (revision-arte-r1.md, revision-sonido-r1.md, revision-guion-r1.md)
+**Duración 56,33 → 53,30 s** · parte 1 0-23,20 · cartel 23,20-26,18 · parte 2 26,18-50,32 · cierre 50,32-53,30 (2,98 s) ·
+**parte 2 + cierre 27,12 s = 51 %**.
+Recortes: sin el segundo "¿Y quién lo dice?" (P2q fuera: "Entró en reserva." y Walter va directo a la guantera); hoja de
+ingreso 0,7 s; P3k 0,5 s; Óscar a cámara 0,45 s; Q1t 1,9 s (Enviar en +1,35); Q2c con "Confirmo." en +0,7; Q2t 0,8 s; Q3 1,8 s
+(Daniel ✓ en +1,1); Q4s 1,25 s. Se sumó Q4g (la óptica que parpadea, 0,56 s) y Q4l (los lentes, 0,7 s).
+- **A1 lentes tapados por las burbujas:** las burbujas de Walter van al costado de la cabeza (±300 px) y 70 px más arriba;
+  cámaras del interior con más aire arriba (P2, P2g); cuadro 0 con Walter más abajo. Los lentes se ven en P1, P2, P2g/P2r.
+- **A2 el rayón:** más largo (0,44 m) y más contrastado (borde oscuro, gris, brillo blanco), corrido atrás para que no lo tape
+  la puerta delantera; Walter más agachado (cadera -0,34, torso 0,45) y pegado a la puerta, el índice hacia la punta del
+  rayón; **inserto P1r (1,00-2,11 s)** desde "rayón": la mano de Walter (manga crema) con el índice SOBRE la raya, la raya
+  llenando el ancho. El mismo inserto en Q4 (**Q4r**, 38,92-40,02 s).
+- **A3 la llave:** la mano de inserto (manga de la campera) agarra la paleta (la llave pasa entre los dedos) y la cámara
+  sigue mano + punta.
+- **M1** cuclillas más hondas; Óscar fuera del cuadro 0 (no cortado). **M2** P3 más abierto (los dos enteros) y la guía del
+  rótulo al rayón. **M3** comparación con el recorte de LA puerta (chapa, costura, manija, rueda, la raya ondulada y el óvalo
+  crema encima), igual en Entrada y Salida; la cámara de la tablet también muestra la puerta. **M4** Q1f más abierto; el
+  título de la cámara ("Foto · puerta tras. izq.") sin la matrícula encima. **M5** tablets a la altura del pecho (Óscar en Q1/Q4,
+  Maxi en Q4k al costado); en Q4w Óscar queda fuera y solo se ve la tablet que le acerca. **M6/M11** la misma llave con
+  control (×2,2) en P1, Q1, P3k, Q4k, Q4b; Q4k con cámara nueva (sin la columna, Walter de 3/4 y la puerta). **M7** la mano en
+  la patilla acompaña la bajada de los lentes y Walter queda de frente (Q4l). **M8** Q4g: corte a la óptica de atrás que
+  parpadea dos veces con el pip pip (naranja, sin tone mapping). **M9** guantera con la tapa y el borde en cuadro, el cargador
+  con ficha y conector. **M10** portada: ver abajo.
+- Bajos: B1 cámara de P1w sin cambio (Walter ya no se corta con la cámara nueva de P3; P1w queda igual: dudoso) · B2 la luz de
+  reserva es un surtidor naranja junto a la E · B3 la hoja con el broche arriba del título · B4 "Ah." con la mano sobre los
+  lentes · B5 rótulos de las fotos a 46 px de lienzo, "128.450" del tablero sin cortarse, chat "(marcado)" 40 y "8:36" 38, la
+  mano de la tablet más a la izquierda (no tapa "Enviar") · B6 el celular más chico y más abajo: "Confirmo." no lo tapa · B7
+  cierre con la boca de Óscar arriba de la tarjeta · B8 "Esperando… confirmación" sin hora · B9 sin cambio.
+- **Sonido:** "Ah." +4 dB (el plástico de los lentes después); w1 (las dos), o14, w8 +2 dB, o17 +2, w16 +2,5; la cama llega
+  llena (sin duck bajo "¿Y los lentes?") y corta seca en la pausa; la raya -33 y el pip -36 de techo; o21 ×1,1 arrancando en
+  `T.c` (cola de 0,1 s; el cierre queda en 2,98 s). **medir.py mide lo que suena:** con MEDIR=1 los stems pasan por el mismo
+  bus (+6 y compresor) y medir.py ya no suma los +6. Mezcla: -14,1 LUFS, pico -3,0, mínimo voz-resto **13,6 LU** (mediana
+  24,7), máximo sin voz -31,2.
+- **Guion:** panel con "5 fotos"; descripcion.txt "marcás sobre la foto los rayones y golpes…" y "gana el que se acuerda
+  distinto". Voces sin regenerar (el revisor de sonido confirmó "rayón", "tenés" y "Ah." por análisis acústico).
+- Snapshots: renders/snap/r1 (cada 0,5 s), renders/prev/r1…r7 (lo corregido).

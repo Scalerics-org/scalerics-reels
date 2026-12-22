@@ -36,12 +36,12 @@ v ${O17:-17-oscar-b}   o17 1.0                          # Óscar "Estaba. Lo con
 v ${W18:-18-walter-b}  w18 1.0                          # Walter "…Qué buena foto."
 v ${M19:-19-maxi-b}    m19 1.0                          # Maxi "Walter. Foto de salida."
 v ${W20:-20-walter-b}  w20 1.0                          # Walter "Con el botón, mejor." (la a no dice "mejor")
-v ${O21:-21-oscar-a}   o21 1.08 0.911:1.065:0.1         # Óscar a cámara "Comentá RAYÓN y te mando…" (la b: "razón")
+v ${O21:-21-oscar-a}   o21 1.1  0.911:1.065:0.1         # Óscar a cámara "Comentá RAYÓN y te mando…" (la b: "razón")
 # las palabras de o21 y del narrador: de los pal-*.json que dejó medir-tomas.sh (sin volver a llamar al STT), escaladas
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/tmp/pal-"+(process.env.O21||"21-oscar-a")+".json","assets/voice/palabras-o21.json",1.08,[[0.911,1.065,0.1]]);
+esc("partes/tmp/pal-"+(process.env.O21||"21-oscar-a")+".json","assets/voice/palabras-o21.json",1.1,[[0.911,1.065,0.1]]);
 esc("partes/tmp/pal-"+(process.env.NAR||"12-narrador-b")+".json","assets/voice/palabras-nar.json",1.0);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
