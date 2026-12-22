@@ -1,0 +1,3 @@
+mediana voz-resto: 24.3
+mínimo voz-resto (ventanas pareadas) en tramos con voz: 9.7 · criterio viejo (máximos del tramo): 9.7
+

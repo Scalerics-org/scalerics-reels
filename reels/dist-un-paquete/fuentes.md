@@ -54,6 +54,7 @@ Rubén Algenib · Nico Fenrir · Héctor Sadaltager (los de siempre) · Chela Vi
 Zubenelgenubi (su voz anterior) · cartel Rasalgethi reusado de `reels/abren-hoy-completo/assets/voice/narrador.wav`.
 
 ## Música y efectos
-Todo está en el repo (`reels/*/assets/sfx`), ver la tabla de `plan.md`. Falta uno: **nudillos en una persiana de chapa**
-(CC0, Freesound o BigSoundBank; anotar acá autor, link y licencia). Si no aparece, `k-metal-pesado-0.wav` × 3, bajo. Nunca
-sintetizado con ffmpeg.
+Todo está en el repo (`reels/*/assets/sfx`), ver la tabla de `plan.md`. El que faltaba (lo buscó el constructor, 22-12):
+- `sfx/fs-nudillos-metal.wav`: tres golpes en una puerta de metal, "Knocking on metal door" ("Two series of knocking on a
+  metal door"), usuario deleted_user_958643, Freesound #254981, licencia **CC0 1.0**:
+  https://freesound.org/people/deleted_user_958643/sounds/254981/ (preview HQ, tramo 0,27-0,97 s).
