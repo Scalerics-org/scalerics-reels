@@ -1117,7 +1117,7 @@ function poseChela(t, pa) {
     if (pa === "P4c") { pr.giro = Math.PI + 0.12; const mira = t < T.c10 + 0.35; pr.cabeza = { giro: mira ? 0.05 : 0.18 + 0.1 * Math.sin((t - T.c10) * 11) * (t < T.c10 + CORTE.c10 ? 1 : 0), asiente: mira ? 0.2 : 0, ladea: 0.05 }; pr.ojos = { x: mira ? 0 : 0.3, y: mira ? -0.75 : 0.05, abiertos: 1, feliz: 0.1 }; pr.cejas = { alto: 0.55, ang: 0.3 }; pr.boca.sonrisa = 0.35; }
   } else {
     pr = pose(CV.x, VER, CV.z, 0.42, t); cara(pr, { ...ALEGRE, boca: { sonrisa: 0.75, abierta: 0, ancho: 1.1 } }); pr.cabeza = { giro: 0.18, asiente: -0.05, ladea: 0.05 }; pr.ojos = { x: 0.35, y: 0.1, abiertos: 1, feliz: 0.2 };
-    if (pa === "Q4s") { const u = sg(t, T.q4s + 0.2, T.c); pr.x = CV.x - 0.15 + 0.06 * u; pr.z = CV.z + 0.65 * u; pr.giro = lerp(0.0, -0.45, eio(cl(u * 3))); pr.paso = u > 0.01 ? 0.5 : 0; pr.pasoVel = 13; pr.cabeza = { giro: lerp(0.2, 0.45, u), asiente: -0.02, ladea: 0.06 }; pr.boca = { sonrisa: 1, abierta: 0.15, ancho: 1.15 }; }
+    if (pa === "Q4s") { const u = sg(t, T.q4s + 0.2, T.c); pr.x = CV.x - 0.15 + 0.13 * u; pr.z = CV.z + 0.65 * u; pr.giro = lerp(0.0, -0.45, eio(cl(u * 3))); pr.paso = u > 0.01 ? 0.5 : 0; pr.pasoVel = 13; pr.cabeza = { giro: lerp(0.2, 0.45, u), asiente: -0.02, ladea: 0.06 }; pr.boca = { sonrisa: 1, abierta: 0.15, ancho: 1.15 }; }
   }
   for (const [k, e] of [["c1", "c1"], ["c3", "c3"], ["c5", "c5"], ["c9", "c9"], ["c10", "c10"], ["c1b", "c1"], ["c3b", "c3"], ["c5b", "c5"]]) bocaVoz(pr, t, T[k], ENV[e], 0.7);
   if (t < 0.12) { pr.boca.abierta = Math.max(pr.boca.abierta, 0.4); pr.boca.sonrisa = 0.3; }   // el cuadro 0 ya la encuentra hablando
@@ -1166,7 +1166,7 @@ function ponerChela(t, pa) {
   else if (pa === "P4" || pa === "P4x") sostener(chela, pr, "I", celC, bocaW(chela).add(V3(0, 0, -2)), V3(0.26, 0.42, 0.3), 1.45, V3(0, -0.062, -0.032));
   else if (pa === "P4c") { const m = V3(0.13, 0.36, 0.34); paqT.visible = true; sostener(chela, pr, "I", paqT, chela.cuerpo.localToWorld(V3(0.0, 0.42, 3)), m, 1.35, V3(0.03, -0.1, -0.02)); }
   else if (pa === "Q4" || pa === "Q4h") { paqM.visible = true; sostener(chela, pr, "I", paqM, V3(CX - 0.1, 1.2, FZ + 6), V3(0.16, 0.42, 0.33), 1.45, V3(0.04, -0.09, -0.03)); }
-  else if (pa === "Q4s") { const w = Math.sin(t * 15) * 0.06; pr.manoI = [0.42 + w * 0.6, 0.72, 0.24]; pr.codoI = [1, -0.6, -0.2]; chela.poner(pr); }
+  else if (pa === "Q4s") { const w = Math.sin(t * 15) * 0.06; const k = sg(t, T.q4s + 0.2, T.q4s + 0.55); pr.manoI = [lerp(0.44, 0.56, k) + w * 0.5, lerp(0.72, 0.66, k), lerp(0.24, 0.12, k)]; pr.codoI = [1, -0.6, -0.2]; chela.poner(pr); }
   chela._paso = pr.paso; chela._t = t; colgarBolsa();
   if (pa === "Q4s") { paqM.visible = true; paqM.scale.setScalar(0.98); paqM.position.copy(BOLSA.position).add(V3(0.02, -0.185, 0)); paqM.rotation.set(0, BOLSA.rotation.y, BOLSA.rotation.z + 0.1); }   // asoma de la bolsa
 }
@@ -1247,7 +1247,7 @@ function renderAt(tIn) {
     // el celular en la oreja (izquierda de él); en Q4h la otra mano hace de pantalla al costado de la boca
     const oreja = hector.cabeza.localToWorld(V3(0.31, 0.24, 0.1)); 
     if (pa === "Q4h") { ph.manoD = [-0.24, 0.62, 0.36]; ph.codoD = [-1, -0.8, 0.0]; }
-    if (pa === "Q4s") { ph.manoD = [-0.4 - 0.03 * Math.sin(t * 15), 0.5, 0.3]; ph.codoD = [-1, -0.7, -0.1]; }
+    if (pa === "Q4s") { ph.manoD = [-0.3, 0.02, 0.1]; ph.codoD = [-1, -0.2, -0.2]; }
     celH.visible = true; celH.scale.setScalar(1.3); hector.poner(ph); const oy = hector.cabeza.localToWorld(V3(0.37, 0.25, 0.15)); celH.position.copy(pa === "Q4h" ? oy : hector.cuerpo.localToWorld(V3(0.16, 0.36, 0.34)));
     if (pa === "Q4h") { celH.quaternion.copy(hector.cabeza.getWorldQuaternion(_q)); celH.rotateY(-Math.PI / 2 - 0.75); celH.rotateZ(0.16); } else { celH.lookAt(cabezaW(hector).add(V3(0, 0.1, 0))); }
     celH.updateMatrixWorld(true); ph.manoI = aCuerpo(hector, celH.localToWorld(pa === "Q4h" ? V3(0, -0.085, -0.03) : V3(0, -0.06, -0.034))); ph.codoI = [1, -0.7, -0.1]; hector.poner(ph);

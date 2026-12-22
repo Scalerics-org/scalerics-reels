@@ -34,7 +34,7 @@ function ponerChela(t, pa) {
   else if (pa === "P4" || pa === "P4x") sostener(chela, pr, "I", celC, bocaW(chela).add(V3(0, 0, -2)), V3(0.26, 0.42, 0.3), 1.45, V3(0, -0.062, -0.032));
   else if (pa === "P4c") { const m = V3(0.13, 0.36, 0.34); paqT.visible = true; sostener(chela, pr, "I", paqT, chela.cuerpo.localToWorld(V3(0.0, 0.42, 3)), m, 1.35, V3(0.03, -0.1, -0.02)); }
   else if (pa === "Q4" || pa === "Q4h") { paqM.visible = true; sostener(chela, pr, "I", paqM, V3(CX - 0.1, 1.2, FZ + 6), V3(0.16, 0.42, 0.33), 1.45, V3(0.04, -0.09, -0.03)); }
-  else if (pa === "Q4s") { const w = Math.sin(t * 15) * 0.06; pr.manoI = [0.42 + w * 0.6, 0.72, 0.24]; pr.codoI = [1, -0.6, -0.2]; chela.poner(pr); }
+  else if (pa === "Q4s") { const w = Math.sin(t * 15) * 0.06; const k = sg(t, T.q4s + 0.2, T.q4s + 0.55); pr.manoI = [lerp(0.44, 0.56, k) + w * 0.5, lerp(0.72, 0.66, k), lerp(0.24, 0.12, k)]; pr.codoI = [1, -0.6, -0.2]; chela.poner(pr); }
   chela._paso = pr.paso; chela._t = t; colgarBolsa();
   if (pa === "Q4s") { paqM.visible = true; paqM.scale.setScalar(0.98); paqM.position.copy(BOLSA.position).add(V3(0.02, -0.185, 0)); paqM.rotation.set(0, BOLSA.rotation.y, BOLSA.rotation.z + 0.1); }   // asoma de la bolsa
 }
@@ -115,7 +115,7 @@ function renderAt(tIn) {
     // el celular en la oreja (izquierda de él); en Q4h la otra mano hace de pantalla al costado de la boca
     const oreja = hector.cabeza.localToWorld(V3(0.31, 0.24, 0.1)); 
     if (pa === "Q4h") { ph.manoD = [-0.24, 0.62, 0.36]; ph.codoD = [-1, -0.8, 0.0]; }
-    if (pa === "Q4s") { ph.manoD = [-0.4 - 0.03 * Math.sin(t * 15), 0.5, 0.3]; ph.codoD = [-1, -0.7, -0.1]; }
+    if (pa === "Q4s") { ph.manoD = [-0.3, 0.02, 0.1]; ph.codoD = [-1, -0.2, -0.2]; }
     celH.visible = true; celH.scale.setScalar(1.3); hector.poner(ph); const oy = hector.cabeza.localToWorld(V3(0.37, 0.25, 0.15)); celH.position.copy(pa === "Q4h" ? oy : hector.cuerpo.localToWorld(V3(0.16, 0.36, 0.34)));
     if (pa === "Q4h") { celH.quaternion.copy(hector.cabeza.getWorldQuaternion(_q)); celH.rotateY(-Math.PI / 2 - 0.75); celH.rotateZ(0.16); } else { celH.lookAt(cabezaW(hector).add(V3(0, 0.1, 0))); }
     celH.updateMatrixWorld(true); ph.manoI = aCuerpo(hector, celH.localToWorld(pa === "Q4h" ? V3(0, -0.085, -0.03) : V3(0, -0.06, -0.034))); ph.codoI = [1, -0.7, -0.1]; hector.poner(ph);

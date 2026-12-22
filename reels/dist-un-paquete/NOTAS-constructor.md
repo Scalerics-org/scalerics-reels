@@ -97,3 +97,11 @@ Planos (s): ver T en assets/tiempos3d.js y PLANOS en partes/tmp/t-escena.js. P1 
   B12 los zapatos de Rubén se ven debajo de la línea final · B9 el mate sigue medio tapado por el fardo en P1.
 - Pasadas: q1 y q2 (cada 0,5 s desde 0,1 y 0,35, reel entero) y ct (un cuadro antes y después de cada corte). check 0 errores.
 - Render r2 (30 fps): 14 min 45 s (sin esperar el candado). -14,0 LUFS, pico -2,7 dBTP.
+
+## Pulido final (sobre las revisiones r2)
+Sin cambio de tiempos (52,5 s, 52,1 %).
+- Persiana: `bsb-cortina` en dos trozos (17,51 desde 0,65 · 17,78 desde 1,0): suena con el movimiento; tope +2.
+- Celular de Rubén con funda crema (el mismo en P1, P2, P2i, P3i y el atril) y 10 cm más arriba en P1/P2.
+- Despedida (Q4s): Chela 15 cm a la izquierda, la mano siempre fuera de la cara; Héctor con el brazo abajo (se ríe, no saluda).
+- `vibra` a -42 en 9,17. fuentes.md: el agente pide nombre y qué lleva.
+- Render final 30 fps: 13m50.355s, -14,0 LUFS, pico -2,4 dBTP.

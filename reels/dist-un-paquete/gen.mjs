@@ -289,7 +289,7 @@ whoosh(T.p3i - 0.03, -47); s("sfx/ding.mp3", T.gracias, 0, { techo: -43, vel: 0.
 s("sfx/fs-nudillos-metal.wav", T.nud, 0, { techo: -38, pico: -8, extra: 6 });
 // P4: la persiana, Chela, el paquete
 // (r2) el rodar en dos trozos, cada uno arranca con el movimiento (el archivo trae 0,4 s casi mudos)
-s("sfx/bsb-cortina.wav", T.sube, 0, { desde: 0.65, techo: -38, pico: -8, extra: 7, dur: 0.17, fi: 0.01, fin: 0.05 }); s("sfx/bsb-cortina.wav", T.sube + 0.27, 0, { desde: 1.0, techo: -38, pico: -8, extra: 7, dur: 0.45, fi: 0.02, fin: 0.08 }); s("sfx/k-metal-pesado-0.wav", T.tope - 0.02, 0, { techo: -38, pico: -8, extra: 2.5 });
+s("sfx/bsb-cortina.wav", T.sube, 0, { desde: 0.65, techo: -38, pico: -8, extra: 5.5, dur: 0.17, fi: 0.01, fin: 0.05 }); s("sfx/bsb-cortina.wav", T.sube + 0.27, 0, { desde: 1.0, techo: -38, pico: -8, extra: 5, dur: 0.45, fi: 0.02, fin: 0.08 }); s("sfx/k-metal-pesado-0.wav", T.tope - 0.02, 0, { techo: -38, pico: -8, extra: 2 });
 calle(T.sube + 0.2, P1, -45);
 whoosh(T.p4x - 0.03, -48); voz("c9", T.c9, 0); whoosh(T.p4b - 0.03, -47); s("sfx/k-bolsa-0.wav", T.p4b + 0.05, 0, { techo: -39 });
 whoosh(T.p4i - 0.03, -48); s("sfx/k-plastico.wav", T.p4i + 0.05, 0, { techo: -40, dur: 0.5, fin: 0.1 });
