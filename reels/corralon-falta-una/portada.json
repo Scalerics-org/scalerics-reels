@@ -9,5 +9,8 @@
  "foco": "30%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
- "fondo_limpio": "portada-src/fondo-limpio.png"
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "titulo_bottom": "285px",
+ "sello_top": "290px",
+ "interlineado": 1.08
 }

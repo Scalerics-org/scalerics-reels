@@ -61,6 +61,10 @@ Sin marcas: ni de cerámica, ni de tiendas, ni de celulares.
 ## Voces, música y efectos
 Voces Gemini TTS (tabla en `plan.md`, tonos en `partes/lineas.tsv`). Cartel: toma ya hecha de
 `reels/tienda-paysandu/assets/voice/narrador.wav` (Rasalgethi).
-SFX y música: los de `reels/corralon-camion/assets` (créditos y licencias en su `fuentes.md`; el constructor copia acá los que
-use). Falta buscar, real y CC0: **una baldosa que se apoya sobre otra o sobre el piso** (cerámica, seco). Si no aparece:
-`k-plato-000.wav` + `bsb-ladrillo.wav`.
+SFX y música: los de `reels/corralon-camion/assets` (créditos y licencias en su `fuentes.md`). Nuevos, reales y CC0 1.0 (Freesound,
+preview HQ recortado; los eligió el constructor por el perfil de volumen, sin escucharlos):
+- `assets/sfx/fs-ceramica-apoya.wav` · la baldosa que se apoya (P2 y Q3): "jar_and_ceramic_set_down.wav" de **moxobna**, Freesound
+  #133893, CC0: https://freesound.org/people/moxobna/sounds/133893/ (tramo 4,98-5,58 s).
+- `assets/sfx/fs-baldosa-raspa.wav` · el roce justo antes: "Tile scraping" de **231372**, Freesound #708905, CC0:
+  https://freesound.org/people/231372/sounds/708905/ (tramo 9,15-9,65 s).
+Con `bsb-ladrillo.wav` muy bajo para el peso. Nada sintetizado.
