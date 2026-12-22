@@ -271,7 +271,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
 }
 // C · "Comentá PAUSA" + "y te mando cómo funciona para tu gimnasio", debajo de la cara de Mauro
 {
-  const id = "s10-palabra", ini = r2(T.m18 + 0.05), dur = Math.ceil((DUR - ini) * 100) / 100;   // entra sobre "Comentá"
+  const id = "s10-palabra", ini = r2(Math.max(T.c, T.m18 + 0.05)), dur = Math.ceil((DUR - ini) * 100) / 100;   // entra sobre "Comentá"
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
@@ -284,8 +284,8 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
     P .c { margin-top: 8px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx" style="margin-top: 22px"><span class="sel"><b></b><em>PAUSA</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu gimnasio</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.08, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(Math.max(0.2, T.palabra - T.m18 - 0.05))});
-      tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, ${r2(Math.max(0.36, T.palabra - T.m18 + 0.11))});`,
+      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.08, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(Math.max(0.2, T.palabra - Math.max(T.c, T.m18 + 0.05)))});
+      tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, ${r2(Math.max(0.36, T.palabra - Math.max(T.c, T.m18 + 0.05) + 0.16))});`,
   });
 }
 // la línea chica final: qué es y la web

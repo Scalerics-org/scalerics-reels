@@ -1,7 +1,7 @@
 # gym-pausa · plan · GIMNASIOS, dolor + solución (3D real), ~51,5 s (estimado)
 
-> **Constructor (22-12):** construido; duración real **51,97 s** (parte 1 0-23,85 · cartel 23,85-26,45 · parte 2
-> 26,45-48,96 · cierre 48,96-51,97; parte 2 + cierre 51,7 % sin el cartel). **Recortado:** la línea de Nacho del montaje
+> **Constructor (22-12):** construido; duración real **51,23 s** (parte 1 0-23,85 · cartel 23,85-26,45 · parte 2
+> 26,45-48,26 · cierre 48,26-51,23; parte 2 + cierre 51,0 % sin el cartel). **Recortado:** la línea de Nacho del montaje
 > (queda en burbuja muda "Nacho: enero y febrero"; Nacho no aparece en cuadro). Los tiempos de abajo son los estimados;
 > los reales están en `assets/tiempos3d.js` y en `NOTAS-constructor.md` (también qué otras cosas cambiaron).
 
@@ -75,8 +75,7 @@ con una torta frita: **"Comentá PAUSA y te mando cómo funciona para tu gimnasi
 - Marzo: **5 de los 12 no volvieron**, nadie les escribió → **5 × $ 1.900 = $ 9.500 por mes** (uno es Sole).
 - Fechas (calendario real de 2027): el 1/1/2027 es viernes; el **lunes 1/2/2027** es la vuelta de Graciela y de Sole; el
   **domingo 31/1** es el día antes (aviso). Nacho vuelve el lunes 1/3/2027.
-- Parte 2: panel "En pausa: **12**" (Graciela · vuelve lun 1/2 · Sole · vuelve lun 1/2 · Nacho · vuelve lun 1/3 · Majo ·
-  del 5/1 al 20/1 …); 1 de enero: "Cuotas de enero: **168** cobradas ✓ · **12** en pausa, sin cobrar ✓ · Cobradas de más:
+- Parte 2: panel "En pausa: **12**" (Graciela · vuelve lun 1/2 · Sole · vuelve lun 1/2 · Nacho · vuelve lun 1/3 · Lucía · vuelve lun 1/2 …; en el panel Majo queda entre los "+ 7"); 1 de enero: "Cuotas de enero: **168** cobradas ✓ · **12** en pausa, sin cobrar ✓ · Cobradas de más:
   **0**" (168 + 12 = 180); domingo 31/1: "Vuelven esta semana: **5** · Avisados: **5 de 5** ✓ · Confirmaron: **5**";
   celular de Graciela el 1/2: "Febrero · $ 1.900 ✓".
 - En la parte 2 no hay número de plata recuperada (no se promete que vuelvan todos): la vuelta del "$ 5.700 a devolver"
@@ -174,8 +173,8 @@ logo ni los íconos de ninguna app de mensajería, banco o medio de pago). Siste
 - **Q2 · celular de Sole:** la misma hoja "Pausar"; en "Vuelvo:" tipea "hasta que vuel…" y el campo se vuelve
   calendario: **"¿Qué día volvés?"** (sin opción de "sin fecha") → toca lun 1/2 → "En pausa ✓ · hasta el lun 1/2".
 - **Q2 · tablet, panel "En pausa":** cabecera "Socios · En pausa: **12**" · renglones con nombre y fecha: "Graciela ·
-  vuelve lun 1/2" · "Sole · vuelve lun 1/2" (entra con un destello verde) · "Nacho · vuelve lun 1/3" · "Majo · 5/1 al
-  20/1" · "Rodri · vuelve lun 1/2" · (más tenue) "+ 7".
+  vuelve lun 1/2" · "Sole · vuelve lun 1/2" (entra con un destello verde) · "Nacho · vuelve lun 1/3" · "Lucía · vuelve
+  lun 1/2" · "Rodri · vuelve lun 1/2" · (más tenue) "+ 7 más, todos con fecha" (constructor: Majo pasó a los "+ 7").
 - **Q3 · tablet, el 1 de enero:** "Cuotas de enero" · "Cobradas: **168** ✓" · "En pausa, sin cobrar: **12** ✓" ·
   "Cobradas de más: **0**".
 - **Q3 · tablet, el 31 de enero:** "Vuelven esta semana: **5**" · cinco renglones (Graciela, Sole, Rodri, Lucía, Pato)

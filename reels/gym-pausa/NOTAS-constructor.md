@@ -224,3 +224,15 @@ entra con el rótulo). Sin cambios: B1, B3, B4, B5, B6, B10, B11, B12.
   cada 2 s mirada (renders/hoja-final.png).
 - portada.png regenerada y mirada: Mauro de perfil con la mano en la puerta llena de post-its arriba; el sello GIMNASIOS
   queda sobre el estante, lejos de FREEZER (se lee entero). Se borraron los fondos limpios viejos de portada-src/.
+
+## Pulido final (revision-arte-r3.md, revision-sonido-guion-r3.md)
+Solo lo pedido; nada más tocado.
+- Portada (M-r3a): fondo limpio nuevo (portada-src/fondo-limpio-P1.png) con CAM_PORTADA más abierta (3,3 / 1,52 / -1,75 →
+  2,38 / 1,3 / -4,4, fov 56) y luz de cara (caraL) solo en VER=portada: Mauro entero, la cara iluminada, la puerta con
+  margen al borde derecho.
+- B-r3a: la tarjeta "Comentá PAUSA" arranca en el corte al cierre (T.c), no 0,12 s antes (la voz sigue arrancando antes).
+  Mirado cuadro por cuadro en 48,17 / 48,20 / 48,23 / 48,27 / 48,30 (renders/snap/pul).
+- B2: la nota "Enero no se cobra. / Tu cuota vuelve sola / el 1/2." a 46-48 px de lienzo (~45 px en pantalla) y repetida en
+  la tarjeta "En pausa ✓": en pantalla desde ~29,85 hasta el corte a Q1x (~1,5 s).
+- B-r3d: sin las pelusas achatadas del bollo (la "ranura" gris); quedan los pelitos.
+- B1: guion.txt y plan.md al día (51,23 s, 51,0 %, Lucía en el panel, "+ 7 más, todos con fecha").

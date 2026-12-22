@@ -625,7 +625,7 @@ const BOLLO = new THREE.Group(); scene.add(BOLLO);
     m.geometry.translate(0, 0.03, 0); const piv = new THREE.Group(); piv.rotation.set(rx, ry, rz); m.position.set(0, 0.05, 0); m.rotation.x = -0.5; piv.add(m); BOLLO.add(piv); });
   // la pelusa gris pegada
   const pel = mat(0xb4b2a3, 1.0);
-  for (let i = 0; i < 5; i++) { const n = V3(hashN(i, 1) - 0.5, hashN(i, 2) - 0.3, hashN(i, 3) - 0.5).normalize(); const f = mesh(new THREE.SphereGeometry(0.008 + hashN(i, 9) * 0.005, 7, 5), pel, n.x * 0.078, n.y * 0.07, n.z * 0.078); f.scale.set(1.7, 0.5, 1.3); f.lookAt(n.clone().multiplyScalar(2)); BOLLO.add(f); }
+  for (let i = 0; i < 0; i++) { const n = V3(hashN(i, 1) - 0.5, hashN(i, 2) - 0.3, hashN(i, 3) - 0.5).normalize(); const f = mesh(new THREE.SphereGeometry(0.008 + hashN(i, 9) * 0.005, 7, 5), pel, n.x * 0.078, n.y * 0.07, n.z * 0.078); f.scale.set(1.7, 0.5, 1.3); f.lookAt(n.clone().multiplyScalar(2)); BOLLO.add(f); }
   for (let i = 0; i < 5; i++) { const n = V3(hashN(i, 4) - 0.5, hashN(i, 5) - 0.5, hashN(i, 6) - 0.5).normalize(); const h = mesh(new THREE.CylinderGeometry(0.0016, 0.0016, 0.05, 4), pel, n.x * 0.08, n.y * 0.075, n.z * 0.08); h.rotation.set(hashN(i, 7) * 3, 0, hashN(i, 8) * 3); BOLLO.add(h); }
   sombras(BOLLO);
 }
@@ -1025,15 +1025,16 @@ function dibujarPausaG(x, W, H, { paso = 0, pulsa = 0 } = {}) {
   }
   txt(x, paso >= 4 ? "Tu cuota" : "Pausar mi cuota", 40, 250, 66);
   if (paso >= 4) {
-    tarjetaC(x, 30, 330, W - 60, 420, { fondo: "#cfeebc", borde: "#3fa60a", lw: 10, r: 40 });
+    tarjetaC(x, 30, 330, W - 60, 540, { fondo: "#cfeebc", borde: "#3fa60a", lw: 10, r: 40 });
     const w = txt(x, "En pausa", 70, 440, 104); tick(x, 70 + w + 70, 436, 52);
     txt(x, "hasta el lun 1/2", 70, 560, 64, "#0b1220", 800); txt(x, "Enero no se cobra.", 70, 660, 52, "#2f7d08", 800);
-    txt(x, "Te avisamos el día antes.", 40, 860, 50, GRIS, 800);
+    txt(x, "Tu cuota vuelve sola", 70, 740, 50, "#0b1220", 800); txt(x, "el 1/2.", 70, 805, 50, "#0b1220", 800);   // (pulido) la nota sigue ≥ 1 s
+    txt(x, "Te avisamos el día antes.", 40, 960, 50, GRIS, 800);
     return;
   }
   campo(x, 320, "Desde:", paso >= 2 ? "vie 1/1" : "elegí el día", { ok: paso >= 2, activo: paso === 1, gris: paso < 2 });
   campo(x, 500, "Vuelvo:", paso >= 3 ? "lun 1/2" : "elegí el día", { ok: paso >= 3, activo: paso === 2, gris: paso < 3 });
-  if (paso >= 3) { tarjetaC(x, 30, 690, W - 60, 190, { fondo: "#e4dcc2" }); txt(x, "Enero no se cobra.", 64, 752, 50); ajustar(x, "Tu cuota vuelve sola el 1/2.", 800, 46, W - 110); x.fillStyle = "#0b1220"; x.fillText("Tu cuota vuelve sola el 1/2.", 64, 822); }   // (r2 N4) recién con la fecha elegida
+  if (paso >= 3) { tarjetaC(x, 30, 690, W - 60, 230, { fondo: "#e4dcc2" }); txt(x, "Enero no se cobra.", 64, 745, 48); txt(x, "Tu cuota vuelve sola", 64, 805, 46, "#0b1220", 800); txt(x, "el 1/2.", 64, 862, 46, "#0b1220", 800); }   // (pulido) ≥ 36 px   // (r2 N4) recién con la fecha elegida
   x.fillStyle = paso >= 3 ? (pulsa ? "#3fa60a" : "#5ce611") : "#d9d7c9"; x.strokeStyle = "#0b1220"; x.lineWidth = 9; x.beginPath(); x.roundRect(30, 960, W - 60, 180, 50); x.fill(); x.stroke();
   txt(x, "Confirmar", W / 2, 1052, 80, "#0b1220", 900, "center"); if (pulsa && paso >= 3) dedo(x, W / 2 + 200, 1056, 1);
   if (pulsa && paso === 1) dedo(x, W - 150, 400, 1); if (pulsa && paso === 2) dedo(x, W - 150, 580, 1);
@@ -1437,9 +1438,10 @@ function renderAt(tIn) {
   }
   // ---- dibujar ----
   luces(pa);
+  if (PORT) { caraL.intensity = 1.5; caraL.position.set(3.8, 2.1, -1.6); caraL.target.position.set(2.0, 1.45, -4.2); caraL.target.updateMatrixWorld(); }   // (pulido) la cara de Mauro con luz
   renderer.render(scene, camera);
 }
-const CAM_PORTADA = [3.25, 1.5, -2.3, 2.45, 1.3, -4.4, 50];   // (r2) Mauro de perfil pegando el post-it, la puerta llena   // (r1) la puerta un poco más abajo: FREEZER fuera del velo de arriba
+const CAM_PORTADA = [3.3, 1.52, -1.75, 2.38, 1.3, -4.4, 56];   // (pulido) más abierta: Mauro entero, la puerta con margen   // (r2) Mauro de perfil pegando el post-it, la puerta llena   // (r1) la puerta un poco más abajo: FREEZER fuera del velo de arriba
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
 window.__tresDbg = (t) => { renderAt(t); const cab = (p) => p.raiz.visible ? coronillaPx(p).map((v) => Math.round(v)) : null; return { plano: planoActual, avisos: AVISOS.slice(), mauro: cab(mauro), graciela: cab(graciela), gracielaB: cab(gracielaB), sole: cab(sole), soleB: cab(soleB) }; };
