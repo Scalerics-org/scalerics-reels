@@ -34,13 +34,13 @@ v ${S14:-14-sole-b}     s14 1.0  0.905:1.166:0.15     # Sole "Ah, cierto. Voy."
 v ${G15:-15-graciela-a} g15 1.05                      # Graciela "Mauro, ¿me cobraste enero?"
 v ${M16:-16-mauro-b}    m16 1.0  0.824:0.998:0.3      # Mauro "Enero, no. Febrero, sí." (la pausa de 0,3 antes de "Febrero, sí.")
 v ${S17:-17-sole-a}     s17 1.0  0.673:0.974:0.15     # Sole "¡Volví! Traje tortas fritas."
-v ${M18:-18-mauro-b}    m18 1.05 0.944:1.075:0.1      # Mauro a cámara "Comentá PAUSA y te mando…"
+v ${M18:-18-mauro-b}    m18 1.1  0.944:1.075:0.1      # Mauro a cámara "Comentá PAUSA y te mando…"
 # las palabras de m18 y del narrador: de los pal-*.json que dejó medir-tomas.sh (sin volver a llamar al STT), escaladas
 # por el atempo y corridas por los recortes internos
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/tmp/pal-"+(process.env.M18||"18-mauro-b")+".json","assets/voice/palabras-m18.json",1.05,[[0.944,1.075,0.1]]);
+esc("partes/tmp/pal-"+(process.env.M18||"18-mauro-b")+".json","assets/voice/palabras-m18.json",1.1,[[0.944,1.075,0.1]]);
 esc("partes/tmp/pal-"+(process.env.NAR||"10-narrador-b")+".json","assets/voice/palabras-nar.json",1.15,[[0.529,0.672,0.1],[2.226,2.425,0.08]]);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

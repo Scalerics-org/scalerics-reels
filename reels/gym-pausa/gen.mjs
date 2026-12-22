@@ -48,6 +48,7 @@ const corteVoz = (k, cual = "largo", n, d) => {
 };
 const CORTE = Object.fromEntries(["g1", "m2", "g5", "m6", "g9", "m11", "g12", "s13", "s14", "m16", "s17"].map((k) => [k, corteVoz(k)]));
 CORTE.s13 = corteVoz("s13", "ultimo"); CORTE.s13a = corteVoz("s13", "primero"); CORTE.g1b = CORTE.g1;
+LEN.g1b = r2(CORTE.g1 - 0.18);   // (r1) en Q1 solo "Mauro, ¿me congelás enero?" (el callback se entiende con la primera mitad)
 // ---- parte 1 · el problema ----
 // P1 · cuadro 0 (Diciembre, 19:00): el plano a dos en el mostrador, Mauro ya escribiendo el post-it, Graciela con la toalla
 // y los lentes en la cabeza; a la derecha la heladera con el FREEZER. "Mauro, ¿me congelás enero?…" / "Hecho. Quedás
@@ -73,7 +74,7 @@ T.g5 = r2(T.p3 + 0.15); T.ins3 = r2(T.g5 + CORTE.g5 + 0.05);
 T.m6 = r2(fin("g5") + 0.08); T.p3d = r2(T.m6 + CORTE.m6 - 0.06);
 T.p3m = r2(fin("m6") + 0.25); T.p3e = r2(T.p3m + 0.42); T.saca = r2(T.p3e + 0.42);
 T.p3b = r2(T.p3e + 0.75); T.m7 = r2(T.p3b + 0.12);
-T.rot1 = r2(T.p3e + 0.08); T.rot2 = r2(fin("m7") + 0.02);
+T.rot1 = r2(T.p3e + 0.08); T.rot2 = r2(T.m7 + 0.1);   // (r1 A4) la plata entra con "…Se descongelaron." y sigue en P4i
 // P4 · el inserto del bollo en la mano: se despega uno y se abre: SOLE · HASTA QUE VUELVA · "¿Y Sole?" · "Se quedó en
 // Valizas. Vende tortas fritas." (inserto: Sole en Valizas con la canasta) · Mauro quieto con el post-it, "Marzo."
 T.p4i = r2(fin("m7") + 0.2); T.abre = r2(T.p4i + 0.04);
@@ -99,10 +100,10 @@ T.q2 = r2(fin("g12") + 0.1); T.s13 = r2(T.q2 + 0.2); T.q2i = r2(T.q2 + 0.45);
 T.tipea = r2(T.q2i + 0.05); T.cal = r2(T.s13 + CORTE.s13a - 0.05); T.elige = r2(T.s13 + CORTE.s13 + 0.25);
 T.q2t = r2(fin("s13") + 0.25); T.solePanel = r2(T.q2t + 0.2);
 // Q3 · la tablet el 1 de enero (el cobro saltea a los pausados) y el 31 (Vuelven esta semana, los avisos)
-T.q3 = r2(T.q2t + 1.0); T.cero = r2(T.q3 + 0.5); T.q3b = r2(T.q3 + 1.05); T.avisos = [0, 1, 2, 3, 4].map((k) => r2(T.q3b + 0.2 + k * 0.12));
+T.q3 = r2(T.q2t + 1.0); T.cero = r2(T.q3 + 0.45); T.q3b = r2(T.q3 + 0.85); T.avisos = [0, 1, 2, 3, 4].map((k) => r2(T.q3b + 0.2 + k * 0.12));
 // Q4 · Valizas, el día antes: Sole en la reposera bajo la sombrilla, con una torta frita; vibra el celular; el aviso;
 // toca Voy: "Ah, cierto. Voy."
-T.q4 = r2(T.q3b + 0.95); T.vibra = r2(T.q4 + 0.15); T.q4i = r2(T.q4 + 0.5);
+T.q4 = r2(T.q3b + 0.85); T.vibra = r2(T.q4 + 0.15); T.q4i = r2(T.q4 + 0.5);
 T.s14 = r2(T.q4i + 0.3); T.voy = r2(T.s14 + CORTE.s14 + 0.05); T.listo = r2(T.voy + 0.15);
 // Q5 · lunes 1 de febrero, el mismo plano de P3 (la puerta con un solo post-it: HIELO): "Mauro, ¿me cobraste enero?" /
 // "Enero, no. Febrero, sí." (inserto chico: Febrero ✓, Enero en pausa) · entra Sole con la bolsa: "¡Volví! Traje tortas
@@ -112,9 +113,9 @@ T.m16 = r2(fin("g15") + 0.06); T.ins5 = r2(T.m16 + 0.05);
 T.q5s = r2(fin("m16") + 0.05); T.s17 = r2(T.q5s + 0.1);
 T.q5g = r2(fin("s17") + 0.05); T.rotQ5 = r2(T.q5g + 0.1);
 // C · Mauro a cámara con una torta frita: "Comentá PAUSA…"
-T.c = r2(T.q5g + 0.92); T.m18 = r2(T.c + 0.08);
+T.c = r2(T.q5g + 1.3); T.m18 = r2(T.c - 0.02);   // (r1) Q5g 1,3 s: el rótulo se lee
 T.palabra = r2(T.m18 + Math.max(0.3, palT("m18", /pausa/i, 0.45) - 0.05));
-const DUR = Math.ceil((Math.ceil((T.c + Math.min(3.0, LEN.m18 + 0.14)) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.m18 + LEN.m18 + 0.22) * 30) / 30) * 1e4) / 1e4;   // (r1 S1) la voz termina ≥ 0,2 s antes del final
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.55));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -129,7 +130,7 @@ function envolvente(archivo) {
   return env.map((v) => { const k = v / mx; return r2(k < 0.1 ? 0 : Math.pow(k, 0.8)); });
 }
 const ENV = Object.fromEntries(VOCES.map((v) => [v, envolvente(`assets/voice/${v}.wav`)]));
-ENV.g1b = ENV.g1;
+ENV.g1b = ENV.g1.slice(0, Math.ceil(LEN.g1b * 30));
 fs.writeFileSync("assets/tiempos3d.js", `// lo genera gen.mjs\nexport const DUR = ${DUR};\nexport const P1 = ${P1};\nexport const P2 = ${P2};\nexport const T = ${JSON.stringify(T)};\nexport const LEN = ${JSON.stringify(LEN)};\nexport const CORTE = ${JSON.stringify(CORTE)};\nexport const ENV = ${JSON.stringify(ENV)};\nexport const LIMPIO = ${!!process.env.LIMPIO}; // sin burbujas ni rótulos (fondo de la portada)\nexport const VER = ${JSON.stringify(process.env.VER || "")};\n`);
 
 // ================= CAPA PLANA (HTML) =================
@@ -194,7 +195,7 @@ const CHIP = `
 const CHIPS = [
   ["s01-chip", T.ene, T.p3, "Enero.", "rojo"],
   ["s02-chip", T.p3, T.p3d, "Lunes 1 de febrero, 19:00.", "rojo"],
-  ["s03-chip", T.p4x, P1, "Marzo.", "rojo"],
+  ["s03-chip", T.rot3, P1, "Marzo.", "rojo"],
   ["s04-chip", r2(P2 + 0.02), T.q1i, "Diciembre, 19:00.", ""],
   ["s05-chip", T.q3, T.q3b, "1 de enero.", "verde"],
   ["s06-chip", T.q3b, T.q4i, "Domingo 31 de enero.", "verde"],
@@ -296,7 +297,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
     P .caja { position: absolute; left: 70px; right: 70px; top: 1500px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 42px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
-    html: `      <div class="caja"><div class="a">Cada socio pausa desde el celular,</div><div class="a">y vuelve con aviso</div><div class="b">scalerics.com</div></div>`,
+    html: `      <div class="caja"><div class="a">Cada socio pausa desde el celular</div><div class="a">y vuelve con aviso</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
   });
@@ -327,8 +328,8 @@ const palmada = (t, techo = -42) => s("sfx/k-book_place_1.wav", t, 0, { techo, l
 const playa = (a, b, techo = -44) => { s("sfx/bsb-olas.wav", a, 0, { desde: 2.0, dur: r2(b - a), fi: 0.1, fin: 0.15, techo }); s("sfx/gaviota.wav", a + 0.15, 0, { desde: 0.4, dur: Math.min(1.2, r2(b - a - 0.15)), fi: 0.05, fin: 0.2, techo: techo - 4 }); };
 // ---- parte 1 ----
 // la sala: murmullo, la música de gimnasio baja (casi muda en la pausa del remate), hierros lejos
-murmullo(0, T.p3d, -47); murmullo(T.p3b, P1 - 0.2, -50);
-MUS(0, T.p3d + 0.1); MUS(T.p3d, T.p3b, { techo: -56, fi: 0.2 }); MUS(T.p3b, P1 - 0.2, { techo: -46 });
+murmullo(0, T.p3d, -47); murmullo(r2(fin("m7") + 0.05), P1 - 0.2, -50);
+MUS(0, T.p3d + 0.1); MUS(T.p3d, r2(fin("m7") + 0.1), { techo: -60, fi: 0.2 }); MUS(r2(fin("m7") + 0.05), P1 - 0.2, { techo: -46, fi: 0.3 });   // (r1 S2) vuelve después del remate
 [1.4, 6.1, 12.6].forEach((t, k) => hierro(t, -48, k));
 s("sfx/bsb-marcador.wav", 0.0, 0, { desde: 0.65, dur: 0.55, fin: 0.1, techo: -44 });   // Mauro escribe el post-it (cuadro 0)
 s("sfx/bsb-marcador.wav", 1.2, 0, { desde: 4.15, dur: 0.6, fin: 0.1, techo: -46 });
@@ -348,7 +349,7 @@ T.caen.forEach((t, i) => { if (i % 3 === 0 || i === 0) s("sfx/bsb-papel.wav", t 
 s("sfx/gota.wav", T.ene + 0.6, 0, { techo: -48, dur: 0.5, fin: 0.1 });
 // P3: el débito, "Imposible.", la puerta pelada (la gota sola, con la música casi muda), la escoba que raspa, el bollo
 whoosh(T.p3 - 0.04, -46);
-voz("g5", T.g5); noti(T.ins3, -40);
+voz("g5", T.g5, -2.5); noti(T.ins3, -40);
 voz("m6", T.m6); s("sfx/k-cloth_2.wav", T.m6 + 0.2, 0, { techo: -46, dur: 0.3, fin: 0.08 });   // se da vuelta y señala
 whoosh(T.p3d - 0.04, -46);
 s("sfx/gota.wav", T.p3d + 0.35, 0, { techo: -42, dur: 0.6, fin: 0.15 }); s("sfx/gota.wav", T.p3m + 0.25, 0, { techo: -45, desde: 0.6, dur: 0.5, fin: 0.15 });
@@ -375,12 +376,12 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 MUS(P2, T.q4, { techo: -42 }); MUS(T.q5, DUR, { techo: -42, fin: 0.5 });
 murmullo(P2, T.q4, -49); murmullo(T.q5, DUR, -48);
 [P2 + 1.5, T.q5 + 0.6].forEach((t, k) => hierro(t, -48, k + 1));
-voz("g1", T.g1b);
+s("voice/g1.wav", T.g1b, -1, { voz: true, dur: r2(LEN.g1b + 0.06), fin: 0.06 }); VOZ.push([r2(T.g1b - 0.45), r2(T.g1b + LEN.g1b + 0.4)]);
 voz("m11", T.m11);
 whoosh(T.q1i - 0.04, -46); T.tq.forEach((t) => toque(t - 0.02, -41)); ding(T.pausada, -42); pop(T.pausada + 0.25, -46);
 voz("g12", T.g12);
 whoosh(T.q1x - 0.04, -50);
-whoosh(T.q2 - 0.04, -48); voz("s13", T.s13);
+whoosh(T.q2 - 0.04, -48); voz("s13", T.s13, 0.5);
 for (let k = 0; k < 5; k++) s("sfx/key-press.mp3", T.tipea + k * 0.07, 0, { techo: -47 });
 pop(T.cal, -46); toque(T.elige - 0.02, -41); ding(T.elige + 0.12, -43);
 whoosh(T.q2t - 0.04, -46); for (const d of [0.1, 0.2, 0.3]) tic(T.q2t + d, -46); ding(T.solePanel, -43);
@@ -432,7 +433,7 @@ const PICO = Number(process.env.PICO ?? -19);
 // el bus suma +6 dB antes de la ganancia: el techo se cumple DESPUÉS del bus (por eso -6)
 // CAMA: la música y la calle suben CAMA dB sobre su techo (se oyen bajo la voz); los huecos sin voz se verifican con
 // medir-sfx.py (≤ -31)
-const CAMA = Number(process.env.CAMA ?? 7.5);   // (r1) 9 → 7,5: los arranques y colas de voz quedaban < 6 LU sobre la cama
+const CAMA = Number(process.env.CAMA ?? 12);   // (gym-pausa r1 S2) 7,5 → 12: la cama se oye y la pausa del remate se siente   // (r1) 9 → 7,5: los arranques y colas de voz quedaban < 6 LU sobre la cama
 const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, Math.min(o.techo ?? TECHO, TECHO) - 6 - L.M, (o.pico ?? PICO) - L.pk) + (esCama(f) ? CAMA : 0) + (o.extra ?? 0)); };
 function mezcla(lista, salida, dur) {
   const args = ["-y", "-loglevel", "error"];
@@ -487,7 +488,7 @@ const host = ([id, a, d], i, z) => `      <div id="el-${id}" class="scene" style
 const abajo = ESC.filter((e) => e[3] === "abajo").map((e, i) => host(e, 20 + i, 1)).join("\n"); // el cartel va siempre
 const arriba = capa("arriba").map((e, i) => host(e, i, 3)).join("\n");
 const ROT = r2(P1), IRIS = r2(P2 - 0.4);
-const IRIS_C = "700px 1150px";   // el iris abre sobre el mostrador (no desde una cara)
+const IRIS_C = "540px 1750px";   // (r1 B8) desde abajo: no corta "más tarde…"   // el iris abre sobre el mostrador (no desde una cara)
 fs.writeFileSync("index.html", `<!doctype html>
 <html lang="es">
   <head>
