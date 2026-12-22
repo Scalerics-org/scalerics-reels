@@ -1,0 +1,53 @@
+[lo que dice y muestra el reel (borrador del guionista, 22-12) · sin narrador Orus salvo la toma del cartel: el chiste va en burbujas ("Este rayón no estaba." / "¿Y quién lo dice?", la nafta, los lentes que Walter tiene en la cabeza desde el cuadro 0, "Lo pago yo.", "Walter… los tenés puestos.", la llave que raya la puerta y "Jefe… ese no estaba."); la solución va en la interfaz recreada (la orden de recepción 1.671 con las fotos marcadas, km, nafta y lo que queda adentro; el WhatsApp a Walter con [Confirmo]; el panel "Recepciones de hoy"; la comparación entrada / salida) · voces por archivo en partes/*.txt (voz y tono en la tabla de plan.md) · DURACIÓN REAL (r2): 53,3 s · parte 1 0-23,2 · cartel 23,2-26,18 · parte 2 26,18-50,32 · cierre 50,32-53,3 · parte 2 + cierre 51 % (los tiempos entre corchetes de abajo son los estimados del borrador; los reales en NOTAS-constructor.md)]
+[parte 1 · el problema · "Mecánica Óscar" · la entrega · el hatchback blanco de Walter (SBC 4127) recién salido del service, lavado, en el portón]
+[0-6,6 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y el chip "Viernes, 18:10." · Walter agachado junto a la puerta trasera izquierda con el dedo sobre un rayón, los lentes de sol apoyados en la cabeza (sin subrayar) · Óscar de pie con la llave · Maxi al fondo · Walter ya está hablando · push-in corto al rayón]
+WALTER: Óscar. Este rayón no estaba.
+[contraplano de Óscar]
+ÓSCAR: Ese rayón ya estaba, Walter.
+[plano a dos · Walter se para]
+WALTER: ¿Y quién lo dice?
+[pausa de 0,6 s · Óscar mira a Maxi, Maxi se encoge de hombros · inserto (1,0 s) de la hoja de ingreso en la tabla del banco: "SBC 4127 · Walter · service" y nada más, un círculo de mate encima]
+[6,6-12,6 · P2 · la regla de tres · Walter se sienta al volante con la puerta abierta · inserto del tablero: la aguja en la E, la luz de reserva (surtidor ámbar)]
+WALTER: ¡Y lo dejé con medio tanque!
+[inserto del tablero: la aguja en la E, el surtidor naranja prendido · Óscar en off]
+ÓSCAR: Entró en reserva.
+[Walter abre la guantera · inserto: un cargador y unos papeles, sin lentes · plano medio de Walter revolviendo, los lentes en su cabeza bien a la vista]
+WALTER: Y en la guantera dejé unos lentes.
+[12,6-22,0 · P3 · remate · plano a dos en el portón · Óscar suspira, la mano al bolsillo]
+ÓSCAR: Está bien, Walter. Lo pago yo.
+[rótulo rojo apagado con guía a la puerta (1,6 s): "Pintado de la puerta: $ 9.500" / "Medio tanque: $ 1.900" / "Fotos del ingreso: 0" · Walter, conforme]
+WALTER: ¿Y los lentes?
+[pausa de 0,8 s · la música se corta seca · Maxi le sube la vista a la cabeza de Walter · plano de Walter desde Maxi, los lentes al centro del cuadro]
+MAXI: Walter… los tenés puestos.
+[Walter se toca la cabeza y los encuentra]
+WALTER: Ah.
+[remate del remate · Walter va a la puerta del conductor con la llave en la mano y, al pasar, la punta raspa la puerta trasera · inserto (1,0-1,2 s): la llave y la raya nueva que se dibuja de punta a punta, con el chirrido · corte: Maxi mira la puerta]
+MAXI: Jefe… ese no estaba.
+[Óscar mira a cámara (0,5 s) · stinger]
+NARRADOR: Una recepción con fotos más tarde.
+[cartel · 22,0-24,4 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una recepción" / "con fotos" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · el mismo taller, la misma semana]
+[24,4-31,2 · Q1 · chip "Lunes, 8:30." · el portón con luz de mañana · Walter le da la llave a Óscar (los lentes en la cabeza)]
+ÓSCAR: Antes de entrarlo, le damos la vuelta.
+[Óscar da la vuelta al auto con la tablet en la mano · en la puerta trasera izquierda, flash]
+ÓSCAR: Rayón atrás. Foto.
+[Maxi al volante, la tablet al tablero, flash]
+MAXI: Reserva. Foto.
+[inserto de la tablet ≥ 60 % con push-in (2,4 s): "Recepción · Orden 1.671 · SBC 4127 · Walter · lun 8:36" · grilla de 4 fotos con la puerta trasera izquierda marcada: "Rayón · puerta trasera izq." · foto del tablero: "128.450 km" · "Nafta: reserva" · "Queda adentro: cargador · paraguas" · "Lentes de sol: no · los tiene puestos" · Óscar toca [Enviar a Walter] → "Enviado ✓" · rótulo verde "Fotos, kilómetros, nafta y lo que queda adentro"]
+[31,2-35,2 · Q2 · chip "8:41." · Walter en su escritorio, el celular vibra en la mesa · inserto del celular ≥ 60 % (2,2 s): chat genérico de "Mecánica Óscar" (sin logo ni verde de WhatsApp): "Hola Walter. Así recibimos tu auto:" · 4 miniaturas · "Rayón puerta trasera izq. (marcado)" · "128.450 km · Nafta: reserva" · "Adentro: cargador, paraguas" · [Confirmo] [Hay algo distinto] · toca Confirmo → "Confirmado ✓ · 8:41"]
+WALTER: Confirmo.
+[la tablet del taller: "Confirmado por Walter · lun 8:41 ✓" (ding)]
+[35,2-37,6 · Q3 · la tablet del atril, push-in al panel "Recepciones de hoy": "SBC 4127 · Walter · 5 fotos · Confirmado 8:41 ✓" · "SAF 2290 · Graciela · 5 fotos · Confirmado 9:05 ✓" · "SDA 6182 · Daniel · 5 fotos · Esperando confirmación" → "Confirmado 9:20 ✓" · rótulo verde "Cada auto, como entró, confirmado por su dueño"]
+[37,6-47,6 · Q4 · callback · chip "Viernes, 18:10." · el mismo plano del cuadro 0: Walter agachado con el dedo en el rayón · el mismo audio]
+WALTER: Óscar. Este rayón no estaba.
+[Óscar gira la tablet hacia él · inserto ≥ 60 % (1,8 s): dos fotos de la puerta lado a lado, "Entrada · lun 8:36" / "Salida · vie 18:10", el mismo rayón marcado en las dos · "Confirmado por Walter · lun 8:41 ✓"]
+ÓSCAR: Estaba. Lo confirmaste vos.
+[pausa de 0,6 s · Walter mira la tablet de cerca]
+WALTER: …Qué buena foto.
+[Walter va a la puerta con la llave en la mano, la punta a cinco centímetros de la pintura · Maxi levanta la tablet]
+MAXI: Walter. Foto de salida.
+[Walter aleja la llave de golpe]
+WALTER: Con el botón, mejor.
+[pip pip, las luces de giro parpadean dos veces · Walter se baja los lentes a los ojos, sube y el auto sale por el portón · rótulo verde con guía a la puerta (1,3 s): "Pintado que pagó el taller: $ 0"]
+[cierre · 47,6-50,8 · Óscar a cámara en el portón, sin la tablet · tarjeta "Comentá" / "RAYÓN" (en el recuadro verde) / "y te mando cómo funciona para tu taller" desde "Comentá" · el último 1,5 s, abajo chico: "Cada auto recibido con fotos y confirmado por WhatsApp" / "scalerics.com" en verde]
+ÓSCAR: Comentá RAYÓN y te mando cómo funciona para tu taller.
