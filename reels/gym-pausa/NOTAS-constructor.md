@@ -182,3 +182,12 @@ entra con el rótulo). Sin cambios: B1, B3, B4, B5, B6, B10, B11, B12.
 - G3 (tomas a escuchar): sin cambios; el revisor de sonido las confirmó por envolvente y formantes (m7 tiene el "Se",
   g9 dice "Se", s14 tiene el "Ah", "Comentá" agudo). Sin STT nuevo en esta ronda (procesar.sh no llama al STT).
 - G7/G8/G6/G5/G10/G11: sin cambios (opcionales o resueltos por arte).
+**Después de la pasada de snapshots de r1 (renders/snap/r1, r1b) y del primer render de r1:**
+- El cartel: el texto sale 0,5 s antes del final (antes lo cortaba el iris que ahora abre desde abajo).
+- Los insertos chicos del débito bajan a y 1460 (en Q5 tapaban parte de la cara de Graciela).
+- **El contraplano de Graciela (P4g) quedaba vacío** en el primer render de r1 (la cámara apuntaba a su lugar viejo):
+  cámara nueva desde atrás del mostrador hacia la esquina (1,35 / 1,4 / -5,6 → 2,4 / 1,2 / -3,5) y Graciela de frente.
+  Verificado en renders/prev/p4g. Por eso hubo un segundo render.
+- Portada: CAM_PORTADA sobre P2b (la puerta llena), la puerta un poco más abajo para que FREEZER no quede bajo el velo.
+- Render r1: 51,01 s, 37 min 49 s de render (+ ~38 min de espera de candado detrás de taller-el-rayon); -14,0 LUFS,
+  pico -3,3; máximo sin voz -32,7 LUFS sobre el mp4. El render final con P4g corregido: ver abajo.
