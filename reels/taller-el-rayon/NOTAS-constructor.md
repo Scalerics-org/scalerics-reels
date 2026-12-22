@@ -154,3 +154,12 @@ ingreso 0,7 s; P3k 0,5 s; Óscar a cámara 0,45 s; Q1t 1,9 s (Enviar en +1,35); 
 - **Guion:** panel con "5 fotos"; descripcion.txt "marcás sobre la foto los rayones y golpes…" y "gana el que se acuerda
   distinto". Voces sin regenerar (el revisor de sonido confirmó "rayón", "tenés" y "Ah." por análisis acústico).
 - Snapshots: renders/snap/r1 (cada 0,5 s), renders/prev/r1…r7 (lo corregido).
+- **M10 portada:** fondo limpio nuevo (`VER=cam:-1,75,1,3,-0,1,0,2,0,5,-1,75,46` en 0,9 s → portada-src/fondo-limpio-0.9.png):
+  Walter agachado de cerca con los lentes en la cabeza y el rayón a la derecha, en la mitad de arriba (por encima del
+  texto); Óscar fuera del cuadro (no cortado). portada.png rehecha y mirada; el rayón se ve, pero chico.
+- Render r1: paso10.sh, 50 min (la captura; esperó el candado detrás de gym-pausa). Final 53,31 s, -14,1 LUFS, pico -3,0,
+  máximo sin voz -31,2 (sobre el mp4). Cuadros del final en renders/p3 (cada 0,5 s) mirados: los lentes a la vista en P1/P2,
+  el inserto del dedo en el rayón (1,0-2,1 y 38,9-40,0), la comparación con la puerta, la óptica que parpadea (Q4g).
+- check: 0 errores.
+- Dudoso tras r1: P1w (3,8-4,9) sin cambio de cámara; en P2g la burbuja queda cerca del borde de arriba de la cabeza (los
+  lentes se ven, pero justo); el rayón en la portada es chico; Q1f sigue por encima del hombro de Óscar (más abierto).
