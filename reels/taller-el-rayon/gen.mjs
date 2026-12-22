@@ -320,7 +320,7 @@ calle(0, T.p3p, -47);
 s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.p1p + 0.02), fin: 0.15, techo: -38 });
 s("sfx/bsb-neumatica.wav", 1.0, 0, { desde: 0.1, dur: 0.6, fi: 0.05, fin: 0.25, techo: -50, lp: 2200 });
 voz("w1", T.w1, 2);
-whoosh(T.p1r - 0.04, -50); whoosh(T.p1o - 0.04, -48); voz("o2", T.o2);   // (r2) whoosh también al inserto del dedo
+whoosh(T.p1r - 0.04, -45); whoosh(T.p1o - 0.04, -48); voz("o2", T.o2);   // (r2) whoosh también al inserto del dedo
 whoosh(T.p1w - 0.04, -48); s("sfx/k-cloth_2.wav", T.w3 - 0.05, 0, { techo: -46 });   // Walter se para
 voz("w3", T.w3, 0.5);
 // la pausa: la música baja; Maxi se encoge de hombros; la hoja de ingreso
@@ -379,7 +379,7 @@ for (const d of [0.15, 0.3, 0.45]) tic(T.q3 + d, -46);
 pop(T.rotQ3, -46); ding(T.daniel, -42);
 // Q4 · viernes: el mismo audio, la tablet que gira, la pausa, la llave, pip pip, los lentes, el auto que sale
 whoosh(T.q4 - 0.04, -46); s("sfx/k-cloth_1.wav", T.q4 + 0.05, 0, { techo: -47 });
-whoosh(T.q4r - 0.04, -50); voz("w1", T.w1b, 2);
+whoosh(T.q4r - 0.04, -45); voz("w1", T.w1b, 2);
 s("sfx/whoosh.mp3", T.q4t - 0.08, 0, { techo: -44 }); s("sfx/k-plastico.wav", T.q4t + 0.05, 0, { techo: -46 });
 voz("o17", T.o17, 2);
 whoosh(T.q4w - 0.04, -50); voz("w18", T.w18, 0.5);
