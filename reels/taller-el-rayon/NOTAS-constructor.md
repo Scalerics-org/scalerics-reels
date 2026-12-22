@@ -186,3 +186,8 @@ Duración sin cambio: 53,30 s · solución + cierre 51 %.
 - Mezcla (MEDIR=1): mínimo voz-resto 13,6 LU, máximo sin voz -31,2. check: 0 errores. Snapshots de lo corregido:
   renders/snap/r2, renders/prev/s1 y c*.
 - Portada sin cambio (el cuadro 0,9 no cambió).
+- Render r2: paso10.sh, 87 min (≈ 35 min esperando el candado detrás de gym-pausa). Final 53,31 s, -14,1 LUFS, pico -2,8,
+  máximo sin voz -31,2 sobre el mp4. Mirado en el mp4: los lentes bajan por delante de la cara con la mano (48,4-48,9,
+  cuadro a cuadro a 15 fps), la óptica parpadea, P3 con los dos, la llave en P3k, Q4w con la tablet, Q1t con "Enviar" libre.
+- Dudoso tras r2: en Q4k (44,5-45,0) Walter arranca mirando la puerta (se le ve más el costado de la cabeza que la cara) y
+  después gira a Maxi; en P3 Walter queda de espaldas a cámara (entero).
