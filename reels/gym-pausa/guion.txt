@@ -1,0 +1,49 @@
+[sin narrador Orus: el chiste va en burbujas y en objetos (la heladera de bebidas de Estudio Mauro con la puerta del FREEZER llena de post-its de los "congelados"; en enero la condensación los despega y el ventilador los barre abajo de la heladera; remate: "Imposible. Estás en el freezer." / la puerta pelada / pausa / "…Se descongelaron." con el bollo mojado en la mano; remate del remate: el post-it "SOLE · HASTA QUE VUELVA", "¿Y Sole?" / "Se quedó en Valizas. Vende tortas fritas."); la solución va en la interfaz recreada (la pausa en el celular del socio con fecha de vuelta, el panel "En pausa", el cobro del mes que saltea a los pausados, el aviso del día antes con la clase reservada, "Vuelven esta semana") · voces por archivo en partes/*.txt · real 51,23 s (constructor, pulido final) · parte 1 0-23,85 · cartel 23,85-26,45 · parte 2 26,45-48,26 · cierre 48,26-51,23 (parte 2 + cierre = 24,8 s, 51,0 % sin el cartel) · 18 parlamentos (el 01 se usa dos veces) + el cartel]
+[parte 1 · el problema · "Estudio Mauro" (el de gym-cupo, gym-baja, gym-prueba, gym-clase-suspendida y gym-que-me-toca) · el mostrador, con la heladera de bebidas al lado]
+[0-5,0 · P1 · cuadro 0: "GIMNASIOS" gigante arriba y el chip "Diciembre, 19:00." · Mauro detrás del mostrador, ya escribiendo en un taco de post-its; Graciela, toalla al cuello y lentes de sol en la cabeza; a la derecha, la heladera de bebidas: abajo vidrio con botellas de agua, arriba la puerta opaca que dice FREEZER]
+GRACIELA: Mauro, ¿me congelás enero? Me voy a la playa.
+[Mauro arranca el post-it "GRACIELA · ENERO", se gira y lo pega en la puerta del freezer · push-in corto: el post-it y "FREEZER"]
+MAURO: Hecho. Quedás congelada.
+[5,0-11,4 · P2 · montaje · la puerta del freezer se va llenando de post-its]
+[burbuja muda "Nacho: enero y febrero" sobre su post-it: la línea de Nacho se sacó para entrar en 52 s (constructor, 22-12)]
+[post-it "NACHO · ENE + FEB"]
+SOLE: Yo congelo hasta que vuelva.
+[post-it "SOLE · HASTA QUE VUELVA" · burbujas mudas: "Majo: del 5 al 20", "Rodri: enero", "Lucía: lo que dure el calor" · contador "Congelados: 1 … 7 … 12" · chip "Enero." · calor: dos socios transpirados abren y cierran la puerta, gotas de condensación, los post-its se despegan de a uno y el ventilador de pie los barre abajo de la heladera · el último que cae: "GRACIELA · ENERO"]
+[11,4-17,6 · P3 · chip "Lunes 1 de febrero, 19:00." · el mismo plano del cuadro 0 · Graciela bronceada, mostrándole el celular: "Estudio Mauro · cuota de enero · $ 1.900 · debitado vie 1/1"]
+GRACIELA: Mauro, me cobraste enero.
+[Mauro, seguro, se gira y señala la heladera]
+MAURO: Imposible. Estás en el freezer.
+[la puerta del freezer, pelada; baja una gota · pausa de ~0,8 s · Graciela levanta una ceja · Mauro se agacha, mete la escoba abajo de la heladera y saca un bollo de post-its mojados con pelusa]
+MAURO: …Se descongelaron.
+[rótulo rojo apagado, de a uno: "12 congelados, en post-its" → "Se acordó de 9 · a 3 les cobró enero igual: $ 5.700 a devolver"]
+[17,6-22,4 · P4 · remate del remate · del bollo se despega un post-it y se abre en la mano de Mauro: "SOLE · HASTA QUE VUELVA"]
+MAURO: ¿Y Sole?
+[pausa corta · Graciela, con naturalidad]
+GRACIELA: Se quedó en Valizas. Vende tortas fritas.
+[inserto: Valizas, Sole bronceada con sombrero de paja detrás de una canasta de tortas fritas en la arena · vuelta a Mauro con el post-it · chip "Marzo." · rótulo rojo apagado: "5 de los 12 no volvieron · nadie les escribió" → "5 × $ 1.900 = $ 9.500 por mes"]
+[stinger]
+NARRADOR: Un sistema de socios más tarde.
+[cartel · 22,4-24,4 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema de socios" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · el mismo diciembre, otra vez]
+[24,4-31,4 · Q1 · callback del cuadro 0 · el MISMO encuadre, chip "Diciembre, 19:00." · Graciela con toalla y lentes en la cabeza; Mauro no tiene post-its: tiene la tablet en el atril · la puerta del freezer, limpia]
+GRACIELA: Mauro, ¿me congelás enero? Me voy a la playa.
+[el MISMO audio de P1 · Mauro le señala el celular]
+MAURO: Pausala vos. Dos toques.
+[inserto del celular de Graciela (≥ 65 %): "Estudio Mauro · Hola, Graciela" · "Tu cuota: $ 1.900 por mes · activa" · [Pausar mi cuota] → "Desde: vie 1/1" · "Vuelvo: lun 1/2" · "Enero no se cobra. Tu cuota vuelve sola el 1/2." · [Confirmar] → "En pausa ✓ · hasta el lun 1/2" · rótulo: "El socio pausa desde el celular, con fecha de vuelta"]
+GRACIELA: Listo. Congelada hasta febrero.
+[31,4-35,2 · Q2 · Sole en el mostrador con su celular: en "Vuelvo:" tipea "hasta que vuel…" y el campo se vuelve calendario: "¿Qué día volvés?"]
+SOLE: ¿Hasta cuándo? Y… febrero.
+[toca lun 1/2 ✓ · la tablet del mostrador (≥ 70 %), panel "Socios · En pausa: 12": "Graciela · vuelve lun 1/2" · "Sole · vuelve lun 1/2" · "Nacho · vuelve lun 1/3" · "Lucía · vuelve lun 1/2" · "+ 7 más, todos con fecha" · rótulo: "Nadie queda en pausa sin fecha"]
+[35,2-38,6 · Q3 · sin voz · chip "1 de enero." · la tablet: "Cuotas de enero · Cobradas: 168 ✓ · En pausa, sin cobrar: 12 ✓ · Cobradas de más: 0" · chip "Domingo 31 de enero." · "Vuelven esta semana: 5" · "Aviso del día antes: enviado a 5 ✓" · rótulo verde: "La cuota se frena y vuelve sola"]
+[38,6-42,2 · Q4 · callback del inserto · Valizas, el mismo lugar, pero Sole está de vacaciones: sentada en la toalla bajo la sombrilla, con una torta frita en la mano · vibra el celular: "Estudio Mauro · Hola, Sole. Mañana termina tu pausa. Te reservamos la de las 19:00 del lunes. ¿Venís?" [Voy ✓] [Cambiar día]]
+SOLE: Ah, cierto. Voy.
+[toca Voy ✓ → "Listo. Te esperamos el lunes." · rótulo: "El día antes, el aviso con su clase reservada"]
+[42,2-48,2 · Q5 · callback del remate · chip "Lunes 1 de febrero, 19:00." · el MISMO plano de P3 · Graciela bronceada con el celular; detrás, la puerta del freezer con un solo post-it: "HIELO"]
+GRACIELA: Mauro, ¿me cobraste enero?
+[inserto chico de su celular: "Febrero · $ 1.900 ✓" · "Enero · en pausa"]
+MAURO: Enero, no. Febrero, sí.
+[entra Sole bronceada con una bolsa de papel]
+SOLE: ¡Volví! Traje tortas fritas.
+[Sole reparte; Graciela agarra una; Mauro también · rótulo verde con guía a la tablet: "Vuelven esta semana: 5 · avisados 5 de 5 ✓ · confirmaron 5"]
+[cierre · 48,2-51,5 · Mauro a cámara, apoyado en el mostrador con una torta frita, la tablet al lado, la heladera con "HIELO" atrás · tarjeta "Comentá" / "PAUSA" (en el recuadro verde) / "y te mando cómo funciona para tu gimnasio" · el último 1,5 s, abajo, chico: "Cada socio pausa desde el celular, y vuelve con aviso" / "scalerics.com" en verde]
+MAURO: Comentá PAUSA y te mando cómo funciona para tu gimnasio.
