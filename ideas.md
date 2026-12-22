@@ -335,7 +335,7 @@
 - 22-12 · `gym-pausa` · Gimnasios y estudios · Sistema de socios a medida con pausa de membresía (el socio pausa desde el celular con fecha de vuelta, la cuota se frena y se reanuda sola, aviso el día antes con su clase reservada; paneles "En pausa" y "Vuelven esta semana") · Línea "ANTES QUE TODO", completo con Mauro, Graciela y Sole: diciembre 19:00 "Mauro, ¿me congelás enero? Me voy a la playa." / "Hecho. Quedás congelada." (post-it en la puerta del FREEZER); "Yo congelo hasta que vuelva."; 12 post-its que el calor de enero despega; "Mauro, me cobraste enero." / "Imposible. Estás en el freezer." / "…Se descongelaron." ($ 5.700 a devolver); "¿Y Sole?" / "Se quedó en Valizas. Vende tortas fritas." (5 no volvieron · $ 9.500 por mes) · cartel "Un sistema de socios más tarde…" · parte 2: "Pausala vos. Dos toques."; "¿Hasta cuándo? Y… febrero."; "Ah, cierto. Voy."; "Enero, no. Febrero, sí."; "¡Volví! Traje tortas fritas." · cierre "Comentá PAUSA" · 51,3 s, solución 51 % · 3 rondas de revisión + arte final · [formato completo con cartel · estilo 3D gimnasio, fondo navy]
 
 ## En curso
-<!-- corrida-activa: 2026-12-22T20:07 -->
+<!-- corrida-activa: 2026-12-22T20:40 -->
 
 
 
