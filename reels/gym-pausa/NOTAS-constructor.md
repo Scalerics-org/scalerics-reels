@@ -111,5 +111,13 @@ La música de sala baja a -56 (casi muda) en la pausa del remate y se oyen las g
   de SOLE quedaba cortado en el borde por el push-in de P2b (→ cámara más lejos, push mínimo), la burbuja de Sole sobre las
   mudas, P3m demasiado cerca, HIELO ilegible (→ ×1,9 y más arriba), Sole cortada en Q5g, el post-it de Sole legible solo
   ~0,5 s (→ se abre en 0,42 s y P4i dura 1,05 s), la caída de enero no terminaba antes del corte (→ más rápida).
-- Pasada 2: ver abajo.
+- Pasada 2 (renders/snap/p2, cada 0,5 s desde 0, con la capa HTML): la burbuja de Sole sobre la puerta quedaba debajo del
+  contador Congelados (→ abajo, y 1440; las mudas más abajo, y 1640-1770); la escoba (P3e) arrancaba con el cuadro casi
+  vacío (→ el bollo ya asoma debajo del borde, cámara más cerrada sobre el bollo); HIELO cortado en el borde del plano a
+  dos (→ a la izquierda de la puerta: se lee en Q5g); Sole cortada en Q5g (→ más adentro). Verificados con prev
+  (renders/prev/h). No hubo una tercera pasada completa de página después de estos retoques.
+- Render final: `bash paso10.sh` → renders/gym-pausa-final.mp4, **52,01 s**, render 35 min 49 s (con 2 workers, sin
+  esperar candado) + re-codificación ~6 min; loudnorm lineal: -14,1 LUFS integrado, pico -3,0 dBFS; medir-sfx.py sobre
+  el mp4: máximo sin voz -33,5 LUFS. Hoja del final cada 2 s: renders/hoja-final.png (mirada: sin cuadros vacíos ni texto
+  fantasma visibles a esa resolución; no se miró cuadro por cuadro en los cortes).
 - `check --json`: ok (0 errores).
