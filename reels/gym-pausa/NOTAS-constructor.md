@@ -140,3 +140,45 @@ arriba) y el bollo queda tapado por el texto grande; no muestra a Graciela bronc
 - Q5g: Sole tapa en parte a Graciela; la tablet se ve de dorso (funda verde) en el plano a dos.
 - La mezcla deja la cama muy por debajo de la voz (mediana 32 LU): se puede subir CAMA si los revisores la oyen floja.
 - No se miró cuadro por cuadro (30 fps) alrededor de cada corte; las pasadas fueron cada 0,5 s.
+
+## Corrección r1 (revision-arte-r1.md, revision-sonido-r1.md, revision-guion-r1.md)
+**Duración 52,01 → 50,97 s** · parte 1 0-23,85 · cartel 23,85-26,45 · parte 2 26,45-47,88 · cierre 47,88-50,97 (3,09 s: la
+voz del cierre termina 0,22 s antes del final) · parte 2 + cierre 23,1 s = 50,7 % sin el cartel.
+**Arte, altos**
+- A1 el ventilador ahora está adelante a la izquierda de la heladera (lejos de los dos socios, que siguen a los costados).
+- A2 el plano a dos se rehízo (P1, P3, Q1, Q5): Graciela en la esquina derecha del mostrador, Mauro detrás; la cámara
+  desde la sala a la izquierda (0,5 / 1,5 / -1,0 → 2,2 / 1,1 / -4,0, fov 56): las dos caras de 3/4, sin taparse. En P1
+  Graciela se va hacia la sala mientras Mauro pega el post-it (deja libre la puerta) y el viaje de cámara arranca 0,12 s
+  antes de pegar y pasa alto. Los insertos chicos del débito (P3 y Q5) van abajo a la derecha, sobre el cuerpo de
+  Graciela: no tapan a Mauro.
+- A3 la escoba (P3e) sin Mauro en cuadro: el palo (crema con anillo verde: el navy no se veía contra el fondo) entra en
+  diagonal desde el borde izquierdo, el cepillo saca el bollo de abajo de la heladera hasta el centro del cuadro. La mano
+  no entra en cuadro (el palo sale por el borde): ver si alcanza.
+- A4 el rótulo de la plata entra con "…Se descongelaron." (T.m7 + 0,1) y sigue igual (mismo lugar, sin volver a hacer
+  el pop) en P4i hasta T.p4i + 0,7: ~2,0 s. Texto: "Se acordó de 9 · a 3 les / cobró enero igual: / $ 5.700 a devolver" (B7).
+**Arte, medios**
+- M1/M2 los post-its en cuatro columnas que no se pisan (x 0,105 / 0,255 / 0,405 / 0,555 de la puerta), lejos de la manija.
+- M3 la muda de Nacho ya no sigue en P2b. B2 mudas separadas.
+- M4 las gotas bajan solo por debajo de FREEZER y son más transparentes y brillantes.
+- M5 el post-it GRACIELA queda asomando delante de la heladera al final de enero.
+- M6 Valizas: la burbuja arriba (en el cielo), la canasta se ve; el bañista más a la derecha. (El peto quedó igual.)
+- M7 el sombrero de Sole desde el primer cuadro de Q4 (los lentes se ocultan cuando lo tiene).
+- M8 el rótulo de Q4i entra en T.q4i + 0,35 (~1,9 s).
+- M9 Q5g dura 1,3 s; Sole entera entre Mauro y Graciela. Sin guía a la tablet (Sole la tapa desde esta cámara).
+- M10 la tablet mira a la cámara del plano a dos (se ve la pantalla "Socios").
+**Arte, bajos:** B7, B8 (el iris abre desde abajo, 540/1750), B9 (la burbuja de Graciela no pasa a P4x; el chip "Marzo."
+entra con el rótulo). Sin cambios: B1, B3, B4, B5, B6, B10, B11, B12.
+**Sonido**
+- S1 m18 ×1,1 (2,88 s), arranca en T.c - 0,02 y DUR = fin + 0,22.
+- S2 CAMA 7,5 → 12 (HUECO_K 0,3 → 0,5 para que los huecos sigan ≤ -31); la música queda casi muda (-60) desde la puerta
+  pelada hasta el FIN de "…Se descongelaron." y vuelve ahí (antes volvía 0,12 s antes del remate); el murmullo igual.
+- S3 Q1: el callback de Graciela solo hasta "enero?" (g1b 1,56 s, burbuja de una etapa, -1,16 s); Q3 1,7 s en vez de 2,0.
+- S4 Q5g 1,3 s. S12 g5 -2,5 dB, s13 +0,5 dB. S13 stems regenerados con MEDIR=1.
+- Mezcla (MEDIR=1): mediana voz-resto 28,6 LU, mínimo 17,6 LU; máximo sin voz -32,7 LUFS.
+**Guion**
+- G1 portada nueva: fondo limpio de diciembre (P2b, la puerta del FREEZER llena con los 12 post-its), textos iguales.
+- G2 la burbuja de Graciela sale en el corte a P4x y "Marzo." entra con el rótulo.
+- G4 MICA · ENERO; Majo en el panel "vuelve lun 1/2". G9 sin la coma en la línea chica.
+- G3 (tomas a escuchar): sin cambios; el revisor de sonido las confirmó por envolvente y formantes (m7 tiene el "Se",
+  g9 dice "Se", s14 tiene el "Ah", "Comentá" agudo). Sin STT nuevo en esta ronda (procesar.sh no llama al STT).
+- G7/G8/G6/G5/G10/G11: sin cambios (opcionales o resueltos por arte).

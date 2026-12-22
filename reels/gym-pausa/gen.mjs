@@ -30,7 +30,7 @@ LEN.g1b = LEN.g1;
 const PAL = { m18: JSON.parse(fs.readFileSync("assets/voice/palabras-m18.json", "utf8")), nar: JSON.parse(fs.readFileSync("assets/voice/palabras-nar.json", "utf8")) };
 const palT = (k, re, def) => PAL[k].find((w) => re.test(w.text ?? w.word ?? ""))?.start ?? def;
 const T = {};
-const ALIAS = { g1b: "g1" };
+const ALIAS = {};
 const fin = (k) => r2(T[k] + LEN[ALIAS[k] ?? k]);
 // los silencios internos de una toma ([inicio, fin]): el más largo parte una línea en dos (la burbuja muestra la segunda
 // mitad recién cuando suena)
@@ -54,7 +54,7 @@ LEN.g1b = r2(CORTE.g1 - 0.18);   // (r1) en Q1 solo "Mauro, ¿me congelás enero
 // y los lentes en la cabeza; a la derecha la heladera con el FREEZER. "Mauro, ¿me congelás enero?…" / "Hecho. Quedás
 // congelada." y Mauro pega el post-it en la puerta del freezer: push-in a la puerta (GRACIELA · ENERO y FREEZER)
 T.g1 = 0.25; T.arranca = r2(fin("g1") - 0.35);
-T.m2 = r2(fin("g1") + 0.1); T.pega = r2(T.m2 + CORTE.m2 + 0.05); T.push = r2(T.pega - 0.35);
+T.m2 = r2(fin("g1") + 0.1); T.pega = r2(T.m2 + CORTE.m2 + 0.05); T.push = r2(T.pega - 0.12);   // (r1) el viaje arranca cuando Graciela ya se corrió
 // P2 · el montaje en la puerta: la mano de Mauro pega NACHO (burbuja muda), plano medio de Sole: "Yo congelo hasta que
 // vuelva.", la puerta otra vez: SOLE y los otros nueve, cada vez más rápido; el contador Congelados 1 … 12
 T.p2 = r2(fin("m2") + 0.1); T.pegas = [T.pega, r2(T.p2 + 0.2)];
@@ -266,7 +266,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.14)});`,
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.5)});   // (r1 B8) sale antes de que abra el iris`,
   });
 }
 // C · "Comentá PAUSA" + "y te mando cómo funciona para tu gimnasio", debajo de la cara de Mauro
@@ -405,7 +405,7 @@ for (const t of [T.g1, T.m2, T.s4, T.g5, T.m6, T.m8, T.g9, T.g1b, T.m11, T.g12, 
 // duck de la cama (~-7 dB) mientras habla alguien
 for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a < 0.4 ? -1 : a, b, 0.6])]; }
 // en los tramos SIN voz la cama baja (HUECO_K): los huecos quedan ≤ -31 LUFS con los efectos adelante
-const HUECO_K = Number(process.env.HUECO_K ?? 0.3);
+const HUECO_K = Number(process.env.HUECO_K ?? 0.5);   // (r1) con la cama más alta, los huecos sin voz bajan más
 {
   const V = VOZ.slice().sort((a, b) => a[0] - b[0]); const libres = []; let c = 0;
   for (const [a0, b0] of V) { const a = a0 + 0.2, b = b0 - 0.25; if (a > c + 0.25) libres.push([c, a]); c = Math.max(c, b); } if (DUR > c + 0.25) libres.push([c, DUR]);
