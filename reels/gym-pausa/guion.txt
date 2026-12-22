@@ -5,7 +5,7 @@ GRACIELA: Mauro, ¿me congelás enero? Me voy a la playa.
 [Mauro arranca el post-it "GRACIELA · ENERO", se gira y lo pega en la puerta del freezer · push-in corto: el post-it y "FREEZER"]
 MAURO: Hecho. Quedás congelada.
 [5,0-11,4 · P2 · montaje · la puerta del freezer se va llenando de post-its]
-NACHO: ¿Y a mí? Enero y febrero.
+[burbuja muda "Nacho: enero y febrero" sobre su post-it: la línea de Nacho se sacó para entrar en 52 s (constructor, 22-12)]
 [post-it "NACHO · ENE + FEB"]
 SOLE: Yo congelo hasta que vuelva.
 [post-it "SOLE · HASTA QUE VUELVA" · burbujas mudas: "Majo: del 5 al 20", "Rodri: enero", "Lucía: lo que dure el calor" · contador "Congelados: 1 … 7 … 12" · chip "Enero." · calor: dos socios transpirados abren y cierran la puerta, gotas de condensación, los post-its se despegan de a uno y el ventilador de pie los barre abajo de la heladera · el último que cae: "GRACIELA · ENERO"]

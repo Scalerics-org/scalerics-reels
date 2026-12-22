@@ -938,7 +938,7 @@ function poseSoleB(t, pa) {
     const u = pa === "Q5s" ? eio(sg(t, T.q5s, T.s17 + 0.4)) : 1;
     const p = poseEn(t, [[0, { x: lerp(0.1, 0.6, u), z: lerp(-1.9, -3.15, u), giro: Math.PI - 0.25, inclina: 0.02, ...aC(-0.2, 0.0, 0.05), ...RISA, manoD: [-0.2, 0.56, 0.4], codoD: [-0.8, -0.6, 0.0], manoI: [0.26, 0.5, 0.36], codoI: [0.9, -0.5, -0.1] }]]);
     if (pa === "C") { p.x = -0.3; p.z = -2.6; p.giro = Math.PI - 0.3; }
-    if (pa === "Q5g") { p.x = 0.82; p.z = -3.0; p.giro = 1.7; }
+    if (pa === "Q5g") { p.x = 0.98; p.z = -2.75; p.giro = 1.5; }
     p.paso = u > 0.02 && u < 0.98 ? 0.85 : 0; p.t = t; bocaVoz(p, t, T.s17, ENV.s17, 0.55); return p;
   }
   const p = poseEn(t, [[0, lejos(6)]]); p.t = t; return p;
@@ -1183,7 +1183,7 @@ const CAM_D = [HEL.x - 0.03, FZ.y0 + 0.38, HF + 1.95, HEL.x - 0.03, FZ.y0 + 0.33
 const CAM_S = [1.95, 1.42, -5.75, 1.35, 1.15, -3.3, 40];               // Sole en el mostrador (plano medio)
 const CAM_E = [HEL.x - 0.05, 1.35, HF + 3.3, HEL.x - 0.15, 0.9, HF, 44];             // enero: el general de la heladera y el ventilador
 const CAM_M = [1.45, 1.32, -2.05, 1.7, 1.15, -4.45, 46];               // primer plano de Mauro (detrás del mostrador)
-const CAM_ESC = [HEL.x + 0.55, 0.36, HF + 1.3, HEL.x - 0.35, 0.12, HF + 0.15, 50];          // la escoba abajo de la heladera, a ras del piso
+const CAM_ESC = [HEL.x + 0.3, 0.34, HF + 1.15, HEL.x - 0.2, 0.08, HF + 0.25, 46];          // la escoba abajo de la heladera, a ras del piso
 const CAM_B = [1.2, 1.3, -1.3, 1.85, 1.12, -4.0, 40];             // Mauro de pie con el bollo
 const CAM_G = [2.0, 1.4, -5.75, 1.22, 1.18, -3.25, 38];             // contraplano: Graciela (desde detrás de Mauro)
 const CAM_V = [VX + 0.9, 1.2, VZ + 3.6, VX - 0.1, 0.85, VZ + 0.2, 44];   // Valizas: Sole con la canasta, el mar detrás
@@ -1271,7 +1271,7 @@ function ponerObjetos(t, pa) {
   ponerGotas(t, gotea ? 1 : 0, pa === "Ene" ? 9 : 5);
   CHARCO.visible = !q && gotea;
   HIELO.visible = q && ["Q5", "Q5g", "C", "Q5s"].includes(pa);
-  if (HIELO.visible) { PUERTA_F.updateMatrixWorld(true); HIELO.position.copy(PUERTA_F.localToWorld(V3(DW / 2 - 0.06, FH_ * 0.8, 0.054))); HIELO.quaternion.copy(PUERTA_F.getWorldQuaternion(_q0)); HIELO.rotateZ(-0.06); }
+  if (HIELO.visible) { PUERTA_F.updateMatrixWorld(true); HIELO.position.copy(PUERTA_F.localToWorld(V3(0.14, FH_ * 0.62, 0.054))); HIELO.quaternion.copy(PUERTA_F.getWorldQuaternion(_q0)); HIELO.rotateZ(-0.06); }
   // el ventilador: oscila y gira (enero; en el resto queda apagado en el rincón)
   VENT.position.set(VENTP.x, 0, VENTP.z); VENT.rotation.y = -2.75 + (pa === "Ene" ? 0.28 * Math.sin(t * 1.3) : 0); VENT_ASPAS.rotation.z = pa === "Ene" ? -t * 38 : 0.3;
   VENT.visible = pa === "Ene";
@@ -1281,7 +1281,7 @@ function ponerObjetos(t, pa) {
     const tira = eio(sg(t, T.saca - 0.25, T.saca + 0.3));
     const base = V3(HEL.x - 0.12, 0.035, lerp(HEL.z + 0.02, HF + 0.3, tira)); ESCOBA.position.copy(base);
     const hm = manoMundo(mauro, "D", _a).clone().add(manoMundo(mauro, "I", _b)).multiplyScalar(0.5); ESCOBA.quaternion.setFromUnitVectors(V3(0, 1, 0), hm.sub(base).normalize()); ESCOBA.rotateY(0.0);
-    BOLLO.visible = true; BOLLO.position.set(HEL.x - 0.1, 0.075, lerp(HEL.z + 0.12, HF + 0.48, tira)); BOLLO.rotation.set(0, tira * 2.5, 0); BOLLO.scale.setScalar(1.3);
+    BOLLO.visible = true; BOLLO.position.set(HEL.x - 0.1, 0.075, lerp(HF - 0.04, HF + 0.48, tira)); BOLLO.rotation.set(0, tira * 2.5, 0); BOLLO.scale.setScalar(1.3);
   }
   if (pa === "P3b" || pa === "P4m" || pa === "P4x") {
     BOLLO.visible = pa === "P3b"; BOLLO.scale.setScalar(1.15);
@@ -1294,7 +1294,7 @@ function ponerObjetos(t, pa) {
     MANO_M.visible = true; BOLLO.visible = true; SOLE_PI.visible = true;
     MANO_M.position.copy(P4I.mano); MANO_M.rotation.set(-1.25, 0.1, 0.25); MANO_M.scale.setScalar(1.5);
     BOLLO.position.copy(P4I.mano).add(V3(0.0, 0.07, 0.0)); BOLLO.rotation.set(0.4, 0.6 + t * 0.15, 0.2); BOLLO.scale.setScalar(1.25);
-    const u = eio(sg(t, T.abre, T.abre + 0.55));
+    const u = eio(sg(t, T.abre, T.abre + 0.42));
     arrugaSole(1 - 0.9 * u);
     SOLE_PI.position.copy(BOLLO.position).add(V3(0.015, 0.05, 0.05)).lerp(P4I.pi, u); SOLE_PI.scale.setScalar(0.7 + 0.85 * u);
     SOLE_PI.lookAt(P4I.cam); SOLE_PI.rotateZ(0.5 * (1 - u) - 0.05); SOLE_PI.rotateX(-0.9 * (1 - u));
@@ -1399,12 +1399,12 @@ function renderAt(tIn) {
     if (pa === "P1") { decir("g1", graciela, { minArriba: 430 }); if (t < T.pega - 0.1) decir("m2", mauro, { minArriba: 430 }); else decir("m2", 1450); }
     if (pa === "P2" || pa === "P2b" || pa === "P1") ponerCont(t, 540, 250);
     if (pa === "P2" || pa === "P2b") {
-      const ti = [T.pegas[1], T.pegas[3], T.pegas[4], T.pegas[5]], pos = [[320, 1560], [300, 1600], [800, 1720], [700, 1540]];
+      const ti = [T.pegas[1], T.pegas[3], T.pegas[4], T.pegas[5]], pos = [[320, 1560], [290, 1650], [810, 1770], [720, 1640]];
       ti.forEach((a, k) => { if (t >= a && (pa === "P2" ? k === 0 : k > 0 || t < T.p2b + 0.3)) ponerGlobo(MUDAS[k], pos[k][0], pos[k][1], ent(a) * 0.95, null, 0); });
     }
     if (pa === "P2") decir("m2", 1450, { hasta: fin("m2") + 0.25 });
     if (pa === "P2s") decir("s4", sole);
-    if (pa === "P2b") decir("s4", 400, { hasta: fin("s4") + 0.2 });
+    if (pa === "P2b") decir("s4", 1440, { hasta: fin("s4") + 0.05 });
     if (pa === "P3") { decir("g5", gracielaB, { minArriba: 230 }); decir("m6", mauro, { minArriba: 230 }); }
     if (pa === "P3d") decir("m6", 1450);
     if (pa === "P3e") rot(ROT.r1, T.rot1, 540, 400);

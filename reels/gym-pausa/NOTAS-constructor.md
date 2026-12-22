@@ -1,0 +1,115 @@
+# gym-pausa · notas del constructor (22-12) · sin commit
+
+Proyecto con la forma de taller-el-repuesto (gen.mjs genera todo; la escena 3D se ARMA con `./mk.sh`) y el mundo de
+gym-que-me-toca (la sala de musculación de Estudio Mauro, el mostrador, los estantes, Mauro / Graciela / Sole).
+`./mk.sh` concatena `partes/tmp/t-*.js` en `assets/tres.js` (editar las partes, nunca tres.js):
+- `t-cab.js` imports · `t-head.js` utilidades, tarjetas (globos, rótulos, guías), insertos pegados a la cámara y LA SALA
+  (de gym-que-me-toca; cambios: mostrador x 0,2-2,15, el espejo hasta x -0,05, sin la colchoneta de la plancha).
+- `t-mundo.js` lo nuevo: LA HELADERA de bebidas (x 2,74, contra la pared de adelante, a la derecha del mostrador; abajo la
+  puerta de vidrio con 28 botellitas instanciadas, arriba la puerta opaca del FREEZER con borde de escarcha y la palabra
+  FREEZER en relieve: textura con sombra, porque el lexend800.js del repo no trae las letras), las gotas de condensación,
+  el charquito, los 12 POST-ITS (textura Caveat por post-it, lámina con la punta levantada; `postitPega` / `postitCae`:
+  se despegan, caen balanceándose y se deslizan abajo de la heladera, función pura del tiempo), el post-it HIELO, el
+  VENTILADOR de pie (aspas que giran y oscilan), la ESCOBA, el BOLLO (icosaedro abollado con parches de post-it, tinta
+  corrida, tres solapas, pelusa, gota que cae), el post-it de SOLE que se abre (`arrugaSole(u)`), la mano de inserto,
+  VALIZAS en x = 40 (arena, mar, espuma, arena mojada, cielo, médanos con matas, rancho con techo de paja), el puesto
+  (canasta de mimbre, repasador cuadriculado crema/verde, tortas fritas con burbujas y azúcar), la sombrilla de playa
+  abierta (rayas verde/crema), la reposera con la toalla, el sombrero de paja, la bolsa de papel con manchas de aceite y
+  tortas asomando, los lentes de sol, el taco de post-its y el marcador, los celulares 3D y la tablet en el atril.
+- `t-escena.js` personajes y poses: mauro (toalla crema y verde al cuello), graciela (diciembre: toalla verde, lentes en la
+  cabeza) y gracielaB (bronceada, remera navy claro, febrero), sole (mochila) y soleB (bronceada; sombrero y delantal en
+  Valizas), 6 socios de relleno + el bañista.
+- `t-pantallas.js` las pantallas (canvas): débito de enero / febrero ✓, la pausa de Graciela (Pausar mi cuota → Desde /
+  Vuelvo → Confirmar → En pausa ✓), la de Sole (tipea "hasta que vuel…" → "¿Qué día volvés?" → lun 1/2), el panel
+  "En pausa: 12", "Cuotas de enero" (168 ✓ · 12 ✓ · Cobradas de más 0), "Vuelven esta semana: 5" (avisos de a uno), el
+  chat del día antes ([Voy ✓] [Cambiar día] → "Listo. Te esperamos el lunes.").
+- `t-render.js` tarjetas del reel, PLANOS (Catmull-Rom), luces (la sala o el sol de Valizas), objetos por tiempo, renderAt.
+
+## Comandos (desde reels/gym-pausa)
+```
+TOMAS="a b" bash partes/reintentar.sh      # tomas Gemini (partes/lineas.tsv; LINEAS=partes/lineas-r.tsv para retomas)
+bash partes/medir-tomas.sh                 # recorta y mide "oyó:" UNA vez (partes/rec/medidas.tsv; ya hecho, no repetir)
+bash partes/procesar.sh                    # assets/voice/ desde las tomas elegidas (no llama al STT)
+./mk.sh                                    # arma assets/tres.js
+node gen.mjs                               # todo; SINAUDIO=1 no rehace la mezcla; MEDIR=1 stems; LIMPIO=1 / VER=portada
+python3 medir.py                           # voz contra resto por tramos de 0,5 s (después de MEDIR=1 node gen.mjs)
+python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav   # tramos sin voz (techo -31)
+./snap.sh "t1,t2,…" nombre && ./hojas.sh renders/snap/nombre        # snapshots con el candado
+flock /tmp/hyperframes.lock node prev.mjs "t1,t2" renders/prev/x ["cam1|cam2"]   # solo la capa 3D; una cámara por tiempo
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json
+bash paso10.sh                             # render con el candado + loudnorm de dos pasadas → renders/gym-pausa-final.mp4
+```
+
+## Voces (elegidas por STT y duración, sin oído humano; "oyó:" en partes/rec/medidas.tsv, medido una sola vez)
+Graciela Gacrux · Mauro Sadaltager · Sole **Aoede** (quedó Aoede; Callirrhoe no se probó) · narrador Rasalgethi con la
+**toma nueva** "Un sistema de socios más tarde." (10-narrador-b; el STT la oyó entera; no hizo falta el fallback de
+dist-pediste). Nacho (Achird) se grabó pero **no se usa** (ver recortes).
+g1 01-b ×1,08 (pausa 0,2; se usa en P1 y Q1) · m2 02-a ("hecho quedas con girada": el STT no conoce "congelada" junto) ·
+s4 04-b ×1,05 · g5 05-d ×1,05 (retoma; a y b decían "cobras te miro / tenido") · m6 06-a ×1,05 ("freezer" oído) · m7 07-a
+(el STT oye solo "descongelaron": el "Se" inicial sale muy suave; la b decía "se descongelan") · m8 08-a · g9 09-a ×1,08
+("Sí quedó en valizas vende tortas fritas") · nar 10-b ×1,15 · m11 11-c (retoma; "pausala vos dos toques") · g12 12-a ·
+s13 13-d (retoma; pausas a 0,3 / 0,28) · s14 14-b ("cierto voy"; el "Ah" no lo oye) · g15 15-a ×1,05 · m16 16-b (la pausa
+antes de "Febrero, sí." llevada a 0,3) · s17 17-a · m18 18-b ×1,05 ("Comenta pausa…": el STT no pone tildes).
+**STT gastado: 96 + 6 tomas nuevas (stt-uso.tsv); 42 tomas medidas una vez, nada medido dos veces ni variantes.**
+
+## Duración: 51,97 s (tope 52)
+Parte 1 0-23,85 · cartel 23,85-26,45 · parte 2 26,45-48,96 · cierre 48,96-51,97 (3,0 s). Parte 2 + cierre 25,5 s = 49 %
+del total, **51,7 % sin el cartel** (el criterio del plan). Beats reales en `assets/tiempos3d.js` (los de plan.md y
+guion.txt son los estimados del guionista).
+Planos: P1 0 (GIMNASIOS + "Diciembre, 19:00."; plano a dos; Mauro escribe el post-it; "Mauro, ¿me congelás enero?…"; "Hecho.
+Quedás congelada." 3,07; camina a la heladera y pega 3,72; la cámara viaja a la puerta del FREEZER) · P2 4,80 (la puerta:
+la mano pega NACHO, burbuja muda "Nacho: enero y febrero") · P2s 5,50 (Sole: "Yo congelo hasta que vuelva.") · P2b 6,55
+(la puerta: SOLE y los otros nueve cada 0,1 s, mudas de Majo / Rodri / Lucía, Congelados 1 → 12) · Ene 8,62 ("Enero.";
+la heladera, el ventilador, dos socios transpirados abren y cierran la puerta de vidrio y el freezer, gotas, los
+post-its caen de a uno y se deslizan abajo de la heladera; la cámara sigue al último, GRACIELA · ENERO, hasta el piso) ·
+P3 10,47 ("Lunes 1 de febrero, 19:00."; "Mauro, me cobraste enero." con el inserto del débito; "Imposible.") · P3d 13,71
+(la puerta pelada goteando sobre "Estás en el freezer.") · P3m 15,19 (Mauro, la cara se le cae) · P3e 15,61 (a ras del
+piso: la escoba saca el bollo; rótulo "12 congelados, en post-its") · P3b 16,36 ("…Se descongelaron." 16,48 con el bollo
+chorreando; rótulo "Se acordó de 9 · A 3 les cobró enero igual: $ 5.700 a devolver") · P4i 17,86 (inserto: la mano con el
+bollo; el post-it SOLE · HASTA QUE VUELVA se despega y se abre, legible ~0,8 s) · P4m ("¿Y Sole?") · P4g (Graciela: "Se
+quedó en Valizas…") · P4v (Valizas: Sole con sombrero y delantal detrás de la canasta le da una torta frita al bañista)
+· P4x ("Marzo.", Mauro quieto con el post-it; "5 de los 12 no volvieron y nadie les escribió" → "5 × $ 1.900 = $ 9.500 por
+mes") · stinger · cartel · Q1 26,45 (el MISMO encuadre y el MISMO audio; la tablet verde en el mostrador, la puerta limpia;
+"Pausala vos. Dos toques.") · Q1i 30,18 (el celular de Graciela) · Q1x ("Listo. Congelada hasta febrero.") · Q2 33,73 (Sole
+con su celular, desde atrás del mostrador) · Q2i (tipea, "¿Qué día volvés?", lun 1/2 ✓) · Q2t 36,33 (En pausa: 12) · Q3
+37,33 ("1 de enero.", Cobradas de más 0) → 38,38 ("Domingo 31 de enero.", Avisados 5 de 5) · Q4 39,33 (Valizas, Sole en la
+reposera bajo la sombrilla con una torta frita; vibra) · Q4i (el aviso; Voy ✓; "Ah, cierto. Voy.") · Q5 41,78 (el plano de
+P3; HIELO en la puerta; "Mauro, ¿me cobraste enero?" / "Enero, no. Febrero, sí." con el inserto chico Febrero ✓) · Q5s
+45,91 (Sole bronceada con la bolsa: "¡Volví! Traje tortas fritas.") · Q5g 48,04 (el general, rótulo "Vuelven esta semana:
+5 · avisados 5 de 5 · confirmaron 5") · C 48,96 (Mauro a cámara con una torta frita; "Comentá PAUSA…"; línea chica 50,42).
+
+## Qué cambió del plan
+- **La línea de Nacho fuera** (primer recorte del plan): con las tomas reales el reel daba ~53,3 s. Queda la burbuja muda
+  "Nacho: enero y febrero" sobre su post-it; Nacho no aparece en cuadro. La toma 03-nacho-a/b queda medida sin usar.
+- Recortes chicos para entrar en 52 s: enero 1,85 s, la pausa del remate 1,54 s (≥ 0,8), P4i 1,05 s, Q3 2,0 s, el cierre 3,0.
+- **Disposición:** la heladera va a la DERECHA del mostrador contra la pared (no entra entera en el plano a dos vertical:
+  en P1 se ve su borde con "FREE…"; el push-in viaja a la puerta y ahí FREEZER y GRACIELA · ENERO llenan el cuadro).
+  Graciela está del lado de la sala, a la izquierda, de perfil; Mauro detrás del mostrador.
+- El montaje: la mano de Mauro (inserto) palmea cada post-it; Nacho / Majo / Rodri / Lucía en burbujas mudas abajo.
+- La tablet de la parte 2 está a la derecha de Mauro (se ve el dorso con la funda verde): es lo que cambia en Q1 respecto
+  del cuadro 0, junto con la puerta limpia (sin post-its).
+- Sole y su plano medio (P2s, Q2, Q5s) se toman desde atrás del mostrador (la cámara afuera de la pared; los estantes se
+  ocultan en esos planos), y Graciela en el contraplano P4g igual.
+- Valizas: dos planos (P4v y Q4) en 3D, con el puesto de tortas fritas, rancho, médanos, sombrilla; no hizo falta el
+  reemplazo barato.
+- "FREEZER" no es TextGeometry (la fuente 3D del repo solo trae algunos caracteres): es una textura con sombra sobre la puerta.
+- La puerta de la heladera suena con tela + clic (fallback del plan); no se bajó ningún sonido.
+
+## Mezcla
+TECHO -38 antes del bus +6, CAMA 7,5, HUECO_K 0,3 (como taller-el-repuesto). `MEDIR=1 node gen.mjs` + medir.py: mediana
+voz-resto 32,6 LU, **mínimo 18,7 LU**; medir-sfx.py: **máximo sin voz -33,4 LUFS**; mezcla.wav -14,1 LUFS, pico -3,3 dBFS.
+La música de sala baja a -56 (casi muda) en la pausa del remate y se oyen las gotas; stinger antes del cartel.
+
+## Pasadas propias
+- Armado (renders/prev/a…g, solo 3D): el plano a dos se probó en 12 cámaras (con las cabezas grandes los tres objetos
+  no entran a lo ancho); el push-in atravesaba la cabeza de Mauro → Mauro pega desde el costado y vuelve; los socios de
+  relleno tapaban P1 → al fondo a la izquierda; P2s / Q2 / Q5s / P4g se veían de espaldas → desde atrás del mostrador;
+  enero: los dos socios tapaban la heladera y la cámara de seguimiento quedaba adentro de uno → a los costados; el bollo
+  era una pila de astillas → bola abollada con parches; P3m / P3b / P4m demasiado cerca (cabeza cortada) → más lejos; el
+  sombrero de Sole quedaba tapado por la burbuja → la burbuja abajo en Valizas; el delantal parecía un cartel → peto y falda.
+- Pasada 1 (renders/snap/p1, cada 0,5 s desde 0,25, con la capa HTML): la burbuja muda de Nacho tapaba FREEZER, el post-it
+  de SOLE quedaba cortado en el borde por el push-in de P2b (→ cámara más lejos, push mínimo), la burbuja de Sole sobre las
+  mudas, P3m demasiado cerca, HIELO ilegible (→ ×1,9 y más arriba), Sole cortada en Q5g, el post-it de Sole legible solo
+  ~0,5 s (→ se abre en 0,42 s y P4i dura 1,05 s), la caída de enero no terminaba antes del corte (→ más rápida).
+- Pasada 2: ver abajo.
+- `check --json`: ok (0 errores).

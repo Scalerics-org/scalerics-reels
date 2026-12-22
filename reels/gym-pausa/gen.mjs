@@ -76,12 +76,12 @@ T.p3b = r2(T.p3e + 0.75); T.m7 = r2(T.p3b + 0.12);
 T.rot1 = r2(T.p3e + 0.08); T.rot2 = r2(fin("m7") + 0.02);
 // P4 · el inserto del bollo en la mano: se despega uno y se abre: SOLE · HASTA QUE VUELVA · "¿Y Sole?" · "Se quedó en
 // Valizas. Vende tortas fritas." (inserto: Sole en Valizas con la canasta) · Mauro quieto con el post-it, "Marzo."
-T.p4i = r2(fin("m7") + 0.2); T.abre = r2(T.p4i + 0.12);
-T.p4m = r2(T.p4i + 0.95); T.m8 = r2(T.p4m + 0.1);
+T.p4i = r2(fin("m7") + 0.2); T.abre = r2(T.p4i + 0.04);
+T.p4m = r2(T.p4i + 1.05); T.m8 = r2(T.p4m + 0.1);
 T.p4g = r2(fin("m8") + 0.08); T.g9 = r2(T.p4g + 0.25);
 T.p4v = r2(T.g9 + CORTE.g9 - 0.1); T.p4x = r2(T.p4v + 0.95);
 T.rot3 = r2(T.p4x + 0.05); T.rot4 = r2(T.p4x + 0.62);
-const P1 = r2(Math.max(fin("g9") + 0.2, T.rot4 + 0.88));
+const P1 = r2(Math.max(fin("g9") + 0.2, T.rot4 + 0.78));
 T.sting = r2(P1 - 0.22);
 const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.12));
 // ---- parte 2 · con el sistema de socios ----

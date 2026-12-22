@@ -1,5 +1,10 @@
 # gym-pausa · plan · GIMNASIOS, dolor + solución (3D real), ~51,5 s (estimado)
 
+> **Constructor (22-12):** construido; duración real **51,97 s** (parte 1 0-23,85 · cartel 23,85-26,45 · parte 2
+> 26,45-48,96 · cierre 48,96-51,97; parte 2 + cierre 51,7 % sin el cartel). **Recortado:** la línea de Nacho del montaje
+> (queda en burbuja muda "Nacho: enero y febrero"; Nacho no aparece en cuadro). Los tiempos de abajo son los estimados;
+> los reales están en `assets/tiempos3d.js` y en `NOTAS-constructor.md` (también qué otras cosas cambiaron).
+
 > **Estado (guionista, 22-12):** guion, ganchos, plan, descripción, fuentes y portada borrador. Falta todo lo demás
 > (proyecto 3D, voces, tiempos, escenas, render). Los tiempos de este plan son ESTIMADOS (0,34 s por palabra + 0,35 s
 > entre parlamentos + pausas).
