@@ -208,15 +208,15 @@ export const ELENCO = {
   // navy (los arma tres.js), saco de lana celeste con cuello y botones crema, pollera navy, aros verdes, mejillas rosadas.
   // Derecha, ágil y sonriente. Voz Gemini Vindemiatrix (un 4 % más grave). La bolsa de los mandados la cuelga tres.js.
   chela: { nombre: "Chela", mejillasBajas: true, piel: PIEL.clara, pelo: 0xf4f2ec, peinado: "rodete", rodeteAtras: 0.42, cejasColor: 0xc9c4ba, cejaFina: true,
-    pestanas: 0x4a4038, cuelloFino: false, camisa: 0x7f9fc9, mangas: "largas", cuello: MARCA.cr, cuelloBotones: true, cuelloAlto: 0.05, pollera: MARCA.navy3, pantalon: null, zapatos: 0x6b3f2e,
-    labiosPegados: true, labios: 0xc05a5c, panza: 1.08, nariz: 0.056, mejillas: 0xf08f88, aros: MARCA.g, alto: 0.92 },
+    pestanas: null, cuelloFino: false, camisa: 0x7f9fc9, mangas: "largas", cuello: MARCA.cr, cuelloBotones: true, cuelloAlto: 0.05, pollera: MARCA.navy3, pantalon: null, zapatos: 0x6b3f2e,
+    labiosPegados: true, labios: 0xc05a5c, panza: 1.08, nariz: 0.042, mejillas: 0xf08f88, aros: MARCA.g, alto: 0.92 },
 };
 
 // valores neutros para lo que un personaje no define (sin bigote, sin lentes, sin delantal...)
 export const DEFECTO = { nombre: "Alguien", piel: PIEL.media, pelo: PELO.castaño, peinado: "corto", cejasColor: 0x3a2f2a,
   camisa: MARCA.cr, mangas: "cortas", pantalon: 0x3a3f4a, zapatos: 0x2a2220, panza: 1.0, nariz: 0.058, mejillas: 0xe08a7a, alto: 1.0,
   bigote: null, lentes: null, delantal: null, delantalBorde: null, pollera: null, cuello: null, labios: null, aros: null, auriculares: null,
-  pestanas: null, pantuflas: null, campera: null, chaleco: null, boina: null, lentesFinos: false, corbata: null, ojeras: null, barba: null, barbaBigote: false, cejaGruesa: false, ojosColor: null, caraLarga: 1, texturaAlto: 1, barbaLarga: 0.5, jopoAlto: 1, dedos: false, cuelloAlto: 0, labiosPegados: false, cuelloFino: false, cejaFina: false, ojoEscala: 1, franja: null, cuelloBotones: true, parpadeoCada: 3.1, parpadeoDur: 0.16 };
+  pestanas: null, pantuflas: null, campera: null, chaleco: null, boina: null, lentesFinos: false, corbata: null, ojeras: null, barba: null, barbaBigote: false, cejaGruesa: false, ojosColor: null, caraLarga: 1, texturaAlto: 1, barbaLarga: 0.5, jopoAlto: 1, dedos: false, cuelloAlto: 0, labiosPegados: false, labioContorno: false, cuelloFino: false, cejaFina: false, ojoEscala: 1, franja: null, cuelloBotones: true, parpadeoCada: 3.1, parpadeoDur: 0.16 };
 
 export const POSE_BASE = {
   x: 0, y: 0, z: 0, giro: 0, inclina: 0, ladea: 0, torso: 0, aplasta: 0, respira: 1, t: 0, reflejo: 0, paso: 0, sentado: 0, piernasRectas: 0, pasoVel: 9,
@@ -477,7 +477,12 @@ export function crearPersonaje(cfg) {
   function ponerBoca(sonrisa, abierta, ancho) {
     const w = 0.075 * ancho, k = sonrisa * 0.045 * (c.labiosPegados ? Math.max(0, 1 - 2.6 * cl(abierta)) : 1);   // (veterinaria r2) con labios, al hablar la sonrisa se aplana del todo: no queda una segunda boca arriba // con labios: al abrir, el labio se aplana sobre la boca (no queda una sonrisa flotando)
     const clave = `${Math.round(sonrisa * 40)}|${Math.round(abierta * 30)}|${Math.round(ancho * 30)}`;
-    if (clave !== bocaClave) {
+    if (clave !== bocaClave && c.labioContorno && cl(abierta) > 0.04) {
+      // (dist-un-paquete r1) al hablar, el labio rodea la boca (un aro que sigue la abertura y la esfera de la cara): sin barra recta
+      bocaClave = clave; const ab = cl(abierta), A = w * 0.86, B = 0.01 + ab * 0.05, yc = -ab * 0.026, ks = sonrisa * 0.022, pts = [];
+      for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, x = Math.cos(a) * A, y = yc + Math.sin(a) * B + ks * (x / A) * (x / A); pts.push(new THREE.Vector3(x, y, 0.005 - (x * x) / (2 * 0.29))); }
+      bocaLinea.geometry.dispose(); bocaLinea.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 40, c.labios ? 0.0105 : 0.006, 6, true);
+    } else if (clave !== bocaClave) {
       bocaClave = clave;
       const yAb = -abierta * 0.045;
       // (veterinaria r3) la curva sigue la esfera de la cabeza (los extremos se hunden x²/2R): de perfil ya no sale del
@@ -491,6 +496,7 @@ export function crearPersonaje(cfg) {
     bocaAbierta.visible = lengua.visible = ab > 0.04;
     bocaAbierta.scale.set(w * 0.85, 0.008 + ab * 0.05, 0.012);
     bocaAbierta.position.y = c.labiosPegados ? (-ab * 0.045 * 0.25 - 0.004) - (0.008 + ab * 0.05) * 0.75 : -ab * 0.028 - sonrisa * 0.008;
+    if (c.labioContorno && ab > 0.04) { bocaAbierta.scale.set(w * 0.84, 0.01 + ab * 0.05, 0.01); bocaAbierta.position.y = -ab * 0.026 + sonrisa * 0.006; }
     lengua.position.y = bocaAbierta.position.y - ab * 0.022;
     lengua.scale.set(w * 0.5, 0.012 + ab * 0.01, 0.014);
   }

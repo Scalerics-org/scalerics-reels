@@ -29,7 +29,7 @@ scene.add(camera);
 scene.environment = null;
 
 // ---------- paleta y materiales ----------
-const C = { navy: 0x0b1220, navy2: 0x16243d, navy3: 0x1f3254, edge: 0x2c4268, cr: 0xefeee5, cr2: 0xd9d7c9, cr3: 0xb4b2a3, g: 0x5ce611, gd: 0x3fa60a, red: 0xc7655b, kraft: 0xc9a46b, madera: 0xd7b98a, gris: 0xc9ccd2, celeste: 0xb9cde0, toldo: 0x365f28, hoja: 0x4f7a3a };
+const C = { navy: 0x0b1220, navy2: 0x16243d, navy3: 0x1f3254, edge: 0x2c4268, cr: 0xefeee5, cr2: 0xd9d7c9, cr3: 0xb4b2a3, g: 0x5ce611, gd: 0x3fa60a, red: 0xc7655b, kraft: 0xc9a46b, madera: 0xd7b98a, gris: 0xc9ccd2, celeste: 0xb9cde0, toldo: 0x3b8f16, hoja: 0x4f7a3a };
 const mat = (color, rough = 0.6, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, ...extra });
 const M = {
   navy: mat(C.navy, 0.5), navy2: mat(C.navy2, 0.7), navy3: mat(C.navy3, 0.6), edge: mat(C.edge, 0.6),
@@ -144,13 +144,13 @@ const OF_X0 = -2.8, OF_X1 = 2.8, OF_Z1 = 3.6, ALTO = 2.85;
 const VID0 = 0.0, PU0 = 0.78, PU1 = 1.62;             // vidrio desde VID0; la puerta entre PU0 y PU1
 const DESK = { x0: -1.0, x1: 0.8, z0: -1.32, z1: -0.5, y: 0.76 };
 const RUB = { x: 0.1, z: -1.72 };                    // Rubén sentado detrás del escritorio
-const MON = { x: -1.95, z: -1.75, ry: 0.55, W: 1.0, H: 0.7 };
+const MON = { x: -2.08, z: -1.8, ry: 0.3, W: 1.0, H: 1.15 };   // (r1) pantalla vertical: llena el cuadro
 const CALE = { x: -1.55, y: 1.99, W: 0.56, H: 0.72 };   // (r2) más a la izquierda: no queda cortado en P5
 const DEP_Y = 0;                                      // (dist-devoluciones) la oficina A NIVEL del depósito
 const NIC = { x: 0.92, z: -1.55 };                     // Héctor sentado del otro lado del escritorio
 const OF = new THREE.Group(); scene.add(OF);
 const FUERA = new THREE.Group(); scene.add(FUERA);
-const pantMon = lienzo(1280, 896, () => {});
+const pantMon = lienzo(1280, 1472, () => {});
 const TUBOS = [];
 let monitor, termo, mateM, reloj, agujaH, agujaM, puerta;
 const paredM = mat(C.cr, 0.9);
@@ -186,6 +186,8 @@ const paredM = mat(C.cr, 0.9);
   OF.add(caja(DW, 0.045, DD, mat(0xe9e6dc, 0.6), DCX, DESK.y - 0.022, DCZ, 0.01));
   OF.add(caja(DW + 0.02, 0.03, DD + 0.02, M.navy, DCX, DESK.y - 0.05, DCZ, 0.006));
   OF.add(caja(DW - 0.04, 0.64, 0.04, M.navy3, DCX, 0.4, DESK.z1 - 0.03, 0.01));
+  // (r1) el frente del escritorio no es un liso: la chapa crema de la distribuidora
+  { const t = lienzo(1100, 330, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 34, w, 34); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(800, 84); x.fillText("DISTRIBUIDORA", w / 2, 82); x.font = F(900, 150); x.fillText("RUBÉN", w / 2, 212); }); OF.add(plano(1.0, 0.3, t, DCX + 0.12, 0.5, DESK.z1 - 0.005)); OF.add(caja(1.04, 0.34, 0.01, M.navy, DCX + 0.12, 0.5, DESK.z1 - 0.008, 0.004)); }
   for (const x of [DESK.x0 + 0.04, DESK.x1 - 0.04]) OF.add(caja(0.05, DESK.y - 0.06, DD - 0.04, M.navy3, x, (DESK.y - 0.06) / 2, DCZ, 0.01));
   // la silla de Rubén
   const silla = new THREE.Group(); silla.position.set(RUB.x, 0, RUB.z); OF.add(silla);
@@ -223,7 +225,7 @@ const PX = (DOCK.x0 + DOCK.x1) / 2;
 const TUBOS_DEP = [];
 {
   const g = FUERA, pm = mat(0x34507a, 0.92), pm2 = mat(0x2c4468, 0.92);
-  const piso = mesh(new THREE.PlaneGeometry(19, 22), mat(0x8d939c, 0.92), 1.0, Y, -12.5); piso.rotation.x = -Math.PI / 2; piso.castShadow = false; g.add(piso);
+  const piso = mesh(new THREE.PlaneGeometry(19, 21), mat(0x8d939c, 0.92), 1.0, Y - 0.002, -12.98); piso.rotation.x = -Math.PI / 2; piso.castShadow = false; g.add(piso);
   for (const [x, z, L] of [[-4.6, -12, 16], [6.2, -12, 16]]) { const l = mesh(new THREE.PlaneGeometry(0.1, L), mat(0xe9e4cf, 0.85), x, Y + 0.004, z); l.rotation.x = -Math.PI / 2; l.castShadow = false; g.add(l); }
   g.add(cajaS(19, 7, 0.3, pm, 1.0, Y + 3.5, -23.4));
   g.add(cajaS(0.3, 7, 22, pm2, -8.35, Y + 3.5, -12.5)); g.add(cajaS(0.3, 7, 22, pm2, 10.35, Y + 3.5, -12.5));
@@ -302,8 +304,13 @@ let hojasSuper = [], cartelSuper;
   const gond = lienzo(1024, 512, (x, w, h) => {
     x.fillStyle = "#e9e6d8"; x.fillRect(0, 0, w, h);
     const cols = ["#5ce611", "#c9a46b", "#efeee5", "#b9cde0", "#1f3254", "#d8c9a8", "#c7655b"];
-    for (let k = 0; k < 4; k++) { const y = 70 + k * 110; x.fillStyle = "#1f3254"; x.fillRect(0, y + 70, w, 16);
-      for (let i = 0; i < 26; i++) { x.fillStyle = cols[(i * 3 + k * 5) % cols.length]; const hh = 40 + ((i * 7 + k) % 3) * 14; x.fillRect(10 + i * 39, y + 70 - hh, 30, hh); } }
+    // (r1) latas, botellas, cajas y paquetes (no lomos de biblioteca)
+    for (let k = 0; k < 4; k++) { const b = 128 + k * 122; x.fillStyle = "#1f3254"; x.fillRect(0, b, w, 14);
+      for (let i = 0; i < 19; i++) { const X = 8 + i * 54, c = cols[(i * 3 + k * 5) % cols.length], tipo = (Math.floor(i / 4) + k) % 4; x.fillStyle = c;
+        if (tipo === 0) { x.beginPath(); x.roundRect(X, b - 58, 40, 58, 8); x.fill(); x.fillStyle = "#efeee5"; x.fillRect(X, b - 42, 40, 22); x.fillStyle = "#9aa3b1"; x.fillRect(X + 2, b - 60, 36, 6); }
+        else if (tipo === 1) { x.beginPath(); x.roundRect(X + 4, b - 56, 32, 56, 8); x.fill(); x.fillRect(X + 13, b - 82, 14, 30); x.fillStyle = "#0b1220"; x.fillRect(X + 11, b - 90, 18, 11); x.fillStyle = "#efeee5"; x.fillRect(X + 4, b - 40, 32, 20); }
+        else if (tipo === 2) { x.fillRect(X, b - 78, 44, 78); x.fillStyle = "#16243d"; x.fillRect(X, b - 56, 44, 20); }
+        else { x.beginPath(); x.ellipse(X + 22, b - 30, 24, 31, 0, 0, 7); x.fill(); x.fillStyle = "#16243d"; x.fillRect(X + 4, b - 34, 36, 15); } } }
     x.fillStyle = "rgba(31,50,84,0.18)"; x.fillRect(0, 0, w, h);
   });
   for (const [x0, x1] of [[-3.65, -1.05], [1.05, 3.65], [-0.8, 0.8]]) {
@@ -329,7 +336,7 @@ let hojasSuper = [], cartelSuper;
   // el cartel crema
   const cart = lienzo(1400, 260, (x, w, h) => {
     x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.strokeStyle = "#0b1220"; x.lineWidth = 16; x.strokeRect(8, 8, w - 16, h - 16);
-    x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "SÚPER HÉCTOR", 900, 138, w - 140); x.fillText("SÚPER HÉCTOR", w / 2, h * 0.4); x.font = F(800, 66); x.fillStyle = "#3a5a2c"; x.fillText("AUTOSERVICIO", w / 2, h * 0.83);
+    x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "SÚPER HÉCTOR", 900, 116, w - 200); x.fillText("SÚPER HÉCTOR", w / 2, h * 0.44); x.font = F(800, 54); x.fillStyle = "#2f7a08"; x.fillText("AUTOSERVICIO", w / 2, h * 0.79);
   });
   const cp = plano(3.9, 0.72, cart, 0, VER + 3.85, FZ + 0.02); /* (r1) más angosto: entra entero en el plano general */ cp.material.emissive = new THREE.Color(0xffffff); cp.material.emissiveMap = cart; cp.material.emissiveIntensity = 0.2; cp.renderOrder = 2; SUPER.add(cp); cartelSuper = cp;
   // los cajones de fruta (kraft) con naranjas y peras, y la pila de canastos crema

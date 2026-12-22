@@ -52,30 +52,33 @@ function crearTallarines() {
   for (const s of [-1, 1]) g.add(mesh(rbox(w * 1.02, 0.02, d * 0.35, 0.004, 1), mat(0xf3f1e8, 0.4), 0, s * h * 0.5, 0));
   g.userData.tam = [w, h, d]; return g;
 }
-const MON_ = { w: 0.2, h: 0.21, d: 0.085 };
+const MON_ = { w: 0.2, h: 0.21, d: 0.09 };
 const monT = lienzo(640, 230, (x, w, h) => { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, 12); x.fillRect(0, h - 12, w, 12); x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "MOÑITAS", 900, 118, w - 150); x.fillText("MOÑITAS", w / 2, h / 2 + 4); });
-const monoGeo = (() => {   // el moñito: dos alas con el borde en zigzag y el pellizco al medio
-  const s = new THREE.Shape(), Z = 6, A = 0.027, B = 0.019; s.moveTo(-A, -B);
-  for (let i = 0; i <= Z; i++) s.lineTo(-A - (i % 2 ? 0.004 : 0), -B + (2 * B * i) / Z);
-  s.lineTo(-0.004, 0.0065); s.lineTo(0.004, 0.0065); for (let i = 0; i <= Z; i++) s.lineTo(A + (i % 2 ? 0.004 : 0), B - (2 * B * i) / Z); s.lineTo(0.004, -0.0065); s.lineTo(-0.004, -0.0065); s.closePath();
-  const g = new THREE.ExtrudeGeometry(s, { depth: 0.004, bevelEnabled: true, bevelThickness: 0.0015, bevelSize: 0.0015, bevelSegments: 1 }); g.translate(0, 0, -0.002);
-  const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, p.getZ(i) + 0.005 * Math.cos((y / B) * 1.5) * Math.min(1, Math.abs(x) / A)); } g.computeVertexNormals(); return g;
+const monoGeo = (() => {   // (r1) el moñito: dos alas con el borde ondulado, fruncidas en el pellizco (la masa se pliega al medio)
+  const A = 0.0215, B = 0.0145, nx = 14, ny = 9, pos = [], idx = [];
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
+    const u = (i / nx) * 2 - 1, v = (j / ny) * 2 - 1, au = Math.abs(u), alto = B * (0.26 + 0.74 * Math.pow(au, 0.8));
+    const x = u * A + Math.sign(u) * (au > 0.99 ? 0.0011 * Math.cos(j * Math.PI) : 0), y = v * alto, z = 0.0042 * Math.cos(v * Math.PI * 1.5) * (1 - au) + 0.0036 * Math.sin(v * 2.2) * au * Math.sign(u);
+    pos.push(x, y, z);
+  }
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const a = i * (ny + 1) + j, b = a + ny + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 })();
 function crearMonitas() {
-  const g = new THREE.Group(), { w, h, d } = MON_, ms = [mat(0xffdc82, 0.45), mat(0xf5c75c, 0.5)], pel = mesh(new THREE.SphereGeometry(0.0075, 10, 8), mat(0xd9a441, 0.5));
-  // la almohadita: una esfera aplastada translúcida; adentro, los moños
-  const fondo = mesh(new THREE.SphereGeometry(1, 24, 16), mat(0xc08a2e, 0.7), 0, 0, 0); fondo.scale.set(w * 0.48, h * 0.46, d * 0.38); g.add(fondo);
-  semilla = 19;
-  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) for (let k = 0; k < 4; k++) {
-    const x = (k - 1.5) * 0.047 + (i % 2) * 0.022 - 0.01, y = 0.006 + i * 0.034, r2_ = 1 - Math.pow(x / (w * 0.5), 2) - Math.pow(y / (h * 0.5), 2); if (r2_ < 0.05) continue;
-    const m = mesh(monoGeo, ms[(i + k) % 2], x, y, s * d * 0.4 * Math.sqrt(r2_)); m.rotation.set(-y * 3, (s < 0 ? Math.PI : 0) + s * x * 3, (az() - 0.5) * 1.3); m.position.z += s * (0.002 + 0.003 * ((i + k) % 2)); g.add(m);
-    const p = pel.clone(); p.position.copy(m.position); p.position.z += s * 0.004; g.add(p);
+  const g = new THREE.Group(), { w, h, d } = MON_, ms = [mat(0xffdf8c, 0.5, { side: THREE.DoubleSide }), mat(0xf7cd68, 0.55, { side: THREE.DoubleSide })];
+  // la almohadita: una superelipse (redondeada, no una bola); adentro, los moños en tres capas
+  const forma = (kx, ky, kz) => { const e = new THREE.SphereGeometry(1, 36, 24), p = e.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), f = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.62); p.setXYZ(i, f(x) * kx, f(y) * ky, z * kz); } e.computeVertexNormals(); return e; };
+  g.add(mesh(forma(w * 0.44, h * 0.44, d * 0.3), mat(0xe6b654, 0.7), 0, 0, 0));
+  semilla = 23;
+  for (const s of [-1, 1]) for (let i = 0; i < 5; i++) for (let k = 0; k < 5; k++) {
+    const x = (k - 2) * 0.0345 + (i % 2) * 0.012 - 0.006 + (az() - 0.5) * 0.004, y = -0.022 + i * 0.0265; if (Math.abs(x) > w * 0.38 || y > h * 0.42) continue;
+    const r = Math.sqrt(Math.max(0.12, 1 - Math.pow(Math.abs(x) / (w * 0.49), 3) - Math.pow(Math.abs(y) / (h * 0.49), 3)));
+    const m = mesh(monoGeo, ms[(i + k) % 2], x, y, s * (d * 0.36 * r + 0.002 * ((i * 2 + k) % 3))); m.rotation.set((az() - 0.5) * 0.35, (s < 0 ? Math.PI : 0) + (az() - 0.5) * 0.4, (az() - 0.5) * 2.2); g.add(m);
   }
   const fm = new THREE.MeshStandardMaterial({ map: monT, roughness: 0.55 });
-  // la faja verde de abajo (sigue la panza de la almohadita)
-  for (const s of [-1, 1]) { const f = new THREE.PlaneGeometry(w * 0.96, h * 0.33, 14, 1), p = f.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, d * 0.5 * Math.sqrt(Math.max(0, 1 - Math.pow(p.getX(i) / (w * 0.51), 2)))); f.computeVertexNormals(); const m = mesh(f, fm, 0, -h * 0.26, 0); if (s < 0) m.rotation.y = Math.PI; g.add(m); }
-  const film = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), FILM); film.scale.set(w * 0.51, h * 0.49, d * 0.49); film.renderOrder = 4; g.add(film);
-  for (const s of [-1, 1]) g.add(mesh(rbox(w * 0.86, 0.022, 0.012, 0.004, 1), mat(0xf3f1e8, 0.4), 0, s * h * 0.5, 0));
+  for (const s of [-1, 1]) { const f = new THREE.PlaneGeometry(w * 0.98, h * 0.33, 18, 1), p = f.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, d * 0.53 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(p.getX(i)) / (w * 0.5), 3.4)))); f.computeVertexNormals(); const m = mesh(f, fm, 0, -h * 0.265, 0); if (s < 0) m.rotation.y = Math.PI; g.add(m); }
+  const film = new THREE.Mesh(forma(w * 0.5, h * 0.49, d * 0.52), FILM); film.renderOrder = 4; g.add(film);
+  for (const s of [-1, 1]) g.add(mesh(rbox(w * 0.98, 0.018, 0.012, 0.004, 1), mat(0xf3f1e8, 0.4), 0, s * h * 0.5, 0));
   g.userData.tam = [w, h, d]; return g;
 }
 // el fardo: 20 paquetes acostados (2 a lo largo × 5 de alto × 2 de fondo), film con brillo y la faja crema
@@ -116,14 +119,16 @@ const PALLET = new THREE.Group(); scene.add(PALLET);
   const t = lienzo(1100, 460, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.strokeStyle = "#16243d"; x.lineWidth = 22; x.strokeRect(14, 14, w - 28, h - 28); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#0b1220"; x.font = F(900, 170); x.fillText("SERGIO", w / 2, 150); x.fillStyle = "#2f7a08"; ajustar(x, "4 CANTINAS", 900, 150, w - 120); x.fillText("4 CANTINAS", w / 2, 320); });
   const c = plano(1.0, 0.42, t, 0, 1.68, 0.12); PALLET.add(c); PALLET.add(caja(1.04, 0.46, 0.02, M.navy3, 0, 1.68, 0.105, 0.01)); for (const s of [-1, 1]) PALLET.add(caja(0.04, 0.6, 0.03, M.navy3, s * 0.4, 1.3, 0.09, 0.005));
 }
-// la bolsa de los mandados: rayas crema y verde, dos manijas (cuelga del antebrazo)
+// la bolsa de los mandados: rayas crema y verde, ABIERTA arriba; las dos asas se juntan en el puño (el origen es el puño)
 const BOLSA = new THREE.Group(); scene.add(BOLSA);
 {
-  const t = lienzo(256, 256, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#3fa60a"; for (let i = 0; i < 4; i++) x.fillRect(i * 64 + 16, 0, 30, h); });
-  const tm = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
-  const b = new THREE.BoxGeometry(0.27, 0.28, 0.13, 1, 1, 1), p = b.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) < 0) { p.setX(i, p.getX(i) * 0.84); p.setZ(i, p.getZ(i) * 0.8); } b.computeVertexNormals();
-  BOLSA.add(mesh(b, tm, 0, -0.3, 0)); BOLSA.add(caja(0.275, 0.025, 0.135, M.gd, 0, -0.165, 0, 0.008));
-  for (const s of [-1, 1]) { const m = mesh(new THREE.TorusGeometry(0.075, 0.009, 8, 20, Math.PI), M.gd, 0, -0.165, s * 0.045); m.scale.y = 2.1; m.rotation.x = -s * 0.24; BOLSA.add(m); }
+  const t = lienzo(256, 256, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#3fa60a"; for (let i = 0; i < 4; i++) x.fillRect(i * 64 + 16, 0, 30, h); x.fillStyle = "#3fa60a"; x.fillRect(0, 0, w, 22); });
+  const tm = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide }), W = 0.27, H = 0.27, D = 0.15, top = -0.17, k = 0.84;
+  const pared = (a, b, c, d2) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute([...a, ...b, ...c, ...d2], 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setIndex([0, 3, 1, 1, 3, 2]); g.computeVertexNormals(); BOLSA.add(mesh(g, tm)); };
+  const T0 = (x, z) => [x * W / 2, top, z * D / 2], B0 = (x, z) => [x * W / 2 * k, top - H, z * D / 2 * k];
+  pared(T0(-1, 1), T0(1, 1), B0(1, 1), B0(-1, 1)); pared(T0(1, -1), T0(-1, -1), B0(-1, -1), B0(1, -1)); pared(T0(1, 1), T0(1, -1), B0(1, -1), B0(1, 1)); pared(T0(-1, -1), T0(-1, 1), B0(-1, 1), B0(-1, -1));
+  BOLSA.add(caja(W * k, 0.01, D * k, M.gd, 0, top - H + 0.01, 0, 0.003));
+  for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([V3(-0.085, top - 0.03, s * D / 2), V3(-0.075, top + 0.06, s * D * 0.42), V3(-0.03, -0.012, s * 0.012), V3(0.03, -0.012, s * 0.012), V3(0.075, top + 0.06, s * D * 0.42), V3(0.085, top - 0.03, s * D / 2)]); BOLSA.add(mesh(new THREE.TubeGeometry(c, 30, 0.0085, 8), M.gd)); }
 }
 // el atril del celular (parte 2)
 const ATRIL = new THREE.Group(); scene.add(ATRIL);

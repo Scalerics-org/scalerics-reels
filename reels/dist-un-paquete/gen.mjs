@@ -26,38 +26,38 @@ function silencios(k) {
 }
 // el final del silencio interno n.º i (donde arranca la frase siguiente)
 const corte = (k, i = 0) => { const L = silencios(k); return L.length > i ? r2(L[i][1] - 0.02) : r2(LEN[k] * 0.45); };
-const CORTE = { c3: corte("c3"), r4: corte("r4"), r7: corte("r7"), n8: corte("n8"), c10: corte("c10"), n12: corte("n12"), n12z: r2(LEN.n12 * 0.72), s13: corte("s13"), h15: corte("h15") };
+const CORTE = { c3: corte("c3"), r4: corte("r4"), r7: corte("r7"), n8: corte("n8"), c10: corte("c10"), n12: corte("n12"), s13: corte("s13"), h15: corte("h15") };
 // ---- parte 1 · martes, 10:02 ----
 // P1 · cuadro 0: pantalla partida (Chela contra la chapa / Rubén y Nico en la oficina), 01 · 02 · 03
-T.c1 = 0.0; T.rubro = 1.55; T.r2 = r2(fin("c1") + 0.08); T.c3 = r2(fin("r2") + 0.1);
+T.c1 = 0.0; T.rubro = 1.55; T.r2 = r2(fin("c1") + 0.06); T.c3 = r2(fin("r2") + 0.07);
 // P2 · plano a dos: "Por fardo. Vienen veinte." · P2c Chela a pantalla completa: lo piensa, "¿Y medio paquete?" · P2i el celular:
 // el mensaje de Sergio (10:05) queda enterrado
-T.p2 = r2(fin("c3") + 0.05); T.r4 = r2(T.p2 + 0.08); T.p2c = r2(fin("r4") + 0.03); T.c5 = r2(T.p2c + 0.24);
+T.p2 = r2(fin("c3") + 0.05); T.r4 = r2(T.p2 + 0.08); T.p2c = r2(fin("r4") + 0.03); T.c5 = r2(T.p2c + 0.16);
 T.p2i = r2(fin("c5") + 0.02); T.sergio = r2(T.p2i + 0.06); T.medio = r2(T.p2i + 0.36);
 // P3 · 11:30: Nico lo descubre · P3r Rubén se ilumina · P3d la pausa (música cortada) · P3n "Nada. Estábamos con la señora." · P3i
-T.p3 = r2(T.medio + 0.94); T.n6 = r2(T.p3 + 0.1); T.p3r = r2(fin("n6") + 0.05); T.r7 = r2(fin("n6") + 0.1);
+T.p3 = r2(T.medio + 0.9); T.n6 = r2(T.p3 + 0.06); T.p3r = r2(fin("n6") + 0.05); T.r7 = r2(fin("n6") + 0.06);
 T.p3d = r2(fin("r7") + 0.04); T.n8 = r2(fin("r7") + 0.66); T.p3n = r2(T.n8 - 0.1); T.p3i = r2(fin("n8") + 0.05); T.gracias = r2(T.p3i + 0.12); T.rotOtro = r2(T.p3i + 0.3); T.nud = r2(T.p3i + 0.5);
 // P4 · la persiana: Chela estaba del otro lado · P4b Rubén le da el paquete · P4i tallarines · P4c "Yo quería moñitas." · P4r
-T.p4 = r2(T.p3i + 1.12); T.sube = r2(T.p4 + 0.04); T.c9 = r2(T.p4 + 0.88); T.p4b = r2(fin("c9") + 0.06); T.p4i = r2(T.p4b + 0.42); T.p4c = r2(T.p4i + 0.6); T.c10 = r2(T.p4c + 0.06);
+T.p4 = r2(T.p3i + 1.16); T.sube = r2(T.p4 + 0.04); T.tope = r2(T.sube + 0.68); T.c9 = r2(T.p4 + 0.98); T.p4x = r2(T.c9 - 0.1); T.p4b = r2(fin("c9") + 0.04); T.p4i = r2(T.p4b + 0.36); T.p4c = r2(T.p4i + 0.5); T.c10 = r2(T.p4c + 0.06);
 T.p4r = r2(fin("c10") + 0.05); T.stinger = r2(T.p4r + 0.04);
-const P1 = r2(T.p4r + 0.52);
-const NAR0 = -0.08;
+const P1 = r2(T.p4r + 0.86);
+const NAR0 = 0.04;
 const MAS_NAR = (() => { const txt = execSync(`ffmpeg -hide_banner -i assets/voice/nar.wav -af silencedetect=n=-36dB:d=0.05 -f null - 2>&1`).toString(); const fn = [...txt.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]).filter((x) => x > 0.9 && x < LEN.nar - 0.3); return fn.length ? fn.at(-1) : LEN.nar * 0.68; })();
-const P2 = r2(P1 + NAR0 + LEN.nar + 0.03);
+const P2 = r2(P1 + NAR0 + LEN.nar + 0.15);
 // ---- parte 2 · el mismo martes, 10:02, con el agente ----
 // Q1 · el encuadre del cuadro 0, el mismo audio · Q1i el agente contesta (el 03 suena sobre el celular) · Q1c Chela · Q1j Súper Héctor · Q1s
-T.q1 = P2; T.c1b = r2(P2 + 0.08); T.q1i = r2(fin("c1b") - 0.12); T.ag1 = r2(fin("c1b") + 0.06); T.ubic = r2(T.ag1 + 0.75); T.c3b = r2(T.ubic + 0.1);
-T.q1c = r2(T.c3b + CORTE.c3 - 0.05); T.q1j = r2(fin("c3b") + 0.03); T.q1s = r2(T.q1j + 1.45);
+T.q1 = P2; T.c1b = r2(P2 + 0.08); T.escucha = r2(P2 + 0.75); T.q1i = r2(fin("c1b") - 0.1); T.ag1 = r2(fin("c1b") + 0.0); T.ubic = r2(T.ag1 + 1.36); T.c3b = r2(T.ubic + 0.03);
+T.q1c = r2(T.c3b + CORTE.c3 - 0.05); T.q1j = r2(fin("c3b") + 0.03); T.q1s = r2(T.q1j + 1.5);   // (r1) sin el plano de Chela yéndose: corte directo a Q2
 // Q2 · 10:05: el chat de Sergio · Q2f la ficha en el celular de Nico, "Llamar" · Q2 a dos, altavoz · Q2r la pausa, "Que lo diga otra vez."
-T.q2 = r2(T.q1s + 0.48); T.chat = [0.0, 0.3, 0.75, 1.2].map((d) => r2(T.q2 + d)); T.q2f = r2(T.q2 + 1.8); T.llama = r2(T.q2f + 0.78); T.q2d = r2(T.llama + 0.3); T.n12 = r2(T.llama + 0.2);
-T.s13 = r2(fin("n12") + 0.1); T.q2r = r2(fin("s13") + 0.02); T.r14 = r2(fin("s13") + 0.52); T.rotSer = r2(T.r14 + 0.55);
+T.q2 = T.q1s; T.chat = [-0.1, 0.28, 0.9, 1.56].map((d) => r2(T.q2 + d)); T.q2f = r2(T.q2 + 2.58); T.llama = r2(T.q2f + 0.68); T.q2d = r2(T.llama + 0.26); T.n12 = r2(T.llama + 0.14);
+T.s13 = r2(fin("n12") + 0.1); T.q2s = r2(T.s13 - 0.08); T.q2r = r2(fin("s13") + 0.02); T.r14 = r2(fin("s13") + 0.52); T.rotSer = r2(T.r14 + 0.55);
 // Q3 · el panel
-T.q3 = r2(fin("r14") + 0.25); T.reng = [0.05, 0.38, 0.7, 1.02].map((d) => r2(T.q3 + d));
+T.q3 = r2(fin("r14") + 0.2); T.reng = [-0.05, 0.28, 0.56, 0.84].map((d) => r2(T.q3 + d));
 // Q4 · 10:20, la vereda del Súper Héctor: "¿Y medio paquete?" · Q4h Héctor · Q4r "De nada." · Q4s Chela se va
-T.q4 = r2(T.q3 + 1.8); T.q4a = r2(T.q4 + 0.5); T.c5b = r2(T.q4a + 0.02); T.q4h = r2(fin("c5b") + 0.1); T.h15 = r2(T.q4h + 0.1); T.q4r = r2(fin("h15") + 0.05); T.r16 = r2(fin("h15") + 0.42); T.q4s = r2(fin("r16") + 0.15);
+T.q4 = r2(T.q3 + 1.8); T.q4a = r2(T.q4 + 0.56); T.c5b = r2(T.q4a + 0.0); T.q4h = r2(fin("c5b") + 0.06); T.h15 = r2(T.q4h + 0.06); T.q4r = r2(fin("h15") + 0.05); T.r16 = r2(fin("h15") + 0.42); T.q4s = r2(fin("r16") + 0.12);
 // C · Rubén a cámara
-T.c = r2(T.q4s + 1.0); T.r17 = r2(T.c + 0.0); T.palabra = r2(T.r17 + 0.05);
-const DUR = Math.ceil((Math.ceil((T.r17 + LEN.r17 + 0.14) * 30) / 30) * 1e4) / 1e4;
+T.c = r2(T.q4s + 1.05); T.r17 = r2(T.c + 0.0); T.palabra = r2(T.r17 + 0.05);
+const DUR = Math.ceil((Math.ceil((T.r17 + LEN.r17 + 0.1) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 1.7);
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -123,18 +123,18 @@ const CHIP = `
     css: `
     P .caja { position: absolute; left: -10px; right: -10px; top: 868px; height: 184px; background: ${G}; border-top: 9px solid ${NAVY}; border-bottom: 9px solid ${NAVY}; box-shadow: 0 14px 0 rgba(3,6,12,0.45); text-align: center; }
     P .tx { font: 900 134px/166px "Lexend", sans-serif; letter-spacing: -0.07em; margin: 0 -200px; color: ${NAVY}; white-space: nowrap; }`,
-    html: `      <div class="caja" data-layout-allow-overflow><div class="tx" data-layout-allow-overflow><span style="display:inline-block;transform:translateX(-6px) scaleX(0.855)">DISTRIBUIDORAS</span></div></div>`,
+    html: `      <div class="caja" data-layout-allow-overflow><div class="tx" data-layout-allow-overflow><span style="display:inline-block;transform:translateX(-6px) scaleX(0.82)">DISTRIBUIDORAS</span></div></div>`,
     js: `      tl.fromTo(q(".tx"), { scale: 1 }, { scale: 1.02, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.3);
       tl.to(q(".caja"), { scaleY: 0, duration: 0.12, ease: "power2.in" }, ${r2(dur - 0.13)});`,
   });
 }
 // los chips de la hora
 const CHIPS = [
-  ["s01-chip", 0, T.p2, "Martes, 10:02.", null, 104, 50],
-  ["s03-chip", T.p3, T.p3r, "11:30.", null, 250],
-  ["s13-chip", T.q1, T.q1i, "Martes, 10:02.", null, 104, 50],
-  ["s14-chip", T.q2, T.q2f, "10:05.", null, 130],
-  ["s15-chip", T.q4, T.q4h, "10:20.", null, 60],
+  ["s01-chip", 0, T.p2, "Martes, 10:02.", null, 290, 46],
+  ["s03-chip", T.p3, T.p3r, "11:30.", null, 290],
+  ["s13-chip", T.q1, T.q1i, "Martes, 10:02.", null, 290, 46],
+  ["s14-chip", T.q2, T.q2f, "10:05.", null, 290],
+  ["s15-chip", T.q4, T.q4h, "10:20.", null, 1500],
 ];
 for (const [id, ini0, fin0, txt, dia, top, px = 62] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
@@ -153,7 +153,7 @@ for (const [id, ini0, fin0, txt, dia, top, px = 62] of CHIPS) {
   ESC.push([id, P1, dur, "abajo"]);
   const palabraL = (w) => [...w].map((ch) => `<span class="l">${ch}</span>`).join("");
   const lin = (cls, ws) => `<span class="linea ${cls}">${ws.map(palabraL).join('<span class="esp"></span>')}</span>`;
-  const MAS = r2(Math.min(NAR0 + MAS_NAR - 0.04, 1.4));
+  const MAS = r2(Math.min(NAR0 + MAS_NAR - 0.16, 1.4));
   escena(id, dur, {
     css: `
     P .fondo { position: absolute; inset: -200px; background: ${G}; }
@@ -192,8 +192,8 @@ for (const [id, ini0, fin0, txt, dia, top, px = 62] of CHIPS) {
       const letras = qa(".l");
       const nA = qa(".linea.a .l, .linea.b .l").length;
       letras.forEach((l, i) => {
-        const t0 = i < nA ? i * 0.03 : ${MAS} + (i - nA) * 0.035;
-        tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: 0.32, ease: "back.out(2.6)", immediateRender: true }, t0);
+        const t0 = i < nA ? i * 0.025 : ${MAS} + (i - nA) * 0.018;
+        tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: 0.26, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; k < 6; k++) {
           const s = k % 2 ? 1 : -1;
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
@@ -269,28 +269,28 @@ const spiedo = (a, b, techo = -49) => s("sfx/chisporroteo.wav", a, 0, { loop: tr
 const cajaG = (t, techo = -40, vel = 1) => s("sfx/bsb-caja.wav", t, 0, { techo, vel });
 const tela = (t, techo = -47, vel = 1.1) => s("sfx/k-cloth_1.wav", t, 0, { techo, vel });
 const aud = { aud: true };   // el audio de WhatsApp de Chela: filtro suave
+const agua = (a, b, techo = -44) => s("sfx/bsb-canilla.wav", a, 0, { desde: 1.0, dur: r2(b - a), fi: 0.12, fin: 0.2, techo, vel: 1.25, hp: 500 });   // (r1) el chorrito del termo
 const caida = (t, vel, techo = -41) => s("sfx/pop.mp3", t, 0, { desde: 0.11, techo, vel });
 // ---- parte 1 ----
 // la música se corta SECA en la pausa antes de "Nada."; vuelve con el inserto
 s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.p3d + 0.02), fin: 0.02, techo: -40 });
-s("bgm/pizzicato-lleno.wav", T.p3i, 0, { desde: 6.0, dur: r2(P1 - T.p3i + 0.05), fi: 0.05, fin: 0.25, techo: -40 });
+s("bgm/pizzicato-lleno.wav", T.p3i, 0, { desde: 6.0, dur: r2(P1 - T.p3i + 0.05), fi: 0.05, fin: 0.25, techo: -40, duck: [[r2(T.nud - 0.12), r2(T.tope + 0.2), 0.75, 0.12]] });   // (r1) la cama baja en los nudillos y la persiana
 oficina(0, T.p4, -47);
 voz("c1", T.c1, 0, aud); toque(fin("c1") + 0.0, -43); whoosh(fin("c1") + 0.02, -46);
-s("sfx/sorbo.wav", 0.9, 0, { techo: -47, dur: 0.4, fin: 0.1 });
 voz("r2", T.r2, -1); toque(fin("r2") + 0.02, -44);
 voz("c3", T.c3, 0, aud); toque(fin("c3") - 0.02, -44);
-whoosh(T.p2 - 0.03, -46); tela(T.r4 + 0.05, -46); voz("r4", T.r4, -1); golpecito(T.r4 + 0.35, -43);
+whoosh(T.p2 - 0.03, -46); tela(T.r4 + 0.05, -46); voz("r4", T.r4, 1); golpecito(T.r4 + 0.35, -43);
 whoosh(T.p2c - 0.03, -47); calle(T.p2c, T.p2i, -47); voz("c5", T.c5, 0, aud);
 whoosh(T.p2i - 0.03, -46); caida(T.p2i + 0.02, 0.9); s("sfx/notification.mp3", T.sergio, 0, { techo: -36, dur: 0.35, fin: 0.12 }); caida(T.medio, 1.15); caida(T.medio + 0.12, 1.3, -45);
 whoosh(T.p3 - 0.03, -45); s("sfx/k-tick-1.wav", T.p3 + 0.03, 0, { techo: -44, vel: 0.9 }); toque(T.p3 + 0.06, -46);
-voz("n6", T.n6, 0); whoosh(T.p3r - 0.03, -48); voz("r7", T.r7, -1);
+voz("n6", T.n6, 2); whoosh(T.p3r - 0.03, -48); voz("r7", T.r7, -1);
 whoosh(T.p3n - 0.03, -50); voz("n8", T.n8, 1);
 whoosh(T.p3i - 0.03, -47); s("sfx/ding.mp3", T.gracias, 0, { techo: -43, vel: 0.8 }); pop(T.rotOtro + 0.02, -43);
-s("sfx/fs-nudillos-metal.wav", T.nud, 0, { techo: -35 });
+s("sfx/fs-nudillos-metal.wav", T.nud, 0, { techo: -38, pico: -8, extra: 6 });
 // P4: la persiana, Chela, el paquete
-s("sfx/bsb-cortina.wav", T.sube, 0, { techo: -36, dur: 0.95, fin: 0.12 }); s("sfx/k-metal-pesado-0.wav", T.sube + 0.68, 0, { techo: -42 });
+s("sfx/bsb-cortina.wav", T.sube, 0, { techo: -38, pico: -8, extra: 5.5, dur: 0.85, fin: 0.12 }); s("sfx/k-metal-pesado-0.wav", T.tope - 0.02, 0, { techo: -38, pico: -8, extra: 3.5 });
 calle(T.sube + 0.2, P1, -45);
-voz("c9", T.c9, 0); whoosh(T.p4b - 0.03, -47); s("sfx/k-bolsa-0.wav", T.p4b + 0.05, 0, { techo: -39 });
+whoosh(T.p4x - 0.03, -48); voz("c9", T.c9, 0); whoosh(T.p4b - 0.03, -47); s("sfx/k-bolsa-0.wav", T.p4b + 0.05, 0, { techo: -39 });
 whoosh(T.p4i - 0.03, -48); s("sfx/k-plastico.wav", T.p4i + 0.05, 0, { techo: -40, dur: 0.5, fin: 0.1 });
 whoosh(T.p4c - 0.03, -48); voz("c10", T.c10, 0);
 s("sfx/k-bolsa-m.wav", T.p4r, 0, { techo: -42 }); s("sfx/stinger.wav", T.stinger, 0, { techo: -33, dur: 0.75, fin: 0.25 }); pop(T.p4r + 0.1, -43);
@@ -302,23 +302,22 @@ for (const d of [0.12, 0.4, MAS_NAR + NAR0, MAS_NAR + NAR0 + 0.25]) pop(P1 + d +
 s("sfx/whoosh.mp3", P2 - 0.28, 0, { techo: -38, vel: 1.15 });
 // ---- parte 2 ----
 s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(fin("s13") - P2 + 0.06), fi: 0.4, fin: 0.05, techo: -38.5 });
-s("bgm/pizzicato-lleno.wav", T.r14 + 0.35, 0, { loop: true, desde: 12.0, dur: r2(fin("h15") - T.r14 - 0.25), fi: 0.3, fin: 0.05, techo: -38.5 });
-s("bgm/pizzicato-lleno.wav", T.r16 + 0.1, 0, { desde: 8.0, dur: r2(DUR - T.r16 - 0.1), fi: 0.1, fin: 0.6, techo: -38 });
-oficina(P2, T.q1i, -48); voz("c1", T.c1b, 0, aud); s("sfx/sorbo.wav", P2 + 1.6, 0, { techo: -48, dur: 0.4, fin: 0.1 });
+s("bgm/pizzicato-lleno.wav", fin("r14"), 0, { loop: true, desde: 12.0, dur: r2(fin("h15") - fin("r14") + 0.1), fi: 0.3, fin: 0.05, techo: -38.5 });
+s("bgm/pizzicato-lleno.wav", fin("r16"), 0, { desde: 8.0, dur: r2(DUR - fin("r16")), fi: 0.05, fin: 0.6, techo: -38 });
+oficina(P2, T.q1i, -48); voz("c1", T.c1b, 0, aud); agua(P2 + 0.05, P2 + 1.6);
 calle(T.q1i, T.q2, -46); toque(fin("c1b"), -43); s("sfx/ping.mp3", T.ag1, 0, { techo: -38 });
 caida(T.ubic, 1.1, -42); voz("c3", T.c3b, 0, aud); whoosh(T.q1c - 0.03, -48);
 whoosh(T.q1j - 0.03, -48); s("sfx/ping.mp3", T.q1j + 0.04, 0, { techo: -38 }); s("sfx/whoosh-short.mp3", T.q1j + 0.35, 0, { techo: -46, vel: 0.7 }); ding(T.q1j + 0.98, -43);
-whoosh(T.q1s - 0.03, -48); pasos(T.q1s + 0.08, T.q2, -45, 0.2);
 // Q2
 oficina(T.q2, T.q4, -48); whoosh(T.q2 - 0.03, -46); s("sfx/notification.mp3", T.q2 - 0.02, 0, { techo: -39, dur: 0.35, fin: 0.12 }); s("sfx/ping.mp3", T.chat[1], 0, { techo: -39 }); caida(T.chat[2], 1.1, -42); s("sfx/ping.mp3", T.chat[3], 0, { techo: -39 });
 s("sfx/whoosh.mp3", T.q2f - 0.12, 0, { techo: -40, vel: 1.1 }); s("sfx/ding.mp3", T.q2f + 0.14, 0, { techo: -41 }); toque(T.llama, -40);
-whoosh(T.q2d - 0.03, -50); voz("n12", T.n12, 0); voz("s13", T.s13, 1.5, tel);
+whoosh(T.q2d - 0.03, -50); voz("n12", T.n12, 0); whoosh(T.q2s - 0.02, -49); voz("s13", T.s13, 2, tel);
 voz("r14", T.r14, 0.5); pop(T.rotSer + 0.02, -44);
 whoosh(T.q3 - 0.03, -45); for (const t of T.reng.slice(0, 3)) s("sfx/k-tick-1.wav", t, 0, { techo: -41 }); ding(T.reng[3], -39);
 // Q4
 calle(T.q4, T.q4r, -44); calle(T.q4s, T.c, -44); s("sfx/campanita.wav", T.q4 - 0.02, 0, { techo: -42, dur: 0.8, fin: 0.3 });
-voz("c5", T.c5b, 0); whoosh(T.q4h - 0.03, -48); tela(T.q4h + 0.02, -47); voz("h15", T.h15, 0); whoosh(T.q4r - 0.03, -50);
-oficina(T.q4r, T.q4s, -48); voz("r16", T.r16, 1.5);
+voz("c5", T.c5b, -1); whoosh(T.q4h - 0.03, -48); tela(T.q4h + 0.02, -47); voz("h15", T.h15, 2.2); whoosh(T.q4r - 0.03, -50);
+oficina(T.q4r, T.q4s, -48); voz("r16", T.r16, 0.3);
 whoosh(T.q4s - 0.03, -47); s("sfx/k-bolsa-0.wav", T.q4s + 0.1, 0, { techo: -43 }); pasos(T.q4s + 0.25, T.c, -44, 0.21); pop(T.q4s + 0.18, -43);
 // C
 calle(T.c, DUR, -48); whoosh(T.c - 0.03, -47); voz("r17", T.r17, 0); pop(T.palabra + 0.02, -42); pop(T.cierre + 0.05, -44);
@@ -414,8 +413,8 @@ const capa = (c) => (LIMPIO ? [] : ESC.filter((e) => e[3] === c));
 const host = ([id, a, d], i, z) => `      <div id="el-${id}" class="scene" style="z-index:${z}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${a}" data-duration="${d}" data-track-index="${2 + i}" data-track-kind="graphics"></div>`;
 const abajo = ESC.filter((e) => e[3] === "abajo").map((e, i) => host(e, 20 + i, 1)).join("\n"); // el cartel va siempre
 const arriba = capa("arriba").map((e, i) => host(e, i, 3)).join("\n");
-const ROT = r2(P1), IRIS = r2(P2 - 0.09);   // arranca cuando el texto del cartel ya se fue (P2 − 0,10)
-const IRIS_C = "600px 480px";   // el iris abre sobre la cara de Chela
+const ROT = r2(P1), IRIS = r2(P2 - 0.1);   // arranca cuando el texto del cartel ya se fue (P2 − 0,10)
+const IRIS_C = "650px 400px";   // el iris abre sobre la cara de Chela
 fs.writeFileSync("index.html", `<!doctype html>
 <html lang="es">
   <head>
@@ -462,7 +461,7 @@ ${arriba}
       // corte seco al cartel; la parte 2 entra por un iris
       tl.set("#capa3d", { opacity: 0 }, ${ROT});
       tl.set("#capa3d", { scale: 1, rotation: 0, opacity: 1, clipPath: "circle(0px at ${IRIS_C})" }, ${r2(ROT + 0.27)});
-      tl.fromTo("#capa3d", { clipPath: "circle(0px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.09, ease: "power1.in", immediateRender: false }, ${IRIS});
+      tl.fromTo("#capa3d", { clipPath: "circle(560px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.09, ease: "power1.in", immediateRender: false }, ${IRIS});
       tl.set("#capa3d", { clipPath: "none" }, ${r2(P2 - 0.02)});
       window.__timelines["main"] = tl;
     </script>

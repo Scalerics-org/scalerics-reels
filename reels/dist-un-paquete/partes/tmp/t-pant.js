@@ -17,13 +17,13 @@ const cabecera = (x, w, a, b, colB = "#5ce611") => { x.fillStyle = "#16243d"; x.
 function burb(x, y, txt, { lado = "I", px = 50, quien = null, hora = null, ancho = 560, borde = null, tilde = false } = {}) {
   x.font = F(700, px); const L = partir(x, txt, ancho - 60), alto = L.length * px * 1.22 + (quien ? 58 : 0) + (hora ? 46 : 0) + 34;
   const wq = quien ? (x.font = F(900, 44), x.measureText(quien).width) : 0; x.font = F(700, px);
-  const w = Math.max(...L.map((l) => x.measureText(l).width), wq, hora ? 150 : 0) + 60 + (tilde ? 70 : 0), x0 = lado === "I" ? 24 : CW - 24 - w, nv = lado === "D";
+  const w = Math.max(...L.map((l) => x.measureText(l).width), wq, hora ? 150 : 0) + 60 + (tilde ? 96 : 0), x0 = lado === "I" ? 24 : CW - 24 - w, nv = lado === "D";
   tarjeta(x, x0, y, w, alto, nv ? "#1f3254" : "#ffffff", borde);
   let yy = y + 17 + px * 0.6; x.textAlign = "left";
   if (quien) { x.font = F(900, 44); x.fillStyle = nv ? "#5ce611" : "#2f7a08"; x.fillText(quien, x0 + 30, y + 42); yy += 58; }
   x.font = F(700, px); x.fillStyle = nv ? "#efeee5" : "#0b1220"; for (const l of L) { x.fillText(l, x0 + 30, yy); yy += px * 1.22; }
   if (tilde) tildeV(x, x0 + w - 58, y + alto / 2 + (quien ? 24 : 0), 30);
-  if (hora) { x.font = F(800, 40); x.fillStyle = nv ? "#b9cde0" : "#56607a"; x.textAlign = "right"; x.fillText(hora, x0 + w - 26, y + alto - 32); x.textAlign = "left"; }
+  if (hora) { x.font = F(800, 44); x.fillStyle = nv ? "#efeee5" : "#16243d"; x.textAlign = "right"; x.fillText(hora, x0 + w - 26, y + alto - 32); x.textAlign = "left"; }
   return y + alto + 18;
 }
 // la nota de voz (propia): el triángulo, las barritas y la duración
@@ -52,17 +52,17 @@ function dibujarR(t, pa) {
   if (pa === "P2i") k = "lista" + (t >= T.sergio ? 1 : 0) + (t >= T.medio ? 1 : 0);
   else if (pa === "P3i") k = "sergio" + (t >= T.gracias ? 1 : 0);
   else if (pa === "Q2i" || pa === "Q2f") k = "agente" + T.chat.filter((c) => t >= c).length;
-  else if (t >= P2) k = t >= T.q2 ? "agente4" : "auto" + (t >= T.ag1 ? 1 : 0); else k = t >= T.p3 ? "lista11" : "pocos";
+  else if (t >= P2) k = t >= T.q2 ? "agente4" : "auto" + (t >= T.escucha ? 1 + Math.floor((t - T.escucha) * 4) % 3 : 0); else k = t >= T.p3 ? "lista11" : "pocos";
   if (k === claveR) return; claveR = k; const x = pantR.userData.x; fondoChat(x);
   if (k.startsWith("lista") || k === "pocos") {
-    const s = k[5] === "1", m = k[6] === "1", n = m ? 23 : s ? 22 : 21;
+    const s = k[5] === "1", m = k[6] === "1", n = 23;
     x.fillStyle = "#16243d"; x.fillRect(0, 0, CW, 158); x.fillStyle = "#efeee5"; x.font = F(900, 58); x.fillText("Consultas", 32, 52); x.fillStyle = "#e7a59d"; x.font = F(900, 52); x.fillText(`Sin contestar: ${n}`, 32, 118);
     const filas = [["Chela", "Audio 0:02", null], ["Marta", "¿Me vendés un aceite?", null]];
     if (s) filas.unshift(["Sergio", "Tengo 4 cantinas. ¿Venden por mayor?", "10:05"]); if (m) filas.unshift(["Chela", "¿Y medio paquete?", "10:06"]);
     let y = 180; for (const [q, txt, h] of filas) {
       const S = q === "Sergio", alto = S ? 330 : 190; tarjeta(x, 20, y, CW - 40, alto, "#ffffff", S ? "#c7655b" : null);
       x.fillStyle = S ? "#1f3254" : "#8fa3bf"; x.beginPath(); x.arc(84, y + 74, 44, 0, 7); x.fill(); x.fillStyle = "#efeee5"; x.font = F(900, 52); x.textAlign = "center"; x.fillText(q[0], 84, y + 78); x.textAlign = "left";
-      x.fillStyle = "#0b1220"; x.font = F(900, 50); x.fillText(q, 148, y + 50); if (h) { x.fillStyle = "#56607a"; x.font = F(800, 44); x.textAlign = "right"; x.fillText(h, CW - 46, y + 50); x.textAlign = "left"; }
+      x.fillStyle = "#0b1220"; x.font = F(900, 50); x.fillText(q, 148, y + 50); if (h) { x.fillStyle = "#16243d"; x.font = F(800, 46); x.textAlign = "right"; x.fillText(h, CW - 46, y + 50); x.textAlign = "left"; }
       x.fillStyle = "#0b1220"; if (S) { x.font = F(900, 56); x.fillText("Tengo 4 cantinas.", 46, y + 150); x.fillText("¿Venden por mayor?", 46, y + 216); x.fillStyle = "#9c3f36"; x.font = F(900, 46); x.fillText("● sin leer", 46, y + 286); } else { ajustar(x, txt, 700, 48, CW - 190); x.fillText(txt, 148, y + 124); }
       y += alto + 16;
     }
@@ -71,24 +71,26 @@ function dibujarR(t, pa) {
     y = burb(x, y, "Tengo 4 cantinas. ¿Venden por mayor?", { px: 60, hora: "10:05", ancho: 640 });
     if (k[6] === "1") y = burb(x, y + 14, "Ya conseguí. Gracias igual.", { px: 66, hora: "11:20", ancho: 600, borde: "#c7655b" });
   } else if (k.startsWith("auto")) {
-    cabecera(x, CW, "Chela", "Agente de IA"); let y = notaVoz(x, 190, { lado: "I" }); if (k[4] === "1") burb(x, y, "¡Hola! Acá vendemos por mayor, por fardo cerrado. ¿En qué zona estás?", { lado: "D", quien: "Agente de IA", ancho: 620 });
+    const n = +k[4]; cabecera(x, CW, "Chela", null);   // (r1) el agente escucha el audio apenas llega: se ve en el atril
+    x.save(); x.translate(24, 190); x.scale(1.45, 1.45); x.translate(-24, 0); notaVoz(x, 0, { lado: "I", nueva: n ? 0.35 * n : 0 }); x.restore();
+    if (n) { tarjeta(x, 24, 400, CW - 48, 330, "#5ce611", "#0b1220"); x.fillStyle = "#0b1220"; x.font = F(900, 84); x.fillText("Agente de IA", 60, 490); x.font = F(800, 78); x.fillText("escuchando", 60, 610); for (let i = 0; i < 3; i++) { x.globalAlpha = i < n ? 1 : 0.25; x.beginPath(); x.arc(540 + i * 42, 628, 14, 0, 7); x.fill(); } x.globalAlpha = 1; }
   } else {
-    const n = +k[6]; cabecera(x, CW, "Sergio", "contesta el agente de IA"); let y = 178;
+    const n = +k[6]; cabecera(x, CW, "Sergio", "contesta el agente de IA"); let y = 180;
     if (n > 0) y = burb(x, y, "Tengo 4 cantinas. ¿Venden por mayor?", { px: 50, ancho: 620, hora: "10:05" });
-    if (n > 1) y = burb(x, y, "¡Sí! ¿Nombre, zona y qué llevás?", { lado: "D", px: 50, ancho: 560, quien: "Agente de IA" });
-    if (n > 2) y = burb(x, y, "Sergio, La Blanqueada. Fideos, arroz y aceite.", { px: 50, ancho: 600 });
-    if (n > 3) y = burb(x, y, "Va el catálogo. Te llama Nico.", { lado: "D", px: 50, ancho: 560, quien: "Agente de IA", tilde: true });
+    if (n > 1) y = burb(x, y, "¡Sí! ¿Cómo te llamás y qué llevás?", { lado: "D", px: 54, ancho: 600, quien: "Agente de IA" });
+    if (n > 2) y = burb(x, y, "Sergio, La Blanqueada. Fideos, arroz y aceite.", { px: 50, ancho: 640 });
+    if (n > 3) y = burb(x, y, "Va el catálogo. Te llama Nico.", { lado: "D", px: 58, ancho: 540, quien: "Agente de IA", tilde: true });
   }
   pantR.needsUpdate = true;
 }
 // ---- el celular de Chela ----
 let claveC = "";
 function dibujarC(t, pa) {
-  let k; if (pa === "Q1j") k = "hector" + Math.round(eo(sg(t, T.q1j + 0.35, T.q1j + 1.0)) * 10); else if (pa === "Q1i") k = "zona" + (t >= T.ag1 ? 1 : 0) + (t >= T.ubic ? 1 : 0) + (t >= T.c3b ? Math.min(9, Math.floor((t - T.c3b) * 5)) : "-"); else k = "audio";
-  if (k === claveC) return; claveC = k; const x = pantC.userData.x; fondoChat(x); cabecera(x, CW, "Distribuidora Rubén", "Agente de IA");
-  if (k === "audio") notaVoz(x, 190);
+  let k; if (pa === "Q1j") k = "hector" + Math.round(eo(sg(t, T.q1j + 0.35, T.q1j + 1.0)) * 10); else if (pa === "Q1c") k = "zona119"; else if (pa === "Q1i") k = "zona" + (t >= T.ag1 ? 1 : 0) + (t >= T.ubic ? 1 : 0) + (t >= T.c3b ? Math.min(9, Math.floor((t - T.c3b) * 5)) : "-"); else k = t < P2 ? "parte1" : "audio";
+  if (k === claveC) return; claveC = k; const x = pantC.userData.x; fondoChat(x); cabecera(x, CW, "Distribuidora Rubén", k === "parte1" ? null : "Agente de IA");   // (r1) en la parte 1 todavía no hay agente
+  if (k === "audio" || k === "parte1") notaVoz(x, 190);
   else if (k.startsWith("zona")) {
-    let y = notaVoz(x, 178, {}); if (k[4] === "1") y = burb(x, y, "¡Hola! Acá vendemos por mayor, por fardo cerrado. ¿En qué zona estás? Te digo dónde comprar uno.", { quien: "Agente de IA", px: 48, ancho: 640 });
+    let y = notaVoz(x, 178, {}); if (k[4] === "1") y = burb(x, y, "¡Hola! Vendemos por fardo. ¿Por qué zona andás? Te digo dónde hay por paquete.", { quien: "Agente de IA", px: 56, ancho: 645 });
     if (k[5] === "1") { const x0 = CW - 24 - 480; mapa(x, x0, y, 480, 190); pin(x, x0 + 92, y + 150, 32, "#5ce611"); etiq(x, x0 + 300, y + 98, "Mi ubicación", 44); y += 208; if (k[6] !== "-") notaVoz(x, y, { nueva: +k[6] / 9 }); }
   } else {
     let y = burb(x, 180, "¡Muy bien llevados! Por paquete los vende Súper Héctor, a 3 cuadras.", { quien: "Agente de IA", px: 54, ancho: 645 });
@@ -108,22 +110,22 @@ function dibujarN(t, pa) {
   } else {
     x.fillStyle = "#16243d"; x.fillRect(0, 0, CW, 158); x.fillStyle = "#5ce611"; ajustar(x, "COMERCIO NUEVO", 900, 74, CW - 60); x.fillText("COMERCIO NUEVO", 32, 84);
     tarjeta(x, 24, 190, CW - 48, 720, "#ffffff", "#0b1220"); x.fillStyle = "#0b1220"; x.font = F(900, 108); x.fillText("Sergio", 60, 280); x.fillStyle = "#2f7a08"; x.font = F(900, 84); x.fillText("4 cantinas", 60, 400); x.fillStyle = "#1f3254"; x.font = F(800, 62); x.fillText("La Blanqueada", 60, 510);
-    x.fillStyle = "#d9d7c9"; x.fillRect(60, 566, CW - 120, 6); x.fillStyle = "#56607a"; x.font = F(800, 50); x.fillText("Lleva", 60, 622); x.fillStyle = "#0b1220"; x.font = F(900, 66); x.fillText("Fideos, arroz", 60, 706); x.fillText("y aceite", 60, 788);
+    x.fillStyle = "#d9d7c9"; x.fillRect(60, 566, CW - 120, 6); x.fillStyle = "#1f3254"; x.font = F(800, 56); x.fillText("Lleva", 60, 622); x.fillStyle = "#0b1220"; x.font = F(900, 66); x.fillText("Fideos, arroz", 60, 706); x.fillText("y aceite", 60, 788);
     boton(x, 24, 950, CW - 48, 160, "Llamar", k === "ficha1" ? "#3fa60a" : "#5ce611", "#0b1220", 88);
   }
   pantN.needsUpdate = true;
 }
 { const x = pantH.userData.x; x.textBaseline = "middle"; x.fillStyle = "#16243d"; x.fillRect(0, 0, CW, CH); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(CW / 2, 330, 150, 0, 7); x.fill(); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 190); x.fillText("R", CW / 2, 342); x.fillStyle = "#efeee5"; x.font = F(900, 120); x.fillText("Rubén", CW / 2, 600); pantH.needsUpdate = true; }
-// ---- el monitor: "Consultas de hoy · 23" ----
+// ---- el monitor vertical: "Consultas de hoy · 23" ----
 let claveM = "";
 function dibujarMon(t, pa) {
-  const n = pa === "Q3" ? T.reng.filter((r) => t >= r).length : t >= P2 ? 4 : 0, k = (t < P2 ? "a" : "b") + n; if (k === claveM) return; claveM = k; const { x } = pantMon.userData, w = 1280, h = 896;
-  x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#e9e6d8"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 150); x.fillStyle = "#5ce611"; x.fillRect(0, 150, w, 10); x.fillStyle = "#efeee5"; x.font = F(900, 88); x.fillText(t < P2 ? "Pedidos de hoy" : "Consultas de hoy: 23", 44, 78);
-  if (t < P2) { for (let i = 0; i < 4; i++) { tarjeta(x, 30, 190 + i * 172, w - 60, 150, "#ffffff"); x.fillStyle = "#c9cdd4"; x.fillRect(66, 240 + i * 172, 480 - i * 40, 46); x.fillRect(w - 330, 240 + i * 172, 250, 46); } }
-  else [["Querían uno solo", "19", "a un comercio cercano"], ["Comercios nuevos", "3", "a Nico"], ["Para vos, Rubén", "1", null], ["Sin contestar", "0", null]].forEach(([a, b, c], i) => {
-    if (i >= n) return; const alto = [206, 196, 126, 146][i], y = 174 + [0, 212, 414, 546][i], v = i === 3; tarjeta(x, 30, y, w - 60, alto - 4, v ? "#5ce611" : "#ffffff", v ? "#0b1220" : null);
-    x.fillStyle = "#0b1220"; x.font = F(900, 76); x.fillText(a, 64, y + (c ? 58 : alto / 2)); if (c) { x.fillStyle = "#2f7a08"; x.font = F(800, 62); x.fillText("→ " + c, 64, y + 142); }
-    x.fillStyle = "#0b1220"; x.font = F(900, i ? 112 : 150); x.textAlign = "right"; x.fillText(b, w - 190, y + alto / 2 + 4); x.textAlign = "left"; if (i !== 2) tildeV(x, w - 104, y + alto / 2 - 2, 44);
+  const n = pa === "Q3" ? T.reng.filter((r) => t >= r).length : t >= P2 ? 4 : 0, k = (t < P2 ? "a" : "b") + n; if (k === claveM) return; claveM = k; const { x } = pantMon.userData, w = 1280, h = 1472;
+  x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#e9e6d8"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 200); x.fillStyle = "#5ce611"; x.fillRect(0, 200, w, 12); x.fillStyle = "#efeee5"; x.font = F(900, 100); x.fillText(t < P2 ? "Pedidos de hoy" : "Consultas de hoy: 23", 48, 104);
+  if (t < P2) { for (let i = 0; i < 6; i++) { tarjeta(x, 30, 250 + i * 200, w - 60, 176, "#ffffff"); x.fillStyle = "#c9cdd4"; x.fillRect(66, 312 + i * 200, 480 - i * 40, 50); x.fillRect(w - 330, 312 + i * 200, 250, 50); } }
+  else [["Querían uno solo", "19", "→ a un comercio cercano"], ["Comercios nuevos", "3", "→ a Nico"], ["Para vos, Rubén", "1", "→ el banco"], ["Sin contestar", "0", null]].forEach(([a, b, c], i) => {
+    if (i >= n) return; const y = 244 + i * 304, alto = 284, v = i === 3; tarjeta(x, 30, y, w - 60, alto, v ? "#5ce611" : "#ffffff", v ? "#0b1220" : null);
+    x.fillStyle = "#0b1220"; x.font = F(900, v ? 112 : 88); x.fillText(a, 66, y + (c ? 96 : alto / 2)); if (c) { x.fillStyle = "#2f7a08"; ajustar(x, c, 800, 72, 800); x.fillText(c, 66, y + 204); }
+    x.fillStyle = "#0b1220"; x.font = F(900, 180); x.textAlign = "right"; x.fillText(b, w - 200, y + alto / 2 + 6); x.textAlign = "left"; if (i !== 2) tildeV(x, w - 112, y + alto / 2, 54);
   });
   pantMon.needsUpdate = true;
 }

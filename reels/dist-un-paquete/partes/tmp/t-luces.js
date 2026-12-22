@@ -25,7 +25,7 @@ Object.assign(luzCh.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, nea
 luzCh.position.set(PX - 2.2, 4.6, 3.4); luzCh.target.position.set(PX, 0.9, -2.2); scene.add(luzCh, luzCh.target);
 const cieloCh = new THREE.HemisphereLight(0xeef3f8, 0x7a7466, 1.7); scene.add(cieloCh);
 // el portón visto desde adentro (P4): la luz de frente le pega a los que miran al depósito
-frenteDep.position.set(PX - 2.5, 3.6, -9.5); frenteDep.target.position.set(PX, 1.2, -2.8); frenteDep.intensity = 1.9;
+frenteDep.position.set(PX - 2.5, 3.6, -9.5); frenteDep.target.position.set(PX, 1.2, -2.8); frenteDep.intensity = 2.1; rellenoDep.position.set(PX + 3.5, 2.6, -8.5); rellenoDep.target.position.set(PX - 0.4, 1.2, -3.6); rellenoDep.intensity = 1.1;
 luzDep.position.set(PX - 3.5, 8.0, -8.5); luzDep.target.position.set(PX - 0.5, 0, -3.5);
 frenteDep.castShadow = false;
 const LUCES = { ofi: [sol, cielo, relleno, luzFondo, frenteOfi], dep: [luzDep, cieloDep, rellenoDep, frenteDep], chapa: [luzCh, cieloCh], cal: [luzCal, cieloCal] };
