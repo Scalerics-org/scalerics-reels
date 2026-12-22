@@ -236,3 +236,5 @@ Solo lo pedido; nada más tocado.
   la tarjeta "En pausa ✓": en pantalla desde ~29,85 hasta el corte a Q1x (~1,5 s).
 - B-r3d: sin las pelusas achatadas del bollo (la "ranura" gris); quedan los pelitos.
 - B1: guion.txt y plan.md al día (51,23 s, 51,0 %, Lucía en el panel, "+ 7 más, todos con fecha").
+- Render final (tras el pulido): 51,27 s, -14,1 LUFS, pico -3,2. portada.png regenerada con el fondo nuevo (Mauro entero).
+  Revisado sobre el mp4: sin altos; bajo: la burbuja "Listo. Congelada hasta febrero." (31,0-32,4) llega de borde a borde.
