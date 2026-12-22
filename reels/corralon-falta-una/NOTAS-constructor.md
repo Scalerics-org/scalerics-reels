@@ -95,3 +95,6 @@ sobre el mp4: hoja cada 0,5 s y tiras de 30 fps de la baldosa (P2, Q3), la maza,
   abierto (fov 49) y Gustavo más a la izquierda: el casco no le toca la cara.
 - Sonido: "Es" 0,10 s más corta (fundido cruzado de 20 ms en el medio de la "s"), narrador +1,5 dB, Tito 0,18 s después del corte a Q4.
 - Descripción: "A Gustavo se le fue el piso de la cocina." Portada rehecha con el mismo encuadre.
+
+Render r3: `bash paso10.sh`, 29 min. `renders/corralon-falta-una-final.mp4`: 51,47 s, -14,0 LUFS, pico -3,15 dBTP, máximo sin voz -31,2; voz-resto mínimo 11,0 LU. check 0
+errores. Mirados cuadro por cuadro en el mp4: 6,0-6,9, 14,7-15,6 y 35,05-36,45; cada 6 cuadros 15,3-18,8; el resto, cada 0,5 s.
