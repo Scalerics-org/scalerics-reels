@@ -20,7 +20,7 @@
 const CHIPS = [
   ["s01-chip", T.p2, T.p2z, "Al otro día.", ""],
   ["s02-chip", T.p4, T.p4p, "Tres meses después.", ""],
-  ["s03-chip", r2(T.q1 + 0.02), T.q1i, "Sábado, 9:00.", "verde"],
+  ["s03-chip", r2(T.q1 + 0.02), T.q1i, "Antes de comprar.", "verde"],
   ["s04-chip", T.q3, T.q3g, "Viernes, 16:00.", "verde"],
   ["s05-chip", T.q4, T.q4p, "Tres meses después.", "verde"],
 ];
@@ -60,7 +60,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
   escena(id, dur, {
     css: `
     P .caja { position: absolute; left: 100px; right: 100px; top: 1540px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
-    P .a { font: 700 44px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
+    P .a { font: 700 48px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Tienda online con</div><div class="a">calculadora de materiales</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);

@@ -2,6 +2,7 @@
 // POSES
 // =====================================================================================================
 const aC = (giro = 0, asiente = 0, ladea = 0.03) => ({ cabeza: { giro, asiente, ladea }, ojos: { x: giro * 0.6, y: -asiente * 0.8, abiertos: 0.95 } });
+const SERIO = { ...CARA.neutra, ojos: { abiertos: 0.9, tension: 0, feliz: 0 }, cejas: { alto: 0.12, ang: 0.22, asim: 0 }, boca: { sonrisa: 0.02, abierta: 0, ancho: 0.8 } };
 const SECO = { ...CARA.neutra, ojos: { abiertos: 0.85, tension: 0.2, feliz: 0 }, cejas: { alto: -0.05, ang: -0.1 }, boca: { sonrisa: 0.05, abierta: 0, ancho: 0.8 } };
 const MEDIA = { ...CARA.neutra, ojos: { abiertos: 0.95, feliz: 0.2 }, cejas: { alto: 0.15, ang: 0, asim: 0.5 }, boca: { sonrisa: 0.45, abierta: 0, ancho: 1.0 } };
 const AMABLE = { ...CARA.sonrisa, ojos: { abiertos: 0.95, feliz: 0.3 }, cejas: { alto: 0.4, ang: 0.25, asim: 0 }, boca: { sonrisa: 0.6, abierta: 0, ancho: 1.05 } };
@@ -20,19 +21,22 @@ const manoA = (per, p, w, k, lado = "D") => { if (k <= 0) return; const m = aCue
 const oreja = (per, p, lado = "D") => { per.poner(p); per.raiz.updateMatrixWorld(true); return per.cabeza.localToWorld(V3(lado === "D" ? -0.3 : 0.3, 0.1, 0.05)); };
 const hacia = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
 // ---- lugares del living ----
-const PE_S = { x: XL - 0.45, z: 0.7 }, MO_1 = { x: XL + 0.74, z: 0.45 }, GU_2 = { x: XL + 0.14, z: -0.3 }, GU_3 = { x: XL - 0.72, z: -0.45 }, MO_4 = { x: XL + 1.0, z: -0.45 }, TI_4 = { x: XL - 0.76, z: -0.75 };
+const PE_S = { x: XL - 0.45, z: 0.7 }, MO_1 = { x: XL + 0.74, z: 0.45 }, GU_2 = { x: XL + 0.14, z: -0.3 }, GU_3 = { x: XL - 0.77, z: -0.6 }, MO_4 = { x: XL + 1.0, z: -0.45 }, TI_4 = { x: XL - 0.88, z: 0.35 };
 const PE_1 = { x: XL - 0.5, z: 0.75 }, MO_Q1 = { x: XL + 0.62, z: -0.1 };
 const GQ2 = { x: -1.12, z: 1.0 }, P13 = { x: -0.32, z: 1.0 };
 const ALTA13 = 0.15 + 13 * (CJ.h + 0.002);
 // la altura de la baldosa que Pepe apoya: baja y hace clac en tc
-const bajaBal = (t, tc) => 0.3 * (1 - eio(sg(t, tc - 0.5, tc)));
+const bajaBal = (t, tc) => 0.3 * (1 - ei(sg(t, tc - 0.36, tc)));
+// antes de bajar, la baldosa está sobre las rodillas de Pepe (k 1 → 0): el hueco queda a la vista
+const enFalda = (t, tc) => 1 - eio(sg(t, tc - 0.34, tc - 0.04));
+const balPos = (t, tc) => { const k = enFalda(t, tc), h = bajaBal(t, tc); return V3(HX - 0.46 * k, -0.006 + h + 0.16 * k, HZ - 0.1 * k); };
 // ---- Gustavo ----
 function poseGustavo(t, pa) {
   if (LOCAL[pa]) {
     if (pa === "Q2") {
       const p = poseEn(t, [[0, { x: GQ2.x, z: GQ2.z, giro: 0.14, ...aC(0.12, 0.0), ...SEGURO, ...BRAZOS.costado }], [T.g14 + CORTE.g14 - 0.05, { ...aC(-0.12, -0.02, -0.04), ...AMABLE }, 0.2]]);
       const g = Math.abs(Math.sin(cl((t - T.palmea + 0.25) / 0.25, 0, 3) * Math.PI)) * 0.12 * (t < T.palmea + 0.5 ? 1 : 0);
-      manoA(gustavo, p, V3(P13.x - 0.17, ALTA13 + 0.045 + g, P13.z + 0.08), 1, "I"); p.codoI = [1, 0.3, -0.3];
+      manoA(gustavo, p, V3(P13.x - 0.17, ALTA13 + 0.045 + g, P13.z + 0.08), 1, "I"); p.codoI = [0.5, 1, -0.6];
       p.t = t; bocaVoz(p, t, "g14", 0.55); return p;
     }
     if (pa === "C") {
@@ -44,9 +48,9 @@ function poseGustavo(t, pa) {
     manoA(gustavo, p, oreja(gustavo, p, "I"), 1, "I"); p.codoI = [1, -0.4, -0.1];
     p.t = t; bocaVoz(p, t, "g2"); bocaVoz(p, t, "g16"); bocaVoz(p, t, "g18"); return p;
   }
-  if (pa === "P3k") { const u = eo(sg(t, T.p3k + 0.08, T.p3k + 0.45)); const p = { x: GU_3.x, z: GU_3.z, giro: 0.45, ...aC(0.15, 0.28 + 0.12 * Math.sin(u * Math.PI), 0.16 * u), ...SECO, ...BRAZOS.costado, t }; return p; }
+  if (pa === "P3k") { const u = eo(sg(t, T.p3k + 0.08, T.p3k + 0.45)); const p = { x: GU_3.x, z: GU_3.z, giro: 0.45, ...aC(0.15, 0.28 + 0.12 * Math.sin(u * Math.PI), 0.16 * u), ...SERIO, ...BRAZOS.costado, t }; return p; }
   // P2 · de pie con la caja abierta a la altura de la cintura
-  const p = poseEn(t, [[0, { x: GU_2.x, z: GU_2.z, giro: 0.12, ...aC(-0.05, 0.32), ...SEGURO, ...BRAZOS.ofrece(0.6, 0.12, 0.36) }], [T.g4 - 0.12, { ...aC(0.3, 0.02), ...SEGURO }, 0.2], [T.p2r, { ...aC(0.0, 0.42), ...SECO }, 0.18], [T.g6 - 0.1, { ...aC(0.22, 0.02, 0.05), ...DUDA, boca: { sonrisa: -0.2, abierta: 0, ancho: 0.9 } }, 0.1], [T.g6 + 1.35, { ...aC(0.15, 0.2, 0.07) }, 0.3]]);
+  const p = poseEn(t, [[0, { x: GU_2.x, z: GU_2.z - (pa === "P2r" ? 0.3 : 0), giro: 0.12, ...aC(-0.05, 0.32), ...SERIO, ...BRAZOS.ofrece(0.6, 0.12, 0.36) }], [T.g4 - 0.12, { ...aC(0.3, 0.02), ...SEGURO }, 0.2], [T.p2r + 0.01, { ...aC(0.0, 0.5), ...SERIO }, 0.01], [T.g6 - 0.1, { ...aC(0.22, 0.02, 0.05), ...DUDA, boca: { sonrisa: -0.2, abierta: 0, ancho: 0.9 } }, 0.1], [T.g6 + 1.35, { ...aC(0.15, 0.2, 0.07) }, 0.3]]);
   p.codoI = [1, -0.6, -0.4]; p.codoD = [-1, -0.6, -0.4];
   p.t = t; bocaVoz(p, t, "g4", 0.55); bocaVoz(p, t, "g6", 0.55); return p;
 }
@@ -78,7 +82,7 @@ function poseMonica(t, pa) {
   }
   // P2, P3 · sin el celular, los brazos cruzados: mira la prima
   const u = pa === "P3k" ? eo(sg(t, T.p3k + 0.12, T.p3k + 0.5)) : 0;
-  const p = poseEn(t, [[0, { x: b.x, z: b.z, giro: -0.4, ...aC(-0.1, 0.32), ...SECO }], [T.p2m, { ...aC(-0.02, 0.22), ...SECO, cejas: { alto: 0.1, ang: -0.2, asim: 0.5 } }, 0.05], [T.m5 + 0.2, { ...aC(0.06, 0.02, 0.05), ...IRONICA }, 0.15], [T.p3k, { ...aC(-0.35, 0.18), ...SECO }, 0.01]]);
+  const p = poseEn(t, [[0, { x: b.x + (pa === "P2r" ? 0.04 : 0), z: b.z - (pa === "P2r" ? 0.45 : 0), giro: -0.4, ...aC(-0.1, 0.32), ...SECO }], [T.p2r, { ...aC(-0.22, 0.5), ...SECO }, 0.01], [T.p2m, { ...aC(-0.02, 0.22), ...SECO, cejas: { alto: 0.1, ang: -0.2, asim: 0.5 } }, 0.05], [T.m5 + 0.2, { ...aC(0.06, 0.02, 0.05), ...IRONICA }, 0.15], [T.p3k, { ...aC(-0.35, 0.18), ...SECO }, 0.01]]);
   p.cabeza = { ...p.cabeza, ladea: p.cabeza.ladea - 0.16 * u, asiente: p.cabeza.asiente + 0.12 * Math.sin(u * Math.PI) };
   p.manoD = [-0.05, 0.3, 0.27]; p.codoD = [-1, -0.5, 0]; p.manoI = [0.07, 0.25, 0.28]; p.codoI = [1, -0.5, 0]; p.dedoD = 0; p.dedoI = 0;
   p.t = t; bocaVoz(p, t, "m5", 0.45); return p;
@@ -103,13 +107,13 @@ function posePepe(t, pa) {
   }
   // sentado en el balde dado vuelta
   const tc = pa === "Q3" ? T.clac2 : pa === "P2" ? T.clac : -9;
-  const p = poseEn(t, [[0, { x: PE_S.x, z: PE_S.z, y: -0.25, sentado: 1, giro: 0.3, inclina: 0.06, ...aC(0.12, 0.05), ...DUDA, ...BRAZOS.costado }],
-    [T.p2, { ...aC(0.2, 0.0), ...CARA.concentrada }, 0.01], [T.p2r, { ...aC(0.15, 0.25), ...SECO }, 0.1], [T.p3, { ...aC(-0.05, 0.1), ...CARA.neutra }, 0.01], [T.p7 - 0.1, { ...aC(-0.12, -0.08, 0.06), ...FELIZ, cejas: { alto: 0.9, ang: 0.3 } }, 0.16],
+  const cheat = pa === "P2r"; const p = poseEn(t, [[0, { x: PE_S.x + (cheat ? 0.03 : 0), z: PE_S.z - (cheat ? 0.5 : 0), y: -0.25, sentado: 1, giro: 0.3, inclina: 0.06, ...aC(0.12, 0.05), ...DUDA, ...BRAZOS.costado }],
+    [T.p2, { ...aC(0.2, 0.0), ...CARA.concentrada }, 0.01], [T.p2r, { ...aC(0.16, -0.02), ...SERIO, ojos: { abiertos: 0.85, x: 0.4, y: -0.9 } }, 0.01], [T.p3, { ...aC(0.2, 0.3), ...SERIO }, 0.01], [T.p7 - 0.02, { ...aC(-0.12, -0.08, 0.06), ...FELIZ, cejas: { alto: 0.9, ang: 0.3 } }, 0.16],
     [T.q3, { ...aC(0.2, 0.0), ...CARA.concentrada }, 0.01], [T.maza + 0.2, { ...aC(0.05, 0.0, 0.05), ...FELIZ }, 0.25]]);
   if (pa === "P3") { p.inclina = 0.05; p.manoI = [0.2, 0.05, 0.34]; p.manoD = [-0.2, 0.05, 0.34]; if (t > T.p7 + 0.3) { p.manoI = [0.3, 0.18, 0.4]; p.dedoI = 1; p.codoI = [1, -0.5, -0.2]; } p.t = t; bocaVoz(p, t, "p7", 0.6); return p; }
   if (tc > 0) {   // apoya la baldosa: las dos manos en el borde de este lado, el torso adelante
-    const u = 1 - sg(t, tc + 0.12, tc + 0.32), h = bajaBal(t, tc); p.inclina = 0.06 + 0.4 * u * (1 - h / 0.3); p.cabeza = { ...p.cabeza, asiente: p.cabeza.asiente - 0.32 * u * (1 - h / 0.3) };
-    if (u > 0) { manoA(pepe, p, V3(HX - 0.27, 0.035 + h, HZ - 0.13), u, "I"); manoA(pepe, p, V3(HX - 0.27, 0.035 + h, HZ + 0.14), u, "D"); p.codoI = [1, 0.2, -0.2]; p.codoD = [-1, 0.2, -0.2]; }
+    const u = 1 - sg(t, tc + 0.12, tc + 0.32), h = bajaBal(t, tc), bp = balPos(t, tc), kf = enFalda(t, tc); p.inclina = 0.06 + 0.4 * u * (1 - h / 0.3); p.cabeza = { ...p.cabeza, asiente: p.cabeza.asiente - 0.32 * u * (1 - h / 0.3) };
+    if (u > 0) { manoA(pepe, p, V3(bp.x - 0.27 + 0.4 * kf, bp.y + 0.03 - 0.1 * kf, bp.z - 0.13 - 0.05 * kf), u, "I"); manoA(pepe, p, V3(bp.x - 0.27, bp.y + 0.03, bp.z + 0.14), u, "D"); p.codoI = [1, 0.2, -0.2]; p.codoD = [-1, 0.2, -0.2]; }
     else { p.manoI = [0.22, 0.05, 0.34]; p.manoD = [-0.24, 0.1, 0.34]; }
     if (pa === "Q3" && t > tc + 0.12) { const g = sg(t, T.maza - 0.16, T.maza), v = sg(t, T.maza, T.maza + 0.16); const a = t < T.maza ? ei(g) : 1 - eo(v) * 0.8; const w = V3(HX - 0.36, 0.42 - 0.2 * a, HZ + 0.02); manoA(pepe, p, w, sg(t, tc + 0.12, tc + 0.22) * (1 - sg(t, T.maza + 0.35, T.maza + 0.6)), "D"); }
   } else { p.manoI = [0.22, 0.02, 0.36]; p.manoD = [-0.2, 0.1, 0.36]; p.codoD = [-1, -0.5, -0.2]; }
@@ -118,9 +122,9 @@ function posePepe(t, pa) {
 // ---- Tito ----
 function poseTito(t, pa) {
   const q4 = pa === "Q4", t0 = q4 ? T.t8b : T.t8, k = q4 ? "t8b" : "t8";
-  const u = eio(sg(t, t0 - 0.35, t0 + 0.35));
-  const p = poseEn(t, [[0, { x: TI_4.x, z: TI_4.z, giro: 0.4, ...aC(0.1, 0.35), ...FELIZ }], [t0 + 0.9, { ...aC(-0.1, 0.12), ...FELIZ }, 0.3], [t0 + CORTE.t8 - 0.12, { ...aC(0.12, q4 ? 0.15 : 0.0, 0.08), ...CARA.esperanza, cejas: { alto: 0.7, ang: 0.35, asim: 0.3 } }, 0.2]]);
+  const u = q4 ? 1 : eio(sg(t, t0 - 0.35, t0 + 0.35));
+  const p = poseEn(t, [[0, { x: TI_4.x, z: TI_4.z, giro: 0.4, ...aC(0.1, 0.35), ...FELIZ }], [t0 + 0.9, { ...aC(-0.1, 0.12), ...FELIZ }, 0.3], [t0 + CORTE.t8 - 0.12, { ...aC(q4 ? 0.42 : 0.3, q4 ? 0.08 : 0.05, 0.08), ...CARA.esperanza, cejas: { alto: 0.7, ang: 0.35, asim: 0.3 } }, 0.2]]);
   Object.assign(p, BRAZOS.ofrece(0.42, 0.16, 0.36)); p.codoI = [1, -0.7, -0.3]; p.codoD = [-1, -0.7, -0.3];
-  p.x = lerp(TI_4.x - 0.1, TI_4.x, u); p.z = lerp(TI_4.z - 0.12, TI_4.z, u); if (u > 0 && u < 1) p.paso = 0.7;
+  p.x = lerp(TI_4.x - 0.1, TI_4.x, u); p.z = lerp(TI_4.z - 0.12, TI_4.z, u); if (u > 0 && u < 1 && !q4) p.paso = 0.7;
   p.t = t; bocaVoz(p, t, k, 0.6, "t8"); return p;
 }

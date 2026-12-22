@@ -48,7 +48,7 @@ const tito = crearPersonaje({ nombre: "Tito", piel: PIEL.morena, pelo: 0xb9b6b0,
 const monica = crearPersonaje({ ...ELENCO.monica, dedos: true, parpadeoCada: 999, parpadeosExtra: parp(T.p2 + 0.15, T.q1m + 2.42) });
 // la carpeta de obra de Mónica (navy, hojas crema): abierta en la mesada; la cierra ofendida y se la lleva (P4-P5)
 // Pepe (ELENCO.pepe): el peón de la obra de Mónica, casco crema
-const pepe = crearPersonaje({ ...ELENCO.pepe, dedos: true, parpadeoCada: 999, parpadeosExtra: parp(T.p4 + 1.2, T.p4q + 0.7) });
+const pepe = crearPersonaje({ ...ELENCO.pepe, zapatos: 0x6b452c, dedos: true, parpadeoCada: 999, parpadeosExtra: parp(T.p4 + 1.2, T.p4q + 0.7) });
 const CASCO_P = casco(pepe, C.cr); CASCO_P.scale.setScalar(1.1);
 const TODOS = [gustavo, tito, monica, pepe];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
@@ -192,3 +192,6 @@ function crearCelInserto(IW, IH, cx, cy, marcoR = 30, opc = {}) {
 
 // el casco de Pepe suelto (Q4p: en el brazo del sillón)
 const CASCO_S = new THREE.Group(); { const m = mat(C.cr, 0.4); CASCO_S.add(mesh(new THREE.SphereGeometry(R0 * 1.09, 32, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), m)); const ala = mesh(new THREE.CylinderGeometry(R0 * 1.24, R0 * 1.26, 0.022, 36), m, 0, 0.005, 0.025); ala.scale.z = 1.08; CASCO_S.add(ala); CASCO_S.scale.setScalar(0.75); CASCO_S.position.set(SOF.x - 0.1, 0.46, SOF.z + 0.62); sombras(CASCO_S); } scene.add(CASCO_S);
+const PIERNAS_P = pepe.raiz.children[0].children.filter((o) => o.isGroup && Math.abs(Math.abs(o.position.x) - 0.1) < 1e-6 && Math.abs(o.position.y - 0.56) < 1e-6);
+if (PIERNAS_P.length !== 2) throw new Error("piernas de Pepe: " + PIERNAS_P.length);
+CASCO_S.scale.setScalar(0.62);

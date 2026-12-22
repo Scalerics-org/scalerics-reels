@@ -26,7 +26,7 @@ m1 01-b · g2 02-a (la b: "una casa") · m3 03-a · g4 04-a · m5 05-a (la b: "S
 (pausa 0,41 → 0,32; P4 y Q4) · m9 09-b · p11 11-b · m12 12-a (pausa → 0,24) · p13 13-a · g14 14-b (pausa → 0,36) · m15 15-b · g16
 16-a · m17 17-b · g18 18-a · p19 19-b · m20 20-b · g21 21-b ×1,05 (pausa → 0,12) · narrador de tienda-paysandu ×1,05.
 
-## Tiempos: 51,7 s
+## Tiempos del r1: 51,7 s (los del r2, abajo)
 Parte 1 0-21,0 · cartel 21,0-23,39 · parte 2 23,39-48,61 · cierre 48,61-51,7. **Parte 2 + cierre 28,3 s = 55 %.** Los de cada plano, en
 `assets/tiempos3d.js` (T). Pausa antes de "Es prima." 0,70 s; antes de "No lo muevas." 0,60 s; el pie levantado 0,95 s de plano.
 
@@ -62,3 +62,21 @@ Portada: hecha y mirada (fondo limpio con `CAM_PORTADA`, el hueco queda arriba d
 - "+10 % para cortes" va a ~50 px y las etiquetas de la pila a ~40 px: lo más chico que hay que leer.
 
 Los stems (MEDIR=1) quedaron en `renders/stems/` para no engordar el repo; medir.py los busca en assets/audio (volver a correr MEDIR=1).
+
+# Corrección r1 → r2 (revision-arte-r1, revision-sonido-r1, revision-guion-r1)
+**51,43 s · parte 1 0-21,8 · cartel 21,8-24,19 · parte 2 24,19-48,32 · cierre 48,32-51,43 (3,11 s) · parte 2 + cierre 53 %.**
+- **A1:** `BOTAS` puestas en Pepe (P3k, P4, P4p, P4q; se ocultan sus piernas, `PIERNAS_P`), 1,1 de ancho y largo: tapan la baldosa. Encuadre
+  nuevo E4 / E4b para P4 y Q4. **M1:** prima `#d0bba6` con rugosidad 0,16; cajas `#6f86ab`. **M2:** P2r desde arriba, la prima al 40 % del ancho,
+  sin techo, los tres mirándola. **M3 / guion 9:** el cartón entra escrito, 1,05 s, la mano solo por debajo. **M4:** una bota apoyada y la otra
+  da el paso. **M5:** Gustavo a la izquierda, cejas neutras. **M6:** Tito adelante, cara libre. **M7:** un solo dato en crema; la guía solo en P4b.
+  **M8:** el 13 verde 1,3 s y "+10 % para cortes = 17,6 m²" en un recuadro. **M9:** funda navy con filo verde, cámara y "M" de Materiales
+  Gustavo. **M10:** palma abajo. **M11:** hueco abierto 0,4 s; la maza al lado del pie y la mano la levanta. **M12:** repuestos crema. **M13:**
+  push-in al lugar vacío en "¿Y Pepe?".
+- **Bajas hechas:** B1-B13, B14 (línea final a 48 px, etiquetas 0427 a la vista).
+- **Guion:** 1 a 7, 9, 11, 12 y 13. El 8 no (decisión del coordinador: "Guardalas de repuesto." se queda). El 10 queda como guiño.
+- **Sonido:** m5 retomada (`partes/05b-monica.txt`, `partes/lineas-r1.tsv`; 3 tomas medidas una vez): **05b-c**, con la "s" a -17 dB sobre 3,5 kHz
+  y caída final completa; la a no tiene "s" y la b arrastra 0,5 s. Pausa interna a 0,07. Gustavo entra 0,42 s después. Niveles con
+  `partes/nivelar.py` → `partes/ganancias.json` (todas en -11,7 ± 0,2 LUFS momentánea máxima). `living()`: ambiente continuo. El golpe de la
+  baldosa pica con el apoyo. +0,1 s de cola.
+- Pasadas: cada 0,5 s desde 0,02 y desde 0,27, y 3 cuadros en cada corte (`partes/tmp/pasada.sh`, `partes/tmp/cortes.py`). La 1.ª encontró la maza
+  asomando en P1m, el gorro tapando a Tito en Q4 y las etiquetas cortadas en el cierre; la 2.ª no encontró nada nuevo.

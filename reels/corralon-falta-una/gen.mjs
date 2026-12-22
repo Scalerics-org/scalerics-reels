@@ -28,40 +28,40 @@ const CORTE = { t8: 1.78, m12: 1.32, g14: 0.88 };
 // P1 · cuadro 0: el piso con UN hueco, Pepe en el balde, Mónica en altavoz: "Gustavo, me falta una." · P1g "¿Una caja?" ·
 // P1m "Una baldosa." · P1z cenital del hueco con el rótulo de la cuenta · P1c el cartón: "12 CAJAS · JUSTO"
 T.m1 = 0.12; T.p1g = r2(fin("m1") + 0.05); T.g2 = r2(T.p1g + 0.06); T.p1m = r2(fin("g2") + 0.05); T.m3 = r2(T.p1m + 0.08);
-T.p1z = r2(fin("m3") + 0.06); T.rot1 = r2(T.p1z + 0.06); T.p1c = r2(T.p1z + 1.35); T.vuelta = r2(T.p1c + 0.06); T.raya1 = r2(T.p1c + 0.4); T.raya2 = r2(T.p1c + 0.58);
+T.p1z = r2(fin("m3") + 0.06); T.rot1 = r2(T.p1z + 0.06); T.p1c = r2(T.p1z + 1.08); T.raya1 = r2(T.p1c + 0.42); T.raya2 = r2(T.p1c + 0.62);
 // P2 · al otro día: Pepe apoya la baldosa (clac) · P2z cenital: es de otro tono · P2g "Es la misma." · P2r la pausa a ras del
 // piso · P2m "Es prima." · P2e las dos etiquetas (voz de Gustavo) · P2q su cara en "no queda"
-T.p2 = r2(T.p1c + 0.9); T.clac = r2(T.p2 + 0.6); T.p2z = r2(T.clac + 0.18); T.p2g = r2(T.p2z + 0.92); T.g4 = r2(T.p2g + 0.06);
-T.p2r = r2(fin("g4") + 0.03); T.p2m = r2(T.p2r + 0.62); T.m5 = r2(T.p2m + 0.08); T.p2e = r2(fin("m5") + 0.16); T.g6 = r2(T.p2e + 0.06); T.p2q = r2(T.g6 + 0.88);
+T.p2 = r2(T.p1c + 1.05); T.clac = r2(T.p2 + 0.6); T.p2z = r2(T.clac + 0.18); T.p2g = r2(T.p2z + 0.85); T.g4 = r2(T.p2g + 0.06);
+T.p2r = r2(fin("g4") + 0.03); T.p2m = r2(T.p2r + 0.62); T.m5 = r2(T.p2m + 0.08); T.p2e = r2(fin("m5") + 0.38); T.g6 = r2(T.p2e + 0.04); T.p2q = r2(T.g6 + 0.88);
 // P3 · remate: "¿Y si me paro acá?" · P3b las botas tapan la baldosa · P3k los tres
-T.p3 = r2(fin("g6") + 0.1); T.p7 = r2(T.p3 + 0.12); T.p3b = r2(fin("p7") + 0.06); T.pisa1 = r2(T.p3b + 0.16); T.pisa2 = r2(T.p3b + 0.36); T.p3k = r2(T.p3b + 0.78);
+T.p3 = r2(fin("g6") + 0.06); T.p7 = r2(T.p3 + 0.26); T.p3b = r2(fin("p7") + 0.05); T.pisa2 = r2(T.p3b + 0.4); T.p3k = r2(T.p3b + 0.74);
 // P4 · tres meses después: Tito "Quedó divino el piso. ¿Y Pepe?" · P4p la pausa: Pepe saluda · P4m "No lo muevas." · P4b el
 // pie que se levanta · P4q Pepe entero
-T.p4 = r2(T.p3k + 0.62); T.t8 = r2(T.p4 + 0.2); T.p4p = r2(fin("t8") + 0.02); T.m9 = r2(T.p4p + 0.6); T.p4m = r2(T.m9 - 0.08);
-T.p4b = r2(fin("m9") + 0.05); T.rot4 = r2(T.p4b + 0.12); T.sube = r2(T.p4b + 0.14); T.baja = r2(T.p4b + 0.72); T.p4q = r2(T.p4b + 0.95);
-const P1 = r2(T.rot4 + 1.7);
+T.p4 = r2(T.p3k + 0.62); T.t8 = r2(T.p4 + 0.16); T.p4p = r2(fin("t8") + 0.02); T.m9 = r2(T.p4p + 0.6); T.p4m = r2(T.m9 - 0.08);
+T.p4b = r2(fin("m9") + 0.05); T.rot4 = r2(T.p4b + 0.08); T.sube = r2(T.p4b + 0.1); T.baja = r2(T.p4b + 0.8); T.p4q = r2(T.p4b + 1.05);
+const P1 = r2(T.rot4 + 2.02);
 T.sting = r2(P1 - 0.12);
 const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.1));
 // ---- parte 2 · la solución ----
 // Q1 · sábado 9:00, el living en contrapiso: "Cuatro por cuatro." · Q1i la calculadora: 16 m², +10 %, 11 → 12 → 13 cajas · Q1m
 // "¿Trece cajas? A mí me daban doce." · Q1p "Te faltan los cortes." (la cinta se enrolla) · Q1j la partida y la compra
-T.q1 = P2; T.p11 = r2(P2 + 0.16); T.q1i = r2(fin("p11") + 0.06); T.tec1 = r2(T.q1i + 0.16); T.tec2 = r2(T.q1i + 0.32); T.cortes = r2(T.q1i + 0.55); T.caj11 = r2(T.q1i + 0.8); T.caj12 = r2(T.q1i + 0.98); T.caj13 = r2(T.q1i + 1.16);
-T.m12 = r2(T.q1i + 1.5); T.q1m = r2(T.m12 - 0.02); T.q1p = r2(fin("m12") + 0.04); T.p13 = r2(T.q1p + 0.08); T.enrolla = r2(T.q1p + 0.15);
+T.q1 = P2; T.p11 = r2(P2 + 0.16); T.q1i = r2(fin("p11") + 0.06); T.tec1 = r2(T.q1i + 0.1); T.tec2 = r2(T.q1i + 0.22); T.cortes = r2(T.q1i + 0.42); T.caj11 = r2(T.q1i + 0.62); T.caj12 = r2(T.q1i + 0.76); T.caj13 = r2(T.q1i + 0.9);
+T.m12 = r2(T.caj13 + 0.12); T.q1m = r2(T.m12 + CORTE.m12 - 0.12); T.q1p = r2(fin("m12") + 0.04); T.p13 = r2(T.q1p + 0.08); T.enrolla = r2(T.q1p + 0.15);
 T.q1j = r2(fin("p13") + 0.06); T.rotQ1 = r2(T.q1j + 0.15); T.compra = r2(T.q1j + 1.15); T.reserva = r2(T.compra + 0.15);
 // Q2 · el mostrador: la pila de 13: "Trece. Todas hermanas." · Q2t la tablet: quedan 21 → 8
-T.q2 = r2(T.q1j + 2.15); T.pedido = r2(T.q2 + 0.05); T.g14 = r2(T.q2 + 0.25); T.palmea = r2(T.g14 + 0.02); T.q2t = r2(fin("g14") + 0.05); T.baja8 = r2(T.q2t + 0.42);
+T.q2 = r2(T.q1j + 2.0); T.pedido = r2(T.q2 + 0.05); T.g14 = r2(T.q2 + 0.12); T.palmea = r2(T.g14 + 0.02); T.q2t = r2(fin("g14") - 0.02); T.baja8 = r2(T.q2t + 0.36);
 // Q3 · viernes 16:00, el plano del cuadro 0: la última baldosa (clac): "Gustavo, me sobraron tres." · "¿Tres cajas?" · "Tres
 // baldosas." · "Guardalas de repuesto."
-T.q3 = r2(T.q2t + 0.95); T.clac2 = r2(T.q3 + 0.3); T.maza = r2(T.q3 + 0.55); T.m15 = r2(T.q3 + 0.5); T.q3g = r2(fin("m15") + 0.04); T.g16 = r2(T.q3g + 0.06);
+T.q3 = r2(T.q2t + 0.8); T.clac2 = r2(T.q3 + 0.66); T.maza = r2(T.clac2 + 0.42); T.m15 = r2(T.clac2 + 0.12); T.q3g = r2(fin("m15") + 0.04); T.g16 = r2(T.q3g + 0.06);
 T.q3m = r2(fin("g16") + 0.05); T.m17 = r2(T.q3m + 0.06); T.q3h = r2(fin("m17") + 0.03); T.g18 = r2(T.q3h + 0.06);
 // Q4 · tres meses después, el encuadre de P4 sin nadie en el centro (el mismo audio de Tito) · Q4p "Sentado." · Q4m "Ahora voy
 // por la cocina." · Q4i el piso de la cocina
-T.q4 = r2(fin("g18") + 0.08); T.t8b = r2(T.q4 + 0.2); T.q4p = r2(fin("t8b") + 0.34); T.p19 = r2(T.q4p + 0.08); T.q4m = r2(fin("p19") + 0.05); T.m20 = r2(T.q4m + 0.06);
+T.q4 = r2(fin("g18") + 0.03); T.t8b = r2(T.q4 + 0.06); T.q4p = r2(fin("t8b") + 0.24); T.p19 = r2(T.q4p + 0.08); T.q4m = r2(fin("p19") + 0.05); T.m20 = r2(T.q4m + 0.06);
 T.q4i = r2(fin("m20") + 0.04); T.rotQ4 = r2(T.q4i + 0.1); T.compra2 = r2(T.q4i + 0.62); T.reserva2 = r2(T.compra2 + 0.13);
 // C · Gustavo a cámara: "Comentá CAJAS…"
-T.c = r2(T.q4i + 1.55); T.g21 = r2(T.c + 0.04);
+T.c = r2(T.q4i + 1.45); T.g21 = r2(T.c + 0.04);
 T.palabra = r2(T.g21 + PAL.g21.find((w) => /cajas/i.test(w.text)).start);
-const DUR = Math.ceil((Math.ceil((T.g21 + LEN.g21 + 0.05) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.g21 + LEN.g21 + 0.1) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 2.1);   // la línea final ≥ 2 s
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -142,7 +142,7 @@ const CHIP = `
 const CHIPS = [
   ["s01-chip", T.p2, T.p2z, "Al otro día.", ""],
   ["s02-chip", T.p4, T.p4p, "Tres meses después.", ""],
-  ["s03-chip", r2(T.q1 + 0.02), T.q1i, "Sábado, 9:00.", "verde"],
+  ["s03-chip", r2(T.q1 + 0.02), T.q1i, "Antes de comprar.", "verde"],
   ["s04-chip", T.q3, T.q3g, "Viernes, 16:00.", "verde"],
   ["s05-chip", T.q4, T.q4p, "Tres meses después.", "verde"],
 ];
@@ -238,7 +238,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
   escena(id, dur, {
     css: `
     P .caja { position: absolute; left: 100px; right: 100px; top: 1540px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
-    P .a { font: 700 44px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
+    P .a { font: 700 48px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Tienda online con</div><div class="a">calculadora de materiales</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
@@ -269,37 +269,43 @@ const tono = (t, techo = -42) => s("sfx/k-tono.wav", t, 0, { techo, lp: 3400 });
 // el ambiente del taller: la calle por el portón
 const calle = (a, b, techo = -44) => s("sfx/calle-tramo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.12, techo, lp: 2400 });
 const birome = (t, dur = 0.5, techo = -40) => s("sfx/birome.wav", t, 0, { techo, dur, fin: 0.05 });
+// ganancia de cada línea para que todas suenen parejas (partes/ganancias.json: lo escribe partes/nivelar.py)
+const GAN = fs.existsSync("partes/ganancias.json") ? JSON.parse(fs.readFileSync("partes/ganancias.json", "utf8")) : {};
+const NIV = (k) => GAN[k] ?? -1;
 const tecla = (t, techo = -43) => s("sfx/key-press.mp3", t, 0, { desde: 0.1, techo, dur: 0.15, fin: 0.05 });
 const papel = (t, techo = -40, dur = 0.6) => s("sfx/papel.wav", t, 0, { desde: 0.38, techo, dur, fin: 0.12 });   // el archivo tiene 0,4 s mudos al principio
 const paj = (a, b, techo = -47) => s("sfx/pajaro.wav", a, 0, { techo, dur: r2(Math.min(b - a, 2.4)), fin: 0.4 });
 const galpon = (a, b) => { s("sfx/zumbido.wav", a, 0, { loop: true, dur: r2(b - a + 0.02), fi: 0.05, fin: 0.08, techo: -49, lp: 700 }); calle(a, b, -49); };
 // la baldosa que se apoya: el deslizamiento (cerámica sobre cerámica) y el apoyo seco (Freesound, CC0: fuentes.md)
-const baldosa = (t, techo = -33) => { s("sfx/fs-baldosa-raspa.wav", t - 0.22, 0, { techo: techo - 7, dur: 0.3, fin: 0.08 }); s("sfx/fs-ceramica-apoya.wav", t - 0.12, 0, { techo, pico: -9 }); s("sfx/bsb-ladrillo.wav", t - 0.02, 0, { techo: techo - 7, dur: 0.35, fin: 0.12 }); };
+const baldosa = (t, techo = -33) => { t -= 0.01; s("sfx/fs-baldosa-raspa.wav", t - 0.22, 0, { techo: techo - 7, dur: 0.3, fin: 0.08 }); s("sfx/fs-ceramica-apoya.wav", t - 0.12, 0, { techo, pico: -9 }); s("sfx/bsb-ladrillo.wav", t - 0.02, 0, { techo: techo - 7, dur: 0.35, fin: 0.12 }); };
+// el ambiente del living: la calle lejos por la ventana, continuo aunque la música se corte
+const living = (a, b) => s("sfx/calle-tramo.wav", a, 0, { loop: true, dur: r2(b - a + 0.04), fi: 0.05, fin: 0.05, techo: -55, lp: 1000, sinDuck: true, sinHueco: true });
+living(0, T.p1g); living(T.p1m, T.p1c); living(T.p2, P1); living(P2, T.q2); living(T.q3, T.q3g); living(T.q3m, T.q3h); living(T.q4, T.c);
 // ---- parte 1 ----
 s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.p2r + 0.04), fin: 0.12, techo: -38 });   // baja en la pausa de "Es prima."
 paj(0.3, 2.4); galpon(T.p1g, T.p1m); paj(T.p1m + 0.2, T.p1c);
-voz("m1", T.m1); whoosh(T.p1g - 0.04, -47); voz("g2", T.g2); whoosh(T.p1m - 0.04, -47); voz("m3", T.m3);
+voz("m1", T.m1, NIV("m1")); whoosh(T.p1g - 0.04, -47); voz("g2", T.g2, NIV("g2")); whoosh(T.p1m - 0.04, -47); voz("m3", T.m3, NIV("m3"));
 whoosh(T.p1z - 0.06, -44); pop(T.rot1 + 0.02, -40); for (let k = 1; k < 4; k++) tic(T.rot1 + k * 0.16, -44);
-papel(T.vuelta - 0.02, -39, 0.4); birome(T.raya1, 0.14); birome(T.raya2, 0.14);
+papel(T.p1c - 0.02, -41, 0.35); birome(T.raya1, 0.14); birome(T.raya2, 0.14);
 // P2 · al otro día
 whoosh(T.p2 - 0.05, -46); paj(T.p2 + 0.1, T.p2z); s("sfx/k-cloth_1.wav", T.p2 + 0.15, 0, { techo: -46 });
 baldosa(T.clac, -34);
 whoosh(T.p2z - 0.04, -46); s("sfx/k-dos-tonos.wav", T.p2z + 0.3, 0, { techo: -42 });
-voz("g4", T.g4);
+voz("g4", T.g4, NIV("g4"));
 paj(T.p2r - 0.05, T.p2e, -44);   // la pausa: solo el pájaro
-voz("m5", T.m5, 1);
+voz("m5", T.m5, NIV("m5"));
 s("bgm/pizzicato.wav", T.p2e, 0, { desde: 2.0, dur: r2(T.p4m - T.p2e), fi: 0.12, fin: 0.03, techo: -39 });   // corta seca antes de "No lo muevas."
 whoosh(T.p2e - 0.04, -46); s("sfx/bsb-cajon-madera.wav", T.p2e + 0.02, 0, { techo: -46, dur: 0.35, fin: 0.12 });
-voz("g6", T.g6, 0.5);
+voz("g6", T.g6, NIV("g6"));
 // P3 · las botas
-whoosh(T.p3 - 0.04, -48); voz("p7", T.p7);
-whoosh(T.p3b - 0.04, -47); s("sfx/paso-0.wav", T.pisa1, 0, { techo: -35 }); s("sfx/paso-2.wav", T.pisa2, 0, { techo: -35 });
+whoosh(T.p3 - 0.04, -48); voz("p7", T.p7, NIV("p7"));
+whoosh(T.p3b - 0.04, -47); s("sfx/paso-2.wav", T.pisa2, 0, { techo: -35 });
 s("sfx/k-cloth_2.wav", T.p3k + 0.05, 0, { techo: -46 });
 // P4 · tres meses después
 s("sfx/whoosh.mp3", T.p4 - 0.12, 0, { techo: -40 });
-voz("t8", T.t8);
+voz("t8", T.t8, NIV("t8"));
 paj(T.p4p - 0.1, T.p4b, -45);
-voz("m9", T.m9, 1.5);
+voz("m9", T.m9, NIV("m9"));
 s("sfx/k-cloth_1.wav", T.sube - 0.04, 0, { techo: -42 }); s("sfx/k-creak.wav", T.sube + 0.05, 0, { techo: -46, dur: 0.4, fin: 0.1 }); s("sfx/paso-1.wav", T.baja + 0.12, 0, { techo: -35 });
 pop(T.rot4 + 0.02, -39); for (let k = 1; k < 3; k++) tic(T.rot4 + k * 0.18, -44);
 s("bgm/pizzicato.wav", T.p4q, 0, { desde: 5.0, dur: r2(P1 - T.p4q), fi: 0.1, fin: 0.1, techo: -42 });
@@ -315,26 +321,26 @@ s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 0.8, dur: r2(T.c - P2 +
 s("bgm/pizzicato-lleno.wav", T.c - 0.05, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.05), fi: 0.1, fin: 0.6, techo: -38 });
 // Q1 · la cinta, la calculadora, la partida, la compra
 paj(P2 + 0.2, T.q1i); s("sfx/bsb-cinta.wav", P2 - 0.05, 0, { techo: -42, dur: 0.5, fin: 0.15 });
-voz("p11", T.p11);
+voz("p11", T.p11, NIV("p11"));
 whoosh(T.q1i - 0.04, -46); tecla(T.tec1); tecla(T.tec2); pop(T.cortes, -43); tic(T.caj11, -40); tic(T.caj12, -40); tic(T.caj13, -39); ding(T.caj13 + 0.04, -39);
-voz("m12", T.m12); whoosh(T.q1p - 0.04, -48); voz("p13", T.p13);
+voz("m12", T.m12, NIV("m12")); whoosh(T.q1p - 0.04, -48); voz("p13", T.p13, NIV("p13"));
 s("sfx/bsb-cinta.wav", T.enrolla, 0, { techo: -41, dur: 0.6, fin: 0.15, vel: 1.3 });
 whoosh(T.q1j - 0.04, -46); pop(T.rotQ1, -42); toque(T.compra, -37); ding(T.reserva + 0.03, -38);
 // Q2 · el mostrador: el pedido, la pila, 21 → 8
 galpon(T.q2, T.q3); whoosh(T.q2 - 0.04, -47); s("sfx/ding.mp3", T.pedido, 0, { techo: -39, dur: 0.8, fin: 0.3 });
-s("sfx/bsb-cajon-madera.wav", T.palmea, 0, { techo: -40, dur: 0.35, fin: 0.12 }); voz("g14", T.g14);
+s("sfx/bsb-cajon-madera.wav", T.palmea, 0, { techo: -40, dur: 0.35, fin: 0.12 }); voz("g14", T.g14, NIV("g14"));
 whoosh(T.q2t - 0.04, -47); for (let k = 0; k < 5; k++) tic(T.baja8 - 0.24 + k * 0.06, -43); ding(T.baja8 + 0.05, -40);
 // Q3 · la última baldosa: clac, la maza
-whoosh(T.q3 - 0.05, -46); baldosa(T.clac2, -34); s("sfx/madera-golpe.wav", T.maza, 0, { techo: -39, dur: 0.3, fin: 0.1 });
-paj(T.q3 + 0.9, T.q3g); voz("m15", T.m15); galpon(T.q3g, T.q3m); whoosh(T.q3g - 0.04, -48); voz("g16", T.g16);
-whoosh(T.q3m - 0.04, -48); voz("m17", T.m17); galpon(T.q3h, T.q4); voz("g18", T.g18);
+whoosh(T.q3 - 0.05, -46); baldosa(T.clac2, -34); s("sfx/madera-golpe.wav", T.maza - 0.02, 0, { techo: -39, dur: 0.3, fin: 0.1 });
+paj(T.q3 + 0.9, T.q3g); voz("m15", T.m15, NIV("m15")); galpon(T.q3g, T.q3m); whoosh(T.q3g - 0.04, -48); voz("g16", T.g16, NIV("g16"));
+whoosh(T.q3m - 0.04, -48); voz("m17", T.m17, NIV("m17")); galpon(T.q3h, T.q4); voz("g18", T.g18, NIV("g18"));
 // Q4 · tres meses después
-s("sfx/whoosh.mp3", T.q4 - 0.12, 0, { techo: -41 }); voz("t8", T.t8b);
+s("sfx/whoosh.mp3", T.q4 - 0.12, 0, { techo: -41 }); voz("t8", T.t8b, NIV("t8"));
 s("sfx/k-cloth_2.wav", T.q4p + 0.02, 0, { techo: -43 }); s("sfx/sorbo.wav", T.q4p - 0.28, 0, { techo: -40, dur: 0.6, fin: 0.12 });
-voz("p19", T.p19, 0.5); whoosh(T.q4m - 0.04, -48); voz("m20", T.m20, 1);
+voz("p19", T.p19, NIV("p19")); whoosh(T.q4m - 0.04, -48); voz("m20", T.m20, NIV("m20"));
 whoosh(T.q4i - 0.04, -46); pop(T.rotQ4, -42); toque(T.compra2, -37); ding(T.reserva2 + 0.03, -38);
 // C
-galpon(T.c, DUR); whoosh(T.c - 0.06, -46); voz("g21", T.g21, -0.5); pop(T.palabra + 0.02, -40); pop(T.cierre + 0.05, -44);
+galpon(T.c, DUR); whoosh(T.c - 0.06, -46); voz("g21", T.g21, NIV("g21")); pop(T.palabra + 0.02, -40); pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja
 for (const t of [T.g2, T.m3, T.g4, T.m5, T.g6, T.p7, T.t8, T.t8 + CORTE.t8, T.m9, T.p11, T.m12, T.m12 + CORTE.m12, T.p13, T.g14, T.g14 + CORTE.g14, T.m15, T.g16, T.m17, T.g18, T.t8b, T.t8b + CORTE.t8, T.p19, T.m20]) pop(t - 0.04, -44);
 // duck de la cama (~-7 dB) mientras habla alguien

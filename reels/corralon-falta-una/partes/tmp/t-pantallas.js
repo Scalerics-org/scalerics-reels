@@ -13,21 +13,21 @@ const txt = (x, s, X, Y, w, px, color = "#0b1220", al = "left", max = 0) => { x.
 // 1 · la calculadora
 function dibujarCalc(x, W, H, { m2 = "", cortes = 0, cajas = 0 }) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); tienda(x, W);
-  baldosaDib(x, 40, 176, 250, "a"); txt(x, "Porcelanato", 326, 226, 900, 62); txt(x, "crema 60 × 60", 326, 300, 800, 54); txt(x, "$ 1.440 la caja", 326, 378, 700, 48, "#3a4256");
-  txt(x, "¿Cuántos m²?", 40, 512, 900, 62);
-  x.fillStyle = "#ffffff"; x.strokeStyle = "#0b1220"; x.lineWidth = 8; x.beginPath(); x.roundRect(40, 560, W - 80, 170, 26); x.fill(); x.stroke();
-  txt(x, m2 || "", 80, 650, 900, 130); x.font = F(900, 130); const wm = x.measureText(m2 || "").width; if (m2.length < 2) { x.fillStyle = "#3fa60a"; x.fillRect(90 + wm, 590, 8, 112); } txt(x, "m²", W - 80, 654, 800, 76, "#3a4256", "right");
-  if (cortes) { txt(x, "+10 % para cortes", 40, 800, 800, 45, "#16243d"); txt(x, "17,6 m²", W - 40, 800, 900, 58, "#2f7d08", "right"); }
-  x.fillStyle = cajas >= 13 ? "#5ce611" : "#d9d7c9"; x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(40, 870, W - 80, 370, 40); x.fill(); x.stroke();
-  if (cajas) { txt(x, String(cajas), W / 2, 1010, 900, 240, "#0b1220", "center"); txt(x, "cajas", W / 2, 1176, 900, 92, "#0b1220", "center"); } else txt(x, "cajas", W / 2, 1060, 900, 92, "#8a8a80", "center");
+  baldosaDib(x, 40, 170, 200, "a"); txt(x, "Porcelanato", 280, 206, 900, 60); txt(x, "crema 60 × 60", 280, 276, 800, 54); txt(x, "$ 1.440 la caja", 280, 344, 700, 48, "#3a4256");
+  txt(x, "¿Cuántos m²?", 40, 446, 900, 62);
+  x.fillStyle = "#ffffff"; x.strokeStyle = "#0b1220"; x.lineWidth = 8; x.beginPath(); x.roundRect(40, 490, W - 80, 160, 26); x.fill(); x.stroke();
+  txt(x, m2 || "", 80, 576, 900, 126); x.font = F(900, 130); const wm = x.measureText(m2 || "").width; if (m2.length < 2) { x.fillStyle = "#3fa60a"; x.fillRect(90 + wm, 516, 8, 108); } txt(x, "m²", W - 80, 580, 800, 76, "#3a4256", "right");
+  if (cortes) { x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(40, 680, W - 80, 168, 26); x.fill(); txt(x, "+10 % para cortes", W / 2, 728, 900, 62, "#5ce611", "center", W - 120); txt(x, "= 17,6 m²", W / 2, 802, 900, 66, "#efeee5", "center"); }
+  x.fillStyle = cajas >= 13 ? "#5ce611" : "#d9d7c9"; x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(40, 878, W - 80, 372, 40); x.fill(); x.stroke();
+  if (cajas) { txt(x, String(cajas), W / 2, 1010, 900, 240, "#0b1220", "center"); txt(x, "cajas", W / 2, 1176, 900, 92, "#0b1220", "center"); } else { txt(x, "11", W / 2, 1010, 900, 240, "#b4b2a3", "center"); txt(x, "cajas", W / 2, 1176, 900, 92, "#8a8a80", "center"); }
 }
 // 2 · la partida y la compra
 function dibujarPartida(x, W, H, { toca = 0, res = 0, coc = false }) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); tienda(x, W);
-  if (coc) { txt(x, "Cocina · 11 m²", 40, 208, 800, 60, "#16243d"); txt(x, "9 cajas", 40, 318, 900, 124); baldosaDib(x, W / 2 - 200, 410, 400, "b"); txt(x, "Partida 0512", W / 2, 890, 900, 84, "#0b1220", "center", W - 80); txt(x, "Todas del mismo tono", W / 2, 976, 800, 54, "#2f7d08", "center"); }
+  if (coc) { txt(x, "Cocina · 11 m²", 40, 204, 800, 60, "#16243d"); txt(x, "9 cajas", 40, 308, 900, 124); baldosaDib(x, W / 2 - 185, 392, 370, "b"); txt(x, "Porcelanato 60 × 60", W / 2, 816, 800, 54, "#3a4256", "center"); txt(x, "Partida 0512", W / 2, 892, 900, 84, "#0b1220", "center", W - 80); txt(x, "Todas del mismo tono", W / 2, 976, 800, 54, "#2f7d08", "center"); }
   else { baldosaDib(x, W / 2 - 230, 180, 460, "a"); txt(x, "Partida 0427", W / 2, 720, 900, 92, "#0b1220", "center", W - 80); txt(x, "Todas del mismo tono", W / 2, 812, 800, 56, "#2f7d08", "center");
     x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(40, 868, W - 80, 128, 30); x.fill(); txt(x, "Quedan 21 cajas", W / 2, 934, 900, 70, "#efeee5", "center"); }
-  const by = 1050; boton(x, 36, by, W - 72, 170, res ? "Reservadas" : coc ? "Comprar 9 · $ 12.960" : "Comprar 13 · $ 18.720", { px: res ? 78 : 54, ok: !!res, fondo: toca && !res ? "#3fa60a" : "#5ce611" });
+  const by = 1050; boton(x, 36, by, W - 72, 170, res ? "Compradas" : coc ? "Comprar 9 · $ 12.960" : "Comprar 13 · $ 18.720", { px: res ? 78 : 54, ok: !!res, fondo: toca && !res ? "#3fa60a" : "#5ce611" });
   if (toca > 0 && toca < 1) { x.strokeStyle = `rgba(11,18,32,${1 - toca})`; x.lineWidth = 10; x.beginPath(); x.arc(W - 110, by + 130, 30 + 90 * toca, 0, 7); x.stroke(); }
 }
 // 3 · la tablet: el pedido web
@@ -83,9 +83,9 @@ const GL = {
   p11: crearGlobo(["Cuatro", "[por cuatro.]"], 78), m12a: crearGlobo(["¿[Trece] cajas?"], 82), m12: crearGlobo(["¿Trece cajas? A mí", "me daban [doce.]"], 68), p13: crearGlobo(["Te faltan", "los [cortes.]"], 82),
   g14a: crearGlobo(["Trece."], 90), g14: crearGlobo(["Trece. Todas", "[hermanas.]"], 80), m15: crearGlobo(["Gustavo, me [sobraron tres.]"], 58), g16: crearGlobo(["¿Tres [cajas?]"], 86), m17: crearGlobo(["Tres [baldosas.]"], 80), g18: crearGlobo(["Guardalas", "de [repuesto.]"], 80),
   p19: crearGlobo(["[Sentado.]"], 100), m20: crearGlobo(["Ahora voy por", "la [cocina.]"], 78),
-  rot1: crearRotulo([["12 cajas = 48 baldosas", "#0b1220", 62], ["El piso lleva 49", "#ffffff", 84]], 62, ROJO),
-  rot4: crearRotulo([["Caja sin cobrar: $ 1.440", "#0b1220", 56], ["El piso de la cocina, a otro:", "#0b1220", 56], ["$ 12.960", "#ffffff", 104]], 56, ROJO),
-  rotQ1: crearRotulo([["Las cajas [justas],", null, 62], ["de la misma partida", null, 62]], 62),
+  rot1: crearRotulo([["12 cajas = 48 baldosas", "#ffffff", 62], ["El piso lleva 49", "#ffffff", 84]], 62, ROJO),
+  rot4: crearRotulo([["La cocina se la", "#ffffff", 68], ["compró a otro:", "#ffffff", 68], ["$ 12.960", "#ffffff", 128]], 60, ROJO),
+  rotQ1: crearRotulo([["Con los [cortes] incluidos,", null, 60], ["de la misma partida", null, 60]], 60),
   rotQ4: crearRotulo([["El piso de la cocina,", null, 60], ["también acá: [$ 12.960]", null, 62]], 60),
 };
 const GUIA = crearGuia();

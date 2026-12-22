@@ -47,7 +47,7 @@ los corralones en general.
   13 × $ 1.440 = **$ 18.720**.
 - **Stock de la partida 0427:** 21 − 13 = **8**.
 - **La cocina:** 11 m² × 1,10 = 12,1 ÷ 1,44 = 8,4 → **9 cajas** × $ 1.440 = **$ 12.960** (partida 0512, quedan 30).
-- **Lo que pierde Gustavo en la parte 1:** la caja de otro tono que no cobra, $ 1.440, y el piso de la cocina que
+- **Lo que pierde Gustavo en la parte 1** (en pantalla va solo la cocina)**:** la caja de otro tono que no cobra, $ 1.440, y el piso de la cocina que
   Mónica le compra a otro, $ 12.960. (Suman $ 14.400; el total no va en pantalla.)
 - Pedido web 1.208, fechas, partidas y "Materiales Gustavo": inventados.
 

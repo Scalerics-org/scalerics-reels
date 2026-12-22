@@ -1,5 +1,12 @@
 # corralon-falta-una · plan · FERRETERÍAS Y CORRALONES, dolor + solución (3D real), ~48,1 s estimados
 
+> **Lo que quedó (r2, 22-12), manda sobre el resto del plan:** 51,4 s · parte 1 21,8 · cartel 2,4 · parte 2 + cierre 27,2 s (53 %).
+> La prima es beige rosado `#d0bba6` con brillo de porcelanato (no tostado) y las cajas, azul grisáceo `#6f86ab`. Pepe usa las botas de los
+> insertos en P3k y P4 y tapa la baldosa entera: se ve recién a los 19,8. P4 y Q4 comparten un encuadre propio (Tito y Pepe / el
+> lugar vacío), distinto del cuadro 0. Chip de Q1 "Antes de comprar.". Botón "Comprar" → "Compradas ✓". Rótulo de Q1 "Con los cortes
+> incluidos, de la misma partida". Rótulo rojo: solo "La cocina se la compró a otro: $ 12.960". El cartón entra ya escrito. Q2 sin tablet
+> en cuadro (va en el inserto). El pizarrón, sin precios.
+
 **De qué trata.** Viernes 16:00, el living nuevo de Mónica: 48 baldosas puestas y un hueco. **"Gustavo, me falta una."** /
 **"¿Una caja?"** / **"Una baldosa."** La cuenta se había hecho en un cartón (16 m² ÷ 1,44 = 12 cajas, "JUSTO"), sin los
 cortes. Al otro día Gustavo trae una del mismo modelo: **"Es la misma."** / pausa / **"Es prima."** / **"De esa partida no
@@ -51,7 +58,7 @@ guía, chips, tarjetas y los scripts de partes. Es más corto que copiar de `fer
 | **Botas de Pepe** (inserto) | par de botas marrones con pantalón navy hasta la rodilla, set aparte del personaje | tapan la baldosa entera (60 × 60): botas grandes y pies separados; que el borde tostado no asome hasta que levanta el pie |
 | **Muebles** (P4, Q4) | sillón, puf, planta grande, lámpara de pie, cuadro abstracto navy y verde, bandeja de bizcochos de Tito | solo contra las paredes: el piso queda despejado |
 
-**Los dos tonos (lo más importante del reel).** Partida 0427: crema `#efeee5`. Partida 0512: tostado `#c9ad8c`, mismo dibujo
+**Los dos tonos (lo más importante del reel).** Partida 0427: crema `#efeee5`. Partida 0512: beige rosado `#d0bba6`, mismo dibujo
 y brillo. Se tiene que ver **en miniatura** (cuadro reducido a 270 px de ancho) en el cenital, en el plano de los tres y en el
 pie que se levanta. Si con la luz de tarde se acercan, oscurecer la prima. No usar rojo.
 
@@ -94,7 +101,7 @@ Confirmadas contra los planes de corralon-camion y corralon-cuenta: Gustavo **Al
 | "¿Y Pepe?" / "No lo muevas." | "¿Y Pepe?" (mismo audio) / "Sentado." |
 | el cartón: "12 CAJAS · JUSTO" | la calculadora: "13 cajas"; el cartón, de posavasos del mate |
 | la partida 0512 arruina el piso | la 0512, entera, es el piso de la cocina |
-| "El piso de la cocina, a otro: $ 12.960" (rojo apagado) | "El piso de la cocina, también acá: $ 12.960" (verde) |
+| "La cocina se la compró a otro: $ 12.960" (rojo apagado) | "El piso de la cocina, también acá: $ 12.960" (verde) |
 
 ## Personajes y poses
 - **Mónica:** campera crema abierta sobre navy. Ojo: crema sobre piso crema; que la recorte la pared navy claro. Siempre de
@@ -124,9 +131,9 @@ Confirmadas contra los planes de corralon-camion y corralon-cuenta: Gustavo **Al
 1. **Calculadora:** cabecera navy "Materiales Gustavo" · foto grande de la baldosa crema · "Porcelanato crema 60 × 60" ·
    "¿Cuántos m²?" con el campo grande "16" · "+10 % para cortes: 17,6 m²" · caja verde, enorme (≥ 120 px): "13 cajas".
 2. **Partida y compra:** muestra crema grande + "Partida 0427" (≥ 70 px) · "Todas del mismo tono" · "Quedan 21 cajas" ·
-   botón verde "Comprar 13 · $ 18.720" → "Reservadas ✓". El dedo toca el borde del botón, sin tapar el texto.
+   botón verde "Comprar 13 · $ 18.720" → "Compradas ✓". El dedo toca el borde del botón, sin tapar el texto.
 3. **Tablet:** "Pedido web 1.208" · "Mónica · 13 cajas" · "Partida 0427 ✓" · "Quedan 21" → "Quedan 8".
-4. **Cocina:** "Cocina · 11 m²" · "9 cajas" · muestra tostada "Partida 0512" · "$ 12.960" → "Reservadas ✓".
+4. **Cocina:** "Cocina · 11 m²" · "9 cajas" · muestra tostada "Partida 0512" · "$ 12.960" → "Compradas ✓".
 Pocos renglones y grandes, sin mitades vacías. Sin íconos ni colores de marcas de tiendas o chat.
 
 ## Fondo y paleta

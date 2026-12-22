@@ -20,7 +20,7 @@ v ${M1:-01-monica-b}   m1  1.0                          # Mónica "Gustavo, me f
 v ${G2:-02-gustavo-a}  g2  1.0                          # Gustavo "¿Una caja?" (la b: "una casa")
 v ${M3:-03-monica-a}   m3  1.0                          # "Una baldosa."
 v ${G4:-04-gustavo-a}  g4  1.0                          # "Es la misma."
-v ${M5:-05-monica-a}   m5  1.0                          # "Es prima." (la b: "Spring")
+v ${M5:-05b-monica-c}  m5  1.0  0.575:0.935:0.07       # "Es… prima." (r1: retoma con la s marcada, -17 dB sobre 3,5 kHz; la a no tiene s)
 v ${G6:-06-gustavo-b}  g6  1.0                          # "De esa partida no queda." (la a sin "De")
 v ${P7:-07-pepe-a}     p7  1.0                          # "¿Y si me paro acá?"
 v ${T8:-08-tito-b}     t8  1.0  1.473:1.880:0.32        # "Quedó divino el piso. ¿Y Pepe?" (P4 y Q4)
