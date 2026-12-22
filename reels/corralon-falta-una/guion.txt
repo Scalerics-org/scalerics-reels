@@ -1,0 +1,52 @@
+[lo que dice y muestra el reel (borrador del guionista, 22-12) · sin narrador Orus: el chiste va en burbujas ("Me falta una." / "¿Una caja?" / "Una baldosa.", "Es la misma." / "Es prima.", "¿Y si me paro acá?", "¿Y Pepe?" / "No lo muevas."), el hueco en el piso y Pepe parado arriba de la baldosa; la solución va en la interfaz recreada (la calculadora de la tienda online: 16 m² + 10 % para cortes = 13 cajas; las que quedan de la misma partida; el pedido en la tablet de Gustavo; el piso de la cocina) · voces por archivo en partes/*.txt (tono en partes/lineas.tsv) · duración 51,5 s · parte 1 0-21,7 · cartel 21,7-24,1 · parte 2 24,1-48,3 · cierre 48,3-51,5 · parte 2 + cierre = 27,2 s, 53 % · los segundos son los reales de assets/tiempos3d.js (r2)]
+[parte 1 · el problema · el living de la casa nueva de Mónica]
+[0-6,1 · P1 · cuadro 0: "CORRALONES" gigante arriba (hasta 1,6 s) y el chip "Viernes, 16:00." · cámara alta de 3/4: el piso crema de porcelanato llena la mitad de abajo, impecable, con UN hueco cuadrado de contrapiso adelante y al medio · Pepe sentado en un balde dado vuelta al lado del hueco, la maza de goma en la mano, mirándolo · Mónica de pie del otro lado, de 3/4 a cámara, el celular en altavoz a la altura del pecho · push-in al hueco]
+MÓNICA (0,12): Gustavo, me falta una.
+[contraplano: el mostrador de Materiales Gustavo · Gustavo de frente con el tubo del teléfono en la oreja, ya mirando la pila de cajas]
+GUSTAVO (1,82): ¿Una caja?
+[vuelta al living · Mónica mira el hueco]
+MÓNICA (2,84): Una baldosa.
+[3,9 · inserto cenital: las baldosas y el hueco al centro (≥ 45 % del ancho) · rótulo rojo apagado "12 cajas = 48 baldosas" / "El piso lleva 49"]
+[5,0 · inserto: el cartón de la cuenta, ya escrito: "LIVING MÓNICA · 16 m² ÷ 1,44 = 12 CAJAS" y abajo "JUSTO"; Gustavo lo subraya dos veces con el lápiz, la mano siempre por debajo]
+[6,1-12,7 · P2 · chip "Al otro día." · el living · Gustavo de pie, de 3/4, con una caja abierta; Pepe apoya la baldosa en el hueco: clac · inserto cenital: entró justa y es de otro tono: un beige rosado, sola en el medio del piso crema]
+GUSTAVO (7,75): Es la misma.
+[pausa de 0,7 s · los tres mirando para abajo · la música baja · nadie se mueve]
+MÓNICA (9,30): Es prima.
+[inserto: las dos etiquetas de caja, lado a lado: "PARTIDA 0427" (la del piso) / "PARTIDA 0512" (la nueva)]
+GUSTAVO (10,75): De esa partida no queda.
+[12,7-15,5 · P3 · remate · plano medio de Pepe, se le ilumina la cara]
+PEPE (12,85): ¿Y si me paro acá?
+[inserto a ras del piso: una bota ya apoyada y la otra que se planta: tapan la baldosa entera · plano de los tres: Pepe parado con los brazos al costado; Mónica y Gustavo ladean la cabeza y asienten, serios]
+[15,5-21,8 · P4 · remate del remate · chip "Tres meses después." · plano de dos, el living amueblado (Mónica no está en este plano) · Pepe parado en el MISMO lugar, con el casco puesto y el mate en la mano · entra Tito con una bandeja de bizcochos]
+TITO (15,54): Quedó divino el piso. ¿Y Pepe?
+[pausa de 0,5 s · Tito mira a Pepe; Pepe saluda con la cabeza, feliz]
+MÓNICA (18,74): No lo muevas.
+[19,7 · inserto a ras del piso: Pepe levanta una bota y se ve la baldosa del otro tono; la vuelve a apoyar enseguida · recién acá se ve la prima · rótulo rojo apagado con guía a la baldosa (2,0 s): "La cocina se la compró a otro: $ 12.960" · stinger 21,7]
+NARRADOR (21,74): Una tienda online más tarde.
+[cartel · 21,8-24,2 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una tienda" / "online" / "más tarde…" (nunca "Scalerics") · toma reusada de reels/tienda-paysandu]
+[parte 2 · la solución · el mismo living, antes de comprar]
+[24,2-32,2 · Q1 · chip "Antes de comprar." · el living vacío, en contrapiso · Pepe de 3/4 con la cinta métrica estirada de pared a pared; Mónica con el celular]
+PEPE (24,25): Cuatro por cuatro.
+[inserto del celular (≥ 60 %): "Materiales Gustavo · Porcelanato crema 60 × 60" · "¿Cuántos m²?" → Mónica escribe "16" · "+10 % para cortes" → "17,6 m²" · cuenta 11 → 12 → "13 cajas" en verde, 1,3 s a la vista: "¿Trece cajas?" arranca sobre el inserto]
+MÓNICA (26,39): ¿Trece cajas? A mí me daban doce.
+[Pepe suelta la cinta, que se enrolla sola]
+PEPE (28,98): Te faltan los cortes.
+[30,2-32,2 · inserto del celular: "Partida 0427 · todas del mismo tono" · "Quedan 21 cajas" · botón "Comprar 13 · $ 18.720" → toca → "Compradas ✓" · rótulo verde "Con los cortes incluidos, de la misma partida"]
+[32,2-35,2 · Q2 · el mostrador · ding · Gustavo palmea la pila de 13 cajas, todas con la etiqueta "0427" a la vista]
+GUSTAVO (32,26): Trece. Todas hermanas.
+[inserto de la tablet (0,8 s): "Pedido web 1.208 · Mónica · 13 cajas · Partida 0427 ✓" · "Partida 0427 · Quedan 21" → "Quedan 8"]
+[35,2-41,6 · Q3 · callback · chip "Viernes, 16:00." · el mismo plano del cuadro 0, con el hueco · Pepe apoya la última baldosa: clac, un golpe de maza, piso entero, un solo color · tres baldosas de repuesto paradas contra la pared]
+MÓNICA (35,89): Gustavo, me sobraron tres.
+[Gustavo con el tubo, como en P1, el mate apoyado arriba del cartón de la cuenta, que quedó de posavasos]
+GUSTAVO (37,94): ¿Tres cajas?
+MÓNICA (38,93): Tres baldosas.
+GUSTAVO (40,30): Guardalas de repuesto.
+[41,6-48,3 · Q4 · chip "Tres meses después." · el mismo encuadre de P4 · Tito con los bizcochos (el mismo audio) mira el lugar donde estaba parado Pepe: no hay nadie, el piso parejo]
+TITO (41,69): Quedó divino el piso. ¿Y Pepe?
+[pausa de 0,3 s · corte al sillón: Pepe hundido, los pies en el puf, el mate en la mano, el casco colgado del respaldo]
+PEPE (44,59): Sentado.
+[Mónica, en el brazo del sillón, con el celular]
+MÓNICA (45,61): Ahora voy por la cocina.
+[46,9 · inserto del celular: "Porcelanato 60 × 60 · Cocina · 11 m² → 9 cajas · Partida 0512 · $ 12.960" → "Compradas ✓" · rótulo verde "El piso de la cocina, también acá: $ 12.960"]
+[cierre · 48,3-51,4 · Gustavo a cámara atrás del mostrador, la pila de cajas al costado · tarjeta "Comentá" / "CAJAS" (en el recuadro verde) / "y te mando cómo funciona para tu corralón" · línea chica (≥ 2 s) "Tienda online con calculadora de materiales" / "scalerics.com" en verde]
+GUSTAVO (48,38): Comentá CAJAS y te mando cómo funciona para tu corralón.
