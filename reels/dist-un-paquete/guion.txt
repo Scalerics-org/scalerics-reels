@@ -1,0 +1,50 @@
+[lo que dice y muestra el reel (borrador del guionista, 22-12) · sin narrador Orus: el chiste va en burbujas ("Vendemos por mayor, señora." / "Soy mayor. Tengo setenta y cuatro."; "¿Y medio paquete?"; "Nada. Estábamos con la señora."; "Yo quería moñitas."); la solución va en la interfaz recreada (el chat con el agente de IA, la ficha del comercio nuevo en el celular de Nico, el panel "Consultas de hoy") · voces por archivo en partes/*.txt (tonos en partes/lineas.tsv) · TIEMPOS ESTIMADOS: 48,5 s · parte 1 0-20,8 · cartel 20,8-22,5 · parte 2 22,5-45,2 · cierre 45,2-48,5 · parte 2 + cierre 53,6 %]
+[parte 1 · el problema · Distribuidora Rubén, un martes de mañana]
+[0-6,6 · P1 · cuadro 0: pantalla partida, "DISTRIBUIDORAS" gigante sobre la costura (hasta 1,5 s) y el chip "Martes, 10:02." · arriba Chela, el celular cerca de la boca, contra una chapa navy · abajo Rubén con el mate y el celular, Nico al lado · Chela ya está hablando]
+CHELA (audio de WhatsApp): Querido, ¿me vendés un paquete de fideos?
+[abajo, push-in a Rubén]
+RUBEN: Vendemos por mayor, señora.
+[arriba, push-in a Chela, orgullosa]
+CHELA (audio de WhatsApp): Soy mayor. Tengo setenta y cuatro.
+[6,6-10,2 · P2 · plano a dos de Rubén y Nico (a Nico se le escapa la risa) · Rubén señala con el mate un fardo de fideos arriba del escritorio]
+RUBEN: Por fardo. Vienen veinte.
+[Chela lo piensa (0,3 s)]
+CHELA (audio de WhatsApp): ¿Y medio paquete?
+[inserto del celular (0,9 s): los chats caen: "¿Me vendés un aceite?" · "¿Una harina?" · **"Sergio: Tengo 4 cantinas. ¿Venden por mayor?" · 10:05** · "¿Y medio paquete?" · "Sin contestar 23"]
+[10,2-16,8 · P3 · chip "11:30." · Nico con el celular, despacio]
+NICO: Jefe, este quería por mayor.
+[Rubén se ilumina]
+RUBEN: ¡Por fin! ¿Qué le dijiste?
+[pausa de 0,6 s · la música se corta seca · Nico mira el celular, mira a Rubén]
+NICO: Nada. Estábamos con la señora.
+[inserto (1,0 s): "10:05 · Tengo 4 cantinas. ¿Venden por mayor?" / "11:20 · Ya conseguí. Gracias igual." · rótulo rojo apagado: "4 cantinas · $ 96.000 por mes · le compró a otro" · encima, tres golpecitos en la chapa]
+[16,8-20,8 · P4 · el depósito, desde adentro · Nico levanta la persiana del portón: del otro lado está Chela, con la bolsa de los mandados y el celular en la mano · la chapa de atrás suyo era esta]
+CHELA: ¿Y mi paquete?
+[Rubén, resignado, saca un paquete de tallarines del fardo abierto y se lo da · Chela lo mira de cerca]
+CHELA: Ah, no. Yo quería moñitas.
+[Chela se lo devuelve · Rubén a cámara con el paquete en la mano (0,4 s) · rótulo rojo apagado: "Vendido hoy: $ 0" · stinger]
+NARRADOR: Un agente de IA más tarde.
+[cartel · 20,8-22,5 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un agente de IA" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · el mismo martes]
+[22,5-29,9 · Q1 · callback · chip "Martes, 10:02." · la misma pantalla partida y el mismo audio · abajo, el celular está solo en su atril y Rubén ceba mate con las dos manos]
+CHELA (audio de WhatsApp): Querido, ¿me vendés un paquete de fideos?
+[inserto del celular de Chela ≥ 60 % (1,2 s) · agente de IA: "¡Hola! Acá vendemos por mayor, por fardo cerrado. ¿En qué zona estás? Te digo dónde comprar uno." · 10:02]
+[el mismo audio · Chela toca "Ubicación" y cae la tarjeta "Mi ubicación" (el pin está en la puerta de la distribuidora)]
+CHELA (audio de WhatsApp): Soy mayor. Tengo setenta y cuatro.
+[inserto (1,6 s) · agente de IA: "¡Muy bien llevados! Por paquete los vende Súper Héctor, a 3 cuadras." · tarjeta con el mapa y "Cómo llegar" · Chela sonríe y sale caminando]
+[29,9-37,9 · Q2 · chip "10:05." · inserto (2,2 s) del chat de Sergio: "Tengo 4 cantinas. ¿Venden por mayor?" / agente de IA: "¡Sí! ¿Nombre, zona y qué llevás?" / "Sergio, La Blanqueada. Fideos, arroz y aceite." / "Catálogo ✓ · Te llama Nico." · la ficha vuela al celular de Nico: "COMERCIO NUEVO · Sergio · 4 cantinas · La Blanqueada · Fideos, arroz y aceite · [Llamar]" · Nico toca Llamar, altavoz]
+NICO: Sergio, soy Nico. Fideos, arroz y aceite, cuatro cantinas.
+SERGIO (altavoz): Eso. Por mayor.
+[pausa de 0,5 s · Rubén baja el mate, cierra los ojos]
+RUBEN: Que lo diga otra vez.
+[rótulo verde: "Sergio · 4 cantinas · primer pedido $ 96.000 ✓"]
+[37,9-40,0 · Q3 · el monitor, push-in: "Consultas de hoy · 23" · "Querían uno solo: 19 → a un comercio cercano ✓" · "Comercios nuevos: 3 → a Nico ✓" · "Para vos, Rubén: 1" · "Sin contestar: 0"]
+[40,0-45,2 · Q4 · chip "10:20." · la vereda del Súper Héctor · Chela con un paquete de moñitas en la mano; Héctor en la puerta con el celular · el mismo audio, ahora en persona]
+CHELA: ¿Y medio paquete?
+[Héctor se tapa la boca con la mano y habla bajito al celular · corte: Rubén en la oficina]
+HECTOR (por teléfono): Rubén, ¿me la mandaste vos?
+[pausa de 0,4 s · Rubén, el mate, media sonrisa]
+RUBEN: De nada.
+[Chela se va contenta con el paquete entero de moñitas en la bolsa; Héctor la saluda y se ríe · rótulo verde: "Súper Héctor repone: 10 fardos de moñitas ✓"]
+[cierre · 45,2-48,5 · Rubén a cámara en el depósito, el pallet "SERGIO · 4 CANTINAS" atrás · tarjeta "Comentá" / "MAYOR" (recuadro verde) / "y te mando cómo funciona para tu distribuidora" desde "Comentá" · el último 1,5 s, abajo: "Un agente de IA que atiende tu WhatsApp" / "scalerics.com" en verde]
+RUBEN: Comentá MAYOR y te mando cómo funciona para tu distribuidora.
