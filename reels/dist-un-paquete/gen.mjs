@@ -281,14 +281,15 @@ voz("r2", T.r2, -1); toque(fin("r2") + 0.02, -44);
 voz("c3", T.c3, 0, aud); toque(fin("c3") - 0.02, -44);
 whoosh(T.p2 - 0.03, -46); tela(T.r4 + 0.05, -46); voz("r4", T.r4, 1); golpecito(T.r4 + 0.35, -43);
 whoosh(T.p2c - 0.03, -47); calle(T.p2c, T.p2i, -47); voz("c5", T.c5, 0, aud);
-whoosh(T.p2i - 0.03, -46); caida(T.p2i + 0.02, 0.9); s("sfx/notification.mp3", T.sergio, 0, { techo: -36, dur: 0.35, fin: 0.12 }); caida(T.medio, 1.15); caida(T.medio + 0.12, 1.3, -45);
+whoosh(T.p2i - 0.03, -46); caida(T.p2i + 0.02, 0.9); s("sfx/notification.mp3", T.sergio, 0, { techo: -36, dur: 0.35, fin: 0.12 }); vibra(T.sergio, -42, 0.3); caida(T.medio, 1.15); caida(T.medio + 0.12, 1.3, -45);
 whoosh(T.p3 - 0.03, -45); s("sfx/k-tick-1.wav", T.p3 + 0.03, 0, { techo: -44, vel: 0.9 }); toque(T.p3 + 0.06, -46);
 voz("n6", T.n6, 2); whoosh(T.p3r - 0.03, -48); voz("r7", T.r7, -1);
 whoosh(T.p3n - 0.03, -50); voz("n8", T.n8, 1);
 whoosh(T.p3i - 0.03, -47); s("sfx/ding.mp3", T.gracias, 0, { techo: -43, vel: 0.8 }); pop(T.rotOtro + 0.02, -43);
 s("sfx/fs-nudillos-metal.wav", T.nud, 0, { techo: -38, pico: -8, extra: 6 });
 // P4: la persiana, Chela, el paquete
-s("sfx/bsb-cortina.wav", T.sube, 0, { techo: -38, pico: -8, extra: 5, dur: 0.85, fin: 0.12 }); s("sfx/k-metal-pesado-0.wav", T.tope - 0.02, 0, { techo: -38, pico: -8, extra: 3.5 });
+// (r2) el rodar en dos trozos, cada uno arranca con el movimiento (el archivo trae 0,4 s casi mudos)
+s("sfx/bsb-cortina.wav", T.sube, 0, { desde: 0.65, techo: -38, pico: -8, extra: 7, dur: 0.17, fi: 0.01, fin: 0.05 }); s("sfx/bsb-cortina.wav", T.sube + 0.27, 0, { desde: 1.0, techo: -38, pico: -8, extra: 7, dur: 0.45, fi: 0.02, fin: 0.08 }); s("sfx/k-metal-pesado-0.wav", T.tope - 0.02, 0, { techo: -38, pico: -8, extra: 2.5 });
 calle(T.sube + 0.2, P1, -45);
 whoosh(T.p4x - 0.03, -48); voz("c9", T.c9, 0); whoosh(T.p4b - 0.03, -47); s("sfx/k-bolsa-0.wav", T.p4b + 0.05, 0, { techo: -39 });
 whoosh(T.p4i - 0.03, -48); s("sfx/k-plastico.wav", T.p4i + 0.05, 0, { techo: -40, dur: 0.5, fin: 0.1 });

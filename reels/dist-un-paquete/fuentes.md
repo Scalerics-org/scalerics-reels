@@ -41,7 +41,7 @@ dice ningún mínimo en pesos: el agente dice "por mayor, por fardo cerrado". En
 ## Lo que se dice del producto
 El agente de IA atiende el WhatsApp de la distribuidora con los datos que carga la distribuidora: contesta al instante que se
 vende por mayor y cómo; con la zona de la persona, dice qué comercio cercano, cliente de la distribuidora, tiene ese producto;
-al comercio nuevo le pide nombre, rubro, zona y qué lleva, le manda el catálogo y se lo pasa al vendedor; al dueño le pasa lo
+al comercio nuevo le pide nombre y qué lleva, le manda el catálogo y se lo pasa al vendedor; al dueño le pasa lo
 que es para él. **No se promete** que apruebe crédito, que ponga o negocie precios, que garantice el stock del comercio al que
 manda, que cierre la venta solo (la cierra Nico) ni resultados fuera del caso. Nunca "bot" ni "chatbot".
 

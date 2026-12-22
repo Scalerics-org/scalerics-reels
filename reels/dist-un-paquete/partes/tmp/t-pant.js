@@ -10,7 +10,7 @@ function crearCel(tex, funda, W = CEL.W, H = CEL.H) {
   g.add(caja(0.03, 0.03, 0.004, M.navy, -W * 0.28, H * 0.36, -0.008, 0.006)); g.userData = { W, H }; return sombras(g);
 }
 const pantR = lienzo(CW, CH, () => {}), pantC = lienzo(CW, CH, () => {}), pantN = lienzo(CW, CH, () => {}), pantH = lienzo(CW, CH, () => {});
-const celR = crearCel(pantR, C.navy3), celC = crearCel(pantC, C.g), celN = crearCel(pantN, C.cr), celH = crearCel(pantH, C.navy); scene.add(celR, celC, celN, celH);
+const celR = crearCel(pantR, C.cr), celC = crearCel(pantC, C.g), celN = crearCel(pantN, C.cr), celH = crearCel(pantH, C.navy); scene.add(celR, celC, celN, celH);
 const partir = (x, txt, ancho) => { const L = []; let l = ""; for (const w of txt.split(" ")) { const p = l ? l + " " + w : w; if (x.measureText(p).width > ancho && l) { L.push(l); l = w; } else l = p; } if (l) L.push(l); return L; };
 const cabecera = (x, w, a, b, colB = "#5ce611") => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 158); x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; ajustar(x, a, 900, 62, w - 70); x.fillText(a, 34, b ? 58 : 82); if (b) { x.fillStyle = colB; ajustar(x, b, 800, 48, w - 70); x.fillText(b, 34, 120); } };
 // una burbuja del chat; devuelve la y de abajo. lado "I" (la que llega, blanca) o "D" (la propia, navy)
