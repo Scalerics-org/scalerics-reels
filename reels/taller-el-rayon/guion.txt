@@ -1,4 +1,4 @@
-[lo que dice y muestra el reel (borrador del guionista, 22-12) · sin narrador Orus salvo la toma del cartel: el chiste va en burbujas ("Este rayón no estaba." / "¿Y quién lo dice?", la nafta, los lentes que Walter tiene en la cabeza desde el cuadro 0, "Lo pago yo.", "Walter… los tenés puestos.", la llave que raya la puerta y "Jefe… ese no estaba."); la solución va en la interfaz recreada (la orden de recepción 1.671 con las fotos marcadas, km, nafta y lo que queda adentro; el WhatsApp a Walter con [Confirmo]; el panel "Recepciones de hoy"; la comparación entrada / salida) · voces por archivo en partes/*.txt (voz y tono en la tabla de plan.md) · DURACIÓN ESTIMADA: ~50,8 s · parte 1 0-22,0 · cartel 22,0-24,4 · parte 2 24,4-47,6 · cierre 47,6-50,8 · parte 2 + cierre 52,0 % (56,7 % con el cartel)]
+[lo que dice y muestra el reel (borrador del guionista, 22-12) · sin narrador Orus salvo la toma del cartel: el chiste va en burbujas ("Este rayón no estaba." / "¿Y quién lo dice?", la nafta, los lentes que Walter tiene en la cabeza desde el cuadro 0, "Lo pago yo.", "Walter… los tenés puestos.", la llave que raya la puerta y "Jefe… ese no estaba."); la solución va en la interfaz recreada (la orden de recepción 1.671 con las fotos marcadas, km, nafta y lo que queda adentro; el WhatsApp a Walter con [Confirmo]; el panel "Recepciones de hoy"; la comparación entrada / salida) · voces por archivo en partes/*.txt (voz y tono en la tabla de plan.md) · DURACIÓN REAL (r2): 53,3 s · parte 1 0-23,2 · cartel 23,2-26,18 · parte 2 26,18-50,32 · cierre 50,32-53,3 · parte 2 + cierre 51 % (los tiempos entre corchetes de abajo son los estimados del borrador; los reales en NOTAS-constructor.md)]
 [parte 1 · el problema · "Mecánica Óscar" · la entrega · el hatchback blanco de Walter (SBC 4127) recién salido del service, lavado, en el portón]
 [0-6,6 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y el chip "Viernes, 18:10." · Walter agachado junto a la puerta trasera izquierda con el dedo sobre un rayón, los lentes de sol apoyados en la cabeza (sin subrayar) · Óscar de pie con la llave · Maxi al fondo · Walter ya está hablando · push-in corto al rayón]
 WALTER: Óscar. Este rayón no estaba.
@@ -9,10 +9,8 @@ WALTER: ¿Y quién lo dice?
 [pausa de 0,6 s · Óscar mira a Maxi, Maxi se encoge de hombros · inserto (1,0 s) de la hoja de ingreso en la tabla del banco: "SBC 4127 · Walter · service" y nada más, un círculo de mate encima]
 [6,6-12,6 · P2 · la regla de tres · Walter se sienta al volante con la puerta abierta · inserto del tablero: la aguja en la E, la luz de reserva naranja]
 WALTER: ¡Y lo dejé con medio tanque!
-[contraplano de Óscar, afuera]
+[inserto del tablero: la aguja en la E, el surtidor naranja prendido · Óscar en off]
 ÓSCAR: Entró en reserva.
-[el mismo audio]
-WALTER: ¿Y quién lo dice?
 [Walter abre la guantera · inserto: un cargador y unos papeles, sin lentes · plano medio de Walter revolviendo, los lentes en su cabeza bien a la vista]
 WALTER: Y en la guantera dejé unos lentes.
 [12,6-22,0 · P3 · remate · plano a dos en el portón · Óscar suspira, la mano al bolsillo]
@@ -39,7 +37,7 @@ MAXI: Reserva. Foto.
 [31,2-35,2 · Q2 · chip "8:41." · Walter en la vereda camino al trabajo, el celular vibra · inserto del celular ≥ 60 % (2,2 s): chat genérico de "Mecánica Óscar" (sin logo ni verde de WhatsApp): "Hola Walter. Así recibimos tu auto:" · 4 miniaturas · "Rayón puerta trasera izq. (marcado)" · "128.450 km · Nafta: reserva" · "Adentro: cargador, paraguas" · [Confirmo] [Hay algo distinto] · toca Confirmo → "Confirmado ✓ · 8:41"]
 WALTER: Confirmo.
 [la tablet del taller: "Confirmado por Walter · lun 8:41 ✓" (ding)]
-[35,2-37,6 · Q3 · la tablet del atril, push-in al panel "Recepciones de hoy": "SBC 4127 · Walter · 6 fotos · Confirmado 8:41 ✓" · "SAF 2290 · Graciela · 6 fotos · Confirmado 9:05 ✓" · "SDA 6182 · Daniel · 6 fotos · Esperando confirmación" → "Confirmado 9:20 ✓" · rótulo verde "Cada auto, como entró, confirmado por su dueño"]
+[35,2-37,6 · Q3 · la tablet del atril, push-in al panel "Recepciones de hoy": "SBC 4127 · Walter · 5 fotos · Confirmado 8:41 ✓" · "SAF 2290 · Graciela · 5 fotos · Confirmado 9:05 ✓" · "SDA 6182 · Daniel · 5 fotos · Esperando confirmación" → "Confirmado 9:20 ✓" · rótulo verde "Cada auto, como entró, confirmado por su dueño"]
 [37,6-47,6 · Q4 · callback · chip "Viernes, 18:10." · el mismo plano del cuadro 0: Walter agachado con el dedo en el rayón · el mismo audio]
 WALTER: Óscar. Este rayón no estaba.
 [Óscar gira la tablet hacia él · inserto ≥ 60 % (1,8 s): dos fotos de la puerta lado a lado, "Entrada · lun 8:36" / "Salida · vie 18:10", el mismo rayón marcado en las dos · "Confirmado por Walter · lun 8:41 ✓"]

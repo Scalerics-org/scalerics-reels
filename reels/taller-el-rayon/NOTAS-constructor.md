@@ -163,3 +163,26 @@ ingreso 0,7 s; P3k 0,5 s; Óscar a cámara 0,45 s; Q1t 1,9 s (Enviar en +1,35); 
 - check: 0 errores.
 - Dudoso tras r1: P1w (3,8-4,9) sin cambio de cámara; en P2g la burbuja queda cerca del borde de arriba de la cabeza (los
   lentes se ven, pero justo); el rayón en la portada es chico; Q1f sigue por encima del hombro de Óscar (más abierto).
+
+## Corrección r2 (revision-arte-r2.md, revision-sonido-guion-r2.md)
+Duración sin cambio: 53,30 s · solución + cierre 51 %.
+- **M2 plano a dos de P3:** Óscar se para en (-1,05, -2,15), fuera de la columna del elevador, y cámara nueva más abierta
+  (fov 56): Óscar de frente y Walter entero; la guía del rótulo sigue al rayón.
+- **M6/N8 Q4k:** cámara nueva desde la trompa del auto (0,6, 1,45, -4,7): Walter de 3/4 a cámara con la llave (con control)
+  junto a la manija de la puerta del conductor, la puerta detrás, Maxi al costado con la tablet al pecho (MAX_4 -1,1/-1,6).
+- **N1 Q4w:** la tablet (la comparación) se pone junto a la cara de Walter mirando a cámara y la cámara encuadra las dos
+  (calculada desde la cabeza de Walter): cara entera + tablet en "…Qué buena foto.".
+- **N2 P3k:** la llave con control a la vista en la derecha de Walter, adelante a la altura de la cadera, antes del inserto.
+- **N3 lentes:** bajan por delante de la cara (offset en z durante la bajada), 15 % más grandes ya puestos (los ojos no
+  asoman), y la mano sube a la patilla 0,35 s ANTES y los acompaña.
+- **Rótulo de Q1t:** se va 0,32 s antes del toque: "Enviar a Walter" y "Enviado ✓" se leen enteros.
+- Bajos: la cabeza de Walter gira poco hacia el rayón (sin ladearse) y el corte a los insertos P1r/Q4r va 0,15 s antes · sin
+  el brazo en T al arrancar "Ah." · Q1 más abierto (Walter entero) · en el cierre Óscar sin tablet (no más rectángulo negro)
+  · la comparación al 60 % (la burbuja no tapa "Orden 1.671") · el dedo se levanta antes ("8:41" a la vista) · whoosh en los
+  cortes a P1r y Q4r · **la luz de reserva no se veía porque el `g.add` había quedado dentro de un comentario desde r1**: ahora
+  el surtidor naranja se prende junto a la E · "Ah." +3 dB más (7 dB) · push-in de la hoja sin cortar los rótulos · inserto
+  de la guantera más cerrado · inserto del dedo un poco más alto (menos neumático).
+- Docs: guion.txt sin el segundo "¿Y quién lo dice?", "5 fotos" y duración real; plan.md y fuentes.md con "5 fotos".
+- Mezcla (MEDIR=1): mínimo voz-resto 13,6 LU, máximo sin voz -31,2. check: 0 errores. Snapshots de lo corregido:
+  renders/snap/r2, renders/prev/s1 y c*.
+- Portada sin cambio (el cuadro 0,9 no cambió).

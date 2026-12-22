@@ -24,7 +24,7 @@ dice ningún precio de mercado de un pintado.
   "Salida · vie 18:10", **128.450 km** (posterior a los 125.000 que marcaba el auto de Walter en taller-service),
   "Nafta: reserva", "Queda adentro: cargador · paraguas", "Lentes de sol: no · los tiene puestos".
 - Panel "Recepciones de hoy": Graciela SAF 2290 (confirmado 9:05) y Daniel SDA 6182 (9:20), matrículas de la serie;
-  "6 fotos" = 4 lados + tablero + interior. Inventados.
+  "5 fotos" = 4 lados + tablero. Inventados.
 - "Mecánica Óscar", SBC 4127 y todas las matrículas: inventados.
 
 **Sin marcas.** Ni de autos (hatchback blanco genérico, sin logo), ni de la llave (control navy genérico), ni de chat

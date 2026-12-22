@@ -49,7 +49,7 @@ const CORTE = Object.fromEntries(["w1", "o7", "m9", "m11", "o14", "m15", "o17", 
 // con la llave, Maxi al fondo · P1o contraplano de Óscar · P1w plano a dos: Walter se para · P1p la pausa (Óscar mira a
 // Maxi, Maxi se encoge) · P1h inserto: la hoja de ingreso vacía
 T.w1 = 0.15;
-T.p1r = r2(T.w1 + 0.85);   // (r1) inserto del dedo sobre el rayón, desde "rayón"
+T.p1r = r2(T.w1 + 0.7);   // (r1) inserto del dedo sobre el rayón, desde "rayón"
 T.p1o = r2(fin("w1") + 0.06); T.o2 = r2(T.p1o + 0.05);
 T.p1w = r2(fin("o2") + 0.05); T.w3 = r2(T.p1w + 0.08);
 T.p1p = r2(fin("w3") + 0.05); T.encoge = r2(T.p1p + 0.2);
@@ -96,7 +96,7 @@ T.q3 = r2(T.q2t + 0.8); T.rotQ3 = r2(T.q3 + 0.35); T.daniel = r2(T.q3 + 1.1);
 // puerta, Maxi levanta la tablet: "Walter. Foto de salida." · Q4b "Con el botón, mejor." pip pip, las luces de giro, los
 // lentes a los ojos · Q4s el auto sale por el portón, rótulo verde
 T.q4 = r2(T.q3 + 1.8); T.w1b = r2(T.q4 + 0.15);
-T.q4r = r2(T.w1b + 0.85);   // (r1) el mismo inserto en el callback
+T.q4r = r2(T.w1b + 0.7);   // (r1) el mismo inserto en el callback
 T.q4t = r2(fin("w1b") + 0.05); T.o17 = r2(T.q4t + 0.15);
 T.q4w = r2(fin("o17") + 0.06); T.w18 = r2(fin("o17") + 0.72);
 T.q4k = r2(fin("w18") + 0.08); T.m19 = r2(T.q4k + 0.22);
@@ -320,7 +320,7 @@ calle(0, T.p3p, -47);
 s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.p1p + 0.02), fin: 0.15, techo: -38 });
 s("sfx/bsb-neumatica.wav", 1.0, 0, { desde: 0.1, dur: 0.6, fi: 0.05, fin: 0.25, techo: -50, lp: 2200 });
 voz("w1", T.w1, 2);
-whoosh(T.p1o - 0.04, -48); voz("o2", T.o2);
+whoosh(T.p1r - 0.04, -50); whoosh(T.p1o - 0.04, -48); voz("o2", T.o2);   // (r2) whoosh también al inserto del dedo
 whoosh(T.p1w - 0.04, -48); s("sfx/k-cloth_2.wav", T.w3 - 0.05, 0, { techo: -46 });   // Walter se para
 voz("w3", T.w3, 0.5);
 // la pausa: la música baja; Maxi se encoge de hombros; la hoja de ingreso
@@ -346,7 +346,7 @@ s("sfx/calle-tramo.wav", T.p3p, 0, { loop: true, desde: 6.0, dur: r2(fin("m9") -
 voz("m9", T.m9, 0.5);
 calle(fin("m9"), P1 + 0.02, -49);
 s("sfx/k-plastico.wav", T.toca + 0.35, 0, { techo: -46 });   // se toca los lentes
-voz("w10", T.w10, 4);
+voz("w10", T.w10, 7);   // (r2) +3 dB más
 pasos(T.p3k + 0.05, T.p3l - 0.05, -46, 0.27);
 s("sfx/fs-llave-raya.wav", T.raya - 0.02, 0, { desde: 2.0, dur: 0.95, fi: 0.03, fin: 0.12, techo: -33 });   // el chirrido de la llave
 s("bgm/pizzicato.wav", T.p3m, 0, { desde: 5.0, dur: r2(P1 - T.p3m), fi: 0.12, fin: 0.1, techo: -44 });
@@ -379,7 +379,7 @@ for (const d of [0.15, 0.3, 0.45]) tic(T.q3 + d, -46);
 pop(T.rotQ3, -46); ding(T.daniel, -42);
 // Q4 · viernes: el mismo audio, la tablet que gira, la pausa, la llave, pip pip, los lentes, el auto que sale
 whoosh(T.q4 - 0.04, -46); s("sfx/k-cloth_1.wav", T.q4 + 0.05, 0, { techo: -47 });
-voz("w1", T.w1b, 2);
+whoosh(T.q4r - 0.04, -50); voz("w1", T.w1b, 2);
 s("sfx/whoosh.mp3", T.q4t - 0.08, 0, { techo: -44 }); s("sfx/k-plastico.wav", T.q4t + 0.05, 0, { techo: -46 });
 voz("o17", T.o17, 2);
 whoosh(T.q4w - 0.04, -50); voz("w18", T.w18, 0.5);
