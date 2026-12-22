@@ -50,7 +50,7 @@ s4 04-b ×1,05 · g5 05-d ×1,05 (retoma; a y b decían "cobras te miro / tenido
 ("Sí quedó en valizas vende tortas fritas") · nar 10-b ×1,15 · m11 11-c (retoma; "pausala vos dos toques") · g12 12-a ·
 s13 13-d (retoma; pausas a 0,3 / 0,28) · s14 14-b ("cierto voy"; el "Ah" no lo oye) · g15 15-a ×1,05 · m16 16-b (la pausa
 antes de "Febrero, sí." llevada a 0,3) · s17 17-a · m18 18-b ×1,05 ("Comenta pausa…": el STT no pone tildes).
-**STT gastado: 96 + 6 tomas nuevas (stt-uso.tsv); 42 tomas medidas una vez, nada medido dos veces ni variantes.**
+**STT gastado: ver stt-uso.tsv (42 tomas medidas una vez; nada medido dos veces ni variantes).**
 
 ## Duración: 51,97 s (tope 52)
 Parte 1 0-23,85 · cartel 23,85-26,45 · parte 2 26,45-48,96 · cierre 48,96-51,97 (3,0 s). Parte 2 + cierre 25,5 s = 49 %
@@ -121,3 +121,22 @@ La música de sala baja a -56 (casi muda) en la pausa del remate y se oyen las g
   el mp4: máximo sin voz -33,5 LUFS. Hoja del final cada 2 s: renders/hoja-final.png (mirada: sin cuadros vacíos ni texto
   fantasma visibles a esa resolución; no se miró cuadro por cuadro en los cortes).
 - `check --json`: ok (0 errores).
+
+## Portada
+`portada-src/fondo-limpio-16.8.png` (LIMPIO=1 VER=portada = `CAM_PORTADA` sobre P3b: Mauro con el bollo, la puerta del
+FREEZER pelada y goteando detrás; después se volvió a correr `SINAUDIO=1 node gen.mjs`: tiempos3d.js con LIMPIO = false).
+portada.json: t 16,8, textos del guionista ("Diciembre, 19:00." / "¿Me congelás?" / GIMNASIOS). `node herramientas/portada.mjs
+gym-pausa` corrido y mirado: se lee; dudoso: el sello GIMNASIOS cae sobre el pelo de Mauro (la cabeza toca el borde de
+arriba) y el bollo queda tapado por el texto grande; no muestra a Graciela bronceada (el plano P3b no la tiene).
+
+## Lo que queda dudoso (para los revisores)
+- Voces sin oído humano: m7 ("…Se descongelaron.": el STT no oye el "Se"), g9 ("Sí quedó" según el STT), m2 ("congelada"
+  según el STT "con girada"), s14 (el "Ah" no lo oye), la pronunciación de "freezer" (el STT lo oye bien) y "Comentá".
+- P3e (la escoba, a ras del piso): se ve el brazo de Mauro, el cepillo y el bollo saliendo; el palo de la escoba casi no
+  se ve; es el plano más flojo.
+- P1: la heladera entra solo por el borde derecho (FREE…); FREEZER se lee recién en el push-in (≥ 1 s antes de P2).
+- La burbuja de "Quedás congelada." pasa a abajo cuando la cámara viaja a la puerta (no tiene cola).
+- El montaje no muestra a Nacho (solo su post-it y la burbuja muda).
+- Q5g: Sole tapa en parte a Graciela; la tablet se ve de dorso (funda verde) en el plano a dos.
+- La mezcla deja la cama muy por debajo de la voz (mediana 32 LU): se puede subir CAMA si los revisores la oyen floja.
+- No se miró cuadro por cuadro (30 fps) alrededor de cada corte; las pasadas fueron cada 0,5 s.
