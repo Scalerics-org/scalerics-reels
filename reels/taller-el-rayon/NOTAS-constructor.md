@@ -99,7 +99,15 @@ pasos, flash bsb-foto, notificación + vibra, dings, motor, stinger, whoosh, pop
   (sacada); la luz de reserva salía como un círculo salmón grande (más chica y emisiva); el inserto de la llave perdía la
   llave (la cámara ahora sigue la punta); el pulgar tapaba "lun 8:41" en la comparación (mano más abajo); Q4k Walter de
   espaldas y Maxi con la tablet sobre la cara (Walter de 3/4, la tablet más baja y al costado); TALLERES MECÁNICOS a 132 px.
-- **Pasada 2**: ver abajo (después del render).
+- **Render** (paso10.sh): captura 54 min (+34 min esperando el candado: render de gym-pausa en paralelo), 89 min en total.
+  renders/taller-el-rayon-final.mp4: 56,38 s, -14,05 LUFS, pico -2,83 dBTP. medir-sfx sobre el mp4: ver abajo.
+- **Pasada 2** (renders/p2, cuadros del MP4 final cada 0,5 s desde 0,25): sin cuadros vacíos, sin texto fantasma, burbujas
+  y rótulos ≥ 36 px, lentes en la cabeza de Walter en todos los planos de la parte 1 donde aparece. Quedan sin corregir
+  (anotados abajo): Walter apenas cortado en el borde derecho de P1w (3,9-4,9 s); Q1f con la cabeza de Óscar ocupando la
+  mitad del cuadro; Q4k sin la llave a la vista. No hubo pasadas de cuadro a cuadro alrededor de los cortes (lo hace el
+  revisor de arte).
+- Portada: `node herramientas/portada.mjs taller-el-rayon` → portada.png (fondo limpio 0,9 s: Walter agachado con los
+  lentes en la cabeza, Óscar a la izquierda, el auto). Mirada: sin texto del video asomando; el rayón queda bajo el texto.
 
 ## Lo que queda dudoso (para los revisores)
 - Voces sin oído humano: o2 y o21 ("rayón" oído "razón" en o2), m9 ("tenés"), w10 ("Ah.", el STT no oye nada).
