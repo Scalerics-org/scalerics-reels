@@ -29,7 +29,24 @@ Gemini TTS (`herramientas/voz.mjs`): Mauro Sadaltager, Graciela Gacrux, Nacho Ac
 Sole Aoede (primera vez con voz; el modelo 3D `ELENCO.sole` ya existe). Narrador del cartel Rasalgethi: toma nueva "Un
 sistema de socios más tarde." (si no sale, se reusa `reels/dist-pediste/assets/voice/nar.wav`, "Un sistema más tarde.").
 
-## Música y efectos
-A completar por el constructor: cada archivo que suene en la mezcla con su origen (autor · sitio · licencia). Los nuevos
-que hagan falta (puerta de heladera, ventilador, gota, escoba, olas y gaviota) tienen que ser grabaciones reales CC0,
-nunca sintetizados.
+## Música y efectos (cada archivo que suena en la mezcla; ver `gen.mjs`)
+Todos son grabaciones reales que ya estaban en el repo (copiadas de `reels/gym-que-me-toca/assets` y, las que faltaban,
+de otros reels donde ya estaban acreditadas); no se bajó ni se sintetizó ningún sonido nuevo. La puerta de la heladera es
+el fallback del plan: tela (`k-cloth_1`) + clic (`click-soft`), no un burlete grabado.
+| archivo | dónde | origen | autor · sitio · licencia |
+|---|---|---|---|
+| `bgm/spinning.mp3` | la música de la sala (baja; casi muda en la pausa del remate) | "The Room - 1 Min. EDM Loop", https://freesound.org/people/Cloud-10/sounds/634684/ | Cloud-10 · Freesound · CC0 1.0 |
+| `bgm/pizzicato.wav` | el cartel | "Pizzicato Intrigue", https://freesound.org/people/younoise/sounds/569642/ | younoise · Freesound · CC0 1.0 |
+| `sfx/bsb-murmullo.wav` | el murmullo de la sala | "Small Restaurant Conversations" #3542, https://bigsoundbank.com/small-restaurant-conversations-s3542.html | Joseph Sardin · BigSoundBank · CC0 1.0 |
+| `sfx/stinger.wav` | el corte al cartel | "Vibraphone Transition Music Cue" (primeros 2,2 s) | DanJFilms · Freesound · CC0 1.0 |
+| `sfx/vibra.wav` | el celular de Sole vibra en la reposera (Q4) | "Cell phone vibrate, on table hard surface", https://freesound.org/people/SpliceSound/sounds/369839/ | SpliceSound · Freesound · CC0 1.0 |
+| `sfx/cero.mp3` | los dings de las pantallas (En pausa ✓, Cobradas de más 0, 5 de 5 ✓) | "[UI Sound] Approval - High Pitched Bell Synth", https://freesound.org/people/GabFitzgerald/sounds/625174/ | GabFitzgerald · Freesound · CC0 1.0 |
+| `sfx/papel.wav` | el bollo mojado que sale de abajo de la heladera, el post-it de Sole que se despega | "Paper slide", https://freesound.org/people/Kingofgamers_cz/sounds/352914/ | Kingofgamers_cz · Freesound · CC0 1.0 |
+| `sfx/bsb-papel.wav` | arranca el post-it del taco, los post-its que caen, la bolsa de papel | "Paper" #0785, https://bigsoundbank.com/paper-s0785.html | Joseph Sardin · BigSoundBank · CC0 1.0 (de reels/pizzeria-pedidos) |
+| `sfx/bsb-marcador.wav` | Mauro escribe el post-it (cuadro 0) | "Whiteboard marker" #0807, https://bigsoundbank.com/search?q=marker | Joseph Sardin · BigSoundBank · CC0 1.0 (de reels/importadora-dolar) |
+| `sfx/gota.wav` | las gotas de la puerta del freezer (enero y el remate) | "Drops of water #1" #1384, BigSoundBank | Joseph Sardin · BigSoundBank · CC0 1.0 (de reels/taller-presupuestos) |
+| `sfx/ventilador.wav` | el ventilador de pie en enero | "Electric fan 2" #0079, https://bigsoundbank.com/electric-fan-2-s0079.html | Joseph Sardin · BigSoundBank · CC0 1.0 (de reels/contable-certificado) |
+| `sfx/bsb-olas.wav` | Valizas (P4 y Q4) | "Beach - small waves" #0265, BigSoundBank | Joseph Sardin · BigSoundBank · CC0 1.0 (de reels/dist-pediste) |
+| `sfx/gaviota.wav` | Valizas, lejos | "Gulls on the Harbor" #2573, BigSoundBank | BigSoundBank · CC0 1.0 (de reels/contable-papeles) |
+| `sfx/k-book_place_1.wav`, `k-tick-1.wav`, `k-cloth_1.wav`, `k-cloth_2.wav`, `k-tierra-0.wav`, `k-metal-pesado-0/2.wav`, `k-metal-medio-1.wav`, `paso-0..4.wav` | la palmada de cada post-it, los tics del contador, la puerta de la heladera (tela) y la escoba, el raspado del bollo, hierros lejos, los pasos de Sole | Kenney, packs "RPG Audio", "Interface Sounds", "Impact Sounds", https://kenney.nl | Kenney · kenney.nl · CC0 1.0 |
+| `sfx/pop.mp3`, `whoosh.mp3`, `whoosh-short.mp3`, `click-soft.mp3`, `notification.mp3`, `glitch-1.mp3`, `key-press.mp3` | pops, transiciones, toques, la notificación del débito y de los avisos, los rótulos de la plata, Sole tipeando | la biblioteca de sonidos de HyperFrames que trae el molde del repo | HyperFrames (banco del molde) |
