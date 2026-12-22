@@ -143,7 +143,7 @@ arriba) y el bollo queda tapado por el texto grande; no muestra a Graciela bronc
 
 ## Corrección r1 (revision-arte-r1.md, revision-sonido-r1.md, revision-guion-r1.md)
 **Duración 52,01 → 50,97 s** · parte 1 0-23,85 · cartel 23,85-26,45 · parte 2 26,45-47,88 · cierre 47,88-50,97 (3,09 s: la
-voz del cierre termina 0,22 s antes del final) · parte 2 + cierre 23,1 s = 50,7 % sin el cartel.
+voz del cierre termina 0,22 s antes del final) · parte 2 + cierre 24,5 s = 50,7 % sin el cartel.
 **Arte, altos**
 - A1 el ventilador ahora está adelante a la izquierda de la heladera (lejos de los dos socios, que siguen a los costados).
 - A2 el plano a dos se rehízo (P1, P3, Q1, Q5): Graciela en la esquina derecha del mostrador, Mauro detrás; la cámara
@@ -197,3 +197,25 @@ entra con el rótulo). Sin cambios: B1, B3, B4, B5, B6, B10, B11, B12.
   mirada: se leen los 12 post-its; el sello GIMNASIOS tapa "FR" de FREEZER (queda "EEZER"); el resto bien.
 - Queda flojo: el cartel tiene ~0,35 s de verde sin texto antes del iris; P3e sin la mano en cuadro (el palo sale por el
   borde izquierdo); Q5g sin guía a la tablet (la tapa Sole); bajos B1, B3-B6, B10, B11 sin tocar.
+
+## Corrección r2 (revision-arte-r2.md, revision-sonido-guion-r2.md)
+**Duración 51,23 s** · parte 1 0-23,85 · cartel 23,85-26,45 · parte 2 26,45-48,26 · cierre 48,26-51,23 (2,97 s; m18 arranca
+0,14 s antes del corte y termina 0,22 s antes del final) · parte 2 + cierre 24,8 s = 51,0 % sin el cartel.
+- M-a Q5g: Sole a la derecha de Graciela (x 3,0) y cámara más abierta: las tres caras sin taparse; Mauro también agarra
+  una torta frita (además de Graciela).
+- M-b Valizas: la voz de Graciela en off va en una caja navy sin cola, con "Graciela:" en verde, arriba en el cielo.
+- M-c la escoba: cepillo navy con 66 cerdas verdes y crema, al costado del bollo (no detrás); cámara más baja.
+- M-d P4g: luz de cara (caraL) desde la cámara y más luz de cielo: la piel de Graciela queda como en P3/Q5.
+- Portada (N1 + regla 7): fondo limpio nuevo de P1 (`portada-src/fondo-limpio-P1.png`, t 3,7): Mauro de perfil pegando el
+  post-it, con la puerta del FREEZER llena de los 12 post-its en la mitad de arriba (los otros 11 se fuerzan pegados solo
+  en VER=portada); FREEZER lejos del sello.
+- N2 la fila de Majo en el panel pasa a "Lucía · vuelve lun 1/2" (está entre los 5 que vuelven). N3 el rótulo "El socio
+  pausa desde el celular, con fecha de vuelta" entra con "En pausa ✓" y sigue en Q1x: ~1,4 s (q1x ≥ pausada + 1,0). N4 la
+  nota "Enero no se cobra. / Tu cuota vuelve sola el 1/2." aparece recién con la fecha elegida. N5 0,2 s entre "¿me
+  congelás enero?" y "Pausala vos." y entre "¿me cobraste enero?" y "Enero, no.". N6 Q5 en dos planos: contraplano de
+  Mauro (Q5m, cámara de P3m) en "Febrero, sí.". N7 cierre 2,97 s. "23,1 s" corregido a 24,5 en las notas de r1.
+- Bajos: B-n1 "12 congelados" abajo en P3e y P3b (no salta); B-n2 "Hecho." pasa a subtítulo justo cuando entra "Quedás
+  congelada."; B-n4 el viaje 0,1 m más a la derecha (asoma un poco menos de Mauro); B-n5 el celular de Graciela a la altura
+  del pecho. Sin cambios: B-n3 (el socio de enero), B1, B3-B6, B10, B11.
+- Mezcla (MEDIR=1): mediana voz-resto 28,5 LU, mínimo 15,0; máximo sin voz -32,8 LUFS. check: 0 errores.
+- Snapshots de lo corregido: renders/snap/r2 (P1 3,3-4,0, P3e, P4g, Valizas, Q1i/Q1x, Q5/Q5m, Q5g, cierre).

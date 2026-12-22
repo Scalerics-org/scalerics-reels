@@ -90,10 +90,10 @@ const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.12));
 // toques." · el celular de Graciela: Pausar mi cuota → Desde vie 1/1 → Vuelvo lun 1/2 → Confirmar → En pausa ✓ ·
 // "Listo. Congelada hasta febrero."
 T.q1 = P2; T.g1b = r2(P2 + 0.15);
-T.m11 = r2(fin("g1b") + 0.06);
+T.m11 = r2(fin("g1b") + 0.2);   // (r2 N5)
 T.q1i = r2(T.m11 + CORTE.m11 - 0.12);
 T.tq = [0.22, 0.55, 0.8, 1.05].map((d) => r2(T.q1i + d)); T.pausada = r2(T.tq[3] + 0.14);
-T.g12 = r2(T.pausada + 0.12); T.q1x = r2(T.g12 + CORTE.g12 + 0.05);
+T.g12 = r2(T.pausada + 0.12); T.q1x = r2(Math.max(T.g12 + CORTE.g12 + 0.05, T.pausada + 1.0));   // (r2 N3) el rótulo ≥ 1,3 s (sigue en Q1x)
 // Q2 · Sole en el mostrador con su celular: "¿Hasta cuándo? Y… febrero." (tipea "hasta que vuel…" y la app le pide la
 // fecha) · la tablet: "En pausa: 12", cada uno con su fecha
 T.q2 = r2(fin("g12") + 0.1); T.s13 = r2(T.q2 + 0.2); T.q2i = r2(T.q2 + 0.45);
@@ -109,11 +109,11 @@ T.s14 = r2(T.q4i + 0.3); T.voy = r2(T.s14 + CORTE.s14 + 0.05); T.listo = r2(T.vo
 // "Enero, no. Febrero, sí." (inserto chico: Febrero ✓, Enero en pausa) · entra Sole con la bolsa: "¡Volví! Traje tortas
 // fritas." · el general: reparte; rótulo con la tablet
 T.q5 = r2(fin("s14") + 0.3); T.g15 = r2(T.q5 + 0.15);
-T.m16 = r2(fin("g15") + 0.06); T.ins5 = r2(T.m16 + 0.05);
+T.m16 = r2(fin("g15") + 0.2); T.ins5 = r2(T.m16 + 0.05); T.q5m = r2(T.m16 + CORTE.m16 - 0.06);   // (r2 N5, N6) contraplano de Mauro en "Febrero, sí."
 T.q5s = r2(fin("m16") + 0.05); T.s17 = r2(T.q5s + 0.1);
 T.q5g = r2(fin("s17") + 0.05); T.rotQ5 = r2(T.q5g + 0.1);
 // C · Mauro a cámara con una torta frita: "Comentá PAUSA…"
-T.c = r2(T.q5g + 1.3); T.m18 = r2(T.c - 0.02);   // (r1) Q5g 1,3 s: el rótulo se lee
+T.c = r2(T.q5g + 1.4); T.m18 = r2(T.c - 0.14);   // (r2 N7) cierre ≤ 3 s   // (r1) Q5g 1,3 s: el rótulo se lee
 T.palabra = r2(T.m18 + Math.max(0.3, palT("m18", /pausa/i, 0.45) - 0.05));
 const DUR = Math.ceil((Math.ceil((T.m18 + LEN.m18 + 0.22) * 30) / 30) * 1e4) / 1e4;   // (r1 S1) la voz termina ≥ 0,2 s antes del final
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.55));
@@ -380,7 +380,7 @@ s("voice/g1.wav", T.g1b, -1, { voz: true, dur: r2(LEN.g1b + 0.06), fin: 0.06 });
 voz("m11", T.m11);
 whoosh(T.q1i - 0.04, -46); T.tq.forEach((t) => toque(t - 0.02, -41)); ding(T.pausada, -42); pop(T.pausada + 0.25, -46);
 voz("g12", T.g12);
-whoosh(T.q1x - 0.04, -50);
+whoosh(T.q1x - 0.04, -50); whoosh(T.q5m - 0.04, -50);
 whoosh(T.q2 - 0.04, -48); voz("s13", T.s13, 0.5);
 for (let k = 0; k < 5; k++) s("sfx/key-press.mp3", T.tipea + k * 0.07, 0, { techo: -47 });
 pop(T.cal, -46); toque(T.elige - 0.02, -41); ding(T.elige + 0.12, -43);
