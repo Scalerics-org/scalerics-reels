@@ -191,3 +191,17 @@ Duración sin cambio: 53,30 s · solución + cierre 51 %.
   cuadro a cuadro a 15 fps), la óptica parpadea, P3 con los dos, la llave en P3k, Q4w con la tablet, Q1t con "Enviar" libre.
 - Dudoso tras r2: en Q4k (44,5-45,0) Walter arranca mirando la puerta (se le ve más el costado de la cabeza que la cara) y
   después gira a Maxi; en P3 Walter queda de espaldas a cámara (entero).
+
+## Pulido final (revision-arte-r3.md, revision-sonido-guion-r3.md)
+Sin cambios de tiempos (53,30 s, 51 %). Solo lo pedido:
+- **N13** P3: cámara nueva (-3,4, 1,5, -0,4 → -0,42, 1,05, -1,62, fov 58) y Walter girado a 3/4 hacia cámara (cheat 0,7
+  hacia el Óscar de P3): Walter con cara y lentes en "¿Y los lentes?", la puerta con el rayón libre y la guía cae ahí.
+- **N8** Q4k: la cabeza de Walter arranca ya a 3/4 hacia Maxi (mezcla 0,65 puerta→Maxi) y termina de girar con "Foto de
+  salida": sin la nuca ni el giro de 150°.
+- **R3-1** Q2c: el celular arranca más grande (llena 66 → 72 %); "Adentro: cargador, paraguas" a 33 px de lienzo.
+- **R3-2** whoosh de los insertos del dedo a -45.
+- **N3b** lentes puestos más arriba y 22 % más grandes: no asoman los ojos. **N5b** el gesto de "Ah." arranca 0,13 s más
+  tarde (sin el cuadro del brazo horizontal). **N14** rótulo "$ 0" arriba (y 330) con la guía hacia abajo: no tapa la
+  matrícula. **N15** en Q4w Walter mira la tablet. **N16** sin la mancha de grasa en la panza de Óscar.
+- **R3-3** guion.txt y plan.md: escritorio (no vereda), cierre sin tablet, duración real, luz ámbar.
+- Mirado en snapshots (renders/snap/pul) antes del render. check 0 errores; máximo sin voz -31,2.

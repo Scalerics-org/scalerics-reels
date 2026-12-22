@@ -7,7 +7,7 @@ WALTER: Óscar. Este rayón no estaba.
 [plano a dos · Walter se para]
 WALTER: ¿Y quién lo dice?
 [pausa de 0,6 s · Óscar mira a Maxi, Maxi se encoge de hombros · inserto (1,0 s) de la hoja de ingreso en la tabla del banco: "SBC 4127 · Walter · service" y nada más, un círculo de mate encima]
-[6,6-12,6 · P2 · la regla de tres · Walter se sienta al volante con la puerta abierta · inserto del tablero: la aguja en la E, la luz de reserva naranja]
+[6,6-12,6 · P2 · la regla de tres · Walter se sienta al volante con la puerta abierta · inserto del tablero: la aguja en la E, la luz de reserva (surtidor ámbar)]
 WALTER: ¡Y lo dejé con medio tanque!
 [inserto del tablero: la aguja en la E, el surtidor naranja prendido · Óscar en off]
 ÓSCAR: Entró en reserva.
@@ -34,7 +34,7 @@ NARRADOR: Una recepción con fotos más tarde.
 [Maxi al volante, la tablet al tablero, flash]
 MAXI: Reserva. Foto.
 [inserto de la tablet ≥ 60 % con push-in (2,4 s): "Recepción · Orden 1.671 · SBC 4127 · Walter · lun 8:36" · grilla de 4 fotos con la puerta trasera izquierda marcada: "Rayón · puerta trasera izq." · foto del tablero: "128.450 km" · "Nafta: reserva" · "Queda adentro: cargador · paraguas" · "Lentes de sol: no · los tiene puestos" · Óscar toca [Enviar a Walter] → "Enviado ✓" · rótulo verde "Fotos, kilómetros, nafta y lo que queda adentro"]
-[31,2-35,2 · Q2 · chip "8:41." · Walter en la vereda camino al trabajo, el celular vibra · inserto del celular ≥ 60 % (2,2 s): chat genérico de "Mecánica Óscar" (sin logo ni verde de WhatsApp): "Hola Walter. Así recibimos tu auto:" · 4 miniaturas · "Rayón puerta trasera izq. (marcado)" · "128.450 km · Nafta: reserva" · "Adentro: cargador, paraguas" · [Confirmo] [Hay algo distinto] · toca Confirmo → "Confirmado ✓ · 8:41"]
+[31,2-35,2 · Q2 · chip "8:41." · Walter en su escritorio, el celular vibra en la mesa · inserto del celular ≥ 60 % (2,2 s): chat genérico de "Mecánica Óscar" (sin logo ni verde de WhatsApp): "Hola Walter. Así recibimos tu auto:" · 4 miniaturas · "Rayón puerta trasera izq. (marcado)" · "128.450 km · Nafta: reserva" · "Adentro: cargador, paraguas" · [Confirmo] [Hay algo distinto] · toca Confirmo → "Confirmado ✓ · 8:41"]
 WALTER: Confirmo.
 [la tablet del taller: "Confirmado por Walter · lun 8:41 ✓" (ding)]
 [35,2-37,6 · Q3 · la tablet del atril, push-in al panel "Recepciones de hoy": "SBC 4127 · Walter · 5 fotos · Confirmado 8:41 ✓" · "SAF 2290 · Graciela · 5 fotos · Confirmado 9:05 ✓" · "SDA 6182 · Daniel · 5 fotos · Esperando confirmación" → "Confirmado 9:20 ✓" · rótulo verde "Cada auto, como entró, confirmado por su dueño"]
@@ -49,5 +49,5 @@ MAXI: Walter. Foto de salida.
 [Walter aleja la llave de golpe]
 WALTER: Con el botón, mejor.
 [pip pip, las luces de giro parpadean dos veces · Walter se baja los lentes a los ojos, sube y el auto sale por el portón · rótulo verde con guía a la puerta (1,3 s): "Pintado que pagó el taller: $ 0"]
-[cierre · 47,6-50,8 · Óscar a cámara en el portón, la tablet bajo el brazo · tarjeta "Comentá" / "RAYÓN" (en el recuadro verde) / "y te mando cómo funciona para tu taller" desde "Comentá" · el último 1,5 s, abajo chico: "Cada auto recibido con fotos y confirmado por WhatsApp" / "scalerics.com" en verde]
+[cierre · 47,6-50,8 · Óscar a cámara en el portón, sin la tablet · tarjeta "Comentá" / "RAYÓN" (en el recuadro verde) / "y te mando cómo funciona para tu taller" desde "Comentá" · el último 1,5 s, abajo chico: "Cada auto recibido con fotos y confirmado por WhatsApp" / "scalerics.com" en verde]
 ÓSCAR: Comentá RAYÓN y te mando cómo funciona para tu taller.
