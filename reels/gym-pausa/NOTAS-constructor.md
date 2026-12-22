@@ -219,3 +219,8 @@ entra con el rótulo). Sin cambios: B1, B3, B4, B5, B6, B10, B11, B12.
   del pecho. Sin cambios: B-n3 (el socio de enero), B1, B3-B6, B10, B11.
 - Mezcla (MEDIR=1): mediana voz-resto 28,5 LU, mínimo 15,0; máximo sin voz -32,8 LUFS. check: 0 errores.
 - Snapshots de lo corregido: renders/snap/r2 (P1 3,3-4,0, P3e, P4g, Valizas, Q1i/Q1x, Q5/Q5m, Q5g, cierre).
+- Render r2: renders/gym-pausa-final.mp4, 51,29 s (el mp4; la línea de tiempo 51,23), render 36 min 43 s (+ re-codificación,
+  39 min en total; esperas de candado aparte); -14,0 LUFS, pico -3,2 dBFS; máximo sin voz -32,9 LUFS sobre el mp4. Hoja
+  cada 2 s mirada (renders/hoja-final.png).
+- portada.png regenerada y mirada: Mauro de perfil con la mano en la puerta llena de post-its arriba; el sello GIMNASIOS
+  queda sobre el estante, lejos de FREEZER (se lee entero). Se borraron los fondos limpios viejos de portada-src/.
