@@ -80,3 +80,6 @@ Los stems (MEDIR=1) quedaron en `renders/stems/` para no engordar el repo; medir
   baldosa pica con el apoyo. +0,1 s de cola.
 - Pasadas: cada 0,5 s desde 0,02 y desde 0,27, y 3 cuadros en cada corte (`partes/tmp/pasada.sh`, `partes/tmp/cortes.py`). La 1.ª encontró la maza
   asomando en P1m, el gorro tapando a Tito en Q4 y las etiquetas cortadas en el cierre; la 2.ª no encontró nada nuevo.
+
+Render r2: `bash paso10.sh` a 30 fps, 26 min 12 s. `renders/corralon-falta-una-final.mp4`: 51,43 s, -14,0 LUFS, pico -3,0 dBTP, máximo sin voz -31,6. Mirado
+sobre el mp4: hoja cada 0,5 s y tiras de 30 fps de la baldosa (P2, Q3), la maza, las botas y el pie.
