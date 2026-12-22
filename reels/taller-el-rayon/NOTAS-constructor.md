@@ -205,3 +205,5 @@ Sin cambios de tiempos (53,30 s, 51 %). Solo lo pedido:
   matrícula. **N15** en Q4w Walter mira la tablet. **N16** sin la mancha de grasa en la panza de Óscar.
 - **R3-3** guion.txt y plan.md: escritorio (no vereda), cierre sin tablet, duración real, luz ámbar.
 - Mirado en snapshots (renders/snap/pul) antes del render. check 0 errores; máximo sin voz -31,2.
+- Render final (tras el pulido): paso10.sh, 36 min. 53,30 s, -14,1 LUFS, pico -2,6. Revisado sobre el mp4: N13, N8, N14, N15 y
+  N16 corregidos; queda bajo: asoma apenas el blanco de los ojos debajo de los lentes (48,7-49,0).
