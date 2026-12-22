@@ -1,0 +1,111 @@
+# taller-el-rayon · notas del constructor (22-12) · sin commit
+
+Proyecto con la forma de taller-el-repuesto: todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/*.html,
+index.html, assets/audio/mezcla.wav). La escena 3D se ARMA con `./mk.sh`, que concatena `partes/tmp/t-*.js` en
+`assets/tres.js` (editar las partes y volver a correr `./mk.sh`; gen.mjs se edita directo):
+- `t-cab.js` (imports) · `t-head.js` (infraestructura y taller de taller-el-repuesto: render, luces, `crearAuto`, taller
+  "Mecánica Óscar", elevador (vacío, sin la cajita de control que tapaba los planos a dos), banco, estantería,
+  tarjetas/globos/rótulos/guías).
+- `t-mundo.js` (nuevo): el hatchback de Walter SBC 4127 en el portón, de trompa a la calle (rotación π; `AW()` pasa de local
+  a mundo), con la costura y la manija de la puerta trasera, las luces de giro (4 esquinas + repetidores en espejos y
+  guardabarros, `MINT`), **el rayón** (decal canvas: raya gris clara irregular con borde oscuro y brillo, en la puerta
+  trasera izq., `RAYA1`), **la raya nueva** (`RAYA2A` sobre la carrocería + `RAYA2B` en la puerta del conductor, crece con
+  `ponerRaya2(u)`, `puntaRaya(u)` da la punta de la llave), **la llave con control** (paleta navy, 3 botones crema, hoja,
+  aro, llavero verde), los lentes de sol, mate y termo en el banco, el trapo, **la hoja de ingreso** en la tabla con broche
+  (Matrícula SBC 4127 · Walter · service a mano; Rayones / Nafta / Objetos / Firma vacíos; el círculo del mate), **el
+  interior del auto en x = 40** (`CAB`, a escala de los personajes: asiento, volante, tablero con la esfera de la nafta
+  E-½-F y la zona de reserva, `AGUJA` en la reserva, `LUZ_RES` naranja, cuentakilómetros 128.450, la **guantera** con
+  bisagra abajo y la cavidad con papeles y el cargador, parabrisas, techo, la puerta del conductor abierta sin vidrio),
+  la oficina de Walter (x = 20) y el flash (`FLASH_L`).
+- `t-pantallas.js` (nuevo): fotos dibujadas (`foto()`: frente, atrás, izq. con el rayón y la marca crema, der., tablero),
+  la tablet en la mano (`tabletMano`, sin atril): la cámara con el obturador ("Foto · puerta tras. izq.", "Foto ·
+  tablero", "Foto de salida"), la orden 1.671 (4 fotos, "Rayón · puerta trasera izq.", 128.450 km, Nafta: reserva,
+  Adentro: cargador · paraguas, Lentes de sol: no · los tiene puestos, [Enviar a Walter] → "Enviado ✓"), la comparación
+  Entrada lun 8:36 / Salida vie 18:10 + "Confirmado por Walter lun 8:41 ✓"; la tablet del atril: "Confirmado por Walter"
+  (Q2t) y el panel "Recepciones de hoy" (Daniel pasa a ✓); el chat genérico "Mecánica Óscar" a Walter (sin logo ni verde
+  de WhatsApp) con [Confirmo] / [Hay algo distinto] → "Confirmado ✓ 8:41".
+- `t-escena.js` (cámaras, PLANOS, personajes Óscar Charon / Walter Umbriel / Maxi Puck de `assets/personajes.js` sin
+  cambios, globos, rótulos, `DESTELLO` del flash) · `t-poses.js` · `t-render.js` (renderAt; `QUIEN` dice quién está en
+  cada plano).
+
+## Comandos (desde reels/taller-el-rayon)
+```
+TOMAS="a b" bash partes/reintentar.sh      # tomas Gemini (21 líneas × 2 = 42, ya hechas)
+bash partes/medir-tomas.sh                 # recorta y mide "oyó:" UNA vez (partes/rec/medidas.tsv; ya hecho, no repetir)
+bash partes/procesar.sh                    # assets/voice/ desde las tomas elegidas (no llama al STT)
+./mk.sh                                    # arma assets/tres.js
+node gen.mjs                               # todo; SINAUDIO=1 no rehace la mezcla; MEDIR=1 stems; LIMPIO=1 / VER=portada
+python3 medir.py                           # voz contra resto por tramos de 0,5 s (después de MEDIR=1 node gen.mjs)
+python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav
+./snap.sh "t1,t2,…" nombre && ./hojas.sh renders/snap/nombre
+./pv.sh "t1,t2,…" nombre                   # solo la capa 3D (prev.mjs, con el candado)
+flock /tmp/hyperframes.lock npx --yes hyperframes@0.8.206 check --json
+bash paso10.sh                             # render + re-codificación (loudnorm en dos pasadas) → renders/taller-el-rayon-final.mp4
+```
+Portada: `LIMPIO=1 VER=portada SINAUDIO=1 node gen.mjs && ./snap.sh 0.9 portada` → `portada-src/fondo-limpio-0.9.png`,
+después `SINAUDIO=1 node gen.mjs` (deja LIMPIO = false) y desde la raíz `node herramientas/portada.mjs taller-el-rayon`.
+
+## Voces (elegidas por STT y duración, sin oído humano; "oyó:" en partes/rec/medidas.tsv, medido una sola vez)
+w1 01-walter-b (la a no decía "no estaba"; pausa de "Óscar." recortada a 0,3) · o2 02-oscar-a ×1,05 (STT "razón" en las
+dos tomas: dudoso) · w3 03-walter-b (P1 y P2, mismo audio) · w4 04-walter-b ×1,05 · o5 05-oscar-b · w6 06-walter-b ×1,05
+· o7 07-oscar-a ×1,03 · w8 08-walter-b · m9 09-maxi-a (STT "tienes": dudoso; la b "tenis") · w10 10-walter-a ("Ah.", el STT
+no oye nada en ninguna) · m11 11-maxi-a (la b "que se notaba") · narrador 12-narrador-b · o13 13-oscar-b ×1,05 (pausa
+0,15) · o14 14-oscar-b (la a no dice "Foto") · m15 15-maxi-a · w16 16-walter-a · o17 17-oscar-b · w18 18-walter-b · m19
+19-maxi-b · w20 20-walter-b (la a no dice "mejor") · o21 21-oscar-a ×1,08 (la b "razón").
+**STT gastado: 92 s** (42 tomas medidas una vez; stt-uso.tsv). Nada medido dos veces ni variantes.
+
+## Duración y partes: 56,33 s
+Parte 1 0-24,79 · cartel 24,79-27,77 (2,98 s) · parte 2 27,77-53,33 · cierre 53,33-56,33 (3,0 s; RAYÓN en 53,70; línea
+chica desde 54,83). **Parte 2 + cierre 28,56 s = 50,7 %** (56 % con el cartel).
+Planos (s): P1 0 (TALLERES MECÁNICOS + "Viernes, 18:10." hasta 2,11; push-in al rayón desde 0,9) · P1o 2,11 · P1w 3,85
+(Walter se para) · P1p 4,96 (Maxi se encoge) · P1h 5,56 (la hoja de ingreso, 0,85 s) · P2 6,41 (al volante) · P2t 8,43
+(tablero; "Entró en reserva." en off, burbuja arriba) · P2q 9,70 · P2g 10,79 (guantera) · P2i 11,51 (inserto guantera) ·
+P2r 12,41 · P3 12,96 ("Lo pago yo.", rótulo rojo 14,59) · P3p 16,13 (pausa, música cortada; Maxi) · P3v 16,58 (la cabeza de
+Walter desde Maxi, m9 16,95) · P3a 19,48 ("Ah.") · P3k 20,17 · P3l 20,87 (la llave raya, 1,2 s) · P3m 22,07 · P3x 24,19 ·
+cartel · Q1 27,77 · Q1f 30,07 (flash 31,41) · Q1m 32,00 (flash 32,99) · Q1t 33,62 (Enviar 35,37) · Q2 35,97 · Q2c 36,77
+(Confirmo 37,72) · Q2t 38,72 · Q3 39,72 (Daniel ✓ 41,07) · Q4 42,02 · Q4t 44,12 · Q4w 45,90 (pausa 0,66 s antes de "…Qué
+buena foto.") · Q4k 47,60 · Q4b 49,84 (pip 50,98, lentes 51,33) · Q4s 51,93 (el auto sale, rótulo "$ 0") · C 53,33.
+
+## Qué cambió del plan
+- Nada del guion se recortó (la solución queda en 50,7 %, justo arriba del 50; si hace falta más, lo primero del plan:
+  Q3 a 1,8 s y la línea 13).
+- "Entró en reserva." va en off sobre el inserto del tablero (sin contraplano de Óscar), con la burbuja arriba sin cola.
+- "Walter… los tenés puestos." también en off: el plano es el punto de vista de Maxi a la cabeza de Walter (los lentes
+  al centro); P3p es el primer plano de Maxi subiendo la vista.
+- Al volante es un set de interior aparte (x = 40) a escala de los personajes (el auto de juguete es más chico que ellos);
+  no se ve el exterior del auto en esos planos.
+- Maxi al fondo en el cuadro 0 no entra (queda detrás del auto, x 2,55 z -0,45): aparece en la pausa (P1p) encogiéndose
+  de hombros, en un plano propio (no se ve a Óscar mirarlo).
+- El auto de Graciela no está en el elevador (tapaba todos los planos a dos desde la izquierda); el elevador queda vacío.
+- Q2 es la oficina de Walter (escritorio), no la vereda. Q4k: Walter de 3/4 a cámara; la llave cerca de la pintura no se ve
+  en ese plano (sí en Q4b, cuando la aleja).
+- Chips: "Viernes, 18:10." · "Lunes, 8:30." · "Lunes, 8:41." · "Viernes, 18:10.".
+
+## Mezcla
+Como taller-el-repuesto (TECHO -38 antes del bus +6, CAMA 7,5, HUECO_K 0,3). MEDIR=1 + medir.py: mediana voz-resto 31,1 LU,
+**mínimo 19,9 LU**; medir-sfx.py: **máximo sin voz -31,4 LUFS**; mezcla.wav -14,1 LUFS, pico -2,9 dBFS. La música se corta
+seca en la pausa (T.p3p) y queda room tone de la calle bajo "Walter… los tenés puestos.".
+SFX nuevos (CC0, Freesound, en fuentes.md): `fs-llave-raya.wav` (JarredGibb #219060, llaves contra metal) y
+`fs-pip-pip.wav` (hz37 #396448, cierre centralizado). El resto, de los talleres anteriores (puerta, papel, tics, plástico,
+pasos, flash bsb-foto, notificación + vibra, dings, motor, stinger, whoosh, pops).
+
+## Pasadas propias
+- Armado con pv.sh (renders/prev/*): personajes enormes para el auto de juguete → todas las cámaras se alejaron; el
+  elevador con el auto de Graciela tapaba P1w/P3/Q1 (fuera); Walter de espaldas en el cuadro 0 (ahora del lado de adelante
+  del rayón, de frente a cámara, el índice izquierdo hacia la raya); la raya tapada por la rueda (más corta y más arriba);
+  el vidrio de la puerta abierta delante de la cara de Walter (sin vidrio); la guantera era una caja maciza (ahora cavidad
+  abierta con papeles y cargador); Óscar tapaba el plano de P3k (fuera de ese plano); `orientar` faltaba (rompía en P3k).
+- **Pasada 1** (renders/snap/p1, página completa cada 0,5 s desde 0,25): la cajita del elevador tapaba a Óscar en P3/Q1
+  (sacada); la luz de reserva salía como un círculo salmón grande (más chica y emisiva); el inserto de la llave perdía la
+  llave (la cámara ahora sigue la punta); el pulgar tapaba "lun 8:41" en la comparación (mano más abajo); Q4k Walter de
+  espaldas y Maxi con la tablet sobre la cara (Walter de 3/4, la tablet más baja y al costado); TALLERES MECÁNICOS a 132 px.
+- **Pasada 2**: ver abajo (después del render).
+
+## Lo que queda dudoso (para los revisores)
+- Voces sin oído humano: o2 y o21 ("rayón" oído "razón" en o2), m9 ("tenés"), w10 ("Ah.", el STT no oye nada).
+- El agachado de Walter es "sentado sin banco" (rodillas a 90°, cadera baja): se lee como cuclillas de frente; de perfil
+  menos.
+- Q1f: plano por encima del hombro de Óscar; su cabeza ocupa la mitad izquierda; la tablet y el rayón a la derecha.
+- Q1m: el flash de Maxi en el interior se ve poco (la tablet queda de canto).
+- P3p y P3v sin Walter / sin Maxi en cuadro (planos subjetivos).
+- Las luces de giro con el pip pip casi no se ven en Q4b (el repetidor del espejo queda fuera del encuadre).

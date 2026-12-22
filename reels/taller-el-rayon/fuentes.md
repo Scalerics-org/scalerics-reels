@@ -50,8 +50,10 @@ BigSoundBank #2394, CC0), `puerta-auto.wav`, `llaves.wav`, `auto-pasa.wav`, `mot
 `bsb-cajon-cierra.wav`, `k-plastico.wav`, `k-cloth_1.wav`, `k-cloth_2.wav`, `k-tick-1.wav`, `paso-0..4.wav`,
 `calle-tramo.wav`, `bsb-neumatica.wav`, `notification.mp3`, `vibra.wav`, `cero.mp3`, `click-soft.mp3`, `pop.mp3`,
 `stinger.wav`, `whoosh-short.mp3`, `glitch-1.mp3`, música pizzicato (younoise, Freesound, CC0).
-**Faltan (los busca el constructor, CC0 de BigSoundBank o Freesound, con autor, link y licencia anotados acá):**
-- El rayado de una llave contra la chapa de un auto (o un raspado de metal real). Imprescindible: es el remate del
-  remate.
-- El "pip pip" del cierre centralizado de un auto. Si no aparece, `bsb-pip.wav` dos veces.
-Nada sintetizado con ffmpeg.
+**Los dos que faltaban (los buscó el constructor, 22-12; reales, CC0, Freesound, preview HQ recortado):**
+- `assets/sfx/fs-llave-raya.wav` · la llave que raya la puerta: "Contact Mic - Metal on Metal 2.wav" de **JarredGibb**
+  (llaves raspadas contra un portón de metal, micrófono de contacto), Freesound #219060, licencia **CC0 1.0**:
+  https://freesound.org/people/JarredGibb/sounds/219060/ (tramo 6,0-10,0 s del preview; en el reel se usa ~1,2 s).
+- `assets/sfx/fs-pip-pip.wav` · el "pip pip" del cierre centralizado: "Car Lock" de **hz37**, Freesound #396448, licencia
+  **CC0 1.0**: https://freesound.org/people/hz37/sounds/396448/ (entero, 0,62 s: dos pitidos).
+Nada sintetizado con ffmpeg (solo recorte y remuestreo).

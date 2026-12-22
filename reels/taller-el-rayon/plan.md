@@ -1,4 +1,9 @@
 # taller-el-rayon · plan · TALLERES MECÁNICOS, dolor + solución (3D real), ~50,8 s
+> **Nota del constructor (22-12):** construido sin recortes de guion (56,3 s; solución + cierre 50,7 %). Cambios de puesta:
+> "Entró en reserva." en off sobre el tablero; "Walter… los tenés puestos." en off sobre el subjetivo de Maxi; el volante
+> es un set de interior aparte; sin el auto de Graciela en el elevador; Q2 en la oficina de Walter; Maxi aparece en la
+> pausa en su propio plano. Detalle en NOTAS-constructor.md.
+
 
 **De qué trata.** "Mecánica Óscar", viernes 18:10: la entrega. El hatchback blanco de Walter (SBC 4127) sale del
 service, limpio, en el portón. Walter le da la vuelta antes de subirse, se agacha junto a la puerta trasera izquierda y
