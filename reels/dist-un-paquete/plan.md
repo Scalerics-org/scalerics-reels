@@ -1,5 +1,11 @@
 # dist-un-paquete · plan · DISTRIBUIDORAS, dolor + solución (3D real), ~48,5 s (estimado)
 
+> **Estado tras la corrección r1 (22-12; manda sobre los tiempos y textos de abajo):** 52,5 s, parte 2 + cierre 52,1 % (tope aceptado por el
+> coordinador: 52,5). 12-nico sin ", cuatro cantinas"; sin el plano de Chela yéndose (Q1s); P2i es el celular en el escritorio,
+> que nadie mira; "Eso. Por mayor." va con el celular en altavoz en primer término (Q2s); la primera respuesta del agente es
+> "¡Hola! Vendemos por fardo. ¿Por qué zona andás? Te digo dónde hay por paquete."; a Sergio, "¡Sí! ¿Cómo te llamás y qué
+> llevás?"; rótulo final "Súper Héctor pide más moñitas ✓"; el panel dice "Para vos, Rubén 1 → el banco"; inserto de moñitas en Q4.
+
 **De qué trata.** Martes 10:02. Pantalla partida: arriba **Chela** (74), celular pegado a la boca, contra una chapa navy;
 abajo **Rubén** con el mate y el celular, **Nico** al lado. **"Querido, ¿me vendés un paquete de fideos?"** / **"Vendemos por
 mayor, señora."** / **"Soy mayor. Tengo setenta y cuatro."** / **"Por fardo. Vienen veinte."** / **"¿Y medio paquete?"** En el
@@ -40,7 +46,7 @@ Héctor, Chela con sus moñitas, el mismo **"¿Y medio paquete?"** / **"Rubén, 
 - **Sergio: 4 cantinas × $ 24.000 = $ 96.000 por mes** (parte 1 "le compró a otro"; parte 2 "primer pedido $ 96.000 ✓").
   Desglose que cierra y no se muestra: fideos 30 × 1.200 = 36.000 + arroz 24 × 1.150 = 27.600 + aceite 24 × 1.350 = 32.400.
 - **23 consultas = 19 uno solo + 3 comercios nuevos + 1 para Rubén.** Parte 1 "Sin contestar 23"; parte 2 "Sin contestar 0".
-- Fardo de **20** paquetes. **Vendido hoy: $ 0.** Héctor repone **10 fardos** de moñitas.
+- Fardo de **20** paquetes. **Vendido hoy: $ 0.** Héctor pide más moñitas (sin número).
 - Horas: 10:02 Chela · 10:05 Sergio · 11:20 "Ya conseguí" · 11:30 Nico. Parte 2: 10:02 · 10:05 · 10:20 (Chela en lo de Héctor).
 
 ## Voces (Gemini TTS; tonos completos en `partes/lineas.tsv`)
@@ -60,7 +66,7 @@ suena joven, Sulafat; NO Gacrux, que es Graciela) · Sergio **Zubenelgenubi** (l
 | 09-chela | Chela | ¿Y mi paquete? | P4 | en persona, como si la esperaran |
 | 10-chela | Chela | Ah, no. Yo quería moñitas. | P4, **remate del remate** | amable y firme |
 | 11-narrador | Narrador | Un agente de IA más tarde. | cartel | REUSAR `reels/abren-hoy-completo/assets/voice/narrador.wav` (recortar y atempo hasta ~1,7 s) |
-| 12-nico | Nico | Sergio, soy Nico. Fideos, arroz y aceite, cuatro cantinas. | Q2 | seguro, con todo a la vista |
+| 12-nico | Nico | Sergio, soy Nico. Fideos, arroz y aceite. | Q2 | seguro, con todo a la vista |
 | 13-sergio | Sergio | Eso. Por mayor. | Q2 (filtro de teléfono) | práctico, conforme |
 | 14-ruben | Rubén | Que lo diga otra vez. | Q2, **remate de la parte 2** (pausa ≥ 0,5 s) | ojos cerrados, como música |
 | 15-hector | Héctor | Rubén, ¿me la mandaste vos? | Q4 | divertido, bajito |
@@ -129,8 +135,8 @@ Chat genérico: fondo crema, burbujas navy y blancas, sin logo ni verde de Whats
 - **Q1 · celular de Chela:** nota de voz 0:02 (01) · **"¡Hola! Acá vendemos por mayor, por fardo cerrado. ¿En qué zona estás? Te
   digo dónde comprar uno."** · tarjeta "Mi ubicación" (pin) + nota de voz 0:02 (03) · **"¡Muy bien llevados! Por paquete los
   vende Súper Héctor, a 3 cuadras."** + mapa dibujado con la ruta verde y [Cómo llegar].
-- **Q2 · chat de Sergio:** "Tengo 4 cantinas. ¿Venden por mayor?" · "**¡Sí! ¿Nombre, zona y qué llevás?**" · "Sergio, La
-  Blanqueada. Fideos, arroz y aceite." · "**Catálogo ✓ · Te llama Nico.**" (el rubro ya lo dijo: cantinas).
+- **Q2 · chat de Sergio:** "Tengo 4 cantinas. ¿Venden por mayor?" · "**¡Sí! ¿Cómo te llamás y qué llevás?**" · "Sergio, La
+  Blanqueada. Fideos, arroz y aceite." · "**Va el catálogo. Te llama Nico. ✓**" (el rubro ya lo dijo: cantinas).
 - **Q2 · celular de Nico:** "COMERCIO NUEVO" · "Sergio · 4 cantinas" · "La Blanqueada" · "Fideos, arroz y aceite" · [Llamar].
 - **Q3 · monitor, "Consultas de hoy · 23":** "Querían uno solo **19** → comercio cercano ✓" · "Comercios nuevos **3** → Nico ✓" ·
   "Para vos, Rubén **1**" · "Sin contestar **0**".

@@ -152,7 +152,7 @@ const OF = new THREE.Group(); scene.add(OF);
 const FUERA = new THREE.Group(); scene.add(FUERA);
 const pantMon = lienzo(1280, 1472, () => {});
 const TUBOS = [];
-let monitor, termo, mateM, reloj, agujaH, agujaM, puerta;
+let CHAPAD, monitor, termo, mateM, reloj, agujaH, agujaM, puerta;
 const paredM = mat(C.cr, 0.9);
 {
   // piso de madera, techo navy3, paredes crema
@@ -177,17 +177,17 @@ const paredM = mat(C.cr, 0.9);
   puerta = new THREE.Group(); puerta.position.set(PU1 - 0.04, 0, PARED - 0.05); puerta.rotation.y = 1.45; OF.add(puerta);
   { const PW = PU1 - PU0 - 0.06; puerta.add(caja(0.06, 2.15, 0.05, M.navy, -PW + 0.03, 1.075, 0, 0.01)); puerta.add(caja(0.06, 2.15, 0.05, M.navy, -0.03, 1.075, 0, 0.01)); for (const y of [0.04, 2.12]) puerta.add(caja(PW, 0.08, 0.05, M.navy, -PW / 2, y, 0, 0.01)); const v = new THREE.Mesh(new THREE.PlaneGeometry(PW - 0.1, 2.05), M.vidrio); v.position.set(-PW / 2, 1.075, 0); v.renderOrder = 3; puerta.add(v); puerta.add(caja(0.03, 0.3, 0.05, M.gris, -PW + 0.12, 1.0, 0.04, 0.01)); }
   // un estante con biblioratos en la pared izquierda y un archivador
-  OF.add(caja(0.3, 0.04, 1.4, M.navy3, OF_X0 + 0.2, 1.62, -1.3, 0.01));
-  for (let i = 0; i < 8; i++) OF.add(caja(0.24, 0.32, 0.1, [M.navy3, M.g, M.cr2, M.red, M.navy2][i % 5], OF_X0 + 0.2, 1.8, -1.85 + i * 0.13, 0.01));
-  OF.add(caja(0.5, 1.05, 0.55, M.navy3, OF_X0 + 0.33, 0.525, -0.25, 0.02));
-  for (let i = 0; i < 3; i++) OF.add(caja(0.04, 0.03, 0.18, M.cr2, OF_X0 + 0.6, 0.25 + i * 0.32, -0.25, 0.005));
+  OF.add(caja(0.3, 0.04, 1.4, M.navy3, OF_X0 + 0.2, 1.62, 1.6, 0.01));
+  for (let i = 0; i < 8; i++) OF.add(caja(0.24, 0.32, 0.1, [M.navy3, M.g, M.cr2, M.red, M.navy2][i % 5], OF_X0 + 0.2, 1.8, 1.05 + i * 0.13, 0.01));
+  OF.add(caja(0.5, 1.05, 0.55, M.navy3, OF_X0 + 0.33, 0.525, 1.6, 0.02));
+  for (let i = 0; i < 3; i++) OF.add(caja(0.04, 0.03, 0.18, M.cr2, OF_X0 + 0.6, 0.25 + i * 0.32, 1.6, 0.005));
   // EL ESCRITORIO: tapa crema con canto navy, frente navy3 (tapa las piernas de Rubén), patas
   const DW = DESK.x1 - DESK.x0, DD = DESK.z1 - DESK.z0, DCX = (DESK.x0 + DESK.x1) / 2, DCZ = (DESK.z0 + DESK.z1) / 2;
   OF.add(caja(DW, 0.045, DD, mat(0xe9e6dc, 0.6), DCX, DESK.y - 0.022, DCZ, 0.01));
   OF.add(caja(DW + 0.02, 0.03, DD + 0.02, M.navy, DCX, DESK.y - 0.05, DCZ, 0.006));
   OF.add(caja(DW - 0.04, 0.64, 0.04, M.navy3, DCX, 0.4, DESK.z1 - 0.03, 0.01));
   // (r1) el frente del escritorio no es un liso: la chapa crema de la distribuidora
-  { const t = lienzo(1100, 330, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 34, w, 34); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(800, 84); x.fillText("DISTRIBUIDORA", w / 2, 82); x.font = F(900, 150); x.fillText("RUBÉN", w / 2, 212); }); OF.add(plano(1.0, 0.3, t, DCX + 0.12, 0.5, DESK.z1 - 0.005)); OF.add(caja(1.04, 0.34, 0.01, M.navy, DCX + 0.12, 0.5, DESK.z1 - 0.008, 0.004)); }
+  { const t = lienzo(1100, 330, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 34, w, 34); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(800, 84); x.fillText("DISTRIBUIDORA", w / 2, 82); x.font = F(900, 150); x.fillText("RUBÉN", w / 2, 212); }); CHAPAD = new THREE.Group(); OF.add(CHAPAD); CHAPAD.add(plano(1.0, 0.3, t, DCX + 0.2, 0.5, DESK.z1 + 0.004)); CHAPAD.add(caja(1.04, 0.34, 0.01, M.navy, DCX + 0.2, 0.5, DESK.z1 - 0.004, 0.004)); }
   for (const x of [DESK.x0 + 0.04, DESK.x1 - 0.04]) OF.add(caja(0.05, DESK.y - 0.06, DD - 0.04, M.navy3, x, (DESK.y - 0.06) / 2, DCZ, 0.01));
   // la silla de Rubén
   const silla = new THREE.Group(); silla.position.set(RUB.x, 0, RUB.z); OF.add(silla);

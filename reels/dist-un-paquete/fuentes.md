@@ -34,7 +34,7 @@ dice ningún mínimo en pesos: el agente dice "por mayor, por fardo cerrado". En
 - **Consultas del martes: 23** = 19 que querían uno solo + 3 comercios nuevos (Sergio y dos más) + 1 para Rubén. Parte 1:
   "Sin contestar 23". Parte 2: "Sin contestar 0".
 - **Vendido hoy: $ 0**: la parte 1 termina sin vender ni el paquete.
-- **Súper Héctor repone 10 fardos de moñitas**: 10 × $ 1.200 = $ 12.000 (el monto no se dice).
+- **Súper Héctor pide más moñitas** (rótulo, sin cantidad ni monto).
 - Horas: 10:02 Chela · 10:05 Sergio · 11:20 "Ya conseguí" · 11:30 Nico lo ve. Parte 2: 10:02, 10:05 y 10:20 en lo de Héctor.
 - Chela tiene 74. "La Blanqueada" es un barrio de Montevideo; "3 cuadras" es del caso.
 
@@ -58,3 +58,5 @@ Todo está en el repo (`reels/*/assets/sfx`), ver la tabla de `plan.md`. El que 
 - `sfx/fs-nudillos-metal.wav`: tres golpes en una puerta de metal, "Knocking on metal door" ("Two series of knocking on a
   metal door"), usuario deleted_user_958643, Freesound #254981, licencia **CC0 1.0**:
   https://freesound.org/people/deleted_user_958643/sounds/254981/ (preview HQ, tramo 0,27-0,97 s).
+- `sfx/bsb-canilla.wav` (el chorrito del termo en la parte 2): "Faucet" (#0042), BigSoundBank, CC0 1.0 (de
+  reels/ferreteria-google): https://bigsoundbank.com/faucet-s0042.html

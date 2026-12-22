@@ -13,7 +13,7 @@ const GL = {
   par("n8", ["Nada.", "Estábamos con", "la [señora.]"], 86, [1, 2]);
   par("c10", ["Ah, no.", "Yo quería [moñitas.]"], 80, [1]);
   GL.n12 = crearGlobo(["Fideos, arroz", "y aceite."], 82);
-  GL.s13a = crearGlobo(["~Sergio, por altavoz", "Eso."], 100); GL.s13 = crearGlobo(["~Sergio, por altavoz", "Eso. Por [mayor.]"], 100);
+  GL.s13a = crearGlobo(["~Sergio, por altavoz", "Eso."], 84); GL.s13 = crearGlobo(["~Sergio, por altavoz", "Eso. Por [mayor.]"], 84);
   par("h15", ["Rubén,", "¿me la [mandaste vos?]"], 74, [1]);
 }
 const ROTU = {
@@ -35,15 +35,15 @@ const CAM_A = [CHE.x, 1.3, CHE.z + 2.6, CHE.x - 0.125, 1.17, CHE.z, 25];   // (r
 const CAM_B = [0.34, 1.52, 1.6, 0.34, 1.3, -1.6, 36];
 const PLANOS = [
   ["P1", 0, null],
-  ["P2", T.p2, [[T.p2, 0.28, 1.5, 1.95, 0.29, 1.38, -1.5, 51], [T.p2c, 0.28, 1.5, 1.75, 0.29, 1.38, -1.5, 51]]],
+  ["P2", T.p2, [[T.p2, 0.27, 1.5, 2.15, 0.29, 1.36, -1.5, 52], [T.p2c, 0.27, 1.5, 2.03, 0.29, 1.36, -1.5, 52]]],
   ["P2c", T.p2c, [[T.p2c, CHE.x + 0.15, 1.3, CHE.z + 2.35, CHE.x + 0.08, 1.3, CHE.z, 42], [T.p2i, CHE.x + 0.13, 1.3, CHE.z + 2.2, CHE.x + 0.08, 1.3, CHE.z, 42]]],
   ["P2i", T.p2i, null],
   ["P3", T.p3, [[T.p3, 1.35, 1.5, 0.8, 0.93, 1.56, -1.55, 46], [T.p3r, 1.3, 1.5, 0.68, 0.93, 1.56, -1.55, 46]]],
   ["P3r", T.p3r, [[T.p3r, -0.15, 1.45, 0.45, 0.12, 1.36, -1.72, 42], [T.p3d, -0.12, 1.45, 0.25, 0.12, 1.36, -1.72, 42]]],
-  ["P3d", T.p3d, [[T.p3d, 0.42, 1.5, 1.6, 0.46, 1.36, -1.6, 47], [T.p3n, 0.42, 1.5, 1.52, 0.46, 1.36, -1.6, 47]]],
+  ["P3d", T.p3d, [[T.p3d, 0.46, 1.5, 1.75, 0.51, 1.36, -1.6, 47], [T.p3n, 0.46, 1.5, 1.7, 0.51, 1.36, -1.6, 47]]],
   ["P3n", T.p3n, [[T.p3n, 0.6, 1.52, 0.65, 0.92, 1.53, -1.55, 46], [T.p3i, 0.62, 1.52, 0.48, 0.92, 1.53, -1.55, 46]]],
   ["P3i", T.p3i, null],
-  ["P4", T.p4, [[T.p4, PX + 0.12, 1.3, DOCK.z - 4.0, PX + 0.28, 1.08, DOCK.z, 54], [T.p4x, PX + 0.12, 1.3, DOCK.z - 3.85, PX + 0.28, 1.08, DOCK.z, 54]]],
+  ["P4", T.p4, [[T.p4, PX + 0.12, 1.3, DOCK.z - 4.0, PX + 0.43, 1.08, DOCK.z, 54], [T.p4x, PX + 0.12, 1.3, DOCK.z - 3.85, PX + 0.43, 1.08, DOCK.z, 54]]],
   ["P4x", T.p4x, [[T.p4x, PX - 0.1, 1.33, DOCK.z - 2.9, PX + 0.04, 1.15, DOCK.z, 45], [T.p4b, PX - 0.1, 1.33, DOCK.z - 2.5, PX + 0.04, 1.18, DOCK.z, 45]]],
   ["P4b", T.p4b, [[T.p4b, PX - 0.02, 1.45, DOCK.z - 5.0, PX - 0.02, 1.14, DOCK.z - 1.1, 50], [T.p4i, PX - 0.02, 1.45, DOCK.z - 4.8, PX - 0.02, 1.14, DOCK.z - 1.1, 50]]],
   ["P4i", T.p4i, null],
@@ -56,7 +56,7 @@ const PLANOS = [
   ["Q1j", T.q1j, null],
   ["Q2i", T.q2, null],
   ["Q2f", T.q2f, null],
-  ["Q2d", T.q2d, [[T.q2d, 0.42, 1.5, 1.62, 0.46, 1.38, -1.6, 47], [T.q2s, 0.42, 1.5, 1.4, 0.46, 1.38, -1.6, 47]]],
+  ["Q2d", T.q2d, [[T.q2d, 0.46, 1.5, 1.75, 0.51, 1.38, -1.6, 47], [T.q2s, 0.46, 1.5, 1.58, 0.51, 1.38, -1.6, 47]]],
   ["Q2s", T.q2s, [[T.q2s, 0.62, 1.45, 0.62, 0.42, 1.3, -1.7, 48], [T.q2r, 0.6, 1.45, 0.5, 0.41, 1.3, -1.7, 48]]],
   ["Q2r", T.q2r, [[T.q2r, 0.32, 1.42, 0.8, 0.12, 1.34, -1.72, 42], [T.r14 + 0.4, 0.28, 1.42, 0.4, 0.12, 1.36, -1.72, 42], [T.q3, 0.27, 1.42, 0.32, 0.12, 1.36, -1.72, 42]]],
   ["Q3", T.q3, null],
@@ -65,7 +65,7 @@ const PLANOS = [
   ["Q4h", T.q4h, [[T.q4h, HV.x - 0.25, 1.62, HV.z + 2.6, HV.x + 0.06, 1.7, HV.z, 46], [T.q4r, HV.x - 0.23, 1.62, HV.z + 2.45, HV.x + 0.06, 1.7, HV.z, 46]]],
   ["Q4r", T.q4r, [[T.q4r, -0.12, 1.42, 0.55, 0.06, 1.33, -1.72, 42], [T.q4s, -0.1, 1.42, 0.35, 0.06, 1.33, -1.72, 42]]],
   ["Q4s", T.q4s, [[T.q4s, CX - 0.04, 1.5, FZ + 5.7, CX - 0.02, 1.62, FZ + 0.6, 50], [T.c, CX - 0.06, 1.5, FZ + 5.6, CX - 0.04, 1.62, FZ + 0.6, 50]]],
-  ["C", T.c, [[T.c, RC.x + 0.24, 1.42, RC.z - 2.75, RC.x + 0.28, 1.04, RC.z, 46], [DUR, RC.x + 0.22, 1.42, RC.z - 2.66, RC.x + 0.26, 1.05, RC.z, 46]]],
+  ["C", T.c, [[T.c, RC.x + 0.24, 1.42, RC.z - 2.75, RC.x + 0.31, 1.1, RC.z, 47], [DUR, RC.x + 0.22, 1.42, RC.z - 2.66, RC.x + 0.29, 1.11, RC.z, 46]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
 const LUGAR = { P1: "ofi", Q1: "ofi", P2: "ofi", P2c: "chapa", P2i: "ofi", P3: "ofi", P3r: "ofi", P3d: "ofi", P3n: "ofi", P3i: "ofi", P4: "dep", P4b: "dep", P4i: "dep", P4c: "dep", P4r: "dep", Q1i: "chapa", Q1c: "chapa", Q1j: "chapa", P4x: "dep", Q2s: "ofi", Q2i: "ofi", Q2f: "ofi", Q2d: "ofi", Q2r: "ofi", Q3: "ofi", Q4: "cal", Q4i: "cal", Q4h: "cal", Q4r: "ofi", Q4s: "cal", C: "dep" };
@@ -120,7 +120,7 @@ function poseChela(t, pa) {
     if (pa === "P4c") { pr.giro = Math.PI + 0.12; const mira = t < T.c10 + 0.35; pr.cabeza = { giro: mira ? 0.05 : 0.18 + 0.1 * Math.sin((t - T.c10) * 11) * (t < T.c10 + CORTE.c10 ? 1 : 0), asiente: mira ? 0.2 : 0, ladea: 0.05 }; pr.ojos = { x: mira ? 0 : 0.3, y: mira ? -0.75 : 0.05, abiertos: 1, feliz: 0.1 }; pr.cejas = { alto: 0.55, ang: 0.3 }; pr.boca.sonrisa = 0.35; }
   } else {
     pr = pose(CV.x, VER, CV.z, 0.42, t); cara(pr, { ...ALEGRE, boca: { sonrisa: 0.75, abierta: 0, ancho: 1.1 } }); pr.cabeza = { giro: 0.18, asiente: -0.05, ladea: 0.05 }; pr.ojos = { x: 0.35, y: 0.1, abiertos: 1, feliz: 0.2 };
-    if (pa === "Q4s") { const u = sg(t, T.q4s + 0.2, T.c); pr.x = CV.x - 0.2 * u; pr.z = CV.z + 0.75 * u; pr.giro = lerp(0.0, -0.45, eio(cl(u * 3))); pr.paso = u > 0.01 ? 0.5 : 0; pr.pasoVel = 13; pr.cabeza = { giro: lerp(0.2, 0.45, u), asiente: -0.02, ladea: 0.06 }; pr.boca = { sonrisa: 1, abierta: 0.15, ancho: 1.15 }; }
+    if (pa === "Q4s") { const u = sg(t, T.q4s + 0.2, T.c); pr.x = CV.x + 0.06 * u; pr.z = CV.z + 0.65 * u; pr.giro = lerp(0.0, -0.45, eio(cl(u * 3))); pr.paso = u > 0.01 ? 0.5 : 0; pr.pasoVel = 13; pr.cabeza = { giro: lerp(0.2, 0.45, u), asiente: -0.02, ladea: 0.06 }; pr.boca = { sonrisa: 1, abierta: 0.15, ancho: 1.15 }; }
   }
   for (const [k, e] of [["c1", "c1"], ["c3", "c3"], ["c5", "c5"], ["c9", "c9"], ["c10", "c10"], ["c1b", "c1"], ["c3b", "c3"], ["c5b", "c5"]]) bocaVoz(pr, t, T[k], ENV[e], 0.7);
   if (t < 0.12) { pr.boca.abierta = Math.max(pr.boca.abierta, 0.4); pr.boca.sonrisa = 0.3; }   // el cuadro 0 ya la encuentra hablando

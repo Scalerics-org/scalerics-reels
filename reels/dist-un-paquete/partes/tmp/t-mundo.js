@@ -55,10 +55,10 @@ function crearTallarines() {
 const MON_ = { w: 0.2, h: 0.21, d: 0.09 };
 const monT = lienzo(640, 230, (x, w, h) => { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, 12); x.fillRect(0, h - 12, w, 12); x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "MOÑITAS", 900, 118, w - 150); x.fillText("MOÑITAS", w / 2, h / 2 + 4); });
 const monoGeo = (() => {   // (r1) el moñito: dos alas con el borde ondulado, fruncidas en el pellizco (la masa se pliega al medio)
-  const A = 0.0215, B = 0.0145, nx = 14, ny = 9, pos = [], idx = [];
+  const A = 0.0255, B = 0.0185, nx = 14, ny = 9, pos = [], idx = [];
   for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
-    const u = (i / nx) * 2 - 1, v = (j / ny) * 2 - 1, au = Math.abs(u), alto = B * (0.26 + 0.74 * Math.pow(au, 0.8));
-    const x = u * A + Math.sign(u) * (au > 0.99 ? 0.0011 * Math.cos(j * Math.PI) : 0), y = v * alto, z = 0.0042 * Math.cos(v * Math.PI * 1.5) * (1 - au) + 0.0036 * Math.sin(v * 2.2) * au * Math.sign(u);
+    const u = (i / nx) * 2 - 1, v = (j / ny) * 2 - 1, au = Math.abs(u), alto = B * (0.17 + 0.83 * Math.pow(au, 0.9));
+    const x = u * A + Math.sign(u) * (au > 0.99 ? 0.0011 * Math.cos(j * Math.PI) : 0), y = v * alto, z = 0.0042 * Math.cos(v * Math.PI * 1.5) * (1 - au) + 0.002 * Math.sin(v * 2.2) * au * Math.sign(u);
     pos.push(x, y, z);
   }
   for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const a = i * (ny + 1) + j, b = a + ny + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
@@ -69,11 +69,12 @@ function crearMonitas() {
   // la almohadita: una superelipse (redondeada, no una bola); adentro, los moños en tres capas
   const forma = (kx, ky, kz) => { const e = new THREE.SphereGeometry(1, 36, 24), p = e.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), f = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.62); p.setXYZ(i, f(x) * kx, f(y) * ky, z * kz); } e.computeVertexNormals(); return e; };
   g.add(mesh(forma(w * 0.44, h * 0.44, d * 0.3), mat(0xe6b654, 0.7), 0, 0, 0));
-  semilla = 23;
-  for (const s of [-1, 1]) for (let i = 0; i < 5; i++) for (let k = 0; k < 5; k++) {
-    const x = (k - 2) * 0.0345 + (i % 2) * 0.012 - 0.006 + (az() - 0.5) * 0.004, y = -0.022 + i * 0.0265; if (Math.abs(x) > w * 0.38 || y > h * 0.42) continue;
+  semilla = 23; const PELL = mat(0xd99f3c, 0.55);
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) {
+    const x = (k - 1.5) * 0.047 + (i % 2 ? 0.01 : -0.01), y = -0.014 + i * 0.0305; if (Math.abs(x) > w * 0.38 || y > h * 0.42) continue;
     const r = Math.sqrt(Math.max(0.12, 1 - Math.pow(Math.abs(x) / (w * 0.49), 3) - Math.pow(Math.abs(y) / (h * 0.49), 3)));
-    const m = mesh(monoGeo, ms[(i + k) % 2], x, y, s * (d * 0.36 * r + 0.002 * ((i * 2 + k) % 3))); m.rotation.set((az() - 0.5) * 0.35, (s < 0 ? Math.PI : 0) + (az() - 0.5) * 0.4, (az() - 0.5) * 2.2); g.add(m);
+    const m = mesh(monoGeo, ms[(i + k) % 2], x, y, s * (d * 0.36 * r + 0.002 * ((i * 2 + k) % 3))); m.rotation.set((az() - 0.5) * 0.2, (s < 0 ? Math.PI : 0) + (az() - 0.5) * 0.2, (az() - 0.5) * 1.1 + ((i + k) % 2 ? 0.35 : -0.35)); g.add(m);
+    const pz = mesh(new THREE.CapsuleGeometry(0.0021, 0.0052, 3, 8), PELL, 0, 0, 0.0042); m.add(pz);
   }
   const fm = new THREE.MeshStandardMaterial({ map: monT, roughness: 0.55 });
   for (const s of [-1, 1]) { const f = new THREE.PlaneGeometry(w * 0.98, h * 0.33, 18, 1), p = f.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, d * 0.53 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(p.getX(i)) / (w * 0.5), 3.4)))); f.computeVertexNormals(); const m = mesh(f, fm, 0, -h * 0.265, 0); if (s < 0) m.rotation.y = Math.PI; g.add(m); }

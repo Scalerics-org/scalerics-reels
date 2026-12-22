@@ -77,7 +77,7 @@ function dibujarR(t, pa) {
   } else {
     const n = +k[6]; cabecera(x, CW, "Sergio", "contesta el agente de IA"); let y = 180;
     if (n > 0) y = burb(x, y, "Tengo 4 cantinas. ¿Venden por mayor?", { px: 50, ancho: 620, hora: "10:05" });
-    if (n > 1) y = burb(x, y, "¡Sí! ¿Cómo te llamás y qué llevás?", { lado: "D", px: 54, ancho: 600, quien: "Agente de IA" });
+    if (n > 1) y = burb(x, y, "¡Sí! ¿Cómo te llamás y qué llevás?", { lado: "D", px: 50, ancho: 610, quien: "Agente de IA" });
     if (n > 2) y = burb(x, y, "Sergio, La Blanqueada. Fideos, arroz y aceite.", { px: 50, ancho: 640 });
     if (n > 3) y = burb(x, y, "Va el catálogo. Te llama Nico.", { lado: "D", px: 58, ancho: 540, quien: "Agente de IA", tilde: true });
   }
@@ -124,8 +124,8 @@ function dibujarMon(t, pa) {
   if (t < P2) { for (let i = 0; i < 6; i++) { tarjeta(x, 30, 250 + i * 200, w - 60, 176, "#ffffff"); x.fillStyle = "#c9cdd4"; x.fillRect(66, 312 + i * 200, 480 - i * 40, 50); x.fillRect(w - 330, 312 + i * 200, 250, 50); } }
   else [["Querían uno solo", "19", "→ a un comercio cercano"], ["Comercios nuevos", "3", "→ a Nico"], ["Para vos, Rubén", "1", "→ el banco"], ["Sin contestar", "0", null]].forEach(([a, b, c], i) => {
     if (i >= n) return; const y = 244 + i * 304, alto = 284, v = i === 3; tarjeta(x, 30, y, w - 60, alto, v ? "#5ce611" : "#ffffff", v ? "#0b1220" : null);
-    x.fillStyle = "#0b1220"; x.font = F(900, v ? 112 : 88); x.fillText(a, 66, y + (c ? 96 : alto / 2)); if (c) { x.fillStyle = "#2f7a08"; ajustar(x, c, 800, 72, 800); x.fillText(c, 66, y + 204); }
-    x.fillStyle = "#0b1220"; x.font = F(900, 180); x.textAlign = "right"; x.fillText(b, w - 200, y + alto / 2 + 6); x.textAlign = "left"; if (i !== 2) tildeV(x, w - 112, y + alto / 2, 54);
+    x.fillStyle = "#0b1220"; ajustar(x, a, 900, v ? 104 : 88, 740); x.fillText(a, 66, y + (c ? 96 : alto / 2)); if (c) { x.fillStyle = "#2f7a08"; ajustar(x, c, 800, 72, 740); x.fillText(c, 66, y + 204); }
+    x.fillStyle = "#0b1220"; x.font = F(900, 168); x.textAlign = "right"; x.fillText(b, w - 200, y + alto / 2 + 6); x.textAlign = "left"; if (i !== 2) tildeV(x, w - 112, y + alto / 2, 54);
   });
   pantMon.needsUpdate = true;
 }

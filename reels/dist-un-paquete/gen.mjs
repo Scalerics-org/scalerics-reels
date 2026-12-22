@@ -130,18 +130,18 @@ const CHIP = `
 }
 // los chips de la hora
 const CHIPS = [
-  ["s01-chip", 0, T.p2, "Martes, 10:02.", null, 290, 46],
+  ["s01-chip", 0, T.p2, "Martes, 10:02.", null, 290, 42],
   ["s03-chip", T.p3, T.p3r, "11:30.", null, 290],
-  ["s13-chip", T.q1, T.q1i, "Martes, 10:02.", null, 290, 46],
+  ["s13-chip", T.q1, T.q1i, "Martes, 10:02.", null, 290, 42],
   ["s14-chip", T.q2, T.q2f, "10:05.", null, 290],
-  ["s15-chip", T.q4, T.q4h, "10:20.", null, 1500],
+  ["s15-chip", T.q4, T.q4a, "10:20.", null, 1500],
 ];
 for (const [id, ini0, fin0, txt, dia, top, px = 62] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `${CHIP}
-    P .chip { top: ${top}px; font-size: ${px}px; ${px < 60 ? "left: 26px; padding: 11px 20px 14px; border-width: 5px;" : ""} }`,
+    P .chip { top: ${top}px; font-size: ${px}px; ${px < 60 ? "left: 18px; padding: 10px 16px 13px; border-width: 5px;" : ""} }`,
     html: `      <div class="chip">${txt}</div>`,
     js: `      tl.fromTo(q(".chip"), { scale: 0.9, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);`,
   });
@@ -274,7 +274,7 @@ const caida = (t, vel, techo = -41) => s("sfx/pop.mp3", t, 0, { desde: 0.11, tec
 // ---- parte 1 ----
 // la música se corta SECA en la pausa antes de "Nada."; vuelve con el inserto
 s("bgm/pizzicato-lleno.wav", 0, 0, { dur: r2(T.p3d + 0.02), fin: 0.02, techo: -40 });
-s("bgm/pizzicato-lleno.wav", T.p3i, 0, { desde: 6.0, dur: r2(P1 - T.p3i + 0.05), fi: 0.05, fin: 0.25, techo: -40, duck: [[r2(T.nud - 0.12), r2(T.tope + 0.2), 0.75, 0.12]] });   // (r1) la cama baja en los nudillos y la persiana
+s("bgm/pizzicato-lleno.wav", T.p3i, 0, { desde: 6.0, dur: r2(P1 - T.p3i + 0.05), fi: 0.05, fin: 0.25, techo: -40, duck: [[r2(T.nud - 0.12), r2(T.tope + 0.2), 0.5, 0.12]] });   // (r1) la cama baja en los nudillos y la persiana
 oficina(0, T.p4, -47);
 voz("c1", T.c1, 0, aud); toque(fin("c1") + 0.0, -43); whoosh(fin("c1") + 0.02, -46);
 voz("r2", T.r2, -1); toque(fin("r2") + 0.02, -44);
@@ -288,7 +288,7 @@ whoosh(T.p3n - 0.03, -50); voz("n8", T.n8, 1);
 whoosh(T.p3i - 0.03, -47); s("sfx/ding.mp3", T.gracias, 0, { techo: -43, vel: 0.8 }); pop(T.rotOtro + 0.02, -43);
 s("sfx/fs-nudillos-metal.wav", T.nud, 0, { techo: -38, pico: -8, extra: 6 });
 // P4: la persiana, Chela, el paquete
-s("sfx/bsb-cortina.wav", T.sube, 0, { techo: -38, pico: -8, extra: 5.5, dur: 0.85, fin: 0.12 }); s("sfx/k-metal-pesado-0.wav", T.tope - 0.02, 0, { techo: -38, pico: -8, extra: 3.5 });
+s("sfx/bsb-cortina.wav", T.sube, 0, { techo: -38, pico: -8, extra: 5, dur: 0.85, fin: 0.12 }); s("sfx/k-metal-pesado-0.wav", T.tope - 0.02, 0, { techo: -38, pico: -8, extra: 3.5 });
 calle(T.sube + 0.2, P1, -45);
 whoosh(T.p4x - 0.03, -48); voz("c9", T.c9, 0); whoosh(T.p4b - 0.03, -47); s("sfx/k-bolsa-0.wav", T.p4b + 0.05, 0, { techo: -39 });
 whoosh(T.p4i - 0.03, -48); s("sfx/k-plastico.wav", T.p4i + 0.05, 0, { techo: -40, dur: 0.5, fin: 0.1 });

@@ -36,12 +36,12 @@
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x3814001ad600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "message": "[.WebGL-0x20c400176200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
           "data-start": "0",
-          "data-duration": "52.6667",
+          "data-duration": "52.5",
           "data-width": "1080",
           "data-height": "1920"
         },
@@ -53,17 +53,17 @@
           "height": 1920
         },
         "time": 0,
-        "url": "http://127.0.0.1:44095/"
+        "url": "http://127.0.0.1:46797/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x3814001ad600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "message": "[.WebGL-0x20c400176200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
           "data-start": "0",
-          "data-duration": "52.6667",
+          "data-duration": "52.5",
           "data-width": "1080",
           "data-height": "1920"
         },
@@ -75,17 +75,17 @@
           "height": 1920
         },
         "time": 0,
-        "url": "http://127.0.0.1:44095/"
+        "url": "http://127.0.0.1:46797/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x3814001ad600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "message": "[.WebGL-0x20c400176200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
           "data-start": "0",
-          "data-duration": "52.6667",
+          "data-duration": "52.5",
           "data-width": "1080",
           "data-height": "1920"
         },
@@ -96,18 +96,18 @@
           "width": 1080,
           "height": 1920
         },
-        "time": 2.926,
-        "url": "http://127.0.0.1:44095/"
+        "time": 2.917,
+        "url": "http://127.0.0.1:46797/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x3814001ad600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+        "message": "[.WebGL-0x20c400176200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
           "data-start": "0",
-          "data-duration": "52.6667",
+          "data-duration": "52.5",
           "data-width": "1080",
           "data-height": "1920"
         },
@@ -118,18 +118,18 @@
           "width": 1080,
           "height": 1920
         },
-        "time": 2.926,
-        "url": "http://127.0.0.1:44095/"
+        "time": 2.917,
+        "url": "http://127.0.0.1:46797/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x48c02958600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "message": "[.WebGL-0x229c001adc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
           "data-start": "0",
-          "data-duration": "52.6667",
+          "data-duration": "52.5",
           "data-width": "1080",
           "data-height": "1920"
         },
@@ -140,18 +140,18 @@
           "width": 1080,
           "height": 1920
         },
-        "time": 8.778,
-        "url": "http://127.0.0.1:44095/"
+        "time": 8.75,
+        "url": "http://127.0.0.1:46797/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x48c02958600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+        "message": "[.WebGL-0x229c001adc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
           "data-start": "0",
-          "data-duration": "52.6667",
+          "data-duration": "52.5",
           "data-width": "1080",
           "data-height": "1920"
         },
@@ -162,8 +162,8 @@
           "width": 1080,
           "height": 1920
         },
-        "time": 8.778,
-        "url": "http://127.0.0.1:44095/"
+        "time": 8.75,
+        "url": "http://127.0.0.1:46797/"
       }
     ]
   },
@@ -176,7 +176,7 @@
       {
         "code": "canvas_content_at_edge",
         "severity": "warning",
-        "time": 2.926,
+        "time": 2.917,
         "selector": "#tres",
         "message": "Canvas content touches the frame edge (left, right, bottom).",
         "rect": {
@@ -207,24 +207,24 @@
           "width": 1080,
           "height": 1920
         },
-        "firstSeen": 2.926,
-        "lastSeen": 49.741,
+        "firstSeen": 2.917,
+        "lastSeen": 49.583,
         "occurrences": 7,
         "heldMs": 0,
         "times": [
-          2.926,
-          14.63,
-          20.481,
-          26.333,
-          38.037,
-          43.889,
-          49.741
+          2.917,
+          14.583,
+          20.417,
+          26.25,
+          32.083,
+          37.917,
+          49.583
         ]
       },
       {
         "code": "canvas_overflow",
         "severity": "info",
-        "time": 2.926,
+        "time": 2.917,
         "selector": "#precarga",
         "message": "Text extends outside the composition canvas.",
         "rect": {
@@ -257,26 +257,26 @@
           "width": 298.2,
           "height": 50
         },
-        "firstSeen": 2.926,
-        "lastSeen": 49.741,
+        "firstSeen": 2.917,
+        "lastSeen": 49.583,
         "occurrences": 9,
         "heldMs": 0,
         "times": [
-          2.926,
-          8.778,
-          14.63,
-          20.481,
-          26.333,
-          32.185,
-          38.037,
-          43.889,
-          49.741
+          2.917,
+          8.75,
+          14.583,
+          20.417,
+          26.25,
+          32.083,
+          37.917,
+          43.75,
+          49.583
         ]
       },
       {
         "code": "canvas_overflow",
         "severity": "info",
-        "time": 2.926,
+        "time": 2.917,
         "selector": "#precarga2",
         "message": "Text extends outside the composition canvas.",
         "rect": {
@@ -309,26 +309,26 @@
           "width": 74.89,
           "height": 50
         },
-        "firstSeen": 2.926,
-        "lastSeen": 49.741,
+        "firstSeen": 2.917,
+        "lastSeen": 49.583,
         "occurrences": 9,
         "heldMs": 0,
         "times": [
-          2.926,
-          8.778,
-          14.63,
-          20.481,
-          26.333,
-          32.185,
-          38.037,
-          43.889,
-          49.741
+          2.917,
+          8.75,
+          14.583,
+          20.417,
+          26.25,
+          32.083,
+          37.917,
+          43.75,
+          49.583
         ]
       },
       {
         "code": "canvas_overflow",
         "severity": "info",
-        "time": 2.926,
+        "time": 2.917,
         "selector": "#precarga3",
         "message": "Text extends outside the composition canvas.",
         "rect": {
@@ -361,34 +361,34 @@
           "width": 168,
           "height": 52
         },
-        "firstSeen": 2.926,
-        "lastSeen": 49.741,
+        "firstSeen": 2.917,
+        "lastSeen": 49.583,
         "occurrences": 9,
         "heldMs": 0,
         "times": [
-          2.926,
-          8.778,
-          14.63,
-          20.481,
-          26.333,
-          32.185,
-          38.037,
-          43.889,
-          49.741
+          2.917,
+          8.75,
+          14.583,
+          20.417,
+          26.25,
+          32.083,
+          37.917,
+          43.75,
+          49.583
         ]
       }
     ],
-    "duration": 52.6667,
+    "duration": 52.5,
     "samples": [
-      2.926,
-      8.778,
-      14.63,
-      20.481,
-      26.333,
-      32.185,
-      38.037,
-      43.889,
-      49.741
+      2.917,
+      8.75,
+      14.583,
+      20.417,
+      26.25,
+      32.083,
+      37.917,
+      43.75,
+      49.583
     ],
     "transitionSamples": [],
     "transitionSamplesDropped": 0,
@@ -413,11 +413,11 @@
     "findings": [],
     "enabled": true,
     "samples": [
-      2.926,
-      14.63,
-      26.333,
-      38.037,
-      49.741
+      2.917,
+      14.583,
+      26.25,
+      37.917,
+      49.583
     ],
     "checked": 6,
     "passed": 6
@@ -431,7 +431,7 @@
       {
         "code": "dead_stretch",
         "severity": "warning",
-        "message": "Nothing on screen changes for 4.74 s (1.62–6.37 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "message": "Nothing on screen changes for 4.63 s (1.63–6.25 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "index.html",
@@ -441,15 +441,15 @@
           "width": 0,
           "height": 0
         },
-        "time": 1.622,
-        "seconds": 4.743,
+        "time": 1.625,
+        "seconds": 4.625,
         "floorSeconds": 3,
-        "until": 6.365
+        "until": 6.25
       },
       {
         "code": "dead_stretch",
         "severity": "warning",
-        "message": "Nothing on screen changes for 3.99 s (6.49–10.48 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "message": "Nothing on screen changes for 4.00 s (6.38–10.38 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "index.html",
@@ -459,15 +459,15 @@
           "width": 0,
           "height": 0
         },
-        "time": 6.49,
-        "seconds": 3.993,
+        "time": 6.375,
+        "seconds": 4,
         "floorSeconds": 3,
-        "until": 10.483
+        "until": 10.375
       },
       {
         "code": "dead_stretch",
         "severity": "warning",
-        "message": "Nothing on screen changes for 10.73 s (12.48–23.21 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "message": "Nothing on screen changes for 10.88 s (12.25–23.13 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "index.html",
@@ -477,53 +477,53 @@
           "width": 0,
           "height": 0
         },
-        "time": 12.48,
-        "seconds": 10.733,
+        "time": 12.25,
+        "seconds": 10.875,
         "floorSeconds": 3,
-        "until": 23.213
+        "until": 23.125
       },
       {
         "code": "line_unread",
         "severity": "warning",
-        "message": "\"U n a g e n t e\" (8 words) is on screen 1.73 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "message": "\"U n a g e n t e\" (8 words) is on screen 1.90 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
         "text": "U n a g e n t e",
         "selector": "span.linea.a",
         "dataAttributes": {},
         "sourceFile": "compositions/cartel.html",
         "bbox": {
-          "x": 131.43,
-          "y": 658.14,
-          "width": 321.47,
-          "height": 165.66999999999996
+          "x": 120.55,
+          "y": 604.75,
+          "width": 526.99,
+          "height": 217.61
         },
-        "time": 23.307,
+        "time": 23.172,
         "words": 8,
-        "seconds": 1.732,
+        "seconds": 1.898,
         "floorSeconds": 2.175
       },
       {
         "code": "line_unread",
         "severity": "warning",
-        "message": "\"m á s t a r d e …\" (8 words) is on screen 0.54 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "message": "\"m á s t a r d e …\" (8 words) is on screen 0.80 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
         "text": "m á s t a r d e …",
         "selector": "span.linea.c",
         "dataAttributes": {},
         "sourceFile": "compositions/cartel.html",
         "bbox": {
-          "x": 87.52,
-          "y": 982.28,
-          "width": 416.89000000000004,
-          "height": 209.5999999999999
+          "x": 84.29,
+          "y": 968.79,
+          "width": 601.1899999999999,
+          "height": 221.92000000000007
         },
-        "time": 24.5,
+        "time": 24.273,
         "words": 8,
-        "seconds": 0.538,
+        "seconds": 0.797,
         "floorSeconds": 2.175
       },
       {
         "code": "dead_stretch",
         "severity": "warning",
-        "message": "Nothing on screen changes for 4.87 s (27.58–32.45 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "message": "Nothing on screen changes for 4.88 s (27.63–32.50 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "index.html",
@@ -533,15 +533,15 @@
           "width": 0,
           "height": 0
         },
-        "time": 27.581,
-        "seconds": 4.868,
+        "time": 27.625,
+        "seconds": 4.875,
         "floorSeconds": 3,
-        "until": 32.449
+        "until": 32.5
       },
       {
         "code": "dead_stretch",
         "severity": "warning",
-        "message": "Nothing on screen changes for 9.48 s (34.32–43.81 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "message": "Nothing on screen changes for 8.50 s (35.25–43.75 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "index.html",
@@ -551,15 +551,15 @@
           "width": 0,
           "height": 0
         },
-        "time": 34.321,
-        "seconds": 9.485,
+        "time": 35.25,
+        "seconds": 8.5,
         "floorSeconds": 3,
-        "until": 43.806
+        "until": 43.75
       },
       {
         "code": "dead_stretch",
         "severity": "warning",
-        "message": "Nothing on screen changes for 3.87 s (45.55–49.42 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "message": "Nothing on screen changes for 5.00 s (44.38–49.38 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "index.html",
@@ -569,10 +569,10 @@
           "width": 0,
           "height": 0
         },
-        "time": 45.553,
-        "seconds": 3.869,
+        "time": 44.375,
+        "seconds": 5,
         "floorSeconds": 3,
-        "until": 49.422
+        "until": 49.375
       },
       {
         "code": "line_unread",
@@ -583,14 +583,14 @@
         "dataAttributes": {},
         "sourceFile": "compositions/s11-cierre.html",
         "bbox": {
-          "x": 295.91,
-          "y": 1528.19,
-          "width": 488.18,
-          "height": 59.25
+          "x": 295.04,
+          "y": 1527.85,
+          "width": 489.92,
+          "height": 59.47000000000003
         },
-        "time": 51.005,
+        "time": 50.836,
         "words": 5,
-        "seconds": 1.666,
+        "seconds": 1.668,
         "floorSeconds": 2
       },
       {
@@ -602,14 +602,14 @@
         "dataAttributes": {},
         "sourceFile": "compositions/s11-cierre.html",
         "bbox": {
-          "x": 292.44,
-          "y": 1585.06,
-          "width": 495.10999999999996,
-          "height": 59.25999999999999
+          "x": 291.56,
+          "y": 1584.93,
+          "width": 496.87000000000006,
+          "height": 59.47000000000003
         },
-        "time": 51.005,
+        "time": 50.836,
         "words": 3,
-        "seconds": 1.666,
+        "seconds": 1.668,
         "floorSeconds": 2
       },
       {
@@ -621,20 +621,20 @@
         "dataAttributes": {},
         "sourceFile": "compositions/s11-cierre.html",
         "bbox": {
-          "x": 381.48,
-          "y": 1651.43,
-          "width": 317.03999999999996,
-          "height": 59.25
+          "x": 380.92,
+          "y": 1651.53,
+          "width": 318.16,
+          "height": 59.460000000000036
         },
-        "time": 51.005,
+        "time": 50.836,
         "words": 2,
-        "seconds": 1.666,
+        "seconds": 1.668,
         "floorSeconds": 2
       }
     ],
     "enabled": true,
     "step": 0.125,
-    "samples": 422
+    "samples": 420
   },
   "audio": {
     "ok": true,
@@ -654,9 +654,9 @@
     "findingFiles": []
   },
   "saved": {
-    "id": "6d507fbc-cd67-4694-a14f-8156b1889239",
-    "revision": "8720b32a-1b35-4314-9d23-994febd7ccf1",
-    "report": "/home/user/scalerics-reels/reels/dist-un-paquete/.hyperframes/artifacts/checks/6d507fbc-cd67-4694-a14f-8156b1889239.json",
+    "id": "5f1e525a-a9d2-4fc7-b6f9-046f378b013d",
+    "revision": "4596a299-2dda-4d98-b91b-76a6456cff43",
+    "report": "/home/user/scalerics-reels/reels/dist-un-paquete/.hyperframes/artifacts/checks/5f1e525a-a9d2-4fc7-b6f9-046f378b013d.json",
     "attribution": "recorded-revision"
   },
   "_meta": {

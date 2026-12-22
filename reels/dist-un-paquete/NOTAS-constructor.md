@@ -71,3 +71,29 @@ Planos (s): ver T en assets/tiempos3d.js y PLANOS en partes/tmp/t-escena.js. P1 
 - 17,8-18,3: Nico acompaña la persiana con las manos, no la agarra; sale por el borde izquierdo mientras sube.
 - La respuesta larga del agente en Q1i (~27,7-29,3) se lee justo: 19 palabras en 1,6 s.
 - Q1 sin Nico (está solo Rubén, a propósito: nadie atiende el teléfono).
+
+## Corrección r1 (revision-arte-r1, revision-sonido-r1, revision-guion-r1)
+**52,5 s** · parte 1 0-23,13 · cartel 23,13-25,17 (2,04) · parte 2 25,17-49,32 · cierre 49,32-52,5 (3,18) · **parte 2 + cierre 27,33 s = 52,1 %**.
+- **Altas:** A1 el piso del depósito termina donde empieza el de la oficina (verificado con 20 cuadros seguidos) · A2 el celular de
+  Chela en la parte 1 no dice "Agente de IA" · A3 lentes adelante de la nariz, aros completos, puente apoyado, nariz más chica ·
+  A4 el celular de Héctor con la tapa a la vista, la mano por fuera · A5 el iris abre con la cara entera de Chela.
+- **Chela:** al hablar el labio rodea la boca (`labioContorno` en personajes.js, para los cuatro), sin pestañas de bloque ni
+  palitos; el borde del pelo cerrado con dos filas de ondas (mirada de frente, 3/4 y perfil); bolsa abierta, asas en el puño.
+- **M17 (P2i):** el celular recostado contra el termo, al lado del mate, vibra; Rubén y Nico se miran entre ellos.
+- **M6 / M14:** plano nuevo Q2s: el celular en altavoz en primer término, ondas, la burbuja sale de ahí ("Sergio, por altavoz");
+  Rubén escucha atrás. Planos a dos más cerca; en P2, la chapa DISTRIBUIDORA RUBÉN en el frente del escritorio.
+- **M8:** la persiana sube en dos tiempos (zapatos y bolsa, pausa, todo) con las manos de Nico delante; P4x, corte a Chela.
+- **M5** moñitas nuevas (moño ondulado con pellizco, dentro del film, 0,56 s) · M9 el atril muestra "Agente de IA escuchando" ·
+  M10 14 palabras solas 1,36 s · M11 chat de Sergio 2,58 s, el último 1,02 s · M12 "más tarde…" completo ~0,65 s · M13 cartel con aire ·
+  M15 monitor vertical · M16 chips en y ≥ 285 sin pisar el pelo · M7 cola entera.
+- **Guion:** "¡Sí! ¿Cómo te llamás y qué llevás?" · "Sin contestar" fijo en 23 · "Súper Héctor pide más moñitas ✓" · "Para vos,
+  Rubén → el banco" · resaltado "setenta y cuatro".
+- **Voz:** 12-nico cortada en el silencio de 2,95 s ("…arroz y aceite."), ×1,12. El resto, las mismas tomas. STT sin gasto nuevo.
+- **Sonido:** nudillos y persiana ~6 dB más fuertes con la cama abajo; narrador 0,04 s después del corte; cara de Rubén 0,86 s;
+  h15 +2,2, n6 y r4 +2, c5b y r16 -1; chorrito del termo (bsb-canilla, CC0); sin sorbos; la música vuelve al TERMINAR los remates.
+- Recortes: Q1s fuera, aires de P1/P2/P3/P4.
+- **Sin corregir:** B1 en parte (manos de los insertos rehechas en r1, los dedos siguen siendo cápsulas) · B2 en parte (la mano va detrás del
+  celular, sin pulgar adelante) · B10 el modelo no tiene mano abierta: el saludo sigue siendo un puño, ella avanza hacia cámara ·
+  B12 los zapatos de Rubén se ven debajo de la línea final · B9 el mate sigue medio tapado por el fardo en P1.
+- Pasadas: q1 y q2 (cada 0,5 s desde 0,1 y 0,35, reel entero) y ct (un cuadro antes y después de cada corte). check 0 errores.
+- Render r2 (30 fps): 14 min 45 s (sin esperar el candado). -14,0 LUFS, pico -2,7 dBTP.

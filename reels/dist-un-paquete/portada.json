@@ -1,5 +1,5 @@
 {
- "t": 20.0,
+ "t": 19.7,
  "chica": "Vendemos por mayor.",
  "grande": "¿Y medio paquete?",
  "sello": "DISTRIBUIDORAS",
@@ -9,5 +9,5 @@
  "foco": "30%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
- "fondo_limpio": "portada-src/fondo-limpio-20.0.png"
+ "fondo_limpio": "portada-src/fondo-limpio-19.7.png"
 }

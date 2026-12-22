@@ -18,7 +18,7 @@ const manoPaq = (() => { const g = new THREE.Group(), m = mat(ELENCO.chela.piel,
   const mg = mesh(new THREE.CylinderGeometry(0.048, 0.055, 0.24, 18), mat(ELENCO.chela.camisa, 0.75), 0.02, -0.24, -0.06); mg.rotation.z = 0.12; g.add(mg); g.add(mesh(new THREE.TorusGeometry(0.046, 0.011, 8, 20), M.cr, 0.006, -0.125, -0.058).rotateX(Math.PI / 2)); scene.add(g); return g; })();
 const manoMon = (() => { const g = manoPaq.clone(), k = MON_.w / TAL.w; for (const o of g.children) if (o.geometry.type === "CapsuleGeometry") { o.position.x += Math.sign(o.position.x) * 0.034; o.position.y += 0.012; } else o.position.y -= 0.0; g.children[0].scale.x *= 1.5; scene.add(g); return g; })();
 // las ondas del altavoz (tres arcos verdes al costado del celular)
-const ONDAS = new THREE.Group(); scene.add(ONDAS); for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(0.035 + i * 0.034, 0.0065, 8, 20, 1.5), new THREE.MeshBasicMaterial({ color: C.g, transparent: true, toneMapped: false })); m.rotation.z = Math.PI - 0.75; ONDAS.add(m); }
+const ONDAS = new THREE.Group(); scene.add(ONDAS); for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(0.02 + i * 0.019, 0.0048, 8, 20, 1.5), new THREE.MeshBasicMaterial({ color: C.g, transparent: true, toneMapped: false })); m.rotation.z = Math.PI - 0.75; ONDAS.add(m); }
 const SUELTOS = [ONDAS, celR, celC, celN, celH, mate, mateM, fardo, fardoAb, paqT, paqM, PALLET, BOLSA, ATRIL, manoRu, manoCh, manoNi, manoPaq, manoMon];
 const _q = new THREE.Quaternion();
 // la bolsa cuelga del antebrazo derecho de Chela
@@ -55,7 +55,7 @@ function renderAt(tIn) {
   for (const o of SUELTOS) o.visible = false;
   for (const p of TODOS) p.raiz.visible = false;
   dibujarR(t, pa); dibujarC(t, pa); dibujarN(t, pa); dibujarMon(t, pa);
-  const ofi = lugar === "ofi";
+  const ofi = lugar === "ofi"; CHAPAD.visible = pa === "P2";
   { const m = pa === "Q4r" ? 20 : t >= T.p3 && !parte2 ? 90 : t >= T.q2 ? 5 : 2; agujaM.rotation.z = -((m % 60) / 60) * Math.PI * 2; agujaH.rotation.z = -((10 + m / 60) / 12) * Math.PI * 2; }
   ponerPersiana(pa === "P4" ? (0.19 * eio(sg(t, T.sube, T.sube + 0.14)) + 0.81 * eio(sg(t, T.sube + 0.27, T.tope))) : lugar === "dep" ? 1 : 0);
   // ================= LA OFICINA =================
@@ -116,9 +116,9 @@ function renderAt(tIn) {
     const oreja = hector.cabeza.localToWorld(V3(0.31, 0.24, 0.1)); 
     if (pa === "Q4h") { ph.manoD = [-0.24, 0.62, 0.36]; ph.codoD = [-1, -0.8, 0.0]; }
     if (pa === "Q4s") Object.assign(ph, saludo(t + 0.2, "D", 0.8));
-    celH.visible = true; celH.scale.setScalar(1.3); hector.poner(ph); const oy = hector.cabeza.localToWorld(V3(0.36, 0.2, 0.13)); celH.position.copy(pa === "Q4h" ? oy : hector.cuerpo.localToWorld(V3(0.16, 0.36, 0.34)));
+    celH.visible = true; celH.scale.setScalar(1.3); hector.poner(ph); const oy = hector.cabeza.localToWorld(V3(0.37, 0.25, 0.15)); celH.position.copy(pa === "Q4h" ? oy : hector.cuerpo.localToWorld(V3(0.16, 0.36, 0.34)));
     if (pa === "Q4h") { celH.quaternion.copy(hector.cabeza.getWorldQuaternion(_q)); celH.rotateY(-Math.PI / 2 - 0.75); celH.rotateZ(0.16); } else { celH.lookAt(cabezaW(hector).add(V3(0, 0.1, 0))); }
-    celH.updateMatrixWorld(true); ph.manoI = aCuerpo(hector, celH.localToWorld(pa === "Q4h" ? V3(0, -0.058, -0.052) : V3(0, -0.06, -0.034))); ph.codoI = [1, -0.7, -0.1]; hector.poner(ph);
+    celH.updateMatrixWorld(true); ph.manoI = aCuerpo(hector, celH.localToWorld(pa === "Q4h" ? V3(0, -0.085, -0.03) : V3(0, -0.06, -0.034))); ph.codoI = [1, -0.7, -0.1]; hector.poner(ph);
   }
   // ---- cámara ----
   ponerCam(cp, t);
@@ -132,13 +132,13 @@ function renderAt(tIn) {
   };
   if (pa === "P2i") {   // (r1) el celular quedó en el escritorio, recostado contra el termo, al lado del mate: vibra y ellos se miran entre ellos
     const v = [T.sergio, T.medio].some((k) => t >= k && t < k + 0.3) ? Math.sin(t * 150) * 0.006 : 0;
-    celR.visible = true; celR.scale.setScalar(2.35); celR.position.set(0.33 + v, DESK.y + 0.175, -0.62); celR.rotation.set(-0.62, 0.02, v * 2); mate.visible = false; mateM.visible = true; mateM.scale.setScalar(1.1); mateM.position.set(-0.03, DESK.y, -0.66); termo.position.set(0.33, DESK.y, -0.88); termo.rotation.set(0, 0, 0); fardo.visible = false;
-    const k = sg(t, T.p2i, T.p3); ponerCam([0.33, lerp(1.86, 1.84, k), lerp(0.36, 0.3, k), 0.33, 1.13, -1.0, 47], t, true);
+    celR.visible = true; celR.scale.setScalar(3.3); celR.position.set(0.42 + v, DESK.y + 0.2, -0.6); celR.rotation.set(-0.42, 0.0, v * 2); mate.visible = false; mateM.visible = true; mateM.scale.setScalar(1.1); mateM.position.set(0.06, DESK.y, -0.78); termo.position.set(0.36, DESK.y, -0.86); nico.raiz.position.x = 0.71; termo.rotation.set(0, 0, 0); fardo.visible = false;
+    const k = sg(t, T.p2i, T.p3); ponerCam([0.4, 1.62, lerp(0.1, 0.05, k), 0.4, 1.14, -1.0, 62], t, true);
   }
   if (pa === "Q2s") {   // (r1) el celular de Nico en altavoz, en primer término; atrás, Rubén escucha
-    nico.raiz.visible = false; celN.visible = true; celN.scale.setScalar(1.75); celN.position.set(0.7, 1.2, -0.52); celN.rotation.set(-0.06, -0.06, -0.05); celN.updateMatrixWorld(true);
+    nico.raiz.visible = false; celN.visible = true; celN.scale.setScalar(1.75); celN.position.set(0.66, 1.18, -0.5); celN.rotation.set(-0.06, -0.06, -0.05); celN.updateMatrixWorld(true);
     manoNi.visible = true; manoNi.scale.setScalar(1.75); manoNi.position.copy(celN.position); manoNi.quaternion.copy(celN.quaternion);
-    ONDAS.visible = true; ONDAS.position.copy(celN.localToWorld(V3(-0.055, 0.045, 0.004))); ONDAS.quaternion.copy(celN.quaternion); ONDAS.children.forEach((o, i) => { const u = (t * 2.2 + 1 - i / 3) % 1; o.visible = t >= T.s13; o.material.opacity = 0.35 + 0.65 * (1 - u); });
+    ONDAS.visible = true; ONDAS.position.copy(celN.localToWorld(V3(-0.052, 0.02, 0.004))); ONDAS.quaternion.copy(celN.quaternion); ONDAS.children.forEach((o, i) => { const u = (t * 2.2 + 1 - i / 3) % 1; o.visible = t >= T.s13; o.material.opacity = 0.35 + 0.65 * (1 - u); });
   } else manoNi.scale.setScalar(1);
   if (pa === "P3i") insCel(celR, manoNi, 0.5, 1.36, 0.3, 0.0, T.p3i, 0.66, -0.006);
   if (pa === "Q1i" || pa === "Q1j") { insCel(celC, manoCh, CHE.x, 1.35, CHE.z + 0.5, 0.0, pa === "Q1i" ? T.q1i : T.q1j, 0.66, 0.0145); }
