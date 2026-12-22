@@ -334,7 +334,7 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-22T03:20 -->
-- 22-12 · `taller-esta-pronto` · Talleres mecánicos · Sistema a medida de órdenes con seguimiento (cada cambio de estado de la orden le llega solo al cliente por WhatsApp con foto: recibido, en diagnóstico, en reparación, listo para retirar; panel del taller con el estado de cada auto) · Línea "ANTES QUE TODO", completo con Óscar · cierre "Comentá PRONTO" · reservado por la corrida del 22-12
+- 22-12 · `taller-el-rayon` · Talleres mecánicos · Sistema a medida de recepción del auto (al ingresar, la orden registra con fotos rayones y golpes, kilómetros, nafta y lo que queda adentro; al cliente le llega por WhatsApp para confirmar con un toque; al entregar, se compara) · Línea "ANTES QUE TODO", completo con Óscar · cierre "Comentá RAYÓN" · reservado por la corrida del 22-12 (taller-esta-pronto ya existía del 18-11)
 - 22-12 · `gym-pausa` · Gimnasios y estudios · Sistema de socios a medida con pausa de membresía (el socio pausa desde el celular con fecha de vuelta, la cuota se frena y se reanuda sola, aviso automático el día antes de volver con su clase reservada; panel "En pausa / Vuelven esta semana") · Línea "ANTES QUE TODO", completo con Mauro · cierre "Comentá PAUSA" · reservado por la corrida del 22-12
 
 
