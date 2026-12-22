@@ -335,7 +335,7 @@
 - 22-12 · `gym-pausa` · Gimnasios y estudios · Sistema de socios a medida con pausa de membresía (el socio pausa desde el celular con fecha de vuelta, la cuota se frena y se reanuda sola, aviso el día antes con su clase reservada; paneles "En pausa" y "Vuelven esta semana") · Línea "ANTES QUE TODO", completo con Mauro, Graciela y Sole: diciembre 19:00 "Mauro, ¿me congelás enero? Me voy a la playa." / "Hecho. Quedás congelada." (post-it en la puerta del FREEZER); "Yo congelo hasta que vuelva."; 12 post-its que el calor de enero despega; "Mauro, me cobraste enero." / "Imposible. Estás en el freezer." / "…Se descongelaron." ($ 5.700 a devolver); "¿Y Sole?" / "Se quedó en Valizas. Vende tortas fritas." (5 no volvieron · $ 9.500 por mes) · cartel "Un sistema de socios más tarde…" · parte 2: "Pausala vos. Dos toques."; "¿Hasta cuándo? Y… febrero."; "Ah, cierto. Voy."; "Enero, no. Febrero, sí."; "¡Volví! Traje tortas fritas." · cierre "Comentá PAUSA" · 51,3 s, solución 51 % · 3 rondas de revisión + arte final · [formato completo con cartel · estilo 3D gimnasio, fondo navy]
 
 ## En curso
-<!-- corrida-activa: 2026-12-22T18:20 -->
+<!-- corrida-activa: 2026-12-22T18:21 -->
 
 
 
@@ -344,7 +344,7 @@
 
 
 - 22-12 · `corralon-falta-una` · Ferreterías y corralones · Tienda online con calculadora de materiales y partida (el cliente pone los m², calcula las cajas con el sobrante para cortes, ve el stock de la misma partida y queda reservada) · dolor: al piso le faltó una caja y de ese tono no viene más · Comentá CAJAS
-- 22-12 · `dist-un-paquete` · Distribuidoras · Agente de IA (atiende el WhatsApp: al que quiere uno solo le dice que venden por mayor y qué comercio cercano lo tiene; al comercio nuevo le toma los datos y se lo pasa al vendedor) · dolor: "¿Me vendés un paquete?" todo el día y el comercio que quería comprar por mayor se cansó de esperar · Comentá MAYORISTA
+- 22-12 · `dist-un-paquete` · Distribuidoras · Agente de IA (atiende el WhatsApp: al que quiere uno solo le dice que venden por mayor y qué comercio cercano lo tiene; al comercio nuevo le toma los datos y se lo pasa al vendedor) · dolor: "¿Me vendés un paquete?" todo el día y el comercio que quería comprar por mayor se cansó de esperar · Comentá MAYOR
 - 13-11 · `te-queda` · Sistema de stock a medida (sabés qué te queda sin ir a mirar y te avisa antes de que se acabe) · Para mandar completo con Rubén: "¿Te queda polenta?", viajes al sótano por la trampa, el cuarto viaje vuelve con el dulce de leche y Héctor: "Ah, no. Era para saber." · cartel "Un sistema más tarde…" · almacén a la siesta, pared navy #1f3254 con azulejos crema y sótano navy claro · EN PAUSA desde 14-11 (no tomar, no publicar): está ambientado en el almacén con ELENCO.almacenero y desde el 13-11 Rubén es dueño de distribuidora (CLAUDE.md, punto 6 de "LO PRIMERO"); el trabajo quedó en la rama reel/te-queda (ronda 2 de revisión). Si Juan quiere, se rehace en la distribuidora.
 
 
