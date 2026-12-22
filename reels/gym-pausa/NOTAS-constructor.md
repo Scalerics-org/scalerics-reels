@@ -191,3 +191,9 @@ entra con el rótulo). Sin cambios: B1, B3, B4, B5, B6, B10, B11, B12.
 - Portada: CAM_PORTADA sobre P2b (la puerta llena), la puerta un poco más abajo para que FREEZER no quede bajo el velo.
 - Render r1: 51,01 s, 37 min 49 s de render (+ ~38 min de espera de candado detrás de taller-el-rayon); -14,0 LUFS,
   pico -3,3; máximo sin voz -32,7 LUFS sobre el mp4. El render final con P4g corregido: ver abajo.
+- **Render final r1** (con P4g corregido): renders/gym-pausa-final.mp4, 51,01 s, render 36 min 46 s (+ re-codificación
+  ~1 min; esperó el candado ~40 min); -14,0 LUFS, pico -3,3 dBFS. P4g verificado en el mp4 (20,5 s: Graciela de frente).
+- portada.png regenerada (fondo limpio portada-src/fondo-limpio-P2b.png: la puerta del FREEZER con los 12 post-its) y
+  mirada: se leen los 12 post-its; el sello GIMNASIOS tapa "FR" de FREEZER (queda "EEZER"); el resto bien.
+- Queda flojo: el cartel tiene ~0,35 s de verde sin texto antes del iris; P3e sin la mano en cuadro (el palo sale por el
+  borde izquierdo); Q5g sin guía a la tablet (la tapa Sole); bajos B1, B3-B6, B10, B11 sin tocar.

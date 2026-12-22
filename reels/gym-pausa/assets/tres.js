@@ -1434,7 +1434,7 @@ function renderAt(tIn) {
   luces(pa);
   renderer.render(scene, camera);
 }
-const CAM_PORTADA = [HEL.x - 0.03, 1.3, HF + 2.25, HEL.x - 0.03, 1.02, HF, 42];
+const CAM_PORTADA = [HEL.x - 0.03, 1.41, HF + 2.25, HEL.x - 0.03, 1.13, HF, 42];   // (r1) la puerta un poco más abajo: FREEZER fuera del velo de arriba
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
 window.__tresDbg = (t) => { renderAt(t); const cab = (p) => p.raiz.visible ? coronillaPx(p).map((v) => Math.round(v)) : null; return { plano: planoActual, avisos: AVISOS.slice(), mauro: cab(mauro), graciela: cab(graciela), gracielaB: cab(gracielaB), sole: cab(sole), soleB: cab(soleB) }; };
