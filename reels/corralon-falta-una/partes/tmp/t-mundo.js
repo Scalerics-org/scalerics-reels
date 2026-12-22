@@ -31,7 +31,7 @@ M.pared = mat(0x1b2c4a, 0.9); M.zoc = mat(0xe9e7dc, 0.7); M.junta2 = mat(0x8f918
   g.add(caja(4.0, 0.11, 0.03, M.zoc, XL, 0.055, -1.985, 0.006)); for (const s of [-1, 1]) g.add(caja(0.03, 0.11, 4.0, M.zoc, XL + s * 1.985, 0.055, 0, 0.006));
   const te = mesh(new THREE.PlaneGeometry(4.2, 6), new THREE.MeshBasicMaterial({ color: 0xd9d7c9 }), XL, ALTO_L, 0.9); te.rotation.x = Math.PI / 2; te.castShadow = false; g.add(te);
   // el umbral (adelante del piso, del lado de la cámara): piedra navy
-  const um = mesh(new THREE.BoxGeometry(4.2, 0.02, 1.6), M.zoc, XL, -0.011, 2.8); um.castShadow = false; g.add(um);
+  const um = mesh(new THREE.BoxGeometry(4.2, 0.02, 1.6), M.zoc, XL, -0.04, 2.8); um.castShadow = false; g.add(um);
   // la ventana del fondo (a la izquierda): marco crema, el cielo
   const vx = XL - 1.25, vy = 1.62;
   g.add(caja(1.0, 1.16, 0.06, M.zoc, vx, vy, -1.99, 0.015));
@@ -60,6 +60,9 @@ const PISO = new THREE.InstancedMesh(geoBal, MBAL.a, 48); PISO.receiveShadow = t
 { let n = 0; const m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), ej = V3(0, 1, 0);
   for (let j = 0; j < 7; j++) for (let i = 0; i < 7; i++) { if (i === HUE.i && j === HUE.j) continue; const gira = i < 6 && j < 6 ? ((i * 7 + j * 3) % 4) * Math.PI / 2 : 0; q0.setFromAxisAngle(ej, gira); m4.compose(V3(colX(i), -0.006, filZ(j)), q0, V3(i < 6 ? 1 : 0.665, 1, j < 6 ? 1 : 0.665)); PISO.setMatrixAt(n++, m4); }
   PISO.frustumCulled = false; }
+// dos filas más hacia la cámara (el pasillo, mismo porcelanato): el piso no se corta antes del borde de abajo del cuadro
+const PISO_P = new THREE.InstancedMesh(geoBal, MBAL.a, 14); PISO_P.receiveShadow = true; PISO_P.frustumCulled = false; scene.add(PISO_P);
+for (let i = 0; i < 14; i++) { const c = i % 7, m4 = new THREE.Matrix4(); m4.compose(V3(colX(c), -0.006, 2.3 + LB * Math.floor(i / 7)), new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), c < 6 ? ((i * 5) % 4) * Math.PI / 2 : 0), V3(c < 6 ? 1 : 0.665, 1, 1)); PISO_P.setMatrixAt(i, m4); }
 function crearBaldosa(k) { const m = new THREE.Mesh(geoBal, MBAL[k]); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m; }
 const B_CREMA = crearBaldosa("a"), B_PRIMA = crearBaldosa("b");
 const REPUESTO = [0, 1, 2].map(() => crearBaldosa("a"));
@@ -71,6 +74,7 @@ const JUNTA = new THREE.Group(); scene.add(JUNTA);
   const sh = new THREE.Shape(); sh.moveTo(-2, -2); sh.lineTo(2, -2); sh.lineTo(2, 2); sh.lineTo(-2, 2); sh.closePath();
   const a = LB / 2 - 0.004, hx = HX - XL, hy = -HZ, ag = new THREE.Path(); ag.moveTo(hx - a, hy - a); ag.lineTo(hx - a, hy + a); ag.lineTo(hx + a, hy + a); ag.lineTo(hx + a, hy - a); ag.closePath(); sh.holes.push(ag);
   const p = mesh(new THREE.ShapeGeometry(sh), M.junta2, XL, -0.006, 0); p.rotation.x = -Math.PI / 2; p.castShadow = false; JUNTA.add(p);
+  const q2 = mesh(new THREE.PlaneGeometry(4, 1.2), M.junta2, XL, -0.006, 2.6); q2.rotation.x = -Math.PI / 2; q2.castShadow = false; JUNTA.add(q2);
 }
 const HUECO = new THREE.Group(); scene.add(HUECO);
 {
@@ -87,7 +91,7 @@ const HUECO = new THREE.Group(); scene.add(HUECO);
 const CONTRA = new THREE.Group(); scene.add(CONTRA);
 {
   const t = lienzo(1024, 1024, (x, w, h) => { x.fillStyle = "#a6a7a2"; x.fillRect(0, 0, w, h); semilla = 19; for (let i = 0; i < 70; i++) { x.fillStyle = i % 2 ? "rgba(120,122,120,0.16)" : "rgba(205,205,198,0.2)"; x.beginPath(); x.ellipse(az() * w, az() * h, 30 + az() * 120, 20 + az() * 70, az() * 3, 0, 7); x.fill(); } x.strokeStyle = "rgba(70,72,74,0.5)"; x.lineWidth = 3; x.beginPath(); x.moveTo(120, 900); x.lineTo(330, 760); x.lineTo(420, 610); x.lineTo(640, 560); x.stroke(); });
-  const p = mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshStandardMaterial({ map: t, roughness: 1 }), XL, 0.001, 0); p.rotation.x = -Math.PI / 2; p.castShadow = false; CONTRA.add(p);
+  const p = mesh(new THREE.PlaneGeometry(4, 5.2), new THREE.MeshStandardMaterial({ map: t, roughness: 1 }), XL, 0.001, 0.6); p.rotation.x = -Math.PI / 2; p.castShadow = false; CONTRA.add(p);
 }
 // ---- las cosas de la obra: el balde de Pepe, la bolsa de pegamento, la llana, la maza de goma, el foco colgado ----
 const BALDE = crearBalde(); BALDE.rotation.x = Math.PI; scene.add(BALDE);
@@ -124,7 +128,7 @@ const geoCJ = rbox(CJ.w, CJ.h, CJ.d, 0.008, 2);
 function crearCajaP(n) { const m = new THREE.Mesh(geoCJ, MCJ[n]); m.castShadow = true; m.receiveShadow = true; return m; }
 function pilaCajas(n, cant, y0 = 0.15, sem = 5) { const g = new THREE.Group(); semilla = 70 + sem; for (const z of [-0.26, 0, 0.26]) g.add(caja(0.72, 0.03, 0.12, M.pallet, 0, y0 - 0.016, z, 0.006)); for (const x of [-0.29, 0, 0.29]) g.add(caja(0.09, y0 - 0.03, 0.68, M.pallet, x, (y0 - 0.03) / 2, 0, 0.006)); for (let i = 0; i < cant; i++) { const c = crearCajaP(n); c.position.set((az() - 0.5) * 0.018, y0 + CJ.h / 2 + i * (CJ.h + 0.002), (az() - 0.5) * 0.012); c.rotation.y = (az() - 0.5) * 0.025; g.add(c); } return sombras(g); }
 const PILA13 = pilaCajas("0427", 13); scene.add(PILA13);
-const ESTIBA = pilaCajas("0427", 21, 0.15, 9); ESTIBA.position.set(0.08, 0, -1.2); ESTIBA.rotation.y = -0.3; scene.add(ESTIBA);   // detrás del mostrador, a la vista en todos los planos de Gustavo
+const ESTIBA = pilaCajas("0512", 21, 0.15, 9); ESTIBA.position.set(0.08, 0, -1.2); ESTIBA.rotation.y = -0.3; scene.add(ESTIBA);   // detrás del mostrador, a la vista en todos los planos de Gustavo
 // la caja abierta que trae Gustavo (P2): sin tapa, asoman los cantos de las baldosas tostadas
 const CAJA_AB = new THREE.Group(); scene.add(CAJA_AB);
 { const e = 0.012, h = 0.14, w = 0.6, d = 0.34; CAJA_AB.add(caja(w, e, d, M.cartonP, 0, -h / 2, 0, 0.003));

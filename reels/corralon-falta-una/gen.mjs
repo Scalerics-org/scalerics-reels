@@ -52,11 +52,11 @@ T.q1j = r2(fin("p13") + 0.06); T.rotQ1 = r2(T.q1j + 0.15); T.compra = r2(T.q1j +
 T.q2 = r2(T.q1j + 2.0); T.pedido = r2(T.q2 + 0.05); T.g14 = r2(T.q2 + 0.12); T.palmea = r2(T.g14 + 0.02); T.q2t = r2(fin("g14") - 0.02); T.baja8 = r2(T.q2t + 0.36);
 // Q3 · viernes 16:00, el plano del cuadro 0: la última baldosa (clac): "Gustavo, me sobraron tres." · "¿Tres cajas?" · "Tres
 // baldosas." · "Guardalas de repuesto."
-T.q3 = r2(T.q2t + 0.8); T.clac2 = r2(T.q3 + 0.66); T.maza = r2(T.clac2 + 0.42); T.m15 = r2(T.clac2 + 0.12); T.q3g = r2(fin("m15") + 0.04); T.g16 = r2(T.q3g + 0.06);
+T.q3 = r2(T.q2t + 0.8); T.clac2 = r2(T.q3 + 0.66); T.maza = r2(T.clac2 + 0.54); T.m15 = r2(T.clac2 + 0.12); T.q3g = r2(fin("m15") + 0.04); T.g16 = r2(T.q3g + 0.06);
 T.q3m = r2(fin("g16") + 0.05); T.m17 = r2(T.q3m + 0.06); T.q3h = r2(fin("m17") + 0.03); T.g18 = r2(T.q3h + 0.06);
 // Q4 · tres meses después, el encuadre de P4 sin nadie en el centro (el mismo audio de Tito) · Q4p "Sentado." · Q4m "Ahora voy
 // por la cocina." · Q4i el piso de la cocina
-T.q4 = r2(fin("g18") + 0.03); T.t8b = r2(T.q4 + 0.06); T.q4p = r2(fin("t8b") + 0.24); T.p19 = r2(T.q4p + 0.08); T.q4m = r2(fin("p19") + 0.05); T.m20 = r2(T.q4m + 0.06);
+T.q4 = r2(fin("g18") + 0.03); T.t8b = r2(T.q4 + 0.18); T.q4p = r2(fin("t8b") + 0.24); T.p19 = r2(T.q4p + 0.08); T.q4m = r2(fin("p19") + 0.05); T.m20 = r2(T.q4m + 0.06);
 T.q4i = r2(fin("m20") + 0.04); T.rotQ4 = r2(T.q4i + 0.1); T.compra2 = r2(T.q4i + 0.62); T.reserva2 = r2(T.compra2 + 0.13);
 // C · Gustavo a cámara: "Comentá CAJAS…"
 T.c = r2(T.q4i + 1.45); T.g21 = r2(T.c + 0.04);
@@ -128,7 +128,7 @@ const CHIP = `
   escena(id, dur, {
     css: `
     P .caja { position: absolute; left: 34px; right: 34px; top: 70px; padding: 16px 0 24px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
-    P .tx { font: 900 138px/1.1 "Lexend", sans-serif; letter-spacing: -0.045em; color: ${NAVY}; white-space: nowrap; }
+    P .tx { font: 900 130px/1.15 "Lexend", sans-serif; letter-spacing: -0.045em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 22px; }
     P .sel b { position: absolute; inset: -6px 0 -4px; background: ${G}; border: 7px solid ${CR}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }${CHIP}
@@ -312,7 +312,7 @@ s("bgm/pizzicato.wav", T.p4q, 0, { desde: 5.0, dur: r2(P1 - T.p4q), fi: 0.1, fin
 s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.6, fin: 0.25 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -40 });
-s("voice/narrador.wav", P1 + 0.04, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.04 + LEN.nar + 0.45)]);
+s("voice/narrador.wav", P1 + 0.04, 0.5, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.04 + LEN.nar + 0.45)]);
 s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -40, sinDuck: true });
 for (const d of [0.02, 0.5, MAS]) pop(P1 + d + 0.02, -43);
 s("sfx/whoosh.mp3", P2 - 0.25, 0, { techo: -42 });

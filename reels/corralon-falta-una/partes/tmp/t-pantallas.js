@@ -19,7 +19,7 @@ function dibujarCalc(x, W, H, { m2 = "", cortes = 0, cajas = 0 }) {
   txt(x, m2 || "", 80, 576, 900, 126); x.font = F(900, 130); const wm = x.measureText(m2 || "").width; if (m2.length < 2) { x.fillStyle = "#3fa60a"; x.fillRect(90 + wm, 516, 8, 108); } txt(x, "m²", W - 80, 580, 800, 76, "#3a4256", "right");
   if (cortes) { x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(40, 680, W - 80, 168, 26); x.fill(); txt(x, "+10 % para cortes", W / 2, 728, 900, 62, "#5ce611", "center", W - 120); txt(x, "= 17,6 m²", W / 2, 802, 900, 66, "#efeee5", "center"); }
   x.fillStyle = cajas >= 13 ? "#5ce611" : "#d9d7c9"; x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(40, 878, W - 80, 372, 40); x.fill(); x.stroke();
-  if (cajas) { txt(x, String(cajas), W / 2, 1010, 900, 240, "#0b1220", "center"); txt(x, "cajas", W / 2, 1176, 900, 92, "#0b1220", "center"); } else { txt(x, "11", W / 2, 1010, 900, 240, "#b4b2a3", "center"); txt(x, "cajas", W / 2, 1176, 900, 92, "#8a8a80", "center"); }
+  if (cajas) { txt(x, String(cajas), W / 2, 1010, 900, 240, "#0b1220", "center"); txt(x, "cajas", W / 2, 1176, 900, 92, "#0b1220", "center"); } else { txt(x, "0", W / 2, 1010, 900, 240, "#b4b2a3", "center"); txt(x, "cajas", W / 2, 1176, 900, 92, "#8a8a80", "center"); }
 }
 // 2 · la partida y la compra
 function dibujarPartida(x, W, H, { toca = 0, res = 0, coc = false }) {

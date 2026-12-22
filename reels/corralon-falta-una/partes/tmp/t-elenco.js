@@ -195,3 +195,13 @@ const CASCO_S = new THREE.Group(); { const m = mat(C.cr, 0.4); CASCO_S.add(mesh(
 const PIERNAS_P = pepe.raiz.children[0].children.filter((o) => o.isGroup && Math.abs(Math.abs(o.position.x) - 0.1) < 1e-6 && Math.abs(o.position.y - 0.56) < 1e-6);
 if (PIERNAS_P.length !== 2) throw new Error("piernas de Pepe: " + PIERNAS_P.length);
 CASCO_S.scale.setScalar(0.62);
+// el pantalón de Pepe con las botas puestas (P3k, P4): cadera que entra en la camisa y dos piernas de una pieza hasta las botas
+const PANT_P = new THREE.Group(); scene.add(PANT_P);
+{ const pa = mat(0x6b6e75, 0.85);
+  const cad = mesh(new THREE.SphereGeometry(1, 32, 20), pa, 0, 0.575, 0); cad.scale.set(0.192, 0.14, 0.165); PANT_P.add(cad);
+  for (const s of [-1, 1]) {
+    const cur = new THREE.CatmullRomCurve3([V3(s * 0.088, 0.6, 0), V3(s * 0.1, 0.5, -0.02), V3(s * 0.135, 0.4, -0.075), V3(s * 0.152, 0.3, -0.108)]);
+    PANT_P.add(mesh(new THREE.TubeGeometry(cur, 24, 0.112, 24, false), pa));
+    const pu = mesh(new THREE.SphereGeometry(0.112, 24, 16), pa, s * 0.088, 0.6, 0); PANT_P.add(pu);
+  }
+  sombras(PANT_P); }

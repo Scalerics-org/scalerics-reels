@@ -42,7 +42,7 @@ s("bgm/pizzicato.wav", T.p4q, 0, { desde: 5.0, dur: r2(P1 - T.p4q), fi: 0.1, fin
 s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.6, fin: 0.25 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -40 });
-s("voice/narrador.wav", P1 + 0.04, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.04 + LEN.nar + 0.45)]);
+s("voice/narrador.wav", P1 + 0.04, 0.5, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.04 + LEN.nar + 0.45)]);
 s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -40, sinDuck: true });
 for (const d of [0.02, 0.5, MAS]) pop(P1 + d + 0.02, -43);
 s("sfx/whoosh.mp3", P2 - 0.25, 0, { techo: -42 });

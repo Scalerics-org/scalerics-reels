@@ -52,11 +52,11 @@ T.q1j = r2(fin("p13") + 0.06); T.rotQ1 = r2(T.q1j + 0.15); T.compra = r2(T.q1j +
 T.q2 = r2(T.q1j + 2.0); T.pedido = r2(T.q2 + 0.05); T.g14 = r2(T.q2 + 0.12); T.palmea = r2(T.g14 + 0.02); T.q2t = r2(fin("g14") - 0.02); T.baja8 = r2(T.q2t + 0.36);
 // Q3 · viernes 16:00, el plano del cuadro 0: la última baldosa (clac): "Gustavo, me sobraron tres." · "¿Tres cajas?" · "Tres
 // baldosas." · "Guardalas de repuesto."
-T.q3 = r2(T.q2t + 0.8); T.clac2 = r2(T.q3 + 0.66); T.maza = r2(T.clac2 + 0.42); T.m15 = r2(T.clac2 + 0.12); T.q3g = r2(fin("m15") + 0.04); T.g16 = r2(T.q3g + 0.06);
+T.q3 = r2(T.q2t + 0.8); T.clac2 = r2(T.q3 + 0.66); T.maza = r2(T.clac2 + 0.54); T.m15 = r2(T.clac2 + 0.12); T.q3g = r2(fin("m15") + 0.04); T.g16 = r2(T.q3g + 0.06);
 T.q3m = r2(fin("g16") + 0.05); T.m17 = r2(T.q3m + 0.06); T.q3h = r2(fin("m17") + 0.03); T.g18 = r2(T.q3h + 0.06);
 // Q4 · tres meses después, el encuadre de P4 sin nadie en el centro (el mismo audio de Tito) · Q4p "Sentado." · Q4m "Ahora voy
 // por la cocina." · Q4i el piso de la cocina
-T.q4 = r2(fin("g18") + 0.03); T.t8b = r2(T.q4 + 0.06); T.q4p = r2(fin("t8b") + 0.24); T.p19 = r2(T.q4p + 0.08); T.q4m = r2(fin("p19") + 0.05); T.m20 = r2(T.q4m + 0.06);
+T.q4 = r2(fin("g18") + 0.03); T.t8b = r2(T.q4 + 0.18); T.q4p = r2(fin("t8b") + 0.24); T.p19 = r2(T.q4p + 0.08); T.q4m = r2(fin("p19") + 0.05); T.m20 = r2(T.q4m + 0.06);
 T.q4i = r2(fin("m20") + 0.04); T.rotQ4 = r2(T.q4i + 0.1); T.compra2 = r2(T.q4i + 0.62); T.reserva2 = r2(T.compra2 + 0.13);
 // C · Gustavo a cámara: "Comentá CAJAS…"
 T.c = r2(T.q4i + 1.45); T.g21 = r2(T.c + 0.04);

@@ -21,6 +21,8 @@ v ${G2:-02-gustavo-a}  g2  1.0                          # Gustavo "¿Una caja?" 
 v ${M3:-03-monica-a}   m3  1.0                          # "Una baldosa."
 v ${G4:-04-gustavo-a}  g4  1.0                          # "Es la misma."
 v ${M5:-05b-monica-c}  m5  1.0  0.575:0.935:0.07       # "Es… prima." (r1: retoma con la s marcada, -17 dB sobre 3,5 kHz; la a no tiene s)
+# (r2) 0,10 s menos en el medio de la "s", con fundido cruzado de 20 ms
+ffmpeg -loglevel error -y -i assets/voice/m5.wav -filter_complex "[0]atrim=0:0.385,asetpts=PTS-STARTPTS[a];[0]atrim=0.465,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.02:c1=tri:c2=tri" -ar 48000 -ac 1 partes/tmp/m5.wav && mv partes/tmp/m5.wav assets/voice/m5.wav
 v ${G6:-06-gustavo-b}  g6  1.0                          # "De esa partida no queda." (la a sin "De")
 v ${P7:-07-pepe-a}     p7  1.0                          # "¿Y si me paro acá?"
 v ${T8:-08-tito-b}     t8  1.0  1.473:1.880:0.32        # "Quedó divino el piso. ¿Y Pepe?" (P4 y Q4)

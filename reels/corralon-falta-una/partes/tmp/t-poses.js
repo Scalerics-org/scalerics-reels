@@ -21,15 +21,20 @@ const manoA = (per, p, w, k, lado = "D") => { if (k <= 0) return; const m = aCue
 const oreja = (per, p, lado = "D") => { per.poner(p); per.raiz.updateMatrixWorld(true); return per.cabeza.localToWorld(V3(lado === "D" ? -0.3 : 0.3, 0.1, 0.05)); };
 const hacia = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
 // ---- lugares del living ----
-const PE_S = { x: XL - 0.45, z: 0.7 }, MO_1 = { x: XL + 0.74, z: 0.45 }, GU_2 = { x: XL + 0.14, z: -0.3 }, GU_3 = { x: XL - 0.77, z: -0.6 }, MO_4 = { x: XL + 1.0, z: -0.45 }, TI_4 = { x: XL - 0.88, z: 0.35 };
+const PE_S = { x: XL - 0.45, z: 0.7 }, MO_1 = { x: XL + 0.74, z: 0.45 }, GU_2 = { x: XL + 0.14, z: -0.3 }, GU_3 = { x: XL - 0.91, z: -0.6 }, MO_4 = { x: XL + 1.0, z: -0.45 }, TI_4 = { x: XL - 0.88, z: 0.35 };
 const PE_1 = { x: XL - 0.5, z: 0.75 }, MO_Q1 = { x: XL + 0.62, z: -0.1 };
 const GQ2 = { x: -1.12, z: 1.0 }, P13 = { x: -0.32, z: 1.0 };
 const ALTA13 = 0.15 + 13 * (CJ.h + 0.002);
 // la altura de la baldosa que Pepe apoya: baja y hace clac en tc
 const bajaBal = (t, tc) => 0.3 * (1 - ei(sg(t, tc - 0.36, tc)));
 // antes de bajar, la baldosa está sobre las rodillas de Pepe (k 1 → 0): el hueco queda a la vista
-const enFalda = (t, tc) => 1 - eio(sg(t, tc - 0.34, tc - 0.04));
-const balPos = (t, tc) => { const k = enFalda(t, tc), h = bajaBal(t, tc); return V3(HX - 0.46 * k, -0.006 + h + 0.16 * k, HZ - 0.1 * k); };
+const enFalda = (t, tc) => 1 - eio(sg(t, tc - 0.4, tc - 0.13));   // primero se corre y se acuesta arriba; después baja
+const balPos = (t, tc) => { const k = enFalda(t, tc); return V3(HX - 0.5 * k, -0.006 + 0.52 * (1 - ei(sg(t, tc - 0.36, tc))), HZ + 0.06 * k); };
+// en la falda va parada, de cara a cámara y adelante del cuerpo; baja girando hasta quedar plana
+const Q_FALDA = new THREE.Quaternion().setFromEuler(new THREE.Euler(1.56, 0.1, 0, "YXZ")), Q_PLANA = new THREE.Quaternion();
+const balGiro = (t, tc) => Q_PLANA.clone().slerp(Q_FALDA, enFalda(t, tc));
+// la maza (Q3): tirada con el mango al alcance de la derecha; la mano la busca, la levanta y golpea
+const MAZA_G = V3(HX - 0.3, 0.06, HZ + 0.34);
 // ---- Gustavo ----
 function poseGustavo(t, pa) {
   if (LOCAL[pa]) {
@@ -112,10 +117,15 @@ function posePepe(t, pa) {
     [T.q3, { ...aC(0.2, 0.0), ...CARA.concentrada }, 0.01], [T.maza + 0.2, { ...aC(0.05, 0.0, 0.05), ...FELIZ }, 0.25]]);
   if (pa === "P3") { p.inclina = 0.05; p.manoI = [0.2, 0.05, 0.34]; p.manoD = [-0.2, 0.05, 0.34]; if (t > T.p7 + 0.3) { p.manoI = [0.3, 0.18, 0.4]; p.dedoI = 1; p.codoI = [1, -0.5, -0.2]; } p.t = t; bocaVoz(p, t, "p7", 0.6); return p; }
   if (tc > 0) {   // apoya la baldosa: las dos manos en el borde de este lado, el torso adelante
-    const u = 1 - sg(t, tc + 0.12, tc + 0.32), h = bajaBal(t, tc), bp = balPos(t, tc), kf = enFalda(t, tc); p.inclina = 0.06 + 0.4 * u * (1 - h / 0.3); p.cabeza = { ...p.cabeza, asiente: p.cabeza.asiente - 0.32 * u * (1 - h / 0.3) };
-    if (u > 0) { manoA(pepe, p, V3(bp.x - 0.27 + 0.4 * kf, bp.y + 0.03 - 0.1 * kf, bp.z - 0.13 - 0.05 * kf), u, "I"); manoA(pepe, p, V3(bp.x - 0.27, bp.y + 0.03, bp.z + 0.14), u, "D"); p.codoI = [1, 0.2, -0.2]; p.codoD = [-1, 0.2, -0.2]; }
+    const u = pa === "Q3" ? 1 - eio(sg(t, tc + 0.2, tc + 0.4)) : 1 - sg(t, tc + 0.12, tc + 0.32), h = bajaBal(t, tc), bp = balPos(t, tc), kf = enFalda(t, tc); p.inclina = 0.06 + 0.4 * u * (1 - h / 0.3); p.cabeza = { ...p.cabeza, asiente: p.cabeza.asiente - 0.32 * u * (1 - h / 0.3) };
+    if (u > 0) { const gb = balGiro(t, tc), enB = (x, y, z) => V3(x, y, z).applyQuaternion(gb).add(bp);   // las manos en los dos bordes; al bajar, la izquierda da la vuelta por el borde de arriba (no cruza la cara de la baldosa)
+      manoA(pepe, p, kf > 0.6 ? enB(0.3, 0.03, lerp(-0.29, 0, (kf - 0.6) / 0.4)) : enB(lerp(-0.27, 0.3, kf / 0.6), 0.035, lerp(-0.2, -0.29, kf / 0.6)), u, "I"); manoA(pepe, p, enB(lerp(-0.27, -0.3, kf), 0.035, 0.14 * (1 - kf)), u, "D"); p.codoI = [1, lerp(0.2, -0.5, kf), -0.2]; p.codoD = [-1, lerp(0.2, -0.5, kf), -0.2]; }
     else { p.manoI = [0.22, 0.05, 0.34]; p.manoD = [-0.24, 0.1, 0.34]; }
-    if (pa === "Q3" && t > tc + 0.12) { const g = sg(t, T.maza - 0.16, T.maza), v = sg(t, T.maza, T.maza + 0.16); const a = t < T.maza ? ei(g) : 1 - eo(v) * 0.8; const w = V3(HX - 0.36, 0.42 - 0.2 * a, HZ + 0.02); manoA(pepe, p, w, sg(t, tc + 0.12, tc + 0.22) * (1 - sg(t, T.maza + 0.35, T.maza + 0.6)), "D"); }
+    if (pa === "Q3" && t > tc + 0.04) {
+      const b1 = eio(sg(t, tc + 0.04, tc + 0.18)), b2 = eio(sg(t, tc + 0.2, tc + 0.38)), g = ei(sg(t, T.maza - 0.13, T.maza)), v = eo(sg(t, T.maza, T.maza + 0.18)), a = t < T.maza ? g : 1 - v * 0.8;
+      const w = V3(HX - 0.27, 0.03, HZ + 0.14).lerp(MAZA_G, b1).lerp(V3(HX - 0.36, 0.42 - 0.2 * a, HZ + 0.02), b2);
+      p.codoD = [-1, 0.1, -0.2]; manoA(pepe, p, w, 1 - sg(t, T.maza + 0.4, T.maza + 0.65), "D");
+    }
   } else { p.manoI = [0.22, 0.02, 0.36]; p.manoD = [-0.2, 0.1, 0.36]; p.codoD = [-1, -0.5, -0.2]; }
   p.t = t; return p;
 }

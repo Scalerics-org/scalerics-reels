@@ -83,3 +83,15 @@ Los stems (MEDIR=1) quedaron en `renders/stems/` para no engordar el repo; medir
 
 Render r2: `bash paso10.sh` a 30 fps, 26 min 12 s. `renders/corralon-falta-una-final.mp4`: 51,43 s, -14,0 LUFS, pico -3,0 dBTP, máximo sin voz -31,6. Mirado
 sobre el mp4: hoja cada 0,5 s y tiras de 30 fps de la baldosa (P2, Q3), la maza, las botas y el pie.
+
+# Corrección r2 → r3 (solo lo pedido)
+**51,47 s · parte 1 0-21,7 · cartel 21,7-24,09 · parte 2 24,09-48,34 · cierre 48,34-51,47 · parte 2 + cierre 53 %.**
+- `ESTIBA` con "0512" en todo el reel; la pila de 13 sigue 0427.
+- `PANT_P` (t-elenco.js): cadera que entra en la camisa y piernas de una pieza hasta las botas (P3k, P4, P4p, P4q). Sin tapas planas.
+- La baldosa va parada, adelante del cuerpo y con las manos en los bordes laterales; se corre y se acuesta arriba, y recién después baja (`balPos`,
+  `balGiro`, `enFalda`). La mano izquierda da la vuelta por el borde de arriba. Q3 usa lo mismo.
+- Calculadora en "0" hasta el conteo. La maza (Q3): la derecha la busca en el piso y desde ahí va pegada a la mano; golpe a clac2 + 0,54.
+- `PISO_P`: dos filas más de baldosas hacia la cámara (el pasillo); el contrapiso también se alarga. CORRALONES a 130 px, centrado. P3k más
+  abierto (fov 49) y Gustavo más a la izquierda: el casco no le toca la cara.
+- Sonido: "Es" 0,10 s más corta (fundido cruzado de 20 ms en el medio de la "s"), narrador +1,5 dB, Tito 0,18 s después del corte a Q4.
+- Descripción: "A Gustavo se le fue el piso de la cocina." Portada rehecha con el mismo encuadre.

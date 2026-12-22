@@ -2,7 +2,6 @@
 // RENDER
 // =====================================================================================================
 const _a = new THREE.Vector3();
-const MAZA_Q3 = V3(HX - 0.62, 0.058, HZ + 0.1);   // al lado del pie de Pepe, a mano
 const enManoDe = (obj, per, lado, off = V3(0, 0, 0)) => { const m = manoMundo(per, lado, _a); obj.position.copy(m).add(off); };
 const DIA_BG = new THREE.Color(0xe4dfcf), TARDE_BG = new THREE.Color(0xf0dcc4), CASA_BG = new THREE.Color(0x1b2c4a);
 function luces(luz) {
@@ -49,10 +48,10 @@ function renderAt(tIn) {
   // ---- el living ----
   LIV.visible = casa; MUEB.visible = casa && am;
   const contra = pa.startsWith("Q1"), etq = pa === "P2e";
-  CONTRA.visible = casa && contra; PISO.visible = JUNTA.visible = casa && !contra; HUECO.visible = casa && !contra;
+  CONTRA.visible = casa && contra; PISO.visible = PISO_P.visible = JUNTA.visible = casa && !contra; HUECO.visible = casa && !contra;
   COSAS.visible = casa && !am && pa !== "P2e";
-  B_PRIMA.visible = casa && (PUESTA.has(pa) || pa === "P2"); B_PRIMA.position.set(HX, -0.006, HZ); B_PRIMA.rotation.set(0, 0, 0); if (pa === "P2") { B_PRIMA.position.copy(balPos(t, T.clac)); const k = enFalda(t, T.clac); B_PRIMA.rotation.set(0.5 * k, 0, -0.35 * k); }
-  const q3p = pa.startsWith("Q3") || pa === "Q4" || pa === "Q4p" || pa === "Q4m"; B_CREMA.visible = casa && q3p; B_CREMA.position.set(HX, -0.006, HZ); B_CREMA.rotation.set(0, 0, 0); if (pa === "Q3") { B_CREMA.position.copy(balPos(t, T.clac2)); const k = enFalda(t, T.clac2); B_CREMA.rotation.set(0.5 * k, 0, -0.35 * k); }
+  B_PRIMA.visible = casa && (PUESTA.has(pa) || pa === "P2"); B_PRIMA.position.set(HX, -0.006, HZ); B_PRIMA.rotation.set(0, 0, 0); if (pa === "P2") { B_PRIMA.position.copy(balPos(t, T.clac)); B_PRIMA.quaternion.copy(balGiro(t, T.clac)); }
+  const q3p = pa.startsWith("Q3") || pa === "Q4" || pa === "Q4p" || pa === "Q4m"; B_CREMA.visible = casa && q3p; B_CREMA.position.set(HX, -0.006, HZ); B_CREMA.rotation.set(0, 0, 0); if (pa === "Q3") { B_CREMA.position.copy(balPos(t, T.clac2)); B_CREMA.quaternion.copy(balGiro(t, T.clac2)); }
   for (const r of REPUESTO) r.visible = casa && pa.startsWith("Q3");
   ETIQ.visible = etq; ETIQ.position.set(XL, 0.0, -0.1);
   // ---- personajes ----
@@ -75,21 +74,22 @@ function renderAt(tIn) {
   LLANA.visible = casa && !am && !contra && pa !== "P2e" && pa !== "Q3m" && !cen; LLANA.position.set(HX + 0.52, 0, HZ + 0.18); LLANA.rotation.y = 0.5;
   // la maza de goma: en la mano derecha de Pepe (P1, Q3) o en el piso
   MAZA.visible = casa && !am && !contra && pa !== "P1m" && pa !== "P2r" && pa !== "P2e" && pa !== "P3b" && pa !== "Q3m" && !cen; if (MAZA.visible) {
-    const enM = pa === "P1" || (pa === "Q3" && t > T.clac2 + 0.2), sube = pa === "Q3" ? eio(sg(t, T.clac2 + 0.2, T.clac2 + 0.3)) : 1;
-    if (enM) { enManoDe(MAZA, pepe, "D"); const g = pa === "Q3" ? (t < T.maza ? 1 - ei(sg(t, T.maza - 0.16, T.maza)) : 0) : 0; MAZA.rotation.set(pa === "Q3" && t < T.maza + 0.35 ? 0.2 : 0.5, 0, pa === "Q3" && t < T.maza + 0.35 ? -1.75 + g * 0.9 : -0.35); }
-    else if (pa === "Q3") { MAZA.position.copy(MAZA_Q3); MAZA.rotation.set(Math.PI / 2, 0, 0.5); }
-    else { MAZA.position.set(HX + 0.36, 0.058, HZ + 0.46); MAZA.rotation.set(Math.PI / 2, 0, -1.2); }
-    if (enM && sube < 1) { MAZA.position.lerp(MAZA_Q3, 1 - sube); MAZA.rotation.x = lerp(Math.PI / 2, MAZA.rotation.x, sube); } }
+    if (pa === "P1") { enManoDe(MAZA, pepe, "D"); MAZA.rotation.set(0.5, 0, -0.35); }
+    else if (pa === "Q3") {   // en el piso, con el mango a mano; desde que la agarra va siempre pegada a la mano
+      const t1 = T.clac2 + 0.19, piso = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0.45)); MAZA.position.copy(MAZA_G); MAZA.quaternion.copy(piso);
+      if (t >= t1) { const g = t < T.maza ? 1 - ei(sg(t, T.maza - 0.13, T.maza)) : 0, f = eio(sg(t, T.maza + 0.35, T.maza + 0.6)); enManoDe(MAZA, pepe, "D");
+        MAZA.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(lerp(0.2, 0.5, f), 0, lerp(-1.75 + g * 0.9, -0.35, f))), eio(sg(t, t1, T.clac2 + 0.4))); } }
+    else { MAZA.position.set(HX + 0.36, 0.058, HZ + 0.46); MAZA.rotation.set(Math.PI / 2, 0, -1.2); } }
   // la cinta métrica, de pared a pared (Q1), y se enrolla sola (Q1p)
   CINTA.visible = pa === "Q1" || pa === "Q1p"; HOJA.visible = CINTA.visible;
   if (CINTA.visible) { enManoDe(CINTA, pepe, "I", V3(0.0, 0.03, 0.05)); CINTA.rotation.y = 0; const x0 = CINTA.position.x + 0.04, u = pa === "Q1p" ? eio(sg(t, T.enrolla, T.enrolla + 0.5)) : 0, x1 = lerp(XL + 2, x0 + 0.03, u); const caida = Math.sin(u * Math.PI) * 0.1;
     HOJA.scale.x = Math.max(0.01, x1 - x0); HOJA.position.set((x0 + x1) / 2, CINTA.position.y - 0.02 - caida * 0.5, CINTA.position.z); HOJA.rotation.z = -Math.atan2(caida, x1 - x0 + 0.01) * 0.6; }
   // las botas (insertos a ras del piso)
-  const puestas = pa === "P3k" || pa === "P4" || pa === "P4p" || pa === "P4q"; PIERNAS_P.forEach((g) => (g.visible = !puestas)); BOTAS.visible = puestas || pa === "P3b" || pa === "P4b"; if (BOTAS.visible) {
+  const puestas = pa === "P3k" || pa === "P4" || pa === "P4p" || pa === "P4q"; PIERNAS_P.forEach((g) => (g.visible = !puestas)); PANT_P.visible = puestas; PANT_P.position.set(HX, 0, HZ); BOTAS.visible = puestas || pa === "P3b" || pa === "P4b"; if (BOTAS.visible) {
     BOTA.forEach((b, i) => { const s = b.userData.s; let y = 0, z = 0, rx = 0, dx = 0;
       if (pa === "P3b" && i === 0) { const tt = T.pisa2, u = sg(t, tt - 0.4, tt); y = 0.2 * Math.sin((0.35 + 0.65 * u) * Math.PI) * 1.05; z = -0.5 * (1 - eio(u)); dx = -0.1 * (1 - u); rx = 0.3 * (1 - u); const g = sg(t, tt, tt + 0.12); y += t >= tt ? Math.sin(g * Math.PI) * 0.012 : 0; }
       else if (pa === "P4b" && i === 1) { const u = eio(sg(t, T.sube, T.sube + 0.22)) * (1 - eio(sg(t, T.baja, T.baja + 0.14))); y = 0.26 * u; rx = -0.12 * u; dx = 0.05 * u; z = -0.05 * u; }
-      if (puestas) b.children[b.children.length - 2].scale.y = 0.2, b.children[b.children.length - 2].position.y = 0.48; else b.children[b.children.length - 2].scale.y = 1, b.children[b.children.length - 2].position.y = 0.93;
+      b.children[b.children.length - 2].visible = !puestas;
       b.scale.set(1.1, puestas ? 0.8 : 0.95, 1.1); b.position.set(HX + s * 0.152 + dx, y, HZ + 0.0 + z); b.rotation.set(rx, 0, 0); });
   }
   PUF.visible = pa === "Q4p"; PUF.position.set(XL + 1.04, 0, SOF.z + 0.16); PUF.scale.y = 1.12;
