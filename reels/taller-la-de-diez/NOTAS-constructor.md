@@ -26,8 +26,9 @@ FPS=15 bash paso10.sh ; bash wip.sh "<paso>"
 (50 tomas, una vez cada una). 12, 18 y 20 llevaron tomas c y d. Fuera de la mezcla: 05 y 15 (recortes del plan).
 Dudosa: o18 "Esa es mía, Walter." (el STT oye "mi agua" / "mi abuela" en las cuatro tomas: es "mía, Wal-" pegado).
 
-## Duración y planos (r1): 52,93 s
-Parte 1 0-22,77 · cartel 22,77-25,11 · parte 2 25,11-49,87 · cierre 49,87-52,93 (3,06 s). **Parte 2 + cierre 27,82 s = 53 %.**
+## Duración y planos (r1): 53,0 s
+Parte 1 0-22,77 · cartel 22,77-25,23 · parte 2 25,23-49,92 · cierre 49,92-53,0 (3,08 s). **Parte 2 + cierre 27,77 s = 52 %.**
+(tiempos exactos: `T` en assets/tiempos3d.js; los de Q1 en adelante, de abajo, van +0,12 s)
 P1 0 (push a la "10" desde 1,12) · P1m 2,04 · P1o 3,15 · P2 4,55 cajón · P2b 5,55 reloj · P2m 6,46 casco · P2r 8,92 rótulo ·
 P3 10,44 entra el auto · P3w 11,6 · P3o 13,24 · P3v 14,07 · P3h 15,34 el capó, las caras (música cortada, ~0,95 s de silencio) · P3i
 16,62 las siete (1,36 s) · P3m 17,98 · P3c 19,97 · P3n 20,74 · P3x 22,31 · Q1 25,11 · Q1t 26,53 · Q2 28,03 · Q2m 29,39 · Q2t 30,29
@@ -43,4 +44,25 @@ P3 10,44 entra el auto · P3w 11,6 · P3o 13,24 · P3v 14,07 · P3h 15,34 el cap
 - La orden dice "Service ✓ / Frenos ✓" antes de [Cerrar orden].
 
 ## Mezcla
-Clinc real CC0 (fuentes.md): `fs-clinc-1/2/cae`. Mezcla: mínimo voz-resto 7,2 LU (mediana 25,2), máximo sin voz -31,6.
+Clinc real CC0 (fuentes.md): `fs-clinc-1/2/cae`. Mezcla: mínimo voz-resto 9,0 LU. Sobre el mp4: -14,0 LUFS, pico -3,0 dBTP, máximo sin voz -31,3.
+paso10.sh usa LRA=14 (con 11 loudnorm pasaba a dinámico).
+
+## Pasadas propias
+- Armado (pv.sh): Óscar más cerca y la palma abierta de cara a cámara, el reloj más alto (tapaba el panel), el volante parecía una barba
+  sobre Walter, asientos que le tapaban la cara, brazo que atravesaba la puerta, cámara de las caras debajo del capó, Maxi de espaldas en
+  el panel, Óscar de espaldas en "¿Desde cuándo?", el vidrio del parabrisas delante de los tres.
+- Pasada 1 (cada 0,5 s desde 0): la batería y la llave atravesaban el capó al cerrar (33,5) y se veía la cara gigante de Walter; el "clinc"
+  tapaba a Walter; las manos del cajón no se veían; la llave tapaba la boca de Maxi en Q2m; el rótulo rojo tapaba a Óscar; "Orden
+  cerrada" pegado al tilde.
+- Pasada 2 (cada 0,5 s desde 0,25 y un cuadro antes y después de cada corte): dos cuadros casi negros al abrir el capó, el brazo de Walter
+  por la puerta al empezar "Óscar…", "más tarde…" se leía 0,3 s (ahora ~0,5), el iris abría en la cara de Maxi.
+- Mp4 a 3 cuadros por segundo: sin cuadros vacíos ni texto fantasma. check: 0 errores. Render r1 a 15 fps: 22 min 33 s.
+
+## Portada
+`LIMPIO=1 VER=cam:-2.66,1.25,3.0,-2.58,0.78,-1.0,46 SINAUDIO=1 node gen.mjs && ./snap.sh 0.9 portada` → portada-src/, después
+`SINAUDIO=1 node gen.mjs` y desde la raíz `node herramientas/portada.mjs taller-la-de-diez` (necesita el mp4 final).
+
+## Dudoso
+- Voces y clinc sin oído humano (o18 sobre todo). · Q5v: la mano de Walter queda detrás del parante, no en la oreja.
+- P3h: la mitad de abajo es el frente navy del vano. · Final de Q3 (33,3): ~0,1 s de capó blanco y volante. · Q1t/Q2t: la misma ficha
+  dos veces. · Portada: el texto pisa los dedos de la palma.
