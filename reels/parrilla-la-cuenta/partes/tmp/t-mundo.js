@@ -1,11 +1,11 @@
 // =====================================================================================================
-// LA MESA 8: un tramo a lo largo de z. Izquierda (x < 0): Walter (fila 1), Leandro (fila 2), Fabián de pie (fila 3). Derecha: Carolina
-// (1), Susana (2), la silla de Pérez (3). En la cabecera del fondo, Jimena.
+// LA MESA 8: un tramo a lo largo de z. Izquierda (x < 0): Walter (fila 1), la silla de Pérez (fila 2) y Fabián de pie (fila 3). Derecha:
+// Carolina (1), Susana (2), Leandro (3). En la cabecera del fondo, Jimena.
 // =====================================================================================================
-const TD = 0.84, TH = 0.74, TZ0 = -0.1, TZ1 = 2.5, SX = 0.69, FZ = [0.35, 1.2, 2.05];
+const TD = 0.74, TH = 0.74, TZ0 = -0.1, TZ1 = 2.5, SX = 0.64, FZ = [0.35, 1.2, 2.05];
 const ASI = {
-  walter: { x: -SX, z: FZ[0], g: Math.PI / 2 }, leandro: { x: -SX, z: FZ[1], g: Math.PI / 2 },
-  carolina: { x: SX, z: FZ[0], g: -Math.PI / 2 }, susana: { x: SX, z: FZ[1], g: -Math.PI / 2 }, perez: { x: SX, z: FZ[2], g: -Math.PI / 2 },
+  walter: { x: -SX + 0.02, z: FZ[0], g: Math.PI / 2 }, perez: { x: -SX, z: FZ[1], g: Math.PI / 2 },
+  carolina: { x: SX - 0.06, z: FZ[0] - 0.05, g: -Math.PI / 2 }, susana: { x: SX, z: FZ[1], g: -Math.PI / 2 }, leandro: { x: SX + 0.08, z: FZ[2] + 0.06, g: -Math.PI / 2 },
   jimena: { x: 0, z: TZ0 - 0.27, g: 0 },
 };
 const mantel8T = mantelT.clone(); mantel8T.needsUpdate = true; mantel8T.repeat.set(1.5, 4.4);
@@ -23,6 +23,7 @@ const SILLAS8 = {};
 }
 // lo que está sobre la mesa (a escala de las cabezas chibi: todo ~1,5×)
 const K = 1.5, TY = TH + 0.013;
+const COPA_V = new THREE.MeshStandardMaterial({ color: 0xe6f0f6, roughness: 0.15, transparent: true, opacity: 0.22, depthWrite: false });
 const RESTO_M = mat(0x6a3416, 0.7), VINO = mat(0x5a0f1e, 0.15), FLAN = mat(0xd9983a, 0.35), LECHUGA = mat(0x5c8a34, 0.8);
 function crearPlatoSucio(tipo) { // plato vacío con restos; el de Carolina, con hojas
   const g = new THREE.Group();
@@ -40,7 +41,7 @@ function crearVaso(agua = 0.6) {
   return g;
 }
 function crearCopaVino(lleno = 0.8) { // la copa con tinto (el vino opaco adentro)
-  const g = crearCopa();
+  const g = crearCopa(); g.children[0].material = COPA_V;
   if (lleno) { const h = 0.052 * lleno, p = [[0, 0.088], [0.02, 0.09], [0.029, 0.112], [0.031, 0.09 + h], [0, 0.09 + h]].map(([r, y]) => new THREE.Vector2(r, y)); const v = mesh(new THREE.LatheGeometry(p, 20), VINO); v.renderOrder = 3; g.add(v); }
   return g;
 }
@@ -69,33 +70,32 @@ function crearTenedorG() { // tenedor grande y legible: mango de madera clara co
   return sombras(g);
 }
 const PROVO = crearProvoletera(); MESA8.add(PROVO); PROVO.position.set(0, TY, 1.02); PROVO.rotation.y = Math.PI / 2;
-const TENS = [["jimena", 0], ["walter", 0.92], ["leandro", 1.78], ["carolina", -0.92], ["susana", -1.78]].map(([k, a]) => { // a: de dónde viene el mango (0 = la cabecera del fondo)
+const TENS = [["jimena", 0], ["walter", 0.95], ["carolina", -0.85], ["susana", -1.6], ["leandro", -2.4]].map(([k, a]) => { // a: de dónde viene el mango (0 = la cabecera del fondo)
   const t = crearTenedorG(), d = V3(-Math.sin(a), 0, -Math.cos(a)); t.position.set(d.x * 0.095, TY + 0.052, 1.02 + d.z * 0.095); t.rotation.order = "YXZ"; t.rotation.y = Math.atan2(d.x, d.z); t.rotation.x = -0.13; MESA8.add(t); return t;
 });
 const USADA = new THREE.Group(); MESA8.add(USADA);   // lo que comieron (P1-P5, Q1-Q4)
-const COPAS8 = {};
+let BOTE8;
 {
   const pl = (k, x, z, r, tipo) => { const p = crearPlatoSucio(tipo); p.scale.setScalar(1.28); p.position.set(x, TY, z); p.rotation.y = r; USADA.add(p); };
-  pl("walter", -0.24, 0.36, 0.4); pl("leandro", -0.25, 1.42, 2.0); pl("carolina", 0.24, 0.36, 1.0, "hoja"); pl("susana", 0.25, 1.42, -1.6); pl("jimena", 0.0, 0.08, 0.0);
-  const plP = crearPlatoSucio(); plP.scale.setScalar(1.28); plP.position.set(0.25, TY, 2.24); USADA.add(plP);
-  for (const [x, z] of [[-0.05, 1.72]]) { const b = crearBotella(mat(0x2a1a22, 0.2)); b.scale.setScalar(K * 0.95); b.position.set(x, TY, z); USADA.add(b); }
-  for (const [x, z, a] of [[-0.33, 0.98, 0.5], [0.34, 0.92, 0.4], [0.17, -0.02, 0.6], [0.33, 0.06, 0.5]]) { const v = crearVaso(a); v.scale.setScalar(1.35); v.position.set(x, TY, z); USADA.add(v); }
+  pl("walter", -0.21, 0.2, 0.4); pl("leandro", 0.21, 2.12, 2.0); pl("carolina", 0.21, 0.34, 1.0, "hoja"); pl("susana", 0.21, 1.42, -1.6); pl("jimena", 0.0, 0.08, 0.0);
+  for (const [x, z] of [[0.0, 1.78]]) { const b = BOTE8 = crearBotella(mat(0x2a1a22, 0.2)); b.scale.setScalar(K * 0.95); b.position.set(x, TY, z); USADA.add(b); }
+  for (const [x, z, a] of [[-0.3, 0.62, 0.5], [0.31, 1.1, 0.4], [0.17, -0.02, 0.6], [0.31, 0.06, 0.5]]) { const v = crearVaso(a); v.scale.setScalar(1.35); v.position.set(x, TY, z); USADA.add(v); }
   sombras(USADA); USADA.traverse((o) => { if (o.isMesh && o.material.transparent) o.castShadow = false; });
 }
 const SIFON8 = crearSifon(); SIFON8.scale.setScalar(1.55); SIFON8.position.set(-0.05, TY, 0.62); sombras(SIFON8); MESA8.add(SIFON8);
 const COPA_W = crearCopaVino(0.95); COPA_W.scale.setScalar(2.0); scene.add(COPA_W);   // la de Walter
-const COPA_L = crearCopaVino(0.45); COPA_L.scale.setScalar(1.5); COPA_L.position.set(-0.3, TY, 1.72); MESA8.add(COPA_L);
-const COPA_S = crearCopaVino(0.35); COPA_S.scale.setScalar(1.5); COPA_S.position.set(0.34, TY, 1.66); MESA8.add(COPA_S);
+const COPA_L = crearCopaVino(0.45); COPA_L.scale.setScalar(1.5); COPA_L.position.set(0.06, TY, 2.06); MESA8.add(COPA_L);
+const COPA_S = crearCopaVino(0.35); COPA_S.scale.setScalar(1.5); COPA_S.position.set(0.27, TY, 1.74); MESA8.add(COPA_S);
 // ---- el billete de 200 abajo del vaso (el lugar de Pérez) ----
 const billT = lienzo(1024, 460, (x, w, h) => {
   x.fillStyle = "#e9e6d3"; x.fillRect(0, 0, w, h); x.fillStyle = "#cfe0bd"; x.fillRect(24, 24, w - 48, h - 48); x.strokeStyle = "#3f7a22"; x.lineWidth = 12; x.strokeRect(38, 38, w - 76, h - 76);
-  x.strokeStyle = "rgba(63,122,34,0.35)"; x.lineWidth = 4; for (let i = 0; i < 9; i++) { x.beginPath(); x.arc(w * 0.82, h / 2, 26 + i * 17, 0, 7); x.stroke(); }
-  x.fillStyle = "#1f4a12"; x.font = F(900, 290); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("200", w * 0.4, h * 0.53); x.font = F(800, 60); x.textAlign = "left"; x.fillText("$", 70, 96);
+  x.strokeStyle = "rgba(63,122,34,0.35)"; x.lineWidth = 4; for (let i = 0; i < 9; i++) { x.beginPath(); x.arc(w * 0.17, h / 2, 26 + i * 17, 0, 7); x.stroke(); }
+  x.fillStyle = "#1f4a12"; x.font = F(900, 290); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("200", w * 0.6, h * 0.53); x.font = F(800, 60); 
 });
 const BILLETE = new THREE.Group(); MESA8.add(BILLETE);
 { const geo = new THREE.PlaneGeometry(0.34, 0.155, 16, 1), p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, 0.006 + 0.008 * Math.pow(Math.abs(p.getX(i)) / 0.17, 2)); geo.computeVertexNormals();
   const b = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: billT, roughness: 0.85, side: THREE.DoubleSide })); b.rotation.x = -Math.PI / 2; b.receiveShadow = true; BILLETE.add(b);
-  const v = crearVaso(0.35); v.scale.setScalar(1.35); v.position.set(0.128, 0.008, 0.0); BILLETE.add(v); BILLETE.position.set(0.12, TY, 1.98); BILLETE.rotation.y = 0.12; }
+  const v = crearVaso(0.35); v.scale.setScalar(1.35); v.position.set(-0.128, 0.008, -0.03); BILLETE.add(v); BILLETE.position.set(-0.15, TY, 1.5); BILLETE.rotation.y = -0.35; }
 // ---- el cartelito de la mesa con el código (solo parte 2); un dibujo que no se puede escanear ----
 const codigo = (x, X, Y, S) => { // patrón decorativo: círculos y barras, sin las marcas de un código real
   const n = 9, c = S / n; semilla = 77; x.fillStyle = "#0b1220";
@@ -107,7 +107,7 @@ const cartT = lienzo(600, 860, (x, w, h) => {
   x.fillStyle = "#efeee5"; x.font = F(900, 138); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("MESA 8", w / 2, 116); codigo(x, 80, 290, 440); x.fillStyle = "#0b1220"; x.font = F(800, 74); x.fillText("Tu cuenta", w / 2, 796);
 });
 const CARTELITO = new THREE.Group(); MESA8.add(CARTELITO);
-{ const p = plano(0.21, 0.3, cartT, 0, 0.165, 0.008); CARTELITO.add(caja(0.225, 0.315, 0.012, M.blanco, 0, 0.165, 0, 0.012)); CARTELITO.add(p); CARTELITO.add(caja(0.25, 0.022, 0.09, MADERA2, 0, 0.011, 0, 0.008)); sombras(CARTELITO); CARTELITO.position.set(0.02, TY, 2.2); CARTELITO.rotation.y = 0.0; }
+{ const p = plano(0.21, 0.3, cartT, 0, 0.165, 0.008); CARTELITO.add(caja(0.225, 0.315, 0.012, M.blanco, 0, 0.165, 0, 0.012)); CARTELITO.add(p); CARTELITO.add(caja(0.25, 0.022, 0.09, MADERA2, 0, 0.011, 0, 0.008)); sombras(CARTELITO); CARTELITO.position.set(-0.17, TY, 2.24); CARTELITO.rotation.y = 0.0; }
 // ---- el ticket largo, la calculadora, la libretita y los celulares ----
 const ticketT = lienzo(320, 1400, (x, w, h) => {
   x.fillStyle = "#f6f1de"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 64); x.fillText("MESA 8", w / 2, 80);

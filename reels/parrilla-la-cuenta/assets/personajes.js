@@ -138,7 +138,7 @@ export const ELENCO = {
   // parrilla-comanda (03-12): Susana, la clienta de la mesa 9 (~58, melena corta castaño rojizo con flequillo, sin lentes,
   // blusa terracota apagado, pantalón navy, aros verdes; abrigo navy con cuello crema que se pone al irse). Cálida, con
   // ironía tranquila. No es Graciela (otra cara, otro pelo, otra ropa).
-  susana: { nombre: "Susana", piel: PIEL.media, pelo: 0x8a4a2e, peinado: "melena", cejasColor: 0x6a3a24, cejaFina: true,
+  susana: { nombre: "Susana", frenteLibre: true, mejillasBajas: true, piel: PIEL.media, pelo: 0x8a4a2e, peinado: "melena", cejasColor: 0x6a3a24, cejaFina: true,
     pestanas: 0x1a1414, cuelloFino: true, camisa: 0x9a5a48, mangas: "largas", cuello: null, cuelloBotones: false, cuelloAlto: 0.06,
     labiosPegados: true, pantalon: MARCA.navy2, zapatos: 0x6b3f2e, panza: 1.04, nariz: 0.052, mejillas: 0xe08a7a, labios: 0xa8484f,
     aros: MARCA.g, alto: 0.95, campera: { color: MARCA.navy3, cuello: MARCA.cr, cierre: MARCA.cr, abierta: false } },
@@ -635,6 +635,25 @@ export function crearPersonaje(cfg) {
       cabeza.add(mesh(G.esfera, M.pelo, 0, CC + R * 0.85, -R * 0.55, 0.085));
       cabeza.add(mesh(new THREE.TorusGeometry(0.05, 0.016, 8, 18), tie, 0, CC + R * 0.78, -R * 0.5).rotateX(-0.6));
     }
+  } else if (c.peinado === "cortoCano") {
+    // (parrilla-no-vuelve r2) Raúl: pelo corto entrecano pegado al cráneo, la frente despejada (sin flequillo ni visera),
+    // las sienes y la nuca más canosas
+    const cap = mesh(new THREE.SphereGeometry(1, 40, 18, 0, Math.PI * 2, 0, Math.PI * 0.4), M.pelo, 0, CC + 0.004, -0.012, R * 1.03, R * 1.015, R * 1.03); cap.rotation.x = -0.32; cabeza.add(cap);
+    const cano = mat(c.peloSienes ?? 0xa39d94, 0.8);
+    const nuca = mesh(new THREE.SphereGeometry(1, 32, 12, Math.PI + 0.35, Math.PI - 0.7, Math.PI * 0.3, Math.PI * 0.28), cano, 0, CC, -0.005, R * 1.02, R * 0.99, R * 1.0); cabeza.add(nuca);
+    // (parrilla-abren-el-24 r2) volumen: el casquete liso se leía como gorro. Mechones mate del mismo gris (sin manchas
+    // canosas arriba), que sobresalen del casquete y cortan su borde: la línea del pelo irregular, la coronilla con
+    // textura y la silueta de arriba quebrada
+    cap.material = mat(c.pelo, 0.95);
+    const pm = cap.material, pm2 = mat(new THREE.Color(c.pelo).multiplyScalar(0.88).getHex(), 0.95), pc = mat(c.peloSienes ?? 0xa39d94, 0.95);
+    let sd = 23; const rn = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    const tufo = (az, el, sx, sy, sz, k, m, rz = 0) => { const t = mesh(G.esfera, m, 0, 0, 0, sx, sy, sz); sobre(t, az, el, k); t.rotation.z += rz; cabeza.add(t); return t; };
+    for (let i = 0; i <= 20; i++) {
+      const az = -1.45 + (i / 20) * 2.9, el = 0.5 + 0.2 * Math.cos(az * 0.9) + (rn() - 0.5) * 0.06;
+      tufo(az, el, 0.05 + rn() * 0.02, 0.035 + rn() * 0.015, 0.024, 1.02, Math.abs(az) > 1.1 ? pc : (i % 2 ? pm : pm2), (rn() - 0.5) * 0.9);
+    }
+    for (let i = 0; i < 40; i++) { const az = (rn() - 0.5) * Math.PI * 2, el = 0.75 + rn() * 0.8; tufo(az, el, 0.06 + rn() * 0.025, 0.045 + rn() * 0.02, 0.026, 1.035, i % 3 ? pm : pm2, rn() * 3); }
+    for (let i = 0; i < 16; i++) { const az = 1.5 + (i / 15) * (Math.PI * 2 - 3.0), el = 0.22 + (rn() - 0.5) * 0.08; tufo(az, el, 0.05, 0.04, 0.022, 1.005, pc, (rn() - 0.5)); }
   } else if (c.peinado === "melena") {
     // estetica-turnos (ronda 2): melena con caída hasta los hombros. Casquete liso arriba con raya al costado, una cortina
     // que cae por detrás y a los costados (abierta adelante, sin tapar la cara) y que se abre hacia abajo en las puntas,
@@ -664,12 +683,12 @@ export function crearPersonaje(cfg) {
       cort.geometry.computeVertexNormals(); }
     // (r2 11:11) el casquete: el borde de adelante ya no es una recta (losa): sube un poco (deja ver las cejas) y baja en
     // puntas desparejas de flequillo; vetas de color como la cortina
-    { const cap = cabeza.children[cabeza.children.length - 2]; cap.rotation.x = -0.02; const g = cap.geometry, ps = g.attributes.position, col = [];
+    { const cap = cabeza.children[cabeza.children.length - 2]; cap.rotation.x = c.frenteLibre ? -0.46 : -0.02; const g = cap.geometry, ps = g.attributes.position, col = [];
       for (let i = 0; i < ps.count; i++) {
         let x = ps.getX(i), y = ps.getY(i), z = ps.getZ(i); const phi = Math.atan2(x, z), lat = Math.max(0, 1 - y);
         const k0 = 0.02 * lat, k = surco(phi + 0.3, k0);
         const frente = Math.max(0, Math.cos(phi)) ** 2, borde = Math.max(0, (0.25 - y) / 0.25);
-        if (frente > 0 && borde > 0) y -= borde * frente * 0.16 * Math.pow(0.5 + 0.5 * Math.sin(phi * 11 + 0.6 + 0.7 * Math.sin(phi * 3)), 1.5);
+        if (frente > 0 && borde > 0 && !c.frenteLibre) y -= borde * frente * 0.16 * Math.pow(0.5 + 0.5 * Math.sin(phi * 11 + 0.6 + 0.7 * Math.sin(phi * 3)), 1.5);
         ps.setXYZ(i, x * k, y, z * k); col.push(...veta(Math.max(k0, 0.004) * 0.8, k));
       }
       g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); cap.material = pm.clone(); cap.material.color.set(0xffffff); cap.material.vertexColors = true;
