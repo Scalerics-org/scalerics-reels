@@ -1,0 +1,65 @@
+[lo que dice y muestra el reel (tiempos estimados; el constructor los ajusta a las tomas) · sin narrador Orus: el chiste va en burbujas; la solución va en la interfaz recreada (el celular del comensal con la cuenta de la mesa, el celular del mozo con lo que falta marcar) · voces por archivo en partes/*.txt (voz y tono en la tabla de plan.md) · ~51,9 s: parte 1 0-22,0 · cartel 22,0-24,6 · parte 2 24,6-48,8 · cierre 48,8-51,9 · parte 2 + cierre 53 %]
+[parte 1 · el problema · la parrilla de Raúl, sábado a la noche · la mesa 8: Leandro, Carolina, Walter, Susana y Jimena; la sexta silla, vacía]
+[0-5,3 · P1 · cuadro 0: "PARRILLAS" gigante arriba (hasta 1,5 s) y el chip "Sábado, 22:40." · Fabián de pie en la punta de la mesa, la calculadora en una mano y el ticket largo colgando de la otra; los cinco lo miran; platos vacíos; al fondo la puerta con gente esperando · Leandro ya está hablando]
+LEANDRO: ¿Nos dividís la cuenta?
+FABIÁN: ¿En partes iguales?
+[silencio de 0,5 s: los cinco se miran entre ellos]
+CAROLINA: Yo comí ensalada.
+[Walter, con la copa de tinto llena en la mano]
+WALTER: Yo no tomé vino.
+[mira la copa y la baja despacio detrás del sifón]
+[5,3-11,7 · P2 · Fabián repasa el ticket con la calculadora]
+FABIÁN: ¿Quién pidió la provoleta?
+[inserto cenital ≥ 60 % (1,0 s): la provoletera de hierro vacía y raspada, con cinco tenedores adentro · contraplano: los cinco mirando el techo (0,7 s, sin música)]
+SUSANA: Pérez dejó doscientos.
+[la sexta silla, vacía; adelante, un billete de 200 abajo de un vaso]
+FABIÁN: ¿Y qué comió?
+SUSANA: Entrecot.
+[11,7-15,8 · P3 · chip "23:05." · la puerta: Graciela, Héctor y tres más esperando de pie · Fabián de espaldas, con el ticket]
+GRACIELA: ¿Falta mucho?
+[Fabián, sin levantar la vista de la calculadora]
+FABIÁN: Casi dos mil.
+[rótulo rojo apagado, guía al ticket: "La cuenta: $ 9.000 · Faltan $ 1.950" (1,3 s) · los cinco de la puerta se van, campanita · rótulo: "Los 5 que esperaban la mesa: $ 7.500" (1,3 s)]
+[15,8-20,0 · P4 · remate · Raúl llega desde la parrilla con la pinza en la mano y mira la provoletera]
+RAÚL: ¿Y la provoleta?
+[Susana, de buena fe]
+SUSANA: Pensamos que invitaba la casa.
+[pausa de 0,9 s, la música se corta seca · primer plano de Raúl: mira los cinco tenedores]
+RAÚL: Ahora sí.
+[20,0-22,0 · P5 · remate del remate · campanita · Pérez asoma por la puerta con la gorrita, tímido]
+PÉREZ: Perdón… ¿sobró vuelto?
+[Fabián, a cámara (0,5 s) · stinger]
+NARRADOR: Una cuenta que se divide sola más tarde.
+[cartel · 22,0-24,6 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una cuenta" / "que se divide sola" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · la misma mesa, otro sábado]
+[24,6-31,9 · Q1 · el encuadre del cuadro 0, apenas más cerrado · chip "Otro sábado, 22:40." · en la mesa, un cartelito parado con el código de la mesa · el mismo audio]
+LEANDRO: ¿Nos dividís la cuenta?
+[Fabián, sin calculadora, señala el cartelito]
+FABIÁN: Cada uno marca lo suyo.
+[inserto ≥ 60 %, el celular de Carolina (1,8 s): "Parrilla Raúl · Mesa 8 · $ 9.000" · toca "Ensalada $ 480 ✓" · "Agua $ 150 ✓" · "Flan $ 280 ✓" · abajo, grande: "Tu parte: $ 910"]
+[Walter mira su copa, mira el celular, confiesa]
+WALTER: El vino… lo probé.
+[inserto (1,2 s): "Vino · 2 botellas · $ 1.800" · "Lo compartieron: Leandro, Susana, Walter" · "$ 600 cada uno ✓"]
+[31,9-33,5 · Q2 · sin voz · chip "22:43." · Pérez, de pie con la gorrita, muestra el celular: "Entrecot y agua · $ 1.100 · Pagado ✓", saluda y sale, campanita]
+[33,5-41,6 · Q3 · el celular de Fabián, inserto ≥ 60 % (1,7 s): "Mesa 8 · Marcado: $ 8.550 de $ 9.000" · en rojo apagado, grande: "Falta marcar: Provoleta $ 450" · rótulo verde "El mozo ve qué falta antes de que se levanten"]
+[el mismo audio de P2]
+FABIÁN: ¿Quién pidió la provoleta?
+[los cinco mirando el techo, el mismo contraplano (0,6 s) · pip · inserto corto: "Pérez marcó: Provoleta ✓"]
+FABIÁN: Pérez.
+[alivio general en la mesa · Fabián mira la provoletera]
+FABIÁN: ¿Y esos tenedores?
+[inserto (1,6 s): pip, pip, pip, pip, pip: se suman Leandro, Susana, Walter, Carolina y Jimena · "Provoleta · entre 6" · "$ 75 cada uno ✓"]
+[41,6-44,6 · Q4 · chip "22:46." · el celular de Fabián (1,1 s): "Mesa 8 · Pagado: $ 9.000 ✓ · Falta: $ 0" · la puerta, el encuadre de P3, el mismo audio]
+GRACIELA: ¿Falta mucho?
+FABIÁN: Nada. Pasen.
+[rótulo verde: "De pedir la cuenta a pagada: 6 minutos"]
+[44,6-48,8 · Q5 · remate final · chip "22:55." · la mesa 8 limpia, sentados Graciela, Héctor y los otros tres; Fabián anota]
+GRACIELA: Una provoleta.
+[Fabián, por reflejo · el mismo audio de P2]
+FABIÁN: ¿Quién pidió la provoleta?
+[pausa de 0,4 s · Graciela, extrañada, levanta la mano]
+GRACIELA: Yo. Recién.
+[Fabián, emocionado de verdad]
+FABIÁN: Gracias.
+[cierre · 48,8-51,9 · Raúl a cámara, la provoleta humeante en la mano, la mesa llena atrás · tarjeta "Comentá" / "CUENTA" (en el recuadro verde) / "y te mando cómo funciona para tu parrilla" · el último 1,5 s, abajo: "Cada uno marca y paga lo suyo desde la mesa" / "scalerics.com" en verde]
+RAÚL: Comentá CUENTA y te mando cómo funciona para tu parrilla.
