@@ -34,15 +34,16 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 // =====================================================================================================
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
 const PJ = {
-  raul: mkP(ELENCO.raul), fabian: mkP({ ...ELENCO.fabian, chaleco: { color: C.navy2, botones: C.cr, limpio: true } }), leandro: mkP(ELENCO.leandro), walter: mkP({ ...ELENCO.walter, corbata: null, camisa: C.navy3, cuello: C.cr, campera: null }), susana: mkP(ELENCO.susana),
-  carolina: mkP({ ...ELENCO.carolina, camisa: C.gd, cuello: C.cr }), jimena: mkP({ ...ELENCO.jimena, camisa: 0x8fa9bb }), perez: mkP(ELENCO.perez), graciela: mkP({ ...ELENCO.clienta, sinPatillas: true, puenteChico: true }), hector: mkP({ ...ELENCO.hector, sinPatillas: true, chaleco: { color: 0xd9a441, botones: C.navy3, limpio: true } }),
+  raul: mkP(ELENCO.raul), fabian: mkP({ ...ELENCO.fabian, chaleco: { color: C.navy2, botones: C.cr, limpio: true } }), leandro: mkP({ ...ELENCO.leandro, campera: null, camisa: 0x7d838c, cuello: C.cr, cuelloBotones: false }), walter: mkP({ ...ELENCO.walter, corbata: null, camisa: C.navy3, cuello: C.cr, campera: null }), susana: mkP(ELENCO.susana),
+  carolina: mkP({ ...ELENCO.carolina, camisa: C.gd, cuello: C.cr }), jimena: mkP({ ...ELENCO.jimena, camisa: 0x8fa9bb }), perez: mkP(ELENCO.perez), graciela: mkP({ ...ELENCO.clienta, sinPatillas: true, puenteChico: true }), hector: mkP({ ...ELENCO.hector, sinPatillas: true, boina: null, camisa: C.cr, cuello: C.cr, chaleco: { color: 0xd9a441, botones: C.navy3, limpio: true } }),
   e1: mkP({ ...ELENCO.empleado, nombre: "Jorge", piel: PIEL.clara, pelo: 0x6a4630, camisa: 0x4a5a40, cuello: 0x4a5a40, mangas: "largas", pantalon: 0x40444c, alto: 1.12 }),
   e2: mkP({ ...ELENCO.mariana, nombre: "Mariana", camisa: 0x6b7a8f, lentes: null, alto: 1.1 }),
   e3: mkP({ ...ELENCO.empleado, nombre: "Luis", piel: PIEL.morena, pelo: 0x2a2220, bigote: 0x2a2220, camisa: C.navy3, cuello: C.navy3, mangas: "largas", pantalon: C.navy2, panza: 1.1, alto: 1.12 }),
 };
 const { raul, fabian, leandro, walter, susana, carolina, jimena, perez, graciela, hector } = PJ;
 susana.ponerCampera(false);
-const TODOS = Object.values(PJ);
+const gracSent = mkP({ ...ELENCO.clienta, sinPatillas: true, puenteChico: true, pollera: null, pantalon: C.navy3 });   // sentada: la pollera atravesaba la silla
+const TODOS = [...Object.values(PJ), gracSent];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // la gorrita de Pérez: navy, sin logo (la de parrilla-para-llevar)
 {
@@ -109,19 +110,19 @@ const ROT_ = {
   mozo: crearRotulo([["El mozo ve", null, 60], ["qué falta", VERDE, 84]], 58),
   q4: crearRotulo([["De pedir la cuenta a pagada:", null, 48], ["6 minutos", VERDE, 92]], 50),
 };
-const TJ_PEREZ = crearTarjeta(900, 290, (x, w, h) => { avatar(x, { fondo: AV.P[0], tinta: "#ffffff", ini: "P" }, 140, h / 2, 92); x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = NV; x.font = F(800, 66); x.fillText("Pérez marcó:", 268, 92); x.font = F(900, 86); x.fillText("Provoleta", 266, 194); x.fillStyle = G_; x.beginPath(); x.arc(w - 74, 192, 44, 0, 7); x.fill(); tilde(x, w - 72, 195, 46, "#0b1220", 12); });
+const TJ_PEREZ = crearTarjeta(790, 270, (x, w, h) => { avatar(x, { fondo: AV.P[0], tinta: "#ffffff", ini: "P" }, 122, h / 2, 82); x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = NV; x.font = F(800, 66); x.fillText("Pérez marcó:", 232, 86); x.font = F(900, 82); x.fillText("Provoleta", 230, 182); x.fillStyle = G_; x.beginPath(); x.arc(w - 72, 180, 42, 0, 7); x.fill(); tilde(x, w - 70, 183, 44, "#0b1220", 12); });
 const TJ_PAGO = crearTarjeta(860, 430, (x, w, h) => { x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = NV; x.font = F(800, 66); x.fillText("Entrecot y agua", w / 2, 74); x.font = F(900, 128); x.fillText("$ 1.100", w / 2, 190); x.fillStyle = G_; rr(x, 90, 284, w - 180, 116, 58); x.fillStyle = NV; x.font = F(900, 76); x.fillText("Marcado", w / 2 - 50, 344); tilde(x, w / 2 + 182, 344, 60, "#0b1220", 16); });
 const GUIAS = [crearGuia(), crearGuia()];
 // ================= CÁMARA =================
 let planoActual = "P1";
 const CAM_0 = [-0.12, 3.35, 5.6, -0.12, 1.5, 1.2, 55];              // el cuadro 0 (y Q1, Q5): los seis
 const CAM_F = [-0.24, 1.66, -0.5, -0.98, 1.56, 2.12, 40];               // Fabián de frente, desde la mesa
-const CAM_M = [-0.02, 3.2, 4.75, 0.06, 1.18, 0.95, 55];               // la mesa de frente (los cinco y la silla vacía)
+const CAM_M = [0.02, 3.2, 4.85, 0.16, 1.16, 0.95, 60];               // la mesa de frente (los cinco y la silla vacía)
 const CAM_W = [0.72, 1.62, 1.95, -0.56, 1.34, 0.36, 44];               // Walter
 const CAM_I = [0.02, 2.12, 1.14, 0.02, 0.76, 1.02, 40];                  // el cenital de la provoletera
-const CAM_S = [-1.02, 1.95, 2.55, 0.28, 1.2, 1.2, 54];                // Susana, la silla vacía y el billete
+const CAM_S = [-1.02, 2.0, 2.6, 0.24, 1.42, 1.2, 55];                // Susana, la silla vacía y el billete
 const CAM_D = [0.05, 1.8, -1.8, -0.1, 1.3, 1.8, 58];               // Fabián y Susana
-const CAM_3 = [1.46, 2.7, 2.3, 1.52, 1.12, -1.9, 59];                 // la puerta y la fila
+const CAM_3 = [1.36, 2.7, 2.45, 1.34, 1.24, -1.9, 62];                 // la puerta y la fila
 const CAM_3F = [0.95, 1.7, 1.45, 0.55, 1.12, -0.95, 50];               // Fabián haciendo la cuenta
 const CAM_3S = [1.55, 1.8, 1.4, 1.6, 1.15, -2.6, 46];                  // la fila que sale
 const CAM_4 = [0.5, 2.3, -0.65, -0.62, 1.24, 1.8, 52];                 // Raúl y la provoletera
@@ -130,7 +131,7 @@ const CAM_4R = [-0.35, 1.66, -0.3, -0.92, 1.56, 2.1, 38];                // Raú
 const CAM_5 = [1.2, 1.6, -0.4, 1.54, 1.5, -2.98, 44];                  // Pérez en la puerta
 const CAM_2 = [0.62, 1.62, 2.95, -0.76, 1.2, 1.32, 46];                 // Pérez paga
 const CAM_5G = [-0.75, 1.6, 3.4, 0.48, 1.42, 2.05, 46];                  // Graciela con la mano levantada
-const CAM_C = [-1.18, 1.5, 1.45, -1.13, 0.93, -1.12, 47];                // el cierre
+const CAM_C = [-1.12, 1.5, 1.5, -1.05, 0.93, -1.12, 47];                // el cierre
 const CAM_1C = [0.4, 1.7, -0.15, -0.57, 1.36, 2.05, 50];
 const CAM_3P = [0.62, 2.1, -0.55, -0.62, 1.2, 1.8, 52];
 const PLANOS = [
@@ -145,7 +146,7 @@ const PLANOS = [
   ["P2s", T.p2s, [[T.p2s, ...CAM_S], [T.p2d, ...push(CAM_S, 0.05)]]],
   ["P2d", T.p2d, [[T.p2d, ...CAM_F], [T.p2e, ...push(CAM_F, 0.05)]]],
   ["P2e", T.p2e, [[T.p2e, ...CAM_4S], [T.p3, ...push(CAM_4S, 0.05)]]],
-  ["P3", T.p3, [[T.p3, 1.46, 2.7, 2.2, 1.52, 1.16, -1.9, 59], [T.p3f, 1.46, 2.65, 2.08, 1.52, 1.16, -1.9, 59]]],
+  ["P3", T.p3, [[T.p3, 1.42, 2.7, 2.25, 1.44, 1.32, -1.9, 60], [T.p3f, 1.42, 2.65, 2.12, 1.44, 1.32, -1.9, 60]]],
   ["P3f", T.p3f, [[T.p3f, ...CAM_3F], [T.p3s, ...push(CAM_3F, 0.07)]]],
   ["P3s", T.p3s, [[T.p3s, ...CAM_3S], [T.p4, ...push(CAM_3S, 0.05)]]],
   ["P4", T.p4, [[T.p4, ...CAM_4], [T.p4s, ...push(CAM_4, 0.05)]]],
@@ -171,7 +172,7 @@ const PLANOS = [
   ["Q5f", T.q5f, [[T.q5f, ...CAM_F], [T.q5g, ...push(CAM_F, 0.05)]]],
   ["Q5g", T.q5g, [[T.q5g, ...CAM_5G], [T.q5x, ...push(CAM_5G, 0.06)]]],
   ["Q5x", T.q5x, [[T.q5x, ...push(CAM_F, 0.04)], [T.c, ...push(CAM_F, 0.1)]]],
-  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.025)]]],
+  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.012)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
 function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1][1] <= t) pi++; return PLANOS[pi]; }

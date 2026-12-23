@@ -77,3 +77,13 @@ Mezcla: voz sobre el resto, mínimo 14,2 LU, mediana 22,7 · máximo sin voz -31
   notificación, iris más tarde; guion: calculadora 1950, copa en Q1w, segunda botella, quinto renglón, descripción, fuentes, guion.txt.
 - **Sin hacer:** tempo del cierre (1,24: no entra en el tope) · en Q3v y Q4 los dedos del celular siguen cortados por el borde · los cinco de la fila se ven, los de atrás medio tapados.
 - **Render r1:** 15 fps, 29 min 46 s. Mp4: 52,48 s, -14,0 LUFS, pico -2,9. Hoja de un cuadro por segundo mirada.
+
+## Corrección r2 (última) · 52,47 s, sin cambio de tiempos ni de guion
+- **Arte:** A1 señala con el brazo del lado del cartelito, hombro-codo-mano unidos · M1 celular verde con la cámara a la vista en Q3f, Q3p, Q3c, Q5, Q5f y Q5x (la
+  libretita salió) · M2 sin sillas dadas vuelta (`SILLAS_ARRIBA`) · B1 cámara de P2s más baja: cola con largo constante · B2 `CAM_M` más abierta y la tarjeta de Pérez más
+  angosta y a la izquierda · B3 `CAM_3` corrida · B4 sexto tenedor (`TEN_P`, solo parte 2; la portada muestra los cinco de la parte 1) · B5 sin lámparas en la fila · B6, B8 · B7
+  `gracSent` (Graciela sentada, pantalón) · B9 Leandro con buzo gris · B10 filete oculto y push-in mínimo · B11 sello sobre el delantal (`sello_top`).
+- **Sonido:** `fuego-parejo.wav` = fuego.wav con limitador (los chasquidos ya no fijan la ganancia); `EX` en gen.mjs. RMS en las cuatro mediciones de las pausas: -42,6 a -43,1 dBFS.
+  Voz sobre el resto: mínimo 13,2 LU, mediana 22,7. Máximo sin voz -31,5.
+- **Bajas de guion:** "Entre 6" 0,1 s después del avatar de Jimena · "Pagado" sube de $ 0 a $ 9.000 y "Falta" baja (0,3 s) · cartelito fuera de la burbuja en Q1 · Héctor sin boina.
+- check 0 errores después del último retoque. Sin tocar: duración de la tarjeta de Pérez y del rótulo del vino (cambiarían tiempos).

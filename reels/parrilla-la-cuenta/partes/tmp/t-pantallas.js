@@ -73,7 +73,7 @@ function dibCarolina(x, W, H, t) {
     if (on) { x.fillStyle = G_; rr(x, -42, -42, 84, 84, 20); tilde(x, 2, 4, 58, "#0b1220", 14); } else { x.fillStyle = "#ffffff"; x.strokeStyle = "#5d6b80"; x.lineWidth = 8; x.beginPath(); x.roundRect(-40, -40, 80, 80, 20); x.fill(); x.stroke(); }
     x.restore(); x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = NV; x.font = F(900, 70); x.fillText(a, 168, y + 68); x.textAlign = "right"; x.font = F(800, 64); x.fillText(p, W - 54, y + 68); x.textAlign = "left"; anillo(x, 96, y + 64, t, ti);
   });
-  x.fillStyle = suma ? G_ : "#d3d1c4"; rr(x, 24, 948, W - 48, 310, 44); x.fillStyle = NV; x.font = F(800, 62); x.textAlign = "center"; x.fillText("Tu parte:", W / 2, 1014); x.font = F(900, 180); x.fillText(`$ ${suma}`, W / 2, 1148); x.textAlign = "left";
+  x.fillStyle = suma ? G_ : "#d3d1c4"; rr(x, 24, 966, W - 48, 296, 44); x.fillStyle = NV; x.font = F(800, 62); x.textAlign = "center"; x.fillText("Tu parte:", W / 2, 1026); x.font = F(900, 180); x.fillText(`$ ${suma}`, W / 2, 1154); x.textAlign = "left";
 }
 // Q3 · el celular de Fabián: lo marcado y lo que falta marcar
 function dibFalta(x, W, H, t) {
@@ -92,7 +92,7 @@ function dibEntre6(x, W, H, t) {
     if (on) { x.save(); x.translate(cx, cy); x.scale(s, s); avatar(x, { fondo: AV[k][0], tinta: "#ffffff", ini: k }, 0, 0, 86); x.fillStyle = G_; x.beginPath(); x.arc(66, 58, 36, 0, 7); x.fill(); tilde(x, 68, 60, 38, "#0b1220", 10); x.restore(); }
     x.fillStyle = on ? NV : "#8a8f98"; x.font = F(800, 46); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(AV[k][1], cx, cy + 126); x.textAlign = "left";
   });
-  const n = 1 + T.pips.filter((p) => t >= p).length, u = sg(t, T.cada, T.cada + 0.2);
+  const n = 1 + T.pips.filter((p) => t >= p + 0.1).length, u = sg(t, T.cada, T.cada + 0.2);
   x.fillStyle = u > 0 ? G_ : "#ffffff"; rr(x, 24, 812, W - 48, 250, 44); x.fillStyle = NV; x.textAlign = "center";
   if (u > 0) { const s = 0.88 + 0.12 * bk(u); x.save(); x.translate(W / 2, 937); x.scale(s, s); x.font = F(800, 58); x.fillText("Entre 6", 0, -72); x.font = F(900, 94); x.fillText("$ 75 cada uno", 0, 34); x.restore(); } else { x.font = F(900, 100); x.fillText(`Entre ${n}`, W / 2, 940); }
   x.textAlign = "left";
@@ -100,8 +100,8 @@ function dibEntre6(x, W, H, t) {
 // Q4 · la cuenta entera
 function dibPagado(x, W, H, t) {
   x.fillStyle = CR_; x.fillRect(0, 0, W, H); cab8(x, W, "Mozo: Fabián", "Mesa 8");
-  const u = sg(t, T.cero, T.cero + 0.2), s = 0.86 + 0.14 * bk(u);
-  x.save(); x.translate(W / 2, 480); x.scale(s, s); x.translate(-W / 2, -480); x.fillStyle = G_; rr(x, 24, 270, W - 48, 420, 46); x.fillStyle = NV; x.font = F(800, 76); x.fillText("Pagado:", 74, 356); x.font = F(900, 158); x.fillText("$ 9.000", 66, 520); x.restore();
+  const u = sg(t, T.cero, T.cero + 0.2), s = 0.96 + 0.04 * bk(u), pg = Math.round((9000 * eio(sg(t, T.q4 + 0.04, T.cero - 0.02))) / 50) * 50;   // se ve pasar de "Falta" a "Pagado"
+  x.save(); x.translate(W / 2, 480); x.scale(s, s); x.translate(-W / 2, -480); x.fillStyle = u > 0 ? G_ : "#ffffff"; rr(x, 24, 270, W - 48, 420, 46); x.fillStyle = NV; x.font = F(800, 76); x.fillText("Pagado:", 74, 356); x.font = F(900, 158); x.fillText(`$ ${pesos(pg)}`, 66, 520); x.restore();
   if (u > 0) { x.fillStyle = NV; x.beginPath(); x.arc(W - 130, 372, 62, 0, 7); x.fill(); tilde(x, W - 127, 377, 66, G_, 17); }
-  x.fillStyle = "#ffffff"; rr(x, 24, 730, W - 48, 270, 46); x.fillStyle = NV; x.font = F(800, 76); x.fillText("Falta:", 74, 866); x.textAlign = "right"; x.font = F(900, 158); x.fillText("$ 0", W - 74, 870); x.textAlign = "left";
+  x.fillStyle = "#ffffff"; rr(x, 24, 730, W - 48, 270, 46); x.fillStyle = NV; x.font = F(800, 76); x.fillText("Falta:", 60, 866); x.textAlign = "right"; x.font = F(900, pg < 9000 ? 104 : 158); if (pg < 9000) x.fillStyle = "#c7655b"; x.fillText(`$ ${pesos(9000 - pg)}`, W - 74, 870); x.textAlign = "left";
 }

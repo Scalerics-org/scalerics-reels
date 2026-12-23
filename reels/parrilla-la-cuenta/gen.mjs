@@ -299,10 +299,12 @@ const tono = (t, techo = -42) => s("sfx/k-tono.wav", t, 0, { techo, lp: 3400 });
 // el ambiente: el salón y el fuego
 const salon = (a, b, techo = -46) => s("sfx/salon.wav", a, 0, { loop: true, desde: 1.0, dur: r2(b - a), fi: 0.1, fin: 0.12, techo, lp: 2600 });
 const fuego = (a, b, techo = -50) => s("sfx/fuego.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.12, techo, sinHueco: true });
+const EX = [-5, -5, -4];
+const fuegoP = (a, b, extra = 0) => s("sfx/fuego-parejo.wav", a, 0, { loop: true, desde: 2.0, dur: r2(b - a), fi: 0.08, fin: 0.12, techo: -40, sinHueco: true, extra });   // las pausas: el fuego limitado (el chasquido ya no fija la ganancia)
 const tecla = (t, techo = -42) => s("sfx/key-press.mp3", t, 0, { techo });
 const mus = (a, b, o = {}) => s(`bgm/${o.f ?? "pizzicato-lleno"}.wav`, a, 0, { loop: true, desde: o.desde ?? 0, dur: r2(b - a), fi: o.fi ?? 0.1, fin: o.fin ?? 0.04, techo: o.techo ?? -38, ...(o.x || {}) });
 // ---- parte 1 ----
-salon(0, T.p2t, -48); salon(T.p2s, T.p4r, -48); salon(T.p5, P1 + 0.02, -50); fuego(0, P1, -54); fuego(T.p2i, T.p2s, -40); fuego(T.p4r, T.p5, -40);
+salon(0, T.p2t, -48); salon(T.p2s, T.p4r, -48); salon(T.p5, P1 + 0.02, -50); fuego(0, P1, -54); fuegoP(T.p2i, T.p2s, EX[0]); fuegoP(T.p4r, T.p5, EX[1]);
 mus(0, T.p2i, { fi: 0.01 });                                   // la música se corta en los cinco tenedores
 tecla(0.1); s("sfx/k-page-turn.wav", 0.5, 0, { techo: -44 });
 voz("l1", T.l1, 0.5);
@@ -341,7 +343,7 @@ whoosh(T.q1w - 0.04, -48); voz("w17", T.w17, 1.5); pop(T.rotV, -42); ding(T.rotV
 whoosh(T.q2 - 0.04, -46); s("sfx/cero.mp3", T.pago, 0, { techo: -38 });
 whoosh(T.q3 - 0.04, -46); s("sfx/notification.mp3", T.falta, 0, { techo: -36, dur: 0.35, fin: 0.12 }); pop(T.falta + 0.45, -43);
 whoosh(T.q3f - 0.04, -48); voz("f5", T.f5b, 0.5);
-fuego(T.q3t, T.marcaP + 0.2, -40); s("sfx/bsb-pip.wav", T.marcaP, 0, { techo: -37 });
+fuegoP(T.q3t, T.marcaP + 0.2, EX[2]); s("sfx/bsb-pip.wav", T.marcaP, 0, { techo: -37 });
 whoosh(T.q3p - 0.04, -48); voz("f18", T.f18, 0.5); whoosh(T.q3c - 0.04, -52); voz("f19", T.f19, 0.5);
 whoosh(T.q3v - 0.04, -48); T.pips.forEach((t, i) => s("sfx/bsb-pip.wav", t, 0, { techo: -42 + i * 0.8, dur: 0.14, fin: 0.04 })); ding(T.cada, -38);
 whoosh(T.q4 - 0.04, -46); s("sfx/cero.mp3", T.cero, 0, { techo: -37 });

@@ -30,7 +30,7 @@ fuentes sostienen que los precios son creíbles y que el producto es realizable.
 - **Faltan (parte 1):** 9.000 - 7.050 = **$ 1.950** = 900 de Pérez + 600 del vino de Walter + 450 de la provoleta. "Casi dos mil."
 - **Falta marcar (parte 2):** 9.000 - 8.550 = **$ 450**, la provoleta. 450 / 6 = **$ 75**. Vino: 1.800 / 3 = **$ 600**.
 - **Los 5 que esperaban:** 5 × $ 1.500 = **$ 7.500** (lo que habrían gastado con el ticket de la serie; es venta, no ganancia).
-- Horas: parte 1, piden 22:40 y a las 23:05 siguen; parte 2, piden 22:40, Pérez paga 22:43, pagada 22:46 (6 min), mesa nueva 22:55. Son del
+- Horas: parte 1, piden 22:40 y a las 23:05 siguen; parte 2, piden 22:40, Pérez marca 22:43, pagada 22:46 (6 min), mesa nueva 22:55. Son del
   caso, no una promesa. Los importes no incluyen propina ni cubierto.
 
 ## Precios: que sean creíbles

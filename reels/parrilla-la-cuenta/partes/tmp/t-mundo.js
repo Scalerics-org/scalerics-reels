@@ -74,6 +74,7 @@ const PROVO = crearProvoletera(); MESA8.add(PROVO); PROVO.position.set(0, TY, 1.
 const TENS = [["jimena", 0], ["walter", 0.95], ["carolina", -0.85], ["susana", -1.6], ["leandro", -2.4]].map(([k, a]) => { // a: de dónde viene el mango (0 = la cabecera del fondo)
   const t = crearTenedorG(), d = V3(-Math.sin(a), 0, -Math.cos(a)); t.position.set(d.x * 0.095, TY + 0.052, 1.02 + d.z * 0.095); t.rotation.order = "YXZ"; t.rotation.y = Math.atan2(d.x, d.z); t.rotation.x = -0.13; MESA8.add(t); return t;
 });
+const TEN_P = (() => { const a = 1.85, t = crearTenedorG(), d = V3(-Math.sin(a), 0, -Math.cos(a)); t.position.set(d.x * 0.095, TY + 0.052, 1.02 + d.z * 0.095); t.rotation.order = "YXZ"; t.rotation.y = Math.atan2(d.x, d.z); t.rotation.x = -0.13; MESA8.add(t); return t; })();   // el de Pérez: solo en la parte 2, son seis
 const PROV_PORT = new THREE.Group(); scene.add(PROV_PORT); { const p = crearProvoletera(); p.rotation.y = Math.PI / 2; PROV_PORT.add(p); TENS.forEach((t) => { const c = t.clone(); c.position.sub(V3(0, TY, 1.02)); PROV_PORT.add(c); }); PROV_PORT.visible = false; }   // la de la portada, en la mano de Raúl
 const USADA = new THREE.Group(); MESA8.add(USADA);   // lo que comieron (P1-P5, Q1-Q4)
 let BOTE8;
@@ -126,6 +127,8 @@ const LIBRETITA = new THREE.Group(); scene.add(LIBRETITA); LIBRETITA.add(caja(0.
 const pantMini = (verde) => lienzo(200, 400, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 84); x.fillStyle = "#5ce611"; x.fillRect(0, 84, w, 8); x.fillStyle = "#efeee5"; x.font = F(900, 40); x.textBaseline = "middle"; x.fillText("Mesa 8", 16, 44); for (let i = 0; i < 3; i++) { x.fillStyle = "#ffffff"; rr(x, 12, 108 + i * 62, w - 24, 52, 10); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(w - 40, 134 + i * 62, 16, 0, 7); x.fill(); x.fillStyle = "#b4b2a3"; rr(x, 26, 126 + i * 62, 90, 14, 7); } x.fillStyle = verde ? "#5ce611" : "#16243d"; rr(x, 12, 310, w - 24, 72, 18); });
 const CELS = ["walter", "fabian", "perez", "carolina", "leandro", "susana", "jimena"].map((k) => { const c = crearCelular(pantMini(k === "perez"), k === "walter" ? 0x3b2a20 : k === "carolina" ? 0xc7655b : C.navy3, 0.08, 0.162); c.scale.setScalar(1.35); scene.add(c); return [k, c]; });
 const CEL = Object.fromEntries(CELS);
+// el celular de Fabián: funda verde oscuro con la cámara a la vista (el dorso navy se perdía contra el chaleco)
+{ const c = CEL.fabian, m = mat(C.gd, 0.45); c.children[0].material = m; c.add(mesh(rbox(0.026, 0.034, 0.006, 0.005), mat(C.navy, 0.4), 0.02, 0.055, -0.008)); for (const y of [0.063, 0.047]) { const l = mesh(new THREE.CylinderGeometry(0.0062, 0.0062, 0.004, 16), mat(0x8fb0d0, 0.2), 0.02, y, -0.012); l.rotation.x = Math.PI / 2; c.add(l); } }
 const PROV_LL = crearProvoletera(true); scene.add(PROV_LL); const VAPOR = crearVapor(9); scene.add(VAPOR);
 // ---- las siluetas que esperan afuera (cuadro 0 y Q1) y los comensales del fondo ----
 const ESPERAN = new THREE.Group(); scene.add(ESPERAN);

@@ -72,7 +72,7 @@ function poseMesa(k, t, pa) {
     }
     const pr = sentado(per, k, t, FAB_W, E_.amable, 0.55);
     if (pa === "P2s") { const u = eio(sg(t, T.p2s, T.p2s + 0.25)), silla = V3(-0.6, 1.0, 1.2); pr.manoI = lerpV(pr.manoI, [0.3, 0.42, 0.42], u); ponMira(pr, mirarMix(mira(pr, V3(-1.0, 1.5, 2.2), 0.9, 1.2), mira(pr, silla, 1.0, 1.2), 0.45 * u)); pr.dedoI = u; pr.manoI = lerpV([0.24, 0.31, 0.31], manoMundo(per, pr, V3(0.12, 1.02, 1.28)), u); SPK(pr, [T.s6, "s6", 0.7]); }
-    else if (pa === "P2e") { cara(pr, { cejas: { alto: 0.5, ang: 0.35 }, boca: { sonrisa: 0.15, ancho: 0.95 } }); ponMira(pr, mira(pr, V3(-0.95, 1.55, 2.2), 0.9, 1.2)); SPK(pr, [T.s8, "s8", 0.7]); }
+    else if (pa === "P2e") { pr.manoI[1] = pr.manoD[1] = 0.37; cara(pr, { cejas: { alto: 0.5, ang: 0.35 }, boca: { sonrisa: 0.15, ancho: 0.95 } }); ponMira(pr, mira(pr, V3(-0.95, 1.55, 2.2), 0.9, 1.2)); SPK(pr, [T.s8, "s8", 0.7]); }
     else { cara(pr, { ojos: { feliz: 0.35, abiertos: 0.95 }, cejas: { alto: 0.5, ang: 0.3 }, boca: { sonrisa: 0.7, ancho: 1.04 } }); ponMira(pr, mira(pr, V3(-0.95, 1.55, 2.2), 0.9, 1.2)); pr.manoI = [0.12, 0.42, 0.3]; pr.manoD = [-0.12, 0.42, 0.3]; SPK(pr, [T.s12, "s12", 0.7]); }
     return pr;
   }
@@ -96,10 +96,10 @@ function poseFabian(t, pa) {
     if (["P1f", "P2", "P2d", "P5f"].includes(pa)) { pr.manoD = [-0.27, 0.5, 0.32]; pr.codoD = [-1, -0.6, 0]; pr.manoI = [0.18, 0.32, 0.34]; pr.codoI = CODO_I; }
     if (pa === "Q3f") { enCel(pr); cara(pr, E_.neutra); ponMira(pr, mirarMix(mira(pr, cel), mira(pr, mesa), eio(sg(t, T.f5b + 0.15, T.f5b + 0.45)))); }
     if (pa === "Q3p") { enCel(pr); cara(pr, { ojos: { abiertos: 0.85, feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.1, asim: 0.5 }, boca: { sonrisa: 0.55, ancho: 1.02 } }); ponMira(pr, mirarMix(mira(pr, mesa), mira(pr, prov), eio(sg(t, T.f19 + 0.1, T.f19 + 0.4)))); }
-    if (pa === "Q1c") { cara(pr, E_.bien); const u = eio(sg(t, T.f16 - 0.02, T.f16 + 0.3)); ponMira(pr, mira(pr, V3(0.1, 1.45, 1.0))); pr.manoI = lerpV([0.2, 0.3, 0.3], manoMundo(fabian, pr, V3(-0.5, 1.02, 2.0)), u); pr.codoI = CODO_I; pr.manoD = [-0.28, 0.02, 0.1]; }
+    if (pa === "Q1c") { cara(pr, E_.bien); const u = eio(sg(t, T.f16 - 0.02, T.f16 + 0.3)); ponMira(pr, mira(pr, V3(0.1, 1.45, 1.0))); pr.manoD = lerpV([-0.28, 0.12, 0.2], [-0.46, 0.42, 0.3], u); pr.codoD = [-1, -0.8, -0.2]; pr.manoI = [0.27, 0.06, 0.06]; pr.codoI = [1, -0.1, -0.35]; }   // el brazo del lado del cartelito, entero
     if (pa === "Q3c") { enCel(pr); cara(pr, { ojos: { abiertos: 0.9, feliz: 0.35 }, cejas: { alto: 0.4, ang: 0.1, asim: 0.5 }, boca: { sonrisa: 0.55, ancho: 1.02 } }); ponMira(pr, mirarMix(mira(pr, V3(0.0, 1.2, 0.8)), mira(pr, V3(0, 0.95, 1.02)), eio(sg(t, T.q3c, T.q3c + 0.2)))); }
-    if (pa === "Q5f") { cara(pr, E_.neutra); ponMira(pr, mirarMix(mira(pr, papel), mira(pr, mesa), eio(sg(t, T.f5c + 0.1, T.f5c + 0.4)))); pr.manoI = [0.09, 0.38, 0.34]; pr.codoI = CODO_I; pr.manoD = [-0.12, 0.42, 0.36]; pr.codoD = CODO_D; }
-    if (pa === "Q5x") { const u = eio(sg(t, T.q5x + 0.02, T.q5x + 0.26)); cara(pr, { ojos: { abiertos: 0.98, feliz: 0.45 }, cejas: { alto: 0.55, ang: 0.8 }, boca: { sonrisa: 0.7, ancho: 1 } }); ponMira(pr, mira(pr, V3(-0.05, 1.35, 0.7))); pr.cabeza.ladea = 0.09 * u; pr.manoI = lerpV([0.18, 0.32, 0.34], [0.03, 0.34, 0.27], u); pr.codoI = [1, -0.5, 0]; pr.manoD = [-0.24, 0.26, 0.3]; pr.codoD = CODO_D; }
+    if (pa === "Q5f") { cara(pr, E_.neutra); ponMira(pr, mirarMix(mira(pr, papel), mira(pr, mesa), eio(sg(t, T.f5c + 0.1, T.f5c + 0.4)))); enCel(pr); }
+    if (pa === "Q5x") { const u = eio(sg(t, T.q5x + 0.02, T.q5x + 0.26)); cara(pr, { ojos: { abiertos: 0.98, feliz: 0.45 }, cejas: { alto: 0.55, ang: 0.8 }, boca: { sonrisa: 0.7, ancho: 1 } }); ponMira(pr, mira(pr, V3(-0.05, 1.35, 0.7))); pr.cabeza.ladea = 0.09 * u; pr.manoI = lerpV([0.18, 0.32, 0.34], [0.03, 0.34, 0.27], u); pr.codoI = [1, -0.5, 0]; pr.manoD = [-0.27, 0.36, 0.34]; pr.codoD = CODO_D; }
     SPK(pr, [T.f2, "f2", 0.65], [T.f5, "f5", 0.65], [T.f5b, "f5", 0.65], [T.f5c, "f5", 0.65], [T.f7, "f7", 0.55], [T.f16, "f16", 0.65], [T.f18, "f18", 0.6], [T.f19, "f19", 0.65], [T.f23, "f23", 0.55]); return pr;
   }
   if (pa === "P2d") {
@@ -120,7 +120,7 @@ function poseFabian(t, pa) {
   if (pa === "Q5") {
     const g = cabW("susana"), pr = parado(FAB_1, t, CAM_0, { x: 0.4, z: 1.8 }, 0.65, g, E_.bien, 1.42);
     const u = eio(sg(t, T.f5c - 0.1, T.f5c + 0.14)); ponMira(pr, mirarMix(mira(pr, V3(-0.4, 0.95, 1.6)), mira(pr, V3(0.35, 1.25, 1.5)), u)); if (u > 0.5) cara(pr, E_.neutra);
-    pr.manoI = [0.09, 0.38, 0.34]; pr.codoI = CODO_I; pr.manoD = [-0.1, 0.44 + (u < 0.5 ? 0.012 * Math.sin(t * 30) : 0), 0.36]; pr.codoD = CODO_D; SPK(pr, [T.f5c, "f5", 0.65]); return pr;
+    enCel(pr); SPK(pr, [T.f5c, "f5", 0.65]); return pr;
   }
   return null;
 }
