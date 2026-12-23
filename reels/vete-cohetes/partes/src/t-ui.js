@@ -45,25 +45,27 @@ function dibujarAvisos(x, W, H, e) {
 // Q2 · el celular de Walter. e = { toque, ok }
 function dibujarChat(x, W, H, e) {
   cabChat(x, W, H, "Veterinaria Inés", "16 de noviembre", AV_VET);
-  const px = 62, ls = ["Hola, Walter.", "En la ficha de Simón", "figura miedo a los", "cohetes. Se prepara", "con tiempo.", "¿Te reservo una", "consulta con la", "Dra. Inés?"];
+  const px = 86, ls = ["Hola, Walter.", "Simón les tiene", "miedo a los", "cohetes.", "¿Te reservo", "consulta?"];
   const w = W - 96, h = ls.length * px * 1.25 + 60; x.fillStyle = NAV2; x.strokeStyle = NAV; x.lineWidth = 5; x.beginPath(); x.roundRect(26, 226, w, h, [8, 34, 34, 34]); x.fill(); x.stroke();
-  x.fillStyle = CRM; x.textAlign = "left"; x.textBaseline = "middle"; ls.forEach((l, i) => { x.font = F(i === 0 || i > 4 ? 800 : 700, px); x.fillText(l, 60, 226 + 34 + px * 0.62 + i * px * 1.25); });
+  x.fillStyle = CRM; x.textAlign = "left"; x.textBaseline = "middle"; ls.forEach((l, i) => { x.font = F(i > 3 ? 900 : 700, px); x.fillText(l, 60, 226 + 34 + px * 0.62 + i * px * 1.25); });
   const y = 226 + h + 34;
   if (e.ok) tarjetaOk(x, 26, y + 20, W - 60, 250, "Reservado", "Simón · 24/11 · 10:00");
-  else { boton(x, 26, y, W - 60, 150, "24/11 · 10:00", { px: 72, apretado: e.toque }); boton(x, 26, y + 182, W - 60, 130, "Otro día", { px: 60, fondo: CRM }); }
+  else { boton(x, 26, y, W - 60, 156, "24/11 · 10:00", { px: 84, apretado: e.toque }); boton(x, 26, y + 184, W - 60, 124, "Otro día", { px: 60, fondo: CRM }); }
 }
 // Q4 · el panel de diciembre. e = { n: semanas llenas 0..4 (con fracción), r: 0..3 renglones de abajo }
 const SEM = [["23/11", 6], ["30/11", 6], ["7/12", 5], ["14/12", 4]];
 function dibujarDiciembre(x, W, H, e) {
   cabTab(x, W, H, "Consultas por cohetes", 66);
+  x.fillStyle = NAV2; x.textAlign = "left"; x.font = F(800, 50); x.fillText("Semana del", 40, 238);
   SEM.forEach(([d, n], i) => {
-    const y = 226 + i * 136, k = cl(e.n - i); x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 60); x.fillText(d, 40, y + 58);
+    const y = 268 + i * 136, k = cl(e.n - i); x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 60); x.fillText(d, 40, y + 58);
     const X0 = 236, bw = 92; for (let j = 0; j < 6; j++) { const on = j < Math.round(n * k); x.fillStyle = on ? VRD : "#dcd9cb"; x.strokeStyle = on ? NAV : "#b4b2a3"; x.lineWidth = 5; x.beginPath(); x.roundRect(X0 + j * bw, y + 14, bw - 12, 90, 16); x.fill(); x.stroke(); }
     if (k > 0) { x.fillStyle = NAV; x.textAlign = "right"; x.font = F(900, 76); x.fillText(String(Math.round(n * k)), W - 40, y + 62); }
   });
-  let y = 790; const ren = (a, b, i) => { if (e.r <= i) return; x.fillStyle = "#ffffff"; x.strokeStyle = NAV2; x.lineWidth = 5; x.beginPath(); x.roundRect(30, y + i * 124, W - 60, 110, 24); x.fill(); x.stroke(); x.fillStyle = NAV2; x.textAlign = "left"; x.font = F(800, 56); x.fillText(a, 64, y + i * 124 + 57); x.fillStyle = NAV; x.textAlign = "right"; x.font = F(900, 60); x.fillText(b, W - 64, y + i * 124 + 57); };
+  let y = 824; const ren = (a, b, i) => { if (e.r <= i) { x.fillStyle = "#dcd9cb"; x.beginPath(); x.roundRect(30, y + i * 124, W - 60, 110, 24); x.fill(); return; } x.fillStyle = "#ffffff"; x.strokeStyle = NAV2; x.lineWidth = 5; x.beginPath(); x.roundRect(30, y + i * 124, W - 60, 110, 24); x.fill(); x.stroke(); x.fillStyle = NAV2; x.textAlign = "left"; x.font = F(800, 56); x.fillText(a, 64, y + i * 124 + 57); x.fillStyle = NAV; x.textAlign = "right"; x.font = F(900, 60); x.fillText(b, W - 64, y + i * 124 + 57); };
   ren("Reservaron:", "21 de 23", 0); ren("Para llamar:", "2", 1);
-  if (e.r > 2) { x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 7; x.beginPath(); x.roundRect(30, y + 254, W - 60, 146, 30); x.fill(); x.stroke(); x.fillStyle = NAV; x.textAlign = "left"; ajustar(x, "21 × $ 1.500 = $ 31.500", 900, 62, W - 210); x.fillText("21 × $ 1.500 = $ 31.500", 60, y + 330); okCirc(x, W - 88, y + 327, 40, CRM); }
+  if (e.r <= 2) { x.fillStyle = "#dcd9cb"; x.beginPath(); x.roundRect(30, y + 250, W - 60, 136, 30); x.fill(); }
+  if (e.r > 2) { x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 7; x.beginPath(); x.roundRect(30, y + 250, W - 60, 136, 30); x.fill(); x.stroke(); x.fillStyle = NAV; x.textAlign = "left"; ajustar(x, "21 × $ 1.500 = $ 31.500", 900, 62, W - 210); x.fillText("21 × $ 1.500 = $ 31.500", 60, y + 321); okCirc(x, W - 88, y + 318, 40, CRM); }
 }
 // Q5 · la ficha nueva: WALTER. e = { m: tilde de miedo, a: el próximo aviso }
 function dibujarNueva(x, W, H, e) {
@@ -92,7 +94,7 @@ function dibujarInterfaz(t) {
   c3 = upd(fichaT, FW, FH, dibujarFicha, { k: t >= T.p2v ? 1 : 0, bir: false }, "g", c3);
   if (pa === "Q1i") cT = upd(INS_T.tex, 900, 1230, dibujarAvisos, { n: T.til.filter((a) => t >= a).length }, "av", cT);
   if (pa === "Q2") cW = upd(INS_W.tex, 860, 1330, dibujarChat, { toque: tq(T.toca), ok: t >= T.reservado }, "ch", cW);
-  if (pa === "Q4") cT = upd(INS_T.tex, 900, 1230, dibujarDiciembre, { n: Math.round(T.sem.reduce((a, s) => a + sg(t, s, s + 0.22), 0) * 12) / 12, r: T.ren.filter((a) => t >= a).length }, "di", cT);
+  if (pa === "Q4") cT = upd(INS_T.tex, 900, 1230, dibujarDiciembre, { n: Math.round(T.sem.reduce((a, s) => a + sg(t, s, s + 0.15), 0) * 12) / 12, r: T.ren.filter((a) => t >= a).length }, "di", cT);
   if (pa === "Q5i") cT = upd(INS_T.tex, 900, 1230, dibujarNueva, { m: t >= T.nm, a: t >= T.na }, "nu", cT);
   { const m = t >= T.c ? "di" : t >= T.toca2 ? "nu" : "av"; if (m === "di") cM = upd(pantT, 900, 1230, dibujarDiciembre, { n: 4, r: 3 }, "di", cM); else if (m === "nu") cM = upd(pantT, 900, 1230, dibujarNueva, { m: false, a: false }, "nu", cM); else cM = upd(pantT, 900, 1230, dibujarAvisos, { n: t >= T.q2 ? 4 : t < T.ding ? 0 : 0 }, "av", cM); }
   if (t >= T.q3 && t < T.q4) cC = upd(pantC, 900, 1230, dibujarHecha, { ok: t >= T.hecha }, "he", cC);

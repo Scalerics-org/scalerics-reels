@@ -17,13 +17,10 @@ w1 01-a · i2 02-a · w3 03-a · i4 04-b (x1,04) · w5 05-a · b6 06-a · i7 07-
 i12 12-a · i13 13-a · w14 14-a · i15 15-a · i16 16-b (x1,07) · narrador reusado de gym-baja. w1, w5, i8 y w9 suenan dos veces.
 "Te abro ficha." el STT la oyó "abro ficha" en las dos tomas (el "Te" es muy corto): escucharla.
 
-## Planos (s) · DUR 52,97 · parte 1 0-21,3 · cartel 21,3-23,7 · parte 2 + cierre 23,7-53,0 = 29,3 s (55 %)
-P1 0 general · P1b 2,1 "¿Los de hoy?" · P1c 3,2 "Los de las doce." · P1d 4,2 "Esto se prepara antes." · P1e 5,9 mira el reloj ·
-P1r 6,2 el reloj · P1f 6,6 "¡Vine antes!" · P2 7,9 el fichero · P2i 8,6 la ficha · P2v 10,6 "Vas mejorando." · P2w 11,7 ·
-P3 12,3 1 → 4 → 9 y la plata (13,6-15,4) · P4 15,4 (cohete 15,8) · P4s 16,2 bostezo · P4i 17,3 · P4w 19,5 "Simón." ·
-Q1 23,7 · Q1i 24,5 panel de avisos · Q1c 26,2 "¿Ahora?..." / "Por eso." · Q2 29,2 WhatsApp · Q3 32,1 consultorio · Q3b 33,4
-"Ahora sí." · Q3t 34,6 · Q4 35,4 diciembre · Q5 38,1 el mismo encuadre · Q5g 41,7 "Gracias." · Q5p 43,1 pan dulce, cohete ·
-Q5n 43,7 · Q5w 45,8 "Simón." · Q5t 47,2 "Te abro ficha." · Q5i 48,2 ficha nueva · C 49,6 cierre (3,4 s).
+## Planos (s, r2) · DUR 52,67 · parte 1 0-21,3 · cartel 21,3-23,6 · parte 2 + cierre 23,6-52,7 = 29,0 s (55 %)
+P1 0 · P1b 2,1 · P1c 3,2 · P1d 4,2 · P1e 5,9 · P1r 6,2 · P1f 6,7 · P2 7,9 · P2i 8,4 · P2v 10,5 · P2w 11,6 · P3 12,0 (plata 13,7) ·
+P4 15,5 (cohete 15,8) · P4s 16,2 · P4i 17,2 · P4w 19,5 · Q1 23,6 · Q1i 24,1 · Q1c 25,6 · Q2 28,9 · Q3 31,9 · Q3b 33,2 · Q3t 34,4 ·
+Q4 35,2 · Q5 37,7 · Q5g 41,3 · Q5p 42,6 (cohete 42,7) · Q5n 43,2 · Q5w 45,4 · Q5t 46,8 · Q5i 47,8 · C 49,1
 
 ## Decisiones respecto del plan
 - El panel de avisos va antes de "¿Ahora?" (orden de guion.txt): se entiende qué preguntó Bruno.
@@ -43,3 +40,19 @@ Q5n 43,7 · Q5w 45,8 "Simón." · Q5t 47,2 "Te abro ficha." · Q5i 48,2 ficha nu
 ## r1 (render a 15 fps, 20 min 57 s con SwiftShader compartiendo la máquina)
 `check` 0 errores, 15 avisos. Mezcla: -14,0 LUFS, pico -3,6 dBFS; voz sobre el resto mínimo 14,7 LU (criterio viejo) / 18,3 (pareado);
 máximo sin voz -32,1. En la portada la chica es "31/12, 17:50." (la larga ocupaba tres renglones y tapaba a Simón).
+
+## Corrección ronda 1 → r2
+- **Arte.** A1/M4: los brazos de Inés van abajo, fuera de cuadro, en todos los planos detrás del mostrador; en "Te abro ficha." solo
+  el brazo entero a la tablet. M1/M2: la hoja de la puerta abre del todo (contra la pared). M3: Gerardo y Graciela entran caminando
+  por la puerta, la fila llega por la vereda. M5: WhatsApp de 11 palabras a 86 px. M6: tercer estante y banderines en el frente.
+  B1/B2: el pan dulce sale de atrás por el costado, en la mano, y queda por delante de la campera. B3: mano de Bruno más baja.
+  B4: globo a 60 px, sin pisar el chip. B5: sello con más aire. B6: Bruno con los ojos abiertos. B7: Gerardo más a la derecha.
+  B8: la correa llega a la mano. B9/B10: una sola tira en el hombro, y la cartera sigue en el cierre. B11: chip, "Semana del" y
+  renglones en gris desde el principio. B12: el cartel gira despegado del marco.
+- **Sonido** (`medir-tel.py`: pasaaltos 400 Hz). Cohete con pasaaltos 300 y pasabajos 6500: teléfono -31,4 LUFS (antes -36,9), 6 LU
+  sobre la música de P3; -31,1 completo. Bostezo desde 1,35 s del archivo (-34,6). Stinger desde el golpe (-33,5). "Simón." -2 dB y
+  pasabajos; "¡Vine antes!" +1,5. Puerta con su sonido en Q5; en Q3, tela. 0,42 s antes de "Por eso.". Cola de 0,32 s al final.
+- **Guion.** Rótulo "sin agendar", el 9 queda 0,78 s, "WhatsApp" en Q2 y en la línea final, avatar de Bruno en "vino a las seis",
+  descripcion.txt y matices de fuentes.md.
+- **"Te abro ficha."**: se generó "Te abro una ficha." (15-ines-c, medida una vez): el STT oyó "abro una ficha", tampoco el "Te". Queda
+  la toma a con la burbuja original.

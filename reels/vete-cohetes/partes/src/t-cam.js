@@ -2,18 +2,18 @@
 // LAS TARJETAS (globos, chips, rótulos)
 // =====================================================================================================
 const GL = {
-  c31: chip("31 de diciembre, 17:50.", 58), c16: chip("16 de noviembre.", 62), c24: chip("24 de noviembre, 10:00.", 58), cdic: chip("Diciembre.", 62), c31b: chip("31 de diciembre, 17:50.", 58),
-  w1: crearGlobo(["Doctora,", "por los [cohetes.]"], 64), w1b: crearGlobo(["Doctora,", "por los [cohetes.]"], 64),
+  c31: chip("31 de diciembre, 17:50.", 58), c16: chip("16 de noviembre.", 62), c24: chip("24 de noviembre, 10:00.", 58), cdic: chip("Noviembre y diciembre.", 62), c31b: chip("31 de diciembre, 17:50.", 58),
+  w1: crearGlobo(["Doctora,", "por los [cohetes.]"], 60), w1b: crearGlobo(["Doctora,", "por los [cohetes.]"], 64),
   i2: crearGlobo(["¿Los de [hoy?]"], 80), w3: crearGlobo(["Los de las [doce.]"], 72), i4: crearGlobo(["Esto se prepara", "[antes.]"], 72), w5: crearGlobo(["¡Vine [antes!]"], 84),
-  b6: crearGlobo(["El año pasado", "vino a las [seis.]"], 66), i7: crearGlobo(["Vas [mejorando.]"], 72),
+  b6: crearGlobo(["El año pasado", "vino a las [seis.]"], 60, { cab: { cv: FOTO.bruno, nombre: "Bruno" } }), i7: crearGlobo(["Vas [mejorando.]"], 72),
   g1: crearGlobo(["¡Los [cohetes!]"], 62), g2: crearGlobo(["¡Los [cohetes!]"], 62),
   cont: crearTarjeta(900, 124, () => {}, { fondo: "#16243d", borde: C.cr }), contV: crearTarjeta(900, 124, () => {}, { fondo: "#16243d", borde: C.cr }),
-  plata: crearRotulo([["23 fichas dicen «cohetes»", null, 56], ["Consultas a tiempo: 0", null, 56], ["23 × $ 1.500 = $ 34.500", ROJO_T, 70], ["que no entraron", ROJO_T, 56]], 56),
+  plata: crearRotulo([["23 fichas dicen «cohetes»", null, 56], ["23 × $ 1.500 = $ 34.500", ROJO_T, 70], ["sin agendar", ROJO_T, 60]], 56),
   pum: crearTarjeta(430, 190, (x, w, h) => { x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 130); x.fillText("¡PUM!", w / 2, h / 2 + 8); }, { fondo: "#5ce611" }),
   pum2: crearTarjeta(430, 190, (x, w, h) => { x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 130); x.fillText("¡PUM!", w / 2, h / 2 + 8); }, { fondo: "#5ce611" }),
   i8: crearGlobo(["Walter. ¿Quién", "les tiene [miedo?]"], 70), w9: crearGlobo(["[Simón.]"], 62), i8b: crearGlobo(["Walter. ¿Quién", "les tiene [miedo?]"], 70), w9b: crearGlobo(["[Simón.]"], 62),
   b11: crearGlobo(["¿Ahora? Estamos", "en [noviembre.]"], 66), i12: crearGlobo(["Por [eso.]"], 80),
-  rq1: crearRotulo([["La ficha avisa sola,", "#5ce611", 58], ["semanas antes", "#5ce611", 58]], 58), rq2: crearRotulo([["Reserva con un toque", "#5ce611", 60]], 60), rq4: crearRotulo([["Repartidas,", "#5ce611", 58], ["no todas juntas", "#5ce611", 58]], 58),
+  rq1: crearRotulo([["La ficha avisa sola,", "#5ce611", 58], ["semanas antes", "#5ce611", 58]], 58), rq2: crearRotulo([["WhatsApp automático:", "#5ce611", 60], ["reserva con un toque", null, 60]], 56), rq4: crearRotulo([["Repartidas,", "#5ce611", 58], ["no todas juntas", "#5ce611", 58]], 58),
   w5b: crearGlobo(["¡Vine [antes!]"], 84), i13: crearGlobo(["Ahora [sí.]"], 80), w14: crearGlobo(["[Gracias.]"], 80), i15: crearGlobo(["Te abro [ficha.]"], 76),
 };
 let contK = "";
@@ -30,9 +30,9 @@ const BR_C = { x: 0.52, z: -2.0 };       // Bruno en el cartel de la puerta
 const BR_F = { x: 1.42, z: 0.66 };       // Bruno en el fichero (y con la tablet en Q1)
 const WA_P = { x: -0.32, z: -0.75 };     // Walter
 const SI_P = { x: -0.86, z: -0.6, giro: 0.32 };   // Simón, sentado
-const GE_P = { x: 0.5, z: -0.8 }, GR_P = { x: -1.08, z: -1.5 };   // Gerardo y Graciela (P3)
+const GE_P = { x: 0.88, z: -0.78 }, GR_P = { x: -1.08, z: -1.5 };   // Gerardo y Graciela (P3)
 const FI_P = [{ x: -0.62, z: -3.2 }, { x: -1.12, z: -3.8 }, { x: -0.6, z: -4.6 }];   // la fila de la vereda
-const IN_C = { x: 0.5, z: 0.95 };        // Inés a cámara (cierre)
+const IN_C = { x: 0.45, z: 0.95 };        // Inés a cámara (cierre)
 const WA_Q = { x: CX - 0.46, z: -0.62 }, SI_Q = { x: CX + 0.16, z: -0.2, giro: -0.05 }, IN_Q = { x: CX + 0.62, z: -0.7 };   // el consultorio
 const giroA = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
 const deSimon = (S, x, y, z) => { const c = Math.cos(S.giro), s = Math.sin(S.giro); return V3(S.x + x * c + z * s, y, S.z - x * s + z * c); };
@@ -53,7 +53,7 @@ const KQ1 = CK.KQ1 || [0.85, 1.75, -2.2, 1.07, 1.5, 0.6, 50];
 const KQ3 = CK.KQ3 || [CX - 0.1, 1.65, 3.4, CX - 0.09, 1.2, -0.7, 50];
 const KQ3B = CK.KQ3B || [CX + 0.2, 1.55, 2.2, CX + 0.38, 1.18, -0.6, 45];
 const KQ3T = CK.KQ3T || [CX + 0.6, 1.4, -0.72, CX + 0.62, 1.2, -1.65, 44];
-const KPD = CK.KPD || [0.06, 1.45, -1.0, 0.42, 1.2, 0.0, 42];
+const KPD = CK.KPD || [0.04, 1.45, -0.88, 0.4, 1.2, 0.12, 42];
 const KT = CK.KT || [0.64, 1.65, -1.95, 0.78, 1.42, 0.6, 52];
 const KC = CK.KC || [0.05, 1.55, 3.95, 0.1, 0.74, -0.2, 47];
 const off = (k, d) => k.map((v, i) => v + (d[i] ?? 0));

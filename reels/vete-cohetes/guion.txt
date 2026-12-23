@@ -10,7 +10,7 @@ WALTER: ¡Vine antes!
 [6,8-11,8 · P2 · Bruno saca del fichero la ficha de cartón de Simón · inserto: "SIMÓN · de Walter" · "Miedo a los cohetes" subrayado dos veces · "31/12 · 18:20 · cohetes" · "31/12 · 18:00 · cohetes" · y la birome agrega "31/12 · 17:50 · cohetes"]
 BRUNO: El año pasado vino a las seis.
 INES: Vas mejorando.
-[11,8-15,6 · P3 · sin voz · campanita, campanita, campanita: entran Gerardo con Coco en brazos, Graciela con Mora y, por el vidrio, la fila en la vereda · burbujas mudas "¡Los cohetes!" · contador rojo apagado "Por los cohetes, hoy: 1 → 4 → 9" · Bruno suelta el cartel: queda ABIERTO · rótulo rojo apagado: "23 fichas dicen «cohetes»" / "Consultas a tiempo: 0" / "23 × $ 1.500 = $ 34.500 que no entraron"]
+[11,8-15,6 · P3 · sin voz · campanita, campanita, campanita: entran Gerardo con Coco en brazos, Graciela con Mora y, por el vidrio, la fila en la vereda · burbujas mudas "¡Los cohetes!" · contador rojo apagado "Por los cohetes, hoy: 1 → 4 → 9" · Bruno suelta el cartel: queda ABIERTO · rótulo rojo apagado: "23 fichas dicen «cohetes»" / "23 × $ 1.500 = $ 34.500" / "sin agendar"]
 [15,6-22,2 · P4 · remate · la música se corta · afuera, UN cohete (seco, no fuerte) · Simón ni se mueve: bosteza · la correa va para abajo · Walter no está]
 INES: Walter. ¿Quién les tiene miedo?
 [pausa de 0,7 s · la cámara baja: Walter en cuclillas, abrazado a Simón, asomando medio ojo por atrás del lomo]
@@ -22,13 +22,13 @@ NARRADOR: Un aviso a tiempo más tarde.
 [24,3-29,3 · Q1 · chip "16 de noviembre." · la recepción de día · la tablet en el atril, sola, hace ding · push-in: "Miedo a los cohetes · 23 pacientes" · las filas se tildan en cascada: "Simón · aviso enviado ✓" · "Coco ✓" · "Mora ✓" · "Lola ✓" · abajo "Sale solo, todos los años" · rótulo verde "La ficha avisa sola, semanas antes"]
 BRUNO: ¿Ahora? Estamos en noviembre.
 INES: Por eso.
-[29,3-32,9 · Q2 · sin voz · el celular de Walter a pantalla: "Veterinaria Inés · Hola, Walter. En la ficha de Simón figura miedo a los cohetes. Se prepara con tiempo. ¿Te reservo una consulta con la Dra. Inés?" · [24/11 · 10:00] [Otro día] · toca → "Reservado ✓ · Simón · 24/11 · 10:00" · rótulo verde "Reserva con un toque"]
+[29,3-32,9 · Q2 · sin voz · el celular de Walter a pantalla: "Veterinaria Inés · Hola, Walter. Simón les tiene miedo a los cohetes. ¿Te reservo consulta?" · [24/11 · 10:00] [Otro día] · toca → "Reservado ✓ · Simón · 24/11 · 10:00" · rótulo "WhatsApp automático: reserva con un toque"]
 [32,9-36,9 · Q3 · chip "24 de noviembre, 10:00." · el consultorio · Walter entra con Simón, triunfal, el celular en alto]
 WALTER: ¡Vine antes!
 [el mismo audio de P1]
 INES: Ahora sí.
 [Inés apoya la mano en Simón, que mueve la cola · en la tablet: "Simón · Consulta hecha ✓"]
-[36,9-39,9 · Q4 · sin voz · chip "Diciembre." · la tablet a pantalla: "Consultas por cohetes" · cuatro semanas que se llenan: 23/11 6 · 30/11 6 · 7/12 5 · 14/12 4 · "Reservaron: 21 de 23" · "Para llamar: 2" · "21 × $ 1.500 = $ 31.500 ✓" · rótulo verde "Repartidas, no todas juntas"]
+[36,9-39,9 · Q4 · sin voz · chip "Noviembre y diciembre." · la tablet a pantalla: "Consultas por cohetes" · "Semana del", cuatro semanas que se llenan: 23/11 6 · 30/11 6 · 7/12 5 · 14/12 4 · "Reservaron: 21 de 23" · "Para llamar: 2" · "21 × $ 1.500 = $ 31.500 ✓" · rótulo verde "Repartidas, no todas juntas"]
 [39,9-47,4 · Q5 · chip "31 de diciembre, 17:50." · EL MISMO encuadre del cuadro 0 y la recepción vacía: Inés con la cartera al hombro, Bruno con la mano en el cartel · contador verde "Por los cohetes, hoy: 9 → 0" · campanita: Walter con Simón, agitado]
 WALTER: Doctora, por los cohetes.
 [el mismo audio de P1 · Inés y Bruno se miran, congelados · pausa de 0,6 s · Walter saca de atrás un pan dulce con moño verde]
@@ -40,5 +40,5 @@ WALTER: Simón.
 [el mismo audio de P4, desde atrás del perro · Inés, sin una palabra más, toca la tablet]
 INES: Te abro ficha.
 [inserto: "Ficha nueva · WALTER · Miedo a los cohetes ✓ · Próximo aviso: noviembre" · Bruno da vuelta el cartel: CERRADO]
-[cierre · 47,4-50,8 · Inés a cámara en la recepción, Simón sentado al lado del mostrador, la tablet con el panel verde · tarjeta "Comentá" / "COHETES" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · línea chica "Avisos automáticos desde la ficha de cada paciente · scalerics.com"]
+[cierre · 47,4-50,8 · Inés a cámara en la recepción, Simón sentado al lado del mostrador, la tablet con el panel verde · tarjeta "Comentá" / "COHETES" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · línea chica "Avisos por WhatsApp desde la ficha de cada paciente · scalerics.com"]
 INES: Comentá COHETES y te mando cómo funciona para tu veterinaria.

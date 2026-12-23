@@ -35,7 +35,7 @@ function poseWalter(t) {
   const base = { x: WA_P.x, z: WA_P.z, giro: G_WI, manoD: [-0.3, 0.12, 0.2], codoD: [-0.8, -0.5, -0.4], manoI: [0.27, 0.16, 0.24], codoI: [0.8, -0.5, -0.4] };
   if (t >= P2) {   // Q5: entra por la puerta, agitado; el pan dulce sale de atrás de la espalda
     const atras = { manoI: [0.14, 0.06, -0.27], codoI: [1, -0.1, -0.5] };
-    const p = poseEn(t, [[0, { ...base, ...atras, ...CORRIDO, ...aC(0, 0) }], [r2(T.saca), { ...aC(0, 0.02), ...BUENA }, 0.3], [r2(T.saca + 0.28), { manoI: [0.1, 0.3, 0.38], codoI: [0.9, -0.5, 0], manoD: [-0.1, 0.3, 0.38], codoD: [-0.9, -0.5, 0], ...BUENA, cejas: { alto: 0.5, ang: 0.35 } }, 0.28]]);
+    const p = poseEn(t, [[0, { ...base, ...atras, ...CORRIDO, ...aC(0, 0) }], [r2(T.saca), { ...aC(0, 0.02), ...BUENA }, 0.3], [r2(T.saca + 0.14), { manoI: [0.42, 0.18, 0.08], codoI: [1, -0.3, -0.4] }, 0.14], [r2(T.saca + 0.36), { manoI: [0.165, 0.29, 0.37], codoI: [0.9, -0.5, 0], manoD: [-0.165, 0.29, 0.37], codoD: [-0.9, -0.5, 0], ...BUENA, cejas: { alto: 0.5, ang: 0.35 } }, 0.22]]);
     const u = sg(t, T.entra, T.llega); if (u < 1) { const A = { x: -0.5, z: -3.3 }, B = { x: -0.48, z: -2.2 }; const c = eio(u) * 2; const a = c < 1 ? A : B, b = c < 1 ? B : WA_P, k = c < 1 ? c : c - 1; p.x = lerp(a.x, b.x, k); p.z = lerp(a.z, b.z, k); p.giro = lerp(0.1, G_WI, sg(u, 0.55, 1)); p.paso = 1 - sg(u, 0.85, 1); p.pasoVel = 14; }
     p.respira = 3; hablarVoz("walter", p, t, 0.6); return p;
   }
@@ -58,26 +58,26 @@ function poseWalter(t) {
 function poseInes(t) {
   const pa = planoActual, base = { x: IN_M.x, z: IN_M.z, giro: G_IW };
   let p;
-  if (pa === "C") p = poseEn(t, [[0, { x: IN_C.x, z: IN_C.z, giro: -0.03, ...aC(0, 0.02), ...CARA.sonrisa, manoI: [0.27, 0.02, 0.14], codoI: [0.8, -0.6, -0.1], manoD: [-0.2, 0.12, 0.36], codoD: [-0.8, -0.6, -0.1] }], [r2(T.i16 + 1.2), { ...aC(0.05, 0, 0.05), ...BUENA }, 0.5], [r2(T.i16 + 2.5), { ...aC(0, 0.02, 0), ...FELIZ }, 0.5]]);
+  if (pa === "C") p = poseEn(t, [[0, { x: IN_C.x, z: IN_C.z, giro: -0.03, ...aC(0, 0.02), ...CARA.sonrisa, manoI: [0.27, 0.02, 0.22], codoI: [0.8, -0.6, -0.1], manoD: [-0.2, 0.12, 0.36], codoD: [-0.8, -0.6, -0.1] }], [r2(T.i16 + 1.2), { ...aC(0.05, 0, 0.05), ...BUENA }, 0.5], [r2(T.i16 + 2.5), { ...aC(0, 0.02, 0), ...FELIZ }, 0.5]]);
   else if (pa === "Q3" || pa === "Q3b") {
     const g = giroA(IN_Q, { x: CX - 0.1, z: 0.9 });
     p = poseEn(t, [[0, { x: IN_Q.x, z: IN_Q.z, giro: g, ...aC(-0.15, 0.02), ...CARA.neutra, ...BRAZOS.costado }], [r2(T.q3b + 0.02), { ...aC(-0.05, 0.12), ...MEDIA, inclina: 0.12 }, 0.02], [r2(T.i13 + 0.7), { ...BUENA }, 0.3]]);
     if (pa === "Q3b") { p.t = t; manoA(ines, p, "D", deSimon(SI_Q, 0.2, 0.74 + Math.sin(t * 7) * 0.015, -0.16), 1, [-0.8, -0.3, 0.2]); }
   } else if (pa === "P4i" || pa === "Q5n") {   // se asoma por el mostrador, buscándolo
     const t0 = pa === "P4i" ? T.p4i : T.q5n;
-    p = poseEn(t, [[0, { ...base, z: 0.56, giro: Math.PI + 0.12, inclina: 0.08, ...aC(0.1, 0.05), ...CEJA, manoI: [0.24, 0.6, 0.42], manoD: [-0.24, 0.6, 0.42] }], [r2(t0 + 0.75), { inclina: 0.2, manoI: [0.24, 0.6, 0.4], manoD: [-0.24, 0.6, 0.4], ...aC(-0.3, 0.06), ...CEJA, cejas: { alto: 0.45, ang: 0.15, asim: 0.4 }, ojos: { abiertos: 1, y: -0.5, x: -0.4 } }, 0.5]]);
+    p = poseEn(t, [[0, { ...base, z: 0.56, giro: Math.PI + 0.12, inclina: 0.08, ...aC(0.1, 0.05), ...CEJA, ...BRAZOS.costado }], [r2(t0 + 0.75), { inclina: 0.2, ...aC(-0.3, 0.06), ...CEJA, cejas: { alto: 0.45, ang: 0.15, asim: 0.4 }, ojos: { abiertos: 1, y: -0.5, x: -0.4 } }, 0.5]]);
   } else if (pa === "Q1" || pa === "Q1c") {
     p = poseEn(t, [[0, { x: 0.66, z: 0.64, giro: Math.PI - 0.12, ...aC(0.12, 0.16), ...LEE, ojos: { abiertos: 0.75, y: -0.6 }, cejas: { alto: 0.1, ang: 0.1 }, ...BRAZOS.costado }], [r2(T.i12 - 0.05), { ...aC(0.1, 0.12), ...MEDIA, ojos: { abiertos: 0.78, y: -0.4 } }, 0.2]]);
   } else if (pa === "Q5t") {
-    p = poseEn(t, [[0, { ...base, x: 0.78, z: 0.66, giro: Math.PI - 0.1, inclina: 0.06, ...aC(0.2, 0.14), ...SECA, ojos: { abiertos: 0.85, y: -0.5 }, ...BRAZOS.costado, manoD: [-0.1, 0.42, 0.34], dedoD: 1 }], [r2(T.i15 + 0.5), { ...aC(0.1, 0.05), ...MEDIA }, 0.3]]);
+    p = poseEn(t, [[0, { ...base, x: 0.78, z: 0.66, giro: Math.PI - 0.1, inclina: 0.06, ...aC(0.2, 0.14), ...SECA, ojos: { abiertos: 0.85, y: -0.5 }, ...BRAZOS.costado }], [r2(T.i15 + 0.5), { ...aC(0.1, 0.05), ...MEDIA }, 0.3]]);
     p.t = t; const u = Math.sin(sg(t, T.toca2 - 0.3, T.toca2 + 0.25) * Math.PI); manoA(ines, p, "I", TABM.localToWorld(V3(-0.02, 0.24, 0.2 - 0.09 * u)), 1, [0.8, -0.6, 0.1]); p.dedoI = 1; p.dedoD = 0;
   } else if (t >= P2) {   // Q5: congelada; mira a Bruno; vuelve
     p = poseEn(t, [[0, { ...base, giro: G_IW, ...aC(0, 0.02), ...SECA, ...BRAZOS.costado }], [r2(T.w1b + LEN.w1 + 0.2), { ...aC(0.55, 0), ojos: { abiertos: 1 }, cejas: { alto: 0.4, ang: 0 } }, 0.2]]);
   } else p = poseEn(t, [
     [0, { ...base, ...aC(0, 0.02), ...SECA, ...BRAZOS.costado }],
     [r2(T.i2 + 0.7), { ...aC(0.0, 0.02), ...CEJA }, 0.2],
-    [r2(T.p1d), { ...aC(0.0, 0.05, 0.05), ...SECA, manoD: [-0.32, 0.56, 0.26], codoD: [-0.8, -0.6, 0] }, 0.02],
-    [r2(T.i4 + 1.0), { ...aC(0.0, 0.08, 0.0), ...SECA, cejas: { alto: 0.25, ang: 0.2 }, manoD: [-0.3, 0.6, 0.3] }, 0.3],
+    [r2(T.p1d), { ...aC(0.0, 0.05, 0.05), ...SECA }, 0.02],
+    [r2(T.i4 + 1.0), { ...aC(0.0, 0.08, 0.0), ...SECA, cejas: { alto: 0.25, ang: 0.2 } }, 0.3],
     [r2(T.p2), { ...aC(-0.5, 0.08), ...CEJA, ...BRAZOS.costado }, 0.02],
     [r2(T.p2v + 0.02), { ...aC(0.35, 0.14), ...LEE }, 0.02],
     [r2(T.i7), { ...aC(0.0, 0.0), ...CEJA }, 0.22],
@@ -92,8 +92,8 @@ function poseBruno(t) {
   let p;
   if (pa === "P2") {
     const a = T.p2;
-    p = poseEn(t, [[0, { x: BR_F.x, z: BR_F.z, giro: Math.PI - 0.1, inclina: 0.15, ...aC(-0.35, 0.25), ...LEE, manoI: [0.2, 0.5, 0.35], codoI: [0.8, -0.5, -0.2], manoD: [-0.27, 0.6, 0.3], codoD: [-0.8, -0.5, -0.2] }], [r2(a + 0.65), { inclina: 0.03, ...aC(0.35, 0.12), ...LEE }, 0.35]]);
-    p.t = t; const u = sg(t, a + 0.15, a + 0.6), c = V3(FICHERO.position.x - 0.14, MOS.alto + 0.2, FICHERO.position.z + 0.16), f = V3(BR_F.x - 0.28, 1.17, BR_F.z - 0.34); c.lerp(f, eio(u)); c.y -= 0.06 * Math.sin(u * Math.PI); manoA(bruno, p, "I", c, 1, [0.6, -1, -0.2]);
+    p = poseEn(t, [[0, { x: BR_F.x, z: BR_F.z, giro: Math.PI - 0.1, inclina: 0.15, ...aC(-0.3, 0.2), ...LEE, ojos: { abiertos: 0.84, y: -0.8 }, ...BRAZOS.costado, manoI: [0.2, 0.5, 0.35], codoI: [0.8, -0.5, -0.2] }], [r2(a + 0.45), { inclina: 0.03, ...aC(0.35, 0.1), ...LEE, ojos: { abiertos: 0.84, y: -0.8 } }, 0.3]]);
+    p.t = t; const u = sg(t, a + 0.08, a + 0.42), c = V3(FICHERO.position.x - 0.14, MOS.alto + 0.2, FICHERO.position.z + 0.16), f = V3(BR_F.x - 0.28, 1.17, BR_F.z - 0.34); c.lerp(f, eio(u)); c.y -= 0.06 * Math.sin(u * Math.PI); manoA(bruno, p, "I", c, 1, [0.6, -1, -0.2]);
     return p;
   }
   if (pa === "Q1" || pa === "Q1c") {
@@ -103,7 +103,7 @@ function poseBruno(t) {
   // en el cartel: la mano (su derecha) en el borde, por darlo vuelta
   const mira = giroA(BR_C, WA_P) + 0.35;
   if (t >= P2) p = poseEn(t, [[0, { ...enCartel, ...aC(-0.1, 0.02), ...CARA.neutra, ...BRAZOS.costado }], [r2(T.entra + 0.2), { ...aC(-0.55, 0.02), cejas: { alto: 0.5, ang: 0.3 }, ojos: { abiertos: 1 } }, 0.2], [r2(T.w1b + LEN.w1 + 0.2), { ...aC(0.35, 0), cejas: { alto: 0.6, ang: 0.4 } }, 0.2]]);
-  else p = poseEn(t, [[0, { ...enCartel, ...aC(-0.35, 0.02), ...CARA.neutra, cejas: { alto: 0.4, ang: 0.4 }, ...BRAZOS.costado }], [r2(T.camp[1] + 0.15), { ...aC(-0.4, 0.0), ...CARA.neutra, cejas: { alto: 0.7, ang: 0.5 }, ojos: { abiertos: 1 } }, 0.15], [r2(T.camp[2] + 0.4), { ...aC(0.0, 0.12), ...CARA.resignado, ojos: { abiertos: 0.6, tension: 0.4 } }, 0.3]]);
+  else p = poseEn(t, [[0, { ...enCartel, ...aC(-0.35, 0.02), ...CARA.neutra, cejas: { alto: 0.4, ang: 0.4 }, ...BRAZOS.costado }], [r2(T.camp[1] + 0.15), { ...aC(-0.4, 0.0), ...CARA.neutra, cejas: { alto: 0.7, ang: 0.5 }, ojos: { abiertos: 1 } }, 0.15], [r2(T.camp[2] + 0.4), { ...aC(0.0, 0.12), ...CARA.resignado, ojos: { abiertos: 0.84, tension: 0 } }, 0.3]]);
   p.t = t;
   const agarra = t < P2 ? 1 - sg(t, T.camp[2] + 0.1, T.camp[2] + 0.4) : pa === "C" ? 1 - sg(t, T.c + 1.0, T.c + 1.35) : 1;
   const giraC = pa === "C" ? Math.sin(sg(t, T.gira, T.gira + 0.5) * Math.PI) : 0;
@@ -113,8 +113,8 @@ function poseBruno(t) {
 }
 const enBrazos = { ...CARA.neutra, manoI: [0.24, 0.14, 0.3], manoD: [-0.04, 0.1, 0.36], codoI: [0.8, -0.6, 0], codoD: [-0.8, -0.6, 0] };
 function poseDueno(per, P0, t, t0, k) {   // entra con la campanita (de afuera a su lugar en 0,3 s) y se queda, agitado
-  const u = eo(sg(t, t0, t0 + 0.32)), g = giroA(P0, IN_M);
-  return { x: P0.x, z: lerp(P0.z - 0.5, P0.z, u), giro: g, ...enBrazos, ...CORRIDO, cabeza: { giro: 0.0, asiente: 0.0, ladea: 0.05 * k }, paso: 1 - u, pasoVel: 14, respira: 2.5, t: t + k };
+  const v = sg(t, t0 - 0.06, t0 + 0.42), u = eio(v) * 0.5 + v * 0.5, g = giroA(P0, IN_M), D = k <= 2 && P0.z > -2.4 ? { x: -0.7, z: -2.95 } : { x: P0.x + 1.3, z: P0.z };   // (r1) entran caminando por la puerta; la fila llega por la vereda
+  return { x: lerp(D.x, P0.x, u), z: lerp(D.z, P0.z, u), giro: u < 0.7 ? giroA(D, P0) : lerp(giroA(D, P0), g, (u - 0.7) / 0.3), ...enBrazos, ...CORRIDO, cabeza: { giro: 0.0, asiente: 0.0, ladea: 0.05 * k }, paso: 1 - sg(v, 0.8, 1), pasoVel: 16, respira: 2.5, t: t + k };
 }
 function poseSimon(t) {
   const pa = planoActual, S = pa === "Q3" || pa === "Q3b" ? SI_Q : pa === "C" ? { x: -0.36, z: 0.45, giro: 0.08 } : SI_P;

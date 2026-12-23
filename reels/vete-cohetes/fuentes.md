@@ -13,6 +13,7 @@ En el reel: "Esto se prepara antes." (Inés), "Se prepara con tiempo" (WhatsApp)
   (Parece ser el mismo Sehabiaga: NO contarla como independiente de la anterior.)
 - **Independiente** · PDSA (organización veterinaria británica): "Speak to your vet well before fireworks season"; el
   entrenamiento, "several months before fireworks season"; el refugio, "a few weeks before".
+  (Ojo: la primera frase PDSA la dice al hablar de consultar al veterinario por medicación; el reel no habla de medicación.)
   https://pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/dogs-and-fireworks
 
 ## 2. Al que ya tuvo miedo otros años le conviene consultar con anticipación
@@ -22,7 +23,7 @@ En el reel: el aviso sale para los pacientes que ya lo tienen en la ficha.
   https://www.metro.pr/estilo-vida/2026/12/14/como-proteger-a-las-mascotas-de-los-fuegos-artificiales/
 - Dogs Trust: "If you know your dog shows signs of fireworks fear, try see your vet as soon as possible."
   https://www.dogstrust.org.uk/how-we-help/stories/preparing-for-fireworks
-- (apoyo, prensa) que.es, 13-12-2026: "consultar con antelación, nunca la misma tarde del 31".
+- (apoyo, prensa) que.es, 13-12-2026: "consultar con antelación, nunca la misma tarde del 31" (se refiere a perros con miedo severo).
   https://www.que.es/2026/12/13/perros-petardos-nochevieja/
 
 **Matiz para quien revise:** las fuentes no fijan una cantidad exacta de semanas y el entrenamiento puede llevar meses. Por
@@ -35,7 +36,7 @@ hecha ✓". No encontré comunicado del Colegio Veterinario del Uruguay, la SMVU
 - Decibeles y porcentajes de perros con miedo: no hacen falta.
 
 ## Números del caso (inventados, coherentes; no son datos de mercado)
-- 23 fichas con "miedo a los cohetes" · consulta $ 1.500 · parte 1: 0 a tiempo, 23 × 1.500 = $ 34.500 · 9 caen el 31.
+- 23 fichas con "miedo a los cohetes" · consulta $ 1.500 · parte 1: 0 agendadas a tiempo, 23 × 1.500 = $ 34.500 sin agendar · 9 caen el 31.
 - Parte 2: 23 avisos el 16/11 · reservaron 21 (6 + 6 + 5 + 4) · para llamar 2 · 21 × 1.500 = $ 31.500 · el 31: 9 → 0.
 - Las semanas arrancan en lunes de 2026 (23/11, 30/11, 7/12, 14/12). Walter: 24/11, 10:00, dentro de la primera.
 - Ficha de Simón: 31/12 a las 18:20, 18:00 y 17:50 (sin año, para que sirva antes y después de las fiestas).

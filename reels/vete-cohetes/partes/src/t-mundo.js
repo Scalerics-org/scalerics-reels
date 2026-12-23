@@ -52,7 +52,12 @@ const CARTEL = [];
     for (let i = 0; i < 4; i++) { g.add(caja(0.2, 0.28, 0.13, [M.g, M.cr2, M.navy3, M.cr][i], -1.62 + i * 0.26, 1.44, 0.14, 0.03)); }
     g.add(mesh(new THREE.SphereGeometry(0.085, 20, 14), M.g, -0.35, 1.385, 0.14)); g.add(mesh(new THREE.SphereGeometry(0.085, 20, 14), M.cr2, -0.12, 1.385, 0.14));
     g.add(caja(0.3, 0.2, 0.18, M.navy3, -1.5, 1.84, 0.14, 0.02)); g.add(caja(0.3, 0.2, 0.18, M.cr2, -1.1, 1.84, 0.14, 0.02)); g.add(mesh(new THREE.SphereGeometry(0.1, 20, 14), M.g, -0.5, 1.84, 0.14));
-    const p = plano(0.5, 0.65, posterT, 1.0, 1.5, 0.012); g.add(p); sombras(FRENTE); }
+    const p = plano(0.5, 0.65, posterT, 1.0, 1.5, 0.012); g.add(p);
+    // (r1) la pared de arriba: un tercer estante con cajas y la guirnalda de banderines (tapa la franja navy vacía)
+    g.add(caja(3.9, 0.035, 0.28, M.cr, 0, 2.12, 0.14, 0.008)); [[-1.75, 0.3, M.cr2], [-1.4, 0.22, M.g], [-1.02, 0.34, M.edge], [-0.62, 0.24, M.cr], [-0.2, 0.3, M.gd], [0.25, 0.22, M.cr2], [0.65, 0.32, M.edge], [1.1, 0.24, M.g], [1.55, 0.3, M.cr]].forEach(([x, h, m]) => g.add(caja(0.28, h, 0.18, m, x, 2.14 + h / 2, 0.14, 0.02)));
+    const tri = new THREE.Shape(); tri.moveTo(-0.11, 0); tri.lineTo(0.11, 0); tri.lineTo(0, -0.21); tri.closePath(); const tg = new THREE.ExtrudeGeometry(tri, { depth: 0.008, bevelEnabled: false });
+    for (let i = 0; i < 17; i++) { const x = -2.1 + i * 0.262, y = 2.86 - 0.07 * Math.sin(((i % 6) / 6) * Math.PI); const b = mesh(tg, [M.g, M.cr, M.edge][i % 3], x, y, 0.05); g.add(b); }
+    sombras(FRENTE); }
 }
 fusionar(REC); fusionar(FRENTE);
 // ---- LA CALLE: vereda, cordón, asfalto, las casas de enfrente, un árbol y el cielo (cambia de luz) ----

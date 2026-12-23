@@ -17,15 +17,15 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="52.9667" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52.6667" data-width="1080" data-height="1920">
       <div id="precarga">Inés</div>
-      <div id="fondo" class="clip" data-start="0" data-duration="52.9667" data-track-index="0"></div>
-      <div id="el-cartel" class="scene" style="z-index:1" data-composition-id="cartel" data-composition-src="compositions/cartel.html" data-start="21.33" data-duration="2.36" data-track-index="12" data-track-kind="graphics"></div>
-      <div id="capa3d" class="clip" data-start="0" data-duration="52.9667" data-track-index="1"><canvas id="tres" width="1080" height="1920"></canvas></div>
+      <div id="fondo" class="clip" data-start="0" data-duration="52.6667" data-track-index="0"></div>
+      <div id="el-cartel" class="scene" style="z-index:1" data-composition-id="cartel" data-composition-src="compositions/cartel.html" data-start="21.28" data-duration="2.36" data-track-index="12" data-track-kind="graphics"></div>
+      <div id="capa3d" class="clip" data-start="0" data-duration="52.6667" data-track-index="1"><canvas id="tres" width="1080" height="1920"></canvas></div>
       <div id="el-s00-rubro" class="scene" style="z-index:3" data-composition-id="s00-rubro" data-composition-src="compositions/s00-rubro.html" data-start="0" data-duration="2.13" data-track-index="2" data-track-kind="graphics"></div>
-      <div id="el-s05-palabra" class="scene" style="z-index:3" data-composition-id="s05-palabra" data-composition-src="compositions/s05-palabra.html" data-start="49.6" data-duration="3.47" data-track-index="3" data-track-kind="graphics"></div>
-      <div id="el-s09-cierre" class="scene" style="z-index:3" data-composition-id="s09-cierre" data-composition-src="compositions/s09-cierre.html" data-start="51.27" data-duration="1.8" data-track-index="4" data-track-kind="graphics"></div>
-      <audio id="mezcla" src="assets/audio/mezcla.wav" data-start="0" data-duration="52.9667" data-track-index="30" data-volume="1"></audio>
+      <div id="el-s05-palabra" class="scene" style="z-index:3" data-composition-id="s05-palabra" data-composition-src="compositions/s05-palabra.html" data-start="49.14" data-duration="3.63" data-track-index="3" data-track-kind="graphics"></div>
+      <div id="el-s09-cierre" class="scene" style="z-index:3" data-composition-id="s09-cierre" data-composition-src="compositions/s09-cierre.html" data-start="50.97" data-duration="1.8" data-track-index="4" data-track-kind="graphics"></div>
+      <audio id="mezcla" src="assets/audio/mezcla.wav" data-start="0" data-duration="52.6667" data-track-index="30" data-volume="1"></audio>
     </div>
     <script>
       window.__hf = window.__hf || {};
@@ -36,12 +36,12 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.to("#fondo", { opacity: 1, duration: 52.9667 }, 0);
+      tl.to("#fondo", { opacity: 1, duration: 52.6667 }, 0);
       // corte seco al cartel; la parte 2 entra por un iris
-      tl.set("#capa3d", { opacity: 0 }, 21.33);
-      tl.set("#capa3d", { scale: 1, rotation: 0, opacity: 1, clipPath: "circle(0px at 540px 1000px)" }, 21.6);
-      tl.fromTo("#capa3d", { clipPath: "circle(90px at 540px 1000px)" }, { clipPath: "circle(1900px at 540px 1000px)", duration: 0.3, ease: "power1.in", immediateRender: false }, 23.39);
-      tl.set("#capa3d", { clipPath: "none" }, 23.7);
+      tl.set("#capa3d", { opacity: 0 }, 21.28);
+      tl.set("#capa3d", { scale: 1, rotation: 0, opacity: 1, clipPath: "circle(0px at 540px 1000px)" }, 21.55);
+      tl.fromTo("#capa3d", { clipPath: "circle(90px at 540px 1000px)" }, { clipPath: "circle(1900px at 540px 1000px)", duration: 0.3, ease: "power1.in", immediateRender: false }, 23.34);
+      tl.set("#capa3d", { clipPath: "none" }, 23.65);
       window.__timelines["main"] = tl;
     </script>
   </body>

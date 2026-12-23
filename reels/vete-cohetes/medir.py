@@ -2,7 +2,7 @@
 # Por tramo de 0,5 s: el cuadro donde la voz es más fuerte, y el resto EN ESE MISMO cuadro (ventanas pareadas). (r1)
 # También informa el viejo criterio (máximos del tramo) como referencia.
 import subprocess, re
-g = float(open("assets/audio/ganancia.txt").read())  # (r1) los stems ya pasaron por el bus (+6 y compresor): solo la ganancia a -14
+g = float(open("assets/audio/ganancia.txt").read()) + 6  # (r1) los stems ya pasaron por el bus (+6 y compresor): solo la ganancia a -14
 def mom(f):
     out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", f, "-af", f"volume={g}dB,ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     return [(float(a), float(b)) for a, b in re.findall(r"t:\s*([\d.]+)\s+TARGET.*?M:\s*(-?[\d.]+)", out)]

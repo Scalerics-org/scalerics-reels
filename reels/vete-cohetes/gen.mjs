@@ -23,35 +23,35 @@ T.p1c = r2(T.i2 + LEN.i2 + 0.08); T.w3 = r2(T.p1c + 0.06);
 T.p1d = r2(T.w3 + LEN.w3 + 0.1); T.i4 = r2(T.p1d + 0.06);
 T.p1e = r2(T.i4 + LEN.i4 + 0.04); T.p1r = r2(T.p1e + 0.32); T.p1f = r2(T.p1r + 0.45); T.w5 = r2(T.p1f + 0.06);
 // P2 Bruno saca la ficha · P2i la ficha a pantalla (la birome escribe la tercera línea) · P2v "Vas mejorando." · P2w Walter, halagado
-T.p2 = r2(T.w5 + LEN.w5 + 0.1); T.p2i = r2(T.p2 + 0.75); T.b6 = r2(T.p2i + 0.12); T.esc3 = r2(T.p2i + 0.4);
+T.p2 = r2(T.w5 + LEN.w5 + 0.1); T.p2i = r2(T.p2 + 0.55); T.b6 = r2(T.p2i + 0.12); T.esc3 = r2(T.p2i + 0.4);
 T.p2v = r2(T.b6 + LEN.b6 + 0.22); T.i7 = r2(T.p2v + 0.14); T.p2w = r2(T.i7 + LEN.i7 + 0.08);
 // P3 tres campanitas: Gerardo, Graciela, la fila · el contador 1 → 4 → 9 · el rótulo de la plata
-T.p3 = r2(T.p2w + 0.55); T.camp = [r2(T.p3 + 0.04), r2(T.p3 + 0.47), r2(T.p3 + 0.9)]; T.rot = r2(T.p3 + 1.32);
+T.p3 = r2(T.p2w + 0.42); T.camp = [r2(T.p3 + 0.04), r2(T.p3 + 0.47), r2(T.p3 + 0.9)]; T.rot = r2(T.p3 + 1.68);
 // P4 el cohete · P4s Simón bosteza · P4i Inés lo busca · P4w Walter atrás de Simón: "Simón."
-T.p4 = r2(T.rot + 1.8); T.boom = r2(T.p4 + 0.4); T.p4s = r2(T.boom + 0.42); T.p4i = r2(T.p4s + 1.05); T.i8 = r2(T.p4i + 0.12);
+T.p4 = r2(T.rot + 1.8); T.boom = r2(T.p4 + 0.32); T.p4s = r2(T.boom + 0.42); T.p4i = r2(T.p4s + 1.05); T.i8 = r2(T.p4i + 0.12);
 T.p4w = r2(T.i8 + LEN.i8 + 0.02); T.w9 = r2(T.i8 + LEN.i8 + 0.68);
 const P1 = r2(T.w9 + LEN.w9 + 0.5);   // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + LEN.nar + 0.1);
 // ---- parte 2 ----
 // Q1 16/11: la tablet suena sola · Q1i el panel de avisos · Q1c "¿Ahora? Estamos en noviembre." / "Por eso."
-T.ding = r2(P2 + 0.3); T.q1i = r2(P2 + 0.85); T.rq1 = r2(T.q1i + 0.1); T.til = [0.3, 0.52, 0.74, 0.96].map((d) => r2(T.q1i + d));
-T.q1c = r2(T.q1i + 1.65); T.b11 = r2(T.q1c - 0.02); T.i12 = r2(T.b11 + LEN.b11 + 0.2);
+T.ding = r2(P2 + 0.08); T.q1i = r2(P2 + 0.5); T.rq1 = r2(T.q1i + 0.1); T.til = [0.25, 0.42, 0.59, 0.76].map((d) => r2(T.q1i + d));
+T.q1c = r2(T.q1i + 1.5); T.b11 = r2(T.q1c - 0.02); T.i12 = r2(T.b11 + LEN.b11 + 0.42);
 // Q2 el celular de Walter
-T.q2 = r2(T.i12 + LEN.i12 + 0.15); T.toca = r2(T.q2 + 1.8); T.reservado = r2(T.toca + 0.1); T.rq2 = r2(T.toca - 0.5);
+T.q2 = r2(T.i12 + LEN.i12 + 0.15); T.toca = r2(T.q2 + 2.2); T.reservado = r2(T.toca + 0.1); T.rq2 = r2(T.q2 + 0.08);
 // Q3 24/11, 10:00: el consultorio
-T.q3 = r2(T.q2 + 2.9); T.w5b = r2(T.q3 + 0.12); T.q3b = r2(T.w5b + LEN.w5 + 0.12); T.i13 = r2(T.q3b + 0.18); T.q3t = r2(T.i13 + LEN.i13 + 0.3); T.hecha = r2(T.q3t + 0.22);
+T.q3 = r2(T.q2 + 3.0); T.w5b = r2(T.q3 + 0.12); T.q3b = r2(T.w5b + LEN.w5 + 0.12); T.i13 = r2(T.q3b + 0.18); T.q3t = r2(T.i13 + LEN.i13 + 0.3); T.hecha = r2(T.q3t + 0.1);
 // Q4 diciembre: el panel
-T.q4 = r2(T.q3t + 0.85); T.sem = [0.12, 0.38, 0.64, 0.9].map((d) => r2(T.q4 + d)); T.ren = [1.25, 1.45, 1.7].map((d) => r2(T.q4 + d)); T.rq4 = r2(T.q4 + 1.05);
+T.q4 = r2(T.q3t + 0.85); T.sem = [0.06, 0.21, 0.36, 0.51].map((d) => r2(T.q4 + d)); T.ren = [0.8, 0.92, 1.05].map((d) => r2(T.q4 + d)); T.rq4 = r2(T.q4 + 0.55);
 // Q5 31/12, 17:50: el mismo encuadre del cuadro 0, vacío · entra Walter · "Gracias." · el cohete · "Simón." · "Te abro ficha."
-T.q5 = r2(T.q4 + 2.65); T.cero = r2(T.q5 + 0.4); T.entra = r2(T.q5 + 0.8); T.llega = r2(T.entra + 0.85); T.w1b = r2(T.entra + 0.45);
+T.q5 = r2(T.q4 + 2.5); T.cero = r2(T.q5 + 0.3); T.entra = r2(T.q5 + 0.72); T.llega = r2(T.entra + 0.85); T.w1b = r2(T.entra + 0.45);
 T.q5g = r2(T.w1b + LEN.w1 + 0.56); T.saca = r2(T.q5g + 0.08); T.w14 = r2(T.saca + 0.36);
 T.q5p = r2(T.w14 + LEN.w14 + 0.2); T.boom2 = r2(T.q5p + 0.12); T.q5n = r2(T.q5p + 0.6); T.i8b = r2(T.q5n + 0.06);
 T.q5w = r2(T.i8b + LEN.i8 + 0.02); T.w9b = r2(T.i8b + LEN.i8 + 0.42);
 T.q5t = r2(T.w9b + LEN.w9 + 0.35); T.i15 = r2(T.q5t + 0.1); T.toca2 = r2(T.i15 + 0.6);
-T.q5i = r2(T.i15 + LEN.i15 + 0.06); T.nm = r2(T.q5i + 0.35); T.na = r2(T.q5i + 0.65);
+T.q5i = r2(T.i15 + LEN.i15 + 0.06); T.nm = r2(T.q5i + 0.2); T.na = r2(T.q5i + 0.35);
 // C Inés a cámara; atrás, Bruno da vuelta el cartel: CERRADO
 T.c = r2(T.q5i + 1.3); T.i16 = r2(T.c + 0.04); T.gira = r2(T.c + 0.35);
-const DUR = Math.ceil((Math.ceil((T.i16 + LEN.i16 + 0.15) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.i16 + LEN.i16 + 0.32) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 1.7);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -113,8 +113,8 @@ const ESC = [];     // [id, inicio, duración, capa]  capa: "arriba" (sobre el c
   escena(id, dur, {
     css: `
     P .caja { position: absolute; left: 22px; right: 22px; top: 150px; padding: 30px 0px 30px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; }
-    P .tx { font: 900 130px/1.06 "Lexend", sans-serif; letter-spacing: -0.073em; color: ${NAVY}; white-space: nowrap; }
-    P .sel { position: relative; display: inline-block; padding: 0 16px; margin-top: 8px; }
+    P .tx { font: 900 130px/1.06 "Lexend", sans-serif; letter-spacing: -0.08em; color: ${NAVY}; white-space: nowrap; }
+    P .sel { position: relative; display: inline-block; padding: 0 30px 0 20px; margin-top: 8px; }
     P .sel b { position: absolute; inset: -14px 0 -6px; background: ${G}; border: 7px solid ${NAVY}; border-radius: 10px; }
     P .sel em { position: relative; font-style: normal; }`,
     html: `      <div class="caja"><div class="tx"><span class="sel"><b></b><em>VETERINARIAS</em></span></div></div>`,
@@ -208,7 +208,7 @@ const ESC = [];     // [id, inicio, duración, capa]  capa: "arriba" (sobre el c
     P .caja { position: absolute; left: 60px; right: 60px; top: 1420px; padding: 12px 22px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 42px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; }
     P .b { margin-top: 8px; font: 800 62px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
-    html: `      <div class="caja"><div class="a">Avisos automáticos desde la ficha</div><div class="a">de cada paciente</div><div class="b">scalerics.com</div></div>`,
+    html: `      <div class="caja"><div class="a">Avisos por WhatsApp</div><div class="a">desde la ficha de cada paciente</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
   });
@@ -234,14 +234,14 @@ const noti = (t, techo = -37) => s("sfx/notification.mp3", t, 0, { techo, dur: 0
 const campanita = (t, techo = -35) => s("sfx/campanita.wav", t, 0, { techo, dur: 0.9, fin: 0.3 });
 const ambiente = (a, b, techo = -52) => s("sfx/zumbido-lazo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.05, fin: 0.08, techo, lp: 900 });
 // el cohete: "Firecracker with wick #4" (#1140, BigSoundBank, CC0), contenido y como del otro lado del vidrio
-const cohete = (t, techo = -31) => s("sfx/cohete.wav", t - 0.05, 0, { techo, pico: -12, lp: 2600 });
+const cohete = (t, techo = -31) => s("sfx/cohete.wav", t - 0.05, 0, { techo: -29.6, libre: true, pico: 3, hp: 300, lp: 6500 });   // (r1) con cuerpo en los medios: se oye en un celular
 // ---- parte 1 ---- (la música se corta seca 0,3 s antes del cohete)
-s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.boom - 0.3), fin: 0.03, techo: -30, duck: [[r2(T.p1e - 0.3), r2(T.p1f + 0.2), 0.75]] });
+s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.boom - 0.3), fin: 0.03, techo: -30, duck: [[r2(T.p1e - 0.3), r2(T.p1f + 0.2), 0.75], [r2(T.p3 - 0.2), r2(T.boom), 0.42]] });
 ambiente(0, P1);
-campanita(0.0, -37); pop(0.08, -42);
+campanita(0.0, -33); pop(0.08, -42);
 voz("w1", T.w1); voz("i2", T.i2); voz("w3", T.w3); voz("i4", T.i4);
 for (const d of [0.02, 0.24]) tic(T.p1r + d, -36, 0);
-voz("w5", T.w5);
+voz("w5", T.w5, 0.5);
 s("sfx/bsb-cajon-abre.wav", T.p2, 0, { techo: -36, dur: 0.5, fin: 0.1 }); s("sfx/papel.wav", T.p2 + 0.45, 0, { techo: -36, dur: 0.4, fin: 0.1 });
 whoosh(T.p2i, -46); voz("b6", T.b6, 1);
 s("sfx/birome.wav", T.esc3, 0, { techo: -35, dur: 0.85, fin: 0.1 });
@@ -250,9 +250,9 @@ T.camp.forEach((c, i) => { campanita(c - 0.02, -35); tic(c + 0.12, -40, 1); pop(
 s("sfx/bsb-murmullo.wav", T.camp[2], 0, { techo: -42, dur: r2(T.p4 - T.camp[2]), fi: 0.2, fin: 0.1 });
 pop(T.rot, -38); tic(T.rot + 0.3, -38, 2);
 cohete(T.boom); s("sfx/k-cloth_1.wav", T.boom + 0.22, 0, { techo: -40, dur: 0.35, fin: 0.1 });
-s("sfx/bsb-suspiro.wav", T.p4s + 0.2, 0, { techo: -36, dur: 0.95, fin: 0.2 });
-voz("i8", T.i8); whoosh(T.p4w + 0.15, -46); voz("w9", T.w9, 2);
-s("sfx/stinger.wav", T.w9 + LEN.w9 + 0.06, 0, { techo: -36, dur: 0.6, fin: 0.2 });
+s("sfx/bsb-suspiro.wav", T.p4s + 0.05, 0, { techo: -33, pico: -10, desde: 1.35, dur: 1.0, fi: 0.05, fin: 0.2 });   // (r1) el pico del suspiro sobre la boca abierta
+voz("i8", T.i8); whoosh(T.p4w + 0.15, -46); voz("w9", T.w9, -2, { lp: 5000 });
+s("sfx/stinger.wav", T.w9 + LEN.w9 + 0.02, 0, { techo: -32, pico: -8, desde: 1.35, dur: 0.6, fin: 0.25 });   // (r1) entra en el golpe
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -44 });
 s("voice/narrador.wav", P1 + 0.05, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.05 + LEN.nar + 0.45)]);
@@ -265,14 +265,14 @@ ambiente(P2, DUR);
 ding(T.ding, -34); whoosh(T.q1i, -46); T.til.forEach((a, i) => { tic(a, -37, i); }); noti(T.til[3] + 0.12, -40);
 voz("b11", T.b11, 0); voz("i12", T.i12);
 whoosh(T.q2, -44); vibra(T.q2 + 0.05, -39, 0.35); noti(T.q2 + 0.1, -38); toque(T.toca, -34); ding(T.reservado + 0.05, -35);
-s("sfx/puerta-abre.wav", T.q3 - 0.05, 0, { techo: -38, dur: 0.6, fin: 0.15 });
-voz("w5", T.w5b); voz("i13", T.i13); ding(T.hecha, -36);
+s("sfx/k-cloth_1.wav", T.q3 + 0.02, 0, { techo: -38, dur: 0.35, fin: 0.1 });
+voz("w5", T.w5b, 0.5); voz("i13", T.i13); ding(T.hecha, -36);
 whoosh(T.q4, -46); T.sem.forEach((a, i) => tic(a + 0.05, -37, i)); pop(T.ren[0], -40); pop(T.ren[1], -40); ding(T.ren[2], -34);
-tic(T.cero, -36, 1); campanita(T.entra - 0.1, -34); for (let i = 0; i < 4; i++) s(`sfx/paso-${i}.wav`, T.entra + 0.12 + i * 0.19, 0, { techo: -42 });
+tic(T.cero, -36, 1); s("sfx/puerta-abre.wav", T.entra - 0.14, 0, { techo: -34, dur: 0.6, fin: 0.15 }); campanita(T.entra - 0.02, -34); for (let i = 0; i < 4; i++) s(`sfx/paso-${i}.wav`, T.entra + 0.12 + i * 0.19, 0, { techo: -42 });
 voz("w1", T.w1b); s("sfx/bsb-papel.wav", T.saca, 0, { techo: -36, dur: 0.5, fin: 0.15 }); pop(T.saca + 0.22, -40);
 voz("w14", T.w14, 2);
 cohete(T.boom2);
-voz("i8", T.i8b); voz("w9", T.w9b, 2);
+voz("i8", T.i8b); voz("w9", T.w9b, -2, { lp: 5000 });
 voz("i15", T.i15); toque(T.toca2, -34); whoosh(T.q5i, -46); tic(T.nm, -36, 0); ding(T.na, -34);
 s("bgm/pizzicato.wav", T.q5i, 0, { desde: 1.0, dur: r2(DUR - T.q5i), fi: 0.3, fin: 0.5, techo: -30 });
 s("sfx/k-switch-3.wav", T.gira + 0.3, 0, { techo: -38 });
