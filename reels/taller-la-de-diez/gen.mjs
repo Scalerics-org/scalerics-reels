@@ -47,12 +47,12 @@ T.p1o = r2(fin("m2") + 0.03); T.o3 = r2(T.p1o + 0.22);
 // el casco y la llave nueva · P2r el elevador y el rótulo rojo
 T.p2 = r2(fin("o3") + 0.08); T.m4 = r2(T.p2 + 0.04);
 T.p2b = r2(T.p2 + 1.0);
-T.p2m = r2(fin("m4") + 0.32); T.m6 = r2(T.p2m + 0.1);
+T.p2m = r2(fin("m4") + 0.18); T.m6 = r2(T.p2m + 0.1);
 T.p2r = r2(fin("m6") + 0.04); T.rot1 = r2(T.p2r + 0.06);
 // P3 · entra el auto de Walter, clinc clinc clinc · P3w Walter: "Óscar, me hace un ruidito." · P3o "¿Desde cuándo?" · P3v "Desde
 // que vengo acá." · P3h desde el motor: el capó sube, las caras (pausa, música cortada) · P3i las siete llaves · P3m "Jefe… la de
 // diez." · P3c "¿Cuál?" · P3n Walter entre los dos: "¿No venían con el auto?" · P3x Óscar a cámara
-T.p3 = r2(T.p2r + 1.56); T.cl1 = r2(T.p3 + 0.22); T.cl2 = r2(T.p3 + 0.5); T.cl3 = r2(T.p3 + 0.82);
+T.p3 = r2(T.p2r + 1.52); T.cl1 = r2(T.p3 + 0.22); T.cl2 = r2(T.p3 + 0.5); T.cl3 = r2(T.p3 + 0.82);
 T.p3w = r2(T.p3 + 1.16); T.w7 = r2(T.p3w + 0.06);
 T.p3o = r2(fin("w7") + 0.04); T.o8 = r2(T.p3o + 0.05);
 T.p3v = r2(fin("o8") + 0.05); T.w9 = r2(T.p3v + 0.08);
@@ -64,21 +64,21 @@ T.p3c = r2(fin("m10") + 0.04); T.o11 = r2(T.p3c + 0.2);
 T.p3n = r2(fin("o11") + 0.1); T.w12 = r2(T.p3n + 0.12);
 T.p3x = r2(fin("w12") + 0.03); T.sting = r2(T.p3x + 0.02);
 const P1 = r2(T.p3x + 0.46);
-const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.1));
+const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.22));
 // ---- parte 2 · el mismo miércoles, con un código en cada herramienta ----
 // Q1 · 9:30, el panel con chapitas: Maxi descuelga la 10 y le pasa el lector (pip) · Q1t la ficha en la tablet
 T.q1 = P2; T.saca = r2(P2 + 0.3); T.scan = r2(P2 + 0.92); T.rotQ1 = r2(P2 + 0.12);
 T.q1t = r2(P2 + 1.42); T.ficha = r2(T.q1t + 0.12);
 // Q2 · 9:40, el cuadro 0 otra vez (el mismo audio) · Q2m Maxi en el motor de Walter levanta la llave · Q2t la ficha en el atril
 // bajo su voz · Q2r Óscar vuelve a lo suyo, rótulo verde
-T.q2 = r2(T.q1t + 1.56); T.o1b = r2(T.q2 + 0.1);
+T.q2 = r2(T.q1t + 1.5); T.o1b = r2(T.q2 + 0.1);
 T.q2m = r2(fin("o1b") + 0.04); T.m14 = r2(T.q2m + 0.06);
 T.q2t = r2(T.m14 + CORTE.m14 - 0.02);
 T.q2r = r2(T.q2t + 1.12); T.rotQ2 = r2(T.q2r + 0.05);
 // Q3 · 9:55: la llave sobre la batería y el capó que baja · Q3t [Cerrar orden] → "Falta devolver: 1" · Q3m "¡Pará, Walter! Falta la
 // de diez." · Q3w "¿Esa tampoco venía con el auto?" · Q3o "Esa es mía, Walter." · Q3d pip, "Devuelta 9:56 ✓", "Orden cerrada ✓"
-T.q3 = r2(T.q2r + 1.22); T.baja = r2(T.q3 + 0.42);
-T.q3t = r2(T.q3 + 0.92); T.toca = r2(T.q3t + 0.38); T.falta = r2(T.toca + 0.16);
+T.q3 = r2(T.q2r + 1.15); T.baja = r2(T.q3 + 0.55);
+T.q3t = r2(T.q3 + 0.82); T.toca = r2(T.q3t + 0.38); T.falta = r2(T.toca + 0.16);
 T.q3m = r2(T.falta + 1.86); T.m16 = r2(T.q3m + 0.05);
 T.q3w = r2(fin("m16") + 0.04); T.w17 = r2(T.q3w + 0.06);
 T.q3o = r2(fin("w17") + 0.05); T.o18 = r2(T.q3o + 0.06);
@@ -87,14 +87,14 @@ T.q3d = r2(fin("o18") + 0.02); T.pip2 = r2(T.q3d + 0.1); T.cerrada = r2(T.q3d + 
 T.q4 = r2(T.q3d + 0.88); T.dos = r2(T.q4 + 0.45); T.rotQ4 = r2(T.q4 + 0.2);
 // Q5 · el auto se va marcha atrás sin un solo clinc, frena en el portón: "Óscar… no hace ruido." · Q5p los dos se miran (pausa) ·
 // Q5w "¿Será grave?" · Q5o "Andá, Walter." · Q5s el auto se va y el rótulo al panel completo
-T.q5 = r2(T.q4 + 1.8); T.frena = r2(T.q5 + 0.66);
+T.q5 = r2(T.q4 + 1.7); T.frena = r2(T.q5 + 0.66);
 T.q5v = r2(T.q5 + 0.72); T.w19 = r2(T.q5v + 0.05);
 T.q5p = r2(fin("w19") + 0.02);
 T.q5w = r2(T.q5p + 0.66); T.w20 = r2(T.q5w + 0.06);
 T.q5o = r2(fin("w20") + 0.05); T.o21 = r2(T.q5o + 0.06);
 T.q5s = r2(fin("o21") + 0.02); T.rotQ5 = r2(T.q5s + 0.05);
 // C · Óscar a cámara delante del panel completo: "Comentá DIEZ…"
-T.c = r2(T.q5s + 1.32); T.o22 = r2(T.c + 0.04);
+T.c = r2(T.q5s + 1.19); T.o22 = r2(T.c + 0.04);
 T.palabra = r2(T.o22 + Math.max(0.3, palT("o22", /DIEZ/i, 0.38) - 0.05));
 const DUR = Math.ceil((Math.ceil((T.c + LEN.o22 + 0.1) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.65));
@@ -323,14 +323,14 @@ whoosh(T.p2m - 0.04, -46); pasos(T.p2m + 0.0, T.p2m + 0.5, -45, 0.24); voz("m6",
 whoosh(T.p2r - 0.04, -46); s("sfx/glitch-1.mp3", T.rot1 + 0.05, 0, { desde: 0.2, techo: -44, dur: 0.22, fin: 0.06 }); tic(T.rot1 + 0.35, -42); tic(T.rot1 + 0.5, -42);
 // P3 · el auto entra con el clinc; Walter; el capó; las siete; el remate
 whoosh(T.p3 - 0.04, -46); s("sfx/auto-entra.wav", T.p3 - 0.05, 0, { desde: 0.5, dur: 1.5, fi: 0.08, fin: 0.35, techo: -42, lp: 2200 });
-clinc(T.cl1, 1, -36); clinc(T.cl2, 2, -36); clinc(T.cl3, 1, -34);
+clinc(T.cl1, 1, -36); clinc(T.cl2, 2, -36); clinc(T.cl3, 1, -36);
 whoosh(T.p3w - 0.04, -48); voz("w7", T.w7, 0.5);
 whoosh(T.p3o - 0.04, -48); voz("o8", T.o8);
 whoosh(T.p3v - 0.04, -48); voz("w9", T.w9, 0.5);
 s("sfx/k-chapa-pesada.wav", T.capo, 0, { techo: -38 });
 s("sfx/whoosh.mp3", T.p3i - 0.06, 0, { techo: -42 });
 for (let i = 0; i < 7; i++) tic(T.cuenta + i * 0.09, -40);
-clinc(T.cae + 0.2, "cae", -33);
+clinc(T.cae + 0.2, "cae", -36);
 voz("m10", T.m10, 1);
 whoosh(T.p3c - 0.04, -52); voz("o11", T.o11, 1.5);
 whoosh(T.p3n - 0.04, -47); voz("w12", T.w12, 0.5);
@@ -354,7 +354,7 @@ whoosh(T.q2m - 0.04, -48); voz("m14", T.m14);
 whoosh(T.q2t - 0.04, -52);
 whoosh(T.q2r - 0.04, -48); pop(T.rotQ2, -42); ding(T.rotQ2 + 0.12, -43); s("sfx/bsb-neumatica.wav", T.q2r + 0.55, 0, { desde: 0.1, dur: 0.6, fi: 0.05, fin: 0.25, techo: -46, lp: 2200 });
 whoosh(T.q3 - 0.04, -46); clinc(T.q3 + 0.1, 2, -42); s("sfx/k-chapa-pesada.wav", T.baja + 0.2, 0, { techo: -38 });
-whoosh(T.q3t - 0.04, -46); toque(T.toca - 0.02, -39); noti(T.falta + 0.02, -37);
+whoosh(T.q3t - 0.04, -46); toque(T.toca - 0.02, -39); noti(T.falta + 0.02, -41);
 whoosh(T.q3m - 0.04, -46); voz("m16", T.m16, 0.5);
 whoosh(T.q3w - 0.04, -48); voz("w17", T.w17, 0.5);
 whoosh(T.q3o - 0.04, -48); clinc(T.q3o + 0.02, 2, -46); voz("o18", T.o18, 0.5);
@@ -460,8 +460,8 @@ const capa = (c) => (LIMPIO ? [] : ESC.filter((e) => e[3] === c));
 const host = ([id, a, d], i, z) => `      <div id="el-${id}" class="scene" style="z-index:${z}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${a}" data-duration="${d}" data-track-index="${2 + i}" data-track-kind="graphics"></div>`;
 const abajo = ESC.filter((e) => e[3] === "abajo").map((e, i) => host(e, 20 + i, 1)).join("\n"); // el cartel va siempre
 const arriba = capa("arriba").map((e, i) => host(e, i, 3)).join("\n");
-const ROT = r2(P1), IRIS = r2(P2 - 0.4);
-const IRIS_C = "560px 900px";   // el iris abre sobre el panel
+const ROT = r2(P1), IRIS = r2(P2 - 0.3);
+const IRIS_C = "760px 900px";   // el iris abre sobre el panel
 fs.writeFileSync("index.html", `<!doctype html>
 <html lang="es">
   <head>
@@ -504,7 +504,7 @@ ${arriba}
       // corte seco al cartel; la parte 2 entra por un iris
       tl.set("#capa3d", { opacity: 0 }, ${ROT});
       tl.set("#capa3d", { scale: 1, rotation: 0, opacity: 1, clipPath: "circle(0px at ${IRIS_C})" }, ${r2(ROT + 0.27)});
-      tl.fromTo("#capa3d", { clipPath: "circle(90px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.38, ease: "power1.in", immediateRender: false }, ${IRIS});
+      tl.fromTo("#capa3d", { clipPath: "circle(90px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.28, ease: "power1.in", immediateRender: false }, ${IRIS});
       tl.set("#capa3d", { clipPath: "none" }, ${r2(P2 - 0.02)});
       window.__timelines["main"] = tl;
     </script>

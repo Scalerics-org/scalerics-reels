@@ -55,7 +55,7 @@ function dibujarCierre(estado, u = 1, p = -1) {
     x.save(); x.translate(w / 2, 530); x.scale(s, s); x.translate(-w / 2, -530);
     x.fillStyle = "#ffffff"; rr(x, 36, 310, w - 72, 430, 46); x.fillStyle = "#0b1220"; x.font = F(900, 98); x.fillText("Llave de 10", 84, 430); x.fillStyle = "#2c7a05"; x.font = F(900, 90); x.fillText("Devuelta 9:56", 84, 600, 660); tick(x, w - 120, 594, 54);
     x.restore();
-    if (estado >= 4) { x.fillStyle = "#5ce611"; rr(x, 36, 800, w - 72, 270, 60); x.fillStyle = "#0b1220"; x.font = F(900, 100); x.fillText("Orden cerrada", 78, 938, 700); x.save(); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w - 118, 934, 54, 0, 7); x.fill(); tilde(x, w - 116, 938, 54, "#5ce611", 15); x.restore(); }
+    if (estado >= 4) { x.fillStyle = "#5ce611"; rr(x, 36, 800, w - 72, 270, 60); x.fillStyle = "#0b1220"; x.font = F(900, 90); x.fillText("Orden cerrada", 78, 938, 680); x.save(); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w - 118, 934, 54, 0, 7); x.fill(); tilde(x, w - 116, 938, 54, "#5ce611", 15); x.restore(); }
     else boton(840, "Cerrar orden", "#5ce611", "#0b1220");
   }
   pantBancoT.needsUpdate = true;

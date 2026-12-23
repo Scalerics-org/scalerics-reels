@@ -129,7 +129,7 @@ function poseMaxi(t, pa) {
   }
   if (pa === "Q2m") {
     const pr = parado(MAX_Q2, t, CAM_Q2M, { x: MAX_Q2.x + 0.1, z: -2 }, 0.42, V3(CAM_Q2M[0] - 0.6, 1.45, CAM_Q2M[2] - 0.7), { ojos: { feliz: 0.35 }, cejas: { alto: 0.4, ang: 0.0 }, boca: { sonrisa: 0.75, ancho: 1.08 } }, 1.35, 1.0);
-    const u = eio(sg(t, T.q2m, T.m14 + 0.22)); pr.manoI = lerpV([0.28, 0.1, 0.4], [0.5, 0.34, 0.2], u); pr.codoI = [1, -0.6, 0]; pr.manoD = [-0.28, 0.05, 0.38]; pr.codoD = CODO_D;
+    const u = eio(sg(t, T.q2m, T.m14 + 0.22)); pr.manoI = lerpV([0.28, 0.1, 0.4], [0.56, 0.3, 0.12], u); pr.codoI = [1, -0.6, 0]; pr.manoD = [-0.28, 0.05, 0.38]; pr.codoD = CODO_D;
     SPK(pr, [T.m14, "m14", 0.65]); return pr;
   }
   if (pa === "Q3m") {
@@ -157,11 +157,11 @@ function poseWalter(t, pa, zAuto) {
     if (pa === "Q3w") cara(pr, { ojos: { abiertos: 0.95 }, cejas: { alto: 0.5, ang: 0.65 }, boca: { sonrisa: -0.15, ancho: 0.95 } });
     if (pa === "Q5v" || pa === "Q5w") {
       cara(pr, { ojos: { abiertos: 1 }, cejas: { alto: 0.65, ang: pa === "Q5w" ? 0.95 : 0.5 }, boca: { sonrisa: pa === "Q5w" ? -0.35 : -0.05, ancho: 0.9 } });
-      if (pa === "Q5v") { const u = eio(sg(t, T.q5v, T.q5v + 0.25)); pr.manoI = lerpV(pr.manoI, [0.42, 0.72, 0.1], u); pr.codoI = [1, -0.6, 0.2]; pr.cabeza.ladea = 0.14 * u; }   // la mano en la oreja
+      if (pa === "Q5v") { const u = eio(sg(t, T.q5v - 0.3, T.q5v - 0.02)); pr.manoI = lerpV(pr.manoI, [0.35, 0.74, 0.16], u); pr.codoI = [1, -0.7, 0.4]; pr.cabeza.ladea = 0.14 * u; }   // la mano en la oreja
     }
     SPK(pr, [T.w7, "w7", 0.7], [T.w9, "w9", 0.7], [T.w17, "w17", 0.7], [T.w19, "w19", 0.65], [T.w20, "w20", 0.65]); return pr;
   }
-  if (["P3", "Q3", "Q3m", "Q5", "Q5s"].includes(pa)) {
+  if (["P3", "Q3m", "Q5", "Q5s"].includes(pa)) {
     const pr = BASE(CARW.x + 0.4, zAuto + 0.12, 0, t); pr.sentado = 1; pr.y = 0.16; pr.giro = 0;
     cara(pr, { cejas: { alto: 0.5, ang: 0.4 }, boca: { sonrisa: 0.1 } }); pr.manoI = [0.15, 0.3, 0.42]; pr.manoD = [-0.15, 0.3, 0.42]; pr.codoI = CODO_I; pr.codoD = CODO_D; return pr;
   }
