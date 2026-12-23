@@ -26,8 +26,8 @@ const manija = (x, y, z) => { const g = caja(CW * 0.36, 0.026, 0.034, M.navy2, x
   for (let i = -5; i <= 5; i++) g.add(caja(0.56, 0.5, 0.03, M.cr, i * 0.6, 0.36, ZB + 0.035, 0.015));
   g.add(caja(24 * CW + 0.1, 0.07, 0.16, M.navy2, 0, GY1 + 0.045, ZB + 0.02, 0.012));
   g.add(cajaS(9, 1.6, 0.1, M.cr, 0, GY1 + 0.86, ZB - 0.04));
-  const nomT = lienzo(2048, 300, (x, w, h) => { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 30, w, 30); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 178); x.fillText("MATERIALES GUSTAVO", w / 2, h / 2 - 8); });
-  g.add(plano(2.9, 0.425, nomT, 0, GY1 + 0.42, ZB + 0.03));
+  // arriba de las gavetas, una hilera de cajas de cartón y latas (relleno sin texto)
+  semilla = 77; for (let x = -3.2; x < 3.2;) { const w = 0.2 + az() * 0.22, h = 0.16 + az() * 0.2, k = Math.floor(az() * 4); g.add(caja(w, h, 0.22, [M.kraft, M.navy3, M.cr2, M.kraft][k], x + w / 2, GY1 + 0.08 + h / 2, ZB + 0.14, 0.012)); if (k !== 1) g.add(caja(w * 0.5, 0.05, 0.01, M.navy2, x + w / 2, GY1 + 0.08 + h * 0.55, ZB + 0.253, 0.004)); else g.add(caja(w * 0.5, 0.05, 0.01, M.g, x + w / 2, GY1 + 0.08 + h * 0.55, ZB + 0.253, 0.004)); x += w + 0.03 + az() * 0.06; }
   const piso = mesh(new THREE.PlaneGeometry(12, 12), M.hormigon, 0, 0, 2); piso.rotation.x = -Math.PI / 2; g.add(piso);
   fusionar(g);
 }
@@ -38,8 +38,8 @@ const GAV = new THREE.Group(); FERR.add(GAV);
   const w = CW - 0.012, h = CH - 0.012, d = 0.36;
   GAV.add(caja(w, h, 0.02, M.cr, 0, 0, -0.006, 0.008)); GAV.add(plano(w - 0.004, h - 0.004, t, 0, 0, 0.0055)); GAV.add(manija(0, 0, 0));
   GAV.add(cajaS(w - 0.02, 0.012, d, M.mueble, 0, -h / 2 + 0.012, -d / 2)); for (const s of [-1, 1]) GAV.add(cajaS(0.01, h * 0.62, d, M.mueble, s * (w / 2 - 0.012), -h * 0.19, -d / 2));
-  for (const [x, y, z, r] of [[-0.06, 0.045, -0.075, 0.056], [0.055, 0.05, -0.08, 0.056], [0, 0.055, -0.17, 0.056], [-0.065, 0.04, -0.26, 0.05], [0.06, 0.045, -0.26, 0.05]]) { GAV.add(mesh(new THREE.SphereGeometry(r, 22, 16), M.g, x, y, z)); }
-  for (const [x, z, a] of [[-0.02, -0.12, 0.6], [0.03, -0.2, -0.5]]) { const v = cil(0.005, 0.005, 0.2, M.metal, 8); v.position.set(x, 0.06, z); v.rotation.set(Math.PI / 2 - 0.5, 0, a); GAV.add(v); }
+  for (const [x, y, z, r] of [[-0.06, 0.105, -0.08, 0.058], [0.058, 0.115, -0.085, 0.058], [0, 0.125, -0.18, 0.058], [-0.065, 0.1, -0.27, 0.054], [0.06, 0.11, -0.27, 0.054]]) { GAV.add(mesh(new THREE.SphereGeometry(r, 22, 16), M.g, x, y, z)); }
+  for (const [x, z, a] of [[-0.02, -0.12, 0.6], [0.03, -0.2, -0.5]]) { const v = cil(0.005, 0.005, 0.2, M.metal, 8); v.position.set(x, 0.12, z); v.rotation.set(Math.PI / 2 - 0.5, 0, a); GAV.add(v); }
   sombras(GAV);
 }
 const ponerGaveta = (u) => GAV.position.set(G115.x, G115.y, G115.z + 0.004 + 0.32 * u);
@@ -56,8 +56,8 @@ const MOS = { x0: -1.7, x1: 1.75, z: 0, P: 0.56, h: 0.98 };
 const EX = -1.98, ARO_C = V3(EX + 0.12, 1.72, -0.78);
 {
   const g = new THREE.Group(); FERR.add(g);
-  const pt = lienzo(512, 512, (x) => { x.fillStyle = "#dedbcb"; x.fillRect(0, 0, 512, 512); x.fillStyle = "#b3b09d"; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.beginPath(); x.arc(32 + i * 64, 32 + j * 64, 7, 0, 7); x.fill(); } }); pt.wrapS = pt.wrapT = THREE.RepeatWrapping; pt.repeat.set(5, 3);
-  const p = mesh(new THREE.PlaneGeometry(5, 3.3), new THREE.MeshStandardMaterial({ map: pt, roughness: 0.85 }), EX, 1.6, 0.7); p.rotation.y = Math.PI / 2; g.add(p);
+  const pt = lienzo(512, 512, (x) => { x.fillStyle = "#fbf9f0"; x.fillRect(0, 0, 512, 512); x.fillStyle = "#cfccbb"; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.beginPath(); x.arc(32 + i * 64, 32 + j * 64, 7, 0, 7); x.fill(); } }); pt.wrapS = pt.wrapT = THREE.RepeatWrapping; pt.repeat.set(5, 3);
+  const p = mesh(new THREE.PlaneGeometry(5, 3.3), new THREE.MeshStandardMaterial({ map: pt, roughness: 0.85, emissive: 0xffffff, emissiveMap: pt, emissiveIntensity: 0.16 }), EX, 1.6, 0.7); p.rotation.y = Math.PI / 2; g.add(p);
   g.add(caja(0.06, 0.09, 5, M.navy2, EX + 0.02, 0.62, 0.7, 0.01));
   const gancho = (y, z) => { const c = cil(0.008, 0.008, 0.16, M.metal, 8); c.rotation.z = Math.PI / 2; c.position.set(EX + 0.08, y, z); g.add(c); };
   gancho(ARO_C.y + 0.165, ARO_C.z);
@@ -109,7 +109,7 @@ function crearSifon() {
   return sombras(g);
 }
 // ---- el mate y el termo de Gustavo, la tablet en el atril, el tubo del teléfono de Nahuel ----
-const MATE = crearMate(); scene.add(MATE); const TERMO = crearTermo(); TERMO.position.set(1.42, MOS.h, -0.1); FERR.add(TERMO);
+const MATE = crearMate(); scene.add(MATE); const TERMO = crearTermo(); TERMO.position.set(-1.5, MOS.h, -0.1); FERR.add(TERMO);
 const TUBO = new THREE.Group(); scene.add(TUBO);
 { const m = mat(C.navy2, 0.4); TUBO.add(caja(0.045, 0.21, 0.04, m, 0, 0, -0.02, 0.018)); for (const s of [-1, 1]) TUBO.add(caja(0.065, 0.06, 0.06, m, 0, s * 0.1, 0.012, 0.024)); }
 // ---- la libreta de Nahuel (P4, cenital sobre el mostrador) ----
@@ -165,8 +165,9 @@ const LAMP = new THREE.Group(); CONS.add(LAMP);
   // la pileta y la canilla (origen en la boca del pico)
   CANI.add(caja(0.62, 0.07, 0.42, M.blanco, 0, -0.36, -0.06, 0.03)); CANI.add(caja(0.56, 0.2, 0.36, casco, 0, -0.47, -0.06, 0.06)); { const h = mesh(new THREE.SphereGeometry(1, 28, 12, 0, 7, 0, 1.35), mat(0xd6dcdf, 0.3), 0, -0.322, 0.0); h.scale.set(0.2, 0.012, 0.13); CANI.add(h); const de = cil(0.02, 0.02, 0.006, M.metal, 16); de.position.set(0, -0.305, 0); CANI.add(de); }
   { const cur = new THREE.CatmullRomCurve3([V3(0, -0.32, -0.21), V3(0, -0.08, -0.21), V3(0, 0.09, -0.19), V3(0, 0.15, -0.1), V3(0, 0.1, -0.015), V3(0, 0.0, 0)]); CANI.add(mesh(new THREE.TubeGeometry(cur, 40, 0.024, 14), M.metal)); const b = cil(0.05, 0.056, 0.05, M.metal, 22); b.position.set(0, -0.31, -0.21); CANI.add(b); const bo = cil(0.029, 0.029, 0.03, M.metal, 18); bo.position.set(0, 0.005, 0); CANI.add(bo); const m = caja(0.17, 0.024, 0.034, M.metal, 0.1, -0.12, -0.21, 0.01); m.rotation.z = 0.35; CANI.add(m); }
+  CANI.add(caja(0.2, 0.62, 0.2, casco, 0, -0.86, -0.1, 0.05));
   // la lámpara
-  LAMP.add(caja(0.05, 0.05, 1.1, casco, 0, 0.12, -0.55, 0.02)); LAMP.add(cil(0.2, 0.17, 0.09, casco, 30)); const fo = cil(0.165, 0.165, 0.02, new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3cf, emissiveIntensity: 0.9 }), 30); fo.position.y = -0.045; LAMP.add(fo);
+  LAMP.add(caja(0.05, 0.05, 1.1, casco, 0, 0.12, -0.55, 0.02)); LAMP.add(cil(0.2, 0.17, 0.09, casco, 30)); { const j = cil(0.035, 0.035, 0.14, casco, 14); j.position.set(0, 0.08, 0); LAMP.add(j); } const fo = cil(0.165, 0.165, 0.02, new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3cf, emissiveIntensity: 0.9 }), 30); fo.position.y = -0.045; LAMP.add(fo);
   sombras(CONS); f.castShadow = p.castShadow = false;
 }
 const GOTA_M = new THREE.MeshPhysicalMaterial({ color: 0xbfe3ef, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.92 });
@@ -175,3 +176,4 @@ const GOTA = mesh(geoGota, GOTA_M); GOTA.scale.setScalar(0.017); CANI.add(GOTA);
 // el celular de Gustavo
 const celT = lienzo(720, 1440, () => {});
 const CEL = crearCelular(celT, C.navy2, 0.09, 0.18); CEL.scale.setScalar(1.35); scene.add(CEL);
+const MESA_P4 = mesh(new THREE.PlaneGeometry(3, 3), M.madera, -0.2, MOS.h - 0.002, 0); MESA_P4.rotation.x = -Math.PI / 2; scene.add(MESA_P4);

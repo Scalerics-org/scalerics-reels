@@ -55,5 +55,6 @@ Ninguna en pantalla ni en la voz: piezas, aro, sillón, tablet, buscador y celul
 
 ## Voces y sonido
 Susana Vindemiatrix · Gustavo Alnilam · Nahuel Zubenelgenubi · Dentista Despina · cartel Rasalgethi (toma nueva). Música y efectos: los de
-`ferreteria-google`, `ferreteria-encargo` y `taller-la-de-diez` (créditos en sus `fuentes.md`). Falta un torno de dentista real y CC0:
-lo busca el constructor y anota acá autor, sitio y licencia.
+`ferreteria-google`, `ferreteria-encargo` y `taller-la-de-diez` (créditos en sus `fuentes.md`). **El que faltaba (constructor, 23-12; real, CC0):**
+- Torno de dentista: "Dentist High-Speed Drill Turning On and Off" de **ricmetal**, Freesound #728347, licencia **CC0 1.0** (vista en la
+  página): https://freesound.org/people/ricmetal/sounds/728347/ . Recorte de 4,4 s del preview HQ en `assets/sfx/fs-torno.wav`, muy bajo.

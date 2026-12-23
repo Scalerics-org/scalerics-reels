@@ -1,4 +1,4 @@
-[lo que dice y muestra el reel (borrador del guionista, 23-12; segundos estimados) · sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en burbujas ("¿Tenés el cosito del coso?" / "¿Qué coso?" / "El del cosito.", la boca dormida de Gustavo escrita en la burbuja, "Ahí hago pie.", "Justo eso no se le entendió."), el flotador de pileta arriba del mostrador y la libreta de Nahuel; la solución va en la interfaz recreada (buscador por el nombre que usa la gente, ficha con foto, gaveta, stock y precio) · voces por archivo en partes/*.txt (voz y tono en la tabla de plan.md) · 49,3 s · parte 1 0-21,6 · cartel 21,6-24,1 · parte 2 24,1-46,1 · cierre 46,1-49,3 · parte 2 + cierre 51 %]
+[lo que dice y muestra el reel (borrador del guionista, 23-12; segundos estimados) · sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en burbujas ("¿Tenés el cosito del coso?" / "¿Qué coso?" / "El del cosito.", la boca dormida de Gustavo escrita en la burbuja, "Ahí hago pie.", "Justo eso no se le entendió."), el flotador de pileta arriba del mostrador y la libreta de Nahuel; la solución va en la interfaz recreada (buscador por el nombre que usa la gente, ficha con foto, gaveta, stock y precio) · voces por archivo en partes/*.txt (voz y tono en la tabla de plan.md) · tiempos reales del armado: 52,0 s · parte 1 0-22,3 · cartel 22,3-25,1 · parte 2 25,1-48,7 · cierre 48,7-52,0 · parte 2 + cierre 52 % (los rangos de los corchetes de abajo son los estimados del guionista)]
 [parte 1 · el problema · "Materiales Gustavo", sin Gustavo]
 [0-5,4 · P1 · cuadro 0: "FERRETERÍAS" gigante arriba (hasta 1,5 s) y el chip "Lunes, 9:20." · una pared entera de gavetas crema numeradas llena el fondo · Susana, en el mostrador, dibuja la pieza en el aire con las dos manos · Nahuel, el empleado nuevo, del otro lado, la mira muy atento · Susana ya está hablando]
 SUSANA: ¿Tenés el cosito del coso?
@@ -6,7 +6,7 @@ NAHUEL: ¿Qué coso?
 [Susana, como si aclarara todo]
 SUSANA: El del cosito.
 [Nahuel gira hacia la pared: 144 gavetas · push-in corto con él de espaldas]
-NAHUEL: Le pregunto a Gustavo.
+[recorte del plan: "Le pregunto a Gustavo." quedó afuera; el rótulo "144 gavetas" va sobre "¿Qué coso?"]
 [5,4-12 · P2 · el consultorio · chip "Gustavo, en el dentista." · Gustavo recostado en el sillón, con baberito verde y un cachete hinchado; la dentista, de barbijo, prepara el instrumental de espaldas · le vibra el celular · atiende]
 GUSTAVO: ¿Joa?
 NAHUEL (por teléfono): Jefe, Susana quiere el cosito del coso.
@@ -41,7 +41,7 @@ NAHUEL: Gaveta ciento quince.
 SUSANA: Y ese otro, para mi nieto.
 [ella con el aro al hombro y el flotador de cisterna en la mano · tablet: "Flotador de cisterna $ 650" · "Flotador de pileta $ 450" · "Total $ 1.100 ✓"]
 [34,7-46,1 · Q3 · chip "Mientras tanto…" · el consultorio · Gustavo recostado, las manos cruzadas sobre el baberito, el celular quieto en la bandeja · rótulo verde "Llamadas a Gustavo: 0"]
-DENTISTA: Qué raro. Hoy no lo llaman.
+[recorte del plan: "Qué raro. Hoy no lo llaman." quedó afuera; lo dice el rótulo]
 [Gustavo levanta el pulgar · la dentista mira de reojo la canilla de la pileta, que gotea: tic, tic]
 DENTISTA: Ya que está… ¿tiene el cosito de esta canilla?
 [Gustavo agarra el celular y se lo muestra · inserto ≥ 60 % (1,8 s): el mismo buscador, "cosito de la canilla" → "Cartucho de canilla 35 mm" · "Gaveta 103" · "Quedan 8" · "$ 220"]
