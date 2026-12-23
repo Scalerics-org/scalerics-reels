@@ -337,6 +337,7 @@
 - 22-12 · `dist-un-paquete` · Distribuidoras · Agente de IA (atiende el WhatsApp: al que quiere uno solo le contesta al instante que venden por mayor y qué comercio cercano lo tiene; al comercio nuevo le toma los datos, le manda el catálogo y se lo pasa al vendedor; al dueño le llega solo lo suyo; panel "Consultas de hoy") · Línea "ANTES QUE TODO", completo con Rubén (Algenib), Nico (Fenrir), Héctor (Sadaltager), Sergio (4 cantinas, por altavoz) y Chela (74, personaje nuevo, Vindemiatrix): martes 10:02, pantalla partida, "Querido, ¿me vendés un paquete de fideos?" / "Vendemos por mayor, señora." / "Soy mayor. Tengo setenta y cuatro." / "Por fardo. Vienen veinte." / "¿Y medio paquete?"; el mensaje de Sergio sin leer entre los de ella; "Jefe, este quería por mayor." / "¡Por fin! ¿Qué le dijiste?" / "Nada. Estábamos con la señora." ($ 96.000 por mes, le compró a otro); Chela en la puerta: "¿Y mi paquete?" / "Ah, no. Yo quería moñitas." (Vendido hoy: $ 0) · cartel "Un agente de IA más tarde…" · parte 2: "¡Muy bien llevados! Por paquete los vende Súper Héctor, a 3 cuadras."; "Sergio, soy Nico." / "Eso. Por mayor." / "Que lo diga otra vez."; "Rubén, ¿me la mandaste vos?" / "De nada." · Comentá MAYOR · 52,5 s · 3 rondas de revisión [formato completo dolor + solución · estilo 3D pantalla partida: persiana navy + oficina y depósito]
 
 ## En curso
+<!-- corrida-activa: 2026-12-23T03:13 -->
 
 
 
