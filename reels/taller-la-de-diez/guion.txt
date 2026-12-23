@@ -1,4 +1,4 @@
-[lo que dice y muestra el reel (23-12, tiempos reales de la r1) · sin narrador Orus salvo la toma del cartel: el chiste va en burbujas ("¿Quién tiene la de diez?" / "Ayer estaba." / "Ayer la compré.", el "ruidito" de Walter, las siete llaves bajo el capó, "¿Cuál?"); la solución va en la interfaz recreada (el código en cada herramienta, "La tiene: Maxi · Auto: SBC 4127", el aviso "Falta devolver: 1" al cerrar la orden, el panel "Herramientas afuera") · voces por archivo en partes/*.txt (voz y tono en la tabla de plan.md) · 53,43 s · parte 1 0-22,75 · cartel 22,75-25,33 · parte 2 25,33-50,34 · cierre 50,34-53,43 · parte 2 + cierre 53 % · fuera de la voz, por los recortes del plan: "Andá a comprar otra." y "Cuando termines, pasámela.", "Hay de ocho, de nueve y de once."]
+[lo que dice y muestra el reel (23-12, tiempos reales de la versión final) · sin narrador Orus salvo la toma del cartel: el chiste va en burbujas ("¿Quién tiene la de diez?" / "Ayer estaba." / "Ayer la compré.", el "ruidito" de Walter, las siete llaves bajo el capó, "¿Cuál?"); la solución va en la interfaz recreada (el código en cada herramienta, "La tiene: Maxi · Auto: SBC 4127", el aviso "Falta devolver: 1" al cerrar la orden, el panel "Herramientas afuera") · voces por archivo en partes/*.txt (voz y tono en la tabla de plan.md) · 53,43 s · parte 1 0-22,75 · cartel 22,75-25,33 · parte 2 25,33-50,34 · cierre 50,34-53,43 · parte 2 + cierre 53 % · fuera de la voz, por los recortes del plan: "Andá a comprar otra." y "Cuando termines, pasámela.", "Hay de ocho, de nueve y de once."]
 [parte 1 · el problema · "Mecánica Óscar" · el sedán crema de Graciela (SAF 2290) arriba del elevador]
 [0-4,6 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y el chip "Miércoles, 9:40." · Óscar debajo del auto, mirando para arriba, el brazo estirado hacia cámara con la palma abierta y vacía · atrás, el panel de herramientas con todas las llaves colgadas y una sola silueta vacía: "10" · Óscar ya está hablando]
 ÓSCAR: ¿Quién tiene la de diez?
@@ -10,7 +10,7 @@ MAXI: Ayer estaba.
 [chip "11:10." · Maxi vuelve con el casco de la moto puesto y una llave de 10 nueva, con la etiqueta colgando]
 MAXI: En la ferretería preguntan si las coleccionamos.
 [el elevador parado · rótulo en dos tiempos (2,3 s): "7 llaves compradas: $ 1.400" y después "10 h 30 de elevador parado: $ 16.800"]
-[10,4-22,8 · P3 · remate · desde la calle: clinc, clinc, clinc · el hatchback blanco de Walter (SBC 4127) frena en el portón, clinc · Walter asoma por la ventanilla]
+[9,9-22,75 · P3 · remate · desde la calle: clinc, clinc, clinc · el hatchback blanco de Walter (SBC 4127) frena en el portón, clinc · Walter asoma por la ventanilla]
 WALTER: Óscar, me hace un ruidito.
 ÓSCAR: ¿Desde cuándo?
 [Walter, sin ninguna mala intención]
@@ -23,27 +23,27 @@ MAXI: Jefe… la de diez.
 WALTER: ¿No venían con el auto?
 [Óscar mira a cámara (0,5 s) · stinger]
 NARRADOR: Un código en cada llave más tarde.
-[cartel · 22,8-25,1 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un código" / "en cada llave" / "más tarde…" (nunca "Scalerics")]
+[cartel · 22,75-25,3 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un código" / "en cada llave" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución · el mismo taller, otro miércoles]
-[25,1-28,0 · Q1 · sin voz · chip "Otro miércoles, 9:30." · el panel de herramientas, cada una con su chapita de código · Maxi descuelga la de 10 y le pasa el lector: pip · inserto de la tablet (1,6 s): "Llave de 10" · "La tiene: Maxi" · "Auto: SBC 4127 · Walter" · "Salió 9:31" · rótulo verde "Cada herramienta, con su código"]
-[28,0-32,6 · Q2 · callback · chip "9:40." · el mismo plano del cuadro 0, el brazo estirado · el mismo audio]
+[25,3-28,05 · Q1 · sin voz · chip "Otro miércoles, 9:30." · el panel de herramientas, cada una con su chapita de código · Maxi descuelga la de 10 y le pasa el lector: pip · inserto de la tablet (1,6 s): "Llave de 10" · "La tiene: Maxi" · "Auto: SBC 4127 · Walter" · "Salió 9:31" · rótulo verde "Cada herramienta, con su código"]
+[28,05-32,3 · Q2 · callback · chip "9:40." · el mismo plano del cuadro 0, el brazo estirado · el mismo audio]
 ÓSCAR: ¿Quién tiene la de diez?
 [Maxi, desde el auto de Walter, levanta la llave · la tablet del atril ya lo dice: "Llave de 10 · La tiene: Maxi · Auto: SBC 4127"]
 MAXI: Yo, jefe. En el de Walter.
 [Óscar vuelve a trabajar debajo del auto]
 [rótulo verde (1,3 s): "Buscando la de diez: 0 minutos"]
-[Q3 · chip "9:55." · la de 10 queda olvidada sobre la batería y el capó baja encima (0,4 s) · Maxi toca [Cerrar orden] en la tablet ("Cambio de batería ✓"): alerta · inserto ≥ 60 % (1,8 s): "Orden 1.684 · SBC 4127" · "Falta devolver: 1" · "Llave de 10 · Maxi · desde 9:31"]
+[32,3-41,8 · Q3 · chip "9:55." · la de 10 queda olvidada sobre la batería y el capó baja encima (0,4 s) · Maxi toca [Cerrar orden] en la tablet ("Cambio de batería ✓"): alerta · inserto ≥ 60 % (1,8 s): "Orden 1.684 · SBC 4127" · "Falta devolver: 1" · "Llave de 10 · Maxi · desde 9:31"]
 MAXI: ¡Pará, Walter! Falta la de diez.
 [sobre "Falta la de diez.", el capó sube y la llave está ahí; Maxi la agarra y la muestra · Walter por la ventanilla]
 WALTER: ¿Esa tampoco venía con el auto?
 ÓSCAR: Esa la pagué yo, Walter.
 [pip · tablet: "Llave de 10 · Devuelta 9:56 ✓" · "Orden 1.684 cerrada ✓"]
-[Q4 · sin voz · la tablet: "Herramientas afuera: 2" · "Llave de 10 · En su lugar ✓" · "Crique · La tiene Maxi" · "Torquímetro · La tiene Óscar" · rótulo verde "Qué falta y quién la tiene" (2,15 s)]
-[43,4-49,9 · Q5 · remate final · Walter arranca · silencio: ningún clinc · frena en el portón y asoma, preocupado]
+[41,8-43,96 · Q4 · sin voz · la tablet: "Herramientas afuera: 2" · "Llave de 10 · En su lugar ✓" · "Crique · La tiene Maxi" · "Torquímetro · La tiene Óscar" · rótulo verde "Qué falta y quién la tiene" (2,15 s)]
+[43,96-50,34 · Q5 · remate final · Walter arranca · silencio: ningún clinc · frena en el portón y asoma, preocupado]
 WALTER: Óscar… no hace ruido.
 [pausa de 0,7 s · Óscar y Maxi se miran]
 WALTER: ¿Será grave?
 ÓSCAR: Andá, Walter.
-[el auto sale por el portón, mudo · rótulo verde con guía al panel, sin siluetas vacías (1,3 s): "Llaves de diez compradas: 0"]
-[cierre · Óscar a cámara, sin la llave: muestra el panel completo · tarjeta "Comentá" / "DIEZ" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · el último 1,5 s, abajo: "Cada herramienta: quién la tiene y en qué auto" / "scalerics.com" en verde]
+[el auto sale por el portón, con el motor parejo y sin clinc · rótulo verde con guía al panel, sin siluetas vacías (1,3 s): "Llaves de diez compradas: 0"]
+[cierre · 50,34-53,43 · Óscar a cámara, sin la llave: muestra el panel completo · tarjeta "Comentá" / "DIEZ" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · el último 1,5 s, abajo: "Cada herramienta: quién la tiene y en qué auto" / "scalerics.com" en verde]
 ÓSCAR: Comentá DIEZ y te mando cómo funciona para tu taller.

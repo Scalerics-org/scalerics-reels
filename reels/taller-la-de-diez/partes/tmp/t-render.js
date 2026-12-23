@@ -32,7 +32,7 @@ function renderAt(tIn) {
   if (pa === "Q5") zW = lerp(CARW.z, Z_SALE, eio(sg(t, T.q5 - 0.05, T.frena)));
   if (["Q5v", "Q5p", "Q5w", "Q5o"].includes(pa)) zW = Z_SALE;
   if (pa === "Q5s") zW = lerp(Z_SALE, -13, Math.pow(sg(t, T.q5s - 0.05, T.c - 0.1), 1.5));
-  autoW.visible = autoW.visible && pa !== "C";
+  autoW.visible = autoW.visible && !["C", "Q3m", "Q5p"].includes(pa); (autoG.userData.patentes || []).forEach((o) => (o.visible = !LIMPIO));
   autoW.position.set(CARW.x, yW, zW); autoW.rotation.set(rx, 0, rz);
   for (const r of uw.ruedas) r.rotation.x = zW * 2.7;
   // el capó: abierto desde P3h (parte 1), en Q2m (Maxi trabajando), baja en Q3 y vuelve a subir en Q3w
@@ -41,10 +41,10 @@ function renderAt(tIn) {
   else if (["P3i", "P3m", "P3c", "P3n", "P3x"].includes(pa) || pa === "Q2m") capo = AB;
   else if (pa === "Q3") capo = lerp(AB, 0, Math.pow(sg(t, T.baja, T.baja + 0.4), 1.6));
   else if (pa === "Q3a") capo = lerp(0, AB, eo(sg(t, T.q3a + 0.02, T.q3a + 0.42)));
-  else if (pa === "Q3w") capo = AB;
+  else if (pa === "Q3w" || pa === "Q3k") capo = AB;
   uw.capot.rotation.x = capo; uw.capot.position.y = pa === "P3h" ? 1.09 : 0.77; uw.capot.visible = !["P3i", "P3m", "P3c", "P3n", "P3x"].includes(pa);   // en esos planos la cámara está donde iría el capó levantado
-  const q3 = pa === "Q3" || pa === "Q3a";
-  uw.vano.visible = (q3 ? capo < -0.56 : capo < -0.3 || pa === "P3h") && pa !== "Q3w"; uw.vano.scale.y = q3 ? 0.42 : pa === "P3h" ? 0.62 : 1;   // en Q3 el motor más bajo: el capó cierra sin atravesarlo
+  const q3 = ["Q3", "Q3a", "Q3k"].includes(pa); const hue = q3 || pa === "P3h"; HUECA.visible = hue; MACIZA.visible = !hue; uw.vano.position.y = q3 ? 0.5 : Y_VANO; BAT_H.visible = pa === "P3h";
+  uw.vano.visible = (q3 || capo < -0.3) && pa !== "Q3w" && pa !== "P3h"; uw.vano.scale.y = q3 ? 0.78 : 1;   // en Q3 el motor hundido: el capó cierra encima sin atravesarlo
   uw.cab.visible = !["P3h", "P3i", "P3m", "P3c", "P3n", "P3x", "Q3m"].includes(pa); uw.varilla.visible = capo < -1.0 && uw.capot.visible && pa !== "P3h";
   VOLANTE.visible = !q3 && !["Q5v", "Q5w", "P3w", "P3v", "Q3w"].includes(pa);
   MOTOR_LL.visible = !parte2 && pa !== "P3h"; if (uw.vano.visible && !parte2) ponerSiete(t);
@@ -69,7 +69,7 @@ function renderAt(tIn) {
   const conCasco = pa === "P2m"; cascoCab.visible = conCasco; peloMaxi.forEach((o) => (o.visible = !conCasco));
   if (!inserto) {
     ponerP(oscar, poseOscar(t, pa)); ponerP(maxi, poseMaxi(t, pa));
-    walter.raiz.scale.setScalar(pa === "P3n" ? 1 : ESC_W); ponerP(walter, poseWalter(t, pa, zW), pa === "P3n" ? 1 : ESC_W);
+    walter.raiz.scale.setScalar(pa === "P3n" ? 1 : ESC_W); ponerP(walter, pa === "Q3m" ? null : poseWalter(t, pa, zW), pa === "P3n" ? 1 : ESC_W);
   }
   // ---- utilería en las manos ----
   if (["P1", "Q2"].includes(pa)) palma(PALMA_O, oscar, 0, 1.75, V3(0.12, -0.42, 0.85), V3(0.0, 0.8, 0.6));
@@ -87,24 +87,23 @@ function renderAt(tIn) {
     if (en(t, T.scan - 0.06, T.scan + 0.32)) { const a = LECTOR.localToWorld(V3(0, 0, 0.12)), d = c.clone().sub(a); HAZ_L.visible = true; HAZ_L.position.copy(a).addScaledVector(d, 0.5); HAZ_L.scale.set(1, d.length(), 1); HAZ_L.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); LINEA_L.visible = true; LINEA_L.position.copy(c).addScaledVector(f, 0.015); LINEA_L.quaternion.copy(camera.quaternion); }
   } else if (pa === "Q1") { LECTOR.visible = true; const hl = manoPos(maxi, 1); LECTOR.position.copy(hl).add(V3(0, 0.06, 0)); LECTOR.lookAt(s10.x, s10.y - 0.2, s10.z); }
   if (pa === "Q2m") llaveEnMano(LL_COD, maxi, 0, { k: 1.25, dir: V3(-0.1, 1, 0), sube: 0.15 });
-  if (q3) { // la llave olvidada sobre la batería (Q3) y en el mismo lugar cuando se abre el capó (Q3a); Maxi la agarra
-    const v = uw.vano; v.updateMatrixWorld(true); const c = v.localToWorld(V3(0.36, 0.3, -0.06)), g = pa === "Q3a" ? eio(sg(t, T.q3w - 0.24, T.q3w)) : 0;
-    LL_COD.visible = capo < -0.56; LL_COD.scale.setScalar(1.5); LL_COD.position.copy(c).add(V3(0.1 * g, 0.12 * g, 0.12 * g)); LL_COD.rotation.set(-Math.PI / 2 + 0.25 * g, 0, 0.42, "YXZ");
-    if (pa === "Q3a") { const h = 1 - eo(sg(t, T.q3a + 0.45, T.q3w - 0.26)); if (h < 0.98) { manoC1.visible = true; manoC1.scale.setScalar(2.3); manoC1.quaternion.copy(camera.quaternion); manoC1.rotateZ(0.25); manoC1.position.copy(LL_COD.localToWorld(V3(0.01, -0.13, 0.05))).addScaledVector(V3(0.6, -0.5, 0.7), 0.9 * h); } }
+  if (pa === "Q3" || pa === "Q3a") { // la llave olvidada sobre la batería, en el mismo lugar cuando se abre el capó
+    const v = uw.vano; v.updateMatrixWorld(true); LL_COD.visible = true; LL_COD.scale.setScalar(1.5); LL_COD.position.copy(v.localToWorld(V3(0.36, 0.265, -0.06))); LL_COD.rotation.set(-Math.PI / 2, 0, 0.42, "YXZ");
   }
   if (pa === "Q3o") llaveEnMano(LL_COD, oscar, 0, { k: 1.15, dir: V3(-0.12, 1, 0), sube: 0.15 });
   if (pa === "C") palma(PALMA_O, oscar, 0, 1.35, V3(0.75, 0.62, 0), CAMV().sub(manoPos(oscar, 0)));
-  if (pa === "Q5v") palma(PALMA_W, walter, 0, 1.05, V3(0.1, 1, 0.1), CAMV().sub(manoPos(walter, 0)));
+  if (pa === "Q5v") palma(PALMA_W, walter, 0, 1.05, V3(-0.25, 1, 0.1), CAMV().sub(manoPos(walter, 0)).normalize().add(V3(-0.9, 0, 0.2)));
   if (["P1", "Q2", "Q2r"].includes(pa)) { const h = manoPos(oscar, 1); DESTOR.visible = true; DESTOR.position.copy(h).add(V3(0, 0.03, 0.03)); DESTOR.rotation.set(0, 0, 0.08 * Math.sin(t * 14)); }
-  if (pa === "Q2r" && t > T.q2r + 0.25) palma(PALMA_O, oscar, 0, 1.3, V3(0, 1, 0.1), V3(0, 0.1, -1));
+  if (pa === "Q2r") palma(PALMA_O, oscar, 0, 1.3, V3(0.35, 1, -0.2), V3(0.25, 0, -1));   // apoyada en la columna
   if (pa === "Q3o") { // Maxi le entrega la llave: su mano la suelta y sale por la derecha
-    const q = eio(sg(t, T.q3o + 0.12, T.q3o + 0.6)); if (q < 0.97) { manoC1.visible = true; manoC1.scale.setScalar(1.5); manoC1.quaternion.copy(camera.quaternion); manoC1.rotateZ(0.7); manoC1.position.copy(LL_COD.localToWorld(V3(0.02, -0.02, 0.05))).addScaledVector(V3(1, 0, 0).applyQuaternion(camera.quaternion), 0.75 * q); }
+    const q = eio(sg(t, T.q3o + 0.12, T.q3o + 0.6)); if (q < 0.97) { manoC1.visible = true; manoC1.scale.setScalar(1.5); manoC1.quaternion.copy(camera.quaternion); manoC1.rotateZ(0.7); manoC1.position.copy(LL_COD.localToWorld(V3(0.03, -0.2, 0.05))).addScaledVector(V3(1, 0, 0).applyQuaternion(camera.quaternion), 0.75 * q); }
   }
-  if (pa === "Q3w") { // la mano de Maxi le muestra la llave (primer término, abajo a la derecha)
-    const f = camera.getWorldDirection(new THREE.Vector3()), r = V3(1, 0, 0).applyQuaternion(camera.quaternion), u = V3(0, 1, 0).applyQuaternion(camera.quaternion), q = 1 - eo(sg(t, T.q3w, T.q3w + 0.3));
-    const o = CAMV().addScaledVector(f, 1.15).addScaledVector(r, 0.12).addScaledVector(u, -0.3 - 0.4 * q); LL_COD.visible = true; LL_COD.scale.setScalar(0.62); LL_COD.position.copy(o); LL_COD.quaternion.copy(camera.quaternion); LL_COD.rotateZ(0.35);
+  if (pa === "Q3w" || pa === "Q3k") { // la mano de Maxi le muestra la llave (primer término, abajo a la derecha)
+    const f = camera.getWorldDirection(new THREE.Vector3()), r = V3(1, 0, 0).applyQuaternion(camera.quaternion), u = V3(0, 1, 0).applyQuaternion(camera.quaternion), q = pa === "Q3k" ? 1 - eo(sg(t, T.q3k - 0.12, T.q3k + 0.3)) : 0;
+    const o = CAMV().addScaledVector(f, 1.15).addScaledVector(r, 0.12).addScaledVector(u, (pa === "Q3k" ? -0.12 : -0.3) - 0.2 * q); LL_COD.visible = true; LL_COD.scale.setScalar(0.62); LL_COD.position.copy(o); LL_COD.quaternion.copy(camera.quaternion); LL_COD.rotateZ(0.35);
     manoC1.visible = true; manoC1.quaternion.copy(camera.quaternion); manoC1.rotateZ(0.1); manoC1.scale.setScalar(1.0); manoC1.position.copy(LL_COD.localToWorld(V3(0.0, -0.12, 0.02))); manoC1.translateX(-0.03);
   }
+  LL_COD.userData.chapita.visible = pa !== "Q3k" && pa !== "Q3w";   // queda detrás del puño y la manga
   // ---- la tablet del atril (solo parte 2) ----
   tabletBanco.position.set(BANCO.x - 0.35, BANCO.alto, BANCO.z + 0.06); tabletBanco.rotation.set(0, -0.2, 0); tabletBanco.visible = parte2;
   if (parte2) {
@@ -136,7 +135,7 @@ function renderAt(tIn) {
     const fase = (k, ti, c = CORTE[k]) => { const tc = ti + c; return t < tc ? [GL[k + "a"], ent(ti - 0.04)] : [GL[k], 0.94 + 0.06 * bk(sg(t, tc, tc + 0.18))]; };
     const habla = (k, per, t0, { sobre = 110, dual = false, minY = 240, dx = 0, hasta = 99 } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
     const off = (g, e, y) => ponerGlobo(g, 540, y, e, null, 1);
-    if (pa === "P1") { if (t < T.push + 0.12) habla("o1", oscar, T.o1, { minY: 575, sobre: 30, dx: 330 }); }
+    if (pa === "P1") { if (t < T.push + 0.12) habla("o1", oscar, T.o1, { minY: 556, sobre: 62, dx: 330 }); }
     if (pa === "P1m") habla("m2", maxi, T.m2, { sobre: 100 });
     if (pa === "P1o") habla("o3", oscar, T.o3, { sobre: 100 });
     if (pa === "P2m") habla("m6", maxi, T.m6, { sobre: 60, minY: 330 });
@@ -155,7 +154,7 @@ function renderAt(tIn) {
     if (pa === "Q2t") off(GL.m14, 1, 250);
     if (pa === "Q2r") rot("q2", T.rotQ2, 1480);
     if (pa === "Q3m") habla("m16", maxi, T.m16, { dual: true, sobre: 100 });
-    if (pa === "Q3a") off(GL.m16, 1, 330);
+    if (pa === "Q3a" || pa === "Q3k") off(GL.m16, 1, 330);
     if (pa === "Q3w") habla("w17", walter, T.w17, { sobre: 80 });
     if (pa === "Q3o") habla("o18", oscar, T.o18, { sobre: 100 });
     if (pa === "Q4") rot("q4", T.rotQ4, 230);

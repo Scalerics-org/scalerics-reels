@@ -78,7 +78,7 @@ T.q2r = r2(T.q2t + 1.0); T.rotQ2 = r2(T.q2r + 0.05);
 T.q3 = r2(T.q2r + 1.0); T.baja = r2(T.q3 + 0.52);
 T.q3t = r2(T.q3 + 1.08); T.toca = r2(T.q3t + 0.38); T.falta = r2(T.toca + 0.16);
 T.q3m = r2(T.falta + 1.8); T.m16 = r2(T.q3m + 0.05);
-T.q3a = r2(T.m16 + CORTE.m16 - 0.12); T.q3w = r2(Math.max(fin("m16") + 0.04, T.q3a + 1.1)); T.w17 = r2(T.q3w + 0.06);
+T.q3a = r2(T.m16 + CORTE.m16 - 0.12); T.q3w = r2(Math.max(fin("m16") + 0.04, T.q3a + 1.1)); T.q3k = r2(T.q3w - 0.5); T.w17 = r2(T.q3w + 0.06);
 T.q3o = r2(fin("w17") + 0.05); T.o18 = r2(T.q3o + 0.06);
 T.q3d = r2(fin("o18") + 0.02); T.pip2 = r2(T.q3d + 0.1); T.cerrada = r2(T.q3d + 0.42);
 // Q4 · el panel "Herramientas afuera: 3 → 2"
@@ -325,7 +325,7 @@ whoosh(T.p3o - 0.04, -48); voz("o8", T.o8, 0.5);
 whoosh(T.p3v - 0.04, -48); voz("w9", T.w9, 0.5);
 s("sfx/k-chapa-pesada.wav", T.capo, 0, { techo: -38 });
 s("sfx/whoosh.mp3", T.p3i - 0.06, 0, { techo: -42 });
-for (let i = 0; i < 7; i++) tic(T.cuenta + i * 0.09, -40);
+for (let i = 0; i < 6; i++) tic(T.cuenta + i * 0.09, -40);
 clinc(T.cae + 0.2, "cae", -36);
 voz("m10", T.m10, -6);
 whoosh(T.p3c - 0.04, -52); voz("o11", T.o11, 2);

@@ -29,7 +29,7 @@ const lista = ts.split(",").map(Number);
 for (const t of lista) {
   const dbg = await pg.evaluate(([t, cam]) => { window.__cam = cam ? cam.split(",").map(Number) : undefined; window.__tresRender(t); return window.__tresDbg ? window.__tresDbg(t) : null; }, [t, cam]);
   const b64 = await pg.evaluate(() => document.getElementById("tres").toDataURL("image/png").split(",")[1]);
-  const f = path.join(out, `t-${t.toFixed(2).padStart(6, "0")}.png`);
+  const f = path.join(out, `t-${t.toFixed(3).padStart(7, "0")}.png`);
   fs.writeFileSync(f, Buffer.from(b64, "base64"));
   if (!process.env.FULL) execSync(`ffmpeg -loglevel error -y -i ${f} -vf scale=540:-1 ${f}.s.png && mv ${f}.s.png ${f}`);
   console.log(t, JSON.stringify(dbg));

@@ -18,7 +18,13 @@ const E_SECO = { ojos: { abiertos: 0.68, feliz: 0 }, cejas: { alto: 0.0, ang: 0.
 const E_ABAJO = { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.6, ang: 0.25 }, boca: { sonrisa: -0.05, ancho: 0.82 } };
 const arribaAuto = (pr, u) => { pr.cabeza = { giro: pr.cabeza.giro * (1 - u) + 0.1 * u, asiente: lerp(pr.cabeza.asiente, -0.42, u), ladea: 0.02 }; pr.ojos = { ...pr.ojos, x: pr.ojos.x * (1 - u), y: lerp(pr.ojos.y, 0.75, u) }; };
 function poseOscar(t, pa) {
-  if (pa === "P1" || pa === "Q2" || pa === "Q2r") {
+  if (pa === "Q2r") {
+    // vuelve a lo suyo: el destornillador en la derecha, la izquierda apoyada en la columna del elevador, mira el auto
+    const pr = parado(OSC_2R, t, CAM_Q2R, { x: CAM_Q2R[0], z: CAM_Q2R[2] }, 0, V3(-2.4, 1.4, 1), E_BIEN, 1.35);
+    arribaAuto(pr, 0.85); pr.manoI = manoMundo(oscar, pr, V3(COL[1] - 0.12, 1.24, LZ + 0.25)); pr.codoI = [0.8, -0.8, 0.1];
+    pr.manoD = [-0.36, 0.62 + 0.015 * Math.sin(t * 9), 0.3]; pr.codoD = [-1, -0.6, 0]; return pr;
+  }
+  if (pa === "P1" || pa === "Q2") {
     // debajo del auto, trabajando: la izquierda arriba en la panza, la derecha estirada hacia la cámara con la palma abierta
     const pr = parado(OSC_1, t, CAM_0, { x: CAM_0[0], z: CAM_0[2] }, 0, V3(-2.5, 1.35, 1.2), E_NEUTRA, 1.35);
     pr.giro += 0.1;
@@ -157,6 +163,7 @@ function poseWalter(t, pa, zAuto) {
     if (pa === "Q3w") cara(pr, { ojos: { abiertos: 0.95 }, cejas: { alto: 0.5, ang: 0.65 }, boca: { sonrisa: -0.15, ancho: 0.95 } });
     if (pa === "Q5v" || pa === "Q5w") {
       cara(pr, { ojos: { abiertos: 1 }, cejas: { alto: 0.65, ang: pa === "Q5w" ? 0.95 : 0.5 }, boca: { sonrisa: pa === "Q5w" ? -0.35 : -0.05, ancho: 0.9 } });
+      if (pa === "Q5w") pr.y -= 0.06;
       if (pa === "Q5v") { pr.cabeza.giro = 0.12; const u = eio(sg(t, T.q5v - 0.3, T.q5v - 0.02)); pr.manoI = lerpV(pr.manoI, [0.35, 0.74, 0.16], u); pr.codoI = [1, -0.7, 0.4]; pr.cabeza.ladea = 0.14 * u; }   // la mano en la oreja
     }
     SPK(pr, [T.w7, "w7", 0.7], [T.w9, "w9", 0.7], [T.w17, "w17", 0.7], [T.w19, "w19", 0.65], [T.w20, "w20", 0.65]); return pr;

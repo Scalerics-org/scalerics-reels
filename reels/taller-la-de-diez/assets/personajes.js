@@ -891,6 +891,7 @@ export function crearPersonaje(cfg) {
     { const k = cl((ang - 0.7) / 0.5); for (const e of cejas) { e.b.scale.set(lerp(1, 0.6, k), 1, lerp(1, 0.5, k)); e.b.position.z = -0.012 * k; } }
     mejillas.forEach((m, i) => (m.visible = !(ang > 0.45 && i === lejos)));   // (veterinaria r4) el rubor de atrás salía del contorno
     // (veterinaria r3) de 3/4 o perfil (> ~30°) la boca se aplasta contra la cara: no asoma del contorno
+    if (c.bigote || c.barbaBigote) bocaLinea.visible = !(ang > 0.22 && !(bocaAbierta.visible && bocaAbierta.scale.y > 0.014));   // (la-de-diez r2) de perfil y callado, la boca queda detrás del bigote (asomaba en dos puntas)
     { const k = cl((ang - 0.4) / 0.6); bocaG.scale.set(lerp(1, 0.62, k), lerp(1, 0.8, k), lerp(1, 0.3, k)); }
     for (const L of lentesLado) { L.a.visible = true; L.pat.visible = !c.sinPatillas; if (ang > 0.62 && L.s === ojos[lejos].s) L.a.visible = false; if (ang > 0.5 && L.s !== ojos[lejos].s && c.lentesCerca) L.pat.visible = false; if (ang > 0.62 && L.s === ojos[lejos].s && c.lentesCerca) L.pat.visible = false; }   // (me-haces-precio r2: de 3/4 se ven los dos ojos)   // la ceja de atrás sobresalía de la silueta
   }

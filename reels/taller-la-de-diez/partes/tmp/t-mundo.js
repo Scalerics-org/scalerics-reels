@@ -24,6 +24,33 @@ const FRENTE_W = CARW.z + (autoW.userData.L / 2) * S_AUTO;   // la trompa del au
 }
 // la sombra de contacto debajo del auto de Walter
 const SOMBRA_W = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.5), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: lienzo(128, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.filter = "blur(12px)"; x.fillStyle = "rgba(20,24,34,0.8)"; x.fillRect(24, 26, w - 48, h - 52); }) })); SOMBRA_W.rotation.x = -Math.PI / 2; SOMBRA_W.position.y = 0.012; SOMBRA_W.renderOrder = 2; autoW.add(SOMBRA_W);
+// (r2) LA CARROCERÍA HUECA del auto de Walter (Q3 y Q3a, vista desde arriba): el vano hundido (el capó cierra encima del motor y de la
+// llave sin atravesarlos) y el interior oscuro con piso, tablero y asientos (Walter sentado entero, no una cabeza sobre una chapa)
+const HUECA = new THREE.Group(); autoW.add(HUECA); HUECA.visible = false;
+const MACIZA = autoW.children[0];
+{
+  const { W, L, zA } = autoW.userData, cc = MACIZA.material, osc = mat(0x141d30, 0.95), z0 = -0.55, y = 0.53;
+  for (const s of [-1, 1]) { HUECA.add(caja(0.09, 0.5, L - 0.1, cc, s * (W / 2 - 0.045), y, 0, 0.04)); HUECA.add(caja(0.02, 0.46, L - 0.3, osc, s * (W / 2 - 0.098), y - 0.01, 0, 0.004)); }
+  HUECA.add(caja(W, 0.5, 0.13, cc, 0, y, L / 2 - 0.065, 0.05)); HUECA.add(caja(W - 0.18, 0.46, 0.02, osc, 0, y - 0.01, L / 2 - 0.138, 0.004));
+  HUECA.add(caja(W, 0.5, z0 + L / 2, cc, 0, y, (z0 - L / 2) / 2, 0.06));                       // atrás, macizo
+  HUECA.add(caja(W - 0.16, 0.03, L - 0.4, osc, 0, 0.32, 0.1, 0.004));                          // el piso
+  HUECA.add(caja(W - 0.16, 0.012, z0 + L / 2 - 0.1, osc, 0, 0.786, (z0 - L / 2) / 2, 0.003)); HUECA.add(caja(W - 0.16, 0.48, 0.02, osc, 0, y, z0 + 0.01, 0.004));   // atrás, tapizado oscuro
+  HUECA.add(caja(W - 0.16, 0.46, 0.05, osc, 0, y, zA - 0.0, 0.01));                             // la pared entre motor y cabina
+  HUECA.add(caja(W - 0.17, 0.17, 0.2, M.navy2, 0, 0.76, zA - 0.09, 0.05));                      // el tablero
+  HUECA.add(caja(W - 0.17, 0.05, 0.08, cc, 0, 0.765, zA + 0.03, 0.015));                        // la moldura al pie del parabrisas
+  for (const s of [-1, 1]) HUECA.add(caja(0.5, 0.16, 0.46, M.navy3, s * 0.34, 0.5, zA - 0.62, 0.05));   // los almohadones
+  sombras(HUECA);
+}
+const Y_VANO = autoW.userData.vano.position.y;
+// (r2) la batería que se ve de frente en la pausa (P3h), en el borde de abajo: caja, bornes rojo y negro con sus cables, "12 V"
+const BAT_H = new THREE.Group(); scene.add(BAT_H); BAT_H.visible = false;
+{
+  const t = lienzo(640, 300, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 44, w, 44); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 130); x.fillText("12 V", w / 2, h * 0.42); x.font = F(900, 150); x.fillStyle = "#c7655b"; x.fillText("+", 80, h * 0.4); x.fillStyle = "#0b1220"; x.fillText("–", w - 80, h * 0.4); });
+  BAT_H.add(caja(0.62, 0.3, 0.3, M.navy3, 0, 0.15, 0, 0.025)); BAT_H.add(caja(0.64, 0.05, 0.32, M.navy, 0, 0.31, 0, 0.015));
+  const e = plano(0.5, 0.2, t, 0, 0.15, -0.152); e.rotation.y = Math.PI; BAT_H.add(e);
+  for (const [s, c] of [[1, M.red], [-1, M.goma]]) { BAT_H.add(mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.07, 16), M.acero, s * 0.21, 0.365, 0)); BAT_H.add(caja(0.1, 0.045, 0.09, c, s * 0.21, 0.385, 0, 0.015)); BAT_H.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(s * 0.24, 0.385, 0), V3(s * 0.42, 0.42, 0.06), V3(s * 0.62, 0.28, 0.2), V3(s * 0.9, 0.12, 0.25)]), 20, 0.022, 8), c)); }
+  sombras(BAT_H); BAT_H.position.set(0.55, 0.65, -0.5); BAT_H.scale.setScalar(0.85);
+}
 // ---- LA LLAVE COMBINADA: boca abierta de un lado, estrella del otro, acero claro; la chapa del medio con el número en navy
 // (exagerada, ~1,6×). Eje +y: la boca arriba. Origen en el centro. Cara a +z (y el número también atrás) ----
 const ACERO_L = mat(0xd3d9e0, 0.3, { metalness: 0.45 }), ACERO_O = mat(0x9aa3ad, 0.4, { metalness: 0.45 });

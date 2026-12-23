@@ -84,3 +84,13 @@ paso10.sh usa LRA=14 (con 11 loudnorm pasaba a dinámico).
 - **Render r2** (30 fps): 49 min 18 s, -14,0 LUFS, pico -3,1 dBTP. check 0 errores.
 - Pasadas: q1 y q2 (cada 0,5 s) + ct (un cuadro antes y después de cada corte), repetidas después del último arreglo. `./pk.sh nombre
   q3+0.3 ...` = pv.sh con tiempos relativos a los beats; `python3 lineas.py` = nivel de cada voz.
+
+## Corrección r2 (última ronda) · 53,43 s, sin cambio de tiempos
+- **Q3 (32,3-39,7), visto cuadro por cuadro (`./cxc.sh nombre desde hasta`):** el auto de Walter usa una carrocería HUECA (`HUECA` en t-mundo): el
+  motor y la llave quedan hundidos y a la vista hasta que el capó apoya y desde que sube (N1); interior oscuro con tablero y Walter
+  sentado (A1) · plano nuevo Q3k (37,3-37,8): corte con la llave ya en el puño de Maxi (N2) · en la entrega la mano de Maxi no tapa el "10".
+- **P3h (14,8-16,1):** batería "12 V" con bornes en el borde de abajo, las dos cabezas enteras (M2). **Q2r (31,3-32,3):** Óscar con el
+  destornillador y la otra mano apoyada en la columna del elevador, la misma pose de punta a punta (M5).
+- Bajas: b1 cola de la burbuja, b2 boca de perfil (`barbaBigote` en personajes.js), b3 pelo de Walter, b4, b6 mano de costado junto a la oreja, b7 y
+  b8 (el auto no se dibuja en Q3m ni Q5p), b9 portada sin matrícula, palabra en verde en 38,0, 6 tics de conteo, rangos de guion.txt.
+- Sin tocar (pedían tiempo): "más tarde…", "Orden cerrada ✓" y la línea final.
