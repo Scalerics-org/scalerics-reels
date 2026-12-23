@@ -74,7 +74,7 @@ T.q1w = r2(T.q1i + 1.64); T.w17 = r2(T.q1w + 0.08); T.rotV = r2(T.w17 + CORTE.w1
 T.q2 = r2(fin("w17") + 0.6); T.pago = r2(T.q2 + 0.16); T.chau = r2(T.q2 + 0.72);
 // Q3 · el celular de Fabián: "Falta marcar: Provoleta $ 450" · Q3f el mismo audio · Q3t el techo, y Pérez marca · Q3p "Pérez." · Q3c
 // el cenital, "¿Y esos tenedores?" · Q3v los cinco pips
-T.q3 = r2(T.q2 + 1.1); T.falta = r2(T.q3 + 0.14);
+T.q3 = r2(T.q2 + 1.1); T.falta = r2(T.q3 + 0.05);
 T.q3f = r2(T.q3 + 1.66); T.f5b = r2(T.q3f + 0.06);
 T.q3t = r2(fin("f5b") + 0.04); T.marcaP = r2(T.q3t + 0.62);
 T.f18 = r2(T.marcaP + 0.32);
@@ -198,7 +198,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
     P svg.manchas { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; }
     P .texto { position: absolute; left: 0; right: 0; top: 640px; text-align: center; transform: rotate(-4deg); }
     P .linea { display: block; font: 900 144px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
-    P .linea.b { font-size: 108px; margin-top: 16px; }
+    P .linea.b { font-size: 100px; margin-top: 16px; }
     P .linea.d { font-size: 156px; margin-top: 22px; }
     P .l { display: inline-block; position: relative; color: ${CR}; -webkit-text-stroke: 16px ${NAVY}; paint-order: stroke fill; text-shadow: 0 16px 0 ${NAVY}, 10px 16px 0 ${NAVY}; }
     P .esp { display: inline-block; width: 0.32em; }`,
@@ -356,13 +356,13 @@ pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja (no en "Ahora sí.", "Yo. Recién." ni "Gracias.": pausas mudas)
 for (const t of [T.l1, T.f2, T.c3, T.w4, T.f5, T.s6, T.s8, T.g9, T.f10, T.r11, T.s12, T.p14, T.l1b, T.f16, T.w17, T.f5b, T.f18, T.f19, T.g9b, T.f20, T.g21, T.f5c]) pop(t - 0.04, -43);
 // duck de la cama (~-7 dB) mientras habla alguien
-for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a < 0.4 ? -1 : a, b, 0.6])]; }
+for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a < 0.4 ? -1 : a, b, 0.35])]; }
 // en los tramos SIN voz la cama baja (HUECO_K): los huecos quedan ≤ -31 LUFS con los efectos adelante
 const HUECO_K = Number(process.env.HUECO_K ?? 0.3);   // (r1) 0,42 → 0,3: los huecos no quedan en pozo
 {
   const V = VOZ.slice().sort((a, b) => a[0] - b[0]); const libres = []; let c = 0;
   for (const [a0, b0] of V) { const a = a0 + 0.2, b = b0 - 0.25; if (a > c + 0.25) libres.push([c, a]); c = Math.max(c, b); } if (DUR > c + 0.25) libres.push([c, DUR]);
-  for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.05, b + 0.05, x[0].startsWith("bgm/") && a >= P2 - 0.3 ? 0 : HUECO_K, 0.12])];   // (r1) desde la solución, la música no baja en los huecos (+3 dB)
+  for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.05, b + 0.05, x[0].startsWith("bgm/") && a >= P2 - 0.3 ? 0.2 : HUECO_K, 0.12])];   // (r1) desde la solución, la música no baja en los huecos (+3 dB)
 }
 if (process.env.DBG) { const [a, b] = process.env.DBG.split(",").map(Number); for (const x of S) { const e = x[1] + (x[3].dur ?? 1); if (x[1] < b && e > a) console.error(x[0], x[1], x[3].techo ?? "", x[3].dur ?? ""); } }
 // SFX: el archivo que no existe en assets falla acá, no en el render

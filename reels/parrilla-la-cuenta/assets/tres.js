@@ -928,8 +928,8 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 // =====================================================================================================
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
 const PJ = {
-  raul: mkP(ELENCO.raul), fabian: mkP(ELENCO.fabian), leandro: mkP(ELENCO.leandro), walter: mkP(ELENCO.walter), susana: mkP(ELENCO.susana),
-  carolina: mkP({ ...ELENCO.carolina, camisa: C.gd, cuello: C.cr }), jimena: mkP({ ...ELENCO.jimena, camisa: 0x8fa9bb }), perez: mkP(ELENCO.perez), graciela: mkP({ ...ELENCO.clienta, sinPatillas: true }), hector: mkP({ ...ELENCO.hector, sinPatillas: true }),
+  raul: mkP(ELENCO.raul), fabian: mkP(ELENCO.fabian), leandro: mkP(ELENCO.leandro), walter: mkP({ ...ELENCO.walter, corbata: null }), susana: mkP(ELENCO.susana),
+  carolina: mkP({ ...ELENCO.carolina, camisa: C.gd, cuello: C.cr }), jimena: mkP({ ...ELENCO.jimena, camisa: 0x8fa9bb }), perez: mkP(ELENCO.perez), graciela: mkP({ ...ELENCO.clienta, sinPatillas: true, puenteChico: true }), hector: mkP({ ...ELENCO.hector, sinPatillas: true }),
   e1: mkP({ ...ELENCO.empleado, nombre: "Jorge", piel: PIEL.clara, pelo: 0x6a4630, camisa: 0x4a5a40, cuello: 0x4a5a40, mangas: "largas", pantalon: 0x40444c, alto: 1.0 }),
   e2: mkP({ ...ELENCO.mariana, nombre: "Mariana", camisa: 0x6b7a8f, lentes: null }),
   e3: mkP({ ...ELENCO.empleado, nombre: "Luis", piel: PIEL.morena, pelo: 0x2a2220, bigote: 0x2a2220, camisa: C.navy3, cuello: C.navy3, mangas: "largas", pantalon: C.navy2, panza: 1.1, alto: 1.02 }),
@@ -1017,8 +1017,8 @@ const CAM_M = [-0.06, 3.1, 4.6, 0.19, 1.2, 0.9, 51];               // la mesa de
 const CAM_W = [0.72, 1.62, 1.95, -0.56, 1.34, 0.36, 44];               // Walter
 const CAM_I = [0.02, 2.12, 1.14, 0.02, 0.76, 1.02, 40];                  // el cenital de la provoletera
 const CAM_S = [-1.02, 1.95, 2.55, 0.28, 1.2, 1.2, 54];                // Susana, la silla vacía y el billete
-const CAM_D = [0.05, 1.8, -1.7, 0.02, 1.3, 1.8, 56];               // Fabián y Susana
-const CAM_3 = [1.45, 2.35, 2.45, 1.48, 1.06, -2.0, 56];                 // la puerta y la fila
+const CAM_D = [0.05, 1.8, -1.8, -0.1, 1.3, 1.8, 58];               // Fabián y Susana
+const CAM_3 = [1.4, 2.35, 2.45, 1.4, 1.12, -2.0, 61];                 // la puerta y la fila
 const CAM_3F = [0.95, 1.7, 1.45, 0.55, 1.12, -0.95, 50];               // Fabián haciendo la cuenta
 const CAM_3S = [1.55, 1.8, 1.4, 1.6, 1.15, -2.6, 46];                  // la fila que sale
 const CAM_4 = [0.5, 2.3, -0.65, -0.62, 1.24, 1.8, 52];                 // Raúl y la provoletera
@@ -1027,7 +1027,7 @@ const CAM_4R = [-0.35, 1.66, -0.3, -0.92, 1.56, 2.1, 38];                // Raú
 const CAM_5 = [1.2, 1.6, -0.4, 1.54, 1.5, -2.98, 44];                  // Pérez en la puerta
 const CAM_2 = [-0.6, 1.62, 4.2, -0.98, 1.24, 1.75, 48];                 // Pérez paga
 const CAM_5G = [-0.75, 1.6, 3.4, 0.6, 1.42, 2.05, 44];                  // Graciela con la mano levantada
-const CAM_C = [-1.18, 1.5, 1.45, -1.16, 1.26, -1.12, 46];                // el cierre
+const CAM_C = [-1.18, 1.5, 1.45, -1.16, 0.98, -1.12, 46];                // el cierre
 const PLANOS = [
   // ---- parte 1 ----
   ["P1", 0, [[0, ...CAM_0], [T.p1f, ...push(CAM_0, 0.06)]]],
@@ -1124,11 +1124,11 @@ function poseMesa(k, t, pa) {
     const q = pa === "Q1w", pr = sentado(per, k, t, VC(CAM_W), q ? { ojos: { abiertos: 0.95 }, cejas: { alto: 0.55, ang: 0.6 }, boca: { sonrisa: 0.3, ancho: 0.95 } } : { ojos: { abiertos: 1, feliz: 0.1 }, cejas: { alto: 0.55, ang: 0.25 }, boca: { sonrisa: 0.3, ancho: 1 } }, 0.5);
     const cam = mira(pr, V3(-0.2, 1.62, 1.6), 0.8, 1.2), copaW = V3(-0.3, 1.1, 0.62), aCopa = mira(pr, copaW, 0.8, 1.2);
     if (!q) { const u = eio(sg(t, T.baja - 0.22, T.baja + 0.02)), v = eio(sg(t, T.baja + 0.02, T.baja + 0.3)); ponMira(pr, mirarMix(cam, aCopa, u)); pr.manoD = lerpV([-0.3, 0.56, 0.32], [-0.2, 0.27, 0.42], v); pr.codoD = CODO_D; }
-    else { const u = eio(sg(t, T.w17 + CORTE.w17 - 0.32, T.w17 + CORTE.w17 - 0.08)); const cel = mira(pr, V3(-0.35, 1.0, 0.2), 0.8, 1.2); ponMira(pr, mirarMix(mirarMix(aCopa, cel, eio(sg(t, T.q1w + 0.05, T.q1w + 0.4))), cam, u)); pr.manoD = [-0.27, 0.34, 0.34]; pr.manoI = [0.2, 0.44, 0.34]; }
+    else { const aCopa = mira(pr, V3(0.05, 0.95, 0.95), 0.6, 1.2); const u = eio(sg(t, T.w17 + CORTE.w17 - 0.32, T.w17 + CORTE.w17 - 0.08)); const cel = mira(pr, V3(0.1, 0.8, 1.2), 0.6, 1.2); ponMira(pr, mirarMix(mirarMix(aCopa, cel, eio(sg(t, T.q1w + 0.05, T.q1w + 0.4))), cam, u)); pr.manoD = [-0.27, 0.34, 0.34]; pr.manoI = [0.2, 0.44, 0.34]; }
     SPK(pr, [T.w4, "w4", 0.7], [T.w17, "w17", 0.65]); return pr;
   }
   if (pa === "P2t" || pa === "Q3t") {
-    const t0 = pa === "P2t" ? T.p2t : T.q3t, pr = sentado(per, k, t, V3(0, 0.8, 1.0), E_.techo, k === "leandro" ? 0.9 : 0.6);
+    const t0 = pa === "P2t" ? T.p2t : T.q3t, pr = sentado(per, k, t, V3(-0.25, 1.0, 2.7), E_.techo, k === "leandro" ? 0.9 : 0.6);
     const u = eio(sg(t, t0 - 0.12 + i * 0.03, t0 + 0.14 + i * 0.03)); ALTECHO(pr, u, i);
     if (pa === "Q3t") { const v = eio(sg(t, T.marcaP + 0.1 + i * 0.03, T.marcaP + 0.42 + i * 0.03)); if (v > 0) { const m = mira(pr, FAB_W, 0.9, 1.2); ponMira(pr, mirarMix({ cabeza: pr.cabeza, ojos: pr.ojos }, m, v)); if (v > 0.5) cara(pr, E_.bien); pr.y -= 0.015 * v; } }
     return pr;
@@ -1156,7 +1156,7 @@ function poseFabian(t, pa) {
   }
   if (["P1f", "P2", "P5f", "Q3f", "Q3p", "Q5x"].includes(pa)) {
     const cam = VC(CAM_F), mesa = V3(-0.3, 1.2, 0.6), pr = parado(FAB_1, t, CAM_F, { x: CAM_F[0], z: CAM_F[2] }, 0, cam, E_.amable, 1.42);
-    const papel = V3(-0.55, 0.95, 1.2), cel = V3(-0.7, 0.95, 1.4), prov = V3(-0.1, 0.55, 1.0);
+    const papel = V3(-0.55, 0.95, 1.2), cel = V3(-0.7, 0.95, 1.4), prov = V3(-0.42, 0.78, 0.9);
     if (pa === "P1f") { cara(pr, { ojos: { abiertos: 1, feliz: 0.2 }, cejas: { alto: 0.7, ang: 0.4 }, boca: { sonrisa: 0.5, ancho: 1 } }); ponMira(pr, mira(pr, V3(-0.25, 1.4, 0.4))); }
     if (pa === "P2") { cara(pr, E_.neutra); ponMira(pr, mirarMix(mira(pr, papel), mira(pr, mesa), eio(sg(t, T.f5 + 0.45, T.f5 + 0.8)))); }
     if (pa === "P5f") { cara(pr, { ojos: { abiertos: 0.62, feliz: 0 }, cejas: { alto: 0.1, ang: 0.35, asim: 0.4 }, boca: { sonrisa: -0.35, ancho: 0.88 } }); ponMira(pr, mirarMix(mira(pr, V3(0.4, 1.35, 0.4)), mira(pr, cam), eio(sg(t, T.p5f, T.p5f + 0.16)))); }
@@ -1178,7 +1178,7 @@ function poseFabian(t, pa) {
     if (cerca) { cara(pr, E_.concentrado); SPK(pr, [T.f10, "f10", 0.55]); } return pr;
   }
   if (pa === "Q4d") {
-    const g = V3(FILA.graciela[0], 1.3, FILA.graciela[1]), pr = parado(FAB_3, t, CAM_3, { x: g.x, z: g.z }, 0.82, g, E_.bien, 1.42);
+    const g = V3(FILA.graciela[0], 1.3, FILA.graciela[1]), pr = parado(FAB_3, t, CAM_3, { x: g.x, z: g.z }, 1.0, g, E_.bien, 1.42);
     const u = eio(sg(t, T.f20 - 0.05, T.f20 + 0.25)); pr.manoD = lerpV([-0.28, 0.02, 0.1], [-0.44, 0.42, 0.24], u); pr.codoD = [-1, -0.7, 0]; pr.manoI = [0.27, 0.04, 0.12]; SPK(pr, [T.f20, "f20", 0.7]); return pr;
   }
   if (pa === "Q5") {
@@ -1259,7 +1259,7 @@ const ZOOM_I = { carolina: 0.925, falta: 1.06, entre6: 1.1, pagado: 1.1 };
 const CAMV = () => camera.position.clone();
 const haciaC = (p) => CAMV().sub(p).normalize();
 function palma(P, per, i, k, dir, frente) { const b = per.brazos[i]; b.mano.visible = false; P.visible = true; P.scale.set((P.scale.x < 0 ? -1 : 1) * k, k, k); P.position.copy(b.mano.getWorldPosition(new THREE.Vector3())); orientar(P, dir, frente); P.translateY(-0.03 * k); }
-const frenteDe = (per) => V3(0, 0, 1).transformDirection(per.cuerpo.matrixWorld);
+const frenteDe = (per) => (per.raiz.updateMatrixWorld(true), V3(0, 0, 1).transformDirection(per.cuerpo.matrixWorld));
 // un celular en la mano (o entre las dos), la pantalla hacia `f`
 function celEn(c, per, i, f, up = V3(0, 1, 0), sube = 0.05) { const h = i === 2 ? manoPos(per, 0).add(manoPos(per, 1)).multiplyScalar(0.5) : manoPos(per, i); c.visible = true; orientar(c, up, f); c.position.copy(h).addScaledVector(up, sube).addScaledVector(f, 0.045); }
 function renderAt(tIn) {

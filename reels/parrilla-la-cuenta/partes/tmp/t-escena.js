@@ -34,8 +34,8 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 // =====================================================================================================
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
 const PJ = {
-  raul: mkP(ELENCO.raul), fabian: mkP(ELENCO.fabian), leandro: mkP(ELENCO.leandro), walter: mkP(ELENCO.walter), susana: mkP(ELENCO.susana),
-  carolina: mkP({ ...ELENCO.carolina, camisa: C.gd, cuello: C.cr }), jimena: mkP({ ...ELENCO.jimena, camisa: 0x8fa9bb }), perez: mkP(ELENCO.perez), graciela: mkP({ ...ELENCO.clienta, sinPatillas: true }), hector: mkP({ ...ELENCO.hector, sinPatillas: true }),
+  raul: mkP(ELENCO.raul), fabian: mkP(ELENCO.fabian), leandro: mkP(ELENCO.leandro), walter: mkP({ ...ELENCO.walter, corbata: null }), susana: mkP(ELENCO.susana),
+  carolina: mkP({ ...ELENCO.carolina, camisa: C.gd, cuello: C.cr }), jimena: mkP({ ...ELENCO.jimena, camisa: 0x8fa9bb }), perez: mkP(ELENCO.perez), graciela: mkP({ ...ELENCO.clienta, sinPatillas: true, puenteChico: true }), hector: mkP({ ...ELENCO.hector, sinPatillas: true }),
   e1: mkP({ ...ELENCO.empleado, nombre: "Jorge", piel: PIEL.clara, pelo: 0x6a4630, camisa: 0x4a5a40, cuello: 0x4a5a40, mangas: "largas", pantalon: 0x40444c, alto: 1.0 }),
   e2: mkP({ ...ELENCO.mariana, nombre: "Mariana", camisa: 0x6b7a8f, lentes: null }),
   e3: mkP({ ...ELENCO.empleado, nombre: "Luis", piel: PIEL.morena, pelo: 0x2a2220, bigote: 0x2a2220, camisa: C.navy3, cuello: C.navy3, mangas: "largas", pantalon: C.navy2, panza: 1.1, alto: 1.02 }),
@@ -123,8 +123,8 @@ const CAM_M = [-0.06, 3.1, 4.6, 0.19, 1.2, 0.9, 51];               // la mesa de
 const CAM_W = [0.72, 1.62, 1.95, -0.56, 1.34, 0.36, 44];               // Walter
 const CAM_I = [0.02, 2.12, 1.14, 0.02, 0.76, 1.02, 40];                  // el cenital de la provoletera
 const CAM_S = [-1.02, 1.95, 2.55, 0.28, 1.2, 1.2, 54];                // Susana, la silla vacía y el billete
-const CAM_D = [0.05, 1.8, -1.7, 0.02, 1.3, 1.8, 56];               // Fabián y Susana
-const CAM_3 = [1.45, 2.35, 2.45, 1.48, 1.06, -2.0, 56];                 // la puerta y la fila
+const CAM_D = [0.05, 1.8, -1.8, -0.1, 1.3, 1.8, 58];               // Fabián y Susana
+const CAM_3 = [1.4, 2.35, 2.45, 1.4, 1.12, -2.0, 61];                 // la puerta y la fila
 const CAM_3F = [0.95, 1.7, 1.45, 0.55, 1.12, -0.95, 50];               // Fabián haciendo la cuenta
 const CAM_3S = [1.55, 1.8, 1.4, 1.6, 1.15, -2.6, 46];                  // la fila que sale
 const CAM_4 = [0.5, 2.3, -0.65, -0.62, 1.24, 1.8, 52];                 // Raúl y la provoletera
@@ -133,7 +133,7 @@ const CAM_4R = [-0.35, 1.66, -0.3, -0.92, 1.56, 2.1, 38];                // Raú
 const CAM_5 = [1.2, 1.6, -0.4, 1.54, 1.5, -2.98, 44];                  // Pérez en la puerta
 const CAM_2 = [-0.6, 1.62, 4.2, -0.98, 1.24, 1.75, 48];                 // Pérez paga
 const CAM_5G = [-0.75, 1.6, 3.4, 0.6, 1.42, 2.05, 44];                  // Graciela con la mano levantada
-const CAM_C = [-1.18, 1.5, 1.45, -1.16, 1.26, -1.12, 46];                // el cierre
+const CAM_C = [-1.18, 1.5, 1.45, -1.16, 0.98, -1.12, 46];                // el cierre
 const PLANOS = [
   // ---- parte 1 ----
   ["P1", 0, [[0, ...CAM_0], [T.p1f, ...push(CAM_0, 0.06)]]],

@@ -9,7 +9,7 @@ const ZOOM_I = { carolina: 0.925, falta: 1.06, entre6: 1.1, pagado: 1.1 };
 const CAMV = () => camera.position.clone();
 const haciaC = (p) => CAMV().sub(p).normalize();
 function palma(P, per, i, k, dir, frente) { const b = per.brazos[i]; b.mano.visible = false; P.visible = true; P.scale.set((P.scale.x < 0 ? -1 : 1) * k, k, k); P.position.copy(b.mano.getWorldPosition(new THREE.Vector3())); orientar(P, dir, frente); P.translateY(-0.03 * k); }
-const frenteDe = (per) => V3(0, 0, 1).transformDirection(per.cuerpo.matrixWorld);
+const frenteDe = (per) => (per.raiz.updateMatrixWorld(true), V3(0, 0, 1).transformDirection(per.cuerpo.matrixWorld));
 // un celular en la mano (o entre las dos), la pantalla hacia `f`
 function celEn(c, per, i, f, up = V3(0, 1, 0), sube = 0.05) { const h = i === 2 ? manoPos(per, 0).add(manoPos(per, 1)).multiplyScalar(0.5) : manoPos(per, i); c.visible = true; orientar(c, up, f); c.position.copy(h).addScaledVector(up, sube).addScaledVector(f, 0.045); }
 function renderAt(tIn) {
