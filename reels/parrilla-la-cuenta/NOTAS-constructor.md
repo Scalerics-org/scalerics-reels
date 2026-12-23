@@ -48,9 +48,9 @@ Voz por encima del resto: mínimo 16,6 LU, mediana 22,8. -14,0 LUFS, pico -3,0. 
 - Pasada 2 (cada 0,5 s desde 0,25 + un cuadro antes y después de cada corte): nucas en el primer cuadro del techo, "Falta marcar" entraba tarde.
 - check: 0 errores.
 
-## Portada
-`LIMPIO=1 VER=cam:-0.45,1.75,-0.15,-0.96,1.12,2.12,46 SINAUDIO=1 node gen.mjs && ./snap.sh 1.9 po1` → portada-src/, después `SINAUDIO=1 node gen.mjs` y desde la
-raíz `node herramientas/portada.mjs parrilla-la-cuenta`.
+## Portada (r1)
+`LIMPIO=1 VER=cam:-0.98,1.5,1.12,-1.02,0.9,-1.12,48 SINAUDIO=1 node gen.mjs && ./snap.sh 50.5 po1` → portada-src/fondo-limpio-50.5.png, después
+`SINAUDIO=1 node gen.mjs` y desde la raíz `node herramientas/portada.mjs parrilla-la-cuenta`.
 
 ## Dudoso
 - Voces sin oído humano. · En P3 y Q4d dos de los cinco de la fila quedan medio tapados. · En P1 y Q1 Fabián y Leandro están de perfil. · El gesto de "Pasen."
@@ -58,3 +58,21 @@ raíz `node herramientas/portada.mjs parrilla-la-cuenta`.
 
 ## Render de revisión
 15 fps, 28 min 50 s (candado compartido). Mp4: 51,01 s, -14,0 LUFS, pico -2,9. Hoja de un cuadro por segundo mirada: sin cuadros vacíos.
+
+## Corrección r1 (reemplaza los tiempos y la mezcla de arriba)
+**52,47 s** · parte 1 0-22,95 · cartel 22,95-25,45 · parte 2 25,45-49,22 · cierre 49,22-52,47 (3,25) · **parte 2 + cierre 27,0 s = 51 %**.
+P1 0 · P1f 1.22 · P1m 2.36 · P1w 3.83 · P2 5.65 · P2i 7.1 · P2t 8.13 · P2s 8.79 · P2d 10.08 · P2e 10.96 · P3 11.87 · P3f 13.01 · P3s 14.95 · P4 16.34 · P4s 17.51 · P4r 18.97 · P5 20.71 · P5f 22.45 · Q1 25.45 · Q1c 26.65 · Q1i 27.95 · Q1w 29.01 · Q2 31.01 · Q3 31.96 · Q3f 33.86 · Q3t 35.29 · Q3p 36.57 · Q3c 37.31 · Q3v 38.54 · Q4 40.16 · Q4d 40.94 · Q5 43.29 · Q5f 44.36 · Q5g 45.81 · Q5x 47.91 · C 49.22
+Mezcla: voz sobre el resto, mínimo 14,2 LU, mediana 22,7 · máximo sin voz -31,6 · check 0 errores después del último retoque.
+- **Arte A1, A2 / guion A1 (colas):** la cola ahora se estira hasta la cabeza del que habla (`ponerGlobo`); Leandro y Graciela en los generales llevan la burbuja
+  abajo, con la cola a la boca (`hablarAbajo`); "Cada uno marca lo suyo." y "¿Quién pidió la provoleta?" (Q5) pasaron a planos propios de Fabián (Q1c, Q5f);
+  "Pérez." también (Q3p) y "¿Y esos tenedores?" con Fabián y la provoletera en el mismo cuadro (Q3c).
+- **Arte M1 / guion M1 / sonido M1:** vuelve "¿Y qué comió?" (P2d, primer plano de Fabián) y "Entrecot." en primer plano de Susana (P2e). M2 / sonido M4 / guion M5: un rótulo "La
+  cuenta: $ 9.000 / Faltan $ 1.950" (1,06 s, la burbuja se apaga) y "Se fueron los 5 que esperaban / $ 7.500" (1,37 s). M3: la mano más afuera. M4: chaleco rehecho
+  (`limpio: true` en personajes.js, una sola superficie), sin trapo; Walter con buzo navy. M5: cámara más abierta. M6: la copa llega detrás del sifón antes del corte.
+- **Guion M2:** Pérez sentado toda la parte 2, "Marcado ✓"; "Pagado" recién en Q4. M3: cartelito grande + "Con el código de la mesa". M4: rótulo "El mozo ve qué falta", 1,9 s.
+  M6: portada nueva.
+- **Sonido:** A1 p14 sin el aire del principio y con 0,34 s de pausa (CORTE cae en "¿sobró") · M2 l1 y f2 de las tomas b, fundido en s12 · M3 pausa de 0,22 s · M5 0,32 s después de
+  "Gracias." y 0,18 s después de "Ahora sí." · M6 f23 -1,2, r13 -0,5, w17 +1,5 dB · M7 fuego +6/8 dB en las tres pausas, desde los tenedores.
+- **Bajas hechas:** arte B1 a B8, B9 (texto y primer cuadro), B10, B11 (rótulo más abajo), B12 (sin push-in casi, web en y ~1575), B13; sonido: ding, campanita, whoosh del cartel,
+  notificación, iris más tarde; guion: calculadora 1950, copa en Q1w, segunda botella, quinto renglón, descripción, fuentes, guion.txt.
+- **Sin hacer:** tempo del cierre (1,24: no entra en el tope) · en Q3v y Q4 los dedos del celular siguen cortados por el borde · los cinco de la fila se ven, los de atrás medio tapados.

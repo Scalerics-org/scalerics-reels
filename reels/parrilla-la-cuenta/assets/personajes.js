@@ -416,7 +416,18 @@ export function crearPersonaje(cfg) {
   }
   // chaleco (Héctor): una cáscara sin mangas, abierta adelante, de lana (un poco más ancha que el torso), con el ruedo,
   // las sisas marcadas y los botones de un lado. No toca las mangas (la camisa se sigue viendo en los brazos).
-  if (c.chaleco) {
+  if (c.chaleco && c.chaleco.limpio) {
+    // (parrilla-la-cuenta r1) chaleco sin costuras: una sola superficie suave separada de la camisa, con escote en V que se abre hacia
+    // arriba y un ribete que sigue el borde. El de abajo, con pocas caras, se hundía en el torso (bordes en zigzag y astillas).
+    const k = c.chaleco, mc = mat(k.color, 0.8, { side: THREE.DoubleSide }), mb = mat(k.botones ?? MARCA.navy3, 0.45), mo = mat(new THREE.Color(k.color).multiplyScalar(1.35).getHex(), 0.8);
+    const cv = new THREE.SplineCurve(perfil.slice(1)).getPoints(80), rad = (y) => { for (let i = 1; i < cv.length; i++) if (cv[i].y >= y) { const a = cv[i - 1], b = cv[i], u = cl((y - a.y) / Math.max(1e-6, b.y - a.y)); return a.x + (b.x - a.x) * u; } return cv[cv.length - 1].x; };
+    const Y0 = -0.035, Y1 = 0.445, R_ = (y) => Math.max(rad(Math.max(0.004, y)), y < 0.24 ? rad(0.1) * 0.985 : 0) + 0.022, gapY = (y) => 0.1 + 0.62 * Math.pow(cl((y - 0.17) / 0.28), 1.2), pt = (y, phi) => new THREE.Vector3(Math.sin(phi) * R_(y), y, Math.cos(phi) * R_(y) * 0.88);
+    const NU = 96, NV = 40, ps = [], ix = []; for (let v = 0; v <= NV; v++) { const y = lerp(Y0, Y1, v / NV), g0 = gapY(y); for (let u = 0; u <= NU; u++) { const q = pt(y, g0 + (u / NU) * (Math.PI * 2 - 2 * g0)); ps.push(q.x, q.y, q.z); } }
+    for (let v = 0; v < NV; v++) for (let u = 0; u < NU; u++) { const a = v * (NU + 1) + u; ix.push(a, a + 1, a + NU + 1, a + 1, a + NU + 2, a + NU + 1); }
+    const gg = new THREE.BufferGeometry(); gg.setAttribute("position", new THREE.Float32BufferAttribute(ps, 3)); gg.setIndex(ix); gg.computeVertexNormals(); const sh = mesh(gg, mc); sh.castShadow = false; cuerpo.add(sh);
+    for (const s of [-1, 1]) { const L = []; for (let v = 0; v <= 14; v++) { const y = lerp(Y0, Y1, v / 14); L.push(pt(y, s * gapY(y))); } cuerpo.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(L), 40, 0.007, 8), mo)); }
+    for (const y of [0.13, 0.055, -0.01]) { const q = pt(y, 0.17); cuerpo.add(mesh(G.esferaLow, mb, q.x, q.y, q.z + 0.004, 0.015, 0.015, 0.009)); }
+  } else if (c.chaleco) {
     const k = c.chaleco, mc = mat(k.color, 0.85), mb = mat(k.botones ?? MARCA.navy3, 0.45), mo = mat(new THREE.Color(k.color).multiplyScalar(0.8).getHex(), 0.85);
     const pc = perfil.filter((v) => v.y > -0.01 && v.y < 0.45).map((v) => new THREE.Vector2(v.x * 1.07 + 0.008, v.y));
     pc.unshift(new THREE.Vector2(pc[0].x, -0.04)); pc.push(new THREE.Vector2(0.16, 0.46));

@@ -16,25 +16,26 @@ v() {
   ffmpeg -loglevel error -y -i $in -filter_complex "$fc" -ar 48000 -ac 1 $out
 }
 # Elegidas leyendo partes/rec/medidas.tsv (23-12; STT medido una sola vez, sin oído humano)
-v 01-leandro-a  l1  1.06                     # "¿Nos dividís la cuenta?" (P1 y Q1, el mismo audio)
-v 02-fabian-a   f2  1.0                      # "¿En partes iguales?"
+v 01-leandro-b  l1  1.0                     # "¿Nos dividís la cuenta?" (P1 y Q1, el mismo audio)
+v 02-fabian-b   f2  1.0                      # "¿En partes iguales?"
 v 03-carolina-a c3  1.05                     # "Yo comí ensalada."
 v 04-walter-b   w4  1.0                      # "Yo no tomé vino."
 v 05-fabian-a   f5  1.18                     # "¿Quién pidió la provoleta?" (P2, Q3 y Q5, el mismo audio; la b: "progresa")
 v 06-susana-c   s6  1.06                     # "Pérez dejó doscientos." (a: sin "Pérez"; b: "dijo")
+v 07-fabian-a   f7  1.0                      # "¿Y qué comió?" (vuelve en r1)
 v 08-susana-a   s8  1.0                      # "Entrecot."
 v 09-graciela-a g9  1.06                     # "¿Falta mucho?" (P3 y Q4, el mismo audio)
 v 10-fabian-a   f10 1.0                      # "Casi dos mil."
 v 11-raul-b     r11 1.0                      # "¿Y la provoleta?"
 v 12-susana-b   s12 1.1                     # "Pensamos que invitaba la casa."
 v 13-raul-b     r13 1.0                      # "Ahora sí."
-v 14-perez-b    p14 1.06 0.714:0.869:0.1                     # "Perdón… ¿sobró vuelto?"
+v 14-perez-b    p14 1.06 0.04:0.27:0.01 0.714:0.869:0.34                     # "Perdón… ¿sobró vuelto?"
 v 15-narrador-a narrador 1.0                 # "Una cuenta que se divide sola más tarde."
-v 16-fabian-b   f16 1.04                     # "Cada uno marca lo suyo."
+v 16-fabian-b   f16 1.1                     # "Cada uno marca lo suyo."
 v 17-walter-b   w17 1.1                     # "El vino… lo probé."
 v 18-fabian-a   f18 1.0                      # "Pérez."
 v 19-fabian-b   f19 1.08                     # "¿Y esos tenedores?"
-v 20-fabian-a   f20 1.0                      # "Nada. Pasen."
+v 20-fabian-a   f20 1.0 0.41:0.45:0.22                      # "Nada. Pasen."
 v 21-graciela-a g21 1.0                      # "Una provoleta."
 v 22-graciela-a g22 1.08 0.447:1.08:0.36     # "Yo. Recién."
 v 23-fabian-a   f23 1.0                      # "Gracias."
@@ -46,4 +47,5 @@ const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8")
 esc("partes/tmp/pal-24-raul-a.json","assets/voice/palabras-r24.json",1.24,[[0.556,0.82,0.1],[1.466,1.634,0.08]]);
 esc("partes/tmp/pal-15-narrador-a.json","assets/voice/palabras-nar.json",1.0);
 '
+ffmpeg -loglevel error -y -i assets/voice/s12.wav -af "areverse,afade=t=in:d=0.08,areverse" partes/tmp/s12f.wav && mv partes/tmp/s12f.wav assets/voice/s12.wav   # el final no corta seco
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

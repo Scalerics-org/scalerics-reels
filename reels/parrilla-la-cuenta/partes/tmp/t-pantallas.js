@@ -50,7 +50,7 @@ function crearInserto(nombre, IW, IH, cx, cy, piel, manga, oscuro = false) {
   L.sort((a, b) => a.getWorldPosition(_m).z - b.getWorldPosition(new THREE.Vector3()).z).forEach((o) => (o.userData.orden = n++));
   pegarACamara(I.g, camera, 10); I.g.visible = false; INSERTOS[nombre] = I; return I;
 }
-crearInserto("carolina", 830, 1290, 540, 1094, ELENCO.carolina.piel, C.gd);
+crearInserto("carolina", 830, 1290, 540, 950, ELENCO.carolina.piel, C.gd);
 crearInserto("falta", 830, 1090, 540, 850, ELENCO.fabian.piel, 0xf7f7f2);
 crearInserto("entre6", 830, 1090, 540, 880, ELENCO.fabian.piel, 0xf7f7f2);
 crearInserto("pagado", 830, 1040, 540, 880, ELENCO.fabian.piel, 0xf7f7f2);
@@ -64,14 +64,14 @@ const anillo = (x, cx, cy, t, t0) => { const u = sg(t, t0 - 0.06, t0 + 0.34); if
 // Q1i · el celular de Carolina: toca lo suyo y la parte se suma sola
 function dibCarolina(x, W, H, t) {
   x.fillStyle = CR_; x.fillRect(0, 0, W, H); cab8(x, W, "Parrilla Raúl", "Mesa 8 · $ 9.000");
-  const F_ = [["Ensalada", "$ 480", T.tic1, 480], ["Agua", "$ 150", T.tic2, 150], ["Flan", "$ 280", T.tic3, 280], ["Provoleta", "$ 450", 999, 0]];
+  const F_ = [["Ensalada", "$ 480", T.tic1, 480], ["Agua", "$ 150", T.tic2, 150], ["Flan", "$ 280", T.tic3, 280], ["Provoleta", "$ 450", 999, 0], ["Asado", "$ 800", 999, 0]];
   let suma = 0;
   F_.forEach(([a, p, ti, v], i) => {
-    const y = 262 + i * 166, on = t >= ti; if (on) suma += v;
-    x.fillStyle = on ? "#dcf6cc" : "#ffffff"; x.strokeStyle = on ? GD_ : "#b4b2a3"; x.lineWidth = 6; x.beginPath(); x.roundRect(24, y, W - 48, 148, 30); x.fill(); x.stroke();
-    const s = on ? 0.8 + 0.2 * bk(sg(t, ti, ti + 0.16)) : 1; x.save(); x.translate(96, y + 74); x.scale(s, s);
+    const y = 256 + i * 142, on = t >= ti; if (on) suma += v;
+    x.fillStyle = on ? "#dcf6cc" : "#ffffff"; x.strokeStyle = on ? GD_ : "#b4b2a3"; x.lineWidth = 6; x.beginPath(); x.roundRect(24, y, W - 48, 128, 28); x.fill(); x.stroke();
+    const s = on ? 0.8 + 0.2 * bk(sg(t, ti, ti + 0.16)) : 1; x.save(); x.translate(96, y + 64); x.scale(s, s);
     if (on) { x.fillStyle = G_; rr(x, -42, -42, 84, 84, 20); tilde(x, 2, 4, 58, "#0b1220", 14); } else { x.fillStyle = "#ffffff"; x.strokeStyle = "#5d6b80"; x.lineWidth = 8; x.beginPath(); x.roundRect(-40, -40, 80, 80, 20); x.fill(); x.stroke(); }
-    x.restore(); x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = NV; x.font = F(900, 70); x.fillText(a, 168, y + 78); x.textAlign = "right"; x.font = F(800, 64); x.fillText(p, W - 54, y + 78); x.textAlign = "left"; anillo(x, 96, y + 74, t, ti);
+    x.restore(); x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = NV; x.font = F(900, 70); x.fillText(a, 168, y + 68); x.textAlign = "right"; x.font = F(800, 64); x.fillText(p, W - 54, y + 68); x.textAlign = "left"; anillo(x, 96, y + 64, t, ti);
   });
   x.fillStyle = suma ? G_ : "#d3d1c4"; rr(x, 24, 948, W - 48, 310, 44); x.fillStyle = NV; x.font = F(800, 62); x.textAlign = "center"; x.fillText("Tu parte:", W / 2, 1014); x.font = F(900, 180); x.fillText(`$ ${suma}`, W / 2, 1148); x.textAlign = "left";
 }
@@ -81,7 +81,7 @@ function dibFalta(x, W, H, t) {
   x.fillStyle = NV; x.font = F(800, 58); x.fillText("Marcado:", 44, 296); x.font = F(900, 112); x.fillText("$ 8.550", 40, 392); const w = x.measureText("$ 8.550").width; x.font = F(800, 56); x.fillStyle = GR_; x.fillText("de $ 9.000", 62 + w, 408);
   x.fillStyle = "#c9c6b6"; rr(x, 44, 474, W - 88, 44, 22); x.fillStyle = G_; rr(x, 44, 474, (W - 88) * 0.95 * eo(sg(t, T.q3 - 0.1, T.q3 + 0.2)), 44, 22);
   const u = sg(t, T.falta, T.falta + 0.2); if (u <= 0) return; const s = 0.86 + 0.14 * bk(u); x.save(); x.translate(W / 2, 800); x.scale(s, s); x.translate(-W / 2, -800);
-  x.fillStyle = "#c7655b"; rr(x, 24, 566, W - 48, 480, 46); x.fillStyle = "#ffffff"; x.font = F(800, 74); x.fillText("Falta marcar:", 74, 654); x.font = F(900, 142); x.fillText("Provoleta", 68, 792); x.font = F(900, 142); x.fillText("$ 450", 68, 946); x.restore();
+  x.fillStyle = "#c7655b"; rr(x, 24, 566, W - 48, 480, 46); x.fillStyle = "#ffffff"; x.font = F(800, 74); x.fillText("Falta marcar:", 74, 654); x.font = F(900, 130); x.fillText("Provoleta", 70, 792); x.font = F(900, 150); x.fillText("$ 450", 68, 946); x.restore();
 }
 // Q3v · la provoleta entre los seis: Pérez ya está; los cinco entran de a uno
 function dibEntre6(x, W, H, t) {

@@ -4,12 +4,13 @@
 // =====================================================================================================
 const TD = 0.74, TH = 0.74, TZ0 = -0.1, TZ1 = 2.5, SX = 0.64, FZ = [0.35, 1.2, 2.05];
 const ASI = {
-  walter: { x: -SX + 0.02, z: FZ[0], g: Math.PI / 2 }, perez: { x: -SX, z: FZ[1], g: Math.PI / 2 },
+  walter: { x: -SX + 0.02, z: FZ[0] - 0.12, g: Math.PI / 2 }, perez: { x: -SX - 0.08, z: FZ[1] + 0.12, g: Math.PI / 2 },
   carolina: { x: SX - 0.06, z: FZ[0] - 0.05, g: -Math.PI / 2 }, susana: { x: SX, z: FZ[1], g: -Math.PI / 2 }, leandro: { x: SX + 0.08, z: FZ[2] + 0.06, g: -Math.PI / 2 },
   jimena: { x: 0, z: TZ0 - 0.27, g: 0 },
 };
 const mantel8T = mantelT.clone(); mantel8T.needsUpdate = true; mantel8T.repeat.set(1.5, 4.4);
 const MANTEL8 = new THREE.MeshStandardMaterial({ map: mantel8T, roughness: 0.9 });
+const FALDA = mat(0x101a30, 0.9);   // la caída lisa: la trama fina titilaba
 const MESA8 = new THREE.Group(); scene.add(MESA8);
 const SILLAS8 = {};
 {
@@ -17,7 +18,7 @@ const SILLAS8 = {};
   g.add(caja(TD, 0.045, L, MADERA, 0, TH - 0.022, zc, 0.01));
   for (const sx of [-1, 1]) for (const sz of [-1, 0, 1]) g.add(caja(0.06, TH - 0.04, 0.06, MADERA, sx * (TD / 2 - 0.08), (TH - 0.04) / 2, zc + sz * (L / 2 - 0.08), 0.008));
   const tapa = mesh(new THREE.BoxGeometry(TD + 0.03, 0.012, L + 0.03), MANTEL8, 0, TH + 0.006, zc); g.add(tapa);
-  for (const s of [-1, 1]) { g.add(caja(0.008, 0.17, L + 0.03, MANTEL8, s * (TD / 2 + 0.015), TH - 0.08, zc, 0.003)); g.add(caja(TD + 0.03, 0.17, 0.008, MANTEL8, 0, TH - 0.08, s > 0 ? TZ1 + 0.015 : TZ0 - 0.015, 0.003)); }
+  for (const s of [-1, 1]) { g.add(caja(0.008, 0.17, L + 0.03, FALDA, s * (TD / 2 + 0.015), TH - 0.08, zc, 0.003)); g.add(caja(TD + 0.03, 0.17, 0.008, FALDA, 0, TH - 0.08, s > 0 ? TZ1 + 0.015 : TZ0 - 0.015, 0.003)); }
   sombras(g); fusionar(g);
   for (const [k, a] of Object.entries(ASI)) { const s = crearSilla(); s.position.set(a.x + (k === "jimena" ? 0 : Math.sign(a.x) * 0.02), 0, a.z - (k === "jimena" ? 0.02 : 0)); s.rotation.y = a.g; sombras(s); fusionar(s); MESA8.add(s); SILLAS8[k] = s; }
 }
@@ -73,6 +74,7 @@ const PROVO = crearProvoletera(); MESA8.add(PROVO); PROVO.position.set(0, TY, 1.
 const TENS = [["jimena", 0], ["walter", 0.95], ["carolina", -0.85], ["susana", -1.6], ["leandro", -2.4]].map(([k, a]) => { // a: de dónde viene el mango (0 = la cabecera del fondo)
   const t = crearTenedorG(), d = V3(-Math.sin(a), 0, -Math.cos(a)); t.position.set(d.x * 0.095, TY + 0.052, 1.02 + d.z * 0.095); t.rotation.order = "YXZ"; t.rotation.y = Math.atan2(d.x, d.z); t.rotation.x = -0.13; MESA8.add(t); return t;
 });
+const PROV_PORT = new THREE.Group(); scene.add(PROV_PORT); { const p = crearProvoletera(); p.rotation.y = Math.PI / 2; PROV_PORT.add(p); TENS.forEach((t) => { const c = t.clone(); c.position.sub(V3(0, TY, 1.02)); PROV_PORT.add(c); }); PROV_PORT.visible = false; }   // la de la portada, en la mano de Raúl
 const USADA = new THREE.Group(); MESA8.add(USADA);   // lo que comieron (P1-P5, Q1-Q4)
 let BOTE8;
 {
@@ -80,6 +82,7 @@ let BOTE8;
   pl("walter", -0.21, 0.2, 0.4); pl("leandro", 0.21, 2.12, 2.0); pl("carolina", 0.21, 0.34, 1.0, "hoja"); pl("susana", 0.21, 1.42, -1.6); pl("jimena", 0.0, 0.08, 0.0);
   for (const [x, z] of [[0.0, 1.78]]) { const b = BOTE8 = crearBotella(mat(0x2a1a22, 0.2)); b.scale.setScalar(K * 0.95); b.position.set(x, TY, z); USADA.add(b); }
   for (const [x, z, a] of [[-0.3, 0.62, 0.5], [0.31, 1.1, 0.4], [0.17, -0.02, 0.6], [0.31, 0.06, 0.5]]) { const v = crearVaso(a); v.scale.setScalar(1.35); v.position.set(x, TY, z); USADA.add(v); }
+  { const b = crearBotella(mat(0x2a1a22, 0.2)); b.scale.setScalar(K * 0.95); b.position.set(0.02, TY, 0.36); USADA.add(b); }   // la segunda botella de la cuenta
   sombras(USADA); USADA.traverse((o) => { if (o.isMesh && o.material.transparent) o.castShadow = false; });
 }
 const SIFON8 = crearSifon(); SIFON8.scale.setScalar(1.55); SIFON8.position.set(-0.05, TY, 0.62); sombras(SIFON8); MESA8.add(SIFON8);
@@ -117,8 +120,8 @@ const ticketT = lienzo(320, 1400, (x, w, h) => {
 const TICKET = new THREE.Group(); scene.add(TICKET);   // cuelga del origen hacia abajo
 { const L = 0.6, geo = new THREE.PlaneGeometry(0.15, L, 1, 26); geo.translate(0, -L / 2, 0); const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const v = -p.getY(i) / L; p.setZ(i, 0.05 * Math.sin(v * 3.0) + 0.07 * Math.pow(Math.max(0, v - 0.78) / 0.22, 2)); } geo.computeVertexNormals();
   const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: ticketT, roughness: 0.9, side: THREE.DoubleSide })); m.castShadow = true; m.position.y = 0.05; TICKET.add(m); }
-const calcT = lienzo(300, 440, (x, w, h) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, h); x.fillStyle = "#e6ecd2"; rr(x, 24, 26, w - 48, 104, 12); x.fillStyle = "#0b1220"; x.font = F(900, 76); x.textAlign = "right"; x.textBaseline = "middle"; x.fillText("9000", w - 40, 82); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = i === 3 ? "#5ce611" : "#efeee5"; rr(x, 26 + i * 64, 156 + j * 68, 54, 54, 12); } });
-const CALC = new THREE.Group(); scene.add(CALC); CALC.add(caja(0.155, 0.225, 0.022, M.navy3, 0, 0, 0, 0.016)); CALC.add(plano(0.145, 0.213, calcT, 0, 0, 0.0125, true)); sombras(CALC);
+const calcTx = (num) => lienzo(300, 440, (x, w, h) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, h); x.fillStyle = "#e6ecd2"; rr(x, 24, 26, w - 48, 104, 12); x.fillStyle = "#0b1220"; x.font = F(900, 76); x.textAlign = "right"; x.textBaseline = "middle"; x.fillText(num, w - 40, 82); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = i === 3 ? "#5ce611" : "#efeee5"; rr(x, 26 + i * 64, 156 + j * 68, 54, 54, 12); } });
+const CALC = new THREE.Group(); scene.add(CALC); CALC.add(caja(0.155, 0.225, 0.022, M.navy3, 0, 0, 0, 0.016)); const CALC_A = calcTx("9000"), CALC_B = calcTx("1950"), CALC_P = plano(0.145, 0.213, CALC_A, 0, 0, 0.0125, true); CALC.add(CALC_P); sombras(CALC);
 const LIBRETITA = new THREE.Group(); scene.add(LIBRETITA); LIBRETITA.add(caja(0.12, 0.17, 0.016, M.navy3, 0, 0, 0, 0.008)); LIBRETITA.add(caja(0.108, 0.155, 0.004, M.blanco, 0, 0, 0.009, 0.004)); sombras(LIBRETITA);
 const pantMini = (verde) => lienzo(200, 400, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 84); x.fillStyle = "#5ce611"; x.fillRect(0, 84, w, 8); x.fillStyle = "#efeee5"; x.font = F(900, 40); x.textBaseline = "middle"; x.fillText("Mesa 8", 16, 44); for (let i = 0; i < 3; i++) { x.fillStyle = "#ffffff"; rr(x, 12, 108 + i * 62, w - 24, 52, 10); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(w - 40, 134 + i * 62, 16, 0, 7); x.fill(); x.fillStyle = "#b4b2a3"; rr(x, 26, 126 + i * 62, 90, 14, 7); } x.fillStyle = verde ? "#5ce611" : "#16243d"; rr(x, 12, 310, w - 24, 72, 18); });
 const CELS = ["walter", "fabian", "perez", "carolina", "leandro", "susana", "jimena"].map((k) => { const c = crearCelular(pantMini(k === "perez"), k === "walter" ? 0x3b2a20 : k === "carolina" ? 0xc7655b : C.navy3, 0.08, 0.162); c.scale.setScalar(1.35); scene.add(c); return [k, c]; });

@@ -34,11 +34,11 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 // =====================================================================================================
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
 const PJ = {
-  raul: mkP(ELENCO.raul), fabian: mkP(ELENCO.fabian), leandro: mkP(ELENCO.leandro), walter: mkP({ ...ELENCO.walter, corbata: null }), susana: mkP(ELENCO.susana),
-  carolina: mkP({ ...ELENCO.carolina, camisa: C.gd, cuello: C.cr }), jimena: mkP({ ...ELENCO.jimena, camisa: 0x8fa9bb }), perez: mkP(ELENCO.perez), graciela: mkP({ ...ELENCO.clienta, sinPatillas: true, puenteChico: true }), hector: mkP({ ...ELENCO.hector, sinPatillas: true }),
-  e1: mkP({ ...ELENCO.empleado, nombre: "Jorge", piel: PIEL.clara, pelo: 0x6a4630, camisa: 0x4a5a40, cuello: 0x4a5a40, mangas: "largas", pantalon: 0x40444c, alto: 1.0 }),
-  e2: mkP({ ...ELENCO.mariana, nombre: "Mariana", camisa: 0x6b7a8f, lentes: null }),
-  e3: mkP({ ...ELENCO.empleado, nombre: "Luis", piel: PIEL.morena, pelo: 0x2a2220, bigote: 0x2a2220, camisa: C.navy3, cuello: C.navy3, mangas: "largas", pantalon: C.navy2, panza: 1.1, alto: 1.02 }),
+  raul: mkP(ELENCO.raul), fabian: mkP({ ...ELENCO.fabian, chaleco: { color: C.navy2, botones: C.cr, limpio: true } }), leandro: mkP(ELENCO.leandro), walter: mkP({ ...ELENCO.walter, corbata: null, camisa: C.navy3, cuello: C.cr, campera: null }), susana: mkP(ELENCO.susana),
+  carolina: mkP({ ...ELENCO.carolina, camisa: C.gd, cuello: C.cr }), jimena: mkP({ ...ELENCO.jimena, camisa: 0x8fa9bb }), perez: mkP(ELENCO.perez), graciela: mkP({ ...ELENCO.clienta, sinPatillas: true, puenteChico: true }), hector: mkP({ ...ELENCO.hector, sinPatillas: true, chaleco: { color: 0xd9a441, botones: C.navy3, limpio: true } }),
+  e1: mkP({ ...ELENCO.empleado, nombre: "Jorge", piel: PIEL.clara, pelo: 0x6a4630, camisa: 0x4a5a40, cuello: 0x4a5a40, mangas: "largas", pantalon: 0x40444c, alto: 1.12 }),
+  e2: mkP({ ...ELENCO.mariana, nombre: "Mariana", camisa: 0x6b7a8f, lentes: null, alto: 1.1 }),
+  e3: mkP({ ...ELENCO.empleado, nombre: "Luis", piel: PIEL.morena, pelo: 0x2a2220, bigote: 0x2a2220, camisa: C.navy3, cuello: C.navy3, mangas: "largas", pantalon: C.navy2, panza: 1.1, alto: 1.12 }),
 };
 const { raul, fabian, leandro, walter, susana, carolina, jimena, perez, graciela, hector } = PJ;
 susana.ponerCampera(false);
@@ -62,17 +62,13 @@ const PINZA = new THREE.Group();
   for (const s of [-1, 1]) { const b = caja(0.026, 0.3, 0.012, acero, s * 0.02, 0.21, 0, 0.004); b.rotation.z = -s * 0.06; PINZA.add(b); const p = caja(0.03, 0.035, 0.008, acero, s * 0.03, 0.36, 0, 0.003); PINZA.add(p); }
   sombras(PINZA); scene.add(PINZA);
 }
-{ // el trapo crema al hombro de Fabián
-  const tr = mat(C.cr, 0.95), g = new THREE.Group(); g.position.set(-0.17, 0.45, 0); fabian.cuerpo.add(g);
-  g.add(caja(0.12, 0.022, 0.2, tr, 0, 0.0, 0, 0.008)); const f = caja(0.11, 0.2, 0.018, tr, -0.012, -0.1, 0.16, 0.006); f.rotation.x = -0.25; g.add(f); const b = caja(0.11, 0.24, 0.018, tr, -0.012, -0.12, -0.15, 0.006); b.rotation.x = 0.2; g.add(b); sombras(g);
-}
 const PALMA_G = crearManoAbierta(ELENCO.clienta.piel); scene.add(PALMA_G);      // la mano levantada de Graciela
 const PALMA_F = crearManoAbierta(ELENCO.fabian.piel, true); scene.add(PALMA_F);  // Fabián señala / invita a pasar
 const PALMA_P = crearManoAbierta(ELENCO.perez.piel, true); scene.add(PALMA_P);   // el saludo de Pérez
 // ================= DÓNDE ESTÁ CADA UNO =================
 const FAB_1 = { x: -0.98, z: 2.12 };                 // la punta de la mesa, a la izquierda
 const RAUL_4 = { x: -0.92, z: 2.1 };                 // el mismo lugar, Raúl con la pinza
-const FILA = { graciela: [1.2, -1.6], hector: [2.12, -1.66], e1: [0.78, -2.4], e2: [1.66, -2.45], e3: [2.56, -2.42] };
+const FILA = { graciela: [1.22, -1.45], hector: [2.0, -1.5], e1: [0.8, -2.2], e2: [1.66, -2.3], e3: [2.66, -2.05] };
 const FAB_3 = { x: 0.6, z: -0.9 };
 const PER_5 = { x: 1.5, z: -2.98 };                  // asomado a la puerta
 const PER_2 = { x: -1.05, z: 1.75 };                 // Q2, al lado de su silla
@@ -89,6 +85,7 @@ GL.c3 = crearGlobo(["Yo comí", "[ensalada.]"], 84);
 GL.w4 = crearGlobo(["Yo no tomé", "[vino.]"], 90);
 GL.f5 = crearGlobo(["¿Quién pidió", "[la provoleta?]"], 84);
 GL.s6 = crearGlobo(["Pérez dejó", "[doscientos.]"], 86);
+GL.f7 = crearGlobo(["¿Y qué", "[comió?]"], 92);
 GL.s8 = crearGlobo(["[Entrecot.]"], 96);
 GL.g9 = crearGlobo(["¿Falta [mucho?]"], 84);
 GL.f10 = crearGlobo(["[Casi] dos mil."], 88);
@@ -105,35 +102,37 @@ GL.g21 = crearGlobo(["Una [provoleta.]"], 84);
 G2("g22", ["Yo.", "[Recién.]"], 104, [1]);
 GL.f23 = crearGlobo(["[Gracias.]"], 104);
 const ROT_ = {
-  cuenta: crearRotulo([["La cuenta:", null, 62], ["$ 9.000", null, 120]], 62),
-  faltan: crearRotulo([["Faltan", null, 62], ["$ 1.950", ROJO, 156]], 62),
-  fila: crearRotulo([["Los 5 que esperaban", null, 58], ["la mesa:", null, 58], ["$ 7.500", ROJO, 156]], 58),
+  faltan: crearRotulo([["La cuenta: $ 9.000", null, 62], ["Faltan $ 1.950", ROJO, 108]], 62),
+  fila: crearRotulo([["Se fueron los 5", null, 64], ["que esperaban", null, 64], ["$ 7.500", ROJO, 156]], 58),
+  codigo: crearRotulo([["Con el código", null, 64], ["de la mesa", VERDE, 86]], 60),
   vino: crearRotulo([["Leandro, Susana, Walter", null, 50], ["Vino: $ 600 cada uno", VERDE, 68]], 50),
-  mozo: crearRotulo([["El mozo ve qué falta", null, 58], ["antes de que se levanten", VERDE, 58]], 58),
-  q4: crearRotulo([["De pedir la cuenta a pagada:", null, 50], ["6 minutos", VERDE, 120]], 50),
+  mozo: crearRotulo([["El mozo ve", null, 60], ["qué falta", VERDE, 84]], 58),
+  q4: crearRotulo([["De pedir la cuenta a pagada:", null, 48], ["6 minutos", VERDE, 92]], 50),
 };
 const TJ_PEREZ = crearTarjeta(900, 290, (x, w, h) => { avatar(x, { fondo: AV.P[0], tinta: "#ffffff", ini: "P" }, 140, h / 2, 92); x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = NV; x.font = F(800, 66); x.fillText("Pérez marcó:", 268, 92); x.font = F(900, 86); x.fillText("Provoleta", 266, 194); x.fillStyle = G_; x.beginPath(); x.arc(w - 74, 192, 44, 0, 7); x.fill(); tilde(x, w - 72, 195, 46, "#0b1220", 12); });
-const TJ_PAGO = crearTarjeta(860, 430, (x, w, h) => { x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = NV; x.font = F(800, 66); x.fillText("Entrecot y agua", w / 2, 74); x.font = F(900, 128); x.fillText("$ 1.100", w / 2, 190); x.fillStyle = G_; rr(x, 90, 284, w - 180, 116, 58); x.fillStyle = NV; x.font = F(900, 76); x.fillText("Pagado", w / 2 - 50, 344); tilde(x, w / 2 + 162, 344, 60, "#0b1220", 16); });
+const TJ_PAGO = crearTarjeta(860, 430, (x, w, h) => { x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = NV; x.font = F(800, 66); x.fillText("Entrecot y agua", w / 2, 74); x.font = F(900, 128); x.fillText("$ 1.100", w / 2, 190); x.fillStyle = G_; rr(x, 90, 284, w - 180, 116, 58); x.fillStyle = NV; x.font = F(900, 76); x.fillText("Marcado", w / 2 - 50, 344); tilde(x, w / 2 + 182, 344, 60, "#0b1220", 16); });
 const GUIAS = [crearGuia(), crearGuia()];
 // ================= CÁMARA =================
 let planoActual = "P1";
 const CAM_0 = [-0.12, 3.35, 5.6, -0.12, 1.5, 1.2, 55];              // el cuadro 0 (y Q1, Q5): los seis
 const CAM_F = [-0.24, 1.66, -0.5, -0.98, 1.56, 2.12, 40];               // Fabián de frente, desde la mesa
-const CAM_M = [-0.06, 3.1, 4.6, 0.19, 1.2, 0.9, 51];               // la mesa de frente (los cinco y la silla vacía)
+const CAM_M = [-0.02, 3.2, 4.75, 0.06, 1.18, 0.95, 55];               // la mesa de frente (los cinco y la silla vacía)
 const CAM_W = [0.72, 1.62, 1.95, -0.56, 1.34, 0.36, 44];               // Walter
 const CAM_I = [0.02, 2.12, 1.14, 0.02, 0.76, 1.02, 40];                  // el cenital de la provoletera
 const CAM_S = [-1.02, 1.95, 2.55, 0.28, 1.2, 1.2, 54];                // Susana, la silla vacía y el billete
 const CAM_D = [0.05, 1.8, -1.8, -0.1, 1.3, 1.8, 58];               // Fabián y Susana
-const CAM_3 = [1.4, 2.35, 2.45, 1.4, 1.12, -2.0, 61];                 // la puerta y la fila
+const CAM_3 = [1.46, 2.7, 2.3, 1.52, 1.12, -1.9, 59];                 // la puerta y la fila
 const CAM_3F = [0.95, 1.7, 1.45, 0.55, 1.12, -0.95, 50];               // Fabián haciendo la cuenta
 const CAM_3S = [1.55, 1.8, 1.4, 1.6, 1.15, -2.6, 46];                  // la fila que sale
 const CAM_4 = [0.5, 2.3, -0.65, -0.62, 1.24, 1.8, 52];                 // Raúl y la provoletera
 const CAM_4S = [-1.05, 1.66, 2.65, 0.6, 1.34, 1.2, 40];                  // Susana
 const CAM_4R = [-0.35, 1.66, -0.3, -0.92, 1.56, 2.1, 38];                // Raúl, primer plano
 const CAM_5 = [1.2, 1.6, -0.4, 1.54, 1.5, -2.98, 44];                  // Pérez en la puerta
-const CAM_2 = [-0.6, 1.62, 4.2, -0.98, 1.24, 1.75, 48];                 // Pérez paga
-const CAM_5G = [-0.75, 1.6, 3.4, 0.6, 1.42, 2.05, 44];                  // Graciela con la mano levantada
-const CAM_C = [-1.18, 1.5, 1.45, -1.16, 0.98, -1.12, 46];                // el cierre
+const CAM_2 = [0.62, 1.62, 2.95, -0.76, 1.2, 1.32, 46];                 // Pérez paga
+const CAM_5G = [-0.75, 1.6, 3.4, 0.48, 1.42, 2.05, 46];                  // Graciela con la mano levantada
+const CAM_C = [-1.18, 1.5, 1.45, -1.13, 0.93, -1.12, 47];                // el cierre
+const CAM_1C = [0.4, 1.7, -0.15, -0.57, 1.36, 2.05, 50];
+const CAM_3P = [0.62, 2.1, -0.55, -0.62, 1.2, 1.8, 52];
 const PLANOS = [
   // ---- parte 1 ----
   ["P1", 0, [[0, ...CAM_0], [T.p1f, ...push(CAM_0, 0.06)]]],
@@ -144,8 +143,9 @@ const PLANOS = [
   ["P2i", T.p2i, [[T.p2i, ...CAM_I], [T.p2t, ...push(CAM_I, 0.07)]]],
   ["P2t", T.p2t, [[T.p2t, ...push(CAM_M, 0.05)], [T.p2s, ...push(CAM_M, 0.08)]]],
   ["P2s", T.p2s, [[T.p2s, ...CAM_S], [T.p2d, ...push(CAM_S, 0.05)]]],
-  ["P2d", T.p2d, [[T.p2d, ...CAM_D], [T.p3, ...push(CAM_D, 0.04)]]],
-  ["P3", T.p3, [[T.p3, ...CAM_3], [T.p3f, ...push(CAM_3, 0.04)]]],
+  ["P2d", T.p2d, [[T.p2d, ...CAM_F], [T.p2e, ...push(CAM_F, 0.05)]]],
+  ["P2e", T.p2e, [[T.p2e, ...CAM_4S], [T.p3, ...push(CAM_4S, 0.05)]]],
+  ["P3", T.p3, [[T.p3, 1.46, 2.7, 2.2, 1.52, 1.16, -1.9, 59], [T.p3f, 1.46, 2.65, 2.08, 1.52, 1.16, -1.9, 59]]],
   ["P3f", T.p3f, [[T.p3f, ...CAM_3F], [T.p3s, ...push(CAM_3F, 0.07)]]],
   ["P3s", T.p3s, [[T.p3s, ...CAM_3S], [T.p4, ...push(CAM_3S, 0.05)]]],
   ["P4", T.p4, [[T.p4, ...CAM_4], [T.p4s, ...push(CAM_4, 0.05)]]],
@@ -154,7 +154,8 @@ const PLANOS = [
   ["P5", T.p5, [[T.p5, ...CAM_5], [T.p5f, ...push(CAM_5, 0.05)]]],
   ["P5f", T.p5f, [[T.p5f, ...push(CAM_F, 0.05)], [P1, ...push(CAM_F, 0.13)]]],
   // ---- parte 2 ----
-  ["Q1", T.q1, [[T.q1, ...push(CAM_0, 0.05)], [T.q1i, ...push(CAM_0, 0.1)]]],
+  ["Q1", T.q1, [[T.q1, ...CAM_M], [T.q1c, ...push(CAM_M, 0.04)]]],
+  ["Q1c", T.q1c, [[T.q1c, ...CAM_1C], [T.q1i, ...push(CAM_1C, 0.06)]]],
   ["Q1i", T.q1i, "carolina"],
   ["Q1w", T.q1w, [[T.q1w, ...CAM_W], [T.q2, ...push(CAM_W, 0.05)]]],
   ["Q2", T.q2, [[T.q2, ...CAM_2], [T.q3, ...push(CAM_2, 0.05)]]],
@@ -162,14 +163,15 @@ const PLANOS = [
   ["Q3f", T.q3f, [[T.q3f, ...CAM_F], [T.q3t, ...push(CAM_F, 0.05)]]],
   ["Q3t", T.q3t, [[T.q3t, ...push(CAM_M, 0.05)], [T.q3p, ...push(CAM_M, 0.1)]]],
   ["Q3p", T.q3p, [[T.q3p, ...push(CAM_F, 0.05)], [T.q3c, ...push(CAM_F, 0.08)]]],
-  ["Q3c", T.q3c, [[T.q3c, ...CAM_I], [T.q3v, ...push(CAM_I, 0.05)]]],
+  ["Q3c", T.q3c, [[T.q3c, ...CAM_3P], [T.q3v, ...push(CAM_3P, 0.06)]]],
   ["Q3v", T.q3v, "entre6"],
   ["Q4", T.q4, "pagado"],
   ["Q4d", T.q4d, [[T.q4d, ...CAM_3], [T.q5, ...push(CAM_3, 0.05)]]],
-  ["Q5", T.q5, [[T.q5, ...push(CAM_0, 0.03)], [T.q5g, ...push(CAM_0, 0.09)]]],
+  ["Q5", T.q5, [[T.q5, ...push(CAM_0, 0.03)], [T.q5f, ...push(CAM_0, 0.06)]]],
+  ["Q5f", T.q5f, [[T.q5f, ...CAM_F], [T.q5g, ...push(CAM_F, 0.05)]]],
   ["Q5g", T.q5g, [[T.q5g, ...CAM_5G], [T.q5x, ...push(CAM_5G, 0.06)]]],
   ["Q5x", T.q5x, [[T.q5x, ...push(CAM_F, 0.04)], [T.c, ...push(CAM_F, 0.1)]]],
-  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.06)]]],
+  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.025)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
 function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1][1] <= t) pi++; return PLANOS[pi]; }

@@ -59,6 +59,10 @@ fuentes sostienen que los precios son creíbles y que el producto es realizable.
   documentado de pago por ítem con código en un restaurante uruguayo: no decir que "ya se usa acá" ni que somos los primeros.
 - La vista del mozo con "Falta marcar" y el ítem no la encontré descrita así en ninguno: es función a medida nuestra.
 
+- **Precisiones (revisión r1):** la guía de Fleksa no describe compartir un ítem entre varios y libera el bloqueo a los ~30 s si nadie paga; repartir la
+  provoleta o el vino se apoya solo en Karma (página con error 500): es función a medida nuestra. Grupo Dicas da provoleta $ 200 a 400 en el local que la
+  nombra; $ 500 es el tope general de entradas.
+
 ## Lo que se dice y lo que no se promete
 Cada comensal abre la cuenta de la mesa con el código, marca lo suyo, lo compartido se reparte entre los que lo marcaron, y paga su parte; el mozo ve qué
 falta. **La cuenta no adivina quién comió qué:** alguien tiene que marcarlo ("se divide sola" es el chiste del cartel).

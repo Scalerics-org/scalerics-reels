@@ -1,7 +1,7 @@
 {
- "t": 1.9,
+ "t": 50.5,
  "chica": "Sábado, 22:40.",
- "grande": "¿La dividimos?",
+ "grande": "¿Y la provoleta?",
  "sello": "PARRILLAS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
@@ -9,7 +9,7 @@
  "foco": "30%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
- "fondo_limpio": "portada-src/fondo-limpio-1.9.png",
+ "fondo_limpio": "portada-src/fondo-limpio-50.5.png",
  "interlineado": 1.05,
  "separacion": 12
 }
