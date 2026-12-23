@@ -61,3 +61,16 @@ máximo sin voz -32,1. En la portada la chica es "31/12, 17:50." (la larga ocupa
   corte, y las entradas y el pan dulce cuadro a cuadro). `check` 0 errores. MP4 30 fps, 52,67 s, -14,0 LUFS, pico -3,3 dBFS.
 - **Queda igual:** la franja navy de arriba en los planos hacia la puerta (P2w, Q5g); Inés cortada a la derecha en el cuadro 0 y Q5;
   el pan dulce sale de cuadro 3-4 cuadros al pasar por el costado; el cierre dura 3,5 s por la frase.
+
+## Pulido r3 (52,83 s; parte 2 + cierre 29,2 s, 55 %)
+Hasta 24,1 s los tiempos son los de r2. Panel de avisos 24,1-26,1 (2,0 s); de ahí a 41,4 todo corre 0,2-0,5 s; Q5g 41,4, cierre 49,3.
+- N1: en P4 siguen Graciela, la fila, Bruno y la puerta abierta. El bostezo (P4s) y el escondite (P4w, Q5w) son el mismo encuadre
+  girado 1,02 rad alrededor de Simón (`girar`, `SI_E` en t-cam.js): de fondo queda la pared del banco, sin puerta ni gente.
+- N2: Walter y Simón vienen por la vereda (`camino` en t-poses.js). Graciela entra igual; la fila sale de atrás de la pared.
+- Franja de arriba: `adorno()` (estante y banderines) en la pared de la puerta, la del banco y la del consultorio.
+- b1 mano de Bruno por delante del fichero · b4 lentes sin patillas · b5 zapatos y correa al agacharse · b6 el globo arranca en el
+  corte · b7 el pan dulce no sale de cuadro · b8/b9 la mano toma el cartel del borde y suelta antes · b10 tira cruzada al cuello ·
+  b11 ojos de Inés abiertos, sin párpado. "Gracias." a +0,5 dB; puerta 0,1 s antes; segundo cohete -0,4 dB.
+- La portada usa el fondo limpio de r2 (la puerta detrás); aprobada, no se rehízo.
+- `tramos.py`: los cuadros de los tramos tocados, a 15 por segundo.
+- **Verificación r3:** mp4 a 30 fps mirado cada 0,5 s, tres cuadros por corte y los tramos con movimiento casi cuadro a cuadro. `check` 0 errores, -14,0 LUFS, pico -3,5 dBFS.
