@@ -56,3 +56,8 @@ máximo sin voz -32,1. En la portada la chica es "31/12, 17:50." (la larga ocupa
   descripcion.txt y matices de fuentes.md.
 - **"Te abro ficha."**: se generó "Te abro una ficha." (15-ines-c, medida una vez): el STT oyó "abro una ficha", tampoco el "Te". Queda
   la toma a con la burbuja original.
+- **Verificación r2:** pasada completa de snapshots (0,5 s + antes/después de cada corte); después se tocaron solo la salida del pan
+  dulce (Q5g), la tablet escondida en Q5n e Inés 5 cm a la izquierda en el cierre, vistos en el mp4 (cada 0,5 s, 4 cuadros por
+  corte, y las entradas y el pan dulce cuadro a cuadro). `check` 0 errores. MP4 30 fps, 52,67 s, -14,0 LUFS, pico -3,3 dBFS.
+- **Queda igual:** la franja navy de arriba en los planos hacia la puerta (P2w, Q5g); Inés cortada a la derecha en el cuadro 0 y Q5;
+  el pan dulce sale de cuadro 3-4 cuadros al pasar por el costado; el cierre dura 3,5 s por la frase.
