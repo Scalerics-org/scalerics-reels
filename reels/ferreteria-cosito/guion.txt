@@ -1,0 +1,55 @@
+[lo que dice y muestra el reel (borrador del guionista, 23-12; segundos estimados) · sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en burbujas ("¿Tenés el cosito del coso?" / "¿Qué coso?" / "El del cosito.", la boca dormida de Gustavo escrita en la burbuja, "Ahí hago pie.", "Justo eso no se le entendió."), el flotador de pileta arriba del mostrador y la libreta de Nahuel; la solución va en la interfaz recreada (buscador por el nombre que usa la gente, ficha con foto, gaveta, stock y precio) · voces por archivo en partes/*.txt (voz y tono en la tabla de plan.md) · 49,3 s · parte 1 0-21,6 · cartel 21,6-24,1 · parte 2 24,1-46,1 · cierre 46,1-49,3 · parte 2 + cierre 51 %]
+[parte 1 · el problema · "Materiales Gustavo", sin Gustavo]
+[0-5,4 · P1 · cuadro 0: "FERRETERÍAS" gigante arriba (hasta 1,5 s) y el chip "Lunes, 9:20." · una pared entera de gavetas crema numeradas llena el fondo · Susana, en el mostrador, dibuja la pieza en el aire con las dos manos · Nahuel, el empleado nuevo, del otro lado, la mira muy atento · Susana ya está hablando]
+SUSANA: ¿Tenés el cosito del coso?
+NAHUEL: ¿Qué coso?
+[Susana, como si aclarara todo]
+SUSANA: El del cosito.
+[Nahuel gira hacia la pared: 144 gavetas · push-in corto con él de espaldas]
+NAHUEL: Le pregunto a Gustavo.
+[5,4-12 · P2 · el consultorio · chip "Gustavo, en el dentista." · Gustavo recostado en el sillón, con baberito verde y un cachete hinchado; la dentista, de barbijo, prepara el instrumental de espaldas · le vibra el celular · atiende]
+GUSTAVO: ¿Joa?
+NAHUEL (por teléfono): Jefe, Susana quiere el cosito del coso.
+[Gustavo sabe perfectamente cuál es · lo dice con todas sus ganas · burbuja: "¡El jlo-ta-jó!"]
+GUSTAVO: ¡El flotador! [con la boca dormida]
+NAHUEL (por teléfono): ¿El qué?
+[la dentista, sin levantar la vista]
+DENTISTA: El flotador.
+[Nahuel, en el mostrador, se ilumina]
+NAHUEL: ¡Ah! ¡El flotador!
+[12-16,4 · P3 · remate · la música se corta seca · Nahuel apoya en el mostrador, orgulloso, un flotador de pileta: el aro inflable, crema y verde, de 70 cm · pausa de 0,9 s · Susana mira el aro; mira a Nahuel]
+SUSANA: Es para la cisterna, m'hijo.
+[pausa corta · con cariño]
+SUSANA: Ahí hago pie.
+[16,4-21,6 · P4 · la plata y el remate del remate · chip "11:30." · inserto ≥ 60 % (2,4 s): la libreta de Nahuel, "Para preguntarle a Gustavo": "El cosito del coso" · "El caño que hace así" (con el dibujito de una S) · "Eso que gotea" · "6 de las que doblan" · "La que mezcla" · rótulo rojo apagado: "5 clientes que se fueron: $ 3.060" y después "18 mañanas así en el año: $ 55.080"]
+[Gustavo vuelve, todavía con el baberito y el cachete · estira el brazo y abre la gaveta 115, justo detrás de la cabeza de Nahuel: está llena de flotadores de cisterna · burbuja: "Ejtaba ahí."]
+GUSTAVO: Estaba ahí. [con la boca dormida]
+[toma un mate, digno · se le cae todo por la comisura, al baberito · stinger]
+NARRADOR: Un buscador de cositos más tarde.
+[cartel · 21,6-24,1 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un buscador" / "de cositos" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · el mismo mostrador, otro lunes, Gustavo otra vez en el dentista]
+[24,1-31,9 · Q1 · callback · chip "Otro lunes, 9:20." · el encuadre del cuadro 0, con una tablet en su atril · el mismo audio]
+SUSANA: ¿Tenés el cosito del coso?
+[Nahuel escribe en la tablet · inserto ≥ 60 % (2,2 s): buscador "cosito" → tres tarjetas con foto: "Flotador de cisterna" · "Cartucho de canilla 35 mm" · "Sifón de pileta" · rótulo verde "Busca por el nombre que usa la gente"]
+[gira la tablet hacia Susana]
+NAHUEL: ¿Cuál de estos cositos?
+SUSANA: ¡Ese coso!
+[inserto ≥ 60 % (2 s): la ficha: "Flotador de cisterna" · "Le dicen: cosito de la cisterna, boya" · "Gaveta 115" · "Quedan 12" · "$ 650"]
+[Nahuel abre la 115 sin mirar · el flotador de cisterna, grande, sobre el mostrador]
+NAHUEL: Gaveta ciento quince.
+[31,9-34,7 · Q2 · callback del remate · Susana señala con la cabeza el aro inflable, colgado del exhibidor]
+SUSANA: Y ese otro, para mi nieto.
+[ella con el aro al hombro y el flotador de cisterna en la mano · tablet: "Flotador de cisterna $ 650" · "Flotador de pileta $ 450" · "Total $ 1.100 ✓"]
+[34,7-46,1 · Q3 · chip "Mientras tanto…" · el consultorio · Gustavo recostado, las manos cruzadas sobre el baberito, el celular quieto en la bandeja · rótulo verde "Llamadas a Gustavo: 0"]
+DENTISTA: Qué raro. Hoy no lo llaman.
+[Gustavo levanta el pulgar · la dentista mira de reojo la canilla de la pileta, que gotea: tic, tic]
+DENTISTA: Ya que está… ¿tiene el cosito de esta canilla?
+[Gustavo agarra el celular y se lo muestra · inserto ≥ 60 % (1,8 s): el mismo buscador, "cosito de la canilla" → "Cartucho de canilla 35 mm" · "Gaveta 103" · "Quedan 8" · "$ 220"]
+DENTISTA: ¿Y me hace precio?
+[pausa de 0,7 s · Gustavo mira el techo · de golpe, mucho más dormido que antes · burbuja: "Ñaj ñoj ñajñaj."]
+GUSTAVO: [murmullo ininteligible]
+[la dentista se baja la lupa y lo mira]
+DENTISTA: Justo eso no se le entendió.
+[Gustavo guiña un ojo a cámara (0,4 s)]
+[cierre · 46,1-49,3 · Gustavo a cámara en su mostrador, sin baberito ni cachete, hablando perfecto, el flotador de cisterna en la mano y la pared de gavetas atrás · tarjeta "Comentá" / "COSITO" (en el recuadro verde) / "y te mando cómo funciona para tu ferretería" · el último 1,5 s, abajo: "Cada producto: foto, gaveta, stock y precio" / "scalerics.com" en verde]
+GUSTAVO: Comentá COSITO y te mando cómo funciona para tu ferretería.
