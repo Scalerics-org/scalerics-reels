@@ -1,0 +1,44 @@
+[lo que dice y muestra el reel · sin narrador Orus: el chiste va en burbujas ("¡Vine antes!" a las 17:50 del 31, "Vas mejorando.", "¿Quién les tiene miedo?" / "Simón."), en la ficha de cartón que ya lo sabía y en Walter escondido atrás de un perro tranquilísimo; la solución va en la interfaz recreada (los avisos que salen solos desde la ficha, el WhatsApp con el turno, el panel de diciembre) · voces por archivo en partes/*.txt · ESTIMADO 50,8 s: parte 1 0-22,2 · cartel 22,2-24,3 · parte 2 24,3-47,4 · cierre 47,4-50,8 (parte 2 + cierre = 26,5 s, 52 %)]
+[parte 1 · el problema · la recepción de "Veterinaria Inés"]
+[0-6,8 · P1 · cuadro 0: "VETERINARIAS" gigante arriba y el chip "31 de diciembre, 17:50." · Bruno con la mano en el cartel ABIERTO de la puerta, por darlo vuelta · Walter ya adentro, agitado, con Simón (enorme, sentado, tranquilísimo) · Inés del otro lado del mostrador, con la cartera al hombro · el reloj de pared marca 17:50]
+WALTER: Doctora, por los cohetes.
+INES: ¿Los de hoy?
+WALTER: Los de las doce.
+INES: Esto se prepara antes.
+[pausa de 0,5 s · Walter mira el reloj de pared: 17:50]
+WALTER: ¡Vine antes!
+[6,8-11,8 · P2 · Bruno saca del fichero la ficha de cartón de Simón · inserto: "SIMÓN · de Walter" · "Miedo a los cohetes" subrayado dos veces · "31/12 · 18:20 · cohetes" · "31/12 · 18:00 · cohetes" · y la birome agrega "31/12 · 17:50 · cohetes"]
+BRUNO: El año pasado vino a las seis.
+INES: Vas mejorando.
+[11,8-15,6 · P3 · sin voz · campanita, campanita, campanita: entran Gerardo con Coco en brazos, Graciela con Mora y, por el vidrio, la fila en la vereda · burbujas mudas "¡Los cohetes!" · contador rojo apagado "Por los cohetes, hoy: 1 → 4 → 9" · Bruno suelta el cartel: queda ABIERTO · rótulo rojo apagado: "23 fichas dicen «cohetes»" / "Consultas a tiempo: 0" / "23 × $ 1.500 = $ 34.500 que no entraron"]
+[15,6-22,2 · P4 · remate · la música se corta · afuera, UN cohete (seco, no fuerte) · Simón ni se mueve: bosteza · la correa va para abajo · Walter no está]
+INES: Walter. ¿Quién les tiene miedo?
+[pausa de 0,7 s · la cámara baja: Walter en cuclillas, abrazado a Simón, asomando medio ojo por atrás del lomo]
+WALTER: Simón.
+[Simón mira a cámara · stinger]
+NARRADOR: Un aviso a tiempo más tarde.
+[cartel · 22,2-24,3 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un aviso" / "a tiempo" / "más tarde…" (nunca "Scalerics") · toma reusada de gym-baja (Rasalgethi)]
+[parte 2 · la solución]
+[24,3-29,3 · Q1 · chip "16 de noviembre." · la recepción de día · la tablet en el atril, sola, hace ding · push-in: "Miedo a los cohetes · 23 pacientes" · las filas se tildan en cascada: "Simón · aviso enviado ✓" · "Coco ✓" · "Mora ✓" · "Lola ✓" · abajo "Sale solo, todos los años" · rótulo verde "La ficha avisa sola, semanas antes"]
+BRUNO: ¿Ahora? Estamos en noviembre.
+INES: Por eso.
+[29,3-32,9 · Q2 · sin voz · el celular de Walter a pantalla: "Veterinaria Inés · Hola, Walter. En la ficha de Simón figura miedo a los cohetes. Se prepara con tiempo. ¿Te reservo una consulta con la Dra. Inés?" · [24/11 · 10:00] [Otro día] · toca → "Reservado ✓ · Simón · 24/11 · 10:00" · rótulo verde "Reserva con un toque"]
+[32,9-36,9 · Q3 · chip "24 de noviembre, 10:00." · el consultorio · Walter entra con Simón, triunfal, el celular en alto]
+WALTER: ¡Vine antes!
+[el mismo audio de P1]
+INES: Ahora sí.
+[Inés apoya la mano en Simón, que mueve la cola · en la tablet: "Simón · Consulta hecha ✓"]
+[36,9-39,9 · Q4 · sin voz · chip "Diciembre." · la tablet a pantalla: "Consultas por cohetes" · cuatro semanas que se llenan: 23/11 6 · 30/11 6 · 7/12 5 · 14/12 4 · "Reservaron: 21 de 23" · "Para llamar: 2" · "21 × $ 1.500 = $ 31.500 ✓" · rótulo verde "Repartidas, no todas juntas"]
+[39,9-47,4 · Q5 · chip "31 de diciembre, 17:50." · EL MISMO encuadre del cuadro 0 y la recepción vacía: Inés con la cartera al hombro, Bruno con la mano en el cartel · contador verde "Por los cohetes, hoy: 9 → 0" · campanita: Walter con Simón, agitado]
+WALTER: Doctora, por los cohetes.
+[el mismo audio de P1 · Inés y Bruno se miran, congelados · pausa de 0,6 s · Walter saca de atrás un pan dulce con moño verde]
+WALTER: Gracias.
+[afuera, UN cohete · Simón ni se mueve · el pan dulce queda solo en el mostrador]
+INES: Walter. ¿Quién les tiene miedo?
+[el mismo audio de P4]
+WALTER: Simón.
+[el mismo audio de P4, desde atrás del perro · Inés, sin una palabra más, toca la tablet]
+INES: Te abro ficha.
+[inserto: "Ficha nueva · WALTER · Miedo a los cohetes ✓ · Próximo aviso: noviembre" · Bruno da vuelta el cartel: CERRADO]
+[cierre · 47,4-50,8 · Inés a cámara en la recepción, Simón sentado al lado del mostrador, la tablet con el panel verde · tarjeta "Comentá" / "COHETES" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · línea chica "Avisos automáticos desde la ficha de cada paciente · scalerics.com"]
+INES: Comentá COHETES y te mando cómo funciona para tu veterinaria.
