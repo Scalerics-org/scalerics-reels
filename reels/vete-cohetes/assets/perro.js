@@ -272,7 +272,7 @@ export function crearPerro(cfg) {
     mandi.rotation.x = p.jadeo * 0.42; lengua.visible = p.jadeo > 0.05; lengua.scale.set(0.032, 0.012, 0.055 + p.jadeo * 0.03); lengua.position.set(0, -0.012 - p.jadeo * 0.02, 0.085 + p.jadeo * 0.02);
     bocaIn.visible = p.jadeo > 0.05;
     // (vete-cohetes) bostezo 0..1: la mandíbula baja del todo, la boca oscura grande, la lengua que se arquea (los ojos y la cabeza los pone la pose)
-    if (p.bostezo > 0.01) { const b = p.bostezo; mandi.rotation.x = 0.5 * b; mandi.position.set(0, -0.03 - 0.052 * b, 0.02); bocaIn.visible = true; bocaIn.position.set(0, -0.02 - 0.042 * b, 0.055 + 0.012 * b); bocaIn.scale.set(0.05 + 0.002 * b, 0.016 + 0.045 * b, 0.05 + 0.008 * b); lengua.visible = b > 0.15; lengua.scale.set(0.036, 0.012, 0.055); lengua.position.set(0, 0.018, 0.06); }
+    if (p.bostezo > 0.01) { const b = p.bostezo; mandi.rotation.x = 0.5 * b; mandi.position.set(0, -0.03 - 0.052 * b, 0.02); bocaIn.visible = true; bocaIn.position.set(0, -0.02 - 0.042 * b, 0.055 + 0.012 * b); bocaIn.scale.set(0.05 + 0.002 * b, 0.016 + 0.045 * b, 0.05 + 0.008 * b); lengua.visible = b > 0.42; lengua.scale.set(0.036, 0.012, 0.055); lengua.position.set(0, 0.018, 0.06); }
     else { const q = 1 - cl(p.jadeo / 0.2); mandi.position.set(0, -0.03 - 0.006 * q, 0.02 - 0.014 * q); /* con la boca cerrada la mandíbula no tapa la sonrisa */ bocaIn.position.set(0, 0.012, 0.05); bocaIn.scale.set(0.05, 0.016, 0.05); }
     return p;
   }

@@ -12,7 +12,7 @@ function renderAt(tIn) {
   const pl = planoEn(t); planoActual = pl[0]; const pa = planoActual, ins = pl[2] === null, p2 = t >= P2;
   const con = pa === "Q3" || pa === "Q3b" || pa === "Q3t", dia31 = !p2 || t >= T.q5;
   luces(dia31, con); dibujarInterfaz(t);
-  REC.visible = CALLE.visible = CIELO.visible = HOJA.visible = CAMPA.visible = LETRERO.visible = RELOJ.visible = !con; for (const o of CARTEL) o.visible = !con; CON.visible = con;
+  REC.visible = CALLE.visible = CIELO.visible = HOJA.visible = CAMPA.visible = LETRERO.visible = RELOJ.visible = !con; for (const o of CARTEL) o.visible = false;   // cortado por el borde en todos los planos: no se usa CON.visible = con;
   // ---- quién está ----
   const esta = (...l) => l.includes(pa);
   const V = {
@@ -47,7 +47,7 @@ function renderAt(tIn) {
   MATE.visible = !con; if (pa === "Q1" || pa === "Q1c") { MATE.position.copy(manoMundo(bruno, "D", _a)).add(V3(0.0, -0.06, -0.05)); MATE.rotation.set(0, 2.2, 0); } else { MATE.position.set(1.97, MOS.alto, MOS.z + 0.12); MATE.rotation.set(0, 0, 0); }
   CELW.visible = pa === "Q3" || pa === "Q3b"; if (CELW.visible) { const m = manoMundo(walter, "D", _a); CELW.position.copy(m).add(V3(0.0, 0.1, 0.045)); walter.cuerpo.getWorldQuaternion(_q); CELW.quaternion.copy(_q); CELW.rotateX(-0.1); }
   PAN_D.visible = (pa === "Q5g" && t >= T.saca + 0.05) || esta("Q5p", "Q5n", "Q5t", "C");
-  if (pa === "Q5g") { walter.raiz.updateMatrixWorld(true); const a = manoMundo(walter, "I", _a), b = manoMundo(walter, "D", _b), u = sg(t, T.saca + 0.1, T.saca + 0.28); PAN_D.position.copy(a).lerp(b, 0.5 * u).add(V3(0, -0.09, 0.0)); PAN_D.rotation.set(0, G_WI, 0); } else { PAN_D.position.set(0.44, MOS.alto, MOS.z - 0.1); PAN_D.rotation.set(0, pa === "C" ? 0.2 : Math.PI + 0.35, 0); }
+  if (pa === "Q5g") { walter.raiz.updateMatrixWorld(true); const a = manoMundo(walter, "I", _a), b = manoMundo(walter, "D", _b), u = sg(t, T.saca + 0.1, T.saca + 0.28); PAN_D.position.copy(a).lerp(b, 0.5 * u).add(V3(0, -0.09, 0.0)); PAN_D.rotation.set(0, G_WI, 0); } else { PAN_D.position.set(0.39, MOS.alto, MOS.z - 0.1); PAN_D.rotation.set(0, pa === "C" ? 0.2 : Math.PI + 0.35, 0); }
   // el cartel, la puerta, la campanita, el reloj
   LETG.rotation.y = pa === "C" ? Math.PI * eio(sg(t, T.gira, T.gira + 0.5)) : 0;
   { let a = 0; if (pa === "P3") a = 1; if (pa === "Q5") a = eo(sg(t, T.entra - 0.12, T.entra + 0.15)) * (1 - eio(sg(t, T.llega - 0.1, T.llega + 0.35))); HOJA.rotation.y = 1.45 * a * -1; }
@@ -78,7 +78,7 @@ function tarjetas(t) {
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   const pa = planoActual;
   const habla = (g, per, t0, dx = 0, dy = 0) => { if (t >= t0) hablar(g, per, ent(t0), 1, dx, dy); };
-  if (pa === "P1") { ponerGlobo(GL.c31, 410, 424, 1, null); habla(GL.w1, walter, T.w1); }
+  if (pa === "P1") { ponerGlobo(GL.c31, 410, 438, 1, null); habla(GL.w1, walter, T.w1); }
   if (pa === "P1b") habla(GL.i2, ines, T.i2);
   if (pa === "P1c") habla(GL.w3, walter, T.w3);
   if (pa === "P1d") habla(GL.i4, ines, T.i4);
@@ -86,7 +86,7 @@ function tarjetas(t) {
   if (pa === "P2i" && t >= T.b6) ponerGlobo(GL.b6, 540, 215, ent(T.b6), null, 1);
   if (pa === "P2v") habla(GL.i7, ines, T.i7);
   if (pa === "P3") {
-    if (t >= T.camp[0] + 0.1 && t < T.rot) { const [x, y] = coronillaPx(gerardo); ponerGlobo(GL.g1, 760, 560, ent(T.camp[0] + 0.1), [x, y + 6], 1); };
+    if (t >= T.camp[0] + 0.1 && t < T.rot) { const [x] = coronillaPx(gerardo); ponerGlobo(GL.g1, 760, 1335, ent(T.camp[0] + 0.1), [x, 1180], 1); }   // abajo, sobre el mostrador: arriba la cola caía en Bruno;
     if (t >= T.camp[1] + 0.1 && t < T.rot) { const [x, y] = coronillaPx(graciela); ponerGlobo(GL.g2, 310, 400, ent(T.camp[1] + 0.1), [x, y + 6], 2); };
     if (t < T.rot) ponerCont(t, GL.cont, [[T.camp[0], "Por los cohetes, hoy: 1"], [T.camp[1], "Por los cohetes, hoy: 1 → 4"], [T.camp[2], "Por los cohetes, hoy: 1 → 4 → 9"]], ROJO_T, 540, 1560);
     if (t >= T.rot) ponerGlobo(GL.plata, 540, 1480, ent(T.rot), null, 2);

@@ -87,8 +87,8 @@ let cF = "", cT = "", cW = "", cM = "", cC = "", c3 = "";
 function upd(tex, W, H, f, e, kk, prev) { const k = kk + JSON.stringify(e); if (k === prev) return prev; f(tex.userData.x, W, H, e); tex.needsUpdate = true; return k; }
 function dibujarInterfaz(t) {
   const pa = planoActual, tq = (t0) => Math.round(Math.sin(sg(t, t0 - 0.12, t0 + 0.1) * Math.PI) * 4) / 4;
-  const k3 = Math.round(sg(t, T.esc3, T.esc3 + 1.15) * 23) / 23;
-  if (pa === "P2i") cF = upd(INS_F.tex, FW, FH, dibujarFicha, { k: k3, bir: k3 > 0 && t < T.esc3 + 1.45 }, "f", cF);
+  const k3 = Math.round(sg(t, T.esc3, T.esc3 + 0.85) * 23) / 23;
+  if (pa === "P2i") cF = upd(INS_F.tex, FW, FH, dibujarFicha, { k: k3, bir: k3 > 0 && t < T.esc3 + 0.95 }, "f", cF);
   c3 = upd(fichaT, FW, FH, dibujarFicha, { k: t >= T.p2v ? 1 : 0, bir: false }, "g", c3);
   if (pa === "Q1i") cT = upd(INS_T.tex, 900, 1230, dibujarAvisos, { n: T.til.filter((a) => t >= a).length }, "av", cT);
   if (pa === "Q2") cW = upd(INS_W.tex, 860, 1330, dibujarChat, { toque: tq(T.toca), ok: t >= T.reservado }, "ch", cW);

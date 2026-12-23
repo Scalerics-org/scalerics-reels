@@ -23,7 +23,7 @@ T.p1c = r2(T.i2 + LEN.i2 + 0.08); T.w3 = r2(T.p1c + 0.06);
 T.p1d = r2(T.w3 + LEN.w3 + 0.1); T.i4 = r2(T.p1d + 0.06);
 T.p1e = r2(T.i4 + LEN.i4 + 0.04); T.p1r = r2(T.p1e + 0.32); T.p1f = r2(T.p1r + 0.45); T.w5 = r2(T.p1f + 0.06);
 // P2 Bruno saca la ficha · P2i la ficha a pantalla (la birome escribe la tercera línea) · P2v "Vas mejorando." · P2w Walter, halagado
-T.p2 = r2(T.w5 + LEN.w5 + 0.1); T.p2i = r2(T.p2 + 0.75); T.b6 = r2(T.p2i + 0.12); T.esc3 = r2(T.p2i + 0.55);
+T.p2 = r2(T.w5 + LEN.w5 + 0.1); T.p2i = r2(T.p2 + 0.75); T.b6 = r2(T.p2i + 0.12); T.esc3 = r2(T.p2i + 0.4);
 T.p2v = r2(T.b6 + LEN.b6 + 0.22); T.i7 = r2(T.p2v + 0.14); T.p2w = r2(T.i7 + LEN.i7 + 0.08);
 // P3 tres campanitas: Gerardo, Graciela, la fila · el contador 1 → 4 → 9 · el rótulo de la plata
 T.p3 = r2(T.p2w + 0.55); T.camp = [r2(T.p3 + 0.04), r2(T.p3 + 0.47), r2(T.p3 + 0.9)]; T.rot = r2(T.p3 + 1.32);
@@ -113,7 +113,7 @@ const ESC = [];     // [id, inicio, duración, capa]  capa: "arriba" (sobre el c
   escena(id, dur, {
     css: `
     P .caja { position: absolute; left: 22px; right: 22px; top: 150px; padding: 30px 0px 30px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; }
-    P .tx { font: 900 130px/1.06 "Lexend", sans-serif; letter-spacing: -0.06em; color: ${NAVY}; white-space: nowrap; }
+    P .tx { font: 900 130px/1.06 "Lexend", sans-serif; letter-spacing: -0.073em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 16px; margin-top: 8px; }
     P .sel b { position: absolute; inset: -14px 0 -6px; background: ${G}; border: 7px solid ${NAVY}; border-radius: 10px; }
     P .sel em { position: relative; font-style: normal; }`,
@@ -244,7 +244,7 @@ for (const d of [0.02, 0.24]) tic(T.p1r + d, -36, 0);
 voz("w5", T.w5);
 s("sfx/bsb-cajon-abre.wav", T.p2, 0, { techo: -36, dur: 0.5, fin: 0.1 }); s("sfx/papel.wav", T.p2 + 0.45, 0, { techo: -36, dur: 0.4, fin: 0.1 });
 whoosh(T.p2i, -46); voz("b6", T.b6, 1);
-s("sfx/birome.wav", T.esc3, 0, { techo: -35, dur: 1.15, fin: 0.1 });
+s("sfx/birome.wav", T.esc3, 0, { techo: -35, dur: 0.85, fin: 0.1 });
 voz("i7", T.i7);
 T.camp.forEach((c, i) => { campanita(c - 0.02, -35); tic(c + 0.12, -40, 1); pop(c + 0.1, -42); });
 s("sfx/bsb-murmullo.wav", T.camp[2], 0, { techo: -42, dur: r2(T.p4 - T.camp[2]), fi: 0.2, fin: 0.1 });

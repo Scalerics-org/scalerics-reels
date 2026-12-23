@@ -1,0 +1,16 @@
+{
+ "t": 20.6,
+ "chica": "31/12, 17:50.",
+ "grande": "¡Vine antes!",
+ "sello": "VETERINARIAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "50%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "Fondo: cuadro limpio de P4w, t=20,65 (LIMPIO=1; prev.mjs con cam -0.15,0.98,2.3,-0.81,0.47,-0.75,40.5): Simón sereno y Walter asomando atrás.",
+ "interlineado": 1.1,
+ "foco_x": "50%"
+}

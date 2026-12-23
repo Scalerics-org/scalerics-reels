@@ -42,5 +42,10 @@ hecha ✓". No encontré comunicado del Colegio Veterinario del Uruguay, la SMVU
 
 ## Voz y sonidos
 - Cartel: `reels/gym-baja/assets/voice/narrador.wav` ("Un aviso a tiempo más tarde."), reusada.
-- Falta un SFX real CC0 de UN cohete suelto (`bsb-fuegos-lejos.wav` es una tanda lejana). El constructor anota acá autor,
-  sitio y licencia. Nunca sintetizado.
+- `assets/sfx/cohete.wav` (el cohete de P4 y de Q5, el mismo): "Firecracker with wick #4" (#1140), Joseph Sardin ·
+  BigSoundBank · CC0 / dominio público, https://bigsoundbank.com/firecracker-with-wick-4-s1140.html (bajado el 23-12-2026;
+  licencia: https://bigsoundbank.com/licenses.html). Real, sin sintetizar; en la mezcla va con pasabajos (del otro lado del vidrio).
+- El resto de los SFX son los del repo, ya acreditados (todos CC0): `campanita`, `papel`, `birome`, `bsb-papel`, `bsb-suspiro`,
+  `bsb-murmullo`, `bsb-cajon-abre`, `paso-0..3`, `puerta-abre`, `k-*`, `pop`, `cero`, `click-soft`, `notification`, `vibra`,
+  `whoosh*`, `stinger`, `zumbido-lazo` y `bgm/pizzicato`: ver los fuentes.md de vete-guarderia, vete-turno-bano,
+  vete-castracion, vete-control, dist-un-paquete y estetica-consultas.

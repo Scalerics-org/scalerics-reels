@@ -29,7 +29,7 @@ function poseWalter(t) {
   if (pa === "P4s" || pa === "P4i" || pa === "P4w" || pa === "Q5w" || pa === "Q5n") { const t9 = pa === "Q5w" ? T.w9b : T.w9; const p = walterEscondido(SI_P, t, eio(sg(t, t9 - 0.4, t9 - 0.05)), MIEDITO); hablarVoz("walter", p, t, 0.45); return p; }
   if (pa === "Q3" || pa === "Q3b") {
     const g = giroA(WA_Q, { x: CX + 0.2, z: 1.6 });
-    const p = poseEn(t, [[0, { x: WA_Q.x, z: WA_Q.z, giro: g, ...ORGULLO, ...aC(0.15, -0.04), manoI: [0.3, 0.1, 0.12], manoD: [-0.3, 0.86, 0.22], codoD: [-1, -0.5, 0.1], codoI: [0.8, -0.5, -0.3] }], [r2(T.q3b + 0.15), { ...aC(0.35, 0.02), ...FELIZ, manoD: [-0.3, 0.4, 0.3] }, 0.35]]);
+    const p = poseEn(t, [[0, { x: WA_Q.x, z: WA_Q.z, giro: g, ...ORGULLO, ...aC(0.15, -0.04), manoI: [0.3, 0.1, 0.12], manoD: [-0.46, 0.84, 0.2], codoD: [-1, -0.6, 0.0], codoI: [0.8, -0.5, -0.3] }], [r2(T.q3b + 0.15), { ...aC(0.35, 0.02), ...FELIZ, manoD: [-0.3, 0.4, 0.3] }, 0.35]]);
     hablarVoz("walter", p, t, 0.6); return p;
   }
   const base = { x: WA_P.x, z: WA_P.z, giro: G_WI, manoD: [-0.3, 0.12, 0.2], codoD: [-0.8, -0.5, -0.4], manoI: [0.27, 0.16, 0.24], codoI: [0.8, -0.5, -0.4] };
@@ -41,14 +41,14 @@ function poseWalter(t) {
   }
   if (pa === "P4") {
     const b = T.boom;
-    const p = poseEn(t, [[0, { ...base, giro: 0.35, ...aC(0.1, 0), ...BUENA }], [r2(b + 0.1), { ...SUSTO, ...aC(-0.05, -0.05), manoI: [0.3, 0.6, 0.25], codoI: [1, -0.4, 0], aplasta: -0.05 }, 0.08], [r2(b + 0.42), { x: -0.5, z: -1.0, y: -0.3, inclina: 0.3, aplasta: 0.1, talones: 0.6 }, 0.22]]);
+    const p = poseEn(t, [[0, { ...base, giro: 0.35, ...aC(0.1, 0), ...BUENA }], [r2(b + 0.1), { ...SUSTO, ...aC(-0.05, -0.05), manoI: [0.3, 0.6, 0.25], codoI: [1, -0.4, 0], aplasta: -0.05 }, 0.08], [r2(b + 0.42), { x: -0.5, z: -1.0, y: -0.3, inclina: 0.3, aplasta: 0.1, talones: 0.6, manoD: [-0.16, 0.42, 0.3], manoI: [0.2, 0.45, 0.28] }, 0.22]]);
     return p;
   }
   const p = poseEn(t, [
     [0, { ...base, ...CORRIDO, ...aC(0, 0) }],
     [r2(T.w3 - 0.05), { ...aC(0.02, 0.02, 0.08), ...CARA.neutra, cejas: { alto: 0.4, ang: 0.1 }, boca: { sonrisa: 0.4, abierta: 0, ancho: 1 } }, 0.25],
     [r2(T.p1e + 0.02), { ...CARA.neutra, ...aC(0, 0.02), cejas: { alto: 0.3, ang: 0.3 } }, 0.02],
-    [r2(T.p1e + 0.28), { ...aC(0.95, -0.2), torso: 0.12, cejas: { alto: 0.5, ang: 0.1 } }, 0.2],
+    [r2(T.p1e + 0.28), { ...aC(0.24, -0.2), torso: 0.06, ojos: { abiertos: 1, x: 1, y: 0.7 }, cejas: { alto: 0.5, ang: 0.1 } }, 0.2],
     [r2(T.p1f + 0.18), { ...aC(0.0, -0.05), torso: 0, ...ORGULLO, manoI: [0.32, 0.5, 0.28], codoI: [0.9, -0.5, 0] }, 0.22],
     [r2(T.p2v), { ...aC(0, -0.06), ...ORGULLO, ojos: { abiertos: 1, feliz: 0.5 }, manoI: [0.27, 0.16, 0.24], codoI: [0.8, -0.5, -0.4] }, 0.1],
     [r2(T.camp[1]), { ...aC(-0.5, 0), ...CARA.neutra, cejas: { alto: 0.4, ang: 0.2 } }, 0.25],
@@ -65,7 +65,7 @@ function poseInes(t) {
     if (pa === "Q3b") { p.t = t; manoA(ines, p, "D", deSimon(SI_Q, 0.2, 0.74 + Math.sin(t * 7) * 0.015, -0.16), 1, [-0.8, -0.3, 0.2]); }
   } else if (pa === "P4i" || pa === "Q5n") {   // se asoma por el mostrador, buscándolo
     const t0 = pa === "P4i" ? T.p4i : T.q5n;
-    p = poseEn(t, [[0, { ...base, z: 0.56, giro: Math.PI + 0.12, inclina: 0.08, ...aC(0.1, 0.05), ...CEJA, manoI: [0.24, 0.6, 0.3], manoD: [-0.24, 0.6, 0.3] }], [r2(t0 + 0.75), { inclina: 0.2, manoI: [0.24, 0.6, 0.4], manoD: [-0.24, 0.6, 0.4], ...aC(-0.3, 0.06), ...CEJA, cejas: { alto: 0.45, ang: 0.15, asim: 0.4 }, ojos: { abiertos: 1, y: -0.5, x: -0.4 } }, 0.5]]);
+    p = poseEn(t, [[0, { ...base, z: 0.56, giro: Math.PI + 0.12, inclina: 0.08, ...aC(0.1, 0.05), ...CEJA, manoI: [0.24, 0.6, 0.42], manoD: [-0.24, 0.6, 0.42] }], [r2(t0 + 0.75), { inclina: 0.2, manoI: [0.24, 0.6, 0.4], manoD: [-0.24, 0.6, 0.4], ...aC(-0.3, 0.06), ...CEJA, cejas: { alto: 0.45, ang: 0.15, asim: 0.4 }, ojos: { abiertos: 1, y: -0.5, x: -0.4 } }, 0.5]]);
   } else if (pa === "Q1" || pa === "Q1c") {
     p = poseEn(t, [[0, { x: 0.66, z: 0.64, giro: Math.PI - 0.12, ...aC(0.12, 0.16), ...LEE, ojos: { abiertos: 0.75, y: -0.6 }, cejas: { alto: 0.1, ang: 0.1 }, ...BRAZOS.costado }], [r2(T.i12 - 0.05), { ...aC(0.1, 0.12), ...MEDIA, ojos: { abiertos: 0.78, y: -0.4 } }, 0.2]]);
   } else if (pa === "Q5t") {
@@ -86,14 +86,14 @@ function poseInes(t) {
   ]);
   p.t = t; hablarVoz("ines", p, t, 0.55); return p;
 }
-const MANO_CARTEL = V3(0.33, 1.56, ZF + 0.12);
+const MANO_CARTEL = V3(0.37, 1.55, ZF + 0.12);
 function poseBruno(t) {
   const pa = planoActual, enCartel = { x: BR_C.x + 0.08, z: BR_C.z, giro: -0.35 };
   let p;
   if (pa === "P2") {
     const a = T.p2;
     p = poseEn(t, [[0, { x: BR_F.x, z: BR_F.z, giro: Math.PI - 0.1, inclina: 0.15, ...aC(-0.35, 0.25), ...LEE, manoI: [0.2, 0.5, 0.35], codoI: [0.8, -0.5, -0.2], manoD: [-0.27, 0.6, 0.3], codoD: [-0.8, -0.5, -0.2] }], [r2(a + 0.65), { inclina: 0.03, ...aC(0.35, 0.12), ...LEE }, 0.35]]);
-    p.t = t; const u = sg(t, a + 0.15, a + 0.6), c = V3(FICHERO.position.x - 0.12, MOS.alto + 0.3, FICHERO.position.z + 0.2), f = V3(BR_F.x - 0.28, 1.17, BR_F.z - 0.34); manoA(bruno, p, "I", c.lerp(f, eio(u)), 1, [0.8, -0.6, 0]);
+    p.t = t; const u = sg(t, a + 0.15, a + 0.6), c = V3(FICHERO.position.x - 0.14, MOS.alto + 0.2, FICHERO.position.z + 0.16), f = V3(BR_F.x - 0.28, 1.17, BR_F.z - 0.34); c.lerp(f, eio(u)); c.y -= 0.06 * Math.sin(u * Math.PI); manoA(bruno, p, "I", c, 1, [0.6, -1, -0.2]);
     return p;
   }
   if (pa === "Q1" || pa === "Q1c") {
@@ -107,7 +107,7 @@ function poseBruno(t) {
   p.t = t;
   const agarra = t < P2 ? 1 - sg(t, T.camp[2] + 0.1, T.camp[2] + 0.4) : pa === "C" ? 1 - sg(t, T.c + 1.0, T.c + 1.35) : 1;
   const giraC = pa === "C" ? Math.sin(sg(t, T.gira, T.gira + 0.5) * Math.PI) : 0;
-  if (pa === "C") { p.x = -0.5; p.giro = 0.3; p.cabeza = { giro: 0.15, asiente: 0.0, ladea: 0.03 }; manoA(bruno, p, "I", V3(-0.17 + 0.12 * giraC, 1.56, ZF + 0.12 + 0.1 * giraC), agarra, [0.6, -0.8, 0.1]); return p; }
+  if (pa === "C") { p.x = -0.62; p.giro = 0.35; p.cabeza = { giro: 0.15, asiente: 0.0, ladea: 0.03 }; manoA(bruno, p, "I", V3(-0.265 + 0.12 * giraC, 1.5, ZF + 0.12 + 0.1 * giraC), agarra, [0.6, -0.8, 0.1]); return p; }
   manoA(bruno, p, "D", MANO_CARTEL.clone().add(V3(-0.12 * giraC, 0, 0.1 * giraC)), agarra, [-0.6, -0.8, 0.1]);
   return p;
 }
