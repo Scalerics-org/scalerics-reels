@@ -9,8 +9,8 @@ en el resumen del buscador, no en cada ficha** (Mercado Libre respondió 403 al 
   https://sodimac.com.uy/sodimac-uy/product/1900803/flotador-tanque-de-bronce-sin-boya-de-1-2%22
 - Mercado Libre Uruguay, grifo boya de bronce 1/2 con bocha: $ 647.
   https://listado.mercadolibre.com.uy/construccion/nuevo/_BRAND_36418012
-- Más baratos, de plástico: El Insuperable, "Flotador P/Cisterna 1/2", $ 235 (https://www.elinsuperable.com.uy/product-page/flotador-p-cisterna-1-2);
-  Mercado Libre, desde $ 120 (https://listado.mercadolibre.com.uy/flotador-de-cisterna). Por eso el nuestro se dibuja de bronce.
+- Más baratos, de plástico: Mercado Libre, desde $ 120 (https://listado.mercadolibre.com.uy/flotador-de-cisterna). Por eso el nuestro se dibuja de bronce.
+- El buscador muestra también una de bronce "para cisterna con bocha" a $ 1.146-1.274: $ 650 queda dentro del rango, del lado barato.
 - Es el mismo $ 650 que ya tenía `ferreteria-encargo`.
 - **La misma palabra para las dos cosas:** estas tiendas uruguayas llaman "flotador" a la pieza; los listados uruguayos de inflables
   llaman "flotador" al aro de pileta. Es la base del remate.
@@ -20,6 +20,8 @@ en el resumen del buscador, no en cada ficha** (Mercado Libre respondió 403 al 
   https://listado.mercadolibre.com.uy/ballena-inflable
 
 ## La libreta: 5 clientes que se fueron = $ 3.060
+En pantalla van tres renglones y "… y 2 más"; la cuenta es de los cinco de esta tabla. "18 mañanas sin Gustavo" es del caso.
+
 | en la libreta | qué era | caso | referencia (Uruguay) |
 |---|---|---|---|
 | El cosito del coso | flotador de cisterna | $ 650 | arriba |
@@ -36,8 +38,9 @@ sueltos no aparecen en pantalla. Es venta, no ganancia.
 - El cartucho a $ 220 no coincide con los $ 780 de `ferreteria-encargo` (28-11). Los precios de hoy no sostienen aquellos $ 780.
 
 ## La boca dormida a las 11:30
-Después de la anestesia, el labio y la mejilla pueden seguir dormidos entre 2 y 4 horas: https://www.dentaly.org/es/odontologia-general/cuanto-dura-la-anestesia-dental/ ;
-otra guía da 1 a 3 horas en general: https://www.tuasaude.com/es/anestesia-dental/ . De 9:20 a 11:30 entra en las dos.
+Dentaly da 2 a 3 horas para la anestesia local en general y 3 a 4 para la terminal (no habla de labio ni de mejilla):
+https://www.dentaly.org/es/odontologia-general/cuanto-dura-la-anestesia-dental/ ; Tua Saúde da 1 a 3 horas: https://www.tuasaude.com/es/anestesia-dental/ .
+De 9:20 a 11:30 son 2 h 10: entra en las dos.
 No se da ningún consejo de salud; el mate volcado es un gag, no una recomendación.
 
 ## Lo que hace el producto (y lo que no se promete)

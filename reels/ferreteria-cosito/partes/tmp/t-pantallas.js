@@ -44,7 +44,7 @@ function dibujarFicha(u) {
   x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = "#efeee5"; x.font = F(900, 104); x.fillText("Flotador", 44, 82); x.fillText("de cisterna", 44, 190);
   ponFoto(x, FOTOS.flot, 34, 304, 440, 350, 36);
   const s = 0.88 + 0.12 * bk(u); x.save(); x.translate(710, 479); x.scale(s, s); x.fillStyle = "#5ce611"; rr(x, -216, -175, 432, 350, 40); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(800, 80); x.fillText("Gaveta", 0, -96); x.font = F(900, 200); x.fillText("115", 0, 56); x.restore();
-  x.textAlign = "left"; x.fillStyle = "#ffffff"; rr(x, 34, 684, w - 68, 270, 36); x.fillStyle = "#5d6b80"; x.font = F(800, 58); x.fillText("Le dicen:", 74, 744); x.fillStyle = "#0b1220"; x.font = F(800, 64); x.fillText("cosito de la cisterna,", 74, 820, w - 150); x.fillText("boya", 74, 898);
+  x.textAlign = "left"; x.fillStyle = "#ffffff"; rr(x, 34, 684, w - 68, 270, 36); x.fillStyle = "#5d6b80"; x.font = F(800, 58); x.fillText("Le dicen:", 74, 744); x.font = F(800, 72); { const a = x.measureText("cosito").width; x.fillStyle = "#5ce611"; rr(x, 62, 778, a + 24, 86, 16); x.fillStyle = "#0b1220"; x.fillText("cosito", 74, 822); x.fillText("de la cisterna,", 74 + a + 26, 822, 860 - a - 50); } x.fillText("boya", 74, 904);
   x.fillStyle = "#ffffff"; rr(x, 34, 984, 420, 262, 36); rr(x, 474, 984, 452, 262, 36); x.fillStyle = "#5d6b80"; x.font = F(800, 58); x.fillText("Quedan", 74, 1050); x.fillText("Precio", 514, 1050); x.fillStyle = "#0b1220"; x.font = F(900, 124); x.fillText("12", 74, 1160); x.fillText("$ 650", 508, 1160, 390);
   tabT.needsUpdate = true;
 }

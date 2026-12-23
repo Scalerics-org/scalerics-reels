@@ -63,3 +63,23 @@ Mp4 mirado a 2 cuadros por segundo: sin cuadros vacíos ni texto fantasma.
 - P2g (5,2-8,7) es un plano largo; se mueve por el push-in y las cejas. · Q3p (42,2-48,7) es fijo a propósito (plan).
 - Dentista de perfil en Q3p: se le ve un solo ojo. · Aro ~58 % del ancho en P3 (el plan pedía 60) y sin plantar en el cuadro 0.
 - Cuello de la camisa/campera de Susana con borde dentado (el modelo de siempre).
+
+## Corrección r1 (revision-arte-r1, revision-sonido-r1, revision-guion-r1 + decisiones del coordinador)
+**53,0 s** · parte 1 0-23,42 · cartel 23,42-26,09 · parte 2 26,09-49,72 · cierre 49,72-53,0 (3,28) · **parte 2 + cierre 26,9 s = 51 %**. (Lo de arriba, en 52,0, es la r1 anterior.)
+Manos nuevas en `t-head`: `crearMano(piel, "agarre" | "indice" | "pinza", r)`, `ponerMano` (muñeca en la punta del brazo), `agarrar` (los dedos envuelven
+una varilla; devuelve el punto del puño). Flotador: `flotEn` / `flotEnGaveta`. Celular en el cuerpo: `manoC`.
+- **Arte ALTAS:** A1 el celular está en la bandeja, Gustavo estira el brazo, lo agarra y lo tiene en la mano (palma atrás, pulgar en el borde) en
+  P2, P2g, P2d y Q3p · A2 bombilla en la boca, la mano rodea el mate, hilo continuo (tubo) de la comisura al babero, la mancha crece donde cae.
+- **Arte MEDIAS:** M1 pinza de índice y pulgar arriba del mostrador · M2 brazos al costado · M3 el flotador sale de la 115 agarrado por la varilla y se
+  acuesta en el mostrador sin cruzar la cara · M4 índice, puño, muñeca y manga unidos, señala de costado · M5 manos separadas · M6 la cola va a la
+  coronilla (`hablarFija`) · M7 cámara más abierta · M8 la dentista centrada.
+- **Arte BAJAS:** B1 sin tablet en "¡Ese coso!" · B2 pared más alta · B3 sin lápiz · B4 título más chico y aire antes de la S · B5 mano detrás de la tablet · B6 cola
+  fija · B7 el celular sigue en la mano · B8 guiño 0,44 s · B9 agarre nuevo · B10 un solo gris · B11 pechera unida, solapas y babero más alto · B12 varillas
+  y uno entero · B13 cámara más cerca · B14 manos adentro.
+- **Sonido:** A1 libreta 3,0 s, 3 renglones + "… y 2 más", el segundo rótulo se suma · M1 d21 = toma b (ya medida) ×1,1 · M2 golpe de la gaveta sincronizado
+  · M3 gotas con `desde` 0,22, stinger +0,57 s, P4m 1,55 s · M4 la burbuja ya sobre el buscador · M5 +0,28 s después de "hago pie." · M6 0,28 s
+  antes de "Justo eso…" y 0,62 s de guiño · bajas: toque sobre "coso", tono corto y torno más opaco en la vibración, realce en 22, niveles, roce de la
+  tablet, plástico del aro, cola de la voz final 0,13 s. Tiempo sacado de P2g, Q1b, Q1s, la pausa de "Ya que está…" y Q3.
+- **Guion:** M1 y M2 (arriba) · B2 dentista señala el celular en la bandeja · B4 "cosito" en verde y más grande en la ficha · B5 "Buscá como te lo piden." ·
+  B6 ver B8 de arte · B8 y B9 `fuentes.md` y `guion.txt`. Sin tocar: B1, B3 ("Ejtaba" queda) y B7 (el mate), que son de gusto.
+- **Mezcla:** mínimo voz-resto 6,5 LU, sin voz máximo -31,2, -14,0 LUFS, pico -3,3.

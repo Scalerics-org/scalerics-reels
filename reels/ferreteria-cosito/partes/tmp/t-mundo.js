@@ -38,8 +38,7 @@ const GAV = new THREE.Group(); FERR.add(GAV);
   const w = CW - 0.012, h = CH - 0.012, d = 0.36;
   GAV.add(caja(w, h, 0.02, M.cr, 0, 0, -0.006, 0.008)); GAV.add(plano(w - 0.004, h - 0.004, t, 0, 0, 0.0055)); GAV.add(manija(0, 0, 0));
   GAV.add(cajaS(w - 0.02, 0.012, d, M.mueble, 0, -h / 2 + 0.012, -d / 2)); for (const s of [-1, 1]) GAV.add(cajaS(0.01, h * 0.62, d, M.mueble, s * (w / 2 - 0.012), -h * 0.19, -d / 2));
-  for (const [x, y, z, r] of [[-0.06, 0.105, -0.08, 0.058], [0.058, 0.115, -0.085, 0.058], [0, 0.125, -0.18, 0.058], [-0.065, 0.1, -0.27, 0.054], [0.06, 0.11, -0.27, 0.054]]) { GAV.add(mesh(new THREE.SphereGeometry(r, 22, 16), M.g, x, y, z)); }
-  for (const [x, z, a] of [[-0.02, -0.12, 0.6], [0.03, -0.2, -0.5]]) { const v = cil(0.005, 0.005, 0.2, M.metal, 8); v.position.set(x, 0.12, z); v.rotation.set(Math.PI / 2 - 0.5, 0, a); GAV.add(v); }
+  for (const [x, z, a, b, k] of [[-0.075, -0.1, 0.35, 0.25, 0.5], [0.07, -0.2, -0.3, -0.2, 0.52], [-0.05, -0.28, -0.15, 0.4, 0.5]]) GAV.userData.dentro = (GAV.userData.dentro ?? []).concat([[x, z, a, b, k]]);
   sombras(GAV);
 }
 const ponerGaveta = (u) => GAV.position.set(G115.x, G115.y, G115.z + 0.004 + 0.32 * u);
@@ -92,6 +91,7 @@ function crearFlotador() {
   return sombras(g);
 }
 const FLOT = crearFlotador(); scene.add(FLOT);
+for (const [x, z, a, b, k] of GAV.userData.dentro) { const f = crearFlotador(); f.scale.setScalar(k); f.position.set(x, -0.02, z); f.rotation.set(b * 0.5, 1.2 * a, a); GAV.add(f); }
 // ---- las otras piezas (para las fotos del buscador) ----
 function crearCartucho() {
   const g = new THREE.Group(), base = M.navy3, goma = M.goma;
@@ -113,22 +113,22 @@ const MATE = crearMate(); scene.add(MATE); const TERMO = crearTermo(); TERMO.pos
 const TUBO = new THREE.Group(); scene.add(TUBO);
 { const m = mat(C.navy2, 0.4); TUBO.add(caja(0.045, 0.21, 0.04, m, 0, 0, -0.02, 0.018)); for (const s of [-1, 1]) TUBO.add(caja(0.065, 0.06, 0.06, m, 0, s * 0.1, 0.012, 0.024)); }
 // ---- la libreta de Nahuel (P4, cenital sobre el mostrador) ----
-const LIB_R = ["El cosito del coso", "El caño que hace así", "Eso que gotea", "6 de las que doblan", "La que mezcla"];
+const LIB_R = ["El cosito del coso", "El caño que hace así", "Eso que gotea", "… y 2 más"];
 const libT = lienzo(1000, 1240, () => {});
 let libN = -1;
 function dibujarLibreta(n) {
   if (n === libN) return; libN = n; const { x } = libT.userData; x.fillStyle = "#fbf8ea"; x.fillRect(0, 0, 1000, 1240);
-  x.strokeStyle = "#bcd0dc"; x.lineWidth = 4; for (let i = 0; i < 7; i++) { x.beginPath(); x.moveTo(0, 300 + i * 158); x.lineTo(1000, 300 + i * 158); x.stroke(); }
+  x.strokeStyle = "#bcd0dc"; x.lineWidth = 4; for (let i = 0; i < 8; i++) { x.beginPath(); x.moveTo(0, 226 + i * 132); x.lineTo(1000, 226 + i * 132); x.stroke(); }
   x.strokeStyle = "#d99a92"; x.lineWidth = 5; x.beginPath(); x.moveTo(92, 0); x.lineTo(92, 1240); x.stroke();
-  x.fillStyle = "#0b1220"; x.textAlign = "left"; x.textBaseline = "alphabetic"; x.font = CAV(98); x.fillText("Para preguntarle a Gustavo", 112, 150, 860); x.lineWidth = 6; x.strokeStyle = "#0b1220"; x.beginPath(); x.moveTo(112, 176); x.lineTo(930, 170); x.stroke();
+  x.fillStyle = "#0b1220"; x.textAlign = "left"; x.textBaseline = "alphabetic"; x.font = CAV(98); x.fillText("Para preguntarle a Gustavo", 116, 150, 780); x.lineWidth = 6; x.strokeStyle = "#0b1220"; x.beginPath(); x.moveTo(112, 176); x.lineTo(890, 170); x.stroke();
   x.fillStyle = "#1f3254"; x.font = CAV(118);
-  LIB_R.slice(0, n).forEach((l, i) => { const y = 440 - 6 + i * 158; x.fillText(l, 118, y, i === 1 ? 700 : 840); if (i === 1) { x.strokeStyle = "#1f3254"; x.lineWidth = 15; x.lineCap = "round"; x.beginPath(); x.moveTo(852, y - 104); x.lineTo(852, y - 30); x.arc(882, y - 30, 30, Math.PI, 0, true); x.lineTo(912, y - 62); x.arc(938, y - 62, 26, Math.PI, -Math.PI / 2); x.lineTo(962, y - 88); x.stroke(); } });
+  LIB_R.slice(0, n).forEach((l, i) => { const y = 352 + i * 132; x.fillText(l, 118, y, i === 1 ? 640 : 840); if (i === 1) { x.strokeStyle = "#1f3254"; x.lineWidth = 15; x.lineCap = "round"; x.beginPath(); x.moveTo(808, y - 104); x.lineTo(808, y - 30); x.arc(838, y - 30, 30, Math.PI, 0, true); x.lineTo(868, y - 62); x.arc(894, y - 62, 26, Math.PI, -Math.PI / 2); x.lineTo(922, y - 88); x.stroke(); } });
   libT.needsUpdate = true;
 }
 const LIBRETA = new THREE.Group(); scene.add(LIBRETA);
 { LIBRETA.add(caja(0.44, 0.014, 0.545, M.navy3, 0, 0.004, 0, 0.012)); const p = mesh(new THREE.PlaneGeometry(0.42, 0.5208), new THREE.MeshStandardMaterial({ map: libT, roughness: 0.85 }), 0, 0.0125, 0.004); p.rotation.x = -Math.PI / 2; LIBRETA.add(p);
   for (let i = 0; i < 11; i++) { const a = mesh(new THREE.TorusGeometry(0.013, 0.0028, 6, 16), M.metal, -0.19 + i * 0.038, 0.012, -0.262); a.rotation.y = Math.PI / 2; LIBRETA.add(a); }
-  const l = new THREE.Group(); l.position.set(0.275, 0.012, 0.1); l.rotation.set(0, 0.16, 0); const c = cil(0.009, 0.009, 0.26, M.g, 10); c.rotation.x = Math.PI / 2; l.add(c); const pu = mesh(new THREE.ConeGeometry(0.009, 0.03, 10), M.navy, 0, 0, -0.145); pu.rotation.x = -Math.PI / 2; l.add(pu); LIBRETA.add(l); }
+}
 // =====================================================================================================
 // EL CONSULTORIO (x = CX): azulejos blancos y crema, un sillón, la bandeja, la pileta de pared con la canilla que gotea
 // =====================================================================================================
@@ -141,7 +141,7 @@ const LAMP = new THREE.Group(); CONS.add(LAMP);
 {
   const at = lienzo(512, 512, (x) => { x.fillStyle = "#cfccbc"; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = (i + j) % 2 ? "#fbfaf5" : "#efeee5"; x.beginPath(); x.roundRect(i * 128 + 3, j * 128 + 3, 122, 122, 8); x.fill(); } }); at.wrapS = at.wrapT = THREE.RepeatWrapping;
   const pared = (w, h) => { const t = at.clone(); t.needsUpdate = true; t.repeat.set(w / 0.88, h / 0.88); return mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: 0.5 })); };
-  const f = pared(7, 3.4); f.position.set(0, 1.7, -1.55); CONS.add(f);
+  const f = pared(9, 6); f.position.set(0, 3, -1.55); CONS.add(f);
   CONS.add(caja(7, 0.08, 0.04, M.navy2, 0, 1.0, -1.53, 0.01)); CONS.add(caja(7, 0.03, 0.04, M.g, 0, 0.93, -1.53, 0.008));
   const p = mesh(new THREE.PlaneGeometry(8, 8), M.hormigon, 0, 0, 2); p.rotation.x = -Math.PI / 2; CONS.add(p);
   // un mueble bajo con frascos y un cuadro del diente
