@@ -76,3 +76,4 @@ Mezcla: voz sobre el resto, mínimo 14,2 LU, mediana 22,7 · máximo sin voz -31
 - **Bajas hechas:** arte B1 a B8, B9 (texto y primer cuadro), B10, B11 (rótulo más abajo), B12 (sin push-in casi, web en y ~1575), B13; sonido: ding, campanita, whoosh del cartel,
   notificación, iris más tarde; guion: calculadora 1950, copa en Q1w, segunda botella, quinto renglón, descripción, fuentes, guion.txt.
 - **Sin hacer:** tempo del cierre (1,24: no entra en el tope) · en Q3v y Q4 los dedos del celular siguen cortados por el borde · los cinco de la fila se ven, los de atrás medio tapados.
+- **Render r1:** 15 fps, 29 min 46 s. Mp4: 52,48 s, -14,0 LUFS, pico -2,9. Hoja de un cuadro por segundo mirada.
