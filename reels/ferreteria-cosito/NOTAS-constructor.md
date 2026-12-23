@@ -53,3 +53,13 @@ Mínimo voz-resto 6,1 LU, mediana 26,1. Sin voz, máximo -31,3 LUFS. Torno real 
 ## Portada
 `LIMPIO=1 VER=cam:0.95,1.5,3.75,-0.1,0.98,-0.1,38 SINAUDIO=1 node gen.mjs && ./snap.sh 0.9 portada` → portada-src/, después
 `SINAUDIO=1 node gen.mjs` y desde la raíz `node herramientas/portada.mjs ferreteria-cosito` (necesita el mp4 final o el fondo limpio).
+
+## Render de revisión (15 fps, r1)
+52,07 s, 781 cuadros, ~25 min de render (más ~29 min esperando el candado). Sobre el mp4: -13,9 LUFS, pico -3,1 dBFS, sin voz máximo -31,2.
+Mp4 mirado a 2 cuadros por segundo: sin cuadros vacíos ni texto fantasma.
+
+## Dudoso
+- Las voces (ver arriba), sobre todo las cuatro dormidas y "¿El qué?".
+- P2g (5,2-8,7) es un plano largo; se mueve por el push-in y las cejas. · Q3p (42,2-48,7) es fijo a propósito (plan).
+- Dentista de perfil en Q3p: se le ve un solo ojo. · Aro ~58 % del ancho en P3 (el plan pedía 60) y sin plantar en el cuadro 0.
+- Cuello de la camisa/campera de Susana con borde dentado (el modelo de siempre).

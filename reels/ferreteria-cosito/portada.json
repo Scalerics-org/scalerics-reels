@@ -11,5 +11,7 @@
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio-0.9.png",
  "interlineado": 1.05,
- "separacion": 12
+ "separacion": 12,
+ "titulo_bottom": 370,
+ "marca_bottom": 300
 }
