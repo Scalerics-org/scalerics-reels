@@ -93,4 +93,5 @@ paso10.sh usa LRA=14 (con 11 loudnorm pasaba a dinámico).
   destornillador y la otra mano apoyada en la columna del elevador, la misma pose de punta a punta (M5).
 - Bajas: b1 cola de la burbuja, b2 boca de perfil (`barbaBigote` en personajes.js), b3 pelo de Walter, b4, b6 mano de costado junto a la oreja, b7 y
   b8 (el auto no se dibuja en Q3m ni Q5p), b9 portada sin matrícula, palabra en verde en 38,0, 6 tics de conteo, rangos de guion.txt.
+- **Render final** (30 fps): 49 min 41 s, -14,0 LUFS, pico -3,1 dBTP. check 0 errores.
 - Sin tocar (pedían tiempo): "más tarde…", "Orden cerrada ✓" y la línea final.
