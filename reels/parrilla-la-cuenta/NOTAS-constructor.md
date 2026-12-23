@@ -87,3 +87,4 @@ Mezcla: voz sobre el resto, mínimo 14,2 LU, mediana 22,7 · máximo sin voz -31
   Voz sobre el resto: mínimo 13,2 LU, mediana 22,7. Máximo sin voz -31,5.
 - **Bajas de guion:** "Entre 6" 0,1 s después del avatar de Jimena · "Pagado" sube de $ 0 a $ 9.000 y "Falta" baja (0,3 s) · cartelito fuera de la burbuja en Q1 · Héctor sin boina.
 - check 0 errores después del último retoque. Sin tocar: duración de la tarjeta de Pérez y del rótulo del vino (cambiarían tiempos).
+- **Render final:** 30 fps, 1575 cuadros, 61 min 53 s. Mp4: 52,50 s, -14,0 LUFS, pico -2,6. Hoja de un cuadro por segundo mirada.
