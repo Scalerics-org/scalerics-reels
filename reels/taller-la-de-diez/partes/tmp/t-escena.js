@@ -31,133 +31,132 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 // =====================================================================================================
 // LOS PERSONAJES
 // =====================================================================================================
-const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
+const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
 const oscar = mkP({ ...ELENCO.oscar, franja: null, cuelloAlto: 0.03 });
 const maxi = mkP({ ...ELENCO.maxi, mangas: "largas" });
 const walter = mkP(ELENCO.walter);
-const hugo = mkP(ELENCO.hugo);
-const TODOS = [oscar, maxi, walter, hugo];
+const TODOS = [oscar, maxi, walter];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
-// el trapo de Óscar asomando del bolsillo de atrás no se ve: una mancha de grasa en la camisa (como en quien-autorizo)
-{ const mp = mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.6, transparent: true, opacity: 0.7, depthWrite: false }), 0.11, 0.18, 0.215); mp.scale.set(0.035, 0.022, 0.01); oscar.cuerpo.add(mp); }
-// la mochila de Walter (lunes y martes): a la espalda
-const MOCHILA = crearMochila(MARCA.navy3, MARCA.g); walter.cuerpo.add(MOCHILA); MOCHILA.position.set(0, 0.3, -0.27); MOCHILA.rotation.y = Math.PI;
-// los lentes de sol subidos a la cabeza (jueves en adelante)
-walter.cabeza.add(LENTES); LENTES.position.set(0, 0.53, 0.2); LENTES.rotation.set(-0.55, 0, 0);
-// la libreta de Hugo en el bolsillo
-hugo.cuerpo.add(caja(0.07, 0.09, 0.012, mat(0x8f969f, 0.7), 0.1, 0.27, 0.205, 0.004));
-// la mano que sostiene el celular en los insertos (con antebrazo: entra desde el borde, no flota)
+// el casco de Maxi (P2m): el pelo se esconde
+const peloMaxi = []; maxi.cabeza.traverse((o) => { if (o.isMesh && o.material && o.material.color && o.material.color.getHex() === ELENCO.maxi.pelo) peloMaxi.push(o); });
+const cascoCab = crearCasco(); maxi.cabeza.add(cascoCab); cascoCab.position.set(0, 0.42, -0.04); cascoCab.scale.setScalar(0.96); cascoCab.visible = false;
+// las manos abiertas (reemplazan el puño) y las de los insertos
+const PALMA_O = crearManoAbierta(ELENCO.oscar.piel, true); scene.add(PALMA_O);
+const PALMA_M = crearManoAbierta(ELENCO.maxi.piel); scene.add(PALMA_M);
 const conBrazo = (g, manga) => { const m = mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.8, 16), mat(manga, 0.6), 0.14, -0.55, -0.035); m.rotation.z = 0.25; m.castShadow = false; g.add(m); return g; };
-const manoO = conBrazo(crearManoInserto(ELENCO.oscar.piel, MARCA.navy2), MARCA.navy2); scene.add(manoO);
-const manoOD = crearManoDedo(ELENCO.oscar.piel, MARCA.navy2); scene.add(manoOD);   // el índice que toca la tablet
-// dónde está cada uno
-const WAL_P = { x: 1.05, z: -4.55 };      // Walter en el portón (lunes, montaje, P3w)
-const OSC_1 = { x: 1.45, z: -1.85 };     // Óscar de pie, con el mate (P1)
-const MAX_1 = { x: 2.4, z: -3.05 };   // (r1) más cerca de Óscar (el plano a dos de la pausa)    // Maxi al fondo, con el trapo (P1)
-const MAX_3 = { x: 2.4, z: -3.05 };     // Maxi al lado de la caja (P3)
-const OSC_T = { x: 1.72, z: -1.92 };     // Óscar en la tablet del atril (Q1, Q3)
-const MAX_Q = { x: 0.85, z: -1.45 };      // Maxi en Q1d
-const MAX_2 = { x: 3.9, z: -2.25 };     // Maxi con el lector (Q2)
-const HUG_2 = { x: 3.0, z: -1.62 };      // Hugo deja la caja en el banco (Q2)
-const WAL_4 = { x: 0.85, z: -1.05 };      // Walter con Óscar (Q4)
-const OSC_4 = { x: 1.7, z: -1.2 };
-const HUG_S = { x: HX, z: -0.2 };        // Hugo detrás del mostrador (P3h)
-const WAL_OF = { x: OFX, z: -0.55 };     // Walter en su escritorio (Q2p)
-const CAJA_BANCO = { x: BANCO.x + 0.15, z: BANCO.z + 0.02 };   // dónde queda la caja en el banco (Q2)
+const manoMD = conBrazo(crearManoDedo(ELENCO.maxi.piel, MARCA.g), MARCA.g); scene.add(manoMD);   // el índice de Maxi que toca la tablet
+const manoC1 = conBrazo(crearManoInserto(ELENCO.maxi.piel, MARCA.g), MARCA.g), manoC2 = conBrazo(crearManoInserto(ELENCO.maxi.piel, MARCA.g), MARCA.g); scene.add(manoC1, manoC2);   // revolviendo el cajón
+// ================= DÓNDE ESTÁ CADA UNO =================
+const OSC_1 = { x: -3.03, z: -1.0 }, MAX_1 = { x: -1.76, z: -2.2 };     // P1: abajo del elevador / al lado del panel
+const OSC_1M = { x: -3.0, z: -1.35 }, MAX_1M = { x: -1.8, z: -2.1 };          // P1m: el plano a dos, la "10" vacía entre ellos
+const OSC_2 = { x: -2.45, z: -1.75 };                                     // P2b: mira el auto, el reloj al lado
+const MAX_2 = { x: 0.95, z: -2.5 };                                       // P2m: vuelve con el casco
+const OSC_3 = { x: 2.3, z: -1.15 };                                       // al lado de la ventanilla de Walter
+const OSC_H = { x: 0.16, z: FRENTE_W + 0.62 }, MAX_H = { x: 0.94, z: FRENTE_W + 0.62 };   // delante del capó
+const WAL_N = { x: 0.55, z: FRENTE_W + 0.98 };                            // entre los dos
+const MAX_Q1 = { x: -2.78, z: -4.2 };                                    // en el panel, con el lector
+const MAX_Q2 = { x: 0.35, z: FRENTE_W + 0.5 };                            // en el motor de Walter
+const MAX_Q3 = { x: 0.62, z: FRENTE_W + 0.85 };                           // delante del auto, la mano en alto
+const OSC_5 = { x: 0.8, z: -0.85 }, MAX_5 = { x: 1.62, z: -0.95 };       // miran cómo se va
+const OSC_C = { x: -2.62, z: -3.25 };                                     // el cierre, delante del panel
+const Z_SALE = -4.75;                                                      // dónde frena el auto en el portón (Q5)
 // ================= GLOBOS Y RÓTULOS =================
 const GL = {};
 const G2 = (k, lineas, px, vacias) => { const [a, g] = globo2(lineas, px, vacias); GL[k] = g; GL[k + "a"] = a; };
-G2("w1", ["Óscar,", "¿llegó el [radiador?]"], 76, [1]);
-GL.o2 = crearGlobo(["Maxi, ¿[llegó?]"], 86);
-GL.m3 = crearGlobo(["¿Usted lo [pidió?]"], 84);
-GL.o4 = crearGlobo(["Lo pediste [vos.]"], 86);
-GL.o5 = crearGlobo(["[Mañana] llega,", "Walter."], 84);
-GL.w6 = crearGlobo(["¿[Llegó?]"], 92); GL.w6b = crearGlobo(["¿[Llegó?]"], 92);
-GL.o7 = crearGlobo(["[Mañana.]"], 92);
-GL.w8 = crearGlobo(["El sábado me voy", "a [La Paloma], eh."], 76);
-GL.o9 = crearGlobo(["Mañana."], 80);
-G2("o10", ["Hugo,", "¿y el radiador", "de [Walter?]"], 76, [1, 2]);   // (r1) la línea nueva
-GL.h11 = crearGlobo(["Te lo dejé", "el [martes.]"], 84);
-G2("m12", ["Jefe…", "está [sentado arriba.]"], 76, [1]);
-G2("o13", ["Recién, Walter.", "[Recién.]"], 80, [1]);
-G2("o15", ["Radiador para Walter.", "[Pedido.]"], 72, [1]);
-GL.m16 = crearGlobo(["¿Quién lo [pidió?]"], 84);
-G2("o17", ["Yo.", "[Dice acá.]"], 86, [1]);
-GL.h18 = crearGlobo(["Óscar, el [radiador.]"], 78);
-GL.w19 = crearGlobo(["¡[Llegó!]"], 100);
-G2("o20", ["Lo de Sergio viene", "atrasado.", "[Ya le aviso.]"], 72, [2]);
-G2("w21", ["¡Óscar!", "Vine a las [doce.]"], 80, [1]);
-GL.o22 = crearGlobo(["Y sale a las [doce.]"], 80);
-GL.w23 = crearGlobo(["¡A [La Paloma!]"], 88);
-G2("m24", ["Jefe,", "¿y la [caja?]"], 84, [1]);
-G2("o25", ["Tirala.", "Me compré", "un [banquito.]"], 76, [1, 2]);   // (r3) tres renglones: no toca los bordes
+GL.o1 = crearGlobo(["¿Quién tiene", "la de [diez?]"], 78);
+GL.m2 = crearGlobo(["Ayer [estaba.]"], 84);
+GL.o3 = crearGlobo(["Ayer la", "[compré.]"], 88);
+GL.m4 = crearGlobo(["Hay de ocho, de", "nueve y de [once.]"], 76);
+GL.m6 = crearGlobo(["En la ferretería", "preguntan si las", "[coleccionamos.]"], 74);
+G2("w7", ["Óscar, me hace", "un [ruidito.]"], 80, [1]);
+GL.o8 = crearGlobo(["¿Desde [cuándo?]"], 84);
+GL.w9 = crearGlobo(["Desde que", "[vengo acá.]"], 84);
+G2("m10", ["Jefe…", "la de [diez.]"], 86, [1]);
+GL.o11 = crearGlobo(["[¿Cuál?]"], 108);
+GL.w12 = crearGlobo(["¿No venían", "con [el auto?]"], 82);
+G2("m14", ["Yo, jefe.", "En el de [Walter.]"], 80, [1]);
+G2("m16", ["¡Pará, Walter!", "Falta [la de diez.]"], 78, [1]);
+GL.w17 = crearGlobo(["¿Esa tampoco", "venía con el auto?"], 70);
+GL.o18 = crearGlobo(["Esa es [mía,]", "Walter."], 86);
+G2("w19", ["Óscar…", "no hace [ruido.]"], 84, [1]);
+GL.w20 = crearGlobo(["¿Será [grave?]"], 88);
+GL.o21 = crearGlobo(["Andá, Walter."], 86);
+const CLINC = [crearGlobo(["clinc"], 60), crearGlobo(["clinc"], 60), crearGlobo(["clinc"], 72)];
+const NUMC = Array.from({ length: 7 }, (_, i) => crearGlobo([String(i + 1)], 104));   // el contador 1 → 7
 const ROT_ = {
-  p2: crearRotulo([["Lugar ocupado: 5 días", ROJO, 58], ["3 trabajos que no entraron:", null, 46], ["$ 44.400", ROJO, 66]], 50),
-  q1: crearRotulo([["El pedido queda", null, 52], ["en la orden", VERDE, 64]], 52),
-  q3: crearRotulo([["Si el proveedor se atrasa,", null, 48], ["te enterás antes que el cliente", VERDE, 50]], 48),
-  q4: crearRotulo([["Salió al otro día", VERDE, 58], ["el lugar, libre", null, 52]], 52),
+  p2: crearRotulo([["Este año: 7 llaves de diez", null, 56], ["$ 1.400", ROJO, 84], ["10 h 30 de elevador parado", null, 56], ["$ 16.800", ROJO, 104]], 56),
+  q1: crearRotulo([["Cada herramienta,", null, 56], ["con su código", VERDE, 70]], 56),
+  q2: crearRotulo([["Buscando la de diez:", null, 60], ["0 minutos", VERDE, 104]], 60),
+  q4: crearRotulo([["Qué falta, quién la tiene", null, 54], ["y en qué auto", VERDE, 66]], 54),
+  q5: crearRotulo([["Llaves de diez compradas:", null, 58], ["0", VERDE, 130]], 58),
 };
 const GUIAS = [crearGuia(), crearGuia()];
 // ================= CÁMARA =================
 let planoActual = "P1";
-const CAM_GEN = [-0.45, 1.75, 2.4, 1.3, 0.95, -3.4, 50];          // el general desde adentro hacia el portón
-const CAM_O1 = [3.0, 1.45, -4.3, 1.45, 1.2, -1.85, 38];        // Óscar de pie con el mate
-const CAM_M1 = [1.7, 1.5, -0.6, 2.4, 1.2, -3.05, 40];       // Maxi al fondo
-const CAM_PA = [5.3, 1.55, -2.2, 1.95, 1.2, -2.45, 66];   // (r2) desde el costado: los dos enteros, se miran   // (r2) más atrás: los dos enteros   // (r2) más abierto y centrado: los dos enteros   // (r2) más abierto: los dos enteros          // la pausa: Óscar y Maxi se miran
-const CAM_O3 = [2.75, 0.98, 0.8, 1.62, 1.0, -2.3, 42];         // Óscar sentado en la caja (P3)
-const CAM_O3P = [2.75, 1.55, -3.35, 1.7, 0.95, -2.3, 52];       // primer plano: Óscar levanta la vista
-const CAM_M3 = [1.6, 1.0, -1.2, 2.4, 1.3, -3.05, 46];      // contraplano bajo: Maxi baja la vista
-const CAM_OS = [2.85, 1.25, 0.35, 1.62, 0.9, -2.3, 42];         // Óscar se para
-const CAM_K0 = [1.62, 2.3, -1.05, 1.62, 0.24, -2.3, 40];       // la caja desde arriba (empieza el push-in)
-const CAM_K1 = [1.62, 2.08, -1.25, 1.62, 0.24, -2.3, 40];
-const CAM_MX = [1.75, 1.35, -1.45, 2.4, 1.3, -3.05, 44];       // Maxi mira a cámara
-const CAM_HS = [HX + 0.25, 1.5, 2.6, HX, 1.5, -0.2, 44];       // Hugo en su mostrador
-const CAM_Q1 = [2.0, 2.1, -0.3, 2.28, 1.05, -2.45, 44];   // (r1) por encima del hombro derecho de Óscar: la tablet entera
-const CAM_Q4A = [0.15, 1.35, 3.9, -0.6, 0.8, -2.6, 44];   // (r3) el auto de Graciela grande y entero   // (r3) el auto de Graciela grande y entero
-const CAM_P3W = [1.2, 1.45, -2.6, 1.05, 1.28, -4.55, 40];
-const CAM_P3R = [1.1, 1.5, -5.2, 1.5, 1.28, -2.6, 46];
-const CAM_Q4 = [1.2, 1.55, 2.9, 1.3, 1.2, -1.6, 54];
-const CAM_Q1D = [1.6, 1.45, 1.6, 1.5, 1.3, -1.9, 50];           // plano a dos en la tablet
-const CAM_Q2 = [2.8, 2.5, -0.35, 2.78, 1.0, -3.0, 48];   // (r3) desde arriba: Hugo con las manos sobre el banco, la caja y el lector; poco frente de mostrador
-const CAM_Q2P = [OFX + 0.25, 1.35, 2.4, OFX, 1.05, -0.6, 42];      // Walter en su escritorio
-const CAM_Q4D = [1.3, 1.55, 2.7, 1.2, 1.5, -1.1, 56];         // la llave
-const CAM_Q4M = [1.5, 1.4, 1.5, 1.0, 1.1, -2.0, 44];        // Maxi con la caja aplastada
-const CAM_Q4B = [2.3, 1.35, 1.2, 1.62, 1.3, -2.3, 44];         // Óscar se sienta en el banquito
-const CAM_C = [1.75, 1.18, 0.35, 1.62, 1.0, -2.3, 42];          // Óscar a cámara (cierre)
-const CAM_SK = [[T.p3s, ...CAM_OS], [T.p3s + 0.25, ...CAM_OS], [T.p3s + 0.85, ...CAM_K0], [T.p3s + 1.2, ...CAM_K1], [T.p3w, ...push(CAM_K1, 0.04)]];
+const CAM_0 = [-2.75, 1.2, 2.35, -2.75, 1.55, -1.0, 44];          // el cuadro 0 (y Q2): el auto arriba, Óscar abajo, el panel atrás
+const CAM_10 = [-2.16, 1.5, -3.05, -2.13, 1.52, -4.86, 46];       // la silueta "10" vacía
+const CAM_1M = [-2.36, 1.4, 2.7, -2.36, 1.42, -2.0, 46];        // Óscar y Maxi
+const CAM_1O = [-2.35, 1.5, 0.85, -3.03, 1.55, -1.0, 44];       // Óscar cerca
+const CAM_CJ = [CX, 1.75, 0.66, CX, 0, -0.08, 48];                   // el cajón desde arriba
+const CAM_2B = [-2.2, 1.35, 1.6, -2.16, 1.72, -2.0, 46];        // Óscar y el reloj
+const CAM_2M = [0.95, 1.45, 0.45, 0.88, 1.42, -2.5, 46];          // Maxi con el casco
+const CAM_2R = [-1.95, 1.0, 3.6, -2.5, 1.6, -2.5, 50];         // el elevador parado
+const CAM_3 = [0.12, 1.1, 3.85, 0.62, 1.3, -2.6, 46];              // el auto entra
+const CAM_3W = [2.95, 1.55, -0.1, 1.42, 1.42, -1.82, 42];         // Walter en la ventanilla
+const CAM_3O = [1.72, 1.5, -3.25, 2.2, 1.47, -1.15, 46];        // Óscar
+const CAM_3H = [0.55, 0.86, -1.22, 0.55, 1.36, FRENTE_W + 0.62, 74];      // desde el motor: las caras
+const CAM_3I = [0.74, 4.3, FRENTE_W - 0.6, 0.74, 0.9, FRENTE_W - 0.58, 42];   // las siete, desde arriba
+const CAM_3M = [0.85, 1.55, -1.75, 0.98, 1.5, MAX_H.z, 44];
+const CAM_3C = [0.25, 1.55, -1.75, 0.06, 1.5, OSC_H.z, 44];
+const CAM_3N = [0.56, 1.72, -2.75, 0.56, 1.5, FRENTE_W + 0.7, 52];
+const CAM_Q1 = [-1.95, 1.5, -1.45, -2.45, 1.36, -4.4, 46];
+const CAM_Q2M = [-1.25, 1.5, 2.1, 0.2, 1.36, FRENTE_W + 0.3, 46];
+const CAM_Q3 = [1.25, 2.25, 0.05, 1.06, 1.15, -0.98, 38];
+const CAM_Q3M = [0.7, 1.55, -1.75, 0.58, 1.46, MAX_Q3.z, 46];
+const CAM_5V = [2.95, 1.55, Z_SALE + 1.8, 1.42, 1.42, Z_SALE + 0.08, 42];
+const CAM_5P = [1.2, 1.48, -3.9, 1.2, 1.34, -0.9, 54];
+const CAM_5O = [1.0, 1.5, -3.6, 0.7, 1.44, -0.85, 44];
+const CAM_5S = [-1.75, 1.45, 2.5, -1.25, 1.4, -5.0, 54];
+const CAM_C = [-2.55, 1.42, -0.85, -2.62, 1.1, -3.25, 46];
 const PLANOS = [
   // ---- parte 1 ----
-  ["P1", 0, [[0, ...CAM_GEN], [T.p1o, ...push(CAM_GEN, 0.1)]]],
-  ["P1o", T.p1o, [[T.p1o, ...CAM_O1], [T.p1m, ...push(CAM_O1, 0.05)]]],
-  ["P1m", T.p1m, [[T.p1m, ...CAM_M1], [T.p1x, ...push(CAM_M1, 0.05)]]],
-  ["P1x", T.p1x, [[T.p1x, ...push(CAM_O1, 0.06)], [T.p1p, ...push(CAM_O1, 0.1)]]],
-  ["P1p", T.p1p, [[T.p1p, ...CAM_PA], [T.p1c, ...push(CAM_PA, 0.03)]]],
-  ["P1c", T.p1c, "chatH"],                                    // inserto: el chat "Hugo Repuestos"
-  ["P1g", T.p1g, [[T.p1g, ...push(CAM_GEN, 0.04)], [T.p2a, ...push(CAM_GEN, 0.1)]]],
-  ["P2a", T.p2a, [[T.p2a, ...push(CAM_GEN, 0.02)], [T.p2c, ...push(CAM_GEN, 0.09)]]],
-  ["P2c", T.p2c, [[T.p2c, ...push(CAM_GEN, 0.05)], [T.p3, ...push(CAM_GEN, 0.14)]]],
-  ["P3", T.p3, [[T.p3, ...CAM_O3], [T.p3h, ...push(CAM_O3, 0.08)]]],
-  ["P3h", T.p3h, [[T.p3h, ...CAM_HS], [T.p3p, ...push(CAM_HS, 0.06)]]],
-  ["P3p", T.p3p, [[T.p3p, ...CAM_O3P], [T.p3m, ...push(CAM_O3P, 0.04)]]],
-  ["P3m", T.p3m, [[T.p3m, ...CAM_M3], [T.p3s, ...push(CAM_M3, 0.06)]]],
-  ["P3s", T.p3s, CAM_SK],                                     // (r1) un solo movimiento: se para y la cámara sube a la tapa
-  ["P3k", T.p3k, CAM_SK],
-  ["P3w", T.p3w, [[T.p3w, ...CAM_P3W], [T.p3r, ...push(CAM_P3W, 0.06)]]],   // (r1) Walter con la sombrilla, cerca
-  ["P3r", T.p3r, [[T.p3r, ...CAM_P3R], [P1, ...push(CAM_P3R, 0.08)]]],     // (r1) contraplano: lo que ve Walter desde el portón (Óscar tapa la caja)
+  ["P1", 0, [[0, ...CAM_0], [T.push, ...push(CAM_0, 0.05)], [T.push + 0.55, ...CAM_10], [T.p1m, ...push(CAM_10, 0.06)]]],
+  ["P1m", T.p1m, [[T.p1m, ...CAM_1M], [T.p1o, ...push(CAM_1M, 0.05)]]],
+  ["P1o", T.p1o, [[T.p1o, ...CAM_1O], [T.p2, ...push(CAM_1O, 0.08)]]],
+  ["P2", T.p2, [[T.p2, ...CAM_CJ], [T.p2b, ...push(CAM_CJ, 0.05)]]],
+  ["P2b", T.p2b, [[T.p2b, ...CAM_2B], [T.p2m, ...push(CAM_2B, 0.05)]]],
+  ["P2m", T.p2m, [[T.p2m, ...CAM_2M], [T.p2r, ...push(CAM_2M, 0.08)]]],
+  ["P2r", T.p2r, [[T.p2r, ...CAM_2R], [T.p3, ...push(CAM_2R, 0.05)]]],
+  ["P3", T.p3, [[T.p3, ...CAM_3], [T.p3w, ...push(CAM_3, 0.07)]]],
+  ["P3w", T.p3w, [[T.p3w, ...CAM_3W], [T.p3o, ...push(CAM_3W, 0.05)]]],
+  ["P3o", T.p3o, [[T.p3o, ...CAM_3O], [T.p3v, ...push(CAM_3O, 0.04)]]],
+  ["P3v", T.p3v, [[T.p3v, ...push(CAM_3W, 0.08)], [T.p3h, ...push(CAM_3W, 0.16)]]],
+  ["P3h", T.p3h, [[T.p3h, ...CAM_3H], [T.p3i, ...push(CAM_3H, 0.04)]]],
+  ["P3i", T.p3i, [[T.p3i, ...CAM_3I], [T.p3m, ...push(CAM_3I, 0.05)]]],
+  ["P3m", T.p3m, [[T.p3m, ...CAM_3M], [T.p3c, ...push(CAM_3M, 0.06)]]],
+  ["P3c", T.p3c, [[T.p3c, ...CAM_3C], [T.p3n, ...push(CAM_3C, 0.03)]]],
+  ["P3n", T.p3n, [[T.p3n, ...CAM_3N], [T.p3x, ...push(CAM_3N, 0.04)]]],
+  ["P3x", T.p3x, [[T.p3x, ...push(CAM_3C, 0.08)], [P1, ...push(CAM_3C, 0.16)]]],
   // ---- parte 2 ----
-  ["Q1", T.q1, [[T.q1, ...CAM_Q1], [T.q1t, ...push(CAM_Q1, 0.08)]]],   // (r1) por encima del hombro: la tablet entera
-  ["Q1t", T.q1t, "orden"],
-  ["Q1d", T.q1d, [[T.q1d, ...CAM_Q1D], [T.q2, ...push(CAM_Q1D, 0.06)]]],
-  ["Q2", T.q2, [[T.q2, ...CAM_Q2], [T.q2t, ...push(CAM_Q2, 0.07)]]],
-  ["Q2t", T.q2t, "recibido"],
-  ["Q2w", T.q2w, "avisoW"],
-  ["Q2p", T.q2p, [[T.q2p, ...CAM_Q2P], [T.q3, ...push(CAM_Q2P, 0.06)]]],
-  ["Q3", T.q3, "panel"],
-  ["Q4", T.q4, [[T.q4, ...CAM_Q4], [T.q4d, ...push(CAM_Q4, 0.08)]]],
-  ["Q4d", T.q4d, [[T.q4d, ...CAM_Q4D], [T.q4a, ...push(CAM_Q4D, 0.06)]]],
-  ["Q4a", T.q4a, [[T.q4a, ...CAM_Q4A], [T.q4m, ...push(CAM_Q4A, 0.05)]]],
-  ["Q4m", T.q4m, [[T.q4m, ...CAM_Q4M], [T.q4b, ...push(CAM_Q4M, 0.05)]]],
-  ["Q4b", T.q4b, [[T.q4b, ...CAM_Q4B], [T.c, ...push(CAM_Q4B, 0.1)]]],
+  ["Q1", T.q1, [[T.q1, ...CAM_Q1], [T.q1t, ...push(CAM_Q1, 0.08)]]],
+  ["Q1t", T.q1t, "ficha"],
+  ["Q2", T.q2, [[T.q2, ...CAM_0], [T.q2m, ...push(CAM_0, 0.05)]]],
+  ["Q2m", T.q2m, [[T.q2m, ...CAM_Q2M], [T.q2t, ...push(CAM_Q2M, 0.04)]]],
+  ["Q2t", T.q2t, "ficha"],
+  ["Q2r", T.q2r, [[T.q2r, ...push(CAM_0, 0.1)], [T.q3, ...push(CAM_0, 0.16)]]],
+  ["Q3", T.q3, [[T.q3, ...CAM_Q3], [T.q3t, ...push(CAM_Q3, 0.05)]]],
+  ["Q3t", T.q3t, "cierre"],
+  ["Q3m", T.q3m, [[T.q3m, ...CAM_Q3M], [T.q3w, ...push(CAM_Q3M, 0.06)]]],
+  ["Q3w", T.q3w, [[T.q3w, ...CAM_3W], [T.q3o, ...push(CAM_3W, 0.05)]]],
+  ["Q3o", T.q3o, [[T.q3o, ...CAM_3O], [T.q3d, ...push(CAM_3O, 0.05)]]],
+  ["Q3d", T.q3d, "cierre"],
+  ["Q4", T.q4, "afuera"],
+  ["Q5", T.q5, [[T.q5, ...CAM_3], [T.q5v, ...push(CAM_3, 0.05)]]],
+  ["Q5v", T.q5v, [[T.q5v, ...CAM_5V], [T.q5p, ...push(CAM_5V, 0.05)]]],
+  ["Q5p", T.q5p, [[T.q5p, ...CAM_5P], [T.q5w, ...push(CAM_5P, 0.03)]]],
+  ["Q5w", T.q5w, [[T.q5w, ...push(CAM_5V, 0.08)], [T.q5o, ...push(CAM_5V, 0.14)]]],
+  ["Q5o", T.q5o, [[T.q5o, ...CAM_5O], [T.q5s, ...push(CAM_5O, 0.05)]]],
+  ["Q5s", T.q5s, [[T.q5s, ...CAM_5S], [T.c, ...push(CAM_5S, 0.05)]]],
   ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.06)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
