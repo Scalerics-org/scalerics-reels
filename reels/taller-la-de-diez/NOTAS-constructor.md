@@ -81,5 +81,6 @@ paso10.sh usa LRA=14 (con 11 loudnorm pasaba a dinámico).
 - **Sonido:** m10 -6, m16 -2,6, m14 y m2 -2, o11 +2, o8 +0,5 · clinc con pasaaltos 800, motor -6 y música a la mitad en P3 · 0,34 s de aire
   después de "¿Cuál?" · mirada a cámara 0,72 s · sin vibración en el aviso · un solo ding en la orden · motor de salida +4 y freno · el 7 entra
   con el clinc · desde P2 la música no baja en los huecos (por eso medir-sfx.py marca hasta -29 ahí: es música, no un efecto).
+- **Render r2** (30 fps): 49 min 18 s, -14,0 LUFS, pico -3,1 dBTP. check 0 errores.
 - Pasadas: q1 y q2 (cada 0,5 s) + ct (un cuadro antes y después de cada corte), repetidas después del último arreglo. `./pk.sh nombre
   q3+0.3 ...` = pv.sh con tiempos relativos a los beats; `python3 lineas.py` = nivel de cada voz.
