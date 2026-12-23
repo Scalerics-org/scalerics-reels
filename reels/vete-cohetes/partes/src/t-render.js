@@ -12,14 +12,16 @@ function renderAt(tIn) {
   const pl = planoEn(t); planoActual = pl[0]; const pa = planoActual, ins = pl[2] === null, p2 = t >= P2;
   const con = pa === "Q3" || pa === "Q3b" || pa === "Q3t", dia31 = !p2 || t >= T.q5;
   luces(dia31, con); dibujarInterfaz(t);
-  REC.visible = CALLE.visible = CIELO.visible = HOJA.visible = CAMPA.visible = LETRERO.visible = RELOJ.visible = !con; for (const o of CARTEL) o.visible = false;   // cortado por el borde en todos los planos: no se usa CON.visible = con;
+  REC.visible = CALLE.visible = CIELO.visible = HOJA.visible = CAMPA.visible = LETRERO.visible = RELOJ.visible = !con; for (const o of CARTEL) o.visible = false; CON.visible = con;   // el cartel, cortado por el borde en todos los planos: no se usa
   // ---- quién está ----
   const esta = (...l) => l.includes(pa);
+  const escond = esta("P4s", "P4w", "Q5w"); MOSTR.visible = !con && !escond;
+  const sala = pa === "P4";   // (r3) los de P3 siguen ahí en el remate; en el bostezo y el escondite se mira hacia el banco
   const V = {
-    walter: esta("P1", "P1c", "P1e", "P1f", "P2w", "P3", "P4", "P4w", "Q3", "Q5g", "Q5w") || (pa === "Q5" && t >= T.entra),
+    walter: esta("P1", "P1c", "P1e", "P1f", "P2w", "P3", "P4", "P4w", "Q3", "Q5g", "Q5w") || (pa === "Q5" && t >= T.entra - 0.62),
     ines: esta("P1", "P1b", "P1d", "P2", "P2v", "P4i", "Q1", "Q1c", "Q3", "Q3b", "Q5", "Q5n", "Q5t", "C"),
-    bruno: esta("P1", "P2", "P3", "Q1", "Q1c", "Q5", "C"),
-    gerardo: pa === "P3" && t >= T.camp[0] - 0.06, graciela: pa === "P3" && t >= T.camp[1] - 0.06, fila: pa === "P3" && t >= T.camp[2] - 0.06,
+    bruno: esta("P1", "P2", "P3", "P4", "Q1", "Q1c", "Q5", "C"),
+    gerardo: (pa === "P3" && t >= T.camp[0] - 0.06) || (sala && !p2), graciela: (pa === "P3" && t >= T.camp[1] - 0.42) || (sala && !p2), fila: (pa === "P3" && t >= T.camp[2] - 0.5) || (sala && !p2),
   };
   V.simon = V.walter || pa === "C" || pa === "P4s" || pa === "Q3b";
   walter.raiz.visible = V.walter; ines.raiz.visible = V.ines; bruno.raiz.visible = V.bruno; gerardo.raiz.visible = V.gerardo; graciela.raiz.visible = V.graciela; for (const f of FILA) f.raiz.visible = V.fila;
@@ -36,25 +38,25 @@ function renderAt(tIn) {
   if (V.fila) FILA.forEach((f, i) => conPerro(f, [lola, pancho, toto][i], { ...poseDueno(f, FI_P[i], t, T.camp[2], i + 1), ...(t > T.camp[2] + 0.42 ? { giro: 0.12 * (i - 1) + 0.15 } : {}) }, V3(0.12, 0.06, 0.25), 0.1));
   // ---- la correa ----
   const cv = V.simon && pa !== "C"; for (const c of CORREAS) c.visible = cv;
-  if (cv) { simon.collar.updateMatrixWorld(true); const S = pa === "Q3" || pa === "Q3b" ? SI_Q : SI_P;
+  if (cv) { simon.collar.updateMatrixWorld(true); const S = pa === "Q3" || pa === "Q3b" ? SI_Q : escond ? SI_E : SI_P;
     if (pa === "Q3" || pa === "Q3b") ponerCorrea(pa === "Q3b" ? V3(CX - 0.55, 1.0, -0.5) : manoMundo(walter, "I", _a).clone(), simon.collar.localToWorld(V3(-0.09, 0, 0.05)), 0.14);
     else if (pa === "P4s" || pa === "P4w" || pa === "Q5w") ponerCorrea(deSimon(S, -0.5, 0.012, -0.32), simon.collar.localToWorld(V3(-0.1, -0.01, 0.03)), 0.12);
     else ponerCorrea(manoMundo(walter, "D", _a).clone(), simon.collar.localToWorld(V3(0.09, 0, 0.05)), 0.1); }
   // ---- objetos ----
-  TABM.visible = p2 && !con && pa !== "Q5n"; TABC.visible = con; FICHERO.visible = !con; FCAJON.position.z = pa === "P2" ? 0.24 * eo(sg(t, T.p2, T.p2 + 0.25)) : 0;
+  TABM.visible = p2 && !con && pa !== "Q5n" && !escond; TABC.visible = con; FICHERO.visible = !con && !escond; FCAJON.position.z = pa === "P2" ? 0.24 * eo(sg(t, T.p2, T.p2 + 0.25)) : 0;
   FICHA.visible = pa === "P2" && t > T.p2 + 0.14; if (FICHA.visible) { const m = manoMundo(bruno, "I", _a); bruno.cuerpo.getWorldQuaternion(_q); const u = eio(sg(t, T.p2 + 0.35, T.p2 + 0.75)); FICHA.position.copy(m).add(V3(0.0, 0.03, -0.03)); FICHA.quaternion.copy(_q); FICHA.rotateX(-0.25 * u); FICHA.rotateY(Math.PI); FICHA.translateY(0.125); }
   BIROME.visible = false;
-  MATE.visible = !con; if (pa === "Q1" || pa === "Q1c") { MATE.position.copy(manoMundo(bruno, "D", _a)).add(V3(0.0, -0.06, -0.05)); MATE.rotation.set(0, 2.2, 0); } else { MATE.position.set(1.97, MOS.alto, MOS.z + 0.12); MATE.rotation.set(0, 0, 0); }
+  MATE.visible = !con && !escond; if (pa === "Q1" || pa === "Q1c") { MATE.position.copy(manoMundo(bruno, "D", _a)).add(V3(0.0, -0.06, -0.05)); MATE.rotation.set(0, 2.2, 0); } else { MATE.position.set(1.97, MOS.alto, MOS.z + 0.12); MATE.rotation.set(0, 0, 0); }
   CELW.visible = pa === "Q3" || pa === "Q3b"; if (CELW.visible) { const m = manoMundo(walter, "D", _a); CELW.position.copy(m).add(V3(0.0, 0.1, 0.045)); walter.cuerpo.getWorldQuaternion(_q); CELW.quaternion.copy(_q); CELW.rotateX(-0.1); }
-  PAN_D.visible = (pa === "Q5g" && t >= T.saca + 0.05) || esta("Q5p", "Q5n", "Q5t", "C");
-  if (pa === "Q5g") { walter.raiz.updateMatrixWorld(true); const a = manoMundo(walter, "I", _a), b = manoMundo(walter, "D", _b), u = eio(sg(t, T.saca + 0.14, T.saca + 0.36)), m = a.clone().add(V3(Math.cos(G_WI) * 0.15, -0.04, -Math.sin(G_WI) * 0.15)); PAN_D.position.copy(a).lerp(b, 0.5).add(V3(Math.sin(G_WI) * 0.05, -0.1, Math.cos(G_WI) * 0.05)).lerp(m, 1 - u); PAN_D.rotation.set(0, G_WI, 0); } else { PAN_D.position.set(0.37, MOS.alto, MOS.z + 0.03); PAN_D.rotation.set(0, pa === "C" ? 0.2 : Math.PI + 0.35, 0); }
+  PAN_D.visible = pa === "Q5g" || esta("Q5p", "Q5n", "Q5t", "C");
+  if (pa === "Q5g") { walter.raiz.updateMatrixWorld(true); const a = manoMundo(walter, "I", _a), b = manoMundo(walter, "D", _b), u = eio(sg(t, T.saca + 0.14, T.saca + 0.36)), w = 0.09 * eio(sg(t, T.saca, T.saca + 0.14)), m = a.clone().add(V3(Math.cos(G_WI) * w, -0.08, -Math.sin(G_WI) * w)); PAN_D.position.copy(a).lerp(b, 0.5).add(V3(Math.sin(G_WI) * 0.05, -0.1, Math.cos(G_WI) * 0.05)).lerp(m, 1 - u); PAN_D.rotation.set(0, G_WI, 0); } else { PAN_D.position.set(0.37, MOS.alto, MOS.z + 0.03); PAN_D.rotation.set(0, pa === "C" ? 0.2 : Math.PI + 0.35, 0); }
   // el cartel, la puerta, la campanita, el reloj
   LETG.rotation.y = pa === "C" ? Math.PI * eio(sg(t, T.gira, T.gira + 0.5)) : 0; LETG.position.z = 0.32 * Math.sin(LETG.rotation.y);   // (r1) gira despegado del marco
-  { let a = 0; if (pa === "P3") a = 1; if (pa === "Q5") a = eo(sg(t, T.entra - 0.2, T.entra + 0.12)) * (1 - eio(sg(t, T.llega + 0.05, T.llega + 0.45))); HOJA.rotation.y = -2.6 * a; }   // (r1) del todo abierta, contra la pared: no toca a nadie
+  { let a = 0; if (pa === "P3" || sala) a = 1; if (pa === "Q5") a = eo(sg(t, T.entra - 0.2, T.entra + 0.12)) * (1 - eio(sg(t, T.llega + 0.05, T.llega + 0.45))); HOJA.rotation.y = -2.6 * a; }   // (r1) del todo abierta, contra la pared: no toca a nadie
   { let s = 0; for (const c of [0, ...T.camp, T.entra]) if (t >= c && t < c + 1) s = Math.sin((t - c) * 26) * 0.5 * (1 - (t - c)); CAMPA.rotation.z = s; }
   RELOJ.userData.poner(...(dia31 ? [5, 50] : [10, 0]), Math.floor(t * 1) % 60);
   // el cohete (en el cielo, por la vidriera)
-  if (pa === "P4") ponerCohete(t, T.boom, V3(-2.08, 1.72, ZF - 0.85), 0.52); else ponerCohete(0, 99, V3(0, 0, 0), 1);
+  if (pa === "P4") ponerCohete(t, T.boom, V3(-2.02, 1.84, ZF - 0.85), 0.42); else ponerCohete(0, 99, V3(0, 0, 0), 1);
   if (pa === "Q5p") { DESTELLO.visible = false; }
   // ---- cámara ----
   if (!ins) ponerCam(catmull(pl[2], t), t);
@@ -95,8 +97,8 @@ function tarjetas(t) {
   if (pa === "P4i") habla(GL.i8, ines, T.i8);
   if (pa === "P4w" && t >= T.w9) { const [x, y] = coronillaPx(walter); ponerGlobo(GL.w9, 800, 400, ent(T.w9), [x + 40, y + 10], 1); }
   if (pa === "Q1") ponerGlobo(GL.c16, 540, 230, 1, null);
-  if (pa === "Q1i") { if (t < T.b11) ponerGlobo(GL.rq1, 540, 190, ent(T.rq1), null, 1); else ponerGlobo(GL.b11, 540, 200, ent(T.b11), null, 1); }
-  if (pa === "Q1c") { if (t < T.i12) habla(GL.b11, bruno, T.q1c - 1); else habla(GL.i12, ines, T.i12); }
+  if (pa === "Q1i") { ponerGlobo(GL.rq1, 540, 190, ent(T.rq1), null, 1); }
+  if (pa === "Q1c") { if (t < T.i12) habla(GL.b11, bruno, T.b11 - 0.1); else habla(GL.i12, ines, T.i12); }
   if (pa === "Q2") { if (t >= T.rq2) ponerGlobo(GL.rq2, 540, 160, ent(T.rq2), null, 1); }
   if (pa === "Q3") { ponerGlobo(GL.c24, 540, 230, 1, null); habla(GL.w5b, walter, T.w5b); }
   if (pa === "Q3b") habla(GL.i13, ines, T.i13);

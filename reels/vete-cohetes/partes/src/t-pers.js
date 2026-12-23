@@ -2,7 +2,7 @@
 // LOS PERSONAJES Y LOS PERROS
 // =====================================================================================================
 const PJ = (c, extra = {}) => crearPersonaje({ ...c, dedos: true, parpadeoCada: 999, labioContorno: true, ...extra });
-const bruno = PJ(ELENCO.bruno), walter = PJ(ELENCO.walter, { cuello: null }), gerardo = PJ(ELENCO.gerardo), graciela = PJ(ELENCO.clienta), ines = PJ(ELENCO.ines, { sinFlequillo: true });
+const bruno = PJ(ELENCO.bruno), walter = PJ(ELENCO.walter, { cuello: null }), gerardo = PJ(ELENCO.gerardo), graciela = PJ(ELENCO.clienta, { lentesSimples: true }), ines = PJ(ELENCO.ines, { sinFlequillo: true });
 // la fila de la vereda (sin nombre): tres vecinos con su perro en brazos
 const f1 = PJ(ELENCO.gerardo, { nombre: "f1", piel: PIEL.trigueña, pelo: PELO.negro, peinado: "corto", bigote: null, cejasColor: 0x221a16, camisa: 0x365f28, cuello: MARCA.cr, pantalon: MARCA.navy2, panza: 1.0 });
 const f2 = PJ(ELENCO.ines, { nombre: "f2", pelo: 0x3b2a22, camisa: MARCA.cr, cuello: MARCA.navy, pantalon: MARCA.navy3, sinFlequillo: true });
@@ -18,7 +18,7 @@ for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMes
 const CARTERA = new THREE.Group(); ines.cuerpo.add(CARTERA);
 { const cu = mat(0x8a5a34, 0.6); const s = 1;   // al hombro izquierdo (+x)
   CARTERA.add(caja(0.1, 0.22, 0.27, cu, s * 0.345, -0.02, -0.02, 0.035)); CARTERA.add(caja(0.108, 0.1, 0.275, mat(0x6e4526, 0.6), s * 0.345, 0.05, -0.02, 0.03)); CARTERA.add(caja(0.012, 0.035, 0.05, mat(0xd8b45a, 0.35, { metalness: 0.4 }), s * 0.402, 0.02, -0.02, 0.005));
-  CARTERA.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(0.345, 0.09, 0.07), V3(0.325, 0.3, 0.07), V3(0.27, 0.485, 0.045), V3(0.245, 0.522, 0.0), V3(0.27, 0.485, -0.06), V3(0.325, 0.3, -0.1), V3(0.345, 0.09, -0.11)]), 48, 0.013, 8), cu)); sombras(CARTERA); }   // (r1) una sola tira que rodea el hombro
+  CARTERA.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(0.335, 0.09, 0.08), V3(0.285, 0.27, 0.155), V3(0.2, 0.42, 0.16), V3(0.15, 0.5, 0.075), V3(0.145, 0.522, 0.0), V3(0.15, 0.5, -0.075), V3(0.2, 0.42, -0.16), V3(0.285, 0.27, -0.155), V3(0.335, 0.09, -0.12)]), 48, 0.013, 8), cu)); sombras(CARTERA); }   // (r1) una sola tira que rodea el hombro
 const simon = crearPerro({ ...PERROS.simon }), coco = crearPerro({ ...PERROS.coco, escala: 0.6 }), mora = crearPerro({ ...PERROS.mora, escala: 0.6 });
 const lola = crearPerro({ ...PERROS.lola, escala: 0.6 }), pancho = crearPerro({ ...PERROS.pancho, escala: 0.6 }), toto = crearPerro({ ...PERROS.toto, escala: 0.6 });
 const PERRITOS = [simon, coco, mora, lola, pancho, toto];

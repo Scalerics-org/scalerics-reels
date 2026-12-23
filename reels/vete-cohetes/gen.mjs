@@ -35,7 +35,7 @@ const P2 = r2(P1 + LEN.nar + 0.1);
 // ---- parte 2 ----
 // Q1 16/11: la tablet suena sola · Q1i el panel de avisos · Q1c "¿Ahora? Estamos en noviembre." / "Por eso."
 T.ding = r2(P2 + 0.08); T.q1i = r2(P2 + 0.5); T.rq1 = r2(T.q1i + 0.1); T.til = [0.25, 0.42, 0.59, 0.76].map((d) => r2(T.q1i + d));
-T.q1c = r2(T.q1i + 1.5); T.b11 = r2(T.q1c - 0.02); T.i12 = r2(T.b11 + LEN.b11 + 0.42);
+T.q1c = r2(T.q1i + 2.0); T.b11 = r2(T.q1c + 0.01); T.i12 = r2(T.b11 + LEN.b11 + 0.42);
 // Q2 el celular de Walter
 T.q2 = r2(T.i12 + LEN.i12 + 0.15); T.toca = r2(T.q2 + 2.2); T.reservado = r2(T.toca + 0.1); T.rq2 = r2(T.q2 + 0.08);
 // Q3 24/11, 10:00: el consultorio
@@ -43,8 +43,8 @@ T.q3 = r2(T.q2 + 3.0); T.w5b = r2(T.q3 + 0.12); T.q3b = r2(T.w5b + LEN.w5 + 0.12
 // Q4 diciembre: el panel
 T.q4 = r2(T.q3t + 0.85); T.sem = [0.06, 0.21, 0.36, 0.51].map((d) => r2(T.q4 + d)); T.ren = [0.8, 0.92, 1.05].map((d) => r2(T.q4 + d)); T.rq4 = r2(T.q4 + 0.55);
 // Q5 31/12, 17:50: el mismo encuadre del cuadro 0, vacío · entra Walter · "Gracias." · el cohete · "Simón." · "Te abro ficha."
-T.q5 = r2(T.q4 + 2.5); T.cero = r2(T.q5 + 0.3); T.entra = r2(T.q5 + 0.72); T.llega = r2(T.entra + 0.85); T.w1b = r2(T.entra + 0.45);
-T.q5g = r2(T.w1b + LEN.w1 + 0.56); T.saca = r2(T.q5g + 0.08); T.w14 = r2(T.saca + 0.36);
+T.q5 = r2(T.q4 + 2.32); T.cero = r2(T.q5 + 0.3); T.entra = r2(T.q5 + 0.64); T.llega = r2(T.entra + 0.85); T.w1b = r2(T.entra + 0.45);
+T.q5g = r2(T.w1b + LEN.w1 + 0.46); T.saca = r2(T.q5g + 0.08); T.w14 = r2(T.saca + 0.36);
 T.q5p = r2(T.w14 + LEN.w14 + 0.2); T.boom2 = r2(T.q5p + 0.12); T.q5n = r2(T.q5p + 0.6); T.i8b = r2(T.q5n + 0.06);
 T.q5w = r2(T.i8b + LEN.i8 + 0.02); T.w9b = r2(T.i8b + LEN.i8 + 0.42);
 T.q5t = r2(T.w9b + LEN.w9 + 0.35); T.i15 = r2(T.q5t + 0.1); T.toca2 = r2(T.i15 + 0.6);
@@ -234,7 +234,7 @@ const noti = (t, techo = -37) => s("sfx/notification.mp3", t, 0, { techo, dur: 0
 const campanita = (t, techo = -35) => s("sfx/campanita.wav", t, 0, { techo, dur: 0.9, fin: 0.3 });
 const ambiente = (a, b, techo = -52) => s("sfx/zumbido-lazo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.05, fin: 0.08, techo, lp: 900 });
 // el cohete: "Firecracker with wick #4" (#1140, BigSoundBank, CC0), contenido y como del otro lado del vidrio
-const cohete = (t, techo = -31) => s("sfx/cohete.wav", t - 0.05, 0, { techo: -29.6, libre: true, pico: 3, hp: 300, lp: 6500 });   // (r1) con cuerpo en los medios: se oye en un celular
+const cohete = (t, techo = -29.6) => s("sfx/cohete.wav", t - 0.05, 0, { techo, libre: true, pico: 3, hp: 300, lp: 6500 });   // (r1) con cuerpo en los medios: se oye en un celular
 // ---- parte 1 ---- (la música se corta seca 0,3 s antes del cohete)
 s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.boom - 0.3), fin: 0.03, techo: -30, duck: [[r2(T.p1e - 0.3), r2(T.p1f + 0.2), 0.75], [r2(T.p3 - 0.2), r2(T.boom), 0.42]] });
 ambiente(0, P1);
@@ -268,10 +268,10 @@ whoosh(T.q2, -44); vibra(T.q2 + 0.05, -39, 0.35); noti(T.q2 + 0.1, -38); toque(T
 s("sfx/k-cloth_1.wav", T.q3 + 0.02, 0, { techo: -38, dur: 0.35, fin: 0.1 });
 voz("w5", T.w5b, 0.5); voz("i13", T.i13); ding(T.hecha, -36);
 whoosh(T.q4, -46); T.sem.forEach((a, i) => tic(a + 0.05, -37, i)); pop(T.ren[0], -40); pop(T.ren[1], -40); ding(T.ren[2], -34);
-tic(T.cero, -36, 1); s("sfx/puerta-abre.wav", T.entra - 0.14, 0, { techo: -34, dur: 0.6, fin: 0.15 }); campanita(T.entra - 0.02, -34); for (let i = 0; i < 4; i++) s(`sfx/paso-${i}.wav`, T.entra + 0.12 + i * 0.19, 0, { techo: -42 });
+tic(T.cero, -36, 1); s("sfx/puerta-abre.wav", T.entra - 0.24, 0, { techo: -34, dur: 0.6, fin: 0.15 }); campanita(T.entra - 0.02, -34); for (let i = 0; i < 4; i++) s(`sfx/paso-${i}.wav`, T.entra + 0.12 + i * 0.19, 0, { techo: -42 });
 voz("w1", T.w1b); s("sfx/bsb-papel.wav", T.saca, 0, { techo: -36, dur: 0.5, fin: 0.15 }); pop(T.saca + 0.22, -40);
-voz("w14", T.w14, 2);
-cohete(T.boom2);
+voz("w14", T.w14, 0.5);
+cohete(T.boom2, -30);
 voz("i8", T.i8b); voz("w9", T.w9b, -2, { lp: 5000 });
 voz("i15", T.i15); toque(T.toca2, -34); whoosh(T.q5i, -46); tic(T.nm, -36, 0); ding(T.na, -34);
 s("bgm/pizzicato.wav", T.q5i, 0, { desde: 1.0, dur: r2(DUR - T.q5i), fi: 0.3, fin: 0.5, techo: -30 });

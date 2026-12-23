@@ -12,9 +12,16 @@ const PAN = { x0: -0.08, x1: 0.78, y0: 0.72, y1: 2.15 };            // el paño 
 const MOS = { x0: 0.3, x1: 2.1, z: 0.02, d: 0.55, alto: 1.02 };
 const REC = new THREE.Group(); scene.add(REC);
 const FRENTE = new THREE.Group(); scene.add(FRENTE);
+const MOSTR = new THREE.Group(); scene.add(MOSTR);
 const cartelT = lienzo(1400, 300, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.textAlign = "left"; x.textBaseline = "middle"; ajustar(x, "VETERINARIA INÉS", 800, 150, w - 330); x.fillText("VETERINARIA INÉS", 290, h / 2 + 10); huella(x, 150, h / 2 + 10); x.fillStyle = "#5ce611"; x.fillRect(40, h - 30, w - 80, 12); });
 const posterT = lienzo(400, 520, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.strokeStyle = "#0b1220"; x.lineWidth = 14; x.lineJoin = "round"; x.lineCap = "round"; x.strokeRect(24, 24, w - 48, h - 48); x.fillStyle = "#0b1220"; huella(x, w / 2, 215, 1.9); x.fillStyle = "#5ce611"; x.fillRect(60, 420, w - 120, 26); });
 const CARTEL = [];
+// (r3) la franja de arriba de una pared que mira a +z: estante con cajas y banderines
+function adorno(g, x0, x1, z, y) {
+  g.add(caja(x1 - x0, 0.035, 0.24, M.cr, (x0 + x1) / 2, y, z + 0.12, 0.008)); const n = Math.floor((x1 - x0) / 0.36); for (let i = 0; i < n; i++) { const h = [0.2, 0.26, 0.17, 0.23][i % 4]; g.add(caja(0.24, h, 0.16, [M.cr2, M.g, M.edge, M.cr, M.gd][i % 5], x0 + 0.2 + i * 0.36, y + 0.018 + h / 2, z + 0.12, 0.02)); }
+  const s = new THREE.Shape(); s.moveTo(-0.1, 0); s.lineTo(0.1, 0); s.lineTo(0, -0.19); s.closePath(); const tg = new THREE.ExtrudeGeometry(s, { depth: 0.008, bevelEnabled: false });
+  for (let x = x0 + 0.05, i = 0; x < x1; x += 0.25, i++) g.add(mesh(tg, [M.g, M.cr, M.edge][i % 3], x, 2.95 - 0.05 * Math.sin(((i % 6) / 6) * Math.PI), z + 0.28));
+}
 {
   const piso = mesh(new THREE.PlaneGeometry(10, 12), new THREE.MeshStandardMaterial({ map: pisoT, roughness: 0.85 }), 0, 0, 2.6 + (ZF + 3.4)); piso.rotation.x = -Math.PI / 2; piso.castShadow = false; REC.add(piso);
   { const g = new THREE.Group(); g.position.z = ZF; REC.add(g);
@@ -35,7 +42,7 @@ const CARTEL = [];
   [[-0.35, 1.29, M.g], [-0.14, 1.28, M.cr], [0.08, 1.29, M.navy3], [0.3, 1.71, M.g], [-0.3, 1.7, M.navy3]].forEach(([x, y, m]) => st.add(mesh(new THREE.SphereGeometry(0.075, 20, 14), m, x, y, 0)));
   for (const [x, y, m] of [[0.32, 1.25, M.gd], [0.0, 1.67, M.cr2]]) { const c = mesh(new THREE.TorusGeometry(0.06, 0.02, 8, 22), m, x, y + 0.03, 0.02); st.add(c); }
   // ---- EL MOSTRADOR ----
-  const mo = new THREE.Group(); mo.position.set((MOS.x0 + MOS.x1) / 2, 0, MOS.z); REC.add(mo);
+  const mo = new THREE.Group(); mo.position.set((MOS.x0 + MOS.x1) / 2, 0, MOS.z); MOSTR.add(mo);   // (r3) aparte: se esconde cuando la cámara pasa por ahí
   const W = MOS.x1 - MOS.x0;
   mo.add(caja(W + 0.08, 0.05, MOS.d + 0.08, M.cr, 0, MOS.alto - 0.025, 0, 0.012));
   mo.add(caja(W, MOS.alto - 0.05, MOS.d, M.navy3, 0, (MOS.alto - 0.05) / 2, 0, 0.012));
@@ -45,6 +52,9 @@ const CARTEL = [];
   // el cartel de la pared del fondo, arriba de la ventana
   { const c1 = caja(1.24, 0.28, 0.04, M.navy3, 1.62, 2.02, ZF + 0.02, 0.01), c2 = plano(1.18, 0.253, cartelT, 1.62, 2.02, ZF + 0.045); scene.add(c1, c2); CARTEL.push(c1, c2); }
   REC.add(plano(0.5, 0.65, posterT, 1.62, 1.4, ZF + 0.012));
+  // (r3) la pared de la puerta, arriba: un estante con cajas y los banderines (hasta el reloj)
+  adorno(REC, -2.2, 0.62, ZF, 2.36);
+  { const g = new THREE.Group(); g.position.x = XL; g.rotation.y = Math.PI / 2; REC.add(g); adorno(g, -1.2, 1.85, 0, 2.2); }
   sombras(REC);
   // ---- EL FRENTE (detrás del mostrador): pared, dos estantes con bolsas y juguetes, la cartelera ----
   { const g = new THREE.Group(); g.position.z = ZD; g.rotation.y = Math.PI; FRENTE.add(g); pared(g, -XR - 0.1, -XL + 0.1);
@@ -59,7 +69,7 @@ const CARTEL = [];
     for (let i = 0; i < 17; i++) { const x = -2.1 + i * 0.262, y = 2.86 - 0.07 * Math.sin(((i % 6) / 6) * Math.PI); const b = mesh(tg, [M.g, M.cr, M.edge][i % 3], x, y, 0.05); g.add(b); }
     sombras(FRENTE); }
 }
-fusionar(REC); fusionar(FRENTE);
+sombras(MOSTR); fusionar(REC); fusionar(FRENTE); fusionar(MOSTR);
 // ---- LA CALLE: vereda, cordón, asfalto, las casas de enfrente, un árbol y el cielo (cambia de luz) ----
 const CALLE = new THREE.Group(); scene.add(CALLE);
 const CIELO = new THREE.Mesh(new THREE.PlaneGeometry(30, 14), new THREE.MeshBasicMaterial({ color: 0xbcd9ea, toneMapped: false })); CIELO.position.set(0, 5, -13); scene.add(CIELO);
@@ -117,7 +127,7 @@ const CMD = { x: 0.95, z: CZF + 0.32, alto: 0.92 };     // la mesada (contra el 
   // la mesa de acero (contra la pared izquierda, al fondo)
   const m = new THREE.Group(); m.position.set(-1.45, 0, -1.35); CON.add(m);
   m.add(caja(1.0, 0.05, 0.58, M.acero, 0, 0.835, 0, 0.02)); m.add(caja(0.9, 0.012, 0.48, M.goma, 0, 0.863, 0, 0.005)); m.add(mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.78, 18), M.acero, 0, 0.4, 0)); m.add(mesh(new THREE.CylinderGeometry(0.3, 0.32, 0.05, 28), M.acero, 0, 0.025, 0));
-  CON.add(plano(0.5, 0.65, posterT, -1.45, 1.55, CZF + 0.012));
+  CON.add(plano(0.5, 0.65, posterT, -1.45, 1.55, CZF + 0.012)); adorno(CON, -2.0, 2.2, CZF, 2.3);
   sombras(CON);
 }
 fusionar(CON);

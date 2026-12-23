@@ -24,9 +24,15 @@ function walterEscondido(S, t, u, cara) {
 }
 const completarP = (p) => ({ ...BRAZOS.costado, ...p });
 const MIEDITO = { ojos: { abiertos: 1, tension: 0.2, x: 0.2, y: 0.15 }, cejas: { alto: 0.75, ang: 0.85 }, boca: { sonrisa: -0.35, abierta: 0, ancho: 0.75 } };
+// (r3) un camino por puntos [t, x, z]: posición y giro según por dónde va; al final, el giro de llegada
+function camino(t, P, gFin) {
+  let i = 0; while (i < P.length - 2 && t >= P[i + 1][0]) i++; const a = P[i], b = P[i + 1], u = sg(t, a[0], b[0]), g = (q, r) => Math.atan2(r[1] - q[1], r[2] - q[2]);
+  const g0 = g(a, b), g1 = i + 2 < P.length ? g(b, P[i + 2]) : gFin, gp = i > 0 ? g(P[i - 1], a) : g0;
+  return { x: lerp(a[1], b[1], u), z: lerp(a[2], b[2], u), giro: u < 0.3 ? lerp(lerp(gp, g0, 0.5), g0, u / 0.3) : u > 0.7 ? lerp(g0, lerp(g0, g1, i + 2 < P.length ? 0.5 : 1), (u - 0.7) / 0.3) : g0 };
+}
 function poseWalter(t) {
   const pa = planoActual;
-  if (pa === "P4s" || pa === "P4i" || pa === "P4w" || pa === "Q5w" || pa === "Q5n") { const t9 = pa === "Q5w" ? T.w9b : T.w9; const p = walterEscondido(SI_P, t, eio(sg(t, t9 - 0.4, t9 - 0.05)), MIEDITO); hablarVoz("walter", p, t, 0.45); return p; }
+  if (pa === "P4s" || pa === "P4i" || pa === "P4w" || pa === "Q5w" || pa === "Q5n") { const t9 = pa === "Q5w" ? T.w9b : T.w9; const p = walterEscondido(SI_E, t, eio(sg(t, t9 - 0.4, t9 - 0.05)), MIEDITO); hablarVoz("walter", p, t, 0.45); return p; }
   if (pa === "Q3" || pa === "Q3b") {
     const g = giroA(WA_Q, { x: CX + 0.2, z: 1.6 });
     const p = poseEn(t, [[0, { x: WA_Q.x, z: WA_Q.z, giro: g, ...ORGULLO, ...aC(0.15, -0.04), manoI: [0.3, 0.1, 0.12], manoD: [-0.46, 0.84, 0.2], codoD: [-1, -0.6, 0.0], codoI: [0.8, -0.5, -0.3] }], [r2(T.q3b + 0.15), { ...aC(0.35, 0.02), ...FELIZ, manoD: [-0.3, 0.4, 0.3] }, 0.35]]);
@@ -34,14 +40,14 @@ function poseWalter(t) {
   }
   const base = { x: WA_P.x, z: WA_P.z, giro: G_WI, manoD: [-0.3, 0.12, 0.2], codoD: [-0.8, -0.5, -0.4], manoI: [0.27, 0.16, 0.24], codoI: [0.8, -0.5, -0.4] };
   if (t >= P2) {   // Q5: entra por la puerta, agitado; el pan dulce sale de atrás de la espalda
-    const atras = { manoI: [0.14, 0.06, -0.27], codoI: [1, -0.1, -0.5] };
-    const p = poseEn(t, [[0, { ...base, ...atras, ...CORRIDO, ...aC(0, 0) }], [r2(T.saca), { ...aC(0, 0.02), ...BUENA }, 0.3], [r2(T.saca + 0.14), { manoI: [0.42, 0.18, 0.08], codoI: [1, -0.3, -0.4] }, 0.14], [r2(T.saca + 0.36), { manoI: [0.165, 0.29, 0.37], codoI: [0.9, -0.5, 0], manoD: [-0.165, 0.29, 0.37], codoD: [-0.9, -0.5, 0], ...BUENA, cejas: { alto: 0.5, ang: 0.35 } }, 0.22]]);
-    const u = sg(t, T.entra, T.llega); if (u < 1) { const A = { x: -0.5, z: -3.3 }, B = { x: -0.48, z: -2.2 }; const c = eio(u) * 2; const a = c < 1 ? A : B, b = c < 1 ? B : WA_P, k = c < 1 ? c : c - 1; p.x = lerp(a.x, b.x, k); p.z = lerp(a.z, b.z, k); p.giro = lerp(0.1, G_WI, sg(u, 0.55, 1)); p.paso = 1 - sg(u, 0.85, 1); p.pasoVel = 14; }
+    const atras = { manoI: [0.1, 0.06, -0.3], codoI: [1, -0.1, -0.5] };
+    const p = poseEn(t, [[0, { ...base, ...atras, ...CORRIDO, ...aC(0, 0) }], [r2(T.saca), { ...aC(0, 0.02), ...BUENA }, 0.3], [r2(T.saca + 0.14), { manoI: [0.33, 0.16, 0.06], codoI: [1, -0.3, -0.4] }, 0.14], [r2(T.saca + 0.36), { manoI: [0.165, 0.29, 0.37], codoI: [0.9, -0.5, 0], manoD: [-0.165, 0.29, 0.37], codoD: [-0.9, -0.5, 0], ...BUENA, cejas: { alto: 0.5, ang: 0.35 } }, 0.22]]);
+    if (t < T.llega) { Object.assign(p, camino(t, [[T.entra - 0.62, -2.75, -3.42], [T.entra + 0.08, -0.62, -3.3], [T.entra + 0.42, -0.48, -2.2], [T.llega, WA_P.x, WA_P.z]], G_WI)); p.paso = 1 - sg(t, T.llega - 0.13, T.llega); p.pasoVel = 14; p.cabeza = { ...p.cabeza, giro: -0.75 * (1 - sg(t, T.entra - 0.05, T.entra + 0.2)) }; }   // (r3) viene por la vereda, desde el costado
     p.respira = 3; hablarVoz("walter", p, t, 0.6); return p;
   }
   if (pa === "P4") {
     const b = T.boom;
-    const p = poseEn(t, [[0, { ...base, giro: 0.35, ...aC(0.1, 0), ...BUENA }], [r2(b + 0.1), { ...SUSTO, ...aC(-0.05, -0.05), manoI: [0.3, 0.6, 0.25], codoI: [1, -0.4, 0], aplasta: -0.05 }, 0.08], [r2(b + 0.42), { x: -0.5, z: -1.0, y: -0.3, inclina: 0.3, aplasta: 0.1, talones: 0.6, manoD: [-0.16, 0.42, 0.3], manoI: [0.2, 0.45, 0.28] }, 0.22]]);
+    const p = poseEn(t, [[0, { ...base, giro: 0.35, ...aC(0.1, 0), ...BUENA }], [r2(b + 0.1), { ...SUSTO, ...aC(-0.05, -0.05), manoI: [0.3, 0.6, 0.25], codoI: [1, -0.4, 0], aplasta: -0.05 }, 0.08], [r2(b + 0.42), { x: -0.5, z: -1.0, y: -0.17, inclina: 0.35, aplasta: 0.1, talones: 0.6, manoD: [-0.16, 0.42, 0.3], manoI: [0.2, 0.45, 0.28] }, 0.22]]);
     return p;
   }
   const p = poseEn(t, [
@@ -84,6 +90,7 @@ function poseInes(t) {
     [r2(T.i7 + 0.8), { ...MEDIA, ...aC(0.02, 0.02, 0.05) }, 0.25],
     [r2(T.p3), { ...aC(0.2, 0.02), ...SECA, ...BRAZOS.costado }, 0.02],
   ]);
+  if (p.ojos.abiertos > 0.5) p.ojos.abiertos = Math.max(0.96, p.ojos.abiertos);   // (r3) sin el párpado, que asomaba por el flequillo
   p.t = t; hablarVoz("ines", p, t, 0.55); return p;
 }
 const MANO_CARTEL = V3(0.37, 1.55, ZF + 0.12);
@@ -93,7 +100,7 @@ function poseBruno(t) {
   if (pa === "P2") {
     const a = T.p2;
     p = poseEn(t, [[0, { x: BR_F.x, z: BR_F.z, giro: Math.PI - 0.1, inclina: 0.15, ...aC(-0.3, 0.2), ...LEE, ojos: { abiertos: 0.84, y: -0.8 }, ...BRAZOS.costado, manoI: [0.2, 0.5, 0.35], codoI: [0.8, -0.5, -0.2] }], [r2(a + 0.45), { inclina: 0.03, ...aC(0.35, 0.1), ...LEE, ojos: { abiertos: 0.84, y: -0.8 } }, 0.3]]);
-    p.t = t; const u = sg(t, a + 0.08, a + 0.42), c = V3(FICHERO.position.x - 0.14, MOS.alto + 0.2, FICHERO.position.z + 0.16), f = V3(BR_F.x - 0.28, 1.17, BR_F.z - 0.34); c.lerp(f, eio(u)); c.y -= 0.06 * Math.sin(u * Math.PI); manoA(bruno, p, "I", c, 1, [0.6, -1, -0.2]);
+    p.t = t; const u = sg(t, a + 0.08, a + 0.42), c = V3(FICHERO.position.x - 0.08, MOS.alto + 0.36, FICHERO.position.z + 0.33), f = V3(BR_F.x - 0.28, 1.17, BR_F.z - 0.34); c.lerp(f, eio(u)); c.y -= 0.06 * Math.sin(u * Math.PI); manoA(bruno, p, "I", c, 1, [0.6, -1, -0.2]);
     return p;
   }
   if (pa === "Q1" || pa === "Q1c") {
@@ -105,24 +112,25 @@ function poseBruno(t) {
   if (t >= P2) p = poseEn(t, [[0, { ...enCartel, ...aC(-0.1, 0.02), ...CARA.neutra, ...BRAZOS.costado }], [r2(T.entra + 0.2), { ...aC(-0.55, 0.02), cejas: { alto: 0.5, ang: 0.3 }, ojos: { abiertos: 1 } }, 0.2], [r2(T.w1b + LEN.w1 + 0.2), { ...aC(0.35, 0), cejas: { alto: 0.6, ang: 0.4 } }, 0.2]]);
   else p = poseEn(t, [[0, { ...enCartel, ...aC(-0.35, 0.02), ...CARA.neutra, cejas: { alto: 0.4, ang: 0.4 }, ...BRAZOS.costado }], [r2(T.camp[1] + 0.15), { ...aC(-0.4, 0.0), ...CARA.neutra, cejas: { alto: 0.7, ang: 0.5 }, ojos: { abiertos: 1 } }, 0.15], [r2(T.camp[2] + 0.4), { ...aC(0.0, 0.12), ...CARA.resignado, ojos: { abiertos: 0.84, tension: 0 } }, 0.3]]);
   p.t = t;
-  const agarra = t < P2 ? 1 - sg(t, T.camp[2] + 0.1, T.camp[2] + 0.4) : pa === "C" ? 1 - sg(t, T.c + 1.0, T.c + 1.35) : 1;
+  const agarra = t < P2 ? 1 - sg(t, T.camp[2] + 0.1, T.camp[2] + 0.4) : pa === "C" ? 1 - sg(t, T.gira + 0.28, T.gira + 0.6) : 1;
   const giraC = pa === "C" ? Math.sin(sg(t, T.gira, T.gira + 0.5) * Math.PI) : 0;
-  if (pa === "C") { p.x = -0.62; p.giro = 0.35; p.cabeza = { giro: 0.15, asiente: 0.0, ladea: 0.03 }; manoA(bruno, p, "I", V3(-0.265 + 0.12 * giraC, 1.5, ZF + 0.12 + 0.1 * giraC), agarra, [0.6, -0.8, 0.1]); return p; }
+  if (pa === "C") { p.x = -0.62; p.giro = 0.35; p.cabeza = { giro: 0.15, asiente: 0.0, ladea: 0.03 }; manoA(bruno, p, "I", V3(-0.31 - 0.08 * giraC, 1.5, ZF + 0.14 + 0.1 * giraC), agarra, [0.6, -0.8, 0.1]); return p; }
   manoA(bruno, p, "D", MANO_CARTEL.clone().add(V3(-0.12 * giraC, 0, 0.1 * giraC)), agarra, [-0.6, -0.8, 0.1]);
   return p;
 }
 const enBrazos = { ...CARA.neutra, manoI: [0.24, 0.14, 0.3], manoD: [-0.04, 0.1, 0.36], codoI: [0.8, -0.6, 0], codoD: [-0.8, -0.6, 0] };
 function poseDueno(per, P0, t, t0, k) {   // entra con la campanita (de afuera a su lugar en 0,3 s) y se queda, agitado
-  const v = sg(t, t0 - 0.06, t0 + 0.42), u = eio(v) * 0.5 + v * 0.5, g = giroA(P0, IN_M), D = k <= 2 && P0.z > -2.4 ? { x: -0.7, z: -2.95 } : { x: P0.x + 1.3, z: P0.z };   // (r1) entran caminando por la puerta; la fila llega por la vereda
+  if (per === graciela && t < t0 + 0.42) return { ...enBrazos, ...CORRIDO, ...camino(t, [[t0 - 0.42, -2.75, -3.15], [t0, -0.75, -3.0], [t0 + 0.42, P0.x, P0.z]], giroA(P0, IN_M)), cabeza: { giro: -0.75 * (1 - sg(t, t0 - 0.1, t0 + 0.15)), asiente: 0, ladea: 0 }, paso: 1 - sg(t, t0 + 0.32, t0 + 0.42), pasoVel: 16, respira: 2.5, t: t + k };   // (r3) desde el costado de la vereda
+  const v = FILA.includes(per) ? sg(t, t0 - 0.5, t0 + 0.42) : sg(t, t0 - 0.06, t0 + 0.42), u = eio(v) * 0.5 + v * 0.5, g = giroA(P0, IN_M), D = k <= 2 && P0.z > -2.4 ? { x: -0.7, z: -2.95 } : { x: P0.x + 2.6, z: P0.z };   // (r1) entran caminando por la puerta; la fila llega por la vereda
   return { x: lerp(D.x, P0.x, u), z: lerp(D.z, P0.z, u), giro: u < 0.7 ? giroA(D, P0) : lerp(giroA(D, P0), g, (u - 0.7) / 0.3), ...enBrazos, ...CORRIDO, cabeza: { giro: 0.0, asiente: 0.0, ladea: 0.05 * k }, paso: 1 - sg(v, 0.8, 1), pasoVel: 16, respira: 2.5, t: t + k };
 }
 function poseSimon(t) {
-  const pa = planoActual, S = pa === "Q3" || pa === "Q3b" ? SI_Q : pa === "C" ? { x: -0.36, z: 0.45, giro: 0.08 } : SI_P;
+  const pa = planoActual, S = pa === "Q3" || pa === "Q3b" ? SI_Q : pa === "C" ? { x: -0.36, z: 0.45, giro: 0.08 } : pa === "P4s" || pa === "P4w" || pa === "Q5w" ? SI_E : SI_P;
   const p = { ...S, sentado: 1, cola: 0.12, colaAlta: 0.4, orejas: 0.55, cejas: 0.15, jadeo: 0, ojos: { abiertos: 0.9 }, cabeza: { giro: 0.05, asiente: -0.02, ladea: 0.04 }, t };
   if (pa === "Q3" || pa === "Q3b") { p.cola = 0.9; p.colaAlta = 0.9; p.jadeo = 0.6; p.orejas = 0.8; p.cabeza = { giro: -0.05, asiente: -0.05, ladea: 0.1 * Math.sin(t * 2.2) }; p.ojos = { abiertos: 1 }; }
   if (pa === "C") { p.cola = 0.8; p.colaAlta = 0.8; p.jadeo = 0.5; p.cabeza = { giro: 0.1, asiente: -0.04, ladea: 0.12 }; }
   if (pa === "P4s") { const b = Math.sin(sg(t, T.p4s + 0.12, T.p4s + 1.02) * Math.PI), k = Math.pow(b, 0.7); p.bostezo = k; p.ojos.abiertos = lerp(0.85, 0.1, k); p.cabeza = { giro: 0.05, asiente: -0.02 - 0.3 * k, ladea: 0.05 }; p.cola = 0; }
   if (pa === "P4w" || pa === "Q5w") { const a = (pa === "P4w" ? T.w9 : T.w9b) + 0.35, u = eio(sg(t, a, a + 0.3)); p.cola = 0; p.ojos.abiertos = lerp(0.72, 1, u); p.cabeza = { giro: lerp(-0.28, 0.08, u), asiente: lerp(0.04, -0.02, u), ladea: lerp(0, 0.16, u) }; p.cejas = lerp(0, 0.7, u); }
-  if (pa === "Q5" && t < T.llega + 0.05) { const u = sg(t, T.entra + 0.05, T.llega + 0.05), c = eio(u) * 2, A = { x: -0.92, z: -2.75 }, B = { x: -0.92, z: -1.7 }, a = c < 1 ? A : B, b = c < 1 ? B : SI_P, k = c < 1 ? c : c - 1; p.x = lerp(a.x, b.x, k); p.z = lerp(a.z, b.z, k); p.giro = lerp(0, SI_P.giro, u); p.sentado = eio(sg(u, 0.75, 1)); p.paso = p.sentado < 0.5 ? 1 : 0; p.pasoVel = 15; }
+  if (pa === "Q5" && t < T.llega + 0.05) { Object.assign(p, camino(t, [[T.entra - 0.62, -2.2, -2.85], [T.entra - 0.02, -0.82, -2.85], [T.entra + 0.36, -0.9, -1.75], [T.llega, SI_P.x, SI_P.z]], SI_P.giro)); p.sentado = eio(sg(t, T.llega - 0.25, T.llega + 0.05)); p.paso = p.sentado < 0.5 ? 1 : 0; p.pasoVel = 15; }
   return p;
 }
