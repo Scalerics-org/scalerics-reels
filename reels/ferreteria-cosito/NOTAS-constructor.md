@@ -85,3 +85,6 @@ una varilla; devuelve el punto del puño). Flotador: `flotEn` / `flotEnGaveta`. 
 - **Mezcla:** mínimo voz-resto 6,5 LU, sin voz máximo -31,2, -14,0 LUFS, pico -3,3.
 - **Pasadas:** r1a y r1b (cada 0,5 s) y ct4 (un cuadro antes y después de cada corte); en la última salieron la cara de Nahuel contra el borde con el tubo, la
   pinza de Susana cortada, el bronce que atravesaba el frente de la 115 (`CORTA`) y la bocha hundida en el mostrador. check 0 errores después del último retoque.
+- **Render r2** (15 fps): 53,0 s, 795 cuadros, 24 min 24 s. Mp4: -14,0 LUFS, pico -3,1 dBFS, sin voz máximo -31,1. Mirado a 2 cuadros por segundo. Portada regenerada.
+  Ojo: lanzar paso10.sh como tarea de fondo de la herramienta, no con `nohup … &` (el render se cancela al cerrar la shell).
+- **Queda dudoso:** voces sin oído humano · en "¡Ese coso!" la tablet no se ve (era la cuña negra) · P2g 2,9-3,4 s con el celular visto de atrás.
