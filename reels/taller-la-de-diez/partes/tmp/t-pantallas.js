@@ -40,7 +40,7 @@ function dibujarCierre(estado, u = 1, p = -1) {
   x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#efeee5"; x.font = F(900, 96); x.fillText("Orden 1.684", 48, 90); x.fillStyle = "#5ce611"; x.font = F(800, 64); x.fillText("SBC 4127 · Walter", 48, 184);
   const boton = (y, txt, f, t) => { x.fillStyle = f; rr(x, 48, y, w - 96, 190, 95); x.fillStyle = t; x.font = F(900, 92); x.textAlign = "center"; x.fillText(txt, w / 2, y + 100); x.textAlign = "left"; };
   if (estado < 2) {
-    [["Service", 310], ["Frenos", 520]].forEach(([a, y]) => { x.fillStyle = "#ffffff"; rr(x, 48, y, w - 96, 176, 36); x.fillStyle = "#0b1220"; x.font = F(800, 80); x.fillText(a, 92, y + 92); tick(x, w - 134, y + 88, 42); });
+    { const y = 340; x.fillStyle = "#ffffff"; rr(x, 48, y, w - 96, 330, 44); x.fillStyle = "#0b1220"; x.font = F(900, 104); x.fillText("Cambio", 92, y + 110); x.fillText("de batería", 92, y + 228); tick(x, w - 150, y + 165, 62); }
     boton(860, "Cerrar orden", estado ? "#3fa60a" : "#5ce611", "#0b1220"); pulso(x, w / 2, 1100, p, 1.5);
   } else if (estado === 2) {
     const s = 0.88 + 0.12 * bk(u);
@@ -60,16 +60,15 @@ function dibujarCierre(estado, u = 1, p = -1) {
   }
   pantBancoT.needsUpdate = true;
 }
-// "Herramientas afuera" (Q4 y de fondo en el cierre). n: 3 → 2
-function dibujarAfuera(n, u = 1) {
-  const k = `a|${n}|${Math.round(u * 10)}`; if (yaDib(pantBancoT, k)) return;
+// "Herramientas afuera: 2" (Q4). paso 1: la de 10 ya en su lugar · 2 y 3: se marcan las dos que siguen afuera
+function dibujarAfuera(paso) {
+  const k = `a|${paso}`; if (yaDib(pantBancoT, k)) return;
   const { x } = pantBancoT.userData, w = 960;
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, 1280);
   x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 330); x.fillStyle = "#5ce611"; x.fillRect(0, 330, w, 12);
   x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#efeee5"; x.font = F(900, 92); x.fillText("Herramientas", 48, 108); x.fillText("afuera:", 48, 228);
-  x.save(); x.translate(w - 150, 170); const s = 0.8 + 0.2 * bk(u); x.scale(s, s); x.fillStyle = "#5ce611"; x.font = F(900, 260); x.textAlign = "center"; x.fillText(String(n), 0, 14); x.restore(); x.textAlign = "left";
-  const fila = (y, a, b, ok) => { x.fillStyle = ok ? "#5ce611" : "#ffffff"; rr(x, 36, y, w - 72, 262, 40); x.fillStyle = "#0b1220"; x.font = F(900, 92); x.fillText(a, 80, y + 90); x.font = F(800, 70); x.fillStyle = ok ? "#0b1220" : "#1f3254"; x.fillText(b, 80, y + 190); if (ok) { x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w - 128, y + 130, 54, 0, 7); x.fill(); tilde(x, w - 126, y + 134, 54, "#5ce611", 15); } };
-  if (n === 3) fila(390, "Llave de 10", "Maxi · SBC 4127", false); else fila(390, "Llave de 10", "En su lugar", true);
-  fila(686, "Criquet", "Maxi · SDA 6182", false); fila(982, "Torquímetro", "Óscar · SAF 2290", false);
+  x.fillStyle = "#5ce611"; x.font = F(900, 260); x.textAlign = "center"; x.fillText("2", w - 150, 184); x.textAlign = "left";
+  const fila = (y, a, b, ok, marca) => { x.fillStyle = ok ? "#5ce611" : "#ffffff"; rr(x, 36, y, w - 72, 270, 40); if (marca) { x.strokeStyle = "#16243d"; x.lineWidth = 14; x.beginPath(); x.roundRect(36, y, w - 72, 270, 40); x.stroke(); } x.fillStyle = "#0b1220"; x.font = F(900, 104); x.fillText(a, 80, y + 94); x.font = F(800, 82); x.fillStyle = ok ? "#0b1220" : "#1f3254"; x.fillText(b, 80, y + 198); if (ok) { x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w - 128, y + 135, 54, 0, 7); x.fill(); tilde(x, w - 126, y + 139, 54, "#5ce611", 15); } };
+  fila(376, "Llave de 10", "En su lugar", true, false); fila(674, "Crique", "La tiene Maxi", false, paso >= 2); fila(972, "Torquímetro", "La tiene Óscar", false, paso >= 3);
   pantBancoT.needsUpdate = true;
 }

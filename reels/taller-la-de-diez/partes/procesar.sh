@@ -19,8 +19,6 @@ v() {
 v 01-oscar-a    o1  1.0                      # "¿Quién tiene la de diez?" (P1 y Q2, el mismo audio)
 v 02-maxi-a     m2  1.0                      # "Ayer estaba."
 v 03-oscar-a    o3  1.0                      # "Ayer la compré."
-v 04-maxi-b     m4  1.0                      # "Hay de ocho, de nueve y de once."
-v 05-oscar-a    o5  1.0                      # "Andá a comprar otra."
 v 06-maxi-a     m6  1.12                     # "En la ferretería preguntan si las coleccionamos." (la b: "preguntaron")
 v 07-walter-a   w7  1.06 0.48:0.69:0.16      # "Óscar, me hace un ruidito."
 v 08-oscar-a    o8  1.0                      # "¿Desde cuándo?"
@@ -30,10 +28,9 @@ v 11-oscar-a    o11 1.0                      # "¿Cuál?"
 v 12-walter-c   w12 1.0                      # "¿No venían con el auto?" (la única que dice "no")
 v 13-narrador-b narrador 1.06                 # "Un código en cada llave más tarde."
 v 14-maxi-a     m14 1.05 0.75:1.21:0.18      # "Yo, jefe. En el de Walter."
-v 15-oscar-b    o15 1.0                      # "Cuando termines, pasámela."
 v 16-maxi-b     m16 1.12                     # "¡Pará, Walter! Falta la de diez."
 v 17-walter-a   w17 1.05                      # "¿Esa tampoco venía con el auto?"
-v 18-oscar-a    o18 1.0                      # "Esa es mía, Walter." (STT "mi agua": "mía, Wal-")
+v 18-oscar-f    o18 1.03                     # "Esa la pagué yo, Walter." (línea nueva, r1)
 v 19-walter-b   w19 1.0  0.47:1.2:0.42       # "Óscar… no hace ruido."
 v 20-walter-d   w20 1.0                      # "¿Será grave?"
 v 21-oscar-b    o21 1.0                      # "Andá, Walter."

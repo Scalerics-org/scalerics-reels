@@ -7,8 +7,8 @@ números son del caso inventado y cierran entre sí; las fuentes sostienen que l
 - Jalopnik, "Do You Know Where Your 10mm Socket Is?": el 10 mm es de las medidas más comunes en los autos modernos y de las
   herramientas más usadas; se las llevan, quedan dentro del auto o se tiran sin querer.
   https://jalopnik.com/do-you-know-where-your-10mm-socket-is-1840243753
-- Vehicle Service Pros, "Where's My 10 mm?": la herramienta que más se pierde es el tubo o la llave combinada de 10; uno
-  de los lugares donde aparece es bajo el capó del último auto.
+- Vehicle Service Pros, "Where's My 10 mm?": la herramienta que más se pierde es el tubo o la llave combinada de 10; nombra
+  en broma "bajo el capó del último auto" como escondite posible.
   https://www.vehicleservicepros.com/service-repair/article/53093657/wheres-my-10-mm-2021-01-25
 - Las dos son notas de oficio en tono de humor, de Estados Unidos, no mediciones. No usarlas como dato.
 
@@ -41,7 +41,7 @@ Cada herramienta lleva una chapita con código; al sacarla **una persona la esca
 desde cuándo; al devolverla se escanea de nuevo; si al cerrar la orden falta una, avisa; el panel muestra las que están
 afuera. No tiene GPS, no la encuentra sola, no detecta la que nadie escaneó y no evita pérdidas ni robos.
 Productos con salida y entrada de herramientas por escaneo ya existen (que sea realizable):
-https://www.sharemytoolbox.com/industries/auto-service-departments/ · https://waspbarcode.com/asset-tracking/tool-tracking
+https://waspbarcode.com/asset-tracking/tool-tracking (escaneo, a quién se asigna y devolución) · https://www.sharemytoolbox.com/industries/auto-service-departments/ (entregas y devoluciones por persona; no dice que sea por escaneo)
 (vistos en el buscador). El aviso al cerrar la orden no lo encontré en ninguno: es función a medida nuestra.
 
 ## Marcas

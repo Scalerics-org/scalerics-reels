@@ -66,3 +66,20 @@ paso10.sh usa LRA=14 (con 11 loudnorm pasaba a dinámico).
 - Voces y clinc sin oído humano (o18 sobre todo). · Q5v: la mano de Walter queda detrás del parante, no en la oreja.
 - P3h: la mitad de abajo es el frente navy del vano. · Final de Q3 (33,3): ~0,1 s de capó blanco y volante. · Q1t/Q2t: la misma ficha
   dos veces. · Portada: el texto pisa los dedos de la palma.
+
+## Corrección r1 (revision-arte-r1, revision-sonido-r1, revision-guion-r1 + decisiones del coordinador)
+**53,43 s** · parte 1 0-22,75 · cartel 22,75-25,33 · parte 2 25,33-50,34 · cierre 50,34-53,43 (3,09) · **parte 2 + cierre 28,1 s = 53 %**.
+- **Guion:** fuera el cajón y "Hay de ocho, de nueve y de once." (paga el rótulo de plata, ahora en dos tiempos y 2,3 s) · "Otro miércoles, 9:30." ·
+  "Cambio de batería ✓" · "Esa la pagué yo, Walter." (18-oscar-f ×1,03; STT "...yo Walker"; 4 s, total 111 s) · Q4 sin matrículas, 2,15 s,
+  arranca en 2 (la de 10 ya en su lugar) y marca Crique y Torquímetro · reloj 9:58 · fuentes.md con Wasp como fuente del escaneo.
+- **Q3 (A1, M6, M5 de guion):** la llave sobre la batería, el capó baja en 0,4 s mientras la cámara sale y queda el auto entero con
+  Walter al volante · plano nuevo **Q3a** sobre "Falta la de diez.": el capó sube, la llave sigue ahí, Maxi la agarra · la muestra (Q3w) y
+  se la da a Óscar (Q3o). En Q3/Q3a el motor va aplastado (`vano.scale.y`) para que el capó cierre sin atravesarlo.
+- **Arte:** A2 mano con el índice unido, delante del pie · M1 jamba separada del muro · M2/M3 P3h con el motor abajo y sin el puño · M4 la
+  llave ya en la mano · M5 destornillador y palma contra la panza · M8 portada nueva (palma arriba, "Son las 9:40.") · B1, B2, B3, B5, B6,
+  B7, B8, B9 (palma junto a la oreja, sin parante), B10, B11, B12 (panel completo, Óscar sin llave, bloque de abajo más arriba). B4 ya no aplica.
+- **Sonido:** m10 -6, m16 -2,6, m14 y m2 -2, o11 +2, o8 +0,5 · clinc con pasaaltos 800, motor -6 y música a la mitad en P3 · 0,34 s de aire
+  después de "¿Cuál?" · mirada a cámara 0,72 s · sin vibración en el aviso · un solo ding en la orden · motor de salida +4 y freno · el 7 entra
+  con el clinc · desde P2 la música no baja en los huecos (por eso medir-sfx.py marca hasta -29 ahí: es música, no un efecto).
+- Pasadas: q1 y q2 (cada 0,5 s) + ct (un cuadro antes y después de cada corte), repetidas después del último arreglo. `./pk.sh nombre
+  q3+0.3 ...` = pv.sh con tiempos relativos a los beats; `python3 lineas.py` = nivel de cada voz.

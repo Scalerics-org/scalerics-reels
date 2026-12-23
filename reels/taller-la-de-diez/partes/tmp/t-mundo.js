@@ -19,11 +19,11 @@ const FRENTE_W = CARW.z + (autoW.userData.L / 2) * S_AUTO;   // la trompa del au
   const v = autoW.userData.vano;
   for (const o of v.children.slice()) if (o.isMesh && o.material === M.acero) v.remove(o);
   v.add(caja(1.2, 0.08, 0.06, M.navy3, 0, 0.05, 0.43, 0.012));                          // el radiador
-  v.children[0].material = mat(0x26324a, 0.85);                                          // el piso del vano
+  v.children[0].material = mat(0x33425e, 0.85);                                          // el piso del vano
   for (const s of [-1, 1]) v.add(caja(0.05, 0.05, 0.9, mat(0xe6e4da, 0.5), s * 0.69, 0.02, 0, 0.01));
 }
-// el piso oscuro del vano para el plano desde adentro (P3h): se ve la boca del motor, no lo que hay
-const BOCA_V = new THREE.Group(); { const mb = mat(0x0e1626, 0.95), zc = autoW.userData.L / 2; BOCA_V.add(caja(1.6, 0.05, 1.3, mb, 0, 0.5, zc - 0.6, 0.02)); BOCA_V.add(caja(1.6, 0.3, 0.06, mat(0x16243d, 0.8), 0, 0.64, zc - 0.03, 0.02)); for (const s of [-1, 1]) BOCA_V.add(caja(0.06, 0.3, 1.3, mb, s * 0.78, 0.64, zc - 0.6, 0.02)); } BOCA_V.visible = false; autoW.add(BOCA_V);
+// la sombra de contacto debajo del auto de Walter
+const SOMBRA_W = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.5), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: lienzo(128, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.filter = "blur(12px)"; x.fillStyle = "rgba(20,24,34,0.8)"; x.fillRect(24, 26, w - 48, h - 52); }) })); SOMBRA_W.rotation.x = -Math.PI / 2; SOMBRA_W.position.y = 0.012; SOMBRA_W.renderOrder = 2; autoW.add(SOMBRA_W);
 // ---- LA LLAVE COMBINADA: boca abierta de un lado, estrella del otro, acero claro; la chapa del medio con el número en navy
 // (exagerada, ~1,6×). Eje +y: la boca arriba. Origen en el centro. Cara a +z (y el número también atrás) ----
 const ACERO_L = mat(0xd3d9e0, 0.3, { metalness: 0.45 }), ACERO_O = mat(0x9aa3ad, 0.4, { metalness: 0.45 });
@@ -92,7 +92,7 @@ const RELOJ = crearReloj(0.27); RELOJ.position.set(COL[1] + 0.04, 2.3, LZ + 0.24
 const LL_NUEVA = crearLlave(10); scene.add(LL_NUEVA);         // la que trae Maxi (con el precio colgando)
 {
   const pT = lienzo(320, 200, (x, w, h) => { x.fillStyle = "#fbf8ec"; x.fillRect(0, 0, w, h); x.strokeStyle = "#16243d"; x.lineWidth = 12; x.strokeRect(6, 6, w - 12, h - 12); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 104); x.fillText("$ 200", w / 2, h / 2 + 6, w - 40); });
-  const e = new THREE.Group(); e.position.set(0, -LL.L / 2 - LL.re, 0.004); LL_NUEVA.add(e);
+  const e = new THREE.Group(); e.position.set(0, -LL.L / 2 - LL.re + 0.012, 0.01); LL_NUEVA.add(e);
   e.add(mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.05, 6), M.navy, 0, -0.022, 0));
   const pm = new THREE.MeshStandardMaterial({ map: pT, roughness: 0.8 });
   const b = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.094, 0.006), [M.cr, M.cr, M.cr, M.cr, pm, pm]); b.position.y = -0.09; b.castShadow = true; e.add(b); LL_NUEVA.userData.etiqueta = e;
@@ -112,7 +112,7 @@ const SIETE = [   // (vistas desde arriba con la cámara girada: arriba = +x. gi
 SIETE.forEach((s, i) => { const l = crearLlave(10, { k: 1, m: BRILLO_L() }); l.userData.i = i; MOTOR_LL.add(l); s.l = l; });
 function ponerSiete(t) {
   SIETE.forEach((s, i) => {
-    const u = sg(t, T.cuenta + i * 0.09, T.cuenta + i * 0.09 + 0.16), k = 1.0 + 0.16 * Math.sin(Math.PI * u);
+    const tc = i === 6 ? T.cae + 0.18 : T.cuenta + i * 0.09, u = sg(t, tc, tc + 0.16), k = 1.0 + 0.16 * Math.sin(Math.PI * u);
     let [x, y, z] = s.p, g = s.g, inc = 0;
     if (i === 6) { // cae desde el borde y rebota una vez
       const a = sg(t, T.cae, T.cae + 0.2), b = sg(t, T.cae + 0.2, T.cae + 0.38);
@@ -121,21 +121,6 @@ function ponerSiete(t) {
     s.l.position.set(x, y, z); s.l.rotation.set(-Math.PI / 2 + inc, 0, g, "YXZ"); s.l.scale.setScalar(k);
     s.l.traverse((o) => { if (o.isMesh && o.material.emissive) o.material.emissiveIntensity = 0.12 + 0.6 * Math.sin(Math.PI * u); });
   });
-}
-// ---- EL CAJÓN (inserto, lejos): un cajón navy con fondo crema, llaves 8, 9, 11, 12 y las manos de Maxi que revuelven ----
-const CX = 30;
-const CAJON_I = new THREE.Group(); CAJON_I.position.set(CX, 0, 0); scene.add(CAJON_I);
-const SUELTAS = [];
-{
-  const w = 0.86, d = 1.36, e = 0.05;
-  CAJON_I.add(caja(3, 0.04, 3, M.madera, 0, -0.06, 0, 0.01));
-  CAJON_I.add(caja(w, 0.03, d, mat(0x2c4268, 0.9), 0, -0.02, 0, 0.005));
-  for (const s of [-1, 1]) { CAJON_I.add(caja(e, 0.2, d + 2 * e, M.navy3, s * (w / 2 + e / 2), 0.06, 0, 0.012)); CAJON_I.add(caja(w, 0.2, e, M.navy3, 0, 0.06, s * (d / 2 + e / 2), 0.012)); }
-  CAJON_I.add(caja(0.34, 0.06, 0.07, M.g, 0, 0.06, d / 2 + e + 0.03, 0.02));
-  const T0 = [[8, -0.24, -0.42, 0.35], [9, 0.22, -0.36, -0.3], [11, -0.2, 0.1, 1.15], [12, 0.23, 0.2, -0.12], [8, 0.02, 0.46, 1.8], [9, -0.27, 0.42, -0.35]];
-  T0.forEach(([n, x, z, g], i) => { const l = crearLlave(n, { k: 1.05 + 0.03 * (n - 8), m: BRILLO_L() }); l.position.set(x, 0.015 + 0.02 * (i % 3), z); l.rotation.set(-Math.PI / 2, 0, g, "YXZ"); CAJON_I.add(l); SUELTAS.push({ l, x, z, g, i }); });
-  // tornillos y tuercas entre las llaves
-  semilla = 88; for (let i = 0; i < 12; i++) { const t = mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.014, 6), ACERO_O, (az() - 0.5) * 0.74, 0.0, (az() - 0.5) * 1.2); t.rotation.y = az() * 3; CAJON_I.add(t); }
 }
 // el tapizado navy del lado de adentro del capó (se ve desde el motor)
 autoW.userData.capot.add(caja(1.36, 0.02, 0.98, M.navy2, 0, -0.045, 0.52, 0.01));
@@ -151,6 +136,9 @@ const LECTOR = new THREE.Group(); scene.add(LECTOR);
 }
 const HAZ_L = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 6), new THREE.MeshBasicMaterial({ color: 0xff5a4a, toneMapped: false, transparent: true, opacity: 0.85 })); scene.add(HAZ_L);
 const LINEA_L = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.012), new THREE.MeshBasicMaterial({ color: 0xff3b2a, toneMapped: false, side: THREE.DoubleSide })); scene.add(LINEA_L);
+// ---- el destornillador de Óscar (mango verde, punta hacia +y): trabaja en la panza del auto ----
+const DESTOR = new THREE.Group(); scene.add(DESTOR);
+DESTOR.add(mesh(new THREE.CylinderGeometry(0.036, 0.03, 0.2, 14), M.g, 0, 0, 0)); DESTOR.add(mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.03, 14), M.navy, 0, 0.1, 0)); DESTOR.add(mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.34, 10), ACERO_L, 0, 0.27, 0)); sombras(DESTOR);
 // ---- el casco de Maxi (de taller-filtro) ----
 function crearCasco() {
   const g = new THREE.Group();
