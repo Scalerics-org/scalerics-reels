@@ -83,3 +83,5 @@ una varilla; devuelve el punto del puño). Flotador: `flotEn` / `flotEnGaveta`. 
 - **Guion:** M1 y M2 (arriba) · B2 dentista señala el celular en la bandeja · B4 "cosito" en verde y más grande en la ficha · B5 "Buscá como te lo piden." ·
   B6 ver B8 de arte · B8 y B9 `fuentes.md` y `guion.txt`. Sin tocar: B1, B3 ("Ejtaba" queda) y B7 (el mate), que son de gusto.
 - **Mezcla:** mínimo voz-resto 6,5 LU, sin voz máximo -31,2, -14,0 LUFS, pico -3,3.
+- **Pasadas:** r1a y r1b (cada 0,5 s) y ct4 (un cuadro antes y después de cada corte); en la última salieron la cara de Nahuel contra el borde con el tubo, la
+  pinza de Susana cortada, el bronce que atravesaba el frente de la 115 (`CORTA`) y la bocha hundida en el mostrador. check 0 errores después del último retoque.

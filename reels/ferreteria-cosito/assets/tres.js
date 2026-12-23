@@ -740,7 +740,7 @@ const CAM_2G = [CX + 0.42, 1.45, 1.7, CX - 0.4, 1.33, -0.25, 44]; // Gustavo cer
 const CAM_2D = [CX + 0.35, 1.42, 2.75, CX + 0.08, 1.36, -0.45, 42]; // la dentista y Gustavo que la señala
 const CAM_3 = [2.22, 1.88, 0.0, 0.0, 1.31, 0.0, 59];               // el aro en el medio
 const CAM_3S = [1.05, 1.6, -0.5, -0.66, 1.3, 0.56, 44];            // Susana detrás del aro
-const CAM_4G = [-0.41, 1.85, 1.75, -0.42, 1.52, -1.25, 54];
+const CAM_4G = [-0.44, 1.85, 1.75, -0.455, 1.52, -1.25, 54];
 const CAM_4M = [-0.8, 1.45, 0.5, -0.98, 1.32, -1.2, 44];
 const CAM_Q1N = [1.0, 1.5, 1.85, 0.5, 1.33, -0.5, 44];
 const CAM_Q1S = [1.15, 1.52, -0.75, -0.3, 1.34, 0.62, 44];
@@ -876,7 +876,7 @@ function poseNahuel(t, pa) {
     // abre la 115 sin mirar, con la mano atrás, y apoya el flotador en el mostrador
     const c = eio(sg(t, T.sale + 0.42, T.apoya - 0.06)), pos = { x: 0.03, z: lerp(-1.24, -0.78, c) };
     const pr = parado(pos, t, CAM_Q1G, { x: CAM_Q1G[0], z: CAM_Q1G[2] }, 0, V3(-0.1, 1.42, 1.4), { ojos: { abiertos: 0.9, feliz: 0.4 }, cejas: { alto: 0.35, ang: 0.0, asim: 0.45 }, boca: { sonrisa: 0.8, ancho: 1.08 } }); pr.y = 0.18 * (1 - sg(c, 0, 0.7));
-    const gv = G115.clone().add(V3(0.02, 0.1, 0.3)), me = V3(-0.03, MOS.h + 0.13, -0.05), w = gv.clone().lerp(V3(-0.36, 1.3, -0.45), sg(c, 0, 0.6)).lerp(me, eio(sg(c, 0.35, 1))); w.x -= 0; pr.manoD = manoMundo(nahuel, pr, w); pr._c = c; pr.codoD = [-1, -0.5, 0.1]; pr.manoI = [0.3, 0.1, 0.12]; pr.codoI = CODO_I; SPK(pr, [T.n17, "n17", 0.65]);
+    const gv = G115.clone().add(V3(0.02, 0.15, 0.3)), me = V3(-0.03, MOS.h + 0.205, -0.04), w = gv.clone().lerp(V3(-0.36, 1.3, -0.45), sg(c, 0, 0.6)).lerp(me, eio(sg(c, 0.35, 1))); w.x -= 0; pr.manoD = manoMundo(nahuel, pr, w); pr._c = c; pr.codoD = [-1, -0.5, 0.1]; pr.manoI = [0.3, 0.1, 0.12]; pr.codoI = CODO_I; SPK(pr, [T.n17, "n17", 0.65]);
     pr._c = c; const s = eio(sg(t, T.apoya + 0.06, T.apoya + 0.3)); pr.manoD = lerpV(pr.manoD, [-0.3, 0.02, 0.1], s); return pr;
   }
   if (pa === "Q2x") { const pr = parado(NAH_1, t, CAM_Q2, SUS_1, 0.4, CARA_DE(SUS_1), E_BIEN); pr.manoI = [0.24, 0.2, 0.36]; pr.manoD = [-0.24, 0.2, 0.36]; pr.codoI = CODO_I; pr.codoD = CODO_D; return pr; }
@@ -907,7 +907,7 @@ function poseGustavo(t, pa) {
     const e = eo(sg(t, T.p4g - 0.25, T.p4g + 0.28)), pos = { x: lerp(GUS_4.x - 0.5, GUS_4.x, e), z: GUS_4.z };
     const pr = parado(pos, t, CAM_4G, { x: CAM_4G[0], z: CAM_4G[2] }, 0.2, V3(-0.1, 1.45, -0.5), E_DORM); pr.paso = 1 - e; pr.y = 0.2;
     const h = mira(pr, G115.clone().add(V3(0.1, 0.05, 0.6)), 0.8), c = mira(pr, VC(CAM_4G), 0.6), u = eio(sg(t, T.g13 - 0.1, T.g13 + 0.2)); Object.assign(pr, mirarMix(h, c, u)); cara(pr, { ojos: { abiertos: 0.62, feliz: 0 }, cejas: { alto: 0.1, ang: 0.5 }, boca: { sonrisa: -0.3, ancho: 0.92 } });
-    const op = eo(sg(t, T.abre, T.abre + 0.28)), sa = eio(sg(t, T.saca, T.saca + 0.4)), en_ = eio(sg(t, T.abre + 0.12, T.saca)); const w = V3(G115.x - 0.06, G115.y - 0.07, G115.z + 0.13 + 0.32 * op).lerp(V3(G115.x - 0.09, G115.y + 0.1, G115.z + 0.24), en_).lerp(V3(-0.5, 1.42, -0.98), sa); w.y += 0.1 * Math.sin(Math.PI * sa); pr.manoI = manoMundo(gustavo, pr, w); pr.codoI = [0.4, -1, 0.2]; pr.manoD = LADO_D; SPK(pr, [T.g13, "g13", 0.6]); return pr;
+    const op = eo(sg(t, T.abre, T.abre + 0.28)), sa = eio(sg(t, T.saca, T.saca + 0.4)), en_ = eio(sg(t, T.abre + 0.12, T.saca)); const w = V3(G115.x - 0.06, G115.y - 0.07, G115.z + 0.13 + 0.32 * op).lerp(V3(G115.x - 0.09, G115.y + 0.15, G115.z + 0.24), en_).lerp(V3(-0.5, 1.42, -0.98), sa); w.y += 0.1 * Math.sin(Math.PI * sa); pr.manoI = manoMundo(gustavo, pr, w); pr.codoI = [0.4, -1, 0.2]; pr.manoD = LADO_D; SPK(pr, [T.g13, "g13", 0.6]); return pr;
   }
   if (pa === "P4m") {
     const pr = parado(GUS_4, t, CAM_4M, { x: CAM_4M[0], z: CAM_4M[2] }, 0.0, VC(CAM_4M), {}); const u = 1 - eio(sg(t, T.chorro + 0.12, T.chorro + 0.4));
@@ -963,11 +963,14 @@ PALMA_S[1].userData.izq = true;
 function poseFlot(p, d, fr, k, ag) { orientar(FLOT, d, fr); FLOT.scale.setScalar(k); FLOT.position.copy(p).sub(V3(0.03 * k, ag * k, 0).applyQuaternion(FLOT.quaternion)); }
 function flotEn(H, per, i, d, y, k, ag, fr = CAMV().sub(manoPos(per, i))) { const p = agarrar(H, per, i, d, y, 0.0085, 1.0); FLOT.visible = true; poseFlot(p, d, fr, k, ag); return p; }
 const FL_G = { k: 0.95, ag: 0.27, d: V3(0.02, 1, 0.03) };   // parado adentro de la 115
-const flotEnGaveta = (op) => { poseFlot(V3(G115.x + 0.03, G115.y + 0.145, G115.z - 0.1 + 0.32 * op), FL_G.d, V3(0.5, 0, 1), FL_G.k, FL_G.ag); FLOT.visible = true; };
+const flotEnGaveta = (op) => { poseFlot(V3(G115.x + 0.03, G115.y + 0.2, G115.z - 0.1 + 0.32 * op), FL_G.d, V3(0.5, 0, 1), FL_G.k, FL_G.ag); FLOT.visible = true; };
+// mientras sale de la gaveta, del flotador no se dibuja lo que queda debajo del borde (atravesaba el frente)
+renderer.localClippingEnabled = true; const CORTA = new THREE.Plane(V3(0, 1, 0), 0), MATS_F = new Set(); FLOT.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.clippingPlanes = [CORTA]; MATS_F.add(o.material); } });
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034);
   AVISOS.length = 0;
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
+  CORTA.constant = en(t, T.p4g, T.saca + 0.17) ? -(G115.y + 0.1) : 100;
   const parte2 = t >= P2, pl = planoEn(t), pa = pl[0]; planoActual = pa;
   const inserto = typeof pl[2] === "string", cons = ["P2", "P2g", "P2d", "Q3", "Q3c", "Q3i", "Q3p"].includes(pa);
   FERR.visible = !cons; CONS.visible = cons;

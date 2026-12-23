@@ -12,11 +12,14 @@ PALMA_S[1].userData.izq = true;
 function poseFlot(p, d, fr, k, ag) { orientar(FLOT, d, fr); FLOT.scale.setScalar(k); FLOT.position.copy(p).sub(V3(0.03 * k, ag * k, 0).applyQuaternion(FLOT.quaternion)); }
 function flotEn(H, per, i, d, y, k, ag, fr = CAMV().sub(manoPos(per, i))) { const p = agarrar(H, per, i, d, y, 0.0085, 1.0); FLOT.visible = true; poseFlot(p, d, fr, k, ag); return p; }
 const FL_G = { k: 0.95, ag: 0.27, d: V3(0.02, 1, 0.03) };   // parado adentro de la 115
-const flotEnGaveta = (op) => { poseFlot(V3(G115.x + 0.03, G115.y + 0.145, G115.z - 0.1 + 0.32 * op), FL_G.d, V3(0.5, 0, 1), FL_G.k, FL_G.ag); FLOT.visible = true; };
+const flotEnGaveta = (op) => { poseFlot(V3(G115.x + 0.03, G115.y + 0.2, G115.z - 0.1 + 0.32 * op), FL_G.d, V3(0.5, 0, 1), FL_G.k, FL_G.ag); FLOT.visible = true; };
+// mientras sale de la gaveta, del flotador no se dibuja lo que queda debajo del borde (atravesaba el frente)
+renderer.localClippingEnabled = true; const CORTA = new THREE.Plane(V3(0, 1, 0), 0), MATS_F = new Set(); FLOT.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.clippingPlanes = [CORTA]; MATS_F.add(o.material); } });
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034);
   AVISOS.length = 0;
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
+  CORTA.constant = en(t, T.p4g, T.saca + 0.17) ? -(G115.y + 0.1) : 100;
   const parte2 = t >= P2, pl = planoEn(t), pa = pl[0]; planoActual = pa;
   const inserto = typeof pl[2] === "string", cons = ["P2", "P2g", "P2d", "Q3", "Q3c", "Q3i", "Q3p"].includes(pa);
   FERR.visible = !cons; CONS.visible = cons;
