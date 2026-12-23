@@ -99,3 +99,7 @@ una varilla; devuelve el punto del puño). Flotador: `flotEn` / `flotEnGaveta`. 
 - **BAJAS de sonido y guion:** la tablet asoma en "¡Ese coso!" y se marca la tarjeta · "Llamadas a Gustavo: 0" más bajo y más chico, el celular a la vista · hilo de mate hasta el
   corte · 22 con +1,5 dB (-11,8). Sin tocar (tiempos o guion): el celular que nadie agarra en el corte de 41,5, "más tarde…", "¿El qué?".
 - Pasada r2p (cada 0,5 s) + ct5 (un cuadro antes y después de cada corte); check 0 errores después del último retoque.
+- **Render FINAL** (30 fps): 53,0 s, 1590 cuadros, 54 min 36 s. Mp4: -13,9 LUFS, pico -2,7 dBFS, sin voz máximo -31,1.
+  **Dos planos reemplazados después del render** (P4g, cuadros 588-656, y Q1g, 1012-1050): la bocha asomaba a través de la 115 cerrada y una válvula por abajo. Se arregló el
+  código, se sacaron esos cuadros con `snap.sh` en los mismos tiempos (n/30) y se empalmaron en el mp4 crudo justo en los cortes; después `SINRENDER=1 bash paso10.sh`. Un render nuevo
+  da lo mismo. check 0 errores después de este retoque.

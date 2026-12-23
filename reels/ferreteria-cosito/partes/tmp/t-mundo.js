@@ -38,10 +38,10 @@ const GAV = new THREE.Group(); FERR.add(GAV);
   const w = CW - 0.012, h = CH - 0.012, d = 0.36;
   GAV.add(caja(w, h, 0.02, M.cr, 0, 0, -0.006, 0.008)); GAV.add(plano(w - 0.004, h - 0.004, t, 0, 0, 0.0055)); GAV.add(manija(0, 0, 0));
   GAV.add(cajaS(w - 0.02, 0.012, d, M.mueble, 0, -h / 2 + 0.012, -d / 2)); for (const s of [-1, 1]) GAV.add(cajaS(0.01, h * 0.62, d, M.mueble, s * (w / 2 - 0.012), -h * 0.19, -d / 2));
-  for (const [x, z, a, b, k] of [[-0.075, -0.1, 0.35, 0.25, 0.5], [0.07, -0.2, -0.3, -0.2, 0.52], [-0.05, -0.28, -0.15, 0.4, 0.5]]) GAV.userData.dentro = (GAV.userData.dentro ?? []).concat([[x, z, a, b, k]]);
+  for (const [x, z, a, b, k] of [[-0.075, -0.1, 0.04, 0.25, 0.5], [0.05, -0.2, -0.06, -0.2, 0.52], [-0.02, -0.28, -0.02, 0.4, 0.5]]) GAV.userData.dentro = (GAV.userData.dentro ?? []).concat([[x, z, a, b, k]]);
   sombras(GAV);
 }
-const ponerGaveta = (u) => { GAV.position.set(G115.x, G115.y, G115.z + 0.004 + 0.32 * u); if (GAV.userData.g) { GAV.userData.g.position.y = -0.2 * (1 - u); GAV.userData.g.visible = u > 0.12; } };   // al cerrar, lo de adentro baja con la gaveta
+const ponerGaveta = (u) => { GAV.position.set(G115.x, G115.y, G115.z + 0.004 + 0.32 * u); if (GAV.userData.g) { GAV.userData.g.position.y = -0.2 * Math.min(1, (1 - u) * 2); GAV.userData.g.visible = u > 0.5; } };   // al cerrar, lo de adentro baja con la gaveta
 // el mostrador: frente navy, tapa de madera, zócalo verde
 const MOS = { x0: -1.7, x1: 1.75, z: 0, P: 0.56, h: 0.98 };
 {

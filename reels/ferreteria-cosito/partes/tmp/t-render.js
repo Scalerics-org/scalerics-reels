@@ -14,6 +14,8 @@ function flotEn(H, per, i, d, y, k, ag, fr = CAMV().sub(manoPos(per, i))) { cons
 const FL_G = { k: 0.95, ag: 0.27 };
 // lleva la mano hasta `p` (el punto que queda en el puño) y agarra ahí la varilla de dirección d
 function llevar(H, per, i, p, d, y, r) { const D = d.clone().normalize(), X = i === 0 ? D.clone().negate() : D, Y = y.clone().addScaledVector(D, -y.dot(D)).normalize(), Z = new THREE.Vector3().crossVectors(X, Y), w = p.clone().addScaledVector(Y, -0.1).addScaledVector(Z, -(0.022 + r)); const pr = per._pr; pr[i === 0 ? "manoI" : "manoD"] = manoMundo(per, pr, w); per.poner(pr); return agarrar(H, per, i, d, y, r); }
+// lo de adentro de la 115 no se dibuja fuera de su caja (al bajar asomaba por abajo)
+renderer.localClippingEnabled = true; { const pl = [new THREE.Plane(V3(0, 1, 0), -(G115.y - CH / 2 + 0.03))]; GAV.userData.g.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.clippingPlanes = pl; } }); }
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034);
   AVISOS.length = 0;
@@ -85,10 +87,11 @@ function renderAt(tIn) {
     const p = V3(-0.5, 1.56, -1.0).lerp(V3(-0.42, 1.34, -0.5), sg(c, 0, 0.6)).lerp(V3(-0.02, MOS.h + 0.075, -0.13), eio(sg(c, 0.3, 1))); const g = llevar(MG.flotN, nahuel, 1, p, d, y, 0.0085); FLOT.visible = true; poseFlot(g, d, V3(0.5 * (1 - v), 0, 1), FL_G.k, FL_G.ag);
   }
   if (pa === "P4g") { // el flotador está acostado adentro: lo saca por arriba del frente con la válvula atrás y recién afuera lo para
-    const op = eo(sg(t, T.abre, T.abre + 0.28)), en_ = eio(sg(t, T.abre + 0.05, T.saca - 0.1)), a = eio(sg(t, T.saca - 0.1, T.saca + 0.16)), b = eio(sg(t, T.saca + 0.08, T.saca + 0.42));
-    const D0 = V3(-0.05, 0.12, 1), D1 = V3(-0.32, 1, 0.12), k = lerp(FL_G.k, 1.2, b), d = D0.clone().lerp(D1, b).normalize(), Q0 = V3(G115.x + 0.01, G115.y + 0.075, G115.z - 0.1 + 0.32 * op);
-    const p = Q0.clone().lerp(V3(G115.x - 0.03, G115.y + 0.17, G115.z + 0.66), a).lerp(V3(-0.42, 1.44, -0.88), b), y = DIRC(0.75, 0.2, -0.45).lerp(DIRC(0.75, 0.35, -0.2), b), fr = V3(0.35, 0, 1).lerp(V3(0.2, 1, 0), 1 - b);
-    FLOT.visible = true; if (en_ > 0.97) poseFlot(llevar(MG.flotG, gustavo, 0, p, d, y, 0.0085), d, fr, k, FL_G.ag); else { poseFlot(Q0, D0, V3(0.2, 1, 0), FL_G.k, FL_G.ag); llevar(MG.gav, gustavo, 0, V3(G115.x - 0.05, G115.y - 0.062, G115.z + 0.03 + 0.32 * op).lerp(Q0, en_), DIRC(-1, 0, 0).lerp(D0, en_), DIRC(0.3, 0.85, -0.45).lerp(y, en_), 0.012); }
+    const op = eo(sg(t, T.abre, T.abre + 0.28)), en_ = eio(sg(t, T.abre + 0.05, T.saca - 0.1)), a1 = eio(sg(t, T.saca - 0.1, T.saca + 0.05)), a = eio(sg(t, T.saca - 0.01, T.saca + 0.2)), b = eio(sg(t, T.saca + 0.1, T.saca + 0.42));
+    const D0 = V3(-0.05, 0.12, 1), D1 = V3(-0.32, 1, 0.12), k = lerp(FL_G.k, 1.2, b), d = D0.clone().lerp(D1, b).normalize(), Q0 = V3(G115.x + 0.01, G115.y + 0.075, G115.z - 0.3 + 0.32 * op);   // la bocha queda atrás del frente hasta que la mano la sube
+    const p = Q0.clone().lerp(V3(G115.x, G115.y + 0.25, Q0.z), a1).lerp(V3(G115.x - 0.03, G115.y + 0.25, G115.z + 0.6), a).lerp(V3(-0.42, 1.44, -0.88), b), y = DIRC(0.75, 0.2, -0.45).lerp(DIRC(0.75, 0.35, -0.2), b), fr = V3(0.35, 0, 1).lerp(V3(0.2, 1, 0), 1 - b);
+    FLOT.visible = true; if (en_ > 0.97) poseFlot(p.clone().lerp(llevar(MG.flotG, gustavo, 0, p, d, y, 0.0085), a), d, fr, k, FL_G.ag);   // adentro de la gaveta el brazo no llega: la pieza sigue su camino y la mano la alcanza al subir
+     else { poseFlot(Q0, D0, V3(0.2, 1, 0), FL_G.k, FL_G.ag); llevar(MG.gav, gustavo, 0, V3(G115.x - 0.05, G115.y - 0.062, G115.z + 0.03 + 0.32 * op).lerp(Q0, en_), DIRC(-1, 0, 0).lerp(D0, en_), DIRC(0.3, 0.85, -0.45).lerp(y, en_), 0.012); }
   }
   if (pa === "Q2x") { FLOT.visible = true; FLOT.scale.setScalar(1.1); orientar(FLOT, V3(1, 0.07, 0.35), V3(-0.35, 0, 1)); FLOT.position.set(-0.05, MOS.h + 0.05, 0.02); }
   if (pa === "Q2t") flotEn(MG.flotS, susana, 1, DIRC(-0.1, 1, 0), DIRC(-0.25, 0.35, 0.9), 1.0, 0.2);
