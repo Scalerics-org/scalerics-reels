@@ -69,6 +69,6 @@ function dibujarAfuera(paso) {
   x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#efeee5"; x.font = F(900, 92); x.fillText("Herramientas", 48, 108); x.fillText("afuera:", 48, 228);
   x.fillStyle = "#5ce611"; x.font = F(900, 260); x.textAlign = "center"; x.fillText("2", w - 150, 184); x.textAlign = "left";
   const fila = (y, a, b, ok, marca) => { x.fillStyle = ok ? "#5ce611" : "#ffffff"; rr(x, 36, y, w - 72, 270, 40); if (marca) { x.strokeStyle = "#16243d"; x.lineWidth = 14; x.beginPath(); x.roundRect(36, y, w - 72, 270, 40); x.stroke(); } x.fillStyle = "#0b1220"; x.font = F(900, 104); x.fillText(a, 80, y + 94); x.font = F(800, 82); x.fillStyle = ok ? "#0b1220" : "#1f3254"; x.fillText(b, 80, y + 198); if (ok) { x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w - 128, y + 135, 54, 0, 7); x.fill(); tilde(x, w - 126, y + 139, 54, "#5ce611", 15); } };
-  fila(376, "Llave de 10", "En su lugar", true, false); fila(674, "Crique", "La tiene Maxi", false, paso >= 2); fila(972, "Torquímetro", "La tiene Óscar", false, paso >= 3);
+  fila(376, "Llave de 10", "En su lugar", true, false); fila(674, "Crique", "Lo tiene Maxi", false, paso >= 2); fila(972, "Torquímetro", "Lo tiene Óscar", false, paso >= 3);
   pantBancoT.needsUpdate = true;
 }

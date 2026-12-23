@@ -840,7 +840,7 @@ function dibujarAfuera(paso) {
   x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#efeee5"; x.font = F(900, 92); x.fillText("Herramientas", 48, 108); x.fillText("afuera:", 48, 228);
   x.fillStyle = "#5ce611"; x.font = F(900, 260); x.textAlign = "center"; x.fillText("2", w - 150, 184); x.textAlign = "left";
   const fila = (y, a, b, ok, marca) => { x.fillStyle = ok ? "#5ce611" : "#ffffff"; rr(x, 36, y, w - 72, 270, 40); if (marca) { x.strokeStyle = "#16243d"; x.lineWidth = 14; x.beginPath(); x.roundRect(36, y, w - 72, 270, 40); x.stroke(); } x.fillStyle = "#0b1220"; x.font = F(900, 104); x.fillText(a, 80, y + 94); x.font = F(800, 82); x.fillStyle = ok ? "#0b1220" : "#1f3254"; x.fillText(b, 80, y + 198); if (ok) { x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w - 128, y + 135, 54, 0, 7); x.fill(); tilde(x, w - 126, y + 139, 54, "#5ce611", 15); } };
-  fila(376, "Llave de 10", "En su lugar", true, false); fila(674, "Crique", "La tiene Maxi", false, paso >= 2); fila(972, "Torquímetro", "La tiene Óscar", false, paso >= 3);
+  fila(376, "Llave de 10", "En su lugar", true, false); fila(674, "Crique", "Lo tiene Maxi", false, paso >= 2); fila(972, "Torquímetro", "Lo tiene Óscar", false, paso >= 3);
   pantBancoT.needsUpdate = true;
 }
 // ================= CÁMARA: utilidades =================
@@ -1063,7 +1063,7 @@ function poseOscar(t, pa) {
     // baja la vista y lo dice seco
     const pr = parado(OSC_1, t, CAM_1O, MAX_1, 0.8, V3(MAX_1.x, 1.35, MAX_1.z), E_SECO);
     const u = eio(sg(t, T.p1o + 0.02, T.p1o + 0.24)), v = eio(sg(t, T.o3 + 0.35, T.o3 + 0.6));
-    Object.assign(pr, mirarMix(mirar(pr.x, pr.z, pr.giro, V3(MAX_1.x, 1.35, MAX_1.z), 1.3, 0.6), mirar(pr.x, pr.z, pr.giro, v > 0 ? VC(CAM_1O) : V3(-2.3, 1.05, -0.2), 1.35, 0.6), Math.max(u * (1 - v), v)));
+    Object.assign(pr, mirarMix(mirarMix(mirar(pr.x, pr.z, pr.giro, V3(MAX_1.x, 1.35, MAX_1.z), 1.3, 0.6), mirar(pr.x, pr.z, pr.giro, V3(-2.3, 1.05, -0.2), 1.35, 0.6), u), mirar(pr.x, pr.z, pr.giro, VC(CAM_1O), 1.35, 0.6), v));
     cara(pr, E_SECO);
     pr.manoI = [0.29, -0.06, 0.08]; pr.manoD = [-0.29, -0.06, 0.08]; SPK(pr, [T.o3, "o3", 0.5]); return pr;
   }

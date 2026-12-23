@@ -95,3 +95,7 @@ paso10.sh usa LRA=14 (con 11 loudnorm pasaba a dinámico).
   b8 (el auto no se dibuja en Q3m ni Q5p), b9 portada sin matrícula, palabra en verde en 38,0, 6 tics de conteo, rangos de guion.txt.
 - **Render final** (30 fps): 49 min 41 s, -14,0 LUFS, pico -3,1 dBTP. check 0 errores.
 - Sin tocar (pedían tiempo): "más tarde…", "Orden cerrada ✓" y la línea final.
+
+## Arreglo final (sobre revision-arte-r3)
+- P1o: la mirada de Óscar encadena dos mezclas (Maxi → abajo → cámara): un solo giro, sin el salto de 3,70-3,90.
+- Tablet de Q4: "Lo tiene Maxi" / "Lo tiene Óscar" (crique y torquímetro son masculinos).

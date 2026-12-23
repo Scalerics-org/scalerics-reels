@@ -38,7 +38,7 @@ MAXI: ¡Pará, Walter! Falta la de diez.
 WALTER: ¿Esa tampoco venía con el auto?
 ÓSCAR: Esa la pagué yo, Walter.
 [pip · tablet: "Llave de 10 · Devuelta 9:56 ✓" · "Orden 1.684 cerrada ✓"]
-[41,8-43,96 · Q4 · sin voz · la tablet: "Herramientas afuera: 2" · "Llave de 10 · En su lugar ✓" · "Crique · La tiene Maxi" · "Torquímetro · La tiene Óscar" · rótulo verde "Qué falta y quién la tiene" (2,15 s)]
+[41,8-43,96 · Q4 · sin voz · la tablet: "Herramientas afuera: 2" · "Llave de 10 · En su lugar ✓" · "Crique · Lo tiene Maxi" · "Torquímetro · Lo tiene Óscar" · rótulo verde "Qué falta y quién la tiene" (2,15 s)]
 [43,96-50,34 · Q5 · remate final · Walter arranca · silencio: ningún clinc · frena en el portón y asoma, preocupado]
 WALTER: Óscar… no hace ruido.
 [pausa de 0,7 s · Óscar y Maxi se miran]

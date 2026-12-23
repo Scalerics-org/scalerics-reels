@@ -47,7 +47,7 @@ function poseOscar(t, pa) {
     // baja la vista y lo dice seco
     const pr = parado(OSC_1, t, CAM_1O, MAX_1, 0.8, V3(MAX_1.x, 1.35, MAX_1.z), E_SECO);
     const u = eio(sg(t, T.p1o + 0.02, T.p1o + 0.24)), v = eio(sg(t, T.o3 + 0.35, T.o3 + 0.6));
-    Object.assign(pr, mirarMix(mirar(pr.x, pr.z, pr.giro, V3(MAX_1.x, 1.35, MAX_1.z), 1.3, 0.6), mirar(pr.x, pr.z, pr.giro, v > 0 ? VC(CAM_1O) : V3(-2.3, 1.05, -0.2), 1.35, 0.6), Math.max(u * (1 - v), v)));
+    Object.assign(pr, mirarMix(mirarMix(mirar(pr.x, pr.z, pr.giro, V3(MAX_1.x, 1.35, MAX_1.z), 1.3, 0.6), mirar(pr.x, pr.z, pr.giro, V3(-2.3, 1.05, -0.2), 1.35, 0.6), u), mirar(pr.x, pr.z, pr.giro, VC(CAM_1O), 1.35, 0.6), v));
     cara(pr, E_SECO);
     pr.manoI = [0.29, -0.06, 0.08]; pr.manoD = [-0.29, -0.06, 0.08]; SPK(pr, [T.o3, "o3", 0.5]); return pr;
   }
