@@ -344,7 +344,7 @@ for (let t = T.q3c + 0.18; t < CALLA - 0.1; t += 0.62) gota(t, t > T.q3i ? -44 :
 whoosh(T.q3i - 0.04, -48); s("sfx/bsb-teclas.wav", T.busca2, 0, { techo: -41, dur: 0.35, fin: 0.05 }); ding(T.busca2 + 0.42, -40);
 whoosh(T.q3p - 0.04, -50); voz("d21", T.d21, 0.5, { lp: 4200 });
 s("sfx/calle-tramo.wav", CALLA - 0.1, 0, { loop: true, desde: 6.0, dur: r2(T.d23 - CALLA + 0.3), fi: 0.1, fin: 0.1, techo: -57, lp: 1200, sinHueco: true });
-voz("g22", T.g22, 0.5, { eq: true }); voz("d23", T.d23, 0.5, { lp: 4200 }); tic(T.guino + 0.05, -38);
+voz("g22", T.g22, 2, { eq: true }); voz("d23", T.d23, 0.5, { lp: 4200 }); tic(T.guino + 0.05, -38);
 // C · Gustavo a cámara
 whoosh(T.c - 0.08, -44);
 voz("g24", T.g24, 0.5);

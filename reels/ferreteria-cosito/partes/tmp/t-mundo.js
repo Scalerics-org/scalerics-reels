@@ -41,7 +41,7 @@ const GAV = new THREE.Group(); FERR.add(GAV);
   for (const [x, z, a, b, k] of [[-0.075, -0.1, 0.35, 0.25, 0.5], [0.07, -0.2, -0.3, -0.2, 0.52], [-0.05, -0.28, -0.15, 0.4, 0.5]]) GAV.userData.dentro = (GAV.userData.dentro ?? []).concat([[x, z, a, b, k]]);
   sombras(GAV);
 }
-const ponerGaveta = (u) => GAV.position.set(G115.x, G115.y, G115.z + 0.004 + 0.32 * u);
+const ponerGaveta = (u) => { GAV.position.set(G115.x, G115.y, G115.z + 0.004 + 0.32 * u); if (GAV.userData.g) { GAV.userData.g.position.y = -0.2 * (1 - u); GAV.userData.g.visible = u > 0.12; } };   // al cerrar, lo de adentro baja con la gaveta
 // el mostrador: frente navy, tapa de madera, zócalo verde
 const MOS = { x0: -1.7, x1: 1.75, z: 0, P: 0.56, h: 0.98 };
 {
@@ -91,7 +91,8 @@ function crearFlotador() {
   return sombras(g);
 }
 const FLOT = crearFlotador(); scene.add(FLOT);
-for (const [x, z, a, b, k] of GAV.userData.dentro) { const f = crearFlotador(); f.scale.setScalar(k); f.position.set(x, -0.02, z); f.rotation.set(b * 0.5, 1.2 * a, a); GAV.add(f); }
+GAV.userData.g = new THREE.Group(); GAV.add(GAV.userData.g);
+for (const [x, z, a, b, k] of GAV.userData.dentro) { const f = crearFlotador(); GAV.userData.g.add(f); f.scale.setScalar(k); f.position.set(x, -0.02, z); f.rotation.set(b * 0.5, 1.2 * a, a); }
 // ---- las otras piezas (para las fotos del buscador) ----
 function crearCartucho() {
   const g = new THREE.Group(), base = M.navy3, goma = M.goma;
@@ -137,11 +138,11 @@ const G_S = 0.98, REC = 0.62;         // hacia dónde mira el sillón y cuánto 
 const SILL = new THREE.Group(); SILL.position.set(-0.05, 0, 0); SILL.rotation.y = G_S; CONS.add(SILL);
 const BAND = new THREE.Group(); CONS.add(BAND);
 const CANI = new THREE.Group(); CONS.add(CANI);
-const LAMP = new THREE.Group(); CONS.add(LAMP);
+const LAMP = new THREE.Group(); CONS.add(LAMP); const CUADRO = new THREE.Group(); CONS.add(CUADRO);
 {
   const at = lienzo(512, 512, (x) => { x.fillStyle = "#cfccbc"; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = (i + j) % 2 ? "#fbfaf5" : "#efeee5"; x.beginPath(); x.roundRect(i * 128 + 3, j * 128 + 3, 122, 122, 8); x.fill(); } }); at.wrapS = at.wrapT = THREE.RepeatWrapping;
   const pared = (w, h) => { const t = at.clone(); t.needsUpdate = true; t.repeat.set(w / 0.88, h / 0.88); return mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: 0.5 })); };
-  const f = pared(9, 6); f.position.set(0, 3, -1.55); CONS.add(f);
+  const f = pared(14, 9); f.position.set(0, 4.5, -1.55); CONS.add(f);
   CONS.add(caja(7, 0.08, 0.04, M.navy2, 0, 1.0, -1.53, 0.01)); CONS.add(caja(7, 0.03, 0.04, M.g, 0, 0.93, -1.53, 0.008));
   const p = mesh(new THREE.PlaneGeometry(8, 8), M.hormigon, 0, 0, 2); p.rotation.x = -Math.PI / 2; CONS.add(p);
   // un mueble bajo con frascos y un cuadro del diente
@@ -149,7 +150,7 @@ const LAMP = new THREE.Group(); CONS.add(LAMP);
   for (let i = 0; i < 3; i++) { CONS.add(caja(0.34, 0.6, 0.02, M.edge, -1.74 + i * 0.39, 0.42, -1.11, 0.01)); }
   for (const [x, h, m] of [[-1.7, 0.2, M.g], [-1.52, 0.15, M.cr], [-1.36, 0.24, M.navy2]]) { const c = cil(0.055, 0.055, h, m, 20); c.position.set(x, 0.85 + h / 2, -1.3); CONS.add(c); }
   const dT = lienzo(400, 500, (x) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, 400, 500); x.fillStyle = "#ffffff"; x.beginPath(); x.moveTo(200, 150); x.bezierCurveTo(120, 90, 60, 150, 84, 250); x.bezierCurveTo(100, 330, 120, 410, 150, 410); x.bezierCurveTo(180, 410, 170, 310, 200, 310); x.bezierCurveTo(230, 310, 220, 410, 250, 410); x.bezierCurveTo(280, 410, 300, 330, 316, 250); x.bezierCurveTo(340, 150, 280, 90, 200, 150); x.fill(); x.fillStyle = "#5ce611"; x.fillRect(0, 470, 400, 30); });
-  CONS.add(caja(0.56, 0.7, 0.03, M.navy, -0.95, 1.95, -1.53, 0.01)); CONS.add(plano(0.52, 0.65, dT, -0.95, 1.95, -1.512));
+  CUADRO.add(caja(0.56, 0.7, 0.03, M.navy, -0.95, 1.95, -1.53, 0.01)); CUADRO.add(plano(0.52, 0.65, dT, -0.95, 1.95, -1.512));
   // el sillón (mira a +z local)
   const casco = mat(0xf6f5ee, 0.35), tap = mat(C.edge, 0.7);
   { const b = cil(0.34, 0.4, 0.05, M.navy2, 32); b.position.y = 0.025; SILL.add(b); const c = cil(0.1, 0.13, 0.4, casco, 22); c.position.y = 0.25; SILL.add(c); }

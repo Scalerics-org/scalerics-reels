@@ -88,3 +88,14 @@ una varilla; devuelve el punto del puño). Flotador: `flotEn` / `flotEnGaveta`. 
 - **Render r2** (15 fps): 53,0 s, 795 cuadros, 24 min 24 s. Mp4: -14,0 LUFS, pico -3,1 dBFS, sin voz máximo -31,1. Mirado a 2 cuadros por segundo. Portada regenerada.
   Ojo: lanzar paso10.sh como tarea de fondo de la herramienta, no con `nohup … &` (el render se cancela al cerrar la shell).
 - **Queda dudoso:** voces sin oído humano · en "¡Ese coso!" la tablet no se ve (era la cuña negra) · P2g 2,9-3,4 s con el celular visto de atrás.
+
+## Corrección r2 (última: revision-arte-r2 + revision-sonido-guion-r2) · 53,0 s, sin cambio de tiempos ni de guion
+- **MEDIAS:** M1 la otra mano de Gustavo va a su costado, atrás del cuerpo (lejos de la dentista) · M2 Nahuel ya aparece con el flotador agarrado por la varilla
+  (`llevar()`: la muñeca se calcula desde el punto que agarra) y lo apoya sin soltarlo · M3 el aro cuelga del antebrazo de Susana, por delante de la campera ·
+  M4 cámara más abierta y a la derecha, casi sin push-in.
+- **BAJAS de arte:** B1 Gustavo lo saca acostado por arriba del frente (la mano llega antes) y recién afuera lo para · B2 la mano no se suelta · B3 las bochas bajan con la
+  gaveta · B4 cuatro dedos rodean el celular · B5 bombilla en la boca · B6 sin lápiz · B7 pared más grande · B8 cámara a la izquierda. **B9 (bordes dentados de la
+  ropa) queda:** es del modelo de siempre.
+- **BAJAS de sonido y guion:** la tablet asoma en "¡Ese coso!" y se marca la tarjeta · "Llamadas a Gustavo: 0" más bajo y más chico, el celular a la vista · hilo de mate hasta el
+  corte · 22 con +1,5 dB (-11,8). Sin tocar (tiempos o guion): el celular que nadie agarra en el corte de 41,5, "más tarde…", "¿El qué?".
+- Pasada r2p (cada 0,5 s) + ct5 (un cuadro antes y después de cada corte); check 0 errores después del último retoque.

@@ -41,7 +41,7 @@ const gustavo = mkP({ nombre: "Gustavo", piel: PIEL.media, pelo: 0x3a3330, peina
   barba: 0x3a3330, barbaLarga: 0.35, barbaOpacidad: 0.35, barbaBigote: false, mejillasBajas: true,
   camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.09, chaleco: { color: MARCA.navy2, botones: MARCA.g },
   pantalon: 0x3a3f4a, zapatos: 0x3b2a20, panza: 1.08, nariz: 0.062, mejillas: 0xd08a72, alto: 1.03 });
-const LAPIZ = (() => { const g = new THREE.Group(); g.position.set(R0 * 1.07, CC0 + 0.06, -0.05); g.rotation.set(Math.PI / 2 + 0.1, 0, 0.1); gustavo.cabeza.add(g); const cu = mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.2, 8), mat(0xd9b44a, 0.6)); cu.scale.x = 0.7; g.add(cu); const pu = mesh(new THREE.ConeGeometry(0.0145, 0.035, 8), mat(0xe8dcc0, 0.7), 0, 0.117, 0); pu.scale.x = 0.7; g.add(pu); g.add(mesh(new THREE.ConeGeometry(0.005, 0.014, 6), M.navy, 0, 0.131, 0)); return g; })();
+const LAPIZ = (() => { const g = new THREE.Group(); g.position.set(R0 * 1.05, CC0 + 0.115, -0.015); g.rotation.set(0.55, 0, 0.12); gustavo.cabeza.add(g); const cu = mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.2, 8), mat(0xd9b44a, 0.6)); cu.scale.x = 0.7; g.add(cu); const pu = mesh(new THREE.ConeGeometry(0.0145, 0.035, 8), mat(0xe8dcc0, 0.7), 0, 0.117, 0); pu.scale.x = 0.7; g.add(pu); g.add(mesh(new THREE.ConeGeometry(0.005, 0.014, 6), M.navy, 0, 0.131, 0)); return g; })();
 { const pm = mat(0x3a3330, 0.9); const nuca = mesh(new THREE.SphereGeometry(R0 * 1.035, 36, 16, Math.PI * 1.5 - 1.42, 2.84, Math.PI * 0.2, Math.PI * 0.46), pm, 0, CC0 + 0.01, -0.012); nuca.scale.set(1, 0.98, 0.97); gustavo.cabeza.add(nuca); }
 // la variante dormida: el cachete izquierdo inflado, la comisura caída y el baberito verde con la cadenita
 const CACHETE = mesh(new THREE.SphereGeometry(1, 32, 24), gustavo.cabeza.children[0].material); CACHETE.position.copy(supC(-0.74, -0.36, 0.86)); CACHETE.scale.set(0.112, 0.1, 0.1); gustavo.cabeza.add(CACHETE);
@@ -105,6 +105,7 @@ const manoG = new THREE.Group(); scene.add(manoG);
   { const c = new THREE.CatmullRomCurve3([V3(0.02, -0.085, -0.02), V3(0.054, -0.068, -0.01), V3(0.059, -0.042, 0.004), V3(0.05, -0.016, 0.013)]); manoG.add(mesh(new THREE.TubeGeometry(c, 20, 0.0112, 14), m)); manoG.add(mesh(new THREE.SphereGeometry(0.0112, 14, 12), m, 0.05, -0.016, 0.013)); }
   const mg = cil(0.036, 0.046, 0.4, mat(MARCA.cr, 0.7), 24); mg.position.set(0.03, -0.31, -0.04); mg.rotation.z = 0.12; manoG.add(mg); const pu = mesh(new THREE.TorusGeometry(0.036, 0.009, 10, 28), mat(MARCA.cr, 0.7), 0.006, -0.112, -0.04); pu.rotation.x = Math.PI / 2; manoG.add(pu); }
 const manoC = manoG.clone(); scene.add(manoC); manoC.children.slice(-2).forEach((o) => (o.visible = false)); manoC.add(mesh(new THREE.SphereGeometry(0.033, 20, 14), mat(PIEL.media, 0.55), 0.006, -0.108, -0.028));   // la misma mano, en el cuerpo de Gustavo
+for (let i = 0; i < 4; i++) { const y = -0.034 - i * 0.0195, m = mat(PIEL.media, 0.55), c = new THREE.CatmullRomCurve3([V3(0.026, y - 0.006, -0.05), V3(-0.012, y - 0.002, -0.058), V3(-0.046, y + 0.002, -0.04), V3(-0.0565, y + 0.004, -0.008)]); manoC.add(mesh(new THREE.TubeGeometry(c, 20, 0.0092, 12), m)); manoC.add(mesh(new THREE.SphereGeometry(0.0092, 12, 10), m, 0.026, y - 0.006, -0.05)); }   // de atrás se ven los cuatro dedos que rodean el celular
 const manoS = crearManoDedo(PIEL.clara, 0x365f28); manoS.traverse((o) => { if (o.isMesh && o.geometry.type === "CylinderGeometry") o.visible = false; }); scene.add(manoS);        // el índice de Susana sobre la tablet
 // el pulgar de Gustavo (Q3): un puño con el pulgar arriba no hace falta: se ve en la cara
 // el chorrito de mate: un hilo continuo (un tubo que se rehace por tiempo) de la comisura al babero
@@ -156,7 +157,7 @@ const ROT_ = {
   p4a: crearRotulo([["5 clientes que se fueron:", null, 62], ["$ 3.060", ROJO, 128]], 56),
   p4b: crearRotulo([["18 mañanas sin Gustavo:", null, 62], ["$ 55.080", ROJO, 128]], 56),
   q1: crearRotulo([["Busca por el nombre", null, 66], ["que usa la gente", "#5ce611", 72]], 62),
-  q3: crearRotulo([["Llamadas a Gustavo:", null, 66], ["0", "#5ce611", 170]], 62),
+  q3: crearRotulo([["Llamadas a Gustavo:", null, 66], ["0", "#5ce611", 120]], 58),
 };
 // el ticket de Q2
 const TICKET = crearTarjeta(860, 400, (x, w, h) => { x.textBaseline = "middle"; x.fillStyle = "#0b1220"; const f = (y, a, b, p, px) => { x.font = F(p, px); x.textAlign = "left"; x.fillText(a, 44, y); x.textAlign = "right"; x.fillText(b, w - 44, y); }; f(74, "Flotador de cisterna", "$ 650", 700, 54); f(160, "Flotador de pileta", "$ 450", 700, 54); x.strokeStyle = "#0b1220"; x.lineWidth = 5; x.setLineDash([16, 14]); x.beginPath(); x.moveTo(40, 218); x.lineTo(w - 40, 218); x.stroke(); x.setLineDash([]); x.fillStyle = "#5ce611"; rr(x, 24, 246, w - 48, 128, 30); x.fillStyle = "#0b1220"; x.font = F(900, 84); x.textAlign = "left"; x.fillText("Total", 54, 314); x.textAlign = "right"; x.fillText("$ 1.100", w - 160, 314); tilde(x, w - 92, 312, 66, "#0b1220", 17); }, { fondo: "#ffffff" });
@@ -176,11 +177,11 @@ const CAM_4M = [-0.8, 1.45, 0.5, -0.98, 1.32, -1.2, 44];
 const CAM_Q1N = [1.0, 1.5, 1.85, 0.5, 1.33, -0.5, 44];
 const CAM_Q1S = [1.15, 1.52, -0.75, -0.3, 1.34, 0.62, 44];
 const CAM_Q1G = [-0.02, 1.5, 1.7, -0.04, 1.33, -0.9, 49];
-const CAM_Q2 = [0.1, 1.55, 3.0, -0.8, 1.5, 0.0, 54];
-const CAM_Q2T = [0.3, 1.45, 3.0, -0.29, 1.1, 0.66, 49];
+const CAM_Q2 = [0.1, 1.55, 3.0, -0.72, 1.5, 0.0, 56];
+const CAM_Q2T = [0.3, 1.45, 3.0, -0.185, 1.12, 0.66, 56];
 const CAM_Q3 = CAM_2;
 const CAM_Q3C = [CX + 0.62, 1.42, 2.6, CX + 0.5, 1.36, -0.2, 47];   // la canilla en primer término, la dentista atrás
-const CAM_Q3P = [CX + 0.14, 1.45, 2.8, CX - 0.14, 1.36, -0.35, 47];
+const CAM_Q3P = [CX + 0.14, 1.45, 2.8, CX - 0.18, 1.36, -0.35, 48];
 const CAM_C = [-0.05, 1.5, 1.7, -0.07, 1.03, -0.8, 53];
 const PLANOS = [
   // ---- parte 1 ----
@@ -204,7 +205,7 @@ const PLANOS = [
   ["Q1s", T.q1s, [[T.q1s, ...CAM_Q1S], [T.q1f, ...push(CAM_Q1S, 0.06)]]],
   ["Q1f", T.q1f, "ficha"],
   ["Q1g", T.q1g, [[T.q1g, ...CAM_Q1G], [T.q2, ...push(CAM_Q1G, 0.04)]]],
-  ["Q2", T.q2, [[T.q2, ...CAM_Q2], [T.q2t, ...push(CAM_Q2, 0.06)]]],
+  ["Q2", T.q2, [[T.q2, ...CAM_Q2], [T.q2t, ...push(CAM_Q2, 0.02)]]],
   ["Q2t", T.q2t, [[T.q2t, ...CAM_Q2T], [T.q3, ...push(CAM_Q2T, 0.05)]]],
   ["Q3", T.q3, [[T.q3, ...CAM_Q3], [T.q3c, ...push(CAM_Q3, 0.06)]]],
   ["Q3c", T.q3c, [[T.q3c, ...CAM_Q3C], [T.q3i, ...push(CAM_Q3C, 0.04)]]],
