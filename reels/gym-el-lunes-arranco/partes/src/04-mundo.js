@@ -279,3 +279,8 @@ SUDOR.traverse((o) => { o.castShadow = false; });
 const EN_BICI = [[RELLENO[0], 6], [RELLENO[1], 7], [RELLENO[2], 11], [RELLENO[3], 10], [RELLENO[4], 12], [RELLENO[5], 8], [RELLENO[6], 9], [RELLENO[7], 1], [RELLENO[8], 2], [RELLENO[9], 13], [RELLENO[10], 3], [RELLENO[11], 4]];
 // el reloj pulsera de Leandro (P3b: mira la hora)
 { const w = new THREE.Group(); w.position.set(0, 0.035, 0); leandroG.mano("I").add(w); w.add(mesh(new THREE.TorusGeometry(0.05, 0.016, 8, 24).rotateX(Math.PI / 2), M.navy)); const c = mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.016, 20), M.cr, 0.056, 0, 0); c.rotation.z = Math.PI / 2; w.add(c); }
+// el índice va del lado del pulgar y un poco inclinado: centrado en el puño y para arriba se leía como otro dedo
+for (const p of [leandroG, leandroC]) for (const b of p.brazos) { b.dedo.position.x = -b.s * 0.04; b.dedo.rotation.z = -b.s * 0.22; b.dedo.children[0].scale.x = b.dedo.children[0].scale.z = 0.027; b.dedo.children[1].scale.setScalar(0.027);
+  const pu = b.mano.children[1]; pu.position.set(-b.s * 0.066, -0.035, 0.02); pu.scale.set(0.026, 0.05, 0.026); pu.rotation.z = -b.s * 0.9;
+  // los otros dedos, doblados sobre la palma, del lado del meñique
+  for (let i = 0; i < 3; i++) { const k = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), b.mano.children[0].material); k.position.set(b.s * (-0.006 + i * 0.026), -0.098, 0.026); k.scale.set(0.017, 0.028, 0.034); k.castShadow = true; b.mano.add(k); } }

@@ -752,6 +752,11 @@ SUDOR.traverse((o) => { o.castShadow = false; });
 const EN_BICI = [[RELLENO[0], 6], [RELLENO[1], 7], [RELLENO[2], 11], [RELLENO[3], 10], [RELLENO[4], 12], [RELLENO[5], 8], [RELLENO[6], 9], [RELLENO[7], 1], [RELLENO[8], 2], [RELLENO[9], 13], [RELLENO[10], 3], [RELLENO[11], 4]];
 // el reloj pulsera de Leandro (P3b: mira la hora)
 { const w = new THREE.Group(); w.position.set(0, 0.035, 0); leandroG.mano("I").add(w); w.add(mesh(new THREE.TorusGeometry(0.05, 0.016, 8, 24).rotateX(Math.PI / 2), M.navy)); const c = mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.016, 20), M.cr, 0.056, 0, 0); c.rotation.z = Math.PI / 2; w.add(c); }
+// el índice va del lado del pulgar y un poco inclinado: centrado en el puño y para arriba se leía como otro dedo
+for (const p of [leandroG, leandroC]) for (const b of p.brazos) { b.dedo.position.x = -b.s * 0.04; b.dedo.rotation.z = -b.s * 0.22; b.dedo.children[0].scale.x = b.dedo.children[0].scale.z = 0.027; b.dedo.children[1].scale.setScalar(0.027);
+  const pu = b.mano.children[1]; pu.position.set(-b.s * 0.066, -0.035, 0.02); pu.scale.set(0.026, 0.05, 0.026); pu.rotation.z = -b.s * 0.9;
+  // los otros dedos, doblados sobre la palma, del lado del meñique
+  for (let i = 0; i < 3; i++) { const k = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), b.mano.children[0].material); k.position.set(b.s * (-0.006 + i * 0.026), -0.098, 0.026); k.scale.set(0.017, 0.028, 0.034); k.castShadow = true; b.mano.add(k); } }
 // =====================================================================================================
 // LAS PANTALLAS (canvas, Lexend; 1 px del canvas = 1 px del cuadro). Buscador, página y panel genéricos con los colores de la marca
 // =====================================================================================================
@@ -1226,6 +1231,7 @@ function renderAt(tIn) {
   SET.visible = lug === "sala"; CALLE.visible = PUERTA_M.visible = FAROL.visible = esCalle(lug); DORM.visible = VEN_DORM.visible = DESP.visible = lug === "dormN" || lug === "dormM"; LIV.visible = VEN_LIV.visible = ALMO.visible = lug === "living";
   for (const o of [PARLANTE, VENT, RELOJ, PUERTA_G, BICI_P, VEN_SALA, ...BICIS]) if (lug !== "sala") o.visible = false; if (lug === "sala") PUERTA_G.visible = VEN_SALA.visible = true;
   LETRERO.visible = esCalle(lug) && !(t < T.sube) && pa !== "P2" && pa !== "P4m" && pa !== "Q3m";
+  if (VER) CARTEL.visible = false;   // la portada: el sello GIMNASIOS lo tapaba a medias
   dibujarInterfaz(t, pa);
   for (const k in INS) INS[k].g.visible = !LIMPIO && INSERTO[pa] === k;
   const I = INS[INSERTO[pa]];
@@ -1235,8 +1241,8 @@ function renderAt(tIn) {
     const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
     // una línea en dos tiempos: primero la mitad `a`, y al llegar el corte de la voz, entera
     const etapas = (k, ti, per, o = {}) => { if (t < ti - 0.04) return; const cs = CORTE[k]; const b = !GL[k + "a"] || t >= ti + cs - 0.05; const g = b ? GL[k] : GL[k + "a"]; hablar(g, per, b && GL[k + "a"] ? 0.95 + 0.05 * bk(sg(t, ti + cs - 0.05, ti + cs + 0.12)) : ent(ti - 0.04), o); };
-    if (pa === "P1") { if (t < T.m2 - 0.06) hablar(GL.l1, leandroG, ent(T.l1 - 0.04), { dx: 120, y: t < T.sube ? 604 : 560 }); else hablar(GL.m2, mauroG, ent(T.m2 - 0.06), { dx: -80, y: 560 }); }
-    if (pa === "Q3") { if (t < T.m2b - 0.06) hablar(GL.l1, leandroG, ent(T.l1b - 0.04), { dx: 120, y: 560 }); else hablar(GL.m2, mauroG, ent(T.m2b - 0.06), { dx: -80, y: 560 }); }
+    if (pa === "P1") { if (t < T.m2 - 0.06) hablar(GL.l1, leandroG, ent(T.l1 - 0.04), { dx: 120, y: 604 }); else hablar(GL.m2, mauroG, ent(T.m2 - 0.06), { dx: -80, y: 560 }); }
+    if (pa === "Q3") { if (t < T.m2b - 0.06) hablar(GL.l1, leandroG, ent(T.l1b - 0.04), { dx: 120, y: 604 }); else hablar(GL.m2, mauroG, ent(T.m2b - 0.06), { dx: -80, y: 560 }); }
     if (pa === "P1c") hablar(GL.l3, leandroG, ent(T.l3 - 0.04), { dx: 40 }); if (pa === "Q3c") hablar(GL.l3, leandroG, ent(T.l3b - 0.04), { dx: 40 });
     if (pa === "P2") { const [g, ti] = t < T.p2b ? [GL.p2a, T.p2] : t < T.p2c ? [GL.p2b, T.p2b] : [GL.p2c, T.p2c]; hablar(g, leandroG, 0.94 + 0.06 * bk(sg(t, ti, ti + 0.14)), { dx: t < T.p2b ? 60 : 0, y: 610 }); }
     if (pa === "P3" || pa === "Q1") { const a = pa === "P3" ? T.p3 : P2; if (t >= a + 0.3) { const [cx, cy] = coronillaPx(leandroG); ponerGlobo(GL.ganas, 300, 480, ent(a + 0.3), null, 2); ponerGuia(GUIA, 330, 550, cx - 40, cy + 40, eo(sg(t, a + 0.36, a + 0.55))); } }

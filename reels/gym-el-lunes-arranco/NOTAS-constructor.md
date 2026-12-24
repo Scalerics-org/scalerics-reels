@@ -44,6 +44,8 @@ Voz-resto mínimo 8,9 LU (mediana 25). Sin voz, el tramo más alto da -30,6 LUFS
 - Pasada 1 (cada 0,5 s + cortes): chip sobre el letrero, burbujas pegadas al chip y al contador, tarjeta del cierre que entraba antes del corte, gotas de sudor que parecían lágrimas.
 - Pasada 2 (cada 0,5 s desde 0,25 + cortes, el salto y el tirón a 30 fps): el iris abría sobre el texto del cartel, la luz de la cara de Leandro se apagaba al pararse,
   la burbuja "¡Llego!" le tapaba el pelo.
+- Sobre el primer mp4: el índice levantado de Leandro, centrado en el puño, se leía como el dedo del medio. Ahora va del lado del pulgar, con el pulgar afuera y los otros doblados;
+  se volvió a renderizar.
 - check: 0 errores.
 
 ## Portada
@@ -51,9 +53,9 @@ Voz-resto mínimo 8,9 LU (mediana 25). Sin voz, el tramo más alto da -30,6 LUFS
 `SINAUDIO=1 node gen.mjs` y desde la raíz `node herramientas/portada.mjs gym-el-lunes-arranco`.
 
 ## Render r1 (15 fps)
-18 min 5 s, 795 cuadros, 53,0 s, -13,95 LUFS, pico -2,9 dBTP. Mirado a 3,75 cuadros por segundo: sin cuadros vacíos ni texto fantasma.
+18 min 24 s, 795 cuadros, 53,0 s, -13,95 LUFS, pico -2,9 dBTP. Mirado a 3,75 cuadros por segundo: sin cuadros vacíos ni texto fantasma.
 
 ## Dudoso
-- Voces sin oído humano (arriba). · En el arranque de Q3 la burbuja "Mauro, el lunes arranco." le pisa el borde de abajo al letrero ESTUDIO MAURO.
+- Voces sin oído humano (arriba).
 - Los últimos ~0,3 s de P3v son el sillón vacío con el almohadón en el aire. · En P3b Leandro queda de espaldas a tres cuartos: el gesto del reloj se lee chico.
 - P2 (tres cortes de 0,6 s): el cambio de bizcocho es chico; lo lleva el contador. · Los textos secundarios de 44-50 px en los celulares son los más chicos.
