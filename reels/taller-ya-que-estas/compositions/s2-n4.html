@@ -1,0 +1,33 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Lexend"; font-weight: 100 900; font-display: block; src: url("assets/fonts/Lexend-var.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+    [data-composition-id="s2-n4"] .esc { position: absolute; inset: 0; }
+    [data-composition-id="s2-n4"] .pos { position: absolute; left: 0; right: 0; top: 200px; text-align: center; }
+    [data-composition-id="s2-n4"] .caja { display: inline-block; padding: 16px 34px 22px; border-radius: 30px; background: #0b1220; border: 7px solid #efeee5; box-shadow: 12px 14px 0 rgba(3,6,12,0.55); white-space: nowrap; }
+    [data-composition-id="s2-n4"] .caja.v { border-color: #5ce611; }
+    [data-composition-id="s2-n4"] .sub { font: 800 46px/1.2 "Lexend", sans-serif; color: #efeee5; margin-bottom: 10px; }
+    [data-composition-id="s2-n4"] .lin { font: 900 80px/1.05 "Lexend", sans-serif; letter-spacing: -0.02em; color: #efeee5; }
+    [data-composition-id="s2-n4"] .num { display: inline-block; margin-left: 20px; padding: 2px 20px 8px; border-radius: 14px; background: #5ce611; color: #0b1220; }
+    [data-composition-id="s2-n4"] .tk { display: inline-block; vertical-align: -10px; margin-left: 22px; width: 72px; height: 72px; }
+  </style>
+  <div id="root" data-composition-id="s2-n4" data-width="1080" data-height="1920" data-duration="1.38">
+    <div id="s2-n4-esc" class="esc clip" data-start="0" data-duration="1.38" data-track-index="0">
+      <div class="pos"><div class="caja "><div class="lin">Ya que estás<span class="num">× 4</span></div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s2-n4";
+      const root = document.querySelector('[data-composition-id="' + ID + '"]');
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => Array.from(root.querySelectorAll(s));
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(q(".caja"), { scale: 1.12 }, { scale: 1, duration: 0.24, ease: "back.out(2)", immediateRender: true }, 0);
+      tl.fromTo(q(".num"), { scale: 0.6, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.6)", immediateRender: true }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
