@@ -295,20 +295,20 @@ const tono = (t, techo = -42) => s("sfx/k-tono.wav", t, 0, { techo, lp: 3400 });
 // el ambiente del taller: la calle por el portón
 const calle = (a, b, techo = -44) => s("sfx/calle-tramo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.12, techo, lp: 2400 });
 // ---- parte 1 ----
-s("sfx/calle-tramo.wav", 0, 0, { loop: true, desde: 3.0, dur: DUR, fi: 0.05, fin: 0.3, techo: Number(process.env.AIRE ?? -63), lp: 1100, sinHueco: true });   // (r1) el aire: continuo, ~-50 LUFS
+s("sfx/calle-tramo.wav", 0, 0, { loop: true, desde: 3.0, dur: DUR, fi: 0.05, fin: 0.3, techo: Number(process.env.AIRE ?? -49), lp: 1100, sinHueco: true });   // (r1) el aire: continuo, ~-50 LUFS
 const grillos = (a, b, techo = -44) => s("sfx/grillos.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.08, fin: 0.12, techo });
 const rapidos = (a, b, techo) => pasos(a, b, techo, 0.16);
 const sorpresa = (t, k = -36) => { s("sfx/k-cloth_1.wav", t, 0, { techo: k }); s("sfx/k-cloth_2.wav", t + 0.09, 0, { techo: k - 3 }); };
 calle(0, T.p3 + 0.02, -47);
 s("bgm/pizzicato-lleno.wav", 0, 0, { loop: true, dur: r2(T.p3b), fin: 0.12, techo: -39 });
 voz("l1", T.l1, 0.5); voz("m2", T.m2, 0.5); whoosh(T.p1c - 0.04, -48); voz("l3", T.l3, 0.5);
-for (const [t, k] of [[T.p2, -40], [T.p2b, -39], [T.p2c, -37]]) { whoosh(t - 0.05, -42); pop(t + 0.02, k); }
+for (const [t, k] of [[T.p2, -40], [T.p2b, -40], [T.p2c, -39]]) { whoosh(t - 0.05, -42); pop(t + 0.02, k); }
 // P3 · el sillón
 whoosh(T.p3 - 0.04, -45); grillos(T.p3, T.p3b, -52); sorpresa(T.p3 + 0.22); pop(T.p3 + 0.32, -42);
 whoosh(T.p3i - 0.04, -47); toque(T.p3i + 0.04, -41); voz("l4", T.l4, 0.5);
-sorpresa(T.p3v + 0.14); rapidos(T.p3v + 0.42, T.p3b - 0.05, -41); s("sfx/whoosh.mp3", T.p3v + 0.42, 0, { techo: -45 });
+sorpresa(T.p3v + 0.14); rapidos(T.p3v + 0.42, T.p3b - 0.05, -43); s("sfx/whoosh.mp3", T.p3v + 0.42, 0, { techo: -45 });
 // P3b · la puerta cerrada: grillos y casi nada más
-s("sfx/grillos.wav", T.p3b, 0, { loop: true, dur: r2(T.p4 - T.p3b), fi: 0.05, fin: 0.1, techo: -36 }); s("sfx/paso-1.wav", T.p3b + 0.1, 0, { techo: -40 }); s("sfx/k-cloth_2.wav", T.reloj - 0.2, 0, { techo: -42 }); tic(T.reloj + 0.2, -40); tic(T.reloj + 0.5, -40);
+s("sfx/grillos.wav", T.p3b, 0, { loop: true, dur: r2(T.p4 - T.p3b), fi: 0.05, fin: 0.1, techo: -36 }); s("sfx/paso-1.wav", T.p3b + 0.34, 0, { techo: -40 }); s("sfx/k-cloth_2.wav", T.reloj - 0.2, 0, { techo: -42 }); tic(T.reloj + 0.2, -40); tic(T.reloj + 0.5, -40);
 // P4 · la mañana
 calle(T.p4, T.p4l, -48); s("sfx/pajaro.wav", T.p4 + 0.02, 0, { techo: -44, dur: 1.6, fin: 0.3 }); whoosh(T.p4 - 0.04, -46);
 s("bgm/pizzicato-lleno.wav", T.p4, 0, { loop: true, desde: 4.0, dur: r2(T.p4l - T.p4 + 0.02), fi: 0.15, fin: 0.03, techo: -40 });   // corta seca en la pausa
@@ -343,7 +343,7 @@ whoosh(T.q2i - 0.04, -46); for (let i = 1; i < 6; i++) tic(T.q2i + 0.08 + i * 0.
 calle(T.q3, T.q4, -48); whoosh(T.q3 - 0.04, -45); voz("l1", T.l1b, 0.5); voz("m2", T.m2b, 0.5); whoosh(T.q3c - 0.04, -48); voz("l3", T.l3b, 0.5);
 S.find((x) => x[0] === "bgm/pizzicato-lleno.wav" && x[1] === T.q2m)[3].duck = [[T.ras - 0.1, T.ras + 0.42, 1, 0.05]];   // la música se corta en el tirón
 whoosh(T.q3m - 0.04, -49); pop(T.muestra + 0.05, -41); voz("m12", T.m12, 0.5);
-s("sfx/k-cloth_1.wav", T.q3e + 0.04, 0, { techo: -42 }); s("sfx/rasgado.wav", T.ras - 0.04, 0, { techo: -38, pico: -10, extra: 4, dur: 0.5, fin: 0.15 });
+s("sfx/k-cloth_1.wav", T.q3e + 0.04, 0, { techo: -42 }); s("sfx/rasgado.wav", T.ras - 0.04, 0, { techo: -38, pico: -10, extra: 4.7, desde: 0.21, dur: 0.29, fin: 0.08 });
 s("sfx/puerta-abre.wav", T.entra, 0, { techo: -40.5, dur: 0.7, fin: 0.2 }); pasos(T.entra + 0.02, T.q4, -41.5, 0.22);
 // Q4 · la clase
 s("bgm/spinning.mp3", T.q4 - 0.02, 0, { desde: 8.0, dur: r2(T.c - T.q4 + 0.05), fi: 0.06, fin: 0.12, techo: -38 }); s("sfx/fs-bici-fija.mp3", T.q4, 0, { loop: true, dur: r2(DUR - T.q4), fi: 0.1, fin: 0.4, techo: -46 });

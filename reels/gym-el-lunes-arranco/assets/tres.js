@@ -1231,7 +1231,7 @@ function renderAt(tIn) {
   const pa = planoActual, lug = LUGAR[pa];
   leandroG.poner(poseLeandroG(t, pa)); leandroC.poner(poseLeandroC(t, pa)); mauroG.poner(poseMauroG(t, pa)); mauroP.poner(poseMauroP(t));
   RELLENO.forEach((r, i) => r.poner(poseSocio(r, i, t, pa)));
-  for (const p of TODOS) { p.raiz.visible = p.raiz.position.x < 400; if (p.raiz.visible) p.raiz.updateMatrixWorld(true); }
+  for (const p of TODOS) { p.raiz.visible = p.raiz.position.x < 400 && !(p === mauroG && (pa === "P1c" || pa === "Q3c")); if (p.raiz.visible) p.raiz.updateMatrixWorld(true); }
   let v = camaraDe(pl, t);
   if (VER && VER.startsWith("cam:")) v = VER.slice(4).split(",").map(Number);
   if (window.__cam) v = window.__cam;
@@ -1243,7 +1243,7 @@ function renderAt(tIn) {
   // solo se dibuja el lugar del plano
   SET.visible = lug === "sala"; CALLE.visible = PUERTA_M.visible = FAROL.visible = esCalle(lug); DORM.visible = VEN_DORM.visible = DESP.visible = lug === "dormN" || lug === "dormM"; LIV.visible = VEN_LIV.visible = ALMO.visible = lug === "living";
   for (const o of [PARLANTE, VENT, RELOJ, PUERTA_G, BICI_P, VEN_SALA, ...BICIS]) if (lug !== "sala") o.visible = false; if (lug === "sala") PUERTA_G.visible = VEN_SALA.visible = true;
-  LETRERO.visible = esCalle(lug) && !(t < T.sube) && pa !== "P2" && pa !== "P4m" && pa !== "Q3m";
+  LETRERO.visible = esCalle(lug) && !(t < T.sube) && !(pa === "Q3" && t < T.q3 + T.sube) && pa !== "P2" && pa !== "P4m" && pa !== "Q3m";
   if (VER) CARTEL.visible = false;   // la portada: el sello GIMNASIOS lo tapaba a medias
   dibujarInterfaz(t, pa);
   for (const k in INS) INS[k].g.visible = !LIMPIO && INSERTO[pa] === k;

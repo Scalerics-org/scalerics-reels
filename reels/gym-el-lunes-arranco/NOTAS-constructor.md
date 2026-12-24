@@ -59,3 +59,14 @@ Voz-resto mínimo 8,9 LU (mediana 25). Sin voz, el tramo más alto da -30,6 LUFS
 - Voces sin oído humano (arriba).
 - Los últimos ~0,3 s de P3v son el sillón vacío con el almohadón en el aire. · En P3b Leandro queda de espaldas a tres cuartos: el gesto del reloj se lee chico.
 - P2 (tres cortes de 0,6 s): el cambio de bizcocho es chico; lo lleva el contador. · Los textos secundarios de 44-50 px en los celulares son los más chicos.
+
+## Corrección r1 → r2 (las tres revisiones + decisiones del coordinador). Los tiempos de arriba son los de r1; los nuevos están en `T` (assets/tiempos3d.js)
+**52,9 s** · parte 1 0-22,06 · cartel 22,06-24,16 · parte 2 24,16-49,66 · cierre 49,66-52,9 (3,24) · **parte 2 + cierre 54 %**. STT: sigue en 89 s.
+- **Mano:** `dedoI` ahora es la mano abierta (04-mundo) y `manosAbiertas()` (08-render) la orienta: palma a cámara, y de espaldas saludando en P4c. En P4l, los brazos caídos.
+- **Rótulos:** "Leandro · clase 1 ✓" solo; "Próxima: miércoles 19:00" al terminar "El miércoles.". "7 sin anotarse × $ 1.900 / $ 13.300 / por mes que no entraron" 1,53 s. "Cobrado". Cartel "ANOTATE en la web". Chip "Lunes." en cada corte de P2.
+- **Voz:** l4 = 04-d. **P3v** termina con Leandro todavía saliendo; la burbuja se va con él.
+- **Arte:** Q2 más abierto con Mauro entero y la tarjeta arriba; rubor de la propia cara y gotas solo del lado visible; burbujas fuera del cartel; letrero escondido 1,5 s
+  también en Q3; Mauro agarra la etiqueta; Leandro entra más a la izquierda; P3b de tres cuartos; "¿De 9 a 12?" más abajo; cámara en el celular de Mauro; medialuna lejos de la barba.
+- **Sonido:** aire de calle continuo (`AIRE`, ~-50 LUFS); música cortada en el tirón y el rasgado recortado a su golpe (en el archivo empezaba 0,2 s tarde); tics 5 dB más bajos;
+  "web" entra con la voz; "Comentá" casi con el corte (0,04 s antes) y el mordisco 0,2 s antes. Voz-resto mínimo 7,6 LU; sin voz, máximo -31,0.
+- Portada con la mano abierta y Leandro entero.
