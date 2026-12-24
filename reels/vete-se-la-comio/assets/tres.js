@@ -651,7 +651,7 @@ const KGE = [-0.2, 1.52, 2.1, -0.25, 1.32, -0.15, 46];
 const KIN = [-0.05, 1.58, 2.3, 0.22, 1.29, -0.3, 45];           // Inés y Coco (P2i y Q5i: idénticos)
 const KMO = [0.15, 1.6, 1.55, 0.6, 1.46, -0.62, 46], KBA = [0.15, 1.6, 1.55, 2.6, 1.0, 1.6, 50];   // el paneo de Inés al banco
 const KPL = [-0.35, 1.42, 1.5, 2.7, 0.9, 1.5, 46];
-const KB3 = [0.38, 1.52, 1.5, 0.54, 1.36, -0.68, 46];
+const KB3 = [0.38, 1.52, 1.52, 0.54, 1.41, -0.68, 46];
 const KTA = [TAR.x, 1.83, 1.06, TAR.x - 0.01, 1.16, 0.02, 46];
 const K3P = [0.05, 1.56, 2.95, 0.07, 1.27, -0.5, 47];
 const KNA = [0.16, 1.27, 1.55, 0.27, 1.2, 0.1, 42];
@@ -805,7 +805,7 @@ function poseCoco(t) {
     p.cabeza = { giro: 0.12, asiente: 0.38, ladea: 0.0 }; const w0 = puntoBoton(lerp(lerp(0.22, 0.075, w), -0.002 + 0.0 * z, z)); w0.y += sn + 0.1 * (1 - z) * (1 - 0.5 * w); narizA(p, w0, 1);
   } else if (pa === "Q5") { Object.assign(p, HUELE); p.cola = 0.5; const u = t - T.q5; p.cabeza = { giro: 0.12, asiente: 0.34, ladea: 0.05 * Math.sin(u * 4) }; const w0 = puntoBoton(0.055 + 0.02 * Math.sin(u * 5)); w0.y += 0.085 + 0.05 * Math.sin(u * 2.4) + 0.005 * Math.sin(u * 28); narizA(p, w0, 1); }
   else if (pa === "Q5i") { p.x = -0.3; p.giro = 1.2; p.cola = 0.6; p.colaAlta = 0.9; p.jadeo = 0; const k = eio(sg(t, T.i20 - 0.3, T.i20)); p.cabeza = { giro: 0.28, asiente: lerp(-0.1, 0.12, 1 - sg(t, T.i19, T.i19 + 0.3)), ladea: 0.1 * k }; p.ojos = { x: 0.2, y: 0.3, abiertos: 1 }; }
-  else if (pa === "Q5k") { const u = eio(sg(t, T.q5k + 0.05, T.q5k + 0.3)); p.giro = 0.35 * (1 - u); p.cola = 0; p.orejas = lerp(0.95, 0.55, u); p.cejas = lerp(0.3, 0.8, u); p.cabeza = { giro: lerp(0.75, 0.02, u), asiente: lerp(0.3, 0.03, u), ladea: 0.12 * u }; p.ojos = { x: lerp(0.4, 0, u), y: lerp(-0.5, 0.1, u), abiertos: 1 }; }
+  else if (pa === "Q5k") { const u = eio(sg(t, T.q5k + 0.05, T.q5k + 0.3)); p.giro = 0.2 * (1 - u); p.cola = 0; p.orejas = lerp(0.95, 0.55, u); p.cejas = lerp(0.3, 0.8, u); p.cabeza = { giro: lerp(0.75, 0.02, u), asiente: lerp(0.3, 0.03, u), ladea: 0.12 * u }; p.ojos = { x: lerp(0.4, 0, u), y: lerp(-0.5, 0.1, u), abiertos: 1 }; }
   else if (pa === "Q4m") { const u = eio(sg(t, T.q4m + 0.42, T.q4m + 0.68)); p.x = 0.02; p.giro = 0; p.pata = u; p.pataA = [-0.17, 0.52, 0.56]; p.jadeo = 0.7; p.cola = 1; p.cabeza = { giro: 0.08, asiente: -0.05, ladea: 0.12 * u }; }
   else if (pa === "C") { p.x = -0.1; p.giro = 0.18; p.cola = 0.9; p.jadeo = 0.6; p.cabeza = { giro: -0.05, asiente: 0, ladea: 0.1 }; p.ojos.abiertos = parp(T.c + 1.4); }
   return p;
@@ -832,7 +832,7 @@ function renderAt(tIn) {
   gerardo.raiz.visible = V.gerardo; bruno.raiz.visible = V.bruno; ines.raiz.visible = V.ines; graciela.raiz.visible = mora.raiz.visible = V.graciela; coco.raiz.visible = V.coco;
   FAC.visible = puerta; MOSTR.visible = !puerta; CARTELM.visible = !puerta && !esta("Q2", "Q4m", "C");
   // ---- poses ----
-  SOP.visible = p2 && !puerta && !esta("Q3", "Q4m", "C", "Q2b"); { const b = esta("Q1", "Q5i"); SOP.position.set(pa === "Q5i" ? 0.2 : b ? 0.36 : 0.45, MOS.alto + (b ? 0 : 0.1), b ? 0.2 : 0.12); } TABM.visible = p2 && !puerta && !esta("Q5i", "C"); SOP.updateMatrixWorld(true);   // en Q1 y Q5i, apoyado en la mesada: no tapa la boca de nadie
+  SOP.visible = p2 && !puerta && !esta("Q3", "Q4m", "C", "Q2b"); { const b = esta("Q1", "Q5i"); SOP.position.set(pa === "Q5i" ? 0.2 : b ? 0.36 : 0.45, MOS.alto + (b ? 0 : 0.1), b ? 0.2 : 0.12); } TABM.visible = p2 && !puerta && !esta("Q2b", "Q3", "Q5i", "C"); SOP.updateMatrixWorld(true);   // en Q1 y Q5i, apoyado en la mesada: no tapa la boca de nadie
   if (V.gerardo) gerardo.poner(poseGerardo(t));
   if (V.bruno) bruno.poner(poseBruno(t));
   if (V.ines) ines.poner(poseInes(t));
@@ -851,7 +851,7 @@ function renderAt(tIn) {
     const t0 = i === 0 ? T.p4s - 0.05 : T.tac[i - 1], t1 = i > 8 ? T.p4t : T.tac[i], u = sg(t, t0, t1), a = i === 0 ? sl(0).add(V3(-0.05, 0.16, 0.12)) : sl(i - 1), b = i > 8 ? sl(8).add(V3(0.12, 0.13, 0.12)) : sl(i);
     SELLO.position.copy(a).lerp(b, i > 8 ? eio(sg(u, 0.12, 0.9)) : eio(sg(u, 0.18, 0.86))); if (i > 0 && i < 9) SELLO.position.y += Math.min(0.085, 0.35 * (t1 - t0)) * Math.sin(Math.min(1, u * 1.02) * Math.PI); SELLO.rotation.set(0.0, 0, 0);
   }
-  CARTONB.visible = pa === "P4c"; CARTONB.position.set(0.012, -0.14, 0.137); CARTONB.rotation.set(-0.16, 0, 0.09);
+  CARTONB.visible = pa === "P4c"; CARTONB.position.set(0.012, -0.13, 0.139); CARTONB.rotation.set(-0.16, 0, 0.09);
   { let s = 0; if (t >= T.q4g && t < T.q4g + 1) s = Math.sin((t - T.q4g) * 26) * 0.5 * (1 - (t - T.q4g)); CAMPA.rotation.z = s; }
   // ---- cámara ----
   if (!ins) ponerCam(catmull(pl[2], t), t);

@@ -1,4 +1,4 @@
-[lo que dice y muestra el reel · sin narrador Orus: el chiste va en burbujas ("Se la comió." / "¿Quién?", "Los otros ocho, mañana.", "¿Vieron?"), en Coco, que mira para otro lado con una miga de cartón en el hocico, y en la tarjeta nueva que también termina en su boca; la solución va en la interfaz recreada (la tarjeta de puntos en el celular, el panel de quién vuelve y cada cuánto, el aviso al que dejó de venir) · voces por archivo en partes/*.txt · estimado 51,4 s: parte 1 0-21,7 · cartel 21,7-23,9 · parte 2 23,9-48,1 · cierre 48,1-51,4 (parte 2 + cierre = 27,5 s, 53 %)]
+[lo que dice y muestra el reel · sin narrador Orus: el chiste va en burbujas ("Se la comió." / "¿Quién?", "Los otros ocho, mañana.", "¿Vieron?"), en Coco, que mira para otro lado con una miga de cartón en el hocico, y en la tarjeta nueva que también termina en su boca; la solución va en la interfaz recreada (la tarjeta de puntos en el celular, el panel de quién vuelve y cada cuánto, el aviso al que dejó de venir) · voces por archivo en partes/*.txt · r1 53,0 s: parte 1 0-23,3 · cartel 23,3-25,4 · parte 2 25,4-49,8 · cierre 49,8-53,0 (parte 2 + cierre = 27,5 s, 52 %) · los tiempos de cada escena de abajo son los estimados del plan; los reales están en NOTAS-constructor.md · en r1 salió "Yo no toqué nada." (Q2)]
 [parte 1 · el problema · la recepción de "Veterinaria Inés"]
 [0-5,8 · P1 · cuadro 0: "VETERINARIAS" gigante arriba y el chip "Martes, 10:15." · Coco (blanco, chico) sentado ARRIBA del mostrador, enorme en cuadro, con una miga de cartón pegada en el hocico · al lado, sobre el mostrador, un pedacito de tarjeta mordido con UN sello verde de huellita · Gerardo atrás de él, orgulloso, una mano en el lomo · Bruno del otro lado · en la pared, el cartel "EL DÉCIMO BAÑO ES GRATIS" con diez huellitas]
 GERARDO: El décimo es gratis, ¿no?
@@ -35,7 +35,6 @@ BRUNO: ¿Y la tarjeta?
 GERARDO: Esta no se la come.
 [señala el celular con la cabeza · inserto del celular: "Coco" · "9 baños · 900 puntos" · nueve huellitas verdes · "Premio: baño gratis" · botón verde "Canjear" · rótulo verde "Suma con cada baño, en el celular"]
 [30-34,8 · Q2 · Coco estira el cuello y huele la pantalla · la nariz apoya justo en "Canjear" · ding · "Baño gratis · Canjeado ✓"]
-GERARDO: Yo no toqué nada.
 BRUNO: ¿Quién?
 [el mismo audio de P1 · Coco gira la cabeza, despacio, y mira para otro lado: el mismo gesto]
 [34,8-39,3 · Q3 · Inés mira el banco de espera, el mismo plano de P3]

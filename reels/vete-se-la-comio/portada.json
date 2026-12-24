@@ -1,0 +1,16 @@
+{
+ "t": 3.95,
+ "chica": "Tenía nueve sellos.",
+ "grande": "¿Se la comió?",
+ "sello": "VETERINARIAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "50%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "nota": "Fondo: cuadro limpio de P1, t=3,95 (LIMPIO=1; prev.mjs con cam -0.12,1.5,2.0,-0.2,0.98,-0.1,46): Coco con la miga, mirando para otro lado, y Gerardo.",
+ "interlineado": 1.1,
+ "foco_x": "50%"
+}
