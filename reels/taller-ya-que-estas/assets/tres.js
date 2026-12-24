@@ -870,11 +870,11 @@ const OSC_B = AP(1.3, 2.05);                                           // P2b: a
 const MAX_D = AP(1.4, 0.8), OSC_D = AP(1.4, -0.86);                 // P2d y Q3d: a los lados de la ventanilla
 const OSC_E = AP(1.75, -1.08);                                         // P2o y Q3o
 const WAL_3 = AP(1.72, 0.52), OSC_3 = AP(1.66, -0.16), MAX_3 = AP(1.74, -0.84);   // P3: los tres detrás del carrito
-const WAL_5 = AP(1.62, -0.6), WAL_5B = AP(1.42, 0.02), OSC_5 = AP(1.62, -1.45);   // Q5: Walter va hacia la puerta de su auto
+const WAL_5 = AP(1.62, -0.32), WAL_5B = AP(1.42, 0.1), OSC_5 = AP(1.62, -1.15);   // Q5: Walter va hacia la puerta de su auto
 const OSC_C = AP(2.1, -0.75);
 // el carrito va con ellos: [a, b, giro]
 const CARR = {
-  p1: [2.62, -2.12, 0.42], p2a: [1.7, 1.42, -0.6], p2b: [2.3, 3.2, -0.9], p2d: [2.35, -2.9, 0], p3: [2.62, -0.36, 0.0], q5: [2.3, -2.5, 0.3], c: [1.6, -1.12, 0.0],
+  p1: [2.62, -2.12, 0.42], p2a: [1.62, 1.5, -0.6], p2b: [2.3, 3.2, -0.9], p2d: [2.35, -2.9, 0], p3: [2.62, -0.36, 0.0], q5: [2.3, -2.5, 0.3], c: [1.6, -1.0, 0.0],
 };
 const CARR_DE = (pa) => CARR[["P1", "P1o", "Q1", "Q1o", "Q1t"].includes(pa) ? "p1" : ["P2a", "Q3a"].includes(pa) ? "p2a" : ["P2b", "Q3b"].includes(pa) ? "p2b" : ["P2c", "P2d", "P2o", "Q3c", "Q3d", "Q3o", "Q2"].includes(pa) ? "p2d" : pa.startsWith("P3") ? "p3" : pa === "C" ? "c" : "q5"];
 // ================= GLOBOS Y RÓTULOS =================
@@ -913,21 +913,21 @@ const ROT_ = {
 const GUIAS = [crearGuia(), crearGuia()];
 // ================= CÁMARA =================
 let planoActual = "P1";
-const CAM_0 = camA(4.5, 1.55, -3.3, 1.18, 1.24, -0.94, 50);         // el cuadro 0 (y Q1)
+const CAM_0 = camA(4.5, 1.57, -3.3, 1.18, 1.33, -0.94, 50);         // el cuadro 0 (y Q1)
 const CAM_L = camA(1.75, 1.0, -3.0, 0.72, 0.83, -1.84, 42);        // el piloto izquierdo
 const CAM_1O = camA(3.55, 1.52, -0.95, 1.5, 1.52, -0.36, 42);
-const CAM_2A = camA(2.9, 1.74, 3.2, 0.78, 1.22, 0.5, 45);
+const CAM_2A = camA(2.75, 1.76, 3.2, 0.72, 1.2, 0.5, 49);
 const CAM_2B = camA(1.05, 1.32, 3.28, 0.3, 1.15, 1.2, 60);
 const CAM_2C = camA(3.1, 1.5, 0.3, 0.9, 1.4, 0.02, 42);
-const CAM_2D = camA(4.75, 1.5, -0.03, 1.0, 1.36, -0.03, 50);
-const CAM_2O = camA(3.95, 1.5, -0.9, 1.75, 1.46, -0.8, 46);
+const CAM_2D = camA(4.75, 1.5, -0.03, 1.0, 1.36, -0.03, 54);
+const CAM_2O = camA(3.95, 1.5, -0.9, 1.75, 1.46, -0.83, 51);
 const CAM_3 = camA(5.75, 1.6, -0.2, 1.7, 1.25, -0.16, 53);
 const CAM_3O = camA(3.95, 1.5, -0.4, 1.66, 1.32, -0.14, 44);
 const CAM_3M = camA(4.4, 1.62, -0.35, 1.74, 1.3, -0.54, 48);
 const CAM_3W = camA(3.75, 1.5, 0.35, 1.72, 1.46, 0.48, 43);
-const CAM_Q1O = camA(4.4, 1.52, 0.0, 1.45, 1.38, 0.14, 46);
-const CAM_5 = camA(5.1, 1.55, -1.0, 1.5, 1.28, -0.9, 49);
-const CAM_5O = camA(3.6, 1.5, -1.05, 1.62, 1.44, -1.45, 42);
+const CAM_Q1O = camA(4.4, 1.52, 0.0, 1.45, 1.38, 0.1, 47);
+const CAM_5 = camA(5.1, 1.55, -0.75, 1.5, 1.3, -0.68, 51);
+const CAM_5O = camA(3.6, 1.5, -0.9, 1.62, 1.44, -1.16, 42);
 const CAM_5E = camA(4.0, 1.5, -0.35, 1.4, 1.26, 0.0, 44);
 const CAM_5W = camA(3.35, 1.5, -0.35, 1.42, 1.43, 0.02, 42);
 const CAM_C = camA(4.6, 1.42, -0.95, 2.1, 1.05, -0.8, 46);
@@ -938,7 +938,7 @@ const PLANOS = [
   ["P2a", T.p2a, [[T.p2a, ...CAM_2A], [T.p2b, ...push(CAM_2A, 0.06)]]],
   ["P2b", T.p2b, [[T.p2b, ...CAM_2B], [T.p2c, ...push(CAM_2B, 0.05)]]],
   ["P2c", T.p2c, [[T.p2c, ...CAM_2C], [T.p2d, ...CAM_2C]]],
-  ["P2d", T.p2d, [[T.p2d, ...CAM_2D], [T.p2o, ...push(CAM_2D, 0.05)]]],
+  ["P2d", T.p2d, [[T.p2d, ...CAM_2D], [T.p2o, ...push(CAM_2D, 0.03)]]],
   ["P2o", T.p2o, [[T.p2o, ...CAM_2O], [T.p3, ...push(CAM_2O, 0.04)]]],
   ["P3", T.p3, [[T.p3, ...CAM_3], [T.p3o, ...push(CAM_3, 0.04)]]],
   ["P3o", T.p3o, [[T.p3o, ...CAM_3O], [T.p3m, ...push(CAM_3O, 0.06)]]],
@@ -954,7 +954,7 @@ const PLANOS = [
   ["Q3a", T.q3a, [[T.q3a, ...CAM_2A], [T.q3b, ...push(CAM_2A, 0.04)]]],
   ["Q3b", T.q3b, [[T.q3b, ...CAM_2B], [T.q3c, ...push(CAM_2B, 0.04)]]],
   ["Q3c", T.q3c, [[T.q3c, ...CAM_2C], [T.q3d, ...CAM_2C]]],
-  ["Q3d", T.q3d, [[T.q3d, ...CAM_2D], [T.q3o, ...push(CAM_2D, 0.05)]]],
+  ["Q3d", T.q3d, [[T.q3d, ...CAM_2D], [T.q3o, ...push(CAM_2D, 0.03)]]],
   ["Q3o", T.q3o, [[T.q3o, ...CAM_2O], [T.q4, ...push(CAM_2O, 0.05)]]],
   ["Q4", T.q4, "tablet"],
   ["Q5", T.q5, [[T.q5, ...CAM_5], [T.q5o, ...push(CAM_5, 0.05)]]],
@@ -1036,7 +1036,7 @@ function poseOscar(t, pa) {
   }
   if (pa === "C") {
     const pr = parado(OSC_C, t, CAM_C, AC(CAM_C), 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.7, ancho: 1.06 } }, 1.4);
-    pr.manoD = [-0.35, 0.44, 0.28]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
+    pr.manoD = [-0.31, 0.46, 0.3]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
   }
   return null;
 }
@@ -1105,7 +1105,7 @@ function poseWalter(t, pa) {
     const u = eio(sg(t, T.q5e + 0.26, T.q5e + 0.62)), pr = BASE(WAL_5B.x, WAL_5B.z, 0, t), g0 = giroA(WAL_5B.x, WAL_5B.z, AP(0, 0.25).x, AP(0, 0.25).z), g1 = giroA(WAL_5B.x, WAL_5B.z, CAM_5E[0], CAM_5E[2]) + 0.15;
     pr.giro = g0 + ang(g1 - g0) * u; pr.paso = 0.4 * Math.sin(Math.PI * sg(t, T.q5e + 0.26, T.q5e + 0.62)); cara(pr, E_CURIOSO); Object.assign(pr, { cabeza: { giro: 0.35 * Math.sin(Math.PI * u) * Math.sign(ang(g1 - g0)), asiente: 0, ladea: 0.02 } }); return pr;
   }
-  if (pa === "Q5w") { const pr = parado(WAL_5B, t, CAM_5W, OSC_5, 0.72, W2(OSC_5), E_FELIZ); pr.cabeza.asiente += -0.08 * Math.abs(Math.sin((t - T.w23) * 9)) * (1 - sg(t, T.w23 + 0.9, T.w23 + 1.2)); SPK(pr, [T.w23, "w23", 0.8]); return pr; }
+  if (pa === "Q5w") { const pr = parado(WAL_5B, t, CAM_5W, OSC_5, 0.95, W2(OSC_5), E_FELIZ, 1.3, 0.22); pr.cabeza.asiente += -0.08 * Math.abs(Math.sin((t - T.w23) * 9)) * (1 - sg(t, T.w23 + 0.9, T.w23 + 1.2)); SPK(pr, [T.w23, "w23", 0.8]); return pr; }
   return null;
 }
 // la caída: el respaldo se vence y Walter rota hacia atrás (hacia la cola del auto) y baja. u: 0 sentado, 1 acostado
@@ -1153,6 +1153,7 @@ function renderAt(tIn) {
   const abierto = parte2 && t >= T.q3a; BIDON.visible = !abierto; BIDON_AB.visible = TAPA_AB.visible = PREC_AB.visible = abierto;
   BIDON.position.set(-0.27, CAR_H, 0.02); BIDON.rotation.y = 0.0;
   BIDON_AB.position.set(-0.1, CAR_H + 0.151, 0.0); TAPA_AB.position.set(-0.05, CAR_H + 0.029, 0.17); PREC_AB.position.set(0.06, CAR_H, 0.17);
+  if (pa === "C") BIDON_AB.visible = false;   // quedaba detrás del cuello de Óscar
   LLAVE_A.position.set(0.02, CAR_H, 0.165); LLAVE_A.rotation.y = 0.35; LLAVE_A.visible = !abierto;
   tablet.visible = parte2; { const p = CARRO.localToWorld(V3(0.24, CAR_H, 0.0)); tablet.position.copy(p); tablet.rotation.set(0, CARRO.rotation.y - 0.1, 0); }
   cel.visible = false; CARRO.visible = true;
@@ -1205,10 +1206,11 @@ function renderAt(tIn) {
     const rot = (k, ti, cy, cx = 540) => { if (t >= ti) ponerGlobo(ROT_[k], cx, cy, ent(ti), null, 3); };
     const guia = (i, ti, x0, y0, w) => { if (t >= ti) { const [x1, y1] = enPantalla(w); ponerGuia(GUIAS[i], x0, y0, x1, y1, eo(sg(t, ti, ti + 0.2))); } };
     const fase = (k, ti, c = CORTE[k]) => { const tc = ti + c; return t < tc ? [GL[k + "a"], ent(ti - 0.04)] : [GL[k], 0.94 + 0.06 * bk(sg(t, tc, tc + 0.18))]; };
-    const habla = (k, per, t0, { sobre = 110, dual = false, minY = 360, dx = 0, hasta = 99 } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
+    const habla = (k, per, t0, { sobre = 110, dual = false, minY = 388, dx = 0, hasta = 99 } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
     const desde = (k, t0, cx, cy, w) => { if (t >= t0 - 0.04) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), w ? enPantalla(w) : null, 1); };   // la cola a un punto (el hueco de la ventanilla)
     const MQ = 446;   // debajo del total de la parte 2
-    if (pa === "P1" && t < T.push + 0.14) { habla("w1", walter, T.w1, { dual: true, minY: 580, sobre: 70, hasta: T.w2 - 0.12 }); habla("w2", walter, T.w2, { dual: true, minY: 580, sobre: 70 }); }
+    const MP1 = lerp(580, 372, eio(sg(t, 1.5, 1.66)));   // cuando se va el cartel del rubro, la burbuja sube y libera la cara
+    if (pa === "P1" && t < T.push + 0.14) { habla("w1", walter, T.w1, { dual: true, minY: MP1, sobre: 92, hasta: T.w2 - 0.12 }); habla("w2", walter, T.w2, { dual: true, minY: MP1, sobre: 92 }); }
     else if (pa === "P1") { const [g, e] = fase("w2", T.w2); ponerGlobo(g, 540, 420, e, null, 1); }
     if (pa === "P1o") habla("o3", oscar, T.o3, { sobre: 100 });
     if (pa === "P2a") habla("w4", walter, T.w4, { dual: true, sobre: 90 });
@@ -1221,7 +1223,7 @@ function renderAt(tIn) {
     if (pa === "P3m") habla("m12", maxi, T.m12, { dual: true, sobre: 100, minY: 250 });
     if (t >= T.rot && t < T.rotfin && !parte2) rot("rojo", T.rot, 1420);
     if (pa === "P3w") habla("w13", walter, T.w13, { dual: true, sobre: 100, minY: 250 });
-    if (pa === "P3x") rot("cero", T.sting + 0.1, 1380);
+    if (pa === "P3x") rot("cero", T.p3x + 0.02, 1380);
     if (pa === "Q1") habla("w2", walter, T.w2b, { dual: true, sobre: 70, minY: 360 });
     if (pa === "Q1o") habla("o15", oscar, T.o15, { sobre: 100, minY: 250 });
     if (pa === "Q1t") rot("q1", T.rotQ1, 1630);

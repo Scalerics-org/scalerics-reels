@@ -49,11 +49,11 @@ const OSC_B = AP(1.3, 2.05);                                           // P2b: a
 const MAX_D = AP(1.4, 0.8), OSC_D = AP(1.4, -0.86);                 // P2d y Q3d: a los lados de la ventanilla
 const OSC_E = AP(1.75, -1.08);                                         // P2o y Q3o
 const WAL_3 = AP(1.72, 0.52), OSC_3 = AP(1.66, -0.16), MAX_3 = AP(1.74, -0.84);   // P3: los tres detrás del carrito
-const WAL_5 = AP(1.62, -0.6), WAL_5B = AP(1.42, 0.02), OSC_5 = AP(1.62, -1.45);   // Q5: Walter va hacia la puerta de su auto
+const WAL_5 = AP(1.62, -0.32), WAL_5B = AP(1.42, 0.1), OSC_5 = AP(1.62, -1.15);   // Q5: Walter va hacia la puerta de su auto
 const OSC_C = AP(2.1, -0.75);
 // el carrito va con ellos: [a, b, giro]
 const CARR = {
-  p1: [2.62, -2.12, 0.42], p2a: [1.7, 1.42, -0.6], p2b: [2.3, 3.2, -0.9], p2d: [2.35, -2.9, 0], p3: [2.62, -0.36, 0.0], q5: [2.3, -2.5, 0.3], c: [1.6, -1.12, 0.0],
+  p1: [2.62, -2.12, 0.42], p2a: [1.62, 1.5, -0.6], p2b: [2.3, 3.2, -0.9], p2d: [2.35, -2.9, 0], p3: [2.62, -0.36, 0.0], q5: [2.3, -2.5, 0.3], c: [1.6, -1.0, 0.0],
 };
 const CARR_DE = (pa) => CARR[["P1", "P1o", "Q1", "Q1o", "Q1t"].includes(pa) ? "p1" : ["P2a", "Q3a"].includes(pa) ? "p2a" : ["P2b", "Q3b"].includes(pa) ? "p2b" : ["P2c", "P2d", "P2o", "Q3c", "Q3d", "Q3o", "Q2"].includes(pa) ? "p2d" : pa.startsWith("P3") ? "p3" : pa === "C" ? "c" : "q5"];
 // ================= GLOBOS Y RÓTULOS =================
@@ -92,21 +92,21 @@ const ROT_ = {
 const GUIAS = [crearGuia(), crearGuia()];
 // ================= CÁMARA =================
 let planoActual = "P1";
-const CAM_0 = camA(4.5, 1.55, -3.3, 1.18, 1.24, -0.94, 50);         // el cuadro 0 (y Q1)
+const CAM_0 = camA(4.5, 1.57, -3.3, 1.18, 1.33, -0.94, 50);         // el cuadro 0 (y Q1)
 const CAM_L = camA(1.75, 1.0, -3.0, 0.72, 0.83, -1.84, 42);        // el piloto izquierdo
 const CAM_1O = camA(3.55, 1.52, -0.95, 1.5, 1.52, -0.36, 42);
-const CAM_2A = camA(2.9, 1.74, 3.2, 0.78, 1.22, 0.5, 45);
+const CAM_2A = camA(2.75, 1.76, 3.2, 0.72, 1.2, 0.5, 49);
 const CAM_2B = camA(1.05, 1.32, 3.28, 0.3, 1.15, 1.2, 60);
 const CAM_2C = camA(3.1, 1.5, 0.3, 0.9, 1.4, 0.02, 42);
-const CAM_2D = camA(4.75, 1.5, -0.03, 1.0, 1.36, -0.03, 50);
-const CAM_2O = camA(3.95, 1.5, -0.9, 1.75, 1.46, -0.8, 46);
+const CAM_2D = camA(4.75, 1.5, -0.03, 1.0, 1.36, -0.03, 54);
+const CAM_2O = camA(3.95, 1.5, -0.9, 1.75, 1.46, -0.83, 51);
 const CAM_3 = camA(5.75, 1.6, -0.2, 1.7, 1.25, -0.16, 53);
 const CAM_3O = camA(3.95, 1.5, -0.4, 1.66, 1.32, -0.14, 44);
 const CAM_3M = camA(4.4, 1.62, -0.35, 1.74, 1.3, -0.54, 48);
 const CAM_3W = camA(3.75, 1.5, 0.35, 1.72, 1.46, 0.48, 43);
-const CAM_Q1O = camA(4.4, 1.52, 0.0, 1.45, 1.38, 0.14, 46);
-const CAM_5 = camA(5.1, 1.55, -1.0, 1.5, 1.28, -0.9, 49);
-const CAM_5O = camA(3.6, 1.5, -1.05, 1.62, 1.44, -1.45, 42);
+const CAM_Q1O = camA(4.4, 1.52, 0.0, 1.45, 1.38, 0.1, 47);
+const CAM_5 = camA(5.1, 1.55, -0.75, 1.5, 1.3, -0.68, 51);
+const CAM_5O = camA(3.6, 1.5, -0.9, 1.62, 1.44, -1.16, 42);
 const CAM_5E = camA(4.0, 1.5, -0.35, 1.4, 1.26, 0.0, 44);
 const CAM_5W = camA(3.35, 1.5, -0.35, 1.42, 1.43, 0.02, 42);
 const CAM_C = camA(4.6, 1.42, -0.95, 2.1, 1.05, -0.8, 46);
@@ -117,7 +117,7 @@ const PLANOS = [
   ["P2a", T.p2a, [[T.p2a, ...CAM_2A], [T.p2b, ...push(CAM_2A, 0.06)]]],
   ["P2b", T.p2b, [[T.p2b, ...CAM_2B], [T.p2c, ...push(CAM_2B, 0.05)]]],
   ["P2c", T.p2c, [[T.p2c, ...CAM_2C], [T.p2d, ...CAM_2C]]],
-  ["P2d", T.p2d, [[T.p2d, ...CAM_2D], [T.p2o, ...push(CAM_2D, 0.05)]]],
+  ["P2d", T.p2d, [[T.p2d, ...CAM_2D], [T.p2o, ...push(CAM_2D, 0.03)]]],
   ["P2o", T.p2o, [[T.p2o, ...CAM_2O], [T.p3, ...push(CAM_2O, 0.04)]]],
   ["P3", T.p3, [[T.p3, ...CAM_3], [T.p3o, ...push(CAM_3, 0.04)]]],
   ["P3o", T.p3o, [[T.p3o, ...CAM_3O], [T.p3m, ...push(CAM_3O, 0.06)]]],
@@ -133,7 +133,7 @@ const PLANOS = [
   ["Q3a", T.q3a, [[T.q3a, ...CAM_2A], [T.q3b, ...push(CAM_2A, 0.04)]]],
   ["Q3b", T.q3b, [[T.q3b, ...CAM_2B], [T.q3c, ...push(CAM_2B, 0.04)]]],
   ["Q3c", T.q3c, [[T.q3c, ...CAM_2C], [T.q3d, ...CAM_2C]]],
-  ["Q3d", T.q3d, [[T.q3d, ...CAM_2D], [T.q3o, ...push(CAM_2D, 0.05)]]],
+  ["Q3d", T.q3d, [[T.q3d, ...CAM_2D], [T.q3o, ...push(CAM_2D, 0.03)]]],
   ["Q3o", T.q3o, [[T.q3o, ...CAM_2O], [T.q4, ...push(CAM_2O, 0.05)]]],
   ["Q4", T.q4, "tablet"],
   ["Q5", T.q5, [[T.q5, ...CAM_5], [T.q5o, ...push(CAM_5, 0.05)]]],

@@ -67,7 +67,7 @@ function poseOscar(t, pa) {
   }
   if (pa === "C") {
     const pr = parado(OSC_C, t, CAM_C, AC(CAM_C), 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.7, ancho: 1.06 } }, 1.4);
-    pr.manoD = [-0.35, 0.44, 0.28]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
+    pr.manoD = [-0.31, 0.46, 0.3]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
   }
   return null;
 }
@@ -136,7 +136,7 @@ function poseWalter(t, pa) {
     const u = eio(sg(t, T.q5e + 0.26, T.q5e + 0.62)), pr = BASE(WAL_5B.x, WAL_5B.z, 0, t), g0 = giroA(WAL_5B.x, WAL_5B.z, AP(0, 0.25).x, AP(0, 0.25).z), g1 = giroA(WAL_5B.x, WAL_5B.z, CAM_5E[0], CAM_5E[2]) + 0.15;
     pr.giro = g0 + ang(g1 - g0) * u; pr.paso = 0.4 * Math.sin(Math.PI * sg(t, T.q5e + 0.26, T.q5e + 0.62)); cara(pr, E_CURIOSO); Object.assign(pr, { cabeza: { giro: 0.35 * Math.sin(Math.PI * u) * Math.sign(ang(g1 - g0)), asiente: 0, ladea: 0.02 } }); return pr;
   }
-  if (pa === "Q5w") { const pr = parado(WAL_5B, t, CAM_5W, OSC_5, 0.72, W2(OSC_5), E_FELIZ); pr.cabeza.asiente += -0.08 * Math.abs(Math.sin((t - T.w23) * 9)) * (1 - sg(t, T.w23 + 0.9, T.w23 + 1.2)); SPK(pr, [T.w23, "w23", 0.8]); return pr; }
+  if (pa === "Q5w") { const pr = parado(WAL_5B, t, CAM_5W, OSC_5, 0.95, W2(OSC_5), E_FELIZ, 1.3, 0.22); pr.cabeza.asiente += -0.08 * Math.abs(Math.sin((t - T.w23) * 9)) * (1 - sg(t, T.w23 + 0.9, T.w23 + 1.2)); SPK(pr, [T.w23, "w23", 0.8]); return pr; }
   return null;
 }
 // la caída: el respaldo se vence y Walter rota hacia atrás (hacia la cola del auto) y baja. u: 0 sentado, 1 acostado

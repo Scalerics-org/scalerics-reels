@@ -37,6 +37,7 @@ function renderAt(tIn) {
   const abierto = parte2 && t >= T.q3a; BIDON.visible = !abierto; BIDON_AB.visible = TAPA_AB.visible = PREC_AB.visible = abierto;
   BIDON.position.set(-0.27, CAR_H, 0.02); BIDON.rotation.y = 0.0;
   BIDON_AB.position.set(-0.1, CAR_H + 0.151, 0.0); TAPA_AB.position.set(-0.05, CAR_H + 0.029, 0.17); PREC_AB.position.set(0.06, CAR_H, 0.17);
+  if (pa === "C") BIDON_AB.visible = false;   // quedaba detrás del cuello de Óscar
   LLAVE_A.position.set(0.02, CAR_H, 0.165); LLAVE_A.rotation.y = 0.35; LLAVE_A.visible = !abierto;
   tablet.visible = parte2; { const p = CARRO.localToWorld(V3(0.24, CAR_H, 0.0)); tablet.position.copy(p); tablet.rotation.set(0, CARRO.rotation.y - 0.1, 0); }
   cel.visible = false; CARRO.visible = true;
@@ -89,10 +90,11 @@ function renderAt(tIn) {
     const rot = (k, ti, cy, cx = 540) => { if (t >= ti) ponerGlobo(ROT_[k], cx, cy, ent(ti), null, 3); };
     const guia = (i, ti, x0, y0, w) => { if (t >= ti) { const [x1, y1] = enPantalla(w); ponerGuia(GUIAS[i], x0, y0, x1, y1, eo(sg(t, ti, ti + 0.2))); } };
     const fase = (k, ti, c = CORTE[k]) => { const tc = ti + c; return t < tc ? [GL[k + "a"], ent(ti - 0.04)] : [GL[k], 0.94 + 0.06 * bk(sg(t, tc, tc + 0.18))]; };
-    const habla = (k, per, t0, { sobre = 110, dual = false, minY = 360, dx = 0, hasta = 99 } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
+    const habla = (k, per, t0, { sobre = 110, dual = false, minY = 388, dx = 0, hasta = 99 } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
     const desde = (k, t0, cx, cy, w) => { if (t >= t0 - 0.04) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), w ? enPantalla(w) : null, 1); };   // la cola a un punto (el hueco de la ventanilla)
     const MQ = 446;   // debajo del total de la parte 2
-    if (pa === "P1" && t < T.push + 0.14) { habla("w1", walter, T.w1, { dual: true, minY: 580, sobre: 70, hasta: T.w2 - 0.12 }); habla("w2", walter, T.w2, { dual: true, minY: 580, sobre: 70 }); }
+    const MP1 = lerp(580, 372, eio(sg(t, 1.5, 1.66)));   // cuando se va el cartel del rubro, la burbuja sube y libera la cara
+    if (pa === "P1" && t < T.push + 0.14) { habla("w1", walter, T.w1, { dual: true, minY: MP1, sobre: 92, hasta: T.w2 - 0.12 }); habla("w2", walter, T.w2, { dual: true, minY: MP1, sobre: 92 }); }
     else if (pa === "P1") { const [g, e] = fase("w2", T.w2); ponerGlobo(g, 540, 420, e, null, 1); }
     if (pa === "P1o") habla("o3", oscar, T.o3, { sobre: 100 });
     if (pa === "P2a") habla("w4", walter, T.w4, { dual: true, sobre: 90 });
@@ -105,7 +107,7 @@ function renderAt(tIn) {
     if (pa === "P3m") habla("m12", maxi, T.m12, { dual: true, sobre: 100, minY: 250 });
     if (t >= T.rot && t < T.rotfin && !parte2) rot("rojo", T.rot, 1420);
     if (pa === "P3w") habla("w13", walter, T.w13, { dual: true, sobre: 100, minY: 250 });
-    if (pa === "P3x") rot("cero", T.sting + 0.1, 1380);
+    if (pa === "P3x") rot("cero", T.p3x + 0.02, 1380);
     if (pa === "Q1") habla("w2", walter, T.w2b, { dual: true, sobre: 70, minY: 360 });
     if (pa === "Q1o") habla("o15", oscar, T.o15, { sobre: 100, minY: 250 });
     if (pa === "Q1t") rot("q1", T.rotQ1, 1630);

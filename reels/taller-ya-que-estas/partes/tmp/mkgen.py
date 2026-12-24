@@ -40,7 +40,7 @@ T.p3m = r2(fin("o11") + 0.24); T.m12 = r2(T.p3m + 0.1); T.rotfin = r2(Math.max(T
 T.p3i = r2(fin("m12") + 0.02);
 T.p3w = r2(T.p3i + 0.86); T.w13 = r2(T.p3w + 0.06);
 T.p3x = r2(fin("w13") + 0.04); T.sting = r2(T.p3x + 0.04);
-const P1 = r2(T.p3x + 0.8);
+const P1 = r2(T.p3x + 0.9);
 const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.26));
 // ---- parte 2 · el mismo jueves, con la orden que suma ----
 // Q1 el mismo cuadro 0 y el mismo audio, con la tablet · Q1o "Sumala, Maxi." · Q1t la fila que entra y el total que gira
@@ -76,7 +76,8 @@ rep('''
       <div class="chip">Miércoles, 9:40.</div>`,''','`,')
 rep('entero desde el cuadro 0, y el chip "Miércoles, 9:40." debajo','entero desde el cuadro 0 (1,5 s)')
 entre('const CHIPS = [','// el cartel "Un código','''const CHIPS = [
-  ["s01-chip", 0, r2(T.push + 0.12), "Jueves, 9:00.", "", 440],
+  ["s01-chip", 0, 1.5, "Jueves, 9:00.", "", 440],
+  ["s01b-chip", 1.5, r2(T.push + 0.12), "Jueves, 9:00.", "", 200],
   ["s02-chip", T.p3, T.p3o, "12:00.", "rojo", 200],
   ["s03-chip", r2(P2 + 0.02), T.q1o, "Jueves, 9:00.", "verde", 200],
 ];
@@ -141,16 +142,16 @@ whoosh(T.p1o - 0.04, -48); voz("o3", T.o3, 0.5); suma(T.n1);
 whoosh(T.p2a - 0.04, -47); toque(T.p2a + 0.02, -42); barridas(T.p2a + 0.06, T.p2b - 0.1, -42); voz("w4", T.w4, 0.5); suma(T.n2);
 whoosh(T.p2b - 0.04, -48); bocinazo(T.boc); suma(T.n3 + 0.1);
 whoosh(T.p2c - 0.04, -48); voz("w5", T.w5, 0.5); crac(T.crac); adentro("w6", T.w6, 1.5); suma(T.n4);
-whoosh(T.p2d - 0.04, -48); tapada("w7", T.w7, 1); suma(T.n5); voz("m8", T.m8, 0);
+whoosh(T.p2d - 0.04, -48); tapada("w7", T.w7, 1); suma(T.n5); voz("m8", T.m8, -2.5);
 whoosh(T.p2o - 0.04, -48); voz("o9", T.o9, 1);
 // P3 · la cuenta
 whoosh(T.p3 - 0.04, -45); voz("w10", T.w10, 0.5);
 whoosh(T.p3o - 0.04, -48); voz("o11", T.o11, 0.5); s("sfx/glitch-1.mp3", T.rot + 0.05, 0, { desde: 0.2, techo: -44, dur: 0.22, fin: 0.06 }); tic(T.rot + 0.2, -42);
-whoosh(T.p3m - 0.04, -50); voz("m12", T.m12, 0);
+whoosh(T.p3m - 0.04, -50); voz("m12", T.m12, -1.6);
 s("sfx/madera-golpe.wav", T.p3i + 0.02, 0, { techo: -42, lp: 700 });
 whoosh(T.p3w - 0.04, -50); voz("w13", T.w13, 0.5);
 s("bgm/pizzicato.wav", T.p3w, 0, { desde: 5.0, dur: r2(P1 - T.p3w), fi: 0.12, fin: 0.1, techo: -44 });
-s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.6, fin: 0.25 }); pop(T.sting + 0.1, -41);
+s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.6, fin: 0.25 }); pop(T.p3x + 0.04, -41);
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -43 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.06 + LEN.nar + 0.45)]);
@@ -158,18 +159,18 @@ s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3
 for (const d of [0.1, r2(palT("nar", /^al$/i, 0.7) + 0.04), MAS + 0.02, MAS + 0.2]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
-s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 0.8, dur: r2(T.q5e - P2 + 0.02), fi: 0.4, fin: 0.04, techo: -38 });   // corta en la pausa antes de "Pagame."
-s("bgm/pizzicato-lleno.wav", T.w23 - 0.02, 0, { desde: 3.0, dur: r2(T.c - T.w23), fi: 0.1, fin: 0.1, techo: -38 });
-s("bgm/pizzicato-lleno.wav", T.c - 0.05, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.05), fi: 0.1, fin: 0.6, techo: -38 });
+s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 0.8, dur: r2(T.q5e - P2 + 0.02), fi: 0.4, fin: 0.04, techo: -40 });   // corta en la pausa antes de "Pagame."
+s("bgm/pizzicato-lleno.wav", T.w23 - 0.02, 0, { desde: 3.0, dur: r2(T.c - T.w23), fi: 0.1, fin: 0.1, techo: -40 });
+s("bgm/pizzicato-lleno.wav", T.c - 0.05, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.05), fi: 0.1, fin: 0.6, techo: -40 });
 calle(P2, DUR, -50);
 voz("w2", T.w2b, 0.5);
 whoosh(T.q1o - 0.04, -48); voz("o15", T.o15, 0.5);
-whoosh(T.q1t - 0.04, -46); toque(T.fila, -39); for (let i = 0; i < 5; i++) tic(T.gira + i * 0.07, -42); ding(T.gira + 0.42, -40); pop(T.rotQ1, -46);
-whoosh(T.q2 - 0.04, -47); noti(T.q2 + 0.1, -39); voz("w16", T.w16, 0); toque(T.conf - 0.02, -40); ding(T.conf + 0.12, -39);
+whoosh(T.q1t - 0.04, -46); toque(T.fila, -41); for (let i = 0; i < 5; i++) tic(T.gira + i * 0.07, -42); ding(T.gira + 0.42, -41.5); pop(T.rotQ1, -46);
+whoosh(T.q2 - 0.04, -47); noti(T.q2 + 0.1, -39); voz("w16", T.w16, 2.5); toque(T.conf - 0.02, -40); ding(T.conf + 0.12, -39);
 whoosh(T.q3a - 0.04, -47); barridas(T.q3a + 0.04, T.q3b - 0.1, -42); ding(T.t1, -39);
-whoosh(T.q3b - 0.04, -48); bocinazo(T.boc2, -37); ding(T.t2 + 0.14, -39);
-whoosh(T.q3c - 0.04, -48); crac(T.crac2, -37); adentro("w17", T.w17, 0.5); ding(T.t3, -40);
-whoosh(T.q3d - 0.04, -48); tapada("w7", T.w7b, 1); voz("m8", T.m8b, 0);
+whoosh(T.q3b - 0.04, -48); bocinazo(T.boc2, -37); ding(T.t2 + 0.14, -41);
+whoosh(T.q3c - 0.04, -48); crac(T.crac2, -38.5); adentro("w17", T.w17, 0.5); ding(T.t3, -40);
+whoosh(T.q3d - 0.04, -48); tapada("w7", T.w7b, 1); voz("m8", T.m8b, -2.5);
 whoosh(T.q3o - 0.04, -48); voz("o18", T.o18, 1); ding(T.t4, -39);
 whoosh(T.q4 - 0.04, -46); for (let i = 0; i < 6; i++) toque(T.lista + i * 0.14, -43); ding(T.totalQ4, -40); voz("m19", T.m19, -1);
 // Q5 · se va, frena (sin música), "Pagame."
