@@ -112,8 +112,8 @@ function poseLeandroC(t, pa) {
   if (t < T.p4 || t >= P1) return fuera(t, 1);
   if (pa === "P4m" || pa === "P4i") return fuera(t, 1);
   if (pa === "P4c") {
-    const u = t - T.p4c, p = poseEn(t, [[0, { x: XC - 1.55 - 0.95 * u, z: 1.25, giro: -Math.PI / 2 - 0.12, ...aC(0.1, 0, 0), ...E_.convencido, ...BRAZOS.costado, manoD: [-0.27, 0.0, 0.1] }], [T.l1c + 0.2, { manoI: [0.3, 1.02, 0.05], codoI: [1, 0.2, 0], dedoI: 1 }, 0.22]]);
-    p.paso = 0.75; p.pasoVel = 9.5; p.x = XC - 1.55 - 0.95 * u; p.t = t; return p;
+    const u = t - T.p4c, p = poseEn(t, [[0, { x: XC - 1.55 - 0.75 * u, z: 1.25, giro: -Math.PI / 2 - 0.12, ...aC(0.1, 0, 0), ...E_.convencido, ...BRAZOS.costado, manoD: [-0.27, 0.0, 0.1] }], [T.l1c + 0.2, { manoI: [0.3, 1.02, 0.05], codoI: [1, 0.2, 0], dedoI: 1 }, 0.22]]);
+    p.paso = 0.75; p.pasoVel = 9.5; p.x = XC - 1.55 - 0.75 * u; p.t = t; return p;
   }
   const p = poseEn(t, [
     [T.p4, { x: LP4.x, z: LP4.z, giro: LP4.giro, ...aC(0.1, 0, 0.03), ...E_.amable, ...BRAZOS.costado, manoI: [0.3, 0.25, 0.25] }],

@@ -148,7 +148,7 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", 0, T.sube, "Lunes, 19:00.", "", 366], ["s01b-chip", T.sube, T.p1c, "Lunes, 19:00.", "", 190],
+  ["s01-chip", 0, T.sube, "Lunes, 19:00.", "", 350], ["s01b-chip", T.sube, T.p1c, "Lunes, 19:00.", "", 190],
   ["s02-chip", T.p3, T.p3i, "Jueves, 23:40.", "", 190], ["s03-chip", T.p3b, T.p4, "23:55.", "rojo", 190], ["s04-chip", T.p4, T.p4m, "Viernes, 9:00.", "", 190],
   ["s05-chip", r2(P2 + 0.02), T.q1i, "Jueves, 23:40.", "verde", 190], ["s06-chip", T.q2m, T.q2i, "Viernes, 6:10.", "verde", 140],
   ["s07-chip", T.q3, T.q3c, "Lunes, 19:00.", "verde", 190], ["s08-chip", T.q4, T.q4b, "19:50.", "verde", 190],
@@ -232,12 +232,12 @@ for (const [k, a, b, num, px] of [["n2", T.p2, T.p2b, "× 2", 150], ["n3", T.p2b
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.14)});`,
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.3)});`,
   });
 }
 // C · "Comentá ARRANCO" + "y te mando cómo funciona para tu gimnasio", debajo de la cara de Mauro
 {
-  const id = "s10-palabra", ini = r2(T.m15 + 0.05), dur = Math.ceil((DUR - ini) * 100) / 100;   // entra sobre "Comentá"
+  const id = "s10-palabra", ini = r2(Math.max(T.c, T.m15 + 0.05)), dur = Math.ceil((DUR - ini) * 100) / 100;   // entra sobre "Comentá"
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
@@ -250,8 +250,8 @@ for (const [k, a, b, num, px] of [["n2", T.p2, T.p2b, "× 2", 150], ["n3", T.p2b
     P .c { margin-top: 8px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx" style="margin-top: 14px"><span class="sel"><b></b><em>ARRANCO</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu gimnasio</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.08, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(T.palabra - T.m15 - 0.05)});
-      tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, ${r2(T.palabra - T.m15 + 0.11)});`,
+      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.08, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(Math.max(0.05, T.palabra - Math.max(T.c, T.m15 + 0.05)))});
+      tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, ${r2(Math.max(0.05, T.palabra - Math.max(T.c, T.m15 + 0.05)) + 0.16)});`,
   });
 }
 // la línea chica final: qué es y la web
@@ -333,7 +333,7 @@ whoosh(T.q1v - 0.04, -48); voz("l10", T.l10, 0.5);
 s("sfx/bsb-ronquido.wav", T.q2 - 0.02, 0, { dur: 1.3, fi: 0.05, fin: 0.2, techo: -40 }); vibra(T.aviso, 0.45, -37); s("sfx/notification.mp3", T.aviso + 0.1, 0, { techo: -38, dur: 0.35, fin: 0.12 });
 whoosh(T.q2m - 0.04, -46); s("sfx/pajaro.wav", T.q2m, 0, { techo: -44, dur: 1.6, fin: 0.3 }); voz("m11", T.m11, 0.5);
 s("bgm/pizzicato-lleno.wav", T.q2m, 0, { loop: true, desde: 3.0, dur: r2(T.q4 - T.q2m), fi: 0.3, fin: 0.08, techo: -41 });
-whoosh(T.q2i - 0.04, -46); for (let i = 1; i < 6; i++) tic(T.q2i + 0.08 + i * 0.07, -41); ding(T.q2i + 0.52, -39.5);
+whoosh(T.q2i - 0.04, -46); for (let i = 1; i < 6; i++) tic(T.q2i + 0.08 + i * 0.07, -41); ding(T.q2i + 0.52, -41);
 // Q3 · el lunes
 calle(T.q3, T.q4, -48); whoosh(T.q3 - 0.04, -45); voz("l1", T.l1b, 0.5); voz("m2", T.m2b, 0.5); whoosh(T.q3c - 0.04, -48); voz("l3", T.l3b, 0.5);
 whoosh(T.q3m - 0.04, -49); pop(T.muestra + 0.05, -41); voz("m12", T.m12, 0.5);
@@ -434,7 +434,7 @@ const capa = (c) => (LIMPIO ? [] : ESC.filter((e) => e[3] === c));
 const host = ([id, a, d], i, z) => `      <div id="el-${id}" class="scene" style="z-index:${z}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${a}" data-duration="${d}" data-track-index="${2 + i}" data-track-kind="graphics"></div>`;
 const abajo = ESC.filter((e) => e[3] === "abajo").map((e, i) => host(e, 20 + i, 1)).join("\n"); // el cartel va siempre
 const arriba = capa("arriba").map((e, i) => host(e, i, 3)).join("\n");
-const ROT = r2(P1), IRIS = r2(P2 - 0.3);
+const ROT = r2(P1), IRIS = r2(P2 - 0.2);
 const IRIS_C = "540px 900px";   // el iris abre sobre Leandro
 fs.writeFileSync("index.html", `<!doctype html>
 <html lang="es">
@@ -478,7 +478,7 @@ ${arriba}
       // corte seco al cartel; la parte 2 entra por un iris
       tl.set("#capa3d", { opacity: 0 }, ${ROT});
       tl.set("#capa3d", { scale: 1, rotation: 0, opacity: 1, clipPath: "circle(0px at ${IRIS_C})" }, ${r2(ROT + 0.27)});
-      tl.fromTo("#capa3d", { clipPath: "circle(90px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.28, ease: "power1.in", immediateRender: false }, ${IRIS});
+      tl.fromTo("#capa3d", { clipPath: "circle(90px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.19, ease: "power1.in", immediateRender: false }, ${IRIS});
       tl.set("#capa3d", { clipPath: "none" }, ${r2(P2 - 0.02)});
       window.__timelines["main"] = tl;
     </script>

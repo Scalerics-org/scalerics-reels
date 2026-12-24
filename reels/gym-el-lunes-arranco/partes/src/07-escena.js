@@ -34,7 +34,7 @@ const CAM_A = [XC + 0.02, 1.42, 5.15, XC + 0.02, 1.7, 0.4, 45];       // el plan
 const CAM_B = [XC + 0.02, 1.45, 4.8, XC + 0.02, 1.68, 0.4, 42];     // fin del push-in
 const CAM_L = [XC + 1.38, 1.5, 3.05, XC - 0.42, 1.48, 1.0, 34];         // el contraplano de Leandro ("El otro.")
 const CAM_S = [XG + 0.02, 1.2, 3.2, XG + 0.02, 1.17, -0.4, 41];       // el sillón (P3 y Q1)
-const CAM_D = [XD + 1.3, 1.36, 1.5, XD + 0.63, 1.04, -1.7, 45];       // el dormitorio, la mesita en primer término
+const CAM_D = [XD + 1.3, 1.36, 1.5, XD + 0.69, 1.04, -1.7, 45.5];       // el dormitorio, la mesita en primer término
 const CAM_E = [XD + 0.3, 1.42, 1.05, XD + 0.12, 1.47, -1.5, 41];        // Mauro sentado, de mañana
 function armarPlanos() {
   const P = (n, a, claves) => PLANOS.push([n, a, claves]);
@@ -44,12 +44,12 @@ function armarPlanos() {
   P("P3", T.p3, [[T.p3, ...CAM_S], [T.p3i, CAM_S[0], CAM_S[1] + 0.02, CAM_S[2] - 0.3, CAM_S[3], CAM_S[4] + 0.02, CAM_S[5], CAM_S[6]]]);
   P("P3i", T.p3i, [[T.p3i, ...CAM_S]]);
   P("P3v", T.p3v, [[T.p3v, ...CAM_S]]);
-  P("P3b", T.p3b, [[T.p3b, XC + 0.95, 1.5, 5.4, XC - 0.12, 1.36, 0.1, 42.5], [T.p4, XC + 0.85, 1.52, 5.05, XC - 0.1, 1.36, 0.1, 41.5]]);
+  P("P3b", T.p3b, [[T.p3b, XC + 0.95, 1.5, 5.4, XC - 0.12, 1.36, 0.1, 42.5], [T.p4, XC + 0.85, 1.52, 5.05, XC - 0.1, 1.44, 0.1, 41.5]]);
   P("P4", T.p4, [[T.p4, ...L2(CAM_A, CAM_B, 0.75)], [T.p4m, ...CAM_B]]);
   P("P4m", T.p4m, [[T.p4m, XC + 0.1, 1.5, 4.1, XC + 0.2, 1.62, 0.4, 37], [T.p4l, XC + 0.11, 1.5, 3.95, XC + 0.2, 1.62, 0.4, 37]]);
   P("P4l", T.p4l, [[T.p4l, XC + 1.3, 1.48, 2.9, XC - 0.5, 1.5, 1.02, 32], [T.l7, XC + 1.2, 1.48, 2.8, XC - 0.5, 1.5, 1.02, 31.5], [T.p4i, XC + 1.18, 1.48, 2.78, XC - 0.5, 1.5, 1.02, 31.5]]);
   P("P4i", T.p4i, [[T.p4i, ...CAM_B]]);
-  P("P4c", T.p4c, [[T.p4c, XC + 3.0, 1.5, 2.72, XC - 0.76, 1.5, 1.12, 43.5], [P1, XC + 2.95, 1.5, 2.7, XC - 0.76, 1.5, 1.1, 43]]);
+  P("P4c", T.p4c, [[T.p4c, XC + 3.0, 1.5, 2.72, XC - 0.76, 1.5, 1.2, 45], [P1, XC + 2.95, 1.5, 2.7, XC - 0.76, 1.5, 1.2, 44.5]]);
   P("Q1", P2, [[P2, ...CAM_S], [T.q1i, CAM_S[0], CAM_S[1] + 0.02, CAM_S[2] - 0.3, CAM_S[3], CAM_S[4] + 0.02, CAM_S[5], CAM_S[6]]]);
   P("Q1i", T.q1i, [[T.q1i, ...CAM_S]]);
   P("Q1v", T.q1v, [[T.q1v, ...CAM_S], [T.l10 - 0.1, XG + 0.02, 1.24, 3.2, XG, 1.2, -0.4, 41], [T.l10 + CORTE.l10 + 0.3, XG + 0.0, 1.34, 1.85, XG - 0.04, 1.3, -0.4, 37], [T.q2, XG + 0.0, 1.34, 1.78, XG - 0.04, 1.3, -0.4, 37]]);
@@ -97,7 +97,7 @@ function luces(l, t) {
 }
 function lucesFinas(t, pa) {   // lo que cambia dentro del plano
   if (LUGAR[pa] === "dormN") { const on = t >= T.aviso ? 1 : 0; luzCel.position.set(XD + MESITA.x - 0.2, 0.95, MESITA.z + 0.35); luzCel.intensity = 2.6 * on; }
-  else if (LUGAR[pa] === "living") { luzCel.intensity = t < T.p3v + 0.3 || t >= P2 ? 0.7 : 0; const m = manoMundo(leandroG, "D"); luzCel.position.set(m.x, m.y + 0.18, m.z + 0.12); }
+  else if (LUGAR[pa] === "living") { luzCel.intensity = 0.7; const m = manoMundo(leandroG, "D"); luzCel.position.set(m.x, m.y + 0.18, m.z + 0.12); }
   if (LUGAR[pa] === "sala") {   // en la clase: relleno desde la cámara
     const c = pa === "Q4" ? [1.0, 2.2, -4.2, 1.7, 1.3, -0.2] : pa === "C" ? [0.4, 2.2, -7, 0, 1.5, -3.8] : [0.5, 2.4, -1.4, 0, 1.6, -4.3];
     caraL.position.set(c[0], c[1], c[2]); caraL.target.position.set(c[3], c[4], c[5]); caraL.target.updateMatrixWorld(); caraL.intensity = pa === "Q4b" ? 0.5 : 1.0;

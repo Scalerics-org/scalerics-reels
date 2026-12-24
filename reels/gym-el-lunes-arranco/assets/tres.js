@@ -577,7 +577,7 @@ const basicoCalle = (tex, noche, dia = 1) => { const m = new THREE.MeshBasicMate
     plano2(1.9, 1.4, basicoCalle(vidriera(f), 0.16), s * 1.95, 1.45, 0.012);
     for (const [w, h, x, y] of [[1.98, 0.07, 1.95, 2.18], [1.98, 0.07, 1.95, 0.72], [0.07, 1.44, 0.98, 1.45], [0.07, 1.44, 2.92, 1.45], [0.04, 1.44, 1.95, 1.45]]) add(caja(w, h, 0.08, M.cr, s * x, y, 0.03, 0.01));
   }
-  const cmT = lienzo(900, 560, (x, w, h) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 190); x.fillText("ESTUDIO", w / 2, 140); x.fillText("MAURO", w / 2, 340); x.fillStyle = "#5ce611"; x.fillRect(60, h - 80, w - 120, 28); });
+  const cmT = lienzo(900, 560, (x, w, h) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 172); x.fillText("ESTUDIO", w / 2, 140); x.fillText("MAURO", w / 2, 340); x.fillStyle = "#5ce611"; x.fillRect(60, h - 80, w - 120, 28); });
   LETRERO.position.set(XC + 0.53, 2.96, 0); scene.add(LETRERO); LETRERO.add(caja(0.88, 0.57, 0.08, M.navy, 0, 0, 0.06, 0.02)); { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.51), basicoCalle(cmT, 0.35)); p.position.z = 0.105; LETRERO.add(p); }
   // el hall de adentro: pared crema, franja verde, piso y una bici de verdad
   const hall = lienzo(400, 300, (x, w, h) => { x.fillStyle = "#cfc6a8"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, 90, w, 16); x.fillStyle = "#1f3254"; x.fillRect(0, h - 70, w, 70); });
@@ -963,8 +963,8 @@ function poseLeandroC(t, pa) {
   if (t < T.p4 || t >= P1) return fuera(t, 1);
   if (pa === "P4m" || pa === "P4i") return fuera(t, 1);
   if (pa === "P4c") {
-    const u = t - T.p4c, p = poseEn(t, [[0, { x: XC - 1.55 - 0.95 * u, z: 1.25, giro: -Math.PI / 2 - 0.12, ...aC(0.1, 0, 0), ...E_.convencido, ...BRAZOS.costado, manoD: [-0.27, 0.0, 0.1] }], [T.l1c + 0.2, { manoI: [0.3, 1.02, 0.05], codoI: [1, 0.2, 0], dedoI: 1 }, 0.22]]);
-    p.paso = 0.75; p.pasoVel = 9.5; p.x = XC - 1.55 - 0.95 * u; p.t = t; return p;
+    const u = t - T.p4c, p = poseEn(t, [[0, { x: XC - 1.55 - 0.75 * u, z: 1.25, giro: -Math.PI / 2 - 0.12, ...aC(0.1, 0, 0), ...E_.convencido, ...BRAZOS.costado, manoD: [-0.27, 0.0, 0.1] }], [T.l1c + 0.2, { manoI: [0.3, 1.02, 0.05], codoI: [1, 0.2, 0], dedoI: 1 }, 0.22]]);
+    p.paso = 0.75; p.pasoVel = 9.5; p.x = XC - 1.55 - 0.75 * u; p.t = t; return p;
   }
   const p = poseEn(t, [
     [T.p4, { x: LP4.x, z: LP4.z, giro: LP4.giro, ...aC(0.1, 0, 0.03), ...E_.amable, ...BRAZOS.costado, manoI: [0.3, 0.25, 0.25] }],
@@ -1079,7 +1079,7 @@ const CAM_A = [XC + 0.02, 1.42, 5.15, XC + 0.02, 1.7, 0.4, 45];       // el plan
 const CAM_B = [XC + 0.02, 1.45, 4.8, XC + 0.02, 1.68, 0.4, 42];     // fin del push-in
 const CAM_L = [XC + 1.38, 1.5, 3.05, XC - 0.42, 1.48, 1.0, 34];         // el contraplano de Leandro ("El otro.")
 const CAM_S = [XG + 0.02, 1.2, 3.2, XG + 0.02, 1.17, -0.4, 41];       // el sillón (P3 y Q1)
-const CAM_D = [XD + 1.3, 1.36, 1.5, XD + 0.63, 1.04, -1.7, 45];       // el dormitorio, la mesita en primer término
+const CAM_D = [XD + 1.3, 1.36, 1.5, XD + 0.69, 1.04, -1.7, 45.5];       // el dormitorio, la mesita en primer término
 const CAM_E = [XD + 0.3, 1.42, 1.05, XD + 0.12, 1.47, -1.5, 41];        // Mauro sentado, de mañana
 function armarPlanos() {
   const P = (n, a, claves) => PLANOS.push([n, a, claves]);
@@ -1089,12 +1089,12 @@ function armarPlanos() {
   P("P3", T.p3, [[T.p3, ...CAM_S], [T.p3i, CAM_S[0], CAM_S[1] + 0.02, CAM_S[2] - 0.3, CAM_S[3], CAM_S[4] + 0.02, CAM_S[5], CAM_S[6]]]);
   P("P3i", T.p3i, [[T.p3i, ...CAM_S]]);
   P("P3v", T.p3v, [[T.p3v, ...CAM_S]]);
-  P("P3b", T.p3b, [[T.p3b, XC + 0.95, 1.5, 5.4, XC - 0.12, 1.36, 0.1, 42.5], [T.p4, XC + 0.85, 1.52, 5.05, XC - 0.1, 1.36, 0.1, 41.5]]);
+  P("P3b", T.p3b, [[T.p3b, XC + 0.95, 1.5, 5.4, XC - 0.12, 1.36, 0.1, 42.5], [T.p4, XC + 0.85, 1.52, 5.05, XC - 0.1, 1.44, 0.1, 41.5]]);
   P("P4", T.p4, [[T.p4, ...L2(CAM_A, CAM_B, 0.75)], [T.p4m, ...CAM_B]]);
   P("P4m", T.p4m, [[T.p4m, XC + 0.1, 1.5, 4.1, XC + 0.2, 1.62, 0.4, 37], [T.p4l, XC + 0.11, 1.5, 3.95, XC + 0.2, 1.62, 0.4, 37]]);
   P("P4l", T.p4l, [[T.p4l, XC + 1.3, 1.48, 2.9, XC - 0.5, 1.5, 1.02, 32], [T.l7, XC + 1.2, 1.48, 2.8, XC - 0.5, 1.5, 1.02, 31.5], [T.p4i, XC + 1.18, 1.48, 2.78, XC - 0.5, 1.5, 1.02, 31.5]]);
   P("P4i", T.p4i, [[T.p4i, ...CAM_B]]);
-  P("P4c", T.p4c, [[T.p4c, XC + 3.0, 1.5, 2.72, XC - 0.76, 1.5, 1.12, 43.5], [P1, XC + 2.95, 1.5, 2.7, XC - 0.76, 1.5, 1.1, 43]]);
+  P("P4c", T.p4c, [[T.p4c, XC + 3.0, 1.5, 2.72, XC - 0.76, 1.5, 1.2, 45], [P1, XC + 2.95, 1.5, 2.7, XC - 0.76, 1.5, 1.2, 44.5]]);
   P("Q1", P2, [[P2, ...CAM_S], [T.q1i, CAM_S[0], CAM_S[1] + 0.02, CAM_S[2] - 0.3, CAM_S[3], CAM_S[4] + 0.02, CAM_S[5], CAM_S[6]]]);
   P("Q1i", T.q1i, [[T.q1i, ...CAM_S]]);
   P("Q1v", T.q1v, [[T.q1v, ...CAM_S], [T.l10 - 0.1, XG + 0.02, 1.24, 3.2, XG, 1.2, -0.4, 41], [T.l10 + CORTE.l10 + 0.3, XG + 0.0, 1.34, 1.85, XG - 0.04, 1.3, -0.4, 37], [T.q2, XG + 0.0, 1.34, 1.78, XG - 0.04, 1.3, -0.4, 37]]);
@@ -1142,7 +1142,7 @@ function luces(l, t) {
 }
 function lucesFinas(t, pa) {   // lo que cambia dentro del plano
   if (LUGAR[pa] === "dormN") { const on = t >= T.aviso ? 1 : 0; luzCel.position.set(XD + MESITA.x - 0.2, 0.95, MESITA.z + 0.35); luzCel.intensity = 2.6 * on; }
-  else if (LUGAR[pa] === "living") { luzCel.intensity = t < T.p3v + 0.3 || t >= P2 ? 0.7 : 0; const m = manoMundo(leandroG, "D"); luzCel.position.set(m.x, m.y + 0.18, m.z + 0.12); }
+  else if (LUGAR[pa] === "living") { luzCel.intensity = 0.7; const m = manoMundo(leandroG, "D"); luzCel.position.set(m.x, m.y + 0.18, m.z + 0.12); }
   if (LUGAR[pa] === "sala") {   // en la clase: relleno desde la cámara
     const c = pa === "Q4" ? [1.0, 2.2, -4.2, 1.7, 1.3, -0.2] : pa === "C" ? [0.4, 2.2, -7, 0, 1.5, -3.8] : [0.5, 2.4, -1.4, 0, 1.6, -4.3];
     caraL.position.set(c[0], c[1], c[2]); caraL.target.position.set(c[3], c[4], c[5]); caraL.target.updateMatrixWorld(); caraL.intensity = pa === "Q4b" ? 0.5 : 1.0;
@@ -1225,7 +1225,7 @@ function renderAt(tIn) {
   // solo se dibuja el lugar del plano
   SET.visible = lug === "sala"; CALLE.visible = PUERTA_M.visible = FAROL.visible = esCalle(lug); DORM.visible = VEN_DORM.visible = DESP.visible = lug === "dormN" || lug === "dormM"; LIV.visible = VEN_LIV.visible = ALMO.visible = lug === "living";
   for (const o of [PARLANTE, VENT, RELOJ, PUERTA_G, BICI_P, VEN_SALA, ...BICIS]) if (lug !== "sala") o.visible = false; if (lug === "sala") PUERTA_G.visible = VEN_SALA.visible = true;
-  LETRERO.visible = esCalle(lug) && !(t < T.sube) && pa !== "P2";
+  LETRERO.visible = esCalle(lug) && !(t < T.sube) && pa !== "P2" && pa !== "P4m" && pa !== "Q3m";
   dibujarInterfaz(t, pa);
   for (const k in INS) INS[k].g.visible = !LIMPIO && INSERTO[pa] === k;
   const I = INS[INSERTO[pa]];
@@ -1241,7 +1241,7 @@ function renderAt(tIn) {
     if (pa === "P2") { const [g, ti] = t < T.p2b ? [GL.p2a, T.p2] : t < T.p2c ? [GL.p2b, T.p2b] : [GL.p2c, T.p2c]; hablar(g, leandroG, 0.94 + 0.06 * bk(sg(t, ti, ti + 0.14)), { dx: t < T.p2b ? 60 : 0, y: 610 }); }
     if (pa === "P3" || pa === "Q1") { const a = pa === "P3" ? T.p3 : P2; if (t >= a + 0.3) { const [cx, cy] = coronillaPx(leandroG); ponerGlobo(GL.ganas, 300, 480, ent(a + 0.3), null, 2); ponerGuia(GUIA, 330, 550, cx - 40, cy + 40, eo(sg(t, a + 0.36, a + 0.55))); } }
     if (pa === "P3i") etiquetaVoz(GL.l4a, ent(T.l4 - 0.04), t < T.l4 + CORTE.l4 - 0.05);
-    if (pa === "P3v" && t >= T.l4 + CORTE.l4 - 0.05) { const [hx, hy] = coronillaPx(leandroG); const u = sg(t, T.p3v + 0.45, T.p3v + 0.9); ponerGlobo(GL.l4, lerp(540, 360, u), 330, ent(T.l4 + CORTE.l4 - 0.05), u < 1 ? [Math.max(120, hx), Math.max(hy, 460)] : null, 2); }
+    if (pa === "P3v" && t >= T.l4 + CORTE.l4 - 0.05) { const [hx, hy] = coronillaPx(leandroG); const u = sg(t, T.p3v + 0.45, T.p3v + 0.9); ponerGlobo(GL.l4, lerp(540, 360, u), 250, ent(T.l4 + CORTE.l4 - 0.05), u < 1 ? [Math.max(120, hx), Math.max(hy, 380)] : null, 2); }
     if (pa === "P4") etapas("l5", T.l5, leandroC, { dx: 150, y: 520 });
     if (pa === "P4m") etapas("m6", T.m6, mauroG, { dx: -60, y: 330 });
     if (pa === "P4l") etapas("l7", T.l7, leandroC, { dx: 60 });
@@ -1251,7 +1251,7 @@ function renderAt(tIn) {
     if (pa === "Q1v") etapas("l10", T.l10, leandroG, {});
     if (pa === "Q2" && t >= T.aviso + 0.12) { const c = objPx(CEL_M, V3(0, 0.03, 0.01)); ponerGlobo(GL.aviso, 540, 420, ent(T.aviso + 0.12), null, 2); ponerGuia(GUIA, 620, 590, c[0], c[1], eo(sg(t, T.aviso + 0.16, T.aviso + 0.36))); }
     if (pa === "Q2m") etapas("m11", T.m11, mauroP, { dx: 100, aire: 50 });
-    if (pa === "Q3m") { etapas("m12", T.m12, mauroG, { dx: -60, y: 320 }); if (t >= T.muestra + 0.05) { const c = objPx(CEL_M3, V3(0, -0.02, 0.01)); ponerGlobo(GL.este, 330, 1600, ent(T.muestra + 0.05), null, 2); ponerGuia(GUIA, 330, 1470, c[0], c[1] + 60, eo(sg(t, T.muestra + 0.1, T.muestra + 0.3))); } }
+    if (pa === "Q3m") { etapas("m12", T.m12, mauroG, { dx: -60, y: 320 }); if (t >= T.muestra + 0.05) { const c = objPx(CEL_M3, V3(0, -0.02, 0.01)); ponerGlobo(GL.este, 330, 1600, ent(T.muestra + 0.05), null, 2); ponerGuia(GUIA, Math.min(480, c[0]), 1480, c[0], c[1] + 60, eo(sg(t, T.muestra + 0.1, T.muestra + 0.3))); } }
     if (pa === "Q4") { etapas("l13", T.l13, leandroG, { dx: -30, min: 330 }); ponerGlobo(GL.clase, 540, 1640, ent(T.rotQ4), null, 2); }
     if (pa === "Q4b") hablar(GL.m14, mauroG, ent(T.m14 - 0.04), {});
   }

@@ -24,7 +24,7 @@ function renderAt(tIn) {
   // solo se dibuja el lugar del plano
   SET.visible = lug === "sala"; CALLE.visible = PUERTA_M.visible = FAROL.visible = esCalle(lug); DORM.visible = VEN_DORM.visible = DESP.visible = lug === "dormN" || lug === "dormM"; LIV.visible = VEN_LIV.visible = ALMO.visible = lug === "living";
   for (const o of [PARLANTE, VENT, RELOJ, PUERTA_G, BICI_P, VEN_SALA, ...BICIS]) if (lug !== "sala") o.visible = false; if (lug === "sala") PUERTA_G.visible = VEN_SALA.visible = true;
-  LETRERO.visible = esCalle(lug) && !(t < T.sube) && pa !== "P2";
+  LETRERO.visible = esCalle(lug) && !(t < T.sube) && pa !== "P2" && pa !== "P4m" && pa !== "Q3m";
   dibujarInterfaz(t, pa);
   for (const k in INS) INS[k].g.visible = !LIMPIO && INSERTO[pa] === k;
   const I = INS[INSERTO[pa]];
@@ -40,7 +40,7 @@ function renderAt(tIn) {
     if (pa === "P2") { const [g, ti] = t < T.p2b ? [GL.p2a, T.p2] : t < T.p2c ? [GL.p2b, T.p2b] : [GL.p2c, T.p2c]; hablar(g, leandroG, 0.94 + 0.06 * bk(sg(t, ti, ti + 0.14)), { dx: t < T.p2b ? 60 : 0, y: 610 }); }
     if (pa === "P3" || pa === "Q1") { const a = pa === "P3" ? T.p3 : P2; if (t >= a + 0.3) { const [cx, cy] = coronillaPx(leandroG); ponerGlobo(GL.ganas, 300, 480, ent(a + 0.3), null, 2); ponerGuia(GUIA, 330, 550, cx - 40, cy + 40, eo(sg(t, a + 0.36, a + 0.55))); } }
     if (pa === "P3i") etiquetaVoz(GL.l4a, ent(T.l4 - 0.04), t < T.l4 + CORTE.l4 - 0.05);
-    if (pa === "P3v" && t >= T.l4 + CORTE.l4 - 0.05) { const [hx, hy] = coronillaPx(leandroG); const u = sg(t, T.p3v + 0.45, T.p3v + 0.9); ponerGlobo(GL.l4, lerp(540, 360, u), 330, ent(T.l4 + CORTE.l4 - 0.05), u < 1 ? [Math.max(120, hx), Math.max(hy, 460)] : null, 2); }
+    if (pa === "P3v" && t >= T.l4 + CORTE.l4 - 0.05) { const [hx, hy] = coronillaPx(leandroG); const u = sg(t, T.p3v + 0.45, T.p3v + 0.9); ponerGlobo(GL.l4, lerp(540, 360, u), 250, ent(T.l4 + CORTE.l4 - 0.05), u < 1 ? [Math.max(120, hx), Math.max(hy, 380)] : null, 2); }
     if (pa === "P4") etapas("l5", T.l5, leandroC, { dx: 150, y: 520 });
     if (pa === "P4m") etapas("m6", T.m6, mauroG, { dx: -60, y: 330 });
     if (pa === "P4l") etapas("l7", T.l7, leandroC, { dx: 60 });
@@ -50,7 +50,7 @@ function renderAt(tIn) {
     if (pa === "Q1v") etapas("l10", T.l10, leandroG, {});
     if (pa === "Q2" && t >= T.aviso + 0.12) { const c = objPx(CEL_M, V3(0, 0.03, 0.01)); ponerGlobo(GL.aviso, 540, 420, ent(T.aviso + 0.12), null, 2); ponerGuia(GUIA, 620, 590, c[0], c[1], eo(sg(t, T.aviso + 0.16, T.aviso + 0.36))); }
     if (pa === "Q2m") etapas("m11", T.m11, mauroP, { dx: 100, aire: 50 });
-    if (pa === "Q3m") { etapas("m12", T.m12, mauroG, { dx: -60, y: 320 }); if (t >= T.muestra + 0.05) { const c = objPx(CEL_M3, V3(0, -0.02, 0.01)); ponerGlobo(GL.este, 330, 1600, ent(T.muestra + 0.05), null, 2); ponerGuia(GUIA, 330, 1470, c[0], c[1] + 60, eo(sg(t, T.muestra + 0.1, T.muestra + 0.3))); } }
+    if (pa === "Q3m") { etapas("m12", T.m12, mauroG, { dx: -60, y: 320 }); if (t >= T.muestra + 0.05) { const c = objPx(CEL_M3, V3(0, -0.02, 0.01)); ponerGlobo(GL.este, 330, 1600, ent(T.muestra + 0.05), null, 2); ponerGuia(GUIA, Math.min(480, c[0]), 1480, c[0], c[1] + 60, eo(sg(t, T.muestra + 0.1, T.muestra + 0.3))); } }
     if (pa === "Q4") { etapas("l13", T.l13, leandroG, { dx: -30, min: 330 }); ponerGlobo(GL.clase, 540, 1640, ent(T.rotQ4), null, 2); }
     if (pa === "Q4b") hablar(GL.m14, mauroG, ent(T.m14 - 0.04), {});
   }
