@@ -1,0 +1,18 @@
+listo: 8 escenas, 126 sonidos, 52.7334 s · P1 21.81 · cartel 2.22 · P2 24.03 · cierre 49.36 (3.37 s) · parte 2 + cierre 28.7 s (54.4 %)
+mediana voz-resto: 23.5
+mínimo voz-resto (ventanas pareadas) en tramos con voz: 8.1 · criterio viejo (máximos del tramo): 8.1
+
+ 32.0s   -32.8
+ 32.5s   -32.8
+ 33.0s   -32.0
+ 33.5s   -35.5
+ 37.0s   -34.9
+ 40.0s   -35.8
+ 47.5s   -42.9
+máximo sin voz: -31.7
+Traceback (most recent call last):
+  File "/home/user/scalerics-reels/reels/dist-el-sobrino/lineas.py", line 3, in <module>
+    s=open('assets/tiempos3d.js').read(); T=json.loads(re.search(r'const T = (\{.*?\});',s).group(1)); L=json.loads(re.search(r'const LEN = (\{.*?\});',s).group(1)); L['s1b']=L['s1']
+                                                                                                                                                                               ~^^^^^^
+KeyError: 's1'
+0.9
