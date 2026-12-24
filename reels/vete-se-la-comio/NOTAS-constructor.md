@@ -15,7 +15,7 @@ g1, b2, b4 e i9 suenan dos veces (el mismo audio). 04, 05 y 11 llevaron tomas c 
 - **Dudosas (nadie las escuchó):** b5 "Acá queda un sello." (el STT oye "acá que de un cerillo"), b11 "Te hago otra." (oye solo "otra"), SELLO en el cierre (oye "si yo": es la ll
   rioplatense), g14 "Esta no se la come." (oye "está").
 
-## Planos (s) · DUR 52,97 · parte 1 0-23,27 · cartel 23,27-25,42 · parte 2 25,42-49,79 · cierre 49,79-52,97 · parte 2 + cierre 27,5 s (52 %)
+## Planos (s) · DUR 52,97 (tiempos de r1; los de r2 están en T de assets/tiempos3d.js) · parte 1 0-23,27 · cartel 23,27-25,42 · parte 2 25,42-49,79 · cierre 49,79-52,97 · parte 2 + cierre 27,5 s (52 %)
 P1 0 · P1q 4,15 "¿Quién?" · P1k 4,8 el giro · P2n 5,8 el pedacito · P2g 7,36 · P2i 8,33 Inés · P2r 12,1 · P3 12,75 (paneo 13,5) · P3b 14,94 · P3c 16,3 la plata · P4 18,25 ·
 P4s 19,3 los sellos · P4t 20,85 (ÑAM 21,25) · P4c 21,67 · Q1 25,42 · Q1i 29,2 · Q2 30,97 (nariz 32,02) · Q2p 32,24 · Q2b 33,2 · Q2k 33,84 · Q3 34,84 · Q3t 36,95 · Q4 39,15 ·
 Q4g 40,9 · Q4m 42,43 · Q5 43,98 · Q5i 45,6 · Q5k 49,15 · C 49,8.
@@ -46,3 +46,12 @@ el cuello la sigue) y `muerde`. `narizA()` (t-poses.js) lleva la nariz a un punt
 ## Dudoso
 - Las voces de la lista de arriba. · El celular va más alto (sobre un taco verde) en Q2 y Q5 que en Q1 y Q5i, para que la nariz llegue al botón. · P3c es una imagen casi quieta 1,9 s
   con cuatro renglones. · "Los puntos quedan." y el canje desde el celular están para confirmar con Scalerics (fuentes.md).
+
+## Corrección r1 → r2 (53,0 s · parte 1 0-23,43 · cartel 23,43-25,58 · cierre desde 49,7)
+- **ÑAM:** la tarjeta va adentro de la boca abierta, con dientes por delante y un mordisco en la esquina (`CARTONB`, `DIENTES`); en el plano a tres asoma la cola de Coco. `bsb-rasga` desde 0,28 s y
+  `bsb-masticar` desde 1,35 s: antes sonaba la cabeza muda del archivo (-50 LUFS, ahora ~-31).
+- **Números:** $ 950 el baño. El rótulo rojo entra por renglones (total quieto 1,32 s) con push-in y la correa (`LAZO`) balanceándose. Contador 6 → 7 de 12, 1,62 s en 7, en el lugar del cartel.
+- **"mañana.":** +0,35 s y push-in de cámara, igual en P2i y Q5i; el globo crece al llegar la palabra. Compensado con tempos de voz (g1, g3, i9, g14, b16) y pausas.
+- **Set:** el celular nunca lleva taco; sombras de contacto (`SOMB`); el cartel del mostrador de la parte 2 dice "1 baño = 100 puntos". Mora sostenida con las dos manos y con ojos claros (`ojosClaros`).
+- **Voces:** b11 = 11-f (el STT la oye completa; tempo 1,34). b5: la toma e tampoco salió ("acá que un sitio"); queda la b. STT total 91 s.
+- **Sonido:** sin los k-tick de los silencios, música menos agachada (`DUCK`), campanita solo con Graciela, "Está perfecto." +1,5 dB.

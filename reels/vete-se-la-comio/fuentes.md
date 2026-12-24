@@ -19,7 +19,7 @@ En el reel: "Está perfecto." (Inés lo mira antes de decirlo). No se da ningún
 - La Tercera, Dr. Nicolás Escobar (U. de las Américas): "cada 4 u 8 semanas".
   https://www.latercera.com/practico/noticia/como-banar-a-tu-perro-segun-su-raza-y-tipo-de-pelo/POUJO3VDZBAMRE37HW4UZXIMAQ/
 
-## 3. Precio del baño: $ 1.200, verosímil para Montevideo en 2026
+## 3. Precio del baño: $ 950, el mismo que cobra "Veterinaria Inés" en `vete-turno-bano` (dentro del rango de El Laburante; más bajo que Petme y Urvan)
 - Petme (listas de octubre de 2026): "desde $U 1.200 por baño". https://petme.social/uy/peluqueria-canina/montevideo
 - Urvan Canin, perro chico, a domicilio: baño desde $ 1.300. https://urvancanin.com/peluqueria-canina-a-domicilio/
 - El Laburante (octubre de 2026), baño y corte de pelo corto: $ 875 a $ 1.515.
@@ -34,8 +34,8 @@ En el reel: "Está perfecto." (Inés lo mira antes de decirlo). No se da ningún
 ## Números del caso (inventados, no son datos de mercado)
 - Tarjeta de cartón: 10 casilleros, el décimo baño gratis. Coco tenía 9 sellos: queda 1 a la vista + 8 comidos = 9.
 - Puntos: 100 por baño. Coco: 9 baños × 100 = 900; el premio de 900 es un baño gratis (el décimo). Mora: 3 baños × 100 = 300.
-- Dejaron de venir 12. Un solo baño de cada uno: 12 × $ 1.200 = $ 14.400.
-- Avisos: 12. Volvieron 6 y, con Mora, 7: 7 × $ 1.200 = $ 8.400. Los otros 5 no volvieron y se ve ("7 de 12").
+- Este mes no vinieron 12. Un solo baño de cada uno: 12 × $ 950 = $ 11.400.
+- Avisos: 12. Volvieron este mes 6 (6 × $ 950 = $ 5.700) y, con Mora, 7: 7 × $ 950 = $ 6.650. Los otros 5 no volvieron y se ve ("7 de 12").
 
 ## Qué hace el producto (CLAUDE.md, sin prometer de más)
 Suma por compra o visita, tarjeta en el celular, canje de premios, aviso al que deja de venir, y el dueño ve quiénes son y cada

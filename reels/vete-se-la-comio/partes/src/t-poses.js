@@ -31,7 +31,7 @@ function poseGerardo(t) {
     p = poseEn(t, k); void t1;
   }
   p.t = t; p.respira = 1;
-  if (pa !== "P4t") manoA(gerardo, p, "I", V3(CO.x - 0.15, MOS.alto + 0.2, CO.z - 0.13), 1, [0.5, -0.8, -0.3]);   // la mano en el lomo de Coco
+  if (pa !== "P4t") manoA(gerardo, p, "I", V3(CO.x - 0.15, MOS.alto + (pa === "P4c" ? 0.12 : 0.2), CO.z - (pa === "P4c" ? 0.2 : 0.13)), 1, [0.5, -0.8, -0.3]);   // la mano en el lomo de Coco
   hablarVoz("gerardo", p, t, 0.6); return p;
 }
 const PEDM = V3(0, 0, 0);
@@ -72,7 +72,7 @@ function poseInes(t) {
   p.t = t; hablarVoz("ines", p, t, 0.55); return p;
 }
 function poseGraciela(t) {
-  const p = poseEn(t, [[0, { x: GR.x, z: GR.z, giro: GR.giro, ...CARA.neutra, manoI: [0.24, 0.14, 0.3], manoD: [-0.04, 0.1, 0.36], codoI: [0.8, -0.6, 0], codoD: [-0.8, -0.6, 0], ...FELIZ, ...aC(0.08, -0.02, 0.06) }], [r2(T.gr17 + 0.9), { ...aC(-0.08, -0.03, -0.05) }, 0.3]]);
+  const p = poseEn(t, [[0, { x: GR.x, z: GR.z, giro: GR.giro, ...CARA.neutra, manoI: [0.17, 0.36, 0.42], manoD: [0.15, 0.15, 0.43], codoI: [1, -0.5, 0], codoD: [-0.8, -0.7, 0], ...FELIZ, ...aC(0.08, -0.02, 0.06) }], [r2(T.gr17 + 0.9), { ...aC(-0.08, -0.03, -0.05) }, 0.3]]);
   const u = eo(sg(t, T.q4g - 0.35, T.q4g + 0.3)); p.z = lerp(3.5, GR.z, u); p.paso = 1 - sg(u, 0.85, 1); p.pasoVel = 14; p.t = t; hablarVoz("graciela", p, t, 0.6); return p;
 }
 // EL GIRO: Coco, mirando a cámara, gira la cabeza despacio y mira para otro lado. u = segundos desde el corte. Es la MISMA función (y el
@@ -89,7 +89,7 @@ function narizA(p, w, k) {
 }
 const BOTL = V3(0, (0.5 - (BOT.y + BOT.h / 2 - 34) / UH) * (CEL_H - 0.006), 0.0075), BOTN = new THREE.Vector3();   // el botón "Canjear" en el celular
 function puntoBoton(sep) { CELG.updateMatrixWorld(true); return CELG.localToWorld(BOTN.copy(BOTL).add(V3(0, 0, sep))).clone(); }
-const HUELE = { giro: 1.12, sentado: 1, echado: 0.62, orejas: 0.85, cejas: 0.35, ojos: { x: 0.2, y: -0.6, abiertos: 1 } };
+const HUELE = { sinCurvas: true, giro: 1.12, sentado: 1, echado: 0.62, orejas: 0.85, cejas: 0.35, ojos: { x: 0.2, y: -0.6, abiertos: 1 } };
 function poseCoco(t) {
   const pa = planoActual, p2 = t >= P2;
   const p = { ...CO, giro: 0.12, sentado: 1, cola: 0.7, colaAlta: 0.8, orejas: 0.8, cejas: 0.2, jadeo: 0, ojos: { x: 0, y: 0, abiertos: 1 }, cabeza: { giro: 0, asiente: 0.02, ladea: 0.05 }, t };
@@ -100,8 +100,9 @@ function poseCoco(t) {
     else p.jadeo = 0.55;
   } else if (pa === "P1k" || pa === "Q2k") Object.assign(p, CO, giroCoco(t - (pa === "P1k" ? T.p1k : T.q2k)));
   else if (pa === "P2g") { p.cabeza = { giro: -0.35, asiente: -0.05, ladea: 0.08 }; p.orejas = 0.6; p.cejas = 0.6; }
-  else if (pa === "P2i") { p.x = -0.3; p.giro = 1.2; p.cola = 1; p.colaAlta = 1; p.jadeo = 0.35; p.cabeza = { giro: 0.28, asiente: -0.16, ladea: 0.08 * Math.sin(t * 3) }; p.ojos = { x: 0.2, y: 0.3, abiertos: parp(T.i8 + 0.2) }; }
+  else if (pa === "P2i") { p.x = -0.33; p.giro = 1.2; p.cola = 1; p.colaAlta = 1; p.jadeo = 0; p.cabeza = { giro: 0.28, asiente: -0.16, ladea: 0.08 * Math.sin(t * 3) }; p.ojos = { x: 0.2, y: 0.3, abiertos: parp(T.i8 + 0.2) }; }
   else if (pa === "P2r") { p.cola = 1; p.jadeo = 0.7; p.cabeza = { giro: 0.05, asiente: 0, ladea: 0.14 }; }
+  else if (pa === "P4t") { p.x = 1.03; p.z = 0.02; p.giro = 1.35; p.cola = 1; p.colaAlta = 0.55; const u = sg(t, T.nam, T.nam + 0.12); p.x += 0.05 * Math.sin(u * Math.PI); }   // se va de cuadro con la tarjeta: queda la cola
   else if (pa === "P4s") {   // mira cómo cae el sello y lo sigue con los ojos: acá ya se ve lo que va a pasar
     p.z = -0.2; p.giro = 0; p.cola = 0.8; p.orejas = 0.95; p.cejas = 0.5; const i = T.tac.filter((a) => t >= a - 0.08).length, sx = i > 8 ? 0 : ((Math.min(i, 8) % 5) - 2) / 2;
     p.cabeza = { giro: 0.16 * sx, asiente: 0.3, ladea: 0.05 }; p.ojos = { x: 0.8 * sx, y: -0.75, abiertos: 1 }; p.jadeo = 0.3 * sg(t, T.tac[7], T.p4t); }
@@ -110,7 +111,7 @@ function poseCoco(t) {
     Object.assign(p, HUELE); const u = t - T.q2, w = eio(sg(t, T.q2 + 0.02, T.q2 + 0.4)), z = eio(sg(t, T.nariz - 0.2, T.nariz)); p.cola = 0.5; const sn = Math.sin(u * 26) * 0.006 * (1 - z);
     p.cabeza = { giro: 0.12, asiente: 0.38, ladea: 0.0 }; const w0 = puntoBoton(lerp(lerp(0.22, 0.075, w), -0.002 + 0.0 * z, z)); w0.y += sn + 0.1 * (1 - z) * (1 - 0.5 * w); narizA(p, w0, 1);
   } else if (pa === "Q5") { Object.assign(p, HUELE); p.cola = 0.5; const u = t - T.q5; p.cabeza = { giro: 0.12, asiente: 0.34, ladea: 0.05 * Math.sin(u * 4) }; const w0 = puntoBoton(0.055 + 0.02 * Math.sin(u * 5)); w0.y += 0.085 + 0.05 * Math.sin(u * 2.4) + 0.005 * Math.sin(u * 28); narizA(p, w0, 1); }
-  else if (pa === "Q5i") { p.x = -0.3; p.giro = 1.2; p.cola = 0.6; p.colaAlta = 0.9; p.jadeo = 0; const k = eio(sg(t, T.i20 - 0.3, T.i20)); p.cabeza = { giro: 0.28, asiente: lerp(-0.1, 0.12, 1 - sg(t, T.i19, T.i19 + 0.3)), ladea: 0.1 * k }; p.ojos = { x: 0.2, y: 0.3, abiertos: 1 }; }
+  else if (pa === "Q5i") { p.x = -0.33; p.giro = 1.2; p.cola = 0.6; p.colaAlta = 0.9; p.jadeo = 0; const k = eio(sg(t, T.i20 - 0.3, T.i20)); p.cabeza = { giro: 0.28, asiente: lerp(-0.1, 0.12, 1 - sg(t, T.i19, T.i19 + 0.3)), ladea: 0.1 * k }; p.ojos = { x: 0.2, y: 0.3, abiertos: 1 }; }
   else if (pa === "Q5k") { const u = eio(sg(t, T.q5k + 0.05, T.q5k + 0.3)); p.giro = 0.2 * (1 - u); p.cola = 0; p.orejas = lerp(0.95, 0.55, u); p.cejas = lerp(0.3, 0.8, u); p.cabeza = { giro: lerp(0.75, 0.02, u), asiente: lerp(0.3, 0.03, u), ladea: 0.12 * u }; p.ojos = { x: lerp(0.4, 0, u), y: lerp(-0.5, 0.1, u), abiertos: 1 }; }
   else if (pa === "Q4m") { const u = eio(sg(t, T.q4m + 0.42, T.q4m + 0.68)); p.x = 0.02; p.giro = 0; p.pata = u; p.pataA = [-0.17, 0.52, 0.56]; p.jadeo = 0.7; p.cola = 1; p.cabeza = { giro: 0.08, asiente: -0.05, ladea: 0.12 * u }; }
   else if (pa === "C") { p.x = -0.1; p.giro = 0.18; p.cola = 0.9; p.jadeo = 0.6; p.cabeza = { giro: -0.05, asiente: 0, ladea: 0.1 }; p.ojos.abiertos = parp(T.c + 1.4); }

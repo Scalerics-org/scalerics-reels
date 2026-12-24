@@ -16,7 +16,13 @@ const cartonT = lienzo(KW, KH, () => {}), cartonBT = lienzo(KW, KH, (x, w, h) =>
 const cartonDorso = lienzo(400, 248, (x, w, h) => { x.fillStyle = "#e6d9b8"; x.fillRect(0, 0, w, h); x.strokeStyle = "#cbb98d"; x.lineWidth = 6; x.strokeRect(12, 12, w - 24, h - 24); x.fillStyle = "#5ce611"; huella(x, w / 2, h / 2, 0.8); });
 const CAR_W = 0.36, CAR_H = CAR_W * KH / KW;
 function carton(tex) { const g = new THREE.Group(); g.add(caja(CAR_W, CAR_H, 0.006, mat(0xe0cfa4, 0.9), 0, 0, 0, 0.0025)); g.add(plano(CAR_W - 0.002, CAR_H - 0.002, tex, 0, 0, 0.0036)); const d = plano(CAR_W - 0.002, CAR_H - 0.002, cartonDorso, 0, 0, -0.0036); d.rotation.y = Math.PI; g.add(d); sombras(g); scene.add(g); return g; }
-const CARTON = carton(cartonT), CARTONB = carton(cartonBT);
+const CARTON = carton(cartonT);
+// la que termina en la boca: con un mordisco de verdad (abajo a la izquierda), el cartón a la vista en el borde
+const CARTONB = (() => {
+  const w = CAR_W, h = CAR_H, P = [], arco = (cx, cy, r, a0, a1, n) => { for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * (i / n), q = r * (i % 2 ? 1 : 0.84); P.push([cx + Math.cos(a) * q, cy + Math.sin(a) * q]); } };
+  P.push([-w / 2 + 0.102, -h / 2], [w / 2 - 0.01, -h / 2], [w / 2, -h / 2 + 0.01]); P.push([w / 2, h / 2 - 0.01], [w / 2 - 0.01, h / 2], [-w / 2 + 0.01, h / 2], [-w / 2, h / 2 - 0.01]); arco(-w / 2 + 0.004, -h / 2 + 0.002, 0.1, Math.PI * 0.5, 0, 9);
+  const s = new THREE.Shape(P.map(([x, y]) => new THREE.Vector2(x, y))), g = new THREE.Group(), e = new THREE.ExtrudeGeometry(s, { depth: 0.007, bevelEnabled: false }); e.translate(0, 0, -0.0035); g.add(mesh(e, mat(0xc99b5b, 0.95)));
+  const sh = new THREE.ShapeGeometry(s), p = sh.attributes.position; for (let i = 0; i < p.count; i++) sh.attributes.uv.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / h + 0.5); const f = new THREE.Mesh(sh, new THREE.MeshStandardMaterial({ map: cartonBT, roughness: 0.8 })); f.position.z = 0.0038; g.add(f); scene.add(g); return g; })();
 // ---- el pedacito que quedó: una esquina de la tarjeta con UN sello y el borde mordido (dos caras: el dorso no dice nada) ----
 const PED = new THREE.Group(); scene.add(PED);
 const PED_W = 0.17, PED_H = 0.165;
@@ -46,4 +52,8 @@ const TABM = tabletAtril(pantT); TABM.position.set(0.98, MOS.alto, -0.08); TABM.
 const CEL_W = 0.17, CEL_H = 0.277;
 const SOP = new THREE.Group(); SOP.position.set(0.45, MOS.alto + 0.1, 0.12); SOP.rotation.y = -0.62; scene.add(SOP);
 const CELG = new THREE.Group(); CELG.position.set(0, 0.045 + CEL_H / 2 * Math.cos(0.22), 0.0); CELG.rotation.x = -0.22; SOP.add(CELG);
-{ const c = crearCelular(pantW, 0x365f28, CEL_W, CEL_H); CELG.add(c); SOP.add(caja(0.2, 0.03, 0.17, M.cr, 0, 0.015, -0.01, 0.012)); SOP.add(caja(0.17, 0.1, 0.14, M.g, 0, -0.05, -0.01, 0.02)); SOP.add(caja(0.2, 0.03, 0.025, M.navy2, 0, 0.042, 0.065, 0.01)); const ap = caja(0.12, 0.24, 0.018, M.navy2, 0, 0.13, -0.045, 0.008); ap.rotation.x = -0.22; SOP.add(ap); sombras(SOP); }
+{ const c = crearCelular(pantW, 0x365f28, CEL_W, CEL_H); CELG.add(c); SOP.add(caja(0.2, 0.03, 0.17, M.cr, 0, 0.015, -0.01, 0.012));  SOP.add(caja(0.2, 0.03, 0.025, M.navy2, 0, 0.042, 0.065, 0.01)); const ap = caja(0.12, 0.24, 0.018, M.navy2, 0, 0.13, -0.045, 0.008); ap.rotation.x = -0.22; SOP.add(ap); sombras(SOP); }
+// ---- las sombras de contacto sobre la mesada (manchas suaves): Coco, el celular, la tarjeta, el pedacito ----
+const manchaT = lienzo(128, 128, (x, w) => { x.clearRect(0, 0, w, w); const g = x.createRadialGradient(64, 64, 6, 64, 64, 62); g.addColorStop(0, "rgba(3,6,14,0.95)"); g.addColorStop(0.55, "rgba(3,6,14,0.6)"); g.addColorStop(1, "rgba(3,6,14,0)"); x.fillStyle = g; x.fillRect(0, 0, w, w); });
+const mancha = (k = 0.85) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: manchaT, transparent: true, opacity: k, depthWrite: false })); m.rotation.order = "YXZ"; m.rotation.x = -Math.PI / 2; m.position.y = MOS.alto + 0.0022; m.renderOrder = 2; scene.add(m); return m; };
+const SOMB = { coco: mancha(0.9), sop: mancha(0.9), ped: mancha(0.75), car: mancha(0.7) };

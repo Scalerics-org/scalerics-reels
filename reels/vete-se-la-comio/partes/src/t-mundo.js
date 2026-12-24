@@ -25,7 +25,7 @@ function estante(g, x0, x1, z, y, sem = 0) {
   // la pared del banco de espera (el eje x de este grupo es el z del mundo)
   lado(XR, 0, -Math.PI / 2, ZB - 0.1, ZP + 0.1, (g) => {
     banderines(g, -1.6, 3.5, 0.03, 2.95); estante(g, -1.4, 0.2, 0, 2.2, 1);
-    const p = plano(0.56, 0.73, posterT, 0.62, 1.6, 0.014); g.add(p); g.add(caja(0.62, 0.79, 0.016, M.navy, 0.62, 1.6, 0.003, 0.006));
+    const p = plano(0.56, 0.73, posterT, 0.36, 1.6, 0.014); g.add(p); g.add(caja(0.62, 0.79, 0.016, M.navy, 0.36, 1.6, 0.003, 0.006));
   });
   const techo = mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshBasicMaterial({ color: 0xefeadb }), 0, HW, 1.2); techo.rotation.x = Math.PI / 2; techo.castShadow = false; REC.add(techo);
   // el banco: tabla crema, patas navy, respaldo
@@ -34,10 +34,6 @@ function estante(g, x0, x1, z, y, sem = 0) {
   // el gancho y la correa roja apagada de Mora, colgada sobre el banco
   const gc = new THREE.Group(); gc.position.set(XR, 1.62, 1.62); gc.rotation.y = -Math.PI / 2; REC.add(gc);
   gc.add(caja(0.16, 0.16, 0.03, M.navy2, 0, 0, 0.015, 0.02)); { const p = mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.12, 12), M.metal, 0, 0, 0.08); p.rotation.x = Math.PI / 2; gc.add(p); gc.add(mesh(ESF, M.metal, 0, 0, 0.14, 0.028)); }
-  const tubo = (pts, r, m) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, r, 8), m);
-  gc.add(tubo([V3(0.0, 0.02, 0.1), V3(-0.07, -0.08, 0.09), V3(-0.1, -0.3, 0.05), V3(-0.03, -0.5, 0.045), V3(0.06, -0.38, 0.05), V3(0.08, -0.12, 0.08), V3(0.0, 0.02, 0.1)], 0.015, M.red));
-  gc.add(tubo([V3(0.0, 0.02, 0.09), V3(0.1, -0.1, 0.07), V3(0.14, -0.36, 0.045), V3(0.1, -0.62, 0.045), V3(0.15, -0.72, 0.045)], 0.015, M.red));
-  gc.add(mesh(ESF, M.metal, 0.155, -0.75, 0.045, 0.024, 0.036, 0.02));
   sombras(REC);
   // ---- EL MOSTRADOR ----
   const mo = new THREE.Group(); mo.position.set((MOS.x0 + MOS.x1) / 2, 0, MOS.z); MOSTR.add(mo);
@@ -46,11 +42,16 @@ function estante(g, x0, x1, z, y, sem = 0) {
   mo.add(caja(W, MOS.alto - 0.05, MOS.d, M.navy3, 0, (MOS.alto - 0.05) / 2, 0, 0.012));
   mo.add(caja(W - 0.02, 0.05, 0.02, M.g, 0, 0.1, MOS.d / 2 + 0.005, 0.01));
 }
+// la correa de Mora, colgada del gancho: grupo aparte, se balancea
+const LAZO = new THREE.Group(); LAZO.position.set(XR - 0.1, 1.64, 1.62); LAZO.rotation.y = -Math.PI / 2; scene.add(LAZO); const LAZOG = new THREE.Group(); LAZO.add(LAZOG);
+{ const tubo = (pts, r, m) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, r, 8), m);
+  LAZOG.add(tubo([V3(0.0, 0.0, 0.0), V3(-0.07, -0.1, -0.01), V3(-0.1, -0.32, -0.04), V3(-0.03, -0.52, -0.045), V3(0.06, -0.4, -0.04), V3(0.08, -0.14, -0.02), V3(0.0, 0.0, 0.0)], 0.018, M.red));
+  LAZOG.add(tubo([V3(0.0, 0.0, -0.01), V3(0.1, -0.12, -0.03), V3(0.14, -0.38, -0.045), V3(0.1, -0.62, -0.045), V3(0.14, -0.72, -0.045)], 0.018, M.red)); LAZOG.add(mesh(ESF, M.metal, 0.145, -0.75, -0.045, 0.024, 0.036, 0.02)); sombras(LAZO); }
 sombras(MOSTR); fusionar(REC); fusionar(MOSTR);
 // ---- el cartel del frente del mostrador: dos textos (parte 1 y parte 2) ----
 const filaHuellas = (x, w, y, n, k, claro = "#5ce611") => { for (let i = 0; i < n; i++) { x.fillStyle = "#0b1220"; const cx = w / 2 + (i - (n - 1) / 2) * (w - 130) / n; huella(x, cx + 3, y + 4, k); x.fillStyle = claro; huella(x, cx, y, k); } };
-const cartelM = (l1, l2) => lienzo(1400, 640, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, l1, 900, 176, w - 110); x.fillText(l1, w / 2, 140); ajustar(x, l2, 900, 176, w - 110); x.fillText(l2, w / 2, 326); filaHuellas(x, w, 516, 10, 0.82); });
-const CART1 = cartelM("EL DÉCIMO BAÑO", "ES GRATIS"), CART2 = cartelM("SUMÁ PUNTOS", "CON CADA BAÑO");
+const cartelM = (l1, l2, l3) => lienzo(1400, 640, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, l1, 900, 176, w - 110); x.fillText(l1, w / 2, 140); ajustar(x, l2, 900, 176, w - 110); x.fillText(l2, w / 2, 326); if (!l3) return filaHuellas(x, w, 516, 10, 0.82); x.fillStyle = "#0b1220"; x.beginPath(); x.roundRect(90, 436, w - 180, 152, 76); x.fill(); x.fillStyle = "#5ce611"; ajustar(x, l3, 900, 96, w - 460); x.fillText(l3, w / 2 + 60, 516); huella(x, 186, 512, 0.74); });
+const CART1 = cartelM("EL DÉCIMO BAÑO", "ES GRATIS"), CART2 = cartelM("SUMÁ PUNTOS", "CON CADA BAÑO", "1 baño = 100 puntos");
 const CARTELM = new THREE.Group(); CARTELM.position.set(0.09, 0.6, MOS.d / 2); scene.add(CARTELM);
 CARTELM.add(caja(0.96, 0.45, 0.016, M.g, 0, 0, 0.006, 0.02)); const cartelP = plano(0.92, 0.42, CART1, 0, 0, 0.0155); CARTELM.add(cartelP);
 // ---- la fachada: la pared de la puerta, la hoja de vidrio (abierta), la calle. Coordenadas propias, girada media vuelta ----

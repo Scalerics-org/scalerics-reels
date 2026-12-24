@@ -51,13 +51,13 @@ Gerardo solo le apoya una mano. Agrandarlo respecto de vete-cohetes (allá 0,6) 
 |---|---|---|---|
 | **P1** 0-5,8 | Desde el lado del cliente, 3/4: Coco al centro, Gerardo a la izquierda, Bruno atrás del mostrador; push-in lento. "¿Quién?": contraplano de Bruno 0,5 s, y corte a Coco en primer plano (1 s) que gira la cabeza | Miga crema en el hocico (hija de la cabeza). Pedacito mordido sobre el mostrador. Cartel de pared con diez huellitas | "VETERINARIAS" ≥ 130 px y chip "Martes, 10:15." desde el cuadro 0. Cartel: "EL DÉCIMO BAÑO ES GRATIS" |
 | **P2** 5,8-11,8 | Inserto del pedacito ≥ 60 % (1,2 s). Plano medio de Inés frente a Coco; ella no se mueve entre las dos frases. Gerardo reacciona (0,5 s); Bruno a cámara | Cartón con borde mordido y una huellita verde | Etiqueta con línea guía en el inserto: "1 sello" |
-| **P3** 11,8-16,7 | Paneo corto de Inés al banco de espera vacío; vuelve a Bruno, que mira el pedacito | Banco (ya está) con una correa roja apagada, del color del collar de Mora | Rótulo rojo apagado, fijo 1,8 s: "Dejaron de venir: 12" / "12 baños × $ 1.200 = $ 14.400" / "Nadie se enteró" |
+| **P3** 11,8-16,7 | Paneo corto de Inés al banco de espera vacío; vuelve a Bruno, que mira el pedacito | Banco (ya está) con una correa roja apagada, del color del collar de Mora | Rótulo rojo apagado, fijo 1,8 s: "Este mes no vinieron: 12" / "× $ 950 el baño" / "= $ 11.400" |
 | **P4** 16,7-21,7 | Inserto cenital de la tarjeta: nueve golpes en 1,4 s, acelerando. Plano a tres mirando a la derecha, 0,4 s de silencio. ÑAM fuera de cuadro. Primer plano de Coco a cámara con la tarjeta cruzada en la boca; se abre a Gerardo en "¿Vieron?" | Tarjeta de cartón 10 casilleros + sello de madera que baja solo (sin mano). Otra copia de la tarjeta, hija de la cabeza de Coco | Tarjeta: "Veterinaria Inés" · 10 casilleros · el último dice "GRATIS". Cartelito "¡ÑAM!" verde, como el "¡PUM!" de vete-cohetes |
 | **Cartel** 21,7-23,9 | - | - | "Una tarjeta" / "de puntos" / "más tarde…" |
 | **Q1** 23,9-30 | EL MISMO encuadre y push-in del cuadro 0. Inserto del celular ≥ 65 % (1,8 s) | Celular en soporte sobre el mostrador, a un costado de Coco; tablet en atril del lado de Bruno | Chip "Martes, 10:15.". Cartel: "SUMÁ PUNTOS CON CADA BAÑO". Celular: "Coco" · "9 baños · 900 puntos" (90 px) · nueve huellitas · "Premio: baño gratis" · [Canjear]. Rótulo verde "Suma con cada baño, en el celular" |
 | **Q2** 30-34,8 | Lateral a ras del mostrador: el hocico entra y toca. Corte a la pantalla (0,9 s). Gerardo; Bruno; EL MISMO primer plano y giro de Coco | - | "Baño gratis" · "Canjeado ✓" (100 px) |
-| **Q3** 34,8-39,3 | El mismo paneo de P3; inserto de la tablet ≥ 65 % (2,4 s) con la voz de Bruno encima | - | "Quién vuelve y cada cuánto" · "Coco · cada 5 semanas ✓" · "Mora · hace 3 meses" (rojo apagado) → "Aviso enviado ✓" (verde) · "Dejaron de venir: 12 · Avisos: 12 ✓" |
-| **Q4** 39,3-43,5 | Campanita; inserto del chat (1,8 s) sobre fondo liso; Graciela en la puerta con Mora. Plano de Inés y Bruno, que levantan una mano a la vez | Graciela y Mora de vete-cohetes | Chat genérico: "Hola, Graciela. Extrañamos a Mora. Tiene 300 puntos esperándola." Rótulo verde 1,6 s: "Volvieron: 6 → 7 de 12" / "7 baños × $ 1.200 = $ 8.400 ✓" |
+| **Q3** 34,8-39,3 | El mismo paneo de P3; inserto de la tablet ≥ 65 % (2,4 s) con la voz de Bruno encima | - | "Quién vuelve y cada cuánto" · "Coco · cada 5 semanas ✓" · "Mora · no viene hace 3 meses" (rojo apagado) → "Aviso enviado ✓" (verde) · "No vinieron 12 · Avisos de este mes 12 ✓" |
+| **Q4** 39,3-43,5 | Campanita; inserto del chat (1,8 s) sobre fondo liso; Graciela en la puerta con Mora. Plano de Inés y Bruno, que levantan una mano a la vez | Graciela y Mora de vete-cohetes | Chat genérico: "Hola, Graciela. Extrañamos a Mora. Tiene 300 puntos esperándola." Rótulo verde 1,6 s: "Volvieron este mes: 6 → 7 de 12" / "7 × $ 950 = $ 6.650" |
 | **Q5** 43,5-48,1 | Coco huele el celular, Gerardo atrás. Medio de Inés, fijo, para las dos frases. Coco retira el hocico y mira a cámara (0,6 s) | - | Burbujas "Los puntos [quedan.]" y "El celular, [mañana.]", de a una |
 | **Cierre** 48,1-51,4 | Inés a cámara, plano medio, Coco sentado al lado | Recepción | "Comentá" / "SELLO" (recuadro verde) / "y te mando cómo funciona para tu veterinaria" · último 1,5 s: "Puntos en el celular y aviso al que deja de venir" / "scalerics.com" |
 
@@ -80,7 +80,7 @@ cada tilde. Q4 `campanita`, `notification`, `pop`. Q5 `bsb-olfateo`. Música `bg
 
 ## Portada
 Cuadro limpio de P1: Coco grande con la miga en el hocico, mirando para otro lado, y Gerardo al lado, en la mitad de arriba.
-`chica` "Tenía nueve sellos." · `grande` "¿Se la comió?" · `sello` "VETERINARIAS" · navy `#0b1220`, velo "11,18,32", acento y sello
+`chica` "¿Y la tarjeta?" · `grande` "Se la comió." · `sello` "VETERINARIAS" · navy `#0b1220`, velo "11,18,32", acento y sello
 `#5ce611`. No usar la tarjeta en la boca: quema P4.
 
 ## Riesgos

@@ -47,7 +47,7 @@ export const PERROS = {
   lola: { color: 0xa9adb3, claro: 0xf2f0ea, oscuro: 0x7c8087, orejaD: "parada", orejaI: "parada", escala: 0.8, collar: 0xc7655b, chapita: 0xefeee5, mancha: true },
   negro: { color: 0x3a3330, claro: 0x5a504a, oscuro: 0x241f1d, orejaD: "parada", orejaI: "caida", escala: 1.05, collar: 0x5ce611, chapita: 0xefeee5, mancha: false },
   pancho: { color: 0xe3c79a, claro: 0xf6ead3, oscuro: 0xc4a274, orejaD: "caida", orejaI: "caida", escala: 0.9, collar: 0x16243d, chapita: 0xefeee5, mancha: false },
-  mora: { color: 0x2a2624, claro: 0x4a4440, oscuro: 0x1a1716, orejaD: "caida", orejaI: "caida", escala: 0.5, collar: 0xc7655b, chapita: 0xefeee5, mancha: false, cachorro: true },
+  mora: { color: 0x2a2624, claro: 0x4a4440, oscuro: 0x1a1716, orejaD: "caida", orejaI: "caida", escala: 0.5, collar: 0xc7655b, chapita: 0xefeee5, mancha: false, cachorro: true, ojosClaros: true },
 };
 
 const G = {
@@ -114,7 +114,7 @@ export function crearPerro(cfg) {
   // ---- las patas: delanteras (hombro → pata, un cilindro y la pata crema); traseras (muslo + caña + pata) ----
   const patasD = [-1, 1].map((s) => {
     const caña = mesh(G.cil, M.pelo); esc.add(caña);
-    const media = mesh(G.cil, M.claro); esc.add(media);
+    const media = mesh(G.cil, c.peludo ? M.pelo : M.claro); esc.add(media);
     const pie = mesh(G.esf, M.claro, 0, 0, 0, 0.05, 0.035, 0.068); esc.add(pie);
     const deditos = [-1, 0, 1].map((k) => { const d = mesh(G.esfL, M.claro, 0, 0, 0, 0.02, 0.02, 0.022); esc.add(d); return [d, k]; });
     return { s, caña, media, pie, deditos };
@@ -143,8 +143,8 @@ export function crearPerro(cfg) {
   hoc.add(mesh(G.esfL, M.brillo, -0.012, 0.05, 0.138, 0.008, 0.005, 0.004));
   // la boca: la línea del medio y las dos curvas (una "w" chiquita)
   const bocaM = new THREE.MeshStandardMaterial({ color: 0x2a1414, roughness: 0.6 });
-  const lineaB = mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.035, 6), bocaM, 0, 0.003, 0.118); hoc.add(lineaB);
-  for (const s of [-1, 1]) { const a = mesh(new THREE.TorusGeometry(0.022, 0.0045, 6, 14, Math.PI * 0.75), bocaM, s * 0.021, -0.016, 0.106); a.rotation.set(-0.35, 0, s > 0 ? Math.PI * 1.08 : Math.PI * 1.17); hoc.add(a); }
+  const lineaB = mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.035, 6), bocaM, 0, 0.003, 0.118); hoc.add(lineaB); const curvasB = [];
+  for (const s of [-1, 1]) { const a = mesh(new THREE.TorusGeometry(0.022, 0.0045, 6, 14, Math.PI * 0.75), bocaM, s * 0.021, -0.016, 0.106); a.rotation.set(-0.35, 0, s > 0 ? Math.PI * 1.08 : Math.PI * 1.17); hoc.add(a); curvasB.push(a); }
   // la mandíbula (se abre con el jadeo) y la lengua rosa
   const mandi = new THREE.Group(); mandi.position.set(0, -0.03, 0.02); hoc.add(mandi);
   mandi.add(mesh(G.esf, M.claro, 0, -0.012, 0.035, 0.07, 0.03, 0.07));
@@ -153,9 +153,9 @@ export function crearPerro(cfg) {
   // los ojos: marrón oscuro, grandes, con brillo; los párpados achican la escala en y
   const ojos = [-1, 1].map((s) => {
     const g = new THREE.Group(); g.position.set(s * 0.064, 0.03, 0.122); hk.add(g);
-    if (c.peludo) {   // con blanco: el contorno oscuro, la esclerótica, y el iris con la pupila y los brillos, que se mueven
+    if (c.peludo || c.ojosClaros) {   // con blanco: el contorno oscuro, la esclerótica, y el iris con la pupila y los brillos, que se mueven
       g.position.set(s * 0.069, 0.026, 0.118); g.rotation.y = s * 0.2;
-      g.add(mesh(G.esf, M.borde, 0, 0, -0.003, 0.0485, 0.0515, 0.03)); g.add(mesh(G.esf, M.blanco, 0, 0, 0.004, 0.0425, 0.0455, 0.03));
+      g.add(mesh(G.esf, c.ojosClaros ? M.oscuro : M.borde, 0, 0, -0.003, 0.0485, 0.0515, 0.03)); g.add(mesh(G.esf, M.blanco, 0, 0, 0.004, 0.0425, 0.0455, 0.03));
       const iris = new THREE.Group(); g.add(iris);
       iris.add(mesh(G.esf, M.iris, 0, 0, 0.0145, 0.034, 0.0365, 0.0235)); iris.add(mesh(G.esf, M.nariz, 0, 0, 0.0215, 0.0225, 0.025, 0.0195));
       iris.add(mesh(G.esfL, M.brillo, -0.011, 0.0135, 0.0375, 0.0095, 0.0095, 0.005)); iris.add(mesh(G.esfL, M.brillo, 0.011, -0.012, 0.0365, 0.0045, 0.0045, 0.003));
@@ -324,7 +324,8 @@ export function crearPerro(cfg) {
     // (vete-cohetes) bostezo 0..1: la mandíbula baja del todo, la boca oscura grande, la lengua que se arquea (los ojos y la cabeza los pone la pose)
     if (p.bostezo > 0.01) { const b = p.bostezo; mandi.rotation.x = 0.5 * b; mandi.position.set(0, -0.03 - 0.052 * b, 0.02); bocaIn.visible = true; bocaIn.position.set(0, -0.02 - 0.042 * b, 0.055 + 0.012 * b); bocaIn.scale.set(0.05 + 0.002 * b, 0.016 + 0.045 * b, 0.05 + 0.008 * b); lengua.visible = b > 0.42; lengua.scale.set(0.036, 0.012, 0.055); lengua.position.set(0, 0.018, 0.06); }
     else { const q = 1 - cl(p.jadeo / 0.2); mandi.position.set(0, -0.03 - 0.006 * q, 0.02 - 0.014 * q); /* con la boca cerrada la mandíbula no tapa la sonrisa */ bocaIn.position.set(0, 0.012, 0.05); bocaIn.scale.set(0.05, 0.016, 0.05); }
-    if (p.muerde > 0) { mandi.rotation.x = 0.2 * p.muerde; mandi.position.set(0, -0.03 - 0.012 * p.muerde, 0.012); }   // (vete-se-la-comio) algo entre los dientes
+    for (const a of curvasB) a.visible = !p.sinCurvas;   // de perfil y pegado a algo, la curva de la boca asomaba como una astilla
+    if (p.muerde > 0) { const b = p.muerde; mandi.rotation.x = 0.34 * b; mandi.position.set(0, -0.03 - 0.055 * b, 0.02 - 0.06 * b); bocaIn.visible = true; bocaIn.position.set(0, -0.045, 0.045); bocaIn.scale.set(0.062, 0.036, 0.05); }   // (vete-se-la-comio) algo entre los dientes
     return p;
   }
   poner({});
