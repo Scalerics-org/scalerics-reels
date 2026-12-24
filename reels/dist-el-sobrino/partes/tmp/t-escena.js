@@ -2,23 +2,23 @@
 const ROJO = "#e7a59d", VERDE = "#5ce611";
 const GL = {
   r2: crearGlobo(["¿Eso es un", "[error?]"], 68), n3: crearGlobo(["El [siete.]"], 84),
-  f6: crearGlobo(["¿Tocaron", "la celda", "[amarilla?]"], 62), f8: crearGlobo(["No me [acuerdo.]"], 88), f9: crearGlobo(["Pero no la [toquen.]"], 80), r11: crearGlobo(["[Avanzamos.]"], 104),
+  f6: crearGlobo(["¿Tocaron", "la celda", "[amarilla?]"], 54), f8: crearGlobo(["No me [acuerdo.]"], 88), f9: crearGlobo(["Pero no la [toquen.]"], 80), r11: crearGlobo(["[Avanzamos.]"], 104),
   r14: crearGlobo(["¿Se puede", "[tocar?]"], 68), n15: crearGlobo(["[Todo.]"], 88), r16: crearGlobo(["No [explotó.]"], 100), n17: crearGlobo(["¿Y esto", "[qué hace?]"], 92), r18: crearGlobo(["Lo dice [ahí.]"], 92),
   n19: crearGlobo(["¿Y a quién", "[llamamos?]"], 88), r19: crearGlobo(["A [nadie.]"], 104), r20: crearGlobo(["Uh. [Rafa.]"], 108), f23: crearGlobo(["¿Quién [habla?]"], 96),
 };
 {
   const par = (k, L, px, v) => { const [a, g] = globo2(L, px, v); GL[k] = g; GL[k + "a"] = a; };
-  par("n1", ["Jefe, la planilla dice:", "[llamar a Rafa.]"], 56, [1]);
-  par("f4", ["¡Tío!", "¡Te", "[acordaste!]"], 58, [1, 2]);
+  par("n1", ["Jefe, la planilla dice:", "[llamar a Rafa.]"], 50, [1]);
+  par("f4", ["¡Tío!", "¡Te", "[acordaste!]"], 52, [1, 2]);
   par("r5", ["Sí.", "[Error siete.]"], 76, [1]);
   par("r7", ["Nadie la toca.", "¿Qué [hace?]"], 72, [1]);
   par("n10", ["La reinicié.", "[Error ocho.]"], 64, [1]);
   par("n13", ["Jefe, ¿facturo", "lo de [Héctor?]"], 62, []);
-  par("f21", ["Tío.", "¿Qué", "[error] es?"], 62, [1, 2]);
+  par("f21", ["Tío.", "¿Qué", "[error] es?"], 54, [1, 2]);
   par("r22", ["Ninguno.", "[Feliz cumpleaños.]"], 70, [1]);
 }
 const ROTU = {
-  rafa: crearRotulo([["Rafa armó", null, 58], ["la planilla", null, 58], ["en 2018", VERDE, 76]], 56),
+  rafa: crearRotulo([["Rafa armó", null, 52], ["la planilla", null, 52], ["en 2018", VERDE, 66]], 50),
   frenados: crearRotulo([["26 pedidos frenados", null, 78], ["$ 780.000", ROJO, 150]], 70),
   otro: crearRotulo([["3 le compraron a otro", null, 78], ["$ 90.000", ROJO, 150]], 70),
   todos: crearRotulo([["Todos adentro, a la vez", VERDE, 76]], 70),
@@ -27,13 +27,13 @@ const ROTU = {
 // ================= LOS ENCUADRES [px, py, pz, mx, my, mz, fov] =================
 const CAM_R = [RX + 0.03, 1.55, 1.45, RX + 0.03, 1.29, -1.5, 28.5];      // Rafa en la mitad de arriba
 const CAM_B = [0.3, 1.52, 1.35, 0.42, 1.335, -1.6, 36];                 // Rubén y Nico en la de abajo
-const D2 = (z, fov = 50, mx = 0.43, my = 1.4) => [0.42, 1.5, z - 0.45, mx, my, -1.6, fov];       // el plano a dos
+const D2 = (z, fov = 52, mx = 0.42, my = 1.42) => [0.42, 1.5, z - 0.45, mx, my, -1.6, fov];       // el plano a dos
 const PLANOS = [
   ["P1", 0, null],
   ["P2", T.p2, null],
   ["P2i", T.p2i, null],
   ["P2c", T.p2c, null],
-  ["P2r", T.p2r, [[T.p2r, RX + 0.02, 1.5, 1.2, RX + 0.02, 1.44, -1.4, 48], [T.f9 - 0.12, RX + 0.02, 1.5, 1.14, RX + 0.02, 1.44, -1.4, 48], [T.f9 + 0.22, RX + 0.13, 1.46, 0.5, RX + 0.17, 1.44, -1.5, 42], [T.p3, RX + 0.13, 1.46, 0.42, RX + 0.17, 1.44, -1.5, 42]]],
+  ["P2r", T.p2r, [[T.p2r, RX + 0.02, 1.5, 1.2, RX + 0.02, 1.44, -1.4, 48], [T.f9 - 0.24, RX + 0.02, 1.5, 1.14, RX + 0.02, 1.44, -1.4, 48], [T.f9 + 0.04, RX + 0.13, 1.46, 0.5, RX + 0.17, 1.44, -1.5, 42], [T.p3, RX + 0.13, 1.46, 0.42, RX + 0.17, 1.44, -1.5, 42]]],
   ["P3", T.p3, [[T.p3, 0.8, 1.55, -3.75, 0.9, 1.33, -8.6, 51], [T.p3s, 1.15, 1.5, -4.0, 1.08, 1.33, -8.6, 51]]],
   ["P3s", T.p3s, null],
   ["P3r", T.p3r, [[T.p3r, -0.05, 1.46, 0.35, 0.08, 1.36, -1.7, 42], [P1, -0.02, 1.45, 0.12, 0.08, 1.37, -1.7, 42]]],
@@ -46,11 +46,11 @@ const PLANOS = [
   ["Q3i", T.q3i, null],
   ["Q3b", T.q3b, [[T.q3b, ...D2(1.92)], [T.q3c, ...D2(1.82)]]],
   ["Q3c", T.q3c, [[T.q3c, CALE.x + 0.08, CALE.y - 0.02, PARED + 1.32, CALE.x, CALE.y, PARED, 42], [T.q3r, CALE.x + 0.05, CALE.y - 0.01, PARED + 1.2, CALE.x, CALE.y, PARED, 42]]],
-  ["Q3r", T.q3r, [[T.q3r, 0.14, 1.46, 0.28, 0.05, 1.36, -1.7, 42], [T.q4, 0.13, 1.46, 0.1, 0.05, 1.37, -1.7, 42]]],
+  ["Q3r", T.q3r, [[T.q3r, 0.14, 1.46, 0.28, 0.02, 1.36, -1.7, 42], [T.q4, 0.13, 1.46, 0.1, 0.02, 1.37, -1.7, 42]]],
   ["Q4", T.q4, null],
   ["Q4p", T.q4p, [[T.q4p, RX + 0.02, 1.5, 1.16, RX + 0.02, 1.44, -1.4, 48], [T.q4c, RX + 0.02, 1.5, 1.09, RX + 0.02, 1.44, -1.4, 48]]],
   ["Q4c", T.q4c, [[T.q4c, ...D2(1.9)], [T.c, ...D2(1.82)]]],
-  ["C", T.c, [[T.c, 0.02, 1.52, 0.75, -0.07, 1.02, -1.7, 48], [DUR, 0.02, 1.52, 0.68, -0.07, 1.03, -1.7, 47]]],
+  ["C", T.c, [[T.c, 0.02, 1.52, 0.75, -0.07, 0.98, -1.7, 48], [DUR, 0.02, 1.52, 0.68, -0.07, 0.99, -1.7, 47]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
 const LUGAR = { P2r: "casa", Q4p: "casa", P3: "dep" };     // el resto, la oficina
@@ -75,7 +75,7 @@ function poseRuben(t, pa) {
   if (pa === "P1") estados(pr, t, [[T.r2 - 0.12, DUDA], [T.n3 + 0.12, A_NICO, 0.24], [T.n3 + 0.5, { ojos: { x: 0.3, y: 0, abiertos: 0.7, feliz: 0 }, cejas: { alto: 0.1, ang: 0, asim: 0.9 } }]]);
   else if (pa === "P2" || pa === "P2c") { Object.assign(pr, structuredClone(AL_CEL)); estados(pr, t, [[T.f4 + 0.3, { cejas: { alto: 0.55, ang: 0.1 } }], [fin("f4") + 0.05, { ...A_NICO, ...CULPA }, 0.2], [T.r5 - 0.08, { ...AL_CEL, ...CULPA }, 0.2], [T.r5 + CORTE.r5, { ...SERIO }, 0.2], [T.f6 + 0.35, DUDA], [T.r7 - 0.06, { cejas: { alto: -0.05, ang: -0.2, asim: 0 }, boca: { sonrisa: -0.2 } }, 0.14], [T.r7 + CORTE.r7, { cejas: { alto: 0.6, ang: 0.1, asim: 0.5 }, cabeza: { giro: 0.05, asiente: 0.02, ladea: 0.09 } }]]); }
   else if (pa === "P3s") { cara(pr, CANSADO); Object.assign(pr, structuredClone(PANT_R)); pr.ojos.abiertos = 0.8; estados(pr, t, [[T.vuelve + 0.12, { cejas: { alto: 0.75, ang: 0.1 }, ojos: { abiertos: 1 }, boca: { sonrisa: -0.1 } }, 0.12]]); }
-  else if (pa === "P3r") { Object.assign(pr, { cabeza: { giro: -0.3, asiente: 0.03, ladea: 0.02 }, ojos: { x: -0.4, y: 0, abiertos: 0.72, feliz: 0, tension: 0.2, guiño: 0 }, cejas: { alto: 0.15, ang: 0.1, asim: 0.3 }, boca: { sonrisa: -0.1, abierta: 0, ancho: 0.95 } }); const as = Math.sin(cl((t - T.p3r - 0.78) / 0.28) * Math.PI * 1) * 0.11 + Math.sin(cl((t - fin("r11") - 0.02) / 0.3) * Math.PI) * 0.08; estados(pr, t, [[T.p3r + 0.7, { cabeza: { giro: -0.12, asiente: 0.03, ladea: 0.03 }, ojos: { x: -0.1, y: 0, abiertos: 0.8 }, boca: { sonrisa: 0.12 } }, 0.24]]); pr.cabeza.asiente += as; pr._mate = eio(sg(t, T.p3r + 0.04, T.p3r + 0.28)) * (1 - eio(sg(t, T.p3r + 0.68, T.p3r + 0.92))); if (pr._mate > 0.8) pr.boca = { sonrisa: 0, abierta: 0.0, ancho: 0.6 }; }
+  else if (pa === "P3r") { Object.assign(pr, { cabeza: { giro: -0.3, asiente: 0.03, ladea: 0.02 }, ojos: { x: -0.4, y: 0, abiertos: 0.72, feliz: 0, tension: 0.2, guiño: 0 }, cejas: { alto: 0.15, ang: 0.1, asim: 0.3 }, boca: { sonrisa: -0.1, abierta: 0, ancho: 0.95 } }); const as = Math.sin(cl((t - T.p3r - 0.86) / 0.28) * Math.PI * 1) * 0.11 + Math.sin(cl((t - fin("r11") - 0.02) / 0.3) * Math.PI) * 0.08; estados(pr, t, [[T.p3r + 0.78, { cabeza: { giro: -0.12, asiente: 0.03, ladea: 0.03 }, ojos: { x: -0.1, y: 0, abiertos: 0.8 }, boca: { sonrisa: 0.12 } }, 0.24]]); pr.cabeza.asiente += as; pr._mate = eio(sg(t, T.p3r - 0.1, T.p3r + 0.2)) * (1 - eio(sg(t, T.p3r + 0.76, T.p3r + 0.98))); if (pr._mate > 0.8) pr.boca = { sonrisa: 0, abierta: 0.0, ancho: 0.6 }; }
   else if (pa === "Q1") { RETIRO = eio(sg(t, T.r14 - 0.1, T.r14 + 0.35)); estados(pr, t, [[T.r14 - 0.12, { cejas: { alto: 0.7, ang: 0.45, asim: 0 }, ojos: { x: -0.4, y: 0, abiertos: 1 }, boca: { sonrisa: -0.3, ancho: 0.8 }, inclina: -0.06 }, 0.3], [T.n15 + 0.05, { cabeza: { giro: 0.3, asiente: 0, ladea: 0.04 }, ojos: { x: 0.45, y: 0.2 } }, 0.2]]); }
   else if (pa === "Q1r") { RETIRO = 1; const u = eio(sg(t, T.q1r + 0.12, T.q1r + 0.3)); Object.assign(pr, { inclina: lerp(-0.08, 0.0, u), cabeza: { giro: lerp(0.42, -0.16, u), asiente: lerp(0.06, 0.02, u), ladea: lerp(0.14, 0.04, u) }, ojos: { x: lerp(-0.8, -0.35, u), y: 0, abiertos: lerp(0.62, 1, u), feliz: 0, tension: 0, guiño: 1 - u }, cejas: { alto: lerp(0.0, 0.75, u), ang: 0.2, asim: 0 }, boca: { sonrisa: lerp(-0.45, 0.2, u), abierta: 0, ancho: 0.9 } }); estados(pr, t, [[fin("r16") - 0.1, { boca: { sonrisa: 0.5, ancho: 1 } }]]); }
   else if (pa === "Q3") { Object.assign(pr, structuredClone(CONTENTO)); estados(pr, t, [[T.n17 + 0.5, A_NICO, 0.26], [T.n17 + 0.85, { cejas: { alto: 0.45, asim: 0.4 } }]]); }

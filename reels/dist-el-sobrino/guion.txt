@@ -1,51 +1,51 @@
-[lo que dice y muestra el reel (borrador del guionista, 24-12; segundos ESTIMADOS) · sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en burbujas y en el monitor ("ERROR 7 · Llamar a Rafa", la celda amarilla "NO TOCAR", el 7 que pasa a 8); la solución va en la interfaz recreada (la factura de Súper Héctor, el panel con tres personas trabajando a la vez, la pantalla de ayuda con el equipo y la copia de respaldo) · voces por archivo en partes/*.txt (voz y tono en la tabla de plan.md) · total 50,2 s · parte 1 0-21,2 · cartel 21,2-23,3 · parte 2 23,3-47,0 · cierre 47,0-50,2 · parte 2 + cierre 54 %]
+[lo que dice y muestra el reel (tiempos reales del render r1, 24-12) · sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en burbujas y en el monitor ("ERROR 7 · Llamar a Rafa", la celda amarilla "NO TOCAR", el 7 que pasa a 8); la solución va en la interfaz recreada (la factura de Súper Héctor, el panel con tres personas a la vez, la regla del flete explicada) · voces por archivo en partes/*.txt · total 52,8 s · parte 1 0-21,9 · cartel 21,9-24,1 · parte 2 24,1-49,4 · cierre 49,4-52,8 · parte 2 + cierre 54,4 %]
 [parte 1 · el problema · Distribuidora Rubén, un lunes de mañana]
-[0-5,0 · P1 · cuadro 0: pantalla partida, "DISTRIBUIDORAS" gigante sobre la costura (hasta 1,5 s) y el chip "Lunes, 9:00." · arriba el monitor a todo el ancho: la planilla gris y, encima, el cartel "ERROR 7" / "Llamar a Rafa" / [Aceptar] · abajo Rubén sentado con el mate y Nico de pie al lado, los dos mirando la pantalla · Nico ya está hablando]
+[0,0-4,3 · cuadro 0: pantalla partida, "DISTRIBUIDORAS" sobre la costura (hasta 1,35 s) y el chip "Lunes, 9:00." · arriba el monitor: la planilla gris y el cartel "ERROR 7" / "Llamar a Rafa" / [Aceptar] · abajo Rubén sentado con el mate y Nico de pie, mirando la pantalla]
 NICO: Jefe, la planilla dice: llamar a Rafa.
 RUBEN: ¿Eso es un error?
 NICO: El siete.
-[5,0-16,0 · P2 · suena el tono · la mitad de arriba cambia: Rafa, el sobrino, en su mesa, con gorro de cumpleaños y una torta chica con la vela "27"; el celular, sobre la mesa, en altavoz · chip "Barcelona, 13:00." · rótulo "Rafa armó la planilla en 2018" · abajo siguen Rubén y Nico, con el celular en el atril]
+[4,3-9,5 · suena el tono · arriba, Rafa en su casa, con gorro de cumpleaños y una torta con la vela "27"; el celular, "Tío Rubén", en la mesa · chip "Barcelona, 13:00." · rótulo "Rafa armó la planilla en 2018" · abajo, Rubén y Nico con el celular en el atril]
 RAFA (por teléfono): ¡Tío! ¡Te acordaste!
 [pausa de 0,4 s · Rubén mira a Nico; Nico mira para otro lado]
 RUBEN: Sí. Error siete.
-[a Rafa se le baja la sonrisa y se pone serio, de técnico]
 RAFA (por teléfono): ¿Tocaron la celda amarilla?
-[inserto ≥ 70 % del monitor: la planilla toda gris y una sola celda amarilla, "NO TOCAR" · Nico levanta las dos manos, vacías]
+[9,5-10,6 · inserto del monitor: la planilla gris y una sola celda amarilla, "NO TOCAR"]
+[10,6-12,3 · otra vez la partida; Nico levanta las dos manos abiertas]
 RUBEN: Nadie la toca. ¿Qué hace?
-[pausa de 0,8 s · la música se corta seca · Rafa mira al techo, piensa]
+[12,3-15,6 · Rafa a pantalla completa · pausa de 0,86 s, sin música: mira al techo]
 RAFA (por teléfono): No me acuerdo.
-[pausa corta · muy serio]
 RAFA (por teléfono): Pero no la toquen.
-[16,0-21,2 · P3 · chip "16:20." · el depósito: los pallets armados, quietos, con el cartel "SIN FACTURAR" (1,8 s) · rótulo rojo apagado en dos tiempos: "26 pedidos frenados: $ 780.000" / "3 le compraron a otro: $ 90.000"]
-[vuelta a la oficina · pantalla partida: arriba el monitor, el cartel se va, la pantalla parpadea y vuelve: "ERROR 8" / "Llamar a Rafa"]
+[15,6-17,5 · chip "16:20." · el depósito: los pallets armados con el cartel "SIN FACTURAR" · rótulo en dos tiempos: "26 pedidos frenados $ 780.000" / "3 le compraron a otro $ 90.000"]
+[17,5-19,5 · la partida: "Abriendo" y vuelve el cartel: "ERROR 8" / "Llamar a Rafa"]
 NICO: La reinicié. Error ocho.
-[pausa de 0,4 s · Rubén mira la pantalla, toma mate, asiente]
+[19,5-21,9 · Rubén mira la pantalla, toma mate, asiente]
 RUBEN: Avanzamos.
-[stinger]
+[cartel verde de dibujito: "Un sistema" / "más tarde…"]
 NARRADOR: Un sistema más tarde.
-[cartel · 21,2-23,3 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un sistema" / "más tarde…" (nunca "Scalerics") · audio reusado de reels/ya-lo-cargo/assets/voice/narrador.wav]
 [parte 2 · la solución · el mismo lunes]
-[23,3-30,7 · Q1 · callback · chip "Lunes, 9:00." · la pantalla partida del cuadro 0 · arriba, el sistema: "Pedido 0418 · Súper Héctor" y el botón [Facturar] en amarillo apagado, el mismo color de la celda]
+[24,1-27,4 · chip "Lunes, 9:00." · la partida del cuadro 0 · arriba, el sistema: "Pedido 0418 · Súper Héctor", tres renglones, "Total $ 41.700" y el botón [Facturar] en el amarillo de la celda]
 NICO: Jefe, ¿facturo lo de Héctor?
-[Rubén mira el botón amarillo y aleja la silla]
+[Rubén aleja la silla]
 RUBEN: ¿Se puede tocar?
 NICO: Todo.
-[inserto ≥ 70 % (2,4 s): "Fideos 12 · $ 14.400" · "Arroz 12 · $ 13.800" · "Aceite 10 · $ 13.500" · "Total $ 41.700" · el cursor duda, se acerca de a poco y toca · el botón pasa a verde: "Facturado ✓"]
-[Rubén, con la cara de costado y un ojo cerrado, lo abre]
+[27,4-29,8 · inserto: "Fideos 12 · $ 14.400" · "Arroz 12 · $ 13.800" · "Aceite 10 · $ 13.500" · "Total $ 41.700" · "Flete sin cargo" · el cursor duda y toca · "Facturado ✓"]
+[29,8-31,1 · Rubén, de costado y con un ojo cerrado, lo abre]
 RUBEN: No explotó.
-[30,7-33,7 · Q2 · sin voz · inserto ≥ 75 %: "Lunes · 26 pedidos" con tres personas a la vez: "Nico · celular → tomó el 0426" · "Darío · depósito → armó el 0419" · "Rubén · oficina → facturó el 0418" · contador 0 → 26 y "$ 780.000 facturados ✓" · rótulo verde "Todos adentro, a la vez"]
-[33,7-40,6 · Q3 · plano a dos en la oficina]
-NICO: ¿Y si da error?
-[inserto ≥ 70 % (2,2 s): pantalla "Ayuda" · tres avatares y "Un equipo de soporte" · "Agregar lista Interior → Recibido ✓" · "Última copia de respaldo: hoy, 8:00 ✓"]
-RUBEN: Atiende un equipo.
-NICO: ¿Y Rafa?
-[pausa de 0,4 s · Rubén gira la cabeza hacia el calendario de pared · inserto (0,9 s): el día de hoy en un círculo verde, "CUMPLE RAFA"]
+[31,1-34,0 · sin voz · "Lunes · 26 pedidos": "Nico · celular: tomó el 0426" · "Darío · depósito: armó el 0419" · "Rubén · oficina: facturó el 0418" · contador 0 → 26 y "$ 780.000 facturados ✓" · rótulo "Todos adentro, a la vez"]
+[34,0-35,3 · plano a dos en la oficina]
+NICO: ¿Y esto qué hace?
+[35,3-37,5 · inserto: "Flete sin cargo" en amarillo, abierto: "Desde $ 30.000" · "Pedido 0418: $ 41.700 ✓" · "Lo cambió Rubén, hoy 8:40" · rótulo "Cada regla, explicada"]
+RUBEN: Lo dice ahí.
+[37,5-39,9 · plano a dos]
+NICO: ¿Y a quién llamamos?
+RUBEN: A nadie.
+[pausa de 0,4 s · Rubén mira el calendario de pared · 39,9-40,8, inserto: el día en un círculo verde, "CUMPLE RAFA"]
 RUBEN: Uh. Rafa.
-[40,6-47,0 · Q4 · la pantalla partida de P2: arriba Rafa, el mismo gorro, la misma torta, el celular en la mesa con "Tío Rubén · llamando" · atiende resignado]
+[42,4-47,0 · la partida con Rafa, el mismo gorro y la misma torta]
 RAFA (por teléfono): Tío. ¿Qué error es?
 RUBEN: Ninguno. Feliz cumpleaños.
-[pausa de 0,9 s · sin música · Rafa mira el celular ("Tío Rubén"), mira a cámara, vuelve a mirar el celular]
+[47,0-48,8 · Rafa a pantalla completa · pausa de 1 s, sin música: mira el celular ("Tío Rubén"), a cámara, otra vez el celular]
 RAFA (por teléfono): ¿Quién habla?
-[aire de 0,6 s · Rubén y Nico se miran]
-[cierre · 47,0-50,2 · Rubén a cámara en la oficina, el monitor con el sistema atrás · tarjeta "Comentá" / "RAFA" (en el recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último 1,5 s, abajo: "Tu sistema, con respaldo y un equipo atrás" / "scalerics.com" en verde]
+[48,8-49,4 · Rubén y Nico se miran]
+[cierre · 49,4-52,8 · Rubén a cámara, el monitor con el panel atrás · tarjeta "Comentá" / "RAFA" / "y te mando cómo funciona para tu distribuidora" · los últimos 1,6 s: "Un sistema que entienden todos" / "scalerics.com"]
 RUBEN: Comentá RAFA y te mando cómo funciona para tu distribuidora.

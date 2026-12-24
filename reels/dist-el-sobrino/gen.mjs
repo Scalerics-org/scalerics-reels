@@ -29,13 +29,13 @@ const corte = (k, i = 0) => { const L = silencios(k); return L.length > i ? r2(L
 const CORTE = { n1: corte("n1", 1), f4: corte("f4"), r5: corte("r5"), r7: corte("r7"), n10: corte("n10"), n13: corte("n13"), f21: corte("f21"), r22: corte("r22") };
 // ---- parte 1 · lunes, 9:00 ----
 // P1 · cuadro 0: pantalla partida (el monitor con "ERROR 7" / Rubén y Nico) 01 · 02 · 03
-T.n1 = 0.0; T.rubro = 1.5; T.r2 = r2(fin("n1") + 0.12); T.n3 = r2(fin("r2") + 0.14);
+T.n1 = 0.0; T.rubro = 1.35; T.r2 = r2(fin("n1") + 0.12); T.n3 = r2(fin("r2") + 0.14);
 // P2 · suena el tono; arriba entra Rafa · 04 · pausa 0,4 · 05 (P2b) · 06 · P2i la celda amarilla · P2c 07 · P2r la pausa (≥ 0,8, sin música), 08 · 09
 T.p2 = r2(fin("n3") + 0.18); T.tono = r2(T.p2 - 0.12); T.f4 = r2(T.p2 + 0.5); T.rotRafa = r2(fin("f4") + 0.04); T.r5 = r2(fin("f4") + 0.4); T.f6 = r2(fin("r5") + 0.16);
 T.p2i = r2(T.f6 + 0.62); T.p2c = r2(T.p2i + 1.06); T.r7 = r2(T.p2c + 0.06); T.p2r = r2(fin("r7") + 0.1); T.f8 = r2(fin("r7") + 0.86); T.f9 = r2(fin("f8") + 0.26);
 // P3 · 16:20: el depósito · P3s partida: se reinicia, "ERROR 8" · P3r "Avanzamos."
 T.p3 = r2(fin("f9") + 0.16); T.rot1 = r2(T.p3 + 0.12); T.rot2 = r2(T.p3 + 1.0); T.p3s = r2(T.p3 + 1.86); T.n10 = r2(T.p3s + 0.12); T.vuelve = r2(T.n10 + CORTE.n10 - 0.24);
-T.p3r = r2(Math.max(fin("n10") + 0.12, T.vuelve + 0.82)); T.r11 = r2(T.p3r + 1.06); T.stinger = r2(fin("r11") + 0.02);
+T.p3r = r2(Math.max(fin("n10") + 0.12, T.vuelve + 0.82)); T.r11 = r2(T.p3r + 1.12); T.stinger = r2(fin("r11") + 0.02);
 const P1 = r2(fin("r11") + 0.5);
 const NAR0 = 0.04;
 const MAS_NAR = 0.98;   // arranque de "más tarde" en nar.wav (medido en la envolvente)
@@ -44,7 +44,7 @@ const P2 = r2(P1 + NAR0 + LEN.nar + 0.12);
 // Q1 · el encuadre del cuadro 0: 13 · 14 · 15 · Q1i la factura: el cursor duda y toca · Q1r "No explotó."
 T.q1 = P2; T.n13 = r2(P2 + 0.14); T.r14 = r2(fin("n13") + 0.2); T.n15 = r2(fin("r14") + 0.12); T.q1i = r2(fin("n15") + 0.08); T.clic = r2(T.q1i + 1.5); T.q1r = r2(T.q1i + 2.42); T.r16 = r2(T.q1r + 0.32);
 // Q2 · el panel: tres personas a la vez, el contador 0 → 26
-T.q2 = r2(fin("r16") + 0.16); T.reng = [0.12, 0.55, 0.98].map((d) => r2(T.q2 + d)); T.n26 = r2(T.q2 + 1.5); T.rotTodos = r2(T.q2 + 0.5);
+T.q2 = r2(fin("r16") + 0.16); T.reng = [-0.12, 0.42, 0.9].map((d) => r2(T.q2 + d)); T.n26 = r2(T.q2 + 1.5); T.rotTodos = r2(T.q2 + 0.5);
 // Q3 · 17 · Q3i la regla del flete con 18 encima · Q3b 19 · 19b · pausa 0,4 · Q3c el calendario · Q3r "Uh. Rafa."
 T.q3 = r2(T.q2 + 2.9); T.n17 = r2(T.q3 + 0.1); T.q3i = r2(fin("n17") + 0.06); T.r18 = r2(T.q3i + 0.42); T.rotRegla = r2(T.q3i + 0.3); T.q3b = r2(T.q3i + 2.2); T.n19 = r2(T.q3b + 0.04); T.r19 = r2(fin("n19") + 0.12); T.q3c = r2(fin("r19") + 0.4); T.q3r = r2(T.q3c + 0.9); T.r20 = r2(T.q3r + 0.08);
 // Q4 · la partida de P2: 21 · 22 · Q4p la pausa (≥ 0,9, sin música), 23 · Q4c se miran
@@ -152,7 +152,7 @@ for (const [id, ini0, fin0, txt, dia, top, px = 62] of CHIPS) {
     P .fondo { position: absolute; inset: -200px; background: ${G}; }
     P svg.manchas { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; }
     P .texto { position: absolute; left: 0; right: 0; top: 700px; text-align: center; transform: rotate(-4deg); }
-    P .linea { display: block; font: 900 158px/1.12 "Lexend", sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
+    P .linea { display: block; font: 900 146px/1.12 "Lexend", sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
     P .linea.b { margin-top: 10px; } P .linea.c { margin-top: 26px; }
     P .l { display: inline-block; position: relative; color: ${CR}; -webkit-text-stroke: 16px ${NAVY}; paint-order: stroke fill; text-shadow: 0 16px 0 ${NAVY}, 10px 16px 0 ${NAVY}; }
     P .esp { display: inline-block; width: 0.32em; }`,

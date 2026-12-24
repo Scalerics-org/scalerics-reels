@@ -4,18 +4,18 @@ const TIP = (() => { mate.position.set(0, 0, 0); mate.rotation.set(0, 0, 0); mat
 function rubenMate(pr, u = 0) {
   ruben.poner(pr); ruben.raiz.updateMatrixWorld(true); mate.visible = true; const g = pr.giro;
   mate.rotation.set(0, g + Math.PI / 2, 0.0); mate.position.set(0, 0, 0); mate.updateMatrixWorld(true);
-  const boca = ruben.cabeza.localToWorld(V3(-0.012, 0.16, 0.3)), arr = boca.clone().sub(mate.localToWorld(TIP.clone())), aba = ruben.raiz.localToWorld(V3(-0.24, 0.98, 0.46)); aba.y = 0.875;
+  const boca = ruben.cabeza.localToWorld(V3(-0.012, 0.182, 0.296)), arr = boca.clone().sub(mate.localToWorld(TIP.clone())), aba = ruben.raiz.localToWorld(V3(-0.24, 0.98, 0.46)); aba.y = 0.875;
   mate.position.copy(aba).lerp(arr, u); mate.updateMatrixWorld(true);
   const y = V3(0.75, 0.05, 0.35).applyAxisAngle(V3(0, 1, 0), g).normalize(), eje = mate.position.clone().add(V3(0, 0.074, 0)), Z = new THREE.Vector3().crossVectors(V3(0, 1, 0), y).normalize();
   const w = eje.clone().addScaledVector(y, -0.1).addScaledVector(Z, -(0.022 + 0.066)); pr.manoD = aCuerpo(ruben, w); pr.codoD = [-1, -0.7, 0]; ruben.poner(pr); agarrar(MG.mate, ruben, 1, V3(0, 1, 0), y, 0.066);
 }
 function ponerOficina(t, pa, nicoSi = true) {
-  const parte2 = t >= P2; ruben.raiz.visible = true; const pr = poseRuben(t, pa); sillaR.position.z = RUB.z - 0.2 * RETIRO; rubenMate(pr, pr._mate || 0);
+  const parte2 = t >= P2; ruben.raiz.visible = true; const pr = poseRuben(t, pa); sillaR.position.z = RUB.z - 0.2 * RETIRO; rubenMate(pr, pr._mate || 0); if (pa === "C") { mate.visible = MG.mate.visible = false; ruben.brazos[1].mano.visible = true; pr.manoD = [-0.24, 0.3, 0.4]; ruben.poner(pr); }
   termo.visible = true; termo.position.set(-0.62, DESK.y, -1.12); termo.rotation.set(0, 0.6, 0); mateM.visible = false;
   if (["P2", "P2c", "Q4", "Q4c"].includes(pa)) { ATRIL.visible = celR.visible = true; ATRIL.position.set(0.5, DESK.y, -0.86); ATRIL.rotation.y = -0.05; ATRIL.scale.setScalar(1.3); celR.scale.setScalar(1.6); celR.position.set(0.5, DESK.y + 0.196, -0.845); celR.rotation.set(-0.22, -0.05, 0); }
   if (nicoSi) {
     nico.raiz.visible = true; const pn = poseNico(t, pa); nico.poner(pn);
-    if (pn._arriba) { const u = pn._arriba; pn.manoI = [lerp(0.29, 0.36, u), lerp(-0.06, 0.4, u), lerp(0.04, 0.26, u)]; pn.manoD = [-pn.manoI[0], pn.manoI[1], pn.manoI[2]]; pn.codoI = [1, -0.9, -0.2]; pn.codoD = [-1, -0.9, -0.2]; nico.poner(pn); const z = V3(0, 0, 1); ponerMano(MG.nI, nico, 0, V3(0.18, 1, 0.05), z, 0.92); ponerMano(MG.nD, nico, 1, V3(-0.18, 1, 0.05), z, 0.92); }
+    if (pn._arriba) { const u = pn._arriba; pn.manoI = [lerp(0.29, 0.33, u), lerp(-0.06, 0.4, u), lerp(0.04, 0.26, u)]; pn.manoD = [-pn.manoI[0], pn.manoI[1], pn.manoI[2]]; pn.codoI = [1, -0.9, -0.2]; pn.codoD = [-1, -0.9, -0.2]; nico.poner(pn); const z = V3(0, 0, 1); ponerMano(MG.nI, nico, 0, V3(0.18, 1, 0.05), z, 0.92); ponerMano(MG.nD, nico, 1, V3(-0.18, 1, 0.05), z, 0.92); }
   }
 }
 function ponerCasa(t, pa) {
@@ -35,7 +35,7 @@ function renderAt(tIn) {
   for (const o of SUELTOS) o.visible = false;
   for (const p of TODOS) { p.raiz.visible = false; for (const b of p.brazos) b.mano.visible = true; }
   dibujarR(t); dibujarT(t); dibujarMon(t, pa); CHAPAD.visible = false; calendario.visible = pa !== "C";
-  if (pa === "C") { monitor.position.set(-0.6, 1.13, -2.0); monitor.rotation.y = 0.22; monitor.scale.setScalar(0.64); } else { monitor.position.set(MON.x, DESK.y, MON.z); monitor.rotation.y = MON.ry; monitor.scale.setScalar(1); }
+  if (pa === "C") { monitor.position.set(-0.475, 1.18, -2.0); monitor.rotation.y = 0.14; monitor.scale.setScalar(0.5); } else { monitor.position.set(MON.x, DESK.y, MON.z); monitor.rotation.y = MON.ry; monitor.scale.setScalar(1); }
   { const m = parte2 ? 0 : t >= T.p3 ? 20 : 0, h = !parte2 && t >= T.p3 ? 16 : 9; agujaM.rotation.z = -(m / 60) * Math.PI * 2; agujaH.rotation.z = -((h + m / 60) / 12) * Math.PI * 2; }
   const inserto = ["P2i", "Q1i", "Q2", "Q3i", "Q3c"].includes(pa);
   if (lugar === "ofi" && !inserto && !sp) ponerOficina(t, pa, !["P3r", "Q1r", "Q3r", "C"].includes(pa));
@@ -44,7 +44,7 @@ function renderAt(tIn) {
   // ---- cámara ----
   ponerCam(cp, t);
   const ins = (llena, dy = 0, extra = 0) => camPantalla(monitor, monitor.userData.centro, V3(0, 0, 1), MON.H, llena, 36, t, extra, dy);
-  if (pa === "P2i") ins(lerp(0.6, 0.64, eo(sg(t, T.p2i, T.p2c))), 0.0);
+  if (pa === "P2i") ins(lerp(0.6, 0.64, eo(sg(t, T.p2i, T.p2c))), -0.04);
   if (pa === "Q1i") ins(lerp(0.6, 0.625, sg(t, T.q1i, T.q1r)), -0.05, 0.12 * (1 - eo(sg(t, T.q1i, T.q1i + 0.35))));
   if (pa === "Q2") ins(lerp(0.6, 0.625, sg(t, T.q2, T.q3)), 0.03, 0.12 * (1 - eo(sg(t, T.q2, T.q2 + 0.35))));
   if (pa === "Q3i") ins(lerp(0.6, 0.625, sg(t, T.q3i, T.q3b)), 0.0, 0.12 * (1 - eo(sg(t, T.q3i, T.q3i + 0.35))));
@@ -79,14 +79,14 @@ function renderAt(tIn) {
     const ab = (f) => { PROY = [camB, 1]; f(); PROY = null; };
     const SB = pa === "P1" && t < T.rubro ? 1066 : 992;
     const bR = () => { const [x, y] = enPantallaCam(bocaW(rafa), camA, 0); return [x - 90, y + 8, "lado"]; };
-    if (pa === "P1") ab(() => { dos("n1", nico, T.n1 - 0.4, CORTE.n1 + 0.4, T.r2 - 0.04, -150, SB, 30); di("r2", ruben, T.r2, T.n3 - 0.03, 1, 30, SB, 1700, 40); di("n3", nico, T.n3, T.p2, 1, -60, SB, 1700, 30); });
+    if (pa === "P1") ab(() => { dos("n1", nico, T.n1 - 0.4, Math.max(CORTE.n1, T.rubro) + 0.4, T.r2 - 0.04, -150, SB, 30); di("r2", ruben, T.r2, T.n3 - 0.03, 1, 30, SB, 1700, 40); di("n3", nico, T.n3, T.p2, 1, -60, SB, 1700, 30); });
     if (pa === "P2") {
-      fijo2("f4", 250, 530, T.f4, CORTE.f4, T.rotRafa, bR()); rot("rafa", 530, T.rotRafa, T.f6 - 0.06, 250);
-      ab(() => dos("r5", ruben, T.r5, CORTE.r5, T.f6 - 0.04, 30, 992, 40)); fijo("f6", 250, 530, T.f6, T.p2i, bR());
+      fijo2("f4", 240, 496, T.f4, CORTE.f4, T.rotRafa, bR()); rot("rafa", 504, T.rotRafa, T.f6 - 0.06, 250);
+      ab(() => dos("r5", ruben, T.r5, CORTE.r5, T.f6 - 0.04, 30, 992, 40)); fijo("f6", 240, 498, T.f6, T.p2i, bR());
     }
     if (pa === "P2c") ab(() => dos("r7", ruben, T.r7, CORTE.r7, T.p2r, 0, 992, 40));
     if (pa === "P2r") { { const p = enPantalla(rafa.gorro.localToWorld(V3(0, 0.36, 0))); fijo("f8", 540, p[1] - 125, T.f8, T.f9 - 0.06, [p[0], p[1] - 10]); } fijo("f9", 540, 1560, T.f9, T.p3, [enPantalla(bocaW(rafa))[0], 1200]); }
-    if (pa === "P3") { rot("frenados", 560, T.rot1, T.rot2); rot("otro", 560, T.rot2, T.p3s); }
+    if (pa === "P3") { rot("frenados", 600, T.rot1, T.rot2); rot("otro", 600, T.rot2, T.p3s); }
     if (pa === "P3s") ab(() => dos("n10", nico, T.n10, CORTE.n10, T.p3r, -60, 992, 30));
     if (pa === "P3r") di("r11", ruben, T.r11, P1);
     if (pa === "Q1") ab(() => { di("n13", nico, T.n13, T.r14 - 0.04, 1, -100, 992, 1700, 30); di("r14", ruben, T.r14, T.n15 - 0.04, 1, 30, 992, 1700, 40); di("n15", nico, T.n15, T.q1i, 1, 0, 992, 1700, 30); });
@@ -96,7 +96,7 @@ function renderAt(tIn) {
     if (pa === "Q3i") { rot("regla", 300, T.rotRegla, T.q3b); fijo("r18", 540, 1590, T.r18, T.q3b, [540, 1900]); }
     if (pa === "Q3b") { di("n19", nico, T.n19, T.r19 - 0.04); di("r19", ruben, T.r19, T.q3c - 0.3); }
     if (pa === "Q3r") di("r20", ruben, T.r20, T.q4);
-    if (pa === "Q4") { fijo2("f21", 250, 530, T.f21, CORTE.f21, T.r22 - 0.05, bR()); ab(() => dos("r22", ruben, T.r22, CORTE.r22, T.q4p, 60, 992, 40)); }
+    if (pa === "Q4") { fijo2("f21", 240, 498, T.f21, CORTE.f21, T.r22 - 0.05, bR()); ab(() => dos("r22", ruben, T.r22, CORTE.r22, T.q4p, 60, 992, 40)); }
     if (pa === "Q4p") { const p = enPantalla(rafa.gorro.localToWorld(V3(0, 0.36, 0))); fijo("f23", 540, p[1] - 130, T.f23, T.q4c, [p[0], p[1] - 10]); }
   }
   // ---- pasadas: el 3D (capa 0), las tarjetas pegadas a la cámara (capa 1) ----
