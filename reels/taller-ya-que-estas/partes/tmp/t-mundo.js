@@ -18,19 +18,42 @@ const AP = (a, b) => { const v = AW(a, 0, b); return { x: v.x, z: v.z }; };
 const camA = (a, y, b, a2, y2, b2, fov) => { const p = AW(a, y, b), m = AW(a2, y2, b2); return [p.x, p.y, p.z, m.x, m.y, m.z, fov]; };
 const LA = autoW.userData.L, WAU = autoW.userData.W, ZA = autoW.userData.zA;
 const H_ELEV = 2.02, Y_GRAC = H_ELEV + 0.17 - 0.255 * S_AUTO;
-// ---- el interior: oscuro (el piso de la cabina tapa la chapa), tablero, volante, y EL RESPALDO DEL CONDUCTOR con pivote ----
-const RESP = new THREE.Group();
+// ---- (r1) la cabina, 18 % más alta: la cabeza de Walter entra entera debajo del techo ----
+const CAB_K = 1.18, subeY = (y) => 0.78 + (y - 0.78) * CAB_K;
+{ const cab = autoW.userData.cab; cab.children.forEach((o) => { if (o.isMesh && o.material === autoW.children[0].material && Math.abs(o.position.z - (ZA - 0.72)) < 0.01) o.position.z = ZA - 0.97; });   // el parante del medio, al borde de la puerta
+  cab.children.forEach((o) => { if (!o.isMesh || o.material !== ML.vidrio || Math.abs(o.position.x) < 0.5) return; if (Math.abs(o.position.z - (ZA - 1.14)) < 0.01) { o.scale.z = 0.62; o.position.z = ZA - 1.27; } else { o.scale.z = 1.4; o.position.z = ZA - 0.5; } });
+  cab.scale.y = CAB_K; cab.position.y = 0.78 * (1 - CAB_K); const pu = autoW.userData.puerta.children; pu[2].position.y = subeY(1.2); }
+// ---- el interior: oscuro (el piso de la cabina tapa la chapa), tablero, volante, y LA BUTACA DEL CONDUCTOR, verde: el respaldo (RESP)
+// tiene pivote y se vence ----
+const RESP = new THREE.Group(), VERDE_B = mat(0x4fc414, 0.6), VERDE_O = mat(0x3fa60a, 0.65);
+let PISO_OSC, VOL;
 {
   const cab = autoW.userData.cab, osc = mat(0x141d30, 0.95);
   for (const o of cab.children.slice()) if (o.isMesh && o.material === ML.interior) cab.remove(o);
-  cab.add(caja(WAU - 0.12, 0.014, ZA + LA / 2 - 0.24, osc, 0, 0.784, (ZA - LA / 2 + 0.2) / 2, 0.004));
-  cab.add(caja(WAU - 0.16, 0.1, 0.2, M.navy2, 0, 0.82, ZA - 0.1, 0.04));
-  cab.children.filter((o) => o.isMesh && o.geometry.type === "TorusGeometry").forEach((o) => (o.position.y = 0.9));
-  RESP.position.set(0.36, 0.74, ZA - 0.74); cab.add(RESP);
-  RESP.add(caja(0.42, 0.36, 0.11, M.navy3, 0, 0.18, 0, 0.05)); RESP.add(caja(0.24, 0.13, 0.08, M.navy3, 0, 0.42, 0, 0.035));
+  PISO_OSC = caja(WAU - 0.12, 0.014, ZA + LA / 2 - 0.24, osc, 0, 0.784, (ZA - LA / 2 + 0.2) / 2, 0.004); autoW.add(PISO_OSC);
+  autoW.add(caja(WAU - 0.16, 0.1, 0.2, M.navy2, 0, 0.82, ZA - 0.1, 0.04));
+  for (const o of cab.children.slice()) if (o.isMesh && o.geometry.type === "TorusGeometry") cab.remove(o);
+  VOL = new THREE.Group(); VOL.position.set(0.36, 0.86, ZA - 0.2); VOL.rotation.x = -0.75; autoW.add(VOL);
+  VOL.add(mesh(new THREE.TorusGeometry(0.13, 0.018, 10, 28), M.navy, 0, 0, 0)); VOL.add(caja(0.24, 0.035, 0.02, M.navy, 0, 0, 0, 0.008)); VOL.add(mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.2, 10).rotateX(Math.PI / 2), M.navy, 0, 0, -0.1));
+  RESP.position.set(0.36, 0.5, ZA - 0.78); autoW.add(RESP);
+  RESP.add(caja(0.44, 0.56, 0.13, VERDE_B, 0, 0.29, 0, 0.055)); RESP.add(caja(0.3, 0.44, 0.02, VERDE_O, 0, 0.29, 0.068, 0.02)); RESP.add(caja(0.24, 0.14, 0.09, VERDE_B, 0, 0.66, 0, 0.04)); for (const x of [-0.06, 0.06]) RESP.add(mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.08, 8), M.acero, x, 0.585, 0));
   cab.add(caja(WAU - 0.4, 0.14, 0.1, M.navy3, 0, 0.84, -LA / 2 + 0.42, 0.05));
-  sombras(cab);
+  for (const o of [PISO_OSC, VOL, RESP]) sombras(o);
 }
+// ---- (r1) EL AUTO ABIERTO (P2c y Q3c): la carrocería con el hueco de la puerta del conductor de verdad (piso, zócalo, butaca entera) ----
+const MACIZA = autoW.children[0], ABIERTO = new THREE.Group(); autoW.add(ABIERTO); ABIERTO.visible = false;
+{
+  const cc = MACIZA.material, osc = mat(0x1a2744, 0.95), z1 = ZA - 0.0, z0 = ZA - 0.96, W = WAU, yb = 0.53;
+  ABIERTO.add(caja(W, 0.5, LA / 2 - z1, cc, 0, yb, (LA / 2 + z1) / 2, 0.05)); ABIERTO.add(caja(W, 0.5, z0 + LA / 2, cc, 0, yb, (z0 - LA / 2) / 2, 0.05));
+  ABIERTO.add(caja(0.07, 0.5, z1 - z0 + 0.1, cc, -(W / 2 - 0.035), yb, (z0 + z1) / 2, 0.01)); ABIERTO.add(caja(0.1, 0.1, z1 - z0 + 0.1, cc, W / 2 - 0.05, 0.33, (z0 + z1) / 2, 0.03));
+  ABIERTO.add(caja(W - 0.1, 0.04, z1 - z0 + 0.06, osc, 0, 0.31, (z0 + z1) / 2, 0.005));
+  ABIERTO.add(caja(0.02, 0.46, z1 - z0, osc, -(W / 2 - 0.082), 0.55, (z0 + z1) / 2, 0.004));
+  ABIERTO.add(caja(W - 0.12, 0.5, 0.02, osc, 0, 0.55, z1 - 0.008, 0.004)); ABIERTO.add(caja(W - 0.12, 0.47, 0.02, osc, 0, 0.545, z0 + 0.008, 0.004));
+  ABIERTO.add(caja(W - 0.14, 0.012, z0 + LA / 2 - 0.24, osc, 0, 0.784, (z0 - LA / 2 + 0.2) / 2, 0.003));
+  ABIERTO.add(caja(0.44, 0.13, 0.46, VERDE_B, 0.36, 0.44, ZA - 0.55, 0.05)); ABIERTO.add(caja(0.36, 0.07, 0.4, M.navy, 0.36, 0.35, ZA - 0.55, 0.02));
+  sombras(ABIERTO);
+}
+{ const p = autoW.userData.puerta; p.add(caja(0.014, 0.42, 0.8, M.navy3, -0.026, 0.55, -0.46, 0.02)); p.add(caja(0.03, 0.05, 0.3, M.edge, -0.04, 0.62, -0.42, 0.012)); }   // el tapizado de la puerta
 // ---- LOS LIMPIAPARABRISAS: un grupo en el plano del parabrisas y cada brazo colgado de su pivote (rot z: 0 = parado) ----
 const LIMPIA = [];
 {
@@ -49,7 +72,7 @@ const ponerLimpia = (a, b) => { LIMPIA[0].rotation.z = a; LIMPIA[1].rotation.z =
 const VID = new THREE.Group(); autoW.add(VID);
 {
   const t = lienzo(840, 360, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "rgba(170,196,232,0.30)"; x.fillRect(0, 0, w, h); x.fillStyle = "rgba(246,245,236,0.62)"; const f = (a, k) => { x.beginPath(); x.moveTo(a, h); x.lineTo(a + 150, 0); x.lineTo(a + 150 + k, 0); x.lineTo(a + k, h); x.fill(); }; f(20, 62); f(118, 22); f(600, 34); });
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.37), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false })); m.rotation.y = Math.PI / 2; m.position.set(WAU / 2 + 0.016, 0.995, ZA - 0.48); m.renderOrder = 4; VID.add(m);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.44), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false })); m.rotation.y = Math.PI / 2; m.position.set(WAU / 2 + 0.016, 1.032, ZA - 0.48); m.renderOrder = 4; VID.add(m);
 }
 // la sombra de contacto debajo del auto de Walter
 { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.5), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: lienzo(128, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.filter = "blur(12px)"; x.fillStyle = "rgba(20,24,34,0.8)"; x.fillRect(24, 26, w - 48, h - 52); }) })); s.rotation.x = -Math.PI / 2; s.position.y = 0.012; s.renderOrder = 2; autoW.add(s); }

@@ -5,16 +5,18 @@
     #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
     [data-composition-id="s2-t0"] .esc { position: absolute; inset: 0; }
     [data-composition-id="s2-t0"] .pos { position: absolute; left: 0; right: 0; top: 200px; text-align: center; }
-    [data-composition-id="s2-t0"] .caja { display: inline-block; padding: 16px 34px 22px; border-radius: 30px; background: #0b1220; border: 7px solid #efeee5; box-shadow: 12px 14px 0 rgba(3,6,12,0.55); white-space: nowrap; }
-    [data-composition-id="s2-t0"] .caja.v { border-color: #5ce611; }
-    [data-composition-id="s2-t0"] .sub { font: 800 46px/1.2 "Lexend", sans-serif; color: #efeee5; margin-bottom: 10px; }
-    [data-composition-id="s2-t0"] .lin { font: 900 80px/1.05 "Lexend", sans-serif; letter-spacing: -0.02em; color: #efeee5; }
-    [data-composition-id="s2-t0"] .num { display: inline-block; margin-left: 20px; padding: 2px 20px 8px; border-radius: 14px; background: #5ce611; color: #0b1220; }
-    [data-composition-id="s2-t0"] .tk { display: inline-block; vertical-align: -10px; margin-left: 22px; width: 72px; height: 72px; }
+    [data-composition-id="s2-t0"] .caja { display: inline-block; padding: 14px 32px 20px; border-radius: 30px; background: #0b1220; border: 7px solid #efeee5; box-shadow: 12px 14px 0 rgba(3,6,12,0.55); white-space: nowrap; transform-origin: 50% 0%; }
+    [data-composition-id="s2-t0"] .caja.v { border-color: #5ce611; } [data-composition-id="s2-t0"] .caja.r { border-color: #c7655b; }
+    [data-composition-id="s2-t0"] .sub { font: 800 46px/1.2 "Lexend", sans-serif; color: #efeee5; margin-bottom: 8px; }
+    [data-composition-id="s2-t0"] .conf { font: 800 46px/1.2 "Lexend", sans-serif; color: #5ce611; margin-top: 12px; }
+    [data-composition-id="s2-t0"] .lin { font: 900 76px/1.05 "Lexend", sans-serif; letter-spacing: -0.02em; color: #efeee5; display: flex; align-items: center; justify-content: center; }
+    [data-composition-id="s2-t0"] .num { display: inline-block; margin-left: 22px; padding: 2px 20px 8px; border-radius: 16px; background: #5ce611; color: #0b1220; font-size: 86px; line-height: 1.05; }
+    [data-composition-id="s2-t0"] .r .num { background: #c7655b; color: #efeee5; }
+    [data-composition-id="s2-t0"] .tk { display: inline-block; vertical-align: -8px; margin-right: 14px; }
   </style>
-  <div id="root" data-composition-id="s2-t0" data-width="1080" data-height="1920" data-duration="0.26">
-    <div id="s2-t0-esc" class="esc clip" data-start="0" data-duration="0.26" data-track-index="0">
-      <div class="pos"><div class="caja v"><div class="sub">+ Luz de atrás · $ 400</div><div class="lin">Total<span class="num">$ 7.700</span><svg class="tk" viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="#5ce611"/><path d="M19 37 L31 49 L54 23" fill="none" stroke="#0b1220" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div>
+  <div id="root" data-composition-id="s2-t0" data-width="1080" data-height="1920" data-duration="0.24">
+    <div id="s2-t0-esc" class="esc clip" data-start="0" data-duration="0.24" data-track-index="0">
+      <div class="pos"><div class="caja v"><div class="sub">+ Luz de atrás · $ 400</div><div class="lin">Total<span class="num">$ 7.700</span></div><div class="conf"><svg style="width:46px;height:46px" class="tk" viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="#5ce611"/><path d="M19 37 L31 49 L54 23" fill="none" stroke="#0b1220" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmó Walter · 9:02</div></div></div>
     </div>
   </div>
   <script>
@@ -24,8 +26,10 @@
       const q = (s) => root.querySelector(s);
       const qa = (s) => Array.from(root.querySelectorAll(s));
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(q(".caja"), { scale: 1.12 }, { scale: 1, duration: 0.24, ease: "back.out(2)", immediateRender: true }, 0);
-      tl.fromTo(q(".num"), { scale: 0.6, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.6)", immediateRender: true }, 0);
+      tl.fromTo(q(".num"), { scale: 1.04 }, { scale: 1.42, duration: 0.1, ease: "power2.out", immediateRender: true }, 0);
+      tl.to(q(".num"), { scale: 1, duration: 0.26, ease: "back.out(2)" }, 0.12);
+      tl.fromTo(q(".caja"), { scale: 1.02 }, { scale: 1.07, duration: 0.1, ease: "power2.out", immediateRender: true }, 0);
+      tl.to(q(".caja"), { scale: 1, duration: 0.24, ease: "sine.out" }, 0.12);
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();

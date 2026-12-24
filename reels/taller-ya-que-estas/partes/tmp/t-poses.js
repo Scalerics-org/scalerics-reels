@@ -31,13 +31,6 @@ function poseOscar(t, pa) {
     const pr = parado(OSC_1, t, CAM_1O, WAL_1, 0.72, W2(WAL_1), { ojos: { feliz: 0.3 }, cejas: { alto: 0.25, ang: 0.05, asim: 0.3 }, boca: { sonrisa: 0.45, ancho: 1.0 } });
     CINTURA(pr); const u = Math.sin(Math.PI * sg(t, T.o3 - 0.05, T.o3 + 0.95)); pr.manoD = lerpV(pr.manoD, [-0.42, 0.34, 0.3], u); pr.codoD = lerpV(pr.codoD, [-1, -0.6, 0], u); SPK(pr, [T.o3, "o3", 0.65]); return pr;   // el gesto de "no es nada"
   }
-  if (pa === "nunca") {
-    // el susto: salta con el bocinazo (parte 1); en la parte 2 ya lo espera
-    const t0 = pa === "P2b" ? T.boc : T.boc2, k = pa === "P2b" ? 1 : 0.35, u = sg(t, t0, t0 + 0.4);
-    const pr = parado(OSC_B, t, CAM_2B, AP(0.2, 1.2), 0.72, AW(0.4, 1.2, 0.6), t > t0 && pa === "P2b" ? { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.95, ang: 0.3 }, boca: { sonrisa: -0.1, abierta: 0.35, ancho: 0.8 } } : E_NEUTRA);
-    pr.y = 0.13 * k * Math.sin(Math.PI * u); const m = k * Math.sin(Math.PI * cl(u * 0.5 + (u >= 1 ? 0.5 : 0) * 0) ) * (1 - sg(t, t0 + 0.45, t0 + 0.75));
-    pr.manoI = lerpV([0.29, -0.06, 0.08], [0.36, 0.42, 0.22], m); pr.manoD = lerpV([-0.29, -0.06, 0.08], [-0.36, 0.42, 0.22], m); pr.codoI = CODO_I; pr.codoD = CODO_D; return pr;
-  }
   if (pa === "P2d" || pa === "Q3d") {
     const pr = parado(OSC_D, t, CAM_2D, AP(0.9, 0), 0.72, AW(0.9, 1.35, 0.0), pa === "P2d" ? E_CANSADO : E_BIEN, 1.35); CINTURA(pr); return pr;
   }
@@ -67,7 +60,7 @@ function poseOscar(t, pa) {
   }
   if (pa === "C") {
     const pr = parado(OSC_C, t, CAM_C, AC(CAM_C), 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.7, ancho: 1.06 } }, 1.4);
-    pr.manoD = [-0.28, 0.46, 0.32]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
+    pr.manoD = [-0.37, 0.56, 0.22]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
   }
   return null;
 }
@@ -99,25 +92,29 @@ function poseWalter(t, pa) {
     const u = eio(sg(t, t0 - 0.02, t0 + 0.28)); pr.manoD = lerpV([-0.29, -0.08, 0.05], [-0.34, 0.6, 0.24], u); pr.codoD = lerpV([-0.6, -0.8, -0.2], [-1, -0.7, 0], u); pr.dedoD = u;
     SPK(pr, [T.w1, "w1", 0.7], [T.w2, "w2", 0.7], [T.w2b, "w2", 0.7]); return pr;
   }
-  if (["P2a", "Q3a", "P2c", "Q3c"].includes(pa)) {
-    // asomado por la ventanilla, las dos manos en el borde
-    const cam = pa === "P2a" || pa === "Q3a" ? CAM_2A : CAM_2C, p0 = cam === CAM_2A ? AP(0.62, -0.12) : AP(0.53, 0.02), pr = BASE(p0.x, p0.z, 0, t); pr.sentado = 1; pr.y = 0.17;
-    pr.giro = giroA(pr.x, pr.z, cam[0], cam[2]) + (cam === CAM_2A ? -0.1 : -0.05); pr.inclina = 0.2;
-    Object.assign(pr, mirarA(pr, AW(2.4, 1.45, cam === CAM_2A ? 1.4 : -0.4), 0.6)); pr.cabeza.asiente -= 0.24;
-    const caida = pa === "P2c" ? T.crac : T.crac2, suelta = pa === "P2c" || pa === "Q3c" ? sg(t, caida, caida + 0.08) : 0;
-    const mD = manoMundo(walter, pr, AW(0.98, 1.05, cam === CAM_2A ? 0.12 : 0.27)), mI = manoMundo(walter, pr, AW(0.98, 1.05, cam === CAM_2A ? -0.32 : -0.2));
-    pr.manoD = lerpV(mD, [-0.3, 0.52, 0.2], suelta); pr.codoD = [-0.5, -0.3, -0.9]; pr.manoI = lerpV(mI, [0.3, 0.52, 0.2], suelta); pr.codoI = [0.4, -0.3, -0.9];
-    cara(pr, suelta > 0 ? { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.95, ang: 0.3 }, boca: { sonrisa: 0, abierta: 0.4, ancho: 0.8 } } : E_FELIZ);
-    SPK(pr, [T.w4, "w4", 0.7], [T.w5, "w5", 0.7]); return pr;
+  if (pa === "P2a" || pa === "Q3a") {
+    // sentado al volante, la cara hacia la cámara por la ventanilla abierta
+    const p0 = AP(0.5, -0.1), pr = BASE(p0.x, p0.z, 0, t); pr.sentado = 1; pr.y = 0.17; pr.giro = giroA(pr.x, pr.z, CAM_2A[0], CAM_2A[2]) + 0.15; pr.inclina = 0.06;
+    Object.assign(pr, mirarA(pr, AW(2.4, 1.4, 1.6), 0.6)); pr.cabeza.asiente = 0.02; cara(pr, E_FELIZ); pr.manoI = [0.16, 0.12, 0.3]; pr.manoD = [-0.16, 0.12, 0.3]; pr.codoI = CODO_I; pr.codoD = CODO_D;
+    SPK(pr, [T.w4, "w4", 0.7]); return pr;
   }
-  if (["P2b", "Q3b"].includes(pa)) {
-    const p0 = AP(0.44, 0.0), pr = BASE(p0.x, p0.z, CARW.giro, t); pr.sentado = 1; pr.y = 0.17; cara(pr, E_FELIZ);
-    pr.manoI = [0.15, 0.3, 0.42]; pr.manoD = [-0.15, 0.3, 0.42]; pr.codoI = CODO_I; pr.codoD = CODO_D; return pr;
+  if (pa === "P2c" || pa === "Q3c") {
+    // (r1) la puerta abierta: Walter de costado en la butaca, la cara a cámara. a = cuánto se fue para atrás (caidaDe)
+    const tc = pa === "P2c" ? T.crac : T.crac2, a = caidaDe(t, tc), cae = t >= tc, L = sg(t, tc + 0.1, tc + 0.42), p0 = AP(0.44, -0.12), pr = BASE(p0.x, p0.z, CARW.giro + 0.3, t);
+    pr.sentado = 1 + 0.42 * L + 0.14 * Math.sin(Math.PI * sg(t, tc + 0.42, tc + 0.7)); pr.piernasRectas = 0.15 + 0.5 * L; pr.y = 0.19; pr.inclina = 0.02 - a;
+    Object.assign(pr, mirarA(pr, VC(CAM_2C), 1.0)); pr.cabeza.asiente = -0.02;
+    cara(pr, cae ? { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.95, ang: 0.3 }, boca: { sonrisa: 0, abierta: 0.45, ancho: 0.8 } } : E_FELIZ);
+    const vuela = sg(t, tc + 0.05, tc + 0.3), baja = eio(sg(t, tc + 0.42, tc + 0.62)), asoma = bk(sg(t, tc + 0.62, tc + 0.86));
+    const mI0 = [0.2, 0.06, 0.34], mD0 = manoMundo(walter, pr, AW(0.36, 1.1, 0.24));
+    pr.manoI = lerpV(lerpV(mI0, [0.34, 0.62, 0.42], vuela), lerpV([0.24, 0.2, 0.3], [0.16, 0.3, 0.72], asoma), baja); pr.codoI = [0.9, -0.3, 0.2]; pr.dedoI = asoma;
+    pr.manoD = lerpV(lerpV(cae ? [-0.18, 0.3, 0.42] : mD0, [-0.34, 0.62, 0.4], vuela), [-0.2, 0.12, 0.26], baja); pr.codoD = [-0.9, -0.3, 0.2];
+    if (asoma > 0) pr.manoI[0] += 0.05 * Math.sin((t - tc) * 11) * asoma;
+    SPK(pr, [T.w5, "w5", 0.7]); return pr;
   }
   if (["P2d", "Q3d", "P2o", "Q3o"].includes(pa)) {
     // detrás del vidrio cerrado: habla y no se oye
-    const cam = pa.endsWith("d") ? CAM_2D : CAM_2O, t0 = pa[0] === "P" ? T.w7 : T.w7b, p0 = AP(0.5, -0.02), pr = BASE(p0.x, p0.z, 0, t); pr.sentado = 1; pr.y = 0.2; pr.giro = giroA(pr.x, pr.z, cam[0], cam[2]);
-    Object.assign(pr, mirarA(pr, VC(cam), 0.6)); pr.cabeza.asiente = 0.02 + 0.05 * Math.sin(t * 7); cara(pr, E_FELIZ); pr.manoI = [0.2, 0.1, 0.25]; pr.manoD = [-0.2, 0.1, 0.25]; pr.codoI = CODO_I; pr.codoD = CODO_D;
+    const cam = pa.endsWith("d") ? CAM_2D : CAM_2O, t0 = pa[0] === "P" ? T.w7 : T.w7b, p0 = AP(0.5, -0.1), pr = BASE(p0.x, p0.z, 0, t); pr.sentado = 1; pr.y = 0.16; pr.giro = giroA(pr.x, pr.z, cam[0], cam[2]);
+    Object.assign(pr, mirarA(pr, VC(cam), 0.6)); pr.cabeza.asiente = 0.03 + 0.03 * Math.sin(t * 7); cara(pr, E_FELIZ); pr.manoI = [0.2, 0.1, 0.25]; pr.manoD = [-0.2, 0.1, 0.25]; pr.codoI = CODO_I; pr.codoD = CODO_D;
     SPK(pr, [t0, "w7", 1.0]); return pr;
   }
   if (pa === "P3") { const pr = parado(WAL_3, t, CAM_3, OSC_3, 0.72, W2(OSC_3), E_FELIZ); SPK(pr, [T.w10, "w10", 0.7]); return pr; }
@@ -129,7 +126,7 @@ function poseWalter(t, pa) {
     const g = eio(sg(t, T.seva - 0.05, T.seva + 0.3)), k = sg(t, T.seva + 0.1, T.q5o + 1.1), pos = { x: lerp(WAL_5.x, WAL_5B.x, k), z: lerp(WAL_5.z, WAL_5B.z, k) };
     const pr = parado(pos, t, CAM_5, OSC_5, 0.72, W2(OSC_5), E_FELIZ); const g1 = giroA(WAL_5.x, WAL_5.z, WAL_5B.x, WAL_5B.z);
     pr.giro = pr.giro + ang(g1 + 0.35 - pr.giro) * g; pr.paso = 0.8 * g; pr.cabeza.giro *= 1 - 0.5 * g;
-    const u = eio(sg(t, T.w20 + 0.55, T.w20 + 0.8)) * (1 - eio(sg(t, T.seva + 0.02, T.seva + 0.26))); pr.manoI = lerpV([0.29, -0.08, 0.05], [0.5, 0.56, 0.14], u); pr.codoI = lerpV([0.6, -0.8, -0.2], [1, -0.7, 0], u); SPK(pr, [T.w20, "w20", 0.7]); return pr;
+    const u = eio(sg(t, T.w20 + 0.55, T.w20 + 0.8)) * (1 - eio(sg(t, T.seva + 0.02, T.seva + 0.26))); pr.manoD = lerpV([-0.29, -0.08, 0.05], [-0.46, 0.56, 0.14], u); pr.codoD = lerpV([-0.6, -0.8, -0.2], [-1, -0.7, 0], u); SPK(pr, [T.w20, "w20", 0.7]); return pr;
   }
   if (pa === "Q5e") {
     // de espaldas, frente a la puerta: frena y se da vuelta
@@ -139,9 +136,10 @@ function poseWalter(t, pa) {
   if (pa === "Q5w") { const pr = parado(WAL_5B, t, CAM_5W, OSC_5, 0.95, W2(OSC_5), E_FELIZ, 1.3, 0.22); pr.cabeza.asiente += -0.08 * Math.abs(Math.sin((t - T.w23) * 9)) * (1 - sg(t, T.w23 + 0.9, T.w23 + 1.2)); SPK(pr, [T.w23, "w23", 0.8]); return pr; }
   return null;
 }
-// la caída: el respaldo se vence y Walter rota hacia atrás (hacia la cola del auto) y baja. u: 0 sentado, 1 acostado
-function caerWalter(u) {
-  if (u <= 0) return;
-  const cad = AW(0.4, 0.6, -0.05), q = new THREE.Quaternion().setFromAxisAngle(EJE_A, -1.42 * u), r = walter.raiz;
-  r.position.sub(cad).applyQuaternion(q).add(cad).add(EJE_A.clone().multiplyScalar(-0.3 * Math.min(1, u * 3.5))); r.position.y -= 0.5 * u; r.quaternion.premultiply(q); r.updateMatrixWorld(true);
+// la caída (r1): amaga hacia adelante, se va para atrás en 0,42 s acelerando, rebota una vez y queda acostado. Devuelve el ángulo.
+const ACOST = 1.5;
+function caidaDe(t, tc) {
+  if (t < tc) return -0.09 * eio(sg(t, tc - 0.12, tc - 0.02));
+  const u = sg(t, tc, tc + 0.42), v = sg(t, tc + 0.42, tc + 0.7);
+  return u < 1 ? lerp(-0.09, ACOST, Math.pow(u, 1.7)) : ACOST - 0.24 * Math.sin(Math.PI * v) * (1 - 0.3 * v);
 }

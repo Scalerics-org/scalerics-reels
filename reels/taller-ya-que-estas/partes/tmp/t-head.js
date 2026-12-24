@@ -41,7 +41,7 @@ const mat = (color, rough = 0.6, extra = {}) => new THREE.MeshStandardMaterial({
 const M = {
   navy: mat(C.navy, 0.5), navy2: mat(C.navy2, 0.75), navy3: mat(C.navy3, 0.6), edge: mat(C.edge, 0.6),
   cr: mat(C.cr, 0.75), cr2: mat(C.cr2, 0.75), cr3: mat(C.cr3, 0.6), g: mat(C.g, 0.5), gd: mat(C.gd, 0.5), red: mat(C.red, 0.55),
-  acero: mat(0x8f969f, 0.35, { metalness: 0.6 }), goma: mat(0x23262c, 0.85), madera: mat(0xb98d5e, 0.8), pared: mat(0xece9dc, 0.92),
+  acero: mat(0x8f969f, 0.35, { metalness: 0.6 }), goma: mat(0x23262c, 0.85), madera: mat(0xb98d5e, 0.8), pared: mat(0x22355a, 0.92), zocalo: mat(0xefeee5, 0.85),
   asfalto: mat(0x50545c, 0.95), hormigon: mat(0xd9d7c9, 0.85), paragolpe: mat(0x3a3f4a, 0.6), kraft: mat(C.kraft, 0.85), chasis: mat(0x2e3238, 0.6, { metalness: 0.2 }),
 };
 const rbox = (w, h, d, r = 0.03, seg = 3) => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
@@ -236,10 +236,12 @@ let luzPorton;
     if (y0 < 2.2) { const hb = Math.min(2.2, y1) - y0, t = bloqueT.clone(); t.needsUpdate = true; t.repeat.set(w / 1.6, hb / 1.6); const b = mesh(new THREE.BoxGeometry(w, hb, 0.2), [M.navy2, M.navy2, M.navy2, M.navy2, new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), M.navy2], (x0 + x1) / 2, y0 + hb / 2, z); b.castShadow = false; SET.add(b); }
     if (y1 > 2.2) { const y = Math.max(2.2, y0), c = mesh(new THREE.BoxGeometry(w, y1 - y, 0.2), M.pared, (x0 + x1) / 2, (y + y1) / 2, z); c.castShadow = false; SET.add(c); }
   };
+  for (const [a, b2] of [[-6.5, PORTON.x0 - 0.15], [PORTON.x1 + 0.15, 6.5]]) { SET.add(caja(b2 - a, 0.42, 0.04, M.zocalo, (a + b2) / 2, 0.21, ZF + 0.12, 0.01)); }
+  for (const sx of [-1, 1]) SET.add(caja(0.04, 0.42, 13, M.zocalo, sx * 6.28, 0.21, 2.0, 0.01));
   tramo(-6.5, PORTON.x0, 0, HW); tramo(PORTON.x1, 6.5, 0, HW); tramo(PORTON.x0, PORTON.x1, PORTON.alto, HW);
   for (const sx of [-1, 1]) { const g = new THREE.Group(); g.position.set(sx * 6.4, 0, 0); g.rotation.y = -sx * Math.PI / 2; SET.add(g); const b = mesh(new THREE.BoxGeometry(15, 2.2, 0.2), M.navy2, 0, 1.1, 0); b.castShadow = false; g.add(b); const c = mesh(new THREE.BoxGeometry(15, HW - 2.2, 0.2), M.pared, 0, 2.2 + (HW - 2.2) / 2, 0); c.castShadow = false; g.add(c); }
   { const b = mesh(new THREE.BoxGeometry(13, 2.2, 0.2), M.navy2, 0, 1.1, 9.0); b.castShadow = false; SET.add(b); const c = mesh(new THREE.BoxGeometry(13, HW - 2.2, 0.2), M.pared, 0, 2.2 + (HW - 2.2) / 2, 9.0); c.castShadow = false; SET.add(c); }
-  const techo = mesh(new THREE.PlaneGeometry(13, 15), new THREE.MeshBasicMaterial({ color: 0xdedbcd }), 0, HW, 2.0); techo.rotation.x = Math.PI / 2; techo.castShadow = false; SET.add(techo);
+  const techo = mesh(new THREE.PlaneGeometry(13, 15), new THREE.MeshBasicMaterial({ color: 0x33476c }), 0, HW, 2.0); techo.rotation.x = Math.PI / 2; techo.castShadow = false; SET.add(techo);
   for (const z of [-2.5, 1.0, 4.5]) SET.add(caja(13, 0.22, 0.2, M.navy3, 0, HW - 0.11, z, 0.01));
   for (const x of [PORTON.x0 - 0.06, PORTON.x1 + 0.06]) SET.add(caja(0.16, PORTON.alto + 0.1, 0.3, M.navy3, x, (PORTON.alto + 0.1) / 2, ZF + 0.08, 0.02));
   SET.add(caja(PORTON.x1 - PORTON.x0 + 0.32, 0.16, 0.3, M.navy3, PCX, PORTON.alto + 0.04, ZF + 0.08, 0.02));
@@ -255,8 +257,8 @@ let luzPorton;
   af(30, 4.4, 0, ZF - 4.1, M.asfalto, 0.0);
   for (let i = -6; i <= 6; i++) af(1.2, 0.12, i * 2.4, ZF - 4.1, M.cr, 0.003);
   af(30, 2.0, 0, ZF - 7.3, M.cr, 0.12);
-  const fach = mesh(new THREE.BoxGeometry(30, 3.5, 0.3), mat(0xf1eee2, 0.9), 0, 1.75, ZF - 8.4); { const ci = mesh(new THREE.PlaneGeometry(60, 26), new THREE.MeshBasicMaterial({ color: 0xc9dbea }), 0, 10, ZF - 12); ci.castShadow = false; SET.add(ci); SET.add(caja(30, 0.16, 0.5, M.navy3, 0, 3.55, ZF - 8.3, 0.02)); for (let i = -4; i <= 4; i++) { const to = caja(1.35, 0.05, 0.7, i % 2 ? M.g : M.cr2, i * 2.6 + 0.6, 3.16, ZF - 7.95, 0.01); to.rotation.x = 0.45; SET.add(to); } }; fach.castShadow = false; SET.add(fach);
-  for (let i = -4; i <= 4; i++) { SET.add(caja(1.1, 1.3, 0.08, M.navy3, i * 2.6 + 0.6, 2.4, ZF - 8.22, 0.03)); SET.add(caja(0.96, 1.16, 0.06, mat(0x2c4268, 0.3), i * 2.6 + 0.6, 2.4, ZF - 8.19, 0.02)); }
+  const fach = mesh(new THREE.BoxGeometry(30, 3.5, 0.3), mat(0x4a658f, 0.9), 0, 1.75, ZF - 8.4); { const ci = mesh(new THREE.PlaneGeometry(60, 26), new THREE.MeshBasicMaterial({ color: 0xa9c3dc }), 0, 10, ZF - 12); ci.castShadow = false; SET.add(ci); SET.add(caja(30, 0.16, 0.5, M.navy3, 0, 3.55, ZF - 8.3, 0.02)); for (let i = -4; i <= 4; i++) { const to = caja(1.35, 0.05, 0.7, i % 2 ? M.g : M.cr2, i * 2.6 + 0.6, 3.16, ZF - 7.95, 0.01); to.rotation.x = 0.45; SET.add(to); } }; fach.castShadow = false; SET.add(fach);
+  for (let i = -4; i <= 4; i++) { SET.add(caja(1.1, 1.3, 0.08, M.navy2, i * 2.6 + 0.6, 2.4, ZF - 8.22, 0.03)); SET.add(caja(0.96, 1.16, 0.06, mat(0x24365a, 0.3), i * 2.6 + 0.6, 2.4, ZF - 8.19, 0.02)); }
   SET.add(caja(30, 0.5, 0.1, M.g, 0, 0.25, ZF - 8.22, 0.02));
   for (const x of [PORTON.x0 - 4.2]) {   // (r2) el árbol de la vereda se veía como una piedra verde junto al gancho
   const g = new THREE.Group(); g.position.set(x, 0.12, ZF - 7.2); SET.add(g);
