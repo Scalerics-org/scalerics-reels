@@ -3,11 +3,11 @@
 En la voz y en pantalla **no hay estadísticas ni afirmaciones generales**: no se dice cuántas empresas dependen de una planilla ni cuánto
 falla. Los números son del caso inventado y cierran entre sí. Consultado el 24-12-2026 con WebSearch y WebFetch.
 
-## Lunes 9:00 en Montevideo = 13:00 en Barcelona
-- Barcelona en invierno está en UTC+1; el horario de verano terminó el 25-10-2026 y vuelve el 28-03-2027 (página abierta):
-  https://www.timeanddate.com/time/zone/spain/barcelona
+## Lunes 9:00 en Montevideo = 13:00 en Berlín
+- Berlín en invierno está en UTC+1; el horario de verano terminó el 25-10-2026 y vuelve el 28-03-2027 (página abierta):
+  https://www.timeanddate.com/time/zone/germany/berlin
 - Montevideo está en UTC-3, sin cambios de hora (leído en el resumen del buscador): https://www.timeanddate.com/time/zone/uruguay/montevideo
-- La diferencia es de **4 horas** hasta el 28-03-2027. Con el horario de verano español son 5: algunas páginas muestran ese número.
+- La diferencia es de **4 horas** hasta el 28-03-2027. Con el horario de verano alemán son 5: algunas páginas muestran ese número.
 
 ## La planilla que entiende una sola persona (contexto; no se cita en el reel)
 - Deloitte UK: las planillas complejas, incluidas las que tienen macros, suelen entenderlas solo quienes las hicieron o las usan; si esa persona
@@ -32,10 +32,10 @@ Los precios por bulto son los que usó `dist-un-paquete`. No son precios de merc
 lunes, no una promesa de ventas.
 
 ## Lo que hace el producto (y lo que no se promete)
-- **Se muestra:** pedidos, precios y facturación en un solo sistema; varias personas trabajando a la vez desde el celular, el depósito y la oficina; 
+- **Se muestra:** pedidos, precios y reglas en un solo sistema; varias personas trabajando a la vez desde el celular, el depósito y la oficina; 
   cada regla explicada en pantalla (qué hace, desde cuánto y quién la cambió).
 - **No se promete:** que nunca dé error, quién atiende si falla, plazo ni precio, ni pasar la planilla vieja sola. La regla del flete
-  (sin cargo desde $ 30.000, cambiada "hoy 8:40") es del caso.
+  (sin cargo desde $ 30.000, cambiada "hoy 11:10") es del caso.
 - **Facturación electrónica:** "Facturado ✓" es el estado del pedido en el sistema. No se afirma nada sobre DGI ni sobre comprobantes electrónicos.
   Si alguien pregunta en los comentarios, eso se ve en la videollamada.
 

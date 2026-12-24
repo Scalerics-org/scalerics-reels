@@ -4,7 +4,7 @@ const TIP = (() => { mate.position.set(0, 0, 0); mate.rotation.set(0, 0, 0); mat
 function rubenMate(pr, u = 0) {
   ruben.poner(pr); ruben.raiz.updateMatrixWorld(true); mate.visible = true; const g = pr.giro;
   mate.rotation.set(0, g + Math.PI / 2, 0.0); mate.position.set(0, 0, 0); mate.updateMatrixWorld(true);
-  const boca = ruben.cabeza.localToWorld(V3(-0.012, 0.182, 0.296)), arr = boca.clone().sub(mate.localToWorld(TIP.clone())), aba = ruben.raiz.localToWorld(V3(-0.24, 0.98, 0.46)); aba.y = 0.875;
+  const boca = ruben.cabeza.localToWorld(V3(-0.012, 0.18, 0.268)), arr = boca.clone().sub(mate.localToWorld(TIP.clone())), aba = ruben.raiz.localToWorld(V3(-0.2, 0.98, 0.46)); aba.y = 0.875;
   mate.position.copy(aba).lerp(arr, u); mate.updateMatrixWorld(true);
   const y = V3(0.75, 0.05, 0.35).applyAxisAngle(V3(0, 1, 0), g).normalize(), eje = mate.position.clone().add(V3(0, 0.074, 0)), Z = new THREE.Vector3().crossVectors(V3(0, 1, 0), y).normalize();
   const w = eje.clone().addScaledVector(y, -0.1).addScaledVector(Z, -(0.022 + 0.066)); pr.manoD = aCuerpo(ruben, w); pr.codoD = [-1, -0.7, 0]; ruben.poner(pr); agarrar(MG.mate, ruben, 1, V3(0, 1, 0), y, 0.066);
@@ -35,8 +35,9 @@ function renderAt(tIn) {
   for (const o of SUELTOS) o.visible = false;
   for (const p of TODOS) { p.raiz.visible = false; for (const b of p.brazos) b.mano.visible = true; }
   dibujarR(t); dibujarT(t); dibujarMon(t, pa); CHAPAD.visible = false; calendario.visible = pa !== "C" && !LIMPIO;
-  if (pa === "C") { monitor.position.set(-0.475, 1.18, -2.0); monitor.rotation.y = 0.14; monitor.scale.setScalar(0.5); } else { monitor.position.set(MON.x, DESK.y, MON.z); monitor.rotation.y = MON.ry; monitor.scale.setScalar(1); }
-  { const m = parte2 ? 0 : t >= T.p3 ? 20 : 0, h = !parte2 && t >= T.p3 ? 16 : 9; agujaM.rotation.z = -(m / 60) * Math.PI * 2; agujaH.rotation.z = -((h + m / 60) / 12) * Math.PI * 2; }
+  ARCH.visible = pa === "C"; ARCH.position.set(-0.5, 0, -2.08);
+  if (pa === "C") { monitor.position.set(-0.5, 1.18, -2.02); monitor.rotation.y = 0.12; monitor.scale.setScalar(0.44); } else { monitor.position.set(MON.x, DESK.y, MON.z); monitor.rotation.y = MON.ry; monitor.scale.setScalar(1); }
+  { const m = parte2 ? (t >= T.q2 ? 30 : 0) : t >= T.p3 ? 20 : 0, h = parte2 ? (t >= T.q2 ? 11 : 9) : t >= T.p3 ? 16 : 9; agujaM.rotation.z = -(m / 60) * Math.PI * 2; agujaH.rotation.z = -((h + m / 60) / 12) * Math.PI * 2; }
   const inserto = ["P2i", "Q1i", "Q2", "Q3i", "Q3c"].includes(pa);
   if (lugar === "ofi" && !inserto && !sp) ponerOficina(t, pa, !["P3r", "Q1r", "Q3r", "C"].includes(pa));
   if (lugar === "casa") ponerCasa(t, pa);
@@ -46,8 +47,8 @@ function renderAt(tIn) {
   const ins = (llena, dy = 0, extra = 0) => camPantalla(monitor, monitor.userData.centro, V3(0, 0, 1), MON.H, llena, 36, t, extra, dy);
   if (pa === "P2i") ins(lerp(0.6, 0.64, eo(sg(t, T.p2i, T.p2c))), -0.04);
   if (pa === "Q1i") ins(lerp(0.6, 0.625, sg(t, T.q1i, T.q1r)), -0.05, 0.12 * (1 - eo(sg(t, T.q1i, T.q1i + 0.35))));
-  if (pa === "Q2") ins(lerp(0.6, 0.625, sg(t, T.q2, T.q3)), 0.03, 0.12 * (1 - eo(sg(t, T.q2, T.q2 + 0.35))));
-  if (pa === "Q3i") ins(lerp(0.6, 0.625, sg(t, T.q3i, T.q3b)), 0.0, 0.12 * (1 - eo(sg(t, T.q3i, T.q3i + 0.35))));
+  if (pa === "Q2") ins(lerp(0.57, 0.585, sg(t, T.q2, T.q3)), 0.0, 0.12 * (1 - eo(sg(t, T.q2, T.q2 + 0.35))));
+  if (pa === "Q3i") ins(lerp(0.6, 0.625, sg(t, T.q3i, T.q3b)), 0.035, 0.12 * (1 - eo(sg(t, T.q3i, T.q3i + 0.35))));
   if (camFija && !sp) ponerCam(camFija, t, true);
   const cB = [...CAM_B]; let cA = [...CAM_R];
   if (sp) {
@@ -73,7 +74,7 @@ function renderAt(tIn) {
     const di = (k, per, ti, fn, orden = 1, dx = 0, minY = 285, maxY = 1600, sobre = 60, m = 0.75) => { if (t >= ti - 0.04 && t < fn) hablar(GL[k], per, ent(ti - 0.04, m), orden, dx, minY, maxY, sobre); };
     const dos = (k, per, ti, corte, fn, dx = 0, minY = 285, sobre = 60) => { if (t < ti + corte - 0.04) di(k + "a", per, ti, fn, 1, dx, minY, 1600, sobre); else di(k, per, ti + corte, fn, 1, dx, minY, 1600, sobre, 1); };
     const fijo = (k, x, y, ti, fn, obj = null, m = 0.75) => { if (t >= ti - 0.04 && t < fn) ponerGlobo(GL[k], x, y, ent(ti - 0.04, m), obj, 1); };
-    const fijo2 = (k, x, y, ti, corte, fn, obj) => { if (t < ti + corte - 0.04) fijo(k + "a", x, y, ti, fn, obj); else fijo(k, x, y, ti + corte, fn, obj, 1); };
+    const fijo2 = (k, x, y, ti, corte, fn, obj) => { if (t < ti + corte - 0.04) fijo(k + "a", 390, obj[1] + 6, ti, fn, obj); else fijo(k, x, y, ti + corte, fn, obj, 1); };
     const rot = (k, y, ti, fn, x = 540, obj = null) => { if (t >= ti && t < fn) ponerGlobo(ROTU[k], x, y, ent(ti), obj, 2); };
     // en la partida: Rubén y Nico hablan en la mitad de abajo; Rafa, en la columna izquierda de la de arriba, la cola a su boca
     const ab = (f) => { PROY = [camB, 1]; f(); PROY = null; };
@@ -84,18 +85,18 @@ function renderAt(tIn) {
       fijo2("f4", 240, 496, T.f4, CORTE.f4, T.rotRafa, bR()); rot("rafa", 504, T.rotRafa, T.f6 - 0.06, 250);
       ab(() => dos("r5", ruben, T.r5, CORTE.r5, T.f6 - 0.04, 30, 992, 40)); fijo("f6", 240, 498, T.f6, T.p2i, bR());
     }
-    if (pa === "P2c") ab(() => dos("r7", ruben, T.r7, CORTE.r7, T.p2r, 0, 992, 40));
+    if (pa === "P2c") ab(() => di("r7", ruben, T.r7, T.p2r, 1, 0, 992, 1700, 40));
     if (pa === "P2r") { { const p = enPantalla(rafa.gorro.localToWorld(V3(0, 0.36, 0))); fijo("f8", 540, p[1] - 125, T.f8, T.f9 - 0.06, [p[0], p[1] - 10]); } fijo("f9", 540, 1560, T.f9, T.p3, [enPantalla(bocaW(rafa))[0], 1200]); }
-    if (pa === "P3") { rot("frenados", 600, T.rot1, T.rot2); rot("otro", 600, T.rot2, T.p3s); }
+    if (pa === "P3") { rot("frenados", 540, T.rot1, T.p3s); rot("otro", 846, T.rot2, T.p3s); }
     if (pa === "P3s") ab(() => dos("n10", nico, T.n10, CORTE.n10, T.p3r, -60, 992, 30));
     if (pa === "P3r") di("r11", ruben, T.r11, P1);
     if (pa === "Q1") ab(() => { di("n13", nico, T.n13, T.r14 - 0.04, 1, -100, 992, 1700, 30); di("r14", ruben, T.r14, T.n15 - 0.04, 1, 30, 992, 1700, 40); di("n15", nico, T.n15, T.q1i, 1, 0, 992, 1700, 30); });
     if (pa === "Q1r") di("r16", ruben, T.r16, T.q2);
-    if (pa === "Q2") rot("todos", 300, T.rotTodos, T.q3);
+    if (pa === "Q2") rot("todos", 1590, T.rotTodos, T.q3);
     if (pa === "Q3") di("n17", nico, T.n17, T.q3i);
-    if (pa === "Q3i") { rot("regla", 300, T.rotRegla, T.q3b); fijo("r18", 540, 1590, T.r18, T.q3b, [540, 1900]); }
-    if (pa === "Q3b") { di("n19", nico, T.n19, T.r19 - 0.04); di("r19", ruben, T.r19, T.q3c - 0.3); }
-    if (pa === "Q3r") di("r20", ruben, T.r20, T.q4);
+    if (pa === "Q3i") { rot("regla", 300, T.rotRegla, T.q3b); fijo("r18", 600, 1575, T.r18, T.q3b, [960, 1900]); }
+    if (pa === "Q3b") { di("n19", nico, T.n19, T.q3c - 0.22); }
+    if (pa === "Q3r") dos("r20", ruben, T.r20, CORTE.r20, T.q4);
     if (pa === "Q4") { fijo2("f21", 240, 498, T.f21, CORTE.f21, T.r22 - 0.05, bR()); ab(() => dos("r22", ruben, T.r22, CORTE.r22, T.q4p, 60, 992, 40)); }
     if (pa === "Q4p") { const p = enPantalla(rafa.gorro.localToWorld(V3(0, 0.36, 0))); fijo("f23", 540, p[1] - 130, T.f23, T.q4c, [p[0], p[1] - 10]); }
   }

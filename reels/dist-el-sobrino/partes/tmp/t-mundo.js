@@ -2,7 +2,7 @@ sombras(OF);
 OF.traverse((o) => { if (o.isMesh && o.material.transparent) { o.castShadow = false; o.receiveShadow = false; } });
 fusionar(FUERA);
 // =====================================================================================================
-// LA CASA DE RAFA (Barcelona): pared cálida, ventana con sol, estante, banderines y globos; la mesa de madera con la torta (vela
+// LA CASA DE RAFA (Berlín): pared cálida, ventana con sol, estante, banderines y globos; la mesa de madera con la torta (vela
 // "27"), el regalo y el celular recostado contra el regalo
 // =====================================================================================================
 const RX = -60, PZ = -2.35, MESA = { y: 0.76, z0: -1.3, z1: -0.42 };
@@ -33,9 +33,10 @@ let llamas = [];
   t.add(mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.012, 36), M.navy2, 0, 0.006, 0)); t.add(mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.05, 36), bz, 0, 0.037, 0)); t.add(mesh(new THREE.CylinderGeometry(0.159, 0.159, 0.02, 36), ddl, 0, 0.071, 0)); t.add(mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.04, 36), bz, 0, 0.1, 0)); t.add(mesh(new THREE.CylinderGeometry(0.163, 0.163, 0.026, 36), cob, 0, 0.13, 0));
   for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; const c = mesh(new THREE.SphereGeometry(0.0185, 12, 10), cob, Math.cos(a) * 0.14, 0.15, Math.sin(a) * 0.14); t.add(c); const go = mesh(new THREE.CapsuleGeometry(0.012, 0.012 + 0.018 * (i % 3) / 2, 4, 8), cob, Math.cos(a) * 0.159, 0.112, Math.sin(a) * 0.159); t.add(go); }
   const font = new FontLoader().parse(LEXEND), ge = new TextGeometry("27", { font, size: 0.135, depth: 0.026, curveSegments: 8, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 2 }); ge.computeBoundingBox(); const bb = ge.boundingBox; ge.translate(-(bb.min.x + bb.max.x) / 2, 0, -0.013);
+  const h27 = 0.165 + (bb.max.y - bb.min.y) - 0.002, x27 = (s) => s * (bb.max.x - bb.min.x) * 0.25; ge.translate(0, -bb.min.y, 0);
   const v27 = mesh(ge, mat(C.g, 0.35), 0, 0.165, 0); t.add(v27); const fil = mesh(new THREE.TorusGeometry(0.001, 0.001, 3, 4), M.navy); fil.visible = false;
   for (const s of [-1, 1]) t.add(mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.05, 6), M.cr, s * 0.056, 0.15, 0));
-  for (const s of [-1, 1]) { const fx = s * 0.056; t.add(mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.022, 5), M.navy, fx, 0.316, 0)); const f = new THREE.Group(); f.position.set(fx, 0.326, 0); t.add(f);
+  for (const s of [-1, 1]) { const fx = x27(s); t.add(mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.022, 5), M.navy, fx, h27 + 0.006, 0)); const f = new THREE.Group(); f.position.set(fx, h27 + 0.012, 0); t.add(f);
     const lg = new THREE.LatheGeometry([[0, 0], [0.0125, 0.012], [0.0135, 0.022], [0.007, 0.042], [0, 0.058]].map(([a, b]) => new THREE.Vector2(a, b)), 14); f.add(new THREE.Mesh(lg, new THREE.MeshBasicMaterial({ color: 0xffb13d, toneMapped: false }))); const inn = new THREE.Mesh(lg, new THREE.MeshBasicMaterial({ color: 0xfff1b8, toneMapped: false })); inn.scale.setScalar(0.55); inn.position.set(0, 0.004, 0.009); f.add(inn); llamas.push(f); }
   // EL REGALO (verde con cinta navy): el celular se recuesta en él
   const re = new THREE.Group(); re.position.set(CELP.x + 0.02, MESA.y, CELP.z - 0.24); re.rotation.y = -0.12; g.add(re); re.add(caja(0.3, 0.17, 0.2, M.gd, 0, 0.085, 0, 0.008)); re.add(caja(0.045, 0.176, 0.206, M.cr, 0, 0.086, 0, 0.003)); re.add(caja(0.306, 0.176, 0.045, M.cr, 0, 0.086, 0, 0.003)); for (const s of [-1, 1]) { const l = mesh(new THREE.TorusGeometry(0.032, 0.011, 8, 18), M.cr, s * 0.033, 0.196, 0); l.scale.y = 0.72; l.rotation.z = s * 0.4; re.add(l); } re.add(mesh(new THREE.SphereGeometry(0.015, 10, 8), M.cr, 0, 0.188, 0));

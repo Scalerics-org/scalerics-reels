@@ -147,7 +147,7 @@ const RUB = { x: 0.1, z: -1.72 };                    // Rubén sentado detrás d
 const MON = { x: -1.42, z: -1.42, ry: 0.62, W: 1.0, H: 1.15 };   // (r1) pantalla vertical: llena el cuadro
 const CALE = { x: -0.42, y: 1.93, W: 0.44, H: 0.58 };   // (r2) más a la izquierda: no queda cortado en P5
 const DEP_Y = 0;                                      // (dist-devoluciones) la oficina A NIVEL del depósito
-const NIC = { x: 0.92, z: -1.55 };                     // Héctor sentado del otro lado del escritorio
+const NIC = { x: 0.85, z: -1.55 };                     // Héctor sentado del otro lado del escritorio
 const OF = new THREE.Group(); scene.add(OF);
 const FUERA = new THREE.Group(); scene.add(FUERA);
 const pantMon = lienzo(1280, 1472, () => {});
@@ -216,7 +216,7 @@ const paredM = mat(0x5f7da8, 0.92);   // (dist-el-sobrino) navy claro
   calendario.add(caja(CALE.W + 0.03, CALE.H + 0.03, 0.02, M.navy, 0, 0, 0, 0.008));
   { const t = lienzo(880, 1160, (x, w, h) => {
       x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 250); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 170); x.fillText("LUNES", w / 2, 132);
-      x.fillStyle = "#0b1220"; x.font = F(900, 380); x.fillText("30", w / 2, 540); x.strokeStyle = "#3fa60a"; x.lineWidth = 34; x.beginPath(); x.ellipse(w / 2, 520, 330, 235, -0.06, 0.15, Math.PI * 2 + 0.05); x.stroke();
+      x.fillStyle = "#0b1220"; x.font = F(900, 380); x.fillText("28", w / 2, 540); x.strokeStyle = "#3fa60a"; x.lineWidth = 34; x.beginPath(); x.ellipse(w / 2, 520, 330, 235, -0.06, 0.15, Math.PI * 2 + 0.05); x.stroke();
       x.fillStyle = "#2f7a08"; x.font = F(900, 170); x.fillText("CUMPLE", w / 2, 860); x.font = F(900, 220); x.fillText("RAFA", w / 2, 1040); });
     calendario.add(plano(CALE.W, CALE.H, t, 0, 0, 0.012, true)); calendario.add(mesh(new THREE.SphereGeometry(0.012, 8, 6), M.gris, 0, CALE.H / 2 + 0.03, 0.02)); }
   // una planta en el rincón
@@ -258,3 +258,7 @@ const TUBOS_DEP = [];
 const UTIL = new THREE.Group(); UTIL.position.copy(monitor.position); UTIL.rotation.copy(monitor.rotation); OF.add(UTIL);
 [M.navy3, M.cr, M.gd].forEach((m, i) => { const c = caja(0.26, 0.022, 0.19, m, -0.4, 0.012 + i * 0.023, 0.09, 0.004); c.rotation.y = (i - 1) * 0.09; UTIL.add(c); });
 UTIL.add(mesh(new THREE.CylinderGeometry(0.042, 0.038, 0.09, 20), M.cr, 0.42, 0.045, 0.1)); [[-0.015, M.g, 0.12], [0.012, M.navy2, -0.08], [0.0, M.red, 0.02]].forEach(([dx, m, r]) => { const l = mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.13, 8), m, 0.42 + dx, 0.1, 0.1); l.rotation.z = r; UTIL.add(l); });
+// (r1) el teclado y el mouse de Rubén (la mano izquierda, apoyada en el mouse) · el archivador donde se apoya el monitor en el cierre
+{ const k = new THREE.Group(); k.position.set(-0.02, DESK.y, -1.02); k.rotation.y = 0.04; OF.add(k); k.add(caja(0.44, 0.018, 0.15, M.navy2, 0, 0.009, 0, 0.006)); for (let j = 0; j < 4; j++) for (let i = 0; i < 11; i++) k.add(caja(0.031, 0.01, 0.026, M.cr2, -0.19 + i * 0.038, 0.021, -0.052 + j * 0.034, 0.003)); }
+const MOUSE = mesh(new THREE.SphereGeometry(1, 20, 12), M.navy2, 0.34, DESK.y + 0.008, -1.23); MOUSE.scale.set(0.036, 0.026, 0.056); OF.add(MOUSE);
+const ARCH = new THREE.Group(); ARCH.visible = false; scene.add(ARCH); ARCH.add(caja(0.74, 1.16, 0.4, M.navy3, 0, 0.58, 0, 0.012)); ARCH.add(caja(0.78, 0.035, 0.44, M.cr, 0, 1.1625, 0, 0.008)); for (let i = 0; i < 3; i++) { ARCH.add(caja(0.66, 0.3, 0.012, M.edge, 0, 0.96 - i * 0.34, 0.203, 0.006)); ARCH.add(caja(0.16, 0.024, 0.02, M.cr2, 0, 1.02 - i * 0.34, 0.215, 0.005)); }

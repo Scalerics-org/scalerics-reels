@@ -1,7 +1,7 @@
 # dist-el-sobrino · plan · DISTRIBUIDORAS, dolor + solución (3D real), ~50,2 s estimados
 
 **De qué trata.** Lunes 9:00. La planilla con macros que mueve toda la distribuidora muestra "ERROR 7: Llamar a Rafa". Rafa es el
-sobrino que la armó en 2018; vive en Barcelona y hoy cumple 27. Cree que lo llaman por eso. Pregunta por la celda amarilla, y tampoco se
+sobrino que la armó en 2018; vive en Berlín y hoy cumple 27. Cree que lo llaman por eso. Pregunta por la celda amarilla, y tampoco se
 acuerda de qué hace. A las 16:20 hay 26 pedidos sin facturar y el error ya es el 8. Parte 2: el mismo lunes con un sistema que todos usan a
 la vez y que explica en pantalla qué hace cada regla. A Rafa lo llaman igual: para saludarlo. No reconoce la voz.
 
@@ -32,7 +32,7 @@ la vez y que explica en pantalla qué hace cada regla. A Rafa lo llaman igual: p
 | 04-rafa | Rafa | Puck | ¡Tío! ¡Te acordaste! | P2, filtro de teléfono | emocionado, contento de verdad |
 | 05-ruben | Rubén | Algenib | Sí. Error siete. | P2 | "Sí" con culpa, pausa, y al grano |
 | 06-rafa | Rafa | Puck | ¿Tocaron la celda amarilla? | P2, filtro | serio de golpe, como un médico |
-| 07-ruben | Rubén | Algenib | Nadie la toca. ¿Qué hace? | P2 | firme; la pregunta, con curiosidad |
+| 07-ruben | Rubén | Algenib | ¿Qué hace? | P2 | firme; la pregunta, con curiosidad |
 | 08-rafa | Rafa | Puck | No me acuerdo. | P2, filtro (remate) | sincero, bajito, recién se da cuenta |
 | 09-rafa | Rafa | Puck | Pero no la toquen. | P2, filtro (remate) | gravísimo |
 | 10-nico | Nico | Fenrir | La reinicié. Error ocho. | P3 | pausa en el punto; un poco esperanzado |
@@ -45,8 +45,7 @@ la vez y que explica en pantalla qué hace cada regla. A Rafa lo llaman igual: p
 | 17-nico | Nico | Fenrir | ¿Y esto qué hace? | Q3 | curioso, con algo de desconfianza |
 | 18-ruben | Rubén | Algenib | Lo dice ahí. | Q3, en off sobre el inserto | orgulloso, corto |
 | 19-nico | Nico | Fenrir | ¿Y a quién llamamos? | Q3 | inocente |
-| 19b-ruben | Rubén | Algenib | A nadie. | Q3 | satisfecho, seco |
-| 20-ruben | Rubén | Algenib | Uh. Rafa. | Q3 | se acuerda, culpa |
+| 20-ruben | Rubén | Algenib | Uh… Rafa. | Q3 | se acuerda, culpa |
 | 21-rafa | Rafa | Puck | Tío. ¿Qué error es? | Q4, filtro | resignado, cariñoso |
 | 22-ruben | Rubén | Algenib | Ninguno. Feliz cumpleaños. | Q4 | cálido, un poco incómodo |
 | 23-rafa | Rafa | Puck | ¿Quién habla? | Q4, filtro (remate final) | desconfiado de verdad, sin actuar el chiste |
@@ -55,7 +54,7 @@ la vez y que explica en pantalla qué hace cada regla. A Rafa lo llaman igual: p
 24 líneas nuevas. Cierre de tono de siempre: "Uruguayo de Montevideo, acento rioplatense, voz de persona común, no de locutor. Natural.".
 - **Rafa conserva el acento uruguayo**: nada de "tío" a la española. Es "tío" de sobrino.
 - Puck ya es Maxi en los talleres y Leandro en las parrillas, nunca en la distribuidora; acá va más adulto (27 años) y con filtro.
-- "Uh. Rafa.", "Todo." y "Avanzamos." son cortas: puede fallar el STT. Se miden una vez y se elige por duración.
+- "Uh… Rafa.", "Todo." y "Avanzamos." son cortas: puede fallar el STT. Se miden una vez y se elige por duración.
 
 ## Línea de tiempo estimada
 | s | qué |
@@ -67,7 +66,7 @@ la vez y que explica en pantalla qué hace cada regla. A Rafa lo llaman igual: p
 | 21,2-23,3 | cartel (12) |
 | 23,5-25,1 / 25,3-26,3 / 26,4-26,9 / 26,9-29,3 / 29,5-30,4 | 13 · 14 · 15 · factura · 16 |
 | 30,7-33,7 | panel |
-| 33,8-34,8 / 34,9-37,1 / 37,2-37,9 / 38,3-39,2 / 39,3-40,3 | 17 · la regla con 18 encima · 19 · 19b · pausa · calendario · 20 |
+| 33,8-34,8 / 34,9-37,1 / 37,2-37,9 / 38,3-39,2 / 39,3-40,3 | 17 · la regla con 18 encima · 19 · pausa · calendario · 20 |
 | 40,6-41,0 / 41,0-42,4 / 42,7-44,6 / 45,5-46,4 / 47,0 | tono · 21 · 22 · pausa · 23 · aire |
 | 47,0-50,2 | 24 y tarjeta |
 
@@ -77,19 +76,19 @@ Burbujas ≥ 48 px, chips ≥ 44, rótulos ≥ 46, interfaz ≥ 42 y el dato cla
 | beat (s) | encuadre y acción | pantalla y capa plana |
 |---|---|---|
 | **P1** 0-5,0 | **1)** Cuadro 0, pantalla partida. Arriba (y 0-960), el monitor de frente, ≥ 85 % del ancho. Abajo, Rubén sentado a la izquierda (mate) y Nico de pie a la derecha, de 3/4 a cámara, con la mirada apenas al costado. Push-in lento de las dos mitades; en 03 empuja solo la de abajo | "DISTRIBUIDORAS" ≥ 130 px sobre la costura hasta 1,5 s, sin tapar "ERROR 7" ni las caras. Chip "Lunes, 9:00.". Cartel de error: "ERROR 7" ≥ 150 px, "Llamar a Rafa" ≥ 90 px, [Aceptar] |
-| **P2** 5,0-16,0 | **2)** La mitad de arriba barre a Rafa: medio de frente, gorro, torta delante con la vela "27", celular acostado al lado; la de abajo no cambia. **3)** En 05, push-in a Rubén; Nico gira la cara. **4)** Inserto del monitor sobre la segunda mitad de 06 (1,0 s). **5)** Partida otra vez en 07; Nico, manos arriba. **6)** Rafa a pantalla completa desde la pausa: ojos al techo, 08; push-in y mirada a cámara, 09 | Chip "Barcelona, 13:00.". Rótulo "Rafa armó la planilla en 2018" (1,4 s, después de 04). Inserto: grilla gris con textos ilegibles a propósito y la celda amarilla con "NO TOCAR" ≥ 110 px. En la pausa, nada |
+| **P2** 5,0-16,0 | **2)** La mitad de arriba barre a Rafa: medio de frente, gorro, torta delante con la vela "27", celular acostado al lado; la de abajo no cambia. **3)** En 05, push-in a Rubén; Nico gira la cara. **4)** Inserto del monitor sobre la segunda mitad de 06 (1,0 s). **5)** Partida otra vez en 07; Nico, manos arriba. **6)** Rafa a pantalla completa desde la pausa: ojos al techo, 08; push-in y mirada a cámara, 09 | Chip "Berlín, 13:00.". Rótulo "Rafa armó la planilla en 2018" (1,4 s, después de 04). Inserto: grilla gris con textos ilegibles a propósito y la celda amarilla con "NO TOCAR" ≥ 110 px. En la pausa, nada |
 | **P3** 16,0-21,2 | **7)** Depósito: tres pallets armados ≥ 70 % del ancho, quietos, travelling corto. **8)** Partida como el cuadro 0: arriba parpadea y cambia el número; Nico habla. **9)** Primer plano de Rubén: mira, sorbo, asiente, 11 | Chip "16:20.". Cartel crema "SIN FACTURAR" en el pallet del medio. Rótulo rojo apagado en dos tiempos. "ERROR 8" del mismo tamaño y en el mismo lugar que el 7 |
 | **Cartel** 21,2-23,3 | - | Time card verde: "Un sistema" / "más tarde…" |
 | **Q1** 23,3-30,7 | **10)** El encuadre del cuadro 0; Rubén se tira para atrás en la silla en 14. **11)** Inserto de la factura (2,4 s): el cursor frena antes del botón, tiembla apenas y toca. **12)** Primer plano de Rubén, cara de costado y un ojo cerrado; lo abre, 16 | Chip "Lunes, 9:00.". Factura con tres renglones y "Total $ 41.700"; botón [Facturar] amarillo apagado → verde "Facturado ✓" |
 | **Q2** 30,7-33,7 | **13)** Monitor ≥ 75 %, push-in; los renglones entran de a uno mientras corre el contador | "Lunes · 26 pedidos" · tres renglones con avatar e inicial · contador 0 → 26 · "$ 780.000 facturados ✓". Rótulo verde "Todos adentro, a la vez" |
-| **Q3** 33,7-40,6 | **14)** Plano a dos, 17. **15)** Inserto de la regla (2,2 s), 18 en off con burbuja. Vuelta al plano a dos, 19 y 19b; pausa de 0,4 s, Rubén congela el mate. **16)** Inserto del calendario (0,9 s). Primer plano de Rubén, 20 | el campo "Flete" resaltado con el amarillo de la celda y su explicación abierta: "Flete sin cargo" · "Desde $ 30.000" · "Pedido 0418: $ 41.700 ✓" · "Lo cambió Rubén, hoy 8:40". Rótulo verde "Cada regla, explicada". Calendario: "LUNES", el día en un círculo verde, "CUMPLE RAFA" |
+| **Q3** 33,7-40,6 | **14)** Plano a dos, 17. **15)** Inserto de la regla (2,2 s), 18 en off con burbuja. Vuelta al plano a dos, 19; pausa de 0,4 s, Rubén mira el calendario. **16)** Inserto del calendario (0,9 s). Primer plano de Rubén, 20 | el campo "Flete" resaltado con el amarillo de la celda y su explicación abierta: "Flete sin cargo" · "Desde $ 30.000" · "Pedido 0418: $ 41.700 ✓" · "Lo cambió Rubén, hoy 11:10". Rótulo verde "Cada regla, explicada". Calendario: "LUNES", el día en un círculo verde, "CUMPLE RAFA" |
 | **Q4** 40,6-47,0 | **17)** La partida de P2, fija hasta la pausa. En la pausa, Rafa a pantalla completa: baja los ojos al celular, mira a cámara, los baja de nuevo; 23. Contraplano de 0,6 s: Rubén y Nico se miran | Celular de Rafa: "Tío Rubén" ≥ 60 px, legible en la pausa. En la pausa no hay burbuja ni rótulo |
 | **Cierre** 47,0-50,2 | Rubén a cámara, plano medio, la cara entera arriba de la tarjeta; monitor con el sistema atrás; push-in suave | "Comentá" / "RAFA" (recuadro verde) / "y te mando cómo funciona para tu distribuidora" · último 1,5 s: "Un sistema que entienden todos" / "scalerics.com" |
 
 ## Callbacks
 - La pantalla partida: arriba el error → Rafa → el sistema → Rafa. La mitad de abajo casi no cambia.
 - El amarillo: la celda que nadie toca → el botón [Facturar], que se toca → el campo "Flete", que dice qué hace. Es lo único amarillo del reel.
-- "¿Qué hace?" / "No me acuerdo." → "¿Y esto qué hace?" / "Lo dice ahí." · "Llamar a Rafa" → "¿Y a quién llamamos?" / "A nadie."
+- "¿Qué hace?" / "No me acuerdo." → "¿Y esto qué hace?" / "Lo dice ahí." · "Llamar a Rafa" → "¿Y a quién llamamos?" / "Uh… Rafa."
 - "Error siete" / "Error ocho" → "¿Qué error es?" / "Ninguno."
 - "¡Te acordaste!" (no) → "Feliz cumpleaños." (sí) → "¿Quién habla?"
 - "Llamar a Rafa" en el cartel → "RAFA" en la tarjeta.

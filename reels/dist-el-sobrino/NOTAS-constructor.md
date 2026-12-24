@@ -58,3 +58,21 @@ Render r1 (15 fps): 792 cuadros, 16 min 35 s contando la espera del candado.
 - El calendario "CUMPLE RAFA" se lee desde el cuadro 0, como pide el plan: puede adelantar el chiste.
 - En los planos a dos asoma un zapato de Nico abajo. Los puños de Rafa y la mano izquierda de Rubén son los del modelo de siempre.
 - La respuesta de la regla (4 renglones) está 2,2 s: se lee, justo.
+
+## Corrección r1 (revision-arte-r1, revision-sonido-r1, revision-guion-r1 + decisiones del coordinador)
+**52,8 s** · parte 1 0-21,72 · cartel 21,72-23,94 · parte 2 23,94-49,59 · cierre 49,59-52,8 (3,21) · **parte 2 + cierre 28,86 s = 54,7 %**. (Lo de arriba es la r1.)
+- **Guion:** sin "A nadie." (Nico pregunta, Rubén abre la boca, mira el calendario, "Uh… Rafa.") · Berlín en chip, guion, plan, fuentes y descripción · calendario 28 ·
+  panel con chip "11:30." y la regla "hoy 11:10" · descripción "pedidos, precios y reglas" · 07 queda en "¿Qué hace?" (hacía falta el tiempo) · flete arriba del total.
+- **Arte ALTA:** A1 las mechas y las llamas salen del borde de arriba del "27" (calculado con la caja de la geometría).
+- **Arte MEDIAS:** M1 monitor del cierre sobre un archivador, entero en cuadro · M2 cola lateral blanca a la altura de la boca · M3 ojo cerrado 0,52 s · M4 P3 2,45 s, el segundo
+  rótulo se suma debajo, "SIN FACTURAR" más abajo · M5 Nico más cerca de Rubén y cámara centrada: los dos enteros · M6 celular con marco oscuro, esquinas redondeadas, foto y botón rojo.
+- **Arte BAJAS:** B1 regla 2,62 s · B2 cola hacia Rubén, rótulo más arriba · B3 "ERROR 7" 0,42 s · B4 bombilla en la boca · B5 "¡Te acordaste!" en una línea · B6 y B7 (Nico mira a Rubén en los
+  dos tramos) · B9 teclado y mouse bajo la mano de Rubén · B10 menos piso · B11 más interlínea en la portada.
+- **Sonido:** voces nuevas 03-e, 05-e ×1,12 (pausas recortadas), 20-d ×1,06 (el "Uh" acortado, pausa de 0,4), 24-c ×1,17; medidas una sola vez · el tilde aparece con el ding · 0,36 s entre "No me acuerdo."
+  y "Pero no la toquen." · 0,2 s después de "¿Quién habla?" · stinger +3, tono +2 · 04, 20 y 21 más bajas, 15 y 17 más altas · burbuja de 20 en dos tiempos.
+- **Sin corregir:** B8 de arte (hilo vertical de un cuadro en 4,67: no lo encontré en el código ni en los cuadros nuevos) · "CUMPLE RAFA" legible desde el cuadro 0 (guion B2) · cierre 3,21 s.
+- **24 ("Comentá"):** las cinco tomas dan "comentar" o "comenta" en el STT; "comentar" es compatible con el acento en la última, pero falta un oído.
+- **Pasadas:** armado (pk.sh), q3 (cada 0,5 s) y ct2 (un cuadro antes y después de cada corte); en ellas salieron el rótulo encima del panel verde, "en altavoz" pisando el botón rojo y el monitor del
+  cierre tapado por la cabeza. Después de ct2 no hubo cambios de imagen. check: 0 errores.
+- **Render r2** (15 fps): 792 cuadros, 14 min 5 s. El primer pico dio -1,57 dBTP: se bajó el limitador de la mezcla (0,68 a 0,6) y se reemplazó SOLO el audio del mp4 crudo (`SINRENDER=1 bash paso10.sh`).
+  Final: -14,0 LUFS, pico -3,7 dBTP, sin voz máximo -31,8; voz-resto mínimo 11,6 LU. STT acumulado: 139 s. Mp4 mirado a 2 cuadros por segundo.
