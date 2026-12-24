@@ -41,7 +41,7 @@ function renderAt(tIn) {
   const inserto = ["P2i", "Q1i", "Q2", "Q3i", "Q3c"].includes(pa);
   if (lugar === "ofi" && !inserto && !sp) ponerOficina(t, pa, !["P3r", "Q1r", "Q3r", "C"].includes(pa));
   if (lugar === "casa") ponerCasa(t, pa);
-  if (inserto) termo.visible = false; reloj.visible = !(inserto || sp || pa === "C"); UTIL.visible = inserto;
+  if (inserto) termo.visible = false; reloj.visible = !(inserto || sp || pa === "C"); UTIL.visible = inserto && pa !== "Q3i";
   // ---- cámara ----
   ponerCam(cp, t);
   const ins = (llena, dy = 0, extra = 0) => camPantalla(monitor, monitor.userData.centro, V3(0, 0, 1), MON.H, llena, 36, t, extra, dy);
@@ -80,7 +80,7 @@ function renderAt(tIn) {
     const ab = (f) => { PROY = [camB, 1]; f(); PROY = null; };
     const SB = pa === "P1" && t < T.rubro ? 1066 : 992;
     const bR = () => { const [x, y] = enPantallaCam(bocaW(rafa), camA, 0); return [x - 90, y + 8, "lado"]; };
-    if (pa === "P1") ab(() => { dos("n1", nico, T.n1 - 0.4, Math.max(CORTE.n1, T.rubro) + 0.4, T.r2 - 0.04, -150, SB, 30); di("r2", ruben, T.r2, T.n3 - 0.03, 1, 30, SB, 1700, 40); di("n3", nico, T.n3, T.p2, 1, -60, SB, 1700, 30); });
+    if (pa === "P1") ab(() => { dos("n1", nico, T.n1 - 0.4, Math.max(CORTE.n1, T.rubro) + 0.45, T.r2 - 0.04, -150, SB, 30); di("r2", ruben, T.r2, T.n3 - 0.03, 1, 30, SB, 1700, 40); di("n3", nico, T.n3, T.p2, 1, -60, SB, 1700, 30); });
     if (pa === "P2") {
       fijo2("f4", 240, 496, T.f4, CORTE.f4, T.rotRafa, bR()); rot("rafa", 504, T.rotRafa, T.f6 - 0.06, 250);
       ab(() => dos("r5", ruben, T.r5, CORTE.r5, T.f6 - 0.04, 30, 992, 40)); fijo("f6", 240, 498, T.f6, T.p2i, bR());
@@ -94,7 +94,7 @@ function renderAt(tIn) {
     if (pa === "Q1r") di("r16", ruben, T.r16, T.q2);
     if (pa === "Q2") rot("todos", 1590, T.rotTodos, T.q3);
     if (pa === "Q3") di("n17", nico, T.n17, T.q3i);
-    if (pa === "Q3i") { rot("regla", 300, T.rotRegla, T.q3b); fijo("r18", 600, 1575, T.r18, T.q3b, [960, 1900]); }
+    if (pa === "Q3i") { rot("regla", 300, T.rotRegla, T.q3b); fijo("r18", 600, 1575, T.r18, T.q3b, [1200, 1575, "lado"]); }
     if (pa === "Q3b") { di("n19", nico, T.n19, T.q3c - 0.22); }
     if (pa === "Q3r") dos("r20", ruben, T.r20, CORTE.r20, T.q4);
     if (pa === "Q4") { fijo2("f21", 240, 498, T.f21, CORTE.f21, T.r22 - 0.05, bR()); ab(() => dos("r22", ruben, T.r22, CORTE.r22, T.q4p, 60, 992, 40)); }

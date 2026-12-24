@@ -76,3 +76,13 @@ Render r1 (15 fps): 792 cuadros, 16 min 35 s contando la espera del candado.
   cierre tapado por la cabeza. Después de ct2 no hubo cambios de imagen. check: 0 errores.
 - **Render r2** (15 fps): 792 cuadros, 14 min 5 s. El primer pico dio -1,57 dBTP: se bajó el limitador de la mezcla (0,68 a 0,6) y se reemplazó SOLO el audio del mp4 crudo (`SINRENDER=1 bash paso10.sh`).
   Final: -14,0 LUFS, pico -3,7 dBTP, sin voz máximo -31,8; voz-resto mínimo 11,6 LU. STT acumulado: 139 s. Mp4 mirado a 2 cuadros por segundo.
+
+## Arreglo final (sobre revision-arte-r2 y revision-sonido-guion-r2) · 52,8 s, sin cambio de tiempos
+- **N1** "Uh… Rafa." va en un renglón: al crecer entra arriba de la cabeza y conserva la cola (en dos no entraba y `hablar()` la corría sin cola). **N4** la burbuja de Nico cambiaba de texto un cuadro antes de que
+  subiera su piso: ahora los dos a la vez. **M5** plano a dos fijo (`D2`), Nico en x 0,94 con los brazos más juntos y el calendario 5 cm a la derecha: enteros, sin tocarse, "CUMPLE" completo.
+- **N2** los mechones que asomaban por el cono se hunden bajo el borde (cálculo en `t-pers`). **B2** cola horizontal hacia el borde derecho, donde está Rubén; sin portalápices en ese inserto. La sombra de las colas
+  laterales caía para arriba: corregida en todas. **N3** sin bolitas de pelo junto a la oreja. **N5** 36 px más entre el número y el "$". **B8** el hilo era la cinta del regalo vista justo de canto: se giró.
+- **Sonido:** stinger otros +3 dB · sin el ding de 49,09. personajes.js: "vive en Berlín".
+- **Queda:** "Comentá" (24) sin oído humano · "CUMPLE RAFA" legible desde el cuadro 0 · cierre 3,21 s · en el plano a dos sobra pared arriba y escritorio abajo (es lo que cuesta que entren enteros).
+- Verificado con ct3 (un cuadro antes y después de cada corte) y cb (tres cuadros en cada cambio de texto). check 0 errores.
+- **Render FINAL** (30 fps): 1584 cuadros, 25 min 3 s. Mp4: -14,0 LUFS, pico -2,9 dBTP, sin voz máximo -31,7. Mirado a 2 cuadros por segundo. Portada regenerada.

@@ -18,3 +18,13 @@ const rafa = crearPersonaje({ ...ELENCO.rafa, dedos: true, labioContorno: true, 
   const co = new THREE.CylinderGeometry(0.008, 0.158, 0.34, 40, 1, true); go.add(mesh(co, new THREE.MeshStandardMaterial({ map: tx, roughness: 0.6, side: THREE.DoubleSide }), 0, 0.17, 0));
   go.add(mesh(new THREE.TorusGeometry(0.157, 0.0135, 10, 40), M.g, 0, 0.004, 0).rotateX(Math.PI / 2)); for (let i = 0; i < 12; i++) { const a = i * 2.4, e = (i / 12) * Math.PI - Math.PI / 2; go.add(mesh(new THREE.SphereGeometry(0.02, 10, 8), M.cr, Math.cos(a) * Math.cos(e) * 0.026, 0.348 + Math.sin(e) * 0.026, Math.sin(a) * Math.cos(e) * 0.026)); }
 }
+// (r2) los mechones que asomaban a través del cono del gorro: se hunden hasta quedar debajo del borde
+{
+  rafa.cabeza.updateMatrixWorld(true); const inv = rafa.gorro.matrixWorld.clone().invert(), eje = V3(0, 1, 0).applyEuler(rafa.gorro.rotation), v = V3(0, 0, 0);
+  for (const o of rafa.cabeza.children) {
+    if (!o.isMesh || !o.material.color || o.material.color.getHex() !== ELENCO.rafa.pelo || o.scale.x > 0.2) continue;
+    const m = inv.clone().multiply(o.matrixWorld), P = o.geometry.attributes.position; let alto = 0;
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m); const r = Math.hypot(v.x, v.z); if (v.y > 0.008 && r < 0.2 && r > 0.15 - 0.44 * v.y) alto = Math.max(alto, v.y); }
+    if (alto) o.position.addScaledVector(eje, -(alto - 0.004));
+  }
+}

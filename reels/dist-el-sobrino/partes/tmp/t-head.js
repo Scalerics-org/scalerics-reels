@@ -140,12 +140,12 @@ function crearRack(largo, bahias) {
   return g;
 }
 const PARED = -2.4;                                   // la pared del fondo
-const OF_X0 = -2.8, OF_X1 = 2.8, OF_Z1 = 3.6, ALTO = 3.35;
+const OF_X0 = -2.8, OF_X1 = 2.8, OF_Z1 = 3.6, ALTO = 3.8;
 const VID0 = 0.0, PU0 = 0.78, PU1 = 1.62;             // vidrio desde VID0; la puerta entre PU0 y PU1
 const DESK = { x0: -1.0, x1: 0.8, z0: -1.32, z1: -0.5, y: 0.76 };
 const RUB = { x: 0.1, z: -1.72 };                    // Rubén sentado detrás del escritorio
 const MON = { x: -1.42, z: -1.42, ry: 0.62, W: 1.0, H: 1.15 };   // (r1) pantalla vertical: llena el cuadro
-const CALE = { x: -0.42, y: 1.93, W: 0.44, H: 0.58 };   // (r2) más a la izquierda: no queda cortado en P5
+const CALE = { x: -0.37, y: 1.93, W: 0.44, H: 0.58 };   // (r2) más a la izquierda: no queda cortado en P5
 const DEP_Y = 0;                                      // (dist-devoluciones) la oficina A NIVEL del depósito
 const NIC = { x: 0.85, z: -1.55 };                     // Héctor sentado del otro lado del escritorio
 const OF = new THREE.Group(); scene.add(OF);

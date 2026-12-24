@@ -71,7 +71,7 @@ export const ELENCO = {
     barba: 0x3b2a22, barbaLarga: 0.35, barbaOpacidad: 0.42, camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.05,
     campera: { color: 0x365f28, cuello: MARCA.cr, cierre: MARCA.navy3, abierta: true }, pantalon: MARCA.navy2, zapatos: 0x3b2a20,
     panza: 0.98, nariz: 0.058, mejillas: 0xe39a86, alto: 1.03 },
-  // dist-el-sobrino (24-12): Rafa, el sobrino de Rubén (27, vive en Barcelona, armó la planilla): la piel de Rubén, castaño
+  // dist-el-sobrino (24-12): Rafa, el sobrino de Rubén (27, vive en Berlín, armó la planilla): la piel de Rubén, castaño
   // oscuro texturado, barba corta, buzo crema. Los lentes de marco navy y el gorro de cumpleaños se los pone tres.js.
   rafa: { nombre: "Rafa", piel: PIEL.media, pelo: 0x3b2a22, peinado: "texturado", texturaAlto: 0.7, cejasColor: 0x33241c,
     barba: 0x3b2a22, barbaLarga: 0.4, barbaOpacidad: 0.6, barbaBigote: false, camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr2, cuelloBotones: false, cuelloAlto: 0.05,

@@ -36,7 +36,7 @@
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x3afc00175c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "message": "[.WebGL-0x1a4c00191c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
@@ -53,12 +53,12 @@
           "height": 1920
         },
         "time": 0,
-        "url": "http://127.0.0.1:46147/"
+        "url": "http://127.0.0.1:38249/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x3afc00175c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "message": "[.WebGL-0x1a4c00191c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
@@ -75,12 +75,12 @@
           "height": 1920
         },
         "time": 0,
-        "url": "http://127.0.0.1:46147/"
+        "url": "http://127.0.0.1:38249/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x3afc00175c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "message": "[.WebGL-0x1a4c00191c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
@@ -97,12 +97,12 @@
           "height": 1920
         },
         "time": 0,
-        "url": "http://127.0.0.1:46147/"
+        "url": "http://127.0.0.1:38249/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x3afc00175c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+        "message": "[.WebGL-0x1a4c00191c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
@@ -119,7 +119,7 @@
           "height": 1920
         },
         "time": 0,
-        "url": "http://127.0.0.1:46147/"
+        "url": "http://127.0.0.1:38249/"
       }
     ]
   },
@@ -575,9 +575,9 @@
     "findingFiles": []
   },
   "saved": {
-    "id": "5e234414-51a0-43e2-932f-cd792f82e9c4",
+    "id": "55fa4d25-3305-452b-a32a-c8bf33a3435a",
     "revision": null,
-    "report": "/home/user/scalerics-reels/reels/dist-el-sobrino/.hyperframes/artifacts/checks/5e234414-51a0-43e2-932f-cd792f82e9c4.json",
+    "report": "/home/user/scalerics-reels/reels/dist-el-sobrino/.hyperframes/artifacts/checks/55fa4d25-3305-452b-a32a-c8bf33a3435a.json",
     "attribution": "inputs-changed"
   },
   "_meta": {

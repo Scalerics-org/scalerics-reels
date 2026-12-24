@@ -278,7 +278,7 @@ ambR(T.p2r, T.p3, -46); voz("f8", T.f8, 1.5, tel); whoosh(T.f9 - 0.1, -50); voz(
 // P3
 s("sfx/whoosh.mp3", T.p3 - 0.05, 0, { techo: -40 }); deposito(T.p3, T.p3s, -45); s("sfx/k-tick-1.wav", T.p3 + 0.03, 0, { techo: -44, vel: 0.9 }); caida(T.rot1, 0.85, -40); caida(T.rot2, 0.72, -39);
 whoosh(T.p3s - 0.03, -47); zumb(T.p3s, P1); oficina(T.p3s, P1, -48); toque(T.abre, -40); voz("n10", T.n10, 0.5); s("sfx/glitch-1.mp3", T.vuelve - 0.03, 0, { techo: -38, dur: 0.45, fin: 0.1 });
-whoosh(T.p3r - 0.03, -50); s("sfx/sorbo.wav", T.p3r + 0.3, 0, { techo: -40, dur: 0.5, fin: 0.1 }); voz("r11", T.r11, 1); s("sfx/stinger.wav", T.stinger, 0, { techo: -33, dur: 0.75, fin: 0.25, extra: 3 });
+whoosh(T.p3r - 0.03, -50); s("sfx/sorbo.wav", T.p3r + 0.3, 0, { techo: -40, dur: 0.5, fin: 0.1 }); voz("r11", T.r11, 1); s("sfx/stinger.wav", T.stinger, 0, { techo: -33, dur: 0.75, fin: 0.25, extra: 6 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -39, vel: 0.8 });
 s("voice/nar.wav", P1 + NAR0, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 + NAR0 - 0.3), r2(P1 + NAR0 + LEN.nar + 0.45)]);
@@ -295,7 +295,7 @@ whoosh(T.q2 - 0.03, -45); for (const t of T.reng) pop(t + 0.02, -41); for (let k
 whoosh(T.q3 - 0.03, -48); voz("n17", T.n17, 2.2); whoosh(T.q3i - 0.03, -47); pop(T.q3i + 0.16, -41); voz("r18", T.r18, 0.5); pop(T.rotRegla + 0.02, -43); ding(T.tilde, -40);
 whoosh(T.q3b - 0.03, -49); voz("n19", T.n19, 0); s("sfx/k-page-turn.wav", T.q3c - 0.04, 0, { techo: -39 }); whoosh(T.q3r - 0.03, -49); voz("r20", T.r20, 0);
 tono(T.tono2, 0.45); whoosh(T.q4 - 0.03, -45); ambR(T.q4, T.q4c, -45); voz("f21", T.f21, 0, tel); voz("r22", T.r22, 0.5); whoosh(T.q4p - 0.03, -52); voz("f23", T.f23, 2, tel);
-whoosh(T.q4c - 0.03, -48); oficina(T.q4c, DUR, -48); s("sfx/ding.mp3", T.q4c + 0.12, 0, { techo: -42, vel: 0.8 });
+whoosh(T.q4c - 0.03, -48); oficina(T.q4c, DUR, -48);
 // C
 whoosh(T.c - 0.03, -47); voz("r24", T.r24, 0); pop(T.palabra + 0.02, -42); pop(T.cierre + 0.05, -44);
 for (const t of [0, T.q1, T.q2]) s("sfx/k-tick-1.wav", t + 0.02, 0, { techo: -46, vel: 0.9 });   // los chips

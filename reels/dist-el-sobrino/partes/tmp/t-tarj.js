@@ -13,6 +13,7 @@ function herradura(per) {
       const a2 = lerp(a0, a1, u) + (az() - 0.5) * 0.07, e2 = e0 + eK * w + (az() - 0.5) * 0.09;
       const sz = s0 + sK * w + 0.008 * az(), k = 0.975;
       const x = R0 * k * Math.sin(a2) * Math.cos(e2), y = CC0 + R0 * 0.97 * k * Math.sin(e2), z = R0 * 0.95 * k * Math.cos(a2) * Math.cos(e2);
+      if (Math.cos(a2) > -0.8) continue;   // (r2) nada detrás de la oreja: con la cabeza girada parecía un audífono
       const m = mesh(bola, (i + n) % 4 ? pm : pm2, x, y, z); m.scale.set(sz, sz * h, sz); per.cabeza.add(m);
     }
   };
@@ -137,6 +138,7 @@ function ponerGlobo(g, cx, cy, s, objetivo, orden = 0) {
   if (!objetivo) return;
   const [ox, oy] = objetivo;
   const lado = cl((ox - cx) / (Wg / 2), -0.8, 0.8);
+  cola.children[0].position.x = (objetivo[2] === "lado" ? -12 * Math.sign(objetivo[0] - cx) : 12) / PXK;   // (r2) la sombra de la cola lateral cae para abajo, no para arriba
   if (objetivo[2] === "lado") {   // (dist-el-sobrino) la cola sale del costado, a la altura de la boca
     const s2 = Math.sign(ox - cx), mg = Math.min(90, H * 0.46), yy = cl(oy, cy - H / 2 + mg, cy + H / 2 - mg); cola.position.set((s2 * Wg) / 2 / PXK - (s2 * 4) / PXK, (cy - yy) / PXK, 0); cola.rotation.z = s2 * Math.PI / 2 - cl(Math.atan2(oy - yy, Math.abs(ox - cx - (s2 * Wg) / 2)), -0.5, 0.5) * s2; return;
   }

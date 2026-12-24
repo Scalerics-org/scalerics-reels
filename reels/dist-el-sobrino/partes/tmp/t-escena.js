@@ -3,7 +3,7 @@ const ROJO = "#e7a59d", VERDE = "#5ce611";
 const GL = {
   r2: crearGlobo(["¿Eso es un", "[error?]"], 68), n3: crearGlobo(["El [siete.]"], 84),
   r7: crearGlobo(["¿Qué [hace?]"], 84), f6: crearGlobo(["¿Tocaron", "la celda", "[amarilla?]"], 54), f8: crearGlobo(["No me [acuerdo.]"], 88), f9: crearGlobo(["Pero no la [toquen.]"], 80), r11: crearGlobo(["[Avanzamos.]"], 104),
-  r14: crearGlobo(["¿Se puede", "[tocar?]"], 68), n15: crearGlobo(["[Todo.]"], 88), r16: crearGlobo(["No [explotó.]"], 100), n17: crearGlobo(["¿Y esto", "[qué hace?]"], 92), r18: crearGlobo(["Lo dice [ahí.]"], 92),
+  r14: crearGlobo(["¿Se puede", "[tocar?]"], 68), n15: crearGlobo(["[Todo.]"], 88), r16: crearGlobo(["No [explotó.]"], 100), n17: crearGlobo(["¿Y esto", "[qué hace?]"], 92), r18: crearGlobo(["Lo dice [ahí.]"], 84),
   n19: crearGlobo(["¿Y a quién", "[llamamos?]"], 88), f23: crearGlobo(["¿Quién [habla?]"], 96),
 };
 {
@@ -11,7 +11,7 @@ const GL = {
   par("n1", ["Jefe, la planilla dice:", "[llamar a Rafa.]"], 50, [1]);
   par("f4", ["¡Tío!", "¡Te [acordaste!]"], 48, [1]);
   par("r5", ["Sí.", "[Error siete.]"], 76, [1]);
-  par("r20", ["Uh…", "[Rafa.]"], 108, [1]);
+  GL.r20a = crearGlobo(["Uh…"], 104); GL.r20 = crearGlobo(["Uh… [Rafa.]"], 104);   // (r2) un renglón: entra arriba de la cabeza y conserva la cola
   par("n10", ["La reinicié.", "[Error ocho.]"], 64, [1]);
   par("n13", ["Jefe, ¿facturo", "lo de [Héctor?]"], 62, []);
   par("f21", ["Tío.", "¿Qué", "[error] es?"], 54, [1, 2]);
@@ -27,7 +27,7 @@ const ROTU = {
 // ================= LOS ENCUADRES [px, py, pz, mx, my, mz, fov] =================
 const CAM_R = [RX + 0.03, 1.55, 1.45, RX + 0.03, 1.29, -1.5, 28.5];      // Rafa en la mitad de arriba
 const CAM_B = [0.3, 1.52, 1.35, 0.42, 1.335, -1.6, 36];                 // Rubén y Nico en la de abajo
-const D2 = (z, fov = 48, mx = 0.415, my = 1.35) => [0.41, 1.5, z - 0.22, mx, my, -1.6, fov];       // el plano a dos
+const D2 = () => [0.42, 1.5, 1.73, 0.425, 1.36, -1.6, 55];   // (r2) fijo: los dos enteros y el calendario completo       // el plano a dos
 const PLANOS = [
   ["P1", 0, null],
   ["P2", T.p2, null],
@@ -104,6 +104,7 @@ function poseNico(t, pa) {
   else if (pa === "Q3b") { Object.assign(pr, structuredClone(N_JEFE), { cejas: { alto: 0.7, ang: 0.45, asim: 0 }, boca: { sonrisa: 0.05, abierta: 0, ancho: 0.9 } }); estados(pr, t, [[fin("n19") + 0.2, { cabeza: { giro: -0.62, asiente: 0.0 }, ojos: { x: -0.6, y: 0.2 } }, 0.2]]); }
   else if (pa === "Q4") { Object.assign(pr, structuredClone(N_CEL), structuredClone(CONTENTO)); estados(pr, t, [[T.f21 + 0.7, { ...N_JEFE, boca: { sonrisa: 0.75 } }, 0.24], [T.r22 + CORTE.r22, N_CEL, 0.24]]); }
   else if (pa === "Q4c") { Object.assign(pr, structuredClone(N_CEL), { cejas: { alto: 0.8, ang: 0.4, asim: 0 }, boca: { sonrisa: -0.1, abierta: 0, ancho: 0.8 } }); estados(pr, t, [[T.q4c + 0.16, { ...N_JEFE }, 0.2]]); }
+  if (pa === "Q3" || pa === "Q3b" || pa === "Q4c") { pr.x = 0.94; pr.manoI = [0.24, -0.08, 0.08]; pr.manoD = [-0.24, -0.08, 0.02]; }   // (r2) en el plano a dos no se tocan
   for (const [k, a] of [["n1", 0.65], ["n3", 0.65], ["n10", 0.65], ["n13", 0.65], ["n15", 0.65], ["n17", 0.65], ["n19", 0.65]]) bocaVoz(pr, t, T[k], ENV[k], a);
   if (t < 0.1) pr.boca.abierta = Math.max(pr.boca.abierta, 0.35);   // el cuadro 0 ya lo encuentra hablando
   return pr;
