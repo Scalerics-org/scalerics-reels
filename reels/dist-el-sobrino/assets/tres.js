@@ -940,7 +940,7 @@ function ponerOficina(t, pa, nicoSi = true) {
   }
 }
 function ponerCasa(t, pa) {
-  rafa.raiz.visible = true; rafa.poner(poseRafa(t, pa)); celT.visible = true; celT.scale.setScalar(2.15);
+  rafa.raiz.visible = true; rafa.poner(poseRafa(t, pa)); celT.visible = !LIMPIO; celT.scale.setScalar(2.15);
   const vib = t < P2 ? en(t, T.p2, T.f4 - 0.05) : en(t, T.q4, T.f21 - 0.05); celT.position.set(CELP.x + (vib ? Math.sin(t * 150) * 0.0035 : 0), MESA.y + 0.098, CELP.z); celT.rotation.set(-0.62, 0, 0);
   llamas.forEach((f, i) => { f.scale.set(1 + 0.07 * Math.sin(t * 21 + i), 1 + 0.12 * Math.sin(t * 17 + i * 2), 1); f.rotation.z = 0.09 * Math.sin(t * 9 + i); });
 }
@@ -955,7 +955,7 @@ function renderAt(tIn) {
   verLugares([lugar]);
   for (const o of SUELTOS) o.visible = false;
   for (const p of TODOS) { p.raiz.visible = false; for (const b of p.brazos) b.mano.visible = true; }
-  dibujarR(t); dibujarT(t); dibujarMon(t, pa); CHAPAD.visible = false; calendario.visible = pa !== "C";
+  dibujarR(t); dibujarT(t); dibujarMon(t, pa); CHAPAD.visible = false; calendario.visible = pa !== "C" && !LIMPIO;
   if (pa === "C") { monitor.position.set(-0.475, 1.18, -2.0); monitor.rotation.y = 0.14; monitor.scale.setScalar(0.5); } else { monitor.position.set(MON.x, DESK.y, MON.z); monitor.rotation.y = MON.ry; monitor.scale.setScalar(1); }
   { const m = parte2 ? 0 : t >= T.p3 ? 20 : 0, h = !parte2 && t >= T.p3 ? 16 : 9; agujaM.rotation.z = -(m / 60) * Math.PI * 2; agujaH.rotation.z = -((h + m / 60) / 12) * Math.PI * 2; }
   const inserto = ["P2i", "Q1i", "Q2", "Q3i", "Q3c"].includes(pa);

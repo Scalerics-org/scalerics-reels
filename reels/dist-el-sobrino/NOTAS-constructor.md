@@ -40,7 +40,10 @@ Planos (s): P1 0 · P2 4,3 · P2i 9,5 · P2c 10,6 · P2r 12,3 · P3 15,6 · P3s 
 - El calendario dice 30 (cualquier lunes con 4 h de diferencia con Barcelona).
 - Portada: partida vertical, Rubén a la izquierda y Rafa a la derecha (uno arriba del otro no entraban en la mitad de arriba).
 
-@@MEZCLA@@
+## Mezcla
+Sobre el mp4: -13,95 LUFS, pico -2,5 dBTP. medir.py: mínimo voz-resto 14,1 LU. medir-sfx.py: máximo sin voz -32 LUFS. STT gastado: 107 s (52 tomas, medidas una sola vez).
+Render r1 (15 fps): 792 cuadros, 16 min 35 s contando la espera del candado.
+
 ## Pasadas propias
 - Armado (pv.sh): gorro cortado arriba, monitor más ancho que el cuadro, celular de Rafa cortado, colas de burbuja que no llegaban a la boca, monitor fuera de cuadro en el cierre.
 - Pasada 1 (cada 0,5 s desde 0,1): el chip tapaba "Fideos", el cursor tapaba "sin cargo", el rótulo rojo tocaba el chip, burbujas sobre el pelo de Nico, la bombilla suelta detrás
