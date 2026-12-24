@@ -108,10 +108,11 @@ const CAM_L = camA(1.75, 1.0, -3.0, 0.72, 0.83, -1.84, 42);        // el piloto 
 const CAM_1O = camA(3.55, 1.52, -0.95, 1.5, 1.52, -0.36, 42);
 const CAM_2A = camA(3.0, 1.74, 2.95, 0.55, 1.22, 0.42, 49);
 const CAM_2C = camA(3.35, 1.2, -0.26, 0.44, 1.2, -0.16, 45);
+const CAM_3C = camA(3.35, 1.28, -0.26, 0.44, 1.4, -0.16, 47);   // Q3c: más aire arriba para el total
 const CAM_2D = camA(4.75, 1.5, -0.03, 1.0, 1.36, -0.03, 54);
 const CAM_2O = camA(3.95, 1.5, -0.9, 1.75, 1.46, -0.83, 51);
 const CAM_3 = camA(5.75, 1.6, -0.2, 1.7, 1.25, -0.16, 53);
-const CAM_3O = camA(3.95, 1.5, -0.4, 1.66, 1.32, -0.14, 44);
+const CAM_3O = camA(3.95, 1.5, -0.4, 1.66, 1.28, -0.14, 48);
 const CAM_3M = camA(4.75, 1.62, -0.3, 1.74, 1.26, -0.46, 50);
 const CAM_3W = camA(3.75, 1.5, 0.35, 1.72, 1.46, 0.48, 43);
 const CAM_Q1O = camA(4.4, 1.52, 0.0, 1.45, 1.38, 0.1, 47);
@@ -133,14 +134,14 @@ const PLANOS = [
   ["P3m", T.p3m, [[T.p3m, ...CAM_3M], [T.p3i, ...push(CAM_3M, 0.06)]]],
   ["P3i", T.p3i, "bidon"],
   ["P3w", T.p3w, [[T.p3w, ...CAM_3W], [T.p3x, ...push(CAM_3W, 0.06)]]],
-  ["P3x", T.p3x, [[T.p3x, ...push(CAM_3O, 0.06)], [P1, ...push(CAM_3O, 0.15)]]],
+  ["P3x", T.p3x, [[T.p3x, ...push(CAM_3O, 0.04)], [P1, ...push(CAM_3O, 0.08)]]],
   // ---- parte 2 ----
   ["Q1", T.q1, [[T.q1, ...CAM_0], [T.q1o, ...push(CAM_0, 0.07)]]],
   ["Q1o", T.q1o, [[T.q1o, ...CAM_Q1O], [T.q1t, ...push(CAM_Q1O, 0.05)]]],
   ["Q1t", T.q1t, "tablet"],
   ["Q2", T.q2, "cel"],
   ["Q3a", T.q3a, [[T.q3a, ...CAM_2A], [T.q3c, ...push(CAM_2A, 0.04)]]],
-  ["Q3c", T.q3c, [[T.q3c, ...CAM_2C], [T.q3d, ...push(CAM_2C, 0.04)]]],
+  ["Q3c", T.q3c, [[T.q3c, ...CAM_3C], [T.q3d, ...push(CAM_3C, 0.04)]]],
   ["Q3d", T.q3d, [[T.q3d, ...CAM_2D], [T.q3o, ...push(CAM_2D, 0.03)]]],
   ["Q3o", T.q3o, [[T.q3o, ...CAM_2O], [T.q4, ...push(CAM_2O, 0.05)]]],
   ["Q4", T.q4, "tablet"],

@@ -1,5 +1,9 @@
 # taller-ya-que-estas · plan · TALLERES MECÁNICOS, dolor + solución (3D real), ~51,4 s estimados
 
+> **r1 (24-12): plan recortado y corregido. Lo que vale es `guion.txt`.** Sale la bocina en las dos partes: 4 agregados, 15 + 15 + 60 + 75 = 165 min = 2 h 45, 400 + 400 + 1.600 +
+> 2.000 = $ 4.400, totales 7.300 → 7.700 → 8.100 → 9.700 → 11.700, chips "11:45." y "12:05". Cartel "Una orden / más tarde…". El bidón y la tablet van en un carrito, el
+> asiento se vence con la puerta abierta y Walter va hacia la puerta de su auto, no al portón. Las tablas de abajo son las del plan original.
+
 **De qué trata.** Jueves 9:00: Walter trae el auto por el aceite, "nada más". Y ya que está: la luz, el limpiaparabrisas, la bocina, el
 asiento, la ventanilla. A las 12:00 Óscar va a cobrar solo el aceite, porque lo otro eran pavadas, y el aceite es lo único que no
 se hizo. Parte 2: cada "ya que estás" entra a la orden con minutos y precio, Walter confirma el total y al cerrar no queda nada sin cobrar.

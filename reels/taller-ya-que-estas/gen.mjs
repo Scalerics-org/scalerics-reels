@@ -202,7 +202,7 @@ for (const [k, a, b, sub, txt, num, cls, px, hora] of CONT) {
     P .r .num { background: ${RED}; color: ${CR}; }
     P .tk { display: inline-block; vertical-align: -8px; margin-right: 14px; }`,
     html: `      <div class="pos"><div class="caja ${cls}">${sub ? `<div class="sub">${sub}</div>` : ""}<div class="lin">${txt}<span class="num">${num}</span></div>${v ? `<div class="conf">${tk(46)}Confirmó Walter · ${hora}</div>` : ""}</div></div>`,
-    js: k === "n1" ? `      tl.fromTo(q(".caja"), { scale: 0.7 }, { scale: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: true }, 0);` : `      tl.fromTo(q(".num"), { scale: 1.04 }, { scale: 1.42, duration: 0.1, ease: "power2.out", immediateRender: true }, 0);
+    js: k === "n1" ? `      tl.fromTo(q(".caja"), { scale: 0.7 }, { scale: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: true }, 0);` : `      tl.fromTo(q(".num"), { scale: 1.04, transformOrigin: "0% 50%" }, { scale: 1.24, duration: 0.1, ease: "power2.out", immediateRender: true }, 0);
       tl.to(q(".num"), { scale: 1, duration: 0.26, ease: "back.out(2)" }, 0.12);
       tl.fromTo(q(".caja"), { scale: 1.02 }, { scale: 1.07, duration: 0.1, ease: "power2.out", immediateRender: true }, 0);
       tl.to(q(".caja"), { scale: 1, duration: 0.24, ease: "sine.out" }, 0.12);`,
@@ -358,9 +358,9 @@ calle(P2, DUR, -50);
 voz("w2", T.w2b, 0.5);
 whoosh(T.q1o - 0.04, -48); voz("o15", T.o15, 0.5);
 whoosh(T.q1t - 0.04, -46); toque(T.fila, -41); for (let i = 0; i < 5; i++) tic(T.gira + i * 0.07, -45.5); ding(T.gira + 0.42, -41.5); pop(T.rotQ1, -46);
-whoosh(T.q2 - 0.04, -47); noti(T.q2 + 0.1, -39); voz("w16", T.w16, 2.5); toque(T.conf - 0.02, -40); ding(T.conf + 0.12, -39);
+whoosh(T.q2 - 0.04, -47); noti(T.q2 + 0.1, -40.5); voz("w16", T.w16, 2.5); toque(T.conf - 0.02, -40); ding(T.conf + 0.12, -39);
 whoosh(T.q3a - 0.04, -47); barridas(T.q3a + 0.04, T.q3c - 0.1, -42, 0.383); ding(T.t1, -39);
-whoosh(T.q3c - 0.04, -48); crac(T.crac2, -38.5); adentro("w17", T.w17, 0.5); ding(T.t2 + 0.06, -41);
+whoosh(T.q3c - 0.04, -48); crac(T.crac2, -40.5); adentro("w17", T.w17, 0.5); ding(T.t2 + 0.06, -43);
 whoosh(T.q3d - 0.04, -48); tapada("w7", T.w7b, 1, T.m8b); voz("m8", T.m8b, -2.5);
 whoosh(T.q3o - 0.04, -48); voz("o18", T.o18, 1); ding(T.t3, -39);
 whoosh(T.q4 - 0.04, -46); for (let i = 0; i < 5; i++) toque(T.lista + i * 0.14, -43); ding(T.totalQ4, -41); pop(T.pavQ4, -42); voz("m19", T.m19, -1);

@@ -20,7 +20,7 @@ function renderAt(tIn) {
   // ---- autos y elevador ----
   ponerElevador(H_ELEV, 0); autoG.position.set(LX, Y_GRAC, LZ);
   const uw = autoW.userData; let yW = 0, rzW = 0;
-  { const tc = pa === "P2c" ? T.crac : pa === "Q3c" ? T.crac2 : null; if (tc !== null) { const u = sg(t, tc + 0.42, tc + 0.95); if (u > 0 && u < 1) yW = -0.022 * Math.exp(-u * 4) * Math.sin(u * 20); } }
+  { const tc = pa === "P2c" ? T.crac : pa === "Q3c" ? T.crac2 : null; if (tc !== null) { const u = sg(t, tc + 0.42, tc + 0.95); if (u > 0 && u < 1) yW = -0.012 * Math.exp(-u * 4) * Math.sin(u * 20); } }
   autoW.position.set(CARW.x, yW, CARW.z); autoW.rotation.set(0, CARW.giro, rzW); autoW.updateMatrixWorld(true);
   uw.patentes.forEach((o) => (o.visible = true));
   pilotoI(!["P1", "P1o", "Q1", "Q1o", "Q1t", "Q2"].includes(pa) || (pa === "P1" && (en(t, T.push + 0.42, T.push + 0.5) || en(t, T.push + 0.58, T.push + 0.62))), t < T.q4);   // el falso contacto: amaga a prender y se apaga
@@ -98,7 +98,7 @@ function renderAt(tIn) {
     else if (pa === "P1") { const [g, e] = fase("w2", T.w2); ponerGlobo(g, 540, 420, e, null, 1); }
     if (pa === "P1o") habla("o3", oscar, T.o3, { sobre: 100 });
     if (pa === "P2a") habla("w4", walter, T.w4, { dual: true, sobre: 90 });
-    const crac = (tc, hasta) => { if (t >= tc && t < hasta) ponerGlobo(GL.crac, 290, 545, ent(tc), enPantalla(AW(0.55, 0.62, -0.4)), 2); };
+    const crac = (tc, hasta) => { if (t >= tc && t < hasta) ponerGlobo(GL.crac, 250, pa === "Q3c" ? 640 : 545, ent(tc), enPantalla(AW(0.55, 0.62, -0.4)), 2); };
     const mano = (k, t0, cy) => { if (t >= t0 - 0.04) ponerGlobo(GL[k], 330, cy, ent(t0 - 0.04), enPantalla(bocaW(walter)), 1); };   // la voz sale de adentro
     if (pa === "P2c") { if (t < T.crac) habla("w5", walter, T.w5, { sobre: 80 }); crac(T.crac, T.w6 - 0.04); mano("w6", T.w6, 560); }
     if (pa === "P2d") { if (t < T.m8 - 0.04) habla("w7", walter, T.w7, { sobre: 120 }); else habla("m8", maxi, T.m8, { sobre: 90 }); if (t >= T.n4) { rot("vent", T.n4, 1380, 540); guia(0, T.n4, 540, 1380 - ROT_.vent.userData.H / 2 - 6, AW(0.95, 1.08, -0.02)); } }
@@ -113,7 +113,7 @@ function renderAt(tIn) {
     if (pa === "Q1o") habla("o15", oscar, T.o15, { sobre: 100, minY: 250 });
     if (pa === "Q1t") rot("q1", T.rotQ1, 1630);
     if (pa === "Q2") { if (t >= T.w16 - 0.04) ponerGlobo(GL.w16, 540, 1560, ent(T.w16 - 0.04), [420, 1990], 1); };
-    if (pa === "Q3c") { crac(T.crac2, T.w17 - 0.04); mano("w17", T.w17, 620); }
+    if (pa === "Q3c") { crac(T.crac2, T.w17 - 0.04); mano("w17", T.w17, 650); }
     if (pa === "Q3d") { if (t < T.m8b - 0.04) habla("w7", walter, T.w7b, { sobre: 100, minY: MQ }); else habla("m8", maxi, T.m8b, { sobre: 80, minY: MQ }); }
     if (pa === "Q3o") habla("o18", oscar, T.o18, { sobre: 90, minY: MQ });
     if (pa === "Q4" && t >= T.m19 - 0.04) { const [g, e] = fase("m19", T.m19); ponerGlobo(g, 540, 330, e, [200, 20], 1); }   // la cola sale de cuadro: habla Maxi, afuera

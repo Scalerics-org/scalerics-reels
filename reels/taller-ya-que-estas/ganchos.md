@@ -21,7 +21,7 @@ Es el mejor chiste suelto, pero necesita haber oído la frase cuatro veces. Qued
 Nombra el dolor enseguida, pero quema el remate y obliga a un salto en el tiempo que en mudo no se entiende.
 
 ## El remate
-- **"Jefe… el aceite no lo hicimos."** Lo único que Óscar iba a cobrar es lo único que no hizo. Cinco arreglos, tres horas, $ 0.
+- **"Jefe… el aceite no lo hicimos."** Lo único que Óscar iba a cobrar es lo único que no hizo. Cuatro arreglos, 2 h 45, $ 0.
 - Remate del remate: **"Ah. ¿Entonces no te debo nada?"**, Walter lo pregunta en serio, sin viveza.
 - Remate de la parte 2: Óscar da vuelta la frase: **"Walter… ya que estás." / pausa / "Pagame."** / **"Y sí. Ya que estoy."**
 - Descartado: que Walter se enoje con la cuenta. Lo deja mal parado y es otro dolor.

@@ -10,11 +10,11 @@ Los números son del caso inventado y cierran entre sí. Consultado el 24-12-202
   pesa (visto solo en el resumen del buscador; la página dio 403).
   https://www.bodyshopbusiness.com/viewpoint-include-all-your-labor-operations-because-you-deserve-it/
 - Son opiniones de oficio de Estados Unidos, no mediciones. **Ojo:** los del foro lo defienden como atención al cliente. Por eso el
-  reel no dice "no regales": muestra tres horas que nadie anotó.
+  reel no dice "no regales": muestra casi tres horas que nadie anotó.
 
 ## Hora de taller: $ 1.600 (caso)
 - La misma de `taller-la-de-diez`. El Laburante, Uruguay 2026: hora de mano de obra $ 800 a $ 1.800; service básico de aceite y filtros
-  $ 3.000 a $ 8.000. https://ellaburante.com/uy/blog/cuanto-cobra-un-mecanico-en-uruguay
+  $ 3.000 a $ 8.000 (aclara que los repuestos se cotizan aparte). https://ellaburante.com/uy/blog/cuanto-cobra-un-mecanico-en-uruguay
 - No encontré una segunda fuente independiente en pesos uruguayos (WOMS llega a $ 1.819 y aclara que su ejemplo es inventado:
   https://woms.uy/recursos/precio-hora-taller). Por eso la tarifa **no se muestra como dato** ni se dice que sea "el precio".
 
@@ -24,12 +24,12 @@ Los números son del caso inventado y cierran entre sí. Consultado el 24-12-202
 | Aceite y filtro (lo pedido; el precio de `taller-quien-autorizo`) | 20 | $ 7.300 (precio cerrado) | $ 7.300 |
 | Luz de atrás (falso contacto) | 15 | $ 400 | $ 7.700 |
 | Limpiaparabrisas (regular) | 15 | $ 400 | $ 8.100 |
-| Bocina (contacto) | 15 | $ 400 | $ 8.500 |
-| Asiento (traba del respaldo) | 60 | $ 1.600 | $ 10.100 |
-| Ventanilla (guía trabada) | 75 | $ 2.000 | $ 12.100 |
-- Los cinco agregados: 15 + 15 + 15 + 60 + 75 = **180 min = 3 horas** · 400 + 400 + 400 + 1.600 + 2.000 = **$ 4.800** = 3 × $ 1.600.
+| Asiento (traba del respaldo) | 60 | $ 1.600 | $ 9.700 |
+| Ventanilla (guía trabada) | 75 | $ 2.000 | $ 11.700 |
+- Los cuatro agregados: 15 + 15 + 60 + 75 = **165 min = 2 h 45** · 400 + 400 + 1.600 + 2.000 = **$ 4.400** = 2,75 × $ 1.600.
+- Las confirmaciones de Walter en pantalla: aceite 9:00-9:20 · luz confirmada 9:02, hecha 9:20-9:35 · limpiaparabrisas 9:35 · asiento 9:50 · ventanilla 10:50, termina 12:05.
 - Son solo mano de obra, sin repuestos: por eso son regulaciones y contactos, no piezas nuevas.
-- Parte 1: 9:00 + 3 h = **12:00**, sin aceite. Parte 2: 20 min de aceite + 3 h = **12:20**.
+- Parte 1: 9:00 + 2 h 45 = **11:45**, sin aceite. Parte 2: 20 min de aceite + 2 h 45 = **12:05**.
 - "Cobrado: $ 0" es de Walter ese día: Óscar solo pensaba cobrar el aceite, y no está hecho.
 - "Sin cobrar: $ 0" es de esa orden, no una promesa general.
 - Los tiempos de cada arreglo son del caso, no una referencia de cuánto llevan. Los "veinte minutos" del aceite son los de `taller-filtro`.
