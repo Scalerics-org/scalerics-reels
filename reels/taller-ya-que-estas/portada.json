@@ -1,7 +1,7 @@
 {
- "t": 0.9,
- "chica": "Son las 9:40.",
- "grande": "¿Y la de diez?",
+ "t": 2.75,
+ "chica": "Jueves, 9:00.",
+ "grande": "¿Ya que estás…?",
  "sello": "TALLERES",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
@@ -9,7 +9,7 @@
  "foco": "30%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
- "fondo_limpio": "portada-src/fondo-limpio-0.9.png",
+ "fondo_limpio": "portada-src/fondo-limpio-2.75.png",
  "interlineado": 1.05,
  "separacion": 12
 }
