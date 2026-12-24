@@ -1,8 +1,7 @@
 # taller-ya-que-estas · notas del constructor (24-12) · wip en reel/taller-ya-que-estas
 
 Forma de taller-la-de-diez. Todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/*.html, index.html, assets/audio/mezcla.wav).
-**`gen.mjs` se arma con `python3 partes/tmp/mkgen.py`** (parte del gen.mjs de taller-la-de-diez y le aplica los cambios): o se edita mkgen.py, o
-se deja de usarlo y se edita gen.mjs, pero no las dos cosas. La escena 3D se arma con `./mk.sh` desde `partes/tmp/t-*.js` (editar las partes, nunca tres.js):
+(desde r1 se edita gen.mjs directo; mkgen.py ya no existe.) La escena 3D se arma con `./mk.sh` desde `partes/tmp/t-*.js` (editar las partes, nunca tres.js):
 - `t-head` infraestructura y taller (elevador corrido a x = -3,45, banco al fondo, vereda de enfrente con cielo y toldos, piloto con marco) · `t-mundo` lo
   nuevo: el auto de Walter DE COSTADO y todo escrito en su marco (`AW(a, y, b)`: a metros hacia afuera del lado del conductor, b hacia la
   trompa; `AP`, `camA`), piloto con dos estados (`pilotoI`), `LIMPIA` (pivotes), `RESP` (respaldo que se vence), `VID` (vidrio cerrado), `crearBidon`,
@@ -14,7 +13,7 @@ se deja de usarlo y se edita gen.mjs, pero no las dos cosas. La escena 3D se arm
 ```
 bash partes/reintentar.sh ; bash partes/medir-tomas.sh   # ya hechos, NO repetir (partes/rec/medidas.tsv)
 bash partes/procesar.sh          # assets/voice/ desde las tomas elegidas (sin STT)
-python3 partes/tmp/mkgen.py ; ./mk.sh ; node gen.mjs     # SINAUDIO=1 sin mezcla · MEDIR=1 stems · LIMPIO=1 portada
+./mk.sh ; node gen.mjs     # SINAUDIO=1 sin mezcla · MEDIR=1 stems · LIMPIO=1 portada
 python3 medir.py ; python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav ; python3 lineas.py
 ./pk.sh nombre crac+0.1 q5e+0.5   # solo 3D, tiempos relativos a los beats · ./pv.sh "t1,t2" nombre
 ./snap.sh "$(python3 cortes.py)" cortes ; ./pasada-snap.sh p1 0.5 0 ; ./cxc.sh nombre desde hasta
@@ -68,3 +67,25 @@ después `SINAUDIO=1 node gen.mjs` y desde la raíz `node herramientas/portada.m
   (cara de ~150 px) y Maxi roza el borde izquierdo. · P2a / Q3a: el parante le tapa parte de la cara a Walter. · P2b / Q3b: patente cortada ("4127").
 - Caída: un cuadro (~9,59 y ~34,73) con un pedacito de manga suelto adentro del auto. · P3m: el ojo de atrás de Maxi asoma 2 o 3 cuadros al girar.
 - El falso contacto del piloto dura 0,08 y 0,04 s: a 15 fps casi no se ve. · Q5: el carrito y el bidón quedan fuera de cuadro.
+
+## Corrección r1 (revision-arte-r1, revision-sonido-r1, revision-guion-r1 + decisiones del coordinador)
+**53,0 s** · parte 1 0-23,9 · cartel 23,9-26,1 · parte 2 26,1-49,67 · cierre 49,67-52,97 (3,3) · **parte 2 + cierre 26,9 s = 51 %**. Los tiempos y planos de
+arriba son los de r1; los nuevos están en guion.txt y en `T` (assets/tiempos3d.js).
+- **Sale la bocina** (P2b y Q3b): 4 agregados, 2 h 45, $ 4.400, totales 7.300 → 7.700 → 8.100 → 9.700 → 11.700, 11:45 y 12:05. Rehecho en pantallas, rótulos,
+  guion, plan (nota arriba; las tablas son las viejas), fuentes, ganchos y descripción.
+- **La caída (P2c, Q3c), de nuevo:** puerta abierta (`ABIERTO` en t-mundo: carrocería con el hueco de verdad), butaca verde con `RESP` a la vista, Walter de costado
+  con la cara a cámara. `caidaDe(t, tc)`: amague 0,12 s, 0,42 s de caída, un rebote; quedan la panza, los zapatos y una mano con el índice en alto. "¡CRAC!" las dos veces.
+- **Cabina 18 % más alta** (`CAB_K`): el pelo ya no atraviesa el techo ni el marco corta las cejas. En P2a Walter va sentado, sin puños en la ventanilla.
+- **Contraste:** paredes navy claro, zócalo crema, vereda de enfrente azul. · **Cartel** "Una orden / más tarde…" con toma nueva (14-d; "al día" no salía limpio).
+- **Contador:** el número crece (84 → 128 px), golpea hacia arriba y se pone rojo apagado en × 3 y × 4. En la parte 2, "Confirmó Walter · hora" (9:02, 9:35, 9:50, 10:50).
+- **Arte:** ACEITE entero en P3o y P3m, el rótulo se va en el corte a Maxi, Walter saluda con la otra mano, "Sin cobrar: $ 0" entero en el cierre, "Cobrado: $ 0" 1,2 s y
+  más grande, cuello y ruedo de la campera, nuca con mechones (`NUCA`), sin volante en P3w, los dos limpiaparabrisas en cuadro, toque de Confirmar centrado, etiqueta "la
+  ventanilla: no baja", colas en "Dale." y en la burbuja de Q4.
+- **Sonido:** M1 (la "Y" entera) · M2 `partes/deglitch.py`, también en medir-tomas.sh de esta carpeta · M3 dos pasabajos de 420 Hz y la mitad de volumen desde que habla Maxi · M5 0,32 s
+  de aire después de "Pagame." · M6 · M7 (2,1 s) · M8 o18 = 18-c · M9 o9 = 09-d, toma nueva. M4 ya no aplica. STT total: 130 s.
+- **Dudoso:** o9 (el STT oye "quizá aquí estoy"; las tres tomas nuevas se oyeron mal, se eligió por los cuatro golpes de voz separados). · En la caída, 6-7 cuadros en que un pedazo de la cabeza
+  asoma a la derecha del parante. · El murmullo del vidrio queda cerca de la música en 35,9 s (es a propósito). · Los minutos no entran en la orden final. ·
+  29-34 s sigue con una sola palabra. · Cierre 3,3 s.
+- **Render r2** (15 fps): 40 min 40 s, -14,0 LUFS, pico -3,1 dBTP. check 0 errores. Voz-resto mínimo 6,3 LU (el murmullo); un tramo sin voz (34,0 s) a -30,7.
+- Pasada: cada 0,5 s + un cuadro antes y después de cada corte; la caída de P2c cuadro por cuadro a 30 fps, la de Q3c en 6 cuadros. Corregido ahí: "¡CRAC!" tapado por el total en Q3c, el
+  golpe del número tapaba "estás" y "Total", ACEITE cortado abajo en P3o y P3x, una franja del piso que parpadeaba al rebotar el auto. Mp4 mirado a 3,75 cuadros por segundo.
