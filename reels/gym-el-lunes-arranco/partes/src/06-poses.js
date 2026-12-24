@@ -41,7 +41,7 @@ const pedaleo = (t, n, desde) => (t >= desde ? FASE0(n) + 2 * Math.PI * CAD * (t
 const pedalea = (t, n, desde, extra = {}) => { const f = pedaleo(t, n, desde); return { fase: f, inclina: 0.24, bob: Math.abs(Math.sin(f)) * 0.012, ...extra }; };
 // ---- dónde está cada uno ----
 const LP = { x: XC - 0.49, z: 1.02, giro: 0.62 }, MP = { x: XC + 0.56, z: 0.82, giro: -0.5 };       // la vereda, el plano a dos (P1, P2, Q3)
-const LP4 = { x: XC - 0.5, z: 1.02, giro: 0.7 };
+const LP4 = { x: XC - 0.46, z: 1.02, giro: 0.7 };
 const DEDO_UP = { manoI: [0.38, 0.5, 0.26], codoI: [0.9, -1, 0.1], dedoI: 1 };
 const BIZ_MANO = { manoD: [-0.36, 0.14, 0.25], codoD: [-0.8, -0.8, -0.1] };
 const enP1 = (t) => t < T.p3, enQ3 = (t) => t >= T.q3 && t < T.q4;
@@ -160,7 +160,7 @@ function poseMauroG(t, pa) {
     p.t = t; bocaVoz(p, t, T.m14, ENV.m14, 0.6); return p;
   }
   if (t >= T.c) {
-    const p = poseEn(t, [[T.c - 0.3, { x: 0.02, y: TAR.h, z: -3.86, giro: Math.PI, ...aC(0.0, 0.0, 0.04), ...E_.amable, boca: { sonrisa: 0.6, abierta: 0, ancho: 1.05 }, ...BRAZOS.costado, manoD: [-0.42, 0.62, 0.24], codoD: [-1, -0.7, 0], manoI: [0.3, 0.12, 0.12] }], [T.palabra + 0.1, { ...aC(0.0, 0.06, -0.03), cejas: { alto: 0.55, ang: 0.05 } }, 0.25], [T.palabra + 1.0, { ...aC(0.02, 0.0, 0.05) }, 0.4]]);
+    const p = poseEn(t, [[T.c - 0.3, { x: 0.02, y: TAR.h, z: -3.86, giro: Math.PI, ...aC(0.0, 0.0, 0.04), ...E_.amable, boca: { sonrisa: 0.6, abierta: 0, ancho: 1.05 }, ...BRAZOS.costado, manoD: [-0.36, 0.6, 0.26], codoD: [-1, -0.7, 0], manoI: [0.3, 0.12, 0.12] }], [T.palabra + 0.1, { ...aC(0.0, 0.06, -0.03), cejas: { alto: 0.55, ang: 0.05 } }, 0.25], [T.palabra + 1.0, { ...aC(0.02, 0.0, 0.05) }, 0.4]]);
     p.t = t; bocaVoz(p, t, T.m15, ENV.m15, 0.65); return p;
   }
   return fuera(t, 2);

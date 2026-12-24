@@ -48,11 +48,11 @@ function dibujarWeb(x, W, H, { paso = 0, sel = 0, dx = 0, dy = 0, ap = 0, conDed
   if (paso === 3) {
     txt(x, "Tu inscripción", 44, 366, 900, 80, "#0b1220"); caja2d(x, 36, 446, W - 72, 480, 44, "#ffffff", "#16243d", 8);
     txt(x, "Plan mensual", 80, 540, 800, 66, "#4a5266"); txt(x, "$ 1.900", 80, 654, 900, 130, "#0b1220"); txt(x, "Arrancás", 80, 772, 800, 56, "#4a5266"); txt(x, "lunes, 19:00", 80, 852, 900, 88, "#0b1220");
-    if (pagado) { caja2d(x, 36, 990, W - 72, 260, 48, "#0b1220"); txt(x, "Pago", 130, 1124, 900, 150, "#5ce611"); tilde(x, 640, 1118, 120, "#5ce611", 30); } else boton(990, "Pagar $ 1.900", ap > 0, 240, 90);
+    if (pagado) { caja2d(x, 36, 990, W - 72, 260, 48, "#0b1220"); txt(x, "Pago", 130, 1124, 900, 150, "#5ce611"); tilde(x, 640, 1118, 120, "#5ce611", 30); } else boton(990, "Pagar $ 1.900", ap > 0, 240, 84);
   }
   if (paso === 4) {
     x.fillStyle = "#5ce611"; x.fillRect(0, 280, W, 390); txt(x, "Listo,", 48, 390, 900, 130, "#0b1220"); txt(x, "Leandro.", 48, 540, 900, 150, "#0b1220"); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(W - 136, 390, 78, 0, 7); x.fill(); tilde(x, W - 138, 388, 76, "#5ce611", 20);
-    txt(x, "Tu primera clase", 48, 748, 800, 64, "#4a5266"); txt(x, "lunes", 48, 858, 900, 140, "#0b1220"); txt(x, "19:00", 48, 996, 900, 140, "#0b1220"); bici2d(x, 640, 1040, 1.15, "#1f3254"); txt(x, "Spinning · bici 5", 48, 1122, 800, 70, "#0b1220");
+    txt(x, "Tu primera clase", 48, 748, 800, 64, "#4a5266"); txt(x, "lunes", 48, 858, 900, 140, "#0b1220"); txt(x, "19:00", 48, 996, 900, 140, "#0b1220"); bici2d(x, 650, 1044, 0.92, "#1f3254"); txt(x, "Spinning · bici 5", 48, 1122, 800, 70, "#0b1220");
   }
   if (conDedo) dedo(x, dx, dy, ap);
 }
@@ -82,7 +82,7 @@ function fondoInserto(g, tipo) {
 const inserto = (tipo, opc) => { const I = { g: new THREE.Group() }; fondoInserto(I.g, tipo); I.cel = crearCelInserto(CW, CH, 540, CCY, 32, opc); I.g.add(I.cel.g); pegarACamara(I.g, camera, 10); I.g.visible = false; return I; };
 const INS = { P3i: inserto("living", { funda: MARCA.navy }), Q1i: inserto("living", { funda: MARCA.navy }), P4i: inserto("calle", { funda: MARCA.navy }), Q2i: inserto("dorm", { funda: MARCA.navy }) };
 // el recorrido del dedo en la página: [t, x, y]; entre claves, suave
-const CAMINO = () => [[T.q1i, 760, 1700], [T.anotar - 0.12, 712, 1362], [T.anotar + 0.12, 712, 1362], [T.web1 + 0.18, 740, 1180], [T.mensual - 0.06, 716, 756], [T.mensual + 0.14, 716, 756], [T.web2 + 0.06, 720, 1040], [T.duda, 660, 1190], [T.sube2, 660, 1190], [T.este - 0.05, 716, 792], [T.este + 0.16, 716, 792], [T.web3 + 0.1, 730, 1300], [T.pagar - 0.05, 716, 1196], [T.pagar + 0.12, 716, 1196], [T.pago + 0.3, 900, 1900], [DUR, 900, 1900]];
+const CAMINO = () => [[T.q1i, 760, 1700], [T.anotar - 0.12, 712, 1362], [T.anotar + 0.12, 712, 1362], [T.web1 + 0.18, 740, 1180], [T.mensual - 0.06, 716, 756], [T.mensual + 0.14, 716, 756], [T.web2 + 0.06, 720, 1040], [T.duda, 660, 1190], [T.sube2, 660, 1190], [T.este - 0.05, 716, 792], [T.este + 0.16, 716, 792], [T.web3 + 0.1, 730, 1300], [T.pagar - 0.05, 742, 1218], [T.pagar + 0.12, 742, 1218], [T.pago + 0.3, 900, 1900], [DUR, 900, 1900]];
 let CAMI = null;
 function dedoEn(t) { CAMI ??= CAMINO(); let i = 0; while (i + 1 < CAMI.length - 1 && CAMI[i + 1][0] <= t) i++; const a = CAMI[i], b = CAMI[i + 1], u = eio(sg(t, a[0], b[0])); let x = lerp(a[1], b[1], u), y = lerp(a[2], b[2], u); if (t > T.duda && t < T.sube2) { const k = Math.sin((t - T.duda) * Math.PI * 5.2); x += 12 * k; y += -16 * Math.abs(k); } return [Math.round(x), Math.round(y)]; }
 function dibujarInterfaz(t, pa) {

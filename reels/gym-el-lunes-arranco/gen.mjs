@@ -137,8 +137,8 @@ const CHIP = `
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 50px; right: 50px; top: 170px; padding: 8px 4px 20px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
-    P .tx { font: 900 156px/1.06 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
+    P .caja { position: absolute; left: 60px; right: 60px; top: 150px; padding: 8px 4px 20px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
+    P .tx { font: 900 142px/1.06 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 24px; }
     P .sel b { position: absolute; inset: 0 0 -8px; background: ${G}; border: 7px solid ${CR}; border-radius: 14px; }
     P .sel em { position: relative; font-style: normal; }`,
@@ -148,9 +148,9 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", 0, T.sube, "Lunes, 19:00.", "", 420], ["s01b-chip", T.sube, T.p1c, "Lunes, 19:00.", "", 190],
+  ["s01-chip", 0, T.sube, "Lunes, 19:00.", "", 366], ["s01b-chip", T.sube, T.p1c, "Lunes, 19:00.", "", 190],
   ["s02-chip", T.p3, T.p3i, "Jueves, 23:40.", "", 190], ["s03-chip", T.p3b, T.p4, "23:55.", "rojo", 190], ["s04-chip", T.p4, T.p4m, "Viernes, 9:00.", "", 190],
-  ["s05-chip", r2(P2 + 0.02), T.q1i, "Jueves, 23:40.", "verde", 190], ["s06-chip", T.q2m, T.q2i, "Viernes, 6:10.", "verde", 190],
+  ["s05-chip", r2(P2 + 0.02), T.q1i, "Jueves, 23:40.", "verde", 190], ["s06-chip", T.q2m, T.q2i, "Viernes, 6:10.", "verde", 140],
   ["s07-chip", T.q3, T.q3c, "Lunes, 19:00.", "verde", 190], ["s08-chip", T.q4, T.q4b, "19:50.", "verde", 190],
 ];
 for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
@@ -164,12 +164,12 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
   });
 }
 // EL CONTADOR del montaje: «El lunes arranco» × 2, × 3, × 4 (el número crece y golpea en cada corte)
-for (const [k, a, b, num, px] of [["n2", T.p2, T.p2b, "× 2", 150], ["n3", T.p2b, T.p2c, "× 3", 176], ["n4", T.p2c, T.p3, "× 4", 204]]) {
+for (const [k, a, b, num, px] of [["n2", T.p2, T.p2b, "× 2", 150], ["n3", T.p2b, T.p2c, "× 3", 168], ["n4", T.p2c, T.p3, "× 4", 186]]) {
   const id = `s2-${k}`, dur = r2(b - a);
   ESC.push([id, a, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .pos { position: absolute; left: 0; right: 0; top: 170px; text-align: center; }
+    P .pos { position: absolute; left: 0; right: 0; top: 130px; text-align: center; }
     P .caja { display: inline-block; padding: 16px 40px 22px; border-radius: 34px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 12px 14px 0 rgba(3,6,12,0.55); white-space: nowrap; transform-origin: 50% 0%; }
     P .lin { font: 900 74px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${CR}; }
     P .num { display: inline-block; margin-top: 8px; padding: 0 36px 12px; border-radius: 20px; background: ${G}; color: ${NAVY}; font: 900 ${px}px/1.05 "Lexend", sans-serif; }`,
@@ -260,7 +260,7 @@ for (const [k, a, b, num, px] of [["n2", T.p2, T.p2b, "× 2", 150], ["n3", T.p2b
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 70px; right: 70px; top: 1470px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 70px; right: 70px; top: 1506px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 46px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Se anotan y pagan desde el celular,</div><div class="a">a cualquier hora</div><div class="b">scalerics.com</div></div>`,

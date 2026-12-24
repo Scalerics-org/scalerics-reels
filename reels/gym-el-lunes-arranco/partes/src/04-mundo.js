@@ -78,6 +78,7 @@ const XC = 60;
 const CALLE = new THREE.Group(); CALLE.position.set(XC, 0, 0); scene.add(CALLE);
 const VIDRIO = new THREE.MeshBasicMaterial({ color: 0xcfe0e8, transparent: true, opacity: 0.14, depthWrite: false });
 const ALERO = { x0: -1.75, x1: 1.75, z1: 1.0, y: 2.42 };
+const LETRERO = new THREE.Group();     // se esconde mientras el título o el contador lo taparían a medias
 const LUZ_CALLE = [];     // materiales básicos de la calle que se apagan de noche: [material, factor de noche]
 const basicoCalle = (tex, noche, dia = 1) => { const m = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); LUZ_CALLE.push([m, noche, dia]); return m; };
 {
@@ -103,8 +104,8 @@ const basicoCalle = (tex, noche, dia = 1) => { const m = new THREE.MeshBasicMate
     plano2(1.9, 1.4, basicoCalle(vidriera(f), 0.16), s * 1.95, 1.45, 0.012);
     for (const [w, h, x, y] of [[1.98, 0.07, 1.95, 2.18], [1.98, 0.07, 1.95, 0.72], [0.07, 1.44, 0.98, 1.45], [0.07, 1.44, 2.92, 1.45], [0.04, 1.44, 1.95, 1.45]]) add(caja(w, h, 0.08, M.cr, s * x, y, 0.03, 0.01));
   }
-  const cmT = lienzo(1100, 400, (x, w, h) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "ESTUDIO MAURO", 900, 150, w - 90); x.fillText("ESTUDIO MAURO", w / 2, 140); x.fillStyle = "#5ce611"; x.fillRect(80, h - 44, w - 160, 22); });
-  add(caja(2.02, 0.76, 0.08, M.navy, 0, 2.98, 0.06, 0.02)); plano2(1.95, 0.7, basicoCalle(cmT, 0.35), 0, 2.98, 0.105);
+  const cmT = lienzo(900, 560, (x, w, h) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 190); x.fillText("ESTUDIO", w / 2, 140); x.fillText("MAURO", w / 2, 340); x.fillStyle = "#5ce611"; x.fillRect(60, h - 80, w - 120, 28); });
+  LETRERO.position.set(XC + 0.53, 2.96, 0); scene.add(LETRERO); LETRERO.add(caja(0.88, 0.57, 0.08, M.navy, 0, 0, 0.06, 0.02)); { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.51), basicoCalle(cmT, 0.35)); p.position.z = 0.105; LETRERO.add(p); }
   // el hall de adentro: pared crema, franja verde, piso y una bici de verdad
   const hall = lienzo(400, 300, (x, w, h) => { x.fillStyle = "#cfc6a8"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, 90, w, 16); x.fillStyle = "#1f3254"; x.fillRect(0, h - 70, w, 70); });
   plano2(4, 3, basicoCalle(hall, 0.1), 0, 1.5, -2.6); plano2(4, 2.6, mat(0x3a3f4a, 0.9), 0, 0.001, -1.4, 0, -Math.PI / 2);
