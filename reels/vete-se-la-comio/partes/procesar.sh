@@ -8,13 +8,13 @@ v 01-gerardo-a g1 "atempo=1.08"
 v 02-bruno-a b2
 v 03-gerardo-a g3 "atempo=1.05"
 v 04-bruno-c b4
-v 05-bruno-b b5 "atempo=1.1"
+v 05-bruno-g b5
 v 06-gerardo-a g6
 v 07-ines-b i7 "atempo=1.08"
 v 08-ines-b i8 "atempo=1.06"
 v 09-ines-b i9 "atempo=1.12"
 v 10-bruno-a b10 "atempo=1.08"
-v 11-bruno-f b11 "silenceremove=stop_periods=-1:stop_duration=0.06:stop_threshold=-38dB:stop_silence=0.05,atempo=1.34"
+v 11-bruno-e b11
 v 12-gerardo-b g12
 v 14-gerardo-a g14 "atempo=1.05"
 v 16-bruno-b b16 "atempo=1.15"

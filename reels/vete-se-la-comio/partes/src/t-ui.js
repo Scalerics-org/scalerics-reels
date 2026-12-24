@@ -32,7 +32,7 @@ function dibujarVuelve(x, W, H, e) {
   fila2(500, 372, FOTO.mora, "Mora", "no viene hace 3 meses", e.a ? NAV3 : "#a8483d", e.a ? "#e4f7d6" : "#fbeae6", e.a ? VERD : ROJ);
   if (e.a) { x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 7; x.beginPath(); x.roundRect(62, 736, W - 124, 112, 56); x.fill(); x.stroke(); x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 70); x.fillText("Aviso enviado", 116, 795); tilde(x, W - 142, 793, 62, NAV, 17); }
   else { x.fillStyle = "#efd2cb"; x.beginPath(); x.roundRect(62, 736, W - 124, 112, 56); x.fill(); x.fillStyle = "#a8483d"; x.textAlign = "center"; x.font = F(900, 62); x.fillText("Aviso: saliendo", W / 2, 795); }
-  x.fillStyle = NAV2; x.beginPath(); x.roundRect(30, 906, W - 60, 290, 40); x.fill(); x.textAlign = "left"; x.fillStyle = CRM; x.font = F(900, 68); x.fillText("No vinieron", 70, 984); x.textAlign = "right"; x.font = F(900, 92); x.fillText("12", W - 80, 984);
+  x.fillStyle = NAV2; x.beginPath(); x.roundRect(30, 906, W - 60, 290, 40); x.fill(); x.textAlign = "left"; x.fillStyle = CRM; x.font = F(900, 68); x.fillText("Dejaron de venir", 70, 984); x.textAlign = "right"; x.font = F(900, 92); x.fillText("12", W - 80, 984);
   x.textAlign = "left"; x.fillStyle = e.t ? VRD : "#9fb0cc"; x.font = F(900, 53); x.fillText("Avisos de este mes", 70, 1112); x.textAlign = "right"; x.font = F(900, 92); x.fillText(e.t ? "12" : "11", e.t ? W - 160 : W - 80, 1112); if (e.t) okCirc(x, W - 106, 1110, 44);
 }
 // el celular de Graciela. e = { n: renglones a la vista }
@@ -67,17 +67,17 @@ const GL = {
   hora: chip("Martes, 10:15.", 54), hora2: chip("Martes, 10:15.", 62),
   g1: crearGlobo(["El décimo es", "[gratis,] ¿no?"], 62), g1b: crearGlobo(["El décimo es", "[gratis,] ¿no?"], 66), b2: crearGlobo(["¿Y la [tarjeta?]"], 70), b2b: crearGlobo(["¿Y la [tarjeta?]"], 70),
   g3: crearGlobo(["Se la [comió.]"], 76), b4: crearGlobo(["[¿Quién?]"], 104), b4b: crearGlobo(["[¿Quién?]"], 104),
-  b5: crearGlobo(["Acá queda", "un [sello.]"], 78), eti: crearRotulo([["1 sello", "#5ce611", 78]], 60), g6: crearGlobo(["Tenía [nueve.]"], 78),
+  b5: crearGlobo(["Acá queda [uno.]"], 78), eti: crearRotulo([["1 sello", "#5ce611", 78]], 60), g6: crearGlobo(["Tenía [nueve.]"], 78),
   i7: crearGlobo(["Está [perfecto.]"], 76), i8: crearGlobo(["Los otros ocho,", "[mañana.]"], 74), i8a: crearGlobo(["Los otros ocho,"], 74),
   i9a: crearGlobo(["¿Y [Mora?]"], 84), i9b: crearGlobo(["¿Hace cuánto", "no [viene?]"], 76), i9a2: crearGlobo(["¿Y [Mora?]"], 84), i9b2: crearGlobo(["¿Hace cuánto", "no [viene?]"], 76),
   b10: crearGlobo(["La tarjeta", "[no dice.]"], 76),
-  plata: crearTarjeta(920, 480, () => {}, { fondo: "#16243d", borde: C.cr }),
+  plata: crearTarjeta(920, 480, () => {}, { fondo: "#16243d", borde: C.cr }), plata1: crearTarjeta(920, 156, () => {}, { fondo: "#16243d", borde: C.cr }), plata2: crearTarjeta(920, 250, () => {}, { fondo: "#16243d", borde: C.cr }),
   b11: crearGlobo(["Te hago [otra.]"], 78), nam: nam(), g12: crearGlobo(["[¿Vieron?]"], 92),
   g14: crearGlobo(["Esta no se la [come.]"], 64), rq1: crearRotulo([["Suma con cada baño,", "#5ce611", 62], ["en el celular", "#5ce611", 62]], 58),
   gr17: crearGlobo(["¿Quién extraña", "a [Mora?]"], 72), rq4: crearTarjeta(900, 440, () => {}, { fondo: "#16243d", borde: VRD }),
   g18: crearGlobo(["¿Y si se come", "el [celular?]"], 72), i19: crearGlobo(["Los puntos", "[quedan.]"], 76), i20: crearGlobo(["El celular,", "[mañana.]"], 74), i20a: crearGlobo(["El celular,"], 74),
 };
 // los rótulos que entran por renglón. [texto, px, y, color]
-const REN_P = [["Este mes no vinieron: 12", 64, 78, "#efeee5"], ["× $ 950 el baño", 68, 176, ROJO_T], ["= $ 11.400", 168, 340, ROJO_T]];
+const REN_P = [["Dejaron de venir: 12", 74, 78, "#efeee5"], ["× $ 950 el baño", 68, 176, ROJO_T], ["= $ 11.400", 168, 340, ROJO_T]];
 const REN_V = (n) => [["Volvieron este mes:", 62, 74, "#efeee5"], [`${n} de 12`, 158, 208, "#5ce611"], [n === 7 ? "7 × $ 950 = $ 6.650" : "6 × $ 950 = $ 5.700", 74, 362, "#5ce611"]];
 function renglonesEn(g, lista, clave) { if (g.userData.clave === clave) return; g.userData.clave = clave; redibujar(g, (x, W) => { x.textAlign = "center"; x.textBaseline = "middle"; for (const [t, px, y, c] of lista) { ajustar(x, t, 900, px, W - 60); x.fillStyle = c; x.fillText(t, W / 2, y); } }); }

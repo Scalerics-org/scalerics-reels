@@ -12,7 +12,7 @@ Base: infraestructura de `vete-cohetes`. El set, los objetos, la interfaz, las c
 
 ## Voces (Gemini; 46 tomas, cada una medida una vez: partes/rec/medidas.tsv). Toma y tempo: `partes/procesar.sh`; todas a -17 LUFS
 g1, b2, b4 e i9 suenan dos veces (el mismo audio). 04, 05 y 11 llevaron tomas c y d.
-- **Dudosas (nadie las escuchó):** b5 "Acá queda un sello." (el STT oye "acá que de un cerillo"), b11 "Te hago otra." (oye solo "otra"), SELLO en el cierre (oye "si yo": es la ll
+- **Dudosas (nadie las escuchó):** (b5 y b11 resueltas, ver el arreglo final) SELLO en el cierre (oye "si yo": es la ll
   rioplatense), g14 "Esta no se la come." (oye "está").
 
 ## Planos (s) · DUR 52,97 (tiempos de r1; los de r2 están en T de assets/tiempos3d.js) · parte 1 0-23,27 · cartel 23,27-25,42 · parte 2 25,42-49,79 · cierre 49,79-52,97 · parte 2 + cierre 27,5 s (52 %)
@@ -28,7 +28,7 @@ el cuello la sigue) y `muerde`. `narizA()` (t-poses.js) lleva la nariz a un punt
 - **Sale "Yo no toqué nada."** (primer recorte previsto): se pasaba de 53 s. Del "Canjeado" se va directo a "¿Quién?".
 - El cartel de los diez baños va en el frente del mostrador, no en la pared: arriba chocaba con el título y los globos.
 - P4s no es cenital: se ve a Coco siguiendo el sello con los ojos (anticipa el ÑAM). Los sellos son nueve, acelerando.
-- La plata va sobre el banco vacío con la correa, no sobre Bruno. En Q4m Coco también levanta la pata. El contador muestra 6 baños ($ 7.200) y pasa a 7 ($ 8.400).
+- La plata va sobre el banco vacío con la correa, no sobre Bruno. En Q4m Coco también levanta la pata. El contador muestra 6 baños ($ 5.700) y pasa a 7 ($ 6.650).
 - La mesada es navy: Coco, el pedacito y la tarjeta son claros. La pared de arriba, crema; detrás de Coco, siempre azulejo verde.
 - Cartel "Una tarjeta / de puntos / más tarde…" con la toma de ferreteria-gremio.
 
@@ -55,3 +55,10 @@ el cuello la sigue) y `muerde`. `narizA()` (t-poses.js) lleva la nariz a un punt
 - **Set:** el celular nunca lleva taco; sombras de contacto (`SOMB`); el cartel del mostrador de la parte 2 dice "1 baño = 100 puntos". Mora sostenida con las dos manos y con ojos claros (`ojosClaros`).
 - **Voces:** b11 = 11-f (el STT la oye completa; tempo 1,34). b5: la toma e tampoco salió ("acá que un sitio"); queda la b. STT total 91 s.
 - **Sonido:** sin los k-tick de los silencios, música menos agachada (`DUCK`), campanita solo con Graciela, "Está perfecto." +1,5 dB.
+
+## Arreglo final (52,93 s · parte 1 0-22,92 · cartel 22,92-25,33 · cierre desde ~49,6)
+- ÑAM sin dientes ni línea de sonrisa: el labio de arriba por delante, la boca bordó y la tarjeta adentro.
+- b5 pasa a "Acá queda uno." (05-g, el STT la oye entera); b11 = 11-e a tempo 1,0. STT total: ver stt-uso.tsv.
+- "Dejaron de venir: 12" en el rótulo (que crece por renglones: `plata1`, `plata2`, `plata`) y en la tablet. Rótulo de Q1 más abajo, con el celular al 87 %.
+- Q5i arranca con Coco echado y se sienta. Mano de Graciela por debajo de Mora, sin lengua. Paneos en un solo tramo. El texto del cartel dura lo que la voz.
+- Queda: orejas cortadas en el plano de los sellos, corte recto de las patas, "¿Vieron?" sobre la punta de una oreja al entrar.

@@ -72,7 +72,7 @@ function poseInes(t) {
   p.t = t; hablarVoz("ines", p, t, 0.55); return p;
 }
 function poseGraciela(t) {
-  const p = poseEn(t, [[0, { x: GR.x, z: GR.z, giro: GR.giro, ...CARA.neutra, manoI: [0.17, 0.36, 0.42], manoD: [0.15, 0.15, 0.43], codoI: [1, -0.5, 0], codoD: [-0.8, -0.7, 0], ...FELIZ, ...aC(0.08, -0.02, 0.06) }], [r2(T.gr17 + 0.9), { ...aC(-0.08, -0.03, -0.05) }, 0.3]]);
+  const p = poseEn(t, [[0, { x: GR.x, z: GR.z, giro: GR.giro, ...CARA.neutra, manoI: [0.2, 0.38, 0.4], manoD: [0.19, 0.09, 0.36], codoI: [1, -0.5, 0], codoD: [-0.8, -0.7, 0], ...FELIZ, ...aC(0.08, -0.02, 0.06) }], [r2(T.gr17 + 0.9), { ...aC(-0.08, -0.03, -0.05) }, 0.3]]);
   const u = eo(sg(t, T.q4g - 0.35, T.q4g + 0.3)); p.z = lerp(3.5, GR.z, u); p.paso = 1 - sg(u, 0.85, 1); p.pasoVel = 14; p.t = t; hablarVoz("graciela", p, t, 0.6); return p;
 }
 // EL GIRO: Coco, mirando a cámara, gira la cabeza despacio y mira para otro lado. u = segundos desde el corte. Es la MISMA función (y el
@@ -111,7 +111,11 @@ function poseCoco(t) {
     Object.assign(p, HUELE); const u = t - T.q2, w = eio(sg(t, T.q2 + 0.02, T.q2 + 0.4)), z = eio(sg(t, T.nariz - 0.2, T.nariz)); p.cola = 0.5; const sn = Math.sin(u * 26) * 0.006 * (1 - z);
     p.cabeza = { giro: 0.12, asiente: 0.38, ladea: 0.0 }; const w0 = puntoBoton(lerp(lerp(0.22, 0.075, w), -0.002 + 0.0 * z, z)); w0.y += sn + 0.1 * (1 - z) * (1 - 0.5 * w); narizA(p, w0, 1);
   } else if (pa === "Q5") { Object.assign(p, HUELE); p.cola = 0.5; const u = t - T.q5; p.cabeza = { giro: 0.12, asiente: 0.34, ladea: 0.05 * Math.sin(u * 4) }; const w0 = puntoBoton(0.055 + 0.02 * Math.sin(u * 5)); w0.y += 0.085 + 0.05 * Math.sin(u * 2.4) + 0.005 * Math.sin(u * 28); narizA(p, w0, 1); }
-  else if (pa === "Q5i") { p.x = -0.33; p.giro = 1.2; p.cola = 0.6; p.colaAlta = 0.9; p.jadeo = 0; const k = eio(sg(t, T.i20 - 0.3, T.i20)); p.cabeza = { giro: 0.28, asiente: lerp(-0.1, 0.12, 1 - sg(t, T.i19, T.i19 + 0.3)), ladea: 0.1 * k }; p.ojos = { x: 0.2, y: 0.3, abiertos: 1 }; }
+  else if (pa === "Q5i") {   // arranca echado, con la nariz en el celular (como lo dejó Q5), y se sienta
+    const u = 1 - eio(sg(t, T.q5i + 0.08, T.q5i + 0.5)), k = eio(sg(t, T.i20 - 0.3, T.i20)); p.x = -0.33; p.giro = 1.2; p.colaAlta = 0.9; p.sinCurvas = u > 0.5; p.echado = 0.62 * u; p.cola = 0.6; p.orejas = 0.85;
+    p.cabeza = { giro: lerp(0.28, 0.12, u), asiente: lerp(-0.1, 0.34, u), ladea: 0.1 * k }; p.ojos = { x: 0.2, y: lerp(0.3, -0.6, u), abiertos: 1 };
+    if (u > 0.001) { const w0 = puntoBoton(0.06); w0.y += 0.1; narizA(p, w0, u); }
+  }
   else if (pa === "Q5k") { const u = eio(sg(t, T.q5k + 0.05, T.q5k + 0.3)); p.giro = 0.2 * (1 - u); p.cola = 0; p.orejas = lerp(0.95, 0.55, u); p.cejas = lerp(0.3, 0.8, u); p.cabeza = { giro: lerp(0.75, 0.02, u), asiente: lerp(0.3, 0.03, u), ladea: 0.12 * u }; p.ojos = { x: lerp(0.4, 0, u), y: lerp(-0.5, 0.1, u), abiertos: 1 }; }
   else if (pa === "Q4m") { const u = eio(sg(t, T.q4m + 0.42, T.q4m + 0.68)); p.x = 0.02; p.giro = 0; p.pata = u; p.pataA = [-0.17, 0.52, 0.56]; p.jadeo = 0.7; p.cola = 1; p.cabeza = { giro: 0.08, asiente: -0.05, ladea: 0.12 * u }; }
   else if (pa === "C") { p.x = -0.1; p.giro = 0.18; p.cola = 0.9; p.jadeo = 0.6; p.cabeza = { giro: -0.05, asiente: 0, ladea: 0.1 }; p.ojos.abiertos = parp(T.c + 1.4); }

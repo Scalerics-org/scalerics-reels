@@ -34,7 +34,7 @@ En el reel: "Está perfecto." (Inés lo mira antes de decirlo). No se da ningún
 ## Números del caso (inventados, no son datos de mercado)
 - Tarjeta de cartón: 10 casilleros, el décimo baño gratis. Coco tenía 9 sellos: queda 1 a la vista + 8 comidos = 9.
 - Puntos: 100 por baño. Coco: 9 baños × 100 = 900; el premio de 900 es un baño gratis (el décimo). Mora: 3 baños × 100 = 300.
-- Este mes no vinieron 12. Un solo baño de cada uno: 12 × $ 950 = $ 11.400.
+- Dejaron de venir 12. Un solo baño de cada uno: 12 × $ 950 = $ 11.400.
 - Avisos: 12. Volvieron este mes 6 (6 × $ 950 = $ 5.700) y, con Mora, 7: 7 × $ 950 = $ 6.650. Los otros 5 no volvieron y se ve ("7 de 12").
 
 ## Qué hace el producto (CLAUDE.md, sin prometer de más)

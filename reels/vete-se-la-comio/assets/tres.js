@@ -554,14 +554,11 @@ const MIGA = new THREE.Group(); coco.hoc.add(MIGA);
 { const a = mesh(migaGeo, migaM, -0.063, -0.022, 0.094, 0.021); a.rotation.set(-0.1, -0.62, 0.4); MIGA.add(a); const b = mesh(migaGeo, migaCr, -0.063, -0.021, 0.1, 0.0125); b.rotation.copy(a.rotation); MIGA.add(b); const c = mesh(migaGeo, migaM, 0.046, -0.05, 0.096, 0.012); c.rotation.set(0.2, 0.5, 1.2); MIGA.add(c); }
 // la tarjeta nueva en la boca: cuelga de los dientes, hija del hocico
 coco.hoc.add(CARTONB); CARTONB.scale.setScalar(0.82);
-// los dientes de arriba, por delante de la tarjeta (solo con algo en la boca)
-const DIENTES = new THREE.Group(); coco.hoc.add(DIENTES);
-{ const d = mat(0xffffff, 0.25, { emissive: 0xffffff, emissiveIntensity: 0.15 }); for (const [x, w, h] of [[-0.044, 0.0115, 0.036], [-0.018, 0.0095, 0.02], [0, 0.0095, 0.018], [0.018, 0.0095, 0.02], [0.044, 0.0115, 0.036]]) { const c = mesh(new THREE.ConeGeometry(w, h, 10), d, x, -0.036 - h / 2 + 0.006, 0.113 - Math.abs(x) * 0.42); c.rotation.x = Math.PI; DIENTES.add(c); } }
 function ponerPerro(d, p) { d.poner(p); d.panuelo.visible = false; d.curita.visible = false; d.raiz.updateMatrixWorld(true); }
 // ---- FOTOS para los avatares del panel y de la ficha ----
 const FOTO = {};
 const fotoPerro = (d, y, dist, fondo) => { const v = d.raiz.scale.x; const cv = fotoRT(256, 256, (esc) => { ponerPerro(d, { sentado: 1, cola: 0.6, orejas: 0.8, jadeo: 0.5, cejas: 0.4, cabeza: { giro: 0.1, asiente: 0, ladea: 0.1 }, t: 0.3 }); return prestar(esc, d.raiz, V3(0, 0, 0), 0); }, [0, y + 0.05, dist], [0, y, 0], fondo, 30); return cv; };
-MIGA.visible = CARTONB.visible = DIENTES.visible = false; FOTO.coco = fotoPerro(coco, 0.64, 1.25, 0x365f28); FOTO.mora = fotoPerro(mora, 0.46, 0.95, 0xcfeebc);
+MIGA.visible = CARTONB.visible = false; FOTO.coco = fotoPerro(coco, 0.64, 1.25, 0x365f28); FOTO.mora = fotoPerro(mora, 0.46, 0.95, 0xcfeebc);
 // =====================================================================================================
 // LA INTERFAZ: la tarjeta de puntos en el celular (Q1, Q2), quién vuelve y cada cuánto (Q3, tablet), el mensaje a Graciela
 // (Q4). Chat genérico, sin colores ni logo de ninguna app.
@@ -596,7 +593,7 @@ function dibujarVuelve(x, W, H, e) {
   fila2(500, 372, FOTO.mora, "Mora", "no viene hace 3 meses", e.a ? NAV3 : "#a8483d", e.a ? "#e4f7d6" : "#fbeae6", e.a ? VERD : ROJ);
   if (e.a) { x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 7; x.beginPath(); x.roundRect(62, 736, W - 124, 112, 56); x.fill(); x.stroke(); x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 70); x.fillText("Aviso enviado", 116, 795); tilde(x, W - 142, 793, 62, NAV, 17); }
   else { x.fillStyle = "#efd2cb"; x.beginPath(); x.roundRect(62, 736, W - 124, 112, 56); x.fill(); x.fillStyle = "#a8483d"; x.textAlign = "center"; x.font = F(900, 62); x.fillText("Aviso: saliendo", W / 2, 795); }
-  x.fillStyle = NAV2; x.beginPath(); x.roundRect(30, 906, W - 60, 290, 40); x.fill(); x.textAlign = "left"; x.fillStyle = CRM; x.font = F(900, 68); x.fillText("No vinieron", 70, 984); x.textAlign = "right"; x.font = F(900, 92); x.fillText("12", W - 80, 984);
+  x.fillStyle = NAV2; x.beginPath(); x.roundRect(30, 906, W - 60, 290, 40); x.fill(); x.textAlign = "left"; x.fillStyle = CRM; x.font = F(900, 68); x.fillText("Dejaron de venir", 70, 984); x.textAlign = "right"; x.font = F(900, 92); x.fillText("12", W - 80, 984);
   x.textAlign = "left"; x.fillStyle = e.t ? VRD : "#9fb0cc"; x.font = F(900, 53); x.fillText("Avisos de este mes", 70, 1112); x.textAlign = "right"; x.font = F(900, 92); x.fillText(e.t ? "12" : "11", e.t ? W - 160 : W - 80, 1112); if (e.t) okCirc(x, W - 106, 1110, 44);
 }
 // el celular de Graciela. e = { n: renglones a la vista }
@@ -631,18 +628,18 @@ const GL = {
   hora: chip("Martes, 10:15.", 54), hora2: chip("Martes, 10:15.", 62),
   g1: crearGlobo(["El décimo es", "[gratis,] ¿no?"], 62), g1b: crearGlobo(["El décimo es", "[gratis,] ¿no?"], 66), b2: crearGlobo(["¿Y la [tarjeta?]"], 70), b2b: crearGlobo(["¿Y la [tarjeta?]"], 70),
   g3: crearGlobo(["Se la [comió.]"], 76), b4: crearGlobo(["[¿Quién?]"], 104), b4b: crearGlobo(["[¿Quién?]"], 104),
-  b5: crearGlobo(["Acá queda", "un [sello.]"], 78), eti: crearRotulo([["1 sello", "#5ce611", 78]], 60), g6: crearGlobo(["Tenía [nueve.]"], 78),
+  b5: crearGlobo(["Acá queda [uno.]"], 78), eti: crearRotulo([["1 sello", "#5ce611", 78]], 60), g6: crearGlobo(["Tenía [nueve.]"], 78),
   i7: crearGlobo(["Está [perfecto.]"], 76), i8: crearGlobo(["Los otros ocho,", "[mañana.]"], 74), i8a: crearGlobo(["Los otros ocho,"], 74),
   i9a: crearGlobo(["¿Y [Mora?]"], 84), i9b: crearGlobo(["¿Hace cuánto", "no [viene?]"], 76), i9a2: crearGlobo(["¿Y [Mora?]"], 84), i9b2: crearGlobo(["¿Hace cuánto", "no [viene?]"], 76),
   b10: crearGlobo(["La tarjeta", "[no dice.]"], 76),
-  plata: crearTarjeta(920, 480, () => {}, { fondo: "#16243d", borde: C.cr }),
+  plata: crearTarjeta(920, 480, () => {}, { fondo: "#16243d", borde: C.cr }), plata1: crearTarjeta(920, 156, () => {}, { fondo: "#16243d", borde: C.cr }), plata2: crearTarjeta(920, 250, () => {}, { fondo: "#16243d", borde: C.cr }),
   b11: crearGlobo(["Te hago [otra.]"], 78), nam: nam(), g12: crearGlobo(["[¿Vieron?]"], 92),
   g14: crearGlobo(["Esta no se la [come.]"], 64), rq1: crearRotulo([["Suma con cada baño,", "#5ce611", 62], ["en el celular", "#5ce611", 62]], 58),
   gr17: crearGlobo(["¿Quién extraña", "a [Mora?]"], 72), rq4: crearTarjeta(900, 440, () => {}, { fondo: "#16243d", borde: VRD }),
   g18: crearGlobo(["¿Y si se come", "el [celular?]"], 72), i19: crearGlobo(["Los puntos", "[quedan.]"], 76), i20: crearGlobo(["El celular,", "[mañana.]"], 74), i20a: crearGlobo(["El celular,"], 74),
 };
 // los rótulos que entran por renglón. [texto, px, y, color]
-const REN_P = [["Este mes no vinieron: 12", 64, 78, "#efeee5"], ["× $ 950 el baño", 68, 176, ROJO_T], ["= $ 11.400", 168, 340, ROJO_T]];
+const REN_P = [["Dejaron de venir: 12", 74, 78, "#efeee5"], ["× $ 950 el baño", 68, 176, ROJO_T], ["= $ 11.400", 168, 340, ROJO_T]];
 const REN_V = (n) => [["Volvieron este mes:", 62, 74, "#efeee5"], [`${n} de 12`, 158, 208, "#5ce611"], [n === 7 ? "7 × $ 950 = $ 6.650" : "6 × $ 950 = $ 5.700", 74, 362, "#5ce611"]];
 function renglonesEn(g, lista, clave) { if (g.userData.clave === clave) return; g.userData.clave = clave; redibujar(g, (x, W) => { x.textAlign = "center"; x.textBaseline = "middle"; for (const [t, px, y, c] of lista) { ajustar(x, t, 900, px, W - 60); x.fillStyle = c; x.fillText(t, W / 2, y); } }); }
 // =====================================================================================================
@@ -677,7 +674,7 @@ const KGR = [0.3, 1.62, 0.25, 0.68, 1.3, 2.55, 48];
 const KMA = [0.03, 1.62, 3.0, 0.03, 1.2, -0.4, 50];
 const KSN = [0.03, 1.55, 2.5, 0.0, 1.25, -0.05, 48];
 const KFI = [0.2, 1.62, 2.5, 0.2, 1.1, -0.2, 46];
-const paneo = (t0, tp, tf) => [[t0, ...KMO], [r2(tp - 0.05), ...off(KMO, [0, 0, -0.05, 0, 0, 0, 0])], [r2(tp + 0.1), 0.15, 1.6, 1.53, 1.9, 1.3, 0.3, 48], [r2(tp + 0.27), ...KBA], [tf, ...off(KBA, [0.08, 0, 0, 0, 0, 0, -1])]];
+const paneo = (t0, tp, tf) => [[t0, ...KMO], [r2(tp - 0.05), ...off(KMO, [0, 0, -0.05, 0, 0, 0, 0])], [r2(tp + 0.27), ...KBA], [tf, ...off(KBA, [0.08, 0, 0, 0, 0, 0, -1])]];
 const conMañana = (a, m, b) => [[a, ...KIN], [r2(m - 0.02), ...off(KIN, [0, 0, -0.06, 0, 0, 0, 0])], [r2(m + 0.22), ...KINP], [b, ...off(KINP, [0, 0, -0.04, 0, 0, 0, 0])]];
 const PLANOS = [
   ["P1", 0, [[0, ...K0], [T.p1q, ...K0b]]],
@@ -785,7 +782,7 @@ function poseInes(t) {
   p.t = t; hablarVoz("ines", p, t, 0.55); return p;
 }
 function poseGraciela(t) {
-  const p = poseEn(t, [[0, { x: GR.x, z: GR.z, giro: GR.giro, ...CARA.neutra, manoI: [0.17, 0.36, 0.42], manoD: [0.15, 0.15, 0.43], codoI: [1, -0.5, 0], codoD: [-0.8, -0.7, 0], ...FELIZ, ...aC(0.08, -0.02, 0.06) }], [r2(T.gr17 + 0.9), { ...aC(-0.08, -0.03, -0.05) }, 0.3]]);
+  const p = poseEn(t, [[0, { x: GR.x, z: GR.z, giro: GR.giro, ...CARA.neutra, manoI: [0.2, 0.38, 0.4], manoD: [0.19, 0.09, 0.36], codoI: [1, -0.5, 0], codoD: [-0.8, -0.7, 0], ...FELIZ, ...aC(0.08, -0.02, 0.06) }], [r2(T.gr17 + 0.9), { ...aC(-0.08, -0.03, -0.05) }, 0.3]]);
   const u = eo(sg(t, T.q4g - 0.35, T.q4g + 0.3)); p.z = lerp(3.5, GR.z, u); p.paso = 1 - sg(u, 0.85, 1); p.pasoVel = 14; p.t = t; hablarVoz("graciela", p, t, 0.6); return p;
 }
 // EL GIRO: Coco, mirando a cámara, gira la cabeza despacio y mira para otro lado. u = segundos desde el corte. Es la MISMA función (y el
@@ -824,7 +821,11 @@ function poseCoco(t) {
     Object.assign(p, HUELE); const u = t - T.q2, w = eio(sg(t, T.q2 + 0.02, T.q2 + 0.4)), z = eio(sg(t, T.nariz - 0.2, T.nariz)); p.cola = 0.5; const sn = Math.sin(u * 26) * 0.006 * (1 - z);
     p.cabeza = { giro: 0.12, asiente: 0.38, ladea: 0.0 }; const w0 = puntoBoton(lerp(lerp(0.22, 0.075, w), -0.002 + 0.0 * z, z)); w0.y += sn + 0.1 * (1 - z) * (1 - 0.5 * w); narizA(p, w0, 1);
   } else if (pa === "Q5") { Object.assign(p, HUELE); p.cola = 0.5; const u = t - T.q5; p.cabeza = { giro: 0.12, asiente: 0.34, ladea: 0.05 * Math.sin(u * 4) }; const w0 = puntoBoton(0.055 + 0.02 * Math.sin(u * 5)); w0.y += 0.085 + 0.05 * Math.sin(u * 2.4) + 0.005 * Math.sin(u * 28); narizA(p, w0, 1); }
-  else if (pa === "Q5i") { p.x = -0.33; p.giro = 1.2; p.cola = 0.6; p.colaAlta = 0.9; p.jadeo = 0; const k = eio(sg(t, T.i20 - 0.3, T.i20)); p.cabeza = { giro: 0.28, asiente: lerp(-0.1, 0.12, 1 - sg(t, T.i19, T.i19 + 0.3)), ladea: 0.1 * k }; p.ojos = { x: 0.2, y: 0.3, abiertos: 1 }; }
+  else if (pa === "Q5i") {   // arranca echado, con la nariz en el celular (como lo dejó Q5), y se sienta
+    const u = 1 - eio(sg(t, T.q5i + 0.08, T.q5i + 0.5)), k = eio(sg(t, T.i20 - 0.3, T.i20)); p.x = -0.33; p.giro = 1.2; p.colaAlta = 0.9; p.sinCurvas = u > 0.5; p.echado = 0.62 * u; p.cola = 0.6; p.orejas = 0.85;
+    p.cabeza = { giro: lerp(0.28, 0.12, u), asiente: lerp(-0.1, 0.34, u), ladea: 0.1 * k }; p.ojos = { x: 0.2, y: lerp(0.3, -0.6, u), abiertos: 1 };
+    if (u > 0.001) { const w0 = puntoBoton(0.06); w0.y += 0.1; narizA(p, w0, u); }
+  }
   else if (pa === "Q5k") { const u = eio(sg(t, T.q5k + 0.05, T.q5k + 0.3)); p.giro = 0.2 * (1 - u); p.cola = 0; p.orejas = lerp(0.95, 0.55, u); p.cejas = lerp(0.3, 0.8, u); p.cabeza = { giro: lerp(0.75, 0.02, u), asiente: lerp(0.3, 0.03, u), ladea: 0.12 * u }; p.ojos = { x: lerp(0.4, 0, u), y: lerp(-0.5, 0.1, u), abiertos: 1 }; }
   else if (pa === "Q4m") { const u = eio(sg(t, T.q4m + 0.42, T.q4m + 0.68)); p.x = 0.02; p.giro = 0; p.pata = u; p.pataA = [-0.17, 0.52, 0.56]; p.jadeo = 0.7; p.cola = 1; p.cabeza = { giro: 0.08, asiente: -0.05, ladea: 0.12 * u }; }
   else if (pa === "C") { p.x = -0.1; p.giro = 0.18; p.cola = 0.9; p.jadeo = 0.6; p.cabeza = { giro: -0.05, asiente: 0, ladea: 0.1 }; p.ojos.abiertos = parp(T.c + 1.4); }
@@ -857,7 +858,7 @@ function renderAt(tIn) {
   if (V.bruno) bruno.poner(poseBruno(t));
   if (V.ines) ines.poner(poseInes(t));
   if (V.coco) ponerPerro(coco, poseCoco(t));
-  if (V.graciela) { const pose = poseGraciela(t); graciela.poner(pose); graciela.raiz.updateMatrixWorld(true); const c = graciela.cuerpo.localToWorld(V3(0.1, 0.12, 0.29)); ponerPerro(mora, { x: c.x, y: c.y, z: c.z, giro: pose.giro + 0.15, sentado: 1, cola: 0.8, orejas: 0.7, cejas: 0.4, jadeo: 0.6, ojos: { abiertos: 1 }, cabeza: { giro: 0.05, asiente: -0.02, ladea: 0.1 * Math.sin(t * 3) }, t }); }
+  if (V.graciela) { const pose = poseGraciela(t); graciela.poner(pose); graciela.raiz.updateMatrixWorld(true); const c = graciela.cuerpo.localToWorld(V3(0.1, 0.17, 0.27)); ponerPerro(mora, { x: c.x, y: c.y, z: c.z, giro: pose.giro + 0.15, sentado: 1, cola: 0.8, orejas: 0.7, cejas: 0.4, jadeo: 0, ojos: { abiertos: 1 }, cabeza: { giro: 0.05, asiente: -0.02, ladea: 0.1 * Math.sin(t * 3) }, t }); }
   // ---- objetos ----
   cartelP.material.map = p2 ? CART2 : CART1;
   MIGA.visible = !p2 && pa !== "P4c" && pa !== "P4s"; MIGAS.visible = !LIMPIO && !p2 && !esta("P1k", "P4s", "P4c", "P4t");
@@ -871,7 +872,7 @@ function renderAt(tIn) {
     const t0 = i === 0 ? T.p4s - 0.05 : T.tac[i - 1], t1 = i > 8 ? T.p4t : T.tac[i], u = sg(t, t0, t1), a = i === 0 ? sl(0).add(V3(-0.05, 0.16, 0.12)) : sl(i - 1), b = i > 8 ? sl(8).add(V3(0.12, 0.13, 0.12)) : sl(i);
     SELLO.position.copy(a).lerp(b, i > 8 ? eio(sg(u, 0.12, 0.9)) : eio(sg(u, 0.18, 0.86))); if (i > 0 && i < 9) SELLO.position.y += Math.min(0.085, 0.35 * (t1 - t0)) * Math.sin(Math.min(1, u * 1.02) * Math.PI); SELLO.rotation.set(0.0, 0, 0);
   }
-  CARTONB.visible = DIENTES.visible = pa === "P4c"; CARTONB.position.set(0.012, -0.122, 0.082); CARTONB.rotation.set(-0.12, 0, 0.07);
+  CARTONB.visible = pa === "P4c"; CARTONB.position.set(0.012, -0.122, 0.082); CARTONB.rotation.set(-0.12, 0, 0.07);
   {
     const c = SOMB.coco, L = V.coco && !esta("P4t"); c.visible = L; if (L) { const ech = esta("Q2", "Q5"); c.position.x = coco.raiz.position.x + (ech ? 0.05 : 0); c.position.z = coco.raiz.position.z + 0.02; c.rotation.y = coco.raiz.rotation.y; c.scale.set(0.46, ech ? 0.95 : 0.74, 1); }
     const q = SOMB.sop; q.visible = SOP.visible; q.position.x = SOP.position.x + 0.015; q.position.z = SOP.position.z + 0.01; q.rotation.y = SOP.rotation.y; q.scale.set(0.34, 0.3, 1);
@@ -888,7 +889,7 @@ function renderAt(tIn) {
   // ---- insertos ----
   const INS = { Q1i: INS_W, Q2p: INS_W, Q3t: INS_T, Q4: INS_G }[pa];
   for (const I of INSERTOS) I.g.visible = I === INS;
-  if (INS) { ponerCam([0, 1.5, 3, 0, 1.5, 0, 50], t); camera.updateMatrixWorld(true); const esc = lerp(1.0, 1.03, eo(sg(t, pl[1], pl[1] + 1.4))); INS.g.position.set(0, 0, -1); INS.g.scale.setScalar(halfK() * PXK * esc); }
+  if (INS) { ponerCam([0, 1.5, 3, 0, 1.5, 0, 50], t); camera.updateMatrixWorld(true); const esc = lerp(1.0, 1.03, eo(sg(t, pl[1], pl[1] + 1.4))); const ch = INS === INS_W ? 0.87 : 1; INS.g.position.set(0, ch < 1 ? -62 * halfK() : 0, -1); INS.g.scale.setScalar(halfK() * PXK * esc * ch); }
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
   // ---- tarjetas ----
   AVISOS.length = 0; for (const k in GL) GL[k].visible = false; for (const g of GUIAS) g.visible = false;
@@ -902,17 +903,17 @@ function tarjetas(t) {
   const habla = (g, per, t0, dx = 0, dy = 0) => { if (t >= t0) hablar(g, per, ent(t0), 1, dx, dy); };
   if (pa === "P1") { if (t < T.b2 - 0.04) ponerGlobo(GL.hora, 800, 450, 1, null); else ponerGlobo(GL.hora, 350, 230, 1, null); if (t < T.b2 - 0.04) { if (t >= T.g1) { const [x, y] = coronillaPx(gerardo); ponerGlobo(GL.g1, 290, 505, ent(T.g1), [x, y + 6], 1); } } else if (t < T.g3 - 0.1) habla(GL.b2, bruno, T.b2); else habla(GL.g3, gerardo, T.g3); }
   if (pa === "P1q") habla(GL.b4, bruno, T.b4);
-  if (pa === "P2n") { ponerGlobo(GL.b5, 540, 330, ent(T.b5), null, 1); const tl = T.p2n + 0.5; if (t >= tl) { const [hx, hy] = objPx(PED, V3(0.03, -0.035, 0.004)); ponerGuia(GUIA1, 700, 1440, hx, hy, eo(sg(t, tl, tl + 0.18))); ponerGlobo(GL.eti, 700, 1510, ent(tl + 0.06), null, 2); } }
+  if (pa === "P2n") { ponerGlobo(GL.b5, 540, 330, ent(T.b5), null, 1); const tl = T.p2n + 0.38; if (t >= tl) { const [hx, hy] = objPx(PED, V3(0.03, -0.035, 0.004)); ponerGuia(GUIA1, 700, 1440, hx, hy, eo(sg(t, tl, tl + 0.18))); ponerGlobo(GL.eti, 700, 1510, ent(tl + 0.06), null, 2); } }
   if (pa === "P2g") habla(GL.g6, gerardo, T.g6);
   if (pa === "P2i") { if (t < T.i7 + LEN.i7 + 0.22) habla(GL.i7, ines, T.i7); else if (t >= T.i8) { const m = T.i8 + 1.24; if (t < m) habla(GL.i8a, ines, T.i8); else hablar(GL.i8, ines, 0.9 + 0.1 * bk(sg(t, m, m + 0.16))); } }
   for (const [pl, t0, tp, a, b] of [["P3", T.i9, T.pan, GL.i9a, GL.i9b], ["Q3", T.i9b, T.panb, GL.i9a2, GL.i9b2]]) if (pa === pl) { if (t < tp - 0.05) habla(a, ines, t0); else if (t >= tp + 0.1) ponerGlobo(b, 540, 1560, ent(tp + 0.1), null, 1); }
   if (pa === "P3b") habla(GL.b10, bruno, T.b10);
-  if (pa === "P3c") { const n = T.ren.filter((a) => t >= a).length, g = T.ren[2]; if (n) { renglonesEn(GL.plata, REN_P.slice(0, n), n); ponerGlobo(GL.plata, 540, 1470, n === 3 ? 1 + 0.06 * Math.sin(sg(t, g, g + 0.22) * Math.PI) : ent(T.ren[0]), null, 2); } }
+  if (pa === "P3c") { const n = T.ren.filter((a) => t >= a).length, g = T.ren[2]; if (n) { const G = [GL.plata1, GL.plata2, GL.plata][n - 1]; renglonesEn(G, REN_P.slice(0, n), n); ponerGlobo(G, 540, [1308, 1355, 1470][n - 1], n === 1 ? ent(T.ren[0]) : 1 + 0.06 * Math.sin(sg(t, T.ren[n - 1], T.ren[n - 1] + 0.2) * Math.PI), null, 2); } }
   if (pa === "P4") habla(GL.b11, bruno, T.b11);
   if (pa === "P4t" && t >= T.nam) ponerGlobo(GL.nam, 780, 420, 0.8 + 0.25 * bk(sg(t, T.nam, T.nam + 0.12)), null, 1);
   if (pa === "P4c") habla(GL.g12, gerardo, T.g12, -40, -50);
   if (pa === "Q1") { ponerGlobo(GL.hora2, 540, 230, 1, null); const [gx, gy] = coronillaPx(gerardo); if (t < T.b2b - 0.04) { if (t >= T.g1b) ponerGlobo(GL.g1b, 290, 405, ent(T.g1b), [gx, gy + 6], 1); } else if (t < T.g14 - 0.04) habla(GL.b2b, bruno, T.b2b); else ponerGlobo(GL.g14, 340, 372, ent(T.g14), [gx, gy + 6], 1); }
-  if (pa === "Q1i") ponerGlobo(GL.rq1, 540, 160, ent(T.rq1), null, 1);
+  if (pa === "Q1i") ponerGlobo(GL.rq1, 540, 312, ent(T.rq1), null, 1);
   if (pa === "Q2b") habla(GL.b4b, bruno, T.b4b);
   if (pa === "Q4g") habla(GL.gr17, graciela, T.gr17);
   if (pa === "Q4m") { if (t >= T.rq4) { const n = t < T.siete ? 6 : 7, [cx, cy] = objPx(CARTELM); renglonesEn(GL.rq4, REN_V(n), n); ponerGlobo(GL.rq4, cx, cy, n === 6 ? ent(T.rq4) : 1 + 0.06 * Math.sin(sg(t, T.siete, T.siete + 0.22) * Math.PI), null, 2); } }

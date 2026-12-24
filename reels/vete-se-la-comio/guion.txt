@@ -7,7 +7,7 @@ GERARDO: Se la comió.
 BRUNO: ¿Quién?
 [pausa de 1 s · Coco gira la cabeza, despacio, y mira para otro lado]
 [5,8-11,8 · P2 · Bruno se inclina sobre el pedacito · inserto: el cartón mordido con una huellita verde]
-BRUNO: Acá queda un sello.
+BRUNO: Acá queda uno.
 GERARDO: Tenía nueve.
 [Inés se acerca, le mira la cara a Coco, que mueve la cola, contentísimo]
 INES: Está perfecto.
@@ -18,7 +18,7 @@ INES: Los otros ocho, mañana.
 INES: ¿Y Mora? ¿Hace cuánto no viene?
 [Bruno da vuelta el pedacito de cartón: del otro lado, nada]
 BRUNO: La tarjeta no dice.
-[rótulo rojo apagado: "Este mes no vinieron: 12" / "× $ 950 el baño" / "= $ 11.400", entra por renglones]
+[rótulo rojo apagado: "Dejaron de venir: 12" / "× $ 950 el baño" / "= $ 11.400", entra por renglones]
 [16,7-21,7 · P4 · remate del remate · Bruno saca una tarjeta nueva]
 BRUNO: Te hago otra.
 [inserto: el sello cae solo sobre la tarjeta, nueve veces, cada vez más rápido: tac, tac, tac-tac-tac · la música se corta · la tarjeta queda sobre el mostrador, delante de Coco · corte a los tres mirando · ÑAM · Coco a cámara, con la tarjeta cruzada en la boca, sin tragar nada]
@@ -39,7 +39,7 @@ BRUNO: ¿Quién?
 [el mismo audio de P1 · Coco gira la cabeza, despacio, y mira para otro lado: el mismo gesto]
 [34,8-39,3 · Q3 · Inés mira el banco de espera, el mismo plano de P3]
 INES: ¿Y Mora? ¿Hace cuánto no viene?
-[el mismo audio de P3 · inserto de la tablet: "Quién vuelve y cada cuánto" · "Coco · cada 5 semanas ✓" · "Mora · no viene hace 3 meses" · "Aviso enviado ✓" · abajo "No vinieron 12 · Avisos de este mes 11 → 12 ✓"]
+[el mismo audio de P3 · inserto de la tablet: "Quién vuelve y cada cuánto" · "Coco · cada 5 semanas ✓" · "Mora · no viene hace 3 meses" · "Aviso enviado ✓" · abajo "Dejaron de venir 12 · Avisos de este mes 11 → 12 ✓"]
 BRUNO: Tres meses. Ya salió el aviso.
 [39,3-43,5 · Q4 · campanita · inserto del celular de Graciela: "Veterinaria Inés · Hola, Graciela. Extrañamos a Mora. Tiene 300 puntos esperándola." · Graciela en la puerta, Mora en brazos, encantada]
 GRACIELA: ¿Quién extraña a Mora?

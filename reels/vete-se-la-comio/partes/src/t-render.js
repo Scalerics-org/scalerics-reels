@@ -25,7 +25,7 @@ function renderAt(tIn) {
   if (V.bruno) bruno.poner(poseBruno(t));
   if (V.ines) ines.poner(poseInes(t));
   if (V.coco) ponerPerro(coco, poseCoco(t));
-  if (V.graciela) { const pose = poseGraciela(t); graciela.poner(pose); graciela.raiz.updateMatrixWorld(true); const c = graciela.cuerpo.localToWorld(V3(0.1, 0.12, 0.29)); ponerPerro(mora, { x: c.x, y: c.y, z: c.z, giro: pose.giro + 0.15, sentado: 1, cola: 0.8, orejas: 0.7, cejas: 0.4, jadeo: 0.6, ojos: { abiertos: 1 }, cabeza: { giro: 0.05, asiente: -0.02, ladea: 0.1 * Math.sin(t * 3) }, t }); }
+  if (V.graciela) { const pose = poseGraciela(t); graciela.poner(pose); graciela.raiz.updateMatrixWorld(true); const c = graciela.cuerpo.localToWorld(V3(0.1, 0.17, 0.27)); ponerPerro(mora, { x: c.x, y: c.y, z: c.z, giro: pose.giro + 0.15, sentado: 1, cola: 0.8, orejas: 0.7, cejas: 0.4, jadeo: 0, ojos: { abiertos: 1 }, cabeza: { giro: 0.05, asiente: -0.02, ladea: 0.1 * Math.sin(t * 3) }, t }); }
   // ---- objetos ----
   cartelP.material.map = p2 ? CART2 : CART1;
   MIGA.visible = !p2 && pa !== "P4c" && pa !== "P4s"; MIGAS.visible = !LIMPIO && !p2 && !esta("P1k", "P4s", "P4c", "P4t");
@@ -39,7 +39,7 @@ function renderAt(tIn) {
     const t0 = i === 0 ? T.p4s - 0.05 : T.tac[i - 1], t1 = i > 8 ? T.p4t : T.tac[i], u = sg(t, t0, t1), a = i === 0 ? sl(0).add(V3(-0.05, 0.16, 0.12)) : sl(i - 1), b = i > 8 ? sl(8).add(V3(0.12, 0.13, 0.12)) : sl(i);
     SELLO.position.copy(a).lerp(b, i > 8 ? eio(sg(u, 0.12, 0.9)) : eio(sg(u, 0.18, 0.86))); if (i > 0 && i < 9) SELLO.position.y += Math.min(0.085, 0.35 * (t1 - t0)) * Math.sin(Math.min(1, u * 1.02) * Math.PI); SELLO.rotation.set(0.0, 0, 0);
   }
-  CARTONB.visible = DIENTES.visible = pa === "P4c"; CARTONB.position.set(0.012, -0.122, 0.082); CARTONB.rotation.set(-0.12, 0, 0.07);
+  CARTONB.visible = pa === "P4c"; CARTONB.position.set(0.012, -0.122, 0.082); CARTONB.rotation.set(-0.12, 0, 0.07);
   {
     const c = SOMB.coco, L = V.coco && !esta("P4t"); c.visible = L; if (L) { const ech = esta("Q2", "Q5"); c.position.x = coco.raiz.position.x + (ech ? 0.05 : 0); c.position.z = coco.raiz.position.z + 0.02; c.rotation.y = coco.raiz.rotation.y; c.scale.set(0.46, ech ? 0.95 : 0.74, 1); }
     const q = SOMB.sop; q.visible = SOP.visible; q.position.x = SOP.position.x + 0.015; q.position.z = SOP.position.z + 0.01; q.rotation.y = SOP.rotation.y; q.scale.set(0.34, 0.3, 1);
@@ -56,7 +56,7 @@ function renderAt(tIn) {
   // ---- insertos ----
   const INS = { Q1i: INS_W, Q2p: INS_W, Q3t: INS_T, Q4: INS_G }[pa];
   for (const I of INSERTOS) I.g.visible = I === INS;
-  if (INS) { ponerCam([0, 1.5, 3, 0, 1.5, 0, 50], t); camera.updateMatrixWorld(true); const esc = lerp(1.0, 1.03, eo(sg(t, pl[1], pl[1] + 1.4))); INS.g.position.set(0, 0, -1); INS.g.scale.setScalar(halfK() * PXK * esc); }
+  if (INS) { ponerCam([0, 1.5, 3, 0, 1.5, 0, 50], t); camera.updateMatrixWorld(true); const esc = lerp(1.0, 1.03, eo(sg(t, pl[1], pl[1] + 1.4))); const ch = INS === INS_W ? 0.87 : 1; INS.g.position.set(0, ch < 1 ? -62 * halfK() : 0, -1); INS.g.scale.setScalar(halfK() * PXK * esc * ch); }
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
   // ---- tarjetas ----
   AVISOS.length = 0; for (const k in GL) GL[k].visible = false; for (const g of GUIAS) g.visible = false;
@@ -70,17 +70,17 @@ function tarjetas(t) {
   const habla = (g, per, t0, dx = 0, dy = 0) => { if (t >= t0) hablar(g, per, ent(t0), 1, dx, dy); };
   if (pa === "P1") { if (t < T.b2 - 0.04) ponerGlobo(GL.hora, 800, 450, 1, null); else ponerGlobo(GL.hora, 350, 230, 1, null); if (t < T.b2 - 0.04) { if (t >= T.g1) { const [x, y] = coronillaPx(gerardo); ponerGlobo(GL.g1, 290, 505, ent(T.g1), [x, y + 6], 1); } } else if (t < T.g3 - 0.1) habla(GL.b2, bruno, T.b2); else habla(GL.g3, gerardo, T.g3); }
   if (pa === "P1q") habla(GL.b4, bruno, T.b4);
-  if (pa === "P2n") { ponerGlobo(GL.b5, 540, 330, ent(T.b5), null, 1); const tl = T.p2n + 0.5; if (t >= tl) { const [hx, hy] = objPx(PED, V3(0.03, -0.035, 0.004)); ponerGuia(GUIA1, 700, 1440, hx, hy, eo(sg(t, tl, tl + 0.18))); ponerGlobo(GL.eti, 700, 1510, ent(tl + 0.06), null, 2); } }
+  if (pa === "P2n") { ponerGlobo(GL.b5, 540, 330, ent(T.b5), null, 1); const tl = T.p2n + 0.38; if (t >= tl) { const [hx, hy] = objPx(PED, V3(0.03, -0.035, 0.004)); ponerGuia(GUIA1, 700, 1440, hx, hy, eo(sg(t, tl, tl + 0.18))); ponerGlobo(GL.eti, 700, 1510, ent(tl + 0.06), null, 2); } }
   if (pa === "P2g") habla(GL.g6, gerardo, T.g6);
   if (pa === "P2i") { if (t < T.i7 + LEN.i7 + 0.22) habla(GL.i7, ines, T.i7); else if (t >= T.i8) { const m = T.i8 + 1.24; if (t < m) habla(GL.i8a, ines, T.i8); else hablar(GL.i8, ines, 0.9 + 0.1 * bk(sg(t, m, m + 0.16))); } }
   for (const [pl, t0, tp, a, b] of [["P3", T.i9, T.pan, GL.i9a, GL.i9b], ["Q3", T.i9b, T.panb, GL.i9a2, GL.i9b2]]) if (pa === pl) { if (t < tp - 0.05) habla(a, ines, t0); else if (t >= tp + 0.1) ponerGlobo(b, 540, 1560, ent(tp + 0.1), null, 1); }
   if (pa === "P3b") habla(GL.b10, bruno, T.b10);
-  if (pa === "P3c") { const n = T.ren.filter((a) => t >= a).length, g = T.ren[2]; if (n) { renglonesEn(GL.plata, REN_P.slice(0, n), n); ponerGlobo(GL.plata, 540, 1470, n === 3 ? 1 + 0.06 * Math.sin(sg(t, g, g + 0.22) * Math.PI) : ent(T.ren[0]), null, 2); } }
+  if (pa === "P3c") { const n = T.ren.filter((a) => t >= a).length, g = T.ren[2]; if (n) { const G = [GL.plata1, GL.plata2, GL.plata][n - 1]; renglonesEn(G, REN_P.slice(0, n), n); ponerGlobo(G, 540, [1308, 1355, 1470][n - 1], n === 1 ? ent(T.ren[0]) : 1 + 0.06 * Math.sin(sg(t, T.ren[n - 1], T.ren[n - 1] + 0.2) * Math.PI), null, 2); } }
   if (pa === "P4") habla(GL.b11, bruno, T.b11);
   if (pa === "P4t" && t >= T.nam) ponerGlobo(GL.nam, 780, 420, 0.8 + 0.25 * bk(sg(t, T.nam, T.nam + 0.12)), null, 1);
   if (pa === "P4c") habla(GL.g12, gerardo, T.g12, -40, -50);
   if (pa === "Q1") { ponerGlobo(GL.hora2, 540, 230, 1, null); const [gx, gy] = coronillaPx(gerardo); if (t < T.b2b - 0.04) { if (t >= T.g1b) ponerGlobo(GL.g1b, 290, 405, ent(T.g1b), [gx, gy + 6], 1); } else if (t < T.g14 - 0.04) habla(GL.b2b, bruno, T.b2b); else ponerGlobo(GL.g14, 340, 372, ent(T.g14), [gx, gy + 6], 1); }
-  if (pa === "Q1i") ponerGlobo(GL.rq1, 540, 160, ent(T.rq1), null, 1);
+  if (pa === "Q1i") ponerGlobo(GL.rq1, 540, 312, ent(T.rq1), null, 1);
   if (pa === "Q2b") habla(GL.b4b, bruno, T.b4b);
   if (pa === "Q4g") habla(GL.gr17, graciela, T.gr17);
   if (pa === "Q4m") { if (t >= T.rq4) { const n = t < T.siete ? 6 : 7, [cx, cy] = objPx(CARTELM); renglonesEn(GL.rq4, REN_V(n), n); ponerGlobo(GL.rq4, cx, cy, n === 6 ? ent(T.rq4) : 1 + 0.06 * Math.sin(sg(t, T.siete, T.siete + 0.22) * Math.PI), null, 2); } }

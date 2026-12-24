@@ -21,7 +21,7 @@ const GIRO = 1.0;   // lo que dura el giro de cabeza de Coco: el mismo plano y e
 T.g1 = 0.22; T.b2 = r2(T.g1 + LEN.g1 + 0.12); T.g3 = r2(T.b2 + LEN.b2 + 0.2);
 T.p1q = r2(T.g3 + LEN.g3 + 0.06); T.b4 = r2(T.p1q + 0.08); T.p1k = r2(T.b4 + LEN.b4 + 0.1);
 // P2n el pedacito (un sello) · P2g "Tenía nueve." · P2i Inés frente a Coco · P2r Gerardo tarda en entender, Bruno mira a cámara
-T.p2n = r2(T.p1k + GIRO); T.b5 = r2(T.p2n + 0.04); T.p2g = r2(T.b5 + LEN.b5 + 0.06); T.g6 = r2(T.p2g + 0.05);
+T.p2n = r2(T.p1k + GIRO); T.b5 = r2(T.p2n + 0.04); T.p2g = r2(T.p2n + 1.4); T.g6 = r2(T.p2g + 0.05);
 T.p2i = r2(T.g6 + LEN.g6 + 0.06); T.i7 = r2(T.p2i + 0.14); T.i8 = r2(T.i7 + LEN.i7 + 0.5); T.p2r = r2(T.i8 + LEN.i8 + 0.41);
 // P3 "¿Y Mora?" y el paneo al banco vacío · P3b el pedacito dado vuelta · P3c el banco con la plata
 T.p3 = r2(T.p2r + 0.52); T.i9 = r2(T.p3 + 0.06); T.pan = r2(T.i9 + 0.72); T.p3b = r2(T.i9 + LEN.i9 + 0.12); T.b10 = r2(T.p3b + 0.12);
@@ -31,7 +31,7 @@ T.ren = [0.02, 0.3, 0.62].map((d) => r2(T.rot + d)); T.p4 = r2(T.ren[2] + 1.32);
 T.tac = [0.2, 0.46, 0.68, 0.86, 1.0, 1.11, 1.21, 1.3, 1.39].map((d) => r2(T.p4s + d));
 T.p4t = r2(T.p4s + 1.56); T.nam = r2(T.p4t + 0.31); T.p4c = r2(T.nam + 0.5); T.g12 = r2(T.p4c + 0.42);
 const P1 = r2(T.g12 + LEN.g12 + 0.36);   // termina la parte 1 (arranca el cartel)
-const P2 = r2(P1 + LEN.nar + 0.1);
+const P2 = r2(P1 + LEN.nar + 0.36);   // el texto del cartel se queda hasta que termina la voz
 // ---- parte 2 ----
 // Q1 el mismo encuadre · Q1i el celular con los puntos
 T.g1b = r2(P2 + 0.08); T.b2b = r2(T.g1b + LEN.g1 + 0.1); T.g14 = r2(T.b2b + LEN.b2 + 0.12);
@@ -43,14 +43,14 @@ T.q2b = r2(T.q2p + 0.88); T.b4b = r2(T.q2b + 0.08); T.q2k = r2(T.b4b + LEN.b4 + 
 T.q3 = r2(T.q2k + GIRO); T.i9b = r2(T.q3 + 0.06); T.panb = r2(T.i9b + 0.72); T.q3t = r2(T.i9b + LEN.i9 + 0.04); T.b16 = r2(T.q3t + 0.08);
 T.avi = r2(T.b16 + 0.75); T.tot = r2(T.b16 + 1.15);
 // Q4 el mensaje · Q4g Graciela y Mora · Q4m las dos manos
-T.q4 = r2(T.q3t + 2.1); T.q4g = r2(T.q4 + 1.7); T.gr17 = r2(T.q4g + 0.16); T.q4m = r2(T.gr17 + LEN.gr17 + 0.04); T.rq4 = r2(T.q4m + 0.08); T.siete = r2(T.rq4 + 0.42);
+T.q4 = r2(T.q3t + 2.1); T.q4g = r2(T.q4 + 1.9); T.gr17 = r2(T.q4g + 0.16); T.q4m = r2(T.gr17 + LEN.gr17 + 0.04); T.rq4 = r2(T.q4m + 0.08); T.siete = r2(T.rq4 + 0.42);
 // Q5 Coco y el celular · Q5i Inés, el encuadre de P2i · Q5k Coco se aleja y mira a cámara
 T.q5 = r2(T.siete + 1.62); T.g18 = r2(T.q5 + 0.1); T.q5i = r2(T.g18 + LEN.g18 + 0.12); T.i19 = r2(T.q5i + 0.12); T.i20 = r2(T.i19 + LEN.i19 + 0.42);
 T.q5k = r2(T.i20 + LEN.i20 + 0.04);
 // C Inés a cámara, Coco al lado
 T.c = r2(T.q5k + 0.6); T.i21 = r2(T.c + 0.04);
 const DUR = Math.ceil((Math.ceil((T.i21 + LEN.i21 + 0.16) * 30) / 30) * 1e4) / 1e4;
-T.cierre = r2(DUR - 2.3);
+T.cierre = r2(DUR - 2.7);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -175,7 +175,7 @@ const ESC = [];     // [id, inicio, duración, capa]  capa: "arriba" (sobre el c
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.07, ease: "power2.in" }, ${r2(dur - 0.27)});`,
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.07, ease: "power2.in" }, ${r2(dur - 0.375)});`,
   });
 }
 
@@ -238,7 +238,7 @@ s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.p4t - 0.02), fin: 0.03, tec
 ambiente(0, P1);
 pop(0.04, -38); pop(T.g1 + 0.02, -42);
 voz("g1", T.g1); voz("b2", T.b2); voz("g3", T.g3); voz("b4", T.b4);
-s("sfx/papel.wav", T.p2n, 0, { techo: -36, dur: 0.4, fin: 0.1 }); voz("b5", T.b5); pop(T.p2n + 0.5, -40);
+s("sfx/papel.wav", T.p2n, 0, { techo: -36, dur: 0.4, fin: 0.1 }); voz("b5", T.b5); pop(T.p2n + 0.38, -40);
 voz("g6", T.g6); s("sfx/k-cloth_1.wav", T.p2i + 0.02, 0, { techo: -40, dur: 0.35, fin: 0.1 }); voz("i7", T.i7, 1.5); voz("i8", T.i8); tela(T.p2r + 0.36);
 voz("i9", T.i9); whoosh(T.pan + 0.1, -40); s("sfx/papel.wav", T.p3b + 0.02, 0, { techo: -37, dur: 0.4, fin: 0.1 }); voz("b10", T.b10);
 T.ren.forEach((a, i) => pop(a, i === 2 ? -35 : -37)); s("sfx/madera-golpe.wav", T.ren[2], 0, { techo: -34, dur: 0.3, fin: 0.12, pico: -8 });
