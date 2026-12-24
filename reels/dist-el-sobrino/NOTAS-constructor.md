@@ -18,7 +18,7 @@ python3 medir.py ; python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/ste
 ./pasada-snap.sh q 0.5 0.1 ; ./snap.sh "$(python3 cortes.py)" ct
 FPS=15 bash paso10.sh            # por defecto 30 · ./wip.sh "<paso>" guarda en la rama
 ```
-Portada: dos cuadros limpios (`LIMPIO=1 VER=cam:0.08,1.5,1.55,0.05,1.18,-1.7,46` en 20,6 y `VER=cam:-59.8,1.5,1.35,-59.8,1.27,-1.4,48` en 15,3), recortados a 540 px
+Portada: dos cuadros limpios (`LIMPIO=1 VER=cam:0.08,1.5,1.55,0.05,1.18,-1.7,46` en 21.57 y `VER=cam:-59.8,1.5,1.35,-59.8,1.27,-1.4,48` en 14.34), recortados a 540 px
 y unidos con la costura en portada-src/fondo-limpio.png; después `SINAUDIO=1 node gen.mjs` y `node herramientas/portada.mjs dist-el-sobrino` desde la raíz.
 
 ## Voces (elegidas por STT y duración; nadie las escuchó)
