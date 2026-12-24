@@ -26,10 +26,10 @@ function renderAt(tIn) {
   pilotoI(!["P1", "P1o", "Q1", "Q1o", "Q1t", "Q2"].includes(pa) || (pa === "P1" && (en(t, T.push + 0.42, T.push + 0.5) || en(t, T.push + 0.58, T.push + 0.62))), t < T.q4);   // el falso contacto: amaga a prender y se apaga
   // el vidrio: abajo salvo en P2d / P2o y sus gemelas; los de la puerta y el lateral de adelante no se dibujan (los reemplaza VID)
   const cerrado = ["P2d", "P2o", "Q3d", "Q3o"].includes(pa); VID.visible = cerrado; uw.puerta.children[1].visible = false;
-  const abreP = pa === "P2c" || pa === "Q3c"; ABIERTO.visible = abreP; MACIZA.visible = PISO_OSC.visible = !abreP; uw.puerta.rotation.y = abreP ? -1.28 : 0; VOL.visible = pa !== "P3w";   /* (r1) el gag del asiento, con la puerta abierta */ VIDRIO_W.forEach((v, i) => (v.visible = i > 0));
+  const abreP = pa === "P2c" || pa === "Q3c"; ABIERTO.visible = abreP; MACIZA.visible = PISO_OSC.visible = !abreP; uw.puerta.rotation.y = abreP ? -1.28 : 0; VOL.visible = pa !== "P3w"; APOYA.forEach((o) => (o.visible = !(pa === "P2a" || pa === "Q3a")));   /* (r1) el gag del asiento, con la puerta abierta */ VIDRIO_W.forEach((v, i) => (v.visible = i > 0));
   // los limpiaparabrisas: en P2a barren como locos, a destiempo; en Q3a parejos
-  if (pa === "P2a") ponerLimpia(0.12 + 1.05 * Math.sin((t - T.p2a) * 10.6), -0.1 + 1.0 * Math.sin((t - T.p2a) * 8.3 + 1.7));
-  else if (pa === "Q3a") { const u = Math.sin((t - T.q3a) * 8.2); ponerLimpia(0.75 * u + 0.3, 0.75 * u + 0.3); }
+  if (pa === "P2a") ponerLimpia(-0.25 + 0.85 * Math.sin((t - T.p2a) * 10.6), -0.1 + 1.0 * Math.sin((t - T.p2a) * 8.3 + 1.7));
+  else if (pa === "Q3a") { const u = Math.sin((t - T.q3a) * 8.2); ponerLimpia(0.7 * u - 0.1, 0.7 * u - 0.1); }
   else ponerLimpia(REPOSO_L, REPOSO_L);
   RELOJ.userData.poner(parte2 ? (t >= T.q4 ? 12 : 9) : t >= T.p3 ? 12 : 9, t >= T.q4 ? 20 : 0, 0);
   // ---- el carrito, el bidón, la llave, la tablet ----
@@ -93,7 +93,7 @@ function renderAt(tIn) {
     const habla = (k, per, t0, { sobre = 110, dual = false, minY = 404, dx = 0, hasta = 99 } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
     const desde = (k, t0, cx, cy, w) => { if (t >= t0 - 0.04) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), w ? enPantalla(w) : null, 1); };   // la cola a un punto (el hueco de la ventanilla)
     const MQ = 520;   // debajo del total de la parte 2
-    const MP1 = lerp(580, 372, eio(sg(t, T.sube - 0.12, T.sube)));   // cuando se va el cartel del rubro, la burbuja sube y libera la cara
+    const MP1 = lerp(650, 372, eio(sg(t, T.sube + 0.01, T.sube + 0.16)));   // cuando se va el cartel del rubro, la burbuja sube y libera la cara
     if (pa === "P1" && t < T.push + 0.14) { habla("w1", walter, T.w1, { dual: true, minY: MP1, sobre: 92, hasta: T.w2 - 0.12 }); habla("w2", walter, T.w2, { dual: true, minY: MP1, sobre: 92 }); }
     else if (pa === "P1") { const [g, e] = fase("w2", T.w2); ponerGlobo(g, 540, 420, e, null, 1); }
     if (pa === "P1o") habla("o3", oscar, T.o3, { sobre: 100 });

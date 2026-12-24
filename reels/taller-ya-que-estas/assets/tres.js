@@ -603,7 +603,7 @@ const CAB_K = 1.18, subeY = (y) => 0.78 + (y - 0.78) * CAB_K;
 // ---- el interior: oscuro (el piso de la cabina tapa la chapa), tablero, volante, y LA BUTACA DEL CONDUCTOR, verde: el respaldo (RESP)
 // tiene pivote y se vence ----
 const RESP = new THREE.Group(), VERDE_B = mat(0x4fc414, 0.6), VERDE_O = mat(0x3fa60a, 0.65);
-let PISO_OSC, VOL;
+let PISO_OSC, VOL; const APOYA = [];
 {
   const cab = autoW.userData.cab, osc = mat(0x141d30, 0.95);
   for (const o of cab.children.slice()) if (o.isMesh && o.material === ML.interior) cab.remove(o);
@@ -612,11 +612,15 @@ let PISO_OSC, VOL;
   for (const o of cab.children.slice()) if (o.isMesh && o.geometry.type === "TorusGeometry") cab.remove(o);
   VOL = new THREE.Group(); VOL.position.set(0.36, 0.86, ZA - 0.2); VOL.rotation.x = -0.75; autoW.add(VOL);
   VOL.add(mesh(new THREE.TorusGeometry(0.13, 0.018, 10, 28), M.navy, 0, 0, 0)); VOL.add(caja(0.24, 0.035, 0.02, M.navy, 0, 0, 0, 0.008)); VOL.add(mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.2, 10).rotateX(Math.PI / 2), M.navy, 0, 0, -0.1));
-  RESP.position.set(0.36, 0.5, ZA - 0.78); autoW.add(RESP);
-  RESP.add(caja(0.44, 0.56, 0.13, VERDE_B, 0, 0.29, 0, 0.055)); RESP.add(caja(0.3, 0.44, 0.02, VERDE_O, 0, 0.29, 0.068, 0.02)); RESP.add(caja(0.24, 0.14, 0.09, VERDE_B, 0, 0.66, 0, 0.04)); for (const x of [-0.06, 0.06]) RESP.add(mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.08, 8), M.acero, x, 0.585, 0));
+  RESP.position.set(0.36, 0.42, ZA - 0.78); autoW.add(RESP);
+  RESP.add(caja(0.4, 0.64, 0.12, VERDE_B, 0, 0.33, 0, 0.055)); RESP.add(caja(0.28, 0.5, 0.02, VERDE_O, 0, 0.34, 0.062, 0.02));
+  for (const o of [caja(0.24, 0.14, 0.09, VERDE_B, 0, 0.74, 0, 0.04), ...[-0.06, 0.06].map((x) => mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.08, 8), M.acero, x, 0.665, 0))]) { RESP.add(o); APOYA.push(o); }
   cab.add(caja(WAU - 0.4, 0.14, 0.1, M.navy3, 0, 0.84, -LA / 2 + 0.42, 0.05));
   for (const o of [PISO_OSC, VOL, RESP]) sombras(o);
 }
+// (final) los espejos, navy y más adelante (el blanco quedaba delante del pecho de Walter: parecía una taza); los vidrios de atrás, polarizados
+autoW.children.forEach((o) => { if (o.isMesh && Math.abs(o.position.y - 0.9) < 0.001 && Math.abs(Math.abs(o.position.x) - (WAU / 2 + 0.04)) < 0.001) { o.material = M.navy3; o.position.z = ZA + 0.1; o.position.y = 0.86; } });
+{ const pol = mat(0x101a2e, 0.35); autoW.userData.cab.children.forEach((o) => { if (o.isMesh && o.material === ML.vidrio && o.position.x > 0.5 && Math.abs(o.position.z - (ZA - 1.27)) < 0.01) { o.material = pol; o.position.x += 0.012; o.scale.set(1, 1.4, 0.7); o.position.y -= 0.05; o.position.z = ZA - 1.24; } }); }
 // ---- (r1) EL AUTO ABIERTO (P2c y Q3c): la carrocería con el hueco de la puerta del conductor de verdad (piso, zócalo, butaca entera) ----
 const MACIZA = autoW.children[0], ABIERTO = new THREE.Group(); autoW.add(ABIERTO); ABIERTO.visible = false;
 {
@@ -926,7 +930,7 @@ GL.crac = crearGlobo(["[¡CRAC!]"], 124);
 GL.w6 = crearGlobo(["…el [asiento.]"], 92);
 GL.w7 = crearGlobo(["Mm mm mmm…"], 86);
 GL.m8 = crearGlobo(["¿Qué dice?"], 84);
-GL.o9 = crearGlobo(["Que [ya que estoy.]"], 80);
+GL.o9 = crearGlobo(["[Ya que estás.]"], 96);
 GL.w10 = crearGlobo(["¿Cuánto [es?]"], 92);
 G2("o11", ["El aceite, Walter.", "Lo otro, [pavadas.]"], 76, [1]);
 G2("m12", ["Jefe… [el aceite]", "[no lo hicimos.]"], 80, [1]);
@@ -935,7 +939,7 @@ G2("w13", ["Ah. ¿Entonces", "no te debo [nada?]"], 78, [1]); GL.w13a = crearGlo
 GL.o15 = crearGlobo(["[Sumala,] Maxi."], 88);
 GL.w16 = crearGlobo(["[Dale.]"], 100);
 GL.w17 = crearGlobo(["[¡Dale!]"], 112);
-GL.o18 = crearGlobo(["Que [dale.]"], 98);
+GL.o18 = crearGlobo(["[Dale.]"], 112);
 G2("m19", ["Jefe… el aceite", "lo hicimos [primero.]"], 70, [1]); GL.m19a = crearGlobo(["Jefe…"], 84);
 G2("w20", ["Quedó bárbaro, Óscar.", "[¡Nos vemos!]"], 68, [1]);
 G2("o21", ["Walter…", "[ya que estás.]"], 86, [1]);
@@ -950,10 +954,10 @@ const ROT_ = {
 const GUIAS = [crearGuia(), crearGuia()];
 // ================= CÁMARA =================
 let planoActual = "P1";
-const CAM_0 = camA(4.5, 1.57, -3.3, 1.18, 1.33, -0.94, 50);         // el cuadro 0 (y Q1)
+const CAM_0 = camA(4.5, 1.57, -3.3, 1.18, 1.46, -0.94, 50);         // el cuadro 0 (y Q1)
 const CAM_L = camA(1.75, 1.0, -3.0, 0.72, 0.83, -1.84, 42);        // el piloto izquierdo
 const CAM_1O = camA(3.55, 1.52, -0.95, 1.5, 1.52, -0.36, 42);
-const CAM_2A = camA(3.0, 1.74, 2.95, 0.55, 1.22, 0.42, 49);
+const CAM_2A = camA(3.0, 1.74, 2.95, 0.42, 1.22, 0.44, 52);
 const CAM_2C = camA(3.35, 1.2, -0.26, 0.44, 1.2, -0.16, 45);
 const CAM_3C = camA(3.35, 1.28, -0.26, 0.44, 1.4, -0.16, 47);   // Q3c: más aire arriba para el total
 const CAM_2D = camA(4.75, 1.5, -0.03, 1.0, 1.36, -0.03, 54);
@@ -967,7 +971,7 @@ const CAM_5 = camA(5.1, 1.55, -0.7, 1.5, 1.3, -0.52, 54);
 const CAM_5O = camA(3.6, 1.5, -0.9, 1.62, 1.44, -1.16, 42);
 const CAM_5E = camA(4.0, 1.5, -0.35, 1.4, 1.26, 0.08, 44);
 const CAM_5W = camA(3.35, 1.5, -0.3, 1.42, 1.43, 0.13, 43);
-const CAM_C = camA(4.6, 1.42, -0.95, 2.1, 1.07, -0.74, 50);
+const CAM_C = camA(4.6, 1.42, -0.95, 2.1, 1.08, -0.7, 53);
 const PLANOS = [
   // ---- parte 1 ----
   ["P1", 0, [[0, ...CAM_0], [T.push, ...push(CAM_0, 0.05)], [T.push + 0.5, ...CAM_L], [T.p1o, ...push(CAM_L, 0.04)]], "lin"],
@@ -1020,7 +1024,7 @@ const E_NEUTRA = { cejas: { alto: 0.15, ang: 0.1 }, boca: { sonrisa: 0.1, ancho:
 const E_BIEN = { ojos: { feliz: 0.3 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.6, ancho: 1.04 } };
 const E_SECO = { ojos: { abiertos: 0.68, feliz: 0 }, cejas: { alto: 0.0, ang: 0.1, asim: 0.35 }, boca: { sonrisa: -0.15, ancho: 0.88 } };
 const E_ABAJO = { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.6, ang: 0.25 }, boca: { sonrisa: -0.05, ancho: 0.82 } };
-const E_CANSADO = { ojos: { abiertos: 0.78, feliz: 0.1 }, cejas: { alto: 0.05, ang: 0.35 }, boca: { sonrisa: 0.1, ancho: 0.92 } };
+const E_CANSADO = { ojos: { abiertos: 0.9, feliz: 0.1 }, cejas: { alto: 0.3, ang: 0.35 }, boca: { sonrisa: 0.1, ancho: 0.92 } };
 const E_CURIOSO = { ojos: { abiertos: 1 }, cejas: { alto: 0.6, ang: 0.15, asim: 0.4 }, boca: { sonrisa: 0.0, ancho: 0.85 } };
 const E_FELIZ = { ojos: { feliz: 0.45 }, cejas: { alto: 0.45, ang: 0.0 }, boca: { sonrisa: 0.8, ancho: 1.08 } };
 const CINTURA = (pr) => { pr.manoI = [0.27, 0.06, 0.06]; pr.codoI = [1, -0.1, -0.35]; pr.manoD = [-0.27, 0.06, 0.06]; pr.codoD = [-1, -0.1, -0.35]; };
@@ -1064,13 +1068,13 @@ function poseOscar(t, pa) {
   }
   if (pa === "C") {
     const pr = parado(OSC_C, t, CAM_C, AC(CAM_C), 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.7, ancho: 1.06 } }, 1.4);
-    pr.manoD = [-0.37, 0.56, 0.22]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
+    pr.manoD = [-0.35, 0.56, 0.24]; pr.codoD = [-1, -0.7, 0]; pr.manoI = [0.24, 0.1, 0.12]; pr.codoI = [1, -0.1, -0.35]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
   }
   return null;
 }
 function poseMaxi(t, pa) {
   if (pa === "P2d" || pa === "Q3d") {
-    const t0 = pa === "P2d" ? T.m8 : T.m8b, pr = parado(MAX_D, t, CAM_2D, AP(0.9, 0), 0.72, AW(0.9, 1.35, 0), E_CURIOSO, 1.35);
+    const t0 = pa === "P2d" ? T.m8 : T.m8b, pr = parado(MAX_D, t, CAM_2D, AP(0.9, 0), 0.92, AW(0.9, 1.35, 0), E_CURIOSO, 1.35);
     pr.inclina = 0.1; const u = eio(sg(t, t0 - 0.25, t0)); const mx = mirarMix(mirarA(pr, AW(0.9, 1.35, 0)), mirarA(pr, W2(OSC_D)), u); pr.cabeza = mx.cabeza; pr.ojos = { ...pr.ojos, ...mx.ojos };
     SPK(pr, [t0, "m8", 0.7]); return pr;
   }
@@ -1104,7 +1108,7 @@ function poseWalter(t, pa) {
   }
   if (pa === "P2c" || pa === "Q3c") {
     // (r1) la puerta abierta: Walter de costado en la butaca, la cara a cámara. a = cuánto se fue para atrás (caidaDe)
-    const tc = pa === "P2c" ? T.crac : T.crac2, a = caidaDe(t, tc), cae = t >= tc, L = sg(t, tc + 0.1, tc + 0.42), p0 = AP(0.44, -0.12), pr = BASE(p0.x, p0.z, CARW.giro + 0.3, t);
+    const tc = pa === "P2c" ? T.crac : T.crac2, a = caidaDe(t, tc), cae = t >= tc, L = sg(t, tc + 0.1, tc + 0.42), p0 = AP(0.44 + 0.05 * L, -0.12 - 0.14 * L), pr = BASE(p0.x, p0.z, CARW.giro + 0.3 - 0.12 * L, t);
     pr.sentado = 1 + 0.42 * L + 0.14 * Math.sin(Math.PI * sg(t, tc + 0.42, tc + 0.7)); pr.piernasRectas = 0.15 + 0.5 * L; pr.y = 0.19; pr.inclina = 0.02 - a;
     Object.assign(pr, mirarA(pr, VC(CAM_2C), 1.0)); pr.cabeza.asiente = -0.02;
     cara(pr, cae ? { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.95, ang: 0.3 }, boca: { sonrisa: 0, abierta: 0.45, ancho: 0.8 } } : E_FELIZ);
@@ -1145,7 +1149,7 @@ const ACOST = 1.5;
 function caidaDe(t, tc) {
   if (t < tc) return -0.09 * eio(sg(t, tc - 0.12, tc - 0.02));
   const u = sg(t, tc, tc + 0.42), v = sg(t, tc + 0.42, tc + 0.7);
-  return u < 1 ? lerp(-0.09, ACOST, Math.pow(u, 1.7)) : ACOST - 0.24 * Math.sin(Math.PI * v) * (1 - 0.3 * v);
+  return u < 1 ? lerp(-0.09, ACOST, Math.pow(u, 1.7)) : ACOST - 0.15 * Math.sin(Math.PI * v) * (1 - 0.3 * v);
 }
 // ================= RENDER =================
 const manoPos = (per, i) => { per.raiz.updateMatrixWorld(true); return per.brazos[i].mano.getWorldPosition(new THREE.Vector3()); };
@@ -1175,10 +1179,10 @@ function renderAt(tIn) {
   pilotoI(!["P1", "P1o", "Q1", "Q1o", "Q1t", "Q2"].includes(pa) || (pa === "P1" && (en(t, T.push + 0.42, T.push + 0.5) || en(t, T.push + 0.58, T.push + 0.62))), t < T.q4);   // el falso contacto: amaga a prender y se apaga
   // el vidrio: abajo salvo en P2d / P2o y sus gemelas; los de la puerta y el lateral de adelante no se dibujan (los reemplaza VID)
   const cerrado = ["P2d", "P2o", "Q3d", "Q3o"].includes(pa); VID.visible = cerrado; uw.puerta.children[1].visible = false;
-  const abreP = pa === "P2c" || pa === "Q3c"; ABIERTO.visible = abreP; MACIZA.visible = PISO_OSC.visible = !abreP; uw.puerta.rotation.y = abreP ? -1.28 : 0; VOL.visible = pa !== "P3w";   /* (r1) el gag del asiento, con la puerta abierta */ VIDRIO_W.forEach((v, i) => (v.visible = i > 0));
+  const abreP = pa === "P2c" || pa === "Q3c"; ABIERTO.visible = abreP; MACIZA.visible = PISO_OSC.visible = !abreP; uw.puerta.rotation.y = abreP ? -1.28 : 0; VOL.visible = pa !== "P3w"; APOYA.forEach((o) => (o.visible = !(pa === "P2a" || pa === "Q3a")));   /* (r1) el gag del asiento, con la puerta abierta */ VIDRIO_W.forEach((v, i) => (v.visible = i > 0));
   // los limpiaparabrisas: en P2a barren como locos, a destiempo; en Q3a parejos
-  if (pa === "P2a") ponerLimpia(0.12 + 1.05 * Math.sin((t - T.p2a) * 10.6), -0.1 + 1.0 * Math.sin((t - T.p2a) * 8.3 + 1.7));
-  else if (pa === "Q3a") { const u = Math.sin((t - T.q3a) * 8.2); ponerLimpia(0.75 * u + 0.3, 0.75 * u + 0.3); }
+  if (pa === "P2a") ponerLimpia(-0.25 + 0.85 * Math.sin((t - T.p2a) * 10.6), -0.1 + 1.0 * Math.sin((t - T.p2a) * 8.3 + 1.7));
+  else if (pa === "Q3a") { const u = Math.sin((t - T.q3a) * 8.2); ponerLimpia(0.7 * u - 0.1, 0.7 * u - 0.1); }
   else ponerLimpia(REPOSO_L, REPOSO_L);
   RELOJ.userData.poner(parte2 ? (t >= T.q4 ? 12 : 9) : t >= T.p3 ? 12 : 9, t >= T.q4 ? 20 : 0, 0);
   // ---- el carrito, el bidón, la llave, la tablet ----
@@ -1242,7 +1246,7 @@ function renderAt(tIn) {
     const habla = (k, per, t0, { sobre = 110, dual = false, minY = 404, dx = 0, hasta = 99 } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
     const desde = (k, t0, cx, cy, w) => { if (t >= t0 - 0.04) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), w ? enPantalla(w) : null, 1); };   // la cola a un punto (el hueco de la ventanilla)
     const MQ = 520;   // debajo del total de la parte 2
-    const MP1 = lerp(580, 372, eio(sg(t, T.sube - 0.12, T.sube)));   // cuando se va el cartel del rubro, la burbuja sube y libera la cara
+    const MP1 = lerp(650, 372, eio(sg(t, T.sube + 0.01, T.sube + 0.16)));   // cuando se va el cartel del rubro, la burbuja sube y libera la cara
     if (pa === "P1" && t < T.push + 0.14) { habla("w1", walter, T.w1, { dual: true, minY: MP1, sobre: 92, hasta: T.w2 - 0.12 }); habla("w2", walter, T.w2, { dual: true, minY: MP1, sobre: 92 }); }
     else if (pa === "P1") { const [g, e] = fase("w2", T.w2); ponerGlobo(g, 540, 420, e, null, 1); }
     if (pa === "P1o") habla("o3", oscar, T.o3, { sobre: 100 });

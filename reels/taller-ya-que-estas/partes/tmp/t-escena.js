@@ -79,7 +79,7 @@ GL.crac = crearGlobo(["[¡CRAC!]"], 124);
 GL.w6 = crearGlobo(["…el [asiento.]"], 92);
 GL.w7 = crearGlobo(["Mm mm mmm…"], 86);
 GL.m8 = crearGlobo(["¿Qué dice?"], 84);
-GL.o9 = crearGlobo(["Que [ya que estoy.]"], 80);
+GL.o9 = crearGlobo(["[Ya que estás.]"], 96);
 GL.w10 = crearGlobo(["¿Cuánto [es?]"], 92);
 G2("o11", ["El aceite, Walter.", "Lo otro, [pavadas.]"], 76, [1]);
 G2("m12", ["Jefe… [el aceite]", "[no lo hicimos.]"], 80, [1]);
@@ -88,7 +88,7 @@ G2("w13", ["Ah. ¿Entonces", "no te debo [nada?]"], 78, [1]); GL.w13a = crearGlo
 GL.o15 = crearGlobo(["[Sumala,] Maxi."], 88);
 GL.w16 = crearGlobo(["[Dale.]"], 100);
 GL.w17 = crearGlobo(["[¡Dale!]"], 112);
-GL.o18 = crearGlobo(["Que [dale.]"], 98);
+GL.o18 = crearGlobo(["[Dale.]"], 112);
 G2("m19", ["Jefe… el aceite", "lo hicimos [primero.]"], 70, [1]); GL.m19a = crearGlobo(["Jefe…"], 84);
 G2("w20", ["Quedó bárbaro, Óscar.", "[¡Nos vemos!]"], 68, [1]);
 G2("o21", ["Walter…", "[ya que estás.]"], 86, [1]);
@@ -103,10 +103,10 @@ const ROT_ = {
 const GUIAS = [crearGuia(), crearGuia()];
 // ================= CÁMARA =================
 let planoActual = "P1";
-const CAM_0 = camA(4.5, 1.57, -3.3, 1.18, 1.33, -0.94, 50);         // el cuadro 0 (y Q1)
+const CAM_0 = camA(4.5, 1.57, -3.3, 1.18, 1.46, -0.94, 50);         // el cuadro 0 (y Q1)
 const CAM_L = camA(1.75, 1.0, -3.0, 0.72, 0.83, -1.84, 42);        // el piloto izquierdo
 const CAM_1O = camA(3.55, 1.52, -0.95, 1.5, 1.52, -0.36, 42);
-const CAM_2A = camA(3.0, 1.74, 2.95, 0.55, 1.22, 0.42, 49);
+const CAM_2A = camA(3.0, 1.74, 2.95, 0.42, 1.22, 0.44, 52);
 const CAM_2C = camA(3.35, 1.2, -0.26, 0.44, 1.2, -0.16, 45);
 const CAM_3C = camA(3.35, 1.28, -0.26, 0.44, 1.4, -0.16, 47);   // Q3c: más aire arriba para el total
 const CAM_2D = camA(4.75, 1.5, -0.03, 1.0, 1.36, -0.03, 54);
@@ -120,7 +120,7 @@ const CAM_5 = camA(5.1, 1.55, -0.7, 1.5, 1.3, -0.52, 54);
 const CAM_5O = camA(3.6, 1.5, -0.9, 1.62, 1.44, -1.16, 42);
 const CAM_5E = camA(4.0, 1.5, -0.35, 1.4, 1.26, 0.08, 44);
 const CAM_5W = camA(3.35, 1.5, -0.3, 1.42, 1.43, 0.13, 43);
-const CAM_C = camA(4.6, 1.42, -0.95, 2.1, 1.07, -0.74, 50);
+const CAM_C = camA(4.6, 1.42, -0.95, 2.1, 1.08, -0.7, 53);
 const PLANOS = [
   // ---- parte 1 ----
   ["P1", 0, [[0, ...CAM_0], [T.push, ...push(CAM_0, 0.05)], [T.push + 0.5, ...CAM_L], [T.p1o, ...push(CAM_L, 0.04)]], "lin"],

@@ -44,8 +44,8 @@ T.giro = r2(fin("w1") - 0.1); T.sube = r2(T.w1 + CORTE.w1 - 0.02);   // (r1) el 
  T.w2 = r2(fin("w1") + 0.27);
 T.push = r2(T.w2 + CORTE.w2 - 0.22);
 T.p1o = r2(fin("w2") + 0.06); T.o3 = r2(T.p1o + 0.1); T.n1 = r2(T.o3 + 0.3);
-// P2a el limpiaparabrisas · P2c el asiento (la puerta abierta: crac, el respaldo se vence, "¡CRAC!") · P2d detrás del vidrio · P2o "Que
-// ya que estoy." (r1: sin la bocina, 4 agregados)
+// P2a el limpiaparabrisas · P2c el asiento (la puerta abierta: crac, el respaldo se vence, "¡CRAC!") · P2d detrás del vidrio · P2o "Ya
+// ya que estás." (r1: sin la bocina, 4 agregados)
 T.p2a = r2(fin("o3") + 0.08); T.w4 = r2(T.p2a + 0.1); T.n2 = r2(T.w4 + CORTE.w4 + 0.5);
 T.p2c = r2(fin("w4") + 0.06); T.w5 = r2(T.p2c + 0.12); T.crac = r2(fin("w5") + 0.12); T.n3 = r2(T.crac + 0.42); T.w6 = r2(T.crac + 0.86);
 T.p2d = r2(fin("w6") + 0.12); T.w7 = r2(T.p2d + 0.08); T.n4 = r2(T.w7 + 0.75); T.m8 = r2(T.w7 + 1.32);
@@ -58,7 +58,7 @@ T.p3m = r2(Math.max(fin("o11") + 0.24, T.rot + 1.8)); T.m12 = r2(T.p3m + 0.08); 
 T.p3i = r2(fin("m12") + 0.02);
 T.p3w = r2(T.p3i + 0.86); T.w13 = r2(T.p3w + 0.06);
 T.p3x = r2(fin("w13") + 0.04); T.sting = r2(T.p3x + 0.04);
-const P1 = r2(T.p3x + 1.2);
+const P1 = r2(T.p3x + 1.16);
 const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.26));
 // ---- parte 2 · el mismo jueves, con la orden que suma ----
 // Q1 el mismo cuadro 0 y el mismo audio, con la tablet · Q1o "Sumala, Maxi." · Q1t la fila que entra y el total que gira
@@ -68,8 +68,8 @@ T.q1t = r2(fin("o15") + 0.06); T.fila = r2(T.q1t + 0.3); T.gira = r2(T.fila + 0.
 // Q2 · el celular de Walter: [Confirmar] → "Confirmado ✓ 9:02"
 T.q2 = r2(T.q1t + 2.1); T.w16 = r2(T.q2 + 0.72); T.conf = r2(T.q2 + 0.94);
 // Q3 · la misma escalada, sumando: limpiaparabrisas, asiento, ventanilla
-T.q3a = r2(T.q2 + 1.64); T.t1 = r2(T.q3a + 0.24);
-T.q3c = r2(T.q3a + 1.0); T.crac2 = r2(T.q3c + 0.3); T.t2 = r2(T.crac2 + 0.42); T.w17 = r2(T.crac2 + 0.78);
+T.q3a = r2(T.q2 + 1.8); T.t1 = T.q3a;
+T.q3c = r2(T.q3a + 0.9); T.crac2 = r2(T.q3c + 0.3); T.t2 = r2(T.crac2 + 0.42); T.w17 = r2(T.crac2 + 0.78);
 T.q3d = r2(T.w17 + 0.78); T.w7b = r2(T.q3d + 0.06); T.m8b = r2(T.w7b + 1.24);
 T.q3o = r2(fin("m8b") + 0.05); T.o18 = r2(T.q3o + 0.12); T.t3 = r2(T.o18 + 0.3);
 // Q4 · 12:05, la orden entera
@@ -151,8 +151,8 @@ const CHIP = `
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 60px; right: 60px; top: 70px; padding: 16px 4px 24px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
-    P .tx { font: 900 132px/1.08 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
+    P .caja { position: absolute; left: 60px; right: 60px; top: 170px; padding: 12px 4px 20px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
+    P .tx { font: 900 126px/1.06 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .tx + .tx { margin-top: 14px; }
     P .sel { position: relative; display: inline-block; padding: 0 22px; }
     P .sel b { position: absolute; inset: -6px 0 -4px; background: ${G}; border: 7px solid ${CR}; border-radius: 12px; }
@@ -164,7 +164,7 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", 0, T.sube, "Jueves, 9:00.", "", 440],
+  ["s01-chip", 0, T.sube, "Jueves, 9:00.", "", 524],
   ["s01b-chip", T.sube, r2(T.push + 0.12), "Jueves, 9:00.", "", 200],
   ["s02-chip", T.p3, T.p3o, "11:45.", "rojo", 200],
   ["s03-chip", r2(P2 + 0.02), T.q1o, "Jueves, 9:00.", "verde", 200],
@@ -184,7 +184,7 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
 const CONT = [
   ["n1", T.n1, T.n2, null, "Ya que estás", "× 1", "", 84], ["n2", T.n2, T.n3, null, "Ya que estás", "× 2", "", 98], ["n3", T.n3, T.n4, null, "Ya que estás", "× 3", "r", 112],
   ["n4", T.n4, T.p3, null, "Ya que estás", "× 4", "r", 128],
-  ["t0", T.q3a, T.t1, "+ Luz de atrás · $ 400", "Total", "$ 7.700", "v", 86, "9:02"], ["t1", T.t1, T.t2, "+ Limpiaparabrisas · $ 400", "Total", "$ 8.100", "v", 92, "9:35"],
+  ["t1", T.t1, T.t2, "+ Limpiaparabrisas · $ 400", "Total", "$ 8.100", "v", 92, "9:35"],
   ["t2", T.t2, T.t3, "+ Asiento · $ 1.600", "Total", "$ 9.700", "v", 100, "9:50"], ["t3", T.t3, T.q4, "+ Ventanilla · $ 2.000", "Total", "$ 11.700", "v", 108, "10:50"],
 ];
 for (const [k, a, b, sub, txt, num, cls, px, hora] of CONT) {
@@ -334,7 +334,7 @@ voz("w2", T.w2, 0.5); s("sfx/whoosh.mp3", T.push - 0.02, 0, { techo: -44 });
 whoosh(T.p1o - 0.04, -48); voz("o3", T.o3, 0.5); suma(T.n1);
 whoosh(T.p2a - 0.04, -47); toque(T.p2a + 0.02, -42); barridas(T.p2a + 0.06, T.p2c - 0.1, -42); voz("w4", T.w4, 0.5); suma(T.n2);
 whoosh(T.p2c - 0.04, -48); voz("w5", T.w5, 0.5); crac(T.crac); adentro("w6", T.w6, 1.5); suma(T.n3 + 0.06);
-whoosh(T.p2d - 0.04, -48); tapada("w7", T.w7, 1, T.m8); suma(T.n4); voz("m8", T.m8, -2.5);
+whoosh(T.p2d - 0.04, -48); tapada("w7", T.w7, 1.8, T.m8); suma(T.n4); voz("m8", T.m8, -2.5);
 whoosh(T.p2o - 0.04, -48); voz("o9", T.o9, 1);
 // P3 · la cuenta
 whoosh(T.p3 - 0.04, -45); voz("w10", T.w10, 0.5);
@@ -357,11 +357,11 @@ s("bgm/pizzicato-lleno.wav", T.c - 0.05, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.
 calle(P2, DUR, -50);
 voz("w2", T.w2b, 0.5);
 whoosh(T.q1o - 0.04, -48); voz("o15", T.o15, 0.5);
-whoosh(T.q1t - 0.04, -46); toque(T.fila, -41); for (let i = 0; i < 5; i++) tic(T.gira + i * 0.07, -45.5); ding(T.gira + 0.42, -41.5); pop(T.rotQ1, -46);
-whoosh(T.q2 - 0.04, -47); noti(T.q2 + 0.1, -40.5); voz("w16", T.w16, 2.5); toque(T.conf - 0.02, -40); ding(T.conf + 0.12, -39);
+whoosh(T.q1t - 0.04, -46); toque(T.fila, -43); for (let i = 0; i < 5; i++) tic(T.gira + i * 0.07, -45.5); ding(T.gira + 0.42, -43); pop(T.rotQ1, -46);
+whoosh(T.q2 - 0.04, -47); noti(T.q2 + 0.1, -43.5); voz("w16", T.w16, 2.5); toque(T.conf - 0.02, -40); ding(T.conf + 0.24, -41);
 whoosh(T.q3a - 0.04, -47); barridas(T.q3a + 0.04, T.q3c - 0.1, -42, 0.383); ding(T.t1, -39);
-whoosh(T.q3c - 0.04, -48); crac(T.crac2, -40.5); adentro("w17", T.w17, 0.5); ding(T.t2 + 0.06, -43);
-whoosh(T.q3d - 0.04, -48); tapada("w7", T.w7b, 1, T.m8b); voz("m8", T.m8b, -2.5);
+whoosh(T.q3c - 0.04, -48); crac(T.crac2, -43.5); adentro("w17", T.w17, 0.5); ding(T.t2 + 0.06, -44);
+whoosh(T.q3d - 0.04, -48); tapada("w7", T.w7b, 1.8, T.m8b); voz("m8", T.m8b, -2.5);
 whoosh(T.q3o - 0.04, -48); voz("o18", T.o18, 1); ding(T.t3, -39);
 whoosh(T.q4 - 0.04, -46); for (let i = 0; i < 5; i++) toque(T.lista + i * 0.14, -43); ding(T.totalQ4, -41); pop(T.pavQ4, -42); voz("m19", T.m19, -1);
 // Q5 · se va, frena (sin música), "Pagame."

@@ -26,8 +26,7 @@ ffmpeg -loglevel error -y -i assets/voice/w5p.wav -af "atrim=0:0.82,afade=t=out:
 v 06-walter-c   w6  1.0                      # "…el asiento."
 v 07-walter-a   w7  1.0                      # "Ya que estás… la ventanilla." (se tapa en la mezcla)
 v 08-maxi-b     m8  1.0                      # "¿Qué dice?" (P2d y Q3d)
-v 09-oscar-d    o9p 1.0                      # "Que ya que estoy." (r1: toma nueva, el "Que" marcado; +3 dB en ese "Que")
-ffmpeg -loglevel error -y -i assets/voice/o9p.wav -af "volume='if(lt(t,0.26),1.41,1)':eval=frame" -ar 48000 -ac 1 assets/voice/o9.wav; rm assets/voice/o9p.wav
+v 09-oscar-f    o9  1.0                      # "Ya que estás." (arreglo final: línea nueva)
 v 10-walter-b   w10 1.0                      # "¿Cuánto es?"
 v 11-oscar-b    o11 1.11 1.2496:1.66:0.2     # "El aceite, Walter. Lo otro, pavadas."
 v 12-maxi-a     m12 1.0                      # "Jefe… el aceite no lo hicimos."
@@ -36,7 +35,8 @@ v 14-narrador-d narrador 1.0                 # "Una orden más tarde." (r1: toma
 v 15-oscar-b    o15 1.0                      # "Sumala, Maxi."
 v 16-walter-b   w16 1.0                      # "Dale."
 v 17-walter-a   w17 1.0                      # "¡Dale!"
-v 18-oscar-c    o18 1.0                      # "Que dale."
+v 18-oscar-c    o18p 1.0                     # "Dale." (la toma dice "Que dale": se corta el "Que", que termina en el valle de 0,17 s)
+ffmpeg -loglevel error -y -i assets/voice/o18p.wav -af "atrim=0.17,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.012" -ar 48000 -ac 1 assets/voice/o18.wav; rm assets/voice/o18p.wav
 v 19-maxi-b     m19 1.0                      # "Jefe… el aceite lo hicimos primero."
 v 20-walter-b   w20 1.0                      # "Quedó bárbaro, Óscar. ¡Nos vemos!"
 v 21-oscar-b    o21 1.05 0.69:1.37:0.3 1.60:1.68:0.02 1.85:1.95:0.02       # "Walter… ya que estás."

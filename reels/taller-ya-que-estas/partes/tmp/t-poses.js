@@ -16,7 +16,7 @@ const E_NEUTRA = { cejas: { alto: 0.15, ang: 0.1 }, boca: { sonrisa: 0.1, ancho:
 const E_BIEN = { ojos: { feliz: 0.3 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.6, ancho: 1.04 } };
 const E_SECO = { ojos: { abiertos: 0.68, feliz: 0 }, cejas: { alto: 0.0, ang: 0.1, asim: 0.35 }, boca: { sonrisa: -0.15, ancho: 0.88 } };
 const E_ABAJO = { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.6, ang: 0.25 }, boca: { sonrisa: -0.05, ancho: 0.82 } };
-const E_CANSADO = { ojos: { abiertos: 0.78, feliz: 0.1 }, cejas: { alto: 0.05, ang: 0.35 }, boca: { sonrisa: 0.1, ancho: 0.92 } };
+const E_CANSADO = { ojos: { abiertos: 0.9, feliz: 0.1 }, cejas: { alto: 0.3, ang: 0.35 }, boca: { sonrisa: 0.1, ancho: 0.92 } };
 const E_CURIOSO = { ojos: { abiertos: 1 }, cejas: { alto: 0.6, ang: 0.15, asim: 0.4 }, boca: { sonrisa: 0.0, ancho: 0.85 } };
 const E_FELIZ = { ojos: { feliz: 0.45 }, cejas: { alto: 0.45, ang: 0.0 }, boca: { sonrisa: 0.8, ancho: 1.08 } };
 const CINTURA = (pr) => { pr.manoI = [0.27, 0.06, 0.06]; pr.codoI = [1, -0.1, -0.35]; pr.manoD = [-0.27, 0.06, 0.06]; pr.codoD = [-1, -0.1, -0.35]; };
@@ -60,13 +60,13 @@ function poseOscar(t, pa) {
   }
   if (pa === "C") {
     const pr = parado(OSC_C, t, CAM_C, AC(CAM_C), 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.7, ancho: 1.06 } }, 1.4);
-    pr.manoD = [-0.37, 0.56, 0.22]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
+    pr.manoD = [-0.35, 0.56, 0.24]; pr.codoD = [-1, -0.7, 0]; pr.manoI = [0.24, 0.1, 0.12]; pr.codoI = [1, -0.1, -0.35]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
   }
   return null;
 }
 function poseMaxi(t, pa) {
   if (pa === "P2d" || pa === "Q3d") {
-    const t0 = pa === "P2d" ? T.m8 : T.m8b, pr = parado(MAX_D, t, CAM_2D, AP(0.9, 0), 0.72, AW(0.9, 1.35, 0), E_CURIOSO, 1.35);
+    const t0 = pa === "P2d" ? T.m8 : T.m8b, pr = parado(MAX_D, t, CAM_2D, AP(0.9, 0), 0.92, AW(0.9, 1.35, 0), E_CURIOSO, 1.35);
     pr.inclina = 0.1; const u = eio(sg(t, t0 - 0.25, t0)); const mx = mirarMix(mirarA(pr, AW(0.9, 1.35, 0)), mirarA(pr, W2(OSC_D)), u); pr.cabeza = mx.cabeza; pr.ojos = { ...pr.ojos, ...mx.ojos };
     SPK(pr, [t0, "m8", 0.7]); return pr;
   }
@@ -100,7 +100,7 @@ function poseWalter(t, pa) {
   }
   if (pa === "P2c" || pa === "Q3c") {
     // (r1) la puerta abierta: Walter de costado en la butaca, la cara a cámara. a = cuánto se fue para atrás (caidaDe)
-    const tc = pa === "P2c" ? T.crac : T.crac2, a = caidaDe(t, tc), cae = t >= tc, L = sg(t, tc + 0.1, tc + 0.42), p0 = AP(0.44, -0.12), pr = BASE(p0.x, p0.z, CARW.giro + 0.3, t);
+    const tc = pa === "P2c" ? T.crac : T.crac2, a = caidaDe(t, tc), cae = t >= tc, L = sg(t, tc + 0.1, tc + 0.42), p0 = AP(0.44 + 0.05 * L, -0.12 - 0.14 * L), pr = BASE(p0.x, p0.z, CARW.giro + 0.3 - 0.12 * L, t);
     pr.sentado = 1 + 0.42 * L + 0.14 * Math.sin(Math.PI * sg(t, tc + 0.42, tc + 0.7)); pr.piernasRectas = 0.15 + 0.5 * L; pr.y = 0.19; pr.inclina = 0.02 - a;
     Object.assign(pr, mirarA(pr, VC(CAM_2C), 1.0)); pr.cabeza.asiente = -0.02;
     cara(pr, cae ? { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.95, ang: 0.3 }, boca: { sonrisa: 0, abierta: 0.45, ancho: 0.8 } } : E_FELIZ);
@@ -141,5 +141,5 @@ const ACOST = 1.5;
 function caidaDe(t, tc) {
   if (t < tc) return -0.09 * eio(sg(t, tc - 0.12, tc - 0.02));
   const u = sg(t, tc, tc + 0.42), v = sg(t, tc + 0.42, tc + 0.7);
-  return u < 1 ? lerp(-0.09, ACOST, Math.pow(u, 1.7)) : ACOST - 0.24 * Math.sin(Math.PI * v) * (1 - 0.3 * v);
+  return u < 1 ? lerp(-0.09, ACOST, Math.pow(u, 1.7)) : ACOST - 0.15 * Math.sin(Math.PI * v) * (1 - 0.3 * v);
 }

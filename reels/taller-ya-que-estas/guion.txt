@@ -16,7 +16,7 @@ WALTER: …el asiento.
 WALTER (tapado por el vidrio): Ya que estás… la ventanilla.
 MAXI: ¿Qué dice?
 [Óscar ni lo mira]
-ÓSCAR: Que ya que estoy.
+ÓSCAR: Ya que estás.
 [13,6-23,9 · P3 · chip "11:45." · Walter de pie, contento · Óscar y Maxi detrás del carrito]
 WALTER: ¿Cuánto es?
 ÓSCAR: El aceite, Walter. Lo otro, pavadas.
@@ -41,7 +41,7 @@ WALTER: Dale.
 WALTER: ¡Dale!
 [Walter detrás del vidrio, burbuja "Mm mmm…" · la misma toma tapada]
 MAXI: ¿Qué dice?
-ÓSCAR: Que dale.
+ÓSCAR: Dale.
 ["+ Ventanilla · $ 2.000" / "Total $ 11.700" / "✓ Confirmó Walter · 10:50"]
 [39,0-41,3 · Q4 · "12:05" en la cabecera de la orden · inserto de la tablet: "Orden 1.691" · "Aceite y filtro ✓ $ 7.300" · "Luz de atrás ✓ $ 400" · "Limpiaparabrisas ✓ $ 400" · "Asiento ✓ $ 1.600" · "Ventanilla ✓ $ 2.000" · "Total confirmado $ 11.700" · pie verde "4 agregados: $ 4.400"]
 MAXI: Jefe… el aceite lo hicimos primero.

@@ -26,7 +26,7 @@ const CAB_K = 1.18, subeY = (y) => 0.78 + (y - 0.78) * CAB_K;
 // ---- el interior: oscuro (el piso de la cabina tapa la chapa), tablero, volante, y LA BUTACA DEL CONDUCTOR, verde: el respaldo (RESP)
 // tiene pivote y se vence ----
 const RESP = new THREE.Group(), VERDE_B = mat(0x4fc414, 0.6), VERDE_O = mat(0x3fa60a, 0.65);
-let PISO_OSC, VOL;
+let PISO_OSC, VOL; const APOYA = [];
 {
   const cab = autoW.userData.cab, osc = mat(0x141d30, 0.95);
   for (const o of cab.children.slice()) if (o.isMesh && o.material === ML.interior) cab.remove(o);
@@ -35,11 +35,15 @@ let PISO_OSC, VOL;
   for (const o of cab.children.slice()) if (o.isMesh && o.geometry.type === "TorusGeometry") cab.remove(o);
   VOL = new THREE.Group(); VOL.position.set(0.36, 0.86, ZA - 0.2); VOL.rotation.x = -0.75; autoW.add(VOL);
   VOL.add(mesh(new THREE.TorusGeometry(0.13, 0.018, 10, 28), M.navy, 0, 0, 0)); VOL.add(caja(0.24, 0.035, 0.02, M.navy, 0, 0, 0, 0.008)); VOL.add(mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.2, 10).rotateX(Math.PI / 2), M.navy, 0, 0, -0.1));
-  RESP.position.set(0.36, 0.5, ZA - 0.78); autoW.add(RESP);
-  RESP.add(caja(0.44, 0.56, 0.13, VERDE_B, 0, 0.29, 0, 0.055)); RESP.add(caja(0.3, 0.44, 0.02, VERDE_O, 0, 0.29, 0.068, 0.02)); RESP.add(caja(0.24, 0.14, 0.09, VERDE_B, 0, 0.66, 0, 0.04)); for (const x of [-0.06, 0.06]) RESP.add(mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.08, 8), M.acero, x, 0.585, 0));
+  RESP.position.set(0.36, 0.42, ZA - 0.78); autoW.add(RESP);
+  RESP.add(caja(0.4, 0.64, 0.12, VERDE_B, 0, 0.33, 0, 0.055)); RESP.add(caja(0.28, 0.5, 0.02, VERDE_O, 0, 0.34, 0.062, 0.02));
+  for (const o of [caja(0.24, 0.14, 0.09, VERDE_B, 0, 0.74, 0, 0.04), ...[-0.06, 0.06].map((x) => mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.08, 8), M.acero, x, 0.665, 0))]) { RESP.add(o); APOYA.push(o); }
   cab.add(caja(WAU - 0.4, 0.14, 0.1, M.navy3, 0, 0.84, -LA / 2 + 0.42, 0.05));
   for (const o of [PISO_OSC, VOL, RESP]) sombras(o);
 }
+// (final) los espejos, navy y más adelante (el blanco quedaba delante del pecho de Walter: parecía una taza); los vidrios de atrás, polarizados
+autoW.children.forEach((o) => { if (o.isMesh && Math.abs(o.position.y - 0.9) < 0.001 && Math.abs(Math.abs(o.position.x) - (WAU / 2 + 0.04)) < 0.001) { o.material = M.navy3; o.position.z = ZA + 0.1; o.position.y = 0.86; } });
+{ const pol = mat(0x101a2e, 0.35); autoW.userData.cab.children.forEach((o) => { if (o.isMesh && o.material === ML.vidrio && o.position.x > 0.5 && Math.abs(o.position.z - (ZA - 1.27)) < 0.01) { o.material = pol; o.position.x += 0.012; o.scale.set(1, 1.4, 0.7); o.position.y -= 0.05; o.position.z = ZA - 1.24; } }); }
 // ---- (r1) EL AUTO ABIERTO (P2c y Q3c): la carrocería con el hueco de la puerta del conductor de verdad (piso, zócalo, butaca entera) ----
 const MACIZA = autoW.children[0], ABIERTO = new THREE.Group(); autoW.add(ABIERTO); ABIERTO.visible = false;
 {

@@ -3,6 +3,7 @@
 > **r1 (24-12): plan recortado y corregido. Lo que vale es `guion.txt`.** Sale la bocina en las dos partes: 4 agregados, 15 + 15 + 60 + 75 = 165 min = 2 h 45, 400 + 400 + 1.600 +
 > 2.000 = $ 4.400, totales 7.300 → 7.700 → 8.100 → 9.700 → 11.700, chips "11:45." y "12:05". Cartel "Una orden / más tarde…". El bidón y la tablet van en un carrito, el
 > asiento se vence con la puerta abierta y Walter va hacia la puerta de su auto, no al portón. Las tablas de abajo son las del plan original.
+> **Arreglo final:** la 09 pasa a "Ya que estás." (la anterior nunca se oyó bien) y la 18 a "Dale.".
 
 **De qué trata.** Jueves 9:00: Walter trae el auto por el aceite, "nada más". Y ya que está: la luz, el limpiaparabrisas, la bocina, el
 asiento, la ventanilla. A las 12:00 Óscar va a cobrar solo el aceite, porque lo otro eran pavadas, y el aceite es lo único que no
@@ -31,7 +32,7 @@ se hizo. Parte 2: cada "ya que estás" entra a la orden con minutos y precio, Wa
 | 06-walter | Walter | Umbriel | …el asiento. | P2c | acostado, sorprendido, sin quejarse |
 | 07-walter | Walter | Umbriel | Ya que estás… la ventanilla. | P2d y Q3 (mismo audio) | normal; se tapa en la mezcla |
 | 08-maxi | Maxi | Puck | ¿Qué dice? | P2d **y Q3 (mismo audio)** | curioso |
-| 09-oscar | Óscar | Charon | Que ya que estoy. | P2d | seco, sin mirar |
+| 09-oscar | Óscar | Charon | Ya que estás. | P2d | seco, sin mirar |
 | 10-walter | Walter | Umbriel | ¿Cuánto es? | P3 | contento |
 | 11-oscar | Óscar | Charon | El aceite, Walter. Lo otro, pavadas. | P3 | buen tipo, cansado |
 | 12-maxi | Maxi | Puck | Jefe… el aceite no lo hicimos. | P3 (remate) | bajito, pausa en "Jefe…" |
@@ -40,7 +41,7 @@ se hizo. Parte 2: cada "ya que estás" entra a la orden con minutos y precio, Wa
 | 15-oscar | Óscar | Charon | Sumala, Maxi. | Q1 | tranquilo, su-MA-la |
 | 16-walter | Walter | Umbriel | Dale. | Q2 | al toque |
 | 17-walter | Walter | Umbriel | ¡Dale! | Q3 | acostado, desde adentro |
-| 18-oscar | Óscar | Charon | Que dale. | Q3 | igual que la 09 |
+| 18-oscar | Óscar | Charon | Dale. | Q3 | igual que la 09 |
 | 19-maxi | Maxi | Puck | Jefe… el aceite lo hicimos primero. | Q4 | orgulloso, el mismo "Jefe…" |
 | 20-walter | Walter | Umbriel | Quedó bárbaro, Óscar. ¡Nos vemos! | Q5 | feliz, yéndose |
 | 21-oscar | Óscar | Charon | Walter… ya que estás. | Q5 | imitándolo apenas |
@@ -61,7 +62,7 @@ Burbujas ≥ 44 px; chips ≥ 44 px; rótulos ≥ 46 px; textos de tablet ≥ 40
 | **P2a** 5,1-7,1 | 3/4 delantero: Walter al volante, los dos limpiaparabrisas barren a destiempo; el bidón cerrado en el banco, a un costado | Contador × 2, con pop y golpe de escala |
 | **P2b** 7,1-8,1 | Frente del auto, tiembla con el bocinazo | Burbuja muda "Ya que estás… la bocina." Contador × 3 |
 | **P2c** 8,1-10,6 | Lateral a la ventanilla abierta: Walter habla (1,0 s), crac, cae para atrás y abajo en 0,2 s y el hueco queda vacío. La cámara no se mueve | La cola de la burbuja sale de adentro del hueco. Contador × 4 |
-| **P2d** 10,6-14,5 | Mismo lateral, más abierto: vidrio cerrado con dos reflejos crema, Walter detrás moviendo la boca, Óscar y Maxi afuera. Contraplano a dos en "Que ya que estoy." | Burbuja "Mm mm mmm…" · etiqueta con guía "la ventanilla". Contador × 5 |
+| **P2d** 10,6-14,5 | Mismo lateral, más abierto: vidrio cerrado con dos reflejos crema, Walter detrás moviendo la boca, Óscar y Maxi afuera. Contraplano a dos en "Ya que estás." | Burbuja "Mm mm mmm…" · etiqueta con guía "la ventanilla". Contador × 5 |
 | **P3** 14,5-23,0 | Plano a tres junto al banco. Medio de Óscar. Maxi baja la mirada al banco. **Inserto del bidón ≥ 60 %, precinto verde puesto (0,8 s, música cortada).** Walter en primer plano. Óscar a cámara 0,5 s | Chip "12:00.". Rótulo rojo apagado, desde "Lo otro": "5 pavadas: 3 horas" / "Mano de obra: $ 4.800" (1,8 s). Al final: "Cobrado: $ 0" (≥ 120 px) |
 | **Cartel** 23,0-25,4 | - | Time card verde: "Una orden" / "al día" / "más tarde…" |
 | **Q1** 25,4-30,2 | **El mismo encuadre del cuadro 0**, con el atril de la tablet. Medio de Óscar. Inserto ≥ 60 % de la tablet (1,8 s) | Chip "Jueves, 9:00.". "Orden 1.691 · SBC 4127" · "Aceite y filtro $ 7.300" · "+ Luz de atrás · 15 min · $ 400" (fila verde que entra) · "Total $ 7.700" (100 px). Rótulo verde "Cada agregado, con minutos y precio" |

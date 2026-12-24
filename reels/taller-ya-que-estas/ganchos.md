@@ -14,7 +14,7 @@ Cuadro 0: Walter al lado de su auto, Óscar enfrente, el bidón ACEITE cerrado e
 cualquier taller, planta lo único que no se va a hacer y arranca el contador que ordena la escalada.
 **¿Un dueño se lo manda a otro?** Sí: todos tienen un Walter, y todos dijeron "una pavada".
 
-## B · Walter hablando mudo detrás del vidrio: "¿Qué dice?" / "Que ya que estoy."
+## B · Walter hablando mudo detrás del vidrio: "¿Qué dice?" / "Ya que estás."
 Es el mejor chiste suelto, pero necesita haber oído la frase cuatro veces. Queda como tope de la escalada.
 
 ## C · "¿Cuánto es?" / "El aceite. Lo otro, pavadas." (cuadro 0 = la hora de cobrar, y se vuelve para atrás)
