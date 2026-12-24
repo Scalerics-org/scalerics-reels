@@ -760,6 +760,7 @@ for (const p of [leandroG, leandroC]) for (const b of p.brazos) {
   g.add(mesh(rbox(0.122, 0.11, 0.042, 0.02), m, 0, -0.055, 0));
   const D = (x, y, a, L, r) => { const f = new THREE.Group(); f.position.set(x, y, 0); f.rotation.z = a; g.add(f); f.add(mesh(new THREE.CylinderGeometry(r * 0.92, r, L, 12), m, 0, -L / 2, 0)); f.add(mesh(new THREE.SphereGeometry(r * 0.94, 12, 10), m, 0, -L, 0)); f.add(mesh(new THREE.SphereGeometry(r, 12, 10), m, 0, 0, 0)); };
   const s = b.s; D(s * 0.045, -0.1, s * 0.26, 0.085, 0.0165); D(s * 0.016, -0.108, s * 0.08, 0.1, 0.0172); D(s * -0.014, -0.106, s * -0.1, 0.094, 0.0168); D(s * -0.043, -0.097, s * -0.3, 0.072, 0.0152); D(s * 0.05, -0.035, s * 0.98, 0.082, 0.02);
+  { const un = mat(0xfbe3d2, 0.35); g.children.filter((f) => f.isGroup).forEach((f, i) => { const u = mesh(new THREE.SphereGeometry(1, 12, 8), un, 0, -[0.085, 0.1, 0.094, 0.072, 0.082][i], -0.0135); u.scale.set(0.0095, 0.0125, 0.005); f.add(u); }); for (const [x, y] of [[0.042, -0.098], [0.014, -0.106], [-0.014, -0.104], [-0.041, -0.095]]) { const k = mesh(new THREE.SphereGeometry(1, 12, 8), m, s * x, y, -0.012); k.scale.set(0.015, 0.014, 0.0125); g.add(k); } }   // (r2 B4) uñas y nudillos en el dorso: de espaldas se lee como dorso
   g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
 }
 // (r1 B8) la espalda del celular de Mauro: el módulo de la cámara y un borde
@@ -767,6 +768,8 @@ for (const p of [leandroG, leandroC]) for (const b of p.brazos) {
 // (r1 M3) el rubor de la clase: el de la propia cara, más colorado (el módulo lo esconde del lado de atrás)
 const RUBOR = []; leandroG.cabeza.traverse((o) => { if (o.isMesh && o.material.transparent && Math.abs(o.material.opacity - 0.55) < 0.01 && !RUBOR.includes(o.material)) RUBOR.push(o.material); });
 const GOTAS_L = SUDOR.children.filter((o) => o.isMesh);
+// (r2 B3) los pliegues de los dedos, adentro del puño (de arriba sobresalían como garritas)
+for (const p of [leandroG, leandroC, mauroG]) for (const b of p.brazos) for (const o of b.mano.children) if (o.isMesh && Math.abs(o.scale.x - 0.004) < 1e-6) { o.scale.set(0.003, 0.014, 0.003); o.position.y = -0.092; o.position.z = 0.0355; }
 // =====================================================================================================
 // LAS PANTALLAS (canvas, Lexend; 1 px del canvas = 1 px del cuadro). Buscador, página y panel genéricos con los colores de la marca
 // =====================================================================================================
@@ -774,7 +777,7 @@ const CW = 820, CH = 1480, CCY = 1000;
 const txt = (x, s, X, Y, peso, px, color, al = "left") => { x.fillStyle = color; x.font = F(peso, px); x.textAlign = al; x.textBaseline = "middle"; x.fillText(s, X, Y); };
 const caja2d = (x, X, Y, W, H, R, fondo, borde = null, lw = 7) => { x.fillStyle = fondo; x.beginPath(); x.roundRect(X, Y, W, H, R); x.fill(); if (borde) { x.strokeStyle = borde; x.lineWidth = lw; x.stroke(); } };
 function barra(x, W, hora, tam = 64) { x.fillStyle = "#0b1220"; x.fillRect(0, 0, W, 112); txt(x, hora, 44, 60, 900, tam, "#efeee5"); caja2d(x, W - 132, 36, 84, 44, 12, "#0b1220", "#efeee5", 6); x.fillStyle = "#5ce611"; x.fillRect(W - 122, 46, 48, 24); }
-function encabezado(x, W, sub = null) { x.fillStyle = "#16243d"; x.fillRect(0, 112, W, 158); x.fillStyle = "#5ce611"; x.fillRect(0, 270, W, 10); txt(x, "Estudio Mauro", 44, sub ? 164 : 192, 900, 66, "#efeee5"); if (sub) txt(x, sub, 46, 230, 700, 44, "#b9c3d3"); }
+function encabezado(x, W, sub = null) { x.fillStyle = "#16243d"; x.fillRect(0, 112, W, 158); x.fillStyle = "#5ce611"; x.fillRect(0, 270, W, 10); txt(x, "Estudio Mauro", 44, sub ? 164 : 192, 900, 66, "#efeee5"); if (sub) txt(x, sub, 46, 230, 700, 40, "#b9c3d3"); }
 // una bici de spinning en silueta (la de la vidriera)
 function bici2d(x, cx, by, k, color, lw = 20) { x.save(); x.translate(cx, by); x.scale(k, k); x.strokeStyle = color; x.lineCap = x.lineJoin = "round"; x.lineWidth = lw; x.beginPath(); x.moveTo(-80, 0); x.lineTo(-30, 0); x.moveTo(50, 0); x.lineTo(100, 0); x.moveTo(-55, 0); x.lineTo(-10, -130); x.lineTo(75, 0); x.moveTo(-10, -130); x.lineTo(-22, -215); x.moveTo(45, -60); x.lineTo(72, -240); x.lineTo(110, -262); x.stroke(); x.lineWidth = lw * 1.4; x.beginPath(); x.moveTo(-62, -220); x.lineTo(18, -220); x.stroke(); x.lineWidth = lw * 0.8; x.beginPath(); x.arc(62, -62, 48, 0, 7); x.stroke(); x.restore(); }
 // el dedo de Leandro: entra desde abajo a la derecha; (tx, ty) = la yema. ap: 1 = tocando (pulso verde)
@@ -810,7 +813,7 @@ function dibujarWeb(x, W, H, { paso = 0, sel = 0, dx = 0, dy = 0, ap = 0, conDed
     pl(452, "Mensual", "$ 1.900", sel); pl(858, "Trimestral", "$ 5.400", 0); txt(x, "Pagás acá mismo", 44, 1300, 800, 58, "#4a5266");
   }
   if (paso === 2) {
-    txt(x, "¿Cuándo arrancás?", 40, 370, 900, 74, "#0b1220");
+    txt(x, "¿Cuándo arrancás?", 52, 370, 900, 68, "#0b1220");
     const op = (Y, a, on) => { caja2d(x, 36, Y, W - 72, 370, 48, on ? "#5ce611" : "#ffffff", "#0b1220", on ? 14 : 8); txt(x, a, 70, Y + 130, 900, 92, "#0b1220"); txt(x, "19:00", 76, Y + 264, 900, 110, on ? "#0b1220" : "#4a5266"); if (on) tilde(x, W - 290, Y + 262, 100, "#0b1220", 26); };
     op(470, "Este lunes", sel); op(890, "El otro lunes", 0);
   }
@@ -851,7 +854,7 @@ function fondoInserto(g, tipo) {
 const inserto = (tipo, opc) => { const I = { g: new THREE.Group() }; fondoInserto(I.g, tipo); I.cel = crearCelInserto(CW, CH, 540, CCY, 32, opc); I.g.add(I.cel.g); pegarACamara(I.g, camera, 10); I.g.visible = false; return I; };
 const INS = { P3i: inserto("living", { funda: MARCA.navy }), Q1i: inserto("living", { funda: MARCA.navy }), P4i: inserto("calle", { funda: MARCA.navy }), Q2i: inserto("dorm", { funda: MARCA.navy }) };
 // el recorrido del dedo en la página: [t, x, y]; entre claves, suave
-const CAMINO = () => [[T.q1i, 760, 1700], [T.anotar - 0.12, 712, 1362], [T.anotar + 0.12, 712, 1362], [T.web1 + 0.18, 740, 1180], [T.mensual - 0.06, 716, 756], [T.mensual + 0.14, 716, 756], [T.web2 + 0.06, 720, 1040], [T.duda, 660, 1190], [T.sube2, 660, 1190], [T.este - 0.05, 716, 792], [T.este + 0.16, 716, 792], [T.web3 + 0.1, 730, 1300], [T.pagar - 0.05, 742, 1218], [T.pagar + 0.12, 742, 1218], [T.pago + 0.3, 900, 1900], [DUR, 900, 1900]];
+const CAMINO = () => [[T.q1i, 760, 1700], [T.anotar - 0.12, 712, 1362], [T.anotar + 0.12, 712, 1362], [T.web1 + 0.18, 740, 1180], [T.mensual - 0.06, 716, 756], [T.mensual + 0.14, 716, 756], [T.web2 + 0.02, 800, 1180], [T.duda, 716, 1224], [T.sube2, 716, 1224], [T.sube2 + 0.11, 800, 1040], [T.este - 0.05, 748, 800], [T.este + 0.16, 748, 800], [T.web3 + 0.1, 730, 1300], [T.pagar - 0.05, 742, 1218], [T.pagar + 0.12, 742, 1218], [T.pago + 0.3, 900, 1900], [DUR, 900, 1900]];
 let CAMI = null;
 function dedoEn(t) { CAMI ??= CAMINO(); let i = 0; while (i + 1 < CAMI.length - 1 && CAMI[i + 1][0] <= t) i++; const a = CAMI[i], b = CAMI[i + 1], u = eio(sg(t, a[0], b[0])); let x = lerp(a[1], b[1], u), y = lerp(a[2], b[2], u); if (t > T.duda && t < T.sube2) { const k = Math.sin((t - T.duda) * Math.PI * 5.2); x += 12 * k; y += -16 * Math.abs(k); } return [Math.round(x), Math.round(y)]; }
 function dibujarInterfaz(t, pa) {
@@ -1186,20 +1189,22 @@ function ponerObjetos(t, pa) {
   if (ETQ.visible) {
     const mueve = pa === "P3v" ? 0.5 : pa === "Q3l" ? 0.14 : 0.07;
     leandroG.raiz.updateMatrixWorld(true);
-    if (q3 && t >= T.ras) {   // arrancada: en los dedos de Mauro
+    const HP = ETQ.children[ETQ.children.length - 1]; HP.visible = true;   // el hilito propio de la etiqueta
+    if (q3 && t >= T.ras - 0.03) {   // arrancada: en los dedos de Mauro
       const h = pa === "Q3e" ? ripMano(t) : manoMundo(mauroG, "D", new THREE.Vector3());
       if (pa === "Q3e") { const u = sg(t, T.ras - 0.05, T.ras + 0.16); ETQ.position.set(h.x - 0.052, h.y + 0.2 - 0.05 * u, h.z - 0.005); ETQ.rotation.set(0, 0.1, -0.35 * Math.sin(Math.PI * u) - 0.1 * u); }
       else { ETQ.position.set(h.x - 0.04, h.y + 0.02, h.z + 0.06); ETQ.rotation.set(0, -0.25, 0.12 + 0.1 * Math.sin(t * 8)); }
     } else {
       const e = new THREE.Euler(-0.2 - (pa === "P3" || pa === "Q1" || pa === "Q1v" ? 0.1 : 0), -0.42, mueve * Math.sin(t * (pa === "P3v" ? 16 : 3.1)), "YXZ");
       ETQ.position.copy(ojalW()); ETQ.quaternion.copy(leandroG.cuerpo.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(e));
-      if (pa === "Q3e" && t >= T.q3e) { const h = ripMano(t); ETQ.rotation.set(-0.05, 0.1, 0); ETQ.position.set(h.x - 0.052, h.y + 0.2, h.z - 0.005); const o = ojalW(), d = ETQ.position.clone().sub(o), L = d.length(); if (L > 0.004) { HILO.visible = true; HILO.position.copy(o).addScaledVector(d, 0.5); HILO.quaternion.setFromUnitVectors(V3(0, 1, 0), d.clone().normalize()); HILO.scale.y = L; } }
+      if (pa === "Q3e" && t >= T.q3e) { const h = ripMano(t); ETQ.rotation.set(-0.05, 0.1, 0); ETQ.position.set(h.x - 0.052, h.y + 0.2, h.z - 0.005); }
+      if (pa === "Q3e") { HP.visible = false; const o = ojalW(); ETQ.updateMatrixWorld(true); const d = ETQ.localToWorld(V3(0, -0.076, 0.007)).sub(o), L = d.length(); HILO.visible = true; HILO.position.copy(o).addScaledVector(d, 0.5); HILO.quaternion.setFromUnitVectors(V3(0, 1, 0), d.clone().normalize()); HILO.scale.y = L; }   // (r2 B3) un solo hilo recto, del ojal al agujero
     }
   }
   CEL_L.visible = pa === "P3" || pa === "P3v" || pa === "Q1"; CEL_L2.visible = pa === "Q1v"; if (CEL_L.visible || CEL_L2.visible) celEnMano(CEL_L2.visible ? CEL_L2 : CEL_L, leandroG, "D", caraW(leandroG).add(V3(0.1, 0, 0.35)));
   SUDOR.visible = t >= T.q4; for (const m of RUBOR) { m.color.set(t >= T.q4 ? 0xe0604e : 0xe8968a); m.opacity = t >= T.q4 ? 0.75 : 0.55; } VINCHA_L.visible = true;
   // ---- el sillón ----
-  { const s = pa === "P3v" ? sg(t, T.p3v + 0.36, T.p3b + 0.1) : 0; ALMO.position.set(XG + 0.5 - 0.12 * s, SOFA.y + 0.21 + 0.42 * Math.sin(Math.PI * Math.min(1, s * 1.15)) * (s < 0.87 ? 1 : 0), -0.52 + 0.3 * s); ALMO.rotation.set(-0.25, -0.2 + 9 * eo(s), 0.18 + 1.2 * s); }
+  { const s = pa === "P3v" ? sg(t, T.p3v + 0.24, T.p3b - 0.12) : 0, r = eio(s); ALMO.position.set(XG + 0.5 - 0.06 * r, SOFA.y + lerp(0.21, 0.08, r) + 0.2 * Math.sin(Math.PI * s), -0.52 + 0.12 * r); ALMO.rotation.set(lerp(-0.25, -1.5, r), -0.2 + 0.2 * r, lerp(0.18, 0.5, r)); }   // (r2 B1) un saltito y queda apoyado en el asiento
   // ---- Mauro: mate, celulares, auriculares, la medialuna mordida ----
   MATE.visible = lug === "manana"; if (MATE.visible) { const h = manoMundo(mauroG, "I", _a); MATE.position.copy(h).add(V3(-0.02, -0.02, 0.055)); MATE.rotation.set(0, mauroG.raiz.rotation.y, 0); }
   CEL_M.visible = pa === "Q2" || pa === "Q2m";
@@ -1244,7 +1249,7 @@ function renderAt(tIn) {
   SET.visible = lug === "sala"; CALLE.visible = PUERTA_M.visible = FAROL.visible = esCalle(lug); DORM.visible = VEN_DORM.visible = DESP.visible = lug === "dormN" || lug === "dormM"; LIV.visible = VEN_LIV.visible = ALMO.visible = lug === "living";
   for (const o of [PARLANTE, VENT, RELOJ, PUERTA_G, BICI_P, VEN_SALA, ...BICIS]) if (lug !== "sala") o.visible = false; if (lug === "sala") PUERTA_G.visible = VEN_SALA.visible = true;
   LETRERO.visible = esCalle(lug) && !(t < T.sube) && !(pa === "Q3" && t < T.q3 + T.sube) && pa !== "P2" && pa !== "P4m" && pa !== "Q3m";
-  if (VER) CARTEL.visible = false;   // la portada: el sello GIMNASIOS lo tapaba a medias
+  if (VER) CARTEL.visible = ETQ.visible = false;   // la portada: el sello GIMNASIOS lo tapaba a medias
   dibujarInterfaz(t, pa);
   for (const k in INS) INS[k].g.visible = !LIMPIO && INSERTO[pa] === k;
   const I = INS[INSERTO[pa]];
@@ -1278,7 +1283,7 @@ function renderAt(tIn) {
   renderer.render(scene, camera);
 }
 // la voz en off arriba de un inserto: la burbuja sin cola, en el borde de arriba
-function etiquetaVoz(g, s, on) { if (on) ponerGlobo(g, 540, 285, s, null, 3); }
+function etiquetaVoz(g, s, on) { if (on) ponerGlobo(g, 540, 235, s, [540, 480], 3); }
 
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));

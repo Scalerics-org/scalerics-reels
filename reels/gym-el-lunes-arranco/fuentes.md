@@ -50,7 +50,7 @@ Gemini TTS (`herramientas/voz.mjs`): Leandro Puck, Mauro Sadaltager. El narrador
 | `vibra.wav` | el celular | "Cell phone vibrate, on table hard surface", SpliceSound · Freesound · CC0 1.0 |
 | `fs-bici-fija.mp3` | los pedales | "Stationary Bike", Eakoontz · Freesound · CC0 1.0 |
 | `stinger.wav` | corte al cartel | "Vibraphone Transition Music Cue", DanJFilms · Freesound · CC0 1.0 |
-| `cero.mp3` | dings | "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/ |
+| `cero.mp3` | dings | "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/ · CC0 1.0 (como en `reels/anotamelo/fuentes.md`) |
 | `pop`, `whoosh`, `whoosh-short`, `click-soft`, `notification`, `glitch-1` (.mp3) | interfaz y cortes | biblioteca de HyperFrames del molde |
 | `bgm/pizzicato.wav`, `bgm/pizzicato-lleno.wav` | música | "Pizzicato Intrigue", younoise, https://freesound.org/people/younoise/sounds/569642/ · CC0 1.0 |
 | `bgm/spinning.mp3` | la clase | "The Room - 1 Min. EDM Loop", Cloud-10, https://freesound.org/people/Cloud-10/sounds/634684/ · CC0 1.0 |

@@ -126,20 +126,22 @@ function ponerObjetos(t, pa) {
   if (ETQ.visible) {
     const mueve = pa === "P3v" ? 0.5 : pa === "Q3l" ? 0.14 : 0.07;
     leandroG.raiz.updateMatrixWorld(true);
-    if (q3 && t >= T.ras) {   // arrancada: en los dedos de Mauro
+    const HP = ETQ.children[ETQ.children.length - 1]; HP.visible = true;   // el hilito propio de la etiqueta
+    if (q3 && t >= T.ras - 0.03) {   // arrancada: en los dedos de Mauro
       const h = pa === "Q3e" ? ripMano(t) : manoMundo(mauroG, "D", new THREE.Vector3());
       if (pa === "Q3e") { const u = sg(t, T.ras - 0.05, T.ras + 0.16); ETQ.position.set(h.x - 0.052, h.y + 0.2 - 0.05 * u, h.z - 0.005); ETQ.rotation.set(0, 0.1, -0.35 * Math.sin(Math.PI * u) - 0.1 * u); }
       else { ETQ.position.set(h.x - 0.04, h.y + 0.02, h.z + 0.06); ETQ.rotation.set(0, -0.25, 0.12 + 0.1 * Math.sin(t * 8)); }
     } else {
       const e = new THREE.Euler(-0.2 - (pa === "P3" || pa === "Q1" || pa === "Q1v" ? 0.1 : 0), -0.42, mueve * Math.sin(t * (pa === "P3v" ? 16 : 3.1)), "YXZ");
       ETQ.position.copy(ojalW()); ETQ.quaternion.copy(leandroG.cuerpo.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(e));
-      if (pa === "Q3e" && t >= T.q3e) { const h = ripMano(t); ETQ.rotation.set(-0.05, 0.1, 0); ETQ.position.set(h.x - 0.052, h.y + 0.2, h.z - 0.005); const o = ojalW(), d = ETQ.position.clone().sub(o), L = d.length(); if (L > 0.004) { HILO.visible = true; HILO.position.copy(o).addScaledVector(d, 0.5); HILO.quaternion.setFromUnitVectors(V3(0, 1, 0), d.clone().normalize()); HILO.scale.y = L; } }
+      if (pa === "Q3e" && t >= T.q3e) { const h = ripMano(t); ETQ.rotation.set(-0.05, 0.1, 0); ETQ.position.set(h.x - 0.052, h.y + 0.2, h.z - 0.005); }
+      if (pa === "Q3e") { HP.visible = false; const o = ojalW(); ETQ.updateMatrixWorld(true); const d = ETQ.localToWorld(V3(0, -0.076, 0.007)).sub(o), L = d.length(); HILO.visible = true; HILO.position.copy(o).addScaledVector(d, 0.5); HILO.quaternion.setFromUnitVectors(V3(0, 1, 0), d.clone().normalize()); HILO.scale.y = L; }   // (r2 B3) un solo hilo recto, del ojal al agujero
     }
   }
   CEL_L.visible = pa === "P3" || pa === "P3v" || pa === "Q1"; CEL_L2.visible = pa === "Q1v"; if (CEL_L.visible || CEL_L2.visible) celEnMano(CEL_L2.visible ? CEL_L2 : CEL_L, leandroG, "D", caraW(leandroG).add(V3(0.1, 0, 0.35)));
   SUDOR.visible = t >= T.q4; for (const m of RUBOR) { m.color.set(t >= T.q4 ? 0xe0604e : 0xe8968a); m.opacity = t >= T.q4 ? 0.75 : 0.55; } VINCHA_L.visible = true;
   // ---- el sillón ----
-  { const s = pa === "P3v" ? sg(t, T.p3v + 0.36, T.p3b + 0.1) : 0; ALMO.position.set(XG + 0.5 - 0.12 * s, SOFA.y + 0.21 + 0.42 * Math.sin(Math.PI * Math.min(1, s * 1.15)) * (s < 0.87 ? 1 : 0), -0.52 + 0.3 * s); ALMO.rotation.set(-0.25, -0.2 + 9 * eo(s), 0.18 + 1.2 * s); }
+  { const s = pa === "P3v" ? sg(t, T.p3v + 0.24, T.p3b - 0.12) : 0, r = eio(s); ALMO.position.set(XG + 0.5 - 0.06 * r, SOFA.y + lerp(0.21, 0.08, r) + 0.2 * Math.sin(Math.PI * s), -0.52 + 0.12 * r); ALMO.rotation.set(lerp(-0.25, -1.5, r), -0.2 + 0.2 * r, lerp(0.18, 0.5, r)); }   // (r2 B1) un saltito y queda apoyado en el asiento
   // ---- Mauro: mate, celulares, auriculares, la medialuna mordida ----
   MATE.visible = lug === "manana"; if (MATE.visible) { const h = manoMundo(mauroG, "I", _a); MATE.position.copy(h).add(V3(-0.02, -0.02, 0.055)); MATE.rotation.set(0, mauroG.raiz.rotation.y, 0); }
   CEL_M.visible = pa === "Q2" || pa === "Q2m";

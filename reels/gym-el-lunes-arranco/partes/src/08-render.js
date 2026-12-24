@@ -27,7 +27,7 @@ function renderAt(tIn) {
   SET.visible = lug === "sala"; CALLE.visible = PUERTA_M.visible = FAROL.visible = esCalle(lug); DORM.visible = VEN_DORM.visible = DESP.visible = lug === "dormN" || lug === "dormM"; LIV.visible = VEN_LIV.visible = ALMO.visible = lug === "living";
   for (const o of [PARLANTE, VENT, RELOJ, PUERTA_G, BICI_P, VEN_SALA, ...BICIS]) if (lug !== "sala") o.visible = false; if (lug === "sala") PUERTA_G.visible = VEN_SALA.visible = true;
   LETRERO.visible = esCalle(lug) && !(t < T.sube) && !(pa === "Q3" && t < T.q3 + T.sube) && pa !== "P2" && pa !== "P4m" && pa !== "Q3m";
-  if (VER) CARTEL.visible = false;   // la portada: el sello GIMNASIOS lo tapaba a medias
+  if (VER) CARTEL.visible = ETQ.visible = false;   // la portada: el sello GIMNASIOS lo tapaba a medias
   dibujarInterfaz(t, pa);
   for (const k in INS) INS[k].g.visible = !LIMPIO && INSERTO[pa] === k;
   const I = INS[INSERTO[pa]];
@@ -61,7 +61,7 @@ function renderAt(tIn) {
   renderer.render(scene, camera);
 }
 // la voz en off arriba de un inserto: la burbuja sin cola, en el borde de arriba
-function etiquetaVoz(g, s, on) { if (on) ponerGlobo(g, 540, 285, s, null, 3); }
+function etiquetaVoz(g, s, on) { if (on) ponerGlobo(g, 540, 235, s, [540, 480], 3); }
 
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));

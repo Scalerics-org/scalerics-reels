@@ -70,3 +70,12 @@ Voz-resto mínimo 8,9 LU (mediana 25). Sin voz, el tramo más alto da -30,6 LUFS
 - **Sonido:** aire de calle continuo (`AIRE`, ~-50 LUFS); música cortada en el tirón y el rasgado recortado a su golpe (en el archivo empezaba 0,2 s tarde); tics 5 dB más bajos;
   "web" entra con la voz; "Comentá" casi con el corte (0,04 s antes) y el mordisco 0,2 s antes. Voz-resto mínimo 7,6 LU; sin voz, máximo -31,0.
 - Portada con la mano abierta y Leandro entero.
+
+## Pulido final (sobre las r2)
+**52,93 s** · parte 1 0-22,13 · cartel 22,13-24,23 · parte 2 24,23-49,68 · cierre 49,68-52,93. El mp4 anterior quedó en renders/r2-ok.mp4 (no va a git).
+- Etiqueta: un solo hilo recto (del ojal al agujero) que se corta en el tirón; pliegues de los dedos adentro del puño. Almohadón: un saltito y queda apoyado.
+- P4c: el pulgar ya estaba del lado correcto (mano izquierda, dorso a cámara: el pulgar va hacia la cabeza); lo que confundía era que el dorso y la palma eran
+  iguales. Ahora el dorso tiene uñas y nudillos.
+- "× 4" crece hacia abajo; más margen en "¿Cuándo arrancás?" e "Inscripciones de noche"; "Viernes, 6:10." más arriba; el dedo rodea "El otro lunes"; "¿De 9 a 12?" con cola al celular.
+- l5 a tempo 1,0. "9 preguntaron…" 1,13 s y "Elige el día…" 1,2 s. Se compensó con centésimas en P2, P3, P3b, Q1, Q3l y Q4b.
+- Portada sin etiqueta (`VER` la esconde). cero.mp3: CC0 1.0. Voz-resto mínimo 11,4 LU; sin voz, máximo -31,0.

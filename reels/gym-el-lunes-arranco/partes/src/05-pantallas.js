@@ -5,7 +5,7 @@ const CW = 820, CH = 1480, CCY = 1000;
 const txt = (x, s, X, Y, peso, px, color, al = "left") => { x.fillStyle = color; x.font = F(peso, px); x.textAlign = al; x.textBaseline = "middle"; x.fillText(s, X, Y); };
 const caja2d = (x, X, Y, W, H, R, fondo, borde = null, lw = 7) => { x.fillStyle = fondo; x.beginPath(); x.roundRect(X, Y, W, H, R); x.fill(); if (borde) { x.strokeStyle = borde; x.lineWidth = lw; x.stroke(); } };
 function barra(x, W, hora, tam = 64) { x.fillStyle = "#0b1220"; x.fillRect(0, 0, W, 112); txt(x, hora, 44, 60, 900, tam, "#efeee5"); caja2d(x, W - 132, 36, 84, 44, 12, "#0b1220", "#efeee5", 6); x.fillStyle = "#5ce611"; x.fillRect(W - 122, 46, 48, 24); }
-function encabezado(x, W, sub = null) { x.fillStyle = "#16243d"; x.fillRect(0, 112, W, 158); x.fillStyle = "#5ce611"; x.fillRect(0, 270, W, 10); txt(x, "Estudio Mauro", 44, sub ? 164 : 192, 900, 66, "#efeee5"); if (sub) txt(x, sub, 46, 230, 700, 44, "#b9c3d3"); }
+function encabezado(x, W, sub = null) { x.fillStyle = "#16243d"; x.fillRect(0, 112, W, 158); x.fillStyle = "#5ce611"; x.fillRect(0, 270, W, 10); txt(x, "Estudio Mauro", 44, sub ? 164 : 192, 900, 66, "#efeee5"); if (sub) txt(x, sub, 46, 230, 700, 40, "#b9c3d3"); }
 // una bici de spinning en silueta (la de la vidriera)
 function bici2d(x, cx, by, k, color, lw = 20) { x.save(); x.translate(cx, by); x.scale(k, k); x.strokeStyle = color; x.lineCap = x.lineJoin = "round"; x.lineWidth = lw; x.beginPath(); x.moveTo(-80, 0); x.lineTo(-30, 0); x.moveTo(50, 0); x.lineTo(100, 0); x.moveTo(-55, 0); x.lineTo(-10, -130); x.lineTo(75, 0); x.moveTo(-10, -130); x.lineTo(-22, -215); x.moveTo(45, -60); x.lineTo(72, -240); x.lineTo(110, -262); x.stroke(); x.lineWidth = lw * 1.4; x.beginPath(); x.moveTo(-62, -220); x.lineTo(18, -220); x.stroke(); x.lineWidth = lw * 0.8; x.beginPath(); x.arc(62, -62, 48, 0, 7); x.stroke(); x.restore(); }
 // el dedo de Leandro: entra desde abajo a la derecha; (tx, ty) = la yema. ap: 1 = tocando (pulso verde)
@@ -41,7 +41,7 @@ function dibujarWeb(x, W, H, { paso = 0, sel = 0, dx = 0, dy = 0, ap = 0, conDed
     pl(452, "Mensual", "$ 1.900", sel); pl(858, "Trimestral", "$ 5.400", 0); txt(x, "Pagás acá mismo", 44, 1300, 800, 58, "#4a5266");
   }
   if (paso === 2) {
-    txt(x, "¿Cuándo arrancás?", 40, 370, 900, 74, "#0b1220");
+    txt(x, "¿Cuándo arrancás?", 52, 370, 900, 68, "#0b1220");
     const op = (Y, a, on) => { caja2d(x, 36, Y, W - 72, 370, 48, on ? "#5ce611" : "#ffffff", "#0b1220", on ? 14 : 8); txt(x, a, 70, Y + 130, 900, 92, "#0b1220"); txt(x, "19:00", 76, Y + 264, 900, 110, on ? "#0b1220" : "#4a5266"); if (on) tilde(x, W - 290, Y + 262, 100, "#0b1220", 26); };
     op(470, "Este lunes", sel); op(890, "El otro lunes", 0);
   }
@@ -82,7 +82,7 @@ function fondoInserto(g, tipo) {
 const inserto = (tipo, opc) => { const I = { g: new THREE.Group() }; fondoInserto(I.g, tipo); I.cel = crearCelInserto(CW, CH, 540, CCY, 32, opc); I.g.add(I.cel.g); pegarACamara(I.g, camera, 10); I.g.visible = false; return I; };
 const INS = { P3i: inserto("living", { funda: MARCA.navy }), Q1i: inserto("living", { funda: MARCA.navy }), P4i: inserto("calle", { funda: MARCA.navy }), Q2i: inserto("dorm", { funda: MARCA.navy }) };
 // el recorrido del dedo en la página: [t, x, y]; entre claves, suave
-const CAMINO = () => [[T.q1i, 760, 1700], [T.anotar - 0.12, 712, 1362], [T.anotar + 0.12, 712, 1362], [T.web1 + 0.18, 740, 1180], [T.mensual - 0.06, 716, 756], [T.mensual + 0.14, 716, 756], [T.web2 + 0.06, 720, 1040], [T.duda, 660, 1190], [T.sube2, 660, 1190], [T.este - 0.05, 716, 792], [T.este + 0.16, 716, 792], [T.web3 + 0.1, 730, 1300], [T.pagar - 0.05, 742, 1218], [T.pagar + 0.12, 742, 1218], [T.pago + 0.3, 900, 1900], [DUR, 900, 1900]];
+const CAMINO = () => [[T.q1i, 760, 1700], [T.anotar - 0.12, 712, 1362], [T.anotar + 0.12, 712, 1362], [T.web1 + 0.18, 740, 1180], [T.mensual - 0.06, 716, 756], [T.mensual + 0.14, 716, 756], [T.web2 + 0.02, 800, 1180], [T.duda, 716, 1224], [T.sube2, 716, 1224], [T.sube2 + 0.11, 800, 1040], [T.este - 0.05, 748, 800], [T.este + 0.16, 748, 800], [T.web3 + 0.1, 730, 1300], [T.pagar - 0.05, 742, 1218], [T.pagar + 0.12, 742, 1218], [T.pago + 0.3, 900, 1900], [DUR, 900, 1900]];
 let CAMI = null;
 function dedoEn(t) { CAMI ??= CAMINO(); let i = 0; while (i + 1 < CAMI.length - 1 && CAMI[i + 1][0] <= t) i++; const a = CAMI[i], b = CAMI[i + 1], u = eio(sg(t, a[0], b[0])); let x = lerp(a[1], b[1], u), y = lerp(a[2], b[2], u); if (t > T.duda && t < T.sube2) { const k = Math.sin((t - T.duda) * Math.PI * 5.2); x += 12 * k; y += -16 * Math.abs(k); } return [Math.round(x), Math.round(y)]; }
 function dibujarInterfaz(t, pa) {

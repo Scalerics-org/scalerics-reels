@@ -21,7 +21,7 @@ v 01-leandro-b  l1  1.07                      # "Mauro, el lunes arranco." (P1 y
 v 02-mauro-c    m2  1.0 0.29:0.43:0.05       # "Hoy es lunes." (P1 y Q3)
 v 03-leandro-b  l3  1.0                      # "El otro." (P1 y Q3)
 v 04-leandro-d  l4  1.0 1.12:1.22:0.2         # "¿De nueve a doce? ¡Llego!" (r1: la LLE más larga y fuerte, medida por la revisión de sonido)
-v 05-leandro-b  l5  1.07                      # "Anoche vine. Decía hasta las doce."
+v 05-leandro-b  l5  1.0                       # "Anoche vine. Decía hasta las doce."
 v 06-mauro-a    m6  1.07 1.07:1.61:0.36       # "Del mediodía. ¿Te anoto?"
 v 07-leandro-a  l7  1.0 0.40:0.87:0.34       # "No. Ya se me pasó."
 v 08-mauro-b    m8  1.0                      # "El otro."
