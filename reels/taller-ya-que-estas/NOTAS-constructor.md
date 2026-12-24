@@ -59,7 +59,7 @@ por encima del techo de -31.
 - Mp4 r1 mirado a 3,75 cuadros por segundo (no cuadro por cuadro): sin cuadros vacíos ni texto fantasma. Render a 15 fps: 36 min. -14,0 LUFS, pico -3,0 dBTP.
 
 ## Portada
-`LIMPIO=1 VER=cam:3.737,1.62,2.113,1.792,0.72,-1.466,50 SINAUDIO=1 node gen.mjs && ./snap.sh 2.75 portada` → portada-src/fondo-limpio-2.75.png,
+`LIMPIO=1 VER=cam:3.737,1.62,2.113,1.792,0.62,-1.466,50 SINAUDIO=1 node gen.mjs && ./snap.sh 2.75 portada` → portada-src/fondo-limpio-2.75.png,
 después `SINAUDIO=1 node gen.mjs` y desde la raíz `node herramientas/portada.mjs taller-ya-que-estas`.
 
 ## Dudoso
@@ -89,3 +89,15 @@ arriba son los de r1; los nuevos están en guion.txt y en `T` (assets/tiempos3d.
 - **Render r2** (15 fps): 40 min 40 s, -14,0 LUFS, pico -3,1 dBTP. check 0 errores. Voz-resto mínimo 6,3 LU (el murmullo); un tramo sin voz (34,0 s) a -30,7.
 - Pasada: cada 0,5 s + un cuadro antes y después de cada corte; la caída de P2c cuadro por cuadro a 30 fps, la de Q3c en 6 cuadros. Corregido ahí: "¡CRAC!" tapado por el total en Q3c, el
   golpe del número tapaba "estás" y "Total", ACEITE cortado abajo en P3o y P3x, una franja del piso que parpadeaba al rebotar el auto. Mp4 mirado a 3,75 cuadros por segundo.
+
+## Arreglo final (revision-arte-r2, revision-sonido-guion-r2 + decisión de guion)
+**52,97 s** · parte 1 0-23,83 · cartel 23,83-26,03 · parte 2 26,03-49,66 · cierre 49,66-52,97 (3,31) · **parte 2 + cierre 26,9 s = 51 %**.
+- **Guion:** la 09 es "Ya que estás." (09-f, el STT la oyó bien) y la 18 "Dale." (18-c sin el "Que" del principio: corte en 0,17 s). STT total: 135 s.
+- **Caídas (M1):** respaldo con el pivote más abajo y más angosto (el brazo pasa por delante), Walter se corre 14 cm hacia atrás al caer y los vidrios de atrás son
+  polarizados: la cabeza queda tapada del todo. Rebote más corto.
+- **Bajas de arte:** título 100 px más abajo (y la escena de P1/Q1 con él), la burbuja sube cuando el chip ya subió, sin apoyacabezas en P2a/Q3a, espejos navy más
+  adelante, los dos limpiaparabrisas enteros, párpado de Óscar en P3o, Maxi más de frente en P2d/Q3d, cierre con la mano lejos del borde y la otra en la cintura, portada con interlineado 1,16 y la escena un poco más arriba (VER con y de mira 0,62).
+- **Sonido:** `deglitch.py` con el criterio nuevo (casi cero entre vecinas parecidas, principio y cola); Q3a arranca en $ 8.100 y "Confirmado" gana 0,1 s; sin voz, máximo
+  -31,0; voz-resto mínimo 6,9 LU. Se borró assets/sfx/bocina.wav.
+- **Render final** (30 fps): 82 min 20 s, 1590 cuadros, -14,0 LUFS, pico -2,9 dBTP. check 0 errores. Mp4 mirado a 2 cuadros por segundo y la primera caída cuadro por cuadro.
+- Dudoso: voces sin oído humano (o18 es media toma) · cierre 3,3 s · en 29-35 s solo se oye "Dale."

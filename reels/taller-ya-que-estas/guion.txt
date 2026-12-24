@@ -1,4 +1,4 @@
-[sin narrador Orus salvo la toma del cartel: el chiste va en burbujas y en el contador "Ya que estás × N"; la solución va en la interfaz recreada (la orden 1.691 que suma cada agregado con minutos y precio, el celular de Walter con el total y [Confirmar], "Sin cobrar: $ 0") · tiempos REALES (r2, sin la bocina): 53,0 s · parte 1 0-23,9 · cartel 23,9-26,1 · parte 2 26,1-49,7 · cierre 49,7-53,0 · parte 2 + cierre 26,9 s = 51 %]
+[sin narrador Orus salvo la toma del cartel: el chiste va en burbujas y en el contador "Ya que estás × N"; la solución va en la interfaz recreada (la orden 1.691 que suma cada agregado con minutos y precio, el celular de Walter con el total y [Confirmar], "Sin cobrar: $ 0") · tiempos REALES (final): 53,0 s · parte 1 0-23,8 · cartel 23,8-26,0 · parte 2 26,0-49,7 · cierre 49,7-53,0 · parte 2 + cierre 26,9 s = 51 %]
 [parte 1 · el problema · "Mecánica Óscar" · el hatchback blanco de Walter (SBC 4127) en el piso del taller]
 [0-5,0 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta "Nada más.", 1,3 s) y el chip "Jueves, 9:00." · Walter de pie junto a la rueda trasera, Óscar enfrente · la llave del auto ya sobre el carrito de herramientas, al lado de un bidón "ACEITE" cerrado, en primer término · Walter ya está hablando]
 WALTER: El aceite, Óscar. Nada más.
@@ -17,7 +17,7 @@ WALTER (tapado por el vidrio): Ya que estás… la ventanilla.
 MAXI: ¿Qué dice?
 [Óscar ni lo mira]
 ÓSCAR: Ya que estás.
-[13,6-23,9 · P3 · chip "11:45." · Walter de pie, contento · Óscar y Maxi detrás del carrito]
+[13,6-23,8 · P3 · chip "11:45." · Walter de pie, contento · Óscar y Maxi detrás del carrito]
 WALTER: ¿Cuánto es?
 ÓSCAR: El aceite, Walter. Lo otro, pavadas.
 [rótulo rojo apagado (15,9-17,7): "4 pavadas: 2 h 45" / "Mano de obra: $ 4.400"]
@@ -27,15 +27,15 @@ MAXI: Jefe… el aceite no lo hicimos.
 WALTER: Ah. ¿Entonces no te debo nada?
 [Óscar a cámara · stinger · el rótulo cambia a "Cobrado: $ 0" (1,2 s)]
 NARRADOR: Una orden más tarde.
-[cartel · 23,9-26,1 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una orden" / "más tarde…" (nunca "Scalerics")]
+[cartel · 23,8-26,0 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una orden" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución · el mismo jueves, desde el principio]
-[26,1-31,1 · Q1 · chip "Jueves, 9:00." · el MISMO encuadre del cuadro 0, ahora con la tablet en el atril, sobre el carrito · el mismo audio]
+[26,0-31,1 · Q1 · chip "Jueves, 9:00." · el MISMO encuadre del cuadro 0, ahora con la tablet en el atril, sobre el carrito · el mismo audio]
 WALTER: Ya que estás… la luz de atrás.
 ÓSCAR: Sumala, Maxi.
 [inserto de la tablet (2,1 s): "Orden 1.691 · SBC 4127" · "Aceite y filtro $ 7.300" · entra la fila "+ Luz de atrás · 15 min · $ 400" · el total gira 7.300 → "Total $ 7.700" · rótulo verde "Cada agregado, con minutos y precio"]
-[31,1-32,8 · Q2 · el celular de Walter a pantalla completa: chat de "Mecánica Óscar": "Agregado: luz de atrás $ 400" · "Total: $ 7.700" · [Confirmar] → "Confirmado ✓ 9:02"]
+[31,1-32,9 · Q2 · el celular de Walter a pantalla completa: chat de "Mecánica Óscar": "Agregado: luz de atrás $ 400" · "Total: $ 7.700" · [Confirmar] → "Confirmado ✓ 9:02"]
 WALTER: Dale.
-[32,8-39,0 · Q3 · la misma escalada, ahora sumando · total grande arriba, con el agregado y quién confirmó]
+[32,9-39,0 · Q3 · la misma escalada, ahora sumando · total grande arriba, con el agregado y quién confirmó]
 [limpiaparabrisas, sin voz: "+ Limpiaparabrisas · $ 400" / "Total $ 8.100" / "✓ Confirmó Walter · 9:35" · el bidón ya está abierto y vacío]
 [34,1 · "¡CRAC!", la misma caída · "+ Asiento · $ 1.600" / "Total $ 9.700" / "✓ Confirmó Walter · 9:50"]
 WALTER: ¡Dale!
