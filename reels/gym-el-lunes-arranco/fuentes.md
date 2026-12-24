@@ -34,6 +34,23 @@
 ## Marcas
 Ninguna. "Estudio Mauro" es inventado. La ropa, el celular, el buscador y la página son genéricos, con los colores de Scalerics.
 
-## Sonido
-Todos los efectos ya están en `reels/gym-clase-suspendida/assets/sfx`, con autor y licencia en el `fuentes.md` de ese reel: el constructor
-copia acá las filas de los que terminen sonando.
+## Voces
+Gemini TTS (`herramientas/voz.mjs`): Leandro Puck, Mauro Sadaltager. El narrador del cartel es el audio de `reels/ferreteria-google` (Rasalgethi).
+
+## Sonido (cada archivo que suena; todos ya estaban en `gym-clase-suspendida`)
+| archivo | dónde | origen |
+|---|---|---|
+| `calle-tramo.wav` | la vereda | "Small quiet street ambience", Oper8, https://freesound.org/people/Oper8/sounds/241135/ · CC0 1.0 |
+| `pajaro.wav` | las mañanas | "Bird Chirp", swiftoid, https://freesound.org/people/swiftoid/sounds/182507/ · CC0 1.0 |
+| `grillos.wav` | la noche | "Field cricket" #1020, Joseph Sardin, https://bigsoundbank.com/field-cricket-s1020.html · CC0 1.0 |
+| `bsb-ronquido.wav` | Mauro dormido | "Man snoring" #0170, Joseph Sardin, BigSoundBank · CC0 1.0 |
+| `mordisco.wav` | el cierre | "Eating potato chips #2" #1432, Joseph Sardin, BigSoundBank · CC0 1.0 |
+| `rasgado.wav` | la etiqueta | "paper_ripped_-_1.mp3", pack "Various paper sound effects", Luckius · Freesound · CC0 1.0 |
+| `puerta-abre.wav`, `k-cloth_1/2.wav`, `k-tick-1.wav`, `paso-0..4.wav` | puerta, ropa, tics, pasos | Kenney (RPG Audio, Interface Sounds, Impact Sounds), kenney.nl · CC0 1.0 |
+| `vibra.wav` | el celular | "Cell phone vibrate, on table hard surface", SpliceSound · Freesound · CC0 1.0 |
+| `fs-bici-fija.mp3` | los pedales | "Stationary Bike", Eakoontz · Freesound · CC0 1.0 |
+| `stinger.wav` | corte al cartel | "Vibraphone Transition Music Cue", DanJFilms · Freesound · CC0 1.0 |
+| `cero.mp3` | dings | "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/ |
+| `pop`, `whoosh`, `whoosh-short`, `click-soft`, `notification`, `glitch-1` (.mp3) | interfaz y cortes | biblioteca de HyperFrames del molde |
+| `bgm/pizzicato.wav`, `bgm/pizzicato-lleno.wav` | música | "Pizzicato Intrigue", younoise, https://freesound.org/people/younoise/sounds/569642/ · CC0 1.0 |
+| `bgm/spinning.mp3` | la clase | "The Room - 1 Min. EDM Loop", Cloud-10, https://freesound.org/people/Cloud-10/sounds/634684/ · CC0 1.0 |
