@@ -72,6 +72,7 @@ Voz-resto mínimo 8,9 LU (mediana 25). Sin voz, el tramo más alto da -30,6 LUFS
 - Portada con la mano abierta y Leandro entero.
 
 ## Pulido final (sobre las r2)
+Render: 36 min a 30 fps, 1.589 cuadros, -13,97 LUFS, pico -2,8 dBTP; mp4 mirado cada 0,5 s y lo tocado cuadro por cuadro. check: 0 errores.
 **52,93 s** · parte 1 0-22,13 · cartel 22,13-24,23 · parte 2 24,23-49,68 · cierre 49,68-52,93. El mp4 anterior quedó en renders/r2-ok.mp4 (no va a git).
 - Etiqueta: un solo hilo recto (del ojal al agujero) que se corta en el tirón; pliegues de los dedos adentro del puño. Almohadón: un saltito y queda apoyado.
 - P4c: el pulgar ya estaba del lado correcto (mano izquierda, dorso a cámara: el pulgar va hacia la cabeza); lo que confundía era que el dorso y la palma eran
