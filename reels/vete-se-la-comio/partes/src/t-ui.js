@@ -1,101 +1,80 @@
 // =====================================================================================================
-// LA INTERFAZ: la ficha de cartón (P2), el panel de avisos (Q1), el chat del celular de Walter (Q2), el panel de
-// diciembre (Q4), la ficha nueva (Q5). Chat genérico, sin colores ni logo de ninguna app. Nada de medicamentos.
+// LA INTERFAZ: la tarjeta de puntos en el celular (Q1, Q2), quién vuelve y cada cuánto (Q3, tablet), el mensaje a Graciela
+// (Q4). Chat genérico, sin colores ni logo de ninguna app.
 // =====================================================================================================
-function boton(x, X, Y, w, h, txt, { on = false, apretado = 0, px = 60, fondo = VRD, tinta = NAV } = {}) {
-  x.fillStyle = "#0b1220"; x.beginPath(); x.roundRect(X + 6, Y + 8, w, h, h / 2); x.fill();
-  const dy = on ? 6 : 0; x.fillStyle = on ? NAV : fondo; x.strokeStyle = NAV; x.lineWidth = 6; x.beginPath(); x.roundRect(X, Y + dy, w, h, h / 2); x.fill(); x.stroke();
-  x.fillStyle = on ? VRD : tinta; ajustar(x, txt, 900, px, w - 40); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(txt, X + w / 2, Y + h / 2 + 4 + dy);
-  if (apretado > 0) { x.fillStyle = `rgba(11,18,32,${0.3 * apretado})`; x.beginPath(); x.arc(X + w * 0.6, Y + h / 2 + 8, 70 * (0.5 + 0.5 * apretado), 0, 7); x.fill(); }
+const UW = 860, UH = 1400, TW = 900, TH = 1230;
+const BOT = { x: 40, y: 1128, w: 780, h: 206 };
+function boton(x, X, Y, w, h, txt, { apretado = 0, px = 60, fondo = VRD, tinta = NAV } = {}) {
+  x.fillStyle = "#0b1220"; x.beginPath(); x.roundRect(X + 6, Y + 10, w, h, h / 2); x.fill();
+  const dy = 8 * apretado; x.fillStyle = fondo; x.strokeStyle = NAV; x.lineWidth = 8; x.beginPath(); x.roundRect(X, Y + dy, w, h, h / 2); x.fill(); x.stroke();
+  x.fillStyle = tinta; x.font = F(900, px); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(txt, X + w / 2, Y + h / 2 + 6 + dy);
 }
-function tarjetaOk(x, X, Y, w, h, l1, l2) {
-  x.fillStyle = "#0b1220"; x.beginPath(); x.roundRect(X + 8, Y + 10, w, h, 34); x.fill();
-  x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 8; x.beginPath(); x.roundRect(X, Y, w, h, 34); x.fill(); x.stroke();
-  x.fillStyle = NAV; x.beginPath(); x.arc(X + 92, Y + h / 2, 58, 0, 7); x.fill(); tilde(x, X + 93, Y + h / 2 + 2, 54, VRD, 16);
-  x.fillStyle = NAV; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 84); x.fillText(l1, X + 178, Y + h * 0.34);
-  ajustar(x, l2, 800, 58, w - 200); x.fillText(l2, X + 178, Y + h * 0.71);
+function cabGrande(x, W, titulo, av, sub = null) { x.fillStyle = CRM; x.fillRect(0, 0, W, 3000); x.fillStyle = NAV2; x.fillRect(0, 0, W, 186); x.fillStyle = VRD; x.fillRect(0, 186, W, 10); avatar(x, av, 100, 93, 62); x.fillStyle = CRM; x.textAlign = "left"; x.textBaseline = "middle"; ajustar(x, titulo, 900, 68, W - 214); x.fillText(titulo, 184, sub ? 68 : 96); if (sub) { ajustar(x, sub, 900, 68, W - 214); x.fillText(sub, 184, 136); } }
+// el celular de Gerardo. e = { ok: canjeado, toque: 0..1, n: huellitas dibujadas }
+function dibujarPuntos(x, W, H, e) {
+  cabGrande(x, W, "Veterinaria Inés", AV_VET);
+  avatar(x, FOTO.coco, 168, 350, 118); x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 150); x.fillText("Coco", 322, 322); x.fillStyle = NAV3; x.font = F(800, 72); x.fillText(e.ok ? "¡a bañarse!" : "9 baños", 328, 428);
+  if (e.ok) {
+    x.fillStyle = "#0b1220"; x.beginPath(); x.roundRect(48, 536, W - 80, 770, 60); x.fill(); x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 12; x.beginPath(); x.roundRect(40, 522, W - 80, 770, 60); x.fill(); x.stroke();
+    x.fillStyle = NAV; x.beginPath(); x.arc(W / 2, 742, 142, 0, 7); x.fill(); tilde(x, W / 2, 748, 140, VRD, 38);
+    x.fillStyle = NAV; x.textAlign = "center"; x.font = F(900, 106); x.fillText("Baño gratis", W / 2, 1000); x.font = F(900, 132); x.fillText("Canjeado", W / 2, 1160); return;
+  }
+  x.fillStyle = NAV2; x.beginPath(); x.roundRect(40, 506, W - 80, 356, 46); x.fill(); x.fillStyle = VRD; x.textAlign = "center"; ajustar(x, "900 puntos", 900, 138, W - 150); x.fillText("900 puntos", W / 2, 606);
+  for (let i = 0; i < 9; i++) { x.fillStyle = i < e.n ? VRD : "#2c4268"; huella(x, 104 + i * 81.5, 760, 0.52); }
+  x.fillStyle = "#ffffff"; x.strokeStyle = NAV2; x.lineWidth = 7; x.beginPath(); x.roundRect(40, 896, W - 80, 196, 40); x.fill(); x.stroke(); x.fillStyle = NAV3; x.font = F(800, 58); x.fillText("Premio", W / 2, 946); x.fillStyle = NAV; x.font = F(900, 100); x.fillText("baño gratis", W / 2, 1034);
+  boton(x, BOT.x, BOT.y, BOT.w, BOT.h, "Canjear", { px: 126, apretado: e.toque });
 }
-// P2 · la ficha de cartón. e = { k: 0..1 la tercera línea escribiéndose, bir: la birome a la vista }
-const L3 = "31/12 · 17:50 · cohetes";
-function dibujarFicha(x, W, H, e) {
-  x.fillStyle = "#f3ecd4"; x.fillRect(0, 0, W, H); x.fillStyle = "#5ce611"; x.fillRect(0, 0, W, 26);
-  x.strokeStyle = "#b9c8dc"; x.lineWidth = 4; for (let y = 640; y < H - 40; y += 150) { x.beginPath(); x.moveTo(40, y + 36); x.lineTo(W - 40, y + 36); x.stroke(); }
-  x.strokeStyle = "#e3a59d"; x.lineWidth = 5; x.beginPath(); x.moveTo(40, 250); x.lineTo(W - 40, 250); x.stroke();
-  x.fillStyle = NAV; x.textAlign = "left"; x.textBaseline = "alphabetic";
-  x.font = CAVF(700, 165); x.fillText("SIMÓN", 60, 200); const ws = x.measureText("SIMÓN").width; x.font = CAVF(700, 100); x.fillText("· de Walter", 60 + ws + 18, 196);
-  x.fillStyle = "#b04a40"; x.font = CAVF(700, 124); x.fillText("Miedo a los cohetes", 60, 410); const wm = x.measureText("Miedo a los cohetes").width;
-  x.strokeStyle = "#b04a40"; x.lineWidth = 9; x.lineCap = "round"; x.beginPath(); x.moveTo(64, 446); x.quadraticCurveTo(60 + wm / 2, 434, 60 + wm, 444); x.moveTo(84, 472); x.quadraticCurveTo(60 + wm / 2, 462, 40 + wm, 470); x.stroke();
-  x.fillStyle = NAV2; x.font = CAVF(700, 104); x.fillText("31/12 · 18:20 · cohetes", 60, 655); x.fillText("31/12 · 18:00 · cohetes", 60, 805);
-  const n = Math.round(L3.length * e.k); x.fillStyle = "#1c4fa0"; x.fillText(L3.slice(0, n), 60, 955);
-  if (e.bir) { const px = 60 + x.measureText(L3.slice(0, n)).width + 6, py = 945 + (n % 2 ? -14 : 6); x.save(); x.translate(px, py); x.rotate(2.45); x.fillStyle = "#d9b48a"; x.beginPath(); x.moveTo(0, 0); x.lineTo(-13, -44); x.lineTo(13, -44); x.closePath(); x.fill(); x.fillStyle = NAV; x.beginPath(); x.moveTo(0, 0); x.lineTo(-4, -14); x.lineTo(4, -14); x.closePath(); x.fill(); x.fillStyle = "#5ce611"; x.strokeStyle = NAV; x.lineWidth = 6; x.beginPath(); x.roundRect(-20, -410, 40, 368, 12); x.fill(); x.stroke(); x.fillStyle = NAV; x.fillRect(-20, -330, 40, 26); x.beginPath(); x.roundRect(-13, -442, 26, 34, 8); x.fill(); x.restore(); }
+// la tablet: quién vuelve. e = { m: se ve la fila de Mora, a: aviso enviado, t: el total }
+function dibujarVuelve(x, W, H, e) {
+  cabGrande(x, W, "Quién vuelve", AV_VET, "y cada cuánto");
+  const fila2 = (y, h, f, n, sub, col, fondo, borde) => { x.fillStyle = fondo; x.strokeStyle = borde; x.lineWidth = 8; x.beginPath(); x.roundRect(30, y, W - 60, h, 36); x.fill(); x.stroke(); avatar(x, f, 140, y + 118, 84); x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 96); x.fillText(n, 256, y + 78); x.fillStyle = col; x.font = F(900, 64); x.fillText(sub, 258, y + 172); };
+  fila2(232, 236, FOTO.coco, "Coco", "cada 5 semanas", "#2d7a07", "#ffffff", NAV2); okCirc(x, W - 112, 310, 50);
+  fila2(500, 372, FOTO.mora, "Mora", "hace 3 meses", e.a ? NAV3 : "#a8483d", e.a ? "#e4f7d6" : "#fbeae6", e.a ? VERD : ROJ);
+  if (e.a) { x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 7; x.beginPath(); x.roundRect(62, 736, W - 124, 112, 56); x.fill(); x.stroke(); x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 70); x.fillText("Aviso enviado", 116, 795); tilde(x, W - 142, 793, 62, NAV, 17); }
+  else { x.fillStyle = "#efd2cb"; x.beginPath(); x.roundRect(62, 736, W - 124, 112, 56); x.fill(); x.fillStyle = "#a8483d"; x.textAlign = "center"; x.font = F(900, 62); x.fillText("no viene más…", W / 2, 795); }
+  x.fillStyle = NAV2; x.beginPath(); x.roundRect(30, 906, W - 60, 290, 40); x.fill(); x.textAlign = "left"; x.fillStyle = CRM; x.font = F(900, 68); x.fillText("Dejaron de venir", 70, 984); x.textAlign = "right"; x.font = F(900, 92); x.fillText("12", W - 80, 984);
+  x.textAlign = "left"; x.fillStyle = e.t ? VRD : "#5d7196"; x.font = F(900, 61); x.fillText("Avisos enviados", 70, 1112); x.textAlign = "right"; x.font = F(900, 92); x.fillText(e.t ? "12" : "…", e.t ? W - 170 : W - 80, 1112); if (e.t) okCirc(x, W - 106, 1110, 44);
 }
-const cabTab = (x, W, H, titulo, px = 62) => { x.fillStyle = CRM; x.fillRect(0, 0, W, H); x.fillStyle = NAV2; x.fillRect(0, 0, W, 180); x.fillStyle = VRD; x.fillRect(0, 180, W, 10); avatar(x, AV_VET, 96, 90, 58); x.fillStyle = CRM; x.textAlign = "left"; x.textBaseline = "middle"; ajustar(x, titulo, 900, px, W - 210); x.fillText(titulo, 176, 92); };
-// Q1 · los avisos que salen solos. e = { n: cuántas filas con el tilde }
-const PACS = [["Simón", "simon"], ["Coco", "coco"], ["Mora", "mora"], ["Lola", "lola"]];
-function dibujarAvisos(x, W, H, e) {
-  cabTab(x, W, H, "Miedo a los cohetes", 66);
-  x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 74); x.fillText("23 pacientes", 44, 262); x.fillStyle = VERD; x.font = F(800, 50); x.textAlign = "right"; x.fillText("16/11", W - 44, 264);
-  PACS.forEach(([n, f], i) => {
-    const y = 326 + i * 188, ok = i < e.n; x.fillStyle = ok ? "#e4f7d6" : "#ffffff"; x.strokeStyle = ok ? VERD : NAV2; x.lineWidth = 6; x.beginPath(); x.roundRect(30, y, W - 60, 168, 28); x.fill(); x.stroke();
-    avatar(x, FOTO[f], 122, y + 84, 62); x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 66); x.fillText(n, 210, y + 56); x.fillStyle = ok ? "#2d7a07" : "#5a6070"; x.font = F(800, 50); x.fillText(ok ? "aviso enviado" : "por salir…", 210, y + 122);
-    if (ok) okCirc(x, W - 104, y + 84, 46);
-  });
-  x.fillStyle = NAV2; x.beginPath(); x.roundRect(30, H - 138, W - 60, 108, 54); x.fill(); x.fillStyle = CRM; x.font = F(800, 54); x.textAlign = "center"; x.fillText("Sale solo, todos los años", W / 2, H - 82);
-}
-// Q2 · el celular de Walter. e = { toque, ok }
+// el celular de Graciela. e = { n: renglones a la vista }
 function dibujarChat(x, W, H, e) {
-  cabChat(x, W, H, "Veterinaria Inés", "16 de noviembre", AV_VET);
-  const px = 86, ls = ["Hola, Walter.", "Simón les tiene", "miedo a los", "cohetes.", "¿Te reservo", "consulta?"];
-  const w = W - 96, h = ls.length * px * 1.25 + 60; x.fillStyle = NAV2; x.strokeStyle = NAV; x.lineWidth = 5; x.beginPath(); x.roundRect(26, 226, w, h, [8, 34, 34, 34]); x.fill(); x.stroke();
-  x.fillStyle = CRM; x.textAlign = "left"; x.textBaseline = "middle"; ls.forEach((l, i) => { x.font = F(i > 3 ? 900 : 700, px); x.fillText(l, 60, 226 + 34 + px * 0.62 + i * px * 1.25); });
-  const y = 226 + h + 34;
-  if (e.ok) tarjetaOk(x, 26, y + 20, W - 60, 250, "Reservado", "Simón · 24/11 · 10:00");
-  else { boton(x, 26, y, W - 60, 156, "24/11 · 10:00", { px: 84, apretado: e.toque }); boton(x, 26, y + 184, W - 60, 124, "Otro día", { px: 60, fondo: CRM }); }
+  cabChat(x, W, H, "Veterinaria Inés", "Martes, 11:02", AV_VET);
+  const px = 98, ls = ["Hola, Graciela.", "Extrañamos", "a Mora.", "Tiene 300 puntos", "esperándola."], h = 340 + ls.length * px * 1.26 + 60;
+  x.fillStyle = NAV2; x.strokeStyle = NAV; x.lineWidth = 6; x.beginPath(); x.roundRect(28, 236, W - 56, h + 40, [10, 44, 44, 44]); x.fill(); x.stroke(); foto(x, FOTO.moraG, 60, 270, W - 120, 350, 30);
+  x.textAlign = "left"; x.textBaseline = "middle"; ls.forEach((l, i) => { const v = i === 3; x.fillStyle = v ? VRD : CRM; ajustar(x, l, v || i === 0 ? 900 : 800, px, W - 130); x.fillText(l, 64, 688 + px * 0.5 + i * px * 1.26); });
+  x.fillStyle = "#b9b6a6"; x.font = F(800, 50); x.textAlign = "right"; x.fillText("ahora", W - 40, H - 60);
 }
-// Q4 · el panel de diciembre. e = { n: semanas llenas 0..4 (con fracción), r: 0..3 renglones de abajo }
-const SEM = [["23/11", 6], ["30/11", 6], ["7/12", 5], ["14/12", 4]];
-function dibujarDiciembre(x, W, H, e) {
-  cabTab(x, W, H, "Consultas por cohetes", 66);
-  x.fillStyle = NAV2; x.textAlign = "left"; x.font = F(800, 50); x.fillText("Semana del", 40, 238);
-  SEM.forEach(([d, n], i) => {
-    const y = 268 + i * 136, k = cl(e.n - i); x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 60); x.fillText(d, 40, y + 58);
-    const X0 = 236, bw = 92; for (let j = 0; j < 6; j++) { const on = j < Math.round(n * k); x.fillStyle = on ? VRD : "#dcd9cb"; x.strokeStyle = on ? NAV : "#b4b2a3"; x.lineWidth = 5; x.beginPath(); x.roundRect(X0 + j * bw, y + 14, bw - 12, 90, 16); x.fill(); x.stroke(); }
-    if (k > 0) { x.fillStyle = NAV; x.textAlign = "right"; x.font = F(900, 76); x.fillText(String(Math.round(n * k)), W - 40, y + 62); }
-  });
-  let y = 824; const ren = (a, b, i) => { if (e.r <= i) { x.fillStyle = "#dcd9cb"; x.beginPath(); x.roundRect(30, y + i * 124, W - 60, 110, 24); x.fill(); return; } x.fillStyle = "#ffffff"; x.strokeStyle = NAV2; x.lineWidth = 5; x.beginPath(); x.roundRect(30, y + i * 124, W - 60, 110, 24); x.fill(); x.stroke(); x.fillStyle = NAV2; x.textAlign = "left"; x.font = F(800, 56); x.fillText(a, 64, y + i * 124 + 57); x.fillStyle = NAV; x.textAlign = "right"; x.font = F(900, 60); x.fillText(b, W - 64, y + i * 124 + 57); };
-  ren("Reservaron:", "21 de 23", 0); ren("Para llamar:", "2", 1);
-  if (e.r <= 2) { x.fillStyle = "#dcd9cb"; x.beginPath(); x.roundRect(30, y + 250, W - 60, 136, 30); x.fill(); }
-  if (e.r > 2) { x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 7; x.beginPath(); x.roundRect(30, y + 250, W - 60, 136, 30); x.fill(); x.stroke(); x.fillStyle = NAV; x.textAlign = "left"; ajustar(x, "21 × $ 1.500 = $ 31.500", 900, 62, W - 210); x.fillText("21 × $ 1.500 = $ 31.500", 60, y + 321); okCirc(x, W - 88, y + 318, 40, CRM); }
-}
-// Q5 · la ficha nueva: WALTER. e = { m: tilde de miedo, a: el próximo aviso }
-function dibujarNueva(x, W, H, e) {
-  cabTab(x, W, H, "Ficha nueva", 76);
-  avatar(x, FOTO.walter, W / 2, 400, 170); x.fillStyle = NAV; x.textAlign = "center"; x.font = F(900, 150); x.fillText("WALTER", W / 2, 672);
-  x.fillStyle = "#ffffff"; x.strokeStyle = e.m ? VERD : NAV2; x.lineWidth = 7; x.beginPath(); x.roundRect(30, 790, W - 60, 170, 30); x.fill(); x.stroke(); x.fillStyle = NAV; x.textAlign = "left"; ajustar(x, "Miedo a los cohetes", 900, 68, W - 230); x.fillText("Miedo a los cohetes", 64, 877); if (e.m) okCirc(x, W - 104, 875, 48);
-  if (e.a) { x.fillStyle = NAV2; x.beginPath(); x.roundRect(30, 996, W - 60, 170, 30); x.fill(); x.fillStyle = VRD; ajustar(x, "Próximo aviso: noviembre", 900, 62, W - 130); x.textAlign = "center"; x.fillText("Próximo aviso: noviembre", W / 2, 1084); }
-}
-// Q3 · la tablet del consultorio
-function dibujarHecha(x, W, H, e) {
-  cabTab(x, W, H, "24 de noviembre · 10:00", 60); avatar(x, FOTO.simon, W / 2, 440, 200); x.fillStyle = NAV; x.textAlign = "center"; x.font = F(900, 160); x.fillText("Simón", W / 2, 760);
-  x.fillStyle = e.ok ? VRD : "#ffffff"; x.strokeStyle = NAV; x.lineWidth = 8; x.beginPath(); x.roundRect(30, 890, W - 60, 230, 40); x.fill(); x.stroke(); x.fillStyle = NAV; x.textAlign = "left"; x.font = F(900, 78); x.fillText(e.ok ? "Consulta hecha" : "En consulta…", 70, 1008); if (e.ok) okCirc(x, W - 122, 1005, 58, CRM);
-}
-function dibujarCelW(x, W, H) { x.fillStyle = NAV2; x.fillRect(0, 0, W, H); x.fillStyle = VRD; x.beginPath(); x.roundRect(30, 330, W - 60, 400, 50); x.fill(); x.fillStyle = NAV; x.beginPath(); x.arc(W / 2, 460, 80, 0, 7); x.fill(); tilde(x, W / 2, 462, 76, VRD, 20); x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 110); x.fillText("10:00", W / 2, 640); pantW.needsUpdate = true; }
-dibujarCelW(pantW.userData.x, 520, 1060);
-const INS_F = (() => { const I = { g: new THREE.Group(), IW: FW, IH: FH }; crearFondoInserto(I.g, [0x16243d, 0x1f3254, 0x1f3254]); const c = crearCelInserto(FW, FH, 540, 1000, 10, { funda: 0xd9d0b4 }); I.g.add(c.g); I.tex = c.tex; pegarACamara(I.g, camera, 10); I.g.visible = false; return I; })();
-const INS_T = inserto([0x0b1220, 0x1f3254, 0x1f3254], 900, 1230, 1010, 46, { funda: 0x0b1220 });
-const INS_W = inserto([0x16243d, 0x1f3254, 0x1f3254], 860, 1330, 985, 34, { camara: true, funda: 0x365f28 });
-const INSERTOS = [INS_F, INS_T, INS_W];
-let cF = "", cT = "", cW = "", cM = "", cC = "", c3 = "";
-function upd(tex, W, H, f, e, kk, prev) { const k = kk + JSON.stringify(e); if (k === prev) return prev; f(tex.userData.x, W, H, e); tex.needsUpdate = true; return k; }
+const INS_W = inserto([0x16243d, 0x1f3254, 0x1f3254], UW, UH, 1020, 36, { camara: true, funda: 0x365f28 });
+const INS_T = inserto([0x0b1220, 0x1f3254, 0x1f3254], TW, TH, 960, 46, { funda: 0x0b1220 });
+const INS_G = inserto([0x365f28, 0x2c4f20, 0x2c4f20], UW, UH, 960, 36, { camara: true, funda: 0x16243d });
+const INSERTOS = [INS_W, INS_T, INS_G];
+FOTO.moraG = fotoRT(740, 350, (esc) => { ponerPerro(mora, { sentado: 1, cola: 0.6, orejas: 0.8, jadeo: 0.5, cejas: 0.4, cabeza: { giro: -0.1, asiente: 0, ladea: 0.12 }, t: 0.3 }); return prestar(esc, mora.raiz, V3(0, 0, 0), 0); }, [0, 0.5, 1.0], [0, 0.44, 0], 0xcfeebc, 28);
+let cW = "", cT = "", cG = "", cP = "", cM = "", cK = "";
+function upd(tex, W, H, f, e, prev) { const k = JSON.stringify(e); if (k === prev) return prev; f(tex.userData.x, W, H, e); tex.needsUpdate = true; return k; }
 function dibujarInterfaz(t) {
-  const pa = planoActual, tq = (t0) => Math.round(Math.sin(sg(t, t0 - 0.12, t0 + 0.1) * Math.PI) * 4) / 4;
-  const k3 = Math.round(sg(t, T.esc3, T.esc3 + 0.85) * 23) / 23;
-  if (pa === "P2i") cF = upd(INS_F.tex, FW, FH, dibujarFicha, { k: k3, bir: k3 > 0 && t < T.esc3 + 0.95 }, "f", cF);
-  c3 = upd(fichaT, FW, FH, dibujarFicha, { k: t >= T.p2v ? 1 : 0, bir: false }, "g", c3);
-  if (pa === "Q1i") cT = upd(INS_T.tex, 900, 1230, dibujarAvisos, { n: T.til.filter((a) => t >= a).length }, "av", cT);
-  if (pa === "Q2") cW = upd(INS_W.tex, 860, 1330, dibujarChat, { toque: tq(T.toca), ok: t >= T.reservado }, "ch", cW);
-  if (pa === "Q4") cT = upd(INS_T.tex, 900, 1230, dibujarDiciembre, { n: Math.round(T.sem.reduce((a, s) => a + sg(t, s, s + 0.15), 0) * 12) / 12, r: T.ren.filter((a) => t >= a).length }, "di", cT);
-  if (pa === "Q5i") cT = upd(INS_T.tex, 900, 1230, dibujarNueva, { m: t >= T.nm, a: t >= T.na }, "nu", cT);
-  { const m = t >= T.c ? "di" : t >= T.toca2 ? "nu" : "av"; if (m === "di") cM = upd(pantT, 900, 1230, dibujarDiciembre, { n: 4, r: 3 }, "di", cM); else if (m === "nu") cM = upd(pantT, 900, 1230, dibujarNueva, { m: false, a: false }, "nu", cM); else cM = upd(pantT, 900, 1230, dibujarAvisos, { n: t >= T.q2 ? 4 : t < T.ding ? 0 : 0 }, "av", cM); }
-  if (t >= T.q3 && t < T.q4) cC = upd(pantC, 900, 1230, dibujarHecha, { ok: t >= T.hecha }, "he", cC);
+  const pa = planoActual;
+  if (pa === "Q1i") cW = upd(INS_W.tex, UW, UH, dibujarPuntos, { ok: false, toque: 0, n: Math.min(9, Math.max(0, Math.floor((t - T.q1i - 0.1) / 0.055))) }, cW);
+  if (pa === "Q2p") cW = upd(INS_W.tex, UW, UH, dibujarPuntos, t >= T.canje ? { ok: true } : { ok: false, toque: 1, n: 9 }, cW);
+  if (pa === "Q3t") cT = upd(INS_T.tex, TW, TH, dibujarVuelve, { a: t >= T.avi, t: t >= T.tot }, cT);
+  if (pa === "Q4") cG = upd(INS_G.tex, UW, UH, dibujarChat, {}, cG);
+  cP = upd(pantW, UW, UH, dibujarPuntos, t >= T.nariz && t < P2 + 999 ? (t >= T.canje ? { ok: true } : { ok: false, toque: 1, n: 9 }) : { ok: false, toque: 0, n: 9 }, cP);
+  cM = upd(pantT, TW, TH, dibujarVuelve, { a: t >= T.avi, t: t >= T.tot }, cM);
+  { const n = pa === "P4s" ? T.tac.filter((a) => t >= a).length : t >= T.p4s ? 9 : 0; cK = upd(cartonT, KW, KH, dibujarCarton, { n }, cK); }
 }
+// =====================================================================================================
+// LAS TARJETAS (globos, chips, rótulos)
+// =====================================================================================================
+const nam = () => crearTarjeta(470, 210, (x, w, h) => { x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 146); x.fillText("¡ÑAM!", w / 2, h / 2 + 10); }, { fondo: "#5ce611" });
+const GL = {
+  hora: chip("Martes, 10:15.", 62), hora2: chip("Martes, 10:15.", 62),
+  g1: crearGlobo(["El décimo es", "[gratis,] ¿no?"], 66), g1b: crearGlobo(["El décimo es", "[gratis,] ¿no?"], 66), b2: crearGlobo(["¿Y la [tarjeta?]"], 70), b2b: crearGlobo(["¿Y la [tarjeta?]"], 70),
+  g3: crearGlobo(["Se la [comió.]"], 76), b4: crearGlobo(["[¿Quién?]"], 104), b4b: crearGlobo(["[¿Quién?]"], 104),
+  b5: crearGlobo(["Acá queda", "un [sello.]"], 78), eti: crearRotulo([["1 sello", "#5ce611", 78]], 60), g6: crearGlobo(["Tenía [nueve.]"], 78),
+  i7: crearGlobo(["Está [perfecto.]"], 76), i8: crearGlobo(["Los otros ocho,", "[mañana.]"], 74),
+  i9a: crearGlobo(["¿Y [Mora?]"], 84), i9b: crearGlobo(["¿Hace cuánto", "no [viene?]"], 76), i9a2: crearGlobo(["¿Y [Mora?]"], 84), i9b2: crearGlobo(["¿Hace cuánto", "no [viene?]"], 76),
+  b10: crearGlobo(["La tarjeta", "[no dice.]"], 76),
+  plata: crearRotulo([["Dejaron de venir: 12", null, 70], ["12 baños × $ 1.200", ROJO_T, 66], ["= $ 14.400", ROJO_T, 96], ["Nadie se enteró", null, 62]], 60),
+  b11: crearGlobo(["Te hago [otra.]"], 78), nam: nam(), g12: crearGlobo(["[¿Vieron?]"], 92),
+  g14: crearGlobo(["Esta no se la [come.]"], 64), rq1: crearRotulo([["Suma con cada baño,", "#5ce611", 62], ["en el celular", "#5ce611", 62]], 58),
+  gr17: crearGlobo(["¿Quién extraña", "a [Mora?]"], 72), rq4: crearRotulo([["Volvieron: 7 de 12", "#5ce611", 78], ["7 baños × $ 1.200", null, 62], ["= $ 8.400", "#5ce611", 92]], 58), rq4a: crearRotulo([["Volvieron: 6 de 12", "#5ce611", 78], ["6 baños × $ 1.200", null, 62], ["= $ 7.200", "#5ce611", 92]], 58),
+  g18: crearGlobo(["¿Y si se come", "el [celular?]"], 72), i19: crearGlobo(["Los puntos", "[quedan.]"], 76), i20: crearGlobo(["El celular,", "[mañana.]"], 74),
+};

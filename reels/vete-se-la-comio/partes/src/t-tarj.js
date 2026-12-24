@@ -144,7 +144,7 @@ const azulejoT = lienzo(512, 512, (x, w, h) => { x.fillStyle = "#365f28"; x.fill
 azulejoT.wrapS = azulejoT.wrapT = THREE.RepeatWrapping;
 const pisoT = lienzo(512, 512, (x, w, h) => { x.fillStyle = "#d9d7c9"; x.fillRect(0, 0, w, h); x.fillStyle = "#d2d0c1"; for (let i = 0; i < 4; i++) x.fillRect(0, i * 128, w, 3); });
 pisoT.wrapS = pisoT.wrapT = THREE.RepeatWrapping; pisoT.repeat.set(5, 5);
-const HW = 3.0, AZ = 1.8;
+const HW = 3.0, AZ = 2.02;
 function pared(g, x0, x1, y0 = 0, y1 = HW, az = AZ) {
   const w = x1 - x0;
   if (y0 < az) { const hb = Math.min(az, y1) - y0, t = azulejoT.clone(); t.needsUpdate = true; t.repeat.set(w / 0.6, hb / 0.6); t.offset.set(0, (y0 % 0.6) / 0.6); const b = mesh(new THREE.BoxGeometry(w, hb, 0.2), [M.gaz, M.gaz, M.gaz, M.gaz, new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 }), M.gaz], (x0 + x1) / 2, y0 + hb / 2, -0.1); b.castShadow = false; g.add(b); }

@@ -22,6 +22,8 @@
 //   pataA: [x, y, z]                  (opcional) dónde va la pata derecha cuando pata = 1, en el espacio del perro
 //   apoyo: [x, y, z]                  (opcional) dónde apoya la pata izquierda cuando está erguido
 //   bostezo                           0..1 bosteza (vete-cohetes)
+//   cabOff                            [x, y, z] corre la cabeza (estirar el cuello, llegar con la nariz a un punto); vete-se-la-comio
+//   muerde                            0..1 sostiene algo entre los dientes; vete-se-la-comio
 //   jadeo                             0..1 boca abierta con la lengua afuera (contento)
 //   t                                 tiempo (cola, respiración, paso)
 import * as THREE from "./vendor/three/three.module.js";
@@ -35,6 +37,9 @@ export const PERROS = {
   toto: { color: 0xc8894a, claro: 0xefe6d6, oscuro: 0x9a6232, orejaD: "parada", orejaI: "caida", escala: 1, collar: 0x0b1220, chapita: 0xefeee5, mancha: true },
   // Coco: perro chico blanco, las dos orejas paradas
   coco: { color: 0xf4f1e8, claro: 0xffffff, oscuro: 0xd9d2c2, orejaD: "parada", orejaI: "parada", escala: 0.62, collar: 0x5ce611, chapita: 0xefeee5, mancha: false },
+  // (vete-se-la-comio) Coco en primer plano: el mismo perrito blanco de orejas paradas, con el pelo en mechones, ojos con blanco
+  // (se le ve para dónde mira), cejas tostadas y la cola de plumero
+  cocoPro: { color: 0xf4efe3, claro: 0xfffdf6, oscuro: 0xd8cbb2, orejaD: "parada", orejaI: "parada", escala: 0.9, collar: 0x5ce611, chapita: 0x16243d, mancha: false, peludo: true },
   // Mora: cachorra negra (en brazos), las dos orejas caídas
   // (vete-guarderia) Simón: el perro grande de Walter, negro con pecho y medias crema, las dos orejas caídas
   simon: { color: 0x2b2726, claro: 0xe9dcc4, oscuro: 0x1a1716, orejaD: "caida", orejaI: "caida", escala: 1.3, collar: 0x365f28, chapita: 0xefeee5, mancha: false },
@@ -56,6 +61,19 @@ function entre(m, a, b, r) {
   _d.copy(b).sub(a); const L = Math.max(1e-4, _d.length());
   m.position.copy(a); m.quaternion.setFromUnitVectors(_up, _d.normalize()); m.scale.set(r, L, r);
 }
+// (vete-se-la-comio) los mechones de pelo: gotas con punta, todas en una sola malla. lista: [px, py, pz, dx, dy, dz, ancho, largo, chato]
+function mechones(lista, m) {
+  const base = new THREE.LatheGeometry([[0, -0.12], [0.6, 0.0], [0.98, 0.24], [0.96, 0.5], [0.7, 0.76], [0.34, 0.93], [0, 1]].map(([r, y]) => new THREE.Vector2(r, y)), 9).toNonIndexed();
+  const n = base.attributes.position.count, P = new Float32Array(n * 3 * lista.length), N = new Float32Array(n * 3 * lista.length);
+  const g = new THREE.BufferGeometry(), mx = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), c = base.clone();
+  lista.forEach(([px, py, pz, dx, dy, dz, w, l, k = 0.7], i) => {
+    q.setFromUnitVectors(_up, v.set(dx, dy, dz).normalize()); mx.compose(new THREE.Vector3(px, py, pz), q, new THREE.Vector3(w, l, w * k));
+    c.attributes.position.array.set(base.attributes.position.array); c.attributes.normal.array.set(base.attributes.normal.array); c.applyMatrix4(mx);
+    P.set(c.attributes.position.array, i * n * 3); N.set(c.attributes.normal.array, i * n * 3);
+  });
+  g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.BufferAttribute(N, 3));
+  const o = new THREE.Mesh(g, m); o.castShadow = true; return o;
+}
 // rota (y, z) en x por el ángulo a (positivo levanta la punta delantera)
 const rotX = (y, z, a) => [y * Math.cos(a) + z * Math.sin(a), z * Math.cos(a) - y * Math.sin(a)];
 
@@ -67,10 +85,10 @@ export function crearPerro(cfg) {
     pelo: mat(c.color, 0.78), claro: mat(c.claro, 0.8), oscuro: mat(c.oscuro, 0.78),
     nariz: mat(0x141010, 0.22), ojo: mat(0x2a160c, 0.15), brillo: new THREE.MeshBasicMaterial({ color: 0xffffff }),
     boca: mat(0x3a1b20, 0.6), lengua: mat(0xe0737e, 0.45), collar: mat(c.collar, 0.5), chapita: mat(c.chapita, 0.35, { metalness: 0.15 }),
-    panuelo: mat(0xc7655b, 0.75), oreja: mat(0xd99a86, 0.75), curita: mat(0xefeee5, 0.8),
+    borde: mat(0x2a1c16, 0.5), blanco: mat(0xffffff, 0.25), iris: mat(0x4a2812, 0.2), ceja: mat(0xc09a63, 0.85), panuelo: mat(0xc7655b, 0.75), oreja: mat(0xd99a86, 0.75), curita: mat(0xefeee5, 0.8),
   };
   const mesh = (g, m, x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; return o; };
-  const K = c.cachorro ? { cab: 1.18, cuerpo: 0.85 } : { cab: 1, cuerpo: 1 };
+  const K = c.cachorro ? { cab: 1.18, cuerpo: 0.85 } : c.peludo ? { cab: 1.22, cuerpo: 1 } : { cab: 1, cuerpo: 1 };
 
   // ---- el torso (pivote en la cadera) ----
   const torso = new THREE.Group(); esc.add(torso);
@@ -89,6 +107,7 @@ export function crearPerro(cfg) {
     const g = new THREE.Group(); g.position.set(0, i === 0 ? 0 : 0.055, 0); padre.add(g);
     const r = 0.032 - i * 0.003;
     g.add(mesh(new THREE.CapsuleGeometry(1, 1.3, 4, 12), i >= 4 ? M.claro : M.pelo, 0, 0.03, 0, r, 0.032, r));
+    if (c.peludo && i > 0) { const w = [0, 0.036, 0.046, 0.05, 0.046][i], L = []; for (let k = 0; k < 7; k++) { const h = (k / 7) * 6.283 + i; L.push([Math.sin(h) * r * 0.6, 0.0, Math.cos(h) * r * 0.6, Math.sin(h) * 0.75, 1, Math.cos(h) * 0.75, w * 0.62, 0.085 + 0.012 * i, 0.8]); } g.add(mechones(L, i % 2 ? M.pelo : M.claro)); }
     cola.push(g); padre = g;
   }
 
@@ -134,24 +153,32 @@ export function crearPerro(cfg) {
   // los ojos: marrón oscuro, grandes, con brillo; los párpados achican la escala en y
   const ojos = [-1, 1].map((s) => {
     const g = new THREE.Group(); g.position.set(s * 0.064, 0.03, 0.122); hk.add(g);
+    if (c.peludo) {   // con blanco: el contorno oscuro, la esclerótica, y el iris con la pupila y los brillos, que se mueven
+      g.position.set(s * 0.069, 0.026, 0.118); g.rotation.y = s * 0.2;
+      g.add(mesh(G.esf, M.borde, 0, 0, -0.003, 0.0485, 0.0515, 0.03)); g.add(mesh(G.esf, M.blanco, 0, 0, 0.004, 0.0425, 0.0455, 0.03));
+      const iris = new THREE.Group(); g.add(iris);
+      iris.add(mesh(G.esf, M.iris, 0, 0, 0.0145, 0.034, 0.0365, 0.0235)); iris.add(mesh(G.esf, M.nariz, 0, 0, 0.0215, 0.0225, 0.025, 0.0195));
+      iris.add(mesh(G.esfL, M.brillo, -0.011, 0.0135, 0.0375, 0.0095, 0.0095, 0.005)); iris.add(mesh(G.esfL, M.brillo, 0.011, -0.012, 0.0365, 0.0045, 0.0045, 0.003));
+      return { g, s, iris };
+    }
     const o = mesh(G.esf, M.ojo, 0, 0, 0, 0.036, 0.038, 0.032); g.add(o);
     const b1 = mesh(G.esfL, M.brillo, -0.011, 0.014, 0.027, 0.011, 0.011, 0.006); g.add(b1);
     const b2 = mesh(G.esfL, M.brillo, 0.012, -0.012, 0.028, 0.005, 0.005, 0.003); g.add(b2);
     return { g, s };
   });
   // las cejas de perro: manchitas crema arriba de los ojos (suben, bajan y se inclinan)
-  const cejas = [-1, 1].map((s) => { const piv = new THREE.Group(); piv.position.set(s * 0.06, 0.088, 0.128); hk.add(piv); piv.add(mesh(G.esf, M.claro, 0, 0, 0, 0.026, 0.013, 0.012)); return { piv, s }; });
+  const cejas = [-1, 1].map((s) => { const piv = new THREE.Group(); piv.position.set(s * 0.06, 0.088, 0.128); hk.add(piv); if (c.peludo) { piv.add(mechones([[s * -0.014, 0, 0, s * 0.9, 0.25, 0.1, 0.0135, 0.048, 0.9], [s * -0.004, -0.004, 0.002, s * 1, -0.02, 0.1, 0.0125, 0.042, 0.9]], M.ceja)); } else piv.add(mesh(G.esf, M.claro, 0, 0, 0, 0.026, 0.013, 0.012)); return { piv, s }; });
   // las orejas: "parada" (triángulo redondeado con el interior rosado) o "caida" (gota aplanada que cuelga)
   const orejas = [["D", -1, c.orejaD], ["I", 1, c.orejaI]].map(([lado, s, tipo]) => {
     const piv = new THREE.Group(); hk.add(piv);
     if (tipo === "parada") {
-      piv.position.set(s * 0.085, 0.095, -0.005);
+      piv.position.set(s * (c.peludo ? 0.1 : 0.085), c.peludo ? 0.088 : 0.095, -0.005); if (c.peludo) piv.scale.setScalar(1.08);
       // (r1) con volumen: un cono redondeado de base ancha, hundido en el cráneo, aplanado adelante-atrás, con el interior
       // rosado de frente y la punta más oscura (de costado ya no se lee como una tabla)
       const lat = new THREE.LatheGeometry([[0, -0.03], [0.058, -0.03], [0.06, 0.02], [0.05, 0.08], [0.03, 0.13], [0.012, 0.165], [0, 0.172]].map(([r, y]) => new THREE.Vector2(r, y)), 20);
       const o = mesh(lat, M.pelo, 0, 0, 0, 1, 1, 0.72); piv.add(o);   // (r3) más volumen: de atrás ya no es un disco plano
       const lomo = mesh(G.esfL, M.oscuro, 0, 0.06, -0.022, 0.034, 0.07, 0.02); piv.add(lomo);
-      const inn = mesh(new THREE.LatheGeometry([[0, -0.01], [0.04, -0.01], [0.038, 0.05], [0.022, 0.11], [0, 0.135]].map(([r, y]) => new THREE.Vector2(r, y)), 16), M.oreja, 0, 0.0, 0.018, 1, 1, 0.3); piv.add(inn);
+      const inn = mesh(new THREE.LatheGeometry([[0, -0.01], [0.04, -0.01], [0.038, 0.05], [0.022, 0.11], [0, 0.135]].map(([r, y]) => new THREE.Vector2(r, y)), 16), M.oreja, 0, 0.0, c.peludo ? 0.033 : 0.018, 1, 1, 0.3); piv.add(inn);
       if (c.oscuro && lado === "D") { const punta = mesh(G.esfL, M.oscuro, 0, 0.152, 0, 0.016, 0.022, 0.011); piv.add(punta); }
     } else {
       piv.position.set(s * 0.13, 0.085, 0.0);
@@ -160,11 +187,31 @@ export function crearPerro(cfg) {
     }
     return { piv, s, tipo };
   });
+  if (c.peludo) {   // el pelo: mechones cortos acostados sobre la cabeza (puntos en espiral), la cara queda despejada; más largos en los cachetes
+    const A = [], B = [], N = 170, R = [0.158, 0.146, 0.15];
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), h = i * 2.39996, nx = Math.cos(h) * r, nz = Math.sin(h) * r;
+      const px = nx * R[0], py = y * R[1] - 0.012, pz = nz * R[2] + 0.008;
+      if (pz > 0.055 && Math.abs(px) < 0.118 && py > -0.12) continue;   // la cara
+      const cach = Math.max(0, 1 - Math.abs(py + 0.045) / 0.09) * Math.max(0, 1 - Math.abs(pz - 0.03) / 0.12), arr = Math.max(0, y);
+      // acostado: hacia abajo y un poco hacia afuera; arriba, hacia adelante
+      (i % 2 ? A : B).push([px * 0.95, py * 0.95, pz * 0.95, nx * (0.75 + 0.35 * cach), -0.95 + 1.0 * arr + 0.25 * y, nz * 0.5 + 0.55 * arr, 0.03 + 0.007 * cach, 0.05 + 0.03 * cach + 0.008 * (i % 3), 0.7]);
+    }
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) A.push([s * (0.026 + i * 0.024), -0.083 + 0.01 * i, 0.165 - i * 0.03, s * (0.25 + i * 0.35), -1, 0.25, 0.021, 0.036, 0.8]);   // la barbita
+    for (const [x, z, dx, dz, l] of [[0, 0.085, 0.15, 0.9, 0.06], [-0.026, 0.068, -0.5, 0.8, 0.055], [0.028, 0.068, 0.55, 0.8, 0.055], [0.0, 0.05, -0.15, 0.4, 0.065]]) B.push([x, 0.122, z, dx, 0.75, dz, 0.023, l, 0.75]);   // el jopo
+    hk.add(mechones(A, M.claro), mechones(B, M.pelo));
+  }
   // el collar (torus en el cuello) con la chapita; el pañuelo triangular (P4-P7)
   const collar = new THREE.Group(); esc.add(collar);
   const aro = mesh(new THREE.TorusGeometry(0.098, 0.017, 8, 28), M.collar); aro.rotation.x = Math.PI / 2; collar.add(aro);
   const argolla = mesh(new THREE.TorusGeometry(0.011, 0.003, 6, 12), mat(0xb4b2a3, 0.3, { metalness: 0.5 }), 0, -0.012, 0.112); collar.add(argolla);
   const chapita = mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.006, 20), M.chapita, 0, -0.04, 0.115); chapita.rotation.x = Math.PI / 2 - 0.15; collar.add(chapita);
+  if (c.peludo) {   // la pechera: mechones cortos acostados sobre el pecho y los hombros
+    argolla.position.z = 0.118; chapita.position.set(0, -0.036, 0.128); chapita.scale.setScalar(1.25);
+    const L2 = [], L3 = [];
+    for (let j = 0; j < 5; j++) for (let i = -3; i <= 3; i++) { const an = i * 0.36 + (j % 2) * 0.18, y = 0.1 - j * 0.055, rr = 0.135 - Math.abs(j - 1.5) * 0.008; (j % 2 ? L2 : L3).push([rr * Math.sin(an) * 0.98, y, 0.345 + 0.105 * Math.cos(an) + 0.012 * j, Math.sin(an) * 0.5, -0.9, 0.35, 0.034, 0.07 + 0.008 * ((i + 9) % 3), 0.65]); }
+    torso.add(mechones(L2, M.pelo), mechones(L3, M.claro));
+  }
   const panuelo = new THREE.Group(); collar.add(panuelo);
   { const s = new THREE.Shape(); s.moveTo(-0.11, 0); s.lineTo(0.11, 0); s.quadraticCurveTo(0.08, -0.12, 0, -0.14); s.quadraticCurveTo(-0.08, -0.12, -0.11, 0);   // (r3) punta redonda: ya no parece una flecha
     const g = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 1 });
@@ -183,7 +230,7 @@ export function crearPerro(cfg) {
     const t = p.t;
     raiz.position.set(p.x, p.y, p.z); raiz.rotation.set(0, p.giro, 0);
     // la inclinación del torso y la altura de la cadera según el modo
-    let a = 0.82 * p.sentado, hy = lerp(0.36, 0.17, p.sentado), hz = -0.22;
+    let a = (c.peludo ? 0.6 : 0.82) * p.sentado, hy = lerp(0.36, c.peludo ? 0.155 : 0.17, p.sentado), hz = -0.22;
     a = lerp(a, 1.28, p.erguido); hy = lerp(hy, 0.42, p.erguido); hz = lerp(hz, -0.12, p.erguido);
     a = lerp(a, 0.04, p.echado); hy = lerp(hy, 0.15, p.echado);
     const resp = Math.sin(t * (2.2 + p.jadeo * 6)) * (0.004 + p.jadeo * 0.006);
@@ -196,6 +243,7 @@ export function crearPerro(cfg) {
     const cc = V(0, nucaB.y + 0.19 + resp, nucaB.z + 0.06 + 0.04 * p.sentado);
     // (vete-racion r1) baja: 0..1 la cabeza baja al piso (comer del plato, empujarlo con el hocico); el cuello la sigue
     const bj = p.baja || 0; cc.y -= 0.3 * bj; cc.z += 0.1 * bj;
+    if (p.cabOff) { cc.x += p.cabOff[0]; cc.y += p.cabOff[1]; cc.z += p.cabOff[2]; }   // (vete-se-la-comio) la cabeza corrida: el cuello la sigue
     cabeza.position.copy(cc);
     cabeza.rotation.set(p.cabeza.asiente, p.cabeza.giro, p.cabeza.ladea, "YXZ");
     // el cuello: de la nuca del torso a la base de la cabeza (un cilindro grueso, el frente crema)
@@ -235,8 +283,8 @@ export function crearPerro(cfg) {
       // la caña (caramelo) hasta la mitad de abajo, la media crema y la pata
       const dir = _c.copy(pie).sub(h); const Lt = dir.length(); dir.normalize();
       const corte = h.clone().addScaledVector(dir, Lt * 0.74);   // (r2) media crema más corta: no quedan columnas blancas
-      entre(L.caña, h, corte.clone().addScaledVector(dir, 0.02), 0.045 * tc);
-      entre(L.media, corte, pie, 0.04 * tc);
+      const gr = c.peludo ? 1.22 : 1; entre(L.caña, h, corte.clone().addScaledVector(dir, 0.02), 0.045 * tc * gr);
+      entre(L.media, corte, pie, (c.peludo ? 0.0452 : 0.04) * tc * gr);
       L.pie.position.copy(pie);
       // la pata mira hacia donde apunta la caña (en el piso, plana; levantada, de frente)
       const lev = cl((pie.y - 0.06) / 0.2);
@@ -261,24 +309,27 @@ export function crearPerro(cfg) {
     // la cara
     const or = p.orejas;
     for (const O of orejas) {
-      if (O.tipo === "parada") O.piv.rotation.set(lerp(-1.25, -0.05, or), 0, O.s * lerp(1.0, 0.32, or));   // gachas: para atrás y abiertas
+      if (O.tipo === "parada") O.piv.rotation.set(lerp(c.peludo ? -0.6 : -1.25, c.peludo ? 0.05 : -0.05, or), 0, c.peludo ? -O.s * lerp(1.0, 0.2, or) : O.s * lerp(1.0, 0.32, or));   // gachas: para atrás y abiertas
       else O.piv.rotation.set(lerp(-0.25, 0.15, or) + Math.sin(t * 3.1) * 0.03 * p.cola, 0, O.s * lerp(-0.05, 0.42, or));
     }
     for (const C of cejas) { C.piv.position.y = 0.088 + p.cejas * 0.012 + Math.max(0, -p.cejas) * 0.004; C.piv.rotation.z = C.s * -p.cejas * -0.45 + (p.cejas < 0 ? C.s * 0.35 * -p.cejas : 0); }
     for (const O of ojos) {
       O.g.scale.set(1, Math.max(0.12, p.ojos.abiertos), 1);
+      if (O.iris) O.iris.position.set(p.ojos.x * 0.0145, p.ojos.y * 0.012, -0.004 * Math.abs(p.ojos.x)); else
       O.g.children[0].position.set(p.ojos.x * 0.004, p.ojos.y * 0.004, 0);
     }
     mandi.rotation.x = p.jadeo * 0.42; lengua.visible = p.jadeo > 0.05; lengua.scale.set(0.032, 0.012, 0.055 + p.jadeo * 0.03); lengua.position.set(0, -0.012 - p.jadeo * 0.02, 0.085 + p.jadeo * 0.02);
+    lengua.rotation.x = c.peludo ? 0.75 : 0; if (c.peludo) lengua.position.set(0, -0.026 - p.jadeo * 0.012, 0.072);   // (vete-se-la-comio) la lengua cuelga
     bocaIn.visible = p.jadeo > 0.05;
     // (vete-cohetes) bostezo 0..1: la mandíbula baja del todo, la boca oscura grande, la lengua que se arquea (los ojos y la cabeza los pone la pose)
     if (p.bostezo > 0.01) { const b = p.bostezo; mandi.rotation.x = 0.5 * b; mandi.position.set(0, -0.03 - 0.052 * b, 0.02); bocaIn.visible = true; bocaIn.position.set(0, -0.02 - 0.042 * b, 0.055 + 0.012 * b); bocaIn.scale.set(0.05 + 0.002 * b, 0.016 + 0.045 * b, 0.05 + 0.008 * b); lengua.visible = b > 0.42; lengua.scale.set(0.036, 0.012, 0.055); lengua.position.set(0, 0.018, 0.06); }
     else { const q = 1 - cl(p.jadeo / 0.2); mandi.position.set(0, -0.03 - 0.006 * q, 0.02 - 0.014 * q); /* con la boca cerrada la mandíbula no tapa la sonrisa */ bocaIn.position.set(0, 0.012, 0.05); bocaIn.scale.set(0.05, 0.016, 0.05); }
+    if (p.muerde > 0) { mandi.rotation.x = 0.2 * p.muerde; mandi.position.set(0, -0.03 - 0.012 * p.muerde, 0.012); }   // (vete-se-la-comio) algo entre los dientes
     return p;
   }
   poner({});
   return {
-    raiz, cabeza, torso, collar, panuelo, curita, poner, estado, cfg: c, chapitaM: chapita,
+    raiz, cabeza, torso, collar, hk, hoc, narizM: nariz, panuelo, curita, poner, estado, cfg: c, chapitaM: chapita,
     chapita: (color) => chapita.material.color.set(color),
     // el punto de la nariz en el mundo (para la cola de las burbujas y para apuntar)
     nariz: (out = new THREE.Vector3()) => { raiz.updateMatrixWorld(true); return nariz.getWorldPosition(out); },
