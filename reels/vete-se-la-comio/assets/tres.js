@@ -365,6 +365,7 @@ function catmull(CAM, t) {
   const a = CAM[i], b = CAM[i + 1] || a;
   const u = sg(t, a[0], b[0]);
   const p1 = a.slice(1, 8), p2 = b.slice(1, 8);
+  if (CAM.suave) return p1.map((v, j) => lerp(v, p2[j], eio(u)));   // sin curva: la catmull se pasaba de largo antes de abrir el plano (P4c)
   const p0 = i > 0 ? CAM[i - 1].slice(1, 8) : p1;
   const p3 = i + 2 < CAM.length ? CAM[i + 2].slice(1, 8) : p2;
   const u2 = u * u, u3 = u2 * u;
@@ -825,12 +826,12 @@ function renderAt(tIn) {
   // ---- quién está ----
   const V = {
     gerardo: esta("P1", "P2g", "P2r", "P4t", "P4c", "Q1", "Q5"),
-    bruno: esta("P1", "P1q", "P2r", "P3b", "P4", "P4t", "Q1", "Q2b", "Q4m"),
+    bruno: !LIMPIO && esta("P1", "P1q", "P2r", "P3b", "P4", "P4t", "Q1", "Q2b", "Q4m"),
     ines: esta("P2i", "P3", "P4t", "Q3", "Q4m", "Q5i", "C"), graciela: puerta,
     coco: !esta("P1q", "P2n", "P3", "P3b", "P3c", "P4", "P4t", "Q2b", "Q3", "Q4g") && !ins,
   };
   gerardo.raiz.visible = V.gerardo; bruno.raiz.visible = V.bruno; ines.raiz.visible = V.ines; graciela.raiz.visible = mora.raiz.visible = V.graciela; coco.raiz.visible = V.coco;
-  FAC.visible = puerta; MOSTR.visible = !puerta; CARTELM.visible = !puerta && !esta("Q2", "Q4m", "C");
+  FAC.visible = puerta; MOSTR.visible = !puerta; CARTELM.visible = !LIMPIO && !puerta && !esta("Q2", "Q4m", "C");
   // ---- poses ----
   SOP.visible = p2 && !puerta && !esta("Q3", "Q4m", "C", "Q2b"); { const b = esta("Q1", "Q5i"); SOP.position.set(pa === "Q5i" ? 0.2 : b ? 0.36 : 0.45, MOS.alto + (b ? 0 : 0.1), b ? 0.2 : 0.12); } TABM.visible = p2 && !puerta && !esta("Q2b", "Q3", "Q5i", "C"); SOP.updateMatrixWorld(true);   // en Q1 y Q5i, apoyado en la mesada: no tapa la boca de nadie
   if (V.gerardo) gerardo.poner(poseGerardo(t));
@@ -851,9 +852,10 @@ function renderAt(tIn) {
     const t0 = i === 0 ? T.p4s - 0.05 : T.tac[i - 1], t1 = i > 8 ? T.p4t : T.tac[i], u = sg(t, t0, t1), a = i === 0 ? sl(0).add(V3(-0.05, 0.16, 0.12)) : sl(i - 1), b = i > 8 ? sl(8).add(V3(0.12, 0.13, 0.12)) : sl(i);
     SELLO.position.copy(a).lerp(b, i > 8 ? eio(sg(u, 0.12, 0.9)) : eio(sg(u, 0.18, 0.86))); if (i > 0 && i < 9) SELLO.position.y += Math.min(0.085, 0.35 * (t1 - t0)) * Math.sin(Math.min(1, u * 1.02) * Math.PI); SELLO.rotation.set(0.0, 0, 0);
   }
-  CARTONB.visible = pa === "P4c"; CARTONB.position.set(0.012, -0.13, 0.139); CARTONB.rotation.set(-0.16, 0, 0.09);
+  CARTONB.visible = pa === "P4c"; CARTONB.position.set(0.036, -0.13, 0.139); CARTONB.rotation.set(-0.16, 0, 0.09);
   { let s = 0; if (t >= T.q4g && t < T.q4g + 1) s = Math.sin((t - T.q4g) * 26) * 0.5 * (1 - (t - T.q4g)); CAMPA.rotation.z = s; }
   // ---- cámara ----
+  if (pa === "P4c" || pa === "P3" || pa === "Q3") pl[2].suave = true;
   if (!ins) ponerCam(catmull(pl[2], t), t);
   if (VER && VER.startsWith("cam:")) ponerCam(VER.slice(4).split(",").map(Number), t);
   if (window.__cam) ponerCam(window.__cam, t);

@@ -37,3 +37,12 @@ el cuello la sigue) y `muerde`. `narizA()` (t-poses.js) lleva la nariz a un punt
 - Pasada 1: el globo de "El décimo es gratis" quedaba tapado por el título y el chip; la tablet asomaba en la parte 1; la miga y la tarjeta salían en la foto de Coco del celular; la tarjeta
   en la boca tocaba el borde; líneas del cierre pegadas; el total de avisos duraba poco.
 - Pasada 2: el atril cortado en Q3, la nariz contra el borde al arrancar Q5k, la cola del globo de Bruno.
+- Mirando el primer mp4 (5 cuadros por segundo): en P4c la curva de cámara se pasaba y cortaba la primera columna de la tarjeta 0,25 s; ahora P4c, P3 y Q3 van sin curva
+  (`suave` en `catmull`). Se volvió a renderizar: ese es el r1.
+
+## r1
+`check`: 0 errores, 8 avisos. Mezcla: -14,0 LUFS, pico -4,7 dBTP; voz sobre el resto mínimo 9,1 LU; máximo sin voz -31,2 LUFS. STT: 86 s. Render a 15 fps: ~14 min.
+
+## Dudoso
+- Las voces de la lista de arriba. · El celular va más alto (sobre un taco verde) en Q2 y Q5 que en Q1 y Q5i, para que la nariz llegue al botón. · P3c es una imagen casi quieta 1,9 s
+  con cuatro renglones. · "Los puntos quedan." y el canje desde el celular están para confirmar con Scalerics (fuentes.md).

@@ -236,6 +236,7 @@ function catmull(CAM, t) {
   const a = CAM[i], b = CAM[i + 1] || a;
   const u = sg(t, a[0], b[0]);
   const p1 = a.slice(1, 8), p2 = b.slice(1, 8);
+  if (CAM.suave) return p1.map((v, j) => lerp(v, p2[j], eio(u)));   // sin curva: la catmull se pasaba de largo antes de abrir el plano (P4c)
   const p0 = i > 0 ? CAM[i - 1].slice(1, 8) : p1;
   const p3 = i + 2 < CAM.length ? CAM[i + 2].slice(1, 8) : p2;
   const u2 = u * u, u3 = u2 * u;

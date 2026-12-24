@@ -10,7 +10,7 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "nota": "Fondo: cuadro limpio de P1, t=3,95 (LIMPIO=1; prev.mjs con cam -0.12,1.5,2.0,-0.2,0.98,-0.1,46): Coco con la miga, mirando para otro lado, y Gerardo.",
+ "nota": "Fondo: cuadro limpio de P1, t=3,95 (LIMPIO=1; prev.mjs con cam -0.2,1.5,2.35,-0.27,1.13,-0.1,46, sin el cartel del mostrador): Coco con la miga, mirando para otro lado, y Gerardo.",
  "interlineado": 1.1,
  "foco_x": "50%"
 }
