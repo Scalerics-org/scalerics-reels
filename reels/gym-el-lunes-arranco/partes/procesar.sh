@@ -17,23 +17,23 @@ v() {
   ffmpeg -loglevel error -y -i $in -filter_complex "$fc" -ar 48000 -ac 1 $out
 }
 # Elegidas leyendo partes/rec/medidas.tsv (24-12; STT medido una sola vez, sin oído humano)
-v 01-leandro-b  l1  1.0                      # "Mauro, el lunes arranco." (P1 y Q3)
+v 01-leandro-b  l1  1.07                      # "Mauro, el lunes arranco." (P1 y Q3)
 v 02-mauro-c    m2  1.0 0.29:0.43:0.05       # "Hoy es lunes." (P1 y Q3)
 v 03-leandro-b  l3  1.0                      # "El otro." (P1 y Q3)
-v 04-leandro-b  l4  1.0 1.28:1.81:0.26       # "¿De nueve a doce? ¡Llego!"
-v 05-leandro-b  l5  1.0                      # "Anoche vine. Decía hasta las doce."
-v 06-mauro-a    m6  1.0 1.07:1.61:0.36       # "Del mediodía. ¿Te anoto?"
+v 04-leandro-b  l4  1.07 1.28:1.81:0.26       # "¿De nueve a doce? ¡Llego!"
+v 05-leandro-b  l5  1.07                      # "Anoche vine. Decía hasta las doce."
+v 06-mauro-a    m6  1.07 1.07:1.61:0.36       # "Del mediodía. ¿Te anoto?"
 v 07-leandro-a  l7  1.0 0.40:0.87:0.34       # "No. Ya se me pasó."
 v 08-mauro-b    m8  1.0                      # "El otro."
 v 09-leandro-a  l9  1.0 0.73:1.10:0.28       # "Este lunes. Y pago."
-v 10-leandro-b  l10 1.0 0.75:1.18:0.38       # "Uy. Este lunes."
+v 10-leandro-b  l10 1.07 0.75:1.18:0.38       # "Uy. Este lunes."
 v 11-mauro-a    m11 1.0 0.74:1.19:0.34       # "¿Leandro? ¿Pagó?"
 v 12-mauro-b    m12 1.0 0.47:0.84:0.26       # "Este. Lo elegiste vos."
-v 13-leandro-a  l13 1.0                      # "Mauro… el lunes vuelvo."
+v 13-leandro-a  l13 1.06                      # "Mauro… el lunes vuelvo."
 v 14-mauro-b    m14 1.0                      # "El miércoles."
-v 15-mauro-c    m15 1.1 0.55:0.70:0.08 1.51:1.65:0.05 2.21:2.27:0.03   # "Comentá ARRANCO y te mando cómo funciona para tu gimnasio."
+v 15-mauro-c    m15 1.16 0.55:0.70:0.08 1.51:1.65:0.05 2.21:2.27:0.03   # "Comentá ARRANCO y te mando cómo funciona para tu gimnasio."
 # P4c: el mismo audio de la 01 sin "Mauro,"
-ffmpeg -loglevel error -y -i assets/voice/l1.wav -af "atrim=0.755,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.012" -ar 48000 -ac 1 assets/voice/l1c.wav
+ffmpeg -loglevel error -y -i assets/voice/l1.wav -af "atrim=0.705,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.012" -ar 48000 -ac 1 assets/voice/l1c.wav
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16)
 for f in assets/voice/*.wav; do case $f in *narrador*) continue;; esac
   ffmpeg -loglevel error -y -i $f -af "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse" -ar 48000 -ac 1 partes/tmp/n.wav
@@ -43,6 +43,6 @@ done
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/tmp/pal-15-mauro-c.json","assets/voice/palabras-m15.json",1.1,[[0.55,0.7,0.08],[1.51,1.65,0.05],[2.21,2.27,0.03]]);
+esc("partes/tmp/pal-15-mauro-c.json","assets/voice/palabras-m15.json",1.16,[[0.55,0.7,0.08],[1.51,1.65,0.05],[2.21,2.27,0.03]]);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
