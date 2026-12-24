@@ -4,7 +4,7 @@
 const ROJO = { fondo: "#a9483f", borde: C.cr };
 const VERDE = { fondo: "#5ce611", borde: C.navy };
 const GL = {
-  l1: crearGlobo(["Mauro, el lunes", "[arranco.]"], 84), m2: crearGlobo(["Hoy es [lunes.]"], 88), l3: crearGlobo(["El [otro.]"], 104),
+  l1: crearGlobo(["Mauro, el lunes", "[arranco.]"], 74), m2: crearGlobo(["Hoy es [lunes.]"], 88), l3: crearGlobo(["El [otro.]"], 104),
   p2a: crearGlobo(["El otro [lunes.]"], 84), p2b: crearGlobo(["El [otro.]"], 84), p2c: crearGlobo(["El [otro.]"], 84),
   l4a: crearGlobo(["¿De 9 a 12?"], 92), l4: crearGlobo(["[¡Llego!]"], 130),
   l5a: crearGlobo(["Anoche vine."], 80), l5: crearGlobo(["Anoche vine.", "Decía hasta las [12.]"], 78),
@@ -17,11 +17,12 @@ const GL = {
   l13a: crearGlobo(["Mauro…"], 84), l13: crearGlobo(["Mauro… el lunes", "[vuelvo.]"], 82), m14: crearGlobo(["El [miércoles.]"], 88),
   ganas: crearRotulo([["Las ganas.", "#0b1220", 72]], 72, VERDE),
   plata1: crearRotulo([["9 preguntaron de noche", "#efeee5", 60], ["se anotaron 2", "#efeee5", 84]], 60, ROJO),
-  plata2: crearRotulo([["7 × $ 1.900", "#efeee5", 64], ["= $ 13.300", "#efeee5", 116], ["por mes", "#efeee5", 60]], 60, ROJO),
+  plata2: crearRotulo([["7 sin anotarse × $ 1.900", "#efeee5", 56], ["$ 13.300", "#efeee5", 170], ["por mes que no entraron", "#efeee5", 58]], 56, ROJO),
   elige: crearRotulo([["Elige el día, paga", "#0b1220", 66], ["y queda reservado", "#0b1220", 66]], 62, VERDE),
   aviso: crearRotulo([["Inscripción nueva", "#efeee5", 58], ["Leandro", "#efeee5", 74], ["[$ 1.900 ✓]", null, 96]], 58),
   este: crearRotulo([["Este lunes", "#0b1220", 72], ["19:00 ✓", "#0b1220", 88]], 60, VERDE),
-  clase: crearRotulo([["Leandro · clase 1 ✓", "#0b1220", 64], ["próxima: miércoles 19:00", "#0b1220", 54]], 58, VERDE),
+  clase: crearRotulo([["Leandro · clase 1 ✓", "#0b1220", 66]], 60, VERDE),
+  prox: crearRotulo([["Próxima:", "#0b1220", 60], ["miércoles 19:00", "#0b1220", 78]], 60, VERDE),
 };
 const GUIA = crearGuia();
 const L2 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
@@ -32,9 +33,9 @@ const L2 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 const PLANOS = [];
 const CAM_A = [XC + 0.02, 1.42, 5.15, XC + 0.02, 1.7, 0.4, 45];       // el plano a dos, cuerpo entero
 const CAM_B = [XC + 0.02, 1.45, 4.8, XC + 0.02, 1.68, 0.4, 42];     // fin del push-in
-const CAM_L = [XC + 1.38, 1.5, 3.05, XC - 0.42, 1.48, 1.0, 34];         // el contraplano de Leandro ("El otro.")
+const CAM_L = [XC + 1.38, 1.5, 3.1, XC - 0.36, 1.48, 1.0, 35];         // el contraplano de Leandro ("El otro.")
 const CAM_S = [XG + 0.02, 1.2, 3.2, XG + 0.02, 1.17, -0.4, 41];       // el sillón (P3 y Q1)
-const CAM_D = [XD + 1.3, 1.36, 1.5, XD + 0.69, 1.04, -1.7, 45.5];       // el dormitorio, la mesita en primer término
+const CAM_D = [XD + 1.0, 1.45, 1.6, XD + 0.52, 1.3, -1.7, 47];       // el dormitorio, la mesita en primer término
 const CAM_E = [XD + 0.3, 1.42, 1.05, XD + 0.12, 1.47, -1.5, 41];        // Mauro sentado, de mañana
 function armarPlanos() {
   const P = (n, a, claves) => PLANOS.push([n, a, claves]);
@@ -127,22 +128,22 @@ function ponerObjetos(t, pa) {
     leandroG.raiz.updateMatrixWorld(true);
     if (q3 && t >= T.ras) {   // arrancada: en los dedos de Mauro
       const h = pa === "Q3e" ? ripMano(t) : manoMundo(mauroG, "D", new THREE.Vector3());
-      if (pa === "Q3e") { const u = sg(t, T.ras - 0.05, T.ras + 0.16); ETQ.position.set(h.x - 0.055, h.y + 0.215 - 0.05 * u, h.z + 0.02); ETQ.rotation.set(0, 0.1, -0.35 * Math.sin(Math.PI * u) - 0.1 * u); }
+      if (pa === "Q3e") { const u = sg(t, T.ras - 0.05, T.ras + 0.16); ETQ.position.set(h.x - 0.052, h.y + 0.2 - 0.05 * u, h.z - 0.005); ETQ.rotation.set(0, 0.1, -0.35 * Math.sin(Math.PI * u) - 0.1 * u); }
       else { ETQ.position.set(h.x - 0.04, h.y + 0.02, h.z + 0.06); ETQ.rotation.set(0, -0.25, 0.12 + 0.1 * Math.sin(t * 8)); }
     } else {
       const e = new THREE.Euler(-0.2 - (pa === "P3" || pa === "Q1" || pa === "Q1v" ? 0.1 : 0), -0.42, mueve * Math.sin(t * (pa === "P3v" ? 16 : 3.1)), "YXZ");
       ETQ.position.copy(ojalW()); ETQ.quaternion.copy(leandroG.cuerpo.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(e));
-      if (pa === "Q3e" && t >= T.q3e) { const h = ripMano(t); ETQ.rotation.set(-0.05, 0.1, 0); ETQ.position.set(h.x - 0.055, h.y + 0.215, h.z + 0.02); const o = ojalW(), d = ETQ.position.clone().sub(o), L = d.length(); if (L > 0.004) { HILO.visible = true; HILO.position.copy(o).addScaledVector(d, 0.5); HILO.quaternion.setFromUnitVectors(V3(0, 1, 0), d.clone().normalize()); HILO.scale.y = L; } }
+      if (pa === "Q3e" && t >= T.q3e) { const h = ripMano(t); ETQ.rotation.set(-0.05, 0.1, 0); ETQ.position.set(h.x - 0.052, h.y + 0.2, h.z - 0.005); const o = ojalW(), d = ETQ.position.clone().sub(o), L = d.length(); if (L > 0.004) { HILO.visible = true; HILO.position.copy(o).addScaledVector(d, 0.5); HILO.quaternion.setFromUnitVectors(V3(0, 1, 0), d.clone().normalize()); HILO.scale.y = L; } }
     }
   }
   CEL_L.visible = pa === "P3" || pa === "P3v" || pa === "Q1"; CEL_L2.visible = pa === "Q1v"; if (CEL_L.visible || CEL_L2.visible) celEnMano(CEL_L2.visible ? CEL_L2 : CEL_L, leandroG, "D", caraW(leandroG).add(V3(0.1, 0, 0.35)));
-  SUDOR.visible = t >= T.q4; VINCHA_L.visible = true;
+  SUDOR.visible = t >= T.q4; for (const m of RUBOR) { m.color.set(t >= T.q4 ? 0xe0604e : 0xe8968a); m.opacity = t >= T.q4 ? 0.75 : 0.55; } VINCHA_L.visible = true;
   // ---- el sillón ----
   { const s = pa === "P3v" ? sg(t, T.p3v + 0.36, T.p3b + 0.1) : 0; ALMO.position.set(XG + 0.5 - 0.12 * s, SOFA.y + 0.21 + 0.42 * Math.sin(Math.PI * Math.min(1, s * 1.15)) * (s < 0.87 ? 1 : 0), -0.52 + 0.3 * s); ALMO.rotation.set(-0.25, -0.2 + 9 * eo(s), 0.18 + 1.2 * s); }
   // ---- Mauro: mate, celulares, auriculares, la medialuna mordida ----
   MATE.visible = lug === "manana"; if (MATE.visible) { const h = manoMundo(mauroG, "I", _a); MATE.position.copy(h).add(V3(-0.02, -0.02, 0.055)); MATE.rotation.set(0, mauroG.raiz.rotation.y, 0); }
   CEL_M.visible = pa === "Q2" || pa === "Q2m";
-  if (pa === "Q2") { CEL_M.position.set(XD + MESITA.x - 0.2, 0.77, MESITA.z + 0.1); CEL_M.rotation.set(-0.2, 0.1, 0); const v = t < T.aviso + 0.5 && t > T.aviso ? Math.sin(t * 95) * 0.03 : 0; CEL_M.rotation.z = v; }
+  if (pa === "Q2") { CEL_M.position.set(XD + MESITA.x - 0.23, 0.77, MESITA.z + 0.1); CEL_M.rotation.set(-0.2, 0.1, 0); const v = t < T.aviso + 0.5 && t > T.aviso ? Math.sin(t * 95) * 0.03 : 0; CEL_M.rotation.z = v; }
   else if (CEL_M.visible) celEnMano(CEL_M, mauroP, "D", caraW(mauroP).add(V3(0.05, -0.32, -0.35)));
   if (CEL_M.visible) CEL_M.position.y += pa === "Q2" ? 0 : 0;
   CEL_M3.visible = q3 && t >= T.muestra - 0.1 && t < T.q3e; if (CEL_M3.visible) celEnMano(CEL_M3, mauroG, "D", camera.position.clone().setY(1.4).setX(XC - 0.4), 0.19);

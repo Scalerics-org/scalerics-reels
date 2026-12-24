@@ -66,7 +66,7 @@ const FRAZ = new THREE.Group(); FRAZ.position.set(XD + CAMA.x, 0, CAMA.z0 + 1.42
 const DESP = new THREE.Group(); scene.add(DESP);
 const despT = lienzo(640, 240, () => {}); let cDesp = "";
 function ponerDesp(hh, mm) { const k = `${hh}:${mm}`; if (k === cDesp) return; cDesp = k; dibujarReloj(despT.userData.x, 640, 240, hh, mm); despT.needsUpdate = true; }
-{ const c = caja(0.3, 0.13, 0.1, M.navy3, 0, 0.065, 0, 0.025); c.rotation.x = -0.12; DESP.add(c); const p = plano(0.27, 0.1, despT, 0, 0.068, 0.0515, true); p.rotation.x = -0.12; DESP.add(p); sombras(DESP); DESP.position.set(XD + MESITA.x + 0.08, 0.64, MESITA.z + 0.14); DESP.rotation.y = 0.12; DESP.scale.setScalar(1.08); }
+{ const c = caja(0.3, 0.13, 0.1, M.navy3, 0, 0.065, 0, 0.025); c.rotation.x = -0.12; DESP.add(c); const p = plano(0.27, 0.1, despT, 0, 0.068, 0.0515, true); p.rotation.x = -0.12; DESP.add(p); sombras(DESP); DESP.position.set(XD + MESITA.x + 0.0, 0.64, MESITA.z + 0.14); DESP.rotation.y = 0.12; DESP.scale.setScalar(1.08); }
 const luzVelador = new THREE.PointLight(0xffc98a, 0, 7, 1.3); scene.add(luzVelador);
 const luzVentana = new THREE.DirectionalLight(0x9fb4d6, 0); luzVentana.position.set(XD - 1.5, 2.5, 2.5); luzVentana.target.position.set(XD, 0.8, -1); scene.add(luzVentana, luzVentana.target);
 const luzCel = new THREE.PointLight(0xd9f5c4, 0, 2.6, 1.6); scene.add(luzCel);   // el celular prendido (dormitorio a oscuras) y la cara de Leandro
@@ -105,7 +105,7 @@ const basicoCalle = (tex, noche, dia = 1) => { const m = new THREE.MeshBasicMate
     for (const [w, h, x, y] of [[1.98, 0.07, 1.95, 2.18], [1.98, 0.07, 1.95, 0.72], [0.07, 1.44, 0.98, 1.45], [0.07, 1.44, 2.92, 1.45], [0.04, 1.44, 1.95, 1.45]]) add(caja(w, h, 0.08, M.cr, s * x, y, 0.03, 0.01));
   }
   const cmT = lienzo(900, 560, (x, w, h) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 172); x.fillText("ESTUDIO", w / 2, 140); x.fillText("MAURO", w / 2, 340); x.fillStyle = "#5ce611"; x.fillRect(60, h - 80, w - 120, 28); });
-  LETRERO.position.set(XC + 0.53, 2.96, 0); scene.add(LETRERO); LETRERO.add(caja(0.88, 0.57, 0.08, M.navy, 0, 0, 0.06, 0.02)); { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.51), basicoCalle(cmT, 0.35)); p.position.z = 0.105; LETRERO.add(p); }
+  LETRERO.position.set(XC + 0.53, 3.01, 0); scene.add(LETRERO); LETRERO.add(caja(0.88, 0.57, 0.08, M.navy, 0, 0, 0.06, 0.02)); { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.51), basicoCalle(cmT, 0.35)); p.position.z = 0.105; LETRERO.add(p); }
   // el hall de adentro: pared crema, franja verde, piso y una bici de verdad
   const hall = lienzo(400, 300, (x, w, h) => { x.fillStyle = "#cfc6a8"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, 90, w, 16); x.fillStyle = "#1f3254"; x.fillRect(0, h - 70, w, 70); });
   plano2(4, 3, basicoCalle(hall, 0.1), 0, 1.5, -2.6); plano2(4, 2.6, mat(0x3a3f4a, 0.9), 0, 0.001, -1.4, 0, -Math.PI / 2);
@@ -140,7 +140,7 @@ const luzFarol = new THREE.SpotLight(0xffd9a0, 0, 11, 1.05, 0.7, 1.1); luzFarol.
 // la puerta de vidrio (gira hacia adentro sobre el marco de la derecha), el cartel de inscripciones y el CERRADO de noche
 const PUERTA_M = new THREE.Group(); PUERTA_M.position.set(XC + 0.51, 0, -0.06); scene.add(PUERTA_M);
 const cartelP = (l1, l2, verde) => lienzo(1000, 560, (x, W, H) => { x.fillStyle = verde ? "#5ce611" : "#efeee5"; x.fillRect(0, 0, W, H); x.strokeStyle = "#0b1220"; x.lineWidth = 26; x.strokeRect(22, 22, W - 44, H - 44); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, l1, 900, 260, W - 110); x.fillText(l1, W / 2, H * 0.29); ajustar(x, l2, 900, 300, W - 110); x.fillText(l2, W / 2, H * 0.67); });
-const CART = { ins: cartelP("INSCRIPCIONES", "de 9 a 12", false), ano: cartelP("ANOTATE", "a cualquier hora", true) };
+const CART = { ins: cartelP("INSCRIPCIONES", "de 9 a 12", false), ano: cartelP("ANOTATE", "en la web", true) };
 const CARTEL = new THREE.Group(); let CART_M, CERRADO;
 { const w = 1.02, h = 2.2, P = new THREE.Group(); P.position.x = -w; PUERTA_M.add(P);
   P.add(caja(w, 0.07, 0.05, M.navy3, w / 2, h - 0.035, 0, 0.01)); P.add(caja(w, 0.07, 0.05, M.navy3, w / 2, 0.035, 0, 0.01));
@@ -238,7 +238,7 @@ const SUDOR = new THREE.Group(); leandroG.cabeza.add(SUDOR);
 { const gm = new THREE.MeshStandardMaterial({ color: 0xbfe0f2, roughness: 0.05, transparent: true, opacity: 0.9 }), ro = new THREE.MeshStandardMaterial({ color: 0xe0604e, roughness: 0.8, transparent: true, opacity: 0.4, depthWrite: false });
   const en_ = (az, el, k) => V3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(0.3 * k).add(V3(0, 0.276, 0));
   for (const [az, el, s] of [[-1.02, 0.16, 0.019], [1.0, 0.1, 0.02], [-1.12, -0.22, 0.017], [0.82, -0.5, 0.017], [-0.62, -0.58, 0.018]]) { const m = mesh(new THREE.SphereGeometry(1, 12, 10), gm); m.position.copy(en_(az, el, 1.02)); m.scale.set(s * 0.8, s * 1.35, s * 0.6); m.castShadow = false; SUDOR.add(m); }
-  for (const s of [-1, 1]) { const m = mesh(new THREE.SphereGeometry(1, 16, 10), ro); m.position.copy(en_(s * 0.62, -0.2, 0.985)); m.lookAt(leandroG.cabeza.localToWorld(en_(s * 0.62, -0.2, 2))); m.scale.set(0.075, 0.055, 0.02); m.castShadow = false; SUDOR.add(m); } }
+  void ro; for (const s of []) { const m = mesh(new THREE.SphereGeometry(1, 16, 10), ro); m.position.copy(en_(s * 0.62, -0.2, 0.985)); m.lookAt(leandroG.cabeza.localToWorld(en_(s * 0.62, -0.2, 2))); m.scale.set(0.075, 0.055, 0.02); m.castShadow = false; SUDOR.add(m); } }
 const leandroC = crearPersonaje({ ...LEA }); nucaMechas(leandroC, 0x4e3424);
 // el pijama a rayas de Mauro
 const RAYAS = lienzo(512, 64, (x, w, h) => { for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? "#efeee5" : "#2c4268"; x.fillRect(i * 32, 0, 32, h); } });
@@ -279,8 +279,18 @@ SUDOR.traverse((o) => { o.castShadow = false; });
 const EN_BICI = [[RELLENO[0], 6], [RELLENO[1], 7], [RELLENO[2], 11], [RELLENO[3], 10], [RELLENO[4], 12], [RELLENO[5], 8], [RELLENO[6], 9], [RELLENO[7], 1], [RELLENO[8], 2], [RELLENO[9], 13], [RELLENO[10], 3], [RELLENO[11], 4]];
 // el reloj pulsera de Leandro (P3b: mira la hora)
 { const w = new THREE.Group(); w.position.set(0, 0.035, 0); leandroG.mano("I").add(w); w.add(mesh(new THREE.TorusGeometry(0.05, 0.016, 8, 24).rotateX(Math.PI / 2), M.navy)); const c = mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.016, 20), M.cr, 0.056, 0, 0); c.rotation.z = Math.PI / 2; w.add(c); }
-// el índice va del lado del pulgar y un poco inclinado: centrado en el puño y para arriba se leía como otro dedo
-for (const p of [leandroG, leandroC]) for (const b of p.brazos) { b.dedo.position.x = -b.s * 0.04; b.dedo.rotation.z = -b.s * 0.22; b.dedo.children[0].scale.x = b.dedo.children[0].scale.z = 0.027; b.dedo.children[1].scale.setScalar(0.027);
-  const pu = b.mano.children[1]; pu.position.set(-b.s * 0.066, -0.035, 0.02); pu.scale.set(0.026, 0.05, 0.026); pu.rotation.z = -b.s * 0.9;
-  // los otros dedos, doblados sobre la palma, del lado del meñique
-  for (let i = 0; i < 3; i++) { const k = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), b.mano.children[0].material); k.position.set(b.s * (-0.006 + i * 0.026), -0.098, 0.026); k.scale.set(0.017, 0.028, 0.034); k.castShadow = true; b.mano.add(k); } }
+// (r1 A1) la mano ABIERTA de Leandro: palma, cuatro dedos separados y el pulgar afuera. Ocupa el lugar del índice del módulo (dedoI/dedoD: 0 puño, 1
+// abierta); la palma se orienta en abrirMano (08-render)
+for (const p of [leandroG, leandroC]) for (const b of p.brazos) {
+  const m = b.mano.children[0].material; b.cerrada = b.mano.children.filter((o) => o !== b.dedo && o.isMesh && o !== b.mano.children[0]); while (b.dedo.children.length) b.dedo.remove(b.dedo.children[0]);
+  b.dedo.position.set(0, 0, 0); const g = new THREE.Group(); g.scale.setScalar(1.35); b.dedo.add(g);
+  g.add(mesh(rbox(0.122, 0.11, 0.042, 0.02), m, 0, -0.055, 0));
+  const D = (x, y, a, L, r) => { const f = new THREE.Group(); f.position.set(x, y, 0); f.rotation.z = a; g.add(f); f.add(mesh(new THREE.CylinderGeometry(r * 0.92, r, L, 12), m, 0, -L / 2, 0)); f.add(mesh(new THREE.SphereGeometry(r * 0.94, 12, 10), m, 0, -L, 0)); f.add(mesh(new THREE.SphereGeometry(r, 12, 10), m, 0, 0, 0)); };
+  const s = b.s; D(s * 0.045, -0.1, s * 0.26, 0.085, 0.0165); D(s * 0.016, -0.108, s * 0.08, 0.1, 0.0172); D(s * -0.014, -0.106, s * -0.1, 0.094, 0.0168); D(s * -0.043, -0.097, s * -0.3, 0.072, 0.0152); D(s * 0.05, -0.035, s * 0.98, 0.082, 0.02);
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+}
+// (r1 B8) la espalda del celular de Mauro: el módulo de la cámara y un borde
+{ const w = new THREE.Group(); CEL_M.add(w); w.add(caja(0.03, 0.036, 0.006, M.navy, 0.017, 0.053, -0.0085, 0.003)); for (const y of [0.061, 0.045]) w.add(mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.004, 14).rotateX(Math.PI / 2), M.cr, 0.017, y, -0.0125)); w.add(caja(0.024, 0.005, 0.003, M.navy, 0, -0.03, -0.0075, 0.001)); }
+// (r1 M3) el rubor de la clase: el de la propia cara, más colorado (el módulo lo esconde del lado de atrás)
+const RUBOR = []; leandroG.cabeza.traverse((o) => { if (o.isMesh && o.material.transparent && Math.abs(o.material.opacity - 0.55) < 0.01 && !RUBOR.includes(o.material)) RUBOR.push(o.material); });
+const GOTAS_L = SUDOR.children.filter((o) => o.isMesh);

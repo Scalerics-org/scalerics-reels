@@ -49,7 +49,7 @@ Voz-resto mínimo 8,9 LU (mediana 25). Sin voz, el tramo más alto da -30,6 LUFS
 - check: 0 errores.
 
 ## Portada
-`LIMPIO=1 VER=cam:60.02,1.5,4.75,60.02,0.92,0.4,44.5 SINAUDIO=1 node gen.mjs && ./snap.sh 5.39 portada` → portada-src/fondo-limpio.png; después
+`LIMPIO=1 VER=cam:59.98,1.5,4.9,59.98,0.9,0.4,48 SINAUDIO=1 node gen.mjs && ./snap.sh 5.39 portada` → portada-src/fondo-limpio.png; después
 `SINAUDIO=1 node gen.mjs` y desde la raíz `node herramientas/portada.mjs gym-el-lunes-arranco`.
 
 ## Render r1 (15 fps)

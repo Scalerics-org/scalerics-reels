@@ -1,4 +1,4 @@
-[sin narrador Orus: el chiste va en burbujas y en un cartel en la puerta ("INSCRIPCIONES · de 9 a 12"); la solución va en la interfaz recreada (la página del estudio en el celular de Leandro) y en el celular de Mauro, que duerme · voces por archivo en partes/*.txt · tiempos ESTIMADOS: total ~51,7 s · parte 1 0-22,8 · cartel 22,8-25,2 · parte 2 25,2-48,6 · cierre 48,6-51,7 · parte 2 + cierre 51 %]
+[sin narrador Orus: el chiste va en burbujas y en un cartel en la puerta ("INSCRIPCIONES · de 9 a 12"); la solución va en la interfaz recreada (la página del estudio en el celular de Leandro) y en el celular de Mauro, que duerme · voces por archivo en partes/*.txt · tiempos REALES (r2): total 52,9 s · parte 1 0-22,06 · cartel 22,06-24,16 · parte 2 24,16-49,66 · cierre 49,66-52,9 · parte 2 + cierre 54 %; los segundos de cada bloque son los del plan original (los reales, en NOTAS-constructor.md)]
 [parte 1 · el problema · la vereda de "Estudio Mauro" (la fachada de gym-clase-suspendida, sin lluvia)]
 [0-5,0 · P1 · cuadro 0: "GIMNASIOS" gigante arriba y el chip "Lunes, 19:00." · Leandro en la vereda, ropa deportiva impecable con la etiqueta todavía colgando y una medialuna en la mano; Mauro en la puerta, con la toalla al cuello · en la puerta de vidrio, el cartel "INSCRIPCIONES · de 9 a 12"]
 LEANDRO: Mauro, el lunes arranco.
@@ -17,8 +17,8 @@ LEANDRO: Anoche vine. Decía hasta las doce.
 MAURO: Del mediodía. ¿Te anoto?
 [pausa de 0,7 s · la música se corta · Leandro se busca las ganas y no las encuentra]
 LEANDRO: No. Ya se me pasó.
-[18,8-21,0 · P4b · inserto del celular de Mauro (≥ 65 %): "Consultas de noche · este mes": "¿Cómo me anoto?" 23:12 · "¿Se puede pagar por acá?" 0:20 · "Hola, ¿están?" 22:50 · todas con su respuesta de las 9:00, "¡Buen día! Pasá de 9 a 12." · rótulos rojo apagado, de a uno: "9 preguntaron de noche · se anotaron 2" → "7 × $ 1.900 = $ 13.300 por mes"]
-[21,0-22,8 · P4c · remate del remate · Leandro ya se va por la vereda, sin darse vuelta, con el dedo en alto · el mismo audio del cuadro 0 sin "Mauro,"]
+[18,8-21,0 · P4b · inserto del celular de Mauro (≥ 65 %): "Consultas de noche · este mes": "¿Cómo me anoto?" 23:12 · "¿Se paga por acá?" 0:20 · "Hola, ¿están?" 22:50 · todas con su respuesta de las 9:00, "Pasá de 9 a 12." · rótulos rojo apagado, de a uno: "9 preguntaron de noche · se anotaron 2" → "7 sin anotarse × $ 1.900 / $ 13.300 / por mes que no entraron"]
+[21,0-22,8 · P4c · remate del remate · Leandro ya se va por la vereda, sin darse vuelta, saludando con la mano abierta · el mismo audio del cuadro 0 sin "Mauro,"]
 LEANDRO: El lunes arranco.
 [Mauro, solo en la puerta, a cámara, seco]
 MAURO: El otro.
@@ -31,9 +31,9 @@ LEANDRO: Este lunes. Y pago.
 ["Pagar $ 1.900" → "Pago ✓" → "Listo, Leandro. Tu primera clase: lunes 19:00 · Spinning · bici 5" · hora 23:43 · rótulo verde: "Elige el día, paga y queda reservado"]
 [vuelta al sillón · pausa de 0,5 s · Leandro lee otra vez · se le baja la sonrisa]
 LEANDRO: Uy. Este lunes.
-[34,8-38,8 · Q2 · el dormitorio de Mauro, a oscuras, el despertador en 23:43 · Mauro duerme sentado contra la almohada; en la mesita se prende el celular: "Inscripción nueva · Leandro · $ 1.900 ✓" · corte, chip "Viernes, 6:10.": Mauro en pijama, despeinado, con el celular · inserto (≥ 65 %): "Inscripciones de noche · este mes: 6" · "Pagas: $ 11.400 ✓" · arriba de todo, "Leandro · mensual · arranca lun 19:00"]
+[34,8-38,8 · Q2 · el dormitorio de Mauro, a oscuras, el despertador en 23:43 · Mauro duerme sentado contra la almohada; en la mesita se prende el celular: "Inscripción nueva · Leandro · $ 1.900 ✓" · corte, chip "Viernes, 6:10.": Mauro en pijama, despeinado, con el celular · inserto (≥ 65 %): "Inscripciones de noche · este mes: 6" · "Cobrado: $ 11.400 ✓" · arriba de todo, "Leandro · mensual · arranca lun 19:00"]
 MAURO: ¿Leandro? ¿Pagó?
-[38,8-45,2 · Q3 · callback del cuadro 0 · chip "Lunes, 19:00." · el MISMO encuadre · en la puerta, el cartel ahora dice "ANOTATE · a cualquier hora" · Leandro impecable, con la etiqueta y la medialuna · los TRES mismos audios de P1]
+[38,8-45,2 · Q3 · callback del cuadro 0 · chip "Lunes, 19:00." · el MISMO encuadre · en la puerta, el cartel ahora dice "ANOTATE · en la web" · Leandro impecable, con la etiqueta y la medialuna · los TRES mismos audios de P1]
 LEANDRO: Mauro, el lunes arranco.
 MAURO: Hoy es lunes.
 LEANDRO: El otro.
@@ -44,6 +44,6 @@ MAURO: Este. Lo elegiste vos.
 LEANDRO: Mauro… el lunes vuelvo.
 [Mauro, sin levantar la vista de su bici]
 MAURO: El miércoles.
-[rótulo verde: "Leandro · clase 1 ✓ · próxima: miércoles 19:00"]
+[rótulo verde "Leandro · clase 1 ✓" sobre Leandro; "Próxima: miércoles 19:00" recién después de "El miércoles."]
 [cierre · 48,6-51,7 · Mauro a cámara en la sala, con la medialuna de Leandro mordida en la mano, las bicis atrás · tarjeta "Comentá" / "ARRANCO" (en el recuadro verde) / "y te mando cómo funciona para tu gimnasio" · el último 1,5 s, abajo: "Se anotan y pagan desde el celular, a cualquier hora" / "scalerics.com" en verde]
 MAURO: Comentá ARRANCO y te mando cómo funciona para tu gimnasio.

@@ -20,7 +20,7 @@ function dibujarFicha(x, W, H) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); x.fillStyle = "#0b1220"; x.fillRect(0, 0, W, 300);
   txt(x, "23:40", W / 2, 162, 900, 230, "#efeee5", "center");
   caja2d(x, 36, 336, W - 72, 112, 56, "#ffffff", "#16243d", 7); x.strokeStyle = "#16243d"; x.lineWidth = 9; x.beginPath(); x.arc(94, 386, 20, 0, 7); x.stroke(); x.beginPath(); x.moveTo(108, 402); x.lineTo(126, 420); x.stroke(); txt(x, "estudio mauro", 150, 395, 700, 52, "#16243d");
-  txt(x, "Estudio Mauro", 44, 526, 900, 80, "#0b1220"); txt(x, "Gimnasio · Spinning", 46, 600, 700, 48, "#4a5266");
+  txt(x, "Estudio Mauro", 44, 526, 900, 80, "#0b1220"); txt(x, "Gimnasio · Spinning", 46, 602, 700, 54, "#4a5266");
   caja2d(x, 36, 656, W - 72, 520, 40, "#ffffff", "#0b1220", 9);
   txt(x, "Inscripciones:", 76, 730, 800, 62, "#4a5266"); txt(x, "en el local,", 76, 810, 800, 62, "#4a5266");
   caja2d(x, 66, 880, W - 132, 250, 30, "#0b1220"); ajustar(x, "de 9 a 12", 900, 200, W - 180); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#efeee5"; x.fillText("de 9 a 12", W / 2, 1012);
@@ -42,7 +42,7 @@ function dibujarWeb(x, W, H, { paso = 0, sel = 0, dx = 0, dy = 0, ap = 0, conDed
   }
   if (paso === 2) {
     txt(x, "¿Cuándo arrancás?", 40, 370, 900, 74, "#0b1220");
-    const op = (Y, a, on) => { caja2d(x, 36, Y, W - 72, 370, 48, on ? "#5ce611" : "#ffffff", "#0b1220", on ? 14 : 8); txt(x, a, 76, Y + 130, 900, 104, "#0b1220"); txt(x, "19:00", 76, Y + 264, 900, 110, on ? "#0b1220" : "#4a5266"); if (on) tilde(x, W - 290, Y + 262, 100, "#0b1220", 26); };
+    const op = (Y, a, on) => { caja2d(x, 36, Y, W - 72, 370, 48, on ? "#5ce611" : "#ffffff", "#0b1220", on ? 14 : 8); txt(x, a, 70, Y + 130, 900, 92, "#0b1220"); txt(x, "19:00", 76, Y + 264, 900, 110, on ? "#0b1220" : "#4a5266"); if (on) tilde(x, W - 290, Y + 262, 100, "#0b1220", 26); };
     op(470, "Este lunes", sel); op(890, "El otro lunes", 0);
   }
   if (paso === 3) {
@@ -68,7 +68,7 @@ function dibujarPanel(x, W, H, { n = 6 } = {}) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); barra(x, W, "6:10"); encabezado(x, W, "Inscripciones de noche · este mes");
   caja2d(x, 32, 312, W - 64, 250, 40, "#5ce611", "#0b1220", 9); txt(x, "Leandro", 72, 386, 900, 88, "#0b1220"); tilde(x, W - 120, 380, 80, "#0b1220", 20); txt(x, "Arranca lunes 19:00", 72, 490, 800, 62, "#0b1220");
   caja2d(x, 32, 594, W - 64, 330, 40, "#ffffff", "#16243d", 8); txt(x, "Inscripciones", 72, 680, 800, 66, "#4a5266"); txt(x, String(n), 72, 818, 900, 190, "#0b1220"); for (let i = 0; i < 6; i++) { x.fillStyle = i < n ? "#5ce611" : "#d9d7c9"; x.strokeStyle = "#0b1220"; x.lineWidth = 6; x.beginPath(); x.arc(330 + (i % 3) * 130, 780 + Math.floor(i / 3) * 96, 40, 0, 7); x.fill(); x.stroke(); if (i < n) tilde(x, 329 + (i % 3) * 130, 778 + Math.floor(i / 3) * 96, 38, "#0b1220", 10); }
-  caja2d(x, 32, 956, W - 64, 330, 40, "#0b1220"); txt(x, "Pagas", 72, 1038, 800, 66, "#efeee5"); const s = plata(n * 1900); txt(x, s, 68, 1180, 900, 126, "#5ce611"); x.font = F(900, 126); tilde(x, 68 + x.measureText(s).width + 58, 1176, 66, "#5ce611", 18);
+  caja2d(x, 32, 956, W - 64, 330, 40, "#0b1220"); txt(x, "Cobrado", 72, 1038, 800, 66, "#efeee5"); const s = plata(n * 1900); txt(x, s, 68, 1180, 900, 126, "#5ce611"); x.font = F(900, 126); tilde(x, 68 + x.measureText(s).width + 58, 1176, 66, "#5ce611", 18);
 }
 // =====================================================================================================
 // LOS INSERTOS (pegados a la cámara): el celular a pantalla llena, sin mano, sobre un fondo plano del lugar
