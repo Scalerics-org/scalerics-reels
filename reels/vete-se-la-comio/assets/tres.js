@@ -541,12 +541,12 @@ for (const d of [coco, mora]) { scene.add(d.raiz); d.raiz.traverse((o) => { if (
 const MIGA = new THREE.Group(); coco.hoc.add(MIGA);
 { const a = mesh(migaGeo, migaM, -0.063, -0.022, 0.094, 0.021); a.rotation.set(-0.1, -0.62, 0.4); MIGA.add(a); const b = mesh(migaGeo, migaCr, -0.063, -0.021, 0.1, 0.0125); b.rotation.copy(a.rotation); MIGA.add(b); const c = mesh(migaGeo, migaM, 0.046, -0.05, 0.096, 0.012); c.rotation.set(0.2, 0.5, 1.2); MIGA.add(c); }
 // la tarjeta nueva en la boca: cuelga de los dientes, hija del hocico
-coco.hoc.add(CARTONB); CARTONB.scale.setScalar(0.94);
+coco.hoc.add(CARTONB); CARTONB.scale.setScalar(0.86);
 function ponerPerro(d, p) { d.poner(p); d.panuelo.visible = false; d.curita.visible = false; d.raiz.updateMatrixWorld(true); }
 // ---- FOTOS para los avatares del panel y de la ficha ----
 const FOTO = {};
 const fotoPerro = (d, y, dist, fondo) => { const v = d.raiz.scale.x; const cv = fotoRT(256, 256, (esc) => { ponerPerro(d, { sentado: 1, cola: 0.6, orejas: 0.8, jadeo: 0.5, cejas: 0.4, cabeza: { giro: 0.1, asiente: 0, ladea: 0.1 }, t: 0.3 }); return prestar(esc, d.raiz, V3(0, 0, 0), 0); }, [0, y + 0.05, dist], [0, y, 0], fondo, 30); return cv; };
-FOTO.coco = fotoPerro(coco, 0.62, 0.98, 0x365f28); FOTO.mora = fotoPerro(mora, 0.46, 0.95, 0xcfeebc);
+MIGA.visible = CARTONB.visible = false; FOTO.coco = fotoPerro(coco, 0.64, 1.25, 0x365f28); FOTO.mora = fotoPerro(mora, 0.46, 0.95, 0xcfeebc);
 // =====================================================================================================
 // LA INTERFAZ: la tarjeta de puntos en el celular (Q1, Q2), quién vuelve y cada cuánto (Q3, tablet), el mensaje a Graciela
 // (Q4). Chat genérico, sin colores ni logo de ninguna app.
@@ -596,7 +596,7 @@ const INS_W = inserto([0x16243d, 0x1f3254, 0x1f3254], UW, UH, 1020, 36, { camara
 const INS_T = inserto([0x0b1220, 0x1f3254, 0x1f3254], TW, TH, 960, 46, { funda: 0x0b1220 });
 const INS_G = inserto([0x365f28, 0x2c4f20, 0x2c4f20], UW, UH, 960, 36, { camara: true, funda: 0x16243d });
 const INSERTOS = [INS_W, INS_T, INS_G];
-FOTO.moraG = fotoRT(740, 350, (esc) => { ponerPerro(mora, { sentado: 1, cola: 0.6, orejas: 0.8, jadeo: 0.5, cejas: 0.4, cabeza: { giro: -0.1, asiente: 0, ladea: 0.12 }, t: 0.3 }); return prestar(esc, mora.raiz, V3(0, 0, 0), 0); }, [0, 0.5, 1.0], [0, 0.44, 0], 0xcfeebc, 28);
+FOTO.moraG = fotoRT(740, 350, (esc) => { ponerPerro(mora, { sentado: 1, cola: 0.6, orejas: 0.8, jadeo: 0.5, cejas: 0.4, cabeza: { giro: -0.1, asiente: 0, ladea: 0.12 }, t: 0.3 }); return prestar(esc, mora.raiz, V3(0, 0, 0), 0); }, [0, 0.48, 0.92], [0, 0.4, 0], 0xcfeebc, 28);
 let cW = "", cT = "", cG = "", cP = "", cM = "", cK = "";
 function upd(tex, W, H, f, e, prev) { const k = JSON.stringify(e); if (k === prev) return prev; f(tex.userData.x, W, H, e); tex.needsUpdate = true; return k; }
 function dibujarInterfaz(t) {
@@ -614,8 +614,8 @@ function dibujarInterfaz(t) {
 // =====================================================================================================
 const nam = () => crearTarjeta(470, 210, (x, w, h) => { x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 146); x.fillText("¡ÑAM!", w / 2, h / 2 + 10); }, { fondo: "#5ce611" });
 const GL = {
-  hora: chip("Martes, 10:15.", 62), hora2: chip("Martes, 10:15.", 62),
-  g1: crearGlobo(["El décimo es", "[gratis,] ¿no?"], 66), g1b: crearGlobo(["El décimo es", "[gratis,] ¿no?"], 66), b2: crearGlobo(["¿Y la [tarjeta?]"], 70), b2b: crearGlobo(["¿Y la [tarjeta?]"], 70),
+  hora: chip("Martes, 10:15.", 54), hora2: chip("Martes, 10:15.", 62),
+  g1: crearGlobo(["El décimo es", "[gratis,] ¿no?"], 62), g1b: crearGlobo(["El décimo es", "[gratis,] ¿no?"], 66), b2: crearGlobo(["¿Y la [tarjeta?]"], 70), b2b: crearGlobo(["¿Y la [tarjeta?]"], 70),
   g3: crearGlobo(["Se la [comió.]"], 76), b4: crearGlobo(["[¿Quién?]"], 104), b4b: crearGlobo(["[¿Quién?]"], 104),
   b5: crearGlobo(["Acá queda", "un [sello.]"], 78), eti: crearRotulo([["1 sello", "#5ce611", 78]], 60), g6: crearGlobo(["Tenía [nueve.]"], 78),
   i7: crearGlobo(["Está [perfecto.]"], 76), i8: crearGlobo(["Los otros ocho,", "[mañana.]"], 74),
@@ -648,7 +648,7 @@ const KBR = [0.32, 1.55, 1.15, 0.54, 1.47, -0.68, 44];           // Bruno "¿Qui
 const KCO = [0.02, 1.5, 1.52, 0.0, 1.42, 0.05, 40];              // Coco en primer plano (P1k y Q2k)
 const KPE = [PEDP.x, PEDP.y + 0.6 * Math.sin(PEDI), PEDP.z + 0.6 * Math.cos(PEDI), PEDP.x, PEDP.y, PEDP.z, 38];
 const KGE = [-0.2, 1.52, 2.1, -0.25, 1.32, -0.15, 46];
-const KIN = [-0.05, 1.58, 2.15, 0.24, 1.32, -0.3, 45];           // Inés y Coco (P2i y Q5i: idénticos)
+const KIN = [-0.05, 1.58, 2.3, 0.22, 1.29, -0.3, 45];           // Inés y Coco (P2i y Q5i: idénticos)
 const KMO = [0.15, 1.6, 1.55, 0.6, 1.46, -0.62, 46], KBA = [0.15, 1.6, 1.55, 2.6, 1.0, 1.6, 50];   // el paneo de Inés al banco
 const KPL = [-0.35, 1.42, 1.5, 2.7, 0.9, 1.5, 46];
 const KB3 = [0.38, 1.52, 1.5, 0.54, 1.36, -0.68, 46];
@@ -658,7 +658,7 @@ const KNA = [0.16, 1.27, 1.55, 0.27, 1.2, 0.1, 42];
 const KGR = [0.3, 1.62, 0.25, 0.68, 1.3, 2.55, 48];
 const KMA = [0.03, 1.62, 3.0, 0.03, 1.2, -0.4, 50];
 const KSN = [0.03, 1.55, 2.5, 0.0, 1.25, -0.05, 48];
-const KFI = [0.2, 1.62, 2.55, 0.2, 1.08, -0.2, 46];
+const KFI = [0.2, 1.62, 2.5, 0.2, 1.1, -0.2, 46];
 const paneo = (t0, tp, tf) => [[t0, ...KMO], [r2(tp - 0.05), ...off(KMO, [0, 0, -0.05, 0, 0, 0, 0])], [r2(tp + 0.1), 0.15, 1.6, 1.53, 1.9, 1.3, 0.3, 48], [r2(tp + 0.27), ...KBA], [tf, ...off(KBA, [0.08, 0, 0, 0, 0, 0, -1])]];
 const PLANOS = [
   ["P1", 0, [[0, ...K0], [T.p1q, ...K0b]]],
@@ -674,7 +674,7 @@ const PLANOS = [
   ["P4", T.p4, [[T.p4, ...KB3], [T.p4s, ...off(KB3, [0, 0, -0.06, 0, 0, 0, 0])]]],
   ["P4s", T.p4s, [[T.p4s, ...KTA], [T.p4t, ...off(KTA, [0, -0.05, -0.08, 0, 0, 0, 0])]]],
   ["P4t", T.p4t, [[T.p4t, ...K3P], [T.p4c, ...off(K3P, [0, 0, -0.04, 0, 0, 0, 0])]]],
-  ["P4c", T.p4c, [[T.p4c, ...KCO], [r2(T.g12 - 0.12), ...off(KCO, [0, 0, -0.05, 0, 0, 0, 0])], [r2(T.g12 + 0.2), -0.1, 1.52, 2.3, -0.22, 1.34, -0.05, 44], [P1, -0.1, 1.52, 2.22, -0.22, 1.34, -0.05, 44]]],
+  ["P4c", T.p4c, [[T.p4c, ...KCO], [r2(T.g12 - 0.12), ...off(KCO, [0, 0, -0.05, 0, 0, 0, 0])], [r2(T.g12 + 0.2), -0.1, 1.52, 2.4, -0.2, 1.32, -0.05, 45], [P1, -0.1, 1.52, 2.32, -0.2, 1.32, -0.05, 45]]],
   // ---- parte 2 ----
   ["Q1", P2, [[P2, ...K0], [r2(P2 + T.p1q), ...K0b]]],
   ["Q1i", T.q1i, null],
@@ -830,9 +830,9 @@ function renderAt(tIn) {
     coco: !esta("P1q", "P2n", "P3", "P3b", "P3c", "P4", "P4t", "Q2b", "Q3", "Q4g") && !ins,
   };
   gerardo.raiz.visible = V.gerardo; bruno.raiz.visible = V.bruno; ines.raiz.visible = V.ines; graciela.raiz.visible = mora.raiz.visible = V.graciela; coco.raiz.visible = V.coco;
-  FAC.visible = puerta; MOSTR.visible = !puerta; CARTELM.visible = !puerta && !esta("Q4m", "C");
+  FAC.visible = puerta; MOSTR.visible = !puerta; CARTELM.visible = !puerta && !esta("Q2", "Q4m", "C");
   // ---- poses ----
-  SOP.visible = p2 && !puerta && !esta("Q3", "Q4m", "C", "Q2b"); { const b = esta("Q1", "Q5i"); SOP.position.set(pa === "Q5i" ? 0.2 : b ? 0.36 : 0.45, MOS.alto + (b ? 0 : 0.1), b ? 0.2 : 0.12); }   // en Q1 y Q5i, apoyado en la mesada: no tapa la boca de nadie TABM.visible = p2 && !puerta && !esta("Q5i", "C"); SOP.updateMatrixWorld(true);
+  SOP.visible = p2 && !puerta && !esta("Q3", "Q4m", "C", "Q2b"); { const b = esta("Q1", "Q5i"); SOP.position.set(pa === "Q5i" ? 0.2 : b ? 0.36 : 0.45, MOS.alto + (b ? 0 : 0.1), b ? 0.2 : 0.12); } TABM.visible = p2 && !puerta && !esta("Q5i", "C"); SOP.updateMatrixWorld(true);   // en Q1 y Q5i, apoyado en la mesada: no tapa la boca de nadie
   if (V.gerardo) gerardo.poner(poseGerardo(t));
   if (V.bruno) bruno.poner(poseBruno(t));
   if (V.ines) ines.poner(poseInes(t));
@@ -840,8 +840,8 @@ function renderAt(tIn) {
   if (V.graciela) { const pose = poseGraciela(t); graciela.poner(pose); graciela.raiz.updateMatrixWorld(true); const c = graciela.cuerpo.localToWorld(V3(0.12, 0.06, 0.25)); ponerPerro(mora, { x: c.x, y: c.y, z: c.z, giro: pose.giro + 0.15, sentado: 1, cola: 0.8, orejas: 0.7, cejas: 0.4, jadeo: 0.6, ojos: { abiertos: 1 }, cabeza: { giro: 0.05, asiente: -0.02, ladea: 0.1 * Math.sin(t * 3) }, t }); }
   // ---- objetos ----
   cartelP.material.map = p2 ? CART2 : CART1;
-  MIGA.visible = !p2 && pa !== "P4c" && pa !== "P4s"; MIGAS.visible = !p2 && !esta("P4s", "P4c", "P4t");
-  PED.visible = esta("P1", "P1k", "P2n", "P2g", "P2i", "P2r", "P3b"); PED.scale.setScalar(1);
+  MIGA.visible = !p2 && pa !== "P4c" && pa !== "P4s"; MIGAS.visible = !p2 && !esta("P1k", "P4s", "P4c", "P4t");
+  PED.visible = esta("P1", "P2n", "P2g", "P2i", "P2r", "P3b"); PED.scale.setScalar(1);
   if (pa === "P3b") { const m = manoMundo(bruno, "I", _a), g = Math.PI * eio(sg(t, T.p3b + 0.12, T.p3b + 0.5)); PED.position.copy(m).add(V3(-0.035, 0.115, 0.035)); PED.rotation.set(-0.12, g - 0.12, 0); PED.scale.setScalar(1.12); }
   else { PED.position.copy(PEDP); PED.rotation.set(-PEDI, 0, 0.12); }
   CARTON.visible = esta("P4", "P4s"); if (pa === "P4") { const m = manoMundo(bruno, "I", _a); CARTON.position.copy(m).add(V3(-0.13, 0.1, 0.03)); CARTON.rotation.set(-0.12, -0.05, 0.04); } else { CARTON.position.copy(TAR); CARTON.rotation.set(-Math.PI / 2, 0, 0.05); }
@@ -873,7 +873,7 @@ function tarjetas(t) {
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   const pa = planoActual;
   const habla = (g, per, t0, dx = 0, dy = 0) => { if (t >= t0) hablar(g, per, ent(t0), 1, dx, dy); };
-  if (pa === "P1") { if (t < T.b2 - 0.04) ponerGlobo(GL.hora, 350, 440, 1, null); else ponerGlobo(GL.hora, 350, 230, 1, null); if (t < T.b2 - 0.04) habla(GL.g1, gerardo, T.g1); else if (t < T.g3 - 0.1) habla(GL.b2, bruno, T.b2); else habla(GL.g3, gerardo, T.g3); }
+  if (pa === "P1") { if (t < T.b2 - 0.04) ponerGlobo(GL.hora, 800, 450, 1, null); else ponerGlobo(GL.hora, 350, 230, 1, null); if (t < T.b2 - 0.04) { if (t >= T.g1) { const [x, y] = coronillaPx(gerardo); ponerGlobo(GL.g1, 290, 505, ent(T.g1), [x, y + 6], 1); } } else if (t < T.g3 - 0.1) habla(GL.b2, bruno, T.b2); else habla(GL.g3, gerardo, T.g3); }
   if (pa === "P1q") habla(GL.b4, bruno, T.b4);
   if (pa === "P2n") { ponerGlobo(GL.b5, 540, 330, ent(T.b5), null, 1); const tl = T.p2n + 0.5; if (t >= tl) { const [hx, hy] = objPx(PED, V3(0.03, -0.035, 0.004)); ponerGuia(GUIA1, 700, 1440, hx, hy, eo(sg(t, tl, tl + 0.18))); ponerGlobo(GL.eti, 700, 1510, ent(tl + 0.06), null, 2); } }
   if (pa === "P2g") habla(GL.g6, gerardo, T.g6);

@@ -18,9 +18,9 @@ function renderAt(tIn) {
     coco: !esta("P1q", "P2n", "P3", "P3b", "P3c", "P4", "P4t", "Q2b", "Q3", "Q4g") && !ins,
   };
   gerardo.raiz.visible = V.gerardo; bruno.raiz.visible = V.bruno; ines.raiz.visible = V.ines; graciela.raiz.visible = mora.raiz.visible = V.graciela; coco.raiz.visible = V.coco;
-  FAC.visible = puerta; MOSTR.visible = !puerta; CARTELM.visible = !puerta && !esta("Q4m", "C");
+  FAC.visible = puerta; MOSTR.visible = !puerta; CARTELM.visible = !puerta && !esta("Q2", "Q4m", "C");
   // ---- poses ----
-  SOP.visible = p2 && !puerta && !esta("Q3", "Q4m", "C", "Q2b"); { const b = esta("Q1", "Q5i"); SOP.position.set(pa === "Q5i" ? 0.2 : b ? 0.36 : 0.45, MOS.alto + (b ? 0 : 0.1), b ? 0.2 : 0.12); }   // en Q1 y Q5i, apoyado en la mesada: no tapa la boca de nadie TABM.visible = p2 && !puerta && !esta("Q5i", "C"); SOP.updateMatrixWorld(true);
+  SOP.visible = p2 && !puerta && !esta("Q3", "Q4m", "C", "Q2b"); { const b = esta("Q1", "Q5i"); SOP.position.set(pa === "Q5i" ? 0.2 : b ? 0.36 : 0.45, MOS.alto + (b ? 0 : 0.1), b ? 0.2 : 0.12); } TABM.visible = p2 && !puerta && !esta("Q5i", "C"); SOP.updateMatrixWorld(true);   // en Q1 y Q5i, apoyado en la mesada: no tapa la boca de nadie
   if (V.gerardo) gerardo.poner(poseGerardo(t));
   if (V.bruno) bruno.poner(poseBruno(t));
   if (V.ines) ines.poner(poseInes(t));
@@ -28,8 +28,8 @@ function renderAt(tIn) {
   if (V.graciela) { const pose = poseGraciela(t); graciela.poner(pose); graciela.raiz.updateMatrixWorld(true); const c = graciela.cuerpo.localToWorld(V3(0.12, 0.06, 0.25)); ponerPerro(mora, { x: c.x, y: c.y, z: c.z, giro: pose.giro + 0.15, sentado: 1, cola: 0.8, orejas: 0.7, cejas: 0.4, jadeo: 0.6, ojos: { abiertos: 1 }, cabeza: { giro: 0.05, asiente: -0.02, ladea: 0.1 * Math.sin(t * 3) }, t }); }
   // ---- objetos ----
   cartelP.material.map = p2 ? CART2 : CART1;
-  MIGA.visible = !p2 && pa !== "P4c" && pa !== "P4s"; MIGAS.visible = !p2 && !esta("P4s", "P4c", "P4t");
-  PED.visible = esta("P1", "P1k", "P2n", "P2g", "P2i", "P2r", "P3b"); PED.scale.setScalar(1);
+  MIGA.visible = !p2 && pa !== "P4c" && pa !== "P4s"; MIGAS.visible = !p2 && !esta("P1k", "P4s", "P4c", "P4t");
+  PED.visible = esta("P1", "P2n", "P2g", "P2i", "P2r", "P3b"); PED.scale.setScalar(1);
   if (pa === "P3b") { const m = manoMundo(bruno, "I", _a), g = Math.PI * eio(sg(t, T.p3b + 0.12, T.p3b + 0.5)); PED.position.copy(m).add(V3(-0.035, 0.115, 0.035)); PED.rotation.set(-0.12, g - 0.12, 0); PED.scale.setScalar(1.12); }
   else { PED.position.copy(PEDP); PED.rotation.set(-PEDI, 0, 0.12); }
   CARTON.visible = esta("P4", "P4s"); if (pa === "P4") { const m = manoMundo(bruno, "I", _a); CARTON.position.copy(m).add(V3(-0.13, 0.1, 0.03)); CARTON.rotation.set(-0.12, -0.05, 0.04); } else { CARTON.position.copy(TAR); CARTON.rotation.set(-Math.PI / 2, 0, 0.05); }
@@ -61,7 +61,7 @@ function tarjetas(t) {
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   const pa = planoActual;
   const habla = (g, per, t0, dx = 0, dy = 0) => { if (t >= t0) hablar(g, per, ent(t0), 1, dx, dy); };
-  if (pa === "P1") { if (t < T.b2 - 0.04) ponerGlobo(GL.hora, 350, 440, 1, null); else ponerGlobo(GL.hora, 350, 230, 1, null); if (t < T.b2 - 0.04) habla(GL.g1, gerardo, T.g1); else if (t < T.g3 - 0.1) habla(GL.b2, bruno, T.b2); else habla(GL.g3, gerardo, T.g3); }
+  if (pa === "P1") { if (t < T.b2 - 0.04) ponerGlobo(GL.hora, 800, 450, 1, null); else ponerGlobo(GL.hora, 350, 230, 1, null); if (t < T.b2 - 0.04) { if (t >= T.g1) { const [x, y] = coronillaPx(gerardo); ponerGlobo(GL.g1, 290, 505, ent(T.g1), [x, y + 6], 1); } } else if (t < T.g3 - 0.1) habla(GL.b2, bruno, T.b2); else habla(GL.g3, gerardo, T.g3); }
   if (pa === "P1q") habla(GL.b4, bruno, T.b4);
   if (pa === "P2n") { ponerGlobo(GL.b5, 540, 330, ent(T.b5), null, 1); const tl = T.p2n + 0.5; if (t >= tl) { const [hx, hy] = objPx(PED, V3(0.03, -0.035, 0.004)); ponerGuia(GUIA1, 700, 1440, hx, hy, eo(sg(t, tl, tl + 0.18))); ponerGlobo(GL.eti, 700, 1510, ent(tl + 0.06), null, 2); } }
   if (pa === "P2g") habla(GL.g6, gerardo, T.g6);

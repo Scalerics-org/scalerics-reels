@@ -41,7 +41,7 @@ T.q2 = r2(T.q1i + 1.75); T.nariz = r2(T.q2 + 1.05); T.q2p = r2(T.nariz + 0.22); 
 T.q2b = r2(T.q2p + 0.95); T.b4b = r2(T.q2b + 0.08); T.q2k = r2(T.b4b + LEN.b4 + 0.1);
 // Q3 el mismo paneo · Q3t la tablet, con la voz de Bruno
 T.q3 = r2(T.q2k + GIRO); T.i9b = r2(T.q3 + 0.06); T.panb = r2(T.i9b + 0.72); T.q3t = r2(T.i9b + LEN.i9 + 0.04); T.b16 = r2(T.q3t + 0.08);
-T.avi = r2(T.b16 + 0.95); T.tot = r2(T.b16 + 1.5);
+T.avi = r2(T.b16 + 0.75); T.tot = r2(T.b16 + 1.15);
 // Q4 el mensaje · Q4g Graciela y Mora · Q4m las dos manos
 T.q4 = r2(T.q3t + 2.2); T.q4g = r2(T.q4 + 1.75); T.gr17 = r2(T.q4g + 0.16); T.q4m = r2(T.gr17 + LEN.gr17 + 0.04); T.rq4 = r2(T.q4m + 0.12);
 // Q5 Coco y el celular · Q5i Inés, el encuadre de P2i · Q5k Coco se aleja y mira a cámara
@@ -111,8 +111,8 @@ const ESC = [];     // [id, inicio, duración, capa]  capa: "arriba" (sobre el c
   escena(id, dur, {
     css: `
     P .caja { position: absolute; left: 22px; right: 22px; top: 150px; padding: 30px 0px 30px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; }
-    P .tx { font: 900 130px/1.06 "Lexend", sans-serif; letter-spacing: -0.08em; color: ${NAVY}; white-space: nowrap; }
-    P .sel { position: relative; display: inline-block; padding: 0 30px 0 20px; margin-top: 8px; }
+    P .tx { font: 900 130px/1.06 "Lexend", sans-serif; letter-spacing: -0.066em; color: ${NAVY}; white-space: nowrap; }
+    P .sel { position: relative; display: inline-block; padding: 0 22px 0 14px; margin-top: 8px; }
     P .sel b { position: absolute; inset: -14px 0 -6px; background: ${G}; border: 7px solid ${NAVY}; border-radius: 10px; }
     P .sel em { position: relative; font-style: normal; }`,
     html: `      <div class="caja"><div class="tx"><span class="sel"><b></b><em>VETERINARIAS</em></span></div></div>`,
@@ -203,7 +203,7 @@ const ESC = [];     // [id, inicio, duración, capa]  capa: "arriba" (sobre el c
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 60px; right: 60px; top: 1420px; padding: 12px 22px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 60px; right: 60px; top: 1448px; padding: 12px 22px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 42px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.01em; }
     P .b { margin-top: 8px; font: 800 62px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Puntos en el celular y aviso</div><div class="a">al que deja de venir</div><div class="b">scalerics.com</div></div>`,
