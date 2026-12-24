@@ -1,0 +1,55 @@
+[lo que dice y muestra el reel · sin narrador Orus: el chiste va en burbujas ("Se la comió." / "¿Quién?", "Los otros ocho, mañana.", "¿Vieron?"), en Coco, que mira para otro lado con una miga de cartón en el hocico, y en la tarjeta nueva que también termina en su boca; la solución va en la interfaz recreada (la tarjeta de puntos en el celular, el panel de quién vuelve y cada cuánto, el aviso al que dejó de venir) · voces por archivo en partes/*.txt · r1 53,0 s: parte 1 0-23,3 · cartel 23,3-25,4 · parte 2 25,4-49,8 · cierre 49,8-53,0 (parte 2 + cierre = 27,5 s, 52 %) · los tiempos de cada escena de abajo son los estimados del plan; los reales están en NOTAS-constructor.md · se sacó la línea "Yo no toqué nada." (Q2)]
+[parte 1 · el problema · la recepción de "Veterinaria Inés"]
+[0-5,8 · P1 · cuadro 0: "VETERINARIAS" gigante arriba y el chip "Martes, 10:15." · Coco (blanco, chico) sentado ARRIBA del mostrador, enorme en cuadro, con una miga de cartón pegada en el hocico · al lado, sobre el mostrador, un pedacito de tarjeta mordido con UN sello verde de huellita · Gerardo atrás de él, orgulloso, una mano en el lomo · Bruno del otro lado · en la pared, el cartel "EL DÉCIMO BAÑO ES GRATIS" con diez huellitas]
+GERARDO: El décimo es gratis, ¿no?
+BRUNO: ¿Y la tarjeta?
+GERARDO: Se la comió.
+BRUNO: ¿Quién?
+[pausa de 1 s · Coco gira la cabeza, despacio, y mira para otro lado]
+[5,8-11,8 · P2 · Bruno se inclina sobre el pedacito · inserto: el cartón mordido con una huellita verde]
+BRUNO: Acá queda uno.
+GERARDO: Tenía nueve.
+[Inés se acerca, le mira la cara a Coco, que mueve la cola, contentísimo]
+INES: Está perfecto.
+[pausa de 0,5 s · se saca una pelusa del ambo, tranquila]
+INES: Los otros ocho, mañana.
+[Gerardo tarda medio segundo en entender · Bruno mira a cámara]
+[11,8-16,7 · P3 · Inés mira el banco de espera, vacío, donde solo hay una correa roja colgada]
+INES: ¿Y Mora? ¿Hace cuánto no viene?
+[Bruno da vuelta el pedacito de cartón: del otro lado, nada]
+BRUNO: La tarjeta no dice.
+[rótulo rojo apagado: "Dejaron de venir: 12" / "× $ 950 el baño" / "= $ 11.400", entra por renglones]
+[16,7-21,7 · P4 · remate del remate · Bruno saca una tarjeta nueva]
+BRUNO: Te hago otra.
+[inserto: el sello cae solo sobre la tarjeta, nueve veces, cada vez más rápido: tac, tac, tac-tac-tac · la música se corta · la tarjeta queda sobre el mostrador, delante de Coco · corte a los tres mirando · ÑAM · Coco a cámara, con la tarjeta cruzada en la boca, sin tragar nada]
+GERARDO: ¿Vieron?
+[stinger]
+NARRADOR: Una tarjeta de puntos más tarde.
+[cartel · 21,7-23,9 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una tarjeta" / "de puntos" / "más tarde…" (nunca "Scalerics") · toma reusada de ferreteria-gremio (Rasalgethi)]
+[parte 2 · la solución]
+[23,9-30 · Q1 · EL MISMO encuadre del cuadro 0 y el chip "Martes, 10:15." · Coco limpio, sin miga · en el mostrador, el celular de Gerardo parado en un soporte y la tablet en su atril · el cartel de la pared ahora dice "SUMÁ PUNTOS CON CADA BAÑO"]
+GERARDO: El décimo es gratis, ¿no?
+[el mismo audio de P1]
+BRUNO: ¿Y la tarjeta?
+[el mismo audio de P1]
+GERARDO: Esta no se la come.
+[señala el celular con la cabeza · inserto del celular: "Coco" · "9 baños · 900 puntos" · nueve huellitas verdes · "Premio: baño gratis" · botón verde "Canjear" · rótulo verde "Suma con cada baño, en el celular"]
+[30-34,8 · Q2 · Coco estira el cuello y huele la pantalla · la nariz apoya justo en "Canjear" · ding · "Baño gratis · Canjeado ✓"]
+BRUNO: ¿Quién?
+[el mismo audio de P1 · Coco gira la cabeza, despacio, y mira para otro lado: el mismo gesto]
+[34,8-39,3 · Q3 · Inés mira el banco de espera, el mismo plano de P3]
+INES: ¿Y Mora? ¿Hace cuánto no viene?
+[el mismo audio de P3 · inserto de la tablet: "Quién vuelve y cada cuánto" · "Coco · cada 5 semanas ✓" · "Mora · no viene hace 3 meses" · "Aviso enviado ✓" · abajo "Dejaron de venir 12 · Avisos de este mes 11 → 12 ✓"]
+BRUNO: Tres meses. Ya salió el aviso.
+[39,3-43,5 · Q4 · campanita · inserto del celular de Graciela: "Veterinaria Inés · Hola, Graciela. Extrañamos a Mora. Tiene 300 puntos esperándola." · Graciela en la puerta, Mora en brazos, encantada]
+GRACIELA: ¿Quién extraña a Mora?
+[Inés y Bruno levantan la mano a la vez · contador verde "Volvieron este mes: 6 → 7 de 12" / "7 × $ 950 = $ 6.650"]
+[43,5-48,1 · Q5 · Coco vuelve a oler el celular, muy interesado · Gerardo lo mira, preocupado]
+GERARDO: ¿Y si se come el celular?
+[pausa de 0,4 s · Inés, seca]
+INES: Los puntos quedan.
+[otra pausa · mira a Coco · vuelve el chiste de "Los otros ocho, mañana."]
+INES: El celular, mañana.
+[Coco aleja el hocico del celular y mira a cámara]
+[cierre · 48,1-51,4 · Inés a cámara, Coco sentado en el mostrador a su lado · tarjeta "Comentá" / "SELLO" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · línea chica "Puntos en el celular y aviso al que deja de venir · scalerics.com"]
+INES: Comentá SELLO y te mando cómo funciona para tu veterinaria.
