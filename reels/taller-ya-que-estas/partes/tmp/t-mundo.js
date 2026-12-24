@@ -6,7 +6,7 @@ const S_AUTO = 1.22;
 // el piloto trasero: el derecho siempre prendido; el izquierdo (el del reclamo) apagado (gris rojizo) o prendido
 const PIL_D = new THREE.MeshStandardMaterial({ color: 0xe0503f, emissive: 0xff4a35, emissiveIntensity: 0.75, roughness: 0.3 });
 const PIL_I = new THREE.MeshStandardMaterial({ color: 0x6d5350, emissive: 0xff4a35, emissiveIntensity: 0, roughness: 0.35 });
-const pilotoI = (on) => { PIL_I.color.setHex(on ? 0xe0503f : 0x6d5350); PIL_I.emissiveIntensity = on ? 0.9 : 0; };
+const pilotoI = (on, motor = true) => { PIL_D.emissiveIntensity = motor ? 0.75 : 0.05; PIL_D.color.setHex(motor ? 0xe0503f : 0xb0443a); PIL_I.color.setHex(on ? 0xe0503f : 0x6d5350); PIL_I.emissiveIntensity = on ? 0.9 : 0; if (on && !motor) { PIL_I.emissiveIntensity = 0.05; PIL_I.color.setHex(0xb0443a); } };
 const autoW = crearAuto(0xf3f2ec, "SBC 4127", { hatch: true, puerta: true, limpia: true, piloto: [PIL_D, PIL_I] }); autoW.scale.setScalar(S_AUTO); scene.add(autoW);
 const autoG = crearAuto(0xe2dfcf, "SAF 2290", {}); autoG.scale.setScalar(S_AUTO); scene.add(autoG);
 { const v = new THREE.MeshStandardMaterial({ color: 0x9db4d6, roughness: 0.2, transparent: true, opacity: 0.16, depthWrite: false }); autoW.userData.para.material = v; }

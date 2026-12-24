@@ -107,8 +107,8 @@ const CAM_3W = camA(3.75, 1.5, 0.35, 1.72, 1.46, 0.48, 43);
 const CAM_Q1O = camA(4.4, 1.52, 0.0, 1.45, 1.38, 0.1, 47);
 const CAM_5 = camA(5.1, 1.55, -0.75, 1.5, 1.3, -0.68, 51);
 const CAM_5O = camA(3.6, 1.5, -0.9, 1.62, 1.44, -1.16, 42);
-const CAM_5E = camA(4.0, 1.5, -0.35, 1.4, 1.26, 0.0, 44);
-const CAM_5W = camA(3.35, 1.5, -0.35, 1.42, 1.43, 0.02, 42);
+const CAM_5E = camA(4.0, 1.5, -0.35, 1.4, 1.26, 0.08, 44);
+const CAM_5W = camA(3.35, 1.5, -0.3, 1.42, 1.43, 0.13, 43);
 const CAM_C = camA(4.6, 1.42, -0.95, 2.1, 1.05, -0.8, 46);
 const PLANOS = [
   // ---- parte 1 ----
@@ -142,7 +142,7 @@ const PLANOS = [
   ["Q5p", T.q5p, [[T.q5p, ...push(CAM_5O, 0.12)], [T.q5w, ...push(CAM_5O, 0.18)]]],
   ["Q5w", T.q5w, [[T.q5w, ...CAM_5W], [T.q5t, ...push(CAM_5W, 0.06)]]],
   ["Q5t", T.q5t, "tablet"],
-  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.06)]]],
+  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.03)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
 function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1][1] <= t) pi++; return PLANOS[pi]; }

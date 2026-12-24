@@ -581,7 +581,7 @@ const S_AUTO = 1.22;
 // el piloto trasero: el derecho siempre prendido; el izquierdo (el del reclamo) apagado (gris rojizo) o prendido
 const PIL_D = new THREE.MeshStandardMaterial({ color: 0xe0503f, emissive: 0xff4a35, emissiveIntensity: 0.75, roughness: 0.3 });
 const PIL_I = new THREE.MeshStandardMaterial({ color: 0x6d5350, emissive: 0xff4a35, emissiveIntensity: 0, roughness: 0.35 });
-const pilotoI = (on) => { PIL_I.color.setHex(on ? 0xe0503f : 0x6d5350); PIL_I.emissiveIntensity = on ? 0.9 : 0; };
+const pilotoI = (on, motor = true) => { PIL_D.emissiveIntensity = motor ? 0.75 : 0.05; PIL_D.color.setHex(motor ? 0xe0503f : 0xb0443a); PIL_I.color.setHex(on ? 0xe0503f : 0x6d5350); PIL_I.emissiveIntensity = on ? 0.9 : 0; if (on && !motor) { PIL_I.emissiveIntensity = 0.05; PIL_I.color.setHex(0xb0443a); } };
 const autoW = crearAuto(0xf3f2ec, "SBC 4127", { hatch: true, puerta: true, limpia: true, piloto: [PIL_D, PIL_I] }); autoW.scale.setScalar(S_AUTO); scene.add(autoW);
 const autoG = crearAuto(0xe2dfcf, "SAF 2290", {}); autoG.scale.setScalar(S_AUTO); scene.add(autoG);
 { const v = new THREE.MeshStandardMaterial({ color: 0x9db4d6, roughness: 0.2, transparent: true, opacity: 0.16, depthWrite: false }); autoW.userData.para.material = v; }
@@ -815,7 +815,7 @@ function dibujarChat(estado, p = -1, u = 1) {
   x.fillStyle = "#5d6b80"; x.font = F(800, 46); x.fillText("Agregado:", 58, 300);
   x.fillStyle = "#0b1220"; x.font = F(900, 66); x.fillText("Luz de atrás", 56, 376); x.fillStyle = "#1f3254"; x.font = F(800, 50); x.fillText("15 min", 58, 456); x.textAlign = "right"; x.fillStyle = "#0b1220"; x.font = F(900, 66); x.fillText("$ 400", w - 56, 454); x.textAlign = "left";
   x.fillStyle = "#d9d7c9"; x.fillRect(56, 514, w - 112, 5); x.fillStyle = "#5d6b80"; x.font = F(800, 50); x.fillText("Total:", 58, 576); x.fillStyle = "#0b1220"; x.font = F(900, 116); x.fillText("$ 7.700", 52, 676);
-  if (estado < 2) { x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 22, BTN_CONF - 70, w - 44, 140, 70); x.fillStyle = "#0b1220"; x.font = F(900, 74); x.textAlign = "center"; x.fillText("Confirmar", w / 2, BTN_CONF + 3); x.textAlign = "left"; pulso(x, w - 92, BTN_CONF, p, 1.5); }
+  if (estado < 2) { x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 22, BTN_CONF - 70, w - 44, 140, 70); x.fillStyle = "#0b1220"; x.font = F(900, 74); x.textAlign = "center"; x.fillText("Confirmar", w / 2, BTN_CONF + 3); x.textAlign = "left"; pulso(x, w - 62, BTN_CONF, p, 1.1); }
   else { const s = 0.88 + 0.12 * bk(u); x.save(); x.translate(w / 2, 890); x.scale(s, s); x.translate(-w / 2, -890); x.fillStyle = "#5ce611"; rr(x, 22, 782, w - 44, 220, 40); x.fillStyle = "#0b1220"; x.font = F(900, 78); x.fillText("Confirmado", 50, 856); x.font = F(800, 60); x.fillText("9:02", 52, 944); tick(x, w - 86, 940, 38); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w - 86, 940, 38, 0, 7); x.fill(); tilde(x, w - 85, 942, 38, "#5ce611", 10); x.restore(); }
   pantCelT.needsUpdate = true;
 }
@@ -928,8 +928,8 @@ const CAM_3W = camA(3.75, 1.5, 0.35, 1.72, 1.46, 0.48, 43);
 const CAM_Q1O = camA(4.4, 1.52, 0.0, 1.45, 1.38, 0.1, 47);
 const CAM_5 = camA(5.1, 1.55, -0.75, 1.5, 1.3, -0.68, 51);
 const CAM_5O = camA(3.6, 1.5, -0.9, 1.62, 1.44, -1.16, 42);
-const CAM_5E = camA(4.0, 1.5, -0.35, 1.4, 1.26, 0.0, 44);
-const CAM_5W = camA(3.35, 1.5, -0.35, 1.42, 1.43, 0.02, 42);
+const CAM_5E = camA(4.0, 1.5, -0.35, 1.4, 1.26, 0.08, 44);
+const CAM_5W = camA(3.35, 1.5, -0.3, 1.42, 1.43, 0.13, 43);
 const CAM_C = camA(4.6, 1.42, -0.95, 2.1, 1.05, -0.8, 46);
 const PLANOS = [
   // ---- parte 1 ----
@@ -963,7 +963,7 @@ const PLANOS = [
   ["Q5p", T.q5p, [[T.q5p, ...push(CAM_5O, 0.12)], [T.q5w, ...push(CAM_5O, 0.18)]]],
   ["Q5w", T.q5w, [[T.q5w, ...CAM_5W], [T.q5t, ...push(CAM_5W, 0.06)]]],
   ["Q5t", T.q5t, "tablet"],
-  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.06)]]],
+  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.03)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
 function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1][1] <= t) pi++; return PLANOS[pi]; }
@@ -1036,7 +1036,7 @@ function poseOscar(t, pa) {
   }
   if (pa === "C") {
     const pr = parado(OSC_C, t, CAM_C, AC(CAM_C), 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.7, ancho: 1.06 } }, 1.4);
-    pr.manoD = [-0.31, 0.46, 0.3]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
+    pr.manoD = [-0.28, 0.46, 0.32]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
   }
   return null;
 }
@@ -1112,7 +1112,7 @@ function poseWalter(t, pa) {
 function caerWalter(u) {
   if (u <= 0) return;
   const cad = AW(0.4, 0.6, -0.05), q = new THREE.Quaternion().setFromAxisAngle(EJE_A, -1.42 * u), r = walter.raiz;
-  r.position.sub(cad).applyQuaternion(q).add(cad).add(EJE_A.clone().multiplyScalar(-0.3 * Math.min(1, u * 3.5))); r.position.y -= 0.42 * u; r.quaternion.premultiply(q); r.updateMatrixWorld(true);
+  r.position.sub(cad).applyQuaternion(q).add(cad).add(EJE_A.clone().multiplyScalar(-0.3 * Math.min(1, u * 3.5))); r.position.y -= 0.5 * u; r.quaternion.premultiply(q); r.updateMatrixWorld(true);
 }
 // ================= RENDER =================
 const manoPos = (per, i) => { per.raiz.updateMatrixWorld(true); return per.brazos[i].mano.getWorldPosition(new THREE.Vector3()); };
@@ -1140,7 +1140,7 @@ function renderAt(tIn) {
   { const tc = pa === "P2c" ? T.crac : pa === "Q3c" ? T.crac2 : null; if (tc !== null) { const u = sg(t, tc + 0.16, tc + 0.7); if (u > 0 && u < 1) yW = -0.022 * Math.exp(-u * 4) * Math.sin(u * 20); } }
   autoW.position.set(CARW.x, yW, CARW.z); autoW.rotation.set(0, CARW.giro, rzW); autoW.updateMatrixWorld(true);
   uw.patentes.forEach((o) => (o.visible = true));
-  pilotoI(!["P1", "P1o", "Q1", "Q1o", "Q1t", "Q2"].includes(pa) || (pa === "P1" && (en(t, T.push + 0.42, T.push + 0.5) || en(t, T.push + 0.58, T.push + 0.62))));   // el falso contacto: amaga a prender y se apaga
+  pilotoI(!["P1", "P1o", "Q1", "Q1o", "Q1t", "Q2"].includes(pa) || (pa === "P1" && (en(t, T.push + 0.42, T.push + 0.5) || en(t, T.push + 0.58, T.push + 0.62))), t < T.q4);   // el falso contacto: amaga a prender y se apaga
   // el vidrio: abajo salvo en P2d / P2o y sus gemelas; los de la puerta y el lateral de adelante no se dibujan (los reemplaza VID)
   const cerrado = ["P2d", "P2o", "Q3d", "Q3o"].includes(pa); VID.visible = cerrado; uw.puerta.children[1].visible = false; VIDRIO_W.forEach((v, i) => (v.visible = i > 0));
   // los limpiaparabrisas: en P2a barren como locos, a destiempo; en Q3a parejos

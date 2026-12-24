@@ -24,7 +24,7 @@ function renderAt(tIn) {
   { const tc = pa === "P2c" ? T.crac : pa === "Q3c" ? T.crac2 : null; if (tc !== null) { const u = sg(t, tc + 0.16, tc + 0.7); if (u > 0 && u < 1) yW = -0.022 * Math.exp(-u * 4) * Math.sin(u * 20); } }
   autoW.position.set(CARW.x, yW, CARW.z); autoW.rotation.set(0, CARW.giro, rzW); autoW.updateMatrixWorld(true);
   uw.patentes.forEach((o) => (o.visible = true));
-  pilotoI(!["P1", "P1o", "Q1", "Q1o", "Q1t", "Q2"].includes(pa) || (pa === "P1" && (en(t, T.push + 0.42, T.push + 0.5) || en(t, T.push + 0.58, T.push + 0.62))));   // el falso contacto: amaga a prender y se apaga
+  pilotoI(!["P1", "P1o", "Q1", "Q1o", "Q1t", "Q2"].includes(pa) || (pa === "P1" && (en(t, T.push + 0.42, T.push + 0.5) || en(t, T.push + 0.58, T.push + 0.62))), t < T.q4);   // el falso contacto: amaga a prender y se apaga
   // el vidrio: abajo salvo en P2d / P2o y sus gemelas; los de la puerta y el lateral de adelante no se dibujan (los reemplaza VID)
   const cerrado = ["P2d", "P2o", "Q3d", "Q3o"].includes(pa); VID.visible = cerrado; uw.puerta.children[1].visible = false; VIDRIO_W.forEach((v, i) => (v.visible = i > 0));
   // los limpiaparabrisas: en P2a barren como locos, a destiempo; en Q3a parejos

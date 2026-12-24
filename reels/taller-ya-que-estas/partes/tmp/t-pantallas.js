@@ -63,7 +63,7 @@ function dibujarChat(estado, p = -1, u = 1) {
   x.fillStyle = "#5d6b80"; x.font = F(800, 46); x.fillText("Agregado:", 58, 300);
   x.fillStyle = "#0b1220"; x.font = F(900, 66); x.fillText("Luz de atrás", 56, 376); x.fillStyle = "#1f3254"; x.font = F(800, 50); x.fillText("15 min", 58, 456); x.textAlign = "right"; x.fillStyle = "#0b1220"; x.font = F(900, 66); x.fillText("$ 400", w - 56, 454); x.textAlign = "left";
   x.fillStyle = "#d9d7c9"; x.fillRect(56, 514, w - 112, 5); x.fillStyle = "#5d6b80"; x.font = F(800, 50); x.fillText("Total:", 58, 576); x.fillStyle = "#0b1220"; x.font = F(900, 116); x.fillText("$ 7.700", 52, 676);
-  if (estado < 2) { x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 22, BTN_CONF - 70, w - 44, 140, 70); x.fillStyle = "#0b1220"; x.font = F(900, 74); x.textAlign = "center"; x.fillText("Confirmar", w / 2, BTN_CONF + 3); x.textAlign = "left"; pulso(x, w - 92, BTN_CONF, p, 1.5); }
+  if (estado < 2) { x.fillStyle = estado ? "#3fa60a" : "#5ce611"; rr(x, 22, BTN_CONF - 70, w - 44, 140, 70); x.fillStyle = "#0b1220"; x.font = F(900, 74); x.textAlign = "center"; x.fillText("Confirmar", w / 2, BTN_CONF + 3); x.textAlign = "left"; pulso(x, w - 62, BTN_CONF, p, 1.1); }
   else { const s = 0.88 + 0.12 * bk(u); x.save(); x.translate(w / 2, 890); x.scale(s, s); x.translate(-w / 2, -890); x.fillStyle = "#5ce611"; rr(x, 22, 782, w - 44, 220, 40); x.fillStyle = "#0b1220"; x.font = F(900, 78); x.fillText("Confirmado", 50, 856); x.font = F(800, 60); x.fillText("9:02", 52, 944); tick(x, w - 86, 940, 38); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w - 86, 940, 38, 0, 7); x.fill(); tilde(x, w - 85, 942, 38, "#5ce611", 10); x.restore(); }
   pantCelT.needsUpdate = true;
 }

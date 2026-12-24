@@ -67,7 +67,7 @@ function poseOscar(t, pa) {
   }
   if (pa === "C") {
     const pr = parado(OSC_C, t, CAM_C, AC(CAM_C), 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.7, ancho: 1.06 } }, 1.4);
-    pr.manoD = [-0.31, 0.46, 0.3]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
+    pr.manoD = [-0.28, 0.46, 0.32]; pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.o24, "o24", 0.6]); return pr;
   }
   return null;
 }
@@ -143,5 +143,5 @@ function poseWalter(t, pa) {
 function caerWalter(u) {
   if (u <= 0) return;
   const cad = AW(0.4, 0.6, -0.05), q = new THREE.Quaternion().setFromAxisAngle(EJE_A, -1.42 * u), r = walter.raiz;
-  r.position.sub(cad).applyQuaternion(q).add(cad).add(EJE_A.clone().multiplyScalar(-0.3 * Math.min(1, u * 3.5))); r.position.y -= 0.42 * u; r.quaternion.premultiply(q); r.updateMatrixWorld(true);
+  r.position.sub(cad).applyQuaternion(q).add(cad).add(EJE_A.clone().multiplyScalar(-0.3 * Math.min(1, u * 3.5))); r.position.y -= 0.5 * u; r.quaternion.premultiply(q); r.updateMatrixWorld(true);
 }
