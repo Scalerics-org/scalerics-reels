@@ -1321,7 +1321,7 @@ function globos(t, pa) {
   const habla = (k, per, t0, { sobre = 100, dual = false, minY = 372, dx = 0, hasta = 99, g = null } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [g ?? GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
   const tac = (t0, pos, k = 1, vida = 9) => TAC.real.forEach((a, i) => { const u = t - t0 - a; if (u < -0.01 || u > vida) return; const [x, y, r] = pos[i]; ponerSprite(TACS[i], x, y, k * (0.6 + 0.4 * bk(cl((u + 0.02) / 0.13)) + 0.16 * Math.exp(-u * 11)), r, 60 + i); });
   const MP1 = lerp(512, 330, eio(sg(t, T.sube + 0.01, T.sube + 0.16)));   // cuando se va el cartel del rubro, la burbuja sube
-  if (pa === "P1") { GL.w1.userData.fase(cuantos(T.w1, TAC.w1)); habla("w1", walter, T.w1, { minY: MP1, sobre: 60, dx: -110 }); }
+  if (pa === "P1") { GL.w1.userData.fase(cuantos(T.w1, TAC.w1)); habla("w1", walter, T.w1, { minY: MP1, sobre: 60, dx: -10 }); }
   if (pa === "P1o") { GL.o2.userData.fase(cuantos(T.o2, TAC.o2)); habla("o2", oscar, T.o2, { minY: 250 }); }
   if (pa === "P1w") { GL.w3.userData.fase(cuantos(T.w3, TAC.w3)); habla("w3", walter, T.w3, { minY: 250 }); }
   if (pa === "P2o") { if (t < T.o5 - 0.04) { GL.w4.userData.fase(cuantos(T.w4, TAC.w4)); if (t >= T.w4 - 0.02) { ponerGlobo(GL.w4, 60, 330, ent(T.w4 - 0.02), null, 1); GL.w4.position.x -= 90 * halfK(); } } else habla("o5", oscar, T.o5, { minY: 230 }); }
@@ -1336,7 +1336,7 @@ function globos(t, pa) {
   if (pa === "Q1") { tac(T.tac2, [[205, 1540, 0.06], [540, 1510, -0.04], [875, 1540, 0.05]], 0.58, t < T.g12 ? 9 : 0); habla("w8", walter, T.w8b, { minY: 372, hasta: T.g12 - 0.04 }); habla("g12", graciela, T.g12, { minY: 372 }); }
   if (pa === "Q1c" && t < T.q1d) tac(T.tac3, [[330, 760, 0.08], [600, 700, -0.05], [330, 760, 0.06]], 0.62, 0.36);
   if (pa === "Q2") rot("q2", T.q2 + 0.42, 1600);
-  if (pa === "Q3") { GL.w1.userData.fase(cuantos(T.w1b, TAC.w1)); habla("w1", walter, T.w1b, { minY: 372, sobre: 60, dx: -120, hasta: T.play - 0.02 }); if (t < T.w13 - 0.06) tac(T.tac4, [[205, 440, 0.06], [540, 400, -0.04], [875, 440, 0.05]], 0.58); habla("w13", walter, T.w13, { minY: 372, sobre: 60, dx: -60 }); }
+  if (pa === "Q3") { GL.w1.userData.fase(cuantos(T.w1b, TAC.w1)); habla("w1", walter, T.w1b, { minY: 372, sobre: 60, dx: -10, hasta: T.play - 0.02 }); if (t < T.w13 - 0.06) tac(T.tac4, [[205, 440, 0.06], [540, 400, -0.04], [875, 440, 0.05]], 0.58); habla("w13", walter, T.w13, { minY: 372, sobre: 60, dx: -60 }); }
   if (pa === "Q3t") habla("o14", oscar, T.o14, { dual: true, minY: 250, hasta: T.q3w });
   if (pa === "Q3w") habla("w10", walter, T.w10b, { minY: 250 });
   if (pa === "Q4") habla("m15", maxi, T.m15, { minY: 250 });
