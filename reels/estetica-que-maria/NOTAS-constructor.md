@@ -57,7 +57,7 @@ Sobre el mp4: -13,98 LUFS, pico -3,3 dBTP. Voz-resto mínimo 16,6 LU (mediana 26
 - check: 0 errores.
 
 ## Portada
-`LIMPIO=1 VER=cam:0.36,1.62,5.6,0.36,0.7,0,45 SINAUDIO=1 node gen.mjs && ./snap.sh 1.38 portada` → portada-src/fondo-limpio.png (con LIMPIO las tres miran hacia la cámara); después
+`LIMPIO=1 VER=cam:0.43,1.62,5.6,0.43,0.7,0,47 SINAUDIO=1 node gen.mjs && ./snap.sh 1.38 portada` → portada-src/fondo-limpio.png (con LIMPIO las tres miran hacia la cámara); después
 `SINAUDIO=1 node gen.mjs` y, desde la raíz, `flock /tmp/hyperframes.lock node herramientas/portada.mjs estetica-que-maria` (pide el mp4 final).
 
 ## Render de revisión (15 fps)
@@ -70,3 +70,20 @@ y dos burbujas "¡Yo!" pegadas. Se corrigió y se volvió a renderizar.
 - En el plano base el tercio de abajo es alfombra y mesita. · En Q2m Mario se ve de perfil, con un solo ojo.
 - Q1 (celular) dura 4,75 s con cuatro estados. · Cierre 3,38 s, 0,4 sobre los 3 pedidos.
 - Q4r: el pincel que levanta Vale casi no se ve, lo tapa el marco de la puerta.
+
+## Corrección r1 (tres revisiones + decisiones del coordinador). Los tiempos y medidas de arriba son los de la primera versión
+**53,5 s** · parte 1 0-24,42 · cartel 24,42-26,55 · parte 2 26,55-50,13 · cierre 50,13-53,5 (3,37) · **parte 2 + cierre 26,95 s = 50,4 %.**
+P1I 5.68 · P2 7.44 · P2L 11.13 · P3 13.08 · P4 16.73 · ROT2 17.15 · P5 18.47 · P5I 22.01 · P5R 23.82 · Q1 26.55 · Q1C 28.22 · FALTA 29.88 · APELLIDO 30.98 · CONF 32.02 · Q2 33.8 · MLADOS 34.66 · Q2M 35.7 · Q2I 37.32 · Q3 40.42 · Q3B 41.86 · Q4 43.38 · Q4L 44.24 · Q4B 46.01 · Q4I 47.56 · Q4R 49.01 · C 50.13.
+- **La letra:** la cola de la "o" va pegada al costado derecho y llega al renglón con el mismo pie que las otras "a": en el inserto se lee "Maria". En P5i entra la palabra entera, el verde recorre la vuelta
+  y la cola queda apagada (la misma tinta, tapada al 74 % recién al terminar el recorrido): se lee "Mario".
+- **Voces:** María Noel sin bajar (`MN` 1,0) · l9 = "Acá dice" de la b + "María." de la a · c25 de la toma a · j2 de la b · n18 nueva: "A las tres, ocupado. A las cuatro, entonces." (toma h) · fundido de entrada
+  de 8 ms en todas · narrador sin la muestra en cero. STT: 147 s (3 tomas nuevas).
+- **Agenda:** a las 15:00 la fila de las 18:00 dice "Depilación de piernas · 45 min"; a las 19:10 la tablet ya dice "Depilación y mascarilla · 1 h 15" y Lorena baja la vista a esa fila antes de respirar.
+- **Se van:** las dos de frente, de brazos cruzados y con mala cara, se dan vuelta y salen; "Se fueron 2 sin atenderse" y la cifra sigue sobre P5 (~2,1 s), en un rojo más claro.
+- **P2:** María del Carmen y Vale cruzan por delante; María Noel separada y de cara a cámara. · **P5r** 0,6 s, sin Vale. · **Q2** parte en dos: el plano base y Mario solo, de cerca, mirando a los lados.
+- **Cierre:** cámara más alta, el grupo entero por encima de Lorena, tarjeta en un renglón, "scalerics.com" a 84 px.
+- **Defectos:** ojos en blanco de María José (el parpadeo daba NaN) · nadie parpadea hablando · dinteles sin titilar · puerta abierta en Q4l · mascarilla sin restos verdes en las orejas ni cachetes · nuca con ondas ·
+  manos de los "¡Yo!" a la altura del pecho · Mario y Lorena separados en el banco · boca de Mario sin barra.
+- **Tiempos:** "Falta el apellido" 1,1 s · confirmación 1,78 · rótulo de la tablet ~1,3 · "ya te tengo." +0,26 · recuadro de MARÍA cuando se dice.
+- **Mezcla:** voz-resto mínimo 16,1 LU · sin voz, máximo -31,4.
+- **Sin hacer:** vista 2 de B1 (gomita verde de Lorena) y B3 (punta de la melena al girar) · B4, giros rápidos · el recuadro de abajo de Q3 sigue con alfombra · cierre 3,37 s (la voz dura 3,2).

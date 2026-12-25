@@ -210,9 +210,9 @@ export const ELENCO = {
     labiosPegados: true, labios: 0x9a4540, mejillas: 0xb8644e, aros: MARCA.cr, panza: 1.0, nariz: 0.048, alto: 0.98 },
   mariaCarmen: { nombre: "María del Carmen", mejillasBajas: true, piel: PIEL.media, pelo: 0xd6d3cd, peinado: "rodete", rodeteAtras: 0.42, cejasColor: 0xa39d95, cejaFina: true, pestanas: 0x3a3432,
     lentes: MARCA.navy2, lentesFinos: true, sinPatillas: true, cuelloFino: true, ondas: true, camisa: 0x91505c, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.05, pantalon: 0x6d6a60, zapatos: 0x3b2a20,
-    labiosPegados: true, labios: 0xb5555a, mejillas: 0xe39282, aros: MARCA.cr, panza: 1.1, nariz: 0.05, alto: 0.94 },
+    labiosPegados: true, labios: 0xb5555a, mejillas: 0xe39283, aros: MARCA.cr, panza: 1.1, nariz: 0.05, alto: 0.94 },
   mario: { nombre: "Mario", mejillasBajas: true, piel: PIEL.trigueña, pelo: 0x8a7f74, peinado: "costados", cejasColor: 0x5e5148, cejaGruesa: true, lentes: MARCA.navy2, sinPatillas: true,
-    camisa: 0xe9e2cc, mangas: "cortas", cuello: 0xe9e2cc, cuelloBotones: true, pantalon: 0x7a6a50, zapatos: 0x3b2a20,
+    labios: 0x9a5a45, labiosPegados: true, camisa: 0xe9e2cc, mangas: "cortas", cuello: 0xe9e2cc, cuelloBotones: true, pantalon: 0x7a6a50, zapatos: 0x3b2a20,
     panza: 1.12, nariz: 0.066, mejillas: 0xd08470, alto: 1.02 },
 };
 
@@ -685,6 +685,7 @@ export function crearPersonaje(cfg) {
       const o1 = mat(new THREE.Color(c.pelo).multiplyScalar(0.9).getHex(), 0.75), onda = (az, el, sx, sy, sz, rz, m = M.pelo, k = 1.03) => { const o = mesh(G.esfera, m, 0, 0, 0, sx, sy, sz); sobre(o, az, el, k); o.rotation.z += rz; cabeza.add(o); };
       for (let i = -4; i <= 4; i++) onda(i * 0.24, 0.84 - Math.abs(i) * 0.045, 0.062, 0.045, 0.05, i * -0.25 + 0.5, i % 2 ? o1 : M.pelo);
       for (let i = -3; i <= 3; i++) onda(i * 0.34 + 0.1, 1.1 - Math.abs(i) * 0.04, 0.075, 0.05, 0.045, i * -0.2 + 0.4, i % 2 ? M.pelo : o1);
+      for (let f = 0; f < 4; f++) for (let i = 0; i < 9; i++) { const a = 1.62 + (i + (f % 2) * 0.5) * 0.36; if (a < 4.75) onda(a, 0.78 - f * 0.3, 0.075, 0.058, 0.045, (i % 2 ? 0.3 : -0.3), (i + f) % 2 ? M.pelo : o1, 1.02); }   // la nuca
       for (const s of [-1, 1]) { onda(s * 1.25, 0.5, 0.06, 0.055, 0.05, s * 0.3); onda(s * 1.45, 0.22, 0.055, 0.06, 0.045, 0, o1); onda(s * 1.3, 0.02, 0.028, 0.05, 0.03, s * 0.2); }
     }
     cabeza.add(mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 20), mat(MARCA.g, 0.45), 0, CC + R * 0.9, -R * 0.36).rotateX(-0.9));

@@ -54,7 +54,7 @@
       const nA = qa(".linea.a .l").length, nAB = qa(".linea.a .l, .linea.b .l").length;
       letras.forEach((l, i) => {
         // "Una agenda online" entra con el narrador, "más tarde…" cuando dice "más"
-        const t0 = i < nAB ? i * 0.035 : 1.12 + (i - nAB) * 0.03;
+        const t0 = i < nAB ? i * 0.026 - 0.12 : 1.12 + (i - nAB) * 0.03;
         tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: 0.32, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; k < 7; k++) {
           const s = k % 2 ? 1 : -1;

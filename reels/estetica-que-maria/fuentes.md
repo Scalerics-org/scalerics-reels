@@ -20,8 +20,8 @@ En pantalla y en la voz **no hay estadísticas**: es un caso inventado. Consulta
 
 ## La cuenta
 - Se van María José (limpieza facial, 1.800) y María Noel (depilación, 1.400): **$ 3.200**. María del Carmen y Mario se quedan.
-- Un solo gabinete y una camilla: a las 15:00 entra una persona. 15:00 + 1 h = 16:00 · 16:00 + 45 min = 16:45 · 17:00 + 1 h = 18:00 · 18:00 + 1 h 30 = 19:30.
-  A las 19:20 María del Carmen está terminando: por eso sale con la mascarilla.
+- Un solo gabinete y una camilla: a las 15:00 entra una persona. 15:00 + 1 h = 16:00 · 16:00 + 45 min = 16:45 · 17:00 + 1 h = 18:00 · 18:00 + 45 min = 18:45; con la mascarilla que agrega, 1 h 15 = 19:15.
+  A las 19:10 María del Carmen está terminando: por eso sale con la mascarilla.
 - 11-1-2027 es lunes y 13-1-2027 es miércoles (calculado). En pantalla: "Miércoles 13".
 
 ## Lo que hace el producto (y lo que no se promete)
@@ -30,6 +30,7 @@ En pantalla y en la voz **no hay estadísticas**: es un caso inventado. Consulta
 - **La confirmación por WhatsApp se puede mandar:** la documentación de Meta define las plantillas de utilidad como respuesta a una acción del usuario y
   trae de ejemplo una confirmación de reserva (`reservation_confirmation`, de un restaurante).
   https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates/utility-templates.md
+- **"¿Agregás algo?":** la persona suma un tratamiento a una reserva que ya hizo, si después hay lugar (acá es el último turno), y la agenda de la dueña cambia sola.
 - "Falta el apellido" es una validación simple del campo: pide dos palabras. El sistema no adivina quién es quién.
 - No se promete que nunca se encime un turno, que nadie falte ni que se venda más. "Se fueron: 0" es de ese miércoles.
 - Los turnos que llegan por teléfono los carga Lorena en la misma agenda (no se muestra; sirve para contestar comentarios).

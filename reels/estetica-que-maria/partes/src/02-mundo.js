@@ -22,7 +22,7 @@ let RELOJ, CARTG;
   // el banco: tabla de madera clara, patas navy
   SET.add(caja(2.44, 0.07, 0.46, MADERA, 0.73, YB - 0.035, ZB - 0.03, 0.025)); for (const x of [-0.38, 0.73, 1.84]) SET.add(caja(0.07, YB - 0.06, 0.38, M.navy3, x, (YB - 0.06) / 2, ZB - 0.03, 0.012));
   // el gabinete (marco navy, adentro la camilla y la lámpara)
-  for (const x of [G0 - 0.04, G1 + 0.04]) SET.add(caja(0.1, HG + 0.08, 0.2, M.navy3, x, (HG + 0.08) / 2, ZP - 0.03, 0.012)); SET.add(caja(G1 - G0 + 0.18, 0.1, 0.2, M.navy3, XG, HG + 0.05, ZP - 0.03, 0.012));
+  for (const x of [G0 - 0.03, G1 + 0.03]) SET.add(caja(0.1, HG + 0.02, 0.2, M.navy3, x, (HG + 0.02) / 2, ZP - 0.03, 0.012)); SET.add(caja(G1 - G0 + 0.2, 0.13, 0.24, M.navy3, XG, HG + 0.045, ZP - 0.03, 0.012));
   const gab = mat(0xe4eadb, 0.9), ga = (w, h, x, y, z, ry) => { const p = mesh(new THREE.PlaneGeometry(w, h), gab, x, y, z); p.rotation.y = ry; p.castShadow = false; SET.add(p); };
   ga(4.0, 3, XG, 1.5, ZP - 2.6, 0); ga(2.5, 3, XG - 1.5, 1.5, ZP - 1.35, Math.PI / 2); ga(2.5, 3, XG + 1.5, 1.5, ZP - 1.35, -Math.PI / 2);
   { const pg = mesh(new THREE.PlaneGeometry(4, 2.6), PISO, XG, 0.002, ZP - 1.35); pg.rotation.x = -Math.PI / 2; SET.add(pg); }
@@ -38,7 +38,7 @@ let RELOJ, CARTG;
     x.fillStyle = "#4b8f3a"; for (const [X, Y, R] of [[250, 520, 95], [330, 470, 105], [400, 540, 85]]) { x.beginPath(); x.arc(X, Y, R, 0, 7); x.fill(); } x.fillStyle = "#6b4a30"; x.fillRect(315, 590, 26, 170);
     x.fillStyle = "#b9b4a8"; x.fillRect(0, h * 0.74, w, h * 0.09); x.fillStyle = "#6a6f78"; x.fillRect(0, h * 0.83, w, h * 0.17); });
   { const p = mesh(new THREE.PlaneGeometry(5, 3.6), new THREE.MeshBasicMaterial({ map: calleT }), XS, 1.45, ZP - 2.6); p.castShadow = false; SET.add(p); const v = mesh(new THREE.PlaneGeometry(4, 2.5), mat(0xc9c4b6, 0.95), XS, -0.02, ZP - 1.35); v.rotation.x = -Math.PI / 2; SET.add(v); }
-  for (const x of [S0 - 0.04, S1 + 0.04]) SET.add(caja(0.1, HS + 0.08, 0.2, M.navy3, x, (HS + 0.08) / 2, ZP - 0.03, 0.012)); SET.add(caja(S1 - S0 + 0.18, 0.1, 0.2, M.navy3, XS, HS + 0.05, ZP - 0.03, 0.012));
+  for (const x of [S0 - 0.03, S1 + 0.03]) SET.add(caja(0.1, HS + 0.02, 0.2, M.navy3, x, (HS + 0.02) / 2, ZP - 0.03, 0.012)); SET.add(caja(S1 - S0 + 0.2, 0.13, 0.24, M.navy3, XS, HS + 0.045, ZP - 0.03, 0.012));
   // "Lorena Estética" en la pared, arriba de la puerta de la calle; el reloj al lado de la puerta del gabinete; la planta y la mesita
   const planta = (X, Z, e = 1) => { const g = new THREE.Group(); g.position.set(X, 0, Z); g.scale.setScalar(e); SET.add(g); g.add(mesh(new THREE.CylinderGeometry(0.19, 0.145, 0.38, 24), M.navy3, 0, 0.19, 0)); g.add(mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.02, 24), mat(0x5a4632, 0.9), 0, 0.375, 0)); semilla = 3; for (let i = 0; i < 13; i++) { const a = i * 2.4, h = 0.5 + az() * 0.45, r = 0.03 + az() * 0.08; const o = mesh(new THREE.ConeGeometry(0.052, h, 6), i % 3 ? mat(0x4b8f3a, 0.8) : mat(0x6fae52, 0.8), Math.cos(a) * r, 0.38 + h / 2, Math.sin(a) * r); o.scale.z = 0.35; o.rotation.set(Math.sin(a) * 0.22, a, -Math.cos(a) * 0.22); g.add(o); } };
   planta(2.45, -0.18, 1.1); planta(XG - 1.1, -0.25, 0.95);
@@ -61,7 +61,7 @@ fusionar(SET); fusionar(MESITA);
 RELOJ = crearReloj(0.2); RELOJ.position.set(-1.38, 1.98, ZP + 0.05); scene.add(RELOJ);
 // las hojas: la del gabinete (bisagra a la izquierda, abre para adentro) y la de vidrio (bisagra a la derecha, abre para afuera) con la campanita
 HOJA.position.set(XG - 0.5, 0, ZP - 0.05); scene.add(HOJA);
-{ HOJA.add(caja(1.0, 2.08, 0.05, M.cr2, 0.5, 1.05, 0, 0.012)); for (const y of [1.52, 0.56]) HOJA.add(caja(0.72, 0.78, 0.012, M.cr, 0.5, y, 0.026, 0.006)); HOJA.add(caja(0.56, 0.23, 0.02, M.cr, 0.5, 1.6, 0.04, 0.01)); HOJA.add(plano(0.52, 0.2, CARTG, 0.5, 1.6, 0.0515)); HOJA.add(caja(0.13, 0.03, 0.04, M.acero, 0.86, 1.02, 0.05, 0.012)); sombras(HOJA); }
+{ HOJA.add(caja(0.98, 2.06, 0.05, M.cr2, 0.5, 1.035, 0, 0.012)); for (const y of [1.52, 0.56]) HOJA.add(caja(0.72, 0.78, 0.012, M.cr, 0.5, y, 0.026, 0.006)); HOJA.add(caja(0.56, 0.23, 0.02, M.cr, 0.5, 1.6, 0.04, 0.01)); HOJA.add(plano(0.52, 0.2, CARTG, 0.5, 1.6, 0.0515)); HOJA.add(caja(0.13, 0.03, 0.04, M.acero, 0.86, 1.02, 0.05, 0.012)); sombras(HOJA); }
 VIDRIO.position.set(XS + 0.58, 0, ZP - 0.03); scene.add(VIDRIO);
 {
   for (const [w, h, x, y] of [[1.16, 0.09, -0.58, 2.24], [1.16, 0.14, -0.58, 0.08], [0.08, 2.26, -0.04, 1.14], [0.08, 2.26, -1.12, 1.14]]) VIDRIO.add(caja(w, h, 0.05, M.navy3, x, y, 0, 0.01));

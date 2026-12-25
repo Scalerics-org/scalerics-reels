@@ -9,12 +9,12 @@ const LETRA = {
   M: { a: 1.75, t: [[[0.05, -0.02], [0.18, 0.9], [0.3, 1.78], [0.52, 1.2], [0.78, 0.55], [1.04, 1.2], [1.3, 1.82], [1.4, 0.9], [1.5, 0.0], [1.6, -0.03]]] },
   C: { a: 1.25, t: [[[1.05, 1.5], [0.8, 1.76], [0.42, 1.62], [0.16, 1.1], [0.14, 0.5], [0.42, 0.06], [0.82, 0.04], [1.14, 0.28]]] },
   // la "a": la panza abierta arriba, el palito recto pegado a la derecha, de arriba hasta el renglón, y el pie
-  a: { a: 1.08, t: [[[0.74, 0.86], [0.5, 0.99], [0.2, 0.8], [0.08, 0.42], [0.22, 0.06], [0.48, 0.1], [0.7, 0.44], [0.8, 0.96]], [[0.81, 1.02], [0.8, 0.7], [0.79, 0.35], [0.84, 0.04], [1.02, 0.08]]] },
+  a: { a: 1.08, t: [[[0.76, 0.84], [0.54, 0.98], [0.24, 0.84], [0.07, 0.45], [0.18, 0.08], [0.44, 0.04], [0.68, 0.32], [0.8, 0.8], [0.81, 0.97]], [[0.81, 1.0], [0.8, 0.7], [0.79, 0.35], [0.84, 0.05], [1.02, 0.08]]] },
   r: { a: 0.8, t: [[[0.1, 0.96], [0.15, 0.5], [0.16, 0.0]], [[0.16, 0.52], [0.3, 0.86], [0.52, 0.98], [0.72, 0.88]]] },
   i: { a: 0.46, t: [[[0.16, 0.94], [0.16, 0.5], [0.2, 0.06], [0.38, 0.05]], [[0.17, 1.4], [0.2, 1.36]]] },
   l: { a: 0.5, t: [[[0.16, 1.9], [0.15, 1.0], [0.18, 0.08], [0.38, 0.05]]] },
   // la "o" mal cerrada: una vuelta entera, redonda, que se cierra arriba; la birome sigue de largo y baja pegada al costado derecho
-  o: { a: 1.12, t: [[[0.66, 0.9], [0.46, 1.0], [0.17, 0.84], [0.05, 0.48], [0.18, 0.1], [0.46, -0.01], [0.74, 0.14], [0.84, 0.5], [0.74, 0.84], [0.5, 1.0], [0.4, 0.98]], [[0.5, 1.0], [0.78, 1.01], [0.98, 0.8], [1.02, 0.54], [1.06, 0.31], [1.2, 0.25]]] },
+  o: { a: 1.1, t: [[[0.62, 0.93], [0.42, 0.98], [0.16, 0.8], [0.06, 0.45], [0.17, 0.1], [0.42, 0.0], [0.67, 0.12], [0.79, 0.46], [0.74, 0.8], [0.56, 0.97], [0.46, 0.97]], [[0.5, 0.98], [0.68, 1.0], [0.82, 0.93], [0.84, 0.6], [0.83, 0.3], [0.87, 0.05], [1.05, 0.07]]] },
 };
 const suave = (P, n = 14) => { const c = new THREE.CatmullRomCurve3(P.map(([a, b]) => new THREE.Vector3(a, b, 0)), false, "centripetal"); return c.getPoints((P.length - 1) * n).map((v) => [v.x, v.y]); };
 // escribe una palabra: (X, Y) = arranque en el renglón, e = x-altura en px. Devuelve la posición de cada letra
@@ -46,4 +46,5 @@ function dibujarCuaderno(x) {
   OJO.a = [p[1][0] + 0.5 * REN.e, REN.y0 + REN.d - 0.5 * REN.e]; OJO.o = [p[4][0] + 0.53 * REN.e, REN.y0 + REN.d - 0.5 * REN.e]; OJO.ox = p[4][0]; OJO.oy = REN.y0 + REN.d;
 }
 // el trazo verde que recorre la "o" (los mismos puntos de la tinta): u = cuánto se recorrió
-function repasarO(x, u) { const P = suave(LETRA.o.t[0].slice(0, -1)), n = Math.round((P.length - 1) * u); if (n < 1) return; x.lineCap = x.lineJoin = "round"; for (const [c, l] of [["#0b1220", 30], ["#5ce611", 19]]) { x.strokeStyle = c; x.lineWidth = l; x.beginPath(); for (let i = 0; i <= n; i++) { const [a, b] = P[i]; x[i ? "lineTo" : "moveTo"](OJO.ox + (a + b * 0.1) * REN.e, OJO.oy - b * REN.e); } x.stroke(); } }
+function repasarO(x, u) { const P = suave(LETRA.o.t[0].slice(0, -1)), n = Math.round((P.length - 1) * u); if (n < 1) return; x.lineCap = x.lineJoin = "round"; if (u >= 0.97) { x.strokeStyle = "rgba(243,241,230,0.74)"; x.lineWidth = 19; const Q = suave(LETRA.o.t[1]); x.beginPath(); Q.forEach(([a, b], i) => x[i ? "lineTo" : "moveTo"](OJO.ox + (a + b * 0.1) * REN.e, OJO.oy - b * REN.e)); x.stroke(); }   // la cola que se le escapó, apagada
+  for (const [c, l] of [["#0b1220", 28], ["#5ce611", 18]]) { x.strokeStyle = c; x.lineWidth = l; x.beginPath(); for (let i = 0; i <= n; i++) { const [a, b] = P[i]; x[i ? "lineTo" : "moveTo"](OJO.ox + (a + b * 0.1) * REN.e, OJO.oy - b * REN.e); } x.stroke(); } }

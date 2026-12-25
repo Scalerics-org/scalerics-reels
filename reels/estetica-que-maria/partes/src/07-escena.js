@@ -13,15 +13,15 @@ G1("c13a", ["Divina."], 118); G1("c13", ["Pero yo venía", "[a depilarme.]"], 94
 G1("m15a", ["Perdón."], 100); G1("m15b", ["Yo tenía", "a las tres."], 96); G1("m15", ["[Mario.]"], 150);
 G1("l16", ["Era [una o.]"], 120);
 G1("la", ["a"], 130); G1("lo", ["[o]"], 170);
-G1("n18a", ["Las tres", "ya está."], 100); G1("n18", ["Las cuatro, entonces."], 72);
+G1("n18a", ["A las tres,", "ocupado."], 96); G1("n18", ["A las cuatro, entonces."], 68);
 G1("l19", ["[¿Mario?]"], 118); G1("m20", ["Con [o.]"], 130); G1("l21a", ["Con [o.]"], 110); G1("l21", ["Limpieza facial, una hora."], 64);
 G1("l22", ["¿María [Noel?]"], 100); G1("l23", ["¿María [José?]"], 100);
 G1("l24", ["¿Y la", "[depilación?]"], 104);
 G1("c25a", ["También."], 118); G1("c25", ["La mascarilla", "[la agregué yo.]"], 92);
 const ROT_ = {
-  plata1: crearRotulo([["Se fueron 2", null, 104]], 90), plata: crearRotulo([["Se fueron 2", null, 104], ["$ 3.200", ROJO, 170]], 90),
-  q1: crearRotulo([["Reserva sola", VERDE, 92], ["y le llega la confirmación", null, 58]], 70),
-  q2: crearRotulo([["Quién, para qué", null, 62], ["y cuánto dura", VERDE, 62]], 34),
+  plata1: crearRotulo([["Se fueron 2 sin atenderse", null, 66]], 70), plata: crearRotulo([["Se fueron 2 sin atenderse", null, 66], ["$ 3.200", "#f08476", 178]], 70),
+  q1: crearRotulo([["Reserva sola", VERDE, 92], ["y le llega por WhatsApp", null, 60]], 70),
+  q2: crearRotulo([["Quién, para qué", null, 88], ["y cuánto dura", VERDE, 88]], 60),
   q3: crearRotulo([["Una María por vez", VERDE, 96]], 84),
   q4: crearRotulo([["Se fueron: 0", VERDE, 128]], 90),
 };
@@ -61,17 +61,19 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 let planoActual = "P1";
 const CAM_0 = [0.38, 1.66, 6.5, 0.38, 1.4, 0, 44.5];          // el plano base: cuadro 0, Q2 y Q3
 const uno = (i, d = 2.75, dy = 0) => [XB[i] - 0.18, 1.42 + dy, d, XB[i], 1.4 + dy, 0.2, 36];
-const CAM_2 = [0.22, 1.55, 5.0, 0.32, 1.32, 0, 45];
+const CAM_2 = [0.3, 1.5, 4.8, 0.42, 1.26, 0, 46];
 const CAM_2L = [0.5, 1.5, 4.3, 0.76, 1.32, 1.0, 49];
 const CAM_3 = [XG + 0.1, 1.36, 2.7, XG + 0.08, 1.27, ZP, 42];           // la puerta del gabinete (P3 y Q4)
-const CAM_4 = [XS - 0.1, 1.5, 3.3, XS - 0.05, 1.2, ZP, 46];
-const CAM_5 = [1.12, 1.2, 3.2, 1.16, 1.1, -0.1, 43];
-const CAM_5R = [0.78, 1.25, 3.95, 0.8, 1.08, -0.1, 45];
+const CAM_4 = [XS - 0.06, 1.42, 3.05, XS - 0.0, 1.14, ZP, 48];
+const CAM_5 = [1.16, 1.2, 3.3, 1.18, 1.1, -0.1, 47];
+const CAM_5R = [1.16, 1.18, 3.1, 1.18, 1.06, -0.1, 47];
 const CAM_LIV = [LX0 - 0.12, 1.3, 2.75, LX0 + 0.02, 1.24, -0.2, 44];
-const CAM_2M = [-0.12, 1.5, 3.75, -0.09, 1.3, 0.8, 45];
+const CAM_2M = [-0.06, 1.5, 3.75, -0.04, 1.28, 0.8, 47];
 const CAM_4L = [LOR_4.x + 0.02, 1.45, 3.15, LOR_4.x + 0.02, 1.4, 0.6, 40];
-const CAM_4R = [XG + 0.44, 1.42, 3.75, XG + 0.46, 1.2, -0.4, 41];
-const CAM_C = [0.68, 1.95, 4.9, 0.68, 1.0, 1.6, 53];
+const CAM_4R = [XG + 0.44, 1.42, 3.75, XG + 0.5, 1.2, -0.4, 41];
+const CAM_C = [0.68, 2.35, 4.6, 0.68, 1.03, 2.0, 50];
+const CAM_2B = [0.95, 1.28, 3.75, 1.08, 1.06, -0.1, 43];       // Mario solo en el banco vacío
+const CAM_3Q = [0.28, 1.5, 4.8, 0.32, 1.2, 0, 45];
 const fijo = (T0, C, T1, k = 0.05) => [[T0, ...C], [T1, ...push(C, k)]];
 const PLANOS = [
   // ---- parte 1 ----
@@ -90,11 +92,12 @@ const PLANOS = [
   // ---- parte 2 ----
   ["Q1", T.q1, fijo(T.q1, CAM_LIV, T.q1c, 0.08)],
   ["Q1c", T.q1c, "pantalla"],
-  ["Q2", T.q2, fijo(T.q2, CAM_0, T.m20, 0.0)],
-  ["Q2m", r2_(T.m20 - 0.06), fijo(T.m20, CAM_2M, T.q2i, 0.05)],
+  ["Q2", T.q2, fijo(T.q2, CAM_0, T.mlados, 0.09)],
+  ["Q2b", T.mlados, fijo(T.mlados, CAM_2B, T.q2m, 0.05)],
+  ["Q2m", T.q2m, fijo(T.q2m, CAM_2M, T.q2i, 0.05)],
   ["Q2i", T.q2i, "pantalla"],
-  ["Q3", T.q3, fijo(T.q3, CAM_0, T.q3b, 0.0)],
-  ["Q3b", T.q3b, fijo(T.q3b, CAM_0, T.q4, 0.0)],
+  ["Q3", T.q3, fijo(T.q3, CAM_3Q, T.q3b, 0.03)],
+  ["Q3b", T.q3b, fijo(T.q3b, CAM_3Q, T.q4, 0.03)],
   ["Q4", T.q4, fijo(T.q4, CAM_3, T.q4l, 0.05)],
   ["Q4l", T.q4l, fijo(T.q4l, CAM_4L, T.q4b, 0.08)],
   ["Q4b", T.q4b, fijo(T.q4b, CAM_3, T.q4i, 0.05)],

@@ -19,28 +19,28 @@ function renderAt(tIn) {
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
   const parte2 = t >= P2, pl = planoEn(t), pa = pl[0]; planoActual = pa;
   const inserto = typeof pl[2] === "string", hoja = pl[2] === "cuaderno", pantalla = pl[2] === "pantalla", liv = pa === "Q1";
-  for (const o of [SET, MESITA, HOJA, VIDRIO, CAMPANA]) o.visible = !liv && !inserto; RELOJ.visible = false; MOSTR.visible = pa === "C"; LIV.visible = liv; HOJAG.visible = hoja; MESITA.visible = ["P1", "Q2", "Q3", "Q3b"].includes(pa);
+  for (const o of [SET, MESITA, HOJA, VIDRIO, CAMPANA]) o.visible = !liv && !inserto; RELOJ.visible = false; MOSTR.visible = pa === "C"; LIV.visible = liv; HOJAG.visible = hoja; MESITA.visible = ["P1", "Q2"].includes(pa);
   scene.background.setHex(0xece9dc);
   // ---- cámara ----
   if (!inserto) ponerCam(catmull(pl[2], t), t, ["P1", "Q2", "Q3", "Q3b"].includes(pa));
   if (hoja) {
     if (pa === "P1i") { const u = eio(sg(t, T.p1i, T.p2)); camHoja([700, 830, 1560], [715, 850, 1450], u, 1); }
-    else { const u = eio(sg(t, T.p5i + 0.12, T.p5i + 0.62)); camHoja([700, 850, 1430], [1116, 880, 650], u, 1 - u); }
+    else { const u = eio(sg(t, T.p5i + 0.12, T.p5i + 0.62)); camHoja([700, 850, 1430], [935, 990, 850], u, 1 - u); }
   }
-  cuadernoU(pa === "P5i" ? eio(sg(t, T.l16 + 0.18, T.l16 + 0.72)) : 0);
+  cuadernoU(pa === "P5i" ? eio(sg(t, T.l16 + 0.04, T.l16 + 0.55)) : 0);
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
   camera.updateMatrixWorld(true);
   luces(hoja ? CX0 : liv ? LX0 : pa === "P4" ? XS : ["P3", "Q4", "Q4b", "Q4r", "Q4l"].includes(pa) ? XG : 0.7, liv || false);
   const [h, mi] = HORA[pa] || [15, 0]; RELOJ.userData.poner(h, mi, 0);
   // ---- las puertas ----
-  HOJA.rotation.y = -2.0 * (pa === "P3" ? eio(sg(t, T.abre, T.abre + 0.36)) : pa === "Q4" ? eio(sg(t, T.abre2, T.abre2 + 0.36)) : ["Q4b", "Q4r"].includes(pa) ? 1 : 0);
-  VIDRIO.rotation.y = pa === "P4" ? -1.35 * eio(sg(t, T.p4 - 0.1, T.p4 + 0.3)) * (1 - eio(sg(t, T.p4 + 1.02, T.p4 + 1.38))) : 0;
-  { const u = t - T.p4 - 0.1, v = t - T.p4 - 1.3; CAMPANA.rotation.z = pa === "P4" ? (u > 0 ? 0.42 * Math.exp(-u * 1.6) * Math.sin(u * 17) : 0) + (v > 0 ? 0.35 * Math.exp(-v * 2) * Math.sin(v * 17) : 0) : 0; }
+  HOJA.rotation.y = -2.0 * (pa === "P3" ? eio(sg(t, T.abre, T.abre + 0.36)) : pa === "Q4" ? eio(sg(t, T.abre2, T.abre2 + 0.36)) : ["Q4b", "Q4r", "Q4l"].includes(pa) ? 1 : 0);
+  VIDRIO.rotation.y = pa === "P4" ? -1.35 * eio(sg(t, T.p4 + 0.42, T.p4 + 0.74)) : 0;
+  { const u = t - T.p4 - 0.5, v = -1; CAMPANA.rotation.z = pa === "P4" ? (u > 0 ? 0.42 * Math.exp(-u * 1.6) * Math.sin(u * 17) : 0) + (v > 0 ? 0.35 * Math.exp(-v * 2) * Math.sin(v * 17) : 0) : 0; }
   // ---- personajes ----
   for (const p of TODOS) { p.raiz.visible = false; for (const b of p.brazos) b.mano.visible = true; }
   for (const o of [...Object.values(PALMAS), ...Object.values(DEDO), CUADERNO, REVISTA, TABLET, BOL, PINCEL, CELM]) o.visible = false;
-  const conMasc = ["P3", "Q4", "Q4b", "Q4r"].includes(pa); MASCARA.visible = TOALLA.visible = conMasc; for (const o of LENTES_C) o.userData.no = conMasc;
+  const conMasc = ["P3", "Q4", "Q4b", "Q4r"].includes(pa); MASCARA.visible = TOALLA.visible = conMasc; for (const o of CACHETES) o.visible = !conMasc; dibujarAgendaTab(pa.startsWith("Q4") || pa === "C");
   const cam = camera.position.toArray(), PR = new Map(), aCam = (per, i) => camera.position.clone().sub(manoPos(per, i));
   if (!inserto) {
     for (const [per, f] of POSES) { const pr = f(t, pa, cam); if (!pr) continue; PR.set(per, pr); per.raiz.visible = true; per.poner(pr); }
@@ -66,12 +66,13 @@ function renderAt(tIn) {
     if (t < T.nombre) dibujarHoras(pu(sg(t, T.toca - 0.04, T.toca + 0.36)), t >= T.toca + 0.05, lerp(1.0, 1.04, eio(sg(t, T.toca, T.nombre))));
     else if (t < T.conf) {
       const n1 = 5, n = t < T.apellido ? Math.min(n1, 1 + Math.floor((t - T.nombre) / 0.06)) : Math.min(NOMBRE.length, n1 + Math.floor((t - T.apellido) / 0.03));
-      const falta = t >= T.falta && t < T.apellido + 0.06 ? eo(sg(t, T.falta, T.falta + 0.12)) : 0, ok = n === NOMBRE.length; dibujarNombre(n, falta, ok, eo(sg(t, T.apellido + 0.42, T.apellido + 0.58)), pu(sg(t, T.reserva - 0.04, T.reserva + 0.3)));
+      const falta = t >= T.falta && t < T.apellido + 0.06 ? eo(sg(t, T.falta, T.falta + 0.12)) : 0, ok = n === NOMBRE.length; dibujarNombre(n, falta, ok, eo(sg(t, T.apellido + 0.42, T.apellido + 0.58)), pu(sg(t, T.reserva - 0.04, T.reserva + 0.3)), pu(sg(t, T.apellido + 0.42, T.apellido + 0.72)));
     } else dibujarConfirma(bk(sg(t, T.conf, T.conf + 0.2)), 0);
   } else if (pa === "Q2i") dibujarDia([0, 1, 2, 3].map((i) => sg(t, T.q2i - 0.12 + (i ? 0.45 + i * 0.14 : 0), T.q2i + 0.06 + (i ? 0.45 + i * 0.14 : 0))));
   else if (pa === "Q4i") dibujarAgrega(sg(t, T.q4i + 0.42, T.q4i + 0.62), pu(sg(t, T.q4i + 0.36, T.q4i + 0.76)));
   camera.updateMatrixWorld(true);
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
+  if (conMasc) for (const o of CACHETES) o.visible = false;
   if (conMasc) for (const o of LENTES_C) o.visible = false; else LENTES_C[2 * 0 + LENTES_C.length - 1].visible = true;
   // ---- globos y rótulos ----
   for (const k in GL) GL[k].visible = false; for (const k in ROT_) ROT_[k].visible = false;
@@ -94,19 +95,20 @@ function globos(t, pa) {
   if (pa === "P2") { const a = T.n10 + CORTE.n10, b = T.n10 + CORTE.n10b; habla("n10a", noel, T.n10, { hasta: a }); habla("n10b", noel, a, { hasta: b, sin: true }); habla("n10", noel, b, { hasta: T.j11 - 0.04, sin: true }); habla("j11", jose, T.j11); }
   if (pa === "P2l") { const c = T.l12 + CORTE.l12; habla("l12a", lorena, T.l12, { hasta: c, minY: 250 }); habla("l12", lorena, c, { sin: true, minY: 250 }); }
   if (pa === "P3") { const c = T.c13 + CORTE.c13; habla("c13a", carmen, T.c13, { hasta: c - 0.25, minY: 330 }); habla("c13", carmen, c, { minY: 330 }); }
-  if (pa === "P4") { if (t < T.rot2) rot("plata1", T.rot, 1500); else { ponerGlobo(ROT_.plata, 540, 1520, 0.9 + 0.1 * bk(sg(t, T.rot2, T.rot2 + 0.16)), null, 3); } }
+  if (pa === "P4") { if (t < T.rot2) rot("plata1", T.rot, 1530); else { ponerGlobo(ROT_.plata, 540, 1530, 0.9 + 0.1 * bk(sg(t, T.rot2, T.rot2 + 0.16)), null, 3); } }
+  if (pa === "P5" && t < T.m15 + 0.34) ponerGlobo(ROT_.plata, 540, 1530, 1, null, 3);
   if (pa === "P5") { const a = T.m15 + CORTE.m15a, b = T.m15 + CORTE.m15; habla("m15a", mario, T.m15, { hasta: a - 0.08 }); habla("m15b", mario, a, { hasta: b - 0.14 }); habla("m15", mario, b); }
-  if (pa === "P5i") { const z = eio(sg(t, T.p5i + 0.12, T.p5i + 0.62)); if (z > 0.98) { const A = enPantalla(puntoHoja(OJO.a[0], OJO.a[1] - 78)), B = enPantalla(puntoHoja(OJO.o[0], OJO.o[1] - 84)); const k = T.l16 + 0.5; if (t > T.p5i + 0.64) ponerGlobo(GL.la, A[0], A[1] - 260, ent(T.p5i + 0.64), [A[0], A[1]], 2); if (t > k) ponerGlobo(GL.lo, B[0] - 20, B[1] - 300, ent(k), [B[0], B[1]], 3); } off("l16", T.l16, 540, 1430); }
+  if (pa === "P5i") { const z = eio(sg(t, T.p5i + 0.12, T.p5i + 0.62)); if (z > 0.98) { const A = enPantalla(puntoHoja(OJO.a[0], OJO.a[1] - 78)), B = enPantalla(puntoHoja(OJO.o[0], OJO.o[1] - 84)); const k = T.l16 + 0.46; if (t > T.p5i + 0.64) ponerGlobo(GL.la, A[0], A[1] - 260, ent(T.p5i + 0.64), [A[0], A[1]], 2); if (t > k) ponerGlobo(GL.lo, B[0] - 20, B[1] - 300, ent(k), [B[0], B[1]], 3); } off("l16", T.l16, 540, 1430); }
   if (pa === "Q1") habla("n18a", noel, T.n18, { minY: 330 });
-  if (pa === "Q1c") { off("n18", T.n18 + CORTE.n18, 540, 1620, T.nombre); if (t >= T.conf) rot("q1", T.conf + 0.2, 1480); }
-  if (pa === "Q2") habla("l19", lorena, T.l19, { sobre: 70, hasta: T.mpara, minY: 330 });
+  if (pa === "Q1c") { off("n18", T.n18 + CORTE.n18, 540, 1620, T.nombre + 0.42); if (t >= T.conf) rot("q1", T.conf + 0.12, 1480); }
+  if (pa === "Q2") habla("l19", lorena, T.l19, { sobre: 70, minY: 330 });
   if (pa === "Q2m") { habla("m20", mario, T.m20, { minY: 330, hasta: T.l21 - 0.04 }); habla("l21a", lorena, T.l21, { minY: 330 }); }
-  if (pa === "Q2i") { const f = T.l21 + LEN.l21 + 0.12; off("l21", T.l21 + CORTE.l21, 540, 1640, f); if (t >= f) rot("q2", f, 1640); }
+  if (pa === "Q2i") { const f = T.l21 + LEN.l21 - 0.3; off("l21", T.l21 + CORTE.l21, 540, 1500, f); if (t >= f) rot("q2", f, 1510); }
   if (pa === "Q3") { habla("l22", lorena, T.l22, { sobre: 70, minY: 330 }); rot("q3", T.l22 + LEN.l22 + 0.2, 1560); } if (pa === "Q3b") { habla("l23", lorena, T.l23, { sobre: 70, minY: 330 }); rot("q3", -1, 1560); }
   if (pa === "Q4l") habla("l24", lorena, T.l24, { minY: 300 });
   if (pa === "Q4b") { const c = T.c25 + CORTE.c25; habla("c25a", carmen, T.c25, { hasta: c - 0.06, minY: 330 }); habla("c25", carmen, c, { minY: 330 }); }
   if (pa === "Q4i") off("c25", -1, 540, 1530, T.c25 + LEN.c25 + 0.05);
-  if (pa === "Q4r") rot("q4", T.q4r + 0.24, 1470);
+  if (pa === "Q4r") rot("q4", T.q4r + 0.5, 1560);
 }
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
