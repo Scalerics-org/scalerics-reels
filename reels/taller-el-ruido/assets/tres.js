@@ -959,8 +959,8 @@ const E_ESCUCHA = { ojos: { abiertos: 0.95, feliz: 0 }, cejas: { alto: 0.1, ang:
 // el golpe de la mano en cada tac: 1 en el golpe y cae
 const golpe = (t, t0, lista) => { let k = 0; for (const a of lista) { const u = t - t0 - a; if (u > -0.1 && u < 0.24) k = Math.max(k, u < 0 ? eio(1 + u / 0.1) : 1 - eio(u / 0.24)); } return k; };
 // Walter con el termo ABAJO DEL BRAZO IZQUIERDO (el que da a la cámara): el codo lo aprieta contra el costado y la mano lo sostiene de abajo
-const T_BRAZO = { p: [0.335, 0.2, 0.09], r: [0.34, 0, -0.16], k: 1.36 };
-const BRAZO_T = (pr) => { pr.manoI = [0.4, -0.02, 0.2]; pr.codoI = [1, -0.35, -0.5]; };
+const T_BRAZO = { p: [0.31, 0.2, 0.17], r: [0.2, 0, -0.1], k: 1.36 };
+const BRAZO_T = (pr) => { pr.manoI = [0.4, -0.06, 0.17]; pr.codoI = [1, -0.35, -0.6]; };
 function termoEn(per, { p, r, k }) { per.raiz.updateMatrixWorld(true); TERMO.visible = true; TERMO.scale.setScalar(k); TERMO.position.copy(per.cuerpo.localToWorld(V3(...p))); TERMO.quaternion.copy(per.cuerpo.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...r))); TERMO.userData.asa.visible = true; }
 const P0 = ["P1", "P1w", "P4b", "P4c", "P4d", "Q3"];   // los planos con el encuadre del cuadro 0
 const enCab = (lado, t, y = SIL.y) => { const pr = BASE(CX + lado * SIL.m, SIL.z, 0, t); pr.sentado = 1; pr.y = y; pr.inclina = 0; return pr; };
@@ -1037,7 +1037,7 @@ function poseMaxi(t, pa) {
 function poseWalter(t, pa) {
   if (P0.includes(pa) || pa === "P1w") {
     const congelado = ["P4c", "P4d"].includes(pa) || pa === "P4b", tt = congelado ? 0 : t, cam = CAM_0, a = pa === "Q3" ? OSC_Q3 : { x: -0.5, z: -0.6 };
-    const pr = parado(WAL_1, tt, cam, a, 0.62, W2(a, 1.3), congelado ? E_TRIUNFO : E_SERIO, 1.3, 0.26); BRAZO_T(pr);
+    const pr = parado({ x: WAL_1.x - 0.07, z: WAL_1.z }, tt, cam, a, 0.8, W2(a, 1.3), congelado ? E_TRIUNFO : E_SERIO, 1.3, 0.26); BRAZO_T(pr);
     const t0 = pa === "P1" ? T.w1 : pa === "P1w" ? T.w3 : pa === "Q3" ? T.w1b : -9, L = pa === "P1w" ? TAC.w3 : TAC.w1, g = golpe(t, t0, L);
     if (pa === "Q3") { const v = eio(sg(t, T.w13 - 0.3, T.w13 - 0.02)); if (v > 0) cara(pr, { ojos: { abiertos: 1, feliz: 0.2 * v }, cejas: { alto: 0.8 * v, ang: 0 }, boca: { sonrisa: 0.75 * v, ancho: 1.05 } }); if (en(t, T.play, T.w13 - 0.05)) cara(pr, { ojos: { abiertos: 1 }, cejas: { alto: 0.5, ang: 0.05 }, boca: { sonrisa: 0, ancho: 0.85 } }); pr.manoD = lerpV([-0.3, 0.42, 0.36], [-0.4, 0.5, 0.34], v); }
     else pr.manoD = congelado ? [-0.4, 0.56, 0.3] : [-0.3, 0.42, 0.36];
@@ -1061,12 +1061,12 @@ function poseWalter(t, pa) {
   }
   if (pa === "P4") {
     // baja apurado con el termo: lo trae en la mano y se lo calza abajo del brazo en el mismo gesto
-    const u = eio(sg(t, T.p4, T.p4 + 0.5)), pr = parado({ x: lerp(1.9, 1.28, u), z: lerp(-0.75, 0.1, u) }, t, CAM_4, { x: -0.4, z: 0.3 }, 0.55, V3(-0.4, 1.35, 0.3), E_TRIUNFO); pr.paso = 1 - sg(t, T.p4 + 0.3, T.p4 + 0.5); BRAZO_T(pr);
+    const u = eio(sg(t, T.p4, T.p4 + 0.5)), pr = parado({ x: lerp(1.9, 1.22, u), z: lerp(-0.75, 0.1, u) }, t, CAM_4, { x: -0.4, z: 0.3 }, 0.72, V3(-0.4, 1.35, 0.3), E_TRIUNFO); pr.paso = 1 - sg(t, T.p4 + 0.3, T.p4 + 0.5); BRAZO_T(pr);
     const v = eio(sg(t, T.w9 + CORTE.w9 - 0.15, T.w9 + CORTE.w9 + 0.1)); pr.manoD = lerpV([-0.3, 0.1, 0.2], [-0.38, 0.72, 0.26], v); pr.codoD = [-1, -0.7, 0]; SPK(pr, [T.w9, "w9", 0.9]); return pr;
   }
   if (pa === "P4e") {
     // le palmea el capó: dos veces, tierno
-    const pr = parado(WAL_4E, t, CAM_4E2, AC(CAM_4E2), 0, VC(CAM_4E2), { ojos: { abiertos: 0.85, feliz: 0.3 }, cejas: { alto: 0.35, ang: 0.4 }, boca: { sonrisa: 0.35, ancho: 0.98 } }); pr.giro = -0.62; const mx = mirarA(pr, V3(0.2, 0.95, -0.5), 0.45); pr.cabeza = mx.cabeza; pr.cabeza.ladea = 0.1; pr.ojos = { ...pr.ojos, ...mx.ojos }; BRAZO_T(pr);
+    const pr = parado(WAL_4E, t, CAM_4E2, AC(CAM_4E2), 0, VC(CAM_4E2), { ojos: { abiertos: 0.85, feliz: 0.3 }, cejas: { alto: 0.35, ang: 0.4 }, boca: { sonrisa: 0.35, ancho: 0.98 } }); pr.giro = -0.42; const mx = mirarA(pr, V3(0.2, 0.95, -0.5), 0.45); pr.cabeza = mx.cabeza; pr.cabeza.ladea = 0.1; pr.ojos = { ...pr.ojos, ...mx.ojos }; BRAZO_T(pr);
     const h = palmadas(t, T.w10 + 0.1); pr.manoD = aCuerpoDe(walter, pr, PAT_AUTO.clone().add(V3(0, 0.02 + 0.1 * h, 0))); pr.codoD = [-1, -0.2, 0.1]; SPK(pr, [T.w10, "w10", 0.75]); return pr;
   }
   if (pa === "Q3t") {
@@ -1136,7 +1136,7 @@ function ponerSprite(m, cx, cy, s, rot = 0, orden = 60) { m.visible = s > 0.02; 
 const GUIAS = [crearGuia()];
 // ================= CÁMARAS =================
 let planoActual = "P1";
-const CAM_0 = [0.22, 1.62, 3.95, 0.12, 1.45, -0.2, 44];          // el cuadro 0 (P1, P4b-d, Q3)
+const CAM_0 = [0.26, 1.62, 3.95, 0.17, 1.45, -0.2, 45];          // el cuadro 0 (P1, P4b-d, Q3)
 const CAM_1O = [0.15, 1.5, 2.15, -0.66, 1.5, -0.3, 41];
 const CAM_1W = [0.2, 1.5, 3.5, 0.5, 1.4, 0.5, 44];
 const CAM_2 = [CX, 1.42, 3.75, CX, 1.47, 0, 47];               // la cabina, de frente

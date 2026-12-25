@@ -44,7 +44,7 @@ function ponerSprite(m, cx, cy, s, rot = 0, orden = 60) { m.visible = s > 0.02; 
 const GUIAS = [crearGuia()];
 // ================= CÁMARAS =================
 let planoActual = "P1";
-const CAM_0 = [0.22, 1.62, 3.95, 0.12, 1.45, -0.2, 44];          // el cuadro 0 (P1, P4b-d, Q3)
+const CAM_0 = [0.26, 1.62, 3.95, 0.17, 1.45, -0.2, 45];          // el cuadro 0 (P1, P4b-d, Q3)
 const CAM_1O = [0.15, 1.5, 2.15, -0.66, 1.5, -0.3, 41];
 const CAM_1W = [0.2, 1.5, 3.5, 0.5, 1.4, 0.5, 44];
 const CAM_2 = [CX, 1.42, 3.75, CX, 1.47, 0, 47];               // la cabina, de frente
