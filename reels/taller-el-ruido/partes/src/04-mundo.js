@@ -11,7 +11,7 @@ for (const x of [-0.42, 0, 0.42]) autoW.userData.capot.add(caja(0.06, 0.025, 0.8
 { const v = new THREE.MeshStandardMaterial({ color: 0x9db4d6, roughness: 0.2, transparent: true, opacity: 0.22, depthWrite: false }); autoW.userData.para.material = v; autoS.userData.para.material = v; }
 for (const a of [autoW, autoS]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.5), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: lienzo(128, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.filter = "blur(12px)"; x.fillStyle = "rgba(20,24,34,0.8)"; x.fillRect(24, 26, w - 48, h - 52); }) })); s.rotation.x = -Math.PI / 2; s.position.y = 0.012; s.renderOrder = 2; a.add(s); a.userData.sombra = s; }
 // dónde está el auto de Walter en cada lugar: x, z, giro (la trompa hacia +z cuando giro = 0)
-const CARW = { x: 0.62, z: -1.75, giro: -0.2 };
+const CARW = { x: -0.06, z: -1.95, giro: -0.1 };
 const LA = autoW.userData.L, WAU = autoW.userData.W;
 // AW(a, y, b): en el marco del auto en el taller; a metros hacia el lado del conductor, b hacia la trompa
 const AWc = (c, a, y, b) => V3(c.x + a * Math.cos(c.giro) + b * Math.sin(c.giro), y, c.z - a * Math.sin(c.giro) + b * Math.cos(c.giro));
@@ -100,7 +100,8 @@ let VOLANTE; const CAB_AT = {};
   // las butacas de adelante y el asiento de atrás, verde apagado
   for (const sx of [-1, 1]) { CAB.add(caja(0.56, 0.16, 0.56, VERDE_B, sx * 0.54, 0.4, 0.0, 0.06)); const r = caja(0.56, 0.86, 0.16, VERDE_B, sx * 0.54, 0.86, -0.36, 0.07); r.rotation.x = -0.1; CAB.add(r); const r2 = caja(0.4, 0.66, 0.02, VERDE_O, sx * 0.54, 0.86, -0.275, 0.03); r2.rotation.x = -0.1; CAB.add(r2); }
   CAB.add(caja(1.9, 0.18, 0.5, VERDE_B, 0, 0.42, -1.2, 0.06)); CAB.add(caja(1.9, 0.7, 0.16, VERDE_B, 0, 0.82, -1.52, 0.07));
-  // tablero, volante, consola
+  // tablero, volante, consola (tapa las piernas de Maxi)
+  CAB.add(caja(0.34, 0.62, 1.0, INT2, 0, 0.42, -0.1, 0.06)); CAB.add(caja(0.2, 0.05, 0.3, M.navy, 0, 0.74, 0.1, 0.02)); CAB.add(caja(0.05, 0.05, 0.14, M.g, 0, 0.78, 0.22, 0.02));
   CAB.add(caja(2 * A, 0.3, 0.34, M.navy3, 0, 0.62, 0.86, 0.08)); CAB.add(caja(2 * A - 0.1, 0.05, 0.3, INT2, 0, 0.785, 0.84, 0.02)); CAB.add(caja(0.42, 0.13, 0.2, M.navy, 0.54, 0.83, 0.82, 0.05));
   VOLANTE = new THREE.Group(); VOLANTE.position.set(0.54, 0.9, 0.5); VOLANTE.rotation.x = -0.42; CAB.add(VOLANTE);
   VOLANTE.add(mesh(new THREE.TorusGeometry(0.2, 0.024, 12, 36), M.navy, 0, 0, 0)); VOLANTE.add(caja(0.36, 0.05, 0.03, M.navy, 0, 0, 0, 0.012)); VOLANTE.add(caja(0.05, 0.19, 0.03, M.navy, 0, -0.09, 0, 0.012)); VOLANTE.add(mesh(new THREE.SphereGeometry(0.05, 16, 12).scale(1, 1, 0.5), M.navy3, 0, 0, 0));
@@ -122,11 +123,12 @@ const PUERTA_A = new THREE.Group(); let CINTO;
   ASI.add(caja(2.2, 0.26, 0.72, VERDE_B, -0.42, YS - 0.13, 0.0, 0.07));                                       // la banqueta
   for (const x of [-0.98, -0.42, 0.14]) ASI.add(caja(0.02, 0.008, 0.62, VERDE_O, x, YS + 0.001, 0.0, 0.003));   // costuras
   { const r = caja(2.2, 0.82, 0.18, VERDE_B, -0.42, YS + 0.4, -0.42, 0.08); r.rotation.x = -0.14; ASI.add(r); for (const x of [-0.98, -0.42, 0.14]) { const c = caja(0.02, 0.66, 0.012, VERDE_O, x, YS + 0.42, -0.328, 0.004); c.rotation.x = -0.14; ASI.add(c); } }
+  ASI.add(caja(2.3, 0.3, 0.12, VERDE_O, -0.4, YS + 0.02, -0.42, 0.02));   // sin luz entre el asiento y el respaldo
   for (const x of [-0.7, 0.2]) ASI.add(caja(0.34, 0.2, 0.14, VERDE_B, x, YS + 0.94, -0.52, 0.06));              // apoyacabezas
   ASI.add(caja(2.6, 0.05, 1.6, INT2, -0.3, 0.05, 0.5, 0.01)); ASI.add(caja(2.2, 0.2, 0.1, VERDE_O, -0.42, 0.24, 0.32, 0.03));
   // la puerta, a la derecha: tapizado navy con apoyabrazos, manija verde y parlante
   PUERTA_A.position.set(XP, 0, 0); ASI.add(PUERTA_A);
-  PUERTA_A.add(caja(0.12, 0.98, 1.7, M.navy3, 0.06, 0.52, 0.2, 0.03)); PUERTA_A.add(caja(0.03, 0.34, 1.2, INT, -0.008, 0.62, 0.2, 0.03));
+  PUERTA_A.add(caja(0.12, 0.98, 1.7, M.navy2, 0.06, 0.52, 0.2, 0.03)); PUERTA_A.add(caja(0.03, 0.36, 1.3, mat(0x6f86ad, 0.85), -0.008, 0.62, 0.2, 0.03));
   PUERTA_A.add(caja(0.07, 0.07, 0.5, M.navy, -0.02, 0.84, 0.28, 0.025)); PUERTA_A.add(caja(0.03, 0.05, 0.17, M.g, -0.022, 0.93, 0.12, 0.012));
   { const p = mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.02, 28), M.navy, -0.012, 0.3, 0.55); p.rotation.z = Math.PI / 2; PUERTA_A.add(p); }
   for (const z of [-0.62, 1.0]) ASI.add(caja(0.1, 0.9, 0.12, INT2, XP + 0.06, 1.42, z, 0.03));
@@ -169,7 +171,7 @@ function enEsquina(u) {
   return { x: EX + x0 - R - (s - L1 - L2), z: z0 + R, giro: -Math.PI / 2 };
 }
 // ---- el termo que rueda por el asiento (t0 = primer golpe). Devuelve x del centro en el set y el ángulo de giro sobre su eje ----
-const X_TOPE = XP - 0.022 - RTER, X_INI = -0.3;
+const X_TOPE = XP - 0.022 - RTER, X_INI = -0.16;
 function rueda(t, t0) {
   const [, b, c] = TAC.real, r1 = 0.2, r2 = 0.1; let x;
   const salto = (u, r) => X_TOPE - r * 4 * u * (1 - u);   // entre golpe y golpe rebota una distancia r y vuelve

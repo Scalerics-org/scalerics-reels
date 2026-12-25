@@ -23,7 +23,7 @@ const cabTab = (x, a, b) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, 960, 128
 // una orden con su video. modo: "quieta" (▶), "suena" (pausa y onda), p = el toque
 function ordenConVideo(x, { n, auto, hace, mini, dur, linea, sonido }, modo, tt, p) {
   cabTab(x, `Orden ${n}`, auto);
-  txt(x, "Lo hace:", 48, 318, 800, 58, "#4a586e"); txt(x, hace, 48, 400, 900, hace.length > 16 ? 66 : 92);
+  txt(x, "Lo hace:", 48, 318, 800, 58, "#4a586e"); txt(x, hace, 48, 400, 900, hace.length > 16 ? 60 : 92);
   ponerMini(x, mini, 40, 470, 880, 560); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(40, 470, 880, 560, 36); x.stroke();
   if (modo === "suena") { x.fillStyle = "rgba(11,18,32,0.62)"; rr(x, 70, 850, 820, 150, 30); onda(x, 240, 925, 620, 110, tt, "#5ce611"); boton(x, 154, 925, 52, "pausa"); }
   else boton(x, 480, 740, 104, "play");
@@ -109,8 +109,8 @@ const papT = lienzo(1000, 1400, () => {});
 function dibujarPapel(n) {
   const k = `pp|${n}`; if (yaDib(papT, k)) return; const { x } = papT.userData;
   x.fillStyle = "#f6f4ea"; x.fillRect(0, 0, 1000, 1400); x.fillStyle = "#16243d"; x.fillRect(0, 110, 1000, 150); txt(x, "Orden de trabajo", 50, 188, 900, 92, "#efeee5");
-  txt(x, "SBC 4127 · Walter", 50, 340, 800, 70); x.fillStyle = "#b9c6d8"; for (let i = 0; i < 6; i++) x.fillRect(50, 560 + i * 170, 900, 6);
-  x.fillStyle = "#1f3a78"; x.textAlign = "left"; x.textBaseline = "alphabetic"; x.font = CAV(230); x.fillText("Hace", 70, 552); const ps = [[70, 726], [390, 748], [690, 722]]; for (let i = 0; i < n; i++) { x.save(); x.translate(ps[i][0], ps[i][1] + 10); x.rotate([-0.03, 0.03, -0.05][i]); x.font = CAV(252); x.fillText("TAC", 0, 0); x.restore(); }
+  txt(x, "SBC 4127 · Walter", 50, 340, 800, 70); x.fillStyle = "#b9c6d8"; for (let i = 0; i < 4; i++) x.fillRect(50, 580 + i * 250, 900, 6);
+  x.fillStyle = "#1f3a78"; x.textAlign = "left"; x.textBaseline = "alphabetic"; x.font = CAV(236); x.fillText("Hace", 60, 560); const ps = [[500, 556], [110, 806], [530, 812]]; for (let i = 0; i < n; i++) { x.save(); x.translate(ps[i][0], ps[i][1] + 10); x.rotate([-0.03, 0.03, -0.05][i]); x.font = CAV(246); x.fillText("TAC", 0, 0); x.restore(); }
   papT.needsUpdate = true;
 }
 const BIROME = new THREE.Group(); PAPEL.add(BIROME);

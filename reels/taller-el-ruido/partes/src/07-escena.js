@@ -9,7 +9,7 @@ function globoTac(l1, pal, px) {
   g.userData.fase = (m) => { if (m === n) return; n = m; const { c, x } = g.userData.tex.userData; x.fillStyle = "#efeee5"; x.fillRect(0, 0, c.width, c.height); x.save(); x.scale(2, 2); g.userData.dibujo(x, Wg, H); x.restore(); g.userData.tex.needsUpdate = true; };
   return g;
 }
-GL.w1 = globoTac("Óscar, hace", ["tac,", "tac,", "tac."], 92);
+GL.w1 = globoTac("Óscar, hace", ["tac,", "tac,", "tac."], 80);
 GL.o2 = globoTac(null, ["¿Toc,", "toc?"], 112);
 GL.w3 = globoTac("No.", ["Tac,", "tac,", "tac."], 92);
 GL.w4 = globoTac(null, ["tac,", "tac,", "tac."], 104);
@@ -27,7 +27,7 @@ GL.o16 = crearGlobo(["Suena a", "[homocinética.]"], 86);
 GL.o16b = crearGlobo(["[Al elevador.]"], 96);
 const ROT_ = {
   plata: crearRotulo([["4 veces: 4 h 30 de taller", null, 60], ["$ 7.200", ROJO, 156], ["sin cobrar", null, 72]], 66),
-  q2: crearRotulo([["Llegó antes", null, 74], ["que el auto", VERDE, 74]], 70),
+  q2: crearRotulo([["Llegó antes que el auto", VERDE, 74]], 70),
   q4: crearRotulo([["El taller ya sabe", null, 74], ["qué buscar", VERDE, 84]], 70),
   q5: crearRotulo([["1 visita · 10 minutos", VERDE, 76]], 72),
 };
@@ -42,28 +42,28 @@ function ponerSprite(m, cx, cy, s, rot = 0, orden = 60) { m.visible = s > 0.02; 
 const GUIAS = [crearGuia()];
 // ================= CÁMARAS =================
 let planoActual = "P1";
-const CAM_0 = [0.3, 1.62, 4.35, 0.12, 1.2, -0.3, 47];          // el cuadro 0 (P1, P4b-d, Q3)
+const CAM_0 = [0.22, 1.6, 3.95, 0.12, 1.3, -0.2, 44];          // el cuadro 0 (P1, P4b-d, Q3)
 const CAM_1O = [0.55, 1.5, 2.1, -0.45, 1.5, -0.6, 40];
 const CAM_1W = [0.25, 1.5, 3.3, 0.72, 1.42, 0.6, 44];
-const CAM_2 = [CX, 1.42, 3.55, CX, 1.36, 0, 47];               // la cabina, de frente
+const CAM_2 = [CX, 1.42, 3.75, CX, 1.34, 0, 47];               // la cabina, de frente
 const CAM_2OC = [CX + 0.34, 1.5, 2.0, CX + 0.55, 1.5, 0, 42];
 const CAM_2W = [CX - 0.25, 1.45, 2.25, CX - 0.52, 1.36, 0, 43];
 const CAM_3 = [0.75, 1.55, -2.35, 0.86, 1.38, -6.0, 48];
-const CAM_3B = [AX + 0.1, 1.42, 1.5, AX + 0.16, 0.62, -0.02, 46];
-const CAM_3C = [EX + 2.6, 5.4, 7.2, EX - 1.5, 0.5, -1.0, 44];
+const CAM_3B = [AX - 0.78, 1.55, 1.72, AX + 0.24, 0.7, 0.0, 48];
+const CAM_3C = [EX + 2.4, 4.6, 7.6, EX - 1.5, 1.0, -1.6, 42];
 const CAM_4 = [0.35, 1.55, 3.9, 1.15, 1.4, 0.0, 44];
-const CAM_4E2 = [0.35, 1.45, 3.2, 0.72, 1.3, 0.2, 46];
+const CAM_4E2 = [0.35, 1.45, 3.1, 0.74, 1.16, 0.2, 48];
 const CAM_4F = [0.2, 1.52, 2.0, -0.5, 1.5, -0.4, 40];
-const CAM_2O = [-0.15, 1.35, 2.35, -0.42, 1.38, 0, 38];
-const CAM_3T = [0.3, 1.5, 3.7, 0.12, 1.28, 0, 46];
-const CAM_3W = [0.95, 1.45, 3.0, 0.92, 1.3, 0.5, 44];
-const CAM_4Q = [-0.1, 1.42, 3.4, -0.35, 1.16, 0, 44];
+const CAM_2O = [-0.25, 1.5, 2.9, -0.35, 1.36, 0.3, 42];
+const CAM_3T = [0.2, 1.5, 3.7, 0.11, 1.34, 0, 48];
+const CAM_3W = [0.95, 1.45, 3.0, 0.76, 1.32, 0.5, 42];
+const CAM_4Q = [0.0, 1.45, 3.1, 0.06, 1.3, 0.2, 48];
 const CAM_4O = [0.1, 1.48, 2.1, -0.4, 1.46, -0.1, 40];
-const CAM_4E = [-1.6, 1.7, 3.0, -2.95, 1.55, -2.4, 50];
-const CAM_C = [0.1, 1.5, 3.5, -1.0, 1.15, 0, 52];
+const CAM_4E = [-1.0, 1.6, 2.4, -2.35, 1.62, -2.4, 52];
+const CAM_C = [-0.45, 1.5, 3.05, -1.0, 1.0, 0.2, 50];
 const OSC_1F = { x: -0.5, z: -0.4 }, WAL_4E = { x: 1.0, z: 0.45 }, PAT_AUTO = V3(0.62, 1.0, 0.35);
-const WAL_T = { x: 0.62, z: 0.55 }, OSC_T = { x: -0.42, z: 0.25 }, MAX_T = { x: 0.02, z: -0.55 }, TERMO_T = V3(0.95, 0.85, 0.75);
-const MAX_4 = { x: 0.12, z: -0.35 }, CAR_4 = { x: -0.42, z: 0.55, g: 0.1 }, OSC_E = { x: -1.35, z: -1.7 }, OSC_C = { x: -0.95, z: 0.5 }, CAR_C = { x: -0.1, z: 0.35, g: 0.05 };
+const WAL_T = { x: 0.66, z: 0.6 }, OSC_T = { x: -0.46, z: 0.45 }, MAX_T = { x: 0.12, z: 0.1 }, TERMO_T = V3(1.0, 0.8, 0.8);
+const CAR_2O = { x: -0.66, z: 0.95, g: 0.18 }, OSC_2 = { x: -0.12, z: 0.3 }, MAX_4 = { x: 0.34, z: 0.35 }, CAR_4 = { x: -0.24, z: 0.95, g: 0.1 }, OSC_E = { x: -1.55, z: -1.75 }, OSC_C = { x: -0.95, z: 0.5 }, CAR_C = { x: -0.28, z: 0.05, g: 0.0 };
 const fijo = (T0, C, T1, k = 0.05) => [[T0, ...C], [T1, ...push(C, k)]];
 const PLANOS = [
   // ---- parte 1 ----
@@ -75,7 +75,7 @@ const PLANOS = [
   ["P2o", T.p2o, fijo(T.p2o, CAM_2OC, T.p2w, 0.08)],
   ["P2w", T.p2w, fijo(T.p2w, CAM_2W, T.p3, 0.07)],
   ["P3", T.p3, fijo(T.p3, CAM_3, T.p3b)],
-  ["P3b", T.p3b, fijo(T.p3b, CAM_3B, T.p3c, 0.02)],
+  ["P3b", T.p3b, "asiento"],
   ["P3c", T.p3c, fijo(T.p3c, CAM_3C, T.p3i, 0.05)],
   ["P3i", T.p3i, "asiento"],
   ["P3w", T.p3w, fijo(T.p3w, CAM_2OC, T.p4, 0.06)],

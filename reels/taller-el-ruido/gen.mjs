@@ -166,7 +166,7 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", 0, T.sube, "Lunes, 9:00.", "", 524],
+  ["s01-chip", 0, T.sube, "Lunes, 9:00.", "", 506, 50],
   ["s01b-chip", T.sube, T.p1o, "Lunes, 9:00.", "", 200],
   ["s02-chip", T.p2, T.p2o, "La vuelta manzana.", "", 200],
   ["s03-chip", T.p4b, T.p4c, "Lunes, 10:30.", "", 200],
@@ -176,12 +176,12 @@ const CHIPS = [
   ["s07-chip", T.q2, T.q2o, "Lunes, 8:55.", "verde", 200],
   ["s08-chip", T.q3, T.q3i, "Lunes, 9:00.", "verde", 200],
 ];
-for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
+for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `${CHIP}
-    P .chip { top: ${top}px; }`,
+    P .chip { top: ${top}px; font-size: ${px}px; }`,
     html: `      <div class="chip ${cls}">${txt}</div>`,
     js: ini0 === 0 ? "" : `      tl.fromTo(q(".chip"), { scale: 0.86, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);`,
   });
@@ -297,7 +297,68 @@ const pasos = (a, b, techo = -44, cada = 0.3) => { for (let t = a, i = 0; t < b;
 const tono = (t, techo = -42) => s("sfx/k-tono.wav", t, 0, { techo, lp: 3400 });   // el tono de la llamada saliente (Kenney, CC0)
 // el ambiente del taller: la calle por el portón
 const calle = (a, b, techo = -44) => s("sfx/calle-tramo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.12, techo, lp: 2400 });
-//@@SONIDO@@
+// ---- parte 1 ----
+// el TAC del termo: siempre los mismos tres golpes, con la misma caída. chico = por el parlante de la tablet
+const tacReal = (t, techo = -31.5, o = {}) => { TAC.real.forEach((a, i) => s(`sfx/fs-tac-${i === 1 ? 2 : 1}.wav`, t + a - 0.012, 12, { techo: techo - [0, 0.8, 2.5][i], pico: -8, ...o })); };
+const rueda = (t, d, techo = -47) => s("sfx/fs-rueda.wav", t, 0, { techo, dur: d, fi: 0.05, fin: 0.08 });
+const palmada = (t0, vel = 1, techo = -38) => { for (const d of [0.16, 0.5]) s("sfx/k-bolsa-m.wav", t0 + d - 0.02, 0, { techo, vel }); };
+const motorSfx = (a, b, techo = -50) => s("sfx/motor.mp3", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.1, techo, lp: 900 });
+// en los silencios queda solo un aire muy bajo
+const aire = (a, b, techo = -56) => s("sfx/calle-tramo.wav", a, 0, { loop: true, desde: 6.0, dur: r2(b - a), fi: 0.1, fin: 0.1, techo, lp: 1300, sinHueco: true });
+calle(0, T.p1p, -48); motorSfx(0, T.p1p); motorSfx(T.p1p, T.p2, -56);
+s("bgm/pizzicato-lleno.wav", 0, 0, { loop: true, dur: r2(T.p2 + 0.04), fin: 0.04, techo: -39 });      // corta seca cuando se quedan callados
+voz("w1", T.w1, 0.5); whoosh(T.p1o - 0.04, -48); voz("o2", T.o2, 0.5); whoosh(T.p1w - 0.04, -48); voz("w3", T.w3, 0.5);
+whoosh(T.p1p - 0.04, -50); s("sfx/birome.wav", T.p1p + 0.02, 0, { techo: -37, dur: 0.56, fin: 0.08 });
+// P2 · la vuelta manzana, sin música
+aire(T.p2, T.p3, -53); motorSfx(T.p2, T.p3, -57); tic(T.p2 + 0.02, -46);
+voz("w4", T.w4, -1.5); voz("o5", T.o5, 0.5); whoosh(T.p2w - 0.04, -52); voz("w6", T.w6, 0.5);
+// P3 · la vereda, el termo que rueda
+s("bgm/pizzicato-lleno.wav", T.p3, 0, { desde: 3.0, dur: r2(T.p3i - T.p3 + 0.1), fi: 0.15, fin: 0.12, techo: -40 });
+calle(T.p3, T.p3c, -48); whoosh(T.p3 - 0.04, -46); voz("o7", T.o7, 0.5); s("sfx/llaves.wav", T.p3 + 0.3, 0, { techo: -46, dur: 0.4, fin: 0.12 });
+s("sfx/k-cloth_1.wav", T.p3b + 0.24, 0, { techo: -40 }); s("sfx/madera-golpe.wav", T.p3b + 0.3, 0, { techo: -42, lp: 600 });
+s("sfx/auto-pasa.wav", T.p3c - 0.05, 0, { techo: -38, dur: r2(T.p3i - T.p3c + 0.15), fi: 0.08, fin: 0.15 });
+aire(T.p3i, T.p4, -54); rueda(T.tac1 - 0.42, 0.42, -43); rueda(T.tac1 + 0.04, 0.34, -48); tacReal(T.tac1);
+voz("w8", T.w8, 0.5);
+// P4 · "¡Óscar! ¡Escuchá!" y nada
+s("bgm/pizzicato-lleno.wav", T.p4, 0, { desde: 8.0, dur: r2(T.p4b - T.p4 + 0.03), fi: 0.06, fin: 0.03, techo: -40 });    // corta seca
+whoosh(T.p4 - 0.04, -46); voz("w9", T.w9, 0.5); s("sfx/paso-0.wav", T.p4 + 0.1, 0, { techo: -42 }); s("sfx/paso-1.wav", T.p4 + 0.36, 0, { techo: -42 });
+aire(T.p4b, P1, -52); motorSfx(T.p4b, P1, -50);
+tic(T.p4c, -36); tic(T.p4d, -36); s("sfx/glitch-1.mp3", T.rot, 0, { desde: 0.2, techo: -43, dur: 0.22, fin: 0.06 });
+whoosh(T.p4e - 0.04, -52); voz("w10", T.w10, 0.5); palmada(T.w10 + 0.1, 1, -40);
+s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.5, fin: 0.2 });
+// ---- cartel ----
+s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -43 });
+s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.06 + LEN.nar + 0.45)]);
+s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -40, sinDuck: true });
+for (const d of [0.1, MAS + 0.02, MAS + 0.2]) pop(P1 + d + 0.02, -44);
+s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
+// ---- parte 2 ----
+// Q1 · el mismo TAC, y Graciela graba
+aire(P2, T.q1c, -52); motorSfx(P2, T.q1c, -55); tacReal(T.tac2); rueda(T.tac2 - 0.2, 0.2, -46);
+s("bgm/pizzicato-lleno.wav", T.w8b, 0, { desde: 0.8, dur: r2(T.q3 + 2.36 - T.w8b), fi: 0.25, fin: 0.05, techo: -40 });   // corta cuando Óscar toca play
+voz("w8", T.w8b, 0.5); s("sfx/k-cloth_2.wav", T.mano + 0.02, 0, { techo: -44 }); toque(T.mano + 0.24, -42); voz("g12", T.g12, 0.5);
+whoosh(T.q1c - 0.04, -48); toque(T.graba, -38); s("sfx/k-tono.wav", T.graba + 0.06, 0, { techo: -44, lp: 3400, dur: 0.12, fin: 0.05 }); tacReal(T.tac3, -37);
+toque(T.tocaD, -37); pop(T.q1d + 0.04, -45); ding(T.q1e + 0.08, -38);
+// Q2 · llega a la orden
+whoosh(T.q2 - 0.04, -47); noti(T.q2 + 0.2, -40); pop(T.q2 + 0.44, -42); whoosh(T.q2o - 0.04, -50);
+calle(T.q2, DUR, -50);
+// Q3 · el cuadro 0, con la tablet
+motorSfx(T.q3, T.q3i, -52); whoosh(T.q3 - 0.04, -47); voz("w1", T.w1b, 0.5);
+toque(T.play, -37); tacReal(T.tac4, -32, { hp: 400 }); voz("w13", T.w13, 0.5);
+whoosh(T.q3i - 0.04, -50); s("sfx/bsb-marcador.wav", T.circ, 0, { techo: -38, dur: 0.36, fin: 0.08 });
+aire(T.q3t, T.q4, -53); whoosh(T.q3t - 0.04, -54); voz("o14", T.o14, 0.5); voz("w10", T.w10b, 0.5); palmada(T.w10b + 0.1, 1.45, -40);
+// Q4 · la solución en serio
+s("bgm/pizzicato-lleno.wav", T.q4, 0, { desde: 3.0, dur: r2(T.q5c + 0.04 - T.q4), fi: 0.12, fin: 0.04, techo: -40 });   // corta en la vuelta final: silencio perfecto
+whoosh(T.q4 - 0.04, -46); s("sfx/k-cloth_1.wav", T.desliza, 0, { techo: -45 }); for (let i = 0; i < 6; i++) s("sfx/k-metal-medio-1.wav", T.clac + i * 0.11, 0, { techo: -36.5, hp: 350, dur: 0.1, fin: 0.03 });
+voz("m15", T.m15, 0.5); whoosh(T.q4o - 0.04, -50); voz("o16", T.o16, 0.5); toque(T.o16 + CORTE.o16 + 0.05, -42);
+s("sfx/elevador.wav", T.q4e, 0, { techo: -42, dur: r2(T.q4p - T.q4e + 0.1), fi: 0.06, fin: 0.15 });
+whoosh(T.q4p - 0.04, -46); toque(T.q4p + 0.06, -42); toque(T.q4p + 0.2, -42); ding(T.q4p + 0.46, -40);
+// Q5 · el cinturón: clic
+whoosh(T.q5 - 0.04, -48); s("sfx/k-metal-click.wav", T.clic, 0, { techo: -35 }); pop(T.q5 + 0.52, -42);
+s("sfx/auto-pasa.wav", T.q5c, 0, { techo: -47, dur: r2(T.c - T.q5c), fi: 0.1, fin: 0.15, lp: 900 });
+// C · Óscar a cámara
+s("bgm/pizzicato-lleno.wav", T.c - 0.02, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.02), fi: 0.1, fin: 0.6, techo: -40 });
+whoosh(T.c - 0.08, -44); voz("o19", T.o19, 0.5); pop(T.palabra + 0.02, -40); pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja (no en las pausas mudas)
 for (const t of [T.w1, T.o2, T.w3, T.o5, T.w6, T.o7, T.w8, T.w9, T.w10, T.w8b, T.g12, T.w1b, T.w13, T.o14, T.w10b, T.m15, T.o16]) pop(t - 0.04, -44);
 // duck de la cama (~-7 dB) mientras habla alguien
@@ -387,7 +448,7 @@ const host = ([id, a, d], i, z) => `      <div id="el-${id}" class="scene" style
 const abajo = ESC.filter((e) => e[3] === "abajo").map((e, i) => host(e, 20 + i, 1)).join("\n"); // el cartel va siempre
 const arriba = capa("arriba").map((e, i) => host(e, i, 3)).join("\n");
 const ROT = r2(P1), IRIS = r2(P2 - 0.3);
-const IRIS_C = "430px 1000px";   // el iris abre sobre los dos
+const IRIS_C = "540px 900px";   // el iris abre sobre los dos
 fs.writeFileSync("index.html", `<!doctype html>
 <html lang="es">
   <head>
