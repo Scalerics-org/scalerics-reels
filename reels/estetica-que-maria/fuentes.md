@@ -41,6 +41,6 @@ Arcilla verde, de las que se lavan. No se nombra marca, ingrediente ni efecto en
 Ninguna marca: chat, página, tablet y revista genéricos. Nombres y apellidos inventados.
 
 ## Voces y sonido
-Lorena Kore · María José Zephyr · María Noel Pulcherrima · María del Carmen Vindemiatrix · Mario Algieba: ninguna de las cuatro nuevas sonó antes en un
+Lorena Kore · María José Zephyr · María Noel Callirrhoe (Pulcherrima sonaba tan grave como Mario) · María del Carmen Vindemiatrix · Mario Algieba: ninguna de las cuatro nuevas sonó antes en un
 `estetica-*`. Vale, muda, como siempre. Cartel: audio reusado de `estetica-turnos` (Rasalgethi). Efectos: los de `estetica-gift-card` (créditos en su
-`fuentes.md`). No hace falta bajar ninguno.
+`fuentes.md`). No hizo falta bajar ninguno.

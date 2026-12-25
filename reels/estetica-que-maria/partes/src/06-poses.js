@@ -62,13 +62,13 @@ function poseLorena(t, pa, cam) {
   if (["P1", "P2"].includes(pa)) {
     const m = pa === "P2" ? (t < T.j11 + 0.1 ? W2({ x: XB[2], z: 0.2 }) : W2({ x: XB[1], z: 0.2 })) : t < T.para ? V3(0.7, 0.95, 0) : t < T.l5 + 0.4 ? V3(0.25 + 0.5 * Math.sin(t * 5.2), 1.3, 0.2) : V3(0.5, 1.3, 0.2);
     const u = eio(sg(t, T.para + 0.05, T.para + 0.35)); const pr = parado(pa === "P2" ? LOR_P2 : LOR, t, cam, { x: 0.7, z: 0 }, 0.78, m, pa === "P2" ? E_CAE : mezE(E_ALEGRE, E_DUDA, u), 1.32, 0.7);
-    AGARRA(pr, 0.24, 0.2, 0.32); SPK(pr, [T.l1, "l1"], [T.l5, "l5"]); if (pa === "P2" && t > T.p2l - 0.5) Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(pr.x + 0.1, 0.8, pr.z + 0.4), 1.32, 0.4)); return parpa(pr, t, 0.2);
+    AGARRA(pr, 0.285, 0.21, 0.32); SPK(pr, [T.l1, "l1"], [T.l5, "l5"]); if (pa === "P2" && t > T.p2l - 0.5) Object.assign(pr, mirar(pr.x, pr.z, pr.giro, V3(pr.x + 0.1, 0.8, pr.z + 0.4), 1.32, 0.4)); return parpa(pr, t, 0.2);
   }
-  if (pa === "P2l") { const baja = eio(sg(t, T.p2l, T.p2l + 0.2)), sube = eio(sg(t, T.l12 + CORTE.l12 - 0.12, T.l12 + CORTE.l12 + 0.1)); const pr = parado(LOR_2, t, cam, VCxz(cam), 0, V3(lerp(0.4, 0.35, sube), lerp(0.75, 1.2, sube), lerp(1.95, 3.5, sube)), mezE(E_CAE, E_PENA, sube), 1.32, 0.4); pr.giro -= 0.12; AGARRA(pr, 0.24, 0.17, 0.32); pr.inclina = 0.03 + 0.02 * baja; SPK(pr, [T.l12, "l12"]); return parpa(pr, t, 2.0); }
+  if (pa === "P2l") { const baja = eio(sg(t, T.p2l, T.p2l + 0.2)), sube = eio(sg(t, T.l12 + CORTE.l12 - 0.12, T.l12 + CORTE.l12 + 0.1)); const pr = parado(LOR_2, t, cam, VCxz(cam), 0, V3(lerp(0.4, 0.35, sube), lerp(0.75, 1.2, sube), lerp(1.95, 3.5, sube)), mezE(E_CAE, E_PENA, sube), 1.32, 0.4); pr.giro -= 0.12; AGARRA(pr, 0.285, 0.18, 0.32); pr.inclina = 0.03 + 0.02 * baja; SPK(pr, [T.l12, "l12"]); return parpa(pr, t, 2.0); }
   if (pa === "P5" || pa === "P5r") {
     const s = eio(sg(t, T.p5 - 0.1, T.p5 + 0.28)), gira = pa === "P5r" ? 1 : eio(sg(t, T.mira - 0.5, T.mira - 0.2)), cua = pa === "P5r" ? 0 : eio(sg(t, T.mira + 0.02, T.mira + 0.24));
     const mm = V3(lerp(lerp(0.75, XB[3], gira), 0.95, cua), lerp(lerp(0.5, 1.0, gira), 0.45, cua), lerp(lerp(1.4, 0.1, gira), 0.35, cua)); const e = pa === "P5r" ? E_SECA : mezE(mezE(E_PENA, E_SUSTO, gira), E_DUDA, cua);
-    const pr = enBanco(lorena, 2, t, 1 - s, mm, e, { giro: 0.12 * gira, x: XB[2] - 0.15 }); AGARRA(pr, 0.22, 0.11, 0.33); if (pa === "P5r") { pr.inclina = 0.1; if (t > T.p5r + 0.1) Object.assign(pr, mirar(pr.x, pr.z, pr.giro, VC(cam), 1.0, 0.5)); } return parpa(pr, t, 1.7);
+    const pr = enBanco(lorena, 2, t, 1 - s, mm, e, { giro: 0.12 * gira, x: XB[2] - 0.15 }); AGARRA(pr, 0.265, 0.13, 0.33); if (pa === "P5r") { pr.inclina = 0.1; if (t > T.p5r + 0.1) Object.assign(pr, mirar(pr.x, pr.z, pr.giro, VC(cam), 1.0, 0.5)); } return parpa(pr, t, 1.7);
   }
   if (pa === "Q2" || pa === "Q3" || pa === "Q3b" || pa === "Q2m") {
     const i = pa === "Q3" ? 2 : pa === "Q3b" ? 1 : 3, m = pa === "Q2m" ? W2(MAR_2) : t < (pa === "Q3b" ? T.l23 : pa === "Q3" ? T.l22 : T.l19) + 0.5 ? V3(XB[i] - 0.3, 1.0, 0) : W2({ x: XB[i], z: 0.2 }, 1.25);
@@ -86,8 +86,8 @@ function poseMaria(per, i, voces, t, pa, cam) {   // las tres: i = su lugar en e
   const espera = V3([0.3, 0.6, 0.2][k] + 0, [0.55, 1.0, 0.85][k], 1.6);
   if (pa === "P1") {
     const u = salto(t, y0 - 0.14), m = t < T.l1 + 0.25 ? espera : t < T.c4 + 0.5 ? LOR_V() : t < T.l5 + 0.15 ? W2({ x: [XB[2], XB[0], XB[1]][k], z: 0.24 }) : LOR_V();
-    const pr = enBanco(per, i, t, u, m, mezE(E_NEUTRA, t < T.c4 + 0.55 ? E_ALEGRE : E_DUDA, u), { dz: [0.1, 0, 0.06][k], giro: -0.12 }); if (t > y0 - 0.05 && t < y0 + 0.62) { pr.manoD = lerpV(pr.manoD, [-0.3, 0.62, 0.2], eio(sg(t, y0 - 0.05, y0 + 0.12)) * (1 - eio(sg(t, y0 + 0.4, y0 + 0.62)))); pr.codoD = [-1, -0.6, 0]; }
-    SPK(pr, [y0, ["j2", "n3", "c4"][k], 0.9]); return parpa(pr, t, 0.7 + k * 0.9);
+    const pr = enBanco(per, i, t, u, LIMPIO ? V3(-1.1, 1.36, 3.0) : m, mezE(E_NEUTRA, t < T.c4 + 0.55 ? E_ALEGRE : E_DUDA, u), { dz: [0.1, 0, 0.06][k], giro: -0.12 }); if (t > y0 - 0.05 && t < y0 + 0.62) { pr.manoD = lerpV(pr.manoD, [-0.3, 0.62, 0.2], eio(sg(t, y0 - 0.05, y0 + 0.12)) * (1 - eio(sg(t, y0 + 0.4, y0 + 0.62)))); pr.codoD = [-1, -0.6, 0]; }
+    SPK(pr, [y0, ["j2", "n3", "c4"][k], 0.9]); return LIMPIO ? pr : parpa(pr, t, 0.7 + k * 0.9);
   }
   if (["P1j", "P1n", "P1c"].includes(pa)) { if ((pa === "P1j") !== (k === 0) || (pa === "P1n") !== (k === 1)) return null; const pr = enBanco(per, i, t, 1, V3(per === carmen ? cam[0] - 0.5 : cam[0] - 0.8, 1.35, cam[2]), [E_ALEGRE, E_NEUTRA, E_ALEGRE][k], { dz: 0 }); const v = [T.j6, T.n7, T.c8][k], g = eio(sg(t, v, v + 0.16)); pr.manoD = lerpV(pr.manoD, [-0.07, 0.36, 0.24], g); pr.codoD = [-1, -0.7, 0]; if (k === 1) pr.cejas = { alto: 0.4, ang: -0.1 }; SPK(pr, [v, voces[1], 0.75]); return pr; }
   if (pa === "P2") {

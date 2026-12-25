@@ -211,7 +211,7 @@ export const ELENCO = {
   mariaCarmen: { nombre: "María del Carmen", mejillasBajas: true, piel: PIEL.media, pelo: 0xd6d3cd, peinado: "rodete", rodeteAtras: 0.42, cejasColor: 0xa39d95, cejaFina: true, pestanas: 0x3a3432,
     lentes: MARCA.navy2, lentesFinos: true, sinPatillas: true, cuelloFino: true, ondas: true, camisa: 0x91505c, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.05, pantalon: 0x6d6a60, zapatos: 0x3b2a20,
     labiosPegados: true, labios: 0xb5555a, mejillas: 0xe39282, aros: MARCA.cr, panza: 1.1, nariz: 0.05, alto: 0.94 },
-  mario: { nombre: "Mario", mejillasBajas: true, piel: PIEL.trigueña, pelo: 0x8a7f74, peinado: "costados", cejasColor: 0x5e5148, cejaGruesa: true, lentes: MARCA.navy2,
+  mario: { nombre: "Mario", mejillasBajas: true, piel: PIEL.trigueña, pelo: 0x8a7f74, peinado: "costados", cejasColor: 0x5e5148, cejaGruesa: true, lentes: MARCA.navy2, sinPatillas: true,
     camisa: 0xe9e2cc, mangas: "cortas", cuello: 0xe9e2cc, cuelloBotones: true, pantalon: 0x7a6a50, zapatos: 0x3b2a20,
     panza: 1.12, nariz: 0.066, mejillas: 0xd08470, alto: 1.02 },
 };

@@ -21,8 +21,7 @@ LORENA: Claro. María ya estaba.
 [atrás, sin que nadie lo mire, Mario levanta un dedo y lo baja · María del Carmen ya no está: Vale se la llevó del brazo al gabinete]
 [11,9-16,3 · P3 · chip "15:20." · se abre la puerta del gabinete: María del Carmen, sonriente, con la mascarilla verde en la cara; atrás, Vale, muda, con el bol y el pincel · pausa de 0,5 s]
 MARÍA DEL CARMEN: Divina. Pero yo venía a depilarme.
-[Vale mira el bol]
-MARÍA JOSÉ: La mascarilla era mía.
+[Vale mira el bol · se sacó "La mascarilla era mía." para que la solución llegue a la mitad del reel]
 [16,3-18,4 · P4 · sin voz · chip "15:40." · la campanita: María José y María Noel salen por la puerta de vidrio · rótulo rojo apagado: "Se fueron 2" / "$ 3.200"]
 [18,4-22,8 · P5 · remate · la sala vacía · Lorena se deja caer en el banco con el cuaderno en la falda · al lado, la revista baja despacio: Mario]
 MARIO: Perdón. Yo tenía a las tres. Mario.

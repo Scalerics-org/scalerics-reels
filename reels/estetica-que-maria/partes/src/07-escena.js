@@ -2,7 +2,7 @@
 const GL = {};
 const G1 = (k, l, px) => (GL[k] = crearGlobo(l, px));
 G1("l1", ["[¿María?]"], 118);
-for (const k of ["j2", "n3", "c4"]) G1(k, ["¡Yo!"], 100);
+for (const k of ["j2", "n3", "c4"]) G1(k, ["¡Yo!"], 88);
 G1("l5", ["¿Qué", "[María?]"], 104);
 G1("j6", ["María [José.]"], 104); G1("n7", ["María [Noel.]"], 104); G1("c8", ["María", "[del Carmen.]"], 104);
 G1("l9", ["Acá dice [María.]"], 92);
