@@ -75,3 +75,5 @@ Q3t 37,92 · Q3w 40,29 · Q4 41,96 (CLAC 42,32, Maxi 42,86) · Q4o 44,05 · Q4e 
 - **Sonido** (`partes/niveles.sh`): el TAC se rehízo (420-5000 Hz, compresión, cola de 0,12 s): en 500 Hz-4 kHz pasa de -29 a -26,4 dB con el mismo techo; en el celular, de la voz afuera y ≥ 27,44 s. Palmadas en huecos de la voz, ~12 dB
   sobre el fondo. Música: sube en P4 para que se note el corte, vuelve en "¡Ese no fui yo!" y corta después de "termo". Voz-resto mínimo 9,2 LU; sin voz, máximo -31,1.
 - **Portada:** `LIMPIO=1 VER=cam:0.26,1.62,3.75,0.14,0.92,-0.2,44 SINAUDIO=1 node gen.mjs && ./snap.sh 1.32 portada`; título en dos renglones (escala_grande 0,72).
+- **Render r2** (15 fps): 795 cuadros, 53,0 s, -13,98 LUFS, pico -2,9 dBTP. check: 0 errores. Mp4 mirado entero a 3,75 cuadros por segundo y 4 cuadros seguidos en cada corte.
+- Dudoso: "¡Óscar!" de w9 sin oído humano · en Q3 el borde izquierdo corta un poco el pelo de Maxi y la tablet · en 32-33,9 s la nariz de Óscar queda tapada por la cabeza de Walter.
