@@ -1,0 +1,54 @@
+[sin narrador Orus salvo la toma del cartel: el chiste va en burbujas, en el cuaderno ("15:00 Maria") y en el hombre de la revista que está sentado al fondo desde el cuadro 0 y nadie mira; la solución va en la interfaz recreada (la página de reservas, la confirmación por WhatsApp, el día en la tablet) · tiempos ESTIMADOS: 50,8 s · parte 1 0-22,8 · cartel 22,8-25,0 · parte 2 25,0-47,4 · cierre 47,4-50,8 · parte 2 + cierre 25,8 s = 51 %]
+[parte 1 · el problema · la sala de espera de "Lorena Estética", miércoles 13 de enero]
+[0-6,9 · P1 · cuadro 0: "CENTROS DE ESTÉTICA" gigante arriba (hasta 1,5 s) y el chip "Miércoles, 15:00." · Lorena en la puerta del gabinete con el cuaderno abierto, ya preguntando · en el banco, María del Carmen, María José y María Noel; en la otra punta, Mario detrás de una revista]
+LORENA: ¿María?
+[las tres se paran a la vez, como un resorte · Mario se levanta a medias, las mira y se vuelve a sentar]
+MARÍA JOSÉ: ¡Yo!
+MARÍA NOEL: ¡Yo!
+MARÍA DEL CARMEN: ¡Yo!
+[las tres se miran entre ellas · pausa de 0,3 s]
+LORENA: ¿Qué María?
+MARÍA JOSÉ: María José.
+MARÍA NOEL: María Noel.
+MARÍA DEL CARMEN: María del Carmen.
+[inserto: el cuaderno a birome, un solo renglón a esa hora: "15:00 Maria"]
+LORENA: Acá dice María.
+[6,9-11,9 · P2 · Lorena y las tres, de pie · María Noel hace el gesto del teléfono]
+MARÍA NOEL: Llamé el lunes. Me dijiste: ya te tengo.
+MARÍA JOSÉ: A mí también.
+[María del Carmen asiente · Lorena mira el cuaderno · pausa de 0,4 s]
+LORENA: Claro. María ya estaba.
+[atrás, sin que nadie lo mire, Mario levanta un dedo y lo baja · María del Carmen ya no está: Vale se la llevó del brazo al gabinete]
+[11,9-16,3 · P3 · chip "15:20." · se abre la puerta del gabinete: María del Carmen, sonriente, con la mascarilla verde en la cara; atrás, Vale, muda, con el bol y el pincel · pausa de 0,5 s]
+MARÍA DEL CARMEN: Divina. Pero yo venía a depilarme.
+[Vale mira el bol]
+MARÍA JOSÉ: La mascarilla era mía.
+[16,3-18,4 · P4 · sin voz · chip "15:40." · la campanita: María José y María Noel salen por la puerta de vidrio · rótulo rojo apagado: "Se fueron 2" / "$ 3.200"]
+[18,4-22,8 · P5 · remate · la sala vacía · Lorena se deja caer en el banco con el cuaderno en la falda · al lado, la revista baja despacio: Mario]
+MARIO: Perdón. Yo tenía a las tres. Mario.
+[pausa de 0,5 s, música cortada · Lorena mira a Mario, mira el cuaderno · inserto muy cerca: "Maria" y un círculo de birome se cierra sobre la última letra: es una o con cola]
+LORENA: Era una o.
+[Vale, atrás, asiente · stinger]
+NARRADOR: Una agenda online más tarde.
+[cartel · 22,8-25,0 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una agenda online" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · la misma semana]
+[25,0-31,0 · Q1 · chip "Lunes, 21:10." · María Noel en el sillón de su casa con el celular · celular a pantalla llena: "Lorena Estética · Miércoles 13" · [15:00 Ocupado] tachado · [16:00] [17:00] [18:00]]
+MARÍA NOEL: Las tres ya está. Las cuatro, entonces.
+[toca 16:00 · en el campo "Nombre y apellido" escribe "María" → en rojo apagado "Falta el apellido" → "María Noel Techera ✓" · "Depilación de piernas · 45 min ✓" → [Reservar] · WhatsApp: "Reserva confirmada ✓ · María Noel Techera · Miércoles 13, 16:00 · Depilación de piernas · 45 min" · rótulo verde: "Reserva sola y le llega la confirmación"]
+[31,0-36,9 · Q2 · chip "Miércoles, 15:00." · el MISMO encuadre del cuadro 0; Lorena con la tablet en vez del cuaderno; en el banco, Mario solo, con la revista]
+LORENA: ¿Mario?
+[Mario baja la revista, mira a un lado y al otro: nadie más se para · se levanta]
+MARIO: Con o.
+LORENA: Con o. Limpieza facial, una hora.
+[sobre la segunda mitad, inserto de la tablet: "Miércoles 13": "15:00 Mario Cabrera · Limpieza facial · 1 h" · "16:00 María Noel Techera · Depilación · 45 min" · "17:00 María José Píriz · Limpieza facial · 1 h" · "18:00 María del Carmen Olivera · Depilación + mascarilla · 1 h 30" · rótulo verde: "Quién, para qué y cuánto dura"]
+[36,9-40,3 · Q3 · dos cortes secos, el mismo encuadre · chip "16:00."]
+LORENA: ¿María Noel?
+[se para una sola · chip "17:00."]
+LORENA: ¿María José?
+[se para una sola · rótulo verde: "Una María por vez"]
+[40,3-47,4 · Q4 · chip "19:20." · el MISMO encuadre de P3 · se abre la puerta: María del Carmen con la mascarilla verde, Vale atrás con el bol · Lorena se congela con la tablet contra el pecho · pausa de 0,5 s, música cortada]
+LORENA: ¿Y la depilación?
+MARÍA DEL CARMEN: También. La mascarilla la agregué yo.
+[inserto del celular de María del Carmen: "Depilación de piernas · $ 1.400 ✓" · "¿Agregás algo?" · "Mascarilla · $ 600 ✓" · Lorena suelta el aire; Vale levanta el pincel · rótulo verde: "Se fueron: 0"]
+[cierre · 47,4-50,8 · Lorena a cámara, la sala atrás con el banco lleno como en el cuadro 0 · tarjeta "Comentá" / "MARÍA" (en el recuadro verde) / "y te mando cómo funciona para tu centro" · al decir "MARÍA", atrás las tres se paran a la vez, y Mario a medias · el último 1,5 s, abajo: "Cada turno, con nombre completo" / "scalerics.com" en verde]
+LORENA: Comentá MARÍA y te mando cómo funciona para tu centro.
