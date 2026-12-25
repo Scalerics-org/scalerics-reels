@@ -143,7 +143,7 @@ const REYES = {
   gaspar: { nombre: "Gaspar", piel: PIEL.media, pelo: 0x6b4226, cejasColor: 0x4f2f1a, cejaGruesa: true, nariz: 0.06, mejillas: 0xd07f68, labios: 0xa0524a, alto: 1.05,
     rey: { pelo: 0x74482a, tunica: MARCA.cr2, faja: MARCA.navy3, capa: 0x2c4570, borde: MARCA.cr, cuello: MARCA.cr, barba: 0.1, grueso: 0.048, melena: 0.24, veta: 0.38, frec: 16, surco: 0.014, filo: 0.9, rPunta: 0.215 } },
   baltasar: { nombre: "Baltasar", piel: PIEL.morena, pelo: 0x1d1716, cejasColor: 0x17110f, cejaGruesa: true, nariz: 0.06, mejillas: 0x9c5a42, labios: 0x8a4a44, alto: 1.08,
-    rey: { pelo: 0x241c1a, tunica: 0xe6e1d0, faja: 0xc79a3e, capa: 0x2c5f2b, borde: MARCA.cr, cuello: MARCA.cr, barba: 0.0, grueso: 0.022, melena: 0.21, veta: 0.55, frec: 24, surco: 0.006, onda: 1.4, filo: 0.6, rPunta: 0.17, bigote: 0.62 } },
+    rey: { pelo: 0x241c1a, tunica: 0x223f6e, faja: 0xc79a3e, capa: 0x2c5f2b, borde: MARCA.cr, cuello: MARCA.cr, barba: 0.0, grueso: 0.022, melena: 0.21, veta: 0.55, frec: 24, surco: 0.006, onda: 1.4, filo: 0.6, rPunta: 0.17, bigote: 0.62 } },
 };
 
 // =====================================================================================================

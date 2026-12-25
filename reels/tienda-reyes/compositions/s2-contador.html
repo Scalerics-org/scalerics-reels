@@ -1,0 +1,31 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Lexend"; font-weight: 100 900; font-display: block; src: url("assets/fonts/Lexend-var.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+    [data-composition-id="s2-contador"] .esc { position: absolute; inset: 0; }
+    [data-composition-id="s2-contador"] .pos { position: absolute; left: 0; right: 0; top: 150px; text-align: center; }
+    [data-composition-id="s2-contador"] .caja { display: inline-block; min-width: 760px; padding: 14px 40px 20px; border-radius: 34px; background: #0b1220; border: 7px solid #c7655b; box-shadow: 12px 14px 0 rgba(3,6,12,0.55); white-space: nowrap; transform-origin: 50% 0%; }
+    [data-composition-id="s2-contador"] .lin { font: 900 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: #efeee5; }
+    [data-composition-id="s2-contador"] .num { font: 900 200px/1.0 "Lexend", sans-serif; letter-spacing: -0.03em; color: #c7655b; font-variant-numeric: tabular-nums; }
+  </style>
+  <div id="root" data-composition-id="s2-contador" data-width="1080" data-height="1920" data-duration="2.5">
+    <div id="s2-contador-esc" class="esc clip" data-start="0" data-duration="2.5" data-track-index="0">
+      <div class="pos"><div class="caja"><div class="lin">Sin contestar</div><div class="num">1</div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s2-contador";
+      const root = document.querySelector('[data-composition-id="' + ID + '"]');
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => Array.from(root.querySelectorAll(s));
+      const tl = gsap.timeline({ paused: true });
+      const o = { n: 1 }, el = q(".num"); el.textContent = "1";
+      tl.to(o, { n: 41, duration: 0.95, ease: "power1.in", onUpdate: () => { el.textContent = String(Math.round(o.n)); } }, 0.04);
+      tl.fromTo(el, { scale: 1 }, { scale: 1.12, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 0.97);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

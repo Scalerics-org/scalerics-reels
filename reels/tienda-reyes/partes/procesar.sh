@@ -16,24 +16,27 @@ v() {
   fc+="[0]atrim=$prev,asetpts=PTS-STARTPTS$([ $n -gt 0 ] && echo ",afade=t=in:st=0:d=0.01")[pf];${cat}[pf]concat=n=$((2*n+1)):v=0:a=1,atempo=$at"
   ffmpeg -loglevel error -y -i $in -filter_complex "$fc" -ar 48000 -ac 1 $out
 }
-# Elegidas leyendo partes/rec/medidas.tsv (24-12; STT medido una sola vez, sin oído humano)
-v 01-leandro-b  l1  1.07                      # "Mauro, el lunes arranco." (P1 y Q3)
-v 02-mauro-c    m2  1.0 0.29:0.43:0.05       # "Hoy es lunes." (P1 y Q3)
-v 03-leandro-b  l3  1.0                      # "El otro." (P1 y Q3)
-v 04-leandro-d  l4  1.0 1.12:1.22:0.2         # "¿De nueve a doce? ¡Llego!" (r1: la LLE más larga y fuerte, medida por la revisión de sonido)
-v 05-leandro-b  l5  1.0                       # "Anoche vine. Decía hasta las doce."
-v 06-mauro-a    m6  1.07 1.07:1.61:0.36       # "Del mediodía. ¿Te anoto?"
-v 07-leandro-a  l7  1.0 0.40:0.87:0.34       # "No. Ya se me pasó."
-v 08-mauro-b    m8  1.0                      # "El otro."
-v 09-leandro-a  l9  1.0 0.73:1.10:0.28       # "Este lunes. Y pago."
-v 10-leandro-b  l10 1.07 0.75:1.18:0.38       # "Uy. Este lunes."
-v 11-mauro-a    m11 1.0 0.74:1.19:0.34       # "¿Leandro? ¿Pagó?"
-v 12-mauro-b    m12 1.0 0.47:0.84:0.26       # "Este. Lo elegiste vos."
-v 13-leandro-a  l13 1.06                      # "Mauro… el lunes vuelvo."
-v 14-mauro-b    m14 1.0                      # "El miércoles."
-v 15-mauro-c    m15 1.16 0.55:0.70:0.08 1.51:1.65:0.05 2.21:2.27:0.03   # "Comentá ARRANCO y te mando cómo funciona para tu gimnasio."
-# P4c: el mismo audio de la 01 sin "Mauro,"
-ffmpeg -loglevel error -y -i assets/voice/l1.wav -af "atrim=0.705,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.012" -ar 48000 -ac 1 assets/voice/l1c.wav
+# Elegidas leyendo partes/rec/medidas.tsv (25-12; STT medido una sola vez, sin oído humano)
+v 01-melchor-a   me1  1.05 0.47:0.665:0.12        # "Buenas. ¿Llega para Reyes?" (P1 y Q1)
+v 02-paola-a     pa2  1.0                        # "¿A qué departamento?"
+v 03-melchor-b   me3  1.0                        # "A los diecinueve."
+v 04-paola-b     pa4  1.0                        # "Te averiguo." (P1 y P2)
+v 05-mica-b      mi5  1.05                       # "Pao, ¿llega a Salto?"
+v 06-paola-a     pa6  1.05 0.685:0.96:0.18       # "¡Averigüé! A Rivera llega el siete."
+v 07-melchor-a   me7  1.06                       # "Reyes es el seis."
+v 08-paola-b     pa8  1.04 1.29:1.585:0.2        # "¿Y no lo pueden correr, como los feriados?"
+v 09-baltasar-b  ba9  1.0                        # "Ese no se corre."
+v 10-melchor-a   me10 1.05 0.70:0.945:0.14 1.74:2.03:0.22   # "Rivera, el martes. ¡Llega!"
+v 11-melchor-d   me11 1.12 0.875:1.055:0.06      # "Artigas no llega."
+v 12-baltasar-a  ba12 1.05                       # "Ese lo pasamos a buscar."
+v 13-mica-b      mi13 1.05                       # "¿Hoy nadie pregunta?"
+v 14-paola-d     pa14 1.0                        # "Ya lo leyeron."
+v 15-melchor-b   me15 1.03                       # "Venimos a retirar."
+v 16-paola-b     pa16 1.04                       # "¿A nombre de quién?"
+v 17-melchor-a   me17 1.0                        # "Melchor."
+v 18-paola-b     pa18 1.0                        # "¿Y el otro a qué departamento va?"
+v 19-melchor-b   me19 1.0 0.75:1.43:0.16         # "Ese es mío."
+v 20-paola-b     pa20 1.1                       # "Comentá REYES y te mando cómo funciona para tu tienda."
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16)
 for f in assets/voice/*.wav; do case $f in *narrador*) continue;; esac
   ffmpeg -loglevel error -y -i $f -af "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse" -ar 48000 -ac 1 partes/tmp/n.wav
@@ -43,6 +46,6 @@ done
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/tmp/pal-15-mauro-c.json","assets/voice/palabras-m15.json",1.16,[[0.55,0.7,0.08],[1.51,1.65,0.05],[2.21,2.27,0.03]]);
+esc("partes/tmp/pal-20-paola-b.json","assets/voice/palabras-pa20.json",1.1,[]);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
