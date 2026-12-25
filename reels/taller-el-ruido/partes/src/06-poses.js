@@ -50,7 +50,7 @@ const PALMAS = {}; for (const [k, per] of [["o", oscar], ["m", maxi], ["w", walt
 // ================= DÓNDE ESTÁ CADA UNO =================
 const XZ = (v) => ({ x: v.x, z: v.z });
 const WAL_1 = { x: 0.6, z: 0.5 }, OSC_1 = { x: -0.88, z: -0.5 }, MAX_1 = { x: 0.42, z: -0.72 };   // el cuadro 0
-const OSC_Q3 = { x: -0.38, z: 0.14 }, MAX_Q3 = { x: 0.2, z: -0.02 }, CAR_Q3 = { x: -0.42, z: 0.62, g: 0.16 };           // el mismo encuadre, con el atril
+const OSC_Q3 = { x: -0.38, z: 0.04 }, MAX_Q3 = { x: 0.2, z: -0.02 }, CAR_Q3 = { x: -0.42, z: 0.62, g: 0.16 };           // el mismo encuadre, con el atril
 const VER_O = { x: 0.35, z: ZF - 0.95 }, VER_W = { x: 1.35, z: ZF - 1.05 }, CARV = { x: 2.3, z: ZF - 3.0, giro: -Math.PI / 2 };   // la vereda
 const SIL = { m: 0.5, y: 0.12, z: 0.02 };                                                                              // sentados en la cabina
 // ================= POSES =================
@@ -109,9 +109,9 @@ function poseOscar(t, pa) {
     const u = eio(sg(t, T.q2o, T.q2o + 0.5)); pr.inclina = 0.1 + 0.2 * u; pr.cabeza.asiente = 0.06 * u; pr.cabeza.giro = -0.3; pr.ojos = { ...pr.ojos, x: -0.55, y: -0.3, feliz: 0, abiertos: lerp(0.95, 0.66, eio(sg(t, T.q2o + 0.12, T.q2o + 0.3))) }; pr.manoI = [0.27, 0.2, 0.34]; pr.manoD = [-0.27, 0.2, 0.34]; return pr;
   }
   if (pa === "Q3") {
-    const pr = parado(OSC_Q3, t, CAM_0, WAL_1, 0.5, W2(WAL_1), E_SERIO); const tab = V3(CAR_Q3.x, 1.1, CAR_Q3.z), u = eio(sg(t, T.play - 0.5, T.play - 0.25)), v = eio(sg(t, T.w13 - 0.05, T.w13 + 0.15));
-    const mx = mirarMix(mirarMix(mirarA(pr, W2(WAL_1)), mirarA(pr, tab, 0.6), u), mirarA(pr, W2(WAL_1)), v); pr.cabeza = mx.cabeza; pr.ojos = { ...pr.ojos, ...mx.ojos }; CINTURA(pr);
-    const d = Math.sin(Math.PI * sg(t, T.play - 0.42, T.play + 0.36)); pr.manoI = lerpV(pr.manoI, aCuerpoDe(oscar, pr, V3(-0.16, 1.06, 0.72)), eio(d)); pr.codoI = lerpV(pr.codoI, [1, -0.4, 0], d); return pr;
+    const pr = parado(OSC_Q3, t, CAM_0, WAL_1, 0.78, W2(WAL_1), E_SERIO); const tab = V3(CAR_Q3.x, 1.1, CAR_Q3.z), u = eio(sg(t, T.play - 0.5, T.play - 0.25)), v = eio(sg(t, T.w13 - 0.05, T.w13 + 0.15));
+    const mx = mirarMix(mirarMix(mirarA(pr, W2(WAL_1)), mirarA(pr, tab, 0.6), u), mirarA(pr, W2(WAL_1)), v); pr.cabeza = mx.cabeza; pr.cabeza.asiente = Math.min(pr.cabeza.asiente, 0.14); pr.ojos = { ...pr.ojos, ...mx.ojos }; CINTURA(pr);
+    const d = Math.sin(Math.PI * sg(t, T.play - 0.42, T.play + 0.36)); pr.manoI = lerpV(pr.manoI, aCuerpoDe(oscar, pr, V3(-0.17, 1.04, 0.66)), eio(d)); pr.codoI = lerpV(pr.codoI, [1, -0.4, 0], d); return pr;
   }
   if (pa === "Q3t") {
     // "No. Fue el termo.": a Walter, y la vista baja al termo
@@ -138,7 +138,7 @@ function poseMaxi(t, pa) {
   }
   if (pa === "P2") { const pr = BASE(CX, -0.78, 0, t); pr.sentado = 1; pr.y = 0.34; pr.inclina = 0.12; cara(pr, E_ESCUCHA); const u = t - T.p2; pr.ojos = { ...pr.ojos, x: u < 0.6 ? 0.6 : u < 1.1 ? -0.7 : 0.7, y: 0.15 }; pr.manoI = [0.3, 0.2, 0.3]; pr.manoD = [-0.3, 0.2, 0.3]; return pr; }
   if (pa === "Q3") {
-    const pr = parado(MAX_Q3, t, CAM_0, WAL_1, 0.55, W2(WAL_1), E_ESCUCHA); const u = eio(sg(t, T.play - 0.4, T.play - 0.1)), v = eio(sg(t, T.w13, T.w13 + 0.2)); const mx = mirarMix(mirarMix(mirarA(pr, W2(WAL_1)), mirarA(pr, V3(CAR_Q3.x, 1.1, CAR_Q3.z), 0.6), u), mirarA(pr, W2(WAL_1)), v); pr.cabeza = mx.cabeza; pr.ojos = { ...pr.ojos, ...mx.ojos }; return pr;
+    const pr = parado(MAX_Q3, t, CAM_0, WAL_1, 0.72, W2(WAL_1), E_ESCUCHA); const u = eio(sg(t, T.play - 0.4, T.play - 0.1)), v = eio(sg(t, T.w13, T.w13 + 0.2)); const mx = mirarMix(mirarMix(mirarA(pr, W2(WAL_1)), mirarA(pr, V3(CAR_Q3.x, 1.1, CAR_Q3.z), 0.6), u), mirarA(pr, W2(WAL_1)), v); pr.cabeza = mx.cabeza; pr.ojos = { ...pr.ojos, ...mx.ojos }; return pr;
   }
   if (pa === "Q3t") {
     const pr = parado(MAX_T, t, CAM_3T, WAL_T, 0.7, W2(WAL_T), E_ESCUCHA); const u = eio(sg(t, T.miran, T.miran + 0.2)); const mx = mirarMix(mirarA(pr, W2(OSC_T), 0.4), mirarA(pr, TERMO_T, 0.22), u); pr.cabeza = mx.cabeza; pr.cabeza.asiente = Math.min(pr.cabeza.asiente, 0.2); pr.ojos = { ...pr.ojos, ...mx.ojos }; if (u > 0.5) pr.ojos.y = -0.7; return pr;

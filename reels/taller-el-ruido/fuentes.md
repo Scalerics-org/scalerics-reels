@@ -56,9 +56,10 @@ Ninguna: auto, termo, tablet, celular y página genéricos.
 
 ## Voces y sonido
 Óscar Charon · Maxi Puck · Walter Umbriel · Graciela Gacrux · cartel Rasalgethi (toma nueva). Música y efectos: los de `taller-ya-que-estas` y
-`taller-la-de-diez` (créditos en su `fuentes.md`). Nada sintetizado con ffmpeg. **Falta bajar uno, ya ubicado (Freesound, CC0 1.0 verificado en cada página):**
-- **El TAC del termo:** "Stainless Steel Thermos.wav" de **FullMetalJedi**, #431143 (golpes en un termo de acero, 51 s, sueltos y separados).
-  https://freesound.org/people/FullMetalJedi/sounds/431143/ . Los golpes más fuertes, medidos, no escuchados: 1,64 · 8,64 · 37,52 s.
-- Alternativa más hueca, con agua adentro: "Flask Tap" de **dvdfu**, #795269, el golpe de 0,08 s. https://freesound.org/people/dvdfu/sounds/795269/
-- El roce al rodar, bajito: "dish - metal thermos sounds 01.wav" de **Anthousai**, #399005. https://freesound.org/people/Anthousai/sounds/399005/
+`taller-la-de-diez` (créditos en su `fuentes.md`). Nada sintetizado con ffmpeg. **Bajados por el constructor (25-12; Freesound, previews HQ, CC0 1.0 verificado en cada página; solo recorte, fundidos y remuestreo):**
+- **El TAC del termo:** "Stainless Steel Thermos.wav" de **FullMetalJedi**, #431143, golpes en un termo de acero.
+  https://freesound.org/people/FullMetalJedi/sounds/431143/ . `assets/sfx/fs-tac-1.wav` (34,18 s) y `fs-tac-2.wav` (50,69 s): elegidos por hueco (la energía
+  entre 200 y 800 Hz) y cola corta, medidos, no escuchados. El primer y el tercer golpe son el 1; el segundo, el 2.
+- **El roce al rodar:** "dish - metal thermos sounds 01.wav" de **Anthousai**, #399005 (4,30-5,40 s, `assets/sfx/fs-rueda.wav`).
+  https://freesound.org/people/Anthousai/sounds/399005/
 - El clac-clac-clac del auto de Sergio: `k-metal-medio-1.wav` (Kenney, CC0; en `taller-esta-pronto/assets/sfx`) repetido parejo. Es recreado, no la grabación de una homocinética.

@@ -1,5 +1,7 @@
 # taller-el-ruido · plan · TALLERES MECÁNICOS, dolor + solución (3D real), ~51,5 s estimados
 
+> **Construido (25-12):** 53,0 s. Salieron la 17 y la 18 (recorte previsto): Q5 es el termo con cinturón y el auto que dobla. Tiempos reales en `guion.txt`; qué cambió, en `NOTAS-constructor.md`.
+
 **De qué trata.** El auto de Walter hace tac, tac, tac. En el taller no lo hace nunca, porque lo que suena es su termo rodando en el asiento de
 atrás, y cada vez que se baja se lo lleva abajo del brazo. Cuatro veces, 4 h 30 de Óscar sin cobrar. Parte 2: Graciela graba el ruido el domingo desde
 el link del turno, el video espera en la orden y Óscar encuentra el termo en un minuto. El auto de Sergio, que sí tiene algo, va directo al elevador.

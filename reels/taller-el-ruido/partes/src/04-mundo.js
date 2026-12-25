@@ -173,13 +173,13 @@ function enEsquina(u) {
 // ---- el termo que rueda por el asiento (t0 = primer golpe). Devuelve x del centro en el set y el ángulo de giro sobre su eje ----
 const X_TOPE = XP - 0.022 - RTER, X_INI = -0.16;
 function rueda(t, t0) {
-  const [, b, c] = TAC.real, r1 = 0.2, r2 = 0.1; let x;
+  const [, b, c] = TAC.real, r1 = 0.27, r2 = 0.16; let x, y = 0;
   const salto = (u, r) => X_TOPE - r * 4 * u * (1 - u);   // entre golpe y golpe rebota una distancia r y vuelve
   if (t < t0) { const u = cl((t - (t0 - 0.4)) / 0.4); x = lerp(X_INI, X_TOPE, u * u * (0.6 + 0.4 * u)); }
-  else if (t < t0 + b) x = salto((t - t0) / b, r1);
-  else if (t < t0 + c) x = salto((t - t0 - b) / (c - b), r2);
+  else if (t < t0 + b) { const u = (t - t0) / b; x = salto(u, r1); y = 0.05 * Math.max(0, Math.sin(Math.PI * cl(u * 2.2))); }
+  else if (t < t0 + c) { const u = (t - t0 - b) / (c - b); x = salto(u, r2); y = 0.03 * Math.max(0, Math.sin(Math.PI * cl(u * 2.2))); }
   else x = X_TOPE - 0.025 * (1 - Math.exp(-(t - t0 - c) * 9));
-  return { x, giro: -(x - X_INI) / RTER };
+  return { x, y, giro: -(x - X_INI) / RTER };
 }
 function ponerTermoAsiento(x, giro, z = 0.06) { TERMO.visible = true; TERMO.scale.setScalar(K_TER); TERMO.position.set(AX + x, YS + RTER + 0.004, z); TERMO.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)).premultiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 0, 1), giro)); TERMO.userData.asa.visible = false; }   // acostado: la tapa hacia la cámara
 // ---- el reloj, en la columna derecha del elevador (de frente al taller) ----
