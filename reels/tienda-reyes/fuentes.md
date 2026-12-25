@@ -57,6 +57,23 @@ separadas, "Compra 1 de 19"). No es agente de IA.
 Ningún diálogo, chat, rótulo ni descripción dice o sugiere quién más compra los regalos. Baltasar es el más sabio de los tres y tiene el remate; piel
 morena natural, misma corona y mismo rango. Sin marcas de tienda, correo, mensajería ni juguetes.
 
-## Sonido
-Todo de carpetas `assets/sfx` ya usadas; el constructor copia acá autor y licencia desde el `fuentes.md` de cada origen.
-Falta el bufido del camello: solo si se consigue uno real CC0. Si no, va mudo.
+## Voces
+Gemini TTS (`herramientas/voz.mjs`): Melchor Algieba, Baltasar Iapetus, Paola Aoede, Mica Zephyr. El narrador del cartel es el audio de
+`reels/tienda-paysandu` (Rasalgethi), acelerado a 1,1.
+
+## Sonido (cada archivo que suena; todos ya estaban en otros reels del repo, ninguno sintetizado)
+| archivo | dónde | origen |
+|---|---|---|
+| `calle.wav` | aire y local | "Small quiet street ambience", Oper8, https://freesound.org/people/Oper8/sounds/241135/ · CC0 |
+| `bsb-viento.wav` | la duna | "Wind", BigSoundBank #0595 · CC0 (como en `reels/dist-vacaciones/fuentes.md`) |
+| `bsb-marcador.wav` | la flecha del almanaque | "Whiteboard marker" #0807, Joseph Sardin, BigSoundBank · CC0 |
+| `bsb-rueditas.wav` | el monopatín | "Trash can rolling on a road #1" #1287, https://bigsoundbank.com/trash-can-rolling-on-a-road-1-s1287.html · CC0 1.0 |
+| `campanita.wav` | entran los Reyes | "Shop door bell.wav", 775noise, https://freesound.org/people/775noise/sounds/494565/ · CC0 |
+| `vibra.wav` | la consulta que entra | "Cell phone vibrate, on table hard surface", SpliceSound · Freesound · CC0 1.0 |
+| `stinger.wav` | el camello dice que no | "Vibraphone Transition Music Cue", DanJFilms · Freesound · CC0 1.0 |
+| `cero.mp3` | dings | "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/ · CC0 1.0 |
+| `k-page-turn`, `k-book_place_1`, `k-cloth_1/2`, `k-tick-1/2`, `k-tono`, `puerta-abre`, `paso-0..4` (.wav) | cuaderno, cajas, ropa, tics, "no llega", puerta, pasos | Kenney (RPG Audio, Interface Sounds, Digital Audio, Impact Sounds), kenney.nl · CC0 1.0 |
+| `pop`, `whoosh`, `whoosh-short`, `click-soft`, `notification`, `glitch-1`, `key-press` (.mp3) | interfaz y cortes | biblioteca de HyperFrames del molde (sin autor individual anotado en el repo) |
+| `bgm/pizzicato.wav`, `bgm/pizzicato-lleno.wav` | música | "Pizzicato Intrigue", younoise, https://freesound.org/people/younoise/sounds/569642/ · CC0 1.0 |
+
+El camello va mudo: no se buscó un bufido real.
