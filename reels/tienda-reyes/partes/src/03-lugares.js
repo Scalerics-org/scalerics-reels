@@ -153,9 +153,9 @@ const lapicera = new THREE.Group(); scene.add(lapicera); lapicera.add(mesh(new T
 const PEDIDOS = new THREE.Group(); LOC.add(PEDIDOS);
 const etiqEnvio = (t1, t2) => lienzo(600, 300, (x, w, h) => { x.fillStyle = "#ffffff"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, 24); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, t1, 900, 110, w - 50); x.fillText(t1, w / 2, 112); x.fillStyle = "#2f8206"; ajustar(x, t2, 900, 84, w - 50); x.fillText(t2, w / 2, 218); });
 {
-  const ks = [[-0.02, -0.18, 0.32, 0.22, 0.3, "Salto", "llega lunes 4", 0.1], [0.0, -0.14, 0.26, 0.17, 0.26, "Rivera", "llega martes 5", -0.12, 0.22], [0.02, 0.26, 0.3, 0.2, 0.3, "Canelones", "llega jueves 31", -0.06]];
+  const ks = [[-0.08, -0.12, 0.3, 0.15, 0.32, "Salto", "llega lunes 4", 0.1], [0.06, -0.78, 0.26, 0.15, 0.3, "Rivera", "llega martes 5", -0.05], [0.02, 0.36, 0.3, 0.17, 0.32, "Canelones", "llega jueves 31", -0.06]];
   for (const [x, z, w, h, d, a, b, r, y = 0] of ks) { const g = crearRegalo(w, h, d, kraftM, cintaM, true, 1.35); g.position.set(x, TOP + y, z); g.rotation.y = r; PEDIDOS.add(g);
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(h * 1.15, h * 0.575), new THREE.MeshStandardMaterial({ map: etiqEnvio(a, b), roughness: 0.8 })); p.position.set(w / 2 + 0.005, h * 0.42, 0); p.rotation.y = Math.PI / 2; g.add(p); }
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(h * 1.5, h * 0.75), new THREE.MeshStandardMaterial({ map: etiqEnvio(a, b), roughness: 0.8 })); p.position.set(w / 2 + 0.005, h * 0.47, 0); p.rotation.y = Math.PI / 2; g.add(p); }
 }
 const MONOS = new THREE.Group(); LOC.add(MONOS);
 const mono1 = crearMonopatin(cintaM, cintaOscM), mono2 = crearMonopatin(cintaM, cintaOscM); MONOS.add(mono1, mono2);
@@ -165,9 +165,9 @@ mono1.position.set(0.02, 0, 1.22); mono1.rotation.y = 0.42; mono2.position.set(0
   const b = mat(0xdedbcb, 0.9), e = mesh(new THREE.BoxGeometry(0.3, 0.146, 0.006), [b, b, b, b, new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 }), b], 0, 0.5, 0.29); e.rotation.x = -0.14; mono1.add(e); mono1.userData.etq = e;
   for (const s of [-1, 1]) { const h = mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.3, 6), mat(C.cr2, 0.8), s * 0.055, 0.71, 0.232); h.rotation.set(0.33, 0, s * 0.18); mono1.add(h); }
 }
-const BALDE = new THREE.Group(); LOC.add(BALDE); BALDE.position.set(0.98, 0, PZ0 + 0.5);
+const BALDE = new THREE.Group(); LOC.add(BALDE); BALDE.position.set(1.3, 0, PZ0 + 0.5);
 { const g = grilla(32, 6, (u, v) => { const a = u * Math.PI * 2, r = lerp(0.12, 0.165, v); return [Math.sin(a) * r, 0.3 * v, Math.cos(a) * r]; }, 0x6f8fbc, { cerrada: true, rough: 0.4 }); BALDE.add(g); const ag = mesh(new THREE.CircleGeometry(0.155, 28), mat(0x9fc6e6, 0.1), 0, 0.26, 0); ag.rotation.x = -Math.PI / 2; BALDE.add(ag); const as = mesh(new THREE.TorusGeometry(0.17, 0.008, 8, 30, Math.PI), M.gris, 0, 0.3, 0); as.rotation.x = 0.9; BALDE.add(as); }
-const PASTO = new THREE.Group(); LOC.add(PASTO); PASTO.position.set(1.4, 0, PZ0 + 0.55);
+const PASTO = new THREE.Group(); LOC.add(PASTO); PASTO.position.set(0.95, 0, PZ0 + 0.5);
 { semilla = 5; const p1 = mat(0x86a83c, 0.9), p2 = mat(0xa8b85a, 0.9); for (let i = 0; i < 60; i++) { const a = az() * 6.28, r = Math.sqrt(az()) * 0.1, m = mesh(new THREE.ConeGeometry(0.012, 0.42 + az() * 0.12, 5), i % 2 ? p1 : p2, Math.cos(a) * r, 0.22, Math.sin(a) * r); m.rotation.set(Math.sin(a) * r * 3.2, 0, -Math.cos(a) * r * 3.2); PASTO.add(m); } const c = mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 26), mat(C.cr, 0.7), 0, 0.17, 0); c.rotation.x = Math.PI / 2; PASTO.add(c); }
 
 // =====================================================================================================
@@ -189,6 +189,6 @@ const DUNA = new THREE.Group(); scene.add(DUNA);
 const cieloDep = new THREE.HemisphereLight(0xf8f8f2, 0xa09a8c, 2.7), tubos = new THREE.DirectionalLight(0xfffaf0, 1.9), relleno = new THREE.DirectionalLight(0xf0f3fa, 0.8);
 tubos.position.set(2.2, 5.5, 4.2); tubos.target.position.set(0.2, 0.6, -0.6); tubos.castShadow = true; tubos.shadow.mapSize.set(2048, 2048); tubos.shadow.radius = 4; Object.assign(tubos.shadow.camera, { left: -5, right: 5, top: 5.5, bottom: -5.5, near: 0.5, far: 16 }); tubos.shadow.bias = -0.0008; tubos.shadow.normalBias = 0.012;
 relleno.position.set(-1, 2.5, 5); relleno.target.position.set(0, 1, 0); scene.add(cieloDep, tubos, tubos.target, relleno, relleno.target);
-const cieloN = new THREE.HemisphereLight(0xa9bde6, 0x7a6a52, 1.5), luna = new THREE.DirectionalLight(0xe6ecff, 1.55), contra = new THREE.DirectionalLight(0x9fc0ff, 1.3), luzCel = new THREE.PointLight(0xf3f6ff, 1.5, 1.3, 1.6);
+const cieloN = new THREE.HemisphereLight(0xa9bde6, 0x8a7a60, 1.85), luna = new THREE.DirectionalLight(0xe6ecff, 1.55), contra = new THREE.DirectionalLight(0x9fc0ff, 1.3), luzCel = new THREE.PointLight(0xf3f6ff, 1.5, 1.3, 1.6);
 luna.position.set(DX + 3.4, 5.5, 5.5); luna.target.position.set(DX, 0.9, 0); luna.castShadow = true; luna.shadow.mapSize.set(2048, 2048); Object.assign(luna.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 16 }); luna.shadow.bias = -0.0008; luna.shadow.normalBias = 0.012;
 contra.position.set(DX - 3.5, 3.6, -5); contra.target.position.set(DX, 1.2, 0); scene.add(cieloN, luna, luna.target, contra, contra.target, luzCel);

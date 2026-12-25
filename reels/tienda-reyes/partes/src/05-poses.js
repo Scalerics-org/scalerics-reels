@@ -3,10 +3,10 @@
 const PA = { x: -0.6, z: 0.1, giro: Math.PI / 2 };            // Paola detrás del mostrador
 const PALM = { x: 2.14, z: PZ0 + 0.6, giro: -2.2 };          // Paola frente al almanaque
 const MI2 = { x: -0.62, z: -0.62, giro: Math.PI / 2 - 0.25 }; // Mica, al lado de Paola
-const MI3 = { x: -0.5, z: -1.05, giro: Math.PI / 2 - 0.75 };  // Mica en Q3
-const RD = { me: { x: DX - 0.31, z: 1.0, giro: 0.12 }, ga: { x: DX + 0.27, z: -0.35, giro: 0.02 }, ba: { x: DX + 0.86, z: -0.05, giro: -0.22 } };   // los Reyes en la duna
-const RL = { me: { x: 0.86, z: 0.2, giro: -1.3 }, ga: { x: 1.36, z: -0.5, giro: -1.05 }, ba: { x: 1.96, z: -0.95, giro: -0.95 } };                 // y en el local, en fila
-const CAMD = { x: DX + 0.56, y: 2.2, z: -1.5, giro: -0.1 }, CAML = { x: 0.1, y: 1.98, z: PZ0 + 0.35, giro: 0.05 };
+const MI3 = { x: -0.55, z: -0.72, giro: Math.PI / 2 - 0.75 };  // Mica en Q3
+const RD = { me: { x: DX - 0.27, z: 1.3, giro: 0.12 }, ga: { x: DX + 0.27, z: -0.35, giro: 0.02 }, ba: { x: DX + 0.86, z: -0.05, giro: -0.22 } };   // los Reyes en la duna
+const RL = { me: { x: 0.86, z: 0.2, giro: -1.3 }, ga: { x: 1.46, z: -0.75, giro: -0.62 }, ba: { x: 1.98, z: -1.05, giro: -0.62 } };                 // y en el local, en fila
+const CAMD = { x: DX + 0.92, y: 2.42, z: -1.6, giro: -0.16 }, CAML = { x: 0.1, y: 1.98, z: PZ0 + 0.35, giro: 0.05 };
 
 // ================= POSES =================
 const bocaVoz = (p, t, t0, env, k = 0.7) => {
@@ -57,7 +57,7 @@ function posePaola(t, pa) {
     if (pa === "P4") { // dibuja la flecha en el almanaque
       Object.assign(pr, { x: PALM.x, z: PALM.z, giro: PALM.giro, marca: 1, manoD: [-0.24, 0.3, 0.24], codoD: [-0.9, -0.7, -0.1] }); pr.cabeza = { giro: 0.1, asiente: 0.02, ladea: 0.05 }; pr.ojos = { abiertos: 1, x: 0.2, y: 0, feliz: 0.2 }; pr.cejas = { alto: 0.6, ang: 0.3 }; pr.boca = { sonrisa: 0.3, abierta: 0, ancho: 0.9 }; return pr; }
     // P4b: la pregunta, sincera, con el almanaque al lado
-    Object.assign(pr, { x: PALM.x + 0.16, z: PALM.z + 0.1, giro: -0.06, marcaMano: 1, inclina: 0.05, manoD: [-0.2, 0.36, 0.4], codoD: [-0.9, -0.7, -0.1], manoI: [0.3, 0.32, 0.3], codoI: [0.9, -0.6, -0.1] });
+    Object.assign(pr, { x: PALM.x + 0.08, z: PALM.z + 0.1, giro: -0.06, marcaMano: 1, inclina: 0.05, manoD: [-0.2, 0.36, 0.4], codoD: [-0.9, -0.7, -0.1], manoI: [0.24, 0.33, 0.34], codoI: [0.9, -0.6, -0.1] });
     const u = sg(t, T.pa8 + 1.2, T.pa8 + 1.5); pr.cabeza = { giro: 0.05, asiente: 0.0, ladea: lerp(0.05, 0.13, u) }; pr.ojos = { abiertos: 1, x: 0, y: 0.05, feliz: 0.15 }; pr.cejas = { alto: lerp(0.8, 1.05, u), ang: 0.6 }; pr.boca = { sonrisa: 0.35, abierta: 0, ancho: 0.95 }; HAB(pr, t, [["pa8"]], 0.62); return pr;
   }
   // ---- parte 2: tranquila ----
@@ -68,10 +68,10 @@ function posePaola(t, pa) {
     HAB(pr, t, [["pa14"]]); return pr;
   }
   if (t < T.q3p) { // Q3: la vista en la tablet
-    pr.manoI = [0.27, 0.36, 0.36]; pr.manoD = [-0.1, 0.42, 0.4]; pr.cabeza = { giro: -0.42, asiente: 0.3, ladea: 0.04 }; pr.ojos = { abiertos: 0.95, x: -0.3, y: -0.6, feliz: 0.1 }; pr.cejas = { alto: 0.2, ang: 0.15 }; pr.boca = { sonrisa: 0.35, abierta: 0, ancho: 1 }; HAB(pr, t, [["pa16"]]); return pr; }
+    pr.manoI = [0.27, 0.43, 0.36]; pr.manoD = [-0.1, 0.46, 0.4]; pr.cabeza = { giro: -0.42, asiente: 0.3, ladea: 0.04 }; pr.ojos = { abiertos: 0.95, x: -0.3, y: -0.6, feliz: 0.1 }; pr.cejas = { alto: 0.5, ang: 0.45 }; pr.boca = { sonrisa: 0.4, abierta: 0, ancho: 1 }; HAB(pr, t, [["pa16"]]); return pr; }
   const mira = (P, y = 1.62) => { const m = mirar(pr.x, pr.z, pr.giro, V3(P.x, y, P.z)); pr.cabeza = { ...m.cabeza, asiente: m.cabeza.asiente - 0.02 }; pr.ojos = { ...m.ojos, abiertos: 1, feliz: 0 }; };
   if (t < T.q3e) { // levanta la vista de a poco: la corona
-    const u = eio(sg(t, T.q3p + 0.05, T.q3p + 0.5)); pr.manoI = [0.27, 0.36, 0.36]; pr.manoD = [-0.1, 0.42, 0.4]; pr.cabeza = { giro: lerp(-0.42, 0.03, u), asiente: lerp(0.3, -0.13, u), ladea: 0.03 }; pr.ojos = { abiertos: 1, x: lerp(-0.3, 0, u), y: lerp(-0.6, 0.45, u), feliz: 0 }; pr.cejas = { alto: lerp(0.2, 1.25, u), ang: 0.3 }; pr.boca = { sonrisa: 0, abierta: 0.32 * u, ancho: lerp(1, 0.72, u) }; return pr; }
+    const u = eio(sg(t, T.q3p + 0.05, T.q3p + 0.5)); pr.manoI = [0.27, 0.43, 0.36]; pr.manoD = [-0.1, 0.46, 0.4]; pr.cabeza = { giro: lerp(-0.42, 0.03, u), asiente: lerp(0.3, -0.13, u), ladea: 0.03 }; pr.ojos = { abiertos: 1, x: lerp(-0.3, 0, u), y: lerp(-0.6, 0.45, u), feliz: 0 }; pr.cejas = { alto: lerp(0.2, 1.25, u), ang: 0.3 }; pr.boca = { sonrisa: 0, abierta: 0.32 * u, ancho: lerp(1, 0.72, u) }; return pr; }
   if (t < T.q3r) { pr.apunta = t < T.q3t ? eio(sg(t, T.pa18 + 0.1, T.pa18 + 0.4)) : 1; mira(RL.me, 1.5); pr.cejas = { alto: 0.9, ang: 0.45 }; pr.boca = { sonrisa: 0.15, abierta: 0, ancho: 0.95 }; HAB(pr, t, [["pa18"]]); return pr; }
   if (t < T.c) { const m = poseMelchor(t, pa); mira(m, 1.45); pr.ojos.feliz = 0.5; pr.cejas = { alto: 0.9, ang: 0.3 }; pr.boca = { sonrisa: 1, abierta: 0.25, ancho: 1.15 }; return pr; }
   // el cierre: a cámara, cálida
@@ -83,10 +83,10 @@ function poseMica(t, pa) {
   const pr = { x: MI2.x, y: 0, z: MI2.z, giro: MI2.giro, inclina: 0.04, ...CARA.neutra, ...BRAZOS.costado, t }; pr.cejas = { alto: 0.5, ang: 0.4 }; pr.boca = { sonrisa: 0.1, abierta: 0, ancho: 1 };
   const aPao = (P) => { const m = mirar(pr.x, pr.z, pr.giro, V3(P.x + 0.1, 1.42, P.z)); pr.cabeza = m.cabeza; pr.ojos = { ...m.ojos, abiertos: 1, feliz: 0.1 }; };
   if (t < P2) { // P2: con otro celular; lee y mira a Paola
-    pr.celular = 1; pr.manoI = [0.09, 0.36, 0.34]; pr.manoD = [-0.09, 0.36, 0.34]; const u = eio(sg(t, T.mi5 - 0.05, T.mi5 + 0.2)); aPao(PA); const c = pr.cabeza, o = pr.ojos; pr.cabeza = { giro: lerp(0, c.giro * 0.85, u), asiente: lerp(0.32, 0.05, u), ladea: 0.05 }; pr.ojos = { abiertos: 1, x: o.x * u, y: lerp(-0.6, 0, u) }; HAB(pr, t, [["mi5"]]); return pr; }
-  if (t < T.q3) { pr.manoI = [0.24, 0.33, 0.34]; pr.manoD = [-0.24, 0.33, 0.34]; aPao(PA); pr.cabeza.giro *= 0.85; pr.cejas = { alto: 0.85, ang: 0.45, asim: 0.3 }; pr.boca.sonrisa = 0.25; HAB(pr, t, [["mi13"]]); return pr; }
+    pr.celular = 1; pr.manoI = [0.09, 0.5, 0.34]; pr.manoD = [-0.09, 0.5, 0.34]; const u = eio(sg(t, T.mi5 - 0.05, T.mi5 + 0.2)); aPao(PA); const c = pr.cabeza, o = pr.ojos; pr.cabeza = { giro: lerp(0, c.giro * 0.85, u), asiente: lerp(0.32, 0.05, u), ladea: 0.05 }; pr.ojos = { abiertos: 1, x: o.x * u, y: lerp(-0.6, 0, u) }; HAB(pr, t, [["mi5"]]); return pr; }
+  if (t < T.q3) { pr.manoI = [0.2, 0.5, 0.34]; pr.manoD = [-0.2, 0.48, 0.34]; aPao(PA); pr.cabeza.giro *= 0.85; pr.cejas = { alto: 0.85, ang: 0.45, asim: 0.3 }; pr.boca.sonrisa = 0.25; HAB(pr, t, [["mi13"]]); return pr; }
   // Q3: quieta, con la boca abierta
-  Object.assign(pr, { x: MI3.x, z: MI3.z, giro: MI3.giro }); pr.manoI = [0.22, 0.3, 0.32]; pr.manoD = [-0.22, 0.3, 0.32]; const m = mirar(pr.x, pr.z, pr.giro, V3(RL.me.x, 1.6, RL.me.z)); pr.cabeza = m.cabeza; pr.ojos = { ...m.ojos, abiertos: 1 };
+  Object.assign(pr, { x: MI3.x, z: MI3.z, giro: MI3.giro }); pr.manoI = [0.2, 0.5, 0.32]; pr.manoD = [-0.2, 0.5, 0.32]; const m = mirar(pr.x, pr.z, pr.giro, V3(RL.me.x, 1.6, RL.me.z)); pr.cabeza = m.cabeza; pr.ojos = { ...m.ojos, abiertos: 1 };
   const u = eio(sg(t, T.q3 + 0.5, T.q3 + 0.9)); pr.cejas = { alto: lerp(0.4, 1.2, u), ang: 0.35 }; pr.boca = { sonrisa: 0, abierta: 0.75 * u, ancho: lerp(1, 0.75, u) };
   if (t >= T.q3r) { const q = poseMelchor(t, pa), k = mirar(pr.x, pr.z, pr.giro, V3(q.x, 1.4, q.z), 1.48, 1.0); pr.cabeza = k.cabeza; pr.ojos = { ...k.ojos, abiertos: 1, feliz: 0.4 }; pr.boca = { sonrisa: 0.9, abierta: 0.4, ancho: 1.1 }; }
   return pr;
@@ -95,7 +95,7 @@ function poseMica(t, pa) {
 const reyBase = (P, t, f = 0) => ({ x: P.x, y: 0, z: P.z, giro: P.giro, inclina: 0.01, ...CARA.neutra, ...BRAZOS.costado, t: t + f, cabeza: { giro: 0, asiente: 0.02, ladea: 0.015 * Math.sin(t * 0.8 + f) }, ojos: { abiertos: 1, x: 0, y: 0, feliz: 0.1 }, cejas: { alto: 0.35, ang: 0.35 }, boca: { sonrisa: 0.25, abierta: 0, ancho: 1 } });
 const miraP = (pr, P, u = 1, y = 1.52, lim = 0.85) => { const m = mirar(pr.x, pr.z, pr.giro, V3(P.x, y, P.z), 1.52, lim); pr.cabeza = { giro: lerp(pr.cabeza.giro, m.cabeza.giro, u), asiente: lerp(pr.cabeza.asiente, m.cabeza.asiente, u), ladea: pr.cabeza.ladea }; pr.ojos = { ...pr.ojos, x: lerp(pr.ojos.x, m.ojos.x, u), y: lerp(pr.ojos.y, 0, u) }; };
 const pulso = (t, a, b, r = 0.18) => eio(sg(t, a, a + r)) * (1 - eio(sg(t, b, b + r)));
-const RIDE = (t) => { const u = sg(t, T.q3r - 0.04, T.c + 0.1); return { x: lerp(2.55, -1.35, u), z: 1.95 }; };
+const RIDE = (t) => { const u = sg(t, T.q3r - 0.04, T.c + 0.1); return { x: lerp(1.98, -0.98, u), z: 1.95 }; };
 function poseMelchor(t, pa) {
   if (t < T.p4e + 0.01 || (t >= P2 && t < T.q2)) {
     const pr = reyBase(RD.me, t); pr.celular = 1; pr.manoI = [0.2, 0.45, 0.42]; pr.codoI = [0.9, -0.8, -0.1]; pr.manoD = [-0.27, 0.0, 0.16];
@@ -112,12 +112,13 @@ function poseMelchor(t, pa) {
   }
   if (t < T.q3r) { // en el local
     const u = eio(sg(t, T.q3 - 0.1, T.q3 + 0.55)), pr = reyBase(RL.me, t); pr.x += 0.55 * (1 - u); pr.z -= 0.5 * (1 - u); pr.paso = (1 - u) * 0.8; miraP(pr, PA, 1, 1.45); pr.manoI = [0.22, 0.24, 0.26]; pr.manoD = [-0.22, 0.24, 0.26]; pr.codoI = [0.9, -0.7, -0.1]; pr.codoD = [-0.9, -0.7, -0.1];
+    if (pa === "Q3") { pr.giro = -0.92; pr.cabeza = { giro: -0.3, asiente: 0.06, ladea: 0.02 }; pr.ojos.x = -0.5; }
     if (pa === "Q3m") { pr.cejas = { alto: 0.35, ang: 0.2 }; pr.boca.sonrisa = 0.1; pr.cabeza = { giro: 0.0, asiente: 0.02, ladea: 0 }; pr.ojos = { abiertos: 1, x: 0, y: -0.05, feliz: 0 }; }
     if (pa === "Q3t") { // mira a Gaspar, mira a Baltasar; los dos miran para otro lado
       const a = pulso(t, T.q3t + 0.04, T.q3t + 0.26, 0.14), b = pulso(t, T.q3t + 0.34, T.me19 - 0.12, 0.14); pr.giro = -0.35; pr.cabeza = { giro: -0.12 + 0.55 * a + 0.85 * b, asiente: 0.04 + 0.12 * sg(t, T.me19 - 0.1, T.me19 + 0.1), ladea: 0.03 }; pr.ojos = { abiertos: 1, x: 0.6 * Math.max(a, b) - 0.25 * (1 - Math.max(a, b)), y: 0, feliz: 0 }; pr.cejas = { alto: 0.75, ang: 0.75 }; pr.boca.sonrisa = 0.05; }
     HAB(pr, t, [["me15"], ["me17"]], 0.85); HAB(pr, t, [["me19"]], 0.6); return pr;
   }
-  const q = RIDE(t), pr = reyBase({ ...q, giro: -Math.PI / 2 }, t); Object.assign(pr, { y: 0.105, monta: 1, vuelo: 0.95, inclina: 0.14, respira: 0, ladea: 0.02 * Math.sin(t * 9) }); pr.cabeza = { giro: 0.62, asiente: -0.1, ladea: 0.06 }; pr.ojos = { abiertos: 1, x: 0.3, y: 0.05, feliz: 0.5 }; pr.cejas = { alto: 1, ang: 0.35 }; pr.boca = { sonrisa: 1, abierta: 0.75, ancho: 1.15 }; return pr;
+  const q = RIDE(t), pr = reyBase({ ...q, giro: -Math.PI / 2 }, t); Object.assign(pr, { y: 0.105, monta: 1, vuelo: 0.95, inclina: 0.14, respira: 0, ladea: 0.02 * Math.sin(t * 9) }); pr.cabeza = { giro: 0.8, asiente: -0.08, ladea: 0.06 }; pr.ojos = { abiertos: 1, x: 0.3, y: 0.05, feliz: 0.5 }; pr.cejas = { alto: 1, ang: 0.35 }; pr.boca = { sonrisa: 1, abierta: 0.75, ancho: 1.15 }; return pr;
 }
 function poseGaspar(t, pa) {
   if (t < T.q2) {
@@ -148,7 +149,8 @@ function poseCamello(t, pa) {
   if (t < T.q2) {
     const c = { ...CAMD, t, mastica: 1, parpado: 0.4 + 0.45 * Math.max(0, Math.sin(t * 1.7) - 0.93) / 0.07, gira: -0.12 + 0.08 * Math.sin(t * 0.7), asiente: 0.1, mira: [0.2, -0.2] };
     if (pa === "P2e") return { ...c, mastica: 0, parpado: 1, asiente: 0.42 + 0.03 * Math.sin(t * 2.6), ladea: 0.16 };
-    if (pa === "P4c") return { ...c, mastica: 1 - sg(t, T.ba9 - 0.1, T.ba9), gira: 0.1 };
+    if (pa === "P4c") return { ...c, y: c.y - 0.85 * eio(sg(t, T.ba9 - 0.3, T.ba9 + 0.12)), mastica: 1 - sg(t, T.ba9 - 0.1, T.ba9), gira: 0.1 };
+    if (pa === "Q1b") return { ...c, y: c.y - 0.95 };
     if (pa === "P4e") { const d = t - T.p4e, u = eio(sg(d, 0.0, 0.16)), n = d > 0.18 ? Math.sin((d - 0.18) * 13) * 0.4 * (1 - sg(d, 0.68, 0.8)) : 0; return { ...c, mastica: 0, giro: 0, gira: lerp(-0.25, 0, u) + n, asiente: 0.0, parpado: 0.34, mira: [-n * 0.9, 0.05], ladea: n * 0.12 }; }
     return c;
   }

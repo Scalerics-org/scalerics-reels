@@ -128,8 +128,8 @@ const CHIP = `
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 70px; right: 70px; top: 128px; padding: 2px 4px 18px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
-    P .tx { font: 900 164px/1.0 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${CR}; white-space: nowrap; }
+    P .caja { position: absolute; left: 70px; right: 70px; top: 112px; padding: 0 4px 16px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
+    P .tx { font: 900 160px/1.0 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${CR}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 26px; color: ${NAVY}; }
     P .sel b { position: absolute; inset: 2px 0 -10px; background: ${G}; border-radius: 18px; }
     P .sel em { position: relative; font-style: normal; }`,
@@ -139,7 +139,7 @@ const CHIP = `
 }
 // los chips de lugar y hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", 0, T.sube, "Oriente, 18:00.", "", 1400], ["s02-chip", T.p1b, T.p1c, "Casa Pao, 12:00.", "", 190],
+  ["s01-chip", 0, T.sube, "Oriente, 18:00.", "", 1484], ["s02-chip", T.p1b, T.p1c, "Casa Pao, 12:00.", "", 190],
   ["s03-chip", T.p3, T.p3i, "Jueves 31, 12:00.", "", 190],
   ["s04-chip", r2(P2 + 0.02), T.q1i, "Oriente, 18:00.", "verde", 190], ["s05-chip", T.q2, T.q2i, "Miércoles 30, 12:10.", "verde", 190],
   ["s06-chip", T.q3, T.q3b, "Martes 5, 18:00.", "verde", 190],
@@ -292,7 +292,7 @@ viento(0, T.p1b); voz("me1", T.me1, 0.5); whoosh(T.p1b - 0.04, -46); s("sfx/noti
 local(T.p1b, T.p1c); voz("pa2", T.pa2, 0.5); viento(T.p1c, T.p1d); whoosh(T.p1c - 0.04, -47); voz("me3", T.me3, 0.5); s("sfx/k-cloth_2.wav", T.p1c + 0.2, 0, { techo: -45 });
 local(T.p1d, T.p2e); whoosh(T.p1d - 0.04, -49); voz("pa4", T.pa4, 0.5);
 whoosh(T.p2 - 0.04, -47); noti(T.p2 + 0.06, -43); voz("mi5", T.mi5, 0.5); voz("pa4", T.pa4b, 0.5);
-s("sfx/k-page-turn.wav", T.p2c, 0, { techo: -40 }); for (let i = 0; i < 9; i++) tic(T.p2c + 0.1 + 0.85 * Math.sqrt(i / 8), -39 + i * 0.3); s("sfx/notification.mp3", T.p2c + 0.25, 0, { techo: -43, dur: 0.35, fin: 0.12 });
+s("sfx/k-page-turn.wav", T.p2c, 0, { techo: -40 }); for (let i = 0; i < 9; i++) tic(T.p2c + 0.1 + 0.85 * Math.sqrt(i / 8), -41 + i * 0.3); s("sfx/notification.mp3", T.p2c + 0.25, 0, { techo: -43, dur: 0.35, fin: 0.12 });
 s("sfx/glitch-1.mp3", T.plata, 0, { desde: 0.2, techo: -38, dur: 0.24, fin: 0.06 }); pop(T.plata + 0.02, -38);
 viento(T.p2e, T.p3); whoosh(T.p2e - 0.04, -46); for (const d of [0.12, 0.34, 0.56]) s("sfx/key-press.mp3", T.p2e + d, 0, { techo: -46 });
 // P3
@@ -312,7 +312,7 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 0.8, dur: r2(T.q3m - P2), fi: 0.4, fin: 0.04, techo: -41.5 });   // se corta en la pausa de "Melchor."
 viento(P2, T.q1i, -48); voz("me1", T.me1b, 0.5); whoosh(T.q1i - 0.04, -47);
 toque(T.elegir, -38.5); whoosh(T.elegir + 0.04, -50); toque(T.rivera, -38.5); ding(T.web2 + 0.02, -43); voz("me10", T.me10, 0.5);
-viento(T.q1v, T.q1p, -48); whoosh(T.q1v - 0.04, -49); toque(T.pago, -38); ding(T.pago + 0.08, -37.5); for (let i = 0; i < 9; i++) s("sfx/k-tick-2.wav", T.lista + 0.04 + i * 0.075, 0, { techo: -42 });
+viento(T.q1v, T.q1p, -48); whoosh(T.q1v - 0.04, -49); toque(T.pago, -38); ding(T.pago + 0.08, -37.5); for (let i = 0; i < 9; i++) s("sfx/k-tick-2.wav", T.lista + 0.04 + i * 0.075, 0, { techo: -43.5 });
 toque(T.artigas, -38.5); s("sfx/k-tono.wav", T.web5, 0, { techo: -43, lp: 3400 }); voz("me11", T.me11, 0.5); pop(T.rotA, -42);
 viento(T.q1b, T.q1r, -48); whoosh(T.q1b - 0.04, -48); voz("ba12", T.ba12, 0.5); toque(T.retira, -38); ding(T.retira + 0.08, -38);
 // Q2
@@ -322,8 +322,8 @@ s("sfx/campanita.wav", T.q3 - 0.02, 0, { techo: -36, dur: 1.2, fin: 0.4 }); s("s
 voz("pa16", T.pa16, 0.5); whoosh(T.q3b - 0.04, -49); voz("me17", T.me17, 0.5);
 s("bgm/pizzicato-lleno.wav", T.q3p, 0, { loop: true, desde: 6.0, dur: r2(T.q3t - T.q3p), fi: 0.2, fin: 0.04, techo: -41.5 });   // otra vez seca antes de "Ese es mío."
 pop(T.q3p + 0.05, -44); whoosh(T.q3e - 0.04, -48); voz("pa18", T.pa18, 0.5); whoosh(T.q3t - 0.04, -49); voz("me19", T.me19, 1);
-s("bgm/pizzicato-lleno.wav", T.q3r - 0.02, 0, { loop: true, desde: 0.8, dur: r2(DUR - T.q3r + 0.02), fi: 0.03, fin: 0.5, techo: -40 });
-s("sfx/bsb-rueditas.wav", T.q3r, 0, { techo: -37, dur: 1.15, fin: 0.25 }); s("sfx/k-cloth_1.wav", T.q3r + 0.15, 0, { techo: -40 }); s("sfx/k-cloth_2.wav", T.q3r + 0.5, 0, { techo: -41 });
+s("bgm/pizzicato-lleno.wav", T.q3r - 0.02, 0, { loop: true, desde: 0.8, dur: r2(DUR - T.q3r + 0.02), fi: 0.03, fin: 0.5, techo: -41 });
+s("sfx/bsb-rueditas.wav", T.q3r, 0, { techo: -40, dur: 1.15, fin: 0.25 }); s("sfx/k-cloth_1.wav", T.q3r + 0.15, 0, { techo: -40 }); s("sfx/k-cloth_2.wav", T.q3r + 0.5, 0, { techo: -43 });
 // C
 voz("pa20", T.pa20, 0.5); pop(T.palabra + 0.02, -40); pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja (no en las pausas mudas)
