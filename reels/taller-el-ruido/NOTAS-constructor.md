@@ -85,3 +85,4 @@ Q3t 37,92 · Q3w 40,29 · Q4 41,96 (CLAC 42,32, Maxi 42,86) · Q4o 44,05 · Q4e 
 - **Palmadas (sonido):** pasaaltos 350 Hz, ~4 dB más en 500 Hz-4 kHz; la segunda 0,08 s después (la imagen, 0,03: si no, el contacto caía pegado al corte). Sin voz, máximo -31,2.
 - Bajas: patente oculta en P1w, vidrios oscuros en la esquina (P3c, Q5c), burbuja de w6 más chica y arriba, pulso del toque dentro del botón, coma de la portada.
 - No hechas: cabezas de Walter y Óscar pegadas en 39,5 (pedía mover el encuadre) y la "c" de "hace" (voces).
+- **Render final** (30 fps): 29 min 8 s, 1590 cuadros, 53,0 s, 1080x1920, -13,98 LUFS, pico -2,7 dBTP. check: 0 errores. Mirado: 5 cuadros seguidos en cada corte, 25,4-25,7 y 42,2-42,7 cuadro por cuadro, y el resto a 2 por segundo.
