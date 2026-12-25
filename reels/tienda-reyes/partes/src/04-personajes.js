@@ -22,6 +22,7 @@ const melchor = crearRey(REYES.melchor), gaspar = crearRey(REYES.gaspar), baltas
 const camello = crearCamello(); const CAMK = 1.5; camello.raiz.scale.setScalar(CAMK); scene.add(camello.raiz);
 const BOCADO = new THREE.Group(); camello.mand.add(BOCADO); BOCADO.visible = false;   // el pasto que mastica en el cierre
 for (let i = 0; i < 9; i++) { const s = i % 2 ? 1 : -1, m = mesh(new THREE.ConeGeometry(0.009, 0.2, 5), mat(i % 3 ? 0x86a83c : 0xa8b85a, 0.9), s * 0.05, -0.045, 0.28 + i * 0.015); m.rotation.set((i - 4) * 0.12, 0, s * -(1.2 + (i % 3) * 0.2)); BOCADO.add(m); }
+for (const b of mica.brazos) b.puno.material = mat(MARCA.cr, 0.6);   // (r2) puños crema: la manga navy se perdía contra la tapa
 const REY3 = [melchor, gaspar, baltasar], TODOS = [paola, mica, ...REY3];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // Paola despeinada (P3 y P4): mechones sueltos que salen del rodete y de la frente

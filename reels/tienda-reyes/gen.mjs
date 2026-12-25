@@ -252,7 +252,7 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 70px; right: 70px; top: 1506px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 70px; right: 70px; top: 1532px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 46px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Tu tienda online,</div><div class="a">con el día que llega</div><div class="b">scalerics.com</div></div>`,
@@ -303,11 +303,11 @@ local(T.p4, T.p4c); whoosh(T.p4 - 0.04, -47); s("sfx/bsb-marcador.wav", T.marca 
 viento(T.p4c, P1 + 0.02, -49); voz("ba9", T.ba9, 0.5);
 s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.75, fin: 0.25 }); for (const d of [0.34, 0.58]) whoosh(T.p4e + d, -46);
 // ---- cartel ----
-s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -43 });
+s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -46 });
 s("voice/narrador.wav", P1 + 0.02, 1.5, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.02 + LEN.nar + 0.45)]);
 s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -40, sinDuck: true });
 for (const d of [0.08, 0.34, MAS + 0.02, MAS + 0.22]) pop(P1 + d + 0.02, -44);
-s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
+s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -45 });
 // ---- parte 2 ----
 s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 0.8, dur: r2(T.q3m - P2), fi: 0.4, fin: 0.04, techo: -41.5 });   // se corta en la pausa de "Melchor."
 viento(P2, T.q1i, -48); voz("me1", T.me1b, 0.5); whoosh(T.q1i - 0.04, -47);
@@ -318,7 +318,7 @@ viento(T.q1b, T.q1r, -48); whoosh(T.q1b - 0.04, -48); voz("ba12", T.ba12, 0.5); 
 // Q2
 local(T.q2, T.q3r + 1.15); whoosh(T.q2 - 0.04, -46); s("sfx/k-book_place_1.wav", T.q2 + 0.06, 0, { techo: -41 }); voz("mi13", T.mi13, 0.5); whoosh(T.q2i - 0.04, -48); voz("pa14", T.pa14, 0.5);
 // Q3
-s("sfx/campanita.wav", T.q3 - 0.02, 0, { techo: -36, dur: 1.2, fin: 0.4 }); s("sfx/puerta-abre.wav", T.q3 - 0.12, 0, { techo: -41, dur: 0.6, fin: 0.2 }); pasos(T.q3 + 0.02, T.q3 + 0.62, -41, 0.15); voz("me15", T.me15, 0.5);
+s("sfx/campanita.wav", T.q3 - 0.02, 0, { techo: -37.5, dur: 1.2, fin: 0.4 }); s("sfx/puerta-abre.wav", T.q3 - 0.12, 0, { techo: -41, dur: 0.6, fin: 0.2 }); pasos(T.q3 + 0.02, T.q3 + 0.62, -41, 0.15); voz("me15", T.me15, 0.5);
 voz("pa16", T.pa16, 0.5); whoosh(T.q3b - 0.04, -49); voz("me17", T.me17, 0.5);
 s("bgm/pizzicato-lleno.wav", T.q3p, 0, { loop: true, desde: 6.0, dur: r2(T.q3t - T.q3p), fi: 0.2, fin: 0.04, techo: -41.5 });   // otra vez seca antes de "Ese es mío."
 pop(T.q3p + 0.05, -44); whoosh(T.q3e - 0.04, -48); voz("pa18", T.pa18, 0.5); whoosh(T.q3t - 0.04, -49); voz("me19", T.me19, 1);
