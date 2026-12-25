@@ -14,9 +14,10 @@ GL.h19 = crearGlobo(["¿Ya?"], 160);
 GL.u20 = crearGlobo(["Dijiste", "[el dieciocho.]"], 92);
 GL.n21 = crearGlobo(["¿Se tomó [licencia?]"], 80);
 GL.u22 = crearGlobo(["[Media hora.]"], 92);
+const ROSA = "#f29a8c";
 const ROT_ = {
-  plata2: crearRotulo([["9 de 14, cerrados", null, 62], ["$ 216.000 de vuelta", ROJO, 84]], 60),
-  plata: crearRotulo([["9 de 14, cerrados", null, 74], ["$ 216.000", ROJO, 150], ["de vuelta", ROJO, 92]], 60),
+  plata2: crearRotulo([["$ 216.000", null, 118], ["de vuelta al depósito", ROSA, 66]], 56),
+  plata: crearRotulo([["9 de 14, cerrados", ROSA, 66], ["$ 216.000", null, 156], ["de vuelta al depósito", ROSA, 74]], 56),
   q1: crearRotulo([["Le llega solo", null, 60], ["a cada comercio", VERDE, 72]], 56),
   q2: crearRotulo([["Ya saltea", null, 62], ["a los cerrados", VERDE, 84]], 56),
   q4: crearRotulo([["$ 216.000", VERDE, 108], ["que no salieron a pasear", null, 60]], 52),
@@ -28,23 +29,23 @@ const CAM_P1 = [CX + 0.05, 1.62, 5.3, CX, 1.78, 0, 47];
 const CAM_1R = [CX - 0.62, 1.5, 2.2, CX + 0.58, 1.48, 0.85, 42];
 const camP2 = (X) => [X, 2.0, 4.05, X, 2.02, 0, 41];
 const CAM_P2A = camP2(CX + LOC.sus), CAM_P2B = camP2(CX + LOC.wal);
-const CAM_3A = [HX - 0.05, 1.55, 4.9, HX, 1.62, 0, 44];
-const CAM_P3 = [HX + 0.05, 1.55, 4.55, HX, 1.62, 0, 45];
-const insHoja = (n) => { const y = HOJA_Y - HH * (n + 0.5) + 0.2; return [HX, y - 0.02, 1.66, HX, y, 0, 52]; };   // el doblez n al medio, el anterior arriba
+const CAM_3A = [HX - 0.05, 1.5, 4.9, HX, 1.5, 0, 40];
+const CAM_P3 = [HX + 0.05, 1.5, 4.3, HX, 1.5, 0, 41];
+const insHoja = (n) => { const y = n === 3 ? HOJA_Y - HH * 3 - HG / 2 - 0.02 : HOJA_Y - HH * (n > 3 ? n - 0.5 : n + 0.5) - (n > 3 ? HG : 0) + (n > 3 ? 0.2 : 0.02); return [HX, y + 0.02, n === 3 ? 3.55 : 3.4, HX, y, 0, 24.6]; };   // el doblez n al medio, el anterior arriba
 const CAM_POV = [HX - 0.02, 1.5, 0.05, HX + 0.05, 1.4, 1.8, 46];
-const CAM_3M = [HX - 0.0, 1.5, 3.95, HX, 1.42, 0.8, 45];
+const CAM_3M = [HX - 0.0, 1.4, 3.95, HX, 1.28, 0.8, 43];
 const CAM_P4 = [MX + 0.1, 1.55, 5.3, MX, 1.75, 0, 48];
 const CAM_4R = [MX - 0.2, 1.5, 3.55, MX + 0.03, 1.3, 1.1, 42];
 const CAM_Q1 = [HX + 0.35, 1.5, 3.7, HX, 1.62, 0.2, 44];
 const CAM_1H = [HX - 0.35, 1.5, 2.45, HX, 1.55, 0.5, 42];
 const CAM_Q2 = [BX + 1.8, 1.72, 2.45, BX - 0.52, 1.5, -0.15, 54];
 const CAM_3AA = [BX + 1.35, 1.64, 1.95, BX - 0.9, 1.45, 0.0, 52];
-const CAM_Q4 = [HX + 0.0, 1.35, -4.9, HX - 0.05, 1.42, 0.6, 46];
+const CAM_Q4 = [HX - 0.06, 1.35, -5.0, HX - 0.12, 1.42, 0.6, 46];
 const CAM_4H = [HX + 0.35, 1.5, 1.35, HX - 0.16, 1.58, -0.75, 45];
-const CAM_4U = [HX - 0.05, 1.5, -1.2, HX + 0.2, 1.42, 1.3, 46];
-const CAM_Q5 = [OX, 1.62, 4.5, OX, 1.64, 0, 46];
-const CAM_5B = [OX + 0.05, 1.68, 3.7, OX + 0.05, 1.76, 0, 45];
-const CAM_C = [OX + 0.02, 1.5, -0.3, OX + 0.04, 1.08, -2.4, 54];
+const CAM_4U = [HX - 0.05, 1.5, -2.0, HX + 0.2, 1.36, 1.3, 45];
+const CAM_Q5 = [OX, 1.78, 4.5, OX, 1.6, 0, 46];
+const CAM_5B = [OX + 0.03, 1.82, 3.9, OX + 0.03, 1.68, 0, 45];
+const CAM_C = [OX + 0.05, 1.5, -0.25, OX + 0.07, 1.08, -2.4, 55];
 const fijo = (T0, C, T1, k = 0.05) => [[T0, ...C], [T1, ...push(C, k)]];
 const PLANOS = [
   ["P1", 0, fijo(0, CAM_P1, T.p1r, 0.015)],
@@ -58,7 +59,7 @@ const PLANOS = [
   ["P3r1", T.p3r1, fijo(T.p3r1, CAM_POV, T.p3i2, 0.03)],
   ["P3i2", T.p3i2, fijo(T.p3i2, insHoja(2), T.p3r2, 0.05)],
   ["P3r2", T.p3r2, fijo(T.p3r2, CAM_POV, T.p3i3, 0.1)],
-  ["P3i3", T.p3i3, fijo(T.p3i3, insHoja(3), T.p3r3, 0.1)],
+  ["P3i3", T.p3i3, fijo(T.p3i3, insHoja(3), T.p3r3, 0.09)],
   ["P3r3", T.p3r3, fijo(T.p3r3, push(CAM_POV, 0.06), T.p3i4, 0.03)],
   ["P3i4", T.p3i4, fijo(T.p3i4, insHoja(4), T.p3m, 0.05)],
   ["P3m", T.p3m, fijo(T.p3m, CAM_3M, T.p4, 0.06)],
@@ -78,7 +79,7 @@ const PLANOS = [
   ["Q4", T.q4, fijo(T.q4, CAM_Q4, T.q4h, 0.05)],
   ["Q4h", T.q4h, fijo(T.q4h, CAM_4H, T.q4u, 0.06)],
   ["Q4u", T.q4u, fijo(T.q4u, CAM_4U, T.q4p, 0.04)],
-  ["Q4p", T.q4p, fijo(T.q4p, CAM_4U, T.q5, 0.0)],
+  ["Q4p", T.q4p, fijo(T.q4p, CAM_1H, T.q5, 0.0)],
   ["Q5", T.q5, fijo(T.q5, CAM_Q5, T.q5b, 0.05)],
   ["Q5b", T.q5b, fijo(T.q5b, CAM_5B, T.c, 0.06)],
   ["C", T.c, fijo(T.c, CAM_C, DUR, 0.03)],

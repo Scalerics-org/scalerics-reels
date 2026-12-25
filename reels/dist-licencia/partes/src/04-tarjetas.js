@@ -80,7 +80,7 @@ function ponerGlobo(g, cx, cy, s, objetivo, orden = 0) {
   g.position.set((cx - 540) * k, (960 - cy) * k, -1);
   g.scale.set(k * PXK * s, k * PXK * s, k * PXK * s);
   g.traverse((o) => { if (o.isMesh) o.renderOrder = 40 + orden * 6 + (o.userData.orden || 0); });
-  cola.visible = !!objetivo;
+  cola.visible = !!objetivo; cola.scale.set(1, 1, 1);
   if (!objetivo) return;
   const [ox, oy] = objetivo;
   const lado = cl((ox - cx) / (Wg / 2), -0.8, 0.8);

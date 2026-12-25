@@ -21,7 +21,7 @@ v 01-ruso-b  u1  1.1   # "Cerrado por licencia."
 v 02-ruben-b r2  1.06   # "¿Quién cierra en enero?"
 v 03-ruso-a  u3  1.06   # "Todos, jefe."
 v 04-ruben-a r4  1.12   # "Héctor no cierra nunca."
-v 05-ruso-a  u5  1.06 0.61:1.00:0.26   # "Rubén: te avisé."
+v 05-ruso-c  u5  1.12 0.58:1.01:0.26   # "Rubén: te avisé." (r1)
 v 06-ruben-a r6  1.0                         # "¿Cuándo?"
 ffmpeg -loglevel error -y -i partes/rec/07-ruso-b.wav -af "atrim=0.2:2.42,asetpts=PTS-STARTPTS" -ar 48000 -ac 1 partes/rec/07-ruso-bx.wav   # la toma repetía "en diciembre" al final: afuera
 v 07-ruso-bx u7  1.1  0.89:1.40:0.22   # "En diciembre. Dos veces."
@@ -29,18 +29,18 @@ v 08-ruben-a r8  1.0                         # "¿A mí?"
 v 09-ruso-a  u9  1.0                         # "Sí, a vos."
 v 10-ruso-a  u10 1.1   # "Saludos al Ruso."
 v 11-ruben-a r11 1.13   # "Los fideos pasearon más que yo."
-v 13-hector-a h13 1.08 0.65:1.02:0.28   # "Por fin. Alguien que anota."
+v 13-hector-c h13 1.12 0.70:0.99:0.20   # "Por fin. Alguien que anota." (r1)
 v 14-ruben-a r14 1.0                         # "¿No parás?"
 v 15-ruso-b  u15 1.08   # "Están de licencia."
-v 16-ruben-c r16 1.1 0.51:0.94:0.2   # "Pará. Hay un cartel."
+v 16-ruben-d r16 1.0  0.60:0.76:0.14   # "Pará. Hay un cartel." (r1)
 v 17-ruso-c  u17 1.04 0.43:0.79:0.27   # "Rubén: gracias por preguntar."
 v 18-ruso-a  u18 1.08 0.57:0.87:0.22   # "¿Y vos, cuándo cerrás?"
-v 19-hector-b h19 1.0                        # "¿Ya?"
+v 19-hector-a h19 1.0   # "¿Ya?" (r1)
 v 20-ruso-a  u20 1.05   # "Dijiste el dieciocho."
 v 21-nico-a  n21 1.08   # "¿Se tomó licencia?"
 v 22-ruso-a  u22 1.0                         # "Media hora."
-v 23-ruben-e r23 1.18   # "Comentá ENERO y te mando cómo funciona para tu distribuidora."
-v 12-narrador-b narrador 1.08                # el cartel
+v 23-ruben-e r23 1.22 1.10:1.37:0.08   # "Comentá ENERO y te mando cómo funciona para tu distribuidora." (r1)
+v 12-narrador-b narrador 1.12                # el cartel
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i $f -af "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse" -ar 48000 -ac 1 partes/tmp/n.wav
@@ -52,7 +52,7 @@ cp -n partes/tmp/pal-23-ruben-*.json partes/tmp/pal-12-narrador-b.json partes/re
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/rec/pal-23-ruben-e.json","assets/voice/palabras-r23.json",1.18);
-esc("partes/rec/pal-12-narrador-b.json","assets/voice/palabras-nar.json",1.08);
+esc("partes/rec/pal-23-ruben-e.json","assets/voice/palabras-r23.json",1.22,[[1.10,1.37,0.08]]);
+esc("partes/rec/pal-12-narrador-b.json","assets/voice/palabras-nar.json",1.12);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

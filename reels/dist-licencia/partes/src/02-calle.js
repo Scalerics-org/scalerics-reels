@@ -12,11 +12,11 @@ const mano = (x, s, cx, y, px0, color = TINTA, rot = 0) => { const px = cabe(x, 
 const cintaM = new THREE.MeshStandardMaterial({ color: 0xd8c98f, roughness: 0.6, transparent: true, opacity: 0.88 });
 function cinta(g, x, y, rot) { const c = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.075), cintaM); c.position.set(x, y, 0.006); c.rotation.z = rot; g.add(c); }
 // lineas: [texto, y (0-1), px (sobre 1000 de ancho), color, rot, cx (0-1)]
-function crearCartel(W, H, lineas) {
+function crearCartel(W, H, lineas, conCinta = true) {
   const g = new THREE.Group(), pw = 1000, ph = Math.round((1000 * H) / W);
   const tex = lienzo(pw, ph, (x, w, h) => { papelBase(x, w, h); for (const [s, y, px, c, r, cx] of lineas) mano(x, s, (cx ?? 0.5) * w, y * h, px, c ?? TINTA, r ?? 0); });
   const p = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.16 })); p.castShadow = true; p.receiveShadow = true; g.add(p);
-  cinta(g, -W / 2 + 0.03, H / 2 - 0.02, 0.7); cinta(g, W / 2 - 0.03, H / 2 - 0.02, -0.7);
+  if (conCinta) { cinta(g, -W / 2 + 0.03, H / 2 - 0.02, 0.7); cinta(g, W / 2 - 0.03, H / 2 - 0.02, -0.7); }
   g.userData = { W, H, tex }; return g;
 }
 // el subrayado verde que acompaña la voz (una barra debajo de cada renglón)
@@ -73,21 +73,21 @@ CARTEL_G.rotation.z = 0.02; CARTEL_S.rotation.z = -0.025; CARTEL_W.rotation.z = 
 CAL.add(CARTEL_G, CARTEL_S, CARTEL_W);
 const SUB_G = [crearSub(CARTEL_G, -0.6, 0.6, 0.322, 0.026), crearSub(CARTEL_G, -0.6, 0.6, 0.022, 0.026)];
 // ---- LA HOJA DE HÉCTOR: cinco paneles con bisagra. Cada doblez cae desde la cámara (de canto) hasta quedar plano, con un rebote ----
-const HW = 0.82, HH = 0.45, HOJA_Y = 2.38;
-function crearHoja(paneles) {
+const HW = 0.7, HH = 0.36, HOJA_Y = 2.12, HG = 0.6;   // HG: el panel grande ("Sí, a vos.", en dos renglones)
+function crearHoja(paneles, altos = []) {
   const g = new THREE.Group(); g.position.set(LOC.hec, HOJA_Y, -0.02); CAL.add(g); const P = [];
   let padre = g;
   paneles.forEach((lineas, i) => {
-    const b = new THREE.Group(); b.position.y = i ? -HH : 0; padre.add(b);
-    const tex = lienzo(1000, Math.round((1000 * HH) / HW), (x, w, h) => {
+    const b = new THREE.Group(), h1 = altos[i] ?? HH; b.position.y = i ? -(altos[i - 1] ?? HH) : 0; padre.add(b);
+    const tex = lienzo(1000, Math.round((1000 * h1) / HW), (x, w, h) => {
       x.fillStyle = i % 2 ? "#f3efdf" : "#f8f5e8"; x.fillRect(0, 0, w, h);
       if (i) { const d = x.createLinearGradient(0, 0, 0, 34); d.addColorStop(0, "rgba(120,112,86,0.5)"); d.addColorStop(1, "rgba(120,112,86,0)"); x.fillStyle = d; x.fillRect(0, 0, w, 34); }
       const d2 = x.createLinearGradient(0, h - 26, 0, h); d2.addColorStop(0, "rgba(255,255,255,0)"); d2.addColorStop(1, "rgba(150,142,112,0.45)"); x.fillStyle = d2; x.fillRect(0, h - 26, w, 26);
       for (const [s, y, px, c] of lineas) mano(x, s, w / 2, y * h, px, c ?? TINTA);
     });
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(HW, HH), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.16 })); m.position.y = -HH / 2; m.castShadow = m.receiveShadow = true; b.add(m);
-    const subs = lineas.map(([s, y, px]) => { const med = document.createElement("canvas").getContext("2d"); med.font = CAV(cabe(med, s, px)); const a = (med.measureText(s).width / 1000) * HW; return crearSub(b, -a / 2, a / 2, -y * HH - (px / 1000) * HW * 0.42, 0.02); });
-    P.push({ b, subs }); padre = b;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(HW, h1), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.16 })); m.position.y = -h1 / 2; m.castShadow = m.receiveShadow = true; b.add(m);
+    const subs = lineas.map(([s, y, px]) => { const med = document.createElement("canvas").getContext("2d"); med.font = CAV(cabe(med, s, px)); const a = (med.measureText(s).width / 1000) * HW; return crearSub(b, -a / 2, a / 2, -y * h1 - (px / 1000) * HW * 0.42, 0.02); });
+    P.push({ b, subs, h1 }); padre = b;
   });
   cinta(P[0].b, -HW / 2 + 0.02, -0.02, 0.7); cinta(P[0].b, HW / 2 - 0.02, -0.02, -0.7);
   // lo que queda sin abrir: el paquetito doblado asoma abajo del último panel
@@ -98,20 +98,20 @@ function crearHoja(paneles) {
 // abre = cuántos dobleces ya abiertos (con fracción: el que está cayendo). El título (panel 0) siempre abierto
 function ponerHoja(h, abre) {
   const { P, paq } = h.userData, n = P.length - 1; let y = -HH;
-  P.forEach(({ b, subs }, i) => { subs.forEach((s) => (s.visible = false)); if (!i) return; const u = cl(abre - (i - 1)); b.visible = u > 0.02; const v = u <= 0 ? 0 : u; const c = v < 0.72 ? Math.cos((v / 0.72) * Math.PI / 2) : 0.13 * Math.sin(((v - 0.72) / 0.28) * Math.PI); b.rotation.x = -Math.PI / 2 * c; if (u > 0.7) y -= HH; });
+  P.forEach(({ b, subs, h1 }, i) => { subs.forEach((s) => (s.visible = false)); if (!i) return; const u = cl(abre - (i - 1)); b.visible = u > 0.02; const v = u <= 0 ? 0 : u; const c = v < 0.72 ? Math.cos((v / 0.72) * Math.PI / 2) : 0.13 * Math.sin(((v - 0.72) / 0.28) * Math.PI); b.rotation.x = -Math.PI / 2 * c; if (u > 0.7) y -= h1; });
   paq.visible = abre < n - 0.3; paq.position.y = y - 0.008;
 }
 const HOJA_P = crearHoja([
-  [["CERRADO POR", 0.3, 205], ["LICENCIA", 0.72, 232]],
-  [["Rubén:", 0.29, 215], ["te avisé.", 0.71, 245]],
-  [["En diciembre.", 0.29, 205], ["Dos veces.", 0.71, 235]],
-  [["Sí, a vos.", 0.5, 305]],
-  [["Saludos", 0.29, 225], ["al Ruso.", 0.71, 235]],
-]);
+  [["CERRADO POR", 0.29, 195], ["LICENCIA", 0.72, 222]],
+  [["Rubén:", 0.3, 205], ["te avisé.", 0.73, 225]],
+  [["En diciembre.", 0.3, 195], ["Dos veces.", 0.73, 220]],
+  [["Sí,", 0.27, 400], ["a vos.", 0.7, 400]],
+  [["Saludos", 0.3, 205], ["al Ruso.", 0.73, 220]],
+], [HH, HH, HH, HG, HH]);
 const HOJA_Q = crearHoja([
-  [["CERRADO POR", 0.3, 205], ["LICENCIA", 0.72, 232]],
-  [["Rubén: gracias", 0.29, 200], ["por preguntar.", 0.71, 210]],
-  [["¿Y vos,", 0.27, 215], ["cuándo cerrás?", 0.71, 205]],
+  [["CERRADO POR", 0.29, 195], ["LICENCIA", 0.72, 222]],
+  [["Rubén: gracias", 0.3, 190], ["por preguntar.", 0.73, 195]],
+  [["¿Y vos,", 0.29, 200], ["cuándo cerrás?", 0.73, 195]],
 ]);
 // ---- el interior del Súper Héctor: piso, góndolas a los lados y al fondo, luz ----
 const INT_H = new THREE.Group(); INT_H.position.x = LOC.hec; CAL.add(INT_H);
@@ -138,10 +138,11 @@ fusionar(INT_H);
 // =====================================================================================================
 // CAJAS, ZORRA Y CAMIÓN
 // =====================================================================================================
+const cajaT3 = (l) => lienzo(640, 512, (x, w, h) => { x.fillStyle = "#c9a46b"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; rr(x, 24, 40, w - 48, h - 80, 22); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(24, 40, w - 48, h - 80, 22); x.stroke(); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; l.forEach((t, i) => { ajustar(x, t, 900, 138, w - 84); x.fillText(t, w / 2, 116 + i * 142); }); });
 const cajaT = (a, b, verde = false) => lienzo(640, 512, (x, w, h) => { x.fillStyle = "#c9a46b"; x.fillRect(0, 0, w, h); x.fillStyle = "#b8935a"; x.fillRect(0, 0, w, 26); x.fillRect(0, h - 26, w, 26); x.fillRect(w / 2 - 36, 0, 72, 92); x.fillStyle = verde ? "#5ce611" : "#f7f4e6"; rr(x, 36, 100, w - 72, h - 156, 22); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(36, 100, w - 72, h - 156, 22); x.stroke(); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, a, 900, 170, w - 120); x.fillText(a, w / 2, 212); ajustar(x, b, 800, 118, w - 120); x.fillText(b, w / 2, 364); });
 const KB = { x: 0.56, y: 0.45, z: 0.42 }, kGeo = rbox(KB.x, KB.y, KB.z, 0.015, 2);
 const kMat = (tex) => { const k = M.kraft, f = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 }); return [k, k, k, k, f, f]; };
-const K_FIJO = kMat(cajaT("FIJO", "MARTES")), K_HEC = kMat(cajaT("HÉCTOR", "PARA LA VUELTA", true));
+const K_FIJO = kMat(cajaT("FIJO", "MARTES")), K_HEC = kMat(cajaT3(["HÉCTOR", "PARA LA", "VUELTA"]));
 const crearCajaK = (m) => { const c = new THREE.Mesh(kGeo, m); c.castShadow = c.receiveShadow = true; return c; };
 function crearZorra(m, n = 2) {   // la carga mira a +z; las manijas atrás (z -0,06) a 1,2 m
   const g = new THREE.Group(), gm = mat(0xc7655b, 0.45, { metalness: 0.2 });
@@ -167,8 +168,9 @@ function crearCamion() {
   g.add(caja(CW + 0.1, 0.22, 0.18, M.navy, 0, 0.6, CZ + 2.18, 0.04));
   for (const s of [-1, 1]) for (const z of [1.0, 2.15, CZ + 1.2]) { g.add(mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.36, 22).rotateZ(Math.PI / 2), M.goma, s * (CW / 2 - 0.2), 0.5, z)); g.add(mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.38, 14).rotateZ(Math.PI / 2), M.cr3, s * (CW / 2 - 0.2), 0.5, z)); }
   // la carga: lleno hasta el techo, todas "FIJO · MARTES"
-  const carga = new THREE.Group(); g.add(carga); for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) { const c = crearCajaK(K_FIJO); c.position.set((i - 1.5) * 0.565, piso + 0.03 + KB.y / 2 + j * 0.455, 0.34 + 0.03 * ((i * 3 + j) % 3)); carga.add(c); }
-  carga.add(cajaS(CW - 0.2, 2.25, 0.3, M.kraft, 0, piso + 1.15, 0.85));
+  const carga = new THREE.Group(); g.add(carga); for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { if (j === 3 && i > 1) continue; const c = crearCajaK(K_FIJO);   // (r1) 14 de 20: cinco comercios sí recibieron
+    c.position.set((i - 1.5) * 0.565, piso + 0.03 + KB.y / 2 + j * 0.455, 0.34 + 0.03 * ((i * 3 + j) % 3)); carga.add(c); }
+  carga.add(cajaS(CW - 0.2, 1.3, 0.3, M.kraft, 0, piso + 0.66, 0.85));
   fusionar(g, [...puertas, carga]); g.userData = { puertas, carga }; scene.add(g); return sombras(g);
 }
 const CAMION = crearCamion();

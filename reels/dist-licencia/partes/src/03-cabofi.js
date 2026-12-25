@@ -13,7 +13,7 @@ let VOLANTE; const FILA = new THREE.Group(), PARADO = new THREE.Group(); const P
   for (const sx of [-1, 1]) { CAB.add(caja(0.58, 0.16, 0.56, ASIENTO, sx * 0.54, 0.4, 0.0, 0.06)); CAB.add(caja(0.58, 0.94, 0.16, ASIENTO, sx * 0.54, 0.9, -0.38, 0.07)); CAB.add(caja(0.42, 0.7, 0.02, ASIENTO2, sx * 0.54, 0.88, -0.295, 0.03)); CAB.add(caja(0.36, 0.22, 0.12, ASIENTO, sx * 0.54, 1.5, -0.4, 0.05)); }
   CAB.add(caja(2 * A, 0.34, 0.34, M.navy3, 0, 0.6, 0.9, 0.08)); CAB.add(caja(2 * A - 0.06, 0.05, 0.32, INT, 0, 0.785, 0.88, 0.02)); CAB.add(caja(0.42, 0.13, 0.2, M.navy, 0.52, 0.83, 0.86, 0.05));
   VOLANTE = new THREE.Group(); VOLANTE.position.set(0.5, 0.94, 0.47); VOLANTE.rotation.x = -0.42; CAB.add(VOLANTE);
-  VOLANTE.add(mesh(new THREE.TorusGeometry(0.21, 0.024, 12, 36), M.navy, 0, 0, 0)); VOLANTE.add(caja(0.38, 0.05, 0.03, M.navy, 0, 0, 0, 0.012)); VOLANTE.add(caja(0.05, 0.19, 0.03, M.navy, 0, -0.09, 0, 0.012)); VOLANTE.add(mesh(new THREE.SphereGeometry(0.055, 16, 12).scale(1, 1, 0.5), M.g, 0, 0, 0));
+  VOLANTE.add(mesh(new THREE.TorusGeometry(0.21, 0.024, 12, 36), M.navy, 0, 0, 0)); VOLANTE.add(caja(0.38, 0.05, 0.03, M.navy, 0, 0, 0, 0.012)); VOLANTE.add(caja(0.05, 0.19, 0.03, M.navy, 0, -0.09, 0, 0.012)); VOLANTE.add(mesh(new THREE.SphereGeometry(0.055, 16, 12).scale(1, 1, 0.5), M.navy3, 0, 0, 0));
   // la trompa abajo
   CAB.add(caja(2 * A + 0.3, 0.9, 0.3, M.navy3, 0, 0.12, 1.18, 0.1)); CAB.add(caja(2 * A + 0.06, 0.05, 0.12, M.navy, 0, 0.6, 1.12, 0.02)); for (const sx of [-1, 1]) CAB.add(caja(0.34, 0.2, 0.06, mat(0xf6f3e6, 0.3, { emissive: 0xf6f3e6, emissiveIntensity: 0.25 }), sx * 0.92, 0.2, 1.33, 0.04));
   // sobre el tablero: el soporte con la hoja de ruta, un termo y los remitos
@@ -58,8 +58,8 @@ const RELOJ = crearReloj(0.24); RELOJ.position.set(OX + 0.25, 2.35, PZ + 0.04); 
 // el sillón de Rubén (se reclina con él) y la caja donde apoya los pies
 const SILLON = new THREE.Group(); scene.add(SILLON);
 { const n = mat(0x35507f, 0.75); SILLON.add(caja(0.58, 0.1, 0.54, n, 0, 0.44, 0.02, 0.04)); SILLON.add(mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.36, 12), M.navy, 0, 0.24, 0)); for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; const r = caja(0.32, 0.035, 0.05, M.navy, Math.cos(a) * 0.16, 0.05, Math.sin(a) * 0.16, 0.01); r.rotation.y = -a; SILLON.add(r); } const res = new THREE.Group(); res.position.set(0, 0.5, -0.2); res.add(caja(0.56, 0.84, 0.1, n, 0, 0.42, -0.06, 0.05)); SILLON.add(res); SILLON.userData.res = res; for (const s of [-1, 1]) SILLON.add(caja(0.06, 0.05, 0.36, M.navy, s * 0.33, 0.64, 0.0, 0.02)); sombras(SILLON); }
-const CAJA_P = crearCajaK(K_FIJO); scene.add(CAJA_P);
+const CAJA_P = crearCajaK([M.kraft, M.kraft, M.kraft, M.kraft, M.kraft, M.kraft]); scene.add(CAJA_P);
 // el cartel de la oficina: en la puerta (Q5) y en la mano (cierre)
 const LIN_O = [["CERRADO POR", 0.17, 196], ["LICENCIA", 0.42, 224], ["Vuelvo 14:30.", 0.76, 200]];
 const CARTEL_O = crearCartel(1.02, 0.76, LIN_O); CARTEL_O.position.set(OX, 2.06, 0.05); CARTEL_O.rotation.z = -0.02; scene.add(CARTEL_O);
-const CARTEL_M = crearCartel(0.62, 0.46, LIN_O); scene.add(CARTEL_M);
+const CARTEL_M = crearCartel(0.62, 0.46, LIN_O, false); scene.add(CARTEL_M);
