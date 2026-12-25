@@ -32,7 +32,7 @@ const CAM_3A = [HX - 0.05, 1.55, 4.9, HX, 1.62, 0, 44];
 const CAM_P3 = [HX + 0.05, 1.55, 4.55, HX, 1.62, 0, 45];
 const insHoja = (n) => { const y = HOJA_Y - HH * (n + 0.5) + 0.2; return [HX, y - 0.02, 1.66, HX, y, 0, 52]; };   // el doblez n al medio, el anterior arriba
 const CAM_POV = [HX - 0.02, 1.5, 0.05, HX + 0.05, 1.4, 1.8, 46];
-const CAM_3M = [HX - 0.06, 1.5, 3.8, HX, 1.42, 0.8, 43];
+const CAM_3M = [HX - 0.0, 1.5, 3.95, HX, 1.42, 0.8, 45];
 const CAM_P4 = [MX + 0.1, 1.55, 5.3, MX, 1.75, 0, 48];
 const CAM_4R = [MX - 0.2, 1.5, 3.55, MX + 0.03, 1.3, 1.1, 42];
 const CAM_Q1 = [HX + 0.35, 1.5, 3.7, HX, 1.62, 0.2, 44];
@@ -58,7 +58,7 @@ const PLANOS = [
   ["P3r1", T.p3r1, fijo(T.p3r1, CAM_POV, T.p3i2, 0.03)],
   ["P3i2", T.p3i2, fijo(T.p3i2, insHoja(2), T.p3r2, 0.05)],
   ["P3r2", T.p3r2, fijo(T.p3r2, CAM_POV, T.p3i3, 0.1)],
-  ["P3i3", T.p3i3, fijo(T.p3i3, insHoja(3), T.p3r3, 0.16)],
+  ["P3i3", T.p3i3, fijo(T.p3i3, insHoja(3), T.p3r3, 0.1)],
   ["P3r3", T.p3r3, fijo(T.p3r3, push(CAM_POV, 0.06), T.p3i4, 0.03)],
   ["P3i4", T.p3i4, fijo(T.p3i4, insHoja(4), T.p3m, 0.05)],
   ["P3m", T.p3m, fijo(T.p3m, CAM_3M, T.p4, 0.06)],
@@ -73,7 +73,7 @@ const PLANOS = [
   ["Q3d", T.q3d, fijo(T.q3d, CAM_P3, T.q3i1, 0.05)],
   ["Q3i1", T.q3i1, fijo(T.q3i1, insHoja(1), T.q3r1, 0.05)],
   ["Q3r1", T.q3r1, fijo(T.q3r1, CAM_POV, T.q3i2, 0.03)],
-  ["Q3i2", T.q3i2, fijo(T.q3i2, insHoja(2), T.q3r2, 0.1)],
+  ["Q3i2", T.q3i2, fijo(T.q3i2, insHoja(2), T.q3r2, 0.05)],
   ["Q3r2", T.q3r2, fijo(T.q3r2, CAM_POV, T.q4, 0.14)],
   ["Q4", T.q4, fijo(T.q4, CAM_Q4, T.q4h, 0.05)],
   ["Q4h", T.q4h, fijo(T.q4h, CAM_4H, T.q4u, 0.06)],

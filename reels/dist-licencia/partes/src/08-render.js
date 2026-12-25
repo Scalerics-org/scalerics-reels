@@ -42,7 +42,7 @@ function renderAt(tIn) {
   scene.background.setHex(L === "mue" ? 0xf2d9b4 : L === "ofi" ? 0x4a6690 : 0xbcdcf2);
   // ---- la calle: persianas, carteles, hoja ----
   ponerPers(L_HEC, pa === "Q1" || pa === "Q1c" || pa === "Q1h" || pa === "Q4h" ? 1 : INTERIOR.includes(pa) ? persU(t) : 0);
-  if (L === "cal") { HOJAS(t, pa); ponerSub(SUB_G[0], pa === "P1" ? sg(t, T.u1 + 0.02, T.u1 + 0.6) : pa === "P1d" ? 1 : 0); ponerSub(SUB_G[1], pa === "P1" ? sg(t, T.u1 + 0.75, T.u1 + 1.3) : pa === "P1d" ? 1 : 0); INT_H.visible = pa[0] === "Q" && !pa.startsWith("Q3"); }
+  if (L === "cal") { HOJAS(t, pa); ponerSub(SUB_G[0], LIMPIO ? 0 : pa === "P1" ? sg(t, T.u1 + 0.02, T.u1 + 0.6) : pa === "P1d" ? 1 : 0); ponerSub(SUB_G[1], LIMPIO ? 0 : pa === "P1" ? sg(t, T.u1 + 0.75, T.u1 + 1.3) : pa === "P1d" ? 1 : 0); INT_H.visible = pa[0] === "Q" && !pa.startsWith("Q3"); }
   // ---- la zorra y el camión ----
   ZORRA_F.visible = pa === "P1" || pa === "P1d"; ZORRA_F.position.set(CX - 0.02, 0, 1.28); ZORRA_F.rotation.set(0, 0.05, 0);
   ZORRA_H.visible = INTERIOR.includes(pa); ZORRA_H.position.set(HX + 0.02, 0, 0.92); ZORRA_H.rotation.set(0, Math.PI, 0);
@@ -70,7 +70,7 @@ function renderAt(tIn) {
   if (pa === "P3a" && t < T.gira + 0.1) { const p = mp(ruben, 1); ponerMano(PALMAS.rD, ruben, 1, 1.25, V3(-0.25, 0.95, 0.15), haciaCamV(p)); }
   if (pa === "P3r1") { const p = mp(ruben, 0); ponerMano(PALMAS.rI, ruben, 0, 1.2, V3(-0.35, 0.9, 0.0), haciaCamV(p)); }
   if (pa === "P3r2" || pa === "P3r3") { const u = pa === "P3r3" ? 1 : sg(t, T.r8 - 0.1, T.r8 + 0.02); if (u > 0.3) { const p = mp(ruben, 1); ponerMano(TOQUE.rD, ruben, 1, 1.2, V3(-0.62, 0.42, 0.45), V3(0.35, 0.2, -1)); } }
-  if (pa === "Q3r2") { const p = mp(ruben, 1); ponerMano(PALMAS.rD, ruben, 1, 1.2, V3(0.3, 0.92, -0.1), haciaCamV(p)); }
+  if (pa === "Q3r2") { const p = mp(ruben, 1); ponerMano(PALMAS.rD, ruben, 1, 1.2, V3(0.3, 0.92, -0.1), haciaCamV(p)); PALMAS.rD.translateY(0.055); PALMAS.rD.translateZ(0.015); }
   if (pa === "P3m") { const u = sg(t, T.p3m - 0.1, T.p3m + 0.1); if (u > 0.2) ponerMano(PALMAS.uD, ruso, 1, 1.25, V3(0.92, 0.35, 0.1), V3(0.05, 0.0, -1)); }
   if (pa === "P4r") { const p = mp(ruben, 1); FIDEOS.visible = true; FIDEOS.position.copy(p).add(V3(0.005, -0.2, 0.045)); FIDEOS.rotation.set(0.05, 0.12, 0.1); ponerMano(AGARRE.rD, ruben, 1, 1.2, V3(0.95, 0.12, 0.25), V3(0.1, 0, 1).negate()); }
   if (["Q1", "Q1h"].includes(pa)) { const p = mp(hector, 1); if (pa === "Q1h" || t > T.noti + 0.18) { CELH.visible = true; CELH.position.copy(p).add(V3(0.0, 0.1, 0.03)); const c = hector.cabeza.getWorldPosition(V3(0, 0, 0)).add(V3(0, 0.27, 0)); CELH.lookAt(c.lerp(camera.position, 0.35)); } }
@@ -78,7 +78,7 @@ function renderAt(tIn) {
   if (pa === "C") { const p = mp(ruben, 0); CARTEL_M.position.copy(p).add(V3(0.02, 0.215, 0.0)); CARTEL_M.rotation.set(-0.05, -0.1, 0.05); CARTEL_M.scale.setScalar(0.66); }
   if (L === "cab") [-1, 1].forEach((sx, i) => { const b = ruso.brazos[sx > 0 ? 0 : 1], P = PUNOS[i], an = sx * 0.92; b.mano.visible = false; P.visible = true; P.scale.setScalar(1.15); const c = VOLANTE.localToWorld(V3(0.21 * Math.sin(an), 0.21 * Math.cos(an), 0)), rad = V3(Math.sin(an), Math.cos(an), 0).transformDirection(VOLANTE.matrixWorld), nz = V3(0, 0, 1).transformDirection(VOLANTE.matrixWorld), tg = new THREE.Vector3().crossVectors(rad, nz); P.position.copy(c); P.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tg, rad, nz)); });
   if (["P1", "P1d", "Q4", "Q4u"].includes(pa)) { const P = PUNOS[0], z = pa[0] === "P" ? ZORRA_F : ZORRA_H; z.updateMatrixWorld(true); const s = pa[0] === "P" ? -0.13 : -0.13, q = z.localToWorld(V3(s, 1.22, -0.04)); ruso.brazos[0].mano.visible = false; P.visible = true; P.scale.setScalar(1.15); P.position.copy(q); P.quaternion.copy(z.quaternion); if (pa[0] === "P") P.rotateX(-0.2); else P.rotateY(Math.PI); }
-  if (pa === "Q3a") { const p = mp(ruben, 1); ponerMano(TOQUE.rD, ruben, 1, 1.25, V3(-0.95, 0.15, -0.25), V3(0.1, 0.3, 1)); }
+  if (pa === "Q3a") { const p = mp(ruben, 1); ponerMano(TOQUE.rD, ruben, 1, 1.25, V3(-0.8, 0.6, 0.0), haciaCamV(p)); TOQUE.rD.translateY(0.03); }
   if (of5) { SOMB_R.position.set(0, 0.33, 0.235); SOMB_R.rotation.set(1.2, 0, 0.12); SOMB_R.scale.setScalar(0.78); }
   if (pa === "C") { SOMB_R.position.set(0, 0.43, -0.13); SOMB_R.rotation.set(-0.5, 0, 0.08); SOMB_R.scale.setScalar(0.92); }
   // ---- pantallas ----

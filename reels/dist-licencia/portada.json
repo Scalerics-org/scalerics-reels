@@ -1,18 +1,17 @@
 {
  "t": 0.9,
- "chica": "Lunes, 9:00.",
- "grande": "¿Qué ruido hace?",
- "sello": "TALLERES",
+ "chica": "Primera semana de enero.",
+ "grande": "¿Otro cerrado?",
+ "sello": "DISTRIBUIDORAS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
  "zoom": 1.0,
  "foco": "30%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
- "fondo_limpio": "portada-src/fondo-limpio-0.9.png",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
  "interlineado": 1.12,
  "separacion": 16,
- "escala_grande": 0.72,
  "sello_top": "285px",
  "titulo_bottom": "288px"
 }

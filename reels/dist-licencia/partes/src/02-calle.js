@@ -65,13 +65,13 @@ for (const x of [-7, 28, 35]) { const h = 4.2; CAL.add(cajaS(6.6, h, 0.34, mat(0
 const ponerPers = (L, u) => { L.pers.position.y = u * (ALTO_P - 0.12); L.pers.visible = u < 0.97; };
 // ---- los carteles ----
 const CW1 = 1.42, CY1 = 2.32;
-const CARTEL_G = crearCartel(CW1, 1.18, [["CERRADO POR", 0.15, 208], ["LICENCIA", 0.37, 232], ["Vuelvo el 18.", 0.62, 176], ["O el 25.", 0.855, 158, "#b5463c", -0.05, 0.62]]);
-const CARTEL_S = crearCartel(CW1, 1.18, [["CERRADO POR", 0.15, 208], ["LICENCIA", 0.37, 232], ["Estoy en la playa.", 0.64, 152], ["Vos no.", 0.86, 184]]);
-const CARTEL_W = crearCartel(CW1, 1.18, [["CERRADO POR", 0.15, 208], ["LICENCIA", 0.37, 232], ["Si viene a cobrar:", 0.64, 150], ["vuelvo en marzo.", 0.86, 158]]);
+const CARTEL_G = crearCartel(CW1, 1.18, [["CERRADO POR", 0.135, 205], ["LICENCIA", 0.385, 228], ["Vuelvo el 18.", 0.62, 176], ["O el 25.", 0.855, 158, "#b5463c", -0.05, 0.62]]);
+const CARTEL_S = crearCartel(CW1, 1.18, [["CERRADO POR", 0.135, 205], ["LICENCIA", 0.385, 228], ["Estoy en la playa.", 0.64, 152], ["Vos no.", 0.86, 184]]);
+const CARTEL_W = crearCartel(CW1, 1.18, [["CERRADO POR", 0.135, 205], ["LICENCIA", 0.385, 228], ["Si viene a cobrar:", 0.64, 150], ["vuelvo en marzo.", 0.86, 158]]);
 CARTEL_G.position.set(LOC.gra, CY1, -0.03); CARTEL_S.position.set(LOC.sus, CY1, -0.03); CARTEL_W.position.set(LOC.wal, CY1, -0.03);
 CARTEL_G.rotation.z = 0.02; CARTEL_S.rotation.z = -0.025; CARTEL_W.rotation.z = 0.015;
 CAL.add(CARTEL_G, CARTEL_S, CARTEL_W);
-const SUB_G = [crearSub(CARTEL_G, -0.6, 0.6, 0.29, 0.03), crearSub(CARTEL_G, -0.42, 0.42, 0.012, 0.03)];
+const SUB_G = [crearSub(CARTEL_G, -0.6, 0.6, 0.322, 0.026), crearSub(CARTEL_G, -0.6, 0.6, 0.022, 0.026)];
 // ---- LA HOJA DE HÉCTOR: cinco paneles con bisagra. Cada doblez cae desde la cámara (de canto) hasta quedar plano, con un rebote ----
 const HW = 0.82, HH = 0.45, HOJA_Y = 2.38;
 function crearHoja(paneles) {
@@ -105,7 +105,7 @@ const HOJA_P = crearHoja([
   [["CERRADO POR", 0.3, 205], ["LICENCIA", 0.72, 232]],
   [["Rubén:", 0.29, 215], ["te avisé.", 0.71, 245]],
   [["En diciembre.", 0.29, 205], ["Dos veces.", 0.71, 235]],
-  [["Sí, a vos.", 0.5, 330]],
+  [["Sí, a vos.", 0.5, 305]],
   [["Saludos", 0.29, 225], ["al Ruso.", 0.71, 235]],
 ]);
 const HOJA_Q = crearHoja([

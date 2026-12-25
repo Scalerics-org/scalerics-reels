@@ -38,7 +38,7 @@ const CORTE = Object.fromEntries(["u5", "u7", "h13", "r16", "u17", "u18"].map((k
 // ---- parte 1 ----
 // P1 · cuadro 0: la persiana de Graciela, el Ruso con la zorra, Rubén · P1r "¿Quién cierra en enero?" · P1d "Todos, jefe."
 T.p1 = 0; T.sube = 1.5; T.u1 = 0.1;
-T.p1r = r2(fin("u1") + 0.05); T.r2 = r2(T.p1r + 0.06);
+T.p1r = r2(fin("u1") + 0.05); T.sube = T.p1r; T.r2 = r2(T.p1r + 0.06);
 T.p1d = r2(fin("r2") + 0.08); T.u3 = r2(T.p1d + 0.28);
 // P2 · dos carteles mudos
 T.p2a = r2(fin("u3") + 0.2); T.p2b = r2(T.p2a + 1.65);
@@ -152,7 +152,7 @@ const CHIP = `
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 36px; right: 36px; top: 196px; padding: 16px 0 20px; border-radius: 34px; background: ${G}; border: 9px solid ${NAVY}; box-shadow: 12px 14px 0 ${NAVY}; text-align: center; font: 900 118px/1 "Lexend", sans-serif; letter-spacing: -0.045em; color: ${NAVY}; white-space: nowrap; }`,
+    P .caja { position: absolute; left: 36px; right: 36px; top: 196px; padding: 16px 0 20px; border-radius: 34px; background: ${G}; border: 9px solid ${NAVY}; box-shadow: 12px 14px 0 ${NAVY}; text-align: center; font: 900 106px/1.1 "Lexend", sans-serif; letter-spacing: -0.04em; color: ${NAVY}; white-space: nowrap; }`,
     html: `      <div class="caja">DISTRIBUIDORAS</div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 1 }, { scale: 1.02, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.25);`,
   });
@@ -160,13 +160,12 @@ const CHIP = `
 // los chips (arriba a la izquierda)
 const CHIPS = [
   ["s01-chip", 0, T.sube, "Martes 5 de enero.", "", 388, 52],
-  ["s01b-chip", T.sube, T.p1r, "Martes 5 de enero.", "", 200],
   ["s02-chip", T.p2a, T.p2b, "Cerrados: 2", "rojo", 200, 84],
   ["s03-chip", T.p2b, T.p3a, "Cerrados: 3", "rojo", 200, 84],
-  ["s04-chip", T.p4, P1, "18:00.", "", 200],
+  ["s04-chip", T.p4, T.p4r, "18:00.", "", 200],
   ["s05-chip", r2(P2 + 0.02), T.q1c, "Diciembre.", "verde", 200],
   ["s06-chip", T.q2, T.q2i, "Martes 5 de enero.", "verde", 200],
-  ["s07-chip", T.q4, T.q4p, "Lunes 18, 8:00.", "verde", 200],
+  ["s07-chip", T.q4, T.q4u, "Lunes 18, 8:00.", "verde", 200],
   ["s08-chip", T.q5, T.c, "14:00.", "verde", 1560],
 ];
 for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
@@ -318,7 +317,7 @@ for (const d of [0.1, 0.36, MAS + 0.02]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
 calle(P2, T.q2, -49); musica(P2, r2(fin("u18") + 0.03), 0.8, -41.5, 0.25);         // corta seca en "¿Y vos, cuándo cerrás?"
-noti(T.noti, -37); corte(T.q1c); toque(T.tocaA, -36); pop(T.q1c + 0.08, -44); corte(T.q1d, -50); for (let i = 0; i < 7; i++) tic(T.cal + 0.02 + i * 0.075, -43); toque(T.tocaB, -36); corte(T.q1e, -50); pop(T.q1e + 0.08, -44); toque(T.tocaC, -36); ding(T.q1f + 0.06, -37);
+noti(T.noti, -39); corte(T.q1c); toque(T.tocaA, -36); pop(T.q1c + 0.08, -44); corte(T.q1d, -50); for (let i = 0; i < 7; i++) tic(T.cal + 0.02 + i * 0.075, -46); toque(T.tocaB, -38); corte(T.q1e, -50); pop(T.q1e + 0.08, -44); toque(T.tocaC, -36); ding(T.q1f + 0.06, -37);
 corte(T.q1h, -50); voz("h13", T.h13, 0.5);
 s("sfx/bsb-omnibus.wav", T.q2, 0, { desde: 4.0, dur: r2(T.q3a + 0.15 - T.q2), fi: 0.1, fin: 0.15, techo: -45, lp: 2200 }); corte(T.q2); voz("r14", T.r14, 0.5); voz("u15", T.u15, 0.5);
 corte(T.q2i, -48); pop(T.q2i + 0.08, -44); for (const k of [0, 1, 2]) tic(T.gris + k * 0.24, -40);
