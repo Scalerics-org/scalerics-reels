@@ -1,0 +1,50 @@
+[sin narrador Orus salvo la toma del cartel verde (Rasalgethi): el chiste va en los carteles de las persianas, que se leen, y en las burbujas; la solución va en la interfaz recreada (la pregunta por WhatsApp, la hoja de ruta, el panel) · voces por archivo en partes/*.txt · tiempos ESTIMADOS: 52,7 s · parte 1 0-22,7 · cartel 22,7-24,9 · parte 2 24,9-49,6 · cierre 49,6-52,7 · parte 2 + cierre 27,8 s = 53 %]
+[parte 1 · el problema · martes 5 de enero, el reparto fijo de los martes · Rubén va de copiloto del Ruso]
+[0-4,5 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba (hasta 1,5 s) y el chip "Martes 5 de enero." · la persiana baja de Rotisería Graciela, con el cartel "CERRADO POR LICENCIA" / "Vuelvo el 18. O el 25." · el Ruso con la zorra cargada ("FIJO · MARTES") y Rubén al lado, los dos mirando el cartel; el camión lleno en el cordón]
+RUSO: Cerrado por licencia.
+[Rubén, sin entender, en serio]
+RUBEN: ¿Quién cierra en enero?
+[pausa de 0,4 s · el Ruso lo mira]
+RUSO: Todos, jefe.
+[4,5-8,4 · P2 · sin voz · dos carteles, 1,9 s cada uno, el mismo encuadre: los dos de espaldas, el cartel enorme · Kiosco Susana: "CERRADO POR LICENCIA" / "Estoy en la playa. Vos no." · Bar Walter: "CERRADO POR LICENCIA" / "Si viene a cobrar: vuelvo en marzo." · contador rojo apagado "Cerrados: 2" → "3"]
+[8,4-18,8 · P3 · remate · la vereda de Súper Héctor · Rubén camina confiado, todavía de espaldas a la persiana]
+RUBEN: Héctor no cierra nunca.
+[se da vuelta: persiana baja y una hoja larga, doblada en cuatro · "CERRADO POR LICENCIA" · el Ruso desdobla y lee · inserto: "Rubén: te avisé."]
+RUSO: Rubén: te avisé.
+[Rubén le habla al cartel]
+RUBEN: ¿Cuándo?
+[el Ruso desdobla: "En diciembre. Dos veces."]
+RUSO: En diciembre. Dos veces.
+RUBEN: ¿A mí?
+[pausa de 0,5 s, sin música · el Ruso desdobla: "Sí, a vos."]
+RUSO: Sí, a vos.
+[Rubén y el cartel, frente a frente, 0,5 s · último doblez: "Saludos al Ruso."]
+RUSO: Saludos al Ruso.
+[el Ruso, conmovido, se lleva la mano al pecho]
+[18,8-22,7 · P4 · chip "18:00." · el muelle: se abren las puertas del camión y está todo adentro · rótulo rojo apagado (≥ 2,2 s): "9 de 14, cerrados" / "$ 216.000 de vuelta" · Rubén agarra un paquete de fideos y lo mira]
+RUBEN: Los fideos pasearon más que yo.
+NARRADOR: Una pregunta más tarde.
+[cartel · 22,7-24,9 · time card de dibujito, fondo verde de marca con manchas y burbujas: "Una pregunta" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · diciembre, y otra vez el martes 5 de enero]
+[24,9-31,3 · Q1 · chip "Diciembre." · Héctor en la puerta de su súper abierto; suena el celular · el celular a pantalla llena (≥ 4,2 s), "Distribuidora Rubén": "Hola, Héctor. ¿Cerrás en enero?" [Sí, cierro ✓] [No, abro] → calendario, "Del 4 al 17" → "¿Y tu pedido de los martes?" [Antes de cerrar] [Para la vuelta ✓] → "Anotado ✓ Va el lunes 18."]
+HECTOR: Por fin. Alguien que anota.
+[31,3-35,1 · Q2 · chip "Martes 5 de enero." · la cabina: el Ruso maneja, Rubén de copiloto · por la ventanilla pasan persianas bajas y el camión sigue de largo]
+RUBEN: ¿No parás?
+RUSO: Están de licencia.
+[inserto de la hoja de ruta: "Hoy: 5 paradas" · en gris, "Rotisería Graciela · licencia", "Kiosco Susana · licencia", "Súper Héctor · hasta el 17" · rótulo verde "Ya saltea a los cerrados"]
+[35,1-41,2 · Q3 · remate · Rubén se estira hacia la ventanilla]
+RUBEN: Pará. Hay un cartel.
+[el MISMO encuadre de P3, sin zorra · la misma hoja doblada · inserto: "Rubén: gracias por preguntar."]
+RUSO: Rubén: gracias por preguntar.
+[Rubén, orgulloso, se acomoda la camisa · el Ruso ve que queda un doblez: "¿Y vos, cuándo cerrás?"]
+RUSO: ¿Y vos, cuándo cerrás?
+[pausa de 0,7 s, sin música · Rubén abre la boca y no le sale nada]
+[41,2-46,0 · Q4 · chip "Lunes 18, 8:00." · la persiana de Súper Héctor sube y del otro lado está el Ruso con la zorra]
+HECTOR: ¿Ya?
+RUSO: Dijiste el dieciocho.
+[inserto del panel (2,2 s): "Pedidos de los martes · 14 comercios" · "Abiertos 5" · "Entregados antes de cerrar 6" · "Para la vuelta 3" · "De vuelta al depósito 0" en verde, enorme · rótulo verde "$ 216.000 que no salieron a pasear"]
+[46,0-49,6 · Q5 · remate del remate · chip "14:00." · la puerta vidriada de la oficina, con un cartel: "CERRADO POR LICENCIA" / "Vuelvo 14:30." · Nico y el Ruso leyendo; atrás del vidrio, Rubén dormido en la silla con el sombrero de paja en la cara]
+NICO: ¿Se tomó licencia?
+RUSO: Media hora.
+[cierre · 49,6-52,7 · Rubén a cámara, el cartel en la mano, despegado · tarjeta "Comentá" / "ENERO" (en el recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último 1,5 s, abajo: "Enero, Carnaval o Turismo: pregunta antes" / "scalerics.com" en verde]
+RUBEN: Comentá ENERO y te mando cómo funciona para tu distribuidora.
