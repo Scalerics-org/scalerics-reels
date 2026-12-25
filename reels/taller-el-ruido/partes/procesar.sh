@@ -1,7 +1,22 @@
 #!/bin/bash
 # arma las voces finales de assets/voice/ desde las tomas de partes/rec/ (recortadas a -45 dB por medir-tomas.sh)
 #   v <toma> <salida> <atempo> [a:b:s ...]: recorta cada silencio interno [a, b] (segundos de la toma) a s segundos
-# Elegidas leyendo partes/rec/medidas.tsv (25-12; STT medido una sola vez, sin oído humano) y contando los golpes con partes/golpes.py
+# Elegidas leyendo partes/rec/medidas.tsv (STT medido una sola vez; acá no se vuelve a llamar al STT).
+cd "$(dirname "$0")/.."
+mkdir -p assets/voice partes/tmp
+v() {
+  python3 partes/deglitch.py partes/rec/$1.wav partes/tmp/dg.wav > /dev/null   # (r1) interpola la muestra en cero de silenceremove
+  local in=partes/tmp/dg.wav out=assets/voice/$2.wav at=$3; shift 3
+  local fc="" n=0 prev=0 cat=""
+  for c in "$@"; do
+    IFS=: read a b s <<< "$c"
+    fc+="[0]atrim=$prev:$a,asetpts=PTS-STARTPTS$([ $n -gt 0 ] && echo ",afade=t=in:st=0:d=0.01"),afade=t=out:st=$(printf "%.3f" $(echo "$a-$prev-0.025" | bc)):d=0.025[p$n];anullsrc=r=48000:cl=mono,atrim=0:$s[s$n];"
+    cat+="[p$n][s$n]"; prev=$b; n=$((n+1))
+  done
+  fc+="[0]atrim=$prev,asetpts=PTS-STARTPTS$([ $n -gt 0 ] && echo ",afade=t=in:st=0:d=0.01")[pf];${cat}[pf]concat=n=$((2*n+1)):v=0:a=1,atempo=$at"
+  ffmpeg -loglevel error -y -i $in -filter_complex "$fc" -ar 48000 -ac 1 $out
+}
+# Elegidas por partes/rec/medidas.tsv (25-12; STT una sola vez, sin oído humano) y contando los golpes con partes/golpes.py
 v 01-walter-b  w1  1.0  0.98:1.33:0.17 1.62:1.97:0.12 2.22:2.62:0.17   # "Óscar, hace tac, tac, tac." (P1 y Q3)
 v 02-oscar-b   o2  1.0                      # "¿Toc, toc?"
 v 03-walter-b  w3  1.0  0.36:1.10:0.24 1.34:2.01:0.17 2.15:2.93:0.25   # "No. Tac, tac, tac."
