@@ -148,7 +148,7 @@ function poseMaxi(t, pa) {
   if (pa === "Q4") {
     const pr = parado(MAX_4, t, CAM_4, AC(CAM_4), 0, VC(CAM_4), { ojos: { abiertos: 0.95, feliz: 0.15 }, cejas: { alto: 0.3, ang: 0, asim: 0.6 }, boca: { sonrisa: 0.35, ancho: 1.0 } }); const u = eio(sg(t, T.m15 - 0.2, T.m15 + 0.05));
     const mx = mirarMix(mirarA(pr, V3(CAR_4.x, 1.0, CAR_4.z + 0.2), 0.5), mirarA(pr, V3(1.5, 1.35, 1.9), 0.45), u); pr.cabeza = mx.cabeza; pr.ojos = { ...pr.ojos, ...mx.ojos }; pr.inclina = 0.08;
-    const d = sg(t, T.desliza - 0.06, T.desliza + 0.3), s = Math.sin(Math.PI * d); pr.manoD = lerpV([-0.2, 0.12, -0.14], aCuerpoDe(maxi, pr, V3(CAR_4.x + lerp(0.12, -0.16, eio(d)), 1.16, CAR_4.z + 0.05)), Math.pow(s, 0.4)); pr.codoD = [-1, -0.4, 0]; SPK(pr, [T.m15, "m15", 0.7]); return pr;
+    pr.manoD = [-0.33, -0.02, -0.04]; pr.codoD = [-1, -0.2, -0.4]; SPK(pr, [T.m15, "m15", 0.7]); return pr;
   }
   return null;
 }

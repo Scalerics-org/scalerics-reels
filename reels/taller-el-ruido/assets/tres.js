@@ -1080,7 +1080,7 @@ function poseMaxi(t, pa) {
   if (pa === "Q4") {
     const pr = parado(MAX_4, t, CAM_4, AC(CAM_4), 0, VC(CAM_4), { ojos: { abiertos: 0.95, feliz: 0.15 }, cejas: { alto: 0.3, ang: 0, asim: 0.6 }, boca: { sonrisa: 0.35, ancho: 1.0 } }); const u = eio(sg(t, T.m15 - 0.2, T.m15 + 0.05));
     const mx = mirarMix(mirarA(pr, V3(CAR_4.x, 1.0, CAR_4.z + 0.2), 0.5), mirarA(pr, V3(1.5, 1.35, 1.9), 0.45), u); pr.cabeza = mx.cabeza; pr.ojos = { ...pr.ojos, ...mx.ojos }; pr.inclina = 0.08;
-    const d = sg(t, T.desliza - 0.06, T.desliza + 0.3), s = Math.sin(Math.PI * d); pr.manoD = lerpV([-0.2, 0.12, -0.14], aCuerpoDe(maxi, pr, V3(CAR_4.x + lerp(0.12, -0.16, eio(d)), 1.16, CAR_4.z + 0.05)), Math.pow(s, 0.4)); pr.codoD = [-1, -0.4, 0]; SPK(pr, [T.m15, "m15", 0.7]); return pr;
+    pr.manoD = [-0.33, -0.02, -0.04]; pr.codoD = [-1, -0.2, -0.4]; SPK(pr, [T.m15, "m15", 0.7]); return pr;
   }
   return null;
 }
@@ -1331,12 +1331,12 @@ function renderAt(tIn) {
     // (r1) los toques van por DELANTE de la tablet, con brazo y manga
     if (pa === "Q3") {
       const d = eio(sg(t, T.play - 0.5, T.play - 0.04)) * (1 - eio(sg(t, T.play + 0.12, T.play + 0.5)));
-      if (d > 0.02) { esconderBrazo(oscar, 0); const S = hombroW(oscar, 0), bt = objW(tablet.userData.pivote, V3(0.0, 0.225, 0.012)), n = V3(0.62, 0.16, 0.77).normalize(), W1 = bt.clone().addScaledVector(n, 0.262).add(V3(0.044, 0, 0)), W0 = S.clone().add(V3(0.1, -0.38, 0.22)), W = W0.lerp(W1, d), E = S.clone().lerp(W, 0.5).add(V3(0.2, -0.13, 0.12)); ponerBrazoLibre(BRAZO_O, S, E, W, n.clone().multiplyScalar(-1).lerp(V3(0, -1, 0), 1 - d), V3(0.2, 0.9, 0.5)); }
+      if (d > 0.02) { esconderBrazo(oscar, 0); const S = hombroW(oscar, 0), bt = objW(tablet.userData.pivote, V3(0.0, 0.225, 0.012)), n = V3(0.62, 0.16, 0.77).normalize(), W1 = bt.clone().addScaledVector(n, 0.262).add(V3(0.044, 0, 0)), W0 = manoPos(oscar, 0), E0 = oscar.brazos[0].codo.getWorldPosition(V3(0, 0, 0)), W = W0.lerp(W1, d), E = E0.lerp(S.clone().lerp(W, 0.5).add(V3(0.2, -0.13, 0.12)), d); ponerBrazoLibre(BRAZO_O, S, E, W, n.clone().multiplyScalar(-1).lerp(V3(0, -1, 0), 1 - d), V3(0.2, 0.9, 0.5)); }
       const q = eio(sg(t, T.w13 - 0.25, T.w13)); if (q > 0) { walter.brazos[1].mano.visible = false; PALMAS.wD.visible = false; TOQUE_W.visible = true; TOQUE_W.scale.setScalar(1.3); TOQUE_W.position.copy(manoPos(walter, 1)); orientar(TOQUE_W, V3(-0.95, 0.12, -0.1), V3(0.1, 0.35, 1)); }
     }
     if (pa === "Q4") {
       const d = eio(sg(t, T.q4 - 0.3, T.q4 + 0.04)) * (1 - eio(sg(t, T.desliza + 0.3, T.desliza + 0.62))), u = eio(sg(t, T.desliza, T.desliza + 0.26));
-      if (d > 0.02) { esconderBrazo(maxi, 1); const S = hombroW(maxi, 1), bt = objW(tablet.userData.pivote, V3(lerp(0.13, -0.09, u), 0.2, 0.012)), n = V3(0.6, 0.12, 0.79).normalize(), W1 = bt.clone().addScaledVector(n, 0.262).add(V3(0.04, 0, 0)), W0 = S.clone().add(V3(0.02, -0.36, 0.24)), W = W0.lerp(W1, d), E = S.clone().lerp(W, 0.5).add(V3(0.1, -0.16, 0.14)); ponerBrazoLibre(BRAZO_M, S, E, W, n.clone().multiplyScalar(-1).lerp(V3(0, -1, 0), 1 - d), V3(0.2, 0.9, 0.5)); }
+      if (d > 0.02) { esconderBrazo(maxi, 1); const S = hombroW(maxi, 1), bt = objW(tablet.userData.pivote, V3(lerp(0.13, -0.09, u), 0.2, 0.012)), n = V3(0.6, 0.12, 0.79).normalize(), W1 = bt.clone().addScaledVector(n, 0.262).add(V3(0.04, 0, 0)), W0 = manoPos(maxi, 1), E0 = maxi.brazos[1].codo.getWorldPosition(V3(0, 0, 0)), W = W0.lerp(W1, d), E = E0.lerp(S.clone().lerp(W, 0.5).add(V3(0.1, -0.16, 0.14)), d); ponerBrazoLibre(BRAZO_M, S, E, W, n.clone().multiplyScalar(-1).lerp(V3(0, -1, 0), 1 - d), V3(0.2, 0.9, 0.5)); }
     }
     if (pa === "Q4o") { LINTERNA.visible = true; LINTERNA.scale.setScalar(1.35); LINTERNA.position.copy(manoPos(oscar, 0)); orientar(LINTERNA, V3(-0.35, 0.9, 0.5), V3(0, 0, 1)); LINTERNA.translateY(0.05); }
     if (L === "cab") {
