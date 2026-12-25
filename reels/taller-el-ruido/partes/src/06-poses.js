@@ -47,6 +47,7 @@ for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMes
 }
 // las manos abiertas (reemplazan el puño donde se ve): D = derecha, I = izquierda
 const PALMAS = {}; for (const [k, per] of [["o", oscar], ["m", maxi], ["w", walter], ["g", graciela]]) { PALMAS[k + "D"] = crearManoAbierta(per.cfg.piel); PALMAS[k + "I"] = crearManoAbierta(per.cfg.piel, true); scene.add(PALMAS[k + "D"], PALMAS[k + "I"]); }
+PALMAS.wP = crearManoAgarra(ELENCO.walter.piel, false, 0.12, 0.28, 0.2); scene.add(PALMAS.wP);   // la palmada al auto: palma abajo, los dedos caen sobre el borde
 // ================= DÓNDE ESTÁ CADA UNO =================
 const XZ = (v) => ({ x: v.x, z: v.z });
 const WAL_1 = { x: 0.6, z: 0.5 }, OSC_1 = { x: -0.88, z: -0.5 }, MAX_1 = { x: 0.42, z: -0.72 };   // el cuadro 0
@@ -185,7 +186,7 @@ function poseWalter(t, pa) {
   if (pa === "P4e") {
     // le palmea el capó: dos veces, tierno
     const pr = parado(WAL_4E, t, CAM_4E2, AC(CAM_4E2), 0, VC(CAM_4E2), { ojos: { abiertos: 0.85, feliz: 0.3 }, cejas: { alto: 0.35, ang: 0.4 }, boca: { sonrisa: 0.35, ancho: 0.98 } }); pr.giro = -0.42; const mx = mirarA(pr, V3(0.2, 0.95, -0.5), 0.45); pr.cabeza = mx.cabeza; pr.cabeza.ladea = 0.1; pr.ojos = { ...pr.ojos, ...mx.ojos }; BRAZO_T(pr);
-    const h = palmadas(t, T.w10); pr.manoD = aCuerpoDe(walter, pr, PAT_AUTO.clone().add(V3(0.07, 0.075 + 0.09 * h, 0.05))); pr.codoD = [-1, -0.2, 0.1]; SPK(pr, [T.w10, "w10", 0.75]); return pr;
+    const h = palmadas(t, T.w10); pr.manoD = aCuerpoDe(walter, pr, PAT_AUTO.clone().add(V3(0.0, 0.11 * h, 0.0))); pr.codoD = [-1, -0.2, 0.1]; SPK(pr, [T.w10, "w10", 0.75]); return pr;
   }
   if (pa === "Q3t") {
     // orgulloso todavía; baja la vista despacio a su propio brazo
@@ -206,5 +207,5 @@ function poseGraciela(t, pa) {
   const pr = enCab(-1, t); const u = eio(sg(t, T.w8b, T.w8b + 0.25)), v = eio(sg(t, T.mano + 0.02, T.mano + 0.26)), w = eio(sg(t, T.g12 + 0.5, T.g12 + 0.85));
   cara(pr, { ojos: { abiertos: 0.95, feliz: 0.1 }, cejas: { alto: 0.35, ang: 0, asim: 0.2 }, boca: { sonrisa: 0.3, ancho: 1.0 } }); pr.cabeza = { giro: 0.36 * u, asiente: 0.04, ladea: 0 }; pr.ojos = { ...pr.ojos, x: 0.5 * u, y: -0.1 * v };
   // la mano izquierda (la del medio) agarra el celular del tablero y lo levanta
-  pr.manoI = lerpV(lerpV([0.16, 0.12, 0.3], [0.3, 0.26, 0.42], v), [0.3, 0.3, 0.38], w); pr.codoI = [0.9, -0.7, 0]; pr.manoD = [-0.16, 0.12, 0.3]; pr.codoD = CO_D; SPK(pr, [T.g12, "g12", 0.8]); return pr;
+  pr.manoI = lerpV(lerpV([0.16, 0.12, 0.3], [0.37, 0.2, 0.39], v), [0.3, 0.3, 0.38], w); pr.codoI = [0.9, -0.7, 0]; pr.manoD = [-0.16, 0.12, 0.3]; pr.codoD = CO_D; SPK(pr, [T.g12, "g12", 0.8]); return pr;
 }

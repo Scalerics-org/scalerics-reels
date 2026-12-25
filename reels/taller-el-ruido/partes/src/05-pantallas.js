@@ -83,7 +83,7 @@ function dibujarCelGraba(rec, seg, p) {
   x.fillStyle = rec ? ROJO : "#5ce611"; rr(x, 128, 1166, 824, 168, 84);
   if (rec) { x.fillStyle = "#efeee5"; rr(x, 210, 1216, 68, 68, 12); txt(x, "Grabando", 320, 1254, 900, 88, "#efeee5"); } else txt(x, "Grabar el ruido", 540, 1254, 900, 88, "#0b1220", "center");
   txt(x, "Que grabe el acompañante,", 540, 1406, 800, 58, "#0b1220", "center"); txt(x, "o con el auto frenado", 540, 1484, 800, 58, "#0b1220", "center");
-  pulsoV(x, 540, 1330, p, 1.6); celT.needsUpdate = true;
+  pulsoV(x, 868, 1250, p, 1.2); celT.needsUpdate = true;
 }
 const OPC = ["En frío", "Frenando", "A más de 40", "Doblando"];
 function dibujarCelCuando(sel, p) {

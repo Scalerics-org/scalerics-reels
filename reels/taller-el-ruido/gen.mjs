@@ -20,7 +20,7 @@ const PAL = { o19: JSON.parse(fs.readFileSync("assets/voice/palabras-o19.json", 
 const palT = (k, re, def) => PAL[k].find((w) => re.test(w.text ?? w.word ?? ""))?.start ?? def;
 const MAS = r2(0.06 + palT("nar", /más/i, 1.39) - 0.08);
 // los golpes, medidos en la onda con partes/golpes.py: los de la boca de Walter y los del termo (mismo ritmo: lo imitaba perfecto)
-const PALM = [0.54, 1.47], CLAC = [0, 0.17, 0.34];   // las palmadas (desde que arranca w10, en los huecos de la voz) y los tres CLAC
+const PALM = [0.54, 1.5], PALM_S = [0.54, 1.55], CLAC = [0, 0.17, 0.34];   // las palmadas (desde que arranca w10, en los huecos de la voz) y los tres CLAC
 const TAC = { w1: [1.17, 1.57, 2.0], w3: [0.61, 1.03, 1.42], w4: [0.03, 0.45, 0.84], o2: [0.02, 0.33], real: [0, 0.41, 0.82] };
 const T = {};
 const ALIAS = { w1b: "w1", w8b: "w8", w10b: "w10" };
@@ -303,7 +303,7 @@ const calle = (a, b, techo = -44) => s("sfx/calle-tramo.wav", a, 0, { loop: true
 // el TAC del termo: siempre los mismos tres golpes, con la misma caída. chico = por el parlante de la tablet
 const tacReal = (t, techo = -31.5, o = {}) => { TAC.real.forEach((a, i) => s(`sfx/fs-tac-${i === 1 ? 2 : 1}.wav`, t + a - 0.012, 12, { techo: techo - [0, 0.8, 2.0][i], pico: 2, extra: 3.9, ...o })); };
 const rueda = (t, d, techo = -47) => s("sfx/fs-rueda.wav", t, 0, { techo, dur: d, fi: 0.05, fin: 0.08 });
-const palmada = (t0, vel = 1) => PALM.forEach((d) => s("sfx/k-bolsa-m.wav", t0 + d - 0.015, 12, { techo: -38, vel, hp: 180, pico: 3, extra: 10 }));   // (r1) en los huecos de la voz
+const palmada = (t0, vel = 1) => PALM_S.forEach((d) => s("sfx/k-bolsa-m.wav", t0 + d - 0.015, 40, { techo: -38, vel, hp: 350, pico: 3, extra: 6 }));   // (r1) en los huecos de la voz
 const motorSfx = (a, b, techo = -50) => s("sfx/motor.mp3", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.1, techo, lp: 900 });
 // en los silencios queda solo un aire muy bajo
 const aire = (a, b, techo = -56) => s("sfx/calle-tramo.wav", a, 0, { loop: true, desde: 6.0, dur: r2(b - a), fi: 0.1, fin: 0.1, techo, lp: 1300, sinHueco: true });
