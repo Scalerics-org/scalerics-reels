@@ -48,7 +48,7 @@ function renderAt(tIn) {
     if (con(lorena)) {
       if (["P1", "P2", "P2l"].includes(pa)) enCuerpo(CUADERNO, lorena, [0, PR.get(lorena).manoI[1] + 0.05, 0.345], -2.25, Math.PI, 0.98);
       else if (pa === "P5" || pa === "P5r") enCuerpo(CUADERNO, lorena, [0, 0.135, 0.36], -1.15, 0, 0.92);
-      else if (pa === "C") { const m = lorena; enCuerpo(TABLET, m, [0, 0.2, 0.375], -0.12, 0, 1.02); }
+      else if (pa === "C") TABLET.visible = false;
       else enCuerpo(TABLET, lorena, [0, PR.get(lorena).manoI[1] + (["Q4l"].includes(pa) ? 0.03 : 0.05), pa === "Q4l" || pa === "Q4r" ? 0.31 : 0.345], pa === "Q4l" || pa === "Q4r" ? 0.1 : 0.85, pa === "Q4l" || pa === "Q4r" ? 0 : Math.PI, pa === "Q4l" ? 0.85 : 0.9);
     }
     if (con(mario) && pa !== "Q2m") { const pr = PR.get(mario), b = pr.rev ?? 0; enCuerpo(REVISTA, mario, [0, lerp(REV_P[1], REV_B[1] + 0.02, b), lerp(REV_P[2], REV_B[2] + 0.02, b)], lerp(-0.1, 1.05, b) - (pr.revR ?? 0), 0, 0.98); }
@@ -100,15 +100,15 @@ function globos(t, pa) {
   if (pa === "P5") { const a = T.m15 + CORTE.m15a, b = T.m15 + CORTE.m15; habla("m15a", mario, T.m15, { hasta: a - 0.08 }); habla("m15b", mario, a, { hasta: b - 0.14 }); habla("m15", mario, b); }
   if (pa === "P5i") { const z = eio(sg(t, T.p5i + 0.12, T.p5i + 0.62)); if (z > 0.98) { const A = enPantalla(puntoHoja(OJO.a[0], OJO.a[1] - 78)), B = enPantalla(puntoHoja(OJO.o[0], OJO.o[1] - 84)); const k = T.l16 + 0.46; if (t > T.p5i + 0.64) ponerGlobo(GL.la, A[0], A[1] - 260, ent(T.p5i + 0.64), [A[0], A[1]], 2); if (t > k) ponerGlobo(GL.lo, B[0] - 20, B[1] - 300, ent(k), [B[0], B[1]], 3); } off("l16", T.l16, 540, 1430); }
   if (pa === "Q1") habla("n18a", noel, T.n18, { minY: 330 });
-  if (pa === "Q1c") { off("n18", T.n18 + CORTE.n18, 540, 1620, T.nombre + 0.42); if (t >= T.conf) rot("q1", T.conf + 0.12, 1480); }
+  if (pa === "Q1c") { off("n18", T.q1c + 0.06, 540, 1620, T.nombre); if (t >= T.conf) rot("q1", T.conf + 0.12, 1480); }
   if (pa === "Q2") habla("l19", lorena, T.l19, { sobre: 70, minY: 330 });
   if (pa === "Q2m") { habla("m20", mario, T.m20, { minY: 330, hasta: T.l21 - 0.04 }); habla("l21a", lorena, T.l21, { minY: 330 }); }
-  if (pa === "Q2i") { const f = T.l21 + LEN.l21 - 0.3; off("l21", T.l21 + CORTE.l21, 540, 1500, f); if (t >= f) rot("q2", f, 1510); }
+  if (pa === "Q2i") { const f = T.l21 + LEN.l21 - 0.3; off("l21", T.l21 + CORTE.l21, 540, 1560, f); if (t >= f) rot("q2", f, 1570); }
   if (pa === "Q3") { habla("l22", lorena, T.l22, { sobre: 70, minY: 330 }); rot("q3", T.l22 + LEN.l22 + 0.2, 1560); } if (pa === "Q3b") { habla("l23", lorena, T.l23, { sobre: 70, minY: 330 }); rot("q3", -1, 1560); }
   if (pa === "Q4l") habla("l24", lorena, T.l24, { minY: 300 });
   if (pa === "Q4b") { const c = T.c25 + CORTE.c25; habla("c25a", carmen, T.c25, { hasta: c - 0.06, minY: 330 }); habla("c25", carmen, c, { minY: 330 }); }
   if (pa === "Q4i") off("c25", -1, 540, 1530, T.c25 + LEN.c25 + 0.05);
-  if (pa === "Q4r") rot("q4", T.q4r + 0.5, 1560);
+  if (pa === "Q4r") rot("q4", T.q4r + 0.35, 1560);
 }
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));

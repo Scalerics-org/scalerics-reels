@@ -73,7 +73,7 @@ T.q3 = r2(T.q2i + 3.1); T.l22 = r2(T.q3 + 0.08); T.q3b = r2(fin("l22") + 0.56); 
 T.q4 = r2(fin("l23") + 0.56); T.abre2 = r2(T.q4 + 0.12); T.q4l = r2(T.q4 + 0.86); T.l24 = r2(T.q4l + 0.4);
 T.q4b = r2(fin("l24") + 0.04); T.c25 = r2(T.q4b + 0.06); T.q4i = r2(T.c25 + CORTE.c25 + 0.55); T.q4r = r2(Math.max(fin("c25") + 0.1, T.q4i + 1.45));
 // C · Lorena a cámara: "Comentá MARÍA…", y atrás se paran tres
-T.c = r2(T.q4r + 1.12); T.l26 = r2(T.c + 0.02);
+T.c = r2(T.q4r + 1.5); T.l26 = r2(T.c + 0.02);
 T.palabra = r2(T.l26 + Math.max(0.3, palT("l26", /MAR/i, 0.37) + 0.08));
 const DUR = Math.ceil((Math.ceil((T.c + LEN.l26 + 0.14) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.65));
@@ -233,11 +233,11 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
 }
 // C · "Comentá MARÍA" + "y te mando cómo funciona para tu taller", debajo de la cara de Lorena
 {
-  const id = "s10-palabra", ini = r2(T.l26 + 0.05), dur = Math.ceil((DUR - ini) * 100) / 100;   // entra sobre "Comentá"
+  const id = "s10-palabra", ini = T.c, dur = Math.ceil((DUR - ini) * 100) / 100;   // entra sobre "Comentá"
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 90px; right: 90px; top: 1150px; padding: 6px 10px 12px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 90px; right: 90px; top: 1128px; padding: 6px 10px 12px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { display: inline-block; vertical-align: middle; margin-right: 22px; font: 800 76px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { display: inline-block; vertical-align: middle; font: 900 118px/1.12 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 30px; margin-top: 4px; }
@@ -246,8 +246,8 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
     P .c { margin-top: 8px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx" style="margin-top: 16px"><span class="sel"><b></b><em>MARÍA</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu centro</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.8, y: 30 }, { scale: 1, y: 0, duration: 0.24, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.08, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(T.palabra - T.l26 - 0.05)});
-      tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, ${r2(T.palabra - T.l26 + 0.11)});`,
+      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.08, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(T.palabra - T.c)});
+      tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, ${r2(T.palabra - T.c + 0.16)});`,
   });
 }
 // la línea chica final: qué es y la web
@@ -256,7 +256,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 90px; right: 90px; top: 1478px; padding: 8px 12px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 90px; right: 90px; top: 1484px; padding: 8px 12px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 46px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 900 84px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Cada turno, con nombre completo</div><div class="b">scalerics.com</div></div>`,
@@ -320,13 +320,13 @@ musica(P2, T.q4l + 0.05, 0.8, -42.5); voz("n18", T.n18, 0.5); whoosh(T.q1c - 0.0
 for (let i = 0; i < 4; i++) s("sfx/key-press.mp3", T.nombre + 0.02 + i * 0.09, 0, { techo: -42 }); s("sfx/k-dos-tonos.wav", T.falta, 0, { techo: -37, dur: 0.6, fin: 0.1 });
 for (let i = 0; i < 6; i++) s("sfx/key-press.mp3", T.apellido + 0.02 + i * 0.065, 0, { techo: -42 }); pop(T.apellido + 0.44, -40); toque(T.apellido + 0.44, -41); toque(T.reserva, -39); noti(T.conf + 0.04, -38.5); ding(T.conf + 0.24, -40);
 // Q2 · uno solo
-calle(T.q2, T.q2i, -48); whoosh(T.q2 - 0.03, -46); voz("l19", T.l19, 0.5); s("sfx/papel.wav", T.l19 + 0.34, 0, { techo: -43, dur: 0.5, fin: 0.15 }); tic(T.mlados + 0.06, -43); tic(T.mlados + 0.4, -43); tela(T.mpara, 2, -36);
+calle(T.q2, T.q2i, -48); whoosh(T.q2 - 0.03, -46); voz("l19", T.l19, 0.5); s("sfx/papel.wav", T.l19 + 0.34, 0, { techo: -43, dur: 0.5, fin: 0.15 }); tela(T.mpara, 2, -36);
 voz("m20", T.m20, 0.5); voz("l21", T.l21, 0.5); whoosh(T.q2i - 0.03, -48); for (const i of [1, 2, 3]) tic(T.q2i + 0.36 + i * 0.14, -40); pop(r2(fin("l21") - 0.3), -41);
 // Q3 · una por vez
 calle(T.q3, T.q4l, -49); for (const [b, k] of [["q3", "l22"], ["q3b", "l23"]]) { whoosh(T[b] - 0.03, -42); voz(k, T[k], 0.5); tela(r2(fin(k) - 0.05), 2, -36); } pop(r2(fin("l22") + 0.2), -40);
 // Q4 · la misma puerta
 whoosh(T.q4 - 0.03, -47); s("sfx/puerta-abre.wav", T.abre2 - 0.04, 0, { techo: -36, dur: 0.8, fin: 0.1 }); aire(T.q4l, T.q4b, -53); voz("l24", T.l24, 0.5);   // la pausa, sin música
-voz("c25", T.c25, 0.5); musica(T.c25 + CORTE.c25, T.c, 3.0, -41.5); calle(T.q4b, DUR, -50); whoosh(T.q4i - 0.03, -48); toque(T.q4i + 0.38, -40); ding(T.q4i + 0.46, -38); whoosh(T.q4r - 0.03, -48); s("sfx/k-cloth_2.wav", T.q4r + 0.5, 0, { techo: -42 }); pop(T.q4r + 0.52, -37); ding(T.q4r + 0.6, -40);
+voz("c25", T.c25, 0.5); musica(T.c25 + CORTE.c25, T.c, 3.0, -41.5); calle(T.q4b, DUR, -50); whoosh(T.q4i - 0.03, -48); toque(T.q4i + 0.38, -40); ding(T.q4i + 0.46, -38); whoosh(T.q4r - 0.03, -48); s("sfx/k-cloth_2.wav", T.q4r + 0.5, 0, { techo: -42 }); pop(T.q4r + 0.37, -37); ding(T.q4r + 0.45, -40);
 // C · Lorena a cámara
 musica(T.c - 0.02, DUR, 8.0, -40, { fin: 0.6 }); whoosh(T.c - 0.08, -44); voz("l26", T.l26, 0.5); pop(T.palabra + 0.02, -40); tela(T.palabra + 0.05, 1, -39); s("sfx/cruje.wav", T.palabra + 0.12, 0, { techo: -41, dur: 0.4, fin: 0.1 }); pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja

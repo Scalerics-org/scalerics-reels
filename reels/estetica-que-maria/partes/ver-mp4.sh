@@ -5,6 +5,6 @@ ffmpeg -loglevel error -y -i $F -vf "fps=3.75,scale=216:-1,drawtext=text='%{pts\
 python3 - <<'P'
 import subprocess
 ts=sorted(set(float(x) for x in subprocess.run(['python3','cortes.py'],capture_output=True,text=True).stdout.split(',')[1::2]))
-e='+'.join(f'between(n,{round(t*15)-3},{round(t*15)+2})' for t in ts)
-subprocess.run(['ffmpeg','-loglevel','error','-y','-i','renders/estetica-que-maria-final.mp4','-vf',f"select='{e}',scale=160:-1,drawtext=text='%{{pts\\:flt}}':x=3:y=3:fontsize=16:fontcolor=red,tile=12x7",'-vsync','0','renders/v/c%d.png'])
+e='+'.join(f'between(n,{round(t*30)-3},{round(t*30)+2})' for t in ts)
+subprocess.run(['ffmpeg','-loglevel','error','-y','-i','renders/estetica-que-maria-final.mp4','-vf',f"select='{e}',scale=160:-1,drawtext=text='%{{pts\\:flt}}':x=3:y=3:fontsize=16:fontcolor=red,tile=12x8",'-vsync','0','renders/v/c%d.png'])
 P

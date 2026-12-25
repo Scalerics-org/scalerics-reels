@@ -55,8 +55,8 @@ const MESITA = new THREE.Group(); MESITA.position.set(0.8, 0, 3.0); scene.add(ME
 }
 // el mostrador (solo en el cierre: Lorena a cámara, atrás la sala)
 const MOSTR = new THREE.Group(); MOSTR.position.set(0.68, 0, 2.72); scene.add(MOSTR);
-{ MOSTR.add(caja(3.0, 0.72, 0.4, M.navy3, 0, 0.36, 0, 0.02)); MOSTR.add(caja(3.06, 0.05, 0.46, M.cr, 0, 0.745, 0, 0.015)); MOSTR.add(caja(3.0, 0.035, 0.01, M.g, 0, 0.62, 0.203, 0.004));
-  const v = plano(0.62, 0.121, lienzo(1024, 200, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "Lorena Estética", 800, 130, w - 40); x.fillText("Lorena Estética", w / 2, h / 2); }), 0, 0.46, 0.204); v.material.transparent = true; v.castShadow = false; MOSTR.add(v); sombras(MOSTR); }
+{ MOSTR.add(caja(3.0, 0.72, 0.4, M.navy3, 0, 0.36, 0, 0.02)); MOSTR.add(caja(3.06, 0.05, 0.46, M.cr, 0, 0.745, 0, 0.015)); MOSTR.add(caja(3.0, 0.035, 0.01, M.g, 0, 0.5, 0.203, 0.004));
+  const v = plano(0.62, 0.121, lienzo(1024, 200, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "Lorena Estética", 800, 130, w - 40); x.fillText("Lorena Estética", w / 2, h / 2); }), 0, 0.37, 0.204); v.material.transparent = true; v.castShadow = false; MOSTR.add(v); sombras(MOSTR); }
 fusionar(SET); fusionar(MESITA);
 RELOJ = crearReloj(0.2); RELOJ.position.set(-1.38, 1.98, ZP + 0.05); scene.add(RELOJ);
 // las hojas: la del gabinete (bisagra a la izquierda, abre para adentro) y la de vidrio (bisagra a la derecha, abre para afuera) con la campanita
@@ -75,7 +75,7 @@ const LX0 = 40, LIV = new THREE.Group(); LIV.position.set(LX0, 0, 0); scene.add(
 {
   const piso = mesh(new THREE.PlaneGeometry(8, 7), mat(0xa9825a, 0.8), 0, 0, 1.5); piso.rotation.x = -Math.PI / 2; LIV.add(piso);
   const p = mesh(new THREE.PlaneGeometry(8, 4), mat(0xe9dcc2, 0.95), 0, 2, -0.95); p.castShadow = false; LIV.add(p);
-  const noche = lienzo(256, 256, (x) => { x.fillStyle = "#101c36"; x.fillRect(0, 0, 256, 256); x.fillStyle = "#24395f"; x.fillRect(0, 170, 90, 86); x.fillRect(90, 130, 80, 126); x.fillRect(170, 185, 86, 71); x.fillStyle = "#ffe6a8"; for (const [a, b] of [[20, 190], [50, 215], [108, 150], [140, 180], [190, 205], [220, 225]]) x.fillRect(a, b, 14, 16); x.fillStyle = "#efeee5"; x.beginPath(); x.arc(196, 56, 20, 0, 7); x.fill(); });
+  const noche = lienzo(256, 256, (x) => { x.fillStyle = "#101c36"; x.fillRect(0, 0, 256, 256); x.fillStyle = "#24395f"; x.fillRect(0, 170, 90, 86); x.fillRect(90, 130, 80, 126); x.fillRect(170, 185, 86, 71); x.fillStyle = "#ffe6a8"; for (const [a, b] of [[20, 190], [50, 215], [108, 150], [140, 180], [190, 205], [220, 225]]) x.fillRect(a, b, 14, 16); });
   LIV.add(caja(1.06, 1.06, 0.06, M.navy3, -0.92, 1.95, -0.93, 0.02)); const v = mesh(new THREE.PlaneGeometry(0.94, 0.94), new THREE.MeshBasicMaterial({ map: noche }), -0.92, 1.95, -0.895); LIV.add(v); LIV.add(caja(0.03, 0.94, 0.03, M.navy3, -0.92, 1.95, -0.885, 0.005));
   const s = M.navy3; LIV.add(caja(1.5, 0.28, 0.78, s, 0, 0.24, -0.35, 0.09)); LIV.add(caja(1.5, 0.72, 0.2, s, 0, 0.62, -0.68, 0.09)); for (const x of [-1, 1]) LIV.add(caja(0.22, 0.52, 0.78, s, x * 0.78, 0.36, -0.35, 0.09));
   LIV.add(caja(0.38, 0.38, 0.13, M.gd, 0.46, 0.6, -0.48, 0.06)).castShadow = true; LIV.add(caja(0.36, 0.36, 0.12, M.cr2, -0.48, 0.58, -0.5, 0.06));

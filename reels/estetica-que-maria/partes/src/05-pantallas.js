@@ -62,16 +62,16 @@ const DIA_B = [...DIA.slice(0, 3), ["18:00", "María del Carmen Olivera", "Depil
 function filasDia(x, X, Y, W, H, us, marca = 0, D = DIA) {
   D.forEach(([h, n, s, d], i) => {
     const u = us[i]; if (u <= 0) return; const y = Y + i * (H + 20); x.save(); x.globalAlpha = Math.min(1, u * 1.5); x.translate((1 - eo(u)) * 160, 0);
-    x.fillStyle = i === marca ? "#5ce611" : "#ffffff"; rr(x, X, y, W, H, 34); x.fillStyle = i === marca ? "#0b1220" : "#16243d"; rr(x, X, y, 226, H, 34); txt(x, h, X + 113, y + H / 2 + 4, 900, 66, i === marca ? "#5ce611" : "#efeee5", "center");
-    txtA(x, n, X + 256, y + H * 0.33, 900, 78, W - 284); const sp = ajustar(x, `${s} · ${d}`, 700, 52, W - 284); txt(x, `${s} · ${d}`, X + 256, y + H * 0.72, 700, sp, i === marca ? "#0b1220" : "#4a586e"); x.restore();
+    x.fillStyle = i === marca ? "#5ce611" : "#ffffff"; rr(x, X, y, W, H, 34); x.fillStyle = i === marca ? "#0b1220" : "#16243d"; rr(x, X, y, 192, H, 34); txt(x, h, X + 96, y + H / 2 + 4, 900, 58, i === marca ? "#5ce611" : "#efeee5", "center");
+    txtA(x, n, X + 212, y + H * 0.32, 900, 78, W - 232); const sp = ajustar(x, `${s} · ${d}`, 700, 56, W - 232); txt(x, `${s} · ${d}`, X + 212, y + H * 0.71, 700, sp, i === marca ? "#0b1220" : "#4a586e"); x.restore();
   });
 }
 function dibujarAgendaTab(b) { if (yaDib(agendaT, b)) return; const { x } = agendaT.userData; x.fillStyle = "#e6e4d8"; x.fillRect(0, 0, 960, 1200); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 190); x.fillStyle = "#5ce611"; x.fillRect(0, 190, 960, 12); txt(x, "Miércoles 13", 40, 100, 900, 104, "#efeee5"); filasDia(x, 28, 232, 904, 218, [1, 1, 1, 1], b ? 3 : 0, b ? DIA_B : DIA); agendaT.needsUpdate = true; }
 dibujarAgendaTab(false);
 function dibujarDia(us) {
   const k = `d|${us.map((u) => u.toFixed(2))}`; if (yaDib(pantT, k)) return; const { x } = pantT.userData; x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = "#1f3254"; x.fillRect(0, 0, 1080, 1920);
-  x.fillStyle = "rgba(5,10,20,0.45)"; rr(x, 34, 184, 1040, 1190, 70); x.fillStyle = "#0b1220"; rr(x, 18, 160, 1044, 1190, 70); x.save(); x.beginPath(); x.roundRect(46, 188, 988, 1134, 48); x.clip(); x.fillStyle = "#e6e4d8"; x.fillRect(46, 188, 988, 1134); x.fillStyle = "#16243d"; x.fillRect(46, 188, 988, 196); x.fillStyle = "#5ce611"; x.fillRect(46, 384, 988, 12); x.restore();
-  txt(x, "Miércoles 13", 96, 292, 900, 112, "#efeee5"); x.save(); x.beginPath(); x.rect(46, 396, 988, 926); x.clip(); filasDia(x, 72, 418, 936, 204, us); x.restore(); pantT.needsUpdate = true;
+  x.fillStyle = "rgba(5,10,20,0.45)"; rr(x, 34, 184, 1040, 1196, 70); x.fillStyle = "#0b1220"; rr(x, 18, 160, 1044, 1196, 70); x.save(); x.beginPath(); x.roundRect(46, 188, 988, 1140, 48); x.clip(); x.fillStyle = "#e6e4d8"; x.fillRect(46, 188, 988, 1140); x.fillStyle = "#16243d"; x.fillRect(46, 188, 988, 196); x.fillStyle = "#5ce611"; x.fillRect(46, 384, 988, 12); x.restore();
+  txt(x, "Miércoles 13", 96, 292, 900, 112, "#efeee5"); x.save(); x.beginPath(); x.rect(46, 396, 988, 932); x.clip(); filasDia(x, 72, 418, 936, 206, us); x.restore(); pantT.needsUpdate = true;
 }
 // Q4i · el celular de María del Carmen: lo que reservó y lo que agregó ella
 function dibujarAgrega(u, p) {

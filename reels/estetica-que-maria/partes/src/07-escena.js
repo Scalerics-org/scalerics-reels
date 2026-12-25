@@ -92,7 +92,7 @@ const PLANOS = [
   // ---- parte 2 ----
   ["Q1", T.q1, fijo(T.q1, CAM_LIV, T.q1c, 0.08)],
   ["Q1c", T.q1c, "pantalla"],
-  ["Q2", T.q2, fijo(T.q2, CAM_0, T.mlados, 0.09)],
+  ["Q2", T.q2, fijo(T.q2, CAM_0, T.mlados, 0.0)],
   ["Q2b", T.mlados, fijo(T.mlados, CAM_2B, T.q2m, 0.05)],
   ["Q2m", T.q2m, fijo(T.q2m, CAM_2M, T.q2i, 0.05)],
   ["Q2i", T.q2i, "pantalla"],

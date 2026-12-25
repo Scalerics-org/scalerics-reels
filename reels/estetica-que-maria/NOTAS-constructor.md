@@ -88,3 +88,12 @@ P1I 5.68 · P2 7.44 · P2L 11.13 · P3 13.08 · P4 16.73 · ROT2 17.15 · P5 18.
 - **Mezcla:** voz-resto mínimo 16,1 LU · sin voz, máximo -31,4.
 - **Sobre el mp4:** la revista de Mario quedaba de canto al pararse (35,5) y María José parpadeaba justo al pararse (42,9): corregidos y vuelto a renderizar.
 - **Sin hacer:** B1 (gomita verde de Lorena) y B3 (punta de la melena al girar) · B4, giros rápidos · la franja de abajo de Q3 sigue con alfombra · cierre 3,37 s (la voz dura 3,2).
+
+## Corrección r2 (5 medias y bajas baratas; sin tocar voces ni guion) y render final
+**53,9 s** · parte 1 0-24,42 · cartel 24,42-26,55 · parte 2 26,55-50,51 · cierre 50,51-53,9 (3,39) · **parte 2 + cierre 27,35 s = 50,7 %**. Solo se movió lo que viene después de Q4r (`T.c` = q4r + 1,5).
+- **Medias:** María del Carmen gira poco la cabeza y mira con los ojos (los lentes ya no pisan a María José) · Vale baja la cabeza la mitad y mira el bol con los ojos · "A las cuatro, entonces." entra con el celular y se va
+  antes del formulario (~1,0 s) · "¿Mario?" sin acercamiento: el plano base exacto, los dos enteros · "Se fueron: 0" desde q4r + 0,35: 1,15 s.
+- Sin la segunda línea "$ 3.200" en verde: pegada a "Se fueron: 0" se leía como "se fueron 3.200".
+- **Bajas:** sin los dos tics de Mario · parpadeo de Lorena corrido · la tarjeta del cierre está desde el primer cuadro y sin tablet · el giro de las dos dura 15 cuadros (0,5 s) y los brazos se abren de a poco · sin luna ·
+  Mario separado de María Noel en el cierre · tratamientos de la agenda más grandes · tarjeta de scalerics.com despegada (y la franja verde del mostrador más abajo).
+- **Quedan (bajas):** gomita y puntas del pelo de Lorena, rayas finas de sombra en la puerta al abrirse, el pincel tapado, la fila "1 h 15" chica en la tablet, cola de burbuja que salta en 1,75.
