@@ -823,7 +823,7 @@ function hablar(g, per, s, orden = 1, dx = 0, minY = 250) {
 const PA = { x: -0.6, z: 0.1, giro: Math.PI / 2 };            // Paola detrás del mostrador
 const PALM = { x: 1.3, z: PZ0 + 0.54, giro: 1.95 };          // Paola a la izquierda del almanaque (r1): el brazo entra desde el borde y no tapa el 6 ni el 11
 const MI2 = { x: -0.62, z: -0.62, giro: Math.PI / 2 - 0.25 }; // Mica, al lado de Paola
-const MI3 = { x: -0.58, z: -0.92, giro: Math.PI / 2 - 0.65 }, MI3P = { x: -0.86, z: -0.52, giro: Math.PI / 2 - 0.4 };  // Mica en Q3
+const MI3 = { x: -0.28, z: -1.38, giro: Math.PI / 2 - 0.8 }, MI3P = { x: -0.86, z: -0.52, giro: Math.PI / 2 - 0.4 };  // Mica en Q3
 const RD = { me: { x: DX - 0.27, z: 1.3, giro: 0.12 }, ga: { x: DX + 0.27, z: -0.35, giro: 0.02 }, ba: { x: DX + 0.86, z: -0.05, giro: -0.22 } };   // los Reyes en la duna
 const RL = { me: { x: 0.86, z: 0.2, giro: -1.3 }, ga: { x: 1.46, z: -0.75, giro: -0.62 }, ba: { x: 1.98, z: -1.05, giro: -0.62 } };                 // y en el local, en fila
 const CAMD = { x: DX + 0.92, y: 2.42, z: -1.6, giro: -0.16 }, CAML = { x: 0.1, y: 1.98, z: PZ0 + 0.35, giro: 0.05 };

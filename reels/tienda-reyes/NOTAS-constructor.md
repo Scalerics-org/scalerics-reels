@@ -54,3 +54,17 @@ raíz `node herramientas/portada.mjs tienda-reyes`. La `chica` es "Miércoles 30
 ## Dudoso
 - Voces sin oído humano (arriba). · P4: el marcador va pegado a la mano, pero los dedos no lo rodean. · Q3 (general): el rótulo tapa la cabeza del camello y Baltasar queda contra el borde.
 - Nombres de la lista de los 19 y "Fecha estimada…": ~45 px, los textos más chicos.
+
+## Corrección r1 (las tres revisiones + decisiones del coordinador). Los tiempos de arriba son los de antes; los nuevos están en `T` (assets/tiempos3d.js)
+**52,97 s** · parte 1 0-23,85 · cartel 23,85-26,16 · parte 2 26,16-49,88 · cierre 49,88-52,97 (3,09) · parte 2 + cierre 51 %.
+- **Voz:** "Te averiguo." = 04-d (nueva; el STT vuelve a oír "averiguo" en c y d, se eligió por espectro) · 15-a · 18-a. La cola se corta con `partes/cola.py` y `partes/clics.py`
+  verifica (0 clics); `procesar.sh` ya no usa silenceremove en la salida.
+- **P4:** el almanaque es un inserto de frente: entra solo el brazo de Paola con el marcador en el puño (la mano se corrige hasta quedar en el marcador), sale, y la flecha queda limpia. P4b con el
+  almanaque a la derecha. El camello mira 0,3 s antes de negar (plano 1,06 s).
+- **Agarre:** `apoyarCel` y `crearAgarre`: la mano detrás, pulgar y yemas por los bordes. · Rivera: el 7 aparece con la voz (`T.siete`). · "Ese es…" / "mío." en CORTE.me19.
+- **Compensado:** Melchor lee "Rivera" y "Artigas" mientras toca, no después.
+- **Mezcla:** CAMA 11, menos aire y viento. Fondo antes → después de cada corte seco: -34,4 → -44, -34 → -44, -34,5 → -45 LUFS (`medir-cortes.py`). Voz-resto mínimo 8,2 LU en ventanas pareadas
+  (5,2 con el criterio viejo de máximos por tramo); sin voz, máximo -31,2.
+- **Portada:** `VER=cam:…` prende dos luces extra (camello y barba de Baltasar).
+- Render r1: 6 min 29 s, 795 cuadros, -13,9 LUFS, pico -3,1 dBTP. check 0 errores. Mp4 mirado entero a 5 cuadros por segundo, y cuadro por cuadro P4, el camello y los cortes desde Q3.
+- Dudoso: Mica cambia de lugar entre Q3p (al lado de Paola) y Q3e (en la punta del mostrador) · "Te averiguo." sin oído humano.
