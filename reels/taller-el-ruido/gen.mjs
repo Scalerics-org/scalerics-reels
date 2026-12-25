@@ -68,9 +68,9 @@ const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.26));
 // Q1 · domingo 17:20: dobla, el mismo TAC, "¡Ahí está!" · Graciela agarra el celular antes · Q1c el celular: grabar → cuándo → enviado
 T.q1 = P2; T.tac2 = r2(P2 + 0.2); T.w8b = r2(T.tac2 + TAC.real[2] + 0.2);
 T.mano = r2(fin("w8b") - 0.2); T.g12 = r2(fin("w8b") + 0.06);
-T.q1c = r2(T.g12 + CORTE.g12 - 0.02); T.graba = r2(T.q1c + 0.24); T.tac3 = r2(fin("g12") + 0.08); T.q1d = r2(T.tac3 + TAC.real[2] + 0.2); T.tocaD = r2(T.q1d + 0.56); T.q1e = r2(T.q1d + 0.98);
+T.q1c = r2(fin("g12") - 0.06); T.graba = r2(T.q1c + 0.24); T.tac3 = r2(T.q1c + 0.4); T.q1d = r2(T.tac3 + TAC.real[2] + 0.14); T.tocaD = r2(T.q1d + 0.5); T.q1e = r2(T.q1d + 0.9);
 // Q2 · lunes 8:55: la orden con el video · Q2o Óscar entrecierra los ojos
-T.q2 = r2(T.q1e + 0.76); T.q2o = r2(T.q2 + 1.4);
+T.q2 = r2(T.q1e + 0.72); T.q2o = r2(T.q2 + 1.4);
 // Q3 · lunes 9:00, el cuadro 0: el mismo audio; Óscar toca play: TAC TAC TAC; "¡Ese no fui yo!" · Q3i el video frenado · Q3t "No. Fue el
 // termo." y la pausa · Q3w "Con vos se porta bien."
 T.q3 = r2(T.q2o + 0.56); T.w1b = r2(T.q3 + 0.08);
@@ -85,11 +85,11 @@ T.q4o = r2(fin("m15") + 0.04); T.o16 = r2(T.q4o + 0.06);
 T.q4e = r2(T.o16 + CORTE.o16 - 0.04);
 T.q4p = r2(T.q4e + 0.84);
 // Q5 · el termo con el cinturón puesto · Q5c el auto dobla: silencio
-T.q5 = r2(T.q4p + 1.3); T.clic = r2(T.q5 + 0.3); T.q5c = r2(T.q5 + 1.15);
+T.q5 = r2(T.q4p + 1.3); T.clic = r2(T.q5 + 0.3); T.q5c = r2(T.q5 + 1.12);
 // C · Óscar a cámara: "Comentá RUIDO…"
 T.c = r2(T.q5c + 0.68); T.o19 = r2(T.c - 0.04);
 T.palabra = r2(T.o19 + Math.max(0.3, palT("o19", /RUIDO/i, 0.58) - 0.03));
-const DUR = Math.ceil((Math.ceil((T.c + LEN.o19 + 0.14) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.c + LEN.o19 + 0.11) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.6));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -301,9 +301,9 @@ const tono = (t, techo = -42) => s("sfx/k-tono.wav", t, 0, { techo, lp: 3400 });
 const calle = (a, b, techo = -44) => s("sfx/calle-tramo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.12, techo, lp: 2400 });
 // ---- parte 1 ----
 // el TAC del termo: siempre los mismos tres golpes, con la misma caída. chico = por el parlante de la tablet
-const tacReal = (t, techo = -31.5, o = {}) => { TAC.real.forEach((a, i) => s(`sfx/fs-tac-${i === 1 ? 2 : 1}.wav`, t + a - 0.012, 12, { techo: techo - [0, 0.8, 2.0][i], pico: -4, extra: 3.7, ...o })); };
+const tacReal = (t, techo = -31.5, o = {}) => { TAC.real.forEach((a, i) => s(`sfx/fs-tac-${i === 1 ? 2 : 1}.wav`, t + a - 0.012, 12, { techo: techo - [0, 0.8, 2.0][i], pico: 2, extra: 3.9, ...o })); };
 const rueda = (t, d, techo = -47) => s("sfx/fs-rueda.wav", t, 0, { techo, dur: d, fi: 0.05, fin: 0.08 });
-const palmada = (t0, vel = 1) => PALM.forEach((d) => s("sfx/k-bolsa-m.wav", t0 + d - 0.015, 12, { techo: -38, vel, hp: 180, pico: -6, extra: 5.5 }));   // (r1) en los huecos de la voz
+const palmada = (t0, vel = 1) => PALM.forEach((d) => s("sfx/k-bolsa-m.wav", t0 + d - 0.015, 12, { techo: -38, vel, hp: 180, pico: 3, extra: 10 }));   // (r1) en los huecos de la voz
 const motorSfx = (a, b, techo = -50) => s("sfx/motor.mp3", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.1, techo, lp: 900 });
 // en los silencios queda solo un aire muy bajo
 const aire = (a, b, techo = -56) => s("sfx/calle-tramo.wav", a, 0, { loop: true, desde: 6.0, dur: r2(b - a), fi: 0.1, fin: 0.1, techo, lp: 1300, sinHueco: true });
@@ -319,7 +319,7 @@ s("bgm/pizzicato-lleno.wav", T.p3, 0, { desde: 3.0, dur: r2(T.p3i - T.p3 + 0.1),
 calle(T.p3, T.p3c, -48); whoosh(T.p3 - 0.04, -46); voz("o7", T.o7, 0.5); s("sfx/llaves.wav", T.p3 + 0.3, 0, { techo: -46, dur: 0.4, fin: 0.12 });
 s("sfx/k-cloth_1.wav", T.p3b + 0.24, 0, { techo: -40 }); s("sfx/madera-golpe.wav", T.p3b + 0.3, 0, { techo: -42, lp: 600 });
 s("sfx/auto-pasa.wav", T.p3c - 0.05, 0, { techo: -38, dur: r2(T.p3i - T.p3c + 0.15), fi: 0.08, fin: 0.15 });
-aire(T.p3i, T.p4, -54); rueda(T.tac1 - 0.42, 0.42, -43); rueda(T.tac1 + 0.04, 0.34, -48); tacReal(T.tac1);
+aire(T.p3i, T.p4, -54); rueda(T.tac1 - 0.42, 0.42, -43); rueda(T.tac1 + 0.16, 0.2, -50); tacReal(T.tac1);
 voz("w8", T.w8, 0.5);
 // P4 · "¡Óscar! ¡Escuchá!" y nada
 s("bgm/pizzicato-lleno.wav", T.p4, 0, { desde: 8.0, dur: r2(T.p4b - T.p4 + 0.03), fi: 0.03, fin: 0.03, techo: -40, extra: 6 });    // corta seca
@@ -337,9 +337,9 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
 // Q1 · el mismo TAC, y Graciela graba
 aire(P2, T.q1c, -52); motorSfx(P2, T.q1c, -55); tacReal(T.tac2); rueda(T.tac2 - 0.2, 0.2, -46);
-s("bgm/pizzicato-lleno.wav", T.w8b, 0, { desde: 0.8, dur: r2(T.q3 + 2.36 - T.w8b), fi: 0.25, fin: 0.05, techo: -42.3 });   // corta cuando Óscar toca play
+s("bgm/pizzicato-lleno.wav", T.w8b, 0, { desde: 0.8, dur: r2(T.q3 + 2.36 - T.w8b), fi: 0.25, fin: 0.05, techo: -43.3 });   // corta cuando Óscar toca play
 voz("w8", T.w8b, 0.5); s("sfx/k-cloth_2.wav", T.mano + 0.02, 0, { techo: -44 }); toque(T.mano + 0.24, -42); voz("g12", T.g12, 0.5);
-whoosh(T.q1c - 0.04, -48); toque(T.graba, -38); s("sfx/k-tono.wav", T.graba + 0.06, 0, { techo: -44, lp: 3400, dur: 0.12, fin: 0.05 }); tacReal(T.tac3, -31.5, { extra: 2.4 });
+whoosh(T.q1c - 0.04, -48); toque(T.graba, -38); s("sfx/k-tono.wav", T.graba + 0.06, 0, { techo: -44, lp: 3400, dur: 0.12, fin: 0.05 }); tacReal(T.tac3, -31.5, { extra: 2.1 });
 toque(T.tocaD, -37); pop(T.q1d + 0.04, -45); ding(T.q1e + 0.08, -38);
 // Q2 · llega a la orden
 whoosh(T.q2 - 0.04, -47); noti(T.q2 + 0.2, -40); pop(T.q2 + 0.44, -42); whoosh(T.q2o - 0.04, -50);
@@ -350,7 +350,7 @@ toque(T.play, -37); tacReal(T.tac4, -32, { hp: 400, extra: 3.2 }); voz("w13", T.
 whoosh(T.q3i - 0.04, -50); s("sfx/bsb-marcador.wav", T.circ, 0, { techo: -38, dur: 0.36, fin: 0.08 });
 aire(T.q3t, T.q4, -53); whoosh(T.q3t - 0.04, -54); voz("o14", T.o14, 0.5); voz("w10", T.w10b, 0.5); palmada(T.w10b, 1.45);
 // Q4 · la solución en serio
-s("bgm/pizzicato-lleno.wav", T.q4, 0, { desde: 3.0, dur: r2(T.q5c + 0.04 - T.q4), fi: 0.12, fin: 0.04, techo: -41.6 });   // corta en la vuelta final: silencio perfecto
+s("bgm/pizzicato-lleno.wav", T.q4, 0, { desde: 3.0, dur: r2(T.q5c + 0.04 - T.q4), fi: 0.12, fin: 0.04, techo: -43 });   // corta en la vuelta final: silencio perfecto
 whoosh(T.q4 - 0.04, -46); s("sfx/k-cloth_1.wav", T.desliza, 0, { techo: -45 }); for (const d of CLAC) s("sfx/k-metal-medio-1.wav", T.clac + d, 6, { techo: -36.5, hp: 350, dur: 0.14, fin: 0.05, extra: 2 });
 voz("m15", T.m15, 0.5);
 s("bgm/pizzicato-lleno.wav", T.w13 - 0.05, 0, { desde: 5.0, dur: r2(T.o14 + LEN.o14 - 0.04 - T.w13), fi: 0.15, fin: 0.03, techo: -40.5 });   // (r1) vuelve con "¡Ese no fui yo!" y corta seca después de "termo"

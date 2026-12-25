@@ -78,7 +78,7 @@ function renderAt(tIn) {
   if (!inserto) {
     ponerP(oscar, poseOscar(t, pa)); ponerP(maxi, poseMaxi(t, pa)); ponerP(walter, poseWalter(t, pa)); ponerP(graciela, poseGraciela(t, pa));
     const cv = CAMV();
-    if (P0.includes(pa) || ["P1w", "P4", "P4e", "Q3t", "Q3w", "P3"].includes(pa)) { termoEn(walter, T_BRAZO); if (pa !== "P3") { const d = V3(-0.35, 0.94, 0.1); if (pa === "P4e") palma("wD", walter, 1, 1.25, V3(-0.8, 0.0, -0.45), V3(0, -1, 0)); else if (pa === "Q3w") palma("wD", walter, 1, 1.2, V3(0.9, 0.12, 0.25), V3(0.1, -0.2, -1)); else if (pa !== "Q3t" || t < T.o14 + 0.2) palma("wD", walter, 1, 1.28, d, cv.clone().sub(manoPos(walter, 1))); } }
+    if (P0.includes(pa) || ["P1w", "P4", "P4e", "Q3t", "Q3w", "P3"].includes(pa)) { termoEn(walter, T_BRAZO); if (pa !== "P3") { const d = V3(-0.35, 0.94, 0.1); if (pa === "P4e") palma("wD", walter, 1, 1.25, V3(-0.8, 0.0, -0.45), V3(0, -1, 0)); else if (pa === "Q3w") palma("wD", walter, 1, 1.2, V3(0.9, 0.12, 0.25), V3(0.1, -0.2, -1)); else if (pa !== "Q3t") palma("wD", walter, 1, 1.28, d, cv.clone().sub(manoPos(walter, 1))); } }
     if (["P2", "P2w"].includes(pa)) termoEn(walter, { p: [-0.02, 0.24, 0.27], r: [-0.12, 0, -0.16], k: 1.34 });
     if (pa === "Q1") { TERMO.visible = true; TERMO.scale.setScalar(1.3); const { x } = rueda(t, T.tac2); TERMO.position.set(CX + 0.0 + (x - X_INI) * 0.12, 0.86, -1.05); TERMO.rotation.set(0.2, 0, 0.5); TERMO.visible = false; ponerCelMesa(t); }
     if (pa === "C") palma("oD", oscar, 1, 1.35, V3(-0.45, 0.85, 0), cv.clone().sub(manoPos(oscar, 1)));
@@ -160,15 +160,15 @@ function globos(t, pa) {
   if (pa === "P3i") TAC.real.forEach((a, i) => { const u = (t - T.tac1 - a) / 0.2; if (u >= -0.05 && u < 1) { const [x, y] = enPantalla(V3(AX + XP - 0.05, YS + RTER * 1.6, 0.12)); ponerSprite(IMPACTO, x + 30, y - 40, [1, 0.95, 0.9][i] * (0.55 + 0.6 * eo(cl(u))), 0, 58); } });
   if (pa === "P3w") habla("w8", walter, T.w8, { minY: 240 });
   if (pa === "P4") habla("w9", walter, T.w9, { dual: true, minY: 250 });
-  if (pa === "P4e") habla("w10", walter, T.w10, { minY: 590, sobre: 70 });
-  if (t >= T.rot && t < T.p4f) rot("plata", T.rot, 440);
+  if (pa === "P4e") habla("w10", walter, T.w10, { minY: 604, sobre: 70 });
+  if (t >= T.rot && t < T.p4f) rot("plata", T.rot, 456);
   if (pa === "Q1") { tac(T.tac2, [[205, 1540, 0.06], [540, 1510, -0.04], [875, 1540, 0.05]], 0.58, t < T.g12 ? 9 : 0); habla("w8", walter, T.w8b, { minY: 372, hasta: T.g12 - 0.04 }); habla("g12", graciela, T.g12, { minY: 372, dual: true }); }
   if (pa === "Q1c" && t < T.q1d) tac(T.tac3, [[330, 760, 0.08], [600, 700, -0.05], [330, 760, 0.06]], 0.62, 0.36);
   if (pa === "Q2") rot("q2", T.q2 + 0.42, 1600);
   if (pa === "Q3") { golpes("w1", walter, T.w1b, TAC.w1, { minY: 372, sobre: 60, dx: -10, hasta: T.play - 0.02 }); if (t < T.w13 - 0.06) tac(T.tac4, [[205, 440, 0.06], [540, 400, -0.04], [875, 440, 0.05]], 0.58); habla("w13", walter, T.w13, { minY: 372, sobre: 60, dx: -60 }); }
   if (pa === "Q3t") habla("o14", oscar, T.o14, { dual: true, minY: 250, hasta: T.q3w });
   if (pa === "Q3w") habla("w10", walter, T.w10b, { minY: 250 });
-  if (pa === "Q4") CLAC.forEach((a, i) => { const u = t - T.clac - a; if (u >= -0.01 && t < T.m15 + 0.5) ponerSprite(CLACS[i], 215, 440 + i * 160, 0.56 * (0.6 + 0.4 * bk(cl((u + 0.02) / 0.13)) + 0.14 * Math.exp(-u * 11)), [0.05, -0.04, 0.04][i], 62 + i); });
+  if (pa === "Q4") CLAC.forEach((a, i) => { const u = t - T.clac - a; if (u >= -0.01 && t < T.m15 + 0.5) ponerSprite(CLACS[i], 185, 545 + i * 140, 0.5 * (0.6 + 0.4 * bk(cl((u + 0.02) / 0.13)) + 0.14 * Math.exp(-u * 11)), [0.05, -0.04, 0.04][i], 62 + i); });
   if (pa === "Q4") habla("m15", maxi, T.m15, { minY: 250 });
   if (pa === "Q4o") habla("o16", oscar, T.o16, { minY: 250 });
   if (pa === "Q4e") habla("o16b", oscar, T.o16 + CORTE.o16, { minY: 250 });
