@@ -1,0 +1,55 @@
+[sin narrador Orus salvo la toma del cartel: el chiste va en burbujas y en el termo que Walter lleva siempre abajo del brazo y nadie nombra; la solución va en la interfaz recreada (el link del turno que graba el ruido, la orden 1.702 con el video, los ruidos de hoy) · tiempos REALES: 53,0 s · parte 1 0-21,1 · cartel 21,1-23,3 · parte 2 23,3-49,9 · cierre 49,9-53,0 · parte 2 + cierre 29,7 s = 56 %]
+[parte 1 · el problema · "Mecánica Óscar" · el hatchback blanco de Walter (SBC 4127), en marcha y con el capó abierto]
+[0-5,6 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y el chip "Lunes, 9:00." · Walter con el termo abajo del brazo, imitando el ruido con toda seriedad; Óscar y Maxi con la oreja pegada al motor · Walter ya está hablando]
+WALTER: Óscar, hace tac, tac, tac.
+[Óscar, igual de serio]
+ÓSCAR: ¿Toc, toc?
+[Walter, ofendido: es un ruido preciso]
+WALTER: No. Tac, tac, tac.
+[inserto: la birome de Maxi termina de escribir en la orden de papel "Hace TAC TAC TAC"]
+[5,6-10,7 · P2 · adentro del auto, dando la vuelta manzana: Óscar maneja, Walter de acompañante abrazado al termo, Maxi atrás asomado entre los dos · los tres escuchan · silencio total 1,5 s, sin música]
+[primer plano de Óscar solo · se oye "tac, tac, tac"]
+WALTER (fuera de cuadro): Tac, tac, tac.
+[Óscar clava los ojos]
+ÓSCAR: ¡Ahí!
+[corte a Walter, abrazado al termo · pausa de 0,5 s]
+WALTER: No. Ese fui yo.
+[10,7-15,5 · P3 · la vereda del taller · Óscar le devuelve la llave]
+ÓSCAR: Traelo cuando lo haga.
+[Walter acuesta el termo en el asiento de atrás y arranca · el auto dobla en la esquina · inserto: el termo rueda por el asiento y golpea la puerta: TAC, TAC, TAC (ruido real, no voz)]
+[Walter al volante, feliz]
+WALTER: ¡Ahí está!
+[15,5-21,1 · P4 · remate · de nuevo adentro del taller, el encuadre del cuadro 0 · Walter baja apurado, agarra el termo, se lo pone abajo del brazo]
+WALTER: ¡Óscar! ¡Escuchá!
+[los tres escuchan: nada · pausa de 0,7 s, música cortada]
+[el MISMO encuadre, dos cortes de 0,6 s: chips "Miércoles." → "Viernes." · la misma pose, el mismo silencio, el mismo termo · rótulo rojo apagado (2,2 s): "4 veces: 4 h 30 de taller" / "$ 7.200 sin cobrar"]
+[remate del remate · Walter le da dos palmaditas al auto]
+WALTER: Con vos se porta bien.
+[Óscar a cámara (0,5 s) · stinger]
+NARRADOR: Un video más tarde.
+[cartel · 21,1-23,3 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un video" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · el domingo anterior y el mismo lunes]
+[23,3-30,0 · Q1 · chip "Domingo, 17:20." · adentro del auto: Walter maneja, Graciela de acompañante · el auto dobla: TAC, TAC, TAC, el mismo ruido real · el mismo audio]
+WALTER: ¡Ahí está!
+[Walter estira la mano hacia el celular; Graciela lo agarra antes]
+GRACIELA: Vos manejá. Yo grabo.
+[el celular a pantalla llena (3,2 s) · "Mecánica Óscar · Tu turno: lunes 9:00" · [Grabar el ruido] · "Que grabe el acompañante, o con el auto frenado" → "¿Cuándo lo hace?": [En frío] [Frenando] [A más de 40] [Doblando ✓] → "Enviado ✓ · Queda en la orden de tu auto"]
+[30,0-32,0 · Q2 · sin voz · chip "Lunes, 8:55." · Walter todavía no llegó · inserto de la tablet: "Orden 1.702 · SBC 4127 · Walter" · "Lo hace: doblando" · "Video del ruido · 0:08 · domingo 17:24" · rótulo verde "Llegó antes que el auto" · corte a Óscar: acerca la cara, entrecierra los ojos]
+[32,0-42,0 · Q3 · remate · chip "Lunes, 9:00." · el MISMO encuadre del cuadro 0, el termo abajo del brazo, y la tablet en el atril · el mismo audio]
+WALTER: Óscar, hace tac, tac, tac.
+[Óscar no contesta: toca play · de la tablet sale el ruido real: TAC, TAC, TAC]
+[Walter, reivindicado, levanta el índice]
+WALTER: ¡Ese no fui yo!
+[inserto: el video frenado, un círculo verde sobre lo que rueda atrás]
+ÓSCAR: No. Fue el termo.
+[pausa de 0,8 s, sin música · Óscar y Maxi miran el termo; Walter baja la vista despacio a su propio brazo]
+[Walter le da dos palmaditas al termo · el mismo audio de P4]
+WALTER: Con vos se porta bien.
+[42,0-48,1 · Q4 · la solución en serio · Maxi pasa a la orden que sigue: "Orden 1.703 · SAF 7713 · Sergio" · "Lo hace: doblando a fondo, despacio" · video 0:06: clac-clac-clac, metálico y parejo]
+MAXI: ¿Otro termo, jefe?
+[Óscar, serio, ya con la linterna en la mano]
+ÓSCAR: Suena a homocinética. Al elevador.
+[inserto: la tablet "Ruidos de hoy": "Walter · doblando · Resuelto ✓" · "Sergio · doblando a fondo · Óscar: revisar homocinética" · rótulo verde "El taller ya sabe qué buscar"]
+[48,1-49,9 · Q5 · sin voz (salieron "¿Qué te debo?" / "Un mate.", el recorte previsto en el plan) · inserto: el termo parado en el asiento de atrás, con el cinturón de seguridad puesto, clic · el auto dobla en la esquina: silencio perfecto · rótulo verde "1 visita · 10 minutos"]
+[cierre · 49,9-53,0 · Óscar a cámara, el atril y el elevador trabajando atrás · tarjeta "Comentá" / "RUIDO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · el último 1,5 s, abajo: "El ruido, grabado y en la orden" / "scalerics.com" en verde]
+ÓSCAR: Comentá RUIDO y te mando cómo funciona para tu taller.
