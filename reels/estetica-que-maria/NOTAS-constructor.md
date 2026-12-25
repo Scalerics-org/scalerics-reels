@@ -97,3 +97,4 @@ P1I 5.68 · P2 7.44 · P2L 11.13 · P3 13.08 · P4 16.73 · ROT2 17.15 · P5 18.
 - **Bajas:** sin los dos tics de Mario · parpadeo de Lorena corrido · la tarjeta del cierre está desde el primer cuadro y sin tablet · el giro de las dos dura 15 cuadros (0,5 s) y los brazos se abren de a poco · sin luna ·
   Mario separado de María Noel en el cierre · tratamientos de la agenda más grandes · tarjeta de scalerics.com despegada (y la franja verde del mostrador más abajo).
 - **Quedan (bajas):** gomita y puntas del pelo de Lorena, rayas finas de sombra en la puerta al abrirse, el pincel tapado, la fila "1 h 15" chica en la tablet, cola de burbuja que salta en 1,75.
+- **Render final** (30 fps): 35 min 12 s, 1617 cuadros, 53,9 s, 1080x1920, -14,00 LUFS, pico -3,3 dBTP, sin voz máximo -31,4. check: 0 errores. Mirado: 6 cuadros seguidos en cada corte y el resto a 2 por segundo (`bash partes/ver-mp4.sh`).
