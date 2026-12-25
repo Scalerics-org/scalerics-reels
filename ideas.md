@@ -346,6 +346,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-25T03:12 -->
+- 25-12 · `taller-el-ruido` · Talleres mecánicos · Sistema a medida / turno online donde el cliente manda el video del ruido cuando pasa (queda en la orden del auto) · "Hace un ruidito": el ruido que en el taller nunca aparece · reservado por la corrida de las 03:12 UTC
+- 25-12 · `tienda-reyes` · Importadoras y tiendas online · Tienda online con fecha de llegada por departamento · "¿Llega para Reyes?" · reservado por la corrida de las 03:12 UTC
 
 
 
