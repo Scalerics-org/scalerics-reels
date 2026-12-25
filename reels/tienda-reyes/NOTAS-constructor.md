@@ -68,3 +68,8 @@ raíz `node herramientas/portada.mjs tienda-reyes`. La `chica` es "Miércoles 30
 - **Portada:** `VER=cam:…` prende dos luces extra (camello y barba de Baltasar).
 - Render r1: 6 min 29 s, 795 cuadros, -13,9 LUFS, pico -3,1 dBTP. check 0 errores. Mp4 mirado entero a 5 cuadros por segundo, y cuadro por cuadro P4, el camello y los cortes desde Q3.
 - Dudoso: Mica cambia de lugar entre Q3p (al lado de Paola) y Q3e (en la punta del mostrador) · "Te averiguo." sin oído humano.
+
+## Corrección r2 y render final (30 fps)
+Mano sin pulgar ni nudillos detrás del celular (`apoyarCel`), brazo que sale en 3-4 cuadros a 30 fps, camello oculto en P4c y Q1b, codos de Paola cerca del cuerpo en Q3b, puños crema en Mica, marcador apoyado
+en el puño, 7 centrado y fondo liso en P3i, aire entre rótulos, tarjeta de scalerics.com 26 px más abajo, campanita -1,5 dB y whooshes del cartel -3 dB. Sin tocar: ribete de la capa (49,87) y Paola en el borde del general.
+Render: 11 min 58 s, 1590 cuadros, 1080x1920, 53,0 s, -14,0 LUFS, pico -2,8 dBTP. check 0 errores. Mp4 mirado: 7 cuadros seguidos en cada corte, el trazo, el camello y el paseo de cerca, y el resto cada 0,4 s.
