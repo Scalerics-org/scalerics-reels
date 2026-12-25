@@ -77,3 +77,11 @@ Q3t 37,92 · Q3w 40,29 · Q4 41,96 (CLAC 42,32, Maxi 42,86) · Q4o 44,05 · Q4e 
 - **Portada:** `LIMPIO=1 VER=cam:0.26,1.62,3.75,0.14,0.92,-0.2,44 SINAUDIO=1 node gen.mjs && ./snap.sh 1.32 portada`; título en dos renglones (escala_grande 0,72).
 - **Render r2** (15 fps): 795 cuadros, 53,0 s, -13,98 LUFS, pico -2,9 dBTP. check: 0 errores. Mp4 mirado entero a 3,75 cuadros por segundo y 4 cuadros seguidos en cada corte.
 - Dudoso: "¡Óscar!" de w9 sin oído humano · en Q3 el borde izquierdo corta un poco el pelo de Maxi y la tablet · en 32-33,9 s la nariz de Óscar queda tapada por la cabeza de Walter.
+
+## Corrección r2 (5 medias y las bajas baratas; sin tocar voces, guion, tiempos ni encuadres)
+- **Maxi (Q4):** `BRAZO_M` queda todo el plano: desliza, sale por delante hacia la derecha y afuera baja a apoyarse en el carrito; codo por fuera del torso. Mirado a 30 fps.
+- **Palmada al auto:** mano nueva `crearManoAgarra` (dos falanges, uñas y nudillos) palma abajo sobre la chapa, arriba del faro (`PAT_AUTO`). La misma mano, más cerrada, agarra el termo en P3b.
+- **Cinturones:** una sola malla del pecho al parante y hasta el techo (`ancla`), sin rendija. · **Celular:** soporte más cerca; Graciela lo toma y lo gira en 5 cuadros.
+- **Palmadas (sonido):** pasaaltos 350 Hz, ~4 dB más en 500 Hz-4 kHz; la segunda 0,08 s después (la imagen, 0,03: si no, el contacto caía pegado al corte). Sin voz, máximo -31,2.
+- Bajas: patente oculta en P1w, vidrios oscuros en la esquina (P3c, Q5c), burbuja de w6 más chica y arriba, pulso del toque dentro del botón, coma de la portada.
+- No hechas: cabezas de Walter y Óscar pegadas en 39,5 (pedía mover el encuadre) y la "c" de "hace" (voces).
