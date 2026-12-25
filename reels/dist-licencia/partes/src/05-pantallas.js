@@ -28,13 +28,13 @@ function dibPregunta(sel, p) {
   globoCh(x, 146, 520, 780, 400, [["Hola, Héctor.", 700, 74, 100], ["¿Cerrás", 900, 118, 218], ["en enero?", 900, 118, 330]]);
   botonCh(x, 1020, 200, "Sí, cierro", sel); botonCh(x, 1260, 200, "No, abro", false); pulsoV(x, 862, 1120, p, 1.6); celT.needsUpdate = true;
 }
-function dibCalendario(n, p) {   // n = cuántos días marcados (0-14), desde el lunes 4
-  const k = `c|${n}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, "¿Qué días cerrás?", "Enero");
+function dibCalendario(n, p, ok) {   // n = cuántos días marcados (0-14), desde el lunes 4
+  const k = `c|${n}|${p}|${ok}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, "¿Qué días cerrás?", "Enero");
   const cw = 118, x0 = 540 - cw * 3.5, y0 = 640; ["L", "M", "M", "J", "V", "S", "D"].forEach((d, i) => txt(x, d, x0 + (i + 0.5) * cw, 540, 800, 58, "#4a586e", "center"));
   const Y = (f) => y0 + f * 122;
   for (let f = 0; f < 2; f++) { const c = cl(n - f * 7, 0, 7); if (c > 0) { x.fillStyle = "#5ce611"; rr(x, x0 + 4, Y(f + 1) - 54, c * cw - 8, 108, 54); } }
   for (let d = 1; d <= 31; d++) { const q = d + 3, i = q % 7, f = Math.floor(q / 7), m = d >= 4 && d < 4 + n; txt(x, String(d), x0 + (i + 0.5) * cw, Y(f), m ? 900 : 700, 66, m ? "#0b1220" : d < 4 ? "#9aa0a8" : "#1f3254", "center"); }
-  x.fillStyle = "#16243d"; rr(x, 134, 1310, 812, 330, 50); txt(x, "Cierro", 540, 1390, 700, 70, "#efeee5", "center"); txt(x, n >= 14 ? "Del 4 al 17" : "…", 540, 1526, 900, 132, "#5ce611", "center"); pulsoV(x, x0 + 6.5 * cw, Y(2), p, 1.6); celT.needsUpdate = true;
+  x.fillStyle = "#16243d"; rr(x, 134, 1310, 812, 330, 50); txt(x, "Cierro", 540, 1390, 700, 70, "#efeee5", "center"); txt(x, ok ? "Del 4 al 17" : "…", 540, 1526, 900, 132, "#5ce611", "center"); pulsoV(x, x0 + 6.5 * cw, Y(2), p, 1.6); celT.needsUpdate = true;
 }
 function dibPedido(sel, p) {
   const k = `d|${sel}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, NOMB, "ahora");
@@ -58,7 +58,7 @@ function dibRuta() {
 function dibPanel(n, u) {
   const k = `n|${n}|${Math.round(u * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, "Entregas de los martes", "14 comercios");
   [["Abiertos", "5"], ["Antes de cerrar", "6"], ["Para la vuelta", "3"]].forEach(([a, b], i) => { if (i >= n) return; const Y = 494 + i * 176; x.fillStyle = "#ffffff"; rr(x, 124, Y, 832, 156, 38); txt(x, a, 168, Y + 82, 800, 76); x.fillStyle = "#0b1220"; txt(x, b, 910, Y + 82, 900, 116, "#0b1220", "right"); });
-  x.fillStyle = "#0b1220"; rr(x, 124, 1034, 832, 640, 52); x.strokeStyle = "#5ce611"; x.lineWidth = 12; x.beginPath(); x.roundRect(124, 1034, 832, 640, 52); x.stroke(); txt(x, "De vuelta al depósito", 540, 1120, 800, 72, "#efeee5", "center");
+  x.fillStyle = "#0b1220"; rr(x, 124, 1034, 832, 640, 52); x.strokeStyle = "#5ce611"; x.lineWidth = 12; x.beginPath(); x.roundRect(124, 1034, 832, 640, 52); x.stroke(); txt(x, "De vuelta al depósito", 540, 1120, 800, 66, "#efeee5", "center");
   if (u > 0) { const s = 0.6 + 0.4 * bk(u); x.save(); x.translate(540, 1406); x.scale(s, s); x.font = F(900, 460); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#5ce611"; x.fillText("0", 0, 20); x.restore(); x.textAlign = "left"; } celT.needsUpdate = true;
 }
 { // el monitor de la oficina

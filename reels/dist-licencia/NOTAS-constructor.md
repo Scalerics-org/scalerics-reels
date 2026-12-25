@@ -87,3 +87,14 @@ Voz-resto mínimo 8,9 LU (mediana 25,5). Sin voz, máximo -31,6. Mp4: -14,0 LUFS
   Graciela que vuelve a pasar detrás de la hoja de ruta, los puños de "se acomoda la camisa".
 - **Dudoso:** voces sin oído humano. · En Q4 las manos de Héctor quedan arriba un instante después de soltar la persiana.
 - **Render r1** (15 fps): 16 min 34 s, 811 cuadros, -14,0 LUFS, pico -3,2 dBTP, sin voz máximo -31,5. Mirado entero a 3,75 cuadros por segundo: sin defectos graves.
+
+## Corrección r2 (3 medias y las bajas baratas; sin tocar voces, guion ni duración)
+- **Plata:** un solo rótulo ("9 de 14, cerrados" / "$ 216.000" / "de vuelta al depósito"), quieto entre P4 y P4r: 2,5 s. Rubén levanta el paquete: "SPAGHETTI" entero arriba del rótulo.
+- **Ding de "Anotado ✓":** +3 dB y la música -5 dB entre 29,02 y 29,52. Sobre 300 Hz sale ~12 dB por encima del fondo; el tramo, en -33,1 LUFS.
+- **Portada:** la tapa de arriba llega a 266 px (era la línea gris): `drawbox=0:0:1080:266:0x0b1c3a`.
+- **Bajas:** la mano del Ruso toca la hoja lejos de su nariz (P3d, Q3d) · Héctor con los brazos más abiertos, a la vista en todos los cuadros, y los baja mientras la persiana termina de subir · golpe de la persiana en q4 + 0,82 ·
+  "Del 4 al 17" con el toque · el 0 entra a los 0,2 s, con las tres filas desde el primer cuadro, y el título del recuadro más chico · el cartel del cierre, más arriba: el pulgar no toca "14:30.".
+- Voz-resto mínimo 6,9 LU (pareado). Sin voz, máximo -31,4.
+- **Quedan (bajas):** B6, B8 a B14 de revision-arte-r2.md. Voces sin oído humano.
+- **Render FINAL** (30 fps): 33 min 45 s, 1622 cuadros, 54,07 s, 1080x1920, -14,0 LUFS, pico -3,1 dBTP, sin voz máximo -31,5. check: 0 errores. Mirado: 5 cuadros seguidos en cada uno de los 35 cortes y el resto a 2 por segundo; sin destellos,
+  texto fantasma ni cuadros vacíos.

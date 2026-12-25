@@ -16,7 +16,6 @@ GL.n21 = crearGlobo(["¿Se tomó [licencia?]"], 80);
 GL.u22 = crearGlobo(["[Media hora.]"], 92);
 const ROSA = "#f29a8c";
 const ROT_ = {
-  plata2: crearRotulo([["$ 216.000", null, 118], ["de vuelta al depósito", ROSA, 66]], 56),
   plata: crearRotulo([["9 de 14, cerrados", ROSA, 66], ["$ 216.000", null, 156], ["de vuelta al depósito", ROSA, 74]], 56),
   q1: crearRotulo([["Le llega solo", null, 60], ["a cada comercio", VERDE, 72]], 56),
   q2: crearRotulo([["Ya saltea", null, 62], ["a los cerrados", VERDE, 84]], 56),
