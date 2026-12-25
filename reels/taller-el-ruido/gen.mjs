@@ -68,12 +68,12 @@ T.q1 = P2; T.tac2 = r2(P2 + 0.2); T.w8b = r2(T.tac2 + TAC.real[2] + 0.2);
 T.mano = r2(fin("w8b") - 0.2); T.g12 = r2(fin("w8b") + 0.06);
 T.q1c = r2(T.g12 + CORTE.g12 - 0.02); T.graba = r2(T.q1c + 0.24); T.tac3 = r2(T.q1c + 0.42); T.q1d = r2(T.q1c + 1.36); T.tocaD = r2(T.q1d + 0.62); T.q1e = r2(T.q1d + 1.08);
 // Q2 · lunes 8:55: la orden con el video · Q2o Óscar entrecierra los ojos
-T.q2 = r2(T.q1e + 0.84); T.q2o = r2(T.q2 + 1.5);
+T.q2 = r2(T.q1e + 0.84); T.q2o = r2(T.q2 + 1.44);
 // Q3 · lunes 9:00, el cuadro 0: el mismo audio; Óscar toca play: TAC TAC TAC; "¡Ese no fui yo!" · Q3i el video frenado · Q3t "No. Fue el
 // termo." y la pausa · Q3w "Con vos se porta bien."
-T.q3 = r2(T.q2o + 0.62); T.w1b = r2(T.q3 + 0.08);
+T.q3 = r2(T.q2o + 0.56); T.w1b = r2(T.q3 + 0.08);
 T.play = r2(fin("w1b") + 0.12); T.tac4 = r2(T.play + 0.22);
-T.w13 = r2(T.tac4 + TAC.real[2] + 0.26);
+T.w13 = r2(T.tac4 + TAC.real[2] + 0.38);
 T.q3i = r2(fin("w13") + 0.04); T.circ = r2(T.q3i + 0.26);
 T.q3t = r2(T.q3i + 0.9); T.o14 = r2(T.q3t + 0.02); T.miran = r2(T.o14 + CORTE.o14 + 0.1);
 T.q3w = r2(fin("o14") + 0.82); T.w10b = r2(T.q3w + 0.08);
@@ -344,7 +344,7 @@ whoosh(T.q2 - 0.04, -47); noti(T.q2 + 0.2, -40); pop(T.q2 + 0.44, -42); whoosh(T
 calle(T.q2, DUR, -50);
 // Q3 · el cuadro 0, con la tablet
 motorSfx(T.q3, T.q3i, -52); whoosh(T.q3 - 0.04, -47); voz("w1", T.w1b, 0.5);
-toque(T.play, -37); tacReal(T.tac4, -32, { hp: 400, extra: 4 }); voz("w13", T.w13, 0.5);
+toque(T.play, -37); tacReal(T.tac4, -32, { hp: 400, extra: 3.2 }); voz("w13", T.w13, 0.5);
 whoosh(T.q3i - 0.04, -50); s("sfx/bsb-marcador.wav", T.circ, 0, { techo: -38, dur: 0.36, fin: 0.08 });
 aire(T.q3t, T.q4, -53); whoosh(T.q3t - 0.04, -54); voz("o14", T.o14, 0.5); voz("w10", T.w10b, 0.5); palmada(T.w10b + 0.1, 1.45, -40);
 // Q4 · la solución en serio

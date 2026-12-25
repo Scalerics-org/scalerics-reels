@@ -27,7 +27,7 @@ Toma y tempo en `partes/procesar.sh`. Las cuatro onomatopeyas son la grafía B (
 Parte 1 0-21,12 · cartel 21,12-23,32 · parte 2 23,32-49,66 · cierre 49,66-52,97 (3,31). **Parte 2 + cierre 29,65 s = 56 %.**
 P1 0 · P1o 2,37 · P1w 3,15 · P1p 4,83 (papel) · P2 5,57 (callados 1,42 + 0,22) · P2o 6,99 · P2w 8,90 (pausa 0,5) · P3 10,71 · P3b 11,90 (termo al asiento) · P3c 12,52 · P3i 13,04
 (TAC 13,48 / 13,89 / 14,30) · P3w 14,56 · P4 15,54 · P4b 16,93 (nada, 0,72) · P4c 17,65 · P4d 18,25 · P4e 18,85 · P4f 20,58 (rótulo de plata 17,71-20,58) · Q1 23,32 · Q1c 26,43 (celular 3,28) ·
-Q2 29,71 · Q2o 31,21 · Q3 31,83 (play 34,28) · Q3i 36,75 · Q3t 37,65 (pausa 0,82 desde 39,2) · Q3w 40,02 · Q4 41,69 · Q4o 43,56 · Q4e 45,50 · Q4p 46,38 · Q5 47,76 · Q5c 48,98 · C 49,66.
+Q2 29,71 · Q2o 31,15 · Q3 31,71 (play 34,16) · Q3i 36,75 · Q3t 37,65 (pausa 0,82 antes de Q3w) · Q3w 40,02 · Q4 41,69 · Q4o 43,56 · Q4e 45,50 · Q4p 46,38 · Q5 47,76 · Q5c 48,98 · C 49,66.
 
 ## Qué cambió del plan
 - Salieron la 17 y la 18 ("¿Qué te debo?" / "Un mate."): con ellas daba ~55 s. Es el primer recorte previsto.
@@ -38,7 +38,7 @@ Q2 29,71 · Q2o 31,21 · Q3 31,83 (play 34,28) · Q3i 36,75 · Q3t 37,65 (pausa 
 - Las miniaturas y el visor son la escena 3D de verdad; en el visor el termo asoma ~0,3 s en el borde de abajo.
 
 ## Mezcla
-Voz-resto mínimo 8,1 LU (mediana 25). Sin voz, máximo -31,0. El TAC va casi en ese techo (-31,7); en la tablet, con pasaaltos de 400 Hz.
+Voz-resto mínimo 9,2 LU (mediana 25). Sin voz, máximo -30,9. El TAC va casi en ese techo (-31,7); en la tablet, con pasaaltos de 400 Hz.
 
 ## Pasadas propias
 - Armado: capó y burbujas tapando caras, Maxi con las piernas al aire entre las butacas, termo cortado, la correa del motor como una "L" negra sobre el buzo de Maxi, TAC encimados, rótulo sobre la fecha
@@ -46,8 +46,17 @@ Voz-resto mínimo 8,1 LU (mediana 25). Sin voz, máximo -31,0. El TAC va casi en
 - Pasada 1 (cada 0,5 s desde 0): la birome sin mano, la palma de Walter sobre la cara de Maxi, tablet cortada, la línea del cierre entraba transparente.
 - Pasada 2 (cada 0,5 s desde 0,25, un cuadro antes y después de cada corte, el rodado cuadro por cuadro): termo que bajaba solo en P3b, manga cortada en el papel, panel vacío un cuadro, la llave en el aire,
   Walter de perfil con la ceja hundida y medio termo tapado por el brazo (ahora de tres cuartos y el termo entero), chip sobre la burbuja.
+- Sobre el primer mp4 (3,75 cuadros por segundo): el pulso verde del toque se veía desde antes del toque (celular y play), el tercer TAC de la tablet duraba 0,2 s, portada con el texto sobre las bocas. Se volvió a renderizar.
 - check: 0 errores.
 
 ## Portada
-`LIMPIO=1 VER=cam:0.26,1.62,3.75,0.14,1.0,-0.2,44 SINAUDIO=1 node gen.mjs && ./snap.sh 1.32 portada` → portada-src/fondo-limpio-0.9.png; después `SINAUDIO=1 node gen.mjs` y desde la
+`LIMPIO=1 VER=cam:0.26,1.62,4.2,0.12,0.62,-0.2,44 SINAUDIO=1 node gen.mjs && ./snap.sh 1.32 portada` → portada-src/fondo-limpio-0.9.png; después `SINAUDIO=1 node gen.mjs` y desde la
 raíz `flock /tmp/hyperframes.lock node herramientas/portada.mjs taller-el-ruido` (pide que exista el mp4 final).
+
+## Render de revisión (15 fps)
+14 min 50 s, 795 cuadros, 53,0 s, -13,95 LUFS, pico -2,6 dBTP. El primer mp4 se miró entero a 3,75 cuadros por segundo; el segundo, a 1 por segundo y 26-37,5 s a 4 por segundo.
+
+## Dudoso
+- Voces sin oído humano (arriba): sobre todo si los "tac" se oyen graciosos y si se entiende "¡Óscar!" en w9.
+- Q3: los tres quedan apretados y a Maxi lo tapa a medias Walter. · P2 y Q1: la franja de abajo es el capó blanco liso. · El rótulo de plata tapa parte del termo en P4c-P4e.
+- 34,5 s (toque + primer TAC de la tablet): -30,9 LUFS, 0,1 sobre el techo. · Cierre 3,3 s.

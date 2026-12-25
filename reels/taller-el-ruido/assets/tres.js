@@ -777,7 +777,7 @@ function pulsoV(x, cx, cy, u, k = 1) {   // el toque: un anillo verde que se abr
   x.globalAlpha = 1 - u * u; x.strokeStyle = "#0b1220"; x.lineWidth = 15 * k; x.beginPath(); x.arc(cx, cy, k * (30 + 34 * u), 0, 7); x.stroke();
   x.strokeStyle = "#5ce611"; x.lineWidth = 8 * k; x.stroke(); x.restore();
 }
-const pu = (v) => (v < 0 || v >= 1 ? -1 : Math.round(v * 14) / 14);
+const pu = (v) => (v <= 0 || v >= 1 ? -1 : Math.round(v * 14) / 14);
 const txt = (x, s, X, Y, w, px, color = "#0b1220", al = "left") => { x.fillStyle = color; x.textAlign = al; x.textBaseline = "middle"; x.font = F(w, px); x.fillText(s, X, Y); x.textAlign = "left"; };
 const onda = (x, X, Y, W, H, t, color) => { x.fillStyle = color; const n = Math.floor(W / 26); for (let i = 0; i < n; i++) { const h = H * (0.18 + 0.82 * Math.abs(Math.sin(i * 1.7 + 0.6) * Math.sin(i * 0.61 + t * 9))); rr(x, X + i * 26, Y - h / 2, 14, h, 7); } };
 // las miniaturas de los videos: se sacan UNA vez, al arrancar, con la misma escena (capturar, en 08)
