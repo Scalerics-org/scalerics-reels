@@ -31,8 +31,13 @@ Toma, tempo y tono en `partes/procesar.sh`.
 - **Dudosas:** l9 "Acá dice María." (el STT oye "Manía") · c25 "la agregué yo" (oye "le agregues") · l26 "Comentá" (oye "Comenta" en las cuatro tomas, como siempre) · c4 "¡Yo!".
 - "Con o." y "Era una o." se rehicieron pidiendo el nombre de la letra: las dos se oyen enteras.
 
+## Duración: 52,3 s
+Parte 1 0-24,05 · cartel 24,05-26,18 · parte 2 26,18-48,92 · cierre 48,92-52,3 (3,38). **Parte 2 + cierre 26,1 s = 49,9 %.** Pausas: antes de "Pero yo venía" 0,5 · entre "Mario." y el inserto 0,58 sin
+música (1,08 hasta "Era una o.") · puerta de Q4 hasta "¿Y la depilación?" 1,3.
+Planos (s): P1 0 · P1J 2.87 · P1N 3.77 · P1C 4.51 · P1I 5.74 · P2 7.19 · P2L 10.6 · P3 12.65 · P4 16.6 · P5 18.34 · P5I 22.02 · P5R 23.63 · Q1 26.18 · Q1C 27.78 · FALTA 29.44 · CONF 31.08 · Q2 32.53 · M20 34.45 · Q2I 36.02 · Q3 38.92 · Q3B 40.46 · Q4 42.1 · Q4L 43.02 · Q4B 44.89 · Q4I 46.47 · Q4R 47.92 · C 48.92.
+
 ## Mezcla
-MEZCLA_AQUI
+Sobre el mp4: -13,98 LUFS, pico -3,3 dBTP. Voz-resto mínimo 16,6 LU (mediana 26). Sin voz, máximo -30,8 (30,5 s, el toque en Reservar: 0,2 sobre el techo). Solo efectos que ya estaban en el repo.
 
 ## Qué cambió del plan
 - **Salió la 14** ("La mascarilla era mía."): primer recorte previsto. Sin eso la solución quedaba en 47 %.
@@ -54,3 +59,14 @@ MEZCLA_AQUI
 ## Portada
 `LIMPIO=1 VER=cam:0.36,1.62,5.6,0.36,0.7,0,45 SINAUDIO=1 node gen.mjs && ./snap.sh 1.38 portada` → portada-src/fondo-limpio.png (con LIMPIO las tres miran hacia la cámara); después
 `SINAUDIO=1 node gen.mjs` y, desde la raíz, `flock /tmp/hyperframes.lock node herramientas/portada.mjs estetica-que-maria` (pide el mp4 final).
+
+## Render de revisión (15 fps)
+17 min, 785 cuadros, 52,3 s. El primer mp4 se miró entero a 3,75 cuadros por segundo; de ahí salieron la patilla de Mario asomando detrás de la cabeza, los dedos de Lorena metidos en la hoja del cuaderno
+y dos burbujas "¡Yo!" pegadas. Se corrigió y se volvió a renderizar.
+
+## Dudoso
+- Voces sin oído humano (arriba), sobre todo si las tres Marías se distinguen y si "Comentá" lleva el acento.
+- La letra: con "María" dicho en voz alta se lee "Maria"; alguien que pause en 6 s y mire la "o" de cerca puede descubrirla. Es a propósito.
+- En el plano base el tercio de abajo es alfombra y mesita. · En Q2m Mario se ve de perfil, con un solo ojo.
+- Q1 (celular) dura 4,75 s con cuatro estados. · Cierre 3,38 s, 0,4 sobre los 3 pedidos.
+- Q4r: el pincel que levanta Vale casi no se ve, lo tapa el marco de la puerta.
