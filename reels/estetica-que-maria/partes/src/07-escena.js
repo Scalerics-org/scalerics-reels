@@ -59,19 +59,19 @@ function camPantalla(obj, centroLocal, normalLocal, alto, llena, fov, t, extra =
 }
 const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp(c[2], c[5], k), c[3], c[4], c[5], c[6] - dfov];   // acerca la cámara una fracción k hacia el punto que mira
 let planoActual = "P1";
-const CAM_0 = [0.38, 1.66, 6.5, 0.38, 1.12, 0, 44.5];          // el plano base: cuadro 0, Q2 y Q3
+const CAM_0 = [0.38, 1.66, 6.5, 0.38, 1.4, 0, 44.5];          // el plano base: cuadro 0, Q2 y Q3
 const uno = (i, d = 2.75, dy = 0) => [XB[i] - 0.18, 1.42 + dy, d, XB[i], 1.4 + dy, 0.2, 36];
-const CAM_2 = [0.3, 1.55, 5.0, 0.42, 1.3, 0, 45];
-const CAM_2L = [0.5, 1.5, 4.3, 0.8, 1.32, 1.0, 49];
+const CAM_2 = [0.22, 1.55, 5.0, 0.32, 1.32, 0, 45];
+const CAM_2L = [0.5, 1.5, 4.3, 0.76, 1.32, 1.0, 49];
 const CAM_3 = [XG + 0.1, 1.36, 2.7, XG + 0.08, 1.27, ZP, 42];           // la puerta del gabinete (P3 y Q4)
 const CAM_4 = [XS - 0.1, 1.5, 3.3, XS - 0.05, 1.2, ZP, 46];
 const CAM_5 = [1.12, 1.2, 3.2, 1.16, 1.1, -0.1, 43];
 const CAM_5R = [0.78, 1.25, 3.95, 0.8, 1.08, -0.1, 45];
 const CAM_LIV = [LX0 - 0.12, 1.3, 2.75, LX0 + 0.02, 1.24, -0.2, 44];
-const CAM_2M = [-0.22, 1.5, 3.75, -0.18, 1.3, 0.8, 45];
+const CAM_2M = [-0.12, 1.5, 3.75, -0.09, 1.3, 0.8, 45];
 const CAM_4L = [LOR_4.x + 0.02, 1.45, 3.15, LOR_4.x + 0.02, 1.4, 0.6, 40];
-const CAM_4R = [XG + 0.38, 1.42, 3.7, XG + 0.4, 1.18, -0.4, 40];
-const CAM_C = [0.68, 1.95, 4.9, 0.68, 0.98, 1.6, 48];
+const CAM_4R = [XG + 0.44, 1.42, 3.75, XG + 0.46, 1.2, -0.4, 41];
+const CAM_C = [0.68, 1.95, 4.9, 0.68, 1.0, 1.6, 53];
 const fijo = (T0, C, T1, k = 0.05) => [[T0, ...C], [T1, ...push(C, k)]];
 const PLANOS = [
   // ---- parte 1 ----
@@ -100,7 +100,7 @@ const PLANOS = [
   ["Q4b", T.q4b, fijo(T.q4b, CAM_3, T.q4i, 0.05)],
   ["Q4i", T.q4i, "pantalla"],
   ["Q4r", T.q4r, fijo(T.q4r, CAM_4R, T.c, 0.05)],
-  ["C", T.c, fijo(T.c, CAM_C, DUR, 0.03)],
+  ["C", T.c, fijo(T.c, CAM_C, DUR, 0.0)],
 ];
 function r2_(n) { return Math.round(n * 100) / 100; }
 function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1][1] <= t) pi++; return PLANOS[pi]; }

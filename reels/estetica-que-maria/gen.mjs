@@ -17,7 +17,7 @@ const VOCES = ["l1", "j2", "n3", "c4", "l5", "j6", "n7", "c8", "l9", "n10", "j11
 const LEN = Object.fromEntries([...VOCES, "nar"].map((v) => [v, durWav(`assets/voice/${v === "nar" ? "narrador" : v}.wav`)]));
 const PAL = { l26: JSON.parse(fs.readFileSync("assets/voice/palabras-l26.json", "utf8")) };
 const palT = (k, re, def) => PAL[k].find((w) => re.test(w.text ?? w.word ?? ""))?.start ?? def;
-const MAS = 1.42;   // cuándo dice "más tarde" el narrador (medido en la onda)
+const MAS = 1.12;   // cuándo dice "más tarde" el narrador (medido en la onda)
 const T = {};
 const fin = (k) => r2(T[k] + LEN[k]);
 // los silencios internos de una toma: el más largo parte una línea en dos (la burbuja muestra la segunda mitad recién cuando suena)
@@ -154,7 +154,7 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", 0, T.sube, "Miércoles, 15:00.", "", 456, 48],
+  ["s01-chip", 0, T.sube, "Miércoles, 15:00.", "", 498, 48],
   ["s01b-chip", T.sube, T.p1j, "Miércoles, 15:00.", "", 200],
   ["s02-chip", T.p3, T.p4, "15:20.", "", 200],
   ["s03-chip", T.p4, T.p5, "15:40.", "", 200],
@@ -186,7 +186,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
     P .fondo { position: absolute; inset: -200px; background: ${G}; }
     P svg.manchas { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; }
     P .texto { position: absolute; left: 0; right: 0; top: 640px; text-align: center; transform: rotate(-4deg); }
-    P .linea { display: block; font: 900 158px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
+    P .linea { display: block; font: 900 140px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
     P .linea.b { font-size: 158px; margin-top: 12px; }
     P .linea.d { font-size: 142px; margin-top: 22px; }
     P .l { display: inline-block; position: relative; color: ${CR}; -webkit-text-stroke: 16px ${NAVY}; paint-order: stroke fill; text-shadow: 0 16px 0 ${NAVY}, 10px 16px 0 ${NAVY}; }

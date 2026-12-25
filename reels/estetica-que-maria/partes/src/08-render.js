@@ -19,13 +19,13 @@ function renderAt(tIn) {
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
   const parte2 = t >= P2, pl = planoEn(t), pa = pl[0]; planoActual = pa;
   const inserto = typeof pl[2] === "string", hoja = pl[2] === "cuaderno", pantalla = pl[2] === "pantalla", liv = pa === "Q1";
-  for (const o of [SET, MESITA, HOJA, VIDRIO, CAMPANA, RELOJ]) o.visible = !liv && !inserto; LIV.visible = liv; HOJAG.visible = hoja; MESITA.visible = ["P1", "Q2", "Q3", "Q3b", "P2"].includes(pa);
+  for (const o of [SET, MESITA, HOJA, VIDRIO, CAMPANA]) o.visible = !liv && !inserto; RELOJ.visible = false; MOSTR.visible = pa === "C"; LIV.visible = liv; HOJAG.visible = hoja; MESITA.visible = ["P1", "Q2", "Q3", "Q3b"].includes(pa);
   scene.background.setHex(0xece9dc);
   // ---- cámara ----
   if (!inserto) ponerCam(catmull(pl[2], t), t, ["P1", "Q2", "Q3", "Q3b"].includes(pa));
   if (hoja) {
-    if (pa === "P1i") { const u = eio(sg(t, T.p1i, T.p2)); camHoja([700, 830, 1560], [745, 850, 1330], u, 1); }
-    else { const u = eio(sg(t, T.p5i + 0.12, T.p5i + 0.62)); camHoja([760, 850, 1300], [1116, 880, 650], u, 1 - u); }
+    if (pa === "P1i") { const u = eio(sg(t, T.p1i, T.p2)); camHoja([700, 830, 1560], [715, 850, 1450], u, 1); }
+    else { const u = eio(sg(t, T.p5i + 0.12, T.p5i + 0.62)); camHoja([700, 850, 1430], [1116, 880, 650], u, 1 - u); }
   }
   cuadernoU(pa === "P5i" ? eio(sg(t, T.l16 + 0.18, T.l16 + 0.72)) : 0);
   if (window.__cam) ponerCam(window.__cam, t, true);
@@ -81,11 +81,11 @@ function renderAt(tIn) {
 function globos(t, pa) {
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   const rot = (k, ti, cy, cx = 540) => { if (t >= ti) ponerGlobo(ROT_[k], cx, cy, ent(ti), null, 3); };
-  const habla = (k, per, t0, { sobre = 90, minY = 300, dx = 0, hasta = 99, orden = 1, sin = false, pop = 1 } = {}) => { if (t >= t0 - 0.04 && t < hasta) hablar(GL[k], per, sin ? 0.94 + 0.06 * bk(sg(t, t0, t0 + 0.16)) : ent(t0 - 0.04), orden, dx, minY, 1860, sobre); };
+  const habla = (k, per, t0, { sobre = 90, minY = 300, dx = 0, hasta = 99, orden = 1, sin = false, pop = 1 } = {}) => { if (t >= t0 - (sin ? 0 : 0.04) && t < hasta) hablar(GL[k], per, sin ? 0.94 + 0.06 * bk(sg(t, t0, t0 + 0.16)) : ent(t0 - 0.04), orden, dx, minY, 1860, sobre); };
   const off = (k, t0, cx, cy, hasta = 99) => { if (t >= t0 - 0.04 && t < hasta) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), null, 2); };
   if (pa === "P1") {
-    const m = t < T.sube ? 560 : 330;
-    if (t < T.j2 - 0.02) habla("l1", lorena, t < 0.2 ? -1 : T.l1, { minY: 560, sobre: 60, sin: true });
+    const m = t < T.sube ? 600 : 420;
+    if (t < T.j2 - 0.02) habla("l1", lorena, t < 0.2 ? -1 : T.l1, { minY: 600, sobre: 40, sin: true });
     for (const [k, per, dx] of [["j2", jose, 0], ["n3", noel, 110], ["c4", carmen, -230]]) habla(k, per, T[k], { minY: m, sobre: 60, hasta: T.l5 - 0.06, dx, orden: k === "j2" ? 1 : 2 });
     habla("l5", lorena, T.l5, { minY: 330, sobre: 80, dx: 40 });
   }
@@ -100,7 +100,7 @@ function globos(t, pa) {
   if (pa === "Q1") habla("n18a", noel, T.n18, { minY: 330 });
   if (pa === "Q1c") { off("n18", T.n18 + CORTE.n18, 540, 1620, T.nombre); if (t >= T.conf) rot("q1", T.conf + 0.2, 1480); }
   if (pa === "Q2") habla("l19", lorena, T.l19, { sobre: 70, hasta: T.mpara, minY: 330 });
-  if (pa === "Q2m") { habla("m20", mario, T.m20, { hasta: T.l21 - 0.04 }); habla("l21a", lorena, T.l21); }
+  if (pa === "Q2m") { habla("m20", mario, T.m20, { minY: 330, hasta: T.l21 - 0.04 }); habla("l21a", lorena, T.l21, { minY: 330 }); }
   if (pa === "Q2i") { const f = T.l21 + LEN.l21 + 0.12; off("l21", T.l21 + CORTE.l21, 540, 1640, f); if (t >= f) rot("q2", f, 1640); }
   if (pa === "Q3") { habla("l22", lorena, T.l22, { sobre: 70, minY: 330 }); rot("q3", T.l22 + LEN.l22 + 0.2, 1560); } if (pa === "Q3b") { habla("l23", lorena, T.l23, { sobre: 70, minY: 330 }); rot("q3", -1, 1560); }
   if (pa === "Q4l") habla("l24", lorena, T.l24, { minY: 300 });

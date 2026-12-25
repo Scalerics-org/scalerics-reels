@@ -40,10 +40,8 @@ let RELOJ, CARTG;
   { const p = mesh(new THREE.PlaneGeometry(5, 3.6), new THREE.MeshBasicMaterial({ map: calleT }), XS, 1.45, ZP - 2.6); p.castShadow = false; SET.add(p); const v = mesh(new THREE.PlaneGeometry(4, 2.5), mat(0xc9c4b6, 0.95), XS, -0.02, ZP - 1.35); v.rotation.x = -Math.PI / 2; SET.add(v); }
   for (const x of [S0 - 0.04, S1 + 0.04]) SET.add(caja(0.1, HS + 0.08, 0.2, M.navy3, x, (HS + 0.08) / 2, ZP - 0.03, 0.012)); SET.add(caja(S1 - S0 + 0.18, 0.1, 0.2, M.navy3, XS, HS + 0.05, ZP - 0.03, 0.012));
   // "Lorena Estética" en la pared, arriba de la puerta de la calle; el reloj al lado de la puerta del gabinete; la planta y la mesita
-  const vin = lienzo(1024, 200, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "Lorena Estética", 800, 130, w - 40); x.fillText("Lorena Estética", w / 2, h / 2); });
-  { const v = plano(1.7, 0.332, vin, XS, 2.52, ZP + 0.004); v.material.transparent = true; v.castShadow = false; SET.add(v); }
   const planta = (X, Z, e = 1) => { const g = new THREE.Group(); g.position.set(X, 0, Z); g.scale.setScalar(e); SET.add(g); g.add(mesh(new THREE.CylinderGeometry(0.19, 0.145, 0.38, 24), M.navy3, 0, 0.19, 0)); g.add(mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.02, 24), mat(0x5a4632, 0.9), 0, 0.375, 0)); semilla = 3; for (let i = 0; i < 13; i++) { const a = i * 2.4, h = 0.5 + az() * 0.45, r = 0.03 + az() * 0.08; const o = mesh(new THREE.ConeGeometry(0.052, h, 6), i % 3 ? mat(0x4b8f3a, 0.8) : mat(0x6fae52, 0.8), Math.cos(a) * r, 0.38 + h / 2, Math.sin(a) * r); o.scale.z = 0.35; o.rotation.set(Math.sin(a) * 0.22, a, -Math.cos(a) * 0.22); g.add(o); } };
-  planta(2.45, -0.18, 1.1); planta(XG + 0.98, -0.25, 0.95);
+  planta(2.45, -0.18, 1.1); planta(XG - 1.1, -0.25, 0.95);
 }
 // la alfombra: navy con borde crema
 { const a = mesh(rbox(3.0, 0.02, 2.5, 0.01), M.cr, 0.6, 0.008, 2.0); const b = mesh(rbox(2.8, 0.022, 2.3, 0.01), mat(0x2c4268, 0.95), 0.6, 0.009, 2.0); const c = mesh(rbox(2.6, 0.024, 2.1, 0.01), mat(0x24385b, 0.95), 0.6, 0.0095, 2.0); SET.add(a, b, c); }
@@ -55,6 +53,10 @@ const MESITA = new THREE.Group(); MESITA.position.set(0.8, 0, 3.0); scene.add(ME
   MESITA.add(mesh(new THREE.CylinderGeometry(0.05, 0.065, 0.16, 24), M.blanco, 0.1, 0.465, -0.2)); for (let i = 0; i < 5; i++) { const a = i * 1.26; MESITA.add(mesh(new THREE.SphereGeometry(0.042, 14, 10), i % 2 ? M.cr : M.g, 0.1 + Math.cos(a) * 0.055, 0.6 + (i % 2) * 0.05, -0.2 + Math.sin(a) * 0.055)); }
   sombras(MESITA);
 }
+// el mostrador (solo en el cierre: Lorena a cámara, atrás la sala)
+const MOSTR = new THREE.Group(); MOSTR.position.set(0.68, 0, 2.72); scene.add(MOSTR);
+{ MOSTR.add(caja(3.0, 0.72, 0.4, M.navy3, 0, 0.36, 0, 0.02)); MOSTR.add(caja(3.06, 0.05, 0.46, M.cr, 0, 0.745, 0, 0.015)); MOSTR.add(caja(3.0, 0.035, 0.01, M.g, 0, 0.62, 0.203, 0.004));
+  const v = plano(0.62, 0.121, lienzo(1024, 200, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "Lorena Estética", 800, 130, w - 40); x.fillText("Lorena Estética", w / 2, h / 2); }), 0, 0.46, 0.204); v.material.transparent = true; v.castShadow = false; MOSTR.add(v); sombras(MOSTR); }
 fusionar(SET); fusionar(MESITA);
 RELOJ = crearReloj(0.2); RELOJ.position.set(-1.38, 1.98, ZP + 0.05); scene.add(RELOJ);
 // las hojas: la del gabinete (bisagra a la izquierda, abre para adentro) y la de vidrio (bisagra a la derecha, abre para afuera) con la campanita
