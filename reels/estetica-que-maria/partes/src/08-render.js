@@ -51,7 +51,7 @@ function renderAt(tIn) {
       else if (pa === "C") { const m = lorena; enCuerpo(TABLET, m, [0, 0.2, 0.375], -0.12, 0, 1.02); }
       else enCuerpo(TABLET, lorena, [0, PR.get(lorena).manoI[1] + (["Q4l"].includes(pa) ? 0.03 : 0.05), pa === "Q4l" || pa === "Q4r" ? 0.31 : 0.345], pa === "Q4l" || pa === "Q4r" ? 0.1 : 0.85, pa === "Q4l" || pa === "Q4r" ? 0 : Math.PI, pa === "Q4l" ? 0.85 : 0.9);
     }
-    if (con(mario) && pa !== "Q2m") { const pr = PR.get(mario), b = pr.rev ?? 0; enCuerpo(REVISTA, mario, [0, lerp(REV_P[1], REV_B[1] + 0.02, b), lerp(REV_P[2], REV_B[2] + 0.02, b)], lerp(-0.1, 1.05, b), 0, 0.98); }
+    if (con(mario) && pa !== "Q2m") { const pr = PR.get(mario), b = pr.rev ?? 0; enCuerpo(REVISTA, mario, [0, lerp(REV_P[1], REV_B[1] + 0.02, b), lerp(REV_P[2], REV_B[2] + 0.02, b)], lerp(-0.1, 1.05, b) - (pr.revR ?? 0), 0, 0.98); }
     if (pa === "Q2m") enCuerpo(REVISTA, mario, [0.27, -0.06, 0.27], 0.1, 0.5, 0.8, 0.15);
     if (con(mario) && pa === "P2l" && PR.get(mario).dedo > 0.05) palma("mI", mario, 0, 1.3, V3(0.05, 1, 0), aCam(mario, 0), DEDO);
     if (con(vale) && conMasc) { BOL.visible = PINCEL.visible = true; BOL.scale.setScalar(1.15); BOL.position.copy(manoPos(vale, 1)).add(V3(0.02, 0.02, 0.03)); BOL.rotation.set(0, 0, 0); PINCEL.scale.setScalar(1.2); PINCEL.position.copy(manoPos(vale, 0)).add(V3(0, 0.03, 0.02)); PINCEL.rotation.set(0.15, 0, pa === "Q4r" ? -0.1 : 0.3); }

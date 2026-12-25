@@ -86,4 +86,5 @@ P1I 5.68 · P2 7.44 · P2L 11.13 · P3 13.08 · P4 16.73 · ROT2 17.15 · P5 18.
   manos de los "¡Yo!" a la altura del pecho · Mario y Lorena separados en el banco · boca de Mario sin barra.
 - **Tiempos:** "Falta el apellido" 1,1 s · confirmación 1,78 · rótulo de la tablet ~1,3 · "ya te tengo." +0,26 · recuadro de MARÍA cuando se dice.
 - **Mezcla:** voz-resto mínimo 16,1 LU · sin voz, máximo -31,4.
-- **Sin hacer:** vista 2 de B1 (gomita verde de Lorena) y B3 (punta de la melena al girar) · B4, giros rápidos · el recuadro de abajo de Q3 sigue con alfombra · cierre 3,37 s (la voz dura 3,2).
+- **Sobre el mp4:** la revista de Mario quedaba de canto al pararse (35,5) y María José parpadeaba justo al pararse (42,9): corregidos y vuelto a renderizar.
+- **Sin hacer:** B1 (gomita verde de Lorena) y B3 (punta de la melena al girar) · B4, giros rápidos · la franja de abajo de Q3 sigue con alfombra · cierre 3,37 s (la voz dura 3,2).
