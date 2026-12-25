@@ -25,7 +25,7 @@ const HOJAS = (t, pa) => {
     const d = (t0) => sg(t, t0, t0 + 0.24), n = t >= T.dob4 ? 3 + d(T.dob4) : t >= T.dob3 ? 2 + d(T.dob3) : t >= T.dob2 ? 1 + d(T.dob2) : d(T.dob1); ponerHoja(HOJA_P, n);
     if (pa === "P3i1") { sub(HOJA_P, 1, 0, T.u5 + 0.02, T.u5 + 0.55); sub(HOJA_P, 1, 1, T.u5 + CORTE.u5, T.u5 + LEN.u5); }
     if (pa === "P3i2") { sub(HOJA_P, 2, 0, T.u7 + 0.02, T.u7 + 0.8); sub(HOJA_P, 2, 1, T.u7 + CORTE.u7, T.u7 + LEN.u7); }
-    if (pa === "P3i3") sub(HOJA_P, 3, 0, T.u9 + 0.02, T.u9 + LEN.u9 - 0.1);
+    if (pa === "P3i3") { sub(HOJA_P, 3, 0, T.u9 + 0.02, T.u9 + 0.36); sub(HOJA_P, 3, 1, T.u9 + 0.52, T.u9 + LEN.u9 - 0.04); }
     if (pa === "P3i4" || pa === "P3m") { sub(HOJA_P, 4, 0, T.u10 + 0.02, T.u10 + 0.55); sub(HOJA_P, 4, 1, T.u10 + 0.62, T.u10 + LEN.u10); }
   }
   if (HOJA_Q.visible) {
@@ -86,7 +86,7 @@ function renderAt(tIn) {
   const cel = pa === "Q1c" || pa === "Q2i" || pa === "Q4p"; ponerCelu(cel, 0.82 * (0.965 + 0.035 * bk(sg(t, pl[1], pl[1] + 0.18))), -100);
   if (pa === "Q1c") { if (t < T.q1d) dibPregunta(t >= T.tocaA + 0.04, pu(sg(t, T.tocaA - 0.05, T.tocaA + 0.36))); else if (t < T.q1e) dibCalendario(Math.round(14 * eio(sg(t, T.cal, T.tocaB))), pu(sg(t, T.tocaB - 0.05, T.tocaB + 0.34))); else if (t < T.q1f) dibPedido(t >= T.tocaC + 0.04, pu(sg(t, T.tocaC - 0.05, T.tocaC + 0.34))); else dibAnotado(sg(t, T.q1f, T.q1f + 0.24)); }
   if (pa === "Q2i") dibRuta();
-  if (pa === "Q4p") dibPanel([0, 1, 2].filter((k) => t >= T.q4p + 0.02 + k * 0.1).length, sg(t, T.cero, T.cero + 0.26));
+  if (pa === "Q4p") dibPanel([0, 1, 2].filter((k) => t >= T.q4p - 0.09 + k * 0.1).length, sg(t, T.cero, T.cero + 0.26));
   camera.updateMatrixWorld(true);
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
   // ---- globos y rótulos ----
@@ -119,7 +119,7 @@ function globos(t, pa) {
   if (pa === "Q5b") arriba("u22", ruso);
 }
 // (r1) la cola larga de Q5: baja por el costado del cartel hasta la cabeza del que habla
-function colaLarga(g, cx, cy, x0, [ox, oy]) { const { H, cola } = g.userData, y0 = cy + H / 2, L = Math.hypot(ox - x0, oy - y0); cola.visible = true; cola.position.set((x0 - cx) / PXK, -H / 2 / PXK + 4 / PXK, 0); cola.rotation.z = Math.atan2(ox - x0, oy - y0); cola.scale.set(0.8, Math.max(1, (L - 10) / 104), 1); }
+function colaLarga(g, cx, cy, x0, [ox0, oy]) { const ox = cl(ox0, 70, 985); const { H, cola } = g.userData, y0 = cy + H / 2, L = Math.hypot(ox - x0, oy - y0); cola.visible = true; cola.position.set((x0 - cx) / PXK, -H / 2 / PXK + 4 / PXK, 0); cola.rotation.z = Math.atan2(ox - x0, oy - y0); cola.scale.set(0.8, Math.max(1, (L - 10) / 104), 1); }
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
 window.__tresDbg = (t) => { renderAt(t); return { plano: planoActual, avisos: AVISOS.slice(), dibujos: renderer.info.render.calls }; };

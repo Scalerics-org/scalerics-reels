@@ -65,3 +65,25 @@ Voz-resto mínimo 8,9 LU (mediana 25,5). Sin voz, máximo -31,6. Mp4: -14,0 LUFS
 - En los insertos de la hoja, la franja de abajo es persiana lisa. En "Todos, jefe." la burbuja tapa el medio del cartel (ya se leyó).
 - P3d y Q3d: la mano del Ruso va hacia la hoja pero no llega a tocarla (la hoja está más alta que su brazo).
 - Q2: el cartel que pasa por la ventanilla queda a medias detrás de la cabeza de Rubén. · Q5: Nico y el Ruso, de perfil y cortados por los bordes.
+
+## Corrección r1 (las tres revisiones + decisiones del coordinador). Los tiempos, voces y encuadres de arriba son los de la r1; los nuevos, en `T` (assets/tiempos3d.js)
+**54,03 s** · parte 1 0-22,57 · cartel 22,57-24,63 · parte 2 24,63-50,72 · cierre 50,72-54,03 (3,31) · **parte 2 + cierre 29,4 s = 54 %**.
+- **"Sí, a vos.":** panel propio más alto (`HG`), en dos renglones y letra ~31 % más grande; aire a los lados al final del acercamiento. La cara muda dura 0,76 s, sin parpadeo. La hoja es más angosta y
+  está más baja; los insertos se miran por encima de la cabeza de Rubén (antes, persiana lisa abajo).
+- **"¿Y vos, cuándo cerrás?":** sin palma: brazos caídos, boca abierta y un parpadeo.
+- **Celular:** pregunta 1,30 · calendario 1,14 · pedido 1,16 ("Para la vuelta ✓" 0,56) · "Anotado" 1,23, con "Por fin." encima. El toque cae a la derecha del texto; "Le llega solo…" entra en el calendario.
+- **Hoja de ruta:** "Hoy: 5 de 14", dos abiertos, dos cerrados, "y 7 más · licencia", "+ 3 paradas", completa desde que entra (1,75 s). · **Panel:** "Entregas de los martes"; el 0, 1,64 s, y el rótulo, 1,58 s.
+- **Plata:** cifra en crema, "de vuelta al depósito", abajo; el camión se ve libre 0,5 s con 14 cajas de 20. El segundo rótulo ya no repite "9 de 14, cerrados".
+- **Manos:** el Ruso, remera azul más clara y codo pegado al cuerpo (A1); toca el borde de abajo de la hoja con la mano abierta, de puntas (M10); Héctor sube la persiana con las manos en el borde hasta donde llega y la suelta (M9);
+  el cartel del cierre, agarrado desde abajo, sin cinta y lejos de la cara (M14).
+- **Q5:** colas largas hasta la cabeza de cada uno, piernas de Rubén a la vista, caja sin etiqueta. · **Q2:** Rubén cierra la boca y el Ruso mueve la cabeza al hablar. · **Q4p:** el fondo es el súper, no las cajas.
+- **Voces:** u5 05-c · h13 13-c · h19 19-a · r23 a 1,22 con la pausa recortada · narrador a 1,12 · **r16 16-d, nueva** (escrita "¡Parááá!"; el STT oye "pará" y la segunda sílaba es larga, más fuerte y sube a 285 Hz). La `esc()` de r23
+  lleva el mismo recorte. STT: 155 s, 74 tomas.
+- **Sonido:** los papeles arrancan en el golpe del archivo y suben 4,5 dB; la persiana, desde 1,12 s del archivo, +3 dB; ronquido sin el aire del principio; gaviota en "Estoy en la playa."; `deglitch.py` con tope 200.
+  Voz-resto mínimo 7,2 LU (pareado), mediana 24,8. Sin voz, máximo -31,4.
+- **Portada:** cajas sin rótulo (LIMPIO las borra) y sin el letrero de arriba: `LIMPIO=1 VER=cam:100.03,1.62,4.95,100,1.52,0,50 SINAUDIO=1 node gen.mjs && ./snap.sh 3.8 portada`, y al PNG, `drawbox=0:0:1080:262:0x0b1c3a`.
+- **Pasada:** cada 0,5 s, un cuadro antes y después de cada corte, y Q4 y P3d a 30 fps. Salieron el subrayado de "a vos." que faltaba, el panel vacío en su primer cuadro y la cola de "Media hora." fuera del borde. check: 0 errores.
+- **No hechas (bajas):** "Todos, jefe." sobre el cartel, la burbuja de "Héctor no cierra nunca." sobre el cuerpo, los picos de los chalecos (vienen de personajes.js), el armazón de los lentes de Héctor, el cinturón de Rubén de costado,
+  Graciela que vuelve a pasar detrás de la hoja de ruta, los puños de "se acomoda la camisa".
+- **Dudoso:** voces sin oído humano. · En Q4 las manos de Héctor quedan arriba un instante después de soltar la persiana.
+- **Render r1** (15 fps): 16 min 34 s, 811 cuadros, -14,0 LUFS, pico -3,2 dBTP, sin voz máximo -31,5. Mirado entero a 3,75 cuadros por segundo: sin defectos graves.

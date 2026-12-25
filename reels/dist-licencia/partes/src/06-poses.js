@@ -205,7 +205,7 @@ function poseRuben(t, pa) {
   }
   if (pa.includes("i") && pa !== "P3i4" && (pa.startsWith("P3") || pa.startsWith("Q3"))) { const pr = BASE(HX + 0.04, 0.62, Math.PI, t); pr.y = nucaY(pl_cam()); pr.cabeza = { giro: 0, asiente: 0.5, ladea: 0.03 }; return pr; }
   if (pa === "Q5" || pa === "Q5b") { const r = Math.sin(t * 2.0); const pr = BASE(OX + 0.0, -1.55, 0, 0); pr.sentado = 1; pr.piernasRectas = 0.12; pr.y = 0.0; pr.inclina = -0.42; pr.cabeza = { giro: 0, asiente: -0.12 + 0.02 * r, ladea: 0.04 }; pr.aplasta = -0.02 * r; pr.ojos.abiertos = 0; pr.boca = { sonrisa: 0.4, abierta: 0, ancho: 1 }; pr.manoI = [0.1, 0.2, 0.27 + 0.006 * r]; pr.manoD = [-0.1, 0.16, 0.28 + 0.006 * r]; pr.codoI = [1, -0.4, 0]; pr.codoD = [-1, -0.4, 0]; return pr; }
-  if (pa === "C") { const pr = parado(OX - 0.16, -2.35, t, CAM_C, AC(CAM_C), 0, VC(CAM_C), { ojos: { abiertos: 0.95, feliz: 0.4 }, cejas: { alto: 0.4, ang: 0.05 }, boca: { sonrisa: 0.75, ancho: 1.08 } }); pr.giro += 0.05; pr.manoI = [0.46, 0.44, 0.2]; pr.codoI = [1, -0.7, 0]; pr.manoD = [-0.27, 0.07, 0.07]; pr.codoD = [-1, -0.1, -0.35]; SPK(pr, [T.r23, "r23", 0.62]); return parpa(pr, t, T.c + 1.55); }
+  if (pa === "C") { const pr = parado(OX - 0.16, -2.35, t, CAM_C, AC(CAM_C), 0, VC(CAM_C), { ojos: { abiertos: 0.95, feliz: 0.4 }, cejas: { alto: 0.4, ang: 0.05 }, boca: { sonrisa: 0.75, ancho: 1.08 } }); pr.giro += 0.05; pr.manoI = [0.5, 0.56, 0.16]; pr.codoI = [1, -0.7, 0]; pr.manoD = [-0.27, 0.07, 0.07]; pr.codoD = [-1, -0.1, -0.35]; SPK(pr, [T.r23, "r23", 0.62]); return parpa(pr, t, T.c + 1.55); }
   return null;
 }
 function poseRuso(t, pa) {
