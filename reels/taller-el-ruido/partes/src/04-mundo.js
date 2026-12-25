@@ -103,7 +103,7 @@ let VOLANTE; const CAB_AT = {};
   // tablero, volante, consola (tapa las piernas de Maxi)
   CAB.add(caja(0.34, 0.62, 1.0, INT2, 0, 0.42, -0.1, 0.06)); CAB.add(caja(0.2, 0.05, 0.3, M.navy, 0, 0.74, 0.1, 0.02)); CAB.add(caja(0.05, 0.05, 0.14, M.g, 0, 0.78, 0.22, 0.02));
   CAB.add(caja(2 * A, 0.3, 0.34, M.navy3, 0, 0.62, 0.86, 0.08)); CAB.add(caja(2 * A - 0.1, 0.05, 0.3, INT2, 0, 0.785, 0.84, 0.02)); CAB.add(caja(0.42, 0.13, 0.2, M.navy, 0.54, 0.83, 0.82, 0.05));
-  VOLANTE = new THREE.Group(); VOLANTE.position.set(0.54, 0.9, 0.5); VOLANTE.rotation.x = -0.42; CAB.add(VOLANTE);
+  VOLANTE = new THREE.Group(); VOLANTE.position.set(0.5, 0.94, 0.46); VOLANTE.rotation.x = -0.42; CAB.add(VOLANTE);
   VOLANTE.add(mesh(new THREE.TorusGeometry(0.2, 0.024, 12, 36), M.navy, 0, 0, 0)); VOLANTE.add(caja(0.36, 0.05, 0.03, M.navy, 0, 0, 0, 0.012)); VOLANTE.add(caja(0.05, 0.19, 0.03, M.navy, 0, -0.09, 0, 0.012)); VOLANTE.add(mesh(new THREE.SphereGeometry(0.05, 16, 12).scale(1, 1, 0.5), M.navy3, 0, 0, 0));
   // el capó blanco abajo, con los limpiaparabrisas
   { const c = caja(2 * A + 0.26, 0.3, 1.5, CHAPA, 0, 0.42, 1.72, 0.1); c.rotation.x = 0.05; CAB.add(c); CAB.add(caja(2 * A + 0.02, 0.05, 0.12, M.navy, 0, 0.6, 1.0, 0.02)); }
@@ -189,3 +189,51 @@ const LLAVE_A = new THREE.Group(); scene.add(LLAVE_A);
 { LLAVE_A.add(caja(0.066, 0.02, 0.046, M.navy, 0, 0.011, 0, 0.009)); LLAVE_A.add(caja(0.075, 0.008, 0.015, M.acero, 0.066, 0.011, 0, 0.002)); LLAVE_A.add(caja(0.075, 0.012, 0.038, M.g, -0.08, 0.008, 0.0, 0.008)); LLAVE_A.scale.setScalar(1.5); sombras(LLAVE_A); }
 // la correa y la manguera del vano: negras y sueltas, se leían como una "L" sobre el buzo de Maxi (asoma adentro del motor)
 autoW.userData.vano.children.forEach((o) => { if (o.isMesh && o.material === M.goma) o.visible = false; });
+// ======================= (r1) =======================
+// ---- mano que toca con el índice: +y = hacia donde apunta, +z = el dorso. Origen en la muñeca. El pulgar abierto, los otros tres doblados ----
+function crearManoToque(piel, izq = false) {
+  const g = new THREE.Group(), m = mat(piel, 0.55), som = mat(new THREE.Color(piel).multiplyScalar(0.8).getHex(), 0.6), un = mat(new THREE.Color(piel).lerp(new THREE.Color(0xffffff), 0.45).getHex(), 0.4);
+  g.add(mesh(rbox(0.12, 0.115, 0.055, 0.024, 4), m, 0, 0.055, 0));
+  const ind = mesh(new THREE.CapsuleGeometry(0.0185, 0.1, 6, 14), m, -0.038, 0.16, 0.004); g.add(ind); g.add(mesh(new THREE.SphereGeometry(1, 12, 8).scale(0.012, 0.014, 0.005), un, -0.038, 0.207, 0.0205));
+  for (let i = 0; i < 3; i++) { g.add(mesh(new THREE.CapsuleGeometry(0.0175, 0.022, 5, 12).rotateX(0.9), m, 0.0 + i * 0.03, 0.118 - i * 0.005, -0.008)); if (i) g.add(caja(0.0035, 0.03, 0.006, som, -0.015 + i * 0.03, 0.112, 0.022, 0.001)); }
+  const p = mesh(new THREE.CapsuleGeometry(0.0185, 0.055, 5, 12), m, -0.078, 0.07, -0.004); p.rotation.z = 0.8; g.add(p);
+  if (izq) g.scale.x = -1;
+  g.userData.punta = V3(-0.038, 0.228, 0); return sombras(g);
+}
+// ---- un brazo suelto (hombro, codo y muñeca donde se diga): para tocar la tablet POR DELANTE, que la cinemática del personaje no llega ----
+function crearBrazoLibre(piel, manga, izq = false) {
+  const g = new THREE.Group(), mg = mat(manga, 0.7), hueso = () => mesh(new THREE.CylinderGeometry(1, 1, 1, 18), mg), b = { g, a: hueso(), c: mesh(new THREE.SphereGeometry(0.058, 18, 14), mg), d: hueso(), h: mesh(new THREE.SphereGeometry(0.066, 18, 14), mg), puno: mesh(new THREE.TorusGeometry(0.05, 0.017, 10, 24), mg), mano: crearManoToque(piel, izq), izq };
+  for (const o of [b.a, b.c, b.d, b.h, b.puno, b.mano]) g.add(o); scene.add(g); g.visible = false; return b;
+}
+const _Y = V3(0, 1, 0);
+function ponerHueso(o, p, q, r) { const d = q.clone().sub(p), L = d.length(); o.position.copy(p).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(_Y, d.normalize()); o.scale.set(r, L, r); }
+// S, E, W en el mundo; la mano apunta a `dir` con el dorso hacia `dorso`
+function ponerBrazoLibre(b, S, E, W, dir, dorso, k = 1.15) {
+  b.g.visible = true; b.h.position.copy(S); b.c.position.copy(E); ponerHueso(b.a, S, E, 0.056); ponerHueso(b.d, E, W, 0.05); b.puno.position.copy(W); b.puno.quaternion.setFromUnitVectors(V3(0, 0, 1), W.clone().sub(E).normalize());
+  b.mano.position.copy(W); b.mano.scale.set((b.izq ? -1 : 1) * k, k, k); const y = dir.clone().normalize(), z = dorso.clone().addScaledVector(y, -dorso.dot(y)).normalize(), x = new THREE.Vector3().crossVectors(y, z); b.mano.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+}
+// ---- puño cerrado SOBRE el aro del volante: el aro pasa por adentro. Eje +x = tangente del aro, +y = hacia afuera del aro, +z = hacia el parabrisas ----
+function crearPunoVolante(piel) {
+  const g = new THREE.Group(), m = mat(piel, 0.55), som = mat(new THREE.Color(piel).multiplyScalar(0.8).getHex(), 0.6);
+  g.add(mesh(rbox(0.115, 0.075, 0.07, 0.03, 4), m, 0, 0.008, -0.022));
+  for (let i = 0; i < 4; i++) { const f = mesh(new THREE.TorusGeometry(0.036, 0.0165, 8, 16, Math.PI * 1.15), m, -0.042 + i * 0.028, 0.0, 0.004); f.rotation.set(0, Math.PI / 2, 0); f.rotateZ(-0.55); g.add(f); if (i) g.add(caja(0.003, 0.03, 0.006, som, -0.056 + i * 0.028, 0.012, 0.052, 0.001)); }
+  const p = mesh(new THREE.CapsuleGeometry(0.0165, 0.05, 5, 12), m, 0, -0.03, 0.03); p.rotation.z = Math.PI / 2 - 0.25; g.add(p);
+  return sombras(g);
+}
+// ---- el cinturón de los que van en la cabina: cinta cruzada pegada al pecho (se calca con rayos sobre el torso) y el tramo que sube al parante ----
+function crearCinturon(per, lado, color) {   // lado = de qué hombro sale (+1: +x del personaje)
+  per.poner({}); per.raiz.updateMatrixWorld(true);
+  const torso = []; per.cuerpo.traverse((o) => { if (!o.isMesh) return; let p = o; while (p && p !== per.cuerpo) { if (p === per.cabeza || per.brazos.some((b) => p === b.mano || p === b.bola || p === b.sup1 || p === b.codo || p === b.ante || p === b.puno)) return; p = p.parent; } torso.push(o); });
+  const ray = new THREE.Raycaster(), L2W = (x, y, z) => per.cuerpo.localToWorld(V3(x, y, z)), dz = L2W(0, 0, 0).sub(L2W(0, 0, 1)).normalize();
+  const z = (x, y) => { ray.set(L2W(x, y, 1), dz); const h = ray.intersectObjects(torso, false)[0]; return h ? per.cuerpo.worldToLocal(h.point.clone()).z : null; };
+  const A = [lado * 0.165, 0.475], B = [-lado * 0.185, 0.03], N = 26, w = 0.036, n = [-(B[1] - A[1]), B[0] - A[0]], nl = Math.hypot(...n), pos = [], idx = []; let zp = 0.1;
+  for (let i = 0; i <= N; i++) { const u = i / N, x = lerp(A[0], B[0], u), y = lerp(A[1], B[1], u), zs = [-1, 0, 1].map((s) => z(x + (s * w * n[0]) / nl, y + (s * w * n[1]) / nl)).filter((v) => v !== null), zz = zs.length ? Math.max(...zs) + 0.014 : zp; zp = zz; for (const s of [-1, 1]) pos.push(x + (s * w * n[0]) / nl, y + (s * w * n[1]) / nl, zz); }
+  for (let i = 0; i < N; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = mat(color, 0.6); m.side = THREE.DoubleSide; const G = new THREE.Group(); G.add(mesh(g, m));
+  // del hombro al parante
+  const p0 = V3(A[0], A[1], pos[2]), p1 = V3(lado * 0.235, 0.56, 0.03), p2 = V3(lado * 0.42, 0.78, -0.3), c = new THREE.CatmullRomCurve3([p0, p1, p2]), ps = [], id = [];
+  for (let i = 0; i <= 14; i++) { const p = c.getPoint(i / 14), tg = c.getTangent(i / 14), q = Math.hypot(tg.x, tg.y) || 1, ox = (-tg.y / q) * w * -1, oy = (tg.x / q) * w * -1; for (const s of [-1, 1]) ps.push(p.x + s * ox, p.y + s * oy, p.z); if (i < 14) { const a = i * 2; id.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+  const g2 = new THREE.BufferGeometry(); g2.setAttribute("position", new THREE.Float32BufferAttribute(ps, 3)); g2.setIndex(id); g2.computeVertexNormals(); G.add(mesh(g2, m));
+  per.cuerpo.add(G); G.visible = false; return G;
+}

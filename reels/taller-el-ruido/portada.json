@@ -10,6 +10,9 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio-0.9.png",
- "interlineado": 1.16,
- "separacion": 4
+ "interlineado": 1.12,
+ "separacion": 4,
+ "escala_grande": 0.72,
+ "sello_top": "285px",
+ "titulo_bottom": "296px"
 }

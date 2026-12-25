@@ -44,7 +44,7 @@ function dibujarFrenado(u) {
   const { x } = pantTabT.userData; cabTab(x, "Orden 1.702", "SBC 4127 · Walter");
   ponerMini(x, "t", 30, 280, 900, 800); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(30, 280, 900, 800, 36); x.stroke();
   if (u > 0) { const [cx, cy] = MINI.pt || [560, 800], R = 236; for (const [c, l] of [["#0b1220", 40], ["#5ce611", 24]]) { x.strokeStyle = c; x.lineWidth = l; x.lineCap = "round"; x.beginPath(); x.ellipse(cx, cy, R * 0.66, R, -0.5, -2.2, -2.2 + Math.PI * 2 * u); x.stroke(); } }
-  boton(x, 112, 1182, 62, "play"); x.fillStyle = "#c9c6b8"; rr(x, 210, 1168, 520, 28, 14); x.fillStyle = "#3fa60a"; rr(x, 210, 1168, 330, 28, 14); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(540, 1182, 30, 0, 7); x.fill(); txt(x, "0:05", 912, 1184, 900, 76, "#0b1220", "right");
+  boton(x, 112, 1182, 62, "play"); x.fillStyle = "#3fa60a"; rr(x, 210, 1168, 450, 28, 14); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(656, 1182, 30, 0, 7); x.fill(); txt(x, "0:08", 912, 1184, 900, 76, "#0b1220", "right");
   pantTabT.needsUpdate = true;
 }
 // Q4 · Maxi desliza: la 1.702 se va a la izquierda y entra la 1.703 (u), que suena clac-clac-clac (c: cuántos)
