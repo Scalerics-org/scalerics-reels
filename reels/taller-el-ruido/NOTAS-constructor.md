@@ -60,3 +60,18 @@ raíz `flock /tmp/hyperframes.lock node herramientas/portada.mjs taller-el-ruido
 - Voces sin oído humano (arriba): sobre todo si los "tac" se oyen graciosos y si se entiende "¡Óscar!" en w9.
 - Q3: los tres quedan apretados y a Maxi lo tapa a medias Walter. · P2 y Q1: la franja de abajo es el capó blanco liso. · El rótulo de plata tapa parte del termo en P4c-P4e.
 - 34,5 s (toque + primer TAC de la tablet): -30,9 LUFS, 0,1 sobre el techo. · Cierre 3,3 s.
+
+## Corrección r1 (las tres revisiones + decisiones del coordinador). Los tiempos de arriba son los de r1; los nuevos, en `T` (assets/tiempos3d.js)
+**53,0 s** · parte 1 0-21,12 · cartel 21,12-23,32 · parte 2 23,32-49,93 · cierre 49,93-53,0 (3,07) · **parte 2 + cierre 56 %**. rótulo 18,31-20,58 · celular 27,04 · Q2 30,02 · Q3 31,98 (play 34,43) · Q3i 37,02 ·
+Q3t 37,92 · Q3w 40,29 · Q4 41,96 (CLAC 42,32, Maxi 42,86) · Q4o 44,05 · Q4e 45,99 · Q4p 46,83 · Q5 48,13 · Q5c 49,25.
+- **Cabina:** cinturones (`crearCinturon`: la cinta se calca con rayos sobre el pecho) en gris claro (Óscar, Maxi) y navy (Walter, Graciela); puños cerrados sobre el aro (`crearPunoVolante`, la
+  muñeca sale de `aroW`); celular de Graciela con la pantalla a cámara; puente de los lentes centrado (era la barra negra; arreglado en el personajes.js de esta carpeta).
+- **Toques:** `crearManoToque` + `crearBrazoLibre`: Óscar llega al play y Maxi desliza por delante, con brazo y manga. Walter señala con el índice en "¡Ese no fui yo!".
+- **Q3 / Q3t:** Maxi del otro lado de Óscar; en Q3 está 20 cm más alto (los pies los tapa el carrito). **P4e:** Walter al costado del auto, la mano baja sobre la chapa; rótulo de plata arriba, desde "Viernes.".
+- **Burbujas de los golpes:** una tarjeta por cada "tac" (`TACG`): crecen con el texto; en P1, entera desde el cuadro 0. "Yo grabo." en dos tiempos (el corte al celular va después de que lo dice).
+- **Q4:** tres CLAC crema, 3 golpes, m15 0,22 s más tarde. · Video frenado 0:08 · reloj 9:15 desde Q4 · sin patente cortada en Q4o, Q2o, P4f, Q3t, Q3w y C.
+- **Voz:** "Óscar," de w1 = 21-b (el STT oye "Oscar"); "¡Óscar!" de w9 = 20-a (el STT sigue oyendo "Buscar"; la "s" aspirada sube de -58 a -26/-34 dB); fundido en la "r" de "escuchá"; w3 con las "c" enteras; o19 a tempo
+  1,21; `deglitch.py` también después del último silenceremove. STT: 95 s (4 tomas nuevas).
+- **Sonido** (`partes/niveles.sh`): el TAC se rehízo (420-5000 Hz, compresión, cola de 0,12 s): en 500 Hz-4 kHz pasa de -29 a -26,4 dB con el mismo techo; en el celular, de la voz afuera y ≥ 27,44 s. Palmadas en huecos de la voz, ~12 dB
+  sobre el fondo. Música: sube en P4 para que se note el corte, vuelve en "¡Ese no fui yo!" y corta después de "termo". Voz-resto mínimo 9,2 LU; sin voz, máximo -31,1.
+- **Portada:** `LIMPIO=1 VER=cam:0.26,1.62,3.75,0.14,0.92,-0.2,44 SINAUDIO=1 node gen.mjs && ./snap.sh 1.32 portada`; título en dos renglones (escala_grande 0,72).
