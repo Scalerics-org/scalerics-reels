@@ -733,7 +733,7 @@ const T_FILA = (t) => (t - T.q2) * 5.2 + 1.2;
 
 function poseRuben(t, pa) {
   if (pa === "P1" || pa === "P1d") {
-    const S = V3(CX, 2.2, 0), pr = parado(CX + 0.6, 0.85, t, CAM_P1, { x: CX - 0.1, z: 0.1 }, 0.74, S, E_NOENT, 0.42); JARRAS(pr);
+    const S = V3(CX, 2.2, 0), pr = parado(CX + 0.6, 0.85, t, CAM_P1, { x: CX - 0.1, z: 0.1 }, 0.95, S, E_NOENT, 0.34); JARRAS(pr);
     if (pa === "P1d") { const u = eio(sg(t, T.u3 + 0.35, T.u3 + 0.6)), m = mirarMix(mirarA(pr, V3(CX - 0.62, 1.4, 0.9), 0.5), mirarA(pr, VC(CAM_P1), 0.55), u); pr.cabeza = m.cabeza; pr.ojos = { ...pr.ojos, ...m.ojos }; if (u > 0.5) cara(pr, { ojos: { abiertos: 0.62, feliz: 0 }, cejas: { alto: 0.1, ang: 0, asim: 0.6 }, boca: { sonrisa: -0.4, ancho: 0.85 } }); }
     return parpa(pr, t, 1.1);
   }
@@ -874,7 +874,7 @@ const CAM_5B = [OX + 0.05, 1.68, 3.7, OX + 0.05, 1.76, 0, 45];
 const CAM_C = [OX + 0.02, 1.5, -0.3, OX + 0.04, 1.08, -2.4, 54];
 const fijo = (T0, C, T1, k = 0.05) => [[T0, ...C], [T1, ...push(C, k)]];
 const PLANOS = [
-  ["P1", 0, fijo(0, CAM_P1, T.p1r, 0.05)],
+  ["P1", 0, fijo(0, CAM_P1, T.p1r, 0.015)],
   ["P1r", T.p1r, fijo(T.p1r, CAM_1R, T.p1d, 0.05)],
   ["P1d", T.p1d, fijo(T.p1d, push(CAM_P1, 0.05), T.p2a, 0.05)],
   ["P2a", T.p2a, fijo(T.p2a, CAM_P2A, T.p2b, 0.05)],

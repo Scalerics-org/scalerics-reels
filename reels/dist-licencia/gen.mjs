@@ -152,7 +152,7 @@ const CHIP = `
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 36px; right: 36px; top: 196px; padding: 16px 0 20px; border-radius: 34px; background: ${G}; border: 9px solid ${NAVY}; box-shadow: 12px 14px 0 ${NAVY}; text-align: center; font: 900 106px/1.1 "Lexend", sans-serif; letter-spacing: -0.04em; color: ${NAVY}; white-space: nowrap; }`,
+    P .caja { position: absolute; left: 36px; right: 36px; top: 196px; padding: 16px 0 20px; border-radius: 34px; background: ${G}; border: 9px solid ${NAVY}; box-shadow: 12px 14px 0 ${NAVY}; text-align: center; font: 900 101px/1.15 "Lexend", sans-serif; letter-spacing: -0.04em; color: ${NAVY}; white-space: nowrap; }`,
     html: `      <div class="caja">DISTRIBUIDORAS</div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 1 }, { scale: 1.02, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.25);`,
   });
@@ -324,7 +324,7 @@ corte(T.q2i, -48); pop(T.q2i + 0.08, -44); for (const k of [0, 1, 2]) tic(T.gris
 s("sfx/k-neumatico-abre.wav", T.q3a + 0.1, 0, { techo: -38, lp: 3500 }); s("sfx/k-motor-bajo.wav", T.q3a, 0, { loop: true, dur: r2(T.q3d - T.q3a), fi: 0.1, fin: 0.1, techo: -47, lp: 1400 }); voz("r16", T.r16, 0.5);
 calle(T.q3d, T.q4, -49); corte(T.q3d); papel(T.q3d + 0.3, -42); papel(T.dobA); voz("u17", T.u17, 0.5); corte(T.q3r1, -52); s("sfx/k-cloth_2.wav", T.q3r1 + 0.1, 0, { techo: -42 }); papel(T.dobB); voz("u18", T.u18, 0.5);
 // Q4 · la persiana sube
-s("sfx/bsb-cortina.wav", T.q4, 0, { desde: 1.0, dur: 1.15, fi: 0.04, fin: 0.12, techo: -37 }); s("sfx/k-chapa-pesada.wav", T.q4 + 1.0, 0, { techo: -41 }); calle(T.q4 + 0.3, T.q4p + 0.1, -48);
+s("sfx/bsb-cortina.wav", T.q4, 0, { desde: 5.0, dur: 1.15, fi: 0.04, fin: 0.12, techo: -37 }); s("sfx/k-chapa-pesada.wav", T.q4 + 1.0, 0, { techo: -41 }); calle(T.q4 + 0.3, T.q4p + 0.1, -48);
 musica(T.q4 + 0.9, r2(T.q5 + 0.05), 3.0, -42, 0.2); corte(T.q4h, -50); voz("h19", T.h19, 0.5); corte(T.q4u, -50); voz("u20", T.u20, 0.5);
 corte(T.q4p); for (const k of [0, 1, 2]) pop(T.q4p + 0.1 + k * 0.15, -44); ding(T.cero, -36); pop(T.cero + 0.4, -44);
 // Q5 · sin música: el ronquido bajito

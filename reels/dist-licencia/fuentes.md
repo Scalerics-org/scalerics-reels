@@ -44,4 +44,5 @@ Ninguna: chat, camión, comercios, fideos y celular genéricos. Nada de logo ni 
 
 ## Voces y sonido
 Rubén Algenib · Ruso Zubenelgenubi · Héctor Sadaltager · Nico Fenrir · cartel Rasalgethi. Efectos: los de `dist-camion`, `dist-un-paquete` y `dist-comisiones` (el ronquido); créditos en
-sus `fuentes.md`. No hace falta bajar ninguno.
+sus `fuentes.md`. No se bajó ninguno: `bsb-omnibus`, `k-motor-bajo`, `k-neumatico-abre`, `papel`, `papel-fuerte`,
+`calle-tramo`, `gaviota`: `dist-camion/fuentes.md` · `bsb-ronquido`: `dist-comisiones/fuentes.md` · `bsb-cortina`: `dist-inventario/fuentes.md` · el resto, `taller-el-ruido/fuentes.md`.

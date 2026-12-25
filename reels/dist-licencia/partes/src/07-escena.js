@@ -47,7 +47,7 @@ const CAM_5B = [OX + 0.05, 1.68, 3.7, OX + 0.05, 1.76, 0, 45];
 const CAM_C = [OX + 0.02, 1.5, -0.3, OX + 0.04, 1.08, -2.4, 54];
 const fijo = (T0, C, T1, k = 0.05) => [[T0, ...C], [T1, ...push(C, k)]];
 const PLANOS = [
-  ["P1", 0, fijo(0, CAM_P1, T.p1r, 0.05)],
+  ["P1", 0, fijo(0, CAM_P1, T.p1r, 0.015)],
   ["P1r", T.p1r, fijo(T.p1r, CAM_1R, T.p1d, 0.05)],
   ["P1d", T.p1d, fijo(T.p1d, push(CAM_P1, 0.05), T.p2a, 0.05)],
   ["P2a", T.p2a, fijo(T.p2a, CAM_P2A, T.p2b, 0.05)],
