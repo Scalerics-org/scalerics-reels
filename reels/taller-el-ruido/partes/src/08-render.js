@@ -45,12 +45,12 @@ function renderAt(tIn) {
   ponerElevador(eleva || pa === "C" ? hE : 0.06, eleva || pa === "C" ? 0 : 1); autoS.visible = eleva || pa === "C"; if (autoS.visible) { ponerAuto(autoS, { x: LX, z: LZ, giro: 0 }, hE + 0.17 - 0.255 * S_AUTO); autoS.userData.sombra.visible = false; }
   const uw = autoW.userData, abierto = !parte2; autoW.visible = L === "tal" || L === "ver" || L === "esq";
   const motor = ["P1", "P1o", "P1w", "P4b", "P4c", "P4d", "P4e", "P4f", "Q3"].includes(pa) ? 0.0016 * Math.sin(t * 92) : 0;
-  if (L === "esq") { const u = pa === "P3c" ? lerp(0.1, 0.66, sg(t, T.p3c, T.p3i)) : lerp(0.08, 0.6, sg(t, T.q5c, T.c)), e = enEsquina(u); ponerAuto(autoW, e, 0, 0.045 * Math.sin(Math.PI * sg(u, 0.2, 0.9))); }
+  if (L === "esq") { const u = pa === "P3c" ? lerp(0.08, 0.56, sg(t, T.p3c, T.p3i)) : lerp(0.08, 0.54, sg(t, T.q5c, T.c)), e = enEsquina(u); ponerAuto(autoW, e, 0, 0.045 * Math.sin(Math.PI * sg(u, 0.2, 0.9))); }
   else ponerAuto(autoW, L === "ver" ? CARV : CARW, motor);
   uw.capot.rotation.x = abierto && L === "tal" ? -1.02 : 0; uw.vano.visible = uw.varilla.visible = abierto && L === "tal"; uw.sombra.visible = true;
   RELOJ.userData.poner(pa[0] === "P" && pa[1] === "4" ? 10 : pa.startsWith("Q2") ? 8 : 9, pa[0] === "P" && pa[1] === "4" ? 30 : pa.startsWith("Q2") ? 55 : 0, 0);
   // ---- el atril (parte 2) ----
-  { const c = pa === "Q4" ? CAR_4 : pa === "Q2o" ? CAR_2O : pa === "C" ? CAR_C : CAR_Q3; CARRO.visible = tablet.visible = parte2 && taller && !["Q4e", "Q3w", "Q3t", "Q4o"].includes(pa); if (pa === "Q3t") CARRO.visible = tablet.visible = false; CARRO.position.set(c.x, 0, c.z); CARRO.rotation.y = c.g; CARRO.updateMatrixWorld(true); const p = CARRO.localToWorld(V3(0, CAR_H, -0.02)); tablet.position.copy(p); tablet.rotation.set(0, c.g, 0); }
+  { const c = pa === "Q4" ? CAR_4 : pa === "Q2o" ? CAR_2O : pa === "C" ? CAR_C : CAR_Q3; CARRO.visible = tablet.visible = parte2 && taller && !["Q4e", "Q3w", "Q3t", "Q4o"].includes(pa); if (pa === "Q3t") CARRO.visible = tablet.visible = false; CARRO.position.set(c.x, 0, c.z); CARRO.rotation.y = c.g; CARRO.updateMatrixWorld(true); const p = CARRO.localToWorld(V3(0, CAR_H, -0.02)); tablet.position.copy(p); tablet.rotation.set(0, c.g, 0); tablet.scale.setScalar(pa === "Q3" ? 0.84 : 1); }
   // ---- cámara ----
   const inserto = typeof pl[2] === "string";
   if (!inserto) ponerCam(catmull(pl[2], t), t, P0.includes(pa));
@@ -70,10 +70,11 @@ function renderAt(tIn) {
     if (pa === "Q1") { TERMO.visible = true; TERMO.scale.setScalar(1.3); const { x } = rueda(t, T.tac2); TERMO.position.set(CX + 0.0 + (x - X_INI) * 0.12, 0.86, -1.05); TERMO.rotation.set(0.2, 0, 0.5); TERMO.visible = false; ponerCelMesa(t); }
     if (pa === "C") palma("oD", oscar, 1, 1.35, V3(-0.45, 0.85, 0), cv.clone().sub(manoPos(oscar, 1)));
     if (pa === "Q4") palma("mD", maxi, 1, 1.15, V3(0.15, 0.95, 0.2), V3(0.1, 0.2, -1));
-    if (pa === "Q3") { const d = Math.sin(Math.PI * sg(t, T.play - 0.42, T.play + 0.36)); if (d > 0.2) palma("oD", oscar, 1, 1.15, V3(0.1, 0.8, 0.6), V3(0, 0.3, -1)); }
+    if (pa === "Q3") { const d = Math.sin(Math.PI * sg(t, T.play - 0.42, T.play + 0.36)); if (d > 0.2) palma("oI", oscar, 0, 1.15, V3(-0.95, 0.25, 0.1), V3(0, 0.1, -1)); }
     if (pa === "Q4o") { LINTERNA.visible = true; LINTERNA.scale.setScalar(1.35); LINTERNA.position.copy(manoPos(oscar, 0)); orientar(LINTERNA, V3(-0.35, 0.9, 0.5), V3(0, 0, 1)); LINTERNA.translateY(0.05); }
     if (L === "cab") { const d = pa === "P3w" ? 0.35 * (1 - eo(sg(t, T.p3w, T.p3w + 0.5))) : pa === "Q1" ? eio(sg(t, T.q1, T.q1 + 0.25)) * (1 - eio(sg(t, T.tac2 + 1.0, T.tac2 + 1.35))) : 0; VOLANTE.rotation.z = 0.75 * d; }
   }
+  LLAVE_A.visible = pa === "P3"; if (LLAVE_A.visible) { LLAVE_A.position.copy(manoPos(oscar, 0)).lerp(manoPos(walter, 1), 0.5).add(V3(0, 0.05, 0.05)); LLAVE_A.rotation.set(1.2, 0.2, 0.5); }
   // ---- pantallas ----
   if (parte2 && taller) {
     if (pa === "Q3" && t >= T.play - 0.06 && t < T.w13 - 0.1) dibujarOrden(t >= T.play + 0.06 ? "suena" : "quieta", t, pu(sg(t, T.play - 0.06, T.play + 0.4)));
@@ -88,12 +89,12 @@ function renderAt(tIn) {
     const d = pl[1];
     if (pl[2] === "tablet") {
       tablet.updateMatrixWorld(true); const piv = tablet.userData.pivote, [, H] = tablet.userData.tam, fin2 = { Q2: T.q2o, Q3i: T.q3t, Q4p: T.q5 }[pa];
-      camPantalla(piv, V3(0, H / 2 + (pa === "Q2" ? -0.03 : pa === "Q4p" ? -0.06 : 0.01), 0.0065), V3(0, 0, 1), H, lerp(pa === "Q3i" ? 0.63 : 0.575, pa === "Q3i" ? 0.72 : 0.6, eio(sg(t, d, fin2))), 40, t);
+      camPantalla(piv, V3(0, H / 2 + (pa === "Q2" ? -0.012 : pa === "Q4p" ? -0.06 : 0.01), 0.0065), V3(0, 0, 1), H, lerp(pa === "Q3i" ? 0.63 : 0.575, pa === "Q3i" ? 0.72 : 0.6, eio(sg(t, d, fin2))), 40, t);
     } else if (pl[2] === "papel") {
       const u = eio(sg(t, d, T.p2)); ponerCam([PX, 1.04, lerp(2.2, 2.05, u), PX, 1.06, 0, 44], t, true);
       const n = t < d + 0.06 ? 1 : t < d + 0.26 ? 2 : 3; dibujarPapel(n); ponerBirome(sg(t, d, d + 0.46));
     } else if (pl[2] === "asiento") {
-      const incl = asiento(t, pa), C5 = [AX + 0.02, 1.2, 1.62, AX + 0.01, 0.68, -0.1, 42], C3 = push(CAM_3B, 0.07 * eio(sg(t, T.p3i, T.p3w))); ponerCam(pa === "Q5" ? push(C5, 0.05 * eio(sg(t, d, T.q5c))) : C3, t, true);
+      const incl = asiento(t, pa), C5 = [AX + 0.02, 1.2, 1.62, AX + 0.01, 0.68, -0.1, 42], pan = 0.3 * eio(sg(t, T.tac1 - 0.4, T.tac1 + 0.1)), C3 = push([CAM_3B[0], CAM_3B[1], CAM_3B[2], CAM_3B[3] + pan, CAM_3B[4], CAM_3B[5], CAM_3B[6]], 0.05 * eio(sg(t, T.p3i, T.p3w))); ponerCam(pa === "Q5" ? push(C5, 0.05 * eio(sg(t, d, T.q5c))) : C3, t, true);
       if (incl) { camera.up.set(Math.sin(incl), Math.cos(incl), 0); camera.lookAt(_m.set(C3[3], C3[4], C3[5])); }
     } else if (pl[2] === "cel") {
       asiento(t, pa); const c = CAM_VISOR.slice(); c[0] += 0.01 * Math.sin(t * 7); c[1] += 0.008 * Math.sin(t * 9.1); ponerCam(c, t, true); ponerCelu(true);
@@ -116,18 +117,18 @@ function globos(t, pa) {
   const fase = (k, ti, c = CORTE[k]) => { const tc = ti + c; return t < tc ? [GL[k + "a"], ent(ti - 0.04)] : [GL[k], 0.94 + 0.06 * bk(sg(t, tc, tc + 0.18))]; };
   const habla = (k, per, t0, { sobre = 100, dual = false, minY = 372, dx = 0, hasta = 99, g = null } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [g ?? GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
   const tac = (t0, pos, k = 1, vida = 9) => TAC.real.forEach((a, i) => { const u = t - t0 - a; if (u < -0.01 || u > vida) return; const [x, y, r] = pos[i]; ponerSprite(TACS[i], x, y, k * (0.6 + 0.4 * bk(cl((u + 0.02) / 0.13)) + 0.16 * Math.exp(-u * 11)), r, 60 + i); });
-  const MP1 = lerp(486, 330, eio(sg(t, T.sube + 0.01, T.sube + 0.16)));   // cuando se va el cartel del rubro, la burbuja sube
+  const MP1 = lerp(512, 330, eio(sg(t, T.sube + 0.01, T.sube + 0.16)));   // cuando se va el cartel del rubro, la burbuja sube
   if (pa === "P1") { GL.w1.userData.fase(cuantos(T.w1, TAC.w1)); habla("w1", walter, T.w1, { minY: MP1, sobre: 60, dx: -110 }); }
   if (pa === "P1o") { GL.o2.userData.fase(cuantos(T.o2, TAC.o2)); habla("o2", oscar, T.o2, { minY: 250 }); }
   if (pa === "P1w") { GL.w3.userData.fase(cuantos(T.w3, TAC.w3)); habla("w3", walter, T.w3, { minY: 250 }); }
-  if (pa === "P2o") { if (t < T.o5 - 0.04) { GL.w4.userData.fase(cuantos(T.w4, TAC.w4)); if (t >= T.w4 - 0.02) ponerGlobo(GL.w4, 60, 330, ent(T.w4 - 0.02), null, 1); } else habla("o5", oscar, T.o5, { minY: 230 }); }
+  if (pa === "P2o") { if (t < T.o5 - 0.04) { GL.w4.userData.fase(cuantos(T.w4, TAC.w4)); if (t >= T.w4 - 0.02) { ponerGlobo(GL.w4, 60, 330, ent(T.w4 - 0.02), null, 1); GL.w4.position.x -= 90 * halfK(); } } else habla("o5", oscar, T.o5, { minY: 230 }); }
   if (pa === "P2w") habla("w6", walter, T.w6, { dual: true, minY: 250 });
   if (pa === "P3") habla("o7", oscar, T.o7, { minY: 250, dx: 60 });
-  if (pa === "P3i") tac(T.tac1, [[290, 300, 0.05], [520, 520, -0.03], [750, 740, 0.05]], 0.9);
+  if (pa === "P3i") tac(T.tac1, [[290, 300, 0.05], [600, 500, -0.04], [300, 700, 0.05]], 0.9);
   if (pa === "P3w") habla("w8", walter, T.w8, { minY: 240 });
   if (pa === "P4") habla("w9", walter, T.w9, { dual: true, minY: 250 });
   if (pa === "P4e") habla("w10", walter, T.w10, { minY: 250 });
-  if (t >= T.rot && t < T.p4f) rot("plata", T.rot, 1400);
+  if (t >= T.rot && t < T.p4f) rot("plata", T.rot, 1400, 440);
   if (pa === "Q1") { tac(T.tac2, [[205, 1540, 0.06], [540, 1510, -0.04], [875, 1540, 0.05]], 0.58, t < T.g12 ? 9 : 0); habla("w8", walter, T.w8b, { minY: 372, hasta: T.g12 - 0.04 }); habla("g12", graciela, T.g12, { minY: 372 }); }
   if (pa === "Q1c" && t < T.q1d) tac(T.tac3, [[330, 760, 0.08], [600, 700, -0.05], [330, 760, 0.06]], 0.62, 0.36);
   if (pa === "Q2") rot("q2", T.q2 + 0.42, 1600);
@@ -159,8 +160,8 @@ const CIN = {};
 }
 function cinturon() { CINTO.visible = true; TERMO.visible = true; TERMO.scale.setScalar(K_TER); TERMO.position.set(AX, YS + 0.206 * K_TER, CIN.z); TERMO.rotation.set(0, -0.25, 0); TERMO.userData.asa.visible = true; }
 // la birome de Maxi escribiendo los "TAC" de la orden
-{ BIROME.add(crearManoInserto(ELENCO.maxi.piel, C.gd)); BIROME.children[0].scale.setScalar(4.0); const b = new THREE.Group(); b.add(mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.5, 16), M.navy3, 0, 0, 0)); b.add(mesh(new THREE.ConeGeometry(0.022, 0.07, 16).rotateX(Math.PI), M.cr2, 0, -0.285, 0)); b.add(caja(0.012, 0.16, 0.02, M.g, 0, 0.15, 0.024, 0.004)); b.rotation.set(0.35, 0, -0.5); BIROME.add(b); BIROME.userData.b = b; sombras(BIROME); }
-function ponerBirome(u) { const x = lerp(0.0, 0.34, u) + 0.012 * Math.sin(u * 40), y = -0.02 + 0.045 * Math.sin(u * 34) * (1 - sg(u, 0.9, 1)); BIROME.position.set(x, y, 0.06); BIROME.userData.b.position.set(0.1, 0.2, 0.1); BIROME.children[0].position.set(0.14, 0.1, 0.12); }
+{ BIROME.add(crearManoInserto(ELENCO.maxi.piel, C.gd)); BIROME.children[0].scale.setScalar(3.4); BIROME.children[0].userData.pulgar.visible = false; { const th = mesh(new THREE.CapsuleGeometry(0.038, 0.1, 6, 14), mat(ELENCO.maxi.piel, 0.55), 0.03, 0.06, 0.16); th.rotation.z = 1.15; BIROME.add(th); BIROME.userData.th = th; } const b = new THREE.Group(); b.add(mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.5, 16), M.navy3, 0, 0, 0)); b.add(mesh(new THREE.ConeGeometry(0.022, 0.07, 16).rotateX(Math.PI), M.cr2, 0, -0.285, 0)); b.add(caja(0.012, 0.16, 0.02, M.g, 0, 0.15, 0.024, 0.004)); b.rotation.set(0.35, 0, -0.5); BIROME.add(b); BIROME.userData.b = b; sombras(BIROME); }
+function ponerBirome(u) { const x = lerp(-0.02, 0.2, u) + 0.012 * Math.sin(u * 40), y = -0.02 + 0.045 * Math.sin(u * 34) * (1 - sg(u, 0.9, 1)); BIROME.position.set(x, y, 0.06); BIROME.userData.b.position.set(0.1, 0.2, 0.1); BIROME.children[0].position.set(-0.06, 0.19, 0.03); }
 // ---- las miniaturas de los videos: se sacan una vez con la misma escena ----
 function capturar(k, prep, cam, alto) {
   prep(); for (const p of TODOS) p.raiz.visible = false; for (const o in GL) GL[o].visible = false; for (const o in ROT_) ROT_[o].visible = false; for (const o of TACS) o.visible = false; for (const g of GUIAS) g.visible = false; for (const o in PALMAS) PALMAS[o].visible = false; CELU.visible = LINTERNA.visible = CELMESA.visible = false;
@@ -171,7 +172,7 @@ function capturar(k, prep, cam, alto) {
   const solo = (s) => { for (const o of TALLER) o.visible = false; CAB.visible = ASI.visible = ESQ.visible = PAPEL.visible = autoW.visible = autoS.visible = tablet.visible = RELOJ.visible = CARRO.visible = false; s.visible = true; TERMO.visible = false; CINTO.visible = false; scene.background.setHex(0xa9c3dc); };
   calleT.repeat.set(0.62, 1); calleT2.repeat.set(0.8, 1);
   capturar("a", () => { solo(ASI); luces("asi"); }, CAM_VISOR, 690);
-  const CT = [AX - 0.42, 1.3, 1.42, AX + 0.14, 0.72, -0.1, 46];
+  const CT = [AX - 0.42, 1.36, 1.5, AX + 0.14, 0.6, -0.02, 46];
   capturar("t", () => { solo(ASI); luces("asi"); ponerTermoAsiento(0.12, -5.2); }, CT, 960);
   { const p = enPantalla(TERMO.position.clone()), px = p[0], py = p[1] - (960 - 480), e = Math.max(900 / 1080, 800 / 960); MINI.pt = [30 + (900 - 1080 * e) / 2 + px * e, 280 + (800 - 960 * e) / 2 + py * e]; }
   capturar("s", () => { solo(ESQ); luces("esq"); autoS.visible = true; ponerAuto(autoS, { x: EX - 1.0, z: 0.0, giro: -0.35 }); for (const r of autoS.userData.ruedas) r.rotation.y = r.userData.sz > 0 ? -0.55 : 0; }, [EX - 3.3, 0.62, 2.1, EX - 2.1, 0.5, 1.0, 46], 690);

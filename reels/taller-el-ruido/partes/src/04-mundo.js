@@ -4,7 +4,7 @@
 const ROJO = "#c7655b", VERDE = "#5ce611";
 const S_AUTO = 1.22;
 // ---- los autos: el hatchback de Walter (vano motor y capó que abre) y el de Sergio (celeste grisáceo, va al elevador) ----
-const autoW = crearAuto(0xf3f2ec, "SBC 4127", { hatch: true, vano: true }); autoW.scale.setScalar(S_AUTO); scene.add(autoW);
+const autoW = crearAuto(0xf3f2ec, "SBC 4127", { hatch: true, vano: true, limpia: true }); autoW.scale.setScalar(S_AUTO); scene.add(autoW);
 const autoS = crearAuto(0x6f8fbe, "SAF 7713", {}); autoS.scale.setScalar(S_AUTO); scene.add(autoS);
 autoW.userData.capot.add(caja(1.36, 0.02, 0.98, M.navy2, 0, -0.045, 0.52, 0.01));
 for (const x of [-0.42, 0, 0.42]) autoW.userData.capot.add(caja(0.06, 0.025, 0.86, M.navy3, x, -0.055, 0.52, 0.01));
@@ -184,3 +184,8 @@ function rueda(t, t0) {
 function ponerTermoAsiento(x, giro, z = 0.06) { TERMO.visible = true; TERMO.scale.setScalar(K_TER); TERMO.position.set(AX + x, YS + RTER + 0.004, z); TERMO.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)).premultiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 0, 1), giro)); TERMO.userData.asa.visible = false; }   // acostado: la tapa hacia la cámara
 // ---- el reloj, en la columna derecha del elevador (de frente al taller) ----
 const RELOJ = crearReloj(0.27); RELOJ.position.set(COL[1] + 0.04, 2.3, LZ + 0.24); scene.add(RELOJ);
+// la llave del auto con su llavero verde (P3: Óscar se la devuelve)
+const LLAVE_A = new THREE.Group(); scene.add(LLAVE_A);
+{ LLAVE_A.add(caja(0.066, 0.02, 0.046, M.navy, 0, 0.011, 0, 0.009)); LLAVE_A.add(caja(0.075, 0.008, 0.015, M.acero, 0.066, 0.011, 0, 0.002)); LLAVE_A.add(caja(0.075, 0.012, 0.038, M.g, -0.08, 0.008, 0.0, 0.008)); LLAVE_A.scale.setScalar(1.5); sombras(LLAVE_A); }
+// la correa y la manguera del vano: negras y sueltas, se leían como una "L" sobre el buzo de Maxi (asoma adentro del motor)
+autoW.userData.vano.children.forEach((o) => { if (o.isMesh && o.material === M.goma) o.visible = false; });

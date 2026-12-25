@@ -153,8 +153,8 @@ const CHIP = `
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 60px; right: 60px; top: 170px; padding: 12px 4px 20px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
-    P .tx { font: 900 126px/1.06 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
+    P .caja { position: absolute; left: 60px; right: 60px; top: 156px; padding: 10px 4px 16px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
+    P .tx { font: 900 130px/1.03 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .tx + .tx { margin-top: 14px; }
     P .sel { position: relative; display: inline-block; padding: 0 22px; }
     P .sel b { position: absolute; inset: -6px 0 -4px; background: ${G}; border: 7px solid ${CR}; border-radius: 12px; }
@@ -166,7 +166,7 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", 0, T.sube, "Lunes, 9:00.", "", 506, 50],
+  ["s01-chip", 0, T.sube, "Lunes, 9:00.", "", 512, 50],
   ["s01b-chip", T.sube, T.p1o, "Lunes, 9:00.", "", 200],
   ["s02-chip", T.p2, T.p2o, "La vuelta manzana.", "", 200],
   ["s03-chip", T.p4b, T.p4c, "Lunes, 10:30.", "", 200],
@@ -271,7 +271,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
     P .a { font: 700 46px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">El ruido, grabado y en la orden</div><div class="b">scalerics.com</div></div>`,
-    js: `      tl.fromTo(q(".caja"), { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
+    js: `      tl.fromTo(q(".caja"), { scale: 0.85 }, { scale: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
   });
 }
@@ -337,7 +337,7 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 aire(P2, T.q1c, -52); motorSfx(P2, T.q1c, -55); tacReal(T.tac2); rueda(T.tac2 - 0.2, 0.2, -46);
 s("bgm/pizzicato-lleno.wav", T.w8b, 0, { desde: 0.8, dur: r2(T.q3 + 2.36 - T.w8b), fi: 0.25, fin: 0.05, techo: -40 });   // corta cuando Óscar toca play
 voz("w8", T.w8b, 0.5); s("sfx/k-cloth_2.wav", T.mano + 0.02, 0, { techo: -44 }); toque(T.mano + 0.24, -42); voz("g12", T.g12, 0.5);
-whoosh(T.q1c - 0.04, -48); toque(T.graba, -38); s("sfx/k-tono.wav", T.graba + 0.06, 0, { techo: -44, lp: 3400, dur: 0.12, fin: 0.05 }); tacReal(T.tac3, -37);
+whoosh(T.q1c - 0.04, -48); toque(T.graba, -38); s("sfx/k-tono.wav", T.graba + 0.06, 0, { techo: -44, lp: 3400, dur: 0.12, fin: 0.05 }); tacReal(T.tac3, -39);
 toque(T.tocaD, -37); pop(T.q1d + 0.04, -45); ding(T.q1e + 0.08, -38);
 // Q2 · llega a la orden
 whoosh(T.q2 - 0.04, -47); noti(T.q2 + 0.2, -40); pop(T.q2 + 0.44, -42); whoosh(T.q2o - 0.04, -50);
@@ -354,7 +354,7 @@ voz("m15", T.m15, 0.5); whoosh(T.q4o - 0.04, -50); voz("o16", T.o16, 0.5); toque
 s("sfx/elevador.wav", T.q4e, 0, { techo: -42, dur: r2(T.q4p - T.q4e + 0.1), fi: 0.06, fin: 0.15 });
 whoosh(T.q4p - 0.04, -46); toque(T.q4p + 0.06, -42); toque(T.q4p + 0.2, -42); ding(T.q4p + 0.46, -40);
 // Q5 · el cinturón: clic
-whoosh(T.q5 - 0.04, -48); s("sfx/k-metal-click.wav", T.clic, 0, { techo: -35 }); pop(T.q5 + 0.52, -42);
+whoosh(T.q5 - 0.04, -48); s("sfx/k-metal-click.wav", T.clic, 0, { techo: -38.5 }); pop(T.q5 + 0.52, -45);
 s("sfx/auto-pasa.wav", T.q5c, 0, { techo: -47, dur: r2(T.c - T.q5c), fi: 0.1, fin: 0.15, lp: 900 });
 // C · Óscar a cámara
 s("bgm/pizzicato-lleno.wav", T.c - 0.02, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.02), fi: 0.1, fin: 0.6, techo: -40 });

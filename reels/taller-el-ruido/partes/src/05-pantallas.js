@@ -43,7 +43,7 @@ function dibujarFrenado(u) {
   const k = `f|${Math.round(u * 24)}`; if (yaDib(pantTabT, k)) return;
   const { x } = pantTabT.userData; cabTab(x, "Orden 1.702", "SBC 4127 · Walter");
   ponerMini(x, "t", 30, 280, 900, 800); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(30, 280, 900, 800, 36); x.stroke();
-  if (u > 0) { const [cx, cy] = MINI.pt || [560, 800], R = 236; for (const [c, l] of [["#0b1220", 40], ["#5ce611", 24]]) { x.strokeStyle = c; x.lineWidth = l; x.lineCap = "round"; x.beginPath(); x.ellipse(cx, cy, R * 0.72, R, 0.1, -2.2, -2.2 + Math.PI * 2 * u); x.stroke(); } }
+  if (u > 0) { const [cx, cy] = MINI.pt || [560, 800], R = 236; for (const [c, l] of [["#0b1220", 40], ["#5ce611", 24]]) { x.strokeStyle = c; x.lineWidth = l; x.lineCap = "round"; x.beginPath(); x.ellipse(cx, cy, R * 0.66, R, -0.5, -2.2, -2.2 + Math.PI * 2 * u); x.stroke(); } }
   boton(x, 112, 1182, 62, "play"); x.fillStyle = "#c9c6b8"; rr(x, 210, 1168, 520, 28, 14); x.fillStyle = "#3fa60a"; rr(x, 210, 1168, 330, 28, 14); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(540, 1182, 30, 0, 7); x.fill(); txt(x, "0:05", 912, 1184, 900, 76, "#0b1220", "right");
   pantTabT.needsUpdate = true;
 }
@@ -83,14 +83,14 @@ function dibujarCelGraba(rec, seg, p) {
   x.fillStyle = rec ? ROJO : "#5ce611"; rr(x, 128, 1166, 824, 168, 84);
   if (rec) { x.fillStyle = "#efeee5"; rr(x, 210, 1216, 68, 68, 12); txt(x, "Grabando", 320, 1254, 900, 88, "#efeee5"); } else txt(x, "Grabar el ruido", 540, 1254, 900, 88, "#0b1220", "center");
   txt(x, "Que grabe el acompañante,", 540, 1406, 800, 58, "#0b1220", "center"); txt(x, "o con el auto frenado", 540, 1484, 800, 58, "#0b1220", "center");
-  pulsoV(x, 540, 1290, p, 2); celT.needsUpdate = true;
+  pulsoV(x, 540, 1330, p, 1.6); celT.needsUpdate = true;
 }
 const OPC = ["En frío", "Frenando", "A más de 40", "Doblando"];
 function dibujarCelCuando(sel, p) {
   const k = `c|${sel}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x);
   txt(x, "¿Cuándo lo hace?", 540, 568, 900, 84, "#0b1220", "center");
   OPC.forEach((o, i) => { const y = 660 + i * 208, s = sel && i === 3; x.fillStyle = s ? "#5ce611" : "#ffffff"; rr(x, 140, y, 800, 172, 46); x.strokeStyle = s ? "#0b1220" : "#c9c6b8"; x.lineWidth = 8; x.beginPath(); x.roundRect(140, y, 800, 172, 46); x.stroke(); txt(x, o, 196, y + 90, s ? 900 : 700, 80, "#0b1220"); if (s) { x.fillStyle = "#0b1220"; x.beginPath(); x.arc(856, y + 86, 48, 0, 7); x.fill(); tilde(x, 857, y + 88, 48, "#5ce611", 13); } });
-  pulsoV(x, 650, 660 + 3 * 208 + 104, p, 2); celT.needsUpdate = true;
+  pulsoV(x, 740, 660 + 3 * 208 + 96, p, 1.8); celT.needsUpdate = true;
 }
 function dibujarCelEnviado(u) {
   const k = `e|${Math.round(u * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x);
