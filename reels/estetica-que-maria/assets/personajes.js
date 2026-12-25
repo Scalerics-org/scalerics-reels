@@ -200,16 +200,16 @@ export const ELENCO = {
     panza: 0.9, nariz: 0.066, mejillas: 0xe39282, alto: 1.06 },
   // estetica-que-maria (25-12): las tres Marías y Mario. Distintas de un vistazo por pelo y ropa. María José (28): rubia de media
   // cola, remera crema y pantalón navy. María Noel (45): morena de rulos negros, blusa celeste pálida, aros crema. María del Carmen
-  // (66): canosa de rodete, lentes finos, blusa verde apagada. Mario (55): costados canosos, lentes navy, camisa crema de manga
+  // (66): canosa de rodete, lentes finos, blusa bordó apagada (verde se perdía con la mascarilla y el uniforme de Vale). Mario (55): costados canosos, lentes navy, camisa crema de manga
   // corta, sin bigote (que no se confunda con Rubén).
-  mariaJose: { nombre: "María José", mejillasBajas: true, piel: PIEL.clara, pelo: 0xe0b45c, peinado: "mediaCola", cejasColor: 0xa87c3c, cejaFina: true, pestanas: 0x1a1414, cuelloFino: true,
+  mariaJose: { nombre: "María José", mejillasBajas: true, piel: PIEL.clara, pelo: 0xe0b45c, peinado: "mediaCola", sinFlequillo: true, cejasColor: 0xa87c3c, cejaFina: true, pestanas: 0x1a1414, cuelloFino: true,
     camisa: 0xf4efe0, mangas: "cortas", cuello: MARCA.navy3, cuelloBotones: false, cuelloAlto: 0.05, pantalon: MARCA.navy2, zapatos: MARCA.cr,
     labiosPegados: true, labios: 0xc05a5e, mejillas: 0xe8968a, panza: 0.92, nariz: 0.043, alto: 1.0 },
   mariaNoel: { nombre: "María Noel", mejillasBajas: true, piel: PIEL.morena, pelo: 0x231b1a, peinado: "rulos", cejasColor: 0x1e1a18, cejaFina: true, pestanas: 0x1a1414, cuelloFino: true,
     camisa: 0x9fc4e4, mangas: "largas", cuello: 0x9fc4e4, cuelloBotones: false, cuelloAlto: 0.05, pantalon: 0x3a4a66, zapatos: MARCA.navy,
     labiosPegados: true, labios: 0x9a4540, mejillas: 0xb8644e, aros: MARCA.cr, panza: 1.0, nariz: 0.048, alto: 0.98 },
   mariaCarmen: { nombre: "María del Carmen", mejillasBajas: true, piel: PIEL.media, pelo: 0xd6d3cd, peinado: "rodete", rodeteAtras: 0.42, cejasColor: 0xa39d95, cejaFina: true, pestanas: 0x3a3432,
-    lentes: MARCA.navy2, lentesFinos: true, sinPatillas: true, cuelloFino: true, camisa: 0x4f7d45, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.05, pantalon: 0x6d6a60, zapatos: 0x3b2a20,
+    lentes: MARCA.navy2, lentesFinos: true, sinPatillas: true, cuelloFino: true, ondas: true, camisa: 0x91505c, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.05, pantalon: 0x6d6a60, zapatos: 0x3b2a20,
     labiosPegados: true, labios: 0xb5555a, mejillas: 0xe39282, aros: MARCA.cr, panza: 1.1, nariz: 0.05, alto: 0.94 },
   mario: { nombre: "Mario", mejillasBajas: true, piel: PIEL.trigueña, pelo: 0x8a7f74, peinado: "costados", cejasColor: 0x5e5148, cejaGruesa: true, lentes: MARCA.navy2,
     camisa: 0xe9e2cc, mangas: "cortas", cuello: 0xe9e2cc, cuelloBotones: true, pantalon: 0x7a6a50, zapatos: 0x3b2a20,
@@ -680,6 +680,13 @@ export function crearPersonaje(cfg) {
     // la frente libre), ondas a los costados que tapan el borde y el rodete arriba atrás
     const cap = mesh(new THREE.SphereGeometry(1, 40, 18, 0, Math.PI * 2, 0, Math.PI * 0.47), M.pelo, 0, CC + 0.005, -0.015, R * 1.045, R * 1.03, R * 1.04); cap.rotation.x = -c.rodeteAtras; cabeza.add(cap);
     cabeza.add(mesh(G.esfera, M.pelo, 0, CC + R * 0.98, -R * 0.42, 0.13));
+    // (que-maria) ondas en el borde de adelante, en la coronilla y a los costados: el casquete liso se leía como gorra de baño
+    if (c.ondas) {
+      const o1 = mat(new THREE.Color(c.pelo).multiplyScalar(0.9).getHex(), 0.75), onda = (az, el, sx, sy, sz, rz, m = M.pelo, k = 1.03) => { const o = mesh(G.esfera, m, 0, 0, 0, sx, sy, sz); sobre(o, az, el, k); o.rotation.z += rz; cabeza.add(o); };
+      for (let i = -4; i <= 4; i++) onda(i * 0.24, 0.84 - Math.abs(i) * 0.045, 0.062, 0.045, 0.05, i * -0.25 + 0.5, i % 2 ? o1 : M.pelo);
+      for (let i = -3; i <= 3; i++) onda(i * 0.34 + 0.1, 1.1 - Math.abs(i) * 0.04, 0.075, 0.05, 0.045, i * -0.2 + 0.4, i % 2 ? M.pelo : o1);
+      for (const s of [-1, 1]) { onda(s * 1.25, 0.5, 0.06, 0.055, 0.05, s * 0.3); onda(s * 1.45, 0.22, 0.055, 0.06, 0.045, 0, o1); onda(s * 1.3, 0.02, 0.028, 0.05, 0.03, s * 0.2); }
+    }
     cabeza.add(mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 20), mat(MARCA.g, 0.45), 0, CC + R * 0.9, -R * 0.36).rotateX(-0.9));
   } else if (c.peinado === "rodete") {
     cabeza.add(mesh(new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.45), M.pelo, 0, CC + 0.005, -0.008, R * 1.04, R * 1.02, R * 1.02));
