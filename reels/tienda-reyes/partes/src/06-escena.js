@@ -4,12 +4,12 @@ const LILA = "#ef9a8f";
 const GL = {
   me1: crearGlobo(["Buenas. ¿Llega", "para [Reyes?]"], 74), pa2: crearGlobo(["¿A qué", "[departamento?]"], 84), me3: crearGlobo(["A [los 19.]"], 104), pa4: crearGlobo(["Te averiguo."], 96),
   mi5: crearGlobo(["Pao, ¿llega", "a [Salto?]"], 84), pa4b: crearGlobo(["Te averiguo."], 96), esc: crearGlobo(["escribiendo…"], 80, { cab: { cv: AVATAR.paola, nombre: "Casa Pao" } }),
-  pa6: crearGlobo(["¡Averigüé! A Rivera", "llega [el 7.]"], 80), me7: crearGlobo(["Reyes es", "[el 6.]"], 100), pa8: crearGlobo(["¿Y no lo pueden [correr,]", "como los feriados?"], 68), ba9: crearGlobo(["Ese [no se corre.]"], 86),
+  pa6: crearGlobo(["¡Averigüé!"], 96, { minW: 660 }), pa6b: crearGlobo(["A Rivera llega…"], 78, { minW: 660 }), me7: crearGlobo(["Reyes es", "[el 6.]"], 100), pa8: crearGlobo(["¿Y no lo pueden [correr,]", "como los feriados?"], 68), ba9: crearGlobo(["Ese [no se corre.]"], 86),
   me10: crearGlobo(["[¡Llega!]"], 112), ba12: crearGlobo(["Ese lo pasamos", "a [buscar.]"], 84), mi13: crearGlobo(["¿Hoy nadie", "[pregunta?]"], 84), pa14: crearGlobo(["Ya lo [leyeron.]"], 88, { cab: { cv: AVATAR.paola, nombre: "Paola" } }),
-  me15: crearGlobo(["Venimos a [retirar.]"], 74), pa16: crearGlobo(["¿A nombre", "de quién?"], 88), me17: crearGlobo(["Melchor."], 104), pa18: crearGlobo(["¿Y el otro a qué", "[departamento] va?"], 76), me19: crearGlobo(["Ese es [mío.]"], 104),
+  me15: crearGlobo(["Venimos", "a [retirar.]"], 76), pa16: crearGlobo(["¿A nombre", "de quién?"], 88), me17: crearGlobo(["Melchor."], 104), pa18: crearGlobo(["¿Y el otro a qué", "[departamento] va?"], 76), me19: crearGlobo(["Ese es [mío.]"], 104), me19a: crearGlobo(["Ese es…"], 104, { minW: 742 }),
 };
 const ROT = {
-  plata: crearRotulo([["41 preguntaron", null, 72], ["12 no esperaron", null, 72], ["$ 22.680", LILA, 150]], 70),
+  plata: crearRotulo([["12 no esperaron", null, 66], ["$ 22.680", LILA, 132], ["que no vendiste", null, 60]], 60),
   antes: crearRotulo([["Si no llega, te lo dice", null, 66], ["antes de pagar", "#5ce611", 84]], 66),
   retira: crearRotulo([["Melchor", null, 104], ["retira 2 ✓", "#5ce611", 92]], 80),
 };
@@ -20,20 +20,20 @@ const camA = (P, ang, d, y, my, fov, ac = 0.05, dx = 0) => (k) => { const [x, z]
 const CAM_D0 = (k) => [DX + lerp(0.15, 0.14, k), 1.5, lerp(4.95, 4.85, k), DX + 0.15, 1.64, 0, 41];         // el cuadro 0 (y el de Q1)
 const CAM_D2 = (k) => [DX + 0.12, 1.48, lerp(4.9, 4.75, k), DX + 0.15, 1.6, 0, 40];
 const CAM_PAO = camA(PA, 1.18, 2.65, 1.84, 1.45, 41), CAM_PAOCU = camA(PA, 1.22, 2.5, 1.74, 1.42, 35);
-const CAM_MI = camA(MI2, 1.05, 2.4, 1.56, 1.36, 40, 0.05, 0.05), CAM_P3 = camA(PA, 0.95, 2.55, 1.58, 1.46, 42, 0.05, -0.12);
+const CAM_MI = camA(MI2, 1.05, 2.45, 1.56, 1.42, 40, 0.05, 0.05), CAM_P3 = camA(PA, 0.95, 2.55, 1.58, 1.46, 42, 0.05, -0.12);
 const CAM_ME = camA(RD.me, 0.1, 2.35, 1.46, 1.42, 40, 0.06);
-const CAM_ALM = (k) => [1.5, 1.58, lerp(-1.25, -1.35, k), 1.85, 1.48, PZ0, 50], CAM_ALM2 = (k) => [2.1, 1.54, lerp(0.0, -0.15, k), 2.12, 1.42, PZ0 + 0.6, 40];
+const CAM_ALM = (k) => [1.76, 1.5, lerp(PZ0 + 2.42, PZ0 + 2.3, k), 1.76, 1.5, PZ0, 41], CAM_ALM2 = (k) => [1.36, 1.54, lerp(0.3, 0.16, k), 1.27, 1.42, PZ0 + 0.6, 43];
 const CAM_TRES = (k) => { const u = eio(cl((k - 0.42) / 0.4)); return [lerp(DX + 0.34, DX + 0.8, u), lerp(1.45, 1.55, u), lerp(5.4, 3.0, u), lerp(DX + 0.34, RD.ba.x, u), lerp(1.36, 1.5, u), 0, lerp(40, 38, u)]; };
 const CAM_CAM = (k) => [CAMD.x + 0.05, 2.12, CAMD.z + lerp(3.1, 2.9, k), CAMD.x, 2.06, CAMD.z, 34];
-const CAM_MI2 = camA(MI2, 1.05, 2.4, 1.76, 1.36, 40, 0.05, 0.05);
+const CAM_MI2 = camA(MI2, 1.05, 2.55, 1.76, 1.5, 40, 0.05, 0.05);
 const CAM_BA = camA(RD.ba, -0.3, 2.5, 1.55, 1.5, 38, 0.05, -0.08);
-const CAM_G = (k) => [0.74, 1.95, lerp(5.05, 4.9, k), 0.68, 1.24, -0.8, 55];
+const CAM_G = (k) => [0.62, 1.8, lerp(4.45, 4.3, k), 0.46, 1.36, -0.8, 56];
 const CAM_MEL = camA(RL.me, -1.25, 2.0, 1.56, 1.6, 40, 0.07);
-const CAM_Q3P = (k) => { const [x, z] = dirC({ x: PA.x, z: -0.25 }, 1.35, lerp(2.75, 2.6, k)); return [x, 1.66, z, PA.x, 1.3, -0.27, 47]; };
-const CAM_Q3E = (k) => [lerp(1.95, 1.9, k), 1.75, lerp(3.55, 3.4, k), -0.08, 1.12, 0.45, 48];
+const CAM_Q3P = (k) => { const [x, z] = dirC({ x: PA.x, z: -0.16 }, 1.32, lerp(2.75, 2.62, k)); return [x, 1.6, z, PA.x, 1.36, -0.13, 45]; };
+const CAM_Q3E = (k) => [lerp(1.95, 1.9, k), 1.75, lerp(3.55, 3.4, k), -0.24, 1.12, 0.5, 49];
 const CAM_Q3T = (k) => [lerp(0.5, 0.52, k), 1.6, lerp(3.15, 2.95, k), 1.24, 1.52, -0.3, 45];
 const CAM_R = (k) => [0.62, 1.7, 5.75, 0.5, 1.12, 0, 50];
-const CAM_C = (k) => [-0.1, 1.55, lerp(2.75, 2.62, k), -0.265, 1.08, 0.1, 47];
+const CAM_C = (k) => [-0.2, 1.55, lerp(2.75, 2.62, k), -0.37, 1.08, 0.1, 47];
 const PLANOS = [];
 const P = (n, a, cam) => PLANOS.push([n, a, cam]);
 P("P1", 0, CAM_D0); P("P1b", T.p1b, CAM_PAO); P("P1c", T.p1c, CAM_D2); P("P1d", T.p1d, CAM_PAOCU);
@@ -42,7 +42,7 @@ P("P3", T.p3, CAM_P3); P("P3i", T.p3i, null); P("P3v", T.p3v, CAM_ME);
 P("P4", T.p4, CAM_ALM); P("P4b", T.p4b, CAM_ALM2); P("P4c", T.p4c, CAM_TRES); P("P4e", T.p4e, CAM_CAM);
 P("Q1", P2, CAM_D0); P("Q1i", T.q1i, null); P("Q1v", T.q1v, CAM_ME); P("Q1p", T.q1p, null); P("Q1b", T.q1b, CAM_BA); P("Q1r", T.q1r, null);
 P("Q2", T.q2, CAM_MI2); P("Q2i", T.q2i, null);
-P("Q3", T.q3, CAM_G); P("Q3b", T.q3b, CAM_PAO); P("Q3m", T.q3m, CAM_MEL); P("Q3p", T.q3p, CAM_Q3P); P("Q3e", T.q3e, CAM_Q3E); P("Q3t", T.q3t, CAM_Q3T); P("Q3r", T.q3r, CAM_R);
+P("Q3", T.q3, CAM_G); P("Q3b", T.q3b, camA(PA, 1.98, 2.6, 1.72, 1.42, 40)); P("Q3m", T.q3m, CAM_MEL); P("Q3p", T.q3p, CAM_Q3P); P("Q3e", T.q3e, CAM_Q3E); P("Q3t", T.q3t, CAM_Q3T); P("Q3r", T.q3r, CAM_R);
 P("QC", T.c, CAM_C);
 PLANOS.forEach((p, i) => { const f = p[0] === "P4e" ? P1 : PLANOS[i + 1]?.[1] ?? DUR; p.push(f); if (f - p[1] < 0.5) console.error(`plano corto: ${p[0]} (${(f - p[1]).toFixed(2)} s)`); });
 const _m = new THREE.Vector3();

@@ -191,7 +191,7 @@ function crearCamello({ lomo = true } = {}) {
     const br = mesh(new THREE.SphereGeometry(0.0085, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }), 0.011, 0.013, 0.045); pup.add(br);
     const lid = new THREE.Group(); g.add(lid); const pa = mesh(new THREE.SphereGeometry(0.0525, 32, 18, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xb0824d, 0.9)); lid.add(pa);
     const pes = mat(0x20140d, 0.6); const del = mesh(new THREE.TorusGeometry(0.0525, 0.0055, 8, 30, Math.PI), pes); del.rotation.x = Math.PI / 2; lid.add(del);
-    for (let i = 0; i < 7; i++) { const an = lerp(0.35, Math.PI - 0.35, i / 6), m = mesh(new THREE.ConeGeometry(0.0055, 0.042, 6), pes); const d = V3(Math.cos(an) * 0.9, -0.32, Math.sin(an)).normalize(); m.quaternion.setFromUnitVectors(V3(0, 1, 0), d); m.position.set(Math.cos(an) * 0.052, 0, Math.sin(an) * 0.052).addScaledVector(d, 0.018); lid.add(m); }
+    for (let i = 0; i < 7; i++) { const an = lerp(0.35, Math.PI - 0.35, i / 6); if (Math.cos(an) * s < -0.35) continue; const m = mesh(new THREE.ConeGeometry(0.0055, 0.042, 6), pes); const d = V3(Math.cos(an) * 0.9, -0.32, Math.sin(an)).normalize(); m.quaternion.setFromUnitVectors(V3(0, 1, 0), d); m.position.set(Math.cos(an) * 0.052, 0, Math.sin(an) * 0.052).addScaledVector(d, 0.018); lid.add(m); }
     const low = mesh(new THREE.SphereGeometry(0.05, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xd3a970, 0.9)); low.rotation.x = Math.PI + 0.62; g.add(low);
     return { s, g, b, pup, lid };
   });
@@ -210,8 +210,8 @@ function crearCamello({ lomo = true } = {}) {
   // el cuello en curva, con la lana más oscura por delante y por detrás
   const cuello = new THREE.Group(); raiz.add(cuello);
   cuello.add(tuboVar([[0, 0.055, -0.045], [0, -0.14, -0.12], [0, -0.42, -0.17], [0, -0.72, -0.15], [0, -1.02, -0.26], [0, -1.22, -0.55]], [0.08, 0.104, 0.112, 0.135, 0.17, 0.24], PELAJE, { nu: 60, nv: 30, pelo: 0.022, rough: 0.95 }));
-  semilla = 77;
-  for (let i = 0; i < 70; i++) { const u = i / 69, y = lerp(-0.16, -1.0, u), zc = [-0.12, -0.165, -0.17, -0.155, -0.175, -0.25], q = u * 4.99, j = Math.floor(q), z = lerp(zc[j], zc[Math.min(5, j + 1)], q - j) + lerp(0.098, 0.15, u), x = (az() - 0.5) * lerp(0.07, 0.15, u), e = lerp(0.019, 0.034, u); const m = mesh(new THREE.SphereGeometry(1, 10, 10), po, x, y, z - x * x * 4); m.scale.set(e, e * 2.6, e * 0.9); m.rotation.set(-0.32, 0, (az() - 0.5) * 0.5); cuello.add(m); }
+  semilla = 77; const lana = mat(0xb08350, 0.98);
+  for (let i = 0; i < 70; i++) { const u = i / 69, y = lerp(-0.16, -1.0, u), zc = [-0.12, -0.165, -0.17, -0.155, -0.175, -0.25], q = u * 4.99, j = Math.floor(q), z = lerp(zc[j], zc[Math.min(5, j + 1)], q - j) + lerp(0.098, 0.15, u), x = (az() - 0.5) * lerp(0.07, 0.15, u), e = lerp(0.019, 0.034, u); const m = mesh(new THREE.SphereGeometry(1, 14, 12), lana, x, y, z - x * x * 4 - e * 0.35); m.scale.set(e * 1.25, e * 4.2, e * 0.72); m.rotation.set(-0.32, 0, (az() - 0.5) * 0.5); cuello.add(m); }
   // el lomo y la joroba, con la manta navy y verde (solo en la duna, atrás)
   if (lomo) {
     const cu = new THREE.Group(); cu.position.set(0, -1.15, -1.15); raiz.add(cu);

@@ -1,9 +1,9 @@
 
 // ================= POSICIONES =================
 const PA = { x: -0.6, z: 0.1, giro: Math.PI / 2 };            // Paola detrás del mostrador
-const PALM = { x: 2.14, z: PZ0 + 0.6, giro: -2.2 };          // Paola frente al almanaque
+const PALM = { x: 1.3, z: PZ0 + 0.54, giro: 1.95 };          // Paola a la izquierda del almanaque (r1): el brazo entra desde el borde y no tapa el 6 ni el 11
 const MI2 = { x: -0.62, z: -0.62, giro: Math.PI / 2 - 0.25 }; // Mica, al lado de Paola
-const MI3 = { x: -0.55, z: -0.72, giro: Math.PI / 2 - 0.75 };  // Mica en Q3
+const MI3 = { x: -0.58, z: -0.92, giro: Math.PI / 2 - 0.65 }, MI3P = { x: -0.86, z: -0.52, giro: Math.PI / 2 - 0.4 };  // Mica en Q3
 const RD = { me: { x: DX - 0.27, z: 1.3, giro: 0.12 }, ga: { x: DX + 0.27, z: -0.35, giro: 0.02 }, ba: { x: DX + 0.86, z: -0.05, giro: -0.22 } };   // los Reyes en la duna
 const RL = { me: { x: 0.86, z: 0.2, giro: -1.3 }, ga: { x: 1.46, z: -0.75, giro: -0.62 }, ba: { x: 1.98, z: -1.05, giro: -0.62 } };                 // y en el local, en fila
 const CAMD = { x: DX + 0.92, y: 2.42, z: -1.6, giro: -0.16 }, CAML = { x: 0.1, y: 1.98, z: PZ0 + 0.35, giro: 0.05 };
@@ -30,6 +30,7 @@ const caraDe = (per) => { per.raiz.updateMatrixWorld(true); return per.cabeza.lo
 const HABLA = (extra = {}) => ({ ...extra });
 const mirarA = (pr, w, extra = {}) => { const m = mirar(pr.x, pr.z, pr.giro, w); pr.cabeza = m.cabeza; pr.ojos = { ...m.ojos, abiertos: 1, ...extra }; };
 const cabezaDe = (P, y = 1.48) => V3(P.x, y, P.z);
+const TRAZO = 0.5;
 const HAB = (pr, t, ks, k = 0.62) => { for (const [q, v] of ks) bocaVoz(pr, t, T[q], ENV[v ?? q], k); };
 const habla = (t, q, v = q) => t >= T[q] - 0.05 && t < T[q] + LEN[v] + 0.05;
 // ---------- Paola ----------
@@ -54,10 +55,10 @@ function posePaola(t, pa) {
     pr.cabeza = { giro: 0.04, asiente: -0.03, ladea: -0.05 }; pr.ojos = { abiertos: 1, x: 0, y: 0.05, feliz: 0.35 }; pr.cejas = { alto: 0.9, ang: 0.35 }; pr.boca = { sonrisa: 0.9, abierta: 0, ancho: 1.1 }; HAB(pr, t, [["pa6"]], 0.7); return pr;
   }
   if (t < P2) {
-    if (pa === "P4") { // dibuja la flecha en el almanaque
-      Object.assign(pr, { x: PALM.x, z: PALM.z, giro: PALM.giro, marca: 1, manoD: [-0.24, 0.3, 0.24], codoD: [-0.9, -0.7, -0.1] }); pr.cabeza = { giro: 0.1, asiente: 0.02, ladea: 0.05 }; pr.ojos = { abiertos: 1, x: 0.2, y: 0, feliz: 0.2 }; pr.cejas = { alto: 0.6, ang: 0.3 }; pr.boca = { sonrisa: 0.3, abierta: 0, ancho: 0.9 }; return pr; }
+    if (pa === "P4") { // dibuja la flecha en el almanaque con la derecha
+      const u = eio(sg(t, T.marca, T.marca + TRAZO)); Object.assign(pr, { x: PALM.x - 0.1 * u, z: PALM.z, giro: PALM.giro, inclina: 0.08, marca: 1, manoI: [0.24, 0.3, 0.24], codoI: [0.9, -0.7, -0.1] }); pr.cabeza = { giro: 0.05, asiente: 0.04 + 0.04 * u, ladea: 0.04 }; pr.ojos = { abiertos: 1, x: 0, y: -0.1, feliz: 0.2 }; pr.cejas = { alto: 0.6, ang: 0.3 }; pr.boca = { sonrisa: 0.3, abierta: 0, ancho: 0.9 }; return pr; }
     // P4b: la pregunta, sincera, con el almanaque al lado
-    Object.assign(pr, { x: PALM.x + 0.08, z: PALM.z + 0.1, giro: -0.06, marcaMano: 1, inclina: 0.05, manoD: [-0.2, 0.36, 0.4], codoD: [-0.9, -0.7, -0.1], manoI: [0.24, 0.33, 0.34], codoI: [0.9, -0.6, -0.1] });
+    Object.assign(pr, { x: 1.0, z: PALM.z + 0.12, giro: 0.14, marcaMano: 1, inclina: 0.05, manoI: [0.2, 0.32, 0.4], codoI: [0.9, -0.7, -0.1], manoD: [-0.24, 0.33, 0.34], codoD: [-0.9, -0.6, -0.1] });
     const u = sg(t, T.pa8 + 1.2, T.pa8 + 1.5); pr.cabeza = { giro: 0.05, asiente: 0.0, ladea: lerp(0.05, 0.13, u) }; pr.ojos = { abiertos: 1, x: 0, y: 0.05, feliz: 0.15 }; pr.cejas = { alto: lerp(0.8, 1.05, u), ang: 0.6 }; pr.boca = { sonrisa: 0.35, abierta: 0, ancho: 0.95 }; HAB(pr, t, [["pa8"]], 0.62); return pr;
   }
   // ---- parte 2: tranquila ----
@@ -68,14 +69,14 @@ function posePaola(t, pa) {
     HAB(pr, t, [["pa14"]]); return pr;
   }
   if (t < T.q3p) { // Q3: la vista en la tablet
-    pr.manoI = [0.27, 0.43, 0.36]; pr.manoD = [-0.1, 0.46, 0.4]; pr.cabeza = { giro: -0.42, asiente: 0.3, ladea: 0.04 }; pr.ojos = { abiertos: 0.95, x: -0.3, y: -0.6, feliz: 0.1 }; pr.cejas = { alto: 0.5, ang: 0.45 }; pr.boca = { sonrisa: 0.4, abierta: 0, ancho: 1 }; HAB(pr, t, [["pa16"]]); return pr; }
+    pr.manoI = [0.22, 0.57, 0.36]; pr.manoD = [-0.14, 0.56, 0.38]; pr.codoI = [1, -0.12, -0.15]; pr.codoD = [-1, -0.12, -0.15]; pr.cabeza = { giro: pa === "Q3" ? 0.16 : 0.4, asiente: 0.28, ladea: 0.04 }; pr.ojos = { abiertos: 0.95, x: 0.3, y: -0.6, feliz: 0.1 }; pr.cejas = { alto: 0.5, ang: 0.45 }; pr.boca = { sonrisa: 0.4, abierta: 0, ancho: 1 }; HAB(pr, t, [["pa16"]]); return pr; }
   const mira = (P, y = 1.62) => { const m = mirar(pr.x, pr.z, pr.giro, V3(P.x, y, P.z)); pr.cabeza = { ...m.cabeza, asiente: m.cabeza.asiente - 0.02 }; pr.ojos = { ...m.ojos, abiertos: 1, feliz: 0 }; };
   if (t < T.q3e) { // levanta la vista de a poco: la corona
-    const u = eio(sg(t, T.q3p + 0.05, T.q3p + 0.5)); pr.manoI = [0.27, 0.43, 0.36]; pr.manoD = [-0.1, 0.46, 0.4]; pr.cabeza = { giro: lerp(-0.42, 0.03, u), asiente: lerp(0.3, -0.13, u), ladea: 0.03 }; pr.ojos = { abiertos: 1, x: lerp(-0.3, 0, u), y: lerp(-0.6, 0.45, u), feliz: 0 }; pr.cejas = { alto: lerp(0.2, 1.25, u), ang: 0.3 }; pr.boca = { sonrisa: 0, abierta: 0.32 * u, ancho: lerp(1, 0.72, u) }; return pr; }
+    const u = eio(sg(t, T.q3p + 0.05, T.q3p + 0.5)); pr.manoI = [0.22, 0.57, 0.36]; pr.manoD = [-0.14, 0.56, 0.38]; pr.codoI = [1, -0.12, -0.15]; pr.codoD = [-1, -0.12, -0.15]; pr.cabeza = { giro: lerp(0.16, 0.03, u), asiente: lerp(0.3, -0.13, u), ladea: 0.03 }; pr.ojos = { abiertos: 1, x: lerp(0.3, 0, u), y: lerp(-0.6, 0.45, u), feliz: 0 }; pr.cejas = { alto: lerp(0.2, 1.25, u), ang: 0.3 }; pr.boca = { sonrisa: 0, abierta: 0.32 * u, ancho: lerp(1, 0.72, u) }; return pr; }
   if (t < T.q3r) { pr.apunta = t < T.q3t ? eio(sg(t, T.pa18 + 0.1, T.pa18 + 0.4)) : 1; mira(RL.me, 1.5); pr.cejas = { alto: 0.9, ang: 0.45 }; pr.boca = { sonrisa: 0.15, abierta: 0, ancho: 0.95 }; HAB(pr, t, [["pa18"]]); return pr; }
   if (t < T.c) { const m = poseMelchor(t, pa); mira(m, 1.45); pr.ojos.feliz = 0.5; pr.cejas = { alto: 0.9, ang: 0.3 }; pr.boca = { sonrisa: 1, abierta: 0.25, ancho: 1.15 }; return pr; }
   // el cierre: a cámara, cálida
-  Object.assign(pr, { x: -0.5, z: 0.35, giro: 0.42, inclina: 0.02, ...BRAZOS.costado }); pr.manoD = [-0.26, 0.33, 0.33]; pr.codoD = [-0.9, -0.6, -0.1];
+  Object.assign(pr, { x: -0.68, z: 0.35, giro: 0.36, inclina: 0.02, ...BRAZOS.costado }); pr.manoI = [0.17, 0.3, 0.33]; pr.codoI = [0.5, -1, -0.2]; pr.manoD = [-0.26, 0.33, 0.33]; pr.codoD = [-0.9, -0.6, -0.1];
   pr.cabeza = { giro: 0.02, asiente: -0.02, ladea: 0.06 }; pr.ojos = { abiertos: 1, x: 0, y: 0.05, feliz: 0.3 }; pr.cejas = { alto: 0.35, ang: 0.2 }; pr.boca = { sonrisa: 0.65, abierta: 0, ancho: 1.05 }; HAB(pr, t, [["pa20"]]); return pr;
 }
 // ---------- Mica ----------
@@ -86,7 +87,7 @@ function poseMica(t, pa) {
     pr.celular = 1; pr.manoI = [0.09, 0.5, 0.34]; pr.manoD = [-0.09, 0.5, 0.34]; const u = eio(sg(t, T.mi5 - 0.05, T.mi5 + 0.2)); aPao(PA); const c = pr.cabeza, o = pr.ojos; pr.cabeza = { giro: lerp(0, c.giro * 0.85, u), asiente: lerp(0.32, 0.05, u), ladea: 0.05 }; pr.ojos = { abiertos: 1, x: o.x * u, y: lerp(-0.6, 0, u) }; HAB(pr, t, [["mi5"]]); return pr; }
   if (t < T.q3) { pr.manoI = [0.2, 0.5, 0.34]; pr.manoD = [-0.2, 0.48, 0.34]; aPao(PA); pr.cabeza.giro *= 0.85; pr.cejas = { alto: 0.85, ang: 0.45, asim: 0.3 }; pr.boca.sonrisa = 0.25; HAB(pr, t, [["mi13"]]); return pr; }
   // Q3: quieta, con la boca abierta
-  Object.assign(pr, { x: MI3.x, z: MI3.z, giro: MI3.giro }); pr.manoI = [0.2, 0.5, 0.32]; pr.manoD = [-0.2, 0.5, 0.32]; const m = mirar(pr.x, pr.z, pr.giro, V3(RL.me.x, 1.6, RL.me.z)); pr.cabeza = m.cabeza; pr.ojos = { ...m.ojos, abiertos: 1 };
+  Object.assign(pr, pa === "Q3p" ? MI3P : MI3); pr.manoI = [0.2, 0.5, 0.32]; pr.manoD = [-0.2, 0.5, 0.32]; const m = mirar(pr.x, pr.z, pr.giro, V3(RL.me.x, 1.6, RL.me.z)); pr.cabeza = m.cabeza; pr.ojos = { ...m.ojos, abiertos: 1 };
   const u = eio(sg(t, T.q3 + 0.5, T.q3 + 0.9)); pr.cejas = { alto: lerp(0.4, 1.2, u), ang: 0.35 }; pr.boca = { sonrisa: 0, abierta: 0.75 * u, ancho: lerp(1, 0.75, u) };
   if (t >= T.q3r) { const q = poseMelchor(t, pa), k = mirar(pr.x, pr.z, pr.giro, V3(q.x, 1.4, q.z), 1.48, 1.0); pr.cabeza = k.cabeza; pr.ojos = { ...k.ojos, abiertos: 1, feliz: 0.4 }; pr.boca = { sonrisa: 0.9, abierta: 0.4, ancho: 1.1 }; }
   return pr;
@@ -149,9 +150,9 @@ function poseCamello(t, pa) {
   if (t < T.q2) {
     const c = { ...CAMD, t, mastica: 1, parpado: 0.4 + 0.45 * Math.max(0, Math.sin(t * 1.7) - 0.93) / 0.07, gira: -0.12 + 0.08 * Math.sin(t * 0.7), asiente: 0.1, mira: [0.2, -0.2] };
     if (pa === "P2e") return { ...c, mastica: 0, parpado: 1, asiente: 0.42 + 0.03 * Math.sin(t * 2.6), ladea: 0.16 };
-    if (pa === "P4c") return { ...c, y: c.y - 0.85 * eio(sg(t, T.ba9 - 0.3, T.ba9 + 0.12)), mastica: 1 - sg(t, T.ba9 - 0.1, T.ba9), gira: 0.1 };
+    if (pa === "P4c") return { ...c, y: c.y - 1.5 * eio(sg(t, T.ba9 - 0.34, T.ba9 + 0.0)), mastica: 1 - sg(t, T.ba9 - 0.1, T.ba9), gira: 0.1 };
     if (pa === "Q1b") return { ...c, y: c.y - 0.95 };
-    if (pa === "P4e") { const d = t - T.p4e, u = eio(sg(d, 0.0, 0.16)), n = d > 0.18 ? Math.sin((d - 0.18) * 13) * 0.4 * (1 - sg(d, 0.68, 0.8)) : 0; return { ...c, mastica: 0, giro: 0, gira: lerp(-0.25, 0, u) + n, asiente: 0.0, parpado: 0.34, mira: [-n * 0.9, 0.05], ladea: n * 0.12 }; }
+    if (pa === "P4e") { const d = t - T.p4e, u = 1, n = d > 0.3 ? Math.sin((d - 0.3) * 13) * 0.4 * (1 - sg(d, 0.9, 1.03)) : 0; return { ...c, mastica: 0, giro: 0, gira: lerp(-0.25, 0, u) + n, asiente: 0.0, parpado: 0.34, mira: [-n * 0.9, 0.05], ladea: n * 0.12 }; }
     return c;
   }
   const c = { ...CAML, t, mastica: 1, parpado: 0.38, gira: 0.1, asiente: 0.12, mira: [0.2, 0] }; const u = eio(sg(t, T.q3 + 0.1, T.q3 + 0.8)); c.z -= 0.9 * (1 - u); c.mastica = pa === "QC" ? 1 : 0.6;

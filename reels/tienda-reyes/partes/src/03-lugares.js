@@ -94,7 +94,7 @@ const EST = { x: PX0 + 0.21, y: [0.06, 0.66, 1.26, 1.86] };
 // ---- la tablet del mostrador (vertical, en su atril), mirando a Paola ----
 const pantL = lienzo(800, 1120, () => {});
 const TAB_W = 0.25, TAB_H = 0.35;
-const tabL = crearTablet(pantL, TAB_W, TAB_H, 0.5); tabL.position.set(0.06, TOP, 0.74); tabL.rotation.y = -Math.PI / 2 - 0.3; LOC.add(tabL);
+const tabL = crearTablet(pantL, TAB_W, TAB_H, 0.5); tabL.position.set(0.12, TOP, -0.76); tabL.rotation.y = -Math.PI / 2 + 0.35; LOC.add(tabL);
 // ---- el almanaque de enero de 2027 (viernes 1, miércoles 6 en un círculo, lunes 11) en la pared del fondo ----
 const ALM = { x: 1.78, y: 1.52, w: 0.78, h: 0.92 };
 const almT = lienzo(1020, 1204, () => {});
@@ -107,7 +107,7 @@ function dibujarAlm(u) {   // u 0..1: la flecha del 6 al 11
   x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#efeee5"; x.font = F(900, 170); x.fillText("ENERO", w / 2, 136);
   x.fillStyle = "#5b6472"; x.font = F(800, 60); ["L", "M", "M", "J", "V", "S", "D"].forEach((d, i) => x.fillText(d, 90 + i * 140, 340));
   for (let d = 1; d <= 31; d++) { const [X, Y] = ALM_C(d); x.fillStyle = d === 6 ? "#0b1220" : (d + 3) % 7 === 6 ? "#a9574e" : "#3a4250"; x.font = F(d === 6 || d === 11 ? 900 : 700, d === 6 ? 104 : 72); x.fillText(String(d), X, Y + 4); }
-  { const [X, Y] = ALM_C(6); x.strokeStyle = "#3fa60a"; x.lineWidth = 15; x.beginPath(); x.ellipse(X, Y, 72, 70, -0.1, 0, 6.6); x.stroke(); x.fillStyle = "#3fa60a"; x.save(); x.translate(X + 158, Y - 8); x.rotate(-0.05); x.fillStyle = "#f6f4ea"; x.fillRect(-88, -46, 176, 92); x.fillStyle = "#2f8206"; x.font = CAV(100); x.fillText("REYES", 0, 0); x.restore(); }
+  { const [X, Y] = ALM_C(6); x.strokeStyle = "#3fa60a"; x.lineWidth = 15; x.beginPath(); x.ellipse(X, Y, 72, 70, -0.1, 0, 6.6); x.stroke(); x.fillStyle = "#3fa60a"; x.save(); x.translate(X + 4, Y - 122); x.rotate(-0.05); x.fillStyle = "#2f8206"; x.font = CAV(100); x.fillText("REYES", 0, 0); x.restore(); }
   if (u > 0) {
     const P = flechaAlm; x.strokeStyle = "#c7455b"; x.strokeStyle = "#b9473d"; x.lineWidth = 20; x.lineCap = "round"; x.lineJoin = "round"; x.beginPath();
     const q = Math.min(1, u / 0.86); for (let i = 0; i <= 40 * q; i++) { const [a, b] = P(i / 40); i ? x.lineTo(a, b) : x.moveTo(a, b); } x.stroke();
@@ -122,7 +122,7 @@ const almanaque = new THREE.Group(); almanaque.position.set(ALM.x, ALM.y, PZ0 + 
   almanaque.add(caja(ALM.w + 0.02, 0.035, 0.03, M.navy3, 0, ALM.h / 2 + 0.005, 0.004, 0.008)); for (let i = 0; i < 9; i++) { const a = mesh(new THREE.TorusGeometry(0.014, 0.004, 6, 14), M.gris, -0.32 + i * 0.08, ALM.h / 2 + 0.02, 0.012); a.rotation.y = Math.PI / 2; almanaque.add(a); } }
 const enAlm = (X, Y, z = 0.012) => V3(ALM.x + (X / 1020 - 0.5) * ALM.w, ALM.y - (Y / 1204 - 0.5) * ALM.h, PZ0 + 0.03 + z);
 // ---- el marcador (la punta en el origen, el cuerpo hacia +y) ----
-function crearMarcador() { const g = new THREE.Group(); g.add(mesh(new THREE.ConeGeometry(0.008, 0.02, 12).rotateX(Math.PI).translate(0, 0.01, 0), mat(0xb9473d, 0.6))); g.add(mesh(new THREE.CylinderGeometry(0.014, 0.012, 0.03, 16), mat(C.cr, 0.5), 0, 0.032, 0)); g.add(mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.12, 18), mat(0xb9473d, 0.45), 0, 0.105, 0)); return g; }
+function crearMarcador() { const g = new THREE.Group(); g.add(mesh(new THREE.ConeGeometry(0.008, 0.02, 12).rotateX(Math.PI).translate(0, 0.01, 0), mat(0xb9473d, 0.6))); g.add(mesh(new THREE.CylinderGeometry(0.014, 0.012, 0.03, 16), mat(C.cr, 0.5), 0, 0.032, 0)); g.add(mesh(new THREE.CylinderGeometry(0.0175, 0.0175, 0.17, 18), mat(0xb9473d, 0.45), 0, 0.13, 0)); return g; }
 const marcador = crearMarcador(); scene.add(marcador);
 // ---- el cuaderno de departamentos: "todos" (los 19, con las cuentas tachadas) y "rivera" ----
 const CUA_W = 0.3, CUA_H = 0.39;
@@ -131,15 +131,16 @@ const hojaCua = (x, w, h) => { x.fillStyle = "#f8f5e8"; x.fillRect(0, 0, w, h); 
 const raya = (x, a, b, c, d, color = "#b9473d", lw = 8) => { x.strokeStyle = color; x.lineWidth = lw; x.lineCap = "round"; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo((a + c) / 2, (b + d) / 2 - 10, c, d); x.stroke(); };
 const cuaTodosT = lienzo(1000, 1300, (x, w, h) => {
   hojaCua(x, w, h); x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#16243d"; x.font = CAV(96); x.fillText("¿Cuándo llega?", 120, 82);
-  const N = ["5", "31", "4 o 5", "4", "4", "¿4?", "4", "5", "31", "31", "5", "4", "5", "4", "4", "31", "4", "¿6?", "5"], TA = [0, 2, 5, 8, 12, 14, 17];
-  DEPTOS.forEach((d, i) => { const y = 180 + i * 59.5; x.fillStyle = "#16243d"; x.font = CAV(66); x.fillText(d, 118, y); x.fillText(N[i], 520, y); if (TA.includes(i)) { raya(x, 510, y + 4, 640, y - 6); x.fillStyle = "#b9473d"; x.fillText(["¿7?", "", "¿7?", "", "", "4", "", "", "¿31 o 4?", "", "", "", "¿5 o 7?", "", "¿5?", "", "", "8", ""][i], 665, y); } });
+  const N = ["5", "31", "4 o 5", "4", "4", "¿4?", "4", "4", "31", "31", "4", "4", "5", "4", "4", "31", "4", "¿6?", "4"], TA = [0, 2, 5, 8, 12, 14, 17];
+  DEPTOS.forEach((d, i) => { const y = 180 + i * 59.5; x.fillStyle = "#16243d"; x.font = CAV(66); x.fillText(d, 118, y); x.fillText(N[i], 520, y); if (TA.includes(i)) { raya(x, 510, y + 4, 640, y - 6); x.fillStyle = "#b9473d"; x.fillText(["¿7?", "", "¿5?", "", "", "4", "", "", "¿31 o 4?", "", "", "", "¿5 o 7?", "", "¿5?", "", "", "4", ""][i], 665, y); } });
   x.strokeStyle = "#16243d"; x.lineWidth = 7; x.beginPath(); x.ellipse(250, 180 + 12 * 59.5, 160, 36, -0.03, 0, 6.6); x.stroke();
 });
-const cuaRivT = lienzo(1000, 1300, (x, w, h) => {
+const cuaRiv = (con7) => lienzo(1000, 1300, (x, w, h) => {
   hojaCua(x, w, h); x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#16243d"; x.font = CAV(230); x.fillText("Rivera", 120, 200); raya(x, 120, 310, 640, 296, "#16243d", 12);
   x.font = CAV(120); x.fillStyle = "#3a4250"; x.fillText("ayer: llegaba el 5", 120, 470); raya(x, 118, 482, 860, 462, "#7b8494", 9);
-  x.font = CAV(140); x.fillStyle = "#16243d"; x.fillText("hoy: llega el", 120, 760); x.fillStyle = "#b9473d"; x.font = CAV(470); x.fillText("7", 640, 990); x.strokeStyle = "#b9473d"; x.lineWidth = 16; x.beginPath(); x.ellipse(730, 985, 180, 200, 0.1, 0, 6.7); x.stroke();
+  x.font = CAV(140); x.fillStyle = "#16243d"; x.fillText("hoy: llega el", 120, 760); if (!con7) return; x.fillStyle = "#b9473d"; x.font = CAV(470); x.fillText("7", 640, 990); x.strokeStyle = "#b9473d"; x.lineWidth = 16; x.beginPath(); x.ellipse(730, 985, 180, 200, 0.1, 0, 6.7); x.stroke();
 });
+const cuaRivT = cuaRiv(true), cuaRiv0T = cuaRiv(false);
 const cuaderno = new THREE.Group(); scene.add(cuaderno);
 const cuaFrente = new THREE.MeshStandardMaterial({ map: cuaTodosT, roughness: 0.9 }), cuaTapaT = lienzo(500, 650, (x, w, h) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.beginPath(); x.roundRect(70, 120, w - 140, 170, 16); x.fill(); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = CAV(110); x.fillText("ENVÍOS", w / 2, 210); });
 const cuaHoja = mesh(new THREE.PlaneGeometry(CUA_W, CUA_H), cuaFrente, 0, 0, 0.0125);
@@ -153,13 +154,13 @@ const lapicera = new THREE.Group(); scene.add(lapicera); lapicera.add(mesh(new T
 const PEDIDOS = new THREE.Group(); LOC.add(PEDIDOS);
 const etiqEnvio = (t1, t2) => lienzo(600, 300, (x, w, h) => { x.fillStyle = "#ffffff"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, 24); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, t1, 900, 110, w - 50); x.fillText(t1, w / 2, 112); x.fillStyle = "#2f8206"; ajustar(x, t2, 900, 84, w - 50); x.fillText(t2, w / 2, 218); });
 {
-  const ks = [[-0.08, -0.12, 0.3, 0.15, 0.32, "Salto", "llega lunes 4", 0.1], [0.06, -0.78, 0.26, 0.15, 0.3, "Rivera", "llega martes 5", -0.05], [0.02, 0.36, 0.3, 0.17, 0.32, "Canelones", "llega jueves 31", -0.06]];
+  const ks = [[-0.08, -0.12, 0.3, 0.15, 0.32, "Salto", "llega lunes 4", 0.1], [0.06, 0.78, 0.26, 0.15, 0.3, "Rivera", "llega martes 5", -0.05], [0.02, 0.36, 0.3, 0.17, 0.32, "Canelones", "llega jueves 31", -0.06]];
   for (const [x, z, w, h, d, a, b, r, y = 0] of ks) { const g = crearRegalo(w, h, d, kraftM, cintaM, true, 1.35); g.position.set(x, TOP + y, z); g.rotation.y = r; PEDIDOS.add(g);
     const p = new THREE.Mesh(new THREE.PlaneGeometry(h * 1.5, h * 0.75), new THREE.MeshStandardMaterial({ map: etiqEnvio(a, b), roughness: 0.8 })); p.position.set(w / 2 + 0.005, h * 0.47, 0); p.rotation.y = Math.PI / 2; g.add(p); }
 }
 const MONOS = new THREE.Group(); LOC.add(MONOS);
 const mono1 = crearMonopatin(cintaM, cintaOscM), mono2 = crearMonopatin(cintaM, cintaOscM); MONOS.add(mono1, mono2);
-mono1.position.set(0.02, 0, 1.22); mono1.rotation.y = 0.42; mono2.position.set(0.58, 0, 1.16); mono2.rotation.y = 0.42;
+mono1.position.set(0.0, 0, 1.46); mono1.rotation.y = 0.42; mono2.position.set(0.56, 0, 1.4); mono2.rotation.y = 0.42;
 { // la etiqueta de cartón "Artigas" colgada del manubrio
   const t = lienzo(700, 340, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.strokeStyle = "#16243d"; x.lineWidth = 16; x.strokeRect(12, 12, w - 24, h - 24); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 158); x.fillText("Artigas", w / 2, h / 2 + 6); });
   const b = mat(0xdedbcb, 0.9), e = mesh(new THREE.BoxGeometry(0.3, 0.146, 0.006), [b, b, b, b, new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 }), b], 0, 0.5, 0.29); e.rotation.x = -0.14; mono1.add(e); mono1.userData.etq = e;
@@ -192,3 +193,4 @@ relleno.position.set(-1, 2.5, 5); relleno.target.position.set(0, 1, 0); scene.ad
 const cieloN = new THREE.HemisphereLight(0xa9bde6, 0x8a7a60, 1.85), luna = new THREE.DirectionalLight(0xe6ecff, 1.55), contra = new THREE.DirectionalLight(0x9fc0ff, 1.3), luzCel = new THREE.PointLight(0xf3f6ff, 1.5, 1.3, 1.6);
 luna.position.set(DX + 3.4, 5.5, 5.5); luna.target.position.set(DX, 0.9, 0); luna.castShadow = true; luna.shadow.mapSize.set(2048, 2048); Object.assign(luna.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 16 }); luna.shadow.bias = -0.0008; luna.shadow.normalBias = 0.012;
 contra.position.set(DX - 3.5, 3.6, -5); contra.target.position.set(DX, 1.2, 0); scene.add(cieloN, luna, luna.target, contra, contra.target, luzCel);
+const luzPort = new THREE.PointLight(0xfff2dc, 9, 4.5, 1.2), luzPort2 = new THREE.PointLight(0xbfd6ff, 5, 3, 1.2); luzPort.position.set(DX + 1.0, 2.9, 0.6); luzPort2.position.set(DX + 1.9, 2.0, -0.7); luzPort.visible = luzPort2.visible = false; scene.add(luzPort, luzPort2);

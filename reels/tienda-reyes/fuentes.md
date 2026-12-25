@@ -30,7 +30,7 @@ Miércoles 30/12/2026 · jueves 31/12 · viernes 1/1/2027 · sábado 2 · doming
 **El 2 de enero es sábado:** "Rivera: llega el viernes 2", del pedido original, no existe. En el reel es "martes 5".
 
 ## Los plazos del caso (inventados: los carga Casa Pao)
-La tienda no reparte sábados, domingos, 1° ni 6 de enero. La compra vale para ese día si entra antes de las 18:00.
+La tienda no reparte sábados, domingos, 1° ni 6 de enero. La compra vale para ese día si entra antes de las 20:00.
 | Días de reparto | Departamentos | Comprando mié 30 | Comprando jue 31 | Para Reyes, hasta |
 |---|---|---|---|---|
 | 1 | Montevideo, Canelones, San José, Maldonado (4) | jueves 31 | lunes 4 | lunes 4 |

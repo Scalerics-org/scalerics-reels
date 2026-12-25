@@ -26,7 +26,7 @@ const REY3 = [melchor, gaspar, baltasar], TODOS = [paola, mica, ...REY3];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // Paola despeinada (P3 y P4): mechones sueltos que salen del rodete y de la frente
 const DESPEINE = new THREE.Group(); paola.cabeza.add(DESPEINE);
-for (const [p, r] of [[[[0.05, 0.6, 0.1], [0.12, 0.68, 0.14], [0.2, 0.66, 0.2]], 0.011], [[[-0.08, 0.59, 0.1], [-0.17, 0.67, 0.1], [-0.25, 0.62, 0.15]], 0.011], [[[0.1, 0.55, 0.19], [0.17, 0.5, 0.27], [0.19, 0.41, 0.29]], 0.012], [[[-0.04, 0.56, 0.21], [-0.1, 0.52, 0.29], [-0.13, 0.45, 0.3]], 0.011], [[[0.02, 0.68, -0.14], [0.09, 0.78, -0.16], [0.17, 0.79, -0.1]], 0.012], [[[-0.03, 0.68, -0.14], [-0.12, 0.76, -0.12], [-0.2, 0.72, -0.08]], 0.011], [[[0.24, 0.42, 0.05], [0.33, 0.38, 0.09], [0.35, 0.28, 0.1]], 0.011], [[[-0.25, 0.42, 0.04], [-0.33, 0.35, 0.08], [-0.34, 0.26, 0.09]], 0.011]]) { const m = tuboVar(p.map((q, i) => (i ? q.map((v, j) => lerp(p[0][j], v, 0.82)) : q)), [r * 0.75, r * 0.65, r * 0.15], 0x2a1a12, { nu: 20, nv: 8 }); m.castShadow = true; DESPEINE.add(m); }
+for (const [p, r] of [[[[0.05, 0.6, 0.1], [0.12, 0.68, 0.14], [0.2, 0.66, 0.2]], 0.011], [[[-0.08, 0.59, 0.1], [-0.17, 0.67, 0.1], [-0.25, 0.62, 0.15]], 0.011], [[[0.1, 0.55, 0.19], [0.17, 0.5, 0.27], [0.19, 0.41, 0.29]], 0.012], [[[-0.04, 0.56, 0.21], [-0.1, 0.52, 0.29], [-0.13, 0.45, 0.3]], 0.011], [[[0.02, 0.68, -0.14], [0.09, 0.78, -0.16], [0.17, 0.79, -0.1]], 0.012], [[[-0.03, 0.68, -0.14], [-0.12, 0.76, -0.12], [-0.2, 0.72, -0.08]], 0.011], [[[0.24, 0.42, 0.05], [0.33, 0.38, 0.09], [0.35, 0.28, 0.1]], 0.011], [[[-0.25, 0.42, 0.04], [-0.33, 0.35, 0.08], [-0.34, 0.26, 0.09]], 0.011]]) { const m = tuboVar(p.map((q, i) => (i ? q.map((v, j) => lerp(p[0][j], v, 0.82)) : q.map((v, j) => (p[0][1] > 0.65 && p[0][2] < 0 ? v : (v - (j === 1 ? CCY : 0)) * 0.84 + (j === 1 ? CCY : 0))))), [r * 0.75, r * 0.65, r * 0.15], 0x2a1a12, { nu: 20, nv: 8 }); m.castShadow = true; DESPEINE.add(m); }
 // los celulares: el de Paola (funda crema) y el de Melchor (funda verde apagado), con cámara en la espalda
 const pantP = lienzo(600, 1110, () => {}), pantM = lienzo(600, 1110, () => {});
 const CEL_K = 1.55, CEL_H = 0.162 * CEL_K;
@@ -80,7 +80,7 @@ function dibujoMono(x, cx, cy, s) {
   x.strokeStyle = "#3fa60a"; x.lineWidth = s * 0.075; x.beginPath(); x.moveTo(cx + s * 0.0, cy - s * 0.4); x.lineTo(cx + s * 0.24, cy - s * 0.42); x.stroke();
   for (const X of [-0.42, 0.3]) { x.fillStyle = "#16243d"; x.beginPath(); x.arc(cx + X * s, cy + s * 0.38, s * 0.1, 0, 7); x.fill(); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(cx + X * s, cy + s * 0.38, s * 0.045, 0, 7); x.fill(); }
 }
-const boton = (x, w, y, h, t, on, px = 50) => { caj(x, 26, y, w - 52, h, on ? "#3fa60a" : "#5ce611", 34, "#0b1220", on ? 12 : 6); txt(x, t, w / 2, y + h / 2 + 2, 900, px, "#0b1220", w - 90); };
+const boton = (x, w, y, h, t, on, px = 50) => { caj(x, 26, y, w - 52, h, on ? "#3fa60a" : "#5ce611", 34, "#0b1220", on ? 12 : 6); txt(x, t, 54, y + h / 2 + 2, 900, px, "#0b1220", w - 172, "left"); };   // (r1) texto a la izquierda: el toque cae a la derecha, sin pisarlo
 const selector = (x, w, y, t, on) => { txt(x, "¿A qué departamento?", 34, y, 800, 48, "#0b1220", w - 60, "left"); caj(x, 26, y + 38, w - 52, 104, "#ffffff", 26, on ? "#5ce611" : "#16243d", on ? 12 : 6); txt(x, t, 60, y + 92, 900, 56, "#0b1220", 400, "left"); x.strokeStyle = "#16243d"; x.lineWidth = 12; x.lineCap = "round"; x.beginPath(); x.moveTo(w - 112, y + 80); x.lineTo(w - 86, y + 104); x.lineTo(w - 60, y + 80); x.stroke(); };
 let claveM = "";
 function dibujarCelM(modo, u = 0) {
@@ -98,11 +98,11 @@ if (modo === "audio") { // P1: un chat genérico, grabando un audio
     else txt(x, "Elegís y te dice qué día llega", w / 2, 936, 700, 36, "#3a4250", w - 60);
   } else if (modo === "rivera" || modo === "artigas" || modo === "retirar") {
     const ok = modo === "rivera"; cabCel(x, w, "Monopatín · $ 1.890"); selector(x, w, 176, ok ? "Rivera" : "Artigas", false);
-    if (modo === "retirar") { caj(x, 26, 350, w - 52, 470, "#5ce611", 40, "#0b1220", 7); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w / 2, 462, 74, 0, 7); x.fill(); tilde(x, w / 2, 468, 84, "#5ce611"); txt(x, "Listo para", w / 2, 610, 900, 84, "#0b1220", w - 90); txt(x, "retirar", w / 2, 706, 900, 84, "#0b1220", w - 90); txt(x, "Casa Pao · martes 5", w / 2, 890, 800, 48, "#1f3254", w - 60); }
+    if (modo === "retirar") { caj(x, 26, 350, w - 52, 470, "#5ce611", 40, "#0b1220", 7); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w / 2, 462, 74, 0, 7); x.fill(); tilde(x, w / 2, 468, 84, "#5ce611"); txt(x, "Pagado", w / 2, 596, 900, 104, "#0b1220", w - 90); txt(x, "Retirás el", w / 2, 688, 800, 60, "#0b1220", w - 90); txt(x, "martes 5", w / 2, 762, 900, 84, "#0b1220", w - 90); txt(x, "En el local de Casa Pao", w / 2, 890, 800, 46, "#1f3254", w - 60); }
     else {
       caj(x, 26, 344, w - 52, ok ? 262 : 344, ok ? "#5ce611" : "#ffffff", 36, ok ? "#0b1220" : "#b9574d", ok ? 7 : 10);
       if (ok) { txt(x, "Llega el", 60, 416, 900, 74, "#0b1220", 460, "left"); txt(x, "martes 5", 60, 520, 900, 100, "#0b1220", 380, "left"); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w - 100, 512, 50, 0, 7); x.fill(); tilde(x, w - 100, 516, 58, "#5ce611");
-        txt(x, "Para Reyes, compralo", w / 2, 664, 800, 48, "#0b1220", w - 60); txt(x, "hasta hoy, 18:00", w / 2, 726, 900, 56, "#0b1220", w - 60); boton(x, w, 784, 118, "Pagar $ 1.890 + envío", u >= 1, 48); txt(x, "Fecha estimada con los días", w / 2, 948, 600, 34, "#4a5262", w - 40); txt(x, "de reparto de la tienda", w / 2, 990, 600, 34, "#4a5262", w - 40); }
+        txt(x, "Para Reyes, compralo", w / 2, 664, 800, 48, "#0b1220", w - 60); txt(x, "hasta hoy, 20:00", w / 2, 726, 900, 56, "#0b1220", w - 60); boton(x, w, 784, 118, "Pagar $ 1.890 + envío", u >= 1, 48); txt(x, "Fecha estimada con los días", w / 2, 948, 600, 34, "#4a5262", w - 40); txt(x, "de reparto de la tienda", w / 2, 990, 600, 34, "#4a5262", w - 40); }
       else { txt(x, "Llega el jueves 7", w / 2, 408, 900, 60, "#0b1220", w - 90); txt(x, "No llega", w / 2, 510, 900, 104, "#b9574d", w - 90); txt(x, "para Reyes", w / 2, 620, 900, 88, "#b9574d", w - 90); boton(x, w, 734, 130, "Retirar en el local", u >= 1, 54); }
     }
   } else if (modo === "pagado") {
@@ -114,10 +114,21 @@ if (modo === "audio") { // P1: un chat genérico, grabando un audio
   }
   pantM.needsUpdate = true;
 }
+// (r1) el agarre del celular: la mano queda detrás; por un borde asoma el pulgar apoyado en el marco y por el otro tres yemas
+function crearAgarre(cel, piel) {
+  const g = new THREE.Group(), m = mat(piel, 0.55), W = (0.08 * CEL_K) / 2; cel.add(g);
+  const th = tuboVar([[W + 0.004, -0.085, -0.03], [W + 0.014, -0.062, -0.004], [W + 0.006, -0.038, 0.013], [W - 0.007, -0.018, 0.017]], [0.02, 0.019, 0.017, 0.014], piel, { nu: 24, nv: 14, rough: 0.55 }); g.add(th);
+  for (let i = 0; i < 3; i++) { const c = mesh(new THREE.CapsuleGeometry(0.0125, 0.022, 6, 12).rotateX(Math.PI / 2), m, -W - 0.007, -0.075 + i * 0.027, -0.006); g.add(c); }
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return g;
+}
+const AGARRE_M = crearAgarre(celM, PIEL.clara), AGARRE_P = crearAgarre(celP, PIEL.media);
+// los dedos que rodean el marcador
+const DEDOS_MARCA = new THREE.Group(); marcador.add(DEDOS_MARCA);
+for (let i = 0; i < 3; i++) { const t = mesh(new THREE.TorusGeometry(0.026, 0.0125, 10, 22, Math.PI * 1.35), mat(PIEL.media, 0.55), 0, 0.116 + i * 0.023, 0); t.rotation.set(Math.PI / 2, 0, 0); DEDOS_MARCA.add(t); }
 // el pulso verde de cada toque (en px de la pantalla), pegado al celular
 const PULSO = new THREE.Group(); celM.add(PULSO);
 { const a = new THREE.Mesh(new THREE.RingGeometry(0.72, 1, 40), new THREE.MeshBasicMaterial({ color: C.g, transparent: true, depthWrite: false, toneMapped: false })), b = new THREE.Mesh(new THREE.RingGeometry(0.98, 1.1, 40), new THREE.MeshBasicMaterial({ color: C.navy, transparent: true, depthWrite: false })); PULSO.add(b, a); }
-function ponerPulso(t, toques) { PULSO.visible = false; for (const [t0, X, Y] of toques) { const u = sg(t, t0 - 0.16, t0 + 0.02); if (u > 0 && u < 1) { PULSO.visible = true; PULSO.position.set((X / 600 - 0.5) * (0.08 * CEL_K - 0.004), (0.5 - Y / 1110) * (CEL_H - 0.006), 0.0085); PULSO.scale.setScalar(lerp(0.005, 0.0105, eo(u))); PULSO.children.forEach((m) => (m.material.opacity = u < 0.6 ? 1 : (1 - u) / 0.4)); } } }
+function ponerPulso(t, toques) { PULSO.visible = false; for (const [t0, X, Y] of toques) { const u = sg(t, t0 - 0.16, t0 + 0.02); if (u > 0 && u < 1) { PULSO.visible = true; PULSO.position.set((X / 600 - 0.5) * (0.08 * CEL_K - 0.004), (0.5 - Y / 1110) * (CEL_H - 0.006), 0.0085); PULSO.scale.setScalar(lerp(0.004, 0.0074, eo(u))); PULSO.children.forEach((m) => (m.material.opacity = u < 0.6 ? 1 : (1 - u) / 0.4)); } } }
 // ---- el celular de Paola: tres consultas iguales, sin contestar ----
 {
   const w = 600, h = 1110, { x } = pantP.userData; x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 130); txt(x, "Consultas", 34, 70, 900, 66, "#efeee5", 500, "left");

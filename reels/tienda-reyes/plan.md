@@ -63,7 +63,7 @@ en el almanaque → "Ese no se corre." → el camello dice que no; después la f
 
 ## Interfaz (Lexend, números en mono; tienda y chat genéricos)
 1. **Ficha:** foto del monopatín · "Monopatín" · "$ 1.890" · "¿A qué departamento?" [Elegí ▾].
-2. **Rivera:** "Llega el martes 5 ✓" (≥ 90 px, verde) · "Para Reyes, compralo hasta hoy, 18:00" · [Pagar $ 1.890 + envío]. Abajo, chico: "Fecha
+2. **Rivera:** "Llega el martes 5 ✓" (≥ 90 px, verde) · "Para Reyes, compralo hasta hoy, 20:00" · [Pagar $ 1.890 + envío]. Abajo, chico: "Fecha
    estimada con los días de reparto de la tienda".
 3. **Pagado ✓** · "Compra 1 de 19" y enseguida la lista de los 19 con su día y su tilde; arriba, "18 llegan antes de Reyes ✓".
 4. **Artigas:** "Llega el jueves 7" · "No llega para Reyes" (rojo apagado, ≥ 80 px) · [Retirar en el local] → "Listo para retirar ✓".

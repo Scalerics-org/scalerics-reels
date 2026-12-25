@@ -2,7 +2,7 @@
 [parte 1 · el problema · miércoles 30 de diciembre de 2026]
 [0-6,6 · P1 · cuadro 0: "TIENDAS ONLINE" gigante arriba · noche estrellada sobre una duna: Melchor en primer plano, corona, barba blanca y la cara iluminada por el celular, grabando un audio; atrás Gaspar y Baltasar esperando, y la cabeza de un camello que mastica por encima del hombro · chip "Oriente, 18:00."]
 MELCHOR: Buenas. ¿Llega para Reyes?
-[corte · chip "Casa Pao, 12:00." · el local, Paola anota en un cuaderno y contesta sin levantar la vista, por reflejo]
+[corte · chip "Miércoles 30, 12:00." · el local, Paola anota en un cuaderno y contesta sin levantar la vista, por reflejo]
 PAOLA: ¿A qué departamento?
 [la duna · Melchor mira a Gaspar, mira a Baltasar; Baltasar le asiente]
 MELCHOR: A los diecinueve.
@@ -12,7 +12,7 @@ PAOLA: Te averiguo.
 MICA: Pao, ¿llega a Salto?
 [el MISMO audio, el mismo gesto]
 PAOLA: Te averiguo.
-[montaje mudo: el cuaderno con los 19 departamentos y cuentas tachadas · contador "Sin contestar" 1 → 41 · la duna: el celular dice "Casa Pao · escribiendo…", los tres lo miran, el camello se durmió · rótulo rojo apagado "41 preguntaron · 12 no esperaron" / "$ 22.680"]
+[montaje mudo: el cuaderno con los 19 departamentos y cuentas tachadas · contador "Sin contestar" 1 → 41 · la duna: el celular dice "Casa Pao · escribiendo…", los tres lo miran, el camello se durmió · rótulo rojo apagado "12 no esperaron" / "$ 22.680" / "que no vendiste"]
 [12,0-16,6 · P3 · chip "Jueves 31, 12:00." · Paola despeinada, orgullosa, con el cuaderno en alto]
 PAOLA: ¡Averigüé! A Rivera llega el siete.
 [inserto del cuaderno: "Rivera" · "ayer: llegaba el 5" · "hoy: llega el 7"]
@@ -26,9 +26,9 @@ BALTASAR: Ese no se corre.
 NARRADOR: Una tienda online más tarde.
 [cartel · 21,8-24,1 · time card verde "Una tienda online" / "más tarde…" · toma reusada de reels/tienda-paysandu/assets/voice/narrador.wav]
 [parte 2 · la solución · el mismo miércoles 30]
-[24,1-34,6 · Q1 · el encuadre exacto del cuadro 0, chip "Oriente, 18:00." · el MISMO audio de P1, pero ahora Melchor le habla a la página]
+[24,1-34,6 · Q1 · el encuadre exacto del cuadro 0, chip "Otra vez miércoles 30." en el mismo lugar · el MISMO audio de P1, pero ahora Melchor le habla a la página]
 MELCHOR: Buenas. ¿Llega para Reyes?
-[celular a pantalla llena: "Monopatín · $ 1.890" · "¿A qué departamento?" → toca "Rivera" → "Llega el martes 5 ✓" · "Para Reyes, compralo hasta hoy, 18:00"]
+[celular a pantalla llena: "Monopatín · $ 1.890" · "¿A qué departamento?" → toca "Rivera" → "Llega el martes 5 ✓" · "Para Reyes, compralo hasta hoy, 20:00"]
 MELCHOR: Rivera, el martes. ¡Llega!
 [→ "Pagado ✓" · la lista de los 19 se llena de tildes: "18 llegan antes de Reyes ✓" · queda uno: toca "Artigas" → "Llega el jueves 7" / "No llega para Reyes" → botón "Retirar en el local"]
 MELCHOR: Artigas no llega.
