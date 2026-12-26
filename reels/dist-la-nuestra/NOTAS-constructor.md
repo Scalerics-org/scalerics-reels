@@ -53,3 +53,20 @@ Voz-resto: mediana 26,6 LU; mínimo 4,5 en un solo tramo (10,5 s, la cola de "pr
 - En las partidas, la burbuja del que llama sigue a la vista mientras contesta Rubén.
 - P5 y Q5: el celular está parado mirando a cámara, no a ellos. · Cierre de 3,4 s.
 - En la portada el sello pisa la cabecera del papel, y el título, el borde de abajo de las carpetas.
+
+## Corrección r1 (las tres revisiones + decisiones del coordinador). Los tiempos, voces, encuadres y portada de arriba son los de la primera entrega; mandan estos
+**51,97 s** · parte 1 0-23,85 · cartel 23,85-25,96 · parte 2 25,96-49,35 · cierre 2,62 · **parte 2 + cierre 26,0 s = 50 %**.
+P1s 2,16 · P1b 4,61 · P2 5,36 · P2s 6,67 · P2b 9,59 · P2c 10,47 (1,40 s) · P3 11,87 · P3m 16,17 · P3r 16,69 · P3n 17,91 · P4 19,27 (plata 19,39 y 20,39, hasta 21,94) · P5 21,94 · Q1 25,96 · Q1c 26,52 · Q1b 30,78 · Q2 32,51 · Q2n 33,58 · Q2c 34,54 · Q3 36,14 · Q3r 38,79 · Q3n 40,01 · Q4 41,68 · Q5 44,07 · Q5s 46,00 · C 49,35.
+- **Partidas:** Nico y Nati atienden con la mano de afuera; el brazo no cruza la carpeta. Los celulares van de canto contra la oreja. La burbuja del que llama se va cuando contesta Rubén.
+- **Nati:** el "ceño" lo hacía el delineado, que bajaba hacia la nariz: `delineadoCorto` en assets/personajes.js (de esta carpeta). Y en 08 `ponerP` no la deja fruncir: contenta, cejas altas y apenas arqueadas.
+- **Atril:** siempre muestra el precio anterior tachado ("$ 540" sobre "$ 510" desde el cuadro 0). La plata: "40 bidones a $ 420 / Lista $ 540: − $ 4.800". "Nos cuesta $ 470" entra con el corte.
+- **Apretón** (`APRETON`, en 04): una mano toma la otra. **P3 y Q3:** Rubén más bajo, los dos más separados y atrás; el pedido en el hueco del centro.
+- **P5 y Q5:** el celular, apaisado y entero, apoyado en el escritorio; el mate queda en la mesa. **Q5s:** "$ 540" entero al lado de Graciela. En Q4 y Q5s Rubén está solo.
+- **Franjas de abajo:** no se acercó la cámara (las dos caras ya llenan el ancho): el mostrador y el escritorio llegan hasta el borde, con una bandeja de empanadas y los papeles. Igual en todos los planos que repiten encuadre.
+- **Pantallas:** "Celular de Nati" · "Avisado por WhatsApp" más grande · toque en "Mandar pedido" · "Clientes con dos vendedores", "20" tachado y "0", en la pausa de la voz.
+- **Cierre:** cámara más abierta, sin acercamiento, los tres enteros.
+- **Voces:** r9 "¿Qué otra?" es la 09-d, nueva (el STT oye "qué otra"; tres tomas, 7 s de STT, van 110), con la pausa interna a 0,08 s y tempo 1,08 · r21 cortada en "funciona", a 1,08 · r17 a 1,0 · para compensar, n7 1,22, a8 1,21, r11 1,18, cartel 1,16.
+- **Mezcla:** golpe con medios en los dos rótulos de plata, el segundo en la pausa; aire con pasaaltos de 150 Hz; el fibrón de $ 450, más tarde y más bajo. Voz-resto mínimo 6,1 LU, mediana 27,5. Sin voz, máximo -31,0.
+- **Portada:** `bash partes/portada.sh`. "Perdimos a Graciela." / "¿Quién fue?", en un renglón; Nati con pena.
+- **Pasada:** cada 0,5 s y un cuadro a cada lado de cada corte, y el mp4 cada 0,25 s. Después se cambiaron solo las cejas de Nati y la altura del apretón.
+- **No hecho:** en el plano de los dos, las manos tapan una punta de la carpeta (el pie de "RUBÉN") · Nico queda en el borde del cuadro en P3r, P4 y P5 (en el cierre no) · el rótulo de $ 4.800 deja ver solo medio mate · el rótulo "Te avisa antes…" sigue dentro del celular · el quinto de abajo del celular, más chico pero vacío · Q1b: Nati ya no se va, hace el gesto.

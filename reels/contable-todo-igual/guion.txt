@@ -1,0 +1,47 @@
+[sin narrador Orus salvo la toma del cartel: el chiste va en burbujas, en el sobre que Lucas nunca llega a entregar y en el recibo que sobra; la solución va en la interfaz recreada (la lista con la gente de cada empresa, el panel "Novedades de noviembre") · ACTUALIZADO en la r2 con lo que quedó (los tiempos entre corchetes de cada plano son los estimados del plan; los reales, en NOTAS-constructor.md): 52,9 s. Estimado original: 49,9 s · parte 1 0-22,0 · cartel 22,0-24,2 · parte 2 24,2-46,9 · cierre 46,9-49,9 · parte 2 + cierre 25,7 s = 51,5 %]
+[parte 1 · el problema · "Estudio Adriana" y "Panadería Marcelo"]
+[0-4,0 · P1 · cuadro 0: "ESTUDIOS CONTABLES" gigante arriba (hasta 1,5 s) y el chip "Lunes 30 de noviembre." · Adriana en su escritorio, el celular en altavoz en la mano, ya hablando; Lucas atrás, con un sobre abierto esperando]
+ADRIANA: Marcelo, ¿alguna novedad para los sueldos?
+[corte a la panadería: Marcelo saca una bandeja del horno, el celular apoyado en el mostrador, contento y apurado · atrás, un perchero con delantales con nombre: BRIAN en uso, y el de RODRIGO colgado, con polvo; nadie lo comenta]
+MARCELO: Todo igual.
+[4,0-7,8 · P2 · chip "Martes 1 de diciembre, 11:00." · el estudio · Lucas ya en la puerta, campera puesta, con el sobre "SUELDOS · FINAL" · vibra el celular de Adriana y Lucas frena con la mano en el picaporte]
+MARCELO (audio de WhatsApp): Adri, una pavada: Nadia faltó una semana.
+[Adriana estira la mano sin mirar; Lucas vuelve y le da el sobre]
+[7,8-11,0 · P3 · el MISMO encuadre · chip "16:00." · Lucas en la puerta otra vez, el sobre dice "FINAL 2" · vibra el celular · Lucas ya está dando la vuelta antes de que termine el audio]
+MARCELO (audio de WhatsApp): Ah, y Brian hizo horas extra.
+[11,0-13,1 · P4 · sin voz · primer plano del escritorio: los sobres "FINAL" y "FINAL 2" tachados, encima "FINAL FINAL" · rótulo rojo apagado (2,7 s; el segundo entra a los 0,4): "Corregir y reimprimir, 2 veces: 3 horas = $ 4.500" / "Marcelo paga por mes: $ 4.500"]
+[13,1-22,0 · P5 · remate · chip "Miércoles 2 de diciembre." · la panadería · Adriana trajo los recibos ella misma; Marcelo reparte, le da el último a Brian… y le queda uno en la mano]
+MARCELO: Adri, me sobra uno.
+[Adriana lo mira y lee el nombre]
+ADRIANA: ¿Rodrigo?
+MARCELO: Se fue en setiembre.
+[pausa de 0,4 s · atrás, el delantal de RODRIGO]
+ADRIANA: ¡Me dijiste «todo igual»!
+[pausa de 0,7 s, la música se corta seca · Marcelo lo piensa de verdad]
+[remate del remate · Marcelo abre el cajón y saca otro recibo de Rodrigo, "Octubre"; los pone uno al lado del otro: iguales]
+MARCELO: Y sí. El mes pasado también me sobró.
+[Adriana a cámara (0,7 s) · stinger]
+NARRADOR: Una lista de novedades más tarde.
+[cartel · 22,0-24,2 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una lista" / "de novedades" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · el mismo mes, unos días antes de liquidar]
+[24,2-33,0 · Q1 · chip "Jueves 26 de noviembre." · la panadería, el MISMO encuadre de P1 · vibra el celular en el mostrador: "Estudio Adriana · Marcelo, antes de los sueldos: ¿cómo estuvo tu gente en noviembre?" · botón [Abrir la lista]]
+[Marcelo contesta en voz alta, sin mirar · el mismo audio de P1]
+MARCELO: Todo igual.
+[mira la pantalla: el primer nombre es Nadia · pausa de 0,5 s · el dedo en el aire]
+MARCELO: Ah, no.
+[el celular a pantalla llena (4,6 s) · "Panadería Marcelo · Noviembre" · seis filas, cada una con cuatro botones: "Sin novedades", "Faltó / licencia", "Horas extra", "Ya no trabaja"; abajo, el botón gris "Confirmar · faltan 6" que baja con cada toque · "Nadia" → "Faltó · 6 días" · "Brian" → "Horas extra · 8" · "Rodrigo" → "Ya no trabaja · desde setiembre" · "Elena", "Tito" y "Luján" → "Sin novedades" · abajo, "+ Entró alguien" · el botón se pone verde: "Confirmar" → "Enviado al estudio ✓" / "Podés cambiarlo hasta el lunes 30"]
+[33,0-36,6 · Q2 · el monitor de Adriana, push-in al panel "Novedades de noviembre": "Panadería Marcelo · 3 novedades ✓" · "Ferretería Fernández · Sin novedades ✓" · "Súper Héctor · Recordatorio enviado" → "Sin novedades ✓" · "Taller Rolo · Recordatorio enviado" · contador "Confirmaron 23 → 24 de 25" · rótulo verde "Al que no contestó, le vuelve a escribir solo"]
+ADRIANA: Lucas, la baja de Rodrigo.
+LUCAS: Voy.
+[36,6-40,8 · Q3 · chip "Martes 1 de diciembre, 11:00." · el MISMO encuadre de P2 · Lucas en la puerta, el sobre dice solo "SUELDOS" · vibra el celular · Lucas cierra los ojos y empieza a volver · el mismo arranque de audio de P2]
+MARCELO (audio de WhatsApp): Adri, una pavada: ¿les guardo bizcochos?
+[Lucas gira en el lugar y sale casi corriendo con el sobre · rótulo verde "Sueldos de Marcelo: hechos 1 vez"]
+[40,8-46,9 · Q4 · remate final · chip "Miércoles 2 de diciembre." · el MISMO encuadre de P5 · Marcelo reparte y muestra las manos vacías]
+MARCELO: No sobró ninguno.
+[campanita de la puerta · entra Rodrigo, tímido]
+RODRIGO: Marce, ¿hay lugar?
+[pausa de 0,7 s, sin música · Marcelo lo mira, mira el delantal colgado, y gira despacio hacia Adriana, con el celular ya en la mano y la lista de Diciembre abierta: Nadia, Brian, Elena, Tito y Luján, sin marcar, "Confirmar · faltan 5"; toca "+ Entró alguien" y aparece la fila "Rodrigo", "faltan 6"]
+MARCELO: Adri. Tengo una novedad.
+[Adriana sonríe, por fin]
+[cierre · 46,9-49,9 · Adriana a cámara, en su escritorio, el panel en verde al lado · tarjeta "Comentá" / "SUELDOS" (en el recuadro verde) / "y te mando cómo funciona para tu estudio" · el último 1,5 s, abajo: "Las novedades de cada empresa, antes de liquidar" / "scalerics.com" en verde]
+ADRIANA: Comentá SUELDOS y te mando cómo funciona para tu estudio.

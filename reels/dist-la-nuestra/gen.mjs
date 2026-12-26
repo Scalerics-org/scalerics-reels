@@ -269,7 +269,7 @@ const pasos = (a, b, techo = -44, cada = 0.3) => { for (let t = a, i = 0; t < b;
 const aire = (a, b, techo = -56) => s("sfx/calle-tramo.wav", a, 0, { loop: true, desde: 6.0, dur: r2(b - a), fi: 0.1, fin: 0.1, techo, lp: 1300, hp: 150, sinHueco: true });
 const lleno = (a, b, desde, techo = -40, o = {}) => s("bgm/pizzicato-lleno.wav", a, 0, { loop: true, desde, dur: r2(b - a), fi: 0.06, fin: 0.04, techo, ...o });
 // el precio cambia: el fibrón tacha y el número nuevo cae
-const precio = (t, malo) => { s("sfx/bsb-fibron.wav", t - 0.12, 0, { techo: -37, dur: 0.34, fin: 0.1, extra: -1.5 }); pop(t + 0.16, -39.5); if (malo) s("sfx/glitch-1.mp3", t + 0.16, 0, { techo: -40, dur: 0.4, fin: 0.15 }); };
+const precio = (t, malo) => { s("sfx/bsb-fibron.wav", t - 0.12, 0, { techo: -37, dur: 0.34, fin: 0.1, extra: -3 }); pop(t + 0.16, -39.5); if (malo) s("sfx/glitch-1.mp3", t + 0.16, 0, { techo: -40, dur: 0.4, fin: 0.15 }); };
 const roti = (a, b) => { s("sfx/chisporroteo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.12, techo: -46 }); };
 const carpeta = (t) => s("sfx/k-book_place_1.wav", t, 0, { techo: -37, pico: -8, extra: 3 });
 // ---- parte 1 ----

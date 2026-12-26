@@ -14,7 +14,7 @@ const PRECIO = { P1: [540, 510], P1s: [540, 510], P1b: [540, 510, 480, T.baja1],
 const FONDO = { rot: 0xe9e6d8, ofi: 0x4a6690 };
 const SUELTOS = [APRETON, celN, celA, celR, celG, CEL_E, mate, CARP_M, CARP_N, CARP_A, PEDIDO];
 // a Nati nunca se le fruncen las cejas: contenta, arqueadas y altas
-const ponerP = (per, pr) => { if (pr) { if (per === nati && pr.cejas.ang < 0.35) pr.cejas = { alto: Math.max(pr.cejas.alto, 0.55), ang: -0.2 };   /* con su ceja fina, -0,2 queda casi plana */ per.raiz.visible = true; per.poner(pr); per.raiz.updateMatrixWorld(true); } return pr; };
+const ponerP = (per, pr) => { if (pr) { if (per === nati && pr.cejas.ang < 0.35) pr.cejas = { alto: Math.max(pr.cejas.alto, 0.7), ang: 0.0 };   /* con su ceja fina, 0 queda apenas arqueada */ per.raiz.visible = true; per.poner(pr); per.raiz.updateMatrixWorld(true); } return pr; };
 function enOficina(t, pa) {
   const pr = ponerP(ruben, poseRuben(t, pa)); SILLA.visible = !!pr; SILLA.position.set(RUB.x, 0, RUB.z - 0.02);
   if (pr) {
@@ -40,7 +40,7 @@ function enRotiseria(t, pa) {
  }
     if (pv.cel > 0.2) { cel.visible = true; cel.scale.setScalar(1.35); cel.position.copy(manoPos(per, 1)).add(V3(0.03, 0.08, 0.05)); cel.lookAt(per.cabeza.localToWorld(V3(0, 0.2, 0.2))); }
     if (pa === "P2c") {   // se dan la mano sobre el mostrador
-      const s = Math.sin((t - T.p2c) * 13) * 0.022 * sg(t, T.p2c + 0.35, T.p2c + 0.5), e = eio(sg(t, T.p2c - 0.05, T.p2c + 0.4)), K = V3(0.0, 1.29 + s, -0.2);
+      const s = Math.sin((t - T.p2c) * 13) * 0.022 * sg(t, T.p2c + 0.35, T.p2c + 0.5), e = eio(sg(t, T.p2c - 0.05, T.p2c + 0.4)), K = V3(0.0, 1.255 + s, -0.14);
       for (const [p, r, sx] of [[per, pv, -1], [graciela, pg, 1]]) { const w = aCuerpo(p, K.clone().add(V3(sx * 0.11, -0.005, 0))); r.manoD = lerpV([-0.24, 0.28, 0.34], w, e); r.codoD = [-0.8, -0.8, 0]; p.poner(r); if (e > 0.93) p.brazos[1].mano.visible = false; }
       if (e > 0.93) { APRETON.visible = true; APRETON.position.copy(K); APRETON.scale.setScalar(1.25); }
     }
