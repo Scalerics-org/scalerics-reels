@@ -5,7 +5,8 @@ horas extra. Al repartirlos, a Marcelo le sobra uno: Rodrigo se fue en setiembre
 la lista con los nombres; va a contestar "Todo igual." y al leer el primero: "Ah, no.".
 
 - **Producto:** automatización de novedades de sueldos. Qué hace y qué no se promete: `fuentes.md`.
-- **Estructura:** parte 1 22,0 s + cartel 2,2 s + parte 2 22,7 s + cierre 3,0 s = 49,9 s. Parte 2 + cierre = 25,7 s (**51,5 %**).
+- **Cómo quedó (r2):** 52,9 s; parte 1 23,5 + cartel 2,2 + parte 2 24,2 + cierre 3,0; parte 2 + cierre 51 %. Sin "Ocho."; P4 dice "Corregir y reimprimir, 2 veces: 3 horas = $ 4.500"; Q2 lleva el chip "Viernes 27 de noviembre."; en Q4 la lista es la de Diciembre y se suma la fila "Rodrigo". Lo de abajo son los tiempos estimados al escribirlo.
+- **Estructura (estimada):** parte 1 22,0 s + cartel 2,2 s + parte 2 22,7 s + cierre 3,0 s = 49,9 s. Parte 2 + cierre = 25,7 s (**51,5 %**).
 - **Si la parte 1 se alarga:** 1) sale el "Ocho." de la 04; 2) P2 corta antes de que Lucas entregue el sobre. **Si se alarga la parte 2:** 1) sale el "Voy." de Lucas (asiente);
   2) el celular baja a 4,2 s. Tope: 52 s. Si la solución queda por debajo del 50 %, se recorta la parte 1, no se estira Q2.
 - **No se tocan:** el delantal de RODRIGO visible en P1; que Lucas dé la vuelta antes del final del segundo audio; la pausa de 0,7 s antes de "Y sí."; los dos recibos lado a lado; el rótulo de plata
@@ -27,7 +28,7 @@ en un cuadro de prueba. **Sacar de honorarios:** noche, lámpara encendida, extr
 | 01-adriana | Adriana | Autonoe | Marcelo, ¿alguna novedad para los sueldos? | P1 | amable, de rutina |
 | 02-marcelo | Marcelo | Enceladus | Todo igual. | P1 y Q1 (mismo audio) | contento, apurado, sin pensarlo |
 | 03-marcelo | Marcelo (audio) | Enceladus | Adri, una pavada: Nadia faltó una semana. | P2 | liviano, le resta importancia; fal-TÓ |
-| 04-marcelo | Marcelo (audio) | Enceladus | Ah, y Brian hizo horas extra. Ocho. | P3 | se acaba de acordar |
+| 04-marcelo | Marcelo (audio) | Enceladus | Ah, y Brian hizo horas extra. | P3 | se acaba de acordar |
 | 05-marcelo | Marcelo | Enceladus | Adri, me sobra uno. | P5 | servicial, como quien devuelve un vuelto |
 | 06-adriana | Adriana | Autonoe | ¿Rodrigo? | P5 | lee el nombre, extrañada |
 | 07-marcelo | Marcelo | Enceladus | Se fue en setiembre. | P5 | natural; "setiembre", sin p |
@@ -56,14 +57,14 @@ Burbujas y chips ≥ 44 px; rótulos ≥ 46 px; interfaz ≥ 44 px, medidos en e
 |---|---|---|
 | **P1** 0-4,0 | Medio de Adriana, celular en altavoz, Lucas atrás (0-2,7). Corte a la panadería: Marcelo con la bandeja, el delantal de RODRIGO atrás | "ESTUDIOS CONTABLES" ≥ 120 px hasta 1,5 s. Chip "Lunes 30 de noviembre." |
 | **P2** 4,0-7,8 | Estudio-puerta. Lucas, mano en el picaporte; vibra; frena; vuelve | Chip "Martes 1 de diciembre, 11:00.". Burbuja de audio con la onda. Sobre "SUELDOS · FINAL" |
-| **P3** 7,8-11,0 | El mismo cuadro. Lucas gira antes de "Ocho." | Chip "16:00.". Sobre "FINAL 2" |
+| **P3** 7,8-11,0 | El mismo cuadro. Lucas gira antes de que termine el audio | Chip "16:00.". Sobre "FINAL 2" |
 | **P4** 11,0-13,1 | Push-in cenital a los sobres tachados. Sin personas | Rótulo rojo apagado; "$ 4.500" ≥ 110 px las dos veces, una debajo de la otra |
 | **P5** 13,1-22,0 | Panadería, Adriana de este lado del mostrador. Marcelo le da un recibo a Brian y queda uno. Inserto del nombre "Rodrigo" (0,6 s). Medio de Adriana en la 08. Medio de Marcelo quieto en la pausa. Cajón, segundo recibo, los dos juntos durante la 09. Adriana a cámara | Chip "Miércoles 2 de diciembre.". Recibos con "Rodrigo" y el mes en grande: "Noviembre" y "Octubre" |
 | **Cartel** 22,0-24,2 | - | Time card verde |
 | **Q1** 24,2-33,0 | Panadería, encuadre de P1b. Vibra el celular (1,3 s de mensaje). "Todo igual.", baja la vista, "Ah, no.". Celular a pantalla llena, sin mano, un pulso verde marca los toques: Nadia 1,1 s · Brian 0,8 · Rodrigo 0,9 · los otros tres 0,7 en ráfaga · confirmar 1,1 | Chip "Jueves 26 de noviembre.". Las pantallas del guion |
 | **Q2** 33,0-36,6 | Adriana y Lucas 0,8 s; push-in al monitor, voces en off | Panel de cuatro filas y contador. Rótulo verde |
 | **Q3** 36,6-40,8 | Estudio-puerta. Lucas empieza a volver en "pavada", se frena en "bizcochos", sale | Chip "Martes 1 de diciembre, 11:00.". Sobre "SUELDOS". Rótulo verde al salir |
-| **Q4** 40,8-46,9 | Panadería, encuadre de P5. Manos vacías. Rodrigo en la puerta. Marcelo: Rodrigo, delantal, Adriana. Inserto del celular (0,7 s): "+ Entró alguien" | Chip "Miércoles 2 de diciembre." |
+| **Q4** 40,8-46,9 | Panadería, encuadre de P5. Manos vacías. Rodrigo en la puerta. Marcelo: Rodrigo, delantal, Adriana. Inserto del celular (0,7 s), lista de Diciembre: "+ Entró alguien" → fila "Rodrigo" | Chip "Miércoles 2 de diciembre." |
 | **Cierre** 46,9-49,9 | Adriana a cámara en el estudio; push-in suave | Tarjeta "Comentá" / "SUELDOS" |
 
 **Prueba sin sonido:** "¿Alguna novedad?" / "Todo igual." → el sobre FINAL vuelve → FINAL 2 vuelve → $ 4.500 = $ 4.500 → sobra un recibo → dos recibos iguales → la lista con nombres → el sobre sale →
@@ -71,7 +72,7 @@ manos vacías → "Tengo una novedad.".
 
 ## Interfaz: que cierre entre pantallas
 - La lista y el panel dicen "Noviembre". Orden fijo: Nadia, Brian, Rodrigo, Elena, Tito, Luján. Tres con novedad, tres sin: "3 novedades".
-- Cada fila arranca con cuatro opciones cortas ("Sin novedades", "Faltó", "Horas extra", "Ya no trabaja") y al tocar queda solo la elegida. Si no entran a 44 px, se despliegan solo en la fila activa.
+- Cada fila arranca con cuatro opciones cortas ("Sin novedades", "Faltó / licencia", "Horas extra", "Ya no trabaja") y al tocar queda solo la elegida. Si no entran a 44 px, se despliegan solo en la fila activa.
 - El botón cuenta "faltan 6, 5, 4, 3, 2, 1" y se pone verde recién en cero. **No existe un botón "Todo igual".**
 - Panel: Confirmaron 23 → 24 de 25, cuando contesta Súper Héctor. Taller Rolo queda pendiente a la vista.
 - Sin cédulas, sueldos ni motivos.

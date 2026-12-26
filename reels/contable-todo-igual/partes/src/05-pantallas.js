@@ -31,7 +31,7 @@ function dibujarMensaje(p) {
   x.fillStyle = "#ffffff"; x.strokeStyle = "#16243d"; x.lineWidth = 7; x.beginPath(); x.roundRect(110, 510, 850, 890, [12, 56, 56, 56]); x.fill(); x.stroke();
   txt(x, "Marcelo, antes de", 164, 606, 800, 82); txt(x, "los sueldos:", 164, 706, 800, 82); txt(x, "¿cómo estuvo", 164, 846, 900, 96); txt(x, "tu gente en", 164, 962, 900, 96); txt(x, "noviembre?", 164, 1078, 900, 96);
   x.fillStyle = "#5ce611"; rr(x, 150, 1176, 770, 176, 60); x.strokeStyle = "#0b1220"; x.lineWidth = 9; x.beginPath(); x.roundRect(150, 1176, 770, 176, 60); x.stroke(); txt(x, "Abrir la lista", 535, 1268, 900, 96, "#0b1220", "center");
-  pulsoV(x, 535, 1350, p, 1.6);
+  pulsoV(x, 884, 1300, p, 0.8);
   x.fillStyle = "#ffffff"; x.strokeStyle = "#b4b2a3"; x.lineWidth = 6; x.beginPath(); x.roundRect(110, 1600, 700, 120, 60); x.fill(); x.stroke(); txt(x, "Mensaje", 164, 1662, 700, 56, "#8a93a3"); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(896, 1660, 60, 0, 7); x.fill(); x.fillStyle = "#0b1220"; x.beginPath(); x.moveTo(872, 1630); x.lineTo(930, 1660); x.lineTo(872, 1690); x.closePath(); x.fill();
   celT.needsUpdate = true;
 }
@@ -40,23 +40,25 @@ const GENTE = [["Nadia", 1, "Faltó", "6 días"], ["Brian", 2, "Horas extra", "8
 const OPC = ["Sin novedades", "Faltó / licencia", "Horas extra", "Ya no trabaja"];
 const AF = 128, AA = 316, GAPF = 10, YL = 356;   // alto de fila cerrada, abierta, separación, arranque
 // n: cuántas ya están; ab: 0..1 cuánto se abrió la fila n; pt: el toque en la opción de la fila n; pc: el toque en Confirmar; pe: en "+ Entró alguien"
-function dibujarLista(n, ab, pt, pc = -1, pe = -1, dic = false) {
+function dibujarLista(n, ab, pt, pc = -1, pe = -1, dic = 0) {
   const k = `l|${n}|${Math.round(ab * 14)}|${pt}|${pc}|${pe}|${dic}`; if (yaDib(celT, k)) return; const { x } = celT.userData; marco(x); cabCel(x, 216);
   txt(x, "Panadería Marcelo", 124, 232, 900, 78, "#efeee5"); txt(x, dic ? "Diciembre" : "Noviembre", 124, 304, 800, 56, "#5ce611"); txt(x, "Tu gente", 956, 304, 700, 50, "#b9c3d3", "right");
-  let y = YL;
-  (dic ? GENTE.filter(([g]) => g !== "Rodrigo") : GENTE).forEach(([nom, op, est, det], i) => {
-    const hecho = i < n, act = !dic && i === n, h = act ? lerp(AF, AA, ab) : AF, nov = op > 0;
-    x.fillStyle = hecho ? (nov ? "#fff3cf" : "#e3f7d4") : "#ffffff"; x.strokeStyle = act ? "#5ce611" : hecho ? (nov ? "#c99a2e" : "#3fa60a") : "#c9c6b8"; x.lineWidth = act ? 12 : 6; x.beginPath(); x.roundRect(104, y, 872, h, 34); x.fill(); x.stroke();
-    x.fillStyle = act ? "#5ce611" : "#16243d"; x.beginPath(); x.arc(174, y + 64, 42, 0, 7); x.fill(); txt(x, nom[0], 174, y + 68, 900, 54, act ? "#0b1220" : "#efeee5", "center");
+  let y = YL, toque = null;
+  // dic: 1 = diciembre, cinco sin marcar · 2 = ya se sumó la fila de Rodrigo
+  (dic ? [...GENTE.filter(([g]) => g !== "Rodrigo"), ...(dic === 2 ? [["Rodrigo", 0, "", ""]] : [])] : GENTE).forEach(([nom, op, est, det], i) => {
+    const hecho = i < n, act = !dic && i === n, nuevo = dic === 2 && i === 5, h = act ? lerp(AF, AA, ab) : AF, nov = op > 0;
+    x.fillStyle = hecho ? (nov ? "#fff3cf" : "#e3f7d4") : "#ffffff"; x.strokeStyle = act || nuevo ? "#5ce611" : hecho ? (nov ? "#c99a2e" : "#3fa60a") : "#c9c6b8"; x.lineWidth = act || nuevo ? 12 : 6; x.beginPath(); x.roundRect(104, y, 872, h, 34); x.fill(); x.stroke();
+    x.fillStyle = act || nuevo ? "#5ce611" : "#16243d"; x.beginPath(); x.arc(174, y + 64, 42, 0, 7); x.fill(); txt(x, nom[0], 174, y + 68, 900, 54, act || nuevo ? "#0b1220" : "#efeee5", "center");
     txt(x, nom, 238, y + 68, 900, act ? 80 : 68);
     if (hecho) { if (det) { txt(x, est, 946, y + 42, 900, 52, "#0b1220", "right"); txt(x, det, 946, y + 94, 700, 46, "#5b4310", "right"); } else { txt(x, est, 868, y + 68, 800, 50, "#1f5a06", "right"); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(920, y + 64, 30, 0, 7); x.fill(); tilde(x, 921, y + 66, 32, "#0b1220", 9); } }
-    if (act && ab > 0.2) { x.save(); x.beginPath(); x.rect(104, y, 872, h - 8); x.clip(); x.globalAlpha = sg(ab, 0.2, 0.6); OPC.forEach((o, j) => { const X = 128 + (j % 2) * 414, Y = y + 122 + Math.floor(j / 2) * 92, on = pt >= 0 && j === op; x.fillStyle = on ? "#5ce611" : "#efeee5"; rr(x, X, Y, 402, 82, 26); x.strokeStyle = "#16243d"; x.lineWidth = 5; x.beginPath(); x.roundRect(X, Y, 402, 82, 26); x.stroke(); txt(x, o, X + 201, Y + 43, 800, ajustar(x, o, 800, 48, 366), "#0b1220", "center"); if (on) pulsoV(x, X + 201, Y + 84, pt, 1.05); }); x.restore(); }
+    if (act && ab > 0.2) { x.save(); x.beginPath(); x.rect(104, y, 872, h - 8); x.clip(); x.globalAlpha = sg(ab, 0.2, 0.6); OPC.forEach((o, j) => { const X = 128 + (j % 2) * 414, Y = y + 122 + Math.floor(j / 2) * 92, on = pt >= 0 && j === op; x.fillStyle = on ? "#5ce611" : "#efeee5"; rr(x, X, Y, 402, 82, 26); x.strokeStyle = "#16243d"; x.lineWidth = 5; x.beginPath(); x.roundRect(X, Y, 402, 82, 26); x.stroke(); txt(x, o, X + 201, Y + 43, 800, ajustar(x, o, 800, 48, 366), "#0b1220", "center"); if (on) toque = [X + 396, Y + 84]; }); x.restore(); }
     y += h + GAPF;
   });
-  y += 6; x.setLineDash([18, 14]); x.strokeStyle = pe >= 0 ? "#0b1220" : "#16243d"; x.lineWidth = 6; x.fillStyle = pe >= 0 ? "#5ce611" : "rgba(255,255,255,0)"; x.beginPath(); x.roundRect(104, y, 872, 104, 34); x.fill(); x.stroke(); x.setLineDash([]); txt(x, "+ Entró alguien", 540, y + 55, 900, 62, "#16243d", "center"); if (pe >= 0) pulsoV(x, 540, y + 106, pe, 1.3);
-  const f = (dic ? 5 : 6) - n, on = f === 0, yb = 1486; x.fillStyle = on ? "#5ce611" : "#c9c6b8"; rr(x, 104, yb, 872, 152, 60); if (on) { x.strokeStyle = "#0b1220"; x.lineWidth = 9; x.beginPath(); x.roundRect(104, yb, 872, 152, 60); x.stroke(); }
-  txt(x, on ? "Confirmar" : `Confirmar · faltan ${f}`.replace("faltan 1", "falta 1"), 540, yb + 80, 900, on ? 92 : 66, on ? "#0b1220" : "#5a5f6b", "center"); pulsoV(x, 540, yb + 150, pc, 1.5);
+  y += 6; x.setLineDash([18, 14]); x.strokeStyle = pe >= 0 ? "#0b1220" : "#16243d"; x.lineWidth = 6; x.fillStyle = pe >= 0 ? "#5ce611" : "rgba(255,255,255,0)"; x.beginPath(); x.roundRect(104, y, 872, 104, 34); x.fill(); x.stroke(); x.setLineDash([]); txt(x, "+ Entró alguien", 540, y + 55, 900, 62, "#16243d", "center"); if (pe >= 0) pulsoV(x, 872, y + 56, pe, 1.1);
+  const f = (dic === 1 ? 5 : 6) - n, on = f === 0, yb = 1486; x.fillStyle = on ? "#5ce611" : "#c9c6b8"; rr(x, 104, yb, 872, 152, 60); if (on) { x.strokeStyle = "#0b1220"; x.lineWidth = 9; x.beginPath(); x.roundRect(104, yb, 872, 152, 60); x.stroke(); }
+  txt(x, on ? "Confirmar" : `Confirmar · faltan ${f}`.replace("faltan 1", "falta 1"), 540, yb + 80, 900, on ? 92 : 66, on ? "#0b1220" : "#5a5f6b", "center"); pulsoV(x, 878, yb + 78, pc, 1.3);
   x.fillStyle = "#b4b2a3"; rr(x, 400, 1744, 280, 14, 7);
+  if (toque) pulsoV(x, toque[0], toque[1], pt, 0.62);   // (r2) entero, encima de las filas y al costado del texto
   celT.needsUpdate = true;
 }
 // 3 · confirmado
@@ -80,7 +82,7 @@ function dibujarPantM(modo) {   // llamada · reposo · mensaje · lista (noviem
   if (modo === "reposo") { x.fillStyle = "#16243d"; x.fillRect(0, 0, CW, CH); txt(x, "9:12", CW / 2, 420, 900, 230, "#efeee5", "center"); }
   else if (modo === "llamada") { x.fillStyle = "#16243d"; x.fillRect(0, 0, CW, CH); sello(x, CW / 2, 400, 190); x.strokeStyle = "#5ce611"; x.lineWidth = 14; x.beginPath(); x.arc(CW / 2, 400, 190, 0, 7); x.stroke(); txt(x, "Adriana", CW / 2, 740, 900, 140, "#efeee5", "center"); txt(x, "en altavoz", CW / 2, 880, 800, 96, "#5ce611", "center"); x.fillStyle = "#c7655b"; x.beginPath(); x.arc(CW / 2, 1090, 96, 0, 7); x.fill(); }
   else if (modo === "mensaje") { sello(x, 110, 110, 70); x.fillStyle = "#ffffff"; rr(x, 50, 280, CW - 100, 560, 60); x.fillStyle = "#16243d"; for (let i = 0; i < 4; i++) rr(x, 100, 350 + i * 100, 540 - (i % 2) * 120, 50, 20); x.fillStyle = "#5ce611"; rr(x, 90, 700 + 180, CW - 180, 180, 70); }
-  else { const dic = modo === "lista12"; txt(x, dic ? "Diciembre" : "Noviembre", 50, 110, 900, 100, "#5ce611"); for (let i = 0; i < (dic ? 5 : 6); i++) { x.fillStyle = "#ffffff"; rr(x, 40, 250 + i * 128, CW - 80, 112, 30); x.fillStyle = "#16243d"; x.beginPath(); x.arc(104, 306 + i * 128, 38, 0, 7); x.fill(); rr(x, 170, 284 + i * 128, 260, 44, 16); } x.fillStyle = dic ? "#c9c6b8" : "#5ce611"; rr(x, 40, 1050, CW - 80, 170, 60); }
+  else { const dic = modo.startsWith("lista12"), fil = modo === "lista12" ? 5 : 6; txt(x, dic ? "Diciembre" : "Noviembre", 50, 110, 900, 100, "#5ce611"); for (let i = 0; i < fil; i++) { x.fillStyle = "#ffffff"; rr(x, 40, 250 + i * 128, CW - 80, 112, 30); x.fillStyle = "#16243d"; x.beginPath(); x.arc(104, 306 + i * 128, 38, 0, 7); x.fill(); rr(x, 170, 284 + i * 128, 260, 44, 16); } x.fillStyle = dic ? "#c9c6b8" : "#5ce611"; rr(x, 40, 1050, CW - 80, 170, 60); }
   pantMar.needsUpdate = true;
 }
 // ---- el panel "Novedades de noviembre" (monitor de Adriana). u: cuánto entró la respuesta de Súper Héctor ----

@@ -125,7 +125,7 @@ const PC = { x0: -0.08, x1: 0.92, z: 3.35 };
   const casas = mat(0xd9d2bd, 0.9), casas2 = mat(0xc7bda3, 0.9); [[-1.9, 2.6, casas], [0.2, 2.1, casas2], [2.4, 2.9, casas]].forEach(([x, h, mm], i) => { FRENTE.add(cajaS(2.05, h, 0.2, mm, x, h / 2, PC.z + 2.9)); FRENTE.add(cajaS(0.7, 0.9, 0.05, M.navy2, x + (i - 1) * 0.3, 1.2, PC.z + 2.78)); });
   const ver = mesh(new THREE.PlaneGeometry(9, 3.2), M.hormigon, 0.4, 0.004, PC.z + 1.6); ver.rotation.x = -Math.PI / 2; FRENTE.add(ver);
   const azul = mat(0xf0eee2, 0.9);
-  FRENTE.add(cajaS(2.6, alto, 0.14, azul, PC.x0 - 0.06 - 1.3, alto / 2, PC.z)); FRENTE.add(cajaS(2.6, alto, 0.14, azul, PC.x1 + 0.06 + 1.3, alto / 2, PC.z)); FRENTE.add(cajaS(PC.x1 - PC.x0 + 0.12, alto - 2.2, 0.14, azul, (PC.x0 + PC.x1) / 2, 2.2 + (alto - 2.2) / 2, PC.z));
+  { const s = new THREE.Shape(); [[-2.7, 0], [PC.x0 - 0.06, 0], [PC.x0 - 0.06, 2.2], [PC.x1 + 0.06, 2.2], [PC.x1 + 0.06, 0], [3.6, 0], [3.6, alto], [-2.7, alto]].forEach(([a, b], i) => (i ? s.lineTo(a, b) : s.moveTo(a, b))); s.closePath(); FRENTE.add(mesh(new THREE.ExtrudeGeometry(s, { depth: 0.14, bevelEnabled: false }), azul, 0, 0, PC.z - 0.07)); }   // (r2) una sola pieza: se veían las juntas
   FRENTE.add(caja(2.6, 0.12, 0.03, M.g, PC.x0 - 0.06 - 1.3, 1.2, PC.z - 0.08, 0.004)); FRENTE.add(caja(2.6, 0.12, 0.03, M.g, PC.x1 + 0.06 + 1.3, 1.2, PC.z - 0.08, 0.004));
   for (const x of [PC.x0 - 0.02, PC.x1 + 0.02]) FRENTE.add(caja(0.08, 2.24, 0.2, m, x, 1.12, PC.z, 0.01)); FRENTE.add(caja(PC.x1 - PC.x0 + 0.12, 0.09, 0.2, m, (PC.x0 + PC.x1) / 2, 2.22, PC.z, 0.01));
   hojaCalle = new THREE.Group(); hojaCalle.position.set(PC.x1 - 0.02, 0, PC.z - 0.02); FRENTE.add(hojaCalle);   // bisagra del lado de x1; abre hacia adentro

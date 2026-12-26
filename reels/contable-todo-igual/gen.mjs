@@ -39,7 +39,7 @@ T.p2 = r2(fin("m2") + 0.18); T.vib2 = r2(T.p2 + 0.22); T.m3 = r2(T.p2 + 0.44); T
 // P3 · 16:00: el mismo encuadre, "FINAL 2"; se da vuelta antes de que termine el audio
 T.p3 = r2(fin("m3") + 0.1); T.vib3 = r2(T.p3 + 0.2); T.m4 = r2(T.p3 + 0.38); T.gira3 = r2(T.m4 + 0.62);
 // P4 · los sobres tachados y la plata, sin voz (los dos renglones enteros >= 2,2 s)
-T.p4 = r2(fin("m4") + 0.3); T.rot = r2(T.p4 + 0.06); T.rot2 = r2(T.rot + 0.12);
+T.p4 = r2(fin("m4") + 0.3); T.rot = r2(T.p4 + 0.06); T.rot2 = r2(T.rot + 0.4);
 // P5 · miércoles: reparte (P5a, Brian) · "me sobra uno" · P5i "¿Rodrigo?" · P5m "Se fue en setiembre." · P5x "¡Me dijiste…!" · P5p la pausa y "Y sí…" con los dos recibos · P5f a cámara
 T.p5a = r2(T.rot2 + 2.3); T.da = r2(T.p5a + 0.3);
 T.p5 = r2(T.p5a + 0.86); T.m5 = r2(T.p5 + 0.08);
@@ -63,13 +63,13 @@ T.k1 = r2(T.q1c + 0.42); T.k2 = r2(T.k1 + 0.8); T.k3 = r2(T.k2 + 0.85); T.k4 = r
 T.q2 = r2(T.conf + 1.0); T.a12 = r2(T.q2 + 0.05);
 T.q2p = r2(fin("a12") + 0.05); T.l13 = r2(T.q2p + 0.12); T.hec = r2(T.q2p + 0.95);
 // Q3 · martes 11:00 otra vez: el mismo arranque de audio… "¿les guardo bizcochos?"
-T.q3 = r2(T.q2p + 2.25); T.vib4 = r2(T.q3 + 0.2); T.m14 = r2(T.q3 + 0.38); T.vuelve = r2(T.m14 + 0.32); T.biz = r2(T.m14 + CORTE.m14); T.sale = r2(T.biz + 0.98);
+T.q3 = r2(T.q2p + 2.0); T.vib4 = r2(T.q3 + 0.2); T.m14 = r2(T.q3 + 0.38); T.vuelve = r2(T.m14 + 0.32); T.biz = r2(T.m14 + CORTE.m14); T.sale = r2(T.biz + 0.98);
 // Q4 · "No sobró ninguno." · Q4r Rodrigo en la puerta · Q4p la pausa · Q4i "+ Entró alguien" · Q4n "Adri. Tengo una novedad."
-T.q4 = r2(T.sale + 1.3); T.m15 = r2(T.q4 + 0.12);
+T.q4 = r2(T.sale + 1.2); T.m15 = r2(T.q4 + 0.12);
 T.q4r = r2(fin("m15") + 0.2); T.camp = r2(T.q4r - 0.12); T.r16 = r2(T.q4r + 0.32);
 T.q4p = r2(fin("r16") + 0.05);
 T.q4i = r2(T.q4p + 0.8);
-T.q4n = r2(T.q4i + 0.62); T.m17 = r2(T.q4n + 0.1);
+T.q4n = r2(T.q4i + 0.68); T.m17 = r2(T.q4n + 0.1);
 // C · Adriana a cámara: "Comentá SUELDOS…"
 T.c = r2(fin("m17") + 0.34); T.a18 = r2(T.c - 0.02);
 T.palabra = r2(T.a18 + 0.32);   // la "s" de SUELDOS en la onda (partes/sibil.py): el STT redondeó
@@ -314,7 +314,7 @@ toque(T.conf, -35); ding(T.conf + 0.1, -37);
 calle(T.q2, T.q4, -50); whoosh(T.q2 - 0.04, -46); voz("a12", T.a12, 0.5); whoosh(T.q2p - 0.04, -47); pop(T.q2p + 0.32, -41); voz("l13", T.l13, 2); noti(T.hec, -37); ding(T.hec + 0.1, -37);
 whoosh(T.q3 - 0.04, -46); s("sfx/k-metal-click.wav", T.q3 + 0.06, 0, { techo: -36, extra: 2 }); noti(T.vib4 + 0.2, -36); voz("m14", T.m14, 0.5); pasos(T.sale + 0.3, T.sale + 0.95, -38, 0.17); s("sfx/puerta-abre.wav", T.sale + 0.12, 0, { techo: -37, dur: 0.6, fin: 0.15 }); ding(T.sale + 0.32, -39);
 whoosh(T.q4 - 0.04, -46); panaderia(T.q4, T.q4p, -50); voz("m15", T.m15, 0.5); s("sfx/campanita.wav", T.camp, 0, { techo: -34, extra: 3 }); voz("r16", T.r16, 0.5, { subeAntes: 0.4 });
-aire(T.q4p, T.c, -52); toque(T.q4i + 0.3, -36); voz("m17", T.m17, 0.5);
+aire(T.q4p, T.c, -52); toque(T.q4i + 0.18, -36); pop(T.q4i + 0.3, -42); voz("m17", T.m17, 0.5);
 // C · Adriana a cámara
 lleno(T.c - 0.02, DUR, 8.0, -40, { fi: 0.1, fin: 0.6 });
 whoosh(T.c - 0.08, -44); voz("a18", T.a18, 0.5); pop(T.palabra + 0.02, -40); pop(T.cierre + 0.05, -44);

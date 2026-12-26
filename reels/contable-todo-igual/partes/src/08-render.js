@@ -8,6 +8,7 @@ function orientar(obj, dir, frente) {
 function palma(k, per, i, e, dir, frente) { const P = PALMAS[k], b = per.brazos[i]; b.mano.visible = false; P.visible = true; P.scale.setScalar(e); if (k.endsWith("I")) P.scale.x = -e; P.position.copy(manoPos(per, i)); orientar(P, dir, frente); P.translateY(-0.03 * e); }
 const enPan = (pa) => ["P1b", "P5a", "P5", "P5i", "P5m", "P5x", "P5p", "P5f", "Q1", "Q1t", "Q1a", "Q4", "Q4r", "Q4p", "Q4n"].includes(pa);
 fusionar(OF, [puertaG, MON, SOPORTE, PILA, TABLA, SILLA_A, TECLADO, PAPELES, TAZA]); fusionar(PAN, [FRENTE, PERCHA, BANDEJA_M, CANASTO]); fusionar(FRENTE, [hojaCalle, campanita]); fusionar(PERCHA);
+const TORSO_M = (() => { const br = new Set(); for (const b of marcelo.brazos) for (const o of [b.bola, b.sup1, b.codo, b.ante, b.puno, b.mano]) for (let p = o; p && p !== marcelo.cuerpo; p = p.parent) br.add(p); return marcelo.cuerpo.children.filter((o) => !br.has(o) && o.visible); })();
 function ponerMon(pa) {
   if (pa === "C") { MON.position.set(0.34, MESA_Y, 0.84); MON.rotation.y = -0.42; }
   else { MON.position.set(pa === "Q2" || pa === "Q2p" ? -0.68 : -0.98, MESA_Y, pa === "Q2" ? 1.16 : 0.98); MON.rotation.y = pa === "Q2p" ? 0 : Math.PI - 0.75; }
@@ -41,18 +42,18 @@ function renderAt(tIn) {
   const ponerP = (per, pr) => { if (pr) { per.raiz.visible = true; per.poner(pr); per.raiz.updateMatrixWorld(true); } return pr; };
   if (tipo !== "cel" && tipo !== "panel" && pa !== "P4") {
     const adri = pa === "P5i" ? null : poseAdriana(t, pa), pA = ponerP(adriana, adri), pL = ponerP(lucas, poseLucas(t, pa)), pM = ponerP(marcelo, poseMarcelo(t, pa)), pB = ponerP(brian, poseBrian(t, pa)); ponerP(rodrigo, poseRodrigo(t, pa));
-    marcelo.cabeza.visible = pa !== "P5i";   // (r1) en el inserto asomaba media cara
+    for (const o of TORSO_M) o.visible = pa !== "P5i"; for (const o of marcelo.raiz.children[0].children) if (o !== marcelo.cuerpo) o.visible = pa !== "P5i";   // (r2) en el inserto quedan solo el brazo y la mano
     const cv = camera.position.clone(), haciaC = (per, i) => cv.clone().sub(manoPos(per, i));
     if (pL && pL.x > 2.1) lucas.raiz.visible = false; SILLA_A.visible = est; SILLA_A.position.set(ADR.x, 0, ADR.z - 0.02); if (pA) SILLA_A.rotation.y = pA.giro * 0.6;
     if (pA && pA.palmas) { palma("aI", adriana, 0, 1.15, V3(0.45, 0.85, 0.2), haciaC(adriana, 0)); palma("aD", adriana, 1, 1.15, V3(-0.45, 0.85, 0.2), haciaC(adriana, 1)); }
-    if (pA && pA.pide > 0.3) palma("aI", adriana, 0, 1.15, V3(0.75, 0.55, -0.35), haciaC(adriana, 0));
+    if (pA && pA.pide > 0.01) { const u = pA.pide, d = V3(0, 0.05, 1).lerp(V3(0.75, 0.55, -0.35), u), f = V3(0, -1, 0).lerp(haciaC(adriana, 0).normalize(), Math.min(1, u * 1.4)); palma("aI", adriana, 0, lerp(0.95, 1.15, u), d, f); }   // (r2) sube desde el escritorio
     if (pM && pM.palmas) { palma("mI", marcelo, 0, 1.25, V3(0.45, 0.85, 0.2), haciaC(marcelo, 0)); palma("mD", marcelo, 1, 1.25, V3(-0.45, 0.85, 0.2), haciaC(marcelo, 1)); }
     // el sobre de Lucas: fijo delante del pecho, girado hacia la cámara
     if (pL && pL.sobre && lucas.raiz.visible) { const S = SOBRES[pL.sobre]; S.visible = true; S.position.copy(lucas.cuerpo.localToWorld(V3(0, pa === "P1" ? 0.1 : 0.19, 0.45))); S.rotation.set(-0.12, pL.sale ? pL.giro : pL.giro * 0.55, 0.03); }
     if (pL && pL.pica > 0) { const w = puertaG.localToWorld(V3(PTA.x1 - PTA.x0 - 0.17, 1.0, 0.12)); pL.manoI = lerpV(pL.manoI, aCuerpo(lucas, w), pL.pica); lucas.poner(pL); lucas.raiz.updateMatrixWorld(true); }
     // los recibos en las manos
     const enMano = (R, per, i, dy = 0.07, ry = 0, rz = 0, en = null) => {   // i = 0: la mano izquierda, agarra el borde derecho de la hoja (en pantalla)
-      const s = en ?? (i === 0 ? 1 : -1), P = R.userData.pulgar; R.visible = true; R.position.copy(manoPos(per, i)).add(V3(-s * (REC_W / 2 - 0.035), dy, pa === "P5i" ? 0.128 : 0.1)); R.rotation.set(-0.06, ry, rz);
+      const s = en ?? (i === 0 ? 1 : -1), P = R.userData.pulgar; R.visible = true; R.position.copy(manoPos(per, i)).add(V3(-s * (REC_W / 2 - 0.035), dy, pa === "P5i" ? 0.135 : 0.1)); R.rotation.set(-0.06, ry, rz);
       P.forEach((m, k) => { m.visible = (k === 1) === (s > 0); m.material.color.setHex(per.cfg.piel); }); };
     if (pa === "P5a") { if (t < T.da) enMano(REC.brian, marcelo, 0, 0.09, 0.08, 0); else enMano(REC.brian, brian, 1, 0.09, -0.05, 0, 1); }
     if (pM && pM.recibo) { if (pM.recibo === "nov") enMano(REC.nov, marcelo, 0, 0.09, 0.04, -0.02); else { enMano(REC.nov, marcelo, 0, 0.07, 0, -0.02); enMano(REC.oct, marcelo, 1, 0.07, 0, 0.02); } }
@@ -71,7 +72,7 @@ function renderAt(tIn) {
     ponerCam([0, 1.5, 3, 0, 1.5, 0, 40], t, true); ponerCelu(true);
     if (pa === "Q1m") dibujarMensaje(pu(sg(t, T.abre - 0.03, T.abre + 0.34)));
     if (pa === "Q1n") dibujarLista(0, 1, -1);
-    if (pa === "Q4i") dibujarLista(0, 0, -1, -1, pu(sg(t, T.q4i + 0.25, T.q4i + 0.61)), true);
+    if (pa === "Q4i") t < T.q4i + 0.3 ? dibujarLista(0, 0, -1, -1, pu(sg(t, T.q4i + 0.12, T.q4i + 0.48)), 1) : dibujarLista(0, 0, -1, -1, -1, 2);
     if (pa === "Q1c") {
       const K = [T.k1, T.k2, T.k3, T.k4, T.k5, T.k6]; let n = 0; const ret = 0.14; while (n < 6 && t >= K[n] + ret) n++;
       if (t >= T.conf + 0.16) dibujarEnviado(sg(t, T.conf + 0.16, T.conf + 0.4));
@@ -97,7 +98,7 @@ function globos(t, pa) {
   if (pa === "P1b") habla("m2", marcelo, T.m2);
   if (pa === "P2") audio("u3", T.m3, "u3a", T.nota2);
   if (pa === "P3") audio("u4", T.m4);
-  if (pa === "P4") { rot("p4a", T.rot, 1118); rot("p4b", T.rot2, 1508); }
+  if (pa === "P4") { rot("p4a", T.rot, 1150); rot("p4b", T.rot2, 1508); }
   if (pa === "P5") habla("m5", marcelo, T.m5);
   if (pa === "P5i") { if (t >= T.a6 - 0.04) ponerGlobo(GL.a6, 540, 330, ent(T.a6 - 0.04), [1080, 640], 1); }
   if (pa === "P5m") habla("m7", marcelo, T.m7);
@@ -106,7 +107,7 @@ function globos(t, pa) {
   if (pa === "Q1t") habla("m2", marcelo, T.m2b);
   if (pa === "Q1a") habla("m11", marcelo, T.m11);
   if (pa === "Q2") habla("a12", adriana, T.a12);
-  if (pa === "Q2p") { rot("q2", T.q2p + 0.3, 1500); if (t < T.l13 + 0.75) ponerGlobo(GL.l13, 540, 330, ent(T.l13 - 0.03), null, 1); }
+  if (pa === "Q2p") { rot("q2", T.q2p + 0.3, 1500); if (t < T.l13 + 0.75) ponerGlobo(GL.l13, 690, 330, ent(T.l13 - 0.03), [1080, 520], 1); }
   if (pa === "Q3") { if (t < T.sale + 0.08) audio("u14", T.m14, "u14a", T.biz); else rot("q3", T.sale + 0.1, 1470); }
   if (pa === "Q4") habla("m15", marcelo, T.m15, { minY: 352 });
   if (pa === "Q4r") habla("r16", rodrigo, T.r16);
