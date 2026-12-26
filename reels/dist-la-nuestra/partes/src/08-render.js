@@ -10,7 +10,7 @@ function ponerCamX(cam, v) { cam.position.set(v[0], v[1], v[2]); cam.up.set(0, 1
 // la costura de la partida: una franja navy con filo crema
 const COSTURA = new THREE.Group(); { for (const [h, c, o] of [[22, C.navy, 34], [8, C.cr, 35]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1100, h), new THREE.MeshBasicMaterial({ color: c, depthTest: false, toneMapped: false })); m.renderOrder = o; m.layers.set(1); COSTURA.add(m); } camera.add(COSTURA); }
 // el precio del atril en cada plano: [el anterior (tachado), el actual, el nuevo, cuándo cambia]
-const PRECIO = { P1: [540, 510], P1s: [540, 510], P1b: [540, 510, 480, T.baja1], P2: [510, 480], P2s: [510, 480], P2b: [510, 480, 450, T.baja2], P2c: [480, 450, 420, T.baja3] };
+const PRECIO = { P1: [540, 510], P1s: [540, 510], P1b: [540, 510, 480, T.baja1], P2: [510, 480], P2s: [510, 480], P2b: [510, 480, 450, T.baja2], P2c: [480, 450, 420, T.baja3], P2d: [450, 420] };
 const FONDO = { rot: 0xe9e6d8, ofi: 0x4a6690 };
 const SUELTOS = [APRETON, celN, celA, celR, celG, CEL_E, mate, CARP_M, CARP_N, CARP_A, PEDIDO];
 // a Nati nunca se le fruncen las cejas: contenta, arqueadas y altas
@@ -25,24 +25,25 @@ function enOficina(t, pa) {
     if (["P1s", "P2s", "Q4", "Q5s"].includes(pa)) continue;   // en las partidas, Rubén solo
     const p = ponerP(per, poseOficina(t, pa, k)); if (!p) continue;
     carp.visible = true; carp.position.copy(per.cuerpo.localToWorld(V3(...p.carpeta))); per.cuerpo.getWorldQuaternion(carp.quaternion); carp.rotateX(-0.1);
-    if (p.papel) { PEDIDO.visible = true; PEDIDO.position.copy(manoPos(per, 0)).add(V3(0.0, 0.2, -0.01)); PEDIDO.rotation.set(0, 0.12, 0.1 + 0.05 * Math.sin(t * 9)); }
+    if (p.papel) { PEDIDO.visible = true; PEDIDO.position.copy(manoPos(per, 0)).add(V3(0.0, 0.215, -0.01)); PEDIDO.rotation.set(0, 0.12, 0.1 + 0.05 * Math.sin(t * 9)); }
   }
 }
 function enRotiseria(t, pa) {
   BIDON.visible = ATRIL.visible = true;
   const [an, v, n, c] = PRECIO[pa] ?? [null, 540], u = c === undefined ? -1 : t < c ? -1 : t < c + 0.16 ? sg(t, c, c + 0.16) * 0.999 : 1 + sg(t, c + 0.16, c + 0.36); dibujarAtril(an, v, n ?? v, u);
   const q = vendedorEn(pa), per = q === "nati" ? nati : nico, cel = q === "nati" ? celA : celN;
-  if (pa !== "Q5s") ponerCarpetaM(pa === "P2" ? sg(t, T.cae - 0.12, T.cae + 0.06) : 1);
+  if (pa === "P2d") { ATRIL.visible = false; BIDON.position.z = -1.95; ponerCarpetaM(1); CARP_M.position.z = -0.12; } else BIDON.position.z = -0.5;
+  if (pa !== "Q5s" && pa !== "P2d") ponerCarpetaM(pa === "P2" ? sg(t, T.cae - 0.12, T.cae + 0.06) : 1);
   const pv = q ? ponerP(per, poseVendedor(t, pa)) : null, pg = ponerP(graciela, poseGraciela(t, pa));
   const haciaC = (cam, p, i) => cam.position.clone().sub(manoPos(p, i));
   if (pv) {
     if (pa === "P1s" || pa === "P2s") { pv.manoD = alOido(per, cel, -1); pv.codoD = [-1, -0.5, -0.1]; per.poner(pv); alOido(per, cel, -1);   // (r1) con la mano de afuera: el brazo no cruza la carpeta
  }
     if (pv.cel > 0.2) { cel.visible = true; cel.scale.setScalar(1.35); cel.position.copy(manoPos(per, 1)).add(V3(0.03, 0.08, 0.05)); cel.lookAt(per.cabeza.localToWorld(V3(0, 0.2, 0.2))); }
-    if (pa === "P2c") {   // se dan la mano sobre el mostrador
-      const s = Math.sin((t - T.p2c) * 13) * 0.022 * sg(t, T.p2c + 0.35, T.p2c + 0.5), e = eio(sg(t, T.p2c - 0.05, T.p2c + 0.4)), K = V3(0.0, 1.255 + s, -0.14);
-      for (const [p, r, sx] of [[per, pv, -1], [graciela, pg, 1]]) { const w = aCuerpo(p, K.clone().add(V3(sx * 0.11, -0.005, 0))); r.manoD = lerpV([-0.24, 0.28, 0.34], w, e); r.codoD = [-0.8, -0.8, 0]; p.poner(r); if (e > 0.93) p.brazos[1].mano.visible = false; }
-      if (e > 0.93) { APRETON.visible = true; APRETON.position.copy(K); APRETON.scale.setScalar(1.25); }
+    if (pa === "P2d") {   // se dan la mano sobre el mostrador, a la altura del pecho
+      const s = Math.sin((t - T.p2d - 0.18) * 13) * 0.02 * sg(t, T.p2d + 0.2, T.p2d + 0.3), e = eio(sg(t, T.p2d - 0.12, T.p2d + 0.17)), K = V3(0.0, 0.985 + s, ZD + 0.26);
+      for (const [p, r, sx] of [[per, pv, -1], [graciela, pg, 1]]) { const w = aCuerpo(p, K.clone().add(V3(sx * 0.1, -0.005, 0))); r.manoD = lerpV([-0.2, 0.2, 0.3], w, e); r.codoD = [-0.5, -0.9, 0]; p.poner(r); if (e > 0.96) p.brazos[1].mano.visible = false; }
+      if (e > 0.96) { APRETON.visible = true; APRETON.position.copy(K); APRETON.scale.setScalar(1.05); }
     }
     if (pv.palma) palma(q === "nati" ? "aD" : "nD", per, 1, 1.15, V3(0.1, 1, 0.1), haciaC(camera, per, 1));
   }
@@ -58,7 +59,7 @@ function renderAt(tIn) {
   const lugar = sp || cel ? null : /^(P1|P2|Q1|Q2)/.test(pa) ? "rot" : "ofi";
   for (const p of TODOS) { p.raiz.visible = false; for (const b of p.brazos) b.mano.visible = true; }
   for (const k in PALMAS) PALMAS[k].visible = false; for (const o of SUELTOS) o.visible = false; BIDON.visible = ATRIL.visible = SILLA.visible = false;
-  BARRAS.forEach((b, i) => (b.rotation.x = t * 0.9 + i)); PUERTA.rotation.y = -1.25 * (pa === "P3" ? sg(t, T.p3 - 0.2, T.p3 + 0.1) : pa === "Q3" ? 1 : ["P3m", "P3n", "Q3n"].includes(pa) ? 1 : 0.0);
+  BARRAS.forEach((b, i) => (b.rotation.x = t * 0.9 + i)); CARTEL_TAPA.visible = LIMPIO; PUERTA.rotation.y = -1.25 * (pa === "P3" ? sg(t, T.p3 - 0.2, T.p3 + 0.1) : pa === "Q3" ? 1 : ["P3m", "P3n", "Q3n"].includes(pa) ? 1 : 0.0);
   // ---- cámaras ----
   camera.aspect = 1080 / 1920;
   if (sp) { ponerCamX(camA, q[1]); ponerCamX(camB, q[3]); ponerCam([0, 0, 0, 0, 0, -1, 50], t, true); } else if (cel) ponerCam([0, 0, 0, 0, 0, -1, 50], t, true); else ponerCam(catmull(q, t), t, true);
@@ -69,7 +70,7 @@ function renderAt(tIn) {
   if (lugar === "rot" || (sp && q[0] === "rot")) enRotiseria(t, pa);
   if (lugar === "ofi" || (sp && q[2] === "ofi")) enOficina(t, pa);
   if (["P3m", "P3n", "Q3n"].includes(pa)) { ruben.raiz.visible = mate.visible = SILLA.visible = false; }
-  if (pa === "P5" || pa === "Q5") { const d = pl[1], v = en(t, d, d + 0.42) ? Math.sin(t * 150) * 0.006 : 0; CEL_E.visible = true; CEL_E.scale.setScalar(2.55); CEL_E.position.copy(CEL_POS()).add(V3(v, 0.112, 0)); CEL_E.rotation.set(-0.38, 0, 0); mate.visible = true; mate.position.set(OX + 0.5, ESC_Y, 0.02); mate.rotation.set(0, 0, 0); }
+  if (pa === "P5" || pa === "Q5") { const d = pl[1], v = en(t, d, d + 0.42) ? Math.sin(t * 150) * 0.006 : 0; CEL_E.visible = true; CEL_E.scale.setScalar(2.55); CEL_E.position.copy(CEL_POS()).add(V3(v, 0.112, 0)); CEL_E.rotation.set(-0.38, 0, 0);  }
   // ---- pantallas ----
   ponerCelu(cel); ponerPanel(pa === "Q4", 1.0);
   if (pa === "Q1c") {
@@ -104,9 +105,9 @@ function globos(t, pa) {
     hablar(g, per, e, 1, dx, minY, maxY, sobre);
   };
   // la burbuja de Graciela espera abajo del título y sube cuando el título se va
-  if (pa === "P1") { const c = T.g1 + CORTE.g1, m = lerp(320, 250, eio(sg(t, T.sube + 0.01, T.sube + 0.16))); hablar(t < c ? GL.g1a2 : GL.g1, graciela, t < c ? 1 : 0.94 + 0.06 * bk(sg(t, c, c + 0.18)), 1, 0, m, 1860, 60); }
+  if (pa === "P1") { const c = T.g1 + CORTE.g1, m = lerp(338, 250, eio(sg(t, T.sube + 0.01, T.sube + 0.16))); hablar(t < c ? GL.g1a2 : GL.g1, graciela, t < c ? 1 : 0.94 + 0.06 * bk(sg(t, c, c + 0.18)), 1, 0, m, 1860, 60); }
   if (pa === "P2") habla("g4", graciela, T.g4, { minY: 330 });
-  if (pa === "P2c") rot("cuesta", T.p2c, 400);
+  if (pa === "P2c") rot("cuesta", T.p2c, 400); if (pa === "P2d") rot("cierra", T.p2d - 0.1, 400);
   if (pa === "P1s" || pa === "P2s") {
     const dos = pa === "P2s"; PROY = [camA, 0]; habla(dos ? "a5" : "n2", dos ? nati : nico, dos ? T.a5 : T.n2, { minY: 205, sobre: 40, hasta: (dos ? T.r6 : T.r3) - 0.04 });
     PROY = [camB, 1]; habla(dos ? "r6" : "r3", ruben, dos ? T.r6 : T.r3, { minY: 990, sobre: 40 }); PROY = null;
@@ -120,7 +121,7 @@ function globos(t, pa) {
   if (pa === "Q1b") habla("a15", nati, T.a15, { dual: true });
   if (pa === "Q2") habla("g1a2", graciela, T.g1a); if (pa === "Q2n") habla("n10", nico, T.n10b);
   if (pa === "Q3") habla("a16", nati, T.a16, { minY: 215, sobre: 45 }); if (pa === "Q3r") habla("r9", ruben, T.r9b, { minY: 205 }); if (pa === "Q3n") habla("a18", nati, T.a18);
-  if (pa === "Q4") { PROY = [camB, 1]; habla("r17", ruben, T.r17, { dual: true, minY: 990, sobre: 40 }); PROY = null; rot("q4", T.cero + 0.3, 1600); }
+  if (pa === "Q4") { PROY = [camB, 1]; habla("r17", ruben, T.r17, { dual: true, minY: 990, sobre: 40 }); PROY = null; rot("q4", T.cero + 0.3, 1650); }
   if (pa === "Q5") llamada("g12", T.g12b);
   if (pa === "Q5s") { PROY = [camB, 1]; habla("r19", ruben, T.r19, { dual: true, minY: 990, sobre: 40, hasta: T.g20 - 0.2 }); PROY = [camA, 0]; habla("g20", graciela, T.g20, { minY: 205, sobre: 40 }); PROY = null; }
 }

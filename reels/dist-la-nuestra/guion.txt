@@ -1,4 +1,4 @@
-[sin narrador Orus salvo la toma del cartel verde (Rasalgethi): el chiste va en las burbujas y en el atril de precio que baja; la solución va en la interfaz recreada (el aviso "Ya la atiende Nico", el pedido, el panel) · voces por archivo en partes/*.txt · tiempos finales: 51,97 s · parte 1 0-23,85 · cartel 23,85-25,96 · parte 2 25,96-49,35 · cierre 49,35-51,97 · parte 2 + cierre 26,0 s = 50 % (los segundos de cada plano, abajo, son los del plan: mandan los de assets/tiempos3d.js)]
+[sin narrador Orus salvo la toma del cartel verde (Rasalgethi): el chiste va en las burbujas y en el atril de precio que baja; la solución va en la interfaz recreada (el aviso "Ya la atiende Nico", el pedido, el panel) · voces por archivo en partes/*.txt · tiempos finales: 52,67 s · parte 1 0-23,93 · cartel 23,93-26,04 · parte 2 26,04-49,59 · cierre 49,59-52,67 · parte 2 + cierre 26,6 s = 51 % (los segundos de cada plano, abajo, son los del plan: mandan los de assets/tiempos3d.js)]
 [parte 1 · el problema · una semana en Rotisería Graciela · Nico y Nati, los dos con la misma camisa verde y la misma carpeta "DISTRIBUIDORA RUBÉN"]
 [0-5,2 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba (hasta 1,5 s) y el chip "Miércoles." · el mostrador de la rotisería: Graciela atrás, Nico adelante, un bidón de aceite enorme entre los dos y el atril de precio, "$ 540" tachado y "$ 510" · Graciela ya está hablando, contando, sin pedir nada]
 GRACIELA: Vino una chica. Me lo deja a menos.
@@ -14,7 +14,7 @@ NATI: Jefe, hay otra distribuidora.
 [Rubén, ya picado, se acomoda en la silla]
 RUBEN: A ver quién se funde primero.
 [pop: el atril pasa a "$ 450"]
-[10,6-11,8 · P2c · sin voz · chip "Viernes." · el MISMO encuadre, otra vez Nico: el atril cae a "$ 420" y Graciela le da la mano · rótulo rojo apagado "Nos cuesta $ 470"]
+[10,6-11,8 · P2c · sin voz · chip "Viernes." · el MISMO encuadre, otra vez Nico: el atril cae a "$ 420" y Graciela le da la mano · rótulo rojo apagado "Nos cuesta $ 470" · corte a un plano medio: se dan la mano, "Se lo lleva a $ 420 / Nos cuesta $ 470"]
 [11,8-18,6 · P3 · remate · chip "Viernes, 18:00." · la oficina · Rubén en el escritorio; Nico entra festejando, con el pedido en alto]
 NICO: ¡Jefe! Le saqué Graciela a la otra.
 [Nati aparece por la misma puerta, derrotada, con la carpeta contra el pecho]

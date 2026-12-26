@@ -37,8 +37,7 @@ v 17-ruben-a    r17 1.0 0.54:0.96:0.22      # "Ahora sí. Salimos primeros."
 v 18-nati-a     a18 1.0                      # "La de verdad."
 v 19-ruben-b    r19 1.05 0.56:1.06:0.28      # "Nico. Al mismo precio."
 v 20-graciela-a g20 1.0                      # "Había que probar."
-ffmpeg -loglevel error -y -i partes/rec/21-ruben-a.wav -af "atrim=0:2.72,afade=t=out:st=2.68:d=0.04" -ar 48000 -ac 1 partes/rec/21-ruben-ac.wav   # (r1) hasta "cómo funciona"; "para tu distribuidora" va en la tarjeta
-v 21-ruben-ac   r21 1.08                     # "Comentá VENDEDORES y te mando cómo funciona"
+v 22-ruben-b    r21 1.04 1.14:1.31:0.11      # "Comentá vendedores y te mando cómo funciona." (r2: toma nueva, frase entera, termina abajo)
 v 13-narrador   narrador 1.16                # el cartel (la toma de dist-cartera)
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
@@ -50,7 +49,7 @@ done
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/rec/pal-21-ruben-a.json","assets/voice/palabras-r21.json",1.08);
+esc("partes/rec/pal-22-ruben-b.json","assets/voice/palabras-r21.json",1.04,[[1.14,1.31,0.11]]);
 '
 # la primera frase de g1, sola (Q2): el MISMO audio
 ffmpeg -loglevel error -y -i assets/voice/g1.wav -af "atrim=0:0.91,afade=t=out:st=0.86:d=0.05" -ar 48000 -ac 1 assets/voice/g1a.wav

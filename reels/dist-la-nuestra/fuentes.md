@@ -18,7 +18,7 @@ muestra comercios cercanos sin vendedor. El dueño ve cuántos tiene cada uno y 
 ## La cuenta del caso (inventada)
 | día | quién | parte 1 | parte 2 |
 |---|---|---|---|
-| lunes | Nico | $ 540 (lista; no se ve) | $ 540 |
+| lunes | Nico | $ 540 (lista; se ve tachado desde el cuadro 0) | $ 540 |
 | martes | Nati | $ 510 (no se ve) | ve el aviso y no pasa precio |
 | miércoles | Nico | $ 510 → $ 480 | $ 540, pedido |
 | jueves | Nati | $ 480 → $ 450 | - |

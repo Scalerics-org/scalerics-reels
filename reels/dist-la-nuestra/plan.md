@@ -3,6 +3,10 @@
 **De qué trata.** Nico y Nati, de la misma distribuidora, visitan a Graciela en días distintos. Ella cuenta que vino otro; cada uno llama a Rubén, y Rubén ordena bajar el precio las dos
 veces. El viernes uno festeja y la otra se lamenta por la misma venta. Parte 2: el sistema le avisa a Nati que ese cliente es de Nico, y ella va por uno de la competencia.
 
+**Lo construido difiere de este plan (r2; mandan `guion.txt` y `assets/tiempos3d.js`):** 52,67 s · la 06 va sin "Bajale." y la 14 no está · el atril muestra "$ 540" tachado desde el cuadro 0 · la cuenta es "40 bidones a $ 420 /
+Lista $ 540: − $ 4.800" · el apretón de manos tiene plano propio (P2d) · Q4 y Q5s son partidas · el panel dice "Clientes con dos vendedores", "20" tachado y "0" · el cierre se dice "Comentá vendedores y te mando cómo funciona." ·
+portada "Perdimos a Graciela." / "¿Quién fue?".
+
 - **Producto:** CRM con cartera asignada. Qué hace y qué no se promete: `fuentes.md`.
 - **Estructura:** parte 1 22,9 s + cartel 2,1 s + parte 2 23,0 s + cierre 3,0 s. Parte 2 + cierre = 26,0 s (**51 %**).
 - **Si la parte 1 se alarga:** 1) P2c baja a 0,9 s; 2) el "Bajale." de la 06 se corta y queda "A ver quién se funde primero.".

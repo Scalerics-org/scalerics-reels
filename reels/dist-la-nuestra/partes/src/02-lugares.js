@@ -41,7 +41,7 @@ const BARRAS = [];
   // arriba de todo, entre los dos: el cartel de tiza con lo que hay
   const piz = lienzo(900, 480, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.strokeStyle = "#c89a64"; x.lineWidth = 30; x.strokeRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.font = CAV(120); ["Pollo al spiedo", "Milanesas", "Papas fritas"].forEach((s, i) => x.fillText(s, w / 2, 145 + i * 125)); });
   ROT.add(plano(1.05, 0.56, piz, -0.12, 2.6, RFONDO + 0.03));
-  for (let i = 0; i < 3; i++) ROT.add(caja(0.2, 0.3, 0.14, M.kraft, 0.05 + i * 0.03, MOS.y + 0.15, -1.75 + i * 0.2, 0.01));   // bolsas de papel al fondo del mostrador
+  for (let i = 0; i < 3; i++) ROT.add(caja(0.2, 0.3, 0.14, M.kraft, -0.16 + i * 0.16, MOS.y + 0.15, -2.45 + (i % 2) * 0.1, 0.01));   // bolsas de papel al fondo del mostrador
 }
 sombras(ROT); ROT.traverse((o) => { if (o.isMesh && o.material.transparent) o.castShadow = o.receiveShadow = false; });
 { const fuera = BARRAS.slice(); fusionar(ROT, fuera); }
@@ -96,6 +96,8 @@ let PUERTA;
   for (let i = 0; i < 4; i++) ESCR.add(caja(0.34, 0.008, 0.26, [M.cr, M.blanco][i % 2], 0.5 + i * 0.006, D.y + 0.006 + i * 0.009, 0.5 - i * 0.004, 0.002));
   sombras(ESCR); fusionar(ESCR);
 }
+// portada: tapa el cartel de la pared (se leía a medias detrás del sello)
+const CARTEL_TAPA = cajaS(1.3, 0.76, 0.02, mat(0xefe6cf, 0.92), -0.5, 2.2, OZ + 0.08); OFI.add(CARTEL_TAPA);
 const ESC_Y = 0.66;
 // la silla de Rubén
 const SILLA = new THREE.Group(); scene.add(SILLA);

@@ -40,7 +40,7 @@ T.p2s = r2(fin("g4") + 0.02); T.a5 = r2(T.p2s + 0.06); T.r6 = r2(fin("a5") + 0.0
 // P2c · viernes: Nico otra vez, $ 420, se dan la mano
 T.p2c = r2(T.p2b + 0.88); T.baja3 = r2(T.p2c + 0.2);
 // P3 · viernes 18:00, la oficina: Nico festeja, Nati se lamenta · P3m se miran las carpetas · P3r "¿Qué otra?" · P3n "La nuestra."
-T.p3 = r2(T.p2c + 1.4); T.n7 = r2(T.p3 + 0.08); T.entraN = r2(fin("n7") - 0.36); T.a8 = r2(fin("n7") + 0.02);
+T.p2d = r2(T.p2c + 0.62); T.p3 = r2(T.p2d + 0.86); T.n7 = r2(T.p3 + 0.08); T.entraN = r2(fin("n7") - 0.36); T.a8 = r2(fin("n7") + 0.02);
 T.p3m = r2(fin("a8") + 0.02); T.p3r = r2(T.p3m + 0.52); T.r9 = r2(T.p3r + 0.06); T.p3n = r2(fin("r9") + 0.02); T.n10 = r2(T.p3n + 0.46);
 // P4 · "Corrimos solos. Y salimos segundos." y la plata · P5 el celular
 T.p4 = r2(fin("n10") + 0.2); T.r11 = r2(T.p4 + 0.1); T.rot = r2(T.p4 + 0.12); T.rot2 = r2(T.r11 + 1.02);
@@ -54,7 +54,7 @@ T.q1b = r2(T.walter + 1.25); T.a15 = r2(T.q1b + 0.08);
 // Q2 · miércoles: el cuadro 0 · Q2n "La nuestra." · Q2c el pedido en el celular de Nico
 T.q2 = r2(fin("a15") + 0.08); T.g1a = r2(T.q2 + 0.12); T.q2n = r2(fin("g1a") + 0.04); T.n10b = r2(T.q2n + 0.1); T.q2c = r2(fin("n10b") + 0.16); T.pedido = r2(T.q2c + 0.42);
 // Q3 · viernes 18:00: el mismo encuadre de P3 · Q3r "¿Qué otra?" · Q3n "La de verdad."
-T.q3 = r2(T.q2c + 1.6); T.a16 = r2(T.q3 + 0.14); T.q3r = r2(fin("a16") + 0.06); T.r9b = r2(T.q3r + 0.06); T.q3n = r2(fin("r9b") + 0.02); T.a18 = r2(T.q3n + 0.56);
+T.q3 = r2(T.q2c + 1.6); T.a16 = r2(T.q3 + 0.14); T.q3r = r2(fin("a16") + 0.22); T.r9b = r2(T.q3r + 0.06); T.q3n = r2(fin("r9b") + 0.02); T.a18 = r2(T.q3n + 0.56);
 // Q4 · la partida: el panel arriba, Rubén abajo
 T.q4 = r2(fin("a18") + 0.2); T.r17 = r2(T.q4 + 0.3); T.cero = r2(T.r17 + 0.47);
 // Q5 · el celular otra vez · Q5s la partida: "Nico. Al mismo precio." / "Había que probar."
@@ -62,8 +62,8 @@ T.q5 = r2(fin("r17") + 0.3); T.g12b = r2(T.q5 + 0.14); T.q5s = r2(fin("g12b") + 
 // C · Rubén a cámara
 T.c = r2(fin("g20") + 0.32); T.r21 = r2(T.c + 0.1);
 T.palabra = r2(T.r21 + palT("r21", /VENDEDORES/i, 0.34) - 0.03);
-const DUR = Math.ceil((Math.ceil((T.c + LEN.r21 + 0.1) * 30) / 30) * 1e4) / 1e4;
-T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 2.1));
+const DUR = Math.ceil((Math.ceil((T.r21 + LEN.r21 + 0.33) * 30) / 30) * 1e4) / 1e4;
+T.cierre = r2(Math.max(T.palabra + 0.45, DUR - 2.3));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
   const pcm = execFileSync("ffmpeg", ["-loglevel", "error", "-i", archivo, "-f", "s16le", "-ac", "1", "-ar", "8000", "-"], { maxBuffer: 1e8 });
@@ -219,7 +219,7 @@ for (const [id, ini, fin0, txt, cls, top] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 90px; right: 90px; top: 1050px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 90px; right: 90px; top: 1100px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 108px/1.12 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 30px; margin-top: 4px; }
@@ -228,7 +228,7 @@ for (const [id, ini, fin0, txt, cls, top] of CHIPS) {
     P .c { margin-top: 8px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx" style="margin-top: 14px"><span class="sel"><b></b><em>VENDEDORES</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu distribuidora</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.7, y: 30 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.08, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(Math.max(0, T.palabra - T.r21 - 0.05))});
+      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.03, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(Math.max(0, T.palabra - T.r21 - 0.05))});
       tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, ${r2(T.palabra - T.r21 + 0.11)});`,
   });
 }
@@ -238,7 +238,7 @@ for (const [id, ini, fin0, txt, cls, top] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 40px; right: 40px; top: 1500px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 40px; right: 40px; top: 1530px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 44px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Cada cliente, con su vendedor y su precio</div><div class="b">scalerics.com</div></div>`,
@@ -276,7 +276,7 @@ const carpeta = (t) => s("sfx/k-book_place_1.wav", t, 0, { techo: -37, pico: -8,
 roti(0, T.p1s); lleno(0, T.p3m, 0, -39.5);
 voz("g1", T.g1, 0.5); whoosh(T.p1s - 0.04, -46); voz("n2", T.n2, 0.5); voz("r3", T.r3, 0.5); roti(T.p1b, T.p2s); whoosh(T.p1b - 0.04, -46); precio(T.baja1);
 whoosh(T.p2 - 0.04, -44); carpeta(T.cae); voz("g4", T.g4, 0.5); whoosh(T.p2s - 0.04, -46); voz("a5", T.a5, 0.5); voz("r6", T.r6, 0.5); roti(T.p2b, T.p3); whoosh(T.p2b - 0.04, -46); precio(T.baja2);
-whoosh(T.p2c - 0.04, -44); precio(T.baja3, true); s("sfx/bsb-palmada.wav", T.baja3 + 0.52, 0, { techo: -38 });
+whoosh(T.p2c - 0.04, -44); precio(T.baja3, true); s("sfx/bsb-palmada.wav", T.p2d + 0.17, 0, { techo: -38 });
 // P3: entran; la música sigue hasta que se miran las carpetas
 s("sfx/puerta-abre.wav", T.p3 - 0.02, 0, { techo: -38, extra: 2 }); pasos(T.p3 + 0.1, T.p3 + 0.7, -41, 0.26); voz("n7", T.n7, 0.5); pasos(T.entraN, T.a8 + 0.3, -42, 0.3); voz("a8", T.a8, 0.5);
 aire(T.p3m, T.p3r, -52); lleno(T.p3r - 0.02, fin("r9"), 5.0, -41); voz("r9", T.r9, 0.5); aire(fin("r9"), T.p4, -54); voz("n10", T.n10, 0.5);

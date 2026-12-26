@@ -20,10 +20,11 @@ DUAL("r19", ["[Nico.]"], ["[Nico.]", "Al mismo precio."], 80, 110);
 GL.g20 = crearGlobo(["[Había que probar.]"], 88);
 const ROT_ = {
   cuesta: crearRotulo([["Nos cuesta $ 470", ROJO, 78]], 50),
+  cierra: crearRotulo([["Se lo lleva a $ 420", null, 66], ["Nos cuesta $ 470", ROJO, 78]], 50),
   plata: crearRotulo([["40 bidones a $ 420", null, 62], ["Lista $ 540: |− $ 4.800", null, 72]], 40),
   plata2: crearRotulo([["20 clientes así, por mes:", null, 56], ["− $ 96.000", ROJO, 136]], 40),
   q1: crearRotulo([["Te avisa antes", null, 72], ["de pasar precio", VERDE, 72]], 44),
-  q4: crearRotulo([["$ 96.000 por mes que no se regalan", VERDE, 48]], 40),
+  q4: crearRotulo([["$ 96.000 por mes que no se regalan", VERDE, 46]], 30),
 };
 // ================= CÁMARAS =================
 let planoActual = "P1";
@@ -32,6 +33,7 @@ const CAM_T = [-0.72, 1.62, 3.15, -0.46, 1.58, 0.55, 36];                   // p
 const CAM_R = [OX + 0.62, 1.45, 1.75, OX, 1.26, -0.62, 32];           // partida, abajo: Rubén y el cartel de la empresa atrás
 const CAM_R4 = [OX + 0.3, 1.45, 1.75, OX, 1.06, -0.62, 38];                       // partida, abajo: Rubén y los dos (Q4, Q5s)
 const CAM_G = [0.4, 1.6, 2.6, 0.42, 1.62, 0.0, 37];                   // partida, arriba: Graciela (Q5s)
+const CAM_M = [0, 1.46, 2.0, 0, 1.12, -1.45, 44];                         // P2d: el apretón de manos
 const CAM_QN = [-0.0, 1.66, 2.1, -0.185, 1.42, -0.5, 40];                   // Q2n: Nico cerca, Graciela asiente
 const CAM_O = [OX, 1.92, 2.72, OX, 1.06, -1.2, 44];                        // la oficina, general (P3, Q3)
 const CAM_D = [OX, 1.6, 2.5, OX, 1.22, -1.2, 41];                         // el plano de los dos
@@ -50,6 +52,7 @@ const PLANOS = [
   ["P2s", T.p2s, ["rot", CAM_T, "ofi", CAM_R]],
   ["P2b", T.p2b, fijo(0, CAM_0, 1, 0.0)],
   ["P2c", T.p2c, fijo(0, CAM_0, 1, 0.0)],
+  ["P2d", T.p2d, fijo(T.p2d, CAM_M, T.p3, 0.03)],
   ["P3", T.p3, fijo(T.p3, CAM_O, T.p3m, 0.05)],
   ["P3m", T.p3m, fijo(T.p3m, CAM_D, T.p3r, 0.03)],
   ["P3r", T.p3r, fijo(T.p3r, CAM_P, T.p3n, 0.05)],
