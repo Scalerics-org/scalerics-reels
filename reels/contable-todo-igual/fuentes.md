@@ -46,3 +46,7 @@ Ninguna en pantalla: chat, lista, panel y celulares genéricos. "WhatsApp" va so
 ## Voces y sonido
 Adriana Autonoe · Marcelo Enceladus · Lucas Sadaltager · Rodrigo Puck · cartel Rasalgethi (toma nueva). Efectos de `contable-honorarios`, `contable-papeles` y `taller-hoy-paso` (créditos en sus
 `fuentes.md`). Si se baja algo nuevo, CC0, y se anota acá autor, sitio y licencia.
+
+## Construcción (26-12)
+- "WhatsApp" sí aparece en pantalla, solo como texto ("Mensaje de WhatsApp", en la cabecera del mensaje genérico de Q1): decisión del coordinador, para que se entienda por dónde llega la lista. Sin logo, tipografía ni colores de la marca.
+- No se bajó ningún sonido nuevo.

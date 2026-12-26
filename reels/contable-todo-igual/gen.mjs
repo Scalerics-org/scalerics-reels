@@ -294,7 +294,7 @@ whoosh(T.p1b - 0.04, -45); panaderia(T.p1b, T.p2); s("sfx/k-plato-000.wav", T.p1
 calle(T.p2, T.p4, -50); whoosh(T.p2 - 0.04, -45); s("sfx/k-metal-click.wav", T.p2 + 0.06, 0, { techo: -36, extra: 2 }); noti(T.vib2 + 0.2, -36); voz("m3", T.m3, 0.5); pasos(T.nota2 + 0.75, T.p3 - 0.05, -40, 0.3);
 whoosh(T.p3 - 0.04, -45); s("sfx/k-metal-click.wav", T.p3 + 0.04, 0, { techo: -36, extra: 2 }); noti(T.vib3 + 0.2, -36); voz("m4", T.m4, 0.5); pasos(T.gira3 + 0.1, T.p4 - 0.05, -40, 0.28);
 // P4: los sobres, sin música
-aire(T.p4, T.p5a, -51); papel(T.p4 - 0.02, -38); s("sfx/k-chapa-pesada.wav", T.rot, 20, { techo: -38, pico: -3, extra: 3.8, hp: 250 }); s("sfx/birome.wav", T.p4 + 0.55, 0, { techo: -39, dur: 0.45, fin: 0.1, extra: 2 }); s("sfx/k-chapa-pesada.wav", T.rot2, 20, { techo: -38, pico: -3, extra: 4.5, hp: 180, vel: 0.72 });
+aire(T.p4, T.p5a, -51); papel(T.p4 - 0.02, -38); s("sfx/k-chapa-pesada.wav", T.rot, 20, { techo: -38, pico: -3, extra: 2, hp: 250 }); s("sfx/birome.wav", T.p4 + 0.55, 0, { techo: -39, dur: 0.45, fin: 0.1, extra: 2 }); s("sfx/k-chapa-pesada.wav", T.rot2, 20, { techo: -38, pico: -3, extra: 2.6, hp: 180, vel: 0.72 });
 // P5
 lleno(T.p5a, T.p5p + 0.02, 8.0, -40); panaderia(T.p5a, T.p5p); whoosh(T.p5a - 0.04, -46); hoja(T.da - 0.06, -37); whoosh(T.p5 - 0.04, -46); voz("m5", T.m5, 0.5); hoja(T.p5i - 0.06, -37); voz("a6", T.a6, 0.5); whoosh(T.p5m - 0.04, -48); voz("m7", T.m7, 0.5); whoosh(T.p5x - 0.04, -48); voz("a8", T.a8, 0.5);
 aire(T.p5p, P1, -52); voz("m9", T.m9, 0.5); s("sfx/madera-tabla.wav", T.saca + 0.02, 0, { techo: -36, dur: 0.4, fin: 0.12, extra: 3 }); hoja(T.saca + 0.42, -36); s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.56, fin: 0.2 });
