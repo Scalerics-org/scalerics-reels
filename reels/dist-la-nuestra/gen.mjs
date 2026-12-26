@@ -169,8 +169,8 @@ for (const [id, ini, fin0, txt, cls, top] of CHIPS) {
     P svg.manchas { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; }
     P .texto { position: absolute; left: 0; right: 0; top: 650px; text-align: center; transform: rotate(-4deg); }
     P .linea { display: block; font: 900 158px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
-    P .linea.a { font-size: 168px; } P .linea.fuerte { font-size: 172px; margin: 10px 0 14px; } P .linea.fuerte .l { color: ${NAVY}; -webkit-text-stroke: 20px ${CR}; text-shadow: none; }
-    P .linea.d { font-size: 156px; margin-top: 22px; }
+    P .linea.a { font-size: 156px; } P .linea.fuerte { font-size: 160px; margin: 10px 0 14px; } P .linea.fuerte .l { color: ${NAVY}; -webkit-text-stroke: 20px ${CR}; text-shadow: none; }
+    P .linea.d { font-size: 146px; margin-top: 22px; }
     P .l { display: inline-block; position: relative; color: ${CR}; -webkit-text-stroke: 16px ${NAVY}; paint-order: stroke fill; text-shadow: 0 16px 0 ${NAVY}, 10px 16px 0 ${NAVY}; }
     P .esp { display: inline-block; width: 0.32em; }`,
     html: `      <div class="fondo"></div>

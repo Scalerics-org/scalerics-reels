@@ -360,7 +360,7 @@ function dibujarAtril(viejo, nuevo, u, malo) {   // u < 0: solo el viejo · 0..1
     if (u > 0) tachar(w / 2, 440, 800, Math.min(1, u * 1.3), 40);
   } else {
     x.fillStyle = "#aeb6c4"; x.font = F(800, 170); x.fillText(pesosT(viejo), w / 2, 140); tachar(w / 2, 136, 470, 1, 24);
-    const s = 0.55 + 0.45 * bk(u - 1); x.save(); x.translate(w / 2, 450); x.scale(s, s); x.fillStyle = malo ? rojo : "#efeee5"; x.font = F(900, 310); x.fillText(pesosT(nuevo), 0, 10); x.restore();
+    const s = 0.55 + 0.45 * bk(u - 1); x.save(); x.translate(w / 2, 450); x.scale(s, s); x.fillStyle = malo ? rojo : "#efeee5"; x.font = F(900, 290); x.fillText(pesosT(nuevo), 0, 10); x.restore();
   }
   atrilT.needsUpdate = true;
 }
@@ -503,8 +503,8 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
 const UNIFORME = { camisa: MARCA.g, mangas: "cortas", cuello: null, cuelloBotones: false, pantalon: MARCA.navy2 };
 const nico = mkP({ ...ELENCO.empleado, ...UNIFORME, mejillasBajas: true });
-const nati = mkP({ ...ELENCO.jimena, ...UNIFORME, nombre: "Nati", pelo: 0x8a4427, peinado: "coletaAlta", cejasColor: 0x6b3520, mejillasBajas: true, aros: MARCA.cr });
-const graciela = mkP({ ...ELENCO.clienta, camisa: MARCA.cr, cuello: MARCA.cr2, delantal: MARCA.navy3, delantalBorde: MARCA.cr2, aros: MARCA.red, lentesFinos: true, sinPatillas: true });
+const nati = mkP({ ...ELENCO.jimena, ...UNIFORME, nombre: "Nati", pelo: 0x8a4427, peinado: "coletaAlta", sinFlequillo: true, cejasColor: 0x5a2a18, mejillasBajas: true, aros: MARCA.cr });
+const graciela = mkP({ ...ELENCO.clienta, camisa: MARCA.cr, cuello: MARCA.cr2, cuelloBotones: false, delantal: MARCA.navy3, delantalBorde: MARCA.cr2, aros: MARCA.red, lentesFinos: true, sinPatillas: true });
 const ruben = mkP(ELENCO.ruben);
 const TODOS = [nico, nati, graciela, ruben];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
@@ -578,7 +578,7 @@ function poseVendedor(t, pa) {
   const pr = parado(VEN, t, CAM_0, GRA, 0.74, W2(GRA, 1.38), E_AMABLE, 0.3); LADO(pr); pr.manoD = [-0.2, 0.26, 0.32]; pr.codoD = [-1, -0.5, -0.1];
   if (pa === "P1") { const v = eio(sg(t, T.g1 + CORTE.g1 + 0.1, T.g1 + CORTE.g1 + 0.4)); cara(pr, { ojos: { abiertos: 1, feliz: 0.2 * (1 - v) }, cejas: { alto: lerp(0.35, 0.75, v), ang: 0.35 * v }, boca: { sonrisa: lerp(0.45, -0.25, v), ancho: lerp(1, 0.85, v) } }); return parpado(pr, t, 0.75); }
   if (pa === "P2") { const c = eio(sg(t, T.cae + 0.15, T.cae + 0.4)), v = eio(sg(t, T.g4 + 0.45, T.g4 + 0.75)); ponMira(pr, mirarMix(mirarA(pr, V3(0, 0.95, 0.5), 0.4), mirarA(pr, W2(GRA, 1.38), 0.34), c)); cara(pr, { ojos: { abiertos: 1, feliz: 0.2 * (1 - v) }, cejas: { alto: lerp(0.35, 0.75, v), ang: 0.35 * v }, boca: { sonrisa: lerp(0.5, -0.25, v), ancho: lerp(1, 0.85, v) } }); return pr; }
-  if (pa === "P1b" || pa === "P2b") { const c = pa === "P1b" ? T.baja1 : T.baja2, u = eio(sg(t, c + 0.2, c + 0.45)); ponMira(pr, mirarMix(mirarA(pr, VISTA, 0.4), mirarA(pr, W2(GRA, 1.38), 0.34), u)); return cara(pr, u > 0.5 ? E_CONTENTO : E_NEUTRA); }
+  if (pa === "P1b" || pa === "P2b") { const c = pa === "P1b" ? T.baja1 : T.baja2, u = eio(sg(t, c + 0.2, c + 0.45)); ponMira(pr, mirarMix(mirarA(pr, VISTA, 0.4), mirarA(pr, W2(GRA, 1.38), 0.34), u)); pr.cabeza.asiente *= 0.5; return cara(pr, u > 0.5 ? E_CONTENTO : E_NEUTRA); }
   if (pa === "P2c") { pr.giro = cheat(VEN.x, VEN.z, GRA.x, GRA.z, CAM_0, 0.6); cara(pr, E_TRIUNFO); return pr; }
   if (pa === "Q1") {   // llega, deja la carpeta y mira el celular ANTES de abrir la boca
     const e = eo(sg(t, T.q1 - 0.12, T.q1 + 0.34)); pr.x = lerp(-0.95, VEN.x, e); pr.paso = 1 - e; const v = eio(sg(t, T.q1 + 0.26, T.q1 + 0.5)); pr.giro = lerp(pr.giro, 0.42, v); pr.cabeza = { giro: lerp(0.2, 0.0, v), asiente: 0.3 * v, ladea: 0.03 }; pr.ojos = { ...pr.ojos, x: 0, y: -0.6 * v }; pr.manoD = lerpV([-0.25, 0.1, 0.2], [-0.08, 0.52, 0.36], v); pr.codoD = [-1, -0.6, 0]; pr.cel = v; return pr;
@@ -595,10 +595,10 @@ function poseGraciela(t, pa) {
   const pr = parado(GRA, t, CAM_0, VEN, 0.74, W2(VEN, 1.4), E_AMABLE, 0.3); LADO(pr); pr.manoI = [0.24, 0.3, 0.3]; pr.codoI = [1, -0.5, 0];
   if (pa === "P1" || pa === "Q2") { const h = pa === "P1" ? T.g1 : T.g1a, k = pa === "P1" ? "g1" : "g1a"; pr.manoI = lerpV([0.32, 0.46, 0.36], [0.24, 0.32, 0.32], eio(sg(t, h + 0.8, h + 1.1))); pr.palma = 1 - sg(t, h + 0.85, h + 0.95); if (pa === "P1") { const v = eio(sg(t, h + CORTE.g1 - 0.1, h + CORTE.g1 + 0.15)); pr.cejas = { alto: 0.4 + 0.35 * v, ang: 0.05 }; pr.cabeza.ladea = 0.1 * v; } return SPKr(pr, [h, k, 0.9]); }
   if (pa === "P2") { const v = eio(sg(t, T.g4 - 0.2, T.g4)); ponMira(pr, mirarMix(mirarA(pr, V3(0, 0.95, 0.5), 0.4), mirarA(pr, W2(VEN, 1.4), 0.34), v)); pr.manoI = lerpV([0.24, 0.3, 0.3], [0.32, 0.46, 0.36], v); pr.palma = v; return SPKr(pr, [T.g4, "g4", 0.9]); }
-  if (pa === "P1b" || pa === "P2b") { const c = pa === "P1b" ? T.baja1 : T.baja2, u = eio(sg(t, c + 0.1, c + 0.35)); ponMira(pr, mirarA(pr, VISTA, 0.4)); return cara(pr, { ojos: { abiertos: 1, feliz: 0.35 * u }, cejas: { alto: 0.4 + 0.5 * u, ang: 0 }, boca: { sonrisa: 0.4 + 0.5 * u, abierta: 0.25 * u * (1 - sg(t, c + 0.5, c + 0.7)), ancho: 1.05 } }); }
+  if (pa === "P1b" || pa === "P2b") { const c = pa === "P1b" ? T.baja1 : T.baja2, u = eio(sg(t, c + 0.1, c + 0.35)); ponMira(pr, mirarA(pr, VISTA, 0.3)); pr.cabeza.asiente *= 0.4; return cara(pr, { ojos: { abiertos: 1, feliz: 0.35 * u }, cejas: { alto: 0.4 + 0.5 * u, ang: 0 }, boca: { sonrisa: 0.4 + 0.5 * u, abierta: 0.25 * u * (1 - sg(t, c + 0.5, c + 0.7)), ancho: 1.05 } }); }
   if (pa === "P2c") { pr.giro = cheat(GRA.x, GRA.z, VEN.x, VEN.z, CAM_0, 0.6); return cara(pr, E_TRIUNFO); }
   if (pa === "Q1b") return cara(pr, E_CONTENTO);
-  if (pa === "Q2n") { const q = parado(GRA, t, CAM_QN, VEN, 0.4, W2(VEN, 1.4), E_CONTENTO); const v = Math.max(0, Math.sin((t - T.n10b - 0.35) * 9)) * sg(t, T.n10b + 0.35, T.n10b + 0.4); q.cabeza.asiente = 0.16 * v; return LADO(q); }
+  if (pa === "Q2n") { const q = parado({ x: 1.05, z: GRA.z }, t, CAM_QN, VEN, 0.4, W2(VEN, 1.4), E_CONTENTO); const v = Math.max(0, Math.sin((t - T.n10b - 0.35) * 9)) * sg(t, T.n10b + 0.35, T.n10b + 0.4); q.cabeza.asiente = 0.16 * v; return LADO(q); }
   return pr;
 }
 // ---- la oficina ----
@@ -637,7 +637,7 @@ function poseOficina(t, pa, quien) {
     else if (pa === "P3n") { const v = eio(sg(t, T.n10 - 0.24, T.n10 - 0.04)); ponMira(pr, mirarMix(PR, CC, nic ? v : 0.35 * v)); cara(pr, { ojos: { ...pr.ojos, abiertos: 0.95, feliz: 0 }, cejas: { alto: 0.5, ang: 0.7 }, boca: { sonrisa: -0.3, ancho: 0.72 } }); SPKr(pr, [T.n10, nic ? "n10" : "", 0.6]); }
     else { const v = eio(sg(t, T.a18 - 0.24, T.a18 - 0.04)); ponMira(pr, mirarMix(O, CC, v)); cara(pr, v < 0.5 ? { ojos: { ...pr.ojos, abiertos: 1 }, cejas: { alto: 0.65, ang: 0.2 }, boca: { sonrisa: -0.05, ancho: 0.8 } } : { ...E_CONTENTO, ojos: { ...pr.ojos, abiertos: 0.95, feliz: 0.35 } }); if (!nic) SPKr(pr, [T.a18, "a18", 0.75]); }
   } else if (pa === "P3" || pa === "Q3") {
-    const primero = pa === "P3" ? nic : !nic, t0 = pa === "P3" ? (nic ? T.p3 - 0.3 : T.entraN) : nic ? -9 : T.q3 - 0.3, d = primero ? 0.75 : 0.95, u = sg(t, t0, t0 + d); if (t < t0) return null;
+    const primero = pa === "P3" ? nic : !nic, t0 = pa === "P3" ? (nic ? T.p3 - 0.42 : T.entraN) : nic ? -9 : T.q3 - 0.3, d = primero ? 0.75 : 0.95, u = sg(t, t0, t0 + d); if (t < t0) return null;
     const e = 1 - Math.pow(1 - u, 1.6); pr = parado(pos, t, CAM_O, RUB, 0.72, V3(RUB.x, 1.2, RUB.z), primero ? E_TRIUNFO : pa === "P3" ? E_PENA : E_CONTENTO);
     if (u < 1) { const via = nic ? { x: OX + 0.45, z: -1.75 } : { x: OX + 0.85, z: -1.9 }, a = 1 - e; pr.x = a * a * EN_PTA.x + 2 * a * e * via.x + e * e * pos.x; pr.z = a * a * EN_PTA.z + 2 * a * e * via.z + e * e * pos.z; pr.paso = 1 - sg(u, 0.75, 1); pr.pasoVel = 11; pr.giro = lerp(nic ? -0.7 : -0.1, pr.giro, sg(u, 0.5, 1)); }
     if (primero) { const sal = Math.abs(Math.sin((t - t0) * 8.5)) * (1 - sg(t, t0 + 1.1, t0 + 1.6)); pr.y = 0.05 * sal * sg(u, 0.6, 1); const w = Math.sin(t * 10) * 0.03; if (nic) { pr.manoI = [0.3, 0.84 + w, 0.2]; pr.codoI = [1, -0.5, 0]; pr.papel = 1; } else { pr.manoI = [0.27, 0.5 + 1.6 * w, 0.4]; pr.codoI = [1, -0.7, 0]; } SPKr(pr, nic ? [T.n7, "n7", 0.9] : [T.a16, "a16", 0.9]);
@@ -692,7 +692,7 @@ const CAM_T = [-0.72, 1.62, 3.15, -0.4, 1.58, 0.55, 36];                   // pa
 const CAM_R = [OX + 0.62, 1.45, 1.75, OX, 1.26, -0.62, 32];           // partida, abajo: Rubén y el cartel de la empresa atrás
 const CAM_R4 = [OX, 1.45, 2.1, OX, 1.11, -0.7, 35];                       // partida, abajo: Rubén y los dos (Q4, Q5s)
 const CAM_G = [0.35, 1.55, 2.0, 0.55, 1.6, -0.35, 38];                   // partida, arriba: Graciela (Q5s)
-const CAM_QN = [-0.1, 1.66, 2.0, -0.27, 1.42, -0.5, 40];                   // Q2n: Nico cerca, Graciela asiente
+const CAM_QN = [-0.0, 1.66, 2.1, -0.185, 1.42, -0.5, 40];                   // Q2n: Nico cerca, Graciela asiente
 const CAM_O = [OX, 1.92, 2.72, OX, 1.06, -1.2, 44];                        // la oficina, general (P3, Q3)
 const CAM_D = [OX, 1.6, 2.5, OX, 1.22, -1.2, 41];                         // el plano de los dos
 const CAM_P = [OX, 1.4, 1.95, OX, 1.02, -0.62, 40];                        // Rubén, primer plano (P3r, P4, Q3r)
@@ -713,7 +713,7 @@ const PLANOS = [
   ["P3", T.p3, fijo(T.p3, CAM_O, T.p3m, 0.05)],
   ["P3m", T.p3m, fijo(T.p3m, CAM_D, T.p3r, 0.03)],
   ["P3r", T.p3r, fijo(T.p3r, CAM_P, T.p3n, 0.05)],
-  ["P3n", T.p3n, fijo(T.p3n, push(CAM_D, 0.05), T.p4, 0.05)],
+  ["P3n", T.p3n, fijo(T.p3n, CAM_D, T.p4, 0.04)],
   ["P4", T.p4, fijo(T.p4, CAM_P, T.p5, 0.05)],
   ["P5", T.p5, fijo(0, CAM_E, 1, 0.0)],
   // ---- parte 2 ----
@@ -725,7 +725,7 @@ const PLANOS = [
   ["Q2c", T.q2c, "cel"],
   ["Q3", T.q3, fijo(T.q3, CAM_O, T.q3r, 0.05)],
   ["Q3r", T.q3r, fijo(T.q3r, CAM_P, T.q3n, 0.05)],
-  ["Q3n", T.q3n, fijo(T.q3n, push(CAM_D, 0.05), T.q4, 0.05)],
+  ["Q3n", T.q3n, fijo(T.q3n, CAM_D, T.q4, 0.04)],
   ["Q4", T.q4, ["panel", CAM_R4, "ofi", CAM_R4]],
   ["Q5", T.q5, fijo(0, CAM_E, 1, 0.0)],
   ["Q5s", T.q5s, ["rot", CAM_G, "ofi", CAM_R4]],

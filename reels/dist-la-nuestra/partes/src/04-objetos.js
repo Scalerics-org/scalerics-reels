@@ -28,7 +28,7 @@ function dibujarAtril(viejo, nuevo, u, malo) {   // u < 0: solo el viejo · 0..1
     if (u > 0) tachar(w / 2, 440, 800, Math.min(1, u * 1.3), 40);
   } else {
     x.fillStyle = "#aeb6c4"; x.font = F(800, 170); x.fillText(pesosT(viejo), w / 2, 140); tachar(w / 2, 136, 470, 1, 24);
-    const s = 0.55 + 0.45 * bk(u - 1); x.save(); x.translate(w / 2, 450); x.scale(s, s); x.fillStyle = malo ? rojo : "#efeee5"; x.font = F(900, 310); x.fillText(pesosT(nuevo), 0, 10); x.restore();
+    const s = 0.55 + 0.45 * bk(u - 1); x.save(); x.translate(w / 2, 450); x.scale(s, s); x.fillStyle = malo ? rojo : "#efeee5"; x.font = F(900, 290); x.fillText(pesosT(nuevo), 0, 10); x.restore();
   }
   atrilT.needsUpdate = true;
 }

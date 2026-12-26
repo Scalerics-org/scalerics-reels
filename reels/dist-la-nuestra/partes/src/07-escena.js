@@ -32,7 +32,7 @@ const CAM_T = [-0.72, 1.62, 3.15, -0.4, 1.58, 0.55, 36];                   // pa
 const CAM_R = [OX + 0.62, 1.45, 1.75, OX, 1.26, -0.62, 32];           // partida, abajo: Rubén y el cartel de la empresa atrás
 const CAM_R4 = [OX, 1.45, 2.1, OX, 1.11, -0.7, 35];                       // partida, abajo: Rubén y los dos (Q4, Q5s)
 const CAM_G = [0.35, 1.55, 2.0, 0.55, 1.6, -0.35, 38];                   // partida, arriba: Graciela (Q5s)
-const CAM_QN = [-0.1, 1.66, 2.0, -0.27, 1.42, -0.5, 40];                   // Q2n: Nico cerca, Graciela asiente
+const CAM_QN = [-0.0, 1.66, 2.1, -0.185, 1.42, -0.5, 40];                   // Q2n: Nico cerca, Graciela asiente
 const CAM_O = [OX, 1.92, 2.72, OX, 1.06, -1.2, 44];                        // la oficina, general (P3, Q3)
 const CAM_D = [OX, 1.6, 2.5, OX, 1.22, -1.2, 41];                         // el plano de los dos
 const CAM_P = [OX, 1.4, 1.95, OX, 1.02, -0.62, 40];                        // Rubén, primer plano (P3r, P4, Q3r)
@@ -53,7 +53,7 @@ const PLANOS = [
   ["P3", T.p3, fijo(T.p3, CAM_O, T.p3m, 0.05)],
   ["P3m", T.p3m, fijo(T.p3m, CAM_D, T.p3r, 0.03)],
   ["P3r", T.p3r, fijo(T.p3r, CAM_P, T.p3n, 0.05)],
-  ["P3n", T.p3n, fijo(T.p3n, push(CAM_D, 0.05), T.p4, 0.05)],
+  ["P3n", T.p3n, fijo(T.p3n, CAM_D, T.p4, 0.04)],
   ["P4", T.p4, fijo(T.p4, CAM_P, T.p5, 0.05)],
   ["P5", T.p5, fijo(0, CAM_E, 1, 0.0)],
   // ---- parte 2 ----
@@ -65,7 +65,7 @@ const PLANOS = [
   ["Q2c", T.q2c, "cel"],
   ["Q3", T.q3, fijo(T.q3, CAM_O, T.q3r, 0.05)],
   ["Q3r", T.q3r, fijo(T.q3r, CAM_P, T.q3n, 0.05)],
-  ["Q3n", T.q3n, fijo(T.q3n, push(CAM_D, 0.05), T.q4, 0.05)],
+  ["Q3n", T.q3n, fijo(T.q3n, CAM_D, T.q4, 0.04)],
   ["Q4", T.q4, ["panel", CAM_R4, "ofi", CAM_R4]],
   ["Q5", T.q5, fijo(0, CAM_E, 1, 0.0)],
   ["Q5s", T.q5s, ["rot", CAM_G, "ofi", CAM_R4]],
