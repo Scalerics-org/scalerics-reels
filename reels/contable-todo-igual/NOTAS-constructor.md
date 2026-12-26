@@ -42,7 +42,7 @@ Voz-resto mínimo 6,3 LU (mediana 26,6). Sin voz, máximo -30,9 (los golpes de P
 - check: 0 errores.
 
 ## Portada
-`LIMPIO=1 VER=cam:40.16,1.6,4.6,40.17,0.96,0.4,38 SINAUDIO=1 node gen.mjs && ./snap.sh "$(python3 partes/ts.py p5+1.1)" portada` → portada-src/fondo-limpio.png; después `SINAUDIO=1 node gen.mjs` y desde la raíz
+`LIMPIO=1 VER=cam:40.2,1.6,4.95,40.2,0.9,0.4,38 SINAUDIO=1 node gen.mjs && ./snap.sh "$(python3 partes/ts.py p5+1.1)" portada` → portada-src/fondo-limpio.png; después `SINAUDIO=1 node gen.mjs` y desde la raíz
 `flock /tmp/hyperframes.lock node herramientas/portada.mjs contable-todo-igual` (pide el mp4 final).
 
 ## Render de revisión (15 fps)
@@ -71,3 +71,18 @@ Voz-resto mínimo 6,3 LU (mediana 26,6). Sin voz, máximo -30,9 (los golpes de P
 - **No hecho:** el peto de Brian y su gorra al borde · el monitor cambia de lado entre Q2 y el cierre · el toque en "+ Entró alguien" no abre nada (0,6 s) · los dos golpes de P4 siguen a 0,12 s · dónde se cargan "6 días" y "8 horas" · navy vacío abajo en la portada.
 - **Render de revisión r1 (15 fps):** 52,95 s, -14,0 LUFS (lineal), pico -3,3 dBTP; sin voz, máximo -31,0. Mirado entero a 2,5 cuadros por segundo, y cuadro por cuadro la salida de Lucas y la subida de los recibos. check: 0 errores. El que se entrega va a 30: `bash paso10.sh`.
 - Detalle: la hoja de Octubre asoma con el encabezado cortado por el borde izquierdo ~2 cuadros (20,1 s); el nombre y el mes entran enteros.
+
+## Corrección r2 y render final (sin tocar voces). Mandan estos tiempos
+**52,9 s** · parte 1 0-23,47 · cartel 23,47-25,67 · parte 2 25,67-49,91 · cierre 2,99 · parte 2 + cierre 27,23 s (51 %). p1b 2.38 · p2 3.79 · p3 7.4 · p4 9.93 · rot 9.99 · rot2 10.39 · p5a 12.69 · p5 13.55 · p5i 15.01 · p5m 15.91 · p5x 17.48 · p5p 19.3 · m9 20 · p5f 22.85 · q1 25.67 · q1m 26.29 · q1t 27.71 · q1n 29 · q1a 29.72 · q1c 30.71 · conf 34.32 · q2 35.32 · q2p 37.08 · hec 38.03 · q3 39.08 · biz 40.94 · sale 41.92 · q4 43.12 · q4r 44.45 · q4p 46.17 · q4i 46.97 · q4n 47.65 · c 49.91 · cierre 50.81
+- **P4:** "Corregir y reimprimir, 2 veces: 3 horas = $ 4.500" 2,7 s; el segundo rótulo (y su golpe) entra a +0,4 y queda 2,3 s. El tiempo salió de Q2p y de la puerta vacía de Q3. Mesa crema, los sobres se despegan.
+- **Brian:** pelo de costados (sin mechón en la gorra, ceja a la vista), peto curvo unido al delantal con tiras; el recibo termina por encima del mostrador; gorra entera.
+- **Inserto del recibo:** quedan solo el brazo y la mano de Marcelo (`TORSO_M`), pulgar corto con uña.
+- **Manos de Adriana:** suben desde el escritorio (`pide`); puños blancos en todas sus mangas. Funda de su celular crema.
+- "Voy." con pico a la derecha · "0:03" separado de la onda · círculo del toque entero, al costado del texto.
+- **"+ Entró alguien":** a los 0,3 s aparece la fila "Rodrigo" y el botón pasa a "faltan 6" (`dic = 2`; el celular chico después, `lista12r`).
+- Recibo de Octubre: sube desde atrás de la tapa, sin cortarse en el borde. Lucas sale sin salto. Planos de a dos con aire a los costados. Cierre sin push-in. Pared de la puerta de calle de una sola pieza, sin el ruedo de la campera de Rodrigo.
+- **Portada:** sello en y >= 285, los dos enteros, texto más grande y más abajo.
+- guion.txt, plan.md y fuentes.md al día (la lista del mes queda abierta).
+- **Mezcla:** voz-resto mínimo 10,5 LU (mediana 26,9); sin voz, máximo -31,0.
+- **Render final (30 fps):** 9 min 38 s, 1587 cuadros, 52,9 s, -14,0 LUFS (lineal), pico -3,3 dBTP. check: 0 errores. Mirado cuadro por cuadro 6,35-6,68, 12,65-13,65, 20,2-21,15 y 41,75-42,75, 5 cuadros en cada corte y 2 por segundo desde 30 s.
+- **No hecho:** dónde se cargan "6 días" y "8 horas" · el monitor cambia de lado entre Q2 y el cierre y sus etiquetas ahí son chicas · de perfil, a Adriana se le ve un solo lente · en la apertura de cada fila las opciones entran con un fundido de 2-3 cuadros · queda navy abajo del texto de la portada (~290 px).
