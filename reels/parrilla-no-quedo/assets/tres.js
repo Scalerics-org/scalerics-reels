@@ -1213,7 +1213,7 @@ function renderAt(tIn) {
     if (t < T.ta1) w = E.clone().lerp(w1, eio(sg(t, T.p2 + 0.02, T.ta1 - 0.01))); else if (t < T.ta1 + 0.34) w = w1; else if (t < T.ta2) { const u = eio(sg(t, T.ta1 + 0.36, T.ta2 - 0.02)); w = w1.clone().lerp(w2, u); w.y += 0.06 * Math.sin(Math.PI * u); } else if (t < T.ta2 + 0.34) w = w2; else { w = w2.clone().lerp(E, 0.35 * eio(sg(t, T.ta2 + 0.36, T.ta2 + 0.6))); }
     BIROME.visible = true; BIROME.scale.setScalar(0.95); BIROME.position.copy(w); orientar(BIROME, V3(1.0, 0.7, 0.7), V3(0, 1, -0.4));
   }
-  if (parte2 && fabian.raiz.visible) celEn(CEL.fabian, fabian, 2, frenteDe(fabian).add(V3(0, 0.25, 0)).multiplyScalar(-1).normalize(), V3(0, 1, 0).addScaledVector(frenteDe(fabian), 0.3).normalize(), 0.15);
+  if (parte2 && fabian.raiz.visible) celEn(CEL.fabian, fabian, 2, frenteDe(fabian).add(V3(0, 0.25, 0)).multiplyScalar(-1).normalize(), V3(0, 1, 0).addScaledVector(frenteDe(fabian), 0.3).normalize(), pa === "Q5f" ? 0.085 : 0.13);
   if (pa === "Q1") celEn(CEL.walter, walter, 2, frenteDe(walter).multiplyScalar(-1).add(V3(0, 0.5, 0)).normalize(), V3(0, 1, 0), 0.08);
   if (pa === "Q3s") { const u = eio(sg(t, T.gira, T.gira + 0.24)), h = manoPos(susana, 1), f0 = V3(0, 0.6, -1).normalize(), f1 = haciaC(h); celEn(CEL.susana, susana, 1, f0.lerp(f1, u).normalize(), V3(0.02, 1, -0.05), lerp(0.13, 0.215, u)); }
   if (raul.raiz.visible && pa !== "C") { const h = manoPos(raul, 1); PINZA.visible = true; PINZA.position.copy(h); orientar(PINZA, pa === "P6" ? V3(-0.2, -1, 0.2) : V3(-0.38, 1, 0), haciaC(h)); }

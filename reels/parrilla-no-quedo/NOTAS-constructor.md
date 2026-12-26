@@ -81,3 +81,15 @@ Voz-resto mínimo 12,6 LU, mediana 23,9. Sin voz, máximo -31,3. La música cort
 - **Pasada:** cada 0,5 s y un cuadro antes y después de cada corte. Salieron el cartelito cortado en una esquina de Q1f, la pinza cortada en los primeros planos y el chip pegado a la burbuja. check: 0 errores.
 - **No hechas:** birome sin mano (aceptada) · f12 sin oído humano · B8 y B9 de guion son de ideas.md y publicación: "Media hora." también cierra `dist-licencia`; no publicar pegado a ese, ni a parrilla-la-cuenta ni a parrilla-comanda.
 - **Render r1** (15 fps): 4 min 13 s, 794 cuadros, 52,95 s, -14,0 LUFS, pico -2,4 dBTP, normalización "linear" de verdad (LRA 14; el medido es 8,0). Sin voz, en el mp4: máximo -31,1. Mirado a 2 cuadros por segundo.
+
+## Corrección r2 (última; 4 medias de arte y las bajas) · 52,9 s, sin tocar voces ni guion hablado
+- **P6:** el rótulo de plata termina en y ~1570 y la cámara (`CAM_6`) mira 24 cm más abajo que el cuadro 0: la carta tachada queda libre arriba. · **"¿Al pan?"** más alta, con cola larga; los tres, con la cámara un 5 % más abierta.
+- **Raúl:** boca chica en "o", sin lengua, después del coro (+0,1 s, sacado del rótulo). En el cierre, sin pinza, manos adelante, sin zapatos ni codo; tarjetas 75-90 px más arriba.
+- **La carta impresa queda abierta toda la parte 1** (Walter ya no la cierra: en P6 aparecía abierta sola). El sonido de la hoja salió.
+- **Pantallas:** orden Tira, Vacío, Provoleta, Ensalada, Flan (también en el celular de Susana); el Flan asoma cortado desde el principio y al cerrarse el entrecot sube hasta "Agua $ 150" (precio de parrilla-la-cuenta).
+  Título "Cómo cerró el sábado", celular separado del rótulo. "se terminó 22:13" más oscuro.
+- Celulares de Fabián y Walter navy, altos y con cámara; "chorizo." resaltado; lámparas fuera de los primeros planos; notificación y ding del 32, 0,1 s después; guion.txt sin Pérez.
+- **Portada:** sello 15 px más abajo; el brillo del ojo, menos salido (sigue en el borde de la pupila). `portada.json` sigue con el `.velo` pegado en `fondo`: la franja negra de arriba es fija en herramientas/portada.html y no hay opción para sacarla.
+- check: 0 errores.
+- **Render FINAL** (30 fps): 8 min 7 s, 1587 cuadros, 52,91 s, 1080x1920, -14,0 LUFS, pico -3,0 dBTP, normalización linear, sin voz máximo -31,0. Mirado: 5 cuadros seguidos en cada corte (y el iris) y el resto a 2 por segundo.
+  Fue el segundo: en el primero el celular de Fabián le rozaba la boca en "Flan." (44,1-44,5).
