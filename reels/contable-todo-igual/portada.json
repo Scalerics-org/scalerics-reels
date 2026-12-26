@@ -1,8 +1,8 @@
 {
- "t": 2.12,
- "chica": "Pronto desde octubre.",
- "grande": "¡Hoy paso!",
- "sello": "TALLERES",
+ "t": 14.4,
+ "chica": "Sueldos de noviembre.",
+ "grande": "¿Todo igual?",
+ "sello": "CONTABLES",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
  "zoom": 1.0,
@@ -12,7 +12,7 @@
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "interlineado": 1.06,
  "separacion": 16,
- "escala_grande": 1.55,
+ "escala_grande": 1.4,
  "sello_top": "285px",
  "titulo_bottom": "288px"
 }

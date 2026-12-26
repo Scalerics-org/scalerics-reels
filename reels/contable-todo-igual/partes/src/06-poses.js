@@ -33,11 +33,11 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 // =====================================================================================================
 // LOS PERSONAJES (Adriana, Lucas y Marcelo: los de la serie contable; Brian y Rodrigo, los dos de la panadería)
 // =====================================================================================================
-const mkP = (cfg) => crearPersonaje({ ...DEFECTO, mejillasBajas: true, dedos: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [], cuelloBotones: false, mangas: "largas", ...cfg });
+const mkP = (cfg) => crearPersonaje({ ...DEFECTO, mejillasBajas: true, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [], cuelloBotones: false, mangas: "largas", ...cfg });
 const adriana = mkP({ nombre: "Adriana", piel: PIEL.clara, pelo: 0x5a4a40, peinado: "melena", lentes: MARCA.navy3, lentesFinos: true, cejasColor: 0x4a3c34, cejaFina: true, pestanas: 0x1a1414, cuelloFino: true, camisa: 0xf7f7f2, cuello: 0xf7f7f2,
   campera: { color: MARCA.navy3, cuello: MARCA.navy3, cierre: MARCA.navy2, abierta: true }, pantalon: MARCA.navy, zapatos: MARCA.navy2, aros: MARCA.cr, labiosPegados: true, labios: 0xa8585a, mejillas: 0xe39282, panza: 1.0, nariz: 0.05, alto: 0.97, sinPatillas: true, sinCejas: true, sinPestanasTrazos: true });
-const lucas = mkP({ nombre: "Lucas", piel: PIEL.trigueña, pelo: PELO.negro, peinado: "corto", cortoMechas: true, cejasColor: 0x1e1a18, lentes: MARCA.navy2, lentesFinos: true, sinPatillas: true, camisa: 0xb9cde0, cuello: 0xb9cde0, pantalon: MARCA.cr2, zapatos: MARCA.navy,
-  campera: { color: 0x3a6b26, cuello: 0x3a6b26, cierre: MARCA.g, abierta: true }, panza: 0.95, nariz: 0.054, mejillas: 0xb8644e, alto: 1.02 });
+const lucas = mkP({ nombre: "Lucas", piel: PIEL.trigueña, pelo: PELO.negro, peinado: "corto", cortoMechas: true, cejasColor: 0x1e1a18, lentes: MARCA.navy2, lentesFinos: true, sinPatillas: true, camisa: 0xf7f7f2, cuello: 0xf7f7f2, pantalon: MARCA.cr2, zapatos: MARCA.navy,
+  campera: { color: 0x5b78a6, cuello: 0x5b78a6, cierre: MARCA.navy2, abierta: true }, panza: 0.95, nariz: 0.054, mejillas: 0xb8644e, alto: 1.02 });
 const marcelo = mkP({ nombre: "Marcelo", piel: PIEL.media, pelo: 0x55524f, peinado: "texturado", texturaAlto: 0.3, barba: 0x4a4644, barbaLarga: 0.3, barbaOpacidad: 0.7, barbaBigote: true, cejasColor: 0x3a3634, cejaGruesa: true,
   camisa: MARCA.cr2, cuello: MARCA.cr, campera: { color: 0x2f5a1c, cuello: 0x2f5a1c, cierre: MARCA.navy3, abierta: true }, pantalon: 0x3a3f4a, zapatos: 0x3b2a20, panza: 1.1, nariz: 0.06, mejillas: 0xd98a78, alto: 1.0 });
 marcelo.raiz.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => { if (m.color && m.color.getHex() === 0x55524f && !m.userData.fijo) { m.userData.fijo = true; m.color.setHex(0x33312f); m.emissive = new THREE.Color(0x55524f); m.emissiveIntensity = 0.5; } }); });   // el mismo gris en todos los planos (contable-honorarios)
@@ -45,6 +45,12 @@ const brian = mkP({ nombre: "Brian", piel: PIEL.morena, pelo: PELO.negro, peinad
 const rodrigo = mkP({ nombre: "Rodrigo", piel: PIEL.clara, pelo: 0x7a4e2e, peinado: "texturado", texturaAlto: 1.0, cejasColor: 0x5a3b28, camisa: 0x5b78a6, cuello: 0x5b78a6, campera: { color: MARCA.cr2, cuello: MARCA.cr2, cierre: MARCA.navy2, abierta: true }, pantalon: MARCA.navy2, zapatos: 0x3b2a20, panza: 0.92, nariz: 0.052, mejillas: 0xe8968a, alto: 1.02 });
 const TODOS = [adriana, lucas, marcelo, brian, rodrigo];
 for (const p of TODOS) { scene.add(p.raiz); if (p.ponerCampera && p.campera) p.ponerCampera(true); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
+// (taller-ya-que-estas r1) el cuello y el ruedo de la campera se cruzaban con la camisa
+for (const p of TODOS) if (p.campera) {
+  const c = p.campera; c.children[1].scale.multiply(V3(1.1, 0.8, 1.16)); c.children[1].position.y = 0.492; c.children[2].scale.multiplyScalar(1.045); c.children[2].position.y = -0.03;
+  p.cuerpo.children.forEach((o) => { if (o.isMesh && o.geometry.type === "TorusGeometry" && Math.abs(o.position.y - 0.5) < 0.01) { o.scale.multiplyScalar(0.86); o.position.y = 0.515; } });
+}
+brian.cuerpo.children.forEach((o) => { if (o.isMesh && Math.abs(o.position.y - 0.42) < 1e-6 && Math.abs(o.position.z - 0.155) < 1e-6) { o.position.set(0, 0.4, 0.19); o.rotation.x = -0.3; } });   // el peto del delantal: el torso lo atravesaba
 const PALMAS = {}; for (const [k, per] of [["a", adriana], ["m", marcelo]]) { PALMAS[k + "D"] = crearManoAbierta(per.cfg.piel); PALMAS[k + "I"] = crearManoAbierta(per.cfg.piel, true); scene.add(PALMAS[k + "D"], PALMAS[k + "I"]); }
 // ---- la cara de Marcelo para la burbuja de audio ----
 let AVATAR_M;
@@ -88,7 +94,7 @@ function poseAdriana(t, pa) {
     const vib = pa === "P2" ? T.vib2 : T.vib3, not = pa === "P2" ? T.nota2 : T.gira3, pr = cara(sent(0.0), E_NEUTRA); TECLEA(pr, t < vib ? t : 0);
     const v = eio(sg(t, vib + 0.12, vib + 0.34)); poneM(pr, mezM(M_(-0.1, 0.22), M_(0.42, 0.22, 0.4, -0.4), v));
     const w = eio(sg(t, not + 0.1, not + 0.4)); if (w > 0) { poneM(pr, mezM(M_(0.42, 0.22, 0.4, -0.4), M_(0.05, -0.02, 0, 0.05), w)); cara(pr, E_CANSADO); pr.ojos.abiertos = lerp(0.95, pa === "P2" ? 0.55 : 0.0, eio(sg(t, not + 0.2, not + 0.5))); }
-    const h = eio(sg(t, not + 0.7, not + 1.05)); pr.manoI = lerpV(pr.manoI, [0.33, 0.2, 0.4], h); pr.codoI = lerpV(pr.codoI, [0.6, -1, 0], h); pr.pide = h; return pr;
+    const h = eio(sg(t, not + 0.7, not + 1.05)); pr.manoI = lerpV(pr.manoI, [0.3, 0.42, 0.34], h); pr.codoI = lerpV(pr.codoI, [0.6, -1, 0], h); pr.pide = h; return pr;
   }
   if (pa === "Q2") { const pr = cara(sent(-0.05), E_AMABLE); TECLEA(pr, 0); const v = eio(sg(t, T.a12 - 0.05, T.a12 + 0.2)) * (1 - eio(sg(t, T.a12 + 0.55, T.a12 + 0.85))); poneM(pr, mezM(M_(-0.35, 0.12, -0.5, -0.2), M_(0.3, 0.02, 0.6, 0.05), v)); return SPK(pr, [T.a12, "a12", 0.7]); }
   if (pa === "Q3") {
@@ -114,7 +120,7 @@ function poseLucas(t, pa) {
   if (!ESTUDIO_P.includes(pa)) return null;
   const vib = pa === "P2" ? T.vib2 : pa === "P3" ? T.vib3 : T.vib4, vue = pa === "P2" ? T.nota2 + 0.35 : pa === "P3" ? T.gira3 - 0.1 : T.vuelve, fin_ = pa === "P2" ? T.p3 : T.p4;
   const f = eio(sg(t, vib + 0.05, vib + 0.3)), v = eio(sg(t, vue, vue + 0.5)), camina = pa === "Q3" ? sg(t, vue + 0.3, T.biz + 0.2) * 0.55 : sg(t, vue + 0.25, fin_ + 0.1);
-  const pr = BASE(lerp(LUC_P.x, 0.57, camina), lerp(LUC_P.z, -0.45, camina), lerp(0.62, -0.4, v), t); cara(pr, E_CONTENTO); pr.paso = v * (camina < 1 ? 0.8 : 0); pr.pasoVel = 9;
+  const pr = BASE(lerp(LUC_P.x, 0.64, camina), lerp(LUC_P.z, -0.45, camina), lerp(0.62, -0.4, v), t); cara(pr, E_CONTENTO); pr.paso = v * (camina < 1 ? 0.8 : 0); pr.pasoVel = 9;
   pr.sobre = pa === "P2" ? "final" : pa === "P3" ? "final2" : "limpio"; pr.manoD = [-0.27, 0.1, 0.32]; pr.codoD = [-1, -0.4, -0.2];
   const pica = 1 - eio(sg(t, vue - 0.02, vue + 0.22)); pr.manoI = lerpV([0.25, 0.1, 0.33], [0.4, 0.42, 0.1], pica); pr.codoI = [1, -0.5, -0.1]; pr.pica = pica;
   poneM(pr, mezM(M_(0.4, 0.05, 0.5, 0), M_(-0.6, 0.02, -0.7, -0.1), f)); if (v > 0) poneM(pr, mezM(M_(-0.6, 0.02, -0.7, -0.1), M_(-0.12, 0.08, -0.3, -0.2), v));

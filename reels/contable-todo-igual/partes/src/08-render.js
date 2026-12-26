@@ -42,12 +42,12 @@ function renderAt(tIn) {
   if (tipo !== "cel" && tipo !== "panel" && pa !== "P4") {
     const adri = pa === "P5i" ? null : poseAdriana(t, pa), pA = ponerP(adriana, adri), pL = ponerP(lucas, poseLucas(t, pa)), pM = ponerP(marcelo, poseMarcelo(t, pa)), pB = ponerP(brian, poseBrian(t, pa)); ponerP(rodrigo, poseRodrigo(t, pa));
     const cv = camera.position.clone(), haciaC = (per, i) => cv.clone().sub(manoPos(per, i));
-    SILLA_A.visible = est; SILLA_A.position.set(ADR.x, 0, ADR.z - 0.02); if (pA) SILLA_A.rotation.y = pA.giro * 0.6;
+    if (pL && pL.z < -2.5) lucas.raiz.visible = false; SILLA_A.visible = est; SILLA_A.position.set(ADR.x, 0, ADR.z - 0.02); if (pA) SILLA_A.rotation.y = pA.giro * 0.6;
     if (pA && pA.palmas) { palma("aI", adriana, 0, 1.15, V3(0.45, 0.85, 0.2), haciaC(adriana, 0)); palma("aD", adriana, 1, 1.15, V3(-0.45, 0.85, 0.2), haciaC(adriana, 1)); }
     if (pA && pA.pide > 0.3) palma("aI", adriana, 0, 1.15, V3(0.75, 0.55, -0.35), haciaC(adriana, 0));
     if (pM && pM.palmas) { palma("mI", marcelo, 0, 1.25, V3(0.45, 0.85, 0.2), haciaC(marcelo, 0)); palma("mD", marcelo, 1, 1.25, V3(-0.45, 0.85, 0.2), haciaC(marcelo, 1)); }
     // el sobre de Lucas: fijo delante del pecho, girado hacia la cámara
-    if (pL && pL.sobre) { const S = SOBRES[pL.sobre]; S.visible = true; S.position.copy(lucas.cuerpo.localToWorld(V3(0, 0.1, 0.45))); S.rotation.set(-0.12, pL.sale ? pL.giro : pL.giro * 0.55, 0.03); }
+    if (pL && pL.sobre && lucas.raiz.visible) { const S = SOBRES[pL.sobre]; S.visible = true; S.position.copy(lucas.cuerpo.localToWorld(V3(0, 0.1, 0.45))); S.rotation.set(-0.12, pL.sale ? pL.giro : pL.giro * 0.55, 0.03); }
     if (pL && pL.pica > 0) { const w = puertaG.localToWorld(V3(PTA.x1 - PTA.x0 - 0.17, 1.0, 0.12)); pL.manoI = lerpV(pL.manoI, aCuerpo(lucas, w), pL.pica); lucas.poner(pL); lucas.raiz.updateMatrixWorld(true); }
     // los recibos en las manos
     const enMano = (R, per, i, dx, dy, dz, ry = 0, rz = 0) => { R.visible = true; R.position.copy(manoPos(per, i)).add(V3(dx, dy, dz)); R.rotation.set(-0.08, ry, rz); };
@@ -65,7 +65,7 @@ function renderAt(tIn) {
   ponerCelu(false);
   if (tipo === "recibo") { const R = REC.nov; R.updateMatrixWorld(true); camPantalla(R, V3(0, 0.03, 0.004), V3(0, 0, 1), REC_H, lerp(0.54, 0.57, eio(sg(t, T.p5i, T.p5m))), 38, t); }
   if (tipo === "cel") {
-    ponerCam([0, 1.5, 3, 0, 1.5, 0, 40], t, true); const e = 0.94 + 0.06 * eo(sg(t, pl[1], pl[1] + 0.2)); ponerCelu(true, e);
+    ponerCam([0, 1.5, 3, 0, 1.5, 0, 40], t, true); ponerCelu(true);
     if (pa === "Q1m") dibujarMensaje(pu(sg(t, T.abre - 0.03, T.abre + 0.34)));
     if (pa === "Q1n") dibujarLista(0, 1, -1);
     if (pa === "Q4i") dibujarLista(6, 0, -1, -1, pu(sg(t, T.q4i + 0.27, T.q4i + 0.61)));

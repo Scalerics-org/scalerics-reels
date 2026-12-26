@@ -43,7 +43,7 @@ const CAM_B = [PX - 0.02, 1.62, 3.75, PX - 0.12, 1.44, 0, 37];                //
 const CAM_5A = [PX - 0.06, 1.6, 4.9, PX + 0.13, 1.38, 0.4, 38];
 const CAM_5 = [PX + 0.2, 1.6, 4.9, PX + 0.14, 1.4, 0.4, 38];              // Marcelo y Adriana: P5 = Q4 = Q4n
 const CAM_5M = [PX - 0.1, 1.56, 3.35, PX - 0.18, 1.45, 0, 37];             // Marcelo, medio, con el delantal atrás
-const CAM_5R = [PX - 0.36, 1.5, 3.0, PX - 0.385, 1.33, 0, 38];             // los dos recibos juntos
+const CAM_5R = [PX - 0.35, 1.5, 3.0, PX - 0.365, 1.33, 0, 38];             // los dos recibos juntos
 const CAM_5X = [PX + 0.36, 1.45, 3.7, PX + 0.66, 1.38, 0.7, 36];             // Adriana, medio
 const CAM_R = [PX + 0.05, 1.5, -0.2, PX + 0.34, 1.44, 3.0, 40];             // Rodrigo en la puerta, desde el mostrador
 const CAM_C = [0.12, 1.32, 4.15, 0.06, 0.84, 0.4, 38];
@@ -60,7 +60,7 @@ const PLANOS = [
   ["P5i", T.p5i, "recibo"],
   ["P5m", T.p5m, fijo(T.p5m, CAM_5M, T.p5x, 0.03)],
   ["P5x", T.p5x, fijo(T.p5x, CAM_5X, T.p5p, 0.06)],
-  ["P5p", T.p5p, [[T.p5p, ...CAM_5M], [T.saca + 0.15, ...CAM_5M], [T.saca + 0.7, ...CAM_5R], [T.p5f, ...push(CAM_5R, 0.07)]]],
+  ["P5p", T.p5p, [[T.p5p, ...CAM_5M], [T.saca + 0.15, ...CAM_5M], [T.saca + 0.7, ...CAM_5R], [T.p5f, ...push(CAM_5R, 0.04)]]],
   ["P5f", T.p5f, fijo(T.p5f, push(CAM_5X, 0.06), P1, 0.14)],
   // ---- parte 2 ----
   ["Q1", T.q1, fijo(0, CAM_B, 1, 0.0)],

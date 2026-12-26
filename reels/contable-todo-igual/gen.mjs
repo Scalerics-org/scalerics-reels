@@ -183,8 +183,8 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
     P svg.manchas { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; }
     P .texto { position: absolute; left: 0; right: 0; top: 650px; text-align: center; transform: rotate(-4deg); }
     P .linea { display: block; font: 900 158px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
-    P .linea.a { font-size: 190px; } P .linea.fuerte { font-size: 146px; margin: 10px 0 14px; } P .linea.fuerte .l { color: ${NAVY}; -webkit-text-stroke: 20px ${CR}; text-shadow: none; }
-    P .linea.d { font-size: 170px; margin-top: 22px; }
+    P .linea.a { font-size: 190px; } P .linea.fuerte { font-size: 126px; margin: 10px 0 14px; } P .linea.fuerte .l { color: ${NAVY}; -webkit-text-stroke: 20px ${CR}; text-shadow: none; }
+    P .linea.d { font-size: 146px; margin-top: 22px; }
     P .l { display: inline-block; position: relative; color: ${CR}; -webkit-text-stroke: 16px ${NAVY}; paint-order: stroke fill; text-shadow: 0 16px 0 ${NAVY}, 10px 16px 0 ${NAVY}; }
     P .esp { display: inline-block; width: 0.32em; }`,
     html: `      <div class="fondo"></div>
@@ -294,7 +294,7 @@ whoosh(T.p1b - 0.04, -45); panaderia(T.p1b, T.p2); s("sfx/k-plato-000.wav", T.p1
 calle(T.p2, T.p4, -50); whoosh(T.p2 - 0.04, -45); s("sfx/k-metal-click.wav", T.p2 + 0.06, 0, { techo: -36, extra: 2 }); noti(T.vib2 + 0.2, -36); voz("m3", T.m3, 0.5); pasos(T.nota2 + 0.75, T.p3 - 0.05, -40, 0.3);
 whoosh(T.p3 - 0.04, -45); s("sfx/k-metal-click.wav", T.p3 + 0.04, 0, { techo: -36, extra: 2 }); noti(T.vib3 + 0.2, -36); voz("m4", T.m4, 0.5); pasos(T.gira3 + 0.1, T.p4 - 0.05, -40, 0.28);
 // P4: los sobres, sin música
-aire(T.p4, T.p5a, -51); papel(T.p4 - 0.02, -36, { extra: 2 }); s("sfx/k-chapa-pesada.wav", T.rot, 20, { techo: -38, pico: -3, extra: 3.8, hp: 250 }); s("sfx/birome.wav", T.p4 + 0.55, 0, { techo: -39, dur: 0.45, fin: 0.1, extra: 2 }); s("sfx/k-chapa-pesada.wav", T.rot2, 20, { techo: -38, pico: -3, extra: 4.5, hp: 180, vel: 0.72 });
+aire(T.p4, T.p5a, -51); papel(T.p4 - 0.02, -38); s("sfx/k-chapa-pesada.wav", T.rot, 20, { techo: -38, pico: -3, extra: 3.8, hp: 250 }); s("sfx/birome.wav", T.p4 + 0.55, 0, { techo: -39, dur: 0.45, fin: 0.1, extra: 2 }); s("sfx/k-chapa-pesada.wav", T.rot2, 20, { techo: -38, pico: -3, extra: 4.5, hp: 180, vel: 0.72 });
 // P5
 lleno(T.p5a, T.p5p + 0.02, 8.0, -40); panaderia(T.p5a, T.p5p); whoosh(T.p5a - 0.04, -46); hoja(T.da - 0.06, -37); whoosh(T.p5 - 0.04, -46); voz("m5", T.m5, 0.5); hoja(T.p5i - 0.06, -37); voz("a6", T.a6, 0.5); whoosh(T.p5m - 0.04, -48); voz("m7", T.m7, 0.5); whoosh(T.p5x - 0.04, -48); voz("a8", T.a8, 0.5);
 aire(T.p5p, P1, -52); voz("m9", T.m9, 0.5); s("sfx/madera-tabla.wav", T.saca + 0.02, 0, { techo: -36, dur: 0.4, fin: 0.12, extra: 3 }); hoja(T.saca + 0.42, -36); s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.56, fin: 0.2 });
@@ -309,7 +309,7 @@ lleno(P2 + 0.1, T.q4p, 0.8, -43.8, { fi: 0.3 }); panaderia(P2, T.q1m, -50);
 vibra(T.vibq, 0.42, -37); noti(T.vibq + 0.42, -37); whoosh(T.q1m - 0.04, -47); toque(T.abre, -36); whoosh(T.q1t - 0.04, -47); voz("m2", T.m2b, 0.5); pop(T.q1n + 0.02, -41); voz("m11", T.m11, 0.5); whoosh(T.q1c - 0.04, -48);
 for (const k of ["k1", "k2", "k3", "k4", "k5", "k6"]) { toque(T[k], -36); pop(T[k] + 0.07, -42); }
 toque(T.conf, -35); ding(T.conf + 0.1, -37);
-calle(T.q2, T.q4, -50); whoosh(T.q2 - 0.04, -46); voz("a12", T.a12, 0.5); whoosh(T.q2p - 0.04, -47); voz("l13", T.l13, 0.5); noti(T.hec, -37); ding(T.hec + 0.1, -37);
+calle(T.q2, T.q4, -50); whoosh(T.q2 - 0.04, -46); voz("a12", T.a12, 0.5); whoosh(T.q2p - 0.04, -47); voz("l13", T.l13, 2); noti(T.hec, -37); ding(T.hec + 0.1, -37);
 whoosh(T.q3 - 0.04, -46); s("sfx/k-metal-click.wav", T.q3 + 0.06, 0, { techo: -36, extra: 2 }); noti(T.vib4 + 0.2, -36); voz("m14", T.m14, 0.5); pasos(T.sale + 0.3, T.sale + 0.95, -38, 0.17); s("sfx/puerta-abre.wav", T.sale + 0.12, 0, { techo: -37, dur: 0.6, fin: 0.15 }); ding(T.sale + 0.32, -39);
 whoosh(T.q4 - 0.04, -46); panaderia(T.q4, T.q4p, -50); voz("m15", T.m15, 0.5); s("sfx/campanita.wav", T.camp, 0, { techo: -34, extra: 3 }); voz("r16", T.r16, 0.5);
 aire(T.q4p, T.c, -52); toque(T.q4i + 0.3, -36); voz("m17", T.m17, 0.5);
@@ -405,7 +405,7 @@ const host = ([id, a, d], i, z) => `      <div id="el-${id}" class="scene" style
 const abajo = ESC.filter((e) => e[3] === "abajo").map((e, i) => host(e, 20 + i, 1)).join("\n"); // el cartel va siempre
 const arriba = capa("arriba").map((e, i) => host(e, i, 3)).join("\n");
 const ROT = r2(P1), IRIS = r2(P2 - 0.3);
-const IRIS_C = "540px 900px";   // el iris abre sobre Marcelo
+const IRIS_C = "300px 880px";   // el iris abre sobre Marcelo
 fs.writeFileSync("index.html", `<!doctype html>
 <html lang="es">
   <head>
