@@ -1,7 +1,7 @@
 Comentá RETIRO y te mando cómo funciona para tu taller.
 
 "¡Hoy paso!" Y pasó: de largo. Dos meses con el auto pronto: 9 semanas, 9 autos que no entraron, $ 58.500, y el arreglo sin cobrar.
-Automatizamos el retiro en tu taller: cuando cerrás la orden, a tu cliente le llega por WhatsApp el total, el link para pagar, si quiere, antes de venir, y las horas para venir a buscarlo. Elige con un toque, y si no vino, le llega un recordatorio. Vos ves en un panel qué autos están prontos y desde cuándo.
+Automatizamos el retiro en tu taller: cuando cerrás la orden, a tu cliente le llega por WhatsApp el total, las horas para venir a buscarlo y un link por si quiere pagar antes. Elige con un toque, y si no vino, le llega un recordatorio. Vos ves en un panel qué autos están prontos y desde cuándo.
 
 ¿Cuánto tiempo te dejaron un auto pronto sin retirar?
 

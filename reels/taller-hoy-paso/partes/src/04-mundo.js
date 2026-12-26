@@ -56,19 +56,19 @@ const E_ESP = { a: -(1.5 / 2 + 0.04) * S_AUTO, y: 0.9 * S_AUTO, b: (3.05 / 2 - 1
 {
   REPAS.position.set(-0.55, Y_CAPO, 0.98); REPAS.rotation.y = 1.45;
   CAMP.position.set(-E_ESP.a + 0.1, E_ESP.y + 0.05, E_ESP.b); CAMP.rotation.y = -CARW.giro;
-  PLANTA_1.scale.setScalar(0.72); PLANTA_1.position.set(-0.45, Y_CAPO, 1.55); PLANTA_1.rotation.y = 0.3; PLANTA_2.scale.setScalar(0.85); PLANTA_2.position.set(-0.3, Y_CAPO, 1.5); PLANTA_2.rotation.y = 0.3;
+  PLANTA_1.scale.setScalar(0.72); PLANTA_1.position.set(-0.45, Y_CAPO, 1.62); PLANTA_1.rotation.y = 0.3; PLANTA_2.scale.setScalar(0.85); PLANTA_2.position.set(-0.3, Y_CAPO, 1.5); PLANTA_2.rotation.y = 0.3;
   TELA.position.set(0.7 * S_AUTO, Y_CAPO + 0.005, 0.47 * S_AUTO); TELA.rotation.set(0, -Math.PI / 2, 0.3, 'YXZ');
 }
 // (r1) la lámpara y la cubierta colgadas de la viga: que se vea que es un taller
 const COLG = new THREE.Group(); scene.add(COLG);
-{ const c = crearCubierta(); c.rotation.set(Math.PI / 2, 0.0, 0.25); c.scale.setScalar(0.62); c.position.set(2.2, 2.46, -4.75); COLG.add(c); COLG.add(caja(0.012, 0.9, 0.012, M.acero, 2.2, 3.05, -4.75, 0.004)); COLG.add(caja(0.1, 0.05, 0.05, M.g, 2.2, 2.66, -4.7, 0.01)); sombras(COLG); }
+{ const c = crearCubierta(); c.rotation.set(Math.PI / 2, 0.0, 0.25); c.scale.setScalar(0.46); c.position.set(2.22, 2.66, -4.75); COLG.add(c); COLG.add(caja(0.012, 0.9, 0.012, M.acero, 2.22, 3.25, -4.75, 0.004)); COLG.add(caja(0.1, 0.05, 0.05, M.g, 2.22, 2.81, -4.7, 0.01)); sombras(COLG); }
 // n = 0 nada · 1 el mate · 2 + campera y planta chica · 3 planta enorme y telaraña
 function ponerMueble(n) { REPAS.position.set(n === 3 ? 0.35 : -0.55, Y_CAPO, n === 3 ? 1.12 : 0.98); MUEBLE.visible = n > 0; REPAS.visible = n >= 1; CAMP.visible = n >= 2; PLANTA_1.visible = n === 2; PLANTA_2.visible = TELA.visible = n >= 3; }
 // ---- la llave del auto con su llavero verde y la etiqueta crema (P1: Óscar la tiene en alto) ----
 const LLAVE_A = new THREE.Group(); scene.add(LLAVE_A);
 {
   const aro = mesh(new THREE.TorusGeometry(0.026, 0.005, 8, 20), M.acero, 0, 0, 0); LLAVE_A.add(aro);
-  LLAVE_A.add(caja(0.05, 0.075, 0.022, M.navy, -0.025, -0.062, 0, 0.01)); LLAVE_A.add(caja(0.017, 0.08, 0.008, M.acero, -0.025, -0.135, 0, 0.002));
+  LLAVE_A.add(caja(0.05, 0.075, 0.022, M.navy, -0.025, -0.062, 0, 0.01)); LLAVE_A.add(caja(0.02, 0.08, 0.008, mat(0xe4e8ee, 0.35, { emissive: 0x9aa4b0, emissiveIntensity: 0.35 }), -0.025, -0.135, 0, 0.002));
   LLAVE_A.add(caja(0.062, 0.1, 0.014, M.g, 0.036, -0.075, 0.004, 0.008)); LLAVE_A.add(caja(0.036, 0.012, 0.016, M.navy, 0.036, -0.06, 0.005, 0.002)); LLAVE_A.add(caja(0.036, 0.012, 0.016, M.navy, 0.036, -0.085, 0.005, 0.002));
   LLAVE_A.scale.setScalar(1.9); sombras(LLAVE_A);
 }

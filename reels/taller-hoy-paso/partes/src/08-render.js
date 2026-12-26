@@ -105,11 +105,11 @@ function globos(t, pa) {
   const fase = (k, ti, c = CORTE[k]) => { const tc = ti + c; return t < tc ? [GL[k + "a"], ent(ti - 0.04)] : [GL[k], 0.94 + 0.06 * bk(sg(t, tc, tc + 0.18))]; };
   const habla = (k, per, t0, { sobre = 100, dual = false, minY = 330, dx = 0, hasta = 99 } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
   // la burbuja del que pasa va con él, pero no sale de cuadro
-  if (pa === "P1") { if (t < T.w2 - 0.06) { const g = t < T.o1 + CORTE.o1 ? GL.o1a : GL.o1; hablar(g, oscar, t < T.o1 + CORTE.o1 ? 1 : 0.94 + 0.06 * bk(sg(t, T.o1 + CORTE.o1, T.o1 + CORTE.o1 + 0.18)), 1, 0, lerp(486, 330, eio(sg(t, T.sube + 0.01, T.sube + 0.16))), 1860, 60); } habla("w2", walter, T.w2, { sobre: 60 }); }
+  if (pa === "P1") { if (t < T.w2 - 0.06) { const g = t < T.o1 + CORTE.o1 ? GL.o1a : GL.o1; hablar(g, oscar, t < T.o1 + CORTE.o1 ? 1 : 0.94 + 0.06 * bk(sg(t, T.o1 + CORTE.o1, T.o1 + CORTE.o1 + 0.18)), 1, 0, lerp(494, 330, eio(sg(t, T.sube + 0.01, T.sube + 0.16))), 1860, 60); } habla("w2", walter, T.w2, { sobre: 60 }); }
   if (pa === "P1m") habla("m3", maxi, T.m3);
   if (pa === "P2") habla("w2", walter, T.w2b, { sobre: 60 });
-  if (pa === "P3") { habla("g4", graciela, T.g4, { sobre: 60, hasta: T.o5 - 0.05 }); habla("o5", oscar, T.o5, { sobre: 60, hasta: T.w2c - 0.05 }); habla("w2", walter, T.w2c, { sobre: 60 }); }
-  if (pa === "P4") { rot("plata", T.rot, 1190); rot("cobrar", T.rot2, 1535); }
+  if (pa === "P3") { habla("g4", graciela, T.g4, { dual: true, sobre: 60, hasta: T.o5 - 0.05 }); habla("o5", oscar, T.o5, { sobre: 60, hasta: T.w2c - 0.05 }); habla("w2", walter, T.w2c, { sobre: 60 }); }
+  if (pa === "P4") { rot("plata", T.rot, 1212); rot("cobrar", T.rot2, 1560); }
   if (pa === "P5") { habla("g6", graciela, T.g6, { hasta: T.w7 - 0.05 }); habla("w7", walter, T.w7, { dual: true }); }
   if (pa === "P5g") habla("g8", graciela, T.g8);
   if (pa === "P5w") habla("w9", walter, T.w9, { dual: true });
@@ -117,12 +117,12 @@ function globos(t, pa) {
   if (["P1", "P2", "P3", "Q1p"].includes(pa) && walter.raiz.visible && enPantalla(bocaW(walter))[0] > 1190) GL.w2.visible = false;   // ya salió de cuadro
   if (pa === "Q1w" && t >= T.vibra + 0.08) ponerGlobo(GL.msj, coronillaPx(walter)[0], 560, ent(T.vibra + 0.08), coronillaPx(walter), 1);
   if (pa === "Q2m") { habla("m11", maxi, T.m11, { hasta: T.o12 - 0.05 }); habla("o12", oscar, T.o12); }
-  if (pa === "Q2") rot("q2", T.q2 + 0.35, 1555);
+  if (pa === "Q2") rot("q2", T.q2 + 0.35, 1584);
   if (pa === "Q3") habla("w13", walter, T.w13, { sobre: 60 });
   if (pa === "Q3m") habla("m3", maxi, T.m3b);
   if (pa === "Q4" || pa === "Q4b") rot("q4", T.q4 + 0.06, 330);
-  if (pa === "Q5") habla("g14", graciela, T.g14);
-  if (pa === "Q5w") habla("w9", walter, T.w9b, { dual: true, hasta: T.arranca + 0.2 });
+  if (pa === "Q5") habla("g14", graciela, T.g14, { dual: true });
+  if (pa === "Q5w") habla("w9", walter, T.w9b, { dual: true, minY: 205, sobre: 70, hasta: T.arranca + 0.2 });
   if (pa === "Q5p") habla("g16", graciela, T.g16, { sobre: 60 });
   if (pa === "Q5h" && t >= T.o17 - 0.04) ponerGlobo(GL.o17, 540, 420, ent(T.o17 - 0.04), null, 1);
 }

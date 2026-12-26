@@ -5,7 +5,7 @@ G2("o1", ["¡Walter!", "¡Tu auto", "[está pronto!]"], 84, [1, 2]); GL.o1a = cr
 GL.w2 = crearGlobo(["[¡Hoy paso!]"], 124);
 GL.msj = crearGlobo(["Mensaje del taller"], 64);
 GL.m3 = crearGlobo(["Y [pasó.]"], 130);
-GL.g4 = crearGlobo(["Óscar,", "[¿me lo mirás?]"], 84);
+G2("g4", ["Óscar,", "[¿me lo mirás?]"], 84, [1]);
 GL.o5 = crearGlobo(["Cuando", "[pase Walter.]"], 88);
 GL.g6 = crearGlobo(["Walter,", "[¿y el auto?]"], 92);
 G2("w7", ["En el taller.", "[Hace dos meses.]"], 82, [1]);
@@ -14,8 +14,8 @@ G2("w9", ["No lo apures.", "[Es prolijo.]"], 92, [1]);
 GL.m11 = crearGlobo(["¿Y si [no viene?]"], 92);
 GL.o12 = crearGlobo(["Le [escribe.]"], 112);
 GL.w13 = crearGlobo(["Cinco y media,", "¿no?"], 92);
-GL.g14 = crearGlobo(["Óscar,", "[¿y el mío?]"], 96);
-GL.g16 = crearGlobo(["[¡Mañana paso!]"], 108);
+G2("g14", ["Óscar,", "[¿y el mío?]"], 96, [1]);
+GL.g16 = crearGlobo(["[¡Mañana paso!]"], 98);
 GL.o17 = crearGlobo(["[¿A qué hora?]"], 116);
 const ROT_ = {
   plata: crearRotulo([["9 semanas, 9 autos", null, 62], ["que no entraron:", null, 62], ["$ 58.500", ROJO, 128]], 50),
@@ -27,8 +27,8 @@ const ROT_ = {
 let planoActual = "P1";
 const CAM_0 = [1.6, 1.9, -0.13, 1.6, 1.42, -4.13, 36];            // el cuadro 0 (P1, P2, P3, Q1, Q1w, Q1p, Q3, Q4, Q5p)
 const CAM_H = [1.56, 1.9, -0.1, 1.56, 1.48, -4.2, 38], CAM_M = [1.56, 1.9, -0.5, 1.56, 1.48, -4.2, 38], CAM_Q4 = [-1.7, 2.5, -0.1, 1.35, 1.0, -2.65, 54];            // los dos con la vereda atrás
-const CAM_4 = [1.9, 2.0, 3.0, 1.95, 0.95, -1.65, 45];            // el mueble
-const CAM_5 = [1.5, 1.6, -9.9, 1.5, 1.42, -5.0, 44], CAM_5W = [1.5, 1.6, -9.5, 1.5, 1.46, -5.0, 42], CAM_5O = [1.9, 1.6, -6.9, 1.62, 1.48, -4.3, 44];
+const CAM_4 = [1.9, 2.0, 3.0, 1.95, 1.28, -1.65, 45];            // el mueble
+const CAM_5 = [1.5, 1.6, -9.9, 1.5, 1.42, -5.0, 44], CAM_5W = [1.5, 1.6, -9.75, 1.5, 1.46, -5.0, 42], CAM_5O = [1.9, 1.6, -6.9, 1.62, 1.48, -4.3, 44];
 const CAM_5G = [1.95, 1.62, -2.35, 1.98, 1.5, -5.5, 44];
 const CAR_5 = (t) => ({ x: 2.3 - 5.5 * Math.pow(Math.max(0, t - T.arranca), 1.7) * 1.4, z: ZF - 2.75, giro: -Math.PI / 2 });
 const CAM_5S = [1.62, 1.7, -2.6, 1.7, 1.42, -6, 44], CAM_5V = [1.95, 1.6, -4.4, 2.05, 1.44, -7.4, 44], CAM_5D = [1.65, 1.6, -8.3, 1.65, 1.46, -4.7, 42];
@@ -45,7 +45,7 @@ const PLANOS = [
   ["P5", T.p5, fijo(T.p5, CAM_5, T.p5g, 0.02)],
   ["P5g", T.p5g, fijo(T.p5g, CAM_5G, T.p5o, 0.08)],
   ["P5o", T.p5o, fijo(T.p5o, CAM_5O, T.p5w, 0.03)],
-  ["P5w", T.p5w, fijo(T.p5w, CAM_5W, T.p5f, 0.02)],
+  ["P5w", T.p5w, fijo(T.p5w, CAM_5W, T.p5f, 0.01)],
   ["P5f", T.p5f, fijo(T.p5f, push(CAM_5O, 0.08), P1, 0.12)],
   // ---- parte 2 ----
   ["Q1", T.q1, fijo(0, CAM_0, 1, 0.0)],
