@@ -529,7 +529,7 @@ export function crearPersonaje(cfg) {
       bocaLinea.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, c.labios ? 0.013 : 0.011, 6, false);
     }
     const ab = cl(abierta);
-    bocaAbierta.visible = lengua.visible = ab > 0.04;
+    bocaAbierta.visible = lengua.visible = ab > 0.04; if (ancho < 0.5) lengua.visible = false;   // (no-quedo r2) la boca chica en "o", sin lengua
     bocaAbierta.scale.set(w * 0.85, 0.008 + ab * 0.05, 0.012);
     bocaAbierta.position.y = c.labiosPegados ? (-ab * 0.045 * 0.25 - 0.004) - (0.008 + ab * 0.05) * 0.75 : -ab * 0.028 - sonrisa * 0.008;
     if (c.labioContorno && ab > 0.04) { bocaAbierta.scale.set(w * 0.84, 0.01 + ab * 0.05, 0.01); bocaAbierta.position.y = -ab * 0.026 + sonrisa * 0.006; }

@@ -57,8 +57,8 @@ T.p5 = r2(fin("f12") + 0.26); T.r13 = r2(T.p5 + 0.42);
 T.p5g = r2(fin("r13") + 0.1); T.cierraO = r2(T.p5g + 0.22); T.coro = r2(T.p5g + 0.92);
 T.p5r = r2(fin("coro") + 0.06);
 // P6 · el encuadre del cuadro 0, vacío · la plata · Fabián a cámara
-T.p6 = r2(T.p5r + 0.42); T.rot = r2(T.p6 + 0.3); T.camF = r2(T.p6 + 1.86);
-const P1 = r2(T.p6 + 2.36);
+T.p6 = r2(T.p5r + 0.52); T.rot = r2(T.p6 + 0.3); T.camF = r2(T.p6 + 1.78);
+const P1 = r2(T.p6 + 2.26);
 const P2 = r2(P1 + LEN.nar + 0.14);
 // ---- parte 2 ----
 // Q1 · otro sábado, el mismo cuadro: "¡Quedó!" "¡Quedó!"
@@ -234,7 +234,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 90px; right: 90px; top: 1050px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 90px; right: 90px; top: 975px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 132px/1.12 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 30px; margin-top: 4px; }
@@ -253,7 +253,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 70px; right: 70px; top: 1488px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 70px; right: 70px; top: 1398px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 46px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Lo que se termina</div><div class="a">desaparece de la carta</div><div class="b">scalerics.com</div></div>`,
@@ -298,7 +298,7 @@ musica(0, r2(fin("w7") + 0.03), 0, -39.5);                 // corta seca antes d
 voz("w1", T.w1, 0.5); corte(T.p1f, -52); voz("f2", T.f2, 0.5); corte(T.p1g, -52); voz("g3", T.g3, 0.5); voz("f4", T.f4, -1.5);
 corte(T.p2, -48); pop(T.tira, -43); birome(T.ta1); pop(T.prov, -43); birome(T.ta2);
 corte(T.p3, -52); voz("l5", T.l5, 0.5); voz("f6", T.f6, 0.5);
-corte(T.p4w, -52); s("sfx/k-page-turn.wav", T.cierraC, 0, { techo: -38 }); voz("w7", T.w7, 0.5);
+corte(T.p4w, -52); voz("w7", T.w7, 0.5);
 tictac(T.p4f + 0.1, T.f8 - 0.05); voz("f8", T.f8, 0.5); tictac(fin("f8") + 0.06, T.p4v, -45);
 musica(T.p4v, r2(fin("l11") + 0.05), 6.0, -42, 0.15); corte(T.p4v, -54); voz("w9", T.w9, 0); corte(T.p4g, -54); voz("f10", T.f10, 0.5); corte(T.p4m, -54); voz("l11", T.l11, 0.5); corte(T.p4x, -54); voz("f12", T.f12, -3);
 musica(T.p5, r2(fin("r13") + 0.04), 9.0, -40, 0.05); entraRaul(T.p5); voz("r13", T.r13, 0.5); corte(T.p5g, -54); voz("coro", T.coro, 0.5); corte(T.p5r, -52);
@@ -313,11 +313,11 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 salon(P2, T.q4, -48); fuego(P2, T.q4, -50);
 musica(P2, r2(fin("s18") + 0.04), 0.8, -41, 0.25, 0.03);     // corta seca después de "Acá no está."
 voz("w1", T.w1b, 0.5); corte(T.q1f, -52); ding(T.baja + 0.02, -40); voz("f16", T.f16, 0.5); voz("g3", T.g3b, 0); ding(T.vac + 0.02, -40); voz("f17", T.f17, 0.5);
-corte(T.q2, -47); pop(T.mesa5, -40); toque(T.baja2 - 0.02, -35); pop(T.mesa9, -42); noti(T.mesa9 + 0.17, -40.5); tic(T.gris, -40); s("sfx/whoosh-short.mp3", T.cierra, 0, { techo: -38 }); ding(T.cierra + 0.4, -38); pop(T.rotG, -42); pop(T.q4 + 0.28, -45);
+corte(T.q2, -47); pop(T.mesa5, -40); toque(T.baja2 - 0.02, -35); pop(T.mesa9, -42); noti(T.mesa9 + 0.27, -40.5); tic(T.gris, -40); s("sfx/whoosh-short.mp3", T.cierra, 0, { techo: -38 }); ding(T.cierra + 0.4, -38); pop(T.rotG, -42); pop(T.q4 + 0.28, -45);
 corte(T.q3, -50); entraRaul(T.q3); voz("r13", T.r13b, 0.5); corte(T.q3s, -54); s("sfx/k-cloth_1.wav", T.gira, 0, { techo: -42 }); voz("s18", T.s18, 0.5);
 s("sfx/bsb-pip.wav", T.q3i + 0.04, 0, { techo: -36 }); corte(T.q3r, -54); voz("r19", T.r19, 0.5);
 musica(r2(fin("r19") + 0.02), r2(fin1("w7b", "w7") + 0.05), 3.0, -42.6, 0.06); ding(T.q3t + 0.05, -38);
-corte(T.q4, -46); for (let i = 0; i < 3; i++) tic(T.q4 + 0.14 + i * 0.12, -42); s("sfx/key-press.mp3", T.compra, 0, { techo: -34 }); s("sfx/key-press.mp3", T.compra + 0.14, 0, { techo: -36 }); ding(T.compra + 0.36, -37);
+corte(T.q4, -46); for (let i = 0; i < 3; i++) tic(T.q4 + 0.14 + i * 0.12, -42); s("sfx/key-press.mp3", T.compra, 0, { techo: -34 }); s("sfx/key-press.mp3", T.compra + 0.14, 0, { techo: -36 }); ding(T.compra + 0.46, -37);
 salon(T.q5, T.c, -52); fuego(T.q5, DUR, -50); corte(T.q5, -52); voz("w7", T.w7b, 0.5); corte(T.q5f, -54); voz("f20", T.f20, 0.5); corte(T.q5w, -54); voz("w21", T.w21, 0.5); tictac(T.q5r + 0.08, T.f22 - 0.05); voz("f22", T.f22, 0.5);
 // C · Raúl a cámara
 musica(T.c - 0.02, DUR, 8.0, -40, 0.08, 0.6); corte(T.c, -44); s("sfx/chisporroteo.wav", T.c, 0, { techo: -46, dur: r2(DUR - T.c), fin: 0.4 }); voz("r23", T.r23, 0.5); pop(T.palabra + 0.02, -40); pop(T.cierre + 0.05, -44);

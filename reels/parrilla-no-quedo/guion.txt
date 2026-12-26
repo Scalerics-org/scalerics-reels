@@ -12,7 +12,7 @@ FABIÁN: No quedó.
 LEANDRO: ¿Flan?
 [Fabián contesta casi encima]
 FABIÁN: No quedó.
-[7,2-14,2 · P4 · remate · Walter cierra la carta y la apoya en la mesa]
+[7,2-14,2 · P4 · remate · Walter levanta la vista de la carta]
 WALTER: ¿Qué te queda?
 [pausa de 1,0 s, música cortada · Fabián mira el reloj de la pared: 22:10]
 FABIÁN: Dos horas.
@@ -41,7 +41,7 @@ GRACIELA: ¿Vacío?
 [Fabián, cada vez más feliz]
 FABIÁN: ¡Quedó!
 [28,0-32,2 · Q2 · sin voz · la carta en el celular de la mesa, a pantalla llena: "Entrecot $ 950 · quedan 3" → Fabián marca el pedido → "quedan 2" → avisos afuera del celular: "22:11 · Mesa 5 · Entrecot × 1" y "22:13 · Mesa 9 · Entrecot × 2" → "se terminó" → el renglón se cierra y los de abajo suben · rótulo "Se terminó: sale de la carta / en todas las mesas"]
-[32,2-39,2 · Q3 · remate · chip "22:14." · la mesa de al lado: Susana y Pérez, con el celular · Raúl llega con la pinza, igual de orgulloso · el mismo audio de P5]
+[32,2-39,2 · Q3 · remate · chip "22:14." · la mesa de al lado: Susana, con el celular · Raúl llega con la pinza, igual de orgulloso · el mismo audio de P5]
 RAÚL: Les recomiendo el entrecot.
 [Susana mira la carta en el celular, le muestra]
 SUSANA: Acá no está.

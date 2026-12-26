@@ -40,7 +40,7 @@ function crearInserto(nombre, IW, IH, cx, cy, tipo) {
 crearInserto("carta", 880, 1210, 540, 760, "mesa");
 crearInserto("raul", 880, 1300, 540, 940, "navy");
 crearInserto("tira", 880, 1300, 540, 940, "navy");
-crearInserto("resumen", 880, 1400, 540, 880, "navy");
+crearInserto("resumen", 880, 1400, 540, 845, "navy");
 function ponerInserto(nombre, dibujo, t, zoom = 1) {
   const I = INSERTOS[nombre], k = halfK(); I.g.visible = true; I.g.position.set(0, 0, -1); I.g.scale.setScalar(k * PXK * zoom);
   const c = Math.round(t * 30); if (CLV[nombre] !== c) { CLV[nombre] = c; const x = I.tex.userData.x; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; dibujo(x, I.IW, I.IH, t); I.tex.needsUpdate = true; }
@@ -48,19 +48,19 @@ function ponerInserto(nombre, dibujo, t, zoom = 1) {
 const cabT = (x, W, a, b, H = 230) => { x.fillStyle = NV2; x.fillRect(0, 0, W, H); x.fillStyle = G_; x.fillRect(0, H, W, 12); x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = G_; x.font = F(800, 54); x.fillText(a, 48, 72); x.fillStyle = CR_; x.font = F(900, 92); x.fillText(b, 46, 156); };
 const chipC = (x, txt, X, Y, px, fondo, tinta) => chipTx(x, txt, X, Y, px, fondo, tinta);
 // Q2 · la carta en el celular de la mesa: descuenta, se apaga y se cierra; los de abajo suben (los avisos y el rótulo van AFUERA del celular)
-const CARTA_R = [["Entrecot", "$ 950"], ["Tira de asado", "$ 800"], ["Vacío", "$ 850"], ["Provoleta", "$ 450"], ["Flan", "$ 280"], ["Ensalada", "$ 480"]];
+const CARTA_R = [["Entrecot", "$ 950"], ["Tira de asado", "$ 800"], ["Vacío", "$ 850"], ["Provoleta", "$ 450"], ["Ensalada", "$ 480"], ["Flan", "$ 280"], ["Agua", "$ 150"]];
 function dibCarta(x, W, H, t) {
   x.fillStyle = CR_; x.fillRect(0, 0, W, H);
-  const off = sg(t, T.gris, T.gris + 0.12), cie = eio(sg(t, T.cierra, T.cierra + 0.4)), h1 = 252, h = 175, n = t < T.baja2 ? 3 : t < T.gris ? 2 : 0;
+  const off = sg(t, T.gris, T.gris + 0.12), cie = eio(sg(t, T.cierra, T.cierra + 0.4)), h1 = 240, h = 160, n = t < T.baja2 ? 3 : t < T.gris ? 2 : 0;
   let y = 254;
   CARTA_R.forEach(([a, p], i) => {
     const alto = i ? h : h1 * (1 - cie); if (alto < 3) return;
-    if (i === 5 && cie <= 0) return;   // la ensalada recién se ve cuando sube la lista
+    // el flan asoma cortado abajo desde el principio: la lista sigue
     x.save(); x.beginPath(); x.rect(0, y, W, alto); x.clip(); const g = i ? 0 : off;
     x.globalAlpha = i ? 1 : 1 - 0.75 * sg(t, T.cierra + 0.1, T.cierra + 0.4);
     x.fillStyle = g ? "#c9c6b6" : "#ffffff"; x.strokeStyle = g ? "#a9a698" : i ? "#b4b2a3" : GD_; x.lineWidth = 6; x.beginPath(); x.roundRect(26, y + 7, W - 52, (i ? h : h1) - 15, 30); x.fill(); x.stroke();
-    x.fillStyle = g ? "#6b7280" : NV; x.textBaseline = "middle"; x.textAlign = "left"; ajustar(x, a, 900, 80, 470); const yy = y + (i ? h / 2 + 2 : 80); x.fillText(a, 64, yy); x.textAlign = "right"; x.font = F(800, 72); x.fillText(p, W - 62, yy); x.textAlign = "left";
-    if (!i) { const s = 0.88 + 0.12 * bk(sg(t, T.baja2, T.baja2 + 0.2)); x.save(); x.translate(62, y + 180); if (t >= T.baja2) x.scale(s, s); chipTx(x, g ? "se terminó" : `quedan ${n}`, 0, 0, 70, g ? "#6b7280" : t >= T.baja2 ? "#f2c94c" : G_, g ? "#ffffff" : NV); x.restore(); }
+    x.fillStyle = g ? "#6b7280" : NV; x.textBaseline = "middle"; x.textAlign = "left"; ajustar(x, a, 900, 80, 470); const yy = y + (i ? h / 2 + 2 : 74); x.fillText(a, 64, yy); x.textAlign = "right"; x.font = F(800, 72); x.fillText(p, W - 62, yy); x.textAlign = "left";
+    if (!i) { const s = 0.88 + 0.12 * bk(sg(t, T.baja2, T.baja2 + 0.2)); x.save(); x.translate(62, y + 170); if (t >= T.baja2) x.scale(s, s); chipTx(x, g ? "se terminó" : `quedan ${n}`, 0, 0, 70, g ? "#6b7280" : t >= T.baja2 ? "#f2c94c" : G_, g ? "#ffffff" : NV); x.restore(); }
     x.restore(); y += alto;
   });
   cabT(x, W, "Parrilla Raúl", "Carta · Mesa 5");
@@ -73,14 +73,14 @@ function dibRaul(x, W, H, t) {
 }
 function dibTira(x, W, H, t) {
   x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Parrilla Raúl", "Hoy, 22:14");
-  x.fillStyle = "#c9c6b6"; rr(x, 26, 266, W - 52, 176, 34); x.fillStyle = "#6b7280"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 60); x.fillText("Entrecot", 62, 356); x.font = F(800, 48); x.textAlign = "right"; x.fillText("se terminó 22:13", W - 60, 356); x.textAlign = "left";
+  x.fillStyle = "#c9c6b6"; rr(x, 26, 266, W - 52, 176, 34); x.fillStyle = "#323b4a"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 60); x.fillText("Entrecot", 62, 356); x.font = F(800, 50); x.textAlign = "right"; x.fillText("se terminó 22:13", W - 60, 356); x.textAlign = "left";
   const s = 0.94 + 0.06 * bk(sg(t, T.q3t, T.q3t + 0.18)); x.save(); x.translate(W / 2, 760); x.scale(s, s); x.translate(-W / 2, -760);
   x.fillStyle = G_; rr(x, 26, 470, W - 52, 580, 46); x.fillStyle = NV; x.font = F(900, 116); x.fillText("Tira", 72, 590); x.fillText("de asado", 72, 722); x.textAlign = "right"; x.font = F(900, 104); x.fillText("$ 800", W - 70, 590); x.textAlign = "left"; x.fillStyle = NV; rr(x, 66, 830, W - 132, 172, 86); x.fillStyle = G_; x.font = F(900, 92); x.fillText("Disponible", 118, 920); tilde(x, W - 172, 920, 78, G_, 20); x.restore();
   x.fillStyle = "#ffffff"; x.strokeStyle = "#b4b2a3"; x.lineWidth = 6; x.beginPath(); x.roundRect(26, 1080, W - 52, 188, 34); x.fill(); x.stroke(); x.fillStyle = NV; x.font = F(900, 66); x.fillText("Vacío", 62, 1177); chipTx(x, "quedan 5", W - 60, 1175, 56, G_, NV, "right");
 }
 // Q4 · domingo: qué se terminó, a qué hora, y la próxima compra
 function dibResumen(x, W, H, t) {
-  x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Qué se terminó", "el sábado");
+  x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Cómo cerró", "el sábado");
   [["Entrecot", "24 porciones", "22:13", true], ["Provoleta", "20 porciones", "23:25", true], ["Vacío", "sobraron 2", "", false]].forEach(([a, b, c, r], i) => {
     const y = 262 + i * 232, H1 = 214; x.fillStyle = "#ffffff"; x.strokeStyle = r ? "#c7655b" : GD_; x.lineWidth = 8; x.beginPath(); x.roundRect(28, y, W - 56, H1, 36); x.fill(); x.stroke(); x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = NV; ajustar(x, a, 900, 80, 380); x.fillText(a, 66, y + 72); x.font = F(700, 52); x.fillStyle = GR_; x.fillText(b, 68, y + 156);
     x.textAlign = "right"; if (r) { x.font = F(900, 130); x.fillStyle = "#b04a40"; x.fillText(c, W - 62, y + 112); } else tilde(x, W - 140, y + 108, 92, GD_, 22); x.textAlign = "left"; });

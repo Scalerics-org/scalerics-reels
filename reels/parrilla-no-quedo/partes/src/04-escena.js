@@ -70,7 +70,7 @@ GL.l5 = crearGlobo(["¿Flan?"], 100);
 GL.w7 = crearGlobo(["¿Qué", "[te queda?]"], 112);
 GL.f8 = crearGlobo(["[Dos horas.]"], 128);
 GL.w9 = crearGlobo(["De [comer.]"], 100);
-G2("f10", ["Ah.", "[Un] chorizo."], 100, [1]);
+G2("f10", ["Ah.", "Un [chorizo.]"], 100, [1]);
 GL.l11 = crearGlobo(["¿Al pan?"], 104);
 GL.r13 = crearGlobo(["Les recomiendo", "[el entrecot.]"], 92);
 GL.coro = crearGlobo(["[No quedó.]"], 140);
@@ -86,24 +86,24 @@ const ROT_ = {
   cuanto: crearRotulo([["El mozo ve cuánto queda", VERDE, 66]], 56),
   falto: crearRotulo([["Qué faltó y a qué hora", VERDE, 74]], 60),
 };
-ROT_.plata.userData.maxY = 1725;
 // la tarjeta del celular de Fabián en Q1 y el pedido de la mesa 9 en Q2
 const tjQ = (a, b) => crearTarjeta(620, 250, (x, w, h) => { x.fillStyle = NV; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 92); x.fillText(a, w / 2, 76); x.fillStyle = G_; rr(x, 90, 136, w - 180, 92, 46); x.fillStyle = NV; x.font = F(900, 68); x.fillText(b, w / 2, 184); });
 const TJ = { ent: tjQ("Entrecot", "quedan 3"), vac: tjQ("Vacío", "quedan 6"), ...Object.fromEntries([["m5", "22:11", "Mesa 5", "Entrecot × 1"], ["m9", "22:13", "Mesa 9", "Entrecot × 2"]].map(([k, hora, mesa, que]) => [k, crearTarjeta(900, 210, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = G_; x.font = F(900, 92); x.fillText(hora, 44, h / 2 + 4); x.fillStyle = CR_; x.font = F(900, 78); x.fillText(mesa, 350, 66); x.font = F(800, 70); x.fillText(que, 350, 150); }, { fondo: "#16243d", borde: C.g })])) };
 // ================= CÁMARA =================
 let planoActual = "P1";
 const CAM_0 = [-0.02, 3.2, 4.95, 0.02, 1.1, 0.42, 47];                // el cuadro 0 (P1, P6, Q1)
+const CAM_6 = [-0.02, 3.2, 4.95, 0.02, 0.86, 0.42, 47];               // el cuadro 0 un poco más arriba: la carta tachada queda libre arriba del rótulo
 const CAM_F = [-0.42, 1.62, 1.95, 0.5, 1.5, -0.2, 42];               // Fabián, desde el lugar de Walter
 const CAM_FB = [-0.42, 1.6, 2.3, 0.52, 1.24, -0.28, 45];              // Fabián con el celular a la vista y lugar para la tarjeta
 const CAM_R = [0.34, 1.62, 2.6, 0.81, 1.52, -0.2, 44];               // Fabián y el reloj (P4 y Q5)
 const CAM_W = [0.42, 1.58, 2.8, -0.68, 1.4, 1.2, 42];              // Walter
-const CAM_M = [0.0, 2.45, 4.75, 0.02, 1.12, 0.5, 47.5];                 // los tres (y Fabián atrás), desde donde está Raúl
+const CAM_M = [0.0, 2.45, 4.75, 0.02, 1.12, 0.5, 50];                 // los tres (y Fabián atrás), desde donde está Raúl
 const CAM_L = [-0.3, 1.8, 3.75, 0.6, 1.4, 0.4, 40];              // Leandro y Fabián
 const CAM_I = [0.17, 1.98, 1.325, 0.17, 0.75, 1.3, 32];              // el cenital de la carta
 const CAM_5 = [0.16, 1.62, 0.45, 0.0, 1.42, 2.95, 47];               // Raúl llega a la mesa
 const CAM_5C = [0.06, 1.6, 0.95, -0.04, 1.5, 2.95, 44];                // Raúl, primer plano
 const CAM_S = [-0.12, 1.8, 3.2, -0.1, 1.2, 0.6, 41];               // Susana
-const CAM_C = [-1.36, 1.5, 1.12, -1.36, 1.07, -1.12, 44];             // el cierre
+const CAM_C = [-1.3, 1.45, 1.02, -1.3, 1.08, -1.12, 44];             // el cierre
 const PLANOS = [
   // ---- parte 1 ----
   ["P1", 0, [[0, ...CAM_0], [T.p1f, ...push(CAM_0, 0.03)]]],
@@ -120,7 +120,7 @@ const PLANOS = [
   ["P5", T.p5, [[T.p5, ...CAM_5], [T.p5g, ...push(CAM_5, 0.05)]]],
   ["P5g", T.p5g, [[T.p5g, ...CAM_M], [T.p5r, ...CAM_M]]],
   ["P5r", T.p5r, [[T.p5r, ...CAM_5C], [T.p6, ...push(CAM_5C, 0.05)]]],
-  ["P6", T.p6, [[T.p6, ...CAM_0], [P1, ...push(CAM_0, 0.05)]]],
+  ["P6", T.p6, [[T.p6, ...CAM_6], [P1, ...push(CAM_6, 0.03)]]],
   // ---- parte 2 ----
   ["Q1", T.q1, [[T.q1, ...CAM_0], [T.q1f, ...push(CAM_0, 0.05)]]],
   ["Q1f", T.q1f, [[T.q1f, ...CAM_FB], [T.q2, ...push(CAM_FB, 0.06)]]],

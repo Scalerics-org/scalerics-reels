@@ -35,7 +35,7 @@ function renderAt(tIn) {
   // ---- luz, fuego, humo ----
   if (pa === "C") ponerSol(-1.3, -0.4); else if (contra) ponerSol(0, 2.6, -1); else ponerSol(0.2, 0.7);
   if (contra) { relleno.position.set(-1.5, 2.6, -3); relleno.target.position.set(0, 1.2, 2.9); rim.position.set(1.5, 4, 9); rim.target.position.set(0, 1.2, 2.9); } else { relleno.position.set(2, 3, 8); relleno.target.position.set(0, 1, 0); rim.position.set(-3, 4, -9); rim.target.position.set(0, 0, 0); } relleno.target.updateMatrixWorld(); rim.target.updateMatrixWorld();
-  COLGANTES.visible = fondo && pa !== "C";
+  COLGANTES.visible = fondo && !["C", "P1f", "P4g", "P4x", "Q1f", "Q5f", "P4w", "P4v", "Q5", "Q5w"].includes(pa);
   ATRAS.visible = fondo && pa !== "C";
   brasaL.intensity = 2.2 + 0.3 * Math.sin(t * 11) + 0.2 * Math.sin(t * 17); brasaL.visible = fondo;
   LLAMAS.forEach((l, i) => { const s = 0.75 + 0.25 * Math.sin(t * (9 + i * 1.7) + i * 2.1); l.scale.set(1, s, 1); l.position.y = l.userData.base.y + (s - 1) * 0.14; });
@@ -49,8 +49,7 @@ function renderAt(tIn) {
   if (MESA5.visible) {
     const soloF = ["P1f", "P4f", "P4g", "P4x", "Q1f", "Q5f", "Q5r", "P3"].includes(pa); SERVIDA.visible = !contra && !cen && !soloF && !mesa7 && t < T.q5; COMIDA.visible = t >= T.q5 && !contra && !soloF;
     if (!parte2) {
-      const cerr = ["P4v", "P4g", "P4f", "P4m", "P4x", "P5", "P5g"].includes(pa) || (pa === "P4w" && t >= T.cierraC + 0.16);
-      CARTA.visible = !cerr; CARTA_C.visible = cerr && !LIMPIO;
+      CARTA.visible = true;   // (r2) queda abierta toda la parte 1
       const u = (a, d = 0.34) => sg(t, a, a + d); estadoCarta([t >= T.f2 + 0.1 ? 1 : 0, u(T.ta1), t >= T.f4 + 0.1 ? 1 : 0, u(T.ta2), t >= T.f6 + 0.2 ? 1 : 0]);
     } else { CARTELITO.visible = !contra && pa !== "Q1f" && pa !== "Q5f" && pa !== "Q5r"; CART_P.material.map = mesa7 ? CART7 : CART5; CARTELITO.position.set(mesa7 ? 0.12 : 0.12, TY, mesa7 ? 1.14 : 1.5); CARTELITO.rotation.y = mesa7 ? -0.12 : ["Q5", "Q5w"].includes(pa) ? 0.45 : 0; if (["Q5", "Q5w"].includes(pa)) CARTELITO.position.set(0.02, TY, 1.12); }
   }
@@ -73,10 +72,10 @@ function renderAt(tIn) {
     if (t < T.ta1) w = E.clone().lerp(w1, eio(sg(t, T.p2 + 0.02, T.ta1 - 0.01))); else if (t < T.ta1 + 0.34) w = w1; else if (t < T.ta2) { const u = eio(sg(t, T.ta1 + 0.36, T.ta2 - 0.02)); w = w1.clone().lerp(w2, u); w.y += 0.06 * Math.sin(Math.PI * u); } else if (t < T.ta2 + 0.34) w = w2; else { w = w2.clone().lerp(E, 0.35 * eio(sg(t, T.ta2 + 0.36, T.ta2 + 0.6))); }
     BIROME.visible = true; BIROME.scale.setScalar(0.95); BIROME.position.copy(w); orientar(BIROME, V3(1.0, 0.7, 0.7), V3(0, 1, -0.4));
   }
-  if (parte2 && fabian.raiz.visible) celEn(CEL.fabian, fabian, 2, frenteDe(fabian).add(V3(0, 0.25, 0)).multiplyScalar(-1).normalize(), V3(0, 1, 0).addScaledVector(frenteDe(fabian), 0.3).normalize(), 0.1);
+  if (parte2 && fabian.raiz.visible) celEn(CEL.fabian, fabian, 2, frenteDe(fabian).add(V3(0, 0.25, 0)).multiplyScalar(-1).normalize(), V3(0, 1, 0).addScaledVector(frenteDe(fabian), 0.3).normalize(), 0.15);
   if (pa === "Q1") celEn(CEL.walter, walter, 2, frenteDe(walter).multiplyScalar(-1).add(V3(0, 0.5, 0)).normalize(), V3(0, 1, 0), 0.08);
   if (pa === "Q3s") { const u = eio(sg(t, T.gira, T.gira + 0.24)), h = manoPos(susana, 1), f0 = V3(0, 0.6, -1).normalize(), f1 = haciaC(h); celEn(CEL.susana, susana, 1, f0.lerp(f1, u).normalize(), V3(0.02, 1, -0.05), lerp(0.13, 0.215, u)); }
-  if (raul.raiz.visible) { const h = manoPos(raul, 1); PINZA.visible = true; PINZA.position.copy(h); orientar(PINZA, pa === "P6" ? V3(-0.2, -1, 0.2) : V3(-0.38, 1, 0), haciaC(h)); }
+  if (raul.raiz.visible && pa !== "C") { const h = manoPos(raul, 1); PINZA.visible = true; PINZA.position.copy(h); orientar(PINZA, pa === "P6" ? V3(-0.2, -1, 0.2) : V3(-0.38, 1, 0), haciaC(h)); }
   if (pa === "Q3r") { const h = manoPos(raul, 0); celEn(CEL.raul, raul, 0, V3(0, 0.55, 0.75).normalize(), V3(0, 1, -0.4).normalize(), 0.07); }
   FILETE.forEach((m) => (m.visible = pa !== "C"));
   camera.updateMatrixWorld(true);
@@ -101,11 +100,11 @@ function renderAt(tIn) {
     if (pa === "P4f") habla("f8", fabian, T.f8);
     if (pa === "P4v") habla("w9", walter, T.w9);
     if (pa === "P4g") habla("f10", fabian, T.f10, { dual: true });
-    if (pa === "P4m") habla("l11", leandro, T.l11);
+    if (pa === "P4m") habla("l11", leandro, T.l11, { sobre: 250 });
     if (pa === "P4x") habla("nqc", fabian, T.f12);
     if (pa === "P5") habla("r13", raul, T.r13);
     if (pa === "P5g" && t >= T.coro - 0.04) ponerCoro(ent(T.coro - 0.04));
-    if (pa === "P6") rot(ROT_.plata, T.rot, 1700);
+    if (pa === "P6") rot(ROT_.plata, T.rot, 1455);
     if (pa === "Q1") habla("w1", walter, T.w1b, { minY: 350, sobre: 60, dx: -20 });
     if (pa === "Q1f") { habla("f16", fabian, T.f16, { hasta: T.g3b - 0.02, minY: 205, sobre: 50 }); habla("f16", fabian, T.f17, { minY: 205, sobre: 50 }); rot(ROT_.cuanto, T.baja + 0.12, 1590); if (t >= T.g3b - 0.04 && t < T.f17 - 0.05) ponerGlobo(GL.g3, 300, 330, ent(T.g3b - 0.04), [-20, 640], 1); rot(TJ.ent, T.baja, 1385, 540, T.vac); rot(TJ.vac, T.vac, 1385); }
     if (pa === "Q2") { rot(TJ.m5, T.mesa5, 1540, 540, T.mesa9 - 0.03); rot(TJ.m9, T.mesa9, 1540, 540, T.rotG - 0.02); rot(ROT_.todas, T.rotG, 1540); }
