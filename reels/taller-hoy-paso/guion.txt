@@ -1,0 +1,53 @@
+[sin narrador Orus salvo la toma del cartel: el chiste va en burbujas y en Walter, que dice "Hoy paso" mientras pasa de largo; la solución va en la interfaz recreada (el aviso con total, pago y hora de retiro, el panel "Prontos sin retirar") · tiempos ESTIMADOS: 51,0 s · parte 1 0-21,3 · cartel 21,3-23,6 · parte 2 23,6-47,9 · cierre 47,9-51,0 · parte 2 + cierre 27,4 s = 54 %]
+[parte 1 · el problema · "Mecánica Óscar" · el hatchback blanco de Walter (SBC 4127), pronto, en el piso del taller, al lado del portón abierto]
+[0-4,9 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y el chip "Martes 6 de octubre." · Óscar junto al auto, la llave en alto; atrás, Walter ya viene por la vereda, caminando · Óscar ya está hablando]
+ÓSCAR: ¡Walter! ¡Tu auto está pronto!
+[Walter saluda con la mano, contento, sin frenar]
+WALTER: ¡Hoy paso!
+[sigue de largo y sale de cuadro · pausa de 0,4 s · Óscar con la llave todavía en alto; Maxi mira el portón vacío]
+MAXI: Y pasó.
+[4,9-7,3 · P2 · el MISMO encuadre · chip "Viernes 9 de octubre." · Walter cruza para el otro lado, con una bolsa de pan · en el capó apareció un repasador con el mate · el mismo audio]
+WALTER: ¡Hoy paso!
+[7,3-12,1 · P3 · el MISMO encuadre · chip "Martes 10 de noviembre." · en el auto, además: la campera de Maxi colgada del espejo y una planta chica en un cajón, al lado del faro · Graciela en el portón, su auto esperando en la vereda]
+GRACIELA: Óscar, ¿me lo mirás?
+ÓSCAR: Cuando pase Walter.
+[Walter cruza por detrás de Graciela, con paraguas · el mismo audio]
+WALTER: ¡Hoy paso!
+[12,1-14,2 · P4 · sin voz · chip "Martes 8 de diciembre." · el auto en primer plano: la planta enorme, una telaraña del espejo a la pared, el mate en su repasador · rótulo rojo apagado (2,1 s): "9 autos que no entraron: $ 58.500" / "El arreglo de Walter: sin cobrar"]
+[14,2-21,3 · P5 · remate · el portón · Graciela y Walter se cruzan, los dos a pie; Óscar adentro, y el auto de Walter entre ellos, a la vista]
+GRACIELA: Walter, ¿y el auto?
+[Walter, con toda naturalidad]
+WALTER: En el taller. Hace dos meses.
+[Graciela gira la cabeza hacia Óscar]
+GRACIELA: ¿¡Dos meses, Óscar!?
+[pausa de 0,8 s, la música se corta seca · Óscar quieto, con el mate en la mano]
+[remate del remate · Walter la calma, con cariño sincero]
+WALTER: No lo apures. Es prolijo.
+[Óscar a cámara (0,5 s) · stinger]
+NARRADOR: Una hora de retiro más tarde.
+[cartel · 21,3-23,6 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una hora" / "de retiro" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · el mismo martes de octubre, desde el principio]
+[23,6-31,0 · Q1 · chip "Martes 6 de octubre, 10:00." · el MISMO encuadre del cuadro 0, el auto sin nada encima · inserto corto de la tablet en el atril: "Orden 1.318 · SBC 4127" · [Cerrar orden] → "Aviso enviado a Walter ✓"]
+[Walter viene por la vereda; le vibra el celular y, por primera vez, frena]
+[el celular a pantalla llena (3,4 s) · "Mecánica Óscar" · "Walter, tu auto está pronto." · "Total: $ 14.800" · [Pagar] → "Pagado ✓" · "¿A qué hora lo retirás?" · [Hoy 17:30] [Mañana 9:00] [Otro día] · toca "Hoy 17:30" → "Te esperamos hoy 17:30 ✓"]
+[Walter levanta la mano y sigue · el mismo audio]
+WALTER: ¡Hoy paso!
+[31,0-33,7 · Q2 · la tablet, push-in al panel "Prontos sin retirar": "Walter · SBC 4127 · desde hoy · Pagado ✓ · Hoy 17:30" · "Sergio · SAF 7713 · desde ayer · Recordatorio enviado" → "Mañana 9:00 ✓" · pie "Lugares ocupados: 2" · rótulo verde "Al que no vino, le recuerda solo"]
+MAXI: ¿Y si no viene?
+ÓSCAR: Le escribe.
+[33,7-37,2 · Q3 · chip "17:30." · el MISMO encuadre · Walter viene por la vereda, igual que siempre… y dobla: entra al taller]
+WALTER: Cinco y media, ¿no?
+[pausa de 0,4 s · Maxi, admirado · el mismo audio de P1]
+MAXI: Y pasó.
+[37,2-39,1 · Q4 · sin voz · corte: el lugar vacío; corte: el auto de Graciela en ese mismo lugar · rótulo verde "Lugar libre: entra el que sigue"]
+[39,1-47,9 · Q5 · remate final · la vereda · Walter al volante de su auto, la ventanilla abierta; Graciela, Óscar y Maxi en el portón]
+GRACIELA: Óscar, ¿y el mío?
+[Walter, desde la ventanilla · el mismo audio de P5]
+WALTER: No lo apures. Es prolijo.
+[Walter arranca y sale de cuadro]
+ÓSCAR: Mañana está, Graciela.
+GRACIELA: ¡Mañana paso!
+[pausa de 0,7 s, sin música · Óscar y Maxi se miran, y la miran a ella]
+ÓSCAR Y MAXI: ¿A qué hora?
+[cierre · 47,9-51,0 · Óscar a cámara, el auto de Graciela atrás · tarjeta "Comentá" / "RETIRO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · el último 1,5 s, abajo: "El aviso, el pago y la hora de retiro" / "scalerics.com" en verde]
+ÓSCAR: Comentá RETIRO y te mando cómo funciona para tu taller.
