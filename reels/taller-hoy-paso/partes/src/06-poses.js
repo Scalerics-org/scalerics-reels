@@ -91,15 +91,15 @@ function caminata(t, clave) {
   const [tl, xl, z, lleva, v] = RUTA[clave](), pr = andar(t, xl + v * (t - tl), z, 0.98); pr.lleva = lleva; return pr;
 }
 // la cara y el saludo hacia Óscar (la cámara está del mismo lado). w = la línea; el brazo que da a la cámara saluda
-function saluda(pr, t, w, len, lado = null) {   // lado "I": la mano de adelante, que no se cruza con Óscar
+function saluda(pr, t, w, len, lado = null, alto = 0) {   // lado "I": la mano de adelante, que no se cruza con Óscar
   const v = eio(sg(t, w - 0.3, w - 0.02)) * (1 - eio(sg(t, w + len + 0.05, w + len + 0.4))), k = lado ?? (pr.dir < 0 ? "I" : "D"), sx = k === "I" ? 1 : -1, osc = Math.sin((t - w) * 15) * 0.09;
   pr.cabeza = { giro: lerp(-0.12, -0.5, v) * pr.dir, asiente: 0.02, ladea: 0.04 }; pr.ojos.x = -0.45 * v * pr.dir;
-  pr["mano" + k] = lerpV(pr["mano" + k], lado ? [sx * (0.36 + osc), 0.76, 0.42] : [sx * (0.6 + osc), 0.8, -0.04], v); pr["codo" + k] = lerpV(pr["codo" + k], [sx, -0.7, -0.1], v); pr.saludo = [k, v]; return pr;
+  pr["mano" + k] = lerpV(pr["mano" + k], lado ? [sx * (0.36 + osc), 0.76, 0.42] : [sx * (0.6 - 0.12 * (alto ? 1 : 0) + osc * (alto ? 0.5 : 1)), 0.8 + alto, -0.04], v); pr["codo" + k] = lerpV(pr["codo" + k], [sx, -0.7, -0.1], v); pr.saludo = [k, v]; return pr;
 }
 function poseWalter(t, pa) {
   if (pa === "P1") return SPKr(saluda(caminata(t, "P1"), t, T.w2, LEN.w2), [T.w2, "w2", 0.9]);
   if (pa === "P2") { const pr = saluda(caminata(t, "P2"), t, T.w2b, LEN.w2); pr.manoI = [0.2, 0.2, 0.3]; pr.codoI = [1, -0.5, -0.2]; return SPKr(pr, [T.w2b, "w2", 0.9]); }
-  if (pa === "P3") { if (t < T.w2c - 1.0) return null; const pr = saluda(caminata(t, "P3"), t, T.w2c, LEN.w2); pr.manoI = [0.17, 0.42, 0.3]; pr.codoI = [1, -0.6, 0]; return SPKr(pr, [T.w2c, "w2", 0.9]); }
+  if (pa === "P3") { if (t < T.w2c - 1.0) return null; const pr = saluda(caminata(t, "P3"), t, T.w2c, LEN.w2, null, 0.26); pr.manoI = [0.17, 0.42, 0.3]; pr.codoI = [1, -0.6, 0]; return SPKr(pr, [T.w2c, "w2", 0.9]); }
   if (pa === "Q1w") {
     // viene igual que siempre; le vibra el celular en la mano y, por primera vez, FRENA y mira
     const x = lerp(1.15, 1.92, eo(sg(t, T.q1w - 0.3, T.vibra + 0.22))), pr = BASE(x, Z_V, 0.98, t); pr.y = 0.12; const f = eio(sg(t, T.vibra, T.vibra + 0.3)); pr.paso = 1 - f; pr.pasoVel = 9.5; pr.giro = lerp(0.98, -0.12, f); cara(pr, E_CONTENTO);

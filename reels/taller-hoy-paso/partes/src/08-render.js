@@ -49,7 +49,7 @@ function renderAt(tIn) {
   // ---- autos y mueble ----
   autoW.visible = autoG.visible = false; ponerMueble(taller ? NIVEL[pa] ?? 0 : 0);
   if (pa === "Q5" || pa === "Q5w") { ponerAuto(autoW, CAR_5(t)); autoW.scale.setScalar(1.42); }
-  else { autoW.scale.setScalar(S_AUTO); if (["Q4b", "Q5p", "Q5h", "C"].includes(pa)) { const e = pa === "Q4b" ? eo(sg(t, T.q4b - 0.12, T.q4b + 0.55)) : 1, d = 2.6 * (1 - e); ponerAuto(autoG, { x: CARW.x - Math.sin(CARW.giro) * d, z: CARW.z - Math.cos(CARW.giro) * d, giro: CARW.giro }); } else if (pa !== "Q4" && pa !== "P5g" && taller) ponerAuto(autoW, CARW); }
+  else { autoW.scale.setScalar(S_AUTO); if (["Q4", "Q4b", "Q5p", "Q5h", "C"].includes(pa)) { const e = pa[1] === "4" ? 1 - Math.pow(1 - sg(t, T.q4 + 0.3, T.q4b + 0.8), 2) : 1, d = 5.6 * (1 - e); /* (r3) arranca fuera de cuadro y entra de corrido */ ponerAuto(autoG, { x: CARW.x - Math.sin(CARW.giro) * d, z: CARW.z - Math.cos(CARW.giro) * d, giro: CARW.giro }); } else if (pa !== "Q4" && pa !== "P5g" && taller) ponerAuto(autoW, CARW); }
   { const os = pa === "Q4b" || pa === "C"; ML.vidrio.opacity = os ? 0.95 : 0.6; ML.vidrio.color.setHex(os ? 0x1b2c4d : 0x3a5480); }   // de afuera no se ve que va vacío
   REPAS.userData.mate.visible = !pa.startsWith("P5"); COLG.visible = taller && !DEAFUERA.includes(pa) && pa !== "Q4" && pa !== "Q4b" && pa !== "P5g";
   if (pl[2] === "tablet") autoW.visible = false; for (const o of Q5_FUERA) o.visible = !(pa === "Q5" || pa === "Q5w"); LUGAR.visible = ["Q4", "Q4b"].includes(pa);

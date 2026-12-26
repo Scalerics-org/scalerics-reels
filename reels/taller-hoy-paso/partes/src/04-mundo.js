@@ -8,6 +8,7 @@ const autoW = crearAuto(0xf3f2ec, "SBC 4127", { hatch: true, limpia: true }); au
 const autoG = crearAuto(0xcbb78c, "SAF 2290", {}); autoG.scale.setScalar(S_AUTO); scene.add(autoG);
 for (const a of [autoW, autoG]) for (const x of [-0.4, 0.4]) { const q = caja(0.05, 0.02, 0.92, a === autoW ? mat(0xd5d3c8, 0.5) : mat(0x9c8d70, 0.5), x, 0.037, 0.5, 0.009); q.rotation.y = -x * 0.12; a.userData.capot.add(q); }   // los pliegues del capó
 for (const a of [autoW, autoG]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.5), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: lienzo(128, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.filter = "blur(12px)"; x.fillStyle = "rgba(20,24,34,0.8)"; x.fillRect(24, 26, w - 48, h - 52); }) })); s.rotation.x = -Math.PI / 2; s.position.y = 0.012; s.renderOrder = 2; a.add(s); a.userData.sombra = s; }
+autoW.children.filter((o) => o.isMesh && Math.abs(o.position.y - 0.92) < 0.001 && o.position.z < -1).forEach((o) => (o.visible = false));   // (r3) el labio del portón de atrás flotaba al pasar de costado
 // EL LUGAR: el auto en el piso del taller, de costado al portón, la trompa hacia la izquierda de la pantalla. AW(a, y, b): marco del
 // auto en metros (a hacia el lado del conductor, que da a la cámara; b hacia la trompa)
 const CARW = { x: 2.98, z: -2.2, giro: -1.3 };

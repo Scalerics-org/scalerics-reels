@@ -442,6 +442,7 @@ const autoW = crearAuto(0xf3f2ec, "SBC 4127", { hatch: true, limpia: true }); au
 const autoG = crearAuto(0xcbb78c, "SAF 2290", {}); autoG.scale.setScalar(S_AUTO); scene.add(autoG);
 for (const a of [autoW, autoG]) for (const x of [-0.4, 0.4]) { const q = caja(0.05, 0.02, 0.92, a === autoW ? mat(0xd5d3c8, 0.5) : mat(0x9c8d70, 0.5), x, 0.037, 0.5, 0.009); q.rotation.y = -x * 0.12; a.userData.capot.add(q); }   // los pliegues del capó
 for (const a of [autoW, autoG]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.5), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: lienzo(128, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.filter = "blur(12px)"; x.fillStyle = "rgba(20,24,34,0.8)"; x.fillRect(24, 26, w - 48, h - 52); }) })); s.rotation.x = -Math.PI / 2; s.position.y = 0.012; s.renderOrder = 2; a.add(s); a.userData.sombra = s; }
+autoW.children.filter((o) => o.isMesh && Math.abs(o.position.y - 0.92) < 0.001 && o.position.z < -1).forEach((o) => (o.visible = false));   // (r3) el labio del portón de atrás flotaba al pasar de costado
 // EL LUGAR: el auto en el piso del taller, de costado al portón, la trompa hacia la izquierda de la pantalla. AW(a, y, b): marco del
 // auto en metros (a hacia el lado del conductor, que da a la cámara; b hacia la trompa)
 const CARW = { x: 2.98, z: -2.2, giro: -1.3 };
@@ -745,15 +746,15 @@ function caminata(t, clave) {
   const [tl, xl, z, lleva, v] = RUTA[clave](), pr = andar(t, xl + v * (t - tl), z, 0.98); pr.lleva = lleva; return pr;
 }
 // la cara y el saludo hacia Óscar (la cámara está del mismo lado). w = la línea; el brazo que da a la cámara saluda
-function saluda(pr, t, w, len, lado = null) {   // lado "I": la mano de adelante, que no se cruza con Óscar
+function saluda(pr, t, w, len, lado = null, alto = 0) {   // lado "I": la mano de adelante, que no se cruza con Óscar
   const v = eio(sg(t, w - 0.3, w - 0.02)) * (1 - eio(sg(t, w + len + 0.05, w + len + 0.4))), k = lado ?? (pr.dir < 0 ? "I" : "D"), sx = k === "I" ? 1 : -1, osc = Math.sin((t - w) * 15) * 0.09;
   pr.cabeza = { giro: lerp(-0.12, -0.5, v) * pr.dir, asiente: 0.02, ladea: 0.04 }; pr.ojos.x = -0.45 * v * pr.dir;
-  pr["mano" + k] = lerpV(pr["mano" + k], lado ? [sx * (0.36 + osc), 0.76, 0.42] : [sx * (0.6 + osc), 0.8, -0.04], v); pr["codo" + k] = lerpV(pr["codo" + k], [sx, -0.7, -0.1], v); pr.saludo = [k, v]; return pr;
+  pr["mano" + k] = lerpV(pr["mano" + k], lado ? [sx * (0.36 + osc), 0.76, 0.42] : [sx * (0.6 - 0.12 * (alto ? 1 : 0) + osc * (alto ? 0.5 : 1)), 0.8 + alto, -0.04], v); pr["codo" + k] = lerpV(pr["codo" + k], [sx, -0.7, -0.1], v); pr.saludo = [k, v]; return pr;
 }
 function poseWalter(t, pa) {
   if (pa === "P1") return SPKr(saluda(caminata(t, "P1"), t, T.w2, LEN.w2), [T.w2, "w2", 0.9]);
   if (pa === "P2") { const pr = saluda(caminata(t, "P2"), t, T.w2b, LEN.w2); pr.manoI = [0.2, 0.2, 0.3]; pr.codoI = [1, -0.5, -0.2]; return SPKr(pr, [T.w2b, "w2", 0.9]); }
-  if (pa === "P3") { if (t < T.w2c - 1.0) return null; const pr = saluda(caminata(t, "P3"), t, T.w2c, LEN.w2); pr.manoI = [0.17, 0.42, 0.3]; pr.codoI = [1, -0.6, 0]; return SPKr(pr, [T.w2c, "w2", 0.9]); }
+  if (pa === "P3") { if (t < T.w2c - 1.0) return null; const pr = saluda(caminata(t, "P3"), t, T.w2c, LEN.w2, null, 0.26); pr.manoI = [0.17, 0.42, 0.3]; pr.codoI = [1, -0.6, 0]; return SPKr(pr, [T.w2c, "w2", 0.9]); }
   if (pa === "Q1w") {
     // viene igual que siempre; le vibra el celular en la mano y, por primera vez, FRENA y mira
     const x = lerp(1.15, 1.92, eo(sg(t, T.q1w - 0.3, T.vibra + 0.22))), pr = BASE(x, Z_V, 0.98, t); pr.y = 0.12; const f = eio(sg(t, T.vibra, T.vibra + 0.3)); pr.paso = 1 - f; pr.pasoVel = 9.5; pr.giro = lerp(0.98, -0.12, f); cara(pr, E_CONTENTO);
@@ -982,7 +983,7 @@ function renderAt(tIn) {
   // ---- autos y mueble ----
   autoW.visible = autoG.visible = false; ponerMueble(taller ? NIVEL[pa] ?? 0 : 0);
   if (pa === "Q5" || pa === "Q5w") { ponerAuto(autoW, CAR_5(t)); autoW.scale.setScalar(1.42); }
-  else { autoW.scale.setScalar(S_AUTO); if (["Q4b", "Q5p", "Q5h", "C"].includes(pa)) { const e = pa === "Q4b" ? eo(sg(t, T.q4b - 0.12, T.q4b + 0.55)) : 1, d = 2.6 * (1 - e); ponerAuto(autoG, { x: CARW.x - Math.sin(CARW.giro) * d, z: CARW.z - Math.cos(CARW.giro) * d, giro: CARW.giro }); } else if (pa !== "Q4" && pa !== "P5g" && taller) ponerAuto(autoW, CARW); }
+  else { autoW.scale.setScalar(S_AUTO); if (["Q4", "Q4b", "Q5p", "Q5h", "C"].includes(pa)) { const e = pa[1] === "4" ? 1 - Math.pow(1 - sg(t, T.q4 + 0.3, T.q4b + 0.8), 2) : 1, d = 5.6 * (1 - e); /* (r3) arranca fuera de cuadro y entra de corrido */ ponerAuto(autoG, { x: CARW.x - Math.sin(CARW.giro) * d, z: CARW.z - Math.cos(CARW.giro) * d, giro: CARW.giro }); } else if (pa !== "Q4" && pa !== "P5g" && taller) ponerAuto(autoW, CARW); }
   { const os = pa === "Q4b" || pa === "C"; ML.vidrio.opacity = os ? 0.95 : 0.6; ML.vidrio.color.setHex(os ? 0x1b2c4d : 0x3a5480); }   // de afuera no se ve que va vacío
   REPAS.userData.mate.visible = !pa.startsWith("P5"); COLG.visible = taller && !DEAFUERA.includes(pa) && pa !== "Q4" && pa !== "Q4b" && pa !== "P5g";
   if (pl[2] === "tablet") autoW.visible = false; for (const o of Q5_FUERA) o.visible = !(pa === "Q5" || pa === "Q5w"); LUGAR.visible = ["Q4", "Q4b"].includes(pa);
