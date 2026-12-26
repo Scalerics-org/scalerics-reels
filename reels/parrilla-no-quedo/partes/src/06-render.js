@@ -58,6 +58,7 @@ function renderAt(tIn) {
   if (!inserto) {
     const quienes = { P1: ["walter", "graciela", "leandro"], P1g: ["walter", "graciela", "leandro"], P3: ["leandro"], P4w: ["walter"], P4v: ["walter"], P4m: ["walter", "graciela", "leandro"], P5g: ["walter", "graciela", "leandro"], Q1: ["walter", "graciela", "leandro"], Q5: ["walter"], Q5w: ["walter"] }[pa] || [];
     for (const k of quienes) ponerP(PJ[k], poseMesa(k, t, pa));
+    if (LIMPIO && pa === "P4f") for (const k of ["graciela"]) ponerP(PJ[k], posePortada(k, t));
     ponerP(fabian, poseFabian(t, pa)); ponerP(raul, poseRaul(t, pa));
     if (pa === "Q3s") for (const k of ["susana", "perez"]) ponerP(PJ[k], poseMesa7(k, t, pa));
   }
@@ -89,9 +90,9 @@ function renderAt(tIn) {
     const ent = (ti) => (ti < 0.1 ? 1 : t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
     const rot = (g, ti, cy, cx = 540, hasta = 99) => { if (t >= ti && t < hasta) ponerGlobo(g, cx, cy, ent(ti), null, 3); };
     const fase = (k, ti, c = CORTE[k]) => { const tc = ti + c; return t < tc ? [GL[k + "a"], ent(ti - 0.04)] : [GL[k], 0.94 + 0.06 * bk(sg(t, tc, tc + 0.18))]; };
-    const habla = (k, per, t0, { sobre = 90, dual = false, minY = 230, dx = 0, hasta = 99 } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
+    const habla = (k, per, t0, { sobre = 90, dual = false, minY = 230, dx = 0, hasta = 99 } = {}) => { if ((t >= t0 - 0.04 || t0 < 0.2) && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
     if (pa === "P1") habla("w1", walter, T.w1, { minY: 360, sobre: 175, dx: 20 });
-    if (pa === "P1f") habla("nq", fabian, T.f2);
+    if (pa === "P1f") habla("nq", fabian, T.f2, { minY: 392, sobre: 40 });
     if (pa === "P1g") { habla("g3", graciela, T.g3, { hasta: T.f4 - 0.06, dx: -120 }); habla("nqc", fabian, T.f4); }
     if (pa === "P2") { rot(GL.tira, T.tira, 330, 380, T.prov - 0.02); rot(GL.prov, T.prov, 330, 420); }
     if (pa === "P3") { habla("l5", leandro, T.l5, { hasta: T.f6 - 0.05 }); habla("nqc", fabian, T.f6); }

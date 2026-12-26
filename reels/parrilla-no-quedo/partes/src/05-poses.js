@@ -44,8 +44,8 @@ function poseMesa(k, t, pa) {
   }
   if (pa === "P1g") {
     const pr = sentado(k, t, CARTA_W, E_.amable, 0.8);
-    if (k === "graciela") { mm(pr, CARTA_W, V3(0.25, 1.4, 2.6), t, T.p1g - 0.1, T.g3 + 0.1); SPK(pr, [T.g3, "g3", 0.75]); if (t > T.f4) mm(pr, V3(0.25, 1.4, 2.6), V3(0.9, 1.5, 1.6), t, T.f4, T.f4 + 0.25), cara(pr, E_.duda); }
-    else if (k === "walter") { mm(pr, V3(0.0, 1.1, 1.5), V3(-0.1, 1.35, 2.2), t, T.f4 + 0.1, T.f4 + 0.4); cara(pr, E_.duda); }
+    if (k === "graciela") { mm(pr, V3(-0.05, 1.0, 1.9), V3(0.25, 1.4, 2.6), t, T.p1g - 0.1, T.g3 + 0.1); SPK(pr, [T.g3, "g3", 0.75]); if (t > T.f4) mm(pr, V3(0.25, 1.4, 2.6), V3(0.9, 1.5, 1.6), t, T.f4, T.f4 + 0.25), cara(pr, E_.duda); }
+    else if (k === "walter") { mm(pr, V3(-0.1, 1.12, 1.95), V3(-0.1, 1.35, 2.2), t, T.f4 + 0.1, T.f4 + 0.4); cara(pr, E_.duda); }
     else { mm(pr, V3(0.3, 1.05, 2.9), V3(0.25, 1.0, 2.6), t, T.f4 + 0.1, T.f4 + 0.4); cara(pr, E_.neutra); }
     return pr;
   }
@@ -74,6 +74,11 @@ function poseMesa(k, t, pa) {
   }
   return null;
 }
+// la portada: Walter y Graciela lo miran a él, que mira el reloj
+function posePortada(k, t) {
+  const pr = sentado(k, t, V3(0.1, 1.3, 2.0), E_.duda, k === "walter" ? 1.0 : 0); if (k === "graciela") pr.giro = 0.15;
+  pr.cabeza = { giro: k === "walter" ? 0.12 : 0.45, asiente: -0.08, ladea: 0.03 }; pr.ojos = { ...pr.ojos, x: 0.85, y: 0.35 }; return pr;
+}
 function poseFabian(t, pa) {
   const LIB = (pr) => { pr.manoI = [0.2, 0.36, 0.34]; pr.codoI = CODO_I; pr.manoD = [-0.17, 0.4, 0.33]; pr.codoD = CODO_D; return pr; };
   if (["P1", "P1g", "P6", "Q1", "P4m", "P5g"].includes(pa)) {
@@ -101,7 +106,7 @@ function poseFabian(t, pa) {
   }
   if (pa === "P4f" || pa === "Q5r") { // la pausa: gira los ojos y la cabeza al reloj, y contesta
     const q = pa === "Q5r", t0 = q ? T.mira2 : T.mira, tf = q ? T.f22 : T.f8, pr = parado(FAB_1, t, CAM_R, { x: CAM_R[0], z: CAM_R[2] }, 0, VC(CAM_W), E_.neutra, 1.42);
-    const a = mira(pr, V3(-0.3, 1.5, 1.9), 0.9, 1.42), b = { cabeza: { giro: 0.62, asiente: -0.1, ladea: 0.02 }, ojos: { x: 0.95, y: 0.3 } };
+    const a = mira(pr, V3(-0.3, 1.5, 1.9), 0.9, 1.42), b = { cabeza: { giro: LIMPIO ? 0.3 : 0.62, asiente: -0.1, ladea: 0.02 }, ojos: { x: 0.95, y: 0.3 } };
     const oj = eio(sg(t, t0, t0 + 0.1)), cb = eio(sg(t, t0 + 0.08, t0 + 0.34)), v = eio(sg(t, tf - 0.2, tf + 0.02)) * (q ? 1 : 0.75); // en P4 no termina de volver
     pr.cabeza = { giro: lerp(a.cabeza.giro, b.cabeza.giro, cb * (1 - v)), asiente: lerp(a.cabeza.asiente, b.cabeza.asiente, cb * (1 - v)), ladea: 0.02 }; pr.ojos = { ...pr.ojos, x: lerp(a.ojos.x, b.ojos.x, oj * (1 - v)), y: lerp(a.ojos.y, b.ojos.y, oj * (1 - v)) };
     if (q) { enCel(pr); cara(pr, t < t0 + 0.35 ? E_.neutra : { ojos: { abiertos: 0.95, feliz: 0.35 }, cejas: { alto: 0.5, ang: 0.35 }, boca: { sonrisa: 0.7, ancho: 1.05 } }); SPK(pr, [T.f22, "f22", 0.65]); }
@@ -115,7 +120,7 @@ function poseRaul(t, pa) {
     const q = pa[0] === "Q", cerca = pa === "P5r" || pa === "Q3r", t0 = q ? T.q3 : T.p5, th = q ? T.r13b : T.r13, k = cerca ? 1 : eo(sg(t, t0 - 0.22, t0 + 0.42));
     const pr = parado({ x: lerp(1.5, RAUL_5.x, k), z: RAUL_5.z }, t, CAM_5, { x: CAM_5[0], z: CAM_5[2] }, 0, V3(0.1, 1.42, 0.6), E_.orgullo, 1.42);
     if (!cerca) { pr.giro -= 0.55 * (1 - k); pr.paso = 1 - sg(t, t0 + 0.2, t0 + 0.4); pr.pasoVel = 12; pr.inclina = -0.05 * k; }
-    pr.manoD = [-0.29, 0.44, 0.32]; pr.codoD = [-1, -0.6, 0]; pr.manoI = [0.27, 0.06, 0.06]; pr.codoI = [1, -0.1, -0.35];
+    pr.manoD = [-0.35, 0.36, 0.3]; pr.codoD = [-1, -0.6, 0]; pr.manoI = [0.27, 0.06, 0.06]; pr.codoI = [1, -0.1, -0.35];
     const g = Math.sin(Math.PI * sg(t, th + 0.7, th + 1.7)); if (!cerca) pr.manoI = lerpV(pr.manoI, [0.4, 0.4, 0.34], cl(g * 1.4)), pr.codoI = [1, -0.4, -0.2];
     if (pa === "P5r") { cara(pr, E_.helado); ponMira(pr, mira(pr, V3(0.1, 1.5, 0.9))); const u = eio(sg(t, T.p5r + 0.16, T.p5r + 0.3)); if (u > 0.5) pr.boca = { sonrisa: -0.1, abierta: 0, ancho: 0.8 }; }
     if (pa === "Q3r") { // baja la vista al celular, la sube, y sigue con el mismo orgullo
@@ -130,7 +135,7 @@ function poseRaul(t, pa) {
   }
   if (pa === "C") {
     const pr = parado(RAUL_C, t, CAM_C, { x: CAM_C[0], z: CAM_C[2] }, 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.65, ancho: 1.05 } }, 1.42);
-    pr.manoD = [-0.36, 0.6, 0.3]; pr.codoD = [-1, -0.7, 0]; pr.manoI = [0.27, 0.06, 0.08]; pr.codoI = [1, -0.1, -0.35]; SPK(pr, [T.r23, "r23", 0.6]); return pr;
+    pr.manoD = [-0.33, 0.58, 0.3]; pr.codoD = [-1, -0.7, 0]; pr.manoI = [0.27, 0.06, 0.08]; pr.codoI = [1, -0.1, -0.35]; SPK(pr, [T.r23, "r23", 0.6]); return pr;
   }
   return null;
 }

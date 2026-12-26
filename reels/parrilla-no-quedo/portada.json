@@ -1,7 +1,7 @@
 {
- "t": 50.5,
- "chica": "Sábado, 22:40.",
- "grande": "¿Y la provoleta?",
+ "t": 9.1,
+ "chica": "Sábado, 22:10.",
+ "grande": "¿Qué te queda?",
  "sello": "PARRILLAS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
@@ -10,7 +10,7 @@
  "foco": "30%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
- "fondo_limpio": "portada-src/fondo-limpio-50.5.png",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
  "interlineado": 1.05,
  "separacion": 12
 }

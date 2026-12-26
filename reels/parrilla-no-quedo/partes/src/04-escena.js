@@ -93,7 +93,7 @@ let planoActual = "P1";
 const CAM_0 = [-0.06, 2.95, 5.2, 0.05, 1.22, 0.45, 47];                // el cuadro 0 (P1, P6, Q1)
 const CAM_F = [-0.42, 1.62, 1.95, 0.5, 1.5, -0.2, 42];               // Fabián, desde el lugar de Walter
 const CAM_FB = [-0.42, 1.6, 2.15, 0.46, 1.3, -0.28, 44];              // Fabián con el celular a la vista y lugar para la tarjeta
-const CAM_R = [0.3, 1.62, 2.55, 0.8, 1.52, -0.2, 44];               // Fabián y el reloj (P4 y Q5)
+const CAM_R = [0.28, 1.62, 2.6, 0.755, 1.52, -0.2, 44];               // Fabián y el reloj (P4 y Q5)
 const CAM_W = [0.42, 1.58, 2.8, -0.68, 1.4, 1.2, 42];              // Walter
 const CAM_M = [0.0, 2.2, 4.75, 0.03, 1.2, 0.5, 47];                 // los tres (y Fabián atrás), desde donde está Raúl
 const CAM_L = [-0.3, 1.8, 3.75, 0.6, 1.4, 0.4, 40];              // Leandro y Fabián
@@ -110,7 +110,7 @@ const PLANOS = [
   ["P2", T.p2, [[T.p2, ...CAM_I], [T.p3, ...push(CAM_I, 0.06)]]],
   ["P3", T.p3, [[T.p3, ...CAM_L], [T.p4w, ...push(CAM_L, 0.05)]]],
   ["P4w", T.p4w, [[T.p4w, ...CAM_W], [T.p4f, ...push(CAM_W, 0.08)]]],
-  ["P4f", T.p4f, [[T.p4f, ...CAM_R], [T.p4v, ...push(CAM_R, 0.07)]]],
+  ["P4f", T.p4f, [[T.p4f, ...CAM_R], [T.p4v, ...push(CAM_R, 0.035)]]],
   ["P4v", T.p4v, [[T.p4v, ...push(CAM_W, 0.06)], [T.p4g, ...push(CAM_W, 0.1)]]],
   ["P4g", T.p4g, [[T.p4g, ...push(CAM_F, 0.04)], [T.p4m, ...push(CAM_F, 0.08)]]],
   ["P4m", T.p4m, [[T.p4m, ...CAM_M], [T.p4x, ...push(CAM_M, 0.05)]]],
@@ -132,7 +132,7 @@ const PLANOS = [
   ["Q5", T.q5, [[T.q5, ...CAM_W], [T.q5f, ...push(CAM_W, 0.06)]]],
   ["Q5f", T.q5f, [[T.q5f, ...CAM_F], [T.q5w, ...push(CAM_F, 0.05)]]],
   ["Q5w", T.q5w, [[T.q5w, ...push(CAM_W, 0.06)], [T.q5r, ...push(CAM_W, 0.12)]]],
-  ["Q5r", T.q5r, [[T.q5r, ...CAM_R], [T.c, ...push(CAM_R, 0.07)]]],
+  ["Q5r", T.q5r, [[T.q5r, ...CAM_R], [T.c, ...push(CAM_R, 0.035)]]],
   ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.012)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }

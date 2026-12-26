@@ -158,7 +158,7 @@ const CHIPS = [
   ["s01-chip", 0, T.p1f, "Sábado, 22:10.", "", 1590, 66],
   ["s02-chip", r2(P2 + 0.02), T.q1f, "Otro sábado, 22:10.", "verde", 200, 66],
   ["s03-chip", T.q3, T.q3s, "22:14.", "verde", 104, 80],
-  ["s04-chip", T.q4, T.q5, "Domingo, 11:00.", "verde", 60, 62],
+  ["s04-chip", T.q4, T.q5, "Domingo, 11:00.", "verde", 92, 62],
   ["s05-chip", T.q5, T.q5f, "23:40.", "verde", 104, 80],
 ];
 for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
@@ -316,7 +316,7 @@ voz("w1", T.w1b, 0.5); corte(T.q1f, -52); pop(T.baja, -43); voz("f16", T.f16, 0.
 corte(T.q2, -47); toque(T.baja2 - 0.02, -35); pop(T.mesa9, -40); noti(T.mesa9 + 0.05, -40); tic(T.gris, -36); s("sfx/whoosh-short.mp3", T.cierra, 0, { techo: -36 }); ding(T.cierra + 0.4, -38); pop(T.rotG, -44);
 corte(T.q3, -50); entraRaul(T.q3); voz("r13", T.r13b, 0.5); corte(T.q3s, -54); s("sfx/k-cloth_1.wav", T.gira, 0, { techo: -42 }); voz("s18", T.s18, 0.5);
 s("sfx/bsb-pip.wav", T.q3i + 0.04, 0, { techo: -36 }); corte(T.q3r, -54); voz("r19", T.r19, 0.5);
-musica(r2(fin("r19") + 0.02), r2(fin1("w7b", "w7") + 0.05), 3.0, -40, 0.06); ding(T.q3t + 0.05, -38);
+musica(r2(fin("r19") + 0.02), r2(fin1("w7b", "w7") + 0.05), 3.0, -41.8, 0.06); ding(T.q3t + 0.05, -38);
 corte(T.q4, -46); for (let i = 0; i < 3; i++) tic(T.q4 + 0.14 + i * 0.12, -42); s("sfx/key-press.mp3", T.compra, 0, { techo: -34 }); s("sfx/key-press.mp3", T.compra + 0.14, 0, { techo: -36 }); ding(T.compra + 0.24, -39);
 salon(T.q5, T.c, -52); fuego(T.q5, DUR, -50); corte(T.q5, -52); voz("w7", T.w7b, 0.5); corte(T.q5f, -54); voz("f20", T.f20, 0.5); corte(T.q5w, -54); voz("w21", T.w21, 0.5); tictac(T.q5r + 0.08, T.f22 - 0.05); voz("f22", T.f22, 0.5);
 // C · Raúl a cámara
