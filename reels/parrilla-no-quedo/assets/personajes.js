@@ -421,7 +421,7 @@ export function crearPersonaje(cfg) {
     // arriba y un ribete que sigue el borde. El de abajo, con pocas caras, se hundía en el torso (bordes en zigzag y astillas).
     const k = c.chaleco, mc = mat(k.color, 0.8, { side: THREE.DoubleSide }), mb = mat(k.botones ?? MARCA.navy3, 0.45), mo = mat(new THREE.Color(k.color).multiplyScalar(1.35).getHex(), 0.8);
     const cv = new THREE.SplineCurve(perfil.slice(1)).getPoints(80), rad = (y) => { for (let i = 1; i < cv.length; i++) if (cv[i].y >= y) { const a = cv[i - 1], b = cv[i], u = cl((y - a.y) / Math.max(1e-6, b.y - a.y)); return a.x + (b.x - a.x) * u; } return cv[cv.length - 1].x; };
-    const Y0 = -0.035, Y1 = 0.445, R_ = (y) => Math.max(rad(Math.max(0.004, y)), y < 0.24 ? rad(0.1) * 0.985 : 0) + 0.022, gapY = (y) => 0.1 + 0.62 * Math.pow(cl((y - 0.17) / 0.28), 1.2), pt = (y, phi) => new THREE.Vector3(Math.sin(phi) * R_(y), y, Math.cos(phi) * R_(y) * 0.88);
+    const Y0 = -0.035, Y1 = 0.5, R_ = (y) => Math.max(rad(Math.max(0.004, y)), y < 0.24 ? rad(0.1) * 0.985 : 0) + 0.022, gapY = (y) => 0.1 + 0.36 * Math.pow(cl((y - 0.15) / 0.33), 1.1)   /* (no-quedo r1) los tirantes suben hasta el cuello */, pt = (y, phi) => new THREE.Vector3(Math.sin(phi) * R_(y), y, Math.cos(phi) * R_(y) * 0.88);
     const NU = 96, NV = 40, ps = [], ix = []; for (let v = 0; v <= NV; v++) { const y = lerp(Y0, Y1, v / NV), g0 = gapY(y); for (let u = 0; u <= NU; u++) { const q = pt(y, g0 + (u / NU) * (Math.PI * 2 - 2 * g0)); ps.push(q.x, q.y, q.z); } }
     for (let v = 0; v < NV; v++) for (let u = 0; u < NU; u++) { const a = v * (NU + 1) + u; ix.push(a, a + 1, a + NU + 1, a + 1, a + NU + 2, a + NU + 1); }
     const gg = new THREE.BufferGeometry(); gg.setAttribute("position", new THREE.Float32BufferAttribute(ps, 3)); gg.setIndex(ix); gg.computeVertexNormals(); const sh = mesh(gg, mc); sh.castShadow = false; cuerpo.add(sh);
@@ -511,6 +511,7 @@ export function crearPersonaje(cfg) {
   let bocaClave = "";
   function ponerBoca(sonrisa, abierta, ancho) {
     const w = 0.075 * ancho, k = sonrisa * 0.045 * (c.labiosPegados ? Math.max(0, 1 - 2.6 * cl(abierta)) : 1);   // (veterinaria r2) con labios, al hablar la sonrisa se aplana del todo: no queda una segunda boca arriba // con labios: al abrir, el labio se aplana sobre la boca (no queda una sonrisa flotando)
+    const kB = c.barbaBigote ? Math.min(k, 0.013) : k;   // (no-quedo r1) con bigote las puntas de la sonrisa no asoman arriba
     const clave = `${Math.round(sonrisa * 40)}|${Math.round(abierta * 30)}|${Math.round(ancho * 30)}`;
     if (clave !== bocaClave && c.labioContorno && cl(abierta) > 0.04) {
       // (dist-un-paquete r1) al hablar, el labio rodea la boca (un aro que sigue la abertura y la esfera de la cara): sin barra recta
@@ -522,7 +523,7 @@ export function crearPersonaje(cfg) {
       const yAb = -abierta * 0.045;
       // (veterinaria r3) la curva sigue la esfera de la cabeza (los extremos se hunden x²/2R): de perfil ya no sale del
       // contorno como una lengüeta; el tubo va aplastado contra la cara (scale.z)
-      const q = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-w, k + yAb * 0.3, 0), new THREE.Vector3(0, -k + yAb * 0.2, 0), new THREE.Vector3(w, k + yAb * 0.3, 0));
+      const q = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-w, kB + yAb * 0.3, 0), new THREE.Vector3(0, -k + yAb * 0.2, 0), new THREE.Vector3(w, kB + yAb * 0.3, 0));
       const pts = q.getPoints(16).map((v) => new THREE.Vector3(v.x, v.y, 0.006 - (v.x * v.x) / (2 * 0.29)));
       bocaLinea.geometry.dispose();
       bocaLinea.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, c.labios ? 0.013 : 0.011, 6, false);

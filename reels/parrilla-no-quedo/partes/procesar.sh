@@ -37,10 +37,10 @@ v 19-raul-a     r19 1.14   # "Les recomiendo la tira."
 v 20-fabian-a   f20 1.0 0.46:0.83:0.24   # "Flan. Quedan dos."
 v 21-walter-a   w21 1.0 0.38:1.12:0.32   # "No. A vos."
 v 22-fabian-a   f22 1.0    # "Ah. Media hora."
-v 23-raul-a     r23 1.12 1.09:1.18:0.03   # "Comentá CARTA y te mando cómo funciona para tu parrilla."
+v 23-raul-a     r23 1.12 1.05:1.18:0.07   # "Comentá CARTA y te mando cómo funciona para tu parrilla."
 v 15-narrador-a narrador 1.15
 # el coro: la primera vez que lo dicen (Walter y Leandro repetían la frase), los tres alineados en el golpe de la "q"
-for x in "14w-walter-a 0.80 cw" "14g-graciela-c 0.89 cg" "14l-leandro-b 0.78 cl"; do set -- $x
+for x in "14w-walter-a 0.80 cw" "14g-graciela-c 0.82 cg" "14l-leandro-b 0.73 cl"; do set -- $x
   ffmpeg -loglevel error -y -i partes/rec/$1.wav -af "atrim=0:$2,afade=t=out:st=0$(echo "$2-0.06" | bc):d=0.06" -ar 48000 -ac 1 assets/voice/$3.wav; done
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
@@ -55,7 +55,7 @@ cp -n partes/tmp/pal-23-raul-a.json partes/tmp/pal-15-narrador-a.json partes/rec
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/rec/pal-23-raul-a.json","assets/voice/palabras-r23.json",1.12,[[1.09,1.18,0.03]]);
+esc("partes/rec/pal-23-raul-a.json","assets/voice/palabras-r23.json",1.12,[[1.05,1.18,0.07]]);
 esc("partes/rec/pal-15-narrador-a.json","assets/voice/palabras-nar.json",1.15);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

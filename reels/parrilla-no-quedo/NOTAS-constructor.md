@@ -61,3 +61,22 @@ Voz-resto mínimo 12,6 LU, mediana 23,9. Sin voz, máximo -31,3. La música cort
 
 ## Render de revisión (15 fps)
 7 min 42 s, 794 cuadros, 52,95 s, 1080x1920, -14,0 LUFS, pico -2,9 dBTP. Mirado a 2,5 cuadros por segundo: sin cuadros vacíos ni texto fantasma. El que se entrega va a 30: `bash paso10.sh` (~15 min).
+
+## Corrección r1 (las tres revisiones + decisiones del coordinador). Reemplaza tiempos, luz, mezcla y portada de arriba
+**52,9 s** · parte 1 0-22,17 · cartel 22,17-24,48 · parte 2 24,48-49,74 · cierre 49,74-52,9 (3,16) · parte 2 + cierre 54 %. Los beats, en `T` (assets/tiempos3d.js).
+- **Luz (A1):** pared en pantalla ~(54,80,117), columna más clara, madera clara, relleno cálido, contraluz x4 y, en los contraplanos de Raúl, el sol, el relleno y el contraluz dados vuelta (antes le
+  pegaban de atrás). Sin luces nuevas. Píxeles bajo 40/255 (`partes/luz.py`): "Dos horas." 73 % → 16 %; máximo de todo el reel, 26 % (el celular de Q2).
+- **Generales (M2, M3, B10):** cámara más alta, dos lámparas verdes prendidas sobre la mesa, Fabián a la derecha y Graciela a la izquierda; "Un entrecot." en dos renglones, no le tapa la cara. Push-in más corto.
+- **Q2 (A2; guion M3, M4, M5; sonido M1):** avisos "22:11 · Mesa 5 / Entrecot × 1" y "22:13 · Mesa 9 / Entrecot × 2" y el rótulo, abajo del celular, sobre el mantel. El rótulo entra con "se terminó" en gris: 1,74 s.
+  El renglón blanco vacío ya no está: al cerrarse el entrecot sube "Ensalada $ 480" entera.
+- **"¡Quedó!":** rótulo "El mozo ve cuánto queda" abajo de la tarjeta. **Chip** "Sábado, 23:40.". **Resumen:** "Próxima compra: entrecot" / "24 → 32", el rótulo a los 0,28 s y el 32 a los 1,2 s.
+- **Susana (M10):** celular al doble con Tira, Vacío, Provoleta y Flan; sin vaso; Pérez salió del plano (solo se le veía un brazo).
+- **Raúl (M7, M8, B7, B12):** la boca cerrada no pasa el bigote (tope en `ponerBoca`, personajes.js de esta carpeta); pinza de dos brazos con remache, el puño en el medio, también en los primeros planos. El cierre, más cerca, sin zapatos.
+- **Fabián:** chaleco con tirantes hasta el cuello (`limpio`, personajes.js). Birome navy y verde, 30 % más chica. Mirada al reloj con menos giro (B9); en "Ah." arranca de frente (B8).
+- **Pantallas:** "Tira de asado" separado del precio y de "quedan 9"; insertos de Raúl sobre azul liso. Burbujas "¿Tira?", "¿Provoleta?" y "¿Vacío?" con la cola hacia afuera. Rótulo de plata más abajo.
+- **Sonido:** M1 a M6 hechas (pasos y pinza de Raúl antes, silla sobre su cara, f4 -1,5 dB, f12 -3 dB, +0,2 s de Fabián sonriendo) y las bajas: iris 0,08 s después, cola del coro, "CARTA" en r23 + 0,45, línea final 1,9 s,
+  recorte de r23, los ding en las tarjetas. Voz-resto mínimo 8,9 LU (pareado).
+- **Portada:** `./portada.sh`. Fabián solo, grande, el reloj entero, sello separado. En portada.json, `fondo` lleva pegado un `.velo` propio (sin la franja negra de arriba) para no tocar herramientas/.
+- **paso10:** ya usaba dos pasadas; el tipo de normalización que informa ffmpeg está abajo.
+- **Pasada:** cada 0,5 s y un cuadro antes y después de cada corte. Salieron el cartelito cortado en una esquina de Q1f, la pinza cortada en los primeros planos y el chip pegado a la burbuja. check: 0 errores.
+- **No hechas:** birome sin mano (aceptada) · f12 sin oído humano · B8 y B9 de guion son de ideas.md y publicación: "Media hora." también cierra `dist-licencia`; no publicar pegado a ese, ni a parrilla-la-cuenta ni a parrilla-comanda.

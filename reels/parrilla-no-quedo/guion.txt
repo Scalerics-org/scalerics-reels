@@ -28,19 +28,19 @@ FABIÁN: No quedó.
 RAÚL: Les recomiendo el entrecot.
 [pausa de 0,9 s · Fabián cierra los ojos]
 WALTER, GRACIELA Y LEANDRO (a coro): No quedó.
-[18,6-21,5 · P6 · el MISMO encuadre del cuadro 0: las tres sillas vacías y la carta tachada en la mesa · Raúl la levanta y la mira · rótulo rojo apagado: "Quisieron pedir: $ 3.330" / "Pidieron: $ 0" · Fabián a cámara (0,5 s) · stinger]
+[18,6-21,5 · P6 · el MISMO encuadre del cuadro 0: las tres sillas vacías y la carta tachada en la mesa · Raúl y Fabián la miran · rótulo rojo apagado: "Quisieron pedir: $ 3.330" / "Pidieron: $ 0" · Fabián a cámara (0,5 s) · stinger]
 NARRADOR: Una carta al día más tarde.
 [cartel · 21,5-23,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una carta" / "al día" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución · la misma mesa, otro sábado]
 [23,8-28,0 · Q1 · chip "Otro sábado, 22:10." · el MISMO encuadre del cuadro 0; en lugar de la carta impresa, un cartelito con código y el celular de Walter · el mismo audio de P1]
 WALTER: Un entrecot.
-[Fabián abre la boca por costumbre, mira su celular: "Entrecot · quedan 3"]
+[Fabián abre la boca por costumbre, mira su celular: "Entrecot · quedan 3" · rótulo "El mozo ve cuánto queda"]
 FABIÁN: ¡Quedó!
 [el mismo audio de P1]
 GRACIELA: ¿Vacío?
 [Fabián, cada vez más feliz]
 FABIÁN: ¡Quedó!
-[28,0-32,2 · Q2 · sin voz · la carta en el celular de la mesa, a pantalla llena: "Entrecot $ 950 · quedan 3" → Fabián marca el pedido → "quedan 2" → chip "22:13." la mesa 9 pide dos → el renglón se cierra y los de abajo suben · rótulo verde "Se terminó: desaparece de todas las mesas"]
+[28,0-32,2 · Q2 · sin voz · la carta en el celular de la mesa, a pantalla llena: "Entrecot $ 950 · quedan 3" → Fabián marca el pedido → "quedan 2" → avisos afuera del celular: "22:11 · Mesa 5 · Entrecot × 1" y "22:13 · Mesa 9 · Entrecot × 2" → "se terminó" → el renglón se cierra y los de abajo suben · rótulo "Se terminó: sale de la carta / en todas las mesas"]
 [32,2-39,2 · Q3 · remate · chip "22:14." · la mesa de al lado: Susana y Pérez, con el celular · Raúl llega con la pinza, igual de orgulloso · el mismo audio de P5]
 RAÚL: Les recomiendo el entrecot.
 [Susana mira la carta en el celular, le muestra]
@@ -48,8 +48,8 @@ SUSANA: Acá no está.
 [inserto del celular de Raúl: "Entrecot · se terminó 22:13" · pausa de 0,7 s, sin música · Raúl guarda el celular y sigue con el mismo orgullo]
 RAÚL: Les recomiendo la tira.
 [inserto corto: "Tira de asado $ 800 · Disponible ✓"]
-[39,2-42,0 · Q4 · la solución en serio · sin voz · chip "Domingo, 11:00." · el celular de Raúl a pantalla llena: "Qué se terminó el sábado" · "Entrecot · 24 porciones · 22:13" · "Provoleta · 20 porciones · 23:25" · "Vacío · sobraron 2" · abajo Raúl cambia "Compra del viernes: entrecot 24 → 32" · rótulo verde "Qué faltó y a qué hora"]
-[42,0-48,7 · Q5 · remate final · chip "23:40." · la mesa 5, los platos vacíos · el mismo audio de P4]
+[39,2-42,0 · Q4 · la solución en serio · sin voz · chip "Domingo, 11:00." · el celular de Raúl a pantalla llena: "Qué se terminó el sábado" · "Entrecot · 24 porciones · 22:13" · "Provoleta · 20 porciones · 23:25" · "Vacío · sobraron 2" · abajo Raúl cambia "Próxima compra: entrecot 24 → 32" · rótulo verde "Qué faltó y a qué hora"]
+[42,0-48,7 · Q5 · remate final · chip "Sábado, 23:40." · la mesa 5, los platos vacíos · el mismo audio de P4]
 WALTER: ¿Qué te queda?
 [Fabián mira el celular, profesional]
 FABIÁN: Flan. Quedan dos.
@@ -57,5 +57,5 @@ FABIÁN: Flan. Quedan dos.
 WALTER: No. A vos.
 [pausa de 0,9 s, sin música · Fabián levanta la vista al reloj de la pared: 23:40 · sonríe]
 FABIÁN: Ah. Media hora.
-[cierre · 48,7-51,8 · Raúl a cámara delante de la parrilla · tarjeta "Comentá" / "CARTA" (en el recuadro verde) / "y te mando cómo funciona para tu parrilla" · el último 1,5 s, abajo: "Lo que se termina, desaparece de la carta" / "scalerics.com" en verde]
+[cierre · 48,7-51,8 · Raúl a cámara delante de la parrilla · tarjeta "Comentá" / "CARTA" (en el recuadro verde) / "y te mando cómo funciona para tu parrilla" · el último 1,5 s, abajo: "Lo que se termina desaparece de la carta" / "scalerics.com" en verde]
 RAÚL: Comentá CARTA y te mando cómo funciona para tu parrilla.

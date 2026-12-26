@@ -3,7 +3,7 @@
 // detrás, entre Graciela y Leandro, al lado de la COLUMNA DEL RELOJ. La mesa 7 (Q3) es la misma con otra gente y otro encuadre.
 // =====================================================================================================
 const TW = 0.92, TH = 0.74, TZ0 = 0.72, TZ1 = 1.78, SX = 0.7;
-const ASI = { walter: { x: -SX, z: 1.2, g: Math.PI / 2 }, graciela: { x: -0.16, z: TZ0 - 0.3, g: 0 }, leandro: { x: SX + 0.02, z: 1.32, g: -Math.PI / 2 } };
+const ASI = { walter: { x: -SX, z: 1.2, g: Math.PI / 2 }, graciela: { x: -0.24, z: TZ0 - 0.3, g: 0 }, leandro: { x: SX + 0.02, z: 1.32, g: -Math.PI / 2 } };
 const mantel5T = mantelT.clone(); mantel5T.needsUpdate = true; mantel5T.repeat.set(3.1, 3.2);
 const MANTEL5 = new THREE.MeshStandardMaterial({ map: mantel5T, roughness: 0.9 }), FALDA = mat(0xdedccb, 0.9);
 const MESA5 = new THREE.Group(); scene.add(MESA5);
@@ -44,9 +44,9 @@ function crearCopaVino(lleno = 0.8) { // la copa con tinto (el vino opaco adentr
 }
 
 // ---- LA COLUMNA DEL RELOJ: madera hasta 1 m, revoque navy arriba; a la derecha de Fabián, siempre en cuadro ----
-const COL = { x: 1.12, z: -0.34, w: 0.46 };
+const COL = { x: 1.17, z: -0.34, w: 0.46 };
 const COLUMNA = new THREE.Group(); scene.add(COLUMNA);
-COLUMNA.add(caja(COL.w, ALTO, 0.3, mat(0x2c4268, 0.9), COL.x, ALTO / 2, COL.z, 0.02)); COLUMNA.add(caja(COL.w + 0.03, 0.95, 0.33, MADERA, COL.x, 0.475, COL.z, 0.01)); COLUMNA.add(caja(COL.w + 0.06, 0.05, 0.36, MADERA2, COL.x, 0.96, COL.z, 0.01));
+COLUMNA.add(caja(COL.w, ALTO, 0.3, mat(0x6583b8, 0.9), COL.x, ALTO / 2, COL.z, 0.02)); COLUMNA.add(caja(COL.w + 0.03, 0.95, 0.33, MADERA, COL.x, 0.475, COL.z, 0.01)); COLUMNA.add(caja(COL.w + 0.06, 0.05, 0.36, MADERA2, COL.x, 0.96, COL.z, 0.01));
 sombras(COLUMNA); fusionar(COLUMNA);
 const RELOJ = crearReloj(0.2); RELOJ.position.set(COL.x - 0.02, 1.62, COL.z + 0.18); scene.add(RELOJ);
 RELOJ.children.forEach((o) => { if (o.material?.color && o.geometry?.type === "CylinderGeometry") o.material = mat(0x4a3628, 0.5); });
@@ -62,7 +62,7 @@ const puntaT = (i, u) => { const [a, b] = TACH(i), f = u; return [lerp(a, b, f),
 function dibHojaD(x, us) {
   x.fillStyle = "#f6f1de"; x.fillRect(0, 0, CW, CH); x.strokeStyle = "#16243d"; x.lineWidth = 12; x.strokeRect(34, 34, CW - 68, CH - 68); x.lineWidth = 4; x.strokeRect(54, 54, CW - 108, CH - 108);
   x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 118); x.fillText("De la parrilla", CW / 2, 190); x.fillStyle = "#3fa60a"; x.fillRect(CW / 2 - 130, 278, 260, 12);
-  RENG.forEach(([a, p], i) => { const y = FILA_Y(i); x.fillStyle = us[i] >= 1 ? "#6b7280" : "#0b1220"; x.textAlign = "left"; ajustar(x, a, 800, 94, 560); x.fillText(a, 90, y); x.textAlign = "right"; x.font = F(800, 88); x.fillText(p, CW - 88, y); x.fillStyle = "rgba(22,36,61,0.22)"; x.fillRect(90, y + 82, CW - 180, 5); });
+  RENG.forEach(([a, p], i) => { const y = FILA_Y(i); x.fillStyle = us[i] >= 1 ? "#6b7280" : "#0b1220"; x.textAlign = "left"; ajustar(x, a, 800, 94, 490); x.fillText(a, 90, y); x.textAlign = "right"; x.font = F(800, 88); x.fillText(p, CW - 88, y); x.fillStyle = "rgba(22,36,61,0.22)"; x.fillRect(90, y + 82, CW - 180, 5); });
   us.forEach((u, i) => garabato(x, ...TACH(i), FILA_Y(i), u, i));
 }
 const hojaDT = lienzo(CW, CH, (x) => dibHojaD(x, [0, 0, 0, 0, 0]));
@@ -81,7 +81,7 @@ let CLV_C = ""; const estadoCarta = (us) => { const k = us.map((u) => u.toFixed(
 // un punto de la hoja derecha (px del lienzo) en el mundo
 const cartaMundo = (px, py, alto = 0) => { const d = CARTA.userData.d; d.updateWorldMatrix(true, false); return d.localToWorld(V3(0.003 + (px / CW) * HOJA_W, HOJA_H / 2 - (py / CH) * HOJA_H, 0.0045 + alto)); };
 // ---- la birome y la libreta de Fabián ----
-function crearBirome() { const g = new THREE.Group(), az_ = mat(C.navy3, 0.35); g.add(mesh(new THREE.ConeGeometry(0.0085, 0.028, 16).rotateX(Math.PI), ACERO, 0, 0.014, 0)); g.add(mesh(new THREE.CylinderGeometry(0.0115, 0.0088, 0.15, 18), mat(C.cr, 0.4), 0, 0.103, 0)); g.add(mesh(new THREE.CylinderGeometry(0.0122, 0.0122, 0.05, 18), az_, 0, 0.2, 0)); g.add(caja(0.005, 0.06, 0.006, ACERO, 0, 0.195, 0.0145, 0.002)); g.add(mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.016, 12), ACERO, 0, 0.232, 0)); return sombras(g); }
+function crearBirome() { const g = new THREE.Group(), az_ = mat(C.navy3, 0.35); g.add(mesh(new THREE.ConeGeometry(0.0085, 0.02, 16).rotateX(Math.PI), ACERO, 0, 0.014, 0)); g.add(mesh(new THREE.CylinderGeometry(0.0115, 0.0088, 0.15, 18), mat(C.navy3, 0.4), 0, 0.103, 0)); g.add(mesh(new THREE.CylinderGeometry(0.0122, 0.0122, 0.05, 18), M.gd, 0, 0.2, 0)); g.add(caja(0.005, 0.06, 0.006, ACERO, 0, 0.195, 0.0145, 0.002)); g.add(mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.016, 12), ACERO, 0, 0.232, 0)); return sombras(g); }
 const BIROME = crearBirome(); scene.add(BIROME);
 const LIBRETA = new THREE.Group(); scene.add(LIBRETA);
 { LIBRETA.add(caja(0.15, 0.2, 0.014, M.gd, 0, 0, 0, 0.008)); LIBRETA.add(caja(0.138, 0.184, 0.006, M.blanco, 0, -0.003, 0.009, 0.004)); for (let i = 0; i < 6; i++) { const a = mesh(new THREE.TorusGeometry(0.009, 0.0022, 6, 14), ACERO, -0.055 + i * 0.022, 0.1, 0.004); a.rotation.y = Math.PI / 2; LIBRETA.add(a); } sombras(LIBRETA); }
@@ -102,7 +102,8 @@ const CARTELITO = new THREE.Group(); scene.add(CARTELITO); let CART_P;
 // ---- los celulares ----
 const pantMini = (verde) => lienzo(200, 400, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 84); x.fillStyle = "#5ce611"; x.fillRect(0, 84, w, 8); x.fillStyle = "#efeee5"; x.font = F(900, 46); x.textBaseline = "middle"; x.fillText("Carta", 16, 44); for (let i = 0; i < 4; i++) { x.fillStyle = "#ffffff"; rr(x, 12, 108 + i * 70, w - 24, 58, 10); x.fillStyle = "#16243d"; rr(x, 26, 130 + i * 70, 84, 14, 7); x.fillStyle = verde ? "#5ce611" : "#3fa60a"; rr(x, w - 66, 128 + i * 70, 40, 18, 9); } });
 const CELS = ["walter", "fabian", "raul", "susana"].map((k) => { const c = crearCelular(pantMini(k === "fabian"), k === "walter" ? 0x3b2a20 : k === "raul" ? 0x23262c : k === "susana" ? 0xc7655b : C.navy3, 0.09, 0.176); c.scale.setScalar(1.35); scene.add(c); return [k, c]; });
-const CEL = Object.fromEntries(CELS);
+const CEL = Object.fromEntries(CELS); CEL.susana.scale.setScalar(2.3);
+CEL.susana.userData.pantalla.material.map = lienzo(500, 980, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 150); x.fillStyle = "#5ce611"; x.fillRect(0, 150, w, 12); x.fillStyle = "#efeee5"; x.textBaseline = "middle"; x.textAlign = "center"; x.font = F(900, 96); x.fillText("Carta", w / 2, 80); ["Tira", "Vacío", "Provoleta", "Flan"].forEach((n, i) => { x.fillStyle = "#ffffff"; rr(x, 16, 182 + i * 196, w - 32, 178, 30); x.fillStyle = "#0b1220"; ajustar(x, n, 900, 100, w - 60); x.fillText(n, w / 2, 274 + i * 196); }); });
 for (const [k, col] of [["fabian", C.gd], ["raul", 0x4a5568]]) { const c = CEL[k]; c.children[0].material = mat(col, 0.45); c.add(mesh(rbox(0.026, 0.034, 0.006, 0.005), mat(C.navy, 0.4), 0.02, 0.055, -0.008)); for (const y of [0.063, 0.047]) { const l = mesh(new THREE.CylinderGeometry(0.0062, 0.0062, 0.004, 16), mat(0x8fb0d0, 0.2), 0.02, y, -0.012); l.rotation.x = Math.PI / 2; c.add(l); } }
 // ---- lo que hay sobre la mesa ----
 const SERVIDA = new THREE.Group(); scene.add(SERVIDA);   // antes de comer: vasos, sifón, panera vacía no; los platos limpios
@@ -123,13 +124,17 @@ const ATRAS = new THREE.Group(); scene.add(ATRAS);
   const b = crearBotella(); b.position.set(0, MESA_H + 0.012, -0.12); g.add(b); sombras(ATRAS); fusionar(ATRAS);
 }
 // la pinza de parrillero de Raúl (siempre en la derecha)
-const PINZA = new THREE.Group();
+const PINZA = new THREE.Group();   // dos brazos de chapa unidos en el remache (abajo); el puño los agarra en el medio
 {
-  const acero = mat(0xc4c8cf, 0.25, { metalness: 0.7 });
-  PINZA.add(caja(0.032, 0.11, 0.032, mat(0x6b4a2e, 0.6), 0, 0.02, 0, 0.01));
-  for (const s of [-1, 1]) { const b = caja(0.026, 0.3, 0.012, acero, s * 0.02, 0.21, 0, 0.004); b.rotation.z = -s * 0.06; PINZA.add(b); const p = caja(0.03, 0.035, 0.008, acero, s * 0.03, 0.36, 0, 0.003); PINZA.add(p); }
+  const acero = mat(0xdfe3e8, 0.3, { metalness: 0.35 });
+  for (const s of [-1, 1]) { const b = new THREE.Group(); b.position.set(0, -0.15, s * 0.006); b.rotation.z = -s * 0.075; b.add(caja(0.026, 0.4, 0.01, acero, s * 0.004, 0.2, 0, 0.004)); b.add(caja(0.05, 0.055, 0.012, acero, -s * 0.006, 0.415, 0, 0.012)); PINZA.add(b); }
+  PINZA.add(caja(0.05, 0.05, 0.026, acero, 0, -0.15, 0, 0.012)); const r = mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.036, 16), mat(0x4a5568, 0.4), 0, -0.15, 0); r.rotation.x = Math.PI / 2; PINZA.add(r);
   sombras(PINZA); scene.add(PINZA);
 }
+// dos lámparas prendidas sobre la mesa: llenan la pared de arriba en los generales
+const COLGANTES = new THREE.Group(); scene.add(COLGANTES);
+for (const [x, z, y] of [[-0.62, -0.7, 2.55], [0.42, -0.9, 2.62]]) { COLGANTES.add(mesh(new THREE.CylinderGeometry(0.007, 0.007, 1.6, 6), M.navy, x, y + 0.9, z)); const p = mesh(new THREE.CylinderGeometry(0.05, 0.27, 0.2, 28, 1, true), mat(C.gd, 0.5, { side: THREE.DoubleSide }), x, y, z); COLGANTES.add(p); const b = new THREE.Mesh(new THREE.SphereGeometry(0.1, 18, 12), new THREE.MeshBasicMaterial({ color: 0xffeec4 })); b.position.set(x, y - 0.09, z); COLGANTES.add(b); }
+COLGANTES.traverse((o) => { o.castShadow = false; });
 const FRENTE = new THREE.Group(); scene.add(FRENTE);   // la pared del frente: solo en los contraplanos de Raúl
 // ---- los cuadritos y el estante de la pared del frente (contraplanos de Fabián y Raúl) ----
 {
