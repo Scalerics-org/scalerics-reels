@@ -9,12 +9,12 @@ const camA = new THREE.PerspectiveCamera(40, 1080 / 960, 0.05, 60), camB = new T
 function ponerCamX(cam, v) { cam.position.set(v[0], v[1], v[2]); cam.up.set(0, 1, 0); cam.fov = v[6]; cam.updateProjectionMatrix(); cam.lookAt(v[3], v[4], v[5]); cam.updateMatrixWorld(true); }
 // la costura de la partida: una franja navy con filo crema
 const COSTURA = new THREE.Group(); { for (const [h, c, o] of [[22, C.navy, 34], [8, C.cr, 35]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1100, h), new THREE.MeshBasicMaterial({ color: c, depthTest: false, toneMapped: false })); m.renderOrder = o; m.layers.set(1); COSTURA.add(m); } camera.add(COSTURA); }
-// el precio del atril en cada plano: [viejo, nuevo, cuándo cambia]
-const PRECIO = { P1: [510], P1s: [510], P1b: [510, 480, T.baja1], P2: [480], P2s: [480], P2b: [480, 450, T.baja2], P2c: [450, 420, T.baja3] };
+// el precio del atril en cada plano: [el anterior (tachado), el actual, el nuevo, cuándo cambia]
+const PRECIO = { P1: [540, 510], P1s: [540, 510], P1b: [540, 510, 480, T.baja1], P2: [510, 480], P2s: [510, 480], P2b: [510, 480, 450, T.baja2], P2c: [480, 450, 420, T.baja3] };
 const FONDO = { rot: 0xe9e6d8, ofi: 0x4a6690 };
-const SUELTOS = [celN, celA, celR, celG, CEL_E, mate, CARP_M, CARP_N, CARP_A, PEDIDO];
-// a Nati, contenta, las cejas finas le quedaban en pena: se bajan de afuera
-const ponerP = (per, pr) => { if (pr) { if (per === nati && pr.boca.sonrisa > 0.3) pr.cejas = { ...pr.cejas, ang: -0.3 }; per.raiz.visible = true; per.poner(pr); per.raiz.updateMatrixWorld(true); } return pr; };
+const SUELTOS = [APRETON, celN, celA, celR, celG, CEL_E, mate, CARP_M, CARP_N, CARP_A, PEDIDO];
+// a Nati nunca se le fruncen las cejas: contenta, arqueadas y altas
+const ponerP = (per, pr) => { if (pr) { if (per === nati && pr.cejas.ang < 0.35) pr.cejas = { alto: Math.max(pr.cejas.alto, 0.55), ang: -0.2 };   /* con su ceja fina, -0,2 queda casi plana */ per.raiz.visible = true; per.poner(pr); per.raiz.updateMatrixWorld(true); } return pr; };
 function enOficina(t, pa) {
   const pr = ponerP(ruben, poseRuben(t, pa)); SILLA.visible = !!pr; SILLA.position.set(RUB.x, 0, RUB.z - 0.02);
   if (pr) {
@@ -22,25 +22,27 @@ function enOficina(t, pa) {
     if (pr.mate) { mate.visible = true; mate.position.copy(manoPos(ruben, 0)).add(V3(0, -0.055, 0.045)); mate.rotation.set(0, 0, 0); }
   }
   for (const [per, k, carp] of [[nico, "nico", CARP_N], [nati, "nati", CARP_A]]) {
-    if (pa === "P1s" || pa === "P2s") continue;   // ahí el que habla está en la rotisería
+    if (["P1s", "P2s", "Q4", "Q5s"].includes(pa)) continue;   // en las partidas, Rubén solo
     const p = ponerP(per, poseOficina(t, pa, k)); if (!p) continue;
     carp.visible = true; carp.position.copy(per.cuerpo.localToWorld(V3(...p.carpeta))); per.cuerpo.getWorldQuaternion(carp.quaternion); carp.rotateX(-0.1);
-    if (p.papel) { PEDIDO.visible = true; PEDIDO.position.copy(manoPos(per, 0)).add(V3(0.0, 0.16, 0.03)); PEDIDO.rotation.set(0, 0.12, 0.1 + 0.05 * Math.sin(t * 9)); }
+    if (p.papel) { PEDIDO.visible = true; PEDIDO.position.copy(manoPos(per, 0)).add(V3(0.0, 0.2, -0.01)); PEDIDO.rotation.set(0, 0.12, 0.1 + 0.05 * Math.sin(t * 9)); }
   }
 }
 function enRotiseria(t, pa) {
   BIDON.visible = ATRIL.visible = true;
-  const [v, n, c] = PRECIO[pa] ?? [540], u = c === undefined ? -1 : t < c ? -1 : t < c + 0.16 ? sg(t, c, c + 0.16) * 0.999 : 1 + sg(t, c + 0.16, c + 0.36); dibujarAtril(v, n ?? v, u, (n ?? 999) <= 450);
+  const [an, v, n, c] = PRECIO[pa] ?? [null, 540], u = c === undefined ? -1 : t < c ? -1 : t < c + 0.16 ? sg(t, c, c + 0.16) * 0.999 : 1 + sg(t, c + 0.16, c + 0.36); dibujarAtril(an, v, n ?? v, u);
   const q = vendedorEn(pa), per = q === "nati" ? nati : nico, cel = q === "nati" ? celA : celN;
-  if (pa !== "Q5s") ponerCarpetaM(pa === "P2" ? sg(t, T.cae - 0.12, T.cae + 0.06) : pa === "Q1" ? sg(t, T.q1 + 0.2, T.q1 + 0.38) : 1);
+  if (pa !== "Q5s") ponerCarpetaM(pa === "P2" ? sg(t, T.cae - 0.12, T.cae + 0.06) : 1);
   const pv = q ? ponerP(per, poseVendedor(t, pa)) : null, pg = ponerP(graciela, poseGraciela(t, pa));
   const haciaC = (cam, p, i) => cam.position.clone().sub(manoPos(p, i));
   if (pv) {
-    if (pa === "P1s" || pa === "P2s") { pv.manoI = alOido(per, cel, 1); pv.codoI = [1, -0.5, -0.1]; per.poner(pv); alOido(per, cel, 1); }
+    if (pa === "P1s" || pa === "P2s") { pv.manoD = alOido(per, cel, -1); pv.codoD = [-1, -0.5, -0.1]; per.poner(pv); alOido(per, cel, -1);   // (r1) con la mano de afuera: el brazo no cruza la carpeta
+ }
     if (pv.cel > 0.2) { cel.visible = true; cel.scale.setScalar(1.35); cel.position.copy(manoPos(per, 1)).add(V3(0.03, 0.08, 0.05)); cel.lookAt(per.cabeza.localToWorld(V3(0, 0.2, 0.2))); }
     if (pa === "P2c") {   // se dan la mano sobre el mostrador
-      const s = Math.sin((t - T.p2c) * 13) * 0.022 * sg(t, T.p2c + 0.35, T.p2c + 0.5), e = eio(sg(t, T.p2c - 0.05, T.p2c + 0.4)), K = V3(0.0, 1.27 + s, -0.12);
-      for (const [p, r, sx] of [[per, pv, -1], [graciela, pg, 1]]) { const w = aCuerpo(p, K.clone().add(V3(sx * 0.035, 0, 0))); r.manoD = lerpV([-0.24, 0.28, 0.34], w, e); r.codoD = [-0.8, -0.8, 0]; p.poner(r); }
+      const s = Math.sin((t - T.p2c) * 13) * 0.022 * sg(t, T.p2c + 0.35, T.p2c + 0.5), e = eio(sg(t, T.p2c - 0.05, T.p2c + 0.4)), K = V3(0.0, 1.29 + s, -0.2);
+      for (const [p, r, sx] of [[per, pv, -1], [graciela, pg, 1]]) { const w = aCuerpo(p, K.clone().add(V3(sx * 0.11, -0.005, 0))); r.manoD = lerpV([-0.24, 0.28, 0.34], w, e); r.codoD = [-0.8, -0.8, 0]; p.poner(r); if (e > 0.93) p.brazos[1].mano.visible = false; }
+      if (e > 0.93) { APRETON.visible = true; APRETON.position.copy(K); APRETON.scale.setScalar(1.25); }
     }
     if (pv.palma) palma(q === "nati" ? "aD" : "nD", per, 1, 1.15, V3(0.1, 1, 0.1), haciaC(camera, per, 1));
   }
@@ -67,14 +69,14 @@ function renderAt(tIn) {
   if (lugar === "rot" || (sp && q[0] === "rot")) enRotiseria(t, pa);
   if (lugar === "ofi" || (sp && q[2] === "ofi")) enOficina(t, pa);
   if (["P3m", "P3n", "Q3n"].includes(pa)) { ruben.raiz.visible = mate.visible = SILLA.visible = false; }
-  if (pa === "P5" || pa === "Q5") { const d = pl[1], v = en(t, d, d + 0.42) ? Math.sin(t * 150) * 0.006 : 0; CEL_E.visible = true; CEL_E.scale.setScalar(2.1); CEL_E.position.copy(CEL_POS()).add(V3(v, 0, 0)); CEL_E.lookAt(camera.position); CEL_E.rotateY(0.12); CEL_E.rotateX(-0.12); }
+  if (pa === "P5" || pa === "Q5") { const d = pl[1], v = en(t, d, d + 0.42) ? Math.sin(t * 150) * 0.006 : 0; CEL_E.visible = true; CEL_E.scale.setScalar(2.55); CEL_E.position.copy(CEL_POS()).add(V3(v, 0.112, 0)); CEL_E.rotation.set(-0.38, 0, 0); mate.visible = true; mate.position.set(OX + 0.5, ESC_Y, 0.02); mate.rotation.set(0, 0, 0); }
   // ---- pantallas ----
   ponerCelu(cel); ponerPanel(pa === "Q4", 1.0);
   if (pa === "Q1c") {
     const paso = t < T.ambar ? 0 : t < T.avisado ? 1 : t < T.walter ? 2 : 3, t0 = [T.q1c, T.ambar, T.avisado, T.walter][paso]; dibujarCelNati(paso, paso ? sg(t, t0, t0 + 0.2) : 1, pu(sg(t, T.pasar - 0.05, T.pasar + 0.3)), pu(sg(t, T.avisar - 0.05, T.avisar + 0.3)));
   }
-  if (pa === "Q2c") dibujarCelNico(sg(t, T.pedido, T.pedido + 0.2));
-  if (pa === "Q4") dibujarPanelV(sg(t, T.cero, T.cero + 0.25));
+  if (pa === "Q2c") dibujarCelNico(sg(t, T.pedido, T.pedido + 0.2), pu(sg(t, T.pedido - 0.16, T.pedido + 0.14)));
+  if (pa === "Q4") dibujarPanelV(sg(t, T.cero - 0.16, T.cero + 0.2));
   COSTURA.visible = sp; if (sp) { const k = halfK(); COSTURA.position.set(0, 0, -1); COSTURA.scale.setScalar(k); }
   for (const k in GL) GL[k].visible = false; for (const k in ROT_) ROT_[k].visible = false;
   if (!LIMPIO && !en(tIn, P1, P2)) globos(t, pa);
@@ -104,20 +106,20 @@ function globos(t, pa) {
   // la burbuja de Graciela espera abajo del título y sube cuando el título se va
   if (pa === "P1") { const c = T.g1 + CORTE.g1, m = lerp(320, 250, eio(sg(t, T.sube + 0.01, T.sube + 0.16))); hablar(t < c ? GL.g1a2 : GL.g1, graciela, t < c ? 1 : 0.94 + 0.06 * bk(sg(t, c, c + 0.18)), 1, 0, m, 1860, 60); }
   if (pa === "P2") habla("g4", graciela, T.g4, { minY: 330 });
-  if (pa === "P2c") rot("cuesta", T.baja3 + 0.3, 400);
+  if (pa === "P2c") rot("cuesta", T.p2c, 400);
   if (pa === "P1s" || pa === "P2s") {
-    const dos = pa === "P2s"; PROY = [camA, 0]; habla(dos ? "a5" : "n2", dos ? nati : nico, dos ? T.a5 : T.n2, { minY: 205, sobre: 40 });
+    const dos = pa === "P2s"; PROY = [camA, 0]; habla(dos ? "a5" : "n2", dos ? nati : nico, dos ? T.a5 : T.n2, { minY: 205, sobre: 40, hasta: (dos ? T.r6 : T.r3) - 0.04 });
     PROY = [camB, 1]; habla(dos ? "r6" : "r3", ruben, dos ? T.r6 : T.r3, { minY: 990, sobre: 40 }); PROY = null;
   }
   if (pa === "P3") { habla("n7", nico, T.n7, { hasta: T.a8 - 0.05, minY: 215, sobre: 45 }); habla("a8", nati, T.a8, { minY: 215, sobre: 45 }); }
-  if (pa === "P3r") habla("r9", ruben, T.r9); if (pa === "P3n") habla("n10", nico, T.n10);
+  if (pa === "P3r") habla("r9", ruben, T.r9, { minY: 205 }); if (pa === "P3n") habla("n10", nico, T.n10);
   if (pa === "P4") { habla("r11", ruben, T.r11, { dual: true, minY: 205 }); rot("plata", T.rot, 1262); rot("plata2", T.rot2, 1504); }
-  const llamada = (k, t0) => { if (t >= t0 - 0.04) ponerGlobo(GL[k], 540, 1015, ent(t0 - 0.04), [540, 1300], 1); };
+  const llamada = (k, t0) => { if (t >= t0 - 0.04) ponerGlobo(GL[k], 540, 1000, ent(t0 - 0.04), [540, 1330], 1); };
   if (pa === "P5") llamada("g12", T.g12);
   if (pa === "Q1c" && t >= T.ambar && t < T.walter) rot("q1", T.ambar + 0.3, 1560);
   if (pa === "Q1b") habla("a15", nati, T.a15, { dual: true });
   if (pa === "Q2") habla("g1a2", graciela, T.g1a); if (pa === "Q2n") habla("n10", nico, T.n10b);
-  if (pa === "Q3") habla("a16", nati, T.a16, { minY: 215, sobre: 45 }); if (pa === "Q3r") habla("r9", ruben, T.r9b); if (pa === "Q3n") habla("a18", nati, T.a18);
+  if (pa === "Q3") habla("a16", nati, T.a16, { minY: 215, sobre: 45 }); if (pa === "Q3r") habla("r9", ruben, T.r9b, { minY: 205 }); if (pa === "Q3n") habla("a18", nati, T.a18);
   if (pa === "Q4") { PROY = [camB, 1]; habla("r17", ruben, T.r17, { dual: true, minY: 990, sobre: 40 }); PROY = null; rot("q4", T.cero + 0.3, 1600); }
   if (pa === "Q5") llamada("g12", T.g12b);
   if (pa === "Q5s") { PROY = [camB, 1]; habla("r19", ruben, T.r19, { dual: true, minY: 990, sobre: 40, hasta: T.g20 - 0.2 }); PROY = [camA, 0]; habla("g20", graciela, T.g20, { minY: 205, sobre: 40 }); PROY = null; }

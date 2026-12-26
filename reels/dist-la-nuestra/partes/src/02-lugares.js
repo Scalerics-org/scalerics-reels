@@ -4,7 +4,7 @@
 // (el lado del público, con la vidriera de la calle) y Graciela a la derecha (el spiedo y el estante)
 // =====================================================================================================
 const ROT = new THREE.Group(); scene.add(ROT);
-const MOS = { x: 0.31, y: 0.82, z0: -2.0, z1: 0.92 }, RFONDO = -2.7;
+const MOS = { x: 0.31, y: 0.82, z0: -2.0, z1: 1.6 }, RFONDO = -2.7;
 const VIDRIO = new THREE.MeshStandardMaterial({ color: 0xdcebf5, roughness: 0.08, transparent: true, opacity: 0.16, depthWrite: false });
 const BARRAS = [];
 {
@@ -21,6 +21,9 @@ const BARRAS = [];
   const L = MOS.z1 - MOS.z0, zc = (MOS.z0 + MOS.z1) / 2;
   ROT.add(caja(MOS.x * 2 - 0.05, MOS.y - 0.05, L - 0.04, M.navy3, 0, (MOS.y - 0.05) / 2, zc, 0.03)); ROT.add(caja(MOS.x * 2 + 0.06, 0.06, L + 0.04, mat(0xc89a64, 0.55), 0, MOS.y - 0.03, zc, 0.02));
   ROT.add(caja(MOS.x * 2 - 0.12, 0.07, 0.02, M.g, 0, 0.55, MOS.z1 - 0.01, 0.01));
+  // adelante, sobre el mostrador: la bandeja de empanadas
+  { const em = mat(0xd99a48, 0.55), em2 = mat(0xb97a30, 0.6); ROT.add(caja(0.56, 0.025, 0.3, mat(0xc9ccd2, 0.35, { metalness: 0.4 }), 0, MOS.y + 0.012, 1.28, 0.01)); ROT.add(caja(0.52, 0.01, 0.26, M.cr, 0, MOS.y + 0.028, 1.28, 0.004));
+    for (let j = 0; j < 2; j++) for (let i = 0; i < 4; i++) { const g = new THREE.Group(); g.position.set(-0.19 + i * 0.127, MOS.y + 0.035, 1.215 + j * 0.125); g.rotation.y = 0.15 * ((i + j) % 3 - 1); const c = mesh(new THREE.SphereGeometry(1, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), em); c.scale.set(0.057, 0.045, 0.04); g.add(c); for (let k = 0; k < 7; k++) { const a = 0.35 + k * 0.4; g.add(mesh(new THREE.SphereGeometry(0.011, 8, 6), em2, Math.cos(a) * 0.057, 0.008, Math.sin(a) * 0.042)); } ROT.add(g); } }
   // la izquierda: la vidriera a la calle (cielo celeste, la vereda de enfrente) con el marco navy
   const calleT = lienzo(600, 700, (x, w, h) => { x.fillStyle = "#bfe0f2"; x.fillRect(0, 0, w, h); x.fillStyle = "#e6dcc4"; x.fillRect(0, h * 0.34, w * 0.52, h * 0.5); x.fillStyle = "#d3c3a2"; x.fillRect(w * 0.52, h * 0.24, w * 0.5, h * 0.6); x.fillStyle = "#4a6690"; for (const [X, Y] of [[60, 300], [190, 300], [370, 240], [490, 240]]) x.fillRect(X, Y, 74, 96); x.fillStyle = "#16243d"; x.fillRect(90, 450, 90, 140); x.fillRect(420, 440, 90, 150); x.fillStyle = "#9aa2ae"; x.fillRect(0, h * 0.84, w, h * 0.16); });
   ROT.add(caja(1.24, 1.44, 0.06, M.navy2, -1.35, 1.75, RFONDO + 0.03, 0.02)); ROT.add(plano(1.1, 1.3, calleT, -1.35, 1.75, RFONDO + 0.065, true)); ROT.add(caja(0.05, 1.3, 0.03, M.navy2, -1.35, 1.75, RFONDO + 0.07, 0.005));
@@ -82,18 +85,18 @@ let PUERTA;
   PUERTA = new THREE.Group(); PUERTA.position.set(x1 - 0.05, 0, OZ); OFI.add(PUERTA);
   const w = PTA.w - 0.1; for (const x of [-0.035, -w + 0.035]) PUERTA.add(caja(0.07, 2.24, 0.05, M.navy3, x, 1.13, 0, 0.01)); for (const y of [0.06, 2.22]) PUERTA.add(caja(w, 0.09, 0.05, M.navy3, -w / 2, y, 0, 0.01)); const v = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.1, 2.1), VIDRIO); v.position.set(-w / 2, 1.14, 0); v.renderOrder = 3; PUERTA.add(v); PUERTA.add(caja(0.03, 0.3, 0.09, M.cr3, -w + 0.1, 1.05, 0, 0.01));
   // el escritorio: tapa clara, frente navy; papeles, el termo, un lapicero
-  const D = { x: 0.98, z0: -0.2, z1: 0.5, y: 0.72 };
+  const D = { x: 0.98, z0: -0.2, z1: 1.5, y: 0.66 };
   ESCR.add(caja(D.x * 2, 0.05, D.z1 - D.z0, mat(0xd9b484, 0.6), 0, D.y - 0.025, (D.z0 + D.z1) / 2, 0.015)); ESCR.add(caja(D.x * 2 - 0.08, 0.6, 0.05, M.navy3, 0, 0.38, D.z1 - 0.05, 0.01)); for (const s of [-1, 1]) ESCR.add(caja(0.05, 0.66, D.z1 - D.z0 - 0.06, M.navy3, s * (D.x - 0.05), 0.35, (D.z0 + D.z1) / 2, 0.01)); ESCR.add(caja(D.x * 2 - 0.2, 0.06, 0.02, M.g, 0, 0.5, D.z1 - 0.02, 0.008));
   const hoja = (x, z, r) => { const g = new THREE.Group(); g.position.set(x, D.y + 0.004, z); g.rotation.y = r; g.add(cajaS(0.24, 0.006, 0.32, M.cr, 0, 0, 0)); for (let i = 0; i < 5; i++) g.add(cajaS(0.17, 0.002, 0.014, M.cr3, 0, 0.004, -0.1 + i * 0.045)); ESCR.add(g); };
-  hoja(0.08, 0.26, 0.12); hoja(0.04, 0.28, -0.1);
+  hoja(0.06, 0.5, 0.12); hoja(0.02, 0.52, -0.1);
   const lap = mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.12, 18), M.navy2, -0.62, D.y + 0.06, 0.05); ESCR.add(lap); for (let i = 0; i < 3; i++) { const l = mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.17, 8), [M.g, M.red, M.cr][i], -0.635 + i * 0.016, D.y + 0.13, 0.05); l.rotation.z = 0.15 - i * 0.15; ESCR.add(l); }
   const termo = crearTermo(); termo.position.set(0.74, D.y, 0.08); ESCR.add(termo);
   // la calculadora y la bandeja de pedidos
-  { const c = new THREE.Group(); c.position.set(-0.36, D.y, 0.3); c.rotation.y = 0.25; ESCR.add(c); const q = new THREE.Group(); q.rotation.x = 0.14; c.add(q); q.add(caja(0.24, 0.05, 0.31, M.navy2, 0, 0.045, 0, 0.02)); q.add(caja(0.19, 0.012, 0.06, new THREE.MeshBasicMaterial({ color: 0xb9d6a8 }), 0, 0.073, -0.105, 0.005)); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) q.add(caja(0.038, 0.02, 0.036, j === 3 ? M.g : M.cr, -0.075 + j * 0.05, 0.078, -0.035 + i * 0.047, 0.008)); }
-  for (let i = 0; i < 4; i++) ESCR.add(caja(0.34, 0.008, 0.26, [M.cr, M.blanco][i % 2], 0.5 + i * 0.006, D.y + 0.006 + i * 0.009, 0.3 - i * 0.004, 0.002));
+  { const c = new THREE.Group(); c.position.set(-0.4, D.y, 0.46); c.rotation.y = 0.25; ESCR.add(c); const q = new THREE.Group(); q.rotation.x = 0.14; c.add(q); q.add(caja(0.24, 0.05, 0.31, M.navy2, 0, 0.045, 0, 0.02)); q.add(caja(0.19, 0.012, 0.06, new THREE.MeshBasicMaterial({ color: 0xb9d6a8 }), 0, 0.073, -0.105, 0.005)); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) q.add(caja(0.038, 0.02, 0.036, j === 3 ? M.g : M.cr, -0.075 + j * 0.05, 0.078, -0.035 + i * 0.047, 0.008)); }
+  for (let i = 0; i < 4; i++) ESCR.add(caja(0.34, 0.008, 0.26, [M.cr, M.blanco][i % 2], 0.5 + i * 0.006, D.y + 0.006 + i * 0.009, 0.5 - i * 0.004, 0.002));
   sombras(ESCR); fusionar(ESCR);
 }
-const ESC_Y = 0.72;
+const ESC_Y = 0.66;
 // la silla de Rubén
 const SILLA = new THREE.Group(); scene.add(SILLA);
 { const n = mat(0x35507f, 0.75); SILLA.add(caja(0.56, 0.09, 0.52, n, 0, 0.3, 0, 0.04)); SILLA.add(caja(0.56, 0.62, 0.09, n, 0, 0.72, -0.27, 0.05)); SILLA.add(mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.28, 12), M.navy, 0, 0.14, 0)); sombras(SILLA); }

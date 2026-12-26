@@ -441,7 +441,8 @@ export function crearPersonaje(cfg) {
         m.quaternion.setFromUnitVectors(abajo, d); g.add(m);
       }
       // delineado arriba
-      const del = mesh(new THREE.TorusGeometry(0.073, 0.008, 6, 24, Math.PI * 0.75), pm, 0, 0.004, 0.02); del.rotation.z = Math.PI * 0.125; g.add(del);
+      // (la-nuestra r1) delineadoCorto: solo hacia afuera; el arco entero bajaba hacia la nariz y se leía como ceño fruncido
+      const ar = Math.PI * (c.delineadoCorto ? 0.4 : 0.75), del = mesh(new THREE.TorusGeometry(0.073, 0.008, 6, 24, ar), pm, 0, 0.004, 0.02); del.rotation.z = c.delineadoCorto && s < 0 ? Math.PI * 0.475 : Math.PI * 0.125; g.add(del);
     }
     // ojo cerrado (parpadeo, guiño, sorbo): el ojo se esconde y queda una línea curva oscura, como en el dibujo animado
     // (las-siete-y-cincuenta-y-nueve, ronda 1: el párpado cerrado se veía como una bola de piel)

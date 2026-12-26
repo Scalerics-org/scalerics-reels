@@ -1,6 +1,6 @@
 {
  "t": 14.58,
- "chica": "Nos bajan el precio.",
+ "chica": "Perdimos a Graciela.",
  "grande": "¿Quién fue?",
  "sello": "DISTRIBUIDORAS",
  "acento": "#5ce611",
@@ -12,7 +12,7 @@
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "interlineado": 1.06,
  "separacion": 16,
- "escala_grande": 1.04,
+ "escala_grande": 0.7,
  "sello_top": "285px",
  "titulo_bottom": "288px"
 }

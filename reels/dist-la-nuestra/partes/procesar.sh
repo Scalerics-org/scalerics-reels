@@ -24,20 +24,22 @@ v 04-graciela-b g4  1.10                     # "Vino un muchacho."
 v 05-nati-a     a5  1.18                     # "Jefe, hay otra distribuidora."
 ffmpeg -loglevel error -y -ss 1.15 -i partes/rec/06-ruben-b.wav -af afade=t=in:d=0.01 -ar 48000 -ac 1 partes/rec/06-ruben-bc.wav   # sin "Bajale." (plan: es lo que se corta si la parte 1 se alarga)
 v 06-ruben-bc   r6  1.0                      # "A ver quién se funde primero."
-v 07-nico-a     n7  1.19                     # "¡Jefe! Le saqué Graciela a la otra."
-v 08-nati-a     a8  1.17                     # "Jefe… la otra me sacó a Graciela."
-v 09-ruben-a    r9  1.0                      # "¿Qué otra?" (P3 y Q3: el mismo audio)
+v 07-nico-a     n7  1.22                     # "¡Jefe! Le saqué Graciela a la otra."
+v 08-nati-a     a8  1.21                     # "Jefe… la otra me sacó a Graciela."
+ffmpeg -loglevel error -y -ss 0.215 -i partes/rec/09-ruben-d.wav -af afade=t=in:d=0.01 -ar 48000 -ac 1 partes/rec/09-ruben-dc.wav   # (r1) toma nueva: el STT oye "qué otra"; la pausa, a 0,13
+v 09-ruben-dc   r9  1.08 0.46:1.21:0.08                      # "¿Qué otra?" (P3 y Q3: el mismo audio)
 v 10-nico-a     n10 1.0                      # "La nuestra." (P3 y Q2: el mismo audio)
-v 11-ruben-a    r11 1.14 1.24:1.58:0.22      # "Corrimos solos. Y salimos segundos."
+v 11-ruben-a    r11 1.18 1.24:1.58:0.22      # "Corrimos solos. Y salimos segundos."
 v 12-graciela-a g12 1.13 0.72:1.02:0.10      # "Rubén, ¿quién viene el lunes?" (P5 y Q5: el mismo audio)
 v 15-nati-a     a15 1.10                     # "Te atiende Nico. Le aviso."
 v 16-nati-b     a16 1.22                     # "¡Jefe! Le saqué Walter a la otra."
-v 17-ruben-a    r17 1.11 0.54:0.96:0.22      # "Ahora sí. Salimos primeros."
+v 17-ruben-a    r17 1.0 0.54:0.96:0.22      # "Ahora sí. Salimos primeros."
 v 18-nati-a     a18 1.0                      # "La de verdad."
 v 19-ruben-b    r19 1.05 0.56:1.06:0.28      # "Nico. Al mismo precio."
 v 20-graciela-a g20 1.0                      # "Había que probar."
-v 21-ruben-a    r21 1.21                     # "Comentá VENDEDORES y te mando cómo funciona para tu distribuidora."
-v 13-narrador   narrador 1.10                # el cartel (la toma de dist-cartera)
+ffmpeg -loglevel error -y -i partes/rec/21-ruben-a.wav -af "atrim=0:2.72,afade=t=out:st=2.68:d=0.04" -ar 48000 -ac 1 partes/rec/21-ruben-ac.wav   # (r1) hasta "cómo funciona"; "para tu distribuidora" va en la tarjeta
+v 21-ruben-ac   r21 1.08                     # "Comentá VENDEDORES y te mando cómo funciona"
+v 13-narrador   narrador 1.16                # el cartel (la toma de dist-cartera)
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i $f -af "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse" -ar 48000 -ac 1 partes/tmp/n.wav
@@ -48,7 +50,7 @@ done
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/rec/pal-21-ruben-a.json","assets/voice/palabras-r21.json",1.21);
+esc("partes/rec/pal-21-ruben-a.json","assets/voice/palabras-r21.json",1.08);
 '
 # la primera frase de g1, sola (Q2): el MISMO audio
 ffmpeg -loglevel error -y -i assets/voice/g1.wav -af "atrim=0:0.91,afade=t=out:st=0.86:d=0.05" -ar 48000 -ac 1 assets/voice/g1a.wav

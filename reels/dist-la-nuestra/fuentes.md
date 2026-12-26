@@ -11,7 +11,7 @@ En pantalla y en la voz **no hay estadísticas ni datos externos**. Es un caso i
 - Ninguna de las dos marcas se nombra ni se muestra. No se encontró, ni se buscó a fondo, cuánto pierde una distribuidora por esto: no agregar porcentajes.
 
 ## Lo que hace el producto, y lo que no se promete
-Cada comercio tiene un vendedor, su precio y el historial de visitas y precios pasados. Al tocar "Pasar precio", si lo atiende otro, avisa y deja avisarle al compañero;
+Cada comercio tiene un vendedor, su precio y el historial de visitas y precios pasados. Al tocar "Pasar precio", si lo atiende otro, avisa y deja avisarle al compañero (le llega un mensaje por WhatsApp);
 muestra comercios cercanos sin vendedor. El dueño ve cuántos tiene cada uno y si alguno quedó con dos.
 **No promete** vender más, ganarle a la competencia ni impedir que un vendedor baje un precio por fuera del sistema. Funciona si los comercios están cargados y se consulta antes.
 
