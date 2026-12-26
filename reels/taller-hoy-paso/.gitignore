@@ -1,2 +1,6 @@
 partes/tmp/
 partes/tomas/
+renders/
+.hyperframes/
+__pycache__/
+assets/audio/stem-*.wav

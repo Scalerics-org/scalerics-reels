@@ -309,7 +309,7 @@ whoosh(T.q1w - 0.04, -46); pasos(T.q1w + 0.05, T.vibra + 0.2, -42, 0.33); vibra(
 whoosh(T.q1c - 0.04, -47); toque(T.paga, -37); ding(T.paga + 0.1, -39); toque(T.hora, -37); pop(T.hora + 0.06, -42); ding(T.listo + 0.06, -38);
 calle(T.q1p, T.q3m, -49); whoosh(T.q1p - 0.04, -46); voz("w2", T.w2d, 0.5); pasos(T.q1p + 0.2, T.q2m, -43, 0.33);
 whoosh(T.q2m - 0.04, -49); voz("m11", T.m11, 0.5); voz("o12", T.o12, 0.5); whoosh(T.q2 - 0.04, -46); pop(T.q2 + 0.5, -43); noti(T.rec, -38); ding(T.rec + 0.12, -38);
-whoosh(T.q3 - 0.04, -46); pasos(T.q3 + 0.05, T.w13, -40, 0.33); s("sfx/paso-0.wav", T.dobla + 0.05, 20, { techo: -38, pico: -6, extra: 2.6 }); voz("w13", T.w13, 0.5); aire(T.q3m, T.q4, -52); voz("m3", T.m3b, 0.5);
+whoosh(T.q3 - 0.04, -46); pasos(T.q3 + 0.05, T.dobla - 0.1, -40, 0.33); pasos(T.dobla + 0.4, T.w13, -40, 0.33); s("sfx/paso-0.wav", T.dobla + 0.05, 20, { techo: -38, pico: -6, extra: 1.4 }); voz("w13", T.w13, 0.5); aire(T.q3m, T.q4, -52); voz("m3", T.m3b, 0.5);
 lleno(T.q4, T.q5h + 0.02, 3.0, -42.5); calle(T.q4, T.q5h, -49); whoosh(T.q4 - 0.04, -46); whoosh(T.q4b - 0.04, -46); s("sfx/auto-entra.wav", T.q4b, 0, { techo: -39, dur: 1.2, fin: 0.3 }); pop(T.q4b + 0.12, -43);
 whoosh(T.q5 - 0.04, -48); voz("g14", T.g14, 0.5); motorSfx(T.q5, T.q5p, -52); voz("w9", T.w9b, 0.5); s("sfx/auto-pasa.wav", T.arranca, 12, { desde: 2.0, techo: -38, extra: 5, pico: -6, dur: r2(T.q5p - T.arranca + 0.12), fi: 0.05, fin: 0.12 });
 whoosh(T.q5p - 0.04, -48); pasos(T.q5p + 0.05, T.q5h, -41, 0.33); voz("g16", T.g16, 0.5);

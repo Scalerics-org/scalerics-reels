@@ -94,7 +94,7 @@ function caminata(t, clave) {
 function saluda(pr, t, w, len, lado = null) {   // lado "I": la mano de adelante, que no se cruza con Óscar
   const v = eio(sg(t, w - 0.3, w - 0.02)) * (1 - eio(sg(t, w + len + 0.05, w + len + 0.4))), k = lado ?? (pr.dir < 0 ? "I" : "D"), sx = k === "I" ? 1 : -1, osc = Math.sin((t - w) * 15) * 0.09;
   pr.cabeza = { giro: lerp(-0.12, -0.5, v) * pr.dir, asiente: 0.02, ladea: 0.04 }; pr.ojos.x = -0.45 * v * pr.dir;
-  pr["mano" + k] = lerpV(pr["mano" + k], [sx * (0.6 + osc), 0.8, -0.04], v); pr["codo" + k] = lerpV(pr["codo" + k], [sx, -0.7, -0.1], v); pr.saludo = [k, v]; return pr;
+  pr["mano" + k] = lerpV(pr["mano" + k], lado ? [sx * (0.36 + osc), 0.76, 0.42] : [sx * (0.6 + osc), 0.8, -0.04], v); pr["codo" + k] = lerpV(pr["codo" + k], [sx, -0.7, -0.1], v); pr.saludo = [k, v]; return pr;
 }
 function poseWalter(t, pa) {
   if (pa === "P1") return SPKr(saluda(caminata(t, "P1"), t, T.w2, LEN.w2), [T.w2, "w2", 0.9]);

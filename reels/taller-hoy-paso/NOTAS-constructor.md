@@ -71,3 +71,14 @@ Voz-resto mínimo 12,0 LU (mediana 26,1). Sin voz, máximo -31,6. Voces entre -1
 - **Portada:** `LIMPIO=1 VER=cam:1.72,1.7,-0.1,1.72,0.88,-5.0,37` en w2+0.42 (con LIMPIO la llave va en alto).
 - Render de revisión (15 fps): 3 min 58 s; después se cambió solo el audio (tres efectos bajados menos de 1 dB). Mirado cada 0,5 s y un cuadro antes y después de cada corte. check: 0 errores.
 - **No hecho:** cinturón · chip de diciembre sobre la planta · mostrar la segunda mitad de "¿y el mío?" y "¿me lo mirás?" recién con la voz · en P3 la cara de Walter se ve entera ~0,3 s.
+
+## Corrección r2 (medias y bajas baratas; sin tocar voces). Mandan estos tiempos
+**53,17 s** · parte 1 0-22,58 · cartel 22,58-25,18 · parte 2 25,18-50,1 · cierre 3,07 · parte 2 + cierre 53 %. p1m 2.93 · p2 4.21 · p3 6.11 · p4 10.77 · rot 10.93 · rot2 11.38 · p5 13.34 · p5g 17.13 · p5o 18.96 · p5w 19.76 · p5f 22 · q1 25.18 · q1t 25.58 · q1w 26.98 · q1c 28.06 · listo 30.08 · q1p 31.48 · q2m 32.46 · q2 34.71 · q3 36.96 · q3m 39.46 · q4 40.62 · q4b 41.24 · q5 42.59 · q5w 44.04 · q5p 46.66 · q5h 48.33 · c 50.1 · cierre 51.33
+- Graciela sin patillas (en perfil asomaba la varilla), girada hacia la cámara en P5w y sin tocar a Óscar en P3. Walter (Q1p) y ella (Q5p) saludan con la mano de adelante.
+- **Q5p → Q5h:** frena en el medio del portón, así el corte no salta. · P4 0,42 s más larga (plata 2,4 s, "sin cobrar" 2,0), sacado del celular (listo 1,4).
+- "Es prolijo." crece hacia arriba en Q5w; cartel del rubro y burbuja con aire; cubierta más chica y arriba, sin chips ni burbujas encima; planta debajo del chip; P5g arranca de tres cuartos; Walter sale entero en Q1p.
+- g4 y g14 en dos tiempos; sin la tela; línea final 0,25 s antes; Óscar con las manos atrás en el cierre; descripción.
+- **Portada:** `LIMPIO=1 VER=cam:1.72,1.7,0.1,1.72,0.7,-5.0,38` en w2+0.42; escala_grande 1.55; punta de la llave clara.
+- **Render final (30 fps):** 8 min 56 s, 1595 cuadros, -14,0 LUFS, pico -3,2 dBTP, sin voz máximo -31,2 en la mezcla, voz ≥ 7,6 LU. Después del render se cambió solo el audio (el paso de 37,6 s). check: 0 errores.
+  Mirado: 5 cuadros seguidos en cada corte y 2 por segundo el resto.
+- No hecho: cinturón · Graciela no va al volante del auto que entra (está parada al lado) · la planta tapa el pecho de Óscar en noviembre.
