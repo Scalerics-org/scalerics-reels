@@ -1,0 +1,57 @@
+[sin narrador Orus salvo la toma del cartel verde (Rasalgethi): el chiste va en las burbujas y en el atril de precio que baja; la solución va en la interfaz recreada (el aviso "Ya la atiende Nico", el pedido, el panel) · voces por archivo en partes/*.txt · tiempos finales: 52,67 s · parte 1 0-23,93 · cartel 23,93-26,04 · parte 2 26,04-49,59 · cierre 49,59-52,67 · parte 2 + cierre 26,6 s = 51 % (los segundos de cada plano, abajo, son los del plan: mandan los de assets/tiempos3d.js)]
+[parte 1 · el problema · una semana en Rotisería Graciela · Nico y Nati, los dos con la misma camisa verde y la misma carpeta "DISTRIBUIDORA RUBÉN"]
+[0-5,2 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba (hasta 1,5 s) y el chip "Miércoles." · el mostrador de la rotisería: Graciela atrás, Nico adelante, un bidón de aceite enorme entre los dos y el atril de precio, "$ 540" tachado y "$ 510" · Graciela ya está hablando, contando, sin pedir nada]
+GRACIELA: Vino una chica. Me lo deja a menos.
+[pantalla partida: arriba Nico con el celular; abajo Rubén en la oficina]
+NICO: Jefe, hay otra distribuidora.
+[Rubén, sin dudar]
+RUBEN: Bajale el precio.
+[pop: el atril pasa a "$ 480"]
+[5,2-10,6 · P2 · el MISMO encuadre · chip "Jueves." · donde estaba Nico está Nati; apoya en el mostrador la misma carpeta, de frente: "DISTRIBUIDORA RUBÉN" · atril "$ 480"]
+GRACIELA: Vino un muchacho.
+[pantalla partida: arriba Nati con el celular; abajo Rubén]
+NATI: Jefe, hay otra distribuidora.
+[Rubén, ya picado, se acomoda en la silla]
+RUBEN: A ver quién se funde primero.
+[pop: el atril pasa a "$ 450"]
+[10,6-11,8 · P2c · sin voz · chip "Viernes." · el MISMO encuadre, otra vez Nico: el atril cae a "$ 420" y Graciela le da la mano · rótulo rojo apagado "Nos cuesta $ 470" · corte a un plano medio: se dan la mano, "Se lo lleva a $ 420 / Nos cuesta $ 470"]
+[11,8-18,6 · P3 · remate · chip "Viernes, 18:00." · la oficina · Rubén en el escritorio; Nico entra festejando, con el pedido en alto]
+NICO: ¡Jefe! Le saqué Graciela a la otra.
+[Nati aparece por la misma puerta, derrotada, con la carpeta contra el pecho]
+NATI: Jefe… la otra me sacó a Graciela.
+[pausa de 0,6 s · Nico y Nati se miran; se miran las carpetas]
+RUBEN: ¿Qué otra?
+[pausa de 0,5 s, la música se corta seca]
+NICO: La nuestra.
+[18,6-21,2 · P4 · primer plano de Rubén, quieto, el mate a medio camino · rótulo rojo apagado (2,6 s): "40 bidones a $ 420 / Lista $ 540: − $ 4.800" / "20 clientes así, por mes: − $ 96.000"]
+RUBEN: Corrimos solos. Y salimos segundos.
+[21,2-22,9 · P5 · remate del remate · suena el celular en el escritorio: "Rotisería Graciela" · Graciela, encantada, en altavoz; los tres miran el celular]
+GRACIELA: Rubén, ¿quién viene el lunes?
+[stinger]
+NARRADOR: Un sistema de clientes más tarde.
+[cartel · 22,9-25,0 · time card de dibujito, fondo verde de marca con manchas y burbujas: "Un sistema" / "de clientes" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · la misma semana, desde el principio]
+[25,0-30,6 · Q1 · chip "Martes." · el MISMO encuadre del mostrador, atril "$ 540" · Nati llega con la carpeta y mira el celular antes de abrir la boca]
+[el celular de Nati a pantalla llena (3,2 s) · "Rotisería Graciela" · [Pasar precio] → aviso ámbar "Ya la atiende Nico" / "Lunes: pasó $ 540" → [Avisarle a Nico] → "Avisado ✓" → "Enfrente, sin vendedor: Bar Walter" · rótulo verde "Te avisa antes de pasar precio"]
+[Nati le sonríe a Graciela y va para la puerta]
+NATI: Te atiende Nico. Le aviso.
+[30,6-36,2 · Q2 · chip "Miércoles." · el encuadre EXACTO del cuadro 0: Graciela, Nico, el bidón · atril "$ 540" · la primera frase de P1, la misma toma]
+GRACIELA: Vino una chica.
+[Nico, tranquilo · el mismo audio del remate]
+NICO: La nuestra.
+[inserto del celular de Nico (1,7 s): "Rotisería Graciela · su vendedor: Nico" · "Su precio: $ 540" · "40 bidones · $ 21.600" · "Pedido ✓"]
+[36,2-41,0 · Q3 · remate · chip "Viernes, 18:00." · el MISMO encuadre de P3 · Rubén con el mate; Nati entra festejando, Nico al lado]
+NATI: ¡Jefe! Le saqué Walter a la otra.
+[Rubén se congela · Nico y Nati se miran · el mismo audio de P3]
+RUBEN: ¿Qué otra?
+[pausa de 0,6 s, sin música]
+NATI: La de verdad.
+[41,0-43,8 · Q4 · el monitor, push-in al panel "Clientes por vendedor": "Nico 62" · "Nati 59" · "Bar Walter · nuevo ✓" · "Clientes con dos vendedores": "20" tachado y "0", enorme, en verde · rótulo verde "$ 96.000 por mes que no se regalan"]
+RUBEN: Ahora sí. Salimos primeros.
+[43,8-48,0 · Q5 · remate del remate · el MISMO encuadre de P5 · suena el celular: "Rotisería Graciela" · el mismo audio]
+GRACIELA: Rubén, ¿quién viene el lunes?
+RUBEN: Nico. Al mismo precio.
+[pausa de 0,4 s · Graciela, divertida, sin ninguna vergüenza]
+GRACIELA: Había que probar.
+[cierre · 48,0-51,0 · Rubén a cámara en la oficina, atrás Nico y Nati con las carpetas · tarjeta "Comentá" / "VENDEDORES" (en el recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último 1,5 s, abajo: "Cada cliente, con su vendedor y su precio" / "scalerics.com" en verde]
+RUBEN: Comentá VENDEDORES y te mando cómo funciona.
