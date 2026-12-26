@@ -1,0 +1,61 @@
+[sin narrador Orus salvo la toma del cartel: el chiste va en burbujas y en la carta impresa que se va llenando de tachones; la solución va en la interfaz recreada (la carta en el celular de la mesa, el pedido que descuenta, lo que se termina que desaparece, el resumen del domingo) · tiempos ESTIMADOS: 51,8 s · parte 1 0-21,5 · cartel 21,5-23,8 · parte 2 23,8-48,7 · cierre 48,7-51,8 · parte 2 + cierre 28,0 s = 54 %]
+[parte 1 · el problema · la parrilla de Raúl, el salón lleno · la mesa 5: Walter, Graciela y Leandro, con la carta impresa]
+[0-3,8 · P1 · cuadro 0: "PARRILLAS" gigante arriba (hasta 1,5 s) y el chip "Sábado, 22:10." · los tres con la carta abierta, Fabián con la libreta · Walter ya está hablando]
+WALTER: Un entrecot.
+FABIÁN: No quedó.
+[Graciela, sin drama: hay más cosas]
+GRACIELA: ¿Vacío?
+[Fabián, un poco más bajito · toma distinta]
+FABIÁN: No quedó.
+[3,8-5,8 · P2 · sin voz · inserto de la carta impresa: Entrecot y Vacío ya tachados · burbujas mudas "¿Tira?" y "¿Provoleta?" · la birome tacha Tira de asado, tacha Provoleta]
+[5,8-7,2 · P3 · Leandro salta al postre]
+LEANDRO: ¿Flan?
+[Fabián contesta casi encima]
+FABIÁN: No quedó.
+[7,2-14,2 · P4 · remate · Walter cierra la carta y la apoya en la mesa]
+WALTER: ¿Qué te queda?
+[pausa de 1,0 s, música cortada · Fabián mira el reloj de la pared: 22:10]
+FABIÁN: Dos horas.
+[pausa corta]
+WALTER: De comer.
+[Fabián vuelve en sí]
+FABIÁN: Ah. Un chorizo.
+[los tres se miran · Leandro, con esperanza]
+LEANDRO: ¿Al pan?
+[pausa de 0,5 s]
+FABIÁN: No quedó.
+[14,2-18,6 · P5 · remate del remate · Raúl llega de la parrilla con la pinza, orgulloso]
+RAÚL: Les recomiendo el entrecot.
+[pausa de 0,9 s · Fabián cierra los ojos]
+WALTER, GRACIELA Y LEANDRO (a coro): No quedó.
+[18,6-21,5 · P6 · el MISMO encuadre del cuadro 0: las tres sillas vacías y la carta tachada en la mesa · Raúl la levanta y la mira · rótulo rojo apagado: "Quisieron pedir: $ 3.330" / "Pidieron: $ 0" · Fabián a cámara (0,5 s) · stinger]
+NARRADOR: Una carta al día más tarde.
+[cartel · 21,5-23,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una carta" / "al día" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · la misma mesa, otro sábado]
+[23,8-28,0 · Q1 · chip "Otro sábado, 22:10." · el MISMO encuadre del cuadro 0; en lugar de la carta impresa, un cartelito con código y el celular de Walter · el mismo audio de P1]
+WALTER: Un entrecot.
+[Fabián abre la boca por costumbre, mira su celular: "Entrecot · quedan 3"]
+FABIÁN: ¡Quedó!
+[el mismo audio de P1]
+GRACIELA: ¿Vacío?
+[Fabián, cada vez más feliz]
+FABIÁN: ¡Quedó!
+[28,0-32,2 · Q2 · sin voz · la carta en el celular de la mesa, a pantalla llena: "Entrecot $ 950 · quedan 3" → Fabián marca el pedido → "quedan 2" → chip "22:13." la mesa 9 pide dos → el renglón se cierra y los de abajo suben · rótulo verde "Se terminó: desaparece de todas las mesas"]
+[32,2-39,2 · Q3 · remate · chip "22:14." · la mesa de al lado: Susana y Pérez, con el celular · Raúl llega con la pinza, igual de orgulloso · el mismo audio de P5]
+RAÚL: Les recomiendo el entrecot.
+[Susana mira la carta en el celular, le muestra]
+SUSANA: Acá no está.
+[inserto del celular de Raúl: "Entrecot · se terminó 22:13" · pausa de 0,7 s, sin música · Raúl guarda el celular y sigue con el mismo orgullo]
+RAÚL: Les recomiendo la tira.
+[inserto corto: "Tira de asado $ 800 · Disponible ✓"]
+[39,2-42,0 · Q4 · la solución en serio · sin voz · chip "Domingo, 11:00." · el celular de Raúl a pantalla llena: "Qué se terminó el sábado" · "Entrecot · 24 porciones · 22:13" · "Provoleta · 20 porciones · 23:25" · "Vacío · sobraron 2" · abajo Raúl cambia "Compra del viernes: entrecot 24 → 32" · rótulo verde "Qué faltó y a qué hora"]
+[42,0-48,7 · Q5 · remate final · chip "23:40." · la mesa 5, los platos vacíos · el mismo audio de P4]
+WALTER: ¿Qué te queda?
+[Fabián mira el celular, profesional]
+FABIÁN: Flan. Quedan dos.
+[Walter niega con la cabeza, amable]
+WALTER: No. A vos.
+[pausa de 0,9 s, sin música · Fabián levanta la vista al reloj de la pared: 23:40 · sonríe]
+FABIÁN: Ah. Media hora.
+[cierre · 48,7-51,8 · Raúl a cámara delante de la parrilla · tarjeta "Comentá" / "CARTA" (en el recuadro verde) / "y te mando cómo funciona para tu parrilla" · el último 1,5 s, abajo: "Lo que se termina, desaparece de la carta" / "scalerics.com" en verde]
+RAÚL: Comentá CARTA y te mando cómo funciona para tu parrilla.
