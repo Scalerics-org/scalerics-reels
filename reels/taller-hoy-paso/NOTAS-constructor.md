@@ -82,3 +82,10 @@ Voz-resto mínimo 12,0 LU (mediana 26,1). Sin voz, máximo -31,6. Voces entre -1
 - **Render final (30 fps):** 8 min 56 s, 1595 cuadros, -14,0 LUFS, pico -3,2 dBTP, sin voz máximo -31,2 en la mezcla, voz ≥ 7,6 LU. Después del render se cambió solo el audio (el paso de 37,6 s). check: 0 errores.
   Mirado: 5 cuadros seguidos en cada corte y 2 por segundo el resto.
 - No hecho: cinturón · Graciela no va al volante del auto que entra (está parada al lado) · la planta tapa el pecho de Óscar en noviembre.
+
+## Retoque r3 (sin tocar tiempos ni voces)
+- **Q4:** el auto de Graciela arranca fuera de cuadro y dobla al lugar en un solo movimiento (`entraG` en 08); en línea recta atravesaba la pared. Se ocultó la pila de cubiertas por donde pasa.
+- **Q5w:** la barra que flotaba detrás del auto de Walter era el labio del portón trasero: oculto.
+- **P3:** la palma de Walter más arriba: no roza la nariz de Óscar. Al salir todavía le cruza el brazo a Graciela unos cuadros (pasa por delante).
+- **Portada:** interlineado 1.06, el "¡" separado de la "P".
+- **Render final** (30 fps): 8 min 7 s, 1595 cuadros, -14,0 LUFS, pico -3,2 dBTP; sin voz, máximo -31,1 (medido en el render anterior, con la misma mezcla). check: 0 errores. Mirado cuadro por cuadro 9,30-10,07, 40,60-41,77 y 46,33-46,70, y 5 cuadros en cada corte.

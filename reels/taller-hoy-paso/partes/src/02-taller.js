@@ -185,4 +185,5 @@ function crearCubierta() {
 }
 const N_CUB = 3, ALTO_CUB = N_CUB * 0.2;
 {
-  const P2b = new THREE.Group(); P2b.position.set(5.0, 0, -2.4); SET.add(P2b); for (let i = 0; i < 4; i++) { const c = crearCubierta(); c.position.set((i % 2) * 0.03, 0.1 + i * 0.2, 0); c.rotation.y = i * 0.5; P2b.add(c); } sombras(P2b); }
+  const P2b = new THREE.Group(); P2b.visible = false;   // (r3) por ahí pasa el auto que entra
+  P2b.position.set(5.0, 0, -2.4); SET.add(P2b); for (let i = 0; i < 4; i++) { const c = crearCubierta(); c.position.set((i % 2) * 0.03, 0.1 + i * 0.2, 0); c.rotation.y = i * 0.5; P2b.add(c); } sombras(P2b); }

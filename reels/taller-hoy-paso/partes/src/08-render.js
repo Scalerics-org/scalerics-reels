@@ -37,6 +37,11 @@ sol.shadow.camera.left = sol.shadow.camera.bottom = -6; sol.shadow.camera.right 
 function ponerAuto(a, c, y = 0) { a.visible = true; a.position.set(c.x, y, c.z); a.rotation.set(0, c.giro, 0); a.updateMatrixWorld(true); }
 const NIVEL = { P2: 1, P3: 2, P4: 3, P5: 3, P5g: 0, P5o: 3, P5w: 3, P5f: 3 };
 const enMano = (obj, per, i, dy, dir, frente, e = 1) => { obj.visible = true; obj.position.copy(manoPos(per, i)); orientar(obj, dir, frente); obj.translateY(dy); };
+// (r3) el auto de Graciela (Q4): arranca fuera de cuadro, a la derecha, viene hacia el fondo y dobla al lugar (e: 0 afuera, 1 en su sitio)
+function entraG(e) {
+  const g0 = CARW.giro, R = 1.5, A = R * (g0 + Math.PI), S0 = 1.0, q = (1 - e) * (A + S0), g = Math.max(-Math.PI, g0 - q / R), z1 = Math.max(0, q - A);
+  return { x: CARW.x - R * (Math.cos(g) - Math.cos(g0)), z: CARW.z - R * (Math.sin(g0) - Math.sin(g)) + z1, giro: g };
+}
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034);
   AVISOS.length = 0;
@@ -49,7 +54,7 @@ function renderAt(tIn) {
   // ---- autos y mueble ----
   autoW.visible = autoG.visible = false; ponerMueble(taller ? NIVEL[pa] ?? 0 : 0);
   if (pa === "Q5" || pa === "Q5w") { ponerAuto(autoW, CAR_5(t)); autoW.scale.setScalar(1.42); }
-  else { autoW.scale.setScalar(S_AUTO); if (["Q4", "Q4b", "Q5p", "Q5h", "C"].includes(pa)) { const e = pa[1] === "4" ? 1 - Math.pow(1 - sg(t, T.q4 + 0.3, T.q4b + 0.8), 2) : 1, d = 5.6 * (1 - e); /* (r3) arranca fuera de cuadro y entra de corrido */ ponerAuto(autoG, { x: CARW.x - Math.sin(CARW.giro) * d, z: CARW.z - Math.cos(CARW.giro) * d, giro: CARW.giro }); } else if (pa !== "Q4" && pa !== "P5g" && taller) ponerAuto(autoW, CARW); }
+  else { autoW.scale.setScalar(S_AUTO); if (["Q4", "Q4b", "Q5p", "Q5h", "C"].includes(pa)) { const e = pa[1] === "4" ? 1 - Math.pow(1 - sg(t, T.q4 + 0.3, T.q4b + 0.8), 2) : 1, c = entraG(e); ponerAuto(autoG, c); } else if (pa !== "Q4" && pa !== "P5g" && taller) ponerAuto(autoW, CARW); }
   { const os = pa === "Q4b" || pa === "C"; ML.vidrio.opacity = os ? 0.95 : 0.6; ML.vidrio.color.setHex(os ? 0x1b2c4d : 0x3a5480); }   // de afuera no se ve que va vacío
   REPAS.userData.mate.visible = !pa.startsWith("P5"); COLG.visible = taller && !DEAFUERA.includes(pa) && pa !== "Q4" && pa !== "Q4b" && pa !== "P5g";
   if (pl[2] === "tablet") autoW.visible = false; for (const o of Q5_FUERA) o.visible = !(pa === "Q5" || pa === "Q5w"); LUGAR.visible = ["Q4", "Q4b"].includes(pa);
