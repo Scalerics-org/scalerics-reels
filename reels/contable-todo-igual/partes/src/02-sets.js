@@ -41,6 +41,7 @@ let puertaG;
   const g = new THREE.Group(); OF.add(g); const W = DESK.x1 - DESK.x0, CX = (DESK.x0 + DESK.x1) / 2, CZ = (DESK.z0 + DESK.z1) / 2, D = DESK.z1 - DESK.z0;
   g.add(caja(W, 0.05, D, mat(0xd7b98a, 0.6), CX, MESA_Y - 0.025, CZ, 0.012));
   g.add(caja(W - 0.08, MESA_Y - 0.06, 0.03, M.navy3, CX, (MESA_Y - 0.05) / 2, DESK.z1 - 0.05, 0.006)); g.add(caja(W - 0.08, 0.05, 0.036, M.g, CX, MESA_Y - 0.1, DESK.z1 - 0.045, 0.004));
+  for (let i = 0; i < 3; i++) { const X = CX + (i - 1) * 0.62; g.add(caja(0.56, 0.44, 0.02, M.edge, X, 0.33, DESK.z1 - 0.03, 0.012)); g.add(caja(0.5, 0.38, 0.012, mat(0x34507c, 0.6), X, 0.33, DESK.z1 - 0.019, 0.01)); g.add(caja(0.2, 0.028, 0.03, M.cr2, X, 0.45, DESK.z1, 0.01)); }   // (r1) cajones: el frente no queda liso
   for (const x of [DESK.x0 + 0.05, DESK.x1 - 0.05]) g.add(caja(0.05, MESA_Y - 0.05, D - 0.08, M.navy2, x, (MESA_Y - 0.05) / 2, CZ, 0.006));
 }
 const TECLADO = new THREE.Group(); OF.add(TECLADO); TECLADO.position.set(-0.3, MESA_Y, 0.94);
@@ -65,7 +66,7 @@ sombras(OF);
 // y ahí, de este lado, se para el que viene. Atrás, el perchero de los delantales
 // =====================================================================================================
 const PAN = new THREE.Group(); PAN.position.x = PX; scene.add(PAN);
-const MOST_Y = 0.86, MX0 = -1.6, MX1 = 0.36, PZ0 = -0.62;
+const MOST_Y = 0.86, MX0 = -1.6, MX1 = 0.22, PZ0 = -0.62;
 const FRENTE = new THREE.Group(); PAN.add(FRENTE);   // la vidriera y la puerta de calle: solo en Q4r (la cámara de los otros planos está de ese lado)
 {
   const W = 6, alto = 3.2;
@@ -84,10 +85,17 @@ const FRENTE = new THREE.Group(); PAN.add(FRENTE);   // la vidriera y la puerta 
   const H = new THREE.Group(); H.position.set(-1.28, 0, PZ0 + 0.33); PAN.add(H);
   H.add(caja(0.95, 1.95, 0.6, M.navy3, 0, 0.975, 0, 0.03)); for (const y of [0.62, 1.3]) { H.add(caja(0.8, 0.5, 0.03, M.navy, 0, y, 0.3, 0.02)); H.add(mesh(new THREE.PlaneGeometry(0.62, 0.3), new THREE.MeshBasicMaterial({ color: 0xf2a94e }), 0, y - 0.02, 0.318)); H.add(caja(0.7, 0.035, 0.035, M.acero, 0, y + 0.2, 0.34, 0.012)); for (let i = 0; i < 4; i++) { const p = crearPanFlauta(0.22); p.position.set(-0.21 + i * 0.14, y - 0.09, 0.325); p.rotation.z = Math.PI / 2; p.scale.set(0.8, 0.8, 0.2); H.add(p); } }
 }
-const BANDEJA_M = BANDEJA_B(); PAN.add(BANDEJA_M);   // los bizcochos del mostrador
+const BANDEJA_M = BANDEJA_B(); PAN.add(BANDEJA_M);
+const CANASTO = new THREE.Group();
+{ // (r1) el estante de los panes arriba y el canasto en el piso, delante del mostrador: llenan los planos de a dos
+  PAN.add(caja(3.2, 0.05, 0.3, mat(0xd7b98a, 0.6), 0.2, 2.36, PZ0 + 0.17, 0.01)); const mim = mat(0xb08c58, 0.8);
+  for (let k = 0; k < 4; k++) { const c = new THREE.Group(); c.position.set(-0.9 + k * 0.74, 2.385, PZ0 + 0.17); c.add(caja(0.6, 0.16, 0.25, mim, 0, 0.08, 0, 0.03)); for (let i = 0; i < 6; i++) { const f = crearPanFlauta(0.4); f.position.set(-0.22 + i * 0.09, 0.19 + (i % 2) * 0.03, (i % 3 - 1) * 0.05); f.rotation.set(0, 0.15, 0.95 + (i % 2) * 0.12); c.add(f); } PAN.add(c); }
+  const b = CANASTO; b.position.set(-0.42, 0, 1.42); b.add(mesh(new THREE.CylinderGeometry(0.25, 0.2, 0.42, 28), mim, 0, 0.21, 0)); for (const y of [0.08, 0.21, 0.34]) { const t = mesh(new THREE.TorusGeometry(0.208 + y * 0.12, 0.014, 8, 36), mat(0x8f6d40, 0.85), 0, y, 0); t.rotation.x = Math.PI / 2; b.add(t); }
+  for (let i = 0; i < 9; i++) { const f = crearPanFlauta(0.62); const a = i * 0.7; f.position.set(Math.cos(a) * 0.12, 0.44, Math.sin(a) * 0.1); f.rotation.set(0, a, Math.PI / 2 - 0.16 + (i % 3) * 0.05); f.scale.setScalar(1.15); b.add(f); } PAN.add(b); sombras(b);
+}   // los bizcochos del mostrador
 function BANDEJA_B() { const g = new THREE.Group(); g.name = "bandejas"; const b = crearBandejaBizcochos(); b.position.set(-1.0, MOST_Y, 0.86); b.scale.setScalar(1.3); g.add(b); return g; }
 // ---- el perchero con los delantales: NADIA · RODRIGO (con polvo) · ELENA (a los costados quedan tapados por las cabezas: el de RODRIGO va en el hueco) ----
-const PERCHA = new THREE.Group(); PAN.add(PERCHA); PERCHA.position.set(0.24, 0, PZ0 + 0.09);
+const PERCHA = new THREE.Group(); PAN.add(PERCHA); PERCHA.position.set(0.14, 0, PZ0 + 0.09);
 function delantalColgado(nombre, polvo) {
   const g = new THREE.Group(), base = polvo ? "#a3a79c" : "#efeee5";
   const T = lienzo(640, 1000, (x, w, h) => {

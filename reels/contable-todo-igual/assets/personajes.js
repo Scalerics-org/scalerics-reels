@@ -636,6 +636,10 @@ export function crearPersonaje(cfg) {
         const k0 = 0.02 * lat, k = surco(phi + 0.3, k0);
         const frente = Math.max(0, Math.cos(phi)) ** 2, borde = Math.max(0, (0.25 - y) / 0.25);
         if (frente > 0 && borde > 0) y -= borde * frente * 0.16 * Math.pow(0.5 + 0.5 * Math.sin(phi * 11 + 0.6 + 0.7 * Math.sin(phi * 3)), 1.5);
+        if (c.frenteLibre) {   // (contable-todo-igual r1) el borde de adelante sube por la esfera hasta arriba de los lentes
+          const f = c.frenteLibre * Math.pow(Math.max(0, Math.cos(phi)), 1.2), th = Math.atan2(Math.hypot(x, z), y) * (1 - f), rr = Math.hypot(x, y, z);
+          x = Math.sin(phi) * Math.sin(th) * rr; z = Math.cos(phi) * Math.sin(th) * rr; y = Math.cos(th) * rr;
+        }
         ps.setXYZ(i, x * k, y, z * k); col.push(...veta(Math.max(k0, 0.004) * 0.8, k));
       }
       g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); cap.material = pm.clone(); cap.material.color.set(0xffffff); cap.material.vertexColors = true;

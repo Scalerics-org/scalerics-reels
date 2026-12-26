@@ -20,13 +20,13 @@ v() {
 # m3 = "Adri, una pavada:" de la 14-a + "Nadia faltó una semana." de la 03-b (el corte cae en la pausa de los dos puntos): así P2 y Q3 arrancan con el MISMO audio
 ffmpeg -loglevel error -y -i partes/rec/14-marcelo-a.wav -i partes/rec/03-marcelo-b.wav -filter_complex "[0]atrim=0:1.46,asetpts=PTS-STARTPTS,afade=t=out:st=1.42:d=0.04[a];anullsrc=r=48000:cl=mono,atrim=0:0.12[z];[1]atrim=1.8,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,volume=${M3DB:-0}dB[b];[a][z][b]concat=n=3:v=0:a=1" -ar 48000 -ac 1 partes/rec/03-marcelo-ab.wav
 v 01-adriana-a  a1  1.15                     # "Marcelo, ¿alguna novedad para los sueldos?"
-v 02-marcelo-d  m2  1.0                      # "Todo igual." (P1 y Q1: el mismo audio)
+v 02-marcelo-h  m2  1.0                      # (r1) "Todo igual." con la "do" entera (P1 y Q1: el mismo audio)
 v 03-marcelo-ab m3  1.14                     # audio: "Adri, una pavada: Nadia faltó una semana."
 v 04-marcelo-a  m4  1.08 0.32:0.62:0.12 2.16:3.02:0.02     # audio: "Ah, y Brian hizo horas extra." (sin "Ocho.": primer recorte del plan)
 v 05-marcelo-b  m5  1.0                      # "Adri, me sobra uno."
 v 06-adriana-a  a6  1.0                      # "¿Rodrigo?"
 v 07-marcelo-a  m7  1.0                      # "Se fue en setiembre."
-v 08-adriana-b  a8  1.05  0.72:1.08:0.12      # "¡Me dijiste «todo igual»!"
+v 08-adriana-a  a8  1.14  0.88:1.04:0.09      # "¡Me dijiste «todo igual»!"
 v 09-marcelo-a  m9  1.05                      # "Y sí. El mes pasado también me sobró."
 v 11-marcelo-d  m11 1.06                     # "Ah, no."
 v 12-adriana-a  a12 1.15                     # "Lucas, la baja de Rodrigo."
@@ -35,7 +35,7 @@ v 14-marcelo-a  m14 1.14                     # audio: "Adri, una pavada: ¿les g
 v 15-marcelo-b  m15 1.0                      # "No sobró ninguno."
 v 16-rodrigo-b  r16 1.0                      # "Marce, ¿hay lugar?"
 v 17-marcelo-b  m17 1.0                      # "Adri. Tengo una novedad."
-v 18-adriana-a  a18 1.06                     # "Comentá SUELDOS y te mando cómo funciona para tu estudio."
+v 18-adriana-a  a18 1.09                     # "Comentá SUELDOS y te mando cómo funciona para tu estudio."
 v 10-narrador-b narrador 1.0                 # el cartel
 # el ALTAVOZ DEL CELULAR (audios de WhatsApp de Marcelo), el de contable-honorarios
 for k in m3 m4 m14; do ffmpeg -loglevel error -y -i assets/voice/$k.wav -af "highpass=f=200,lowpass=f=5000,acompressor=threshold=-24dB:ratio=3:attack=4:release=80:makeup=2" -ar 48000 -ac 1 partes/tmp/alt.wav; cp partes/tmp/alt.wav assets/voice/$k.wav; done
@@ -49,7 +49,7 @@ done
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/rec/pal-18-adriana-a.json","assets/voice/palabras-a18.json",1.06);
+esc("partes/rec/pal-18-adriana-a.json","assets/voice/palabras-a18.json",1.09);
 esc("partes/rec/pal-10-narrador-b.json","assets/voice/palabras-nar.json",1.0);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

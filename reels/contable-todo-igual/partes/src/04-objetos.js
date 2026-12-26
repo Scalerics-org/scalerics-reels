@@ -23,7 +23,7 @@ for (const k in SOBRES) scene.add(SOBRES[k]);
 // la pila de P4 sobre el escritorio (acostados): FINAL y FINAL 2 tachados y FINAL FINAL encima
 const PILA = new THREE.Group(); OF.add(PILA);
 const PIL = [crearSobre(texSobre(["SUELDOS", "FINAL"], 1)), crearSobre(texSobre(["SUELDOS", "FINAL 2"], 1)), crearSobre(texSobre(["SUELDOS", "FINAL FINAL"]))];
-PIL.forEach((s, i) => { s.rotation.x = -Math.PI / 2; const g = new THREE.Group(); g.add(s); g.position.set([-0.265, 0.265, 0][i], MESA_Y + 0.013 + i * 0.026, [-0.03, 0.02, 0.34][i]); g.rotation.y = [0.08, -0.07, 0.02][i]; PILA.add(g); });
+PIL.forEach((s, i) => { s.rotation.x = -Math.PI / 2; const g = new THREE.Group(); g.add(s); g.position.set([-0.265, 0.265, 0][i], MESA_Y + 0.013 + i * 0.026, [-0.1, -0.06, 0.24][i]); g.rotation.y = [0.08, -0.07, 0.02][i]; PILA.add(g); });
 const TABLA = caja(4, 0.03, 4, mat(0xd7b98a, 0.7), 0, MESA_Y - 0.016, 0.5, 0.004); OF.add(TABLA);   // la mesa entera, solo para el cenital
 // ---- el recibo de sueldo (0,34 x 0,4), frente a +z, sin montos ----
 M.blancoP = mat(0xf4f2e8, 0.8);
@@ -36,7 +36,8 @@ function crearRecibo(nombre, mes, color) {
     x.fillStyle = "#c9c6b8"; for (let i = 0; i < 4; i++) { rr(x, 60, 690 + i * 66, 380 - (i % 2) * 70, 28, 14); rr(x, 560, 690 + i * 66, 230, 28, 14); }
     x.strokeStyle = "#16243d"; x.lineWidth = 14; x.strokeRect(7, 7, w - 14, h - 14);
   });
-  const g = new THREE.Group(); g.add(caja(REC_W, REC_H, 0.006, M.blancoP, 0, 0, 0, 0.002)); const p = plano(REC_W - 0.002, REC_H - 0.002, tex, 0, 0, 0.0036); p.material.emissive = new THREE.Color(0xffffff); p.material.emissiveMap = tex; p.material.emissiveIntensity = 0.12; g.add(p); scene.add(g); return sombras(g);
+  const g = new THREE.Group(); g.add(caja(REC_W, REC_H, 0.006, M.blancoP, 0, 0, 0, 0.002)); const p = plano(REC_W - 0.002, REC_H - 0.002, tex, 0, 0, 0.0036); p.material.emissive = new THREE.Color(0xffffff); p.material.emissiveMap = tex; p.material.emissiveIntensity = 0.12; g.add(p); const P = [-1, 1].map((s) => { const m = mesh(new THREE.CapsuleGeometry(0.019, 0.05, 6, 14), mat(PIEL.media, 0.55), s * (REC_W / 2 - 0.02), -0.07, 0.016); m.rotation.z = Math.PI / 2 - s * 0.35; m.scale.z = 0.8; m.visible = false; g.add(m); return m; });
+  g.userData.pulgar = P; scene.add(g); return sombras(g);   // (r1) el pulgar por delante de la hoja; los dedos quedan detrás
 }
 const REC = { brian: crearRecibo("BRIAN", "Noviembre", "#cfe3f5"), nov: crearRecibo("RODRIGO", "Noviembre", "#cfe3f5"), oct: crearRecibo("RODRIGO", "Octubre", "#f3cfc8") };
 // ---- los celulares: el de Adriana (funda navy; parado en un soporte crema en el escritorio) y el de Marcelo (funda verde oscuro) ----
