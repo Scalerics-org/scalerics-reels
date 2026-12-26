@@ -53,7 +53,7 @@ const OSC_0 = { x: 0.98, z: -4.2 }, Z_V = ZF - 0.62;                      // Ós
 const GRA_0 = { x: 2.22, z: ZF - 0.12 };                                   // Graciela en el portón (P3)
 const X_IN = 3.6, X_OUT = 0.1;                                            // por donde se entra y se sale de cuadro
 const OSC_M = { x: 1.15, z: -4.05 }, MAX_M = { x: 1.97, z: -4.05 };         // el plano de los dos con la vereda atrás (P1m, Q2m, Q3m, Q5h)
-const GRA_5 = { x: 1.02, z: ZF - 0.95 }, WAL_5 = { x: 2.0, z: ZF - 0.95 }, OSC_5 = { x: 1.5, z: -4.3 };   // P5, de la calle para adentro
+const GRA_5 = { x: 0.95, z: ZF - 0.95 }, WAL_5 = { x: 2.06, z: ZF - 0.95 }, OSC_5 = { x: 1.5, z: -4.3 };   // P5, de la calle para adentro
 // ================= POSES =================
 const mirarMix = (a, b, u) => ({ cabeza: { giro: lerp(a.cabeza.giro, b.cabeza.giro, u), asiente: lerp(a.cabeza.asiente, b.cabeza.asiente, u), ladea: 0.02 }, ojos: { x: lerp(a.ojos.x, b.ojos.x, u), y: lerp(a.ojos.y, b.ojos.y, u) } });
 const SPK = (p, ...ks) => { for (const [t0, k, f = 0.65] of ks) bocaVoz(p, p.t, t0, ENV[k], f); };
@@ -78,8 +78,8 @@ const E_CONTENTO = { ojos: { abiertos: 1, feliz: 0.35 }, cejas: { alto: 0.5, ang
 const E_SECO = { ojos: { abiertos: 0.68, feliz: 0 }, cejas: { alto: 0.02, ang: 0.1, asim: 0.35 }, boca: { sonrisa: -0.18, ancho: 0.88 } };
 // ---- WALTER PASANDO: u 0..1 de punta a punta; dir -1 = hacia la izquierda, +1 = hacia la derecha ----
 const RUTA = {   // [t de entrada, t de salida, dirección, qué lleva]
- P2: () => [T.p2 - 0.18, T.p3 - 0.05, 1, "bolsa"], P3: () => [T.w2c - 0.55, T.p4 - 0.02, -1, "paraguas"],
-  Q1p: () => [T.q1p - 1.0, T.q2m + 0.05, -1], Q5p: () => [T.q5p - 0.35, T.q5h + 0.1, -1],
+ P2: () => [T.p2 - 0.18, T.p3 - 0.05, 1, "bolsa"], P3: () => [T.w2c - 0.85, T.p4 - 0.02, -1, "paraguas"],
+  Q5p: () => [T.q5p - 0.75, T.q5h + 1.45, -1],   // (llega al medio del portón: ahí la frenan)
 };
 function caminata(t, clave, quien = walter) {
   if (clave === "P1") {   // cruza la calle derecho hacia el taller… y en la vereda sigue de largo
@@ -103,7 +103,7 @@ function saluda(pr, t, w, len) {
 function poseWalter(t, pa) {
   if (pa === "P1") return SPKr(saluda(caminata(t, "P1"), t, T.w2, LEN.w2), [T.w2, "w2", 0.9]);
   if (pa === "P2") { const pr = saluda(caminata(t, "P2"), t, T.w2b, LEN.w2); pr.manoI = [0.2, 0.2, 0.3]; pr.codoI = [1, -0.5, -0.2]; return SPKr(pr, [T.w2b, "w2", 0.9]); }
-  if (pa === "P3") { if (t < T.w2c - 0.6) return null; const pr = saluda(caminata(t, "P3"), t, T.w2c, LEN.w2); pr.manoD = [-0.17, 0.36, 0.3]; pr.codoD = [-1, -0.6, 0]; return SPKr(pr, [T.w2c, "w2", 0.9]); }
+  if (pa === "P3") { if (t < T.w2c - 0.85) return null; const pr = saluda(caminata(t, "P3"), t, T.w2c, LEN.w2); pr.manoD = [-0.17, 0.36, 0.3]; pr.codoD = [-1, -0.6, 0]; return SPKr(pr, [T.w2c, "w2", 0.9]); }
   if (pa === "Q1w") {
     // viene igual que siempre; le vibra el celular en la mano y, por primera vez, FRENA y mira
     const x = lerp(3.45, 2.25, eo(sg(t, T.q1w - 0.35, T.vibra + 0.22))), pr = BASE(x, Z_V, -0.98, t); pr.y = 0.12; const f = eio(sg(t, T.vibra, T.vibra + 0.3)); pr.paso = 1 - f; pr.pasoVel = 9.5; pr.giro = lerp(-0.98, -0.3, f); cara(pr, E_CONTENTO);
@@ -144,7 +144,7 @@ function poseOscar(t, pa) {
     const pr = BASE(OSC_0.x, OSC_0.z, 1.15, t); cara(pr, pa === "P1" ? E_CONTENTO : pa === "P2" ? E_NEUTRA : pa === "P3" ? E_CANSADO : E_CONTENTO);
     const g = ang(giroA(OSC_0.x, OSC_0.z, quien.x, quien.z)); pr.giro = cl(g * 0.5, 0.2, 0.72); const m = mirar(pr.x, pr.z, pr.giro, V3(quien.x, 1.5, quien.z), 1.4, 0.42); m.cabeza.asiente = 0; pr.cabeza = m.cabeza; pr.ojos = { ...pr.ojos, ...m.ojos };
     pr.manoI = [0.29, 0.02, 0.1]; pr.codoI = [1, -0.2, -0.4]; pr.manoD = [-0.27, 0.06, 0.06]; pr.codoD = [-1, -0.1, -0.35];
-    if (pa === "P1") { pr.manoI = [0.31, 0.8, 0.3]; pr.codoI = [1, -0.6, 0]; const a = Math.exp(-Math.max(0, t) * 3) * 0.05 * Math.sin(t * 18); pr.manoI[0] += a;  if (t > T.w2) { const v = eio(sg(t, T.w2 + 0.15, T.w2 + 0.6)); pr.boca.sonrisa = lerp(0.75, 0.05, v); pr.cejas = { alto: 0.5, ang: 0.3 * v }; } SPK(pr, [T.o1, "o1", 0.85]); }
+    if (pa === "P1") { pr.manoI = [0.31, 0.8, 0.3]; pr.codoI = [1, -0.6, 0]; const a = Math.exp(-Math.max(0, t) * 3) * 0.05 * Math.sin(t * 18); pr.manoI[0] += a; { const b = eio(sg(t, T.w2 + 0.1, T.w2 + 0.4)); pr.manoI = lerpV(pr.manoI, [0.34, 0.4, 0.36], b); }  if (t > T.w2) { const v = eio(sg(t, T.w2 + 0.15, T.w2 + 0.6)); pr.boca.sonrisa = lerp(0.75, 0.05, v); pr.cejas = { alto: 0.5, ang: 0.3 * v }; } SPK(pr, [T.o1, "o1", 0.85]); }
     if (pa === "P3") { SPK(pr, [T.o5, "o5", 0.65]); if (t > T.o5 - 0.1) pr.ojos.y = -0.2; }
     if (pa === "Q5p") { pr.boca = { sonrisa: 0.2, abierta: 0, ancho: 0.95 }; }
     return pr;

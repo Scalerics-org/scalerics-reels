@@ -22,7 +22,7 @@ function luces(pa) {
 }
 sol.shadow.camera.left = sol.shadow.camera.bottom = -6; sol.shadow.camera.right = sol.shadow.camera.top = 6; sol.shadow.camera.updateProjectionMatrix();
 function ponerAuto(a, c, y = 0) { a.visible = true; a.position.set(c.x, y, c.z); a.rotation.set(0, c.giro, 0); a.updateMatrixWorld(true); }
-const NIVEL = { P2: 1, P3: 2, P4: 3, P5: 3, P5g: 3, P5o: 3, P5w: 3, P5f: 3 };
+const NIVEL = { P2: 1, P3: 2, P4: 3, P5: 3, P5g: 0, P5o: 3, P5w: 3, P5f: 3 };
 const enMano = (obj, per, i, dy, dir, frente, e = 1) => { obj.visible = true; obj.position.copy(manoPos(per, i)); orientar(obj, dir, frente); obj.translateY(dy); };
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034);
@@ -38,7 +38,7 @@ function renderAt(tIn) {
   if (pa === "Q5" || pa === "Q5w") { ponerAuto(autoW, CAR_5(t)); autoW.scale.setScalar(1.42); }
   else { autoW.scale.setScalar(S_AUTO); if (["Q4b", "Q5o", "Q5p", "Q5h", "C"].includes(pa)) { const e = pa === "Q4b" ? eo(sg(t, T.q4b - 0.1, T.q4b + 0.6)) : 1; ponerAuto(autoG, { x: CARW.x + 1.5 * (1 - e), z: CARW.z - 0.35 * (1 - e), giro: CARW.giro }); } else if (pa !== "Q4" && taller) ponerAuto(autoW, CARW); }
   if (pl[2] === "tablet") autoW.visible = false; for (const o of Q5_FUERA) o.visible = !(pa === "Q5" || pa === "Q5w"); LUGAR.visible = ["Q4", "Q4b"].includes(pa);
-  if (pa === "P3") ponerAuto(autoG, { x: 4.1, z: ZF - 3.0, giro: -Math.PI / 2 });
+  if (pa === "P3") ponerAuto(autoG, { x: 3.35, z: ZF - 3.0, giro: -Math.PI / 2 });
   autoW.userData.patentes.concat(autoG.userData.patentes).forEach((o) => (o.visible = !LIMPIO));
   // ---- el atril ----
   { const on = pl[2] === "tablet"; CARRO.visible = tablet.visible = on; if (on) { CARRO.position.set(CAR_M.x, 0, CAR_M.z); CARRO.rotation.y = 0; CARRO.updateMatrixWorld(true); tablet.position.copy(CARRO.localToWorld(V3(0, CAR_H, -0.02))); tablet.rotation.set(0, pa === "Q2m" ? Math.PI : 0, 0); tablet.scale.setScalar(pa === "Q2m" ? 0.8 : 1); } }
@@ -93,7 +93,7 @@ function globos(t, pa) {
   if (pa === "P1m") habla("m3", maxi, T.m3);
   if (pa === "P2") habla("w2", walter, T.w2b, { sobre: 60 });
   if (pa === "P3") { habla("g4", graciela, T.g4, { sobre: 60, hasta: T.o5 - 0.05 }); habla("o5", oscar, T.o5, { sobre: 60, hasta: T.w2c - 0.05 }); habla("w2", walter, T.w2c, { sobre: 60 }); }
-  if (pa === "P4") { rot("plata", T.rot, 505); rot("cobrar", T.rot + 0.75, 1560); }
+  if (pa === "P4") { rot("plata", T.rot, 1282); rot("cobrar", T.rot + 0.7, 1560); }
   if (pa === "P5") { habla("g6", graciela, T.g6, { hasta: T.w7 - 0.05 }); habla("w7", walter, T.w7, { dual: true }); }
   if (pa === "P5g") habla("g8", graciela, T.g8);
   if (pa === "P5w") habla("w9", walter, T.w9, { dual: true });

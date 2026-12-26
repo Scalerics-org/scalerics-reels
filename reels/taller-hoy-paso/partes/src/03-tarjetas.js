@@ -107,7 +107,7 @@ function hablar(g, per, s, orden = 1, dx = 0, minY = 250, maxY = 1860, sobre = 1
   if (cy - H / 2 < minY - 10) AVISOS.push(`burbuja de ${per.cfg.nombre} no entra: arriba en ${Math.round(cy - H / 2)} px`);
   cy = cl(cy, H / 2 + minY, maxY - H / 2);
   if (mx < 70 || mx > 1010 || hy < 0 || my > 1850) AVISOS.push(`${per.cfg.nombre} cortado/afuera mientras habla: boca ${Math.round(mx)},${Math.round(my)}`);
-  ponerGlobo(g, hx + dx, cy, s, [mx, my], orden);
+  ponerGlobo(g, hx + dx, cy, s, mx < 10 || mx > 1070 ? null : [mx, my], orden);   // sin cola si el que habla ya salió de cuadro
 }
 function globo2(lineas, px, vacias) { const g = crearGlobo(lineas, px); const a = crearGlobo(lineas.filter((l, i) => !vacias.includes(i)), px); return [a, g]; }
 const pesos = (n) => Math.round(n).toLocaleString("es-UY").replace(/,/g, ".");

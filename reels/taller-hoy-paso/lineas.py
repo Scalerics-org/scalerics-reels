@@ -1,6 +1,6 @@
 # lineas.py: momentánea máxima de cada voz en el stem (objetivo -14 ± 1,5)
 import subprocess,re,json
-s=open('assets/tiempos3d.js').read(); T=json.loads(re.search(r'const T = (\{.*?\});',s).group(1)); L=json.loads(re.search(r'const LEN = (\{.*?\});',s).group(1)); L['w1b']=L['w1']; L['w8b']=L['w8']; L['w10b']=L['w10']
+s=open('assets/tiempos3d.js').read(); T=json.loads(re.search(r'const T = (\{.*?\});',s).group(1)); L=json.loads(re.search(r'const LEN = (\{.*?\});',s).group(1)); L['w2b']=L['w2c']=L['w2d']=L['w2']; L['m3b']=L['m3']; L['w9b']=L['w9']
 g=float(open('assets/audio/ganancia.txt').read())
 o=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i','assets/audio/stem-voz.wav','-af',f'volume={g}dB,ebur128','-f','null','-'],capture_output=True,text=True).stderr
 M=[(float(a),float(b)) for a,b in re.findall(r't:\s*([\d.]+)\s+TARGET.*?M:\s*(-?[\d.]+)',o)]

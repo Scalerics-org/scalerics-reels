@@ -8,7 +8,7 @@ GL.g4 = crearGlobo(["Óscar,", "[¿me lo mirás?]"], 84);
 GL.o5 = crearGlobo(["Cuando", "[pase Walter.]"], 88);
 GL.g6 = crearGlobo(["Walter,", "[¿y el auto?]"], 92);
 G2("w7", ["En el taller.", "[Hace dos meses.]"], 82, [1]);
-GL.g8 = crearGlobo(["[¿¡Dos meses,]", "Óscar!?"], 108);
+GL.g8 = crearGlobo(["¿¡Dos meses,", "[Óscar!?]"], 108);
 G2("w9", ["No lo apures.", "[Es prolijo.]"], 92, [1]);
 GL.m11 = crearGlobo(["¿Y si [no viene?]"], 92);
 GL.o12 = crearGlobo(["Le [escribe.]"], 112);
@@ -27,11 +27,11 @@ const ROT_ = {
 let planoActual = "P1";
 const CAM_0 = [1.7, 1.9, 0.35, 1.64, 1.43, -5.0, 41];            // el cuadro 0 (P1, P2, P3, Q1, Q1w, Q1p, Q3, Q4, Q5p)
 const CAM_H = [1.56, 1.5, -0.1, 1.56, 1.5, -4.2, 41], CAM_M = [1.56, 1.5, -0.6, 1.56, 1.52, -4.2, 41];            // los dos con la vereda atrás
-const CAM_4 = [2.0, 2.0, 2.2, 2.06, 1.02, -2.6, 46];            // el mueble
+const CAM_4 = [2.0, 2.0, 2.2, 2.06, 0.82, -2.6, 47];            // el mueble
 const CAM_5 = [1.5, 1.6, -9.75, 1.5, 1.42, -5.0, 44], CAM_5W = [1.5, 1.6, -9.1, 1.52, 1.46, -5.0, 42], CAM_5O = [1.9, 1.6, -6.9, 1.62, 1.48, -4.3, 44];
 const CAM_5G = [1.95, 1.62, -2.35, 1.98, 1.5, -5.5, 44];
 const CAR_5 = (t) => ({ x: 2.3 - 5.5 * Math.pow(Math.max(0, t - T.arranca), 1.7) * 1.4, z: ZF - 2.75, giro: -Math.PI / 2 });
-const CAM_5S = [1.75, 1.7, -2.7, 1.85, 1.42, -6, 44], CAM_5V = [1.95, 1.6, -4.5, 2.0, 1.36, -7.4, 40], CAM_5D = [1.65, 1.6, -8.3, 1.65, 1.46, -4.7, 42];
+const CAM_5S = [1.62, 1.7, -2.6, 1.7, 1.42, -6, 44], CAM_5V = [1.95, 1.6, -4.4, 2.05, 1.32, -7.4, 44], CAM_5D = [1.65, 1.6, -8.3, 1.65, 1.46, -4.7, 42];
 const CAM_C = [1.75, 1.6, -1.25, 1.75, 1.12, -4, 46], OSC_C = { x: 1.72, z: -3.6 };
 const CAR_M = { x: 1.68, z: -3.35, g: 0 };
 const fijo = (T0, C, T1, k = 0.05) => [[T0, ...C], [T1, ...push(C, k)]];
@@ -41,7 +41,7 @@ const PLANOS = [
   ["P1m", T.p1m, fijo(T.p1m, CAM_M, T.p2, 0.06)],
   ["P2", T.p2, fijo(0, CAM_0, 1, 0.0)],
   ["P3", T.p3, fijo(0, CAM_0, 1, 0.0)],
-  ["P4", T.p4, fijo(T.p4, CAM_4, T.p5, 0.1)],
+  ["P4", T.p4, fijo(T.p4, CAM_4, T.p5, 0.06)],
   ["P5", T.p5, fijo(T.p5, CAM_5, T.p5g, 0.06)],
   ["P5g", T.p5g, fijo(T.p5g, CAM_5G, T.p5o, 0.08)],
   ["P5o", T.p5o, fijo(T.p5o, CAM_5O, T.p5w, 0.03)],

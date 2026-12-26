@@ -56,7 +56,7 @@ const E_ESP = { a: -(1.5 / 2 + 0.04) * S_AUTO, y: 0.9 * S_AUTO, b: (3.05 / 2 - 1
 {
   REPAS.position.set(0.18, Y_CAPO, 1.2); REPAS.rotation.y = 1.45;
   CAMP.position.set(-E_ESP.a + 0.1, E_ESP.y + 0.05, E_ESP.b); CAMP.rotation.y = -CARW.giro;
-  PLANTA_1.position.set(0.55, 0, 2.2); PLANTA_1.rotation.y = 0.3; PLANTA_2.position.set(0.52, 0, 2.24); PLANTA_2.rotation.y = 0.3;
+  PLANTA_1.scale.setScalar(0.72); PLANTA_1.position.set(0.5, Y_CAPO, 1.58); PLANTA_1.rotation.y = 0.3; PLANTA_2.scale.setScalar(0.85); PLANTA_2.position.set(0.5, Y_CAPO, 1.52); PLANTA_2.rotation.y = 0.3;
   TELA.position.set(0.7 * S_AUTO, Y_CAPO + 0.005, 0.47 * S_AUTO); TELA.rotation.set(0, -Math.PI / 2, 0.3, 'YXZ');
 }
 // n = 0 nada · 1 el mate · 2 + campera y planta chica · 3 planta enorme y telaraña

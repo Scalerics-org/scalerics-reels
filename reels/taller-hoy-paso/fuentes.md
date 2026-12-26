@@ -35,3 +35,5 @@ Ninguna en pantalla: chat, tablet, auto y celular genéricos. "WhatsApp" va solo
 ## Voces y sonido
 Óscar Charon · Maxi Puck · Walter Umbriel · Graciela Gacrux · cartel Rasalgethi (toma nueva). Música y efectos: los de `taller-el-ruido` (créditos en su
 `fuentes.md` y en los que ese cita). Si se baja algo nuevo, CC0, y se anota acá autor, sitio y licencia.
+- **Sumado por el constructor:** la lluvia de noviembre (P3), `assets/sfx/bsb-lluvia-vereda.wav` (ya estaba en el repo): "Rain on concrete" #1289, Joseph Sardin, BigSoundBank, CC0 1.0,
+  https://bigsoundbank.com/rain-on-concrete-s1289.html . El resto de los efectos y la música son los de `taller-el-ruido`.
