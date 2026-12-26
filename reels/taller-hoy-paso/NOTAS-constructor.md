@@ -56,3 +56,18 @@ Voz-resto mínimo 12,0 LU (mediana 26,1). Sin voz, máximo -31,6. Voces entre -1
 
 ## Render de revisión (15 fps)
 4 min 19 s, 818 cuadros, 54,5 s, -14,0 LUFS, pico -2,5 dBTP. Mirado entero a 1,9 cuadros por segundo: sin defectos graves. El que se entrega va a 30: `bash paso10.sh`.
+
+## Corrección r1 (las tres revisiones + decisiones del coordinador). Los tiempos, encuadres y portada de arriba son los de la r1; mandan estos
+**52,9 s** · parte 1 0-22,16 · cartel 22,16-24,76 · parte 2 24,76-49,88 · cierre 3,05 · parte 2 + cierre 53 %. w2 1.83 · p1m 2.93 · m3 3.39 · p2 4.21 · p3 6.11 · p4 10.77 · rot 10.93 · rot2 11.38 · p5 12.92 · p5g 16.71 · p5o 18.54 · p5w 19.34 · p5f 21.58 · q1 24.76 · q1t 25.16 · q1w 26.56 · q1c 27.64 · paga 28.4 · hora 29.26 · listo 29.74 · q1p 31.26 · q2m 32.24 · q2 34.49 · rec 35.49 · q3 36.74 · dobla 37.34 · q3m 39.24 · q4 40.4 · q4b 41.02 · q5 42.37 · q5w 43.82 · q5p 46.44 · q5h 48.11 · c 49.88 · cierre 51.11
+- **Encuadre madre (CAM_0):** cámara más cerca, auto corrido hacia la cámara (CARW), cuerpos casi enteros, capó abajo en diagonal (en el borde derecho llega a ~20 %). Una cubierta colgada: se ve que es un taller.
+- **Walter pasa de largo:** siempre sale por la DERECHA (Óscar está a la izquierda); en P1, vereda vacía ~0,25 s; en P1m Óscar y Maxi lo siguen con la cabeza antes de "Y pasó.". En P3 pasa por delante de Graciela con el paraguas,
+  ella no entiende: palmas arriba, mira a Óscar. "¡Hoy paso!" se apaga cuando él salió de cuadro.
+- **Q5w:** torso, hombros y antebrazo apoyado (`ponerAsomado`: lo que queda bajo la ventanilla se recorta con un plano). Sin cinturón: lo tapa el brazo y la cinta se leía como un parche.
+- Sin "Mañana está, Graciela.". **Q4** con cámara propia (CAM_Q4): el lugar pintado, Óscar y Graciela al lado, el auto entra de trompa con la patente. Rótulo 1,9 s; "sin cobrar" 1,5; "Te esperamos" 1,5.
+- Textos pedidos, "de retiro" en navy, globito "Mensaje del taller", un solo mate a la vista en P5, tablets 15 % más cerca, rojo más claro.
+- **Bocas de perfil:** arreglado en assets/personajes.js (de esta carpeta): se hundía el centro. Cierre desde la calle, Óscar con hombros y cuerpo.
+- **Voz (sin STT):** "Es prolijo." de la toma a pegado a la b; "s" de 08-d en el hueco de "Óscar" (g4, g14); "¿A qué hora?" a 0,92; o19 a 1,14.
+- **Sonido:** paso10 con LRA=30 (la mezcla mide ~20,3 y con 20 seguía dinámico): ahora dice linear. Golpes en los dos rótulos de plata, motor de Walter, llaves, paso al doblar.
+- **Portada:** `LIMPIO=1 VER=cam:1.72,1.7,-0.1,1.72,0.88,-5.0,37` en w2+0.42 (con LIMPIO la llave va en alto).
+- Render de revisión (15 fps): 3 min 58 s; después se cambió solo el audio (tres efectos bajados menos de 1 dB). Mirado cada 0,5 s y un cuadro antes y después de cada corte. check: 0 errores.
+- **No hecho:** cinturón · chip de diciembre sobre la planta · mostrar la segunda mitad de "¿y el mío?" y "¿me lo mirás?" recién con la voz · en P3 la cara de Walter se ve entera ~0,3 s.

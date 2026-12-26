@@ -1,6 +1,6 @@
 {
  "t": 2.12,
- "chica": "Tu auto está pronto.",
+ "chica": "Pronto desde octubre.",
  "grande": "¡Hoy paso!",
  "sello": "TALLERES",
  "acento": "#5ce611",
@@ -10,9 +10,9 @@
  "velo": "11,18,32",
  "fondo": "#0b1220",
  "fondo_limpio": "portada-src/fondo-limpio.png",
- "interlineado": 1.12,
+ "interlineado": 1.0,
  "separacion": 16,
- "escala_grande": 1.0,
+ "escala_grande": 1.2,
  "sello_top": "285px",
  "titulo_bottom": "288px"
 }

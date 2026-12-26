@@ -23,7 +23,7 @@ const BRAZO_W = crearBrazoLibre(ELENCO.walter.piel, MARCA.cr2); BRAZO_W.mano.vis
 const CINTA_W = caja(0.07, 0.62, 0.012, mat(0x2c4268, 0.6), 0, 0, 0, 0.004); scene.add(CINTA_W); CINTA_W.material.clippingPlanes = [CORTE_W];
 function ponerAsomado(on, t) {
   CORTE_W.constant = 99; BRAZO_W.g.visible = PUNO_W.visible = on; CINTA_W.visible = false; if (!on) return;
-  const c = CAR_5(t), ys = 1.165, P = (a, y, b) => AWc(c, a, y, b); CORTE_W.constant = -(ys - 0.02);
+  const c = CAR_5(t), ys = 1.165, P = (a, y, b) => AWc(c, a, y, b); CORTE_W.constant = -(ys + 0.035);
   ponerBrazoLibre(BRAZO_W, P(0.98, ys + 0.15, -0.1), P(1.1, ys + 0.045, -0.24), P(1.13, ys + 0.055, 0.12), P(1, 0, 1).sub(P(1, 0, 0)), V3(0, 1, 0)); BRAZO_W.mano.visible = false;
   PUNO_W.position.copy(P(1.13, ys + 0.05, 0.13)); PUNO_W.scale.set(-1.15, 1.15, 1.15); orientar(PUNO_W, P(1, 0, 1).sub(P(1, 0, 0)), V3(0, -1, 0));
   const q = walter.cuerpo.localToWorld(V3(0.03, 0.33, 0.215)); CINTA_W.position.copy(q); CINTA_W.quaternion.copy(walter.cuerpo.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.12, 0, -0.62)));
@@ -51,7 +51,7 @@ function renderAt(tIn) {
   if (pa === "Q5" || pa === "Q5w") { ponerAuto(autoW, CAR_5(t)); autoW.scale.setScalar(1.42); }
   else { autoW.scale.setScalar(S_AUTO); if (["Q4b", "Q5p", "Q5h", "C"].includes(pa)) { const e = pa === "Q4b" ? eo(sg(t, T.q4b - 0.12, T.q4b + 0.55)) : 1, d = 2.6 * (1 - e); ponerAuto(autoG, { x: CARW.x - Math.sin(CARW.giro) * d, z: CARW.z - Math.cos(CARW.giro) * d, giro: CARW.giro }); } else if (pa !== "Q4" && pa !== "P5g" && taller) ponerAuto(autoW, CARW); }
   { const os = pa === "Q4b" || pa === "C"; ML.vidrio.opacity = os ? 0.95 : 0.6; ML.vidrio.color.setHex(os ? 0x1b2c4d : 0x3a5480); }   // de afuera no se ve que va vacío
-  REPAS.userData.mate.visible = !pa.startsWith("P5"); COLG.visible = taller && !DEAFUERA.includes(pa) && pa !== "Q4" && pa !== "Q4b";
+  REPAS.userData.mate.visible = !pa.startsWith("P5"); COLG.visible = taller && !DEAFUERA.includes(pa) && pa !== "Q4" && pa !== "Q4b" && pa !== "P5g";
   if (pl[2] === "tablet") autoW.visible = false; for (const o of Q5_FUERA) o.visible = !(pa === "Q5" || pa === "Q5w"); LUGAR.visible = ["Q4", "Q4b"].includes(pa);
   if (pa === "P3") ponerAuto(autoG, { x: 3.35, z: ZF - 3.0, giro: -Math.PI / 2 });
   autoW.userData.patentes.concat(autoG.userData.patentes).forEach((o) => (o.visible = !LIMPIO));
