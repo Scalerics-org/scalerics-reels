@@ -26,7 +26,7 @@ En pantalla y en la voz **no hay estadísticas, leyes ni plazos legales**. Es un
 - **El alta va antes de empezar:** Global Tax lo pone entre los errores frecuentes. En Q4 Rodrigo pregunta y Marcelo avisa antes de tomarlo. No mostrarlo trabajando.
 
 ## La cuenta del caso (inventada)
-- Rehacer los sueldos de la panadería lleva 1 h 30 (recibos, totales, volver a armar el sobre). Dos veces (Nadia, Brian): **3 horas**.
+- Rehacer los sueldos de la panadería lleva 1 h 30 (corregir, imprimir y ensobrar: es lo que dice el rótulo). Dos veces (Nadia, Brian): **3 horas**.
 - La hora del estudio, $ 1.500: 3 × 1.500 = **$ 4.500**. No es una tarifa del rubro ni se presenta como tal.
 - Honorario mensual de Marcelo: **$ 4.500**, el de `contable-honorarios`. O sea: lo que paga en el mes se fue en rehacer.
 - La vuelta de Rodrigo es una tercera, posterior al rótulo; no está sumada.
@@ -34,14 +34,14 @@ En pantalla y en la voz **no hay estadísticas, leyes ni plazos legales**. Es un
 - Nadia: 6 días, una semana de lunes a sábado. El panel: 25 empresas con sueldos, de los 60 clientes de la serie. Confirman 24; falta Taller Rolo.
 
 ## Lo que hace el producto (y lo que no se promete)
-Unos días antes de liquidar, a cada empresa le llega un mensaje con un link a la lista de su gente. Marca una opción por persona (sin novedades, faltó, horas extra, ya no trabaja), puede agregar a
+Unos días antes de liquidar, a cada empresa le llega un mensaje con un link a la lista de su gente. Marca una opción por persona (sin novedades, faltó o licencia, horas extra, ya no trabaja), puede agregar a
 alguien que entra, y confirma cuando no falta nadie. Puede corregir hasta la fecha que fije el estudio. Al que no contestó le llega un recordatorio. El estudio ve todo en un panel.
 **No calcula sueldos, no hace recibos, no comunica nada al BPS ni a la DGI, no controla si lo que marca la empresa es cierto y no garantiza que conteste.** La liquidación y la baja las hace el estudio.
 La lista muestra solo nombres y novedades: nada de cédulas, sueldos ni motivos médicos.
 - Que es realizable: mensajes con botón de enlace, como en `taller-hoy-paso/fuentes.md` (plantillas de utilidad de WhatsApp, Meta). La categoría la define Meta al aprobar cada plantilla.
 
 ## Marcas
-Ninguna en pantalla: chat, lista, panel y celulares genéricos. "WhatsApp" va solo en `descripcion.txt`, como canal. BPS y DGI no se nombran en el video.
+Ninguna en pantalla: chat, lista, panel y celulares genéricos. "WhatsApp" aparece solo como texto en la cabecera del mensaje de Q1 y en `descripcion.txt`, como canal. BPS y DGI no se nombran en la voz ni en los rótulos; "BPS", "IRAE" e "IVA" se leen en los lomos de los biblioratos.
 
 ## Voces y sonido
 Adriana Autonoe · Marcelo Enceladus · Lucas Sadaltager · Rodrigo Puck · cartel Rasalgethi (toma nueva). Efectos de `contable-honorarios`, `contable-papeles` y `taller-hoy-paso` (créditos en sus

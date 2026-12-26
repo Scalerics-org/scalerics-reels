@@ -676,8 +676,8 @@ function poseLucas(t, pa) {
   const vib = pa === "P2" ? T.vib2 : pa === "P3" ? T.vib3 : T.vib4, vue = pa === "P2" ? T.nota2 + 0.35 : pa === "P3" ? T.gira3 - 0.1 : T.vuelve, fin_ = pa === "P2" ? T.p3 : T.p4;
   const f = eio(sg(t, vib + 0.05, vib + 0.3)), v = eio(sg(t, vue, vue + 0.5)), camina = pa === "Q3" ? sg(t, vue + 0.3, T.biz + 0.2) * 0.55 : sg(t, vue + 0.25, fin_ + 0.1);
   const pr = BASE(lerp(LUC_P.x, 0.64, camina), lerp(LUC_P.z, -0.45, camina), lerp(0.62, -0.4, v), t); cara(pr, E_CONTENTO); pr.paso = v * (camina < 1 ? 0.8 : 0); pr.pasoVel = 9;
-  pr.sobre = pa === "P2" ? "final" : pa === "P3" ? "final2" : "limpio"; pr.manoD = [-0.25, -0.05, 0.34]; pr.codoD = [-1, -0.4, -0.2];
-  const pica = 1 - eio(sg(t, vue - 0.02, vue + 0.22)); pr.manoI = lerpV([0.25, -0.05, 0.34], [0.4, 0.42, 0.1], pica); pr.codoI = [1, -0.5, -0.1]; pr.pica = pica;
+  pr.sobre = pa === "P2" ? "final" : pa === "P3" ? "final2" : "limpio"; pr.manoD = [-0.25, 0.04, 0.34]; pr.codoD = [-1, -0.4, -0.2];
+  const pica = 1 - eio(sg(t, vue - 0.02, vue + 0.22)); pr.manoI = lerpV([0.25, 0.04, 0.34], [0.4, 0.42, 0.1], pica); pr.codoI = [1, -0.5, -0.1]; pr.pica = pica;
   poneM(pr, mezM(M_(0.4, 0.05, 0.5, 0), M_(-0.6, 0.02, -0.7, -0.1), f)); if (v > 0) poneM(pr, mezM(M_(-0.6, 0.02, -0.7, -0.1), M_(-0.12, 0.08, -0.3, -0.2), v));
   if (f > 0.3) cara(pr, { ojos: { abiertos: 1 }, cejas: { alto: 0.7, ang: 0.3 }, boca: { sonrisa: -0.05, ancho: 0.8 } });
   if (v > 0.3) { cara(pr, E_CANSADO); pr.ojos.abiertos = pa === "Q3" ? 0 : pa === "P3" ? 0.35 : 0.55; }
@@ -817,7 +817,7 @@ const enPan = (pa) => ["P1b", "P5a", "P5", "P5i", "P5m", "P5x", "P5p", "P5f", "Q
 fusionar(OF, [puertaG, MON, SOPORTE, PILA, TABLA, SILLA_A, TECLADO, PAPELES, TAZA]); fusionar(PAN, [FRENTE, PERCHA, BANDEJA_M, CANASTO]); fusionar(FRENTE, [hojaCalle, campanita]); fusionar(PERCHA);
 function ponerMon(pa) {
   if (pa === "C") { MON.position.set(0.34, MESA_Y, 0.84); MON.rotation.y = -0.42; }
-  else { MON.position.set(pa === "Q2" || pa === "Q2p" ? -0.64 : -0.98, MESA_Y, pa === "Q2" ? 1.16 : 0.98); MON.rotation.y = pa === "Q2p" ? 0 : Math.PI - 0.75; }
+  else { MON.position.set(pa === "Q2" || pa === "Q2p" ? -0.68 : -0.98, MESA_Y, pa === "Q2" ? 1.16 : 0.98); MON.rotation.y = pa === "Q2p" ? 0 : Math.PI - 0.75; }
 }
 function camMon(t, t0) {
   MON.updateMatrixWorld(true); const c = MON.localToWorld(V3(0, MON_Y + MON_H / 2 - 0.035, 0.016)), alto = lerp(1.26, 1.21, eio(sg(t, t0, t0 + 1.8))), d = alto / (2 * Math.tan(18 * D2R)); ponerCam([c.x, c.y, c.z + d, c.x, c.y, c.z, 36], t, true);
@@ -855,11 +855,11 @@ function renderAt(tIn) {
     if (pA && pA.pide > 0.3) palma("aI", adriana, 0, 1.15, V3(0.75, 0.55, -0.35), haciaC(adriana, 0));
     if (pM && pM.palmas) { palma("mI", marcelo, 0, 1.25, V3(0.45, 0.85, 0.2), haciaC(marcelo, 0)); palma("mD", marcelo, 1, 1.25, V3(-0.45, 0.85, 0.2), haciaC(marcelo, 1)); }
     // el sobre de Lucas: fijo delante del pecho, girado hacia la cámara
-    if (pL && pL.sobre && lucas.raiz.visible) { const S = SOBRES[pL.sobre]; S.visible = true; S.position.copy(lucas.cuerpo.localToWorld(V3(0, 0.1, 0.45))); S.rotation.set(-0.12, pL.sale ? pL.giro : pL.giro * 0.55, 0.03); }
+    if (pL && pL.sobre && lucas.raiz.visible) { const S = SOBRES[pL.sobre]; S.visible = true; S.position.copy(lucas.cuerpo.localToWorld(V3(0, pa === "P1" ? 0.1 : 0.19, 0.45))); S.rotation.set(-0.12, pL.sale ? pL.giro : pL.giro * 0.55, 0.03); }
     if (pL && pL.pica > 0) { const w = puertaG.localToWorld(V3(PTA.x1 - PTA.x0 - 0.17, 1.0, 0.12)); pL.manoI = lerpV(pL.manoI, aCuerpo(lucas, w), pL.pica); lucas.poner(pL); lucas.raiz.updateMatrixWorld(true); }
     // los recibos en las manos
     const enMano = (R, per, i, dy = 0.07, ry = 0, rz = 0, en = null) => {   // i = 0: la mano izquierda, agarra el borde derecho de la hoja (en pantalla)
-      const s = en ?? (i === 0 ? 1 : -1), P = R.userData.pulgar; R.visible = true; R.position.copy(manoPos(per, i)).add(V3(-s * (REC_W / 2 - 0.035), dy, 0.088)); R.rotation.set(-0.06, ry, rz);
+      const s = en ?? (i === 0 ? 1 : -1), P = R.userData.pulgar; R.visible = true; R.position.copy(manoPos(per, i)).add(V3(-s * (REC_W / 2 - 0.035), dy, pa === "P5i" ? 0.128 : 0.1)); R.rotation.set(-0.06, ry, rz);
       P.forEach((m, k) => { m.visible = (k === 1) === (s > 0); m.material.color.setHex(per.cfg.piel); }); };
     if (pa === "P5a") { if (t < T.da) enMano(REC.brian, marcelo, 0, 0.09, 0.08, 0); else enMano(REC.brian, brian, 1, 0.09, -0.05, 0, 1); }
     if (pM && pM.recibo) { if (pM.recibo === "nov") enMano(REC.nov, marcelo, 0, 0.09, 0.04, -0.02); else { enMano(REC.nov, marcelo, 0, 0.07, 0, -0.02); enMano(REC.oct, marcelo, 1, 0.07, 0, 0.02); } }
@@ -873,7 +873,7 @@ function renderAt(tIn) {
   } else SILLA_A.visible = est && pa !== "P4";
   // ---- insertos ----
   ponerCelu(false);
-  if (tipo === "recibo") { const R = REC.nov; R.updateMatrixWorld(true); camPantalla(R, V3(0.0, 0.03, 0.004), V3(0, 0, 1), REC_H, lerp(0.55, 0.575, eio(sg(t, T.p5i, T.p5m))), 38, t); }
+  if (tipo === "recibo") { const R = REC.nov; R.updateMatrixWorld(true); camPantalla(R, V3(0.015, 0.03, 0.004), V3(0, 0, 1), REC_H, lerp(0.55, 0.575, eio(sg(t, T.p5i, T.p5m))), 38, t); }
   if (tipo === "cel") {
     ponerCam([0, 1.5, 3, 0, 1.5, 0, 40], t, true); ponerCelu(true);
     if (pa === "Q1m") dibujarMensaje(pu(sg(t, T.abre - 0.03, T.abre + 0.34)));
@@ -899,7 +899,7 @@ function globos(t, pa) {
   const rot = (k, ti, cy, cx = 540) => { if (t >= ti) ponerGlobo(ROT_[k], cx, cy, ent(ti), null, 3); };
   const fase = (k, ti, c = CORTE[k]) => { const tc = ti + c; return t < tc ? [GL[k + "a"], ent(ti - 0.04)] : [GL[k], 0.94 + 0.06 * bk(sg(t, tc, tc + 0.18))]; };
   const habla = (k, per, t0, { sobre = 90, dual = false, minY = 330, dx = 0, hasta = 99 } = {}) => { if (t >= t0 - 0.04 && t < hasta) { const [gg, e] = dual ? fase(k, t0) : [GL[k], ent(t0 - 0.04)]; hablar(gg, per, e, 1, dx, minY, 1860, sobre); } };
-  const audio = (k, t0, ka, tc, cy = 1495) => { if (t < t0 - 0.04) return; const g = ka && t < tc ? GL[ka] : GL[k]; ponerGlobo(g, 540, cy, ka && t >= tc ? 0.94 + 0.06 * bk(sg(t, tc, tc + 0.18)) : ent(t0 - 0.04), null, 1); };
+  const audio = (k, t0, ka, tc, cy = 1520) => { if (t < t0 - 0.04) return; const g = ka && t < tc ? GL[ka] : GL[k]; ponerGlobo(g, 540, cy, ka && t >= tc ? 0.94 + 0.06 * bk(sg(t, tc, tc + 0.18)) : ent(t0 - 0.04), null, 1); };
   if (pa === "P1") { const y = lerp(502, 330, eio(sg(t, T.sube, T.sube + 0.15))); if (t < T.a1 + CORTE.a1) hablar(GL.a1a, adriana, 1, 1, 0, y, 1860, 60); else habla("a1", adriana, T.a1, { dual: true, minY: y, sobre: 60 }); }
   if (pa === "P1b") habla("m2", marcelo, T.m2);
   if (pa === "P2") audio("u3", T.m3, "u3a", T.nota2);
