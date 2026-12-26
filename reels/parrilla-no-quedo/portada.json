@@ -1,0 +1,16 @@
+{
+ "t": 9.1,
+ "chica": "Sábado, 22:10.",
+ "grande": "¿Qué te queda?",
+ "sello": "PARRILLAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "sello_top": "955px",
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220; } .velo { background: linear-gradient(180deg, rgba(11,18,32,.35) 0%, rgba(11,18,32,0) 12%, rgba(11,18,32,0) 48%, rgba(11,18,32,.96) 62%, rgba(11,18,32,1) 100%) !important; } :root { --nada: 0",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "interlineado": 1.05,
+ "separacion": 12
+}
