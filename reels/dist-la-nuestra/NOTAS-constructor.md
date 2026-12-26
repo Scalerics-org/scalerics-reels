@@ -70,3 +70,15 @@ P1s 2,16 · P1b 4,61 · P2 5,36 · P2s 6,67 · P2b 9,59 · P2c 10,47 (1,40 s) ·
 - **Portada:** `bash partes/portada.sh`. "Perdimos a Graciela." / "¿Quién fue?", en un renglón; Nati con pena.
 - **Pasada:** cada 0,5 s y un cuadro a cada lado de cada corte, y el mp4 cada 0,25 s. Después se cambiaron solo las cejas de Nati y la altura del apretón.
 - **No hecho:** en el plano de los dos, las manos tapan una punta de la carpeta (el pie de "RUBÉN") · Nico queda en el borde del cuadro en P3r, P4 y P5 (en el cierre no) · el rótulo de $ 4.800 deja ver solo medio mate · el rótulo "Te avisa antes…" sigue dentro del celular · el quinto de abajo del celular, más chico pero vacío · Q1b: Nati ya no se va, hace el gesto.
+
+## Corrección r2 y render final. Mandan estos tiempos
+**52,67 s** · parte 1 0-23,93 · cartel 23,93-26,04 · parte 2 26,04-49,59 · cierre 3,08 · **parte 2 + cierre 26,6 s = 51 %**. P2c 10,47 · P2d 11,09 · P3 11,95 · Q3r 39,03 · scalerics.com 50,49 (2,18 s) · la voz termina 0,33 s antes del final. El resto, en `T`.
+- **Cierre:** toma nueva 22-b, la frase corta entera ("Comentá vendedores y te mando cómo funciona."), a 1,04. Por la onda, el tono sube en "tá" y baja a ~70 Hz al final. El STT oye "comenta", como en todas. STT: 120 s en total.
+- **Apretón:** plano propio (P2d, `CAM_M`): los dos se corren al fondo del mostrador (`ZD`), manos a la altura del pecho, tamaño normal, la carpeta adelante y sin atril; el precio va en el rótulo ("Se lo lleva a $ 420 / Nos cuesta $ 470"). La palmada, cuando se cierran.
+- **Mano abierta:** se oscurecía porque recibía sombra y el resto de la piel no: ahora tampoco.
+- **P3m:** los dos más de frente; el segundo ojo está siempre. · **Pedido:** brazo entero a la vista, a la izquierda de la cabeza de Rubén, y el tilde libre (también en la portada).
+- **P3r, P4 y Q3r:** Rubén solo. · **"¿Qué otra?" de Q3:** 0,16 s más de pausa.
+- **Bajas:** rebote del recuadro a 1,03, tarjeta y franja más abajo y la franja antes, número del atril más arriba y patas cortas, mate siempre en la mano, Graciela sin hundirse detrás del atril y sin el aro suelto, dorso del celular con cámara, aire entre la placa y la burbuja, cartel de la pared tapado en la portada, `sello_top` 310.
+- **No hecho:** las burbujas siguen cortando el cartel de la pared · "Te avisa antes…" sigue dentro del celular · el rótulo de $ 4.800 tapa medio mate y el de $ 96.000 el cuello de Rubén · en P2d no hay atril ni empanadas.
+- **Render FINAL** (30 fps): 8 min 7 s, 1580 cuadros, 52,67 s, 1080x1920, -14,0 LUFS, pico -3,2 dBTP, loudnorm linear, sin voz máximo -31,5; voz-resto mínimo 6,1 LU. check: 0 errores. Mirado: 5 cuadros en cada uno de los 27 cortes, 2 por segundo el resto,
+  y cuadro por cuadro el apretón (11,03-11,97) y la mirada (16,20-16,83): sin destellos, texto fantasma ni cuadros vacíos.
