@@ -48,7 +48,7 @@ function renderAt(tIn) {
     const soloF = ["P1f", "P4f", "P4g", "P4x", "Q1f", "Q5f", "Q5r", "P3"].includes(pa); SERVIDA.visible = !contra && !cen && !soloF && t < T.q5; COMIDA.visible = t >= T.q5 && !contra && !soloF;
     if (!parte2) {
       const cerr = ["P4v", "P4g", "P4f", "P4m", "P4x", "P5", "P5g"].includes(pa) || (pa === "P4w" && t >= T.cierraC + 0.16);
-      CARTA.visible = !cerr; CARTA_C.visible = cerr;
+      CARTA.visible = !cerr; CARTA_C.visible = cerr && !LIMPIO;
       const u = (a, d = 0.34) => sg(t, a, a + d); estadoCarta([t >= T.f2 + 0.1 ? 1 : 0, u(T.ta1), t >= T.f4 + 0.1 ? 1 : 0, u(T.ta2), t >= T.f6 + 0.2 ? 1 : 0]);
     } else { CARTELITO.visible = !contra; CART_P.material.map = mesa7 ? CART7 : CART5; CARTELITO.position.set(mesa7 ? 0.02 : 0.12, TY, mesa7 ? 1.3 : 1.5); CARTELITO.rotation.y = mesa7 ? -0.12 : ["Q5", "Q5w"].includes(pa) ? 0.45 : 0; if (["Q5", "Q5w"].includes(pa)) CARTELITO.position.set(0.02, TY, 1.12); }
   }
