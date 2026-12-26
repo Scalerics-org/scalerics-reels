@@ -1,7 +1,7 @@
 // =====================================================================================================
 // LO NUEVO DE taller-hoy-paso
 // =====================================================================================================
-const ROJO = "#c7655b", VERDE = "#5ce611";
+const ROJO = "#e07c70", VERDE = "#5ce611";
 const S_AUTO = 1.22;
 // ---- los autos: el hatchback de Walter (el que se vuelve mueble) y el de Graciela ----
 const autoW = crearAuto(0xf3f2ec, "SBC 4127", { hatch: true, limpia: true }); autoW.scale.setScalar(S_AUTO); scene.add(autoW);
@@ -10,7 +10,7 @@ for (const a of [autoW, autoG]) for (const x of [-0.4, 0.4]) { const q = caja(0.
 for (const a of [autoW, autoG]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.5), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: lienzo(128, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.filter = "blur(12px)"; x.fillStyle = "rgba(20,24,34,0.8)"; x.fillRect(24, 26, w - 48, h - 52); }) })); s.rotation.x = -Math.PI / 2; s.position.y = 0.012; s.renderOrder = 2; a.add(s); a.userData.sombra = s; }
 // EL LUGAR: el auto en el piso del taller, de costado al portón, la trompa hacia la izquierda de la pantalla. AW(a, y, b): marco del
 // auto en metros (a hacia el lado del conductor, que da a la cámara; b hacia la trompa)
-const CARW = { x: 3.06, z: -3.15, giro: -1.3 };
+const CARW = { x: 2.98, z: -2.2, giro: -1.3 };
 const AWc = (c, a, y, b) => V3(c.x + a * Math.cos(c.giro) + b * Math.sin(c.giro), y, c.z - a * Math.sin(c.giro) + b * Math.cos(c.giro));
 const AW = (a, y, b) => AWc(CARW, a, y, b);
 // el lugar, pintado en el piso (se ve cuando queda vacío, Q4)
@@ -54,13 +54,16 @@ const PLANTA_1 = crearPlanta(0.42, 11, 0.24, 0.17, 31), PLANTA_2 = crearPlanta(1
 const TELA = crearTelarana(0.62, 0.0052, 5); MUEBLE.add(TELA);
 const E_ESP = { a: -(1.5 / 2 + 0.04) * S_AUTO, y: 0.9 * S_AUTO, b: (3.05 / 2 - 1.07 - 0.03) * S_AUTO };   // el espejo del lado del portón (el otro, con a > 0)
 {
-  REPAS.position.set(0.18, Y_CAPO, 1.2); REPAS.rotation.y = 1.45;
+  REPAS.position.set(-0.55, Y_CAPO, 0.98); REPAS.rotation.y = 1.45;
   CAMP.position.set(-E_ESP.a + 0.1, E_ESP.y + 0.05, E_ESP.b); CAMP.rotation.y = -CARW.giro;
-  PLANTA_1.scale.setScalar(0.72); PLANTA_1.position.set(0.5, Y_CAPO, 1.58); PLANTA_1.rotation.y = 0.3; PLANTA_2.scale.setScalar(0.85); PLANTA_2.position.set(0.5, Y_CAPO, 1.52); PLANTA_2.rotation.y = 0.3;
+  PLANTA_1.scale.setScalar(0.72); PLANTA_1.position.set(-0.45, Y_CAPO, 1.55); PLANTA_1.rotation.y = 0.3; PLANTA_2.scale.setScalar(0.85); PLANTA_2.position.set(-0.3, Y_CAPO, 1.5); PLANTA_2.rotation.y = 0.3;
   TELA.position.set(0.7 * S_AUTO, Y_CAPO + 0.005, 0.47 * S_AUTO); TELA.rotation.set(0, -Math.PI / 2, 0.3, 'YXZ');
 }
+// (r1) la lámpara y la cubierta colgadas de la viga: que se vea que es un taller
+const COLG = new THREE.Group(); scene.add(COLG);
+{ const c = crearCubierta(); c.rotation.set(Math.PI / 2, 0.0, 0.25); c.scale.setScalar(0.62); c.position.set(2.2, 2.46, -4.75); COLG.add(c); COLG.add(caja(0.012, 0.9, 0.012, M.acero, 2.2, 3.05, -4.75, 0.004)); COLG.add(caja(0.1, 0.05, 0.05, M.g, 2.2, 2.66, -4.7, 0.01)); sombras(COLG); }
 // n = 0 nada · 1 el mate · 2 + campera y planta chica · 3 planta enorme y telaraña
-function ponerMueble(n) { MUEBLE.visible = n > 0; REPAS.visible = n >= 1; CAMP.visible = n >= 2; PLANTA_1.visible = n === 2; PLANTA_2.visible = TELA.visible = n >= 3; }
+function ponerMueble(n) { REPAS.position.set(n === 3 ? 0.35 : -0.55, Y_CAPO, n === 3 ? 1.12 : 0.98); MUEBLE.visible = n > 0; REPAS.visible = n >= 1; CAMP.visible = n >= 2; PLANTA_1.visible = n === 2; PLANTA_2.visible = TELA.visible = n >= 3; }
 // ---- la llave del auto con su llavero verde y la etiqueta crema (P1: Óscar la tiene en alto) ----
 const LLAVE_A = new THREE.Group(); scene.add(LLAVE_A);
 {
