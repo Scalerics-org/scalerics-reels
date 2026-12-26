@@ -13,7 +13,8 @@ const COSTURA = new THREE.Group(); { for (const [h, c, o] of [[22, C.navy, 34], 
 const PRECIO = { P1: [510], P1s: [510], P1b: [510, 480, T.baja1], P2: [480], P2s: [480], P2b: [480, 450, T.baja2], P2c: [450, 420, T.baja3] };
 const FONDO = { rot: 0xe9e6d8, ofi: 0x4a6690 };
 const SUELTOS = [celN, celA, celR, celG, CEL_E, mate, CARP_M, CARP_N, CARP_A, PEDIDO];
-const ponerP = (per, pr) => { if (pr) { per.raiz.visible = true; per.poner(pr); per.raiz.updateMatrixWorld(true); } return pr; };
+// a Nati, contenta, las cejas finas le quedaban en pena: se bajan de afuera
+const ponerP = (per, pr) => { if (pr) { if (per === nati && pr.boca.sonrisa > 0.3) pr.cejas = { ...pr.cejas, ang: -0.3 }; per.raiz.visible = true; per.poner(pr); per.raiz.updateMatrixWorld(true); } return pr; };
 function enOficina(t, pa) {
   const pr = ponerP(ruben, poseRuben(t, pa)); SILLA.visible = !!pr; SILLA.position.set(RUB.x, 0, RUB.z - 0.02);
   if (pr) {

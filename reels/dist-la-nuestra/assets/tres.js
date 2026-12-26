@@ -506,6 +506,8 @@ const nico = mkP({ ...ELENCO.empleado, ...UNIFORME, mejillasBajas: true });
 const nati = mkP({ ...ELENCO.jimena, ...UNIFORME, nombre: "Nati", pelo: 0x8a4427, peinado: "coletaAlta", sinFlequillo: true, cejasColor: 0x5a2a18, mejillasBajas: true, aros: MARCA.cr });
 const graciela = mkP({ ...ELENCO.clienta, camisa: MARCA.cr, cuello: MARCA.cr2, cuelloBotones: false, delantal: MARCA.navy3, delantalBorde: MARCA.cr2, aros: MARCA.red, lentesFinos: true, sinPatillas: true });
 const ruben = mkP(ELENCO.ruben);
+// el delantal de Graciela: entre la pechera y la falda asomaba la blusa
+{ const m = new THREE.Mesh(rbox(0.225, 0.13, 0.03, 0.012), mat(MARCA.navy3, 0.72)); m.position.set(0, 0.365, 0.192); m.rotation.x = -0.3; graciela.cuerpo.add(m); }
 const TODOS = [nico, nati, graciela, ruben];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // el pelo de Rubén: la herradura de bolitas canosas (de dist-comisiones, vía dist-descuento)
@@ -653,8 +655,9 @@ function poseOficina(t, pa, quien) {
     if (["Q4", "Q5s", "C"].includes(pa)) { cara(pr, E_CONTENTO); if (pa === "Q4") pr.ojos.y = 0.4; }
   }
   // la carpeta contra el pecho: los dos igual (las manos, en los bordes de abajo)
-  const aprieta = !nic && pa === "P3" ? 0.05 : 0; pr.carpeta = [0.0, 0.21 + aprieta, 0.33]; const hm = "D", hs = -1; pr["mano" + hm] = [hs * 0.22, 0.09 + aprieta, 0.33]; pr["codo" + hm] = [hs, -0.4, -0.3];
-  if (!pr.papel && !(pa === "Q3" && !nic)) { const o = "I"; pr["mano" + o] = [-hs * 0.22, 0.09 + aprieta, 0.33]; pr["codo" + o] = [-hs, -0.4, -0.3]; }
+  const aprieta = !nic && pa === "P3" ? 0.05 : 0; pr.carpeta = [0.0, 0.21 + aprieta + (LIMPIO ? 0.12 : 0), 0.33];   // (portada: más arriba, que no la pise el título)
+  const hm = "D", hs = -1; pr["mano" + hm] = [hs * 0.22, 0.09 + aprieta + (LIMPIO ? 0.12 : 0), 0.33]; pr["codo" + hm] = [hs, -0.4, -0.3];
+  if (!pr.papel && !(pa === "Q3" && !nic)) { const o = "I"; pr["mano" + o] = [-hs * 0.22, 0.09 + aprieta + (LIMPIO ? 0.12 : 0), 0.33]; pr["codo" + o] = [-hs, -0.4, -0.3]; }
   if (pa === "P3" && nic) { const z = eio(sg(t, T.a8 + LEN.a8 - 0.5, T.a8 + LEN.a8 - 0.2)); if (z > 0) pr.papel = 1; }
   return pr;
 }
@@ -748,7 +751,8 @@ const COSTURA = new THREE.Group(); { for (const [h, c, o] of [[22, C.navy, 34], 
 const PRECIO = { P1: [510], P1s: [510], P1b: [510, 480, T.baja1], P2: [480], P2s: [480], P2b: [480, 450, T.baja2], P2c: [450, 420, T.baja3] };
 const FONDO = { rot: 0xe9e6d8, ofi: 0x4a6690 };
 const SUELTOS = [celN, celA, celR, celG, CEL_E, mate, CARP_M, CARP_N, CARP_A, PEDIDO];
-const ponerP = (per, pr) => { if (pr) { per.raiz.visible = true; per.poner(pr); per.raiz.updateMatrixWorld(true); } return pr; };
+// a Nati, contenta, las cejas finas le quedaban en pena: se bajan de afuera
+const ponerP = (per, pr) => { if (pr) { if (per === nati && pr.boca.sonrisa > 0.3) pr.cejas = { ...pr.cejas, ang: -0.3 }; per.raiz.visible = true; per.poner(pr); per.raiz.updateMatrixWorld(true); } return pr; };
 function enOficina(t, pa) {
   const pr = ponerP(ruben, poseRuben(t, pa)); SILLA.visible = !!pr; SILLA.position.set(RUB.x, 0, RUB.z - 0.02);
   if (pr) {

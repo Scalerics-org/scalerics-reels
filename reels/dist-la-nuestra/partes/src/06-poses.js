@@ -28,6 +28,8 @@ const nico = mkP({ ...ELENCO.empleado, ...UNIFORME, mejillasBajas: true });
 const nati = mkP({ ...ELENCO.jimena, ...UNIFORME, nombre: "Nati", pelo: 0x8a4427, peinado: "coletaAlta", sinFlequillo: true, cejasColor: 0x5a2a18, mejillasBajas: true, aros: MARCA.cr });
 const graciela = mkP({ ...ELENCO.clienta, camisa: MARCA.cr, cuello: MARCA.cr2, cuelloBotones: false, delantal: MARCA.navy3, delantalBorde: MARCA.cr2, aros: MARCA.red, lentesFinos: true, sinPatillas: true });
 const ruben = mkP(ELENCO.ruben);
+// el delantal de Graciela: entre la pechera y la falda asomaba la blusa
+{ const m = new THREE.Mesh(rbox(0.225, 0.13, 0.03, 0.012), mat(MARCA.navy3, 0.72)); m.position.set(0, 0.365, 0.192); m.rotation.x = -0.3; graciela.cuerpo.add(m); }
 const TODOS = [nico, nati, graciela, ruben];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // el pelo de Rubén: la herradura de bolitas canosas (de dist-comisiones, vía dist-descuento)
@@ -175,8 +177,9 @@ function poseOficina(t, pa, quien) {
     if (["Q4", "Q5s", "C"].includes(pa)) { cara(pr, E_CONTENTO); if (pa === "Q4") pr.ojos.y = 0.4; }
   }
   // la carpeta contra el pecho: los dos igual (las manos, en los bordes de abajo)
-  const aprieta = !nic && pa === "P3" ? 0.05 : 0; pr.carpeta = [0.0, 0.21 + aprieta, 0.33]; const hm = "D", hs = -1; pr["mano" + hm] = [hs * 0.22, 0.09 + aprieta, 0.33]; pr["codo" + hm] = [hs, -0.4, -0.3];
-  if (!pr.papel && !(pa === "Q3" && !nic)) { const o = "I"; pr["mano" + o] = [-hs * 0.22, 0.09 + aprieta, 0.33]; pr["codo" + o] = [-hs, -0.4, -0.3]; }
+  const aprieta = !nic && pa === "P3" ? 0.05 : 0; pr.carpeta = [0.0, 0.21 + aprieta + (LIMPIO ? 0.12 : 0), 0.33];   // (portada: más arriba, que no la pise el título)
+  const hm = "D", hs = -1; pr["mano" + hm] = [hs * 0.22, 0.09 + aprieta + (LIMPIO ? 0.12 : 0), 0.33]; pr["codo" + hm] = [hs, -0.4, -0.3];
+  if (!pr.papel && !(pa === "Q3" && !nic)) { const o = "I"; pr["mano" + o] = [-hs * 0.22, 0.09 + aprieta + (LIMPIO ? 0.12 : 0), 0.33]; pr["codo" + o] = [-hs, -0.4, -0.3]; }
   if (pa === "P3" && nic) { const z = eio(sg(t, T.a8 + LEN.a8 - 0.5, T.a8 + LEN.a8 - 0.2)); if (z > 0) pr.papel = 1; }
   return pr;
 }
