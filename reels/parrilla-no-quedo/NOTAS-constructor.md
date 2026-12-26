@@ -80,3 +80,4 @@ Voz-resto mínimo 12,6 LU, mediana 23,9. Sin voz, máximo -31,3. La música cort
 - **paso10:** ya usaba dos pasadas; el tipo de normalización que informa ffmpeg está abajo.
 - **Pasada:** cada 0,5 s y un cuadro antes y después de cada corte. Salieron el cartelito cortado en una esquina de Q1f, la pinza cortada en los primeros planos y el chip pegado a la burbuja. check: 0 errores.
 - **No hechas:** birome sin mano (aceptada) · f12 sin oído humano · B8 y B9 de guion son de ideas.md y publicación: "Media hora." también cierra `dist-licencia`; no publicar pegado a ese, ni a parrilla-la-cuenta ni a parrilla-comanda.
+- **Render r1** (15 fps): 4 min 13 s, 794 cuadros, 52,95 s, -14,0 LUFS, pico -2,4 dBTP, normalización "linear" de verdad (LRA 14; el medido es 8,0). Sin voz, en el mp4: máximo -31,1. Mirado a 2 cuadros por segundo.
