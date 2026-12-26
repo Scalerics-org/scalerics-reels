@@ -2,8 +2,8 @@
 // LA MESA 5: Walter a la izquierda, Graciela en la cabecera del fondo, Leandro a la derecha; la punta de cámara, libre. Fabián de pie
 // detrás, entre Graciela y Leandro, al lado de la COLUMNA DEL RELOJ. La mesa 7 (Q3) es la misma con otra gente y otro encuadre.
 // =====================================================================================================
-const TW = 1.02, TH = 0.74, TZ0 = 0.72, TZ1 = 1.78, SX = 0.8;
-const ASI = { walter: { x: -SX, z: 1.2, g: Math.PI / 2 }, graciela: { x: 0, z: TZ0 - 0.3, g: 0 }, leandro: { x: SX, z: 1.2, g: -Math.PI / 2 } };
+const TW = 0.92, TH = 0.74, TZ0 = 0.72, TZ1 = 1.78, SX = 0.7;
+const ASI = { walter: { x: -SX, z: 1.2, g: Math.PI / 2 }, graciela: { x: -0.16, z: TZ0 - 0.3, g: 0 }, leandro: { x: SX + 0.02, z: 1.32, g: -Math.PI / 2 } };
 const mantel5T = mantelT.clone(); mantel5T.needsUpdate = true; mantel5T.repeat.set(3.1, 3.2);
 const MANTEL5 = new THREE.MeshStandardMaterial({ map: mantel5T, roughness: 0.9 }), FALDA = mat(0xdedccb, 0.9);
 const MESA5 = new THREE.Group(); scene.add(MESA5);
@@ -44,11 +44,11 @@ function crearCopaVino(lleno = 0.8) { // la copa con tinto (el vino opaco adentr
 }
 
 // ---- LA COLUMNA DEL RELOJ: madera hasta 1 m, revoque navy arriba; a la derecha de Fabián, siempre en cuadro ----
-const COL = { x: 1.2, z: -0.34, w: 0.46 };
+const COL = { x: 1.12, z: -0.34, w: 0.46 };
 const COLUMNA = new THREE.Group(); scene.add(COLUMNA);
 COLUMNA.add(caja(COL.w, ALTO, 0.3, mat(0x2c4268, 0.9), COL.x, ALTO / 2, COL.z, 0.02)); COLUMNA.add(caja(COL.w + 0.03, 0.95, 0.33, MADERA, COL.x, 0.475, COL.z, 0.01)); COLUMNA.add(caja(COL.w + 0.06, 0.05, 0.36, MADERA2, COL.x, 0.96, COL.z, 0.01));
 sombras(COLUMNA); fusionar(COLUMNA);
-const RELOJ = crearReloj(0.2); RELOJ.position.set(COL.x, 1.72, COL.z + 0.18); scene.add(RELOJ);
+const RELOJ = crearReloj(0.2); RELOJ.position.set(COL.x - 0.02, 1.62, COL.z + 0.18); scene.add(RELOJ);
 RELOJ.children.forEach((o) => { if (o.material?.color && o.geometry?.type === "CylinderGeometry") o.material = mat(0x4a3628, 0.5); });
 // =====================================================================================================
 // LA CARTA IMPRESA: dos hojas de cartón crema con borde navy; los renglones se tachan con la birome
@@ -62,7 +62,7 @@ const puntaT = (i, u) => { const [a, b] = TACH(i), f = u; return [lerp(a, b, f),
 function dibHojaD(x, us) {
   x.fillStyle = "#f6f1de"; x.fillRect(0, 0, CW, CH); x.strokeStyle = "#16243d"; x.lineWidth = 12; x.strokeRect(34, 34, CW - 68, CH - 68); x.lineWidth = 4; x.strokeRect(54, 54, CW - 108, CH - 108);
   x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 118); x.fillText("De la parrilla", CW / 2, 190); x.fillStyle = "#3fa60a"; x.fillRect(CW / 2 - 130, 278, 260, 12);
-  RENG.forEach(([a, p], i) => { const y = FILA_Y(i); x.fillStyle = us[i] >= 1 ? "#6b7280" : "#0b1220"; x.textAlign = "left"; x.font = F(800, 94); x.fillText(a, 90, y); x.textAlign = "right"; x.font = F(800, 88); x.fillText(p, CW - 88, y); x.fillStyle = "rgba(22,36,61,0.22)"; x.fillRect(90, y + 82, CW - 180, 5); });
+  RENG.forEach(([a, p], i) => { const y = FILA_Y(i); x.fillStyle = us[i] >= 1 ? "#6b7280" : "#0b1220"; x.textAlign = "left"; ajustar(x, a, 800, 94, 560); x.fillText(a, 90, y); x.textAlign = "right"; x.font = F(800, 88); x.fillText(p, CW - 88, y); x.fillStyle = "rgba(22,36,61,0.22)"; x.fillRect(90, y + 82, CW - 180, 5); });
   us.forEach((u, i) => garabato(x, ...TACH(i), FILA_Y(i), u, i));
 }
 const hojaDT = lienzo(CW, CH, (x) => dibHojaD(x, [0, 0, 0, 0, 0]));
@@ -110,9 +110,17 @@ const COMIDA = new THREE.Group(); scene.add(COMIDA);     // Q5: los platos vací
 {
   const platoL = () => { const g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(0.115, 0.09, 0.014, 28), LOZA, 0, 0.007, 0)); g.add(mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.003, 28), mat(0xe2dfd2, 0.5), 0, 0.0145, 0)); return g; };
   for (const [x, z] of [[0.0, 0.86]]) { const p = platoL(); p.scale.setScalar(1.15); p.position.set(x, TY, z); SERVIDA.add(p); }
-  for (const G of [SERVIDA, COMIDA]) { for (const [x, z, a] of [[-0.36, 0.86, 0.5], [0.24, 0.8, 0.6], [0.4, 0.98, 0.5]]) { const v = crearVaso(G === COMIDA ? 0.15 : a); v.scale.setScalar(1.35); v.position.set(x, TY, z); G.add(v); } const s = crearSifon(); s.scale.setScalar(1.35); s.position.set(-0.2, TY, 0.8); G.add(s); }
+  for (const G of [SERVIDA, COMIDA]) { for (const [x, z, a] of [[-0.36, 0.9, 0.5], [-0.33, 0.8, 0.6], [0.37, 0.99, 0.5]]) { const v = crearVaso(G === COMIDA ? 0.15 : a); v.scale.setScalar(1.35); v.position.set(x, TY, z); G.add(v); } const s = crearSifon(); s.scale.setScalar(1.35); s.position.set(0.3, TY, 0.82); G.add(s); }
   for (const [x, z, r] of [[0.0, 0.92, 0], [-0.33, 1.2, 0.5], [0.33, 1.2, 2.0]]) { const p = crearPlatoSucio("hueso"); p.scale.setScalar(1.3); p.position.set(x, TY, z); p.rotation.y = r; COMIDA.add(p); }
   for (const G of [SERVIDA, COMIDA]) { sombras(G); G.traverse((o) => { if (o.isMesh && o.material.transparent) o.castShadow = false; }); fusionar(G); }
+}
+// una mesa llena atrás, entre la parrilla y la 5: el salón de sábado se ve en los generales y detrás de Walter
+const ATRAS = new THREE.Group(); scene.add(ATRAS);
+{
+  const X = -1.5, Z = -0.95, g = new THREE.Group(); ATRAS.add(g); g.position.set(X, 0, Z);
+  g.add(caja(0.8, 0.04, 0.6, MADERA, 0, MESA_H - 0.02, 0, 0.01)); g.add(caja(0.86, 0.012, 0.66, MANTEL, 0, MESA_H + 0.006, 0, 0.004)); g.add(caja(0.86, 0.18, 0.008, FALDA, 0, MESA_H - 0.08, 0.33, 0.003)); g.add(caja(0.1, MESA_H, 0.1, MADERA, 0, MESA_H / 2, 0, 0.01));
+  for (const [s, sd, k] of [[-1, 43, 0], [1, 47, 1]]) { const c = crearComensal(sd); c.position.set(s * 0.55, -0.02, 0); c.rotation.y = -s * 1.0; g.add(c); const si = crearSilla(); si.position.set(s * 0.6, 0, 0); si.rotation.y = -s * Math.PI / 2; g.add(si); const p = crearPlatoComida(k); p.position.set(s * 0.2, MESA_H + 0.013, 0.05); g.add(p); }
+  const b = crearBotella(); b.position.set(0, MESA_H + 0.012, -0.12); g.add(b); sombras(ATRAS); fusionar(ATRAS);
 }
 // la pinza de parrillero de Raúl (siempre en la derecha)
 const PINZA = new THREE.Group();

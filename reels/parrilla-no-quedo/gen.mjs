@@ -38,13 +38,13 @@ const corteVoz = (k, cual = "largo", n, d) => {
 const CORTE = Object.fromEntries(["f10", "f20", "w21", "f22"].map((k) => [k, corteVoz(k)]));
 // ---- parte 1 ----
 // P1 · cuadro 0: la mesa 5, la carta abierta, Walter ya pide · P1f Fabián · P1g la mesa otra vez
-T.p1 = 0; T.sube = 1.5; T.w1 = 0.12;
+T.p1 = 0; T.sube = 1.5; T.w1 = 0.1;
 T.p1f = r2(fin("w1") + 0.06); T.f2 = r2(T.p1f + 0.12);
 T.p1g = r2(fin("f2") + 0.12); T.g3 = r2(T.p1g + 0.1); T.f4 = r2(fin("g3") + 0.14);
 // P2 · la carta: la birome tacha dos más
 T.p2 = r2(fin("f4") + 0.14); T.tira = r2(T.p2 + 0.1); T.ta1 = r2(T.p2 + 0.46); T.prov = r2(T.p2 + 0.9); T.ta2 = r2(T.p2 + 1.26);
 // P3 · "¿Flan?" / "No quedó."
-T.p3 = r2(T.p2 + 1.84); T.l5 = r2(T.p3 + 0.14); T.f6 = r2(fin("l5") + 0.03);
+T.p3 = r2(T.p2 + 1.76); T.l5 = r2(T.p3 + 0.14); T.f6 = r2(fin("l5") + 0.03);
 // P4 · la carta cerrada · "¿Qué te queda?" · la pausa del reloj · "Dos horas."
 T.p4w = r2(fin("f6") + 0.16); T.cierraC = r2(T.p4w + 0.12); T.w7 = r2(T.p4w + 0.5);
 T.p4f = r2(fin("w7") + 0.1); T.mira = r2(T.p4f + 0.16); T.f8 = r2(T.p4f + 1.12);          // 1,0 s con el reloj a la vista
@@ -58,7 +58,7 @@ T.p5g = r2(fin("r13") + 0.1); T.cierraO = r2(T.p5g + 0.22); T.coro = r2(T.p5g + 
 T.p5r = r2(fin("coro") + 0.06);
 // P6 · el encuadre del cuadro 0, vacío · la plata · Fabián a cámara
 T.p6 = r2(T.p5r + 0.52); T.rot = r2(T.p6 + 0.3); T.camF = r2(T.p6 + 1.86);
-const P1 = r2(T.p6 + 2.42);
+const P1 = r2(T.p6 + 2.36);
 const P2 = r2(P1 + LEN.nar + 0.14);
 // ---- parte 2 ----
 // Q1 · otro sábado, el mismo cuadro: "¡Quedó!" "¡Quedó!"
@@ -67,7 +67,7 @@ T.g3b = r2(fin("f16") + 0.1); T.vac = r2(fin1("g3b", "g3") - 0.06); T.f17 = r2(f
 // Q2 · la carta en el celular: 3 → 2 → la mesa 9 → se apaga → se cierra
 T.q2 = r2(fin("f17") + 0.16); T.baja2 = r2(T.q2 + 0.78); T.mesa9 = r2(T.q2 + 1.3); T.gris = r2(T.q2 + 2.2); T.cierra = r2(T.q2 + 2.72); T.rotG = r2(T.q2 + 2.86);
 // Q3 · la mesa 7 · Raúl entra igual · "Acá no está." · el celular · "Les recomiendo la tira."
-T.q3 = r2(T.q2 + 4.12); T.r13b = r2(T.q3 + 0.42);
+T.q3 = r2(T.q2 + 4.02); T.r13b = r2(T.q3 + 0.42);
 T.q3s = r2(fin1("r13b", "r13") + 0.08); T.gira = r2(T.q3s + 0.26); T.s18 = r2(T.q3s + 0.42);
 T.q3i = r2(fin("s18") + 0.16);
 T.q3r = r2(T.q3i + 0.92); T.sube2 = r2(T.q3r + 0.34); T.r19 = r2(T.q3r + 0.74);
@@ -157,9 +157,9 @@ const CHIP = `
 const CHIPS = [
   ["s01-chip", 0, T.p1f, "Sábado, 22:10.", "", 1590, 66],
   ["s02-chip", r2(P2 + 0.02), T.q1f, "Otro sábado, 22:10.", "verde", 200, 66],
-  ["s03-chip", T.q3, T.q3s, "22:14.", "verde", 200, 84],
+  ["s03-chip", T.q3, T.q3s, "22:14.", "verde", 104, 80],
   ["s04-chip", T.q4, T.q5, "Domingo, 11:00.", "verde", 60, 62],
-  ["s05-chip", T.q5, T.q5f, "23:40.", "verde", 200, 84],
+  ["s05-chip", T.q5, T.q5f, "23:40.", "verde", 104, 80],
 ];
 for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);

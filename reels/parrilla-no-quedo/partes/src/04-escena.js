@@ -53,7 +53,7 @@ for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMes
 }
 
 // ================= DÓNDE ESTÁ CADA UNO =================
-const FAB_1 = { x: 0.52, z: -0.2 };                  // de pie detrás de la mesa, entre Graciela y Leandro, al lado del reloj
+const FAB_1 = { x: 0.46, z: -0.28 };                  // de pie detrás de la mesa, entre Graciela y Leandro, al lado del reloj
 const RAUL_5 = { x: 0.0, z: 2.95 };                  // la punta de cámara de la mesa
 const RAUL_6 = { x: -0.42, z: -0.2 };                // P6: detrás de la mesa, mirando la carta
 const RAUL_C = { x: -1.3, z: -1.12 };
@@ -90,17 +90,18 @@ const tjQ = (a, b) => crearTarjeta(620, 250, (x, w, h) => { x.fillStyle = NV; x.
 const TJ = { ent: tjQ("Entrecot", "quedan 3"), vac: tjQ("Vacío", "quedan 6"), m9: crearTarjeta(860, 250, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = G_; x.font = F(900, 92); x.fillText("22:13", 48, h / 2 + 4); x.fillStyle = CR_; x.font = F(900, 78); x.fillText("Mesa 9", 350, 82); x.font = F(800, 66); x.fillText("2 entrecot", 350, 172); }, { fondo: "#16243d", borde: C.g }) };
 // ================= CÁMARA =================
 let planoActual = "P1";
-const CAM_0 = [-0.05, 2.35, 5.2, 0.08, 1.3, 0.4, 47];                // el cuadro 0 (P1, P6, Q1)
+const CAM_0 = [-0.06, 2.95, 5.2, 0.05, 1.22, 0.45, 47];                // el cuadro 0 (P1, P6, Q1)
 const CAM_F = [-0.42, 1.62, 1.95, 0.5, 1.5, -0.2, 42];               // Fabián, desde el lugar de Walter
-const CAM_R = [0.28, 1.66, 2.35, 0.88, 1.6, -0.2, 45];               // Fabián y el reloj (P4 y Q5)
-const CAM_W = [0.42, 1.55, 2.75, -0.72, 1.28, 1.2, 40];              // Walter
-const CAM_M = [0.0, 1.85, 4.05, 0.02, 1.2, 0.5, 46];                 // los tres (y Fabián atrás), desde donde está Raúl
-const CAM_L = [-0.55, 1.75, 3.25, 0.68, 1.42, 0.5, 42];              // Leandro y Fabián
-const CAM_I = [0.17, 1.98, 1.36, 0.17, 0.75, 1.34, 30];              // el cenital de la carta
-const CAM_5 = [0.16, 1.62, 0.55, 0.0, 1.42, 2.95, 46];               // Raúl llega a la mesa
+const CAM_FB = [-0.42, 1.6, 2.15, 0.46, 1.3, -0.28, 44];              // Fabián con el celular a la vista y lugar para la tarjeta
+const CAM_R = [0.3, 1.62, 2.55, 0.8, 1.52, -0.2, 44];               // Fabián y el reloj (P4 y Q5)
+const CAM_W = [0.42, 1.58, 2.8, -0.68, 1.4, 1.2, 42];              // Walter
+const CAM_M = [0.0, 2.2, 4.75, 0.03, 1.2, 0.5, 47];                 // los tres (y Fabián atrás), desde donde está Raúl
+const CAM_L = [-0.3, 1.8, 3.75, 0.6, 1.4, 0.4, 40];              // Leandro y Fabián
+const CAM_I = [0.17, 1.98, 1.325, 0.17, 0.75, 1.3, 32];              // el cenital de la carta
+const CAM_5 = [0.16, 1.62, 0.45, 0.0, 1.42, 2.95, 47];               // Raúl llega a la mesa
 const CAM_5C = [0.12, 1.6, 1.0, 0.0, 1.55, 2.95, 40];                // Raúl, primer plano
-const CAM_S = [0.36, 1.62, 2.55, 0.0, 1.22, 0.42, 42];               // Susana
-const CAM_C = [-1.12, 1.5, 1.5, -1.05, 0.93, -1.12, 47];             // el cierre
+const CAM_S = [0.1, 1.85, 3.75, 0.14, 1.24, 0.6, 39];               // Susana
+const CAM_C = [-1.3, 1.5, 1.45, -1.3, 0.95, -1.12, 46];             // el cierre
 const PLANOS = [
   // ---- parte 1 ----
   ["P1", 0, [[0, ...CAM_0], [T.p1f, ...push(CAM_0, 0.05)]]],
@@ -120,7 +121,7 @@ const PLANOS = [
   ["P6", T.p6, [[T.p6, ...CAM_0], [P1, ...push(CAM_0, 0.05)]]],
   // ---- parte 2 ----
   ["Q1", T.q1, [[T.q1, ...CAM_0], [T.q1f, ...push(CAM_0, 0.05)]]],
-  ["Q1f", T.q1f, [[T.q1f, ...CAM_F], [T.q2, ...push(CAM_F, 0.1)]]],
+  ["Q1f", T.q1f, [[T.q1f, ...CAM_FB], [T.q2, ...push(CAM_FB, 0.06)]]],
   ["Q2", T.q2, "carta"],
   ["Q3", T.q3, [[T.q3, ...CAM_5], [T.q3s, ...push(CAM_5, 0.05)]]],
   ["Q3s", T.q3s, [[T.q3s, ...CAM_S], [T.q3i, ...push(CAM_S, 0.06)]]],

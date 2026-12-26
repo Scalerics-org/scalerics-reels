@@ -37,8 +37,8 @@ function crearInserto(nombre, IW, IH, cx, cy, tipo) {
   pegarACamara(I.g, camera, 10); I.g.visible = false; INSERTOS[nombre] = I; return I;
 }
 crearInserto("carta", 880, 1440, 540, 900, "mesa");
-crearInserto("raul", 880, 1300, 540, 890, "navy");
-crearInserto("tira", 880, 1300, 540, 890, "navy");
+crearInserto("raul", 880, 1300, 540, 940, "navy");
+crearInserto("tira", 880, 1300, 540, 940, "navy");
 crearInserto("resumen", 880, 1400, 540, 880, "navy");
 function ponerInserto(nombre, dibujo, t, zoom = 1) {
   const I = INSERTOS[nombre], k = halfK(); I.g.visible = true; I.g.position.set(0, 0, -1); I.g.scale.setScalar(k * PXK * zoom);
@@ -57,7 +57,7 @@ function dibCarta(x, W, H, t) {
     x.save(); x.beginPath(); x.rect(0, y, W, alto); x.clip(); const g = i ? 0 : off;
     x.globalAlpha = i ? 1 : 1 - 0.75 * sg(t, T.cierra + 0.1, T.cierra + 0.4);
     x.fillStyle = g ? "#c9c6b6" : "#ffffff"; x.strokeStyle = g ? "#a9a698" : i ? "#b4b2a3" : GD_; x.lineWidth = 6; x.beginPath(); x.roundRect(26, y + 8, W - 52, (i ? h : h1) - 20, 32); x.fill(); x.stroke();
-    x.fillStyle = g ? "#6b7280" : NV; x.textBaseline = "middle"; x.textAlign = "left"; x.font = F(900, 82); const yy = y + (i ? h / 2 - 2 : 96); x.fillText(a, 66, yy); x.textAlign = "right"; x.font = F(800, 74); x.fillText(p, W - 64, yy); x.textAlign = "left";
+    x.fillStyle = g ? "#6b7280" : NV; x.textBaseline = "middle"; x.textAlign = "left"; ajustar(x, a, 900, 82, 490); const yy = y + (i ? h / 2 - 2 : 96); x.fillText(a, 66, yy); x.textAlign = "right"; x.font = F(800, 74); x.fillText(p, W - 64, yy); x.textAlign = "left";
     if (!i) { const s = 0.88 + 0.12 * bk(sg(t, T.baja2, T.baja2 + 0.2)); x.save(); x.translate(66, y + 212); if (t >= T.baja2) x.scale(s, s); chipTx(x, g ? "se terminó" : `quedan ${n}`, 0, 0, 72, g ? "#6b7280" : t >= T.baja2 ? "#f2c94c" : G_, g ? "#ffffff" : NV); x.restore(); }
     x.restore(); y += alto;
   });
@@ -67,11 +67,11 @@ function dibCarta(x, W, H, t) {
 function dibRaul(x, W, H, t) {
   x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Parrilla Raúl", "Hoy, 22:14");
   x.fillStyle = "#c7655b"; rr(x, 26, 276, W - 52, 560, 46); x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = "#ffffff"; x.font = F(900, 136); x.fillText("Entrecot", 72, 394); x.font = F(800, 92); x.fillText("se terminó", 74, 536); x.font = F(900, 210); x.fillText("22:13", 64, 706);
-  [["Tira de asado", "quedan 9"], ["Vacío", "quedan 5"]].forEach(([a, b], i) => { const y = 866 + i * 208; x.fillStyle = "#ffffff"; x.strokeStyle = "#b4b2a3"; x.lineWidth = 6; x.beginPath(); x.roundRect(26, y, W - 52, 188, 34); x.fill(); x.stroke(); x.fillStyle = NV; x.font = F(900, 66); x.fillText(a, 62, y + 97); chipTx(x, b, W - 60, y + 95, 56, G_, NV, "right"); });
+  [["Tira de asado", "quedan 9"], ["Vacío", "quedan 5"]].forEach(([a, b], i) => { const y = 866 + i * 208; x.fillStyle = "#ffffff"; x.strokeStyle = "#b4b2a3"; x.lineWidth = 6; x.beginPath(); x.roundRect(26, y, W - 52, 188, 34); x.fill(); x.stroke(); x.fillStyle = NV; ajustar(x, a, 900, 66, 440); x.fillText(a, 62, y + 97); chipTx(x, b, W - 60, y + 95, 56, G_, NV, "right"); });
 }
 function dibTira(x, W, H, t) {
   x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Parrilla Raúl", "Hoy, 22:14");
-  x.fillStyle = "#c9c6b6"; rr(x, 26, 266, W - 52, 176, 34); x.fillStyle = "#6b7280"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 66); x.fillText("Entrecot", 62, 356); x.font = F(800, 54); x.textAlign = "right"; x.fillText("se terminó 22:13", W - 60, 356); x.textAlign = "left";
+  x.fillStyle = "#c9c6b6"; rr(x, 26, 266, W - 52, 176, 34); x.fillStyle = "#6b7280"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(900, 60); x.fillText("Entrecot", 62, 356); x.font = F(800, 48); x.textAlign = "right"; x.fillText("se terminó 22:13", W - 60, 356); x.textAlign = "left";
   const s = 0.94 + 0.06 * bk(sg(t, T.q3t, T.q3t + 0.18)); x.save(); x.translate(W / 2, 760); x.scale(s, s); x.translate(-W / 2, -760);
   x.fillStyle = G_; rr(x, 26, 470, W - 52, 580, 46); x.fillStyle = NV; x.font = F(900, 116); x.fillText("Tira", 72, 590); x.fillText("de asado", 72, 722); x.textAlign = "right"; x.font = F(900, 104); x.fillText("$ 800", W - 70, 590); x.textAlign = "left"; x.fillStyle = NV; rr(x, 66, 830, W - 132, 172, 86); x.fillStyle = G_; x.font = F(900, 92); x.fillText("Disponible", 118, 920); tilde(x, W - 172, 920, 78, G_, 20); x.restore();
   x.fillStyle = "#ffffff"; x.strokeStyle = "#b4b2a3"; x.lineWidth = 6; x.beginPath(); x.roundRect(26, 1080, W - 52, 188, 34); x.fill(); x.stroke(); x.fillStyle = NV; x.font = F(900, 66); x.fillText("Vacío", 62, 1177); chipTx(x, "quedan 5", W - 60, 1175, 56, G_, NV, "right");
@@ -80,8 +80,8 @@ function dibTira(x, W, H, t) {
 function dibResumen(x, W, H, t) {
   x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Qué se terminó", "el sábado");
   [["Entrecot", "24 porciones", "22:13", true], ["Provoleta", "20 porciones", "23:25", true], ["Vacío", "sobraron 2", "", false]].forEach(([a, b, c, r], i) => {
-    const y = 262 + i * 232, H1 = 214; x.fillStyle = "#ffffff"; x.strokeStyle = r ? "#c7655b" : GD_; x.lineWidth = 8; x.beginPath(); x.roundRect(28, y, W - 56, H1, 36); x.fill(); x.stroke(); x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = NV; x.font = F(900, 80); x.fillText(a, 66, y + 72); x.font = F(700, 52); x.fillStyle = GR_; x.fillText(b, 68, y + 156);
-    x.textAlign = "right"; if (r) { x.font = F(900, 136); x.fillStyle = "#b04a40"; x.fillText(c, W - 62, y + 112); } else tilde(x, W - 140, y + 108, 92, GD_, 22); x.textAlign = "left"; });
-  const u = sg(t, T.compra, T.compra + 0.22); x.fillStyle = u > 0 ? G_ : "#ffffff"; x.strokeStyle = u > 0 ? G_ : "#b4b2a3"; x.lineWidth = 8; x.beginPath(); x.roundRect(28, 972, W - 56, 396, 44); x.fill(); x.stroke(); x.fillStyle = NV; x.font = F(800, 62); x.fillText("Compra del viernes", 70, 1050); x.font = F(900, 88); x.fillText("Entrecot", 68, 1238);
-  x.textAlign = "right"; if (u <= 0) { x.font = F(900, 200); x.fillText("24", W - 66, 1226); } else { x.font = F(900, 96); x.fillStyle = "rgba(11,18,32,0.6)"; x.fillText("24", W - 350, 1238); x.fillStyle = NV; x.fillRect(W - 338, 1232, 52, 14); x.beginPath(); x.moveTo(W - 292, 1212); x.lineTo(W - 256, 1239); x.lineTo(W - 292, 1266); x.fill(); const s = 0.8 + 0.2 * bk(u); x.save(); x.translate(W - 148, 1226); x.scale(s, s); x.textAlign = "center"; x.font = F(900, 170); x.fillText("32", 0, 0); x.restore(); } x.textAlign = "left";
+    const y = 262 + i * 232, H1 = 214; x.fillStyle = "#ffffff"; x.strokeStyle = r ? "#c7655b" : GD_; x.lineWidth = 8; x.beginPath(); x.roundRect(28, y, W - 56, H1, 36); x.fill(); x.stroke(); x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = NV; ajustar(x, a, 900, 80, 380); x.fillText(a, 66, y + 72); x.font = F(700, 52); x.fillStyle = GR_; x.fillText(b, 68, y + 156);
+    x.textAlign = "right"; if (r) { x.font = F(900, 130); x.fillStyle = "#b04a40"; x.fillText(c, W - 62, y + 112); } else tilde(x, W - 140, y + 108, 92, GD_, 22); x.textAlign = "left"; });
+  const u = sg(t, T.compra, T.compra + 0.22); x.fillStyle = u > 0 ? G_ : "#ffffff"; x.strokeStyle = u > 0 ? G_ : "#b4b2a3"; x.lineWidth = 8; x.beginPath(); x.roundRect(28, 972, W - 56, 396, 44); x.fill(); x.stroke(); x.fillStyle = NV; x.font = F(800, 62); x.fillText("Compra del viernes", 70, 1050); x.font = F(900, 78); x.fillText("Entrecot", 68, 1238);
+  x.textAlign = "right"; if (u <= 0) { x.font = F(900, 200); x.fillText("24", W - 66, 1226); } else { x.font = F(900, 80); x.fillStyle = "rgba(11,18,32,0.7)"; x.fillText("24", W - 344, 1238); x.fillStyle = NV; x.fillRect(W - 338, 1232, 52, 14); x.beginPath(); x.moveTo(W - 292, 1212); x.lineTo(W - 256, 1239); x.lineTo(W - 292, 1266); x.fill(); const s = 0.8 + 0.2 * bk(u); x.save(); x.translate(W - 148, 1226); x.scale(s, s); x.textAlign = "center"; x.font = F(900, 170); x.fillText("32", 0, 0); x.restore(); } x.textAlign = "left";
 }
