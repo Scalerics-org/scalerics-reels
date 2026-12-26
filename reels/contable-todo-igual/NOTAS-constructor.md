@@ -42,7 +42,7 @@ Voz-resto mínimo 6,3 LU (mediana 26,6). Sin voz, máximo -30,9 (los golpes de P
 - check: 0 errores.
 
 ## Portada
-`LIMPIO=1 VER=cam:40.15,1.6,4.75,40.13,0.99,0.4,38 SINAUDIO=1 node gen.mjs && ./snap.sh "$(python3 partes/ts.py p5+1.15)" portada` → portada-src/fondo-limpio.png; después `SINAUDIO=1 node gen.mjs` y desde la raíz
+`LIMPIO=1 VER=cam:40.16,1.6,4.6,40.17,0.96,0.4,38 SINAUDIO=1 node gen.mjs && ./snap.sh "$(python3 partes/ts.py p5+1.1)" portada` → portada-src/fondo-limpio.png; después `SINAUDIO=1 node gen.mjs` y desde la raíz
 `flock /tmp/hyperframes.lock node herramientas/portada.mjs contable-todo-igual` (pide el mp4 final).
 
 ## Render de revisión (15 fps)
@@ -53,3 +53,21 @@ Voz-resto mínimo 6,3 LU (mediana 26,6). Sin voz, máximo -30,9 (los golpes de P
 - Planos de a dos en la panadería (P5a, P5, Q4, Q4n): caras de ~380 px, con azulejo arriba y mostrador abajo; Adriana y Brian rozan el borde derecho.
 - En P4, el sobre FINAL FINAL queda tapado abajo por el rótulo (se lee entero el texto).
 - El toque de Tito y Luján es una ráfaga: dura 0,3 s cada uno.
+
+## Corrección r1 (las tres revisiones + decisiones del coordinador). Los tiempos, voces, encuadres y mezcla de arriba son los de la primera entrega; mandan estos
+**52,9 s** · parte 1 0-23,19 · cartel 23,19-25,39 · parte 2 25,39-49,92 · cierre 2,98 · parte 2 + cierre 27,51 s (52 %). p1b 2.38 · m2 2.7 · p2 3.79 · p3 7.4 · p4 9.93 · rot 9.99 · rot2 10.11 · p5a 12.41 · p5 13.27 · p5i 14.73 · p5m 15.63 · p5x 17.2 · p5p 19.02 · m9 19.72 · p5f 22.57 · q1 25.39 · q1m 26.01 · q1t 27.43 · m2b 27.51 · q1n 28.72 · q1a 29.44 · q1c 30.43 · conf 34.04 · q2 35.04 · q2p 36.8 · hec 37.75 · q3 39.05 · biz 40.91 · sale 41.89 · q4 43.19 · q4r 44.52 · q4p 46.24 · q4i 47.04 · q4n 47.66 · c 49.92 · cierre 50.82
+- **"Todo igual.":** toma 02-h ("Tooodo igual."), 0,91 s. El STT oyó "todo igual"; la "d" baja ~12 dB (0,21 s) y la segunda "o" se sostiene ~60 ms (0,25-0,31) antes de la "i". Las e, f y g también se oyeron bien, pero con una pausa de 0,4-0,7 s entre las dos palabras.
+- **"¡Me dijiste «todo igual»!":** ahora 08-a. a18 a 1,09. STT: 44 tomas.
+- **Adriana:** `frenteLibre: 0.4` en su config (assets/personajes.js de esta carpeta): el borde de adelante del casquete sube hasta arriba de los lentes; vuelven las cejas. Gira menos hacia los otros (boca adentro de la cara) y no toca el mostrador.
+- **Recibos:** la mano agarra del borde, los dedos quedan detrás y el pulgar adelante (`enMano`, `userData.pulgar`), con las mangas a la vista; en P5p están arriba de la tapa y Octubre entra entero. En P5i no se dibuja la cabeza de Marcelo.
+- **Panadería:** mostrador más corto (`MX1` 0,22), Marcelo y Adriana más juntos, cámara 6 % más cerca, estante de panes arriba y canasto adelante (`CANASTO`, solo en P5a, P5, Q4 y Q4n). CAM_5 mueve P5, Q4 y Q4n; CAM_5A es P5a.
+- **Estudio:** CAM_E más cerca y más arriba, cajones en el frente. Q2 con cámara propia (CAM_2), chip "Viernes 27 de noviembre.", el monitor asoma a la izquierda, Adriana le habla a Lucas mirándolo; Q2p sin la pila de papeles.
+- **Lucas:** pelo hasta la nuca; cruza la puerta y sale caminando por detrás del marco.
+- **Lista:** "Faltó / licencia". La del final (`dic` en dibujarLista): Diciembre, cinco nombres sin Rodrigo, sin marcar, "Confirmar · faltan 5" en gris; el celular chico, igual (`lista12`).
+- **P4:** "Corregir, imprimir y ensobrar, 2 veces: 3 horas = $ 4.500"; 2,3 s desde que entra el segundo rótulo.
+- **Sonido:** "bizcochos" termina antes del rótulo, la puerta y los pasos; la música vuelve antes del corte de P5p y Q4p (`subeAntes`; caída de ~12 dB en 250 Hz-6 kHz); la entrega a Brian ~5 dB sobre el fondo; pop en el rótulo de Q2p; "Voy." 0,08 s más tarde.
+- El cartel se abre desde el celular que vibra. Toques más abajo del texto. "¿Rodrigo?" con pico a la derecha. La campanita se ve ~0,3 s antes de la burbuja.
+- **Mezcla:** voz-resto mínimo 10,4 LU (mediana 26,6); sin voz, máximo -30,9.
+- **No hecho:** el peto de Brian y su gorra al borde · el monitor cambia de lado entre Q2 y el cierre · el toque en "+ Entró alguien" no abre nada (0,6 s) · los dos golpes de P4 siguen a 0,12 s · dónde se cargan "6 días" y "8 horas" · navy vacío abajo en la portada.
+- **Render de revisión r1 (15 fps):** 52,95 s, -14,0 LUFS (lineal), pico -3,3 dBTP; sin voz, máximo -31,0. Mirado entero a 2,5 cuadros por segundo, y cuadro por cuadro la salida de Lucas y la subida de los recibos. check: 0 errores. El que se entrega va a 30: `bash paso10.sh`.
+- Detalle: la hoja de Octubre asoma con el encabezado cortado por el borde izquierdo ~2 cuadros (20,1 s); el nombre y el mes entran enteros.
