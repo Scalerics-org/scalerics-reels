@@ -21,11 +21,12 @@ Cada entrega queda "Sin entregar" hasta que el chofer la cierra en el lugar: esc
 nombre y se le puede mandar. El dueño ve las que siguen sin entregar.
 - **No promete:** validez legal, reemplazar el e-Remito ni la factura, que el cliente pague, ni que nadie discuta. En comentarios, no asesorar sobre prueba ni reclamos.
 - Depende de que el chofer lo use en cada entrega. La foto es de la mercadería y de quien recibe: si alguien no quiere salir, se fotografía solo la mercadería.
-- "Pagó ✓" es lo que pasó en este caso, no un resultado del sistema.
+- "Pagó ✓" es lo que pasó en este caso a fin de mes (chip "Fin de mes."), no un resultado del sistema.
 
 ## La cuenta del caso (inventada)
 - 24 cajas × $ 1.200 = **$ 28.800**.
-- 6 remitos así × $ 28.800 = **$ 172.800**. Supone los seis del mismo monto: "así" tiene que quedar en el rótulo. "Así" = sin saber quién recibió.
+- **6 remitos así = $ 172.800**: la suma de seis entregas distintas, a $ 1.200 la caja. Las tres que se ven firmar el martes: Rotisería Graciela, 10 cajas, $ 12.000 · Cafetería Marta, 6 cajas, $ 7.200 · Súper Héctor, 24 cajas, $ 28.800.
+  Las otras tres no se ven: 32 cajas, $ 38.400 · 36 cajas, $ 43.200 · 36 cajas, $ 43.200. En total, 144 cajas. "Así" = sin saber quién recibió.
 - Es plata **sin cobrar**, no perdida: las cajas aparecen. No escribir "perdiste".
 - 18 entregas por día, como en `dist-camion`. El precio por caja no se contrastó con el mercado y no se ve en pantalla.
 - Martes 7:00 (firma), martes 10:52 (entrega de la parte 2), jueves 9:10 (llamada). Sin fecha ni mes.

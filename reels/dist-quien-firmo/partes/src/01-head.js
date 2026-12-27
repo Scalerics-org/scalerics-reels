@@ -121,7 +121,7 @@ const cheat = (x, z, wx, wz, cp, k = 0.45) => { const a = giroA(x, z, wx, wz), b
 const W3 = (p, y = 1.55) => V3(p.x, y, p.z);
 
 // ---------- luces: un juego por lugar (se prende solo el del lugar que se dibuja) ----------
-const LUCES = { dep: [], frio: [], mesa: [], cal: [] };
+const LUCES = { dep: [], frio: [], mesa: [], mesaF: [], cal: [] };
 function juego(k, x0, sol, cielo, relleno, rim) {
   const d = new THREE.DirectionalLight(sol[0], sol[1]); d.position.set(x0 + sol[2], sol[3], sol[4]); d.target.position.set(x0, 0.8, -0.6);
   d.castShadow = true; d.shadow.mapSize.set(2048, 2048); d.shadow.bias = -0.0006; d.shadow.radius = 4; Object.assign(d.shadow.camera, { left: -3.6, right: 3.6, top: 3.6, bottom: -3.6, near: 0.5, far: 20 });
@@ -133,6 +133,7 @@ function juego(k, x0, sol, cielo, relleno, rim) {
 juego("dep", 0, [0xfff3e2, 1.35, 2.6, 6.2, 4.6], [0xfdfbf4, 0xa39a88, 2.2], [0xf0f4ff, 0.6, -3, 2.6, 4], [0xffe2b0, 0.4, 1.5, 3.5, -4]);
 juego("frio", 0, [0xcfe0ff, 1.0, 2.6, 6.2, 4.6], [0xc4d6f4, 0x6f7f9a, 1.95], [0xb8ccf4, 0.45, -3, 2.6, 4], [0xdfeaff, 0.5, 1.5, 3.5, -5]);
 juego("mesa", 50, [0xfff6ea, 1.1, 1.2, 4.2, 1.6], [0xfdfbf4, 0xa39a88, 2.1], [0xf0f4ff, 0.3, -2, 3, 2], [0xffffff, 0.0, 0, 3, -2]);
+juego("mesaF", 50, [0xcfe0ff, 0.9, 1.2, 4.2, 1.6], [0xc4d6f4, 0x6f7f9a, 1.9], [0xb8ccf4, 0.3, -2, 3, 2], [0xffffff, 0.0, 0, 3, -2]);
 juego("cal", 100, [0xfff3e0, 1.5, 3.2, 6.6, 5.0], [0xf6f8fb, 0x9a9484, 2.2], [0xf0f4ff, 0.55, -3, 2.6, 4], [0xffe2b0, 0.3, 1.5, 3.5, -4]);
 for (const k of ["dep", "frio", "cal"]) Object.assign(LUCES[k][0].shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, far: 26 });
 const ponerLuces = (lugar) => { for (const k in LUCES) for (const l of LUCES[k]) l.visible = k === lugar; };

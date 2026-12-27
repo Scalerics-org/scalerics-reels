@@ -20,11 +20,12 @@ function garabato(x, cx, cy, s, u = 1, color = "#1b3f8f", lw = 15) {
 }
 // ---- LOS PAPELES (1200 x 1300): remito y vacaciones, con la firma en el MISMO lugar y del mismo tamaño ----
 const PW = 1200, PH = 1300, F_Y = 905, F_S = 1.06;
+const REMITOS = { rem: ["Súper Héctor", "24 cajas", "$ 28.800"], remG: ["Rotisería Graciela", "10 cajas", "$ 12.000"], remM: ["Cafetería Marta", "6 cajas", "$ 7.200"] };
 function papel(x, tipo, u) {
   x.fillStyle = "#fdfcf6"; x.fillRect(0, 0, PW, PH); x.strokeStyle = "#c9c6b8"; x.lineWidth = 6; x.strokeRect(3, 3, PW - 6, PH - 6);
   const vac = tipo === "vac"; x.fillStyle = vac ? "#3fa60a" : "#16243d"; x.fillRect(0, 0, PW, 176); x.textBaseline = "middle"; x.fillStyle = "#efeee5"; x.textAlign = "left"; x.font = F(900, 118); x.fillText(vac ? "VACACIONES" : "REMITO", 60, 94);
-  x.fillStyle = "#0b1220"; x.font = F(900, 118); x.fillText(vac ? "Nico" : "Súper Héctor", 60, 288); x.font = F(900, 112);
-  if (vac) x.fillText("30 días", 60, 436); else { x.fillText("24 cajas", 60, 436); x.textAlign = "right"; x.fillText("$ 28.800", PW - 60, 436); }
+  x.fillStyle = "#0b1220"; ajustar(x, vac ? "Nico" : REMITOS[tipo][0], 900, 118, PW - 120); x.fillText(vac ? "Nico" : REMITOS[tipo][0], 60, 288); x.font = F(900, 112);
+  if (vac) x.fillText("30 días", 60, 436); else { x.fillText(REMITOS[tipo][1], 60, 436); x.textAlign = "right"; x.fillText(REMITOS[tipo][2], PW - 60, 436); }
   x.textAlign = "left"; x.fillStyle = "#c9c6b8"; x.fillRect(60, 520, PW - 120, 6); x.fillStyle = "#3b4759"; x.font = F(800, 84); x.fillText(vac ? "Autorizado:" : "Recibí conforme:", 60, 604);
   x.fillStyle = "#8d96a5"; x.fillRect(60, 1180, PW - 120, 7);
   garabato(x, PW / 2, F_Y, F_S, u);
@@ -33,14 +34,14 @@ const papelT = (tipo, u) => { const t = lienzo(PW, PH, (x) => papel(x, tipo, u))
 function firmar(tex, u) { u = Math.round(u * 60) / 60; if (tex.userData.u === u) return; tex.userData.u = u; papel(tex.userData.x, tex.userData.tipo, u); tex.needsUpdate = true; }
 // una hoja (origen en el centro, cara hacia +z): W de ancho
 function crearHoja(tex, W = 1) { const H = (W * PH) / PW, g = new THREE.Group(); const p = plano(W, H, tex, 0, 0, 0.0015 * W, true); p.receiveShadow = false; g.add(p); const b = cajaS(W, H, 0.002 * W, M.blanco, 0, 0, 0); b.receiveShadow = false; g.add(b); scene.add(g); return g; }
-const remT = papelT("rem", 1), vacT = papelT("vac", 0), fajoT = papelT("rem", 0);
+const remT = papelT("rem", 1), vacT = papelT("vac", 0), FAJO_T = ["remG", "remM", "rem"].map((k) => papelT(k, 0));
 // ================= LA MESA DE LOS CENITALES (x = 50): la tapa de las cajas de Héctor, vista de arriba. Arriba de la pantalla = -z =================
 const MX = 50, MESA = new THREE.Group(); MESA.position.x = MX; scene.add(MESA);
 const kraftTopT = lienzo(1024, 1024, (x, w, h) => { x.fillStyle = "#c9a46b"; x.fillRect(0, 0, w, h); x.fillStyle = "#bb945a"; for (let i = 0; i < 26; i++) x.fillRect(0, i * 40 + 12, w, 3); x.fillStyle = "#dcbf8c"; x.fillRect(w / 2 - 70, 0, 140, h); x.strokeStyle = "#7d5f33"; x.lineWidth = 12; x.strokeRect(0, 0, w, h); });
 { const m = new THREE.MeshStandardMaterial({ map: kraftTopT, roughness: 0.9 }); for (let i = -1; i <= 1; i++) for (let j = -2; j <= 2; j++) { const p = mesh(new THREE.PlaneGeometry(0.985, 0.985), m, i * 1.0, -0.004, j * 1.0); p.rotation.x = -Math.PI / 2; p.castShadow = false; MESA.add(p); } const f = mesh(new THREE.PlaneGeometry(6, 8), mat(0x6e5530, 0.9), 0, -0.02, 0); f.rotation.x = -Math.PI / 2; MESA.add(f); }
 const mesaCremaT = lienzo(64, 64, (x) => { x.fillStyle = "#e4e1d2"; x.fillRect(0, 0, 64, 64); });
 const TAPA_MESA = mesh(new THREE.PlaneGeometry(6, 8), new THREE.MeshStandardMaterial({ map: mesaCremaT, roughness: 0.9 }), MX, 0.0005, 0); TAPA_MESA.rotation.x = -Math.PI / 2; scene.add(TAPA_MESA);
-const H_REM = crearHoja(remT), H_VAC = crearHoja(vacT), FAJO = [0, 1, 2].map((i) => crearHoja(i ? papelT("rem", 0) : fajoT));
+const H_REM = crearHoja(remT), H_VAC = crearHoja(vacT), FAJO = FAJO_T.map((t) => crearHoja(t));
 // acostada en la mesa: x, z del centro, alto, giro (rad, + = a la derecha visto de arriba)
 function acostar(g, x, z, y, giro = 0) { g.visible = true; g.rotation.set(-Math.PI / 2, 0, -giro); g.position.set(MX + x, y, z); }
 const firmaZ = (F_Y - PH / 2) / PW;                   // la firma respecto del centro de la hoja (W = 1)

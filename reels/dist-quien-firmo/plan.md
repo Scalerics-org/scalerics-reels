@@ -1,10 +1,10 @@
-# dist-quien-firmo · plan · DISTRIBUIDORAS, dolor + solución (3D real), 51,4 s estimados
+# dist-quien-firmo · plan · DISTRIBUIDORAS, dolor + solución (3D real), 52,0 s
 
 **De qué trata.** Héctor dice que no le llegó. Rubén tiene el remito firmado, con un garabato que nadie reconoce: un pescado, un pulpo. Nico le hace firmar las vacaciones y sale el mismo pescado:
 firmó Rubén, a las 7, sin mirar. Las cajas nunca salieron: las están usando de mesa. Parte 2: la entrega se cierra en lo del cliente, con nombre, firma, foto y hora.
 
 - **Producto:** sistema de entregas a medida. Qué hace y qué no se promete: `fuentes.md`.
-- **Estructura:** parte 1 22,9 s + cartel 2,1 s + parte 2 23,4 s + cierre 3,0 s = 51,4 s. Parte 2 + cierre = 26,4 s (**51 %**).
+- **Estructura (real):** parte 1 23,0 s + cartel 2,2 s + parte 2 24,1 s + cierre 2,8 s = 52,0 s. Parte 2 + cierre = 26,9 s (**52 %**).
 - **Si la parte 1 se alarga:** 1) la 02 pierde ", Héctor"; 2) la 13 queda en "¿Quién firmó?"; 3) P4 baja a 2,0 s.
   **Si se alarga la parte 2:** 1) Q4 baja a 1,5 s; 2) sale la 17 "Una foto." y queda el flash. Tope: 52 s.
 - **No se tocan:** los dos pescados juntos (≥ 0,8 s quietos) y la pausa antes de "El pescado sos vos, jefe."; la carpeta ENTREGADOS; la pausa antes de "Donde la firmaste."; el rótulo de plata
@@ -18,7 +18,7 @@ firmó Rubén, a las 7, sin mirar. Las cajas nunca salieron: las están usando d
 | id | quién | voz | texto | dónde | tono |
 |---|---|---|---|---|---|
 | 01-hector | Héctor | Sadaltager | Rubén, eso no me llegó. | P1 y Q3 (mismo audio) | por teléfono, sincero, sin reclamo |
-| 02-ruben | Rubén | Algenib | Está firmado, Héctor. | P1 | seguro, cierra el tema |
+| 02-ruben | Rubén | Algenib | Está firmado. | P1 | seguro, cierra el tema |
 | 03-hector | Héctor | Sadaltager | ¿Por quién? | P1 | curiosidad sincera |
 | 04-nico | Nico | Fenrir | Es un pescado. | P2 | serio, como un perito |
 | 05-ruso | Ruso | Zubenelgenubi | Un pulpo. | P2 | grave, seguro, lo corrige |
@@ -29,7 +29,7 @@ firmó Rubén, a las 7, sin mirar. Las cajas nunca salieron: las están usando d
 | 10-ruso | Ruso | Zubenelgenubi | Firmame, jefe. | P4 y Q1 (mismo audio) | rutina de todos los días; fir-MA-me |
 | 11-ruben | Rubén | Algenib | ¿Y la mercadería? | P5 | bajito, se está dando cuenta |
 | 12-ruso | Ruso | Zubenelgenubi | Donde la firmaste. | P5 (remate) | obvio, tranquilo, sin burla |
-| 13-hector | Héctor | Sadaltager | ¿Y? ¿Quién firmó? | P6 | por teléfono, esperando, amable |
+| 13-hector | Héctor | Sadaltager | ¿Quién firmó? | P6 | por teléfono, esperando, amable |
 | 14-ruben | Rubén | Algenib | Un pescado. | P6 (remate) | rendido, grave |
 | 15-narrador | Narrador | Rasalgethi | Una firma con nombre más tarde. | cartel | caricaturesco |
 | 16-ruben | Rubén | Algenib | Firma el que recibe. | Q1 | firme, sin reto |
@@ -39,7 +39,7 @@ firmó Rubén, a las 7, sin mirar. Las cajas nunca salieron: las están usando d
 | 20-hector | Héctor | Sadaltager | Salí bien. | Q3 (remate) | mirándose, conforme |
 | 21-ruben | Rubén | Algenib | ¿Treinta días? | Q5 | leyendo despacio, levanta la voz en "días" |
 | 22-nico | Nico | Fenrir | ¿Ahora leés? | Q5 (remate) | sorpresa sincera; le-ÉS |
-| 23-ruben | Rubén | Algenib | Comentá FIRMA y te mando cómo funciona para tu distribuidora. | cierre | a cámara, cálido |
+| 23-ruben | Rubén | Algenib | Comentá FIRMA y te mando cómo funciona. | cierre | a cámara, cálido |
 
 Cierre de tono de siempre: "Uruguayo de Montevideo, acento rioplatense, voz de persona común, no de locutor. Natural.".
 Las que se repiten (01, 06, 07, 08, 10) se eligen por claras. La 01, 03 y 13 llevan filtro de teléfono; la 20 va limpia. "Dame." se usa tres veces: regenerarla hasta que quede perfecta.
@@ -50,19 +50,19 @@ derecha; el portón y el camión al fondo. Los tres de cintura para arriba, cabe
 
 | beat (s) | encuadre y acción | pantalla y capa plana |
 |---|---|---|
-| **P1** 0-4,8 | Encuadre madre. Rubén levanta el remito en la 02. En la 03, los tres bajan la vista a la hoja | "DISTRIBUIDORAS" ≥ 130 px hasta 1,5 s, sin tapar caras. Chip "Jueves, 9:10.". La burbuja de Héctor sale del celular |
-| **P2** 4,8-9,0 | Cenital del remito sobre las cajas: el pescado ≥ 65 % del ancho. En la 05 la hoja gira 90° a la derecha (0,3 s) y queda parada. Vuelta a Rubén en la 06 | "Súper Héctor", "24 cajas", "$ 28.800" y "Recibí conforme:" legibles |
-| **P3** 9,0-14,6 | Encuadre madre; Rubén firma sin mirar. Cenital: la birome termina el pescado (0,8 s), entra el remito al lado (0,8 s). Plano a dos en la 09: Nico mira la hoja, Rubén levanta la vista | "VACACIONES · Nico · 30 días" ≥ 60 px, sin rótulo que lo marque |
-| **P4** 14,6-17,0 | Recuerdo: general del mismo lugar, más frío. Rubén de costado, celular entre hombro y oreja. La firma en "Recibí conforme" y la carpeta que se cierra, con el fajo adentro | Chip "Martes, 7:00.". "ENTREGADOS" ≥ 90 px, 0,7 s |
-| **P5** 17,0-20,0 | Plano a dos, Rubén y el Ruso, cajas adelante. En la 12 la cámara baja al pallet; Rubén se corre y el cartón queda de frente | "SÚPER HÉCTOR" ≥ 110 px |
-| **P6** 20,0-22,9 | El celular en primer término; los tres atrás, mirándolo. Push-in a Rubén en la 14; atrás el Ruso ya empuja la zorra | Rótulo rojo apagado, "$ 172.800" ≥ 100 px; el segundo renglón entra a los 0,8 s |
-| **Cartel** 22,9-25,0 | - | "Una firma" / "con nombre" / "más tarde…" |
-| **Q1** 25,0-29,0 | El encuadre de P4 a todo color; el dedo de Rubén frena en el aire. Inserto del celular. La zorra se lleva el pallet | Chip "Martes, 7:00.". "Sin entregar" en ámbar |
-| **Q2** 29,0-34,0 | Vereda del súper: Lucía adelante, a la izquierda, junto al pallet; Héctor atrás, a la derecha, de espaldas. Celular a pantalla llena. Flash con Héctor girando | Chip "Martes, 10:52.". Nombre ≥ 80 px. "Entregado ✓ 10:52" |
-| **Q3** 34,0-42,2 | Encuadre madre con mesa en vez de pallet. Celular a pantalla llena: buscar 0,6 · ficha 0,5 · entrega 1,3. Zoom a la foto en la 19. Partida en la 20: Héctor arriba, Rubén abajo | "Recibió: Lucía" ≥ 100 px. La cara de Héctor en la foto ≥ 250 px después del zoom |
-| **Q4** 42,2-44,2 | Push-in al monitor | "6" tachado y "0" ≥ 200 px |
-| **Q5** 44,2-48,4 | Encuadre madre. Cenital de la birome que frena (0,5 s). Primer plano de Rubén leyendo; corte a Nico en la 22 y queda quieto 0,5 s | La misma hoja de P3, sin firmar. Burbuja "¿Ahora leés?" ≥ 90 px |
-| **Cierre** 48,4-51,4 | Rubén a cámara, manos vacías; push-in suave | Tarjeta del guion |
+| **P1** 0,0-3,2 | Encuadre madre. Rubén levanta el remito en la 02. En la 03, los tres bajan la vista a la hoja | "DISTRIBUIDORAS" ≥ 130 px hasta 1,5 s, sin tapar caras. Chip "Jueves, 9:10.". La burbuja de Héctor sale del celular |
+| **P2** 3,2-6,9 | Cenital del remito sobre las cajas: el pescado ≥ 65 % del ancho. En la 05 la hoja gira 90° a la derecha (0,3 s) y queda parada. Vuelta a Rubén en la 06 | "Súper Héctor", "24 cajas", "$ 28.800" y "Recibí conforme:" legibles |
+| **P3** 6,9-13,1 | Encuadre madre; Rubén firma sin mirar. Cenital: la birome termina el pescado (0,8 s), entra el remito al lado (0,8 s). Plano a dos en la 09: Nico mira la hoja, Rubén levanta la vista | "VACACIONES · Nico · 30 días" ≥ 60 px, sin rótulo que lo marque |
+| **P4** 13,1-16,8 | Recuerdo: general del mismo lugar, más frío. Rubén de costado, celular entre hombro y oreja. La firma en "Recibí conforme" y la carpeta que se cierra, con el fajo adentro | Chip "Martes, 7:00.". "ENTREGADOS" ≥ 90 px, 0,7 s |
+| **P5** 16,8-20,6 | Plano a dos, Rubén y el Ruso, cajas adelante. En la 12 la cámara baja al pallet; Rubén se corre y el cartón queda de frente | "SÚPER HÉCTOR" ≥ 110 px |
+| **P6** 20,6-23,0 | El celular en primer término; los tres atrás, mirándolo. Push-in a Rubén en la 14; atrás el Ruso ya empuja la zorra | Un solo rótulo desde el corte: "6 remitos así, sin cobrar:" y "$ 172.800" ≥ 150 px |
+| **Cartel** 23,0-25,1 | - | "Una firma" / "con nombre" / "más tarde…" |
+| **Q1** 25,1-29,2 | El encuadre de P4 a todo color; el dedo de Rubén frena en el aire. Inserto del celular. La zorra se lleva el pallet | Chip "Martes, 7:00.". "Sin entregar" en ámbar |
+| **Q2** 29,2-33,2 | Vereda del súper: Lucía adelante, a la izquierda, junto al pallet; Héctor atrás, a la derecha, de espaldas. Celular a pantalla llena. Flash con Héctor girando | Chip "Martes, 10:52.". Nombre ≥ 80 px. "Entregado ✓ 10:52" |
+| **Q3** 33,2-42,4 | Encuadre madre con mesa en vez de pallet. Celular a pantalla llena: buscar 0,6 · ficha 0,5 · entrega 1,3. Zoom a la foto en la 19. Partida en la 20: Héctor arriba, Rubén abajo | "Recibió: Lucía" ≥ 100 px. La cara de Héctor en la foto ≥ 250 px después del zoom |
+| **Q4** 42,4-43,8 | Push-in al monitor | "6" tachado y "0" ≥ 200 px |
+| **Q5** 43,8-49,2 | Encuadre madre. Cenital de la birome que frena (0,5 s). Primer plano de Rubén leyendo; corte a Nico en la 22 y queda quieto 0,5 s | La misma hoja de P3, sin firmar. Burbuja "¿Ahora leés?" ≥ 90 px |
+| **Cierre** 49,2-52,0 | Rubén a cámara, manos vacías; push-in suave | Tarjeta del guion |
 
 **Prueba sin sonido:** remito → pescado, girado es pulpo → Rubén firma otra hoja: el mismo pescado → el martes firmó el fajo, ENTREGADOS → las cajas dicen SÚPER HÉCTOR → $ 172.800 → "Sin entregar"
 hasta que firma Lucía → la foto con Héctor atrás → 6 a 0 → la birome que frena.

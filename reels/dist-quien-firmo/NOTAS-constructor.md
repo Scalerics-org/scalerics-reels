@@ -17,6 +17,8 @@ bash partes/portada.sh        # fondo limpio + portada (pide el mp4 final)
 FPS=15 bash paso10.sh ; bash wip.sh "<paso>"
 ```
 
+> **Mandan los tiempos y decisiones de "Corrección r1" (al final).**
+
 ## Voces (elegidas por STT, duración y espectro; nadie las escuchó). STT: 126 s, 64 tomas, una vez cada una
 h1, r6, n7, r8 y u10 vuelven en la parte 2 (r8, además, en P4): es el mismo archivo.
 - **Recortes para entrar en 52 s:** la 02 sin ", Héctor" (02-b) · la 13 queda en "¿Quién firmó?" · la 23 es toma nueva con la frase corta "Comentá FIRMA y te mando cómo funciona." (23-f; "para tu distribuidora" va en la tarjeta).
@@ -50,3 +52,20 @@ Voz-resto mínimo 6,3 LU (mediana ~22); sin voz, máximo -31,5. Mp4: -14,0 LUFS,
 - Armado: el remito y las vacaciones tapaban la boca de Rubén, rótulos de plata sobre la cara, perfiles de espaldas, monitor cortado, "Entregado 10:52" fuera de su botón.
 - Pasada 1 (cada 0,5 s desde 0): "DISTRIBUIDORAS" cortado, cola del globo de teléfono, cartón cortado en P6r, celular de Q3r tapado por la mesa, "24 cajas" pegado al precio, puños en el aire.
 - Pasada 2 (un cuadro antes y después de cada corte, y el mp4 a 3 por segundo): el remito cortado al girar, "ENTREGADOS" tapado por el brazo, púas de los chalecos, el globo de "Donde la firmaste." sobre las caras al bajar la cámara, la foto de Q3f cortada.
+
+# Corrección r1 (las tres revisiones + decisiones del coordinador). Mandan estos tiempos
+**52,0 s** · parte 1 0-22,99 · cartel 22,99-25,14 · parte 2 25,14-49,23 · cierre 2,77 · **parte 2 + cierre 26,9 s = 52 %**. Voces sin tocar (ni tempo ni STT).
+P4b 14,38 · P4c 16,42 · P5 16,84 ("Donde…" 18,46, cartón 19,71) · P6 20,55 (plata hasta 22,99: 2,4 s) · P6r 21,50 · Q1 25,14 · Q1i 27,45 · Q1z 28,61 · Q2 29,23 · Q2c 29,91 · Q2f 31,45 (flash 31,93) · Q2e 32,15 · Q3 33,23 · Q3i 34,35 (entrega 35,33) ·
+Q3r 36,53 · Q3f 38,87 · Q3h 40,59 · Q4 42,35 · Q5 43,77 · Q5i 45,59 · Q5r 46,23 · Q5n 47,67 · C 49,23.
+- **Firma de Lucía:** un solo trazo (`OLA`), a escala pareja, en los cuatro planos.
+- **Fajo del martes:** Rotisería Graciela, Cafetería Marta y Súper Héctor (`REMITOS`, en 04). El cenital va frío (luces `mesaF` + `TINTE`) y con el chip "Martes, 7:00.". ENTREGADOS, 0,2 s más.
+- **P3n:** Nico tiene en alto la hoja firmada, al lado del remito de Rubén.
+- **P6:** un solo rótulo desde el corte y sin el cartón; "$ 28.800" queda en el remito y en el monitor. `fuentes.md`: los $ 172.800 son seis entregas distintas.
+- **Burbujas sobre insertos:** franja con el nombre (Nico, El Ruso, Rubén). "¿Quién firma así?" ya se ve sobre el celular.
+- **Q4:** chip "Fin de mes.". · **Q3:** el celular no se levanta de la mesa: corte directo al inserto. · **Héctor (Q3h):** lo toma por el borde de abajo; "Entrega del martes" arriba de la foto.
+- **Bajas de arte y guion:** mate más abajo y con la mano a la vista, cejas y pupila de Nico, cámara del cartón más abierta, visor con borde y sin pisar el cartel, giro de Héctor en 0,42 s y hablando por teléfono, mesa a la vista en Q1z, camión con otros pallets,
+  celular del Ruso con la mano, "Sin saber quién recibió" más chico, remito más bajo en P1, "FIRMA" centrada.
+- **Sonido:** cartel con los tiempos del espectro (con 0,79, más 1,44), sin birome en Q5i, obturador en el flash y con la cama abajo, stinger +5 dB y 0,2 s más antes del cartel, firma de P3 continua y más alta, golpes sin la cabeza muda, roce en lugar de birome en el vidrio,
+  "Salí bien." solo con el aviso al principio, 0,06 s más de cola.
+- **No hecho:** la cola del final llega a 0,18 s y no a 0,3 (tope de 52 s) · tempo de "¿me firmás las vacaciones?" igual (no hay 0,2 s libres) · B7 de guion ("Recibí conforme" con apoyo débil): es un renglón dibujado.
+- **Pasada propia:** cada 0,5 s desde 0,25 y un cuadro antes y después de cada corte, sobre snapshots; después, el mp4 a 30 fps.
