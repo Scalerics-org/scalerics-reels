@@ -225,7 +225,7 @@ for (const [id, ini0, fin0, txt, cls] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 90px; right: 90px; top: 970px; padding: 12px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 90px; right: 90px; top: 945px; padding: 12px 10px 20px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 132px/1.12 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 30px; margin-top: 4px; }
@@ -322,7 +322,7 @@ whoosh(T.q2t - 0.04, -48); voz("g2", T.g2b, 0); whoosh(T.q2s - 0.04, -49); voz("
 whoosh(T.q2b - 0.04, -48); s("sfx/bsb-teclas.wav", T.busca, 0, { techo: -45, dur: 0.42, fin: 0.05 }); pop(T.salen, -44); pop(T.salen + 0.1, -44); toque(T.toca, -41); ding(T.abre + 0.02, -41.5); voz("g17", T.g17, 0);
 whoosh(T.q2d - 0.04, -50); s("sfx/k-metal-liviano-2.wav", T.q2d, 0, { techo: -44 }); voz("s5", T.s5b, 0);
 whoosh(T.q3 - 0.04, -48); toque(T.listo - 0.03, -43); ding(T.listo + 0.02, -44);
-whoosh(T.q3l - 0.04, -50); s("sfx/k-cloth_1.wav", fin("g19") + 0.02, 0, { techo: -44 }); s("sfx/paso-1.wav", fin("g19") + 0.14, 0, { techo: -45 }); s("sfx/paso-3.wav", fin("g19") + 0.36, 0, { techo: -45 }); voz("s18", T.s18, 0); pop(T.rotQ3 + 0.02, -43); voz("g19", T.g19, 0); pop(T.rotQ3b + 0.02, -44); voz("s20", T.s20, 0);
+whoosh(T.q3l - 0.04, -50); s("sfx/k-cloth_1.wav", fin("g19") + 0.02, 0, { techo: -44 }); s("sfx/paso-1.wav", fin("g19") + 0.14, 0, { techo: -45 }); s("sfx/paso-3.wav", fin("g19") + 0.36, 0, { techo: -45 }); voz("s18", T.s18, 0); pop(T.rotQ3 + 0.02, -43); voz("g19", T.g19, 0); s("sfx/fs-rodillo-1.wav", T.g19 - 0.02, 0, { techo: -44, dur: 0.16, fin: 0.06 }); pop(T.rotQ3b + 0.02, -44); voz("s20", T.s20, 0);
 whoosh(T.q4 - 0.04, -46); voz("c9", T.c9b, 0); s("sfx/bsb-foto.wav", T.q4f - 0.02, 0, { techo: -38 }); voz("c21", T.c21, 0); whoosh(T.q4g - 0.04, -49); voz("g22", T.g22, 0);
 whoosh(T.q4d - 0.04, -50); voz("c23", T.c23, 0); voz("g24", T.g24, 0);
 whoosh(T.q4i - 0.04, -48); s("sfx/bsb-teclas.wav", T.escribe, 0, { techo: -44, dur: 0.44, fin: 0.05 }); toque(T.guarda2 - 0.03, -39); ding(T.guarda2 + 0.02, -42);

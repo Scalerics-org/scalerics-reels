@@ -51,7 +51,7 @@ function renderAt(tIn) {
   }
   // ---- el tarro de Susana ----
   if (pa === "P1" || pa === "Q2") colgar(pa === "P1" ? TAR.sin : TAR.con, MG.asaS, susana, 0);
-  if (pa === "Q1") { apoyar(TAR.nuevo, TN, 0.12); TAR.nuevo.userData.etiq.visible = false; }
+  if (pa === "Q1") { apoyar(TAR.nuevo, TN, 0.12); TAR.nuevo.userData.etiq.visible = false; ponerMano(MG.tapa, gustavo, 1, V3(-0.85, -0.12, 0.5), V3(0, -1, 0)); }
   if (pa === "Q1e") { apoyar(TAR.nuevo, V3(-0.12, MOS.h, 0), 0.0); const u = sg(t, T.pega - 0.2, T.pega), e = TAR.nuevo.userData.etiq; e.position.set(0, 0.29 * 0.47 + 0.05 * (1 - u), 0.22 * (1 - eo(u))); e.scale.setScalar(1 + 0.25 * (1 - eo(u))); e.visible = t > T.pega - 0.2; if (t >= T.pega) { const k = 1 + 0.05 * Math.sin(Math.PI * sg(t, T.pega, T.pega + 0.16)); e.scale.setScalar(k); } } else { const e = TAR.nuevo.userData.etiq; e.position.set(0, 0.29 * 0.47, 0); e.scale.setScalar(1); }
   if (pa === "Q2d") apoyar(TAR.con, V3(0.03, MOS.h, 0.06), 0.3);
   if (pa === "C") { apoyar(TAR.apoyo, V3(-0.215, MOS.h, -0.1), 0); apoyar(TAR.grac, V3(-0.215, MOS.h + 0.285, -0.1), 0.12); }
@@ -105,7 +105,7 @@ function renderAt(tIn) {
     if (pa === "Q3l") { if (t < T.rotQ3b) rot("q3a", 0, 400); else rot("q3b", T.rotQ3b, 420); bajo("s18", susana, T.s18, T.g19 - 0.04); bajo("g19", gustavo, T.g19, T.s20 - 0.3); bajo("s20", susana, T.s20, 99, 1450); }
     if (pa === "Q4") habla("c9", graciela, T.c9b, { minY: 420 });
     if (pa === "Q4f") voff("c21", T.c21, 1530);
-    if (pa === "Q4g") { if (t < T.g22 - 0.04) ponerGlobo(GL.c21, 400, 345, 1, [-250, 640], 1); habla("g22", gustavo, T.g22); }
+    if (pa === "Q4g") { if (t < T.g22 - 0.04) ponerGlobo(GL.c21, 400, 345, 1, [70, 640], 1); habla("g22", gustavo, T.g22); }
     if (pa === "Q4d") { habla("c23", graciela, T.c23, { hasta: T.g24 - 0.3 }); habla("g24", gustavo, T.g24); }
   }
   renderer.render(scene, camera);

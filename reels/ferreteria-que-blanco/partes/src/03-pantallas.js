@@ -43,7 +43,7 @@ function ficha(x, amb) { txt(x, amb, 44, 332, 900, 220, "#0b1220", 870); muestra
 // Q3i: repetir (con el tarro de 1 litro dibujado)
 function dibujarRepetir(on) {
   if (yaDib(tabT, `r|${on}`)) return; const { x } = tabT.userData; base(x, "Susana · Living"); txt(x, "Repetir", 48, 312, 900, 176); txt(x, "fórmula", 48, 482, 900, 176); x.fillStyle = "#ffffff"; rr(x, 34, 606, 892, 446, 44);
-  { const X = 82, Y = 664, W = 330, H = 336; x.fillStyle = "#8b97a6"; rr(x, X, Y, W, H, 26); x.fillStyle = "#c3cbd6"; rr(x, X - 12, Y - 8, W + 24, 34, 17); rr(x, X - 12, Y + H - 22, W + 24, 30, 15); x.fillStyle = "#0b1220"; rr(x, X + 26, Y + 62, W - 52, 212, 26); x.fillStyle = "#5ce611"; rr(x, X + 34, Y + 70, W - 68, 196, 20); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 62); x.fillText("SUSANA", X + W / 2, Y + 126); x.fillText("LIVING", X + W / 2, Y + 212); }
+  { const X = 82, Y = 664, W = 330, H = 336; x.fillStyle = "#8b97a6"; rr(x, X, Y, W, H, 26); x.fillStyle = "#c3cbd6"; rr(x, X - 12, Y - 8, W + 24, 34, 17); rr(x, X - 12, Y + H - 22, W + 24, 30, 15); x.fillStyle = "#0b1220"; rr(x, X + 26, Y + 62, W - 52, 212, 26); x.fillStyle = "#5ce611"; rr(x, X + 34, Y + 70, W - 68, 196, 20); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.font = F(900, 55); x.fillText("SUSANA", X + W / 2, Y + 126); x.fillText("LIVING", X + W / 2, Y + 212); }
   txt(x, "Blanco tiza", 466, 706, 900, 84, "#0b1220", 430); txt(x, "1 litro", 466, 824, 900, 124); txt(x, "$ 650", 466, 960, 900, 136, "#0b1220", 420); boton(x, 1088, on ? "Listo" : "Repetir", on); tabT.needsUpdate = true;
 }
 // Q4i: la ficha NUEVA de Graciela, copiada de la de Susana (que no se toca). q = lo escrito, 0..1

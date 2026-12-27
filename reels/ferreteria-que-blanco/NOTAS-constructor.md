@@ -70,3 +70,11 @@ Q1 25,77 · Q1t 26,90 · Q1e 29,05 · Q2 29,79 · Q2t 31,06 · Q2s 31,88 · Q2b 
 - **Pasada propia** (cada 0,5 s desde 0,25): la muestra se probó como tapa, pincelada y tarrito; el puño de Graciela parecía una pulsera; la tapeta vieja del chaleco colgaba hecha tiras.
 - **Cortes cuadro a cuadro** (mp4 a 30 fps, `python3 cortes-mp4.py`): la burbuja "Blanco tiza." asomaba 2 cuadros en Q2d (35,33): sacada, y render de nuevo.
 - **Render r2 (30 fps):** 52,0 s, 1560 cuadros, -14,0 LUFS, pico -3,0 dBTP, lineal; sin voz, máximo -31,3. check: 0 errores. Es posterior al último cambio.
+
+# Ronda 2 → final (mismas voces, tiempos y textos)
+- **Arte:** N1/B-e Gustavo más a la derecha, el mango casi vertical (`DIR_ROD`), la cara hacia cámara; baja el rodillo cuando Susana cruza (39,43-39,73) · N2 tarro más a la izquierda, mano con la palma en la tapa (`MG.tapa`), sin puntitas · N3 cola triangular hacia abajo a la izquierda ·
+  B-a solapas de Susana en una sola pieza hasta el cuello · B-b cejas más altas · B-c Susana más hacia cámara · B-d chaleco ceñido abajo · B-f, B-g, B-h hechas.
+- **Sonido:** rodillo a -44 al apoyar en "Ahí." · la "P" de "Pistacho." 8 dB más baja (`partes/plosiva.py`). · **guion.txt:** orden del rótulo de Q3.
+- **Sin hacer:** aire al final y guion 1 y 2 (moverían tiempos o textos aprobados) · guion 3 (oír "Le cambio el nombre.") · guion 5 (`ideas.md`, del coordinador).
+- **B-f a medias:** la nuca de Gustavo todavía roza el borde derecho en 2,8-3,05.
+- **Render final (30 fps):** 1560 cuadros, -14,0 LUFS, pico -3,2 dBTP; sin voz, máximo -31,3; check 0 errores; posterior al último cambio. Mirado: Q1 y Q3l cuadro a cuadro; Q4g y P1t-P1s uno de cada 2; P2 (litros 1 y 2) y cierre uno de cada 3.

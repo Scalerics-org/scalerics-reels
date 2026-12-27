@@ -57,3 +57,5 @@ for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i $f -af "volume=$(echo "-15 - ($M)" | bc)dB,alimiter=limit=0.89:level=false" -ar 48000 -ac 1 assets/voice/x.tmp.wav && mv assets/voice/x.tmp.wav $f
 done
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
+
+python3 partes/plosiva.py assets/voice/g11.wav   # (r2) la "P" de "Pistacho."

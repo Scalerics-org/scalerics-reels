@@ -48,12 +48,13 @@ GUSTAVO: Blanco tiza.
 [Susana, corrigiéndolo con cariño · el mismo audio de P1]
 SUSANA: Blanco pared.
 [36,7-41,0 · Q3 · inserto (1,2 s): la tablet, llenando el cuadro: "Repetir fórmula", el tarro de 1 litro con su etiqueta "SUSANA · LIVING", "$ 650" → "Listo ✓" · corte al living, el MISMO encuadre de P2, la pared pareja, el rodillo todavía en la mano de Gustavo]
+[rótulo verde "La misma fórmula" / "y el paño entero": entra ya sobre la tablet y sigue en el living]
 SUSANA: ¿Dónde era?
 [Gustavo se arrima y apoya el rodillo justo donde estaba el primer parche]
 GUSTAVO: Ahí.
+[al rótulo se le suma "Litros que no eran: 5 → 0"]
 [pausa de 0,4 s · Susana acerca la cara a la pared]
 SUSANA: ¿Dónde?
-[rótulo verde "La misma fórmula" / "y el paño entero" / "Litros que no eran: 5 → 0"]
 [41,0-49,0 · Q4 · remate final · chip "A la semana siguiente." · el MISMO encuadre de P3 · el mismo audio]
 GRACIELA: Quiero la pared de Susana.
 [en la foto, Susana posa igual de orgullosa delante de una pared lisa]
