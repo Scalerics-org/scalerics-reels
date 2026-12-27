@@ -215,8 +215,8 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
       const nU = 8, nA = qa(".linea.a .l").length, nAB = qa(".linea.a .l, .linea.b .l").length;
       letras.forEach((l, i) => {
         // "Una firma" / "con nombre" entran con el narrador, "más tarde…" cuando dice "más"
-        const t0 = i < nU ? i * 0.028 : i < nA ? ${CON} + (i - nU) * 0.028 : ${MAS} + (i - nAB) * 0.03;
-        tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: 0.32, ease: "back.out(2.6)", immediateRender: true }, t0);
+        const t0 = i < nU ? i * 0.028 : i < nA ? ${CON} + (i - nU) * 0.028 : ${r2(MAS - 0.05)} + (i - nAB) * 0.006;
+        tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: i < nA ? 0.32 : 0.12, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; k < 7; k++) {
           const s = k % 2 ? 1 : -1;
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
@@ -286,7 +286,7 @@ const birome = (t, d, desde = 0.4, techo = -38, vel = 1, extra = 0) => s("sfx/bi
 const hoja = (t, techo = -40, d = 0.4) => s("sfx/papel.wav", t, 0, { techo, dur: d, fin: 0.12 });
 const golpe = (t, techo = -38) => s("sfx/k-book_place_1.wav", t, 12, { techo, pico: -8, extra: 2, desde: 0.045 });
 // ---- parte 1 ----
-calle(0, T.juntos, -50); lleno(0, T.juntos, 0, -40, { duck: [[T.p3i - 0.1, T.juntos + 1, 0.55, 0.15]] });
+calle(0, T.juntos, -50); lleno(0, T.juntos, 0, -40, { duck: [[T.p3i - 0.1, T.juntos + 1, 0.68, 0.15]] });
 voz("h1", T.h1, 0.5); s("sfx/k-cloth_1.wav", T.r2 - 0.2, 0, { techo: -44, dur: 0.3, fin: 0.1 }); hoja(T.r2 - 0.2, -42, 0.3); voz("r2", T.r2, 0.5); voz("h3", T.h3, 0.5);
 corte(T.p2, -45); hoja(T.p2 + 0.02, -40, 0.3); voz("n4", T.n4, 0.5); hoja(T.gira - 0.02, -38, 0.42); voz("u5", T.u5, 0.5); corte(T.p2r); voz("r6", T.r6, 0.5);
 corte(T.p3); hoja(T.p3 + 0.1, -42, 0.3); voz("n7", T.n7, 0.5); voz("r8", T.r8, 0.5);
@@ -306,11 +306,11 @@ s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -43 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.06 + LEN.nar + 0.45)]);
 s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -40, sinDuck: true });
 for (const d of [0.1, CON + 0.02, MAS + 0.02]) pop(P1 + d + 0.02, -44);
-s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
+s("sfx/whoosh.mp3", P2 - 0.16, 0, { techo: -42 });
 // ---- parte 2 ----
 lleno(P2 + 0.1, T.q3h - 0.02, 0.8, -43, { fi: 0.3, duck: [[T.flash - 0.3, T.flash + 0.35, 0.8, 0.12]] }); s("sfx/k-motor-bajo.wav", P2, 0, { loop: true, dur: r2(T.q2 - P2), fi: 0.2, fin: 0.15, techo: -48, lp: 1500 });
 voz("u10", T.u10b, 0.5); voz("r16", T.r16, 0.5); corte(T.q1i); pop(T.q1i + 0.08, -40); corte(T.q1z); s("sfx/bsb-rueditas.wav", T.q1z, 0, { desde: 1.0, dur: r2(T.q2 - T.q1z), fi: 0.05, fin: 0.1, techo: -38 });
-corte(T.q2, -45); calle(T.q2, T.flash - 0.12, -48); corte(T.q2c); for (let i = 0; i < 6; i++) toque(r2(T.nom + i * 0.085), -42); for (const d of [0, 0.3]) s("sfx/k-cloth_1.wav", T.fir + d, 6, { techo: -44, dur: 0.3, fin: 0.08 }); corte(T.q2f); voz("u17", T.u17, 0.5); s("sfx/bsb-foto.wav", T.flash - 0.18, 6, { techo: -38, extra: 5 }); ding(T.ok + 0.04, -37);
+corte(T.q2, -45); calle(T.q2, T.flash - 0.12, -48); corte(T.q2c); for (let i = 0; i < 6; i++) toque(r2(T.nom + i * 0.085), -42); for (const d of [0, 0.3]) s("sfx/k-cloth_1.wav", T.fir + d, 10, { techo: -40, dur: 0.3, fin: 0.08 }); corte(T.q2f); voz("u17", T.u17, 0.5); s("sfx/bsb-foto.wav", T.flash - 0.18, 6, { techo: -38, extra: 5 }); ding(T.ok + 0.04, -37);
 corte(T.q3, -48); calle(T.q3, T.q3h, -51); voz("h1", T.h1b, 0.5); corte(T.q3i); for (let i = 0; i < 4; i++) toque(r2(T.bus + i * 0.075), -42); toque(T.ficha - 0.1, -38); whoosh(T.ficha, -46); toque(T.entr - 0.1, -38); pop(T.entr + 0.06, -40); corte(T.q3r); voz("r6", T.r6b, 0.5); voz("n18", T.n18, 0.5);
 corte(T.q3f); voz("r19", T.r19, 0.5); whoosh(T.zoom + 0.1, -43); corte(T.q3h); s("sfx/notification.mp3", T.q3h - 0.02, 0, { techo: -39, dur: 0.24, fin: 0.12 }); aire(T.q3h, T.q4, -64); voz("h20", T.h20, 0.5);
 // Q4 y Q5
@@ -408,7 +408,7 @@ const capa = (c) => (LIMPIO ? [] : ESC.filter((e) => e[3] === c));
 const host = ([id, a, d], i, z) => `      <div id="el-${id}" class="scene" style="z-index:${z}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${a}" data-duration="${d}" data-track-index="${2 + i}" data-track-kind="graphics"></div>`;
 const abajo = ESC.filter((e) => e[3] === "abajo").map((e, i) => host(e, 20 + i, 1)).join("\n"); // el cartel va siempre
 const arriba = capa("arriba").map((e, i) => host(e, i, 3)).join("\n");
-const ROT = r2(P1), IRIS = r2(P2 - 0.3);
+const ROT = r2(P1), IRIS = r2(P2 - 0.17);
 const IRIS_C = "540px 900px";   // el iris abre sobre los dos
 fs.writeFileSync("index.html", `<!doctype html>
 <html lang="es">
@@ -452,8 +452,8 @@ ${arriba}
       // corte seco al cartel; la parte 2 entra por un iris
       tl.set("#capa3d", { opacity: 0 }, ${ROT});
       tl.set("#capa3d", { scale: 1, rotation: 0, opacity: 1, clipPath: "circle(0px at ${IRIS_C})" }, ${r2(ROT + 0.27)});
-      tl.fromTo("#capa3d", { clipPath: "circle(90px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.28, ease: "power1.in", immediateRender: false }, ${IRIS});
-      tl.set("#capa3d", { clipPath: "none" }, ${r2(P2 - 0.02)});
+      tl.fromTo("#capa3d", { clipPath: "circle(90px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.16, ease: "power1.in", immediateRender: false }, ${IRIS});
+      tl.set("#capa3d", { clipPath: "none" }, ${r2(P2)});
       window.__timelines["main"] = tl;
     </script>
   </body>

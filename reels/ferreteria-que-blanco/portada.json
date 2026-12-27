@@ -1,0 +1,16 @@
+{
+ "t": 13.870,
+ "chica": "Cinco litros después.",
+ "grande": "¿Qué blanco?",
+ "sello": "FERRETERÍAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "interlineado": 1.05,
+ "separacion": 12,
+ "nota": "LIMPIO=1 VER=cam:40,1.95,6.5,40,1.07,-0.75,41 SINAUDIO=1 node gen.mjs && ./snap.sh 13.870 portada; después SINAUDIO=1 node gen.mjs"
+}

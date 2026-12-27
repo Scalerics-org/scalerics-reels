@@ -70,3 +70,11 @@ Q3r 36,53 · Q3f 38,87 · Q3h 40,59 · Q4 42,35 · Q5 43,77 · Q5i 45,59 · Q5r 
 - **No hecho:** la cola del final llega a 0,18 s y no a 0,3 (tope de 52 s) · tempo de "¿me firmás las vacaciones?" igual (no hay 0,2 s libres) · B7 de guion ("Recibí conforme" con apoyo débil): es un renglón dibujado.
 - **Pasada propia:** cada 0,5 s desde 0,25 y un cuadro antes y después de cada corte, sobre snapshots; después, el mp4 a 30 fps.
 - **Render final (30 fps):** 6 min 3 s, 1560 cuadros, 52,0 s, -14,0 LUFS, pico -3,1 dBTP, lineal; voz-resto mínimo 6,3 LU; sin voz, máximo -31,4. check: 0 errores. Posterior al último cambio. Mirado con `python3 cortes-mp4.py` (8 cuadros seguidos en cada corte y cambio): sin destellos, texto fantasma ni cuadros vacíos.
+
+# Retoque r2 (mismas voces, textos, duración y planos)
+- **Mate (P5):** la mano llega, lo toma y lo sube por la izquierda, siempre arriba de las cajas (`mateU`, `agarra`). El cartón, un 4 % más angosto y a la izquierda: ya no toca el celular.
+- **Cartel:** "más tarde…" entra de una (completo en ~24,58) y el iris abre en 24,97.
+- "Una foto." del ancho de la cabecera · mate de Q3 en el mismo lugar que en P1 (la bombilla lejos de Nico) · celulares de Q3h más arriba (Rubén) y 20 % más grande (Héctor) · cejas de Nico más claras en Q5n y sin el brillo del ojo lejano · acercamiento leve en "Reparto de hoy" ·
+  cama más baja bajo la firma de P3, roce del dedo más alto · guion.txt: chip "Jueves" después del rubro y "Entrega del martes" sin tilde.
+- **No hecho:** "Dame." de P4, chip en Q5, cola final (sin margen de duración); foto ampliada quieta 0,9 s.
+- **Render final (30 fps):** 1560 cuadros, 52,0 s, -14,0 LUFS, pico -3,1 dBTP, lineal; voz-resto mínimo 6,3 LU; sin voz, máximo -31,4. check: 0 errores. Posterior al último cambio; los planos tocados, mirados cuadro a cuadro en el mp4. Queda un cuadro (31,17) en que asoman la "S" y el "2" de la cabecera mientras crece "Una foto.".

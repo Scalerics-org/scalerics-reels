@@ -2,8 +2,8 @@
 const GL = {};
 const G2 = (k, lineas, px, vacias) => { const [a, g] = globo2(lineas, px, vacias); GL[k] = g; GL[k + "a"] = a; };
 // la burbuja del teléfono: con una franja navy arriba que dice quién habla (nadie en cuadro es Héctor)
-function globoTel(lineas, px, quien = "Súper Héctor", K = 84) {
-  const med = document.createElement("canvas").getContext("2d"); med.font = F(800, px); const an = Math.max(...lineas.map((l) => med.measureText(l.replace(/[[\]{}]/g, "")).width + (l.includes("[") ? px * 0.5 : 0))), W = Math.round(Math.max(an + px * 1.2, quien === "Súper Héctor" ? 560 : 420)), H = Math.round(lineas.length * px * 1.22 + px * 0.6 + K);
+function globoTel(lineas, px, quien = "Súper Héctor", K = 84, minW = 0) {
+  const med = document.createElement("canvas").getContext("2d"); med.font = F(800, px); const an = Math.max(...lineas.map((l) => med.measureText(l.replace(/[[\]{}]/g, "")).width + (l.includes("[") ? px * 0.5 : 0))), W = Math.round(Math.max(minW, an + px * 1.2, quien === "Súper Héctor" ? 560 : 420)), H = Math.round(lineas.length * px * 1.22 + px * 0.6 + K);
   return crearTarjeta(W, H, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, K); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(56, K / 2, 17, 0, 7); x.fill(); x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(800, 52); x.fillText(quien, 92, K / 2 + 3); lineas.forEach((l, i) => textoSel(x, l, w / 2, K + (h - K) / 2 + (i - (lineas.length - 1) / 2) * px * 1.22, px)); });
 }
 GL.h1 = globoTel(["Rubén, eso", "[no me llegó.]"], 88);
@@ -23,7 +23,7 @@ GL.u12 = crearGlobo(["Donde", "[la firmaste.]"], 96);
 GL.h13 = globoTel(["[¿Quién firmó?]"], 96);
 GL.r14 = crearGlobo(["Un [pescado.]"], 108);
 GL.r16 = crearGlobo(["Firma", "[el que recibe.]"], 88);
-GL.u17 = globoTel(["Una [foto.]"], 100, "El Ruso", 70);
+GL.u17 = globoTel(["Una [foto.]"], 100, "El Ruso", 70, 880);
 G2("n18", ["[Lucía.]", "Dice abajo."], 96, [1]);
 GL.r19 = globoTel(["Y el de atrás [sos vos.]"], 68, "Rubén", 70);
 GL.r6t = globoTel(["¿Quién [firma así?]"], 80, "Rubén", 70);
