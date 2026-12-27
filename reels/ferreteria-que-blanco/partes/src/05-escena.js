@@ -11,7 +11,7 @@ const gustavo = mkP({ nombre: "Gustavo", piel: PIEL.media, pelo: 0x3a3330, peina
   nucaSuave: true, torsoSuave: true, pantalon: 0x3a3f4a, zapatos: 0x3b2a20, panza: 1.08, nariz: 0.062, mejillas: 0xd08a72, alto: 1.03 });
 // Susana (la de ferreteria-gremio)
 const susana = mkP({ nombre: "Susana", piel: PIEL.clara, pelo: 0xd2cfc8, peinado: "texturado", texturaAlto: 1.1, cejasColor: 0x9a948a, cejaFina: true,
-  pestanas: 0x2a2424, cuelloFino: true, camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.05,
+  pestanas: 0x2a2424, cuelloFino: true, torsoSuave: true, camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.05,
   campera: { color: 0x365f28, cuello: 0x2b4d20, cierre: 0x2b4d20, abierta: true },
   pantalon: MARCA.navy2, zapatos: 0x3b2a20, panza: 1.04, nariz: 0.05, mejillas: 0xe8968a, labios: 0xa8555a, aros: MARCA.navy2, alto: 0.95 });
 {
@@ -26,23 +26,25 @@ const susana = mkP({ nombre: "Susana", piel: PIEL.clara, pelo: 0xd2cfc8, peinado
 const graciela = mkP({ ...ELENCO.clienta, sinPatillas: true });
 const TODOS = [gustavo, susana, graciela];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
-for (const s of [-1, 1]) { const pts = [[0.485, 0.17], [0.44, 0.235], [0.36, 0.262], [0.24, 0.288], [0.12, 0.296]].map(([y, r]) => V3(s * Math.sin(0.36) * r, y, Math.cos(0.36) * r * 0.87)); gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, 0.02, 10), M.navy2)); }   // la solapa del chaleco: borde limpio
+for (const s of [-1, 1]) { const pts = [[0.482, 0.166], [0.42, 0.234], [0.3, 0.272], [0.2, 0.288], [0.1, 0.289], [0.02, 0.28], [-0.045, 0.274]].map(([y, r]) => V3(s * Math.sin(0.345) * r, y, Math.cos(0.345) * r * 0.865)); gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.017, 10), M.navy2)); }   // la solapa del chaleco: borde limpio
 // el chaleco de Gustavo y el saco de Susana: el borde de arriba un poco más ancho que el torso (los dos se cruzaban en dientes)
 for (const per of [gustavo, susana]) per.cuerpo.traverse((o) => { if (!o.isMesh || o.geometry.type !== "LatheGeometry" || o === per.cuerpo.children[0]) return; const p = o.geometry.attributes.position; for (let k = 0; k < p.count; k++) { const y = p.getY(k); if (y > 0.4) { const q = 1 + 0.16 * Math.min(1, (y - 0.4) / 0.05); p.setX(k, p.getX(k) * q); p.setZ(k, p.getZ(k) * q); } } p.needsUpdate = true; o.geometry.computeVertexNormals(); });
 // el chaleco: la cáscara rehecha con más caras y perfil suave (los bordes salían rotos), sin el ruedo corrido; las sisas tapan la costura del hombro
 gustavo.cuerpo.children.slice().forEach((o) => {
   const g = o.geometry, P_ = g?.parameters; if (!o.isMesh || !P_) return;
-  if (g.type === "LatheGeometry" && P_.phiStart > 0.1) { const pts = [[0.272, -0.045], [0.276, 0.02], [0.285, 0.1], [0.284, 0.2], [0.268, 0.3], [0.25, 0.37], [0.236, 0.42], [0.2, 0.468], [0.165, 0.485]].map(([r, y]) => new THREE.Vector2(r, y)); o.geometry = new THREE.LatheGeometry(new THREE.SplineCurve(pts).getPoints(48), 96, P_.phiStart, P_.phiLength); const r = 0.272, c = []; for (let i = 0; i <= 60; i++) { const a = P_.phiStart + (P_.phiLength * i) / 60; c.push(V3(Math.sin(a) * r, -0.045, Math.cos(a) * r * 0.86)); } gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c), 90, 0.011, 8), M.navy2)); }
+  if (g.type === "LatheGeometry" && P_.phiStart > 0.1) { const pts = [[0.272, -0.045], [0.276, 0.02], [0.285, 0.1], [0.284, 0.2], [0.268, 0.3], [0.25, 0.37], [0.226, 0.42], [0.188, 0.462], [0.158, 0.482]].map(([r, y]) => new THREE.Vector2(r, y)); o.geometry = new THREE.LatheGeometry(new THREE.SplineCurve(pts).getPoints(48), 96, P_.phiStart, P_.phiLength); const r = 0.272, c = []; for (let i = 0; i <= 60; i++) { const a = P_.phiStart + (P_.phiLength * i) / 60; c.push(V3(Math.sin(a) * r, -0.045, Math.cos(a) * r * 0.86)); } gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c), 90, 0.011, 8), M.navy2)); }
+  if (g.type === "TubeGeometry" && Math.abs(P_.radius - 0.014) < 1e-4) o.visible = false;   // la tapeta vieja: colgaba hecha tiras debajo del ruedo
   if (g.type === "TorusGeometry" && P_.arc < 6 && P_.arc > 5) o.visible = false;   // el ruedo de siempre, corrido hacia un lado
   if (g.type === "TorusGeometry" && Math.abs(P_.radius - 0.075) < 1e-4) { o.geometry = new THREE.TorusGeometry(0.088, 0.02, 12, 36); o.position.x = Math.sign(o.position.x) * 0.212; o.position.y = 0.395; }
 });
+susana.cuerpo.traverse((o) => { if (o.isMesh && o.geometry.type === "CylinderGeometry" && Math.abs(o.geometry.parameters.radiusTop - 0.13) < 1e-4) { o.scale.x *= 1.16; o.scale.z *= 1.2; o.position.y -= 0.008; } });   // el cuello de la campera, por fuera del de la remera
 // la mano de Graciela que sostiene el celular, en el espacio del celular: la palma atrás, los dedos por un borde, el pulgar por el otro
 function crearManoCel(piel, manga) {
   const g = new THREE.Group(), m = mat(piel, 0.55), pa = mesh(new THREE.SphereGeometry(1, 24, 18), m, 0.004, -0.062, -0.03); pa.scale.set(0.05, 0.05, 0.024); g.add(pa);
   const dedo = (P, r) => { const c = new THREE.CatmullRomCurve3(P); g.add(mesh(new THREE.TubeGeometry(c, 22, r, 12), m)); for (const p of [P[0], P[P.length - 1]]) g.add(mesh(new THREE.SphereGeometry(r, 14, 12), m, p.x, p.y, p.z)); };
   for (let i = 0; i < 4; i++) { const y = -0.034 - i * 0.0195; dedo([V3(0.026, y - 0.006, -0.05), V3(-0.012, y - 0.002, -0.056), V3(-0.046, y + 0.002, -0.038), V3(-0.0565, y + 0.004, -0.008), V3(-0.0545, y + 0.004, 0.008), V3(-0.045, y + 0.005, 0.0135)], 0.0092); }
   dedo([V3(0.02, -0.085, -0.02), V3(0.054, -0.068, -0.01), V3(0.059, -0.042, 0.004), V3(0.05, -0.016, 0.0135)], 0.0112);
-  const mu = mesh(new THREE.SphereGeometry(0.036, 20, 14), m, 0.006, -0.112, -0.03); g.add(mu); g.userData.manga = new THREE.Group(); const mg = cil(0.04, 0.05, 0.5, mat(manga, 0.7), 24); mg.position.set(0.03, -0.38, -0.035); mg.rotation.z = 0.09; g.userData.manga.add(mg); g.add(g.userData.manga);
+  const mu = mesh(new THREE.SphereGeometry(0.036, 20, 14), m, 0.006, -0.112, -0.03); g.add(mu); g.userData.manga = new THREE.Group(); const mg = cil(0.04, 0.05, 0.5, mat(manga, 0.7), 24); mg.position.set(0.03, -0.38, -0.035); mg.rotation.z = 0.09; g.userData.manga.add(mg); g.add(g.userData.manga); { const pu = cil(0.043, 0.047, 0.12, mat(manga, 0.7), 32); pu.position.set(0.012, -0.172, -0.031); pu.rotation.z = 0.12; g.add(pu); const bo = mesh(new THREE.TorusGeometry(0.041, 0.006, 10, 36), mat(manga, 0.7), 0.008, -0.113, -0.031); bo.rotation.set(Math.PI / 2, 0.12, 0); g.add(bo); }
   g.visible = false; scene.add(g); return sombras(g);
 }
 const manoCel = crearManoCel(PIEL.clara, MARCA.g);
@@ -54,6 +56,7 @@ const LS = { x: XL - 0.61, z: 0.05 }, LG = { x: XL + 0.57, z: 0.05 };        // 
 // ================= GLOBOS Y RÓTULOS =================
 const GL = {};
 GL.s1 = crearGlobo(["Gustavo, dame", "más del [blanco.]"], 78);
+GL.s1c = crearGlobo(["Dame más", "del [blanco.]"], 86);
 GL.g2 = crearGlobo(["¿Qué [blanco?]"], 96);
 GL.s3 = crearGlobo(["El del", "[living.]"], 96);
 GL.g4 = crearGlobo(["¿Tiza, leche", "o [novia?]"], 86);
@@ -83,9 +86,9 @@ const ROT_ = {
   p2a: crearRotulo([["5 litros que no eran:", null, 64], ["$ 3.250", ROJO, 128]], 56),
   p2b: crearRotulo([["3 Susanas por mes:", null, 64], ["$ 117.000 al año", ROJO, 100]], 56),
   p3: crearRotulo([["Colores anotados:", null, 80], ["0", ROJO, 170]], 58),
-  q2: crearRotulo([["Busca por cliente", null, 66], ["y ambiente", VER_, 72]], 62),
-  q3a: crearRotulo([["La misma fórmula", null, 70], ["de setiembre", VER_, 70]], 60),
-  q3b: crearRotulo([["La misma fórmula", null, 66], ["de setiembre", VER_, 66], ["Litros que no eran: 5 → 0", null, 62]], 60),
+  q2: crearRotulo([["Buscás por cliente", null, 66], ["y ambiente", VER_, 72]], 62),
+  q3a: crearRotulo([["La misma fórmula", null, 70], ["y el paño entero", VER_, 70]], 60),
+  q3b: crearRotulo([["La misma fórmula", null, 66], ["y el paño entero", VER_, 66], ["Litros que no eran: 5 → 0", null, 62]], 60),
 };
 // ================= CÁMARA =================
 let planoActual = "P1";
@@ -98,8 +101,7 @@ const CAM_F = [0.39, 1.68, 1.5, 0.37, 1.4, -0.74, 47];           // el abanico
 const CAM_L = [XL, 2.35, 3.6, XL, 1.8, ZP, 41];                // LA PARED (P2 y Q3l): no se mueve
 const CAM_G = [0.3, 1.5, 1.25, 0.38, 1.44, -0.74, 45];           // Gustavo solo
 const CAM_E = [-0.12, 1.24, 1.35, -0.12, 1.14, 0, 34];           // el tarro y la etiqueta
-const CAM_R = [0.605, 1.36, -1.42, 0.605, 1.06, -0.02, 43];          // Q3: la tablet y el tarro chico, del lado de Gustavo
-const CAM_D = [0.66, 1.56, 3.55, -0.11, 1.42, -0.1, 41];          // plano a dos
+const CAM_D = [0.7, 1.56, 3.75, -0.07, 1.42, -0.1, 41];          // plano a dos
 const CAM_QG = [0.56, 1.5, 1.8, 0.5, 1.38, -0.6, 46];
 const CAM_C = [0, 1.5, 1.45, 0, 1.075, -0.78, 53];
 const PLANOS = [
@@ -124,7 +126,7 @@ const PLANOS = [
   ["Q2s", T.q2s, [[T.q2s, ...CAM_S], [T.q2b, ...push(CAM_S, 0.06)]]],
   ["Q2b", T.q2b, "busca"],
   ["Q2d", T.q2d, [[T.q2d, ...CAM_D], [T.q3, ...push(CAM_D, 0.05)]]],
-  ["Q3", T.q3, [[T.q3, ...CAM_R], [T.q3l, ...push(CAM_R, 0.03)]]],
+  ["Q3", T.q3, "repetir"],
   ["Q3l", T.q3l, [[T.q3l, ...CAM_L], [T.q4, ...CAM_L]]],
   ["Q4", T.q4, [[T.q4, ...CAM_0], [T.q4f, ...push(CAM_0, 0.05)]]],
   ["Q4f", T.q4f, "foto"],

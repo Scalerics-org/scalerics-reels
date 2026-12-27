@@ -53,3 +53,20 @@ Q1 24,84 · Q1t 25,97 · Q1e 28,12 · Q2 28,86 · Q2t 30,75 · Q2s 31,56 · Q2b 
 - La muestra de "Blanco tiza" es del mismo color que el fondo de la ficha: se ve por el borde.
 - Q3l: Susana mira la pared casi de espaldas; el chiste depende de la burbuja y del rodillo.
 - P2: el rodillo tapa el final de "BLANCO" en el tarro del banquito (sin corregir en r1).
+
+# Ronda 1 → r2 (lo vigente: manda sobre lo de arriba)
+**52,0 s** · parte 1 0-23,28 · cartel 23,28-25,77 · parte 2 25,77-49,05 · cierre 49,05-52,0 (2,95) · parte 2 + cierre 26,2 s = 50,4 %.
+P1 0 · P1t 1,91 · P1s 3,06 · P1v 4,07 · P1f 4,62 · P1c 6,45 · P2 8,02 (L2 9,92 · L3 11,49 · L4 11,86 · L5 12,23 · "Pistacho." 13,57) · P2b 14,51 (la plata 14,61 = 1,3 s y 15,91 = 1,6 s) · P3 17,51 · P3f 18,50 · P3g 20,10 (pausa 0,8) · P3c 22,30 ·
+Q1 25,77 · Q1t 26,90 · Q1e 29,05 · Q2 29,79 · Q2t 31,06 · Q2s 31,88 · Q2b 32,89 (ficha 34,05) · Q2d 35,31 · Q3 36,67 · Q3l 37,77 ("Ahí." 39,04) · Q4 40,95 · Q4f 42,09 · Q4g 42,79 · Q4d 44,76 (pausa 0,65) · Q4i 47,78 · C 49,05.
+
+- **Voces:** g2 = 02-gustavo-c · Q2 abre con "Dame más del blanco." (s1c: la misma toma de s1 sin "Gustavo,"; de ahí sale el tiempo de la plata) · c23 a 1,15. Sin STT nuevo.
+- **Arte:** A1 el tarro de Q1 al costado, la mano en la tapa y el brazo unido · M1 Gustavo se arrima y apoya el rodillo en el centro del primer parche (`PUNTA_ROD`) · M2 mira la tablet con los ojos, cara entera · M3 Graciela de frente, dos aros · M4 cola hacia el borde
+  izquierdo · M5 el tarro sobre un mueblecito, entre las dos cabezas; el rodillo abajo · M6 colas cortas en el living · M7 tablet grande, con el tarro de 1 litro dibujado en la ficha · M8 muestra = tarrito con la pintura que chorrea, fichas sobre gris azulado.
+  B1-B11 hechas (flecha dibujada en `crearRotulo`, dorso de la tablet, tapas apoyadas, puño verde, cinco marcos en la foto, cuello de Susana y chaleco rehechos). Portada: tarro sin etiqueta.
+- **Sonido:** plata, litros 3 y 4 y ding más bajos, sin rodillo en Q3, roce y pasos cuando Susana cruza, tarro al mostrador en Q2d.
+- **Guion:** "Nueva ficha" / "Copiada de: Susana · Living" (la de Susana no se toca) · "La misma fórmula / y el paño entero" · litro 2 "BLANCO HIELO" · "BLANCO NOVIA" 0,3 s antes de "Rosado." y a la vista todo el litro · "Diciembre." · "Buscás por…" · descripcion.txt "anotás cada pintura…".
+- **Sin hacer:** sonido 8 (0,2 s más de aire al final: no entra en los 52 s) · guion B2 ("Blanco tiza" no está entre los cinco: queda como guiño) · B7 (si preguntan: $ 3.250 es a precio de mostrador) · B9 (`ideas.md` está fuera de esta carpeta: lo corrige el coordinador).
+- **Mezcla:** voz-resto mínimo 8,6 LU, mediana 21,4; sin voz, máximo -31,4.
+- **Pasada propia** (cada 0,5 s desde 0,25): la muestra se probó como tapa, pincelada y tarrito; el puño de Graciela parecía una pulsera; la tapeta vieja del chaleco colgaba hecha tiras.
+- **Cortes cuadro a cuadro** (mp4 a 30 fps, `python3 cortes-mp4.py`): la burbuja "Blanco tiza." asomaba 2 cuadros en Q2d (35,33): sacada, y render de nuevo.
+- **Render r2 (30 fps):** 52,0 s, 1560 cuadros, -14,0 LUFS, pico -3,0 dBTP, lineal; sin voz, máximo -31,3. check: 0 errores. Es posterior al último cambio.

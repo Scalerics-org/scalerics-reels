@@ -70,7 +70,7 @@ const TAR = {
   grac: crearTarro({ r: 0.155, h: 0.29, etiqueta: ["GRACIELA", "DORMITORIO"] }),
 };
 // los cinco litros de prueba: todos dicen "blanco"
-const LITROS = ["NOVIA", "LECHE", "NUBE", "HUESO", "SEDA"].map((n) => { const t = crearTarro({ r: 0.125, h: 0.24, etiqueta: ["BLANCO", n], asa: false }); t.userData.etiq.material.map = etiqT("BLANCO", n, "#efeee5"); return t; });
+const LITROS = ["NOVIA", "HIELO", "NUBE", "HUESO", "SEDA"].map((n) => { const t = crearTarro({ r: 0.125, h: 0.24, etiqueta: ["BLANCO", n], asa: false }); t.userData.etiq.material.map = etiqT("BLANCO", n, "#efeee5"); return t; });
 // el asa gira en sus dos ojales
 for (const k in TAR) { const a = TAR[k].userData.asa; if (!a) continue; const y = TAR[k].userData.h * 0.86; a.children.forEach((c) => (c.position.y -= y)); a.position.y = y; }
 const asa = (T_, caida) => { const a = T_.userData.asa; if (a) a.rotation.x = caida ? -1.68 : 0; };
@@ -107,13 +107,14 @@ function parcheT(color, sem, revoque = false) {
   });
 }
 const planoP = (t, p, dz) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(PAR, PAR), new THREE.MeshStandardMaterial({ map: t, roughness: 1, transparent: true })); m.position.set(p.x, p.y, ZP + dz); m.receiveShadow = true; LIV.add(m); return m; };
-const BANCO = new THREE.Group(); LIV.add(BANCO); { BANCO.add(caja(0.4, 0.04, 0.3, M.madera, XL - 0.03, 0.94, -0.3, 0.01)); for (const s of [-1, 1]) for (const k of [-1, 1]) BANCO.add(caja(0.04, 0.94, 0.04, M.madera, XL - 0.03 + s * 0.17, 0.47, -0.3 + k * 0.11, 0.008)); }
+const BY = 1.13;   // la altura del mueblecito del tarro
+const BANCO = new THREE.Group(); LIV.add(BANCO); { BANCO.add(caja(0.42, 0.04, 0.32, M.madera, XL, BY - 0.02, -0.3, 0.01)); BANCO.add(caja(0.37, BY - 0.04, 0.27, M.edge, XL, (BY - 0.04) / 2, -0.3, 0.01)); for (let i = 0; i < 3; i++) BANCO.add(caja(0.31, 0.28, 0.012, M.navy3, XL, BY - 0.21 - i * 0.32, -0.162, 0.01)); }
 BANCO.traverse((o) => (o.castShadow = false));
 const REVOQUE = planoP(parcheT("#8d9097", 31, true), LUGAR[0], 0.001); REVOQUE.scale.setScalar(0.9);
 const PARCHES = COL_P.map((c, i) => planoP(parcheT(c, 101 + i * 37), LUGAR[i], 0.003 + i * 0.0004));
 // los dos marcos finos (solo en la foto): alrededor del 2 y del 5
 const MARCOS = new THREE.Group(); LIV.add(MARCOS);
-for (const i of [1, 4]) { const p = LUGAR[i], s = PAR + 0.035; for (const [w, h, dx, dy] of [[s + 0.03, 0.03, 0, s / 2], [s + 0.03, 0.03, 0, -s / 2], [0.03, s, -s / 2, 0], [0.03, s, s / 2, 0]]) MARCOS.add(caja(w, h, 0.035, M.navy, p.x + dx, p.y + dy, ZP + 0.02, 0.006)); }
+for (const i of [0, 1, 2, 3, 4]) { const p = LUGAR[i], s = PAR + 0.035; for (const [w, h, dx, dy] of [[s + 0.03, 0.03, 0, s / 2], [s + 0.03, 0.03, 0, -s / 2], [0.03, s, -s / 2, 0], [0.03, s, s / 2, 0]]) MARCOS.add(caja(w, h, 0.035, M.navy, p.x + dx, p.y + dy, ZP + 0.02, 0.006)); }
 // el sillón navy (inserto de P1 y la foto)
 const SOF = new THREE.Group(); LIV.add(SOF);
 { const a = mat(0x24406f, 0.95), b = mat(0x1c3259, 0.95); SOF.add(caja(1.9, 0.62, 0.24, a, XL, 0.62, ZP + 0.18, 0.09)); SOF.add(caja(1.9, 0.24, 0.8, b, XL, 0.26, ZP + 0.46, 0.05)); for (const s of [-1, 1]) { SOF.add(caja(0.22, 0.5, 0.82, a, XL + s * 0.98, 0.42, ZP + 0.46, 0.08)); SOF.add(caja(0.86, 0.16, 0.62, a, XL + s * 0.44, 0.44, ZP + 0.56, 0.06)); } const al = caja(0.36, 0.34, 0.12, M.g, XL - 0.6, 0.72, ZP + 0.38, 0.05); al.rotation.set(-0.25, 0.1, 0.12); SOF.add(al); const a2 = caja(0.34, 0.32, 0.12, M.cr, XL + 0.62, 0.7, ZP + 0.38, 0.05); a2.rotation.set(-0.25, -0.1, -0.1); SOF.add(a2); }

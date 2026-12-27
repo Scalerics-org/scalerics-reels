@@ -1,3 +1,4 @@
+<!-- Al día con la r1 (27-12): los segundos de la tabla son los estimados del guionista; los reales están en guion.txt y NOTAS-constructor.md -->
 # ferreteria-que-blanco · plan · FERRETERÍAS, dolor + solución (3D real), ~51,6 s estimados
 
 **De qué trata.** Susana quiere "más del blanco": "El del living." Hay catorce y nadie anotó cuál era. Cinco litros de prueba después, la pared tiene cinco parches de colores, y
@@ -50,18 +51,18 @@ Burbujas ≥ 48 px; chips ≥ 44 px; rótulos ≥ 46 px; tablet ≥ 44 px y el d
 
 | beat (s) | encuadre y acción | pantalla y capa plana |
 |---|---|---|
-| **P1** 0-7,4 | **1)** Cuadro 0, encuadre madre: 3/4 del mostrador, Susana en primer término a la izquierda con el tarro en alto (≥ 25 % del ancho), Gustavo a la derecha, el estante de blancos llena el fondo. **2)** Gustavo gira al estante, push-in. **3)** Medio de Susana. **4)** Inserto del living con el cuadrado gris. **5)** Gustavo con las tres tapas en abanico. **6)** Primer plano de Susana | "FERRETERÍAS" ≥ 130 px hasta 1,5 s. Chip "Diciembre, 10:00.". Rótulo "14 blancos" (0,9 s). Nombres en las tapas ≥ 60 px |
+| **P1** 0-7,4 | **1)** Cuadro 0, encuadre madre: 3/4 del mostrador, Susana en primer término a la izquierda con el tarro en alto (≥ 25 % del ancho), Gustavo a la derecha, el estante de blancos llena el fondo. **2)** Gustavo gira al estante, push-in. **3)** Medio de Susana. **4)** Inserto del living con el cuadrado gris. **5)** Gustavo con las tres tapas en abanico. **6)** Primer plano de Susana | "FERRETERÍAS" ≥ 130 px hasta 1,5 s. Chip "Diciembre.". Rótulo "14 blancos" (0,9 s). Nombres en las tapas ≥ 60 px |
 | **P2** 7,4-15,6 | **Un solo encuadre fijo**, frontal: la pared llena el ancho, Susana en el borde izquierdo y Gustavo en el derecho, de cintura para arriba. Los parches entran por corte + pop: L1 1,7 s · L2 1,6 s · L3 y L4 0,45 s cada uno · L5 2,0 s. Al final, los dos de espaldas (2,0 s) | Contador "Litro 1…5" ≥ 90 px. Burbuja "Pistacho." ≥ 90 px. Rótulo rojo apagado en dos tiempos, 1 s cada uno |
 | **P3** 15,6-21,6 | **1)** Encuadre madre, Graciela en el lugar de Susana, el celular en alto. **2)** Inserto de la foto ≥ 70 % del ancho. **3)** Medio de Gustavo: foto, tarros, "Blanco pared.". **4)** Push-in, a cámara | Chip "A la semana siguiente.". Nada en la pausa. "Colores anotados: 0" ≥ 80 px |
 | **Cartel** 21,6-24 | - | Time card verde, tres renglones |
 | **Q1** 24-27,8 | Encuadre madre con la tablet. Inserto 2,2 s: filas de a una; la etiqueta se pega en el tarro | Chip "Setiembre.". "SUSANA · LIVING" es lo más grande |
-| **Q2** 27,8-35,3 | Encuadre madre; mismos planos 1, 2 y 3 de P1 más cortos. Inserto 2,6 s. Medio a dos en la 05 | Chip "Diciembre, 10:00.". "Living" ≥ 100 px. Rótulo verde "Busca por cliente y ambiente" |
-| **Q3** 35,3-40 | Inserto del tarro de 1 litro (1,2 s). El encuadre fijo de P2, con la pared de un solo color; Susana se acerca hasta casi tocarla con la nariz | Rótulo verde en dos renglones (≥ 1,8 s) |
-| **Q4** 40-48,4 | Igual que P3. La foto, 0,6 s. Medio de Gustavo con la tablet en la 22. Plano a dos, quieto, en la 23 y la pausa. Inserto del cambio de nombre 1,3 s | "Susana · Living" se borra y se escribe "Graciela · Dormitorio" ≥ 90 px |
+| **Q2** 27,8-35,3 | Encuadre madre; mismos planos 1, 2 y 3 de P1 más cortos. Inserto 2,6 s. Medio a dos en la 05 | Chip "Diciembre.". "Living" ≥ 100 px. Rótulo verde "Buscás por cliente y ambiente" |
+| **Q3** 35,3-40 | Inserto del tarro de 1 litro (1,2 s). El encuadre fijo de P2, con la pared de un solo color; Susana se acerca hasta casi tocarla con la nariz | Rótulo verde "La misma fórmula" / "y el paño entero" (todo el plano) |
+| **Q4** 40-48,4 | Igual que P3. La foto, 0,6 s. Medio de Gustavo con la tablet en la 22. Plano a dos, quieto, en la 23 y la pausa. Inserto del cambio de nombre 1,3 s | "Nueva ficha", "Copiada de: Susana · Living" (fija); el campo vacío se escribe "Graciela / Dormitorio" ≥ 90 px. La de Susana no se pisa |
 | **Cierre** 48,4-51,6 | Gustavo a cámara, el tarro etiquetado al lado; push-in suave | Tarjeta "Comentá" / "COLOR" |
 
 **Prueba sin sonido:** tarro sin nombre contra catorce blancos → "Blanco." frente a un parche rosado → "Pistacho." → la vecina con la foto → "Colores anotados: 0" → "Susana · Living"
-en la tablet → la pared sin parche → "Living" se borra y dice "Dormitorio".
+en la tablet → la pared sin parche → una ficha nueva dice "Graciela · Dormitorio".
 
 ## Personajes (3)
 Gustavo y Susana, iguales a `ferreteria-cosito`, sin cambios. Graciela, `ELENCO.clienta`. Susana y Graciela no comparten plano salvo por la foto.
@@ -84,7 +85,7 @@ Los parches son la única excepción a la paleta y hay que **exagerarlos** para 
 |---|---|---|
 | La pared (la buena) | Blanco tiza | `#efeee5` |
 | Litro 1 | Blanco novia | rosado `#f2b8b5` |
-| Litro 2 | (tapa sin leer) | celeste `#a9cdec` |
+| Litro 2 | Blanco hielo | celeste `#a9cdec` |
 | Litro 3 | (tapa sin leer) | manteca `#f3dc93` |
 | Litro 4 | (tapa sin leer) | lila `#cdb9e6` |
 | Litro 5 | (tapa sin leer) | pistacho `#b5dc8c` |
@@ -108,7 +109,7 @@ Casi todo está en `ferreteria-cosito/assets/sfx`. La música se corta en la pau
 - Las tapas del estante, al revés: tienen que leerse todas como "blancos". Tonos suaves ahí, exagerados solo en la pared. Las del abanico, intermedias.
 - Que la foto de Graciela se lea como **arte moderno** y no como pared rota: marcos, Susana orgullosa y el tablero bien alineado.
 - "Quiero la pared de Susana." es el mismo audio con dos fotos opuestas: la foto tiene que entrar antes de que termine la frase.
-- Q3 no es una promesa de retoque invisible: el rótulo "La misma fórmula de setiembre" está en pantalla todo el plano.
+- Q3 no es una promesa de retoque invisible: el rótulo "La misma fórmula / y el paño entero" está en pantalla todo el plano.
 
 ## Portada
 Cuadro limpio de P2 (~14 s, `fondo_limpio`, sin rótulos ni burbujas): la pared con los cinco parches, Susana y Gustavo de frente a los costados, en la mitad de arriba.

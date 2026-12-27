@@ -1,20 +1,20 @@
-[lo que dice y muestra el reel (guionista, 27-12; segundos del video final) · sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en burbujas y en la pared con parches de colores que Gustavo llama "Blanco."; la solución va en la interfaz recreada (la ficha de color de cada cliente en la tablet y la etiqueta del tarro) · voces por archivo en partes/*.txt (voz y tono en plan.md) · 52,0 s · parte 1 0-22,4 · cartel 22,4-24,8 · parte 2 24,8-49,1 · cierre 49,1-52,0 · parte 2 + cierre 27,2 s = 52 %]
+[lo que dice y muestra el reel (guionista, 27-12; segundos del video final) · sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en burbujas y en la pared con parches de colores que Gustavo llama "Blanco."; la solución va en la interfaz recreada (la ficha de color de cada cliente en la tablet y la etiqueta del tarro) · voces por archivo en partes/*.txt (voz y tono en plan.md) · 52,0 s · parte 1 0-23,3 · cartel 23,3-25,8 · parte 2 25,8-49,0 · cierre 49,0-52,0 · parte 2 + cierre 26,2 s = 50 %]
 [parte 1 · el problema · "Materiales Gustavo", el rincón de pinturas]
-[0-8,1 · P1 · cuadro 0: "FERRETERÍAS" gigante arriba (hasta 1,5 s) y el chip "Diciembre, 10:00." · Susana ya tiene en alto un tarro vacío, chorreado y sin etiqueta · Gustavo atrás del mostrador, con un estante de tarros blancos a la espalda]
+[0-8,0 · P1 · cuadro 0: "FERRETERÍAS" gigante arriba (hasta 1,5 s) y el chip "Diciembre." · Susana ya tiene en alto un tarro vacío, chorreado y sin etiqueta · Gustavo atrás del mostrador, con un estante de tarros blancos a la espalda]
 SUSANA: Gustavo, dame más del blanco.
 [Gustavo gira hacia el estante: catorce tarros con la tapa pintada, cada una de un blanco distinto · rótulo "14 blancos"]
 GUSTAVO: ¿Qué blanco?
 [Susana, como si con eso alcanzara]
 SUSANA: El del living.
-[inserto (0,8 s): el living de Susana, pared crema clara con un cuadrado gris de revoque en el medio]
+[inserto (0,55 s): el living de Susana, pared crema clara con un cuadrado gris de revoque en el medio]
 [Gustavo le muestra tres tapas en abanico: "Blanco tiza" · "Blanco leche" · "Blanco novia"]
 GUSTAVO: ¿Tiza, leche o novia?
 [pausa de 0,4 s · Susana las mira, muy seria]
 SUSANA: Blanco pared.
-[8,1-16,5 · P2 · el living, cámara fija, la pared llena el cuadro · los dos parados al costado, Gustavo con el rodillo; en el banquito, el tarro de cada litro: "BLANCO NOVIA", "LECHE", "NUBE", "HUESO", "SEDA"; en cada corte hay un parche más y la cámara no se mueve]
+[8,0-17,5 · P2 · el living, cámara fija, la pared llena el cuadro · los dos parados al costado, Gustavo con el rodillo; entre los dos, el tarro de cada litro: "BLANCO NOVIA", "HIELO", "NUBE", "HUESO", "SEDA"; en cada corte hay un parche más y la cámara no se mueve]
 [contador "Litro 1" · parche rosado]
 SUSANA: Rosado.
-[Gustavo, firme, con el tarro "Blanco novia" en la mano]
+[Gustavo, firme, el tarro "BLANCO NOVIA" a la vista]
 GUSTAVO: Blanco.
 ["Litro 2" · se suma un parche celeste]
 SUSANA: Celeste.
@@ -24,37 +24,37 @@ GUSTAVO: Blanco.
 SUSANA: ¿Y ese?
 [pausa de 0,5 s · Gustavo mira el parche, mira el tarro]
 GUSTAVO: Pistacho.
-[los dos de espaldas, mirando la pared: cinco parches de colores · rótulo rojo apagado en dos tiempos: "5 litros que no eran: $ 3.250" / "3 Susanas por mes: $ 117.000 al año"]
-[16,5-22,4 · P3 · remate · chip "A la semana siguiente." · el mostrador · Graciela entra encantada, con el celular en alto]
+[los dos de espaldas, mirando la pared: cinco parches de colores · rótulo rojo apagado en dos tiempos (1,3 y 1,6 s): "5 litros que no eran: $ 3.250" / "3 Susanas por mes: $ 117.000 al año"]
+[17,5-23,3 · P3 · remate · chip "A la semana siguiente." · el mostrador · Graciela entra encantada, con el celular en alto]
 GRACIELA: Quiero la pared de Susana.
-[inserto (1,1 s): la foto en el celular: Susana, orgullosa, posando delante de los cinco parches, que con dos marcos colgados parecen arte moderno]
+[inserto (1,1 s): la foto en el celular: Susana, orgullosa, posando delante de los cinco parches, que enmarcados parecen arte moderno]
 GRACIELA: ¿Qué blancos son?
 [pausa de 0,8 s, la música se corta seca · Gustavo mira la foto, mira los catorce tarros]
 GUSTAVO: Blanco pared.
 [Gustavo a cámara · rótulo rojo apagado "Colores anotados: 0" · stinger]
 NARRADOR: Un archivo de colores más tarde.
-[cartel · 22,4-24,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un archivo" / "de colores" / "más tarde…"]
+[cartel · 23,3-25,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un archivo" / "de colores" / "más tarde…"]
 [parte 2 · la solución · desde la primera compra]
-[24,8-28,9 · Q1 · chip "Setiembre." · el mismo mostrador, con una tablet en su atril · Gustavo cierra un tarro de 4 litros recién preparado]
+[25,8-29,8 · Q1 · chip "Setiembre." · el mismo mostrador, con una tablet en su atril · Gustavo cierra un tarro de 4 litros recién preparado]
 GUSTAVO: ¿Para dónde es?
 SUSANA: Para el living.
 [la voz de Susana cae sobre el inserto de la tablet (2,2 s): "Nuevo color" · "Susana" · "Living" se escribe solo · "Blanco tiza" · "Látex interior mate · 4 litros" · "Base 1 · Ocre 6 · Negro 2" · "14/9" · [Guardar] → "Guardado ✓" · la etiqueta "SUSANA · LIVING" se pega en el tarro]
-[28,9-36,5 · Q2 · chip "Diciembre, 10:00." · el MISMO encuadre del cuadro 0 · los mismos audios de P1; el tarro ahora tiene etiqueta, medio tapada por los chorreados]
-SUSANA: Gustavo, dame más del blanco.
+[29,8-36,7 · Q2 · chip "Diciembre." · el MISMO encuadre del cuadro 0 · los mismos audios de P1 (sin "Gustavo,"); el tarro ahora tiene etiqueta, medio tapada por los chorreados]
+SUSANA: Dame más del blanco.
 GUSTAVO: ¿Qué blanco?
 SUSANA: El del living.
-[Gustavo toca la tablet · inserto (2,6 s): escribe "Susana" → dos fichas: "Living · Blanco tiza" y "Cocina · Blanco leche" → toca "Living": fórmula, "4 litros · 14/9" · rótulo verde "Busca por cliente y ambiente"]
+[Gustavo toca la tablet · inserto (2,4 s): escribe "Susana" → dos fichas: "Living · Blanco tiza" y "Cocina · Blanco leche" → toca "Living": fórmula, "4 litros · 14/9" · rótulo verde "Buscás por cliente y ambiente"]
 GUSTAVO: Blanco tiza.
 [Susana, corrigiéndolo con cariño · el mismo audio de P1]
 SUSANA: Blanco pared.
-[36,5-40,8 · Q3 · inserto (1,2 s): la tablet "Repetir fórmula · 1 litro · $ 650" y el tarro de 1 litro con su etiqueta "SUSANA · LIVING" · corte al living, el MISMO encuadre de P2, la pared pareja, el rodillo todavía en la mano de Gustavo]
+[36,7-41,0 · Q3 · inserto (1,2 s): la tablet, llenando el cuadro: "Repetir fórmula", el tarro de 1 litro con su etiqueta "SUSANA · LIVING", "$ 650" → "Listo ✓" · corte al living, el MISMO encuadre de P2, la pared pareja, el rodillo todavía en la mano de Gustavo]
 SUSANA: ¿Dónde era?
-[Gustavo señala con el rodillo]
+[Gustavo se arrima y apoya el rodillo justo donde estaba el primer parche]
 GUSTAVO: Ahí.
 [pausa de 0,4 s · Susana acerca la cara a la pared]
 SUSANA: ¿Dónde?
-[rótulo verde "La misma fórmula de setiembre" / "Litros que no eran: 5 → 0"]
-[40,8-49,1 · Q4 · remate final · chip "A la semana siguiente." · el MISMO encuadre de P3 · el mismo audio]
+[rótulo verde "La misma fórmula" / "y el paño entero" / "Litros que no eran: 5 → 0"]
+[41,0-49,0 · Q4 · remate final · chip "A la semana siguiente." · el MISMO encuadre de P3 · el mismo audio]
 GRACIELA: Quiero la pared de Susana.
 [en la foto, Susana posa igual de orgullosa delante de una pared lisa]
 GRACIELA: ¿Qué blanco es?
@@ -64,6 +64,6 @@ GUSTAVO: El del living.
 GRACIELA: ¿Sirve para el dormitorio?
 [pausa de 0,6 s, sin música · Gustavo la mira, mira la tablet]
 GUSTAVO: Le cambio el nombre.
-[inserto (1,3 s): en la ficha, "Susana · Living" → "Graciela · Dormitorio" · "Blanco tiza · 4 litros · $ 2.200" → "Guardado ✓"]
-[cierre · 49,1-52,0 · Gustavo a cámara, el tarro etiquetado "GRACIELA · DORMITORIO" al lado · tarjeta "Comentá" / "COLOR" (en el recuadro verde) / "y te mando cómo funciona para tu ferretería" · el último 1,5 s, abajo: "Cada color, guardado con su fórmula" / "scalerics.com" en verde]
+[inserto (1,3 s): "Nueva ficha", con la línea fija "Copiada de: Susana · Living"; el campo arranca vacío y se escribe "Graciela / Dormitorio" · "Blanco tiza · 4 litros · $ 2.200" → "Guardada ✓" · la ficha de Susana no se toca]
+[cierre · 49,0-52,0 · Gustavo a cámara, el tarro etiquetado "GRACIELA · DORMITORIO" al lado · tarjeta "Comentá" / "COLOR" (en el recuadro verde) / "y te mando cómo funciona para tu ferretería" · el último 1,5 s, abajo: "Cada color, guardado con su fórmula" / "scalerics.com" en verde]
 GUSTAVO: Comentá COLOR y te mando cómo funciona para tu ferretería.

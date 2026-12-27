@@ -31,7 +31,7 @@ Un solo fabricante, varias fichas: blancos con matiz verde azulado, dorado y uno
 - Dunn-Edwards: la pintura de la pared puede haber cambiado con el tiempo; a veces conviene pintar la pared entera, de esquina a esquina. https://www.dunnedwards.com/?p=19744
 - Behr: cuesta más en pinturas envejecidas y con brillo. https://www.behr.com/pro/onthejob/blog/touch-up-versus-repaint/
 
-Por eso en el reel pasaron tres meses, la pintura es mate y el rótulo dice **"La misma fórmula de setiembre"**, nunca "el mismo color" ni "no se nota".
+Por eso en el reel pasaron tres meses, la pintura es mate, se pinta el paño entero y el rótulo dice **"La misma fórmula / y el paño entero"**, nunca "el mismo color" ni "no se nota".
 
 ## Lo que hace el producto (y lo que no se promete)
 Al preparar una pintura se guarda en la ficha del cliente: color, fórmula, producto, litros, ambiente y fecha. En la próxima compra se busca por nombre y se repite.

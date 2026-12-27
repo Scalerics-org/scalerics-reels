@@ -19,7 +19,8 @@ v() {
 c() { ffmpeg -loglevel error -y -i partes/rec/$1.wav -af "atrim=$4:$5,asetpts=PTS-STARTPTS,afade=t=out:st=$(printf %.3f $(echo "$5-$4-0.03"|bc)):d=0.03,atempo=$3" -ar 48000 -ac 1 assets/voice/$2.wav; }
 # Elegidas por STT (una vez cada toma), duración y curva de tono (partes/f0.py); sin oído humano
 v 01-susana-c    s1  1.12     # "Gustavo, dame más del blanco." (P1 y Q2)
-c 02-gustavo-d   g2  1.05 0.25 0.95  # "¿Qué blanco?" (P1 y Q2; la única en que el STT oye "qué")
+c 01-susana-c    s1c 1.12 0.69 1.96  # "[Gustavo,] dame más del blanco." (Q2, la misma toma)
+v 02-gustavo-c   g2  1.05   # "¿Qué blanco?" (P1 y Q2; r1: la "b" se oye; antes, la d sonaba "manco")
 v 03-susana-a    s3  1.08     # "El del living." (P1 y Q2)
 v 04-gustavo-b   g4  1.12 1.16:1.38:0.1 # "¿Tiza, leche o novia?"
 v 05-susana-c    s5  1.0      # "Blanco pared." (P1 y Q2)
@@ -40,7 +41,7 @@ v 19-gustavo-b   g19 1.0      # "Ahí."
 v 20-susana-b    s20 1.0      # "¿Dónde?"
 v 21-graciela-b  c21 1.0      # "¿Qué blanco es?"
 v 22-gustavo-b   g22 1.0      # "El del living."
-v 23-graciela-b  c23 1.1      # "¿Sirve para el dormitorio?"
+v 23-graciela-b  c23 1.15      # "¿Sirve para el dormitorio?"
 v 24-gustavo-b   g24 1.0      # "Le cambio el nombre."
 v 25-gustavo-b   g25 1.1     # "Comentá COLOR y te mando cómo funciona para tu ferretería."
 node -e '
