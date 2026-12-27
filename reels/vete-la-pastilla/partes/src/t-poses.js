@@ -35,7 +35,7 @@ function poseGerardo(t) {
     else { p = poseEn(t, [[0, { ...base, ...aC(0.3, 0.14), ...ATENTO, ...mira(0.6, -0.4) }]]); let u = 0; for (const b of T.bo) u = Math.max(u, sg(t, b - 0.2, b - 0.05) * (1 - sg(t, b + 0.02, b + 0.14))); ofrecer(p, 0.35 + 0.65 * eio(u)); }
     if (LIMPIO && pa === "P1") { p.inclina = 0.8; p.y = -0.48; p.x = KL - 0.4; p.cabeza = { giro: 0.25, asiente: -0.25, ladea: 0 }; p.ojos = { x: 0.6, y: -0.5, abiertos: 1 }; }   // solo la portada: la cara en cuadro
   } else if (pa === "Q3s") {
-    const u = eo(sg(t, T.q3s - 0.05, T.q3s + 0.3)); p = poseEn(t, [[0, { x: SI.x - 0.06, z: SI.z + 0.62, y: lerp(-0.62, -0.2, u), giro: Math.PI, inclina: 0.42, ...BRAZOS.apoyado, manoI: [0.36, 0.42, 0.2], manoD: [-0.36, 0.42, 0.2], ...aC(0.2, 0.3), ...ATENTO, ...mira(0.4, -0.8) }], [r2(T.q3s + 0.42), { ...aC(-0.2, 0.24), ...ATENTO, ...mira(-0.4, -0.7), cejas: { alto: 0.9, ang: 0.1 } }, 0.22], [r2(T.g4c + 0.34), { ...aC(0.0, -0.12), ...FELIZ, cejas: { alto: 0.9, ang: 0.0 } }, 0.2]]);
+    const u = eo(sg(t, T.q3s - 0.2, T.q3s + 0.15)); p = poseEn(t, [[0, { x: SI.x - 0.06, z: SI.z + 0.62, y: lerp(-0.62, -0.2, u), giro: Math.PI, inclina: 0.42, ...BRAZOS.apoyado, manoI: [0.36, 0.42, 0.2], manoD: [-0.36, 0.42, 0.2], ...aC(0.2, 0.3), ...ATENTO, ...mira(0.4, -0.8) }], [r2(T.q3s + 0.2), { ...aC(-0.2, 0.24), ...ATENTO, ...mira(-0.4, -0.7), cejas: { alto: 0.9, ang: 0.1 } }, 0.18], [r2(T.g4c + 0.06), { ...aC(0.0, -0.12), ...FELIZ, cejas: { alto: 0.9, ang: 0.0 } }, 0.16]]);
   } else {
     const base = { ...GC, ...BRAZOS.costado, manoI: [0.2, 0.1, 0.3], manoD: [-0.2, 0.1, 0.3] };
     if (pa === "P4" || pa === "P4q" || pa === "Q1") p = poseEn(t, [[0, { ...base, ...aC(-0.2, 0.06), ...ATENTO }], [r2(T.p4q + 0.1), { ...aC(-0.3, 0.0), ...ORGULLO }, 0.2]]);

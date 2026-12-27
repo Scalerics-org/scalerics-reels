@@ -786,7 +786,7 @@ function poseGerardo(t) {
     else { p = poseEn(t, [[0, { ...base, ...aC(0.3, 0.14), ...ATENTO, ...mira(0.6, -0.4) }]]); let u = 0; for (const b of T.bo) u = Math.max(u, sg(t, b - 0.2, b - 0.05) * (1 - sg(t, b + 0.02, b + 0.14))); ofrecer(p, 0.35 + 0.65 * eio(u)); }
     if (LIMPIO && pa === "P1") { p.inclina = 0.8; p.y = -0.48; p.x = KL - 0.4; p.cabeza = { giro: 0.25, asiente: -0.25, ladea: 0 }; p.ojos = { x: 0.6, y: -0.5, abiertos: 1 }; }   // solo la portada: la cara en cuadro
   } else if (pa === "Q3s") {
-    const u = eo(sg(t, T.q3s - 0.05, T.q3s + 0.3)); p = poseEn(t, [[0, { x: SI.x - 0.06, z: SI.z + 0.62, y: lerp(-0.62, -0.2, u), giro: Math.PI, inclina: 0.42, ...BRAZOS.apoyado, manoI: [0.36, 0.42, 0.2], manoD: [-0.36, 0.42, 0.2], ...aC(0.2, 0.3), ...ATENTO, ...mira(0.4, -0.8) }], [r2(T.q3s + 0.42), { ...aC(-0.2, 0.24), ...ATENTO, ...mira(-0.4, -0.7), cejas: { alto: 0.9, ang: 0.1 } }, 0.22], [r2(T.g4c + 0.34), { ...aC(0.0, -0.12), ...FELIZ, cejas: { alto: 0.9, ang: 0.0 } }, 0.2]]);
+    const u = eo(sg(t, T.q3s - 0.2, T.q3s + 0.15)); p = poseEn(t, [[0, { x: SI.x - 0.06, z: SI.z + 0.62, y: lerp(-0.62, -0.2, u), giro: Math.PI, inclina: 0.42, ...BRAZOS.apoyado, manoI: [0.36, 0.42, 0.2], manoD: [-0.36, 0.42, 0.2], ...aC(0.2, 0.3), ...ATENTO, ...mira(0.4, -0.8) }], [r2(T.q3s + 0.2), { ...aC(-0.2, 0.24), ...ATENTO, ...mira(-0.4, -0.7), cejas: { alto: 0.9, ang: 0.1 } }, 0.18], [r2(T.g4c + 0.06), { ...aC(0.0, -0.12), ...FELIZ, cejas: { alto: 0.9, ang: 0.0 } }, 0.16]]);
   } else {
     const base = { ...GC, ...BRAZOS.costado, manoI: [0.2, 0.1, 0.3], manoD: [-0.2, 0.1, 0.3] };
     if (pa === "P4" || pa === "P4q" || pa === "Q1") p = poseEn(t, [[0, { ...base, ...aC(-0.2, 0.06), ...ATENTO }], [r2(T.p4q + 0.1), { ...aC(-0.3, 0.0), ...ORGULLO }, 0.2]]);
@@ -879,13 +879,13 @@ function luces(x0, alReves) {
 }
 scene.add(rim.target);
 // la que cae del hocico en P4c: parte de la barbita, rebota dos veces en el acero y queda
-const BARBA = V3(0.142, -0.05, 0.1), BARBA0 = V3(0.095, -0.035, 0.07)   // la pastilla estaba adentro del pelo del cachete: asoma recién en la pausa
+const BARBA = V3(0.142, -0.05, 0.13), BARBA0 = V3(0.095, -0.035, 0.07)   // la pastilla estaba adentro del pelo del cachete: asoma recién en la pausa
 const alza = (a) => PR * Math.abs(Math.sin(a)) + (PH / 2) * (Math.abs(Math.cos(a)) - Math.cos(a));   // para que el disco girado apoye en el acero sin hundirse
 const _w = new THREE.Vector3();
 function pastillaCae(t) {
-  coco.raiz.updateMatrixWorld(true); const a = coco.hk.localToWorld(BARBA0.clone().lerp(BARBA, eio(sg(t, T.p4c + 0.1, T.p4c + 0.36)))), b = PMESA, D = T.tic - T.cae;
+  coco.raiz.updateMatrixWorld(true); const a = coco.hk.localToWorld(BARBA0.clone().lerp(BARBA, eio(sg(t, T.p4c + 0.17, T.p4c + 0.27)))), b = PMESA, D = T.tic - T.cae;
   if (t < T.cae) return { p: a, r: [0.9, 0.35, 0.25], k: 0 };
-  if (t < T.tic) { const u = (t - T.cae) / D; return { p: V3(lerp(a.x, b.x - 0.05, u), lerp(a.y, b.y + alza(3.1), u * u), lerp(a.z, b.z - 0.02, Math.min(1, u * 1.6))), r: [0.9 + u * 2.2, 0.35, 0.25 + u], k: 1 }; }
+  if (t < T.tic) { const u = (t - T.cae) / D; return { p: V3(lerp(a.x, b.x - 0.05, u), lerp(a.y, b.y + alza(3.1), u * u), lerp(a.z, b.z - 0.02, Math.min(1, u * 1.6)) + 0.03 * Math.sin(Math.min(1, u * 2) * Math.PI)), r: [0.9 + u * 2.2, 0.35, 0.25 + u], k: 1 }; }
   const v = t - T.tic; for (const [t0, d, h, x0, x1] of [[0, 0.2, 0.05, -0.05, -0.018], [0.2, 0.11, 0.016, -0.018, 0]]) if (v < t0 + d) { const u = (v - t0) / d; return { p: V3(b.x + lerp(x0, x1, u), b.y + h * 4 * u * (1 - u) + alza(3.1 + 3.18 * sg(v, 0, 0.31)), b.z - 0.02 * (1 - sg(v, 0, 0.3))), r: [3.1 + 3.18 * sg(v, 0, 0.31), 0.6 * sg(v, 0, 0.31), 0.5 * (1 - sg(v, 0, 0.31))], k: 1 }; }
   return { p: b.clone(), r: [0, 0.6, 0], k: 1 };
 }
@@ -915,8 +915,8 @@ function renderAt(tIn) {
   // las tres bolitas (la del medio ya lleva la pastilla adentro): las que faltan esperan en la palma; cada una vuela a la boca, por debajo de la nariz
   BOL.forEach((b, i) => {
     if (pa === "Q3m") { b.visible = true; b.scale.setScalar(0.062); b.position.set(PLA.position.x + (i - 1) * 0.118, 0.066, PLA.position.z); if (i === 1) { const q = sg(t, T.mete - 0.1, T.mete) * (1 - sg(t, T.mete + 0.06, T.mete + 0.22)), z = Math.sin(sg(t, T.mete + 0.18, T.mete + 0.42) * Math.PI); b.scale.set(0.062 * (1.04 + 0.2 * q), 0.062 * (1.04 - 0.24 * q + 0.14 * z), 0.062 * (1.04 + 0.2 * q)); b.position.y -= 0.012 * q; } return; }
-    b.visible = pa === "Q3b" && t < T.bo[i]; if (!b.visible) return; const n = T.bo.filter((a) => t >= a - VUELO).length, k = Math.max(0, i - n), u = sg(t, T.bo[i] - VUELO, T.bo[i]);
-    alaBoca(b, mano.clone().add(V3([0, 0.07, -0.055][k], 0.035 + (k > 0 ? 0 : 0.012), [0.04, -0.01, 0.0][k])), u, 0.05); b.rotation.x = i + u * 4; });
+    b.visible = pa === "Q3b" && t < T.bo[i]; if (!b.visible) return; const u = sg(t, T.bo[i] - VUELO, T.bo[i]);
+    alaBoca(b, mano.clone().add(V3([-0.055, -0.012, -0.098][i], [0.1, 0.03, 0.03][i], [0.015, 0.02, 0.02][i])), u, 0.05); b.rotation.x = i + u * 4; });
   PLA.visible = pa === "Q3m";
   // ---- la pastilla ----
   PAS.visible = false; let sp = null;
@@ -927,7 +927,7 @@ function renderAt(tIn) {
   else if (pa === "P2s") enBoca(t - T.tac2, lugar(0), -9); else if (pa === "P2t") enBoca(t - T.tac3, lugar(6), -9);
   else if (esta("P4c", "P4i")) { const q = pastillaCae(pa === "P4i" ? T.tic + 1 : pa === "P4c" ? t : 0); PAS.visible = true; PAS.position.copy(q.p); if (q.k === 0) { coco.hk.getWorldQuaternion(_q); PAS.quaternion.copy(_q); PAS.rotateZ(-1.0); PAS.rotateX(0.5); } else PAS.rotation.set(...q.r); PAS.scale.setScalar(1); if (t > T.tic - 0.025 && pa !== "P4" && pa !== "P4q") sp = PMESA; }
   if (pa === "Q3m") {   // la MISMA pastilla escupida, en la mano de Gerardo: entra en la bolita del medio y la bolita se cierra
-    PAS.visible = t < T.mete + 0.08; const m = manoMundo(gerardo, "I", _a), h = sg(t, T.mete, T.mete + 0.08); PAS.position.set(BOL[1].position.x, Math.max(0.1, m.y - 0.045) - 0.045 * h, BOL[1].position.z + lerp(0.034, 0.012, h)); PAS.rotation.set(0.85, 0, 0.0); PAS.rotateY(0.5); PAS.scale.setScalar(0.92); }
+    PAS.visible = t < T.mete + 0.08; const m = manoMundo(gerardo, "I", _a), h = sg(t, T.mete, T.mete + 0.08); PAS.position.set(BOL[1].position.x, Math.max(0.1, m.y - 0.035) - 0.045 * h, BOL[1].position.z + lerp(0.074, 0.034, h)); PAS.rotation.set(0.85, 0, 0.0); PAS.rotateY(0.5); PAS.scale.setScalar(0.92); }
   if (pa === "P1" || pa === "Q2c") sp = PAS.visible && t > (pa === "P1" ? T.tac1 : T.tac4) - 0.1 ? PILA : null;
   SOMB.pas.visible = !!sp; if (sp) { SOMB.pas.position.set(sp.x + 0.014, sp.y + 0.0006, sp.z + 0.004); SOMB.pas.scale.set(0.2, 0.17, 1); }
   const nf = pa === "P2t" ? 6 : pa === "P4s" ? 13 : 0; FILA.forEach((f, i) => { f.visible = i < nf; SFILA[i].visible = i < nf; });
@@ -945,7 +945,7 @@ function renderAt(tIn) {
   // ---- insertos ----
   const INS = { Q1t: INS_I, Q2: INS_W, Q2p: INS_W, Q3: INS_T }[pa];
   for (const I of INSERTOS) I.g.visible = I === INS;
-  if (INS) { ponerCam([0, 1.5, 3, 0, 1.5, 0, 50], t); camera.updateMatrixWorld(true); const esc = lerp(1.0, 1.03, eo(sg(t, pl[1], pl[1] + 1.4))); INS.g.position.set(0, 0, -1); INS.g.scale.setScalar(halfK() * PXK * esc * (INS === INS_W ? 1.06 : 1.06)); }
+  if (INS) { ponerCam([0, 1.5, 3, 0, 1.5, 0, 50], t); camera.updateMatrixWorld(true); const esc = lerp(1.0, 1.03, eo(sg(t, pl[1], pl[1] + 1.4))); INS.g.position.set(0, 0, -1); INS.g.scale.setScalar(halfK() * PXK * esc * (INS === INS_W ? 1.06 : 1.03)); }
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
   // ---- tarjetas ----
   AVISOS.length = 0; for (const k in GL) GL[k].visible = false;

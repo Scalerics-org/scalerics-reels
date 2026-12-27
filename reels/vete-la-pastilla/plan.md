@@ -1,5 +1,8 @@
 # vete-la-pastilla · plan · VETERINARIAS, dolor + solución (3D real), ~48,9 s estimados
 
+> **Quedó así en el reel (manda sobre lo de abajo, que es el plan original):** salieron "Probá con queso." (03) y "Mi refuerzo." (14); 13 = "Yo me entero."; la pastilla es coral; el celular va en la mano de Gerardo;
+> plano nuevo del platito entre Q3i y las bolitas; el refuerzo está sobre la mesa en Q4; el celular dice "Fijate que la trague." y "No le des otra: ella te dice cómo seguir.". Portada: `chica` "¿La tomó?", `grande` "El jamón, sí.". Tiempos reales en NOTAS-constructor.md.
+
 **De qué trata.** Gerardo le da a Coco la pastilla escondida en jamón. Coco come el jamón y deja la pastilla. Con queso y con pollo parece que la toma, pero las va dejando en fila atrás del sillón. A la semana
 vuelve igual, más gordo, y la consulta se repite sin cobrar. Parte 2: la indicación sale al cerrar la consulta, "La escupió" le llega a Inés en el momento, ella decide, y Coco toma las catorce. Después se come el jamón del refuerzo de Gerardo.
 
@@ -18,7 +21,7 @@ vuelve igual, más gordo, y la consulta se repite sin cobrar. Parte 2: la indica
 |---|---|---|---|---|---|
 | 01-ines | Inés | Sulafat | ¿Tomó la pastilla? | P1 | por teléfono, de rutina, amable |
 | 02-gerardo | Gerardo | Zubenelgenubi | El jamón, sí. | P1 y Q5 (mismo audio) | sincero, un poco apenado; pausa corta en la coma |
-| 03-ines | Inés | Sulafat | Probá con queso. | P1 | paciente; pro-BÁ |
+| 03-ines (salió) | Inés | Sulafat | Probá con queso. | P1 | paciente; pro-BÁ |
 | 04-gerardo | Gerardo | Zubenelgenubi | ¡La tomó! | P2 dos veces y Q3 (mismo audio) | triunfal, bajito, para no asustar a Coco |
 | 05-bruno | Bruno | Schedar | ¿Media o una qué? | P3 | al teléfono, perdido, sin enojo |
 | 06-ines | Inés | Sulafat | La pata, igual. Coco, no. | P4 | profesional; pausa entre las dos frases |
@@ -28,8 +31,8 @@ vuelve igual, más gordo, y la consulta se repite sin cobrar. Parte 2: la indica
 | 10-gerardo | Gerardo | Zubenelgenubi | El queso, sí. | P4 | el mismo cantito de la 02, más chiquito |
 | 11-narrador | Narrador | Rasalgethi | Catorce recordatorios más tarde. | cartel | caricaturesco |
 | 12-gerardo | Gerardo | Zubenelgenubi | ¿Y si la escupe? | Q1 | duda razonable |
-| 13-ines | Inés | Sulafat | Me entero. | Q1 | segura, media sonrisa |
-| 14-gerardo | Gerardo | Zubenelgenubi | Mi refuerzo. | Q5 | lo reconoce de a poco |
+| 13-ines | Inés | Sulafat | Yo me entero. | Q1 | segura, media sonrisa |
+| 14-gerardo (salió) | Gerardo | Zubenelgenubi | Mi refuerzo. | Q5 | lo reconoce de a poco |
 | 15-ines | Inés | Sulafat | Tres bolitas. En la del medio. | Q3 | por teléfono, como quien pasa un truco |
 | 16-ines | Inés | Sulafat | La pata, perfecta. | Q4 | contenta; el mismo arranque de la 06 |
 | 17-bruno | Bruno | Schedar | ¿Y este pan? | Q5 | curioso |
@@ -94,4 +97,4 @@ La música se corta en la pausa de P4 y en la de Q4: el mismo silencio, y en la 
 
 ## Portada
 Cuadro limpio de P1 (~2,4 s, `fondo_limpio`, sin gancho, burbujas ni logo): Coco a cámara, relamiéndose, la pastilla grande adelante y Gerardo al lado. Todo en la mitad de arriba.
-`chica` "El jamón, sí." · `grande` "¿La tomó?" · `sello` "VETERINARIAS" · acento y sello `#5ce611` · fondo `#0b1220` · velo "11,18,32".
+`chica` "¿La tomó?" · `grande` "El jamón, sí." · `sello` "VETERINARIAS" · acento y sello `#5ce611` · fondo `#0b1220` · velo "11,18,32".

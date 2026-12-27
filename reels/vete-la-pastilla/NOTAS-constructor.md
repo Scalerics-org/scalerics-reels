@@ -56,3 +56,8 @@ Q1 24,30 · Q1t 25,00 · Q1m 26,58 · Q1i 27,70 · Q2 28,94 · Q2c 30,30 (tac 30
 - **Textos:** "cada 12 horas · con comida" · "Fijate que la trague." · "No le des otra: ella te dice cómo seguir." · rótulo 9 → 2 más chico y abajo (el refuerzo queda a la vista en todo Q4). Carteles y chips desde y 285.
 - **Sonido:** pizzicato comprimido (`COMP`) y casi sin agache (`DUCK` 0,08); tac con más madera y menos tick.
 - **Portada:** "¿La tomó?" / "El jamón, sí.", Gerardo entero y claro, el sello debajo de la escena.
+
+# Ronda 2 → final (mismos tiempos, voces y duración)
+- Bolitas en triángulo sobre la palma; la pastilla sale del cachete en ~0,1 s y 3 cm más afuera (queda 1 cuadro asomando entre mechones); en el platito va por delante de los dedos.
+- Tablet con 3 % menos de zoom; el brillo del ojo de atrás se esconde (`ojoLejano`, desde 0,3 rad), también en la portada; rótulo de las 40 llamadas 0,3 s antes (y el tercer mensaje 0,22 s antes); en Q3s Gerardo asoma antes y ya tiene la boca a la vista cuando habla.
+- Relamido con la lengua, clics de botones 50-90 ms antes, segundo rebote 40 ms antes.

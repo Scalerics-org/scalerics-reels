@@ -1,7 +1,7 @@
 [los tiempos entre corchetes son los estimados del plan; los reales están en NOTAS-constructor.md]
 [sin narrador Orus salvo la toma del cartel: el chiste va en burbujas y en Coco, que come todo menos la pastilla; la solución va en la interfaz recreada (indicación al cerrar la consulta, recordatorio de la toma con "La tomó" / "La escupió", panel "Tratamientos") · tiempos ESTIMADOS: 48,9 s · parte 1 0-20,8 · cartel 20,8-23,1 · parte 2 23,1-45,8 · cierre 45,8-48,9 · parte 2 + cierre 25,8 s = 53 %]
 [parte 1 · el problema · el living de Gerardo y "Veterinaria Inés" · Coco lleva una venda en la pata delantera derecha]
-[0-4,7 · P1 · cuadro 0: "VETERINARIAS" gigante arriba (hasta 1,5 s) y el chip "Lunes, 19:00. Primera pastilla." · Coco, enorme, ya masticando jamón · Gerardo agachado al lado, contento; el celular en altavoz sobre la mesa ratona · la burbuja de Inés lleva cabecera "Veterinaria Inés" con teléfono]
+[0-4,7 · P1 · cuadro 0: "VETERINARIAS" gigante arriba (hasta 1,5 s) y el chip "Lunes, 19:00. Primera pastilla." · Coco, enorme, ya masticando jamón · Gerardo agachado al lado, contento; el celular en altavoz en la mano de Gerardo · la burbuja de Inés lleva cabecera "Veterinaria Inés" con teléfono]
 INES (por teléfono): ¿Tomó la pastilla?
 [Coco traga, se relame, baja la cabeza y apoya la pastilla en el piso, entera · tac · mira a cámara · 0,9 s]
 GERARDO: El jamón, sí.
@@ -28,7 +28,7 @@ NARRADOR: Catorce recordatorios más tarde.
 [23,1-27,4 · Q1 · chip "Lunes, 18:00. La consulta." · Inés con la tablet, Coco en la mesa · inserto: "Coco · 1 pastilla entera · cada 12 horas · con comida · 7 días · 14 tomas" · "Cargado por: Dra. Inés" · [Cerrar consulta] → "Indicación enviada a Gerardo ✓"]
 GERARDO: ¿Y si la escupe?
 INES: Yo me entero.
-[27,4-32,0 · Q2 · chip "Lunes, 19:00." · el MISMO encuadre del cuadro 0, sin jamón · el celular a pantalla llena: "Veterinaria Inés" · "Coco · Toma 1 de 14" · "1 pastilla entera, ahora, con comida." · "Fijate que la trague." · [La tomó] [La escupió] · vuelta: Coco se relame, deja la pastilla en el piso, tac, y mira a cámara, idéntico a P1 · Gerardo toca "La escupió" → "Le avisamos a la Dra. Inés. No le des otra: ella te dice cómo seguir."]
+[27,4-32,0 · Q2 · el celular a pantalla llena: "Veterinaria Inés" · "Coco · Toma 1 de 14" · "1 pastilla entera, ahora, con comida." · "Fijate que la trague." · [La tomó] [La escupió] · vuelta, el MISMO encuadre del cuadro 0, sin jamón, con el chip "Lunes, 19:00." hasta el tac: Coco deja la pastilla en el piso, tac, y mira a cámara, idéntico a P1 · Gerardo toca "La escupió" → "Le avisamos a la Dra. Inés. No le des otra: ella te dice cómo seguir."]
 [32,0-37,6 · Q3 · la tablet, push-in al panel "Tratamientos de hoy": "Coco · toma 1 de 14 · La escupió" (rojo apagado, arriba de todo) · "Mora · toma 3 de 10 · La tomó ✓" · "Negro · sin respuesta · Para llamar" · Inés llama]
 INES: Tres bolitas.
 [Gerardo mete la MISMA pastilla en la bolita del medio y la bolita se cierra]
