@@ -39,32 +39,32 @@ T.p1t = r2(fin("w3") + 0.04); T.p1c = r2(T.p1t + 0.62); T.o4 = r2(T.p1c + 0.08);
 T.p1m = r2(fin("o4") + 0.02); T.m5 = r2(T.p1m + 0.12);
 T.p1x = r2(fin("m5") + 0.06); T.w6 = r2(T.p1x + 0.12);
 // P2 · 14:00: la hoja de 2021 y la boleta · P2m "¿y la bomba de agua?" · P2o Óscar la busca en el techo: "Esa no la vi."
-T.p2 = r2(fin("w6") + 0.08); T.bol = r2(T.p2 + 0.36);
-T.p2m = r2(T.p2 + 1.2); T.m7 = r2(T.p2m + 0.12);
+T.p2 = r2(fin("w6") + 0.04); T.bol = r2(T.p2 + 0.26);
+T.p2m = r2(T.p2 + 1.4); T.m7 = r2(T.p2m + 0.12);
 T.p2o = r2(fin("m7") + 0.04); T.alza2 = r2(T.p2o + 0.06); T.o8 = r2(T.p2o + 0.5);
 // P3 · 17:30, capó cerrado: "Son dieciocho mil trescientos." / "¿No eran doce?" · P3o "Te dije más o menos." · P3w pausa 0,5 y "Sí. Yo entendí menos."
 T.p3 = r2(fin("o8") + 0.06); T.o9 = r2(T.p3 + 0.1); T.w10 = r2(fin("o9") + 0.08);
 T.p3o = r2(fin("w10") + 0.02); T.o11 = r2(T.p3o + 0.06);
 T.p3w = r2(fin("o11") + 0.02); T.w12 = r2(T.p3w + 0.5);
 // P4 · el billete: "Cien pesos." / "¿Más o menos?" / pausa 0,4, a cámara: "Justos."
-T.p4 = r2(fin("w12") + 0.1); T.rot = r2(T.p4 + 0.06); T.rot2 = r2(T.rot + 0.4); T.o13 = r2(T.p4 + 0.2); T.m14 = r2(fin("o13") + 0.04); T.sting = r2(fin("m14") + 0.12); T.o15 = r2(fin("m14") + 0.4);
+T.p4 = r2(fin("w12") + 0.1); T.rot = r2(T.p4 + 0.02); T.o13 = r2(T.p4 + 0.81); T.rot2 = r2(T.o13 - 0.04); T.m14 = r2(fin("o13") + 0.04); T.sting = r2(fin("m14") + 0.12); T.o15 = r2(fin("m14") + 0.4);
 const P1 = r2(fin("o15") + 0.12);
 const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.04));
 // ---- parte 2 ----
 // Q1 · el cuadro 0 con la tablet · Q1t la tablet: toque, filas de a una, total · Q1o "Y… dieciocho mil trescientos." · Q1w "¿Está escrito ahí?" / "No. Acá."
 T.q1 = P2; T.w1b = r2(P2 + 0.04);
 T.q1t = r2(fin("w1b") + 0.02); T.toca = r2(T.q1t + 0.36); T.f1 = r2(T.q1t + 0.52); T.f2 = r2(T.f1 + 0.24); T.f3 = r2(T.f2 + 0.24); T.f4 = r2(T.f3 + 0.24); T.tot = r2(T.f4 + 0.3);
-T.q1o = r2(T.q1t + 2.5); T.o18 = r2(T.q1o + 0.04);
+T.q1o = r2(T.q1t + 2.4); T.o18 = r2(T.q1o + 0.04);
 T.q1w = r2(fin("o18") + 0.02); T.alzaB = r2(T.q1w + 0.06); T.w3b = r2(T.q1w + 0.3); T.o19 = r2(fin("w3b") + 0.12); T.gira = r2(T.o19 + 0.3);
 // Q2 · el celular a pantalla llena: [Aprobar] → "Aprobado 9:02"
-T.q2 = r2(fin("o19") + 0.16); T.apr = r2(T.q2 + 1.45);
+T.q2 = r2(fin("o19") + 0.16); T.abre = r2(T.q2 + 0.62); T.apr = r2(T.q2 + 1.72);
 // Q3 · 14:00: "¿y la bomba de agua?" · Q3o la fila de la bomba en la tablet: "Esa sí la vi."
 T.q3 = r2(T.q2 + 2.5); T.m7b = r2(T.q3 + 0.08); T.q3o = r2(fin("m7b") + 0.04); T.fila = r2(T.q3o + 0.12); T.o20 = r2(T.q3o + 0.14);
 // Q4 · 17:30: "Son dieciocho mil trescientos." / pausa 0,4 / "¿Más o menos?" / "Justos." · Q4w "Eso entendí." y las 4 horas, $ 6.400
-T.q4 = r2(fin("o20") + 0.1); T.o9b = r2(T.q4 + 0.1); T.w21 = r2(fin("o9b") + 0.4); T.o15b = r2(fin("w21") + 0.12);
+T.q4 = r2(fin("o20") + 0.05); T.o9b = r2(T.q4 + 0.1); T.w21 = r2(fin("o9b") + 0.4); T.o15b = r2(fin("w21") + 0.12);
 T.q4w = r2(fin("o15b") + 0.04); T.w17 = r2(T.q4w + 0.12); T.rot3 = r2(T.o15b + 0.1);
 // Q5 · los tres otra vez: "Jefe, ¿y mi aumento?" / "Y… más o menos…" / pausa 0,5 / "Yo no leo nada." y quedan quietos
-T.q5 = r2(T.rot3 + 2.0); T.m22 = r2(T.q5 + 0.08); T.o2b = r2(fin("m22") + 0.16); T.alza5 = r2(T.o2b - 0.06); T.alzaW5 = r2(fin("o2b") + 0.02); T.alzaM5 = r2(T.alzaW5 + 0.2); T.m23 = r2(fin("o2b") + 0.56);
+T.q5 = r2(T.rot3 + 1.85); T.m22 = r2(T.q5 + 0.08); T.o2b = r2(fin("m22") + 0.16); T.alza5 = r2(T.o2b - 0.06); T.alzaW5 = r2(fin("o2b") + 0.02); T.alzaM5 = r2(T.alzaW5 + 0.2); T.m23 = r2(fin("o2b") + 0.56);
 // C · Óscar a cámara: "Comentá PRECIO…"
 T.c = r2(fin("m23") + 0.46); T.o24 = r2(T.c - 0.04);
 T.palabra = r2(T.o24 + Math.max(0.3, palT("o24", /PRECIO/i, 0.36) - 0.03));
@@ -135,7 +135,7 @@ const CHIP = `
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 60px; right: 60px; top: 128px; padding: 10px 4px 16px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
+    P .caja { position: absolute; left: 60px; right: 60px; top: 285px; padding: 10px 4px 16px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
     P .tx { font: 900 130px/1.03 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .tx + .tx { margin-top: 14px; }
     P .sel { position: relative; display: inline-block; padding: 0 22px; }
@@ -148,14 +148,13 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", 0, T.sube, "Lunes, 9:00.", "", 464],
-  ["s01c-chip", T.sube, T.p1w, "Lunes, 9:00.", "", 200],
-  ["s01b-etiqueta", T.sube, T.p1w, "Correa de distribución", "etq", 330, 56],
-  ["s02-chip", T.p2, T.p3, "Lunes, 14:00.", "", 200],
-  ["s03-chip", T.p3, T.p4, "Lunes, 17:30.", "", 200],
-  ["s05-chip", r2(P2 + 0.02), T.q1t, "Lunes, 9:00.", "verde", 200],
-  ["s07-chip", T.q3, T.q4, "14:00.", "verde", 200, 84],
-  ["s08-chip", T.q4, T.q4w, "17:30.", "verde", 200, 84],
+  ["s01-chip", T.sube, T.p1w, "Lunes, 9:00.", "", 285],
+  ["s01b-etiqueta", T.sube, T.p1w, "Correa de distribución", "etq", 412, 56],
+  ["s02-chip", T.p2, T.p3, "Lunes, 14:00.", "", 285],
+  ["s03-chip", T.p3, T.p4, "Lunes, 17:30.", "", 285],
+  ["s05-chip", r2(P2 + 0.02), T.q1t, "Lunes, 9:00.", "verde", 285],
+  ["s07-chip", T.q3, T.q4, "14:00.", "verde", 285, 84],
+  ["s08-chip", T.q4, T.q4w, "17:30.", "verde", 285, 84],
 ];
 for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
@@ -197,7 +196,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
         <g class="burbujas">
           <circle class="bu" cx="240" cy="1500" r="34" fill="none" stroke="${CR}" stroke-width="10"/>
           <circle class="bu" cx="1270" cy="1560" r="26" fill="none" stroke="${CR}" stroke-width="9"/>
-          <circle class="bu" cx="330" cy="1620" r="18" fill="none" stroke="${NAVY}" stroke-width="8"/>
+          <circle class="bu" cx="1240" cy="1900" r="18" fill="none" stroke="${NAVY}" stroke-width="8"/>
           <circle class="bu" cx="1290" cy="1400" r="40" fill="none" stroke="${NAVY}" stroke-width="10"/>
           <circle class="bu" cx="500" cy="1960" r="22" fill="none" stroke="${CR}" stroke-width="8"/>
           <circle class="bu" cx="560" cy="560" r="30" fill="none" stroke="${CR}" stroke-width="9"/>
@@ -249,10 +248,10 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 70px; right: 70px; top: 1462px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
-    P .a { font: 700 45px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
+    P .caja { position: absolute; left: 44px; right: 44px; top: 1462px; padding: 10px 12px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .a { font: 700 44px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
-    html: `      <div class="caja"><div class="a">El presupuesto exacto, en el momento</div><div class="b">scalerics.com</div></div>`,
+    html: `      <div class="caja"><div class="a">El presupuesto detallado, en el momento</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.85 }, { scale: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
   });
@@ -283,14 +282,14 @@ const lleno = (a, b, desde, techo = -40, o = {}) => s("bgm/pizzicato-lleno.wav",
 // ---- parte 1 ----
 // P1: música; el techo vacío casi en silencio
 const trapo = (a, b) => { for (let t = a; t < b; t += 0.42) s("sfx/k-cloth_1.wav", t, 0, { techo: -45, dur: 0.3, fin: 0.1 }); };
-calle(0, T.p4, -50); lleno(0, T.p1t, 0, -40); trapo(0.1, 1.3);
+calle(0, T.p1t, -50); calle(T.p1c, T.p3w, -50); lleno(0, T.p1t, 0, -40); trapo(0.1, 1.3);
 voz("w1", T.w1, 0.5); tic(T.alza + 0.12, -38); voz("o2", T.o2, 0.5); whoosh(T.p1w - 0.04, -46); tic(T.alzaW + 0.1, -38); voz("w3", T.w3, 0.5);
-aire(T.p1t, T.p1c, -52); tic(T.p1t + 0.3, -40); whoosh(T.p1c - 0.05, -45); lleno(T.p1c, T.p3w, 1.6, -40); voz("o4", T.o4, 0.5); whoosh(T.p1m - 0.04, -46); tic(T.p1m + 0.06, -38); voz("m5", T.m5, 0.5); whoosh(T.p1x - 0.04, -46); voz("w6", T.w6, 0.5);
+aire(T.p1t, T.p1c, -62); whoosh(T.p1c - 0.05, -45); lleno(T.p1c, T.p3w, 1.6, -40); voz("o4", T.o4, 0.5); whoosh(T.p1m - 0.04, -46); voz("m5", T.m5, 0.5); whoosh(T.p1x - 0.04, -46); voz("w6", T.w6, 0.5);
 // P2: la hoja, la boleta que cae, la bomba
 whoosh(T.p2 - 0.04, -45); s("sfx/papel.wav", T.p2 + 0.02, 0, { techo: -39, dur: 0.4, fin: 0.15 }); s("sfx/k-book_place_1.wav", T.bol + 0.12, 12, { techo: -38, pico: -8, extra: 2 });
 whoosh(T.p2m - 0.04, -46); s("sfx/k-metal-click.wav", T.p2m + 0.04, 0, { techo: -38 }); voz("m7", T.m7, 0.5); whoosh(T.p2o - 0.04, -47); tic(T.alza2 + 0.1, -38); voz("o8", T.o8, 0.5);
 // P3: la música se corta en la pausa
-whoosh(T.p3 - 0.04, -45); voz("o9", T.o9, 0.5); voz("w10", T.w10, 0.5); voz("o11", T.o11, 0.5); voz("w12", T.w12, 0.5);
+whoosh(T.p3 - 0.04, -45); voz("o9", T.o9, 0.5); voz("w10", T.w10, 0.5); voz("o11", T.o11, 0.5); aire(T.p3w, T.w12, -62); voz("w12", T.w12, 0.5);
 // P4: el billete, sin música; dos golpes de plata y el stinger al mirar a cámara
 whoosh(T.p4 - 0.04, -46); aire(T.p4, P1, -51); s("sfx/k-book_place_1.wav", T.rot + 0.02, 12, { techo: -38, pico: -8, extra: 1 }); s("sfx/glitch-1.mp3", T.rot2, 0, { techo: -37, dur: 0.45, fin: 0.15 }); voz("o13", T.o13, 0.5); voz("m14", T.m14, 0.5); s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.6, fin: 0.25 }); voz("o15", T.o15, 0.5);
 // ---- cartel ----
@@ -303,18 +302,19 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 lleno(P2 + 0.1, T.o2b + 0.9, 0.8, -43, { fi: 0.3 }); calle(P2, T.q2, -51); calle(T.q3, T.alzaW5, -51);
 voz("w1", T.w1b, 0.5); whoosh(T.q1t - 0.04, -46); toque(T.toca, -37); for (const k of ["f1", "f2", "f3", "f4"]) pop(T[k] + 0.02, -39); ding(T.tot + 0.04, -37);
 whoosh(T.q1o - 0.04, -46); voz("o18", T.o18, 0.5); whoosh(T.q1w - 0.04, -46); tic(T.alzaB + 0.1, -38); voz("w3", T.w3b, 0.5); voz("o19", T.o19, 0.5); whoosh(T.gira, -41);
-whoosh(T.q2 - 0.04, -46); noti(T.q2 + 0.24, -38); toque(T.apr, -37); ding(T.apr + 0.1, -38);
+whoosh(T.q2 - 0.04, -46); noti(T.q2 + 0.06, -38); whoosh(T.abre - 0.06, -42); toque(T.apr, -37); ding(T.apr + 0.1, -38);
 whoosh(T.q3 - 0.04, -46); s("sfx/k-metal-click.wav", T.q3 + 0.04, 0, { techo: -38 }); voz("m7", T.m7b, 0.5); whoosh(T.q3o - 0.04, -46); ding(T.fila + 0.02, -38); voz("o20", T.o20, 0.5);
-whoosh(T.q4 - 0.04, -46); voz("o9", T.o9b, 0.5); voz("w21", T.w21, 0.5); voz("o15", T.o15b, 0.5); whoosh(T.q4w - 0.04, -46); pop(T.rot3 + 0.03, -39); ding(T.rot3 + 0.2, -38); voz("w17", T.w17, 0.5);
+whoosh(T.q4 - 0.04, -46); voz("o9", T.o9b, 0.5); voz("w21", T.w21, 0.5); voz("o15", T.o15b, 0.5); whoosh(T.q4w - 0.04, -46); s("sfx/k-cloth_1.wav", T.q4w - 0.02, 12, { techo: -38, dur: 0.35, fin: 0.12 }); pop(T.rot3 + 0.03, -39); ding(T.rot3 + 0.2, -38); voz("w17", T.w17, 0.5);
 // Q5: los tres; la música se corta en la pausa
-whoosh(T.q5 - 0.04, -46); voz("m22", T.m22, 0.5); tic(T.alza5 + 0.12, -38); voz("o2", T.o2b, 0.5); aire(T.alzaW5, T.c, -52); tic(T.alzaW5 + 0.12, -38); tic(T.alzaM5 + 0.12, -38); voz("m23", T.m23, 0.5);
+whoosh(T.q5 - 0.04, -46); voz("m22", T.m22, 0.5); tic(T.alza5 + 0.12, -38); voz("o2", T.o2b, 0.5); aire(T.alzaW5, T.c, -62); tic(T.alzaW5 + 0.12, -38); tic(T.alzaM5 + 0.12, -38); voz("m23", T.m23, 0.5);
 // C · Óscar a cámara
 lleno(T.c - 0.02, DUR, 8.0, -40, { fi: 0.1, fin: 0.6 });
 whoosh(T.c - 0.08, -44); voz("o24", T.o24, 0.5); pop(T.palabra + 0.02, -40); pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja (no en las pausas mudas)
 for (const k of ["w1", "o2", "w3", "m5", "w6", "m7", "o8", "o9", "w10", "o11", "o13", "m14", "w1b", "o18", "w3b", "o19", "m7b", "o20", "o9b", "w21", "o15b", "w17", "m22", "o2b"]) pop(T[k] - 0.04, -45);
-// duck de la cama (~-7 dB) mientras habla alguien
-for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a < 0.4 ? -1 : a, b, 0.6])]; }
+// duck de la cama mientras habla alguien (r1: 0,6 → 0,1: la música se oye bajo la voz y el corte de las pausas se nota)
+const DUCK_VOZ = Number(process.env.DUCK_VOZ ?? 0.1);
+for (const x of S) if (x[0].startsWith("bgm/") && !x[3].sinDuck) { x[3].duck = [...(x[3].duck || []), ...VOZ.filter(([a, b]) => b >= x[1] && a <= x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a < 0.4 ? -1 : a, b, DUCK_VOZ])]; }
 // en los tramos SIN voz la cama baja (HUECO_K): los huecos quedan ≤ -31 LUFS con los efectos adelante
 const HUECO_K = Number(process.env.HUECO_K ?? 0.3);   // (r1) 0,42 → 0,3: los huecos no quedan en pozo
 {

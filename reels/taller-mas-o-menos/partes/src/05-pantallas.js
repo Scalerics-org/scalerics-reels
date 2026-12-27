@@ -31,23 +31,34 @@ function dibujarPres(sel, p, n, u, ut) {
 function dibujarFila(u) {
   const k = `f|${Math.round(u * 12)}`; if (yaDib(pantTabT, k)) return; const { x } = pantTabT.userData; cabTab(x, "Presupuesto", "SBC 4127 · Walter");
   const s = 0.9 + 0.1 * bk(u); x.save(); x.translate(480, 660); x.scale(s, s); x.fillStyle = u > 0 ? "#5ce611" : "#ffffff"; rr(x, -446, -390, 892, 780, 70); x.strokeStyle = "#0b1220"; x.lineWidth = 14; x.beginPath(); x.roundRect(-446, -390, 892, 780, 70); x.stroke();
-  txt(x, "Bomba de agua", 0, -250, 900, 102, "#0b1220", "center"); txt(x, "$ 3.800", 0, -62, 900, 212, "#0b1220", "center"); if (u > 0) { x.fillStyle = "#0b1220"; x.beginPath(); x.arc(0, 208, 122 * bk(u), 0, 7); x.fill(); tilde(x, 4, 214, 122 * bk(u), "#5ce611", 32); } x.restore();
+  txt(x, "Bomba de agua", 0, -250, 900, 94, "#0b1220", "center"); txt(x, "$ 3.800", 0, -62, 900, 190, "#0b1220", "center"); if (u > 0) { x.fillStyle = "#0b1220"; x.beginPath(); x.arc(0, 208, 122 * bk(u), 0, 7); x.fill(); tilde(x, 4, 214, 122 * bk(u), "#5ce611", 32); } x.restore();
   x.fillStyle = "#3fa60a"; rr(x, 34, 1120, 892, 126, 34); tilde(x, 104, 1180, 50, "#efeee5", 14); txt(x, "Precios cargados hoy", 158, 1186, 800, 66, "#ffffff"); pantTabT.needsUpdate = true;
 }
 // ---- el celular de Walter a pantalla llena (Q2) ----
 const celT = lienzo(1080, 1920, () => {});
 const CELU = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: celT, transparent: true, depthTest: false, toneMapped: false })); CELU.renderOrder = 30; CELU.layers.set(1); camera.add(CELU);
-function dibujarCel(ap, p) {
-  const k = `c|${ap}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData;
+// ab: 0 = el aviso entrante, 1 = el presupuesto abierto (sube desde abajo); av: el aviso cayendo
+function dibujarCel(ab, av, ap, p) {
+  const k = `c|${Math.round(ab * 14)}|${Math.round(av * 10)}|${ap}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData;
   x.clearRect(0, 0, 1080, 1920); x.fillStyle = "#2c4268"; x.fillRect(0, 0, 1080, 1920);
   x.fillStyle = "rgba(5,10,20,0.45)"; rr(x, 78, 136, 960, 1690, 104); x.fillStyle = "#0b1220"; rr(x, 60, 110, 960, 1690, 104); x.strokeStyle = "#5b78a6"; x.lineWidth = 6; x.beginPath(); x.roundRect(63, 113, 954, 1684, 101); x.stroke();
+  x.save(); x.beginPath(); x.roundRect(92, 142, 896, 1626, 76); x.clip();
+  if (ab < 1) {   // bloqueado: la hora y el aviso
+    x.fillStyle = "#16243d"; x.fillRect(92, 142, 896, 1626); txt(x, "9:01", 540, 470, 900, 230, "#efeee5", "center");
+    x.save(); x.translate(0, -260 * (1 - eo(av))); x.globalAlpha = av; x.fillStyle = "#efeee5"; rr(x, 122, 690, 836, 460, 60); x.strokeStyle = "#5ce611"; x.lineWidth = 12; x.beginPath(); x.roundRect(122, 690, 836, 460, 60); x.stroke();
+    x.fillStyle = "#5ce611"; rr(x, 164, 738, 104, 104, 28); x.strokeStyle = "#0b1220"; x.lineWidth = 9; x.lineCap = "round"; for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(190, 768 + i * 23); x.lineTo(i === 2 ? 222 : 242, 768 + i * 23); x.stroke(); }
+    txt(x, "Mecánica Óscar", 296, 794, 900, 74); txt(x, "te mandó un", 164, 936, 900, 100); txt(x, "presupuesto", 164, 1056, 900, 112, "#2f7d10"); x.restore();
+  }
+  if (ab > 0) { x.save(); x.translate(0, 1626 * (1 - eo(ab)));
   x.fillStyle = "#efeee5"; rr(x, 92, 142, 896, 1626, 76); x.save(); x.beginPath(); x.roundRect(92, 142, 896, 1626, 76); x.clip(); x.fillStyle = "#16243d"; x.fillRect(92, 142, 896, 312); x.fillStyle = "#5ce611"; x.fillRect(92, 454, 896, 12); x.restore();
-  x.fillStyle = "#0b1220"; rr(x, 430, 158, 220, 44, 22); txt(x, "Mecánica Óscar", 140, 290, 900, 88, "#efeee5"); txt(x, "Presupuesto · SBC 4127", 140, 390, 800, 58, "#5ce611");
+  txt(x, "Mecánica Óscar", 140, 290, 900, 88, "#efeee5"); txt(x, "Presupuesto · SBC 4127", 140, 390, 800, 58, "#5ce611");
   txt(x, "Correa de distribución", 136, 540, 900, 68);
   FILAS.forEach(([a, b], i) => { const y = 600 + i * 114; x.fillStyle = "#ffffff"; rr(x, 124, y, 832, 102, 28); txt(x, a, 150, y + 53, 800, 52); txt(x, b, 934, y + 53, 900, 58, "#0b1220", "right"); });
   x.fillStyle = "#16243d"; rr(x, 124, 1076, 832, 224, 48); txt(x, "Total", 156, 1190, 900, 68, "#efeee5"); txt(x, TOTAL, 930, 1194, 900, 120, "#5ce611", "right");
   txt(x, "IVA incluido · Válido 10 días", 540, 1356, 700, 50, "#3b4759", "center");
   x.fillStyle = ap ? "#16243d" : "#5ce611"; rr(x, 124, 1420, 832, 196, 70); if (!ap) { x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(124, 1420, 832, 196, 70); x.stroke(); txt(x, "Aprobar", 540, 1522, 900, 116, "#0b1220", "center"); } else { x.fillStyle = "#5ce611"; x.beginPath(); x.arc(226, 1518, 64, 0, 7); x.fill(); tilde(x, 228, 1522, 64, "#0b1220", 18); txt(x, "Aprobado 9:02", 316, 1524, 900, 80, "#5ce611"); }
+  x.restore(); }
+  x.restore(); x.fillStyle = "#0b1220"; rr(x, 430, 158, 220, 44, 22);
   pulsoV(x, 540, 1518, p, 2.2); x.fillStyle = "#b4b2a3"; rr(x, 400, 1728, 280, 14, 7); celT.needsUpdate = true;
 }
 function ponerCelu(on) { CELU.visible = on; if (!on) return; const k = halfK(); CELU.position.set(0, 0, -1); CELU.scale.set(1080 * k, 1920 * k, 1); }

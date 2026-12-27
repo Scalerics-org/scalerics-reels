@@ -6,7 +6,7 @@ GL.o2 = crearGlobo(["Y… [más o menos…]"], 84);
 GL.w3 = crearGlobo(["¿Está escrito [ahí?]"], 84);
 GL.o4 = crearGlobo(["[Doce mil.]"], 124);
 GL.m5 = crearGlobo(["Yo leo [quince.]"], 100);
-GL.w6 = crearGlobo(["Leés mejor [vos.]"], 96);
+GL.w6 = crearGlobo(["Leés mejor vos,", "[Óscar.]"], 88);
 GL.m7 = crearGlobo(["¿Y la bomba", "[de agua?]"], 100);
 GL.o8 = crearGlobo(["Esa [no la vi.]"], 104);
 GL.o9 = crearGlobo(["Son [$ 18.300.]"], 104);
@@ -24,19 +24,19 @@ GL.w17 = crearGlobo(["Eso [entendí.]"], 104);
 GL.m22 = crearGlobo(["Jefe,", "¿y mi [aumento?]"], 88);
 GL.m23 = crearGlobo(["Yo no leo [nada.]"], 98);
 const ROT_ = {
-  p4a: crearRotulo([["Cobró $ 12.000.", null, 54], ["Repuestos: $ 11.900", null, 54]], 50),
-  p4b: crearRotulo([["4 horas de trabajo:", null, 54], ["$ 100", ROJO, 142]], 50),
-  q4: crearRotulo([["4 horas de trabajo:", null, 70], ["$ 6.400", VERDE, 170]], 50),
+  p4a: crearRotulo([["Cobró lo que dijo:", null, 74], ["$ 12.000", null, 150]], 50),
+  p4b: crearRotulo([["Cobró $ 12.000", null, 56], ["Repuestos: $ 11.900", null, 56], ["4 horas de trabajo:", null, 56], ["$ 100", ROJO, 142]], 50),
+  q4: crearRotulo([["4 horas de trabajo:", null, 64], ["$ 6.400", VERDE, 152]], 50),
 };
 // ================= CÁMARAS =================
 let planoActual = "P1";
 const CAM_0 = [-0.02, 1.12, 1.25, -0.02, 1.62, -2.6, 46.5];                 // el encuadre madre (P1, P1m, Q1, Q5): baja, apenas contrapicada
 const CAM_1W = [-0.03, 1.12, 0.62, -0.03, 1.64, -2.6, 48];           // más cerca (P1w, P1x, Q1w)
 const CAM_1T = [0.7, 1.5, -1.9, 0.75, 3.62, -3.0, 62];             // el techo vacío, desde abajo
-const CAM_1C = [0.4, 3.45, -0.55, -0.05, 1.27, -2.7, 53];            // desde el techo: las tres caras
-const CAM_2M = [0.25, 1.4, -0.45, 0.0, 1.55, -2.9, 46], CAM_2O = [0.35, 1.3, -0.3, 0.5, 1.58, -2.6, 46];
-const CAM_3 = [0.0, 1.3, 0.2, 0.0, 1.5, -2.6, 46], CAM_3O = [-0.72, 1.4, -0.6, 0.3, 1.55, -2.6, 46], CAM_3W = [0.72, 1.4, -0.6, -0.29, 1.51, -2.6, 46];
-const CAM_4 = [0.06, 1.35, 0.5, 0.06, 1.13, -2.6, 46], CAM_Q1O = [-0.5, 1.45, -0.35, 0.44, 1.4, -2.6, 46], CAM_A = [0.05, 1.42, -0.1, 0.05, 1.38, -2.9, 46];
+const CAM_1C = [0.4, 3.45, -0.45, 0.02, 1.56, -2.75, 54];            // desde el techo: las tres caras
+const CAM_2M = [0.25, 1.4, -0.45, 0.0, 1.63, -2.9, 46], CAM_2O = [0.35, 1.3, -0.3, 0.5, 1.58, -2.6, 46];
+const CAM_3 = [0.0, 1.3, 0.2, 0.0, 1.5, -2.6, 46], CAM_3O = [-0.72, 1.4, -0.6, 0.3, 1.64, -2.6, 46], CAM_3W = [0.72, 1.4, -0.6, -0.29, 1.6, -2.6, 46];
+const CAM_4 = [0.0, 1.35, 0.55, 0.0, 1.13, -2.6, 46], CAM_Q1O = [-0.5, 1.45, -0.35, 0.44, 1.4, -2.6, 46], CAM_A = [0.02, 1.42, -0.02, 0.02, 1.44, -2.9, 48];
 const CAM_4W = [0.72, 1.42, -0.35, -0.16, 1.36, -2.6, 46];
 const CAM_C = [0.0, 1.45, -0.4, 0.0, 1.12, -2.6, 45], OSC_C = { x: 0.0, z: -2.6 };
 const fijo = (T0, C, T1, k = 0.05) => [[T0, ...C], [T1, ...push(C, k)]];
@@ -62,7 +62,7 @@ const PLANOS = [
   ["Q1w", T.q1w, fijo(T.q1w, CAM_1W, T.q2, 0.03)],
   ["Q2", T.q2, "cel"],
   ["Q3", T.q3, fijo(T.q3, CAM_2M, T.q3o, 0.05)],
-  ["Q3o", T.q3o, fijo(T.q3o, CAM_A, T.q4, 0.05)],
+  ["Q3o", T.q3o, fijo(T.q3o, CAM_A, T.q4, 0.0)],
   ["Q4", T.q4, fijo(T.q4, CAM_3, T.q4w, 0.04)],
   ["Q4w", T.q4w, fijo(T.q4w, CAM_4W, T.q5, 0.05)],
   ["Q5", T.q5, fijo(T.q5, CAM_0, T.c, 0.05)],

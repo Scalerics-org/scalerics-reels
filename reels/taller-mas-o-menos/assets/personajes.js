@@ -345,8 +345,9 @@ export function crearPersonaje(cfg) {
   if (c.corbata) {
     // corbata floja: nudo bajo y un poco torcido, la pala cae sobre la panza
     const cm = mat(c.corbata, 0.5);
-    const nudo = mesh(rbox(0.055, 0.045, 0.03, 0.012), cm, 0.012, 0.425, radioEn(0.425) * 0.86 + 0.012); nudo.rotation.set(-0.35, 0, 0.18); cuerpo.add(nudo);
-    const pts = [0.4, 0.33, 0.26, 0.19, 0.14].map((y, i) => new THREE.Vector3(0.015 + i * 0.008, y, radioEn(y) * 0.86 + 0.012));
+    // (mas-o-menos r1) corbataAlta: el nudo pegado al cuello y la pala que nace adentro del nudo
+    const nudo = mesh(rbox(0.06, 0.055, 0.034, 0.014), cm, 0.012, c.corbataAlta ? 0.437 : 0.425, radioEn(0.425) * 0.86 + 0.012); nudo.rotation.set(-0.35, 0, 0.18); cuerpo.add(nudo);
+    const pts = (c.corbataAlta ? [0.43, 0.35, 0.26, 0.18, 0.12] : [0.4, 0.33, 0.26, 0.19, 0.14]).map((y, i) => new THREE.Vector3(0.015 + i * 0.008, y, radioEn(y) * 0.86 + 0.012));
     const pala = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.026, 6), cm); pala.scale.set(1.25, 1, 0.45); pala.position.z = pts[2].z * 0.55; cuerpo.add(pala);
   }
   // campera: un grupo separable (se saca) que engorda el torso, alarga y engrosa las mangas y tapa el delantal
@@ -489,6 +490,8 @@ export function crearPersonaje(cfg) {
     lengua.scale.set(w * 0.5, 0.012 + ab * 0.01, 0.014);
   }
 
+  // (mas-o-menos r1) nucaSuave: mechones chatos sobre el borde de atrás del casquete, que de perfil terminaba en una punta despegada
+  if (c.nucaSuave) for (let i = 0; i < 15; i++) { const az = 1.5 + (i / 14) * (Math.PI * 2 - 3.0), m = mesh(G.esfera, M.pelo, 0, 0, 0, 0.075, 0.062, 0.03); sobre(m, az, 0.13 + 0.12 * Math.abs(i - 7) / 7, 1.0); cabeza.add(m); }
   // pelo
   if (c.peinado === "texturado") {
     // varón: corto con textura, un poco despeinado arriba, mechones cortos hacia adelante y costados más cortos

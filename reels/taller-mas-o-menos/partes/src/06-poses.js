@@ -34,9 +34,9 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 // LOS PERSONAJES
 // =====================================================================================================
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
-const oscar = mkP({ ...ELENCO.oscar, franja: null, cuelloAlto: 0.03 });
-const maxi = mkP({ ...ELENCO.maxi, mangas: "largas" });
-const walter = mkP(ELENCO.walter);
+const oscar = mkP({ ...ELENCO.oscar, nucaSuave: true, franja: null, cuelloAlto: 0.03 });
+const maxi = mkP({ ...ELENCO.maxi, nucaSuave: true, mangas: "largas" });
+const walter = mkP({ ...ELENCO.walter, ojeras: null, mejillasBajas: true, nucaSuave: true, corbataAlta: true });
 const TODOS = [oscar, maxi, walter];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // (ya-que-estas r1) el cuello y el ruedo de la campera de Walter se cruzaban con la camisa
@@ -94,11 +94,11 @@ function poseWalter(t, pa) {
   }
   if (["P3", "P3w", "Q4", "Q4w"].includes(pa)) {
     const q = pa[0] === "Q", cam = pa === "P3" || pa === "Q4" ? CAM_3 : pa === "Q4w" ? CAM_4W : CAM_3W, pr = parado(WAL_3, t, cam, OSC_3, 0.64, W2(OSC_3, 1.5), E_AMABLE, 1.45, 0.5); pr.manoD = [-0.29, 0, 0.06]; pr.manoI = [0.28, 0.02, 0.1];
-    if (q) { pr.manoI = [0.2, 0.3, 0.34]; pr.codoI = [1, -0.5, -0.1]; pr.cel = 1; }
+    if (q) { pr.manoI = [0.2, 0.5, 0.38]; pr.codoI = [1, -0.6, -0.1]; pr.cel = 1; }
     if (pa === "P3" && t > T.w10 - 0.35) cara(pr, E_SORPRESA);
     if (pa === "P3w") { cara(pr, E_COMPRENDE); const n = Math.sin(sg(t, T.p3w + 0.1, T.p3w + 0.5) * Math.PI * 2) * 0.09 * (t < T.p3w + 0.5 ? 1 : 0); pr.cabeza.asiente += 0.04 + Math.abs(n); if (t > T.w12 + CORTE.w12) { pr.cabeza.ladea = 0.1; pr.manoI = lerpV(pr.manoI, [0.33, 0.36, 0.34], eio(sg(t, T.w12 + CORTE.w12 - 0.1, T.w12 + CORTE.w12 + 0.15))); pr.codoI = [1, -0.6, 0]; pr.palma = 1; } }
     if (pa === "Q4") { if (t > T.o9b + LEN.o9 - 0.1 && t < T.o15b + 0.3) cara(pr, { ojos: { abiertos: 0.84, feliz: 0 }, cejas: { alto: 0.05, ang: -0.15, asim: 0.5 }, boca: { sonrisa: -0.1, ancho: 0.86 } }); else if (t >= T.o15b + 0.3) cara(pr, E_AMABLE); }
-    if (pa === "Q4w") { cara(pr, E_CONTENTO); const v = eio(sg(t, T.q4w, T.q4w + 0.25)); pr.manoI = lerpV([0.2, 0.3, 0.34], [0.36, 0.56, 0.38], v); pr.codoI = [1, -0.7, 0]; pr.cel = 2; }
+    if (pa === "Q4w") { cara(pr, E_CONTENTO); const v = eio(sg(t, T.q4w - 0.1, T.q4w + 0.2)); pr.manoI = lerpV([0.32, 0.5, 0.38], [0.36, 0.58, 0.38], v); pr.codoI = [1, -0.7, 0]; pr.cel = 2; }
     return SPKr(pr, [T.w10, "w10", 0.85], [T.w12, "w12", 0.75], [T.w21, "w21", 0.8], [T.w17, "w17", 0.75]);
   }
   return null;
@@ -112,7 +112,7 @@ function poseOscar(t, pa) {
     if (pa === "P1") alTecho(pr, sube(t, T.alza)); if (pa === "P1w" || pa === "P1m") alTecho(pr, 1); if (pa === "P1c") aPunto(pr, VC(CAM_1C)); if (pa === "P1x") alTecho(pr, 1 - eio(sg(t, T.p1x + 0.1, T.p1x + 0.4)));
     if (pa === "Q1o") { cara(pr, E_NEUTRA); const L = mirarA(pr, V3(0.5, 0.95, -2.05), 0.4), v = eio(sg(t, T.o18 + CORTE.o18 + 0.1, T.o18 + CORTE.o18 + 0.4)); L.cabeza.asiente = 0.32; L.ojos.y = -0.7; poneMirada(pr, mirarMix(L, mirarA(pr, W2(WAL_0, 1.5), 0.5), v)); if (v > 0.5) cara(pr, E_AMABLE); }
     if (pa === "Q1w") { const g = eio(sg(t, T.gira - 0.05, T.gira + 0.25)); pr.tab = 1 + g; pr.manoI = lerpV(pr.manoI, [0.27, 0.16, 0.42], g); pr.manoD = lerpV(pr.manoD, [-0.25, 0.16, 0.42], g); if (g > 0.3) cara(pr, E_CONTENTO); }
-    if (pa === "Q5") { const v = eio(sg(t, T.m22 + CORTE.m22, T.m22 + CORTE.m22 + 0.3)); if (v > 0) { poneMirada(pr, mirarMix(mirarA(pr, W2(WAL_0, 1.5), 0.5), mirarA(pr, W2(MAX_0, 1.5), 0.75), v)); cara(pr, E_INCOMODO); } alTecho(pr, sube(t, T.alza5)); if (t > T.o2b) { pr.cejas = { alto: 0.6, ang: 0.65 }; const r = eio(sg(t, T.o2b, T.o2b + 0.4)); pr.manoI = lerpV(pr.manoI, [0.24, 0.92, 0.0], r); pr.codoI = [1, 0.1, -0.1]; } }
+    if (pa === "Q5") { const v = eio(sg(t, T.m22 + CORTE.m22, T.m22 + CORTE.m22 + 0.3)); if (v > 0) { poneMirada(pr, mirarMix(mirarA(pr, W2(WAL_0, 1.5), 0.5), mirarA(pr, W2(MAX_0, 1.5), 0.75), v)); cara(pr, E_INCOMODO); } alTecho(pr, sube(t, T.alza5)); if (t > T.o2b) { pr.cejas = { alto: 0.6, ang: 0.65 }; const r = eio(sg(t, T.o2b, T.o2b + 0.4)); pr.manoI = lerpV(pr.manoI, [0.0, 0.92, -0.36], r); pr.codoI = [0.7, 0.5, 0.2]; } }
     return SPKr(pr, [T.o2, "o2", 0.7], [T.o4, "o4", 0.75], [T.o18, "o18", 0.7], [T.o19, "o19", 0.75], [T.o2b, "o2", 0.7]);
   }
   if (pa === "P2o") { const pr = parado(OSC_0, t, CAM_2O, MAX_0, 0.8, V3(0.0, 1.4, -2.4), E_NEUTRA, 1.4, 0.4); alTecho(pr, sube(t, T.alza2)); if (t > T.o8 - 0.12) { pr.cejas = { alto: 0.3, ang: 0.75 }; pr.boca.sonrisa = -0.15; } return SPKr(pr, [T.o8, "o8", 0.6]); }
@@ -132,7 +132,7 @@ function poseOscar(t, pa) {
 function poseMaxi(t, pa) {
   if (MADRE.includes(pa) || pa === "P1c") {
     const pr = parado(MAX_0, t, CAM_0, AC(CAM_0), 0, W2(OSC_0, 1.5), E_NEUTRA, 1.45, 0.5); CINTURA(pr); poneMirada(pr, mirarA(pr, W2(pa === "P1" && t < T.o2 || pa === "Q1" ? WAL_0 : OSC_0, 1.5), 0.55));
-    if (pa === "P1c") aPunto(pr, VC(CAM_1C), eio(sg(t, T.o4 + 0.25, T.o4 + 0.55))); if (pa === "P1m") alTecho(pr, 1); if (pa === "P1x") alTecho(pr, 1 - eio(sg(t, T.p1x + 0.15, T.p1x + 0.45)));
+    if (pa === "P1c") aPunto(pr, VC(CAM_1C), eio(sg(t, T.p1c - 0.05, T.p1c + 0.2))); if (pa === "P1m") alTecho(pr, 1); if (pa === "P1x") alTecho(pr, 1 - eio(sg(t, T.p1x + 0.15, T.p1x + 0.45)));
     if (pa === "Q5") { cara(pr, { ojos: { abiertos: 1, feliz: 0.25 }, cejas: { alto: 0.7, ang: 0.2 }, boca: { sonrisa: 0.5, ancho: 0.98 } }); alTecho(pr, sube(t, T.alzaM5)); if (t > T.m23 - 0.05) pr.cejas = { alto: 0.4, ang: 0.2, asim: 0.3 }; }
     return SPKr(pr, [T.m5, "m5", 0.75], [T.m22, "m22", 0.8], [T.m23, "m23", 0.75]);
   }
