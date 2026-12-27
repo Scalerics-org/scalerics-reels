@@ -553,7 +553,7 @@ const susana = mkP({ nombre: "Susana", piel: PIEL.clara, pelo: 0xd2cfc8, peinado
   susana.cuerpo.traverse((o) => { if (o.isMesh && o.geometry.type === "LatheGeometry") o.parent.scale.set(1.035, 1, 1.05); });
 }
 // Graciela: ELENCO.clienta, la de siempre
-const graciela = mkP({ ...ELENCO.clienta });
+const graciela = mkP({ ...ELENCO.clienta, sinPatillas: true });
 const TODOS = [gustavo, susana, graciela];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 for (const s of [-1, 1]) { const pts = [[0.485, 0.17], [0.44, 0.235], [0.36, 0.262], [0.24, 0.288], [0.12, 0.296]].map(([y, r]) => V3(s * Math.sin(0.36) * r, y, Math.cos(0.36) * r * 0.87)); gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, 0.02, 10), M.navy2)); }   // la solapa del chaleco: borde limpio
@@ -612,26 +612,26 @@ const ROT_ = {
 };
 // ================= CÁMARA =================
 let planoActual = "P1";
-const CAM_0 = [0.62, 1.62, 3.98, -0.17, 1.52, -0.1, 41];         // el encuadre madre (P1, P3, Q1, Q2, Q4)
+const CAM_0 = [0.6, 1.62, 4.02, -0.19, 1.52, -0.1, 41];         // el encuadre madre (P1, P3, Q1, Q2, Q4)
 const CAM_T = [-0.3, 1.75, 2.75, -0.32, 1.62, -1.6, 48];        // Gustavo y el casillero
 const CAM_S = [0.85, 1.5, -0.55, -0.42, 1.4, 0.7, 45];           // Susana, desde el lado de Gustavo
-const CAM_SC = [0.72, 1.47, -0.5, -0.43, 1.42, 0.68, 41];        // Susana cerca
+const CAM_SC = [0.76, 1.47, -0.58, -0.43, 1.42, 0.68, 41];        // Susana cerca
 const CAM_V = [XL + 0.03, 1.6, 2.7, XL, 1.62, ZP, 40];           // el living con el revoque
 const CAM_F = [0.39, 1.68, 1.5, 0.37, 1.4, -0.74, 47];           // el abanico
 const CAM_L = [XL, 2.35, 3.6, XL, 1.8, ZP, 41];                // LA PARED (P2 y Q3l): no se mueve
 const CAM_G = [0.3, 1.5, 1.25, 0.38, 1.44, -0.74, 45];           // Gustavo solo
 const CAM_E = [-0.12, 1.24, 1.35, -0.12, 1.14, 0, 34];           // el tarro y la etiqueta
-const CAM_R = [0.6, 1.36, -1.42, 0.6, 1.06, -0.02, 41];          // Q3: la tablet y el tarro chico, del lado de Gustavo
+const CAM_R = [0.605, 1.36, -1.42, 0.605, 1.06, -0.02, 43];          // Q3: la tablet y el tarro chico, del lado de Gustavo
 const CAM_D = [0.66, 1.56, 3.55, -0.11, 1.42, -0.1, 41];          // plano a dos
-const CAM_QG = [0.62, 1.5, 1.7, 0.56, 1.38, -0.6, 46];
-const CAM_C = [0, 1.5, 1.45, 0, 1.0, -0.78, 53];
+const CAM_QG = [0.56, 1.5, 1.8, 0.5, 1.38, -0.6, 46];
+const CAM_C = [0, 1.5, 1.45, 0, 1.075, -0.78, 53];
 const PLANOS = [
-  ["P1", 0, [[0, ...CAM_0], [T.p1t, ...push(CAM_0, 0.06)]]],
+  ["P1", 0, [[0, ...CAM_0], [T.p1t, ...push(CAM_0, 0.04)]]],
   ["P1t", T.p1t, [[T.p1t, ...CAM_T], [T.p1s, ...push(CAM_T, 0.08)]]],
   ["P1s", T.p1s, [[T.p1s, ...CAM_S], [T.p1v, ...push(CAM_S, 0.06)]]],
   ["P1v", T.p1v, [[T.p1v, ...CAM_V], [T.p1f, ...push(CAM_V, 0.1)]]],
-  ["P1f", T.p1f, [[T.p1f, ...CAM_F], [T.p1c, ...push(CAM_F, 0.05)]]],
-  ["P1c", T.p1c, [[T.p1c, ...CAM_SC], [T.p2, ...push(CAM_SC, 0.07)]]],
+  ["P1f", T.p1f, [[T.p1f, ...CAM_F], [T.p1c, ...push(CAM_F, 0.02)]]],
+  ["P1c", T.p1c, [[T.p1c, ...CAM_SC], [T.p2, ...push(CAM_SC, 0.03)]]],
   ["P2", T.p2, [[T.p2, ...CAM_L], [T.p2b, ...CAM_L]]],
   ["P2b", T.p2b, [[T.p2b, ...CAM_L], [T.p3, ...CAM_L]]],
   ["P3", T.p3, [[T.p3, ...CAM_0], [T.p3f, ...push(CAM_0, 0.05)]]],
@@ -642,16 +642,16 @@ const PLANOS = [
   ["Q1", T.q1, [[T.q1, ...CAM_0], [T.q1t, ...push(CAM_0, 0.05)]]],
   ["Q1t", T.q1t, "nuevo"],
   ["Q1e", T.q1e, [[T.q1e, ...CAM_E], [T.q2, ...push(CAM_E, 0.06)]]],
-  ["Q2", T.q2, [[T.q2, ...CAM_0], [T.q2t, ...push(CAM_0, 0.06)]]],
+  ["Q2", T.q2, [[T.q2, ...CAM_0], [T.q2t, ...push(CAM_0, 0.04)]]],
   ["Q2t", T.q2t, [[T.q2t, ...CAM_T], [T.q2s, ...push(CAM_T, 0.05)]]],
   ["Q2s", T.q2s, [[T.q2s, ...CAM_S], [T.q2b, ...push(CAM_S, 0.06)]]],
   ["Q2b", T.q2b, "busca"],
   ["Q2d", T.q2d, [[T.q2d, ...CAM_D], [T.q3, ...push(CAM_D, 0.05)]]],
-  ["Q3", T.q3, [[T.q3, ...CAM_R], [T.q3l, ...push(CAM_R, 0.05)]]],
+  ["Q3", T.q3, [[T.q3, ...CAM_R], [T.q3l, ...push(CAM_R, 0.03)]]],
   ["Q3l", T.q3l, [[T.q3l, ...CAM_L], [T.q4, ...CAM_L]]],
   ["Q4", T.q4, [[T.q4, ...CAM_0], [T.q4f, ...push(CAM_0, 0.05)]]],
   ["Q4f", T.q4f, "foto"],
-  ["Q4g", T.q4g, [[T.q4g, ...CAM_QG], [T.q4d, ...push(CAM_QG, 0.05)]]],
+  ["Q4g", T.q4g, [[T.q4g, ...CAM_QG], [T.q4d, ...push(CAM_QG, 0.03)]]],
   ["Q4d", T.q4d, [[T.q4d, ...CAM_D], [T.q4i, ...push(CAM_D, 0.04)]]],
   ["Q4i", T.q4i, "nombre"],
   ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.04)]]],
@@ -696,12 +696,13 @@ function poseSusana(t, pa) {
     const t0 = [T.p2, T.l2, T.l3, T.l4, T.l5][n - 1], u = n === 1 ? eio(sg(t, T.s6 + 0.3, T.s6 + 0.55)) : n === 2 ? eio(sg(t, T.s8 + 0.3, T.s8 + 0.55)) : n === 5 ? eio(sg(t, T.s10 + 0.25, T.s10 + 0.5)) : 0; void t0;
     Object.assign(pr, mirarMix(mirarMix(a, c, n === 3 ? 0.2 : 0.4), mirarMix(g, c, 0.25), u)); cara(pr, n < 3 ? { ojos: { abiertos: 0.95 }, cejas: { alto: 0.15 + 0.1 * n, ang: 0.0, asim: 0.4 }, boca: { sonrisa: -0.02, ancho: 0.9 } } : { ojos: { abiertos: 1 }, cejas: { alto: 0.55, ang: 0.2 }, boca: { sonrisa: 0.08, ancho: 0.88 } });
     pr.manoI = [0.13, 0.14, 0.29]; pr.manoD = [-0.12, 0.1, 0.29]; pr.codoI = CODO_I; pr.codoD = CODO_D; if (n === 5) { pr.manoI = LADO_I; }
+    if (LIMPIO) { Object.assign(pr, mirarMix(c, a, 0.12)); cara(pr, { ojos: { abiertos: 1 }, cejas: { alto: 0.6, ang: 0.2 }, boca: { sonrisa: -0.05, ancho: 0.85 } }); }   // portada: los dos de frente
     SPK(pr, [T.s6, "s6"], [T.s8, "s8"], [T.s10, "s10"]); return pr;
   }
   if (pa === "Q3l") {
     // busca; después se acerca hasta casi tocar la pared con la nariz
-    const u = eio(sg(t, fin_("g19") - 0.05, T.s20 + 0.05)), pr = BASE(lerp(LS.x, XL - 0.34, u), lerp(LS.z, ZP + 0.4, u), 0, t); pr.paso = Math.sin(Math.PI * u); pr.giro = lerp(0.62, 1.5, u); pr.y = 0.13 * u;
-    const w = 0.4 * Math.sin((t - T.q3l) * 4.2), a = mira(pr, LUGAR[0].clone().add(V3(w, 0.1, 0)), 1.2), b = { cabeza: { giro: 0.28, asiente: -0.3, ladea: 0.05 }, ojos: { x: 0.35, y: 0.3 } }, c = mira(pr, VC(CAM_L), 0.8); Object.assign(pr, mirarMix(mirarMix(a, c, 0.35), b, u)); cara(pr, { ojos: { abiertos: lerp(1, 0.7, u) }, cejas: { alto: 0.35, ang: 0.15, asim: 0.3 }, boca: { sonrisa: 0.05, ancho: 0.88 } });
+    const u = eio(sg(t, fin_("g19") - 0.05, T.s20 + 0.05)), pr = BASE(lerp(LS.x, XL - 0.34, u), lerp(LS.z, ZP + 0.4, u), 0, t); pr.paso = Math.sin(Math.PI * u); pr.giro = lerp(0.62, 1.32, u); pr.y = 0.13 * u;
+    const w = 0.4 * Math.sin((t - T.q3l) * 4.2), a = mira(pr, LUGAR[0].clone().add(V3(w, 0.1, 0)), 1.2), b = { cabeza: { giro: 0.12, asiente: -0.3, ladea: 0.05 }, ojos: { x: 0.35, y: 0.3 } }, c = mira(pr, VC(CAM_L), 0.8); Object.assign(pr, mirarMix(mirarMix(a, c, 0.35), b, u)); cara(pr, { ojos: { abiertos: lerp(1, 0.7, u) }, cejas: { alto: 0.35, ang: 0.15, asim: 0.3 }, boca: { sonrisa: 0.05, ancho: 0.88 } });
     pr.manoI = [0.13, 0.14, 0.29]; pr.manoD = [-0.12, 0.1, 0.29]; pr.codoI = CODO_I; pr.codoD = CODO_D; SPK(pr, [T.s18, "s18"], [T.s20, "s20"]); return pr;
   }
   if (pa === "Q2d") {
@@ -719,7 +720,7 @@ function poseGustavo(t, pa) {
     const pr = parado(GUS_1, t, CAM_0, SUS_1, 0.42, CARA_DE(SUS_1), E_BIEN); MOSTR(pr); pr.inclina = 0.08;
     if (pa === "P1" || pa === "Q2") { const w = pa === "P1" ? V3(-0.05, 1.45, 0.75) : V3(-0.05, 1.4, 0.75); Object.assign(pr, mira(pr, w, 0.9)); cara(pr, pa === "P1" ? { ojos: { abiertos: 1 }, cejas: { alto: 0.4, ang: 0.15 }, boca: { sonrisa: 0.15, ancho: 0.95 } } : E_BIEN); }
     if (pa === "P3") cara(pr, { ojos: { abiertos: 1 }, cejas: { alto: 0.35, ang: 0.25 }, boca: { sonrisa: 0.15 } });
-    if (pa === "Q1") { // cierra el tarro: las dos manos aprietan la tapa
+    if (pa === "Q1") { pr.inclina = 0.0; // cierra el tarro: las dos manos aprietan la tapa
       const u = Math.max(0, Math.sin((t - P2) * 9)) * (1 - sg(t, P2 + 0.35, P2 + 0.55)), y = MOS.h + 0.33 - 0.02 * u; pr.manoI = manoMundo(gustavo, pr, V3(TN.x + 0.1, y, TN.z)); pr.manoD = manoMundo(gustavo, pr, V3(TN.x - 0.1, y, TN.z)); const a = mira(pr, V3(TN.x, 1.15, TN.z), 0.7), b = mira(pr, CARA_DE(SUS_1), 0.9); Object.assign(pr, mirarMix(a, b, eio(sg(t, P2 + 0.05, P2 + 0.3)))); cara(pr, E_BIEN); }
     SPK(pr, [T.g15, "g15"]); return pr;
   }
@@ -735,13 +736,13 @@ function poseGustavo(t, pa) {
     const pr = BASE(LG.x, LG.z, -0.62, t); pr.y = -0.07; pr.manoD = [-0.3, 0.42, 0.3]; pr.codoD = [-1, -0.8, 0]; pr.manoI = LADO_I;
     if (pa === "P2b") { pr.giro = Math.PI + 0.25; pr.cabeza = { giro: 0.1, asiente: -0.14, ladea: t > T.rot2 ? -0.1 : -0.02 }; pr.manoD = [-0.3, 0.2, 0.22]; return pr; }
     const c = mira(pr, VC(CAM_L), 0.8), s = mira(pr, CARA_DE(LS), 1.1);
-    if (pa === "Q3l") { const u = eio(sg(t, T.g19 - 0.28, T.g19 + 0.05)), v = eio(sg(t, T.s20 - 0.35, T.s20)); Object.assign(pr, mirarMix(mirarMix(s, c, 0.4), mirarMix(mira(pr, LUGAR[0], 1.2), c, 0.45), u * (1 - v))); cara(pr, { ojos: { feliz: 0.35 }, cejas: { alto: 0.4, ang: 0.05, asim: 0.3 }, boca: { sonrisa: 0.75, ancho: 1.06 } }); pr.manoD = lerpV([-0.3, 0.42, 0.3], [-0.37, 0.62, 0.02], u); pr._ap = u; SPK(pr, [T.g19, "g19"]); return pr; }
+    if (pa === "Q3l") { const u = eio(sg(t, T.g19 - 0.28, T.g19 + 0.05)), v = eio(sg(t, T.s20 - 0.35, T.s20)); Object.assign(pr, mirarMix(mirarMix(s, c, 0.4), mirarMix(mira(pr, LUGAR[0], 1.2), c, 0.45), u * (1 - v))); cara(pr, { ojos: { feliz: 0.35 }, cejas: { alto: 0.4, ang: 0.05, asim: 0.3 }, boca: { sonrisa: 0.75, ancho: 1.06 } }); pr.manoD = lerpV([-0.3, 0.42, 0.3], [-0.37, 0.62, 0.02], u); pr._ap = u * (1 - 0.9 * v); pr.manoD = lerpV(pr.manoD, [-0.3, 0.3, 0.3], v); SPK(pr, [T.g19, "g19"]); return pr; }
     const n = t < T.l2 ? 1 : t < T.l3 ? 2 : t < T.l4 ? 3 : t < T.l5 ? 4 : 5; let m = mirarMix(s, c, 0.45), e = { ojos: { abiertos: 0.85 }, cejas: { alto: 0.05, ang: -0.25 }, boca: { sonrisa: 0.02, ancho: 0.95 } };
     if (n === 1) { const u = eio(sg(t, T.g7 - 0.25, T.g7)); m = mirarMix(m, c, u); }
     if (n === 2) { const u = eio(sg(t, T.g7b - 0.25, T.g7b)); m = mirarMix(mirarMix(mira(pr, LUGAR[1], 1.2), c, 0.4), c, u); e = { ojos: { abiertos: 0.95 }, cejas: { alto: 0.3, ang: 0.35 }, boca: { sonrisa: -0.12, ancho: 0.88 } }; }
     if (n === 3 || n === 4) { m = mirarMix(mira(pr, LUGAR[n - 1], 1.2), c, 0.45); e = { ojos: { abiertos: 1 }, cejas: { alto: 0.45, ang: 0.6 }, boca: { sonrisa: -0.3, ancho: 0.85 } }; }
     if (n === 5) { // el parche, el tarro, y se rinde
-      const u = eio(sg(t, T.g11 - 0.32, T.g11 - 0.16)), v = eio(sg(t, T.g11 - 0.08, T.g11 + 0.08)), p = mirarMix(mira(pr, LUGAR[4], 1.2), c, 0.35), l = { cabeza: { giro: -0.35, asiente: 0.35, ladea: 0.02 }, ojos: { x: -0.4, y: -0.7 } }; m = mirarMix(mirarMix(p, l, u), c, v); e = { ojos: { abiertos: lerp(1, 0.68, v) }, cejas: { alto: 0.3, ang: 0.65 }, boca: { sonrisa: -0.35, ancho: 0.86 } }; }
+      const u = eio(sg(t, T.g11 - 0.42, T.g11 - 0.28)), v = eio(sg(t, T.g11 - 0.17, T.g11 - 0.03)), p = mirarMix(mira(pr, LUGAR[4], 1.2), c, 0.35), l = { cabeza: { giro: -0.35, asiente: 0.35, ladea: 0.02 }, ojos: { x: -0.4, y: -0.7 } }; m = mirarMix(mirarMix(p, l, u), c, v); e = { ojos: { abiertos: lerp(1, 0.68, v) }, cejas: { alto: 0.3, ang: 0.65 }, boca: { sonrisa: -0.35, ancho: 0.86 } }; }
     Object.assign(pr, m); cara(pr, e); pr.manoI = LADO_I; SPK(pr, [T.g7, "g7"], [T.g7b, "g7"], [T.g11, "g11", 0.55]); return pr;
   }
   if (pa === "P3g" || pa === "P3c") {
@@ -773,7 +774,7 @@ function poseGraciela(t, pa) {
   }
   return null;
 }
-const TN = V3(0.34, MOS.h, -0.12);   // el tarro nuevo en el mostrador (Q1)
+const TN = V3(0.3, MOS.h, 0.06);   // el tarro nuevo en el mostrador (Q1)
 // ================= RENDER =================
 const manoPos = (per, i) => { per.raiz.updateMatrixWorld(true); return per.brazos[i].mano.getWorldPosition(new THREE.Vector3()); };
 function orientar(obj, dir, frente) { const y = dir.clone().normalize(), z = frente.clone().addScaledVector(y, -frente.dot(y)).normalize(), x = new THREE.Vector3().crossVectors(y, z); obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); }
@@ -804,7 +805,7 @@ function sacarFoto(k, n, marcos) {
   x.putImageData(im, 0, 0); FOTOS[k] = cv;
 }
 // la burbuja en el living: a la altura del pecho, con la cola hacia arriba (la pared queda libre)
-function hablarBajo(g, per, s, cy = 1555, dx = 0) { const [mx] = enPantalla(bocaW(per)); const [, my] = enPantalla(bocaW(per)); cy = Math.min(cy, 1650 - g.userData.H / 2); ponerGlobo(g, mx + dx, cy, s, [mx, my], 1); }
+function hablarBajo(g, per, s, cy = 1555, dx = 0) { const [mx] = enPantalla(bocaW(per)); const [, my] = enPantalla(bocaW(per)); cy = Math.min(cy, 1650 - g.userData.H / 2); ponerGlobo(g, mx + dx, cy, s, [mx, Math.min(my, cy - g.userData.H / 2 - 50)], 1); }
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034); AVISOS.length = 0;
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
@@ -829,7 +830,7 @@ function renderAt(tIn) {
   if (pa === "P1" || pa === "Q2") colgar(pa === "P1" ? TAR.sin : TAR.con, MG.asaS, susana, 0);
   if (pa === "Q1") { apoyar(TAR.nuevo, TN, 0.12); TAR.nuevo.userData.etiq.visible = false; }
   if (pa === "Q1e") { apoyar(TAR.nuevo, V3(-0.12, MOS.h, 0), 0.0); const u = sg(t, T.pega - 0.2, T.pega), e = TAR.nuevo.userData.etiq; e.position.set(0, 0.29 * 0.47 + 0.05 * (1 - u), 0.22 * (1 - eo(u))); e.scale.setScalar(1 + 0.25 * (1 - eo(u))); e.visible = t > T.pega - 0.2; if (t >= T.pega) { const k = 1 + 0.05 * Math.sin(Math.PI * sg(t, T.pega, T.pega + 0.16)); e.scale.setScalar(k); } } else { const e = TAR.nuevo.userData.etiq; e.position.set(0, 0.29 * 0.47, 0); e.scale.setScalar(1); }
-  if (pa === "Q2d") apoyar(TAR.con, V3(-0.12, MOS.h, 0.0), 0.4);
+  if (pa === "Q2d") apoyar(TAR.con, V3(0.03, MOS.h, 0.06), 0.3);
   if (pa === "C") { apoyar(TAR.apoyo, V3(-0.215, MOS.h, -0.1), 0); apoyar(TAR.grac, V3(-0.215, MOS.h + 0.285, -0.1), 0.12); }
   // ---- las tapas en abanico ----
   if (pa === "P1f") { const e = bk(sg(t, T.p1f - 0.1, T.p1f + 0.18)), c = gustavo.cuerpo.localToWorld(V3(0, 0.36, 0.42)), R = 0.3; for (let i = 0; i < 3; i++) { const a = (i - 1) * e, o = TAPAS[i]; o.visible = true; o.scale.setScalar(0.92); o.position.set(c.x + a * 0.272, c.y + 0.225 - 0.05 * Math.abs(a), c.z + (i === 1 ? 0.03 : 0)); o.rotation.set(-0.08, 0, -a * 0.14); } }

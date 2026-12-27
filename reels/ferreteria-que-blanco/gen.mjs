@@ -31,7 +31,7 @@ T.p1t = r2(fin("s1") + 0.05); T.g2 = r2(T.p1t + 0.1); T.r14 = r2(T.p1t + 0.3);
 T.p1s = r2(Math.max(fin("g2") + 0.12, T.r14 + 0.85)); T.s3 = r2(T.p1s + 0.06);
 T.p1v = r2(fin("s3") + 0.02);
 T.p1f = r2(T.p1v + 0.6); T.g4 = r2(T.p1f + 0.06);
-T.p1c = r2(fin("g4") + 0.04); T.s5 = r2(T.p1c + 0.4);
+T.p1c = r2(fin("g4") + 0.04); T.s5 = r2(T.p1c + 0.38);
 // P2 · la pared, cámara fija: litro 1 rosado, 2 celeste, 3 y 4 sin voz, 5 pistacho · P2b de espaldas, la plata
 T.p2 = r2(fin("s5") + 0.16); T.s6 = r2(T.p2 + 0.16); T.g7 = r2(fin("s6") + 0.08);
 T.l2 = r2(fin("g7") + 0.12); T.s8 = r2(T.l2 + 0.12); T.g7b = r2(fin("s8") + 0.08);
@@ -63,9 +63,9 @@ T.q3l = r2(T.q3 + 1.1); T.s18 = r2(T.q3l + 0.2); T.rotQ3 = r2(T.q3l + 0.35); T.g
 T.q4 = r2(Math.max(fin("s20") + 0.45, T.rotQ3 + 1.9)); T.c9b = r2(T.q4 + 0.08);
 T.q4f = r2(fin("c9b") - 0.35); T.q4g = r2(T.q4f + 0.7); T.c21 = r2(T.q4f + 0.45); T.g22 = r2(fin("c21") + 0.12);
 T.q4d = r2(fin("g22") + 0.08); T.c23 = r2(T.q4d + 0.06); T.g24 = r2(fin("c23") + 0.65);
-T.q4i = r2(fin("g24") + 0.06); T.borra = r2(T.q4i + 0.12); T.escribe = r2(T.q4i + 0.4); T.guarda2 = r2(T.q4i + 0.95);
+T.q4i = r2(fin("g24") + 0.06); T.borra = r2(T.q4i + 0.34); T.escribe = r2(T.q4i + 0.54); T.guarda2 = r2(T.q4i + 1.03);
 // C · Gustavo a cámara
-T.c = r2(T.q4i + 1.4); T.g25 = r2(T.c + 0.04);
+T.c = r2(T.q4i + 1.42); T.g25 = r2(T.c + 0.04);
 T.palabra = r2(T.g25 + Math.max(0.3, palT("g25", /COLOR/i, 0.6) - 0.05));
 const DUR = Math.ceil((Math.ceil((T.c + LEN.g25 + 0.15) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.65));
@@ -315,17 +315,17 @@ s("bgm/pizzicato-lleno.wav", T.q4i - 0.02, 0, { desde: 3.0, dur: r2(T.c - T.q4i 
 s("bgm/pizzicato-lleno.wav", T.c - 0.05, 0, { desde: 8.0, dur: r2(DUR - T.c + 0.05), fi: 0.1, fin: 0.6, techo: -38 });
 calle(P2, T.q3l, -50); calle(T.q4, CALLA2, -50); calle(T.c, DUR, -50); aire(T.q3l, T.q4); aire(CALLA2, T.q4i, -57);
 s("sfx/k-metal-medio-1.wav", P2 + 0.06, 0, { techo: -39 }); voz("g15", T.g15, 0);
-whoosh(T.q1t - 0.04, -48); voz("s16", T.s16, 0); s("sfx/bsb-teclas.wav", T.q1t + 0.36, 0, { techo: -41, dur: 0.5, fin: 0.05 }); for (let i = 0; i < 4; i++) pop(T.q1t + 0.95 + i * 0.17, -45); toque(T.guarda - 0.03, -39); ding(T.guarda + 0.02, -39);
-whoosh(T.q1e - 0.04, -49); s("sfx/bsb-impresora.wav", T.q1e - 0.3, 0, { techo: -43, dur: 0.5, fin: 0.1 }); s("sfx/k-book_place_1.wav", T.pega - 0.02, 0, { techo: -36 }); pop(T.pega, -42);
+whoosh(T.q1t - 0.04, -48); voz("s16", T.s16, 0); s("sfx/bsb-teclas.wav", T.q1t + 0.36, 0, { techo: -41, dur: 0.5, fin: 0.05 }); for (let i = 0; i < 4; i++) pop(T.q1t + 0.95 + i * 0.17, -45); toque(T.guarda - 0.03, -42); ding(T.guarda + 0.02, -43);
+whoosh(T.q1e - 0.04, -49); s("sfx/bsb-impresora.wav", T.q1e - 0.3, 0, { techo: -47, dur: 0.5, fin: 0.1 }); s("sfx/k-book_place_1.wav", T.pega - 0.02, 0, { techo: -40 }); pop(T.pega, -42);
 whoosh(T.q2 - 0.04, -47); voz("s1", T.s1b, -1); s("sfx/k-metal-liviano-2.wav", T.q2 + 0.02, 0, { techo: -43 });
 whoosh(T.q2t - 0.04, -48); voz("g2", T.g2b, 0); whoosh(T.q2s - 0.04, -49); voz("s3", T.s3b, 0);
-whoosh(T.q2b - 0.04, -48); s("sfx/bsb-teclas.wav", T.busca, 0, { techo: -41, dur: 0.42, fin: 0.05 }); pop(T.salen, -44); pop(T.salen + 0.1, -44); toque(T.toca, -38); ding(T.abre + 0.02, -40); voz("g17", T.g17, 0);
+whoosh(T.q2b - 0.04, -48); s("sfx/bsb-teclas.wav", T.busca, 0, { techo: -45, dur: 0.42, fin: 0.05 }); pop(T.salen, -44); pop(T.salen + 0.1, -44); toque(T.toca, -41); ding(T.abre + 0.02, -40); voz("g17", T.g17, 0);
 whoosh(T.q2d - 0.04, -50); voz("s5", T.s5b, 0);
-whoosh(T.q3 - 0.04, -48); toque(T.listo - 0.03, -39); ding(T.listo + 0.02, -40); s("sfx/k-metal-medio-1.wav", T.listo + 0.2, 0, { techo: -39 });
+whoosh(T.q3 - 0.04, -48); toque(T.listo - 0.03, -43); ding(T.listo + 0.02, -44); s("sfx/k-metal-medio-1.wav", T.listo + 0.2, 0, { techo: -43 });
 rodillo(T.q3l - 0.06, 1, -38); voz("s18", T.s18, 0); pop(T.rotQ3 + 0.02, -43); voz("g19", T.g19, 0); pop(T.rotQ3b + 0.02, -44); voz("s20", T.s20, 0);
 whoosh(T.q4 - 0.04, -46); voz("c9", T.c9b, 0); s("sfx/bsb-foto.wav", T.q4f - 0.02, 0, { techo: -38 }); voz("c21", T.c21, 0); whoosh(T.q4g - 0.04, -49); voz("g22", T.g22, 0);
 whoosh(T.q4d - 0.04, -50); voz("c23", T.c23, 0); voz("g24", T.g24, 0);
-whoosh(T.q4i - 0.04, -48); s("sfx/bsb-teclas.wav", T.borra, 0, { techo: -41, dur: 0.78, fin: 0.05 }); toque(T.guarda2 - 0.03, -39); ding(T.guarda2 + 0.02, -38);
+whoosh(T.q4i - 0.04, -48); s("sfx/bsb-teclas.wav", T.borra, 0, { techo: -44, dur: 0.66, fin: 0.05 }); toque(T.guarda2 - 0.03, -39); ding(T.guarda2 + 0.02, -42);
 // C · Gustavo a cámara
 whoosh(T.c - 0.08, -44);
 voz("g25", T.g25, 0);
@@ -340,7 +340,7 @@ const HUECO_K = Number(process.env.HUECO_K ?? 0.3);   // (r1) 0,42 → 0,3: los 
 {
   const V = VOZ.slice().sort((a, b) => a[0] - b[0]); const libres = []; let c = 0;
   for (const [a0, b0] of V) { const a = a0 + 0.2, b = b0 - 0.25; if (a > c + 0.25) libres.push([c, a]); c = Math.max(c, b); } if (DUR > c + 0.25) libres.push([c, DUR]);
-  for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.05, b + 0.05, x[0].startsWith("bgm/") && a >= P2 - 0.3 ? 0.12 : HUECO_K, 0.12])];   // (r1) desde la solución, la música no baja en los huecos (+3 dB)
+  for (const x of S) if (esCama(x[0]) && !x[3].sinDuck && !x[3].sinHueco) x[3].duck = [...(x[3].duck || []), ...libres.filter(([a, b]) => b > x[1] && a < x[1] + (x[3].dur ?? 99)).map(([a, b]) => [a - 0.05, b + 0.05, x[0].startsWith("bgm/") && a >= P2 - 0.3 ? 0.24 : HUECO_K, 0.12])];   // (r1) desde la solución, la música no baja en los huecos (+3 dB)
 }
 if (process.env.DBG) { const [a, b] = process.env.DBG.split(",").map(Number); for (const x of S) { const e = x[1] + (x[3].dur ?? 1); if (x[1] < b && e > a) console.error(x[0], x[1], x[3].techo ?? "", x[3].dur ?? ""); } }
 // SFX: el archivo que no existe en assets falla acá, no en el render

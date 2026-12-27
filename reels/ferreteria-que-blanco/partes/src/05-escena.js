@@ -23,7 +23,7 @@ const susana = mkP({ nombre: "Susana", piel: PIEL.clara, pelo: 0xd2cfc8, peinado
   susana.cuerpo.traverse((o) => { if (o.isMesh && o.geometry.type === "LatheGeometry") o.parent.scale.set(1.035, 1, 1.05); });
 }
 // Graciela: ELENCO.clienta, la de siempre
-const graciela = mkP({ ...ELENCO.clienta });
+const graciela = mkP({ ...ELENCO.clienta, sinPatillas: true });
 const TODOS = [gustavo, susana, graciela];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 for (const s of [-1, 1]) { const pts = [[0.485, 0.17], [0.44, 0.235], [0.36, 0.262], [0.24, 0.288], [0.12, 0.296]].map(([y, r]) => V3(s * Math.sin(0.36) * r, y, Math.cos(0.36) * r * 0.87)); gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, 0.02, 10), M.navy2)); }   // la solapa del chaleco: borde limpio
@@ -82,26 +82,26 @@ const ROT_ = {
 };
 // ================= CÁMARA =================
 let planoActual = "P1";
-const CAM_0 = [0.62, 1.62, 3.98, -0.17, 1.52, -0.1, 41];         // el encuadre madre (P1, P3, Q1, Q2, Q4)
+const CAM_0 = [0.6, 1.62, 4.02, -0.19, 1.52, -0.1, 41];         // el encuadre madre (P1, P3, Q1, Q2, Q4)
 const CAM_T = [-0.3, 1.75, 2.75, -0.32, 1.62, -1.6, 48];        // Gustavo y el casillero
 const CAM_S = [0.85, 1.5, -0.55, -0.42, 1.4, 0.7, 45];           // Susana, desde el lado de Gustavo
-const CAM_SC = [0.72, 1.47, -0.5, -0.43, 1.42, 0.68, 41];        // Susana cerca
+const CAM_SC = [0.76, 1.47, -0.58, -0.43, 1.42, 0.68, 41];        // Susana cerca
 const CAM_V = [XL + 0.03, 1.6, 2.7, XL, 1.62, ZP, 40];           // el living con el revoque
 const CAM_F = [0.39, 1.68, 1.5, 0.37, 1.4, -0.74, 47];           // el abanico
 const CAM_L = [XL, 2.35, 3.6, XL, 1.8, ZP, 41];                // LA PARED (P2 y Q3l): no se mueve
 const CAM_G = [0.3, 1.5, 1.25, 0.38, 1.44, -0.74, 45];           // Gustavo solo
 const CAM_E = [-0.12, 1.24, 1.35, -0.12, 1.14, 0, 34];           // el tarro y la etiqueta
-const CAM_R = [0.6, 1.36, -1.42, 0.6, 1.06, -0.02, 41];          // Q3: la tablet y el tarro chico, del lado de Gustavo
+const CAM_R = [0.605, 1.36, -1.42, 0.605, 1.06, -0.02, 43];          // Q3: la tablet y el tarro chico, del lado de Gustavo
 const CAM_D = [0.66, 1.56, 3.55, -0.11, 1.42, -0.1, 41];          // plano a dos
-const CAM_QG = [0.62, 1.5, 1.7, 0.56, 1.38, -0.6, 46];
-const CAM_C = [0, 1.5, 1.45, 0, 1.0, -0.78, 53];
+const CAM_QG = [0.56, 1.5, 1.8, 0.5, 1.38, -0.6, 46];
+const CAM_C = [0, 1.5, 1.45, 0, 1.075, -0.78, 53];
 const PLANOS = [
-  ["P1", 0, [[0, ...CAM_0], [T.p1t, ...push(CAM_0, 0.06)]]],
+  ["P1", 0, [[0, ...CAM_0], [T.p1t, ...push(CAM_0, 0.04)]]],
   ["P1t", T.p1t, [[T.p1t, ...CAM_T], [T.p1s, ...push(CAM_T, 0.08)]]],
   ["P1s", T.p1s, [[T.p1s, ...CAM_S], [T.p1v, ...push(CAM_S, 0.06)]]],
   ["P1v", T.p1v, [[T.p1v, ...CAM_V], [T.p1f, ...push(CAM_V, 0.1)]]],
-  ["P1f", T.p1f, [[T.p1f, ...CAM_F], [T.p1c, ...push(CAM_F, 0.05)]]],
-  ["P1c", T.p1c, [[T.p1c, ...CAM_SC], [T.p2, ...push(CAM_SC, 0.07)]]],
+  ["P1f", T.p1f, [[T.p1f, ...CAM_F], [T.p1c, ...push(CAM_F, 0.02)]]],
+  ["P1c", T.p1c, [[T.p1c, ...CAM_SC], [T.p2, ...push(CAM_SC, 0.03)]]],
   ["P2", T.p2, [[T.p2, ...CAM_L], [T.p2b, ...CAM_L]]],
   ["P2b", T.p2b, [[T.p2b, ...CAM_L], [T.p3, ...CAM_L]]],
   ["P3", T.p3, [[T.p3, ...CAM_0], [T.p3f, ...push(CAM_0, 0.05)]]],
@@ -112,16 +112,16 @@ const PLANOS = [
   ["Q1", T.q1, [[T.q1, ...CAM_0], [T.q1t, ...push(CAM_0, 0.05)]]],
   ["Q1t", T.q1t, "nuevo"],
   ["Q1e", T.q1e, [[T.q1e, ...CAM_E], [T.q2, ...push(CAM_E, 0.06)]]],
-  ["Q2", T.q2, [[T.q2, ...CAM_0], [T.q2t, ...push(CAM_0, 0.06)]]],
+  ["Q2", T.q2, [[T.q2, ...CAM_0], [T.q2t, ...push(CAM_0, 0.04)]]],
   ["Q2t", T.q2t, [[T.q2t, ...CAM_T], [T.q2s, ...push(CAM_T, 0.05)]]],
   ["Q2s", T.q2s, [[T.q2s, ...CAM_S], [T.q2b, ...push(CAM_S, 0.06)]]],
   ["Q2b", T.q2b, "busca"],
   ["Q2d", T.q2d, [[T.q2d, ...CAM_D], [T.q3, ...push(CAM_D, 0.05)]]],
-  ["Q3", T.q3, [[T.q3, ...CAM_R], [T.q3l, ...push(CAM_R, 0.05)]]],
+  ["Q3", T.q3, [[T.q3, ...CAM_R], [T.q3l, ...push(CAM_R, 0.03)]]],
   ["Q3l", T.q3l, [[T.q3l, ...CAM_L], [T.q4, ...CAM_L]]],
   ["Q4", T.q4, [[T.q4, ...CAM_0], [T.q4f, ...push(CAM_0, 0.05)]]],
   ["Q4f", T.q4f, "foto"],
-  ["Q4g", T.q4g, [[T.q4g, ...CAM_QG], [T.q4d, ...push(CAM_QG, 0.05)]]],
+  ["Q4g", T.q4g, [[T.q4g, ...CAM_QG], [T.q4d, ...push(CAM_QG, 0.03)]]],
   ["Q4d", T.q4d, [[T.q4d, ...CAM_D], [T.q4i, ...push(CAM_D, 0.04)]]],
   ["Q4i", T.q4i, "nombre"],
   ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.04)]]],

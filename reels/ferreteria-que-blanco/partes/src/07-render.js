@@ -28,7 +28,7 @@ function sacarFoto(k, n, marcos) {
   x.putImageData(im, 0, 0); FOTOS[k] = cv;
 }
 // la burbuja en el living: a la altura del pecho, con la cola hacia arriba (la pared queda libre)
-function hablarBajo(g, per, s, cy = 1555, dx = 0) { const [mx] = enPantalla(bocaW(per)); const [, my] = enPantalla(bocaW(per)); cy = Math.min(cy, 1650 - g.userData.H / 2); ponerGlobo(g, mx + dx, cy, s, [mx, my], 1); }
+function hablarBajo(g, per, s, cy = 1555, dx = 0) { const [mx] = enPantalla(bocaW(per)); const [, my] = enPantalla(bocaW(per)); cy = Math.min(cy, 1650 - g.userData.H / 2); ponerGlobo(g, mx + dx, cy, s, [mx, Math.min(my, cy - g.userData.H / 2 - 50)], 1); }
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034); AVISOS.length = 0;
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
@@ -53,7 +53,7 @@ function renderAt(tIn) {
   if (pa === "P1" || pa === "Q2") colgar(pa === "P1" ? TAR.sin : TAR.con, MG.asaS, susana, 0);
   if (pa === "Q1") { apoyar(TAR.nuevo, TN, 0.12); TAR.nuevo.userData.etiq.visible = false; }
   if (pa === "Q1e") { apoyar(TAR.nuevo, V3(-0.12, MOS.h, 0), 0.0); const u = sg(t, T.pega - 0.2, T.pega), e = TAR.nuevo.userData.etiq; e.position.set(0, 0.29 * 0.47 + 0.05 * (1 - u), 0.22 * (1 - eo(u))); e.scale.setScalar(1 + 0.25 * (1 - eo(u))); e.visible = t > T.pega - 0.2; if (t >= T.pega) { const k = 1 + 0.05 * Math.sin(Math.PI * sg(t, T.pega, T.pega + 0.16)); e.scale.setScalar(k); } } else { const e = TAR.nuevo.userData.etiq; e.position.set(0, 0.29 * 0.47, 0); e.scale.setScalar(1); }
-  if (pa === "Q2d") apoyar(TAR.con, V3(-0.12, MOS.h, 0.0), 0.4);
+  if (pa === "Q2d") apoyar(TAR.con, V3(0.03, MOS.h, 0.06), 0.3);
   if (pa === "C") { apoyar(TAR.apoyo, V3(-0.215, MOS.h, -0.1), 0); apoyar(TAR.grac, V3(-0.215, MOS.h + 0.285, -0.1), 0.12); }
   // ---- las tapas en abanico ----
   if (pa === "P1f") { const e = bk(sg(t, T.p1f - 0.1, T.p1f + 0.18)), c = gustavo.cuerpo.localToWorld(V3(0, 0.36, 0.42)), R = 0.3; for (let i = 0; i < 3; i++) { const a = (i - 1) * e, o = TAPAS[i]; o.visible = true; o.scale.setScalar(0.92); o.position.set(c.x + a * 0.272, c.y + 0.225 - 0.05 * Math.abs(a), c.z + (i === 1 ? 0.03 : 0)); o.rotation.set(-0.08, 0, -a * 0.14); } }

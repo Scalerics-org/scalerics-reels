@@ -1,7 +1,7 @@
 {
- "t": 0.9,
- "chica": "Lunes, 9:20.",
- "grande": "¿Qué coso?",
+ "t": 13.780,
+ "chica": "Cinco litros después.",
+ "grande": "¿Qué blanco?",
  "sello": "FERRETERÍAS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
@@ -9,7 +9,8 @@
  "foco": "30%",
  "velo": "11,18,32",
  "fondo": "#0b1220",
- "fondo_limpio": "portada-src/fondo-limpio-0.9.png",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
  "interlineado": 1.05,
- "separacion": 12
+ "separacion": 12,
+ "nota": "LIMPIO=1 VER=cam:40,1.95,5.3,40,1.0,-0.75,41 SINAUDIO=1 node gen.mjs && ./snap.sh 13.780 portada; después SINAUDIO=1 node gen.mjs"
 }

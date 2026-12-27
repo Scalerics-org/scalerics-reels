@@ -36,12 +36,13 @@ function poseSusana(t, pa) {
     const t0 = [T.p2, T.l2, T.l3, T.l4, T.l5][n - 1], u = n === 1 ? eio(sg(t, T.s6 + 0.3, T.s6 + 0.55)) : n === 2 ? eio(sg(t, T.s8 + 0.3, T.s8 + 0.55)) : n === 5 ? eio(sg(t, T.s10 + 0.25, T.s10 + 0.5)) : 0; void t0;
     Object.assign(pr, mirarMix(mirarMix(a, c, n === 3 ? 0.2 : 0.4), mirarMix(g, c, 0.25), u)); cara(pr, n < 3 ? { ojos: { abiertos: 0.95 }, cejas: { alto: 0.15 + 0.1 * n, ang: 0.0, asim: 0.4 }, boca: { sonrisa: -0.02, ancho: 0.9 } } : { ojos: { abiertos: 1 }, cejas: { alto: 0.55, ang: 0.2 }, boca: { sonrisa: 0.08, ancho: 0.88 } });
     pr.manoI = [0.13, 0.14, 0.29]; pr.manoD = [-0.12, 0.1, 0.29]; pr.codoI = CODO_I; pr.codoD = CODO_D; if (n === 5) { pr.manoI = LADO_I; }
+    if (LIMPIO) { Object.assign(pr, mirarMix(c, a, 0.12)); cara(pr, { ojos: { abiertos: 1 }, cejas: { alto: 0.6, ang: 0.2 }, boca: { sonrisa: -0.05, ancho: 0.85 } }); }   // portada: los dos de frente
     SPK(pr, [T.s6, "s6"], [T.s8, "s8"], [T.s10, "s10"]); return pr;
   }
   if (pa === "Q3l") {
     // busca; después se acerca hasta casi tocar la pared con la nariz
-    const u = eio(sg(t, fin_("g19") - 0.05, T.s20 + 0.05)), pr = BASE(lerp(LS.x, XL - 0.34, u), lerp(LS.z, ZP + 0.4, u), 0, t); pr.paso = Math.sin(Math.PI * u); pr.giro = lerp(0.62, 1.5, u); pr.y = 0.13 * u;
-    const w = 0.4 * Math.sin((t - T.q3l) * 4.2), a = mira(pr, LUGAR[0].clone().add(V3(w, 0.1, 0)), 1.2), b = { cabeza: { giro: 0.28, asiente: -0.3, ladea: 0.05 }, ojos: { x: 0.35, y: 0.3 } }, c = mira(pr, VC(CAM_L), 0.8); Object.assign(pr, mirarMix(mirarMix(a, c, 0.35), b, u)); cara(pr, { ojos: { abiertos: lerp(1, 0.7, u) }, cejas: { alto: 0.35, ang: 0.15, asim: 0.3 }, boca: { sonrisa: 0.05, ancho: 0.88 } });
+    const u = eio(sg(t, fin_("g19") - 0.05, T.s20 + 0.05)), pr = BASE(lerp(LS.x, XL - 0.34, u), lerp(LS.z, ZP + 0.4, u), 0, t); pr.paso = Math.sin(Math.PI * u); pr.giro = lerp(0.62, 1.32, u); pr.y = 0.13 * u;
+    const w = 0.4 * Math.sin((t - T.q3l) * 4.2), a = mira(pr, LUGAR[0].clone().add(V3(w, 0.1, 0)), 1.2), b = { cabeza: { giro: 0.12, asiente: -0.3, ladea: 0.05 }, ojos: { x: 0.35, y: 0.3 } }, c = mira(pr, VC(CAM_L), 0.8); Object.assign(pr, mirarMix(mirarMix(a, c, 0.35), b, u)); cara(pr, { ojos: { abiertos: lerp(1, 0.7, u) }, cejas: { alto: 0.35, ang: 0.15, asim: 0.3 }, boca: { sonrisa: 0.05, ancho: 0.88 } });
     pr.manoI = [0.13, 0.14, 0.29]; pr.manoD = [-0.12, 0.1, 0.29]; pr.codoI = CODO_I; pr.codoD = CODO_D; SPK(pr, [T.s18, "s18"], [T.s20, "s20"]); return pr;
   }
   if (pa === "Q2d") {
@@ -59,7 +60,7 @@ function poseGustavo(t, pa) {
     const pr = parado(GUS_1, t, CAM_0, SUS_1, 0.42, CARA_DE(SUS_1), E_BIEN); MOSTR(pr); pr.inclina = 0.08;
     if (pa === "P1" || pa === "Q2") { const w = pa === "P1" ? V3(-0.05, 1.45, 0.75) : V3(-0.05, 1.4, 0.75); Object.assign(pr, mira(pr, w, 0.9)); cara(pr, pa === "P1" ? { ojos: { abiertos: 1 }, cejas: { alto: 0.4, ang: 0.15 }, boca: { sonrisa: 0.15, ancho: 0.95 } } : E_BIEN); }
     if (pa === "P3") cara(pr, { ojos: { abiertos: 1 }, cejas: { alto: 0.35, ang: 0.25 }, boca: { sonrisa: 0.15 } });
-    if (pa === "Q1") { // cierra el tarro: las dos manos aprietan la tapa
+    if (pa === "Q1") { pr.inclina = 0.0; // cierra el tarro: las dos manos aprietan la tapa
       const u = Math.max(0, Math.sin((t - P2) * 9)) * (1 - sg(t, P2 + 0.35, P2 + 0.55)), y = MOS.h + 0.33 - 0.02 * u; pr.manoI = manoMundo(gustavo, pr, V3(TN.x + 0.1, y, TN.z)); pr.manoD = manoMundo(gustavo, pr, V3(TN.x - 0.1, y, TN.z)); const a = mira(pr, V3(TN.x, 1.15, TN.z), 0.7), b = mira(pr, CARA_DE(SUS_1), 0.9); Object.assign(pr, mirarMix(a, b, eio(sg(t, P2 + 0.05, P2 + 0.3)))); cara(pr, E_BIEN); }
     SPK(pr, [T.g15, "g15"]); return pr;
   }
@@ -75,13 +76,13 @@ function poseGustavo(t, pa) {
     const pr = BASE(LG.x, LG.z, -0.62, t); pr.y = -0.07; pr.manoD = [-0.3, 0.42, 0.3]; pr.codoD = [-1, -0.8, 0]; pr.manoI = LADO_I;
     if (pa === "P2b") { pr.giro = Math.PI + 0.25; pr.cabeza = { giro: 0.1, asiente: -0.14, ladea: t > T.rot2 ? -0.1 : -0.02 }; pr.manoD = [-0.3, 0.2, 0.22]; return pr; }
     const c = mira(pr, VC(CAM_L), 0.8), s = mira(pr, CARA_DE(LS), 1.1);
-    if (pa === "Q3l") { const u = eio(sg(t, T.g19 - 0.28, T.g19 + 0.05)), v = eio(sg(t, T.s20 - 0.35, T.s20)); Object.assign(pr, mirarMix(mirarMix(s, c, 0.4), mirarMix(mira(pr, LUGAR[0], 1.2), c, 0.45), u * (1 - v))); cara(pr, { ojos: { feliz: 0.35 }, cejas: { alto: 0.4, ang: 0.05, asim: 0.3 }, boca: { sonrisa: 0.75, ancho: 1.06 } }); pr.manoD = lerpV([-0.3, 0.42, 0.3], [-0.37, 0.62, 0.02], u); pr._ap = u; SPK(pr, [T.g19, "g19"]); return pr; }
+    if (pa === "Q3l") { const u = eio(sg(t, T.g19 - 0.28, T.g19 + 0.05)), v = eio(sg(t, T.s20 - 0.35, T.s20)); Object.assign(pr, mirarMix(mirarMix(s, c, 0.4), mirarMix(mira(pr, LUGAR[0], 1.2), c, 0.45), u * (1 - v))); cara(pr, { ojos: { feliz: 0.35 }, cejas: { alto: 0.4, ang: 0.05, asim: 0.3 }, boca: { sonrisa: 0.75, ancho: 1.06 } }); pr.manoD = lerpV([-0.3, 0.42, 0.3], [-0.37, 0.62, 0.02], u); pr._ap = u * (1 - 0.9 * v); pr.manoD = lerpV(pr.manoD, [-0.3, 0.3, 0.3], v); SPK(pr, [T.g19, "g19"]); return pr; }
     const n = t < T.l2 ? 1 : t < T.l3 ? 2 : t < T.l4 ? 3 : t < T.l5 ? 4 : 5; let m = mirarMix(s, c, 0.45), e = { ojos: { abiertos: 0.85 }, cejas: { alto: 0.05, ang: -0.25 }, boca: { sonrisa: 0.02, ancho: 0.95 } };
     if (n === 1) { const u = eio(sg(t, T.g7 - 0.25, T.g7)); m = mirarMix(m, c, u); }
     if (n === 2) { const u = eio(sg(t, T.g7b - 0.25, T.g7b)); m = mirarMix(mirarMix(mira(pr, LUGAR[1], 1.2), c, 0.4), c, u); e = { ojos: { abiertos: 0.95 }, cejas: { alto: 0.3, ang: 0.35 }, boca: { sonrisa: -0.12, ancho: 0.88 } }; }
     if (n === 3 || n === 4) { m = mirarMix(mira(pr, LUGAR[n - 1], 1.2), c, 0.45); e = { ojos: { abiertos: 1 }, cejas: { alto: 0.45, ang: 0.6 }, boca: { sonrisa: -0.3, ancho: 0.85 } }; }
     if (n === 5) { // el parche, el tarro, y se rinde
-      const u = eio(sg(t, T.g11 - 0.32, T.g11 - 0.16)), v = eio(sg(t, T.g11 - 0.08, T.g11 + 0.08)), p = mirarMix(mira(pr, LUGAR[4], 1.2), c, 0.35), l = { cabeza: { giro: -0.35, asiente: 0.35, ladea: 0.02 }, ojos: { x: -0.4, y: -0.7 } }; m = mirarMix(mirarMix(p, l, u), c, v); e = { ojos: { abiertos: lerp(1, 0.68, v) }, cejas: { alto: 0.3, ang: 0.65 }, boca: { sonrisa: -0.35, ancho: 0.86 } }; }
+      const u = eio(sg(t, T.g11 - 0.42, T.g11 - 0.28)), v = eio(sg(t, T.g11 - 0.17, T.g11 - 0.03)), p = mirarMix(mira(pr, LUGAR[4], 1.2), c, 0.35), l = { cabeza: { giro: -0.35, asiente: 0.35, ladea: 0.02 }, ojos: { x: -0.4, y: -0.7 } }; m = mirarMix(mirarMix(p, l, u), c, v); e = { ojos: { abiertos: lerp(1, 0.68, v) }, cejas: { alto: 0.3, ang: 0.65 }, boca: { sonrisa: -0.35, ancho: 0.86 } }; }
     Object.assign(pr, m); cara(pr, e); pr.manoI = LADO_I; SPK(pr, [T.g7, "g7"], [T.g7b, "g7"], [T.g11, "g11", 0.55]); return pr;
   }
   if (pa === "P3g" || pa === "P3c") {
@@ -113,4 +114,4 @@ function poseGraciela(t, pa) {
   }
   return null;
 }
-const TN = V3(0.34, MOS.h, -0.12);   // el tarro nuevo en el mostrador (Q1)
+const TN = V3(0.3, MOS.h, 0.06);   // el tarro nuevo en el mostrador (Q1)
