@@ -1,0 +1,53 @@
+[los tiempos entre corchetes son los estimados del plan; los reales están en NOTAS-constructor.md]
+[sin narrador Orus salvo la toma del cartel: el chiste va en burbujas y en Coco, que come todo menos la pastilla; la solución va en la interfaz recreada (indicación al cerrar la consulta, recordatorio de la toma con "La tomó" / "La escupió", panel "Tratamientos") · tiempos ESTIMADOS: 48,9 s · parte 1 0-20,8 · cartel 20,8-23,1 · parte 2 23,1-45,8 · cierre 45,8-48,9 · parte 2 + cierre 25,8 s = 53 %]
+[parte 1 · el problema · el living de Gerardo y "Veterinaria Inés" · Coco lleva una venda en la pata delantera derecha]
+[0-4,7 · P1 · cuadro 0: "VETERINARIAS" gigante arriba (hasta 1,5 s) y el chip "Lunes, 19:00. Primera pastilla." · Coco, enorme, ya masticando jamón · Gerardo agachado al lado, contento; el celular en altavoz en la mano de Gerardo · la burbuja de Inés lleva cabecera "Veterinaria Inés" con teléfono]
+INES (por teléfono): ¿Tomó la pastilla?
+[Coco traga, se relame, baja la cabeza y apoya la pastilla en el piso, entera · tac · mira a cámara · 0,9 s]
+GERARDO: El jamón, sí.
+[4,7-8,7 · P2 · el MISMO encuadre · Gerardo prueba con un cubito de queso; Coco lo traga; el piso queda limpio]
+GERARDO: ¡La tomó!
+[Coco se va atrás del sillón · tac · corte atrás del sillón: Coco y UNA pastilla · chip "Jueves, 19:00." · mismo encuadre, ahora con pollo · el mismo audio]
+GERARDO: ¡La tomó!
+[atrás del sillón: Coco acomoda la séptima en una fila perfecta · tac]
+[8,7-11,1 · P3 · la recepción · el celular del mostrador se llena de mensajes: "¿Era media o una?" / "¿Con comida o sin?" / "¿Cada cuánto era?" · Bruno con el teléfono en la oreja · rótulo rojo apagado "Este mes: 40 llamadas por pastillas"]
+BRUNO: ¿Media o una qué?
+[11,1-20,8 · P4 · remate · chip "El lunes siguiente, 10:00." · el consultorio · Coco sentado en la mesa de acero, más redondo, con la venda · la balanza de la mesa: "6,0 kg" → "6,4 kg"]
+INES: La pata, igual. Coco, no.
+INES: ¿Las tomó todas?
+[Gerardo, orgulloso, con toda sinceridad]
+GERARDO: ¡Todas!
+[pausa de 0,9 s, la música se corta seca · del pelo del hocico de Coco se despega una pastilla y cae en el acero · tic, tic · los tres la miran]
+INES: Esa es la de hoy.
+[Gerardo la mira, mira a Coco, y ofrece lo que tiene]
+GERARDO: El queso, sí.
+[2,3 s · atrás del sillón: trece pastillas en fila, perfectas · rótulo rojo apagado por renglones: "Pastillas: 14 · Tomó: 0" / "9 consultas repetidas este mes, sin cobrar" / "9 × $ 1.500 = $ 13.500" · stinger]
+NARRADOR: Catorce recordatorios más tarde.
+[cartel · 20,8-23,1 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Catorce" / "recordatorios" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · el mismo primer lunes, desde la consulta]
+[23,1-27,4 · Q1 · chip "Lunes, 18:00. La consulta." · Inés con la tablet, Coco en la mesa · inserto: "Coco · 1 pastilla entera · cada 12 horas · con comida · 7 días · 14 tomas" · "Cargado por: Dra. Inés" · [Cerrar consulta] → "Indicación enviada a Gerardo ✓"]
+GERARDO: ¿Y si la escupe?
+INES: Yo me entero.
+[27,4-32,0 · Q2 · el celular a pantalla llena: "Veterinaria Inés" · "Coco · Toma 1 de 14" · "1 pastilla entera, ahora, con comida." · "Fijate que la trague." · [La tomó] [La escupió] · vuelta, el MISMO encuadre del cuadro 0, sin jamón, con el chip "Lunes, 19:00." hasta el tac: Coco deja la pastilla en el piso, tac, y mira a cámara, idéntico a P1 · Gerardo toca "La escupió" → "Le avisamos a la Dra. Inés. No le des otra: ella te dice cómo seguir."]
+[32,0-37,6 · Q3 · la tablet, push-in al panel "Tratamientos de hoy": "Coco · toma 1 de 14 · La escupió" (rojo apagado, arriba de todo) · "Mora · toma 3 de 10 · La tomó ✓" · "Negro · sin respuesta · Para llamar" · Inés llama]
+INES: Tres bolitas.
+[Gerardo mete la MISMA pastilla en la bolita del medio y la bolita se cierra]
+INES (por teléfono): En la del medio.
+[el living · Gerardo da tres bolitas de comida húmeda, seguidas · Coco traga una, dos, tres, sin tiempo de pensar · rótulo verde "La Dra. Inés decide cómo seguir" · Gerardo se asoma atrás del sillón: nada]
+GERARDO: ¡La tomó!
+[el mismo audio de P2 · toca "La tomó" · el contador corre "Toma 1 de 14 ✓" → "14 de 14 ✓"]
+[37,6-41,4 · Q4 · chip "El lunes siguiente, 10:00." · el MISMO encuadre de P4 · Coco sin venda, en su peso: "6,0 kg"]
+INES: ¿Las tomó todas?
+GERARDO: ¡Todas!
+[los mismos audios de P4 · pausa de 0,8 s, sin música: los tres miran la mesa. No cae nada. · Coco levanta la pata, sana]
+INES: La pata, perfecta.
+[rótulo verde "Consultas repetidas en el mes: 9 → 2"]
+[41,4-45,8 · Q5 · remate final · Bruno en la puerta, con un refuerzo en la mano: el pan entero, impecable, y adentro nada]
+BRUNO: ¿Y este pan?
+[Inés mira a Coco]
+INES: ¿Se lo comió?
+[pausa de 0,5 s · Coco se relame, muy despacio, mirando a cámara]
+GERARDO: El jamón, sí.
+[el mismo audio de P1]
+[cierre · 45,8-48,9 · Inés a cámara, Coco sentado en la mesa a su lado · tarjeta "Comentá" / "PASTILLA" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · el último 1,5 s, abajo: "Cada toma, con su recordatorio" / "scalerics.com" en verde]
+INES: Comentá PASTILLA y te mando cómo funciona para tu veterinaria.
