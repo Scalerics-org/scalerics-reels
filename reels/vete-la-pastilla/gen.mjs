@@ -38,7 +38,7 @@ T.q1t = r2(P2 + 0.7); T.cierra = r2(T.q1t + 0.72); T.env = r2(T.cierra + 0.16); 
 T.q2 = r2(T.i13 + LEN.i13 + 0.12); T.q2c = r2(T.q2 + 1.42); T.bajab = r2(T.q2c + 0.02); T.tac4 = r2(T.bajab + BAJA); T.q2p = r2(T.tac4 + MIRA); T.toca = r2(T.q2p + 0.3); T.avisa = r2(T.toca + 0.14);
 // Q3 el panel · Q3i Inés llama · Q3b las tres bolitas · Q3s atrás del sillón no hay nada; el contador
 T.q3 = r2(T.q2p + 1.82); T.q3i = r2(T.q3 + 1.5); T.i15a = r2(T.q3i + 0.12); T.q3b = r2(T.i15a + LEN.i15a + 0.04); T.i15b = r2(T.q3b + 0.04);
-T.bo = [0.24, 0.6, 0.96].map((d) => r2(T.q3b + d)); T.q3s = r2(T.q3b + 1.5); T.g4c = r2(T.q3s + 0.32); T.cont = r2(T.q3s + 0.55);
+T.bo = [0.46, 0.78, 1.1].map((d) => r2(T.q3b + d)); T.q3s = r2(T.q3b + 1.5); T.g4c = r2(T.q3s + 0.32); T.cont = r2(T.q3s + 0.55);
 // Q4 la mesa otra vez · la pausa: no cae nada · la pata
 T.q4 = r2(T.g4c + LEN.g4 + 0.34); T.i7b = r2(T.q4 + 0.14); T.g8b = r2(T.i7b + LEN.i7 + 0.1); T.nada = r2(T.g8b + LEN.g8 + 0.04); T.pata = r2(T.nada + 0.76); T.i16 = r2(T.pata + 0.12); T.rq4 = r2(T.pata + 0.3);
 // Q5 el pan · Q5i Inés mira a Coco · Q5k Coco se relame
@@ -231,7 +231,7 @@ const campanita = (t, techo = -35) => s("sfx/campanita.wav", t, 0, { techo, dur:
 const ambiente = (a, b, techo = -52) => s("sfx/zumbido-lazo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.05, fin: 0.08, techo, lp: 900 });
 const TELF = { hp: 320, lp: 3400 };   // la voz por teléfono / altavoz
 const masca = (t, dur, techo = -36) => s("sfx/bsb-masticar.wav", t, 8, { techo, libre: true, desde: 1.35, dur, fi: 0.03, fin: 0.1, pico: -6 });
-const tac = (t) => { s("sfx/k-tick-1.wav", t - 0.005, 12, { techo: -31.5, libre: true, pico: -5 }); s("sfx/madera-golpe.wav", t, 0, { techo: -36, dur: 0.12, fin: 0.07, pico: -9 }); };   // siempre el mismo
+const tac = (t) => { s("sfx/k-tick-1.wav", t - 0.005, 12, { techo: -33.2, libre: true, pico: -5 }); s("sfx/madera-golpe.wav", t, 0, { techo: -36, dur: 0.12, fin: 0.07, pico: -9 }); };   // siempre el mismo
 const metal = (t, techo, f = "fs-clinc-1") => s(`sfx/${f}.wav`, t - 0.005, 8, { techo, libre: true, hp: 900, dur: 0.3, fin: 0.2, pico: -5 });
 // ---- parte 1 ---- (la música se corta seca en la pausa de P4 y no vuelve hasta el cartel)
 s("bgm/pizzicato.wav", 0, 0, { loop: true, dur: r2(T.p4c - 0.02), fin: 0.03, techo: -30, duck: [[r2(T.tac1 - 0.3), r2(T.g2), 0.7]] });
@@ -253,7 +253,7 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(T.nada - P2), fi: 0.5, fin: 0.03, techo: -30, duck: [[r2(T.tac4 - 0.3), r2(T.q2p), 0.7]] });
 s("bgm/pizzicato.wav", r2(T.pata + 0.02), 0, { loop: true, desde: 1.0, dur: r2(DUR - T.pata - 0.02), fi: 0.05, fin: 0.35, techo: -30, duck: [[r2(T.i18 + LEN.i18), r2(T.g2b + 0.1), 0.7]] });
 ambiente(P2, DUR);
-pop(P2 + 0.06, -42); whoosh(T.q1t, -44); toque(T.cierra, -33); ding(T.env + 0.02, -33); s("sfx/whoosh-short.mp3", T.env + 0.1, 0, { techo: -40 }); voz("g12", T.g12); voz("i13", T.i13);
+tela(T.q3b + 0.08, -40); pop(P2 + 0.06, -42); whoosh(T.q1t, -44); toque(T.cierra, -33); ding(T.env + 0.02, -33); s("sfx/whoosh-short.mp3", T.env + 0.1, 0, { techo: -40 }); voz("g12", T.g12); voz("i13", T.i13);
 vibra(T.q2 + 0.02, -38, 0.35); noti(T.q2 + 0.08, -34); tela(T.bajab, -42); tac(T.tac4); pop(T.tac4 + 0.02, -44); toque(T.toca, -32); pop(T.avisa, -38);
 whoosh(T.q3, -44); noti(T.q3 + 0.12, -35); voz("i15a", T.i15a); voz("i15b", T.i15b, -1, TELF); T.bo.forEach((a) => s("sfx/bsb-masticar.wav", a, 8, { techo: -34, libre: true, desde: 1.35, dur: 0.22, fi: 0.01, fin: 0.08, pico: -6 }));
 whoosh(T.q3s, -44); voz("g4", T.g4c); for (let i = 0; i < 6; i++) tic(r2(T.cont + 0.12 + i * 0.1), -40, i); ding(r2(T.cont + 0.76), -32);

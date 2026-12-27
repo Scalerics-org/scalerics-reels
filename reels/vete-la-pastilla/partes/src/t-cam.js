@@ -16,7 +16,7 @@ const off = (k, d) => k.map((v, i) => v + (d[i] ?? 0));
 const KMA = [KL + 0.02, 1.05, 2.34, KL - 0.02, 0.505, 0, 47];              // EL ENCUADRE MADRE: P1 = P2 = P2j = Q2c = Q3b
 const KPI = [KL + 0.1, 0.97, 2.0, KL + 0.1, 0.39, 0, 45];           // el push-in: la pastilla adelante, Coco a cámara
 const KSI = [SI.x, 1.14, SI.fondo - 3.02, SI.x, 0.40, SI.fondo - 0.5, 44]; // EL CONTRAPLANO: P2s = P2t = P4s = Q3s
-const KSP = [SI.x, 1.16, SI.fondo - 2.78, SI.x, 0.33, SI.fondo - 0.62, 41];
+const KSP = [SI.x - 0.03, 1.16, SI.fondo - 2.84, SI.x - 0.03, 0.33, SI.fondo - 0.62, 41];
 const KBR = [0.1, 1.56, 1.7, 0.12, 1.25, -0.66, 46];
 const KTR = [KC + 0.01, 1.66, 2.0, KC + 0.01, 1.26, -0.7, 47];          // a tres, de frente a la mesa: P4 = Q4
 const KBA = [KC + 0.02, 1.38, 1.24, KC + 0.02, 1.27, -0.45, 49];            // la balanza y la panza
@@ -24,7 +24,7 @@ const KGE = [KC + 0.4, 1.58, 0.62, KC + 0.48, 1.42, -1.1, 43];          // Gerar
 const KCO = [KC + 0.05, 1.5, 0.98, KC + 0.04, 1.2, -0.5, 42];         // Coco, primer plano en la mesa
 const KIG = [KC - 0.38, 1.58, 0.62, KC - 0.49, 1.42, -1.1, 43];          // Inés con la tablet, medio
 const KBP = [KC + 0.9, 1.56, -0.12, KC + 1.4, 1.36, -1.95, 46];
-const KIN = [KC - 0.1, 1.58, 1.5, KC - 0.14, 1.36, -0.95, 45];
+const KIN = [KC - 0.09, 1.58, 1.62, KC - 0.09, 1.36, -0.95, 45];
 const KFI = [KC + 0.02, 1.62, 1.55, KC + 0.02, 1.12, -0.85, 47];
 const quieto = (k, a, b, dz = -0.05) => [[a, ...k], [b, ...off(k, [0, 0, dz, 0, 0, 0, 0])]];
 const gesto3 = (t0, baja, tac, fin) => [[t0, ...KMA], [r2(tac - 0.28), ...KMA], [r2(tac + 0.2), ...KPI], [fin, ...off(KPI, [0, 0, -0.05, 0, 0, 0, 0])]];

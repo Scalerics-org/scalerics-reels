@@ -32,6 +32,7 @@ function poseGerardo(t) {
     else if (pa === "P2" || pa === "P2j") { const g = pa === "P2" ? T.g4 : T.g4b; p = poseEn(t, [[0, { ...base, ...aC(0.3, 0.14), ...ATENTO, ...mira(0.6, -0.4) }], [r2(g + 0.12), { ...aC(0.05, -0.08), ...ORGULLO, cejas: { alto: 0.9, ang: 0.05 } }, 0.2]]); const tr = pa === "P2" ? T.trag1 : T.trag2; ofrecer(p, eo(sg(t, tr - 0.3, tr - 0.04)) * (1 - eio(sg(t, tr + 0.02, tr + 0.3)))); const f = eio(sg(t, g + 0.02, g + 0.24)); if (f > 0) { p.manoD = p.manoD.map((v, i) => lerp(v, [-0.36, 0.62, 0.22][i], f)); } }
     else if (pa === "Q2c") p = poseEn(t, [[0, { ...base, ...aC(0.12, 0.14), ...ATENTO, ...mira(0.5, -0.4) }], [r2(T.tac4 + 0.2), { ...aC(0.2, 0.26), ...ATENTO, ...mira(0.6, -0.9), cejas: { alto: 0.8, ang: 0.6 }, boca: { sonrisa: 0, abierta: 0, ancho: 0.85 } }, 0.3]]);
     else { p = poseEn(t, [[0, { ...base, ...aC(0.3, 0.14), ...ATENTO, ...mira(0.6, -0.4) }]]); let u = 0; for (const b of T.bo) u = Math.max(u, sg(t, b - 0.2, b - 0.05) * (1 - sg(t, b + 0.02, b + 0.14))); ofrecer(p, 0.35 + 0.65 * eio(u)); }
+    if (LIMPIO && pa === "P1") { p.inclina = 0.8; p.y = -0.48; p.x = KL - 0.4; p.cabeza = { giro: 0.25, asiente: -0.25, ladea: 0 }; p.ojos = { x: 0.6, y: -0.5, abiertos: 1 }; }   // solo la portada: la cara en cuadro
   } else if (pa === "Q3s") {
     const u = eo(sg(t, T.q3s - 0.05, T.q3s + 0.3)); p = poseEn(t, [[0, { x: SI.x - 0.06, z: SI.z + 0.62, y: lerp(-0.62, -0.2, u), giro: Math.PI, inclina: 0.42, ...BRAZOS.apoyado, manoI: [0.36, 0.42, 0.2], manoD: [-0.36, 0.42, 0.2], ...aC(0.2, 0.3), ...ATENTO, ...mira(0.4, -0.8) }], [r2(T.q3s + 0.42), { ...aC(-0.2, 0.24), ...ATENTO, ...mira(-0.4, -0.7), cejas: { alto: 0.9, ang: 0.1 } }, 0.22], [r2(T.g4c + 0.34), { ...aC(0.0, -0.12), ...FELIZ, cejas: { alto: 0.9, ang: 0.0 } }, 0.2]]);
   } else {
@@ -87,6 +88,7 @@ function poseCoco(t) {
   if (pa === "P1") {
     if (t < T.baja) { const k = 1 - sg(t, T.i1 + 0.75, T.baja - 0.02); p.masca = k; p.cola = 0.9; p.ojos = { x: 0.1, y: 0.1, abiertos: lerp(1, 0.72, 0.5 + 0.5 * Math.sin(t * 7.5)) }; p.cabeza = { giro: -0.05, asiente: 0.03 * Math.sin(t * 15), ladea: 0.07 * Math.sin(t * 7) }; p.cejas = 0.5; const l = sg(t, T.baja - 0.34, T.baja - 0.02); if (l > 0 && l < 1) { p.masca = 0; p.lame = lerp(-1, 1, eio(l)); p.lameK = Math.sin(l * Math.PI) ** 0.5; } }
     if (t >= T.baja - 0.12) { const m = p.lame; apoyar(p, t - T.tac1, PILA); if (m !== undefined && t < T.baja) { p.lame = m; p.labio = 0; } }
+    if (LIMPIO && t > T.tac1) { p.ojos = { x: 0, y: 0.15, abiertos: 1 }; p.cabeza.asiente = 0.08; p.orejas = 0.95; p.cejas = 0.8; p.lame = 0.45; p.lameK = 1; p.labio = 0; }   // solo la portada: se relame a cámara
   } else if (pa === "Q2c") { if (t < T.bajab + 0.001) p.lame = null; apoyar(p, t - T.tac4, PILA); }
   else if (pa === "P1g") { p.cola = 0.35; p.orejas = 0.9; p.cejas = 0.6; const k = eio(sg(t, T.g2 + 0.3, T.g2 + 0.6)); p.cabeza = { giro: lerp(0, -0.12, k), asiente: 0, ladea: lerp(0.1, 0.14, k) }; p.ojos = { x: lerp(0, -0.5, k), y: 0.08, abiertos: parpa(t, T.g2 + 1.0) }; }
   else if (pa === "P2" || pa === "P2j") {
@@ -107,10 +109,10 @@ function poseCoco(t) {
   } else if (pa === "Q1" || pa === "Q1m") { p.jadeo = 0.6; p.cabeza = { giro: -0.05, asiente: 0, ladea: 0.1 }; }
   else if (pa === "Q4") {
     const n = eio(sg(t, T.nada + 0.06, T.nada + 0.22)) * (1 - eio(sg(t, T.pata, T.pata + 0.2))), u = eio(sg(t, T.pata + 0.02, T.pata + 0.3)); p.cola = n > 0.5 ? 0 : 0.9; p.cabeza = { giro: 0, asiente: 0.22 * n, ladea: 0.12 * u }; p.ojos = { x: 0, y: -0.9 * n, abiertos: 1 }; p.jadeo = 0.7 * sg(t, T.pata + 0.1, T.pata + 0.3); p.pata = u; p.pataA = [-0.2, 0.5, 0.52]; p.cejas = 0.3 + 0.4 * n; { const r = eio(sg(t, T.i16 + 0.9, T.i16 + 1.1)); p.ojos.x = 0.95 * r; p.ojos.y -= 0.5 * r; p.cabeza.giro = 0.22 * r; }   // al final relojea el refuerzo
-  } else if (pa === "Q5i") { p.x = KC + 0.1; p.cola = 0; p.cabeza = { giro: 0.75, asiente: -0.12, ladea: 0 }; p.ojos = { x: 0.9, y: 0.4, abiertos: 1 }; p.cejas = 0.8; p.orejas = 0.6; }
+  } else if (pa === "Q5i") { p.x = KC + 0.1; p.cola = 0; p.cabeza = { giro: 0.58, asiente: -0.12, ladea: 0 }; p.ojos = { x: 0.9, y: 0.4, abiertos: 1 }; p.cejas = 0.8; p.orejas = 0.6; }
   else if (pa === "Q5k") {
     const k = eio(sg(t, T.q5k + 0.06, T.q5k + 0.3)); p.cola = 0.25; p.cabeza = { giro: lerp(0.7, 0, k), asiente: lerp(-0.1, 0.0, k), ladea: 0.12 * k }; p.ojos = { x: lerp(0.8, 0, k), y: 0.06, abiertos: 1 }; p.cejas = 0.7; p.orejas = 0.95;
     const l = sg(t, T.q5k + 0.36, T.q5k + 1.15), l2 = sg(t, T.q5k + 1.35, T.q5k + 1.95); const q = l < 1 ? l : l2; if (q > 0 && q < 1) { const s = l < 1 ? 1 : -1; p.lame = s * lerp(-1, 1, eio(q)); p.lameK = Math.min(1, 1.6 * Math.sin(q * Math.PI)); p.ojos.abiertos = 1 - 0.35 * Math.sin(q * Math.PI); }
-  } else if (pa === "C") { p.x = KC + 0.27; p.z = -0.6; p.giro = -0.12; p.cola = 0.9; p.jadeo = 0.6; p.cabeza = { giro: 0.02, asiente: 0, ladea: 0.1 }; p.ojos.abiertos = parpa(t, T.c + 1.4); }
+  } else if (pa === "C") { p.x = KC + 0.24; p.z = -0.62; p.giro = -0.12; p.cola = 0.9; p.jadeo = 0.6; p.cabeza = { giro: 0.02, asiente: 0, ladea: 0.1 }; p.ojos.abiertos = parpa(t, T.c + 1.4); }
   return p;
 }

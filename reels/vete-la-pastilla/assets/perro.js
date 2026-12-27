@@ -247,7 +247,7 @@ export function crearPerro(cfg) {
     a = lerp(a, 0.04, p.echado); hy = lerp(hy, 0.15, p.echado);
     const resp = Math.sin(t * (2.2 + p.jadeo * 6)) * (0.004 + p.jadeo * 0.006);
     hy += resp * 0.5;
-    torso.scale.set(1 + 0.34 * (p.panza || 0), 1 + 0.16 * (p.panza || 0), 1); torso.position.set(0, hy, hz); torso.rotation.set(-a, 0, 0);
+    torso.scale.set(1 + 0.62 * (p.panza || 0), 1 + 0.2 * (p.panza || 0), 1); torso.position.set(0, hy, hz); torso.rotation.set(-a, 0, 0);
     const P = (y, z) => { const [ry, rz] = rotX(y, z, a); return V(0, hy + ry, hz + rz); };
     const hombro = P(0.0, 0.4 * tc), nucaB = P(0.1, 0.44 * tc);
     estado.hombro.copy(hombro);
@@ -342,7 +342,7 @@ export function crearPerro(cfg) {
     else { mandi.position.x = 0; hoc.scale.setScalar(1); }
     bochas.forEach((b, i) => { b.visible = p.masca > 0; const q = 0.5 + 0.5 * Math.sin(t * 7.5 + i * Math.PI); b.scale.setScalar(1).multiply(new THREE.Vector3(0.045, 0.042, 0.055)).multiplyScalar(0.8 + 0.42 * q * (p.masca || 0)); });
     if (p.labio > 0) { const b = p.labio; mandi.rotation.x = 0.3 * b; mandi.position.set(0, -0.036 - 0.03 * b, 0.006 - 0.02 * b); bocaIn.visible = b > 0.15; bocaIn.position.set(0, -0.036, 0.05); bocaIn.scale.set(0.052, 0.02 + 0.012 * b, 0.05); }
-    lamePiv.visible = p.lame !== undefined && p.lame !== null && (p.lameK ?? 1) > 0.03;
+    lamePiv.visible = p.lame !== undefined && p.lame !== null && (p.lameK ?? 1) > 0.4;
     if (lamePiv.visible) { const k = p.lameK ?? 1; lamePiv.rotation.set(0, 0, -p.lame * 1.25); lamePiv.scale.set(1, Math.max(0.05, k), 1); lamePiv.position.set(p.lame * 0.026, -0.014, 0.098 - 0.02 * Math.abs(p.lame)); }
     for (const a of curvasB) a.visible = !p.sinCurvas && !(p.muerde > 0) && !(p.labio > 0.3);   // de perfil y pegado a algo, la curva de la boca asomaba como una astilla
     if (p.muerde > 0) { const b = p.muerde; mandi.rotation.x = 0.34 * b; mandi.position.set(0, -0.03 - 0.055 * b, 0.02 - 0.06 * b); bocaIn.visible = true; bocaIn.position.set(0, -0.045, 0.045); bocaIn.scale.set(0.062, 0.036, 0.05); }   // (vete-se-la-comio) algo entre los dientes

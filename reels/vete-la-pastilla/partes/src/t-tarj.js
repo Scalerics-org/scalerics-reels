@@ -156,7 +156,7 @@ const CIL1 = (() => { const g = new THREE.CylinderGeometry(1, 1, 1, 12, 1); g.tr
 const ESF = new THREE.SphereGeometry(1, 12, 9);
 const huella = (x, hx, hy, k = 1) => { x.beginPath(); x.ellipse(hx, hy + 30 * k, 52 * k, 42 * k, 0, 0, 7); x.fill(); for (const [dx, dy] of [[-56, -36], [-20, -66], [20, -66], [56, -36]]) { x.beginPath(); x.ellipse(hx + dx * k, hy + dy * k, 20 * k, 25 * k, 0, 0, 7); x.fill(); } };
 
-// ---- FOTO de Graciela para el avatar de los chats y de los audios ----
+// ---- fotos para los avatares ----
 function fotoRT(W, H, armar, camPos, mira, fondo, fov = 30) {
   const rt = new THREE.WebGLRenderTarget(W, H); rt.texture.colorSpace = THREE.SRGBColorSpace;
   const esc = new THREE.Scene(); esc.background = new THREE.Color(fondo);

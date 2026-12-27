@@ -22,10 +22,10 @@ function renderAt(tIn) {
   const esta = (...l) => l.includes(pa), madre = esta("P1", "P1g", "P2", "P2j", "Q2c", "Q3b"), contra = esta("P2s", "P2t", "P4s", "Q3s"), recep = esta("P3", "Q3i"), cons = !madre && !contra && !recep && !ins;
   luces(madre || contra ? KL : cons ? KC : 0, contra); dibujarInterfaz(t);
   // ---- dónde y quién ----
-  REC.visible = MOSTR.visible = recep; CON.visible = cons; BAL.visible = cons && !esta("P4c", "Q5k", "Q5i", "Q1m", "Q1i"); LIV.visible = madre || contra; LIVB.visible = madre; LIVF.visible = contra;
+  REC.visible = MOSTR.visible = recep; CON.visible = cons; BAL.visible = cons && !esta("P4c", "Q5k", "Q5i", "Q1m", "Q1i", "C"); LIV.visible = madre || contra; LIVB.visible = madre; LIVF.visible = contra;
   const V = { gerardo: esta("P1", "P1g", "P2", "P2j", "Q2c", "Q3b", "Q3s", "P4", "P4q", "P4g", "P4i", "P4h", "Q1", "Q1m", "Q4"), bruno: esta("P3", "Q5"), ines: esta("P4", "P4q", "P4i", "Q1", "Q1i", "Q3i", "Q4", "Q5i", "C"), coco: !recep && !ins && !esta("P4g", "P4h", "Q1m", "Q1i", "P4s", "Q3s", "Q5") };
   gerardo.raiz.visible = V.gerardo; bruno.raiz.visible = V.bruno; ines.raiz.visible = V.ines; coco.raiz.visible = V.coco;
-  TEL.visible = recep; TABM.visible = esta("Q1", "Q1i"); CELG.visible = madre;
+  TEL.visible = recep; TABM.visible = esta("Q1", "Q1i"); CELG.visible = madre && !LIMPIO;
   if (V.gerardo) gerardo.poner(poseGerardo(t));
   if (V.bruno) bruno.poner(poseBruno(t));
   if (V.ines) ines.poner(poseInes(t));
@@ -47,6 +47,8 @@ function renderAt(tIn) {
   if (pa === "P1") enBoca(t - T.tac1, PILA, -BAJA - 0.06); else if (pa === "Q2c") enBoca(t - T.tac4, PILA, -BAJA - 0.02); else if (pa === "P1g") enBoca(1, PILA, 0);
   else if (pa === "P2s") enBoca(t - T.tac2, lugar(0), -9); else if (pa === "P2t") enBoca(t - T.tac3, lugar(6), -9);
   else if (esta("P4", "P4q", "P4c", "P4i")) { const q = pastillaCae(pa === "P4i" ? T.tic + 1 : pa === "P4c" ? t : 0); PAS.visible = true; PAS.position.copy(q.p); if (q.k === 0) { coco.hk.getWorldQuaternion(_q); PAS.quaternion.copy(_q); PAS.rotateX(1.15); PAS.rotateZ(-0.35); } else PAS.rotation.set(...q.r); PAS.scale.setScalar(1); if (t > T.tic - 0.025 && pa !== "P4" && pa !== "P4q") sp = PMESA; }
+  if (pa === "Q3b") {   // es la MISMA pastilla escupida: del piso, a la bolita del medio
+    const u = sg(t, T.q3b + 0.06, T.q3b + 0.34); BOL[1].userData.pas.visible = u >= 1; PAS.visible = u < 1; if (u < 1) { BOL[1].updateMatrixWorld(true); const q = BOL[1].localToWorld(V3(0.1, 0.5, 0.35)); PAS.position.copy(PILA).lerp(q, eio(u)); PAS.position.y += 0.12 * 4 * u * (1 - u); PAS.rotation.set(u * 1.2, 0.55, 0); PAS.scale.setScalar(1); if (u < 0.15) sp = PILA; } }
   if (pa === "P1" || pa === "Q2c") sp = PAS.visible && t > (pa === "P1" ? T.tac1 : T.tac4) - 0.1 ? PILA : null;
   SOMB.pas.visible = !!sp; if (sp) { SOMB.pas.position.set(sp.x + 0.014, sp.y + 0.0006, sp.z + 0.004); SOMB.pas.scale.set(0.2, 0.17, 1); }
   const nf = pa === "P2t" ? 6 : pa === "P4s" ? 13 : 0; FILA.forEach((f, i) => { f.visible = i < nf; SFILA[i].visible = i < nf; });
@@ -87,7 +89,7 @@ function tarjetas(t) {
   if (pa === "P4b") { if (t >= T.i6b) ponerGlobo(GL.i6b, X, 290, ent(T.i6b), null, 1); }
   if (pa === "P4q") habla(GL.i7, ines, T.i7);
   if (pa === "P4g") habla(GL.g8, gerardo, T.g8);
-  if (pa === "P4c") { elTac(T.tic, PMESA, GL.tic, 230, -20); elTac(T.tic + 0.2, PMESA, GL.tic2, 300, 130); }
+  if (pa === "P4c") { elTac(T.tic, PMESA, GL.tic, 230, -20); elTac(T.tic + 0.2, PMESA, GL.tic2, 300, 140); }
   if (pa === "P4i") habla(GL.i9, ines, T.i9);
   if (pa === "P4h") habla(GL.g10, gerardo, T.g10);
   if (pa === "P4s") { const n = T.ren.filter((a) => t >= a).length; if (n) { const G = [GL.plata1, GL.plata2, GL.plata][n - 1]; renglonesEn(G, REN_P.slice(0, REN_N[n - 1]), n); const h = G.userData.H; ponerGlobo(G, X, 250 + h / 2, n === 1 ? ent(T.ren[0]) : 1 + 0.05 * Math.sin(sg(t, T.ren[n - 1], T.ren[n - 1] + 0.2) * Math.PI), null, 2); } }

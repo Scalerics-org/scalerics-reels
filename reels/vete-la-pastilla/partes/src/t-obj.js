@@ -30,7 +30,7 @@ const QUE = mesh(rbox(0.075, 0.065, 0.075, 0.01), new THREE.MeshStandardMaterial
 const POL = new THREE.Group(); { const m = mat(0xe9c593, 0.8), n = mat(0xb9793b, 0.8); POL.add(mesh(new THREE.IcosahedronGeometry(1, 2), m, 0, 0, 0, 0.05, 0.03, 0.036)); for (const x of [-0.02, 0.004, 0.026]) { const l = caja(0.007, 0.006, 0.05, n, x, 0.0285, 0, 0.002); l.rotation.y = 0.4; POL.add(l); } scene.add(POL); }
 const bolaGeo = (() => { const g = new THREE.IcosahedronGeometry(1, 4), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + 0.07 * Math.sin(x * 7 + y * 3) * Math.cos(z * 6 + x * 2) + 0.03 * Math.sin(y * 13 + z * 9); p.setXYZ(i, x * k, y * k, z * k); } g.computeVertexNormals(); return g; })();
 const BOL = [0, 1, 2].map((i) => { const b = mesh(bolaGeo, mat([0xa06a3c, 0xa87043, 0x966238][i], 0.8), 0, 0, 0, 0.05); b.rotation.set(i, i * 2, 0); scene.add(b); return b; });
-{ const p = crearPastilla(); p.scale.setScalar(0.95 / 0.05); p.position.set(0.12, 0.5, 0.35); p.rotation.set(1.0, 0.3, 0.3); BOL[1].add(p); }   // la del medio: asoma la pastilla
+{ const p = crearPastilla(); p.scale.setScalar(0.95 / 0.05); p.position.set(0.12, 0.5, 0.35); p.rotation.set(1.0, 0.3, 0.3); BOL[1].add(p); BOL[1].userData.pas = p; }   // la del medio: asoma la pastilla
 // ---- el refuerzo: dos mitades de pan; cerrado asoma el jamón, abierto está vacío ----
 const crearRefuerzo = () => { const g = new THREE.Group(), cos = mat(0xc98a3e, 0.6), mig = mat(0xf7ecd2, 0.95), W = 0.34, D = 0.15, H = 0.052;
   const mitad = () => { const h = new THREE.Group(); const s = mesh(new THREE.CapsuleGeometry(1, 1.7, 8, 22), cos); s.rotation.z = Math.PI / 2; s.scale.set(D / 2, W / 3.7, H); h.add(s); return h; };

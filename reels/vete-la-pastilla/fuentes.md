@@ -61,4 +61,5 @@ Ninguna en pantalla: chat, tablet, celular y pastillas genéricos. "WhatsApp" va
 
 ## Voces y sonido
 Gerardo Zubenelgenubi · Inés Sulafat · Bruno Schedar · cartel Rasalgethi (toma nueva). Música y efectos: los de `vete-se-la-comio` (créditos en su `fuentes.md`).
-Si se baja algo nuevo (la pastilla contra el acero), CC0, y se anota acá autor, sitio y licencia.
+La pastilla contra el acero: `fs-clinc-1.wav` y `fs-clinc-2.wav`, recortes de "wrenches_thrown_or_dropped.wav" de vibe_crc, Freesound #59323, CC0 1.0 (ya acreditado en
+`taller-la-de-diez`): https://freesound.org/people/vibe_crc/sounds/59323/ . `interruptor.wav` ya estaba en el repo.
