@@ -214,7 +214,7 @@ const ESC = [];     // [id, inicio, duración, capa]  capa: "arriba" (sobre el c
 // Techo por efecto: cada SFX (y la música) queda como mucho en TECHO LUFS (momentánea máxima del tramo que suena); las
 // voces van sin techo y se miden después por tramos (voz ≥ 6 LU sobre el resto).
 const TECHO = -31;
-const DUCK = 0.2;   // (r2) cuánto baja la música debajo de cada voz
+const DUCK = 0.08;   // (r2) cuánto baja la música debajo de cada voz
 const S = [];
 const s = (f, t, db, o = {}) => S.push([f, r2(Math.max(0, t)), db, o]);
 const pop = (t, techo = -40) => s("sfx/pop.mp3", t, 0, { desde: 0.11, techo });
@@ -240,7 +240,7 @@ pop(0.04, -38); masca(0.0, 1.05, -35); voz("i1", T.i1, -1, TELF); tela(T.baja, -
 masca(T.trag1 - 0.05, 0.75, -36); voz("g4", T.g4); whoosh(T.p2s, -44); tac(T.tac2); pop(T.p2j + 0.02, -42); masca(T.trag2 - 0.05, 0.7, -36); voz("g4", T.g4b); whoosh(T.p2t, -44); tac(T.tac3); tela(T.tac3 + 0.3, -42);
 vibra(T.m1, -37, 0.3); vibra(T.m2, -38, 0.3); vibra(T.m3, -38, 0.3); voz("b5", T.b5); pop(T.rp3, -37);
 pop(T.p4 + 0.03, -42); tela(T.p4 + 0.1, -42); voz("i6a", T.i6a); s("sfx/interruptor.wav", T.p4b + 0.02, 0, { techo: -40, dur: 0.2, fin: 0.1 }); voz("i6b", T.i6b); s("sfx/cero.mp3", T.bal + 0.12, 0, { techo: -37, vel: 0.7 }); voz("i7", T.i7); voz("g8", T.g8);
-metal(T.tic, -32.4); metal(T.tic + 0.2, -32.5, "fs-clinc-2"); metal(T.tic + 0.31, -38, "fs-clinc-2");
+metal(T.tic, -32.7); metal(T.tic + 0.2, -32.5, "fs-clinc-2"); metal(T.tic + 0.31, -38, "fs-clinc-2");
 voz("i9", T.i9); voz("g10", T.g10);
 whoosh(T.p4s, -44); T.ren.forEach((a, i) => { pop(a, i === 2 ? -35 : -38); s("sfx/k-tick-2.wav", a, 0, { techo: -36, hp: 600 }); }); s("sfx/stinger.wav", T.ren[2], 0, { techo: -31.5, pico: -7, desde: 1.35, dur: 1.2, fin: 0.35 });
 // ---- cartel ----
@@ -284,7 +284,7 @@ function lufsTramo(f, o) {
   }
   return lufs[k];
 }
-const COMP = "acompressor=threshold=-38dB:ratio=6:attack=8:release=180:makeup=6";   // (r1) el pizzicato parejo: más presente sin pasar el techo
+const COMP = "acompressor=threshold=-44dB:ratio=10:attack=5:release=140:makeup=10";   // (r1) el pizzicato parejo: más presente sin pasar el techo
 const PICO = Number(process.env.PICO ?? -19);
 // el bus suma +6 dB antes del limitador: el techo se cumple DESPUÉS del bus (por eso -6)
 const ganancia = ([f, , db, o]) => { if (o.voz) return db; const L = lufsTramo(f, o); return r2(Math.min(db, (o.libre ? o.techo : Math.min(o.techo ?? TECHO, TECHO)) - 6 - L.M, (o.pico ?? PICO) - L.pk)); };

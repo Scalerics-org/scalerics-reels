@@ -97,7 +97,7 @@ function tarjetas(t) {
   if (pa === "P4b") { if (t >= T.i6b) ponerGlobo(GL.i6b, 420, 380, ent(T.i6b), [30, 640], 1); }
   if (pa === "P4q") habla(GL.i7, ines, T.i7);
   if (pa === "P4g") habla(GL.g8, gerardo, T.g8);
-  if (pa === "P4c") { elTac(T.tic, PMESA, GL.tic, -225, 0); elTac(T.tic + 0.2, PMESA, GL.tic2, 20, -230); }
+  if (pa === "P4c") { elTac(T.tic, PMESA, GL.tic, -225, 0); elTac(T.tic + 0.2, PMESA, GL.tic2, 60, -300); }
   if (pa === "P4i") habla(GL.i9, ines, T.i9);
   if (pa === "P4h") habla(GL.g10, gerardo, T.g10);
   if (pa === "P4s") { const n = T.ren.filter((a) => t >= a).length; if (n) { const G = [GL.plata1, GL.plata2, GL.plata][n - 1]; renglonesEn(G, REN_P.slice(0, REN_N[n - 1]), n); const h = G.userData.H; ponerGlobo(G, X, 295 + h / 2, n === 1 ? ent(T.ren[0]) : 1 + 0.05 * Math.sin(sg(t, T.ren[n - 1], T.ren[n - 1] + 0.2) * Math.PI), null, 2); } }

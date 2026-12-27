@@ -13,7 +13,7 @@ Base: infraestructura de `vete-se-la-comio` (Coco `cocoPro`, tarjetas pegadas a 
 - 04 (a, b, c salieron mal), 10 y 13 llevaron tomas de más. Voz por teléfono (i1, i15b): filtro 320-3400 Hz.
 - **Dudosas (nadie las escuchó):** i13 "Me entero." (en 6 tomas el STT oye "entero" o "mentira"; va la e) · g10 "El queso, sí." (oye "el queso Siri").
 
-## Planos (s) · DUR 51,07 · parte 1 0-21,38 · cartel 21,38-24,06 · parte 2 24,06-47,63 · cierre 47,63-51,07 · parte 2 + cierre 27,0 s (53 %)
+## Planos de r1 (los vigentes, en "Ronda 1") (s) · DUR 51,07 · parte 1 0-21,38 · cartel 21,38-24,06 · parte 2 24,06-47,63 · cierre 47,63-51,07 · parte 2 + cierre 27,0 s (53 %)
 P1 0 (tac 1,72) · P1g 2,40 · P2 4,07 · P2s 5,56 · P2j 6,48 · P2t 7,87 · P3 8,95 · P4 10,95 · P4b 12,35 · P4q 13,61 · P4g 14,81 · P4c 15,62 (cae 16,08, tic 16,35) · P4i 16,70 · P4h 17,73 · P4s 19,17 ·
 Q1 24,06 · Q1t 24,76 · Q1m 26,42 · Q1i 27,54 · Q2 28,57 · Q2c 29,99 (tac 30,56) · Q2p 31,24 · Q3 33,06 · Q3i 34,56 · Q3b 35,77 · Q3s 37,27 · Q4 38,96 (pausa 41,0-41,7) · Q5 43,70 · Q5i 44,67 · Q5k 45,58 · C 47,65.
 
@@ -42,3 +42,17 @@ Pastilla contra el acero: `fs-clinc-1` y `fs-clinc-2` (CC0, ver fuentes.md).
 
 ## Render de revisión
 15 fps, 51,07 s, ~4 min. `check`: 0 errores, 14 avisos. Después del render solo se tocó lo que depende de LIMPIO (portada).
+
+# Ronda 1 → r2 (lo vigente)
+**52,00 s** · parte 1 0-21,50 · cartel 21,50-24,30 · parte 2 24,30-48,78 · cierre 48,78-52,00 (3,2 s) · parte 2 + cierre 27,7 s (53 %)
+P1 0 (tac 1,72) · P1g 2,40 · P2 3,99 (queso a la vista 0,66 s) · P2s 5,80 · P2j 6,72 · P2t 8,07 · P3 9,15 · P4 11,07 · P4b 12,47 · P4q 13,73 · P4g 14,93 · P4c 15,74 (asoma 15,9, cae 16,24, tic 16,51) · P4i 16,82 · P4h 17,85 · P4s 19,29 ·
+Q1 24,30 · Q1t 25,00 · Q1m 26,58 · Q1i 27,70 · Q2 28,94 · Q2c 30,30 (tac 30,87) · Q2p 31,55 (aviso 1,70 s) · Q3 33,69 · Q3i 35,19 · Q3m 36,40 (entra 36,90) · Q3b 37,54 · Q3s 38,76 · Q4 40,17 (pausa 42,16-42,92) · Q5 44,91 · Q5i 45,88 · Q5k 46,79 · C 48,78.
+
+- **Tomas nuevas:** g2 = 02-g (el "sí" baja de 200 a 85 Hz) · i13 = 13-h "Yo me entero." (el STT la oye completa). i18 con fundido de 70 ms, i19 a tempo 1,15.
+- **Pastilla del remate:** no existe en P4, P4b ni P4q; en P4c sale de adentro del pelo del cachete (`BARBA0` → `BARBA`). `alza()` la apoya sobre el acero según el giro.
+- **Q3m (plano nuevo):** el platito; la misma pastilla entra en la bolita del medio y la bolita se cierra. En Q3b, las tres sin coral.
+- `alaBoca()`: jamón aparte, el queso, el pollo y las bolitas entran por debajo de la nariz y se achican adentro.
+- **Living:** piso de tablas azul claro, sillón navy. Trío del consultorio más separado y la cámara más lejos. Collar de Coco escondido, oreja de un color.
+- **Textos:** "cada 12 horas · con comida" · "Fijate que la trague." · "No le des otra: ella te dice cómo seguir." · rótulo 9 → 2 más chico y abajo (el refuerzo queda a la vista en todo Q4). Carteles y chips desde y 285.
+- **Sonido:** pizzicato comprimido (`COMP`) y casi sin agache (`DUCK` 0,08); tac con más madera y menos tick.
+- **Portada:** "¿La tomó?" / "El jamón, sí.", Gerardo entero y claro, el sello debajo de la escena.
