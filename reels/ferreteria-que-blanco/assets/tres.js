@@ -435,7 +435,7 @@ function parcheT(color, sem, revoque = false) {
   });
 }
 const planoP = (t, p, dz) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(PAR, PAR), new THREE.MeshStandardMaterial({ map: t, roughness: 1, transparent: true })); m.position.set(p.x, p.y, ZP + dz); m.receiveShadow = true; LIV.add(m); return m; };
-const BANCO = new THREE.Group(); LIV.add(BANCO); { BANCO.add(caja(0.5, 0.04, 0.34, M.madera, XL, 0.94, 0.12, 0.01)); for (const s of [-1, 1]) for (const k of [-1, 1]) BANCO.add(caja(0.04, 0.94, 0.04, M.madera, XL + s * 0.21, 0.47, 0.12 + k * 0.13, 0.008)); }
+const BANCO = new THREE.Group(); LIV.add(BANCO); { BANCO.add(caja(0.4, 0.04, 0.3, M.madera, XL - 0.03, 0.94, -0.3, 0.01)); for (const s of [-1, 1]) for (const k of [-1, 1]) BANCO.add(caja(0.04, 0.94, 0.04, M.madera, XL - 0.03 + s * 0.17, 0.47, -0.3 + k * 0.11, 0.008)); }
 BANCO.traverse((o) => (o.castShadow = false));
 const REVOQUE = planoP(parcheT("#8d9097", 31, true), LUGAR[0], 0.001); REVOQUE.scale.setScalar(0.9);
 const PARCHES = COL_P.map((c, i) => planoP(parcheT(c, 101 + i * 37), LUGAR[i], 0.003 + i * 0.0004));
@@ -538,7 +538,7 @@ const supC = (az, el, k = 1) => V3(R0 * k * Math.sin(az) * Math.cos(el), CC0 + R
 const gustavo = mkP({ nombre: "Gustavo", piel: PIEL.media, pelo: 0x3a3330, peinado: "texturado", texturaAlto: 0.35, cejasColor: 0x2e2724, cejaGruesa: true,
   barba: 0x3a3330, barbaLarga: 0.35, barbaOpacidad: 0.35, barbaBigote: false, mejillasBajas: true,
   camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.09, chaleco: { color: MARCA.navy2, botones: MARCA.g },
-  nucaSuave: true, pantalon: 0x3a3f4a, zapatos: 0x3b2a20, panza: 1.08, nariz: 0.062, mejillas: 0xd08a72, alto: 1.03 });
+  nucaSuave: true, torsoSuave: true, pantalon: 0x3a3f4a, zapatos: 0x3b2a20, panza: 1.08, nariz: 0.062, mejillas: 0xd08a72, alto: 1.03 });
 // Susana (la de ferreteria-gremio)
 const susana = mkP({ nombre: "Susana", piel: PIEL.clara, pelo: 0xd2cfc8, peinado: "texturado", texturaAlto: 1.1, cejasColor: 0x9a948a, cejaFina: true,
   pestanas: 0x2a2424, cuelloFino: true, camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.05,
@@ -559,6 +559,13 @@ for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMes
 for (const s of [-1, 1]) { const pts = [[0.485, 0.17], [0.44, 0.235], [0.36, 0.262], [0.24, 0.288], [0.12, 0.296]].map(([y, r]) => V3(s * Math.sin(0.36) * r, y, Math.cos(0.36) * r * 0.87)); gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, 0.02, 10), M.navy2)); }   // la solapa del chaleco: borde limpio
 // el chaleco de Gustavo y el saco de Susana: el borde de arriba un poco más ancho que el torso (los dos se cruzaban en dientes)
 for (const per of [gustavo, susana]) per.cuerpo.traverse((o) => { if (!o.isMesh || o.geometry.type !== "LatheGeometry" || o === per.cuerpo.children[0]) return; const p = o.geometry.attributes.position; for (let k = 0; k < p.count; k++) { const y = p.getY(k); if (y > 0.4) { const q = 1 + 0.16 * Math.min(1, (y - 0.4) / 0.05); p.setX(k, p.getX(k) * q); p.setZ(k, p.getZ(k) * q); } } p.needsUpdate = true; o.geometry.computeVertexNormals(); });
+// el chaleco: la cáscara rehecha con más caras y perfil suave (los bordes salían rotos), sin el ruedo corrido; las sisas tapan la costura del hombro
+gustavo.cuerpo.children.slice().forEach((o) => {
+  const g = o.geometry, P_ = g?.parameters; if (!o.isMesh || !P_) return;
+  if (g.type === "LatheGeometry" && P_.phiStart > 0.1) { const pts = [[0.272, -0.045], [0.276, 0.02], [0.285, 0.1], [0.284, 0.2], [0.268, 0.3], [0.25, 0.37], [0.236, 0.42], [0.2, 0.468], [0.165, 0.485]].map(([r, y]) => new THREE.Vector2(r, y)); o.geometry = new THREE.LatheGeometry(new THREE.SplineCurve(pts).getPoints(48), 96, P_.phiStart, P_.phiLength); const r = 0.272, c = []; for (let i = 0; i <= 60; i++) { const a = P_.phiStart + (P_.phiLength * i) / 60; c.push(V3(Math.sin(a) * r, -0.045, Math.cos(a) * r * 0.86)); } gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c), 90, 0.011, 8), M.navy2)); }
+  if (g.type === "TorusGeometry" && P_.arc < 6 && P_.arc > 5) o.visible = false;   // el ruedo de siempre, corrido hacia un lado
+  if (g.type === "TorusGeometry" && Math.abs(P_.radius - 0.075) < 1e-4) { o.geometry = new THREE.TorusGeometry(0.088, 0.02, 12, 36); o.position.x = Math.sign(o.position.x) * 0.212; o.position.y = 0.395; }
+});
 // la mano de Graciela que sostiene el celular, en el espacio del celular: la palma atrás, los dedos por un borde, el pulgar por el otro
 function crearManoCel(piel, manga) {
   const g = new THREE.Group(), m = mat(piel, 0.55), pa = mesh(new THREE.SphereGeometry(1, 24, 18), m, 0.004, -0.062, -0.03); pa.scale.set(0.05, 0.05, 0.024); g.add(pa);
@@ -733,10 +740,10 @@ function poseGustavo(t, pa) {
     const pr = parado(GUS_1, t, CAM_F, { x: CAM_F[0], z: CAM_F[2] }, 0, V3(0.0, 1.42, 1.3), { ojos: { abiertos: 0.95 }, cejas: { alto: 0.4, ang: 0.0, asim: 0.4 }, boca: { sonrisa: 0.35, ancho: 1 } }, 1.45); pr.manoI = [0.29, 0.44, 0.3]; pr.manoD = [-0.29, 0.44, 0.3]; pr.codoI = [1, -0.6, 0]; pr.codoD = [-1, -0.6, 0]; SPK(pr, [T.g4, "g4"]); return pr;
   }
   if (pa === "P2" || pa === "P2b" || pa === "Q3l") {
-    const pr = BASE(LG.x, LG.z, -0.62, t); pr.y = -0.07; pr.manoD = [-0.3, 0.42, 0.3]; pr.codoD = [-1, -0.8, 0]; pr.manoI = LADO_I;
+    const pr = BASE(LG.x, LG.z, -0.62, t); pr.y = -0.07; pr.manoD = [-0.26, 0.45, 0.32]; pr.codoD = [-1, -0.8, 0]; pr.manoI = LADO_I;
     if (pa === "P2b") { pr.giro = Math.PI + 0.25; pr.cabeza = { giro: 0.1, asiente: -0.14, ladea: t > T.rot2 ? -0.1 : -0.02 }; pr.manoD = [-0.3, 0.2, 0.22]; return pr; }
     const c = mira(pr, VC(CAM_L), 0.8), s = mira(pr, CARA_DE(LS), 1.1);
-    if (pa === "Q3l") { const u = eio(sg(t, T.g19 - 0.28, T.g19 + 0.05)), v = eio(sg(t, T.s20 - 0.35, T.s20)); Object.assign(pr, mirarMix(mirarMix(s, c, 0.4), mirarMix(mira(pr, LUGAR[0], 1.2), c, 0.45), u * (1 - v))); cara(pr, { ojos: { feliz: 0.35 }, cejas: { alto: 0.4, ang: 0.05, asim: 0.3 }, boca: { sonrisa: 0.75, ancho: 1.06 } }); pr.manoD = lerpV([-0.3, 0.42, 0.3], [-0.37, 0.62, 0.02], u); pr._ap = u * (1 - 0.9 * v); pr.manoD = lerpV(pr.manoD, [-0.3, 0.3, 0.3], v); SPK(pr, [T.g19, "g19"]); return pr; }
+    if (pa === "Q3l") { const u = eio(sg(t, T.g19 - 0.28, T.g19 + 0.05)), v = eio(sg(t, T.s20 - 0.35, T.s20)); Object.assign(pr, mirarMix(mirarMix(s, c, 0.4), mirarMix(mira(pr, LUGAR[0], 1.2), c, 0.45), u * (1 - v))); cara(pr, { ojos: { feliz: 0.35 }, cejas: { alto: 0.4, ang: 0.05, asim: 0.3 }, boca: { sonrisa: 0.75, ancho: 1.06 } }); pr.manoD = lerpV([-0.26, 0.45, 0.32], [-0.37, 0.62, 0.02], u); pr._ap = u * (1 - 0.9 * v); pr.manoD = lerpV(pr.manoD, [-0.3, 0.3, 0.3], v); SPK(pr, [T.g19, "g19"]); return pr; }
     const n = t < T.l2 ? 1 : t < T.l3 ? 2 : t < T.l4 ? 3 : t < T.l5 ? 4 : 5; let m = mirarMix(s, c, 0.45), e = { ojos: { abiertos: 0.85 }, cejas: { alto: 0.05, ang: -0.25 }, boca: { sonrisa: 0.02, ancho: 0.95 } };
     if (n === 1) { const u = eio(sg(t, T.g7 - 0.25, T.g7)); m = mirarMix(m, c, u); }
     if (n === 2) { const u = eio(sg(t, T.g7b - 0.25, T.g7b)); m = mirarMix(mirarMix(mira(pr, LUGAR[1], 1.2), c, 0.4), c, u); e = { ojos: { abiertos: 0.95 }, cejas: { alto: 0.3, ang: 0.35 }, boca: { sonrisa: -0.12, ancho: 0.88 } }; }
@@ -819,7 +826,7 @@ function renderAt(tIn) {
   if (!inserto && pa !== "P1v" && pa !== "Q1e" && pa !== "Q3") { ponerP(susana, poseSusana(t, pa)); ponerP(gustavo, poseGustavo(t, pa)); ponerP(graciela, poseGraciela(t, pa)); }
   // ---- el living ----
   if (liv) {
-    const n = pa === "P1v" ? 0 : pa === "Q3l" ? -1 : pa === "P2b" ? 5 : t < T.l2 ? 1 : t < T.l3 ? 2 : t < T.l4 ? 3 : t < T.l5 ? 4 : 5; pared(n); SOF.visible = pa === "P1v"; BANCO.visible = pa === "P2" || pa === "P2b"; if (BANCO.visible) { const L = LITROS[n - 1]; L.visible = true; L.position.set(XL, 0.96, 0.12); L.rotation.y = 0; }
+    const n = pa === "P1v" ? 0 : pa === "Q3l" ? -1 : pa === "P2b" ? 5 : t < T.l2 ? 1 : t < T.l3 ? 2 : t < T.l4 ? 3 : t < T.l5 ? 4 : 5; pared(n); SOF.visible = pa === "P1v"; BANCO.visible = pa === "P2"; if (BANCO.visible) { const L = LITROS[n - 1]; L.visible = true; L.position.set(XL - 0.03, 0.96, -0.3); L.rotation.y = 0; }
     if (pa === "P2") { const t0 = [T.p2, T.l2, T.l3, T.l4, T.l5][n - 1]; PARCHES[n - 1].scale.setScalar(0.86 + 0.14 * bk(sg(t, t0, t0 + 0.16))); }
     if (gustavo.raiz.visible) { // el rodillo en la mano derecha
       const u = gustavo._pr._ap ?? 0, atras = pa === "P2b", d = atras ? V3(0.2, 1, -0.15) : V3(0.12, 1, 0.15).lerp(V3(-0.62, 0.5, -0.62), u), fr = atras ? V3(0, 0.15, 1) : V3(0, 0, 1); const p = agarrar(MG.rod, gustavo, 1, d, atras ? V3(-0.6, 0, -0.8) : V3(-0.75, 0.1, 0.65), 0.02); ROD.visible = true; orientar(ROD, d, fr); ROD.position.copy(p);

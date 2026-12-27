@@ -42,7 +42,7 @@ function renderAt(tIn) {
   if (!inserto && pa !== "P1v" && pa !== "Q1e" && pa !== "Q3") { ponerP(susana, poseSusana(t, pa)); ponerP(gustavo, poseGustavo(t, pa)); ponerP(graciela, poseGraciela(t, pa)); }
   // ---- el living ----
   if (liv) {
-    const n = pa === "P1v" ? 0 : pa === "Q3l" ? -1 : pa === "P2b" ? 5 : t < T.l2 ? 1 : t < T.l3 ? 2 : t < T.l4 ? 3 : t < T.l5 ? 4 : 5; pared(n); SOF.visible = pa === "P1v"; BANCO.visible = pa === "P2" || pa === "P2b"; if (BANCO.visible) { const L = LITROS[n - 1]; L.visible = true; L.position.set(XL, 0.96, 0.12); L.rotation.y = 0; }
+    const n = pa === "P1v" ? 0 : pa === "Q3l" ? -1 : pa === "P2b" ? 5 : t < T.l2 ? 1 : t < T.l3 ? 2 : t < T.l4 ? 3 : t < T.l5 ? 4 : 5; pared(n); SOF.visible = pa === "P1v"; BANCO.visible = pa === "P2"; if (BANCO.visible) { const L = LITROS[n - 1]; L.visible = true; L.position.set(XL - 0.03, 0.96, -0.3); L.rotation.y = 0; }
     if (pa === "P2") { const t0 = [T.p2, T.l2, T.l3, T.l4, T.l5][n - 1]; PARCHES[n - 1].scale.setScalar(0.86 + 0.14 * bk(sg(t, t0, t0 + 0.16))); }
     if (gustavo.raiz.visible) { // el rodillo en la mano derecha
       const u = gustavo._pr._ap ?? 0, atras = pa === "P2b", d = atras ? V3(0.2, 1, -0.15) : V3(0.12, 1, 0.15).lerp(V3(-0.62, 0.5, -0.62), u), fr = atras ? V3(0, 0.15, 1) : V3(0, 0, 1); const p = agarrar(MG.rod, gustavo, 1, d, atras ? V3(-0.6, 0, -0.8) : V3(-0.75, 0.1, 0.65), 0.02); ROD.visible = true; orientar(ROD, d, fr); ROD.position.copy(p);

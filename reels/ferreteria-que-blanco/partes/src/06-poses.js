@@ -73,10 +73,10 @@ function poseGustavo(t, pa) {
     const pr = parado(GUS_1, t, CAM_F, { x: CAM_F[0], z: CAM_F[2] }, 0, V3(0.0, 1.42, 1.3), { ojos: { abiertos: 0.95 }, cejas: { alto: 0.4, ang: 0.0, asim: 0.4 }, boca: { sonrisa: 0.35, ancho: 1 } }, 1.45); pr.manoI = [0.29, 0.44, 0.3]; pr.manoD = [-0.29, 0.44, 0.3]; pr.codoI = [1, -0.6, 0]; pr.codoD = [-1, -0.6, 0]; SPK(pr, [T.g4, "g4"]); return pr;
   }
   if (pa === "P2" || pa === "P2b" || pa === "Q3l") {
-    const pr = BASE(LG.x, LG.z, -0.62, t); pr.y = -0.07; pr.manoD = [-0.3, 0.42, 0.3]; pr.codoD = [-1, -0.8, 0]; pr.manoI = LADO_I;
+    const pr = BASE(LG.x, LG.z, -0.62, t); pr.y = -0.07; pr.manoD = [-0.26, 0.45, 0.32]; pr.codoD = [-1, -0.8, 0]; pr.manoI = LADO_I;
     if (pa === "P2b") { pr.giro = Math.PI + 0.25; pr.cabeza = { giro: 0.1, asiente: -0.14, ladea: t > T.rot2 ? -0.1 : -0.02 }; pr.manoD = [-0.3, 0.2, 0.22]; return pr; }
     const c = mira(pr, VC(CAM_L), 0.8), s = mira(pr, CARA_DE(LS), 1.1);
-    if (pa === "Q3l") { const u = eio(sg(t, T.g19 - 0.28, T.g19 + 0.05)), v = eio(sg(t, T.s20 - 0.35, T.s20)); Object.assign(pr, mirarMix(mirarMix(s, c, 0.4), mirarMix(mira(pr, LUGAR[0], 1.2), c, 0.45), u * (1 - v))); cara(pr, { ojos: { feliz: 0.35 }, cejas: { alto: 0.4, ang: 0.05, asim: 0.3 }, boca: { sonrisa: 0.75, ancho: 1.06 } }); pr.manoD = lerpV([-0.3, 0.42, 0.3], [-0.37, 0.62, 0.02], u); pr._ap = u * (1 - 0.9 * v); pr.manoD = lerpV(pr.manoD, [-0.3, 0.3, 0.3], v); SPK(pr, [T.g19, "g19"]); return pr; }
+    if (pa === "Q3l") { const u = eio(sg(t, T.g19 - 0.28, T.g19 + 0.05)), v = eio(sg(t, T.s20 - 0.35, T.s20)); Object.assign(pr, mirarMix(mirarMix(s, c, 0.4), mirarMix(mira(pr, LUGAR[0], 1.2), c, 0.45), u * (1 - v))); cara(pr, { ojos: { feliz: 0.35 }, cejas: { alto: 0.4, ang: 0.05, asim: 0.3 }, boca: { sonrisa: 0.75, ancho: 1.06 } }); pr.manoD = lerpV([-0.26, 0.45, 0.32], [-0.37, 0.62, 0.02], u); pr._ap = u * (1 - 0.9 * v); pr.manoD = lerpV(pr.manoD, [-0.3, 0.3, 0.3], v); SPK(pr, [T.g19, "g19"]); return pr; }
     const n = t < T.l2 ? 1 : t < T.l3 ? 2 : t < T.l4 ? 3 : t < T.l5 ? 4 : 5; let m = mirarMix(s, c, 0.45), e = { ojos: { abiertos: 0.85 }, cejas: { alto: 0.05, ang: -0.25 }, boca: { sonrisa: 0.02, ancho: 0.95 } };
     if (n === 1) { const u = eio(sg(t, T.g7 - 0.25, T.g7)); m = mirarMix(m, c, u); }
     if (n === 2) { const u = eio(sg(t, T.g7b - 0.25, T.g7b)); m = mirarMix(mirarMix(mira(pr, LUGAR[1], 1.2), c, 0.4), c, u); e = { ojos: { abiertos: 0.95 }, cejas: { alto: 0.3, ang: 0.35 }, boca: { sonrisa: -0.12, ancho: 0.88 } }; }

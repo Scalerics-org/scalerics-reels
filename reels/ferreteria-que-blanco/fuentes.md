@@ -48,4 +48,6 @@ Ninguna: tarros, tapas, tablet, celular y foto genéricos. "Blanco tiza", "leche
 
 ## Voces y sonido
 Gustavo Alnilam · Susana Vindemiatrix · Graciela Gacrux · cartel Rasalgethi (toma nueva). Efectos de `ferreteria-cosito` y `tienda-cambio` (créditos en sus `fuentes.md`).
-**Falta:** pasada de rodillo, real y CC0; anotar acá autor, sitio y licencia.
+Pasada de rodillo: "Painting Rollar on Wall" de **Kate_is_yellow**, Freesound #708207, licencia **CC0 1.0** (vista en la página):
+https://freesound.org/people/Kate_is_yellow/sounds/708207/ . Dos recortes (0,6 y 0,78 s) del preview HQ en `assets/sfx/fs-rodillo-1.wav` y `fs-rodillo-2.wav`.
+Impresora de etiquetas: `bsb-impresora.wav`, de `tienda-cambio` (créditos en su `fuentes.md`).

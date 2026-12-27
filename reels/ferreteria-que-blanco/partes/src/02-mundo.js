@@ -107,7 +107,7 @@ function parcheT(color, sem, revoque = false) {
   });
 }
 const planoP = (t, p, dz) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(PAR, PAR), new THREE.MeshStandardMaterial({ map: t, roughness: 1, transparent: true })); m.position.set(p.x, p.y, ZP + dz); m.receiveShadow = true; LIV.add(m); return m; };
-const BANCO = new THREE.Group(); LIV.add(BANCO); { BANCO.add(caja(0.5, 0.04, 0.34, M.madera, XL, 0.94, 0.12, 0.01)); for (const s of [-1, 1]) for (const k of [-1, 1]) BANCO.add(caja(0.04, 0.94, 0.04, M.madera, XL + s * 0.21, 0.47, 0.12 + k * 0.13, 0.008)); }
+const BANCO = new THREE.Group(); LIV.add(BANCO); { BANCO.add(caja(0.4, 0.04, 0.3, M.madera, XL - 0.03, 0.94, -0.3, 0.01)); for (const s of [-1, 1]) for (const k of [-1, 1]) BANCO.add(caja(0.04, 0.94, 0.04, M.madera, XL - 0.03 + s * 0.17, 0.47, -0.3 + k * 0.11, 0.008)); }
 BANCO.traverse((o) => (o.castShadow = false));
 const REVOQUE = planoP(parcheT("#8d9097", 31, true), LUGAR[0], 0.001); REVOQUE.scale.setScalar(0.9);
 const PARCHES = COL_P.map((c, i) => planoP(parcheT(c, 101 + i * 37), LUGAR[i], 0.003 + i * 0.0004));
