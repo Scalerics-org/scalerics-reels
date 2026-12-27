@@ -52,3 +52,4 @@ Q1 24,84 · Q1t 25,97 · Q1e 28,12 · Q2 28,86 · Q2t 30,75 · Q2s 31,56 · Q2b 
 - "SUSANA" de la etiqueta chorreada (Q2) se lee "SUSA A": es a propósito (plan), pero conviene mirarlo.
 - La muestra de "Blanco tiza" es del mismo color que el fondo de la ficha: se ve por el borde.
 - Q3l: Susana mira la pared casi de espaldas; el chiste depende de la burbuja y del rodillo.
+- P2: el rodillo tapa el final de "BLANCO" en el tarro del banquito (sin corregir en r1).
