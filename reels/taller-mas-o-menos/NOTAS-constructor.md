@@ -45,7 +45,7 @@ Q1 24,43 · Q1t 25,68 (la tablet) · Q1o 28,18 · Q1w 30,52 · Q2 32,98 (el celu
 - Pasada 2 (cada 0,5 s desde 0,25 y un cuadro antes y después de cada corte): "$ 18.300" aparecía durante el "Y…"; Óscar cortado en el contraplano desde el techo.
 
 ## Portada
-`LIMPIO=1 VER=cam:-0.03,1.2,1.05,-0.03,0.88,-2.6,46 SINAUDIO=1 node gen.mjs && ./snap.sh 6.4 portada` → portada-src/fondo-limpio.png; después `SINAUDIO=1 node gen.mjs` y desde la raíz
+`LIMPIO=1 VER=cam:-0.06,1.2,1.12,-0.06,0.88,-2.6,46 SINAUDIO=1 node gen.mjs && ./snap.sh 6.28 portada` → portada-src/fondo-limpio.png; después `SINAUDIO=1 node gen.mjs` y desde la raíz
 `flock /tmp/hyperframes.lock node herramientas/portada.mjs taller-mas-o-menos` (pide el mp4 final).
 
 ## Render de revisión (15 fps)
@@ -56,3 +56,16 @@ real	4m36.407s, 764 cuadros, 50,9 s, -13,9 LUFS, pico -3,0 dBTP, normalización 
 - "Leés mejor vos." sin el nombre: se entiende por el gesto hacia Óscar. Devolver ", Óscar" cuesta 0,45 s (hay 0,1 s de margen contra el tope de 51).
 - El tercio de arriba del encuadre madre es techo a propósito (es el chiste), pero se ve cinco veces.
 - El cierre dura 3,03 s y la línea final 2,0.
+
+## Corrección r1 (arte, sonido y guion + decisiones del coordinador). Mandan estos tiempos y elecciones sobre lo de arriba
+**51,5 s** · parte 1 0-22,9 · cartel 22,9-25,14 · parte 2 25,14-48,28 · cierre 3,22 · parte 2 + cierre 26,36 s = 51 %. P1w 2,74 · P1t 4,07 · P1c 4,69 · P1m 5,68 · P1x 6,87 · P2 8,42 (boleta 8,68) · P2m 9,82 · P2o 10,92 · P3 12,57 · P3o 15,27 · P3w 16,59 · P4 18,94 (rótulo 2: 19,71) ·
+Q1 25,14 · Q1t 26,39 · Q1o 28,79 · Q1w 31,13 · Q2 33,59 (abre 34,21 · aprueba 35,31) · Q3 36,09 · Q3o 37,15 · Q4 38,37 (rótulo 41,47) · Q4w 42,25 · Q5 43,32 · C 48,28.
+- **Voces (sin STT):** m5 = 05-b entera (curva de tono con `partes/f0.py`: sube 191-226 y cae a 91, una sola frase; la d tiene tres acentos parejos) · w6 = 06-b entera ("Leés mejor vos, Óscar.", 1,06) · o24 a 1,15. Todas con fundido de entrada de 7 ms y
+  `partes/desclic.py` (interpola las muestras sueltas de silenceremove en la cola).
+- **Música:** `DUCK_VOZ` 0,6 → 0,1 (se oye bajo la voz) y nada de calle ni aire alto en las tres pausas: `python3 partes/pausas.py` da -33/-37 dB antes y -48/-58 después. Voz-resto mínimo 8,3 LU; sin voz, máximo -31,5.
+- **Arte:** Óscar con la mano en la nuca (Q5), manga y antebrazo en la mano de la tablet, Q3o sin travelling, celular arriba del rótulo en Q4, cartel del rubro y chips desde y 285 (sin chip de hora hasta 1,5 s: no entraba con la burbuja), contraplano desde el techo con "Doce mil." arriba y cola larga,
+  burbuja puesta en el cuadro 0, faros con aro, nuca redondeada (`nucaSuave`), corbata unida (`corbataAlta`), cachetes de Walter más abajo y sin ojeras, P4 corrido, burbuja del cartel verde movida.
+- **Guion:** la hoja de 2021 aparece recién en el inserto (y no está en la portada ni en P3o, donde quedaba cortada) · P4 en dos tiempos: "Cobró lo que dijo: $ 12.000" (0,75 s) y después la cuenta completa · Q2 abre con el aviso "Mecánica Óscar te mandó un presupuesto" · "El presupuesto detallado, en el momento" · boleta 1,1 s · descripción: quién carga los precios.
+- **No hecho:** arte B6 (el carrito en P2o: solo asomaba una esquina en el borde y parecía un resto).
+- **Dos pasadas propias** (cada 0,5 s desde 0 y desde 0,25, y un cuadro antes y después de cada corte): la primera mano en la cabeza seguía rozando el ojo (se probaron cuatro posiciones, quedó detrás de la nuca), la línea final no entraba en su recuadro, dos muescas en el celular al abrir el aviso, el cuadro 0 seguía sin burbuja.
+- **Render a 30 fps:** 9 min 52 s, 1545 cuadros, 51,5 s, -13,9 LUFS, pico -3,0 dBTP, lineal; sin voz, máximo -31,4. Mirado: 8 cuadros seguidos en 28 cortes y cambios (hojas en renders/cut/) y 2 por segundo el resto. check: 0 errores. El render es posterior al último cambio.
