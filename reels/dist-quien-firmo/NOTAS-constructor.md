@@ -69,3 +69,4 @@ Q3r 36,53 · Q3f 38,87 · Q3h 40,59 · Q4 42,35 · Q5 43,77 · Q5i 45,59 · Q5r 
   "Salí bien." solo con el aviso al principio, 0,06 s más de cola.
 - **No hecho:** la cola del final llega a 0,18 s y no a 0,3 (tope de 52 s) · tempo de "¿me firmás las vacaciones?" igual (no hay 0,2 s libres) · B7 de guion ("Recibí conforme" con apoyo débil): es un renglón dibujado.
 - **Pasada propia:** cada 0,5 s desde 0,25 y un cuadro antes y después de cada corte, sobre snapshots; después, el mp4 a 30 fps.
+- **Render final (30 fps):** 6 min 3 s, 1560 cuadros, 52,0 s, -14,0 LUFS, pico -3,1 dBTP, lineal; voz-resto mínimo 6,3 LU; sin voz, máximo -31,4. check: 0 errores. Posterior al último cambio. Mirado con `python3 cortes-mp4.py` (8 cuadros seguidos en cada corte y cambio): sin destellos, texto fantasma ni cuadros vacíos.
