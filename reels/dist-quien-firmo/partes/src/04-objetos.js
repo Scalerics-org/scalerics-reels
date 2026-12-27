@@ -48,7 +48,7 @@ const firmaZ = (F_Y - PH / 2) / PW;                   // la firma respecto del c
 const CARP = new THREE.Group(), CARP_TAPA = new THREE.Group(); scene.add(CARP);
 const entT = lienzo(1000, 1080, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.strokeStyle = "#5ce611"; x.lineWidth = 18; x.strokeRect(34, 34, w - 68, h - 68); x.fillStyle = "#efeee5"; rr(x, 70, 330, w - 140, 300, 34); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "ENTREGADOS", 900, 150, w - 190); x.fillText("ENTREGADOS", w / 2, 488); });
 {
-  const W = 1.06, H = 1.145; CARP.add(cajaS(W, H, 0.012, M.navy2, 0, 0, -0.012)); CARP_TAPA.position.set(-W / 2, 0, 0.012); CARP.add(CARP_TAPA);
+  const W = 1.06, H = 1.145; CARP.add(cajaS(W, H, 0.012, M.navy2, 0, 0, -0.012)); CARP_TAPA.position.set(-W / 2, 0, 0.034); CARP.add(CARP_TAPA);
   CARP_TAPA.add(cajaS(W, H, 0.012, M.navy2, W / 2, 0, 0)); CARP_TAPA.add(plano(W * 0.985, H * 0.985, entT, W / 2, 0, 0.0075, true)); { const d = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.985, H * 0.985), M.navy3); d.position.set(W / 2, 0, -0.0072); d.rotation.y = Math.PI; CARP_TAPA.add(d); } sombras(CARP);
 }
 // la misma, chica, en la mano del Ruso
