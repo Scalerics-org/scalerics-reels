@@ -88,7 +88,7 @@ const LIV = new THREE.Group(); LIV.position.x = KL; scene.add(LIV);
 const LIVB = new THREE.Group(); LIVB.position.x = KL; scene.add(LIVB);    // la pared del fondo (no se ve en el contraplano)
 const LIVF = new THREE.Group(); LIVF.position.x = KL; scene.add(LIVF);    // la de adelante (solo en el contraplano)
 {
-  const pisoL = lienzo(512, 512, (x, w, h) => { x.fillStyle = "#1a2a48"; x.fillRect(0, 0, w, h); x.fillStyle = "#15233d"; for (let i = 0; i < 4; i++) x.fillRect(0, i * 128, w, 4); }); pisoL.wrapS = pisoL.wrapT = THREE.RepeatWrapping; pisoL.repeat.set(4, 4);
+  const pisoL = lienzo(512, 512, (x, w, h) => { for (let i = 0; i < 4; i++) { x.fillStyle = ["#5d7599", "#546c90", "#627a9e", "#587094"][i]; x.fillRect(0, i * 128, w, 128); x.fillStyle = "#3a4f70"; x.fillRect(0, i * 128, w, 6); x.fillRect(90 + ((i * 197) % 400), i * 128, 5, 128); } }); pisoL.wrapS = pisoL.wrapT = THREE.RepeatWrapping; pisoL.repeat.set(4, 4);
   const p = mesh(new THREE.PlaneGeometry(9, 11), new THREE.MeshStandardMaterial({ map: pisoL, roughness: 0.8 }), 0, 0, -1); p.rotation.x = -Math.PI / 2; p.castShadow = false; LIV.add(p);
   const mp = mat(0x3d6b2e, 0.92), mz = M.cr;
   const cuadro = (g, x, y, w, h, d) => { g.add(caja(w + 0.07, h + 0.07, 0.03, M.navy2, x, y, 0.02, 0.01)); g.add(plano(w, h, d, x, y, 0.037)); };
@@ -97,7 +97,7 @@ const LIVF = new THREE.Group(); LIVF.position.x = KL; scene.add(LIVF);    // la 
   const fr = new THREE.Group(); fr.position.z = 2.9; fr.rotation.y = Math.PI; LIVF.add(fr); fr.add(mesh(new THREE.BoxGeometry(9, HW, 0.2), mp, 0, HW / 2, -0.1)); fr.add(caja(9, 0.14, 0.03, mz, 0, 0.07, 0.015, 0.01)); cuadro(fr, -1.0, 1.65, 0.8, 0.62, c1);
   for (const s of [-1, 1]) { const g = new THREE.Group(); g.position.x = s * 3.2; g.rotation.y = -s * Math.PI / 2; LIV.add(g); g.add(mesh(new THREE.BoxGeometry(11, HW, 0.2), mp, 0, HW / 2, -0.1)); }
   // el sillón: más claro que el piso
-  const so = new THREE.Group(); so.position.set(SI.x - KL, 0, SI.z); LIV.add(so); const ms = mat(0x35507e, 0.9), ms2 = mat(0x45639a, 0.9);
+  const so = new THREE.Group(); so.position.set(SI.x - KL, 0, SI.z); LIV.add(so); const ms = mat(0x1f3254, 0.9), ms2 = mat(0x2f4a78, 0.9);
   so.add(caja(1.9, 0.34, 0.85, ms, 0, 0.23, 0, 0.06)); so.add(caja(1.9, 0.72, 0.24, ms, 0, 0.56, -0.31, 0.08));
   for (const s of [-1, 1]) so.add(caja(0.2, 0.62, 0.85, ms, s * 0.95, 0.33, 0, 0.08)); for (const s of [-1, 1]) so.add(caja(0.8, 0.15, 0.62, ms2, s * 0.42, 0.45, 0.08, 0.05));
   for (const x of [-0.85, 0.85]) for (const z of [-0.33, 0.33]) so.add(mesh(new THREE.CylinderGeometry(0.03, 0.022, 0.07, 10), M.cr3, x, 0.035, z));

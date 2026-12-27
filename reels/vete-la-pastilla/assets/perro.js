@@ -191,7 +191,7 @@ export function crearPerro(cfg) {
       const o = mesh(lat, M.pelo, 0, 0, 0, 1, 1, 0.72); piv.add(o);   // (r3) más volumen: de atrás ya no es un disco plano
       const lomo = mesh(G.esfL, M.oscuro, 0, 0.06, -0.022, 0.034, 0.07, 0.02); piv.add(lomo);
       const inn = mesh(new THREE.LatheGeometry([[0, -0.01], [0.04, -0.01], [0.038, 0.05], [0.022, 0.11], [0, 0.135]].map(([r, y]) => new THREE.Vector2(r, y)), 16), M.oreja, 0, 0.0, c.peludo ? 0.033 : 0.018, 1, 1, 0.3); piv.add(inn);
-      if (c.oscuro && lado === "D") { const punta = mesh(G.esfL, M.oscuro, 0, 0.152, 0, 0.016, 0.022, 0.011); piv.add(punta); }
+      if (c.oscuro && !c.peludo && lado === "D") { const punta = mesh(G.esfL, M.oscuro, 0, 0.152, 0, 0.016, 0.022, 0.011); piv.add(punta); }
     } else {
       piv.position.set(s * 0.13, 0.085, 0.0);
       const o = mesh(G.esf, M.oscuro, s * 0.012, -0.085, 0.01, 0.034, 0.098, 0.058); piv.add(o);
@@ -224,6 +224,7 @@ export function crearPerro(cfg) {
     for (let j = 0; j < 5; j++) for (let i = -3; i <= 3; i++) { const an = i * 0.36 + (j % 2) * 0.18, y = 0.1 - j * 0.055, rr = 0.135 - Math.abs(j - 1.5) * 0.008; (j % 2 ? L2 : L3).push([rr * Math.sin(an) * 0.98, y, 0.345 + 0.105 * Math.cos(an) + 0.012 * j, Math.sin(an) * 0.5, -0.9, 0.35, 0.034, 0.07 + 0.008 * ((i + 9) % 3), 0.65]); }
     torso.add(mechones(L2, M.pelo), mechones(L3, M.claro));
   }
+  if (c.peludo) collar.visible = false;   // (vete-la-pastilla r1) enterrado en el pelo asomaban un arco navy y motas verdes
   const panuelo = new THREE.Group(); collar.add(panuelo);
   { const s = new THREE.Shape(); s.moveTo(-0.11, 0); s.lineTo(0.11, 0); s.quadraticCurveTo(0.08, -0.12, 0, -0.14); s.quadraticCurveTo(-0.08, -0.12, -0.11, 0);   // (r3) punta redonda: ya no parece una flecha
     const g = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 1 });

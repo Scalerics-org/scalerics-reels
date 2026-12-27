@@ -25,12 +25,13 @@ function ofrecer(p, u) { const b = CL, x = lerp(b.x - 0.46, b.x - 0.36, u), y = 
 function poseGerardo(t) {
   const pa = planoActual;
   let p;
-  if (["P1", "P1g", "P2", "P2j", "Q2c", "Q3b"].includes(pa)) {
+  if (["P1", "P1g", "P2", "P2j", "Q2c", "Q3b", "Q3m"].includes(pa)) {
     const base = { ...GL_, talones: 1, inclina: 0.36, ...BRAZOS.costado, manoD: [-0.2, 0.22, 0.34], codoD: [-1, -0.5, -0.1], manoI: [0.26, 0.1, 0.24], codoI: [1, -0.4, -0.2] };
     if (pa === "P1") p = poseEn(t, [[0, { ...base, ...aC(0.12, 0.12), ...ORGULLO, ...mira(0.5, -0.4) }], [r2(T.i1 + 0.5), { ...aC(-0.28, 0.16), ...ATENTO, ...mira(-0.5, -0.5) }, 0.3], [r2(T.tac1 + 0.2), { ...aC(0.2, 0.26), ...ATENTO, ...mira(0.6, -0.9), cejas: { alto: 0.8, ang: 0.6 }, boca: { sonrisa: 0, abierta: 0, ancho: 0.85 } }, 0.3]]);
     else if (pa === "P1g") p = poseEn(t, [[0, { ...base, ...aC(0.2, 0.26), ...ATENTO, ...mira(0.6, -0.9) }], [r2(T.g2 + 0.12), { ...aC(-0.1, 0.06), ...PENITA, ...mira(-0.3, -0.3) }, 0.25], [r2(T.g2 + 1.1), { ...aC(-0.08, 0.16), ...PENITA }, 0.3]]);
     else if (pa === "P2" || pa === "P2j") { const g = pa === "P2" ? T.g4 : T.g4b; p = poseEn(t, [[0, { ...base, ...aC(0.3, 0.14), ...ATENTO, ...mira(0.6, -0.4) }], [r2(g + 0.12), { ...aC(0.05, -0.08), ...ORGULLO, cejas: { alto: 0.9, ang: 0.05 } }, 0.2]]); const tr = pa === "P2" ? T.trag1 : T.trag2; ofrecer(p, eo(sg(t, tr - 0.3, tr - 0.04)) * (1 - eio(sg(t, tr + 0.02, tr + 0.3)))); const f = eio(sg(t, g + 0.02, g + 0.24)); if (f > 0) { p.manoD = p.manoD.map((v, i) => lerp(v, [-0.36, 0.62, 0.22][i], f)); } }
     else if (pa === "Q2c") p = poseEn(t, [[0, { ...base, ...aC(0.12, 0.14), ...ATENTO, ...mira(0.5, -0.4) }], [r2(T.tac4 + 0.2), { ...aC(0.2, 0.26), ...ATENTO, ...mira(0.6, -0.9), cejas: { alto: 0.8, ang: 0.6 }, boca: { sonrisa: 0, abierta: 0, ancho: 0.85 } }, 0.3]]);
+    else if (pa === "Q3m") { p = poseEn(t, [[0, { ...base, z: -0.3, inclina: 0.7, ...aC(0.25, 0.1), ...ATENTO, ...mira(0.2, -1) }]]); const d = eio(sg(t, T.mete - 0.36, T.mete)), a = eio(sg(t, T.mete + 0.14, T.mete + 0.4)); manoA(gerardo, p, "I", V3(PLA.position.x, lerp(0.3, 0.165, d) + 0.16 * a, PLA.position.z - 0.055 - 0.08 * a), 1, [0.9, 0.2, -0.4]); }
     else { p = poseEn(t, [[0, { ...base, ...aC(0.3, 0.14), ...ATENTO, ...mira(0.6, -0.4) }]]); let u = 0; for (const b of T.bo) u = Math.max(u, sg(t, b - 0.2, b - 0.05) * (1 - sg(t, b + 0.02, b + 0.14))); ofrecer(p, 0.35 + 0.65 * eio(u)); }
     if (LIMPIO && pa === "P1") { p.inclina = 0.8; p.y = -0.48; p.x = KL - 0.4; p.cabeza = { giro: 0.25, asiente: -0.25, ladea: 0 }; p.ojos = { x: 0.6, y: -0.5, abiertos: 1 }; }   // solo la portada: la cara en cuadro
   } else if (pa === "Q3s") {
@@ -61,7 +62,7 @@ function poseInes(t) {
   else if (pa === "P4i") p = poseEn(t, [[0, { ...base, ...aC(0.3, 0.36), ...SECA, ...mira(0.4, -1) }], [r2(T.i9 + 0.45), { ...aC(0.3, 0.16), ...SECA, ...mira(0.4, -0.2) }, 0.3]]);
   else if (pa === "Q1" || pa === "Q1i") { p = poseEn(t, [[0, { ...base, ...aC(0.1, 0.34), ...SECA, ...mira(0, -1) }], [r2(T.i13 - 0.1), { ...aC(0.45, 0.0), ...MEDIA }, 0.25], [r2(T.i13 + 0.6), { ...aC(0.36, 0.02, 0.08), ...MEDIA }, 0.3]]); p.manoI = [0.17, 0.3, 0.36]; p.manoD = [-0.17, 0.3, 0.36]; p.codoI = [1, -0.7, -0.1]; p.codoD = [-1, -0.7, -0.1]; }
   else if (pa === "Q4") { p = poseEn(t, [[0, { ...base, ...aC(0.3, 0.1), ...SECA }], [r2(T.i7b + 0.1), { ...aC(0.55, 0.0), ...SECA, cejas: { alto: 0.4, ang: 0.1 } }, 0.2], [r2(T.nada + 0.24), { ...aC(0.3, 0.36), ...SECA, ...mira(0.4, -1) }, 0.2], [r2(T.pata + 0.3), { ...aC(0.25, 0.14), ...BUENA }, 0.25]]); }
-  else if (pa === "Q5i") p = poseEn(t, [[0, { ...base, giro: 0.3, ...aC(0.5, 0.0), ...SECA, ...mira(0.8, 0) }], [r2(T.q5i + 0.3), { ...aC(0.42, 0.18), ...MEDIA, ...mira(0.7, -0.5) }, 0.25]]);
+  else if (pa === "Q5i") p = poseEn(t, [[0, { ...base, x: KC - 0.5, giro: 0.3, ...aC(0.5, 0.0), ...SECA, ...mira(0.8, 0) }], [r2(T.q5i + 0.3), { ...aC(0.42, 0.18), ...MEDIA, ...mira(0.7, -0.5) }, 0.25]]);
   else p = poseEn(t, [[0, { x: KC - 0.27, z: -1.08, giro: 0.1, ...aC(0, 0.02), ...CARA.sonrisa, ...BRAZOS.costado }], [r2(T.i19 + 1.2), { ...aC(0.05, 0, 0.05), ...BUENA }, 0.5], [r2(T.i19 + 2.4), { ...aC(0, 0.02, 0), ...FELIZ }, 0.5]]);
   p.t = t; hablarVoz("ines", p, t, 0.55); return p;
 }
@@ -83,7 +84,7 @@ function apoyar(p, u, pil) {
   return p;
 }
 function poseCoco(t) {
-  const pa = planoActual, sala = ["P1", "P1g", "P2", "P2j", "Q2c", "Q3b"].includes(pa);
+  const pa = planoActual, sala = ["P1", "P1g", "P2", "P2j", "Q2c", "Q3b", "Q3m"].includes(pa);
   const p = { ...(sala ? CL : CM), giro: 0, sentado: 1, cola: 0.7, colaAlta: 0.8, orejas: 0.8, cejas: 0.2, jadeo: 0, ojos: { x: 0, y: 0, abiertos: 1 }, cabeza: { giro: 0, asiente: 0.02, ladea: 0.05 }, venda: t < P2 || sala || pa === "Q1" || pa === "Q1m", t };
   if (pa === "P1") {
     if (t < T.baja) { const k = 1 - sg(t, T.i1 + 0.75, T.baja - 0.02); p.masca = k; p.cola = 0.9; p.ojos = { x: 0.1, y: 0.1, abiertos: lerp(1, 0.72, 0.5 + 0.5 * Math.sin(t * 7.5)) }; p.cabeza = { giro: -0.05, asiente: 0.03 * Math.sin(t * 15), ladea: 0.07 * Math.sin(t * 7) }; p.cejas = 0.5; const l = sg(t, T.baja - 0.34, T.baja - 0.02); if (l > 0 && l < 1) { p.masca = 0; p.lame = lerp(-1, 1, eio(l)); p.lameK = Math.sin(l * Math.PI) ** 0.5; } }
@@ -93,12 +94,13 @@ function poseCoco(t) {
   else if (pa === "P1g") { p.cola = 0.35; p.orejas = 0.9; p.cejas = 0.6; const k = eio(sg(t, T.g2 + 0.3, T.g2 + 0.6)); p.cabeza = { giro: lerp(0, -0.12, k), asiente: 0, ladea: lerp(0.1, 0.14, k) }; p.ojos = { x: lerp(0, -0.5, k), y: 0.08, abiertos: parpa(t, T.g2 + 1.0) }; }
   else if (pa === "P2" || pa === "P2j") {
     const tr = pa === "P2" ? T.trag1 : T.trag2, k = sg(t, tr - 0.02, tr + 0.04), v = eio(sg(t, tr + 0.42, tr + 0.72));
-    p.cabeza = { giro: lerp(-0.42, lerp(-0.05, 0.62, v), eio(sg(t, tr, tr + 0.25))), asiente: lerp(0.08, lerp(0, -0.1, v), k), ladea: 0.06 }; p.jadeo = 0.7 * (1 - k); p.masca = k * (1 - 0.85 * v); p.cola = lerp(0.9, 0.2, v); p.ojos = { x: lerp(-0.6 * (1 - k), 0.95, v), y: 0.2 * v, abiertos: 1 }; p.cejas = lerp(0.3, 0.9, v); p.orejas = lerp(0.85, 0.6, v);   // disimula: mira para otro lado con el cachete lleno
+    p.cabeza = { giro: lerp(-0.42, lerp(-0.05, 0.62, v), eio(sg(t, tr, tr + 0.25))), asiente: lerp(0.08, lerp(0, -0.1, v), k), ladea: 0.06 }; p.bostezo = 0.41 * sg(t, tr - 0.2, tr - 0.1) * (1 - k); p.masca = k * (1 - 0.85 * v); p.cola = lerp(0.9, 0.2, v); p.ojos = { x: lerp(-0.6 * (1 - k), 0.95, v), y: 0.2 * v, abiertos: 1 }; p.cejas = lerp(0.3, 0.9, v); p.orejas = lerp(0.85, 0.6, v);   // disimula: mira para otro lado con el cachete lleno
   } else if (pa === "P2s" || pa === "P2t") {
     const i = pa === "P2s" ? 0 : 6, q = lugar(i), T0 = pa === "P2s" ? T.tac2 : T.tac3; p.x = q.x; p.y = 0; p.z = q.z + 0.53; p.giro = Math.PI; apoyar(p, t - T0, q);
     if (pa === "P2t") { const k = eio(sg(t, T0 + 0.42, T0 + 0.6)); p.lame = null; p.cejas = lerp(p.cejas, 0.4, k); p.ojos.x = 0; }
+  } else if (pa === "Q3m") { p.cabeza = { giro: -0.45, asiente: 0.35, ladea: 0.08 }; p.ojos = { x: -0.7, y: -0.8, abiertos: 1 }; p.jadeo = 0.5; p.cola = 1; p.cejas = 0.7;
   } else if (pa === "Q3b") {
-    let o = 0; for (const b of T.bo) o = Math.max(o, sg(t, b - 0.18, b - 0.06) * (1 - sg(t, b - 0.02, b + 0.05))); const n = T.bo.filter((b) => t >= b).length; p.cabeza = { giro: -0.3 + 0.12 * (n ? Math.sin((t - T.bo[n - 1]) * 14) * Math.exp(-(t - T.bo[n - 1]) * 7) : 0), asiente: 0.06 - 0.1 * o, ladea: 0.05 }; p.jadeo = 0.9 * o; p.masca = n && !o ? 0.9 : 0; p.cola = 1; p.ojos = { x: -0.5, y: -0.1, abiertos: 1 }; p.cejas = 0.7; p.orejas = 0.95;
+    let o = 0; for (const b of T.bo) o = Math.max(o, sg(t, b - 0.18, b - 0.06) * (1 - sg(t, b - 0.02, b + 0.05))); const n = T.bo.filter((b) => t >= b).length; p.cabeza = { giro: -0.3 + 0.12 * (n ? Math.sin((t - T.bo[n - 1]) * 14) * Math.exp(-(t - T.bo[n - 1]) * 7) : 0), asiente: 0.06 - 0.16 * o, ladea: 0.05 }; p.bostezo = 0.41 * o; p.masca = n && !o ? 0.9 : 0; p.cola = 1; p.ojos = { x: -0.5, y: -0.1, abiertos: 1 }; p.cejas = 0.7; p.orejas = 0.95;
   } else if (pa === "P4b") { p.panza = 1; p.cola = 0.3; }
   else if (pa === "P4" || pa === "P4q" || pa === "P4i" || pa === "P4c") {
     p.panza = 1; p.cola = 0.4; p.orejas = 0.8;

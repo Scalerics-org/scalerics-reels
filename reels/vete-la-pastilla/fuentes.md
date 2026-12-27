@@ -9,9 +9,12 @@ Comedia con personajes inventados. Sin estadísticas ni nombres de medicamentos 
 - VCA: "Some dogs may spit out the pill, so it is important to watch your pet after administering the medication." (leída)
   https://vcahospitals.com/know-your-pet/giving-pills-to-dogs
 
-## 2. "Probá con queso." (Inés, P1)
+- VCA habla también de encontrar una pila de pastillas atrás de una cama o un sillón ("a pile of pills behind a bed or couch"; página de arriba, releída por el revisor de guion): respalda la fila de P4.
+- "Fijate que la trague." (Q2): Cornell, "Watch to ensure your dog completely swallows"; VCA, "watch your pet after administering the medication".
+
+## 2. El queso (lo prueba Gerardo, P2; Inés no lo indica)
 - Cornell y VCA nombran el queso entre las opciones (páginas de arriba, leídas). VCA nombra también fiambre; Cornell, pavo en fetas. Poca cantidad: "Only use enough treat to cover the pill." (Cornell).
-- Que se pueda dar con comida depende del remedio: PDSA pide consultar antes al veterinario. Acá lo indica Inés, que lo recetó.
+- Que se pueda dar con comida depende del remedio: PDSA pide consultar antes al veterinario. En la parte 2 Inés indica la toma "con comida".
   https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/how-to-give-your-dog-a-pill (leída)
 
 ## 3. "Tres bolitas. En la del medio." (Inés, Q3)
@@ -33,7 +36,7 @@ Comedia con personajes inventados. Sin estadísticas ni nombres de medicamentos 
 - PDSA: ante una toma perdida, mirar el prospecto o contactar al veterinario. (leída)
 - FDA: si se perdió una toma, el veterinario dice cuándo dar la siguiente (resumen del buscador). https://www.fda.gov/animal-veterinary/animal-health-literacy/medications-your-pet-questions-your-vet
 - Blue Cross: nunca duplicar para compensar (resumen del buscador). https://www.bluecross.org.uk/advice/dog/antibiotics-for-dogs
-- De ahí el mensaje: "No le des otra: ella te llama.". En P1 y en Q3 se vuelve a dar **la misma pastilla, entera y recién escupida, porque lo indica Inés**.
+- De ahí el mensaje: "No le des otra: ella te dice cómo seguir.". En Q3 se vuelve a dar **la misma pastilla, entera y recién escupida, porque lo indica Inés** (en P2, por su cuenta, lo hace Gerardo).
 
 ## 6. Un tratamiento cortado puede obligar a volver
 - PDSA: "you need to complete the course of medication as prescribed by your vet." (leída) · si no se completa, la infección puede volver:
