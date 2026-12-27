@@ -48,3 +48,4 @@ Ninguna en pantalla: chat, tablet, auto, repuestos, boleta y billete genéricos.
 ## Voces y sonido
 Óscar Charon · Maxi Puck · Walter Umbriel · cartel Rasalgethi (toma nueva). Música y efectos: los de `taller-hoy-paso` y `taller-el-ruido` (créditos en sus
 `fuentes.md`). Si se baja algo nuevo, CC0, y se anota acá autor, sitio y licencia.
+- **Sumado por el constructor:** nada nuevo bajado. De `taller-el-ruido`: `papel.wav`, `k-book_place_1.wav`, `k-metal-click.wav`, `k-cloth_1.wav`, `glitch-1.mp3` (créditos en su `fuentes.md` y en los que cita).

@@ -12,11 +12,11 @@ GL.o8 = crearGlobo(["Esa [no la vi.]"], 104);
 GL.o9 = crearGlobo(["Son [$ 18.300.]"], 104);
 GL.w10 = crearGlobo(["¿No eran [doce?]"], 100);
 GL.o11 = crearGlobo(["Te dije", "[más o menos.]"], 100);
-G2("w12", ["Sí.", "Yo entendí [menos.]"], 86, [1]);
+G2("w12", ["Sí.", "Yo entendí [menos.]"], 86, [1]); GL.w12a = crearGlobo(["Sí."], 116);
 GL.o13 = crearGlobo(["[Cien] pesos."], 104);
 GL.m14 = crearGlobo(["¿Más o menos?"], 90);
 GL.o15 = crearGlobo(["[Justos.]"], 124);
-GL.o18 = crearGlobo(["Y… [$ 18.300.]"], 108);
+GL.o18 = crearGlobo(["Y… [$ 18.300.]"], 108); GL.o18a = crearGlobo(["Y…"], 120);
 G2("o19", ["No.", "[Acá.]"], 110, [1]);
 GL.o20 = crearGlobo(["Esa [sí] la vi."], 104);
 GL.w21 = crearGlobo(["¿Más o menos?"], 90);
@@ -30,12 +30,12 @@ const ROT_ = {
 };
 // ================= CÁMARAS =================
 let planoActual = "P1";
-const CAM_0 = [-0.02, 1.12, 1.25, -0.02, 1.62, -2.6, 45.5];                 // el encuadre madre (P1, P1m, Q1, Q5): baja, apenas contrapicada
+const CAM_0 = [-0.02, 1.12, 1.25, -0.02, 1.62, -2.6, 46.5];                 // el encuadre madre (P1, P1m, Q1, Q5): baja, apenas contrapicada
 const CAM_1W = [-0.03, 1.12, 0.62, -0.03, 1.64, -2.6, 48];           // más cerca (P1w, P1x, Q1w)
-const CAM_1T = [0.35, 1.5, -1.9, 0.75, 3.62, -3.0, 62];             // el techo vacío, desde abajo
-const CAM_1C = [0.4, 3.45, -0.55, -0.05, 1.27, -2.7, 50];            // desde el techo: las tres caras
+const CAM_1T = [0.7, 1.5, -1.9, 0.75, 3.62, -3.0, 62];             // el techo vacío, desde abajo
+const CAM_1C = [0.4, 3.45, -0.55, -0.05, 1.27, -2.7, 53];            // desde el techo: las tres caras
 const CAM_2M = [0.25, 1.4, -0.45, 0.0, 1.55, -2.9, 46], CAM_2O = [0.35, 1.3, -0.3, 0.5, 1.58, -2.6, 46];
-const CAM_3 = [0.0, 1.3, 0.2, 0.0, 1.5, -2.6, 45], CAM_3O = [-0.72, 1.4, -0.65, 0.42, 1.5, -2.6, 46], CAM_3W = [0.72, 1.4, -0.65, -0.4, 1.46, -2.6, 46];
+const CAM_3 = [0.0, 1.3, 0.2, 0.0, 1.5, -2.6, 46], CAM_3O = [-0.72, 1.4, -0.6, 0.3, 1.55, -2.6, 46], CAM_3W = [0.72, 1.4, -0.6, -0.29, 1.51, -2.6, 46];
 const CAM_4 = [0.06, 1.35, 0.5, 0.06, 1.13, -2.6, 46], CAM_Q1O = [-0.5, 1.45, -0.35, 0.44, 1.4, -2.6, 46], CAM_A = [0.05, 1.42, -0.1, 0.05, 1.38, -2.9, 46];
 const CAM_4W = [0.72, 1.42, -0.35, -0.16, 1.36, -2.6, 46];
 const CAM_C = [0.0, 1.45, -0.4, 0.0, 1.12, -2.6, 45], OSC_C = { x: 0.0, z: -2.6 };

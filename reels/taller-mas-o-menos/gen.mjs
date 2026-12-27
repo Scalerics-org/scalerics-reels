@@ -148,7 +148,7 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", 0, T.sube, "Lunes, 9:00.", "", 452],
+  ["s01-chip", 0, T.sube, "Lunes, 9:00.", "", 464],
   ["s01c-chip", T.sube, T.p1w, "Lunes, 9:00.", "", 200],
   ["s01b-etiqueta", T.sube, T.p1w, "Correa de distribución", "etq", 330, 56],
   ["s02-chip", T.p2, T.p3, "Lunes, 14:00.", "", 200],

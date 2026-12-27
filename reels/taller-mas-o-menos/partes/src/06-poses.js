@@ -49,8 +49,8 @@ const PALMAS = {}; for (const [k, per] of [["o", oscar], ["m", maxi], ["w", walt
 // la tablet en las manos de Óscar (Q1): sin atril; origen en el centro, pantalla hacia +z
 const TAB_M = new THREE.Group(); scene.add(TAB_M); TAB_M.add(caja(0.36, 0.48, 0.016, M.navy, 0, 0, 0, 0.007)); { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.332, 0.443), new THREE.MeshBasicMaterial({ map: pantTabT, toneMapped: false })); p.position.z = 0.0095; TAB_M.add(p); const v = new THREE.Mesh(new THREE.CircleGeometry(0.035, 24), M.g); v.position.z = -0.0095; v.rotation.y = Math.PI; TAB_M.add(v); }
 // ================= DÓNDE ESTÁ CADA UNO =================
-const WAL_0 = { x: -0.55, z: -2.6 }, OSC_0 = { x: 0.5, z: -2.6 }, MAX_0 = { x: -0.03, z: -3.35 };   // el encuadre madre (P1, Q1, Q5): Maxi en el hueco
-const WAL_3 = { x: -0.46, z: -2.6 }, OSC_3 = { x: 0.46, z: -2.6 };                                // a dos (P3, Q4)
+const WAL_0 = { x: -0.57, z: -2.6 }, OSC_0 = { x: 0.53, z: -2.6 }, MAX_0 = { x: -0.03, z: -3.35 };   // el encuadre madre (P1, Q1, Q5): Maxi en el hueco
+const WAL_3 = { x: -0.43, z: -2.6 }, OSC_3 = { x: 0.44, z: -2.6 };                                // a dos (P3, Q4)
 const MAX_2 = { x: 0.02, z: -2.9 };                                                                // Maxi junto al motor con la bomba (P2m, Q3)
 const OSC_4 = { x: -0.28, z: -2.6 }, MAX_4 = { x: 0.44, z: -2.8 };                                // el billete (P4)
 const OSC_A = { x: 0.43, z: -2.95 }, CAR_A = { x: -0.25, z: -2.35 };                                // Óscar y el atril (Q3o)
@@ -84,7 +84,7 @@ function aPunto(pr, w, u = 1) { const dx = w.x - pr.x, dz = w.z - pr.z, g = ang(
 const MADRE = ["P1", "P1w", "P1m", "P1x", "Q1", "Q1w", "Q5"];
 function poseWalter(t, pa) {
   if (MADRE.includes(pa) || pa === "P1c") {
-    const pr = parado(WAL_0, t, CAM_0, OSC_0, 0.5, W2(OSC_0, 1.5), E_AMABLE, 1.45, 0.5); pr.manoI = [0.27, 0.04, 0.12]; pr.manoD = [-0.29, 0, 0.06];
+    const pr = parado(WAL_0, t, CAM_0, OSC_0, 0.68, W2(OSC_0, 1.5), E_AMABLE, 1.45, 0.4); pr.manoI = [0.27, 0.04, 0.12]; pr.manoD = [-0.29, 0, 0.06];
     if (pa === "P1" || pa === "Q1") { const v = pa === "P1" ? 1 : eio(sg(t, T.q1, T.q1 + 0.2)); pr.manoI = lerpV(pr.manoI, [0.34, 0.34, 0.36], v); pr.codoI = [1, -0.6, 0]; return SPKr(pr, [T.w1, "w1", 0.8], [T.w1b, "w1", 0.8]); }
     if (pa === "P1w") alTecho(pr, sube(t, T.alzaW)); if (pa === "P1m") alTecho(pr, 1); if (pa === "P1c") aPunto(pr, VC(CAM_1C));
     if (pa === "P1x") { cara(pr, E_CONTENTO); alTecho(pr, 1 - eio(sg(t, T.p1x - 0.05, T.p1x + 0.2))); const v = eio(sg(t, T.p1x, T.p1x + 0.25)); pr.manoI = lerpV(pr.manoI, [0.36, 0.42, 0.42], v); pr.codoI = [1, -0.6, 0]; pr.palma = v; return SPKr(pr, [T.w6, "w6", 0.8]); }
@@ -93,7 +93,7 @@ function poseWalter(t, pa) {
     return SPKr(pr, [T.w3, "w3", 0.8]);
   }
   if (["P3", "P3w", "Q4", "Q4w"].includes(pa)) {
-    const q = pa[0] === "Q", cam = pa === "P3" || pa === "Q4" ? CAM_3 : pa === "Q4w" ? CAM_4W : CAM_3W, pr = parado(WAL_3, t, cam, OSC_3, 0.52, W2(OSC_3, 1.5), E_AMABLE, 1.45, 0.5); pr.manoD = [-0.29, 0, 0.06]; pr.manoI = [0.28, 0.02, 0.1];
+    const q = pa[0] === "Q", cam = pa === "P3" || pa === "Q4" ? CAM_3 : pa === "Q4w" ? CAM_4W : CAM_3W, pr = parado(WAL_3, t, cam, OSC_3, 0.64, W2(OSC_3, 1.5), E_AMABLE, 1.45, 0.5); pr.manoD = [-0.29, 0, 0.06]; pr.manoI = [0.28, 0.02, 0.1];
     if (q) { pr.manoI = [0.2, 0.3, 0.34]; pr.codoI = [1, -0.5, -0.1]; pr.cel = 1; }
     if (pa === "P3" && t > T.w10 - 0.35) cara(pr, E_SORPRESA);
     if (pa === "P3w") { cara(pr, E_COMPRENDE); const n = Math.sin(sg(t, T.p3w + 0.1, T.p3w + 0.5) * Math.PI * 2) * 0.09 * (t < T.p3w + 0.5 ? 1 : 0); pr.cabeza.asiente += 0.04 + Math.abs(n); if (t > T.w12 + CORTE.w12) { pr.cabeza.ladea = 0.1; pr.manoI = lerpV(pr.manoI, [0.33, 0.36, 0.34], eio(sg(t, T.w12 + CORTE.w12 - 0.1, T.w12 + CORTE.w12 + 0.15))); pr.codoI = [1, -0.6, 0]; pr.palma = 1; } }
@@ -105,7 +105,7 @@ function poseWalter(t, pa) {
 }
 function poseOscar(t, pa) {
   if (MADRE.includes(pa) || ["P1c", "Q1o"].includes(pa)) {
-    const pr = parado(OSC_0, t, pa === "Q1o" ? CAM_Q1O : CAM_0, WAL_0, pa === "Q1o" ? 0.75 : 0.55, W2(WAL_0, 1.5), E_AMABLE, 1.45, 0.5);
+    const pr = parado(OSC_0, t, pa === "Q1o" ? CAM_Q1O : CAM_0, WAL_0, pa === "Q1o" ? 0.75 : 0.7, W2(WAL_0, 1.5), E_AMABLE, 1.45, 0.4);
     if (pa[0] === "P") { const f = Math.sin(t * 11) * (t < 1.3 ? 1 : 0.0); pr.manoI = [0.1 + 0.03 * f, 0.26 + 0.02 * f, 0.36]; pr.manoD = [-0.09 + 0.03 * f, 0.24 - 0.02 * f, 0.38]; pr.codoI = [1, -0.5, -0.2]; pr.codoD = [-1, -0.5, -0.2]; pr.trapo = true; }
     else if (pa !== "Q5") { pr.manoI = [0.17, 0.2, 0.36]; pr.manoD = [-0.17, 0.2, 0.36]; pr.codoI = [1, -0.5, -0.2]; pr.codoD = [-1, -0.5, -0.2]; pr.tab = 1; }
     else { pr.manoI = [0.29, 0.0, 0.08]; pr.manoD = [-0.29, 0.0, 0.08]; }
@@ -117,7 +117,7 @@ function poseOscar(t, pa) {
   }
   if (pa === "P2o") { const pr = parado(OSC_0, t, CAM_2O, MAX_0, 0.8, V3(0.0, 1.4, -2.4), E_NEUTRA, 1.4, 0.4); alTecho(pr, sube(t, T.alza2)); if (t > T.o8 - 0.12) { pr.cejas = { alto: 0.3, ang: 0.75 }; pr.boca.sonrisa = -0.15; } return SPKr(pr, [T.o8, "o8", 0.6]); }
   if (["P3", "P3o", "Q4"].includes(pa)) {
-    const cam = pa === "P3o" ? CAM_3O : CAM_3, pr = parado(OSC_3, t, cam, WAL_3, 0.52, W2(WAL_3, 1.5), pa === "Q4" ? E_AMABLE : E_NEUTRA, 1.45, 0.5); pr.manoI = [0.29, 0, 0.08]; pr.manoD = [-0.28, 0.02, 0.1];
+    const cam = pa === "P3o" ? CAM_3O : CAM_3, pr = parado(OSC_3, t, cam, WAL_3, 0.64, W2(WAL_3, 1.5), pa === "Q4" ? E_AMABLE : E_NEUTRA, 1.45, 0.5); pr.manoI = [0.29, 0, 0.08]; pr.manoD = [-0.28, 0.02, 0.1];
     if (pa === "P3o") { cara(pr, E_INCOMODO); const v = eio(sg(t, T.o11, T.o11 + 0.25)); pr.manoD = lerpV(pr.manoD, [-0.36, 0.4, 0.36], v); pr.codoD = [-1, -0.6, 0]; pr.palma = v; }
     return SPKr(pr, [T.o9, "o9", 0.7], [T.o9b, "o9", 0.7], [T.o11, "o11", 0.7], [T.o15b, "o15", 0.75]);
   }
