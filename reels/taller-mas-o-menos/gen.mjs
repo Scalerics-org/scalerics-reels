@@ -47,7 +47,7 @@ T.p3 = r2(fin("o8") + 0.06); T.o9 = r2(T.p3 + 0.1); T.w10 = r2(fin("o9") + 0.08)
 T.p3o = r2(fin("w10") + 0.02); T.o11 = r2(T.p3o + 0.06);
 T.p3w = r2(fin("o11") + 0.02); T.w12 = r2(T.p3w + 0.5);
 // P4 · el billete: "Cien pesos." / "¿Más o menos?" / pausa 0,4, a cámara: "Justos."
-T.p4 = r2(fin("w12") + 0.1); T.rot = r2(T.p4 + 0.02); T.o13 = r2(T.p4 + 0.81); T.rot2 = r2(T.o13 - 0.04); T.m14 = r2(fin("o13") + 0.04); T.sting = r2(fin("m14") + 0.12); T.o15 = r2(fin("m14") + 0.4);
+T.p4 = r2(fin("w12") + 0.1); T.rot = r2(T.p4 + 0.02); T.o13 = r2(T.p4 + 0.81); T.rot2 = r2(T.o13 + 0.21); T.m14 = r2(fin("o13") + 0.04); T.sting = r2(fin("m14") + 0.12); T.o15 = r2(fin("m14") + 0.4);
 const P1 = r2(fin("o15") + 0.12);
 const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.04));
 // ---- parte 2 ----
@@ -135,11 +135,11 @@ const CHIP = `
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 60px; right: 60px; top: 285px; padding: 10px 4px 16px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
-    P .tx { font: 900 130px/1.03 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
-    P .tx + .tx { margin-top: 14px; }
+    P .caja { position: absolute; left: 60px; right: 60px; top: 285px; padding: 8px 4px 12px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
+    P .tx { font: 900 118px/1.03 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
+    P .tx + .tx { margin-top: 8px; line-height: 1.2; } P .tx + .tx em { top: 5px; }
     P .sel { position: relative; display: inline-block; padding: 0 22px; }
-    P .sel b { position: absolute; inset: -6px 0 -4px; background: ${G}; border: 7px solid ${CR}; border-radius: 12px; }
+    P .sel b { position: absolute; inset: 0 0 0; background: ${G}; border: 7px solid ${CR}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }${CHIP}
     P .chip { top: 440px; }`,
     html: `      <div class="caja"><div class="tx"><span class="sel"><b></b><em>TALLERES</em></span></div><div class="tx"><span class="sel"><b></b><em>MECÁNICOS</em></span></div></div>`,
@@ -272,7 +272,7 @@ const vibra = (t, d = 0.5, techo = -40) => s("sfx/vibra.wav", t, 0, { techo, dur
 const noti = (t, techo = -38) => { vibra(t - 0.2, 0.45, techo - 2); s("sfx/notification.mp3", t - 0.05, 0, { techo, dur: 0.35, fin: 0.12 }); };
 const ding = (t, techo = -39) => s("sfx/cero.mp3", t, 0, { techo });
 const toque = (t, techo = -38) => s("sfx/click-soft.mp3", t, 0, { techo, desde: 0.055 });
-const tic = (t, techo = -41) => s("sfx/k-tick-1.wav", t, 0, { techo });
+const tic = (t) => s("sfx/k-tick-1.wav", t, 0, { techo: -43 });   // (r2) era lo más alto del reel
 const whoosh = (t, techo = -44) => s("sfx/whoosh-short.mp3", t, 0, { techo });
 // el ambiente del taller: la calle por el portón
 const calle = (a, b, techo = -44) => s("sfx/calle-tramo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.12, techo, lp: 2400 });
@@ -289,7 +289,7 @@ aire(T.p1t, T.p1c, -62); whoosh(T.p1c - 0.05, -45); lleno(T.p1c, T.p3w, 1.6, -40
 whoosh(T.p2 - 0.04, -45); s("sfx/papel.wav", T.p2 + 0.02, 0, { techo: -39, dur: 0.4, fin: 0.15 }); s("sfx/k-book_place_1.wav", T.bol + 0.12, 12, { techo: -38, pico: -8, extra: 2 });
 whoosh(T.p2m - 0.04, -46); s("sfx/k-metal-click.wav", T.p2m + 0.04, 0, { techo: -38 }); voz("m7", T.m7, 0.5); whoosh(T.p2o - 0.04, -47); tic(T.alza2 + 0.1, -38); voz("o8", T.o8, 0.5);
 // P3: la música se corta en la pausa
-whoosh(T.p3 - 0.04, -45); voz("o9", T.o9, 0.5); voz("w10", T.w10, 0.5); voz("o11", T.o11, 0.5); aire(T.p3w, T.w12, -62); voz("w12", T.w12, 0.5);
+whoosh(T.p3 - 0.04, -45); voz("o9", T.o9, 0.5); voz("w10", T.w10, 0.5); voz("o11", T.o11, 0.5); aire(T.p3w, T.p4, -62); voz("w12", T.w12, 0.5);
 // P4: el billete, sin música; dos golpes de plata y el stinger al mirar a cámara
 whoosh(T.p4 - 0.04, -46); aire(T.p4, P1, -51); s("sfx/k-book_place_1.wav", T.rot + 0.02, 12, { techo: -38, pico: -8, extra: 1 }); s("sfx/glitch-1.mp3", T.rot2, 0, { techo: -37, dur: 0.45, fin: 0.15 }); voz("o13", T.o13, 0.5); voz("m14", T.m14, 0.5); s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.6, fin: 0.25 }); voz("o15", T.o15, 0.5);
 // ---- cartel ----

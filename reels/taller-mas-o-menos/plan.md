@@ -1,11 +1,12 @@
-# taller-mas-o-menos · plan · TALLERES MECÁNICOS, dolor + solución (3D real), 50,0 s estimados
+# taller-mas-o-menos · plan · TALLERES MECÁNICOS, dolor + solución (3D real), 51,5 s (construido)
+> **Construido (27-12):** los tiempos por plano, los encuadres y los textos finales están en NOTAS-constructor.md y guion.txt; la tabla "Plano por plano" es la estimación original.
 
 **De qué trata.** Walter pregunta cuánto sale la correa y Óscar busca el precio en el techo: "Y… más o menos… doce mil.". La lista era de 2021 y la bomba de agua no la contó:
 son $ 18.300. "Te dije más o menos." / "Sí. Yo entendí menos." Cobra 12.000 y le quedan $ 100 por 4 horas. Parte 2: el número sale de la tablet, itemizado, y es el mismo a la
 mañana y a la tarde.
 
 - **Producto:** presupuestador a medida. Qué hace y qué no se promete: `fuentes.md`.
-- **Estructura:** parte 1 21,0 s + cartel 2,2 s + parte 2 23,8 s + cierre 3,0 s = 50,0 s. Parte 2 + cierre = 26,8 s (**54 %**).
+- **Estructura:** parte 1 22,9 s + cartel 2,2 s + parte 2 23,2 s + cierre 3,2 s = 51,5 s. Parte 2 + cierre = 26,4 s (**51 %**).
 - **Si la parte 1 pasa de 21 s:** 1) el inserto de la lista baja a 1,2 s; 2) sale el "Jefe," de la 07 (en las dos partes); 3) sale el ", Óscar" de la 06.
   **Si se alarga la parte 2:** 1) el celular baja a 2,5 s; 2) sale la 17 "Eso entendí.". Tope: 52 s.
 - **No se tocan:** que Walter mire el techo antes de hablar en la 03; los tres mirando arriba en la 05; la pausa de 0,5 s antes de "Yo entendí menos."; el rótulo de
@@ -25,7 +26,7 @@ mañana y a la tarde.
 | 04-oscar | Óscar | Charon | Doce mil. | P1 | como quien lo acaba de leer |
 | 05-maxi | Maxi | Puck | Yo leo quince. | P1 | serio, aporta un dato |
 | 06-walter | Walter | Umbriel | Leés mejor vos, Óscar. | P1 | contento, elogio de verdad; le-ÉS |
-| 07-maxi | Maxi | Puck | Jefe, ¿y la bomba de agua? | P2 y Q3 (mismo audio) | pregunta de trabajo |
+| 07-maxi | Maxi | Puck | ¿Y la bomba de agua? | P2 y Q3 (mismo audio) | pregunta de trabajo |
 | 08-oscar | Óscar | Charon | Esa no la vi. | P2 | bajito, se da cuenta |
 | 09-oscar | Óscar | Charon | Son dieciocho mil trescientos. | P3 y Q4 (mismo audio) | neutro, claro: sirve para los dos momentos |
 | 10-walter | Walter | Umbriel | ¿No eran doce? | P3 | sorprendido, sin enojo |
@@ -48,8 +49,8 @@ Cierre de tono de siempre: "Uruguayo de Montevideo, acento rioplatense, voz de p
 Las que se repiten (01, 02, 03, 07, 09, 15) se eligen por claras. La 02 necesita los puntos suspensivos: si cierra la frase, regenerarla.
 
 ## Plano por plano
-**El encuadre madre (P1 = Q1 = Q5):** cámara baja (~1,1 m), apenas contrapicada, mirando a la pared del banco. El auto a la izquierda con el capó abierto; Walter, Óscar en el
-medio y Maxi un paso atrás, de tres cuartos y **de cintura para arriba** (cabezas ≥ 200 px). Aire arriba para que se lea la mirada, con el techo y la lámpara asomando.
+**El encuadre madre (P1 = Q1 = Q5):** cámara baja (~1,1 m), apenas contrapicada, mirando a la pared del banco. El auto a la izquierda con el capó abierto; Walter; Óscar a
+la derecha y Maxi un paso atrás, en el hueco del medio, de tres cuartos y **de cintura para arriba** (cabezas ≥ 200 px). Aire arriba para que se lea la mirada, con el techo y la lámpara asomando.
 Burbujas y chips ≥ 44 px; rótulos ≥ 46 px; interfaz ≥ 44 px y el total ≥ 110 px, medidos en el cuadro final.
 
 | beat (s) | encuadre y acción | pantalla y capa plana |
@@ -76,7 +77,7 @@ Burbujas y chips ≥ 44 px; rótulos ≥ 46 px; interfaz ≥ 44 px y el total �
   PRECIOS 2021" amarillenta, clavada, con marca de mate; boleta de hoy (`crearTarjeta`); trapo en las manos de Óscar (copiar `trapoT` de `taller-el-rayon/assets/tres.js`, línea 668).
 - **Mirada al techo:** `cabeza.asiente` negativo (probar signo) más las pupilas arriba. El cuello no puede atravesar el pelo ni la gorra; mirarlo de frente y de tres cuartos.
 - **Manos:** Óscar tiene el trapo en P1 y la tablet en Q1. **El pago no se ve.** Walter lleva el celular fijo en la mano en Q4.
-- **Continuidad:** capó abierto en P1, P2, Q1 y Q3; cerrado en P3, P4, Q4 y Q5. La hoja de 2021 está en la pared en la parte 1 y no en la parte 2. La tablet, solo en la parte 2.
+- **Continuidad:** capó abierto en P1, P2, Q1 y Q3; cerrado en P3, P4, Q4 y Q5. La hoja de 2021 aparece por primera vez en el inserto (P2) y no está en P1, P3, P4 ni en la parte 2. La tablet, solo en la parte 2.
 
 ## Fondo y paleta
 Invertido respecto de `taller-hoy-paso` y `taller-el-ruido` (crema arriba, zócalo navy): **pared navy `#16243d` arriba y zócalo crema alto, hasta 1,45 m**, con la guarda verde en la unión.

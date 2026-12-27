@@ -30,7 +30,7 @@ function renderAt(tIn) {
   SET.visible = TUBO.visible = taller; scene.background.setHex(0x1d2f50);
   ponerAuto(taller && tipo !== "hoja" && tipo !== "tablet", !TARDE.includes(pa)); autoW.userData.patentes.forEach((o) => (o.visible = !LIMPIO));
   // ---- la hoja de 2021 (solo la parte 1) y la boleta ----
-  HOJA.visible = pa[0] === "P" && t >= T.p2 && pa !== "P3o" && !LIMPIO; HOJA.position.copy(HOJA_P); HOJA.rotation.z = 0.03; BOLETA.visible = tipo === "hoja" && t >= T.bol - 0.05;
+  HOJA.visible = pa[0] === "P" && t >= T.p2 && pa[1] === "2" && !LIMPIO; HOJA.position.copy(HOJA_P); HOJA.rotation.z = 0.03; BOLETA.visible = tipo === "hoja" && t >= T.bol - 0.05;
   if (BOLETA.visible) { const u = eo(sg(t, T.bol - 0.05, T.bol + 0.16)); BOLETA.position.set(HOJA_P.x, lerp(HOJA_P.y + 0.12, HOJA_P.y - 0.29, u), HOJA_P.z + lerp(0.35, 0.03, u)); BOLETA.rotation.set(lerp(-0.7, 0, u), 0, lerp(-0.25, -0.045, u)); }
   // ---- el atril (Q1t, Q3o) ----
   { const on = tipo === "tablet" || pa === "Q3o"; CARRO.visible = on && !tipo; tablet.visible = on; TAB_FONDO.visible = PULGAR.visible = tipo === "tablet"; tablet.children.forEach((o) => (o.visible = o === tablet.userData.pivote || !tipo)); if (on) { CARRO.position.set(CAR_A.x, 0, CAR_A.z); CARRO.rotation.y = pa === "Q3o" ? 0.1 : 0; CARRO.updateMatrixWorld(true); tablet.position.copy(CARRO.localToWorld(V3(0, CAR_H, -0.02))); tablet.rotation.set(0, CARRO.rotation.y, 0); tablet.scale.setScalar(pa === "Q3o" ? 1.24 : 1); } }
@@ -44,7 +44,7 @@ function renderAt(tIn) {
   for (const p of TODOS) { p.raiz.visible = false; for (const b of p.brazos) b.mano.visible = true; }
   TODOS.forEach((p, i) => p.brazos.forEach((b, j) => (b.puno.visible = PUNO_VIS[i][j])));
   for (const k in PALMAS) PALMAS[k].visible = false; for (const o of [BOMBA, TRAPO, BILLETE, CELMANO, TAB_M, MANO_T]) o.visible = false;
-  const ponerP = (per, pr) => { if (pr) { per.raiz.visible = true; per.poner(pr); } return pr; };
+  const ponerP = (per, pr) => { if (pr) { per.raiz.visible = true; for (const b of per.brazos) { b.y0 ??= b.hombro.y; b.hombro.y = b.y0 + 0.055 * (pr.encoge ?? 0); b.bola.position.copy(b.hombro); } per.poner(pr); } return pr; };
   if (!tipo && pa !== "P1t") {
     const po = ponerP(oscar, poseOscar(t, pa)), pm = ponerP(maxi, poseMaxi(t, pa)), pw = ponerP(walter, poseWalter(t, pa)), cv = CAMV(), haciaC = (per, i) => cv.clone().sub(manoPos(per, i));
     if (po && po.trapo) { const a = manoPos(oscar, 0), b = manoPos(oscar, 1); TRAPO.visible = true; TRAPO.position.copy(a).add(b).multiplyScalar(0.5).add(V3(0, 0.02, 0.055)); TRAPO.rotation.set(-0.1, po.giro, Math.atan2(a.y - b.y, a.x - b.x) * 0.6); }
@@ -57,7 +57,8 @@ function renderAt(tIn) {
     if (po && po.palma > 0.5) palma("oD", oscar, 1, 1.2, V3(-0.5, 0.8, 0.3), haciaC(oscar, 1));
     if (pw && pw.palma > 0.5) palma("wI", walter, 0, 1.2, pa === "P1x" ? V3(0.9, 0.35, 0.2) : V3(0.5, 0.8, 0.3), haciaC(walter, 0));
     if (pm && pm.bomba) { BOMBA.visible = true; BOMBA.position.copy(manoPos(maxi, 1)).add(V3(0.01, 0.12, 0.05)); BOMBA.rotation.set(-0.1, 0.55 + 0.18 * Math.sin(t * 3), 0.1); BOMBA.scale.setScalar(1.55); }
-    if (pw && pw.cel) { CELMANO.visible = true; CELMANO.position.copy(manoPos(walter, 0)).add(V3(0.0, pw.cel === 2 ? 0.16 : 0.135, 0.05)); CELMANO.rotation.set(pw.cel === 2 ? -0.05 : -0.4, pw.cel === 2 ? 0.0 : 0.5, 0.05); CELMANO.scale.setScalar(pw.cel === 2 ? 1.5 : 1.15); }
+    walter.brazos[0].mano.children.forEach((o) => { if (Math.abs(o.scale.x - 0.004) < 1e-6) o.visible = !(pw && pw.cel); });   // (r2) los pliegues de los dedos asomaban como garras delante del celular
+    if (pw && pw.cel) { CELMANO.visible = true; CELMANO.position.copy(manoPos(walter, 0)).add(V3(pw.cel === 2 ? -0.01 : 0.0, pw.cel === 2 ? 0.17 : 0.135, pw.cel === 2 ? 0.0 : 0.05)); CELMANO.rotation.set(pw.cel === 2 ? -0.05 : -0.4, pw.cel === 2 ? 0.0 : 0.5, 0.05); CELMANO.scale.setScalar(pw.cel === 2 ? 1.5 : 1.15); }
   }
   // ---- pantallas ----
   ponerCelu(false);
@@ -95,7 +96,7 @@ function globos(t, pa) {
   if (pa === "Q1w") { habla("w3", walter, T.w3b, { hasta: T.o19 - 0.05, sobre: 125 }); habla("o19", oscar, T.o19, { dual: true }); }
   if (pa === "Q3") habla("m7", maxi, T.m7b, { minY: 418 });
   if (pa === "Q3o") habla("o20", oscar, T.o20, { minY: 418 });
-  if (pa === "Q4") { habla("o9", oscar, T.o9b, { hasta: T.w21 - 0.05 }); habla("w21", walter, T.w21, { hasta: T.o15b - 0.05 }); habla("o15", oscar, T.o15b); rot("q4", T.rot3, 1500); }
+  if (pa === "Q4") { habla("o9", oscar, T.o9b, { hasta: T.w21 - 0.05 }); habla("w21", walter, T.w21, { hasta: T.o15b - 0.05 }); habla("o15", oscar, T.o15b, { sobre: 55, dx: 14, minY: 370 }); rot("q4", T.rot3, 1500); }
   if (pa === "Q4w") { habla("w17", walter, T.w17); rot("q4", T.rot3, 1500); }
   if (pa === "Q5") { habla("m22", maxi, T.m22, { hasta: T.o2b - 0.05 }); habla("o2", oscar, T.o2b, { hasta: T.m23 - 0.1, sobre: 175 }); habla("m23", maxi, T.m23, { sobre: 150 }); }
 }

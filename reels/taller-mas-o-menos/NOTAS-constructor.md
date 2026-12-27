@@ -69,3 +69,10 @@ Q1 25,14 · Q1t 26,39 · Q1o 28,79 · Q1w 31,13 · Q2 33,59 (abre 34,21 · aprue
 - **No hecho:** arte B6 (el carrito en P2o: solo asomaba una esquina en el borde y parecía un resto).
 - **Dos pasadas propias** (cada 0,5 s desde 0 y desde 0,25, y un cuadro antes y después de cada corte): la primera mano en la cabeza seguía rozando el ojo (se probaron cuatro posiciones, quedó detrás de la nuca), la línea final no entraba en su recuadro, dos muescas en el celular al abrir el aviso, el cuadro 0 seguía sin burbuja.
 - **Render a 30 fps:** 9 min 52 s, 1545 cuadros, 51,5 s, -13,9 LUFS, pico -3,0 dBTP, lineal; sin voz, máximo -31,4. Mirado: 8 cuadros seguidos en 28 cortes y cambios (hojas en renders/cut/) y 2 por segundo el resto. check: 0 errores. El render es posterior al último cambio.
+
+## Retoque r2 (mismas voces, misma duración: 51,5 s; lo único que se movió es rot2, 19,71 → 19,96)
+- **Arte:** Q5 sin la mano en la nuca: brazos abajo y hombros encogidos (`pr.encoge`), cejas de apuro mirando el techo · celular de Walter sin atravesar el puño (y sin los pliegues de los dedos, que asomaban como garras) · aro del faro separado del cuerpo · burbuja "Justos." más abajo, sin tocar el chip ·
+  tilde de MECÁNICOS dentro de su recuadro · hoja de 2021 solo en P2 (inserto, Maxi y Óscar) · "Cobró lo que dijo: $ 12.000" dura 1,0 s (la cuenta entra 0,21 s después de que arranca "Cien pesos.").
+- **Sonido:** tics de la mirada 5 dB más abajo · `partes/entrada.py`: fundido de 7 ms desde la primera muestra con sonido (w10 traía 5 ms de cero) · aire hasta T.p4.
+- guion.txt y plan.md al día con la pantalla.
+- **Render final (30 fps):** 7 min 27 s, 1545 cuadros, -13,9 LUFS, pico -3,1 dBTP, lineal; sin voz, máximo -31,4; voz-resto mínimo 8,3 LU. check: 0 errores. Mirado con `python3 cortes-mp4.py` (8 cuadros seguidos en 28 cortes y cambios) y 2 por segundo el resto: sin defectos.

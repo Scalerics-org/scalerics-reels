@@ -1,6 +1,6 @@
-[sin narrador Orus salvo la toma del cartel: el chiste va en burbujas y en el gesto de mirar el techo para "leer" el precio; la solución va en la interfaz recreada (el presupuestador en la tablet, el presupuesto en el celular de Walter) · tiempos ESTIMADOS: 50,0 s · parte 1 0-21,0 · cartel 21,0-23,2 · parte 2 23,2-47,0 · cierre 47,0-50,0 · parte 2 + cierre 26,8 s = 54 %]
+[sin narrador Orus salvo la toma del cartel: el chiste va en burbujas y en el gesto de mirar el techo para "leer" el precio; la solución va en la interfaz recreada (el presupuestador en la tablet, el presupuesto en el celular de Walter) · tiempos REALES: 51,5 s · parte 1 0-22,9 · cartel 22,9-25,1 · parte 2 25,1-48,3 · cierre 48,3-51,5 · parte 2 + cierre 26,4 s = 51 %]
 [parte 1 · el problema · "Mecánica Óscar" · el hatchback blanco de Walter (SBC 4127) en el piso del taller, capó abierto]
-[0-8,1 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y el chip "Lunes, 9:00." · Walter y Óscar junto al auto, Maxi un paso atrás · Óscar se limpia las manos con un trapo · Walter ya está hablando · etiqueta "Correa de distribución"]
+[0-8,4 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y el chip "Lunes, 9:00." · Walter a la izquierda, Óscar a la derecha y Maxi un paso atrás, en el medio · Óscar se limpia las manos con un trapo · Walter ya está hablando · etiqueta "Correa de distribución"]
 WALTER: ¿Cuánto me sale la correa?
 [Óscar levanta la vista al techo, como quien lee]
 ÓSCAR: Y… más o menos…
@@ -12,26 +12,26 @@ WALTER: ¿Está escrito ahí?
 MAXI: Yo leo quince.
 [Walter baja la vista, contento]
 WALTER: Leés mejor vos, Óscar.
-[8,1-12,1 · P2 · chip "Lunes, 14:00." · inserto (1,5 s): la hoja clavada en la pared "LISTA DE PRECIOS 2021 · Kit de correa $ 5.600" y, encima, la boleta de hoy "Kit de correa $ 7.200" · corte: Maxi junto al motor con la bomba de agua en la mano]
-MAXI: Jefe, ¿y la bomba de agua?
+[8,4-12,6 · P2 · chip "Lunes, 14:00." · inserto (1,5 s): la hoja clavada en la pared "LISTA DE PRECIOS 2021 · Kit de correa $ 5.600" y, encima, la boleta de hoy "Kit de correa $ 7.200" · corte: Maxi junto al motor con la bomba de agua en la mano]
+MAXI: ¿Y la bomba de agua?
 [Óscar levanta la vista al techo, la busca, no está]
 ÓSCAR: Esa no la vi.
-[12,1-18,0 · P3 · remate · chip "Lunes, 17:30." · el capó cerrado, Walter y Óscar frente a frente]
+[12,6-18,9 · P3 · remate · chip "Lunes, 17:30." · el capó cerrado, Walter y Óscar frente a frente]
 ÓSCAR: Son dieciocho mil trescientos.
 [Walter, sorprendido de verdad]
 WALTER: ¿No eran doce?
 ÓSCAR: Te dije más o menos.
 [pausa de 0,5 s, la música se corta seca · Walter asiente, comprensivo]
 WALTER: Sí. Yo entendí menos.
-[18,0-21,0 · P4 · remate del remate · Óscar y Maxi solos; Óscar sostiene un billete de $ 100 · rótulo rojo apagado (2,4 s): "Cobró $ 12.000. Repuestos: $ 11.900" / "4 horas de trabajo: $ 100"]
+[18,9-22,9 · P4 · remate del remate · Óscar y Maxi solos; Óscar sostiene un billete de $ 100 · dos rótulos, uno después del otro: "Cobró lo que dijo: $ 12.000" (1 s) y la cuenta, "Cobró $ 12.000" / "Repuestos: $ 11.900" / "4 horas de trabajo: $ 100" (el 100 en rojo apagado)]
 ÓSCAR: Cien pesos.
 MAXI: ¿Más o menos?
 [pausa de 0,4 s · Óscar a cámara · stinger]
 ÓSCAR: Justos.
 NARRADOR: Un presupuestador más tarde.
-[cartel · 21,0-23,2 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un" / "presupuestador" / "más tarde…" (nunca "Scalerics")]
+[cartel · 22,9-25,1 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un" / "presupuestador" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución · el mismo lunes, desde el principio]
-[23,2-31,1 · Q1 · chip "Lunes, 9:00." · el MISMO encuadre del cuadro 0, ahora con la tablet en la mano de Óscar · el mismo audio]
+[25,1-33,6 · Q1 · chip "Lunes, 9:00." · el MISMO encuadre del cuadro 0, ahora con la tablet en la mano de Óscar · el mismo audio]
 WALTER: ¿Cuánto me sale la correa?
 [inserto de la tablet (2,6 s): "Presupuesto · SBC 4127" · toca "Correa de distribución" · entran las filas: "Kit de correa $ 7.200" · "Bomba de agua $ 3.800" · "Refrigerante $ 900" · "Mano de obra, 4 h $ 6.400" · "Total $ 18.300" gigante · pie verde "Precios cargados hoy"]
 [Óscar mira la tablet, no el techo]
@@ -40,12 +40,12 @@ WALTER: ¿Cuánto me sale la correa?
 WALTER: ¿Está escrito ahí?
 [Óscar gira la tablet hacia él]
 ÓSCAR: No. Acá.
-[31,1-34,1 · Q2 · sin voz · el celular de Walter a pantalla llena: "Mecánica Óscar" · "Correa de distribución" · las cuatro filas con su precio · "Total $ 18.300" · "IVA incluido · Válido 10 días" · [Aprobar] → "Aprobado ✓ 9:02"]
-[34,1-36,8 · Q3 · chip "Lunes, 14:00." · el MISMO encuadre de P2: Maxi con la bomba de agua en la mano · el mismo audio]
-MAXI: Jefe, ¿y la bomba de agua?
+[33,6-36,1 · Q2 · sin voz · el celular de Walter a pantalla llena: 9:01, el aviso "Mecánica Óscar te mandó un presupuesto" (0,6 s), se abre: "Mecánica Óscar" · "Correa de distribución" · las cuatro filas con su precio · "Total $ 18.300" · "IVA incluido · Válido 10 días" · [Aprobar] → "Aprobado ✓ 9:02"]
+[36,1-38,4 · Q3 · chip "Lunes, 14:00." · el MISMO encuadre de P2: Maxi con la bomba de agua en la mano · el mismo audio]
+MAXI: ¿Y la bomba de agua?
 [Óscar señala la tablet en el atril: la fila "Bomba de agua ✓ $ 3.800" en verde]
 ÓSCAR: Esa sí la vi.
-[36,8-42,2 · Q4 · chip "Lunes, 17:30." · el MISMO encuadre de P3 · el mismo audio]
+[38,4-43,3 · Q4 · chip "Lunes, 17:30." · el MISMO encuadre de P3 · el mismo audio]
 ÓSCAR: Son dieciocho mil trescientos.
 [pausa de 0,4 s · Walter lo mira serio, el celular en la mano]
 WALTER: ¿Más o menos?
@@ -54,11 +54,11 @@ WALTER: ¿Más o menos?
 [Walter levanta el celular con el presupuesto, conforme]
 WALTER: Eso entendí.
 [rótulo verde (1,8 s): "4 horas de trabajo: $ 6.400"]
-[42,2-47,0 · Q5 · remate final · los tres junto al auto · Maxi, que escuchó todo, se anima]
+[43,3-48,3 · Q5 · remate final · los tres junto al auto · Maxi, que escuchó todo, se anima]
 MAXI: Jefe, ¿y mi aumento?
 [Óscar levanta la vista al techo · el mismo audio de P1]
 ÓSCAR: Y… más o menos…
 [pausa de 0,5 s, sin música · Maxi y Walter levantan la vista también: los tres mirando el techo]
 MAXI: Yo no leo nada.
-[cierre · 47,0-50,0 · Óscar a cámara, el auto de Walter atrás · tarjeta "Comentá" / "PRECIO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · el último 1,5 s, abajo: "El presupuesto exacto, en el momento" / "scalerics.com" en verde]
+[cierre · 48,3-51,5 · Óscar a cámara, el auto de Walter atrás · tarjeta "Comentá" / "PRECIO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · el último 1,5 s, abajo: "El presupuesto detallado, en el momento" / "scalerics.com" en verde]
 ÓSCAR: Comentá PRECIO y te mando cómo funciona para tu taller.
