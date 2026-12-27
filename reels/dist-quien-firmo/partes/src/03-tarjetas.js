@@ -16,7 +16,7 @@ function crearTarjeta(Wg, H, dibujo, { fondo = "#efeee5", borde = C.navy, sombra
   const cb = new THREE.Mesh(tri(80 / PXK, 104 / PXK), bordeM); cb.position.z = -0.013; cb.position.y = 6 / PXK; colaG.add(cb);
   const cc = new THREE.Mesh(tri(54 / PXK, 78 / PXK), cuerpoM); cc.position.z = 0.016; cc.position.y = 4 / PXK; colaG.add(cc);
   sombra.userData.orden = 0; cs.userData.orden = 0; bord.userData.orden = 1; cb.userData.orden = 2; cc.userData.orden = 3; caja2.userData.orden = 4;
-  g.userData = { W: Wg, H, cola: colaG, tex, dibujo, fondo };
+  g.userData = { cuerpoCola: cc, W: Wg, H, cola: colaG, tex, dibujo, fondo };
   return pegarACamara(g, camera, 40);
 }
 function textoSel(x, l, cx, y, px, tinta = "#0b1220") {
