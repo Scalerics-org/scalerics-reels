@@ -356,6 +356,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-27T06:13 -->
+- 27-12 · `dist-quien-firmo` · Distribuidoras · Sistema a medida de entregas (el chofer entrega con el celular: quién recibió, firma, foto y hora; el remito queda en la ficha del cliente y se encuentra en segundos) · completo con Rubén: "Eso no me llegó" y el remito firmado con un garabato que nadie sabe de quién es · Comentá FIRMA
+- 27-12 · `ferreteria-que-blanco` · Ferreterías y corralones · Sistema a medida con ficha de cliente (cada pintura preparada queda guardada con su fórmula, marca, litros y ambiente) · completo con Gustavo: "¿Me das más del blanco?" / "¿Qué blanco?" · Comentá COLOR
 
 
 
