@@ -3,7 +3,7 @@
 [0-4,8 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba (hasta 1,5 s) y el chip "Jueves, 9:10." · Rubén en el centro con un remito en la mano; Nico a la izquierda, el Ruso a la derecha · los tres alrededor de un pallet de cajas con film que usan de mesa: arriba, el mate y el celular en altavoz ("Súper Héctor") · el cartón del pallet se ve de canto, tapado a medias por Rubén: no se lee · Héctor ya está hablando]
 HÉCTOR (altavoz): Rubén, eso no me llegó.
 [Rubén levanta el remito, seguro]
-RUBEN: Está firmado, Héctor.
+RUBEN: Está firmado.
 HÉCTOR (altavoz): ¿Por quién?
 [4,8-9,0 · P2 · inserto del remito: "REMITO · Súper Héctor · 24 cajas · $ 28.800" y abajo "Recibí conforme:" con el garabato, enorme · los tres se asoman]
 NICO: Es un pescado.
@@ -28,7 +28,7 @@ RUBEN: ¿Y la mercadería?
 RUSO: Donde la firmaste.
 [Rubén levanta el mate y se corre: el cartón queda de frente, "SÚPER HÉCTOR · 24 cajas"]
 [20,0-22,9 · P6 · remate del remate · el celular sigue arriba de las cajas, con la llamada abierta · los tres lo miran · rótulo rojo apagado: "24 cajas: $ 28.800 sin cobrar" / "6 remitos así, este mes: $ 172.800"]
-HÉCTOR (altavoz): ¿Y? ¿Quién firmó?
+HÉCTOR (altavoz): ¿Quién firmó?
 [pausa de 0,4 s]
 RUBEN: Un pescado.
 [stinger]
@@ -43,7 +43,7 @@ RUBEN: Firma el que recibe.
 [29,0-34,0 · Q2 · chip "Martes, 10:52." · la vereda del Súper Héctor · Lucía, la cajera, recibe; las 24 cajas en el pallet; atrás, Héctor de espaldas, hablando por teléfono, no se entera]
 [celular del Ruso a pantalla llena (2,8 s): "Súper Héctor · 24 cajas" · "¿Quién recibe?" → "Lucía · cajera" · el dedo de Lucía firma: una ola ilegible · la cámara]
 RUSO: Una foto.
-[flash · en ese instante Héctor se da vuelta y queda mirando a cámara, con el teléfono en la oreja · "Entregado ✓ 10:52" · rótulo verde "Nombre, firma, foto y hora"]
+[flash · en ese instante Héctor se da vuelta y queda mirando a cámara, con el teléfono en la oreja · "Entregado ✓ 10:52" · en la cabecera del celular: "Nombre, firma, foto, hora"]
 [34,0-42,2 · Q3 · chip "Jueves, 9:10." · el MISMO encuadre del cuadro 0, sin pallet: ahora el celular y el mate están sobre una mesa de trabajo · el mismo audio]
 HÉCTOR (altavoz): Rubén, eso no me llegó.
 [Rubén toca el celular · inserto (2,4 s): busca "Súper Héctor" → la ficha → "Martes · 24 cajas · $ 28.800" → la entrega: la foto grande, la firma de ola y abajo, el doble de grande, "Recibió: Lucía" · "10:52"]
@@ -64,4 +64,4 @@ RUBEN: ¿Treinta días?
 [pausa de 0,5 s, sin música · Nico, sorprendido de verdad]
 NICO: ¿Ahora leés?
 [cierre · 48,4-51,4 · Rubén a cámara, el portón y el camión atrás · tarjeta "Comentá" / "FIRMA" (en el recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último 1,5 s, abajo: "Cada entrega, con nombre, firma y foto" / "scalerics.com" en verde]
-RUBEN: Comentá FIRMA y te mando cómo funciona para tu distribuidora.
+RUBEN: Comentá FIRMA y te mando cómo funciona. [el resto va en la tarjeta]

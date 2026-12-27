@@ -62,7 +62,7 @@ const PLANOS = [
   ["P4", T.p4, fijo(T.p4, CAM_4, T.p4b, 0.03)],
   ["P4b", T.p4b, "cen"],
   ["P4c", T.p4c, fijo(T.p4c, CAM_4, T.p5, 0.03)],
-  ["P5", T.p5, [[T.p5, ...CAM_RU], [T.u12 + 0.55, ...push(CAM_RU, 0.05)], [T.cae + 0.06, ...CAM_K], [T.p6, ...push(CAM_K, 0.05)]]],
+  ["P5", T.p5, [[T.p5, ...CAM_RU], [T.u12 + 0.84, ...push(CAM_RU, 0.05)], [T.cae + 0.1, ...CAM_K], [T.p6, ...push(CAM_K, 0.05)]]],
   ["P6", T.p6, fijo(T.p6, CAM_0, T.p6r, 0.04)],
   ["P6r", T.p6r, fijo(T.p6r, CAM_6R, P1, 0.05)],
   // ---- parte 2 ----

@@ -18,7 +18,7 @@ const celT = lienzo(1080, 1920, () => {});
 const CELU = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: celT, toneMapped: false })); CELU.renderOrder = 30; CELU.layers.set(1); camera.add(CELU);
 function ponerCelu(on) { CELU.visible = on; if (!on) return; const k = halfK(); CELU.position.set(0, 0, -1); CELU.scale.set(1080 * k, 1920 * k, 1); }
 // la foto de la entrega: un cuadro de la propia escena de Q2 (se saca una sola vez, en 08)
-const FOTO = document.createElement("canvas"); FOTO.width = 1080; FOTO.height = 1080;
+const FOTO = document.createElement("canvas"); const FH = 1413; FOTO.width = 1080; FOTO.height = FH;
 // el marco: fondo navy claro, cuerpo negro, pantalla crema con cabecera navy. Zona útil: x 92..988, y 262..1690
 function marco(x, a, b, pxB = 66, fondo = "#efeee5") {
   x.fillStyle = "#2c4268"; x.fillRect(0, 0, 1080, 1920); x.fillStyle = "rgba(5,10,20,0.45)"; rr(x, 78, 196, 960, 1580, 104); x.fillStyle = "#0b1220"; rr(x, 60, 170, 960, 1580, 104); x.strokeStyle = "#5b78a6"; x.lineWidth = 6; x.beginPath(); x.roundRect(63, 173, 954, 1574, 101); x.stroke();
@@ -52,7 +52,7 @@ function dibujarEntregado(u) {
 }
 // la foto en un recuadro; z = 0 entera (Lucía, las cajas y Héctor atrás), 1 = acercada a la cara de Héctor (FOCO_H, en 08)
 let FOCO_H = [0.7, 0.4], FOCO_L = [0.3, 0.45];
-function foto(x, X, Y, W, H, z, R = 40) { const asp = W / H, h0 = Math.min(1080, 1080 / asp), w0 = h0 * asp, k = lerp(1, 0.6, z), w = w0 * k, h = h0 * k; let sx = lerp((1080 - w0) / 2, FOCO_H[0] * 1080 - w / 2, z), sy = lerp((1080 - h0) * 0.35, FOCO_H[1] * 1080 - h / 2, z); sx = cl(sx, 0, 1080 - w); sy = cl(sy, 0, 1080 - h); x.save(); x.beginPath(); x.roundRect(X, Y, W, H, R); x.clip(); x.drawImage(FOTO, sx, sy, w, h, X, Y, W, H); x.restore(); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(X, Y, W, H, R); x.stroke(); }
+function foto(x, X, Y, W, H, z, R = 40) { const asp = W / H, h0 = Math.min(FH, 1080 / asp), w0 = h0 * asp, k = lerp(1, 0.6, z), w = w0 * k, h = h0 * k; let sx = lerp((1080 - w0) / 2, FOCO_H[0] * 1080 - w / 2, z), sy = lerp((1080 - h0) * 0.35 + 80, FOCO_H[1] * FH - h / 2, z); sx = cl(sx, 0, 1080 - w); sy = cl(sy, 0, FH - h); x.save(); x.beginPath(); x.roundRect(X, Y, W, H, R); x.clip(); x.drawImage(FOTO, sx, sy, w, h, X, Y, W, H); x.restore(); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(X, Y, W, H, R); x.stroke(); }
 // Q3 · Rubén busca (paso 0, n letras) → la ficha (1) → la entrega (2)
 const BUSCA = "Súper Héctor";
 function dibujarFicha(paso, n, u, p) {

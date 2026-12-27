@@ -37,3 +37,6 @@ Ninguna. Remito genérico: sin logo de DGI, RUT, CAE ni código QR.
 ## Voces y sonido
 Rubén Algenib · Nico Fenrir · Ruso Zubenelgenubi · Héctor Sadaltager · cartel Rasalgethi (toma nueva). Lucía no habla. Efectos: los de `dist-armado`, `dist-camion` y `dist-licencia`, con créditos en sus
 `fuentes.md`. Si se baja uno nuevo, CC0, y se anota acá.
+- **Sumado por el constructor:** nada nuevo bajado. De `dist-camion`: `birome.wav` ("Pencil signature 1", #3236, BigSoundBank, CC0), `bsb-foto.wav` ("Trigger of camera #1", #2394, BigSoundBank, CC0),
+  `k-motor-bajo.wav`, `papel.wav` (Kingofgamers_cz, Freesound, CC0), `stinger.wav` (DanJFilms, CC0). De `dist-armado`: `paso-1.wav` (Kenney, CC0), `k-book_place_1.wav`, `k-cloth_1.wav`, `cero.mp3`. De otros reels:
+  `bsb-rueditas.wav` ("Trash can rolling on a road #1", #1287, BigSoundBank, CC0; crédito en `dist-pediste`), `impact-bass-1.mp3` (biblioteca de HyperFrames), `k-tick-1.wav`, `vibra.wav` y la música `pizzicato`. Créditos completos en los `fuentes.md` de esos reels.

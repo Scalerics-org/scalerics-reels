@@ -25,10 +25,10 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 // =====================================================================================================
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
 const nico = mkP({ ...ELENCO.empleado, camisa: MARCA.g, mangas: "cortas", cuello: null, cuelloBotones: false, pantalon: MARCA.navy2, mejillasBajas: true, nucaSuave: true });
-const ruso = mkP({ ...ELENCO.ruso, mejillasBajas: true });
+const ruso = mkP({ ...ELENCO.ruso, mejillasBajas: true, chalecoHombro: true });
 const ruben = mkP(ELENCO.ruben);
 const hector = mkP({ ...ELENCO.hector, cuello: null, lentesCerca: 1.05, campera: { color: 0xefeee5, cuello: 0xd9d7c9, cierre: 0xb4b2a3, abierta: true } });
-const lucia = mkP({ ...ELENCO.jimena, nombre: "Lucía", peinado: "rodete", rodeteAtras: 0.42, pelo: 0x5a3a26, cejasColor: 0x4a3222, camisa: MARCA.navy3, mangas: "cortas", cuello: null, cuelloBotones: false, delantal: null, chaleco: { color: MARCA.cr, botones: MARCA.navy3 }, pantalon: MARCA.navy2, mejillasBajas: true, delineadoCorto: true });
+const lucia = mkP({ ...ELENCO.jimena, nombre: "Lucía", peinado: "rodete", rodeteAtras: 0.42, pelo: 0x5a3a26, cejasColor: 0x4a3222, camisa: MARCA.navy3, mangas: "cortas", cuello: null, cuelloBotones: false, delantal: null, chaleco: { color: MARCA.cr, botones: MARCA.navy3 }, pantalon: MARCA.navy2, mejillasBajas: true, delineadoCorto: true, chalecoHombro: true });
 const TODOS = [ruben, nico, ruso, hector, lucia];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // las dos franjas reflectivas crema del chaleco del Ruso (aros que siguen el torso, abiertos adelante)

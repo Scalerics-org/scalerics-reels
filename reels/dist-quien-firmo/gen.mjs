@@ -32,7 +32,7 @@ const corteVoz = (k, def = 0.5) => { const L = silencios(k); if (!L.length) retu
 const CORTE = { n18: corteVoz("n18", 0.55) };
 // ---- parte 1 ----
 // P1 · jueves 9:10, los tres alrededor de las cajas, Héctor en altavoz: "Rubén, eso no me llegó." / "Está firmado, Héctor." / "¿Por quién?"
-T.h1 = 0.06; T.sube = 1.5; T.r2 = r2(fin("h1") + 0.07); T.h3 = r2(fin("r2") + 0.05);
+T.h1 = 0.06; T.r2 = r2(fin("h1") + 0.07); T.sube = r2(T.r2 - 0.05); T.h3 = r2(fin("r2") + 0.05);
 // P2 · el remito de arriba, el garabato enorme: "Es un pescado." / la hoja gira / "Un pulpo." · P2r "¿Quién firma así?"
 T.p2 = r2(fin("h3") + 0.06); T.n4 = r2(T.p2 + 0.32); T.gira = r2(fin("n4") + 0.14); T.u5 = r2(T.gira + 0.32);
 T.p2r = r2(fin("u5") + 0.12); T.r6 = r2(T.p2r + 0.05);
@@ -292,7 +292,7 @@ corte(T.p3); hoja(T.p3 + 0.1, -42, 0.3); voz("n7", T.n7, 0.5); voz("r8", T.r8, 0
 // la firma sonora: siempre la misma; el golpe del ojo; la pausa sin música
 corte(T.p3i, -47); birome(T.firma, r2(T.firmado - T.firma - 0.06)); golpe(T.firmado - 0.04, -40); hoja(T.junta, -38, 0.34); aire(T.juntos, T.p4, -62); corte(T.p3n, -48); voz("n9", T.n9, 0.5);
 // P4: el martes, el camión en marcha, más apagado
-s("sfx/whoosh.mp3", T.p4 - 0.06, 0, { techo: -43 }); s("sfx/k-motor-bajo.wav", T.p4, 0, { loop: true, dur: r2(T.p5 - T.p4), fi: 0.08, fin: 0.1, techo: -44, lp: 1500 }); s("bgm/pizzicato-lleno.wav", T.p4, 0, { loop: true, desde: 3.2, dur: r2(T.p5 - T.p4), fi: 0.1, fin: 0.06, techo: -43, lp: 900 });
+s("sfx/whoosh.mp3", T.p4 - 0.06, 0, { techo: -43 }); s("sfx/k-motor-bajo.wav", T.p4, 0, { loop: true, dur: r2(T.p5 - T.p4), fi: 0.08, fin: 0.1, techo: -49, lp: 1500 }); s("bgm/pizzicato-lleno.wav", T.p4, 0, { loop: true, desde: 3.2, dur: r2(T.p5 - T.p4), fi: 0.1, fin: 0.06, techo: -45, lp: 900 });
 voz("u10", T.u10, 0.5); voz("r8", T.r8p, 0.5); birome(r2(T.f1 + 0.18), 0.16, 0.5, -41, 1.15); hoja(r2(T.f1 + 0.33), -46, 0.16); birome(T.f2, 0.24, 0.4, -42, 1.2); hoja(r2(T.f2 + 0.27), -44, 0.16); birome(T.f3, 0.24, 0.4, -38, 1.2);
 hoja(T.carp - 0.02, -41, 0.2); golpe(T.cierra + 0.16, -36); corte(T.p4c); s("sfx/paso-1.wav", T.p4c + 0.12, 0, { techo: -40 }); s("sfx/paso-1.wav", T.p4c + 0.38, 0, { techo: -40 });
 // P5: la pausa; el cartón

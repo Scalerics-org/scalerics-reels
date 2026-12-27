@@ -40,7 +40,7 @@ function enDeposito(t, pa) {
     else { mate.visible = true; mate.position.set(pa === "Q3" || pa === "Q3r" ? -0.46 : -0.24, PAL.y + 0.02, pa === "Q3" || pa === "Q3r" ? -1.5 : -1.78); mate.rotation.set(0, 0.6, 0); }
   }
   if (pr && pr.papel) {   // el remito de frente, agarrado de los dos costados de abajo
-    HOJA_R.visible = true; HOJA_R.scale.setScalar(1); HOJA_R.position.lerpVectors(V3(0.02, 1.02, -2.14), REM_P, pr.papel); HOJA_R.rotation.set(-0.12, 0, 0.03); HOJA_R.updateMatrixWorld(true);
+    HOJA_R.visible = true; HOJA_R.scale.setScalar(1); HOJA_R.position.lerpVectors(V3(0.02, 1.02, -2.14), REM_P, pr.papel); HOJA_R.rotation.set(-0.12, 0, 0.03); if (LIMPIO && pa === "P1") { HOJA_R.scale.setScalar(1.5); HOJA_R.position.set(0.0, 1.13, -1.75); CEL_M.visible = mate.visible = false; }   /* portada: el garabato grande */ HOJA_R.updateMatrixWorld(true);
     pr.manoI = aCuerpo(ruben, HOJA_R.localToWorld(V3(0.145, -0.085, -0.03))); pr.manoD = aCuerpo(ruben, HOJA_R.localToWorld(V3(-0.145, -0.085, -0.03))); pr.codoI = [1, -0.6, -0.1]; pr.codoD = [-1, -0.6, -0.1]; ruben.poner(pr);
   } else if (pa === "P1") { acostado(HOJA_R, 0.02, PAL.y + 0.02, -1.95, 0.05); }
   if (pa === "P3" || pa === "P3n" || pa === "Q5") { const u = pa === "P3" ? eio(sg(t, T.p3 - 0.1, T.p3 + 0.35)) : 1; acostado(HOJA_V, lerp(-0.42, -0.06, u), PAL.y + 0.022, lerp(-1.95, -1.88, u), lerp(0.5, 0.06, u)); if (pa === "P3n") acostado(HOJA_R, -0.02, PAL.y + 0.02, -1.62, 0.02); }
@@ -102,7 +102,7 @@ let fotoLista = false;
 function sacarFoto() {   // un cuadro de la propia escena, justo en el flash: Lucía adelante, las cajas, y Héctor atrás mirando a cámara
   fotoLista = true; limpiar(); CELU.visible = FLASH.visible = VISOR.visible = COSTURA.visible = false; for (const k in GL) GL[k].visible = false; for (const k in ROT_) ROT_[k].visible = false;
   ponerCam(CAM_F, 0, true); camera.updateMatrixWorld(true); enVereda(T.flash, "Q2f"); verLugar("cal"); camera.layers.set(0); pasada3D(camera); camera.layers.enableAll();
-  const Y0 = 330; FOTO.getContext("2d").drawImage(renderer.domElement, 0, Y0, 1080, 1080, 0, 0, 1080, 1080); const [hx, hy] = enPantalla(hector.cabeza.localToWorld(V3(0, 0.27, 0))); FOCO_H = [hx / 1080, (hy - Y0) / 1080]; CLAVES.clear();
+  const Y0 = 250; FOTO.getContext("2d").drawImage(renderer.domElement, 0, Y0, 1080, FH, 0, 0, 1080, FH); const [hx, hy] = enPantalla(hector.cabeza.localToWorld(V3(0, 0.27, 0))); FOCO_H = [hx / 1080, (hy - Y0) / FH]; CLAVES.clear();
 }
 function renderAt(tIn) {
   if (!fotoLista) sacarFoto();
@@ -156,7 +156,7 @@ function globos(t, pa) {
   if (pa === "P3") { habla("n7", nico, T.n7, { hasta: T.r8 - 0.04, minY: 420 }); habla("r8", ruben, T.r8, { minY: 420 }); }
   if (pa === "P3n") habla("n9", nico, T.n9);
   if (pa === "P4") { habla("u10", ruso, T.u10, { hasta: T.r8p - 0.04, minY: 420 }); habla("r8", ruben, T.r8p, { minY: 420 }); }
-  if (pa === "P5") { habla("r11", ruben, T.r11, { hasta: T.u12 - 0.1 }); if (t < T.u12 + LEN.u12 + 0.02) habla("u12", ruso, T.u12, { minY: 300 }); }
+  if (pa === "P5") { habla("r11", ruben, T.r11, { hasta: T.u12 - 0.1 }); if (t < T.u12 + 0.95) habla("u12", ruso, T.u12, { minY: 300 }); }
   if (pa === "P6") { if (t >= T.h13 - 0.04) ponerGlobo(GL.h13, 540, 400, ent(T.h13 - 0.04), null, 2); }
   if (pa === "P6" ) rot("plata", T.rot, 1560);
   if (pa === "P6r") { habla("r14", ruben, T.r14, { minY: 300 }); rot("plata", T.rot, 1195); rot("plata2", T.rot2, 1470); }
@@ -165,7 +165,7 @@ function globos(t, pa) {
   if (pa === "Q2f" || pa === "Q2c") { if (t < T.flash) suelta("u17", T.u17, 400); }
   if (pa === "Q3") tel("h1", T.h1b, 99, 1440);
   if (pa === "Q3r") { habla("r6", ruben, T.r6b, { hasta: T.n18 - 0.05 }); habla("n18", nico, T.n18, { dual: true }); }
-  if (pa === "Q3f") suelta("r19", T.r19, 388);
+  if (pa === "Q3f") suelta("r19", T.q3f + 0.04, 388);
   if (pa === "Q3h") habla("h20", hector, T.h20, { minY: 210, sobre: 20 });
   if (pa === "Q5") { habla("n7", nico, T.n7b, { hasta: T.r8b - 0.04, minY: 300 }); habla("r8", ruben, T.r8b, { minY: 300 }); }
   if (pa === "Q5r") habla("r21", ruben, T.r21);

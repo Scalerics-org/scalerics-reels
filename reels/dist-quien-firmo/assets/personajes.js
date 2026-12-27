@@ -390,19 +390,21 @@ export function crearPersonaje(cfg) {
   if (c.chaleco) {
     const k = c.chaleco, mc = mat(k.color, 0.85), mb = mat(k.botones ?? MARCA.navy3, 0.45), mo = mat(new THREE.Color(k.color).multiplyScalar(0.8).getHex(), 0.85);
     const pc = perfil.filter((v) => v.y > -0.01 && v.y < 0.45).map((v) => new THREE.Vector2(v.x * 1.07 + 0.008, v.y));
-    pc.unshift(new THREE.Vector2(pc[0].x, -0.04)); pc.push(new THREE.Vector2(0.16, 0.46));
+    pc.unshift(new THREE.Vector2(pc[0].x, -0.04));
+    // (quien-firmo) chalecoHombro: arriba el chaleco pasa por afuera del hombro; antes la cáscara se cortaba contra la manga y quedaban púas
+    if (c.chalecoHombro) { while (pc.length && pc[pc.length - 1].y > 0.27) pc.pop(); for (const [r, y] of [[0.247, 0.3], [0.252, 0.35], [0.252, 0.395], [0.236, 0.435], [0.2, 0.466], [0.15, 0.482]]) pc.push(new THREE.Vector2(r, y)); } else pc.push(new THREE.Vector2(0.16, 0.46));
     const gap = 0.34;
     const sh = mesh(new THREE.LatheGeometry(pc, 36, gap, Math.PI * 2 - 2 * gap), mc); sh.scale.z = 0.86; sh.material.side = THREE.DoubleSide; cuerpo.add(sh);
     // ruedo de punto
     const ru = mesh(new THREE.TorusGeometry(pc[1].x, 0.016, 6, 36, Math.PI * 2 - 2 * gap), mo, 0, -0.03, 0); ru.rotation.set(Math.PI / 2, 0, Math.PI / 2 + gap); ru.scale.y = 0.86; cuerpo.add(ru);
     // bordes delanteros (tapeta) y botones del lado izquierdo del personaje
     for (const s of [-1, 1]) {
-      const pts = [0.44, 0.36, 0.24, 0.12, -0.02].map((y) => { const r = radioEn(Math.max(0.0, y)) * 1.07 + 0.014; return new THREE.Vector3(s * Math.sin(gap) * r, y, Math.cos(gap) * r * 0.86); });
+      const pts = (c.chalecoHombro ? [0.462, 0.4, 0.33, 0.24, 0.12, -0.02] : [0.44, 0.36, 0.24, 0.12, -0.02]).map((y) => { const r = c.chalecoHombro && y > 0.29 ? { 0.462: 0.207, 0.4: 0.252, 0.33: 0.252 }[y] : radioEn(Math.max(0.0, y)) * 1.07 + 0.014; return new THREE.Vector3(s * Math.sin(gap) * r, y, Math.cos(gap) * r * 0.86); });
       cuerpo.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.014, 6), mo));
       if (s > 0) for (const y of [0.3, 0.19, 0.08]) { const r = radioEn(y) * 1.07 + 0.024; cuerpo.add(mesh(G.esferaLow, mb, Math.sin(gap) * r + 0.012, y, Math.cos(gap) * r * 0.86 + 0.004, 0.017, 0.017, 0.01)); }
     }
     // sisas: aro alrededor de cada hombro
-    for (const s of [-1, 1]) { const a = mesh(new THREE.TorusGeometry(0.075, 0.016, 6, 20), mo, s * 0.205, 0.4, 0); a.rotation.y = Math.PI / 2; cuerpo.add(a); }
+    if (!c.chalecoHombro) for (const s of [-1, 1]) { const a = mesh(new THREE.TorusGeometry(0.075, 0.016, 6, 20), mo, s * 0.205, 0.4, 0); a.rotation.y = Math.PI / 2; cuerpo.add(a); }
   }
   const CA = c.cuelloAlto || 0;
   // cuelloAlto: la cabeza sube y se ve un cuello de verdad (sin el aro de la camisa haciendo de pedestal)

@@ -12,6 +12,8 @@ firmó Rubén, a las 7, sin mirar. Las cajas nunca salieron: las están usando d
 - **Regla de oro:** el pallet de Héctor está en cuadro desde el segundo 0 y **nadie lo nombra ni lo señala** hasta P5. El cartón se ve de canto, con texto que no se lee.
 - **Nadie queda mal:** Héctor dice la verdad en la 1 y no se enteró en la 2. El Ruso confió en un remito firmado. Rubén se ríe de sí mismo.
 
+> Los tiempos y textos definitivos están en `NOTAS-constructor.md` y `guion.txt`: la 02 va sin ", Héctor", la 13 es "¿Quién firmó?" y la 23 termina en "funciona.".
+
 ## Voces (Gemini TTS; para `partes/lineas.tsv`)
 | id | quién | voz | texto | dónde | tono |
 |---|---|---|---|---|---|

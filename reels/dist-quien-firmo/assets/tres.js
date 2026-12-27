@@ -640,7 +640,7 @@ const celT = lienzo(1080, 1920, () => {});
 const CELU = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: celT, toneMapped: false })); CELU.renderOrder = 30; CELU.layers.set(1); camera.add(CELU);
 function ponerCelu(on) { CELU.visible = on; if (!on) return; const k = halfK(); CELU.position.set(0, 0, -1); CELU.scale.set(1080 * k, 1920 * k, 1); }
 // la foto de la entrega: un cuadro de la propia escena de Q2 (se saca una sola vez, en 08)
-const FOTO = document.createElement("canvas"); FOTO.width = 1080; FOTO.height = 1080;
+const FOTO = document.createElement("canvas"); const FH = 1413; FOTO.width = 1080; FOTO.height = FH;
 // el marco: fondo navy claro, cuerpo negro, pantalla crema con cabecera navy. Zona útil: x 92..988, y 262..1690
 function marco(x, a, b, pxB = 66, fondo = "#efeee5") {
   x.fillStyle = "#2c4268"; x.fillRect(0, 0, 1080, 1920); x.fillStyle = "rgba(5,10,20,0.45)"; rr(x, 78, 196, 960, 1580, 104); x.fillStyle = "#0b1220"; rr(x, 60, 170, 960, 1580, 104); x.strokeStyle = "#5b78a6"; x.lineWidth = 6; x.beginPath(); x.roundRect(63, 173, 954, 1574, 101); x.stroke();
@@ -674,7 +674,7 @@ function dibujarEntregado(u) {
 }
 // la foto en un recuadro; z = 0 entera (Lucía, las cajas y Héctor atrás), 1 = acercada a la cara de Héctor (FOCO_H, en 08)
 let FOCO_H = [0.7, 0.4], FOCO_L = [0.3, 0.45];
-function foto(x, X, Y, W, H, z, R = 40) { const asp = W / H, h0 = Math.min(1080, 1080 / asp), w0 = h0 * asp, k = lerp(1, 0.6, z), w = w0 * k, h = h0 * k; let sx = lerp((1080 - w0) / 2, FOCO_H[0] * 1080 - w / 2, z), sy = lerp((1080 - h0) * 0.35, FOCO_H[1] * 1080 - h / 2, z); sx = cl(sx, 0, 1080 - w); sy = cl(sy, 0, 1080 - h); x.save(); x.beginPath(); x.roundRect(X, Y, W, H, R); x.clip(); x.drawImage(FOTO, sx, sy, w, h, X, Y, W, H); x.restore(); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(X, Y, W, H, R); x.stroke(); }
+function foto(x, X, Y, W, H, z, R = 40) { const asp = W / H, h0 = Math.min(FH, 1080 / asp), w0 = h0 * asp, k = lerp(1, 0.6, z), w = w0 * k, h = h0 * k; let sx = lerp((1080 - w0) / 2, FOCO_H[0] * 1080 - w / 2, z), sy = lerp((1080 - h0) * 0.35 + 80, FOCO_H[1] * FH - h / 2, z); sx = cl(sx, 0, 1080 - w); sy = cl(sy, 0, FH - h); x.save(); x.beginPath(); x.roundRect(X, Y, W, H, R); x.clip(); x.drawImage(FOTO, sx, sy, w, h, X, Y, W, H); x.restore(); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(X, Y, W, H, R); x.stroke(); }
 // Q3 · Rubén busca (paso 0, n letras) → la ficha (1) → la entrega (2)
 const BUSCA = "Súper Héctor";
 function dibujarFicha(paso, n, u, p) {
@@ -727,10 +727,10 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 // =====================================================================================================
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
 const nico = mkP({ ...ELENCO.empleado, camisa: MARCA.g, mangas: "cortas", cuello: null, cuelloBotones: false, pantalon: MARCA.navy2, mejillasBajas: true, nucaSuave: true });
-const ruso = mkP({ ...ELENCO.ruso, mejillasBajas: true });
+const ruso = mkP({ ...ELENCO.ruso, mejillasBajas: true, chalecoHombro: true });
 const ruben = mkP(ELENCO.ruben);
 const hector = mkP({ ...ELENCO.hector, cuello: null, lentesCerca: 1.05, campera: { color: 0xefeee5, cuello: 0xd9d7c9, cierre: 0xb4b2a3, abierta: true } });
-const lucia = mkP({ ...ELENCO.jimena, nombre: "Lucía", peinado: "rodete", rodeteAtras: 0.42, pelo: 0x5a3a26, cejasColor: 0x4a3222, camisa: MARCA.navy3, mangas: "cortas", cuello: null, cuelloBotones: false, delantal: null, chaleco: { color: MARCA.cr, botones: MARCA.navy3 }, pantalon: MARCA.navy2, mejillasBajas: true, delineadoCorto: true });
+const lucia = mkP({ ...ELENCO.jimena, nombre: "Lucía", peinado: "rodete", rodeteAtras: 0.42, pelo: 0x5a3a26, cejasColor: 0x4a3222, camisa: MARCA.navy3, mangas: "cortas", cuello: null, cuelloBotones: false, delantal: null, chaleco: { color: MARCA.cr, botones: MARCA.navy3 }, pantalon: MARCA.navy2, mejillasBajas: true, delineadoCorto: true, chalecoHombro: true });
 const TODOS = [ruben, nico, ruso, hector, lucia];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // las dos franjas reflectivas crema del chaleco del Ruso (aros que siguen el torso, abiertos adelante)
@@ -926,7 +926,7 @@ const PLANOS = [
   ["P4", T.p4, fijo(T.p4, CAM_4, T.p4b, 0.03)],
   ["P4b", T.p4b, "cen"],
   ["P4c", T.p4c, fijo(T.p4c, CAM_4, T.p5, 0.03)],
-  ["P5", T.p5, [[T.p5, ...CAM_RU], [T.u12 + 0.55, ...push(CAM_RU, 0.05)], [T.cae + 0.06, ...CAM_K], [T.p6, ...push(CAM_K, 0.05)]]],
+  ["P5", T.p5, [[T.p5, ...CAM_RU], [T.u12 + 0.84, ...push(CAM_RU, 0.05)], [T.cae + 0.1, ...CAM_K], [T.p6, ...push(CAM_K, 0.05)]]],
   ["P6", T.p6, fijo(T.p6, CAM_0, T.p6r, 0.04)],
   ["P6r", T.p6r, fijo(T.p6r, CAM_6R, P1, 0.05)],
   // ---- parte 2 ----
@@ -994,7 +994,7 @@ function enDeposito(t, pa) {
     else { mate.visible = true; mate.position.set(pa === "Q3" || pa === "Q3r" ? -0.46 : -0.24, PAL.y + 0.02, pa === "Q3" || pa === "Q3r" ? -1.5 : -1.78); mate.rotation.set(0, 0.6, 0); }
   }
   if (pr && pr.papel) {   // el remito de frente, agarrado de los dos costados de abajo
-    HOJA_R.visible = true; HOJA_R.scale.setScalar(1); HOJA_R.position.lerpVectors(V3(0.02, 1.02, -2.14), REM_P, pr.papel); HOJA_R.rotation.set(-0.12, 0, 0.03); HOJA_R.updateMatrixWorld(true);
+    HOJA_R.visible = true; HOJA_R.scale.setScalar(1); HOJA_R.position.lerpVectors(V3(0.02, 1.02, -2.14), REM_P, pr.papel); HOJA_R.rotation.set(-0.12, 0, 0.03); if (LIMPIO && pa === "P1") { HOJA_R.scale.setScalar(1.5); HOJA_R.position.set(0.0, 1.13, -1.75); CEL_M.visible = mate.visible = false; }   /* portada: el garabato grande */ HOJA_R.updateMatrixWorld(true);
     pr.manoI = aCuerpo(ruben, HOJA_R.localToWorld(V3(0.145, -0.085, -0.03))); pr.manoD = aCuerpo(ruben, HOJA_R.localToWorld(V3(-0.145, -0.085, -0.03))); pr.codoI = [1, -0.6, -0.1]; pr.codoD = [-1, -0.6, -0.1]; ruben.poner(pr);
   } else if (pa === "P1") { acostado(HOJA_R, 0.02, PAL.y + 0.02, -1.95, 0.05); }
   if (pa === "P3" || pa === "P3n" || pa === "Q5") { const u = pa === "P3" ? eio(sg(t, T.p3 - 0.1, T.p3 + 0.35)) : 1; acostado(HOJA_V, lerp(-0.42, -0.06, u), PAL.y + 0.022, lerp(-1.95, -1.88, u), lerp(0.5, 0.06, u)); if (pa === "P3n") acostado(HOJA_R, -0.02, PAL.y + 0.02, -1.62, 0.02); }
@@ -1056,7 +1056,7 @@ let fotoLista = false;
 function sacarFoto() {   // un cuadro de la propia escena, justo en el flash: Lucía adelante, las cajas, y Héctor atrás mirando a cámara
   fotoLista = true; limpiar(); CELU.visible = FLASH.visible = VISOR.visible = COSTURA.visible = false; for (const k in GL) GL[k].visible = false; for (const k in ROT_) ROT_[k].visible = false;
   ponerCam(CAM_F, 0, true); camera.updateMatrixWorld(true); enVereda(T.flash, "Q2f"); verLugar("cal"); camera.layers.set(0); pasada3D(camera); camera.layers.enableAll();
-  const Y0 = 330; FOTO.getContext("2d").drawImage(renderer.domElement, 0, Y0, 1080, 1080, 0, 0, 1080, 1080); const [hx, hy] = enPantalla(hector.cabeza.localToWorld(V3(0, 0.27, 0))); FOCO_H = [hx / 1080, (hy - Y0) / 1080]; CLAVES.clear();
+  const Y0 = 250; FOTO.getContext("2d").drawImage(renderer.domElement, 0, Y0, 1080, FH, 0, 0, 1080, FH); const [hx, hy] = enPantalla(hector.cabeza.localToWorld(V3(0, 0.27, 0))); FOCO_H = [hx / 1080, (hy - Y0) / FH]; CLAVES.clear();
 }
 function renderAt(tIn) {
   if (!fotoLista) sacarFoto();
@@ -1110,7 +1110,7 @@ function globos(t, pa) {
   if (pa === "P3") { habla("n7", nico, T.n7, { hasta: T.r8 - 0.04, minY: 420 }); habla("r8", ruben, T.r8, { minY: 420 }); }
   if (pa === "P3n") habla("n9", nico, T.n9);
   if (pa === "P4") { habla("u10", ruso, T.u10, { hasta: T.r8p - 0.04, minY: 420 }); habla("r8", ruben, T.r8p, { minY: 420 }); }
-  if (pa === "P5") { habla("r11", ruben, T.r11, { hasta: T.u12 - 0.1 }); if (t < T.u12 + LEN.u12 + 0.02) habla("u12", ruso, T.u12, { minY: 300 }); }
+  if (pa === "P5") { habla("r11", ruben, T.r11, { hasta: T.u12 - 0.1 }); if (t < T.u12 + 0.95) habla("u12", ruso, T.u12, { minY: 300 }); }
   if (pa === "P6") { if (t >= T.h13 - 0.04) ponerGlobo(GL.h13, 540, 400, ent(T.h13 - 0.04), null, 2); }
   if (pa === "P6" ) rot("plata", T.rot, 1560);
   if (pa === "P6r") { habla("r14", ruben, T.r14, { minY: 300 }); rot("plata", T.rot, 1195); rot("plata2", T.rot2, 1470); }
@@ -1119,7 +1119,7 @@ function globos(t, pa) {
   if (pa === "Q2f" || pa === "Q2c") { if (t < T.flash) suelta("u17", T.u17, 400); }
   if (pa === "Q3") tel("h1", T.h1b, 99, 1440);
   if (pa === "Q3r") { habla("r6", ruben, T.r6b, { hasta: T.n18 - 0.05 }); habla("n18", nico, T.n18, { dual: true }); }
-  if (pa === "Q3f") suelta("r19", T.r19, 388);
+  if (pa === "Q3f") suelta("r19", T.q3f + 0.04, 388);
   if (pa === "Q3h") habla("h20", hector, T.h20, { minY: 210, sobre: 20 });
   if (pa === "Q5") { habla("n7", nico, T.n7b, { hasta: T.r8b - 0.04, minY: 300 }); habla("r8", ruben, T.r8b, { minY: 300 }); }
   if (pa === "Q5r") habla("r21", ruben, T.r21);
