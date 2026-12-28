@@ -46,7 +46,7 @@ function renderAt(tIn) {
   CAJITA.visible = true; CAJITA.rotation.set(0, 0, 0); CINTO_P.visible = pa === "P3" || pa === "Q4" || (pa === "P3g" && t < T.alza - 0.04); CINTO_S.visible = L === "cab" && !CINTO_P.visible && !mano0 || pa === "Q5x";
   if (pa === "P3" || pa === "Q4" || (pa === "P3g" && t < T.alza)) { CAJITA.position.set(BX + PUESTO.x, PUESTO.y, PUESTO.z); CAJITA.rotation.y = PUESTO.giro; }
   else if (pa === "P3g") { CAJITA.position.copy(cajaGpos(t)); CAJITA.rotation.y = lerp(PUESTO.giro, Math.PI / 2, eio(sg(t, T.alza, T.alza + 0.3))); }
-  else if (pa === "P1" || pa === "P1i" || pa === "P1n" || pa === "P2a") { CAJITA.position.set(MX, CJ.piso + 0.008, Z_CAJA); CAJITA.rotation.y = pa === "P1i" || pa === "P2a" ? 0.1 : 0.06; }
+  else if (pa === "P1" || pa === "P1i" || pa === "P1n" || pa === "P2a") { CAJITA.position.set(MX - 0.15, CJ.piso + 0.008, Z_CAJA); CAJITA.rotation.y = pa === "P1i" || pa === "P2a" ? 0.1 : 0.06; }
   else if (pa === "P2i" || pa === "P2j") { const c = cajaSuelta(t, pa); CAJITA.position.set(c.x, c.y, c.z); CAJITA.rotation.set(0, c.g, c.r); }
   else if (pa === "Q3") { CAJITA.position.set(MX + 0.98, 0, -0.1); CAJITA.rotation.y = -0.3; }
   else if (pa === "Q3p") { CAJITA.position.set(PISO_W.x, 0, PISO_W.z); CAJITA.rotation.y = 0.12; }
@@ -57,7 +57,7 @@ function renderAt(tIn) {
   ZORRA.visible = PILA.visible = pa === "Q4"; if (pa === "Q4") { ZORRA.position.set(BX - 3.15, -0.95, -1.35); ZORRA.rotation.set(0, Math.PI / 2 + 0.1, 0); PILA.position.set(BX - 2.85, -0.95, -2.35); PILA.rotation.y = Math.PI / 2 - 0.12; }
   // ---- personajes ----
   for (const p of TODOS) { p.raiz.visible = false; p.cabeza.visible = true; for (const b of p.brazos) b.mano.visible = b.bola.visible = b.sup1.visible = b.codo.visible = b.ante.visible = true; }
-  for (const G of [PALMAS, TOQUE, AGARRE]) for (const k in G) G[k].visible = false; for (const p of PUNOS) p.visible = false; for (const c of [CEL_G, CEL_R, CEL_P]) c.visible = false; CINTO_U.visible = L === "cab" && pa !== "P3g";
+  for (const G of [PALMAS, TOQUE, AGARRE]) for (const k in G) G[k].visible = false; for (const p of PUNOS) p.visible = false; for (const c of [CEL_G, CEL_R, CEL_P]) c.visible = false; PULGAR.visible = false; CINTO_U.visible = L === "cab" && pa !== "P3g";
   const PR = {}; const ponerP = (k, per, pr) => { if (pr) { per.raiz.visible = true; per.poner(pr); PR[k] = pr; } };
   if (!cel) { ponerP("r", ruben, poseRuben(t, pa)); ponerP("u", ruso, poseRuso(t, pa)); ponerP("n", nico, poseNico(t, pa)); ponerP("g", graciela, poseGraciela(t, pa)); }
   if (ruben.raiz.visible) { const n = deNuca(ruben); for (const b of ruben.bigote) b.visible = !n; }
@@ -96,7 +96,7 @@ function manos(t, pa, PR) {
     const c = graciela.cuerpo.localToWorld(V3(0.03, 0.235, 0.37)); CAJITA.position.copy(c); graciela.cuerpo.getWorldQuaternion(CAJITA.quaternion);
   }
   if (pa === "Q1" || pa === "Q2g") enMano(CEL_G, graciela, 1, 1.35, 0.3);
-  if (pa === "Q1b") { const u = eio(sg(t, T.r13 - 0.3, T.r13 + 0.02)), p = mp(ruben, 1); CEL_P.visible = true; CEL_P.scale.setScalar(lerp(1.7, 2.35, u)); CEL_P.position.copy(p).add(V3(lerp(0, -0.02, u), lerp(0.12, 0.24, u), 0.05)); const c = ruben.cabeza.getWorldPosition(V3(0, 0, 0)).add(V3(0, 0.27, 0)); CEL_P.lookAt(c.lerp(camera.position, lerp(0.45, 1, u))); }
+  if (pa === "Q1b") { const u = eio(sg(t, T.r13 - 0.3, T.r13 + 0.02)), p = mp(ruben, 1); CEL_P.visible = true; CEL_P.scale.setScalar(lerp(1.7, 2.35, u)); CEL_P.position.copy(p).add(V3(lerp(0, -0.02, u), lerp(0.12, 0.24, u), 0.05)); const c = ruben.cabeza.getWorldPosition(V3(0, 0, 0)).add(V3(0, 0.27, 0)); CEL_P.lookAt(c.lerp(camera.position, lerp(0.45, 1, u))); CEL_P.updateMatrixWorld(true); PULGAR.visible = true; PULGAR.position.copy(CEL_P.localToWorld(V3(0.043, -0.066, 0.016))); PULGAR.quaternion.copy(CEL_P.quaternion); PULGAR.rotateZ(0.75); }
   // el Ruso: el volante, y la puerta del camión
   if (["P2c", "P2m", "Q5x"].includes(pa)) [-1, 1].forEach((sx, i) => { const b = ruso.brazos[sx > 0 ? 0 : 1], P = PUNOS[i], an = sx * 0.92; b.mano.visible = false; P.visible = true; P.scale.setScalar(1.15); const c = VOLANTE.localToWorld(V3(0.21 * Math.sin(an), 0.21 * Math.cos(an), 0)), rad = V3(Math.sin(an), Math.cos(an), 0).transformDirection(VOLANTE.matrixWorld), nz = V3(0, 0, 1).transformDirection(VOLANTE.matrixWorld), tg = new THREE.Vector3().crossVectors(rad, nz); P.position.copy(c); P.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tg, rad, nz)); });
   if (pa === "P1" || pa === "Q3") ponerMano(PALMAS.uI, ruso, 0, 1.15, V3(0.1, 0.98, 0.1), V3(0.3, 0, 1));

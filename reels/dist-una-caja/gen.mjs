@@ -36,7 +36,7 @@ const corteVoz = (k, cual = "largo", n, d) => {
 const CORTE = Object.fromEntries(["g9", "g14"].map((k) => [k, corteVoz(k)]));
 // ---- parte 1 ----
 // P1 · el camión, la cajita: "¿Y la carga?" / "Ahí." · P1i desde adentro: "¿Sola?" · P1n "Se la prometí a Graciela." / "A Graciela no se le dice que no."
-T.p1 = 0; T.r1 = 0.04; T.u2 = r2(fin("r1") + 0.14); T.p1i = r2(fin("u2") + 0.5); T.sube = 1.45;
+T.p1 = 0; T.r1 = 0.04; T.u2 = r2(fin("r1") + 0.14); T.p1i = r2(fin("u2") + 0.42); T.sube = 1.45;
 T.r3 = r2(T.p1i + 0.42); T.p1n = r2(fin("r3") + 0.12); T.n4 = r2(T.p1n + 0.08); T.r5 = r2(fin("n4") + 0.4);
 // P2 · las puertas · la cajita rueda (TOC) · "Perdón." · otra curva · el espejo
 T.p2a = r2(fin("r5") + 0.06); T.chapa = r2(T.p2a + 0.42); T.p2i = r2(T.p2a + 0.68); T.toc1 = r2(T.p2i + 0.66); T.p2c = r2(T.p2i + 1.12); T.u6 = r2(T.p2c + 0.3);
@@ -50,16 +50,15 @@ const P2 = r2(P1 + Math.max(2.3, LEN.nar + 0.06));
 // ---- parte 2 ----
 // Q1 · lunes, 18:00: "Una de aceitunas." · Q1c la tienda: "Te faltan $ 10.000" · Q1b "A Graciela no se le dice que no." / "Se le dice cuánto falta."
 T.q1 = P2; T.g12 = r2(P2 + 0.14); T.q1c = r2(P2 + 1.22); T.d2 = r2(T.q1c + 0.5); T.d3 = r2(T.q1c + 0.92); T.d4 = r2(T.q1c + 1.36);
-T.q1b = r2(T.q1c + 3.3); T.n10b = r2(T.q1b + 0.06); T.r13 = r2(fin("n10b") + 0.3);
+T.q1b = r2(T.q1c + 3.14); T.n10b = r2(T.q1b + 0.06); T.r13 = r2(fin("n10b") + 0.28);
 // Q2 · lo que lleva siempre · "¡La harina! Me olvidaba." · la barra se llena: "Sale el miércoles ✓"
-T.q2 = r2(fin("r13") + 0.1); T.toca = r2(T.q2 + 1.72); T.q2g = r2(T.q2 + 0.98); T.g14 = r2(T.q2g + 0.08);
-T.q2g = r2(T.toca + 0.2); T.g14 = r2(T.q2g + 0.04); T.q2d = r2(T.g14 + 1.12); T.lleno = r2(T.q2d + 0.5); T.sale = r2(T.lleno + 0.22);
+T.q2 = r2(fin("r13") + 0.1); T.toca = r2(T.q2 + 1.66); T.q2g = r2(T.toca + 0.2); T.g14 = r2(T.q2g + 0.04); T.q2d = r2(T.g14 + 1.52); T.lleno = r2(T.q2d + 0.44); T.sale = r2(T.lleno + 0.22);
 // Q3 · miércoles, 8:00: el cuadro 0, lleno: "¿Y la carga?" / "Ahí." · las puertas · la cajita en el piso
 T.q3 = r2(T.sale + 0.95); T.r1b = r2(T.q3 + 0.06); T.u2b = r2(fin("r1b") + 0.14); T.cierra = r2(fin("u2b") + 0.06); T.chapa2 = r2(T.cierra + 0.52); T.q3p = r2(T.chapa2 + 0.24);
 // el panel
 T.q4p = r2(T.q3p + 0.92); T.cero = r2(T.q4p + 0.3);
 // Q4 · la ventanilla: "¿Viene adelante?" / "Atrás no hay lugar." · Q5 el asiento vacío: "Ruso, ¿me llevás?" · la pausa · "Te faltan diez mil." · arranca
-T.q4 = r2(T.q4p + 1.4); T.g7b = r2(T.q4 + 0.55); T.u15 = r2(fin("g7b") + 0.16); T.q5 = r2(fin("u15") + 0.26);
+T.q4 = r2(T.q4p + 1.34); T.g7b = r2(T.q4 + 0.5); T.u15 = r2(fin("g7b") + 0.16); T.q5 = r2(fin("u15") + 0.26);
 T.n16 = r2(T.q5 + 0.34); T.mira = r2(fin("n16") + 0.04); T.q5u = r2(T.mira + 0.5); T.u17 = r2(T.q5u + 0.2); T.q5x = r2(fin("u17") + 0.16);
 // C · Rubén a cámara: "Comentá MÍNIMO y te mando cómo funciona."
 T.c = r2(T.q5x + 0.66); T.r18 = r2(T.c + 0.0);
@@ -265,7 +264,7 @@ const calle = (a, b, techo = -46) => s("sfx/calle-tramo.wav", a, 0, { loop: true
 const musica = (a, b, desde, techo = -40, fi = 0.1, fin = 0.03, o = {}) => s("bgm/pizzicato-lleno.wav", a, 0, { loop: true, desde, dur: r2(b - a), fi, fin, techo, ...o });
 const aire = (a, b, techo = -54) => s("sfx/calle-tramo.wav", a, 0, { loop: true, desde: 6.0, dur: r2(b - a), fi: 0.1, fin: 0.1, techo, lp: 1300, sinHueco: true });
 const corte = (t, techo = -48) => whoosh(t - 0.04, techo);
-const toc = (t, techo = -33) => { s("sfx/madera-golpe.wav", t, 0, { techo, pico: -8 }); };
+const toc = (t, techo = -33) => { s("sfx/madera-golpe.wav", t, 0, { techo, pico: -8, extra: 1.5 }); };
 const roce = (t, d = 0.4, techo = -42) => s("sfx/k-cloth_1.wav", t - 0.04, 6, { techo, dur: d, fin: 0.12, lp: 3000 });
 const motor = (a, b, techo = -45) => s("sfx/k-motor-bajo.wav", a, 0, { loop: true, dur: r2(b - a), fi: 0.06, fin: 0.1, techo, lp: 1400 });
 const hebi = (t, techo = -36) => { s("sfx/k-metal-click.wav", t, 0, { techo, desde: 0.09, dur: 0.16, fin: 0.06, pico: -10 }); s("sfx/k-tick-1.wav", t + 0.03, 0, { techo: techo - 2, pico: -12 }); };
@@ -292,7 +291,7 @@ corte(T.q1b); voz("n10", T.n10b, 0.5); voz("r13", T.r13, 0.5);
 corte(T.q2); for (const k of [0, 1, 2]) pop(T.q2 + 0.08 + k * 0.12, -43); toque(T.toca, -35); corte(T.q2g, -50); voz("g14", T.g14, 0.5); corte(T.q2d, -50); for (let i = 0; i < 5; i++) pop(T.q2d + 0.02 + i * 0.1, -42); ding(T.sale, -35, 2);
 corte(T.q3); calle(T.q3, T.q4p, -50); voz("r1", T.r1b, 0.5); voz("u2", T.u2b, 0.5); chapa(T.chapa2 - 0.02); corte(T.q3p, -50); toc(T.q3p + 0.1, -40);
 corte(T.q4p); pop(T.q4p + 0.08, -42); ding(T.cero, -35);
-corte(T.q4); calle(T.q4, T.q5u, -51); s("sfx/bsb-rueditas.wav", T.q4, 0, { techo: -41, dur: 0.55, fin: 0.2 }); voz("g7", T.g7b, 0.5); voz("u15", T.u15, 0.5); corte(T.q5, -50); voz("n16", T.n16, 0.5);
+corte(T.q4); calle(T.q4, T.mira, -51); s("sfx/bsb-rueditas.wav", T.q4, 0, { techo: -41, dur: 0.55, fin: 0.2 }); voz("g7", T.g7b, 0.5); voz("u15", T.u15, 0.5); corte(T.q5, -50); voz("n16", T.n16, 0.5);
 aire(T.mira, T.q5x, -60); voz("u17", T.u17, 0.5);
 motor(T.q5x - 0.02, T.c + 0.1, -36); s("sfx/k-neumatico-abre.wav", T.q5x, 0, { techo: -38, lp: 3400, dur: 0.5, fin: 0.2 });
 // C · Rubén a cámara

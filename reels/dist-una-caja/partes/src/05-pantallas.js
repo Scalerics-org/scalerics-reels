@@ -33,14 +33,14 @@ function barraCamion(x, X, Y, W, n) {
 }
 const NOMB = "Distribuidora Rubén", ROTG = "Rotisería Graciela";
 const pie = (x) => { x.fillStyle = "#b4b2a3"; rr(x, 400, 1706, 280, 12, 6); };
-const faltan = (x, Y, H, s = 1) => { x.save(); x.translate(540, Y + H / 2); x.scale(s, s); x.fillStyle = "#0b1220"; rr(x, -412, -H / 2, 824, H, 50); x.strokeStyle = AMBAR; x.lineWidth = 12; x.beginPath(); x.roundRect(-412, -H / 2, 824, H, 50); x.stroke(); txt(x, "Te faltan", 0, -H / 2 + 88, 900, 116, "#efeee5", "center"); txt(x, "$ 10.000", 0, 28, 900, 166, AMBAR, "center"); txt(x, "para que salga con el camión", 0, H / 2 - 62, 700, 50, "#efeee5", "center"); x.restore(); };
+const faltan = (x, Y, H, s = 1) => { x.save(); x.translate(540, Y + H / 2); x.scale(s, s); x.fillStyle = "#0b1220"; rr(x, -412, -H / 2, 824, H, 50); x.strokeStyle = AMBAR; x.lineWidth = 12; x.beginPath(); x.roundRect(-412, -H / 2, 824, H, 50); x.stroke(); txt(x, "Te faltan", 0, -H / 2 + 88, 900, 116, "#efeee5", "center"); txt(x, "$ 10.000", 0, 28, 900, 152, AMBAR, "center"); txt(x, "para que salga con el camión", 0, H / 2 - 62, 700, 50, "#efeee5", "center"); x.restore(); };
 // Q1c · la tienda: los datos entran de a uno (n = 1..4); v = el recuadro ámbar
 function dibTienda(n, v) {
   const k = `t|${n}|${Math.round(v * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, NOMB, "Tu lista · " + ROTG, 236);
-  carta(x, 462, 160); txt(x, "Aceitunas", 166, 518, 900, 76); txt(x, "1 caja", 168, 586, 700, 50, GRISO); txt(x, "$ 2.000", 916, 544, 900, 84, "#0b1220", "right");
+  carta(x, 462, 160); txt(x, "Aceitunas", 166, 518, 900, 70); txt(x, "1 caja", 168, 586, 700, 50, GRISO); txt(x, "$ 2.000", 916, 544, 900, 74, "#0b1220", "right");
   if (n > 1) { txt(x, "Tu reparto:", 142, 684, 700, 48, GRISO); txt(x, "miércoles", 940, 684, 900, 66, "#0b1220", "right"); }
   if (n > 2) { txt(x, "Mínimo de tu zona:", 142, 774, 700, 48, GRISO); txt(x, "$ 12.000", 940, 774, 900, 64, "#0b1220", "right"); }
-  barraCamion(x, 130, 838, 820, n > 2 ? 2 : 2 * cl(n - 0.5)); if (v > 0) faltan(x, 1128, 430, 0.8 + 0.2 * bk(v));
+  barraCamion(x, 130, 838, 820, n > 2 ? 2 : 2 * cl(n - 0.5)); if (v > 0) faltan(x, 1128, 430, 0.8 + 0.2 * bk(v)); else { carta(x, 1128, 430, "#b4b2a3"); txt(x, "Tu pedido", 540, 1240, 800, 84, GRISO, "center"); txt(x, "$ 2.000", 540, 1410, 900, 150, "#0b1220", "center"); }
   x.strokeStyle = "#5b78a6"; x.lineWidth = 6; x.beginPath(); x.roundRect(128, 1586, 824, 100, 50); x.stroke(); txt(x, "Retiro yo en el depósito", 540, 1638, 800, 50, "#1f3254", "center"); celT.needsUpdate = true;
 }
 // Q2c · lo que lleva siempre y hoy no pidió
@@ -54,8 +54,8 @@ function dibSiempre(n, sel, p) {
 // Q2d · la barra se llena y "Sale el miércoles ✓"
 function dibSale(n, u, v) {
   n = Math.round(n * 6) / 6; const k = `d|${n}|${Math.round(u * 12)}|${Math.round(v * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, NOMB, "Tu lista · " + ROTG, 236);
-  barraCamion(x, 130, 500, 820, n); if (u > 0) { const s = 0.7 + 0.3 * bk(u); x.save(); x.translate(540, 900); x.scale(s, s); txt(x, "$ 12.000", -62, 0, 900, 138, "#0b1220", "center"); tick(x, 322, 0, 56); x.restore(); }
-  txt(x, "11 cajas", 540, 1030, 800, 66, GRISO, "center");
+  barraCamion(x, 130, 500, 820, n); { const s = u > 0 ? 0.88 + 0.12 * bk(u) : 0.88; x.save(); x.translate(540, 900); x.scale(s, s); txt(x, "$ " + Math.round(n) + ".000", -62, 0, 900, 138, "#0b1220", "center"); if (u > 0) tick(x, 322, 0, 56); x.restore(); }
+  txt(x, "11 cajas", 540, 1030, 800, 66, GRISO, "center"); if (v <= 0) { carta(x, 1130, 460, "#b4b2a3"); txt(x, "Mínimo de tu zona", 540, 1270, 800, 70, GRISO, "center"); txt(x, "$ 12.000", 540, 1430, 900, 140, "#0b1220", "center"); }
   if (v > 0) { const s = 0.75 + 0.25 * bk(v); x.save(); x.translate(540, 1360); x.scale(s, s); x.fillStyle = "#5ce611"; rr(x, -412, -230, 824, 460, 60); x.strokeStyle = "#0b1220"; x.lineWidth = 12; x.beginPath(); x.roundRect(-412, -230, 824, 460, 60); x.stroke(); txt(x, "Sale el", 0, -112, 900, 140, "#0b1220", "center"); txt(x, "miércoles", -58, 74, 900, 124, "#0b1220", "center"); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(330, 72, 48, 0, 7); x.fill(); tilde(x, 332, 76, 48, "#5ce611", 14); x.restore(); }
   pie(x); celT.needsUpdate = true;
 }

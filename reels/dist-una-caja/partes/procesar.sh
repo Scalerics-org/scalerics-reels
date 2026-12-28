@@ -30,7 +30,7 @@ v 10-nico-b     n10 1.04  0.85:1.05:0.05      # "A Graciela no se le dice que no
 v 11-narrador-a narrador 1.07                 # el cartel
 v 12-graciela-a g12 1.0   0.98:1.22:0.06      # "Una de aceitunas."
 v 13-ruben-d    r13 1.0                       # "Se le dice cuánto falta."
-v 14-graciela-a g14 1.05  0.99:1.34:0.14      # "¡La harina! Me olvidaba."
+v 14-graciela-a g14 1.05  0.99:1.34:0.07      # "¡La harina! Me olvidaba."
 v 15-ruso-a     u15 1.0                       # "Atrás no hay lugar."
 v 16-nico-b     n16 1.0                       # "Ruso, ¿me llevás?"
 v 17-ruso-a     u17 1.0                       # "Te faltan diez mil."
