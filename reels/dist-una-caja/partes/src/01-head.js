@@ -1,10 +1,10 @@
-// Capa 3D de dist-licencia (Three.js r170 local). Se edita en partes/src/0*.js y se arma con ./mk.sh (nunca tocar assets/tres.js).
-// renderAt(t) es una función pura del tiempo.
-// 01 utilidades y luces · 02 la calle (cuatro locales con persiana), la hoja doblada, el camión, la zorra, el muelle · 03 la cabina y la
-// oficina · 04 tarjetas · 05 pantallas (celular, hoja de ruta, panel) · 06 personajes y poses · 07 burbujas, cámaras y PLANOS · 08 render
+// Capa 3D de dist-una-caja (Three.js r170 local). Se edita en partes/src/0*.js y se arma con ./mk.sh (nunca tocar assets/tres.js).
+// renderAt(t) es una función pura del tiempo. Base: reels/dist-licencia; el interior del camión, de dist-quien-firmo; la partida y Graciela, de dist-la-nuestra.
+// 01 utilidades y luces · 02 la calle de Graciela (x = 100), LA CAJITA, cajas, zorra, el camión, la playa de carga (x = 180) · 03 la cabina (x = 140), el
+// cinturón de la caja y la oficina (x = 220) · 04 tarjetas · 05 pantallas · 06 personajes y poses · 07 burbujas, cámaras y PLANOS · 08 render
 import * as THREE from "./vendor/three/three.module.js";
 import { RoundedBoxGeometry } from "./vendor/three/RoundedBoxGeometry.js";
-import { crearPersonaje, ELENCO, DEFECTO, PIEL, PELO, MARCA, CARA, BRAZOS, pegarACamara, crearReloj, crearMate, crearFideos } from "./personajes.js";
+import { crearPersonaje, ELENCO, DEFECTO, PIEL, PELO, MARCA, CARA, BRAZOS, pegarACamara } from "./personajes.js";
 import { T, DUR, P1, P2, ENV, LEN, CORTE, LIMPIO, VER as VERM } from "./tiempos3d.js";
 await Promise.all([...["500", "600", "700", "800", "900"].map((w) => document.fonts.load(w + ' 60px "Lexend"')), document.fonts.load('700 60px "Caveat"')]);
 
@@ -118,7 +118,7 @@ const ang = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const cheat = (x, z, wx, wz, cp, k = 0.45) => { const a = giroA(x, z, wx, wz), b = giroA(x, z, cp[0], cp[2]); return a + ang(b - a) * k; };
 const W3 = (p, y = 1.55) => V3(p.x, y, p.z);
 
-// ---------- luces del taller: la tarde entra por el portón ----------
+// ---------- luces: un solo juego que se muda al lugar que se dibuja (luces(), en 08) ----------
 const sol = new THREE.DirectionalLight(0xfff3e0, 1.55);
 sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -0.0006; sol.shadow.radius = 4;
 Object.assign(sol.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 0.5, far: 40 });

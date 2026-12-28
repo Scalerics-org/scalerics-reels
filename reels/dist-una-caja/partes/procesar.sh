@@ -45,7 +45,7 @@ done
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/tmp/pal-18-ruben-a.json","assets/voice/palabras-r18.json",1.03,[[0.95,1.09,0.06]]);
-esc("partes/tmp/pal-11-narrador-a.json","assets/voice/palabras-nar.json",1.07);
+esc("partes/rec/pal-18-ruben-a.json","assets/voice/palabras-r18.json",1.03,[[0.95,1.09,0.06]]);
+esc("partes/rec/pal-11-narrador-a.json","assets/voice/palabras-nar.json",1.07);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

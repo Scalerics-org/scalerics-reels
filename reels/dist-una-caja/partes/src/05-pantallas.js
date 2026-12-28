@@ -1,5 +1,5 @@
 // =====================================================================================================
-// PANTALLAS: un plano pegado a la cámara (el celular de Héctor, la hoja de ruta, el panel); se redibuja por estado (clave)
+// PANTALLAS: un plano opaco pegado a la cámara (la tienda en el celular de Graciela, el panel en la tablet); se redibuja por estado (clave)
 // =====================================================================================================
 const CLAVES = new Map();
 const yaDib = (tex, k) => { if (CLAVES.get(tex) === k) return true; CLAVES.set(tex, k); return false; };
@@ -11,59 +11,70 @@ function pulsoV(x, cx, cy, u, k = 1) {
 const pu = (v) => (v <= 0 || v >= 1 ? -1 : Math.round(v * 14) / 14);
 const txt = (x, s, X, Y, w, px, color = "#0b1220", al = "left") => { x.fillStyle = color; x.textAlign = al; x.textBaseline = "middle"; x.font = F(w, px); x.fillText(s, X, Y); x.textAlign = "left"; };
 const celT = lienzo(1080, 1920, () => {});
-const CELU = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: celT, transparent: true, depthTest: false, toneMapped: false })); CELU.renderOrder = 30; CELU.layers.set(1); camera.add(CELU);
+const CELU = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: celT, depthTest: false, toneMapped: false })); CELU.renderOrder = 30; CELU.layers.set(1); camera.add(CELU);
 function ponerCelu(on, s = 1, dy = 0) { CELU.visible = on; if (!on) return; const k = halfK(); CELU.position.set(0, -dy * k, -1); CELU.scale.set(1080 * k * s, 1920 * k * s, 1); }
 // el marco: x 60-1020, y 150-1770. La pantalla: 92-988 x 182-1738
 const PA = { x: 92, y: 182, w: 896, h: 1556 };
 function baseCel(x, a, b, alto = 250, fondo = "#efeee5") {
-  x.clearRect(0, 0, 1080, 1920); x.fillStyle = "rgba(5,10,20,0.4)"; rr(x, 80, 176, 960, 1620, 104); x.fillStyle = "#0b1220"; rr(x, 60, 150, 960, 1620, 104); x.strokeStyle = "#5b78a6"; x.lineWidth = 6; x.beginPath(); x.roundRect(63, 153, 954, 1614, 101); x.stroke();
+  x.fillStyle = "#2c4268"; x.fillRect(0, 0, 1080, 1920); x.fillStyle = "rgba(5,10,20,0.4)"; rr(x, 80, 176, 960, 1620, 104); x.fillStyle = "#0b1220"; rr(x, 60, 150, 960, 1620, 104); x.strokeStyle = "#5b78a6"; x.lineWidth = 6; x.beginPath(); x.roundRect(63, 153, 954, 1614, 101); x.stroke();
   x.fillStyle = fondo; rr(x, PA.x, PA.y, PA.w, PA.h, 76); x.save(); x.beginPath(); x.roundRect(PA.x, PA.y, PA.w, PA.h, 76); x.clip(); x.fillStyle = "#16243d"; x.fillRect(PA.x, PA.y, PA.w, alto); x.fillStyle = "#5ce611"; x.fillRect(PA.x, PA.y + alto, PA.w, 12); x.restore();
   ajustar(x, a, 900, 82, 800); x.fillStyle = "#efeee5"; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText(a, 140, PA.y + alto * 0.42); if (b) txt(x, b, 140, PA.y + alto * 0.78, 700, 54, "#5ce611");
 }
-const globoCh = (x, X, Y, W, H, lineas) => { x.fillStyle = "#ffffff"; rr(x, X, Y, W, H, 44); x.beginPath(); x.moveTo(X + 10, Y + 60); x.lineTo(X - 26, Y + 26); x.lineTo(X + 60, Y + 14); x.fill(); lineas.forEach(([s, w, px, dy]) => txt(x, s, X + 44, Y + dy, w, px)); };
-const botonCh = (x, Y, H, s, sel) => { x.fillStyle = sel ? "#5ce611" : "#ffffff"; rr(x, 134, Y, 812, H, 48); x.strokeStyle = sel ? "#0b1220" : "#8fa3c4"; x.lineWidth = 9; x.beginPath(); x.roundRect(134, Y, 812, H, 48); x.stroke(); txt(x, s, 184, Y + H / 2 + 4, 900, 76); if (sel) { x.fillStyle = "#0b1220"; x.beginPath(); x.arc(862, Y + H / 2, 52, 0, 7); x.fill(); tilde(x, 863, Y + H / 2 + 2, 52, "#5ce611", 14); } };
-const NOMB = "Distribuidora Rubén";
-function dibPregunta(sel, p) {
-  const k = `p|${sel}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, NOMB, "ahora");
-  globoCh(x, 146, 520, 780, 400, [["Hola, Héctor.", 700, 74, 100], ["¿Cerrás", 900, 118, 218], ["en enero?", 900, 118, 330]]);
-  botonCh(x, 1020, 200, "Sí, cierro", sel); botonCh(x, 1260, 200, "No, abro", false); pulsoV(x, 862, 1120, p, 1.6); celT.needsUpdate = true;
+const AMBAR = "#f2b04c", VOSC = "#2f7d10", GRISO = "#3b4759";
+const carta = (x, Y, H, borde = null) => { x.fillStyle = "#ffffff"; rr(x, 128, Y, 824, H, 38); if (borde) { x.strokeStyle = borde; x.lineWidth = 9; x.beginPath(); x.roundRect(128, Y, 824, H, 38); x.stroke(); } };
+// LA BARRA CON FORMA DE CAMIÓN: 12 lugares (cada uno, $ 1.000). n = cuántos llenos (con fracción: el que está cayendo). Ocupa W x W * 0.3
+function barraCamion(x, X, Y, W, n) {
+  const k = W / 820; x.save(); x.translate(X, Y); x.scale(k, k);
+  x.fillStyle = "#0b1220"; for (const c of [130, 250, 720]) { x.beginPath(); x.arc(c, 222, 34, 0, 7); x.fill(); } x.fillStyle = "#d9d7c9"; for (const c of [130, 250, 720]) { x.beginPath(); x.arc(c, 222, 14, 0, 7); x.fill(); }
+  x.fillStyle = "#1f3254"; x.beginPath(); x.roundRect(640, 62, 176, 150, [18, 46, 14, 8]); x.fill(); x.fillStyle = "#b9d3e6"; x.beginPath(); x.roundRect(706, 84, 86, 58, [8, 30, 6, 6]); x.fill(); x.fillStyle = "#1f3254"; x.fillRect(600, 180, 60, 30);
+  x.fillStyle = "#ffffff"; rr(x, 4, 4, 626, 204, 18); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(4, 4, 626, 204, 18); x.stroke();
+  for (let i = 0; i < 12; i++) { const c = Math.floor(i / 2), f = i % 2, bx = 18 + c * 100.5, by = 107 - f * 90, u = cl(n - i); if (u <= 0) { x.fillStyle = "#e4e1d3"; rr(x, bx, by, 94, 84, 10); continue; } const s = 0.5 + 0.5 * bk(u); x.save(); x.translate(bx + 47, by + 42); x.scale(s, s); x.fillStyle = "#5ce611"; rr(x, -47, -42, 94, 84, 10); x.strokeStyle = "#2f7d10"; x.lineWidth = 6; x.beginPath(); x.roundRect(-44, -39, 88, 78, 8); x.stroke(); x.fillStyle = "#2f7d10"; x.fillRect(-10, -42, 20, 26); x.restore(); }
+  x.restore();
 }
-function dibCalendario(n, p, ok) {   // n = cuántos días marcados (0-14), desde el lunes 4
-  const k = `c|${n}|${p}|${ok}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, "¿Qué días cerrás?", "Enero");
-  const cw = 118, x0 = 540 - cw * 3.5, y0 = 640; ["L", "M", "M", "J", "V", "S", "D"].forEach((d, i) => txt(x, d, x0 + (i + 0.5) * cw, 540, 800, 58, "#4a586e", "center"));
-  const Y = (f) => y0 + f * 122;
-  for (let f = 0; f < 2; f++) { const c = cl(n - f * 7, 0, 7); if (c > 0) { x.fillStyle = "#5ce611"; rr(x, x0 + 4, Y(f + 1) - 54, c * cw - 8, 108, 54); } }
-  for (let d = 1; d <= 31; d++) { const q = d + 3, i = q % 7, f = Math.floor(q / 7), m = d >= 4 && d < 4 + n; txt(x, String(d), x0 + (i + 0.5) * cw, Y(f), m ? 900 : 700, 66, m ? "#0b1220" : d < 4 ? "#9aa0a8" : "#1f3254", "center"); }
-  x.fillStyle = "#16243d"; rr(x, 134, 1310, 812, 330, 50); txt(x, "Cierro", 540, 1390, 700, 70, "#efeee5", "center"); txt(x, ok ? "Del 4 al 17" : "…", 540, 1526, 900, 132, "#5ce611", "center"); pulsoV(x, x0 + 6.5 * cw, Y(2), p, 1.6); celT.needsUpdate = true;
+const NOMB = "Distribuidora Rubén", ROTG = "Rotisería Graciela";
+const pie = (x) => { x.fillStyle = "#b4b2a3"; rr(x, 400, 1706, 280, 12, 6); };
+const faltan = (x, Y, H, s = 1) => { x.save(); x.translate(540, Y + H / 2); x.scale(s, s); x.fillStyle = "#0b1220"; rr(x, -412, -H / 2, 824, H, 50); x.strokeStyle = AMBAR; x.lineWidth = 12; x.beginPath(); x.roundRect(-412, -H / 2, 824, H, 50); x.stroke(); txt(x, "Te faltan", 0, -H / 2 + 88, 900, 116, "#efeee5", "center"); txt(x, "$ 10.000", 0, 28, 900, 166, AMBAR, "center"); txt(x, "para que salga con el camión", 0, H / 2 - 62, 700, 50, "#efeee5", "center"); x.restore(); };
+// Q1c · la tienda: los datos entran de a uno (n = 1..4); v = el recuadro ámbar
+function dibTienda(n, v) {
+  const k = `t|${n}|${Math.round(v * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, NOMB, "Tu lista · " + ROTG, 236);
+  carta(x, 462, 160); txt(x, "Aceitunas", 166, 518, 900, 76); txt(x, "1 caja", 168, 586, 700, 50, GRISO); txt(x, "$ 2.000", 916, 544, 900, 84, "#0b1220", "right");
+  if (n > 1) { txt(x, "Tu reparto:", 142, 684, 700, 48, GRISO); txt(x, "miércoles", 940, 684, 900, 66, "#0b1220", "right"); }
+  if (n > 2) { txt(x, "Mínimo de tu zona:", 142, 774, 700, 48, GRISO); txt(x, "$ 12.000", 940, 774, 900, 64, "#0b1220", "right"); }
+  barraCamion(x, 130, 838, 820, n > 2 ? 2 : 2 * cl(n - 0.5)); if (v > 0) faltan(x, 1128, 430, 0.8 + 0.2 * bk(v));
+  x.strokeStyle = "#5b78a6"; x.lineWidth = 6; x.beginPath(); x.roundRect(128, 1586, 824, 100, 50); x.stroke(); txt(x, "Retiro yo en el depósito", 540, 1638, 800, 50, "#1f3254", "center"); celT.needsUpdate = true;
 }
-function dibPedido(sel, p) {
-  const k = `d|${sel}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, NOMB, "ahora");
-  globoCh(x, 146, 520, 780, 400, [["¿Y tu pedido", 900, 104, 146], ["de los martes?", 900, 90, 278]]);
-  botonCh(x, 1020, 200, "Antes de cerrar", false); botonCh(x, 1260, 200, "Para la vuelta", sel); pulsoV(x, 862, 1360, p, 1.6); celT.needsUpdate = true;
+// Q2c · lo que lleva siempre y hoy no pidió
+function dibSiempre(n, sel, p) {
+  const k = `s|${n}|${sel}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, NOMB, "Tu lista · " + ROTG, 236);
+  txt(x, "Lo que llevás siempre", 138, 506, 900, 68); txt(x, "y hoy no pediste", 138, 592, 900, 68, VOSC);
+  [["Harina", "4 cajas", "$ 2.800"], ["Aceite", "4 cajas", "$ 4.800"], ["Arroz", "2 cajas", "$ 2.400"]].forEach(([a, c, b], i) => { if (i >= n) return; const Y = 660 + i * 158; carta(x, Y, 142); txt(x, a, 166, Y + 50, 900, 72); txt(x, c, 168, Y + 110, 700, 48, GRISO); txt(x, b, 916, Y + 74, 900, 78, "#0b1220", "right"); });
+  x.fillStyle = sel ? "#3fa60a" : "#5ce611"; rr(x, 128, 1152, 824, 190, 60); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(128, 1152, 824, 190, 60); x.stroke(); txt(x, "Sumar todo", 540, 1212, 900, 82, "#0b1220", "center"); txt(x, "$ 10.000", 540, 1294, 900, 70, "#0b1220", "center");
+  barraCamion(x, 170, 1392, 740, 2); txt(x, "$ 2.000 de $ 12.000", 540, 1662, 800, 56, GRISO, "center"); pulsoV(x, 850, 1250, p, 1.8); celT.needsUpdate = true;
 }
-function dibAnotado(u) {
-  const k = `a|${Math.round(u * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, NOMB, "ahora");
-  const s = 0.7 + 0.3 * bk(u); x.save(); x.translate(540, 800); x.scale(s, s); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(0, 0, 200, 0, 7); x.fill(); tilde(x, 6, 10, 200, "#0b1220", 48); x.restore();
-  txt(x, "Anotado", 540, 1150, 900, 168, "#0b1220", "center"); txt(x, "Va el lunes 18.", 540, 1330, 800, 100, "#0b1220", "center"); celT.needsUpdate = true;
+// Q2d · la barra se llena y "Sale el miércoles ✓"
+function dibSale(n, u, v) {
+  n = Math.round(n * 6) / 6; const k = `d|${n}|${Math.round(u * 12)}|${Math.round(v * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, NOMB, "Tu lista · " + ROTG, 236);
+  barraCamion(x, 130, 500, 820, n); if (u > 0) { const s = 0.7 + 0.3 * bk(u); x.save(); x.translate(540, 900); x.scale(s, s); txt(x, "$ 12.000", -62, 0, 900, 138, "#0b1220", "center"); tick(x, 322, 0, 56); x.restore(); }
+  txt(x, "11 cajas", 540, 1030, 800, 66, GRISO, "center");
+  if (v > 0) { const s = 0.75 + 0.25 * bk(v); x.save(); x.translate(540, 1360); x.scale(s, s); x.fillStyle = "#5ce611"; rr(x, -412, -230, 824, 460, 60); x.strokeStyle = "#0b1220"; x.lineWidth = 12; x.beginPath(); x.roundRect(-412, -230, 824, 460, 60); x.stroke(); txt(x, "Sale el", 0, -112, 900, 140, "#0b1220", "center"); txt(x, "miércoles", -58, 74, 900, 124, "#0b1220", "center"); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(330, 72, 48, 0, 7); x.fill(); tilde(x, 332, 76, 48, "#5ce611", 14); x.restore(); }
+  pie(x); celT.needsUpdate = true;
 }
-// la hoja de ruta del Ruso (Q2i)
-function dibRuta() {
-  if (yaDib(celT, "ruta")) return; const { x } = celT.userData; baseCel(x, " ", "", 330);
-  txt(x, "Hoy: 5 de 14", 136, PA.y + 136, 900, 122, "#5ce611"); txt(x, "Martes 5 de enero", 140, PA.y + 258, 700, 62, "#efeee5");
-  const fila = (Y, H, num, a, b, on) => { x.fillStyle = on ? "#ffffff" : "#d5d3c8"; rr(x, 124, Y, 832, H, 40); if (on) { x.strokeStyle = "#5ce611"; x.lineWidth = 9; x.beginPath(); x.roundRect(124, Y, 832, H, 40); x.stroke(); } if (a) { x.fillStyle = on ? "#5ce611" : "#9a9c9f"; x.beginPath(); x.arc(212, Y + H / 2, 58, 0, 7); x.fill(); if (num) txt(x, num, 212, Y + H / 2 + 4, 900, 68, "#0b1220", "center"); else { x.fillStyle = "#efeee5"; rr(x, 180, Y + H / 2 - 10, 64, 20, 10); } ajustar(x, a, 900, 68, 640); x.fillStyle = on ? "#0b1220" : "#4d5157"; x.textBaseline = "middle"; x.fillText(a, 298, Y + 68); txt(x, b, 298, Y + 142, 700, 56, on ? "#3a6a1c" : "#6d5148"); } else txt(x, b, 540, Y + H / 2 + 4, 900, 66, "#4d5157", "center"); };
-  fila(550, 200, "1", "Panadería Nelly", "abierto", true); fila(772, 200, "", "Rotisería Graciela", "licencia", false); fila(994, 200, "", "Súper Héctor", "licencia hasta el 17", false); fila(1216, 120, "", "", "y 7 más · licencia", false); fila(1358, 200, "2", "Cantina del Club", "abierto", true);
-  txt(x, "+ 3 paradas", 540, 1640, 900, 74, "#0b1220", "center"); celT.needsUpdate = true;
-}
-// el panel (Q4p): el 0 enorme
+// el panel (tablet): lo que cuesta el reparto y lo que deja la carga
 function dibPanel(n, u) {
-  const k = `n|${n}|${Math.round(u * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, "Entregas de los martes", "14 comercios");
-  [["Abiertos", "5"], ["Antes de cerrar", "6"], ["Para la vuelta", "3"]].forEach(([a, b], i) => { if (i >= n) return; const Y = 494 + i * 176; x.fillStyle = "#ffffff"; rr(x, 124, Y, 832, 156, 38); txt(x, a, 168, Y + 82, 800, 76); x.fillStyle = "#0b1220"; txt(x, b, 910, Y + 82, 900, 116, "#0b1220", "right"); });
-  x.fillStyle = "#0b1220"; rr(x, 124, 1034, 832, 640, 52); x.strokeStyle = "#5ce611"; x.lineWidth = 12; x.beginPath(); x.roundRect(124, 1034, 832, 640, 52); x.stroke(); txt(x, "De vuelta al depósito", 540, 1120, 800, 66, "#efeee5", "center");
-  if (u > 0) { const s = 0.6 + 0.4 * bk(u); x.save(); x.translate(540, 1406); x.scale(s, s); x.font = F(900, 460); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#5ce611"; x.fillText("0", 0, 20); x.restore(); x.textAlign = "left"; } celT.needsUpdate = true;
+  const k = `n|${n}|${Math.round(u * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; x.fillStyle = "#2c4268"; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = "rgba(5,10,20,0.4)"; rr(x, 62, 286, 984, 1390, 60); x.fillStyle = "#0b1220"; rr(x, 44, 262, 992, 1390, 60); x.strokeStyle = "#5b78a6"; x.lineWidth = 6; x.beginPath(); x.roundRect(47, 265, 986, 1384, 58); x.stroke(); x.fillStyle = "#5b78a6"; x.beginPath(); x.arc(540, 288, 8, 0, 7); x.fill();
+  x.fillStyle = "#efeee5"; rr(x, 86, 312, 908, 1290, 26); x.save(); x.beginPath(); x.roundRect(86, 312, 908, 1290, 26); x.clip(); x.fillStyle = "#16243d"; x.fillRect(86, 312, 908, 250); x.fillStyle = "#5ce611"; x.fillRect(86, 562, 908, 12); x.restore();
+  ajustar(x, "Reparto del miércoles", 900, 84, 820); x.fillStyle = "#efeee5"; x.textBaseline = "middle"; x.fillText("Reparto del miércoles", 130, 402); txt(x, "12 pedidos · 150 cajas", 130, 500, 800, 66, "#5ce611");
+  if (n > 0) { x.fillStyle = "#ffffff"; rr(x, 124, 620, 832, 250, 44); txt(x, "El reparto cuesta:", 172, 692, 800, 62, GRISO); txt(x, "$ 9.600", 172, 794, 900, 108); }
+  x.fillStyle = "#0b1220"; rr(x, 104, 914, 872, 640, 52); x.strokeStyle = "#5ce611"; x.lineWidth = 12; x.beginPath(); x.roundRect(104, 914, 872, 640, 52); x.stroke(); txt(x, "La carga deja:", 540, 1040, 900, 96, "#efeee5", "center");
+  if (u > 0) { const s = 0.6 + 0.4 * bk(u); x.save(); x.translate(540, 1290); x.scale(s, s); txt(x, "$ 27.000", 0, 0, 900, 182, "#5ce611", "center"); x.restore(); } celT.needsUpdate = true;
 }
-{ // el monitor de la oficina
-  const { x } = pantMon.userData; x.fillStyle = "#efeee5"; x.fillRect(0, 0, 1200, 900); x.fillStyle = "#16243d"; x.fillRect(0, 0, 1200, 190); x.fillStyle = "#5ce611"; x.fillRect(0, 190, 1200, 14); txt(x, "Entregas de los martes", 50, 100, 900, 88, "#efeee5"); x.fillStyle = "#0b1220"; rr(x, 60, 270, 1080, 570, 50); txt(x, "0", 330, 570, 900, 470, "#5ce611", "center"); txt(x, "de vuelta", 540, 500, 900, 116, "#efeee5"); txt(x, "al depósito", 540, 640, 900, 104, "#efeee5"); pantMon.needsUpdate = true;
+{ // el monitor de la oficina: los pedidos del día
+  const { x } = pantMon.userData; x.fillStyle = "#efeee5"; x.fillRect(0, 0, 1200, 900); x.fillStyle = "#16243d"; x.fillRect(0, 0, 1200, 190); x.fillStyle = "#5ce611"; x.fillRect(0, 190, 1200, 14); txt(x, "Pedidos", 50, 100, 900, 104, "#efeee5"); [["Marta", 1], ["Héctor", 1], ["Graciela", 0]].forEach(([a, b], i) => { x.fillStyle = "#ffffff"; rr(x, 50, 250 + i * 210, 1100, 180, 40); txt(x, a, 100, 344 + i * 210, 900, 100); x.fillStyle = b ? "#5ce611" : AMBAR; rr(x, 760, 290 + i * 210, 340, 100, 50); }); pantMon.needsUpdate = true;
 }
-// el celular 3D de Héctor en la mano (Q1): la pantalla con el mensaje
-const pantH = lienzo(300, 600, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 110); x.fillStyle = "#5ce611"; x.fillRect(0, 110, w, 8); x.fillStyle = "#ffffff"; rr(x, 24, 160, 250, 170, 20); x.fillStyle = "#16243d"; x.fillRect(48, 200, 180, 22); x.fillRect(48, 246, 140, 22); x.fillStyle = "#5ce611"; rr(x, 24, 380, 250, 70, 30); });
-const CELH = new THREE.Group(); scene.add(CELH); { CELH.add(caja(0.1, 0.19, 0.016, M.navy, 0, 0, 0, 0.014)); const p = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 0.178), new THREE.MeshBasicMaterial({ map: pantH, toneMapped: false })); p.position.z = 0.0088; CELH.add(p); CELH.add(caja(0.03, 0.03, 0.006, M.navy3, -0.022, 0.06, -0.01, 0.008)); sombras(CELH); }
+// los celulares 3D
+function crearCel(tex, funda = C.navy) { const g = new THREE.Group(); g.add(caja(0.098, 0.2, 0.014, mat(funda, 0.45), 0, 0, 0, 0.013)); if (tex) { const p = plano(0.088, 0.186, tex, 0, 0, 0.0078, true); p.receiveShadow = false; g.add(p); } g.add(caja(0.03, 0.045, 0.006, M.edge, -0.025, 0.065, -0.009, 0.006)); scene.add(g); return sombras(g); }
+const llamT = lienzo(220, 465, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.beginPath(); x.arc(110, 140, 56, 0, 7); x.fill(); x.fillStyle = "#b7a9c9"; x.beginPath(); x.arc(110, 128, 34, 0, 7); x.fill(); txt(x, "Graciela", 110, 240, 900, 44, "#efeee5", "center"); x.fillStyle = "#5ce611"; rr(x, 24, 290, 172, 54, 27); txt(x, "Altavoz", 110, 319, 900, 34, "#0b1220", "center"); x.fillStyle = "#c7655b"; x.beginPath(); x.arc(110, 400, 34, 0, 7); x.fill(); });
+const tieT = lienzo(220, 465, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 84); x.fillStyle = "#5ce611"; x.fillRect(0, 84, w, 6); x.fillStyle = "#ffffff"; rr(x, 14, 104, w - 28, 60, 14); barraCamion(x, 14, 180, 192, 2); x.fillStyle = "#0b1220"; rr(x, 14, 264, w - 28, 130, 18); x.fillStyle = AMBAR; rr(x, 40, 310, 140, 40, 10); });
+const pedT = lienzo(660, 1395, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 250); x.fillStyle = "#5ce611"; x.fillRect(0, 250, w, 14); txt(x, "Rotisería", w / 2, 84, 900, 88, "#efeee5", "center"); txt(x, "Graciela", w / 2, 180, 900, 88, "#5ce611", "center"); barraCamion(x, 40, 320, 580, 2); x.fillStyle = "#0b1220"; rr(x, 24, 560, w - 48, 560, 54); x.strokeStyle = AMBAR; x.lineWidth = 14; x.beginPath(); x.roundRect(24, 560, w - 48, 560, 54); x.stroke(); txt(x, "Te faltan", w / 2, 700, 900, 126, "#efeee5", "center"); txt(x, "$ 10.000", w / 2, 900, 900, 116, AMBAR, "center"); x.fillStyle = "#ffffff"; rr(x, 24, 1170, w - 48, 150, 40); txt(x, "Miércoles", w / 2, 1248, 800, 84, "#0b1220", "center"); });
+const CEL_G = crearCel(tieT, C.navy3), CEL_R = crearCel(llamT, C.navy), CEL_P = crearCel(pedT, C.navy);
