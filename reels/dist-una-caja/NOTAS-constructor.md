@@ -70,3 +70,14 @@ El render dejado es de revisión (15 fps); el que se entrega va a 30: `bash paso
 - **Medidas:** voz-resto mínimo 11,8 LU (6,9 con máximos del tramo; mediana 27,2); sin voz, máximo -31,3; pausas de P3u y Q5u con la música cortada (-56 dB). check: 0 errores.
 - **Render a 30 fps:** 6 min 52 s, 1554 cuadros, 51,8 s, -14,0 LUFS, pico -3,1 dBTP, lineal. Posterior al último cambio. Pasada propia cada 0,5 s y los cortes (sobre snapshots, antes de los últimos retoques) y 8 cuadros seguidos en cada corte y cambio del mp4 final.
 - Queda: entre dos burbujas de distinto personaje hay un cuadro sin burbuja (4,73, 29,40 y 37,77).
+
+# Retoque r2 (28-12; mismas voces, misma duración 51,8 s y mismos cortes)
+- **P4a:** Rubén con bigote y cejas: `deNuca(per, cam)` recibe la cámara de esa mitad (`camB`). Nico y Graciela no usan `deNuca`; sus ojos y boca ya se ajustaban con la cámara de cada pasada.
+- **Chaleco del Ruso:** una sola pieza hecha a medida del torso (en 06, `chaleco: null` en la config), con sisa, ribete continuo y franjas pegadas a la misma superficie.
+- **Q3:** Nico 14 cm a la izquierda; la nariz del Ruso queda separada también cuando mira para arriba.
+- **Boca de perfil** (assets/personajes.js, `ojoLejano`): línea entera, sin astillas.
+- **Cinturón:** cinta continua del parante a la tapa y de la tapa al frente, sin punta; suelto, la lengüeta en la punta de la cinta. En P3g las manos llegan antes de que se suelte.
+- **Celular de Graciela (Q2g):** "+ Harina, + Aceite, + Arroz", sin importe.
+- **Burbujas:** 4,73, 29,40 y 37,77 pasan directo. Celular de Rubén (Q1b) más abajo: la boca queda libre.
+- **No hecho:** delantal en bloques, pulgar de P4a, chip sobre "ROTISERÍA", carpeta de Nico en la vereda, "Sale el miércoles" 0,8 s (los cortes no se tocaban).
+- **Render final (30 fps):** 6 min 5 s, 1554 cuadros, 51,8 s, -14,0 LUFS, pico -3,1 dBTP; check 0 errores; posterior al último cambio. Pasada cada 0,5 s (antes de la última versión del chaleco) y planos tocados, cuadro a cuadro en el mp4.

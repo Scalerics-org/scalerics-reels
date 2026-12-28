@@ -44,14 +44,18 @@ const ANCLA = V3(-1.06, 1.62, -0.6);
 const hebilla = (g, p, q) => { const h = new THREE.Group(); h.position.copy(p); h.rotation.set(0, q, 0); h.add(caja(0.105, 0.085, 0.03, M.g, 0, 0, 0, 0.014)); h.add(caja(0.07, 0.026, 0.012, M.navy, 0, 0.012, 0.016, 0.004)); g.add(h); };
 {
   const e = 0.007, hx = CB.x / 2, hz = CB.z / 2, Y = CB.y, f = dirL(0, 0, 1), d = dirL(1, 0, 0), up = V3(0, 1, 0);
-  // cruzado: del parante, por arriba de la caja, y en diagonal por el tercio de arriba del frente hasta el costado
-  cintaPlana(CINTO_P, [[ANCLA, V3(0.5, 0.3, 0.8)], [cajaL(-hx * 0.72, Y + 0.03, -hz), V3(0.3, 0.8, 0.5)], [cajaL(-hx * 0.66, Y + e, -hz * 0.4), up], [cajaL(-hx * 0.6, Y + e, hz - 0.012), up], [cajaL(-hx * 0.55, Y - 0.012, hz + e), f], [cajaL(hx - 0.012, Y - 0.115, hz + e), f], [cajaL(hx + e, Y - 0.125, hz - 0.012), d], [cajaL(hx + e, Y - 0.19, -hz * 0.9), d], [cajaL(hx + 0.02, Y - 0.24, -hz - 0.05), d]]);
+  // cruzado (r2): del parante al canto de la caja, y dobla en cada canto sin quebrarse (el ancho va SOBRE el canto): tapa → frente → costado
+  { const w = W_C / 2, x0 = -0.12, yD = Y - 0.108, n = d.clone().multiplyScalar(-1), B = cajaL(x0, Y + 0.012, -hz * 0.75), tA = B.clone().sub(ANCLA).normalize(), lB = n.clone().addScaledVector(tA, -n.dot(tA)).normalize().multiplyScalar(w), lC = new THREE.Vector3().crossVectors(V3(1.9, 0.5, 2.0), tA).normalize().multiplyScalar(w), R = []; if (lC.dot(lB) < 0) lC.negate();
+    for (let i = 0; i < 24; i++) { const l = lC.clone().lerp(lB, eio(i / 24)).normalize().multiplyScalar(w); R.push([ANCLA.clone().lerp(B, i / 24), l]); }
+    const L = (z, k) => [cajaL(x0, Y + e, z), n.clone().multiplyScalar(k)], b = 0.05; R.push([B, lB], L(-hz * 0.45, w), L(hz * 0.35, w), L(hz * 0.7, 0.056), L(hz + e, 0.09), [cajaL(hx + e, yD, hz + e), V3(0, -b, 0)], [cajaL(hx + e, yD - 0.1, -hz), V3(0, -b, 0)], [cajaL(hx + 0.01, yD - 0.12, -hz - 0.06), V3(0, -b, 0)]);
+    const pos = [], uv = [], idx = []; R.forEach(([p, l], i) => { for (const s of [-1, 1]) { pos.push(p.x + s * l.x, p.y + s * l.y, p.z + s * l.z); uv.push(0.5, s > 0 ? 1 : 0); } if (i < R.length - 1) { const q = i * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } });
+    let G = new THREE.BufferGeometry(); G.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); G.setIndex(idx); G = G.toNonIndexed(); G.computeVertexNormals(); CINTO_P.add(mesh(G, cintoM)); }
   // el de la falda: abajo de todo, con la hebilla
   cintaPlana(CINTO_P, [[cajaL(-hx - e, 0.045, -hz), dirL(-1, 0, 0)], [cajaL(-hx - e, 0.045, hz - 0.012), dirL(-1, 0, 0)], [cajaL(-hx + 0.012, 0.045, hz + e), f], [cajaL(hx - 0.012, 0.045, hz + e), f], [cajaL(hx + e, 0.045, hz - 0.012), d], [cajaL(hx + e, 0.045, -hz), d]], 0.074);
   hebilla(CINTO_P, cajaL(hx * 0.62, 0.042, hz + 0.02), PUESTO.giro);
   // suelto: cae blando del parante, hace una panza y descansa sobre el asiento
   cintaPlana(CINTO_S, [[ANCLA, V3(0.5, 0.1, 0.85)], [V3(-1.03, 1.3, -0.5), V3(0.55, 0.1, 0.83)], [V3(-0.99, 0.98, -0.4), V3(0.6, 0.1, 0.8)], [V3(-0.93, 0.7, -0.24), V3(0.6, 0.35, 0.72)], [V3(-0.82, 0.535, -0.04), V3(0.35, 0.9, 0.3)], [V3(-0.68, 0.505, 0.1), V3(0.05, 1, 0.05)], [V3(-0.52, 0.515, 0.08), V3(-0.1, 1, 0)], [V3(-0.42, 0.5, -0.02), V3(0, 1, 0)]], W_C, true);
-  { const l = caja(0.075, 0.014, 0.1, M.acero, -0.385, 0.503, -0.06, 0.006); l.rotation.y = 0.7; CINTO_S.add(l); }
+  { const l = caja(0.08, 0.014, 0.1, M.acero, -0.4, 0.504, -0.04, 0.006); l.rotation.y = -0.785; CINTO_S.add(l); }
   { const h = new THREE.Group(); CINTO_S.add(h); h.position.set(-0.27, 0.5, 0.12); h.rotation.set(-0.9, 0.5, 0); h.add(caja(0.1, 0.1, 0.035, M.g, 0, 0, 0, 0.012)); h.add(caja(0.06, 0.022, 0.012, M.navy, 0, 0.012, 0.019, 0.004)); }
 }
 // =====================================================================================================

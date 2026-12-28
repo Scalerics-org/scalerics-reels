@@ -59,7 +59,7 @@ function renderAt(tIn) {
   for (const G of [PALMAS, TOQUE, AGARRE]) for (const k in G) G[k].visible = false; for (const p of PUNOS) p.visible = false; for (const c of [CEL_G, CEL_R, CEL_P]) c.visible = false; MANO_CEL.visible = CARPETA.visible = CEL_G2.visible = false; for (const m of MANOS_G) m.visible = false; ESPEJO.visible = pa !== "P3" && pa !== "P3g" && pa !== "Q4" && pa !== "Q5"; CINTO_U.visible = pa === "P2c" || pa === "P2m";
   const PR = {}; const ponerP = (k, per, pr) => { if (pr) { per.raiz.visible = true; per.poner(pr); PR[k] = pr; } };
   if (!cel) { ponerP("r", ruben, poseRuben(t, pa)); ponerP("u", ruso, poseRuso(t, pa)); ponerP("n", nico, poseNico(t, pa)); ponerP("g", graciela, poseGraciela(t, pa)); }
-  if (ruben.raiz.visible) { const n = deNuca(ruben); for (const b of ruben.bigote) b.visible = !n; }
+  if (ruben.raiz.visible) { const n = deNuca(ruben, sp ? camB : camera); for (const b of ruben.bigote) b.visible = !n; }
   manos(t, pa, PR);
   // ---- pantallas ----
   const e = 1 + 0.02 * sg(t, pl[1], pl[1] + 3); ponerCelu(cel, cel ? e : 1); DEDO.visible = false;
@@ -96,9 +96,9 @@ function manos(t, pa, PR) {
   }
   if (pa === "P4a") { const g = mp(graciela, 0); ponerMano(PALMAS.gI, graciela, 0, 1.25, V3(-0.35, -0.12, 1), V3(0, -1, -0.1)); }
   if (pa === "Q1" || pa === "Q2g") enMano(pa === "Q1" ? CEL_G : CEL_G2, graciela, 1, 1.35, 0.3);
-  if (pa === "Q1b") { const u = eio(sg(t, T.r13 - 0.3, T.r13 + 0.02)), p = mp(ruben, 1); CEL_P.visible = true; CEL_P.scale.setScalar(lerp(2.0, 2.9, u)); CEL_P.position.copy(p).add(V3(lerp(0, -0.02, u), lerp(0.14, 0.27, u), 0.05)); const c = ruben.cabeza.getWorldPosition(V3(0, 0, 0)).add(V3(0, 0.27, 0)); CEL_P.lookAt(c.lerp(camera.position, lerp(0.45, 1, u))); CEL_P.updateMatrixWorld(true); const k = CEL_P.scale.x / 2.35; for (const q of ["mano", "ante", "codo", "sup1"]) ruben.brazos[1][q].visible = false; if (ruben.brazos[1].puno) ruben.brazos[1].puno.visible = false; MANO_CEL.visible = true; MANO_CEL.scale.setScalar(1.05 * k + 0.1); MANO_CEL.position.copy(CEL_P.localToWorld(V3(0.022, -0.1, 0))); MANO_CEL.quaternion.copy(CEL_P.quaternion); MANO_CEL.rotateZ(0.42); }
+  if (pa === "Q1b") { const u = eio(sg(t, T.r13 - 0.3, T.r13 + 0.02)), p = mp(ruben, 1); CEL_P.visible = true; CEL_P.scale.setScalar(lerp(2.0, 2.9, u)); CEL_P.position.copy(p).add(V3(lerp(0, -0.02, u), lerp(0.14, 0.2, u), 0.05)); const c = ruben.cabeza.getWorldPosition(V3(0, 0, 0)).add(V3(0, 0.27, 0)); CEL_P.lookAt(c.lerp(camera.position, lerp(0.45, 1, u))); CEL_P.updateMatrixWorld(true); const k = CEL_P.scale.x / 2.35; for (const q of ["mano", "ante", "codo", "sup1"]) ruben.brazos[1][q].visible = false; if (ruben.brazos[1].puno) ruben.brazos[1].puno.visible = false; MANO_CEL.visible = true; MANO_CEL.scale.setScalar(1.05 * k + 0.1); MANO_CEL.position.copy(CEL_P.localToWorld(V3(0.022, -0.1, 0))); MANO_CEL.quaternion.copy(CEL_P.quaternion); MANO_CEL.rotateZ(0.42); }
   // P3g: las manos del Ruso entran desde el volante, agarran la caja por adelante y por atrás, y la levantan
-  if (pa === "P3g") { const c = cajaGpos(t), en0 = 1 - eio(sg(t, T.alza - 0.14, T.alza + 0.02)), d = dirL(1, 0, 0), f = dirL(0, 0, 1); [1, -1].forEach((s_, i) => { const m = MANOS_G[i]; m.visible = true; m.scale.setScalar(1.15); m.position.copy(c).addScaledVector(d, 0.2 + en0 * 0.9).addScaledVector(f, s_ * (CB.z / 2 + 0.035 + 0.1 * en0)); m.position.y += 0.15; orientar(m, d.clone().multiplyScalar(-1).add(V3(0, 0.05, 0)), f.clone().multiplyScalar(-s_)); }); }
+  if (pa === "P3g") { const c = cajaGpos(t), en0 = 1 - eio(sg(t, T.alza - 0.2, T.alza - 0.05)), d = dirL(1, 0, 0), f = dirL(0, 0, 1); [1, -1].forEach((s_, i) => { const m = MANOS_G[i]; m.visible = true; m.scale.setScalar(1.15); m.position.copy(c).addScaledVector(d, 0.2 + en0 * 0.9).addScaledVector(f, s_ * (CB.z / 2 + 0.035 + 0.1 * en0)); m.position.y += 0.15; orientar(m, d.clone().multiplyScalar(-1).add(V3(0, 0.05, 0)), f.clone().multiplyScalar(-s_)); }); }
   if (pa === "Q5") { CARPETA.visible = true; CARPETA.position.set(BX - 1.2, 1.0, VENT.z + 0.36); CARPETA.rotation.set(-0.2, 1.0, 0.08); }
   // el Ruso: el volante, y la puerta del camión
   if (["P2c", "P2m"].includes(pa)) [-1, 1].forEach((sx, i) => { const b = ruso.brazos[sx > 0 ? 0 : 1], P = PUNOS[i], an = sx * 0.92; b.mano.visible = false; P.visible = true; P.scale.setScalar(1.15); const c = VOLANTE.localToWorld(V3(0.21 * Math.sin(an), 0.21 * Math.cos(an), 0)), rad = V3(Math.sin(an), Math.cos(an), 0).transformDirection(VOLANTE.matrixWorld), nz = V3(0, 0, 1).transformDirection(VOLANTE.matrixWorld), tg = new THREE.Vector3().crossVectors(rad, nz); P.position.copy(c); P.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tg, rad, nz)); });
@@ -116,9 +116,9 @@ function globos(t, pa) {
     if (t < t0 - 0.04 && !ya || t >= hasta) return; let g = GL[k], e = ya ? 1 : ent(t0 - 0.04); if (dual) { const tc = t0 + CORTE[k]; if (t < tc) g = GL[k + "a"]; else e = 0.94 + 0.06 * bk(sg(t, tc, tc + 0.18)); }
     hablar(g, per, e, 1, dx, minY, maxY, sobre);
   };
-  if (pa === "P1") { habla("r1", ruben, T.r1, { hasta: T.u2 - 0.05, minY: 470, ya: true, dx: 60 }); habla("u2", ruso, T.u2, { minY: 470 }); }
+  if (pa === "P1") { habla("r1", ruben, T.r1, { hasta: T.u2 - 0.04, minY: 470, ya: true, dx: 60 }); habla("u2", ruso, T.u2, { minY: 470 }); }
   if (pa === "P1i") habla("r3", ruben, T.r3, { minY: 300 });
-  if (pa === "P1n") { habla("n4", nico, T.n4, { hasta: T.r5 - 0.05 }); habla("r5", ruben, T.r5); }
+  if (pa === "P1n") { habla("n4", nico, T.n4, { hasta: T.r5 - 0.04 }); habla("r5", ruben, T.r5); }
   if (pa === "P2i" && t >= T.toc1) ponerGlobo(GL.toc, 760, 600, ent(T.toc1), null, 2);
   if (pa === "P2j" && t >= T.toc2) ponerGlobo(GL.toc, 290, 600, ent(T.toc2), null, 2);
   if (pa === "P2c") habla("u6", ruso, T.u6, { minY: 300 });
@@ -127,9 +127,9 @@ function globos(t, pa) {
   if (pa === "P4a") { PROY = [camA, 0]; habla("g9", graciela, T.g9, { minY: 215, sobre: 30, dual: true }); PROY = null; }
   if (pa === "P4r") { rot("plata", T.rot, 1370); habla("n10", nico, T.n10, { minY: 290 }); }
   if (pa === "Q1") habla("g12", graciela, T.g12, { minY: 430 });
-  if (pa === "Q1b") { habla("n10", nico, T.n10b, { hasta: T.r13 - 0.05, minY: 300 }); habla("r13", ruben, T.r13, { minY: 300 }); }
+  if (pa === "Q1b") { habla("n10", nico, T.n10b, { hasta: T.r13 - 0.04, minY: 300 }); habla("r13", ruben, T.r13, { minY: 300 }); }
   if (pa === "Q2g") habla("g14", graciela, T.g14, { minY: 300, dual: true });
-  if (pa === "Q3") { habla("r1", ruben, T.r1b, { hasta: T.u2b - 0.05, minY: 470, dx: 60 }); habla("u2", ruso, T.u2b, { minY: 470, hasta: T.cierra }); }
+  if (pa === "Q3") { habla("r1", ruben, T.r1b, { hasta: T.u2b - 0.04, minY: 470, dx: 60 }); habla("u2", ruso, T.u2b, { minY: 470, hasta: T.cierra }); }
   if (pa === "Q4") { habla("g7", graciela, T.g7b, { minY: 355, hasta: T.u15 - 0.04 }); }
   if (pa === "Q4u") habla("u15", ruso, T.u15, { minY: 425 });
   if (pa === "Q5") habla("n16", nico, T.n16, { minY: 330, hasta: T.mira - 0.04 });
