@@ -485,8 +485,8 @@ function dibSiempre(n, sel, p) {
 // Q2d · la barra se llena y "Sale el miércoles ✓"
 function dibSale(n, u, v) {
   n = Math.round(n * 6) / 6; const k = `d|${n}|${Math.round(u * 12)}|${Math.round(v * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x, NOMB, "Tu lista · " + ROTG, 236);
-  barraCamion(x, 130, 500, 820, n); { const s = u > 0 ? 0.88 + 0.12 * bk(u) : 0.88; x.save(); x.translate(540, 900); x.scale(s, s); txt(x, "$ " + Math.round(n) + ".000", -62, 0, 900, 138, "#0b1220", "center"); if (u > 0) tick(x, 322, 0, 56); x.restore(); }
-  txt(x, "11 cajas", 540, 1030, 800, 66, GRISO, "center"); if (v <= 0) { carta(x, 1130, 460, "#b4b2a3"); txt(x, "Mínimo de tu zona", 540, 1270, 800, 70, GRISO, "center"); txt(x, "$ 12.000", 540, 1430, 900, 140, "#0b1220", "center"); }
+  barraCamion(x, 130, 500, 820, n); { const s = u > 0 ? 0.88 + 0.12 * bk(u) : 0.88; x.save(); x.translate(540, 900); x.scale(s, s); txt(x, "$ " + Math.round(n) + ".000", -66, 0, 900, 128, "#0b1220", "center"); if (u > 0) tick(x, 334, 0, 56); x.restore(); }
+  txt(x, u > 0 ? "11 cajas" : "Tu pedido", 540, 1030, 800, 66, GRISO, "center"); if (v <= 0) { carta(x, 1130, 460, "#b4b2a3"); txt(x, "Mínimo de tu zona", 540, 1270, 800, 70, GRISO, "center"); txt(x, "$ 12.000", 540, 1430, 900, 140, "#0b1220", "center"); }
   if (v > 0) { const s = 0.75 + 0.25 * bk(v); x.save(); x.translate(540, 1360); x.scale(s, s); x.fillStyle = "#5ce611"; rr(x, -412, -230, 824, 460, 60); x.strokeStyle = "#0b1220"; x.lineWidth = 12; x.beginPath(); x.roundRect(-412, -230, 824, 460, 60); x.stroke(); txt(x, "Sale el", 0, -112, 900, 140, "#0b1220", "center"); txt(x, "miércoles", -58, 74, 900, 124, "#0b1220", "center"); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(330, 72, 48, 0, 7); x.fill(); tilde(x, 332, 76, 48, "#5ce611", 14); x.restore(); }
   pie(x); celT.needsUpdate = true;
 }
@@ -681,7 +681,7 @@ function poseRuben(t, pa) {
   if (pa === "P4a") { const pr = parado(MX - 0.4, 0.72, t, CAM_4B, AC(CAM_4B), 0, V3(MX - 0.1, 1.05, 1.2), E_CALMO, 0.5); pr.giro += 0.2; pon(pr, mirarA(pr, V3(MX - 0.12, 1.02, 1.3), 0.5)); pr.manoI = [0.16, 0.3, 0.36]; pr.codoI = [0.8, -0.8, 0]; pr.manoD = [-0.29, -0.05, 0.06]; const u = eio(sg(t, T.g9 + 1.75, T.g9 + 2.0)); if (u > 0) { pr.cejas = { alto: lerp(0.25, 0.75, u), ang: 0.4 * u }; pr.boca = { ...pr.boca, sonrisa: lerp(0.4, -0.2, u) }; pr.ojos = { ...pr.ojos, feliz: 0, abiertos: 1 }; } return parpa(pr, t, T.g9 + 1.6); }
   if (pa === "P4r") {
     const pr = parado(MX - 0.4, 0.78, t, CAM_4R, AC(CAM_4R), 0, VC(CAM_4R), E_NOCREE, 0.6), n = V3(MX + 0.45, 1.44, 0.7); pr.giro += 0.22; CAIDOS(pr); pr.manoI = [0.15, 0.24, 0.34]; pr.codoI = [0.8, -0.8, 0];
-    const ab = eio(sg(t, T.n10 - 0.42, T.n10 - 0.2)) * (1 - eio(sg(t, T.n10 + 0.02, T.n10 + 0.16))), m = eio(sg(t, T.sting - 0.06, T.sting + 0.16)); pon(pr, rotU(mirarA(pr, V3(CAM_4R[0] - 0.4, 1.3, CAM_4R[2]), 0.6), mirarA(pr, n, 0.62), m)); pr.boca = { sonrisa: -0.3, ancho: 0.85, abierta: 0.42 * ab }; if (m > 0.4) { pr.ojos = { ...pr.ojos, abiertos: 0.7 }; pr.cejas = { alto: 0.05, ang: -0.25, asim: 0.4 }; } return parpa(pr, t, T.p4r + 0.3);
+    const ab = eio(sg(t, T.n10 - 0.42, T.n10 - 0.2)) * (1 - eio(sg(t, T.n10 + 0.02, T.n10 + 0.16))), m = eio(sg(t, T.sting - 0.06, T.sting + 0.16)); pon(pr, rotU(mirarA(pr, V3(CAM_4R[0] - 0.4, 1.3, CAM_4R[2]), 0.6), mirarA(pr, n, 0.62), m)); pr.boca = { sonrisa: -0.3, ancho: 0.85, abierta: 0.42 * ab }; if (m > 0.4) { pr.ojos = { ...pr.ojos, abiertos: 0.7 }; pr.cejas = { alto: 0.05, ang: -0.25, asim: 0.4 }; } return parpa(pr, t, T.n10 + 0.9);
   }
   if (pa === "Q1b") {
     const pr = parado(OX + 0.42, -2.2, t, CAM_1B, { x: OX - 0.45, z: -2.2 }, 0.85, V3(OX - 0.05, 1.05, -1.7), E_CALMO, 0.6), u = eio(sg(t, T.r13 - 0.3, T.r13 + 0.02)), v = eio(sg(t, T.r13 + LEN.r13 - 0.35, T.r13 + LEN.r13 - 0.1)); pon(pr, rotU(mirarA(pr, V3(OX - 0.05, 1.05, -1.7), 0.5), mirarA(pr, V3(OX - 0.44, 1.45, -2.3), 0.5), Math.max(u, eio(sg(t, T.n10b + 0.4, T.n10b + 0.7)) * 0.75)));
@@ -710,16 +710,15 @@ function poseRuso(t, pa) {
     const pr = enCab(1, t), v = V3(VENT.x + 0.1, 1.42, VENT.z); cara(pr, E_NADA); pr.torso = -0.05; pr.manoI = [0.15, 0.08, 0.3]; pr.manoD = [-0.13, 0.06, 0.28]; const mirando = (w) => { const q = mirar(pr.x, pr.z, pr.torso, w, 1.4 + 0.14, 0.36); q.ojos.x = -0.6; return q; };
     pon(pr, mirando(v));
     if (pa === "Q4") { pr.cejas = { alto: 0.05, ang: 0 }; SPK(pr, [T.u15, "u15", 0.6]); }
-    if (pa === "Q5") { const a = eio(sg(t, T.mira, T.mira + 0.16)), b = eio(sg(t, T.mira + 0.36, T.mira + 0.54)); pon(pr, rotU(rotU(mirando(v), mirando(V3(BX - 0.5, 0.5, 0.05)), a), mirando(v), b)); parpa(pr, t, T.mira + 0.38); }
+    if (pa === "Q5") { const a = eio(sg(t, T.mira, T.mira + 0.16)), b = eio(sg(t, T.mira + 0.36, T.mira + 0.54)); pon(pr, rotU(rotU(mirando(v), mirando(V3(BX - 0.5, 0.5, 0.05)), a), mirando(v), b)); }
     if (pa === "P3g") { const u = eio(sg(t, T.alza - 0.1, T.alza + 0.1)), c = cajaGpos(t); pon(pr, mirando(c)); pr.torso = lerp(-0.05, -0.3, u); pr.ladea = 0.04 * u; pr.x = BX + lerp(0.5, 0.44, u); pr.inclina = 0.04 * u; for (const [k, s] of [["manoI", 1], ["manoD", -1]]) pr[k] = lerpV(pr[k], aCuerpoDe(ruso, pr, V3(c.x + 0.05, c.y + 0.12, c.z - s * 0.2)), u); pr.codoI = [0.7, -0.8, 0]; pr.codoD = [-0.7, -0.8, 0]; }
     return pr;
   }
   if (pa === "P3u" || pa === "Q5u") {   // el primer plano: serio, informa
     const pr = enCab(1, t), v = V3(BX - 1.1, 1.5, 0.55); cara(pr, E_NADA); pr.torso = -0.2; pr.manoI = [0.16, 0.1, 0.32]; pr.manoD = [-0.14, 0.08, 0.32]; const q = mirar(pr.x, pr.z, pr.torso, v, 1.5, 0.7); pon(pr, q); pr.cabeza.giro = Math.max(pr.cabeza.giro, -0.42); pr.ojos.x = -0.5;
     if (pa === "Q5u") { const a = eio(sg(t, T.q5u + 0.02, T.u17 - 0.05)); pr.cabeza.asiente = lerp(0.16, 0.0, a); pr.ojos = { ...pr.ojos, y: lerp(-0.7, 0.0, a) }; pr.cejas = { alto: 0.1, ang: 0, asim: 0.35 }; SPK(pr, [T.u17, "u17", 0.62]); } else SPK(pr, [T.u8, "u8", 0.62]);
-    return parpa(pr, t, pa === "P3u" ? T.p3u + 0.12 : T.u17 + LEN.u17 + 0.06);
+    return parpa(pr, t, pa === "P3u" ? T.p3u + 0.12 : T.u17 - 0.12);
   }
-  if (pa === "Q5x") { const pr = enCab(1, t); cara(pr, E_NADA); pr.manoI = aCuerpoDe(ruso, pr, aroW(-0.92, 0.055)); pr.manoD = aCuerpoDe(ruso, pr, aroW(0.92, 0.055)); pr.codoI = [0.9, -0.7, -0.1]; pr.codoD = [-0.9, -0.7, -0.1]; pr.cabeza = { giro: 0, asiente: 0.02, ladea: 0 }; return pr; }
   if (pa === "Q3p") { const pr = parado(MX + 0.62, 1.3, t, CAM_3P, AC(CAM_3P), 0, PISO_W, E_NADA, 0.7); CAIDOS(pr); pr.inclina = 0.16; pr.cabeza.asiente = 0.34; pr.ojos.y = -0.7; return pr; }
   return null;
 }
@@ -731,9 +730,12 @@ function poseNico(t, pa) {
   if (pa === "P4r") { const pr = parado(MX + 0.44, 0.7, t, CAM_4R, { x: MX - 0.4, z: 0.8 }, 0.9, V3(MX - 0.4, 1.42, 0.8), E_SINC, 0.6); CAIDOS(pr); SPK(pr, [T.n10, "n10", 0.72]); return parpa(pr, t, T.p4r + 0.35); }
   if (pa === "Q1b") { const pr = parado(OX - 0.42, -2.36, t, CAM_1B, { x: OX + 0.4, z: -2.0 }, 0.78, V3(OX - 0.05, 1.1, -1.8), E_PREOC, 0.6), a = eio(sg(t, T.n10b + 0.25, T.n10b + 0.5)) * (1 - eio(sg(t, T.r13 + 0.25, T.r13 + 0.5))); pon(pr, rotU(mirarA(pr, V3(OX - 0.02, 1.15, -1.75), 0.6), mirarA(pr, V3(OX + 0.36, 1.44, -2.1), 0.7), a)); CAIDOS(pr); if (t > T.r13 + 0.9) { pr.cejas = { alto: 0.7, ang: 0.1 }; pr.boca = { sonrisa: 0.15, ancho: 0.95, abierta: 0 }; } SPK(pr, [T.n10b, "n10", 0.72]); return parpa(pr, t, T.r13 - 0.1); }
   if (pa === "Q3p") { const pr = parado(MX + 0.1, 1.75, t, CAM_3P, AC(CAM_3P), 0, PISO_W, { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.7, ang: 0.1 }, boca: { sonrisa: 0.0, ancho: 0.8 } }, 0.7); CAIDOS(pr); pr.inclina = 0.12; pr.cabeza.asiente = 0.28; pr.ojos.y = -0.6; return pr; }
-  if (pa === "Q5" || pa === "Q5x") {
+  if (pa === "Q5x") {   // quedó en la vereda, sacando cuentas con los dedos
+    const pr = parado(CX + 0.62, 2.55, t, CAM_X, AC(CAM_X), 0, VC(CAM_X), { ojos: { abiertos: 0.95, feliz: 0 }, cejas: { alto: 0.55, ang: 0.45, asim: 0.3 }, boca: { sonrisa: -0.1, ancho: 0.78 } }); pr.giro -= 0.1; const k = Math.floor((t - T.q5x) / 0.16) % 2; pr.manoI = [0.17, 0.42, 0.34]; pr.manoD = [-0.03, 0.44 + 0.025 * k, 0.4]; pr.codoI = [0.9, -0.7, 0]; pr.codoD = [-0.9, -0.7, 0]; pr.cabeza = { giro: 0.1, asiente: 0.16, ladea: 0.06 }; pr.ojos = { ...pr.ojos, x: 0.2, y: -0.6 }; return pr;
+  }
+  if (pa === "Q5") {
     const pr = asoma(t, V3(BX + 0.45, 1.5, 0.0)); cara(pr, E_CONTENTO); if (pa === "Q5") enBorde(nico, pr); const q = mirar(pr.x, pr.z, pr.giro, V3(BX + 0.45, 1.5, 0.0), 1.42, 0.5); pon(pr, q); SPK(pr, [T.n16, "n16", 0.72]);
-    if (pa === "Q5x") { pr.z -= corre(t); pr.x -= 0.35; pr.y -= 0.05; pr.giro += 0.5; pr.cejas = { alto: 0.6, ang: 0.3 }; pr.boca = { sonrisa: -0.1, ancho: 0.8, abierta: 0 }; pr.manoD = [-0.1, 0.52, 0.3]; pr.manoI = [0.16, 0.5, 0.32]; pr.cabeza.asiente = 0.12; pr.ojos.y = -0.7; } else parpa(pr, t, T.mira + 0.1);
+    parpa(pr, t, T.mira + 0.1);
     return pr;
   }
   return null;
@@ -750,7 +752,7 @@ function poseGraciela(t, pa) {
   if (pa === "P4a") { const pr = parado(CX + 0.05, 0.75, t, CAM_4A, AC(CAM_4A), 0, VC(CAM_4A), E_CONTENTO, 0.5); pr.giro += 0.42; pon(pr, mirarA(pr, VC(CAM_4A), 0.2)); pr.manoI = [0.1, 0.22, 0.42]; pr.codoI = [1, -0.6, 0.1]; const b = Math.abs(Math.sin((t - T.g9) * 7)) * 0.012 * (t > T.g9 + 0.4 ? 1 : 0); pr.y = b; pr.cabeza.ladea = 0.05; SPK(pr, [T.g9, "g9", 0.75]); return parpa(pr, t, T.g9 + 1.33); }
   if (pa === "Q1" || pa === "Q2g") {
     const Q = pa === "Q2g", cam = Q ? CAM_2G : CAM_Q1, pr = parado(CX + 0.05, 0.6, t, cam, AC(cam), 0, VC(cam), Q ? E_CONTENTO : E_CALMO, 0.5), f = V3(CX - 0.16, 1.02, 1.05); pr.giro += 0.1; pr.manoD = [-0.14, 0.33, 0.36]; pr.codoD = [-0.9, -0.8, 0]; pr.manoI = [0.29, -0.04, 0.07];
-    if (Q) { const u = eio(sg(t, T.g14 + 0.02, T.g14 + 0.16)); pon(pr, rotU(mirarA(pr, f, 0.5), mirarA(pr, VC(cam), 0.5), u)); pr.cejas = { alto: 0.5 + 0.5 * u, ang: 0.1 }; pr.manoI = lerpV([0.24, 0.1, 0.2], [0.24, 0.52, 0.28], u); pr.codoI = [1, -0.6, 0]; SPK(pr, [T.g14, "g14", 0.8]); }
+    if (Q) { const u = eio(sg(t, T.g14 - 0.1, T.g14 + 0.06)); pon(pr, rotU(mirarA(pr, f, 0.5), mirarA(pr, VC(cam), 0.5), u)); pr.cejas = { alto: 0.5 + 0.5 * u, ang: 0.1 }; pr.manoI = lerpV([0.24, 0.1, 0.2], [0.24, 0.52, 0.28], u); pr.codoI = [1, -0.6, 0]; SPK(pr, [T.g14, "g14", 0.8]); }
     else { pon(pr, mirarA(pr, f, 0.5)); pr.cabeza.asiente = Math.min(pr.cabeza.asiente, 0.2); SPK(pr, [T.g12, "g12", 0.65]); }
     return parpa(pr, t, Q ? T.q2g + 0.02 : T.q1 + 0.2);
   }
@@ -784,12 +786,12 @@ const CAM_I = [MX + 0.06, 1.86, -3.35, MX + 0.02, 1.36, 0.4, 50];               
 const CAM_1N = [MX + 0.06, 1.6, 3.5, MX - 0.0, 1.6, 0.5, 48];
 const CAM_3C = [MX + 0.05, 1.75, 4.2, MX, 2.0, -0.5, 54];
 const CAM_2I = [MX + 0.74, 2.85, -0.95, MX - 0.1, 1.05, -2.75, 54];              // adentro, desde arriba, junto a las puertas
-const CAM_2J = [MX - 0.74, 2.85, -0.95, MX + 0.1, 1.05, -2.75, 54];
+const CAM_2J = [MX - 0.74, 2.85, -0.95, MX + 0.36, 1.05, -2.75, 54];
 const CAM_2C = [BX + 0.72, 1.66, 2.55, BX + 0.3, 1.58, 0.0, 44];                // la cabina de frente
 const CAM_2M = [BX + 0.62, 1.6, 2.1, BX + 0.46, 1.56, 0.1, 40];
 const CAM_V = [BX + 2.36, 1.66, 1.38, BX - 0.5, 1.3, 0.0, 49];                 // LA VENTANILLA (P3, Q4 y Q5), desde el lado del volante
 const CAM_U = [BX - 0.3, 1.62, 2.1, BX + 0.5, 1.72, 0.05, 43];                  // primer plano del Ruso
-const CAM_X = [BX + 0.75, 1.66, 2.05, BX - 0.42, 1.42, -0.2, 52];                 // Q5x: arranca; por la ventanilla, Nico queda atrás
+const CAM_X = [CX + 0.42, 1.55, 9.4, CX + 0.42, 1.42, 2.6, 25];                 // Q5x: arranca; el camión se va y Nico queda en la vereda
 const CAM_4A = [CX + 0.05, 1.62, 3.0, CX + 0.05, 1.56, 0.6, 44], CAM_4B = [MX + 0.0, 1.56, 3.4, MX, 1.38, 0.7, 38];   // la partida: arriba Graciela, abajo los dos
 const CAM_4R = [MX + 0.05, 1.5, 4.1, MX + 0.02, 1.16, 0.7, 47];
 const CAM_Q1 = [CX + 0.35, 1.52, 3.6, CX + 0.02, 1.62, 0.3, 47];
@@ -834,15 +836,15 @@ function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1
 // la cajita suelta en el camión: por tabla de claves [t, x, z, giro]; pega contra la pared en T.toc1 / T.toc2 y rebota poco
 const XP = CJ.W / 2 - 0.1 - CB.x / 2 - 0.03;
 function cajaSuelta(t, pa) {
-  const [K, tc] = pa === "P2i" ? [[[T.p2i, 0.62, -1.75, 0.5], [T.toc1, -XP + 0.02, -3.35, -0.55], [T.toc1 + 0.16, -XP + 0.16, -3.3, -0.36], [T.p2c, -XP + 0.12, -3.26, -0.34]], T.toc1] : [[[T.p2j, -0.55, -3.1, -0.34], [T.toc2, XP - 0.02, -2.75, 0.5], [T.toc2 + 0.14, XP - 0.15, -2.8, 0.34], [T.p2m, XP - 0.12, -2.8, 0.32]], T.toc2];
+  const [K, tc] = pa === "P2i" ? [[[T.p2i, 0.42, -2.1, 0.5], [T.toc1, -XP + 0.02, -3.35, -0.55], [T.toc1 + 0.16, -XP + 0.16, -3.3, -0.36], [T.p2c, -XP + 0.12, -3.26, -0.34]], T.toc1] : [[[T.p2j, -0.3, -3.1, -0.34], [T.toc2, XP - 0.02, -2.75, 0.5], [T.toc2 + 0.14, XP - 0.15, -2.8, 0.34], [T.p2m, XP - 0.12, -2.8, 0.32]], T.toc2];
   let i = 0; while (i + 1 < K.length - 1 && K[i + 1][0] <= t) i++; const u = sg(t, K[i][0], K[i + 1][0]), e = i === 0 ? u * u * (0.6 + 0.4 * u) : eo(u), v = lerpV(K[i].slice(1), K[i + 1].slice(1), e);
   const h = t > tc ? 0.035 * Math.exp(-(t - tc) * 14) * Math.abs(Math.sin((t - tc) * 22)) : 0;
   return { x: MX + v[0], y: CJ.piso + 0.008 + h, z: v[1], g: v[2], r: t > tc ? 0.16 * Math.exp(-(t - tc) * 9) * Math.sin((t - tc) * 18) : 0 };
 }
 const viraje = (t) => (t < T.p2c - 0.02 ? eio(sg(t, T.p2i - 0.2, T.p2i + 0.35)) : t < T.p2j - 0.25 ? 1 - 1.2 * eio(sg(t, T.p2c + 0.1, T.p2j - 0.25)) : -0.2 - 0.8 * eio(sg(t, T.p2j - 0.25, T.p2j + 0.2)) + (t > T.p2m ? 0.7 * sg(t, T.p2m, T.p2m + 0.3) : 0));
 // P3g: del asiento a las manos del Ruso y a la ventanilla (mundo, la base de la caja)
-const cajaGpos = (t) => { const a = eio(sg(t, T.alza, T.alza + 0.26)), b = eio(sg(t, T.alza + 0.2, T.p4 - 0.02)); return V3(BX + lerp(lerp(PUESTO.x, PUESTO.x + 0.08, a), -0.98, b), lerp(lerp(PUESTO.y, 0.86, a), 1.06, b), PUESTO.z + 0.02 * a); };
-const corre = (t) => 4.4 * Math.pow(Math.max(0, t - T.q5x + 0.1), 1.6);        // Q5x: arranca; la calle corre hacia atrás
+const cajaGpos = (t) => { const a = eio(sg(t, T.alza, T.alza + 0.26)), b = eio(sg(t, T.alza + 0.2, T.p4 - 0.02)); return V3(BX + lerp(lerp(PUESTO.x, PUESTO.x + 0.08, a), -0.84, b), lerp(lerp(PUESTO.y, 0.8, a), 0.95, b), PUESTO.z + 0.02 * a); };
+const corre = (t) => 9 * Math.pow(Math.max(0, t - T.q5x + 0.12), 1.7);        // Q5x: arranca; la calle corre hacia atrás
 const T_FILA = (t) => (t - T.p2a) * 7.5 + 1.2;
 // ================= RENDER =================
 function orientar(obj, dir, frente) { const y = dir.clone().normalize(), z = frente.clone().addScaledVector(y, -frente.dot(y)).normalize(), x = new THREE.Vector3().crossVectors(y, z); obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); }
@@ -856,7 +858,7 @@ const COSTURA = new THREE.Group(); { for (const [h, c, o] of [[22, C.navy, 34], 
 const DEDO = crearManoToque(ELENCO.clienta.piel); DEDO.add(mesh(new THREE.CylinderGeometry(0.05, 0.075, 0.9, 20), mat(MARCA.cr, 0.7), 0.0, -0.47, -0.004)); DEDO.add(mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.05, 20), mat(MARCA.cr2, 0.7), 0, -0.03, -0.004)); camera.add(DEDO); DEDO.traverse((o) => { if (o.isMesh) { o.layers.set(1); o.castShadow = o.receiveShadow = false; o.renderOrder = 50; } });
 { const h = new THREE.HemisphereLight(0xfdfbf4, 0xa39a88, 2.0), d = new THREE.DirectionalLight(0xfff6ea, 1.2); d.position.set(-0.5, 1, 1.5); camera.add(d, d.target); d.target.position.set(0, 0, -1); scene.add(h); h.layers.set(1); d.layers.set(1); }
 function ponerDedo(px, py, s) { DEDO.visible = s > 0.01; if (!DEDO.visible) return; const z = 0.8, k = halfK() * z; DEDO.rotation.set(-0.25, 0, 0.42); DEDO.updateMatrix(); const pt = DEDO.userData.punta.clone().applyEuler(DEDO.rotation); DEDO.position.set((px - 540 + 260 * (1 - s)) * k - pt.x, (960 - py - 1150 * (1 - s)) * k - pt.y, -z - pt.z); }
-const LUGAR = (pa) => (["P2c", "P2m", "P3", "P3u", "P3g", "Q4", "Q5", "Q5u", "Q5x"].includes(pa) ? "cab" : pa === "Q1b" ? "ofi" : pa === "Q1" || pa === "Q2g" ? "cal" : "mue");
+const LUGAR = (pa) => (["P2c", "P2m", "P3", "P3u", "P3g", "Q4", "Q5", "Q5u"].includes(pa) ? "cab" : pa === "Q1b" ? "ofi" : pa === "Q1" || pa === "Q2g" || pa === "Q5x" ? "cal" : "mue");
 const ADENTRO = ["P1i", "P2a", "P2i", "P2j"], ESQ = new Set();
 const setS = (s) => { if (sol.shadow.camera.right !== s) { Object.assign(sol.shadow.camera, { left: -s, right: s, top: s, bottom: -s }); sol.shadow.camera.updateProjectionMatrix(); } };
 const FONDO = { cal: 0xbcdcf2, mue: 0xc6def0, cab: 0xbcdcf2, ofi: 0x4a6690 };
@@ -883,23 +885,23 @@ function renderAt(tIn) {
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
   camera.updateMatrixWorld(true);
   // ---- la cabina ----
-  const mano0 = ["P2c", "P2m", "Q5x"].includes(pa);   // manejando: las manos en el volante
+  const mano0 = ["P2c", "P2m"].includes(pa);   // manejando: las manos en el volante
   if (L === "cab") {
-    const anda = pa === "P2c" || pa === "P2m"; FILA.visible = anda; PARADO.visible = !anda; FILA.position.z = -((T_FILA(t)) % PASO_F) + 6.7 * 3; PARADO.position.z = 0.35 - (pa === "Q5x" ? corre(t) : 0);
-    if (anda || pa === "Q5x") VOLANTE.position.set(0.5, 0.94, 0.47); else VOLANTE.position.set(0.64, 0.72, 0.84); VOLANTE.rotation.set(anda || pa === "Q5x" ? -0.42 : -0.95, 0, anda ? 0.5 * viraje(t) : 0); VOLANTE.visible = mano0; CAB.position.y = anda ? 0.008 * Math.sin(t * 13) : pa === "Q5x" ? 0.006 * Math.sin(t * 15) : 0; CAB.updateMatrixWorld(true);
+    const anda = pa === "P2c" || pa === "P2m"; FILA.visible = anda; PARADO.visible = !anda; FILA.position.z = -((T_FILA(t)) % PASO_F) + 6.7 * 3; PARADO.position.z = 0.35;
+    if (anda) VOLANTE.position.set(0.5, 0.94, 0.47); else VOLANTE.position.set(0.64, 0.72, 0.84); VOLANTE.rotation.set(anda ? -0.42 : -0.95, 0, anda ? 0.5 * viraje(t) : 0); VOLANTE.visible = mano0; CAB.position.y = anda ? 0.008 * Math.sin(t * 13) : 0; CAB.updateMatrixWorld(true);
   }
   // ---- LA CAJITA y su cinturón ----
-  CAJITA.visible = true; CAJITA.rotation.set(0, 0, 0); CINTO_P.visible = pa === "P3" || pa === "Q4" || (pa === "P3g" && t < T.alza - 0.04); CINTO_S.visible = L === "cab" && !CINTO_P.visible && !mano0 || pa === "Q5x";
+  CAJITA.visible = true; CAJITA.rotation.set(0, 0, 0); CINTO_P.visible = pa === "P3" || pa === "Q4" || (pa === "P3g" && t < T.alza - 0.04); CINTO_S.visible = L === "cab" && !CINTO_P.visible && !mano0;
   if (pa === "P3" || pa === "Q4" || (pa === "P3g" && t < T.alza)) { CAJITA.position.set(BX + PUESTO.x, PUESTO.y, PUESTO.z); CAJITA.rotation.y = PUESTO.giro; }
   else if (pa === "P3g") { CAJITA.position.copy(cajaGpos(t)); CAJITA.rotation.y = lerp(PUESTO.giro, Math.PI / 2, eio(sg(t, T.alza, T.alza + 0.3))); }
-  else if (pa === "P1" || pa === "P1i" || pa === "P1n" || pa === "P2a") { CAJITA.position.set(MX - 0.15, CJ.piso + 0.008, Z_CAJA); CAJITA.rotation.y = pa === "P1i" || pa === "P2a" ? 0.1 : 0.06; }
+  else if (pa === "P1" || pa === "P1i" || pa === "P1n" || pa === "P2a") { CAJITA.position.set(pa === "P1i" || pa === "P2a" ? MX : MX - 0.15, CJ.piso + 0.008, Z_CAJA); CAJITA.rotation.y = pa === "P1i" || pa === "P2a" ? 0.1 : 0.06; }
   else if (pa === "P2i" || pa === "P2j") { const c = cajaSuelta(t, pa); CAJITA.position.set(c.x, c.y, c.z); CAJITA.rotation.set(0, c.g, c.r); }
   else if (pa === "Q3") { CAJITA.position.set(MX + 0.98, 0, -0.1); CAJITA.rotation.y = -0.3; }
   else if (pa === "Q3p") { CAJITA.position.set(PISO_W.x, 0, PISO_W.z); CAJITA.rotation.y = 0.12; }
   else if (!sp) CAJITA.visible = false;
   // ---- el camión y la zorra ----
-  CAMION.position.set(MX, 0, -0.45); CAMION.rotation.y = Math.PI; CAMION.userData.carga.visible = Q;
-  { const c = pa === "P2a" ? eio(sg(t, T.p2a + 0.06, T.chapa)) : pa === "P2i" || pa === "P2j" ? 1 : 0; for (const p of CAMION.userData.puertas) p.rotation.y = pa === "P2a" ? -p.userData.s * lerp(1.35, 0, c) : pa === "Q3c" ? -p.userData.s * angP(t) : p.userData.s * lerp(2.02, 0, c); }
+  if (pa === "Q5x") { CAMION.position.set(CX + 0.75 - corre(t), -0.14, 4.95); CAMION.rotation.y = -Math.PI / 2; } else { CAMION.position.set(MX, 0, -0.45); CAMION.rotation.y = Math.PI; } CAMION.userData.carga.visible = Q;
+  { const c = pa === "P2a" ? eio(sg(t, T.p2a + 0.06, T.chapa)) : pa === "P2i" || pa === "P2j" || pa === "Q5x" ? 1 : 0; for (const p of CAMION.userData.puertas) p.rotation.y = pa === "P2a" ? -p.userData.s * lerp(1.35, 0, c) : pa === "Q3c" ? -p.userData.s * angP(t) : p.userData.s * lerp(2.02, 0, c); }
   ZORRA.visible = PILA.visible = pa === "Q4"; if (pa === "Q4") { ZORRA.position.set(BX - 3.15, -0.95, -1.35); ZORRA.rotation.set(0, Math.PI / 2 + 0.1, 0); PILA.position.set(BX - 2.85, -0.95, -2.35); PILA.rotation.y = Math.PI / 2 - 0.12; }
   // ---- personajes ----
   for (const p of TODOS) { p.raiz.visible = false; p.cabeza.visible = true; for (const b of p.brazos) b.mano.visible = b.bola.visible = b.sup1.visible = b.codo.visible = b.ante.visible = true; }
@@ -920,7 +922,7 @@ function renderAt(tIn) {
   PROY = null;
   // ---- pasadas: la escena (capa 0; dos si está partida) y lo pegado a la cámara (capa 1) ----
   const escena = (lug, cam) => {
-    CAL.visible = lug === "cal"; CAB.visible = lug === "cab"; MUE.visible = lug === "mue"; OFI.visible = lug === "ofi"; CAMION.visible = lug === "mue" && !sp && pa !== "P4r" && pa !== "Q3p"; luces(lug, pa); scene.background.setHex(FONDO[lug]);
+    CAL.visible = lug === "cal"; CAB.visible = lug === "cab"; MUE.visible = lug === "mue"; OFI.visible = lug === "ofi"; CAMION.visible = pa === "Q5x" || lug === "mue" && !sp && pa !== "P4r" && pa !== "Q3p"; luces(lug, pa); scene.background.setHex(FONDO[lug]);
     for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(cam.position); renderer.render(scene, cam);
   };
   camera.layers.set(0);
@@ -944,9 +946,10 @@ function manos(t, pa, PR) {
   if (pa === "Q1" || pa === "Q2g") enMano(CEL_G, graciela, 1, 1.35, 0.3);
   if (pa === "Q1b") { const u = eio(sg(t, T.r13 - 0.3, T.r13 + 0.02)), p = mp(ruben, 1); CEL_P.visible = true; CEL_P.scale.setScalar(lerp(1.7, 2.35, u)); CEL_P.position.copy(p).add(V3(lerp(0, -0.02, u), lerp(0.12, 0.24, u), 0.05)); const c = ruben.cabeza.getWorldPosition(V3(0, 0, 0)).add(V3(0, 0.27, 0)); CEL_P.lookAt(c.lerp(camera.position, lerp(0.45, 1, u))); CEL_P.updateMatrixWorld(true); PULGAR.visible = true; PULGAR.position.copy(CEL_P.localToWorld(V3(0.043, -0.066, 0.016))); PULGAR.quaternion.copy(CEL_P.quaternion); PULGAR.rotateZ(0.75); }
   // el Ruso: el volante, y la puerta del camión
-  if (["P2c", "P2m", "Q5x"].includes(pa)) [-1, 1].forEach((sx, i) => { const b = ruso.brazos[sx > 0 ? 0 : 1], P = PUNOS[i], an = sx * 0.92; b.mano.visible = false; P.visible = true; P.scale.setScalar(1.15); const c = VOLANTE.localToWorld(V3(0.21 * Math.sin(an), 0.21 * Math.cos(an), 0)), rad = V3(Math.sin(an), Math.cos(an), 0).transformDirection(VOLANTE.matrixWorld), nz = V3(0, 0, 1).transformDirection(VOLANTE.matrixWorld), tg = new THREE.Vector3().crossVectors(rad, nz); P.position.copy(c); P.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tg, rad, nz)); });
+  if (["P2c", "P2m"].includes(pa)) [-1, 1].forEach((sx, i) => { const b = ruso.brazos[sx > 0 ? 0 : 1], P = PUNOS[i], an = sx * 0.92; b.mano.visible = false; P.visible = true; P.scale.setScalar(1.15); const c = VOLANTE.localToWorld(V3(0.21 * Math.sin(an), 0.21 * Math.cos(an), 0)), rad = V3(Math.sin(an), Math.cos(an), 0).transformDirection(VOLANTE.matrixWorld), nz = V3(0, 0, 1).transformDirection(VOLANTE.matrixWorld), tg = new THREE.Vector3().crossVectors(rad, nz); P.position.copy(c); P.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tg, rad, nz)); });
   if (pa === "P1" || pa === "Q3") ponerMano(PALMAS.uI, ruso, 0, 1.15, V3(0.1, 0.98, 0.1), V3(0.3, 0, 1));
   if (pa === "Q2g") { const u = sg(t, T.g14, T.g14 + 0.1); if (u > 0.3) ponerMano(PALMAS.gI, graciela, 0, 1.2, V3(0.3, 0.95, 0.1), haciaCamV(mp(graciela, 0))); }
+  if (pa === "Q5x") { ponerMano(PALMAS.nI, nico, 0, 1.15, V3(-0.1, 1, 0.15), haciaCamV(mp(nico, 0))); ponerMano(TOQUE.nD, nico, 1, 1.1, V3(0.85, 0.5, 0.1), haciaCamV(mp(nico, 1))); }
   if (pa === "C") ponerMano(PALMAS.rI, ruben, 0, 1.2, V3(0.55, 0.45, 0.6), V3(-0.2, 1, 0.5));
 }
 const enManoB = (C_, per, i, e) => { const p = manoPos(per, i); C_.visible = true; C_.scale.setScalar(e); C_.position.copy(p).add(V3(0, 0.1, 0.03)); const c = per.cabeza.getWorldPosition(V3(0, 0, 0)).add(V3(0, 0.27, 0)); C_.lookAt(c.lerp(camB.position, 0.2)); };

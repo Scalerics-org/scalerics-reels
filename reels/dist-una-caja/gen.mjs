@@ -56,7 +56,7 @@ T.q2 = r2(fin("r13") + 0.1); T.toca = r2(T.q2 + 1.66); T.q2g = r2(T.toca + 0.2);
 // Q3 · miércoles, 8:00: el cuadro 0, lleno: "¿Y la carga?" / "Ahí." · las puertas · la cajita en el piso
 T.q3 = r2(T.sale + 0.95); T.r1b = r2(T.q3 + 0.06); T.u2b = r2(fin("r1b") + 0.14); T.cierra = r2(fin("u2b") + 0.06); T.chapa2 = r2(T.cierra + 0.52); T.q3p = r2(T.chapa2 + 0.24);
 // el panel
-T.q4p = r2(T.q3p + 0.92); T.cero = r2(T.q4p + 0.3);
+T.q4p = r2(T.q3p + 0.92); T.cero = r2(T.q4p + 0.22);
 // Q4 · la ventanilla: "¿Viene adelante?" / "Atrás no hay lugar." · Q5 el asiento vacío: "Ruso, ¿me llevás?" · la pausa · "Te faltan diez mil." · arranca
 T.q4 = r2(T.q4p + 1.34); T.g7b = r2(T.q4 + 0.5); T.u15 = r2(fin("g7b") + 0.16); T.q5 = r2(fin("u15") + 0.26);
 T.n16 = r2(T.q5 + 0.34); T.mira = r2(fin("n16") + 0.04); T.q5u = r2(T.mira + 0.5); T.u17 = r2(T.q5u + 0.2); T.q5x = r2(fin("u17") + 0.16);

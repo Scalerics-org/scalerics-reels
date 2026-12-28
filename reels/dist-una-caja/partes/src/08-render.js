@@ -10,7 +10,7 @@ const COSTURA = new THREE.Group(); { for (const [h, c, o] of [[22, C.navy, 34], 
 const DEDO = crearManoToque(ELENCO.clienta.piel); DEDO.add(mesh(new THREE.CylinderGeometry(0.05, 0.075, 0.9, 20), mat(MARCA.cr, 0.7), 0.0, -0.47, -0.004)); DEDO.add(mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.05, 20), mat(MARCA.cr2, 0.7), 0, -0.03, -0.004)); camera.add(DEDO); DEDO.traverse((o) => { if (o.isMesh) { o.layers.set(1); o.castShadow = o.receiveShadow = false; o.renderOrder = 50; } });
 { const h = new THREE.HemisphereLight(0xfdfbf4, 0xa39a88, 2.0), d = new THREE.DirectionalLight(0xfff6ea, 1.2); d.position.set(-0.5, 1, 1.5); camera.add(d, d.target); d.target.position.set(0, 0, -1); scene.add(h); h.layers.set(1); d.layers.set(1); }
 function ponerDedo(px, py, s) { DEDO.visible = s > 0.01; if (!DEDO.visible) return; const z = 0.8, k = halfK() * z; DEDO.rotation.set(-0.25, 0, 0.42); DEDO.updateMatrix(); const pt = DEDO.userData.punta.clone().applyEuler(DEDO.rotation); DEDO.position.set((px - 540 + 260 * (1 - s)) * k - pt.x, (960 - py - 1150 * (1 - s)) * k - pt.y, -z - pt.z); }
-const LUGAR = (pa) => (["P2c", "P2m", "P3", "P3u", "P3g", "Q4", "Q5", "Q5u", "Q5x"].includes(pa) ? "cab" : pa === "Q1b" ? "ofi" : pa === "Q1" || pa === "Q2g" ? "cal" : "mue");
+const LUGAR = (pa) => (["P2c", "P2m", "P3", "P3u", "P3g", "Q4", "Q5", "Q5u"].includes(pa) ? "cab" : pa === "Q1b" ? "ofi" : pa === "Q1" || pa === "Q2g" || pa === "Q5x" ? "cal" : "mue");
 const ADENTRO = ["P1i", "P2a", "P2i", "P2j"], ESQ = new Set();
 const setS = (s) => { if (sol.shadow.camera.right !== s) { Object.assign(sol.shadow.camera, { left: -s, right: s, top: s, bottom: -s }); sol.shadow.camera.updateProjectionMatrix(); } };
 const FONDO = { cal: 0xbcdcf2, mue: 0xc6def0, cab: 0xbcdcf2, ofi: 0x4a6690 };
@@ -37,23 +37,23 @@ function renderAt(tIn) {
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
   camera.updateMatrixWorld(true);
   // ---- la cabina ----
-  const mano0 = ["P2c", "P2m", "Q5x"].includes(pa);   // manejando: las manos en el volante
+  const mano0 = ["P2c", "P2m"].includes(pa);   // manejando: las manos en el volante
   if (L === "cab") {
-    const anda = pa === "P2c" || pa === "P2m"; FILA.visible = anda; PARADO.visible = !anda; FILA.position.z = -((T_FILA(t)) % PASO_F) + 6.7 * 3; PARADO.position.z = 0.35 - (pa === "Q5x" ? corre(t) : 0);
-    if (anda || pa === "Q5x") VOLANTE.position.set(0.5, 0.94, 0.47); else VOLANTE.position.set(0.64, 0.72, 0.84); VOLANTE.rotation.set(anda || pa === "Q5x" ? -0.42 : -0.95, 0, anda ? 0.5 * viraje(t) : 0); VOLANTE.visible = mano0; CAB.position.y = anda ? 0.008 * Math.sin(t * 13) : pa === "Q5x" ? 0.006 * Math.sin(t * 15) : 0; CAB.updateMatrixWorld(true);
+    const anda = pa === "P2c" || pa === "P2m"; FILA.visible = anda; PARADO.visible = !anda; FILA.position.z = -((T_FILA(t)) % PASO_F) + 6.7 * 3; PARADO.position.z = 0.35;
+    if (anda) VOLANTE.position.set(0.5, 0.94, 0.47); else VOLANTE.position.set(0.64, 0.72, 0.84); VOLANTE.rotation.set(anda ? -0.42 : -0.95, 0, anda ? 0.5 * viraje(t) : 0); VOLANTE.visible = mano0; CAB.position.y = anda ? 0.008 * Math.sin(t * 13) : 0; CAB.updateMatrixWorld(true);
   }
   // ---- LA CAJITA y su cinturón ----
-  CAJITA.visible = true; CAJITA.rotation.set(0, 0, 0); CINTO_P.visible = pa === "P3" || pa === "Q4" || (pa === "P3g" && t < T.alza - 0.04); CINTO_S.visible = L === "cab" && !CINTO_P.visible && !mano0 || pa === "Q5x";
+  CAJITA.visible = true; CAJITA.rotation.set(0, 0, 0); CINTO_P.visible = pa === "P3" || pa === "Q4" || (pa === "P3g" && t < T.alza - 0.04); CINTO_S.visible = L === "cab" && !CINTO_P.visible && !mano0;
   if (pa === "P3" || pa === "Q4" || (pa === "P3g" && t < T.alza)) { CAJITA.position.set(BX + PUESTO.x, PUESTO.y, PUESTO.z); CAJITA.rotation.y = PUESTO.giro; }
   else if (pa === "P3g") { CAJITA.position.copy(cajaGpos(t)); CAJITA.rotation.y = lerp(PUESTO.giro, Math.PI / 2, eio(sg(t, T.alza, T.alza + 0.3))); }
-  else if (pa === "P1" || pa === "P1i" || pa === "P1n" || pa === "P2a") { CAJITA.position.set(MX - 0.15, CJ.piso + 0.008, Z_CAJA); CAJITA.rotation.y = pa === "P1i" || pa === "P2a" ? 0.1 : 0.06; }
+  else if (pa === "P1" || pa === "P1i" || pa === "P1n" || pa === "P2a") { CAJITA.position.set(pa === "P1i" || pa === "P2a" ? MX : MX - 0.15, CJ.piso + 0.008, Z_CAJA); CAJITA.rotation.y = pa === "P1i" || pa === "P2a" ? 0.1 : 0.06; }
   else if (pa === "P2i" || pa === "P2j") { const c = cajaSuelta(t, pa); CAJITA.position.set(c.x, c.y, c.z); CAJITA.rotation.set(0, c.g, c.r); }
   else if (pa === "Q3") { CAJITA.position.set(MX + 0.98, 0, -0.1); CAJITA.rotation.y = -0.3; }
   else if (pa === "Q3p") { CAJITA.position.set(PISO_W.x, 0, PISO_W.z); CAJITA.rotation.y = 0.12; }
   else if (!sp) CAJITA.visible = false;
   // ---- el camión y la zorra ----
-  CAMION.position.set(MX, 0, -0.45); CAMION.rotation.y = Math.PI; CAMION.userData.carga.visible = Q;
-  { const c = pa === "P2a" ? eio(sg(t, T.p2a + 0.06, T.chapa)) : pa === "P2i" || pa === "P2j" ? 1 : 0; for (const p of CAMION.userData.puertas) p.rotation.y = pa === "P2a" ? -p.userData.s * lerp(1.35, 0, c) : pa === "Q3c" ? -p.userData.s * angP(t) : p.userData.s * lerp(2.02, 0, c); }
+  if (pa === "Q5x") { CAMION.position.set(CX + 0.75 - corre(t), -0.14, 4.95); CAMION.rotation.y = -Math.PI / 2; } else { CAMION.position.set(MX, 0, -0.45); CAMION.rotation.y = Math.PI; } CAMION.userData.carga.visible = Q;
+  { const c = pa === "P2a" ? eio(sg(t, T.p2a + 0.06, T.chapa)) : pa === "P2i" || pa === "P2j" || pa === "Q5x" ? 1 : 0; for (const p of CAMION.userData.puertas) p.rotation.y = pa === "P2a" ? -p.userData.s * lerp(1.35, 0, c) : pa === "Q3c" ? -p.userData.s * angP(t) : p.userData.s * lerp(2.02, 0, c); }
   ZORRA.visible = PILA.visible = pa === "Q4"; if (pa === "Q4") { ZORRA.position.set(BX - 3.15, -0.95, -1.35); ZORRA.rotation.set(0, Math.PI / 2 + 0.1, 0); PILA.position.set(BX - 2.85, -0.95, -2.35); PILA.rotation.y = Math.PI / 2 - 0.12; }
   // ---- personajes ----
   for (const p of TODOS) { p.raiz.visible = false; p.cabeza.visible = true; for (const b of p.brazos) b.mano.visible = b.bola.visible = b.sup1.visible = b.codo.visible = b.ante.visible = true; }
@@ -74,7 +74,7 @@ function renderAt(tIn) {
   PROY = null;
   // ---- pasadas: la escena (capa 0; dos si está partida) y lo pegado a la cámara (capa 1) ----
   const escena = (lug, cam) => {
-    CAL.visible = lug === "cal"; CAB.visible = lug === "cab"; MUE.visible = lug === "mue"; OFI.visible = lug === "ofi"; CAMION.visible = lug === "mue" && !sp && pa !== "P4r" && pa !== "Q3p"; luces(lug, pa); scene.background.setHex(FONDO[lug]);
+    CAL.visible = lug === "cal"; CAB.visible = lug === "cab"; MUE.visible = lug === "mue"; OFI.visible = lug === "ofi"; CAMION.visible = pa === "Q5x" || lug === "mue" && !sp && pa !== "P4r" && pa !== "Q3p"; luces(lug, pa); scene.background.setHex(FONDO[lug]);
     for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(cam.position); renderer.render(scene, cam);
   };
   camera.layers.set(0);
@@ -98,9 +98,10 @@ function manos(t, pa, PR) {
   if (pa === "Q1" || pa === "Q2g") enMano(CEL_G, graciela, 1, 1.35, 0.3);
   if (pa === "Q1b") { const u = eio(sg(t, T.r13 - 0.3, T.r13 + 0.02)), p = mp(ruben, 1); CEL_P.visible = true; CEL_P.scale.setScalar(lerp(1.7, 2.35, u)); CEL_P.position.copy(p).add(V3(lerp(0, -0.02, u), lerp(0.12, 0.24, u), 0.05)); const c = ruben.cabeza.getWorldPosition(V3(0, 0, 0)).add(V3(0, 0.27, 0)); CEL_P.lookAt(c.lerp(camera.position, lerp(0.45, 1, u))); CEL_P.updateMatrixWorld(true); PULGAR.visible = true; PULGAR.position.copy(CEL_P.localToWorld(V3(0.043, -0.066, 0.016))); PULGAR.quaternion.copy(CEL_P.quaternion); PULGAR.rotateZ(0.75); }
   // el Ruso: el volante, y la puerta del camión
-  if (["P2c", "P2m", "Q5x"].includes(pa)) [-1, 1].forEach((sx, i) => { const b = ruso.brazos[sx > 0 ? 0 : 1], P = PUNOS[i], an = sx * 0.92; b.mano.visible = false; P.visible = true; P.scale.setScalar(1.15); const c = VOLANTE.localToWorld(V3(0.21 * Math.sin(an), 0.21 * Math.cos(an), 0)), rad = V3(Math.sin(an), Math.cos(an), 0).transformDirection(VOLANTE.matrixWorld), nz = V3(0, 0, 1).transformDirection(VOLANTE.matrixWorld), tg = new THREE.Vector3().crossVectors(rad, nz); P.position.copy(c); P.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tg, rad, nz)); });
+  if (["P2c", "P2m"].includes(pa)) [-1, 1].forEach((sx, i) => { const b = ruso.brazos[sx > 0 ? 0 : 1], P = PUNOS[i], an = sx * 0.92; b.mano.visible = false; P.visible = true; P.scale.setScalar(1.15); const c = VOLANTE.localToWorld(V3(0.21 * Math.sin(an), 0.21 * Math.cos(an), 0)), rad = V3(Math.sin(an), Math.cos(an), 0).transformDirection(VOLANTE.matrixWorld), nz = V3(0, 0, 1).transformDirection(VOLANTE.matrixWorld), tg = new THREE.Vector3().crossVectors(rad, nz); P.position.copy(c); P.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tg, rad, nz)); });
   if (pa === "P1" || pa === "Q3") ponerMano(PALMAS.uI, ruso, 0, 1.15, V3(0.1, 0.98, 0.1), V3(0.3, 0, 1));
   if (pa === "Q2g") { const u = sg(t, T.g14, T.g14 + 0.1); if (u > 0.3) ponerMano(PALMAS.gI, graciela, 0, 1.2, V3(0.3, 0.95, 0.1), haciaCamV(mp(graciela, 0))); }
+  if (pa === "Q5x") { ponerMano(PALMAS.nI, nico, 0, 1.15, V3(-0.1, 1, 0.15), haciaCamV(mp(nico, 0))); ponerMano(TOQUE.nD, nico, 1, 1.1, V3(0.85, 0.5, 0.1), haciaCamV(mp(nico, 1))); }
   if (pa === "C") ponerMano(PALMAS.rI, ruben, 0, 1.2, V3(0.55, 0.45, 0.6), V3(-0.2, 1, 0.5));
 }
 const enManoB = (C_, per, i, e) => { const p = manoPos(per, i); C_.visible = true; C_.scale.setScalar(e); C_.position.copy(p).add(V3(0, 0.1, 0.03)); const c = per.cabeza.getWorldPosition(V3(0, 0, 0)).add(V3(0, 0.27, 0)); C_.lookAt(c.lerp(camB.position, 0.2)); };

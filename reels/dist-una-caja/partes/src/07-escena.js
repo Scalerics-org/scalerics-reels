@@ -26,12 +26,12 @@ const CAM_I = [MX + 0.06, 1.86, -3.35, MX + 0.02, 1.36, 0.4, 50];               
 const CAM_1N = [MX + 0.06, 1.6, 3.5, MX - 0.0, 1.6, 0.5, 48];
 const CAM_3C = [MX + 0.05, 1.75, 4.2, MX, 2.0, -0.5, 54];
 const CAM_2I = [MX + 0.74, 2.85, -0.95, MX - 0.1, 1.05, -2.75, 54];              // adentro, desde arriba, junto a las puertas
-const CAM_2J = [MX - 0.74, 2.85, -0.95, MX + 0.1, 1.05, -2.75, 54];
+const CAM_2J = [MX - 0.74, 2.85, -0.95, MX + 0.36, 1.05, -2.75, 54];
 const CAM_2C = [BX + 0.72, 1.66, 2.55, BX + 0.3, 1.58, 0.0, 44];                // la cabina de frente
 const CAM_2M = [BX + 0.62, 1.6, 2.1, BX + 0.46, 1.56, 0.1, 40];
 const CAM_V = [BX + 2.36, 1.66, 1.38, BX - 0.5, 1.3, 0.0, 49];                 // LA VENTANILLA (P3, Q4 y Q5), desde el lado del volante
 const CAM_U = [BX - 0.3, 1.62, 2.1, BX + 0.5, 1.72, 0.05, 43];                  // primer plano del Ruso
-const CAM_X = [BX + 0.75, 1.66, 2.05, BX - 0.42, 1.42, -0.2, 52];                 // Q5x: arranca; por la ventanilla, Nico queda atrás
+const CAM_X = [CX + 0.42, 1.55, 9.4, CX + 0.42, 1.42, 2.6, 25];                 // Q5x: arranca; el camión se va y Nico queda en la vereda
 const CAM_4A = [CX + 0.05, 1.62, 3.0, CX + 0.05, 1.56, 0.6, 44], CAM_4B = [MX + 0.0, 1.56, 3.4, MX, 1.38, 0.7, 38];   // la partida: arriba Graciela, abajo los dos
 const CAM_4R = [MX + 0.05, 1.5, 4.1, MX + 0.02, 1.16, 0.7, 47];
 const CAM_Q1 = [CX + 0.35, 1.52, 3.6, CX + 0.02, 1.62, 0.3, 47];
@@ -76,13 +76,13 @@ function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1
 // la cajita suelta en el camión: por tabla de claves [t, x, z, giro]; pega contra la pared en T.toc1 / T.toc2 y rebota poco
 const XP = CJ.W / 2 - 0.1 - CB.x / 2 - 0.03;
 function cajaSuelta(t, pa) {
-  const [K, tc] = pa === "P2i" ? [[[T.p2i, 0.62, -1.75, 0.5], [T.toc1, -XP + 0.02, -3.35, -0.55], [T.toc1 + 0.16, -XP + 0.16, -3.3, -0.36], [T.p2c, -XP + 0.12, -3.26, -0.34]], T.toc1] : [[[T.p2j, -0.55, -3.1, -0.34], [T.toc2, XP - 0.02, -2.75, 0.5], [T.toc2 + 0.14, XP - 0.15, -2.8, 0.34], [T.p2m, XP - 0.12, -2.8, 0.32]], T.toc2];
+  const [K, tc] = pa === "P2i" ? [[[T.p2i, 0.42, -2.1, 0.5], [T.toc1, -XP + 0.02, -3.35, -0.55], [T.toc1 + 0.16, -XP + 0.16, -3.3, -0.36], [T.p2c, -XP + 0.12, -3.26, -0.34]], T.toc1] : [[[T.p2j, -0.3, -3.1, -0.34], [T.toc2, XP - 0.02, -2.75, 0.5], [T.toc2 + 0.14, XP - 0.15, -2.8, 0.34], [T.p2m, XP - 0.12, -2.8, 0.32]], T.toc2];
   let i = 0; while (i + 1 < K.length - 1 && K[i + 1][0] <= t) i++; const u = sg(t, K[i][0], K[i + 1][0]), e = i === 0 ? u * u * (0.6 + 0.4 * u) : eo(u), v = lerpV(K[i].slice(1), K[i + 1].slice(1), e);
   const h = t > tc ? 0.035 * Math.exp(-(t - tc) * 14) * Math.abs(Math.sin((t - tc) * 22)) : 0;
   return { x: MX + v[0], y: CJ.piso + 0.008 + h, z: v[1], g: v[2], r: t > tc ? 0.16 * Math.exp(-(t - tc) * 9) * Math.sin((t - tc) * 18) : 0 };
 }
 const viraje = (t) => (t < T.p2c - 0.02 ? eio(sg(t, T.p2i - 0.2, T.p2i + 0.35)) : t < T.p2j - 0.25 ? 1 - 1.2 * eio(sg(t, T.p2c + 0.1, T.p2j - 0.25)) : -0.2 - 0.8 * eio(sg(t, T.p2j - 0.25, T.p2j + 0.2)) + (t > T.p2m ? 0.7 * sg(t, T.p2m, T.p2m + 0.3) : 0));
 // P3g: del asiento a las manos del Ruso y a la ventanilla (mundo, la base de la caja)
-const cajaGpos = (t) => { const a = eio(sg(t, T.alza, T.alza + 0.26)), b = eio(sg(t, T.alza + 0.2, T.p4 - 0.02)); return V3(BX + lerp(lerp(PUESTO.x, PUESTO.x + 0.08, a), -0.98, b), lerp(lerp(PUESTO.y, 0.86, a), 1.06, b), PUESTO.z + 0.02 * a); };
-const corre = (t) => 4.4 * Math.pow(Math.max(0, t - T.q5x + 0.1), 1.6);        // Q5x: arranca; la calle corre hacia atrás
+const cajaGpos = (t) => { const a = eio(sg(t, T.alza, T.alza + 0.26)), b = eio(sg(t, T.alza + 0.2, T.p4 - 0.02)); return V3(BX + lerp(lerp(PUESTO.x, PUESTO.x + 0.08, a), -0.84, b), lerp(lerp(PUESTO.y, 0.8, a), 0.95, b), PUESTO.z + 0.02 * a); };
+const corre = (t) => 9 * Math.pow(Math.max(0, t - T.q5x + 0.12), 1.7);        // Q5x: arranca; la calle corre hacia atrás
 const T_FILA = (t) => (t - T.p2a) * 7.5 + 1.2;
