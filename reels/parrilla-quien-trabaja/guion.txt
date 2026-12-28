@@ -1,0 +1,56 @@
+[sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas, en la hoja de turnos llena de tachones y en la flecha que da la vuelta a la heladera; la solución va en la interfaz recreada (el horario en el celular de Gastón, el aviso y la aprobación en el de Raúl, el panel "Hoy trabajan") · tiempos ESTIMADOS: 51,0 s · parte 1 0-21,2 · cartel 21,2-23,5 · parte 2 23,5-47,9 · cierre 47,9-51,0 · parte 2 + cierre 27,5 s = 54 %]
+[parte 1 · el problema · la parrilla de Raúl, el salón lleno y un solo mozo]
+[0-4,6 · P1 · cuadro 0: "PARRILLAS" gigante arriba (hasta 1,5 s) y después el chip "Sábado, 21:00." · Walter y Susana con la mano levantada; Fabián cruza con la bandeja cargada; Raúl en la parrilla, atrás · Walter ya está hablando]
+WALTER: ¿Quién atiende acá?
+[Fabián, sin frenar]
+FABIÁN: ¡Yo!
+[Raúl levanta la vista de las brasas: cuenta uno solo]
+RAÚL: ¿Y el otro mozo?
+[Fabián, ya yéndose]
+FABIÁN: Está en la hoja.
+[4,6-7,8 · P2 · la heladera de bebidas, con la hoja pegada: "SÁBADO · MOZOS" / "1. FABIÁN" / "2. GASTÓN", tachado, y una flecha a "LUCHO" · Raúl con el celular en altavoz · burbuja con el nombre: "GASTÓN · altavoz"]
+GASTÓN (altavoz): Cambié con Lucho.
+[7,8-12,0 · P3 · remate · "LUCHO" también está tachado; de ahí sale otra flecha que sigue en una servilleta pegada con cinta · burbuja "LUCHO · altavoz"]
+LUCHO (altavoz): Cambié con vos, Raúl.
+[la cámara sigue la flecha: se acaba la servilleta, sigue en un ticket, dobla la esquina de la heladera y termina en el costado, en un papelito: "RAÚL" · la música se corta · primer plano de Raúl, quieto 0,6 s]
+[12,0-15,4 · P3b · chip "El jueves, 19:00." · Raúl de frente a las brasas, con la pinza, dando vuelta la carne; Lucho le habla desde afuera del cuadro]
+LUCHO: Raúl, ¿me cubrís el sábado?
+[Raúl no levanta la vista]
+RAÚL: Sí, sí. Dale.
+[15,4-21,2 · P4 · remate del remate · chip "Sábado, 21:30." · la mesa del cuadro 0; Raúl con la bandeja y la libreta, el delantal de parrillero puesto · Susana le habla bajito, de buena onda]
+SUSANA: Decile al dueño que falta un mozo.
+[pausa de 0,7 s, sin música · Walter, que lo conoce, mira a Raúl y no dice nada]
+RAÚL: Ya sabe.
+[rótulo rojo apagado (≥ 2,2 s): "3 mesas se fueron sin pedir" / "10 cubiertos: $ 15.000" · Raúl a cámara (0,5 s) · stinger]
+NARRADOR: Un horario en el celular más tarde.
+[cartel · 21,2-23,5 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un horario" / "en el celular" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución · otra semana]
+[23,5-28,1 · Q1 · chip "Otro jueves, 17:00." · el celular de Gastón a pantalla llena: "Tu semana" · "Sábado · 20:00 a 1:00 · Salón" → toca [Pedir cambio] → "¿Con quién?" · "Lucho · libre ese día ✓" → toca · el mismo audio de P2, ahora optimista de más]
+GASTÓN: Cambié con Lucho.
+[la pantalla le contesta, grande: "Todavía no." / "Falta que Lucho acepte" / "Falta que Raúl apruebe" · abajo: "Hasta entonces, el turno es tuyo" · quieto 1,3 s]
+[28,1-32,0 · Q2 · chip "Jueves, 17:01." · el celular de Raúl, en el atril de la parrilla · inserto (1,2 s): "Sábado · Mozos: 1 de 2" gigante / "Falta 1 · Gastón pidió cambio" en rojo apagado]
+RAÚL: Falta uno el sábado.
+[Fabián, al lado, repasando una copa, tranquilo]
+FABIÁN: Hoy es jueves.
+[32,0-37,6 · Q3 · suena el celular: "Lucho aceptó" / "Falta tu aprobación" [Aprobar] · el MISMO encuadre de P3b: Raúl con las brasas, sin levantar la vista · el mismo audio]
+RAÚL: Sí, sí. Dale.
+[inserto: la pantalla no se mueve: "Falta tu aprobación" · pausa de 0,6 s, sin música · Fabián mira el celular, mira a Raúl]
+FABIÁN: Con el dedo.
+[Raúl deja la pinza y toca · pantalla llena (1,0 s): "Aprobado ✓" enorme en verde / "Avisados: Gastón ✓ Lucho ✓"]
+[37,6-39,0 · Q3b · sin voz · chip "Sábado, 20:45." · el celular de Raúl: "Hoy trabajan" · "Mozos: 2 de 2 ✓" gigante en verde · "Fabián" · "Lucho"]
+[39,0-43,0 · Q4 · chip "Sábado, 21:00." · el MISMO encuadre del cuadro 0; Raúl tranquilo en la parrilla · el mismo audio de P1]
+WALTER: ¿Quién atiende acá?
+[aparecen los dos, uno de cada lado · el mismo audio de P1]
+FABIÁN: ¡Yo!
+LUCHO: ¡Yo!
+[Walter mira a uno, mira al otro, encantado]
+WALTER: ¿Puedo elegir?
+[43,0-47,9 · Q5 · remate final · chip "Sábado, 23:50." · Raúl apoyado en la parrilla, el celular en la mano; Fabián pasa con la bandeja cargada, apurado]
+RAÚL: Fabián, ¿me cubrís el martes?
+[Fabián, sin frenar ni mirar, igual que Raúl en P3b]
+FABIÁN: Sí, sí. Dale.
+[pausa de 0,6 s, sin música · Raúl levanta el celular y se lo muestra: "Raúl te pide el martes" [Acepto]]
+RAÚL: Con el dedo.
+[Fabián se da vuelta, sonríe]
+[cierre · 47,9-51,0 · Raúl a cámara delante de la parrilla · tarjeta "Comentá" / "EQUIPO" (en el recuadro verde) / "y te mando cómo funciona para tu parrilla" · el último 1,5 s, abajo: "Los cambios de turno, aprobados y a la vista" / "scalerics.com" en verde]
+RAÚL: Comentá EQUIPO y te mando cómo funciona para tu parrilla.
