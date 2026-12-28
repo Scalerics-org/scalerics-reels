@@ -1,0 +1,36 @@
+# dist-una-caja · notas del constructor (28-12) · wip en reel/dist-una-caja
+
+Todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/, index.html, assets/audio/mezcla.wav). La escena 3D se edita en `partes/src/0*.js` y se arma con `./mk.sh` (nunca tocar assets/tres.js):
+01 luces · 02 la calle (x = 100), LA CAJITA (`CAJITA`, `CB`: 0,40 x 0,31 x 0,31 m), zorra, camión con interior, playa de carga (x = 180) · 03 la cabina (x = 140), el cinturón de la caja (`CINTO_P` puesto, `CINTO_S` suelto, `PUESTO`) y la oficina (x = 220) · 04 tarjetas · 05 pantallas (`barraCamion`) · 06 personajes y poses · 07 burbujas, cámaras, PLANOS y lo que se mueve (`cajaSuelta`, `cajaGpos`, `corre`) · 08 render.
+**CAM_0** es el encuadre madre (P1 y Q3); **CAM_V**, la ventanilla (P3, Q4 y Q5).
+
+## Comandos (desde reels/dist-una-caja)
+```
+bash partes/reintentar.sh ; bash partes/medir-tomas.sh   # ya hechos, NO repetir (partes/rec/medidas.tsv)
+bash partes/procesar.sh                                  # assets/voice/ desde las tomas elegidas (sin STT)
+./mk.sh ; node gen.mjs        # SINAUDIO=1 sin mezcla · MEDIR=1 stems · LIMPIO=1 portada
+python3 medir.py ; python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav ; python3 lineas.py ; python3 partes/pausas.py
+./pk.sh nombre p1+0.4 q3+1    # solo 3D · ./snap.sh "$(python3 cortes.py)" ct ; ./pasada-snap.sh p1 0.5 0
+bash partes/portada.sh        # fondo limpio + portada (pide el mp4 final)
+FPS=15 bash paso10.sh ; FPS=15 python3 cortes-mp4.py ; bash wip.sh "<paso>"
+```
+
+## Voces (elegidas por STT, tono y onda; nadie las escuchó). STT: 86 s, 44 tomas, una vez cada una
+Toma y tempo en `partes/procesar.sh`. r1, u2, g7 y n10 son el mismo archivo las dos veces.
+**Dudosas:** r1 "¿Y la carga?" (01-c; suena tres segundos después del cuadro 0 en el loop y otra vez en Q3) · u2 "Ahí." (02-d; el STT no reconoció otras dos tomas) · n4 (el STT oyó "si la prometí") · g7 "¿Viene adelante?" (termina bajando: que suene a pregunta) · u8 y u15 elegidas juntas (contorno parecido: sube y cae) · r18 (el STT oye "Comenta", como siempre) · g14 y n10, con el silencio interno recortado.
+Cartel: "mayorista" y "más" se ubicaron en el espectro (el STT los adelanta).
+
+## Duración: 51,8 s
+Parte 1 0-21,67 · cartel 21,67-24,05 · parte 2 24,05-49,10 · cierre 2,73. **Parte 2 + cierre 27,78 s = 54 %.**
+P1 0 (r1 0,04 · u2 1,02) · P1i 1,93 ("¿Sola?" 2,35) · P1n 3,10 · P2a 6,71 (puertas) · P2i 7,39 (TOC 8,05) · P2c 8,51 ("Perdón." 8,81) · P2j 9,72 (TOC 10,18) · P2m 10,44 · P3 11,06 ("¿Viene adelante?" 11,80) · P3u 12,97 (pausa; "Atrás se mareaba." 13,39) · P3g 14,75 · P4a 15,57 (partida) · P4r 18,64 (plata a la vista 3,0 s; Nico 19,26; stinger 21,15) ·
+Q1 24,05 · Q1c 25,27 ("Te faltan" 26,63-28,41) · Q1b 28,41 (r13 30,62) · Q2c 32,39 (toque 34,05) · Q2g 34,25 · Q2d 35,81 ("Sale el miércoles" 36,47-37,42) · Q3 37,42 · Q3c 39,01 (puertas) · Q3p 39,77 · Q4p 40,69 · Q4 42,03 · Q5 44,94 ("¿me llevás?" 45,28; pausa 46,58) · Q5u 47,08 ("Te faltan diez mil." 47,28) · Q5x 48,44 · C 49,10.
+
+## Qué cambió del plan
+- **P1:** Nico va del lado del Ruso, un paso atrás: si no, tapaba la cajita. Así en el plano a dos la caja queda entre Rubén y Nico. La caja mide 0,40 m (el máximo que daba el plan).
+- **P2a:** las puertas se ven cerrarse desde adentro, con Rubén y Nico afuera.
+- **Q3c (plano nuevo, 0,76 s):** Rubén y el Ruso empujan las puertas; con el encuadre madre las hojas los atravesaban. No está el "Rubén asiente".
+- **P3, Q4 y Q5:** sin volante a la vista (tapaba la caja); la cabina está cortada como maqueta. La cinta del cinturón cruza la etiqueta: se lee "ACEITU…S".
+- **P3g:** corta mientras el Ruso le alcanza la caja; el pase de manos no se ve entero.
+- **Q5x:** en vez de la calle corriendo por la ventanilla (Nico quedaba tapado por el Ruso), se ve de afuera: el camión sale de cuadro y Nico queda contando con los dedos.
+- **Q1c:** hasta que entra "Te faltan $ 10.000" ese lugar muestra "Tu pedido $ 2.000"; en Q2d, el mínimo mientras se llena la barra. Un casillero del camión = $ 1.000.
+- "ACEITUNAS" en verde oscuro (el de marca no se leía sobre crema).

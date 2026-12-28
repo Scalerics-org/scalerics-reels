@@ -754,7 +754,7 @@ function poseGraciela(t, pa) {
     const Q = pa === "Q2g", cam = Q ? CAM_2G : CAM_Q1, pr = parado(CX + 0.05, 0.6, t, cam, AC(cam), 0, VC(cam), Q ? E_CONTENTO : E_CALMO, 0.5), f = V3(CX - 0.16, 1.02, 1.05); pr.giro += 0.1; pr.manoD = [-0.14, 0.33, 0.36]; pr.codoD = [-0.9, -0.8, 0]; pr.manoI = [0.29, -0.04, 0.07];
     if (Q) { const u = eio(sg(t, T.g14 - 0.1, T.g14 + 0.06)); pon(pr, rotU(mirarA(pr, f, 0.5), mirarA(pr, VC(cam), 0.5), u)); pr.cejas = { alto: 0.5 + 0.5 * u, ang: 0.1 }; pr.manoI = lerpV([0.24, 0.1, 0.2], [0.24, 0.52, 0.28], u); pr.codoI = [1, -0.6, 0]; SPK(pr, [T.g14, "g14", 0.8]); }
     else { pon(pr, mirarA(pr, f, 0.5)); pr.cabeza.asiente = Math.min(pr.cabeza.asiente, 0.2); SPK(pr, [T.g12, "g12", 0.65]); }
-    return parpa(pr, t, Q ? T.q2g + 0.02 : T.q1 + 0.2);
+    return parpa(pr, t, Q ? T.g14 + 0.98 : T.q1 + 0.2);
   }
   return null;
 }
@@ -836,7 +836,7 @@ function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1
 // la cajita suelta en el camión: por tabla de claves [t, x, z, giro]; pega contra la pared en T.toc1 / T.toc2 y rebota poco
 const XP = CJ.W / 2 - 0.1 - CB.x / 2 - 0.03;
 function cajaSuelta(t, pa) {
-  const [K, tc] = pa === "P2i" ? [[[T.p2i, 0.42, -2.1, 0.5], [T.toc1, -XP + 0.02, -3.35, -0.55], [T.toc1 + 0.16, -XP + 0.16, -3.3, -0.36], [T.p2c, -XP + 0.12, -3.26, -0.34]], T.toc1] : [[[T.p2j, -0.3, -3.1, -0.34], [T.toc2, XP - 0.02, -2.75, 0.5], [T.toc2 + 0.14, XP - 0.15, -2.8, 0.34], [T.p2m, XP - 0.12, -2.8, 0.32]], T.toc2];
+  const [K, tc] = pa === "P2i" ? [[[T.p2i, 0.42, -2.1, 0.5], [T.toc1, -XP + 0.02, -3.35, -0.55], [T.toc1 + 0.16, -XP + 0.16, -3.3, -0.36], [T.p2c, -XP + 0.12, -3.26, -0.34]], T.toc1] : [[[T.p2j, -0.08, -3.0, -0.34], [T.toc2, XP - 0.02, -2.75, 0.5], [T.toc2 + 0.14, XP - 0.15, -2.8, 0.34], [T.p2m, XP - 0.12, -2.8, 0.32]], T.toc2];
   let i = 0; while (i + 1 < K.length - 1 && K[i + 1][0] <= t) i++; const u = sg(t, K[i][0], K[i + 1][0]), e = i === 0 ? u * u * (0.6 + 0.4 * u) : eo(u), v = lerpV(K[i].slice(1), K[i + 1].slice(1), e);
   const h = t > tc ? 0.035 * Math.exp(-(t - tc) * 14) * Math.abs(Math.sin((t - tc) * 22)) : 0;
   return { x: MX + v[0], y: CJ.piso + 0.008 + h, z: v[1], g: v[2], r: t > tc ? 0.16 * Math.exp(-(t - tc) * 9) * Math.sin((t - tc) * 18) : 0 };
@@ -844,7 +844,7 @@ function cajaSuelta(t, pa) {
 const viraje = (t) => (t < T.p2c - 0.02 ? eio(sg(t, T.p2i - 0.2, T.p2i + 0.35)) : t < T.p2j - 0.25 ? 1 - 1.2 * eio(sg(t, T.p2c + 0.1, T.p2j - 0.25)) : -0.2 - 0.8 * eio(sg(t, T.p2j - 0.25, T.p2j + 0.2)) + (t > T.p2m ? 0.7 * sg(t, T.p2m, T.p2m + 0.3) : 0));
 // P3g: del asiento a las manos del Ruso y a la ventanilla (mundo, la base de la caja)
 const cajaGpos = (t) => { const a = eio(sg(t, T.alza, T.alza + 0.26)), b = eio(sg(t, T.alza + 0.2, T.p4 - 0.02)); return V3(BX + lerp(lerp(PUESTO.x, PUESTO.x + 0.08, a), -0.84, b), lerp(lerp(PUESTO.y, 0.8, a), 0.95, b), PUESTO.z + 0.02 * a); };
-const corre = (t) => 9 * Math.pow(Math.max(0, t - T.q5x + 0.12), 1.7);        // Q5x: arranca; la calle corre hacia atrás
+const corre = (t) => 6.5 * Math.pow(Math.max(0, t - T.q5x + 0.06), 1.6);        // Q5x: arranca; la calle corre hacia atrás
 const T_FILA = (t) => (t - T.p2a) * 7.5 + 1.2;
 // ================= RENDER =================
 function orientar(obj, dir, frente) { const y = dir.clone().normalize(), z = frente.clone().addScaledVector(y, -frente.dot(y)).normalize(), x = new THREE.Vector3().crossVectors(y, z); obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); }

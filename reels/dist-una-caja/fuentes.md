@@ -37,4 +37,4 @@ El dueño carga por zona el día de reparto y el mínimo. El comercio entra con 
 Ninguna. Aceitunas, harina, aceite y arroz en cajas kraft genéricas. La tienda es de la Distribuidora Rubén.
 
 ## Voces y sonido
-Rubén Algenib · Nico Fenrir · Ruso Zubenelgenubi · Graciela Gacrux · cartel Rasalgethi (toma nueva). Efectos: los de `dist-licencia` y `dist-camion`, con créditos en sus `fuentes.md`. Si se baja uno nuevo (la hebilla del cinturón), CC0, y se anota acá.
+Rubén Algenib · Nico Fenrir · Ruso Zubenelgenubi · Graciela Gacrux · cartel Rasalgethi (toma nueva). Efectos: no se bajó ninguno nuevo. `calle-tramo`, `k-motor-bajo`, `k-neumatico-abre`, `k-chapa-pesada`, `k-cloth_1`, `madera-golpe` (el TOC): `dist-camion/fuentes.md` · `k-metal-click` y `k-tick-1` (la hebilla del cinturón): Kenney, CC0 1.0, `contable-consultas/fuentes.md` · `bsb-rueditas`: `dist-quien-firmo/fuentes.md` · el resto (pop, whoosh, click, cero, glitch, stinger, música): los de siempre, vía `dist-licencia/fuentes.md`.

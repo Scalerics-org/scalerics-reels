@@ -1,3 +1,3 @@
-{ "t": 2.2, "chica": "Martes, 8 de la mañana.", "grande": "¿Y la carga?", "sello": "DISTRIBUIDORAS",
+{ "t": 1.7, "chica": "Martes, 8 de la mañana.", "grande": "¿Y la carga?", "sello": "DISTRIBUIDORAS",
   "acento": "#5ce611", "sello_color": "#5ce611", "zoom": 1.0, "foco": "30%", "velo": "11,18,32", "fondo": "#0b1220",
   "fondo_limpio": "portada-src/fondo-limpio.png", "interlineado": 1.06, "separacion": 16, "escala_grande": 0.86, "sello_top": "312px", "titulo_bottom": "330px" }
