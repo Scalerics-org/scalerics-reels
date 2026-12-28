@@ -50,10 +50,10 @@ const P2 = r2(P1 + Math.max(2.15, LEN.nar + 0.1));
 // Q1 · viernes, la cocina · Q1i el presupuesto: "Los consigo yo" → "Mandanos foto de la caja" · Q1f la foto: "¿Le sirve?"
 T.q1 = P2; T.q1i = r2(P2 + 0.62); T.toca = r2(T.q1i + 1.36); T.pide = r2(T.toca + 0.26); T.q1f = r2(T.q1i + 2.35); T.flash = r2(T.q1f + 0.3); T.w13 = r2(T.flash + 0.14);
 // Q2 · la tablet: los dos códigos ("Jefe… le sobra un agujero.") · Q2o "Avisale antes de que venga."
-T.q2 = r2(fin("w13") + 0.12); T.m5b = r2(T.q2 + 0.14); T.f1 = r2(T.q2 + 0.06); T.f2 = r2(T.q2 + 0.5); T.q2o = r2(fin("m5b") + 0.02); T.o14 = r2(T.q2o + 0.06); T.no = r2(fin("o14") + 0.12);
+T.q2 = r2(fin("w13") + 0.12); T.m5b = r2(T.q2 + 0.14); T.f1 = r2(T.q2 - 0.14); T.f2 = r2(T.q2 + 0.34); T.q2o = r2(fin("m5b") + 0.02); T.o14 = r2(T.q2o + 0.06); T.no = r2(fin("o14") + 0.12);
 // Q3 · el aviso: "No le sirve." · Q3w "Del anterior." / palmada: "Cerrada se devuelve." · Q3f otra foto: "Le sirve ✓" → "Jueves 9:00 ✓"
-T.q3 = r2(T.no + 0.2); T.nol = r2(T.q3 + 0.1); T.q3w = r2(T.q3 + 1.4); T.w8b = r2(T.q3w + 0.46); T.palm = r2(fin("w8b") + 0.1); T.w4c = r2(T.palm + 0.06);
-T.q3f = r2(fin("w4c") + 0.08); T.sil = r2(T.q3f + 0.1); T.tur = r2(T.q3f + 0.78);
+T.q3 = r2(T.no + 0.2); T.nol = r2(T.q3 + 0.05); T.q3w = r2(T.q3 + 1.4); T.w8b = r2(T.q3w + 0.46); T.palm = r2(fin("w8b") + 0.1); T.w4c = r2(T.palm + 0.06);
+T.q3f = r2(fin("w4c") + 0.08); T.sil = r2(T.q3f + 0.05); T.tur = r2(T.q3f + 0.78);
 // Q4 · jueves 9:00, el cuadro 0: "La pieza la traje yo." / "¿Y le sirve?" · Q4w "Me lo dijiste vos." · Q4i entra
 T.q4 = r2(T.q3f + 1.3); T.w1c = r2(T.q4 + 0.06); T.o2b = r2(fin("w1c") + 0.06); T.q4w = r2(fin("o2b") + 0.02); T.w15 = r2(T.q4w + 0.08); T.q4i = r2(fin("w15") + 0.06); T.entra = r2(T.q4i + 0.34);
 // Q5 · el panel · Q6 el auto abajo: clic, clic, "No abre." · Q6o "¿Esto de qué auto es?" · Q6k la llave · Q6w la pausa y "Del anterior."
@@ -206,14 +206,14 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
       const nA = qa(".linea.a .l").length, nAB = qa(".linea.a .l, .linea.b .l").length;
       letras.forEach((l, i) => {
         // cada renglón entra con el narrador
-        const t0 = i < nA ? i * 0.028 : i < nAB ? ${DLC} + (i - nA) * 0.024 : ${MAS} + (i - nAB) * 0.02;
+        const t0 = i < nA ? i * 0.028 : i < nAB ? ${DLC} + (i - nA) * 0.024 : ${r2(MAS - 0.06)} + (i - nAB) * 0.008;
         tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: 0.32, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; k < 7; k++) {
           const s = k % 2 ? 1 : -1;
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.14)});`,
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.08, ease: "power2.in" }, ${r2(dur - 0.1)});`,
   });
 }
 // C · "Comentá PIEZA" + "y te mando cómo funciona para tu taller", debajo de la cara de Óscar
@@ -241,7 +241,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 44px; right: 44px; top: 1462px; padding: 10px 12px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 44px; right: 44px; top: 1480px; padding: 10px 12px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 44px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">El repuesto, confirmado antes del turno</div><div class="b">scalerics.com</div></div>`,
@@ -296,7 +296,7 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 lleno(P2 + 0.1, T.q6w, 0.8, -43, { fi: 0.3 }); calle(T.q2, T.q3, -51); calle(T.q4, T.q5, -51); calle(T.q6, T.q6w, -51);
 carton(P2 + 0.2, -42); whoosh(T.q1i - 0.04, -46); pop(T.q1i + 0.06, -41); toque(T.toca, -37); whoosh(T.pide - 0.02, -42);
 whoosh(T.q1f - 0.04, -47); s("sfx/bsb-foto.wav", T.flash - 0.06, 0, { techo: -36, pico: -12 }); voz("w13", T.w13, 0.5);
-whoosh(T.q2 - 0.04, -46); pop(T.f1 + 0.03, -42); pop(T.f2 + 0.03, -40); voz("m5", T.m5b, 0.5); whoosh(T.q2o - 0.04, -47); voz("o14", T.o14, 0.5); toque(T.no, -37);
+whoosh(T.q2 - 0.04, -46); pop(T.f2 + 0.03, -40); voz("m5", T.m5b, 0.5); whoosh(T.q2o - 0.04, -47); voz("o14", T.o14, 0.5); toque(T.no, -37);
 s("sfx/notification.mp3", T.q3 - 0.03, 0, { techo: -37, dur: 0.45, fin: 0.15 }); carton(T.nol + 0.05, -39); whoosh(T.q3w - 0.04, -47); voz("w8", T.w8b, 0.5); carton(T.palm, -37); carton(T.palm + 0.24, -38); voz("w4c", T.w4c, 0.5);
 whoosh(T.q3f - 0.04, -46); ding(T.sil, -37); toque(T.tur - 0.06, -38); ding(T.tur + 0.06, -40);
 whoosh(T.q4 - 0.04, -46); voz("w1c", T.w1c, 0.5); voz("o2", T.o2b, 0.5); whoosh(T.q4w - 0.04, -47); voz("w15", T.w15, 0.5); whoosh(T.q4i - 0.04, -46); golpe(T.entra, -36); ding(T.entra + 0.12, -38);
@@ -396,7 +396,7 @@ const capa = (c) => (LIMPIO ? [] : ESC.filter((e) => e[3] === c));
 const host = ([id, a, d], i, z) => `      <div id="el-${id}" class="scene" style="z-index:${z}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${a}" data-duration="${d}" data-track-index="${2 + i}" data-track-kind="graphics"></div>`;
 const abajo = ESC.filter((e) => e[3] === "abajo").map((e, i) => host(e, 20 + i, 1)).join("\n"); // el cartel va siempre
 const arriba = capa("arriba").map((e, i) => host(e, i, 3)).join("\n");
-const ROT = r2(P1), IRIS = r2(P2 - 0.3);
+const ROT = r2(P1), IRIS = r2(P2 - 0.2);
 const IRIS_C = "540px 900px";   // el iris abre sobre los dos
 fs.writeFileSync("index.html", `<!doctype html>
 <html lang="es">
@@ -440,7 +440,7 @@ ${arriba}
       // corte seco al cartel; la parte 2 entra por un iris
       tl.set("#capa3d", { opacity: 0 }, ${ROT});
       tl.set("#capa3d", { scale: 1, rotation: 0, opacity: 1, clipPath: "circle(0px at ${IRIS_C})" }, ${r2(ROT + 0.27)});
-      tl.fromTo("#capa3d", { clipPath: "circle(90px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.28, ease: "power1.in", immediateRender: false }, ${IRIS});
+      tl.fromTo("#capa3d", { clipPath: "circle(90px at ${IRIS_C})" }, { clipPath: "circle(1900px at ${IRIS_C})", duration: 0.18, ease: "power1.in", immediateRender: false }, ${IRIS});
       tl.set("#capa3d", { clipPath: "none" }, ${r2(P2 - 0.02)});
       window.__timelines["main"] = tl;
     </script>

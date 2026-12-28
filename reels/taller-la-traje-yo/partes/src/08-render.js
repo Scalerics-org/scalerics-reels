@@ -30,6 +30,10 @@ function luces(pa, lugar) {
   relleno.color.setHex(noche ? 0xdfe9ff : 0xeff4ff); relleno.position.set(x0 - 3, 2.2, z0 + 8); relleno.target.position.set(x0, 1.3, z0); relleno.intensity = 0.7; cielo.intensity = noche ? 1.35 : 1.5; rim.position.set(x0 + 2, 5, z0 - 6); rim.target.position.set(x0, 1, z0); rim.intensity = 0.5;
 }
 scene.add(rim.target);
+// P1c: el brazo derecho de Óscar va POR DELANTE de la caja hasta la cinta (la cinemática del personaje pasaba por detrás)
+const BRAZO_O = crearBrazoLibre(ELENCO.oscar.piel, MARCA.navy2);
+const partesBrazo = (b) => [b.bola, b.sup1, b.codo, b.ante, b.puno, b.mano], VIS_O = partesBrazo(oscar.brazos[1]).map((o) => o.visible);
+const PUNTA_C = V3(WAL_1.x + 0.13, 1.1, WAL_1.z + 0.56);
 function ponerCajaEn(C_, per, pr) { const b = per.cuerpo; per.raiz.updateMatrixWorld(true); C_.visible = true; C_.position.copy(b.localToWorld(V3(...pr.caja.c))); C_.quaternion.copy(b.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...pr.caja.rot))); }
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034);
@@ -39,9 +43,9 @@ function renderAt(tIn) {
   const plana = tipo === "cel" || tipo === "tab", coc = ["Q1", "Q1f", "Q3w"].includes(pa), taller = !plana && !coc && tipo !== "llave"; luces(pa, coc ? "coc" : tipo);
   SET.visible = ELEV.g.visible = taller; COC.visible = coc; FON_L.visible = FON_L2.visible = tipo === "llave"; scene.background.setHex(0x1d2f50);
   const sinRueda = ["P2", "P2i", "P2m", "P3", "P3w", "P4", "Q4i"].includes(pa); ponerAuto(!taller || pa === "Q2o" || pa === "C" ? null : pa === "Q6" || pa === "Q6o" || pa === "Q6w" ? "abajo" : "arriba", !sinRueda); if (!taller) ELEV.g.visible = false;
-  autoW.userData.patentes.forEach((o) => (o.visible = !LIMPIO)); CARRO.visible = pa === "P2m"; CARRO.position.set(-0.62, 0, -3.5); CARRO.rotation.y = 0.35;
+  autoW.userData.patentes.forEach((o) => (o.visible = !LIMPIO)); CARRO.visible = pa === "P2m"; CARRO.position.set(-0.46, 0, -3.6); CARRO.rotation.y = 0.35;
   // ---- cámara ----
-  if (tipo === "freno") { const u = eio(sg(t, T[pa.toLowerCase()], T[pa.toLowerCase()] + 1.4)), p = pa === "P2" ? enF(-0.3, 0.08, lerp(1.95, 1.85, u)) : enF(-0.1, -0.12, lerp(1.86, 1.8, u)), m = pa === "P2" ? enF(0.0, -0.02, 0) : enF(0.0, -0.2, 0); ponerCam([p.x, p.y, p.z, m.x, m.y, m.z, 41], t, true); }
+  if (tipo === "freno") { const u = eio(sg(t, T[pa.toLowerCase()], T[pa.toLowerCase()] + 1.4)), p = pa === "P2" ? enF(-0.23, 0.08, lerp(1.95, 1.85, u)) : enF(-0.1, -0.12, lerp(1.86, 1.8, u)), m = pa === "P2" ? enF(0.07, -0.02, 0) : enF(0.0, -0.2, 0); ponerCam([p.x, p.y, p.z, m.x, m.y, m.z, 41], t, true); }
   else if (tipo === "llave") { const u = sg(t, T.q6k, T.q6w); ponerCam([LX9, 0, lerp(0.56, 0.53, u), LX9, 0, 0, 44], t, true); }
   else if (plana) ponerCam([0, 1.5, 3, 0, 1.5, 0, 40], t, true);
   else ponerCam(pa === "P4" ? lineal(pl[2], t) : catmull(pl[2], t), t);
@@ -51,11 +55,18 @@ function renderAt(tIn) {
   // ---- todo lo suelto, afuera ----
   for (const p of TODOS) { p.raiz.visible = false; for (const b of p.brazos) b.mano.visible = true; }
   for (const k in PALMAS) PALMAS[k].visible = false; for (const o of [CAJA5, CAJA4, CAJA_AB, CELMANO, TAB_M, MAZA, DISCO5, DISCO4, DISCO5b, ...VIEJO, MANO_DI, MANO_DD, LLAVE_R, LLAVE_V, PALM_K, MANO_LL]) o.visible = false;
+  BRAZO_O.g.visible = false; partesBrazo(oscar.brazos[1]).forEach((o, i) => (o.visible = VIS_O[i]));
   FLASH.visible = pa === "Q1f" && t >= T.flash && t < T.flash + 0.2; FLASH.material.opacity = cl(1 - (t - T.flash) / 0.2);
   const ponerP = (per, pr) => { if (pr) { per.raiz.visible = true; per.poner(pr); } return pr; };
   if (!tipo) {
     const po = ponerP(oscar, poseOscar(t, pa)), pm = ponerP(maxi, poseMaxi(t, pa)), pw = ponerP(walter, poseWalter(t, pa)), cv = CAMV(), haciaC = (per, i) => cv.clone().sub(manoPos(per, i));
     if (pw && pw.caja) ponerCajaEn(pa[0] === "Q" ? CAJA4 : CAJA5, walter, pw);
+    if (pa === "P1c") {
+      const v = eio(sg(t, T.mano, T.mano + 0.26)) * (1 - eio(sg(t, T.w4 + 0.28, T.w4 + 0.62))); if (v > 0.001) {
+        const b = oscar.brazos[1]; oscar.raiz.updateMatrixWorld(true); const S = oscar.cuerpo.localToWorld(b.hombro.clone()), W0 = manoPos(oscar, 1), W1 = PUNTA_C.clone().add(V3(0.24, -0.02, 0.07)), W = W0.clone().lerp(W1, v).add(V3(0, 0, 0.1 * Math.sin(Math.PI * v))), dl = 0.26, m = S.clone().add(W).multiplyScalar(0.5), h = Math.sqrt(Math.max(0.0004, dl * dl - S.distanceToSquared(W) / 4)), E = m.add(V3(0.1, -0.85, 0.5).normalize().multiplyScalar(h));
+        partesBrazo(b).forEach((o) => (o.visible = false)); ponerBrazoLibre(BRAZO_O, S, E, W, V3(0.15, -1, 0.1).lerp(V3(-1, 0.05, -0.12), v), V3(0.1, 0.3, 1), 1.12);
+      }
+    }
     if (coc) { CAJA5.visible = true; CAJA5.position.set(KX, MESA_Y + CAJA_H / 2 + 0.002, -0.2); CAJA5.quaternion.setFromEuler(new THREE.Euler(0, Math.PI + (pa === "Q3w" ? -0.1 : 0.08), 0)); }
     if (pa === "P2m") { CAJA_AB.visible = true; CAJA_AB.position.copy(CARRO.localToWorld(V3(-0.02, CAR_H, 0.02))); CAJA_AB.rotation.set(0, 0.35, 0); CAJA_AB.scale.setScalar(1); }
     if (pm && pm.disco) { const c = manoPos(maxi, 0).add(manoPos(maxi, 1)).multiplyScalar(0.5); DISCO5b.visible = true; DISCO5b.scale.setScalar(1.12); DISCO5b.position.copy(c).add(V3(0, 0.1, 0.05)); DISCO5b.quaternion.setFromEuler(new THREE.Euler(-0.12, 0.12, 0)); }
@@ -64,7 +75,7 @@ function renderAt(tIn) {
     if (pw && pw.palmaCaja > 0.02) { const h = manoPos(walter, 0); if (pw.palmaCaja > 0.6) { walter.brazos[0].mano.visible = false; PALM_K.visible = true; PALM_K.scale.set(-1.15, 1.15, 1.15); PALM_K.position.copy(h); orientar(PALM_K, V3(-0.35, -0.12, 1), V3(0, -1, -0.1)); } }
     const cel = pw && pw.cel; walter.brazos[0].mano.children.forEach((o) => { if (Math.abs(o.scale.x - 0.004) < 1e-6) o.visible = !cel; });
     if (cel) {
-      CELMANO.visible = true; CEL_P.material.map = cel === 3 ? MINI.foto : MINI.si;
+      CELMANO.visible = true; CEL_P.material.map = cel === 3 ? MINI.foto : pa === "P4" ? (t < T.w9 + CORTE.w9 - 0.12 ? MINI.pedir : MINI.otra) : MINI.si;
       if (cel === 1) { CELMANO.position.copy(manoPos(walter, 0)).add(V3(0.0, 0.13, 0.055)); CELMANO.rotation.set(pa === "P1w" ? -0.05 : -0.35, pa === "P1w" ? 0.12 : 0.45, 0.04); CELMANO.scale.setScalar(pa === "P1w" ? 1.5 : 1.15); if (pa === "P1w") CELMANO.position.y += 0.03; }
       if (cel === 2) { CELMANO.position.copy(manoPos(walter, 0)).add(V3(-0.01, 0.09, 0.03)); CELMANO.rotation.set(-0.75, Math.PI + 0.2, 0); CELMANO.scale.setScalar(1.15); }
       if (cel === 3) { const c = manoPos(walter, 0).add(manoPos(walter, 1)).multiplyScalar(0.5); CELMANO.position.copy(c).add(V3(0, 0.05, 0.045)); CELMANO.rotation.set(0.35, Math.PI, Math.PI / 2); CELMANO.scale.setScalar(1.25); }
@@ -84,8 +95,8 @@ function renderAt(tIn) {
     if (pa === "P2") {
       const g = t - T.cae, sh = [T.g1, T.g2].reduce((a, h) => a + (t >= h ? Math.sin((t - h) * 90) * Math.exp(-(t - h) * 16) * 0.006 : 0), 0), as = t >= T.g1 ? 0.05 : 0;
       VIEJO.forEach((v, i) => { const s = i ? 1 : -1; v.visible = true; if (g < 0) { v.position.set(sh, 0, 0.032); v.rotation.set(0, 0, as * (t >= T.g1 ? 1 : 0)); } else { v.position.set(s * (0.012 + 0.1 * g), -1.6 * g * g * (i ? 1 : 1.25) - 0.004, 0.036 + 0.1 * g); v.rotation.set(0.6 * g, 0, 0.05 - s * 1.5 * g); } if (g > 0.75) v.visible = false; });
-      const A = -0.62; let th; if (t < T.g1) th = lerp(A, 0, Math.pow(sg(t, T.g1 - 0.14, T.g1), 2)); else if (t < T.g2) th = t < T.g2 - 0.13 ? lerp(0, A, eo(sg(t, T.g1 + 0.02, T.g1 + 0.18))) : lerp(A, 0, Math.pow(sg(t, T.g2 - 0.13, T.g2), 2)); else th = lerp(0, -0.95, eio(sg(t, T.g2 + 0.03, T.g2 + 0.4)));
-      const u = eo(sg(t, T.g2 + 0.05, T.g2 + 0.5)); MAZA.visible = u < 0.98; MAZA.scale.setScalar(1.12); MAZA.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x3, V3(0, 1, 0), N_F)); MAZA.rotateZ(-th); const pun = V3(-0.195, 0.38, 0.045).multiplyScalar(1.12), piv = V3(0.55, -0.05, 0), q = new THREE.Vector3().subVectors(pun, piv);
+      const A = 0.36; let th; if (t < T.g1) th = lerp(A, 0, Math.pow(sg(t, T.g1 - 0.14, T.g1), 2)); else if (t < T.g2) th = t < T.g2 - 0.13 ? lerp(0, A, eo(sg(t, T.g1 + 0.02, T.g1 + 0.18))) : lerp(A, 0, Math.pow(sg(t, T.g2 - 0.13, T.g2), 2)); else th = lerp(0, 1.0, eio(sg(t, T.g2 + 0.03, T.g2 + 0.4)));
+      const u = eo(sg(t, T.g2 + 0.05, T.g2 + 0.5)); MAZA.visible = u < 0.98; MAZA.scale.setScalar(1.12); MAZA.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x3, V3(0, 1, 0), N_F)); MAZA.rotateZ(-th); const pun = V3(-0.195, 0.38, 0.045).multiplyScalar(1.12), piv = V3(0.12, -0.35, 0), q = new THREE.Vector3().subVectors(pun, piv);
       const c = Math.cos(-th), s = Math.sin(-th), rx = piv.x + (0 - piv.x) * c - (0 - piv.y) * s, ry = piv.y + (0 - piv.x) * s + (0 - piv.y) * c, o = enF(0.215 - pun.x + rx + 0.7 * u, 0.13 - pun.y + ry - 0.2 * u, 0.13); MAZA.position.copy(o);
     } else {
       const D = pa === "P2i" ? DISCO5 : DISCO4, Y0 = -0.262, Z0 = 0.13; D.visible = true; let y, z, r = 0;

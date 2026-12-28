@@ -54,14 +54,14 @@
       const nA = qa(".linea.a .l").length, nAB = qa(".linea.a .l, .linea.b .l").length;
       letras.forEach((l, i) => {
         // cada renglón entra con el narrador
-        const t0 = i < nA ? i * 0.028 : i < nAB ? 0.6 + (i - nA) * 0.024 : 1.4 + (i - nAB) * 0.02;
+        const t0 = i < nA ? i * 0.028 : i < nAB ? 0.6 + (i - nA) * 0.024 : 1.34 + (i - nAB) * 0.008;
         tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: 0.32, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; k < 7; k++) {
           const s = k % 2 ? 1 : -1;
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, 2.04);
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.08, ease: "power2.in" }, 2.08);
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();
