@@ -273,7 +273,7 @@ voz("m1", T.m1, 0.5); for (const k of ["n8", "n9", "n10", "n11", "n12"]) num(T[k
 for (const [a, k] of [[T.p2, 1.0], [T.p2b, 1.08], [T.p2c, 1.16]]) { s("sfx/whoosh-short.mp3", a - 0.05, 0, { techo: -40, vel: k }); num(a + 0.02); } for (const d of [T.p2 + 0.3, T.p2b + 0.2, T.p2c + 0.22]) ropa(d, -42);
 corte(T.p3); s("sfx/k-metal-pesado-0.wav", T.p3 - 0.02, 6, { techo: -37, dur: 0.8, fin: 0.3 }); voz("l4", T.l4, 0.5); corte(T.p3m, -48); voz("m5", T.m5, 0.5); corte(T.p3l, -48); voz("l6", T.l6, 0.5); voz("m7", T.m7, 0.5); golpe(T.p4 - 0.24, -41);
 corte(T.p4); lleno(T.p4, T.p4m - 0.02, 5.0, -41); voz("g8", T.g8, 0.5); s("sfx/k-book_open.wav", T.p4i - 0.06, 6, { techo: -38, dur: 0.6, fin: 0.2 }); s("sfx/glitch-1.mp3", T.rot - 0.1, 0, { techo: -39, dur: 0.4, fin: 0.15 }); golpe(T.rot + 0.02, -40);
-s("sfx/k-book_close.wav", T.cierra + 0.12, 6, { techo: -36, dur: 0.6, fin: 0.2 }); voz("m9", T.m9, 0.5); ropa(T.p4g + 0.08, -42); num(T.uno); s("sfx/stinger.wav", T.uno + 0.06, 0, { techo: -36, dur: r2(P1 - T.uno - 0.06), fin: 0.3, extra: 4 });
+s("sfx/k-book_close.wav", T.cierra + 0.12, 6, { techo: -36, dur: 0.6, fin: 0.2 }); voz("m9", T.m9, 0.5); ropa(T.p4g + 0.08, -42); num(T.uno); s("sfx/stinger.wav", T.uno + 0.06, 0, { techo: -36, dur: r2(P1 - T.uno - 0.06), fin: 0.3, extra: 3.7 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -43 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.06 + LEN.nar + 0.45)]);

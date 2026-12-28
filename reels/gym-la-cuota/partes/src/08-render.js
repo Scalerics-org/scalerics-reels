@@ -28,7 +28,7 @@ function renderAt(tIn) {
   for (const p of TODOS) if (p.raiz.visible && p.ojoLejano) p.ojoLejano(camera.position);
   for (const k in NUM) NUM[k].visible = false;
   { const n = pa === "P1" && t >= T.cuo - 0.04 && t < T.n10 - 0.07 ? null : numeroEn(t, pa);   // "la cuota" ocupa el lugar del número: 8, 9, la cuota, 10
-     if (n && !en(tIn, P1, P2)) { const s = n[1] < 0 ? 1 + 0.12 * bump(t, T.n8, 0.12, 0.2) : 0.55 + 0.45 * bk(sg(t, n[1] - 0.05, n[1] + 0.15)); if (VER && LIMPIO) { ponerNumero("ok", 522, 575, 172, -0.75, 1, 0); NUM.ok.userData.tilde.visible = false; } else ponerNumero(n[0], n[0] === "ok" ? NPX.x - 155 : NPX.x, NPX.y, NPX.alto, pa === "P4g" || pa === "Q5g" ? -1.45 : -0.75, s, t); }
+     if (n && !en(tIn, P1, P2)) { const s = n[1] < 0 ? 1 + 0.12 * bump(t, T.n8, 0.12, 0.2) : 0.55 + 0.45 * bk(sg(t, n[1] - 0.05, n[1] + 0.15)); if (VER && LIMPIO) { ponerNumero("ok", 574, 474, 152, -0.75, 1, 0); NUM.ok.userData.tilde.visible = false; } else ponerNumero(n[0], n[0] === "ok" ? NPX.x - 155 : NPX.x, NPX.y, NPX.alto, pa === "P4g" || pa === "Q5g" ? -1.45 : -0.75, s, t); }
     if ((pa === "P3") && !en(tIn, P1, P2) && !LIMPIO) ponerNumero(24, 800, 430, 170, -1.2, 1, t); }
   dibujarInterfaz(t, pa);
   for (const k in INS) INS[k].g.visible = !LIMPIO && INSERTO[pa] === k;

@@ -139,10 +139,10 @@ function poseGraciela(t, pa) {
       [g8 + 1.0, { ...aC(-0.18, -0.02, -0.06), ...E_.amable, cejas: { alto: 0.55, ang: 0.15, asim: 0 } }, 0.3]];
     if (!q) claves.push([T.p4g, { ...aC(-0.05, 0.04, 0.06), ...E_.rendido, manoI: [0.18, 0.34, 0.38], codoI: [0.8, -0.6, 0] }, 0.01]);
     else claves.push([T.q5g, { ...aC(0.0, 0.0, 0.0), ...E_.picaro, manoI: [0.18, 0.34, 0.38], codoI: [0.8, -0.6, 0] }, 0.01],
-      [T.listo + 0.12, { ...aC(-0.05, 0.0, 0.08), ...E_.picaro, manoI: [0.24, 0.2, 0.26] }, 0.25]);
+      [T.listo + 0.12, { ...aC(-0.05, 0.0, 0.0), ...E_.picaro, manoI: [0.24, 0.2, 0.26] }, 0.25]);
     const p = poseEn(t, claves);
     const u = q ? bajada(t, [[T.g9 + 0.62, 0.56, 0.5]]) * (t >= T.q5g ? 1 : 0) : t >= T.p4g ? eio(sg(t, T.p4g + 0.04, T.p4g + 0.5)) : 0; sentadilla(p, u, 0.25); p.manoD = lerp3(p.manoD, [-0.44, 0.06, 0.2], u); p.codoD = lerp3(p.codoD, [-1, -0.1, -0.1], u);   // (r1) la mancuerna, por afuera de la rodilla
-    if (q && t > T.listo) { const k = eio(sg(t, T.listo + 0.1, T.deja)); p.manoD = lerp3(p.manoD, aCuerpo(graciela, p, V3(3.35, 0.62, -0.16)), k * (1 - eio(sg(t, T.deja + 0.08, T.deja + 0.35)))); p.inclina = 0.14 * k * (1 - sg(t, T.deja + 0.08, T.deja + 0.35)); }
+    if (q && t > T.listo) { const k = eio(sg(t, T.listo + 0.1, T.deja)); p.manoD = lerp3(p.manoD, aCuerpo(graciela, p, V3(3.35, 0.62, -0.16)), k * (1 - eio(sg(t, T.deja + 0.08, T.deja + 0.35)))); p.inclina = 0.03 * k * (1 - sg(t, T.deja + 0.08, T.deja + 0.35)); }
     p.t = t; bocaVoz(p, t, g8, ENV.g8, 0.6); if (q) bocaVoz(p, t, T.g16, ENV.g16, 0.7); return p;
   }
   if (t >= T.q2g && t < T.q3) {

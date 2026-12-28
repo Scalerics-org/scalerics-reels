@@ -36,7 +36,7 @@ function dibujarPanel(x, W, H, { a = 171, b = 6, c = 3, filas = 2 } = {}) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); x.fillStyle = "#16243d"; x.fillRect(0, 0, W, 150); x.fillStyle = "#5ce611"; x.fillRect(0, 150, W, 10); txt(x, "Cuotas", 48, 78, 900, 88, "#efeee5"); txt(x, "180 socios", W - 48, 80, 800, 66, "#b9c3d3", "right");
   caja2d(x, 32, 194, W - 64, 300, 44, "#5ce611", "#0b1220", 9); txt(x, String(a), 66, 350, 900, 236, "#0b1220"); txt(x, "Al día", W - 72, 350, 900, 112, "#0b1220", "right");
   caja2d(x, 32, 522, W - 64, 256, 44, "#ffffff", "#0b1220", 9); txt(x, String(b), 74, 656, 900, 200, "#0b1220"); txt(x, "Vencen esta semana", 262, 606, 900, 62, "#0b1220"); txt(x, "aviso automático", 262, 696, 800, 62, "#3a8a10");
-  caja2d(x, 32, 806, W - 64, 256, 44, "#ffffff", "#0b1220", 9); txt(x, String(c), 74, 940, 900, 200, "#a9483f"); txt(x, "Atrasados", 262, 890, 900, 66, "#0b1220"); txt(x, "recordatorio enviado", 262, 980, 800, 54, "#3a8a10"); tilde(x, W - 76, 976, 40, "#3a8a10", 12);
+  caja2d(x, 32, 806, W - 64, 256, 44, "#ffffff", "#0b1220", 9); txt(x, String(c), 74, 940, 900, 200, "#a9483f"); txt(x, "Atrasados", 262, 890, 900, 66, "#0b1220"); txt(x, "recordatorio enviado", 262, 980, 800, 52, "#3a8a10"); tilde(x, W - 94, 976, 38, "#3a8a10", 12);
   [["Leandro", "pagó el 7"], ["Graciela", "pagó el 13"]].slice(0, filas).forEach(([n, p], i) => { const Y = 1090 + i * 146; caja2d(x, 32, Y, W - 64, 128, 34, "#cfeebc", "#3fa60a", 6); txt(x, n, 70, Y + 67, 900, 68, "#0b1220"); txt(x, p, W - 150, Y + 67, 800, 62, "#0b1220", "right"); tilde(x, W - 92, Y + 64, 52, "#2f7d08", 14); });
 }
 // P4 · el cuaderno abierto (letra manuscrita)

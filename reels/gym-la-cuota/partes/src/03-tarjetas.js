@@ -86,7 +86,7 @@ function ponerGlobo(g, cx, cy, s, objetivo, orden = 0) {
   if (oy >= cy) {
     cola.position.set((lado * Wg) / 2 / PXK, -H / 2 / PXK + 4 / PXK, 0);
     cola.rotation.z = cl(Math.atan2(ox - (cx + (lado * Wg) / 2), oy - (cy + H / 2)), -1.15, 1.15);
-    cola.scale.y = cl((Math.hypot(ox - (cx + (lado * Wg) / 2), oy - (cy + H / 2)) - 24) / 100, 0.6, 2.6);
+    cola.scale.y = cl((Math.hypot(ox - (cx + (lado * Wg) / 2), oy - (cy + H / 2)) - 24) / 100, 0.6, 3.5);
   } else {
     cola.position.set((lado * Wg) / 2 / PXK, H / 2 / PXK - 4 / PXK, 0);
     cola.rotation.z = Math.PI - cl(Math.atan2(ox - (cx + (lado * Wg) / 2), (cy - H / 2) - oy), -1.15, 1.15);

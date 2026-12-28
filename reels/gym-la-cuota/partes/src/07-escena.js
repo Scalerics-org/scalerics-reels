@@ -48,11 +48,11 @@ function armarPlanos() {
   P("P3m", T.p3m, [[T.p3m, ...CAM_BM], [T.p3l, CAM_BM[0], CAM_BM[1], CAM_BM[2] - 0.12, ...CAM_BM.slice(3)]]);
   P("P3l", T.p3l, [[T.p3l, ...CAM_BL], [T.p3d, CAM_BL[0], CAM_BL[1], CAM_BL[2] - 0.08, ...CAM_BL.slice(3)]]);
   P("P3d", T.p3d, [[T.p3d, ...CAM_B], [T.p3e, CAM_B[0], CAM_B[1], CAM_B[2] - 0.12, ...CAM_B.slice(3)]]);
-  P("P3e", T.p3e, [[T.p3e, CAM_BM[0], CAM_BM[1], CAM_BM[2] + 0.12, ...CAM_BM.slice(3)], [T.p4, CAM_BM[0], CAM_BM[1], CAM_BM[2] - 0.1, ...CAM_BM.slice(3)]]);   // (r1) corte seco en "Entre"
+  P("P3e", T.p3e, [[T.p3e, CAM_BM[0], CAM_BM[1], CAM_BM[2] + 0.12, ...CAM_BM.slice(3)], [T.p4, CAM_BM[0] - 0.05, CAM_BM[1], CAM_BM[2] - 0.08, CAM_BM[3] - 0.05, ...CAM_BM.slice(4)]]);   // (r1) corte seco en "Entre"
   P("P4", T.p4, [[T.p4, ...CAM_C]]); P("P4i", T.p4i, [[T.p4i, ...CAM_C]]);
   P("P4m", T.p4m, [[T.p4m, ...CAM_CM], [T.p4g, CAM_CM[0], CAM_CM[1], CAM_CM[2] - 0.15, ...CAM_CM.slice(3)]]);
   P("P4g", T.p4g, [[T.p4g, ...CAM_C]]);
-  P("Q1", P2, [[P2, -3.02, 1.35, 3.85, -3.07, 1.24, 0, 42], [T.q1i, -3.02, 1.35, 3.7, -3.07, 1.22, 0, 42]]);
+  P("Q1", P2, [[P2, -3.02, 1.35, 4.08, -3.07, 1.24, 0, 42], [T.q1i, -3.02, 1.35, 3.93, -3.07, 1.22, 0, 42]]);
   P("Q1i", T.q1i, [[T.q1i, ...CAM_B]]); P("Q2i", T.q2i, [[T.q2i, ...CAM_C]]);
   P("Q2g", T.q2g, [[T.q2g, 3.28, 1.4, 2.7, 3.28, 1.32, 0, 41], [T.q3, 3.28, 1.4, 2.5, 3.28, 1.32, 0, 41]]);
   P("Q3", T.q3, [[T.q3, TAB.x - 0.1, 1.46, -0.3, TAB.x, 1.24, TAB.z, 42], [T.q3 + 0.42, TAB.x, 1.42, -0.96, TAB.x, 1.285, TAB.z, 42], [T.q4, TAB.x, 1.42, -1.0, TAB.x, 1.285, TAB.z, 42]]);
@@ -60,7 +60,7 @@ function armarPlanos() {
   P("Q5", T.q5, [[T.q5, ...CAM_C]]);
   P("Q5m", T.q5m, [[T.q5m, 3.0, 1.46, 1.95, 2.88, 1.42, -0.95, 39], [T.q5g, 3.0, 1.46, 1.82, 2.87, 1.42, -0.95, 39]]);
   P("Q5g", T.q5g, [[T.q5g, ...CAM_C]]);
-  P("C", T.c, [[T.c, 0.0, 1.45, 4.5, 0.0, 1.02, 0, 44], [DUR, 0.0, 1.45, 4.38, 0.0, 1.03, 0, 44]]);
+  P("C", T.c, [[T.c, 0.0, 1.45, 4.9, 0.0, 1.0, 0, 44], [DUR, 0.0, 1.45, 4.8, 0.0, 1.0, 0, 44]]);
 }
 const fin = (k) => T[k] + LEN[k];
 armarPlanos();
@@ -91,12 +91,12 @@ function ponerObjetos(t, pa) {
   else if (KETTLE.visible) { KETTLE.position.set(-2.98, 0, 0.2); KETTLE.rotation.set(0, 0.5, 0); }
   // la mancuerna de Graciela
   MANC_G.visible = z === "C" && pa !== "P4i" && pa !== "Q2i" && pa !== "Q3";
-  if (MANC_G.visible) { if (pa === "Q5g" && t > T.deja) { MANC_G.position.set(3.24, 0.52, -0.24); MANC_G.rotation.set(0, 1.0, 0); } else { MANC_G.position.copy(puno(graciela, "D")); MANC_G.rotation.set(0, graciela.raiz.rotation.y + 1.15, 0); } }
-  CAJON.visible = z === "C" && pa !== "Q3";
+  if (MANC_G.visible) { if (pa === "Q5g" && t > T.deja) { const u = eio(sg(t, T.deja, T.deja + 0.14)); MANC_G.position.copy(puno(graciela, "D")).lerp(_a.set(3.24, 0.52, -0.24), u); MANC_G.rotation.set(0, lerp(graciela.raiz.rotation.y + 1.15, 1.0, u), 0); } else { MANC_G.position.copy(puno(graciela, "D")); MANC_G.rotation.set(0, graciela.raiz.rotation.y + 1.15, 0); } }
+  CAJON.visible = z === "C" && pa !== "Q3" && pa !== "Q2g";
   const cu = RELLENO[0].raiz.visible; MANCS.forEach((m, i) => { m.visible = cu; if (cu) { m.position.copy(puno(RELLENO[0], i ? "D" : "I")); m.rotation.set(0, RELLENO[0].raiz.rotation.y, 0); } });
   // el cuaderno: en las manos de Mauro (P4), cerrándose en la vuelta; en la parte 2, abajo de la tablet
   CUAD.visible = z === "C" && t < P1 && pa !== "P4i"; if (CUAD.visible) { const a = puno(mauro, "I"), b = puno(mauro, "D"), m = a.add(b).multiplyScalar(0.5).add(V3(0.0, 0.1, 0.02)); const ap = pa === "P4" ? 0.9 * eio(sg(t, T.g8 + 1.0, T.p4i - 0.05)) : pa === "P4m" ? 0.95 * (1 - eio(sg(t, T.cierra, T.cierra + 0.32))) : 0;
-    abrirCuad(ap); CUAD.rotation.set(0, mauro.raiz.rotation.y + Math.PI, 0, "YXZ"); CUAD.rotation.order = "YXZ"; CUAD.rotation.x = 0.5; const w = V3(-0.125 * (1 - ap), 0, 0).applyQuaternion(CUAD.quaternion); CUAD.position.copy(m).add(w); }
+    abrirCuad(ap); CUAD.rotation.set(0, mauro.raiz.rotation.y + Math.PI, 0, "YXZ"); CUAD.rotation.order = "YXZ"; CUAD.rotation.x = 0.5; const w = V3(0.125 * (1 - ap), 0, 0).applyQuaternion(CUAD.quaternion); CUAD.position.copy(m).add(w); }
   TABLET.visible = CUAD2.visible = z === "C" && t >= P2; { const x = pa === "Q5m" ? 3.33 : pa === "Q3" ? TAB.x : 3.205; TABLET.position.x = CUAD2.position.x = x; }   // (r1) nunca detrás de una cabeza
   CEL_L.visible = pa === "Q1"; if (CEL_L.visible) celEnMano(CEL_L, leandro, "D", caraW(leandro).add(V3(0.05, 0.05, 0.25)));
   CEL_G.visible = pa === "Q2g"; if (CEL_G.visible) { const m = t >= T.pago13 ? celPago : celCuota, pm = CEL_G.userData.pantalla.material; if (pm.map !== m) { pm.map = m; pm.needsUpdate = true; } } if (CEL_G.visible) celEnMano(CEL_G, graciela, "I", caraW(graciela).add(V3(0.0, 0.05, 0.25)));

@@ -69,3 +69,10 @@ Q3 33,39 (filas 34,14 y 34,64) · Q4 35,77 (✓ 39,34) · Q5 40,66 · Q5m 42,54 
 - **Portada:** "Nueve, la cuota… / ¿Diez qué?", pared navy (sin degradé sucio) y el 10 verde libre entre los dos.
 - **No hecho:** duración ~45 s (tope acordado, 51,5) · "¿Diez qué?" de la parte 2 queda como eco.
 - **Render final (30 fps):** 5 min, 1536 cuadros, 51,2 s, -14,0 LUFS, pico -3,0 dBTP, lineal; voz-resto mínimo 6,3 LU; sin voz, máximo -31,0. check: 0 errores. Posterior al último cambio. Mirado con `python3 cortes-mp4.py` (8 cuadros seguidos en cada corte y cambio): sin destellos, texto fantasma ni cuadros vacíos.
+
+# Retoque r2 (mismas voces, textos, tiempos y planos)
+- **Portada:** el 10 más arriba y ~12 % más chico, con pared a la vista de los dos lados.
+- **Cierre:** cámara ~9 % más lejos: entran los tres enteros.
+- **P3e y Q1:** encuadre corrido y más abierto (nada en los bordes) · **cuaderno:** lomo a la izquierda de la tapa · **"¿Diez qué?" y "Listo.":** la cola sigue a la cabeza · **tilde** del panel con aire · **Q2g** sin el cajón ·
+  **Graciela (Q5g)** no inclina la cabeza: "Al día" queda a la vista · **mancuerna:** la apoya en 4 cuadros · **stinger** -0,3 dB.
+- **Render final (30 fps):** 1536 cuadros, 51,2 s, -14,0 LUFS, pico -3,1 dBTP, lineal; voz-resto mínimo 6,3 LU; sin voz, máximo -31,1. check: 0 errores. Posterior al último cambio; planos tocados y cortes mirados en el mp4 (`cortes-mp4.py`).
