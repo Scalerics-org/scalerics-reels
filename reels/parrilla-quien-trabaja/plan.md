@@ -31,7 +31,7 @@
 | 17-raul | Raúl | Iapetus | Fabián, ¿me cubrís el martes? | Q5 | casual, como Lucho en la 07 |
 | 18-fabian | Fabián | Achird | Sí, sí. Dale. | Q5 | **el mismo gesto de la 08**, al pasar |
 | 19-raul | Raúl | Iapetus | Con el dedo. | Q5 (remate final) | contento, canchero, sin reto |
-| 20-raul | Raúl | Iapetus | Comentá EQUIPO y te mando cómo funciona para tu parrilla. | cierre | a cámara, cálido; co-men-TÁ |
+| 20-raul | Raúl | Iapetus | Comentá EQUIPO y te mando cómo funciona. | cierre | a cámara, cálido; co-men-TÁ |
 
 20 tomas, 24 líneas oídas; 18 son de seis palabras o menos. Cierre de tono de siempre: "Uruguayo de Montevideo, acento rioplatense, voz de persona común, no de locutor. Natural.".
 - 05 y 06 en altavoz: filtro de teléfono (pasabanda) en `procesar.sh`. En Q1 la 05 va **limpia**, del mismo archivo.
@@ -106,4 +106,4 @@ La música se corta seca en "RAÚL" (P3), antes de "Ya sabe.", en la pantalla qu
 
 ## Portada
 Cuadro limpio de P1 (~0,8 s, `fondo_limpio`, sin gancho, burbujas ni logo): Fabián con la bandeja cargada en el medio, Walter y Susana con la mano levantada; en la mitad de arriba.
-`chica` "Sábado, 21:00." · `grande` "¿Y el mozo?" · `sello` "PARRILLAS" · acento y sello `#5ce611` · fondo `#0b1220` · velo "11,18,32". No mostrar la hoja ni a Raúl con la bandeja: queman los remates.
+`chica` "Un solo mozo." · `grande` "¿Y el otro?" · `sello` "PARRILLAS" · acento y sello `#5ce611` · fondo `#0b1220` · velo "11,18,32". No mostrar la hoja ni a Raúl con la bandeja: queman los remates.

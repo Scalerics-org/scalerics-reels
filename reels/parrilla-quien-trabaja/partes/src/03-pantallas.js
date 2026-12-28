@@ -67,20 +67,19 @@ function dibGaston(x, W, H, t) {
   } else {
     cabT(x, W, "Sábado, 20:00 a 1:00", "Tu cambio"); const s = 0.94 + 0.06 * bk(sg(t, T.todavia, T.todavia + 0.2));
     escalar(x, W / 2, 440, s, () => { txt(x, "Todavía", W / 2, 362, 900, 212, NV, "center"); txt(x, "no.", W / 2, 548, 900, 212, NV, "center"); });
-    ["Falta que Lucho acepte", "Falta que Raúl apruebe"].forEach((a, i) => { const y = 668 + i * 156; tarj(x, 28, y, W - 56, 138); x.strokeStyle = "#c7655b"; x.lineWidth = 11; x.beginPath(); x.arc(102, y + 69, 34, 0, 7); x.stroke(); txt(x, a, 162, y + 72, 800, 62, NV, "left", 650); });
-    x.fillStyle = NV2; rr(x, 28, 986, W - 56, 118, 34); txt(x, "Hasta entonces, el turno es tuyo", W / 2, 1047, 800, 54, G_, "center", W - 100);
+    [["Falta que", "Lucho acepte"], ["Falta que", "Raúl apruebe"]].forEach(([a, b], i) => { const y = 676 + i * 218; tarj(x, 28, y, W - 56, 200); x.strokeStyle = "#c7655b"; x.lineWidth = 15; x.beginPath(); x.arc(126, y + 100, 48, 0, 7); x.stroke(); txt(x, a, 214, y + 58, 800, 60, GR_); txt(x, b, 214, y + 136, 900, 90, NV, "left", 590); });
   }
 }
 // Q2 · el celular de Raúl: 1 de 2
 function dibUno(x, W, H, t) {
   x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Parrilla Raúl", "Sábado, 20:00");
-  txt(x, "Mozos", W / 2, 322, 800, 92, GR_, "center"); txt(x, "1 de 2", W / 2, 510, 900, 256, NV, "center");
-  const s = 0.94 + 0.06 * bk(sg(t, T.q2 + 0.06, T.q2 + 0.26)); escalar(x, W / 2, 880, s, () => { tarj(x, 28, 678, W - 56, 420, "#c7655b", "#c7655b", 4, 46); txt(x, "Falta 1", W / 2, 822, 900, 190, "#ffffff", "center"); txt(x, "Gastón pidió cambio", W / 2, 998, 800, 74, "#ffffff", "center", 740); });
+  txt(x, "Mozos confirmados", W / 2, 322, 800, 76, GR_, "center"); txt(x, "1 de 2", W / 2, 500, 900, 256, NV, "center");
+  const s = 0.94 + 0.06 * bk(sg(t, T.q2 + 0.06, T.q2 + 0.26)); escalar(x, W / 2, 880, s, () => { tarj(x, 28, 668, W - 56, 430, "#c7655b", "#c7655b", 4, 46); txt(x, "Falta", W / 2, 754, 900, 122, "#ffffff", "center"); txt(x, "confirmar 1", W / 2, 886, 900, 122, "#ffffff", "center"); txt(x, "Gastón pidió cambio", W / 2, 1022, 800, 68, "#ffffff", "center", 740); });
 }
 // Q3 · falta tu aprobación → Aprobado
 function dibAprobar(x, W, H, t) {
   if (t < T.aprob) {
-    x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Sábado, 20:00 a 1:00", "Gastón por Lucho");
+    x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Sábado, 20:00 a 1:00", "Lucho cubre a Gastón");
     tarj(x, 28, 270, W - 56, 158, "#cfeebc", GD_, 7); txt(x, "Lucho aceptó", 70, 352, 900, 84, NV); tilde(x, W - 120, 346, 76, GD_, 20);
     txt(x, "Falta tu", W / 2, 520, 900, 134, "#b04a40", "center"); txt(x, "aprobación", W / 2, 662, 900, 134, "#b04a40", "center");
     escalar(x, W / 2, 920, toqueT(t, T.toca), () => { tarj(x, 28, 776, W - 56, 310, G_, NV, 10, 70); txt(x, "Aprobar", W / 2, 936, 900, 160, NV, "center"); });
@@ -93,7 +92,7 @@ function dibAprobar(x, W, H, t) {
 // Q3b · hoy trabajan
 function dibHoy(x, W, H, t) {
   x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Parrilla Raúl", "Hoy trabajan"); const s = 0.94 + 0.06 * bk(sg(t, T.q3b + 0.28, T.q3b + 0.48));
-  escalar(x, W / 2, 470, s, () => { tarj(x, 28, 270, W - 56, 410, G_, NV, 9, 46); txt(x, "Mozos", 74, 350, 900, 88, NV); txt(x, "2 de 2", 66, 536, 900, 236, NV, "left", 530); tilde(x, W - 142, 526, 128, NV, 34); });
+  escalar(x, W / 2, 470, s, () => { tarj(x, 28, 270, W - 56, 410, G_, NV, 9, 46); txt(x, "Mozos confirmados", 74, 350, 900, 70, NV); txt(x, "2 de 2", 66, 536, 900, 236, NV, "left", 530); tilde(x, W - 142, 526, 128, NV, 34); });
   ["Fabián", "Lucho"].forEach((a, i) => { const y = 712 + i * 200; tarj(x, 28, y, W - 56, 180); inicial(x, 132, y + 90, 62, a[0], NV2); txt(x, a, 226, y + 94, 900, 106, NV); tilde(x, W - 130, y + 88, 80, GD_, 22); });
 }
 const DIB = { gaston: dibGaston, uno: dibUno, aprobar: dibAprobar, hoy: dibHoy };

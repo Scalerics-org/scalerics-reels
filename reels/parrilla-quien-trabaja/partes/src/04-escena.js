@@ -50,10 +50,10 @@ const RAUL_G = { x: -0.86, z: -2.6 };                // detrás de la parrilla, 
 const FAB_C = { x: 0.24, z: -2.56 };                 // detrás del mostrador, al lado de la parrilla
 const RAUL_H = { x: 1.55, z: -1.35 };                // delante de la heladera (P2r)
 const RAUL_S = { x: 2.34, z: -2.0 };                 // al costado de la heladera (P3r)
-const RAUL_M = { x: 0.0, z: 0.2 };                   // de mozo, detrás de la mesa
+const RAUL_M = { x: 0.05, z: 0.12 };                   // de mozo, detrás de la mesa
 const RAUL_5 = { x: -0.52, z: -1.12 };               // Q5: delante de la parrilla
 const RAUL_C = { x: -1.3, z: -1.12 };
-const FAB_4 = { x: -0.12, z: ZP }, LUC_4 = { x: 0.98, z: ZP - 0.1 };
+const FAB_4 = { x: -0.12, z: ZP }, LUC_4 = { x: 1.03, z: ZP - 0.5 };
 // ================= GLOBOS Y RÓTULOS =================
 const ROJO = "#e98a7f", VERDE = "#5ce611";
 const GL = {};
@@ -66,7 +66,7 @@ GL.r3 = crearGlobo(["¿Y el", "[otro mozo?]"], 104);
 GL.f4 = crearGlobo(["Está en", "[la hoja.]"], 108);
 GL.g5t = globoN("GASTÓN · altavoz", ["Cambié", "con [Lucho.]"], 104);
 GL.l6t = globoN("LUCHO · altavoz", ["Cambié con", "[vos, Raúl.]"], 92);
-G2("l7", ["Raúl, ¿me cubrís", "[el sábado?]"], 92, []);
+GL.l7 = globoN("LUCHO", ["Raúl, ¿me cubrís", "[el sábado?]"], 88);
 GL.r8 = crearGlobo(["Sí, sí. [Dale.]"], 108);
 GL.s9 = crearGlobo(["Decile al dueño", "que [falta un mozo.]"], 80);
 GL.r10 = crearGlobo(["[Ya sabe.]"], 132);
@@ -80,7 +80,8 @@ G2("r17", ["Fabián, ¿me cubrís", "[el martes?]"], 88, []);
 GL.f18 = crearGlobo(["Sí, sí. [Dale.]"], 100);
 GL.r19 = crearGlobo(["Con [el dedo.]"], 108);
 const ROT_ = {
-  plata: crearRotulo([["3 mesas se fueron sin pedir", null, 60], ["$ 15.000", ROJO, 170], ["10 cubiertos", null, 58]], 60),
+  plata: crearRotulo([["3 mesas se fueron sin pedir", null, 60], ["$ 15.000", ROJO, 170], ["10 cubiertos × $ 1.500", null, 58]], 60),
+  plata0: crearRotulo([["3 mesas se fueron sin pedir", null, 60], ["$ 15.000", ROJO, 170], [" ", null, 58]], 60),
   celG: crearRotulo([["El celular de Gastón", null, 66]], 60), celR: crearRotulo([["El celular de Raúl", null, 66]], 60),
   cambia: crearRotulo([["Recién ahí", null, 62], ["cambia el turno", VERDE, 76]], 60), jueves: crearRotulo([["Resuelto", null, 62], ["desde el jueves", VERDE, 76]], 60),
 };
@@ -90,14 +91,14 @@ const CAM_0 = [0.0, 3.0, 4.75, 0.02, 1.27, 0.42, 47];                 // el cuad
 const CAM_1R = [-0.66, 1.72, -0.05, -0.8, 1.42, -2.5, 42];            // Raúl cuenta los mozos
 const CAM_1F = [0.12, 1.7, 2.55, 0.72, 1.46, ZP, 42];                 // Fabián de paso, la heladera atrás
 const CAM_2R = [1.42, 1.6, 1.4, 1.58, 1.45, -1.4, 42];                // Raúl y el altavoz
-const CAM_3R = [2.95, 1.62, -0.2, 2.31, 1.4, -2.0, 42];               // Raúl leyó su nombre
-const CAM_G = [-0.3, 1.78, -0.42, -0.84, 1.41, -2.42, 45];             // P3b = Q3r: el jueves, la carne en el fuego
+const CAM_3R = [2.95, 1.62, -0.1, 2.39, 1.4, -2.0, 42];               // Raúl leyó su nombre
+const CAM_G = [-0.34, 1.78, -0.42, -0.87, 1.41, -2.42, 45];             // P3b = Q3r: el jueves, la carne en el fuego
 const CAM_4 = [0.0, 2.55, 4.2, 0.0, 1.08, 0.42, 45];                  // Raúl de mozo, los tres
 const CAM_4S = [0.5, 1.75, 2.75, -0.5, 1.28, 1.1, 43];                 // Susana
 const CAM_4R = [0.0, 1.68, 2.35, 0.0, 1.43, 0.2, 42];                 // "Ya sabe."
 const CAM_2D = [-0.3, 1.74, 1.65, -0.31, 1.38, -2.5, 41];               // Raúl y Fabián, el celular en el medio
 const CAM_3F = [0.0, 1.62, 0.1, 0.08, 1.48, -2.5, 42];                // Fabián y el celular
-const CAM_4W = [0.66, 2.0, 3.95, 0.5, 1.3, 0.6, 42];                 // Walter en el medio de los dos
+const CAM_4W = [0.6, 2.35, 3.9, 0.5, 1.3, 0.6, 43];                 // Walter en el medio de los dos
 const CAM_5 = [0.04, 1.8, 3.0, 0.02, 1.33, -1.0, 43];                // Q5: los dos
 const CAM_5R = [-0.04, 1.62, 1.1, -0.37, 1.42, -1.05, 44];              // Raúl y el celular
 const CAM_C = [-1.3, 1.45, 1.02, -1.3, 1.08, -1.12, 44];              // el cierre

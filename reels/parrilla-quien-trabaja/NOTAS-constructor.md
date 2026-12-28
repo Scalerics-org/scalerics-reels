@@ -51,3 +51,17 @@ Voz-resto mínimo 11,9 LU (mediana 23); sin voz, máximo -31,3; líneas entre -1
 
 ## Dudoso
 - Voces sin oído humano. · En P4 y P4p la bandeja de Raúl queda medio tapada por Walter (se ve entera en P4r). · El cierre dura 3,2 s con la frase completa del guion; más corto, solo sacando "para tu parrilla" de la voz.
+
+## Corrección r1 (las tres revisiones + decisiones del coordinador). Reemplaza tiempos, mezcla y portada de arriba
+**51,8 s** · parte 1 0-20,5 · cartel 20,5-23,0 · parte 2 23,0-49,2 · cierre 2.58 s · parte 2 + cierre 56 %. Los beats, en `T` (assets/tiempos3d.js).
+- **Pinza (alta):** Raúl la agarra con el puño a la vista, por encima de la parrilla (`PIN_H`), y levanta una tira (`TIRA_P`). Igual en todos los planos de la parrilla.
+- **Guion, las 7:** "Lucho cubre a Gastón"; "Mozos confirmados 1 de 2 / Falta confirmar 1" (y en el atril y en "Hoy trabajan"); celular de Q5 "Martes / Falta que Fabián acepte"; chips 19:00 y 19:01; "LUCHO" en su burbuja de P3b; "Sistema de turnos a tu medida"; portada "Un solo mozo." / "¿Y el otro?". Bajas: "10 cubiertos × $ 1.500", "Sábado, 19:45.", "Jueves, 19:20." y dos frases de descripcion.txt.
+- **Tiempos:** "Todavía no." 1,95 s, sin burbuja ni "Hasta entonces…"; "Aprobado" 1,42 s, rótulo 1,30 s; "Con el dedo." +0,45 s quietos; primer "¡Yo!" 0,66 s; "Falta tu aprobación" 1,2 s.
+- **Cierre:** toma nueva 20-f a 1,04, sin "para tu parrilla". (20-e queda de respaldo.) STT total: 85 s, 46 tomas.
+- **Rótulo de plata:** el salón sigue (de -43 a -32/-34 LUFS) y a 0,95 s entra "10 cubiertos × $ 1.500" con pop.
+- **Arte, medias:** copa y repasador verde legibles, sin el frasco de escarbadientes; Fabián avanza de verdad en Q5 (viene desde el fondo); dientes del ticket recortados y sin sombra sobre la flecha; celular "LUCHO" en P3r; vasos corridos; "¡Yo!" con la palma abierta y lejos de la cabeza; Lucho más atrás y más afuera, burbuja de "¿Puedo elegir?" abajo; sillas corridas; sin sifón; libreta más adentro; boca de Raúl detrás del bigote.
+- **Arte, bajas:** cola blanca hasta la punta, burbuja de P3 abajo (no pisa la hoja), la flecha arranca después de la "O", chip del jueves normal, astilla de la nuca de Raúl (`nuca` en personajes.js de esta carpeta), sin comensales detrás de Susana en P4s, platos con borde navy, el botón ya no está bajo la mano.
+- **No hechas:** la bandeja de Fabián se corta a la derecha en Q5 (abrir más achica las caras). Bajas 4, 5, 6 y 8 de guion: no tocar o son de ideas.md.
+- **Mezcla:** voz-resto mínimo 10,9 LU (mediana 22,9); sin voz, máximo -31,5. "2 de 2", birome y papel, subidos.
+- **Pasada** completa cada 0,5 s y un cuadro antes y después de cada corte. check: 0 errores.
+- **Render** (30 fps): @R@

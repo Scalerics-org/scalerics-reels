@@ -652,7 +652,7 @@ export function crearPersonaje(cfg) {
     // las sienes y la nuca más canosas
     const cap = mesh(new THREE.SphereGeometry(1, 40, 18, 0, Math.PI * 2, 0, Math.PI * 0.4), M.pelo, 0, CC + 0.004, -0.012, R * 1.03, R * 1.015, R * 1.03); cap.rotation.x = -0.32; cabeza.add(cap);
     const cano = mat(c.peloSienes ?? 0xa39d94, 0.8);
-    const nuca = mesh(new THREE.SphereGeometry(1, 32, 12, Math.PI + 0.35, Math.PI - 0.7, Math.PI * 0.3, Math.PI * 0.28), cano, 0, CC, -0.005, R * 1.02, R * 0.99, R * 1.0); cabeza.add(nuca);
+    const nuca = mesh(new THREE.SphereGeometry(1, 32, 12, Math.PI + 0.35, Math.PI - 0.7, Math.PI * 0.3, Math.PI * 0.16), cano, 0, CC, -0.005, R * 1.02, R * 0.99, R * 1.0); cabeza.add(nuca);
     // (parrilla-abren-el-24 r2) volumen: el casquete liso se leía como gorro. Mechones mate del mismo gris (sin manchas
     // canosas arriba), que sobresalen del casquete y cortan su borde: la línea del pelo irregular, la coronilla con
     // textura y la silueta de arriba quebrada

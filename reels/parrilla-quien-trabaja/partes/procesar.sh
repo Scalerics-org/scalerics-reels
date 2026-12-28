@@ -35,7 +35,7 @@ v 16-walter-b  w16 1.0                     # "¿Puedo elegir?"
 v 17-raul-b    r17 1.0  0.543:0.693:0.07   # "Fabián, ¿me cubrís el martes?"
 v 18-fabian-a  f18 1.0  0.418:1.048:0.07   # "Sí, sí. Dale." (Q5)
 v 19-raul-a    r19 1.0                     # "Con el dedo." (Q5)
-v 20-raul-d    r20 1.14 0.879:0.945:0.04 1.143:1.254:0.05 1.805:1.870:0.04   # "Comentá EQUIPO y te mando cómo funciona para tu parrilla."
+v 20-raul-f    r20 1.04 0.903:1.135:0.11   # "Comentá EQUIPO y te mando cómo funciona." (r1: toma nueva, sin acelerar; "para tu parrilla" queda en la tarjeta)
 v 11-narrador-b narrador 1.05              # el cartel
 # el altavoz del celular: pasabanda y un poco de compresión
 tel() { ffmpeg -loglevel error -y -i $1 -af "highpass=f=420,highpass=f=420,lowpass=f=3100,lowpass=f=3100,acompressor=threshold=-22dB:ratio=3:attack=4:release=80,volume=6dB,alimiter=limit=0.85:level=false" -ar 48000 -ac 1 $2; }
@@ -50,7 +50,7 @@ done
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/rec/pal-20-raul-d.json","assets/voice/palabras-r20.json",1.14);
+esc("partes/rec/pal-20-raul-f.json","assets/voice/palabras-r20.json",1.04);
 esc("partes/rec/pal-11-narrador-b.json","assets/voice/palabras-nar.json",1.05);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
