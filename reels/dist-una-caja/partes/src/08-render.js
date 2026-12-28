@@ -65,7 +65,7 @@ function renderAt(tIn) {
   // ---- pantallas ----
   const e = 1 + 0.02 * sg(t, pl[1], pl[1] + 3); ponerCelu(cel, cel ? e : 1); DEDO.visible = false;
   if (pa === "Q1c") dibTienda(t < T.d2 ? 1 : t < T.d3 ? 2 : t < T.d4 ? 3 : 4, sg(t, T.d4, T.d4 + 0.22));
-  if (pa === "Q2c") { const n = 3; dibSiempre(n, t >= T.toca, pu(sg(t, T.toca - 0.03, T.toca + 0.3))); ponerDedo(850, 1250, eio(sg(t, T.toca - 0.42, T.toca - 0.02))); }
+  if (pa === "Q2c") { const n = [0, 1, 2].filter((k) => t >= T.q2 + 0.04 + k * 0.14).length; dibSiempre(n, t >= T.toca, pu(sg(t, T.toca - 0.03, T.toca + 0.3))); ponerDedo(850, 1250, eio(sg(t, T.toca - 0.42, T.toca - 0.02))); }
   if (pa === "Q2d") dibSale(lerp(2, 12, sg(t, T.q2d - 0.05, T.lleno)), sg(t, T.lleno - 0.08, T.lleno + 0.12), sg(t, T.sale, T.sale + 0.2));
   if (pa === "Q4p") dibPanel(1, sg(t, T.cero, T.cero + 0.24));
   COSTURA.visible = sp; if (sp) { const k = halfK(); COSTURA.position.set(0, 0, -1); COSTURA.scale.setScalar(k); }

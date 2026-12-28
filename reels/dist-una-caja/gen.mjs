@@ -288,7 +288,7 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 musica(P2 + 0.1, T.mira, 0.8, -42, 0.25, 0.03); calle(P2, T.q1c, -51);      // corta seca en la pausa de Q5
 voz("g12", T.g12, 0.5); corte(T.q1c); pop(T.q1c + 0.1, -41); pop(T.d2 + 0.02, -42); pop(T.d3 + 0.02, -42); s("sfx/cero.mp3", T.d4 - 0.02, 0, { techo: -36, vel: 0.62, dur: 0.6, fin: 0.25 });
 corte(T.q1b); voz("n10", T.n10b, 0.5); voz("r13", T.r13, 0.5);
-corte(T.q2); for (const k of [0, 1, 2]) pop(T.q2 + 0.08 + k * 0.12, -43); toque(T.toca, -35); corte(T.q2g, -50); voz("g14", T.g14, 0.5); corte(T.q2d, -50); for (let i = 0; i < 5; i++) pop(T.q2d + 0.02 + i * 0.1, -42); ding(T.sale, -35, 2);
+corte(T.q2); for (const k of [0, 1, 2]) pop(T.q2 + 0.06 + k * 0.14, -43); toque(T.toca, -35); corte(T.q2g, -50); voz("g14", T.g14, 0.5); corte(T.q2d, -50); for (let i = 0; i < 5; i++) pop(T.q2d + 0.02 + i * 0.1, -42); ding(T.sale, -35, 2);
 corte(T.q3); calle(T.q3, T.q4p, -50); voz("r1", T.r1b, 0.5); voz("u2", T.u2b, 0.5); chapa(T.chapa2 - 0.02); corte(T.q3p, -50); toc(T.q3p + 0.1, -40);
 corte(T.q4p); pop(T.q4p + 0.08, -42); ding(T.cero, -35);
 corte(T.q4); calle(T.q4, T.mira, -51); s("sfx/bsb-rueditas.wav", T.q4, 0, { techo: -41, dur: 0.55, fin: 0.2 }); voz("g7", T.g7b, 0.5); voz("u15", T.u15, 0.5); corte(T.q5, -50); voz("n16", T.n16, 0.5);

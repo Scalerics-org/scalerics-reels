@@ -212,7 +212,7 @@ function poseRuso(t, pa) {
   return null;
 }
 function poseNico(t, pa) {
-  if (pa === "P1" || pa === "Q3") { const Q = pa === "Q3", pr = parado(MX + 0.38, -0.05, t, CAM_0, { x: MX - 0.6, z: 0.5 }, 0.72, V3(MX - 0.7, 1.4, 0.8), E_CONTENTO, 0.6); CAIDOS(pr); const u = eio(sg(t, (Q ? T.u2b : T.u2) + 0.2, (Q ? T.u2b : T.u2) + 0.45)); pon(pr, rotU(mirarA(pr, V3(MX - 0.7, 1.4, 0.8), 0.6), mirarA(pr, Q ? V3(MX - 0.2, 1.7, -0.6) : CAJ_W, 0.9), u)); return parpa(pr, t, Q ? T.q3 + 1.1 : 1.0); }
+  if (pa === "P1" || pa === "Q3") { const Q = pa === "Q3", pr = parado(MX + 0.38, -0.05, t, CAM_0, { x: MX - 0.6, z: 0.5 }, 0.72, V3(MX - 0.7, 1.4, 0.8), E_CONTENTO, 0.6); CAIDOS(pr); const u = eio(sg(t, (Q ? T.u2b : T.u2) + 0.2, (Q ? T.u2b : T.u2) + 0.45)); pon(pr, rotU(mirarA(pr, V3(MX - 0.7, 1.4, 0.8), 0.6), mirarA(pr, Q ? V3(MX - 0.2, 1.7, -0.6) : CAJ_W, 0.9), u)); return parpa(pr, t, Q ? T.q3 + 0.5 : 1.62); }
   if (pa === "P1i" || pa === "P2a") { const pr = parado(MX + (pa === "P2a" ? 0.3 : 0.02), pa === "P2a" ? 1.8 : 0.72, t, CAM_I, AC(CAM_I), 0, CAJ_W, E_CONTENTO, 0.6); pon(pr, mirarA(pr, CAJ_W, 0.6)); CAIDOS(pr); return pr; }
   if (pa === "P1n") { const r = V3(MX - 0.42, 1.44, 0.75), pr = parado(MX + 0.44, 0.52, t, CAM_1N, { x: MX - 0.42, z: 0.72 }, 0.78, r, E_CONTENTO, 0.45); CAIDOS(pr); SPK(pr, [T.n4, "n4", 0.75]); return parpa(pr, t, T.r5 + 0.6); }
   if (pa === "P4a") { const pr = parado(MX + 0.42, 0.62, t, CAM_4B, { x: MX - 0.4, z: 0.8 }, 0.62, V3(MX - 0.1, 1.05, 1.2), E_CONTENTO, 0.6); CAIDOS(pr); return parpa(pr, t, T.g9 + 0.9); }

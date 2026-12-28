@@ -230,7 +230,7 @@ function crearCamion() {
   for (const s of [-1, 1]) { g.add(caja(0.02, 0.16, L - 0.2, M.g, s * (CW / 2 + 0.005), piso + 0.32, L / 2, 0.01)); const pn = plano(4.2, 0.84, ladoCamT, s * (CW / 2 + 0.012), piso + H * 0.6, L / 2); pn.rotation.y = (s * Math.PI) / 2; g.add(pn); }
   g.add(caja(CW + 0.06, 0.12, 0.12, fr, 0, piso + H, 0.02, 0.02)); for (const s of [-1, 1]) g.add(caja(0.12, H + 0.1, 0.12, fr, (s * CW) / 2, piso + H / 2, 0.02, 0.02));
   g.add(caja(CW + 0.1, 0.18, 0.2, M.navy, 0, piso - 0.2, 0.0, 0.03)); for (const s of [-1, 1]) g.add(caja(0.26, 0.13, 0.04, M.red, s * (CW / 2 - 0.25), piso - 0.2, -0.11, 0.02));
-  const puertas = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set((s * CW) / 2, piso, -0.04); g.add(p); p.add(caja(CW / 2 - 0.02, H - 0.04, 0.06, cue, -s * (CW / 4), H / 2, -0.03, 0.02)); p.add(caja(0.04, H - 0.3, 0.03, M.navy3, -s * (CW / 2 - 0.12), H / 2, -0.07, 0.01)); p.add(caja(CW / 2 - 0.1, 0.16, 0.02, M.g, -s * (CW / 4), 0.32, -0.065, 0.01)); p.userData.s = s; return p; });
+  const puertas = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set((s * CW) / 2, piso, -0.04); g.add(p); p.add(caja(CW / 2 - 0.003, H - 0.01, 0.06, cue, -s * (CW / 4), H / 2, -0.03, 0.02)); p.add(caja(0.04, H - 0.3, 0.03, M.navy3, -s * (CW / 2 - 0.12), H / 2, -0.07, 0.01)); p.add(caja(CW / 2 - 0.1, 0.16, 0.02, M.g, -s * (CW / 4), 0.32, -0.065, 0.01)); p.userData.s = s; return p; });
   const CZ = L + 0.15; g.add(caja(CW, 1.6, 1.8, fr, 0, 1.75, CZ + 0.9, 0.16)); g.add(caja(CW, 0.8, 0.5, fr, 0, 0.95, CZ + 1.9, 0.12)); g.add(caja(CW - 0.3, 0.86, 0.04, vid, 0, 2.05, CZ + 1.81, 0.02));
   for (const s of [-1, 1]) for (const z of [1.0, 2.15, CZ + 1.2]) { g.add(mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.36, 22).rotateZ(Math.PI / 2), M.goma, s * (CW / 2 - 0.2), 0.5, z)); g.add(mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.38, 14).rotateZ(Math.PI / 2), M.cr3, s * (CW / 2 - 0.2), 0.5, z)); }
   // la carga de la parte 2: una pared de cajas de piso a techo (4 x 5), con un relleno liso atrás
@@ -498,7 +498,7 @@ function dibPanel(n, u) {
   ajustar(x, "Reparto del miércoles", 900, 84, 820); x.fillStyle = "#efeee5"; x.textBaseline = "middle"; x.fillText("Reparto del miércoles", 130, 402); txt(x, "12 pedidos · 150 cajas", 130, 500, 800, 66, "#5ce611");
   if (n > 0) { x.fillStyle = "#ffffff"; rr(x, 124, 620, 832, 250, 44); txt(x, "El reparto cuesta:", 172, 692, 800, 62, GRISO); txt(x, "$ 9.600", 172, 794, 900, 108); }
   x.fillStyle = "#0b1220"; rr(x, 104, 914, 872, 640, 52); x.strokeStyle = "#5ce611"; x.lineWidth = 12; x.beginPath(); x.roundRect(104, 914, 872, 640, 52); x.stroke(); txt(x, "La carga deja:", 540, 1040, 900, 96, "#efeee5", "center");
-  if (u > 0) { const s = 0.6 + 0.4 * bk(u); x.save(); x.translate(540, 1290); x.scale(s, s); txt(x, "$ 27.000", 0, 0, 900, 182, "#5ce611", "center"); x.restore(); } celT.needsUpdate = true;
+  if (u > 0) { const s = 0.7 + 0.3 * eo(u); x.save(); x.translate(540, 1290); x.scale(s, s); txt(x, "$ 27.000", 0, 0, 900, 182, "#5ce611", "center"); x.restore(); } celT.needsUpdate = true;
 }
 { // el monitor de la oficina: los pedidos del día
   const { x } = pantMon.userData; x.fillStyle = "#efeee5"; x.fillRect(0, 0, 1200, 900); x.fillStyle = "#16243d"; x.fillRect(0, 0, 1200, 190); x.fillStyle = "#5ce611"; x.fillRect(0, 190, 1200, 14); txt(x, "Pedidos", 50, 100, 900, 104, "#efeee5"); [["Marta", 1], ["Héctor", 1], ["Graciela", 0]].forEach(([a, b], i) => { x.fillStyle = "#ffffff"; rr(x, 50, 250 + i * 210, 1100, 180, 40); txt(x, a, 100, 344 + i * 210, 900, 100); x.fillStyle = b ? "#5ce611" : AMBAR; rr(x, 760, 290 + i * 210, 340, 100, 50); }); pantMon.needsUpdate = true;
@@ -723,7 +723,7 @@ function poseRuso(t, pa) {
   return null;
 }
 function poseNico(t, pa) {
-  if (pa === "P1" || pa === "Q3") { const Q = pa === "Q3", pr = parado(MX + 0.38, -0.05, t, CAM_0, { x: MX - 0.6, z: 0.5 }, 0.72, V3(MX - 0.7, 1.4, 0.8), E_CONTENTO, 0.6); CAIDOS(pr); const u = eio(sg(t, (Q ? T.u2b : T.u2) + 0.2, (Q ? T.u2b : T.u2) + 0.45)); pon(pr, rotU(mirarA(pr, V3(MX - 0.7, 1.4, 0.8), 0.6), mirarA(pr, Q ? V3(MX - 0.2, 1.7, -0.6) : CAJ_W, 0.9), u)); return parpa(pr, t, Q ? T.q3 + 1.1 : 1.0); }
+  if (pa === "P1" || pa === "Q3") { const Q = pa === "Q3", pr = parado(MX + 0.38, -0.05, t, CAM_0, { x: MX - 0.6, z: 0.5 }, 0.72, V3(MX - 0.7, 1.4, 0.8), E_CONTENTO, 0.6); CAIDOS(pr); const u = eio(sg(t, (Q ? T.u2b : T.u2) + 0.2, (Q ? T.u2b : T.u2) + 0.45)); pon(pr, rotU(mirarA(pr, V3(MX - 0.7, 1.4, 0.8), 0.6), mirarA(pr, Q ? V3(MX - 0.2, 1.7, -0.6) : CAJ_W, 0.9), u)); return parpa(pr, t, Q ? T.q3 + 0.5 : 1.62); }
   if (pa === "P1i" || pa === "P2a") { const pr = parado(MX + (pa === "P2a" ? 0.3 : 0.02), pa === "P2a" ? 1.8 : 0.72, t, CAM_I, AC(CAM_I), 0, CAJ_W, E_CONTENTO, 0.6); pon(pr, mirarA(pr, CAJ_W, 0.6)); CAIDOS(pr); return pr; }
   if (pa === "P1n") { const r = V3(MX - 0.42, 1.44, 0.75), pr = parado(MX + 0.44, 0.52, t, CAM_1N, { x: MX - 0.42, z: 0.72 }, 0.78, r, E_CONTENTO, 0.45); CAIDOS(pr); SPK(pr, [T.n4, "n4", 0.75]); return parpa(pr, t, T.r5 + 0.6); }
   if (pa === "P4a") { const pr = parado(MX + 0.42, 0.62, t, CAM_4B, { x: MX - 0.4, z: 0.8 }, 0.62, V3(MX - 0.1, 1.05, 1.2), E_CONTENTO, 0.6); CAIDOS(pr); return parpa(pr, t, T.g9 + 0.9); }
@@ -913,7 +913,7 @@ function renderAt(tIn) {
   // ---- pantallas ----
   const e = 1 + 0.02 * sg(t, pl[1], pl[1] + 3); ponerCelu(cel, cel ? e : 1); DEDO.visible = false;
   if (pa === "Q1c") dibTienda(t < T.d2 ? 1 : t < T.d3 ? 2 : t < T.d4 ? 3 : 4, sg(t, T.d4, T.d4 + 0.22));
-  if (pa === "Q2c") { const n = 3; dibSiempre(n, t >= T.toca, pu(sg(t, T.toca - 0.03, T.toca + 0.3))); ponerDedo(850, 1250, eio(sg(t, T.toca - 0.42, T.toca - 0.02))); }
+  if (pa === "Q2c") { const n = [0, 1, 2].filter((k) => t >= T.q2 + 0.04 + k * 0.14).length; dibSiempre(n, t >= T.toca, pu(sg(t, T.toca - 0.03, T.toca + 0.3))); ponerDedo(850, 1250, eio(sg(t, T.toca - 0.42, T.toca - 0.02))); }
   if (pa === "Q2d") dibSale(lerp(2, 12, sg(t, T.q2d - 0.05, T.lleno)), sg(t, T.lleno - 0.08, T.lleno + 0.12), sg(t, T.sale, T.sale + 0.2));
   if (pa === "Q4p") dibPanel(1, sg(t, T.cero, T.cero + 0.24));
   COSTURA.visible = sp; if (sp) { const k = halfK(); COSTURA.position.set(0, 0, -1); COSTURA.scale.setScalar(k); }
