@@ -1,0 +1,54 @@
+[sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas y en la cajita, que viaja como un pasajero; la solución va en la interfaz recreada (la tienda en el celular de Graciela, el panel del reparto) · tiempos ESTIMADOS, 51,0 s · parte 1 0-21,4 · cartel 21,4-23,5 · parte 2 23,5-48,2 · cierre 48,2-51,0 · parte 2 + cierre 27,5 s = 54 %]
+[parte 1 · el problema · la playa de carga de la Distribuidora Rubén, de mañana]
+[0,0-7,6 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba (hasta 1,4 s) y después el chip "Martes, 8:00." · el camión de culata con las dos puertas abiertas de par en par; adentro, vacío y muy iluminado, UNA cajita en el medio del piso · Rubén a la izquierda, Nico atrás, el Ruso a la derecha con la mano en la puerta · Rubén ya está hablando]
+RUBEN: ¿Y la carga?
+[el Ruso señala adentro con la cabeza]
+RUSO: Ahí.
+[2,6 · plano desde el fondo del camión: la cajita adelante, "ACEITUNAS", y atrás, en el hueco de las puertas, los tres que la miran · pausa de 0,4 s]
+RUBEN: ¿Sola?
+[Nico, contento de haber cumplido]
+NICO: Se la prometí a Graciela.
+[pausa de 0,4 s · Rubén mira la caja, mira a Nico, cede]
+RUBEN: A Graciela no se le dice que no.
+[7,6-11,8 · P2 · las puertas se cierran · sin voz: adentro del camión, el piso inclinado por la curva; la cajita cruza todo el largo y pega contra el costado: TOC · la cabina: el Ruso al volante, oyó el golpe; habla para atrás, por encima del hombro]
+RUSO: Perdón.
+[otra curva, otro TOC · el Ruso mira por el espejo, preocupado]
+[11,8-16,0 · P3 · remate · chip "Rotisería Graciela, 8:40." · el camión parado · la cabina vista desde el volante: en el asiento del acompañante va la cajita, derecha, con el cinturón puesto · Graciela se asoma por la ventanilla y la mira]
+GRACIELA: ¿Viene adelante?
+[pausa de 0,5 s, la música se corta seca · el Ruso, serio]
+RUSO: Atrás se mareaba.
+[le suelta el cinturón y se la da con las dos manos]
+[16,0-21,4 · P4 · remate del remate · pantalla partida: arriba Graciela en la vereda con la cajita en brazos y el celular; abajo Rubén y Nico en la playa de carga, el lugar del camión vacío, el celular en altavoz]
+GRACIELA (altavoz): Rubén, ¡qué servicio! Mañana te pido otra.
+[abajo, a toda la pantalla · rótulo rojo apagado (≥ 2,2 s): "El viaje cuesta: $ 4.200" / "La caja deja: $ 300" · Rubén abre la boca; Nico le gana de mano, sincero · pausa de 0,4 s]
+NICO: A Graciela no se le dice que no.
+[Rubén lo mira · stinger]
+NARRADOR: Una tienda mayorista más tarde.
+[cartel · 21,4-23,5 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una tienda" / "mayorista" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución]
+[23,5-28,1 · Q1 · chip "Lunes, 18:00." · Graciela en la rotisería, el celular en la mano]
+GRACIELA: Una de aceitunas.
+[el celular a pantalla llena (3,0 s): "Distribuidora Rubén" · "Tu lista · Rotisería Graciela" · "Aceitunas · 1 caja · $ 2.000" · abajo: "Tu reparto: miércoles" · "Mínimo de tu zona: $ 12.000" · una barra con la forma del camión, casi vacía · "Te faltan $ 10.000" enorme / "para que salga con el camión" · abajo, chico: "Retiro yo en el depósito"]
+[28,1-32,4 · Q1b · la oficina de la playa de carga: Rubén y Nico miran el pedido abierto en el celular · el mismo audio de P4, ahora preocupado por la cara]
+NICO: A Graciela no se le dice que no.
+[pausa de 0,3 s · Rubén, tranquilo, le muestra la pantalla: "Te faltan $ 10.000"]
+RUBEN: Se le dice cuánto falta.
+[32,4-36,0 · Q2 · el celular de Graciela a pantalla llena (2,4 s): "Lo que llevás siempre y hoy no pediste" · "Harina · 4 · $ 2.800" · "Aceite · 4 · $ 4.800" · "Arroz · 2 · $ 2.400" · [Sumar todo · $ 10.000] · el dedo toca; la barra-camión se llena de cajas]
+GRACIELA: ¡La harina! Me olvidaba.
+["$ 12.000 ✓" · "Sale el miércoles ✓" enorme en verde]
+[36,0-40,2 · Q3 · chip "Miércoles, 8:00." · el MISMO encuadre del cuadro 0 · los mismos dos audios]
+RUBEN: ¿Y la carga?
+RUSO: Ahí.
+[ahora es una pared de cajas de piso a techo, hasta el borde · Rubén asiente · las puertas se cierran justo · en el piso quedó la cajita de aceitunas; los tres la miran]
+[40,2-41,6 · sin voz · el panel en la tablet: "Reparto del miércoles" · "12 pedidos · 150 cajas" · "El reparto cuesta: $ 9.600" · "La carga deja: $ 27.000" enorme en verde]
+[41,6-44,6 · Q4 · chip "Rotisería Graciela, 10:20." · el MISMO encuadre de P3: la cajita adelante, con cinturón · en la vereda, la zorra con las otras diez cajas · el mismo audio]
+GRACIELA: ¿Viene adelante?
+[el Ruso, igual de serio]
+RUSO: Atrás no hay lugar.
+[44,6-48,2 · Q5 · remate final · el mismo encuadre: el asiento quedó vacío, el cinturón colgando · Nico, que estaba visitando a Graciela, se asoma por la misma ventanilla]
+NICO: Ruso, ¿me llevás?
+[pausa de 0,6 s, sin música · el Ruso mira el asiento vacío, lo mira a él de arriba abajo]
+RUSO: Te faltan diez mil.
+[arranca · la calle corre y Nico queda atrás, en la vereda, sacando cuentas con los dedos]
+[cierre · 48,2-51,0 · Rubén a cámara, el camión lleno atrás · tarjeta "Comentá" / "MÍNIMO" (en el recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último 1,5 s, abajo: "Tu mínimo de envío, en cada pedido" / "scalerics.com" en verde]
+RUBEN: Comentá MÍNIMO y te mando cómo funciona. [el resto va en la tarjeta]
