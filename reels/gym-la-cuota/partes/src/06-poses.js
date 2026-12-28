@@ -59,11 +59,11 @@ function poseLeandro(t, pa) {
     const q = t >= P2, y = ySentado(leandro, BANCO.h);
     const base = { x: LB.x, z: LB.z, y, giro: LB.giro, sentado: 1 };
     const claves = q ? [[P2, { ...base, inclina: 0.08, ...aC(-0.05, 0.3, 0.04), ...E_.lee, manoD: [-0.16, 0.3, 0.36], codoD: [-0.9, -0.6, 0], manoI: [0.2, 0.06, 0.3] }], [P2 + 0.42, { ...aC(-0.05, 0.26, -0.03), ...E_.lee, cejas: { alto: 0.7, ang: 0.15, asim: 0 }, manoD: [-0.14, 0.36, 0.36] }, 0.25]]
-      : [[T.p3, { ...base, inclina: 0.22, ...aC(0.1, 0.12, 0.05), ...E_.agotado, manoI: [0.2, 0.08, 0.34], manoD: [-0.2, 0.08, 0.34], codoI: [1, 0.2, -0.2], codoD: [-1, 0.2, -0.2], respira: 5 }],
+      : [[T.p3, { ...base, inclina: 0.22, ...aC(0.1, 0.12, 0.05), ...E_.agotado, manoI: [0.2, 0.08, 0.34], manoD: [-0.2, 0.08, 0.34], codoI: [1, 0.2, -0.2], codoD: [-1, 0.2, -0.2], respira: 2 }],
         [T.l4 - 0.02, { inclina: 0.16, ...aC(0.2, -0.12, 0.06), ...E_.agotado }, 0.22],
-        [T.m5 + 0.6, { ...aC(0.2, -0.1, 0.0), ...E_.sincero, respira: 4 }, 0.3],
+        [T.m5 + 0.6, { ...aC(0.2, -0.1, 0.0), ...E_.sincero, respira: 1.8 }, 0.3],
         [T.p3l, { inclina: 0.1, giro: LB.giro + 0.05, ...aC(0.16, -0.08, -0.04), ...E_.sincero, manoI: [0.26, 0.24, 0.36], dedoI: 1, codoI: [0.9, -0.6, 0] }, 0.01],
-        [T.p3d, { inclina: 0.14, giro: LB.giro, ...aC(0.2, -0.12, 0.05), ...E_.sincero, manoI: [0.2, 0.08, 0.34], dedoI: 0, codoI: [1, 0.2, -0.2], respira: 3 }, 0.01]];
+        [T.p3d, { inclina: 0.14, giro: LB.giro, ...aC(0.2, -0.12, 0.05), ...E_.sincero, manoI: [0.2, 0.08, 0.34], dedoI: 0, codoI: [1, 0.2, -0.2], respira: 1.6 }, 0.01]];
     const p = poseEn(t, claves); if (!q) p.y += 0.006 * Math.sin(t * 9);
     p.t = t; if (!q) { bocaVoz(p, t, T.l4, ENV.l4, 0.75); bocaVoz(p, t, T.l6, ENV.l6, 0.7); } else bocaVoz(p, t, T.l10, ENV.l10, 0.6); return p;
   }
@@ -95,6 +95,7 @@ function poseMauro(t, pa) {
     const p = poseEn(t, claves);
     // marca cada repetición con la mano
     const L = q ? [T.q4 + T.n8, T.n9b, T.n10b] : [T.n8, T.n9, T.n10, T.n11, T.n12]; if (q || t < T.p2) { const g = L.reduce((m, tn) => Math.max(m, bump(t, tn, 0.16, 0.2)), 0); p.manoD = [p.manoD[0], p.manoD[1] - 0.09 * g, p.manoD[2] + 0.03 * g]; p.cabeza.asiente += 0.05 * g; }
+    if (VER && LIMPIO) Object.assign(p, { ...E_.apuro, ojos: { abiertos: 1, tension: 0.3, feliz: 0, x: 0.8, y: 0.1 }, cabeza: { giro: 0.55, asiente: 0, ladea: 0.05 } });   // la portada: Mauro mira para otro lado
     p.t = t; if (!q) { bocaVoz(p, t, T.m1, ENV.m1, 0.6); bocaVoz(p, t, T.m3, ENV.m3, 0.55); } else { bocaVoz(p, t, T.m1c, ENV.m1c, 0.6); bocaVoz(p, t, T.m12, ENV.m12, 0.6); } return p;
   }
   if (t >= T.p3 && t < T.p4) {
@@ -156,6 +157,7 @@ const lerp3 = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
 // ---- los socios de atrás: uno hace curl entre los dos (zona A); otro charla con Mauro (Q1). Ninguno hace sentadillas ----
 function poseSocio(per, i, t, pa) {
   const curl = (x, z, giro) => { const f = 0.5 - 0.5 * Math.cos(t * 2.6 + i), p = poseEn(t, [[0, { x, z, giro, ...aC(0, 0.02), ...E_.firme }]]); p.manoI = [0.23, lerp(0.0, 0.42, f), lerp(0.12, 0.3, f)]; p.manoD = [-0.23, lerp(0.0, 0.42, 1 - f), lerp(0.12, 0.3, 1 - f)]; p.codoI = [0.5, -0.8, -0.4]; p.codoD = [-0.5, -0.8, -0.4]; p.t = t; return p; };
+  if (VER && LIMPIO) return fuera(t, 3 + i);   // la portada: solo los dos
   if (i === 0 && (esP1(t) || esQ4(t))) return curl(0.05, -1.6, 1.15);
   if (i === 0 && t >= T.c) return fuera(t, 3);
   if (i === 1 && pa === "Q1") { const p = poseEn(t, [[0, { x: -2.17, z: -1.15, giro: -0.8, ...aC(-0.05, 0, 0), ...E_.contento, ...BRAZOS.jarras }]]); p.t = t; return p; }

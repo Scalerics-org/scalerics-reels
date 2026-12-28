@@ -34,7 +34,7 @@ const NPX = { x: 540, y: 632, alto: 272 };
 // =====================================================================================================
 const PLANOS = [];
 const CAM_A = [0.01, 1.4, 4.45, 0.01, 1.36, 0, 44];         // el plano a dos (P1, P2, Q4)
-const CAM_AM = [0.03, 1.41, 4.2, 0.04, 1.38, 0, 43.5];     // push-in corto a Mauro en la pausa
+const CAM_AM = [-0.02, 1.41, 4.22, -0.02, 1.38, 0, 43.5];     // push-in corto a Mauro en la pausa
 const CAM_B = [-2.95, 1.3, 4.05, -3.0, 1.22, 0, 43];       // el banco
 const CAM_BM = [-2.9, 1.5, 2.35, -2.55, 1.46, 0, 39];     // medio de Mauro
 const CAM_BL = [-3.1, 1.25, 2.75, -3.38, 1.24, 0.1, 40];       // medio de Leandro

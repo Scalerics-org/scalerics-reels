@@ -28,7 +28,7 @@ function renderAt(tIn) {
   for (const p of TODOS) if (p.raiz.visible && p.ojoLejano) p.ojoLejano(camera.position);
   for (const k in NUM) NUM[k].visible = false;
   { const n = pa === "P1" && t >= T.cuo - 0.04 && t < T.n10 - 0.07 ? null : numeroEn(t, pa);   // "la cuota" ocupa el lugar del número: 8, 9, la cuota, 10
-     if (n && !en(tIn, P1, P2)) { const s = n[1] < 0 ? 1 + 0.12 * bump(t, T.n8, 0.12, 0.2) : 0.55 + 0.45 * bk(sg(t, n[1] - 0.05, n[1] + 0.15)); ponerNumero(n[0], n[0] === "ok" ? NPX.x - 155 : NPX.x, NPX.y, NPX.alto * (VER && LIMPIO ? NUM_PORT : 1), pa === "P4g" || pa === "Q5g" ? -1.45 : -0.75, s, t); }
+     if (n && !en(tIn, P1, P2)) { const s = n[1] < 0 ? 1 + 0.12 * bump(t, T.n8, 0.12, 0.2) : 0.55 + 0.45 * bk(sg(t, n[1] - 0.05, n[1] + 0.15)); if (VER && LIMPIO) ponerNumero(10, 590, 540, 255, -0.75, 1, 0); else ponerNumero(n[0], n[0] === "ok" ? NPX.x - 155 : NPX.x, NPX.y, NPX.alto, pa === "P4g" || pa === "Q5g" ? -1.45 : -0.75, s, t); }
     if ((pa === "P3") && !en(tIn, P1, P2) && !LIMPIO) ponerNumero(24, 800, 430, 170, -1.2, 1, t); }
   dibujarInterfaz(t, pa);
   for (const k in INS) INS[k].g.visible = !LIMPIO && INSERTO[pa] === k;
@@ -43,8 +43,8 @@ function renderAt(tIn) {
     if (pa === "P1") { if (t >= T.cuo - 0.04 && t < T.n10 - 0.07) ponerGlobo(GL.cuota, 570, 570, ent(T.cuo - 0.04), [800, 726], 2); if (t >= T.l2 - 0.04 && t < T.m3 - 0.08) hablar(GL.l2, leandro, ent(T.l2 - 0.04), IZQ); }
     if (pa === "P2") { if (t < T.p2 + 0.4) hablar(GL.mu1, mauro, 1, DER); else hablar(GL.mu2, mauro, ent(T.p2 + 0.4), { ...DER, x: 700, lado: 50 }); }
     if (pa === "P2b") hablar(GL.mu1, mauro, 1, DER); if (pa === "P2c") hablar(GL.mu3, mauro, 1, { ...DER, x: 850, lado: 40 });
-    if (pa === "P3") { if (t >= T.l4 - 0.04) etapas("l4", T.l4, leandro, { x: 320, y: 585 }, { x: 320, y: 630 }); }
-    if (pa === "P3m") hablar(GL.m5, mauro, ent(T.m5 - 0.04), { y: 400 }); if (pa === "P3l") hablar(GL.l6, leandro, ent(T.l6 - 0.04), { y: 420 });
+    if (pa === "P3") { if (t >= T.l4 - 0.04) etapas("l4", T.l4, leandro, { x: 320, y: 535 }, { x: 320, y: 630 }); }
+    if (pa === "P3m") hablar(GL.m5, mauro, ent(T.m5 - 0.04), { y: 400 }); if (pa === "P3l") hablar(GL.l6, leandro, ent(T.l6 - 0.04), { y: 350 });
     if (pa === "P3d" && t >= T.m7 - 0.04) etapas("m7", T.m7, mauro, { y: 400 }, { y: 480 });
     if (pa === "P4") hablar(GL.g8, graciela, ent(T.g8 - 0.04), { x: 640, y: 440 });
     if (pa === "P4i" && t >= T.rot) ponerGlobo(GL.plata, 540, 1500, ent(T.rot), null, 2);
@@ -62,7 +62,6 @@ function renderAt(tIn) {
   luces(ZONA(pa));
   renderer.render(scene, camera);
 }
-const NUM_PORT = 1.25;
 // la mano abierta: los dedos para arriba y la palma a la cámara
 function manosAbiertas(t, pa) {
   for (const per of [leandro, mauro, graciela]) { if (!per.raiz.visible) continue;

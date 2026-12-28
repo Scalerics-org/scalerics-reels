@@ -199,7 +199,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.14)});`,
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.1, ease: "power2.in" }, ${r2(dur - 0.26)});`,
   });
 }
 // C · "Comentá SENTADILLA" + "y te mando cómo funciona para tu gimnasio", debajo de la cara de Mauro
