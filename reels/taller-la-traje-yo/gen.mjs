@@ -43,7 +43,7 @@ T.p3 = r2(fin("m5") + 0.05); T.o6 = r2(T.p3 + 0.1); T.w7 = r2(fin("o6") + 0.06);
 T.p3i = r2(T.w7 + CORTE.w7 - 0.06); T.baja = r2(T.p3i + 0.62); T.sed = r2(T.baja + 0.26);
 T.p3w = r2(T.sed + 0.9); T.mira = r2(T.p3w + 0.16); T.vuelve = r2(T.p3w + 0.46); T.w8 = r2(T.p3w + 0.68);
 // P4 · "Pido otra. Llega el jueves." / "¿Y el auto?" (la cámara sube) / pausa / "Dejalo arriba. A mí no me molesta." / a cámara
-T.p4 = r2(fin("w8") + 0.12); T.w9 = r2(T.p4 + 0.06); T.o10 = r2(fin("w9") + 0.1); T.alza = r2(T.o10 - 0.04); T.w11 = r2(fin("o10") + 0.42); T.rot = r2(T.w11 - 0.3); T.sting = r2(fin("w11") + 0.06);
+T.p4 = r2(fin("w8") + 0.12); T.w9 = r2(T.p4 + 0.06); T.o10 = r2(fin("w9") + 0.1); T.alza = r2(T.o10 - 0.04); T.w11 = r2(fin("o10") + 0.42); T.rot = r2(T.w11 - 0.04); T.sting = r2(fin("w11") + 0.06);
 const P1 = r2(T.sting + 0.5);
 const P2 = r2(P1 + Math.max(2.15, LEN.nar + 0.1));
 // ---- parte 2 ----
