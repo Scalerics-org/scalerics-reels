@@ -56,7 +56,7 @@ const MOS = { x0: 2.0, x1: 4.6, z0: ZF + 0.05, z1: -1.95, Y: 0.88 };
   pisoT.wrapS = pisoT.wrapT = THREE.RepeatWrapping; pisoT.repeat.set(XR - XL, ZB - ZF);
   const piso = mesh(new THREE.PlaneGeometry(XR - XL, ZB - ZF), new THREE.MeshStandardMaterial({ map: pisoT, roughness: 0.92 }), (XL + XR) / 2, 0, (ZF + ZB) / 2); piso.rotation.x = -Math.PI / 2; piso.castShadow = false; SET.add(piso);
   const pared = (w, x, z, ry, col, h = HW, y0 = 0, dz = 0) => { const p = mesh(new THREE.PlaneGeometry(w, h), mat(col, 0.9), x, y0 + h / 2, z + dz); p.rotation.y = ry; p.castShadow = false; SET.add(p); return p; };
-  { const p = pared(XR - XL, (XL + XR) / 2, ZF, 0, 0xefeee5); p.material = new THREE.MeshBasicMaterial({ color: 0xefeee5, toneMapped: false }); p.receiveShadow = false; } pared(ZB - ZF, XL, (ZF + ZB) / 2, Math.PI / 2, 0xe4e1d3); pared(ZB - ZF, XR, (ZF + ZB) / 2, -Math.PI / 2, 0xe4e1d3);
+  { const p = pared(XR - XL, (XL + XR) / 2, ZF, 0, 0xefeee5); p.material = new THREE.MeshBasicMaterial({ color: LIMPIO && VER ? 0x2c4268 : 0xefeee5, toneMapped: false }); p.receiveShadow = false; } pared(ZB - ZF, XL, (ZF + ZB) / 2, Math.PI / 2, 0xe4e1d3); pared(ZB - ZF, XR, (ZF + ZB) / 2, -Math.PI / 2, 0xe4e1d3);
   SET.add(caja(XR - XL, BANDA, 0.03, mat(0x3d5478, 0.85), (XL + XR) / 2, BANDA / 2, ZF + 0.015, 0.005)); SET.add(caja(XR - XL, 0.05, 0.045, M.g, (XL + XR) / 2, BANDA + 0.02, ZF + 0.02, 0.008));
   SET.add(caja(XR - XL, 0.1, 0.05, M.navy, (XL + XR) / 2, 0.05, ZF + 0.03, 0.008));
   // ---- zona A: el mancuernero bajo contra la pared, las pesas rusas a los costados ----
@@ -70,7 +70,10 @@ const MOS = { x0: 2.0, x1: 4.6, z0: ZF + 0.05, z1: -1.95, Y: 0.88 };
   { const b = new THREE.Group(); b.position.set(BANCO.x, 0, BANCO.z); SET.add(b);
     b.add(caja(1.05, 0.09, 0.36, M.navy3, 0, BANCO.h - 0.045, 0, 0.035)); b.add(caja(0.9, 0.04, 0.1, M.navy, 0, BANCO.h - 0.1, 0, 0.01));
     for (const s of [-1, 1]) { b.add(caja(0.055, BANCO.h - 0.1, 0.055, M.cr2, s * 0.4, (BANCO.h - 0.1) / 2, 0, 0.01)); b.add(caja(0.07, 0.04, 0.42, M.cr2, s * 0.4, 0.02, 0, 0.01)); } }
-  { const cx = -3.1, z = ZF + 0.55;
+  // (r1) la barra cargada, en el piso: el rack de pie salía de las cabezas
+  { const cx = -3.6, z = ZF + 0.6; SET.add(mesh(new THREE.CylinderGeometry(0.017, 0.017, 2.1, 12).rotateZ(Math.PI / 2), M.metal, cx, 0.23, z));
+    for (const s of [-1, 1]) for (const [d, r, m] of [[0.72, 0.23, M.g], [0.78, 0.23, M.navy], [0.84, 0.17, M.navy]]) SET.add(mesh(new THREE.CylinderGeometry(r, r, 0.05, 28).rotateZ(Math.PI / 2), m, cx + s * d, 0.23, z)); }
+  if (0) { const cx = -3.1, z = ZF + 0.55;
     for (const s of [-1, 1]) { SET.add(caja(0.09, 2.2, 0.09, M.navy, cx + s * 0.6, 1.1, z, 0.012)); SET.add(caja(0.12, 0.06, 0.6, M.navy, cx + s * 0.6, 0.03, z + 0.15, 0.01)); SET.add(caja(0.06, 0.05, 0.14, M.cr2, cx + s * 0.6, 1.24, z + 0.09, 0.008)); }
     SET.add(caja(1.29, 0.09, 0.09, M.navy, cx, 2.18, z, 0.012));
     SET.add(mesh(new THREE.CylinderGeometry(0.017, 0.017, 2.1, 12).rotateZ(Math.PI / 2), M.metal, cx, 1.3, z + 0.11));

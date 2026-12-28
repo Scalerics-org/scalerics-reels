@@ -27,15 +27,15 @@ function ponerNumero(n, cx, cy, alto, z0, s, t) {
 const KETTLE = crearKettle(M.g, 1.25); scene.add(KETTLE);              // la pesa rusa de Leandro
 const MANC_G = crearMancuerna(0.062, M.g); scene.add(MANC_G); MANC_G.scale.setScalar(1.15);       // la mancuerna de Graciela
 const MANCS = [0, 1].map(() => { const m = crearMancuerna(0.045, M.hierro); scene.add(m); return m; });   // las del socio de atrás
-const CAJON = crearCajon(); CAJON.position.set(3.32, 0, -0.32); CAJON.scale.set(0.7, 0.9, 0.6); scene.add(CAJON);      // donde Graciela deja la mancuerna (Q5)
+const CAJON = crearCajon(); CAJON.position.set(3.24, 0, -0.34); CAJON.scale.set(0.7, 0.9, 0.6); scene.add(CAJON);      // donde Graciela deja la mancuerna (Q5)
 const BOTELLA = new THREE.Group(); scene.add(BOTELLA);
 { BOTELLA.add(mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.19, 20), M.g, 0, 0, 0)); BOTELLA.add(mesh(new THREE.CylinderGeometry(0.022, 0.04, 0.035, 18), M.navy, 0, 0.11, 0)); BOTELLA.add(mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.05, 20), M.cr, 0, -0.01, 0)); sombras(BOTELLA); }
 // ---- el cuaderno CUOTAS: tapa navy con etiqueta; se abre y se cierra (ap 0..1). Origen en el lomo ----
-const tapaT = lienzo(420, 560, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(w - 34, 0, 34, h); x.fillStyle = "#efeee5"; x.fillRect(40, 120, 306, 170); x.fillStyle = "#16243d"; x.font = CAV(100); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("CUOTAS", 193, 208); });
+const tapaT = lienzo(420, 560, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(w - 34, 0, 34, h); x.fillStyle = "#efeee5"; x.fillRect(40, 120, 306, 170); x.fillStyle = "#16243d"; x.font = CAV(84); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("CUOTAS", 193, 208); });
 const hojaT = lienzo(420, 560, (x, w, h) => { x.fillStyle = "#f4f1e2"; x.fillRect(0, 0, w, h); x.fillStyle = "#b9c3d3"; for (let i = 0; i < 9; i++) x.fillRect(30, 80 + i * 52, w - 60, 3); x.strokeStyle = "#1f3254"; x.lineWidth = 9; x.lineCap = "round"; for (let i = 0; i < 7; i++) { x.beginPath(); x.moveTo(40, 66 + i * 52); for (let k = 1; k < 9; k++) x.lineTo(40 + k * (22 + (i * 7) % 11), 66 + i * 52 + (k % 2 ? -9 : 7)); x.stroke(); } });
 const CUAD = new THREE.Group(), CUAD_T = new THREE.Group(); scene.add(CUAD); CUAD.add(CUAD_T);
 { const w = 0.25, h = 0.33; CUAD.add(caja(w, h, 0.012, M.navy2, w / 2, 0, -0.012, 0.004)); CUAD.add(caja(w - 0.012, h - 0.014, 0.018, M.cr, w / 2 - 0.004, 0, 0.002, 0.003)); { const p = plano(w - 0.014, h - 0.018, hojaT, w / 2 - 0.004, 0, 0.0118); CUAD.add(p); }
-  CUAD_T.position.z = 0.014; CUAD_T.add(caja(w, h, 0.008, M.navy2, w / 2, 0, 0.004, 0.003)); { const p = plano(w - 0.002, h - 0.002, tapaT, w / 2, 0, -0.0186); p.rotation.y = Math.PI; CUAD.add(p); } sombras(CUAD); }
+  CUAD_T.position.z = 0.014; CUAD_T.add(caja(w, h, 0.008, mat(0x56749f, 0.6), w / 2, 0, 0.004, 0.003)); CUAD_T.add(caja(w + 0.004, h + 0.022, 0.006, M.cr, w / 2, 0, -0.003, 0.002)); { const p = plano(w - 0.002, h - 0.002, tapaT, w / 2, 0, -0.0186); p.rotation.y = Math.PI; CUAD.add(p); } sombras(CUAD); }
 const abrirCuad = (ap) => { CUAD_T.rotation.y = -ap * 2.75; };
 // ---- la tablet en el atril, arriba del cuaderno (parte 2) ----
 const TW = 1000, TH = 1400;
@@ -44,12 +44,13 @@ const TABLET = crearTablet(tabT, 0.42, 0.588, 0.2); scene.add(TABLET); TABLET.us
 const CUAD2 = new THREE.Group(); scene.add(CUAD2);
 { const w = 0.42, h = 0.56; CUAD2.add(caja(w, 0.05, h, M.cr, 0, 0.03, 0, 0.004)); CUAD2.add(caja(w + 0.012, 0.012, h + 0.01, M.navy2, 0, 0.061, 0, 0.004)); CUAD2.add(caja(w + 0.012, 0.012, h + 0.01, M.navy2, 0, 0.006, 0, 0.004));
   const lomoT = lienzo(900, 130, (x, W, H) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); x.fillStyle = "#16243d"; x.font = CAV(128); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("CUOTAS", W / 2, H / 2 + 4); }); const p = plano(0.3, 0.043, lomoT, 0, 0.034, h / 2 + 0.001); CUAD2.add(p); sombras(CUAD2); }
-const TAB = { x: 3.25, y: MOS.Y, z: -2.2 };
+const TAB = { x: 3.24, y: MOS.Y, z: -2.2 };
 CUAD2.position.set(TAB.x, TAB.y, TAB.z + 0.03); TABLET.position.set(TAB.x, TAB.y + 0.067, TAB.z + 0.05);
 // ---- los celulares 3D ----
 const celT = (l1, l2) => lienzo(300, 600, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 100); x.fillStyle = "#5ce611"; x.fillRect(0, 100, w, 8); x.fillStyle = "#ffffff"; rr(x, 18, 140, w - 36, 230, 24); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 54); x.fillText(l1, w / 2, 215); x.fillText(l2, w / 2, 295); x.fillStyle = "#5ce611"; rr(x, 18, 410, w - 36, 120, 30); });
 const CEL_L = crearCelular(celT("Vence", "el 10"), MARCA.navy3, 0.075, 0.155); CEL_L.scale.setScalar(1.5); scene.add(CEL_L);
 const CEL_G = crearCelular(celT("La cuota", "del 10"), MARCA.g, 0.075, 0.155); CEL_G.scale.setScalar(1.5); scene.add(CEL_G);
+const celPago = lienzo(300, 600, (x, w, h) => { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 100); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 66); x.fillText("Pagada", w / 2, 250); tilde(x, w / 2, 400, 130, "#0b1220", 34); }), celCuota = CEL_G.userData.pantalla.material.map;
 for (const [c, m] of [[CEL_L, M.cr], [CEL_G, M.navy]]) { c.add(caja(0.03, 0.036, 0.006, m, 0.017, 0.053, -0.0085, 0.003)); }
 
 // =====================================================================================================
@@ -66,6 +67,7 @@ const SUDOR = new THREE.Group(); leandro.cabeza.add(SUDOR);
   for (const [a, el, s] of [[-1.02, 0.16, 0.02], [1.0, 0.1, 0.021], [-1.12, -0.22, 0.018], [0.82, -0.5, 0.018], [-0.62, -0.58, 0.018]]) { const m = mesh(new THREE.SphereGeometry(1, 12, 10), gm); m.position.copy(en_(a, el, 1.02)); m.scale.set(s * 0.8, s * 1.35, s * 0.6); m.castShadow = false; SUDOR.add(m); } }
 const mauro = crearPersonaje({ ...ELENCO.mauro, auriculares: null, peinado: "corto", cortoMechas: true, franja: null, labioContorno: true, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 { const f = mesh(new THREE.TorusGeometry(0.222, 0.011, 6, 40, Math.PI * 0.9), mat(MARCA.g, 0.5), 0, 0.33, 0); f.rotation.set(Math.PI / 2, 0, Math.PI * 0.05); f.scale.set(1, 0.875, 2.6); f.castShadow = false; mauro.cuerpo.add(f); }
+{ const pm = mat(ELENCO.mauro.pelo, 0.85); for (const s of [-1, 1]) for (const [a, e, r] of [[1.3, 0.3, 0.05], [1.5, 0.22, 0.055], [1.75, 0.18, 0.055], [2.0, 0.1, 0.06], [2.3, 0.0, 0.065]]) { const o = mesh(new THREE.SphereGeometry(r, 14, 10), pm, Math.sin(s * a) * Math.cos(e) * 0.292, 0.276 + Math.sin(e) * 0.292, Math.cos(a) * Math.cos(e) * 0.292); o.castShadow = false; mauro.cabeza.add(o); } }   // (r1) el borde del casquete, cerrado contra la cabeza
 mauro.cuerpo.add(crearToallaCuello(1.0, { color: 0xf3f1e8, rayaC: 0xf3f1e8, franjas: [], flecos: false }));
 const graciela = crearPersonaje({ ...ELENCO.clienta, lentes: null, labioContorno: true, camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr2, cuelloFino: true, cuelloBotones: false, pollera: null, pantalon: MARCA.navy, zapatos: MARCA.g, aros: null, dedos: true, parpadeoCada: 999 });
 { const v = mesh(new THREE.TorusGeometry(0.29, 0.03, 10, 40), mat(MARCA.g, 0.8), 0, 0.33, -0.015); v.rotation.x = Math.PI / 2 - 0.42; v.scale.set(1.04, 1.06, 0.62); v.castShadow = false; graciela.cabeza.add(v); }

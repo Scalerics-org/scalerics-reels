@@ -36,8 +36,8 @@ const REPS_Q4 = () => [[T.q4 + (T.n8 - 0), 0.42, 0.4], [T.n9b, 0.4, 0.44], [T.n1
 const PESA_MANOS = { manoI: [0.085, 0.4, 0.31], manoD: [-0.085, 0.4, 0.31], codoI: [0.75, -0.8, -0.1], codoD: [-0.75, -0.8, -0.1] };
 // ---- dónde está cada uno ----
 const LA = { x: -0.57, z: 0.05, giro: 0.4 }, MA = { x: 0.6, z: -0.05, giro: -0.42 };
-const LB = { x: BANCO.x + 0.08, z: BANCO.z + 0.1, giro: 0.25 }, MB = { x: -2.58, z: -0.02, giro: -0.45 };
-const MC = { x: 2.72, z: -0.95, giro: 0.32 }, GC = { x: 3.78, z: 0.12, giro: -0.42 };
+const LB = { x: BANCO.x + 0.1, z: BANCO.z + 0.1, giro: 0.25 }, MB = { x: -2.62, z: -0.02, giro: -0.45 };
+const MC = { x: 2.72, z: -0.95, giro: 0.32 }, GC = { x: 3.7, z: 0.12, giro: -0.42 };
 const esP1 = (t) => t < T.p3, esQ4 = (t) => t >= T.q4 && t < T.q5;
 const cansancio = (t) => (t < T.p2 ? 0.25 * sg(t, 1, T.p2) : t < T.p3 ? (t < T.p2b ? 0.5 : t < T.p2c ? 0.75 : 1) : t < P1 ? lerp(1, 0.7, sg(t, T.p3, P1)) : esQ4(t) ? 0.2 : 0);
 // ---- Leandro ----
@@ -68,7 +68,7 @@ function poseLeandro(t, pa) {
     p.t = t; if (!q) { bocaVoz(p, t, T.l4, ENV.l4, 0.75); bocaVoz(p, t, T.l6, ENV.l6, 0.7); } else bocaVoz(p, t, T.l10, ENV.l10, 0.6); return p;
   }
   if (t >= T.c) {   // con la botella, mirando a Mauro
-    const p = poseEn(t, [[T.c, { x: -0.7, z: -0.9, giro: 0.2, ...aC(0.05, 0.0, 0.04), ...E_.contento, ...BRAZOS.costado, manoD: [-0.2, 0.32, 0.32], codoD: [-0.9, -0.6, 0] }]]); p.t = t; return p;
+    const p = poseEn(t, [[T.c, { x: -0.84, z: -0.9, giro: 0.2, ...aC(0.05, 0.0, 0.04), ...E_.contento, ...BRAZOS.costado, manoD: [-0.2, 0.32, 0.32], codoD: [-0.9, -0.6, 0] }]]); p.t = t; return p;
   }
   return fuera(t, 0);
 }
@@ -123,7 +123,7 @@ function poseMauro(t, pa) {
     const p = poseEn(t, claves); p.t = t;
     if (q) bocaVoz(p, t, T.m15, ENV.m15, 0.6); else bocaVoz(p, t, T.m9, ENV.m9, 0.6); return p;
   }
-  if (pa === "Q1") { const p = poseEn(t, [[P2, { x: -2.7, z: -1.05, giro: 0.9, ...aC(0.0, 0.0, 0.04), ...E_.contento, ...BRAZOS.costado, manoI: [0.3, 0.34, 0.3] }]]); p.manoI[1] += 0.06 * Math.sin(t * 8); p.t = t; return p; }   // atrás, le cuenta a otro socio
+  if (pa === "Q1") { const p = poseEn(t, [[P2, { x: -2.5, z: -0.95, giro: 0.25, ...aC(0.12, 0.0, 0.05), ...E_.contento, ...BRAZOS.jarras }]]); p.t = t; return p; }   // atrás, ni se entera
   if (t >= T.c) {
     const p = poseEn(t, [[T.c, { x: 0.0, z: 0.5, giro: 0.0, ...aC(0.0, 0.0, 0.04), ...E_.amable, boca: { sonrisa: 0.6, abierta: 0, ancho: 1.05 }, ...BRAZOS.costado, manoD: [-0.24, 0.3, 0.32], codoD: [-0.9, -0.7, 0], manoI: [0.24, 0.3, 0.32], codoI: [0.9, -0.7, 0] }], [T.palabra + 0.1, { ...aC(0.0, 0.05, -0.03), cejas: { alto: 0.55, ang: 0.05 } }, 0.25], [T.palabra + 1.0, { ...aC(0.02, 0.0, 0.05), manoD: [-0.27, 0.24, 0.3] }, 0.4]]);
     p.t = t; bocaVoz(p, t, T.m17, ENV.m17, 0.65); return p;
@@ -141,8 +141,8 @@ function poseGraciela(t, pa) {
     else claves.push([T.q5g, { ...aC(0.0, 0.0, 0.0), ...E_.picaro, manoI: [0.18, 0.34, 0.38], codoI: [0.8, -0.6, 0] }, 0.01],
       [T.listo + 0.12, { ...aC(-0.05, 0.0, 0.08), ...E_.picaro, manoI: [0.24, 0.2, 0.26] }, 0.25]);
     const p = poseEn(t, claves);
-    const u = q ? bajada(t, [[T.g9 + 0.62, 0.56, 0.5]]) * (t >= T.q5g ? 1 : 0) : t >= T.p4g ? eio(sg(t, T.p4g + 0.04, T.p4g + 0.5)) : 0; sentadilla(p, u, 0.25);
-    if (q && t > T.listo) { const k = eio(sg(t, T.listo + 0.1, T.deja)); p.manoD = lerp3(p.manoD, aCuerpo(graciela, p, V3(3.42, 0.62, -0.14)), k * (1 - eio(sg(t, T.deja + 0.08, T.deja + 0.35)))); p.inclina = 0.14 * k * (1 - sg(t, T.deja + 0.08, T.deja + 0.35)); }
+    const u = q ? bajada(t, [[T.g9 + 0.62, 0.56, 0.5]]) * (t >= T.q5g ? 1 : 0) : t >= T.p4g ? eio(sg(t, T.p4g + 0.04, T.p4g + 0.5)) : 0; sentadilla(p, u, 0.25); p.manoD = lerp3(p.manoD, [-0.44, 0.06, 0.2], u); p.codoD = lerp3(p.codoD, [-1, -0.1, -0.1], u);   // (r1) la mancuerna, por afuera de la rodilla
+    if (q && t > T.listo) { const k = eio(sg(t, T.listo + 0.1, T.deja)); p.manoD = lerp3(p.manoD, aCuerpo(graciela, p, V3(3.35, 0.62, -0.16)), k * (1 - eio(sg(t, T.deja + 0.08, T.deja + 0.35)))); p.inclina = 0.14 * k * (1 - sg(t, T.deja + 0.08, T.deja + 0.35)); }
     p.t = t; bocaVoz(p, t, g8, ENV.g8, 0.6); if (q) bocaVoz(p, t, T.g16, ENV.g16, 0.7); return p;
   }
   if (t >= T.q2g && t < T.q3) {
@@ -150,14 +150,14 @@ function poseGraciela(t, pa) {
       [T.debo + 0.35, { ...aC(0.0, 0.02, -0.05), ...E_.picaro }, 0.3]]);
     p.t = t; bocaVoz(p, t, T.g11, ENV.g11, 0.6); return p;
   }
-  if (t >= T.c) { const p = poseEn(t, [[T.c, { x: 0.71, z: -0.9, giro: -0.25, ...aC(0.0, 0.0, -0.04), ...E_.contento, ...BRAZOS.costado, manoI: [0.12, 0.28, 0.3], manoD: [-0.12, 0.28, 0.3], codoI: [0.9, -0.6, 0], codoD: [-0.9, -0.6, 0] }]]); p.t = t; return p; }
+  if (t >= T.c) { const p = poseEn(t, [[T.c, { x: 0.84, z: -0.9, giro: -0.25, ...aC(0.0, 0.0, -0.04), ...E_.contento, ...BRAZOS.costado, manoI: [0.12, 0.28, 0.3], manoD: [-0.12, 0.28, 0.3], codoI: [0.9, -0.6, 0], codoD: [-0.9, -0.6, 0] }]]); p.t = t; return p; }
   return fuera(t, 2);
 }
 const lerp3 = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
 // ---- los socios de atrás: uno hace curl entre los dos (zona A); otro charla con Mauro (Q1). Ninguno hace sentadillas ----
 function poseSocio(per, i, t, pa) {
   const curl = (x, z, giro) => { const f = 0.5 - 0.5 * Math.cos(t * 2.6 + i), p = poseEn(t, [[0, { x, z, giro, ...aC(0, 0.02), ...E_.firme }]]); p.manoI = [0.23, lerp(0.0, 0.42, f), lerp(0.12, 0.3, f)]; p.manoD = [-0.23, lerp(0.0, 0.42, 1 - f), lerp(0.12, 0.3, 1 - f)]; p.codoI = [0.5, -0.8, -0.4]; p.codoD = [-0.5, -0.8, -0.4]; p.t = t; return p; };
-  if (VER && LIMPIO) return fuera(t, 3 + i);   // la portada: solo los dos
+  return fuera(t, 3 + i);   // (r1) ningún socio en cuadro: quedaban pegados a la cara de Mauro
   if (i === 0 && (esP1(t) || esQ4(t))) return curl(0.05, -1.6, 1.15);
   if (i === 0 && t >= T.c) return fuera(t, 3);
   if (i === 1 && pa === "Q1") { const p = poseEn(t, [[0, { x: -2.17, z: -1.15, giro: -0.8, ...aC(-0.05, 0, 0), ...E_.contento, ...BRAZOS.jarras }]]); p.t = t; return p; }

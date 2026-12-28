@@ -18,7 +18,7 @@ function dibujarAviso(x, W, H, { ap = 0, pagada = 0 } = {}) {
     caja2d(x, 66, 462, W - 132, 170, 28, "#0b1220"); txt(x, "vence el 10.", W / 2, 550, 900, 110, "#efeee5", "center"); txt(x, "$ 1.900", 82, 736, 900, 130, "#0b1220");
     botonPago(x, W, 872, "Pagar", ap);
   } else {
-    caja2d(x, 36, 226, W - 72, 470, 46, "#5ce611", "#0b1220", 10); txt(x, "Pagada", 78, 374, 900, 152, "#0b1220"); tilde(x, W - 126, 370, 100, "#0b1220", 32); txt(x, "$ 1.900", 84, 566, 900, 130, "#0b1220");
+    caja2d(x, 36, 226, W - 72, 470, 46, "#5ce611", "#0b1220", 10); txt(x, "Pagada", 82, 374, 900, 134, "#0b1220"); tilde(x, W - 160, 370, 92, "#0b1220", 28); txt(x, "$ 1.900", 84, 566, 900, 130, "#0b1220");
     caja2d(x, 36, 728, W - 72, 356, 46, "#ffffff", "#16243d", 8); txt(x, "Quedó registrada.", 82, 822, 800, 76, "#0b1220"); txt(x, "¡Buen", 82, 920, 800, 76, "#0b1220"); txt(x, "entrenamiento!", 82, 1010, 800, 76, "#0b1220");
   }
 }
@@ -32,12 +32,12 @@ function dibujarRecordatorio(x, W, H, { ap = 0 } = {}) {
   botonPago(x, W, 880, "Pagar $ 1.900", ap);
 }
 // Q3 · el panel de la tablet
-function dibujarPanel(x, W, H, { a = 171, b = 6, c = 3 } = {}) {
+function dibujarPanel(x, W, H, { a = 171, b = 6, c = 3, filas = 2 } = {}) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); x.fillStyle = "#16243d"; x.fillRect(0, 0, W, 150); x.fillStyle = "#5ce611"; x.fillRect(0, 150, W, 10); txt(x, "Cuotas", 48, 78, 900, 88, "#efeee5"); txt(x, "180 socios", W - 48, 80, 800, 66, "#b9c3d3", "right");
   caja2d(x, 32, 194, W - 64, 300, 44, "#5ce611", "#0b1220", 9); txt(x, String(a), 66, 350, 900, 236, "#0b1220"); txt(x, "Al día", W - 72, 350, 900, 112, "#0b1220", "right");
-  caja2d(x, 32, 522, W - 64, 256, 44, "#ffffff", "#0b1220", 9); txt(x, String(b), 74, 656, 900, 200, "#0b1220"); txt(x, "Vence esta semana", 262, 606, 900, 66, "#0b1220"); txt(x, "aviso programado", 262, 696, 800, 62, "#3a8a10");
+  caja2d(x, 32, 522, W - 64, 256, 44, "#ffffff", "#0b1220", 9); txt(x, String(b), 74, 656, 900, 200, "#0b1220"); txt(x, "Vencen esta semana", 262, 606, 900, 62, "#0b1220"); txt(x, "aviso automático", 262, 696, 800, 62, "#3a8a10");
   caja2d(x, 32, 806, W - 64, 256, 44, "#ffffff", "#0b1220", 9); txt(x, String(c), 74, 940, 900, 200, "#a9483f"); txt(x, "Atrasados", 262, 890, 900, 66, "#0b1220"); txt(x, "recordatorio enviado", 262, 980, 800, 54, "#3a8a10"); tilde(x, W - 76, 976, 40, "#3a8a10", 12);
-  [["Leandro", "pagó el 7"], ["Graciela", "pagó el 13"]].forEach(([n, p], i) => { const Y = 1090 + i * 146; caja2d(x, 32, Y, W - 64, 128, 34, "#cfeebc", "#3fa60a", 6); txt(x, n, 70, Y + 67, 900, 68, "#0b1220"); txt(x, p, W - 150, Y + 67, 800, 62, "#0b1220", "right"); tilde(x, W - 92, Y + 64, 52, "#2f7d08", 14); });
+  [["Leandro", "pagó el 7"], ["Graciela", "pagó el 13"]].slice(0, filas).forEach(([n, p], i) => { const Y = 1090 + i * 146; caja2d(x, 32, Y, W - 64, 128, 34, "#cfeebc", "#3fa60a", 6); txt(x, n, 70, Y + 67, 900, 68, "#0b1220"); txt(x, p, W - 150, Y + 67, 800, 62, "#0b1220", "right"); tilde(x, W - 92, Y + 64, 52, "#2f7d08", 14); });
 }
 // P4 · el cuaderno abierto (letra manuscrita)
 const HW2 = 980, HH2 = 1240;
@@ -71,5 +71,5 @@ function dibujarInterfaz(t, pa) {
   if (pa === "P4i") pintar("c", INS.P4i, (x) => dibujarCuaderno(x, HW2, HH2));
   if (pa === "Q1i") { const e = { ap: pul(T.toca), pagada: t >= T.pagada ? 1 : 0 }; pintar(JSON.stringify(e), INS.Q1i, (x) => dibujarAviso(x, CW, CH, e)); }
   if (pa === "Q2i") pintar("r", INS.Q2i, (x) => dibujarRecordatorio(x, CW, CH, {}));
-  { const u = pa === "Q3" ? sg(t, T.q3 + 0.05, T.q3 + 0.4) : 1, e = { a: Math.round(lerp(150, 171, eo(u))), b: 6, c: 3 }, k = JSON.stringify(e); if (k !== clavePanel && t >= P2) { clavePanel = k; dibujarPanel(tabT.userData.x, TW, TH, e); tabT.needsUpdate = true; } }
+  { const e = { a: 171, b: 6, c: 3, filas: pa === "Q3" ? (t >= T.fila1) + (t >= T.fila2) : 2 }, k = JSON.stringify(e); if (k !== clavePanel && t >= P2) { clavePanel = k; dibujarPanel(tabT.userData.x, TW, TH, e); tabT.needsUpdate = true; } }
 }

@@ -1,7 +1,7 @@
 Comentá SENTADILLA y te mando cómo funciona para tu gimnasio.
 
 "Ocho… nueve… la cuota… diez." Si alguna vez te dio vergüenza cobrarle a un socio, ya sabés cómo termina: él hace 24 y vos seguís sin cobrar.
-Automatizamos el cobro de cuotas de tu gimnasio: a cada socio le llega el aviso por WhatsApp antes del vencimiento, con el link para pagar. Cuando paga, queda registrado solo. Al que se le pasa, le llega un recordatorio con buen tono. Y vos ves quién está al día, a quién le vence esta semana y quién se atrasó.
+Automatizamos el cobro de cuotas de tu gimnasio: a cada socio le llega el aviso por WhatsApp antes del vencimiento, con el link para pagar. Cuando paga por el link, queda registrado solo. Al que se le pasa, le llega un recordatorio con buen tono. Y vos ves quién está al día, a quién le vence esta semana y quién se atrasó.
 
 ¿Cómo le decís a un socio que debe la cuota?
 

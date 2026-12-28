@@ -18,7 +18,7 @@ function renderAt(tIn) {
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
   const pl = planoEn(t); planoActual = pl[0]; const pa = planoActual;
   leandro.poner(poseLeandro(t, pa)); mauro.poner(poseMauro(t, pa)); { const p = poseGraciela(t, pa); p.cejas = { ...p.cejas, ang: Math.max(p.cejas.ang, 0.5), alto: Math.max(p.cejas.alto, 0.55) }; graciela.poner(p); } RELLENO.forEach((r, i) => r.poner(poseSocio(r, i, t, pa)));
-  for (const p of TODOS) { p.raiz.visible = p.raiz.position.x < 400 && !(p === leandro && pa === "P3m") && !(p === mauro && pa === "P3l") && !(p === graciela && (pa === "P4m" || pa === "Q5m")); if (p.raiz.visible) p.raiz.updateMatrixWorld(true); }
+  for (const p of TODOS) { p.raiz.visible = p.raiz.position.x < 400 && !(p === leandro && (pa === "P3m" || pa === "P3e")) && !(p === mauro && pa === "P3l") && !(p === graciela && (pa === "P4m" || pa === "Q5m")); if (p.raiz.visible) p.raiz.updateMatrixWorld(true); }
   let v = camaraDe(pl, t);
   if (VER && VER.startsWith("cam:")) v = VER.slice(4).split(",").map(Number);
   if (window.__cam) v = window.__cam;
@@ -28,7 +28,7 @@ function renderAt(tIn) {
   for (const p of TODOS) if (p.raiz.visible && p.ojoLejano) p.ojoLejano(camera.position);
   for (const k in NUM) NUM[k].visible = false;
   { const n = pa === "P1" && t >= T.cuo - 0.04 && t < T.n10 - 0.07 ? null : numeroEn(t, pa);   // "la cuota" ocupa el lugar del número: 8, 9, la cuota, 10
-     if (n && !en(tIn, P1, P2)) { const s = n[1] < 0 ? 1 + 0.12 * bump(t, T.n8, 0.12, 0.2) : 0.55 + 0.45 * bk(sg(t, n[1] - 0.05, n[1] + 0.15)); if (VER && LIMPIO) ponerNumero(10, 590, 540, 255, -0.75, 1, 0); else ponerNumero(n[0], n[0] === "ok" ? NPX.x - 155 : NPX.x, NPX.y, NPX.alto, pa === "P4g" || pa === "Q5g" ? -1.45 : -0.75, s, t); }
+     if (n && !en(tIn, P1, P2)) { const s = n[1] < 0 ? 1 + 0.12 * bump(t, T.n8, 0.12, 0.2) : 0.55 + 0.45 * bk(sg(t, n[1] - 0.05, n[1] + 0.15)); if (VER && LIMPIO) { ponerNumero("ok", 522, 575, 172, -0.75, 1, 0); NUM.ok.userData.tilde.visible = false; } else ponerNumero(n[0], n[0] === "ok" ? NPX.x - 155 : NPX.x, NPX.y, NPX.alto, pa === "P4g" || pa === "Q5g" ? -1.45 : -0.75, s, t); }
     if ((pa === "P3") && !en(tIn, P1, P2) && !LIMPIO) ponerNumero(24, 800, 430, 170, -1.2, 1, t); }
   dibujarInterfaz(t, pa);
   for (const k in INS) INS[k].g.visible = !LIMPIO && INSERTO[pa] === k;
@@ -39,25 +39,25 @@ function renderAt(tIn) {
     const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
     // una línea en dos tiempos: primero la mitad `a`, y al llegar el corte de la voz, la otra
     const etapas = (k, ti, per, o = {}, oa = o) => { if (t < ti - 0.04) return; const cs = CORTE[k], b = t >= ti + cs - 0.05; hablar(b ? GL[k] : GL[k + "a"], per, b ? 0.95 + 0.05 * bk(sg(t, ti + cs - 0.05, ti + cs + 0.12)) : ent(ti - 0.04), b ? o : oa); };
-    const IZQ = { x: 300, y: 342 }, DER = { x: 780, y: 342 };
-    if (pa === "P1") { if (t >= T.cuo - 0.04 && t < T.n10 - 0.07) ponerGlobo(GL.cuota, 570, 570, ent(T.cuo - 0.04), [800, 726], 2); if (t >= T.l2 - 0.04 && t < T.m3 - 0.08) hablar(GL.l2, leandro, ent(T.l2 - 0.04), IZQ); }
+    const IZQ = { x: 300, y: 292 }, DER = { x: 780, y: 292 };
+    if (pa === "P1") { if (t >= T.cuo - 0.04 && t < T.n10 - 0.07) ponerGlobo(GL.cuota, 570, 565, ent(T.cuo - 0.04), [800, 740], 2); if (t >= T.l2 - 0.04 && t < T.m3 - 0.08) hablar(GL.l2, leandro, ent(T.l2 - 0.04), IZQ); }
     if (pa === "P2") { if (t < T.p2 + 0.4) hablar(GL.mu1, mauro, 1, DER); else hablar(GL.mu2, mauro, ent(T.p2 + 0.4), { ...DER, x: 700, lado: 50 }); }
-    if (pa === "P2b") hablar(GL.mu1, mauro, 1, DER); if (pa === "P2c") hablar(GL.mu3, mauro, 1, { ...DER, x: 850, lado: 40 });
+    if (pa === "P2b") hablar(GL.mu1, mauro, 1, DER); if (pa === "P2c") hablar(GL.mu3, mauro, 1, { ...DER, x: 880, lado: 95 });
     if (pa === "P3") { if (t >= T.l4 - 0.04) etapas("l4", T.l4, leandro, { x: 320, y: 535 }, { x: 320, y: 630 }); }
     if (pa === "P3m") hablar(GL.m5, mauro, ent(T.m5 - 0.04), { y: 400 }); if (pa === "P3l") hablar(GL.l6, leandro, ent(T.l6 - 0.04), { y: 350 });
-    if (pa === "P3d" && t >= T.m7 - 0.04) etapas("m7", T.m7, mauro, { y: 400 }, { y: 480 });
+    if (pa === "P3d" && t >= T.m7 - 0.04) hablar(GL.m7a, mauro, ent(T.m7 - 0.04), { y: 470 }); if (pa === "P3e") hablar(GL.m7, mauro, 0.95 + 0.05 * bk(sg(t, T.p3e, T.p3e + 0.15)), { y: 390 });
     if (pa === "P4") hablar(GL.g8, graciela, ent(T.g8 - 0.04), { x: 640, y: 440 });
     if (pa === "P4i" && t >= T.rot) ponerGlobo(GL.plata, 540, 1500, ent(T.rot), null, 2);
     if (pa === "P4m" && t >= T.m9 - 0.04) etapas("m9", T.m9, mauro, { y: 380 }, { y: 420 });
     if (pa === "Q1i") { if (t >= T.l10 - 0.04) { const b = t >= T.l10 + CORTE.l10 - 0.05; ponerGlobo(b ? GL.l10 : GL.l10a, 540, 268, b ? 0.95 + 0.05 * bk(sg(t, T.l10 + CORTE.l10 - 0.05, T.l10 + CORTE.l10 + 0.1)) : ent(T.l10 - 0.04), null, 2); } ponerGlobo(GL.aviso, 540, 1632, ent(T.q1i + 0.35), null, 2); }
     if (pa === "Q2i") { if (t >= T.g11 - 0.04) ponerGlobo(GL.g11a, 540, 268, ent(T.g11 - 0.04), null, 2); ponerGlobo(GL.recuerda, 540, 1632, ent(T.q2i + 0.35), null, 2); }
-    if (pa === "Q2g") { hablar(GL.g11, graciela, ent(T.q2g + 0.0), { y: 420 }); if (t >= T.pago13) ponerGlobo(GL.pago13, 540, 1650, ent(T.pago13), null, 2); }
+    if (pa === "Q2g") { if (t < T.pago13) hablar(GL.g11, graciela, ent(T.q2g + 0.0), { y: 420 }); else ponerGlobo(GL.pago13, 540, 1650, ent(T.pago13), null, 2); }
     if (pa === "Q4") {
       if (t >= T.l2b - 0.04 && t < T.m12 - 0.06) hablar(GL.l2, leandro, ent(T.l2b - 0.04), IZQ);
       else if (t >= T.m12 - 0.04) etapas("m12", T.m12, mauro, { ...DER, x: 800, lado: 90 }, { ...DER, x: 850, lado: 90 }); }
     if (pa === "Q5") hablar(GL.g8, graciela, ent(T.g8b - 0.04), { x: 640, y: 440 });
     if (pa === "Q5m") etapas("m15", T.m15, mauro, { y: 380 }, { y: 420 });
-    if (pa === "Q5g" && t >= T.listo - 0.04) hablar(GL.listo, graciela, ent(T.listo - 0.04), { x: 860, y: 345, lado: 30 });
+    if (pa === "Q5g" && t >= T.listo - 0.04) hablar(GL.listo, graciela, ent(T.listo - 0.04), { x: 850, y: 292, lado: 110 });
   }
   luces(ZONA(pa));
   renderer.render(scene, camera);

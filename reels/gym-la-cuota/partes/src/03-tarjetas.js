@@ -19,13 +19,13 @@ function crearTarjeta(Wg, H, dibujo, { fondo = "#efeee5", borde = C.navy, sombra
   return pegarACamara(g, camera, 40);
 }
 function textoSel(x, l, cx, y, px, tinta = "#0b1220", tintaPlano = tinta) {
-  const limpio = (s) => s.replace(/[[\]]/g, "");
+  const limpio = (s) => s.replace(/[[\]{}]/g, "");
   x.font = F(800, px); x.textBaseline = "middle"; x.textAlign = "left";
-  const partes = l.split(/(\[[^\]]+\])/).filter(Boolean);
-  const anchos = partes.map((p) => x.measureText(limpio(p)).width + (p.startsWith("[") ? px * 0.5 : 0));
+  const partes = l.split(/(\[[^\]]+\]|\{[^}]+\})/).filter(Boolean);   // [verde] {rojo apagado}
+  const anchos = partes.map((p) => x.measureText(limpio(p)).width + (/^[[{]/.test(p) ? px * 0.5 : 0));
   let xx = cx - anchos.reduce((a, b) => a + b, 0) / 2;
   partes.forEach((p, k) => {
-    if (p.startsWith("[")) { x.fillStyle = "#5ce611"; x.strokeStyle = "#0b1220"; x.lineWidth = px * 0.1; x.beginPath(); x.roundRect(xx + px * 0.05, y - px * 0.62, anchos[k] - px * 0.1, px * 1.24, px * 0.12); x.fill(); x.stroke(); x.fillStyle = tinta; x.fillText(limpio(p), xx + px * 0.25, y + px * 0.04); }
+    if (/^[[{]/.test(p)) { const rojo = p[0] === "{"; x.fillStyle = rojo ? "#a9483f" : "#5ce611"; x.strokeStyle = "#0b1220"; x.lineWidth = px * 0.1; x.beginPath(); x.roundRect(xx + px * 0.05, y - px * 0.62, anchos[k] - px * 0.1, px * 1.24, px * 0.12); x.fill(); x.stroke(); x.fillStyle = rojo ? "#fff7f0" : tinta; x.fillText(limpio(p), xx + px * 0.25, y + px * 0.04); }
     else { x.fillStyle = tintaPlano; x.fillText(p, xx, y + px * 0.04); }
     xx += anchos[k];
   });
@@ -33,8 +33,8 @@ function textoSel(x, l, cx, y, px, tinta = "#0b1220", tintaPlano = tinta) {
 // globo de diálogo (texto grande)
 function crearGlobo(lineas, px = 80, { tinta = "#0b1220", fondo = "#efeee5", borde = C.navy } = {}) {
   const med = document.createElement("canvas").getContext("2d"); med.font = F(800, px);
-  const limpio = (l) => l.replace(/[[\]]/g, "");
-  const anchoT = Math.max(...lineas.map((l) => med.measureText(limpio(l)).width + (l.includes("[") ? px * 0.5 : 0)));
+  const limpio = (l) => l.replace(/[[\]{}]/g, "");
+  const anchoT = Math.max(...lineas.map((l) => med.measureText(limpio(l)).width + (/[[{]/.test(l) ? px * 0.5 : 0)));
   const Wg = Math.round(anchoT + px * 1.2), H = Math.round(lineas.length * px * 1.22 + px * 0.75);
   return crearTarjeta(Wg, H, (x, w, h) => { lineas.forEach((l, i) => textoSel(x, l, w / 2, h / 2 + (i - (lineas.length - 1) / 2) * px * 1.22, px, tinta)); }, { fondo, borde });
 }

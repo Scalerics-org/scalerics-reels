@@ -1,4 +1,4 @@
-[sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas y en el número gigante de las repeticiones, que sigue de largo cada vez que Mauro no se anima; la solución va en la interfaz recreada (el aviso y el pago en el celular de Leandro, el recordatorio de Graciela, el panel de cuotas) · tiempos REALES, 51,47 s · parte 1 0-23,25 · cartel 23,25-25,55 · parte 2 25,55-48,09 · cierre 48,09-51,47 · parte 2 + cierre 25,9 s = 50 %]
+[sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas y en el número gigante de las repeticiones, que sigue de largo cada vez que Mauro no se anima; la solución va en la interfaz recreada (el aviso y el pago en el celular de Leandro, el recordatorio de Graciela, el panel de cuotas) · tiempos REALES, 51,2 s · parte 1 0-23,25 · cartel 23,25-25,55 · parte 2 25,55-48,34 · cierre 48,34-51,2 · parte 2 + cierre 25,65 s = 50 %]
 [parte 1 · el problema · la sala de musculación de "Estudio Mauro"]
 [0-5,72 · P1 · cuadro 0: "GIMNASIOS" gigante arriba (hasta 1,3 s); después, el chip "Día 20, 19:00." · Leandro abajo en la sentadilla, con una pesa rusa verde contra el pecho; Mauro al lado, con la toalla al cuello, contando · el número gigante arriba, entre los dos: 8 → 9 → en el lugar del número, un cartel rojo apagado "la cuota" → 10]
 [Mauro cuenta mirándolo; en "la cuota" baja la voz y mira para otro lado; en "diez" vuelve]
@@ -8,8 +8,8 @@ LEANDRO: ¿Diez qué?
 [pausa de 0,5 s · Mauro abre la boca, no le sale]
 MAURO: Once. Doce.
 [Leandro, obediente, baja otra vez · el número: 11, 12]
-[5,72-7,70 · P2 · montaje sin voz, tres cortes · el número sube 15 → 19 → 24 · en cada corte Mauro toma aire para decirlo: burbujas mudas "La cuo…" → "¡La espalda!" · "La cuo…" · en el tercero, solo "La…" · Leandro, cada vez más colorado, tiembla]
-[7,70-15,72 · P3 · remate · Leandro sentado en el banco, sin aire, la pesa en el piso; Mauro parado al lado · el número 24 queda quieto]
+[5,72-7,62 · P2 · montaje sin voz, tres cortes · el número sube 15 → 19 → 24 · en cada corte Mauro toma aire para decirlo: burbujas mudas "La cuo…" → "¡La espalda!" · "La cuo…" · en el tercero, solo "La…" · Leandro, cada vez más colorado, tiembla]
+[7,62-15,43 · P3 · remate · Leandro sentado en el banco, sin aire, la pesa en el piso; Mauro parado al lado · el número 24 queda quieto]
 LEANDRO: Mauro… ¿no eran diez?
 [Mauro, bajito, mirando la toalla]
 MAURO: Diez días que venció la cuota.
@@ -17,27 +17,27 @@ MAURO: Diez días que venció la cuota.
 LEANDRO: ¿Y por qué no me dijiste?
 [pausa de 0,7 s · la música se corta seca]
 MAURO: Te dije. Entre la nueve y la diez.
-[15,72-23,25 · P4 · remate del remate · Graciela, a un costado, con una mancuerna en la mano]
+[15,43-23,25 · P4 · remate del remate · Graciela, a un costado, con una mancuerna en la mano]
 GRACIELA: Mauro, ¿yo estoy al día?
-[Mauro abre un cuaderno · inserto (≥ 70 %, 2,3 s): "CUOTAS" · "Leandro: decirle" / "decirle mañana" / "HOY SÍ" (subrayado) · "Nacho: creo que pagó" · "Graciela: ¿pagó?" · rótulo rojo apagado: "11 cuotas sin marcar: $ 20.900" / "¿Pagaron? No sabe"]
-[vuelta a Mauro: cierra el cuaderno despacio · pausa de 0,5 s]
+[Mauro abre un cuaderno · inserto (≥ 70 %, 2,1 s): "CUOTAS" · "Leandro: decirle" / "decirle mañana" / "HOY SÍ" (subrayado) · "Nacho: creo que pagó" · "Graciela: ¿pagó?" · rótulo rojo apagado: "11 cuotas sin marcar: $ 20.900" / "¿Pagaron? Ni idea"]
+[vuelta a Mauro: cierra el cuaderno · pausa de 0,4 s]
 MAURO: Por las dudas, hacé diez.
 [Graciela lo mira y, resignada, baja · el número: 1 · stinger]
 NARRADOR: Un recordatorio automático más tarde.
 [cartel · 23,25-25,55 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un recordatorio" / "automático" / "más tarde…" (nunca "Scalerics") · audio reusado de reels/veterinaria-vacunas/assets/voice/narrador.wav]
 [parte 2 · la solución · el mismo mes, desde antes del vencimiento]
-[25,55-29,24 · Q1 · chip "Día 7, 19:40." · Leandro sentado en el banco, vibra el celular · inserto a pantalla llena (2,9 s): chat de "Estudio Mauro": "Hola, Leandro. Tu cuota vence el 10." · "$ 1.900" · botón [Pagar] → toca → "Pagada ✓" · "Quedó registrada. ¡Buen entrenamiento!" · rótulo verde: "El aviso sale solo, 3 días antes" · atrás, Mauro le cuenta a otro socio y ni se entera]
+[25,55-29,14 · Q1 · chip "Día 7, 19:40." · Leandro sentado en el banco, vibra el celular · inserto a pantalla llena (2,8 s): chat de "Estudio Mauro": "Hola, Leandro. Tu cuota vence el 10." · "$ 1.900" · botón [Pagar] → toca → "Pagada ✓" · "Quedó registrada. ¡Buen entrenamiento!" · rótulo verde: "El aviso sale solo, 3 días antes" · atrás, Mauro mira la sala y ni se entera]
 LEANDRO: Vence el diez. Listo, pagada.
-[29,24-33,33 · Q2 · chip "Día 13, 10:00." · Graciela, con una mancuerna en una mano y el celular en la otra · inserto (2,2 s): "Hola, Graciela. Se te pasó la cuota del 10." · "Si querés, la pagás desde acá. ¡Te esperamos!" · [Pagar $ 1.900] → "Pagada ✓" · rótulo verde: "Al que se le pasa, se lo recuerda solo"]
+[29,14-33,39 · Q2 · chip "Día 13, 10:00." · Graciela, con una mancuerna en una mano y el celular en la otra · inserto (2,2 s): "Hola, Graciela. Se te pasó la cuota del 10." · "Si querés, la pagás desde acá. ¡Te esperamos!" · [Pagar $ 1.900] → "Pagada ✓" · rótulo verde: "Al que se le pasa, se lo recuerda solo"]
 GRACIELA: Qué amable. Ni parece que debo.
-[33,33-35,69 · Q3 · sin voz · chip "Día 20, 18:55." · la tablet en el atril, apoyada arriba del cuaderno CUOTAS cerrado · panel "Cuotas · 180 socios": "Al día 171" (verde) · "Vence esta semana 6 · aviso programado" · "Atrasados 3 · recordatorio enviado ✓" · abajo: "Leandro · pagó el 7 ✓" · "Graciela · pagó el 13 ✓"]
-[35,69-40,51 · Q4 · callback del cuadro 0 · chip "Día 20, 19:00." · el MISMO encuadre · el mismo audio, con "la cuota" cortada · Mauro cuenta mirándolo todo el tiempo · el número: 8, 9, 10]
+[33,39-35,77 · Q3 · sin voz · chip "Día 20, 18:55." · la tablet en el atril, apoyada arriba del cuaderno CUOTAS cerrado · panel "Cuotas · 180 socios": "Al día 171" (verde) · "Vencen esta semana 6 · aviso automático" · "Atrasados 3 · recordatorio enviado ✓" · abajo: "Leandro · pagó el 7 ✓" · "Graciela · pagó el 13 ✓"]
+[35,77-40,66 · Q4 · callback del cuadro 0 · chip "Día 20, 19:00." · el MISMO encuadre · el mismo audio, con "la cuota" cortada · Mauro cuenta mirándolo todo el tiempo · el número: 8, 9, 10]
 MAURO: Ocho… nueve… diez.
 [el mismo audio de P1 · Leandro, desconfiado, ya flexiona para seguir]
 LEANDRO: ¿Diez qué?
 MAURO: Diez. Descansá.
 [el número 10 se pone verde, ✓]
-[40,51-48,09 · Q5 · remate final · el encuadre de P4 · el mismo audio · Graciela con la mancuerna]
+[40,66-48,34 · Q5 · remate final · el encuadre de P4 · el mismo audio · Graciela con la mancuerna]
 GRACIELA: Mauro, ¿yo estoy al día?
 [Mauro, sin mirar nada · la tablet, atrás, en verde]
 MAURO: Con la cuota, sí.
@@ -46,5 +46,5 @@ MAURO: Con las sentadillas, no.
 [Graciela baja UNA vez, cuenta fuerte y deja la mancuerna · el número: 9 → 10]
 GRACIELA: Nueve… diez. Listo.
 [Mauro se queda mirándola]
-[cierre · 48,09-51,47 · Mauro a cámara en la sala, Leandro y Graciela atrás · tarjeta "Comentá" / "SENTADILLA" (en el recuadro verde) / "y te mando cómo funciona para tu gimnasio" · el último 1,5 s, abajo: "La cuota se avisa, se cobra y se anota sola" / "scalerics.com" en verde]
-MAURO: Comentá SENTADILLA y te mando cómo funciona para tu gimnasio.
+[cierre · 48,34-51,2 · Mauro a cámara en la sala, Leandro y Graciela atrás · tarjeta "Comentá" / "SENTADILLA" (en el recuadro verde) / "y te mando cómo funciona para tu gimnasio" · el último 1,5 s, abajo: "La cuota se avisa, se cobra y se anota sola" / "scalerics.com" en verde]
+MAURO: Comentá SENTADILLA y te mando cómo funciona.

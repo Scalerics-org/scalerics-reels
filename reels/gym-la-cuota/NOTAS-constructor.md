@@ -16,6 +16,8 @@ bash partes/portada.sh        # pide el mp4 final
 FPS=15 bash paso10.sh ; bash wip.sh "<paso>"
 ```
 
+> **Mandan los tiempos y decisiones de "Corrección r1" (al final).**
+
 ## Voces (elegidas por STT, duración y espectro; nadie las escuchó). STT: 94 s, 38 tomas, una vez cada una
 Toma, tempo y recortes en `partes/procesar.sh` (tempos 1,0-1,14). m1c (Q4) es m1 sin "la cuota": el corte cae en silencio. l2 y g8 vuelven, el mismo audio.
 - **A oír:** l2 "¿Diez qué?" (02-a; el STT oye "10 kg": se eligió por la entonación de pregunta) · m12 "Descansá" (oye "descansar"; el tono sube en la última sílaba) · m17 (oye "Comenta", como siempre).
@@ -51,3 +53,19 @@ P4m 19,94 · P4g 22,39 (el 1, 22,81) · Q1 25,55 · Q1i 26,35 (toca 27,79 · pag
 ## Dudoso
 - Q3 es quieto ~1,9 s después del acercamiento. · Las voces, sin oído humano.
 - En "Te dije…" Leandro sale cortado de cuadro mientras la cámara va a Mauro.
+
+# Corrección r1 (las tres revisiones + decisiones del coordinador). Mandan estos tiempos
+**51,2 s** · parte 1 0-23,25 · cartel 23,25-25,55 · parte 2 25,55-48,34 · cierre 2,86 · **parte 2 + cierre 25,65 s = 50,1 %**. STT total: 103 s (3 tomas nuevas, una vez cada una).
+P2 5,72 / 6,56 / 7,08 · P3 7,62 · P3m 9,40 · P3l 11,10 · P3d 12,36 · P3e 13,93 · P4 15,43 · P4i 17,29 (plata 17,77) · P4m 19,43 (voz 20,20) · P4g 22,13 (el 1, 22,55) · Q1 25,55 · Q1i 26,35 (pagada 27,95) · Q2i 29,14 · Q2g 31,38 (pagada 32,83) ·
+Q3 33,39 (filas 34,14 y 34,64) · Q4 35,77 (✓ 39,34) · Q5 40,66 · Q5m 42,54 · Q5g 45,43 (deja 47,84) · C 48,34.
+- **Voz:** m17 = 18-c, frase corta, el crudo termina en silencio ("para tu gimnasio", en la tarjeta) · m12 = 12-a (la b venía cortada) · fundido de salida de 35 ms en todas.
+- **Fondo:** sin socios en todo el reel (`poseSocio` los manda afuera); en Q1 Mauro queda solo, de 3/4. El rack de pie salió de la zona del banco: la barra está en el piso.
+- **"la cuota" en rojo apagado** también en P3m (`{…}` en los globos = rojo); "no." de Q5m, en rojo.
+- **Números** enteros por encima de las cabezas (cámara A y C más abiertas, `NPX` más arriba); burbujas y chips suben.
+- **P3e:** corte seco a Mauro en "Entre": nadie queda cortado. · **Graciela** entera, con la mancuerna por afuera de la rodilla. · "Pagada" con aire.
+- **Pausas:** 0,25 más antes de "Por las dudas," y 0,26 más de "1"; salen del montaje, del cuaderno (2,14 s) y de la voz de P3.
+- **Sonido:** ✓ y ding entre "Diez." y "Descansá."; cartel con los tiempos del espectro (AUT, MAS); música cortada también en la pausa de "¿Diez qué?"; aviso de Graciela, gota y vibración adelantados; "Pagada ✓" de Graciela después de "debo"; mancuerna después de "Listo."; cola 0,3 s.
+- **Bajas:** celular de Graciela en verde al pagar, etiqueta y canto del cuaderno, borde del pelo de Mauro, tablet fuera de las cabezas, pesa en el piso, filas del panel de a una, 171 fijo, "Vencen esta semana / aviso automático", "¿Pagaron? Ni idea", descripción "por el link".
+- **Portada:** "Nueve, la cuota… / ¿Diez qué?", pared navy (sin degradé sucio) y el 10 verde libre entre los dos.
+- **No hecho:** duración ~45 s (tope acordado, 51,5) · "¿Diez qué?" de la parte 2 queda como eco.
+- **Render final (30 fps):** 5 min, 1536 cuadros, 51,2 s, -14,0 LUFS, pico -3,0 dBTP, lineal; voz-resto mínimo 6,3 LU; sin voz, máximo -31,0. check: 0 errores. Posterior al último cambio. Mirado con `python3 cortes-mp4.py` (8 cuadros seguidos en cada corte y cambio): sin destellos, texto fantasma ni cuadros vacíos.
