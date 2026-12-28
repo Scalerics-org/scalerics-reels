@@ -52,3 +52,21 @@ El render dejado es de revisión (15 fps); el que se entrega va a 30: `bash paso
 - Q2c, 1,7 s: tres precios y un botón; se lee el título y la harina.
 - La cinta le tapa dos letras a "ACEITUNAS".
 - Nadie escuchó las voces.
+
+# Corrección r1 (28-12; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba
+**51,8 s** · parte 1 0-20,99 · cartel 20,99-23,37 · parte 2 23,37-49,07 · cierre 2,73 · parte 2 + cierre 28,4 s = **55 %**. Beats en `T` (assets/tiempos3d.js). Sin voces nuevas ni STT.
+- **Cajita:** 0,50 x 0,36 x 0,36 m, al borde del piso; ~205 px en el cuadro 0, el nombre abajo y grande, las aceitunas arriba. Nadie la pisa en P1 ni P1n; Nico y el Ruso, separados. Mismo encuadre en Q3, sin la cajita asomando.
+- **Ventanilla (CAM_V):** encuadre nuevo, sin el Ruso: la caja ~460 px, el asiento, la ventanilla y Graciela o Nico. El Ruso contesta siempre en primer plano (P3u, Q4u nuevo, Q5u): la burbuja ya no le tapa la cara y mira el asiento en Q5u.
+- **Cinturón:** cinta ancha y plana (`cintaPlana`), del parante a la caja, cruza por el tercio de arriba; "ACEITUNAS" libre. Suelto (`CINTO_S`): una curva blanda sobre el asiento.
+- **Entrega (P3g):** dos brazos enteros (`MANOS_G`) que entran desde el volante, agarran y levantan la caja.
+- **Ruso:** chaleco sin bordes rasgados y pelo pegado al cráneo (cambios en assets/personajes.js, solo de este reel).
+- **Graciela** apoya la mano sobre la caja (P4a); su celular muestra "Tu pedido · Aceitunas" (Q1) y el camión lleno (Q2g).
+- **Barra-camión:** 6 casilleros de $ 2.000; sin "11 cajas". "Te faltan $ 10.000": navy, verde y crema, sin naranja.
+- **Celular de Rubén:** "Pedido sin cerrar · Rotisería Graciela · Le faltan $ 10.000" (sumado a fuentes.md y descripcion.txt), con una mano entera.
+- **Panel:** "12 pedidos · un solo reparto", 1,9 s, el $ 27.000 desde el primer cuadro. **Lo que llevás siempre:** +0,5 s.
+- **Sonido:** stinger -31,1 LUFS; "Te faltan" más fuerte; el TOC de Q3p con la caja que cae; sin rueditas; ~0,4 s antes de "Atrás no hay lugar."; "Me olvidaba." +0,2 s.
+- **Bajas:** "¡TOC!" en pantalla, dos cajas de arroz, tres comercios nuevos en la pared, Nico con carpeta, parpadeos solo cerrados o abiertos, "mayorista" más chico, sin manos por debajo de las puertas. Portada con "Martes, 8:00.".
+- **No hecho:** delantal de Graciela y pulgar del celular de P4a (chicos en pantalla); en P3g la mano del Ruso tapa parte del nombre mientras levanta la caja; la burbuja de "Una de aceitunas." se sigue yendo con el corte (el celular ya lo muestra).
+- **Medidas:** voz-resto mínimo 11,8 LU (6,9 con máximos del tramo; mediana 27,2); sin voz, máximo -31,3; pausas de P3u y Q5u con la música cortada (-56 dB). check: 0 errores.
+- **Render a 30 fps:** 6 min 52 s, 1554 cuadros, 51,8 s, -14,0 LUFS, pico -3,1 dBTP, lineal. Posterior al último cambio. Pasada propia cada 0,5 s y los cortes (sobre snapshots, antes de los últimos retoques) y 8 cuadros seguidos en cada corte y cambio del mp4 final.
+- Queda: entre dos burbujas de distinto personaje hay un cuadro sin burbuja (4,73, 29,40 y 37,77).
