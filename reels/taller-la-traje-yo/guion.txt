@@ -3,7 +3,7 @@
 [0,00-6,99 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y después el chip "Lunes, 9:00." · Walter adelante con una caja de cartón en alto, "2 DISCOS DE FRENO", sellada con cinta verde · Óscar y Maxi miran la caja · Walter ya está hablando]
 WALTER: La pieza la traje yo. La mitad, en internet.
 ÓSCAR: ¿Y le sirve?
-[Walter levanta el celular · se alcanza a leer "Compatible con tu auto ✓"]
+[Walter levanta el celular · en la pantalla, un tilde y "Compatible"]
 WALTER: Dice que sí.
 [Óscar estira la mano hacia la cinta; Walter aparta la caja, amable]
 WALTER: No la abras. Cerrada se devuelve.
@@ -20,7 +20,7 @@ WALTER: Del anterior.
 WALTER: Pido otra. Llega el jueves.
 [Óscar mira para arriba: el auto sin rueda]
 ÓSCAR: ¿Y el auto?
-[pausa de 0,4 s · Walter lo piensa un segundo, generoso · rótulo rojo apagado con guía al elevador (≥ 2,2 s): "Elevador trabado: 3 días" / "Sin facturar: $ 38.400"]
+[pausa de 0,4 s · Walter lo piensa un segundo, generoso · rótulo rojo apagado, sin guía (≥ 2,2 s): "Elevador trabado: 3 días" / "Sin facturar: $ 38.400"]
 WALTER: Dejalo arriba. A mí no me molesta.
 [Óscar a cámara · stinger]
 NARRADOR: Una foto de la caja más tarde.

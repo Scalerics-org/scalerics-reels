@@ -56,7 +56,7 @@ const WAL_3 = { x: -0.56, z: -2.6 }, OSC_3 = { x: 0.6, z: -2.6 }, MAX_3 = { x: -
 const MAX_2 = { x: 0.1, z: -2.7 };                                                                 // P2m
 const MAX_Q = { x: -0.38, z: -2.6 }, OSC_Q = { x: 0.42, z: -2.6 };                                 // Q2o
 const WAL_K = { x: KX - 0.02, z: -0.78 };                                                          // la cocina, detrás de la mesa
-const WAL_6 = { x: -0.37, z: -3.0 }, OSC_6 = { x: 0.42, z: -2.75 };                                 // Q6
+const WAL_6 = { x: -0.37, z: -3.0 }, OSC_6 = { x: 0.48, z: -2.75 };                                 // Q6
 // ================= POSES =================
 const mirarMix = (a, b, u) => ({ cabeza: { giro: lerp(a.cabeza.giro, b.cabeza.giro, u), asiente: lerp(a.cabeza.asiente, b.cabeza.asiente, u), ladea: 0.02 }, ojos: { x: lerp(a.ojos.x, b.ojos.x, u), y: lerp(a.ojos.y, b.ojos.y, u) } });
 const SPKr = (p, ...ks) => { for (const [t0, k, f = 0.65] of ks) bocaVoz(p, p.t, t0, ENV[k], f); return p; };
@@ -88,7 +88,7 @@ function poseWalter(t, pa) {
   }
   if (pa === "P1o") { const pr = parado(WAL_1, t, CAM_1, OSC_1, 0.66, W2(OSC_1, 1.5), E_ORGULLO, 1.45, 0.45); conCaja(pr, CJ); return pr; }
   if (pa === "P1w") {   // la caja contra el pecho con la derecha; la izquierda levanta el celular
-    const pr = parado(WAL_1, t, CAM_1W, OSC_1, 0.72, W2(OSC_1, 1.5), E_CONTENTO, 1.45, 0.45), v = eio(sg(t, T.p1w, T.p1w + 0.24)); conCaja(pr, [-0.07, 0.3, 0.36], [0, 0.0, 0.05]); pr.manoD = [-0.33, 0.2, 0.42]; pr.codoD = [-1, -0.6, -0.2]; pr.manoI = lerpV([0.3, 0.2, 0.3], [0.37, 0.52, 0.36], v); pr.codoI = [1, -0.8, 0]; pr.cel = 1; return SPKr(pr, [T.w3, "w3", 0.8]);
+    const pr = parado(WAL_1, t, CAM_1W, OSC_1, 0.72, W2(OSC_1, 1.5), E_CONTENTO, 1.45, 0.45), v = eio(sg(t, T.p1w, T.p1w + 0.24)); conCaja(pr, [-0.07, 0.33, 0.36], [0, 0.0, 0.05]); pr.manoD = [-0.35, 0.2, 0.36]; pr.codoD = [-1, -0.6, -0.2]; pr.manoI = lerpV([0.3, 0.2, 0.3], [0.37, 0.52, 0.36], v); pr.codoI = [1, -0.8, 0]; pr.cel = 1; return SPKr(pr, [T.w3, "w3", 0.8]);
   }
   if (pa === "P1c") {   // aparta la caja, amable
     const pr = parado(WAL_1, t, CAM_1, OSC_1, 0.66, W2(OSC_1, 1.5), E_AMABLE, 1.45, 0.45), v = eio(sg(t, T.w4 - 0.06, T.w4 + 0.26)); conCaja(pr, lerpV(CJ, [-0.07, 0.31, 0.36], v), [0, -0.1 * v, 0.07 * v]); pr.torso = -0.14 * v; pr.cabeza.giro += 0.14 * v; if (t > T.w4 + CORTE.w4 - 0.05) cara(pr, E_CONTENTO); return SPKr(pr, [T.w4, "w4", 0.8]);

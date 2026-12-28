@@ -7,7 +7,7 @@ GL.w1a = crearGlobo(["La pieza", "la traje [yo.]"], 80); GL.w1 = crearGlobo(["La
 GL.o2 = crearGlobo(["¿Y [le sirve?]"], 104);
 GL.w3 = crearGlobo(["Dice que [sí.]"], 104);
 GL.w4a = crearGlobo(["No [la abras.]"], 100); GL.w4 = crearGlobo(["Cerrada", "[se devuelve.]"], 92);
-GL.m5i = globoN("Maxi", "Jefe…", 104); GL.m5 = crearGlobo(["le sobra", "[un agujero.]"], 100); GL.m5b = globoN("Maxi", ["Jefe… le sobra", "[un agujero.]"], 70, 900); GL.m5c = globoN("Maxi", ["Jefe…", ""], 70, 900);
+GL.m5i = globoN("Maxi", "Jefe…", 84); GL.m5 = crearGlobo(["le sobra", "[un agujero.]"], 100); GL.m5b = globoN("Maxi", "Jefe… le sobra [un agujero.]", 58, 960); GL.m5c = globoN("Maxi", "Jefe…", 58, 960);
 GL.o6 = crearGlobo(["¿Esto de qué", "[auto es?]"], 96);
 GL.w7 = crearGlobo(["Del [mío.]"], 108); GL.w7i = globoN("Walter", "Acá [dice.]", 96);
 GL.w8 = crearGlobo(["Del", "[anterior.]"], 116);

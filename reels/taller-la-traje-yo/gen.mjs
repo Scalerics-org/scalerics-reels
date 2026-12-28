@@ -43,12 +43,12 @@ T.p3 = r2(fin("m5") + 0.05); T.o6 = r2(T.p3 + 0.1); T.w7 = r2(fin("o6") + 0.02);
 T.p3i = r2(T.w7 + CORTE.w7 - 0.06); T.baja = r2(T.p3i + 0.62); T.sed = r2(T.baja + 0.26);
 T.p3w = r2(T.sed + 0.86); T.mira = r2(T.p3w + 0.16); T.vuelve = r2(T.p3w + 0.46); T.w8 = r2(T.p3w + 0.68);
 // P4 · "Pido otra. Llega el jueves." / "¿Y el auto?" (la cámara sube) / pausa / "Dejalo arriba. A mí no me molesta." / a cámara
-T.p4 = r2(fin("w8") + 0.36); T.w9 = r2(T.p4 + 0.06); T.o10 = r2(fin("w9") + 0.1); T.alza = r2(T.o10 - 0.04); T.w11 = r2(fin("o10") + 0.42); T.rot = r2(T.w11 - 0.04); T.sting = r2(fin("w11") + 0.06);
+T.p4 = r2(fin("w8") + 0.36); T.w9 = r2(T.p4 + 0.06); T.o10 = r2(fin("w9") + 0.1); T.alza = r2(T.o10 - 0.04); T.w11 = r2(fin("o10") + 0.42); T.rot = r2(T.w11 - 0.16); T.sting = r2(fin("w11") + 0.06);
 const P1 = r2(T.sting + 0.5);
 const P2 = r2(P1 + Math.max(2.15, LEN.nar + 0.1));
 // ---- parte 2 ----
 // Q1 · viernes, la cocina · Q1i el presupuesto: "Los consigo yo" → "Mandanos foto de la caja" · Q1f la foto: "¿Le sirve?"
-T.q1 = P2; T.q1i = r2(P2 + 0.72); T.toca = r2(T.q1i + 1.2); T.pide = r2(T.toca + 0.24); T.q1f = r2(T.q1i + 2.0); T.flash = r2(T.q1f + 0.4); T.q1g = r2(T.flash + 0.18); T.w13 = r2(T.q1g + 0.06);
+T.q1 = P2; T.q1i = r2(P2 + 0.93); T.toca = r2(T.q1i + 1.03); T.pide = r2(T.toca + 0.22); T.q1f = r2(P2 + 2.72); T.flash = r2(T.q1f + 0.4); T.q1g = r2(T.flash + 0.18); T.w13 = r2(T.q1g + 0.06);
 // Q2 · la tablet: los dos códigos ("Jefe… le sobra un agujero.") · Q2o "Avisale antes de que venga."
 T.q2 = r2(fin("w13") + 0.12); T.m5b = r2(T.q2 + 0.14); T.f1 = r2(T.q2 - 0.14); T.f2 = r2(T.q2 - 0.02); T.q2o = r2(fin("m5b") + 0.02); T.o14 = r2(T.q2o + 0.06); T.q2t = r2(fin("o14") + 0.04); T.no = r2(T.q2t + 0.26);
 // Q3 · el aviso: "No le sirve." · Q3w "Del anterior." / palmada: "Cerrada se devuelve." · Q3f otra foto: "Le sirve ✓" → "Jueves 9:00 ✓"
@@ -144,8 +144,8 @@ const CHIP = `
 const CHIPS = [
   ["s01-chip", T.sube, T.p1w, "Lunes, 9:00.", "", 285],
   ["s02-chip", T.p2, T.p2i, "Lunes, 10:30.", "", 285],
-  ["s02b-etiqueta", T.g1, T.p2i, "El viejo: se partió al salir", "etq", 1500, 58],
-  ["s05-chip", r2(P2 + 0.02), T.q1i, "El viernes antes, 18:00.", "verde", 285],
+  ["s02b-etiqueta", T.g2, T.p2i, "El viejo: se partió al salir", "etq", 1500, 58],
+  ["s05-chip", r2(P2 - 0.07), T.q1i, "El viernes antes, 18:00.", "verde", 285],
   ["s07-chip", T.q4, T.q4w, "Jueves, 9:00.", "verde", 285],
   ["s08-chip", T.q6, T.q6o, "Jueves, 10:30.", "verde", 285],
 ];

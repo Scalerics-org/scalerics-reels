@@ -46,6 +46,7 @@ function renderAt(tIn) {
   const plana = tipo === "cel" || tipo === "tab", coc = ["Q1", "Q1g", "Q3w"].includes(pa), taller = !plana && !coc && tipo !== "llave"; luces(pa, coc ? "coc" : tipo);
   SET.visible = ELEV.g.visible = taller; COC.visible = coc; FON_L.visible = FON_L2.visible = tipo === "llave"; scene.background.setHex(0x1d2f50);
   const sinRueda = ["P2", "P2i", "P2m", "P3", "P3w", "P4", "Q4i"].includes(pa); ponerAuto(!taller || pa === "Q2o" || pa === "C" ? null : pa === "Q6" || pa === "Q6o" || pa === "Q6w" ? "abajo" : "arriba", !sinRueda); if (!taller) ELEV.g.visible = false;
+  if (pa === "Q6w") { autoW.position.x += 0.75; SOMBRA_A.position.x += 0.75; }   // (r2) el faro asomaba entre el mentón y la llave
   autoW.userData.patentes.forEach((o) => (o.visible = !LIMPIO)); CARRO.visible = pa === "P2m"; CARRO.position.set(-0.46, 0, -3.6); CARRO.rotation.y = 0.35;
   // ---- cámara ----
   if (tipo === "freno") { const u = eio(sg(t, T[pa.toLowerCase()], T[pa.toLowerCase()] + 1.4)), p = pa === "P2" ? enF(-0.23, 0.08, lerp(1.95, 1.85, u)) : enF(-0.1, -0.12, lerp(1.86, 1.8, u)), m = pa === "P2" ? enF(0.07, -0.02, 0) : enF(0.0, -0.2, 0); ponerCam([p.x, p.y, p.z, m.x, m.y, m.z, 41], t, true); }
@@ -116,6 +117,7 @@ function renderAt(tIn) {
   }
   // ---- pantallas ----
   ponerCelu(plana, plana ? lerp(1, pa === "Q5" ? 1.015 : pa === "Q2t" ? 1 : 1.025, eio(sg(t, pl[1], pl[1] + 1.5))) : 1);
+  if (pa === "Q2") { scene.background.setHex(0xc9c6b8); CELU.scale.multiplyScalar(0.87); CELU.position.y = 125 * halfK(); }   // (r2) la tablet más chica y arriba: el recuadro de Maxi va en la franja libre de abajo
   if (pa === "P3i") dibujarTienda(eio(sg(t, T.baja, T.sed)), sg(t, T.sed, T.sed + 0.3));
   if (pa === "Q1i") dibujarPres(sg(t, T.q1i, T.q1i + 0.22), t >= T.toca + 0.04, pu(sg(t, T.toca - 0.02, T.toca + 0.32)), sg(t, T.pide, T.pide + 0.26));
   if (pa === "Q1f") dibujarCamara(sg(t, T.q1f, T.flash), sg(t, T.flash - 0.08, T.flash + 0.08));
@@ -140,7 +142,7 @@ function globos(t, pa) {
   if (pa === "P1c") { habla("w4a", walter, T.w4, { hasta: T.w4 + CORTE.w4 - 0.04 }); habla("w4", walter, T.w4 + CORTE.w4); }
   if (pa === "P2i") inserto("m5i", T.m5, 300);
   if (pa === "P2m") habla("m5", maxi, T.m5 + CORTE.m5);
-  if (pa === "P3") { habla("o6", oscar, T.o6, { hasta: T.w7 - 0.05 }); habla("w7", walter, T.w7); }
+  if (pa === "P3") { habla("o6", oscar, T.o6, { hasta: T.w7 - 0.04 }); habla("w7", walter, T.w7); }
   if (pa === "P3i") inserto("w7i", T.p3i, 775, T.baja);
   if (pa === "P3w") habla("w8", walter, T.w8);
   if (pa === "P4") {
@@ -149,10 +151,10 @@ function globos(t, pa) {
     if (t >= T.rot) ponerGlobo(ROT_.p4, 540, 1470, ent(T.rot), null, 3);
   }
   if (pa === "Q1g") habla("w13", walter, T.w13);
-  if (pa === "Q2") { const c = T.m5b + CORTE.m5; inserto("m5c", T.m5b, 1510, c - 0.04); inserto("m5b", c, 1510); }
+  if (pa === "Q2") { const c = T.m5b + CORTE.m5; if (t < c) inserto("m5c", T.m5b, 1555); else ponerGlobo(GL.m5b, 540, 1555, 1, null, 2); }
   if (pa === "Q2o") habla("o14", oscar, T.o14);
-  if (pa === "Q3w") { habla("w8", walter, T.w8b, { hasta: T.w4c - 0.05 }); habla("w4c", walter, T.w4c); }
-  if (pa === "Q4") { habla("w1c", walter, T.w1c, { minY: 440, hasta: T.o2b - 0.05 }); habla("o2", oscar, T.o2b, { minY: 440 }); }
+  if (pa === "Q3w") { habla("w8", walter, T.w8b, { hasta: T.w4c - 0.04 }); habla("w4c", walter, T.w4c); }
+  if (pa === "Q4") { habla("w1c", walter, T.w1c, { minY: 440, hasta: T.o2b - 0.04 }); habla("o2", oscar, T.o2b, { minY: 440 }); }
   if (pa === "Q4w") habla("w15", walter, T.w15);
   if (pa === "Q6") { habla("w16", walter, T.w16, { minY: 440 }); for (const c of [T.cl1, T.cl2]) if (t >= c + 0.03 && (c === T.cl2 || t < T.cl2)) { autoW.updateMatrixWorld(true); const [ax, ay] = enPantalla(autoW.localToWorld(V3(0.2, 1.05, 0.5))), z = Math.sin((t - c) * 55) * 16 * Math.exp(-(t - c) * 9); ponerGlobo(CANDADO, Math.min(ax, 880) + z, ay - 170, ent(c + 0.03), null, 2); } }
   if (pa === "Q6o") habla("o6", oscar, T.o6b);

@@ -70,3 +70,12 @@ P2 6,99 (golpes 7,19 y 7,53) · P2i 8,29 · P2m 9,85 · P3 11,10 · P3i 13,67 ·
 - Mezcla: voz-resto mínimo 11,9 LU; sin voz, máximo -31,6. check: 0 errores. Pasada propia: cada 0,5 s y un cuadro antes y después de cada corte.
 - **Render final (30 fps):** 6 min 54 s, 1545 cuadros, 51,5 s, -13,95 LUFS, pico -3,1 dBTP, lineal. Posterior al último cambio. Mirado con `python3 cortes-mp4.py` (8 cuadros seguidos en cada corte y cambio): sin destellos, texto fantasma ni cuadros vacíos.
 - Queda: en Q6o y Q6w la mano con la llave se cruza en pantalla con la trompa del auto, que está atrás. En P1w el celular sale de atrás de la caja. Nadie escuchó las voces nuevas.
+
+# Retoque r2 (mismas voces, misma duración: 51,5 s; los cortes, iguales salvo Q1i 25,66 → 25,87)
+- **Parpadeo de 29,767:** "Jefe…" pasa directo a "Jefe… le sobra un agujero." (mismo recuadro, sin pop). Revisados los otros pares: tres dejaban 0,01 s de margen (w7, w4c, o2 de Q4) y también pasan directo.
+- **Q2:** tablet al 87 % y más arriba; el recuadro de Maxi va en la franja libre de abajo, sin tocar botones ni marco.
+- **Chip "El viernes antes, 18:00.":** 1,0 s (24,87-25,87). El presupuesto dura 0,2 s menos: toque 26,90, "Mandanos foto" 27,12; la foto queda en el mismo segundo.
+- **Rótulo "$ 38.400" y su golpe:** 19,99. · **"El viejo: se partió al salir":** desde el segundo golpe (7,53). · guion.txt: acotaciones del rótulo y del celular de P1.
+- **Bajas de arte:** recuadro "Jefe…" de P2i más chico (la maza entera), Óscar 6 cm a la derecha en Q6o, auto corrido en Q6w (sin el "aro" del faro), "DE FRENO" entero en P1w hasta casi el final, lámpara sin sombra.
+- **No hecho:** la marca de la portada (herramientas/portada.mjs, común a todos).
+- **Render final (30 fps):** 7m21.566s, 1545 cuadros, 51,5 s, -13,95 LUFS, pico -3,1 dBTP, lineal; voz-resto mínimo 11,9 LU; sin voz, máximo -31,6. check: 0 errores. Posterior al último cambio; planos tocados y sus cortes, mirados cuadro a cuadro en el mp4 (28,97-30,1 entero): sin parpadeos ni huecos. En Q6o el pelo de Óscar todavía roza el de Walter.
