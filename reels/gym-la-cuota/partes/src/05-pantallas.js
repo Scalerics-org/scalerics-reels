@@ -45,7 +45,7 @@ function dibujarCuaderno(x, W, H) {
   x.fillStyle = "#f6f2e2"; x.fillRect(0, 0, W, H); x.fillStyle = "rgba(90,120,170,0.28)"; for (let y = 250; y < H; y += 118) x.fillRect(0, y, W, 4); x.fillStyle = "#d99a92"; x.fillRect(104, 0, 5, H);
   const m = (s, X, Y, px, c = "#1b2b48") => { x.fillStyle = c; x.strokeStyle = c; x.font = CAV(px); x.lineWidth = px * 0.022; x.textAlign = "left"; x.textBaseline = "alphabetic"; x.fillText(s, X, Y); x.strokeText(s, X, Y); return x.measureText(s).width; };
   const raya = (X, Y, w, c = "#1b2b48", lw = 9) => { x.strokeStyle = c; x.lineWidth = lw; x.lineCap = "round"; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo(X + w / 2, Y - 14, X + w, Y + 4); x.stroke(); };
-  { const w = m("CUOTAS", 320, 150, 170); raya(316, 184, w, "#1b2b48", 8); }
+  { const w = m("CUOTAS", 330, 164, 150); raya(326, 196, w, "#1b2b48", 8); }
   const a = m("Leandro: ", 136, 342, 124), b = m("decirle", 136 + a, 342, 124, "#5d6880"); raya(130 + a, 312, b + 8, "#5d6880", 10);
   const d = m("decirle mañana", 210, 470, 124, "#5d6880"); raya(204, 440, d + 8, "#5d6880", 10);
   const h = m("HOY SÍ", 210, 706, 238, "#a9483f"); raya(200, 748, h + 20, "#a9483f", 15); raya(214, 776, h - 10, "#a9483f", 13);

@@ -9,7 +9,7 @@ function globoDe(lineas, px, quien, K = 76) {
   return crearTarjeta(W, H, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, K); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(56, K / 2, 17, 0, 7); x.fill(); x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(800, 50); x.fillText(quien, 92, K / 2 + 3); lineas.forEach((l, i) => textoSel(x, l, w / 2, K + (h - K) / 2 + (i - (lineas.length - 1) / 2) * px * 1.22, px)); });
 }
 const GL = {
-  cuota: crearGlobo(["la cuota"], 84, { tinta: "#fff7f0", fondo: "#a9483f" }),
+  cuota: crearGlobo(["la cuota"], 100, { tinta: "#fff7f0", fondo: "#a9483f" }),
   l2: crearGlobo(["¿Diez [qué?]"], 88),
   mu1: crearGlobo(["La cuo…"], 92, { tinta: "#fff7f0", fondo: "#a9483f" }), mu2: crearGlobo(["[¡La espalda!]"], 86), mu3: crearGlobo(["La…"], 100, { tinta: "#fff7f0", fondo: "#a9483f" }),
   l4a: crearGlobo(["Mauro…"], 92), l4: crearGlobo(["¿no eran", "[diez?]"], 92),
@@ -43,7 +43,7 @@ const CAM_CM = [2.98, 1.46, 1.9, 2.74, 1.42, -0.95, 38];   // medio de Mauro
 function armarPlanos() {
   const P = (n, a, claves) => PLANOS.push([n, a, claves]);
   P("P1", 0, [[0, ...CAM_A], [fin("l2") - 0.05, ...CAM_A], [T.abre + 0.12, ...CAM_AM], [T.m3 - 0.04, ...CAM_AM], [T.n11 + 0.28, ...CAM_A], [T.p2, ...CAM_A]]);
-  P("P2", T.p2, [[T.p2, ...CAM_A]]); P("P2b", T.p2b, [[T.p2b, ...L2(CAM_A, CAM_AM, 0.22)]]); P("P2c", T.p2c, [[T.p2c, ...L2(CAM_A, [-0.02, 1.4, 4.0, -0.02, 1.38, 0, 43], 0.6)], [T.p3, ...L2(CAM_A, [-0.02, 1.4, 4.0, -0.02, 1.38, 0, 43], 0.85)]]);
+  P("P2", T.p2, [[T.p2, ...CAM_A]]); P("P2b", T.p2b, [[T.p2b, ...L2(CAM_A, CAM_AM, 0.22)]]); P("P2c", T.p2c, [[T.p2c, ...L2(CAM_A, [-0.02, 1.4, 4.0, -0.02, 1.38, 0, 43], 0.3)], [T.p3, ...L2(CAM_A, [-0.02, 1.4, 4.0, -0.02, 1.38, 0, 43], 0.55)]]);
   P("P3", T.p3, [[T.p3, ...CAM_B], [T.p3m, CAM_B[0], CAM_B[1], CAM_B[2] - 0.15, ...CAM_B.slice(3)]]);
   P("P3m", T.p3m, [[T.p3m, ...CAM_BM], [T.p3l, CAM_BM[0], CAM_BM[1], CAM_BM[2] - 0.12, ...CAM_BM.slice(3)]]);
   P("P3l", T.p3l, [[T.p3l, ...CAM_BL], [T.p3d, CAM_BL[0], CAM_BL[1], CAM_BL[2] - 0.08, ...CAM_BL.slice(3)]]);
@@ -57,7 +57,7 @@ function armarPlanos() {
   P("Q3", T.q3, [[T.q3, TAB.x - 0.1, 1.46, -0.3, TAB.x, 1.24, TAB.z, 42], [T.q3 + 0.42, TAB.x, 1.42, -0.96, TAB.x, 1.285, TAB.z, 42], [T.q4, TAB.x, 1.42, -1.0, TAB.x, 1.285, TAB.z, 42]]);
   P("Q4", T.q4, [[T.q4, ...CAM_A]]);
   P("Q5", T.q5, [[T.q5, ...CAM_C]]);
-  P("Q5m", T.q5m, [[T.q5m, ...CAM_CM], [T.q5g, CAM_CM[0], CAM_CM[1], CAM_CM[2] - 0.15, ...CAM_CM.slice(3)]]);
+  P("Q5m", T.q5m, [[T.q5m, 3.0, 1.46, 1.95, 2.88, 1.42, -0.95, 39], [T.q5g, 3.0, 1.46, 1.82, 2.87, 1.42, -0.95, 39]]);
   P("Q5g", T.q5g, [[T.q5g, ...CAM_C]]);
   P("C", T.c, [[T.c, 0.0, 1.45, 4.1, 0.0, 1.02, 0, 44], [DUR, 0.0, 1.45, 3.95, 0.0, 1.04, 0, 44]]);
 }

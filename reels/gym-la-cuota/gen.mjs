@@ -118,8 +118,8 @@ const CHIP = `
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 50px; right: 50px; top: 285px; padding: 10px 4px 12px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
-    P .tx { font: 900 138px/1.16 "Lexend", sans-serif; letter-spacing: -0.04em; color: ${NAVY}; white-space: nowrap; }
+    P .caja { position: absolute; left: 50px; right: 50px; top: 258px; padding: 8px 4px 10px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
+    P .tx { font: 900 134px/1.12 "Lexend", sans-serif; letter-spacing: -0.04em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 20px; }
     P .sel b { position: absolute; inset: 0 0 0; background: ${G}; border: 7px solid ${CR}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }`,
@@ -131,6 +131,7 @@ const CHIP = `
 const CHIPS = [
   ["s01-chip", 1.3, r2(T.l2 - 0.04), "Día 20, 19:00.", "", 300, 72],
   ["s05-chip", r2(P2 + 0.02), T.q1i, "Día 7, 19:40.", "verde", 300, 72],
+  ["s06-chip", T.q2i, r2(T.g11 - 0.05), "Día 13, 10:00.", "verde", 215, 72],
   ["s07-chip", T.q3, r2(T.q3 + 2.36), "Día 20, 18:55.", "verde", 235, 72],
   ["s08-chip", T.q4, r2(T.l2b - 0.04), "Día 20, 19:00.", "verde", 300, 72],
 ];
@@ -191,7 +192,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
       const nU = 14, nA = qa(".linea.a .l").length, nAB = qa(".linea.a .l, .linea.b .l").length;
       letras.forEach((l, i) => {
         // "Un recordatorio" / "automático" entran con el narrador, "más tarde…" cuando dice "más"
-        const t0 = i < nU ? i * 0.028 : i < nA ? ${AUT} + (i - nU) * 0.028 : ${r2(MAS - 0.05)} + (i - nAB) * 0.006;
+        const t0 = i < nU ? i * 0.016 : i < nA ? ${AUT} + (i - nU) * 0.028 : ${r2(MAS - 0.05)} + (i - nAB) * 0.006;
         tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: i < nA ? 0.32 : 0.12, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; k < 7; k++) {
           const s = k % 2 ? 1 : -1;
@@ -226,7 +227,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 44px; right: 44px; top: 1482px; padding: 10px 12px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 30px; right: 30px; top: 1482px; padding: 10px 6px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 44px/1.26 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">La cuota se avisa, se cobra y se anota sola</div><div class="b">scalerics.com</div></div>`,
