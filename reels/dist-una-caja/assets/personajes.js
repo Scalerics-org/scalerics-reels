@@ -400,7 +400,7 @@ export function crearPersonaje(cfg) {
   if (c.chaleco) {
     const k = c.chaleco, mc = mat(k.color, 0.85), mb = mat(k.botones ?? MARCA.navy3, 0.45), mo = mat(new THREE.Color(k.color).multiplyScalar(0.8).getHex(), 0.85);
     const pc = perfil.filter((v) => v.y > -0.01 && v.y < 0.45).map((v) => new THREE.Vector2(v.x * 1.07 + 0.008, v.y));
-    pc.unshift(new THREE.Vector2(pc[0].x, -0.04)); pc.push(new THREE.Vector2(0.16, 0.46));
+    pc.unshift(new THREE.Vector2(pc[0].x, -0.04)); pc.push(new THREE.Vector2(0.196, 0.455), new THREE.Vector2(0.174, 0.474));   // (dist-una-caja r1) por fuera del hombro: el borde entraba y salía del torso, rasgado
     const gap = 0.34;
     const sh = mesh(new THREE.LatheGeometry(pc, 36, gap, Math.PI * 2 - 2 * gap), mc); sh.scale.z = 0.86; sh.material.side = THREE.DoubleSide; cuerpo.add(sh);
     // ruedo de punto
@@ -519,7 +519,7 @@ export function crearPersonaje(cfg) {
     y.fillStyle = "#" + new THREE.Color(c.pelo).multiplyScalar(0.72).getHexString();
     for (let i = 0; i < 1400; i++) y.fillRect(rnd() * cw, rnd() * ch, 1.5, 1.5);
     const mp = new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(cc), roughness: 1, transparent: true, alphaMap: new THREE.CanvasTexture(cv), depthWrite: false });
-    const cap = mesh(new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.5), mp, 0, CC + 0.004, -0.012, R * 1.03, R * 1.03, R * 1.035); cap.rotation.x = -0.3; cap.renderOrder = 2; cabeza.add(cap);
+    const cap = mesh(new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.5), mp, 0, CC, 0, R * 1.01, R * 0.98, R * 0.96); cap.rotation.x = -0.3; cap.renderOrder = 2; cabeza.add(cap);
   } else if (c.peinado === "texturado") {
     // varón: corto con textura, un poco despeinado arriba, mechones cortos hacia adelante y costados más cortos
     const TX = c.texturaAlto ?? 1;

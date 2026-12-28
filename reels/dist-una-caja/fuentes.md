@@ -19,6 +19,7 @@ En pantalla y en la voz **no hay estadísticas, leyes ni afirmaciones externas**
 
 ## Lo que hace el producto, y lo que no se promete
 El dueño carga por zona el día de reparto y el mínimo. El comercio entra con su lista, arma el pedido y ve cuánto le falta. Le aparece lo que lleva siempre y no puso; lo suma o no. Con el mínimo, el pedido entra en el reparto de su zona; si no llega, puede seguir sumando o retirar en el depósito.
+- **Lo que ve el dueño:** el pedido que el comercio armó y todavía no cerró, con cuánto le falta para el mínimo ("Pedido sin cerrar · Le faltan $ 10.000"). Cada casillero de la barra-camión vale $ 2.000 (6 = el mínimo); no son cajas.
 - **No promete:** que el cliente compre más, que el camión salga lleno, ni un ahorro. El camión lleno es lo que pasó ese miércoles en este caso.
 - El mínimo lo pone el dueño y puede sacárselo a un cliente. **En comentarios, no recomendar un monto.**
 - La sugerencia sale de lo que ese comercio ya compró: con un cliente nuevo no aparece.

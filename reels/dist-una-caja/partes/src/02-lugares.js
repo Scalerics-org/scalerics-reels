@@ -51,12 +51,13 @@ fusionar(CAL);
 // =====================================================================================================
 // LA CAJITA: kraft, chica, "ACEITUNAS". Una sola en todo el reel. Origen en el medio de la base
 // =====================================================================================================
-const CB = { x: 0.4, y: 0.31, z: 0.31 };
+const CB = { x: 0.5, y: 0.36, z: 0.36 };
 const aceitT = (asp) => lienzo(Math.round(640 * asp), 640, (x, w, h) => {
   x.fillStyle = "#c9a46b"; x.fillRect(0, 0, w, h); x.fillStyle = "#1f3254"; x.fillRect(w / 2 - 44, 0, 88, 150);
-  x.fillStyle = "#f4f1e2"; rr(x, 34, 170, w - 68, 380, 30); x.strokeStyle = "#1f3254"; x.lineWidth = 14; x.beginPath(); x.roundRect(34, 170, w - 68, 380, 30); x.stroke();
-  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#2f7d10"; ajustar(x, "ACEITUNAS", 900, 220, w - 110); x.fillText("ACEITUNAS", w / 2, 285);
-  for (const [dx, r] of [[-120, -0.3], [0, 0.15], [120, 0.4]]) { x.save(); x.translate(w / 2 + dx, 445); x.rotate(r); x.fillStyle = "#6f9a2c"; x.beginPath(); x.ellipse(0, 0, 54, 40, 0, 0, 7); x.fill(); x.strokeStyle = "#2f5a14"; x.lineWidth = 8; x.stroke(); x.fillStyle = "#b5463c"; x.beginPath(); x.arc(38, 0, 13, 0, 7); x.fill(); x.restore(); }
+  // (r1) las aceitunas arriba y el nombre abajo, grande: el cinturón cruza por arriba y el nombre queda libre
+  x.fillStyle = "#f4f1e2"; rr(x, 26, 96, w - 52, 470, 30); x.strokeStyle = "#1f3254"; x.lineWidth = 14; x.beginPath(); x.roundRect(26, 96, w - 52, 470, 30); x.stroke();
+  for (const [dx, r] of [[-130, -0.3], [0, 0.15], [130, 0.4]]) { x.save(); x.translate(w / 2 + dx, 210); x.rotate(r); x.fillStyle = "#6f9a2c"; x.beginPath(); x.ellipse(0, 0, 58, 44, 0, 0, 7); x.fill(); x.strokeStyle = "#2f5a14"; x.lineWidth = 8; x.stroke(); x.fillStyle = "#b5463c"; x.beginPath(); x.arc(40, 0, 14, 0, 7); x.fill(); x.restore(); }
+  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#1f5c0a"; const px = ajustar(x, "ACEITUNAS", 900, 260, w - 84); x.save(); x.translate(w / 2, 418); x.scale(1, Math.min(1.5, 190 / px)); x.fillText("ACEITUNAS", 0, 0); x.restore();
 });
 const topeT = lienzo(512, 400, (x, w, h) => { x.fillStyle = "#d1ad74"; x.fillRect(0, 0, w, h); x.fillStyle = "#1f3254"; x.fillRect(w / 2 - 34, 0, 68, h); x.fillStyle = "rgba(90,60,25,0.35)"; x.fillRect(0, h / 2 - 2, w, 4); });
 function crearCajita() {
@@ -70,7 +71,7 @@ const CAJITA = crearCajita();
 const cajaT = (a, b, verde = false) => lienzo(640, 512, (x, w, h) => { x.fillStyle = "#c9a46b"; x.fillRect(0, 0, w, h); x.fillStyle = "#b8935a"; x.fillRect(0, 0, w, 26); x.fillRect(0, h - 26, w, 26); x.fillRect(w / 2 - 36, 0, 72, 92); x.fillStyle = verde ? "#5ce611" : "#f7f4e6"; rr(x, 36, 100, w - 72, h - 156, 22); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(36, 100, w - 72, h - 156, 22); x.stroke(); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, a, 900, 170, w - 120); x.fillText(a, w / 2, 212); ajustar(x, b, 800, 118, w - 120); x.fillText(b, w / 2, 364); });
 const KB = { x: 0.553, y: 0.45, z: 0.42 }, kGeo = rbox(KB.x, KB.y, KB.z, 0.015, 2);
 const kMat = (tex) => { const k = M.kraft, f = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 }); return [f, f, k, k, f, f]; };
-const K_GRA = kMat(cajaT("GRACIELA", "HARINA")), K_GRA2 = kMat(cajaT("GRACIELA", "ACEITE")), K_MAR = kMat(cajaT("MARTA", "HARINA", true)), K_HEC = kMat(cajaT("HÉCTOR", "ARROZ")), K_WAL = kMat(cajaT("WALTER", "ACEITE", true)), K_SUS = kMat(cajaT("SUSANA", "ARROZ"));
+const K_GRA = kMat(cajaT("GRACIELA", "HARINA")), K_GRA2 = kMat(cajaT("GRACIELA", "ACEITE")), K_MAR = kMat(cajaT("MARTA", "HARINA", true)), K_HEC = kMat(cajaT("HÉCTOR", "ARROZ")), K_WAL = kMat(cajaT("WALTER", "ACEITE", true)), K_SUS = kMat(cajaT("SUSANA", "ARROZ")), K_GRA3 = kMat(cajaT("GRACIELA", "ARROZ")), K_NEL = kMat(cajaT("NELLY", "HARINA")), K_OLG = kMat(cajaT("OLGA", "ACEITE", true)), K_CLU = kMat(cajaT("EL CLUB", "ARROZ"));
 const crearCajaK = (m) => { const c = new THREE.Mesh(kGeo, m); c.castShadow = c.receiveShadow = true; return c; };
 function crearZorra(m, n = 2) {   // la carga mira a +z; las manijas atrás (z -0,06) a 1,2 m
   const g = new THREE.Group(), gm = mat(0xc7655b, 0.45, { metalness: 0.2 });
@@ -81,8 +82,8 @@ function crearZorra(m, n = 2) {   // la carga mira a +z; las manijas atrás (z -
   scene.add(g); return sombras(g);
 }
 // Q4: la zorra con cinco cajas de Graciela y otra pila de cinco al lado (en la vereda, por la ventanilla)
-const ZORRA = crearZorra([K_GRA, K_GRA2, K_GRA], 5); ZORRA.visible = false;
-const PILA = new THREE.Group(); for (let i = 0; i < 5; i++) { const c = crearCajaK(i % 2 ? K_GRA : K_GRA2); c.position.set(0.01 * (i % 2), KB.y / 2 + i * (KB.y + 0.005), 0); c.rotation.y = 0.05 * (i % 3 - 1); PILA.add(c); } scene.add(PILA);
+const ZORRA = crearZorra([K_GRA, K_GRA2, K_GRA, K_GRA2, K_GRA3], 5); ZORRA.visible = false;
+const PILA = new THREE.Group(); for (let i = 0; i < 5; i++) { const c = crearCajaK([K_GRA2, K_GRA, K_GRA2, K_GRA, K_GRA3][i]); c.position.set(0.01 * (i % 2), KB.y / 2 + i * (KB.y + 0.005), 0); c.rotation.y = 0.05 * (i % 3 - 1); PILA.add(c); } scene.add(PILA);
 // el camión (dist-licencia) con el interior de dist-quien-firmo: escenario crema bien iluminado. La cola en z = 0, la cabina hacia +z
 const CJ = { L: 5.2, W: 2.4, H: 2.4, piso: 1.05 };
 const ladoCamT = lienzo(1600, 320, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "DISTRIBUIDORA RUBÉN", 900, 170, w - 120); x.fillText("DISTRIBUIDORA RUBÉN", w / 2, h * 0.42); x.fillStyle = "#5ce611"; x.font = F(800, 72); x.fillText("MAYORISTA · REPARTO", w / 2, h * 0.82); });
@@ -104,8 +105,8 @@ function crearCamion() {
   const CZ = L + 0.15; g.add(caja(CW, 1.6, 1.8, fr, 0, 1.75, CZ + 0.9, 0.16)); g.add(caja(CW, 0.8, 0.5, fr, 0, 0.95, CZ + 1.9, 0.12)); g.add(caja(CW - 0.3, 0.86, 0.04, vid, 0, 2.05, CZ + 1.81, 0.02));
   for (const s of [-1, 1]) for (const z of [1.0, 2.15, CZ + 1.2]) { g.add(mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.36, 22).rotateZ(Math.PI / 2), M.goma, s * (CW / 2 - 0.2), 0.5, z)); g.add(mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.38, 14).rotateZ(Math.PI / 2), M.cr3, s * (CW / 2 - 0.2), 0.5, z)); }
   // la carga de la parte 2: una pared de cajas de piso a techo (4 x 5), con un relleno liso atrás
-  const carga = new THREE.Group(), E = [K_GRA, K_MAR, K_HEC, K_WAL, K_SUS, K_GRA2]; g.add(carga);
-  for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) { const c = crearCajaK(E[(i * 5 + j * 2 + (j > 2 ? 1 : 0)) % 6]); c.position.set((i - 1.5) * 0.556, piso + 0.015 + KB.y / 2 + j * 0.455, 0.27 + 0.025 * ((i * 3 + j) % 3)); carga.add(c); }
+  const carga = new THREE.Group(), E = [K_GRA, K_MAR, K_HEC, K_WAL, K_SUS, K_NEL, K_OLG, K_CLU, K_GRA2]; g.add(carga);
+  for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) { const c = crearCajaK(E[(i * 2 + j * 4) % 9]); c.position.set((i - 1.5) * 0.556, piso + 0.015 + KB.y / 2 + j * 0.455, 0.27 + 0.025 * ((i * 3 + j) % 3)); carga.add(c); }
   carga.add(cajaS(CW - 0.2, H - 0.14, 0.3, M.kraft, 0, piso + H / 2 - 0.04, 0.68)); carga.visible = true;
   fusionar(g, [...puertas, carga]); fusionar(carga); g.userData = { puertas, carga }; scene.add(g); return sombras(g);
 }

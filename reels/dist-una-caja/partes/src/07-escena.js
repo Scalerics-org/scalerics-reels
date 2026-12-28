@@ -11,6 +11,7 @@ GL.u8 = crearGlobo(["Atrás", "[se mareaba.]"], 104);
 G2("g9", ["Rubén, ¡qué servicio!", "[Mañana te pido otra.]"], 66, [1]);
 GL.n10 = GL.r5;
 GL.g12 = crearGlobo(["Una de [aceitunas.]"], 78);
+GL.toc = crearGlobo(["[¡TOC!]"], 96);
 GL.r13 = crearGlobo(["Se le dice", "[cuánto falta.]"], 92);
 G2("g14", ["¡La [harina!]", "Me olvidaba."], 100, [1]);
 GL.u15 = crearGlobo(["Atrás", "[no hay lugar.]"], 82);
@@ -21,27 +22,27 @@ const ROT_ = { plata: crearRotulo([["El viaje cuesta:", null, 62], ["$ 4.200", R
 // ================= CÁMARAS =================
 let planoActual = "P1";
 const PISO_W = V3(MX + 0.18, 0.15, 0.3);                                        // la cajita que quedó en el piso (Q3p)
-const CAM_0 = [MX + 0.06, 1.66, 5.1, MX + 0.02, 1.74, -0.6, 54];                 // EL ENCUADRE MADRE (P1 y Q3)
-const CAM_I = [MX + 0.06, 1.86, -3.35, MX + 0.02, 1.36, 0.4, 50];               // desde el fondo del camión
-const CAM_1N = [MX + 0.06, 1.6, 3.5, MX - 0.0, 1.6, 0.5, 48];
+const CAM_0 = [MX, 1.72, 5.85, MX, 1.72, -0.7, 41.5];                 // EL ENCUADRE MADRE (P1 y Q3)
+const CAM_I = [MX + 0.06, 2.12, -3.45, MX + 0.02, 1.36, 0.4, 50];               // desde el fondo del camión
+const CAM_1N = [MX, 1.6, 4.35, MX, 1.6, 0.5, 46];
 const CAM_3C = [MX + 0.05, 1.75, 4.2, MX, 2.0, -0.5, 54];
 const CAM_2I = [MX + 0.74, 2.85, -0.95, MX - 0.1, 1.05, -2.75, 54];              // adentro, desde arriba, junto a las puertas
 const CAM_2J = [MX - 0.74, 2.85, -0.95, MX + 0.36, 1.05, -2.75, 54];
 const CAM_2C = [BX + 0.72, 1.66, 2.55, BX + 0.3, 1.58, 0.0, 44];                // la cabina de frente
 const CAM_2M = [BX + 0.62, 1.6, 2.1, BX + 0.46, 1.56, 0.1, 40];
-const CAM_V = [BX + 2.36, 1.66, 1.38, BX - 0.5, 1.3, 0.0, 49];                 // LA VENTANILLA (P3, Q4 y Q5), desde el lado del volante
+const CAM_V = [BX + 0.98, 1.74, 1.72, BX - 0.99, 1.19, -0.02, 52];                 // LA VENTANILLA (P3, Q4 y Q5), desde el lado del volante
 const CAM_U = [BX - 0.3, 1.62, 2.1, BX + 0.5, 1.72, 0.05, 43];                  // primer plano del Ruso
 const CAM_X = [CX + 0.42, 1.55, 9.4, CX + 0.42, 1.42, 2.6, 25];                 // Q5x: arranca; el camión se va y Nico queda en la vereda
-const CAM_4A = [CX + 0.05, 1.62, 3.0, CX + 0.05, 1.56, 0.6, 44], CAM_4B = [MX + 0.0, 1.56, 3.4, MX, 1.38, 0.7, 38];   // la partida: arriba Graciela, abajo los dos
+const CAM_4A = [CX + 0.05, 1.62, 3.0, CX + 0.05, 1.5, 0.6, 50], CAM_4B = [MX + 0.0, 1.56, 3.4, MX, 1.38, 0.7, 38];   // la partida: arriba Graciela, abajo los dos
 const CAM_4R = [MX + 0.05, 1.5, 4.1, MX + 0.02, 1.16, 0.7, 47];
-const CAM_Q1 = [CX + 0.35, 1.52, 3.6, CX + 0.02, 1.62, 0.3, 47];
-const CAM_1B = [OX + 0.02, 1.6, 0.1, OX - 0.02, 1.46, -2.3, 48];
+const CAM_Q1 = [CX + 0.28, 1.52, 3.05, CX + 0.03, 1.66, 0.4, 45];
+const CAM_1B = [OX + 0.02, 1.6, 0.7, OX + 0.02, 1.46, -2.3, 46];
 const CAM_2G = [CX - 0.1, 1.55, 2.6, CX + 0.04, 1.54, 0.5, 45];
-const CAM_3P = [MX + 0.24, 0.44, -1.1, MX + 0.14, 0.84, 1.3, 62];
+const CAM_3P = [MX + 0.24, 0.44, -1.1, MX + 0.14, 0.82, 1.3, 65];
 const CAM_C = [MX - 0.02, 1.52, 3.6, MX - 0.02, 1.08, 1.2, 47];
 const fijo = (T0, C, T1, k = 0.05) => [[T0, ...C], [T1, ...push(C, k)]];
 const PLANOS = [
-  ["P1", 0, fijo(0, CAM_0, T.p1i, 0.1)],
+  ["P1", 0, fijo(0, CAM_0, T.p1i, 0.025)],
   ["P1i", T.p1i, fijo(T.p1i, CAM_I, T.p1n, 0.06)],
   ["P1n", T.p1n, fijo(T.p1n, CAM_1N, T.p2a, 0.03)],
   ["P2a", T.p2a, fijo(T.p2a, push(CAM_I, 0.06), T.p2i, 0.03)],
@@ -49,9 +50,9 @@ const PLANOS = [
   ["P2c", T.p2c, fijo(T.p2c, CAM_2C, T.p2j, 0.05)],
   ["P2j", T.p2j, fijo(T.p2j, CAM_2J, T.p2m, 0.03)],
   ["P2m", T.p2m, fijo(T.p2m, CAM_2M, T.p3, 0.06)],
-  ["P3", T.p3, fijo(T.p3, CAM_V, T.p3u, 0.04)],
+  ["P3", T.p3, fijo(T.p3, CAM_V, T.p3u, 0.01)],
   ["P3u", T.p3u, fijo(T.p3u, CAM_U, T.p3g, 0.06)],
-  ["P3g", T.p3g, fijo(T.p3g, CAM_V, T.p4, 0.03)],
+  ["P3g", T.p3g, fijo(T.p3g, CAM_V, T.p4, 0.01)],
   ["P4a", T.p4, "partida"],
   ["P4r", T.p4r, fijo(T.p4r, CAM_4R, P1, 0.06)],
   ["Q1", T.q1, fijo(T.q1, CAM_Q1, T.q1c, 0.06)],
@@ -60,12 +61,13 @@ const PLANOS = [
   ["Q2c", T.q2, "cel"],
   ["Q2g", T.q2g, fijo(T.q2g, CAM_2G, T.q2d, 0.05)],
   ["Q2d", T.q2d, "cel"],
-  ["Q3", T.q3, fijo(T.q3, CAM_0, T.cierra, 0.05)],
+  ["Q3", T.q3, fijo(T.q3, CAM_0, T.cierra, 0.025)],
   ["Q3c", T.cierra, fijo(T.cierra, CAM_3C, T.q3p, 0.05)],
-  ["Q3p", T.q3p, fijo(T.q3p, CAM_3P, T.q4p, 0.05)],
+  ["Q3p", T.q3p, fijo(T.q3p, CAM_3P, T.q4p, 0.012)],
   ["Q4p", T.q4p, "cel"],
-  ["Q4", T.q4, fijo(T.q4, CAM_V, T.q5, 0.04)],
-  ["Q5", T.q5, fijo(T.q5, CAM_V, T.q5u, 0.05)],
+  ["Q4", T.q4, fijo(T.q4, CAM_V, T.q4u, 0.01)],
+  ["Q4u", T.q4u, fijo(T.q4u, CAM_U, T.q5, 0.05)],
+  ["Q5", T.q5, fijo(T.q5, CAM_V, T.q5u, 0.01)],
   ["Q5u", T.q5u, fijo(T.q5u, CAM_U, T.q5x, 0.06)],
   ["Q5x", T.q5x, fijo(T.q5x, CAM_X, T.c, 0.02)],
   ["C", T.c, fijo(T.c, CAM_C, DUR, 0.03)],
