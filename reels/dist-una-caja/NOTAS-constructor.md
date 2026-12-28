@@ -34,3 +34,21 @@ Q1 24,05 · Q1c 25,27 ("Te faltan" 26,63-28,41) · Q1b 28,41 (r13 30,62) · Q2c 
 - **Q5x:** en vez de la calle corriendo por la ventanilla (Nico quedaba tapado por el Ruso), se ve de afuera: el camión sale de cuadro y Nico queda contando con los dedos.
 - **Q1c:** hasta que entra "Te faltan $ 10.000" ese lugar muestra "Tu pedido $ 2.000"; en Q2d, el mínimo mientras se llena la barra. Un casillero del camión = $ 1.000.
 - "ACEITUNAS" en verde oscuro (el de marca no se leía sobre crema).
+
+## Mezcla y render
+Voz-resto mínimo 14,8 LU (9,4 con máximos del tramo; mediana 27,9); sin voz, máximo -31,8. La música se corta en P3u y en la pausa de Q5 (de -38 a -56 dB). Mp4: -14,0 LUFS, pico -3,0 dBTP, lineal. check: 0 errores.
+El render dejado es de revisión (15 fps); el que se entrega va a 30: `bash paso10.sh`.
+
+## Pasadas propias
+- Armado: el volante y una rueda tapaban la caja, Nico tapaba la caja en P1, textos fuera de los recuadros en las pantallas, las hojas del camión atravesaban la carga, la mano de Nico atravesaba la puerta de la cabina, pizarra cortada en la oficina (sacada).
+- Pasada 1 (cada 0,5 s) y un cuadro antes y después de cada corte: caja cortada por el borde en P2, la caja tapaba a Graciela en P3g, parpadeos con la boca abierta o en el corte, "11 cajas" con $ 7.000, Nico no se veía en Q5x (plano nuevo).
+- Pasada 2 (mp4, cada 0,25 s, y 8 cuadros alrededor de los cortes y cambios): la cabeza de Graciela se hundía detrás de la puerta, dos parpadeos a la vez, "$ 27.000" tocaba el borde al rebotar, rendija entre las puertas cerradas, el tilde con $ 11.000.
+
+## Dudoso
+- La cajita en el cuadro 0 mide ~130 px de ancho: se lee, pero es chica (es el chiste); la burbuja y el título la acompañan de cerca.
+- En P1 y Q3 el Ruso y Nico quedan muy juntos, con la nariz del Ruso contra la oreja de Nico.
+- P3g: el brazo del Ruso se ve apenas y la caja le tapa la boca a Graciela 0,2 s.
+- En P3/Q4/Q5 el Ruso está de perfil y muy cerca de cámara.
+- Q2c, 1,7 s: tres precios y un botón; se lee el título y la harina.
+- La cinta le tapa dos letras a "ACEITUNAS".
+- Nadie escuchó las voces.

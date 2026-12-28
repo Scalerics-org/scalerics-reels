@@ -744,9 +744,9 @@ const enBorde = (per, pr) => { for (const [m, s] of [["manoI", -1], ["manoD", 1]
 const asoma = (t, w) => { const pr = BASE(VENT.x, VENT.z, 0, t); pr.y = 0.0; pr.giro = giroA(pr.x, pr.z, w.x, w.z); pr.giro -= 0.35; pr.inclina = 0.12; pr.manoI = [0.2, 0.2, 0.36]; pr.manoD = [-0.2, 0.2, 0.36]; return pr; };   // apoyado en el borde de la ventanilla
 function poseGraciela(t, pa) {
   if (pa === "P3" || pa === "P3g" || pa === "Q4") {
-    const Q = pa === "Q4", w = V3(BX + 0.45, 1.5, 0.0), b = V3(BX - 0.5, 0.62, 0.05), t0 = Q ? T.g7b : T.g7, pr = asoma(t, w); cara(pr, E_CURIOSA); enBorde(graciela, pr); const mi = (q) => mirar(pr.x, pr.z, pr.giro, q, 1.4, 0.6), u = eio(sg(t, t0 + 0.1, t0 + 0.38)); pon(pr, rotU(mi(b), mi(w), u));
+    const Q = pa === "Q4", w = V3(BX + 0.45, 1.5, 0.0), b = V3(BX - 0.5, 0.62, 0.05), t0 = Q ? T.g7b : T.g7, pr = asoma(t, w); cara(pr, E_CURIOSA); enBorde(graciela, pr); const mi = (q) => mirar(pr.x, pr.z, pr.giro, q, 1.4, 0.6), u = eio(sg(t, t0 - 0.16, t0 + 0.08)), ab = mi(b); ab.cabeza.asiente = Math.min(ab.cabeza.asiente, 0.3); ab.ojos.y = -0.75; pon(pr, rotU(ab, mi(w), u));
     if (!Q && pa === "P3") SPK(pr, [T.g7, "g7", 0.72]); if (Q) { SPK(pr, [T.g7b, "g7", 0.72]); if (t > T.u15 + LEN.u15 * 0.7) { pr.boca = { sonrisa: 0.55, ancho: 1.05, abierta: 0 }; pr.ojos.feliz = 0.3; } }
-    if (pa === "P3g") { cara(pr, E_CONTENTO); const c = cajaGpos(t); pon(pr, mi(c)); const k = eio(sg(t, T.alza + 0.12, T.alza + 0.42)); for (const [m, s] of [["manoI", 1], ["manoD", -1]]) pr[m] = lerpV(pr[m], aCuerpoDe(graciela, pr, V3(Math.max(c.x - 0.06, BX - 1.2), c.y + 0.1, c.z + s * 0.2)), k); }
+    if (pa === "P3g") { cara(pr, E_CONTENTO); const c = cajaGpos(t), mc = mi(c); mc.cabeza.asiente = Math.min(mc.cabeza.asiente, 0.25); pon(pr, mc); const k = eio(sg(t, T.alza + 0.12, T.alza + 0.42)); for (const [m, s] of [["manoI", 1], ["manoD", -1]]) pr[m] = lerpV(pr[m], aCuerpoDe(graciela, pr, V3(Math.max(c.x - 0.06, BX - 1.2), c.y + 0.1, c.z + s * 0.2)), k); }
     return parpa(pr, t, t0 - 0.62);
   }
   if (pa === "P4a") { const pr = parado(CX + 0.05, 0.75, t, CAM_4A, AC(CAM_4A), 0, VC(CAM_4A), E_CONTENTO, 0.5); pr.giro += 0.42; pon(pr, mirarA(pr, VC(CAM_4A), 0.2)); pr.manoI = [0.1, 0.22, 0.42]; pr.codoI = [1, -0.6, 0.1]; const b = Math.abs(Math.sin((t - T.g9) * 7)) * 0.012 * (t > T.g9 + 0.4 ? 1 : 0); pr.y = b; pr.cabeza.ladea = 0.05; SPK(pr, [T.g9, "g9", 0.75]); return parpa(pr, t, T.g9 + 1.33); }
@@ -914,7 +914,7 @@ function renderAt(tIn) {
   const e = 1 + 0.02 * sg(t, pl[1], pl[1] + 3); ponerCelu(cel, cel ? e : 1); DEDO.visible = false;
   if (pa === "Q1c") dibTienda(t < T.d2 ? 1 : t < T.d3 ? 2 : t < T.d4 ? 3 : 4, sg(t, T.d4, T.d4 + 0.22));
   if (pa === "Q2c") { const n = [0, 1, 2].filter((k) => t >= T.q2 + 0.04 + k * 0.14).length; dibSiempre(n, t >= T.toca, pu(sg(t, T.toca - 0.03, T.toca + 0.3))); ponerDedo(850, 1250, eio(sg(t, T.toca - 0.42, T.toca - 0.02))); }
-  if (pa === "Q2d") dibSale(lerp(2, 12, sg(t, T.q2d - 0.05, T.lleno)), sg(t, T.lleno - 0.08, T.lleno + 0.12), sg(t, T.sale, T.sale + 0.2));
+  if (pa === "Q2d") dibSale(lerp(2, 12, sg(t, T.q2d - 0.05, T.lleno)), sg(t, T.lleno, T.lleno + 0.16), sg(t, T.sale, T.sale + 0.2));
   if (pa === "Q4p") dibPanel(1, sg(t, T.cero, T.cero + 0.24));
   COSTURA.visible = sp; if (sp) { const k = halfK(); COSTURA.position.set(0, 0, -1); COSTURA.scale.setScalar(k); }
   for (const k in GL) GL[k].visible = false; for (const k in ROT_) ROT_[k].visible = false;
