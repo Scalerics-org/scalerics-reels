@@ -75,10 +75,10 @@ GL.r12 = crearGlobo(["[Falta uno]", "el sábado."], 100);
 GL.f13 = crearGlobo(["Hoy es", "[jueves.]"], 104);
 GL.r8c = globoN("RAÚL", ["Sí, sí. [Dale.]"], 92);
 GL.f14 = crearGlobo(["Con", "[el dedo.]"], 124);
-GL.w16 = crearGlobo(["¿Puedo", "[elegir?]"], 112);
+GL.w16 = crearGlobo(["¿Puedo", "[elegir?]"], 96);
 G2("r17", ["Fabián, ¿me cubrís", "[el martes?]"], 88, []);
 GL.f18 = crearGlobo(["Sí, sí. [Dale.]"], 100);
-GL.r19 = crearGlobo(["Con [el dedo.]"], 128);
+GL.r19 = crearGlobo(["Con [el dedo.]"], 108);
 const ROT_ = {
   plata: crearRotulo([["3 mesas se fueron sin pedir", null, 60], ["$ 15.000", ROJO, 170], ["10 cubiertos", null, 58]], 60),
   celG: crearRotulo([["El celular de Gastón", null, 66]], 60), celR: crearRotulo([["El celular de Raúl", null, 66]], 60),
@@ -89,17 +89,17 @@ let planoActual = "P1";
 const CAM_0 = [0.0, 3.0, 4.75, 0.02, 1.27, 0.42, 47];                 // el cuadro 0 (P1, Q4)
 const CAM_1R = [-0.66, 1.72, -0.05, -0.8, 1.42, -2.5, 42];            // Raúl cuenta los mozos
 const CAM_1F = [0.12, 1.7, 2.55, 0.72, 1.46, ZP, 42];                 // Fabián de paso, la heladera atrás
-const CAM_2R = [1.42, 1.6, 1.35, 1.52, 1.4, -1.4, 42];                // Raúl y el altavoz
+const CAM_2R = [1.42, 1.6, 1.4, 1.58, 1.45, -1.4, 42];                // Raúl y el altavoz
 const CAM_3R = [2.95, 1.62, -0.2, 2.31, 1.4, -2.0, 42];               // Raúl leyó su nombre
-const CAM_G = [-0.3, 1.78, -0.5, -0.84, 1.32, -2.42, 44];             // P3b = Q3r: el jueves, la carne en el fuego
+const CAM_G = [-0.3, 1.78, -0.42, -0.84, 1.41, -2.42, 45];             // P3b = Q3r: el jueves, la carne en el fuego
 const CAM_4 = [0.0, 2.55, 4.2, 0.0, 1.08, 0.42, 45];                  // Raúl de mozo, los tres
 const CAM_4S = [0.5, 1.75, 2.75, -0.5, 1.28, 1.1, 43];                 // Susana
-const CAM_4R = [0.0, 1.66, 2.25, 0.0, 1.34, 0.2, 42];                 // "Ya sabe."
-const CAM_2D = [-0.3, 1.74, 1.3, -0.32, 1.38, -2.5, 41];               // Raúl y Fabián, el celular en el medio
-const CAM_3F = [0.0, 1.62, 0.05, 0.08, 1.42, -2.5, 42];                // Fabián y el celular
+const CAM_4R = [0.0, 1.68, 2.35, 0.0, 1.43, 0.2, 42];                 // "Ya sabe."
+const CAM_2D = [-0.3, 1.74, 1.65, -0.31, 1.38, -2.5, 41];               // Raúl y Fabián, el celular en el medio
+const CAM_3F = [0.0, 1.62, 0.1, 0.08, 1.48, -2.5, 42];                // Fabián y el celular
 const CAM_4W = [0.66, 2.0, 3.95, 0.5, 1.3, 0.6, 42];                 // Walter en el medio de los dos
-const CAM_5 = [0.08, 1.78, 2.7, 0.06, 1.3, -1.0, 43];                // Q5: los dos
-const CAM_5R = [0.0, 1.62, 0.95, -0.3, 1.42, -1.05, 44];              // Raúl y el celular
+const CAM_5 = [0.04, 1.8, 3.0, 0.02, 1.33, -1.0, 43];                // Q5: los dos
+const CAM_5R = [-0.04, 1.62, 1.1, -0.37, 1.42, -1.05, 44];              // Raúl y el celular
 const CAM_C = [-1.3, 1.45, 1.02, -1.3, 1.08, -1.12, 44];              // el cierre
 const PLANOS = [
   // ---- parte 1 ----
@@ -118,7 +118,7 @@ const PLANOS = [
   // ---- parte 2 ----
   ["Q1", T.q1, "gaston"],
   ["Q2", T.q2, "uno"],
-  ["Q2d", T.q2d, [[T.q2d, ...CAM_2D], [T.q3, ...push(CAM_2D, 0.05)]]],
+  ["Q2d", T.q2d, [[T.q2d, ...CAM_2D], [T.q3, ...push(CAM_2D, 0.02)]]],
   ["Q3", T.q3, "aprobar"],
   ["Q3r", T.q3r, [[T.q3r, ...CAM_G], [T.q3i, ...push(CAM_G, 0.02)]]],
   ["Q3i", T.q3i, "aprobar"],

@@ -36,7 +36,7 @@ function renderAt(tIn) {
   SET.visible = !inserto; TECHO.visible = fondo && camera.position.y < 2.4; PARED_ALTA.visible = fondo && !TECHO.visible;
   SAL.visible = SILLAS_ABAJO.visible = abierto; SILLAS_ARRIBA.visible = false;
   LAMPG.visible = abierto; LUCES.forEach((l) => (l.visible = LAMPG.visible));
-  HELADERA.visible = !inserto && !parrilla; PAPELES.visible = HELADERA.visible && !parte2; if (PAPELES.visible) estadoPapeles(tira ? uT : 1, pa === "P2" ? 0 : tira ? uF : 1); if (pa === "P2") estadoPapeles(0, 0);
+  HELADERA.visible = !inserto && !parrilla; PAPELES.visible = HELADERA.visible && !parte2 && !LIMPIO; if (PAPELES.visible) estadoPapeles(t < T.p3 ? 0 : tira ? uT : 1, t < T.p3 ? 0 : tira ? uF : 1);   // lo de LUCHO y la flecha recién se dibujan en P3
   // ---- luz, fuego, humo ----
   if (parrilla) ponerSol(-0.6, -1.6); else if (tira || pa === "P2r" || pa === "P3r") ponerSol(1.6, -1.6); else if (pa[1] === "5") ponerSol(0, -0.6); else ponerSol(0.1, 0.6);
   if (tira) { relleno.position.set(5, 3, 4); relleno.target.position.set(1.4, 1.2, -2.4); } else { relleno.position.set(2, 3, 8); relleno.target.position.set(0, 1, 0); } relleno.target.updateMatrixWorld();
@@ -57,6 +57,7 @@ function renderAt(tIn) {
     ponerP(fabian, poseFabian(t, pa)); ponerP(lucho, poseLucho(t, pa)); ponerP(raul, poseRaul(t, pa));
   }
   // ---- en las manos ----
+  for (const k in PALMAS) { const per = PJ[k], i = k === "walter" ? 1 : 0, P = PALMAS[k]; per.brazos[i].mano.visible = true; P.visible = false; if ((pa === "P1" || (pa === "Q4" && t < T.f2b + 0.24)) && per.raiz.visible) { per.brazos[i].mano.visible = false; P.visible = true; const s = i ? -1 : 1, e = 1.08; P.scale.set(s < 0 ? e : -e, e, e); P.position.copy(manoPos(per, i)); orientar(P, V3(s * 0.12, 1, -0.05), haciaC(P.position)); P.translateY(-0.03); } }
   if (["P1", "P1f", "Q5", "Q5s"].includes(pa)) ponerBandeja(fabian);
   if (["P4", "P4s", "P4r", "P4p"].includes(pa)) {
     ponerBandeja(raul); const h = manoPos(raul, 1), f = V3(0, 0.7, 0).add(haciaC(h)).normalize(); LIBRETA.visible = true; LIBRETA.position.copy(h).add(V3(0.02, 0.06, 0)).addScaledVector(f, 0.035); orientar(LIBRETA, V3(0.12, 1, 0), f);
@@ -78,7 +79,7 @@ function renderAt(tIn) {
   if (inserto) {
     ponerCam([0, 1.5, 30, 0, 1.5, 20, 40], t, true); camera.updateMatrixWorld(true); const quieta = pa === "Q3i" || pa === "Q3t";
     ponerInserto(pl[2], DIB[pl[2]], t, quieta ? 1.02 : 1 + 0.02 * eio(sg(t, pl[1], pl[1] + (pa === "Q3" ? 0.9 : 2.4))));
-    if (pa === "Q3t") { const b = eio(sg(t, T.q3t + 0.02, T.toca)), v = eio(sg(t, T.toca + 0.14, T.toca + 0.5)); if (v < 1) dedoEn(lerp(lerp(860, 690, b), 900, v), lerp(lerp(1900, 1225, b), 2100, v)); }
+    if (pa === "Q3t") { const b = eio(sg(t, T.q3t + 0.02, T.toca)), v = eio(sg(t, T.toca + 0.12, T.toca + 0.36)); if (v < 1) dedoEn(lerp(lerp(860, 690, b), 900, v), lerp(lerp(1900, 1225, b), 2100, v)); }
   }
   for (const k in GL) GL[k].visible = false;
   for (const k in ROT_) ROT_[k].visible = false;

@@ -85,7 +85,7 @@ const mano_ = (x, txt, X, Y, px, ancho, tinta = "#16243d") => { x.font = CAV(px)
 // la hoja de turnos: 832 x 1144 px
 crearPapel(0.2, 1.26, 0.32, 0.44, 0, 0.004, (x, W, H, ta = 0) => {
   x.fillStyle = "#f6f1de"; x.fillRect(0, 0, W, H); x.fillStyle = "#16243d"; x.fillRect(0, 0, W, 214); x.fillStyle = "#5ce611"; x.fillRect(0, 214, W, 14);
-  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#efeee5"; x.font = F(900, 138); x.fillText("SÁBADO", W / 2, 78); x.fillStyle = "#5ce611"; x.font = F(900, 88); x.fillText("MOZOS", W / 2, 170);
+  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#efeee5"; x.font = F(900, 124); x.fillText("SÁBADO", W / 2, 88); x.fillStyle = "#5ce611"; x.font = F(900, 78); x.fillText("MOZOS", W / 2, 174);
   x.textAlign = "left"; x.fillStyle = "#16243d"; x.font = F(800, 118); x.fillText("1. FABIÁN", 56, 350); x.fillText("2. GASTÓN", 56, 540); x.fillStyle = "rgba(22,36,61,0.25)"; for (const y of [440, 640]) x.fillRect(50, y, W - 100, 5);
   tachon(x, 40, 770, 540, 1, 1);
   // de GASTÓN a LUCHO

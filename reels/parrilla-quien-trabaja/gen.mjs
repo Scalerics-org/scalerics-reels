@@ -151,7 +151,7 @@ const CHIPS = [
   ["s02-chip", T.p3b, T.p4, "El jueves, 19:00.", "gris", 110, 72],
   ["s03-chip", T.p4, T.p4r, "Sábado, 21:30.", "", 110, 66],
   ["s04-chip", r2(P2 + 0.02), T.q2, "Otro jueves, 17:00.", "verde", 96, 66],
-  ["s05-chip", T.q2, T.q3, "17:01.", "verde", 96, 80],
+  ["s05-chip", T.q2, T.q3, "Jueves, 17:01.", "verde", 96, 66],
   ["s06-chip", T.q3b, T.q4, "Sábado, 20:45.", "verde", 96, 66],
   ["s07-chip", T.q4, T.q4w, "Sábado, 21:00.", "verde", 110, 66],
   ["s08-chip", T.q5, T.q5r, "Sábado, 23:50.", "verde", 110, 66],
@@ -305,7 +305,7 @@ s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3
 for (const d of [0.1, 0.42, MAS + 0.02]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
-musica(P2, r2(T.q3i + 0.02), 0.8, -41, 0.25, 0.03);     // corta seca en la pantalla que no se mueve
+musica(P2, r2(T.q3i + 0.02), 0.8, -41.8, 0.25, 0.03);     // corta seca en la pantalla que no se mueve
 toque(T.pide, -36); s("sfx/whoosh-short.mp3", T.quien, 0, { techo: -44 }); toque(T.elige, -36); voz("g5", T.g5, 0.5); s("sfx/k-dos-tonos.wav", T.todavia + 0.02, 0, { techo: -36 });
 salon(P2, T.q2, -52); noti(T.q2 + 0.1, -38); fuego(T.q2, T.q3, -50); salon(T.q2, T.q3b, -52); corte(T.q2d, -52); voz("r12", T.r12, 0.5); voz("f13", T.f13, 0.5); s("sfx/k-cloth_2.wav", T.q2d + 0.9, 0, { techo: -46 });
 noti(T.q3 + 0.1, -38); brasas(T.q3r, T.q3i, -44); fuego(T.q3, T.q3b, -50); corte(T.q3r, -48); pinza(T.q3r + 0.12); voz("r8", T.r8b, 0.5); corte(T.q3i, -56); corte(T.q3f, -56); voz("f14", T.f14, 0.5); corte(T.q3t, -54);
