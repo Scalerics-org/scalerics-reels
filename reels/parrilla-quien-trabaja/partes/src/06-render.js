@@ -11,6 +11,7 @@ const frenteDe = (per) => (per.raiz.updateMatrixWorld(true), V3(0, 0, 1).transfo
 function celEn(c, per, i, f, up = V3(0, 1, 0), sube = 0.05) { const h = i === 2 ? manoPos(per, 0).add(manoPos(per, 1)).multiplyScalar(0.5) : manoPos(per, i); c.visible = true; orientar(c, up, f); c.position.copy(h).addScaledVector(up, sube).addScaledVector(f, 0.045); }
 const UTIL = [LIBRETA, SERVIDA, PINZA, TIRA_P, BANDEJA, COPA_F, TRAPO, CEL_R, ATRIL];
 const FILETE = SET.children.filter((o) => o.isMesh && o.material === M.g);
+const Q_TIRA = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 1, 0), V3(0, 0, 1), V3(1, 0, 0)));   // el largo de la tira sigue a la pinza
 const MANO_T = new THREE.Group(); camera.add(MANO_T); { const h = crearManoToque(ELENCO.raul.piel), pi = mat(ELENCO.raul.piel, 0.6); MANO_T.add(h, mesh(new THREE.CylinderGeometry(0.05, 0.068, 0.9, 22), pi, 0, -0.42, 0)); MANO_T.traverse((o) => { o.renderOrder = 60; if (o.isMesh) { o.castShadow = o.receiveShadow = false; o.material = o.material.clone(); o.material.transparent = true; } }); }
 function dedoEn(px, py) { const k = halfK() * 0.8, e = 1.7, r = 0.3, c = Math.cos(r), s = Math.sin(r), dx = -0.038 * e, dy = 0.222 * e; MANO_T.visible = true; MANO_T.scale.setScalar(e); MANO_T.rotation.set(-0.25, 0, r); MANO_T.position.set((px - 540) * k - (dx * c - dy * s), (960 - py) * k - (dx * s + dy * c), -0.8); }
 // la bandeja apoyada en la palma, corrida hacia afuera para que no toque la cabeza
@@ -63,8 +64,9 @@ function renderAt(tIn) {
     ponerBandeja(raul); const h = manoPos(raul, 1), f = V3(0, 0.7, 0).add(haciaC(h)).normalize(); LIBRETA.visible = true; LIBRETA.position.copy(h).add(V3(0.02, 0.06, 0)).addScaledVector(f, 0.035); orientar(LIBRETA, V3(0.12, 1, 0), f);
   }
   if (raul.raiz.visible && ["P1", "P1r", "P3b", "Q2d", "Q3r", "Q3f", "Q4"].includes(pa)) { // (r1) el puño agarra la pinza por el medio; la tira cuelga de la punta
-    const h = manoPos(raul, 1), d = V3(0.42, -0.5, 0.6).normalize(), q = pa === "P1r" || pa === "Q2d" ? 0 : 1; PINZA.visible = true; PINZA.position.copy(h).addScaledVector(haciaC(h), 0.02); orientar(PINZA, d, V3(0.2, 0.6, 0.8));
-    TIRA_P.visible = true; TIRA_P.position.copy(PINZA.position).addScaledVector(d, 0.4); TIRA_P.rotation.set(0.35 + 0.3 * Math.sin(t * 3.4) * q, 0.5, 0.05);
+    const h = manoPos(raul, 1), d = V3(0.42, -0.5, 0.6).normalize(), _ = 0; PINZA.visible = true; PINZA.position.copy(h).addScaledVector(haciaC(h), 0.02); orientar(PINZA, d, V3(0.2, 0.6, 0.8));
+    TIRA_P.visible = true; // (r2) la tira cuelga agarrada por la punta: fija a la pinza, las dos paletas sobre la carne
+    PINZA.updateMatrixWorld(true); TIRA_P.position.copy(PINZA.localToWorld(V3(0, 0.345, -0.0165))); TIRA_P.quaternion.copy(PINZA.quaternion).multiply(Q_TIRA);
   }
   if (pa === "Q2d" || pa === "Q3f") {
     ATRIL.visible = true; CEL_R.visible = true; CEL_R.scale.setScalar(1.7); pantR(pa === "Q2d" ? "uno" : "falta"); CEL_R.position.copy(ATRIL.localToWorld(V3(0, 0.2, 0.0))); CEL_R.rotation.set(-0.16, ATRIL.rotation.y, 0);

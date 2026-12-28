@@ -65,3 +65,11 @@ Voz-resto mínimo 11,9 LU (mediana 23); sin voz, máximo -31,3; líneas entre -1
 - **Mezcla:** voz-resto mínimo 10,9 LU (mediana 22,9); sin voz, máximo -31,5. "2 de 2", birome y papel, subidos.
 - **Pasada** completa cada 0,5 s y un cuadro antes y después de cada corte. check: 0 errores.
 - **Render** (30 fps): 8 min 11 s, 1556 cuadros, 51,88 s, -14,0 LUFS, pico -3,1 dBTP, normalización lineal. Mirado a 2 cuadros por segundo y 8 cuadros seguidos en cada corte y cambio.
+
+## Retoque r2 (mismas voces, duración, cortes y mezcla)
+- **Pinza:** la tira va fija a la pinza (`Q_TIRA`, 06-render): cuelga agarrada por la punta, con una paleta por delante y otra por detrás. Igual en todos los planos de la parrilla. La portada se rehízo porque Raúl se ve atrás.
+- **Q2d:** el puño y la copa más abajo, la cabeza de Fabián menos inclinada: la boca queda libre.
+- **Bajas:** boca de Raúl cerrada hasta que gira a cámara (9,4); mano de Susana derecha en P4s; brillo de los ojos de Raúl parejo en "Ya sabe."; "confirmar 1" con aire en el atril.
+- **No hechas:** 3 (paño rígido), 5, 9 y 10.
+- check: 0 errores.
+- **Render** (30 fps): 1556 cuadros, 51,88 s, -14,0 LUFS, pico -3,1 dBTP, normalización lineal. Los planos tocados, mirados cuadro por cuadro en el mp4.
