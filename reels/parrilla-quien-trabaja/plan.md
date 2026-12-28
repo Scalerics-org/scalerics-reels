@@ -77,9 +77,8 @@ Burbujas y chips ≥ 44 px; rótulos ≥ 46 px; interfaz ≥ 44 px y el dato cla
 - **SwiftShader:** máximo cuatro personajes por plano. Q4 junta cinco si Raúl está atrás: ahí Raúl se ve solo en el primer segundo, antes de que entre Lucho, o queda fuera de cuadro.
 
 ## Fondo y paleta
-`parrilla-no-quedo` fue pared navy claro con mantel crema a cuadros verdes; `parrilla-la-cuenta`, pared crema con mantel navy a cuadros. Acá: **pared verde botella liso (`#1f4419`, el verde de marca muy oscurecido) con zócalo crema `#efeee5`, y mantel blanco liso con un camino navy**. La camisa blanca y el chaleco navy se recortan contra el verde; el delantal de Raúl también. **La heladera, navy `#16243d`,** para que los papeles crema salten.
+`parrilla-no-quedo` fue pared navy claro con mantel crema a cuadros verdes; `parrilla-la-cuenta`, pared crema con mantel navy a cuadros. Acá (cambio del coordinador, solo colores de marca): **boiserie crema `#efeee5` hasta el hombro, franja verde `#5ce611` fina y arriba navy `#16243d`; mantel blanco liso con un camino navy.** El chaleco navy se recorta contra la crema y las cabezas contra el navy. **La heladera, navy,** para que los papeles crema salten.
 Verde `#5ce611` en los tildes, "Aprobado" y "2 de 2". Rojo apagado `#c7655b` solo en los tachones, la flecha, "Falta 1" y el rótulo de P4: el mismo color une el lío de la hoja con el aviso del celular.
-Si el verde de la pared le saca fuerza al verde de marca en los primeros snapshots, bajarlo a `#17331a`; no volver al navy claro.
 Recurso principal: la flecha que da la vuelta a la heladera.
 
 ## Sonido
