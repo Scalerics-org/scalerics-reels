@@ -24,9 +24,9 @@ function marco(x, a, b, { pxA = 90, pxB = 62, colB = "#5ce611", bg = "#2c4268" }
   x.fillStyle = "#0b1220"; rr(x, 430, 218, 220, 40, 20); txt(x, a, 138, 350, 900, pxA, "#efeee5"); txt(x, b, 138, 454, 800, pxB, colB); x.fillStyle = "#b4b2a3"; rr(x, 400, 1680, 280, 14, 7);
 }
 // la caja con su etiqueta, dibujada (la foto que manda Walter)
-function fotoCaja(x, X, Y, W, H, cod, ag, fondo = "#1d2f50") {
+function fotoCaja(x, X, Y, W, H, cod, fondo = "#1d2f50") {
   x.save(); x.beginPath(); x.roundRect(X, Y, W, H, 40); x.clip(); x.fillStyle = fondo; x.fillRect(X, Y, W, H); x.fillStyle = "#efeee5"; x.fillRect(X, Y + H * 0.8, W, H * 0.2); const bx = X + W * 0.09, by = Y + H * 0.1, bw = W * 0.82, bh = H * 0.8; x.fillStyle = "rgba(5,10,20,0.35)"; x.fillRect(bx + 14, by + 16, bw, bh); x.fillStyle = "#cfa869"; x.fillRect(bx, by, bw, bh); x.fillStyle = "#5ce611"; x.fillRect(X + W / 2 - 46, by, 92, bh * 0.16);
-  x.fillStyle = "#ffffff"; rr(x, bx + 34, by + bh * 0.2, bw - 68, bh * 0.7, 20); txt(x, cod, X + W / 2, by + bh * 0.42, 900, Math.min(150, bh * 0.36), "#0b1220", "center"); txt(x, ag, X + W / 2, by + bh * 0.72, 800, Math.min(92, bh * 0.22), "#0b1220", "center"); x.restore(); recta(x, X, Y, W, H, 40, "#0b1220", 10);
+  x.fillStyle = "#ffffff"; rr(x, bx + 34, by + bh * 0.2, bw - 68, bh * 0.7, 20); txt(x, cod, X + W / 2, by + bh * 0.45, 900, Math.min(160, bh * 0.4), "#0b1220", "center"); { semilla = 33; let q = bx + 90; x.fillStyle = "#0b1220"; while (q < bx + bw - 100) { const a = 5 + az() * 12; x.fillRect(q, by + bh * 0.68, a, bh * 0.15); q += a + 6 + az() * 10; } } x.restore(); recta(x, X, Y, W, H, 40, "#0b1220", 10);
 }
 // P3i · la tienda (genérica): "Compatible con tu auto ✓" → el dedo baja un renglón → "Tu auto guardado: Sedán rojo 2009". v: 0..1 el desplazamiento; s: el recuadro se marca
 function dibujarTienda(v, s) {
@@ -51,7 +51,7 @@ function dibujarPres(ent, sel, p, u) {
 // el aviso entrante del taller (Q3 y Q3b): la foto arriba y la respuesta enorme. ok: false | true; u: la respuesta entra; v: el turno (solo ok)
 function dibujarResp(ok, u, v, p) {
   const k = `r|${ok}|${Math.round(u * 12)}|${Math.round(v * 12)}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData; marco(x, "Mecánica Óscar", "Tu foto de la caja", { pxA: 96 });
-  fotoCaja(x, 122, 562, 836, ok ? 360 : 400, ok ? "D4-256" : "D5-280", ok ? "4 agujeros" : "5 agujeros"); const s = 0.8 + 0.2 * bk(u);
+  fotoCaja(x, 122, 562, 836, ok ? 360 : 400, ok ? "D4-256" : "D5-280"); const s = 0.8 + 0.2 * bk(u);
   if (ok) {
     if (u > 0) { x.save(); x.translate(540, 1080); x.scale(s, s); x.fillStyle = "#5ce611"; rr(x, -418, -130, 836, 260, 60); recta(x, -418, -130, 836, 260, 60, "#0b1220", 12); txt(x, "Le sirve", -374, 6, 900, 142); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(336, 0, 62, 0, 7); x.fill(); tilde(x, 338, 5, 62, "#5ce611", 18); x.restore(); }
     txt(x, "Elegí tu turno", 540, 1296, 900, 88, "#0b1220", "center"); x.fillStyle = v > 0 ? "#16243d" : "#ffffff"; rr(x, 122, 1372, 836, 220, 56); recta(x, 122, 1372, 836, 220, 56, v > 0 ? "#5ce611" : "#0b1220", 12); txt(x, "Jueves 9:00", v > 0 ? 166 : 540, 1486, 900, 98, v > 0 ? "#efeee5" : "#0b1220", v > 0 ? "left" : "center"); if (v > 0) { const r = 56 * bk(v); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(870, 1482, r, 0, 7); x.fill(); tilde(x, 872, 1486, r, "#0b1220", 16); } pulsoV(x, 870, 1482, p, 2.0);
@@ -67,11 +67,11 @@ function marcoTab(x, a, b) {
   x.save(); x.beginPath(); x.roundRect(66, 272, 948, 1336, 34); x.clip(); x.fillStyle = "#16243d"; x.fillRect(66, 272, 948, b ? 250 : 210); x.fillStyle = "#5ce611"; x.fillRect(66, b ? 522 : 482, 948, 12); x.restore(); txt(x, a, 110, b ? 356 : 380, 900, 82, "#efeee5"); if (b) txt(x, b, 110, 462, 800, 64, "#5ce611");
 }
 // Q2 · los dos códigos lado a lado (uno abajo del otro). u1, u2: entran los renglones; m: se marca el "5"
-function dibujarCompara(u1, u2, m) {
-  const k = `c|${Math.round(u1 * 12)}|${Math.round(u2 * 12)}|${Math.round(m * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; marcoTab(x, "Foto del cliente", "SBC 4127 · Walter");
+function dibujarCompara(u1, u2, m, p = -1) {
+  const k = `c|${Math.round(u1 * 12)}|${Math.round(u2 * 12)}|${Math.round(m * 12)}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData; marcoTab(x, "Foto del cliente", "SBC 4127 · Walter");
   const fila = (y, t, cod, n, u, mal) => { if (u <= 0) return; const s = 0.9 + 0.1 * bk(u); x.save(); x.translate(540, y); x.scale(s, s); x.fillStyle = "#ffffff"; rr(x, -440, -190, 880, 380, 48); recta(x, -440, -190, 880, 380, 48, mal ? ROJO_T : "#5ce611", 14); txt(x, t, -396, -122, 800, 60, GRIS); txt(x, cod, -396, -6, 900, 128); txt(x, "agujeros", -396, 118, 900, 78); const r = 128 * (mal ? 1 + 0.12 * Math.sin(Math.PI * m) : 1); x.fillStyle = mal ? ROJO_T : "#5ce611"; x.beginPath(); x.arc(278, 20, r, 0, 7); x.fill(); txt(x, n, 278, 30, 900, 200, mal ? "#ffffff" : "#0b1220", "center"); x.restore(); };
-  fila(762, "SBC 4127 lleva:", "D4-256", "4", u1, false); fila(1172, "La caja dice:", "D5-280", "5", u2, true);
-  x.fillStyle = "#ffffff"; rr(x, 100, 1398, 400, 170, 50); recta(x, 100, 1398, 400, 170, 50, "#0b1220", 10); txt(x, "Le sirve", 300, 1487, 900, 74, "#0b1220", "center"); x.fillStyle = ROJO_T; rr(x, 524, 1398, 456, 170, 50); recta(x, 524, 1398, 456, 170, 50, "#0b1220", 10); txt(x, "No le sirve", 752, 1487, 900, 74, "#ffffff", "center"); celT.needsUpdate = true;
+  fila(762, "SBC 4127 lleva:", "D4-256", "4", u1, false); fila(1172, "La caja trae:", "D5-280", "5", u2, true);
+  x.fillStyle = "#ffffff"; rr(x, 100, 1398, 400, 170, 50); recta(x, 100, 1398, 400, 170, 50, "#0b1220", 10); txt(x, "Le sirve", 300, 1487, 900, 74, "#0b1220", "center"); x.fillStyle = ROJO_T; rr(x, 524, 1398, 456, 170, 50); recta(x, 524, 1398, 456, 170, 50, "#0b1220", 10); txt(x, "No le sirve", 752, 1487, 900, 74, "#ffffff", "center"); pulsoV(x, 752, 1483, p, 2.4); celT.needsUpdate = true;
 }
 // Q5 · el panel: lo confirmado, el 0 enorme y "Cobrado"
 function dibujarPanel(u, c) {
@@ -79,4 +79,11 @@ function dibujarPanel(u, c) {
   x.fillStyle = "#ffffff"; rr(x, 100, 630, 880, 190, 44); txt(x, "Confirmados", 140, 690, 800, 62); txt(x, "antes de venir", 140, 762, 800, 58); txt(x, "3 de 3", 944, 728, 900, 92, VOSC, "right");
   x.fillStyle = "#16243d"; rr(x, 100, 846, 880, 520, 56); txt(x, "Autos trabados", 540, 930, 900, 88, "#efeee5", "center"); { const s = 0.7 + 0.3 * bk(u); x.save(); x.translate(540, 1160); x.scale(s, s); txt(x, "0", 0, 6, 900, 380, "#5ce611", "center"); x.restore(); }
   x.fillStyle = c > 0 ? "#5ce611" : "#ffffff"; rr(x, 100, 1394, 880, 180, 50); recta(x, 100, 1394, 880, 180, 50, "#0b1220", 10); txt(x, "SBC 4127", 140, 1488, 900, 68); txt(x, "Cobrado", c > 0 ? 832 : 944, 1488, 900, 70, "#0b1220", "right"); if (c > 0) { const r = 48 * bk(c); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(900, 1484, r, 0, 7); x.fill(); tilde(x, 902, 1487, r, "#5ce611", 14); } celT.needsUpdate = true;
+}
+// Q1f · la cámara del celular de Walter: la etiqueta de la caja en el visor. ap: 0..1 el botón se aprieta
+function dibujarCamara(u, ap) {
+  const k = `cam|${Math.round(u * 20)}|${Math.round(ap * 8)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; x.fillStyle = "#1d2f50"; x.fillRect(0, 0, 1080, 1920); x.fillStyle = "rgba(5,10,20,0.45)"; rr(x, 78, 196, 960, 1580, 104); x.fillStyle = "#0b1220"; rr(x, 60, 170, 960, 1580, 104); recta(x, 63, 173, 954, 1574, 101, "#5b78a6", 6);
+  x.save(); x.beginPath(); x.roundRect(92, 202, 896, 1516, 76); x.clip(); x.fillStyle = "#1d2f50"; x.fillRect(92, 202, 896, 1516); x.fillStyle = "#efeee5"; x.fillRect(92, 1130, 896, 300); const s = lerp(0.95, 1.0, eo(u)); x.translate(540, 830); x.scale(s, s); x.rotate(-0.02); x.fillStyle = "rgba(5,10,20,0.3)"; x.fillRect(-392, -262, 830, 590); x.fillStyle = "#cfa869"; x.fillRect(-415, -290, 830, 590); x.fillStyle = "#5ce611"; x.fillRect(-60, -290, 120, 84); x.fillStyle = "#ffffff"; rr(x, -370, -180, 740, 430, 24); recta(x, -370, -180, 740, 430, 24, "#0b1220", 12); txt(x, "D5-280", 0, -50, 900, 176, "#0b1220", "center"); semilla = 33; let q = -290; x.fillStyle = "#0b1220"; while (q < 280) { const a = 6 + az() * 14; x.fillRect(q, 66, a, 130); q += a + 7 + az() * 12; } x.restore();
+  x.strokeStyle = "#5ce611"; x.lineWidth = 14; x.lineCap = "round"; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const X = 540 + a * 400, Y = 830 + b * 360; x.beginPath(); x.moveTo(X, Y - b * 90); x.lineTo(X, Y); x.lineTo(X - a * 90, Y); x.stroke(); }
+  x.fillStyle = "#0b1220"; x.save(); x.beginPath(); x.roundRect(92, 202, 896, 1516, 76); x.clip(); x.fillRect(92, 1400, 896, 330); x.restore(); x.strokeStyle = "#ffffff"; x.lineWidth = 14; x.beginPath(); x.arc(540, 1550, 100, 0, 7); x.stroke(); x.fillStyle = ap > 0 ? "#5ce611" : "#ffffff"; x.beginPath(); x.arc(540, 1550, 78 - 12 * Math.sin(Math.PI * ap), 0, 7); x.fill(); x.fillStyle = "#0b1220"; rr(x, 430, 218, 220, 40, 20); celT.needsUpdate = true;
 }

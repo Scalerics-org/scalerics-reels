@@ -1,22 +1,22 @@
-[sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas, en el disco de cinco agujeros contra la maza de cuatro espárragos y en la llave que no abre; la solución va en la interfaz recreada (el presupuesto y la respuesta en el celular de Walter, la comparación en la tablet, el panel) · tiempos REALES: 51,5 s · parte 1 0-22,49 · cartel 22,49-24,67 · parte 2 24,67-48,36 · cierre 48,36-51,5 · parte 2 + cierre 26,83 s = 52 %]
+[sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas, en el disco de cinco agujeros contra la maza de cuatro espárragos y en la llave que no abre; la solución va en la interfaz recreada (el presupuesto y la respuesta en el celular de Walter, la comparación en la tablet, el panel) · tiempos REALES: 51,50 s · parte 1 0-22,76 · cartel 22,76-24,94 · parte 2 24,94-48,81 · cierre 48,81-51,50 · parte 2 + cierre 26,56 s = 52 %]
 [parte 1 · el problema · "Mecánica Óscar" · el hatchback blanco de Walter (SBC 4127) en el elevador, con las cuatro ruedas puestas]
-[0-7,07 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y después el chip "Lunes, 9:00." · Walter adelante con una caja de cartón en alto, "2 DISCOS DE FRENO", sellada con cinta verde · Óscar y Maxi miran la caja · Walter ya está hablando]
+[0,00-6,99 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y después el chip "Lunes, 9:00." · Walter adelante con una caja de cartón en alto, "2 DISCOS DE FRENO", sellada con cinta verde · Óscar y Maxi miran la caja · Walter ya está hablando]
 WALTER: La pieza la traje yo. La mitad, en internet.
 ÓSCAR: ¿Y le sirve?
 [Walter levanta el celular · se alcanza a leer "Compatible con tu auto ✓"]
 WALTER: Dice que sí.
 [Óscar estira la mano hacia la cinta; Walter aparta la caja, amable]
 WALTER: No la abras. Cerrada se devuelve.
-[7,07-11,18 · P2 · chip "Lunes, 10:30." · el auto arriba, la rueda sacada; dos golpes y el disco viejo cae al piso, partido · etiqueta "El viejo: salió a golpes" · inserto: Maxi arrima el disco nuevo a la maza: cinco agujeros, cuatro espárragos; no entra]
+[6,99-11,10 · P2 · chip "Lunes, 10:30." · el auto arriba, la rueda sacada; dos golpes y el disco viejo cae al piso, partido · etiqueta "El viejo: se partió al salir" · inserto: Maxi arrima el disco nuevo a la maza: cinco agujeros, cuatro espárragos; no entra]
 MAXI: Jefe… le sobra un agujero.
-[11,18-17,06 · P3 · remate · Walter, Óscar y Maxi abajo del auto · Óscar levanta el disco]
+[11,10-17,33 · P3 · remate · Walter, Óscar y Maxi abajo del auto · Óscar levanta el disco]
 ÓSCAR: ¿Esto de qué auto es?
 [Walter saca el celular, seguro]
 WALTER: Del mío. Acá dice.
 [inserto del celular (1,3 s): "Compatible con tu auto ✓" · el dedo baja un renglón: "Tu auto guardado: Sedán rojo 2009" con un dibujo del sedán]
 [pausa de 0,6 s, la música se corta seca · Walter mira el celular, mira su auto blanco]
 WALTER: Del anterior.
-[17,06-22,49 · P4 · remate del remate · Walter ya está pidiendo la otra en el celular, contento de resolverlo]
+[17,33-22,76 · P4 · remate del remate · Walter ya está pidiendo la otra en el celular, contento de resolverlo]
 WALTER: Pido otra. Llega el jueves.
 [Óscar mira para arriba: el auto sin rueda]
 ÓSCAR: ¿Y el auto?
@@ -24,30 +24,30 @@ WALTER: Pido otra. Llega el jueves.
 WALTER: Dejalo arriba. A mí no me molesta.
 [Óscar a cámara · stinger]
 NARRADOR: Una foto de la caja más tarde.
-[cartel · 22,49-24,67 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una foto" / "de la caja" / "más tarde…" (nunca "Scalerics")]
+[cartel · 22,76-24,94 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una foto" / "de la caja" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución · desde el viernes anterior]
-[24,67-28,84 · Q1 · chip "Viernes, 18:00." · la cocina de Walter: la mesa, la caja cerrada · el celular a pantalla llena (2,6 s): "Mecánica Óscar · Presupuesto" · "SBC 4127" · "2 discos delanteros $ 6.400" · "Código D4-256 · 4 agujeros" · "Mano de obra $ 2.400" · [Los pone el taller] [Los consigo yo] → toca el segundo → "Mandanos foto de la caja antes de venir" · Walter le saca la foto a la etiqueta sin abrirla · flash]
+[24,94-29,06 · Q1 · chip "El viernes antes, 18:00." · la cocina de Walter: la mesa, la caja cerrada · el celular a pantalla llena (2,6 s): "Mecánica Óscar · Presupuesto" · "SBC 4127" · "2 discos delanteros $ 6.400" · "Código D4-256 · 4 agujeros" · "Mano de obra $ 2.400" · [Los pone el taller] [Los consigo yo] → toca el segundo → "Mandanos foto de la caja antes de venir" · la etiqueta "D5-280" en la cámara del celular, sin abrir la caja · flash]
 WALTER: ¿Le sirve?
-[28,84-32,51 · Q2 · el taller; Maxi y Óscar con la tablet · pantalla llena (1,6 s): "SBC 4127 lleva: D4-256 · 4 agujeros" / "La caja dice: D5-280 · 5 agujeros" en rojo apagado / [Le sirve] [No le sirve] · el mismo audio de P2]
+[29,06-32,91 · Q2 · el taller; Maxi y Óscar con la tablet · pantalla llena (1,6 s): "SBC 4127 lleva: D4-256 · 4 agujeros" / "La caja trae: D5-280 · 5 agujeros" en rojo apagado / [Le sirve] [No le sirve] · el mismo audio de P2]
 MAXI: Jefe… le sobra un agujero.
 ÓSCAR: Avisale antes de que venga.
 [Maxi toca "No le sirve"]
-[32,51-36,68 · Q3 · la cocina · suena el celular · inserto (1,3 s): "No le sirve." grande / "El tuyo lleva 4 agujeros. Este trae 5: es de otro auto." · Walter mira la caja · pausa de 0,5 s · el mismo audio de P3]
+[32,91-36,86 · Q3 · la cocina · suena el celular · inserto (1,3 s): "No le sirve." grande / "El tuyo lleva 4 agujeros. Este trae 5: es de otro auto." · Walter mira la caja · pausa de 0,5 s · el mismo audio de P3]
 WALTER: Del anterior.
 [palmea la caja, que sigue sellada, conforme · el mismo audio de P1]
 WALTER: Cerrada se devuelve.
-[36,68-37,98 · sin voz · el celular a pantalla llena: la foto de otra caja, "D4-256" · "Le sirve ✓" enorme en verde · "Elegí tu turno" → "Jueves 9:00 ✓"]
-[37,98-42,27 · Q4 · chip "Jueves, 9:00." · el MISMO encuadre del cuadro 0, Walter con la caja nueva en alto · los mismos audios]
+[36,86-38,06 · sin voz · el celular a pantalla llena: la foto de otra caja, "D4-256" · "Le sirve ✓" enorme en verde · "Elegí tu turno" → "Jueves 9:00 ✓"]
+[38,06-42,27 · Q4 · chip "Jueves, 9:00." · el MISMO encuadre del cuadro 0, Walter con la caja nueva en alto · los mismos audios]
 WALTER: La pieza la traje yo.
 ÓSCAR: ¿Y le sirve?
 WALTER: Me lo dijiste vos.
 [inserto (0,9 s): el disco entra en los cuatro espárragos · clac]
-[42,27-43,53 · Q5 · sin voz · chip "Jueves, 10:30." · la tablet en el atril: "Repuestos que trae el cliente" · "Confirmados antes de venir: 3 de 3" · "Autos trabados: 0" gigante en verde · "SBC 4127 · Cobrado ✓"]
-[43,53-48,36 · Q6 · remate final · el auto de Walter abajo, con las cuatro ruedas · Walter apunta con el control, a dos metros, y aprieta: clic, clic, nada]
+[42,27-43,47 · Q5 · sin voz · chip "Jueves, 10:30." · la tablet en el atril: "Repuestos que trae el cliente" · "Confirmados antes de venir: 3 de 3" · "Autos trabados: 0" gigante en verde · "SBC 4127 · Cobrado ✓"]
+[43,47-48,81 · Q6 · remate final · el auto de Walter abajo, con las cuatro ruedas · Walter apunta con el control, a dos metros, y aprieta: clic, clic, nada]
 WALTER: No abre.
 [Óscar le mira la llave: el llavero tiene un sedán rojo · el mismo audio de P3]
 ÓSCAR: ¿Esto de qué auto es?
 [pausa de 0,6 s, sin música · Walter la mira · el mismo audio]
 WALTER: Del anterior.
-[cierre · 48,36-51,5 · Óscar a cámara, el elevador vacío atrás · tarjeta "Comentá" / "PIEZA" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · el último 1,5 s, abajo: "El repuesto, confirmado antes del turno" / "scalerics.com" en verde]
-ÓSCAR: Comentá PIEZA y te mando cómo funciona para tu taller.
+[cierre · 48,81-51,50 · Óscar a cámara, el elevador vacío atrás · tarjeta "Comentá" / "PIEZA" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · el último 1,5 s, abajo: "El repuesto, confirmado antes del turno" / "scalerics.com" en verde]
+ÓSCAR: Comentá PIEZA y te mando cómo funciona.

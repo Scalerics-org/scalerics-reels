@@ -52,3 +52,21 @@ Render de revisión (15 fps): 3 min 8 s, 773 cuadros, 51,5 s, -14,0 LUFS, pico -
 - "D4-256" en la caja de Q4 es chico en el plano general; se lee en Q4w.
 - Q6: Walter apunta al auto, pero la llave se superpone a la trompa en pantalla: ver que no parezca que la toca.
 - La pinza cuelga pegada al disco. · Q5 informa sin chiste.
+
+# Corrección r1 (28-12; las tres revisiones + decisiones del coordinador). Mandan estos tiempos y elecciones sobre lo de arriba
+**51,5 s** · parte 1 0-22,76 · cartel 22,76-24,94 · parte 2 24,94-48,81 · cierre 2,69 · **parte 2 + cierre 26,56 s = 52 %**. Todos los beats, en `T` (assets/tiempos3d.js).
+P2 6,99 (golpes 7,19 y 7,53) · P2i 8,29 · P2m 9,85 · P3 11,10 · P3i 13,67 · P3w 15,41 ("Del anterior." 16,09) · P4 17,33 · Q1 24,94 · Q1i 25,66 · **Q1f 27,66 (la cámara del celular, nuevo)** · Q1g 28,24 · Q2 29,06 · Q2o 30,98 · **Q2t 32,45 (el dedo toca "No le sirve", nuevo)** · Q3 32,91 · Q3w 34,16 · Q3f 36,86 · Q4 38,06 · Q4i 41,37 · Q5 42,27 · Q6 43,47 · Q6o 44,94 · Q6k 45,66 · Q6w 46,81 · C 48,81.
+- **Voces:** w8 = 08-d · o6 = 06-f (huecos recortados, 1,10) · o17 = 17-e, toma nueva y más corta (1,06; el crudo termina en silencio). STT: 3 tomas nuevas, una vez cada una.
+- **Llantas:** 4 agujeros a 90° en todas (`llantaT`). Portada rehecha, con el sello más abajo.
+- **Q6:** Walter separado del auto, la mano sobre el paño navy, control de frente con luz roja al apretar, y un candado cerrado que salta sobre el auto con cada clic (`CANDADO`). Llavero a la vista.
+- **Caja:** la etiqueta, solo código y barras; en la cocina se ve el frente ("2 DISCOS DE FRENO") y la etiqueta queda del lado de Walter: la foto se ve en la pantalla de su celular.
+- **Disco viejo:** grieta en el primer golpe, mitades más tiempo en cuadro, "El viejo: se partió al salir" y los pedazos sobre el carrito en P2m. Maza más abajo y pinza más arriba.
+- **P1, Q4 y P3:** Maxi más atrás y entero, cabezas separadas, cámara más abierta, burbuja sin pisar el pelo de Maxi ni de Óscar.
+- **Manos de Maxi en los insertos:** `crearManoBorde` (dedos por detrás, pulgar adelante, puño y manga verdes).
+- **Pantallas:** "Acá dice." sobre el dibujo del disco, recuadro de Maxi abajo de la tablet, resultados ya puestos en el primer cuadro, panel sin tocar los bordes.
+- **Palmada (Q3w):** la mano arriba de la caja, a un costado, rebote más bajo. · **Cierre:** sonrisa más chica (la boca no asoma del bigote).
+- **Sonido:** 0,37 s de aire después de "Del anterior." (P3w), chapa 0,2 s más tarde, glitch desde el golpe, notificación antes, "de la caja" con la voz, sonido grave propio para "Sedán rojo 2009", llaves en silencio (46,61 y 48,31, cuando la llave verde ya llegó arriba).
+- **No hecho:** segunda palmada debajo de "Cerrada" (el informe la da por aceptable) · la marca "SCALERICS" de la portada sale de herramientas/portada.mjs (igual en todas) · guion 5, 6, 8 y 9 (no pedían cambio).
+- Mezcla: voz-resto mínimo 11,9 LU; sin voz, máximo -31,6. check: 0 errores. Pasada propia: cada 0,5 s y un cuadro antes y después de cada corte.
+- **Render final (30 fps):** 6 min 54 s, 1545 cuadros, 51,5 s, -13,95 LUFS, pico -3,1 dBTP, lineal. Posterior al último cambio. Mirado con `python3 cortes-mp4.py` (8 cuadros seguidos en cada corte y cambio): sin destellos, texto fantasma ni cuadros vacíos.
+- Queda: en Q6o y Q6w la mano con la llave se cruza en pantalla con la trompa del auto, que está atrás. En P1w el celular sale de atrás de la caja. Nadie escuchó las voces nuevas.

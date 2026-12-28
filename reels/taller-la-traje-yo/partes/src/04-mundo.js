@@ -7,7 +7,7 @@ const S_AUTO = 1.22;
 const autoW = crearAuto(0xf3f2ec, "SBC 4127", { hatch: true, limpia: true }); autoW.scale.setScalar(S_AUTO); scene.add(autoW);
 const SOMBRA_A = new THREE.Mesh(new THREE.PlaneGeometry(1.9 * S_AUTO, 3.5 * S_AUTO), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: lienzo(128, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.filter = "blur(12px)"; x.fillStyle = "rgba(20,24,34,0.8)"; x.fillRect(24, 26, w - 48, h - 52); }) })); SOMBRA_A.rotation.order = "YXZ"; SOMBRA_A.renderOrder = 2; scene.add(SOMBRA_A);
 const H_ARR = 1.65;                                                   // alto del elevador arriba
-const AUTO_6 = { x: 1.12, z: -6.3, giro: -1.02 };                     // Q6: abajo, fuera del elevador
+const AUTO_6 = { x: 1.95, z: -6.6, giro: -1.02 };                     // Q6: abajo, fuera del elevador
 // ---- LOS DISCOS: cara a +z, radio 1,7 (dm). Plato de acero, campana con los agujeros navy (n) y el centro ----
 const RD = 0.17, RB_ = 0.062, RCAMP = 0.1;
 const aceroD = lienzo(512, 512, (x, w) => { const c = w / 2; x.fillStyle = "#b9c0c8"; x.fillRect(0, 0, w, w); x.lineWidth = 2; for (let r = 90; r < 256; r += 5) { x.strokeStyle = r % 2 ? "rgba(120,128,138,0.55)" : "rgba(235,240,245,0.5)"; x.beginPath(); x.arc(c, c, r, 0, 7); x.stroke(); } });
@@ -46,7 +46,7 @@ const ARCO = mesh(new THREE.CircleGeometry(0.375, 40, 0, Math.PI), mat(0x141a26,
   const fz = mat(0x77818d, 0.5, { metalness: 0.3 }), cil = (r, h, m, z) => { const c = mesh(new THREE.CylinderGeometry(r, r, h, 40).rotateX(Math.PI / 2), m, 0, 0, z); FRENO.add(c); return c; };
   cil(0.115, 0.012, mat(0x2a313b, 0.7), -0.03); cil(0.088, 0.026, fz, 0.0); cil(0.0245, 0.05, mat(0x59626e, 0.4, { metalness: 0.5 }), 0.022);
   for (const a of angAguj(4)) { const e = mesh(new THREE.CylinderGeometry(0.0118, 0.0118, 0.075, 18).rotateX(Math.PI / 2), M.g, Math.cos(a) * RB_, Math.sin(a) * RB_, 0.045); FRENO.add(e); FRENO.add(mesh(new THREE.TorusGeometry(0.0125, 0.0022, 6, 18), M.gd, Math.cos(a) * RB_, Math.sin(a) * RB_, 0.066)); }
-  const pz = new THREE.Group(); pz.position.set(0.186, 0.085, 0.0); pz.rotation.z = -0.22; FRENO.add(pz); const pm = mat(0x59637a, 0.55);   // la pinza, colgada hacia la trompa
+  const pz = new THREE.Group(); pz.position.set(0.2, 0.17, 0.0); pz.rotation.z = -0.22; FRENO.add(pz); const pm = mat(0x59637a, 0.55);   // la pinza, colgada hacia la trompa
   pz.add(caja(0.062, 0.13, 0.055, pm, 0, 0, 0.012, 0.014)); pz.add(caja(0.05, 0.034, 0.075, pm, 0, 0.04, 0.03, 0.01)); pz.add(caja(0.05, 0.034, 0.075, pm, 0, -0.04, 0.03, 0.01)); pz.add(mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.12, 10), M.cr3, 0, 0.11, 0.0));
   FRENO.userData.pinza = pz; sombras(FRENO);
   const ud = autoW.userData, zR = ud.L / 2 - 0.58; FRENO.scale.setScalar(K_F); FRENO.position.set(ud.W / 2 + 0.03, 0.3, zR); FRENO.rotation.y = Math.PI / 2; autoW.add(FRENO); FRENO.add(DISCO5, DISCO4, ...VIEJO);
@@ -59,18 +59,18 @@ function ponerAuto(donde, rueda) {
   const on = donde !== null; autoW.visible = SOMBRA_A.visible = on; RUEDA_SUELTA.visible = on && !rueda; ELEV.g.visible = true; ponerElevador(donde === "arriba" ? H_ARR + 0.12 : 0.02, donde === "arriba" ? 0 : 1); if (!on) return;
   const c = donde === "arriba" ? { x: ELP.x, z: ELP.z, giro: ELP.giro, y: H_ARR } : { ...AUTO_6, y: 0 }; autoW.position.set(c.x, c.y, c.z); autoW.rotation.set(0, c.giro, 0);
   SOMBRA_A.position.set(c.x, 0.012, c.z); SOMBRA_A.rotation.set(-Math.PI / 2, c.giro, 0); SOMBRA_A.material.opacity = donde === "arriba" ? 0.45 : 1;
-  FRENO.visible = ARCO.visible = !rueda; autoW.userData.ruedaF.visible = rueda; const p = EW(1.25, 0.135, 2.35); RUEDA_SUELTA.position.copy(p); RUEDA_SUELTA.rotation.set(0, 0.3, Math.PI / 2);
+  FRENO.visible = ARCO.visible = !rueda; autoW.userData.ruedaF.visible = rueda; RUEDA_SUELTA.position.set(2.3, 0.135, -5.4); RUEDA_SUELTA.rotation.set(0, 0.3, Math.PI / 2);
 }
 // ---- LA CAJA: cartón, cinta verde (sellada), "2 DISCOS DE FRENO" adelante; la etiqueta con el código va ATRÁS (se ve en la cocina) ----
 const CAJA_W = 0.5, CAJA_H = 0.34, CAJA_D = 0.22;
-function crearCajaD({ codigo, agujeros, chip }) {
+function crearCajaD({ codigo, chip }) {
   const g = new THREE.Group(), k = mat(0xcfa869, 0.85), W = CAJA_W, H = CAJA_H, D = CAJA_D;
   const fr = lienzo(1000, 680, (x, w, h) => { x.fillStyle = "#cfa869"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(w / 2 - 75, 0, 150, 132); x.fillStyle = "rgba(11,18,32,0.18)"; x.fillRect(w / 2 - 75, 126, 150, 8); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "2 DISCOS", 900, 206, w - 110); x.fillText("2 DISCOS", w / 2, chip ? 246 : 280); ajustar(x, "DE FRENO", 900, 206, w - 110); x.fillText("DE FRENO", w / 2, chip ? 420 : 490); if (chip) { x.fillStyle = "#0b1220"; rr(x, 170, 532, 660, 128, 34); x.fillStyle = "#5ce611"; x.font = F(900, 112); x.fillText(chip, w / 2, 600); } });
-  const de = lienzo(1000, 680, (x, w, h) => { x.fillStyle = "#cfa869"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(w / 2 - 75, 0, 150, 96); x.fillStyle = "#ffffff"; rr(x, 60, 128, w - 120, 500, 26); x.strokeStyle = "#0b1220"; x.lineWidth = 12; x.beginPath(); x.roundRect(60, 128, w - 120, 500, 26); x.stroke(); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 200); x.fillText(codigo, w / 2, 262); x.font = F(800, 112); x.fillText(agujeros, w / 2, 424); semilla = 33; let X = 160; while (X < w - 170) { const a = 5 + az() * 14; x.fillRect(X, 505, a, 90); X += a + 6 + az() * 12; } });
+  const de = lienzo(1000, 680, (x, w, h) => { x.fillStyle = "#cfa869"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(w / 2 - 75, 0, 150, 96); x.fillStyle = "#ffffff"; rr(x, 60, 128, w - 120, 500, 26); x.strokeStyle = "#0b1220"; x.lineWidth = 12; x.beginPath(); x.roundRect(60, 128, w - 120, 500, 26); x.stroke(); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 200); x.fillText(codigo, w / 2, 290); semilla = 33; let X = 160; while (X < w - 170) { const a = 5 + az() * 14; x.fillRect(X, 420, a, 150); X += a + 6 + az() * 12; } });
   const m = (t) => new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 }); g.add(caja(W, H, D, k, 0, 0, 0, 0.012)); g.add(plano(W - 0.012, H - 0.012, fr, 0, 0, D / 2 + 0.0012)); { const p = plano(W - 0.012, H - 0.012, de, 0, 0, -D / 2 - 0.0012); p.rotation.y = Math.PI; g.add(p); } g.userData.frente = fr; g.userData.dorso = de;
   g.add(caja(0.076, 0.003, D + 0.003, M.g, 0, H / 2 + 0.001, 0, 0.001)); g.add(caja(W * 0.99, 0.002, 0.004, mat(0x9a7a46, 0.9), 0, H / 2 + 0.0006, 0, 0.0005)); return sombras(g);
 }
-const CAJA5 = crearCajaD({ codigo: "D5-280", agujeros: "5 agujeros" }), CAJA4 = crearCajaD({ codigo: "D4-256", agujeros: "4 agujeros", chip: "D4-256" }); scene.add(CAJA5, CAJA4);
+const CAJA5 = crearCajaD({ codigo: "D5-280" }), CAJA4 = crearCajaD({ codigo: "D4-256", chip: "D4-256" }); scene.add(CAJA5, CAJA4);
 // la caja ya abierta (P2m, P3): las solapas levantadas, la cinta cortada, el otro disco adentro
 const CAJA_AB = new THREE.Group(); scene.add(CAJA_AB);
 { const k = mat(0xcfa869, 0.85, { side: THREE.DoubleSide }), W = CAJA_W, H = CAJA_H, D = 0.26, e = 0.01; for (const s of [-1, 1]) { CAJA_AB.add(caja(e, H, D, k, s * W / 2, H / 2, 0, 0.003)); const so = new THREE.Group(); so.position.set(0, H, s * D / 2); so.rotation.x = s * 0.62; so.add(caja(W, D / 2, e, k, 0, D / 4, 0, 0.003)); so.add(caja(0.076, D / 2, e + 0.004, M.g, 0, D / 4, 0, 0.002)); CAJA_AB.add(so); }
@@ -91,7 +91,8 @@ function crearSedanLlavero(k) {
 // la llave con control: el cuerpo hacia +y, la hoja plegada a un costado, el llavero cuelga (grupo `col`, se mantiene vertical)
 function crearLlave(tipo) {
   const g = new THREE.Group(); g.add(caja(0.042, 0.082, 0.018, M.navy, 0, 0, 0, 0.012)); g.add(caja(0.036, 0.074, 0.02, M.edge, 0, 0, 0, 0.01));
-  for (let i = 0; i < 2; i++) { const b = mesh(new THREE.CylinderGeometry(0.0095, 0.0095, 0.004, 20).rotateX(Math.PI / 2), i ? M.cr : M.g, 0, 0.018 - i * 0.027, 0.0115); g.add(b); } g.add(mesh(new THREE.CylinderGeometry(0.004, 0.006, 0.012, 10), M.navy, 0, 0.046, 0));
+  { const led = mesh(new THREE.SphereGeometry(0.0062, 14, 10), new THREE.MeshBasicMaterial({ color: 0x5a1f1a, toneMapped: false }), 0, 0.0345, 0.0105); led.castShadow = false; g.add(led); g.userData.led = led; }
+  for (let i = 0; i < 2; i++) { const b = mesh(new THREE.CylinderGeometry(0.0095, 0.0095, 0.004, 20).rotateX(Math.PI / 2), i ? M.cr : M.g, 0, 0.014 - i * 0.026, 0.0115); g.add(b); if (!i) g.userData.bot = b; } g.add(mesh(new THREE.CylinderGeometry(0.004, 0.006, 0.012, 10), M.navy, 0, 0.046, 0));
   const col = new THREE.Group(); col.position.set(0, -0.042, 0); g.add(col); col.add(mesh(new THREE.TorusGeometry(0.015, 0.0028, 8, 24), M.acero, 0, -0.012, 0)); for (let i = 0; i < 2; i++) { const t = mesh(new THREE.TorusGeometry(0.007, 0.002, 6, 16), M.acero, 0, -0.033 - i * 0.012, 0); t.rotation.y = i * 1.2; col.add(t); } { const t = mesh(new THREE.TorusGeometry(0.0075, 0.0022, 6, 16), M.acero, 0, -0.057, 0); col.add(t); }
   if (tipo === "sedan") { const s = crearSedanLlavero(0.05); s.position.y = -0.091; col.add(s); } else col.add(caja(0.034, 0.062, 0.01, M.g, 0, -0.086, 0, 0.008)); g.userData.col = col; return sombras(g);
 }
@@ -181,3 +182,18 @@ function crearManoInserto(piel, manga) {
   const br = mesh(new THREE.CylinderGeometry(0.056, 0.07, 0.9, 22).rotateZ(Math.PI / 2), mg, 0.5, 0, -0.01); MAZA.add(br); MAZA.add(mesh(new THREE.TorusGeometry(0.056, 0.02, 10, 26).rotateY(Math.PI / 2), mg, 0.045, 0, -0.01)); MAZA.add(H);
   MAZA.add(mesh(new THREE.CylinderGeometry(0.019, 0.022, 0.5, 18), M.madera, -0.075, 0.11, 0.045)); const cz = mesh(rbox(0.21, 0.105, 0.105, 0.014, 3), mat(0x59626e, 0.35, { metalness: 0.5 }), -0.085, 0.38, 0.045); MAZA.add(cz); for (const s of [-1, 1]) MAZA.add(caja(0.012, 0.112, 0.112, mat(0x9aa3ad, 0.3, { metalness: 0.6 }), -0.085 + s * 0.1, 0.38, 0.045, 0.004)); sombras(MAZA);
 }
+// ---- (r1) la mano de Maxi que AGARRA el disco por el borde: palma y dedos por detrás del borde, pulgar adelante, puño y manga verdes. +y = hacia el centro del disco, +z = a cámara, origen en el borde ----
+function crearManoBorde(piel, manga, esp) {
+  const g = new THREE.Group(), m = mat(piel, 0.55), un = mat(new THREE.Color(piel).lerp(new THREE.Color(0xffffff), 0.45).getHex(), 0.4), mg = mat(manga, 0.7), k = esp ? -1 : 1;
+  const cap = (r, a, c, mt = m) => { const d = c.clone().sub(a), o = mesh(new THREE.CapsuleGeometry(r, d.length(), 8, 18), mt); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); g.add(o); return o; };
+  { const p = mesh(new THREE.SphereGeometry(1, 28, 20), m, 0, -0.075, -0.012); p.scale.set(0.078, 0.07, 0.046); g.add(p); }
+  for (let i = 0; i < 4; i++) { const x = k * (-0.06 + i * 0.037); cap(0.0195, V3(x, -0.07, -0.02), V3(x * 1.08, 0.035, -0.05)); }   // los dedos, por detrás
+  cap(0.0235, V3(k * -0.045, -0.075, 0.02), V3(k * -0.03, -0.005, 0.05)); cap(0.0215, V3(k * -0.03, -0.005, 0.05), V3(k * 0.004, 0.062, 0.05));   // el pulgar, adelante
+  { const o = mesh(new THREE.SphereGeometry(1, 16, 12), un, k * 0.005, 0.066, 0.069); o.scale.set(0.0135, 0.0165, 0.005); o.rotation.z = -k * 0.45; g.add(o); }
+  cap(0.044, V3(0, -0.11, -0.012), V3(0, -0.17, -0.012)); { const t = mesh(new THREE.TorusGeometry(0.056, 0.021, 12, 30), mg, 0, -0.17, -0.012); t.rotation.x = Math.PI / 2; g.add(t); } { const c = mesh(new THREE.CylinderGeometry(0.06, 0.082, 1.1, 26), mg, 0, -0.72, -0.012); g.add(c); }
+  return sombras(g);
+}
+// ---- (r1) el disco viejo partido, sobre el carrito de Maxi (P2m) ----
+const ROTOS = new THREE.Group(); scene.add(ROTOS); { const a = crearMedioDisco(-1), b = crearMedioDisco(1); a.position.set(-0.09, 0.0, 0); a.rotation.z = 0.5; b.position.set(0.12, -0.02, 0.03); b.rotation.z = -0.55; ROTOS.add(a, b); }
+// ---- (r1) el candado cerrado que salta sobre el auto cuando el control no lo abre (Q6) ----
+const CANDADO = crearTarjeta(210, 230, (x, w, h) => { x.strokeStyle = "#a5473d"; x.lineWidth = 24; x.beginPath(); x.arc(w / 2, 92, 40, Math.PI, 0); x.lineTo(w / 2 + 40, 122); x.moveTo(w / 2 - 40, 92); x.lineTo(w / 2 - 40, 122); x.stroke(); x.fillStyle = "#a5473d"; rr(x, w / 2 - 66, 112, 132, 96, 18); x.fillStyle = "#efeee5"; x.beginPath(); x.arc(w / 2, 150, 14, 0, 7); x.fill(); x.fillRect(w / 2 - 6, 152, 12, 34); });
