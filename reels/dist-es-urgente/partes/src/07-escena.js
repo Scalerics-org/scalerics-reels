@@ -15,7 +15,7 @@ GL.n4 = globoTel(["Es urgente [urgente.]"], 84, "Nico", 72);
 GL.r5 = crearGlobo(["¿Y los", "[otros?]"], 92);
 GL.n6 = crearGlobo(["Urgentes", "[normales.]"], 92);
 GL.r7 = crearGlobo(["¿Y cuál [no]", "es urgente?"], 96);
-GL.d8a = crearGlobo(["Ese."], 116);
+GL.d8a = crearGlobo(["[Ese] de allá."], 96);
 GL.d8 = globoTel(["Dijo [«cuando puedas».]"], 74, "Darío", 72);
 GL.h9 = crearGlobo(["Rubén, [¿pudiste?]"], 76);
 G2("h10", ["Tranquilo.", "[Pudo otro.]"], 76, [1]);
@@ -32,7 +32,7 @@ GL.r20 = crearGlobo(["¿Para", "[qué día?]"], 88);
 GL.n21 = crearGlobo(["Para [ayer.]"], 108);
 GL.r22 = crearGlobo(["[Ayer] está", "completo."], 104);
 const ROT_ = {
-  plata: crearRotulo([["8 días esperando:", null, 58], ["$ 36.000", ROJO, 114], ["3 así por mes:", null, 58], ["$ 108.000", ROJO, 114]], 50),
+  plata: crearRotulo([["Se lo vendió otro:", null, 58], ["$ 36.000", ROJO, 114], ["3 ventas así por mes:", null, 58], ["$ 108.000", ROJO, 114]], 50),
   pudo: crearRotulo([["Pedido el lunes", null, 62], ["Entregado el martes", VERDE, 74], ["$ 36.000 ✓", VERDE, 112]], 50),
 };
 // ================= CÁMARAS =================
@@ -44,14 +44,14 @@ const CAM_3 = [0.3, 1.72, 1.35, 0.7, 1.5, ZC, 44];                              
 const CAM_3D = [-0.5, 1.68, 1.15, -0.74, 1.52, ZC, 44];                           // Darío y el pulgar (P3d)
 const CAM_3H = [RX + 0.33, 1.5, 2.6, RX + 0.33, 1.12, -1.7, 46];                   // el pallet solo (P3h)
 const CAM_5 = [RX, 2.2, 3.35, RX, 0.9, -1.4, 46];                                // Rubén y Darío a los lados del pallet (P5)
-const CAM_V = [CX + 0.25, 2.0, 4.5, CX + 0.25, 1.6, -1.5, 46];                   // la vereda (Q3)
-const CAM_VB = [CX - 0.04, 1.95, 2.95, CX - 0.04, 1.02, -1.5, 46];                   // Héctor y el pallet (Q3b)
-const CAM_N = [0.18, 1.72, 1.2, 0.02, 1.5, NIC.z, 44];                              // Nico solo (Q4n)
+const CAM_V = [CX + 0.38, 2.05, 4.1, CX + 0.38, 1.55, -1.5, 46];                   // la vereda (Q3)
+const CAM_VB = [CX + 0.38, 2.0, 3.8, CX + 0.38, 1.3, -1.5, 46];                   // Héctor y el pallet (Q3b)
+const CAM_N = [0.14, 1.75, 1.35, 0.04, 1.42, NIC.z, 44];                              // Nico solo (Q4n)
 const CAM_NP = [0.05, 1.62, 0.66, 0.0, 1.32, NIC.z, 44];                             // Nico y la etiqueta en el pecho (Q4p)
 const CAM_RT = [0.6, 1.8, 1.45, 0.78, 1.28, ZC, 44];                             // Rubén y la tablet (Q4r)
-const CAM_C = [0.17, 1.95, 1.8, 0.17, 1.14, -1.2, 46];                              // el cierre
+const CAM_C = [0.14, 2.0, 1.6, 0.14, 0.92, -1.2, 46];                              // el cierre
 // la partida: [arriba, abajo]
-const CAM_V4 = [CX + 0.05, 1.9, 1.05, CX + 0.02, 1.8, -1.35, 40], CAM_R4 = [RX + 0.12, 1.75, 2.3, RX + 0.12, 1.36, -0.9, 40];
+const CAM_V4 = [CX + 0.05, 1.9, 1.05, CX + 0.02, 1.8, -1.35, 40], CAM_R4 = [RX + 0.06, 1.75, 2.35, RX + 0.06, 1.36, -0.9, 40];
 const CAM_G1 = [GX + 0.05, 1.8, 3.35, GX + 0.02, 1.5, 0.75, 40], CAM_V1 = [CX + 0.05, 2.0, 1.3, CX + 0.02, 1.7, -1.35, 40];
 const camDe = (pa, w) => (pa === "P4" ? (w === 0 ? CAM_V4 : CAM_R4) : pa === "Q1" ? (w === 1 ? CAM_G1 : CAM_V1) : { P2d: CAM_2D, P3: CAM_3, P3d: CAM_3D, P5: CAM_5, Q3: CAM_V, Q3b: CAM_VB, Q4n: CAM_N, Q4p: CAM_NP, Q4r: CAM_RT, C: CAM_C }[pa] ?? CAM_0);
 const PARTIDA = { P4: [["cal", CAM_V4], ["rin", CAM_R4]], Q1: [["gra", CAM_G1], ["tar", CAM_V1]] };
@@ -72,8 +72,7 @@ const PLANOS = [
   ["Q1c", T.q1c, "cel"],
   ["Q2", T.q2, [[T.q2, ...CAM_0], [T.q2t, ...push(CAM_0, 0.03, 0)]]],
   ["Q2t", T.q2t, "cel"],
-  ["Q3", T.q3, fijo(T.q3, CAM_V, T.q3b, 0.04)],
-  ["Q3b", T.q3b, fijo(T.q3b, CAM_VB, T.q4, 0.04)],
+  ["Q3", T.q3, [[T.q3, ...CAM_V], [T.gira, ...CAM_V], [T.q3b + 0.25, ...CAM_VB], [T.q4, ...push(CAM_VB, 0.02, 0)]]],
   ["Q4", T.q4, [[T.q4, ...CAM_0], [T.q4n, ...push(CAM_0, 0.03, 0)]]],
   ["Q4n", T.q4n, fijo(T.q4n, CAM_N, T.q4r, 0.04)],
   ["Q4r", T.q4r, fijo(T.q4r, CAM_RT, T.q4p, 0.06)],

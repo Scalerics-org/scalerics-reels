@@ -1,6 +1,6 @@
 # dist-es-urgente · plan · DISTRIBUIDORAS, dolor + solución (3D real), ~51,0 s estimados
 
-> Construido en 52,4 s: mandan los tiempos de `guion.txt` y los cambios de `NOTAS-constructor.md`.
+> Construido en 53,3 s (r1): mandan los tiempos de `guion.txt` y los cambios de `NOTAS-constructor.md`.
 
 **De qué trata.** Darío pregunta cuál pallet va primero. "El urgente." Son once, todos con la misma etiqueta roja. El único sin etiqueta es el de Héctor, que dijo "cuando puedas" y juntó telaraña: ya le vendió otro. Parte 2: la tienda pregunta "¿Para qué día?"; no hay botón de urgente ni de "cuando puedas". Graciela, la del urgente urgente, dice viernes; Héctor toma el último lugar del martes. Nico igual lo intenta: "Para ayer." / "Ayer está completo."
 
@@ -63,7 +63,7 @@ Burbujas ≥ 48 px; chips ≥ 44 px; rótulos ≥ 46 px; interfaz ≥ 44 px, med
 **Prueba sin sonido:** todo dice URGENTE → uno dice URGENTE dos veces → uno no dice nada y tiene telaraña → "Pudo otro.", $ 36.000 → un celular pregunta para qué día → carteles por día, cuatro pallets → Héctor se da vuelta y está → "Para ayer." / "Ayer está completo." → Nico con VIERNES en el pecho.
 
 ## Objetos 3D
-**Base: copia de `reels/dist-es-urgente`** (`partes/src/01` a `08`, `personajes.js` y los scripts `mk.sh`, `pk.sh`, `snap.sh`, `full.sh`, `paso10.sh`). Los números de línea son de su `assets/tres.js`, que se arma con `mk.sh`: editar siempre `partes/src/`.
+**Base: copia de `reels/dist-quien-firmo`** (`partes/src/01` a `08`, `personajes.js` y los scripts `mk.sh`, `pk.sh`, `snap.sh`, `full.sh`, `paso10.sh`). Los números de línea son de su `assets/tres.js`, que se arma con `mk.sh`: editar siempre `partes/src/`.
 - **Ya está en la base:**
   - El depósito `DEP`: `partes/src/02-lugares.js` (después de `crearRack`); `crearPallet` 143, `crearRack` 187.
   - El pallet con film (`PALLET`, `filmT`) y el cartón "SÚPER HÉCTOR" (`cartonT`, `CARTON`): ~583-594.
@@ -84,7 +84,7 @@ Burbujas ≥ 48 px; chips ≥ 44 px; rótulos ≥ 46 px; interfaz ≥ 44 px, med
 - **Continuidad:** el pallet de Héctor no se ve en P1 (tapado por el muro, atrás a la derecha). En Q2 es el primero de la fila de HOY, con el mismo cartón, sin polvo. En Q4 la fila de HOY tiene tres pallets: es miércoles. La tablet la lleva Darío en Q2; en Q4 la tiene Rubén en la otra mano.
 
 ## Fondo y paleta
-`dist-es-urgente` fue pared crema con piso gris; `dist-una-caja`, playa navy claro con el camión crema. Este va al revés: **paredes y racks navy medio `#1f3254`, piso crema `#efeee5` y cajas crema**, con la mancha roja apagada en el medio. En la parte 2 el rojo desaparece y quedan el piso crema a la vista y el verde de HOY: el cambio se ve de lejos. Rubén y Nico se separan de la pared navy con contraluz; la remera verde de Nico ayuda.
+`dist-quien-firmo` fue pared crema con piso gris; `dist-una-caja`, playa navy claro con el camión crema. Este va al revés: **paredes y racks navy medio `#1f3254`, piso crema `#efeee5` y cajas crema**, con la mancha roja apagada en el medio. En la parte 2 el rojo desaparece y quedan el piso crema a la vista y el verde de HOY: el cambio se ve de lejos. Rubén y Nico se separan de la pared navy con contraluz; la remera verde de Nico ayuda.
 Ámbar no hay. Verde solo en la parte 2. Recurso principal: el mismo encuadre, lleno y ordenado.
 
 ## Sonido
@@ -111,5 +111,5 @@ La música se corta en la pausa de P4 y en la de Q4.
 
 ## Portada
 Cuadro limpio de P1 (~2,2 s, `fondo_limpio`, sin rubro, burbujas ni logo): Darío y Rubén adelante, el muro de etiquetas atrás, en la mitad de arriba.
-`chica` "Son todos urgentes." · `grande` "¿Cuál va primero?" · `sello` "DISTRIBUIDORAS" · acento y sello `#5ce611` · fondo `#0b1220` · velo "11,18,32". Copiar el `portada.json` de `dist-es-urgente` y cambiar `t` y los textos.
+`chica` "Son todos urgentes." · `grande` "¿Cuál va primero?" · `sello` "DISTRIBUIDORAS" · acento y sello `#5ce611` · fondo `#0b1220` · velo "11,18,32". Copiar el `portada.json` de `dist-quien-firmo` y cambiar `t` y los textos.
 No mostrar el pallet con telaraña: quema el remate.

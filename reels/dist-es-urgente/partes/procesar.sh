@@ -23,7 +23,7 @@ v 04-nico-b     n4  1.0 0.485:1.327:0.30      # "Este. Es urgente urgente."
 v 05-ruben-b    r5  1.18                      # "¿Y los otros?"
 v 06-nico-b     n6  1.0                       # "Urgentes normales."
 v 07-ruben-b    r7  1.06                      # "¿Y cuál no es urgente?"
-v 08-dario-c    d8  1.04 0.03:0.289:0.0 0.808:1.092:0.30 1.642:1.885:0.03   # "Ese. Dijo: cuando puedas."
+v 25-dario-b    d8  1.06 0.899:1.401:0.30       # "Ese de allá. Dijo: cuando puedas." (r1: toma nueva entera; el STT oyó "ese día ya dijo cuando puedas")
 v 09-hector-b   h9  1.0                       # "Rubén, ¿pudiste?" (P4 y Q3)
 v 10-hector-a   h10 1.08                      # "Tranquilo. Pudo otro."
 v 11-nico-b     n11 1.0                       # "¿Le pongo urgente?"
@@ -36,7 +36,7 @@ v 17-ruben-a    r17 1.0                       # "Date vuelta."
 v 18-hector-a   h18 1.0                       # "Pudiste."
 v 19-nico-b     n19 1.0                       # "Jefe, es urgente."
 v 20-ruben-d    r20 1.04                      # "¿Para qué día?"
-v 21-nico-d     n21 1.0                       # "Para ayer."
+v 21-nico-e     n21 1.08 0.581:0.877:0.10      # "Para ayer." (r1: más pausada)
 v 22-ruben-b    r22 1.0 0.484:0.704:0.10      # "Ayer está completo."
 v 23-ruben-b    r23 1.08 1.198:1.386:0.08     # "Comentá URGENTE y te mando cómo funciona."
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)

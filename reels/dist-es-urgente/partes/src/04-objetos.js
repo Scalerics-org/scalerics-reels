@@ -4,7 +4,7 @@
 const etqT = (texto, fondo, tinta, borde, w = 1000, h = 370) => lienzo(w, h, (x) => {
   x.fillStyle = borde; x.fillRect(0, 0, w, h); x.fillStyle = fondo; x.fillRect(22, 22, w - 44, h - 44); x.fillStyle = tinta; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, texto, 900, 290, w - 96); x.fillText(texto, w / 2, h / 2 + h * 0.03);
 });
-const ET = { urg: etqT("URGENTE", "#c4493d", "#fbf7ea", "#fbf7ea"), hoy: etqT("HOY", "#5ce611", "#0b1220", "#0b1220", 640, 340), vie: lienzo(960, 380, (x, w, h) => { x.fillStyle = "#fbf7ea"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.fillRect(30, 30, w - 60, h - 60); x.fillStyle = "#8df04f"; x.fillRect(48, 48, w - 96, h - 96); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "VIERNES", 900, 240, w - 150); x.fillText("VIERNES", w / 2, h * 0.53); }) };
+const ET = { urg: etqT("URGENTE", "#c4493d", "#fbf7ea", "#fbf7ea"), hoy: etqT("HOY", "#5ce611", "#0b1220", "#0b1220", 640, 340), vie: lienzo(960, 380, (x, w, h) => { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h); x.fillStyle = "#fbf7ea"; x.fillRect(26, 26, w - 52, h - 52); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "VIERNES", 900, 240, w - 150); x.fillText("VIERNES", w / 2, h * 0.53); }) };
 const ET_M = {}; for (const k in ET) ET_M[k] = new THREE.MeshStandardMaterial({ map: ET[k], roughness: 0.75, emissive: 0xffffff, emissiveMap: ET[k], emissiveIntensity: 0.28 });
 const ET_W = 0.96, ET_H = ET_W * 0.37;
 function crearEtq(k, W = ET_W, H = ET_H) { const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), ET_M[k]); m.receiveShadow = true; return m; }
@@ -46,11 +46,12 @@ const HOYS = HOY_P.map(([x, z, n, g], i) => { semilla = 300 + i * 7; const q = n
 const CART_T = {}, cartelT = (s, hoy) => (CART_T[s + hoy] ??= lienzo(1000, 330, (x, w, h) => { x.fillStyle = hoy ? "#5ce611" : "#101b30"; x.fillRect(0, 0, w, h); x.strokeStyle = hoy ? "#0b1220" : "#efeee5"; x.lineWidth = 16; x.strokeRect(16, 16, w - 32, h - 32); x.fillStyle = hoy ? "#0b1220" : "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, s, 900, hoy ? 270 : 210, w - 100); x.fillText(s, w / 2, h * 0.53); }));
 for (const [s, k] of [["HOY", true], ["MIÉRCOLES", false], ["JUEVES", false], ["VIERNES", false], ["LUNES", false]]) cartelT(s, k);
 function crearCartel(x, y, z, W, hoy) { const g = new THREE.Group(), H = W * 0.33, m = new THREE.MeshBasicMaterial({ map: cartelT(hoy ? "HOY" : "JUEVES", hoy), toneMapped: false }); g.add(cajaS(W + 0.03, H + 0.03, 0.05, M.navy, 0, 0, -0.03)); const p = new THREE.Mesh(new THREE.PlaneGeometry(W, H), m); g.add(p); for (const s of [-1, 1]) g.add(cajaS(0.022, 6, 0.022, M.gris, s * W * 0.4, H / 2 + 3, -0.03)); g.position.set(x, y, z); g.userData.m = m; FILAS.add(g); return g; }
-const C_HOY = crearCartel(0, 3.0, -3.6, 1.1, true), C_DIAS = [crearCartel(-1.36, 3.0, -6.1, 1.3), crearCartel(0.05, 3.62, -6.1, 1.2), crearCartel(1.4, 3.0, -6.1, 1.2)];
+const C_HOY = crearCartel(0, 2.78, -3.6, 1.1, true), C_DIAS = [crearCartel(-1.42, 3.75, -6.1, 1.26), crearCartel(0, 3.75, -6.1, 1.26), crearCartel(1.42, 3.75, -6.1, 1.26)];
+{ for (const c of [...C_HOY.children].slice(2)) C_HOY.remove(c); const H = 1.1 * 0.33; for (const s of [-1, 1]) C_HOY.add(cajaS(0.025, 0.12, 0.025, M.gris, s * 0.44, H / 2 + 0.06, -0.03)); C_HOY.add(cajaS(9, 0.07, 0.07, mat(0x8d97a8, 0.5), 0, H / 2 + 0.15, -0.03)); }   // (r1) HOY cuelga de una viga, abajo de los otros tres: los cables no cruzan ningún cartel
 { // el piso marcado: la fila de HOY en verde; las otras, en navy
   const ln = (x, z, w, d, m) => { const q = mesh(new THREE.PlaneGeometry(w, d), m, x, 0.004, z); q.rotation.x = -Math.PI / 2; q.castShadow = false; FILAS.add(q); }, az2 = mat(0x3f6cb8, 0.9);
   const rect = (x0, x1, z0, z1, m, g = 0.09) => { ln((x0 + x1) / 2, z0, x1 - x0 + g, g, m); ln((x0 + x1) / 2, z1, x1 - x0 + g, g, m); ln(x0, (z0 + z1) / 2, g, z1 - z0, m); ln(x1, (z0 + z1) / 2, g, z1 - z0, m); };
-  rect(-1.3, 1.3, -5.9, -2.45, M.g, 0.1); rect(-2.1, -0.75, -7.6, -6.2, az2); rect(-0.62, 0.72, -7.6, -6.2, az2); rect(0.85, 2.1, -7.6, -6.2, az2);
+  rect(-1.3, 1.3, -5.9, -2.45, M.g, 0.1);   // (r1) sin las filas azules del fondo: una asomaba detrás de la cabeza de Rubén
 }
 const ponerDias = (L) => C_DIAS.forEach((c, i) => (c.userData.m.map = cartelT(L[i], false)));
 // =====================================================================================================
@@ -132,3 +133,16 @@ function crearPulgar(piel) {
   g.add(mesh(new THREE.CapsuleGeometry(0.0235, 0.085, 6, 14), m, -0.03, 0.105, 0.012)); g.add(mesh(new THREE.SphereGeometry(1, 12, 8).scale(0.014, 0.018, 0.006), un, -0.03, 0.142, 0.033)); return sombras(g);
 }
 const PULGAR = crearPulgar(ELENCO.dario.piel); scene.add(PULGAR);
+// (r1) el agarre de una tablet o una etiqueta: la palma por atrás del borde y el pulgar por adelante. Origen en el borde; la mano sale hacia +x
+function crearAgarre(piel) {
+  const g = new THREE.Group(), m = mat(piel, 0.55), un = mat(new THREE.Color(piel).lerp(new THREE.Color(0xffffff), 0.45).getHex(), 0.4), e = (x, y, z, a, b, c) => { const o = mesh(new THREE.SphereGeometry(1, 22, 16), m, x, y, z); o.scale.set(a, b, c); g.add(o); };
+  const cap = (r, a, c) => { const d = c.clone().sub(a), o = mesh(new THREE.CapsuleGeometry(r, d.length(), 6, 16), m); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); g.add(o); };
+  e(0.022, -0.03, -0.045, 0.06, 0.068, 0.036); cap(0.021, V3(0.045, -0.045, -0.012), V3(0.03, -0.012, 0.028)); cap(0.019, V3(0.03, -0.012, 0.028), V3(-0.028, 0.018, 0.031));
+  { const o = mesh(new THREE.SphereGeometry(1, 12, 8), un, -0.031, 0.02, 0.0475); o.scale.set(0.014, 0.0115, 0.005); o.rotation.z = -0.4; g.add(o); }
+  for (let i = 0; i < 3; i++) cap(0.0165, V3(0.02, -0.055 + i * 0.034, -0.05), V3(-0.045, -0.05 + i * 0.034, -0.03));
+  scene.add(g); return sombras(g);
+}
+const AGARRE = { r: crearAgarre(ELENCO.ruben.piel), d: crearAgarre(ELENCO.dario.piel), n: crearAgarre(ELENCO.empleado.piel) };
+// (r1) la mano de Rubén que pega VIERNES en el pecho (Q4p): palma, puño crema y manga navy; con la etiqueta plana, que después queda en el pecho
+const MANO_V = crearManoAbierta(ELENCO.ruben.piel); { const p = mat(ELENCO.ruben.piel, 0.55), mg = mat(MARCA.navy3, 0.7); MANO_V.add(mesh(new THREE.CylinderGeometry(0.043, 0.046, 0.12, 20), p, 0, -0.04, 0)); MANO_V.add(mesh(new THREE.CylinderGeometry(0.062, 0.078, 1.3, 24), mg, 0, -0.74, 0)); const a = mesh(new THREE.TorusGeometry(0.057, 0.017, 10, 28), mg, 0, -0.09, 0); a.rotation.x = Math.PI / 2; MANO_V.add(a); sombras(MANO_V); scene.add(MANO_V); }
+const ETQ_V = crearEtq("vie", 0.46, 0.182); ETQ_V.material.side = THREE.DoubleSide; scene.add(ETQ_V);

@@ -68,3 +68,22 @@ El mp4 dejado es de REVISIÓN: 15 fps, 786 cuadros, 52,40 s, posterior al últim
 - Q3: mucha fachada lisa arriba. Q3b: la burbuja pisa la boina.
 - Q2t dura 1,95 s con cuatro nombres: se leen "HOY 4" y "Súper Héctor".
 - Nadie escuchó las voces.
+
+# Corrección r1 (29-12; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba
+**53,33 s** · parte 1 0-22,59 · cartel 22,59-24,99 · parte 2 24,99-50,37 · cierre 2,96 · parte 2 + cierre 28,3 s = **53 %**. Beats en `T` (assets/tiempos3d.js).
+- **VIERNES (Q4p):** etiqueta crema, letras y borde navy (`ET.vie`). La mano de Rubén entra por la derecha (`MANO_V`, `ETQ_V`), ¡paf! a 0,26 s del corte (`T.paf2`), se va, y Nico baja los ojos con el remito en la mano. En Q4 y Q4r Rubén ya no tiene el mate: una mano con la tablet y la otra libre.
+- **¡Paf!:** `desde: 0` (antes se recortaba el golpe), en el contacto, las dos veces. En P2 cae entre los dos "urgente".
+- **Martes de Héctor:** verde con tilde; solo cambia a "Completo". El viernes de Graciela pasa a "Queda 1 lugar" al tocarlo; su cabecera dice "10 cajas" (el monto no entraba).
+- **Miércoles:** "HOY 4" con cuatro pallets, "Ayer" y "Jueves · Completo", "Viernes · 1 lugar" (fuentes.md).
+- **Tablet del depósito:** "Depósito · martes", marco sin muesca (`marcoTab`), pie con puntos, un tic en el renglón 1.
+- **P5:** "Se lo vendió otro" / "3 ventas así por mes"; 3,3 s; Nico asoma a 1,22 s. Sin telaraña en este plano; la etiqueta, agarrada con pulgar.
+- **Vereda (Q3):** un solo plano, sin corte: Héctor gira en tres cuartos, baja el celular con la misma mano y dice "Pudiste." con la cara a la vista; el Ruso y la transpaleta siguen ahí. El cartel del súper, más chico y más abajo, llena la fachada; el chip dice "Martes, 10:30." y va abajo.
+- **Tablets** agarradas con el pulgar por delante (`crearAgarre`, `ponerTablet`). **Carteles:** los tres días arriba y HOY colgado de una viga: nada se pisa ni cruza. Sin las marcas azules del piso.
+- **P2:** Nico se corre a la izquierda, el rollo contra el pecho, y señala con el índice el pallet.
+- **Cierre:** Rubén más cerca, cabeza y hombros; las tarjetas van sobre una franja navy de lado a lado.
+- **Giros de Rubén (P4):** 35° menos, con más ojos, en ~0,4 s cada uno.
+- **Bajas:** cejas de Nico más claras en Q4n y Q4p, sin la astilla del párpado de Rubén, la burbuja de "Para el viernes." se va antes de la mano, celular de P4 más adentro, URGENTE de Q4n sin tocar los bordes, n4 +1,5 dB y d3 -1 dB, línea final 0,25 s antes.
+- **Voces nuevas** (STT: ver stt-uso.tsv; cada toma una vez; nadie las escuchó): "Ese de allá." sola salió corta y mal oída en las tres tomas (24-a, b, c: "y si ella", "ya", "ciudad"). **En lugar de pegarla a la c, se usa una toma nueva de la frase entera** (25-b, el STT oyó "ese día ya dijo cuando puedas"), con la pausa en 0,30 s: una sola voz, sin empalme. "Para ayer.": tomas e, f y g; el STT oyó "para hacer" en las tres (cerca de "asher"); va la e, 1,1 s.
+- **No hecho:** "Entró el lunes pasado" sigue chico en la pantalla partida (ya se leyó en P3h) · no se dice en pantalla quién pone los lugares (está en la descripción).
+- **Medidas:** voz-resto mínimo 10,2 LU (mediana 23,1); sin voz, máximo -32,0; mp4 -14,0 LUFS, pico -2,8 dBTP, lineal. `check`: 0 errores (antes de un último retoque en la pantalla de Graciela).
+- **Render a 30 fps** (posterior al último cambio): 1601 cuadros, 53,37 s. Pasada cada 0,5 s y un cuadro antes y después de cada corte sobre snapshots; en el mp4, cada 0,5 s y 8 cuadros seguidos en cada corte y cambio. Ahí apareció el anillo del toque sobre "Martes" un cuadro antes (29,33): corregido y render rehecho; en ese último mp4 se miró ese tramo cuadro a cuadro y el resto cada 1 s.

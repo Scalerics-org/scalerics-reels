@@ -36,7 +36,7 @@ Buena imagen, pero parece un reel de stock olvidado (`dist-vencido`) y quema el 
 - `dist-armado`: Darío y la tablet, pero por errores de caja. No va "¿Está todo?" ni el lector.
 - `dist-cliente-grande`: Héctor deja de comprar y nadie lo nota. Allá "nadie me llamó"; acá pidió, esperó y fue amable.
 - `dist-sidra`: "Conseguí en otro lado." / "¿Te vendo?". No usar esas frases.
-- `dist-es-urgente`: el pallet de Héctor como mesa. Acá nadie se apoya en él.
+- `dist-quien-firmo`: el pallet de Héctor como mesa. Acá nadie se apoya en él.
 - `dist-camion`: "Llegando.". No va el "está saliendo".
 - `tiene-mensajes`: una clienta dice "Cuando puedas, eh. Sin apuro." por un presupuesto. Acá es la frase de Héctor, citada por Darío; es de uso común.
 - **No publicar pegado a `taller-el-del-fondo`** (misma noche, también "quién va primero") ni a `dist-una-caja`.
