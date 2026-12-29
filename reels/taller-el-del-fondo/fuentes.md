@@ -9,7 +9,7 @@ Sistema a medida. Se dibujan los lugares del patio como son. A cada auto se le c
 - **Si cambia una hora** (un repuesto que no llega, un cliente que viene antes), se carga y propone el orden de nuevo. Puede haber que mover uno: dice cuál, antes de que llegue el cliente. No decir "nunca más movés un auto".
 - **El que se queda a dormir** va más al fondo que todos los del día. En el caso no hay ninguno, para no complicar la pantalla.
 - "Autos movidos de más: 0" y "Sacar uno: 1 minuto" son lo que pasó ese día en este taller, no una promesa.
-- En Q1 el auto de Óscar está en la boca y los otros cuatro todavía no entraron: "Tapa a 4" cuenta los que tienen lugar atrás ese día. Se corrige antes de entrarlos.
+- En Q1 el auto de Óscar está en la boca y los otros cuatro todavía no entraron: "Va a tapar a 4" cuenta los que tienen lugar atrás ese día. Se corrige antes de entrarlos.
 - Es un sistema a medida. No se dice "agente", "bot" ni "chatbot".
 
 ## La cuenta del caso (inventada)
@@ -29,4 +29,4 @@ Ninguna. Autos, llaves, tablet y lata genéricos. Matrículas inventadas: SBC 41
 
 ## Voces y sonido
 Óscar Charon · Walter Umbriel · Maxi Puck · Graciela Gacrux · cartel Rasalgethi (toma nueva).
-Efectos del repo: copiar acá los créditos de cada uno desde el `fuentes.md` del reel de origen (`taller-hoy-paso`, `taller-la-de-diez`). Si se baja algo nuevo, CC0, con autor, sitio y licencia.
+Todo ya estaba en el repo; no se bajó nada nuevo. Música `bgm/pizzicato*.wav` (younoise, Freesound, CC0) · `llaves.wav` ("Keys in a hand" #0445, BigSoundBank, CC0) · `bsb-marcha-atras.wav` (BigSoundBank #1298, CC0) · `motor.mp3` ("Car engine Start Up 02", looneybits, OpenGameArt, CC0) · `calle-tramo.wav` ("Small quiet street ambience", Oper8, Freesound) · `stinger.wav` ("Vibraphone Transition Music Cue", DanJFilms, Freesound, CC0) · `k-*` y `paso-*` (Kenney, CC0). `auto-pasa.wav`, `cero.mp3`: `reels/taller-filtro/fuentes.md`; `auto-entra.wav`: `reels/dist-cliente-grande/fuentes.md`; el resto, la biblioteca del repo.

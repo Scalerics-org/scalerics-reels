@@ -573,7 +573,7 @@ function dibujarPatio(d, u) {
     const y = Yf + AL * i, m = y + AL / 2; if (i) { x.fillStyle = "#efeee5"; x.fillRect(cx - W2 / 2, y - 4, W2, 8); }
     x.fillStyle = "#16243d"; x.beginPath(); x.arc(162, m, 58, 0, 7); x.fill(); txt(x, String(5 - i), 162, m + 6, 900, 84, "#5ce611", "center");
   });
-  FILAS.forEach(([n, h, k], i) => { const y = Yf + AL * i, m = y + AL / 2, e = sg(d, 0.08 + i * 0.2, 0.08 + i * 0.2 + 0.24), q = 1 - Math.pow(1 - e, 2.2); if (e > 0) { x.save(); x.beginPath(); x.rect(cx - W2 / 2, Yf - 6, W2, AL * 5 + 40); x.clip(); autoArriba(x, cx, lerp(1700, m, q), 138, 196, HEX(COL_AUTO[k]), k === "d"); x.restore(); } if (e > 0.6) { const a = cl((e - 0.6) / 0.3); x.globalAlpha = a; txt(x, n, 536, m - 46, 800, 64, "#4a586e"); txt(x, h, 532, m + 34, 900, 100); x.globalAlpha = 1; } });
+  FILAS.forEach(([n, h, k], i) => { const y = Yf + AL * i, m = y + AL / 2, e = sg(d, -0.14 + i * 0.22, -0.14 + i * 0.22 + 0.26), q = 1 - Math.pow(1 - e, 2.2); if (e > 0) { x.save(); x.beginPath(); x.rect(cx - W2 / 2, Yf - 6, W2, AL * 5 + 40); x.clip(); autoArriba(x, cx, lerp(1700, m, q), 138, 196, HEX(COL_AUTO[k]), k === "d"); x.restore(); } if (e > 0.6) { const a = cl((e - 0.6) / 0.3); x.globalAlpha = a; txt(x, n, 536, m - 46, 800, 64, "#4a586e"); txt(x, h, 532, m + 34, 900, 100); x.globalAlpha = 1; } });
   x.restore();
   if (u > 0) { const e = 0.72 + 0.28 * bk(u); x.save(); x.globalAlpha = cl(u * 7); x.translate(540, 1468); x.scale(e, e); x.fillStyle = "rgba(5,10,20,0.4)"; rr(x, -446, -218, 920, 460, 52); x.fillStyle = "#5ce611"; rr(x, -462, -234, 924, 460, 52); x.strokeStyle = "#0b1220"; x.lineWidth = 12; x.beginPath(); x.roundRect(-462, -234, 924, 460, 52); x.stroke();
     autoArriba(x, -340, -4, 170, 350, HEX(COL_AUTO.w)); txt(x, "WALTER", -222, -146, 900, 96); txt(x, "11:00", -230, -16, 900, 180); x.fillStyle = "#0b1220"; rr(x, -224, 96, 660, 104, 28); txt(x, "Lugar 1 · Llave 1", 106, 150, 900, 70, "#5ce611", "center"); x.restore(); }
@@ -671,7 +671,7 @@ const ZT = (z0) => z0 + 1.55 * S_AUTO;
 const MANOS_CAPO = (z0, k = 0) => [V3(-0.66, Y_CAPO + 0.045, ZT(z0) - 0.6 + k), V3(-0.62, Y_CAPO + 0.045, ZT(z0) - 0.2 + k)];
 function enCapo(t, z0, u, ex) {   // u: 0 parado, 1 apoyado
   const pr = BASE(-1.22, ZT(z0) - 0.16, 1.02, t); cara(pr, ex); pr.inclina = 0.03 + 0.2 * u; RELAJ(pr);
-  const [A, B] = MANOS_CAPO(z0), a = aCuerpoDe(walter, pr, A), b = aCuerpoDe(walter, pr, B); pr.manoI = lerpV(pr.manoI, a, u); pr.manoD = lerpV(pr.manoD, b, u); pr.codoI = [1, -0.3, -0.6]; pr.codoD = [-1, -0.3, -0.6]; pr.capo = u; return pr;
+  const [A, B] = MANOS_CAPO(z0), a = aCuerpoDe(walter, pr, A), b = aCuerpoDe(walter, pr, B); pr.manoI = lerpV(pr.manoI, a, u); pr.manoD = lerpV(pr.manoD, b, u); { const h = 0.3 * Math.sin(Math.PI * u); pr.manoI[1] += h; pr.manoD[1] += h; pr.manoI[2] -= h * 0.5; pr.manoD[2] -= h * 0.5; } pr.codoI = [1, -0.3, -0.6]; pr.codoD = [-1, -0.3, -0.6]; pr.capo = u; return pr;
 }
 function poseWalter(t, pa) {
   if (pa === "P1") { const pr = enMadre(t, true, E_CONTENTO); pr.manoI = [0.2, 0.3, 0.36]; pr.codoI = [1, -0.6, 0]; const v = eio(sg(t, T.o2 + 0.7, T.o2 + 1.0)); cabezaA(pr, V3(0.1, 1.2, -4), 0.75, v); return SPKr(pr, [T.w1, "w1", 0.85]); }
@@ -681,7 +681,7 @@ function poseWalter(t, pa) {
     alMundo(walter, pr, V3(xr, 1.0, c.z - 0.24), V3(xr, 1.0, c.z + 0.26)); pr.codoI = [0.8, -0.5, -0.4]; pr.codoD = [-0.8, -0.5, -0.4];
     pr.cabeza = { giro: -0.72, asiente: -0.3, ladea: 0.0 }; pr.ojos.x = -0.5; pr.empuja = 1; return SPKr(pr, [T.w5, "w5", 0.8]);
   }
-  if (pa === "P4") { const pr = enCapo(t, ZL[3], 1, { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.55, ang: 0.15, asim: 0.3 }, boca: { sonrisa: 0.05, ancho: 0.95 } }); const c = VC(CAM_P4), v = eio(sg(t, T.p4, T.p4 + 0.2)); cabezaA(pr, V3(0.4, 1.0, ZL[3] + 1), 0.7, 1); cabezaA(pr, c.setX(0.9), 0.75, v); return SPKr(pr, [T.w6, "w6", 0.8]); }
+  if (pa === "P4") { const pr = enCapo(t, ZL[3], 1, { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.55, ang: 0.15, asim: 0.3 }, boca: { sonrisa: 0.05, ancho: 0.95 } }); const c = VC(CAM_P4), v = 1; cabezaA(pr, V3(0.4, 1.0, ZL[3] + 1), 0.7, 1); cabezaA(pr, c.setX(0.9), 0.75, v); return SPKr(pr, [T.w6, "w6", 0.8]); }
   if (pa === "Q1") {   // llega con su llave en la mano y se encuentra con el azul
     const e = eo(sg(t, P2 - 0.1, P2 + 0.32)), pr = enMadre(t, true, { ojos: { abiertos: 1, feliz: 0.1 }, cejas: { alto: 0.45, ang: 0.15 }, boca: { sonrisa: 0.2, ancho: 0.95 } }); pr.x = lerp(-1.2, IZQ.x, e); pr.paso = 1 - e; pr.manoI = [0.17, 0.32, 0.38]; pr.codoI = [1, -0.6, 0]; pr.llave = LL_W;
     const v = eio(sg(t, T.w6b - 0.2, T.w6b + 0.05)); cabezaA(pr, TROMPA, 0.85, 1); cabezaA(pr, W2(DER), 0.45, v); return SPKr(pr, [T.w6b, "w6", 0.8]);

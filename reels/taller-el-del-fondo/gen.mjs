@@ -47,7 +47,7 @@ const P1 = r2(T.et2 + 0.66);
 const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.14));
 // ---- parte 2 ----
 // Q1 · 8:30: el azul solo en la boca · Q1t la tablet "Va a tapar a 4" · Q1o "Ya lo corro." · Q1a marcha atrás hasta el fondo
-T.q1 = P2; T.w6b = r2(P2 + 0.5); T.q1t = r2(fin("w6b") + 0.1); T.tapa = r2(T.q1t + 0.3); T.q1o = r2(T.q1t + 1.4); T.o10 = r2(T.q1o + 0.12); T.q1a = r2(fin("o10") + 0.08);
+T.q1 = P2; T.w6b = r2(P2 + 0.5); T.q1t = r2(fin("w6b") + 0.1); T.tapa = r2(T.q1t + 0.02); T.q1o = r2(T.q1t + 1.4); T.o10 = r2(T.q1o + 0.12); T.q1a = r2(fin("o10") + 0.08);
 // Q2 · "¿Dónde lo dejo?" / "Donde dice." · Q2t el patio en la tablet · Q2g el gancho 1 · Q2a los cinco en su lugar
 T.q2 = r2(T.q1a + 1.1); T.w11 = r2(T.q2 + 0.12); T.o12 = r2(fin("w11") + 0.14); T.q2t = r2(fin("o12") + 0.06); T.uno = r2(T.q2t + 1.3); T.q2g = r2(T.q2t + 2.6); T.cuelga = r2(T.q2g + 0.36); T.q2a = r2(T.q2g + 0.85);
 // Q3 · 11:00: "¿Ya está el mío?" / "Pronto." · Q3m las manos en el capó: "¿Cuál muevo?" · Q3k la llave 1: "El tuyo." · Q3w mira el capó
@@ -288,12 +288,12 @@ lleno(P2 + 0.1, T.q3k + 0.02, 0.8, -43.5, { fi: 0.3 }); calle(P2, T.q1t, -48); l
 whoosh(T.q1t - 0.04, -46); noti(T.tapa, -37); whoosh(T.q1o - 0.04, -47); llaves(T.q1o + 0.02, 0.25, -43); voz("o10", T.o10, 0.5);
 whoosh(T.q1a - 0.04, -47); s("sfx/bsb-marcha-atras.wav", T.q1a + 0.02, 0, { techo: -41, dur: 1.0, fi: 0.03, fin: 0.12 }); motorSfx(T.q1a, T.q2, -46);
 calle(T.q2, T.q2t, -48); whoosh(T.q2 - 0.04, -47); llaves(T.q2 + 0.05, 0.3, -42); voz("w11", T.w11, 0.5); voz("o12", T.o12, 0.5);
-whoosh(T.q2t - 0.04, -46); for (let i = 0; i < 5; i++) tic(T.q2t + 0.22 + i * 0.2, -38); ding(T.uno, -38);
+whoosh(T.q2t - 0.04, -46); for (let i = 0; i < 5; i++) tic(T.q2t + 0.1 + i * 0.22, -38); ding(T.uno, -38);
 whoosh(T.q2g - 0.04, -47); s("sfx/k-metal-click.wav", T.cuelga, 0, { techo: -37 }); llaves(T.cuelga + 0.03, 0.3, -40); whoosh(T.q2a - 0.04, -46); for (let i = 0; i < 5; i++) tic(T.q2a + 0.05 + i * 0.05, -43);
 calle(T.q3, T.q4, -48); whoosh(T.q3 - 0.04, -46); voz("w1", T.w1b, 0.5); voz("o2c", T.o2c, 0.5); whoosh(T.q3m - 0.04, -47); s("sfx/k-cloth_1.wav", T.q3m + 0.1, 0, { techo: -42 }); chapa(T.apoya, -39); voz("w13", T.w13, 0.5);
 aire(T.q3k, T.q3w); llaves(T.q3k + 0.1, 0.35, -40); voz("o14", T.o14, 0.5); s("sfx/k-cloth_1.wav", T.q3w + 0.32, 0, { techo: -41 }); lleno(T.q3w + 0.1, r2(T.m16 + LEN.m16 + 0.03), 3.0, -42.5);
 whoosh(T.q4 - 0.04, -46); motorSfx(T.q4, T.q5, -47); for (const k of [T.s1, T.s2, T.s3]) { s("sfx/auto-pasa.wav", k, 0, { desde: 2.0, dur: 0.75, fi: 0.08, fin: 0.25, techo: -42 }); tic(k + 0.06, -40); } ding(T.rot2, -38);
-calle(T.q5, T.c, -50); whoosh(T.q5 - 0.04, -46); voz("o15", T.o15, 0.5); voz("m16", T.m16, 0.5); aire(r2(T.m16 + LEN.m16), T.c); voz("m17", T.m17, 0.5);
+calle(T.q5, r2(T.m16 + LEN.m16), -50); whoosh(T.q5 - 0.04, -46); voz("o15", T.o15, 0.5); voz("m16", T.m16, 0.5); aire(r2(T.m16 + LEN.m16), T.c); voz("m17", T.m17, 0.5);
 grua(T.q5a - 0.05, -43); pasos(T.q5a + 0.12, T.c - 0.1, -42, 0.36); s("sfx/k-metal-click.wav", T.faros, 0, { techo: -41 });
 // C · Óscar a cámara
 lleno(T.c - 0.02, DUR, 8.0, -40, { fi: 0.1, fin: 0.6 });
