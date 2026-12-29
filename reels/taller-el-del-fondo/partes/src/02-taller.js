@@ -113,7 +113,7 @@ const PINTADO = new THREE.Group(); scene.add(PINTADO);   // los lugares, solo en
   }
   { const te = cajaS(60, ALTO_M - 0.12, 40, M.navy2, 0, (ALTO_M - 0.12) / 2, ZFONDO - 20.3); te.castShadow = false; SET.add(te); }
   const nomT = lienzo(1024, 220, (x, w, h) => { x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 22, w, 22); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "MECÁNICA ÓSCAR", 900, 120, w - 80); x.fillText("MECÁNICA ÓSCAR", w / 2, h / 2 - 4); });
-  { const c = plano(3.0, 0.645, nomT, HW_P + 2.35, 2.2, 0.1); SET.add(c); }
+  SET.userData.cartel = plano(3.0, 0.645, nomT, HW_P + 2.35, 2.2, 0.1); scene.add(SET.userData.cartel);   // (r1) aparte: desde arriba salía cortado y se esconde
   // un portón de chapa y una ventana del vecino, para que la vereda no quede lisa
   for (const x of [-4.2, 7.4]) { SET.add(caja(1.5, 1.2, 0.08, M.navy3, x, 1.5, 0.1, 0.03)); SET.add(caja(1.3, 1.0, 0.06, mat(0x2f4a7a, 0.3), x, 1.5, 0.13, 0.02)); SET.add(caja(1.7, 0.08, 0.22, M.cr2, x, 0.86, 0.14, 0.02)); }
   fusionar(SET);

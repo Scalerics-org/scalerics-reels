@@ -99,6 +99,7 @@ function poseWalter(t, pa) {
     alMundo(walter, pr, V3(xr, 1.0, c.z - 0.24), V3(xr, 1.0, c.z + 0.26)); pr.codoI = [0.8, -0.5, -0.4]; pr.codoD = [-0.8, -0.5, -0.4];
     pr.cabeza = { giro: -0.72, asiente: -0.3, ladea: 0.0 }; pr.ojos.x = -0.5; pr.empuja = 1; return SPKr(pr, [T.w5, "w5", 0.8]);
   }
+  if (pa === "P4o") { const pr = enCapo(t, ZL[3], 1, { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.6, ang: 0.2, asim: 0.3 }, boca: { sonrisa: 0.0, ancho: 0.9 } }); cabezaA(pr, V3(OSC_P4.x, 1.45, OSC_P4.z), 0.75, 1); return pr; }
   if (pa === "P4") { const pr = enCapo(t, ZL[3], 1, { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.55, ang: 0.15, asim: 0.3 }, boca: { sonrisa: 0.05, ancho: 0.95 } }); const c = VC(CAM_P4), v = 1; cabezaA(pr, V3(0.4, 1.0, ZL[3] + 1), 0.7, 1); cabezaA(pr, c.setX(0.9), 0.75, v); return SPKr(pr, [T.w6, "w6", 0.8]); }
   if (pa === "Q1") {   // llega con su llave en la mano y se encuentra con el azul
     const e = eo(sg(t, P2 - 0.1, P2 + 0.32)), pr = enMadre(t, true, { ojos: { abiertos: 1, feliz: 0.1 }, cejas: { alto: 0.45, ang: 0.15 }, boca: { sonrisa: 0.2, ancho: 0.95 } }); pr.x = lerp(-1.2, IZQ.x, e); pr.paso = 1 - e; pr.manoI = [0.17, 0.32, 0.38]; pr.codoI = [1, -0.6, 0]; pr.llave = LL_W;
@@ -122,18 +123,18 @@ function poseOscar(t, pa) {
     const p = eio(sg(t, w + CORTE.o2 - 0.3, w + CORTE.o2 - 0.08)); pr.manoD = lerpV([-0.27, 0.06, 0.1], [-0.42, 0.44, 0.2], p); pr.codoD = [-1, -0.6, -0.1]; pr.pulgar = p; return SPKr(pr, [w, "o2", 0.65]);
   }
   if (["P2o", "P4o", "Q1o", "Q3k"].includes(pa)) {
-    const pr = parado(OSC_M, t, CAM_MO, AC(CAM_MO), 0, V3(-0.4, 1.4, 5.0), E_SECO, 1.35, 0.35); RELAJ(pr);
+    const mio = pa === "P4o", cm = mio ? CAM_MIO : CAM_MO, pr = parado(mio ? OSC_P4 : OSC_M, t, cm, AC(cm), 0, mio ? V3(cm[0], 1.4, cm[2]) : V3(-0.4, 1.4, 5.0), E_SECO, 1.35, 0.35); RELAJ(pr);
     if (pa === "P2o") { pr.manoD = [-0.27, 0.06, 0.06]; SPK(pr, [T.o4, "o4", 0.6]); }
     if (pa === "P4o") {   // mira el auto, mira a Walter, baja la mano y vuelve con la llave
       cara(pr, { ojos: { abiertos: 0.98, feliz: 0 }, cejas: { alto: 0.4, ang: 0.3 }, boca: { sonrisa: -0.12, ancho: 0.82 } }); pr.respira = 0.3; const a = eio(sg(t, T.p4o + 0.3, T.p4o + 0.48)), b = eio(sg(t, T.saca, T.saca + 0.22)); pr.giro += 0; pr.cabeza.giro = lerp(-0.75, -0.18, a); pr.ojos.x = lerp(-0.8, -0.3, a); if (a >= 1) { pr.ojos.y = -0.1; }
-      pr.manoI = lerpV([0.26, -0.12, 0.12], [0.34, 0.66, 0.36], b); pr.codoI = [1, -0.6, 0]; pr.llave = LL_O; SPK(pr, [T.o7, "o7", 0.55]); if (t > T.o7 + LEN.o7) { pr.boca = { sonrisa: -0.3, abierta: 0, ancho: 0.8 }; pr.ojos.x = 0.25; }
+      pr.manoI = lerpV([0.26, -0.12, 0.12], [0.34, 0.5, 0.36], b); pr.manoI[2] += 0.2 * Math.sin(Math.PI * b); pr.codoI = [1, -0.6, 0]; if (b > 0.12) pr.llave = LL_O; SPK(pr, [T.o7, "o7", 0.55]); if (t > T.o7 + LEN.o7) { pr.boca = { sonrisa: -0.3, abierta: 0, ancho: 0.8 }; pr.ojos.x = 0.25; }
     }
-    if (pa === "Q1o") { cara(pr, E_CANSADO); pr.manoD = [-0.17, 0.24, 0.34]; pr.codoD = [-1, -0.5, 0]; pr.tab = 1; const b = eio(sg(t, T.q1o - 0.1, T.q1o + 0.16)); pr.manoI = lerpV([0.28, 0.1, 0.2], [0.34, 0.64, 0.36], b); pr.codoI = [1, -0.6, 0]; pr.llave = LL_O; SPK(pr, [T.o10, "o10", 0.6]); }
-    if (pa === "Q3k") { cara(pr, { ojos: { abiertos: 0.86, feliz: 0.3 }, cejas: { alto: 0.35, ang: 0.05, asim: 0.3 }, boca: { sonrisa: 0.35, ancho: 0.98 } }); pr.manoI = [0.34, 0.66, 0.36]; pr.codoI = [1, -0.6, 0]; pr.llave = LL_1; pr.dedoLl = 1; SPK(pr, [T.o14, "o14", 0.6]); if (t > T.o14 + LEN.o14 - 0.1) pr.boca.sonrisa = 0.6; }
+    if (pa === "Q1o") { cara(pr, E_CANSADO); pr.manoD = [-0.2, 0.05, 0.34]; pr.codoD = [-1, -0.4, -0.2]; pr.tab = 1; const b = eio(sg(t, T.q1o - 0.3, T.q1o - 0.02)); pr.manoI = lerpV([0.28, 0.1, 0.2], [0.38, 0.54, 0.34], b); pr.codoI = [1, -0.6, 0]; pr.llave = LL_O; SPK(pr, [T.o10, "o10", 0.6]); }
+    if (pa === "Q3k") { cara(pr, { ojos: { abiertos: 0.86, feliz: 0.3 }, cejas: { alto: 0.35, ang: 0.05, asim: 0.3 }, boca: { sonrisa: 0.35, ancho: 0.98 } }); pr.manoI = [0.38, 0.58, 0.34]; pr.codoI = [1, -0.6, 0]; pr.llave = LL_1M; pr.dedoLl = 1; SPK(pr, [T.o14, "o14", 0.6]); if (t > T.o14 + LEN.o14 - 0.1) pr.boca.sonrisa = 0.6; }
     return pr;
   }
-  if (pa === "Q1") { const pr = enMadre(t, false, { ojos: { abiertos: 0.95, feliz: 0 }, cejas: { alto: 0.35, ang: 0.25 }, boca: { sonrisa: 0.0, ancho: 0.9 } }); pr.manoD = [-0.1, 0.24, 0.34]; pr.codoD = [-1, -0.5, 0]; pr.tab = 1; const v = eio(sg(t, T.w6b + 0.75, T.w6b + 0.95)); cabezaA(pr, V3(0.35, 0.95, 3.6), 0.6, v, 1.4); return pr; }
-  if (pa === "Q2") { const pr = enMadre(t, false, E_CONTENTO); const v = eio(sg(t, T.o12 - 0.15, T.o12 + 0.08)); pr.manoD = lerpV([-0.1, 0.22, 0.32], [-0.06, 0.32, 0.42], v); pr.codoD = [-1, -0.5, 0]; pr.tab = 1 + v; return SPKr(pr, [T.o12, "o12", 0.65]); }
+  if (pa === "Q1") { const pr = enMadre(t, false, { ojos: { abiertos: 0.95, feliz: 0 }, cejas: { alto: 0.35, ang: 0.25 }, boca: { sonrisa: 0.0, ancho: 0.9 } }); pr.manoD = [-0.3, 0.07, 0.36]; pr.codoD = [-1, -0.4, -0.2]; pr.tab = 1; const v = eio(sg(t, T.w6b + 0.75, T.w6b + 0.95)); cabezaA(pr, V3(0.35, 0.95, 3.6), 0.6, v, 1.4); return pr; }
+  if (pa === "Q2") { const pr = enMadre(t, false, E_CONTENTO); const v = eio(sg(t, T.o12 - 0.15, T.o12 + 0.08)); pr.manoD = lerpV([-0.3, 0.07, 0.36], [-0.24, 0.13, 0.42], v); pr.codoD = [-1, -0.4, -0.2]; pr.tab = 1 + v; return SPKr(pr, [T.o12, "o12", 0.65]); }
   if (pa === "Q3") { const pr = enMadre(t, false, E_CONTENTO); pr.manoD = [-0.27, 0.06, 0.06]; pr.codoD = [-1, -0.1, -0.35]; return SPKr(pr, [T.o2c, "o2c", 0.65]); }
   if (pa === "Q5") {   // ahora el que pregunta es él, parado donde estaba Walter
     const pr = enMadre(t, true, E_CANSADO); pr.manoI = [0.2, 0.3, 0.36]; pr.codoI = [1, -0.6, 0]; const f = r(T.m16 + LEN.m16), v = eio(sg(t, f - 0.05, f + 0.18)); cabezaA(pr, V3(0.1, 1.2, -6), 0.95, v); return SPKr(pr, [T.o15, "o15", 0.75]);
@@ -148,7 +149,7 @@ function poseOscar(t, pa) {
 const r = (n) => Math.round(n * 100) / 100;
 function poseMaxi(t, pa) {
   if (pa === "P2") {   // la lata contra el pecho, una llave en alto: la mira de los dos lados
-    const pr = parado(MAX_M, t, CAM_MM, AC(CAM_MM), 0, V3(0.5, 1.4, 4.6), E_ESCUCHA, 1.35, 0.35); pr.manoD = [-0.16, 0.16, 0.31]; pr.codoD = [-1, -0.3, 0]; pr.manoI = [0.35, 0.64, 0.36]; pr.codoI = [1, -0.6, 0]; pr.lata = 1; pr.llave = LL_M;
+    const pr = parado(MAX_M, t, CAM_MM, AC(CAM_MM), 0, V3(0.5, 1.4, 4.6), E_ESCUCHA, 1.35, 0.35); pr.manoD = [-0.26, 0.16, 0.36]; pr.codoD = [-1, -0.3, 0]; pr.manoI = [0.4, 0.54, 0.34]; pr.codoI = [1, -0.6, 0]; pr.lata = 1; pr.llave = LL_M;
     const v = eio(sg(t, T.m3 + 0.42, T.m3 + 0.62)), L = V3(MAX_M.x + 0.4, 1.3, MAX_M.z + 0.6); cabezaA(pr, L, 0.5, 1 - v); return SPKr(pr, [T.m3, "m3", 0.8]);
   }
   if (pa === "Q5") { const pr = enMadre(t, false, E_CONTENTO); pr.manoI = [0.15, 0.34, 0.14]; pr.codoI = [1, -0.6, 0]; pr.mochila = 1; const f = r(T.m16 + LEN.m16), v = eio(sg(t, f + 0.05, f + 0.28)); cabezaA(pr, V3(0, 1.2, -6), 0.95, v); return SPKr(pr, [T.m16, "m16", 0.75]); }

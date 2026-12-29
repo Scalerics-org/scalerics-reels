@@ -19,19 +19,21 @@ v() {
 # Elegidas por partes/rec/medidas.tsv (29-12; STT una sola vez, sin oído humano), la curva de tono (partes/f0.py) y la onda
 # 02 se parte por el silencio: o2c = solo "Pronto." (Q3: el mismo audio)
 ffmpeg -loglevel error -y -i partes/rec/02-oscar-b.wav -af "atrim=0:0.68,afade=t=out:st=0.62:d=0.06" -ar 48000 -ac 1 partes/rec/02-oscar-bs.wav
-v 01-walter-b   w1  1.0                       # "¿Ya está el mío?" (P1 y Q3: el mismo audio)
+# (r1) la "Ya" entraba muy baja: +7 dB hasta el hueco de 0,15 s
+ffmpeg -loglevel error -y -i partes/rec/01-walter-b.wav -af "volume='if(lt(t,0.145),2.24,1)':eval=frame" -ar 48000 -ac 1 partes/rec/01-walter-bs.wav
+v 01-walter-bs  w1  1.0                       # "¿Ya está el mío?" (P1 y Q3: el mismo audio)
 v 02-oscar-b    o2  1.0   0.62:1.17:0.30      # "Pronto. Es el del fondo." (P1 y P5: el mismo audio)
 v 02-oscar-bs   o2c 1.0                       # "Pronto." (Q3)
 v 03-maxi-b     m3  1.04                      # "Jefe, ¿cuál es la del gris?"
 v 04-oscar-b    o4  1.0                       # "La que abra."
 v 05-walter-a   w5  1.0   0.60:1.08:0.26      # "Van tres. Ninguno es mío."
-v 06-walter-b   w6  1.0                       # "¿Y este de quién es?" (P4 y Q1: el mismo audio)
+v 06-walter-c   w6  1.0                       # "¿Y este de quién es?" (P4 y Q1: el mismo audio)
 v 07-oscar-b    o7  1.0                       # "Mío."
 v 08-graciela-b g8  1.04  0.64:0.90:0.14      # "Óscar, ¿ya está el mío?"
 v 09-narrador-a narrador 1.08 1.62:1.88:0.10  # el cartel
 v 10-oscar-b    o10 1.0                       # "Ya lo corro."
 v 11-walter-a   w11 1.0                       # "¿Dónde lo dejo?"
-v 12-oscar-a    o12 1.0                       # "Donde dice."
+v 12-oscar-b    o12 1.0                       # "Donde dice."
 v 13-walter-b   w13 1.0                       # "¿Cuál muevo?"
 v 14-oscar-a    o14 1.0                       # "El tuyo."
 v 15-oscar-b    o15 1.0                       # "¿Ya está el mío?"

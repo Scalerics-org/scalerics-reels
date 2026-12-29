@@ -50,8 +50,9 @@ function patio(t, pa) {
   if (pa === "P4b") { P.w = sale("w", ZL[4], t, T.p4b - 0.25, 60); [["g", 3], ["o", 2], ["d", 1], ["s", 0]].forEach(([k, i], j) => { P[k] = entra(Z4[i], t, T.p4b + 0.42 + j * 0.42, 0.62); }); return P; }
   if (pa === "P5") { P.s = enLugar("s", Z4[0]); P.d = enLugar("d", Z4[1]); P.o = enLugar("o", Z4[2]); P.g = enLugar("g", Z4[3]); return P; }
   if (["Q1", "Q1o"].includes(pa)) { P.o = enLugar("o", ZL[0]); return P; }
-  if (pa === "Q1a") { const e = eio(sg(t, T.q1a - 0.12, T.q2 - 0.08)), z = lerp(ZL[0], ZL[4], e); P.o = { x: 0, z, giro: 0, s: z - ZL[0] }; return P; }
-  if (pa === "Q2" || pa === "Q5" || pa === "Q5m" || pa === "Q5a" || pa === "C") { P.o = enLugar("o", ZL[4], false); return P; }
+  if (pa === "Q1a") { const e = eio(sg(t, T.q1a - 0.16, T.q1a + 0.72)), z = lerp(ZL[0], ZL[4], e); P.o = { x: 0, z, giro: 0, s: z - ZL[0] }; [["d", 3], ["s", 2], ["g", 1]].forEach(([k, i], j) => { P[k] = entra(ZL[i], t, T.q1a + 0.5 + j * 0.2, 0.52); }); return P; }   // (r1) detrás del azul entran los otros tres: queda libre solo el 1
+  if (pa === "Q2") { ["o", "d", "s", "g"].forEach((k, j) => (P[k] = enLugar(k, ZL[4 - j], false))); return P; }
+  if (pa === "Q5" || pa === "Q5m" || pa === "Q5a" || pa === "C") { P.o = enLugar("o", ZL[4], false); return P; }
   if (["Q2a", "Q3", "Q3m", "Q3k", "Q3w", "Q4"].includes(pa)) {
     ["w", "g", "s", "d", "o"].forEach((k, i) => (P[k] = enLugar(k, ZL[i], false)));
     if (pa === "Q4") { TORC_0(() => { P.w = sale("w", ZL[0], t, T.s1, 30); P.g = sale("g", ZL[1], t, T.s2, 30); P.s = sale("s", ZL[2], t, T.s3, 34); }); }
@@ -60,15 +61,16 @@ function patio(t, pa) {
 }
 function TORC_0(f) { const c = {}; for (const k in TORC) { c[k] = TORC[k]; TORC[k] = [0, 0]; } f(); for (const k in c) TORC[k] = c[k]; }   // sin torcer
 // ---- las llaves: cabeza navy, hoja de acero. chapa = el número del gancho (parte 2); sin chapa, todas iguales (parte 1) ----
-const chapaT = (n) => lienzo(200, 260, (x, w, h) => { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w / 2, 36, 16, 0, 7); x.fill(); x.font = F(900, 190); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(n), w / 2, 158); });
-function crearLlaveN(n = null, e = 1) {   // cuelga de su aro (origen); la hoja hacia -y
+const chapaT = (n) => lienzo(200, 260, (x, w, h) => { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.font = F(900, 236); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(n), w / 2, h / 2 + 14); });
+function crearLlaveN(n = null, e = 1, color = null, lado = 1) {   // lado: hacia dónde cuelga la chapita o el llavero   // cuelga de su aro (origen); la hoja hacia -y
   const g = new THREE.Group(), ho = mat(0xc9d0d8, 0.3, { metalness: 0.45, emissive: 0x8a949f, emissiveIntensity: 0.3 });
-  g.add(mesh(new THREE.TorusGeometry(0.024, 0.0045, 8, 22), M.acero, 0, 0, 0)); g.add(caja(0.056, 0.07, 0.02, M.navy, -0.012, -0.056, 0, 0.012)); g.add(caja(0.03, 0.012, 0.022, M.edge, -0.012, -0.05, 0, 0.004));
+  g.add(mesh(new THREE.TorusGeometry(0.024, 0.0045, 8, 22), M.acero, 0, 0, 0)); g.add(caja(0.056, 0.07, 0.02, color ? mat(color, 0.42) : M.navy, -0.012, -0.056, 0, 0.012)); g.add(caja(0.03, 0.012, 0.022, M.edge, -0.012, -0.05, 0, 0.004));
   g.add(caja(0.018, 0.092, 0.008, ho, -0.012, -0.132, 0, 0.002)); for (let i = 0; i < 3; i++) g.add(caja(0.012, 0.011, 0.007, ho, 0.001, -0.125 - i * 0.02, 0, 0.001));
-  if (n) { const c = new THREE.Group(); c.position.set(0.045, -0.02, 0.014); c.rotation.z = 0.12; const p = mesh(rbox(0.074, 0.098, 0.01, 0.008), M.g, 0, -0.05, 0); c.add(p); for (const s of [1, -1]) { const q = plano(0.068, 0.09, chapaT(n), 0, -0.05, s * 0.0056, true); if (s < 0) q.rotation.y = Math.PI; c.add(q); } g.add(c); }
+  if (n) { const c = new THREE.Group(); c.position.set(lado > 0 ? 0.045 : -0.072, -0.02, 0.014); c.rotation.z = 0.12 * lado; const p = mesh(rbox(0.074, 0.098, 0.01, 0.008), M.g, 0, -0.05, 0); c.add(p); for (const s of [1, -1]) { const q = plano(0.068, 0.09, chapaT(n), 0, -0.05, s * 0.0056, true); if (s < 0) q.rotation.y = Math.PI; c.add(q); } g.add(c); }
+  if (color) { const c = new THREE.Group(); c.position.set(lado > 0 ? 0.05 : -0.074, -0.018, 0.012); c.rotation.z = 0.16 * lado; c.add(caja(0.056, 0.1, 0.014, mat(color, 0.42), 0, -0.054, 0, 0.012)); c.add(caja(0.034, 0.016, 0.017, M.cr, 0, -0.04, 0, 0.004)); g.add(c); }   // (r1) el llavero del color del auto
   g.scale.setScalar(e); return sombras(g);
 }
-const LL_1 = crearLlaveN(1, 1.75), LL_W = crearLlaveN(null, 1.75), LL_O = crearLlaveN(null, 1.9), LL_M = crearLlaveN(null, 1.75); scene.add(LL_1, LL_W, LL_O, LL_M);
+const LL_1 = crearLlaveN(1, 1.75), LL_W = crearLlaveN(null, 1.75), LL_O = crearLlaveN(null, 2.1, COL_AUTO.o, -1), LL_1M = crearLlaveN(1, 1.9, null, -1), LL_M = crearLlaveN(null, 1.75); scene.add(LL_1M, LL_1, LL_W, LL_O, LL_M);
 // ---- la lata de galletitas llena de llaves (de taller-garantia), origen en la base ----
 const LATA = new THREE.Group(); scene.add(LATA);
 {
@@ -161,4 +163,36 @@ function crearManoPulgar(piel, izq = false) {
   const g = new THREE.Group(), m = mat(piel, 0.55), som = mat(new THREE.Color(piel).multiplyScalar(0.8).getHex(), 0.6);
   g.add(mesh(rbox(0.12, 0.115, 0.1, 0.04, 4), m, 0, 0, 0)); for (let i = 0; i < 4; i++) g.add(mesh(new THREE.CapsuleGeometry(0.0165, 0.035, 5, 12).rotateZ(Math.PI / 2), i % 2 ? som : m, 0.045, -0.04 + i * 0.027, -0.03));
   const p = mesh(new THREE.CapsuleGeometry(0.022, 0.07, 6, 14), m, -0.01, 0.1, 0.0); p.rotation.z = 0.1; g.add(p); if (izq) g.scale.x = -1; return sombras(g);
+}
+
+// ---- (r1) la mano que PINZA la argolla: índice por detrás, pulgar por delante. Origen en la pinza; la muñeca en PINZA_M; +x hacia los dedos, +z a cámara ----
+const PINZA_M = V3(-0.178, -0.052, 0);
+function crearManoPinza(piel) {
+  const g = new THREE.Group(), m = mat(piel, 0.55), som = mat(new THREE.Color(piel).multiplyScalar(0.84).getHex(), 0.6), un = mat(new THREE.Color(piel).lerp(new THREE.Color(0xffffff), 0.45).getHex(), 0.4);
+  const cap = (r, a, c, mt = m) => { const d = c.clone().sub(a), o = mesh(new THREE.CapsuleGeometry(r, d.length(), 6, 14), mt); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); g.add(o); return o; };
+  { const p = mesh(rbox(0.105, 0.112, 0.062, 0.028, 4), m, -0.122, -0.018, -0.004); p.rotation.z = 0.2; g.add(p); }
+  cap(0.018, V3(-0.08, 0.026, -0.016), V3(-0.038, 0.032, -0.019)); cap(0.0165, V3(-0.038, 0.032, -0.019), V3(0.0, 0.004, -0.014));   // el índice
+  for (let i = 0; i < 3; i++) { const y = -0.006 - i * 0.031, l = 0.042 - i * 0.007; cap(0.0165, V3(-0.09, y, -0.012), V3(-0.09 + l, y - 0.004, -0.014), i % 2 ? m : som); }   // los otros tres, doblados
+  cap(0.0205, V3(-0.112, -0.03, 0.026), V3(-0.05, -0.004, 0.03)); cap(0.0185, V3(-0.05, -0.004, 0.03), V3(-0.002, 0.004, 0.019)); { const u = mesh(new THREE.SphereGeometry(1, 12, 8), un, 0.0, 0.005, 0.0355); u.scale.set(0.0125, 0.0105, 0.004); g.add(u); }   // el pulgar, adelante
+  cap(0.044, V3(-0.15, -0.036, -0.002), PINZA_M.clone()); return sombras(g);
+}
+const PINZAS = { o: crearManoPinza(ELENCO.oscar.piel), m: crearManoPinza(ELENCO.maxi.piel), w: crearManoPinza(ELENCO.walter.piel) }; for (const k in PINZAS) scene.add(PINZAS[k]);
+// ---- (r1) la mano de Óscar en la tablet: dedos por detrás, el pulgar entero sobre el marco de abajo. Cuelga de TABM; muñeca en TAB_M ----
+const TAB_M = V3(-0.02, -0.31, -0.02);
+{
+  const m = mat(ELENCO.oscar.piel, 0.55), cap = (r, a, c) => { const d = c.clone().sub(a), o = mesh(new THREE.CapsuleGeometry(r, d.length(), 6, 14), m); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); TABM.add(o); };
+  { const p = mesh(rbox(0.13, 0.1, 0.062, 0.028, 4), m, -0.02, -0.245, -0.022); TABM.add(p); } cap(0.048, V3(-0.02, -0.27, -0.022), TAB_M);
+  for (let i = 0; i < 4; i++) cap(0.018, V3(-0.07 + i * 0.034, -0.22, -0.032), V3(-0.075 + i * 0.036, -0.12, -0.03));
+  cap(0.022, V3(0.035, -0.235, 0.008), V3(0.03, -0.196, 0.03)); { const u = mesh(new THREE.SphereGeometry(1, 12, 8), mat(new THREE.Color(ELENCO.oscar.piel).lerp(new THREE.Color(0xffffff), 0.45).getHex(), 0.4), 0.03, -0.19, 0.05); u.scale.set(0.013, 0.016, 0.004); TABM.add(u); }
+  sombras(TABM);
+}
+// ---- (r1) la mano de Maxi que abraza la lata por afuera: la palma al costado y cuatro dedos que siguen la curva. Cuelga de LATA; muñeca en LATA_M ----
+const LATA_M = V3(-0.262, 0.05, -0.03);
+{
+  const m = mat(ELENCO.maxi.piel, 0.55), som = mat(new THREE.Color(ELENCO.maxi.piel).multiplyScalar(0.86).getHex(), 0.6), R = 0.15 + 0.018;
+  const p = mesh(rbox(0.06, 0.125, 0.12, 0.028, 4), m, -(R + 0.026), 0.06, -0.015); LATA.add(p);
+  { const d = V3(-(R + 0.03), 0.055, -0.02), o = mesh(new THREE.CapsuleGeometry(0.046, 0.05, 6, 14), m); o.position.copy(d.lerp(LATA_M, 0.55)); o.rotation.z = Math.PI / 2; LATA.add(o); }
+  for (let i = 0; i < 4; i++) { const a = 1.0 - Math.abs(i - 1.4) * 0.09, pts = []; for (let j = 0; j <= 8; j++) { const w = Math.PI + 0.12 - (a * j) / 8; pts.push(V3(Math.cos(w) * R, 0.108 - i * 0.03, Math.sin(w) * R)); } const c = new THREE.CatmullRomCurve3(pts); LATA.add(mesh(new THREE.TubeGeometry(c, 16, 0.0165, 10), i % 2 ? som : m)); const e = pts[8]; LATA.add(mesh(new THREE.SphereGeometry(0.0165, 12, 10), i % 2 ? som : m, e.x, e.y, e.z)); }
+  { const o = mesh(new THREE.CapsuleGeometry(0.02, 0.06, 6, 14), m, -(R - 0.005), 0.135, -0.03); o.rotation.set(0, 0, -1.15); LATA.add(o); }   // el pulgar, sobre el borde
+  sombras(LATA);
 }

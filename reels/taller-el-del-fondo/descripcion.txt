@@ -2,7 +2,7 @@ Comentá FONDO y te mando cómo funciona para tu taller.
 
 "¿Ya está el mío?" "Pronto. Es el del fondo." Y ahí arranca: cuatro autos para afuera, una lata de llaves sin nombre y el que tapa la salida… es el tuyo.
 Hacemos un sistema a la medida del patio de tu taller: cada auto con su lugar, su llave y su hora de retiro. Te dice dónde dejar cada uno según quién se va primero y te avisa si alguno queda tapando a otro que sale antes. Si cambia la hora de uno, te propone el orden de nuevo, antes de que llegue el cliente.
-Los lugares los dibujamos como es tu patio: un pasillo, dos filas o la vereda de enfrente.
+Sirve para los autos que esperan turno y los que ya están prontos. Los lugares los dibujamos como es tu patio: un pasillo, dos filas o el garaje de al lado.
 
 ¿Cuántos autos moviste hoy para sacar uno? Te leemos.
 

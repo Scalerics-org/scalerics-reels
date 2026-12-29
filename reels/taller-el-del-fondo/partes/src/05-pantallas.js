@@ -28,7 +28,7 @@ function dibujarTapa(u) {
   if (u > 0) { const e = 0.8 + 0.2 * bk(u); x.save(); x.globalAlpha = cl(u * 3); x.translate(540, 1352); x.scale(e, e); x.fillStyle = "#b5564b"; rr(x, -434, -310, 868, 620, 56); txt(x, "Va a tapar", 0, -170, 900, 140, "#ffffff", "center"); x.restore(); x.save(); x.globalAlpha = cl(u * 3); x.translate(540, 1352); x.scale(e, e); txt(x, "a 4", 0, 90, 900, 370, "#ffffff", "center"); x.restore(); }
   celT.needsUpdate = true;
 }
-// Q2t · "Patio de hoy": los autos entran desde la salida, del 5 al 1; después se agranda el 1
+// Q2t · "Patio de hoy": los cuatro que ya están y el blanco, que entra al 1; después se agranda
 function dibujarPatio(d, u) {
   if (yaDib(celT, `p|${Math.round(d * 60)}|${Math.round(u * 14)}`)) return; const { x } = celT.userData; baseTab(x, "Patio de hoy");
   const Yf = 382, AL = 212, cx = 372, W2 = 232;
@@ -39,7 +39,7 @@ function dibujarPatio(d, u) {
     const y = Yf + AL * i, m = y + AL / 2; if (i) { x.fillStyle = "#efeee5"; x.fillRect(cx - W2 / 2, y - 4, W2, 8); }
     x.fillStyle = "#16243d"; x.beginPath(); x.arc(162, m, 58, 0, 7); x.fill(); txt(x, String(5 - i), 162, m + 6, 900, 84, "#5ce611", "center");
   });
-  FILAS.forEach(([n, h, k], i) => { const y = Yf + AL * i, m = y + AL / 2, e = sg(d, -0.14 + i * 0.22, -0.14 + i * 0.22 + 0.26), q = 1 - Math.pow(1 - e, 2.2); if (e > 0) { x.save(); x.beginPath(); x.rect(cx - W2 / 2, Yf - 6, W2, AL * 5 + 40); x.clip(); autoArriba(x, cx, lerp(1700, m, q), 138, 196, HEX(COL_AUTO[k]), k === "d"); x.restore(); } if (e > 0.6) { const a = cl((e - 0.6) / 0.3); x.globalAlpha = a; txt(x, n, 536, m - 46, 800, 64, "#4a586e"); txt(x, h, 532, m + 34, 900, 100); x.globalAlpha = 1; } });
+  FILAS.forEach(([n, h, k], i) => { const y = Yf + AL * i, m = y + AL / 2, e = i < 4 ? 1 : sg(d, 0.12, 0.52), q = 1 - Math.pow(1 - e, 2.2); if (e > 0) { x.save(); x.beginPath(); x.rect(cx - W2 / 2, Yf - 6, W2, AL * 5 + 40); x.clip(); autoArriba(x, cx, lerp(1700, m, q), 138, 196, HEX(COL_AUTO[k]), k === "d"); x.restore(); } if (e > 0.6) { const a = cl((e - 0.6) / 0.3); x.globalAlpha = a; txt(x, n, 536, m - 46, 800, 64, "#4a586e"); txt(x, h, 532, m + 34, 900, 100); x.globalAlpha = 1; } });
   x.restore();
   if (u > 0) { const e = 0.72 + 0.28 * bk(u); x.save(); x.globalAlpha = cl(u * 7); x.translate(540, 1468); x.scale(e, e); x.fillStyle = "rgba(5,10,20,0.4)"; rr(x, -446, -218, 920, 460, 52); x.fillStyle = "#5ce611"; rr(x, -462, -234, 924, 460, 52); x.strokeStyle = "#0b1220"; x.lineWidth = 12; x.beginPath(); x.roundRect(-462, -234, 924, 460, 52); x.stroke();
     autoArriba(x, -340, -4, 170, 350, HEX(COL_AUTO.w)); txt(x, "WALTER", -222, -146, 900, 96); txt(x, "11:00", -230, -16, 900, 180); x.fillStyle = "#0b1220"; rr(x, -224, 96, 660, 104, 28); txt(x, "Lugar 1 · Llave 1", 106, 150, 900, 70, "#5ce611", "center"); x.restore(); }

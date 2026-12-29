@@ -71,3 +71,20 @@ Render de revisión (15 fps): 781 cuadros, 52,07 s, -13,98 LUFS, pico -2,95 dBTP
 - La boca de Graciela queda medio tapada por el lente. · En Q5 y C la camisa navy de Óscar se ve casi negra.
 - "20:00 / Va a tapar a 4" dura 1,4 s. · En Q5a Óscar mide unos 200 px.
 - La mano de Q2g cuelga la llave sin soltarla a la vista: baja y sale por la izquierda.
+
+# Corrección r1 (29-12; las tres revisiones + decisiones del coordinador). Manda sobre lo de arriba
+**52,93 s** · parte 1 0-21,42 · cartel 21,42-24,04 · parte 2 24,04-50,2 · cierre 2,73 · **parte 2 + cierre 28,9 s = 55 %**. Todos los beats, en `T` (assets/tiempos3d.js).
+P2 3,82 · P2o 5,62 · P3 6,75 · P3b 8,20 · P4 10,19 · P4o 11,62 ("Mío." 12,52) · P4b 13,30 (plata 13,42 y 14,37) · P5 16,25 (o2 19,02, grúa 20,02) · Q1 24,04 · Q1t 25,65 · Q1o 27,50 · Q1a 28,58 · Q2 30,08 · Q2t 32,08 (el 1 desde 32,83) · Q2g 34,13 · Q2a 34,93 · Q3 35,83 · Q3m 37,45 · Q3k 38,77 · Q3w 39,93 · Q4 40,73 · Q5 43,58 · Q5m 47,07 · Q5a 49,0 · C 50,2.
+- **"Es el del fondo."** es un texto fijo abajo (84 px) desde que se dice hasta el corte: 1,92 s en P1 y 1,48 s en P5. La grúa termina en `CAM_AG`, con la fila más arriba. El chip de la hora (0,95 a 3,82) sigue durante la grúa; el de 11:45 también.
+- **Patio de las 8:30:** detrás del azul entran celeste, gris y beige; en Q2 queda libre solo el 1. En la tablet, los cuatro ya están y entra el blanco.
+- **Horas pegadas a su auto** (`AWc` de cada uno); en Q4 se van con él. **P4b y Q4** usan `CAM_AI`: el pasillo a la izquierda, las cifras sobre el techo de la derecha, de a una. Se ve entrar al gris.
+- **"Mío.":** plano propio (`CAM_MIO`): Óscar a la derecha, el azul entero atrás con Walter apoyado; llave y llavero azules.
+- **Agarres** (04-mundo, al final): `crearManoPinza` (argolla entre índice y pulgar), la mano de la tablet (dedos atrás, pulgar sobre el marco) y la de la lata (por afuera). Cada una se engancha en la muñeca del brazo (`PINZA_M`, `TAB_M`, `LATA_M`).
+- **Chapita** sin agujero, número más grande. Se ven enteras la 1 y la 2.
+- **Voces:** o12 = 12-b. Tomas nuevas c, d, e de 01, 06 y 13 (9, una medición cada una; STT total 77 s): **w6 = 06-c** (el STT oye la frase exacta). De 01 y 13 ninguna salió mejor ("chat", "sex Time y on", "mío" / "muevo", "huevo", "hoy murió"): siguen 01-b, con la "Ya" 7 dB más arriba, y 13-b.
+- **Sonido:** clics de llave y faros a tiempo, dos pitidos de marcha atrás, sonido propio para el beige y para los tres que entran, golpe en cada cifra.
+- **Bajas hechas:** cartel verde con más margen, haz de faros difuso, luz de la tarde más clara, ruedo de la campera de Walter escondido, cartel del taller oculto desde arriba, push-in en la pausa de Q5, descripción.
+- **No hecho:** lente de Graciela sobre la boca · Óscar chico en Q5a · el celeste vuelve a entrar solo en P4b · "Mecánica Óscar" no se lee entero en P3b · velo de la portada (herramientas/portada.html, común a todos) · línea final 1,7 s.
+- **Medidas:** voz-resto mínimo 6,2 LU (5,3 con máximos del tramo, en el arranque de "Van tres."; mediana 25,0); sin voz, máximo -31,2. check: 0 errores.
+- **Render final (30 fps):** 1589 cuadros, 52,97 s, -13,98 LUFS, pico -2,64 dBTP, lineal. Posterior al último cambio. Mirado en el mp4: 4 cuadros seguidos en cada corte y cambio (`python3 cortes-mp4.py`) y 2 por segundo todo el reel; antes, una pasada cada 0,5 s y un cuadro a cada lado de cada corte.
+- **Queda:** en Q4 la hora de los autos que ya salieron deja de verse con ellos. En 12,0-13,3 Óscar tapa media patente. En Q2g la mano se va por la izquierda sin soltar a la vista.
