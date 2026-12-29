@@ -1,115 +1,102 @@
 // =====================================================================================================
-// LO NUEVO DE taller-hoy-paso
+// LOS CINCO AUTOS. Orden en la parte 1, de la salida al fondo: gris (Sergio), beige (Graciela), celeste que no arranca
+// (Daniel), azul (Óscar), blanco (Walter). En la parte 2, por hora: blanco 11:00, beige 12:30, gris 17:00, celeste 18:30, azul 20:00
 // =====================================================================================================
 const ROJO = "#e07c70", VERDE = "#5ce611";
-const S_AUTO = 1.22;
-// ---- los autos: el hatchback de Walter (el que se vuelve mueble) y el de Graciela ----
-const autoW = crearAuto(0xf3f2ec, "SBC 4127", { hatch: true, limpia: true }); autoW.scale.setScalar(S_AUTO); scene.add(autoW);
-const autoG = crearAuto(0xcbb78c, "SAF 2290", {}); autoG.scale.setScalar(S_AUTO); scene.add(autoG);
-for (const a of [autoW, autoG]) for (const x of [-0.4, 0.4]) { const q = caja(0.05, 0.02, 0.92, a === autoW ? mat(0xd5d3c8, 0.5) : mat(0x9c8d70, 0.5), x, 0.037, 0.5, 0.009); q.rotation.y = -x * 0.12; a.userData.capot.add(q); }   // los pliegues del capó
-for (const a of [autoW, autoG]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.5), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: lienzo(128, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.filter = "blur(12px)"; x.fillStyle = "rgba(20,24,34,0.8)"; x.fillRect(24, 26, w - 48, h - 52); }) })); s.rotation.x = -Math.PI / 2; s.position.y = 0.012; s.renderOrder = 2; a.add(s); a.userData.sombra = s; }
-autoW.children.filter((o) => o.isMesh && Math.abs(o.position.y - 0.92) < 0.001 && o.position.z < -1).forEach((o) => (o.visible = false));   // (r3) el labio del portón de atrás flotaba al pasar de costado
-// EL LUGAR: el auto en el piso del taller, de costado al portón, la trompa hacia la izquierda de la pantalla. AW(a, y, b): marco del
-// auto en metros (a hacia el lado del conductor, que da a la cámara; b hacia la trompa)
-const CARW = { x: 2.98, z: -2.2, giro: -1.3 };
+const S_AUTO = 1.22, Y_CAPO = 0.815 * S_AUTO;   // la chapa del capó
+const COL_AUTO = { s: 0x6f7a87, g: 0xc99a4e, d: 0x86b4e6, o: 0x23479a, w: 0xf6f5f0 };
+const FARO_O = new THREE.MeshStandardMaterial({ color: 0xfffbea, emissive: 0xfff0b8, emissiveIntensity: 0.4, roughness: 0.2 });
+const AUTOS = {
+  s: crearAuto(COL_AUTO.s, "SAF 7713", { limpia: true }), g: crearAuto(COL_AUTO.g, "SAF 2290", { limpia: true }), d: crearAuto(COL_AUTO.d, "SDA 6182", { util: true, limpia: true }),
+  o: crearAuto(COL_AUTO.o, "SBR 4470", { limpia: true, faro: FARO_O }), w: crearAuto(COL_AUTO.w, "SBC 4127", { hatch: true, limpia: true }),
+};
+const sombraT = lienzo(128, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.filter = "blur(12px)"; x.fillStyle = "rgba(20,24,34,0.8)"; x.fillRect(24, 26, w - 48, h - 52); });
+for (const k in AUTOS) {
+  const a = AUTOS[k]; a.scale.setScalar(S_AUTO); scene.add(a);
+  for (const x of [-0.4, 0.4]) { const q = caja(0.05, 0.02, 0.92, mat(new THREE.Color(COL_AUTO[k]).multiplyScalar(0.72).getHex(), 0.5), x, 0.037, 0.5, 0.009); q.rotation.y = -x * 0.12; a.userData.capot.add(q); }   // los pliegues del capó
+  if (k === "w") a.children.filter((o) => o.isMesh && Math.abs(o.position.y - 0.92) < 0.001 && o.position.z < -1).forEach((o) => (o.visible = false));
+  a.updateMatrixWorld(true); fusionar(a, a.userData.ruedas);
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.7), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: sombraT })); s.rotation.x = -Math.PI / 2; s.position.y = 0.014; s.renderOrder = 2; a.add(s);
+}
+// el cartelito del utilitario (del lado que se ve en P3b)
+const PAPEL = plano(0.8, 0.5, lienzo(784, 480, (x, w, h) => { x.fillStyle = "#fbfaf4"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 190); x.fillText("NO", w / 2, 140); ajustar(x, "ARRANCA", 900, 170, w - 70); x.fillText("ARRANCA", w / 2, 335); }), -0.752, 1.05, -1.06);
+PAPEL.rotation.set(0, -Math.PI / 2, 0.05, "YXZ"); AUTOS.d.add(PAPEL); for (const [dy, dz] of [[0.23, 0.36], [0.23, -0.36]]) { const c = caja(0.012, 0.09, 0.2, M.cr3, -0.756, 1.05 + dy, -1.06 + dz, 0.003); c.rotation.x = dz > 0 ? 0.6 : -0.6; AUTOS.d.add(c); }
+// ---- el recorrido: derecho por el eje del pasillo hasta la vereda y ahí dobla a la calle (hacia la derecha) ----
+const Z_DOBLA = 3.4, R_DOBLA = 3.6, ARCO = (R_DOBLA * Math.PI) / 2;
+function recorrido(z0, s) {   // s: metros andados desde z0 hacia la salida
+  const recto = Z_DOBLA - z0; if (s <= recto) return { x: 0, z: z0 + s, giro: 0, s };
+  const a = Math.min(Math.PI / 2, (s - recto) / R_DOBLA), r = Math.max(0, s - recto - ARCO); return { x: R_DOBLA * (1 - Math.cos(a)) + r, z: Z_DOBLA + R_DOBLA * Math.sin(a), giro: a, s };
+}
+const FUERA = (z0) => Z_DOBLA - z0 + ARCO + 8;
+function ponerAuto(k, c) {
+  const a = AUTOS[k]; if (!c) { a.visible = false; return; } a.visible = true; a.position.set(c.x, c.y ?? 0, c.z); a.rotation.set(0, c.giro, 0); for (const r of a.userData.ruedas) r.rotation.x = (c.s ?? 0) / (0.3 * S_AUTO); a.updateMatrixWorld(true);
+}
+// marco del auto en metros: a hacia +x del auto, y, b hacia la trompa
 const AWc = (c, a, y, b) => V3(c.x + a * Math.cos(c.giro) + b * Math.sin(c.giro), y, c.z - a * Math.sin(c.giro) + b * Math.cos(c.giro));
-const AW = (a, y, b) => AWc(CARW, a, y, b);
-// el lugar, pintado en el piso (se ve cuando queda vacío, Q4)
-const LUGAR = new THREE.Group(); LUGAR.position.set(CARW.x, 0.008, CARW.z); LUGAR.rotation.y = CARW.giro; scene.add(LUGAR);
-{ const f = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: C.g })); m.rotation.x = -Math.PI / 2; m.position.set(x, 0, z); LUGAR.add(m); }; f(0.1, 4.2, -1.1, 0); f(0.1, 4.2, 1.1, 0); f(2.3, 0.1, 0, 2.1); f(2.3, 0.1, 0, -2.1); }
-// el conductor de Q5: sin la butaca ni el vidrio de su ventanilla (abierta)
-const Q5_FUERA = autoW.userData.cab.children.filter((o) => (o.material === ML.interior && o.position.z > 0) || (o.material === ML.vidrio && o.position.x > 0.5 && o.position.z > -0.1));
-const Y_CAPO = 0.815 * S_AUTO;   // la chapa del capó
-// ---- LO QUE SE VA JUNTANDO: MUEBLE cuelga del marco del auto ----
-const MUEBLE = new THREE.Group(); MUEBLE.position.set(CARW.x, 0, CARW.z); MUEBLE.rotation.y = CARW.giro; scene.add(MUEBLE);
-// el repasador a cuadros con el mate
-const REPAS = new THREE.Group(); MUEBLE.add(REPAS);
-{
-  const t = lienzo(256, 256, (x, w) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, w); x.fillStyle = "rgba(63,166,10,0.55)"; for (let i = 0; i < 4; i++) { x.fillRect(i * 64 + 12, 0, 22, w); x.fillRect(0, i * 64 + 12, w, 22); } x.strokeStyle = "#3fa60a"; x.lineWidth = 12; x.strokeRect(6, 6, w - 12, w - 12); });
-  const p = mesh(new RoundedBoxGeometry(0.46, 0.014, 0.36, 2, 0.006), new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 }), 0, 0.007, 0); REPAS.add(p);
-  const m = crearMate(); m.scale.setScalar(1.45); m.position.set(0.02, 0.014, 0.0); REPAS.add(m); REPAS.userData.mate = m; sombras(REPAS);
-}
-const MATE_M = crearMate(); MATE_M.scale.setScalar(1.15); sombras(MATE_M); scene.add(MATE_M);   // el que tiene Óscar en la mano (P5)
-// la campera de Maxi (verde de taller) colgada del espejo
-const CAMP = crearCamperaColgada({ color: 0x3f7a2c, cuello: C.navy2, cierre: C.cr }); CAMP.scale.setScalar(1.05); MUEBLE.add(CAMP); sombras(CAMP);
-// la planta en su cajón de madera: chica en noviembre, enorme en diciembre. Hojas acorazonadas con nervadura (semilla fija)
-function crearPlanta(alto, n, ancho, hoja, sem) {
-  const g = new THREE.Group(), mad = mat(0xb98d5e, 0.85), mad2 = mat(0x9c7442, 0.9), tierra = mat(0x4a3527, 1);
-  for (let i = 0; i < 3; i++) { for (const s of [-1, 1]) { g.add(caja(0.46, 0.085, 0.022, i % 2 ? mad2 : mad, 0, 0.055 + i * 0.1, s * 0.17, 0.006)); g.add(caja(0.022, 0.085, 0.34, i % 2 ? mad : mad2, s * 0.22, 0.055 + i * 0.1, 0, 0.006)); } }
-  g.add(caja(0.42, 0.02, 0.32, tierra, 0, 0.27, 0, 0.005)); g.add(caja(0.42, 0.02, 0.32, mad2, 0, 0.02, 0, 0.005));
-  const v = [mat(0x3fa60a, 0.6), mat(0x2f7d10, 0.65), mat(0x57c61c, 0.6)], tallo = mat(0x4a7a2a, 0.7);
-  for (const m of v) m.side = THREE.DoubleSide;
-  const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.bezierCurveTo(0.5, -0.28, 0.62, 0.35, 0, 1); sh.bezierCurveTo(-0.62, 0.35, -0.5, -0.28, 0, 0);
-  const geo = new THREE.ShapeGeometry(sh, 10); { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i); p.setZ(i, 0.35 * Math.abs(X) - 0.32 * Y * Y); } geo.computeVertexNormals(); }
-  semilla = sem;
-  for (let i = 0; i < n; i++) {
-    const a = i * 2.4 + az() * 0.5, k = 0.35 + 0.65 * ((i + 0.5) / n), h = 0.27 + alto * k, r = ancho * (0.35 + 0.65 * az()) * (1.15 - 0.55 * k), x = Math.cos(a) * r, z = Math.sin(a) * r;
-    const b = new THREE.QuadraticBezierCurve3(V3(Math.cos(a) * 0.05, 0.27, Math.sin(a) * 0.05), V3(x * 0.3, h * 0.95, z * 0.3), V3(x, h, z));
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(b, 10, 0.009 + 0.004 * alto, 6), tallo));
-    const l = new THREE.Mesh(geo, v[i % 3]); l.position.set(x, h, z); l.scale.setScalar(hoja * (0.75 + az() * 0.5)); l.rotation.set(1.05 + az() * 0.5, Math.PI / 2 - a, 0, "YXZ"); g.add(l);
+// en la parte 1 están apenas torcidos; en la 2, derechos
+const TORC = { s: [0.05, 0.018], g: [-0.09, -0.025], d: [0.08, 0.02], o: [-0.06, 0.022], w: [0.04, -0.02] };
+const enLugar = (k, z, torc = true) => ({ x: torc ? TORC[k][0] : 0, z, giro: torc ? TORC[k][1] : 0, s: 0 });
+const sale = (k, z, t, t0, acel = 22) => { const u = Math.max(0, t - t0), s = 0.5 * acel * u * u; if (s > FUERA(z)) return null; const r = recorrido(z, s), f = Math.max(0, 1 - s / 1.5); r.x += TORC[k][0] * f; r.giro += TORC[k][1] * f; return r; };
+const entra = (z, t, t0, dur) => { const e = sg(t, t0, t0 + dur); if (e <= 0) return null; return recorrido(z, FUERA(z) * Math.pow(1 - e, 2)); };   // marcha atrás, frena al llegar
+// los cuatro de P5: vuelven a entrar en cualquier orden, el beige al fondo
+const Z4 = [ZL[0], ZL[0] - 5.7, ZL[0] - 11.5, ZL[4]];
+// PATIO(t, plano): dónde está cada auto. De acá salen P1, P3, P4b, P5, Q1, Q2, Q4 y Q5
+function patio(t, pa) {
+  const P = { s: null, g: null, d: null, o: null, w: null };
+  if (["P1", "P2", "P2o"].includes(pa)) { ["s", "g", "d", "o", "w"].forEach((k, i) => (P[k] = enLugar(k, ZL[i]))); return P; }
+  if (pa === "P3") { P.s = sale("s", ZL[0], t, T.p3 - 0.2); P.g = sale("g", ZL[1], t, T.p3 + 0.4, 20); P.d = enLugar("d", ZL[2]); P.o = enLugar("o", ZL[3]); P.w = enLugar("w", ZL[4]); return P; }
+  if (pa === "P3b") { const s = 0.62 * (t - T.p3b) + 0.03 * Math.sin((t - T.p3b) * 7.5); P.d = { x: 3.65 + s, z: 2.1, giro: Math.PI / 2, s }; P.o = enLugar("o", ZL[3]); P.w = enLugar("w", ZL[4]); return P; }
+  if (pa === "P4" || pa === "P4o") { P.o = enLugar("o", ZL[3]); P.w = enLugar("w", ZL[4]); return P; }
+  if (pa === "P4b") { P.w = sale("w", ZL[4], t, T.p4b - 0.25, 60); [["g", 3], ["o", 2], ["d", 1], ["s", 0]].forEach(([k, i], j) => { P[k] = entra(Z4[i], t, T.p4b + 0.42 + j * 0.42, 0.62); }); return P; }
+  if (pa === "P5") { P.s = enLugar("s", Z4[0]); P.d = enLugar("d", Z4[1]); P.o = enLugar("o", Z4[2]); P.g = enLugar("g", Z4[3]); return P; }
+  if (["Q1", "Q1o"].includes(pa)) { P.o = enLugar("o", ZL[0]); return P; }
+  if (pa === "Q1a") { const e = eio(sg(t, T.q1a - 0.12, T.q2 - 0.08)), z = lerp(ZL[0], ZL[4], e); P.o = { x: 0, z, giro: 0, s: z - ZL[0] }; return P; }
+  if (pa === "Q2" || pa === "Q5" || pa === "Q5m" || pa === "Q5a" || pa === "C") { P.o = enLugar("o", ZL[4], false); return P; }
+  if (["Q2a", "Q3", "Q3m", "Q3k", "Q3w", "Q4"].includes(pa)) {
+    ["w", "g", "s", "d", "o"].forEach((k, i) => (P[k] = enLugar(k, ZL[i], false)));
+    if (pa === "Q4") { TORC_0(() => { P.w = sale("w", ZL[0], t, T.s1, 30); P.g = sale("g", ZL[1], t, T.s2, 30); P.s = sale("s", ZL[2], t, T.s3, 34); }); }
   }
-  sombras(g); fusionar(g); return g;
+  return P;
 }
-const PLANTA_1 = crearPlanta(0.42, 11, 0.24, 0.17, 31), PLANTA_2 = crearPlanta(1.35, 40, 0.62, 0.33, 77); MUEBLE.add(PLANTA_1, PLANTA_2);
-// la telaraña: del espejo al marco del portón (se dibuja grande)
-const TELA = crearTelarana(0.62, 0.0052, 5); MUEBLE.add(TELA);
-const E_ESP = { a: -(1.5 / 2 + 0.04) * S_AUTO, y: 0.9 * S_AUTO, b: (3.05 / 2 - 1.07 - 0.03) * S_AUTO };   // el espejo del lado del portón (el otro, con a > 0)
+function TORC_0(f) { const c = {}; for (const k in TORC) { c[k] = TORC[k]; TORC[k] = [0, 0]; } f(); for (const k in c) TORC[k] = c[k]; }   // sin torcer
+// ---- las llaves: cabeza navy, hoja de acero. chapa = el número del gancho (parte 2); sin chapa, todas iguales (parte 1) ----
+const chapaT = (n) => lienzo(200, 260, (x, w, h) => { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(w / 2, 36, 16, 0, 7); x.fill(); x.font = F(900, 190); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(n), w / 2, 158); });
+function crearLlaveN(n = null, e = 1) {   // cuelga de su aro (origen); la hoja hacia -y
+  const g = new THREE.Group(), ho = mat(0xc9d0d8, 0.3, { metalness: 0.45, emissive: 0x8a949f, emissiveIntensity: 0.3 });
+  g.add(mesh(new THREE.TorusGeometry(0.024, 0.0045, 8, 22), M.acero, 0, 0, 0)); g.add(caja(0.056, 0.07, 0.02, M.navy, -0.012, -0.056, 0, 0.012)); g.add(caja(0.03, 0.012, 0.022, M.edge, -0.012, -0.05, 0, 0.004));
+  g.add(caja(0.018, 0.092, 0.008, ho, -0.012, -0.132, 0, 0.002)); for (let i = 0; i < 3; i++) g.add(caja(0.012, 0.011, 0.007, ho, 0.001, -0.125 - i * 0.02, 0, 0.001));
+  if (n) { const c = new THREE.Group(); c.position.set(0.045, -0.02, 0.014); c.rotation.z = 0.12; const p = mesh(rbox(0.074, 0.098, 0.01, 0.008), M.g, 0, -0.05, 0); c.add(p); for (const s of [1, -1]) { const q = plano(0.068, 0.09, chapaT(n), 0, -0.05, s * 0.0056, true); if (s < 0) q.rotation.y = Math.PI; c.add(q); } g.add(c); }
+  g.scale.setScalar(e); return sombras(g);
+}
+const LL_1 = crearLlaveN(1, 1.75), LL_W = crearLlaveN(null, 1.75), LL_O = crearLlaveN(null, 1.9), LL_M = crearLlaveN(null, 1.75); scene.add(LL_1, LL_W, LL_O, LL_M);
+// ---- la lata de galletitas llena de llaves (de taller-garantia), origen en la base ----
+const LATA = new THREE.Group(); scene.add(LATA);
 {
-  REPAS.position.set(-0.55, Y_CAPO, 0.98); REPAS.rotation.y = 1.45;
-  CAMP.position.set(-E_ESP.a + 0.1, E_ESP.y + 0.05, E_ESP.b); CAMP.rotation.y = -CARW.giro;
-  PLANTA_1.scale.setScalar(0.72); PLANTA_1.position.set(-0.45, Y_CAPO, 1.62); PLANTA_1.rotation.y = 0.3; PLANTA_2.scale.setScalar(0.85); PLANTA_2.position.set(-0.3, Y_CAPO, 1.5); PLANTA_2.rotation.y = 0.3;
-  TELA.position.set(0.7 * S_AUTO, Y_CAPO + 0.005, 0.47 * S_AUTO); TELA.rotation.set(0, -Math.PI / 2, 0.3, 'YXZ');
+  const R = 0.15, Hh = 0.125;
+  const lataT = lienzo(1024, 256, (x, w, h) => { x.fillStyle = "#e9e5d2"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 84, w, 88); x.fillStyle = "#5ce611"; x.fillRect(0, 96, w, 8); x.fillRect(0, 152, w, 8); });
+  LATA.add(mesh(new THREE.CylinderGeometry(R, R, Hh, 44, 1, true), new THREE.MeshStandardMaterial({ map: lataT, roughness: 0.42, metalness: 0.25, side: THREE.DoubleSide }), 0, Hh / 2, 0));
+  LATA.add(mesh(new THREE.CylinderGeometry(R - 0.002, R - 0.002, 0.07, 44), M.navy3, 0, 0.04, 0)); const aro = mesh(new THREE.TorusGeometry(R, 0.005, 6, 44), mat(0xc9ccd2, 0.3, { metalness: 0.6 }), 0, Hh, 0); aro.rotation.x = Math.PI / 2; LATA.add(aro);
+  semilla = 41; for (let i = 0; i < 11; i++) { const k = crearLlaveN(null, 1.15), a = i * 2.4, r = 0.03 + 0.075 * az(); k.position.set(Math.cos(a) * r * 0.75, 0.1 + 0.03 * az(), Math.sin(a) * r * 0.6); k.rotation.set(0, a + az(), Math.PI * (0.62 + 0.76 * az()), "YXZ"); k.scale.setScalar(0.95); LATA.add(k); }
+  sombras(LATA);
 }
-// (r1) la lámpara y la cubierta colgadas de la viga: que se vea que es un taller
-const COLG = new THREE.Group(); scene.add(COLG);
-{ const c = crearCubierta(); c.rotation.set(Math.PI / 2, 0.0, 0.25); c.scale.setScalar(0.46); c.position.set(2.22, 2.66, -4.75); COLG.add(c); COLG.add(caja(0.012, 0.9, 0.012, M.acero, 2.22, 3.25, -4.75, 0.004)); COLG.add(caja(0.1, 0.05, 0.05, M.g, 2.22, 2.81, -4.7, 0.01)); sombras(COLG); }
-// n = 0 nada · 1 el mate · 2 + campera y planta chica · 3 planta enorme y telaraña
-function ponerMueble(n) { REPAS.position.set(n === 3 ? 0.35 : -0.55, Y_CAPO, n === 3 ? 1.12 : 0.98); MUEBLE.visible = n > 0; REPAS.visible = n >= 1; CAMP.visible = n >= 2; PLANTA_1.visible = n === 2; PLANTA_2.visible = TELA.visible = n >= 3; }
-// ---- la llave del auto con su llavero verde y la etiqueta crema (P1: Óscar la tiene en alto) ----
-const LLAVE_A = new THREE.Group(); scene.add(LLAVE_A);
+// ---- la tablet en la mano de Óscar (chica; la grande es un lienzo a pantalla llena) ----
+const TABM = new THREE.Group(); scene.add(TABM);
+const tabmT = lienzo(480, 640, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 110); x.fillStyle = "#5ce611"; x.fillRect(0, 110, w, 8); x.fillStyle = "#efeee5"; x.font = F(900, 60); x.textBaseline = "middle"; x.fillText("Patio de hoy", 28, 58); x.fillStyle = "#b9bcbd"; x.fillRect(120, 140, 130, 480); ["#23479a", "#86b4e6", "#6f7a87", "#c99a4e", "#ffffff"].forEach((c, i) => { x.fillStyle = c; rr(x, 138, 150 + i * 94, 94, 80, 18); x.fillStyle = "#16243d"; rr(x, 270, 164 + i * 94, 180, 24, 8); rr(x, 270, 198 + i * 94, 120, 24, 8); }); });
+TABM.add(caja(0.3, 0.4, 0.016, M.navy, 0, 0, 0, 0.018)); TABM.add(plano(0.272, 0.363, tabmT, 0, 0, 0.0092, true)); TABM.traverse((o) => (o.castShadow = o.isMesh));
+// ---- el inserto de los ganchos (x = 60): un tablero crema con cinco ganchos numerados ----
+const GAN = new THREE.Group(); GAN.position.set(60, 1.5, 0); scene.add(GAN); const GX = (i) => -0.62 + i * 0.31;
 {
-  const aro = mesh(new THREE.TorusGeometry(0.026, 0.005, 8, 20), M.acero, 0, 0, 0); LLAVE_A.add(aro);
-  LLAVE_A.add(caja(0.05, 0.075, 0.022, M.navy, -0.025, -0.062, 0, 0.01)); LLAVE_A.add(caja(0.02, 0.08, 0.008, mat(0xe4e8ee, 0.35, { emissive: 0x9aa4b0, emissiveIntensity: 0.35 }), -0.025, -0.135, 0, 0.002));
-  LLAVE_A.add(caja(0.062, 0.1, 0.014, M.g, 0.036, -0.075, 0.004, 0.008)); LLAVE_A.add(caja(0.036, 0.012, 0.016, M.navy, 0.036, -0.06, 0.005, 0.002)); LLAVE_A.add(caja(0.036, 0.012, 0.016, M.navy, 0.036, -0.085, 0.005, 0.002));
-  LLAVE_A.scale.setScalar(1.9); sombras(LLAVE_A);
+  GAN.add(cajaS(8, 8, 0.1, M.navy2, 0, 0, -0.13)); GAN.add(caja(1.72, 0.86, 0.05, M.cr, 0, 0.02, -0.03, 0.03)); GAN.add(caja(1.8, 0.94, 0.03, M.navy3, 0, 0.02, -0.06, 0.03));
+  for (let i = 0; i < 5; i++) {
+    const t = lienzo(256, 256, (x, w) => { x.clearRect(0, 0, w, w); x.fillStyle = "#16243d"; x.beginPath(); x.arc(w / 2, w / 2, 120, 0, 7); x.fill(); x.fillStyle = "#5ce611"; x.font = F(900, 170); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(i + 1), w / 2, w / 2 + 10); });
+    const p = plano(0.2, 0.2, t, GX(i), 0.27, 0.0, true); p.material.transparent = true; GAN.add(p);
+    const h = mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.075, 12).rotateX(Math.PI / 2), M.acero, GX(i), 0.12, 0.03); GAN.add(h); GAN.add(mesh(new THREE.SphereGeometry(0.014, 14, 10), M.acero, GX(i), 0.124, 0.07));
+    if (i) { const l = crearLlaveN(i + 1, 1.75); l.position.set(GX(i), 0.085, 0.045); l.rotation.z = (i % 2 ? 1 : -1) * 0.04; GAN.add(l); }
+  }
+  sombras(GAN);
 }
-// ---- la bolsa de pan de Walter (P2): papel kraft con dos flautas que asoman ----
-const BOLSA = new THREE.Group(); scene.add(BOLSA);
-{
-  const k = mat(0xc49a63, 0.95), k2 = mat(0x9c7442, 0.95), pan = mat(0xd39a4f, 0.55), corte = mat(0xf0d29a, 0.7);
-  BOLSA.add(caja(0.21, 0.3, 0.13, k, 0, 0.15, 0, 0.012)); BOLSA.add(caja(0.222, 0.035, 0.142, k2, 0, 0.292, 0, 0.008));
-  for (const [x, z, r, h] of [[-0.05, 0.0, 0.1, 0.36], [0.045, 0.015, -0.13, 0.4], [0.0, -0.03, 0.02, 0.33]]) { const p = new THREE.Group(); p.position.set(x, 0.26, z); p.rotation.z = r; p.add(mesh(new THREE.CapsuleGeometry(0.036, h - 0.08, 6, 14), pan, 0, h * 0.3, 0)); for (let i = 0; i < 3; i++) { const c = caja(0.05, 0.012, 0.02, corte, 0, h * 0.2 + i * 0.07, 0.031, 0.004); c.rotation.z = 0.5; p.add(c); } BOLSA.add(p); }
-  BOLSA.scale.setScalar(1.15); sombras(BOLSA);
-}
-// ---- el paraguas abierto (de inmobiliaria-reclamo), verde y crema para que se lea contra la calle; origen en el mango ----
-const PARAG = new THREE.Group(); scene.add(PARAG);
-{
-  const gajos = lienzo(1024, 64, (x, w, h) => { for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? "#efeee5" : "#3fa60a"; x.fillRect((i * w) / 8, 0, w / 8, h); x.fillStyle = "#16243d"; x.fillRect((i * w) / 8 - 3, 0, 6, h); } });
-  const R = 0.56, TH = 1.15, SY = 0.8, T0 = 0.92 - R * SY;
-  const tela = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 14, 0, Math.PI * 2, 0, TH), new THREE.MeshStandardMaterial({ map: gajos, roughness: 0.6, side: THREE.DoubleSide })); tela.scale.y = SY; tela.position.y = T0; PARAG.add(tela);
-  { const rb = mesh(new THREE.TorusGeometry(R * Math.sin(TH), 0.012, 6, 48), M.navy2, 0, T0 + R * SY * Math.cos(TH), 0); rb.rotation.x = Math.PI / 2; PARAG.add(rb); }
-  PARAG.add(mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.98, 8), M.navy, 0, 0.47, 0)); { const j = mesh(new THREE.TorusGeometry(0.045, 0.014, 8, 20, Math.PI), M.navy, 0.045, -0.02, 0); j.rotation.z = Math.PI; PARAG.add(j); }
-  sombras(PARAG);
-}
-// ---- la lluvia de noviembre: rayitas que caen afuera (función del tiempo, semilla fija) ----
-const LLUVIA = (() => {
-  const N = 340, g = new THREE.BoxGeometry(0.009, 0.24, 0.009), m = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0xeef4fb, transparent: true, opacity: 0.7 }), N); semilla = 99; const p = []; for (let i = 0; i < N; i++) p.push([-1.5 + az() * 7.5, az() * 5, -5.7 - az() * 5, 0.85 + az() * 0.3]);
-  m.frustumCulled = false; scene.add(m); const M4 = new THREE.Matrix4();
-  m.userData.poner = (t) => { p.forEach(([x, y, z, v], i) => { M4.makeTranslation(x, ((((y - t * 7.5 * v) % 5) + 5) % 5), z); m.setMatrixAt(i, M4); }); m.instanceMatrix.needsUpdate = true; }; return m;
-})();
-// ---- el celular de Walter en la mano (Q1): vibra, él frena ----
-const CELMANO = new THREE.Group(); scene.add(CELMANO);
-{ CELMANO.add(caja(0.1, 0.19, 0.014, M.navy, 0, 0, 0, 0.014)); CELMANO.add(caja(0.086, 0.17, 0.004, new THREE.MeshBasicMaterial({ color: 0xefeee5 }), 0, 0, 0.008, 0.008)); CELMANO.add(caja(0.086, 0.04, 0.005, new THREE.MeshBasicMaterial({ color: 0x5ce611 }), 0, 0.06, 0.008, 0.004)); }
-// ---- EL CARRITO DE HERRAMIENTAS (navy, bandeja crema, manijas verdes): el atril de la tablet va arriba. Frente a +z ----
-const CAR_H = 0.84, CARRO = new THREE.Group(); scene.add(CARRO);
-{
-  const W = 0.7, D = 0.44;
-  CARRO.add(caja(W, 0.05, D, M.cr2, 0, CAR_H - 0.025, 0, 0.015)); CARRO.add(caja(W + 0.03, 0.035, 0.02, M.navy, 0, CAR_H - 0.03, D / 2 + 0.005, 0.008));
-  CARRO.add(caja(W - 0.05, 0.62, D - 0.05, M.navy3, 0, 0.48, 0, 0.02));
-  for (let i = 0; i < 3; i++) { CARRO.add(caja(W - 0.12, 0.165, 0.02, M.edge, 0, 0.685 - i * 0.19, D / 2 - 0.018, 0.01)); CARRO.add(caja(0.26, 0.028, 0.03, M.g, 0, 0.72 - i * 0.19, D / 2 + 0.0, 0.008)); }
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const r = mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.045, 20), M.goma, sx * (W / 2 - 0.09), 0.075, sz * (D / 2 - 0.08)); r.rotation.z = Math.PI / 2; CARRO.add(r); }
-  sombras(CARRO);
-}
+// ---- la mochila de Maxi (Q5) ----
+const MOCHILA = crearMochila(MARCA.navy3, MARCA.g);
 // ---- la mano ABIERTA (palma hacia +z, dedos hacia +y): reemplaza el puño ----
 function crearManoAbierta(piel, izq = false) {
   const g = new THREE.Group(), m = mat(piel, 0.55), som = mat(new THREE.Color(piel).multiplyScalar(0.8).getHex(), 0.6);
@@ -142,11 +129,36 @@ function ponerBrazoLibre(b, S, E, W, dir, dorso, k = 1.15) {
   b.g.visible = true; b.h.position.copy(S); b.c.position.copy(E); ponerHueso(b.a, S, E, 0.056); ponerHueso(b.d, E, W, 0.05); b.puno.position.copy(W); b.puno.quaternion.setFromUnitVectors(V3(0, 0, 1), W.clone().sub(E).normalize());
   b.mano.position.copy(W); b.mano.scale.set((b.izq ? -1 : 1) * k, k, k); const y = dir.clone().normalize(), z = dorso.clone().addScaledVector(y, -dorso.dot(y)).normalize(), x = new THREE.Vector3().crossVectors(y, z); b.mano.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
 }
-// ---- (r2) la mano que AGARRA el termo (P3b): la abierta con los dedos en dos falanges, curvados hacia la palma (+z) ----
+// ---- la mano que AGARRA: la abierta con los dedos en dos falanges, curvados hacia la palma (+z) ----
 function crearManoAgarra(piel, izq = false, c1 = 0.75, c2 = 0.85, pul = 0.95) {   // c1, c2: cuánto dobla cada falange. Uñas y nudillos en el dorso (-z)
   const un = mat(new THREE.Color(piel).lerp(new THREE.Color(0xffffff), 0.5).getHex(), 0.4), som = mat(new THREE.Color(piel).multiplyScalar(0.8).getHex(), 0.6);
   const g = new THREE.Group(), m = mat(piel, 0.55); g.add(mesh(rbox(0.125, 0.12, 0.045, 0.02, 4), m, 0, 0.055, 0));
   for (let i = 0; i < 4; i++) { const f = new THREE.Group(); f.position.set(-0.046 + i * 0.031, 0.106, 0.002); f.rotation.x = c1; f.rotation.z = 0.1 - i * 0.066; f.add(mesh(new THREE.CapsuleGeometry(0.0158, 0.034, 5, 12), m, 0, 0.018, 0)); const h = new THREE.Group(); h.position.y = 0.038; h.rotation.x = c2; h.add(mesh(new THREE.SphereGeometry(1, 12, 8).scale(0.0105, 0.012, 0.005), un, 0, 0.032, -0.0135)); if (i) g.add(caja(0.0035, 0.034, 0.005, som, -0.0615 + i * 0.031, 0.1, -0.0225, 0.001)); h.add(mesh(new THREE.CapsuleGeometry(0.0152, 0.03 + (i === 1 || i === 2 ? 0.008 : 0), 5, 12), m, 0, 0.018, 0)); f.add(h); g.add(f); }
   const p = new THREE.Group(); p.position.set(0.058, 0.035, 0.008); p.rotation.set(pul, 0, -0.45 - 0.3 * (0.95 - pul)); p.add(mesh(new THREE.CapsuleGeometry(0.0175, 0.05, 5, 12), m, 0, 0.032, 0)); g.add(p);
   if (izq) g.scale.x = -1; return sombras(g);
+}
+// ---- la mano de los insertos (sostiene el disco o la llave): palma, cuatro dedos doblados y el pulgar ----
+function crearManoInserto(piel, manga) {
+  // (r2) mano que se lee como mano: palma, cuatro dedos doblados (los nudillos de frente, con surcos) y el pulgar en dos
+  // falanges con uña, apoyado en diagonal (antes: un bulto con un solo cilindro)
+  const g = new THREE.Group(), m = mat(piel, 0.55), sombra = mat(new THREE.Color(piel).multiplyScalar(0.78).getHex(), 0.6);
+  const palma = mesh(new THREE.SphereGeometry(1, 20, 14), m, 0.038, -0.045, -0.03); palma.scale.set(0.05, 0.05, 0.03); g.add(palma);
+  for (let i = 0; i < 4; i++) {
+    const d = mesh(new THREE.CapsuleGeometry(0.0115 - i * 0.0008, 0.034 - i * 0.003, 4, 12), i % 2 ? sombra : m, 0.05 - i * 0.002, -0.012 - i * 0.022, -0.004 + i * 0.001);
+    d.rotation.z = Math.PI / 2 + 0.08; g.add(d);
+  }
+  const pul = new THREE.Group(); g.add(pul); pul.position.set(0.014, -0.012, 0.006); pul.rotation.z = -0.32;
+  pul.add(mesh(new THREE.CapsuleGeometry(0.0125, 0.026, 4, 12), m, 0, 0.012, 0));
+  const f2 = mesh(new THREE.CapsuleGeometry(0.0108, 0.02, 4, 12), m, 0.002, 0.042, 0.002); f2.rotation.z = -0.12; pul.add(f2);
+  const una = mesh(new THREE.SphereGeometry(1, 12, 8), mat(0xf2d9c8, 0.35), 0.003, 0.05, 0.0105); una.scale.set(0.0062, 0.0075, 0.0018); una.position.z = 0.0125; pul.add(una);
+  const mg = mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.22, 16), mat(manga, 0.6), 0.05, -0.17, -0.035); mg.rotation.z = 0.25; g.add(mg);
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
+  g.userData.pulgar = pul;
+  return g;
+}
+// ---- el puño con el pulgar afuera (P1: Óscar señala para atrás). +y = hacia donde apunta el pulgar, +z = el dorso ----
+function crearManoPulgar(piel, izq = false) {
+  const g = new THREE.Group(), m = mat(piel, 0.55), som = mat(new THREE.Color(piel).multiplyScalar(0.8).getHex(), 0.6);
+  g.add(mesh(rbox(0.12, 0.115, 0.1, 0.04, 4), m, 0, 0, 0)); for (let i = 0; i < 4; i++) g.add(mesh(new THREE.CapsuleGeometry(0.0165, 0.035, 5, 12).rotateZ(Math.PI / 2), i % 2 ? som : m, 0.045, -0.04 + i * 0.027, -0.03));
+  const p = mesh(new THREE.CapsuleGeometry(0.022, 0.07, 6, 14), m, -0.01, 0.1, 0.0); p.rotation.z = 0.1; g.add(p); if (izq) g.scale.x = -1; return sombras(g);
 }
