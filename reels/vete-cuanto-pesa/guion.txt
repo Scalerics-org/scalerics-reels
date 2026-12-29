@@ -1,6 +1,6 @@
-[sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas, en el visor enorme de la balanza y en una cuenta de restar que siempre cierra; la solución va en la interfaz recreada (la ficha en la tablet, el WhatsApp de Walter) · tiempos ESTIMADOS, 50,7 s · parte 1 0-21,4 · cartel 21,4-23,6 · parte 2 23,6-47,6 · cierre 47,6-50,7 · parte 2 + cierre 27,1 s = 53 %]
+[sin narrador Orus salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas, en el visor enorme de la balanza y en una cuenta de restar que siempre cierra; la solución va en la interfaz recreada (la ficha en la tablet, el WhatsApp de Walter) · tiempos REALES, 51,8 s · parte 1 0-21,35 · cartel 21,35-23,9 · parte 2 23,9-49,2 · cierre 49,2-51,8 · parte 2 + cierre 27,9 s = 54 %]
 [parte 1 · el problema · el rincón de la balanza de "Veterinaria Inés"]
-[0-10,3 · P1 · cuadro 0: "VETERINARIAS" gigante arriba (hasta 1,5 s) y después el chip "Coco no se queda quieto." · Gerardo YA parado en la balanza de piso con Coco a upa, que patalea · el visor, enorme: "95,0 kg" · Inés al lado, con la planilla y la birome]
+[0-9,9 · P1 · cuadro 0: "VETERINARIAS" gigante arriba (hasta 1,5 s) y después el chip "Coco no se queda quieto." · Gerardo YA parado en la balanza de piso con Coco a upa, que patalea · el visor, enorme: "95,0 kg" · Inés al lado, con la planilla y la birome]
 INES: ¿Y vos cuánto pesás?
 [Gerardo mira para arriba · pausa de 0,3 s]
 GERARDO: Ochenta.
@@ -12,23 +12,23 @@ GERARDO: Es el pelo.
 GERARDO: Ochenta y nueve.
 ["95 − 89 = 6 kg ✓" en verde · Inés, seria, le habla al perro]
 INES: Bajaste nueve kilos, Coco.
-[10,3-15,2 · P2 · chip "Un mes después." · el mostrador · Gerardo solo, sin Coco]
+[9,9-15,1 · P2 · chip "Un mes después." · el mostrador · Gerardo solo, sin Coco]
 GERARDO: La pipeta de Coco.
 [Bruno tiene tres cajas sin marca adelante: "PERROS · hasta 10 kg", "PERROS · 10 a 25 kg", "PERROS · 25 a 40 kg"; no sabe cuál]
 BRUNO: ¿Cuánto pesaba?
 [Gerardo, a la defensiva · pausa de 0,4 s · se da cuenta de que hablan del perro]
 GERARDO: ¿Yo? Ah… Quince.
 [Bruno le da la de "10 a 25 kg"]
-[15,2-17,5 · P3 · sin voz · la MISMA caja vuelve al mostrador, abierta, y cae en una pila de cajas abiertas · rótulo rojo apagado por renglones: "Nadie anotó el peso." / "Este mes: 6 cajas abiertas, sin usar" / "6 × $ 900 = $ 5.400"]
-[17,5-21,4 · P4 · remate del remate · el MISMO encuadre del cuadro 0 · en la balanza, con Coco a upa, ahora está Bruno; Gerardo al costado, de brazos cruzados, muy interesado · el visor: "85,0 kg"]
+[15,1-17,7 · P3 · sin voz · la MISMA caja vuelve al mostrador, abierta, y cae en una pila de cajas abiertas · rótulo rojo apagado por renglones: "Nadie anotó el peso." / "Este mes: 6 cajas abiertas, sin usar" / "6 × $ 900 = $ 5.400"]
+[17,7-21,35 · P4 · remate del remate · el MISMO encuadre del cuadro 0 · en la balanza, con Coco a upa, ahora está Bruno; Gerardo al costado, de brazos cruzados, muy interesado · el visor: "85,0 kg"]
 INES: ¿Y vos cuánto pesás?
 [el mismo audio de P1 · Bruno mira para arriba, el mismo gesto de Gerardo]
 BRUNO: Setenta.
 [pausa de 0,5 s · la cuenta: "85 − 70 = 15 kg" / "Coco: 15 kg" en ámbar · Gerardo asiente, comprensivo · Inés mira a cámara · stinger]
 NARRADOR: Un historial de peso más tarde.
-[cartel · 21,4-23,6 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un historial" / "de peso" / "más tarde…" (nunca "Scalerics")]
+[cartel · 21,35-23,9 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un historial" / "de peso" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución]
-[23,6-31,0 · Q1 · el MISMO encuadre del cuadro 0, el visor en "95,0 kg" · Inés con la tablet en lugar de la planilla · los mismos dos audios de P1]
+[23,9-31,5 · Q1 · el MISMO encuadre del cuadro 0, el visor en "95,0 kg" · Inés con la tablet en lugar de la planilla · los mismos dos audios de P1]
 INES: ¿Y vos cuánto pesás?
 GERARDO: Ochenta.
 [la tablet a pantalla llena (1,5 s): "Coco · peso de hoy" · "95 − 80 = 15 kg" · "La última vez: 5,9 kg" · "¿Seguro?" enorme en ámbar · vuelta al encuadre: Inés le muestra la tablet]
@@ -36,18 +36,18 @@ INES: No te cree.
 [pausa de 0,4 s · Coco lo mira]
 GERARDO: Ochenta y nueve.
 [el mismo audio de P1 · la tablet: "95 − 89 = 6 kg" · "Coco · 6,0 kg · Guardado hoy ✓"]
-[31,0-33,6 · Q1b · Gerardo se baja de la balanza y se inclina hacia Inés, en confianza]
+[31,5-34,3 · Q1b · Gerardo se baja de la balanza y se inclina hacia Inés, en confianza]
 GERARDO: ¿Lo mío también queda?
 [Inés, sin levantar la vista]
 INES: Solo Coco.
 [Gerardo suspira, aliviado]
-[33,6-37,5 · Q2 · chip "Un mes después." · el MISMO encuadre de P2 · el mismo audio]
+[34,3-39,3 · Q2 · chip "Un mes después." · el MISMO encuadre de P2 · el mismo audio]
 GERARDO: La pipeta de Coco.
 [Bruno no pregunta: mira la pantalla · la ficha a pantalla llena (1,6 s): "Coco" · "Último peso: 6,0 kg · hace 1 mes ✓" · "Su caja: hasta 10 kg" enorme en verde · "Cargado por la Dra. Inés"]
 BRUNO: Seis kilos. Esta.
 [le da la caja correcta, cerrada · rótulo verde: "Cajas abiertas este mes: 6 → 0 ✓"]
-[37,5-39,9 · Q3 · sin voz · el celular de Walter a pantalla llena: "Veterinaria Inés" · "Hola, Walter. Vas a precisar la pipeta de Simón." · "Su último peso es de hace 14 meses." · "Pasá por la balanza." · botón "Paso hoy" · el dedo toca: "¡Te esperamos! ✓"]
-[39,9-47,6 · Q4 · remate final · el MISMO encuadre del cuadro 0 · Walter y Simón, enorme, sentado, los dos arriba de la balanza · Gerardo todavía en el local, con su caja en la mano · el visor: "127,0 kg"]
+[39,3-41,7 · Q3 · sin voz · el celular de Walter a pantalla llena: "Veterinaria Inés" · "Hola, Walter. Vas a precisar la pipeta de Simón." · "Su último peso es de hace 14 meses." · "Pasá por la balanza." · botón "Paso hoy" · el dedo toca: "¡Te esperamos! ✓"]
+[41,7-49,2 · Q4 · remate final · el MISMO encuadre del cuadro 0 · Walter y Simón, enorme, sentado, los dos arriba de la balanza · Gerardo todavía en el local, con su caja en la mano · el visor: "127,0 kg"]
 WALTER: Solo, no sube.
 INES: ¿Y vos cuánto pesás?
 [el mismo audio de P1 · Walter mira para arriba, el mismo gesto de los otros dos]
@@ -55,5 +55,5 @@ WALTER: Ochenta.
 [la cuenta: "127 − 80 = 47 kg" en ámbar · pausa de 0,9 s, sin música · Inés, Bruno y Gerardo se miran · Gerardo, de colega a colega]
 GERARDO: Sumale nueve.
 [Walter baja la vista y asiente · la cuenta se corrige sola: "127 − 89 = 38 kg ✓" · "Simón · 38,0 kg · Guardado hoy ✓"]
-[cierre · 47,6-50,7 · Inés a cámara, la balanza vacía atrás, el visor en "0,0 kg" · tarjeta "Comentá" / "BALANZA" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · el último 1,5 s, abajo: "El último peso, en la ficha y en el mostrador" / "scalerics.com" en verde]
+[cierre · 49,2-51,8 · Inés a cámara, la balanza vacía atrás, el visor en "0,0 kg" · tarjeta "Comentá" / "BALANZA" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · el último 1,5 s, abajo: "El último peso, en la ficha y en el mostrador" / "scalerics.com" en verde]
 INES: Comentá BALANZA y te mando cómo funciona. [el resto va en la tarjeta]

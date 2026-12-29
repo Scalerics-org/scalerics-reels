@@ -16,10 +16,11 @@ function renderAt(tIn) {
   const esta = (...l) => l.includes(pa), most = esta("P2", "P2g", "P2c", "P3", "Q2", "Q2c"), bal = !most && !ins;
   luces(most ? KB : 0); dibujarInterfaz(t);
   // ---- dónde y quién ----
-  SAL.visible = bal; BAL.visible = bal && !esta("P1i", "P4i", "Q4g"); COLG.visible = !esta("P1k", "P1g", "Q1g", "Q1m", "Q1b"); REC.visible = MOSG.visible = most; POSTA.visible = bal && !esta("Q4g", "C"); POSTB.visible = most && pa !== "P3";
+  SAL.visible = bal; BAL.visible = bal && !esta("P1i", "P4i", "Q4g"); COLG.visible = !esta("P1k", "P1g", "Q1g", "Q1m", "Q1b"); REC.visible = MOSG.visible = most; POSTA.visible = bal && !LIMPIO && !esta("Q4g", "C"); POSTB.visible = most && pa !== "P3";
   const upa = esta("P1", "P1k", "P1g", "P1f", "Q1", "Q1m", "Q1g", "Q1b") ? "gerardo" : pa === "P4" ? "bruno" : null;
   gerardo.raiz.visible = !!upa || esta("P2", "P2g", "Q2", "Q2c", "Q4", "Q4g", "Q4f"); bruno.raiz.visible = esta("P2", "P2c", "P4", "Q2", "Q2c", "Q4g"); walter.raiz.visible = simon.raiz.visible = esta("Q4", "Q4f");
   ines.raiz.visible = esta("P1", "P1i", "P1f", "P4", "P4i", "Q1", "Q1m", "Q1b", "Q4", "Q4f", "C"); coco.raiz.visible = !!upa;
+  if (LIMPIO) ines.raiz.visible = false;   // la portada: Gerardo, Coco y el visor
   let pg = null, pb = null;
   if (gerardo.raiz.visible) gerardo.poner((pg = poseGerardo(t)));
   if (bruno.raiz.visible) { pb = poseBruno(t); if (pa === "P2c") { const e = empuja(t); manoA(bruno, pb, "D", V3(e.x + 0.2, e.y + 0.33, e.z - 0.03), 1, [-0.4, -0.2, -0.9]); } if (pa === "Q2c") manoA(bruno, pb, "D", daCaja(t).add(V3(0.19, 0.17, 0.0)), 1, [-0.3, -1, -0.3]); bruno.poner(pb); if (pa === "Q2c") { const u = sg(t, T.q2c + 0.2, T.q2c + 0.5); if (u > 0) { manoA(gerardo, pg, "I", daCaja(t).add(V3(-0.19, 0.13, 0.0)), u, [0.3, -1, -0.3]); gerardo.poner(pg); } } }
@@ -71,7 +72,7 @@ function tarjetas(t) {
   const habla = (g, per, t0, dx = 0, dy = 0) => { if (t >= t0) hablar(g, per, ent(t0), 1, dx, dy); };
   // la cuenta: siempre en el mismo lugar. c = tiempos de los tres números, o null (ya entera)
   const cuenta = (id, c, y = CTAY) => { const n = c ? c.filter((a) => t >= a).length : 3; if (!n) return; const k = c && n === 3 ? 1 + 0.06 * Math.sin(sg(t, c[2], c[2] + 0.2) * Math.PI) : 1; ponerGlobo(ponerCuenta(id, n, k), X, y, c ? ent(c[0]) : 1, null, 2); };
-  if (pa === "P1") { if (t >= T.g2 - 0.1) ponerGlobo(GL.h1, X, Y, ent(T.g2 - 0.1), null); if (t < T.g2) habla(GL.i1, ines, T.i1); else habla(GL.g2, gerardo, T.g2); cuenta("g", T.cu1); }
+  if (pa === "P1") { if (t >= T.g2 - 0.1) ponerGlobo(GL.h1, X, Y, ent(T.g2 - 0.1), null); if (t < T.g2) habla(GL.i1, ines, -1); else habla(GL.g2, gerardo, T.g2); cuenta("g", T.cu1); }
   if (pa === "P1i") { habla(GL.i3a, ines, T.i3); cuenta("g", null); }
   if (pa === "P1k") { ponerGlobo(GL.i3b, X, 1540, ent(T.i3 + 0.86), null, 1); }
   if (pa === "P1g") { if (t < T.calla + 0.25) habla(GL.g4, gerardo, T.g4); else habla(GL.g5, gerardo, T.g5); }

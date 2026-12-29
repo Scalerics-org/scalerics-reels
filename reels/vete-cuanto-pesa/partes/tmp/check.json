@@ -1,16 +1,3 @@
-
-  Hyperframes collects anonymous usage data to improve the tool.
-  File paths and composition content are never collected.
-  If you sign in to HeyGen, your account (email, or username) is linked to your usage.
-
-  Disable anytime: hyperframes telemetry disable
-
-[hyperframes] Using system Chrome at /usr/bin/google-chrome; HeadlessExperimental.beginFrame is unavailable in regular Chrome builds, so the perf-optimized capture path falls back to screenshot mode. Install chrome-headless-shell for the optimized path:
-  npx @puppeteer/browsers install chrome-headless-shell
-(Or set HYPERFRAMES_BROWSER_PATH to point at an existing chrome-headless-shell binary.)
-[hyperframes] Using system Chrome at /usr/bin/google-chrome; HeadlessExperimental.beginFrame is unavailable in regular Chrome builds, so the perf-optimized capture path falls back to screenshot mode. Install chrome-headless-shell for the optimized path:
-  npx @puppeteer/browsers install chrome-headless-shell
-(Or set HYPERFRAMES_BROWSER_PATH to point at an existing chrome-headless-shell binary.)
 [hyperframes] browserGpuMode probe → software (WebGL unavailable)
 [hyperframes] check: samples 1/9
 [hyperframes] check: samples 2/9
@@ -488,7 +475,7 @@
       {
         "code": "clip_ends_past_root_duration",
         "severity": "warning",
-        "message": "<div id=\"el-s05-palabra\"> runs from 49.21s to 51.9s, past the root composition's data-duration of 51.8s, so it is cut off in previews, posters and renders.",
+        "message": "<div id=\"el-s05-palabra\"> runs from 49.23s to 51.9s, past the root composition's data-duration of 51.8s, so it is cut off in previews, posters and renders.",
         "selector": "#el-s05-palabra",
         "dataAttributes": {},
         "sourceFile": "/home/user/scalerics-reels/reels/vete-cuanto-pesa/index.html",
@@ -529,7 +516,7 @@
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x2f740036f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "message": "[.WebGL-0x1be400179000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
@@ -546,12 +533,12 @@
           "height": 1920
         },
         "time": 0,
-        "url": "http://127.0.0.1:42869/"
+        "url": "http://127.0.0.1:44769/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x2f740036f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "message": "[.WebGL-0x1be400179000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
@@ -568,12 +555,12 @@
           "height": 1920
         },
         "time": 0,
-        "url": "http://127.0.0.1:42869/"
+        "url": "http://127.0.0.1:44769/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x2f740036f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "message": "[.WebGL-0x1be400179000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
@@ -590,12 +577,12 @@
           "height": 1920
         },
         "time": 0,
-        "url": "http://127.0.0.1:42869/"
+        "url": "http://127.0.0.1:44769/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x2f740036f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+        "message": "[.WebGL-0x1be400179000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
@@ -612,12 +599,12 @@
           "height": 1920
         },
         "time": 2.878,
-        "url": "http://127.0.0.1:42869/"
+        "url": "http://127.0.0.1:44769/"
       },
       {
         "code": "console_warning",
         "severity": "warning",
-        "message": "[.WebGL-0x21cc0038e200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+        "message": "[.WebGL-0x81400175000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
         "selector": "[data-composition-id]",
         "dataAttributes": {
           "data-composition-id": "main",
@@ -634,7 +621,7 @@
           "height": 1920
         },
         "time": 8.633,
-        "url": "http://127.0.0.1:42869/"
+        "url": "http://127.0.0.1:44769/"
       }
     ]
   },
@@ -799,7 +786,7 @@
       {
         "code": "dead_stretch",
         "severity": "warning",
-        "message": "Nothing on screen changes for 19.60 s (1.62–21.22 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "message": "Nothing on screen changes for 19.72 s (1.62–21.34 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "index.html",
@@ -810,27 +797,27 @@
           "height": 0
         },
         "time": 1.623,
-        "seconds": 19.596,
+        "seconds": 19.721,
         "floorSeconds": 3,
-        "until": 21.219
+        "until": 21.344
       },
       {
         "code": "line_unread",
         "severity": "warning",
-        "message": "\"U n h i s t o r i a l\" (11 words) is on screen 2.30 s (±0.01 s), under its 2.85 s floor: hold it about 0.5 s + 0.3 s a word (3.80 s here) before it leaves or changes; see references/motion.md.",
+        "message": "\"U n h i s t o r i a l\" (11 words) is on screen 2.33 s (±0.01 s), under its 2.85 s floor: hold it about 0.5 s + 0.3 s a word (3.80 s here) before it leaves or changes; see references/motion.md.",
         "text": "U n h i s t o r i a l",
         "selector": "span.linea.a",
         "dataAttributes": {},
         "sourceFile": "compositions/cartel.html",
         "bbox": {
-          "x": 81.89,
-          "y": 625.67,
-          "width": 457.47,
-          "height": 210.32000000000005
+          "x": 84.21,
+          "y": 633.71,
+          "width": 393.75,
+          "height": 202.26999999999998
         },
         "time": 21.367,
         "words": 11,
-        "seconds": 2.302,
+        "seconds": 2.333,
         "floorSeconds": 2.85
       },
       {
@@ -842,12 +829,12 @@
         "dataAttributes": {},
         "sourceFile": "compositions/cartel.html",
         "bbox": {
-          "x": 241.07,
-          "y": 971.13,
-          "width": 29.189999999999998,
-          "height": 40.789999999999964
+          "x": 167.34,
+          "y": 778.76,
+          "width": 570.8,
+          "height": 267.68000000000006
         },
-        "time": 22.202,
+        "time": 22.234,
         "words": 6,
         "seconds": 1.467,
         "floorSeconds": 1.725
@@ -855,18 +842,18 @@
       {
         "code": "line_unread",
         "severity": "warning",
-        "message": "\"m á s t a r d e\" (8 words) is on screen 0.90 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
-        "text": "m á s t a r d e",
+        "message": "\"m á s t a r d e …\" (8 words) is on screen 0.90 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "text": "m á s t a r d e …",
         "selector": "span.linea.c",
         "dataAttributes": {},
         "sourceFile": "compositions/cartel.html",
         "bbox": {
-          "x": 108.2,
-          "y": 1035.49,
-          "width": 302.61,
-          "height": 184.07999999999993
+          "x": 123.85,
+          "y": 1064.48,
+          "width": 272.49,
+          "height": 150.41000000000008
         },
-        "time": 22.772,
+        "time": 22.803,
         "words": 8,
         "seconds": 0.897,
         "floorSeconds": 2.175
@@ -950,18 +937,14 @@
     "findingFiles": []
   },
   "saved": {
-    "id": "53d7a991-5439-43e8-bb88-ce6e401ee0ff",
+    "id": "8ef49b2e-855b-4693-8126-734d7b6afb11",
     "revision": null,
-    "report": "/home/user/scalerics-reels/reels/vete-cuanto-pesa/.hyperframes/artifacts/checks/53d7a991-5439-43e8-bb88-ce6e401ee0ff.json",
+    "report": "/home/user/scalerics-reels/reels/vete-cuanto-pesa/.hyperframes/artifacts/checks/8ef49b2e-855b-4693-8126-734d7b6afb11.json",
     "attribution": "inputs-changed"
   },
   "_meta": {
     "version": "0.8.206",
-    "updateAvailable": false
+    "latestVersion": "0.10.81",
+    "updateAvailable": true
   }
 }
-npm notice
-npm notice New major version of npm available! 10.9.9 -> 12.2.3
-npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
-npm notice To update run: npm install -g npm@12.2.3
-npm notice

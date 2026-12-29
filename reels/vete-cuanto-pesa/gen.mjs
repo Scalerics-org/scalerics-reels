@@ -22,7 +22,7 @@ T.p1g = r2(T.i3 + LEN.i3 + 0.08); T.g4 = r2(T.p1g + 0.12); T.calla = r2(T.g4 + L
 // P2 el mostrador · P2g "¿Yo? Ah… Quince." · P2c la mano empuja la caja
 T.p2 = r2(T.i6 + LEN.i6 + 0.12); T.g7 = r2(T.p2 + 0.12); T.b8 = r2(T.g7 + LEN.g7 + 0.1); T.p2g = r2(T.b8 + LEN.b8 + 0.04); T.g9 = r2(T.p2g + 0.12); T.g9b = r2(T.g9 + 0.8); T.p2c = r2(T.g9 + LEN.g9 + 0.02);
 // P3 vuelve abierta: cae en la pila; el rótulo por renglones
-T.p3 = r2(T.p2c + 0.8); T.cae = r2(T.p3 + 0.36); T.ren = [0.12, 0.42, 0.74].map((d) => r2(T.p3 + d));
+T.p3 = r2(T.p2c + 0.8); T.cae = r2(T.p3 + 0.36); T.ren = [0.26, 0.5, 0.76].map((d) => r2(T.p3 + d));
 // P4 el mismo encuadre: ahora se pesa Bruno · P4i Inés mira a cámara
 T.p4 = r2(T.ren[2] + 1.84); T.i1b = r2(T.p4 + 0.1); T.b10 = r2(T.i1b + LEN.i1 + 0.22); T.cu3 = [r2(T.b10 + 0.12), r2(T.b10 + 0.38), r2(T.b10 + LEN.b10 + 0.1)]; T.p4i = r2(T.cu3[2] + 0.68);
 const P1 = r2(T.p4i + 0.62);   // termina la parte 1 (arranca el cartel)
@@ -40,7 +40,7 @@ T.q3 = r2(T.rq2 + 1.4); T.toca = r2(T.q3 + 1.75);
 T.q4 = r2(T.q3 + 2.42); T.w16 = r2(T.q4 + 0.16); T.i1d = r2(T.w16 + LEN.w16 + 0.12); T.w17 = r2(T.i1d + LEN.i1 + 0.2); T.cu4 = [r2(T.w17 + 0.1), r2(T.w17 + 0.34), r2(T.w17 + LEN.w17 + 0.1)]; T.pau = r2(T.cu4[2] + 0.06); T.q4g = r2(T.cu4[2] + 0.58); T.g18 = r2(T.q4g + 0.4); T.q4f = r2(T.g18 + LEN.g18 + 0.12); T.cu5 = r2(T.q4f + 0.3); T.rq4 = r2(T.cu5 + 0.4);
 // C Inés a cámara, la balanza vacía atrás
 T.c = r2(T.rq4 + 1.05); T.i19 = r2(T.c + 0.06);
-const DUR = Math.ceil((Math.ceil((T.i19 + LEN.i19 + 0.12) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.i19 + LEN.i19 + 0.09) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 1.6);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------

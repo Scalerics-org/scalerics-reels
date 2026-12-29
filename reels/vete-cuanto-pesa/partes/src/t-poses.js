@@ -27,12 +27,12 @@ if (globalThis.__UPA) Object.assign(UPA.gerardo, globalThis.__UPA);
 const conCoco = (n) => { const { manoD, codoD, manoI, codoI } = UPA[n]; return { manoD, codoD, manoI, codoI }; };
 function cocoAUpa(per, n, pose, dp) {   // después de per.poner(pose): el perro sigue al torso (respira con él)
   per.raiz.updateMatrixWorld(true); const c = per.cuerpo.localToWorld(V3(...UPA[n].o));
-  ponerPerro(coco, { x: c.x, y: c.y, z: c.z, giro: pose.giro + 0.02, sentado: 1, erguido: UPA[n].erguido ?? 0.72, cola: 0, colaAlta: 0.1, orejas: 0.75, cejas: 0.2, jadeo: 0, ojos: { x: 0, y: 0, abiertos: 1 }, cabeza: { giro: 0, asiente: 0, ladea: 0 }, ...dp });
+  ponerPerro(coco, { x: c.x, y: c.y, z: c.z, giro: pose.giro + 0.02 + (dp.meneo || 0), sentado: 1, erguido: UPA[n].erguido ?? 0.72, cola: 0, colaAlta: 0.1, orejas: 0.75, cejas: 0.2, jadeo: 0, ojos: { x: 0, y: 0, abiertos: 1 }, cabeza: { giro: 0, asiente: 0, ladea: 0 }, ...dp });
 }
 const parpa = (t, tb) => (t > tb && t < tb + 0.16 ? 1 - Math.sin(((t - tb) / 0.16) * Math.PI) : 1);
 function poseCoco(t) {   // lo que hace a upa
   const pa = planoActual, p = { t };
-  const inquieto = (k) => { p.paso = 0.9 * k; p.pasoVel = 15; p.cabeza = { giro: 0.22 * Math.sin(t * 6.3) * k, asiente: 0.05 * Math.sin(t * 9) * k, ladea: 0.12 * Math.sin(t * 4.7) * k }; p.ojos = { x: 0.6 * Math.sin(t * 6.3) * k, y: 0.1, abiertos: 1 }; p.jadeo = 0.5 * k; };
+  const inquieto = (k) => { p.paso = 0.9 * k; p.pasoVel = 15; p.meneo = 0.17 * Math.sin(t * 7.1) * k; p.pata = (0.5 + 0.5 * Math.sin(t * 11)) * k; p.pataA = [-0.26, 0.68, 0.26]; p.cabeza = { giro: 0.22 * Math.sin(t * 6.3) * k, asiente: 0.05 * Math.sin(t * 9) * k, ladea: 0.12 * Math.sin(t * 4.7) * k }; p.ojos = { x: 0.6 * Math.sin(t * 6.3) * k, y: 0.1, abiertos: 1 }; p.jadeo = 0.5 * k; };
   if (pa === "P1") inquieto(1 - 0.75 * sg(t, T.g2, T.g2 + 0.5)); else if (pa === "P4" || pa === "Q1") inquieto(0.7);
   else if (pa === "P1k") { p.cabeza = { giro: 0, asiente: 0.04, ladea: 0.22 * eio(sg(t, T.p1k + 0.25, T.p1k + 0.5)) }; p.cejas = 0.8; p.orejas = 0.95; }
   else if (pa === "P1g" || pa === "Q1g") {   // en la pausa gira la cabeza y lo mira a él
