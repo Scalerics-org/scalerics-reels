@@ -51,5 +51,5 @@ MAXI: Pronto. Es el del fondo.
 [pausa de 0,9 s, sin música · los dos miran el pasillo vacío]
 MAXI: Siempre te vas último, jefe.
 [desde arriba, por última vez: el pasillo vacío, los números pintados, y allá arriba, solo, el azul · Óscar camina hacia él, chiquito · se le prenden los faros]
-[cierre · 50,2-52,9 · Óscar a cámara en la boca del pasillo · tarjeta "Comentá" / "FONDO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · los últimos 1,7 s, abajo: "Un sistema a medida para el patio de tu taller" / "scalerics.com" en verde]
+[cierre · 50,2-52,9 · Óscar a cámara en la boca del pasillo · tarjeta "Comentá" / "FONDO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · los últimos 1,9 s, abajo: "Un sistema a medida para el patio de tu taller" / "scalerics.com" en verde]
 ÓSCAR: Comentá FONDO y te mando cómo funciona. [el resto va en la tarjeta]

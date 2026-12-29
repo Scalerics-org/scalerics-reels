@@ -33,7 +33,7 @@ function renderAt(tIn) {
   const P = tab || pa === "Q2g" ? {} : patio(t, pa); for (const k in AUTOS) ponerAuto(k, P[k]);
   FARO_O.emissiveIntensity = pa === "Q5a" && t >= T.faros ? 3 : 0.4; HAZ.visible = pa === "Q5a" && t >= T.faros;
   // ---- personajes ----
-  for (const p of TODOS) { p.raiz.visible = false; for (const b of p.brazos) b.mano.visible = true; } walter.campera.children[2].visible = !["P3b", "P4", "P4o", "Q3m", "Q3w"].includes(pa);
+  for (const p of TODOS) { p.raiz.visible = false; for (const b of p.brazos) for (const o of [b.mano, b.puno, b.sup1, b.codo, b.ante, b.bola]) o.visible = true; } BRAZO_T.g.visible = false; walter.campera.children[2].visible = !["P3b", "P4", "P4o", "Q3m", "Q3w"].includes(pa);
   for (const k in PALMAS) PALMAS[k].visible = false; for (const o of [LL_1, LL_1M, LL_W, LL_O, LL_M, LATA, TABM, PINZAS.o, PINZAS.m, PINZAS.w, PULGAR_O, MANO_G]) o.visible = false;
   const ponerP = (per, pr) => { if (pr) { per.raiz.visible = true; per.raiz.rotation.set(0, 0, 0); per.poner(pr); } return pr; };
   if (!tab) {
@@ -47,7 +47,7 @@ function renderAt(tIn) {
       const p = H.localToWorld(V3(0.002, -0.002, 0.002)), osc = 0.1 * Math.sin(t * 5.5) * (per === maxi ? 0.4 : 1), r0 = 0.024 * L.scale.x, gi = Math.atan2(c.x, c.z) + (per === maxi ? 1.6 * Math.sin((t - T.p2) * 4.2) * (1 - sg(t, T.m3 + 0.4, T.m3 + 0.7)) : 0); L.visible = true; L.rotation.set(0, gi, osc, "YXZ"); L.position.copy(p).add(V3(0, -r0, 0));
     }
     if (po && po.pulgar > 0.3) { oscar.brazos[1].mano.visible = false; PULGAR_O.visible = true; PULGAR_O.scale.set(1.25, 1.25, 1.25); PULGAR_O.position.copy(manoPos(oscar, 1)); orientar(PULGAR_O, V3(-0.45, 0.8, -0.6), V3(0.15, 0.2, 1)); }
-    if (po && po.tab) { const p = manoPos(oscar, 1), v = Math.max(0, po.tab - 1); oscar.brazos[1].mano.visible = false; TABM.visible = true; TABM.position.copy(p).add(V3(0, 0.3, 0)); TABM.lookAt(camera.position.x - 1.2 * v, camera.position.y, camera.position.z); TABM.rotateX(-0.12); TABM.position.set(0, 0, 0); TABM.updateMatrixWorld(true); { const q0 = TABM.localToWorld(TAB_M.clone()); TABM.position.copy(p).sub(q0); } }   // (r1) la muñeca de la tablet, en la del brazo
+    if (po && po.tab) { const p = manoPos(oscar, 1), v = Math.max(0, po.tab - 1); oscar.brazos[1].mano.visible = oscar.brazos[1].puno.visible = false; TABM.visible = true; TABM.position.copy(p).add(V3(0, 0.3, 0)); TABM.lookAt(camera.position.x - 1.2 * v, camera.position.y, camera.position.z); TABM.rotateX(-0.12); TABM.position.set(0, 0, 0); TABM.updateMatrixWorld(true); { const q0 = TABM.localToWorld(TAB_M.clone()); TABM.position.copy(p).sub(q0); } { const b = oscar.brazos[1], L = (x, y, z) => oscar.cuerpo.localToWorld(V3(x, y, z)); for (const o of [b.sup1, b.codo, b.ante, b.bola]) o.visible = false; ponerBrazoLibre(BRAZO_T, L(-0.215, 0.44, 0), pa === "Q1o" ? L(-0.4, -0.02, 0.12) : L(-0.31, -0.13, 0.08), p, V3(0, 1, 0), V3(0, 0, 1)); BRAZO_T.mano.visible = BRAZO_T.puno.visible = false; } }   // (r1) la muñeca de la tablet, en la del brazo
     if (pm && pm.lata) { const p = manoPos(maxi, 1); maxi.brazos[1].mano.visible = false; LATA.visible = true; LATA.rotation.set(0.3, 0.0, 0.0); LATA.position.set(0, 0, 0); LATA.updateMatrixWorld(true); { const q0 = LATA.localToWorld(LATA_M.clone()); LATA.position.copy(p).sub(q0); } }   // (r1) la mano, por afuera
     if (pw && pw.empuja) { palma("wI", walter, 0, 1.3, V3(0, 1, 0), V3(1, 0, 0)); palma("wD", walter, 1, 1.3, V3(0, 1, 0), V3(1, 0, 0)); }
     if (pw && pw.capo > 0.6) { palma("wI", walter, 0, 1.3, V3(1, -0.02, -0.15), V3(0, -1, 0)); palma("wD", walter, 1, 1.3, V3(1, -0.02, 0.15), V3(0, -1, 0)); }
@@ -67,6 +67,8 @@ function renderAt(tIn) {
   renderer.render(scene, camera);
 }
 // los faros del azul (Q5a): un cono de luz en el piso
+// (r2) el brazo de la tablet: el codo abajo y la manga que llega a la mano
+const BRAZO_T = crearBrazoLibre(ELENCO.oscar.piel, MARCA.navy2);
 const HAZ_T = lienzo(128, 256, (x, w, h) => { x.fillStyle = "#000"; x.fillRect(0, 0, w, h); x.filter = "blur(9px)"; const g = x.createLinearGradient(0, h, 0, 0); g.addColorStop(0, "#fff"); g.addColorStop(0.45, "#999"); g.addColorStop(1, "#000"); x.fillStyle = g; x.beginPath(); x.moveTo(w * 0.32, h); x.lineTo(w * 0.68, h); x.lineTo(w * 0.94, 0); x.lineTo(w * 0.06, 0); x.fill(); });
 const HAZ = new THREE.Mesh((() => { const s = new THREE.Shape(); s.moveTo(-0.7, 0); s.lineTo(0.7, 0); s.lineTo(1.5, 7); s.lineTo(-1.5, 7); s.closePath(); const g = new THREE.ShapeGeometry(s), q = g.attributes.position; for (let i = 0; i < q.count; i++) g.attributes.uv.setXY(i, 0.5 + q.getX(i) / 3.2, q.getY(i) / 7); return g; })(), new THREE.MeshBasicMaterial({ color: 0xfff0b0, transparent: true, opacity: 0.7, depthWrite: false, side: THREE.DoubleSide, alphaMap: HAZ_T })); HAZ.rotation.x = Math.PI / 2; HAZ.position.set(0, 0.03, ZL[4] + 2.05); scene.add(HAZ);
 function globos(t, pa, P) {

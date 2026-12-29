@@ -21,7 +21,7 @@ const ROT_ = {
   cero: crearRotulo([["Autos", null, 56], ["movidos", null, 56], ["de más:", null, 56], ["0", VERDE, 200]], 50), min: crearRotulo([["Sacar uno:", null, 46], ["1 minuto", VERDE, 54]], 36),
 };
 const HORA = { w: "11:00", g: "12:30", s: "17:00", d: "18:30", o: "20:00" };
-const ET_H = {}, ET_OK = {}; for (const k in HORA) { ET_H[k] = crearRotulo([[HORA[k], null, 56]], 28); ET_OK[k] = crearRotulo([[HORA[k] + " ✓", VERDE, 52]], 24); }
+const ET_H = {}, ET_OK = {}; for (const k in HORA) { ET_H[k] = crearRotulo([[HORA[k], null, 56]], 28); ET_OK[k] = crearRotulo([[HORA[k] + " ✓", VERDE, 48]], 20); }
 const GUIA = crearGuia();
 // ================= CÁMARAS =================
 let planoActual = "P1";

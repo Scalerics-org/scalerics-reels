@@ -88,3 +88,13 @@ P2 3,82 · P2o 5,62 · P3 6,75 · P3b 8,20 · P4 10,19 · P4o 11,62 ("Mío." 12,
 - **Medidas:** voz-resto mínimo 6,2 LU (5,3 con máximos del tramo, en el arranque de "Van tres."; mediana 25,0); sin voz, máximo -31,2. check: 0 errores.
 - **Render final (30 fps):** 1589 cuadros, 52,97 s, -13,98 LUFS, pico -2,64 dBTP, lineal. Posterior al último cambio. Mirado en el mp4: 4 cuadros seguidos en cada corte y cambio (`python3 cortes-mp4.py`) y 2 por segundo todo el reel; antes, una pasada cada 0,5 s y un cuadro a cada lado de cada corte.
 - **Queda:** en Q4 la hora de los autos que ya salieron deja de verse con ellos. En 12,0-13,3 Óscar tapa media patente. En Q2g la mano se va por la izquierda sin soltar a la vista.
+
+# Retoque r2 (29-12; mismas voces, mismos cortes, 52,93 s; los tiempos de la "Corrección r1" valen)
+- **P4b:** los cuatro autos entran 0,25 s más tarde (desde T.p4b + 0,67), con sus sonidos: el beige ya no atraviesa al blanco.
+- **Tablet de Óscar (Q1, Q1o, Q2):** manga hasta la mano y brazo propio (`BRAZO_T`, 08-render) con el codo abajo; el del personaje se esconde.
+- **Llavero y chapita:** cadenita y aro que los unen a la argolla (`crearLlaveN`). · **Q2g:** manga más ancha, sin el lunar de piel.
+- **Q4:** las horas con ✓ a 48 px: "17:00 ✓" no roza el cartel. · **Q3w:** Walter menos inclinado, la cara lejos del antebrazo.
+- **Línea final:** entra 0,18 s antes (1,9 s). · **Q1a:** los sonidos del gris y del beige, con su auto.
+- Los `stem-*.wav` se borraron: `MEDIR=1 node gen.mjs` los rehace (hacen falta para medir.py). La portada no cambia.
+- **Render final (30 fps):** 1589 cuadros, 52,97 s, -13,97 LUFS, pico -2,68 dBTP, lineal; voz-resto mínimo 6,2 LU; sin voz, máximo -31,2; check 0 errores. Posterior al último cambio. Mirado en el mp4: P4b, Q2g, "17:00 ✓" y línea final cuadro a cuadro; Q1, Q1o, Q2, "Mío.", "El tuyo." y Q3w cada 2 a 4 cuadros; todo el reel cada 1 s.
+- **Queda (bajas de r1):** lente de Graciela sobre la boca, Óscar chico y oscuro al atardecer, "Mecánica Óscar" no se lee entero, auto blanco gris en la portada.

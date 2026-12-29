@@ -60,7 +60,7 @@ T.q5 = r2(T.q4 + 2.85); T.o15 = r2(T.q5 + 0.12); T.m16 = r2(fin("o15") + 0.14); 
 T.c = r2(T.q5a + 1.2); T.o18 = r2(T.c + 0.06);
 T.palabra = r2(T.o18 + 0.55);   // por la onda: el STT da tiempos redondeados
 const DUR = Math.ceil((Math.ceil((T.o18 + LEN.o18 + 0.28) * 30) / 30) * 1e4) / 1e4;
-T.cierre = r2(Math.max(T.palabra + 0.4, DUR - 1.75));
+T.cierre = r2(Math.max(T.palabra + 0.22, DUR - 1.9));
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
   const pcm = execFileSync("ffmpeg", ["-loglevel", "error", "-i", archivo, "-f", "s16le", "-ac", "1", "-ar", "8000", "-"], { maxBuffer: 1e8 });
@@ -275,7 +275,7 @@ whoosh(T.p3 - 0.04, -46); motorSfx(T.p3, T.p3b, -43); s("sfx/auto-pasa.wav", T.p
 whoosh(T.p3b - 0.04, -46); s("sfx/k-cloth_1.wav", T.p3b + 0.02, 0, { techo: -45 }); pasos(T.p3b + 0.3, T.p4, -41, 0.42); voz("w5", T.w5, 0.5);
 whoosh(T.p4 - 0.04, -47); chapa(T.p4 + 0.04, -42); voz("w6", T.w6, 0.5);
 aire(T.p4o, T.p4b); llaves(T.saca, 0.42, -38); voz("o7", T.o7, 0.5);
-grua(T.p4b - 0.06, -43); lleno(T.p4b, T.p5, 3.0, -40.5); s("sfx/auto-pasa.wav", T.p4b, 0, { desde: 2.0, dur: 0.6, fi: 0.05, fin: 0.2, techo: -41 }); for (let i = 0; i < 4; i++) s("sfx/auto-entra.wav", r2(T.p4b + 0.45 + i * 0.42), 0, { techo: -41, dur: 0.5, fi: 0.03, fin: 0.15, vel: 1.15 }); s("sfx/glitch-1.mp3", T.rot, 0, { techo: -38, desde: 0.18 }); chapa(T.rot, -40, 1); chapa(T.plata2, -38, 0.8);
+grua(T.p4b - 0.06, -43); lleno(T.p4b, T.p5, 3.0, -40.5); s("sfx/auto-pasa.wav", T.p4b, 0, { desde: 2.0, dur: 0.6, fi: 0.05, fin: 0.2, techo: -41 }); for (let i = 0; i < 4; i++) s("sfx/auto-entra.wav", r2(T.p4b + 0.7 + i * 0.42), 0, { techo: -41, dur: 0.5, fi: 0.03, fin: 0.15, vel: 1.15 }); s("sfx/glitch-1.mp3", T.rot, 0, { techo: -38, desde: 0.18 }); chapa(T.rot, -40, 1); chapa(T.plata2, -38, 0.8);
 calle(T.p5, P1); whoosh(T.p5 - 0.04, -45); lleno(T.p5, r2(T.g8 + LEN.g8 + 0.03), 0, -40); voz("g8", T.g8, 0.5); aire(r2(T.g8 + LEN.g8), P1); voz("o2", T.o2b, 0.5); grua(T.grua2 - 0.05); s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.6, fin: 0.2 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -43 });
@@ -286,7 +286,7 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
 lleno(P2 + 0.1, T.q3k + 0.02, 0.8, -43.5, { fi: 0.3 }); calle(P2, T.q1t, -48); llaves(P2 + 0.12, 0.3, -42); voz("w6", T.w6b, 0.5);
 whoosh(T.q1t - 0.04, -46); noti(T.tapa, -37); whoosh(T.q1o - 0.04, -47); llaves(T.q1o + 0.02, 0.25, -43); voz("o10", T.o10, 0.5);
-whoosh(T.q1a - 0.04, -47); s("sfx/bsb-marcha-atras.wav", T.q1a + 0.02, 0, { techo: -41, dur: 0.95, fi: 0.03, fin: 0.1, vel: 1.5 }); for (const d of [0.55, 0.78, 1.0]) s("sfx/auto-entra.wav", T.q1a + d, 0, { techo: -42, dur: 0.45, fi: 0.03, fin: 0.15, vel: 1.15 }); motorSfx(T.q1a, T.q2, -46);
+whoosh(T.q1a - 0.04, -47); s("sfx/bsb-marcha-atras.wav", T.q1a + 0.02, 0, { techo: -41, dur: 0.95, fi: 0.03, fin: 0.1, vel: 1.5 }); for (const d of [0.5, 0.7, 0.9]) s("sfx/auto-entra.wav", T.q1a + d, 0, { techo: -42, dur: 0.45, fi: 0.03, fin: 0.15, vel: 1.15 }); motorSfx(T.q1a, T.q2, -46);
 calle(T.q2, T.q2t, -48); whoosh(T.q2 - 0.04, -47); llaves(T.q2 + 0.05, 0.3, -42); voz("w11", T.w11, 0.5); voz("o12", T.o12, 0.5);
 whoosh(T.q2t - 0.04, -46); tic(T.q2t + 0.5, -38); ding(T.uno, -38);
 whoosh(T.q2g - 0.04, -47); s("sfx/k-metal-click.wav", T.cuelga, 0, { techo: -37, desde: 0.09 }); llaves(T.cuelga + 0.03, 0.3, -40); whoosh(T.q2a - 0.04, -46); for (let i = 0; i < 5; i++) tic(T.q2a + 0.05 + i * 0.05, -43);

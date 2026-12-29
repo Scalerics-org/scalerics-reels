@@ -87,8 +87,8 @@ const alMundo = (per, pr, A, B) => { pr.manoI = aCuerpoDe(per, pr, A); pr.manoD 
 // P4 y Q3m: de costado a la trompa, las dos manos sobre el capó del auto que está en z0 (del lado izquierdo de la pantalla)
 const ZT = (z0) => z0 + 1.55 * S_AUTO;
 const MANOS_CAPO = (z0, k = 0) => [V3(-0.66, Y_CAPO + 0.045, ZT(z0) - 0.6 + k), V3(-0.62, Y_CAPO + 0.045, ZT(z0) - 0.2 + k)];
-function enCapo(t, z0, u, ex) {   // u: 0 parado, 1 apoyado
-  const pr = BASE(-1.22, ZT(z0) - 0.16, 1.02, t); cara(pr, ex); pr.inclina = 0.03 + 0.2 * u; RELAJ(pr);
+function enCapo(t, z0, u, ex, inc = 0.2) {   // u: 0 parado, 1 apoyado
+  const pr = BASE(-1.22, ZT(z0) - 0.16, 1.02, t); cara(pr, ex); pr.inclina = 0.03 + inc * u; RELAJ(pr);
   const [A, B] = MANOS_CAPO(z0), a = aCuerpoDe(walter, pr, A), b = aCuerpoDe(walter, pr, B); pr.manoI = lerpV(pr.manoI, a, u); pr.manoD = lerpV(pr.manoD, b, u); { const h = 0.3 * Math.sin(Math.PI * u); pr.manoI[1] += h; pr.manoD[1] += h; pr.manoI[2] -= h * 0.5; pr.manoD[2] -= h * 0.5; } pr.codoI = [1, -0.3, -0.6]; pr.codoD = [-1, -0.3, -0.6]; pr.capo = u; return pr;
 }
 function poseWalter(t, pa) {
@@ -109,8 +109,8 @@ function poseWalter(t, pa) {
   if (pa === "Q3") { const pr = enMadre(t, true, E_CONTENTO); pr.manoI = [0.2, 0.3, 0.36]; pr.codoI = [1, -0.6, 0]; return SPKr(pr, [T.w1b, "w1", 0.85]); }
   if (pa === "Q3m") { const u = eio(sg(t, T.q3m + 0.12, T.apoya)), pr = enCapo(t, ZL[0], u, { ojos: { abiertos: 0.8, feliz: 0.05 }, cejas: { alto: 0.25, ang: 0.4 }, boca: { sonrisa: 0.05, ancho: 0.95 } }); cabezaA(pr, V3(0.9, 1.45, 2.6), 0.75, 1); return SPKr(pr, [T.w13, "w13", 0.85]); }
   if (pa === "Q3w") {   // mira el capó: es blanco, es el suyo. Levanta las manos
-    const u = 1 - eio(sg(t, T.q3w + 0.3, T.q3w + 0.48)), pr = enCapo(t, ZL[0], u, { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.9, ang: 0.25 }, boca: { sonrisa: 0.15, ancho: 0.8 } }); if (u < 1) { pr.manoI = lerpV(pr.manoI, [0.36, 0.5, 0.3], 1 - u); pr.manoD = lerpV(pr.manoD, [-0.36, 0.5, 0.3], 1 - u); pr.codoI = [1, -0.7, -0.1]; pr.codoD = [-1, -0.7, -0.1]; }
-    pr.arriba = 1 - u; cabezaA(pr, V3(-0.35, 0.95, ZT(ZL[0]) + 0.25), 0.8, 1); const v = eio(sg(t, T.q3w + 0.42, T.q3w + 0.58)); cabezaA(pr, VC(CAM_Q3M), 0.6, v); if (v > 0.5) { pr.boca = { sonrisa: 0.75, abierta: 0, ancho: 1.05 }; pr.cejas = { alto: 0.8, ang: 0.3 }; } return pr;
+    const u = 1 - eio(sg(t, T.q3w + 0.3, T.q3w + 0.48)), pr = enCapo(t, ZL[0], u, { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.9, ang: 0.25 }, boca: { sonrisa: 0.15, ancho: 0.8 } }, 0.04); if (u < 1) { pr.manoI = lerpV(pr.manoI, [0.36, 0.5, 0.3], 1 - u); pr.manoD = lerpV(pr.manoD, [-0.36, 0.5, 0.3], 1 - u); pr.codoI = [1, -0.7, -0.1]; pr.codoD = [-1, -0.7, -0.1]; }
+    pr.arriba = 1 - u; cabezaA(pr, V3(-0.35, 0.95, ZT(ZL[0]) + 0.25), 0.8, 1); pr.cabeza.asiente = Math.min(pr.cabeza.asiente, 0.24); pr.ojos.y = -0.7; const v = eio(sg(t, T.q3w + 0.42, T.q3w + 0.58)); cabezaA(pr, VC(CAM_Q3M), 0.6, v); if (v > 0.5) { pr.boca = { sonrisa: 0.75, abierta: 0, ancho: 1.05 }; pr.cejas = { alto: 0.8, ang: 0.3 }; } return pr;
   }
   return null;
 }
