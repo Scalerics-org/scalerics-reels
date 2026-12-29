@@ -17,7 +17,7 @@ En pantalla y en la voz **no hay estadísticas, dosis, productos ni consejos mé
 - **Vetstar**, Universidad de Illinois (dos páginas abiertas): se carga el peso con la fecha en que se tomó ("Enter the Date that the weight was taken into the Date field") y el botón "Weight History" lista todos los pesos. https://vetmed.illinois.edu/vetstar/WeightHistory.htm · https://vetmed.illinois.edu/vetstar/weight.htm
 - **Digitail**: gráficas de peso. **No se pudo abrir** (404 y una redirección que no se siguió): resumen del buscador. https://help.digitail.io/en/articles/5811620-health-card-overview
 - **Aviso cuando el peso cambió:** Instinct (página abierta): "Instinct places a persistent banner on the Treatment or Anesthesia Sheet" cuando el peso nuevo puede afectar una dosis en curso. Es lo más parecido al "¿Seguro?" del reel, no lo mismo. Una sola fuente. https://instinct.vet/blog/veterinary-patient-safety-instinct/
-- **Sin fuente externa:** que un sistema muestre en el mostrador la caja según el último peso y que avise por WhatsApp si el peso es viejo. Se presenta como lo que hacemos a medida, no como algo que "todos tienen". **El coordinador tiene que confirmar que lo ofrecemos así.**
+- **Sin fuente externa:** que un sistema muestre en el mostrador la caja según el último peso y que avise por WhatsApp si el peso es viejo. Se presenta como lo que hacemos a medida, no como algo que "todos tienen". Confirmado por el coordinador (29-12): se puede ofrecer.
 - Ninguna se nombra ni se muestra.
 
 ## Lo que hace el producto, y lo que no se promete
@@ -25,7 +25,7 @@ Cada pesada queda en la ficha con fecha. Si se pesa con el dueño a upa, el sist
 - **No recomienda productos ni dosis:** muestra lo que cargó la veterinaria. En pantalla: "Cargado por la Dra. Inés".
 - **No promete** cero devoluciones ni un ahorro. "6 → 0" es ese mes, en este caso.
 - **En comentarios, nunca** decir qué pipeta, qué dosis ni cada cuánto: "eso lo ve tu veterinaria".
-- En P2 se vende la caja equivocada y en P3 vuelve **sin usar**: se ve el sobre cerrado y lo dice el rótulo.
+- En P2 se vende la caja equivocada y en P3 vuelve **sin usar**: se ve el sobre cerrado. Los rótulos dicen "6 cajas devueltas este mes" y "Cajas devueltas este mes: 6 → 0".
 - No es un agente de IA.
 
 ## La cuenta del caso (inventada)
@@ -37,7 +37,7 @@ Cada pesada queda en la ficha con fecha. Si se pesa con el dueño a upa, el sist
 
 - "Bajaste nueve kilos, Coco.": 15 − 6 = 9. Es también lo que se sacó Gerardo: 89 − 80 = 9. Y Bruno: 79 − 70 = 9. Y Walter: 80 + 9 = 89.
 - **Cambio de caja:** 15 kg cae en "10 a 25 kg"; 6 kg, en "hasta 10 kg".
-- Coco: 6,0 kg, igual que en `vete-la-pastilla`. "La última vez: 5,9 kg" es anterior a ese día. En P4 pasó un mes y sigue en 6,0. Simón: 38 kg, dato nuevo; no se encontró un peso suyo en los guiones y planes de los otros reels de veterinaria.
+- Coco: 6,0 kg, igual que en `vete-la-pastilla`. "La última vez: 5,9 kg" es anterior a ese día. En P4 pasó un mes y sigue en 6,0. Simón: 38 kg (entra en "25 a 40 kg", se ve en el rótulo final), dato nuevo; no se encontró un peso suyo en los guiones y planes de los otros reels de veterinaria.
 - **La plata:** 6 cajas × $ 900 = **$ 5.400** en el mes. Precio inventado, sin contrastar. No es una estadística ni "lo que pierde una veterinaria".
 - Q1 es la misma escena de P1 con el sistema puesto. "Hace 1 mes" y "hace 14 meses" sin fecha exacta.
 
@@ -45,4 +45,4 @@ Cada pesada queda en la ficha con fecha. Si se pesa con el dueño a upa, el sist
 Ninguna. Cajas crema con franja navy, sin laboratorio ni droga. Chat genérico, sin colores ni logo de ninguna app.
 
 ## Voces y sonido
-Inés Sulafat · Gerardo Zubenelgenubi · Bruno Schedar · Walter Umbriel · cartel Rasalgethi (toma nueva). Efectos: no se bajó ninguno nuevo. `bsb-pip`: `gym-baja/fuentes.md` · `madera-golpe`: `contable-papeles/fuentes.md` · `bsb-papel`: `gym-pausa/fuentes.md` · el resto: los de `vete-cohetes/fuentes.md`.
+Inés Sulafat · Gerardo Zubenelgenubi · Bruno Schedar · Walter Umbriel · cartel Rasalgethi (toma nueva). Efectos: no se bajó ninguno nuevo. `bsb-suspiro`: `vete-cohetes/fuentes.md`. `bsb-pip`: `gym-baja/fuentes.md` · `madera-golpe`: `contable-papeles/fuentes.md` · `bsb-papel`: `gym-pausa/fuentes.md` · el resto: los de `vete-cohetes/fuentes.md`.

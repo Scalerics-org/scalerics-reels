@@ -30,7 +30,6 @@ function dibujarPesada(x, W, H, e) {
   cabGrande(x, W, "Coco", FOTO.coco, "peso de hoy");
   panel(x, 30, 252, W - 60, 332, "#ffffff", NAV2); cuentaEn(x, W, 386, { a: "95", b: "80", r: "15", quien: "Gerardo", bicho: "Coco", n: e.n }, { k: 0.92, ancho: W - 110 });
   panel(x, 30, 624, W - 60, 214, NAV2); texC(x, "La última vez:", W / 2, 686, 68, "#cfeebc", W - 120, 800); texC(x, "5,9 kg", W / 2, 776, 104, CRM, W - 120);
-  if (!(e.seg > 0)) panel(x, 30, 888, W - 60, 352, "#dfdccd", "#c9c6b6", 6, 60);
   if (e.seg > 0) { x.save(); x.translate(W / 2, 1066); x.scale(e.seg, e.seg); x.fillStyle = "#050a14"; x.beginPath(); x.roundRect(-W / 2 + 42, -164, W - 60, 352, 60); x.fill(); panel(x, -W / 2 + 30, -178, W - 60, 352, AMB, NAV, 12, 60); texC(x, "¿Seguro?", 0, 4, 184, NAV, W - 110); x.restore(); }
 }
 // Q1u · e = { ok }
@@ -38,7 +37,6 @@ function dibujarGuardado(x, W, H, e) {
   cabGrande(x, W, "Coco", FOTO.coco, "peso de hoy");
   panel(x, 30, 252, W - 60, 332, "#ffffff", NAV2); cuentaEn(x, W, 386, { a: "95", b: "89", r: "6", quien: "Gerardo", bicho: "Coco", n: 3, ok: true }, { k: 0.92, ancho: W - 110 });
   panel(x, 30, 624, W - 60, 366, NAV2); texC(x, "Coco pesa", W / 2, 700, 78, "#cfeebc", W - 120, 800); texC(x, "6,0 kg", W / 2, 856, 232, VRD, W - 100);
-  if (!(e.ok > 0)) panel(x, 30, 1034, W - 60, 212, "#dfdccd", "#c9c6b6", 6, 60);
   if (e.ok > 0) { x.save(); x.translate(W / 2, 1140); x.scale(e.ok, e.ok); panel(x, -W / 2 + 30, -106, W - 60, 212, VRD, NAV, 10, 60); texC(x, "Guardado hoy", -62, 4, 100, NAV, W - 260); tilde(x, W / 2 - 126, 0, 92, NAV, 24); x.restore(); }
 }
 // Q2f · la ficha en el mostrador
@@ -50,11 +48,10 @@ function dibujarFicha(x, W, H) {
 }
 // Q3 · el celular de Walter. e = { ap, ok }
 function dibujarAviso(x, W, H, e) {
-  cabGrande(x, W, "Veterinaria Inés", AV_VET); x.fillStyle = BG_CHAT; x.fillRect(0, 216, W, H);
+  cabGrande(x, W, "Veterinaria Inés", AV_VET, "WhatsApp automático"); x.fillStyle = BG_CHAT; x.fillRect(0, 216, W, H);
   x.fillStyle = "#ffffff"; x.strokeStyle = NAV2; x.lineWidth = 6; x.beginPath(); x.roundRect(26, 250, W - 74, 748, [10, 44, 44, 44]); x.fill(); x.stroke();
-  let y = 324; const r = (t, px, peso, col = NAV) => { texI(x, t, 64, y, px, col, W - 150, peso); };
-  r("Hola, Walter.", 72, 800); y += 92; r("Vas a precisar", 72, 700); y += 88; r("la pipeta de Simón.", 72, 700); y += 118; r("Su último peso es", 72, 700); y += 104;
-  x.fillStyle = AMB; x.beginPath(); x.roundRect(50, y - 54, W - 130, 108, 22); x.fill(); r("de hace 14 meses.", 78, 900); y += 122; r("Pasá por la balanza.", 74, 900);
+  let y = 346; const r = (t, px, peso, col = NAV) => { texI(x, t, 64, y, px, col, W - 150, peso); };
+  r("Hola, Walter.", 92, 800); y += 136; r("El peso de Simón", 84, 700); y += 118; r("es", 84, 700); x.fillStyle = AMB; x.beginPath(); x.roundRect(168, y - 62, W - 248, 124, 24); x.fill(); texI(x, "de hace 14 meses.", 186, y, 84, NAV, W - 286, 900); y += 160; r("¿Pasás por la", 92, 900); y += 112; r("balanza?", 92, 900);
   if (!e.ok) boton(x, 40, 1072, W - 86, 216, "Paso hoy", { px: 118, apretado: e.ap });
   else { panel(x, 40, 1072, W - 80, 216, VRD, NAV, 8, 60); texC(x, "¡Te esperamos!", W / 2 - 50, 1184, 96, NAV, W - 270); tilde(x, W - 122, 1178, 74, NAV, 20); }
 }
@@ -84,15 +81,15 @@ const CUENTAS = { g: { a: "95", b: "80", r: "15", quien: "Gerardo", bicho: "Coco
 const GL = {
   h1: chip("Coco no se queda quieto.", 60), h2: chip("Un mes después.", 66), h2b: chip("Un mes después.", 66),
   i1: crearGlobo(["¿Y vos cuánto [pesás?]"], 72), g2: crearGlobo(["[Ochenta.]"], 100), i3a: crearGlobo(["¿Quince?"], 104), i3b: crearGlobo(["¿Quince? [¿Coco?]"], 80), g4: crearGlobo(["Es el [pelo.]"], 96), g5: crearGlobo(["Ochenta [y nueve.]"], 84), i6: crearGlobo(["Bajaste [nueve kilos,]", "Coco."], 72),
-  g7: crearGlobo(["La pipeta de [Coco.]"], 70), b8: crearGlobo(["¿Cuánto [pesaba?]"], 76), g9a: crearGlobo(["¿Yo?"], 110), g9b: crearGlobo(["Ah… [Quince.]"], 100),
+  g7: crearGlobo(["La pipeta de [Coco.]"], 70), b8: crearGlobo(["¿Cuánto [pesaba?]"], 76), g9a: crearGlobo(["¿Yo?"], 110), g9b: crearGlobo(["Ah…"], 110), g9c: crearGlobo(["Ah… [Quince.]"], 100),
   plata1: roj(150), plata2: roj(312), plata: roj(520),
   b10: crearGlobo(["[Setenta.]"], 100), i12: crearGlobo(["No te [cree.]"], 96), g13: crearGlobo(["¿Lo mío [también] queda?"], 64), i14: crearGlobo(["Solo [Coco.]"], 88), b15: crearGlobo(["Seis kilos. [Esta.]"], 76),
   rq2: crearTarjeta(940, 232, () => {}, { fondo: "#16243d", borde: 0x5ce611 }),
-  w16: crearGlobo(["Solo, [no sube.]"], 80), w17: crearGlobo(["[Ochenta.]"], 100), g18: crearGlobo(["Sumale [nueve.]"], 96), rq4: crearRotulo([["Simón · 38,0 kg", "#efeee5", 80], ["Guardado hoy ✓", "#5ce611", 72]], 60),
+  w16: crearGlobo(["Solo, [no sube.]"], 80), w17: crearGlobo(["[Ochenta.]"], 100), g18: crearGlobo(["Sumale [nueve.]"], 96), rq4: crearRotulo([["Simón · 38,0 kg", "#efeee5", 80], ["Su caja: 25 a 40 kg ✓", "#5ce611", 66]], 60),
   cta: cuentaT(),
 };
 // los rótulos que entran por renglón. [texto, px, y, color]
-const REN_P = [["Nadie anotó el peso.", 76, 78, "#efeee5"], ["Este mes: 6 cajas abiertas,", 62, 182, ROJO_T], ["sin usar", 62, 256, ROJO_T], ["6 × $ 900 =", 72, 352, "#efeee5"], ["$ 5.400", 150, 450, ROJO_T]];
+const REN_P = [["El peso quedó en la planilla.", 58, 78, "#efeee5"], ["6 cajas devueltas", 74, 182, ROJO_T], ["este mes", 60, 256, ROJO_T], ["6 × $ 900 =", 72, 352, "#efeee5"], ["$ 5.400", 150, 450, ROJO_T]];
 const REN_N = [1, 3, 5];
 function renglonesEn(g, lista, clave, extra = null) { if (g.userData.clave === clave) return; g.userData.clave = clave; redibujar(g, (x, W) => { for (const [t, px, y, c] of lista) texC(x, t, W / 2, y, px, c, W - 60); if (extra) extra(x, W); }); }
 const flecha = (x, W) => { x.strokeStyle = VRD; x.lineWidth = 22; x.lineCap = "round"; x.lineJoin = "round"; x.beginPath(); x.moveTo(W / 2 - 60, 156); x.lineTo(W / 2 + 56, 156); x.moveTo(W / 2 + 20, 120); x.lineTo(W / 2 + 58, 156); x.lineTo(W / 2 + 20, 192); x.stroke(); };

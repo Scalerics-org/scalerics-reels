@@ -2,7 +2,7 @@
 // LUGARES
 // =====================================================================================================
 const PE = { x: 0.03, z: -0.02, y: PLAT };                       // el que se pesa
-const IN = { x: 0.76, z: -0.36, giro: -0.5 };                    // Inés al lado de la balanza
+const IN = { x: 0.72, z: -0.38, giro: -0.5 };                    // Inés al lado de la balanza
 const OT = { x: -0.86, z: -0.95, giro: 0.5 };                     // el que mira, atrás de la columna (Gerardo en P4 y Q4)
 const BQ = { x: -1.56, z: -0.86, giro: 0.6 };                     // Bruno en Q4g
 const WQ = { x: -0.02, z: -0.16 }, SQ = { x: 0.36, z: 0.12, giro: -0.12 };   // Walter y Simón arriba de la balanza
@@ -12,7 +12,7 @@ const CAJZ = 0.93, CAJX = [-0.385, 0, 0.385];
 // CÁMARA: PLANOS [nombre, desde, claves | null (inserto)]; clave [t, px, py, pz, mx, my, mz, fov]
 // =====================================================================================================
 const off = (k, d) => k.map((v, i) => v + (d[i] ?? 0));
-const KMA = [0.08, 1.5, 4.5, 0.07, 1.4, 0, 40];                  // EL ENCUADRE MADRE: P1 = P4 = Q1 = Q4 (y Q4f)
+const KMA = [0.085, 1.5, 4.62, 0.075, 1.4, 0, 40];                  // EL ENCUADRE MADRE: P1 = P4 = Q1 = Q4 (y Q4f)
 const KIN = [0.5, 1.6, 1.62, 0.66, 1.42, -0.42, 40];              // Inés, medio
 const KCO = [0.24, 1.24, 1.8, 0.16, 1.01, 0.3, 32];                 // Coco, contraplano
 const KGE = [0.14, 1.5, 2.0, 0.09, 1.47, 0.1, 40];                // Gerardo y Coco, primer plano

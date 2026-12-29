@@ -724,7 +724,9 @@ export function crearPersonaje(cfg) {
   });
   const _d = new THREE.Vector3(), _n = new THREE.Vector3(), _u = new THREE.Vector3(), _e = new THREE.Vector3(), _f = new THREE.Vector3(), _abajo = new THREE.Vector3(0, -1, 0), _q = new THREE.Quaternion();
   function hueso(m, a, dir, largo, radio, radio2 = radio) { m.position.copy(a); m.quaternion.setFromUnitVectors(_abajo, dir); m.scale.set(radio, largo, radio2); }
+  let LK = 1;   // (vete-cuanto-pesa r1) pose.largo: brazos un poco más largos para sostener algo adelante
   function ponerBrazo(b, objetivo, polo, dedo) {
+    const L1 = 0.285 * LK, L2 = 0.275 * LK;
     const S = b.hombro;
     _d.set(objetivo[0], objetivo[1], objetivo[2]).sub(S);
     let d = _d.length(); const dir = _d.clone().normalize();
@@ -798,7 +800,8 @@ export function crearPersonaje(cfg) {
     for (const r of reflejos) { r.visible = p.reflejo > 0.01; r.material.opacity = 0.9 * cl(p.reflejo); }
     mejillas.forEach((m) => (m.scale.y = 0.045 * (1 + Math.max(0, p.boca.sonrisa) * 0.3)));
     // brazos
-    ponerBrazo(brazos[0], p.manoI, p.codoI, p.dedoI);
+    LK = pose.largoI ?? pose.largo ?? 1;
+    ponerBrazo(brazos[0], p.manoI, p.codoI, p.dedoI); LK = pose.largo ?? 1;
     ponerBrazo(brazos[1], p.manoD, p.codoD, p.dedoD);
     return p;
   }
