@@ -40,7 +40,7 @@ T.q3 = r2(T.rq2 + 1.4); T.toca = r2(T.q3 + 1.75);
 T.q4 = r2(T.q3 + 2.42); T.w16 = r2(T.q4 + 0.16); T.i1d = r2(T.w16 + LEN.w16 + 0.12); T.w17 = r2(T.i1d + LEN.i1 + 0.2); T.cu4 = [r2(T.w17 + 0.1), r2(T.w17 + 0.34), r2(T.w17 + LEN.w17 + 0.1)]; T.pau = r2(T.cu4[2] + 0.06); T.q4g = r2(T.cu4[2] + 0.58); T.g18 = r2(T.q4g + 0.4); T.q4f = r2(T.g18 + LEN.g18 + 0.12); T.cu5 = r2(T.q4f + 0.3); T.rq4 = r2(T.cu5 + 0.4);
 // C Inés a cámara, la balanza vacía atrás
 T.c = r2(T.rq4 + 1.05); T.i19 = r2(T.c + 0.06);
-const DUR = Math.ceil((Math.ceil((T.i19 + LEN.i19 + 0.22) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.i19 + LEN.i19 + 0.12) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 1.6);
 
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -236,7 +236,7 @@ ambiente(0, P1);
 pop(0.04, -38); pip(0.03, -35); tela(0.3, -40); tela(0.95, -40); voz("i1", T.i1); voz("g2", T.g2); cuenta(T.cu1); whoosh(T.p1i); voz("i3", T.i3); tela(T.p1k + 0.05, -39); voz("g4", T.g4); tela(T.calla + 0.32, -38); voz("g5", T.g5);
 whoosh(T.p1f); ding(T.cu2 + 0.02, -33); voz("i6", T.i6);
 pop(T.p2 + 0.03, -40); whoosh(T.p2); voz("g7", T.g7); voz("b8", T.b8); whoosh(T.p2g); voz("g9", T.g9); tela(T.p2c + 0.02, -38); s("sfx/papel.wav", T.p2c + 0.14, 0, { techo: -36, dur: 0.35, fin: 0.12 }); caja(T.p2c + 0.46, -34);
-whoosh(T.p3); caja(T.cae, -32); papel(T.cae + 0.02, -34); T.ren.forEach((a, i) => { pop(a, i === 2 ? -36 : -39); s("sfx/k-tick-2.wav", a, 0, { techo: i === 2 ? -33 : -36, hp: 600 }); });
+whoosh(T.p3); caja(T.cae, -33.5); papel(T.cae + 0.06, -37); T.ren.forEach((a, i) => { pop(a, i === 2 ? -36 : -39); s("sfx/k-tick-2.wav", a, 0, { techo: i === 2 ? -34 : -39, hp: 600 }); });
 whoosh(T.p4); pip(T.p4 + 0.05, -35); tela(T.p4 + 0.5, -40); voz("i1", T.i1b); voz("b10", T.b10); cuenta(T.cu3); s("sfx/stinger.wav", T.p4i + 0.02, 0, { techo: -31.5, pico: -7, desde: 1.35, dur: 1.0, fin: 0.35 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -44 });
@@ -248,11 +248,11 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 s("bgm/pizzicato.wav", P2, 0, { loop: true, desde: 1.0, dur: r2(T.pau - P2), fi: 0.4, fin: 0.03, techo: -30 });
 s("bgm/pizzicato.wav", T.cu5, 0, { loop: true, desde: 1.0, dur: r2(DUR - T.cu5), fi: 0.05, fin: 0.35, techo: -30 });
 ambiente(P2, DUR);
-pip(P2 + 0.04, -35); tela(P2 + 0.5, -41); voz("i1", T.i1c); voz("g2", T.g2b); whoosh(T.q1t); tic(T.q1t + 0.08, -37, 0); s("sfx/k-tick-4.wav", T.seg, 0, { techo: -33, hp: 500 }); pop(T.seg, -36); whoosh(T.q1m); voz("i12", T.i12); tela(T.q1g + 0.1, -39); voz("g5", T.g5b); whoosh(T.q1u); toque(T.guarda - 0.04, -35); ding(T.guarda + 0.02, -32);
+pip(P2 + 0.04, -35); tela(P2 + 0.5, -41); voz("i1", T.i1c); voz("g2", T.g2b); whoosh(T.q1t); tic(T.q1t + 0.08, -37, 0); s("sfx/k-tick-4.wav", T.seg, 0, { techo: -35, hp: 500 }); pop(T.seg, -39); whoosh(T.q1m); voz("i12", T.i12); tela(T.q1g + 0.1, -39); voz("g5", T.g5b); whoosh(T.q1u); toque(T.guarda - 0.04, -35); ding(T.guarda + 0.02, -32);
 tela(T.q1b + 0.05, -39); s("sfx/paso-1.wav", T.q1b + 0.1, 0, { techo: -37 }); voz("g13", T.g13); voz("i14", T.i14); tela(T.i14 + LEN.i14 + 0.02, -39);
 pop(T.q2 + 0.03, -40); whoosh(T.q2); voz("g7", T.g7b); toque(T.q2f, -35); ding(T.q2f + 0.22, -35); voz("b15", T.b15); s("sfx/papel.wav", T.q2c + 0.02, 0, { techo: -36, dur: 0.35, fin: 0.12 }); pop(T.rq2, -38); ding(T.cero, -32);
-vibra(T.q3 + 0.02, -38, 0.35); noti(T.q3 + 0.08, -34); toque(T.toca - 0.04, -33); pop(T.toca + 0.12, -38); ding(T.toca + 0.14, -35);
-whoosh(T.q4); pip(T.q4 + 0.05, -35); voz("w16", T.w16); voz("i1", T.i1d); voz("w17", T.w17); cuenta(T.cu4); tela(T.q4g + 0.05, -40); voz("g18", T.g18); whoosh(T.q4f); pip(T.cu5 - 0.02, -37); ding(T.cu5 + 0.02, -32); pop(T.rq4, -38); toque(T.rq4 + 0.02, -37);
+vibra(T.q3 + 0.02, -38, 0.35); noti(T.q3 + 0.08, -35); toque(T.toca - 0.04, -33); pop(T.toca + 0.12, -38); ding(T.toca + 0.14, -35);
+pip(T.q4 + 0.02, -39); voz("w16", T.w16); voz("i1", T.i1d); voz("w17", T.w17); cuenta(T.cu4); tela(T.q4g + 0.05, -40); voz("g18", T.g18); whoosh(T.q4f); ding(T.cu5 + 0.02, -34); pop(T.rq4, -38); toque(T.rq4 + 0.02, -37);
 pip(T.c + 0.04, -38); voz("i19", T.i19); pop(T.c + 0.1, -40); pop(T.cierre + 0.05, -42);
 // la cama +4 dB (nunca por encima del techo)
 for (const x of S) { const [f, , , o] = x; if (o.voz || o.libre) continue; if (f.startsWith("bgm/")) { o.techo = o.sinDuck ? -36 : TECHO - 1.4; o.comp = true; o.libre = true; o.pico = -8; } }

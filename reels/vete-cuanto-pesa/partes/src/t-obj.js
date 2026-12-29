@@ -2,7 +2,7 @@
 // LOS OBJETOS: la balanza (LA protagonista) con su visor, las cajas, la planilla y la birome, la tablet
 // =====================================================================================================
 const PLAT = 0.076;   // el alto de la plataforma: arriba se paran los que se pesan
-const COL = { x: -0.56, z: 0.2, y: 1.2 };   // la columna del visor
+const COL = { x: -0.475, z: 0.24, y: 1.2 };   // la columna del visor
 const VIST = lienzo(760, 330, () => {});
 const BAL = new THREE.Group(); scene.add(BAL);
 {
@@ -11,7 +11,7 @@ const BAL = new THREE.Group(); scene.add(BAL);
   BAL.add(caja(0.3, 0.05, 0.3, M.navy, COL.x, 0.026, COL.z, 0.02)); BAL.add(caja(0.09, COL.y, 0.07, M.navy3, COL.x, COL.y / 2, COL.z, 0.02));
 }
 const VIS = new THREE.Group(); VIS.position.set(COL.x + 0.02, COL.y, COL.z + 0.06); VIS.rotation.set(-0.1, 0.06, 0); BAL.add(VIS);
-VIS.add(caja(0.6, 0.285, 0.07, M.navy, 0, 0, 0, 0.035)); VIS.add(caja(0.6, 0.03, 0.074, M.g, 0, -0.122, 0, 0.012));
+VIS.scale.setScalar(0.96); VIS.add(caja(0.6, 0.285, 0.07, M.navy, 0, 0, 0, 0.035)); VIS.add(caja(0.6, 0.03, 0.074, M.g, 0, -0.122, 0, 0.012));
 { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.222), new THREE.MeshBasicMaterial({ map: VIST, toneMapped: false })); p.position.set(0, 0.014, 0.0362); VIS.add(p); }
 sombras(BAL);
 let visTxt = "";
@@ -46,8 +46,9 @@ const CAJ = [0, 1, 2].map((i) => crearCaja(i));          // las tres del mostrad
 const CAJV = crearCaja(1, true);                          // la que vuelve (cae en la pila)
 const PILA = Array.from({ length: 5 }, () => crearCaja(1, true));   // las otras cinco
 { // tres acostadas abajo, dos arriba: ladrillos con la boca a un costado
-  const L = [[-0.4, 0, 0.02, 1], [0.03, 0, -0.01, -1], [0.45, 0, 0.03, -1], [-0.2, 1, 0.0, 1], [0.25, 1, 0.02, -1]];
-  L.forEach(([x, n, z, s], i) => { const p = PILA[i]; p.rotation.z = s * Math.PI / 2; p.rotation.y = 0; p.position.set(KB + x + s * 0.2, MOS.alto + CJ.w / 2 + n * (CJ.w + 0.004), 0.86 + z); p.scale.setScalar(0.94); });
+  const L = [[-0.355, 0, 0.02, 1], [0.0, 0, -0.01, 1], [0.355, 0, 0.03, -1], [-0.185, 1, 0.0, 1], [0.185, 1, 0.02, -1]];
+  L.forEach(([x, n, z, s], i) => { const p = PILA[i]; p.rotation.z = s * Math.PI / 2; p.rotation.y = 0; p.position.set(KB + x + s * CJ.h * 0.4, 0, 0.88 + z); p.scale.setScalar(0.8); });
+  for (const o of PILA[1].children) if (o.isGroup) o.visible = false;   // la del medio tiene la boca contra la de al lado
 }
 // ---- la planilla (parte 1) y la birome; la tablet (parte 2) ----
 const PLAN = new THREE.Group(); { PLAN.add(caja(0.27, 0.36, 0.014, M.navy2, 0, 0, 0, 0.01)); PLAN.add(caja(0.235, 0.3, 0.004, M.blanco, 0, -0.012, 0.009, 0.002)); PLAN.add(caja(0.11, 0.032, 0.02, M.metal, 0, 0.165, 0.008, 0.006)); for (let i = 0; i < 6; i++) PLAN.add(caja(0.18, 0.007, 0.002, M.edge, 0, 0.09 - i * 0.04, 0.0118, 0.001)); PLAN.add(caja(0.2, 0.05, 0.004, M.g, 0, 0.03, -0.0085, 0.002)); sombras(PLAN); scene.add(PLAN); }
