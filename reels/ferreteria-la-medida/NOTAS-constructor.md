@@ -57,3 +57,21 @@ El mp4 dejado es de revisión: 15 fps, 51,87 s, ~3 min 30 s de render, lineal; e
 - P4f: queda mucho piso vacío abajo (con la cámara más cerca se cortan Susana y Graciela).
 - Las paredes navy ocupan bastante cuadro en los planos de la entrada.
 - Nadie escuchó las voces.
+
+# Corrección r1 (29-12; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba
+**51,9 s** · parte 1 0-22,44 · cartel 22,44-24,89 · parte 2 24,89-48,93 · cierre 3,0 · parte 2 + cierre 27,0 s = **52 %**. Beats en `T` (assets/tiempos3d.js). Sin voces nuevas ni STT; varias un poco más rápidas (`partes/procesar.sh`): s4 1,12 · g10, w13 y w15 1,10 · g14 1,06 · g16 1,05 · g19 1,12 · cartel 1,29.
+- **Q2g:** la tablet cuelga atrás (`TAB_PARED`) y Gustavo, delante, estira el brazo entero; el mismo dibujo de orden que en Q2t, con "WALTER" y "82 × 25 cm" libres.
+- **Sobra / Falta:** mano adelantada, más grande y lejos de la cara (`pinzaG`), con rayitas verdes entre las yemas; la tabla abajo del brazo, la mano en el canto. El rótulo de la plata, más abajo; la mano y media tabla quedan a la vista.
+- **Chips de hora** recién con Walter; la sierra va sin chip. El pedacito resbala y queda en la mesa; el aserrín termina de caer.
+- **Q3o (plano nuevo, 0,5 s):** Gustavo ofrece el estante con las dos manos; corte limpio, Walter ya lo tiene.
+- **Q3h (1,7 s):** cámara casi de frente, el estante metido entre el mueble y la heladera; "82 cm" / "A la primera" / "Tablas perdidas: 0". Sin la etiqueta (de canto no se leía).
+- **"La medida." y "Es un abrazo.":** más abiertos, con las dos palmas.
+- **Cinta:** la caja en la mano de Gustavo y la hoja que sale de la caja, en el "84" y en el final. En Q1b, la caja apoyada en el canto del mueble, lejos de la cara.
+- **Precio $ 840** (780 + 60) en pantalla, guion y fuentes.md; sin "Envío a casa". Ayuda: "¿Entre paredes? Medí dos veces y poné la menor." Tarjeta: "Tu tienda online, con cortes a medida".
+- **Graciela:** rayitas blancas con borde navy, manos más grandes. **Walter** sin corbata (la tira negra); la portada se rehízo.
+- **Tres estantes (1,4 s):** en un atril, un golpe por tabla y ~1,1 s quietos; la sierra suena antes del corte.
+- **Sonido:** stinger desde su golpe (21,98, sobre la cara), tics al caer las rayitas, sin pasos en Q4, "84 cm" 0,8 s.
+- **Susana** entra más separada de Walter y saluda con la mano más arriba.
+- **No hecho:** la franja de tablas de arriba sigue en los planos abiertos (solo se achicó) · "Pago / Retira" en la tablet, 0,8 s (vuelve a verse en Q2g) · la línea final, 1,6 s · la plata, 2,3 s, junto con la burbuja · la mano de Susana todavía toca el borde del pelo.
+- **Medidas:** voz-resto mínimo 6,1 LU (en la cola de "se mueve", 34,5 s, contra el golpe de las tablas; mediana 20,1); mp4 -14,0 LUFS, pico -3,2 dBTP, sin voz máximo -30,9 (el golpe del estante, 42,0). check: 0 errores.
+- **Render (30 fps):** 6 min 38 s, 1559 cuadros. Mirado: cada 0,5 s y 8 cuadros en cada corte y cambio en un primer render; ahí el ojo de Walter se salía de la cara en "Sobra / Falta" (corregido, con el render rehecho). En el mp4 final, una hoja cada 0,5 s y esos dos arranques cuadro a cuadro.

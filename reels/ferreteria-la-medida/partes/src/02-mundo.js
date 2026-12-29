@@ -23,12 +23,14 @@ const TB = {
 // ---- la cinta métrica: el cuerpo navy y la hoja verde de marca ----
 const CINTA = new THREE.Group(); { CINTA.add(caja(0.13, 0.13, 0.07, M.navy, 0, 0, 0, 0.035)); const d = mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.075, 24), M.g); d.rotation.x = Math.PI / 2; CINTA.add(d); sombras(CINTA); } scene.add(CINTA);
 const hojaT = lienzo(2048, 128, (x, w, h) => { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; for (let i = 0; i <= 84; i++) x.fillRect(i * (w / 84) - 2, 0, i % 10 ? 4 : 8, i % 5 ? 34 : i % 10 ? 52 : 74); x.fillRect(0, 0, w, 5); x.fillRect(0, h - 5, w, 5); });
+hojaT.wrapS = THREE.RepeatWrapping;
 const HOJA = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 0.005), new THREE.MeshStandardMaterial({ map: hojaT, roughness: 0.5, emissive: 0x2a6a08, emissiveIntensity: 0.4 })); HOJA.castShadow = true; scene.add(HOJA);
 // estira la hoja entre dos puntos (alto = ancho de la hoja)
-function hoja(a, b, alto = 0.05) { const d = b.clone().sub(a); HOJA.visible = d.length() > 0.02; HOJA.position.copy(a).add(b).multiplyScalar(0.5); HOJA.scale.set(d.length(), alto, 1); HOJA.rotation.set(0, Math.atan2(-d.z, d.x), Math.atan2(d.y, Math.hypot(d.x, d.z))); }
+function hoja(a, b, alto = 0.05) { const d = b.clone().sub(a); HOJA.visible = d.length() > 0.02; HOJA.position.copy(a).add(b).multiplyScalar(0.5); HOJA.scale.set(d.length(), alto, 1); hojaT.repeat.x = d.length() / 0.84; HOJA.rotation.set(0, Math.atan2(-d.z, d.x), Math.atan2(d.y, Math.hypot(d.x, d.z))); }
 // ---- la medida que se ve: rayitas verdes en el aire, de palma a palma; cuando se pierde, se caen ----
-const NR = 9, RAYAS = [0, 1, 2].map(() => { const g = new THREE.Group(); for (let i = 0; i < NR; i++) { const m = new THREE.Mesh(rbox(1, 0.022, 0.012, 0.006, 2), new THREE.MeshBasicMaterial({ color: C.g, toneMapped: false })); g.add(m); } g.visible = false; scene.add(g); return g; });
-function rayas(j, a, b, cae = 0) { const g = RAYAS[j], L = a.distanceTo(b), d = L / (NR + (NR - 1) * 0.75), y = Math.atan2(-(b.z - a.z), b.x - a.x), z = Math.atan2(b.y - a.y, Math.hypot(b.x - a.x, b.z - a.z)); g.visible = cae < 1; g.children.forEach((m, i) => { const u = (0.5 * d + i * 1.75 * d) / L, k = ((i * 37) % 11) / 11, q = cae <= 0 ? 0 : cl(cae * 1.5 - k * 0.4); m.position.lerpVectors(a, b, u); m.position.y -= 1.6 * q * q; m.position.x += (k - 0.5) * 0.3 * q; m.scale.set(d * (1 - 0.3 * q), 1, 1); m.rotation.set(0, y, z + (k - 0.4) * 7 * q); }); }
+const NR = 9, RAYAS = [0, 1, 2].map((gi) => { const g = new THREE.Group(); if (gi === 1) for (let i = 0; i < 7; i++) { const m = new THREE.Mesh(rbox(1, 0.036, 0.016, 0.004, 2), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); const b = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.064, 0.006), new THREE.MeshBasicMaterial({ color: C.navy })); b.position.z = -0.008; m.add(b); g.add(m); }
+  else for (let i = 0; i < NR; i++) { const m = new THREE.Mesh(rbox(1, 0.022, 0.012, 0.006, 2), new THREE.MeshBasicMaterial({ color: C.g, toneMapped: false })); g.add(m); } g.visible = false; scene.add(g); return g; });
+function rayas(j, a, b, cae = 0) { const g = RAYAS[j], N = g.children.length, L = a.distanceTo(b), d = L / (N + (N - 1) * 0.75), y = Math.atan2(-(b.z - a.z), b.x - a.x), z = Math.atan2(b.y - a.y, Math.hypot(b.x - a.x, b.z - a.z)); g.visible = cae < 1; g.children.forEach((m, i) => { const u = (0.5 * d + i * 1.75 * d) / L, k = ((i * 37) % 11) / 11, q = cae <= 0 ? 0 : cl(cae * 1.5 - k * 0.4); m.position.lerpVectors(a, b, u); m.position.y -= 1.6 * q * q; m.position.x += (k - 0.5) * 0.3 * q; m.scale.set(d * (1 - 0.3 * q), 1, 1); m.rotation.set(0, y, z + (k - 0.4) * 7 * q); }); }
 // tablas paradas contra una pared: n tablas desde x0 hacia dir
 function tablasParadas(g, x0, x1, z, sem, { alto = 2.1, ry = 0 } = {}) { semilla = sem; const p = new THREE.Group(); for (let x = x0; x < x1;) { const w = 0.1 + az() * 0.09, h = alto - az() * 0.55, k = Math.floor(az() * 3); const b = mesh(rbox(w, h, 0.03, 0.004, 1), PINOV[k], x + w / 2, h / 2, az() * 0.05); b.rotation.x = -0.05 - az() * 0.02; p.add(b); x += w + 0.012; } p.position.z = z; p.rotation.y = ry; g.add(p); return p; }
 // ---- LA ENTRADA ----
@@ -59,12 +61,15 @@ const XG = 20, MOS = { h: 0.98, z: 0, P: 0.6 }, MOST = new THREE.Group(); scene.
 {
   const g = MOST, Z = -1.75; g.add(cajaS(8, 4.4, 0.1, M.fondo, XG, 2.2, Z - 0.05));
   tablasParadas(g, XG - 1.9, XG - 0.5, Z + 0.1, 23, { alto: 2.75 }); tablasParadas(g, XG + 0.52, XG + 1.9, Z + 0.1, 67, { alto: 2.75 });
-  g.add(caja(1.02, 0.04, 0.24, M.madera, XG, 2.3, Z + 0.12, 0.008)); semilla = 91; for (let x = XG - 0.46; x < XG + 0.36;) { const w = 0.12 + az() * 0.1, h = 0.12 + az() * 0.13, k = Math.floor(az() * 4); g.add(caja(w, h, 0.18, [M.kraft, M.edge, M.gd, M.cr2][k], x + w / 2, 2.32 + h / 2, Z + 0.12, 0.012)); x += w + 0.03; }
+  g.add(caja(1.02, 0.04, 0.24, M.madera, XG, 2.62, Z + 0.12, 0.008)); semilla = 91; for (let x = XG - 0.46; x < XG + 0.36;) { const w = 0.12 + az() * 0.1, h = 0.12 + az() * 0.13, k = Math.floor(az() * 4); g.add(caja(w, h, 0.18, [M.kraft, M.edge, M.gd, M.cr2][k], x + w / 2, 2.64 + h / 2, Z + 0.12, 0.012)); x += w + 0.03; }
   for (const y of [0.9, 1.72]) for (const s of [-1, 1]) g.add(caja(1.45, 0.05, 0.05, M.navy, XG + s * 1.22, y, Z + 0.22, 0.01));
   g.add(caja(3.8, 0.06, MOS.P, M.madera, XG, MOS.h - 0.03, 0, 0.015)); g.add(caja(3.7, MOS.h - 0.06, MOS.P - 0.1, M.edge, XG, (MOS.h - 0.06) / 2, 0, 0.01)); g.add(caja(3.74, 0.06, 0.02, M.g, XG, 0.86, MOS.P / 2 - 0.043, 0.008));
   const piso = mesh(new THREE.PlaneGeometry(9, 9), M.piso, XG, 0, 2); piso.rotation.x = -Math.PI / 2; g.add(piso);
   fusionar(g);
 }
+// el atril donde esperan los tres estantes (Q2e): dos parantes y un listón por estante
+const ATRIL = new THREE.Group(); scene.add(ATRIL); ATRIL.visible = false; const YE = { walter: 1.02, susana: 1.31, graciela: 1.75 };
+for (const s of [-1, 1]) ATRIL.add(caja(0.06, 1.24, 0.05, M.edge, XG + s * 0.15, MOS.h + 0.62, -0.02, 0.01)); for (const [k, w] of [["walter", 0.9], ["susana", 0.7], ["graciela", 0.5]]) ATRIL.add(caja(w, 0.035, 0.11, M.edge, XG, YE[k] - 0.02, 0.05, 0.008));
 // ---- LA SIERRA: mesa navy con ranura, guarda crema, medio disco que gira. El corte va a lo largo de z en x = XS + 0.2 ----
 const XS = 30, SIE = new THREE.Group(), XC = XS + 0.17, YM = 0.92; scene.add(SIE);
 const DISCO = new THREE.Group();
@@ -84,11 +89,11 @@ const CORTA = { a: mesh(new THREE.BoxGeometry(0.7, 0.03, 0.25), PINO[0]), b: mes
 const ASERRIN = new THREE.InstancedMesh(new THREE.BoxGeometry(0.008, 0.008, 0.008), PINO[0], 40); ASERRIN.frustumCulled = false; ASERRIN.visible = false; scene.add(ASERRIN);
 // ---- LA COCINA DE WALTER: el hueco de 82 entre la pared y la heladera ----
 const XL = 40, GAP = 0.41, LIV = new THREE.Group(), LIVF = new THREE.Group(), LIVO = new THREE.Group(); scene.add(LIV); LIV.add(LIVF);
-M.tiza = new THREE.MeshStandardMaterial({ color: 0xe9e3d2, roughness: 1 }); M.crema2 = mat(0xdcd4bf, 0.95); M.helad = mat(0xf4f3ee, 0.4); M.azul = mat(0x3d5c86, 0.85);
+M.tiza = new THREE.MeshStandardMaterial({ color: 0xe9e3d2, roughness: 1 }); M.crema2 = mat(0xdcd4bf, 0.95); M.helad = mat(0xf4f3ee, 0.4); M.azul = mat(0x3d5c86, 0.85); M.g2azul = mat(0x6d8db8, 0.8);
 {
   const g = LIV; g.add(caja(1.6, 3.2, 0.7, M.azul, XL - GAP - 0.8, 1.6, -0.35, 0.008)); g.add(caja(1.62, 0.12, 0.72, M.navy3, XL - GAP - 0.8, 0.06, -0.345, 0.006));   // la pared de costado
   g.add(caja(0.78, 1.82, 0.7, M.helad, XL + GAP + 0.39, 0.93, -0.35, 0.045)); g.add(caja(0.74, 0.012, 0.01, M.cr3, XL + GAP + 0.39, 1.28, 0.003, 0.002)); g.add(caja(0.035, 0.3, 0.05, M.navy, XL + GAP + 0.09, 1.5, 0.03, 0.015)); g.add(caja(0.035, 0.42, 0.05, M.navy, XL + GAP + 0.09, 0.98, 0.03, 0.015));   // la heladera y sus manijas
-  g.add(caja(0.09, 0.09, 0.012, M.g, XL + GAP + 0.42, 1.52, 0.006, 0.01)); g.add(caja(0.13, 0.17, 0.006, M.kraft, XL + GAP + 0.57, 1.5, 0.004, 0.004)); g.add(caja(0.05, 0.05, 0.012, M.navy3, XL + GAP + 0.57, 1.57, 0.01, 0.01));
+  g.add(cajaS(0.02, 3.1, 0.012, M.g2azul, XL - GAP - 0.01, 1.6, 0.002));
   const piso = mesh(new THREE.PlaneGeometry(9, 9), M.madera, XL, 0, 1); piso.rotation.x = -Math.PI / 2; g.add(piso);
   const fondo = mesh(new THREE.PlaneGeometry(9, 4.4), M.tiza, XL, 2.2, -0.72); LIVF.add(fondo);
   // la otra pared de la cocina (de frente a la cámara que mira desde adentro del hueco): la ventana de noche y los azulejos

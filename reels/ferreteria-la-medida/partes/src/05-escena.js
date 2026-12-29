@@ -25,7 +25,7 @@ const susana = mkP({ nombre: "Susana", piel: PIEL.clara, pelo: 0xd2cfc8, peinado
 // Graciela: ELENCO.clienta, la de siempre
 const graciela = mkP({ ...ELENCO.clienta, sinPatillas: true });
 // Walter (el de taller-mas-o-menos), con el arreglo del cuello y el ruedo de la campera
-const walter = mkP({ ...ELENCO.walter, ojeras: null, mejillasBajas: true, nucaSuave: true, corbataAlta: true });
+const walter = mkP({ ...ELENCO.walter, ojeras: null, mejillasBajas: true, nucaSuave: true, corbataAlta: true, corbata: null });   // sábado: sin corbata (la tira negra torcida se leía como un cierre roto)
 const TODOS = [walter, gustavo, susana, graciela];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 for (const s of [-1, 1]) { const pts = [[0.482, 0.166], [0.42, 0.232], [0.3, 0.262], [0.2, 0.275], [0.1, 0.272], [0.02, 0.249], [-0.045, 0.236]].map(([y, r]) => V3(s * Math.sin(0.345) * r, y, Math.cos(0.345) * r * 0.865)); gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.017, 10), M.navy2)); }   // la solapa del chaleco: borde limpio
@@ -49,17 +49,17 @@ gustavo.cabeza.traverse((o) => { if (o.isMesh && Math.abs((o.geometry.parameters
 }
 // ---- LAS MANOS. PAL: palmas abiertas (el gesto de la medida) · MG: las que hacen algo ----
 const PAL = {}; for (const [k, per] of [["w", walter], ["s", susana], ["c", graciela], ["g", gustavo]]) for (const i of [0, 1]) { const h = crearManoAbierta(per.cfg.piel); h.visible = false; scene.add(h); PAL[k + i] = h; }
-const MG = { pin: crearMano(PIEL.clara, "pinza"), tab: crearMano(PIEL.clara, "agarre", 0.02), ind: crearMano(PIEL.media, "indice"), cin: crearMano(PIEL.media, "agarre", 0.03), cinW: crearMano(PIEL.clara, "agarre", 0.03), tabG: crearMano(PIEL.media, "agarre", 0.02), empI: crearManoAbierta(PIEL.media), empD: crearManoAbierta(PIEL.media) };
+const MG = { pin: crearMano(PIEL.clara, "pinzaG"), tab: crearMano(PIEL.clara, "agarre", 0.02), ind: crearMano(PIEL.media, "indice"), cin: crearMano(PIEL.media, "agarre", 0.03), cinW: crearMano(PIEL.clara, "agarre", 0.03), tabG: crearMano(PIEL.media, "agarre", 0.02), empI: crearManoAbierta(PIEL.media), empD: crearManoAbierta(PIEL.media) };
 scene.add(MG.empI, MG.empD);
 // ================= DÓNDE ESTÁ CADA UNO =================
 const W0 = { x: 0, z: 0 };                                            // Walter en el encuadre madre
-const W2 = { x: -0.17, z: 0 }, S2 = { x: 0.72, z: -0.3 };            // con Susana (P2, Q3s)
+const W2 = { x: -0.19, z: 0 }, S2 = { x: 0.77, z: -0.3 };            // con Susana (P2, Q3s)
 const WD = { x: -0.3, z: 0 }, GD = { x: 0.76, z: 0.05 };              // Gustavo se acerca con la cinta (P1d)
-const W3_ = { x: -0.05, z: 0 }, W3D = { x: -0.42, z: 0 }, G3D = { x: 0.5, z: -0.05 };
-const WF = { x: 0, z: 0.6 }, SF = { x: -0.74, z: -0.45 }, GF = { x: 0.7, z: -0.45 };   // los tres quietos (P4f)
+const W3_ = { x: -0.05, z: 0 }, W3D = { x: -0.36, z: 0 }, G3D = { x: 0.56, z: -0.05 };
+const WF = { x: 0, z: 0.6 }, SF = { x: -0.7, z: -0.45 }, GF = { x: 0.7, z: -0.45 };   // los tres quietos (P4f)
 const GM = { x: XG, z: -0.74 };                                       // Gustavo atrás del mostrador
-const TAB_POS = V3(XG + 0.28, MOS.h, -0.17);
-const WQ1 = { x: XL, z: 0.22 }, WQB = { x: XL - 0.68, z: 0.36 };
+const TAB_POS = V3(XG + 0.28, MOS.h, -0.17), TAB_PARED = V3(XG + 0.43, 0.9, -1.42), GQ2 = { x: XG - 0.3, z: -1.2 };
+const WQ1 = { x: XL, z: 0.22 }, WQB = { x: XL - 0.8, z: 0.36 };
 const WA = { x: 0.12, z: 0 }, GA = { x: -0.86, z: 0.12 };            // el final: la cinta de mano a mano
 // ================= GLOBOS Y RÓTULOS =================
 const GL = {};
@@ -83,29 +83,29 @@ GL.g18 = crearGlobo(["¿De [cuánto?]"], 108);
 const ROJO = "#ee9a90", VER_ = "#5ce611";
 const ROT_ = {
   r84: crearRotulo([["84 cm", VER_, 216]], 90),
-  plata: crearRotulo([["Tabla que no sirvió: $ 780", null, 56], ["5 por semana:", null, 56], ["$ 15.600 al mes", ROJO, 104]], 56),
-  hueco: crearRotulo([["82 cm", VER_, 150], ["A la primera", null, 92]], 70),
+  plata: crearRotulo([["Tabla que no sirvió: $ 780", null, 58], ["5 por semana:", null, 52], ["$ 15.600 al mes", ROJO, 98]], 50),
+  hueco: crearRotulo([["82 cm", VER_, 130], ["A la primera", null, 84], ["Tablas perdidas: 0", VER_, 84]], 70),
 };
 const GUIA = crearGuia();
 // ================= CÁMARA =================
 let planoActual = "P1";
 const CAM_M = [0, 1.66, 3.6, 0, 1.69, 0, 41];                    // el encuadre madre: cuadro 0, Q3 y Q4
-const CAM_2 = [0.14, 1.72, 4.8, 0.14, 1.62, 0, 41];                // más abierto: Susana atrás (P2, Q3s)
+const CAM_2 = [0.21, 1.7, 4.85, 0.21, 1.51, 0, 41];                // más abierto: Susana atrás (P2, Q3s)
 const CAM_S = [0.55, 1.52, 1.75, 0.76, 1.47, -0.3, 45];          // Susana sola
-const CAM_W = [0.12, 1.6, 1.95, 0, 1.52, 0, 45];                 // Walter cerca
+const CAM_W = [0.05, 1.6, 3.0, 0, 1.52, 0, 45];                 // Walter cerca
 const CAM_D = [0.16, 1.68, 4.85, 0.16, 1.58, 0, 42];             // a dos (P1d)
-const CAM_84 = [-0.17, 1.38, 2.95, -0.17, 1.2, 0.2, 41];         // la cinta entre las palmas
+const CAM_84 = [-0.28, 1.38, 3.45, -0.28, 1.18, 0.2, 41];         // la cinta entre las palmas
 const CAM_SI = [XS + 0.86, 1.62, 1.2, XS + 0.17, 0.98, 0.04, 40];  // la sierra
 const CAM_3 = [0.05, 1.62, 3.0, 0.02, 1.5, 0, 41];               // "Sobra / Falta esto."
-const CAM_3D = [0.02, 1.62, 4.3, 0.02, 1.52, 0, 41];
+const CAM_3D = [0.04, 1.6, 4.4, 0.04, 1.36, 0, 41];
 const CAM_G = [XG + 0.02, 1.56, 1.8, XG, 1.5, -0.74, 45];       // Gustavo solo
-const CAM_F = [0, 2.75, 5.1, 0, 1.36, 0, 41];                    // los tres quietos
+const CAM_F = [0, 2.75, 5.1, 0, 1.22, 0, 41];                    // los tres quietos
 const CAM_H = [XL, 1.55, -3.35, XL, 1.56, 0.4, 41];              // desde adentro del hueco
-const CAM_HB = [XL - 0.1, 1.55, 4.7, XL - 0.1, 1.5, 0, 41];      // el hueco de frente
-const CAM_HI = [XL + 0.12, 2.3, 2.45, XL + 0.09, 1.22, -0.1, 41];              // el estante en el hueco
-const CAM_T = [XG + 0.08, 1.68, 2.05, XG + 0.05, 1.55, -0.4, 45]; // Gustavo y la tablet
+const CAM_HB = [XL - 0.17, 1.55, 4.85, XL - 0.17, 1.42, 0, 41];      // el hueco de frente
+const CAM_HI = [XL, 1.85, 2.75, XL, 1.1, -0.1, 41];              // el estante en el hueco
+const CAM_T = [XG + 0.0, 1.62, 1.7, XG - 0.01, 1.56, -1.2, 45]; // Gustavo y la tablet
 const CAM_E = [XG, 1.52, 2.75, XG, 1.5, 0, 41];                  // los tres estantes
-const CAM_A = [-0.2, 1.7, 4.75, -0.2, 1.62, 0, 41];              // el final
+const CAM_A = [-0.2, 1.68, 4.75, -0.2, 1.51, 0, 41];              // el final
 const CAM_C = [XG, 1.5, 1.45, XG, 1.075, -0.78, 53];
 const PLANOS = [
   ["P1", T.p1, [[0, ...CAM_M], [T.p1g, ...CAM_M]]],
@@ -137,6 +137,7 @@ const PLANOS = [
   ["Q3g", T.q3g, [[T.q3g, ...CAM_G], [T.q3w, ...push(CAM_G, 0.04)]]],
   ["Q3w", T.q3w, [[T.q3w, ...CAM_M], [T.q3s, ...push(CAM_M, 0.04)]]],
   ["Q3s", T.q3s, [[T.q3s, ...CAM_2], [T.q3e, ...CAM_2]]],
+  ["Q3o", T.q3o, [[T.q3o, ...push(CAM_G, -0.12)], [T.q3e, ...push(CAM_G, -0.07)]]],
   ["Q3e", T.q3e, [[T.q3e, ...CAM_M], [T.q3h, ...CAM_M]]],
   ["Q3h", T.q3h, [[T.q3h, ...CAM_HI], [T.q4, ...push(CAM_HI, 0.04)]]],
   ["Q4", T.q4, [[T.q4, ...CAM_M], [T.q4g, ...CAM_M]]],

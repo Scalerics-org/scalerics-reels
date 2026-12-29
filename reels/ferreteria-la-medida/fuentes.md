@@ -14,7 +14,7 @@ En pantalla y en la voz **no hay estadísticas, leyes ni afirmaciones externas**
 - **El cliente carga la medida y ve el precio:** Cutform (**página abierta**): "Shopper enters width and height and sees the price live". Y la medida le llega al dueño: "Sizes and options are saved on each order." https://apps.shopify.com/made-to-measure-1
 - **Con dibujo de la medida:** Inchworth (429 dos veces, solo resumen): precio en vivo y dibujo del tamaño. https://apps.shopify.com/inchworth-custom-size-pricing
 - Ninguna se nombra ni se muestra.
-- **"¿Va entre paredes? Poné la más chica.":** consejo que carga Gustavo. Una guía de cortinas (solo resumen) dice medir en tres puntos y usar la menor: https://www.cortinadecor.com/public/faqs/1070/251111-guia-medicion-press-to-fit.pdf
+- **"¿Entre paredes? Medí dos veces y poné la menor.":** consejo que carga Gustavo. Una guía de cortinas (solo resumen) dice medir en tres puntos y usar la menor: https://www.cortinadecor.com/public/faqs/1070/251111-guia-medicion-press-to-fit.pdf
   Otra, de mamparas (abierta), también pide medir en tres puntos, pero **anotar los tres** y dar la medida exacta: https://lacasasibarita.es/como-medir-hueco-mampara-a-medida/ Es criterio del oficio, no regla: no decirlo en voz.
 
 ## Lo que hace el producto, y lo que no se promete
@@ -31,7 +31,8 @@ El dueño carga cada material con su precio, medida mínima y máxima, y los dí
 - **El hueco:** 82 cm y unos milímetros. En P2 quedó en 84: **sobran 2**. Walter muestra "esto" con los dedos y Gustavo corta 4: queda en 80 y **faltan 2**. En pantalla solo se ven el "84" y, en la parte 2, el "82".
 - **La tabla:** pino de 100 × 25 cm y 18 mm, **$ 780**. Con 80 cm no sirve para ese hueco. Podría venderse después como retazo: por eso el rótulo dice "que no sirvió" y no "a la basura".
 - **Por mes:** 5 por semana × $ 780 = $ 3.900 × 4 semanas = **$ 15.600**. Solo madera; no suma el tiempo de sierra.
-- **El precio en la tienda:** $ 780 ÷ 2.500 cm² = $ 0,312 el cm². 82 × 25 = 2.050 cm² × 0,312 = $ 639,60, redondeado a $ 640, + $ 60 de corte = **$ 700**, "corte incluido".
+- **El precio en la tienda:** la tabla entera, $ 780, + $ 60 de corte = **$ 840**, "corte incluido". El retazo de 18 cm lo paga el cliente; Gustavo no vende por debajo de la tabla. (r1; antes $ 700, prorrateado por cm².)
+- **"Tablas perdidas: 0":** lo que pasó con este estante, no una promesa.
 - **Las otras dos órdenes:** Susana 60 × 40 y Graciela 40 × 40 (lo que mostraban con las manos en P4). Sin precio en pantalla.
 - Sin contrastar con el mercado: precio de la tabla, del corte y cortes por semana. Orden de magnitud creíble, no un dato.
 - Sábado 10:00 (parte 1) · martes 21:00, jueves 10:00 y el día siguiente (parte 2). Sin fecha ni mes.

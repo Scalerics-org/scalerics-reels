@@ -311,8 +311,9 @@ function crearMano(piel, tipo, r = 0.012) {
     const c = EJE(r), R = r + rd * 0.95;
     for (const x of X) { const pts = [V3(x, 0.118, 0)]; for (const a of [2.0, 1.2, 0.3, -0.6, -1.3]) pts.push(V3(x, c.y + Math.sin(a) * R, c.z + Math.cos(a) * R)); dedo(pts); }
     dedo([V3(0.05, 0.045, 0.008), V3(0.066, c.y - R * 0.9, c.z * 0.55), V3(0.058, c.y - R * 0.95, c.z + R * 0.45), V3(0.04, c.y - R * 0.35, c.z + R * 1.05)], 0.0185);
-  } else {
+ } else {
     for (const x of X.slice(1)) curl(x);
+    if (tipo === "pinzaG") { dedo([V3(X[0], 0.12, 0), V3(X[0] + 0.004, 0.18, 0.018), V3(X[0] + 0.012, 0.214, 0.052), V3(X[0] + 0.016, 0.207, 0.092)]); dedo([V3(0.052, 0.045, 0.01), V3(0.092, 0.055, 0.045), V3(0.09, 0.074, 0.084), V3(0.066, 0.094, 0.1)], 0.0185); for (let k = 0; k < 3; k++) { const m2 = new THREE.Mesh(new THREE.BoxGeometry(0.013, 0.015, 0.008), new THREE.MeshBasicMaterial({ color: C.g, toneMapped: false })); m2.position.set(0.0625, 0.126 + k * 0.0245, 0.1); g.add(m2); } g.visible = false; scene.add(g); return sombras(g); }
     if (tipo === "indice") { dedo([V3(X[0], 0.12, 0), V3(X[0], 0.17, 0.003), V3(X[0], 0.225, 0.003)]); dedo([V3(0.052, 0.045, 0.01), V3(0.066, 0.078, 0.036), V3(0.036, 0.108, 0.066)], 0.0185); }
     else { dedo([V3(X[0], 0.12, 0), V3(X[0] + 0.004, 0.178, 0.02), V3(X[0] + 0.01, 0.202, 0.062), V3(X[0] + 0.012, 0.178, 0.098)]); dedo([V3(0.052, 0.045, 0.01), V3(0.09, 0.075, 0.045), V3(0.085, 0.108, 0.088), V3(0.062, 0.132, 0.104)], 0.0185); }
   }
