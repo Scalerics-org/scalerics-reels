@@ -833,7 +833,7 @@ export function crearPersonaje(cfg) {
     if (ang > 0.3) ojos[lejos].brillo.visible = false;   // (vete-la-pastilla r2) el brillo del ojo de atrás asomaba como una bolita suelta
     mejillas.forEach((m, i) => (m.visible = !(ang > 0.45 && i === lejos)));   // (veterinaria r4) el rubor de atrás salía del contorno
     // (veterinaria r3) de 3/4 o perfil (> ~30°) la boca se aplasta contra la cara: no asoma del contorno
-    { const k = cl((ang - 0.4) / 0.6); bocaG.scale.set(lerp(1, 0.62, k), lerp(1, 0.8, k), lerp(1, 0.3, k)); }
+    { const k = cl((ang - 0.4) / 0.6); bocaG.scale.set(lerp(1, 0.62, k), lerp(1, 0.8, k), lerp(1, 0.85, k)); }   // (dist-una-caja r2) 0,3 hundía el medio de la boca
     if (c.lentesSimples) for (const L of lentesLado) { L.a.visible = true; L.pat.visible = false; }   // (vete-historia r2) los dos aros siempre, sin patillas sueltas
     else for (const L of lentesLado) { L.a.visible = L.pat.visible = true; if (ang > 0.62 && L.s === ojos[lejos].s) L.a.visible = false; if (ang > 0.5 && L.s !== ojos[lejos].s && c.lentesCerca) L.pat.visible = false; if (ang > 0.62 && L.s === ojos[lejos].s && c.lentesCerca) L.pat.visible = false; }   // (me-haces-precio r2: de 3/4 se ven los dos ojos)   // la ceja de atrás sobresalía de la silueta
   }

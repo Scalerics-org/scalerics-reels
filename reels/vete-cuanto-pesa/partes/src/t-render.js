@@ -40,7 +40,7 @@ function renderAt(tIn) {
   ESTET.visible = pa !== "Q1m";
   let pg = null, pb = null;
   if (gerardo.raiz.visible) gerardo.poner((pg = poseGerardo(t)));
-  if (bruno.raiz.visible) { pb = poseBruno(t); if (pa === "P2c") { const e = empuja(t); manoA(bruno, pb, "D", apoyarMano(bruno, "bruno", "D", V3(e.x + 0.07, e.y + CJ.h + 0.008, e.z - 0.01), V3(-0.12, 0, 1), V3(0, -1, 0), [0.45, 1.05], 1.25), 1, [-0.8, 0.5, 0.1]); } bruno.poner(pb); if (pa === "Q2c") { const k = daCaja(t); manoA(bruno, pb, "D", apoyarMano(bruno, "bruno", "D", k.clone().add(V3(CJ.w / 2 + 0.004, 0.27, 0.0)), V3(0, 0.12, 1), V3(-1, 0, 0), [0.35, 1.1], 1.15), 1, [-0.3, -1, -0.3]); bruno.poner(pb); const u = sg(t, T.q2c + 0.16, T.q2c + 0.46); if (u > 0) { const w = apoyarMano(gerardo, "gerardo", "I", k.clone().add(V3(-CJ.w / 2 - 0.004 - 0.12 * (1 - eio(u)), 0.25 - 0.42 * (1 - eio(u)), 0.0)), V3(0, 0.12, 1), V3(1, 0, 0), [0.35 * u, 1.1 * u], 1.15); manoA(gerardo, pg, "I", w, 1, [0.3, -1, -0.3]); gerardo.poner(pg); } } }
+  if (bruno.raiz.visible) { pb = poseBruno(t); if (pa === "P2c") { const e = empuja(t); manoA(bruno, pb, "D", apoyarMano(bruno, "bruno", "D", V3(e.x + 0.07, e.y + CJ.h + 0.008, e.z - 0.01), V3(-0.12, 0, 1), V3(0, -1, 0), [0.45, 1.05], 1.25), 1, [-0.5, -1, -0.5]); } bruno.poner(pb); if (pa === "Q2c") { const k = daCaja(t); manoA(bruno, pb, "D", apoyarMano(bruno, "bruno", "D", k.clone().add(V3(CJ.w / 2 + 0.004, 0.27, 0.0)), V3(0, 0.12, 1), V3(-1, 0, 0), [0.35, 1.1], 1.15), 1, [-0.3, -1, -0.3]); bruno.poner(pb); const u = sg(t, T.q2c + 0.16, T.q2c + 0.46); if (u > 0) { const w = apoyarMano(gerardo, "gerardo", "I", k.clone().add(V3(-CJ.w / 2 - 0.004 - 0.12 * (1 - eio(u)), 0.25 - 0.42 * (1 - eio(u)), 0.0)), V3(0, 0.12, 1), V3(1, 0, 0), [0.35 * u, 1.1 * u], 1.15); manoA(gerardo, pg, "I", w, 1, [0.3, -1, -0.3]); gerardo.poner(pg); } } }
   if (walter.raiz.visible) { walter.poner(poseWalter(t)); ponerPerro(simon, poseSimon(t)); }
   if (ines.raiz.visible) ines.poner(poseInes(t));
   if (upa) cocoAUpa(upa === "gerardo" ? gerardo : bruno, upa, upa === "gerardo" ? pg : pb, poseCoco(t));
@@ -79,7 +79,7 @@ function renderAt(tIn) {
   renderer.render(scene, camera);
 }
 // Q2c: la caja que corresponde, de la mano de Bruno a la de Gerardo
-function daCaja(t) { const u = eio(sg(t, T.q2c - 0.05, T.q2c + 0.4)); return V3(KB + lerp(0.16, -0.05, u), lerp(1.07, 1.1, u), 0.3); }
+function daCaja(t) { const u = eio(sg(t, T.q2c - 0.05, T.q2c + 0.4)); return V3(KB + lerp(0.03, -0.05, u), lerp(1.04, 1.1, u), 0.3); }
 // P2c: la caja del medio, empujada por la mano de Bruno hacia Gerardo
 function empuja(t) { const u = eio(sg(t, T.p2c + 0.1, T.p2c + 0.5)); return { x: KB + lerp(CAJX[1], -0.12, u), y: MOS.frente, z: lerp(CAJZ, CAJZ + 0.17, u), g: 0.16 * u }; }
 const CTAY = 1560;
@@ -91,7 +91,7 @@ function tarjetas(t) {
   const cuenta = (id, c, y = CTAY) => { const n = c ? c.filter((a) => t >= a).length : 3; if (!n) return; const k = c && n === 3 ? 1 + 0.06 * Math.sin(sg(t, c[2], c[2] + 0.2) * Math.PI) : 1; ponerGlobo(ponerCuenta(id, n, k), X, y, c ? ent(c[0]) : 1, null, 2); };
   if (pa === "P1") { if (t >= T.g2 - 0.1) ponerGlobo(GL.h1, X, Y, ent(T.g2 - 0.1), null); if (t < T.g2) habla(GL.i1, ines, -1); else habla(GL.g2, gerardo, T.g2); cuenta("g", T.cu1); }
   if (pa === "P1i") { habla(GL.i3a, ines, T.i3); cuenta("g", null); }
-  if (pa === "P1k") { ponerGlobo(GL.i3b, X, 1540, ent(T.i3 + 0.86), null, 1); }
+  if (pa === "P1k") { ponerGlobo(GL.i3b, X, 1600, ent(T.i3 + 0.86), null, 1); }
   if (pa === "P1g") { if (t < T.calla + 0.25) habla(GL.g4, gerardo, T.g4); else habla(GL.g5, gerardo, T.g5); }
   if (pa === "P1f") { habla(GL.i6, ines, T.i6); cuenta("g2", [T.cu2, T.cu2, T.cu2]); }
   if (pa === "P2") { ponerGlobo(GL.h2, X, 322, 1, null); if (t < T.b8) habla(GL.g7, gerardo, T.g7); else habla(GL.b8, bruno, T.b8, 0, 26); }

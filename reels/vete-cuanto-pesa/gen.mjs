@@ -37,9 +37,9 @@ T.q2 = r2(T.i14 + LEN.i14 + 0.26); T.g7b = r2(T.q2 + 0.12); T.q2f = r2(T.g7b + L
 // Q3 el celular de Walter
 T.q3 = r2(T.rq2 + 1.32); T.toca = r2(T.q3 + 2.42);
 // Q4 Walter y Simón · Q4g "Sumale nueve." · Q4f la cuenta se corrige
-T.q4 = r2(T.q3 + 2.98); T.w16 = r2(T.q4 + 0.16); T.i1d = r2(T.w16 + LEN.w16 + 0.26); T.w17 = r2(T.i1d + LEN.i1 + 0.2); T.cu4 = [r2(T.w17 + 0.1), r2(T.w17 + 0.34), r2(T.w17 + LEN.w17 + 0.1)]; T.pau = r2(T.cu4[2] + 0.06); T.q4g = r2(T.cu4[2] + 0.58); T.g18 = r2(T.q4g + 0.4); T.q4f = r2(T.g18 + LEN.g18 + 0.12); T.cu5 = r2(T.q4f + 0.72); T.rq4 = r2(T.cu5 + 0.28);
+T.q4 = r2(T.q3 + 2.98); T.w16 = r2(T.q4 + 0.16); T.i1d = r2(T.w16 + LEN.w16 + 0.26); T.w17 = r2(T.i1d + LEN.i1 + 0.2); T.cu4 = [r2(T.w17 + 0.1), r2(T.w17 + 0.34), r2(T.w17 + LEN.w17 + 0.1)]; T.pau = r2(T.cu4[2] + 0.06); T.q4g = r2(T.cu4[2] + 0.58); T.g18 = r2(T.q4g + 0.4); T.q4f = r2(T.g18 + LEN.g18 + 0.12); T.cu5 = r2(T.q4f + 0.72); T.rq4 = r2(T.cu5 + 0.1);
 // C Inés a cámara, la balanza vacía atrás
-T.c = r2(T.rq4 + 0.94); T.i19 = r2(T.c + 0.06);
+T.c = r2(T.rq4 + 1.12); T.i19 = r2(T.c + 0.06);
 const DUR = Math.ceil((Math.ceil((T.i19 + LEN.i19 + 0.09) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 1.6);
 
@@ -250,7 +250,7 @@ s("bgm/pizzicato.wav", T.q1u, 0, { loop: true, desde: 1.0, dur: r2(T.pau - T.q1u
 s("bgm/pizzicato.wav", T.cu5, 0, { loop: true, desde: 1.0, dur: r2(DUR - T.cu5), fi: 0.05, fin: 0.35, techo: -30 });
 ambiente(P2, DUR);
 pip(P2 + 0.04, -35); tela(P2 + 0.2, -41); voz("g2", T.g2b); whoosh(T.q1t); tic(T.q1t + 0.08, -37, 0); s("sfx/k-tick-4.wav", T.seg, 0, { techo: -35, hp: 500 }); pop(T.seg, -39); whoosh(T.q1m); voz("i12", T.i12); tela(T.q1g + 0.1, -39); voz("g5", T.g5b); whoosh(T.q1u); toque(T.guarda - 0.04, -35); ding(T.guarda + 0.02, -35);
-tela(T.q1b + 0.05, -39); s("sfx/paso-1.wav", T.q1b + 0.1, 0, { techo: -37 }); voz("g13", T.g13); voz("i14", T.i14); s("sfx/bsb-suspiro.wav", T.i14 + LEN.i14 - 0.02, 6, { techo: -33, libre: true, desde: 0.0, dur: 0.75, fin: 0.25, pico: -8 });
+tela(T.q1b + 0.05, -39); s("sfx/paso-1.wav", T.q1b + 0.1, 0, { techo: -37 }); voz("g13", T.g13); voz("i14", T.i14); s("sfx/bsb-suspiro.wav", T.i14 + LEN.i14 - 0.02, 6, { techo: -33, libre: true, desde: 0.45, dur: 0.3, fin: 0.08, pico: -8 });
 pop(T.q2 + 0.03, -40); whoosh(T.q2); voz("g7", T.g7b); toque(T.q2f, -35); ding(T.q2f + 0.22, -35); voz("b15", T.b15); s("sfx/papel.wav", T.q2c + 0.02, 0, { techo: -36, dur: 0.35, fin: 0.12 }); pop(T.rq2, -38); ding(T.cero, -34);
 vibra(T.q3 + 0.02, -38, 0.35); noti(T.q3 + 0.08, -35); toque(T.toca - 0.04, -35); pop(T.toca + 0.12, -41); ding(T.toca + 0.14, -37);
 pip(T.q4 + 0.02, -39); voz("w16", T.w16); voz("i1", T.i1d); voz("w17", T.w17); cuenta(T.cu4); tela(T.q4g + 0.05, -40); voz("g18", T.g18); whoosh(T.q4f); ding(T.cu5 + 0.02, -36.5); pop(T.rq4, -41); toque(T.rq4 + 0.02, -40);

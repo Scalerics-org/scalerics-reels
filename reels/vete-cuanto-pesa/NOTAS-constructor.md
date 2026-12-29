@@ -57,3 +57,14 @@ P2g 12,27 ("Quince." 13,76) · P2c 14,27 · P3 15,07 · P4 17,67 · P4i 20,59 ·
 - **Queda:** en 36,83-36,95 la caja le tapa la boca a Bruno; en el primer plano de 3,8-4,6 la burbuja cruza las patas de Coco.
 - **Medidas:** voz-resto mínimo 9,9 LU (8,7 con máximos del tramo); sin voz, máximo -31,1; `check` 0 errores.
 - `python3 cortes-mp4.py`: 6 cuadros por corte del mp4 y hojas cada 0,5 s.
+
+# Retoque r2 (29-12; mismas voces, mismos cortes, 52,0 s)
+- **P2c:** el codo de Bruno sale para abajo desde el primer cuadro; ya no le cruza la cara.
+- **Q2c:** la caja arranca más a la izquierda y más abajo: la boca de Bruno queda libre.
+- **P1k:** plano un poco más abierto (fov 40): Coco entero, la mano debajo y la burbuja más abajo, sin cruzarle las patas. Se ven los pies de Gerardo.
+- **Boca de perfil** (`ojoLejano`, assets/personajes.js, como en dist-una-caja): línea entera.
+- **Simón:** el pecho crema, más afuera, con contorno redondo y sin las dos puntas.
+- **Suspiro** desde 0,45 s del archivo, 0,3 s: termina antes del corte.
+- **"Su caja: 25 a 40 kg ✓"** entra en 48,25 (antes 48,43): 1,12 s en pantalla.
+- **Render final a 30 fps**, posterior al último cambio: 1560 cuadros, -14,0 LUFS, pico -4,8 dBTP; voz-resto mínimo 9,9 LU; sin voz, máximo -31,1; `check` 0 errores.
+- **Mirado en el mp4:** 3,8-4,7, 14,2-15,1 y 36,8-37,3 cuadro a cuadro; 10,4-11,2 y 48,1-49,4 cada dos; todo el reel cada 1 s. Los tiempos de "Corrección r1" valen, salvo el rótulo de Simón.

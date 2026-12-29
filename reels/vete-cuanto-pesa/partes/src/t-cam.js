@@ -14,7 +14,7 @@ const CAJZ = 0.93, CAJX = [-0.385, 0, 0.385];
 const off = (k, d) => k.map((v, i) => v + (d[i] ?? 0));
 const KMA = [0.085, 1.5, 4.62, 0.075, 1.4, 0, 40];                  // EL ENCUADRE MADRE: P1 = P4 = Q1 = Q4 (y Q4f)
 const KIN = [0.5, 1.6, 1.62, 0.66, 1.42, -0.42, 40];              // Inés, medio
-const KCO = [0.24, 1.24, 1.8, 0.16, 1.01, 0.3, 32];                 // Coco, contraplano
+const KCO = [0.24, 1.22, 1.8, 0.16, 0.88, 0.3, 40];                 // Coco, contraplano
 const KGE = [0.14, 1.5, 2.0, 0.09, 1.47, 0.1, 40];                // Gerardo y Coco, primer plano
 const KIC = [0.72, 1.58, 1.75, 0.75, 1.36, -0.36, 40];            // Inés a cámara
 const KIT = [0.4, 1.56, 3.4, 0.38, 1.44, -0.2, 40];              // Inés le muestra la tablet
