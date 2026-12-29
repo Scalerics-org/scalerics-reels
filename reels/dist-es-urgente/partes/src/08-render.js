@@ -31,8 +31,8 @@ const CEJAS_N = (() => { const L = []; nico.cabeza.traverse((o) => { if (o.isMes
 function enDeposito(t, pa) {
   CEJAS_N.forEach((o) => o.material.color.setHex(pa === "Q4p" || pa === "Q4n" ? 0x7a5238 : ELENCO.empleado.cejasColor));
   const Q = pa[0] === "Q" || pa === "C", mier = ["Q4", "Q4n", "Q4r", "Q4p", "C"].includes(pa);
-  MURO.visible = !Q; FILAS.visible = Q;
-  if (Q) { ponerDias(mier ? ["JUEVES", "LUNES", "VIERNES"] : ["MIÉRCOLES", "JUEVES", "VIERNES"]); HOYS[0].visible = mier; if (!mier) ponerPallet(HOY_P[0][0], HOY_P[0][1], 0.02, false); C_HOY.visible = pa !== "C"; HOYS[2].visible = HOYS[3].visible = pa !== "C"; C_DIAS[0].visible = pa !== "C"; if (pa === "C") { C_DIAS[2].position.set(0.98, 2.5, -5.0); C_DIAS[2].scale.set(0.84, 0.84, 1); C_DIAS[1].visible = C_DIAS[2].visible = false; } else { C_DIAS[2].position.set(1.42, 3.75, -6.1); C_DIAS[2].scale.setScalar(1); } if (["Q4n", "Q4p", "Q4r"].includes(pa)) { C_HOY.visible = false; C_DIAS.forEach((c) => (c.visible = false)); } else if (pa !== "C") C_DIAS.forEach((c) => (c.visible = true)); }   // en el cierre, Nico abajo de VIERNES, a la vista
+  MURO.visible = !Q; FILAS.visible = Q; PISO_HOY.visible = pa !== "Q4r";
+  if (Q) { ponerDias(mier ? ["JUEVES", "VIERNES", "LUNES"] : ["MIÉRCOLES", "JUEVES", "VIERNES"]); HOYS[0].visible = mier; if (!mier) ponerPallet(HOY_P[0][0], HOY_P[0][1], 0.02, false); C_HOY.visible = pa !== "C"; HOYS[2].visible = HOYS[3].visible = pa !== "C"; C_DIAS[0].visible = pa !== "C"; if (pa === "C") { C_DIAS[2].position.set(0.98, 2.5, -5.0); C_DIAS[2].scale.set(0.84, 0.84, 1); C_DIAS[1].visible = C_DIAS[2].visible = false; } else { C_DIAS[2].position.set(1.42, 3.75, -6.1); C_DIAS[2].scale.setScalar(1); } if (["Q4n", "Q4p", "Q4r"].includes(pa)) { C_HOY.visible = false; C_DIAS.forEach((c) => (c.visible = false)); } else if (pa !== "C") C_DIAS.forEach((c) => (c.visible = true)); }   // en el cierre, Nico abajo de VIERNES, a la vista
   else { const u = pa === "P2i" ? sg(t, T.paf - 0.24, T.paf) : pa === "P1" || pa === "P2" ? 0 : 1; ET2.visible = u > 0; if (u > 0) { const e = u * u, q = pa === "P2i" ? Math.max(0, 1 - sg(t, T.paf, T.paf + 0.12)) : 0; ET2.position.set(lerp(0.62, ET2_P.x, e), lerp(-0.25, ET2_P.y, e), ET2_P.z + 0.34 * (1 - e)); ET2.rotation.set(0, 0, lerp(-0.5, ET2_R, e)); ET2.scale.setScalar(1 + (u >= 1 ? 0.05 * q : 0)); } }
   if (pa === "P2i") {   // la mano de Nico: trae la etiqueta, ¡paf!, y se va
     const u = sg(t, T.paf - 0.24, T.paf), e = u * u, v = eio(sg(t, T.paf + 0.2, T.paf + 0.5)); if (u > 0 && v < 1) { MANO_P.visible = true; MANO_P.scale.setScalar(2.1); const c = V3(lerp(lerp(0.62, ET2_P.x, e), 0.75, v) + 0.1, lerp(lerp(-0.25, ET2_P.y, e), -0.6, v) - 0.2, ET2_P.z + 0.34 * (1 - e) + 0.06 + 0.3 * v); MANO_P.position.copy(c); orientar(MANO_P, V3(-0.42, 0.9, -0.08), V3(0, 0, -1)); }
@@ -49,11 +49,11 @@ function enDeposito(t, pa) {
     const mI = manoPos(nico, 0), mD = manoPos(nico, 1);
     if (pn.rollo === 1) { ROLLO.visible = true; ROLLO.scale.setScalar(1.15); ROLLO.position.copy(mD).add(V3(0, 0.075, 0.03)); ROLLO.rotation.set(1.2, 0, 0.35); }
     if (pn.rollo === 2) { ROLLO.visible = true; ROLLO.scale.setScalar(1.25); ROLLO.position.copy(mD).add(V3(0, 0.075, 0.03)); ROLLO.rotation.set(1.2, 0, -0.35); }
-    if (pn.senala > 0.3) { const q = TOQ.nI; nico.brazos[0].mano.visible = false; q.visible = true; q.scale.setScalar(1.15); q.position.copy(mI); orientar(q, V3(-0.22, 0.85, -0.4), V3(0.1, 0.4, 0.9)); }
+    if (pn.senala > 0.3) palma("nI", nico, 0, V3(0.42, 0.5, -0.55), V3(-0.35, 0.75, 0.6), 1.15);   // (r2) muestra el pallet con la mano abierta: el índice solo se leía parado
     if (pn.remito) { REMITO.visible = true; REMITO.scale.setScalar(0.95); REMITO.position.copy(mD).add(V3(-0.02, 0.11, 0.045)); REMITO.rotation.set(-0.25, pn.giro * 0.4 + 0.1, 0.1); if (pn.remito === 2) { REMITO.position.copy(mD).add(V3(-0.02, -0.02, 0.05)); REMITO.rotation.set(0, 0.2, 0.25); } ETQ_S.visible = pn.remito === 1; ETQ_S.scale.setScalar(0.86); ETQ_S.position.copy(mI).add(V3(0.06, 0.05, 0.085)); ETQ_S.rotation.set(-0.2, pn.giro * 0.4, -0.12); }
     PECHO.visible = !!pn.pecho;
     if (pa === "Q4p") {   // la mano entra por la derecha con la etiqueta, ¡paf!, aprieta y se va
-      const u = sg(t, T.q4p - 0.04, T.paf2), e = u * u, w = eio(sg(t, T.paf2 + 0.16, T.paf2 + 0.42)), P = nico.cuerpo.localToWorld(V3(0, 0.275, 0.262)), f = 1 - e; ETQ_V.visible = t < T.paf2; ETQ_V.position.copy(P).add(V3(0.75 * f, -0.12 * f, 0.02 + 0.3 * f)); ETQ_V.rotation.set(-0.07, 0.3 * f, 0.1 - 0.35 * f);
+      const u = sg(t, T.q4p - 0.04, T.paf2), e = u * u, w = eio(sg(t, T.paf2 + 0.16, T.paf2 + 0.42)), P = nico.cuerpo.localToWorld(V3(0.03, 0.275, 0.26)), f = 1 - e; ETQ_V.visible = t < T.paf2; ETQ_V.position.copy(P).add(V3(0.75 * f, -0.12 * f, 0.02 + 0.3 * f)); ETQ_V.rotation.set(-0.07, 0.3 * f, 0.1 - 0.35 * f);
       if (w < 1) { MANO_V.visible = true; MANO_V.scale.setScalar(1.35); MANO_V.position.copy(P).add(V3(0.17 + 0.75 * f + 0.9 * w, -0.05 - 0.12 * f - 0.1 * w, 0.055 + 0.3 * f + 0.25 * w)); orientar(MANO_V, V3(-0.93, 0.3, -0.08), V3(0, 0, -1)); }
     }
   }
@@ -64,7 +64,7 @@ function enRincon(t, pa) {
   if (pa === "P3h") return; CARTON.visible = true;
   const pr = ponerP(ruben, poseRuben(t, pa)), pd = pa === "P5" && ponerP(dario, poseDario(t, pa)), pn = pa === "P5" && ponerP(nico, poseNico(t, pa));
   if (pr && pr.oreja) { pr.manoD = alOido(ruben, CEL_O, -1); pr.codoD = [-1, -0.5, -0.1]; ruben.poner(pr); alOido(ruben, CEL_O, -1); }
-  if (pn) { const m = manoPos(nico, 0), g = AGARRE.n, r = -0.1 + 0.05 * Math.sin(t * 7); ETQ_S.visible = g.visible = true; nico.brazos[0].mano.visible = false; ETQ_S.scale.setScalar(1.0); ETQ_S.rotation.set(0, -0.1, r); const b = V3(-0.235, -0.07, 0); ETQ_S.position.copy(m).sub(b.clone().applyEuler(ETQ_S.rotation)).add(V3(0, 0.02, 0.02)); ETQ_S.updateMatrixWorld(true); g.scale.set(-1.1, 1.1, 1.1); g.position.copy(ETQ_S.localToWorld(b)); g.rotation.set(0, -0.1, r + 0.95); }
+  if (pn) { const m = manoPos(nico, 0), g = AGARRE.n, r = -0.1 + 0.05 * Math.sin(t * 7); ETQ_S.visible = g.visible = true; nico.brazos[0].mano.visible = false; ETQ_S.scale.setScalar(1.0); ETQ_S.rotation.set(0, -0.1, r); const b = V3(-0.262, -0.055, 0); ETQ_S.position.copy(m).sub(b.clone().applyEuler(ETQ_S.rotation)).add(V3(0, 0.02, 0.02)); ETQ_S.updateMatrixWorld(true); g.scale.set(-1.1, 1.1, 1.1); g.position.copy(ETQ_S.localToWorld(b)); g.rotation.set(0, -0.1, r + 0.12); }   // (r2) el pulgar acostado sobre el borde de la etiqueta
 }
 // ---- la vereda del súper ----
 function enVereda(t, pa) {

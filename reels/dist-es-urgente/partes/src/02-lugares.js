@@ -31,7 +31,8 @@ const PISO_M = mat(0xe6e2d3, 0.9), PARED_M = mat(0x27406b, 0.92);
     for (const y of [1.6, 3.2, 4.8]) for (const z of [-0.44, 0.44]) DEP.add(cajaS(2.9, 0.13, 0.07, M.edge, s * 3.35, y, Z_PARED + 1.0 + z));
     for (const y of [0.0, 1.66, 3.26, 4.86]) for (const x of [2.65, 4.05]) { const n = 2 + Math.floor(az() * 2); for (let k = 0; k < n; k++) for (let i = -1; i <= 1; i++) L.push([s * x + i * CJ.x, y + CJ.y / 2 + k * CJ.y, Z_PARED + 1.0, 0]); }
   }
-  fusionar(DEP); DEP.add(cajasInst(L));
+  fusionar(DEP); DEP.traverse((o) => { if (o.isMesh && o.material === PARED_M) o.receiveShadow = false; });   // (r2) los racks dejaban una sombra en "H" en la pared
+  DEP.add(cajasInst(L));
 }
 // =====================================================================================================
 // EL RINCÓN DE HÉCTOR (x = 30): el fondo del depósito, un pallet solo contra la columna, con aire alrededor

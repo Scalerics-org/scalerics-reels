@@ -87,3 +87,11 @@ El mp4 dejado es de REVISIÓN: 15 fps, 786 cuadros, 52,40 s, posterior al últim
 - **No hecho:** "Entró el lunes pasado" sigue chico en la pantalla partida (ya se leyó en P3h) · no se dice en pantalla quién pone los lugares (está en la descripción).
 - **Medidas:** voz-resto mínimo 10,2 LU (mediana 23,1); sin voz, máximo -32,0; mp4 -14,0 LUFS, pico -2,8 dBTP, lineal. `check`: 0 errores (antes de un último retoque en la pantalla de Graciela).
 - **Render a 30 fps** (posterior al último cambio): 1601 cuadros, 53,37 s. Pasada cada 0,5 s y un cuadro antes y después de cada corte sobre snapshots; en el mp4, cada 0,5 s y 8 cuadros seguidos en cada corte y cambio. Ahí apareció el anillo del toque sobre "Martes" un cuadro antes (29,33): corregido y render rehecho; en ese último mp4 se miró ese tramo cuadro a cuadro y el resto cada 1 s.
+
+# Retoque r2 (29-12; mismas voces, mismos cortes, 53,37 s)
+- **Nico en P5:** el pulgar acostado sobre el borde de la etiqueta; ningún dedo parado.
+- **"Este." (P2):** en lugar del índice, la mano abierta hacia el pallet. Se probaron tres direcciones del índice y todas se leían mal (para arriba, a su propio pecho o con la muñeca quebrada). **"Ese de allá.":** sigue el pulgar por arriba del hombro, un poco más adentro: ya no roza el borde.
+- **Carteles del miércoles:** JUEVES, VIERNES, LUNES de izquierda a derecha; HOY, abajo al medio.
+- **Bajas:** VIERNES girada hacia la derecha (la manga no tapa la V), la pared sin sombras (la "H"), sin líneas verdes del piso en Q4r.
+- **No hecho (no se pidió):** celular de Héctor sin dedos, pulgar de Darío sobre un número de la tablet, giro de Rubén en 22,0.
+- **Render a 30 fps** (posterior al último cambio): 1601 cuadros, -14,0 LUFS, pico -2,8 dBTP; voz-resto mínimo 10,2 LU; sin voz, máximo -31,8; check 0 errores. Mirado en el mp4: cada tramo tocado cuadro a cuadro (P2, P3d, P5, Q2, Q4, Q4r, Q4p; el cierre, 6 por segundo) y todo el reel cada 1 s.
