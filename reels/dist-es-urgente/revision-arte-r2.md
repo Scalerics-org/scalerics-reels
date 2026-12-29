@@ -59,3 +59,19 @@ Mirado a 330 px de ancho (`ok-celular-y3.jpg`).
 - Entradas de Nico (4,30-4,60 y 42,23-42,50): pasa por atrás de Darío sin atravesarlo.
 - Lugares por día y números coherentes entre pantallas; miércoles con cuatro pallets y "HOY 4".
 - Portada: se lee, texto entre 285 y 1635, personajes y etiquetas arriba, sin subtítulos asomando.
+
+# Control final (render con el retoque r2, 1601 cuadros)
+
+**0 altas, 0 medias. Se entrega.** Todo el reel cada 0,5 s; el tramo del dedo (20,57-22,63) y "Este." (4,60-5,17), cuadro a cuadro. No se escuchó el audio.
+
+| Punto | Estado |
+|---|---|
+| M1 dedo de Nico, 20,63-22,57 | **Resuelto.** Pulgar acostado sobre el borde de la etiqueta en todos los cuadros; ningún dedo parado. `final-pulgar-etiqueta.jpg` |
+| Carteles del miércoles, 42,2-45,2 | **Bien.** JUEVES, VIERNES, LUNES, en orden y separados; HOY abajo al medio. `final-carteles-miercoles.jpg` |
+| B1 mano en "Este.", 4,7-5,17 | **Mejor, sigue baja.** Mano abierta, sin tocar a Rubén, con la palma a cámara y la muñeca algo quebrada: presenta más que señala. Dura medio segundo y el corte al pallet lo aclara. `final-mano-este.jpg` |
+| B2 V de VIERNES | Resuelto: la palabra se ve entera. |
+| B3 sombra "H" | Resuelto. |
+| B4 triángulo verde | Resuelto. |
+| B5 celular de Héctor · B6 pulgar de Darío · B7 giro de Rubén · B8 "Entró el lunes pasado" | Siguen, bajas. No frenan la entrega. |
+
+Nada nuevo en la pasada completa.
