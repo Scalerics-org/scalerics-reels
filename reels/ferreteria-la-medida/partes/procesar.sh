@@ -28,7 +28,8 @@ v 08-walter-b    w8  1.0                       # "Sobra esto."
 v 09-walter-b    w9  1.0                       # "Falta esto."
 v 10-gustavo-a   g10 1.10                      # "Alargar, no alargo."
 v 11-gustavo-c   g11 1.14                      # "Levante la mano el que sigue."
-v 12-narrador-a  narrador 1.29  1.92:2.16:0.05    # el cartel
+ffmpeg -loglevel error -y -i partes/rec/12-narrador-b.wav -af "atrim=0:2.9,afade=t=out:st=2.74:d=0.16" partes/rec/12-narrador-b2.wav   # (r2) sin la cola muda de "tarde"
+v 12-narrador-b2 narrador 1.14  2.06:2.24:0.03    # el cartel (r2: la toma b, menos acelerada)
 v 13-walter-a    w13 1.10                       # "Ochenta y dos."
 v 14-gustavo-b   g14 1.06                       # "Esta no se mueve."
 v 15-walter-a    w15 1.10                       # "Hablame, nomás."
@@ -47,6 +48,6 @@ node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
 esc("partes/rec/pal-19-gustavo-a.json","assets/voice/palabras-g19.json",1.12);
-esc("partes/rec/pal-12-narrador-a.json","assets/voice/palabras-nar.json",1.29,[[1.92,2.16,0.05]]);
+esc("partes/rec/pal-12-narrador-b.json","assets/voice/palabras-nar.json",1.14,[[2.06,2.24,0.03]]);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

@@ -18,13 +18,13 @@ const off = (per, x, y, z) => V3(x, y, z).applyQuaternion(per.cuerpo.getWorldQua
 // la cinta en la mano i de per: el cuerpo asoma arriba del puño
 function cintaEnMano(per, i, H, sub = 0.05) { ponerMano(H, per, i, dirDe(per, 0, 0.75, 0.65), dirDe(per, i === 0 ? -1 : 1, 0, 0.2)); CINTA.visible = true; const p = H.localToWorld(V3(0, 0.1, 0.055)); CINTA.position.copy(p); CINTA.quaternion.copy(per.cuerpo.getWorldQuaternion(new THREE.Quaternion())); CINTA.position.y += sub; }
 // la tabla parada que Walter lleva abajo del brazo izquierdo
-function tablaAlBrazo(T_) { T_.visible = true; walter.raiz.updateMatrixWorld(true); T_.position.copy(walter.cuerpo.localToWorld(V3(0.43, 0.26, -0.1))); T_.quaternion.copy(walter.cuerpo.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI / 2 - 0.12))); ponerMano(MG.tab, walter, 0, dirDe(walter, 0.42, -0.25, -0.9), dirDe(walter, -1, 0, -0.35), 1.1); }
+function tablaAlBrazo(T_, sube = 0) { T_.visible = true; walter.raiz.updateMatrixWorld(true); T_.position.copy(walter.cuerpo.localToWorld(V3(0.43, 0.26 + sube, -0.1))); T_.quaternion.copy(walter.cuerpo.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI / 2 - 0.12))); ponerMano(MG.tab, walter, 0, dirDe(walter, 0.42, -0.25, -0.9), dirDe(walter, -1, 0, -0.35), 1.1); }
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034); AVISOS.length = 0;
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
   const pl = planoEn(t), pa = pl[0]; planoActual = pa;
   const inserto = typeof pl[2] === "string", lugar = LUGAR_DE(pa);
-  NADA(); luces(lugar); ENT.visible = lugar === "ent"; MOST.visible = lugar === "most"; SIE.visible = lugar === "sierra"; LIV.visible = lugar === "casa" || lugar === "hueco"; LIVF.visible = lugar === "casa"; LIVO.visible = lugar === "hueco";
+  NADA(); luces(lugar); ENT.visible = lugar === "ent"; MOST.visible = lugar === "most"; SIE.visible = lugar === "sierra"; LIV.visible = lugar === "casa" || lugar === "hueco"; LIVF.visible = lugar === "casa"; LIVO.visible = lugar === "hueco"; LIV.scale.x = lugar === "hueco" ? -1 : 1; LIV.position.x = lugar === "hueco" ? 2 * XL : 0; LIV.updateMatrixWorld(true);   // visto desde adentro del hueco va espejado: la heladera queda del mismo lado que en el corte siguiente
   if (Array.isArray(pl[2])) ponerCam(catmull(pl[2], t), t, ["P1", "P2", "P2u", "P2b", "P3w", "P3x", "P4f", "Q3", "Q3w", "Q3s", "Q3e", "Q4", "Q4a"].includes(pa));
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
@@ -32,7 +32,7 @@ function renderAt(tIn) {
   if (!inserto) { ponerP(walter, poseWalter(t, pa)); ponerP(susana, poseSusana(t, pa)); ponerP(graciela, poseGraciela(t, pa)); ponerP(gustavo, poseGustavo(t, pa)); }
   const W = walter._pr, G = gustavo._pr, S = susana._pr;
   // ---- las manos ----
-  if (walter.raiz.visible) { if (W.palma != null) ponerPalmas("w", walter, W); if (W.pinza) ponerMano(MG.pin, walter, 1, dirDe(walter, -0.12, 1, 0.12), dirDe(walter, 0.2, 0.0, 1), 1.4); if (W.tabla) tablaAlBrazo(pa === "P3w" ? TB.crudo : TB.corta); }
+  if (walter.raiz.visible) { if (W.palma != null) ponerPalmas("w", walter, W); if (W.pinza) ponerMano(MG.pin, walter, 1, dirDe(walter, -0.12, 1, 0.12), dirDe(walter, 0.2, 0.0, 1), 1.4); if (W.tabla) tablaAlBrazo(pa === "P3w" ? TB.crudo : TB.corta, pa === "P3d" ? 0.12 : 0); }
   if (susana.raiz.visible) { if (S.palma0 != null) ponerPalmas("s", susana, S); if (S.altura) { ponerMano(PAL.s0, susana, 0, dirDe(susana, -0.75, 0, 0.66), dirDe(susana, 0, 1, 0.15), 1.15); ponerMano(PAL.s1, susana, 1, dirDe(susana, 0.75, 0, 0.66), dirDe(susana, 0, -1, 0.15), 1.15); } }
   if (graciela.raiz.visible) ponerPalmas("c", graciela, graciela._pr, 1.35);
   if (gustavo.raiz.visible) {

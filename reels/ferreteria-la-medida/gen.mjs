@@ -17,7 +17,7 @@ const VOCES = ["w1", "g2", "w3", "s4", "w5", "w6", "s7", "w8", "w9", "g10", "g11
 const LEN = Object.fromEntries([...VOCES, "nar"].map((v) => [v, durWav(`assets/voice/${v === "nar" ? "narrador" : v}.wav`)]));
 const PAL = { g19: JSON.parse(fs.readFileSync("assets/voice/palabras-g19.json", "utf8")), nar: JSON.parse(fs.readFileSync("assets/voice/palabras-nar.json", "utf8")) };
 const palT = (k, re, def) => PAL[k].find((w) => re.test(w.text ?? w.word ?? ""))?.start ?? def;
-const MAS = r2(0.06 + 1.55 - 0.06);   // "más" ubicado en la onda (el STT lo adelanta)
+const MAS = r2(0.06 + 1.49 - 0.06);   // "más" ubicado en la onda (el STT lo adelanta)
 const T = {};
 const ALIAS = { s4b: "s4", w6b: "w6" };
 for (const k in ALIAS) LEN[k] = LEN[ALIAS[k]];
@@ -46,7 +46,7 @@ T.p4 = r2(Math.max(fin("g10") + 0.32, T.rot + 2.3)); T.g11 = r2(T.p4 + 0.08);
 T.p4f = r2(fin("g11") + 0.06);
 T.p4g = r2(T.p4f + 1.5); T.sting = r2(T.p4g + 0.26);
 const P1 = r2(T.p4g + 0.72);
-const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.06));
+const P2 = r2(P1 + 2.45);
 // ---- parte 2 ----
 // Q1 · Walter con los brazos metidos en el hueco · Q1b la cinta: "Ochenta y dos." · Q1c y Q1d la tienda en su celular
 T.q1 = P2;
@@ -158,7 +158,7 @@ const CHIPS = [
   ["s02-chip", r2(T.p3w), r2(T.p3k), "Una hora después.", ""],
   ["s03-chip", r2(T.p3x), r2(T.p3d), "Otra hora después.", ""],
   ["s04-chip", r2(P2 + 0.02), r2(T.q1c), "Martes, 21:00.", "verde"],
-  ["s05-chip", r2(T.q3), r2(T.q3g), "Jueves, 10:00.", "verde"],
+  ["s05-chip", r2(T.q3), r2(T.q3w), "Jueves, 10:00.", "verde"],
   ["s06-chip", r2(T.q4), r2(T.q4g), "Al otro día.", "verde"],
 ];
 for (const [id, ini0, fin0, txt, cls] of CHIPS) {

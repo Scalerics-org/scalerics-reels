@@ -42,7 +42,7 @@ const VANO = 0.47;   // medio vano: Walter pasa justo
   for (const s of [-1, 1]) g.add(caja(0.07, H + 0.07, 0.17, M.edge, s * (VANO + 0.02), H / 2, ZD - 0.03, 0.01)); g.add(caja(2 * VANO + 0.11, 0.08, 0.17, M.edge, 0, H + 0.03, ZD - 0.03, 0.01));
   g.add(cajaS(5, 0.05, 0.03, M.g, 0, 2.44, ZD + 0.012));
   // el altillo: tablas largas acostadas arriba de la puerta
-  g.add(caja(4.6, 0.05, 0.42, M.edge, 0, 2.66, ZD + 0.2, 0.01)); semilla = 57; for (let y = 2.69; y < 3.75;) { const h = 0.05 + az() * 0.05, L = 3.6 + az() * 1.1; g.add(mesh(rbox(L, h, 0.26 + az() * 0.08, 0.006, 1), PINO[Math.floor(az() * 3)], (az() - 0.5) * 0.7, y + h / 2, ZD + 0.2)); y += h + 0.006; }
+  g.add(caja(4.6, 0.05, 0.42, M.edge, 0, 3.02, ZD + 0.2, 0.01)); const PINOS = PINO.map((m) => { const o = m.clone(); o.color.set(0x6f6660); return o; }); semilla = 57; for (let y = 3.05; y < 4.1;) { const h = 0.05 + az() * 0.05, L = 3.6 + az() * 1.1; g.add(mesh(rbox(L, h, 0.26 + az() * 0.08, 0.006, 1), PINOS[Math.floor(az() * 3)], (az() - 0.5) * 0.7, y + h / 2, ZD + 0.2)); y += h + 0.006; }
   // la hoja de la puerta: abierta hacia adentro, contra la pared
   const p = new THREE.Group(); p.position.set(VANO + 0.05, 0, ZD + 0.05); p.rotation.y = 0.16; g.add(p); const w = 0.86; const vid = new THREE.MeshStandardMaterial({ color: 0x6f8fa6, roughness: 0.25 });
   p.add(cajaS(w - 0.1, H - 0.2, 0.012, vid, w / 2, H / 2, 0)); for (const [a, b, x, y] of [[0.07, H - 0.04, 0.035, H / 2], [0.07, H - 0.04, w - 0.035, H / 2], [w, 0.1, w / 2, 0.07], [w, 0.07, w / 2, H - 0.05]]) p.add(caja(a, b, 0.045, M.edge, x, y, 0, 0.008)); p.add(caja(0.03, 0.3, 0.05, M.g, w - 0.035, 1.05, 0.045, 0.012));

@@ -53,8 +53,8 @@ const MG = { pin: crearMano(PIEL.clara, "pinzaG"), tab: crearMano(PIEL.clara, "a
 scene.add(MG.empI, MG.empD);
 // ================= DÓNDE ESTÁ CADA UNO =================
 const W0 = { x: 0, z: 0 };                                            // Walter en el encuadre madre
-const W2 = { x: -0.19, z: 0 }, S2 = { x: 0.77, z: -0.3 };            // con Susana (P2, Q3s)
-const WD = { x: -0.3, z: 0 }, GD = { x: 0.76, z: 0.05 };              // Gustavo se acerca con la cinta (P1d)
+const W2 = { x: -0.19, z: 0 }, S2 = { x: 0.7, z: -0.3 };            // con Susana (P2, Q3s)
+const WD = { x: 0.3, z: 0 }, GD = { x: -0.56, z: 0.05 };              // Gustavo se acerca con la cinta (P1d)
 const W3_ = { x: -0.05, z: 0 }, W3D = { x: -0.36, z: 0 }, G3D = { x: 0.56, z: -0.05 };
 const WF = { x: 0, z: 0.6 }, SF = { x: -0.7, z: -0.45 }, GF = { x: 0.7, z: -0.45 };   // los tres quietos (P4f)
 const GM = { x: XG, z: -0.74 };                                       // Gustavo atrás del mostrador
@@ -91,13 +91,14 @@ const GUIA = crearGuia();
 let planoActual = "P1";
 const CAM_M = [0, 1.66, 3.6, 0, 1.69, 0, 41];                    // el encuadre madre: cuadro 0, Q3 y Q4
 const CAM_2 = [0.21, 1.7, 4.85, 0.21, 1.51, 0, 41];                // más abierto: Susana atrás (P2, Q3s)
-const CAM_S = [0.55, 1.52, 1.75, 0.76, 1.47, -0.3, 45];          // Susana sola
+const CAM_23 = [-0.05, 1.7, 5.9, -0.05, 1.46, 0, 41];             // los tres: Gustavo sigue del otro lado de Walter (P2, P2u, P2b)
+const CAM_S = [0.48, 1.52, 1.75, 0.69, 1.47, -0.3, 45];          // Susana sola
 const CAM_W = [0.05, 1.6, 3.0, 0, 1.52, 0, 45];                 // Walter cerca
-const CAM_D = [0.16, 1.68, 4.85, 0.16, 1.58, 0, 42];             // a dos (P1d)
+const CAM_D = [-0.05, 1.68, 4.6, -0.05, 1.58, 0, 42];             // a dos (P1d)
 const CAM_84 = [-0.28, 1.38, 3.45, -0.28, 1.18, 0.2, 41];         // la cinta entre las palmas
 const CAM_SI = [XS + 0.86, 1.62, 1.2, XS + 0.17, 0.98, 0.04, 40];  // la sierra
 const CAM_3 = [0.05, 1.62, 3.0, 0.02, 1.5, 0, 41];               // "Sobra / Falta esto."
-const CAM_3D = [0.04, 1.6, 4.4, 0.04, 1.36, 0, 41];
+const CAM_3D = [0.04, 1.58, 4.4, 0.04, 1.27, 0, 41];
 const CAM_G = [XG + 0.02, 1.56, 1.8, XG, 1.5, -0.74, 45];       // Gustavo solo
 const CAM_F = [0, 2.75, 5.1, 0, 1.22, 0, 41];                    // los tres quietos
 const CAM_H = [XL, 1.55, -3.35, XL, 1.56, 0.4, 41];              // desde adentro del hueco
@@ -112,9 +113,9 @@ const PLANOS = [
   ["P1g", T.p1g, [[T.p1g, ...CAM_G], [T.p1w, ...push(CAM_G, 0.05)]]],
   ["P1w", T.p1w, [[T.p1w, ...CAM_W], [T.p1d, ...push(CAM_W, 0.08)]]],
   ["P1d", T.p1d, [[T.p1d, ...CAM_D], [T.p2, ...push(CAM_D, 0.03)]]],
-  ["P2", T.p2, [[T.p2, ...CAM_2], [T.p2u, ...CAM_2]]],
-  ["P2u", T.p2u, [[T.p2u, ...CAM_2], [T.p2b, ...CAM_2]]],
-  ["P2b", T.p2b, [[T.p2b, ...CAM_2], [T.p2s, ...push(CAM_2, 0.05)]]],
+  ["P2", T.p2, [[T.p2, ...CAM_23], [T.p2u, ...CAM_23]]],
+  ["P2u", T.p2u, [[T.p2u, ...CAM_23], [T.p2b, ...CAM_23]]],
+  ["P2b", T.p2b, [[T.p2b, ...CAM_23], [T.p2s, ...push(CAM_23, 0.04)]]],
   ["P2s", T.p2s, [[T.p2s, ...CAM_S], [T.p2i, ...push(CAM_S, 0.06)]]],
   ["P2i", T.p2i, [[T.p2i, ...CAM_84], [T.p3, ...push(CAM_84, 0.05)]]],
   ["P3", T.p3, [[T.p3, ...CAM_SI], [T.p3w, ...push(CAM_SI, 0.05)]]],

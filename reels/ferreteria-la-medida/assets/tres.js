@@ -371,7 +371,7 @@ const VANO = 0.47;   // medio vano: Walter pasa justo
   for (const s of [-1, 1]) g.add(caja(0.07, H + 0.07, 0.17, M.edge, s * (VANO + 0.02), H / 2, ZD - 0.03, 0.01)); g.add(caja(2 * VANO + 0.11, 0.08, 0.17, M.edge, 0, H + 0.03, ZD - 0.03, 0.01));
   g.add(cajaS(5, 0.05, 0.03, M.g, 0, 2.44, ZD + 0.012));
   // el altillo: tablas largas acostadas arriba de la puerta
-  g.add(caja(4.6, 0.05, 0.42, M.edge, 0, 2.66, ZD + 0.2, 0.01)); semilla = 57; for (let y = 2.69; y < 3.75;) { const h = 0.05 + az() * 0.05, L = 3.6 + az() * 1.1; g.add(mesh(rbox(L, h, 0.26 + az() * 0.08, 0.006, 1), PINO[Math.floor(az() * 3)], (az() - 0.5) * 0.7, y + h / 2, ZD + 0.2)); y += h + 0.006; }
+  g.add(caja(4.6, 0.05, 0.42, M.edge, 0, 3.02, ZD + 0.2, 0.01)); const PINOS = PINO.map((m) => { const o = m.clone(); o.color.set(0x6f6660); return o; }); semilla = 57; for (let y = 3.05; y < 4.1;) { const h = 0.05 + az() * 0.05, L = 3.6 + az() * 1.1; g.add(mesh(rbox(L, h, 0.26 + az() * 0.08, 0.006, 1), PINOS[Math.floor(az() * 3)], (az() - 0.5) * 0.7, y + h / 2, ZD + 0.2)); y += h + 0.006; }
   // la hoja de la puerta: abierta hacia adentro, contra la pared
   const p = new THREE.Group(); p.position.set(VANO + 0.05, 0, ZD + 0.05); p.rotation.y = 0.16; g.add(p); const w = 0.86; const vid = new THREE.MeshStandardMaterial({ color: 0x6f8fa6, roughness: 0.25 });
   p.add(cajaS(w - 0.1, H - 0.2, 0.012, vid, w / 2, H / 2, 0)); for (const [a, b, x, y] of [[0.07, H - 0.04, 0.035, H / 2], [0.07, H - 0.04, w - 0.035, H / 2], [w, 0.1, w / 2, 0.07], [w, 0.07, w / 2, H - 0.05]]) p.add(caja(a, b, 0.045, M.edge, x, y, 0, 0.008)); p.add(caja(0.03, 0.3, 0.05, M.g, w - 0.035, 1.05, 0.045, 0.012));
@@ -567,8 +567,8 @@ const MG = { pin: crearMano(PIEL.clara, "pinzaG"), tab: crearMano(PIEL.clara, "a
 scene.add(MG.empI, MG.empD);
 // ================= DÓNDE ESTÁ CADA UNO =================
 const W0 = { x: 0, z: 0 };                                            // Walter en el encuadre madre
-const W2 = { x: -0.19, z: 0 }, S2 = { x: 0.77, z: -0.3 };            // con Susana (P2, Q3s)
-const WD = { x: -0.3, z: 0 }, GD = { x: 0.76, z: 0.05 };              // Gustavo se acerca con la cinta (P1d)
+const W2 = { x: -0.19, z: 0 }, S2 = { x: 0.7, z: -0.3 };            // con Susana (P2, Q3s)
+const WD = { x: 0.3, z: 0 }, GD = { x: -0.56, z: 0.05 };              // Gustavo se acerca con la cinta (P1d)
 const W3_ = { x: -0.05, z: 0 }, W3D = { x: -0.36, z: 0 }, G3D = { x: 0.56, z: -0.05 };
 const WF = { x: 0, z: 0.6 }, SF = { x: -0.7, z: -0.45 }, GF = { x: 0.7, z: -0.45 };   // los tres quietos (P4f)
 const GM = { x: XG, z: -0.74 };                                       // Gustavo atrás del mostrador
@@ -605,13 +605,14 @@ const GUIA = crearGuia();
 let planoActual = "P1";
 const CAM_M = [0, 1.66, 3.6, 0, 1.69, 0, 41];                    // el encuadre madre: cuadro 0, Q3 y Q4
 const CAM_2 = [0.21, 1.7, 4.85, 0.21, 1.51, 0, 41];                // más abierto: Susana atrás (P2, Q3s)
-const CAM_S = [0.55, 1.52, 1.75, 0.76, 1.47, -0.3, 45];          // Susana sola
+const CAM_23 = [-0.05, 1.7, 5.9, -0.05, 1.46, 0, 41];             // los tres: Gustavo sigue del otro lado de Walter (P2, P2u, P2b)
+const CAM_S = [0.48, 1.52, 1.75, 0.69, 1.47, -0.3, 45];          // Susana sola
 const CAM_W = [0.05, 1.6, 3.0, 0, 1.52, 0, 45];                 // Walter cerca
-const CAM_D = [0.16, 1.68, 4.85, 0.16, 1.58, 0, 42];             // a dos (P1d)
+const CAM_D = [-0.05, 1.68, 4.6, -0.05, 1.58, 0, 42];             // a dos (P1d)
 const CAM_84 = [-0.28, 1.38, 3.45, -0.28, 1.18, 0.2, 41];         // la cinta entre las palmas
 const CAM_SI = [XS + 0.86, 1.62, 1.2, XS + 0.17, 0.98, 0.04, 40];  // la sierra
 const CAM_3 = [0.05, 1.62, 3.0, 0.02, 1.5, 0, 41];               // "Sobra / Falta esto."
-const CAM_3D = [0.04, 1.6, 4.4, 0.04, 1.36, 0, 41];
+const CAM_3D = [0.04, 1.58, 4.4, 0.04, 1.27, 0, 41];
 const CAM_G = [XG + 0.02, 1.56, 1.8, XG, 1.5, -0.74, 45];       // Gustavo solo
 const CAM_F = [0, 2.75, 5.1, 0, 1.22, 0, 41];                    // los tres quietos
 const CAM_H = [XL, 1.55, -3.35, XL, 1.56, 0.4, 41];              // desde adentro del hueco
@@ -626,9 +627,9 @@ const PLANOS = [
   ["P1g", T.p1g, [[T.p1g, ...CAM_G], [T.p1w, ...push(CAM_G, 0.05)]]],
   ["P1w", T.p1w, [[T.p1w, ...CAM_W], [T.p1d, ...push(CAM_W, 0.08)]]],
   ["P1d", T.p1d, [[T.p1d, ...CAM_D], [T.p2, ...push(CAM_D, 0.03)]]],
-  ["P2", T.p2, [[T.p2, ...CAM_2], [T.p2u, ...CAM_2]]],
-  ["P2u", T.p2u, [[T.p2u, ...CAM_2], [T.p2b, ...CAM_2]]],
-  ["P2b", T.p2b, [[T.p2b, ...CAM_2], [T.p2s, ...push(CAM_2, 0.05)]]],
+  ["P2", T.p2, [[T.p2, ...CAM_23], [T.p2u, ...CAM_23]]],
+  ["P2u", T.p2u, [[T.p2u, ...CAM_23], [T.p2b, ...CAM_23]]],
+  ["P2b", T.p2b, [[T.p2b, ...CAM_23], [T.p2s, ...push(CAM_23, 0.04)]]],
   ["P2s", T.p2s, [[T.p2s, ...CAM_S], [T.p2i, ...push(CAM_S, 0.06)]]],
   ["P2i", T.p2i, [[T.p2i, ...CAM_84], [T.p3, ...push(CAM_84, 0.05)]]],
   ["P3", T.p3, [[T.p3, ...CAM_SI], [T.p3w, ...push(CAM_SI, 0.05)]]],
@@ -710,7 +711,7 @@ function poseWalter(t, pa) {
     const pr = parado(W0, t, CAM_W, { x: CAM_W[0], z: CAM_W[2] }, 0, VC(CAM_W), E_TENSO, 1.6), u = eio(sg(t, T.p1w + 0.05, T.p1w + 0.3)); brazos(pr, MEDIDA()); pr.cabeza.asiente = lerp(pr.cabeza.asiente, 0.2, u); pr.ojos.y = lerp(pr.ojos.y, -0.85, u); pr.ojos.x = lerp(pr.ojos.x, -0.05, u); return SPK(pr, [T.w3, "w3", 0.5]);
   }
   if (pa === "Q4w") { const pr = parado(W0, t, CAM_W, { x: CAM_W[0], z: CAM_W[2] }, 0, VC(CAM_W), E_ALEGRE, 1.6); brazos(pr, MEDIDA()); pr.cabeza.ladea = 0.05 * eio(sg(t, T.w17, T.w17 + 0.4)); return SPK(pr, [T.w17, "w17"]); }
-  if (pa === "P1d") { const pr = BASE(WD.x, WD.z, 0.12, t); brazos(pr, MEDIDA()); const a = mira(pr, CARA_DE(GD, 1.5), 0.6), c = mira(pr, VC(CAM_D), 0.6); Object.assign(pr, mirarMix(a, c, 0.35)); return cara(pr, E_TENSO); }
+  if (pa === "P1d") { const pr = BASE(WD.x, WD.z, -0.12, t); brazos(pr, MEDIDA()); const a = mira(pr, CARA_DE(GD, 1.5), 0.6), c = mira(pr, VC(CAM_D), 0.6); Object.assign(pr, mirarMix(a, c, 0.35)); return cara(pr, E_TENSO); }
   if (pa === "P2" || pa === "P2u" || pa === "P2b" || pa === "Q3s") {
     const pr = BASE(W2.x, W2.z, 0, t), c = mira(pr, VC(CAM_2), 0.6);
     if (pa === "P2") { const u = eio(sg(t, T.s4 + 0.12, T.s4 + 0.4)); brazos(pr, MEDIDA()); const b = { cabeza: { giro: 0.5, asiente: 0.02, ladea: 0 }, ojos: { x: 0.9, y: 0 } }; Object.assign(pr, mirarMix(c, b, u)); return cara(pr, E_TENSO); }
@@ -744,9 +745,9 @@ function ojosP4(t, j) { const a = T.p4f, k = [[0, -0.9, 0.9], [0.9, 0.9, -0.9], 
 // ---- SUSANA ----
 function poseSusana(t, pa) {
   if (pa === "P2" || pa === "P2u" || pa === "P2b" || pa === "Q3s") {
-    const a = pa === "Q3s" ? T.q3s : T.p2, u = eio(sg(t, a - 0.1, a + 0.42)), pr = BASE(lerp(0.44, S2.x, u), lerp(-0.95, S2.z, u), 0, t); pr.paso = 0.7 * (1 - sg(t, a + 0.3, a + 0.42)); pr.giro = -0.35; const w = mira(pr, CARA_DE(W2, 1.55), 0.8), c = mira(pr, VC(CAM_2), 0.6); Object.assign(pr, mirarMix(w, c, 0.45)); brazos(pr, COSTADO);
-    if (pa === "P2" || pa === "Q3s") { const v = bk(sg(t, a + 0.3, a + 0.55)) * (pa === "P2" ? 1 : 1); pr.manoI = lerpV(LADO_I, [0.4 + 0.025 * Math.sin(t * 15), 0.86, 0.14], v); pr.codoI = [1, -0.6, 0]; if (v > 0.35) pr.palma0 = 1; cara(pr, E_ALEGRE); }
-    else if (pa === "P2u") { const v = eio(sg(t, fin_("w5"), fin_("w5") + 0.25)); pr.manoI = lerpV([0.4 + 0.025 * Math.sin(t * 15) * (1 - v), 0.86, 0.14], LADO_I, v); pr.codoI = [1, -0.6, 0]; if (v < 0.5) pr.palma0 = 1; cara(pr, v < 0.4 ? E_ALEGRE : { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.7, ang: 0.1 }, boca: { sonrisa: 0.15, ancho: 0.9 } }); }
+    const a = pa === "Q3s" ? T.q3s : T.p2, u = eio(sg(t, a - 0.1, a + 0.42)), pr = BASE(lerp(0.62, S2.x, u), lerp(-0.56, S2.z, u), 0, t); pr.paso = 0.7 * (1 - sg(t, a + 0.3, a + 0.42)); pr.giro = -0.35; const w = mira(pr, CARA_DE(W2, 1.55), 0.8), c = mira(pr, VC(CAM_2), 0.6); Object.assign(pr, mirarMix(w, c, 0.45)); brazos(pr, COSTADO);
+    if (pa === "P2" || pa === "Q3s") { const v = bk(sg(t, a + 0.3, a + 0.55)) * (pa === "P2" ? 1 : 1); pr.manoI = lerpV(LADO_I, [0.47 + 0.02 * Math.sin(t * 15), 0.8, 0.16], v); pr.codoI = [1, -0.6, 0]; if (v > 0.35) pr.palma0 = 1; cara(pr, E_ALEGRE); }
+    else if (pa === "P2u") { const v = eio(sg(t, fin_("w5"), fin_("w5") + 0.25)); pr.manoI = lerpV([0.47 + 0.02 * Math.sin(t * 15) * (1 - v), 0.8, 0.16], LADO_I, v); pr.codoI = [1, -0.6, 0]; if (v < 0.5) pr.palma0 = 1; cara(pr, v < 0.4 ? E_ALEGRE : { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.7, ang: 0.1 }, boca: { sonrisa: 0.15, ancho: 0.9 } }); }
     else cara(pr, E_SERIA);
     return SPK(pr, [T.s4, "s4"], [T.s4b, "s4"]);
   }
@@ -756,26 +757,32 @@ function poseSusana(t, pa) {
 }
 // ---- GRACIELA ----
 function poseGraciela(t, pa) {
-  if (pa === "P4f") { const pr = BASE(GF.x, GF.z, -0.18, t); pr.respira = 0; Object.assign(pr, mira(pr, VC(CAM_F), 0.5, 1.5)); pr.cabeza.asiente = 0; cara(pr, E_TENSO); pr.ojos.x = ojosP4(t, 2); pr.ojos.y = 0; brazos(pr, MEDIDA(40, 0.52)); return pr; }
+  if (pa === "P4f") { const pr = BASE(GF.x, GF.z, -0.18, t); pr.respira = 0; Object.assign(pr, mira(pr, VC(CAM_F), 0.5, 1.5)); pr.cabeza.asiente = 0; cara(pr, E_TENSO); pr.ojos.x = ojosP4(t, 2); pr.ojos.y = 0; brazos(pr, { ...MEDIDA(42, 0.32), manoI: [0.235, 0.32, 0.45], manoD: [-0.235, 0.32, 0.45] }); return pr; }
   return null;
 }
 // dónde va la caja de la cinta: a la altura de las palmas de Walter, por fuera de la derecha
 const cajaCinta = (pa) => { const x = (pa === "Q4a" ? WA : W2).x; return V3(x - (pa === "Q4a" ? 0.41 : 0.42) - 0.165, walter.cuerpo.localToWorld(V3(0, 0.468, 0)).y, 0.47); };
 // ---- GUSTAVO ----
 // el dedo sobre el número (Q2g): la tablet cuelga atrás y él, delante, estira el brazo entero; la yema cae en la esquina del recuadro
-const K_TAB = 1.72, DEDO_D = V3(0.95, 0.28, -0.14).normalize(), DEDO_N = V3(0, 0, 1);
+const K_TAB = 1.72, DEDO_D = V3(0.7, 0.7, -0.15).normalize(), DEDO_N = V3(0, 0, 1);
 const ponTabPared = () => { TABLET.position.copy(TAB_PARED); TABLET.rotation.set(0, 0, 0); TABLET.scale.setScalar(K_TAB); TABLET.userData.pivote.rotation.x = 0; TABLET.updateMatrixWorld(true); };
-const muneca2g = (q) => { ponTabPared(); return TABLET.userData.pivote.localToWorld(V3(-0.103, TABLET.userData.tam[1] * 0.462, 0.0065)).addScaledVector(DEDO_D, -0.225 - 0.07 * (1 - q)).addScaledVector(DEDO_N, 0.03); };
+const CODO_2G = [-0.35, -1, 0.1];
+// la muñeca en línea: el dedo sigue la dirección del antebrazo (se resuelve iterando codo → yema)
+const muneca2g = (pr, q) => { ponTabPared(); const y = TABLET.userData.pivote.localToWorld(V3(-0.121, TABLET.userData.tam[1] * 0.45, 0.0065)).addScaledVector(DEDO_N, 0.03), c = new THREE.Vector3(); DEDO_D.set(0.7, 0.7, -0.15).normalize(); let w;
+  for (let i = 0; i < 14; i++) { w = y.clone().addScaledVector(DEDO_D, -0.236 - 0.06 * (1 - q)); gustavo.poner({ ...pr, codoI: CODO_2G, manoI: LADO_I }); const m = aCuerpo(gustavo, w); gustavo.poner({ ...pr, codoI: CODO_2G, manoI: m }); gustavo.raiz.updateMatrixWorld(true); gustavo.brazos[0].codo.getWorldPosition(c); DEDO_D.lerp(y.clone().sub(c).normalize(), 0.5).normalize(); }
+  return w; };
 const CEN_G = { x: CAM_G[0], z: CAM_G[2] };
 function poseGustavo(t, pa) {
   if (pa === "P1g") { const pr = parado(GM, t, CAM_G, CEN_G, 0, VC(CAM_G), {}, 1.5); pr.inclina = 0.1; pr.manoI = [0.27, 0.2, 0.36]; pr.manoD = [-0.27, 0.2, 0.36]; pr.codoI = CODO_I; pr.codoD = CODO_D; cara(pr, { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.55, ang: 0.4 }, boca: { sonrisa: 0.0, ancho: 0.85 } }); return SPK(pr, [T.g2, "g2", 0.45]); }
-  if (pa === "P1d") { // se acerca despacito, en puntas de pie, con la cinta adelante
-    const u = eio(sg(t, T.p1d - 0.1, T.p1d + 0.85)), pr = BASE(lerp(GD.x + 0.14, GD.x, u), GD.z, -0.75, t); pr.y = 0.03; pr.paso = 0.35; pr.pasoVel = 7; pr.inclina = 0.1; const a = mira(pr, V3(WD.x + 0.4, 1.15, 0.36), 0.7, 1.5), c = mira(pr, VC(CAM_D), 0.8, 1.5); Object.assign(pr, mirarMix(a, c, 0.4)); cara(pr, { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.6, ang: 0.3 }, boca: { sonrisa: 0, ancho: 0.75 } }); pr.manoD = [-0.14, 0.42, 0.44]; pr.codoD = [-1, -0.6, 0]; pr.manoI = [0.26, 0.3, 0.3]; pr.codoI = CODO_I; pr.cinta = 1; return pr; }
+  if (pa === "P1d" || pa === "P2" || pa === "P2u" || pa === "P2b") { // se acerca despacito, en puntas de pie, con la cinta adelante · y ahí se queda mientras entra Susana
+    const P = pa === "P1d", cam = P ? CAM_D : CAM_23, W_ = P ? WD : W2, u = P ? eio(sg(t, T.p1d - 0.1, T.p1d + 0.78)) : 1, X = W_.x + (GD.x - WD.x), pr = BASE(lerp(X - 0.14, X, u), GD.z, 0.75, t); pr.y = 0.03; if (P) { pr.paso = 0.35; pr.pasoVel = 7; } pr.inclina = 0.1;
+    const a = mira(pr, V3(W_.x - 0.4, 1.15, 0.36), 0.7, 1.5), c = mira(pr, VC(cam), 0.8, 1.5), s = mira(pr, CARA_DE(S2, 1.45), 0.7, 1.5), al = mira(pr, V3(W_.x - 0.1, 1.95, 0.2), 0.7, 1.5); Object.assign(pr, mirarMix(a, c, 0.4)); if (!P) { const v = eio(sg(t, T.s4 + 0.05, T.s4 + 0.3)), w = eio(sg(t, T.p2u + 0.02, T.p2u + 0.24)), z = eio(sg(t, T.p2b + 0.05, T.p2b + 0.3)); Object.assign(pr, mirarMix(mirarMix(mirarMix(mirarMix(a, c, 0.4), mirarMix(s, c, 0.4), v), mirarMix(al, c, 0.35), w), mirarMix(a, c, 0.4), z)); }
+    const susto = t > T.p2u && t < T.p2b + 0.1; cara(pr, susto ? { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.95, ang: 0.4 }, boca: { sonrisa: -0.15, ancho: 0.72 } } : { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.6, ang: 0.3 }, boca: { sonrisa: 0, ancho: 0.75 } }); pr.manoI = [0.14, 0.42, 0.42]; pr.codoI = [1, -0.6, 0]; pr.manoD = [-0.26, 0.24, 0.28]; pr.codoD = CODO_D; pr.cintaI = 1; return pr; }
   if (pa === "P3d") { const pr = parado(G3D, t, CAM_3D, W3D, 0.5, CARA_DE(W3D, 1.5), {}, 1.5); const tb = mira(pr, V3(-0.05, 1.0, 0.2), 0.7, 1.5), de = mira(pr, V3(W3D.x - 0.1, 1.5, 0.3), 0.8, 1.5), c = mira(pr, VC(CAM_3D), 0.8, 1.55), v = eio(sg(t, T.p3d + 0.22, T.p3d + 0.36)), w = eio(sg(t, T.g10 + 0.7, T.g10 + 0.9)); Object.assign(pr, mirarMix(mirarMix(tb, de, v), c, 0.25 + 0.65 * w)); pr.manoI = [0.29, 0.02, 0.1]; pr.manoD = [-0.29, 0.02, 0.1]; cara(pr, { ojos: { abiertos: 0.88, feliz: 0 }, cejas: { alto: 0.1, ang: 0.1, asim: 0.3 }, boca: { sonrisa: -0.15, ancho: 0.9 } }); return SPK(pr, [T.g10, "g10", 0.55]); }
   if (pa === "P4" || pa === "P4g") { // ordena la madera, de costado a la puerta · se da vuelta y los ve
     const v = pa === "P4g" ? eio(sg(t, T.p4g + 0.02, T.p4g + 0.26)) : 0, pr = BASE(GM.x, GM.z, lerp(0.7, 0, v), t); const m = { cabeza: { giro: 0.1, asiente: 0.06, ladea: 0 }, ojos: { x: 0.3, y: -0.2 } }, c = mira(pr, VC(CAM_G), 0.7, 1.55); Object.assign(pr, mirarMix(m, c, v)); if (pa === "P4") Object.assign(pr, mirarMix(m, { cabeza: { giro: -0.35, asiente: 0.02, ladea: 0 }, ojos: { x: -0.2, y: 0 } }, 0.35)); cara(pr, v > 0.6 ? { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.45, ang: 0.45 }, boca: { sonrisa: -0.35, ancho: 0.82 } } : { ojos: { abiertos: 0.95, feliz: 0.05 }, cejas: { alto: 0.2, ang: 0 }, boca: { sonrisa: 0.15, ancho: 0.95 } });
     const w = pa === "P4" ? 0.05 * Math.sin((t - T.p4) * 3.2) : 0; pr.manoI = lerpV([0.2, 0.3 + w, 0.42], [0.27, 0.2, 0.34], v); pr.manoD = lerpV([-0.12, 0.3 + w, 0.42], [-0.27, 0.2, 0.34], v); pr.codoI = CODO_I; pr.codoD = CODO_D; pr.tablon = 1; return SPK(pr, [T.g11, "g11"]); }
-  if (pa === "Q2g") { const pr = BASE(GQ2.x, GQ2.z, 0.12, t); const a = mira(pr, V3(TAB_PARED.x + 0.3, 1.4, 0.2), 0.75, 1.5), c = mira(pr, VC(CAM_T), 0.7, 1.55), u = eio(sg(t, T.g14 + 0.35, T.g14 + 0.65)); Object.assign(pr, mirarMix(a, c, lerp(0.2, 1, u))); cara(pr, { ojos: { abiertos: 0.92, feliz: 0.15 }, cejas: { alto: 0.35, ang: 0.1 }, boca: { sonrisa: 0.35, ancho: 1 } }); const q = eio(sg(t, T.q2g, T.g14 + 0.1)); pr.manoI = manoMundo(gustavo, pr, muneca2g(q)); pr.codoI = [0.2, -1, 0.3]; pr.manoD = LADO_D; pr.indice = 0; return SPK(pr, [T.g14, "g14"]); }
+  if (pa === "Q2g") { const pr = BASE(GQ2.x, GQ2.z, 0.12, t); const a = mira(pr, V3(TAB_PARED.x + 0.3, 1.4, 0.2), 0.75, 1.5), c = mira(pr, VC(CAM_T), 0.7, 1.55), u = eio(sg(t, T.g14 + 0.35, T.g14 + 0.65)); Object.assign(pr, mirarMix(a, c, lerp(0.2, 1, u))); cara(pr, { ojos: { abiertos: 0.92, feliz: 0.15 }, cejas: { alto: 0.35, ang: 0.1 }, boca: { sonrisa: 0.35, ancho: 1 } }); const q = eio(sg(t, T.q2g, T.g14 + 0.1)); pr.codoI = CODO_2G; pr.manoI = manoMundo(gustavo, pr, muneca2g(pr, q)); pr.manoD = LADO_D; pr.indice = 0; return SPK(pr, [T.g14, "g14"]); }
   if (pa === "Q3o") { // le alcanza el estante, con las dos manos
     const pr = parado(GM, t, CAM_G, CEN_G, 0, VC(CAM_G), {}, 1.5), u = eo(sg(t, T.q3o - 0.1, T.q3o + 0.3)); cara(pr, E_BIEN); pr.manoI = [0.37, lerp(0.2, 0.46, u), 0.38]; pr.manoD = [-0.37, lerp(0.2, 0.46, u), 0.38]; pr.codoI = [0.9, -0.7, -0.1]; pr.codoD = [-0.9, -0.7, -0.1]; pr.ofrece = 1; return pr; }
   if (pa === "Q3g") { // abre la boca para hablar, se acuerda y la cierra: el dedo en los labios
@@ -811,13 +818,13 @@ const off = (per, x, y, z) => V3(x, y, z).applyQuaternion(per.cuerpo.getWorldQua
 // la cinta en la mano i de per: el cuerpo asoma arriba del puño
 function cintaEnMano(per, i, H, sub = 0.05) { ponerMano(H, per, i, dirDe(per, 0, 0.75, 0.65), dirDe(per, i === 0 ? -1 : 1, 0, 0.2)); CINTA.visible = true; const p = H.localToWorld(V3(0, 0.1, 0.055)); CINTA.position.copy(p); CINTA.quaternion.copy(per.cuerpo.getWorldQuaternion(new THREE.Quaternion())); CINTA.position.y += sub; }
 // la tabla parada que Walter lleva abajo del brazo izquierdo
-function tablaAlBrazo(T_) { T_.visible = true; walter.raiz.updateMatrixWorld(true); T_.position.copy(walter.cuerpo.localToWorld(V3(0.43, 0.26, -0.1))); T_.quaternion.copy(walter.cuerpo.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI / 2 - 0.12))); ponerMano(MG.tab, walter, 0, dirDe(walter, 0.42, -0.25, -0.9), dirDe(walter, -1, 0, -0.35), 1.1); }
+function tablaAlBrazo(T_, sube = 0) { T_.visible = true; walter.raiz.updateMatrixWorld(true); T_.position.copy(walter.cuerpo.localToWorld(V3(0.43, 0.26 + sube, -0.1))); T_.quaternion.copy(walter.cuerpo.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI / 2 - 0.12))); ponerMano(MG.tab, walter, 0, dirDe(walter, 0.42, -0.25, -0.9), dirDe(walter, -1, 0, -0.35), 1.1); }
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034); AVISOS.length = 0;
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
   const pl = planoEn(t), pa = pl[0]; planoActual = pa;
   const inserto = typeof pl[2] === "string", lugar = LUGAR_DE(pa);
-  NADA(); luces(lugar); ENT.visible = lugar === "ent"; MOST.visible = lugar === "most"; SIE.visible = lugar === "sierra"; LIV.visible = lugar === "casa" || lugar === "hueco"; LIVF.visible = lugar === "casa"; LIVO.visible = lugar === "hueco";
+  NADA(); luces(lugar); ENT.visible = lugar === "ent"; MOST.visible = lugar === "most"; SIE.visible = lugar === "sierra"; LIV.visible = lugar === "casa" || lugar === "hueco"; LIVF.visible = lugar === "casa"; LIVO.visible = lugar === "hueco"; LIV.scale.x = lugar === "hueco" ? -1 : 1; LIV.position.x = lugar === "hueco" ? 2 * XL : 0; LIV.updateMatrixWorld(true);   // visto desde adentro del hueco va espejado: la heladera queda del mismo lado que en el corte siguiente
   if (Array.isArray(pl[2])) ponerCam(catmull(pl[2], t), t, ["P1", "P2", "P2u", "P2b", "P3w", "P3x", "P4f", "Q3", "Q3w", "Q3s", "Q3e", "Q4", "Q4a"].includes(pa));
   if (window.__cam) ponerCam(window.__cam, t, true);
   if (VERM && VERM.startsWith("cam:")) ponerCam(VERM.slice(4).split(",").map(Number), t, true);
@@ -825,7 +832,7 @@ function renderAt(tIn) {
   if (!inserto) { ponerP(walter, poseWalter(t, pa)); ponerP(susana, poseSusana(t, pa)); ponerP(graciela, poseGraciela(t, pa)); ponerP(gustavo, poseGustavo(t, pa)); }
   const W = walter._pr, G = gustavo._pr, S = susana._pr;
   // ---- las manos ----
-  if (walter.raiz.visible) { if (W.palma != null) ponerPalmas("w", walter, W); if (W.pinza) ponerMano(MG.pin, walter, 1, dirDe(walter, -0.12, 1, 0.12), dirDe(walter, 0.2, 0.0, 1), 1.4); if (W.tabla) tablaAlBrazo(pa === "P3w" ? TB.crudo : TB.corta); }
+  if (walter.raiz.visible) { if (W.palma != null) ponerPalmas("w", walter, W); if (W.pinza) ponerMano(MG.pin, walter, 1, dirDe(walter, -0.12, 1, 0.12), dirDe(walter, 0.2, 0.0, 1), 1.4); if (W.tabla) tablaAlBrazo(pa === "P3w" ? TB.crudo : TB.corta, pa === "P3d" ? 0.12 : 0); }
   if (susana.raiz.visible) { if (S.palma0 != null) ponerPalmas("s", susana, S); if (S.altura) { ponerMano(PAL.s0, susana, 0, dirDe(susana, -0.75, 0, 0.66), dirDe(susana, 0, 1, 0.15), 1.15); ponerMano(PAL.s1, susana, 1, dirDe(susana, 0.75, 0, 0.66), dirDe(susana, 0, -1, 0.15), 1.15); } }
   if (graciela.raiz.visible) ponerPalmas("c", graciela, graciela._pr, 1.35);
   if (gustavo.raiz.visible) {

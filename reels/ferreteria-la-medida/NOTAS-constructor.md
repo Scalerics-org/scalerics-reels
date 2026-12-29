@@ -75,3 +75,14 @@ El mp4 dejado es de revisión: 15 fps, 51,87 s, ~3 min 30 s de render, lineal; e
 - **No hecho:** la franja de tablas de arriba sigue en los planos abiertos (solo se achicó) · "Pago / Retira" en la tablet, 0,8 s (vuelve a verse en Q2g) · la línea final, 1,6 s · la plata, 2,3 s, junto con la burbuja · la mano de Susana todavía toca el borde del pelo.
 - **Medidas:** voz-resto mínimo 6,1 LU (en la cola de "se mueve", 34,5 s, contra el golpe de las tablas; mediana 20,1); mp4 -14,0 LUFS, pico -3,2 dBTP, sin voz máximo -30,9 (el golpe del estante, 42,0). check: 0 errores.
 - **Render (30 fps):** 6 min 38 s, 1559 cuadros. Mirado: cada 0,5 s y 8 cuadros en cada corte y cambio en un primer render; ahí el ojo de Walter se salía de la cara en "Sobra / Falta" (corregido, con el render rehecho). En el mp4 final, una hoja cada 0,5 s y esos dos arranques cuadro a cuadro.
+
+# Retoque r2 (29-12; misma duración y mismos cortes; sin voces nuevas ni STT). Manda sobre lo de arriba
+- **P1d y P2:** Gustavo va a la izquierda de Walter y sigue ahí cuando entra Susana por la derecha (P2, P2u, P2b), con encuadre más abierto (`CAM_23`). Susana entra ya por delante del marco.
+- **Q2g:** la mano en línea con el antebrazo (`muneca2g` la resuelve iterando desde el codo).
+- **Q1:** la cocina va espejada: la heladera queda a la derecha, como en Q1b.
+- **P4f:** las manos de Graciela, más abajo y adelante; las rayitas van de palma a palma, a la altura del pecho.
+- **P3d:** cámara más baja y tabla más alta: se ve casi entera. **Susana** saluda con la mano separada del pelo. **Franja de tablas** más arriba y más oscura.
+- **Cartel:** toma b (ya grabada y medida) a 1,14, sin la cola muda, en lugar de la a a 1,29. El STT le oyó lo mismo que a la otra. Nadie la escuchó.
+- **Chip "Jueves, 10:00."** sigue en el plano de Gustavo (1,1 s).
+- **Queda:** en P2 el borde izquierdo corta un poco la nuca y el brazo de Gustavo; la punta de abajo de la tabla sigue detrás del rótulo de la plata; en Q2g la mano tapa la "P" de "Pino"; "Pago / Retira", la línea final y la plata duran lo mismo.
+- **Render final (30 fps):** 6 min 34 s, 1559 cuadros, 51,97 s, -14,0 LUFS, pico -3,2 dBTP; sin voz, máximo -30,9 (el golpe del estante, 42,0); voz-resto mínimo 6,1 LU; check 0 errores; posterior al último cambio. Portada rehecha. Mirado en el mp4: una hoja cada 1 s; cuadro a cuadro 3,4-5,1, 24,6-26,2 y 32,6-34,3; uno de cada 2 en 5,1-9,7 y 37,9-39,8; P3d y P4f, un cuadro grande de cada uno y la hoja.
