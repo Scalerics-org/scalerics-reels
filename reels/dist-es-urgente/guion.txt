@@ -1,0 +1,55 @@
+[tiempos ESTIMADOS, 51,0 s · sin narrador Orus, salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas y en las etiquetas; la solución va en la interfaz recreada (el día de entrega en el celular del comercio, la lista de hoy en la tablet del depósito) · parte 1 0-21,2 · cartel 21,2-23,5 · parte 2 23,5-48,0 · cierre 48,0-51,0 · parte 2 + cierre 27,5 s = 54 %]
+[parte 1 · el problema · el depósito de la Distribuidora Rubén]
+[0-4,4 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba (hasta 1,4 s) y después el chip "Martes, 8:00." · de frente, Darío a la izquierda y Rubén a la derecha con el mate; atrás, un muro de pallets de cajas crema y TODOS tienen una etiqueta roja enorme: "URGENTE" · Darío ya está hablando]
+DARIO: ¿Cuál va primero, jefe?
+[Rubén ni se da vuelta: toma mate]
+RUBEN: El urgente.
+[pausa de 0,5 s · Darío mira el muro, mira a Rubén · la cámara se abre: hay más]
+DARIO: ¿Cuál de los once?
+[4,4-9,4 · P2 · Nico entra entre los dos con un rollo de etiquetas; en el pallet "ROTISERÍA GRACIELA", que ya dice URGENTE, pega otra abajo: ¡paf!]
+NICO: Este. Es urgente urgente.
+[Rubén mira la doble etiqueta, mira el resto del muro]
+RUBEN: ¿Y los otros?
+[Nico, clarísimo]
+NICO: Urgentes normales.
+[9,4-13,2 · P3 · remate · Rubén se rinde]
+RUBEN: ¿Y cuál no es urgente?
+[Darío señala con el pulgar para atrás · corte: al fondo, solo, un pallet sin etiqueta, con el film lleno de polvo y una telaraña hasta la columna; el cartón: "SÚPER HÉCTOR · 30 cajas · Entró el lunes pasado"]
+DARIO: Ese. Dijo «cuando puedas».
+[13,2-18,2 · P4 · segundo remate · vibra el celular de Rubén · pantalla partida: arriba Héctor en la vereda del súper, el celular al oído; abajo Rubén, con el pallet de Héctor atrás]
+HECTOR: Rubén, ¿pudiste?
+[pausa de 0,8 s, la música se corta seca · Rubén mira el pallet, abre la boca, no le sale nada · Héctor, amable de verdad]
+HECTOR: Tranquilo. Pudo otro.
+[18,2-21,2 · P5 · remate del remate · Rubén y Darío quietos frente al pallet · rótulo rojo apagado (2,6 s): "8 días esperando: $ 36.000" / "3 así por mes: $ 108.000" · Nico se asoma con una etiqueta lista en la punta de los dedos, servicial]
+NICO: ¿Le pongo urgente?
+[pausa de 0,6 s · los dos lo miran · stinger]
+NARRADOR: Una fecha de entrega más tarde.
+[cartel · 21,2-23,5 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una fecha" / "de entrega" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución]
+[23,5-26,6 · Q1 · chip "Lunes, 18:00." · pantalla partida: arriba Graciela en la puerta de la rotisería, abajo Héctor en la vereda del súper; los dos están haciendo su pedido en el celular y buscan algo que no está]
+GRACIELA: ¿Y el botón de urgente?
+HECTOR: ¿Y «cuando puedas»?
+[26,6-31,4 · Q1c · el celular a pantalla llena: "Distribuidora Rubén" · "¿Para qué día?" enorme · cuatro renglones: "Martes · Queda 1 lugar" / "Miércoles · Queda 1 lugar" / "Jueves · Quedan 2 lugares" / "Viernes · Quedan 2 lugares" · el dedo de Graciela toca el viernes]
+GRACIELA: Para el viernes.
+["Rotisería Graciela · Viernes ✓" · barrido: la misma pantalla, ahora la de Héctor ("Súper Héctor · 30 cajas · $ 36.000") · el dedo toca el martes: "Entrega: martes ✓" y el renglón se apaga: "Martes · Completo"]
+[31,4-36,4 · Q2 · chip "Martes, 8:00." · el MISMO encuadre del cuadro 0 · el mismo audio · ya no hay muro: el piso está marcado y hay carteles colgados, "HOY", "MIÉRCOLES", "JUEVES", "VIERNES"; solo la fila de HOY tiene pallets, cuatro, con etiqueta verde]
+DARIO: ¿Cuál va primero, jefe?
+[Rubén, igual que antes, sin darse vuelta]
+RUBEN: El de hoy.
+[la tablet de Darío (2,0 s): "HOY 4" gigante · "Súper Héctor · 30 cajas" primero · abajo, chico: "Miércoles 3 · Jueves 2 · Viernes 3"]
+[36,4-41,2 · Q3 · chip "Súper Héctor, 10:30." · la misma vereda de P4 · Héctor llama, por costumbre; el mismo audio · atrás de él ya está el Ruso con la zorra y el pallet con su etiqueta verde]
+HECTOR: Rubén, ¿pudiste?
+RUBEN (altavoz): Date vuelta.
+[pausa de 0,4 s · Héctor gira y se lo encuentra]
+HECTOR: Pudiste.
+[rótulo verde: "Pedido el lunes · Entregado el martes" / "$ 36.000 ✓"]
+[41,2-48,0 · Q4 · remate final · chip "Miércoles, 8:00." · el MISMO encuadre del cuadro 0 · Nico entra corriendo con un remito y su etiqueta roja, la última que le quedaba]
+NICO: Jefe, es urgente.
+[Rubén, tranquilo, el mate en la mano]
+RUBEN: ¿Para qué día?
+NICO: Para ayer.
+[pausa de 0,8 s, sin música · Rubén mira la tablet, la mira de verdad]
+RUBEN: Ayer está completo.
+[¡paf! · Nico baja los ojos: tiene pegada en el pecho una etiqueta verde que dice "VIERNES"]
+[cierre · 48,0-51,0 · Rubén a cámara; atrás, chiquito, Nico sigue parado en la fila "VIERNES", con su etiqueta · tarjeta "Comentá" / "URGENTE" (en el recuadro verde) / "y te mando cómo funciona para tu distribuidora" · el último 1,6 s, abajo: "Tu tienda mayorista, con día de entrega" / "scalerics.com" en verde]
+RUBEN: Comentá URGENTE y te mando cómo funciona. [el resto va en la tarjeta]
