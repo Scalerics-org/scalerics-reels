@@ -58,7 +58,7 @@ const WD = { x: -0.3, z: 0 }, GD = { x: 0.76, z: 0.05 };              // Gustavo
 const W3_ = { x: -0.05, z: 0 }, W3D = { x: -0.42, z: 0 }, G3D = { x: 0.5, z: -0.05 };
 const WF = { x: 0, z: 0.6 }, SF = { x: -0.74, z: -0.45 }, GF = { x: 0.7, z: -0.45 };   // los tres quietos (P4f)
 const GM = { x: XG, z: -0.74 };                                       // Gustavo atrás del mostrador
-const TAB_POS = V3(XG + 0.23, MOS.h, -0.17);
+const TAB_POS = V3(XG + 0.28, MOS.h, -0.17);
 const WQ1 = { x: XL, z: 0.22 }, WQB = { x: XL - 0.68, z: 0.36 };
 const WA = { x: 0.12, z: 0 }, GA = { x: -0.86, z: 0.12 };            // el final: la cinta de mano a mano
 // ================= GLOBOS Y RÓTULOS =================
@@ -103,7 +103,7 @@ const CAM_F = [0, 2.75, 5.1, 0, 1.36, 0, 41];                    // los tres qui
 const CAM_H = [XL, 1.55, -3.35, XL, 1.56, 0.4, 41];              // desde adentro del hueco
 const CAM_HB = [XL - 0.1, 1.55, 4.7, XL - 0.1, 1.5, 0, 41];      // el hueco de frente
 const CAM_HI = [XL + 0.12, 2.3, 2.45, XL + 0.09, 1.22, -0.1, 41];              // el estante en el hueco
-const CAM_T = [XG + 0.06, 1.68, 1.95, XG + 0.03, 1.55, -0.4, 45]; // Gustavo y la tablet
+const CAM_T = [XG + 0.08, 1.68, 2.05, XG + 0.05, 1.55, -0.4, 45]; // Gustavo y la tablet
 const CAM_E = [XG, 1.52, 2.75, XG, 1.5, 0, 41];                  // los tres estantes
 const CAM_A = [-0.2, 1.7, 4.75, -0.2, 1.62, 0, 41];              // el final
 const CAM_C = [XG, 1.5, 1.45, XG, 1.075, -0.78, 53];

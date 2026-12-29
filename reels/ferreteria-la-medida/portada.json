@@ -1,8 +1,8 @@
 {
- "t": 1.85,
- "chica": "Martes, 8:00.",
- "grande": "¿Y la carga?",
- "sello": "DISTRIBUIDORAS",
+ "t": 1.2,
+ "chica": "Con los brazos así.",
+ "grande": "¿Cuánto mide?",
+ "sello": "FERRETERÍAS",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
  "zoom": 1.0,
@@ -14,5 +14,6 @@
  "separacion": 16,
  "escala_grande": 0.86,
  "sello_top": "312px",
- "titulo_bottom": "330px"
+ "titulo_bottom": "330px",
+ "nota": "fondo limpio: bash partes/portada.sh (P1 a 1,2 s con cámara propia). La fila de P4 no va: quema el remate."
 }

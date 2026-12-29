@@ -64,7 +64,7 @@ function renderAt(tIn) {
   if (pa === "Q3h") { const u = eo(sg(t, T.q3h, T.toc)), b = TB.walter; b.visible = true; b.position.set(XL, 1.2, lerp(0.62, -0.14, u)); b.rotation.set(-Math.PI / 2, 0, 0); }
   if (pa === "C") { const b = TB.vert; b.visible = true; b.position.set(XG - 0.225, MOS.h + 0.41, -0.1); b.rotation.set(-0.06, 0.12, 0); }
   // ---- la tablet y el celular ----
-  if (pa === "Q2t" || pa === "Q2g") { TABLET.visible = true; TABLET.position.copy(TAB_POS); TABLET.rotation.set(0, 0, 0); dibujarOrden(pa === "Q2g" ? 2 : t < T.q2t + 0.2 ? 0 : t < T.q2t + 0.38 ? 1 : 2); }
+  if (pa === "Q2t" || pa === "Q2g") { TABLET.visible = true; TABLET.position.copy(TAB_POS); TABLET.rotation.set(0, 0, 0); TABLET.scale.setScalar(pa === "Q2g" ? 1.3 : 1); dibujarOrden(pa === "Q2g" ? 3 : t < T.q2t + 0.2 ? 0 : t < T.q2t + 0.38 ? 1 : 2); }
   if (inserto) {
     const d = pl[1];
     if (pa === "Q2t") { TABLET.updateMatrixWorld(true); const [, H] = TABLET.userData.tam; camPantalla(TABLET.userData.pivote, V3(0, H * 0.55, 0.0065), V3(0, 0, 1), H, lerp(0.64, 0.66, eio(sg(t, d, d + 1.2))), 40, t, 0.05 * (1 - eo(sg(t, d, d + 0.3)))); }

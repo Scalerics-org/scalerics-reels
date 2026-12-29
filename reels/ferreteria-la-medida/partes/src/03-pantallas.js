@@ -45,6 +45,7 @@ function dibujarCompra(n, toca, ok) {
 // Q2t: la orden de corte en la tablet de Gustavo. n = renglones a la vista
 function dibujarOrden(n) {
   if (yaDib(tabT, `o|${n}`)) return; const { x } = tabT.userData; x.fillStyle = FONDO; x.fillRect(0, 0, 960, 1280); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 186); x.fillStyle = "#5ce611"; x.fillRect(0, 186, 960, 12); txt(x, "Orden de corte 214", 48, 98, 900, 86, "#efeee5", 864);
+  if (n === 3) { txt(x, "WALTER", 48, 312, 900, 156); x.fillStyle = "#ffffff"; rr(x, 34, 430, 892, 128, 34); txt(x, "Pino · 18 mm", 78, 498, 800, 80); x.fillStyle = "#0b1220"; rr(x, 34, 730, 892, 500, 44); cen(x, "82 × 25", 480, 950, 900, 232, "#5ce611", 830); cen(x, "cm", 480, 1134, 900, 130, "#5ce611"); tabT.needsUpdate = true; return; }   // Q2g: el dedo cae en el borde de arriba del recuadro
   txt(x, "WALTER", 48, 312, 900, 156); x.fillStyle = "#0b1220"; rr(x, 34, 424, 892, 372, 44); cen(x, "82 × 25", 480, 566, 900, 232, "#5ce611", 830); cen(x, "cm", 480, 722, 900, 110, "#5ce611");
   if (n >= 1) { x.fillStyle = "#ffffff"; rr(x, 34, 836, 892, 128, 34); txt(x, "Pino · 18 mm", 78, 904, 800, 80); }
   if (n >= 2) { txt(x, "Pago", 50, 1056, 900, 92); tick(x, 366, 1052, 44); txt(x, "Retira el jueves", 50, 1176, 900, 92, "#0b1220", 860); } tabT.needsUpdate = true;
