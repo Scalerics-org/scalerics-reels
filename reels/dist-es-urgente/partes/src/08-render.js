@@ -26,7 +26,7 @@ function ponerTablet(per, dia, k, off, e = 1) { dibujarTab(dia); TABLET.visible 
 function enDeposito(t, pa) {
   const Q = pa[0] === "Q" || pa === "C", mier = ["Q4", "Q4n", "Q4r", "Q4p", "C"].includes(pa);
   MURO.visible = !Q; FILAS.visible = Q;
-  if (Q) { ponerDias(mier ? ["JUEVES", "LUNES", "VIERNES"] : ["MIÉRCOLES", "JUEVES", "VIERNES"]); HOYS[0].visible = mier; HOYS[3].visible = !mier; if (!mier) ponerPallet(HOY_P[0][0], HOY_P[0][1], 0.02, false); C_HOY.visible = pa !== "C"; HOYS[2].visible = pa !== "C"; C_DIAS[0].visible = pa !== "C"; if (pa === "C") C_DIAS[2].position.set(1.12, 2.62, -5.0); else C_DIAS[2].position.set(1.4, 3.0, -6.1); }   // en el cierre, Nico abajo de VIERNES, a la vista
+  if (Q) { ponerDias(mier ? ["JUEVES", "LUNES", "VIERNES"] : ["MIÉRCOLES", "JUEVES", "VIERNES"]); HOYS[0].visible = mier; HOYS[3].visible = !mier; if (!mier) ponerPallet(HOY_P[0][0], HOY_P[0][1], 0.02, false); C_HOY.visible = pa !== "C"; HOYS[2].visible = pa !== "C"; C_DIAS[0].visible = pa !== "C"; if (pa === "C") { C_DIAS[2].position.set(0.98, 2.5, -5.0); C_DIAS[2].scale.set(0.84, 0.84, 1); C_DIAS[1].visible = C_DIAS[2].visible = true; } else { C_DIAS[2].position.set(1.4, 3.0, -6.1); C_DIAS[2].scale.setScalar(1); } if (pa === "Q4n" || pa === "Q4p") { C_HOY.visible = false; C_DIAS.forEach((c) => (c.visible = false)); } else if (pa !== "C") C_DIAS.forEach((c) => (c.visible = true)); }   // en el cierre, Nico abajo de VIERNES, a la vista
   else { const u = pa === "P2i" ? sg(t, T.paf - 0.24, T.paf) : pa === "P1" || pa === "P2" ? 0 : 1; ET2.visible = u > 0; if (u > 0) { const e = u * u, q = pa === "P2i" ? Math.max(0, 1 - sg(t, T.paf, T.paf + 0.12)) : 0; ET2.position.set(lerp(0.62, ET2_P.x, e), lerp(-0.25, ET2_P.y, e), ET2_P.z + 0.34 * (1 - e)); ET2.rotation.set(0, 0, lerp(-0.5, ET2_R, e)); ET2.scale.setScalar(1 + (u >= 1 ? 0.05 * q : 0)); } }
   if (pa === "P2i") {   // la mano de Nico: trae la etiqueta, ¡paf!, y se va
     const u = sg(t, T.paf - 0.24, T.paf), e = u * u, v = eio(sg(t, T.paf + 0.2, T.paf + 0.5)); if (u > 0 && v < 1) { MANO_P.visible = true; MANO_P.scale.setScalar(2.1); const c = V3(lerp(lerp(0.62, ET2_P.x, e), 0.75, v) + 0.1, lerp(lerp(-0.25, ET2_P.y, e), -0.6, v) - 0.2, ET2_P.z + 0.34 * (1 - e) + 0.06 + 0.3 * v); MANO_P.position.copy(c); orientar(MANO_P, V3(-0.42, 0.9, -0.08), V3(0, 0, -1)); }
@@ -35,7 +35,7 @@ function enDeposito(t, pa) {
   const pr = ponerP(ruben, poseRuben(t, pa)), pd = ponerP(dario, poseDario(t, pa)), pn = ponerP(nico, poseNico(t, pa));
   if (pr && pr.mate) ponerMate(ruben);
   if (pr && pr.tablet === 1) ponerTablet(ruben, "mie", 0.1, V3(-0.02, 0.1, 0.06), 0.95);
-  if (pr && pr.tablet === 2) { ponerTablet(ruben, "mie", 0.34, V3(-0.1, 0.13, 0.06), 1.05); pr.manoI = aCuerpo(ruben, TABLET.localToWorld(V3(0.163, -0.13, -0.015))); ruben.poner(pr); }
+  if (pr && pr.tablet === 2) { ponerTablet(ruben, "mie", 0.34, V3(-0.1, 0.13, 0.06), 1.05); pr.manoI = aCuerpo(ruben, TABLET.localToWorld(V3(0.13, -0.24, -0.055))); ruben.poner(pr); }
   if (pd && pd.tablet) ponerTablet(dario, "mar", 0.1, V3(-0.02, 0.1, 0.06), 0.95);
   if (pd && pd.abre > 0.3) palma("dI", dario, 0, enMundo(dario, 0.35, 0.55, 0.75), enMundo(dario, -0.35, 0.85, -0.1));
   if (pd && pd.pulgar) { PULGAR.visible = true; PULGAR.scale.setScalar(1.15); PULGAR.position.copy(manoPos(dario, 1)); dario.brazos[1].mano.visible = false; orientar(PULGAR, V3(-0.72, 0.42, -0.5), V3(0.1, 0.15, 1)); }
@@ -54,7 +54,7 @@ function enRincon(t, pa) {
   if (pa === "P3h") return; CARTON.visible = true;
   const pr = ponerP(ruben, poseRuben(t, pa)), pd = pa === "P5" && ponerP(dario, poseDario(t, pa)), pn = pa === "P5" && ponerP(nico, poseNico(t, pa));
   if (pr && pr.oreja) { pr.manoD = alOido(ruben, CEL_O, -1); pr.codoD = [-1, -0.5, -0.1]; ruben.poner(pr); alOido(ruben, CEL_O, -1); }
-  if (pn) { ETQ_S.visible = true; ETQ_S.scale.setScalar(1.0); const m = manoPos(nico, 0); ETQ_S.position.copy(m).add(V3(0.13, 0.12, 0.03)); ETQ_S.rotation.set(0, -0.1, -0.12 + 0.05 * Math.sin(t * 7)); palma("nI", nico, 0, V3(0.35, 0.9, 0.05), V3(0, 0, 1), 1.0); }
+  if (pn) { ETQ_S.visible = true; ETQ_S.scale.setScalar(1.0); const m = manoPos(nico, 0); ETQ_S.position.copy(m).add(V3(0.17, 0.2, 0.075)); ETQ_S.rotation.set(0, -0.1, -0.12 + 0.05 * Math.sin(t * 7)); palma("nI", nico, 0, V3(0.35, 0.9, 0.05), V3(0, 0, 1), 1.0); }
 }
 // ---- la vereda del súper ----
 function enVereda(t, pa) {
@@ -65,7 +65,7 @@ function enVereda(t, pa) {
   if (ph.celAbajo) { CEL_H.visible = true; CEL_H.scale.setScalar(1.35); CEL_H.position.copy(manoPos(hector, 1)).add(V3(0, 0.08, 0.03)); CEL_H.rotation.set(-0.5, 0.4, 0); }
   if (pa === "Q3" || pa === "Q3b") {
     const pu = ponerP(ruso, poseRuso(t, pa)), dx = pu.x - RUS3.x; ponerPallet(PALQ.x + dx, PALQ.z, 0, false, VER + 0.07); ZORRA.visible = true; ZORRA.position.set(PALQ.x + dx, VER, PALQ.z); ZORRA.rotation.y = Math.PI / 2;
-    const b = (dz) => ZORRA.localToWorld(V3(dz, 1.27, 1.0)); ZORRA.updateMatrixWorld(true); pu.manoI = aCuerpo(ruso, b(-0.15)); pu.manoD = aCuerpo(ruso, b(0.15)); ruso.poner(pu);
+    const b = (dz) => ZORRA.localToWorld(V3(dz, 0.97, 0.82)); ZORRA.updateMatrixWorld(true); pu.manoI = aCuerpo(ruso, b(-0.15)); pu.manoD = aCuerpo(ruso, b(0.15)); ruso.poner(pu); if (pa === "Q3b") { ruso.raiz.visible = ZORRA.visible = false; PALLET.position.y = VER; }   // en el plano a dos quedaban recortados por el borde
   }
 }
 function enBusca(per, CEL_, _p, k, cam) { const m = manoPos(per, 0); CEL_.visible = true; CEL_.scale.setScalar(1.5); CEL_.position.copy(m).add(V3(-0.07, 0.09, 0.03)); CEL_.lookAt(cabW(per).lerp(cam.position, 0.3)); CEL_.updateMatrixWorld(true); TOQ[k].visible = true; TOQ[k].scale.set(-1.05, 1.05, 1.05); per.brazos[1].mano.visible = false; const w = manoPos(per, 1); TOQ[k].position.copy(w); orientar(TOQ[k], CEL_.position.clone().add(V3(0, 0.02, 0.03)).sub(w), V3(0, 0.8, 0.6)); }
@@ -123,7 +123,7 @@ function globos(t, pa, mitad) {
   };
   const suelta = (k, t0, cy, hasta = 99, cx = 540, obj = null) => { if (t >= t0 - 0.04 && t < hasta) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), obj, 2); };
   if (pa === "P1") { habla("d1", dario, T.d1, { hasta: T.r2 - 0.04, ya: true, sobre: 40 }); habla("r2", ruben, T.r2, { hasta: T.d3 - 0.25, sobre: 40 }); habla("d3", dario, T.d3, { sobre: 40 }); }
-  if (pa === "P2") habla("n4", nico, T.n4, { gl: "n4a", sobre: 40 });
+  if (pa === "P2") habla("n4", nico, T.n4, { gl: "n4a", sobre: 66 });
   if (pa === "P2i") suelta("n4", T.n4 + CORTE.n4, 380);
   if (pa === "P2d") { habla("r5", ruben, T.r5, { hasta: T.n6 - 0.1, sobre: 60 }); habla("n6", nico, T.n6, { sobre: 60 }); }
   if (pa === "P3") habla("r7", ruben, T.r7);
@@ -132,7 +132,7 @@ function globos(t, pa, mitad) {
   if (pa === "P4" && mitad === 0) { habla("h9", hector, T.h9, { hasta: T.h9 + LEN.h9 + 0.1, minY: 208, sobre: 16 }); habla("h10", hector, T.h10, { minY: 208, sobre: 16, dual: true }); }
   if (pa === "P5") { habla("n11", nico, T.n11, { sobre: 50 }); rot("plata", T.p5, 1405); }
   if (pa === "Q1") { if (mitad === 0) habla("g13", graciela, T.g13, { minY: 208, sobre: 16 }); else habla("h14", hector, T.h14, { minY: 1000, sobre: 16 }); }
-  if (pa === "Q1c") { if (t < T.toc1 - 0.05) suelta("g15", T.g15, 1640); }
+  if (pa === "Q1c") { if (t < T.toc1 - 0.05) { PISO_G = 1730; suelta("g15", T.g15, 1640); PISO_G = 1650; } }
   if (pa === "Q2") { habla("d1", dario, T.d1b, { hasta: T.r16 - 0.04, sobre: 40 }); habla("r16", ruben, T.r16, { sobre: 40 }); }
   if (pa === "Q3") { habla("h9b", hector, T.h9b, { hasta: T.r17 - 0.04, sobre: 60 }); if (t < T.gira + 0.12 && t >= T.r17 - 0.04) { const [x, y] = objPx(CEL_H), [, hy] = coronillaPx(hector); ponerGlobo(GL.r17, 380, hy - 60 - GL.r17.userData.H / 2, ent(T.r17 - 0.04), [x, y - 30], 1); } }
   if (pa === "Q3b") { habla("h18", hector, T.h18, { sobre: 60 }); rot("pudo", T.rotv, 1470); }

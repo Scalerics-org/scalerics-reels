@@ -28,7 +28,7 @@ const DIAS_G = [["Martes", "Queda 1 lugar"], ["Miércoles", "Queda 1 lugar"], ["
 const DIAS_H = [DIAS_G[0], DIAS_G[1], DIAS_G[2], ["Viernes", "Queda 1 lugar"]];
 function dibujarDias(tex, quien, sub, dias, sel, u, comp, p, banner) {
   const k = `dia|${quien}|${sel}|${Math.round(u * 12)}|${Math.round(comp * 10)}|${p}`; if (yaDib(tex, k)) return; const { x } = tex.userData; marco(x, 262);
-  txtA(x, "Distribuidora Rubén", 112, 296, 900, 76, 850, "#efeee5"); txtA(x, quien, 112, 376, 800, 60, 850, "#5ce611"); if (sub) txtA(x, sub, 968, 376, 800, 48, 430, "#efeee5", "right");
+  txtA(x, "Distribuidora Rubén", 112, 296, 900, 76, 850, "#efeee5"); txtA(x, quien, 112, 378, 800, 56, 850, "#5ce611"); if (sub) txtA(x, sub, 976, 378, 800, 48, 470, "#efeee5", "right");
   txtA(x, "¿Para qué día?", 540, 562, 900, 128, 880, "#0b1220", "center");
   dias.forEach(([d, l], i) => {
     const y = REN.y0 + i * REN.paso, s = sel === i && u > 0, off = s ? comp : 0; x.save(); x.translate(540, y + REN.h / 2); if (s) { const e = 1 + 0.025 * Math.sin(Math.min(1, u) * Math.PI); x.scale(e, e); }
@@ -53,5 +53,5 @@ function dibujarHoy(u) {
 function dibujarTab(dia) {
   if (yaDib(tabT, dia)) return; const { x } = tabT.userData, w = 840; x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, 1120); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 180); x.fillStyle = "#5ce611"; x.fillRect(0, 180, w, 14); txt(x, "Entregas", 48, 96, 900, 104, "#efeee5");
   x.fillStyle = "#5ce611"; rr(x, 40, 240, w - 80, 330, 44); txt(x, "HOY", 84, 412, 900, 200); txt(x, dia === "mar" ? "4" : "3", 690, 412, 900, 270, "#0b1220", "center"); const L = dia === "mar" ? [["Miércoles", "3"], ["Jueves", "2"], ["Viernes", "3"]] : [["Jueves", "2"], ["Viernes", "3"], ["Ayer", "Completo"]];
-  L.forEach(([a, b], i) => { const y = 610 + i * 166; x.fillStyle = i === 2 && dia !== "mar" ? "#c3c4bd" : "#ffffff"; rr(x, 40, y, w - 80, 146, 34); txt(x, a, 80, y + 76, 800, 84); txt(x, b, w - 130, y + 76, 900, 84, "#0b1220", "right"); }); tabT.needsUpdate = true;
+  L.forEach(([a, b], i) => { const y = 610 + i * 166; x.fillStyle = i === 2 && dia !== "mar" ? "#c3c4bd" : "#ffffff"; rr(x, 40, y, w - 80, 146, 34); txt(x, a, 80, y + 76, 800, 84); txt(x, b, w - 156, y + 76, 900, b.length > 2 ? 72 : 84, "#0b1220", "right"); }); tabT.needsUpdate = true;
 }

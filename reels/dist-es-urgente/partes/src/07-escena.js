@@ -22,7 +22,7 @@ G2("h10", ["Tranquilo.", "[Pudo otro.]"], 76, [1]);
 GL.n11 = crearGlobo(["¿Le pongo [urgente?]"], 78);
 GL.g13 = crearGlobo(["¿Y el botón de [urgente?]"], 62);
 GL.h14 = crearGlobo(["¿Y [«cuando puedas»?]"], 70);
-GL.g15 = globoTel(["Para el [viernes.]"], 78, "Graciela", 70);
+GL.g15 = crearGlobo(["Para el [viernes.]"], 84);
 GL.r16 = crearGlobo(["El de [hoy.]"], 92);
 GL.h9b = crearGlobo(["Rubén,", "[¿pudiste?]"], 88);
 GL.r17 = globoTel(["[Date vuelta.]"], 92, "Rubén", 72); 
@@ -39,13 +39,13 @@ const ROT_ = {
 const CAM_0 = [0, 2.95, 3.55, 0, 2.03, -4.3, 46];                                 // el encuadre madre (P1, P2, Q2, Q4)
 const CAM_1 = push(CAM_0, 0.035, 0); CAM_1[1] -= 0.05; CAM_1[4] -= 0.05;             // el arranque de P1, un poco más cerca
 const CAM_I = [0.0, 1.22, 0.0, 0.0, 1.08, ZF + FRENTE, 46];                     // el inserto de la etiqueta (P2i)
-const CAM_2D = [0.0, 2.05, 3.0, 0.0, 1.78, -2.0, 45];                            // Nico, el pallet de Graciela, Rubén (P2d)
+const CAM_2D = [0.0, 2.1, 3.4, 0.0, 1.8, -2.0, 45];                            // Nico, el pallet de Graciela, Rubén (P2d)
 const CAM_3 = [0.3, 1.72, 1.35, 0.7, 1.5, ZC, 44];                               // Rubén solo (P3)
 const CAM_3D = [-0.5, 1.68, 1.15, -0.74, 1.52, ZC, 44];                           // Darío y el pulgar (P3d)
 const CAM_3H = [RX + 0.33, 1.5, 2.6, RX + 0.33, 1.12, -1.7, 46];                   // el pallet solo (P3h)
 const CAM_5 = [RX, 2.2, 3.35, RX, 0.9, -1.4, 46];                                // Rubén y Darío a los lados del pallet (P5)
-const CAM_V = [CX + 0.32, 2.0, 4.0, CX + 0.32, 1.5, -1.5, 46];                   // la vereda (Q3)
-const CAM_VB = [CX + 0.06, 1.95, 2.75, CX + 0.04, 1.02, -1.5, 46];                   // Héctor y el pallet (Q3b)
+const CAM_V = [CX + 0.25, 2.0, 4.5, CX + 0.25, 1.6, -1.5, 46];                   // la vereda (Q3)
+const CAM_VB = [CX - 0.04, 1.95, 2.95, CX - 0.04, 1.02, -1.5, 46];                   // Héctor y el pallet (Q3b)
 const CAM_N = [0.18, 1.72, 1.2, 0.02, 1.5, NIC.z, 44];                              // Nico solo (Q4n)
 const CAM_NP = [0.05, 1.62, 0.66, 0.0, 1.32, NIC.z, 44];                             // Nico y la etiqueta en el pecho (Q4p)
 const CAM_RT = [0.6, 1.8, 1.45, 0.78, 1.28, ZC, 44];                             // Rubén y la tablet (Q4r)
@@ -64,7 +64,7 @@ const PLANOS = [
   ["P2d", T.p2d, fijo(T.p2d, CAM_2D, T.p3, 0.04)],
   ["P3", T.p3, fijo(T.p3, CAM_3, T.p3d, 0.05)],
   ["P3d", T.p3d, fijo(T.p3d, CAM_3D, T.p3h, 0.04)],
-  ["P3h", T.p3h, fijo(T.p3h, CAM_3H, T.p4, 0.12)],
+  ["P3h", T.p3h, fijo(T.p3h, CAM_3H, T.p4, 0.08)],
   ["P4", T.p4, "partida"],
   ["P5", T.p5, fijo(T.p5, CAM_5, P1, 0.03)],
   // ---- parte 2 ----

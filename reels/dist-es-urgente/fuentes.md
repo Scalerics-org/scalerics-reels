@@ -35,3 +35,10 @@ Ninguna. Cajas lisas, celular y tablet genéricos. La tienda es de la Distribuid
 ## Voces y sonido
 Rubén Algenib · Nico Fenrir · Darío Schedar · Héctor Sadaltager · Graciela Gacrux · cartel Rasalgethi (toma nueva) · el Ruso no habla.
 No hace falta bajar ningún efecto: todos están en el repo (tabla en `plan.md`). Copiar acá los créditos de los que se usen, desde los `fuentes.md` de `dist-es-urgente`, `dist-camion`, `dist-armado` (`bsb-cinta`, "Adhesive tape #2", #0298, BigSoundBank, CC0) y `dist-sidra` (`bsb-palmada`, "Slaps", #0597, BigSoundBank).
+
+## Sumado por el constructor (29-12)
+Nada nuevo bajado. Otros nombres en la tablet, inventados: Cafetería Marta 12 cajas, Panadería Rosa 18, Kiosco Susana 24. Todos los efectos son reales; créditos completos en los `fuentes.md` que se nombran:
+- `dist-sidra`: `bsb-palmada.wav` (¡paf!, 0,27-0,47 s; "Slaps", #0597, BigSoundBank, CC0).
+- `dist-armado`: `bsb-cinta.wav` ("Adhesive tape #2", #0298, BigSoundBank, CC0), `paso-0..4.wav` (Kenney, CC0), `cero.mp3`, `k-tick-1.wav`, `click-soft.mp3`.
+- `dist-camion`: `calle-tramo.wav` (Oper8, Freesound, CC0), `sorbo.wav` (Abir19, Freesound), `vibra.wav` (SpliceSound, CC0), `stinger.wav` (DanJFilms, CC0), `pop`, `whoosh`, `whoosh-short`, `glitch-1`, música `pizzicato` (younoise, Freesound, CC0).
+- `dist-quien-firmo`: `bsb-rueditas.wav` ("Trash can rolling on a road #1", #1287, BigSoundBank, CC0), `k-cloth_1.wav`, `k-book_place_1.wav` (Kenney, CC0).

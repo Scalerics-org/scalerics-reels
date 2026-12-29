@@ -1,5 +1,7 @@
 # dist-es-urgente · plan · DISTRIBUIDORAS, dolor + solución (3D real), ~51,0 s estimados
 
+> Construido en 52,4 s: mandan los tiempos de `guion.txt` y los cambios de `NOTAS-constructor.md`.
+
 **De qué trata.** Darío pregunta cuál pallet va primero. "El urgente." Son once, todos con la misma etiqueta roja. El único sin etiqueta es el de Héctor, que dijo "cuando puedas" y juntó telaraña: ya le vendió otro. Parte 2: la tienda pregunta "¿Para qué día?"; no hay botón de urgente ni de "cuando puedas". Graciela, la del urgente urgente, dice viernes; Héctor toma el último lugar del martes. Nico igual lo intenta: "Para ayer." / "Ayer está completo."
 
 - **Producto:** tienda online mayorista con día de entrega y cupo. Qué hace y qué no se promete: `fuentes.md`.
