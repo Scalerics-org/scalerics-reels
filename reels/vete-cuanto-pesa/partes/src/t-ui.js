@@ -16,13 +16,13 @@ const panel = (x, X, Y, w, h, fondo, borde = NAV, lw = 8, r = 44) => { x.fillSty
 // c = { a, b, r, quien, bicho, ok, n: cuántas partes se ven (1 total, 2 persona, 3 resultado), k: pop del resultado }
 function cuentaEn(x, W, y, c, { tinta = NAV, k = 1, ancho = W - 44 } = {}) {
   const pa = 142 * k, pr = 186 * k, pk = 84 * k, ps = 54 * k, et = 52 * k, yb = y + 122 * k, med = (t, p) => { x.font = F(900, p); return x.measureText(t).width; };
-  const wa = Math.max(med(c.a, pa), med("los dos", et)), wb = Math.max(med(c.b, pa), med(c.quien, et)), wr = med(c.r, pr) + med("kg", pk) + 14 * k, box = wr + 62 * k + (c.ok ? 96 * k : 0), op = med("−", pa * 0.8), g = 20 * k;
+  const wa = Math.max(med(c.a, pa), med("los dos", et)), wb = Math.max(med(c.b, pa), med(c.quien, et)), wr = med(c.r, pr) + med("kg", pk) + 14 * k, box = wr + 62 * k + (c.ok ? 118 * k : 0), op = med("−", pa * 0.8), g = 20 * k;
   let tot = wa + g + op + g + wb + g + op + 2 * g + box, z = Math.min(1, ancho / tot); x.save(); x.translate(W / 2, 0); x.scale(z, 1); let X = -tot / 2;
   const t = (s, cx, yy, p, col) => { x.fillStyle = col; x.font = F(900, p); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(s, cx, yy); };
   t(c.a, X + wa / 2, y, pa, tinta); t("los dos", X + wa / 2, yb, et, tinta); X += wa + g;
   if (c.n >= 2) { t("−", X + op / 2, y, pa * 0.8, tinta); t(c.b, X + op + g + wb / 2, y, pa, tinta); t(c.quien, X + op + g + wb / 2, yb, et, tinta); } X += op + g + wb + g;
   if (c.n >= 3) { t("=", X + op / 2, y, pa * 0.8, tinta); X += op + 2 * g; x.save(); x.translate(X + box / 2, y - 2); x.scale(c.k ?? 1, c.k ?? 1); x.fillStyle = c.ok ? VRD : AMB; x.strokeStyle = NAV; x.lineWidth = 8 * k; x.beginPath(); x.roundRect(-box / 2, -100 * k, box, 190 * k, 30 * k); x.fill(); x.stroke();
-    x.textAlign = "left"; x.fillStyle = NAV; x.font = F(900, pr); x.fillText(c.r, -box / 2 + 31 * k, 4 * k); const wn = x.measureText(c.r).width; x.font = F(900, pk); x.fillText("kg", -box / 2 + 45 * k + wn, 34 * k); if (c.ok) tilde(x, box / 2 - 66 * k, 0, 84 * k, NAV, 20 * k); x.restore(); t(c.bicho, X + box / 2, yb + 6 * k, et, tinta); }
+    x.textAlign = "left"; x.fillStyle = NAV; x.font = F(900, pr); x.fillText(c.r, -box / 2 + 31 * k, 4 * k); const wn = x.measureText(c.r).width; x.font = F(900, pk); x.fillText("kg", -box / 2 + 45 * k + wn, 34 * k); if (c.ok) tilde(x, box / 2 - 76 * k, 0, 80 * k, NAV, 20 * k); x.restore(); t(c.bicho, X + box / 2, yb + 6 * k, et, tinta); }
   x.restore();
 }
 // Q1t · e = { n, seg: "¿Seguro?" }
@@ -30,6 +30,7 @@ function dibujarPesada(x, W, H, e) {
   cabGrande(x, W, "Coco", FOTO.coco, "peso de hoy");
   panel(x, 30, 252, W - 60, 332, "#ffffff", NAV2); cuentaEn(x, W, 386, { a: "95", b: "80", r: "15", quien: "Gerardo", bicho: "Coco", n: e.n }, { k: 0.92, ancho: W - 110 });
   panel(x, 30, 624, W - 60, 214, NAV2); texC(x, "La última vez:", W / 2, 686, 68, "#cfeebc", W - 120, 800); texC(x, "5,9 kg", W / 2, 776, 104, CRM, W - 120);
+  if (!(e.seg > 0)) panel(x, 30, 888, W - 60, 352, "#dfdccd", "#c9c6b6", 6, 60);
   if (e.seg > 0) { x.save(); x.translate(W / 2, 1066); x.scale(e.seg, e.seg); x.fillStyle = "#050a14"; x.beginPath(); x.roundRect(-W / 2 + 42, -164, W - 60, 352, 60); x.fill(); panel(x, -W / 2 + 30, -178, W - 60, 352, AMB, NAV, 12, 60); texC(x, "¿Seguro?", 0, 4, 184, NAV, W - 110); x.restore(); }
 }
 // Q1u · e = { ok }
@@ -37,6 +38,7 @@ function dibujarGuardado(x, W, H, e) {
   cabGrande(x, W, "Coco", FOTO.coco, "peso de hoy");
   panel(x, 30, 252, W - 60, 332, "#ffffff", NAV2); cuentaEn(x, W, 386, { a: "95", b: "89", r: "6", quien: "Gerardo", bicho: "Coco", n: 3, ok: true }, { k: 0.92, ancho: W - 110 });
   panel(x, 30, 624, W - 60, 366, NAV2); texC(x, "Coco pesa", W / 2, 700, 78, "#cfeebc", W - 120, 800); texC(x, "6,0 kg", W / 2, 856, 232, VRD, W - 100);
+  if (!(e.ok > 0)) panel(x, 30, 1034, W - 60, 212, "#dfdccd", "#c9c6b6", 6, 60);
   if (e.ok > 0) { x.save(); x.translate(W / 2, 1140); x.scale(e.ok, e.ok); panel(x, -W / 2 + 30, -106, W - 60, 212, VRD, NAV, 10, 60); texC(x, "Guardado hoy", -62, 4, 100, NAV, W - 260); tilde(x, W / 2 - 126, 0, 92, NAV, 24); x.restore(); }
 }
 // Q2f · la ficha en el mostrador

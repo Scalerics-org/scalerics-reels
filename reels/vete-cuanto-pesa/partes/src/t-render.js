@@ -16,7 +16,7 @@ function renderAt(tIn) {
   const esta = (...l) => l.includes(pa), most = esta("P2", "P2g", "P2c", "P3", "Q2", "Q2c"), bal = !most && !ins;
   luces(most ? KB : 0); dibujarInterfaz(t);
   // ---- dónde y quién ----
-  SAL.visible = bal; BAL.visible = bal && !esta("P1i", "P4i", "Q4g"); REC.visible = MOSG.visible = most; POSTA.visible = bal && !esta("Q4g", "C"); POSTB.visible = most && pa !== "P3";
+  SAL.visible = bal; BAL.visible = bal && !esta("P1i", "P4i", "Q4g"); COLG.visible = !esta("P1k", "P1g", "Q1g", "Q1m", "Q1b"); REC.visible = MOSG.visible = most; POSTA.visible = bal && !esta("Q4g", "C"); POSTB.visible = most && pa !== "P3";
   const upa = esta("P1", "P1k", "P1g", "P1f", "Q1", "Q1m", "Q1g", "Q1b") ? "gerardo" : pa === "P4" ? "bruno" : null;
   gerardo.raiz.visible = !!upa || esta("P2", "P2g", "Q2", "Q2c", "Q4", "Q4g", "Q4f"); bruno.raiz.visible = esta("P2", "P2c", "P4", "Q2", "Q2c", "Q4g"); walter.raiz.visible = simon.raiz.visible = esta("Q4", "Q4f");
   ines.raiz.visible = esta("P1", "P1i", "P1f", "P4", "P4i", "Q1", "Q1m", "Q1b", "Q4", "Q4f", "C"); coco.raiz.visible = !!upa;
@@ -30,8 +30,8 @@ function renderAt(tIn) {
   dibujarVis(pa === "C" ? "0,0" : esta("Q4", "Q4f") ? "127,0" : pa === "P4" ? "85,0" : "95,0");
   // ---- la planilla y la birome; la tablet ----
   PLAN.visible = BIRO.visible = ines.raiz.visible && !p2; TABM.visible = (ines.raiz.visible && p2 && pa !== "C") || (pa === "Q2"); PIE.visible = pa === "Q2";
-  if (PLAN.visible) { const a = manoMundo(ines, "I", _a).clone(); ines.cuerpo.getWorldQuaternion(_qi); PLAN.position.copy(a).add(V3(-0.13, 0.06, 0.05).applyQuaternion(_qi)); PLAN.quaternion.copy(_qi); PLAN.rotateY(Math.PI); PLAN.rotateX(0.75); const b = manoMundo(ines, "D", _b); BIRO.position.copy(b).add(V3(0.02, 0.03, 0.03).applyQuaternion(_qi)); BIRO.quaternion.copy(_qi); BIRO.rotateZ(0.5); BIRO.rotateX(-0.4); }
-  if (TABM.visible) { if (pa === "Q2") { TABM.position.set(KB + 0.13, MOS.alto + 0.19, -0.12); TABM.rotation.set(0, 0, 0); TABM.rotateY(Math.PI - 0.5); TABM.rotateX(-0.25); } else if (pa === "Q1m") entreManos(TABM, ines, [0, 0.205, 0.03], -0.12, 0.12); else entreManos(TABM, ines, [0, 0.08, 0.04], 0.7, Math.PI); }
+  if (PLAN.visible) { const a = manoMundo(ines, "I", _a).clone(); ines.cuerpo.getWorldQuaternion(_qi); PLAN.position.copy(a).add(V3(-0.13, 0.065, 0.085).applyQuaternion(_qi)); PLAN.quaternion.copy(_qi); PLAN.rotateY(Math.PI); PLAN.rotateX(0.75); const b = manoMundo(ines, "D", _b); BIRO.position.copy(b).add(V3(0.02, 0.03, 0.03).applyQuaternion(_qi)); BIRO.quaternion.copy(_qi); BIRO.rotateZ(0.5); BIRO.rotateX(-0.4); }
+  if (TABM.visible) { if (pa === "Q2") { TABM.position.set(KB + 0.13, MOS.alto + 0.19, -0.12); TABM.rotation.set(0, 0, 0); TABM.rotateY(Math.PI - 0.5); TABM.rotateX(-0.25); } else if (pa === "Q1m") entreManos(TABM, ines, [0, 0.205, 0.03], -0.12, 0.12); else entreManos(TABM, ines, [0, 0.085, 0.075], 0.7, Math.PI); }
   // ---- las cajas ----
   CAJ.forEach((c, i) => { c.visible = esta("P2", "P2c", "Q2") || (pa === "Q2c" && i > 0); c.position.set(KB + CAJX[i], MOS.frente, CAJZ); c.rotation.set(0, [0.06, 0, -0.06][i], 0); c.scale.setScalar(1); });
   if (pa === "P2c") { const e = empuja(t); CAJ[1].position.set(e.x, e.y, e.z); CAJ[1].rotation.y = e.g; }
@@ -76,7 +76,7 @@ function tarjetas(t) {
   if (pa === "P1k") { ponerGlobo(GL.i3b, X, 1540, ent(T.i3 + 0.86), null, 1); }
   if (pa === "P1g") { if (t < T.calla + 0.25) habla(GL.g4, gerardo, T.g4); else habla(GL.g5, gerardo, T.g5); }
   if (pa === "P1f") { habla(GL.i6, ines, T.i6); cuenta("g2", [T.cu2, T.cu2, T.cu2]); }
-  if (pa === "P2") { ponerGlobo(GL.h2, X, Y, 1, null); if (t < T.b8) habla(GL.g7, gerardo, T.g7); else habla(GL.b8, bruno, T.b8); }
+  if (pa === "P2") { ponerGlobo(GL.h2, X, 322, 1, null); if (t < T.b8) habla(GL.g7, gerardo, T.g7); else habla(GL.b8, bruno, T.b8, 0, 26); }
   if (pa === "P2g") { if (t < T.g9b) habla(GL.g9a, gerardo, T.g9); else habla(GL.g9b, gerardo, T.g9b); }
   if (pa === "P3") { const n = T.ren.filter((a) => t >= a).length; if (n) { const G = [GL.plata1, GL.plata2, GL.plata][n - 1]; renglonesEn(G, REN_P.slice(0, REN_N[n - 1]), n); const h = G.userData.H; ponerGlobo(G, X, 295 + h / 2, n === 1 ? ent(T.ren[0]) : 1 + 0.05 * Math.sin(sg(t, T.ren[n - 1], T.ren[n - 1] + 0.2) * Math.PI), null, 2); } }
   if (pa === "P4") { if (t < T.b10) habla(GL.i1, ines, T.i1b); else habla(GL.b10, bruno, T.b10); cuenta("b", T.cu3); }
@@ -85,7 +85,7 @@ function tarjetas(t) {
   if (pa === "Q1m") habla(GL.i12, ines, T.i12);
   if (pa === "Q1g") habla(GL.g5, gerardo, T.g5b);
   if (pa === "Q1b") { if (t < T.i14) habla(GL.g13, gerardo, T.g13); else habla(GL.i14, ines, T.i14); }
-  if (pa === "Q2") { ponerGlobo(GL.h2b, X, Y, 1, null); habla(GL.g7, gerardo, T.g7b); }
+  if (pa === "Q2") { ponerGlobo(GL.h2b, X, 322, 1, null); habla(GL.g7, gerardo, T.g7b); }
   if (pa === "Q2f") { if (t >= T.b15) ponerGlobo(GL.b15, X, 1690, ent(T.b15), null, 2); }
   if (pa === "Q2c") { habla(GL.b15, bruno, T.b15); if (t >= T.rq2) { const n = t < T.cero ? 0 : 1; renglonesEn(GL.rq2, [["Cajas abiertas este mes:", 62, 50, "#efeee5"], [n ? "6      0" : "6", 160, 158, "#5ce611"]], n, n ? flecha : null); ponerGlobo(GL.rq2, X, CTAY, n ? 1 + 0.06 * Math.sin(sg(t, T.cero, T.cero + 0.2) * Math.PI) : ent(T.rq2), null, 2); } }
   if (pa === "Q4") { if (t < T.i1d) habla(GL.w16, walter, T.w16); else if (t < T.w17) habla(GL.i1, ines, T.i1d); else habla(GL.w17, walter, T.w17); cuenta("w", T.cu4); }

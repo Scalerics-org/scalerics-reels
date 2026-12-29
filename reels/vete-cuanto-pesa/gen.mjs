@@ -236,7 +236,7 @@ ambiente(0, P1);
 pop(0.04, -38); pip(0.03, -35); tela(0.3, -40); tela(0.95, -40); voz("i1", T.i1); voz("g2", T.g2); cuenta(T.cu1); whoosh(T.p1i); voz("i3", T.i3); tela(T.p1k + 0.05, -39); voz("g4", T.g4); tela(T.calla + 0.32, -38); voz("g5", T.g5);
 whoosh(T.p1f); ding(T.cu2 + 0.02, -33); voz("i6", T.i6);
 pop(T.p2 + 0.03, -40); whoosh(T.p2); voz("g7", T.g7); voz("b8", T.b8); whoosh(T.p2g); voz("g9", T.g9); tela(T.p2c + 0.02, -38); s("sfx/papel.wav", T.p2c + 0.14, 0, { techo: -36, dur: 0.35, fin: 0.12 }); caja(T.p2c + 0.46, -34);
-whoosh(T.p3); caja(T.cae, -33.5); papel(T.cae + 0.06, -37); T.ren.forEach((a, i) => { pop(a, i === 2 ? -36 : -39); s("sfx/k-tick-2.wav", a, 0, { techo: i === 2 ? -34 : -39, hp: 600 }); });
+whoosh(T.p3); caja(T.cae, -35); papel(T.cae + 0.1, -38); T.ren.forEach((a, i) => { pop(a, i === 2 ? -36 : -39); s("sfx/k-tick-2.wav", a, 0, { techo: i === 2 ? -34 : -39, hp: 600 }); });
 whoosh(T.p4); pip(T.p4 + 0.05, -35); tela(T.p4 + 0.5, -40); voz("i1", T.i1b); voz("b10", T.b10); cuenta(T.cu3); s("sfx/stinger.wav", T.p4i + 0.02, 0, { techo: -31.5, pico: -7, desde: 1.35, dur: 1.0, fin: 0.35 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -44 });
@@ -252,7 +252,7 @@ pip(P2 + 0.04, -35); tela(P2 + 0.5, -41); voz("i1", T.i1c); voz("g2", T.g2b); wh
 tela(T.q1b + 0.05, -39); s("sfx/paso-1.wav", T.q1b + 0.1, 0, { techo: -37 }); voz("g13", T.g13); voz("i14", T.i14); tela(T.i14 + LEN.i14 + 0.02, -39);
 pop(T.q2 + 0.03, -40); whoosh(T.q2); voz("g7", T.g7b); toque(T.q2f, -35); ding(T.q2f + 0.22, -35); voz("b15", T.b15); s("sfx/papel.wav", T.q2c + 0.02, 0, { techo: -36, dur: 0.35, fin: 0.12 }); pop(T.rq2, -38); ding(T.cero, -32);
 vibra(T.q3 + 0.02, -38, 0.35); noti(T.q3 + 0.08, -35); toque(T.toca - 0.04, -33); pop(T.toca + 0.12, -38); ding(T.toca + 0.14, -35);
-pip(T.q4 + 0.02, -39); voz("w16", T.w16); voz("i1", T.i1d); voz("w17", T.w17); cuenta(T.cu4); tela(T.q4g + 0.05, -40); voz("g18", T.g18); whoosh(T.q4f); ding(T.cu5 + 0.02, -34); pop(T.rq4, -38); toque(T.rq4 + 0.02, -37);
+pip(T.q4 + 0.02, -39); voz("w16", T.w16); voz("i1", T.i1d); voz("w17", T.w17); cuenta(T.cu4); tela(T.q4g + 0.05, -40); voz("g18", T.g18); whoosh(T.q4f); ding(T.cu5 + 0.02, -36); pop(T.rq4, -38); toque(T.rq4 + 0.02, -37);
 pip(T.c + 0.04, -38); voz("i19", T.i19); pop(T.c + 0.1, -40); pop(T.cierre + 0.05, -42);
 // la cama +4 dB (nunca por encima del techo)
 for (const x of S) { const [f, , , o] = x; if (o.voz || o.libre) continue; if (f.startsWith("bgm/")) { o.techo = o.sinDuck ? -36 : TECHO - 1.4; o.comp = true; o.libre = true; o.pico = -8; } }

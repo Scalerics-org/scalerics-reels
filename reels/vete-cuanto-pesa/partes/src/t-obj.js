@@ -2,15 +2,15 @@
 // LOS OBJETOS: la balanza (LA protagonista) con su visor, las cajas, la planilla y la birome, la tablet
 // =====================================================================================================
 const PLAT = 0.076;   // el alto de la plataforma: arriba se paran los que se pesan
-const COL = { x: -0.475, z: 0.24, y: 1.2 };   // la columna del visor
+const COL = { x: -0.475, z: 0.24, y: 1.08 };   // la columna del visor
 const VIST = lienzo(760, 330, () => {});
-const BAL = new THREE.Group(); scene.add(BAL);
+const BAL = new THREE.Group(); scene.add(BAL); const COLG = new THREE.Group(); BAL.add(COLG);
 {
   BAL.add(caja(1.3, 0.062, 0.86, mat(0xb9bec4, 0.4, { metalness: 0.4 }), 0.1, 0.034, 0, 0.022)); BAL.add(caja(1.2, 0.014, 0.76, M.goma, 0.1, 0.069, 0, 0.006));
   for (let i = 0; i < 6; i++) BAL.add(caja(1.1, 0.004, 0.022, mat(0x3a3f4a, 0.9), 0.1, 0.0765, -0.28 + i * 0.112, 0.002));
-  BAL.add(caja(0.3, 0.05, 0.3, M.navy, COL.x, 0.026, COL.z, 0.02)); BAL.add(caja(0.09, COL.y, 0.07, M.navy3, COL.x, COL.y / 2, COL.z, 0.02));
+  BAL.add(caja(0.3, 0.05, 0.3, M.navy, COL.x, 0.026, COL.z, 0.02)); COLG.add(caja(0.09, COL.y, 0.07, M.navy3, COL.x, COL.y / 2, COL.z, 0.02));
 }
-const VIS = new THREE.Group(); VIS.position.set(COL.x + 0.02, COL.y, COL.z + 0.06); VIS.rotation.set(-0.1, 0.06, 0); BAL.add(VIS);
+const VIS = new THREE.Group(); VIS.position.set(COL.x + 0.02, COL.y, COL.z + 0.06); VIS.rotation.set(-0.1, 0.06, 0); COLG.add(VIS);
 VIS.scale.setScalar(0.96); VIS.add(caja(0.6, 0.285, 0.07, M.navy, 0, 0, 0, 0.035)); VIS.add(caja(0.6, 0.03, 0.074, M.g, 0, -0.122, 0, 0.012));
 { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.222), new THREE.MeshBasicMaterial({ map: VIST, toneMapped: false })); p.position.set(0, 0.014, 0.0362); VIS.add(p); }
 sombras(BAL);

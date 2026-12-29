@@ -98,6 +98,6 @@ function poseInes(t) {
   else if (pa === "Q1b") p = poseEn(t, [[0, { ...base, giro: -0.4, ...leer }]]);
   else if (pa === "Q4") p = poseEn(t, [[0, { ...base, ...aEl }], [r2(T.w17 + 0.15), { ...leer }, 0.22], [r2(T.pau + 0.1), { ...aC(-0.4, 0.0), ...RARO }, 0.2]]);
   else if (pa === "Q4f") p = poseEn(t, [[0, { ...base, ...leer }], [r2(T.rq4 + 0.2), { ...aC(-0.25, 0.02), ...BUENA }, 0.25]]);
-  else p = poseEn(t, [[0, { x: 0.12, z: 0.3, giro: -0.05, ...aC(0, 0.02), ...CARA.sonrisa, ...BRAZOS.costado }], [r2(T.i19 + 1.0), { ...aC(0.05, 0, 0.05), ...BUENA }, 0.5], [r2(T.i19 + 2.0), { ...aC(0, 0.02, 0), ...FELIZ }, 0.4]]);
+  else p = poseEn(t, [[0, { x: 0.1, z: 0.3, giro: -0.05, ...aC(0, 0.02), ...CARA.sonrisa, ...BRAZOS.costado }], [r2(T.i19 + 1.0), { ...aC(0.05, 0, 0.05), ...BUENA }, 0.5], [r2(T.i19 + 2.0), { ...aC(0, 0.02, 0), ...FELIZ }, 0.4]]);
   p.t = t; p.respira = 1; hablarVoz("ines", p, t, 0.55); return p;
 }
