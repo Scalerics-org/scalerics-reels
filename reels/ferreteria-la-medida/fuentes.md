@@ -42,4 +42,6 @@ Ninguna. Heladera, cinta métrica, sierra y celular genéricos.
 ## Voces y sonido
 Walter Umbriel · Gustavo Alnilam · Susana Vindemiatrix · cartel Rasalgethi (toma nueva) · Graciela no habla.
 Efectos del repo: los créditos están en `ferreteria-que-blanco/fuentes.md`, `ferreteria-encargo/fuentes.md` y `corralon-falta-una/fuentes.md`.
-**Falta bajar la sierra** (ningún reel tiene una): BigSoundBank, "Table saw, cut" (#1136), https://bigsoundbank.com/table-saw-cut-s1136.html · alternativas: "Miter saw and wood #1" (#0959), https://bigsoundbank.com/miter-saw-and-wood-1-s0959.html · "Saw" (#0016, serrucho; el buscador la da como CC0), https://bigsoundbank.com/saw-s0016.html. La ficha de la #1136 está abierta y dice "CC0 (public domain): Free and royalty-free" (1:20). Si se usa otra, confirmar su licencia al bajarla.
+**La sierra** (`bsb-sierra-1.wav`, `bsb-sierra-2.wav`): "Table saw, cut" (#1136), BigSoundBank, bajada el 29-12-2026 de https://bigsoundbank.com/table-saw-cut-s1136.html · la ficha dice "CC0 (public domain): Free and royalty-free". Dos tramos de 1,7 s (25,55 y 59,0), con fundidos.
+**El reloj** (`tictac.wav`, el silencio de los tres clientes): "Clock ticking", olver, CC0. https://freesound.org/people/olver/sounds/130388/
+**La campanita** (`campanita.wav`): "Shop door bell.wav", 775noise, CC0. https://freesound.org/people/775noise/sounds/494565/

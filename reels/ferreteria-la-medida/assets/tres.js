@@ -834,7 +834,8 @@ function renderAt(tIn) {
   // ---- la sierra ----
   if (lugar === "sierra") {
     const a = pl[1], k = pa === "P3" ? T.cae1 : T.cae2, u = sg(t, a - 0.1, k); DISCO.rotation.z = -t * 41; const z = lerp(0.3, -0.06, eio(u)); CORTA.a.visible = CORTA.b.visible = true; CORTA.a.position.set(XC - 0.012 - 0.35, YM + 0.017, z); CORTA.a.rotation.set(0, 0, 0);
-    const c = sg(t, k, k + 0.26); CORTA.b.position.set(XC + 0.036 + 0.3 * c, YM + 0.017 + 0.22 * c - 0.62 * c * c, z + 0.1 * c); CORTA.b.rotation.set(0.5 * c, 0.6 * c, -2.6 * c);
+    // el pedacito salta, cae sobre la mesa, rebota una vez y queda ahí
+    const c = sg(t, k, k + 0.24), d = sg(t, k + 0.24, k + 0.36); CORTA.b.position.set(XC + 0.036 + 0.17 * c + 0.03 * d, YM + 0.019 + 0.13 * 4 * c * (1 - c) + 0.022 * 4 * d * (1 - d), z + 0.16 * c); CORTA.b.rotation.set(0, 0.5 * c + 0.12 * d, -Math.PI * 2 * c);
     ASERRIN.visible = true; const m4 = new THREE.Matrix4(); semilla = 333; for (let i = 0; i < 40; i++) { const f = az(), v = az(), w = az(), q = ((t - a) * 2.6 + f) % 1, on = t < k + 0.05 ? 1 : 0; m4.makeScale(on, on, on); m4.setPosition(XC + (v - 0.5) * 0.2 * (0.3 + q), YM + 0.03 + 0.34 * q * (0.5 + w * 0.5) - 0.3 * q * q, 0.1 + 0.42 * q); ASERRIN.setMatrixAt(i, m4); } ASERRIN.instanceMatrix.needsUpdate = true;
   }
   // ---- Q2e: los tres estantes con su etiqueta, uno arriba del otro ----

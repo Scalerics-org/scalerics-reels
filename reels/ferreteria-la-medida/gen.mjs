@@ -306,7 +306,7 @@ whoosh(T.p2u - 0.02, -39); s("sfx/k-cloth_2.wav", T.p2u + 0.02, 0, { techo: -41 
 s("sfx/k-cloth_1.wav", T.p2b + 0.02, 0, { techo: -42 }); s("sfx/k-cloth_2.wav", T.p2b + 0.26, 0, { techo: -43 }); s("sfx/k-cloth_2.wav", T.p2b + 0.5, 0, { techo: -43 }); voz("w6", T.w6, 0);
 whoosh(T.p2s - 0.04, -49); voz("s7", T.s7, 0);
 whoosh(T.p2i - 0.04, -49); cinta(T.p2i + 0.02, -40, 0.26); pop(T.p2i + 0.3, -41);
-sierra(T.p3 - 0.02, 1, 0.72, -40.5); s("sfx/madera-tabla.wav", T.cae1 + 0.24, 0, { techo: -40 });
+sierra(T.p3 - 0.02, 1, 0.72, -42); s("sfx/madera-tabla.wav", T.cae1 + 0.24, 0, { techo: -41.5 });
 whoosh(T.p3w - 0.04, -50); voz("w8", T.w8, 0);
 sierra(T.p3k - 0.02, 2, 0.46); s("sfx/madera-tabla.wav", T.cae2 + 0.22, 0, { techo: -41 });
 voz("w9", T.w9, 0);
@@ -322,17 +322,17 @@ for (const d of [0.1, r2(palT("nar", /medida/i, 0.64) + 0.04), MAS + 0.02, MAS +
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
 const CALLA3 = r2(fin("w17") + 0.03);   // la pausa de Q4
-s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 0.8, dur: r2(CALLA3 - P2), fi: 0.4, fin: 0.04, techo: -38 });
+s("bgm/pizzicato-lleno.wav", P2, 0, { loop: true, desde: 0.8, dur: r2(CALLA3 - P2), fi: 0.4, fin: 0.04, techo: -38, duck: [[r2(T.q3 - 0.4), r2(T.q3g + 0.3), 0.18]] });
 s("bgm/pizzicato-lleno.wav", r2(fin("g18") + 0.02), 0, { desde: 8.0, dur: r2(DUR - fin("g18") - 0.02), fi: 0.06, fin: 0.6, techo: -38 });
-aire(P2, T.q2t, -55); calle(T.q2t, T.q2e, -50); calle(T.q3, T.q3h, -48); aire(T.q3h, T.q4, -55); calle(T.q4, DUR, -49);
+aire(P2, T.q2t, -55); calle(T.q2t, T.q2e, -50); calle(T.q3, T.q3h, -51); aire(T.q3h, T.q4, -55); calle(T.q4, DUR, -49);
 s("sfx/k-cloth_2.wav", T.q1 + 0.72, 0, { techo: -44 });
 whoosh(T.q1b - 0.04, -49); cinta(T.q1b + 0.04, -41, 0.2); voz("w13", T.w13, 0);
 whoosh(T.q1c - 0.04, -48); s("sfx/bsb-teclas.wav", T.anc - 0.02, 0, { techo: -42, dur: 0.22, fin: 0.05 }); s("sfx/bsb-teclas.wav", T.fon - 0.02, 0, { techo: -42, dur: 0.22, fin: 0.05, desde: 0.2 }); pop(T.anc + 0.36, -43); pop(T.fon + 0.36, -42);
 whoosh(T.q1d - 0.04, -48); pop(T.prec, -42); toque(T.toca, -39); ding(T.listo + 0.02, -40);
 s("sfx/notification.mp3", T.q2t + 0.06, 0, { techo: -39, dur: 0.35, fin: 0.12 }); pop(T.q2t + 0.3, -43);
 whoosh(T.q2g - 0.04, -50); voz("g14", T.g14, 0); toque(T.g14 + 0.1, -42);
-sierra(T.q2e - 0.04, 1, 0.4, -42); s("sfx/madera-golpe.wav", T.q2e + 0.38, 0, { techo: -42 });
-campana(T.q3 + 0.02, -43); pasos(T.q3 + 0.05, T.q3 + 0.7, -45, 0.27);
+sierra(T.q2e - 0.04, 1, 0.4, -43); s("sfx/madera-golpe.wav", T.q2e + 0.38, 0, { techo: -44 });
+campana(T.q3 + 0.02, -46); pasos(T.q3 + 0.05, T.q3 + 0.7, -47, 0.27);
 whoosh(T.q3g - 0.04, -49); s("sfx/k-cloth_2.wav", T.q3g + 0.3, 0, { techo: -43 });
 whoosh(T.q3w - 0.04, -50); voz("w15", T.w15, 0);
 campana(T.q3s - 0.06, -41); voz("s4", T.s4b, 0); s("sfx/k-cloth_2.wav", T.s4b + 0.75, 0, { techo: -41 }); whoosh(T.s4b + 0.7, -42);
