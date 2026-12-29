@@ -80,7 +80,7 @@ function poseBruno(t) {
 function poseWalter(t) {
   const pa = planoActual, base = { x: WQ.x, y: PLAT, z: WQ.z, giro: 0.05, ...BRAZOS.costado, manoI: [0.3, 0.24, 0.24], codoI: [1, -0.4, -0.1], manoD: [-0.29, -0.06, 0.08] }; let p;
   if (pa === "Q4") p = poseEn(t, [[0, { ...base, ...aC(0.38, 0.0), ...ATENTO }], ...respuesta(base, ATENTO, T.w17, LEN.w17).slice(1)]);
-  else { p = poseEn(t, [[0, { ...base, ...SEGURO, ...aC(0.1, 0.06), ...mira(0.1, -0.5) }], [r2(T.rq4 + 0.1), { ...aC(0.36, 0.02), ...BUENA }, 0.25]]); const u = sg(t, T.q4f + 0.08, T.q4f + 0.68); if (u < 1) p.cabeza.asiente += 0.34 * Math.sin(u * Math.PI * 2) ** 2; }   // (r1) dos cabeceos con el 47; recién después cambia
+  else { p = poseEn(t, [[0, { ...base, ...SEGURO, ...aC(0.1, 0.06), ...mira(0.1, -0.5) }], [r2(T.rq4 + 0.1), { ...aC(0.36, 0.02), ...BUENA }, 0.25]]); const u = sg(t, T.q4f + 0.08, T.q4f + 0.68); if (u < 1) p.cabeza.asiente += 0.46 * Math.sin(u * Math.PI * 2) ** 2; }   // (r1) dos cabeceos con el 47; recién después cambia
   p.t = t; p.respira = 1; hablarVoz("walter", p, t, 0.6); return p;
 }
 const poseSimon = (t) => ({ ...SQ, y: PLAT, sentado: 1, cola: 0.35, colaAlta: 0.4, orejas: 0.7, cejas: 0.2, jadeo: 0.7, ojos: { abiertos: 1 }, cabeza: { giro: 0.12 * Math.sin(t * 1.3), asiente: -0.03, ladea: 0.08 }, t });

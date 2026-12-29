@@ -41,3 +41,19 @@ Mezcla -14,0 LUFS, pico -4,9 dBTP; voz sobre el resto mínimo 9,9 LU (8,7 con m�
 - En Q4g la cuenta tapa media caja de Gerardo y Bruno se ve a medias.
 - Inés roza el borde derecho en el encuadre madre.
 - El pataleo se vio a 15 fps y en cuadros sueltos: mirarlo a 30.
+
+# Corrección r1 (29-12). Manda sobre lo de arriba
+**52,0 s** · parte 1 0-21,16 · cartel 21,16-23,70 · parte 2 23,70-49,37 · cierre 2,63 · parte 2 + cierre 28,3 s (54 %). Sin voces nuevas ni STT.
+P2g 12,27 ("Quince." 13,76) · P2c 14,27 · P3 15,07 · P4 17,67 · P4i 20,59 · Q1 23,70 · Q1t 24,86 · Q1m 26,44 · Q1g 27,35 · Q1u 28,88 · Q1b 30,12 · Q2 33,17 · Q2f 34,60 · Q2c 36,82 · Q3 38,56 (toque 40,98) · Q4 41,54 · Q4g 46,03 · Q4f 47,43 (38 a 48,15; "Su caja" 48,43) · C 49,37.
+- **Coco a upa** (`cocoAUpa`, `apoyarMano`, `crearManoAb`): sentado sobre el antebrazo derecho, horizontal bajo la cola, con la palma abierta; la mano izquierda abierta al costado del pecho. Lo mismo con Bruno. Escala 0,63. Para que los brazos lleguen se agregaron `largo` y `largoI` a la pose en `assets/personajes.js` (solo de este reel).
+- **Cajas:** la mano de Bruno va arriba de la caja equivocada mientras la empuja; la correcta la sostiene Bruno por el costado y Gerardo la agarra del otro.
+- **WhatsApp:** 14 palabras (el texto del coordinador), "WhatsApp automático" en la cabecera, dedo de `dist-una-caja`, 2,4 s antes del toque.
+- **Remate:** dos cabeceos con el 47 en ámbar, después 38 y "Su caja: 25 a 40 kg ✓". Gerardo sin caja en Q4.
+- **Q1** arranca en "Ochenta.": se sacó la repetición de "¿Y vos cuánto pesás?" (ahora suena tres veces). De ahí salió el tiempo de la ficha (2,2 s, sin burbuja) y del celular.
+- **Textos** rojo y verde: "devueltas". descripcion.txt y fuentes.md ajustados.
+- **Sonido:** música cortada también en Q1g; 0,4 s antes de "Solo Coco."; ~0,3 s antes de la pregunta a Walter; suspiro real (`bsb-suspiro`); efectos bajados al techo. "Ah…", "Quince." y "Esta." con su voz.
+- **Bajas:** tablet sin recuadros grises, burbuja por encima del pelo de Bruno, sombras bajo Gerardo e Inés, Walter sin corbata, collar de Simón más pegado, estetoscopio escondido cuando muestra la tablet, sin parpadeo de Coco en la pausa, boca de Bruno en Q4g, Inés más adentro.
+- **No hecho:** "¿Seguro?" en la tablet de Q4 (opcional); el pecho de Simón conserva el borde dentado; Gerardo sigue cortado por la izquierda y con el visor encima; en la portada, Coco se apaga hacia abajo y "PERRO" queda junto a la mano.
+- **Queda:** en 36,83-36,95 la caja le tapa la boca a Bruno; en el primer plano de 3,8-4,6 la burbuja cruza las patas de Coco.
+- **Medidas:** voz-resto mínimo 9,9 LU (8,7 con máximos del tramo); sin voz, máximo -31,1; `check` 0 errores.
+- `python3 cortes-mp4.py`: 6 cuadros por corte del mp4 y hojas cada 0,5 s.

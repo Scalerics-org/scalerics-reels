@@ -2,7 +2,7 @@
 // LUGARES
 // =====================================================================================================
 const PE = { x: 0.03, z: -0.02, y: PLAT };                       // el que se pesa
-const IN = { x: 0.72, z: -0.38, giro: -0.5 };                    // Inés al lado de la balanza
+const IN = { x: 0.74, z: -0.38, giro: -0.5 };                    // Inés al lado de la balanza
 const OT = { x: -0.86, z: -0.95, giro: 0.5 };                     // el que mira, atrás de la columna (Gerardo en P4 y Q4)
 const BQ = { x: -1.56, z: -0.86, giro: 0.6 };                     // Bruno en Q4g
 const WQ = { x: -0.02, z: -0.16 }, SQ = { x: 0.36, z: 0.12, giro: -0.12 };   // Walter y Simón arriba de la balanza
