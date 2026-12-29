@@ -58,3 +58,22 @@ Se espera: la manga llegando hasta la mano, sin piel del lado de la manga. Alcan
 
 ## Mirado y bien
 Autos que entran al patio (sin atravesarse ni saltar; orden y colores iguales a la tablet); horas que viajan con su auto; texto fijo y chip estables en las dos grúas; etiquetas que entran con la cámara ya quieta; manos sobre los capós; cartel verde y su apertura en círculo; cortes sin cuadros vacíos ni texto fantasma; ortografía; tarjeta final legible.
+
+# Control final (29-12, mp4 de las 08:41, 1589 cuadros)
+
+**Veredicto: se entrega. 0 altas, 0 medias.** Pasada cada 0,5 s de todo el reel, 13,4-15,8 cada 2 cuadros y ampliaciones de lo retocado. Sin escuchar el audio.
+
+**Corrección a la ronda 2:** ahí puse que los autos entraban "sin atravesarse" y estaba mal: en aquel render el beige atravesaba al blanco en 13,87-13,93. Había mirado cuadro a cuadro solo desde 14,27. En este ya no pasa.
+
+| Punto | Estado |
+|---|---|
+| Autos 13,4-15,8 | Resuelto: el blanco sale de cuadro (13,93), queda el pasillo vacío y entra el beige (14,13); los otros tres, de a uno, sin tocarse |
+| Media: muñeca de la tablet | Resuelto en los tres planos: manga hasta la mano, codo abajo, sin piel suelta |
+| Lunar de piel en la manga (34,13) | Resuelto: queda el borde de un dedo asomando en el puño, no se nota |
+| Llavero y chapita sueltos | Resuelto: cadenita y aro a la argolla |
+| "17:00 ✓" contra el cartel | Resuelto: pasa con aire |
+| Cara de Walter en el antebrazo | Resuelto |
+
+**Quedan, bajas y ya aceptadas:** lente de Graciela, Óscar chico y oscuro en 49,0-50,2, camisa casi negra al atardecer, "Mecánica Óscar" sin leerse entero, ruedo negro de Walter junto a la cadera, auto blanco gris en la portada. En los ganchos el dedo sigue delante de la llave.
+
+**Nuevo:** nada.
