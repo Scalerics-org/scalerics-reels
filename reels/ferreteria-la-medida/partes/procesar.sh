@@ -20,22 +20,22 @@ v() {
 v 01-walter-a    w1  1.0                       # "No me hables, que la pierdo."
 v 02-gustavo-a   g2  1.0                       # "¿Qué cosa?"
 v 03-walter-a    w3  1.0                       # "La medida."
-v 04-susana-a    s4  1.04                      # "¡Walter! ¿Cómo andás?" (P2 y Q3: el mismo audio)
+v 04-susana-a    s4  1.09                      # "¡Walter! ¿Cómo andás?" (P2 y Q3: el mismo audio)
 v 05-walter-b    w5  1.0                       # "¡Susana!"
 v 06-walter-f    w6  1.0                       # "Era esto." (P2 y Q3: el mismo audio; la única que el STT oye entera junto con la e)
 v 07-susana-b    s7  1.0                       # "Para mí era menos."
 v 08-walter-b    w8  1.0                       # "Sobra esto."
 v 09-walter-b    w9  1.0                       # "Falta esto."
 v 10-gustavo-a   g10 1.08                      # "Alargar, no alargo."
-v 11-gustavo-c   g11 1.08                      # "Levante la mano el que sigue."
-v 12-narrador-a  narrador 1.18                 # el cartel
+v 11-gustavo-c   g11 1.14                      # "Levante la mano el que sigue."
+v 12-narrador-a  narrador 1.25  1.92:2.16:0.05    # el cartel
 v 13-walter-a    w13 1.0                       # "Ochenta y dos."
 v 14-gustavo-b   g14 1.0                       # "Esta no se mueve."
 v 15-walter-a    w15 1.0                       # "Hablame, nomás."
 v 16-gustavo-a   g16 1.0                       # "¿Qué medida es?"
 v 17-walter-b    w17 1.0                       # "Es un abrazo."
 v 18-gustavo-a   g18 1.0                       # "¿De cuánto?"
-v 19-gustavo-a   g19 1.05                      # "Comentá MEDIDA y te mando cómo funciona."
+v 19-gustavo-a   g19 1.09                      # "Comentá MEDIDA y te mando cómo funciona."
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i $f -af "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse" -ar 48000 -ac 1 partes/tmp/n.wav
@@ -46,7 +46,7 @@ done
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/rec/pal-19-gustavo-a.json","assets/voice/palabras-g19.json",1.05);
-esc("partes/rec/pal-12-narrador-a.json","assets/voice/palabras-nar.json",1.18);
+esc("partes/rec/pal-19-gustavo-a.json","assets/voice/palabras-g19.json",1.09);
+esc("partes/rec/pal-12-narrador-a.json","assets/voice/palabras-nar.json",1.25,[[1.92,2.16,0.05]]);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

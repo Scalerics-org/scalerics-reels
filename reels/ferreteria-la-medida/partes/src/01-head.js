@@ -1,6 +1,6 @@
-// Capa 3D de ferreteria-que-blanco (Three.js r170 local). Infraestructura de reels/ferreteria-cosito. La arma ./mk.sh con partes/src/0*.js:
+// Capa 3D de ferreteria-la-medida (Three.js r170 local). Infraestructura de reels/ferreteria-que-blanco. La arma ./mk.sh con partes/src/0*.js:
 // editar las partes, nunca tres.js. renderAt(t) es una función pura del tiempo (hf-seek): nada de rAF, Date.now ni azar sin semilla.
-// Dos lugares: "Materiales Gustavo" (el rincón de pinturas navy, 14 tarros con la tapa blanca) y el living de Susana (x = XL, la pared).
+// Lugares: la entrada, el mostrador, la sierra y la cocina de Walter (ver 02-mundo.js).
 import * as THREE from "./vendor/three/three.module.js";
 import { RoundedBoxGeometry } from "./vendor/three/RoundedBoxGeometry.js";
 import { crearPersonaje, ELENCO, DEFECTO, PIEL, PELO, MARCA, CARA, BRAZOS, pegarACamara, crearTablet, crearCelular } from "./personajes.js";

@@ -1,122 +1,97 @@
 // =====================================================================================================
-// MATERIALES GUSTAVO, el rincón de pinturas: pared navy claro, el casillero con 14 tarros acostados (la tapa blanca hacia cámara),
-// abajo un estante de herramientas, el mostrador de siempre
+// LOS LUGARES. Todos miran a +z (los contraplanos tienen su propio decorado): la entrada de "Materiales Gustavo" (x = 0), el mostrador
+// con Gustavo atrás (XG = 20), la mesa de la sierra (XS = 30) y la cocina de Walter con el hueco de la heladera (XL = 40)
 // =====================================================================================================
-Object.assign(M, { blanco: mat(C.blanco, 0.6), metal: mat(0xc3c8ce, 0.3, { metalness: 0.55 }), lata: mat(0x8b97a6, 0.42, { metalness: 0.35 }), pegb: mat(0x24385c, 0.9), fondo: mat(0x22365a, 0.95), casil: mat(0x101a2f, 0.9), piso: mat(0x8f98a6, 0.9) });
+Object.assign(M, { blanco: mat(C.blanco, 0.6), metal: mat(0xc3c8ce, 0.3, { metalness: 0.55 }), acero2: mat(0xd4d9de, 0.28, { metalness: 0.7, side: THREE.DoubleSide }), fondo: mat(0x22365a, 0.95), frente: mat(0x1f3358, 0.92), piso: mat(0xd8d2c0, 0.92), calle: new THREE.MeshBasicMaterial({ color: 0xa9c1d1 }), vereda: new THREE.MeshBasicMaterial({ color: 0xc9cbc6 }), fachada: new THREE.MeshBasicMaterial({ color: 0x8fadc2 }) });
 const cil = (r1, r2_, h, m, seg = 24) => mesh(new THREE.CylinderGeometry(r1, r2_, h, seg), m);
-const FERR = new THREE.Group(); scene.add(FERR);
-const MOS = { x0: -1.9, x1: 1.95, z: 0, P: 0.56, h: 0.98 };
-const BL = { tiza: "#efeee5", leche: "#f8efd2", novia: "#f7dcd8" };
-const BLANCOS = ["#efeee5", "#f8f3e4", "#f6ebe7", "#e9eeee", "#fbfaf4", "#f1ead8", "#f5f1ea", "#e8ebe2", "#fbf3e8", "#eef1f4", "#f5efdd", "#f8f7ee", "#efe6e0", "#f3f5ec"];
-const ZB = -1.75, EST = { x: -0.32, y: 1.98, paso: 0.33, alto: 0.36, r: 0.138 };      // el casillero: centro, separación
-const lataY = (i) => V3(EST.x + ((i % 7) - 3) * EST.paso, EST.y + (i < 7 ? 1 : -1) * EST.alto / 2, ZB + 0.24);
-{
-  const g = new THREE.Group(); FERR.add(g);
-  g.add(cajaS(10, 4.4, 0.1, M.fondo, 0, 2.2, ZB - 0.1));
-  for (const s of [-1, 1]) { const c = mesh(new THREE.PlaneGeometry(8, 4.4), M.fondo, s * 3.4, 2.2, 0.7); c.rotation.y = -s * Math.PI / 2; g.add(c); }
-  { const f = mesh(new THREE.PlaneGeometry(10, 4.4), M.fondo, 0, 2.2, 4.7); f.rotation.y = Math.PI; g.add(f); // el frente del local: la vidriera
-    const v = mesh(new THREE.PlaneGeometry(1.7, 1.9), new THREE.MeshBasicMaterial({ color: 0xdfe9ee }), -2.1, 1.65, 4.66); v.rotation.y = Math.PI; g.add(v); for (const [w, h, x, y] of [[1.9, 0.09, -2.1, 2.64], [1.9, 0.09, -2.1, 0.66], [0.09, 2.0, -1.2, 1.65], [0.09, 2.0, -3.0, 1.65], [0.06, 1.9, -2.1, 1.65]]) g.add(cajaS(w, h, 0.08, M.madera, x, y, 4.62)); g.add(cajaS(10, 0.3, 0.05, M.edge, 0, 0.15, 4.66)); }
-  // el casillero
-  const W = 7 * EST.paso + 0.06, H = 2 * EST.alto + 0.05;
-  g.add(cajaS(W, H, 0.03, M.casil, EST.x, EST.y, ZB - 0.02));
-  for (let k = 0; k <= 2; k++) g.add(caja(W + 0.06, 0.035, 0.3, M.madera, EST.x, EST.y + (k - 1) * EST.alto, ZB + 0.12, 0.008));
-  for (let i = 0; i <= 7; i++) g.add(caja(0.028, H, 0.29, M.madera, EST.x + (i - 3.5) * EST.paso, EST.y, ZB + 0.12, 0.008));
-  for (let i = 0; i < 14; i++) {
-    const p = lataY(i), y = p.y - EST.alto / 2 + 0.0175 + EST.r + 0.004;
-    const b = cil(EST.r, EST.r, 0.24, M.lata, 32); b.rotation.x = Math.PI / 2; b.position.set(p.x, y, p.z - 0.12); g.add(b);
-    const t = cil(EST.r * 0.9, EST.r * 0.9, 0.012, new THREE.MeshStandardMaterial({ color: BLANCOS[i], roughness: 0.7, emissive: BLANCOS[i], emissiveIntensity: 0.22 }), 40); t.rotation.x = Math.PI / 2; t.position.set(p.x, y, p.z + 0.004); g.add(t);
-    const a = mesh(new THREE.TorusGeometry(EST.r * 0.95, 0.011, 10, 44), M.metal, p.x, y, p.z + 0.004); g.add(a);
-  }
-  // abajo: un estante con herramientas (nada blanco: los blancos son catorce)
-  g.add(caja(3.6, 0.035, 0.3, M.madera, EST.x, 1.3, ZB + 0.12, 0.008));
-  semilla = 91; for (let x = EST.x - 1.7; x < EST.x + 1.6;) { const w = 0.14 + az() * 0.16, h = 0.12 + az() * 0.13, k = Math.floor(az() * 4); g.add(caja(w, h, 0.2, [M.kraft, M.navy3, M.gd, M.edge][k], x + w / 2, 1.318 + h / 2, ZB + 0.12, 0.012)); x += w + 0.04 + az() * 0.06; }
-  // arriba: rodillos y pinceles colgados
-  g.add(caja(3.4, 0.05, 0.05, M.madera, EST.x, 2.95, ZB + 0.0, 0.01));
-  for (let i = 0; i < 9; i++) { const x = EST.x - 1.45 + i * 0.36; g.add(caja(0.045, 0.2, 0.03, i % 2 ? M.g : M.madera, x, 2.82, ZB + 0.05, 0.012)); if (i % 2) { const r = cil(0.045, 0.045, 0.24, M.edge); r.rotation.z = Math.PI / 2; r.position.set(x, 2.63, ZB + 0.06); g.add(r); } else { g.add(caja(0.1, 0.05, 0.034, M.metal, x, 2.7, ZB + 0.05, 0.006)); g.add(caja(0.1, 0.12, 0.03, M.kraft, x, 2.62, ZB + 0.05, 0.01)); } }
-  const piso = mesh(new THREE.PlaneGeometry(12, 12), M.piso, 0, 0, 2); piso.rotation.x = -Math.PI / 2; g.add(piso);
-  fusionar(g);
+// ---- la madera de pino: tres tonos, vetas a lo largo ----
+const pinoT = (tono, sem, vert = false) => lienzo(vert ? 256 : 1024, vert ? 1024 : 256, (x, w, h) => { x.fillStyle = tono; x.fillRect(0, 0, w, h); semilla = sem; if (vert) { x.translate(w, 0); x.rotate(Math.PI / 2); [w, h] = [h, w]; } for (let i = 0; i < 26; i++) { const y = az() * h; x.strokeStyle = `rgba(140,88,36,${0.1 + az() * 0.16})`; x.lineWidth = 1.5 + az() * 4; x.beginPath(); x.moveTo(0, y); for (let X = 0; X <= w; X += 64) x.lineTo(X, y + Math.sin(X * 0.006 + i) * 7); x.stroke(); } for (let i = 0; i < 3; i++) { x.fillStyle = "rgba(120,70,28,0.4)"; x.beginPath(); x.ellipse(az() * w, az() * h, 15, 8, 0, 0, 7); x.fill(); } });
+const PINO = ["#efcf98", "#e3bb7e", "#d6a765"].map((c, i) => new THREE.MeshStandardMaterial({ map: pinoT(c, 11 + i * 7), roughness: 0.8 }));
+const PINOV = ["#efcf98", "#e3bb7e", "#d6a765"].map((c, i) => new THREE.MeshStandardMaterial({ map: pinoT(c, 41 + i * 7, true), roughness: 0.8 }));
+const etiqT = (a, b, fondo = "#5ce611") => lienzo(1200, 640, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#0b1220"; rr(x, 0, 0, w, h, 60); x.fillStyle = fondo; rr(x, 20, 20, w - 40, h - 40, 44); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, a, 900, 230, w - 110); x.fillText(a, w / 2, h * 0.3); ajustar(x, b, 900, 270, w - 110); x.fillText(b, w / 2, h * 0.72); });
+// ---- EL ESTANTE: la tabla de frente (ancho w, fondo h, 3 cm de canto), con su etiqueta. Origen en el centro ----
+function crearTabla(w, h, etiq = null, kE = 0.34) {
+  const g = new THREE.Group(); g.add(mesh(rbox(w, h, 0.03, 0.006, 2), h > w ? PINOV[0] : PINO[0])); for (const s of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.004, h - 0.012, 0.024), M.madera, s * (w / 2 - 0.001), 0, 0));
+  if (etiq) { const e = new THREE.Mesh(new THREE.PlaneGeometry(kE, kE * 640 / 1200), new THREE.MeshStandardMaterial({ map: etiqT(...etiq), roughness: 0.6, transparent: true })); e.position.set(0, h > w ? h * 0.3 : 0, 0.0165); g.add(e); g.userData.etiq = e; }
+  sombras(g); if (g.userData.etiq) g.userData.etiq.castShadow = false; g.userData.w = w; g.userData.h = h; g.visible = false; scene.add(g); return g;
 }
-{ // el mostrador: frente navy, tapa de madera, zócalo verde
-  const L = MOS.x1 - MOS.x0, cx = (MOS.x0 + MOS.x1) / 2, g = new THREE.Group(); FERR.add(g);
-  g.add(caja(L, 0.06, MOS.P, M.madera, cx, MOS.h - 0.03, 0, 0.015)); g.add(caja(L - 0.08, MOS.h - 0.06, MOS.P - 0.1, M.edge, cx, (MOS.h - 0.06) / 2, 0, 0.01));
-  for (let i = 0; i < 7; i++) g.add(caja(0.48, 0.6, 0.02, M.navy3, MOS.x0 + 0.34 + i * 0.53, 0.5, MOS.P / 2 - 0.045, 0.015));
-  g.add(caja(L - 0.06, 0.06, 0.02, M.g, cx, 0.86, MOS.P / 2 - 0.043, 0.008));
-  fusionar(g);
-}
-// ---- EL TARRO: cilindro de metal, tapa, asa con mango, chorreado y etiqueta (cáscaras apenas más grandes). Origen en la base, frente +z ----
-const chorroT = (color, sem) => lienzo(2048, 640, (x, w, h) => {
-  x.clearRect(0, 0, w, h); semilla = sem; x.fillStyle = color; x.fillRect(0, 0, w, 46);
-  for (let X = 0; X < w;) { const a = 26 + az() * 50, l = 70 + az() * (az() > 0.6 ? 400 : 190); x.beginPath(); x.roundRect(X, -40, a, l + 40, a / 2); x.fill(); x.beginPath(); x.arc(X + a / 2, l - a * 0.4, a * 0.58, 0, 7); x.fill(); X += a + 14 + az() * 90; }
-});
-const etiqT = (a, b, fondo = "#5ce611") => lienzo(1200, 760, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#0b1220"; rr(x, 0, 0, w, h, 60); x.fillStyle = fondo; rr(x, 22, 22, w - 44, h - 44, 44); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; const p1 = Math.min(ajustar(x, a, 900, 270, w - 110), ajustar(x, b, 900, 270, w - 110) * 1.25), p2 = Math.min(ajustar(x, b, 900, 270, w - 110), ajustar(x, a, 900, 270, w - 110) * 1.2); x.font = F(900, p1); x.fillText(a, w / 2, h * 0.31); x.font = F(900, p2); x.fillText(b, w / 2, h * 0.73); });
-function crearTarro({ r = 0.14, h = 0.27, tapa = BL.tiza, chorreo = 0, etiqueta = null, asa = true, abierto = false } = {}) {
-  const g = new THREE.Group(), u = {};
-  g.add(mesh(new THREE.CylinderGeometry(r, r, h, 48), M.lata, 0, h / 2, 0));
-  for (const y of [0.008, h - 0.004]) { const a = mesh(new THREE.TorusGeometry(r * 0.985, 0.009, 10, 48), M.metal, 0, y, 0); a.rotation.x = Math.PI / 2; g.add(a); }
-  const tp = new THREE.Group(); tp.position.y = h; g.add(tp); u.tapa = tp;
-  { const d = cil(r * 0.93, r * 0.93, 0.012, new THREE.MeshStandardMaterial({ color: tapa, roughness: 0.6 }), 44); d.position.y = 0.004; tp.add(d); const a = mesh(new THREE.TorusGeometry(r * 0.93, 0.008, 10, 48), M.metal, 0, 0.006, 0); a.rotation.x = Math.PI / 2; tp.add(a); }
-  if (abierto) { tp.visible = false; const p = cil(r * 0.95, r * 0.95, 0.004, new THREE.MeshStandardMaterial({ color: tapa, roughness: 0.35 }), 44); p.position.y = h - 0.02; g.add(p); }
-  if (etiqueta) { const L = 1.72, m = mesh(new THREE.CylinderGeometry(r + 0.002, r + 0.002, h * 0.72, 40, 1, true, -L / 2, L), new THREE.MeshStandardMaterial({ map: etiqT(...etiqueta), roughness: 0.6, transparent: true }), 0, h * 0.47, 0); m.castShadow = false; g.add(m); u.etiq = m; }
-  if (chorreo) { const m = mesh(new THREE.CylinderGeometry(r + 0.0045, r + 0.0045, h, 64, 1, true, -Math.PI, Math.PI * 2), new THREE.MeshStandardMaterial({ map: chorroT("#efeee5", chorreo), roughness: 0.5, alphaTest: 0.5 }), 0, h / 2, 0); m.castShadow = false; g.add(m); u.chor = m; }
-  if (asa) { const R = r * 0.98, c = []; for (let i = 0; i <= 20; i++) { const a = Math.PI * (i / 20); c.push(V3(Math.cos(a) * (r + 0.008), h * 0.86 + Math.sin(a) * R, 0)); } const as = new THREE.Group(); as.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c), 40, 0.0045, 8), M.metal)); const mg = cil(0.0135, 0.0135, 0.1, M.navy, 14); mg.rotation.z = Math.PI / 2; mg.position.y = h * 0.86 + R; as.add(mg); for (const s of [-1, 1]) as.add(caja(0.012, 0.035, 0.035, M.metal, s * (r + 0.006), h * 0.86, 0, 0.005)); g.add(as); u.asa = as; u.yAsa = h * 0.86 + R; }
-  sombras(g); if (u.etiq) u.etiq.castShadow = false; g.userData = { ...u, r, h }; scene.add(g); g.visible = false; return g;
-}
-const TAR = {
-  sin: crearTarro({ r: 0.155, h: 0.29, chorreo: 4242 }),
-  con: crearTarro({ r: 0.155, h: 0.29, chorreo: 4242, etiqueta: ["SUSANA", "LIVING"] }),
-  nuevo: crearTarro({ r: 0.155, h: 0.29, etiqueta: ["SUSANA", "LIVING"] }),
-  chico: crearTarro({ r: 0.105, h: 0.2, etiqueta: ["SUSANA", "LIVING"], asa: false }),
-  apoyo: crearTarro({ r: 0.15, h: 0.27 }),
-  grac: crearTarro({ r: 0.155, h: 0.29, etiqueta: ["GRACIELA", "DORMITORIO"] }),
+const TB = {
+  crudo: crearTabla(0.84, 0.25), corta: crearTabla(0.8, 0.25),
+  vert: crearTabla(0.25, 0.82, ["WALTER", "82 × 25"], 0.24),
+  walter: crearTabla(0.82, 0.25, ["WALTER", "82 × 25"], 0.4), susana: crearTabla(0.6, 0.4, ["SUSANA", "60 × 40"], 0.4), graciela: crearTabla(0.4, 0.4, ["GRACIELA", "40 × 40"], 0.36),
 };
-// los cinco litros de prueba: todos dicen "blanco"
-const LITROS = ["NOVIA", "HIELO", "NUBE", "HUESO", "SEDA"].map((n) => { const t = crearTarro({ r: 0.125, h: 0.24, etiqueta: ["BLANCO", n], asa: false }); t.userData.etiq.material.map = etiqT("BLANCO", n, "#efeee5"); return t; });
-// el asa gira en sus dos ojales
-for (const k in TAR) { const a = TAR[k].userData.asa; if (!a) continue; const y = TAR[k].userData.h * 0.86; a.children.forEach((c) => (c.position.y -= y)); a.position.y = y; }
-const asa = (T_, caida) => { const a = T_.userData.asa; if (a) a.rotation.x = caida ? -1.68 : 0; };
-// ---- las tres tapas del abanico, con el nombre ----
-const TAPAS = [["Tiza", BL.tiza], ["Leche", BL.leche], ["Novia", BL.novia]].map(([n, c]) => {
-  const g = new THREE.Group(), R = 0.15; const t = lienzo(720, 720, (x, w, h) => { x.fillStyle = c; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(700, 108); x.fillText("Blanco", w / 2, h * 0.36); x.font = F(900, 190); x.fillText(n.toLowerCase(), w / 2, h * 0.57); });
-  const d = cil(R, R, 0.016, M.metal, 48); d.rotation.x = Math.PI / 2; g.add(d); const f = new THREE.Mesh(new THREE.CircleGeometry(R * 0.93, 48), new THREE.MeshStandardMaterial({ map: t, roughness: 0.7, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.25 })); f.position.z = 0.009; g.add(f);
-  const a = mesh(new THREE.TorusGeometry(R * 0.95, 0.009, 10, 48), M.metal, 0, 0, 0.007); g.add(a); { const p = mesh(new THREE.CapsuleGeometry(0.019, 0.045, 6, 14), mat(PIEL.media, 0.55), 0, -R * 0.86, 0.016); p.name = "pulgar"; g.add(p); } scene.add(g); g.visible = false; return g;
-});
-TAPAS[1].getObjectByName("pulgar").visible = false; TAPAS.forEach((g, i) => { const p = g.getObjectByName("pulgar"), s = i - 1; p.position.set(s * 0.115, -0.085, 0.02); p.rotation.z = s * 0.95; });
-// ---- EL RODILLO: mango verde (origen en el puño), varilla doblada, el rodillo. Eje +y ----
-const ROD = new THREE.Group(); scene.add(ROD);
-{ ROD.add(cil(0.019, 0.022, 0.17, M.g, 18)); const pts = [V3(0, 0.08, 0), V3(0, 0.15, 0), V3(0.13, 0.19, 0), V3(0.135, 0.28, 0), V3(0.1, 0.3, 0)]; ROD.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.12), 40, 0.006, 8), M.metal)); const r = cil(0.036, 0.036, 0.22, mat(0xf3efe2, 0.95), 26); r.rotation.z = Math.PI / 2; r.position.set(-0.012, 0.3, 0); ROD.add(r); for (const s of [-1, 1]) { const c = cil(0.03, 0.03, 0.006, M.navy2); c.rotation.z = Math.PI / 2; c.position.set(-0.012 + s * 0.112, 0.3, 0); ROD.add(c); } sombras(ROD); }
-// =====================================================================================================
-// EL LIVING DE SUSANA (x = XL): la pared crema tiza llena el cuadro. Los parches son planos con borde de rodillo; el revoque gris, debajo del 1
-// =====================================================================================================
-const XL = 40, ZP = -0.75, LIV = new THREE.Group(); scene.add(LIV);
-const PAR = 0.45, PX = 0.5, PY0 = 1.86;      // lado del parche, separación, altura de la fila de abajo
-const LUGAR = [[0, 0], [-0.5, 1], [0.5, 1], [-1, 0], [1, 0]].map(([i, j]) => V3(XL + i * PX, PY0 + j * PX, ZP));   // 1 abajo al medio (tapa el revoque), 2 y 3 arriba, 4 y 5 abajo a los costados
-const COL_P = ["#f0a5a3", "#93c1ec", "#f5d568", "#c0a2e6", "#a2d470"];
-M.tiza = new THREE.MeshStandardMaterial({ color: 0xefeee5, roughness: 1 });
+// ---- la cinta métrica: el cuerpo navy y la hoja verde de marca ----
+const CINTA = new THREE.Group(); { CINTA.add(caja(0.13, 0.13, 0.07, M.navy, 0, 0, 0, 0.035)); const d = mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.075, 24), M.g); d.rotation.x = Math.PI / 2; CINTA.add(d); sombras(CINTA); } scene.add(CINTA);
+const hojaT = lienzo(2048, 128, (x, w, h) => { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; for (let i = 0; i <= 84; i++) x.fillRect(i * (w / 84) - 2, 0, i % 10 ? 4 : 8, i % 5 ? 34 : i % 10 ? 52 : 74); x.fillRect(0, 0, w, 5); x.fillRect(0, h - 5, w, 5); });
+const HOJA = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 0.005), new THREE.MeshStandardMaterial({ map: hojaT, roughness: 0.5, emissive: 0x2a6a08, emissiveIntensity: 0.4 })); HOJA.castShadow = true; scene.add(HOJA);
+// estira la hoja entre dos puntos (alto = ancho de la hoja)
+function hoja(a, b, alto = 0.05) { const d = b.clone().sub(a); HOJA.visible = d.length() > 0.02; HOJA.position.copy(a).add(b).multiplyScalar(0.5); HOJA.scale.set(d.length(), alto, 1); HOJA.rotation.set(0, Math.atan2(-d.z, d.x), Math.atan2(d.y, Math.hypot(d.x, d.z))); }
+// ---- la medida que se ve: rayitas verdes en el aire, de palma a palma; cuando se pierde, se caen ----
+const NR = 9, RAYAS = [0, 1, 2].map(() => { const g = new THREE.Group(); for (let i = 0; i < NR; i++) { const m = new THREE.Mesh(rbox(1, 0.022, 0.012, 0.006, 2), new THREE.MeshBasicMaterial({ color: C.g, toneMapped: false })); g.add(m); } g.visible = false; scene.add(g); return g; });
+function rayas(j, a, b, cae = 0) { const g = RAYAS[j], L = a.distanceTo(b), d = L / (NR + (NR - 1) * 0.75), y = Math.atan2(-(b.z - a.z), b.x - a.x), z = Math.atan2(b.y - a.y, Math.hypot(b.x - a.x, b.z - a.z)); g.visible = cae < 1; g.children.forEach((m, i) => { const u = (0.5 * d + i * 1.75 * d) / L, k = ((i * 37) % 11) / 11, q = cae <= 0 ? 0 : cl(cae * 1.5 - k * 0.4); m.position.lerpVectors(a, b, u); m.position.y -= 1.6 * q * q; m.position.x += (k - 0.5) * 0.3 * q; m.scale.set(d * (1 - 0.3 * q), 1, 1); m.rotation.set(0, y, z + (k - 0.4) * 7 * q); }); }
+// tablas paradas contra una pared: n tablas desde x0 hacia dir
+function tablasParadas(g, x0, x1, z, sem, { alto = 2.1, ry = 0 } = {}) { semilla = sem; const p = new THREE.Group(); for (let x = x0; x < x1;) { const w = 0.1 + az() * 0.09, h = alto - az() * 0.55, k = Math.floor(az() * 3); const b = mesh(rbox(w, h, 0.03, 0.004, 1), PINOV[k], x + w / 2, h / 2, az() * 0.05); b.rotation.x = -0.05 - az() * 0.02; p.add(b); x += w + 0.012; } p.position.z = z; p.rotation.y = ry; g.add(p); return p; }
+// ---- LA ENTRADA ----
+const ZD = -0.95, ENT = new THREE.Group(); scene.add(ENT);
+const VANO = 0.47;   // medio vano: Walter pasa justo
 {
-  const p = mesh(new THREE.PlaneGeometry(9, 5), M.tiza, XL, 2.5, ZP - 0.004); LIV.add(p);
-  LIV.add(caja(9, 0.14, 0.03, M.blanco, XL, 0.07, ZP + 0.012, 0.006));
-  const f = mesh(new THREE.PlaneGeometry(9, 6), M.madera, XL, 0, 2.2); f.rotation.x = -Math.PI / 2; LIV.add(f);
+  const g = ENT, W = 2.3, H = 2.12;
+  for (const s of [-1, 1]) g.add(cajaS(W, 4.4, 0.12, M.frente, s * (VANO + W / 2), 2.2, ZD - 0.06)); g.add(cajaS(2 * VANO, 4.4 - H, 0.12, M.frente, 0, H + (4.4 - H) / 2, ZD - 0.06));
+  for (const s of [-1, 1]) g.add(caja(0.07, H + 0.07, 0.17, M.edge, s * (VANO + 0.02), H / 2, ZD - 0.03, 0.01)); g.add(caja(2 * VANO + 0.11, 0.08, 0.17, M.edge, 0, H + 0.03, ZD - 0.03, 0.01));
+  g.add(cajaS(5, 0.05, 0.03, M.g, 0, 2.44, ZD + 0.012));
+  // el altillo: tablas largas acostadas arriba de la puerta
+  g.add(caja(4.6, 0.05, 0.42, M.edge, 0, 2.66, ZD + 0.2, 0.01)); semilla = 57; for (let y = 2.69; y < 3.75;) { const h = 0.05 + az() * 0.05, L = 3.6 + az() * 1.1; g.add(mesh(rbox(L, h, 0.26 + az() * 0.08, 0.006, 1), PINO[Math.floor(az() * 3)], (az() - 0.5) * 0.7, y + h / 2, ZD + 0.2)); y += h + 0.006; }
+  // la hoja de la puerta: abierta hacia adentro, contra la pared
+  const p = new THREE.Group(); p.position.set(VANO + 0.05, 0, ZD + 0.05); p.rotation.y = 0.16; g.add(p); const w = 0.86; const vid = new THREE.MeshStandardMaterial({ color: 0x6f8fa6, roughness: 0.25 });
+  p.add(cajaS(w - 0.1, H - 0.2, 0.012, vid, w / 2, H / 2, 0)); for (const [a, b, x, y] of [[0.07, H - 0.04, 0.035, H / 2], [0.07, H - 0.04, w - 0.035, H / 2], [w, 0.1, w / 2, 0.07], [w, 0.07, w / 2, H - 0.05]]) p.add(caja(a, b, 0.045, M.edge, x, y, 0, 0.008)); p.add(caja(0.03, 0.3, 0.05, M.g, w - 0.035, 1.05, 0.045, 0.012));
+  // la vereda y la fachada de enfrente (planos claros)
+  g.add(new THREE.Mesh(new THREE.PlaneGeometry(14, 6), M.calle)).children.at(-1).position.set(0, 2.4, -5.2);
+  const pl = (w_, h_, m, x, y, z) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w_, h_), m); q.position.set(x, y, z); g.add(q); return q; };
+  pl(14, 1.9, M.fachada, 0, 0.55, -5.1); const ve = pl(14, 4.2, M.vereda, 0, -0.02, -3.1); ve.rotation.x = -Math.PI / 2;
+  for (const s of [-1, 1]) { const c = mesh(new THREE.PlaneGeometry(9, 4.4), M.fondo, s * 2.05, 2.2, 2.6); c.rotation.y = -s * Math.PI / 2; g.add(c); }
+  const piso = mesh(new THREE.PlaneGeometry(5, 9), M.piso, 0, 0, 3.55); piso.rotation.x = -Math.PI / 2; g.add(piso);
+  g.add(cajaS(2 * VANO + 0.2, 0.01, 0.5, M.frente, 0, 0.005, ZD + 0.4));
+  tablasParadas(g, -1.95, -0.98, ZD + 0.14, 5, { alto: 2.3 }); tablasParadas(g, 1.5, 2.0, ZD + 0.14, 19, { alto: 2.3 });
+  fusionar(g);
 }
-function parcheT(color, sem, revoque = false) {
-  return lienzo(512, 512, (x, w, h) => {
-    x.clearRect(0, 0, w, h); semilla = sem;
-    if (revoque) { x.fillStyle = color; x.beginPath(); const n = 40; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = 205 / Math.max(Math.abs(c), Math.abs(s)) + az() * 16; x.lineTo(256 + c * Math.min(k, 262), 256 + s * Math.min(k, 262)); } x.fill(); x.globalCompositeOperation = "source-atop"; for (let i = 0; i < 260; i++) { x.fillStyle = az() > 0.5 ? "rgba(255,255,255,0.09)" : "rgba(20,25,35,0.09)"; x.beginPath(); x.ellipse(az() * 512, az() * 512, 8 + az() * 30, 4 + az() * 10, az() * 3, 0, 7); x.fill(); } x.globalCompositeOperation = "source-over"; return; }
-    // cuatro pasadas verticales de rodillo, con las puntas desparejas
-    x.fillStyle = color; for (let i = 0; i < 4; i++) { const X = 18 + i * 119, a = 14 + az() * 9, b = 498 - az() * 10; x.beginPath(); x.roundRect(X, a, 124, b - a, 10); x.fill(); for (let k = 0; k < 7; k++) { const l = az() * 12; x.fillRect(X + 4 + k * 17, a - l, 9, l + 4); x.fillRect(X + 4 + k * 17, b - 4, 9, 4 + az() * 12); } }
-    x.globalCompositeOperation = "source-atop"; for (let i = 0; i < 4; i++) { x.fillStyle = "rgba(255,255,255,0.05)"; x.fillRect(18 + i * 119 + 96, 0, 22, 512); x.fillStyle = "rgba(0,0,0,0.035)"; x.fillRect(18 + i * 119, 0, 12, 512); } x.globalCompositeOperation = "source-over";
-  });
+// ---- EL MOSTRADOR ----
+const XG = 20, MOS = { h: 0.98, z: 0, P: 0.6 }, MOST = new THREE.Group(); scene.add(MOST);
+{
+  const g = MOST, Z = -1.75; g.add(cajaS(8, 4.4, 0.1, M.fondo, XG, 2.2, Z - 0.05));
+  tablasParadas(g, XG - 1.9, XG - 0.5, Z + 0.1, 23, { alto: 2.75 }); tablasParadas(g, XG + 0.52, XG + 1.9, Z + 0.1, 67, { alto: 2.75 });
+  g.add(caja(1.02, 0.04, 0.24, M.madera, XG, 2.3, Z + 0.12, 0.008)); semilla = 91; for (let x = XG - 0.46; x < XG + 0.36;) { const w = 0.12 + az() * 0.1, h = 0.12 + az() * 0.13, k = Math.floor(az() * 4); g.add(caja(w, h, 0.18, [M.kraft, M.edge, M.gd, M.cr2][k], x + w / 2, 2.32 + h / 2, Z + 0.12, 0.012)); x += w + 0.03; }
+  for (const y of [0.9, 1.72]) for (const s of [-1, 1]) g.add(caja(1.45, 0.05, 0.05, M.navy, XG + s * 1.22, y, Z + 0.22, 0.01));
+  g.add(caja(3.8, 0.06, MOS.P, M.madera, XG, MOS.h - 0.03, 0, 0.015)); g.add(caja(3.7, MOS.h - 0.06, MOS.P - 0.1, M.edge, XG, (MOS.h - 0.06) / 2, 0, 0.01)); g.add(caja(3.74, 0.06, 0.02, M.g, XG, 0.86, MOS.P / 2 - 0.043, 0.008));
+  const piso = mesh(new THREE.PlaneGeometry(9, 9), M.piso, XG, 0, 2); piso.rotation.x = -Math.PI / 2; g.add(piso);
+  fusionar(g);
 }
-const planoP = (t, p, dz) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(PAR, PAR), new THREE.MeshStandardMaterial({ map: t, roughness: 1, transparent: true })); m.position.set(p.x, p.y, ZP + dz); m.receiveShadow = true; LIV.add(m); return m; };
-const BY = 1.13;   // la altura del mueblecito del tarro
-const BANCO = new THREE.Group(); LIV.add(BANCO); { BANCO.add(caja(0.42, 0.04, 0.32, M.madera, XL, BY - 0.02, -0.3, 0.01)); BANCO.add(caja(0.37, BY - 0.04, 0.27, M.edge, XL, (BY - 0.04) / 2, -0.3, 0.01)); for (let i = 0; i < 3; i++) BANCO.add(caja(0.31, 0.28, 0.012, M.navy3, XL, BY - 0.21 - i * 0.32, -0.162, 0.01)); }
-BANCO.traverse((o) => (o.castShadow = false));
-const REVOQUE = planoP(parcheT("#8d9097", 31, true), LUGAR[0], 0.001); REVOQUE.scale.setScalar(0.9);
-const PARCHES = COL_P.map((c, i) => planoP(parcheT(c, 101 + i * 37), LUGAR[i], 0.003 + i * 0.0004));
-// los dos marcos finos (solo en la foto): alrededor del 2 y del 5
-const MARCOS = new THREE.Group(); LIV.add(MARCOS);
-for (const i of [0, 1, 2, 3, 4]) { const p = LUGAR[i], s = PAR + 0.035; for (const [w, h, dx, dy] of [[s + 0.03, 0.03, 0, s / 2], [s + 0.03, 0.03, 0, -s / 2], [0.03, s, -s / 2, 0], [0.03, s, s / 2, 0]]) MARCOS.add(caja(w, h, 0.035, M.navy, p.x + dx, p.y + dy, ZP + 0.02, 0.006)); }
-// el sillón navy (inserto de P1 y la foto)
-const SOF = new THREE.Group(); LIV.add(SOF);
-{ const a = mat(0x24406f, 0.95), b = mat(0x1c3259, 0.95); SOF.add(caja(1.9, 0.62, 0.24, a, XL, 0.62, ZP + 0.18, 0.09)); SOF.add(caja(1.9, 0.24, 0.8, b, XL, 0.26, ZP + 0.46, 0.05)); for (const s of [-1, 1]) { SOF.add(caja(0.22, 0.5, 0.82, a, XL + s * 0.98, 0.42, ZP + 0.46, 0.08)); SOF.add(caja(0.86, 0.16, 0.62, a, XL + s * 0.44, 0.44, ZP + 0.56, 0.06)); } const al = caja(0.36, 0.34, 0.12, M.g, XL - 0.6, 0.72, ZP + 0.38, 0.05); al.rotation.set(-0.25, 0.1, 0.12); SOF.add(al); const a2 = caja(0.34, 0.32, 0.12, M.cr, XL + 0.62, 0.7, ZP + 0.38, 0.05); a2.rotation.set(-0.25, -0.1, -0.1); SOF.add(a2); }
-// la pared: n parches (0 = el revoque a la vista) · -1 = pareja
-const pared = (n, marcos = false) => { REVOQUE.visible = n === 0; PARCHES.forEach((p, i) => { p.visible = i < n; p.scale.setScalar(1); }); MARCOS.visible = marcos; };
+// ---- LA SIERRA: mesa navy con ranura, guarda crema, medio disco que gira. El corte va a lo largo de z en x = XS + 0.2 ----
+const XS = 30, SIE = new THREE.Group(), XC = XS + 0.17, YM = 0.92; scene.add(SIE);
+const DISCO = new THREE.Group();
+{
+  const g = SIE; g.add(cajaS(7, 4.4, 0.1, M.fondo, XS, 2.2, -1.9)); tablasParadas(g, XS - 1.8, XS + 1.8, -1.75, 77, { alto: 2.5 });
+  g.add(caja(1.7, 0.07, 1.0, M.edge, XS, YM - 0.035, 0, 0.015)); g.add(caja(1.5, YM - 0.07, 0.8, M.frente, XS, (YM - 0.07) / 2, 0, 0.02)); g.add(caja(1.7, 0.03, 0.02, M.g, XS, YM - 0.035, 0.505, 0.006));
+  g.add(cajaS(0.022, 0.004, 0.62, M.navy, XC, YM + 0.0015, 0)); g.add(caja(1.6, 0.07, 0.04, M.metal, XS, YM + 0.035, -0.36, 0.008));
+  const piso = mesh(new THREE.PlaneGeometry(9, 6), M.piso, XS, 0, 1); piso.rotation.x = -Math.PI / 2; g.add(piso); fusionar(g);
+  // el disco con dientes y la guarda
+  const s = new THREE.Shape(), n = 36, R = 0.2; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, b = ((i + 0.75) / n) * Math.PI * 2; s[i ? "lineTo" : "moveTo"](Math.cos(a) * R, Math.sin(a) * R); s.lineTo(Math.cos(b) * (R + 0.014), Math.sin(b) * (R + 0.014)); } s.closePath();
+  const d = mesh(new THREE.ExtrudeGeometry(s, { depth: 0.006, bevelEnabled: false }), M.acero2); d.position.z = -0.003; DISCO.add(d); DISCO.add(cil(0.05, 0.05, 0.02, M.navy)).children.at(-1).rotation.x = Math.PI / 2; for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, h = mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 14), M.navy2, Math.cos(a) * 0.12, Math.sin(a) * 0.12, 0); h.rotation.x = Math.PI / 2; DISCO.add(h); }
+  const ej = new THREE.Group(); ej.position.set(XC, YM - 0.02, -0.03); ej.rotation.y = Math.PI / 2; ej.add(DISCO); g.add(ej);
+  const gu = mesh(new THREE.TorusGeometry(0.235, 0.026, 12, 40, Math.PI * 0.62), M.cr, XC, YM - 0.02, -0.03); gu.rotation.y = Math.PI / 2; gu.rotation.order = "YXZ"; gu.rotation.z = Math.PI * 0.38; g.add(gu);
+}
+// la tabla que se corta y el pedacito (dos piezas a los lados del disco)
+const CORTA = { a: mesh(new THREE.BoxGeometry(0.7, 0.03, 0.25), PINO[0]), b: mesh(new THREE.BoxGeometry(0.07, 0.034, 0.25), PINO[1]) }; for (const k in CORTA) { CORTA[k].visible = false; scene.add(CORTA[k]); }
+const ASERRIN = new THREE.InstancedMesh(new THREE.BoxGeometry(0.008, 0.008, 0.008), PINO[0], 40); ASERRIN.frustumCulled = false; ASERRIN.visible = false; scene.add(ASERRIN);
+// ---- LA COCINA DE WALTER: el hueco de 82 entre la pared y la heladera ----
+const XL = 40, GAP = 0.41, LIV = new THREE.Group(), LIVF = new THREE.Group(), LIVO = new THREE.Group(); scene.add(LIV); LIV.add(LIVF);
+M.tiza = new THREE.MeshStandardMaterial({ color: 0xe9e3d2, roughness: 1 }); M.crema2 = mat(0xdcd4bf, 0.95); M.helad = mat(0xf4f3ee, 0.4); M.azul = mat(0x3d5c86, 0.85);
+{
+  const g = LIV; g.add(caja(1.6, 3.2, 0.7, M.azul, XL - GAP - 0.8, 1.6, -0.35, 0.008)); g.add(caja(1.62, 0.12, 0.72, M.navy3, XL - GAP - 0.8, 0.06, -0.345, 0.006));   // la pared de costado
+  g.add(caja(0.78, 1.82, 0.7, M.helad, XL + GAP + 0.39, 0.93, -0.35, 0.045)); g.add(caja(0.74, 0.012, 0.01, M.cr3, XL + GAP + 0.39, 1.28, 0.003, 0.002)); g.add(caja(0.035, 0.3, 0.05, M.navy, XL + GAP + 0.09, 1.5, 0.03, 0.015)); g.add(caja(0.035, 0.42, 0.05, M.navy, XL + GAP + 0.09, 0.98, 0.03, 0.015));   // la heladera y sus manijas
+  g.add(caja(0.09, 0.09, 0.012, M.g, XL + GAP + 0.42, 1.52, 0.006, 0.01)); g.add(caja(0.13, 0.17, 0.006, M.kraft, XL + GAP + 0.57, 1.5, 0.004, 0.004)); g.add(caja(0.05, 0.05, 0.012, M.navy3, XL + GAP + 0.57, 1.57, 0.01, 0.01));
+  const piso = mesh(new THREE.PlaneGeometry(9, 9), M.madera, XL, 0, 1); piso.rotation.x = -Math.PI / 2; g.add(piso);
+  const fondo = mesh(new THREE.PlaneGeometry(9, 4.4), M.tiza, XL, 2.2, -0.72); LIVF.add(fondo);
+  // la otra pared de la cocina (de frente a la cámara que mira desde adentro del hueco): la ventana de noche y los azulejos
+  const o = LIVO; o.position.set(XL, 0, 2.6); o.rotation.y = Math.PI; g.add(o); o.add(mesh(new THREE.PlaneGeometry(9, 4.4), M.crema2, 0, 2.2, 0)); o.add(caja(3.2, 0.9, 0.5, M.azul, 0.2, 0.45, 0.25, 0.02)); o.add(caja(3.3, 0.05, 0.54, M.madera, 0.2, 0.92, 0.26, 0.01));
+  o.add(cajaS(1.0, 0.86, 0.02, new THREE.MeshBasicMaterial({ color: 0x14213b }), -0.72, 1.86, 0.02)); for (const [w, h, x, y] of [[1.1, 0.07, -0.72, 2.31], [1.1, 0.07, -0.72, 1.41], [0.07, 0.96, -1.24, 1.86], [0.07, 0.96, -0.2, 1.86], [0.04, 0.9, -0.72, 1.86]]) o.add(caja(w, h, 0.06, M.blanco, x, y, 0.04, 0.008)); const lu = new THREE.Mesh(new THREE.CircleGeometry(0.07, 24), new THREE.MeshBasicMaterial({ color: 0xf3eeda })); lu.position.set(-0.5, 2.08, 0.034); o.add(lu);
+}

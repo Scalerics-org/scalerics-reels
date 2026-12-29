@@ -24,7 +24,9 @@ const susana = mkP({ nombre: "Susana", piel: PIEL.clara, pelo: 0xd2cfc8, peinado
 }
 // Graciela: ELENCO.clienta, la de siempre
 const graciela = mkP({ ...ELENCO.clienta, sinPatillas: true });
-const TODOS = [gustavo, susana, graciela];
+// Walter (el de taller-mas-o-menos), con el arreglo del cuello y el ruedo de la campera
+const walter = mkP({ ...ELENCO.walter, ojeras: null, mejillasBajas: true, nucaSuave: true, corbataAlta: true });
+const TODOS = [walter, gustavo, susana, graciela];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 for (const s of [-1, 1]) { const pts = [[0.482, 0.166], [0.42, 0.232], [0.3, 0.262], [0.2, 0.275], [0.1, 0.272], [0.02, 0.249], [-0.045, 0.236]].map(([y, r]) => V3(s * Math.sin(0.345) * r, y, Math.cos(0.345) * r * 0.865)); gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.017, 10), M.navy2)); }   // la solapa del chaleco: borde limpio
 // el chaleco de Gustavo y el saco de Susana: el borde de arriba un poco más ancho que el torso (los dos se cruzaban en dientes)
@@ -41,101 +43,107 @@ susana.cuerpo.traverse((o) => { if (o.isMesh && o.geometry.type === "CylinderGeo
 susana.cuerpo.traverse((o) => { if (o.isMesh && o.geometry.type === "TubeGeometry" && Math.abs(o.geometry.parameters.radius - 0.03) < 1e-4) o.visible = false; });   // las solapas viejas
 for (const s of [-1, 1]) { const pts = [[0.505, 0.143], [0.47, 0.172], [0.43, 0.216], [0.36, 0.243], [0.28, 0.262], [0.18, 0.278], [0.08, 0.274], [-0.03, 0.232]].map(([y, r]) => V3(s * Math.sin(0.41) * r, y, Math.cos(0.41) * r * 0.9)); susana.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.031, 14), mat(0x2c4e21, 0.7))); susana.cuerpo.add(mesh(new THREE.SphereGeometry(0.031, 16, 12), mat(0x2c4e21, 0.7), pts[0].x, pts[0].y, pts[0].z)); }   // (r2) la solapa sube hasta el cuello: tapa la unión
 gustavo.cabeza.traverse((o) => { if (o.isMesh && Math.abs((o.geometry.parameters?.width ?? 0) - 0.14) < 1e-4) o.position.z += 0.012; });   // (r2) la piel atravesaba la ceja enojada
-// la mano de Graciela que sostiene el celular, en el espacio del celular: la palma atrás, los dedos por un borde, el pulgar por el otro
-function crearManoCel(piel, manga) {
-  const g = new THREE.Group(), m = mat(piel, 0.55), pa = mesh(new THREE.SphereGeometry(1, 24, 18), m, 0.004, -0.062, -0.03); pa.scale.set(0.05, 0.05, 0.024); g.add(pa);
-  const dedo = (P, r) => { const c = new THREE.CatmullRomCurve3(P); g.add(mesh(new THREE.TubeGeometry(c, 22, r, 12), m)); for (const p of [P[0], P[P.length - 1]]) g.add(mesh(new THREE.SphereGeometry(r, 14, 12), m, p.x, p.y, p.z)); };
-  for (let i = 0; i < 4; i++) { const y = -0.034 - i * 0.0195; dedo([V3(0.026, y - 0.006, -0.05), V3(-0.012, y - 0.002, -0.056), V3(-0.046, y + 0.002, -0.038), V3(-0.0565, y + 0.004, -0.008), V3(-0.0545, y + 0.004, 0.008), V3(-0.045, y + 0.005, 0.0135)], 0.0092); }
-  dedo([V3(0.02, -0.085, -0.02), V3(0.054, -0.068, -0.01), V3(0.059, -0.042, 0.004), V3(0.05, -0.016, 0.0135)], 0.0112);
-  const mu = mesh(new THREE.SphereGeometry(0.036, 20, 14), m, 0.006, -0.112, -0.03); g.add(mu); g.userData.manga = new THREE.Group(); const mg = cil(0.04, 0.05, 0.5, mat(manga, 0.7), 24); mg.position.set(0.03, -0.38, -0.035); mg.rotation.z = 0.09; g.userData.manga.add(mg); g.add(g.userData.manga); { const pu = cil(0.043, 0.047, 0.12, mat(manga, 0.7), 32); pu.position.set(0.012, -0.172, -0.031); pu.rotation.z = 0.12; g.add(pu); const bo = mesh(new THREE.TorusGeometry(0.041, 0.006, 10, 36), mat(manga, 0.7), 0.008, -0.113, -0.031); bo.rotation.set(Math.PI / 2, 0.12, 0); g.add(bo); }
-  g.visible = false; scene.add(g); return sombras(g);
+{
+  const c = walter.campera; c.children[1].scale.multiply(V3(1.1, 0.8, 1.16)); c.children[1].position.y = 0.492; c.children[2].scale.multiplyScalar(1.045); c.children[2].position.y = -0.03;
+  walter.cuerpo.children.forEach((o) => { if (o.isMesh && o.geometry.type === "TorusGeometry" && Math.abs(o.position.y - 0.5) < 0.01) { o.scale.multiplyScalar(0.86); o.position.y = 0.515; } });
 }
-const manoCel = crearManoCel(PIEL.clara, MARCA.g);
-const MG = { asaS: crearMano(PIEL.clara, "agarre", 0.0135), asaG: crearMano(PIEL.media, "agarre", 0.0135), rod: crearMano(PIEL.media, "agarre", 0.02), ind: crearMano(PIEL.media, "indice"), indS: crearMano(PIEL.clara, "indice"), tapa: crearMano(PIEL.media, "agarre", 0.03) };
+// ---- LAS MANOS. PAL: palmas abiertas (el gesto de la medida) · MG: las que hacen algo ----
+const PAL = {}; for (const [k, per] of [["w", walter], ["s", susana], ["c", graciela], ["g", gustavo]]) for (const i of [0, 1]) { const h = crearManoAbierta(per.cfg.piel); h.visible = false; scene.add(h); PAL[k + i] = h; }
+const MG = { pin: crearMano(PIEL.clara, "pinza"), tab: crearMano(PIEL.clara, "agarre", 0.02), ind: crearMano(PIEL.media, "indice"), cin: crearMano(PIEL.media, "agarre", 0.03), cinW: crearMano(PIEL.clara, "agarre", 0.03), tabG: crearMano(PIEL.media, "agarre", 0.02), empI: crearManoAbierta(PIEL.media), empD: crearManoAbierta(PIEL.media) };
+scene.add(MG.empI, MG.empD);
 // ================= DÓNDE ESTÁ CADA UNO =================
-const SUS_1 = { x: -0.39, z: 0.66 }, GUS_1 = { x: 0.37, z: -0.74 }, GUS_C = { x: 0.17, z: -0.78 };
-const TAB_POS = V3(0.86, MOS.h, -0.02);
-const LS = { x: XL - 0.61, z: 0.05 }, LG = { x: XL + 0.57, z: 0.05 };        // en el living: Susana a la izquierda, Gustavo a la derecha
+const W0 = { x: 0, z: 0 };                                            // Walter en el encuadre madre
+const W2 = { x: -0.17, z: 0 }, S2 = { x: 0.72, z: -0.3 };            // con Susana (P2, Q3s)
+const WD = { x: -0.3, z: 0 }, GD = { x: 0.76, z: 0.05 };              // Gustavo se acerca con la cinta (P1d)
+const W3_ = { x: -0.05, z: 0 }, W3D = { x: -0.42, z: 0 }, G3D = { x: 0.5, z: -0.05 };
+const WF = { x: 0, z: 0.6 }, SF = { x: -0.74, z: -0.45 }, GF = { x: 0.7, z: -0.45 };   // los tres quietos (P4f)
+const GM = { x: XG, z: -0.74 };                                       // Gustavo atrás del mostrador
+const TAB_POS = V3(XG + 0.23, MOS.h, -0.17);
+const WQ1 = { x: XL, z: 0.22 }, WQB = { x: XL - 0.68, z: 0.36 };
+const WA = { x: 0.12, z: 0 }, GA = { x: -0.86, z: 0.12 };            // el final: la cinta de mano a mano
 // ================= GLOBOS Y RÓTULOS =================
 const GL = {};
-GL.s1 = crearGlobo(["Gustavo, dame", "más del [blanco.]"], 78);
-GL.s1c = crearGlobo(["Dame más", "del [blanco.]"], 86);
-GL.g2 = crearGlobo(["¿Qué [blanco?]"], 96);
-GL.s3 = crearGlobo(["El del", "[living.]"], 96);
-GL.g4 = crearGlobo(["¿Tiza, leche", "o [novia?]"], 86);
-GL.s5 = crearGlobo(["Blanco", "[pared.]"], 100);
-GL.s6 = crearGlobo(["Rosado."], 100);
-GL.g7 = crearGlobo(["[Blanco.]"], 100);
-GL.s8 = crearGlobo(["Celeste."], 100);
-GL.s10 = crearGlobo(["¿Y ese?"], 100);
-GL.g11 = crearGlobo(["[Pistacho.]"], 102);
-GL.c9 = crearGlobo(["Quiero la pared", "de [Susana.]"], 86);
-GL.c12 = crearGlobo(["¿Qué [blancos] son?"], 84);
-GL.g13 = crearGlobo(["Blanco", "[pared.]"], 100);
-GL.g15 = crearGlobo(["¿Para dónde es?"], 84);
-GL.s16 = crearGlobo(["Para el [living.]"], 84);
-GL.g17 = crearGlobo(["[Blanco tiza.]"], 92);
-GL.s18 = crearGlobo(["¿Dónde era?"], 96);
-GL.g19 = crearGlobo(["[Ahí.]"], 112);
-GL.s20 = crearGlobo(["¿Dónde?"], 100);
-GL.c21 = crearGlobo(["¿Qué [blanco] es?"], 88);
-GL.g22 = crearGlobo(["El del [living.]"], 92);
-GL.c23 = crearGlobo(["¿Sirve para el", "[dormitorio?]"], 82);
-GL.g24 = crearGlobo(["Le cambio", "[el nombre.]"], 92);
+GL.w1 = crearGlobo(["No me hables,", "que la [pierdo.]"], 78);
+GL.g2 = crearGlobo(["¿Qué cosa?"], 96);
+GL.w3 = crearGlobo(["La [medida.]"], 96);
+GL.s4 = crearGlobo(["¡[Walter!]", "¿Cómo andás?"], 80);
+GL.w5 = crearGlobo(["[¡Susana!]"], 104);
+GL.w6 = crearGlobo(["Era [esto.]"], 96);
+GL.s7 = crearGlobo(["Para mí", "era [menos.]"], 92);
+GL.w8 = crearGlobo(["[Sobra] esto."], 96);
+GL.w9 = crearGlobo(["[Falta] esto."], 96);
+GL.g10 = crearGlobo(["Alargar,", "[no alargo.]"], 88);
+GL.g11 = crearGlobo(["Levante la mano", "[el que sigue.]"], 84);
+GL.w13 = crearGlobo(["[Ochenta y dos.]"], 88);
+GL.g14 = crearGlobo(["Esta [no]", "se mueve."], 92);
+GL.w15 = crearGlobo(["[Hablame,] nomás."], 80);
+GL.g16 = crearGlobo(["¿Qué [medida] es?"], 82);
+GL.w17 = crearGlobo(["Es un [abrazo.]"], 88);
+GL.g18 = crearGlobo(["¿De [cuánto?]"], 108);
 const ROJO = "#ee9a90", VER_ = "#5ce611";
 const ROT_ = {
-  r14: crearRotulo([["14 blancos", null, 104]], 70),
-  ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => ["l" + n, crearRotulo([["Litro " + n, null, 104]], 70)])),
-  p2a: crearRotulo([["5 litros que no eran:", null, 64], ["$ 3.250", ROJO, 128]], 56),
-  p2b: crearRotulo([["3 Susanas por mes:", null, 64], ["$ 117.000 al año", ROJO, 100]], 56),
-  p3: crearRotulo([["Colores anotados:", null, 80], ["0", ROJO, 170]], 58),
-  q2: crearRotulo([["Buscás por cliente", null, 66], ["y ambiente", VER_, 72]], 62),
-  q3a: crearRotulo([["La misma fórmula", null, 70], ["y el paño entero", VER_, 70]], 60),
-  q3b: crearRotulo([["La misma fórmula", null, 66], ["y el paño entero", VER_, 66], ["Litros que no eran: 5 → 0", null, 62]], 60),
+  r84: crearRotulo([["84 cm", VER_, 216]], 90),
+  plata: crearRotulo([["Tabla que no sirvió: $ 780", null, 56], ["5 por semana:", null, 56], ["$ 15.600 al mes", ROJO, 104]], 56),
+  hueco: crearRotulo([["82 cm", VER_, 150], ["A la primera", null, 92]], 70),
 };
+const GUIA = crearGuia();
 // ================= CÁMARA =================
 let planoActual = "P1";
-const CAM_0 = [0.6, 1.62, 4.02, -0.19, 1.52, -0.1, 41];         // el encuadre madre (P1, P3, Q1, Q2, Q4)
-const CAM_T = [-0.3, 1.75, 2.75, -0.32, 1.62, -1.6, 48];        // Gustavo y el casillero
-const CAM_S = [0.85, 1.5, -0.55, -0.42, 1.4, 0.7, 45];           // Susana, desde el lado de Gustavo
-const CAM_SC = [0.76, 1.47, -0.58, -0.43, 1.42, 0.68, 41];        // Susana cerca
-const CAM_V = [XL + 0.03, 1.6, 2.7, XL, 1.62, ZP, 40];           // el living con el revoque
-const CAM_F = [0.39, 1.68, 1.5, 0.37, 1.4, -0.74, 47];           // el abanico
-const CAM_L = [XL, 2.35, 3.6, XL, 1.8, ZP, 41];                // LA PARED (P2 y Q3l): no se mueve
-const CAM_G = [0.3, 1.5, 1.25, 0.38, 1.44, -0.74, 45];           // Gustavo solo
-const CAM_E = [-0.12, 1.24, 1.35, -0.12, 1.14, 0, 34];           // el tarro y la etiqueta
-const CAM_D = [0.7, 1.56, 3.75, -0.07, 1.42, -0.1, 41];          // plano a dos
-const CAM_QG = [0.56, 1.5, 1.8, 0.5, 1.38, -0.6, 46];
-const CAM_C = [0, 1.5, 1.45, 0, 1.075, -0.78, 53];
+const CAM_M = [0, 1.66, 3.6, 0, 1.69, 0, 41];                    // el encuadre madre: cuadro 0, Q3 y Q4
+const CAM_2 = [0.14, 1.72, 4.8, 0.14, 1.62, 0, 41];                // más abierto: Susana atrás (P2, Q3s)
+const CAM_S = [0.55, 1.52, 1.75, 0.76, 1.47, -0.3, 45];          // Susana sola
+const CAM_W = [0.12, 1.6, 1.95, 0, 1.52, 0, 45];                 // Walter cerca
+const CAM_D = [0.16, 1.68, 4.85, 0.16, 1.58, 0, 42];             // a dos (P1d)
+const CAM_84 = [-0.17, 1.38, 2.95, -0.17, 1.2, 0.2, 41];         // la cinta entre las palmas
+const CAM_SI = [XS + 0.86, 1.62, 1.2, XS + 0.17, 0.98, 0.04, 40];  // la sierra
+const CAM_3 = [0.05, 1.62, 3.0, 0.02, 1.5, 0, 41];               // "Sobra / Falta esto."
+const CAM_3D = [0.02, 1.62, 4.3, 0.02, 1.52, 0, 41];
+const CAM_G = [XG + 0.02, 1.56, 1.8, XG, 1.5, -0.74, 45];       // Gustavo solo
+const CAM_F = [0, 2.75, 5.1, 0, 1.36, 0, 41];                    // los tres quietos
+const CAM_H = [XL, 1.55, -3.35, XL, 1.56, 0.4, 41];              // desde adentro del hueco
+const CAM_HB = [XL - 0.1, 1.55, 4.7, XL - 0.1, 1.5, 0, 41];      // el hueco de frente
+const CAM_HI = [XL + 0.12, 2.3, 2.45, XL + 0.09, 1.22, -0.1, 41];              // el estante en el hueco
+const CAM_T = [XG + 0.06, 1.68, 1.95, XG + 0.03, 1.55, -0.4, 45]; // Gustavo y la tablet
+const CAM_E = [XG, 1.52, 2.75, XG, 1.5, 0, 41];                  // los tres estantes
+const CAM_A = [-0.2, 1.7, 4.75, -0.2, 1.62, 0, 41];              // el final
+const CAM_C = [XG, 1.5, 1.45, XG, 1.075, -0.78, 53];
 const PLANOS = [
-  ["P1", 0, [[0, ...CAM_0], [T.p1t, ...push(CAM_0, 0.04)]]],
-  ["P1t", T.p1t, [[T.p1t, ...CAM_T], [T.p1s, ...push(CAM_T, 0.08)]]],
-  ["P1s", T.p1s, [[T.p1s, ...CAM_S], [T.p1v, ...push(CAM_S, 0.06)]]],
-  ["P1v", T.p1v, [[T.p1v, ...CAM_V], [T.p1f, ...push(CAM_V, 0.1)]]],
-  ["P1f", T.p1f, [[T.p1f, ...CAM_F], [T.p1c, ...push(CAM_F, 0.02)]]],
-  ["P1c", T.p1c, [[T.p1c, ...CAM_SC], [T.p2, ...push(CAM_SC, 0.03)]]],
-  ["P2", T.p2, [[T.p2, ...CAM_L], [T.p2b, ...CAM_L]]],
-  ["P2b", T.p2b, [[T.p2b, ...CAM_L], [T.p3, ...CAM_L]]],
-  ["P3", T.p3, [[T.p3, ...CAM_0], [T.p3f, ...push(CAM_0, 0.05)]]],
-  ["P3f", T.p3f, "foto"],
-  ["P3g", T.p3g, [[T.p3g, ...CAM_G], [T.p3c, ...push(CAM_G, 0.04)]]],
-  ["P3c", T.p3c, [[T.p3c, ...push(CAM_G, 0.06)], [P1, ...push(CAM_G, 0.24)], [P1 + 1, ...push(CAM_G, 0.24)]]],
+  ["P1", T.p1, [[0, ...CAM_M], [T.p1g, ...CAM_M]]],
+  ["P1g", T.p1g, [[T.p1g, ...CAM_G], [T.p1w, ...push(CAM_G, 0.05)]]],
+  ["P1w", T.p1w, [[T.p1w, ...CAM_W], [T.p1d, ...push(CAM_W, 0.08)]]],
+  ["P1d", T.p1d, [[T.p1d, ...CAM_D], [T.p2, ...push(CAM_D, 0.03)]]],
+  ["P2", T.p2, [[T.p2, ...CAM_2], [T.p2u, ...CAM_2]]],
+  ["P2u", T.p2u, [[T.p2u, ...CAM_2], [T.p2b, ...CAM_2]]],
+  ["P2b", T.p2b, [[T.p2b, ...CAM_2], [T.p2s, ...push(CAM_2, 0.05)]]],
+  ["P2s", T.p2s, [[T.p2s, ...CAM_S], [T.p2i, ...push(CAM_S, 0.06)]]],
+  ["P2i", T.p2i, [[T.p2i, ...CAM_84], [T.p3, ...push(CAM_84, 0.05)]]],
+  ["P3", T.p3, [[T.p3, ...CAM_SI], [T.p3w, ...push(CAM_SI, 0.05)]]],
+  ["P3w", T.p3w, [[T.p3w, ...CAM_3], [T.p3k, ...CAM_3]]],
+  ["P3k", T.p3k, [[T.p3k, ...CAM_SI], [T.p3x, ...push(CAM_SI, 0.04)]]],
+  ["P3x", T.p3x, [[T.p3x, ...CAM_3], [T.p3d, ...CAM_3]]],
+  ["P3d", T.p3d, [[T.p3d, ...CAM_3D], [T.p4, ...push(CAM_3D, 0.06)]]],
+  ["P4", T.p4, [[T.p4, ...CAM_G], [T.p4f, ...push(CAM_G, 0.04)]]],
+  ["P4f", T.p4f, [[T.p4f, ...CAM_F], [T.p4g, ...CAM_F]]],
+  ["P4g", T.p4g, [[T.p4g, ...CAM_G], [P1, ...push(CAM_G, 0.14)], [P1 + 1, ...push(CAM_G, 0.14)]]],
   // ---- parte 2 ----
-  ["Q1", T.q1, [[T.q1, ...CAM_0], [T.q1t, ...push(CAM_0, 0.05)]]],
-  ["Q1t", T.q1t, "nuevo"],
-  ["Q1e", T.q1e, [[T.q1e, ...CAM_E], [T.q2, ...push(CAM_E, 0.06)]]],
-  ["Q2", T.q2, [[T.q2, ...CAM_0], [T.q2t, ...push(CAM_0, 0.04)]]],
-  ["Q2t", T.q2t, [[T.q2t, ...CAM_T], [T.q2s, ...push(CAM_T, 0.05)]]],
-  ["Q2s", T.q2s, [[T.q2s, ...CAM_S], [T.q2b, ...push(CAM_S, 0.06)]]],
-  ["Q2b", T.q2b, "busca"],
-  ["Q2d", T.q2d, [[T.q2d, ...CAM_D], [T.q3, ...push(CAM_D, 0.05)]]],
-  ["Q3", T.q3, "repetir"],
-  ["Q3l", T.q3l, [[T.q3l, ...CAM_L], [T.q4, ...CAM_L]]],
-  ["Q4", T.q4, [[T.q4, ...CAM_0], [T.q4f, ...push(CAM_0, 0.05)]]],
-  ["Q4f", T.q4f, "foto"],
-  ["Q4g", T.q4g, [[T.q4g, ...CAM_QG], [T.q4d, ...push(CAM_QG, 0.03)]]],
-  ["Q4d", T.q4d, [[T.q4d, ...CAM_D], [T.q4i, ...push(CAM_D, 0.04)]]],
-  ["Q4i", T.q4i, "nombre"],
+  ["Q1", T.q1, [[T.q1, ...CAM_H], [T.q1b, ...push(CAM_H, 0.03)]]],
+  ["Q1b", T.q1b, [[T.q1b, ...CAM_HB], [T.q1c, ...push(CAM_HB, 0.05)]]],
+  ["Q1c", T.q1c, "medida"],
+  ["Q1d", T.q1d, "compra"],
+  ["Q2t", T.q2t, "orden"],
+  ["Q2g", T.q2g, [[T.q2g, ...CAM_T], [T.q2e, ...push(CAM_T, 0.05)]]],
+  ["Q2e", T.q2e, [[T.q2e, ...CAM_E], [T.q3, ...push(CAM_E, 0.05)]]],
+  ["Q3", T.q3, [[T.q3, ...CAM_M], [T.q3g, ...CAM_M]]],
+  ["Q3g", T.q3g, [[T.q3g, ...CAM_G], [T.q3w, ...push(CAM_G, 0.04)]]],
+  ["Q3w", T.q3w, [[T.q3w, ...CAM_M], [T.q3s, ...push(CAM_M, 0.04)]]],
+  ["Q3s", T.q3s, [[T.q3s, ...CAM_2], [T.q3e, ...CAM_2]]],
+  ["Q3e", T.q3e, [[T.q3e, ...CAM_M], [T.q3h, ...CAM_M]]],
+  ["Q3h", T.q3h, [[T.q3h, ...CAM_HI], [T.q4, ...push(CAM_HI, 0.04)]]],
+  ["Q4", T.q4, [[T.q4, ...CAM_M], [T.q4g, ...CAM_M]]],
+  ["Q4g", T.q4g, [[T.q4g, ...CAM_G], [T.q4w, ...push(CAM_G, 0.04)]]],
+  ["Q4w", T.q4w, [[T.q4w, ...CAM_W], [T.q4p, ...push(CAM_W, 0.06)]]],
+  ["Q4p", T.q4p, [[T.q4p, ...push(CAM_G, 0.04)], [T.q4a, ...push(CAM_G, 0.12)]]],
+  ["Q4a", T.q4a, [[T.q4a, ...CAM_A], [T.c, ...push(CAM_A, 0.03)]]],
   ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.04)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
