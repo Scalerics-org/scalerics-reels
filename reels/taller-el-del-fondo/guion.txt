@@ -1,0 +1,55 @@
+[guion con tiempos estimados, 29-12 · sin narrador Orus, salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas y en el pasillo lleno de autos visto desde arriba; la solución va en la interfaz recreada (el patio dibujado en la tablet, cada auto con su lugar, su llave y su hora) · ~51,1 s · parte 1 0-20,6 · cartel 20,6-23,0 · parte 2 23,0-48,1 · cierre 48,1-51,1 · parte 2 + cierre 28,1 s = 55 %]
+[parte 1 · el problema · "Mecánica Óscar", el pasillo del costado]
+[0-4,0 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y después el chip "Martes, 11:00." · la boca del pasillo: Walter a la izquierda, Óscar a la derecha, entre los dos la trompa del primer auto y, atrás, techos y más techos · Walter ya está hablando]
+WALTER: ¿Ya está el mío?
+ÓSCAR: Pronto. Es el del fondo.
+[en "del fondo" la cámara sube como una grúa y descubre el pasillo entero: cinco autos en fila, pegados · allá arriba, contra la pared verde, el blanco · etiqueta con guía: "El de Walter"]
+[4,0-6,8 · P2 · Maxi con una lata de galletitas llena de llaves, todas sueltas, ninguna con nombre · levanta una, la mira de los dos lados]
+MAXI: Jefe, ¿cuál es la del gris?
+[Óscar ni mira]
+ÓSCAR: La que abra.
+[6,8-10,5 · P3 · desde arriba: el gris sale y dobla a la calle; atrás, el beige (1,8 s) · corte al ras de la calle: Walter empuja un utilitario celeste con un papel en la luneta, "NO ARRANCA" · empuja, con la campera puesta]
+WALTER: Van tres. Ninguno es mío.
+[10,5-13,5 · P4 · remate · en el pasillo, Walter apoya las dos manos en el capó del cuarto, un sedán azul; atrás ya asoma el suyo]
+WALTER: ¿Y este de quién es?
+[pausa de 1,0 s, la música se corta seca · Óscar mira el auto, mira a Walter, saca una llave del bolsillo]
+ÓSCAR: Mío.
+[13,5-16,0 · P4b · desde arriba, acelerado: sale el blanco y los otros cuatro vuelven a entrar, uno atrás del otro · rótulo rojo apagado: "45 minutos sin facturar: $ 1.200" / "Una vez por día: $ 24.000 al mes"]
+[16,0-20,6 · P5 · remate del remate · chip "11:45." · el MISMO encuadre del cuadro 0: Graciela parada donde estaba Walter, Óscar donde estaba, el pasillo otra vez lleno]
+GRACIELA: Óscar, ¿ya está el mío?
+[pausa de 0,9 s, sin música · Óscar abre la boca, la cierra, gira la cabeza hacia el pasillo · Maxi, atrás, abraza la lata]
+ÓSCAR: Pronto. Es el del fondo.
+[la misma grúa: arriba de todo, contra la pared verde, el beige · etiqueta "El de Graciela" · stinger]
+NARRADOR: Un lugar para cada auto más tarde.
+[cartel · 20,6-23,0 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un lugar" / "para cada auto" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución]
+[23,0-28,1 · Q1 · chip "Otro martes, 8:30." · el MISMO encuadre del cuadro 0, con el pasillo vacío: un solo auto, en la boca, el sedán azul · Walter llega con su llave en la mano y se lo queda mirando · el mismo audio de P4]
+WALTER: ¿Y este de quién es?
+[la pausa es la tablet a pantalla llena (1,3 s): "Lugar 1 · auto de Óscar" · "Sale 20:00" · enorme, en rojo apagado: "Va a tapar a 4"]
+[Óscar, con la tablet en la mano, la llave ya afuera del bolsillo]
+ÓSCAR: Ya lo corro.
+[desde arriba: el azul va solo hasta la pared verde]
+[28,1-34,1 · Q2 · Walter estira la llave]
+WALTER: ¿Dónde lo dejo?
+ÓSCAR: Donde dice.
+[la tablet a pantalla llena (2,6 s): "Patio de hoy", el pasillo dibujado desde arriba, los autos entran deslizándose del fondo a la salida: "5 · ÓSCAR · 20:00", "4 · DANIEL · 18:30", "3 · SERGIO · 17:00", "2 · GRACIELA · 12:30", "1 · WALTER · 11:00" · abajo, "↓ Salida" · se enciende el 1, grande: "WALTER · 11:00" / "Lugar 1 · Llave 1"]
+[inserto (0,8 s): cinco ganchos numerados; la llave de Walter cae en el 1]
+[desde arriba (0,8 s): los cinco autos en su lugar, cada uno con su hora al costado]
+[34,1-38,9 · Q3 · chip "11:00." · el MISMO encuadre del cuadro 0 · el mismo audio de P1]
+WALTER: ¿Ya está el mío?
+[la primera palabra del audio de P1]
+ÓSCAR: Pronto.
+[Walter suspira, se acomoda la campera, planta las dos manos en el capó del primer auto, listo para empujar]
+WALTER: ¿Cuál muevo?
+[pausa de 0,6 s · Óscar le muestra la llave 1, colgando de un dedo]
+ÓSCAR: El tuyo.
+[Walter mira el capó: blanco · levanta las manos]
+[38,9-41,5 · Q4 · desde arriba: el blanco sale derecho; a las 12:30, el beige; a las 17:00, el gris · nadie se mueve por otro · rótulo verde: "Autos movidos de más: 0" / "Sacar uno: 1 minuto"]
+[41,5-48,1 · Q5 · remate final · chip "20:00." · el MISMO encuadre del cuadro 0, con la luz del atardecer: ahora el que pregunta es Óscar, parado donde estaba Walter; Maxi en el lugar de Óscar, con la mochila puesta]
+ÓSCAR: ¿Ya está el mío?
+MAXI: Pronto. Es el del fondo.
+[pausa de 0,9 s, sin música · los dos miran el pasillo vacío]
+MAXI: Siempre te vas último, jefe.
+[la grúa por última vez: el pasillo entero vacío, los números pintados, y allá arriba, solo, el azul · Óscar va caminando hacia él, chiquito · se le prenden los faros]
+[cierre · 48,1-51,1 · Óscar a cámara en la boca del pasillo · tarjeta "Comentá" / "FONDO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · el último 1,6 s, abajo: "Un sistema a medida para el patio de tu taller" / "scalerics.com" en verde]
+ÓSCAR: Comentá FONDO y te mando cómo funciona. [el resto va en la tarjeta]
