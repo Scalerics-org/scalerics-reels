@@ -8,11 +8,11 @@
     [data-composition-id="s01-chip"] .chip.rojo { color: #c7655b; border-color: #c7655b; }
     [data-composition-id="s01-chip"] .chip.verde { color: #5ce611; border-color: #5ce611; }
     [data-composition-id="s01-chip"] .chip.gris { color: #c9ccd2; border-color: #c9ccd2; background: #2a2f38; }
-    [data-composition-id="s01-chip"] .chip { top: 512px; font-size: 44px; }
+    [data-composition-id="s01-chip"] .chip { top: 200px; font-size: 62px; }
   </style>
-  <div id="root" data-composition-id="s01-chip" data-width="1080" data-height="1920" data-duration="1.5">
-    <div id="s01-chip-esc" class="esc clip" data-start="0" data-duration="1.5" data-track-index="0">
-      <div class="chip ">Lunes, 9:00.</div>
+  <div id="root" data-composition-id="s01-chip" data-width="1080" data-height="1920" data-duration="3.92">
+    <div id="s01-chip-esc" class="esc clip" data-start="0" data-duration="3.92" data-track-index="0">
+      <div class="chip ">Diciembre, 9:00.</div>
     </div>
   </div>
   <script>
@@ -22,7 +22,7 @@
       const q = (s) => root.querySelector(s);
       const qa = (s) => Array.from(root.querySelectorAll(s));
       const tl = gsap.timeline({ paused: true });
-
+      tl.fromTo(q(".chip"), { scale: 0.86, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
     })();

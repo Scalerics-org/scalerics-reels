@@ -31,12 +31,13 @@ const PARED = mat(0x1b2d4d, 0.92), PISO = mat(0xe9e5d6, 0.9);
   { const g = new THREE.Group(); g.position.set(2.05, 0, ZF + 0.45); SET.add(g); for (let i = 0; i < 4; i++) { g.add(mesh(new THREE.TorusGeometry(0.27, 0.1, 14, 34).rotateX(Math.PI / 2), M.goma, (i % 2) * 0.03, 0.1 + i * 0.2, 0)); } }
 }
 // ---- el elevador de dos columnas (brazos verdes) ----
+const BRAZO_E = mat(0x4a658f, 0.55);   // sin verde: el verde del escape es solo del soporte nuevo
 const ELEV = { g: new THREE.Group(), brazos: [] }; SET.add(ELEV.g);
 {
   for (const x of COL) { SET.add(caja(0.28, 4.3, 0.34, M.cr2, x, 2.15, LZ, 0.03)); SET.add(caja(0.5, 0.04, 0.6, M.navy3, x, 0.02, LZ, 0.01)); }
   SET.add(caja(COL[1] - COL[0] + 0.3, 0.16, 0.26, M.navy3, 0, 4.35, LZ, 0.02));
   for (const x of COL) { const c = new THREE.Group(); c.position.set(x - Math.sign(x) * 0.18, H_AU + 0.02, LZ); ELEV.g.add(c); c.add(caja(0.14, 0.42, 0.42, M.navy, 0, 0.1, 0, 0.02));
-    for (const sz of [-1, 1]) { const p = new THREE.Group(); p.position.set(0, 0.06, sz * 0.14); p.rotation.y = Math.atan2(-Math.sign(x) * 0.95, sz * 0.75); c.add(p); p.add(caja(0.12, 0.08, 1.0, M.g, 0, 0, 0.5, 0.02)); p.add(mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.09, 16), M.goma, 0, 0.08, 0.95)); } }
+    for (const sz of [-1, 1]) { const p = new THREE.Group(); p.position.set(0, 0.06, sz * 0.14); p.rotation.y = Math.atan2(-Math.sign(x) * 0.95, sz * 0.75); c.add(p); p.add(caja(0.12, 0.08, 1.0, BRAZO_E, 0, 0, 0.5, 0.02)); p.add(mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.09, 16), M.goma, 0, 0.08, 0.95)); } }
 }
 sombras(ELEV.g);
 // ---- los autos ----
@@ -84,10 +85,11 @@ function crearAtadura(xk = 0) {
   g.userData.monito = m; return sombras(g);
 }
 const ATA1 = crearAtadura(0), ATA2 = crearAtadura(0); ESC.add(ATA1, ATA2);
-// ---- EL SOPORTE NUEVO: gancho arriba, gancho abajo y la goma en ocho, verde de marca ----
+// ---- EL SOPORTE NUEVO: gancho arriba, gancho abajo y la goma, verde de marca ----
 const GOMA_V = mat(0x5ce611, 0.55, { emissive: 0x2f7a08, emissiveIntensity: 0.25 });
 function crearSoporte() {
-  const g = new THREE.Group(); for (const s of [-1, 1]) g.add(mesh(new THREE.TorusGeometry(0.052, 0.024, 12, 30), GOMA_V, 0, s * 0.052, 0)); g.add(caja(0.07, 0.05, 0.048, GOMA_V, 0, 0, 0, 0.02));
+  const g = new THREE.Group(), f = new THREE.Shape(); f.moveTo(-0.062, 0.105); f.lineTo(0.062, 0.105); f.quadraticCurveTo(0.082, 0.1, 0.08, 0.08); f.lineTo(0.05, -0.09); f.quadraticCurveTo(0.045, -0.105, 0.03, -0.105); f.lineTo(-0.03, -0.105); f.quadraticCurveTo(-0.045, -0.105, -0.05, -0.09); f.lineTo(-0.08, 0.08); f.quadraticCurveTo(-0.082, 0.1, -0.062, 0.105);   // (en ocho se leía como un número 8)
+  g.add(mesh(new THREE.ExtrudeGeometry(f, { depth: 0.04, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 3 }), GOMA_V, 0, 0, -0.02)); g.add(caja(0.07, 0.022, 0.012, M.gd, 0, 0.0, 0.027, 0.008));
   for (const s of [-1, 1]) { const b = mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.13, 12).rotateX(Math.PI / 2), METAL, 0, s * 0.056, 0); g.add(b); g.add(mesh(new THREE.SphereGeometry(0.024, 14, 10), METAL, 0, s * 0.056, 0.068)); g.add(tubo([V3(0, s * 0.056, -0.05), V3(0, s * 0.09, -0.06), V3(0, s * 0.15, -0.03)], 0.014, false, METAL, 14)); }
   return sombras(g);
 }

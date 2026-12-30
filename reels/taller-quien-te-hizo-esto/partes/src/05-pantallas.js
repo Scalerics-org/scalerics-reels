@@ -12,105 +12,47 @@ function pulsoV(x, cx, cy, u, k = 1) {   // el toque: un anillo verde que se abr
 const pu = (v) => (v <= 0 || v >= 1 ? -1 : Math.round(v * 14) / 14);
 const txt = (x, s, X, Y, w, px, color = "#0b1220", al = "left") => { x.fillStyle = color; x.textAlign = al; x.textBaseline = "middle"; x.font = F(w, px); x.fillText(s, X, Y); x.textAlign = "left"; };
 const onda = (x, X, Y, W, H, t, color) => { x.fillStyle = color; const n = Math.floor(W / 26); for (let i = 0; i < n; i++) { const h = H * (0.18 + 0.82 * Math.abs(Math.sin(i * 1.7 + 0.6) * Math.sin(i * 0.61 + t * 9))); rr(x, X + i * 26, Y - h / 2, 14, h, 7); } };
-// las miniaturas de los videos: se sacan UNA vez, al arrancar, con la misma escena (capturar, en 08)
-const MINI = { a: null, t: null, s: null };
+// las fotos (moñito y paragolpes): se sacan UNA vez, al arrancar, con la misma escena (capturar, en 08)
+const MINI = { w: null, g: null };
 const ponerMini = (x, k, X, Y, W, H, R = 36) => { x.save(); x.beginPath(); x.roundRect(X, Y, W, H, R); x.clip(); x.fillStyle = "#16243d"; x.fillRect(X, Y, W, H); const m = MINI[k]; if (m) { const e = Math.max(W / m.width, H / m.height), w = m.width * e, h = m.height * e; x.drawImage(m, X + (W - w) / 2, Y + (H - h) / 2, w, h); } x.restore(); };
-const boton = (x, cx, cy, r, tipo) => { x.fillStyle = "rgba(11,18,32,0.55)"; x.beginPath(); x.arc(cx + 5, cy + 7, r + 6, 0, 7); x.fill(); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.fillStyle = "#0b1220"; if (tipo === "play") { x.beginPath(); x.moveTo(cx - r * 0.32, cy - r * 0.46); x.lineTo(cx + r * 0.52, cy); x.lineTo(cx - r * 0.32, cy + r * 0.46); x.closePath(); x.fill(); } else { rr(x, cx - r * 0.4, cy - r * 0.42, r * 0.28, r * 0.84, 8); rr(x, cx + r * 0.12, cy - r * 0.42, r * 0.28, r * 0.84, 8); } };
+const marco = (x, X, Y, W, H, R, l = 10, c = "#0b1220") => { x.strokeStyle = c; x.lineWidth = l; x.beginPath(); x.roundRect(X, Y, W, H, R); x.stroke(); };
 // ---- la tablet del atril (960 x 1280) ----
 const pantTabT = lienzo(960, 1280, () => {});
 const tablet = crearTablet(pantTabT, 0.36, 0.49, 0.3); scene.add(tablet);
-const cabTab = (x, a, b) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, 960, 1280); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 236); x.fillStyle = "#5ce611"; x.fillRect(0, 236, 960, 12); txt(x, a, 48, 90, 900, 104, "#efeee5"); txt(x, b, 48, 188, 800, 66, "#5ce611"); };
-// una orden con su video. modo: "quieta" (▶), "suena" (pausa y onda), p = el toque
-function ordenConVideo(x, { n, auto, hace, mini, dur, linea, sonido }, modo, tt, p) {
-  cabTab(x, `Orden ${n}`, auto);
-  txt(x, "Lo hace:", 48, 318, 800, 58, "#4a586e"); txt(x, hace, 48, 400, 900, hace.length > 16 ? 60 : 92);
-  ponerMini(x, mini, 40, 470, 880, 560); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(40, 470, 880, 560, 36); x.stroke();
-  if (modo === "suena") { x.fillStyle = "rgba(11,18,32,0.62)"; rr(x, 70, 850, 820, 150, 30); onda(x, 240, 925, 620, 110, tt, "#5ce611"); boton(x, 154, 925, 52, "pausa"); }
-  else boton(x, 480, 740, 104, "play");
-  x.fillStyle = "#0b1220"; rr(x, 716, 500, 176, 88, 24); txt(x, dur, 804, 546, 900, 60, "#efeee5", "center");
-  if (sonido) { x.fillStyle = "rgba(11,18,32,0.82)"; rr(x, 70, 860, 820, 140, 30); txt(x, sonido, 480, 932, 900, 84, "#efeee5", "center"); }
-  txt(x, "Video del ruido", 48, 1104, 900, 76); txt(x, linea, 48, 1194, 700, 58, "#4a586e");
-  pulsoV(x, 480, 740, p, 2.1);
+const cabTab = (x, a, b) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, 960, 1280); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 200); x.fillStyle = "#5ce611"; x.fillRect(0, 200, 960, 12); txt(x, a, 44, 74, 700, 60, "#efeee5"); txt(x, b, 44, 146, 900, 72, "#5ce611"); };
+// Q1t · la ficha: la foto, el trabajo, el precio y la fecha. g = 0 [Guardar] · 1 [Guardado ✓]; p = el toque
+function dibujarFicha(u, g, p) {
+  const k = `f|${Math.round(u * 12)}|${g}|${p}`; if (yaDib(pantTabT, k)) return; const { x } = pantTabT.userData;
+  cabTab(x, "SBC 4127 · Walter", "Quedó para después"); ponerMini(x, "w", 36, 240, 888, 560); marco(x, 36, 240, 888, 560, 36);
+  txt(x, "Soporte de escape", 44, 862, 800, 70); txt(x, "$ 2.600", 40, 976, 900, 128);
+  { const e = eo(u); x.save(); x.globalAlpha = e; x.fillStyle = "#16243d"; rr(x, 580, 916, 344, 128, 30); txt(x, "Lunes 16,", 752, 952, 800, 50, "#efeee5", "center"); txt(x, "8:30", 752, 1010, 900, 58, "#5ce611", "center"); x.restore(); }
+  x.fillStyle = g ? "#0b1220" : "#5ce611"; rr(x, 36, 1078, 888, 160, 48); if (g) { txt(x, "Guardado", 420, 1160, 900, 92, "#5ce611", "center"); tilde(x, 720, 1160, 74, "#5ce611", 20); } else txt(x, "Guardar", 480, 1160, 900, 92, "#0b1220", "center");
+  pulsoV(x, 480, 1158, p, 1.7); pantTabT.needsUpdate = true;
 }
-const O_WALTER = { n: "1.702", auto: "SBC 4127 · Walter", hace: "doblando", mini: "a", dur: "0:08", linea: "domingo 17:24" };
-const O_SERGIO = { n: "1.703", auto: "SAF 7713 · Sergio", hace: "doblando a fondo, despacio", mini: "s", dur: "0:06", linea: "domingo 20:10" };
-function dibujarOrden(modo, tt = 0, p = -1) {
-  const k = `o|${modo}|${modo === "suena" ? Math.round(tt * 15) : 0}|${p}`; if (yaDib(pantTabT, k)) return;
-  ordenConVideo(pantTabT.userData.x, O_WALTER, modo, tt, p); pantTabT.needsUpdate = true;
-}
-// Q3i · el video frenado, grande, con el círculo verde sobre lo que rueda (u: cuánto se dibujó el círculo)
-function dibujarFrenado(u) {
-  const k = `f|${Math.round(u * 24)}`; if (yaDib(pantTabT, k)) return;
-  const { x } = pantTabT.userData; cabTab(x, "Orden 1.702", "SBC 4127 · Walter");
-  ponerMini(x, "t", 30, 280, 900, 800); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(30, 280, 900, 800, 36); x.stroke();
-  if (u > 0) { const [cx, cy] = MINI.pt || [560, 800], R = 236; for (const [c, l] of [["#0b1220", 40], ["#5ce611", 24]]) { x.strokeStyle = c; x.lineWidth = l; x.lineCap = "round"; x.beginPath(); x.ellipse(cx, cy, R * 0.66, R, -0.5, -2.2, -2.2 + Math.PI * 2 * u); x.stroke(); } }
-  boton(x, 112, 1182, 62, "play"); x.fillStyle = "#3fa60a"; rr(x, 210, 1168, 450, 28, 14); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(656, 1182, 30, 0, 7); x.fill(); txt(x, "0:08", 912, 1184, 900, 76, "#0b1220", "right");
+// Q4t · "Para después · 2026": hechos, con turno y, lo más grande, "Sin fecha: 0". u1..u3 entran; n = la plata que cuenta
+function dibujarPanel(u1, u2, u3, n) {
+  const k = `p|${[u1, u2, u3].map((v) => Math.round(v * 12))}|${n}`; if (yaDib(pantTabT, k)) return; const { x } = pantTabT.userData; cabTab(x, "Mecánica Óscar", "Para después · 2026");
+  const fila = (y, H, u, fondo, f) => { if (u <= 0) return; x.save(); x.translate((1 - eo(u)) * 960, 0); x.fillStyle = fondo; rr(x, 34, y, 892, H, 40); f(y); x.restore(); };
+  fila(240, 380, u1, "#16243d", (y) => { txt(x, "Hechos: 10", 76, y + 78, 900, 80, "#efeee5"); txt(x, `$ ${pesos(n)}`, 68, y + 206, 900, 164, "#5ce611"); txt(x, "cobrados", 76, y + 324, 800, 66, "#efeee5"); });
+  fila(644, 190, u2, "#ffffff", (y) => { txt(x, "Con turno: 2", 76, y + 62, 900, 72); txt(x, "$ 13.800", 76, y + 138, 800, 66, "#4a586e"); });
+  fila(858, 384, u3, "#5ce611", (y) => { txt(x, "Sin fecha:", 70, y + 120, 900, 100); txt(x, "0", 892, y + 206, 900, 360, "#0b1220", "right"); tilde(x, 190, y + 278, 120, "#0b1220", 34); });
   pantTabT.needsUpdate = true;
 }
-// Q4 · Maxi desliza: la 1.702 se va a la izquierda y entra la 1.703 (u), que suena clac-clac-clac (c: cuántos)
-const lzA = lienzo(960, 1280, () => {}), lzB = lienzo(960, 1280, () => {});
-function dibujarDesliza(u, c, tt) {
-  const k = `d|${Math.round(u * 30)}|${c}|${c > 0 ? Math.round(tt * 15) : 0}`; if (yaDib(pantTabT, k)) return;
-  const a = lzA.userData, b = lzB.userData, { x } = pantTabT.userData;
-  if (u < 1) ordenConVideo(a.x, O_WALTER, "quieta", 0, -1);
-  ordenConVideo(b.x, { ...O_SERGIO, sonido: c > 0 ? ["CLAC", "CLAC CLAC", "CLAC CLAC CLAC"][Math.min(c, 3) - 1] : null }, c > 0 ? "clac" : "quieta", tt, -1);
-  x.fillStyle = "#0b1220"; x.fillRect(0, 0, 960, 1280); if (u < 1) x.drawImage(a.c, -1000 * u, 0); x.drawImage(b.c, 1000 * (1 - u), 0); pantTabT.needsUpdate = true;
-}
-// Q4p · "Ruidos de hoy"
-function dibujarPanel(u1, u2) {
-  const k = `p|${Math.round(u1 * 12)}|${Math.round(u2 * 12)}`; if (yaDib(pantTabT, k)) return;
-  const { x } = pantTabT.userData; cabTab(x, "Ruidos de hoy", "Lunes · 2 autos");
-  const fila = (y, H, u, f) => { if (u <= 0) return; x.save(); x.translate((1 - eo(u)) * 960, 0); x.fillStyle = "#ffffff"; rr(x, 34, y, 892, H, 40); f(y); x.restore(); };
-  fila(290, 420, u1, (y) => { txt(x, "Walter", 76, y + 84, 900, 98); txt(x, "doblando", 76, y + 186, 700, 66, "#4a586e"); x.fillStyle = "#5ce611"; rr(x, 66, y + 258, 560, 122, 34); txt(x, "Resuelto", 104, y + 322, 900, 78); tilde(x, 562, y + 318, 56, "#0b1220", 15); });
-  fila(746, 490, u2, (y) => { txt(x, "Sergio", 76, y + 84, 900, 98); txt(x, "doblando a fondo", 76, y + 186, 700, 66, "#4a586e"); x.fillStyle = "#16243d"; rr(x, 66, y + 254, 828, 200, 34); txt(x, "Óscar: revisar", 104, y + 312, 800, 66, "#efeee5"); txt(x, "homocinética", 104, y + 396, 900, 88, "#5ce611"); });
-  pantTabT.needsUpdate = true;
-}
-// ---- el celular a pantalla llena (Q1c-e): un plano pegado a la cámara, con un hueco por donde se ve la escena (el visor) ----
+// ---- el celular a pantalla llena (Q2): un plano pegado a la cámara. Arranca en y = 300: arriba va el chip ----
 const celT = lienzo(1080, 1920, () => {});
-const CELU = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: celT, transparent: true, depthTest: false, toneMapped: false })); CELU.renderOrder = 30; CELU.layers.set(1); camera.add(CELU);
-const VISOR = { x: 128, y: 492, w: 824, h: 640 };
-const baseCel = (x) => {
-  x.clearRect(0, 0, 1080, 1920); x.fillStyle = "#2c4268"; x.fillRect(0, 0, 1080, 1920);
-  x.fillStyle = "rgba(5,10,20,0.45)"; rr(x, 78, 136, 960, 1690, 104); x.fillStyle = "#0b1220"; rr(x, 60, 110, 960, 1690, 104); x.strokeStyle = "#5b78a6"; x.lineWidth = 6; x.beginPath(); x.roundRect(63, 113, 954, 1684, 101); x.stroke();
-  x.fillStyle = "#efeee5"; rr(x, 92, 142, 896, 1626, 76); x.save(); x.beginPath(); x.roundRect(92, 142, 896, 1626, 76); x.clip(); x.fillStyle = "#16243d"; x.fillRect(92, 142, 896, 312); x.fillStyle = "#5ce611"; x.fillRect(92, 454, 896, 12); x.restore();
-  x.fillStyle = "#0b1220"; rr(x, 430, 158, 220, 44, 22);
-  txt(x, "Mecánica Óscar", 140, 290, 900, 88, "#efeee5"); txt(x, "Tu turno: lunes 9:00", 140, 390, 800, 62, "#5ce611"); x.fillStyle = "#b4b2a3"; rr(x, 400, 1728, 280, 14, 7);
-};
-function dibujarCelGraba(rec, seg, p) {
-  const k = `g|${rec}|${seg}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x);
-  x.clearRect(VISOR.x, VISOR.y, VISOR.w, VISOR.h); x.strokeStyle = rec ? ROJO : "#0b1220"; x.lineWidth = 14; x.beginPath(); x.roundRect(VISOR.x, VISOR.y, VISOR.w, VISOR.h, 6); x.stroke();
-  if (rec) { x.fillStyle = "#0b1220"; rr(x, 160, 524, 236, 92, 26); x.fillStyle = ROJO; x.beginPath(); x.arc(210, 570, 22, 0, 7); x.fill(); txt(x, `0:0${seg}`, 250, 572, 900, 58, "#efeee5"); }
-  x.fillStyle = rec ? ROJO : "#5ce611"; rr(x, 128, 1166, 824, 168, 84);
-  if (rec) { x.fillStyle = "#efeee5"; rr(x, 210, 1216, 68, 68, 12); txt(x, "Grabando", 320, 1254, 900, 88, "#efeee5"); } else txt(x, "Grabar el ruido", 540, 1254, 900, 88, "#0b1220", "center");
-  txt(x, "Que grabe el acompañante,", 540, 1406, 800, 58, "#0b1220", "center"); txt(x, "o con el auto frenado", 540, 1484, 800, 58, "#0b1220", "center");
-  pulsoV(x, 868, 1250, p, 1.2); celT.needsUpdate = true;
-}
-const OPC = ["En frío", "Frenando", "A más de 40", "Doblando"];
-function dibujarCelCuando(sel, p) {
-  const k = `c|${sel}|${p}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x);
-  txt(x, "¿Cuándo lo hace?", 540, 568, 900, 84, "#0b1220", "center");
-  OPC.forEach((o, i) => { const y = 660 + i * 208, s = sel && i === 3; x.fillStyle = s ? "#5ce611" : "#ffffff"; rr(x, 140, y, 800, 172, 46); x.strokeStyle = s ? "#0b1220" : "#c9c6b8"; x.lineWidth = 8; x.beginPath(); x.roundRect(140, y, 800, 172, 46); x.stroke(); txt(x, o, 196, y + 90, s ? 900 : 700, 80, "#0b1220"); if (s) { x.fillStyle = "#0b1220"; x.beginPath(); x.arc(856, y + 86, 48, 0, 7); x.fill(); tilde(x, 857, y + 88, 48, "#5ce611", 13); } });
-  pulsoV(x, 740, 660 + 3 * 208 + 96, p, 1.8); celT.needsUpdate = true;
-}
-function dibujarCelEnviado(u) {
-  const k = `e|${Math.round(u * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; baseCel(x);
-  const s = 0.7 + 0.3 * bk(u); x.save(); x.translate(540, 800); x.scale(s, s); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(0, 0, 190, 0, 7); x.fill(); tilde(x, 6, 10, 190, "#0b1220", 46); x.restore();
-  txt(x, "Enviado", 540, 1124, 900, 168, "#0b1220", "center"); txt(x, "Queda en la orden", 540, 1290, 800, 78, "#0b1220", "center"); txt(x, "de tu auto", 540, 1386, 800, 78, "#0b1220", "center"); celT.needsUpdate = true;
+const CELU = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: celT, transparent: false, depthTest: false, toneMapped: false })); CELU.renderOrder = 30; CELU.layers.set(1); camera.add(CELU);
+function dibujarCel(ok, p, u = 1) {
+  const k = `c|${ok}|${p}|${Math.round(u * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; x.fillStyle = "#2c4268"; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = "rgba(5,10,20,0.45)"; rr(x, 64, 326, 980, 1640, 104); x.fillStyle = "#0b1220"; rr(x, 46, 300, 988, 1700, 104); x.strokeStyle = "#5b78a6"; x.lineWidth = 6; x.beginPath(); x.roundRect(49, 303, 982, 1700, 101); x.stroke();
+  x.save(); x.beginPath(); x.roundRect(78, 332, 924, 1660, 76); x.clip(); x.fillStyle = "#efeee5"; x.fillRect(78, 332, 924, 1660); x.fillStyle = "#16243d"; x.fillRect(78, 332, 924, 178); x.fillStyle = "#5ce611"; x.fillRect(78, 510, 924, 10); x.restore();
+  x.fillStyle = "#5ce611"; x.beginPath(); x.arc(178, 424, 50, 0, 7); x.fill(); txt(x, "Ó", 178, 428, 900, 66, "#0b1220", "center"); txt(x, "Mecánica Óscar", 254, 426, 900, 76, "#efeee5");
+  x.fillStyle = "#ffffff"; rr(x, 110, 556, 860, 760, 44); ponerMini(x, "w", 134, 580, 812, 420, 30);
+  txt(x, "Tu escape quedó provisorio.", 540, 1056, 800, 56, "#0b1220", "center"); txt(x, "El soporte nuevo, colocado:", 540, 1130, 700, 54, "#0b1220", "center"); txt(x, "$ 2.600", 540, 1240, 900, 134, "#0b1220", "center");
+  if (!ok) { x.fillStyle = "#5ce611"; rr(x, 110, 1350, 860, 168, 60); marco(x, 110, 1350, 860, 168, 60, 7); txt(x, "Reservar lunes 8:30", 540, 1437, 900, 78, "#0b1220", "center"); x.fillStyle = "#ffffff"; rr(x, 110, 1546, 860, 136, 56); marco(x, 110, 1546, 860, 136, 56, 6, "#16243d"); txt(x, "Otro día", 540, 1617, 800, 66, "#16243d", "center"); }
+  else { const s = 0.8 + 0.2 * bk(u); x.save(); x.translate(540, 1516); x.scale(s, s); x.fillStyle = "#0b1220"; rr(x, -430, -166, 860, 332, 60); txt(x, "Reservado", -50, -56, 900, 116, "#5ce611", "center"); tilde(x, 330, -58, 92, "#5ce611", 24); txt(x, "Lunes 16, 8:30", 0, 78, 800, 84, "#efeee5", "center"); x.restore(); }
+  pulsoV(x, 540, 1436, p, 2.0); celT.needsUpdate = true;
 }
 function ponerCelu(on) { CELU.visible = on; if (!on) return; const k = halfK(); CELU.position.set(0, 0, -1); CELU.scale.set(1080 * k, 1920 * k, 1); }
-// ---- la orden de papel (P1p), escrita a mano, con la birome: set aparte en x = 140 ----
-const PX = 140, PAPEL = new THREE.Group(); PAPEL.position.set(PX, 1, 0); scene.add(PAPEL);
-const papT = lienzo(1000, 1400, () => {});
-{
-  PAPEL.add(caja(1.0, 1.5, 0.03, mat(0x8a5f3a, 0.8), 0, 0, -0.03, 0.03)); const h = plano(0.92, 1.288, papT, 0, -0.04, 0.0); h.material.roughness = 0.95; PAPEL.add(h);
-  PAPEL.add(caja(0.36, 0.09, 0.05, M.acero, 0, 0.64, 0.015, 0.02)); PAPEL.add(caja(0.16, 0.06, 0.05, M.navy, 0, 0.69, 0.02, 0.02));
-  const f = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), mat(0x1f3254, 0.9)); f.position.z = -0.1; f.receiveShadow = true; PAPEL.add(f);
-}
-function dibujarPapel(n) {
-  const k = `pp|${n}`; if (yaDib(papT, k)) return; const { x } = papT.userData;
-  x.fillStyle = "#f6f4ea"; x.fillRect(0, 0, 1000, 1400); x.fillStyle = "#16243d"; x.fillRect(0, 110, 1000, 150); txt(x, "Orden de trabajo", 50, 188, 900, 92, "#efeee5");
-  txt(x, "SBC 4127 · Walter", 50, 340, 800, 70); x.fillStyle = "#b9c6d8"; for (let i = 0; i < 4; i++) x.fillRect(50, 580 + i * 250, 900, 6);
-  x.fillStyle = "#1f3a78"; x.textAlign = "left"; x.textBaseline = "alphabetic"; x.font = CAV(236); x.fillText("Hace", 60, 560); const ps = [[500, 556], [110, 806], [530, 812]]; for (let i = 0; i < n; i++) { x.save(); x.translate(ps[i][0], ps[i][1] + 10); x.rotate([-0.03, 0.03, -0.05][i]); x.font = CAV(246); x.fillText("TAC", 0, 0); x.restore(); }
-  papT.needsUpdate = true;
-}
-const BIROME = new THREE.Group(); PAPEL.add(BIROME);
+// ---- lo que se ve en el celular de la mano (Walter y Graciela): 450 x 900 ----
+const manoT = (k) => { const t = lienzo(450, 900, () => {}); t.userData.pinta = () => { const { x } = t.userData; x.fillStyle = "#efeee5"; x.fillRect(0, 0, 450, 900); x.fillStyle = "#16243d"; x.fillRect(0, 0, 450, 120); x.fillStyle = "#5ce611"; x.fillRect(0, 120, 450, 10); txt(x, "Mecánica Óscar", 225, 66, 900, 48, "#efeee5", "center"); ponerMini(x, k, 18, 152, 414, 430, 24); txt(x, k === "g" ? "Tu paragolpes" : "Tu escape", 225, 640, 900, 56, "#0b1220", "center"); x.fillStyle = "#5ce611"; rr(x, 24, 700, 402, 130, 44); txt(x, "Reservar", 225, 767, 900, 72, "#0b1220", "center"); t.needsUpdate = true; }; return t; };
+const MANO_W = manoT("w"), MANO_G = manoT("g");
