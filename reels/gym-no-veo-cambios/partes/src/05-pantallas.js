@@ -39,7 +39,7 @@ function dibujarHistorial(x, W, H, { k = 4, v = 1 } = {}) {
     txt(x, m, X + w / 2, Y0 + 52, 800, 58, "#0b1220", "center");
     if (u > 0.3 && !hoy) txt(x, String(kg), X + w / 2, Y0 - h + 58, 900, 84, "#efeee5", "center"); });
   if (k > 3.3) txt(x, "40 kg", W - 40, 276, 900, 154, "#0b1220", "right");
-  if (v > 0) { x.save(); x.globalAlpha = v; caja2d(x, 36, 884, W - 72, 206, 46, "#16243d", "#0b1220", 6); txt(x, "Viniste", 66, 990, 800, 72, "#efeee5"); txt(x, "29", 448, 988, 900, 160, "#5ce611", "center"); txt(x, "veces", 562, 990, 800, 72, "#efeee5"); tilde(x, 812, 984, 62, "#5ce611", 19); x.restore(); }
+  if (v > 0) { x.save(); x.globalAlpha = v; caja2d(x, 36, 884, W - 72, 206, 46, "#16243d", "#0b1220", 6); txt(x, "Viniste", 66, 990, 800, 72, "#efeee5"); txt(x, "29", 448, 988, 900, 160, "#5ce611", "center"); txt(x, "veces", 556, 990, 800, 68, "#efeee5"); tilde(x, 812, 984, 54, "#5ce611", 18); x.restore(); }
 }
 // =====================================================================================================
 // LOS INSERTOS (pegados a la cámara): el celular y la tablet a pantalla llena

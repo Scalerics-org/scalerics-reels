@@ -22,7 +22,7 @@ const E_ = {
   seguro: cara({ abiertos: 1 }, { alto: 0.3, ang: 0.05 }, { sonrisa: 0.3 }),
   sorprendido: cara({ abiertos: 1 }, { alto: 0.95, ang: 0.3 }, { sonrisa: -0.05, abierta: 0.1, ancho: 0.82 }),
   piensa: cara({ abiertos: 1, x: 0.35, y: 0.9 }, { alto: 0.75, ang: 0.15, asim: 0.4 }, { sonrisa: -0.1, ancho: 0.8 }),
-  asombro: cara({ abiertos: 1 }, { alto: 1.0, ang: 0.35 }, { sonrisa: 0.05, abierta: 0.22, ancho: 0.85 }),
+  asombro: cara({ abiertos: 1 }, { alto: 1.0, ang: 0.4 }, { sonrisa: -0.12, abierta: 0.22, ancho: 0.85 }),
   resigna: cara({ abiertos: 0.88, tension: 0.35 }, { alto: 0.4, ang: 0.7 }, { sonrisa: -0.12, ancho: 0.9 }),
   seco: cara({ abiertos: 0.86 }, { alto: 0.1, asim: 0.6 }, { sonrisa: 0.12, ancho: 0.9 }),
 };
@@ -78,7 +78,7 @@ function poseNacho(t, pa, B) {
     if (!q) claves.push(
       [T.m2 + 0.4, { ...aC(0.2, -0.02, 0.05), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: 0 } }, 0.25],
       [T.n3 + 0.02, { ...aC(0.05, -0.05, 0.0), ...E_.seguro }, 0.2], [T.m4 + 0.45, { ...aC(0.12, -0.02, 0.08), ...E_.curioso }, 0.25],
-      [T.n5 - 0.06, { ...aC(0.7, 0.0, 0.0), torso: 0.24, ...E_.sorprendido }, 0.34],                     // se da vuelta hacia Mauro
+      [T.n5 - 0.06, { ...aC(0.44, 0.0, 0.0), torso: 0.22, ...E_.sorprendido }, 0.34],                     // se da vuelta hacia Mauro
       [T.p3 + 0.2, { ...aC(0.05, 0.0, 0.0), torso: 0, ...E_.curioso }, 0.3],
       [T.n8 - 0.02, { ...aC(0.18, -0.03, 0.06), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: 0.1 } }, 0.22], [T.m9 + 0.35, { ...aC(0.1, 0.0, -0.03), ...E_.poker }, 0.25]);
     else claves.push(
@@ -87,7 +87,7 @@ function poseNacho(t, pa, B) {
       [T.baja + 0.25, { ...aC(0.36, 0.3, 0.05), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.6, y: -0.9 } }, 0.32],     // baja la vista a la barra
       [T.n17 - 0.1, { ...aC(0.4, 0.3, 0.02), ...E_.asombro, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.6, y: -0.9 } }, 0.3],
       [T.n17 + 0.55, { ...aC(0.3, 0.12, 0.06), ...E_.asombro, ojos: { abiertos: 1, tension: 0, feliz: 0.1, x: 0.3, y: -0.4 }, boca: { sonrisa: 0.35, abierta: 0.1, ancho: 1 } }, 0.35],
-      [T.q4i - 0.02, { ...aC(0.08, -0.02, 0.07), ...E_.feliz }, 0.3]);
+      [T.n17 + 1.02, { ...aC(0.06, -0.03, 0.07), ...E_.feliz }, 0.28]);
     const p = poseEn(t, claves); p.giro = g; p.x = BX - Math.sin(g) * BZ; p.z = BZ - Math.cos(g) * BZ; p.t = t; agarrar(nacho, p, B);
     if (!q) for (const k of ["n1", "n3", "n5", "n8"]) bocaVoz(p, t, T[k], ENV[k], 0.65); else { bocaVoz(p, t, T.n1b, ENV.n1, 0.65); bocaVoz(p, t, T.n15, ENV.n15, 0.65); bocaVoz(p, t, T.n17, ENV.n17, 0.6); }
     return p;
@@ -118,12 +118,12 @@ function poseNacho(t, pa, B) {
     const u = 1 - eo(sg(t, a - 0.12, a + 0.3)); flexiona(p, [0.22, 0.1, 0.02][n] + 0.14 * u); p.inclina += 0.06 * u; if (!n) p.ladea = 0.008 * Math.sin(t * 41); p.t = t; agarrar(nacho, p, B); return p;
   }
   if (pa === "Q5") {
-    const p = poseEn(t, [[T.q5, { ...base, x: -0.33, z: -0.4, giro: 0.12, ...aC(0.1, 0.0, 0.03), ...E_.contento }],
+    const p = poseEn(t, [[T.q5, { ...base, x: -0.31, z: -0.4, giro: 0.12, ...aC(0.1, 0.0, 0.03), ...E_.contento }],
       [T.n18 + 0.05, { ...aC(0.3, 0.0, 0.05), ...E_.contento, ojos: { abiertos: 1, tension: 0, feliz: 0.1, x: 0.5, y: 0 } }, 0.2], [T.m19 + 0.3, { ...aC(0.2, 0.0, 0.0), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: 0 } }, 0.25],
       [T.n20 + 0.02, { ...aC(0.36, 0.0, 0.1), ...E_.curioso, cejas: { alto: 0.75, ang: 0.35, asim: 0 }, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: 0 } }, 0.18], [T.m21 + 1.55, { ...aC(0.3, 0.0, -0.05), ...E_.picaro, ojos: { abiertos: 1, tension: 0, feliz: 0.1, x: 0.5, y: 0 } }, 0.3]]);
     p.t = t; bocaVoz(p, t, T.n18, ENV.n18, 0.65); bocaVoz(p, t, T.n20, ENV.n20, 0.6); return p;
   }
-  if (pa === "C") { const p = poseEn(t, [[T.c, { ...base, x: -0.7, z: -0.3, giro: 0.32, ...aC(0.05, 0.22, 0.04), ...E_.lee, boca: { sonrisa: 0.5, abierta: 0, ancho: 1.05 }, manoI: [0.12, 0.47, 0.34], manoD: [-0.05, 0.44, 0.36], codoI: [0.9, -0.6, 0], codoD: [-0.9, -0.6, 0] }], [T.palabra + 0.7, { ...aC(0.12, 0.02, 0.04), ...E_.contento }, 0.35]]); p.t = t; return p; }
+  if (pa === "C") { const p = poseEn(t, [[T.c, { ...base, x: -0.68, z: -0.3, giro: 0.32, ...aC(0.05, 0.22, 0.04), ...E_.lee, boca: { sonrisa: 0.5, abierta: 0, ancho: 1.05 }, manoI: [0.12, 0.47, 0.34], manoD: [-0.05, 0.44, 0.36], codoI: [0.9, -0.6, 0], codoD: [-0.9, -0.6, 0] }], [T.palabra + 0.7, { ...aC(0.12, 0.02, 0.04), ...E_.contento }, 0.35]]); p.t = t; return p; }
   return fuera(t, 0);
 }
 // =====================================================================================================
@@ -138,7 +138,7 @@ function poseMauro(t, pa, B) {
     if (!q) claves.push(
       [T.m2 - 0.02, { ...aC(-0.12, 0.0, 0.03), ...E_.curioso }, 0.25], [T.n3 + 0.45, { ...aC(-0.1, 0.0, 0.0), ...E_.poker }, 0.2], [T.m4 - 0.02, { ...aC(-0.16, 0.03, -0.05), ...E_.curioso }, 0.16],
       [T.n5 + 0.3, { ...aC(-0.3, 0.0, 0.0), ...E_.poker, ojos: { abiertos: 1, tension: 0, feliz: 0, x: -0.4, y: 0 } }, 0.25],
-      [T.m6 - 0.06, { ...aC(-0.92, 0.0, 0.0), torso: -0.24, ...E_.sorprendido }, 0.34],                    // el mismo gesto, para el otro lado
+      [T.m6 - 0.06, { ...aC(-0.62, 0.0, 0.0), torso: -0.22, ...E_.sorprendido }, 0.34],                    // el mismo gesto, para el otro lado
       [T.p3 + 0.2, { ...aC(-0.04, 0.0, 0.0), torso: 0, ...E_.curioso }, 0.3], [T.n8 + 0.1, { ...aC(-0.1, 0.0, 0.03), ...E_.poker }, 0.2],
       [fin("n8") + 0.26, { ...aC(0.12, -0.3, 0.08), ...E_.piensa }, 0.24], [T.m9 + 0.02, { ...aC(-0.02, 0.04, 0.0), ...E_.poker }, 0.16]);
     else claves.push(
@@ -155,7 +155,7 @@ function poseMauro(t, pa, B) {
       [T.sale + 0.3, { ...aC(-0.6, 0.0, 0.0), torso: -0.15, ...E_.sincero, manoD: [-0.3, 0.3, 0.28], codoD: [-0.9, -0.6, 0] }, 0.3]]); p.t = t; return p; }
   if (t < P1) {
     // va hasta la barra por atrás, una mano, dos manos, cae, mira el 40, levanta la vista
-    const p = poseEn(t, [[T.p4r, { ...base, ...aC(-0.6, 0.0, 0.0), torso: -0.15, ...E_.sincero, manoD: [-0.3, 0.3, 0.28], codoD: [-0.9, -0.6, 0] }], [T.p4r + 0.6, { ...aC(-0.05, 0.1, 0.0), torso: 0, ...E_.resigna, ...ESPERA }, 0.4], [T.va + 0.1, { ...aC(-0.2, 0.2, 0.0), ...E_.firme }, 0.25],
+    const p = poseEn(t, [[T.p4r, { ...base, ...aC(-0.6, 0.0, 0.0), torso: -0.15, ...E_.sincero, manoD: [-0.3, 0.3, 0.28], codoD: [-0.9, -0.6, 0] }], [T.p4r + 0.6, { ...aC(-0.05, 0.1, 0.0), torso: 0, ...E_.resigna, ...ESPERA }, 0.4], [T.va + 0.1, { ...aC(-0.2, 0.2, 0.0), ...E_.firme, ...AF }, 0.25],
       [T.una, { ...aC(0, 0.16, 0), ...E_.firme }, 0.2], [T.una + 0.38, { ...aC(0.05, 0.05, 0.08), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: -0.4, y: -0.6 } }, 0.16],     // no se movió
       [T.dos + 0.12, { ...aC(0, -0.05, 0.0), ...E_.esfuerzo, ojos: { abiertos: 0.85, tension: 0.5, feliz: 0, x: 0, y: 0 } }, 0.16], [T.cae + 0.12, { ...aC(0, 0.05, 0), ...E_.sorprendido }, 0.1],
       [T.mira + 0.2, { ...aC(0.42, 0.34, 0.0), ...E_.sorprendido, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: -0.8 } }, 0.22], [T.m12 - 0.02, { ...aC(0.02, -0.03, 0.03), ...E_.asombro }, 0.24]]);
@@ -170,7 +170,7 @@ function poseMauro(t, pa, B) {
   if (pa === "Q1" || pa === "Q1i") { const p = poseEn(t, [[P2, { ...base, x: 0.63, z: -0.7, giro: -0.4, ...aC(-0.3, 0.05, 0.0), ...E_.amable, manoD: [-0.2, 0.36, 0.36], codoD: [-0.9, -0.6, 0] }], [T.n13 + 0.6, { ...aC(-0.36, 0.02, 0.03), ...E_.amable }, 0.3], [T.m14 + 0.02, { ...aC(-0.22, 0.0, 0.05), ...E_.contento }, 0.2]]); p.t = t; bocaVoz(p, t, T.m14, ENV.m14, 0.6); return p; }
   if (/^Q2/.test(pa)) { const n = pa === "Q2" ? 0 : pa === "Q2b" ? 1 : 2, a = [T.q2, T.q2b, T.q2c][n]; const p = poseEn(t, [[a, { ...base, ...aC([-0.32, -0.24, -0.12][n], [0.12, 0.05, 0][n], [0, 0.05, 0.08][n]), ...[E_.firme, E_.amable, E_.contento][n] }]]); p.t = t; return p; }
   if (pa === "Q5") {
-    const p = poseEn(t, [[T.q5, { ...base, x: 0.43, z: -0.4, giro: -0.1, ...aC(-0.12, 0, 0.0), ...E_.contento }],
+    const p = poseEn(t, [[T.q5, { ...base, x: 0.41, z: -0.4, giro: -0.1, ...aC(-0.12, 0, 0.0), ...E_.contento }],
       [T.m19 - 0.04, { ...aC(0.0, -0.05, 0.03), ...E_.seguro, cejas: { alto: 0.45, ang: 0, asim: 0 }, boca: { sonrisa: 0.55, abierta: 0, ancho: 1.05 }, aplasta: -0.012 }, 0.2],
       [T.n20 + 0.45, { ...aC(-0.12, 0.0, 0.0), ...E_.poker, aplasta: 0, ojos: { abiertos: 1, tension: 0, feliz: 0, x: -0.4, y: 0 } }, 0.2],
       [T.p5 + 0.28, { ...aC(0.0, 0.2, 0.0), ...E_.poker, ojos: { abiertos: 0.95, tension: 0, feliz: 0, x: 0, y: -0.8 } }, 0.24],              // se mira

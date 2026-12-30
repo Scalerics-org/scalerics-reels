@@ -4,8 +4,8 @@
 const ROJO = { fondo: "#a9483f", borde: C.cr };
 const VERDE = { fondo: "#5ce611", borde: C.navy };
 const GL = {
-  n1a: crearGlobo(["Mauro, vengo hace", "[cuatro meses.]"], 80), n1: crearGlobo(["No veo", "[cambios.]"], 100),
-  m2: crearGlobo(["¿Cuántas [veces]", "viniste?"], 86), n3: crearGlobo(["Cuatro [meses.]"], 86), m4: crearGlobo(["¿[Veces?]"], 104),
+  n1a: crearGlobo(["Mauro, vengo hace", "[cuatro meses.]"], 74), n1: crearGlobo(["No veo", "[cambios.]"], 86),
+  m2: crearGlobo(["¿Cuántas [veces]", "viniste?"], 86), n3: crearGlobo(["Cuatro [meses.]"], 86), m4: crearGlobo(["[¿Veces?]"], 104),
   n5: crearGlobo(["¿No las", "anotás", "[vos?]"], 82), m6: crearGlobo(["¿No las", "anotás", "[vos?]"], 82),
   m7: crearGlobo(["¿Y con cuánto", "[empezaste?]"], 86), n8: crearGlobo(["¿Con cuánto", "[empecé?]"], 86), m9: crearGlobo(["Con [menos.]"], 100),
   n10: crearGlobo(["¿No hay una", "[más liviana?]"], 90), n11: crearGlobo(["Capaz que no", "es [para mí.]"], 90), m12: crearGlobo(["¿Vos levantás", "[esto?]"], 96),
@@ -24,23 +24,23 @@ const L2 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 // PLANOS: [nombre, inicio, claves [t, px, py, pz, mx, my, mz, fov]]. CAM_E, "el espejo", es LA MISMA en P1, P3f, P4, Q1, Q2 y Q4
 // =====================================================================================================
 const PLANOS = [];
-const CAM_E = [-0.1, 0.99, 4.45, -0.1, 0.99, 0, 44];
-const CAM_EP = [-0.1, 1.02, 4.25, -0.1, 1.02, 0, 44];           // un poco más cerca (P2, P3)
-const CAM_40 = [0.14, 1.0, 3.25, 0.14, 1.0, 0, 44];               // Q4, la pausa: la cara de Nacho, Mauro atrás y el "40"
-const CAM_D = [0.05, 1.35, 2.42, 0.05, 1.35, 0, 44];              // Q5: los dos, de cerca
+const CAM_E = [-0.1, 1.02, 4.45, -0.1, 1.02, 0, 44];
+const CAM_EP = [-0.1, 1.04, 4.25, -0.1, 1.04, 0, 44];           // un poco más cerca (P2, P3)
+const CAM_40 = [0.14, 1.02, 3.25, 0.14, 1.02, 0, 44];               // Q4, la pausa: la cara de Nacho, Mauro atrás y el "40"
+const CAM_D = [0.05, 1.5, 2.42, 0.05, 1.5, 0, 52];              // Q5: los dos, de cerca
 function armarPlanos() {
   const P = (n, a, claves) => PLANOS.push([n, a, claves]);
   P("P1", 0, [[0, ...CAM_E], [T.p2, ...L2(CAM_E, CAM_EP, 0.12)]]);
-  P("P2", T.p2, [[T.p2, ...CAM_EP], [T.p3f, ...L2(CAM_EP, [-0.1, 1.04, 4.15, -0.1, 1.04, 0, 44], 1)]]);
+  P("P2", T.p2, [[T.p2, ...CAM_EP], [T.p3f, ...L2(CAM_EP, [-0.1, 1.05, 4.15, -0.1, 1.05, 0, 44], 1)]]);
   P("P3f", T.p3f, [[T.p3f, ...CAM_E]]); P("P4", T.p4, [[T.p4, ...CAM_E]]);
-  P("P4r", T.p4r, [[T.p4r, ...CAM_E], [T.una, ...L2(CAM_E, [-0.12, 0.97, 4.1, -0.12, 0.97, 0, 44], 1)], [T.mira, ...L2(CAM_E, [-0.12, 0.97, 4.1, -0.12, 0.97, 0, 44], 1)], [P1, -0.12, 1.0, 4.05, -0.12, 1.0, 0, 44]]);
+  P("P4r", T.p4r, [[T.p4r, ...CAM_E], [T.una, ...L2(CAM_E, [-0.12, 1.01, 4.1, -0.12, 1.01, 0, 44], 1)], [T.mira, ...L2(CAM_E, [-0.12, 1.01, 4.1, -0.12, 1.01, 0, 44], 1)], [P1, -0.12, 1.03, 4.05, -0.12, 1.03, 0, 44]]);
   P("Q1", P2, [[P2, ...CAM_E]]); P("Q1i", T.q1i, [[T.q1i, ...CAM_E]]);
   P("Q2", T.q2, [[T.q2, ...CAM_E]]); P("Q2b", T.q2b, [[T.q2b, ...CAM_E]]); P("Q2c", T.q2c, [[T.q2c, ...CAM_E]]);
   P("Q3", T.q3, [[T.q3, ...CAM_E]]);
   P("Q4", T.q4, [[T.q4, ...CAM_E], [T.baja - 0.02, ...CAM_E], [T.baja + 0.55, ...CAM_40], [T.q4i, CAM_40[0], CAM_40[1], CAM_40[2] - 0.1, ...CAM_40.slice(3)]]);
   P("Q4i", T.q4i, [[T.q4i, ...CAM_E]]);
-  P("Q5", T.q5, [[T.q5, ...CAM_D], [T.p5, ...CAM_D], [T.m21, 0.08, 1.36, 2.28, 0.08, 1.36, 0, 44], [T.c, 0.09, 1.36, 2.22, 0.09, 1.36, 0, 44]]);
-  P("C", T.c, [[T.c, 0, 0.74, 3.95, 0, 0.74, 0, 44], [DUR, 0, 0.74, 3.85, 0, 0.74, 0, 44]]);
+  P("Q5", T.q5, [[T.q5, ...CAM_D], [T.p5, ...CAM_D], [T.m21, 0.05, 1.5, 2.36, 0.05, 1.5, 0, 52], [T.c, 0.05, 1.5, 2.32, 0.05, 1.5, 0, 52]]);
+  P("C", T.c, [[T.c, 0, 0.74, 4.45, 0, 0.74, 0, 44], [DUR, 0, 0.74, 4.38, 0, 0.74, 0, 44]]);
 }
 armarPlanos();
 // =====================================================================================================

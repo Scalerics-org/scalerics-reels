@@ -44,12 +44,12 @@ T.q1 = P2; T.n13 = r2(P2 + 0.14); T.m14 = r2(fin("n13") + 0.06); T.q1i = r2(fin(
 T.q2 = r2(T.q1i + 1.8); T.q2b = r2(T.q2 + 0.56); T.q2c = r2(T.q2b + 0.54); T.q3 = r2(T.q2c + 0.56); T.f1 = r2(T.q3 + 0.25); T.f2 = r2(T.q3 + 0.95);
 // Q4 · el mismo encuadre, el mismo audio · pausa 0,75 sin música · "…Cuarenta."
 T.q4 = r2(T.q3 + 2.22); T.n1b = r2(T.q4 + T.n1); T.m7b = r2(fin("n1b") + 0.06); T.n15 = r2(fin("m7b") + 0.06); T.m16 = r2(fin("n15") + 0.1); T.baja = r2(fin("m16") + 0.12); T.n17 = r2(fin("m16") + 0.8);
-T.q4i = r2(fin("n17") + 0.4); T.col = r2(T.q4i + 0.12); T.vino = r2(T.q4i + 1.1);
+T.q4i = r2(fin("n17") + 0.4); T.col = r2(T.q4i - 0.1); T.vino = r2(T.q4i + 1.1);
 // Q5 · el último chiste
 T.q5 = r2(T.q4i + 2.36); T.n18 = r2(T.q5 + 0.08); T.m19 = r2(fin("n18") + 0.06); T.n20 = r2(fin("m19") + 0.1); T.p5 = r2(fin("n20") + 0.1); T.m21 = r2(fin("n20") + 0.7);
 // C · Mauro a cámara
 T.c = r2(fin("m21") + 0.32); T.m22 = r2(T.c - 0.02); T.palabra = r2(T.m22 + 0.42);
-const DUR = Math.ceil((Math.ceil((T.m22 + LEN.m22 + 0.32) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.m22 + LEN.m22 + 0.28) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.palabra + 0.5, DUR - 1.85));
 console.log(`DUR ${DUR} · P1 ${P1} · P2 ${P2} · C ${T.c} · parte 2 + cierre ${r2(DUR - P2)} = ${Math.round((100 * (DUR - P2)) / DUR)} %`);
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -118,8 +118,8 @@ const CHIP = `
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 50px; right: 50px; top: 226px; padding: 8px 4px 10px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
-    P .tx { font: 900 134px/1.12 "Lexend", sans-serif; letter-spacing: -0.04em; color: ${NAVY}; white-space: nowrap; }
+    P .caja { position: absolute; left: 130px; right: 130px; top: 132px; padding: 6px 4px 8px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
+    P .tx { font: 900 112px/1.12 "Lexend", sans-serif; letter-spacing: -0.04em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 20px; }
     P .sel b { position: absolute; inset: 0 0 0; background: ${G}; border: 7px solid ${CR}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }`,
@@ -129,10 +129,10 @@ const CHIP = `
 }
 // los chips de día y hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", 1.4, r2(T.m2 + 0.02), "Lunes, 19:00.", "", 238, 72],
+  ["s01-chip", 1.4, r2(T.m2 - 0.06), "Lunes, 19:00.", "", 156, 72],
   ["s02-chip", T.p3f, r2(T.n10 - 0.05), "Hace cuatro meses.", "etq", 250, 80],
-  ["s03-chip", T.p4, r2(T.n11 - 0.05), "Lunes, 19:00.", "", 238, 72],
-  ["s04-chip", r2(P2 + 0.02), r2(T.n13 + CORTE.n13 - 0.05), "Hace cuatro meses.", "etq", 238, 72],
+  ["s03-chip", T.p4, r2(T.n11 - 0.05), "Lunes, 19:00.", "", 200, 72],
+  ["s04-chip", r2(P2 + 0.02), r2(T.n13 + CORTE.n13 - 0.05), "Hace cuatro meses.", "etq", 160, 72],
   ["s05-chip", T.q2, T.q2b, "Mes 2.", "verde", 262, 104],
   ["s06-chip", T.q2b, T.q2c, "Mes 3.", "verde", 262, 104],
   ["s07-chip", T.q2c, T.q3, "Mes 4.", "verde", 262, 104],
@@ -196,7 +196,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
       letras.forEach((l, i) => {
         // "Un" / "historial" entran con el narrador, "más tarde…" cuando dice "más"
         const t0 = i < nU ? i * 0.016 : i < nA ? ${HIS} + (i - nU) * 0.028 : ${r2(MAS - 0.05)} + (i - nAB) * 0.006;
-        tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: i < nA ? 0.32 : 0.12, ease: "back.out(2.6)", immediateRender: true }, t0);
+        tl.fromTo(l, { scale: i < nU ? 0.55 : 0, y: i < nU ? 24 : 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: i < nA ? 0.32 : 0.12, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; k < 7; k++) {
           const s = k % 2 ? 1 : -1;
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
@@ -230,10 +230,10 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 30px; right: 30px; top: 1500px; padding: 10px 6px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 130px; right: 130px; top: 1496px; padding: 8px 6px 12px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 44px/1.26 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
-    P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
-    html: `      <div class="caja"><div class="a">Cada entrenamiento anotado, y a quién hablarle</div><div class="b">scalerics.com</div></div>`,
+    P .b { margin-top: 2px; font: 800 62px/1.05 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
+    html: `      <div class="caja"><div class="a">Cada entrenamiento anotado,</div><div class="a">y a quién hablarle</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.85 }, { scale: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
   });

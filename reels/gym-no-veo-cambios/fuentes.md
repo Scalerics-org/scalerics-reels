@@ -38,4 +38,12 @@ El socio (o el profe) anota la carga al terminar; cada visita suma; el socio ve 
 Ninguna. Barras, celular y tablet genéricos.
 
 ## Voces y sonido
-Nacho Achird · Mauro Sadaltager · cartel Rasalgethi (audio reusado de `taller-garantia`). Todos los efectos están en el repo (tabla en `plan.md`): copiar acá sus créditos desde los `fuentes.md` de `gym-baja` (ahí están `k-chapa-pesada` y `k-creak`), `gym-pausa` y `gym-clase-suspendida`.
+Nacho Achird · Mauro Sadaltager · cartel Rasalgethi (audio reusado de `taller-garantia`). Todos los efectos y la música ya estaban en el repo:
+| archivo | autor · licencia |
+|---|---|
+| `k-chapa-pesada`, `k-creak`, `k-metal-*`, `k-tick-1`, `k-cloth_1`, `k-book_place_1`, `paso-0/1` | Kenney (kenney.nl, "Impact Sounds", "RPG Audio", "Interface Sounds") · CC0 1.0 |
+| `stinger.wav` | "Vibraphone Transition Music Cue", DanJFilms · Freesound · CC0 1.0 |
+| `cero.mp3` | "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/ (licencia: la de esa página) |
+| `calle-tramo.wav` (aire de la sala) | "Small quiet street ambience", Oper8, https://freesound.org/people/Oper8/sounds/241135/ · CC0 1.0 |
+| `bgm/pizzicato*.wav` | "Pizzicato Intrigue", younoise, https://freesound.org/people/younoise/sounds/569642/ · CC0 1.0 |
+| `pop`, `whoosh`, `whoosh-short`, `click-soft`, `notification`, `ding`, `glitch-1` | biblioteca de HyperFrames (banco del molde) |

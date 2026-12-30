@@ -7,7 +7,7 @@ function hablar(g, per, s, { x = null, dx = 0, y = null, orden = 1, aire = 70, m
   const [hx, hy] = coronillaPx(per), { H } = g.userData; const cy = y ?? Math.max(hy - aire - H / 2, H / 2 + min);
   ponerGlobo(g, x ?? hx + dx, cy, s, [hx + lado, Math.max(hy, cy + H / 2 + 30)], orden);
 }
-const camaraDe = (pl, t) => (pl[2].length === 1 ? pl[2][0].slice(1) : catmull(pl[2], t));
+const camaraDe = (pl, t) => { const L = pl[2]; if (L.length === 1) return L[0].slice(1); let i = 0; while (i + 1 < L.length - 1 && L[i + 1][0] <= t) i++; const a = L[i], b = L[i + 1] || a, u = sg(t, a[0], b[0]), e = u * u * (3 - 2 * u); return a.slice(1, 8).map((v, j) => lerp(v, b[j + 1], e)); };   // con suavizado entre claves (catmull se pasaba de largo en los tramos quietos)
 const INSERTO = { Q1i: 1, Q3: 1, Q4i: 1 };
 function renderAt(tIn) {
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
@@ -34,20 +34,20 @@ function renderAt(tIn) {
     const etapas = (k, ti, hasta, per, o = {}, oa = o) => { if (t < ti - 0.04 || t >= hasta) return; const cs = CORTE[k], b = t >= ti + cs - 0.05; hablar(b ? GL[k] : GL[k + "a"], per, b ? 0.95 + 0.05 * bk(sg(t, ti + cs - 0.05, ti + cs + 0.12)) : ent(ti - 0.04), b ? o : oa); };
     const NI = { x: 330, y: 372 }, MD = { x: 760, y: 372 }, X = 1e9;
     if (pa === "P1" || pa === "P2") {
-      etapas("n1", T.n1, T.m2 - 0.06, nacho, { x: 400, y: 372 }, { x: 480, y: t < 1.4 ? 490 : 440 });
+      etapas("n1", T.n1, T.m2 - 0.06, nacho, { x: 400, y: 425 }, { x: 480, y: 425 });
       dura("m2", T.m2, T.n3 - 0.05, mauro, { x: 660, y: 372 }); dura("n3", T.n3, T.m4 - 0.05, nacho, NI); dura("m4", T.m4, T.n5 - 0.2, mauro, MD);
-      dura("n5", T.n5, T.p3, nacho, { x: 290, y: 330 }); dura("m6", T.m6, T.p3, mauro, { x: 790, y: 330 });
+      dura("n5", T.n5, T.p3, nacho, { x: 290, y: 312 }); dura("m6", T.m6, T.p3, mauro, { x: 790, y: 312 });
       dura("m7", T.m7, T.n8 - 0.05, mauro, { x: 690, y: 330 }); dura("n8", T.n8, fin("n8") + 0.14, nacho, { x: 370, y: 330 }); dura("m9", T.m9, X, mauro, { x: 720, y: 340 }); }
     if (pa === "P3f") dura("n10", T.n10, X, nacho, { x: 440, y: 400 });
-    if (pa === "P4") dura("n11", T.n11, X, nacho, { x: 430, y: 372 });
-    if (pa === "P4r") { if (t >= T.rot && t < T.rot + 2.3) ponerGlobo(GL.plata, 540, 330, ent(T.rot), null, 2); dura("m12", T.m12, X, mauro, { x: 540, y: 330 }); }
-    if (pa === "Q1") { etapas("n13", T.n13, T.m14 - 0.05, nacho, { x: 390, y: 372 }, { x: 390, y: 430 }); etapas("m14", T.m14, X, mauro, { x: 700, y: 360 }, { x: 760, y: 400 }); }
-    if (pa === "Q1i") ponerGlobo(GL.celu, 540, 285, ent(T.q1i + 0.08), null, 2);
-    if (pa === "Q3") ponerGlobo(GL.panel, 540, 285, ent(T.q3 + 0.08), null, 2);
-    if (pa === "Q4i") ponerGlobo(GL.histo, 540, 285, ent(T.q4i + 0.08), null, 2);
+    if (pa === "P4") dura("n11", T.n11, T.sale + 0.2, nacho, { x: 430, y: 372 });
+    if (pa === "P4r") { if (t >= T.rot && t < T.rot + 2.3) ponerGlobo(GL.plata, 540, 296, ent(T.rot), null, 2); dura("m12", T.m12, X, mauro, { x: 540, y: 330 }); }
+    if (pa === "Q1") { etapas("n13", T.n13, T.m14 - 0.05, nacho, { x: 390, y: 400 }, { x: 390, y: 435 }); etapas("m14", T.m14, X, mauro, { x: 700, y: 360 }, { x: 760, y: 400 }); }
+    if (pa === "Q1i") ponerGlobo(GL.celu, 540, 285, ent(T.q1i - 0.06), null, 2);
+    if (pa === "Q3") ponerGlobo(GL.panel, 540, 285, ent(T.q3 - 0.06), null, 2);
+    if (pa === "Q4i") ponerGlobo(GL.histo, 540, 285, ent(T.q4i - 0.06), null, 2);
     if (/^Q2/.test(pa)) { const n = pa === "Q2" ? 1 : pa === "Q2b" ? 2 : 3, ti = [T.q2, T.q2b, T.q2c]; for (let i = 0; i < n; i++) ponerGlobo(TIL[i], 550 + i * 178, 330, ent(ti[i] + 0.1), null, 1 + i); }
-    if (pa === "Q4") { etapas("n1", T.n1b, T.m7b - 0.05, nacho, { x: 400, y: 372 }, { x: 480, y: 400 }); dura("m7", T.m7b, T.n15 - 0.05, mauro, { x: 660, y: 372 }); dura("n15", T.n15, T.m16 - 0.05, nacho, { x: 440, y: 400 }); dura("m16", T.m16, T.baja + 0.12, mauro, { x: 780, y: 400 }); dura("n17", T.n17, X, nacho, { x: 480, y: 245 }); }
-    if (pa === "Q5") { dura("n18", T.n18, T.m19 - 0.05, nacho, { x: 420, y: 310 }); dura("m19", T.m19, T.n20 - 0.05, mauro, { x: 640, y: 330 }); dura("n20", T.n20, T.p5 + 0.1, nacho, { x: 400, y: 330 }); dura("m21", T.m21, X, mauro, { x: 600, y: 290 }); }
+    if (pa === "Q4") { etapas("n1", T.n1b, T.m7b - 0.05, nacho, { x: 400, y: 425 }, { x: 480, y: 425 }); dura("m7", T.m7b, T.n15 - 0.05, mauro, { x: 660, y: 372 }); dura("n15", T.n15, T.m16 - 0.05, nacho, { x: 440, y: 400 }); dura("m16", T.m16, T.baja + 0.12, mauro, { x: 780, y: 400 }); dura("n17", T.n17, X, nacho, { x: 480, y: 245 }); }
+    if (pa === "Q5") { dura("n18", T.n18, T.m19 - 0.05, nacho, { x: 420, y: 350 }); dura("m19", T.m19, T.n20 - 0.05, mauro, { x: 640, y: 360 }); dura("n20", T.n20, T.p5 + 0.1, nacho, { x: 400, y: 360 }); dura("m21", T.m21, X, mauro, { x: 600, y: 330 }); }
   }
   renderer.render(scene, camera);
 }
