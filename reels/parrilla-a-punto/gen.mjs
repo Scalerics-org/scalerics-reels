@@ -212,10 +212,11 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
 }
 // C · "Comentá JUGOSO" + "y te mando cómo funciona para tu parrilla", debajo de la cara de Raúl
 {
-  const id = "s10-palabra", ini = r2(T.r27 + 0.05), dur = Math.ceil((DUR - ini) * 100) / 100;   // entra sobre "Comentá"
+  const id = "s10-palabra", ini = r2(T.c), dur = Math.ceil((DUR - ini) * 100) / 100;   // entra sobre "Comentá"
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
+    P .banda { position: absolute; left: 0; right: 0; top: 1010px; height: 910px; background: #16243d; border-top: 12px solid ${G}; }
     P .caja { position: absolute; left: 90px; right: 90px; top: 975px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 132px/1.12 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
@@ -223,10 +224,10 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
     P .sel b { position: absolute; inset: -14px 0 -4px; background: ${G}; border: 8px solid ${NAVY}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }
     P .c { margin-top: 8px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
-    html: `      <div class="caja"><div class="a">Comentá</div><div class="tx" style="margin-top: 14px"><span class="sel"><b></b><em>JUGOSO</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu parrilla</div></div>`,
+    html: `      <div class="banda"></div><div class="caja"><div class="a">Comentá</div><div class="tx" style="margin-top: 14px"><span class="sel"><b></b><em>JUGOSO</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu parrilla</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.08, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(T.palabra - T.r27 - 0.05)});
-      tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, ${r2(T.palabra - T.r27 + 0.11)});`,
+      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.08, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(T.palabra - T.c)});
+      tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, ${r2(T.palabra - T.c + 0.16)});`,
   });
 }
 // la línea chica final: qué es y la web
@@ -286,7 +287,7 @@ tenedor(0.02, -40); voz("w1", T.w1, 0.5); voz("s2", T.s2, 0.5); voz("f3", T.f3, 
 corte(T.p2, -50); brasas(T.p2, T.p3, -45); plato(T.p2 + 0.06, 0, -41); voz("f4", T.f4, 0.5); voz("r5", T.r5, 0.5); plato(T.f6 + 0.02, 1, -41); voz("f6", T.f6, 0.5); plato(T.menos - 0.06, 0, -41);
 corte(T.p2g, -52); pinza(T.p2g + 0.1, -36); s("sfx/k-cloth_1.wav", T.p2g + 0.42, 0, { techo: -42 }); voz("r7", T.r7, 0.5);
 corte(T.p3, -46); salon(T.p3, T.p3c); cubiertos(T.p3 + 0.04, -40); voz("w8", T.w8, 0.5); voz("s9", T.s9, 0.5);
-corte(T.p3x, -50); plato(T.cruza, 0, -36); s("sfx/whoosh-short.mp3", T.cruza + 0.18, 0, { techo: -40 }); plato(T.cruza + 0.62, 1, -35);
+corte(T.p3x, -50); plato(T.cruza, 0, -38.5); s("sfx/whoosh-short.mp3", T.cruza + 0.18, 0, { techo: -40 }); plato(T.cruza + 0.62, 1, -39);
 cubiertos(T.p3c + 0.02, -41, 0.3); salon(T.p3c, T.p4, -52, { sinHueco: true }); tenedor(T.p3c + 0.34, -39); voz("coro", T.coro, 0.5);
 corte(T.p4, -52); musica(T.p4, r2(fin("r11") + 0.08), 9.0, -41, 0.08); brasas(T.p4, T.p4p, -46); salon(T.p4, T.p4p, -52); voz("r11", T.r11, 0.5); voz("f12", T.f12, 0.5);
 corte(T.p4p, -50); salon(T.p4p, P1, -43, { sinHueco: true, desde: 12 }); s("sfx/k-tono.wav", T.rot + 0.02, 0, { techo: -38, lp: 3400 }); pop(T.rot, -42); s("sfx/silla.wav", T.p4p + 1.0, 0, { techo: -41, dur: 0.5, fin: 0.12 }); s("sfx/stinger.wav", T.sting, 0, { techo: -37, dur: r2(P1 - T.sting), fin: 0.15 });
@@ -300,7 +301,7 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 musica(P2, r2(fin("f25") + 0.03), 0.8, -41.8, 0.25, 0.03);     // corta seca antes de "De irme."
 salon(P2, T.q2, -50); corte(T.q1w, -50);
 toque(T.toc1, -34); ding(T.toc1 + 0.2, -38); voz("w14", T.w14, 0.5); s("sfx/whoosh-short.mp3", T.barr, 0, { techo: -39 }); toque(T.toc2, -34); ding(T.toc2 + 0.2, -38); voz("s15", T.s15, 0.5);
-corte(T.q2, -48); fuego(T.q2, T.q3, -50); brasas(T.q2, T.q3, -46); voz("f16", T.f16, 0.5); s("sfx/ding.mp3", T.q2i + 0.02, 0, { techo: -36, dur: 0.9, fin: 0.2, pico: -12 }); pop(T.q2i + 0.5, -41); pop(T.q2i + 0.75, -41);
+corte(T.q2, -48); fuego(T.q2, T.q3, -50); brasas(T.q2, T.q3, -46); voz("f16", T.f16, 0.5); s("sfx/ding.mp3", T.q2i + 0.02, 0, { techo: -41, dur: 0.9, fin: 0.2, pico: -12 }); pop(T.q2i + 0.5, -41); pop(T.q2i + 0.75, -41);
 corte(T.q2r, -50); pinza(T.q2r + 0.12, -39); voz("r17", T.r17, 0.5);
 corte(T.q3, -46); salon(T.q3, T.c, -49); plato(T.q3 + 0.26, 0, -36); plato(T.q3 + 0.52, 1, -36); pop(T.q3 + 0.62, -42);
 corte(T.q3i, -50); pop(T.q3i + 0.4, -40); ding(T.q3i + 0.45, -40); corte(T.q3b, -52); cubiertos(T.q3b + 0.02, -41, 0.5); tenedor(T.q3b + 0.3, -42); voz("w18", T.w18, 0.5); voz("s19", T.s19, 0.5);

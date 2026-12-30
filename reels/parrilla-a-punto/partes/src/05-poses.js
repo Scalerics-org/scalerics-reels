@@ -40,8 +40,8 @@ const DENTRO = { walter: 1, susana: 0 };
 const mastica = (pr, t, u = 1) => { pr.boca = { ...pr.boca, abierta: u * (0.12 + 0.12 * Math.sin(t * 15)), sonrisa: 0.05, ancho: 0.8 + 0.08 * Math.sin(t * 15) * u }; return pr; };
 const HAMBRE = { ojos: { abiertos: 1, feliz: 0.2 }, cejas: { alto: 0.55, ang: 0.15 }, boca: { sonrisa: 0.5, ancho: 1.0 } };
 const GUSTO = { ojos: { abiertos: 0.8, feliz: 0.75 }, cejas: { alto: 0.5, ang: 0.15 }, boca: { sonrisa: 0.85, ancho: 1.05 } };
-const REOJO = { ojos: { abiertos: 0.92, feliz: 0, tension: 0.1 }, cejas: { alto: 0.45, ang: 0.25, asim: 0.7 }, boca: { sonrisa: -0.12, ancho: 0.8 } };
-const PENA = { ojos: { abiertos: 0.92, feliz: 0 }, cejas: { alto: 0.4, ang: 0.6 }, boca: { sonrisa: -0.12, ancho: 0.88 } };
+const REOJO = { ojos: { abiertos: 0.95, feliz: 0, tension: 0.1 }, cejas: { alto: 0.45, ang: 0.25, asim: 0.7 }, boca: { sonrisa: -0.12, ancho: 0.8 } };
+const PENA = { ojos: { abiertos: 0.95, feliz: 0 }, cejas: { alto: 0.4, ang: 0.6 }, boca: { sonrisa: -0.12, ancho: 0.88 } };
 const DESINFLA = { ojos: { abiertos: 0.75, feliz: 0 }, cejas: { alto: 0.3, ang: 0.6 }, boca: { sonrisa: -0.3, ancho: 0.85 } };
 // (teatro) la cara siempre a la vista: el giro total y la bajada de la cabeza tienen tope; lo que falta lo hacen los ojos
 function poseMesa(k, t, pa) {
@@ -55,7 +55,7 @@ function poseMesa0(k, t, pa) {
   if (pa === "P1") { // el tenedor en alto, el corte enorme adelante; miran su corte y después a Fabián
     const pr = sentado(k, t, V3(s * 0.25, 1.15, 1.9), PENA, 0.8), tv = w ? T.w1 : T.s2, kv = w ? "w1" : "s2";
     pr.cabeza.ladea = s * 0.04; mm(pr, V3(s * 0.25, 1.2, 1.95), V3(s * 0.05, 1.5, 3.2), t, tv + 0.24, tv + 0.5); if (t > tv + LEN[kv]) mm(pr, V3(s * 0.05, 1.5, 3.2), V3(-s * 0.1, 1.4, 1.75), t, tv + LEN[kv] + 0.02, tv + LEN[kv] + 0.3);
-    if (t > T.f3) cara(pr, E_.duda); SPK(pr, [tv, kv, 0.7]); return mano(pr, i, V3(s * 0.3, 0.79 + 0.004 * Math.sin(t * 3 + (w ? 0 : 1)), 1.8), 1, [s, -0.5, 0.2]);
+    if (t > T.f3) cara(pr, E_.duda); SPK(pr, [tv, kv, 0.7]); if (w && t < 0.14) pr.boca = { ...pr.boca, abierta: Math.max(pr.boca.abierta, 0.4) }; return mano(pr, i, V3(s * 0.3, 0.755 + 0.004 * Math.sin(t * 3 + (w ? 0 : 1)), 1.8), 1, [s, -0.5, 0.2]);
   }
   if (pa === "P3") {
     const pr = sentado(k, t, PLW(k), PENA, 0.85), tv = w ? T.w8 : T.s9, kv = w ? "w8" : "s9", h = 0.02 * Math.sin(t * 22) * (t < tv ? 1 : 0);
@@ -69,7 +69,7 @@ function poseMesa0(k, t, pa) {
   }
   if (pa === "P4p") { // se quieren ir: Walter mira la puerta, Susana con la cartera
     const pr = sentado(k, t, w ? V3(2.0, 1.4, -1.5) : V3(-0.2, 1.1, 1.5), DESINFLA, w ? 0.55 : 0.8); if (w) mm(pr, V3(0.9, 1.35, 0.2), V3(-0.6, 1.3, 1.6), t, T.p4p + 1.1, T.p4p + 1.4); else mm(pr, V3(0.1, 1.0, 1.4), V3(0.6, 1.3, 1.6), t, T.p4p + 0.9, T.p4p + 1.2);
-    if (!w) { pr.manoI = [0.12, 0.34, 0.36]; pr.manoD = [-0.12, 0.34, 0.36]; return pr; } return APOYO(pr, k);
+    if (!w) { pr.manoI = [0.12, 0.44, 0.36]; pr.manoD = [-0.12, 0.44, 0.36]; return pr; } return APOYO(pr, k);
   }
   if (pa === "Q1") { const pr = sentado(k, t, PLW(k, 1.0), HAMBRE, 0.85); pr.manoI = [0.1 - s * 0.02, 0.42, 0.42]; pr.manoD = [-0.1 - s * 0.02, 0.42, 0.42]; return pr; }
   if (pa === "Q3") { const pr = sentado(k, t, FAB_W, HAMBRE, 0.75); mm(pr, V3(s * 0.05, 1.3, 0.8), PLW(k), t, T.q3 + 0.24, T.q3 + 0.5); return APOYO(pr, k); }
@@ -86,7 +86,7 @@ function poseMesa0(k, t, pa) {
 const CODO_ = (i) => (i ? CODO_D : CODO_I);
 const mm2 = (pr, a, b, t, t0, t1) => { if (t >= t0) mm(pr, a, b, t, t0, t1); };
 // ================= FABIÁN =================
-const dosPlatos = (pr, ui = 0, ud = 0) => { pr.manoI = [0.2 + 0.08 * ui, 0.42 + 0.12 * ui, 0.4]; pr.manoD = [-0.2 - 0.12 * ud, 0.42 + 0.1 * ud, 0.4]; pr.codoI = CODO_I; pr.codoD = CODO_D; return pr; };
+const dosPlatos = (pr, ui = 0, ud = 0) => { pr.manoI = [0.2 + 0.02 * ui, 0.42 + 0.06 * ui, 0.4]; pr.manoD = [-0.2 - 0.12 * ud, 0.42 + 0.1 * ud, 0.4]; pr.codoI = CODO_I; pr.codoD = CODO_D; return pr; };
 const sacude = (t, a, b) => Math.sin(Math.PI * sg(t, a, b));
 function poseFabian(t, pa) {
   perAct = fabian;
@@ -146,7 +146,7 @@ function poseRaul(t, pa) {
     mm(pr, V3(-0.5, 1.0, -0.4), F, t, T.f23 + 0.45, T.f23 + 0.7, 0.9, 1.42); if (t > T.r24 - 0.1) { mm(pr, F, VC(CAM_5), t, T.r24 - 0.08, T.r24 + 0.14, 0.9, 1.42); cara(pr, E_.bien); } if (t > T.f25) mm(pr, VC(CAM_5), F, t, T.f25, T.f25 + 0.2, 0.9, 1.42);
     pr.manoD = [-0.22, 0.3, 0.36]; pr.codoD = [-1, -0.3, -0.2]; pr.manoI = [0.27, 0.02, 0.1]; pr.codoI = [1, -0.2, -0.35]; SPK(pr, [T.r24, "r24", 0.6]); return pr;
   }
-  if (pa === "Q5r") { const pr = parado(RAUL_5, t, CAM_5R, { x: 0.1, z: 1.4 }, 0.6, VC(CAM_5R), E_.feliz, 1.42), u = eio(sg(t, T.r26 + 0.45, T.r26 + 0.7)); pr.manoI = [0.24, 0.02, 0.12]; pr.manoD = lerpV([-0.27, 0.02, 0.1], [-0.36 + 0.03 * Math.sin(t * 11) * u, 0.72, 0.24], u); pr.codoD = [-1, -0.3, 0]; mm(pr, V3(FAB_5.x, 1.42, FAB_5.z), VC(CAM_5R), t, T.r26 - 0.1, T.r26 + 0.1, 0.9, 1.42); SPK(pr, [T.r26, "r26", 0.65]); return pr; }
+  if (pa === "Q5r") { const pr = parado(RAUL_5, t, CAM_5R, { x: 0.1, z: 1.4 }, 0.6, VC(CAM_5R), E_.feliz, 1.42), u = eio(sg(t, T.r26 + 0.45, T.r26 + 0.7)); pr.manoI = [0.24, 0.02, 0.12]; pr.manoD = [-0.25, 0.02, 0.12]; pr.inclina = 0.03 - 0.05 * u; mm(pr, V3(FAB_5.x, 1.42, FAB_5.z), VC(CAM_5R), t, T.r26 - 0.1, T.r26 + 0.1, 0.9, 1.42); SPK(pr, [T.r26, "r26", 0.65]); return pr; }
   if (pa === "C") {
     const pr = parado(RAUL_C, t, CAM_C, { x: CAM_C[0], z: CAM_C[2] }, 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.65, ancho: 1.05 } }, 1.42);
     pr.manoD = [-0.13, 0.16, 0.3]; pr.codoD = [-0.3, -1, -0.2]; pr.manoI = [0.13, 0.16, 0.3]; pr.codoI = [0.3, -1, -0.2]; SPK(pr, [T.r27, "r27", 0.6]); return pr;

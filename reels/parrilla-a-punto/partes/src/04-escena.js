@@ -44,7 +44,7 @@ const TODOS = Object.values(PJ);
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // ================= DÓNDE ESTÁ CADA UNO =================
 const RAUL_G = { x: -0.86, z: -2.6 };                // detrás de la parrilla, las brasas adelante
-const FAB_C = { x: 0.3, z: -2.56 };                  // detrás del mostrador, al lado de la parrilla
+const FAB_C = { x: 0.22, z: -2.56 };                  // detrás del mostrador, al lado de la parrilla
 const FAB_M = { x: 0, z: 0.16 };                     // en la mesa, entre los dos
 const RAUL_5 = { x: -0.42, z: -1.12 }, FAB_5 = { x: 0.38, z: -0.98 };
 const RAUL_C = { x: -1.3, z: -1.12 };
@@ -74,7 +74,7 @@ let planoActual = "P1";
 const CAM_A = [0, 2.0, 4.5, 0, 1.14, 0.9, 44];                         // la mesa de frente (P1, P3c, Q3b)
 const CAM_A3 = [0, 2.4, 4.4, 0, 1.14, 0.95, 44];                     // más arriba: los platos a la vista
 const CAM_X = [0, 2.5, 2.5, 0, 0.8, 1.44, 40];                      // desde arriba
-const CAM_XP = [0, 2.42, 2.28, 0, 0.8, 1.32, 40];
+const CAM_XP = [0, 2.56, 2.36, 0, 0.8, 1.32, 40];
 const CAM_2D = [-0.27, 1.8, 2.05, -0.27, 1.38, -2.5, 41];             // Raúl y Fabián en la parrilla
 const CAM_G = [-0.5, 1.72, -0.35, -0.84, 1.34, -2.42, 45];            // Raúl con el corte en la pinza
 const CAM_GR = [-0.76, 1.98, -0.14, -0.86, 1.36, -2.3, 47];             // Raúl con los dos cortes en la parrilla
@@ -85,7 +85,7 @@ const CAM_C = [-1.3, 1.45, 1.02, -1.3, 1.08, -1.12, 44];              // el cier
 const CAM_AC = [0, 1.62, 4.1, 0, 1.12, 1.0, 45];
 const PLANOS = [
   // ---- parte 1 ----
-  ["P1", 0, [[0, ...CAM_A], [T.f3 - 0.5, ...push(CAM_A, 0.02)], [T.p2, ...push(CAM_A, 0.05)]]],
+  ["P1", 0, [[0, ...CAM_A], [T.f3 - 0.5, ...push(CAM_A, 0.02)], [T.p2, ...push(CAM_A, 0.035)]]],
   ["P2", T.p2, [[T.p2, ...CAM_2D], [T.p2g, ...push(CAM_2D, 0.05)]]],
   ["P2g", T.p2g, [[T.p2g, ...CAM_G], [T.p3, ...push(CAM_G, 0.06)]]],
   ["P3", T.p3, [[T.p3, ...CAM_A3], [T.p3x, ...push(CAM_A3, 0.05)]]],

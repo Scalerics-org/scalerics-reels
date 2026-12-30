@@ -58,21 +58,21 @@ function renderAt(tIn) {
   const LL = ["susana", "walter"], P_ = (k) => V3(PLATO_XZ[k][0], TY, PLATO_XZ[k][1]), N_Q = { susana: 1, walter: 3 };
   if (pa === "P1") for (const k of LL) { // el tenedor pincha el corte desde abajo: los dos literalmente iguales
     const s = LADO[k], h = manoPos(PJ[k], DENTRO[k]), d = V3(-s * 0.12, 1, 0.42).normalize(); cubEn(TEN[k], h, d, V3(0, -0.2, 1), 0.06); PL[k].visible = true; PL[k].position.copy(P_(k));
-    corte(k, 2, h.clone().addScaledVector(d, 0.325), { esc: 1.18, rx: -0.12, ry: 0, rz: 0 });
+    corte(k, 2, h.clone().addScaledVector(d, 0.325), { esc: 1.3, rx: -0.12, ry: 0, rz: 0 });
   }
   if (pa === "P3" || pa === "P3c") for (const k of LL) {
     const s = LADO[k], c = pa === "P3c", w = k === "walter", q = c ? !w : w; enPlato(k, q ? 5 : 0, P_(k), q ? { esc: 0.6 } : { esc: 0.8, esp: true });
     const h = manoPos(PJ[k], DENTRO[k]); if (c) cubEn(TEN[k], h, V3(-s * 0.8, -0.16, 0.02), V3(0, 1, 0.3), 0.02); else { cubEn(TEN[k], h, V3(s * 0.03, -1, 0.02), V3(0, 0.2, 1), 0.02); cubEn(CUC[k], manoPos(PJ[k], 1 - DENTRO[k]), V3(-s * 0.4, -0.9, 0.05), V3(0, 0, 1), 0.02); }
   }
   if (pa === "P3x") { // el cruce: el de Walter pasa por adelante y arriba; el de Susana, por atrás
-    for (const k of LL) { const s = LADO[k]; cubEn(TEN[k], V3(s * 0.25, TY + 0.012, 1.66), V3(-s * 1, 0, 0.12), V3(0, 1, 0)); cubEn(CUC[k], V3(s * 0.25, TY + 0.012, 1.74), V3(-s * 1, 0, 0.06), V3(0, 1, 0)); }
-    const u = eio(sg(t, T.cruza, T.cruza + 0.62)), a = Math.sin(Math.PI * u); LL.forEach((k, i) => { const o = OTRO[k], p = P_(k).lerp(P_(o), u); p.z += (i ? 0.2 : -0.17) * a; p.y += (i ? 0.1 : 0.03) * a; enPlato(k, i ? 5 : 0, p, { ...(i ? { esc: 0.6 } : { esc: 0.8, esp: true }), rx: -0.8 });
+    for (const k of LL) { const s = LADO[k]; cubEn(TEN[k], V3(s * 0.21, TY + 0.012, 1.66), V3(-s * 1, 0, 0.12), V3(0, 1, 0)); cubEn(CUC[k], V3(s * 0.21, TY + 0.012, 1.74), V3(-s * 1, 0, 0.06), V3(0, 1, 0)); }
+    const u = eio(sg(t, T.cruza, T.cruza + 0.62)), a = Math.sin(Math.PI * u); LL.forEach((k, i) => { const o = OTRO[k], p = P_(k).lerp(P_(o), u); p.z += (i ? 0.2 : -0.17) * a; p.y += (i ? 0.1 : 0.03) * a; enPlato(k, i ? 5 : 0, p, { ...(i ? { esc: 0.56 } : { esc: 0.72, esp: true }), rx: -0.8 });
       const M_ = MANOS_X[i], lado = i ? 1 : -1; M_.visible = true; M_.position.copy(p).add(V3(lado * 0.02, 0.07, -0.27)); const d = M_.position.clone().sub(V3(lado * 0.2, 1.32, 0.42)).normalize(); orientar(M_, d, V3(0, 1, 0.3)); });
   }
   if (pa === "P4p") { LL.forEach((k) => { const p = P_(k); p.x *= 0.94; p.z -= 0.16; const w = k === "walter"; enPlato(k, w ? 0 : 5, p, w ? { esc: 0.8, esp: true } : { esc: 0.6 }); cubEn(TEN[k], p.clone().add(V3(LADO[k] * 0.13, 0.04, 0.05)), V3(0, 0.12, -1), V3(0, 1, 0.1)); }); CARTERA.visible = true; susana.raiz.updateMatrixWorld(true); CARTERA.position.copy(manoPos(susana, 0).add(manoPos(susana, 1)).multiplyScalar(0.5)).add(V3(0.05, -0.03, 0.06)); CARTERA.rotation.set(0, 0.7, 0); }
   if (pa === "Q1") for (const k of LL) { PL[k].visible = true; PL[k].position.copy(P_(k)); CEL[k].scale.setScalar(1.45); pant(CEL[k], MENU_T); celEn(CEL[k], PJ[k], 2, frenteDe(PJ[k]).multiplyScalar(-1).add(V3(0, 0.55, 0)).normalize(), V3(0, 1, 0), 0.07); }
   if (pa === "Q3" || pa === "Q3i" || pa === "Q3b") for (const k of LL) {
-    const s = LADO[k], p = pa === "Q3" ? platoQ3(k, t) : P_(k); enPlato(k, N_Q[k], p, { esp: k === "susana", rx: cenital ? -0.8 : -0.6, esc: cenital ? 0.76 : 0.8 });
+    const s = LADO[k], p = pa === "Q3" ? platoQ3(k, t) : P_(k); enPlato(k, N_Q[k], p, { esp: k === "susana", rx: cenital ? -0.8 : -0.6, esc: cenital ? 0.7 : 0.8 });
     CEL[k].visible = true; CEL[k].scale.setScalar(cenital ? 2.1 : 1.9); pant(CEL[k], FOTO_T[k]); CEL[k].position.set(s * 0.212, TY + 0.055, 1.8); CEL[k].rotation.set(-Math.PI / 2 + 0.3, 0, 0);
     if (pa === "Q3b") cubEn(TEN[k], manoPos(PJ[k], DENTRO[k]), V3(-s * 0.8, -0.16, 0.02), V3(0, 1, 0.3), 0.02);
   }
@@ -110,7 +110,7 @@ function renderAt(tIn) {
     if (pa === "P3") { habla("w8", walter, T.w8, { sobre: 130, hasta: T.s9 - 0.05 }); habla("s9", susana, T.s9, { sobre: 130 }); }
     if (pa === "P3c" && t >= T.coro - 0.04) ponerCoro(ent(T.coro - 0.04));
     if (pa === "P4") { habla("r11a", raul, T.r11, { hasta: T.r11 + CORTE.r11 - 0.06 }); if (t >= T.r11 + CORTE.r11 - 0.06 && t < T.f12 - 0.05) hablar(GL.r11, raul, ent(T.r11 + CORTE.r11 - 0.06), 1, 0, 230, 1860, 90); habla("f12", fabian, T.f12); }
-    if (pa === "P4p") rot(ROT_.plata, T.rot, 1430);
+    if (pa === "P4p") rot(ROT_.plata, T.rot, 1510);
     if (pa === "Q1w") { suelta("w14", T.w14, 540, 1580, null, T.barr); suelta("s15", T.s15, 540, 1580, null); }
     if (pa === "Q2") habla("f16", fabian, T.f16);
     if (pa === "Q2r") habla("r17", raul, T.r17);
