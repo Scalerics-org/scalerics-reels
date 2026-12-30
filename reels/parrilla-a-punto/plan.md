@@ -1,5 +1,13 @@
 # parrilla-a-punto · plan · PARRILLAS, dolor + solución (3D real), ~51,0 s estimados
 
+> **Lo construido (r1, 30-12) manda sobre lo de abajo.** 51,5 s · parte 1 0-21,4 · cartel 21,4-23,9 · parte 2 23,9-48,6 · cierre 2,8 · parte 2 + cierre 54 %. Los tiempos reales están en `NOTAS-constructor.md` y en `guion.txt`; los de abajo eran la estimación.
+> - Sin Q4 (el resumen "Cortes: 46"): quedó afuera por duración. "Buen provecho." está.
+> - Q3: "El tuyo está crudo." / "El tuyo está seco.", cada una con su plano cercano; los dos vuelven contentos a su plato.
+> - Plata: "Pidieron 2 entrecots. Salieron 3." / "$ 1.900" / "sin cobrar".
+> - Rótulos: "Elegís el punto por foto" (celular de la mesa) y "Le llega así a la parrilla" (el pedido).
+> - El crudo es rojo carne oscuro, no violeta. A las 21:42 los dos cortes están crudos en la parrilla. Sin tira de asado: chorizos y morcillas.
+> - Parrilla y mostrador: los dos detrás de la parrilla, con las brasas en primer término. En la mesa, panera y chimichurri.
+
 **De qué trata.** Dos entrecots idénticos: para Walter está crudo, para Susana está seco. Los dos lo pidieron "a punto". Raúl: "¿A punto de qué?". Uno vuelve al fuego y se pasa; el otro no se puede descocinar y sale uno nuevo, crudo. Fabián cruza los platos: "Está frío.". Parte 2: el punto se elige tocando una foto. Los dos vuelven a decir "a punto" y tocan fotos distintas. A la parrilla llega cada uno con su foto.
 
 - **Producto:** sistema de pedido a medida, con el punto elegido por foto. Qué hace y qué no se promete: `fuentes.md`.
@@ -32,8 +40,8 @@
 | 17-raul | Iapetus | Son distintos. | Q2 (remate) |
 | 18-walter | Umbriel | A punto. | Q3 |
 | 19-susana | Sulafat | A punto. | Q3 |
-| 20-walter | Umbriel | Eso está crudo. | Q3 |
-| 21-susana | Sulafat | Eso está seco. | Q3 (remate) |
+| 20-walter | Umbriel | El tuyo está crudo. | Q3 |
+| 21-susana | Sulafat | El tuyo está seco. | Q3 (remate) |
 | 22-fabian | Achird | Buen provecho. | Q3 |
 | 23-fabian | Achird | ¿Cómo venís, Raúl? | Q5 |
 | 24-raul | Iapetus | A punto. | Q5 |
@@ -56,17 +64,16 @@ Burbujas y chips ≥ 48 px; rótulos ≥ 46 px; interfaz ≥ 44 px, medidos en e
 |---|---|---|
 | **P1** 0-4,6 | `CAM_A`. Los dos tenedores ya levantados en el segundo 0. En la mirada de Fabián, push-in suave a los cortes | "PARRILLAS" ≥ 130 px hasta 1,4 s; después chip "Sábado, 21:40." Burbujas arriba de cada uno, a los costados |
 | **P2** 4,6-10,6 | A dos, `CAM_2D` de la base: Raúl detrás de las brasas, Fabián detrás del mostrador con un plato en cada mano (2,2) · Fabián levanta uno y después el otro (1,8) · medio de Raúl, `CAM_G`: el corte cuelga de la pinza, lo gira, pausa, 07 (2,0) | "¿Cómo lo descocino?" ≥ 100 px |
-| **P3** 10,6-16,8 | `CAM_A` más abierto, los platos en la mesa con los cortes a la vista: uno oscuro y 25 % más chico, uno violeta (2,4) · inserto cenital: las manos de Fabián cruzan los platos (1,1) · los dos mastican, se frenan, se miran (0,7) · 10 (1,0) | Chip "21:58." Una sola burbuja con dos colas: "Está frío." ≥ 110 px |
-| **P4** 16,8-20,8 | `CAM_2D`: 11, la mirada al salón, 12 (2,0) · general de la mesa con los platos corridos al medio (2,0 + lo que dé el iris) | "De irse." ≥ 120 px. Rótulo rojo apagado, los tres renglones juntos; "$ 2.850" ≥ 160 px |
+| **P3** 10,6-16,8 | `CAM_A` más abierto, los platos en la mesa con los cortes a la vista: uno oscuro y 25 % más chico, uno rojo oscuro (2,4) · inserto cenital: las manos de Fabián cruzan los platos (1,1) · los dos mastican, se frenan, se miran (0,7) · 10 (1,0) | Chip "21:58." Una sola burbuja con dos colas: "Está frío." ≥ 110 px |
+| **P4** 16,8-20,8 | `CAM_2D`: 11, la mirada al salón, 12 (2,0) · general de la mesa con los platos corridos al medio (2,0 + lo que dé el iris) | "De irse." ≥ 120 px. Rótulo rojo apagado, los tres renglones juntos; "$ 1.900" ≥ 160 px |
 | **Cartel** 20,8-23,1 | - | "Una foto" / "del punto" / "más tarde…" |
 | **Q1** 23,1-28,3 | General con los celulares (0,9) · celular de Walter a pantalla llena, con mano (2,4) · barrido a la de Susana (1,9) | Chip "Otro sábado, 21:40." "¿Cómo lo querés?" ≥ 90 px. Cuatro fotos en 2 × 2, ≥ 380 px de lado, nombre ≥ 54 px. El nombre del que elige, arriba |
 | **Q2** 28,3-33,0 | `CAM_2D`, el celular en el atril (1,4) · pantalla llena (2,0) · medio de Raúl, 17 (1,3) | "Mesa 5 · 21:42". Dos tarjetas apiladas: foto ≥ 420 px, nombre ≥ 90 px, "silla 1" y punto ≥ 60 px |
 | **Q3** 33,0-41,9 | `CAM_A`: Fabián apoya los platos (1,2) · inserto cenital (1,4) · `CAM_A`, 18 y 19 (1,8) · la mirada cruzada, 20 y 21 (3,2) · medio de Fabián, 22 (1,3) | Chip "21:58." Rótulo verde "Cada plato, a su silla". En el inserto, cada corte con su celular al lado |
-| **Q4** 41,9-43,2 | Celular de Raúl a pantalla llena | "Sábado" / "Cortes: 46" / "Volvieron: 1" ≥ 130 px |
 | **Q5** 43,2-48,2 | `CAM_5` de la base: los dos (3,3) · en la pausa, corte a `CAM_5R`, más abierto para que entre la mano de Fabián con la pinza (1,7) | Chip "Sábado, 23:50." "De irme." ≥ 120 px |
 | **Cierre** 48,2-51,0 | `CAM_C`: Raúl a cámara; push-in suave | Tarjeta del guion |
 
-**Prueba sin sonido:** dos cortes iguales, "crudo" y "seco" → "¿A punto de qué?" → el corte colgando, "¿Cómo lo descocino?" → uno negro y uno violeta, cambiados → "Está frío." → "De irse.", $ 2.850 → cuatro fotos, dos dedos, dos fotos distintas → la parrilla las ve → cada plato igual a su foto → "Eso está crudo." / "Eso está seco." → Raúl se va, Fabián con la pinza.
+**Prueba sin sonido:** dos cortes iguales, "crudo" y "seco" → "¿A punto de qué?" → el corte colgando, "¿Cómo lo descocino?" → uno negro y uno rojo oscuro, cambiados → "Está frío." → "De irse.", $ 1.900 → cuatro fotos, dos dedos, dos fotos distintas → la parrilla las ve → cada plato igual a su foto → "El tuyo está crudo." / "El tuyo está seco." → Raúl se va, Fabián con la pinza.
 
 ## Objetos 3D
 **Base: copia de `reels/parrilla-quien-trabaja`** (28-12, el salón más nuevo). Tiene `partes/src/00-cab.js` a `06-render.js` (verificado), `mk.sh`, `pk.sh`, `cxc.sh`, `snap.sh`, `pasada-snap.sh`, `paso10.sh`, `wip.sh` y **los cuatro personajes de este reel, ya sentados y ubicados**. Las líneas son de `partes/src/`: editar siempre ahí, nunca `assets/tres.js`. En `wip.sh`, cambiar el slug y la sesión.
@@ -117,9 +124,8 @@ La música se corta en la pausa de "Está frío.", en la de "De irse." y en la d
 - Q3 tiene que mostrar los dos platos en cuadro mientras dicen la 20 y la 21, y los ojos en el plato ajeno: si no, el remate no se entiende.
 - En Q1, el dedo llega **con** la palabra: "A punto." y toque a la vez, sobre un nombre que no es "a punto". Es el chiste de la pantalla.
 - Q1 lleva título, cuatro fotos y nada más. Sin carrito, sin menú, sin guarnición.
-- "Volvieron: 1" no se corrige a 0.
 
 ## Portada
 Cuadro limpio de P1 (~0,8 s, `fondo_limpio`, sin rubro, burbujas ni logo): los dos cortes en los tenedores, llenando la mitad de arriba, con Walter y Susana atrás. Puede necesitar cámara propia: copiar `partes/portada.sh` de la base.
 `chica` "Son iguales." · `grande` "¿A punto de qué?" · `sello` "PARRILLAS" · acento y sello `#5ce611` · fondo `#0b1220` · velo "11,18,32". Copiar el `portada.json` de la base y cambiar `t` y los textos. Son cuatro palabras cortas, en dos renglones ("¿A punto" / "de qué?"); si no entra bien grande, "¿A punto?".
-No mostrar el corte violeta ni las fotos del celular: queman la mitad del reel.
+No mostrar el corte crudo ni las fotos del celular: queman la mitad del reel.

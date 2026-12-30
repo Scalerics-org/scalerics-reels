@@ -18,7 +18,7 @@ Es la frase que un parrillero le manda a otro. Sola no se entiende: hace falta s
 - **"Ahora está seco." / "Ahora está crudo."** Las quejas cambiaron de dueño.
 - **Fabián cruza los platos, sin decir nada. Pausa. A coro: "Está frío."** Por fin están de acuerdo.
 - **"¿Y? ¿A punto?" / pausa / "De irse."** Contesta la pregunta que quedó abierta a los 6 s.
-- **Parte 2: cada uno feliz con su plato, miran el del otro: "Eso está crudo." / "Eso está seco."** Las dos frases del cuadro 0, ahora sin problema.
+- **Parte 2: cada uno feliz con su plato, miran el del otro: "El tuyo está crudo." / "El tuyo está seco."** Las dos frases del cuadro 0, ahora sin problema.
 - **Final: "¿Cómo venís, Raúl?" / "A punto." / "¿A punto de qué?" / pausa / "De irme."** Con la pinza ya en la mano de Fabián.
 
 ## Las frases que vuelven
@@ -49,5 +49,5 @@ Es la frase que un parrillero le manda a otro. Sola no se entiende: hace falta s
 - Eran cuatro personas en la mesa pidiendo "a punto": el mismo chiste cuatro veces y cuatro muñecos. Con dos alcanza, y quedan cuatro personajes en todo el reel.
 - El reel abría con el pedido. Ahora abre con la queja.
 - La foto que faltaba en el menú: una de las cuatro se iba a llamar "A punto". Salió: es justo la palabra que no alcanza. En la pantalla no aparece.
-- El resumen decía "Volvieron: 0". Ningún dueño lo cree. Ahora dice 1.
+- El resumen del sábado ("Volvieron: 1") quedó afuera por duración.
 - **¿Se lo manda a otro?** Sí: por "¿Cómo lo descocino?" y por "Está frío.". **¿Pega?** Si se respeta el silencio antes de "Está frío." y el de "De irse.".

@@ -1,7 +1,7 @@
 // =====================================================================================================
 // LA MESA: Susana a la izquierda, Walter a la derecha; la punta de cámara, libre. Detrás, el pasillo por donde cruza Fabián.
 // =====================================================================================================
-const TW = 0.76, TH = 0.74, TZ0 = 0.72, TZ1 = 2.42, SX = 0.6;
+const TW = 0.76, TH = 0.74, TZ0 = 0.72, TZ1 = 2.42, SX = 0.615;
 const ASI = { susana: { x: -SX, z: 1.2, g: Math.PI / 2 }, walter: { x: SX, z: 1.24, g: -Math.PI / 2 } };
 const MANTEL5 = MANTEL, FALDA = mat(0x24385c, 0.9);
 const MESA5 = new THREE.Group(); scene.add(MESA5);
@@ -46,7 +46,7 @@ const minT = (dib) => lienzo(500, 980, (x, w, h) => { x.fillStyle = "#efeee5"; x
 const cabM = (x, w, a) => { x.fillStyle = "#efeee5"; ajustar(x, a, 900, 84, w - 60); x.fillText(a, w / 2, 80); };
 const CEL_R = crearCelular(minT(() => {}), 0x23262c, 0.09, 0.176); CEL_R.scale.setScalar(1.7); scene.add(CEL_R);
 { CEL_R.children[0].material = mat(0x4a5568, 0.45); CEL_R.add(mesh(rbox(0.026, 0.034, 0.006, 0.005), mat(C.navy, 0.4), 0.02, 0.055, -0.008)); for (const y of [0.063, 0.047]) { const l = mesh(new THREE.CylinderGeometry(0.0062, 0.0062, 0.004, 16), mat(0x8fb0d0, 0.2), 0.02, y, -0.012); l.rotation.x = Math.PI / 2; CEL_R.add(l); } }
-const ATRIL = new THREE.Group(); scene.add(ATRIL); const ATR = { x: -0.12, y: MOS.alto + 0.003, z: MOS.z + 0.08 };
+const ATRIL = new THREE.Group(); scene.add(ATRIL); const ATR = { x: 0.3, y: MOS.alto + 0.003, z: MOS.z + 0.08 };
 { ATRIL.add(caja(0.2, 0.05, 0.1, MADERA, 0, 0.025, -0.03, 0.01)); ATRIL.add(caja(0.2, 0.03, 0.02, MADERA, 0, 0.055, 0.028, 0.006)); ATRIL.position.set(ATR.x, ATR.y, ATR.z); ATRIL.rotation.y = -0.05; sombras(ATRIL); }
 // ---- lo que hay sobre la mesa: dos vasos. Los platos, los cortes y los cubiertos se ubican en cada cuadro (06-render) ----
 const SERVIDA = new THREE.Group(); scene.add(SERVIDA);
@@ -75,10 +75,23 @@ for (const [x, z, y] of [[-0.62, -0.7, 2.55], [0.42, -0.9, 2.62]]) { COLGANTES.a
 COLGANTES.traverse((o) => { o.castShadow = false; });
 // la carne sobre las brasas
 {
-  const y = 0.012, G = new THREE.Group(); PARR.add(G);
-  for (let i = 0; i < 2; i++) { const t = crearTira(0.52); t.position.set(0.2 + (i % 2) * 0.03, y, -0.27 + i * 0.13); G.add(t); }
-  for (let i = 0; i < 6; i++) { const c = crearEmbutido(0.2, 0.028, CHORIZO, 0.03 * (i % 2 ? 1 : -1), "chorizo"); c.position.set(-0.62 + i * 0.09, y, -0.22); c.rotation.y = Math.PI / 2 + (i % 2 ? 0.08 : -0.08); G.add(c); }
+  const y = 0.012, G = new THREE.Group(); PARR.add(G);   // (r1) chorizos y morcillas atrás y a los costados; el medio de adelante queda libre para los entrecots
+  for (let i = 0; i < 9; i++) { const c = crearEmbutido(0.2, 0.03, i % 4 === 3 ? MORCILLA : CHORIZO, 0.03 * (i % 2 ? 1 : -1), i % 4 === 3 ? false : "chorizo"); c.position.set(-0.6 + i * 0.15, y, -0.2); c.rotation.y = Math.PI / 2 + (i % 2 ? 0.1 : -0.08); G.add(c); }
+  for (let i = 0; i < 3; i++) { const c = crearEmbutido(0.2, 0.03, CHORIZO, 0.03 * (i % 2 ? 1 : -1), "chorizo"); c.position.set(0.32 + i * 0.13, y, 0.13); c.rotation.y = Math.PI / 2 + (i % 2 ? 0.1 : -0.08); G.add(c); }
   sombras(G); PARR.remove(CARNE_LL, CARNE_POCA);
+}
+BRASERO.visible = false;   // (r1) la parrilla entera es reja y brasas: sin el cesto de leña
+// (r1) lo que llena la punta de la mesa: la panera, el chimichurri con su cucharita y una copa de tinto (genéricos)
+const PRIMER = new THREE.Group(); scene.add(PRIMER);
+{
+  const mimbre = mat(0xb98a4e, 0.8), mimbre2 = mat(0x9a6e3a, 0.85), pan = mat(0xd9a45a, 0.75), miga = mat(0xf3e3bd, 0.9), p = new THREE.Group(); PRIMER.add(p); p.position.set(0.17, TY, 2.12); p.rotation.y = -0.25;
+  const cu = mesh(new THREE.CylinderGeometry(0.15, 0.115, 0.08, 28, 1, true), mimbre, 0, 0.04, 0); cu.material.side = THREE.DoubleSide; cu.scale.set(1.15, 1, 0.8); p.add(cu); const fo = mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.01, 24), mimbre2, 0, 0.006, 0); fo.scale.set(1.15, 1, 0.8); p.add(fo);
+  for (const y of [0.012, 0.042, 0.078]) { const a = mesh(new THREE.TorusGeometry(0.117 + y * 0.43, 0.009, 8, 32), y === 0.042 ? mimbre2 : mimbre, 0, y, 0); a.rotation.x = Math.PI / 2; a.scale.set(1.15, 0.8, 1); p.add(a); }
+  for (const [x, z, r, t] of [[-0.085, 0.0, 0.3, 0.5], [-0.03, 0.012, 0.15, 0.3], [0.03, -0.005, -0.1, 0.1], [0.088, 0.01, -0.3, -0.25]]) { const g = new THREE.Group(); const c = mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.034, 24), pan); c.rotation.x = Math.PI / 2; g.add(c); for (const s of [-1, 1]) { const m = mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.002, 24), miga, 0, 0, s * 0.0175); m.rotation.x = Math.PI / 2; g.add(m); } g.scale.set(1, 1.15, 1); g.position.set(x, 0.088, z); g.rotation.set(-0.35, r, t, "YXZ"); p.add(g); }
+  const q = new THREE.Group(); PRIMER.add(q); q.position.set(-0.2, TY, 2.13); const salsa = lienzo(256, 256, (x, w) => { x.fillStyle = "#5f7a22"; x.fillRect(0, 0, w, w); semilla = 19; for (let i = 0; i < 420; i++) { x.fillStyle = ["#2f5a16", "#86a83a", "#3f6f1e", "#c9b45a", "#a8452c"][i % 21 === 0 ? 4 : i % 4]; x.save(); x.translate(az() * w, az() * w); x.rotate(az() * 3); x.fillRect(-6, -3, 6 + az() * 9, 4 + az() * 4); x.restore(); } });
+  const bo = [[0, 0], [0.045, 0], [0.075, 0.03], [0.082, 0.062], [0.076, 0.062], [0.068, 0.034], [0, 0.02]].map(([r, y]) => new THREE.Vector2(r, y)); const bm = mesh(new THREE.LatheGeometry(bo, 32), mat(0xf6f4ec, 0.35)); bm.material.side = THREE.DoubleSide; q.add(bm); const sa = mesh(new THREE.CircleGeometry(0.074, 32), new THREE.MeshStandardMaterial({ map: salsa, roughness: 0.35 }), 0, 0.048, 0); sa.rotation.x = -Math.PI / 2; q.add(sa);
+  const cc = caja(0.012, 0.13, 0.006, mat(0xd4d8de, 0.28, { metalness: 0.45 }), 0.05, 0.095, -0.01, 0.003); cc.rotation.z = -0.75; q.add(cc);
+  sombras(PRIMER);
 }
 fusionar(SET, [PARR, BRASERO, PUERTA_HOJA]); fusionar(PARR);
 // ---- la mano de Raúl que toca [Aprobar] (taller-la-traje-yo) ----

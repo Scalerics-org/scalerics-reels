@@ -20,7 +20,7 @@ v 01-walter-b   w1  1.0                       # "Está crudo."
 v 02-susana-a   s2  1.0                       # "Está seco."
 v 03-fabian-a   f3  1.0                       # "Son iguales."
 v 04-fabian-a   f4  1.06 0.689:0.971:0.1      # "Los dos, a punto."
-v 05-raul-b     r5  1.0                       # "¿A punto de qué?"
+v 05-raul-a     r5  1.0                       # "¿A punto de qué?"
 v 06-fabian-a   f6  1.08 0.411:0.846:0.14 1.348:2.056:0.3   # "Uno, más. El otro, menos."
 v 07-raul-a     r7  1.0                       # "¿Cómo lo descocino?"
 v 08-walter-a   w8  1.0                       # "Ahora está seco."
@@ -36,9 +36,9 @@ v 16-fabian-b   f16 1.1 0.673:0.854:0.08     # "Raúl, dos a punto."
 v 17-raul-a     r17 1.0                       # "Son distintos."
 v 18-walter-b   w18 1.0                       # "A punto." (prueba)
 v 19-susana-a   s19 1.0 0.147:0.379:0.1       # "A punto." (prueba)
-v 20-walter-a   w20 1.0                       # "Eso está crudo."
-v 21-susana-a   s21 1.0                       # "Eso está seco."
-# 22 "Buen provecho." quedó afuera por duración (tomas grabadas; queda la sonrisa de Fabián)
+v 28-walter-b   w20 1.0                       # "El tuyo está crudo." (r1)
+v 29-susana-a   s21 1.0  0.912:1.035:0.08     # "El tuyo está seco." (r1)
+v 22-fabian-a   f22 1.0                       # "Buen provecho." (r1: vuelve)
 v 23-fabian-c   f23 1.08                      # "¿Cómo venís, Raúl?"
 v 24-raul-b     r24 1.08 0.231:0.438:0.09      # "A punto."
 v 25-fabian-a   f25 1.0                       # "¿A punto de qué?"
@@ -51,6 +51,7 @@ for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i partes/tmp/n.wav -af "volume=$(echo "-16 - ($M)" | bc)dB,alimiter=limit=0.89:level=false" -ar 48000 -ac 1 $f
   python3 partes/entrada.py $f; python3 partes/desclic.py $f; python3 partes/deglitch.py $f $f > /dev/null   # (r1) el silenceremove de acá arriba vuelve a dejar la muestra en cero
 done
+ffmpeg -loglevel error -y -i assets/voice/f12.wav -af "volume='if(lt(t,0.12),2.4,if(lt(t,0.16),2.4-1.4*(t-0.12)/0.04,1))':eval=frame" partes/tmp/f12.wav && mv partes/tmp/f12.wav assets/voice/f12.wav   # (r1) el "De" de "De irse." estaba 18 dB abajo
 python3 partes/coro.py; rm assets/voice/c[ws].wav   # Walter y Susana a coro, alineados en la "f"
 node -e '
 const fs=require("fs");

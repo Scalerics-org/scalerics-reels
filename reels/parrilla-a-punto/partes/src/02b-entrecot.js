@@ -22,7 +22,7 @@ const enCampo = (() => { // la distancia de cada píxel al canto, una sola vez p
 })();
 const hexRGB = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const EN_N = [
-  { cr: "#7a4a3c", cr2: "#96584c", ban: "#a04a50", cen: "#86203e", e0: 0.004, e1: 0.02, gr: "#f0dfd0" },
+  { cr: "#6e3a2c", cr2: "#8a4a3a", ban: "#a83c34", cen: "#9a2422", e0: 0.004, e1: 0.02, gr: "#efd9b8" },
   { cr: "#3a1c0e", cr2: "#6f3c1e", ban: "#a8664e", cen: "#c43a40", e0: 0.011, e1: 0.036, gr: "#f0d9a4" },
   { cr: "#371a0d", cr2: "#6f3c1e", ban: "#a87558", cen: "#ec8c88", e0: 0.015, e1: 0.05, gr: "#efd69c" },
   { cr: "#33180c", cr2: "#6a3a1d", ban: "#a97f63", cen: "#e2a096", e0: 0.052, e1: 0.074, gr: "#ecd096" },
@@ -69,7 +69,7 @@ const enGeo = (() => {
   return { cuerpo: mk(cor, uvC, idx), tapa: mk(tap, uvT, it) };
 })();
 const EN_MAT = EN_N.map((_, n) => { const t = lienzo(EN_TW, EN_TH, (x) => pintarCorte(x, n)), c = lienzo(512, 256, (x, w, h) => pintarCostra(x, w, h, n)); c.wrapS = c.wrapT = THREE.ClampToEdgeWrapping;
-  return { tapa: new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.4, color: 0xc4c4c4, roughness: n === 0 || n > 3 ? 0.85 : 0.5 }), costra: new THREE.MeshStandardMaterial({ map: c, roughness: n === 5 ? 0.95 : 0.6, side: THREE.DoubleSide }), t }; });
+  return { tapa: new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.4, color: 0xc4c4c4, roughness: n > 3 ? 0.85 : n === 0 ? 0.72 : 0.5 }), costra: new THREE.MeshStandardMaterial({ map: c, roughness: n === 5 ? 0.95 : 0.6, side: THREE.DoubleSide }), t }; });
 function crearEntrecot(nivel, espejo = false) { // el origen, en el centro del corte
   const g = new THREE.Group(), a = new THREE.Mesh(enGeo.cuerpo, EN_MAT[nivel].costra), b = new THREE.Mesh(enGeo.tapa, EN_MAT[nivel].tapa); g.add(a, b); sombras(g); b.castShadow = false; if (espejo) g.scale.x = -1; const G = new THREE.Group(); G.add(g); G.userData = { a, b }; return G;
 }

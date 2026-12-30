@@ -13,19 +13,18 @@ En pantalla y en la voz **no hay estadísticas ni afirmaciones externas**. Es un
 ## La escala del reel (la carne tiene que cerrar)
 | nivel | color del corte | dónde |
 |---|---|---|
-| 0 crudo | violeta rojizo, casi sin costra | el segundo de Susana (P3) |
+| 0 crudo | rojo carne oscuro, casi sin costra | el segundo de Susana (P3) |
 | 1 "Jugoso" | rojo | lo que quería Susana; su plato en Q3 |
 | 2 "Rosado" | rosado | los dos del cuadro 0 |
 | 3 "Apenas rosado" | marrón claro con una línea rosada | lo que quería Walter; su plato en Q3 |
 | 4 "Bien cocido" | marrón gris, parejo | foto del menú; más tostado y más chico, el segundo de Walter (P3) |
-- Nivel 2: a Walter (quiere 3) le parece crudo; a Susana (quiere 1), seco. Cada uno en Q3 mira el del otro y dice lo mismo que en el cuadro 0.
+- Nivel 2: a Walter (quiere 3) le parece crudo; a Susana (quiere 1), seco. Cada uno en Q3 mira el del otro ("El tuyo está crudo." / "El tuyo está seco.") y vuelve contento al suyo.
 
 ## Las cuentas del caso (inventadas)
 - **Entrecot $ 950:** el de `parrilla-la-cuenta` y `parrilla-no-quedo`. En los dos `fuentes.md` está el rango: Grupo Dicas da $ 900 a 1.500 para cortes clásicos en parrillas de Montevideo (sin fecha clara). Hoy la búsqueda volvió a dar esa página; no apareció una carta de parrilla de 2026 con entrecot, vacío y tira. No decir "precio de mercado". https://www.grupodicas.com/top-5-lugares-para-comer-parrilla-em-montevideu/
-- **Salieron 3:** los dos primeros y el nuevo de Susana. El de Walter es el mismo, que volvió al fuego. 3 × $ 950 = **$ 2.850**, a precio de carta.
-- **"No se cobró ninguno":** lo decidió Raúl. Es lo que dejó de cobrar, no ganancia perdida ni costo de la carne: no escribir "perdiste $ 2.850".
-- **Resumen de Q4:** 46 cortes, volvió 1. Del caso. No es un resultado prometido.
-- Horas: parte 1, 21:40 la queja y 21:58 la segunda vuelta. Parte 2, 21:40 eligen, 21:42 está en la parrilla, 21:58 llegan los platos: 16 minutos.
+- **Salieron 3:** los dos primeros y el nuevo de Susana. El de Walter es el mismo, que volvió al fuego.
+- **"$ 1.900 sin cobrar":** los dos que se pidieron, 2 × $ 950, a precio de carta. El tercero nunca se iba a cobrar. No es ganancia perdida ni costo de la carne: no escribir "perdiste $ 1.900".
+- Horas: parte 1, 21:40 la queja y 21:58 la segunda vuelta. Parte 2, 21:40 eligen, 21:42 están crudos sobre el fuego, 21:58 llegan los platos: 16 minutos.
 
 ## El producto existe (que sea realizable)
 - **Foto en cada opción:** Square, ayuda (leída): los modificadores aceptan imagen ("Cart and Modifier Images: 500 x 500 pixels"). https://squareup.com/help/us/en/article/8478-upload-and-manage-menu-images-for-square-for-franchises · DoorDash, documentación (solo el resumen del buscador): fotos por opción. https://developer.doordash.com/docs/marketplace/how_to/integrated_modifier_images
@@ -35,7 +34,7 @@ En pantalla y en la voz **no hay estadísticas ni afirmaciones externas**. Es un
 
 ## Lo que se dice y lo que no se promete
 - El dueño saca las fotos de sus propios cortes, una sola vez. Cada comensal pone su nombre y su silla, elige el corte y toca la foto. A la parrilla llega con foto, nombre, silla y hora.
-- **No promete** que la carne salga igual a la foto: eso lo hace el parrillero. Lo que cambia es que los dos miran la misma foto. Por eso "Volvieron: 1".
+- **No promete** que la carne salga igual a la foto: eso lo hace el parrillero. Lo que cambia es que los dos miran la misma foto. Ni en pantalla ni en la voz se dice que no vuelva ninguno.
 - No mide la temperatura ni cocina nada. No es un agente de IA.
 - **En comentarios, no recomendar un punto como más seguro ni dar temperaturas:** no se asesora sobre seguridad alimentaria.
 
