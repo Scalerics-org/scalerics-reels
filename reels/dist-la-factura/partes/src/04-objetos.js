@@ -105,9 +105,10 @@ function crearPinza(piel) {
   const g = new THREE.Group(), m = mat(piel, 0.55), so = mat(new THREE.Color(piel).multiplyScalar(0.8).getHex(), 0.6), un = mat(new THREE.Color(piel).lerp(new THREE.Color(0xffffff), 0.45).getHex(), 0.4);
   const cap = (r, a, c) => { const d = c.clone().sub(a), o = mesh(new THREE.CapsuleGeometry(r, d.length(), 6, 16), m); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); g.add(o); };
   g.add(mesh(rbox(0.115, 0.12, 0.075, 0.034, 4), m, 0, 0.05, 0)); for (let i = 0; i < 3; i++) { g.add(mesh(new THREE.CapsuleGeometry(0.0175, 0.045, 5, 12), m, 0.012 + i * 0.024, 0.075 - i * 0.006, 0.036)); if (i) g.add(caja(0.003, 0.05, 0.004, so, 0.0 + i * 0.024, 0.072, 0.052, 0.001)); }
-  cap(0.0175, V3(-0.018, 0.1, 0.01), V3(-0.03, 0.17, 0.016)); cap(0.0165, V3(-0.03, 0.17, 0.016), V3(-0.082, 0.2, 0.02));          // el índice, doblado hacia el pulgar
-  cap(0.0185, V3(-0.045, 0.03, 0.01), V3(-0.098, 0.066, 0.016)); cap(0.0175, V3(-0.098, 0.066, 0.016), V3(-0.112, 0.112, 0.02));   // el pulgar
-  const u1 = mesh(new THREE.SphereGeometry(1, 12, 8).scale(0.013, 0.01, 0.005), un, -0.08, 0.202, 0.0345); g.add(u1); const u2 = mesh(new THREE.SphereGeometry(1, 12, 8).scale(0.011, 0.014, 0.005), un, -0.112, 0.11, 0.035); g.add(u2);
+  // el índice sale para el costado y el pulgar, paralelo por abajo: entre las dos yemas queda un huequito (así de chiquita)
+  cap(0.018, V3(-0.02, 0.1, 0.012), V3(-0.055, 0.142, 0.02)); cap(0.0168, V3(-0.055, 0.142, 0.02), V3(-0.12, 0.128, 0.024));
+  cap(0.0195, V3(-0.035, 0.02, 0.01), V3(-0.075, 0.032, 0.02)); cap(0.0182, V3(-0.075, 0.032, 0.02), V3(-0.125, 0.062, 0.024));
+  g.add(mesh(new THREE.SphereGeometry(1, 12, 8).scale(0.013, 0.008, 0.005), un, -0.124, 0.137, 0.036)); g.add(mesh(new THREE.SphereGeometry(1, 12, 8).scale(0.013, 0.008, 0.005), un, -0.126, 0.054, 0.0375));
   return sombras(g);
 }
 const PINZA = crearPinza(ELENCO.empleado.piel); scene.add(PINZA);

@@ -32,7 +32,7 @@ const CAM_H = [CX - 0.2, 1.72, 1.5, CX - 0.2, 1.62, -1.5, 46];                 /
 const CAM_L = [CX, 1.75, 6.15, CX, 2.4, LZ, 46];                                // el encuadre madre de la lona (P3, Q4)
 const CAM_P2 = [CX, 2.3, 4.4, CX, 2.9, LZ, 46];                                 // la caída, más cerca (P2)
 const CAM_4 = [CX + 1.42, 1.72, 3.75, CX + 1.42, 2.12, -0.8, 46];                // Héctor sale por el costado (P4)
-const CAM_4B = [CX + 1.72, 1.78, 0.98, CX + 1.82, 1.72, -1.12, 44];              // Héctor solo (P4b)
+const CAM_4B = [CX + 1.86, 1.78, 1.0, CX + 1.93, 1.72, -1.12, 44];              // Héctor solo (P4b)
 const CAM_5 = [CX + 0.66, 1.85, 3.1, CX + 0.66, 1.25, -0.3, 44];                  // Rubén quieto, Nico entra (P5)
 const CAM_2H = [CX - 0.52, 1.78, 0.6, CX - 0.52, 1.7, -1.65, 44];               // Héctor agarrado (Q2h)
 const CAM_C = [CX + 0.02, 2.0, 2.15, CX + 0.02, 0.98, -0.55, 46];                // el cierre
@@ -56,7 +56,7 @@ const PLANOS = [
   ["Q2h", T.q2h, fijo(T.q2h, CAM_2H, T.q3, 0.05)],
   ["Q3", T.q3, "partida"],
   ["Q3c", T.q3c, "cel"],
-  ["Q4", T.q4, [[T.q4, ...push(CAM_L, 0.17, 0).map((v, i) => (i === 1 || i === 4 ? v - 0.35 : v))], [T.tira - 0.35, ...push(CAM_L, 0.15, 0).map((v, i) => (i === 1 || i === 4 ? v - 0.32 : v))], [T.tira + 0.3, ...CAM_L], [T.c, ...push(CAM_L, 0.03, 0)]]],
+  ["Q4", T.q4, [[T.q4, ...push(CAM_L, 0.1, 0).map((v, i) => (i === 1 || i === 4 ? v - 0.22 : v))], [T.tira - 0.35, ...push(CAM_L, 0.09, 0).map((v, i) => (i === 1 || i === 4 ? v - 0.2 : v))], [T.tira + 0.3, ...CAM_L], [T.c, ...push(CAM_L, 0.03, 0)]]],
   ["C", T.c, fijo(T.c, CAM_C, DUR, 0.04)],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }

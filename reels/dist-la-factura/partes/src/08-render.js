@@ -25,14 +25,14 @@ function ponerTablet(per, rot, cual, e = 1) {
   g.visible = true; g.scale.setScalar(1.12 * e); g.position.copy(TABLET.localToWorld(b)); g.quaternion.copy(TABLET.quaternion); per.brazos[0].mano.visible = false;
 }
 const conCel = (per, pr, cel) => { pr.manoD = alOido(per, cel, -1); pr.codoD = [-1, -0.5, -0.1]; per.poner(pr); alOido(per, cel, -1); };
-function ponerYerba(per) { YERBA.visible = true; YERBA.scale.setScalar(1.15); const m = manoPos(per, 0), g = per.raiz.rotation.y; YERBA.rotation.set(-0.06, g * 0.5, 0.05); YERBA.position.copy(m).add(V3(-0.03, 0.1, 0.06)); }
+function ponerYerba(per) { YERBA.visible = true; YERBA.scale.setScalar(1.15); const m = manoPos(per, 0), g = per.raiz.rotation.y; YERBA.rotation.set(-0.06, g * 0.5, 0.05); YERBA.position.copy(m).add(V3(-0.1, 0.05, 0.05)); YERBA.updateMatrixWorld(true); const a = AGARRE.r; a.visible = true; per.brazos[0].mano.visible = false; a.scale.setScalar(1.2); a.position.copy(YERBA.localToWorld(V3(0.098, -0.03, 0.03))); a.quaternion.copy(YERBA.quaternion); }
 // ---- el depósito de Rubén (la mitad de abajo de las partidas) ----
 function enDeposito(t, pa) {
   PALS.visible = true; const pr = ponerP(ruben, poseRuben(t, pa)), pn = ponerP(nico, poseNico(t, pa));
   if (pr.oreja) conCel(ruben, pr, CEL_O);
   if (pr.mate) ponerMate(ruben, pr.mate);
   if (pr.tablet) { ponerTablet(ruben, [-0.42, -0.12, 0.04], "r", 1.08); PILA.visible = CEL_A.visible = true; PILA.position.set(-0.56, 0, -1.25); CEL_A.scale.setScalar(1.75); CEL_A.position.set(-0.5, 1.2 + 0.17, -1.12); CEL_A.rotation.set(-0.16, 0.16, 0); }
-  if (pn && pn.pinza > 0.25) { PINZA.visible = true; PINZA.scale.setScalar(1.35); PINZA.position.copy(manoPos(nico, 1)); nico.brazos[1].mano.visible = false; orientar(PINZA, V3(0.1, 1, 0.05), V3(0.1, 0, 1)); }
+  if (pn && pn.pinza > 0.25) { PINZA.visible = true; PINZA.scale.set(-1.7, 1.7, 1.7); PINZA.position.copy(manoPos(nico, 1)); nico.brazos[1].mano.visible = false; orientar(PINZA, V3(0.1, 1, 0.05), V3(0.1, 0, 1)); }
 }
 // ---- la vereda del súper ----
 const sacude = (t, t0) => (t < t0 ? 0 : 0.055 * Math.exp(-(t - t0) * 3.2));
@@ -102,7 +102,7 @@ function globos(t, pa, mitad) {
     hablar(g, per, e, 1, dx, minY, maxY, sobre);
   };
   const suelta = (k, t0, cy, hasta = 99, cx = 540, obj = null) => { if (t >= t0 - 0.04 && t < hasta) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), obj, 2); };
-  const tras = (k, t0, x, y, cx, cy, hasta = 99) => { if (t >= t0 - 0.04 && t < hasta) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), [x, y], 2); };   // la burbuja del que está atrás de la lona: la cola entra en la lona
+  const tras = (k, t0, x, y, cx, cy, hasta = 99) => { if (t >= t0 - 0.04 && t < hasta) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), [x, Math.max(y, cy + GL[k].userData.H / 2 + 90)], 2); };   // la burbuja del que está atrás de la lona: la cola entra en la lona
   if (pa === "P1") { const [mx, my] = aPx(bocaW(hector)); ponerGlobo(GL.h1, 262, 566, 1, [mx, my], 1); }
   if (pa === "P1b") { if (mitad === 0) { if (t < T.r2 + 0.1) habla("h1", hector, T.h1, { ya: true, minY: 208, sobre: 16, gl: "h1p" }); habla("h3", hector, T.h3, { minY: 208, sobre: 16 }); } else { habla("r2", ruben, T.r2, { hasta: T.h3 + 0.2, minY: 1000, sobre: 16 }); habla("r4", ruben, T.r4, { minY: 1000, sobre: 16, dual: true }); } }
   if (pa === "P3") { const [lx, ly] = enPantalla(V3(CX + 0.02, 1.0, LZ + 0.1)); tras("h1b", T.h1b, lx, ly, 540, 1140, T.r5 - 0.06); habla("r5", ruben, T.r5, { hasta: T.h6 - 0.1, sobre: 60 }); tras(t < T.h6 + CORTE.h6 ? "h6a" : "h6", T.h6, lx, ly, 540, 1130); }
@@ -115,7 +115,7 @@ function globos(t, pa, mitad) {
   if (pa === "Q2t") { PISO_G = 1760; suelta("r14", T.r14, 1640); PISO_G = 1650; }
   if (pa === "Q2h") habla("h15", hector, T.h15, { sobre: 60 });
   if (pa === "Q3") { if (mitad === 0) habla("h16", hector, T.h16, { minY: 208, sobre: 16, hasta: T.r17 + 99 }); else habla("r17", ruben, T.r17, { minY: 1000, sobre: 16 }); }
-  if (pa === "Q4") { habla("r18", ruben, T.r18, { hasta: T.tira - 0.05, sobre: 60 }); const [lx, ly] = enPantalla(V3(RUBQ.x, 1.6, LZ + 0.1)); tras("r19", T.r19, lx, ly, 590, 1130); }
+  if (pa === "Q4") { habla("r18", ruben, T.r18, { hasta: T.tira - 0.05, sobre: 60 }); const [lx, ly] = enPantalla(V3(RUBQ.x, 1.6, LZ + 0.1)); tras("r19", T.r19, lx, ly, 590, 1100); }
 }
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));

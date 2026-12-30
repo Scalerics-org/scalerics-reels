@@ -45,17 +45,17 @@ const P2 = r2(P1 + Math.max(2.1, LEN.nar + 0.12));
 // Q1 · lunes 9:00, la misma partida: "Rubén, ¿me pasás la factura?" / "Nico. Más chica." / los dos dedos / notificación
 T.q1 = P2; T.h1c = r2(P2 + 0.1); T.r9 = r2(fin("h1c") + 0.12); T.noti = r2(fin("r9") + 0.42);
 // Q1c · el celular: el saldo, toca la factura, se abre: "¡Mirá qué chiquita!", Bajar PDF
-T.q1c = r2(T.noti + 0.28); T.toc1 = r2(T.q1c + 1.2); T.h12 = r2(T.toc1 + 0.42); T.toc2 = r2(Math.max(fin("h12") + 0.34, T.toc1 + 1.35));
+T.q1c = r2(T.noti + 0.28); T.toc1 = r2(T.q1c + 1.12); T.h12 = r2(T.toc1 + 0.42); T.toc2 = r2(Math.max(fin("h12") + 0.34, T.toc1 + 1.35));
 // Q2 · viernes 10:00: "Rubén, la factura no la vi." · Q2t la tablet: "La abriste tres veces." · Q2h pausa / "Es que quedó linda."
 T.q2 = r2(T.toc2 + 0.86); T.h13 = r2(T.q2 + 0.14); T.q2t = r2(fin("h13") + 0.2); T.r14 = r2(T.q2t + 0.18); T.q2h = r2(Math.max(fin("r14") + 0.2, T.q2t + 1.95)); T.h15 = r2(T.q2h + 0.55);
 // Q3 · "Igual, pago los viernes." / mate / "Es viernes." · Q3c Pagar, Pagada
 T.q3 = r2(fin("h15") + 0.22); T.h16 = r2(T.q3 + 0.12); T.r17 = r2(fin("h16") + 0.5); T.q3c = r2(fin("r17") + 0.22); T.toc3 = r2(T.q3c + 0.72); T.sald = r2(T.toc3 + 0.62);
 // Q4 · viernes 11:00: "Héctor, ¿me pasás la factura?" / pausa sin música / tira, cae / se lee / "Se nubló."
-T.q4 = r2(T.toc3 + 1.35); T.r18 = r2(T.q4 + 0.36); T.tira = r2(fin("r18") + 0.72); T.r19 = r2(T.tira + 0.42 + 0.94);
+T.q4 = r2(T.toc3 + 1.35); T.r18 = r2(T.q4 + 0.28); T.tira = r2(fin("r18") + 0.72); T.r19 = r2(T.tira + 0.42 + 0.94);
 // C · Rubén a cámara
 T.c = r2(fin("r19") + 0.34); T.r20 = r2(T.c + 0.02);
 T.palabra = r2(T.r20 + 0.62);
-const DUR = Math.ceil((Math.ceil((T.r20 + LEN.r20 + 0.28) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.r20 + LEN.r20 + 0.16) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 2.05));
 console.log(`DUR ${DUR} · P1 ${P1} · P2 ${P2} · C ${T.c} · parte 2 + cierre ${r2(DUR - P2)} = ${Math.round((100 * (DUR - P2)) / DUR)} %`);
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
@@ -139,7 +139,7 @@ const CHIPS = [
   ["s02-chip", T.p3 + 0.3, T.r5 + 0.2, "Al otro día.", "", 206],
   ["s03-chip", T.q1, T.r9 + 0.2, "Lunes, 9:00.", "verde", 922, 60],
   ["s04-chip", T.q2, T.q2t, "Viernes, 10:00.", "verde", 922, 60],
-  ["s05-chip", T.q4, T.tira, "Viernes, 11:00.", "verde", 206],
+  ["s05-chip", T.q4, T.tira, "Viernes, 11:00.", "verde", 1590],
 ];
 for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
@@ -272,7 +272,7 @@ const hoja = (t, techo = -40, d = 0.4) => s("sfx/papel.wav", t, 0, { techo, dur:
 const golpe = (t, techo = -38) => s("sfx/k-book_place_1.wav", t, 12, { techo, pico: -8, extra: 2, desde: 0.045 });
 const paso = (t, i, techo = -42) => s(`sfx/paso-${i % 5}.wav`, t, 0, { techo });
 const paf = (t, techo = -31) => { s("sfx/bsb-cinta.wav", t - 0.24, 0, { techo: -42, dur: 0.3, fin: 0.08 }); s("sfx/bsb-palmada.wav", t - 0.02, 0, { desde: 0, dur: 0.32, fin: 0.12, techo: -38, pico: -8, extra: 4 }); };   // ¡paf!: el mismo las dos veces
-const lona = (t) => { s("sfx/whoosh.mp3", t - 0.02, 0, { techo: -36 }); s("sfx/k-cloth_1.wav", t, 8, { techo: -35, extra: 2 }); s("sfx/k-cloth_2.wav", t + 0.2, 8, { techo: -35, extra: 2 }); s("sfx/k-book_place_1.wav", t + 0.47, 14, { techo: -33, pico: -8, extra: 4, desde: 0.045 }); };   // la caída de la lona: el MISMO las dos veces
+const lona = (t) => { s("sfx/whoosh.mp3", t - 0.02, 0, { techo: -41 }); s("sfx/k-cloth_1.wav", t, 8, { techo: -40, extra: 1 }); s("sfx/k-cloth_2.wav", t + 0.2, 8, { techo: -40, extra: 1 }); s("sfx/k-book_place_1.wav", t + 0.47, 14, { techo: -38, pico: -8, extra: 3, desde: 0.045 }); };   // la caída de la lona: el MISMO las dos veces
 // ---- parte 1 ----
 calle(0, T.p2, -50); lleno(0, r2(T.h3 + LEN.h3 + 0.04), 0, -40, { fin: 0.03 }); voz("h1", T.h1, 0.5); corte(T.p1b, -47); voz("r2", T.r2, 0.5); voz("h3", T.h3, 0.5); voz("r4", T.r4, 0.5);
 lona(T.cae); calle(T.p2, T.p4 + 1.0, -48); lleno(T.p3 + 0.1, r2(T.h6 + LEN.h6 + 0.05), 3.6, -41); voz("h1m", T.h1b, 1); voz("r5", T.r5, 0.5); for (const d of [0, 0.2]) golpe(T.golpe + d + 0.03, -42); voz("h6m", T.h6, 1.5);

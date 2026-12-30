@@ -35,7 +35,7 @@ v 16-hector-a   h16 1.0                       # "Igual, pago los viernes."
 v 17-ruben-a    r17 1.06                      # "Es viernes."
 v 18-ruben-a    r18 1.0                       # "Héctor, ¿me pasás la factura?"
 v 19-ruben-a    r19 1.0                       # "Se nubló."
-v 20-ruben-a    r20 1.08 1.64:1.80:0.06       # "Comentá FACTURA y te mando cómo funciona."
+v 20-ruben-a    r20 1.14 1.64:1.80:0.06       # "Comentá FACTURA y te mando cómo funciona."
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i $f -af "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse" -ar 48000 -ac 1 partes/tmp/n.wav
