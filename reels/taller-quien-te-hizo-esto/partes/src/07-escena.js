@@ -16,8 +16,10 @@ GL.o14 = crearGlobo(["[Se nota.]"], 116);
 GL.w15 = crearGlobo(["¿Y [el moñito?]"], 96);
 const ROT_ = {
   plata: crearRotulo([["12 arreglos «para después»", null, 58], ["$ 61.400", ROJO, 150], ["sin cobrar", ROJO, 84]], 50),
+  escape: crearRotulo([["Escape", null, 50]], 50), alambre: crearRotulo([["Alambre", null, 50]], 50),
   cobrado: crearRotulo([["$ 2.600", VERDE, 150], ["Cobrado ✓", null, 84]], 60),
 };
+const GUIAS = [crearGuia(), crearGuia()];
 // ================= CÁMARAS =================
 let planoActual = "P1";
 const CAM_0 = [0, 1.5, 4.35, 0, 1.98, 0, 33];                 // EL ENCUADRE MADRE (P1, P2o, P5, Q1, Q5): idéntico
@@ -28,7 +30,7 @@ const CAM_3 = [-0.5, 1.5, 3.5, -0.62, 1.52, 0.9, 41];
 const CAM_3M = [-0.45, 1.5, 3.5, -0.5, 1.5, 0.9, 44];
 const CAM_3O = [-0.95, 1.5, 3.3, -0.95, 1.46, 0.9, 38];
 const CAM_1T = [-0.75, 1.5, 3.8, -0.76, 1.42, 0.9, 40];
-const CAM_G = [5.6, 1.3, 3.05, 5.26, 1.22, -1.2, 45.5];
+const CAM_G = [5.7, 1.3, 2.75, 5.3, 1.12, -1.2, 45];
 const CAM_GM = [5.2, 0.66, 1.35, 4.97, 0.6, -0.8, 40];
 const CAM_K = [KX + 0.12, 1.5, 2.5, KX + 0.06, 1.46, 0, 43];
 const CAM_4 = [5.3, 1.5, 3.9, 5.42, 1.32, 0.5, 42];

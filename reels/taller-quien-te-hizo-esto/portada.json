@@ -1,7 +1,7 @@
 {
  "t": 0.45,
  "chica": "Escape con alambre.",
- "grande": "¿Quién fue?",
+ "grande": "¿Quién hizo esto?",
  "sello": "TALLERES",
  "acento": "#5ce611",
  "sello_color": "#5ce611",
@@ -12,7 +12,7 @@
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "interlineado": 1.06,
  "separacion": 16,
- "escala_grande": 1.0,
+ "escala_grande": 0.72,
  "sello_top": "285px",
  "titulo_bottom": "285px"
 }

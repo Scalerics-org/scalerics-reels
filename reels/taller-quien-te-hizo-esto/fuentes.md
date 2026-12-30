@@ -23,8 +23,8 @@ CRM de pendientes a medida. Al cerrar la orden, el taller carga qué quedó para
 - No se dice "agente", "bot" ni "chatbot".
 
 ## La cuenta del caso (inventada, en pesos)
-- **Soporte de escape de Walter:** repuestos $ 1.000 + 1 hora de taller $ 1.600 (la hora de `taller-el-del-fondo`, `taller-la-de-diez` y otros) = **$ 2.600**.
-- **12 trabajos "para después" en el año = $ 61.400:** Walter, soporte $ 2.600 · Graciela, paragolpes $ 1.800 · otros ocho ya hechos en la parte 2, $ 43.200 · dos con turno, $ 13.800 ($ 9.800 y $ 4.000).
+- **Soportes de escape de Walter (dos):** repuestos $ 1.000 + 1 hora de taller $ 1.600 (la hora de `taller-el-del-fondo`, `taller-la-de-diez` y otros) = **$ 2.600**.
+- **12 trabajos "para después" en el año = $ 61.400:** Walter, soportes $ 2.600 · Graciela, paragolpes $ 1.800 · otros ocho ya hechos en la parte 2, $ 43.200 · dos con turno, $ 13.800 ($ 9.800 y $ 4.000).
 - **Panel de la parte 2, los mismos 12:** hechos 10 = 2.600 + 1.800 + 43.200 = **$ 47.600** · con turno 2 = **$ 13.800** · total 47.600 + 13.800 = **$ 61.400** · sin fecha 0.
 - El panel es posterior a la visita de Graciela: su paragolpes ya cuenta como hecho.
 - "Sin cobrar", no "perdiste": era trabajo aceptado y sin hacer.
