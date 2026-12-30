@@ -1,5 +1,5 @@
 {
- "t": 1.0,
+ "t": 0.45,
  "chica": "Escape con alambre.",
  "grande": "¿Quién fue?",
  "sello": "TALLERES",
@@ -8,11 +8,11 @@
  "zoom": 1.0,
  "foco": "30%",
  "velo": "11,18,32",
- "fondo": "#0b1220",
+ "fondo": "#0b1220; } .velo { background: linear-gradient(180deg, rgba(11,18,32,.35) 0%, rgba(11,18,32,0) 12%, rgba(11,18,32,0) 47%, rgba(11,18,32,.96) 60%, rgba(11,18,32,1) 100%) !important; } :root { --nada: 0",
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "interlineado": 1.06,
  "separacion": 16,
- "escala_grande": 1.4,
+ "escala_grande": 1.0,
  "sello_top": "285px",
- "titulo_bottom": "288px"
+ "titulo_bottom": "285px"
 }

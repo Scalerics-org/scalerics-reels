@@ -79,10 +79,12 @@ const GAP = 0.34;                                               // de la panza a
 // una atadura completa: el gancho en la panza, el alambre que sube, el moñito adelante y la vuelta que abraza el silenciador
 function crearAtadura(xk = 0) {
   const g = new THREE.Group(); g.position.x = xk; const m = crearMonito(); const yk = -0.185, zk = 0.03; m.position.set(0, yk, zk); g.add(m);
-  g.add(tubo([V3(0, 0.02, 0), V3(-0.012, -0.08, 0.012), V3(0, yk, zk)], 0.012)); g.add(tubo([V3(0.0, 0.02, -0.03), V3(0.014, -0.09, 0.0), V3(0, yk, zk)], 0.012));
-  g.add(caja(0.09, 0.03, 0.07, METAL2, 0, 0.0, 0, 0.01));
-  const yc = -GAP - SH, vu = []; for (let i = 0; i <= 20; i++) { const a = 0.5 + (i / 20) * (Math.PI * 2 - 1.0); vu.push(V3(0, yc + Math.cos(a) * (SH + 0.012), Math.sin(a) * (SD + 0.012))); } vu.unshift(V3(0.004, yk, zk)); vu.push(V3(-0.004, yk, zk)); g.add(tubo(vu, 0.012, false, ALAM, 90));
-  g.userData.monito = m; return sombras(g);
+  const arr = new THREE.Group(), gan = new THREE.Group(); g.add(arr, gan); arr.add(tubo([V3(0, 0.02, 0), V3(-0.012, -0.08, 0.012), V3(0, yk, zk)], 0.012)); arr.add(tubo([V3(0.0, 0.02, -0.03), V3(0.014, -0.09, 0.0), V3(0, yk, zk)], 0.012));
+  gan.add(caja(0.09, 0.03, 0.07, METAL2, 0, 0.0, 0, 0.01));
+  const yc = -GAP - SH, vu = []; for (let i = 0; i <= 20; i++) { const a = 0.5 + (i / 20) * (Math.PI * 2 - 1.0); vu.push(V3(0, yc + Math.cos(a) * (SH + 0.012), Math.sin(a) * (SD + 0.012))); } vu.unshift(V3(0.004, yk, zk)); vu.push(V3(-0.004, yk, zk)); const vuelta = tubo(vu, 0.012, false, ALAM, 90); g.add(vuelta);
+  // cortado (Q3): quedan dos cabitos en el gancho y el moñito cae por delante con su tira
+  const cabos = new THREE.Group(); gan.add(cabos); cabos.add(tubo([V3(-0.004, 0.0, 0), V3(-0.012, -0.05, 0.012), V3(-0.02, -0.085, 0.02)], 0.012, false, ALAM, 12)); cabos.add(tubo([V3(0.006, 0.0, -0.01), V3(0.014, -0.045, 0.006), V3(0.022, -0.075, 0.014)], 0.012, false, ALAM, 12)); const tira = new THREE.Group(); g.add(tira); tira.add(tubo([V3(0, yk + 0.075, zk), V3(0.004, yk, zk), V3(0, yk - 0.12, zk + 0.02), V3(0.02, yk - 0.24, zk + 0.03)], 0.012, false, ALAM, 24));
+  g.userData.corta = (c) => { arr.visible = vuelta.visible = !c; cabos.visible = tira.visible = c; m.position.set(0, yk, zk); tira.position.set(0, 0, 0); tira.rotation.z = m.rotation.z = 0; }; g.userData.tira = tira; g.userData.corta(false); g.userData.monito = m; return sombras(g);
 }
 const ATA1 = crearAtadura(0), ATA2 = crearAtadura(0); ESC.add(ATA1, ATA2);
 // ---- EL SOPORTE NUEVO: gancho arriba, gancho abajo y la goma, verde de marca ----

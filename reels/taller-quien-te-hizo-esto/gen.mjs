@@ -43,7 +43,7 @@ const P2 = r2(P1 + Math.max(2.3, LEN.nar + 0.1));
 // Q1 · el mismo viernes, a color; entra en "El lunes venís…" · Q1m Maxi · Q1o el dedo va a la frente y baja a la tablet: "Acá." · Q1t la ficha
 T.q1 = P2; T.o5c = r2(P2 + 0.08); T.w6c = r2(fin("o5c") + 0.03);
 T.q1m = r2(fin("w6c") + 0.03); T.m7b = r2(T.q1m + 0.04);
-T.q1o = r2(fin("m7b") + 0.01); T.baja = r2(T.q1o + 0.38); T.toc = r2(T.q1o + 0.66); T.o8b = r2(T.toc - 0.08);
+T.q1o = r2(fin("m7b") + 0.01); T.baja = r2(T.q1o + 0.48); T.toc = r2(T.q1o + 0.78); T.o8b = r2(T.toc - 0.08);
 T.q1t = r2(fin("o8b") + 0.02); T.guarda = r2(T.q1t + 1.1);
 // Q2 · sábado: el mensaje en el celular · Q2w "Uh. El moñito." · Q2r reserva
 T.q2 = r2(T.q1t + 1.8); T.q2w = r2(T.q2 + 2.2); T.w11 = r2(T.q2w + 0.06);
@@ -53,7 +53,7 @@ T.q3 = r2(T.q2r + 0.95); T.corta = r2(T.q3 + 0.34); T.q3s = r2(T.q3 + 0.6);
 // Q4 · Graciela: "Óscar, me escribió el paragolpes." · Q4t el panel
 T.q4 = r2(T.q3s + 0.95); T.g12 = r2(T.q4 + 0.05); T.q4t = r2(fin("g12") + 0.02); T.sinf = r2(T.q4t + 0.85);
 // Q5 · diciembre, el encuadre madre: "Qué prolijo. ¿Quién te hizo esto?" / "Vos." · Q5o la pausa y "Se nota." · Q5w "¿Y el moñito?" · Q5l el llavero
-T.q5 = r2(T.q4t + 2.2); T.o13 = r2(T.q5 + 0.08); T.w2b = r2(fin("o13") + 0.18);
+T.q5 = r2(T.q4t + 2.1); T.o13 = r2(T.q5 + 0.08); T.w2b = r2(fin("o13") + 0.18);
 T.q5o = r2(fin("w2b") + 0.02); T.o14 = r2(fin("w2b") + 0.7);
 T.q5w = r2(fin("o14") + 0.03); T.w15 = r2(T.q5w + 0.08);
 T.q5l = r2(fin("w15") + 0.03);
@@ -151,7 +151,7 @@ const CHIPS = [
 {
   const id = "s00b-velo", ini = T.p2, dur = r2(T.p3 - T.p2); ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, { css: `
-    P .velo { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 62% at 50% 48%, rgba(70,105,165,0.14) 55%, rgba(11,18,32,0.62) 100%); }`, html: `      <div class="velo"></div>`, js: "" });
+    P .velo { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 62% at 50% 48%, rgba(70,105,165,0.14) 55%, rgba(11,18,32,0.45) 100%); }`, html: `      <div class="velo"></div>`, js: "" });
 }
 for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
@@ -311,7 +311,7 @@ whoosh(T.q1t - 0.04, -46); pop(T.q1t + 0.34, -42); toque(T.guarda, -37); ding(T.
 // Q2 · el celular
 noti(T.q2 + 0.06, -38); pop(T.q2 + 0.5, -43); pop(T.q2 + 0.85, -44); whoosh(T.q2w - 0.04, -50); voz("w11", T.w11, 0.5); toque(T.toque, -37); s("sfx/pop.mp3", T.toque + 0.2, 0, { desde: 0.11, techo: -38 }); ding(T.toque + 0.28, -40);
 // Q3 · corta y queda el nuevo
-whoosh(T.q3 - 0.04, -47); calle(T.q3, DUR, -49); s("sfx/k-metal-click.wav", T.corta, 0, { techo: -36 }); s("sfx/fs-clinc-cae.wav", T.corta + 0.14, 0, { techo: -41, dur: 0.4, fin: 0.2 }); s("sfx/k-metal-medio-1.wav", T.q3s + 0.02, 0, { techo: -40, dur: 0.35, fin: 0.12 }); ding(T.q3s + 0.24, -39.5);
+whoosh(T.q3 - 0.04, -47); calle(T.q3, DUR, -49); s("sfx/k-metal-click.wav", T.corta, 0, { techo: -38 }); s("sfx/fs-clinc-cae.wav", T.corta + 0.14, 0, { techo: -45, dur: 0.4, fin: 0.2 }); s("sfx/k-metal-medio-1.wav", T.q3s + 0.02, 0, { techo: -40, dur: 0.35, fin: 0.12 }); ding(T.q3s + 0.24, -42);
 // Q4
 whoosh(T.q4 - 0.04, -46); voz("g12", T.g12, 0.5); whoosh(T.q4t - 0.04, -46); toque(T.q4t + 0.06, -42); tic(T.q4t + 0.36, -38); s("sfx/k-chapa-pesada.wav", T.sinf, 0, { techo: -42, dur: 0.35, fin: 0.15 }); ding(T.sinf + 0.04, -36);
 // Q5

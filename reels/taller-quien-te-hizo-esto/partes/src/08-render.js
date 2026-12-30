@@ -49,7 +49,7 @@ function estadoEscape(t, pa) {
   if (pa === "P1") b = t < T.toca2 ? balancea(t, 0, 0.075) : balancea(t, T.toca2, 0.08); else if (pa === "P1b") b = balancea(t, T.toca2, 0.08); else if (pa === "P5") b = balancea(t, T.p5 - 0.6, 0.04);
   else if (pa === "P5m") { modo = "dos"; b = balancea(t, T.p5m - 0.05, 0.05); }
   else if (["Q3s", "Q4", "Q4t", "Q5", "Q5o", "Q5w", "Q5l", "C"].includes(pa)) modo = "verde";
-  ponerEscape(modo, b); ATA1.position.y = 0; ATA1.rotation.z = 0; for (const l of ATA1.userData.monito.userData.lazos) l.scale.setScalar(1); ESC.updateMatrixWorld(true);
+  ponerEscape(modo, b); ATA1.userData.corta(false); for (const l of ATA1.userData.monito.userData.lazos) l.scale.setScalar(1); ESC.updateMatrixWorld(true);
 }
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034);
@@ -86,9 +86,9 @@ function renderAt(tIn) {
       const fr = oscar.cabeza.localToWorld(V3(-0.13, 0.43, 0.262)), dF = V3(0.9, 0.12, -0.42), codoF = V3(-0.3, -0.1, 0.1);
       if (pa === "P3o") tocar(BRAZO_D, oscar, 1, fr, dF, V3(-0.3, 0.9, 0.3), eio(sg(t, T.o8 - 0.3, T.o8 + 0.02)), codoF);
       else {
-        const tb = objW(tablet.userData.pivote, V3(-0.1, 0.1, 0.012)), a = eio(sg(t, T.q1o + 0.02, T.baja - 0.04)) * 0.97, w = eio(sg(t, T.baja, T.toc)), dT = V3(0.8, -0.35, -0.5);
+        const tb = objW(tablet.userData.pivote, V3(-0.1, 0.1, 0.012)), a = eio(sg(t, T.q1o - 0.06, T.baja - 0.2)) * 0.97, w = eio(sg(t, T.baja, T.toc)), dT = V3(0.8, -0.35, -0.5);
         const S = hombroW(oscar, 1), W0 = manoPos(oscar, 1), E0 = oscar.brazos[1].codo.getWorldPosition(V3(0, 0, 0)), k = 1.15; esconderBrazo(oscar, 1);
-        const n1 = dF.clone().normalize(), n2 = dT.clone().normalize(), Wa = fr.clone().addScaledVector(n1, -0.228 * k), Wb = tb.clone().addScaledVector(n2, -0.228 * k), W = W0.lerp(Wa, a).lerp(Wb, w).add(V3(0, 0, 0.12 * Math.sin(Math.PI * w)));
+        const n1 = dF.clone().normalize(), n2 = dT.clone().normalize(), Wa = fr.clone().addScaledVector(n1, -0.228 * k), Wb = tb.clone().addScaledVector(n2, -0.228 * k), W = W0.lerp(Wa, a).lerp(Wb, w).add(V3(-0.16, 0, 0.16).multiplyScalar(Math.sin(Math.PI * w)));
         ponerBrazoLibre(BRAZO_D, S, E0.lerp(S.clone().lerp(Wa, 0.5).add(codoF), a).lerp(S.clone().lerp(Wb, 0.5).add(V3(-0.2, -0.1, 0.05)), w), W, V3(0, -1, 0.15).lerp(n1, a).lerp(n2, w), V3(-0.3, 0.9, 0.3), k);
       }
     }
@@ -103,7 +103,7 @@ function renderAt(tIn) {
     if (pa === "Q4") { const h = manoPos(graciela, 1); graciela.brazos[1].mano.visible = false; CEL_G.visible = true; CEL_G.scale.setScalar(1.55); CEL_G.position.set(0, 0, 0); CEL_G.lookAt(CAMV().sub(h)); CEL_G.rotateZ(0.06); { const q = objW(CEL_G, CEL_G.userData.muneca); CEL_G.position.copy(h).sub(q); } }
     if (pa === "Q3") {   // el alicate corta el alambre: clic, y el moñito cae
       const c = T.corta, u = eio(sg(t, T.q3, T.q3 + 0.22)), cae = Math.max(0, t - c - 0.02); ALIC.visible = true; ALIC.scale.setScalar(1.05); const pto = ESC.localToWorld(V3(0.0, -0.085, 0.02)); ALIC.position.copy(pto).add(V3(0.3 * (1 - u) - 0.012, 0.05 * (1 - u), 0.03)); ALIC.rotation.set(0, 0, 1.25); const ab = t < c - 0.08 ? 0.2 : lerp(0.2, 0.0, eio(sg(t, c - 0.08, c))); for (const b of ALIC_B) b.rotation.z = -b.userData.s * ab;
-      ATA1.position.y = -4.4 * cae * cae; ATA1.rotation.z = -1.6 * cae;
+      if (t >= c) { ATA1.userData.corta(true); for (const o of [ATA1.userData.monito, ATA1.userData.tira]) { o.position.y -= 3.6 * cae * cae; o.position.z += 0.05 + Math.min(0.3, 2.0 * cae); } }
     }
     if (pa === "Q5l") { const v = eio(sg(t, T.q5l, T.q5l + 0.3)), p = CAMV().lerp(walter.cabeza.localToWorld(V3(0, 0.2, 0.3)), 0.42); LLAVE.visible = PIN_L.visible = true; const e = 1.12, q = V3(p.x - 0.12 - 0.25 * (1 - v), p.y + 0.02, p.z); LLAVE.scale.setScalar(e); LLAVE.position.copy(q); LLAVE.rotation.z = 0.16 * Math.exp(-(t - T.q5l) * 2.2) * Math.cos((t - T.q5l) * 11); PIN_L.scale.setScalar(0.95); PIN_L.position.copy(q).add(V3(0, 0.034, 0)); PIN_L.rotation.set(0, 0, 0.12); }
   }
