@@ -1,0 +1,49 @@
+[tiempos ESTIMADOS, ~50,9 s · sin narrador Orus, salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas y en la factura, que crece hasta tapar el súper; la solución va en la interfaz recreada (el portal en el celular de Héctor, "Abierta 3 veces" en la tablet de Rubén) · parte 1 0-21,2 · cartel 21,2-23,6 · parte 2 23,6-47,9 · cierre 47,9-50,9 · parte 2 + cierre 27,3 s = 54 %]
+[parte 1 · el problema]
+[0-2,1 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba (hasta 1,4 s) y después el chip "Súper Héctor, 9:00." · Héctor en la vereda, de frente, el celular al oído, simpático; atrás, pegadas en la puerta de vidrio, tres hojas cada vez más grandes que dicen lo mismo: "FACTURA", "FACTURA", "FACTURA" · Héctor ya está hablando]
+HECTOR: Rubén, ¿me pasás la factura?
+[2,1-7,0 · P1b · pantalla partida: arriba Héctor con sus tres facturas atrás; abajo Rubén en el depósito, el celular al oído y el mate, con Nico al lado]
+RUBEN: ¿Otra vez?
+[Héctor, amable, con toda la razón del mundo]
+HECTOR: Es que sin factura no te puedo pagar.
+[pausa de 0,5 s · Rubén ni se altera: gira apenas la cabeza]
+RUBEN: Nico. Más grande.
+[7,0-8,3 · P2 · sin voz · una lona se desenrolla de arriba hacia abajo y llena la pantalla: "FACTURA" · ¡FLAP!]
+[8,3-13,7 · P3 · chip "Al otro día." · la cámara ya está atrás: la lona cuelga del techo y tapa el frente del súper entero; "FACTURA" / "SÚPER HÉCTOR" / "120 cajas" / "$ 144.000" · en la vereda, uno de cada lado, Rubén con el celular y Nico con la soga, orgullosos · la burbuja de Héctor sale de atrás de la lona · el mismo audio, apagado]
+HECTOR (atrás de la lona): Rubén, ¿me pasás la factura?
+RUBEN: ¿No la ves?
+[pausa de 0,4 s]
+HECTOR (atrás de la lona): No veo nada. Se nubló.
+[13,7-18,0 · P4 · remate · Héctor sale por el costado de la lona, el celular al oído; ve a los dos; sigue la mirada de ellos y levanta la cabeza · pausa de 0,8 s, la música se corta seca]
+HECTOR: Ahora sí.
+[pausa de 0,5 s · conforme, de verdad]
+HECTOR: ¿Me la pasás por mail?
+[18,0-21,2 · P5 · remate del remate · Rubén, quieto, con la bombilla a mitad de camino · rótulo rojo apagado (≥ 2,2 s): "$ 144.000" / "parados hace 40 días" / "y una hora por día reenviando facturas" · Nico, servicial, le ofrece la punta de la soga]
+NICO: ¿Más grande?
+[stinger]
+NARRADOR: Un portal de clientes más tarde.
+[cartel · 21,2-23,6 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un portal" / "de clientes" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución]
+[23,6-27,2 · Q1 · chip "Lunes, 9:00." · la MISMA partida de P1b, el mismo audio · la puerta de Héctor, limpia · Rubén, el mismo gesto de cabeza]
+HECTOR: Rubén, ¿me pasás la factura?
+RUBEN: Nico. Más chica.
+[Nico, feliz, muestra el tamaño con dos dedos · suena el celular de Héctor]
+[27,2-31,0 · Q1c · el celular de Héctor a pantalla llena: "Distribuidora Rubén" · "Hola, Súper Héctor" · "Tu saldo: $ 228.000" · "Factura 1048 · $ 144.000 · Vence el viernes" / "Factura 1055 · $ 84.000 · Vence en 19 días" · el dedo toca la primera: se abre la factura, entera, con [Bajar PDF] y [Pagar] · toca Bajar: "PDF bajado ✓" · rótulo "Cada factura aparece sola"]
+HECTOR: ¡Mirá qué chiquita!
+[31,0-32,9 · Q2 · chip "Viernes, 10:00." · partida: arriba Héctor prueba suerte; abajo Rubén, el mate en una mano y la tablet en la otra]
+HECTOR: Rubén, la factura no la vi.
+[32,9-34,9 · Q2t · la tablet a pantalla llena: "Súper Héctor · Factura 1048" · "Abierta 3 veces" enorme · "Lunes 9:02 · Martes 13:40 · Jueves 23:15" · "Reenvíos de la semana: 0"]
+RUBEN: La abriste tres veces.
+[34,9-36,9 · Q2h · primer plano de Héctor, agarrado · pausa de 0,5 s]
+HECTOR: Es que quedó linda.
+[36,9-40,2 · Q3 · la misma partida · Héctor se acuerda de la otra excusa]
+HECTOR: Igual, pago los viernes.
+[pausa de 0,5 s · Rubén toma mate]
+RUBEN: Es viernes.
+[40,2-42,4 · Q3c · sin voz · el celular a pantalla llena: "Factura 1048 · Vence hoy" · el dedo toca [Pagar]: "Pagada ✓" enorme en verde · "$ 144.000" · "Tu saldo: $ 84.000"]
+[42,4-47,9 · Q4 · remate final · chip "Viernes, 11:00." · el MISMO encuadre de P3 · Rubén en la puerta del súper con un paquete de yerba; Héctor afuera, al costado, al lado de una soga; arriba, enrollada, la lona]
+RUBEN: Héctor, ¿me pasás la factura?
+[pausa de 0,7 s, sin música · a Héctor se le ilumina la cara · tira de la soga: la misma lona cae del revés y tapa a Rubén entero · "FACTURA" / "1 yerba" / "$ 260"]
+RUBEN (atrás de la lona): Se nubló.
+[cierre · 47,9-50,9 · Rubén a cámara, en la vereda, con la yerba abajo del brazo; atrás, la lona de la yerba · tarjeta "Comentá" / "FACTURA" (en el recuadro verde) / "y te mando cómo funciona para tu distribuidora" · los últimos 1,8 s, abajo: "Tu portal de clientes: facturas, saldo y pago" / "scalerics.com" en verde]
+RUBEN: Comentá FACTURA y te mando cómo funciona. [el resto va en la tarjeta]
