@@ -1,0 +1,56 @@
+[r1 · 51,0 s · sin narrador Orus, salvo la toma del cartel (Rasalgethi, audio reusado) · parte 1 0-22,9 · cartel 22,9-24,9 · parte 2 24,9-48,3 · cierre 2,65 · parte 2 + cierre 26,05 s = 51 % · el plano general (el espejo) queda para el cuadro 0, el flashback de la de 20, el montaje y el arranque de Q4; el resto, planos cerrados]
+[parte 1 · el problema · la sala de pesas de "Estudio Mauro", vista DESDE ADENTRO del espejo: la cámara es el espejo, con su marco en los bordes]
+[0-5,8 · P1 · cuadro 0: Nacho ya habla, burbuja "No veo cambios." puesta, "GIMNASIOS" gigante arriba (hasta 1,4 s) y después el chip "Lunes, 19:00." · la barra de 40, enorme, EN EL AIRE, colgando de los brazos como una bolsa del súper · se mira de un lado y del otro · P1b: más cerca, desde la izquierda]
+NACHO: No veo cambios. Mauro, vengo hace cuatro meses.
+[Mauro lo mira por el espejo]
+MAURO: ¿Cuántas veces viniste?
+[Nacho, seguro]
+NACHO: Cuatro meses.
+MAURO: ¿Veces?
+[5,8-9,2 · P2 · remate · plano medio de los dos, el "40" entre medio · pausa de 0,5 s: Nacho se da vuelta hacia Mauro]
+NACHO: ¿No las anotás vos?
+[pausa de 0,4 s · Mauro hace exactamente el mismo gesto, para el otro lado: quedan enfrentados, iguales, como en un espejo]
+MAURO: ¿No las anotás vos?
+[9,2-13,3 · P3 · segundo remate · desde la derecha, más bajo]
+MAURO: ¿Y con cuánto empezaste?
+NACHO: ¿Con cuánto empecé?
+[P3m · primer plano de Mauro · pausa de 0,5 s, sin música: busca la respuesta en el techo]
+MAURO: Con menos.
+[13,3-15,1 · P3f · el giro: lo ve el que mira, ellos no se acuerdan · chip "Hace cuatro meses." todo el plano · el encuadre del cuadro 0 · Nacho, colorado y temblando, con una barra chiquita: dice "20" · apenas la despega de los apoyos]
+NACHO: ¿No hay una más liviana?
+[15,1-17,2 · P4 · vuelta a hoy, chip "Lunes, 19:00." · a ras del piso · Nacho abre las manos y la barra de 40 cae al piso: ¡PUM!, tiembla todo, las mancuernas saltan · él ni se entera]
+NACHO: Capaz que no es para mí.
+[se va caminando, sin enojo; sale de cuadro]
+[17,2-19,2 · P4r · Mauro solo, con la barra adelante; lo ve irse y mira la barra · rótulo rojo apagado (2 s): "3 se fueron: «no veo cambios»" / "$ 68.400" / "menos por año"]
+[19,2-23,0 · P4t · remate del remate · a ras del piso, del otro lado · una mano: no se mueve · con las dos: apenas la despega y vuelve, ¡pum! · mira el "40" · primer plano: levanta la vista, está él solo en el espejo]
+MAURO: ¿Vos levantás esto?
+[nadie contesta: 0,3 s de sala vacía · stinger]
+NARRADOR: Un historial más tarde.
+[cartel · 22,9-24,9 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un" / "historial" / "más tarde…" (nunca "Scalerics") · audio reusado de reels/taller-garantia/assets/voice/narrador.wav]
+[parte 2 · la solución · el primer día, otra vez]
+[24,9-27,9 · Q1 · callback de P3f · chip "Hace cuatro meses." · el encuadre del flashback; Q1b, de cerca: Mauro le alcanza el celular y Nacho lo agarra]
+NACHO: ¿Veinte? ¿Eso se anota?
+[Mauro, tranquilo]
+MAURO: Eso, sobre todo.
+[inserto del celular de Nacho (1,95 s): "Nacho · Hoy" · "Peso muerto" · "20 kg por lado" · botón [Anotar] → toca → "Anotado ✓" · rótulo verde: "Cada entrenamiento, en su celular"]
+[Q2 · montaje sin voz, tres cortes de ~0,65 s · el MISMO encuadre: la barra crece, 25 → 30 → 35, y Nacho cada vez más derecho · chips "Mes 2." → "Mes 3." → "Mes 4." · en cada corte, una tilde verde y su "ding", cada vez más agudo]
+[Q3 · sin voz (2,4 s) · la tablet de Mauro: "Esta semana" · "4 Para felicitar": "Nacho · peso muerto · 20 → 40 kg por lado" · "3 Para hablarles": "Sole · 5 semanas con la misma carga" (rojo apagado) · rótulo verde: "A quién felicitar y a quién hablarle"]
+[Q4 · callback del cuadro 0 · chip "Lunes, 19:00." · el encuadre del cuadro 0, la barra de 40 en el aire · el mismo audio: se lo dice al espejo, por costumbre]
+NACHO: No veo cambios.
+[Q4b, los dos de cerca · el mismo audio de P3, enseguida · Mauro ya sabe la respuesta]
+MAURO: ¿Y con cuánto empezaste?
+[ahora Nacho lo sabe]
+NACHO: Con veinte.
+MAURO: ¿Y esa?
+[pausa de 0,8 s, sin música · Nacho baja la vista a lo que tiene en las manos: "40" · inserto: el "40", enorme, y vuelta a los dos]
+NACHO: …Cuarenta.
+[inserto del celular, en la mano de Nacho (2,5 s): "Nacho · Peso muerto" · cinco columnas que suben: Mes 1 20 · Mes 2 25 · Mes 3 30 · Mes 4 35 · Hoy 40 en verde · "40 kg por lado" · "Viniste 29 veces ✓" · rótulo verde: "El espejo no lo muestra. El historial, sí."]
+[Q5 · remate final · los dos de frente, de cerca; la barra ya la guardaron · Nacho, contento, lo mira]
+NACHO: ¿Y vos cuántas veces viniste?
+[Mauro, orgulloso]
+MAURO: Todos los días.
+NACHO: ¿A entrenar?
+[pausa de 0,7 s, sin música · Mauro se mira en el espejo por primera vez]
+MAURO: ¿Levantar la persiana cuenta?
+[cierre · 48,3-51,0 · Mauro a cámara, de frente al espejo, con la barra de 20 en las manos y haciendo fuerza; atrás, Nacho le anota en el celular · tarjeta "Comentá" / "PROGRESO" (en el recuadro verde) / "y te mando cómo funciona para tu gimnasio" · el último 1,5 s, abajo: "Cada entrenamiento anotado. Y sabés a quién hablarle." / "scalerics.com" en verde]
+MAURO: Comentá PROGRESO y te mando cómo funciona.
