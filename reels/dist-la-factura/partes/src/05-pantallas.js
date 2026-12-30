@@ -31,11 +31,11 @@ const rrs = (x, X, Y, W, H, R, lw, c) => { x.strokeStyle = c; x.lineWidth = lw; 
 // Q1c · el portal en el celular de Héctor. a = la factura crece desde su tarjeta (0..1), b = "PDF bajado" (0..1); p1, p2 = los pulsos de los dos toques
 const TAR = [{ y: 806, n: "Factura 1048", m: "$ 144.000", v: "Vence el viernes" }, { y: 1168, n: "Factura 1055", m: "$ 84.000", v: "Vence en 18 días" }], TAR_H = 336;
 const BOT_PDF = [106, 1344, 424, 170], BOT_PAG = [550, 1344, 424, 170];
-function dibujarPortal(a, b, p1, p2, rot) {
-  const k = `portal|${Math.round(a * 14)}|${Math.round(b * 12)}|${p1}|${p2}|${Math.round(rot * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; marco(x, 262);
+function dibujarPortal(a, b, p1, p2, rot, ban = b) {
+  const k = `portal|${Math.round(a * 14)}|${Math.round(b * 12)}|${p1}|${p2}|${Math.round(rot * 12)}|${Math.round(ban * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; marco(x, 262);
   txtA(x, "Distribuidora Rubén", 112, 296, 900, 76, 850, "#efeee5"); txtA(x, "Hola, Súper Héctor", 112, 380, 800, 62, 850, "#5ce611");
   txt(x, "Tu saldo", 112, 528, 800, 70, "#2b4775"); txtA(x, "$ 228.000", 104, 672, 900, 190, 860, "#0b1220");
-  TAR.forEach(({ y, n, m, v }, i) => { x.fillStyle = "#ffffff"; rr(x, 106, y, 868, TAR_H, 44); rrs(x, 106, y, 868, TAR_H, 44, i ? 6 : 12, i ? "#c9c6b8" : "#3fa60a"); txt(x, n, 152, y + 66, 800, 62, "#2b4775"); txt(x, m, 148, y + 172, 900, 128); txt(x, v, 152, y + 276, 800, 60, i ? "#2b4775" : "#2f7f08"); x.strokeStyle = i ? "#b4b2a3" : "#0b1220"; x.lineWidth = 16; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(884, y + 128); x.lineTo(924, y + 168); x.lineTo(884, y + 208); x.stroke(); });
+  TAR.forEach(({ y, n, m, v }, i) => { x.fillStyle = "#ffffff"; rr(x, 106, y, 868, TAR_H, 44); rrs(x, 106, y, 868, TAR_H, 44, i ? 6 : 12, i ? "#c9c6b8" : "#3fa60a"); txt(x, n, 152, y + 63, 800, 62, "#2b4775"); txt(x, m, 148, y + 172, 900, 128); txt(x, v, 152, y + 276, 800, 60, i ? "#2b4775" : "#2f7f08"); x.strokeStyle = i ? "#b4b2a3" : "#0b1220"; x.lineWidth = 16; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(884, y + 128); x.lineTo(924, y + 168); x.lineTo(884, y + 208); x.stroke(); });
   if (rot > 0) { const e = 0.85 + 0.15 * bk(rot); x.save(); x.translate(540, 1632); x.scale(e, e); x.fillStyle = "#0b1220"; rr(x, -434, -80, 868, 160, 46); txtA(x, "Ya estaba acá: aparece sola", 0, 4, 900, 74, 800, "#5ce611", "center"); x.restore(); }
   if (p1 >= 0) pulsoV(x, 800, TAR[0].y + 170, p1, 2);
   if (a > 0) {   // la factura abierta: el mismo papel que la lona
@@ -44,7 +44,7 @@ function dibujarPortal(a, b, p1, p2, rot) {
     x.save(); x.beginPath(); x.rect(X, Y, W, H); x.clip(); x.translate(540, Y); x.scale(1, f); for (const [s, y, px, an, c] of [["FACTURA", 170, 190, 770, "#0b1220"], ["SÚPER HÉCTOR", 390, 120, 740, "#0b1220"], ["120 cajas", 560, 110, 700, "#16243d"], ["$ 144.000", 760, 170, 760, "#0b1220"]]) txtA(x, s, 0, y, 900, px, an, c, "center"); x.fillStyle = "#16243d"; x.fillRect(-370, 278, 740, 9); x.restore();
     if (a > 0.6) { const q = bk(sg(a, 0.6, 1)); for (const [[bx, by, bw, bh], s, f2, c] of [[BOT_PDF, b > 0 ? "PDF ✓" : "Bajar PDF", "#16243d", "#efeee5"], [BOT_PAG, "Pagar", "#5ce611", "#0b1220"]]) { x.save(); x.translate(bx + bw / 2, by + bh / 2); x.scale(q, q); x.fillStyle = f2; rr(x, -bw / 2, -bh / 2, bw, bh, 40); if (f2 !== "#16243d") rrs(x, -bw / 2, -bh / 2, bw, bh, 40, 9, "#0b1220"); if (s === "PDF ✓") { txt(x, "PDF", -52, 5, 900, 76, c, "center"); tilde(x, 84, 2, 62, "#5ce611", 17); } else txt(x, s, 0, 5, 900, s === "Pagar" ? 80 : 66, c, "center"); x.restore(); } }
     if (p2 >= 0) pulsoV(x, BOT_PDF[0] + 212, BOT_PDF[1] + 85, p2, 2);
-    if (b > 0) { const q = 0.85 + 0.15 * bk(b); x.save(); x.translate(540, 1670); x.scale(q, q); x.fillStyle = "#5ce611"; rr(x, -434, -68, 868, 136, 44); txt(x, "PDF bajado", -60, 5, 900, 84, "#0b1220", "center"); tilde(x, 260, 2, 74, "#0b1220", 20); x.restore(); }
+    if (ban > 0) { const q = 0.85 + 0.15 * bk(ban); x.save(); x.translate(540, 1670); x.scale(q, q); x.fillStyle = "#5ce611"; rr(x, -434, -68, 868, 136, 44); txt(x, "PDF bajado", -60, 5, 900, 84, "#0b1220", "center"); tilde(x, 260, 2, 74, "#0b1220", 20); x.restore(); }
     x.restore();
   }
   celT.needsUpdate = true;
@@ -52,9 +52,9 @@ function dibujarPortal(a, b, p1, p2, rot) {
 // Q2t · la tablet de Rubén: "Abierta 3 veces". u = entra el bloque; n = cuántas visitas se ven (0..3)
 function dibujarVisto(u, n) {
   const k = `visto|${Math.round(u * 12)}|${n}`; if (yaDib(celT, k)) return; const { x } = celT.userData; marcoTab(x, 236); txtA(x, "Súper Héctor", 116, 304, 900, 96, 850, "#efeee5"); txtA(x, "Factura 1048", 118, 398, 800, 70, 850, "#5ce611");
-  const e = 0.86 + 0.14 * bk(u); x.save(); x.translate(540, 720); x.scale(e, e); x.fillStyle = "#5ce611"; rr(x, -434, -215, 868, 430, 56); rrs(x, -434, -215, 868, 430, 56, 12, "#0b1220"); txt(x, "Abierta", 0, -112, 900, 140, "#0b1220", "center"); txtA(x, "3 veces", 0, 76, 900, 232, 810, "#0b1220", "center"); x.restore();
-  [["Lunes", "9:02"], ["Martes", "13:40"], ["Jueves", "23:15"]].forEach(([d, h], i) => { const y = 958 + i * 138, on = i < n; x.fillStyle = on ? "#ffffff" : "#e0ddcf"; rr(x, 106, y, 868, 124, 36); if (!on) return; x.fillStyle = "#16243d"; x.beginPath(); x.arc(184, y + 62, 42, 0, 7); x.fill(); txt(x, String(i + 1), 184, y + 66, 900, 54, "#5ce611", "center"); txt(x, d, 258, y + 66, 900, 76); txt(x, h, 934, y + 66, 900, 76, "#2b4775", "right"); });
-  x.fillStyle = "#16243d"; rr(x, 106, 1384, 868, 122, 40); txtA(x, "Reenvíos de la semana: 0", 540, 1448, 800, 60, 810, "#efeee5", "center"); celT.needsUpdate = true;
+  const e = 0.86 + 0.14 * bk(u); x.save(); x.translate(540, 720); x.scale(e, e); x.fillStyle = "#5ce611"; rr(x, -434, -215, 868, 430, 56); rrs(x, -434, -215, 868, 430, 56, 12, "#0b1220"); txt(x, "Abierta", 0, -112, 900, 140, "#0b1220", "center"); txtA(x, "3 veces", 0, 76, 900, 214, 740, "#0b1220", "center"); x.restore();
+  [["Lunes", "9:02"], ["Martes", "13:40"], ["Jueves", "23:15"]].forEach(([d, h], i) => { const y = 958 + i * 132, on = i < n; x.fillStyle = on ? "#ffffff" : "#e0ddcf"; rr(x, 106, y, 868, 118, 36); if (!on) return; x.fillStyle = "#16243d"; x.beginPath(); x.arc(184, y + 59, 40, 0, 7); x.fill(); txt(x, String(i + 1), 184, y + 63, 900, 54, "#5ce611", "center"); txt(x, d, 258, y + 63, 900, 76); txt(x, h, 934, y + 63, 900, 76, "#2b4775", "right"); });
+  x.fillStyle = "#16243d"; rr(x, 106, 1362, 868, 112, 40); txtA(x, "Reenvíos de la semana: 0", 540, 1421, 800, 60, 810, "#efeee5", "center"); celT.needsUpdate = true;
 }
 // Q3c · Pagar. u = "Pagada", s = el saldo ya bajó, p = el pulso
 function dibujarPago(u, s, p) {   // s = el saldo en pantalla (baja contando)
@@ -66,5 +66,5 @@ function dibujarPago(u, s, p) {   // s = el saldo en pantalla (baja contando)
 }
 // la tablet en la mano: lo mismo, simplificado
 function dibujarTab() {
-  if (yaDib(tabT, "v")) return; const { x } = tabT.userData, w = 840; x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, 1120); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 190); x.fillStyle = "#5ce611"; x.fillRect(0, 190, w, 14); txtA(x, "Factura 1048", 48, 100, 900, 104, 760, "#efeee5"); x.fillStyle = "#5ce611"; rr(x, 40, 250, w - 80, 440, 48); txt(x, "Abierta", w / 2, 360, 900, 140, "#0b1220", "center"); txt(x, "3 veces", w / 2, 548, 900, 190, "#0b1220", "center"); for (let i = 0; i < 3; i++) { x.fillStyle = "#ffffff"; rr(x, 40, 730 + i * 124, w - 80, 106, 30); x.fillStyle = "#8d96a5"; rr(x, 84, 768 + i * 124, [300, 360, 330][i], 30, 15); rr(x, w - 230, 768 + i * 124, 140, 30, 15); } tabT.needsUpdate = true;
+  if (yaDib(tabT, "v")) return; const { x } = tabT.userData, w = 840; x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, 1120); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 190); x.fillStyle = "#5ce611"; x.fillRect(0, 190, w, 14); txtA(x, "Factura 1048", 48, 100, 900, 104, 760, "#efeee5"); x.fillStyle = "#5ce611"; rr(x, 40, 250, w - 80, 440, 48); txt(x, "Abierta", w / 2, 360, 900, 140, "#0b1220", "center"); txt(x, "3 veces", w / 2, 548, 900, 162, "#0b1220", "center"); for (let i = 0; i < 3; i++) { x.fillStyle = "#ffffff"; rr(x, 40, 730 + i * 124, w - 80, 106, 30); x.fillStyle = "#8d96a5"; rr(x, 84, 768 + i * 124, [300, 360, 330][i], 30, 15); rr(x, w - 230, 768 + i * 124, 140, 30, 15); } tabT.needsUpdate = true;
 }

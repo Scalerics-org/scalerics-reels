@@ -24,7 +24,7 @@ function ponerTablet(per, rot, cual, e = 1) {
   dibujarTab(); TABLET.visible = true; TABLET.scale.setScalar(e); TABLET.rotation.set(rot[0], rot[1], rot[2] ?? 0, "YXZ"); const g = AGARRE[cual], b = V3(0.135, -0.09, 0); TABLET.position.copy(manoPos(per, 0)).sub(b.clone().multiplyScalar(e).applyEuler(TABLET.rotation)); TABLET.updateMatrixWorld(true);
   g.visible = true; g.scale.setScalar(1.12 * e); g.position.copy(TABLET.localToWorld(b)); g.quaternion.copy(TABLET.quaternion); per.brazos[0].mano.visible = false;
 }
-const conCel = (per, pr, cel) => { pr.manoD = alOido(per, cel, -1); pr.codoD = [-1, -0.5, -0.1]; per.poner(pr); alOido(per, cel, -1); };
+const conCel = (per, pr, cel) => { const z = pr.orejaZ ?? 0.03; pr.manoD = alOido(per, cel, -1, 0.17, z); pr.codoD = [-1, -0.5, -0.1]; per.poner(pr); alOido(per, cel, -1, 0.17, z); };
 function ponerYerba(per) { YERBA.visible = true; YERBA.scale.setScalar(1.15); const m = manoPos(per, 0), g = per.raiz.rotation.y; YERBA.rotation.set(-0.06, g * 0.5, 0.05); YERBA.position.copy(m).add(V3(-0.1, 0.05, 0.05)); YERBA.updateMatrixWorld(true); const a = AGARRE.r; a.visible = true; per.brazos[0].mano.visible = false; a.scale.setScalar(1.2); a.position.copy(YERBA.localToWorld(V3(0.098, -0.03, 0.03))); a.quaternion.copy(YERBA.quaternion); }
 // ---- el depósito de Rubén (la mitad de abajo de las partidas) ----
 function enDeposito(t, pa) {
@@ -35,6 +35,11 @@ function enDeposito(t, pa) {
   if (pn && pn.pinza > 0.25) { PINZA.visible = true; PINZA.scale.setScalar(1.75); PINZA.position.copy(manoPos(nico, 1)); nico.brazos[1].mano.visible = false; orientar(PINZA, V3(-0.12, 1, 0.05), V3(0.05, 0, 1)); }
 }
 // ---- la vereda del súper ----
+// (r2) la soga baja POR AFUERA de la cabeza: a la altura de la cabeza ya está en la vertical de la mano, `sep` m hacia afuera del cuerpo
+function tomarSoga(per, pr, sep) {
+  const x = pr.x - sep, z = pr.z + 0.12, w = V3(x, pr.y + pr.sogaY, z); pr.manoD = aCuerpo(per, w); pr.codoD = [-1, -0.7, -0.1]; per.poner(pr); per.raiz.updateMatrixWorld(true); const m = manoPos(per, 1);
+  ponerSoga([V3(CX - LW / 2 - 0.12, LY - 0.02, LZ + 0.06), V3(lerp(x, CX - LW / 2 - 0.12, 0.45), pr.y + 3.0, -0.75), V3(x, pr.y + 2.2, z), V3(x, pr.y + 1.75, z + 0.01), m.clone().add(V3(-0.005, 0.12, 0)), m.clone().add(V3(0, -0.1, 0.01)), V3(m.x - 0.01, Math.max(m.y - 0.62, pr.y + 0.12), m.z + 0.03)]);
+}
 const sacude = (t, t0) => (t < t0 ? 0 : 0.055 * Math.exp(-(t - t0) * 3.2));
 function enVereda(t, pa) {
   for (const h of hojasSuper) { h.rotation.y = 0; h.scale.y = pa === "C" || pa === "P5" ? 0.35 : 1; }   // (r1) atrás de la lona, la puerta baja: su canto se colaba como una raya de 1 px
@@ -47,10 +52,9 @@ function enVereda(t, pa) {
   const pr = ponerP(ruben, PARTS[pa] ? null : poseRuben(t, pa)), pn = ponerP(nico, PARTS[pa] ? null : poseNico(t, pa)), ph = ponerP(hector, poseHector(t, pa));
   if (ph && ph.oreja) conCel(hector, ph, CEL_H);
   if (pr) { if (pr.oreja) conCel(ruben, pr, CEL_O); if (pr.mate) ponerMate(ruben, pr.mate); if (pr.yerba) ponerYerba(ruben); }
-  const ata = V3(CX - LW / 2 - 0.12, LY - 0.02, LZ + 0.06);
-  if (pn && pn.soga === 1) { const m = manoPos(nico, 1); ponerSoga([ata, V3(ata.x - 0.02, 3.2, -1.1), m.clone().add(V3(-0.01, 0.12, 0)), m.clone().add(V3(0, -0.1, 0.01)), V3(m.x - 0.02, 0.62, m.z + 0.03)]); }
+  if (pn && pn.soga === 1) tomarSoga(nico, pn, 0.42);
   if (pn && pn.soga === 2) { const m = manoPos(nico, 0); ponerSoga([V3(m.x - 0.62, 0.35, m.z - 0.1), V3(m.x - 0.4, 0.75, m.z - 0.05), m.clone().add(V3(-0.1, -0.04, 0)), m.clone().add(V3(0.1, 0.03, 0.01)), m.clone().add(V3(0.2, -0.02, 0.03))]); }
-  if (ph && ph.soga) { const m = manoPos(hector, 1); ponerSoga([ata, V3(ata.x - 0.02, 3.2, -1.1), m.clone().add(V3(-0.01, 0.12, 0)), m.clone().add(V3(0, -0.1, 0.01)), V3(m.x - 0.02, m.y - 0.5, m.z + 0.03)]); }
+  if (ph && ph.soga) tomarSoga(hector, ph, 0.54);
 }
 const LUGAR = { cal: enVereda, dep: enDeposito };
 const lugarDe = () => "cal";
@@ -63,7 +67,7 @@ const dedo = (t, tc, x, y, sale = 0.12) => { const s = eio(sg(t, tc - 0.34, tc -
 const puls = (t, tc) => pu(sg(t, tc - 0.01, tc + 0.3));
 function pantallas(t, pa) {
   ponerPant(CELU, true);
-  if (pa === "Q1c") { dibujarPortal(sg(t, T.toc1 + 0.08, T.toc1 + 0.46), sg(t, T.toc2 + 0.1, T.toc2 + 0.4), puls(t, T.toc1), puls(t, T.toc2), 1); dedo(t, T.toc1, 800, TAR[0].y + 170, 0.08); dedo(t, T.toc2, BOT_PDF[0] + 212, BOT_PDF[1] + 85); }
+  if (pa === "Q1c") { dibujarPortal(sg(t, T.toc1 + 0.08, T.toc1 + 0.46), sg(t, T.toc2 + 0.1, T.toc2 + 0.4), puls(t, T.toc1), puls(t, T.toc2), 1, sg(t, T.toc2 + 0.24, T.toc2 + 0.46)); dedo(t, T.toc1, 800, TAR[0].y + 170, 0.08); dedo(t, T.toc2, BOT_PDF[0] + 212, BOT_PDF[1] + 85, 0.04); }
   if (pa === "Q2t") { dibujarVisto(sg(t, T.q2t, T.q2t + 0.22), t < T.q2t + 0.15 ? 0 : t < T.q2t + 0.35 ? 1 : t < T.q2t + 0.55 ? 2 : 3); CELU.scale.multiplyScalar(1 + 0.02 * sg(t, T.q2t, T.q2h)); }
   if (pa === "Q3c") { dibujarPago(sg(t, T.toc3 + 0.06, T.toc3 + 0.42), Math.round(lerp(228, 84, eo(sg(t, T.sald, T.sald + 0.32)))), puls(t, T.toc3)); dedo(t, T.toc3, 700, 1196); }
 }
@@ -106,17 +110,17 @@ function globos(t, pa, mitad) {
   const tras = (k, t0, x, y, cx, cy, hasta = 99) => { if (t >= t0 - 0.04 && t < hasta) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), [x, Math.max(y, cy + GL[k].userData.H / 2 + 90)], 2); };   // la burbuja del que está atrás de la lona: la cola entra en la lona
   if (pa === "P1") { const [mx, my] = aPx(bocaW(hector)); ponerGlobo(GL.h1, 262, 566, 1, [mx, my], 1); }
   if (pa === "P1b") { if (mitad === 0) { if (t < T.r2 + 0.1) habla("h1", hector, T.h1, { ya: true, minY: 208, sobre: 16, gl: "h1p" }); habla("h3", hector, T.h3, { minY: 208, sobre: 16 }); } else { habla("r2", ruben, T.r2, { hasta: T.h3 + 0.2, minY: 1000, sobre: 16 }); habla("r4", ruben, T.r4, { minY: 1000, sobre: 16, dual: true }); } }
-  if (pa === "P3") { const [lx, ly] = enPantalla(V3(CX + 0.02, 1.0, LZ + 0.1)); tras("h1b", T.h1b, lx, ly, 540, 1140, T.r5 - 0.06); habla("r5", ruben, T.r5, { hasta: T.h6 - 0.1, sobre: 24 }); tras(t < T.h6 + CORTE.h6 ? "h6a" : "h6", T.h6, lx, ly, 540, 1105); }
+  if (pa === "P3") { const [lx, ly] = enPantalla(V3(CX + 0.02, 1.0, LZ + 0.1)); tras("h1b", T.h1b, lx, ly, 558, 1130, T.r5 - 0.06); habla("r5", ruben, T.r5, { hasta: T.h6 - 0.1, sobre: 24 }); tras(t < T.h6 + CORTE.h6 ? "h6a" : "h6", T.h6, lx, ly, 562, 1085); }
   if (pa === "P4") habla("h7", hector, T.h7, { sobre: 70 });
   if (pa === "P4b") habla("h8", hector, T.h8, { sobre: 60 });
   if (pa === "P5") { habla("n10", nico, T.n10, { sobre: 60, minY: 215 }); rot("plata", T.p5, 1400); }
   if (pa === "Q1") { if (mitad === 0) habla("h1", hector, T.h1c, { minY: 208, sobre: 16, gl: "h1p" }); else habla("r9", ruben, T.r9, { minY: 1000, sobre: 16, dual: true }); }
   if (pa === "Q1c" && t >= T.h12 - 0.04) { PISO_G = 1760; suelta("h12", T.h12, 1650, T.toc2 - 0.3); PISO_G = 1650; }
   if (pa === "Q2" && mitad === 0) habla("h13", hector, T.h13, { minY: 208, sobre: 16 });
-  if (pa === "Q2t") { PISO_G = 1694; suelta("r14", T.r14, 1640); PISO_G = 1650; }
+  if (pa === "Q2t") { PISO_G = 1668; suelta("r14", T.r14, 1640); PISO_G = 1650; }
   if (pa === "Q2h") habla("h15", hector, T.h15, { sobre: 60 });
   if (pa === "Q3") { if (mitad === 0) habla("h16", hector, T.h16, { minY: 208, sobre: 16, hasta: T.r17 + 99 }); else habla("r17", ruben, T.r17, { minY: 1000, sobre: 16 }); }
-  if (pa === "Q4") { habla("r18", ruben, T.r18, { hasta: T.tira - 0.05, sobre: 60 }); const [lx, ly] = enPantalla(V3(RUBQ.x, 1.6, LZ + 0.1)); tras("r19", T.r19, lx, ly, 590, 1100); }
+  if (pa === "Q4") { habla("r18", ruben, T.r18, { hasta: T.tira - 0.05, sobre: 60 }); const [lx, ly] = enPantalla(V3(RUBQ.x, 1.6, LZ + 0.1)); tras("r19", T.r19, lx, ly, 640, 1100); }
 }
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));

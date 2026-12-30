@@ -41,5 +41,5 @@ Rubén Algenib · Héctor Sadaltager · Nico Fenrir · cartel Rasalgethi (toma n
 Ningún efecto nuevo: todos estaban en el repo. Créditos (desde `dist-es-urgente/fuentes.md` y `anotamelo/fuentes.md`):
 - Kenney, CC0 1.0: `k-cloth_1.wav`, `k-cloth_2.wav` y `k-book_place_1.wav` (la lona que cae; el último también los dos golpecitos y el rótulo; pack "RPG Audio", https://kenney.nl/assets/rpg-audio), `paso-0..4.wav` (pasos).
 - De `dist-armado`: `cero.mp3`, `k-tick-1.wav`, `click-soft.mp3`.
-- De `dist-camion`: `calle-tramo.wav` (Oper8, Freesound, CC0), `sorbo.wav` (Abir19, Freesound, CC0 según `como-viene-el-mes/fuentes.md`), `vibra.wav` (SpliceSound, CC0), `stinger.wav` (DanJFilms, CC0), `pop`, `whoosh`, `whoosh-short`, `glitch-1`, música `pizzicato` (younoise, Freesound, CC0).
-- `papel.wav`: "Paper slide", Kingofgamers_cz, Freesound (352914), CC0 1.0. `notification.mp3`: biblioteca de HyperFrames del repo (`molde/assets/sfx`).
+- De `dist-camion`: `calle-tramo.wav` (Oper8, Freesound, CC0), `sorbo.wav` (Abir19, Freesound, CC0 según `como-viene-el-mes/fuentes.md`), `stinger.wav` (DanJFilms, CC0), `pop`, `whoosh`, `whoosh-short`, `glitch-1`, música `pizzicato` (younoise, Freesound, CC0).
+- `papel.wav`: "Paper slide", Kingofgamers_cz, Freesound (352914), CC0 1.0.

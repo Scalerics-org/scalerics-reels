@@ -45,7 +45,7 @@ for f in assets/voice/*.wav; do
 done
 # "apagado": lo que llega desde atrás de la lona (pasabajos); la primera frase, más filtrada
 ap() { ffmpeg -loglevel error -y -i assets/voice/$1.wav -af "highpass=f=170,lowpass=f=$3,lowpass=f=$3,equalizer=f=900:t=q:w=1:g=4,volume=$4dB,alimiter=limit=0.89:level=false" -ar 48000 -ac 1 assets/voice/$2.wav; }
-ap h1 h1m 1500 2; ap h6 h6m 2600 1; ap r19 r19m 2800 0
+ap h1 h1m 1500 2; ap h6 h6m 2600 1; ap r19 r19m 3500 0
 # (r1) la "c" de "veces" era la sibilante más alta del reel
 ffmpeg -loglevel error -y -i assets/voice/r14.wav -af "treble=g=-3.5:f=5000" -ar 48000 -ac 1 partes/tmp/n.wav && mv partes/tmp/n.wav assets/voice/r14.wav
 node -e '

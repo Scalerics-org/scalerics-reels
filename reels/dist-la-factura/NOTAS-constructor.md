@@ -74,3 +74,11 @@ Mp4 de REVISIÓN: 15 fps, 780 cuadros, 52,0 s, -13,9 LUFS, pico -3,0 dBTP, loudn
 - **Medidas:** voz-resto mínimo 15,1 LU (mediana 22,8; 7,6 con máximos del tramo); sin voz, máximo -31,1; "Se nubló." final -11,8 (era -9,8). STT sin uso nuevo (83 s). `check` 0 errores.
 - **Mp4 de REVISIÓN:** 15 fps, 789 cuadros, -13,9 LUFS, pico -3,0 dBTP, posterior al último cambio.
 - **Dudoso:** nadie escuchó las voces · Rubén en la puerta (Q4) sigue chico · en P5 y en el pie de la vereda queda asfalto liso abajo · en Q4 la soga cruza la cara de Héctor.
+
+# Retoque r2 (30-12; mismas voces y mismos tiempos). Manda sobre lo de arriba
+- **La soga (A1), por afuera de la cabeza:** `tomarSoga` (08-render.js) lleva la mano `sep` m hacia afuera del cuerpo y la soga baja por esa vertical desde arriba de la cabeza. Nico y Héctor, un poco más adentro (`NICL`, `HECQ`) y `CAM_L` 0,3 m más atrás. Mirado cuadro por cuadro en 3D (Q4 44,4-47,7; P3 9,0-10,4 y 13,1-14,5) y en el mp4 (Q4 y P3 enteros).
+- **Portada** rehecha con la soga nueva.
+- **Bajas:** la mano sostiene el celular por afuera, sin atravesarlo; en las partidas el de Rubén queda más atrás (`orejaZ`); boina con aire; burbuja de la tablet adentro de la pantalla; "3 veces" más chico, también en la tablet 3D; "PDF bajado" entra cuando la mano ya se va; burbujas de Héctor en P3 más angostas; sin los cajones de fruta (se cortaban en el borde). r19m con el pasabajos a 3500. Créditos de `vibra` y `notification` afuera de fuentes.md.
+- **No tocado:** toc1, Rubén chico en la puerta, asfalto de P5.
+- **Render FINAL a 30 fps, el que vale** (posterior al último cambio): h264 1080x1920 + aac, 1577 cuadros, 52,57 s, -14,0 LUFS, pico -3,0 dBTP, normalización lineal. `check` 0 errores. Voz-resto mínimo 15,1 LU; sin voz, máximo -31,1. Mirado cada 0,5 s y 8 cuadros por corte y cambio. Sincronía medida: toques +15 ms; golpe de la lona -15 ms (8,59) y +65 ms (47,53).
+- **Dudoso:** nadie escuchó las voces · el celular navy de Héctor se ve poco contra el fondo navy.
