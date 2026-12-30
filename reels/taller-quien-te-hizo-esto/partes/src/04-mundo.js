@@ -110,7 +110,7 @@ const PARAG = new THREE.Group(); let MONI_G;
   sombras(PARAG);
 }
 // ---- el rollito de alambre que Óscar saca del bolsillo (P5) ----
-const ROLLO = new THREE.Group(); scene.add(ROLLO); for (let i = 0; i < 4; i++) { const t = mesh(new THREE.TorusGeometry(0.062 + (i % 2) * 0.004, 0.0085, 8, 30), ALAM, 0, 0, -0.02 + i * 0.013); t.rotation.set(0.05 * (i - 1.5), 0.05 * (i % 2 ? 1 : -1), 0); ROLLO.add(t); } ROLLO.add(tubo([V3(0.062, 0, 0), V3(0.09, 0.05, 0.01), V3(0.13, 0.07, 0.0)], 0.0085, false, ALAM, 14)); sombras(ROLLO);
+const ROLLO = new THREE.Group(); scene.add(ROLLO); for (let i = 0; i < 6; i++) { const t = mesh(new THREE.TorusGeometry([0.066, 0.056, 0.07, 0.06, 0.064, 0.053][i], 0.0075, 8, 30), ALAM, [0, 0.006, -0.004, -0.007, 0.004, 0][i], [0, -0.006, 0.005, 0.004, 0.007, -0.003][i], -0.025 + i * 0.011); t.rotation.set([0.1, -0.12, 0.05, 0.16, -0.08, 0.1][i], [0.12, 0.05, -0.14, 0.02, 0.1, -0.1][i], 0); ROLLO.add(t); } ROLLO.add(tubo([V3(0.062, 0, 0), V3(0.09, 0.05, 0.01), V3(0.13, 0.07, 0.0)], 0.0085, false, ALAM, 14)); sombras(ROLLO);
 // ---- el alicate (Q3): mangos crema, bocas de acero. Boca hacia +y, origen en la punta ----
 const ALIC = new THREE.Group(); scene.add(ALIC); const ALIC_B = [];
 for (const s of [-1, 1]) { const b = new THREE.Group(); b.position.y = -0.2; ALIC.add(b); const bo = caja(0.05, 0.19, 0.05, METAL, s * 0.026, 0.1, 0, 0.014); bo.rotation.z = s * 0.06; b.add(bo); b.add(tubo([V3(-s * 0.02, 0.0, 0), V3(-s * 0.075, -0.1, 0), V3(-s * 0.085, -0.24, 0), V3(-s * 0.06, -0.42, 0)], 0.026, false, M.cr, 24)); b.userData.s = s; ALIC_B.push(b); } { const p = mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.075, 20).rotateX(Math.PI / 2), METAL2, 0, -0.2, 0); ALIC.add(p); } sombras(ALIC);
@@ -118,8 +118,8 @@ for (const s of [-1, 1]) { const b = new THREE.Group(); b.position.y = -0.2; ALI
 const LLAVE = new THREE.Group(); scene.add(LLAVE); let MONI_L;   // origen: la argolla; la llave cuelga de un lado y el moñito del otro
 {
   LLAVE.add(mesh(new THREE.TorusGeometry(0.03, 0.0052, 10, 30), METAL, 0, 0, 0));
-  const k = new THREE.Group(); k.position.set(-0.062, -0.1, -0.012); k.rotation.z = -0.36; LLAVE.add(k); k.add(caja(0.062, 0.1, 0.026, M.navy, 0, 0, 0, 0.018)); k.add(caja(0.05, 0.088, 0.03, M.edge, 0, 0, 0, 0.014)); k.add(mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.006, 20).rotateX(Math.PI / 2), M.g, 0, 0.018, 0.017)); k.add(mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.006, 20).rotateX(Math.PI / 2), M.cr, 0, -0.018, 0.017)); k.add(caja(0.02, 0.09, 0.008, METAL, 0, -0.09, 0, 0.003)); k.add(mesh(new THREE.TorusGeometry(0.012, 0.004, 8, 18), METAL, 0, 0.056, 0));
-  LLAVE.add(tubo([V3(0.012, -0.028, 0), V3(0.03, -0.05, 0.01), V3(0.05, -0.085, 0.02)], 0.005, false, METAL, 12)); MONI_L = crearMonito(0.0145); MONI_L.scale.setScalar(0.62); MONI_L.position.set(0.055, -0.1, 0.03); MONI_L.rotation.z = -0.12; LLAVE.add(MONI_L); sombras(LLAVE);
+  const k = new THREE.Group(); k.position.set(-0.07, -0.112, 0.02); k.rotation.z = -0.4; LLAVE.add(k); k.add(caja(0.062, 0.1, 0.026, M.navy, 0, 0, 0, 0.018)); k.add(caja(0.05, 0.088, 0.03, M.edge, 0, 0, 0, 0.014)); k.add(mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.006, 20).rotateX(Math.PI / 2), M.g, 0, 0.018, 0.017)); k.add(mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.006, 20).rotateX(Math.PI / 2), M.cr, 0, -0.018, 0.017)); k.add(caja(0.02, 0.09, 0.008, METAL, 0, -0.09, 0, 0.003)); k.add(mesh(new THREE.TorusGeometry(0.012, 0.004, 8, 18), METAL, 0, 0.056, 0));
+  LLAVE.add(tubo([V3(0.012, -0.028, 0), V3(0.03, -0.05, 0.01), V3(0.07, -0.085, 0.02)], 0.005, false, METAL, 12)); MONI_L = crearMonito(0.0145); MONI_L.scale.setScalar(0.62); MONI_L.position.set(0.075, -0.1, 0.03); MONI_L.rotation.z = -0.12; LLAVE.add(MONI_L); sombras(LLAVE);
 }
 // ---- EL CARRITO DE HERRAMIENTAS con la tablet en el atril (parte 2) ----
 const CAR_H = 0.84, CARRO = new THREE.Group(); scene.add(CARRO);

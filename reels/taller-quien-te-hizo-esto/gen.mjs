@@ -27,7 +27,7 @@ T.o1 = 0.05; T.sube = 1.2; T.toca2 = 1.3; T.w2 = r2(fin("o1") + 0.2);
 T.p1b = r2(fin("w2") + 0.02); T.o3 = r2(fin("w2") + 0.9);
 // P2 · marzo, en gris: las manos cierran el moñito · P2o el mismo encuadre
 T.p2 = r2(fin("o3") + 0.12); T.o5 = r2(T.p2 + 0.24); T.aprieta = r2(T.p2 + 0.75);
-T.p2o = r2(T.o5 + CORTE.o5 - 0.04); T.w6 = r2(fin("o5") + 0.05);
+T.p2o = r2(T.o5 + CORTE.o5); T.w6 = r2(fin("o5") + 0.05);
 // P3 · Maxi con la orden: "¿Y eso dónde está anotado?" · P3o el índice en la frente: "Acá."
 T.p3 = r2(fin("w6") + 0.05); T.m7 = r2(T.p3 + 0.06);
 T.p3o = r2(fin("m7") + 0.02); T.o8 = r2(T.p3o + 0.32);
@@ -51,7 +51,7 @@ T.q2r = r2(fin("w11") + 0.02); T.toque = r2(T.q2r + 0.16);
 // Q3 · lunes: el alicate corta · Q3s el soporte verde
 T.q3 = r2(T.q2r + 0.95); T.corta = r2(T.q3 + 0.34); T.q3s = r2(T.q3 + 0.6);
 // Q4 · Graciela: "Óscar, me escribió el paragolpes." · Q4t el panel
-T.q4 = r2(T.q3s + 0.95); T.g12 = r2(T.q4 + 0.05); T.q4t = r2(fin("g12") + 0.02); T.sinf = r2(T.q4t + 1.15);
+T.q4 = r2(T.q3s + 0.95); T.g12 = r2(T.q4 + 0.05); T.q4t = r2(fin("g12") + 0.02); T.sinf = r2(T.q4t + 0.85);
 // Q5 · diciembre, el encuadre madre: "Qué prolijo. ¿Quién te hizo esto?" / "Vos." · Q5o la pausa y "Se nota." · Q5w "¿Y el moñito?" · Q5l el llavero
 T.q5 = r2(T.q4t + 2.2); T.o13 = r2(T.q5 + 0.08); T.w2b = r2(fin("o13") + 0.18);
 T.q5o = r2(fin("w2b") + 0.02); T.o14 = r2(fin("w2b") + 0.7);
@@ -139,13 +139,13 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", T.sube, T.p2, "Diciembre, 9:00.", "", 200],
-  ["s02-chip", T.p2, T.p3, "Marzo. Viernes, 18:30.", "gris", 200],
-  ["s03-chip", r2(P2 + 0.02), T.q1m, "Marzo. Viernes, 18:30.", "verde", 200],
+  ["s01-chip", T.sube, T.p2, "Diciembre, 9:00.", "", 160],
+  ["s02-chip", T.p2, T.p3, "Marzo. Viernes, 18:30.", "gris", 160],
+  ["s03-chip", r2(P2 + 0.02), T.q1m, "Marzo. Viernes, 18:30.", "verde", 160],
   ["s04-chip", T.q2, T.q3, "Sábado, 10:00.", "verde", 150],
-  ["s05-chip", T.q3, T.q4, "Lunes, 8:30.", "verde", 200],
+  ["s05-chip", T.q3, T.q4, "Lunes, 8:30.", "verde", 160],
   ["s06-chip", T.q4t, T.q5, "Diciembre.", "verde", 150],
-  ["s07-chip", T.q5, T.q5o, "Diciembre, 9:00.", "verde", 200],
+  ["s07-chip", T.q5, T.q5o, "Diciembre, 9:00.", "verde", 160],
 ];
 // el recuerdo de marzo: velo azulado con viñeta sobre la capa 3D (que va en gris, ver index)
 {
@@ -226,7 +226,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 90px; right: 90px; top: 1050px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 90px; right: 90px; top: 1075px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 118px/1.12 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 30px; margin-top: 4px; }
@@ -235,7 +235,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
     P .c { margin-top: 8px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx" style="margin-top: 14px"><span class="sel"><b></b><em>PENDIENTES</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu taller</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.4, y: 60 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.08, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(T.palabra - T.o16 - 0.05)});
+      tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.035, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(T.palabra - T.o16 - 0.05)});
       tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, ${r2(T.palabra - T.o16 + 0.11)});`,
   });
 }
@@ -245,7 +245,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 70px; right: 70px; top: 1452px; padding: 10px 18px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 70px; right: 70px; top: 1468px; padding: 10px 18px 16px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 46px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Lo que quedó para después,</div><div class="a">con fecha y aviso</div><div class="b">scalerics.com</div></div>`,
@@ -307,13 +307,13 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 calle(P2, T.q2, -49); musica(P2, T.w2b + LEN.w2, 0.8, { fi: 0.25, fin: 0.04, techo: -41.5 });              // corta seca después del "Vos." de Q5
 voz("o5c", T.o5c, 0.5); voz("w6", T.w6c, 0.5); whoosh(T.q1m - 0.04, -48); voz("m7", T.m7b, 0.5);
 whoosh(T.q1o - 0.02, -47); s("sfx/k-cloth_1.wav", T.baja - 0.02, 0, { techo: -42 }); toque(T.toc, -36); voz("o8", T.o8b, 0.5);
-whoosh(T.q1t - 0.04, -46); pop(T.q1t + 0.34, -42); toque(T.guarda, -37); ding(T.guarda + 0.07, -38);
+whoosh(T.q1t - 0.04, -46); pop(T.q1t + 0.34, -42); toque(T.guarda, -37); ding(T.guarda + 0.2, -38);
 // Q2 · el celular
-noti(T.q2 + 0.06, -38); pop(T.q2 + 0.5, -45); whoosh(T.q2w - 0.04, -50); voz("w11", T.w11, 0.5); toque(T.toque, -37); s("sfx/pop.mp3", T.toque + 0.08, 0, { desde: 0.11, techo: -38 }); ding(T.toque + 0.2, -40);
+noti(T.q2 + 0.06, -38); pop(T.q2 + 0.5, -43); pop(T.q2 + 0.85, -44); whoosh(T.q2w - 0.04, -50); voz("w11", T.w11, 0.5); toque(T.toque, -37); s("sfx/pop.mp3", T.toque + 0.2, 0, { desde: 0.11, techo: -38 }); ding(T.toque + 0.28, -40);
 // Q3 · corta y queda el nuevo
-whoosh(T.q3 - 0.04, -47); calle(T.q3, DUR, -49); s("sfx/k-metal-click.wav", T.corta, 0, { techo: -36 }); s("sfx/fs-clinc-cae.wav", T.corta + 0.14, 0, { techo: -41, dur: 0.4, fin: 0.2 }); s("sfx/k-metal-medio-1.wav", T.q3s + 0.02, 0, { techo: -38, dur: 0.35, fin: 0.12 }); ding(T.q3s + 0.24, -37);
+whoosh(T.q3 - 0.04, -47); calle(T.q3, DUR, -49); s("sfx/k-metal-click.wav", T.corta, 0, { techo: -36 }); s("sfx/fs-clinc-cae.wav", T.corta + 0.14, 0, { techo: -41, dur: 0.4, fin: 0.2 }); s("sfx/k-metal-medio-1.wav", T.q3s + 0.02, 0, { techo: -40, dur: 0.35, fin: 0.12 }); ding(T.q3s + 0.24, -39.5);
 // Q4
-whoosh(T.q4 - 0.04, -46); voz("g12", T.g12, 0.5); whoosh(T.q4t - 0.04, -46); toque(T.q4t + 0.06, -42); tic(T.q4t + 0.62, -38); s("sfx/k-chapa-pesada.wav", T.sinf, 0, { techo: -42, dur: 0.35, fin: 0.15 }); ding(T.sinf + 0.04, -36);
+whoosh(T.q4 - 0.04, -46); voz("g12", T.g12, 0.5); whoosh(T.q4t - 0.04, -46); toque(T.q4t + 0.06, -42); tic(T.q4t + 0.36, -38); s("sfx/k-chapa-pesada.wav", T.sinf, 0, { techo: -42, dur: 0.35, fin: 0.15 }); ding(T.sinf + 0.04, -36);
 // Q5
 whoosh(T.q5 - 0.04, -46); voz("o13", T.o13, 0.5); voz("w2", T.w2b, 0.5); aire(T.q5o, T.q5l, -52); voz("o14", T.o14, 0.5); whoosh(T.q5w - 0.04, -50); voz("w15", T.w15, 0.5);
 s("sfx/llaves.wav", T.q5l + 0.02, 0, { techo: -36, dur: 0.6, fin: 0.2 }); pop(T.q5l + 0.36, -42); musica(T.q5l - 0.02, DUR, 8.0, { fi: 0.15, fin: 0.6 });

@@ -62,7 +62,7 @@ function renderAt(tIn) {
   autoG.visible = ["P4", "P4b", "Q4"].includes(pa); const cg = pa === "Q4" ? { ...CARG, x: CARG.x - 0.1, z: CARG.z - 0.5 } : CAR_G(t); if (autoG.visible) { autoG.position.set(cg.x, 0, cg.z); autoG.rotation.y = cg.giro; for (const r of autoG.userData.ruedas) r.rotation.x = (cg.z - CARG.z) / 0.36; }
   { const s = pa === "P4" || pa === "P4b" ? 0.05 * Math.exp(-Math.max(0, t - T.frena) * 3.2) * Math.cos((t - T.frena) * 22) * (t < T.frena ? 0.5 : 1) : 0; PARAG.children[0].rotation.z = -0.165 + s; MONI_G.rotation.z = -s * 1.5; }
   for (const o of FUERA_G) o.visible = pa !== "P4" && pa !== "P4b";
-  autoW.userData.patentes.forEach((o) => (o.visible = !LIMPIO && !["P2", "P5m", "Q3", "Q3s"].includes(pa)));
+  autoW.userData.patentes.forEach((o) => (o.visible = !LIMPIO && !["P2", "P5m", "Q3", "Q3s", "P1b", "Q5o", "Q5w", "Q5l", "C"].includes(pa)));
   // ---- el atril ----
   CARRO.visible = tablet.visible = ["Q1m", "Q1o", "Q1t", "Q4t"].includes(pa); { const c = pa === "Q1m" ? CAR_X : CAR_M; CARRO.position.set(c.x, 0, c.z); CARRO.rotation.y = c.g; CARRO.updateMatrixWorld(true); tablet.position.copy(CARRO.localToWorld(V3(0, CAR_H, -0.02))); tablet.rotation.set(0, c.g, 0); }
   // ---- cámara ----
@@ -98,22 +98,22 @@ function renderAt(tIn) {
     }
     if (pa === "P3") { const a = manoPos(maxi, 0), b = manoPos(maxi, 1); HOJA.visible = true; HOJA.position.copy(a).lerp(b, 0.5).add(V3(0, 0.07, 0.02)); HOJA.scale.setScalar(1.15); HOJA.lookAt(HOJA.position.clone().add(V3(0.2, 0.75, 0.9))); }
     if (pa === "P4" || pa === "P4b") ponerAsomada(true, t);
-    if (pa === "P5") { const h = manoPos(oscar, 0); ROLLO.visible = t > T.p5 + 0.12; ROLLO.scale.setScalar(1.6); ROLLO.position.copy(h).add(V3(0.0, 0.1, 0.03)); ROLLO.rotation.set(-0.1, 0.35, 0.25 * Math.sin((t - T.p5) * 5) * Math.exp(-(t - T.p5) * 1.2)); }
+    if (pa === "P5") { const h = manoPos(oscar, 0); ROLLO.visible = t > T.p5 + 0.12; ROLLO.scale.setScalar(1.6); ROLLO.position.copy(h).add(V3(0.0, 0.1, 0.03)); ROLLO.rotation.set(-0.1, 0.35, -2.2 + 0.25 * Math.sin((t - T.p5) * 5) * Math.exp(-(t - T.p5) * 1.2)); }
     if (pa === "Q2w") { const h = manoPos(walter, 0); walter.brazos[0].mano.visible = false; CEL_W.visible = true; CEL_W.scale.setScalar(1.15); CEL_W.rotation.set(-0.35, Math.PI + 0.45, 0, "YXZ"); CEL_W.position.set(0, 0, 0); { const q = objW(CEL_W, CEL_W.userData.muneca); CEL_W.position.copy(h).sub(q); } }
     if (pa === "Q4") { const h = manoPos(graciela, 1); graciela.brazos[1].mano.visible = false; CEL_G.visible = true; CEL_G.scale.setScalar(1.55); CEL_G.position.set(0, 0, 0); CEL_G.lookAt(CAMV().sub(h)); CEL_G.rotateZ(0.06); { const q = objW(CEL_G, CEL_G.userData.muneca); CEL_G.position.copy(h).sub(q); } }
     if (pa === "Q3") {   // el alicate corta el alambre: clic, y el moñito cae
       const c = T.corta, u = eio(sg(t, T.q3, T.q3 + 0.22)), cae = Math.max(0, t - c - 0.02); ALIC.visible = true; ALIC.scale.setScalar(1.05); const pto = ESC.localToWorld(V3(0.0, -0.085, 0.02)); ALIC.position.copy(pto).add(V3(0.3 * (1 - u) - 0.012, 0.05 * (1 - u), 0.03)); ALIC.rotation.set(0, 0, 1.25); const ab = t < c - 0.08 ? 0.2 : lerp(0.2, 0.0, eio(sg(t, c - 0.08, c))); for (const b of ALIC_B) b.rotation.z = -b.userData.s * ab;
       ATA1.position.y = -4.4 * cae * cae; ATA1.rotation.z = -1.6 * cae;
     }
-    if (pa === "Q5l") { const v = eio(sg(t, T.q5l, T.q5l + 0.3)), p = CAMV().lerp(walter.cabeza.localToWorld(V3(0, 0.2, 0.3)), 0.42); LLAVE.visible = PIN_L.visible = true; const e = 1.12, q = V3(p.x - 0.175 - 0.25 * (1 - v), p.y + 0.02, p.z); LLAVE.scale.setScalar(e); LLAVE.position.copy(q); LLAVE.rotation.z = 0.16 * Math.exp(-(t - T.q5l) * 2.2) * Math.cos((t - T.q5l) * 11); PIN_L.scale.setScalar(0.95); PIN_L.position.copy(q).add(V3(0, 0.034, 0)); PIN_L.rotation.set(0, 0, 0.12); }
+    if (pa === "Q5l") { const v = eio(sg(t, T.q5l, T.q5l + 0.3)), p = CAMV().lerp(walter.cabeza.localToWorld(V3(0, 0.2, 0.3)), 0.42); LLAVE.visible = PIN_L.visible = true; const e = 1.12, q = V3(p.x - 0.12 - 0.25 * (1 - v), p.y + 0.02, p.z); LLAVE.scale.setScalar(e); LLAVE.position.copy(q); LLAVE.rotation.z = 0.16 * Math.exp(-(t - T.q5l) * 2.2) * Math.cos((t - T.q5l) * 11); PIN_L.scale.setScalar(0.95); PIN_L.position.copy(q).add(V3(0, 0.034, 0)); PIN_L.rotation.set(0, 0, 0.12); }
   }
   // ---- pantallas ----
-  if (pa === "Q1t") dibujarFicha(sg(t, T.q1t + 0.3, T.q1t + 0.5), t >= T.guarda + 0.05 ? 1 : 0, pu(sg(t, T.guarda - 0.04, T.guarda + 0.4)));
-  else if (pa === "Q4t") dibujarPanel(sg(t, T.q4t - 0.25, T.q4t + 0.08), sg(t, T.q4t + 0.55, T.q4t + 0.78), sg(t, T.sinf - 0.2, T.sinf + 0.05), Math.round(lerp(0, 47600, eo(sg(t, T.q4t + 0.02, T.q4t + 0.6))) / 100) * 100);
+  if (pa === "Q1t") dibujarFicha(sg(t, T.q1t + 0.3, T.q1t + 0.5), t >= T.guarda + 0.2 ? 1 : 0, pu(sg(t, T.guarda - 0.04, T.guarda + 0.2)));
+  else if (pa === "Q4t") dibujarPanel(sg(t, T.q4t - 0.25, T.q4t + 0.08), sg(t, T.q4t + 0.3, T.q4t + 0.52), sg(t, T.sinf - 0.2, T.sinf + 0.05), Math.round(lerp(0, 47600, eo(sg(t, T.q4t + 0.02, T.q4t + 0.6))) / 100) * 100);
   else if (pa === "Q1m" || pa === "Q1o") dibujarFicha(0, 0, -1);
   ponerCelu(false);
   if (pl[2] === "tablet") { tablet.updateMatrixWorld(true); const [, H] = tablet.userData.tam, f2 = pa === "Q1t" ? T.q2 : T.q5; camPantalla(tablet.userData.pivote, V3(0, H / 2 + 0.028, 0.0065), V3(0, 0, 1), H, lerp(0.655, 0.675, sg(t, pl[1], f2)), 40, t); }
-  else if (pl[2] === "cel") { ponerCam(CAM_0, t, true); ponerCelu(true); if (pa === "Q2") dibujarCel(false, -1); else dibujarCel(t >= T.toque + 0.06, pu(sg(t, T.toque - 0.04, T.toque + 0.4)), sg(t, T.toque + 0.06, T.toque + 0.28)); }
+  else if (pl[2] === "cel") { ponerCam(CAM_0, t, true); ponerCelu(true); if (pa === "Q2") dibujarCel(false, -1, 1, sg(t, T.q2 - 0.1, T.q2 + 0.22), sg(t, T.q2 + 0.45, T.q2 + 0.65), sg(t, T.q2 + 0.8, T.q2 + 1.0)); else dibujarCel(t >= T.toque + 0.2, pu(sg(t, T.toque - 0.04, T.toque + 0.2)), sg(t, T.toque + 0.2, T.toque + 0.4)); }
   camera.updateMatrixWorld(true);
   for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
   // ---- globos y rótulos ----
@@ -131,8 +131,8 @@ function globos(t, pa) {
   if (pa === "P1b") abajo("o3", oscar, T.o3, { dx: 60, cy: Y_B + 45 });
   if (pa === "P2") { if (t >= T.o5 - 0.04) ponerGlobo(GL.o5a, 540, 1500, ent(T.o5 - 0.04), null, 1); }
   if (pa === "P2o" || pa === "P5" || pa === "Q1") {
-    const o = { P2o: T.o5, P5: T.o5b, Q1: T.o5c - CORTE.o5 }[pa], w = { P2o: T.w6, P5: T.w6b, Q1: T.w6c }[pa];
-    if (t < w - 0.06) doble("o5a", "o5b", oscar, o, CORTE.o5, { dx: 60 }); else abajo("w6", walter, w, { dx: -40 });
+    const o = { P2o: T.o5, P5: T.o5b }[pa], w = { P2o: T.w6, P5: T.w6b, Q1: T.w6c }[pa];
+    if (pa === "Q1" && t < w - 0.06) abajo("o5b", oscar, T.o5c + 0.02, { dx: 60 }); else if (t < w - 0.06) doble("o5a", "o5b", oscar, o, CORTE.o5, { dx: 60 }); else abajo("w6", walter, w, { dx: -40 });
   }
   if (pa === "P3") arriba("m7", maxi, T.m7); if (pa === "P3o") arriba("o8", oscar, T.o8, { dx: 170, sobre: 60 });
   if (pa === "P4") doble("g9a", "g9", graciela, T.g9, 0.82, { sube: true, dx: -120, sobre: 60 });

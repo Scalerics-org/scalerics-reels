@@ -51,7 +51,7 @@ PALMAS.wP = crearManoAgarra(ELENCO.walter.piel, false, 0.12, 0.28, 0.2); scene.a
 // ================= DÓNDE ESTÁ CADA UNO =================
 const OSC_0 = { x: -0.425, z: 0.3 }, WAL_0 = { x: 0.425, z: 0.3 }, Y_0 = 0.2;   // Y_0: 20 cm más altos (los pies no se ven): caras grandes debajo del escape y lugar para la burbuja
 //           // el encuadre madre, a cada lado del moñito
-const OSC_M = { x: -0.95, z: 0.9 }, MAX_M = { x: -0.7, z: 0.9 }, CAR_M = { x: -0.5, z: 1.42, g: 0.0 }, CAR_X = { x: -0.14, z: 1.3, g: -0.12 };                        // los planos medios (P3, Q1m, Q1o)
+const OSC_M = { x: -0.95, z: 0.9 }, MAX_M = { x: -0.7, z: 0.9 }, CAR_M = { x: -0.5, z: 1.42, g: 0.0 }, CAR_X = { x: -0.2, z: 1.3, g: -0.12 };                        // los planos medios (P3, Q1m, Q1o)
 const CARG = { x: 4.9, z: -2.75, giro: -0.24 }, GRA_4 = { x: 5.72, z: 0.75 };                                          // el beige en el portón; Graciela de pie (Q4)
 // ================= POSES =================
 const mirarMix = (a, b, u) => ({ cabeza: { giro: lerp(a.cabeza.giro, b.cabeza.giro, u), asiente: lerp(a.cabeza.asiente, b.cabeza.asiente, u), ladea: 0.02 }, ojos: { x: lerp(a.ojos.x, b.ojos.x, u), y: lerp(a.ojos.y, b.ojos.y, u) } });
@@ -80,9 +80,9 @@ const E_ORGULLO = { ojos: { abiertos: 0.86, feliz: 0.45 }, cejas: { alto: 0.55, 
 const E_CALMA = { ojos: { abiertos: 0.92, feliz: 0.2 }, cejas: { alto: 0.2, ang: 0.05 }, boca: { sonrisa: 0.35, ancho: 1.0 } };
 const mezE = (a, b, u) => ({ ojos: { abiertos: lerp(a.ojos.abiertos ?? 1, b.ojos.abiertos ?? 1, u), feliz: lerp(a.ojos.feliz ?? 0, b.ojos.feliz ?? 0, u) }, cejas: { alto: lerp(a.cejas.alto, b.cejas.alto, u), ang: lerp(a.cejas.ang, b.cejas.ang, u), asim: lerp(a.cejas.asim ?? 0, b.cejas.asim ?? 0, u) }, boca: { sonrisa: lerp(a.boca.sonrisa, b.boca.sonrisa, u), ancho: lerp(a.boca.ancho, b.boca.ancho, u) } });
 // en el encuadre madre: el cuerpo a la cámara, corrido hacia el centro. arriba = cuánto mira el escape (0 al otro, 1 arriba)
-const AL_OTRO = 0.42, ARR = { cabeza: { giro: 0.14, asiente: -0.27, ladea: 0.05 }, ojos: { x: 0.45, y: 0.95 } };
+const AL_OTRO = 0.29, ARR = { cabeza: { giro: 0.14, asiente: -0.27, ladea: 0.05 }, ojos: { x: 0.45, y: 0.95 } };
 function madre(pos, t, lado, arriba, extra) {   // lado: +1 Óscar (mira hacia +x), -1 Walter
-  const pr = BASE(pos.x, pos.z, lado * 0.3, t); pr.y = Y_0 + (lado < 0 ? 0.05 : 0); const o = { cabeza: { giro: lado * AL_OTRO, asiente: 0.0, ladea: 0.02 }, ojos: { x: lado * 0.6, y: 0 } }, a = { cabeza: { giro: lado * ARR.cabeza.giro, asiente: ARR.cabeza.asiente, ladea: -lado * ARR.cabeza.ladea }, ojos: { x: lado * ARR.ojos.x, y: ARR.ojos.y } };
+  const pr = BASE(pos.x, pos.z, lado * 0.3, t); pr.y = Y_0 + (lado < 0 ? 0.05 : 0); const o = { cabeza: { giro: lado * AL_OTRO, asiente: 0.0, ladea: 0.02 }, ojos: { x: lado * 0.72, y: 0 } }, a = { cabeza: { giro: lado * ARR.cabeza.giro, asiente: ARR.cabeza.asiente, ladea: -lado * ARR.cabeza.ladea }, ojos: { x: lado * ARR.ojos.x, y: ARR.ojos.y } };
   const m = mirarMix(o, a, arriba); m.cabeza.ladea = lerp(0.02, a.cabeza.ladea, arriba); Object.assign(pr, m); return cara(pr, extra);
 }
 const REPOSO = (pr) => { pr.manoI = [0.27, -0.06, 0.08]; pr.manoD = [-0.27, -0.06, 0.08]; };
@@ -103,7 +103,7 @@ function poseOscar(t, pa) {
   }
   if (pa === "Q5") { const u = 1 - eio(sg(t, T.o13 + 1.25, T.o13 + 1.5)), pr = madre(OSC_0, t, 1, u, { ojos: { abiertos: 0.95, feliz: 0.25 }, cejas: { alto: 0.7, ang: 0, asim: 0.2 }, boca: { sonrisa: 0.45, ancho: 1.0 } }); CINTURA(pr); SPK(pr, [T.o13, "o13", 0.8]); return pr; }
   if (pa === "Q5o") { const v = eio(sg(t, T.q5o + 0.28, T.q5o + 0.55)), pr = madre(OSC_0, t, 1, 0.55 * (1 - eio(sg(t, T.q5o + 0.1, T.q5o + 0.35))), mezE(E_CALMA, { ...E_ORGULLO, ojos: { abiertos: 0.74, feliz: 0.5 }, boca: { sonrisa: 0.6, ancho: 1.0 } }, v)); CINTURA(pr); SPK(pr, [T.o14, "o14", 0.6]); return pr; }
-  if (pa === "C") { const pr = parado(OSC_C, t, CAM_C, AC(CAM_C), 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.7, ancho: 1.06 } }, 1.4); pr.y = 0.25; pr.cabeza.asiente = 0; pr.ojos.y = 0; CINTURA(pr); SPK(pr, [T.o16, "o16", 0.65]); return pr; }
+  if (pa === "C") { const pr = parado(OSC_C, t, CAM_C, AC(CAM_C), 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.7, ancho: 1.06 } }, 1.4); pr.y = 0.16; pr.cabeza.asiente = 0.04; pr.ojos.y = 0; CINTURA(pr); SPK(pr, [T.o16, "o16", 0.65]); return pr; }
   return null;
 }
 const E_SEGURO = { ojos: { abiertos: 0.88, feliz: 0.1 }, cejas: { alto: 0.35, ang: 0, asim: 0.2 }, boca: { sonrisa: 0.2, ancho: 0.95 } };
