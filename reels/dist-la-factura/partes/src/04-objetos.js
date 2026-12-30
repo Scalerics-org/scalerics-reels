@@ -36,10 +36,12 @@ const lonaT = (L) => lienzo(1500, Math.round((1500 * LH) / LW), (x, w, h) => {
   x.fillStyle = "#16243d"; x.fillRect(150, h * 0.228, w - 300, 14);
 });
 const LONA_T = { h: lonaT([["FACTURA", 0.135, 400, 1290], ["SÚPER HÉCTOR", 0.295, 200, 1130], ["120 cajas", 0.39, 150, 900, 800, "#16243d"], ["$ 144.000", 0.505, 260, 1140]]), y: lonaT([["FACTURA", 0.135, 400, 1290], ["1 yerba", 0.315, 230, 1000, 800, "#16243d"], ["$ 260", 0.475, 380, 1000]]) };
+LONA_T.b = lonaT([]);   // (r1) P5: arriba asomaba "$ 144.000" cortado; el rótulo ya lo dice
 if (LIMPIO) LONA_T.p = lonaT([["FACTURA", 0.135, 400, 1290], ["$ 144.000", 0.315, 300, 1200]]);   // la de la portada: sin renglones chicos
 const LONA = new THREE.Group(); CAL.add(LONA);
 const lonaG = new THREE.PlaneGeometry(LW, 1, 12, LSEG), lonaM = new THREE.MeshStandardMaterial({ map: LONA_T.h, roughness: 0.85, emissive: 0xffffff, emissiveMap: LONA_T.h, emissiveIntensity: 0.26, side: THREE.DoubleSide });
 const lonaP = new THREE.Mesh(lonaG, lonaM); lonaP.castShadow = lonaP.receiveShadow = true; lonaP.frustumCulled = false; LONA.add(lonaP);
+const FONDO_C = cajaS(LW - 0.1, LH - 0.4, 0.02, mat(0xfbf7ea, 0.85, { emissive: 0xfbf7ea, emissiveIntensity: 0.26 }), 0, LY - LH / 2, LZ - 0.02); FONDO_C.castShadow = false; LONA.add(FONDO_C);   // (r1) el cierre: atrás de la lona, papel liso (parpadeaba una raya de 1 px)
 const rolloM = mat(0xe3dcc6, 0.8), LROLLO = mesh(new THREE.CylinderGeometry(1, 1, LW + 0.02, 28).rotateZ(Math.PI / 2), rolloM); LONA.add(LROLLO);
 const LCANO = mesh(new THREE.CylinderGeometry(0.04, 0.04, LW + 0.22, 16).rotateZ(Math.PI / 2), M.navy); LONA.add(LCANO);
 { const v = mesh(new THREE.CylinderGeometry(0.045, 0.045, LW + 0.3, 16).rotateZ(Math.PI / 2), M.navy, 0, LY + 0.03, LZ); LONA.add(v); for (const s of [-1, 1]) { LONA.add(caja(0.09, 0.09, Math.abs(LZ - FZ) + 0.1, M.navy, s * (LW / 2 + 0.08), LY + 0.05, (LZ + FZ) / 2 - 0.02, 0.01)); } }
@@ -66,7 +68,7 @@ const YERBA = new THREE.Group(); scene.add(YERBA);
 function crearCel(tex, funda = C.navy) { const g = new THREE.Group(); g.add(caja(0.098, 0.2, 0.014, mat(funda, 0.45), 0, 0, 0, 0.013)); if (tex) { const p = plano(0.088, 0.186, tex, 0, 0, 0.0078, true); p.receiveShadow = false; g.add(p); } g.add(caja(0.03, 0.045, 0.006, M.edge, -0.025, 0.065, -0.009, 0.006)); scene.add(g); return sombras(g); }
 const CEL_O = crearCel(null, C.navy), CEL_H = crearCel(null, C.navy3);
 // el celular de Rubén en altavoz, parado sobre la pila
-const CEL_A = crearCel(lienzo(440, 930, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(w / 2, 300, 120, 0, 7); x.fill(); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 150); x.fillText("H", w / 2, 308); x.fillStyle = "#efeee5"; x.font = F(900, 84); x.fillText("Héctor", w / 2, 530); x.fillStyle = "#5ce611"; x.font = F(800, 62); x.fillText("Altavoz", w / 2, 660); x.fillStyle = "#c7655b"; x.beginPath(); x.arc(w / 2, 800, 62, 0, 7); x.fill(); }), C.navy);
+const CEL_A = crearCel(lienzo(440, 930, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(w / 2, 300, 120, 0, 7); x.fill(); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 150); x.fillText("H", w / 2, 308); x.fillStyle = "#efeee5"; x.font = F(900, 112); x.fillText("Héctor", w / 2, 530); x.fillStyle = "#5ce611"; x.font = F(900, 100); x.fillText("Altavoz", w / 2, 660); x.fillStyle = "#c7655b"; x.beginPath(); x.arc(w / 2, 800, 62, 0, 7); x.fill(); }), C.navy);
 const tabT = lienzo(840, 1120, () => {});
 const TABLET = new THREE.Group(); scene.add(TABLET); { TABLET.add(caja(0.3, 0.4, 0.018, mat(C.navy, 0.45), 0, 0, 0, 0.012)); const p = plano(0.276, 0.368, tabT, 0, 0, 0.0098, true); p.receiveShadow = false; TABLET.add(p); TABLET.add(caja(0.2, 0.06, 0.02, M.edge, 0, 0, -0.014, 0.008)); sombras(TABLET); }
 const mate = crearMate(); mate.scale.setScalar(1.25); scene.add(mate); mate.traverse((o) => { if (o.isGroup && Math.abs(o.rotation.z + 0.32) < 1e-3) o.scale.setScalar(0.72); });   // la bombilla más corta

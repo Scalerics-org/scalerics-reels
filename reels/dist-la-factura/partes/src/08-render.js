@@ -31,18 +31,19 @@ function enDeposito(t, pa) {
   PALS.visible = true; const pr = ponerP(ruben, poseRuben(t, pa)), pn = ponerP(nico, poseNico(t, pa));
   if (pr.oreja) conCel(ruben, pr, CEL_O);
   if (pr.mate) ponerMate(ruben, pr.mate);
-  if (pr.tablet) { ponerTablet(ruben, [-0.42, -0.12, 0.04], "r", 1.08); PILA.visible = CEL_A.visible = true; PILA.position.set(-0.56, 0, -1.25); CEL_A.scale.setScalar(1.75); CEL_A.position.set(-0.5, 1.2 + 0.17, -1.12); CEL_A.rotation.set(-0.16, 0.16, 0); }
+  if (pr.tablet) { ponerTablet(ruben, [-0.42, -0.12, 0.04], "r", 1.08); PILA.visible = CEL_A.visible = true; PILA.position.set(-0.56, 0, -1.25); CEL_A.scale.setScalar(2); CEL_A.position.set(-0.5, 1.2 + 0.2, -1.12); CEL_A.rotation.set(-0.16, 0.16, 0); }
   if (pn && pn.pinza > 0.25) { PINZA.visible = true; PINZA.scale.setScalar(1.75); PINZA.position.copy(manoPos(nico, 1)); nico.brazos[1].mano.visible = false; orientar(PINZA, V3(-0.12, 1, 0.05), V3(0.05, 0, 1)); }
 }
 // ---- la vereda del súper ----
 const sacude = (t, t0) => (t < t0 ? 0 : 0.055 * Math.exp(-(t - t0) * 3.2));
 function enVereda(t, pa) {
-  for (const h of hojasSuper) h.rotation.y = 0;
+  for (const h of hojasSuper) { h.rotation.y = 0; h.scale.y = pa === "C" || pa === "P5" ? 0.35 : 1; }   // (r1) atrás de la lona, la puerta baja: su canto se colaba como una raya de 1 px
+ 
   const p2 = pa[0] === "Q" || pa === "C"; HOJAS.visible = pa === "P1" || pa === "P1b"; ABIERTO.visible = ["Q1", "Q2", "Q3"].includes(pa);
   if (pa === "P2") { const u = sg(t, T.cae, T.cae + 0.5); ponerLona("h", Math.pow(u, 1.7), t, sacude(t, T.cae + 0.5)); return; }
-  if (["P3", "P4", "P4b", "P5"].includes(pa)) { const g = pa === "P3" ? Math.max(0, Math.sin(sg(t, T.golpe, T.golpe + 0.16) * Math.PI), Math.sin(sg(t, T.golpe + 0.2, T.golpe + 0.36) * Math.PI)) : 0; ponerLona(LIMPIO ? "p" : "h", 1, t, sacude(t, T.cae + 0.5), g > 0 ? [0.12, 1.55, 0.09 * g] : null); }
+  if (["P3", "P4", "P4b", "P5"].includes(pa)) { const g = pa === "P3" ? Math.max(0, Math.sin(sg(t, T.golpe, T.golpe + 0.16) * Math.PI), Math.sin(sg(t, T.golpe + 0.2, T.golpe + 0.36) * Math.PI)) : 0; ponerLona(LIMPIO ? "p" : pa === "P5" ? "b" : "h", 1, t, sacude(t, T.cae + 0.5), g > 0 ? [0.12, 1.55, 0.09 * g] : null); }
   if (pa === "Q4") { const u = sg(t, T.tira, T.tira + 0.42); ponerLona("y", Math.pow(u, 1.7), t, sacude(t, T.tira + 0.42)); }
-  if (pa === "C") ponerLona("y", 1, t, 0);
+  lonaP.receiveShadow = pa !== "C"; FONDO_C.visible = pa === "C"; if (pa === "C") ponerLona("y", 1, t, 0);
   const pr = ponerP(ruben, PARTS[pa] ? null : poseRuben(t, pa)), pn = ponerP(nico, PARTS[pa] ? null : poseNico(t, pa)), ph = ponerP(hector, poseHector(t, pa));
   if (ph && ph.oreja) conCel(hector, ph, CEL_H);
   if (pr) { if (pr.oreja) conCel(ruben, pr, CEL_O); if (pr.mate) ponerMate(ruben, pr.mate); if (pr.yerba) ponerYerba(ruben); }
@@ -62,9 +63,9 @@ const dedo = (t, tc, x, y, sale = 0.12) => { const s = eio(sg(t, tc - 0.34, tc -
 const puls = (t, tc) => pu(sg(t, tc - 0.01, tc + 0.3));
 function pantallas(t, pa) {
   ponerPant(CELU, true);
-  if (pa === "Q1c") { dibujarPortal(sg(t, T.toc1 + 0.08, T.toc1 + 0.46), sg(t, T.toc2 + 0.1, T.toc2 + 0.4), puls(t, T.toc1), puls(t, T.toc2), sg(t, T.q1c + 0.25, T.q1c + 0.5)); dedo(t, T.toc1, 800, TAR[0].y + 170, 0.08); dedo(t, T.toc2, BOT_PDF[0] + 212, BOT_PDF[1] + 85); }
+  if (pa === "Q1c") { dibujarPortal(sg(t, T.toc1 + 0.08, T.toc1 + 0.46), sg(t, T.toc2 + 0.1, T.toc2 + 0.4), puls(t, T.toc1), puls(t, T.toc2), 1); dedo(t, T.toc1, 800, TAR[0].y + 170, 0.08); dedo(t, T.toc2, BOT_PDF[0] + 212, BOT_PDF[1] + 85); }
   if (pa === "Q2t") { dibujarVisto(sg(t, T.q2t, T.q2t + 0.22), t < T.q2t + 0.15 ? 0 : t < T.q2t + 0.35 ? 1 : t < T.q2t + 0.55 ? 2 : 3); CELU.scale.multiplyScalar(1 + 0.02 * sg(t, T.q2t, T.q2h)); }
-  if (pa === "Q3c") { dibujarPago(sg(t, T.toc3 + 0.06, T.toc3 + 0.42), t >= T.sald ? 1 : 0, puls(t, T.toc3)); dedo(t, T.toc3, 700, 1196); }
+  if (pa === "Q3c") { dibujarPago(sg(t, T.toc3 + 0.06, T.toc3 + 0.42), Math.round(lerp(228, 84, eo(sg(t, T.sald, T.sald + 0.32)))), puls(t, T.toc3)); dedo(t, T.toc3, 700, 1196); }
 }
 function renderAt(tIn) {
   tIn = Math.min(tIn, DUR - 0.034); AVISOS.length = 0; PROY = null;
@@ -105,14 +106,14 @@ function globos(t, pa, mitad) {
   const tras = (k, t0, x, y, cx, cy, hasta = 99) => { if (t >= t0 - 0.04 && t < hasta) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), [x, Math.max(y, cy + GL[k].userData.H / 2 + 90)], 2); };   // la burbuja del que está atrás de la lona: la cola entra en la lona
   if (pa === "P1") { const [mx, my] = aPx(bocaW(hector)); ponerGlobo(GL.h1, 262, 566, 1, [mx, my], 1); }
   if (pa === "P1b") { if (mitad === 0) { if (t < T.r2 + 0.1) habla("h1", hector, T.h1, { ya: true, minY: 208, sobre: 16, gl: "h1p" }); habla("h3", hector, T.h3, { minY: 208, sobre: 16 }); } else { habla("r2", ruben, T.r2, { hasta: T.h3 + 0.2, minY: 1000, sobre: 16 }); habla("r4", ruben, T.r4, { minY: 1000, sobre: 16, dual: true }); } }
-  if (pa === "P3") { const [lx, ly] = enPantalla(V3(CX + 0.02, 1.0, LZ + 0.1)); tras("h1b", T.h1b, lx, ly, 540, 1140, T.r5 - 0.06); habla("r5", ruben, T.r5, { hasta: T.h6 - 0.1, sobre: 24 }); tras(t < T.h6 + CORTE.h6 ? "h6a" : "h6", T.h6, lx, ly, 540, 1130); }
+  if (pa === "P3") { const [lx, ly] = enPantalla(V3(CX + 0.02, 1.0, LZ + 0.1)); tras("h1b", T.h1b, lx, ly, 540, 1140, T.r5 - 0.06); habla("r5", ruben, T.r5, { hasta: T.h6 - 0.1, sobre: 24 }); tras(t < T.h6 + CORTE.h6 ? "h6a" : "h6", T.h6, lx, ly, 540, 1105); }
   if (pa === "P4") habla("h7", hector, T.h7, { sobre: 70 });
   if (pa === "P4b") habla("h8", hector, T.h8, { sobre: 60 });
-  if (pa === "P5") { habla("n10", nico, T.n10, { sobre: 60 }); rot("plata", T.p5, 1440); }
+  if (pa === "P5") { habla("n10", nico, T.n10, { sobre: 60, minY: 215 }); rot("plata", T.p5, 1400); }
   if (pa === "Q1") { if (mitad === 0) habla("h1", hector, T.h1c, { minY: 208, sobre: 16, gl: "h1p" }); else habla("r9", ruben, T.r9, { minY: 1000, sobre: 16, dual: true }); }
   if (pa === "Q1c" && t >= T.h12 - 0.04) { PISO_G = 1760; suelta("h12", T.h12, 1650, T.toc2 - 0.3); PISO_G = 1650; }
   if (pa === "Q2" && mitad === 0) habla("h13", hector, T.h13, { minY: 208, sobre: 16 });
-  if (pa === "Q2t") { PISO_G = 1760; suelta("r14", T.r14, 1640); PISO_G = 1650; }
+  if (pa === "Q2t") { PISO_G = 1694; suelta("r14", T.r14, 1640); PISO_G = 1650; }
   if (pa === "Q2h") habla("h15", hector, T.h15, { sobre: 60 });
   if (pa === "Q3") { if (mitad === 0) habla("h16", hector, T.h16, { minY: 208, sobre: 16, hasta: T.r17 + 99 }); else habla("r17", ruben, T.r17, { minY: 1000, sobre: 16 }); }
   if (pa === "Q4") { habla("r18", ruben, T.r18, { hasta: T.tira - 0.05, sobre: 60 }); const [lx, ly] = enPantalla(V3(RUBQ.x, 1.6, LZ + 0.1)); tras("r19", T.r19, lx, ly, 590, 1100); }

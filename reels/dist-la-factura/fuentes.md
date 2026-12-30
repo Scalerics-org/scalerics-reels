@@ -29,7 +29,7 @@ Cada comercio entra con su usuario y ve solo lo suyo: facturas, saldo, vencimien
 - **Saldo de la parte 2:** 144.000 + 84.000 = **$ 228.000**; después de pagar, **$ 84.000**. La de $ 84.000 son 70 cajas × $ 1.200.
 - La factura 1048 es de otro pedido, igual al de siempre: 120 cajas. El lunes "Vence el viernes"; el viernes, "Vence hoy".
 - **Abierta 3 veces:** lunes 9:02, martes 13:40, jueves 23:15. Todas antes del viernes 10:00.
-- **Quinta vez** (portada): tres hojas en la puerta + la del mail; la que pide ahora es la quinta.
+- **Quinta vez** (portada): tres hojas en la puerta = tres veces que se la mandaron; la llamada de las 9:00 es la cuarta y la del otro día, con la lona puesta, la quinta.
 - **Yerba $ 260:** precio inventado, sin marca. Sin contrastar.
 - Sin fecha ni mes.
 

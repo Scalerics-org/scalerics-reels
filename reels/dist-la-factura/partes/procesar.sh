@@ -18,7 +18,7 @@ v() {
 # Elegidas por partes/rec/medidas.tsv (30-12; STT una sola vez, sin oído humano), el tono (f0.py) y los silencios (golpes.py)
 v 01-hector-a   h1  1.0                       # "Rubén, ¿me pasás la factura?" (P1, P3 apagada y Q1)
 v 02-ruben-b    r2  1.0                       # "¿Otra vez?"
-v 03-hector-b   h3  1.12 0.70:0.94:0.05       # "Es que sin factura no te puedo pagar."
+v 03-hector-b   h3  1.12 0.81:0.89:0.03       # "Es que sin factura no te puedo pagar."
 v 04-ruben-b    r4  1.0 0.60:1.27:0.30        # "Nico. Más grande."
 v 05-ruben-b    r5  1.0                       # "¿No la ves?"
 v 06-hector-a   h6  1.0 0.80:1.22:0.40        # "No veo nada. Se nubló."
@@ -45,7 +45,9 @@ for f in assets/voice/*.wav; do
 done
 # "apagado": lo que llega desde atrás de la lona (pasabajos); la primera frase, más filtrada
 ap() { ffmpeg -loglevel error -y -i assets/voice/$1.wav -af "highpass=f=170,lowpass=f=$3,lowpass=f=$3,equalizer=f=900:t=q:w=1:g=4,volume=$4dB,alimiter=limit=0.89:level=false" -ar 48000 -ac 1 assets/voice/$2.wav; }
-ap h1 h1m 1500 2; ap h6 h6m 1900 2; ap r19 r19m 1900 3
+ap h1 h1m 1500 2; ap h6 h6m 2600 1; ap r19 r19m 2800 0
+# (r1) la "c" de "veces" era la sibilante más alta del reel
+ffmpeg -loglevel error -y -i assets/voice/r14.wav -af "treble=g=-3.5:f=5000" -ar 48000 -ac 1 partes/tmp/n.wav && mv partes/tmp/n.wav assets/voice/r14.wav
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};

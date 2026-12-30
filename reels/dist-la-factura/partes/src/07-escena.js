@@ -13,14 +13,14 @@ GL.h3 = crearGlobo(["Es que [sin factura]", "no te puedo pagar."], 52);
 G2("r4", ["Nico.", "[Más grande.]"], 76, [1]);
 GL.h1b = globoTel(["Rubén,", "¿me pasás", "[la factura?]"], 56, "Héctor", 70);
 GL.r5 = crearGlobo(["¿No [la ves?]"], 82);
-GL.h6 = globoTel(["No veo nada.", "[Se nubló.]"], 66, "Héctor", 76); GL.h6a = globoTel(["No veo nada."], 66, "Héctor", 76);
+GL.h6 = globoTel(["No veo nada.", "[Se nubló.]"], 58, "Héctor", 76); GL.h6a = globoTel(["No veo nada."], 58, "Héctor", 76);
 GL.h7 = crearGlobo(["Ahora [sí.]"], 100);
 GL.h8 = crearGlobo(["¿Me la pasás", "[por mail?]"], 92);
 GL.n10 = crearGlobo(["[¿Más grande?]"], 84);
 G2("r9", ["Nico.", "[Más chica.]"], 76, [1]);
-GL.h12 = globoTel(["[¡Mirá qué chiquita!]"], 78, "Héctor", 72);
+GL.h12 = globoTel(["[¡Mirá qué chiquita!]"], 64, "Héctor", 72);
 GL.h13 = crearGlobo(["Rubén, la factura", "[no la vi.]"], 58);
-GL.r14 = globoTel(["La abriste [tres veces.]"], 70, "Rubén", 72);
+GL.r14 = globoTel(["La abriste [tres veces.]"], 56, "Rubén", 62);
 GL.h15 = crearGlobo(["Es que", "quedó [linda.]"], 92);
 GL.h16 = crearGlobo(["Igual, pago", "[los viernes.]"], 58);
 GL.r17 = crearGlobo(["[Es viernes.]"], 88);
@@ -28,12 +28,12 @@ GL.r18 = crearGlobo(["Héctor, ¿me pasás", "[la factura?]"], 70);
 GL.r19 = globoTel(["[Se nubló.]"], 88, "Rubén", 80);
 const ROT_ = { plata: crearRotulo([["$ 144.000", ROJO, 146], ["parados hace 40 días", null, 66], ["y una hora por día", null, 56], ["reenviando facturas", null, 56]], 50) };
 // ================= CÁMARAS =================
-const CAM_H = [CX - 0.2, 1.72, 1.5, CX - 0.2, 1.62, -1.5, 46];                 // P1: la cara de Héctor y las tres hojas
+const CAM_H = [CX - 0.255, 1.72, 1.5, CX - 0.255, 1.62, -1.5, 46];                 // P1: la cara de Héctor y las tres hojas
 const CAM_L = [CX, 1.75, 6.15, CX, 2.4, LZ, 46];                                // el encuadre madre de la lona (P3, Q4)
 const CAM_P2 = [CX, 2.3, 4.4, CX, 2.9, LZ, 46];                                 // la caída, más cerca (P2)
 const CAM_4 = [CX + 1.42, 1.72, 3.75, CX + 1.42, 2.12, -0.8, 46];                // Héctor sale por el costado (P4)
 const CAM_4B = [CX + 1.86, 1.78, 1.0, CX + 1.93, 1.72, -1.12, 44];              // Héctor solo (P4b)
-const CAM_5 = [CX + 0.66, 1.85, 3.1, CX + 0.66, 1.25, -0.3, 44];                  // Rubén quieto, Nico entra (P5)
+const CAM_5 = [CX + 0.56, 2.15, 3.85, CX + 0.56, 1.07, -0.3, 44];                  // Rubén quieto, Nico entra (P5)
 const CAM_2H = [CX - 0.52, 1.78, 0.6, CX - 0.52, 1.7, -1.65, 44];               // Héctor agarrado (Q2h)
 const CAM_C = [CX + 0.02, 2.0, 2.15, CX + 0.02, 0.98, -0.55, 46];                // el cierre
 const CAM_HA = [CX - 0.2, 1.72, 1.5, CX - 0.2, 1.78, -1.5, 25], CAM_RB = [-0.08, 1.72, 2.1, -0.08, 1.44, -1.2, 38];   // la partida: [arriba, abajo]

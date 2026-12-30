@@ -60,3 +60,17 @@ Mp4 de REVISIÓN: 15 fps, 780 cuadros, 52,0 s, -13,9 LUFS, pico -3,0 dBTP, loudn
 - El celular de Héctor se ve casi de canto en P4b.
 - P1b mantiene la misma partida 6 s, con tres burbujas.
 - No publicarlo pegado a dist-es-urgente (misma vereda, mismo Héctor).
+
+# Corrección r1 (30-12; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba (tiempos, mezcla, dudoso)
+**52,57 s** · parte 1 0-21,77 · cartel 21,77-24,21 · parte 2 24,21-49,58 · cierre 2,99 · parte 2 + cierre 28,4 s = **54 %**. Beats en `T` (assets/tiempos3d.js) y en guion.txt.
+- **Mano de Nico (A1):** frena antes (x +0,06): hombro, brazo y mano continuos, delante de Rubén. En P5 la lona va sin texto (`LONA_T.b`): "$ 144.000" asomaba cortado.
+- **Campera de Héctor (M1), rehecha en 06-poses.js:** una sola pieza del ruedo al cuello, siempre por afuera de la camisa; sin chaleco. Vale para todos los planos. Sin los puntos de las patillas.
+- **P3:** Héctor con el celular al oído también atrás de la lona (abajo, una sola mano). **P4b** entra en tres cuartos y sin parpadeo.
+- **Raya del cierre (M4):** era el canto de una hoja de la puerta que se colaba por la lona. En C y P5 las hojas bajan (`scale.y`), más un papel liso atrás (`FONDO_C`). Mirado cuadro por cuadro en el mp4: no está.
+- **Portal:** chip "Otro pedido. Lunes, 9:00."; sin notificación; "Ya estaba acá: aparece sola" desde el primer cuadro; "Vence en 18 días"; el encabezado cambia de golpe; las burbujas, adentro de la pantalla. "Pagada hoy"; el saldo baja contando a $ 84.000 y queda quieto 0,83 s.
+- **Portada:** Rubén con la boca cerrada y cara cansada; el sello, por debajo de y 285. Nota de "Quinta vez" en fuentes.md.
+- **Sonido:** recorte de h3 en el cierre de "ct" (vuelve "factura"); cartel con `CON` y `MAS` de esta toma y 0,25 s más; r19m y h6m con el pasabajos más alto; r14 con -3,5 dB arriba de 5 kHz; Nico asoma 0,3 s más tarde; +0,3 s antes del toque; pasos en P3; lona más baja. La música de 27,6-28,1 no se tocó: ya no hay notificación.
+- **Aire recortado:** fin de P3, P5, Q2 y Q3, y después de "PDF bajado". Las pausas de remate no se tocaron.
+- **Medidas:** voz-resto mínimo 15,1 LU (mediana 22,8; 7,6 con máximos del tramo); sin voz, máximo -31,1; "Se nubló." final -11,8 (era -9,8). STT sin uso nuevo (83 s). `check` 0 errores.
+- **Mp4 de REVISIÓN:** 15 fps, 789 cuadros, -13,9 LUFS, pico -3,0 dBTP, posterior al último cambio.
+- **Dudoso:** nadie escuchó las voces · Rubén en la puerta (Q4) sigue chico · en P5 y en el pie de la vereda queda asfalto liso abajo · en Q4 la soga cruza la cara de Héctor.
