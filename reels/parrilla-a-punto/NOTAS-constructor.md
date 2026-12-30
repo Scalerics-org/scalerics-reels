@@ -84,3 +84,8 @@ Mp4 de REVISIÓN: 15 fps, 51,95 s, -14,0 LUFS, pico -2,9 dBTP, loudnorm lineal, 
 - **Queda:** en P2, al levantar cada plato, el corte roza la boca de Fabián (6,4-8,3) · en el cruce el plato derecho queda a ~5 px del borde · nadie escuchó las voces.
 - Portada: su cuadro no cambió, no se rehízo. `check`: 0 errores.
 - **Render FINAL a 30 fps** (posterior al último cambio): h264 1080x1920 + aac 48 kHz, 1545 cuadros, 51,50 s, -14,0 LUFS, pico -2,9 dBTP, normalización lineal; 8 min 37 s. Mirado cada 0,5 s, 8 cuadros por corte y cambio, y cuadro por cuadro P2 (7,2-8,5), el cruce y la llegada de los platos.
+
+# Último arreglo (F1 de revision-arte-final.md, 30-12)
+- En P2 Fabián levanta menos los platos, más hacia la cámara, con la cabeza levantada y los ojos abajo: boca entera y aire entre el mentón y la carne en todos los cuadros; las manos quedan ocultas debajo de los platos. Mirado cuadro por cuadro 3,7-8,6 (capa 3D) y 3,6-8,6 (mp4).
+- Los dos picados (`CAM_XP`, `CAM_X`), un poco más abiertos: los platos ya no quedan pegados al borde.
+- **Render FINAL a 30 fps, el que vale:** h264 1080x1920 + aac, 1545 cuadros, 51,50 s, -14,0 LUFS, pico -2,9 dBTP. `check` 0 errores. Resto mirado cada 0,5 s. La portada no cambia.

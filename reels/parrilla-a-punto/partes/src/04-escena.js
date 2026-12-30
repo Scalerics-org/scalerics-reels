@@ -73,8 +73,8 @@ const ROT_ = {
 let planoActual = "P1";
 const CAM_A = [0, 1.98, 4.3, 0, 1.12, 0.9, 44];                         // la mesa de frente (P1, P3c, Q3b)
 const CAM_A3 = [0, 2.4, 4.4, 0, 1.14, 0.95, 44];                     // más arriba: los platos a la vista
-const CAM_X = [0, 2.5, 2.5, 0, 0.8, 1.44, 40];                      // desde arriba
-const CAM_XP = [0, 2.56, 2.36, 0, 0.8, 1.32, 40];
+const CAM_X = [0, 2.58, 2.54, 0, 0.8, 1.44, 40];                      // desde arriba
+const CAM_XP = [0, 2.63, 2.4, 0, 0.8, 1.32, 40];
 const CAM_MW = [-0.4, 1.74, 3.16, 0.22, 1.22, 1.2, 43], CAM_MS = [0.4, 1.74, 3.16, -0.22, 1.22, 1.2, 43];   // la mirada cruzada: la cara de uno y, adelante, el plato del otro
 const CAM_4B = [0.2, 1.85, 0.05, -0.71, 1.26, -2.5, 49], CAM_2Q = [-1.4, 2.0, 0.0, -0.72, 1.24, -2.4, 50];
 const CAM_2D = [-0.64, 1.98, 0.36, -0.64, 1.26, -2.4, 50];             // Raúl y Fabián en la parrilla

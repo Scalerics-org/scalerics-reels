@@ -960,8 +960,8 @@ const ROT_ = {
 let planoActual = "P1";
 const CAM_A = [0, 1.98, 4.3, 0, 1.12, 0.9, 44];                         // la mesa de frente (P1, P3c, Q3b)
 const CAM_A3 = [0, 2.4, 4.4, 0, 1.14, 0.95, 44];                     // más arriba: los platos a la vista
-const CAM_X = [0, 2.5, 2.5, 0, 0.8, 1.44, 40];                      // desde arriba
-const CAM_XP = [0, 2.56, 2.36, 0, 0.8, 1.32, 40];
+const CAM_X = [0, 2.58, 2.54, 0, 0.8, 1.44, 40];                      // desde arriba
+const CAM_XP = [0, 2.63, 2.4, 0, 0.8, 1.32, 40];
 const CAM_MW = [-0.4, 1.74, 3.16, 0.22, 1.22, 1.2, 43], CAM_MS = [0.4, 1.74, 3.16, -0.22, 1.22, 1.2, 43];   // la mirada cruzada: la cara de uno y, adelante, el plato del otro
 const CAM_4B = [0.2, 1.85, 0.05, -0.71, 1.26, -2.5, 49], CAM_2Q = [-1.4, 2.0, 0.0, -0.72, 1.24, -2.4, 50];
 const CAM_2D = [-0.64, 1.98, 0.36, -0.64, 1.26, -2.4, 50];             // Raúl y Fabián en la parrilla
@@ -1093,7 +1093,7 @@ function poseMesa0(k, t, pa) {
 const CODO_ = (i) => (i ? CODO_D : CODO_I);
 const mm2 = (pr, a, b, t, t0, t1) => { if (t >= t0) mm(pr, a, b, t, t0, t1); };
 // ================= FABIÁN =================
-const dosPlatos = (pr, ui = 0, ud = 0) => { pr.manoI = [0.2 + 0.03 * ui, 0.35 + 0.05 * ui, 0.21]; pr.manoD = [-0.2 - 0.09 * ud, 0.35 + 0.045 * ud, 0.21]; pr.codoI = CODO_I; pr.codoD = CODO_D; return pr; };
+const dosPlatos = (pr, ui = 0, ud = 0) => { pr.manoI = [0.2 + 0.03 * ui, 0.33 + 0.035 * ui, 0.17]; pr.manoD = [-0.2 - 0.09 * ud, 0.33 + 0.035 * ud, 0.17]; pr.codoI = CODO_I; pr.codoD = CODO_D; return pr; };
 const sacude = (t, a, b) => Math.sin(Math.PI * sg(t, a, b));
 function poseFabian(t, pa) {
   perAct = fabian;
@@ -1105,6 +1105,7 @@ function poseFabian(t, pa) {
   if (pa === "P2") {
     const pr = parado(FAB_C, t, CAM_2D, { x: -0.5, z: 0.6 }, 0.7, V3(-0.6, 1.5, -2.0), E_.neutra, 1.42), R = V3(RAUL_G.x, 1.45, RAUL_G.z + 0.3), u1 = eio(sg(t, T.f6 - 0.04, T.f6 + 0.2)) * (1 - eio(sg(t, T.menos - 0.14, T.menos + 0.06))), u2 = eio(sg(t, T.menos - 0.1, T.menos + 0.12));
     dosPlatos(pr, u1, u2); mm(pr, R, V3(0.1, 1.2, -1.9), t, T.f6 - 0.1, T.f6 + 0.12, 0.9, 1.42); if (t > T.menos - 0.16) mm(pr, V3(0.1, 1.2, -1.9), V3(-0.75, 1.2, -1.9), t, T.menos - 0.14, T.menos + 0.08, 0.9, 1.42); if (t > T.f6 + LEN.f6 - 0.25) mm(pr, V3(-0.75, 1.2, -1.9), R, t, T.f6 + LEN.f6 - 0.22, T.f6 + LEN.f6, 0.9, 1.42);
+    pr.cabeza.asiente = cl(pr.cabeza.asiente, -0.2, -0.04); if (t > T.f6 - 0.1) { const u = eio(sg(t, T.f6 - 0.1, T.f6 + 0.14)); pr.cabeza.asiente = lerp(pr.cabeza.asiente, -0.08, u); pr.ojos.y = lerp(pr.ojos.y, -0.6, u * (1 - eio(sg(t, T.f6 + LEN.f6 - 0.22, T.f6 + LEN.f6)))); }   // (final) la cabeza levantada, los ojos bajan: la boca libre
     if (t > T.f6) cara(pr, E_.pena); SPK(pr, [T.f4, "f4", 0.65], [T.f6, "f6", 0.65]); return pr;
   }
   if (pa === "P3" || pa === "P3c") { const pr = BASE(FAB_M.x, FAB_M.z, 0, t); cara(pr, E_.pena); pr.manoI = [0.14, 0.24, 0.32]; pr.manoD = [-0.14, 0.24, 0.32]; pr.codoI = [1, -0.4, -0.3]; pr.codoD = [-1, -0.4, -0.3];
@@ -1243,7 +1244,7 @@ function renderAt(tIn) {
     CEL[k].visible = true; CEL[k].scale.setScalar(cenital ? 2.1 : 1.9); pant(CEL[k], FOTO_T[k]); CEL[k].position.set(s * 0.212, TY + 0.055, 1.8); CEL[k].rotation.set(-Math.PI / 2 + 0.3, 0, 0);
     if (pa === "Q3b") apunta(TEN[k], PJ[k], 1 - DENTRO[k], V3(s * 0.33, 0.9, 1.43), L_TEN, LIM_TEN);
   }
-  if (pa === "P2") for (const [k, i] of [["walter", 0], ["susana", 1]]) { const f = frenteDe(fabian), h = punoPos(fabian, i).addScaledVector(f, 0.02).add(V3(0, 0.075, 0)); enPlato(k, 2, h, { esc: 0.62, rx: -0.5, ry: 0 }); PL[k].scale.setScalar(0.9); } else for (const k of LL) PL[k].scale.setScalar(1);
+  if (pa === "P2") for (const [k, i] of [["walter", 0], ["susana", 1]]) { const f = frenteDe(fabian), h = punoPos(fabian, i).addScaledVector(f, 0.13).add(V3(0, 0.075, 0)); enPlato(k, 2, h, { esc: 0.62, rx: -0.5, ry: 0 }); PL[k].scale.setScalar(0.9); } else for (const k of LL) PL[k].scale.setScalar(1);
   if (["P2", "P2g", "P4", "Q2", "Q2r"].includes(pa)) {
     const h = manoPos(raul, 1), d = (pa === "P2g" ? V3(0.8, -0.38, 0.45) : V3(0.42, -0.5, 0.6)).normalize(); PINZA.visible = true; PINZA.position.copy(h).addScaledVector(haciaC(h), 0.02); orientar(PINZA, d, V3(0.2, 0.6, 0.8));
     if (pa === "P2g") { // cuelga de la punta; gira para mostrarle los dos lados y vuelve con el corte de frente
