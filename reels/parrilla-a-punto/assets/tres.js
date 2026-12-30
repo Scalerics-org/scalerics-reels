@@ -839,7 +839,7 @@ const tarj = (x, X, Y, W, H, fondo = "#ffffff", borde = "#b4b2a3", lw = 6, r = 3
 const txt = (x, s, X, Y, peso, px, color, al = "left", ancho = 820) => { x.textAlign = al; x.textBaseline = "middle"; x.fillStyle = color; ajustar(x, s, peso, px, ancho); x.fillText(s, X, Y); x.textAlign = "left"; };
 const toqueT = (t, a) => 1 - 0.05 * Math.sin(Math.PI * sg(t, a - 0.02, a + 0.14));   // el botón se hunde
 const escalar = (x, cx, cy, s, f) => { x.save(); x.translate(cx, cy); x.scale(s, s); x.translate(-cx, -cy); f(); x.restore(); };
-const onda = (x, cx, cy, t, a) => { const u = sg(t, a - 0.12, a + 0.2); if (u <= 0 || u >= 1) return; x.save(); x.globalAlpha = 1 - u; x.strokeStyle = NV; x.lineWidth = 14; x.beginPath(); x.arc(cx, cy, 30 + 90 * u, 0, 7); x.stroke(); x.restore(); };
+const onda = (x, cx, cy, t, a) => { const u = sg(t, a - 0.01, a + 0.32); if (u <= 0 || u >= 1) return; x.save(); x.globalAlpha = 1 - u; x.strokeStyle = NV; x.lineWidth = 14; x.beginPath(); x.arc(cx, cy, 30 + 90 * u, 0, 7); x.stroke(); x.restore(); };
 const inicial = (x, cx, cy, r, l, fondo, tinta = CR_) => { x.fillStyle = fondo; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); txt(x, l, cx, cy + 4, 900, r * 1.15, tinta, "center"); };
 const PUNTOS = [["Jugoso", 1], ["Rosado", 2], ["Apenas rosado", 3], ["Bien cocido", 4]];
 // Q1 · "¿Cómo lo querés?": cuatro fotos del mismo entrecot; se toca una
@@ -948,7 +948,7 @@ const CAM_A3 = [0, 2.4, 4.4, 0, 1.14, 0.95, 44];                     // más arr
 const CAM_X = [0, 2.5, 2.5, 0, 0.8, 1.44, 40];                      // desde arriba
 const CAM_XP = [0, 2.56, 2.36, 0, 0.8, 1.32, 40];
 const CAM_2D = [-0.27, 1.8, 2.05, -0.27, 1.38, -2.5, 41];             // Raúl y Fabián en la parrilla
-const CAM_G = [-0.5, 1.72, -0.35, -0.84, 1.34, -2.42, 45];            // Raúl con el corte en la pinza
+const CAM_G = [-0.62, 1.72, -0.3, -0.95, 1.34, -2.42, 45];            // Raúl con el corte en la pinza
 const CAM_GR = [-0.76, 1.98, -0.14, -0.86, 1.36, -2.3, 47];             // Raúl con los dos cortes en la parrilla
 const CAM_4 = [0, 2.5, 4.4, 0, 0.94, 0.9, 44];                        // la mesa, los platos corridos al medio
 const CAM_5 = [0.02, 1.8, 2.7, 0.0, 1.36, -1.0, 43];                  // Q5: los dos
@@ -1021,10 +1021,10 @@ let perAct = null; const aCuerpoDe = (pr, w) => manoMundo(perAct, pr, w);
 const DENTRO = { walter: 1, susana: 0 };
 const mastica = (pr, t, u = 1) => { pr.boca = { ...pr.boca, abierta: u * (0.12 + 0.12 * Math.sin(t * 15)), sonrisa: 0.05, ancho: 0.8 + 0.08 * Math.sin(t * 15) * u }; return pr; };
 const HAMBRE = { ojos: { abiertos: 1, feliz: 0.2 }, cejas: { alto: 0.55, ang: 0.15 }, boca: { sonrisa: 0.5, ancho: 1.0 } };
-const GUSTO = { ojos: { abiertos: 0.8, feliz: 0.75 }, cejas: { alto: 0.5, ang: 0.15 }, boca: { sonrisa: 0.85, ancho: 1.05 } };
+const GUSTO = { ojos: { abiertos: 0.92, feliz: 0.75 }, cejas: { alto: 0.5, ang: 0.15 }, boca: { sonrisa: 0.85, ancho: 1.05 } };
 const REOJO = { ojos: { abiertos: 0.95, feliz: 0, tension: 0.1 }, cejas: { alto: 0.45, ang: 0.25, asim: 0.7 }, boca: { sonrisa: -0.12, ancho: 0.8 } };
 const PENA = { ojos: { abiertos: 0.95, feliz: 0 }, cejas: { alto: 0.4, ang: 0.6 }, boca: { sonrisa: -0.12, ancho: 0.88 } };
-const DESINFLA = { ojos: { abiertos: 0.75, feliz: 0 }, cejas: { alto: 0.3, ang: 0.6 }, boca: { sonrisa: -0.3, ancho: 0.85 } };
+const DESINFLA = { ojos: { abiertos: 0.86, feliz: 0 }, cejas: { alto: 0.3, ang: 0.6 }, boca: { sonrisa: -0.3, ancho: 0.85 } };
 // (teatro) la cara siempre a la vista: el giro total y la bajada de la cabeza tienen tope; lo que falta lo hacen los ojos
 function poseMesa(k, t, pa) {
   const pr = poseMesa0(k, t, pa); if (!pr) return pr; const s = LADO[k], tot = pr.giro + pr.cabeza.giro, m = pa === "Q3b" ? 0.55 : pa === "P4p" ? 0.6 : 0.62, c = cl(tot, -m, m), d = tot - c; pr.cabeza.giro -= d; if (Math.abs(d) > 0.02) pr.ojos.x = cl(pr.ojos.x + d * 0.8, -0.75, 0.75);
@@ -1108,7 +1108,7 @@ function platoQ3(k, t) { const d = k === "walter" ? 0.1 : 0, u = eio(sg(t, T.q3 
 // ================= RAÚL =================
 const PIN_H = (t, k = 1) => V3(-1.13 + 0.012 * Math.sin(t * 3.4) * k, 1.24 + 0.03 * Math.sin(t * 3.4) * k, -2.2);
 const PINZA_M = (pr, t, k = 1) => { pr.manoD = manoMundo(raul, pr, PIN_H(t, k)); pr.codoD = [-1, -0.3, -0.1]; pr.manoI = [0.24, 0.24, 0.28]; pr.codoI = [1, -0.3, -0.3]; return pr; };
-const PINZA_G = V3(-1.04, 1.42, -2.12);   // P2g: el puño alto, el corte cuelga adelante
+const PINZA_G = V3(-1.2, 1.3, -2.12);   // P2g: el puño alto, el corte cuelga adelante
 function poseRaul(t, pa) {
   if (["P2", "P2g", "P4", "Q2", "Q2r"].includes(pa)) { // detrás de las brasas
     const cam = pa === "P2g" ? CAM_G : pa === "Q2r" ? CAM_GR : CAM_2D, pr = parado(RAUL_G, t, cam, { x: RAUL_G.x, z: 0 }, 0.4, V3(-0.9, 0.95, -1.95), E_.neutra, 1.42), carne = V3(-0.86, 0.9, -1.85), F = V3(FAB_C.x, 1.45, FAB_C.z + 0.35), cel = V3(ATR.x, 1.08, ATR.z), SAL_ = V3(1.0, 1.4, 0.6);
@@ -1215,7 +1215,7 @@ function renderAt(tIn) {
   }
   if (pa === "P2") for (const [k, i] of [["walter", 0], ["susana", 1]]) { const f = frenteDe(fabian), h = manoPos(fabian, i).addScaledVector(f, 0.07).add(V3(0, 0.035, 0)); enPlato(k, 2, h, { esc: 0.62, rx: -0.5, ry: 0 }); PL[k].scale.setScalar(0.9); } else for (const k of LL) PL[k].scale.setScalar(1);
   if (["P2", "P2g", "P4", "Q2", "Q2r"].includes(pa)) {
-    const h = manoPos(raul, 1), d = (pa === "P2g" ? V3(0.62, -0.62, 0.45) : V3(0.42, -0.5, 0.6)).normalize(); PINZA.visible = true; PINZA.position.copy(h).addScaledVector(haciaC(h), 0.02); orientar(PINZA, d, V3(0.2, 0.6, 0.8));
+    const h = manoPos(raul, 1), d = (pa === "P2g" ? V3(0.8, -0.38, 0.45) : V3(0.42, -0.5, 0.6)).normalize(); PINZA.visible = true; PINZA.position.copy(h).addScaledVector(haciaC(h), 0.02); orientar(PINZA, d, V3(0.2, 0.6, 0.8));
     if (pa === "P2g") { // cuelga de la punta; gira para mostrarle los dos lados y vuelve con el corte de frente
       PINZA.updateMatrixWorld(true); const g = eio(sg(t, T.p2g + 0.16, T.p2g + 0.42)) * Math.PI + eio(sg(t, T.p2g + 0.48, T.p2g + 0.74)) * Math.PI, b = 0.06 * Math.sin((t - T.p2g) * 5.2); corte("susana", 2, PINZA.localToWorld(V3(0, 0.41, 0)).add(V3(0, 0.0, 0)), { esc: 0.92, rx: 0, ry: g, rz: b }); EC.susana.translateZ(0.09); }
   }
