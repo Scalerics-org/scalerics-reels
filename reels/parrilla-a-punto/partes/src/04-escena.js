@@ -82,7 +82,7 @@ const CAM_G = [-0.82, 1.78, -0.2, -1.13, 1.42, -2.42, 45];            // Raúl c
 const CAM_GR = [-0.96, 2.0, -0.1, -1.06, 1.42, -2.3, 47];             // Raúl con los dos cortes en la parrilla
 const CAM_4 = [0, 2.5, 4.4, 0, 0.94, 0.9, 44];                        // la mesa, los platos corridos al medio
 const CAM_5 = [0.02, 1.8, 2.7, 0.0, 1.36, -1.0, 43];                  // Q5: los dos
-const CAM_5R = [-0.02, 1.68, 2.3, -0.02, 1.36, -1.05, 43];
+const CAM_5R = [0.02, 1.68, 2.34, 0.02, 1.36, -1.05, 43];
 const CAM_C = [-0.95, 1.45, 1.02, -0.95, 1.08, -1.12, 44];              // el cierre
 const CAM_AC = [0, 1.62, 4.1, 0, 1.12, 1.0, 45];
 const PLANOS = [
@@ -91,7 +91,7 @@ const PLANOS = [
   ["P2", T.p2, [[T.p2, ...CAM_2D], [T.p2g, ...push(CAM_2D, 0.05)]]],
   ["P2g", T.p2g, [[T.p2g, ...CAM_G], [T.p3, ...push(CAM_G, 0.06)]]],
   ["P3", T.p3, [[T.p3, ...CAM_A3], [T.p3x, ...push(CAM_A3, 0.05)]]],
-  ["P3x", T.p3x, [[T.p3x, ...CAM_XP], [T.p3c, ...push(CAM_XP, 0.03)]]],
+  ["P3x", T.p3x, [[T.p3x, ...CAM_XP], [T.p3c, ...push(CAM_XP, 0.006)]]],
   ["P3c", T.p3c, [[T.p3c, ...CAM_A3], [T.p4, ...push(CAM_A3, 0.03)]]],
   ["P4", T.p4, [[T.p4, ...CAM_4B], [T.p4p, ...push(CAM_4B, 0.06)]]],
   ["P4p", T.p4p, [[T.p4p, ...CAM_4], [P1, ...push(CAM_4, 0.03)]]],
@@ -102,13 +102,13 @@ const PLANOS = [
   ["Q2i", T.q2i, "comanda"],
   ["Q2r", T.q2r, [[T.q2r, ...CAM_GR], [T.q3, ...push(CAM_GR, 0.05)]]],
   ["Q3", T.q3, [[T.q3, ...CAM_A3], [T.q3i, ...push(CAM_A3, 0.03)]]],
-  ["Q3i", T.q3i, [[T.q3i, ...CAM_X], [T.q3b, ...push(CAM_X, 0.03)]]],
+  ["Q3i", T.q3i, [[T.q3i, ...CAM_X], [T.q3b, ...push(CAM_X, 0.006)]]],
   ["Q3b", T.q3b, [[T.q3b, ...CAM_A3], [T.mir, ...push(CAM_A3, 0.04)]]],
   ["Q3m", T.mir, [[T.mir, ...CAM_MW], [T.mis, ...push(CAM_MW, 0.05)]]],
   ["Q3s", T.mis, [[T.mis, ...CAM_MS], [T.q3f, ...push(CAM_MS, 0.05)]]],
   ["Q3f", T.q3f, [[T.q3f, ...push(CAM_A3, 0.04)], [T.q5, ...push(CAM_A3, 0.08)]]],
   ["Q5", T.q5, [[T.q5, ...CAM_5], [T.q5r, ...push(CAM_5, 0.05)]]],
-  ["Q5r", T.q5r, [[T.q5r, ...CAM_5R], [T.c, ...push(CAM_5R, 0.05)]]],
+  ["Q5r", T.q5r, [[T.q5r, ...CAM_5R], [T.c, ...push(CAM_5R, 0.025)]]],
   ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.012)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }

@@ -217,7 +217,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   escena(id, dur, {
     css: `
     P .banda { position: absolute; left: 0; right: 0; top: 1010px; height: 910px; background: #16243d; border-top: 12px solid ${G}; }
-    P .carne { position: absolute; left: 270px; top: 1618px; width: 540px; height: 270px; }
+    P .carne { position: absolute; left: 330px; top: 1630px; width: 420px; height: 210px; }
     P .caja { position: absolute; left: 90px; right: 90px; top: 975px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 132px/1.12 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
@@ -305,7 +305,7 @@ toque(T.toc1, -34); ding(T.toc1 + 0.12, -36); voz("w14", T.w14, 0.5); s("sfx/who
 corte(T.q2, -48); fuego(T.q2, T.q3, -50); brasas(T.q2, T.q3, -46); voz("f16", T.f16, 0.5); s("sfx/ding.mp3", T.q2i + 0.02, 0, { techo: -41, dur: 0.9, fin: 0.2, pico: -12 }); pop(T.q2i + 0.5, -41); pop(T.q2i + 0.75, -41);
 corte(T.q2r, -50); pinza(T.q2r + 0.12, -39); voz("r17", T.r17, 0.5);
 corte(T.q3, -46); salon(T.q3, T.c, -49); plato(T.q3 + 0.26, 0, -39.5); plato(T.q3 + 0.52, 1, -39.5); pop(T.q3 + 0.62, -42);
-corte(T.q3i, -50); pop(T.q3i + 0.4, -40); ding(T.q3i + 0.45, -40); corte(T.q3b, -52); cubiertos(T.q3b + 0.02, -41, 0.5); tenedor(T.q3b + 0.3, -42); voz("w18", T.w18, 0.5); voz("s19", T.s19, 0.5);
+corte(T.q3i, -50); pop(T.q3i + 0.1, -42); ding(T.q3i + 0.45, -40); corte(T.q3b, -52); cubiertos(T.q3b + 0.02, -41, 0.5); tenedor(T.q3b + 0.3, -42); voz("w18", T.w18, 0.5); voz("s19", T.s19, 0.5);
 voz("w20", T.w20, 0.5); voz("s21", T.s21, 0.5); corte(T.mir, -54); corte(T.mis, -54); corte(T.q3f, -54); voz("f22", T.f22, 0.5); fuego(T.q3, DUR, -50);
 corte(T.q5, -50); brasas(T.q5, T.c, -47); pasos(T.q5 + 0.05, fin("f23"), -44, 0.3); voz("f23", T.f23, 0.5); voz("r24", T.r24, 0.5); voz("f25", T.f25, 0.5);
 corte(T.q5r, -50); pinza(T.q5r + 0.08, -36); voz("r26", T.r26, 0.5);

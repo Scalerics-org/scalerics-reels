@@ -81,7 +81,7 @@ function poseMesa0(k, t, pa) {
     const pr = sentado(k, t, PLW(k), HAMBRE, 0.85), tv = w ? T.w18 : T.s19, kv = w ? "w18" : "s19", tz = w ? T.w20 : T.s21, kz = w ? "w20" : "s21", m0 = w ? T.mir : T.mis, fz = tz + LEN[kz], CP = V3(s * 0.05, 1.6, 3.4), cab = cabW(ot);
     if (t < tv - 0.04) mastica(pr, t + (w ? 0 : 0.25), 0.7); else cara(pr, GUSTO);
     mm(pr, PLW(k), CP, t, tv - 0.1, tv + 0.1); SPK(pr, [tv, kv, 0.7]);
-    if (t >= m0) { mm(pr, PLW(k), PLW(ot, 0.9), t, m0 + 0.02, m0 + 0.22, 1.2); pr.inclina = 0.04 + 0.05 * eio(sg(t, m0, m0 + 0.25)); cara(pr, COMPLICE); if (t < m0 + 0.6 || t < fz - 0.3) { const u = eio(sg(t, m0 + 0.02, m0 + 0.22)); pr.ojos.x = lerp(0, -s * 0.7, u); pr.ojos.y = -0.35; } SPK(pr, [tz, kz, 0.6]);
+    if (t >= m0) { mm(pr, PLW(k), PLW(ot, 0.9), t, m0 + 0.02, m0 + 0.22, 1.2); pr.inclina = 0.04 + 0.05 * eio(sg(t, m0, m0 + 0.25)); cara(pr, COMPLICE); if (t < m0 + 0.6 || t < fz - 0.3) { const u = eio(sg(t, m0 + 0.02, m0 + 0.22)); pr.ojos.x = lerp(0, -s * (w ? 0.7 : 1.3), u); pr.ojos.y = -0.35; } SPK(pr, [tz, kz, 0.6]);
       if (t > fz - 0.02) { mm(pr, PLW(ot, 0.9), PLW(k), t, fz, fz + 0.24); cara(pr, GUSTO); } }
     if (t >= T.q3f) { ponMira(pr, mira(pr, PLW(k), 0.9, 1.2)); cara(pr, GUSTO); mastica(pr, t + (w ? 0 : 0.2), 0.8); pr.boca.sonrisa = 0.6; }
     return COME(pr, k, t < tv || t > T.q3f ? t : 0);
@@ -91,7 +91,7 @@ function poseMesa0(k, t, pa) {
 const CODO_ = (i) => (i ? CODO_D : CODO_I);
 const mm2 = (pr, a, b, t, t0, t1) => { if (t >= t0) mm(pr, a, b, t, t0, t1); };
 // ================= FABIÁN =================
-const dosPlatos = (pr, ui = 0, ud = 0) => { pr.manoI = [0.2 + 0.02 * ui, 0.42 + 0.06 * ui, 0.4]; pr.manoD = [-0.2 - 0.12 * ud, 0.42 + 0.1 * ud, 0.4]; pr.codoI = CODO_I; pr.codoD = CODO_D; return pr; };
+const dosPlatos = (pr, ui = 0, ud = 0) => { pr.manoI = [0.2 + 0.03 * ui, 0.35 + 0.05 * ui, 0.21]; pr.manoD = [-0.2 - 0.09 * ud, 0.35 + 0.045 * ud, 0.21]; pr.codoI = CODO_I; pr.codoD = CODO_D; return pr; };
 const sacude = (t, a, b) => Math.sin(Math.PI * sg(t, a, b));
 function poseFabian(t, pa) {
   perAct = fabian;
@@ -109,10 +109,10 @@ function poseFabian(t, pa) {
     if (pa === "P3") { mm(pr, cabW("walter"), cabW("susana"), t, T.s9 - 0.05, T.s9 + 0.18, 0.9, 1.42); if (t > T.s9 + 0.9) { mm(pr, cabW("susana"), V3(0, 0.95, 1.5), t, T.s9 + 0.95, T.s9 + 1.2, 0.9, 1.42); } }
     else { const m = T.p3c + 0.34; mm(pr, cabW("walter"), cabW("susana"), t, m - 0.1, m + 0.12, 0.9, 1.42); if (t > T.coro) mm(pr, cabW("susana"), V3(0, 1.8, 4), t, T.coro + 0.1, T.coro + 0.32, 0.9, 1.42); cara(pr, t < T.coro + 0.1 ? E_.ilusion : DESINFLA); } return pr; }
   if (pa === "P4") {
-    const pr = parado(FAB_C, t, CAM_4B, { x: -0.5, z: 0.6 }, 0.7, V3(-0.6, 1.5, -2.0), DESINFLA, 1.42), R = V3(RAUL_G.x, 1.45, RAUL_G.z + 0.3), S = V3(1.3, 1.3, 0.4), a = T.r11 + LEN.r11; pr.manoI = [0.14, 0.33, 0.26]; pr.manoD = [-0.14, 0.33, 0.26]; pr.codoI = [1, -0.4, -0.3]; pr.codoD = [-1, -0.4, -0.3];
+    const pr = parado(FAB_C, t, CAM_4B, { x: -0.5, z: 0.6 }, 0.7, V3(-0.6, 1.5, -2.0), DESINFLA, 1.42), R = V3(RAUL_G.x, 1.45, RAUL_G.z + 0.3), S = V3(1.3, 1.3, 0.4), a = T.r11 + LEN.r11; pr.manoI = [0.15, 0.27, 0.17]; pr.manoD = [-0.15, 0.27, 0.17]; pr.codoI = [1, -0.4, -0.3]; pr.codoD = [-1, -0.4, -0.3];
     mm(pr, R, S, t, a + 0.02, a + 0.2, 0.9, 1.42); if (t > T.f12 - 0.16) mm(pr, S, R, t, T.f12 - 0.14, T.f12 + 0.04, 0.9, 1.42); SPK(pr, [T.f12, "f12", 0.6]); return pr;
   }
-  if (pa === "Q2") { const pr = parado(FAB_C, t, CAM_2Q, { x: -0.5, z: 0.6 }, 0.8, V3(-0.6, 1.5, -2.0), E_.bien, 1.42); mm(pr, V3(0.2, 1.5, 1), V3(RAUL_G.x, 1.45, RAUL_G.z + 0.3), t, T.q2 + 0.02, T.q2 + 0.24, 0.9, 1.42); const u = eio(sg(t, T.f16 + 0.5, T.f16 + 0.7)); pr.manoI = [0.14, 0.33, 0.26]; pr.manoD = lerpV([-0.14, 0.33, 0.26], [-0.3, 0.42, 0.34], u * (1 - eio(sg(t, T.f16 + 1.35, T.f16 + 1.6)))); pr.codoI = [1, -0.4, -0.3]; pr.codoD = [-1, -0.5, -0.2]; SPK(pr, [T.f16, "f16", 0.65]); return pr; }
+  if (pa === "Q2") { const pr = parado(FAB_C, t, CAM_2Q, { x: -0.5, z: 0.6 }, 0.8, V3(-0.6, 1.5, -2.0), E_.bien, 1.42); mm(pr, V3(0.2, 1.5, 1), V3(RAUL_G.x, 1.45, RAUL_G.z + 0.3), t, T.q2 + 0.02, T.q2 + 0.24, 0.9, 1.42); const u = eio(sg(t, T.f16 + 0.5, T.f16 + 0.7)); pr.manoI = [0.15, 0.27, 0.17]; pr.manoD = lerpV([-0.15, 0.27, 0.17], [-0.3, 0.44, 0.24], u * (1 - eio(sg(t, T.f16 + 1.35, T.f16 + 1.6)))); pr.codoI = [1, -0.4, -0.3]; pr.codoD = [-1, -0.5, -0.2]; SPK(pr, [T.f16, "f16", 0.65]); return pr; }
   if (pa === "Q3") { // apoya cada plato sin preguntar
     const pr = BASE(FAB_M.x, FAB_M.z + 0.1, 0, t); cara(pr, E_.bien); pr.inclina = 0.12 * (1 - eio(sg(t, T.q3 + 0.55, T.q3 + 0.85))); mm(pr, V3(0, 0.95, 1.4), V3(0, 1.7, 4), t, T.q3 + 0.5, T.q3 + 0.75, 0.9, 1.42);
     const u = eio(sg(t, T.q3 + 0.5, T.q3 + 0.8)); for (const [i, k] of [[0, "walter"], [1, "susana"]]) { const p = platoQ3(k, t); mano(pr, i, V3(p.x * 1.25, p.y + 0.06, p.z - 0.2), 1, CODO_(i)); if (u > 0) { const n = i ? "manoD" : "manoI"; pr[n] = lerpV(pr[n], [i ? -0.16 : 0.16, 0.24, 0.32], u); } } return pr;
@@ -127,7 +127,7 @@ function poseFabian(t, pa) {
   return null;
 }
 const fin_ = (k) => T[k] + LEN[k];
-function platoQ3(k, t) { const d = k === "walter" ? 0.1 : 0, u = eio(sg(t, T.q3 - 0.06 + d, T.q3 + 0.34 + d)), [x, z] = PLATO_XZ[k]; return V3(lerp(x * 1.15, x, u), TY + lerp(0.2, 0, u), lerp(z - 0.22, z, u)); }
+function platoQ3(k, t) { const d = k === "walter" ? 0.1 : 0, u = eio(sg(t, T.q3 - 0.06 + d, T.q3 + 0.34 + d)), [x, z] = PLATO_XZ[k]; return V3(lerp(x * 0.97, x, u), TY + lerp(0.13, 0, u), lerp(z - 0.22, z, u)); }
 // ================= RAÚL =================
 const PIN_H = (t, k = 1) => V3(-1.33 + 0.012 * Math.sin(t * 3.4) * k, 1.24 + 0.03 * Math.sin(t * 3.4) * k, -2.2);
 const PINZA_M = (pr, t, k = 1) => { pr.manoD = manoMundo(raul, pr, PIN_H(t, k)); pr.codoD = [-1, -0.3, -0.1]; pr.manoI = [0.24, 0.24, 0.28]; pr.codoI = [1, -0.3, -0.3]; return pr; };

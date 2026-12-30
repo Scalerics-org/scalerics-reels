@@ -14,7 +14,7 @@ const EC = { susana: crearEntrecot(2), walter: crearEntrecot(2) }, PL = { susana
 function crearCubierto(cuchillo) { const g = new THREE.Group(), a = mat(0xd4d8de, 0.28, { metalness: 0.45 }); if (cuchillo) { g.add(caja(0.024, 0.13, 0.018, MANGO, 0, -0.03, 0, 0.007)); g.add(caja(0.026, 0.16, 0.005, a, 0, 0.11, 0, 0.002)); } else { g.add(caja(0.018, 0.2, 0.01, a, 0, 0.0, 0, 0.004)); g.add(caja(0.052, 0.035, 0.01, a, 0, 0.11, 0, 0.004)); for (const k of [-1.5, -0.5, 0.5, 1.5]) g.add(caja(0.007, 0.09, 0.008, a, k * 0.0145, 0.165, 0, 0.002)); } return sombras(g); }
 const TEN = { susana: crearCubierto(), walter: crearCubierto() }, CUC = { susana: crearCubierto(true), walter: crearCubierto(true) };
 const CARTERA = new THREE.Group(); { const m = mat(0x6b4a2e, 0.55); CARTERA.add(caja(0.26, 0.18, 0.09, m, 0, 0, 0, 0.03)); CARTERA.add(caja(0.262, 0.07, 0.094, mat(0x563a24, 0.55), 0, 0.05, 0, 0.03)); CARTERA.add(mesh(new THREE.SphereGeometry(0.014, 12, 8), mat(0xd9b45a, 0.3, { metalness: 0.5 }), 0, 0.02, 0.05)); const a = mesh(new THREE.TorusGeometry(0.075, 0.009, 8, 20, Math.PI), m, 0, 0.085, 0); CARTERA.add(a); sombras(CARTERA); }
-const MANOS_X = [0, 1].map((i) => { const g = new THREE.Group(), h = crearManoAbierta(fabian.cfg.piel, !!i); h.scale.multiplyScalar(0.95); g.add(h, mesh(new THREE.CylinderGeometry(0.062, 0.075, 0.6, 18), mat(0xf7f7f2, 0.8), 0, -0.3, 0)); return g; });
+const MANOS_X = [0, 1].map((i) => { const g = new THREE.Group(), h = crearManoAbierta(fabian.cfg.piel, !!i); h.scale.multiplyScalar(0.95); g.add(h, mesh(new THREE.CylinderGeometry(0.062, 0.085, 1.3, 18), mat(0xf7f7f2, 0.8), 0, -0.65, 0)); return g; });
 const UTIL = [SERVIDA, PRIMER,  PINZA, CEL_R, ATRIL, CARTERA, ...Object.values(EC), ...Object.values(PL), ...Object.values(TEN), ...Object.values(CUC), ...Object.values(CEL), ...MANOS_X];
 for (const o of UTIL) scene.add(o);
 const FILETE = SET.children.filter((o) => o.isMesh && o.material === M.g);
@@ -55,7 +55,7 @@ function renderAt(tIn) {
   CHISPAS.forEach((c, i) => { const f = ((t * 0.9 + i * 0.37) % 1 + 1) % 1; c.position.set(BRASERO.position.x - 0.1 + ((i * 0.13) % 0.25), 1.15 + f * 0.7, BRASERO.position.z + ((i * 0.07) % 0.12) - 0.05); c.visible = fondo && f < 0.8; });
   // ---- utilería ----
   for (const o of UTIL) o.visible = false; for (const k in MANOS_T) MANOS_T[k].visible = false;
-  MESA5.visible = mesa; for (const k in SILLAS5) SILLAS5[k].visible = abierto; SERVIDA.visible = abierto; PRIMER.visible = mesa; PRIMER.position.z = pa === "P3x" ? -0.32 : pa === "Q3i" ? 0.2 : pa === "Q3" || pa === "Q3b" ? 0.13 : 0; EX.visible = false;
+  MESA5.visible = mesa; for (const k in SILLAS5) SILLAS5[k].visible = abierto; SERVIDA.visible = abierto; PRIMER.visible = mesa; PRIMER.position.z = pa === "P3x" ? -0.24 : pa === "Q3i" ? 0.2 : pa === "Q3" || pa === "Q3b" ? 0.13 : 0; EX.visible = false;
   // ---- personajes ----
   for (const p of TODOS) p.raiz.visible = false;
   const ponerP = (per, pr) => { if (pr) { per.raiz.visible = true; per.poner(pr); } };
@@ -71,17 +71,17 @@ function renderAt(tIn) {
     apunta(TEN[k], PJ[k], 1 - DENTRO[k], V3(s * 0.33, 0.9, 1.43), L_TEN, LIM_TEN);
   }
   if (pa === "P3x") { // el cruce: el de Walter pasa por adelante y arriba; el de Susana, por atrás
-    const u = eio(sg(t, T.cruza, T.cruza + 0.62)), a = Math.sin(Math.PI * u); LL.forEach((k, i) => { const o = OTRO[k], p = P_(k).lerp(P_(o), u); p.z += (i ? 0.2 : -0.17) * a; p.y += (i ? 0.1 : 0.03) * a; enPlato(k, i ? 5 : 0, p, { ...(i ? { esc: 0.56 } : { esc: 0.72, esp: true }), rx: -0.8 });
-      const M_ = MANOS_X[i], lado = i ? 1 : -1; M_.visible = true; M_.position.copy(p).add(V3(lado * 0.02, 0.07, -0.27)); const d = M_.position.clone().sub(V3(lado * 0.2, 1.32, 0.42)).normalize(); orientar(M_, d, V3(0, 1, 0.3)); });
+    const u = eio(sg(t, T.cruza, T.cruza + 0.62)), a = Math.sin(Math.PI * u); LL.forEach((k, i) => { const o = OTRO[k], p = P_(k).lerp(P_(o), u); p.z += (i ? 0.17 : -0.19) * a; p.y += (i ? 0.07 : 0.01) * a; enPlato(k, i ? 5 : 0, p, { ...(i ? { esc: 0.56 } : { esc: 0.72, esp: true }), rx: -0.8 });
+      const M_ = MANOS_X[i], lado = i ? 1 : -1; M_.visible = true; M_.position.copy(p).add(V3(lado * 0.02, 0.118, -0.29)); const d = M_.position.clone().sub(V3(lado * 0.2, M_.position.y + 0.16, 0.42)).normalize(); orientar(M_, d, V3(0, 1, 0.3)); });
   }
-  if (pa === "P4p") { LL.forEach((k) => { const p = P_(k); p.x *= 0.94; p.z -= 0.16; const w = k === "walter"; enPlato(k, w ? 0 : 5, p, w ? { esc: 0.8, esp: true } : { esc: 0.6 }); cubEn(TEN[k], p.clone().add(V3(LADO[k] * 0.13, 0.04, 0.05)), V3(0, 0.12, -1), V3(0, 1, 0.1)); }); CARTERA.visible = true; susana.raiz.updateMatrixWorld(true); CARTERA.position.copy(manoPos(susana, 0).add(manoPos(susana, 1)).multiplyScalar(0.5)).add(V3(0.05, -0.03, 0.06)); CARTERA.rotation.set(0, 0.7, 0); }
+  if (pa === "P4p") { LL.forEach((k) => { const p = P_(k); p.x *= 0.94; p.z -= 0.16; const w = k === "walter"; enPlato(k, w ? 0 : 5, p, w ? { esc: 0.8, esp: true } : { esc: 0.6 }); }); CARTERA.visible = true; susana.raiz.updateMatrixWorld(true); CARTERA.position.copy(manoPos(susana, 0).add(manoPos(susana, 1)).multiplyScalar(0.5)).add(V3(0.05, -0.03, 0.06)); CARTERA.rotation.set(0, 0.7, 0); }
   if (pa === "Q1") for (const k of LL) { PL[k].visible = true; PL[k].position.copy(P_(k)); CEL[k].scale.setScalar(1.45); pant(CEL[k], MENU_T); celEn(CEL[k], PJ[k], 2, frenteDe(PJ[k]).multiplyScalar(-1).add(V3(0, 0.55, 0)).normalize(), V3(0, 1, 0), 0.07); }
   if (pa === "Q3" || pa === "Q3i" || pa === "Q3b") for (const k of LL) {
     const s = LADO[k], p = pa === "Q3" ? platoQ3(k, t) : P_(k); enPlato(k, N_Q[k], p, { esp: k === "susana", rx: cenital ? -0.8 : -0.6, esc: cenital ? 0.7 : 0.8 });
     CEL[k].visible = true; CEL[k].scale.setScalar(cenital ? 2.1 : 1.9); pant(CEL[k], FOTO_T[k]); CEL[k].position.set(s * 0.212, TY + 0.055, 1.8); CEL[k].rotation.set(-Math.PI / 2 + 0.3, 0, 0);
     if (pa === "Q3b") apunta(TEN[k], PJ[k], 1 - DENTRO[k], V3(s * 0.33, 0.9, 1.43), L_TEN, LIM_TEN);
   }
-  if (pa === "P2") for (const [k, i] of [["walter", 0], ["susana", 1]]) { const f = frenteDe(fabian), h = manoPos(fabian, i).addScaledVector(f, 0.07).add(V3(0, 0.035, 0)); enPlato(k, 2, h, { esc: 0.62, rx: -0.5, ry: 0 }); PL[k].scale.setScalar(0.9); } else for (const k of LL) PL[k].scale.setScalar(1);
+  if (pa === "P2") for (const [k, i] of [["walter", 0], ["susana", 1]]) { const f = frenteDe(fabian), h = punoPos(fabian, i).addScaledVector(f, 0.02).add(V3(0, 0.075, 0)); enPlato(k, 2, h, { esc: 0.62, rx: -0.5, ry: 0 }); PL[k].scale.setScalar(0.9); } else for (const k of LL) PL[k].scale.setScalar(1);
   if (["P2", "P2g", "P4", "Q2", "Q2r"].includes(pa)) {
     const h = manoPos(raul, 1), d = (pa === "P2g" ? V3(0.8, -0.38, 0.45) : V3(0.42, -0.5, 0.6)).normalize(); PINZA.visible = true; PINZA.position.copy(h).addScaledVector(haciaC(h), 0.02); orientar(PINZA, d, V3(0.2, 0.6, 0.8));
     if (pa === "P2g") { // cuelga de la punta; gira para mostrarle los dos lados y vuelve con el corte de frente
@@ -122,7 +122,7 @@ function renderAt(tIn) {
     if (pa === "Q2i") { ROT_.llega.userData.minY = 100; rot(ROT_.llega, T.q2i + 0.1, 150); }
     if (pa === "Q2r") habla("r17", raul, T.r17);
     if (pa === "Q3") rot(ROT_.silla, T.q3 + 0.1, 400);
-    if (pa === "Q3i") rot(ROT_.igual, T.q3i + 0.4, 330);
+    if (pa === "Q3i") rot(ROT_.igual, T.q3i + 0.1, 330);
     if (pa === "Q3b") { habla("w18", walter, T.w18, { sobre: 150, hasta: T.s19 - 0.05 }); habla("s19", susana, T.s19, { sobre: 150, hasta: T.mir }); if (pc === "Q3m") { const [hx, hy] = coronillaPx(walter); suelta("w20", T.w20, 720, Math.max(330, hy - 260), [Math.min(hx, 900), hy - 10]); } if (pc === "Q3s") { const [hx, hy] = coronillaPx(susana); suelta("s21", T.s21, 360, Math.max(330, hy - 260), [Math.max(hx, 180), hy - 10]); } if (pc === "Q3f") habla("f22", fabian, T.f22); }
     if (pa === "Q5") { habla("f23", fabian, T.f23, { hasta: T.r24 - 0.05 }); habla("r24", raul, T.r24, { hasta: T.f25 - 0.05 }); habla("f25", fabian, T.f25); }
     if (pa === "Q5r") habla("r26", raul, T.r26);

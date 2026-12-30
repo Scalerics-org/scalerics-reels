@@ -52,6 +52,7 @@ for f in assets/voice/*.wav; do
   python3 partes/entrada.py $f; python3 partes/desclic.py $f; python3 partes/deglitch.py $f $f > /dev/null   # (r1) el silenceremove de acá arriba vuelve a dejar la muestra en cero
 done
 ffmpeg -loglevel error -y -i assets/voice/f12.wav -af "volume='if(lt(t,0.12),2.4,if(lt(t,0.16),2.4-1.4*(t-0.12)/0.04,1))':eval=frame" partes/tmp/f12.wav && mv partes/tmp/f12.wav assets/voice/f12.wav   # (r1) el "De" de "De irse." estaba 18 dB abajo
+ffmpeg -loglevel error -y -i assets/voice/s21.wav -af "volume='if(lt(t,0.93),1,if(lt(t,0.97),1+1.24*(t-0.93)/0.04,2.24))':eval=frame,alimiter=limit=0.89:level=false" partes/tmp/s21.wav && mv partes/tmp/s21.wav assets/voice/s21.wav   # (r2) la "co" de "seco", +7 dB
 python3 partes/coro.py; rm assets/voice/c[ws].wav   # Walter y Susana a coro, alineados en la "f"
 node -e '
 const fs=require("fs");
