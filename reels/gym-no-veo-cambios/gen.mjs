@@ -277,7 +277,7 @@ lleno(T.m6, r2(fin("m6") + 0.02), 8.0, -41); corte(T.p3, -45); lleno(T.p3, r2(fi
 corte(T.p3f, -43); metal("k-creak", T.p3f + 0.05, -41, { dur: 0.6, fin: 0.2 }); voz("n10", T.n10, 0.5); metal("k-metal-click", T.p3f + 0.3, -44);
 corte(T.p4, -43); pum(T.pum); metal("k-metal-liviano-2", T.pum + 0.12, -39, { dur: 0.8, fin: 0.3 }); voz("n11", T.n11, 0.5); for (let i = 0; i < 4; i++) s(`sfx/paso-${i % 2}.wav`, T.sale + 0.12 + i * 0.2, 6, { techo: -44 - i });
 s("sfx/glitch-1.mp3", T.rot - 0.1, 0, { techo: -39, dur: 0.4, fin: 0.15 }); golpe(T.rot + 0.02, -40); lleno(T.p4r, r2(T.mira - 0.05), 5.0, -42, { fi: 0.2 });
-metal("k-metal-click", T.una + 0.12, -39); metal("k-metal-click", T.una + 0.34, -41); metal("k-creak", T.dos + 0.05, -39, { dur: 0.55, fin: 0.15 }); pum(T.cae, -1.5); metal("k-metal-liviano-2", T.cae + 0.12, -42, { dur: 0.8, fin: 0.3 }); voz("m12", T.m12, 0.5); s("sfx/stinger.wav", r2(fin("m12") + 0.28), 0, { techo: -37, dur: 0.24, fin: 0.1, extra: 2 });
+metal("k-metal-click", T.una + 0.12, -39); metal("k-metal-click", T.una + 0.34, -41); metal("k-creak", T.dos + 0.05, -39, { dur: 0.55, fin: 0.15 }); pum(T.cae, -3); metal("k-metal-liviano-2", T.cae + 0.12, -42, { dur: 0.8, fin: 0.3 }); voz("m12", T.m12, 0.5); s("sfx/stinger.wav", r2(fin("m12") + 0.28), 0, { techo: -37, dur: 0.24, fin: 0.1, extra: 2 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -43 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.06 + LEN.nar + 0.45)]);

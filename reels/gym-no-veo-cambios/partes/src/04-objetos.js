@@ -28,7 +28,7 @@ function crearBarra(kg) {
     g.add(cx(0.04, 0.035, M.metal, s * (X0 - 0.018)));
     g.add(cx(r, w - 0.012, cuerpoM, X)); g.add(cx(r * 0.93, w, tapaM, X));
     for (const k of [-1, 1]) g.add(cx(r + 0.008, 0.032, aroM, X + k * (w / 2 - 0.0185)));
-    const p = parche(r + 0.0015, w - 0.055, tex, 0.55); p.position.x = X; g.add(p); }
+    const p = parche(r + 0.0015, w - 0.055, tex, 0.55); p.position.x = X; g.add(p); (g.userData.parches ??= []).push(p); }
   g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
   // los apoyos: dos cunas bajas; el alto depende del radio (el eje queda siempre en YA)
   const ap = new THREE.Group(), h = YA - r, cr = mat(0xf3f1e8, 0.75);
@@ -93,6 +93,8 @@ for (const p of TODOS) for (const b of p.brazos) {
 const RUBOR = []; nacho.cabeza.traverse((o) => { if (o.isMesh && o.material.transparent && Math.abs(o.material.opacity - 0.55) < 0.01 && !RUBOR.includes(o.material)) RUBOR.push(o.material); });
 const GOTAS_N = SUDOR.children.filter((o) => o.isMesh);
 for (const p of TODOS) for (const b of p.brazos) for (const o of b.mano.children) if (o.isMesh && Math.abs(o.scale.x - 0.004) < 1e-6) { o.scale.set(0.003, 0.014, 0.003); o.position.y = -0.092; o.position.z = 0.0355; }
+// P4r: tapa el estante blanco que se veía entre las piernas de Mauro
+const TAPA_R = caja(0.16, 0.4, 0.05, mat(0x3a4a66, 0.8), 0, 0, 0, 0.01); scene.add(TAPA_R); TAPA_R.visible = false;
 // ---- la mano que toca (Q1i), de dist-es-urgente ----
 function crearManoToque(piel, izq = false) {
   const g = new THREE.Group(), m = mat(piel, 0.55), som = mat(new THREE.Color(piel).multiplyScalar(0.8).getHex(), 0.6), un = mat(new THREE.Color(piel).lerp(new THREE.Color(0xffffff), 0.45).getHex(), 0.4);

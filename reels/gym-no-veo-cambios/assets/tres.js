@@ -392,7 +392,7 @@ function crearBarra(kg) {
     g.add(cx(0.04, 0.035, M.metal, s * (X0 - 0.018)));
     g.add(cx(r, w - 0.012, cuerpoM, X)); g.add(cx(r * 0.93, w, tapaM, X));
     for (const k of [-1, 1]) g.add(cx(r + 0.008, 0.032, aroM, X + k * (w / 2 - 0.0185)));
-    const p = parche(r + 0.0015, w - 0.055, tex, 0.55); p.position.x = X; g.add(p); }
+    const p = parche(r + 0.0015, w - 0.055, tex, 0.55); p.position.x = X; g.add(p); (g.userData.parches ??= []).push(p); }
   g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
   // los apoyos: dos cunas bajas; el alto depende del radio (el eje queda siempre en YA)
   const ap = new THREE.Group(), h = YA - r, cr = mat(0xf3f1e8, 0.75);
@@ -457,6 +457,8 @@ for (const p of TODOS) for (const b of p.brazos) {
 const RUBOR = []; nacho.cabeza.traverse((o) => { if (o.isMesh && o.material.transparent && Math.abs(o.material.opacity - 0.55) < 0.01 && !RUBOR.includes(o.material)) RUBOR.push(o.material); });
 const GOTAS_N = SUDOR.children.filter((o) => o.isMesh);
 for (const p of TODOS) for (const b of p.brazos) for (const o of b.mano.children) if (o.isMesh && Math.abs(o.scale.x - 0.004) < 1e-6) { o.scale.set(0.003, 0.014, 0.003); o.position.y = -0.092; o.position.z = 0.0355; }
+// P4r: tapa el estante blanco que se veía entre las piernas de Mauro
+const TAPA_R = caja(0.16, 0.4, 0.05, mat(0x3a4a66, 0.8), 0, 0, 0, 0.01); scene.add(TAPA_R); TAPA_R.visible = false;
 // ---- la mano que toca (Q1i), de dist-es-urgente ----
 function crearManoToque(piel, izq = false) {
   const g = new THREE.Group(), m = mat(piel, 0.55), som = mat(new THREE.Color(piel).multiplyScalar(0.8).getHex(), 0.6), un = mat(new THREE.Color(piel).lerp(new THREE.Color(0xffffff), 0.45).getHex(), 0.4);
@@ -492,7 +494,7 @@ function dibujarAnotar(x, W, H, { ap = -1, anot = 0 } = {}) {
   caja2d(x, 34, 268, W - 68, 640, 50, anot ? "#5ce611" : "#ffffff", anot ? "#0b1220" : "#16243d", anot ? 10 : 8);
   txt(x, "Peso muerto", W / 2, 372, 800, 88, anot ? "#0b1220" : "#2c3a54", "center"); txt(x, "20 kg", W / 2, 590, 900, 238, "#0b1220", "center"); txt(x, "por lado", W / 2, 796, 900, 112, "#0b1220", "center");
   caja2d(x, 34, 952, W - 68, 226, 56, anot ? "#16243d" : "#5ce611", "#0b1220", 10);
-  if (anot) { txt(x, "Anotado", W / 2 - 60, 1068, 900, 118, "#5ce611", "center"); tilde(x, W / 2 + 268, 1064, 86, "#5ce611", 26); } else txt(x, "Anotar", W / 2, 1068, 900, 128, "#0b1220", "center");
+  if (anot) { txt(x, "Anotado", W / 2 - 68, 1068, 900, 118, "#5ce611", "center"); tilde(x, W / 2 + 282, 1064, 86, "#5ce611", 26); } else txt(x, "Anotar", W / 2, 1068, 900, 128, "#0b1220", "center");
   txt(x, anot ? "1 entrenamiento anotado" : "Todavía sin anotar", W / 2, 1284, 800, 58, anot ? "#2f7d08" : "#5d6880", "center");
   pulsoV(x, 690, 1096, ap, 1.7); esquinas(x, W, H, 92);
 }
@@ -501,9 +503,9 @@ function dibujarSemana(x, W, H, { a = 1, b = 1 } = {}) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); cabeza2(x, W, "Esta semana", "");
   const bloque = (Y, n, t1, t2, fondo, tinta, nT, f1, f2, u, fT) => {
     caja2d(x, 34, Y, W - 68, 570, 50, fondo, "#0b1220", 9); txt(x, n, 84, Y + 142, 900, 250, nT); txt(x, t1, 310, Y + 96, 900, 98, tinta); txt(x, t2, 310, Y + 196, 900, 98, tinta);
-    if (u > 0) { x.save(); x.globalAlpha = u; const dx = (1 - u) * 60; caja2d(x, 66 + dx, Y + 276, W - 132, 262, 36, "#ffffff", "#0b1220", 6); txt(x, f1, 104 + dx, Y + 342, 900, 72, "#0b1220");
+    if (u > 0) { x.save(); x.globalAlpha = u; const dx = (1 - u) * 60; caja2d(x, 66 + dx, Y + 276, W - 132, 262, 36, "#ffffff", "#0b1220", 6); txt(x, f1, 104 + dx, Y + 336, 900, 68, "#0b1220");
       if (Array.isArray(f2)) { const y = Y + 448; x.fillStyle = fT; x.font = F(900, 78); x.fillText(f2[0], 104 + dx, y); const X = 104 + dx + x.measureText(f2[0]).width + 22; x.strokeStyle = fT; x.lineWidth = 14; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(X, y); x.lineTo(X + 70, y); x.moveTo(X + 44, y - 25); x.lineTo(X + 70, y); x.lineTo(X + 44, y + 25); x.stroke(); x.fillText(f2[1], X + 94, y); const X2 = X + 94 + x.measureText(f2[1]).width + 26; x.font = F(800, 60); x.fillText("por lado", X2, y + 4); }
-      else f2.split("|").forEach((l, i) => txt(x, l, 104 + dx, Y + 424 + i * 74, 800, 66, fT)); x.restore(); } };
+      else f2.split("|").forEach((l, i) => txt(x, l, 104 + dx, Y + 412 + i * 74, 800, 66, fT)); x.restore(); } };
   bloque(186, "4", "Para", "felicitar", "#5ce611", "#0b1220", "#0b1220", "Nacho · peso muerto", ["20", "40 kg"], a, "#2f7d08");
   bloque(788, "3", "Para", "hablarles", "#f1d9d3", "#0b1220", "#a9483f", "Sole", "5 semanas|con la misma carga", b, "#a9483f"); esquinas(x, W, H, 52, false);
 }
@@ -607,20 +609,26 @@ function barra(t, pa) {
     if (t >= T.una && t < T.dos - 0.12) return B(40, YP, "m1", { rz: 0.0015 * Math.sin(t * 60) });
     if (t >= T.dos - 0.12 && t < T.cae + 0.16) { const u = eo(sg(t, T.dos + 0.04, T.cae - 0.1)) * (1 - ei(sg(t, T.cae - 0.08, T.cae))); return B(40, YP + 0.045 * u + 0.012 * bump(t, T.cae + 0.07, 0.05, 0.08), "m", { rz: u * (0.03 * Math.sin(t * 9) + 0.012 * Math.sin(t * 41)) }); }
     return B(40, YP, null); }
-  if (pa === "Q1b") return B(0, YA, null); if (/^Q1/.test(pa)) return B(20, YA, null);
+  if (/^Q1/.test(pa)) return B(20, YA, null);
   if (/^Q2/.test(pa)) { const [kg, a, tr, y] = pa === "Q2" ? [25, T.q2, 0.006, 0.46] : pa === "Q2b" ? [30, T.q2b, 0.002, 0.52] : [35, T.q2c, 0, 0.57]; return B(kg, y - 0.05 * (1 - eo(sg(t, a - 0.12, a + 0.3))) + tr * 0.5 * Math.sin(t * 43), "n", { rz: tr * 2 * Math.sin(t * 37) }); }
   if (/^Q4/.test(pa)) return aire(T.n1c - 0.4, []);
   if (pa === "C") return B(20, 0.82 + 0.012 * Math.sin((t - T.c) * 5) + 0.003 * Math.sin(t * 43), "m", { x: 0, z: 0.86, rz: 0.012 * Math.sin(t * 31) });
   return B(0, YA, null);
 }
 // las manos van a la barra. lados: "ID", "D". Devuelve la pose con las muñecas en su lugar y deja anotado dónde va cada garra
-const SEP = 0.215, CELP = V3(0.13, 1.02, -0.02);   // CELP: dónde está el celular que le alcanza (Q1b)
+const SEP = 0.215, CELP = V3(0.16, 1.02, 0.08);   // CELP: dónde está el celular que le alcanza (Q1b)
 function agarrar(per, p, B, lados = "ID", sep = SEP, u = 1) {
   per.agarre = per.agarre || {}; per.poner(p); per.raiz.updateMatrixWorld(true);
   for (const l of lados) { const s = l === "I" ? 1 : -1, X = s * sep, g = V3(B.x + X * Math.cos(B.ry), B.y + X * Math.sin(B.rz), B.z - X * Math.sin(B.ry)), m = per.cuerpo.worldToLocal(g.clone().add(V3(0, 0.115, -0.012)));
     p["mano" + l] = lerp3(p["mano" + l], [m.x, m.y, m.z], u); p["dedo" + l] = 0; if (u > 0.98) per.agarre[l] = { g, ry: B.ry, rz: B.rz }; }
   return p;
 }
+// suelta la barra: los puños salen de donde la agarraban y van a los costados, apenas abiertos hacia afuera (sin palma)
+function soltar(per, p, B, k) {
+  agarrar(per, p, B); per.agarre = null; const u = eio(k), a = 0.05 * Math.sin(Math.PI * u);
+  for (const [l, i] of [["I", 1], ["D", -1]]) { const m = lerp3(p["mano" + l], BRAZOS.costado["mano" + l], u); m[0] += i * a; p["mano" + l] = m; }
+  if (u < 0.8) { per.poner(p); per.raiz.updateMatrixWorld(true); per.agarre = {}; for (const l of "ID") { const w = per.mano(l).getWorldPosition(new THREE.Vector3()); per.agarre[l] = { g: w.sub(V3(0, 0.115, -0.012)), ry: 0, rz: 0 }; } }   // el mismo puño del agarre hasta que el brazo cuelga
+  return p; }
 const AF = { codoI: [0.7, -0.2, -0.7], codoD: [-0.7, -0.2, -0.7] };
 const cansancio = (t, pa) => (pa === "P3f" ? 1 : /^Q1/.test(pa) ? 0.75 : pa === "Q2" ? 0.4 : pa === "Q2b" ? 0.15 : 0);
 // =====================================================================================================
@@ -659,14 +667,14 @@ function poseNacho(t, pa, B) {
     const p = poseEn(t, [[T.p4, { ...base, ...aC(0.0, 0.03, 0.0), ...E_.poker }], [T.pum + 0.2, { ...aC(0, 0, 0.0), ...E_.resigna }, 0.2], [T.n11 + 0.02, { ...aC(0.12, 0.0, 0.07), ...E_.resigna }, 0.2], [T.n11 + 0.8, { ...aC(0.0, 0.06, -0.03) }, 0.3], [T.sale + 0.2, { ...aC(-0.2, 0.06, 0.0) }, 0.25]]);
     // sale: medio paso atrás y por detrás de la barra, hacia la izquierda
     const w = sg(t, T.sale - 0.16, T.p4r + 0.06); if (w > 0) { p.z = lerp(0, -0.5, eo(sg(w, 0, 0.4))); p.x = BX - 1.7 * Math.pow(sg(w, 0.2, 1), 1.4); p.giro = -1.25 * eio(sg(w, 0.05, 0.45)); p.paso = 0.85 * sg(w, 0, 0.15); }
-    p.t = t; if (t < suelta()) agarrar(nacho, p, B); else { const u = eio(sg(t, suelta() + 0.02, T.pum + 0.12)); p.manoI = lerp3([0.27, 0.13, 0.3], BRAZOS.costado.manoI, u); p.manoD = lerp3([-0.27, 0.13, 0.3], BRAZOS.costado.manoD, u); p.dedoI = p.dedoD = t < T.pum + 0.02 ? 1 : 0; }
+    p.t = t; if (t < suelta()) agarrar(nacho, p, B); else soltar(nacho, p, { x: BX, y: YH, z: BZ, ry: 0, rz: 0 }, sg(t, suelta(), suelta() + 0.2));
     bocaVoz(p, t, T.n11, ENV.n11, 0.6); return p;
   }
   if (t < P1) return fuera(t, 0);
   if (/^Q1/.test(pa)) {
     const p = poseEn(t, [[P2, { ...base, x: N0.x, z: -0.42, inclina: 0.2, ...aC(0.1, 0.02, 0.05), ...E_.agotado, manoI: [0.2, 0.0, 0.24], manoD: [-0.2, 0.0, 0.24], codoI: [1, 0.1, -0.3], codoD: [-1, 0.1, -0.3], respira: 3 }],
       [T.q1b, { inclina: 0.04, ...aC(0.36, 0.1, 0.05), ...E_.curioso, ojos: { abiertos: 1, tension: 0.2, feliz: 0, x: 0.5, y: -0.4 }, manoI: [0.24, 0.24, 0.3], codoI: [0.9, -0.5, 0] }, 0.01], [T.m14 + 0.3, { ...aC(0.36, 0.0, 0.03), ...E_.curioso, cejas: { alto: 0.8, ang: 0.3, asim: 0 } }, 0.25]]);
-    if (pa === "Q1b") p.x = -0.27; flexiona(p, pa === "Q1b" ? 0 : 0.22); p.t = t; if (pa === "Q1b") manoA(nacho, p, V3(CELP.x - 0.075, CELP.y - 0.1, CELP.z + 0.02), eio(sg(t, T.q1b - 0.1, T.q1b + 0.35)), "I");   // llega a tocar el celular
+    if (pa === "Q1b") p.x = -0.27; flexiona(p, pa === "Q1b" ? 0 : 0.22); p.t = t; if (pa === "Q1b") { p.codoI = [-0.3, -1, 0]; manoA(nacho, p, V3(CELP.x - 0.075, CELP.y - 0.125, CELP.z + 0.0), 1, "I"); }   // llega a tocar el celular
     bocaVoz(p, t, T.n13, ENV.n13, 0.65); return p;
   }
   if (/^Q2/.test(pa)) {
@@ -720,10 +728,10 @@ function poseMauro(t, pa, B) {
     const du = t > T.dos ? eo(sg(t, T.dos + 0.04, T.cae - 0.1)) * (1 - ei(sg(t, T.cae - 0.08, T.cae))) : 0; p.inclina = 0.42 * h - 0.1 * du; flexiona(p, (0.95 - 0.16 * du) * h); p.cabeza.asiente -= 0.3 * h;
     p.y += B.de === "m1" ? Math.max(0, Math.sin((t - T.una) * 17)) * 0.012 : 0; p.ladea = B.de === "m1" ? 0.05 * eio(sg(t, T.una, T.una + 0.2)) * (1 - eio(sg(t, T.dos - 0.2, T.dos))) : 0.02 * du * Math.sin(t * 12); p.t = t;
     if (B.de === "m1" || t < T.una) { agarrar(mauro, p, B, "D", 0.1); p.manoI = lerp3([0.3, 0.1, 0.12], [0.24, 0.02, 0.26], eio(sg(t, T.dos - 0.3, T.dos - 0.12))); } else if (B.de === "m") agarrar(mauro, p, B, "ID");
-    else { const u = eio(sg(t, T.cae + 0.18, T.cae + 0.5)); p.manoI = lerp3([0.27, 0.12, 0.36], BRAZOS.costado.manoI, u); p.manoD = lerp3([-0.27, 0.12, 0.36], BRAZOS.costado.manoD, u); p.dedoI = p.dedoD = t < T.cae + 0.36 ? 1 : 0; }
+    else soltar(mauro, p, { x: BX, y: YP, z: BZ, ry: 0, rz: 0 }, sg(t, T.cae + 0.16, T.cae + 0.36));
     bocaVoz(p, t, T.m12, ENV.m12, 0.6); return p;
   }
-  if (/^Q1/.test(pa)) { const b = pa === "Q1b", p = poseEn(t, [[P2, { ...base, x: 0.64, z: -0.7, giro: -0.35, ...aC(-0.3, 0.05, 0.0), ...E_.amable, manoD: [-0.2, 0.36, 0.36], codoD: [-0.9, -0.6, 0] }], [T.m14 + 0.02, { ...aC(-0.24, 0.0, 0.05), ...E_.contento }, 0.2]]); if (b) { Object.assign(p, { x: 0.5, z: -0.36, giro: -0.12 }); manoA(mauro, p, V3(CELP.x + 0.05, CELP.y - 0.06, CELP.z - 0.02), 1); } p.t = t; bocaVoz(p, t, T.m14, ENV.m14, 0.6); return p; }
+  if (/^Q1/.test(pa)) { const b = pa === "Q1b", p = poseEn(t, [[P2, { ...base, x: 0.64, z: -0.7, giro: -0.35, ...aC(-0.3, 0.05, 0.0), ...E_.amable, manoD: [-0.2, 0.36, 0.36], codoD: [-0.9, -0.6, 0] }], [T.m14 + 0.02, { ...aC(-0.24, 0.0, 0.05), ...E_.contento }, 0.2]]); if (b) { Object.assign(p, { x: 0.5, z: -0.36, giro: -0.12 }); p.codoD = [0.3, -1, 0]; manoA(mauro, p, V3(CELP.x + 0.07, CELP.y - 0.125, CELP.z - 0.02), 1); } p.t = t; bocaVoz(p, t, T.m14, ENV.m14, 0.6); return p; }
   if (/^Q2/.test(pa)) { const n = pa === "Q2" ? 0 : pa === "Q2b" ? 1 : 2, a = [T.q2, T.q2b, T.q2c][n]; const p = poseEn(t, [[a, { ...base, ...aC([-0.32, -0.24, -0.12][n], [0.12, 0.05, 0][n], [0, 0.05, 0.08][n]), ...[E_.firme, E_.amable, E_.contento][n] }]]); p.t = t; return p; }
   if (pa === "Q5") {
     const p = poseEn(t, [[T.q5, { ...base, x: 0.42, z: -0.4, giro: -0.1, ...aC(-0.12, 0, 0.0), ...E_.contento }],
@@ -751,7 +759,7 @@ const GL = {
   n13a: crearGlobo(["¿Veinte?"], 100), n13: crearGlobo(["¿Eso se", "[anota?]"], 94), m14a: crearGlobo(["Eso,"], 100), m14: crearGlobo(["Eso,", "[sobre todo.]"], 94),
   celu: crearRotulo([["Cada entrenamiento,", "#0b1220", 72], ["en su celular", "#0b1220", 72]], 60, VERDE),
   panel: crearRotulo([["A quién felicitar", "#0b1220", 72], ["y a quién hablarle", "#0b1220", 72]], 60, VERDE),
-  n15: crearGlobo(["Con [veinte.]"], 98), m16: crearGlobo(["¿Y [esa?]"], 104), n17: crearGlobo(["…[Cuarenta.]"], 102),
+  n15: crearGlobo(["Con [veinte.]"], 98), m16: crearGlobo(["¿Y [esa?]"], 104), n17: crearGlobo(["… [Cuarenta.]"], 102),
   histo: crearRotulo([["El espejo no lo muestra.", "#0b1220", 66], ["El historial, sí.", "#0b1220", 84]], 60, VERDE),
   n18: crearGlobo(["¿Y [vos] cuántas", "veces viniste?"], 84), m19: crearGlobo(["Todos los días."], 92), n20: crearGlobo(["¿A [entrenar?]"], 100), m21: crearGlobo(["¿Levantar la", "persiana [cuenta?]"], 88),
 };
@@ -773,6 +781,7 @@ const CAM_P4T = [0.55, 0.36, 3.3, 0.12, 0.98, 0, 46];             // P4t: a ras 
 const CAM_M12 = [-0.2, 1.4, 2.0, -0.2, 1.5, 0, 44];                // "¿Vos levantás esto?": él solo en el espejo
 const CAM_40 = [0.09, 0.98, 2.95, 0.09, 1.08, 0, 44];                // la pausa de Q4: la cara de Nacho y el "40"
 const CAM_D = [0.07, 1.27, 2.78, 0.07, 1.27, 0, 46];                 // Q5 y Q1b: los dos, de cerca
+const CAM_Q1B = [0.3, 1.2, 2.9, 0.18, 1.22, 0, 46];               // Q1b: el pase del celular, con el "20" todavía en los apoyos
 const GENERAL = (pa) => /^(P1|P3f|Q1|Q2|Q2b|Q2c|Q4)$/.test(pa);
 const acerca = (c, d) => [c[0], c[1], c[2] - d, ...c.slice(3)];
 function armarPlanos() {
@@ -783,12 +792,12 @@ function armarPlanos() {
   P("P3f", T.p3f, [[T.p3f, ...CAM_E]]);
   P("P4", T.p4, [[T.p4, ...CAM_P4]]); P("P4r", T.p4r, [[T.p4r, ...CAM_P4R], [T.p4t, ...acerca(CAM_P4R, 0.2)]]);
   P("P4t", T.p4t, [[T.p4t, ...CAM_P4T], [T.p4u, ...acerca(CAM_P4T, 0.1)]]); P("P4u", T.p4u, [[T.p4u, ...CAM_M12], [P1, ...acerca(CAM_M12, 0.15)]]);
-  P("Q1", P2, [[P2, ...CAM_E]]); P("Q1b", T.q1b, [[T.q1b, ...CAM_D], [T.q1i, ...acerca(CAM_D, 0.1)]]); P("Q1i", T.q1i, [[T.q1i, ...CAM_E]]);
+  P("Q1", P2, [[P2, ...CAM_E]]); P("Q1b", T.q1b, [[T.q1b, ...CAM_Q1B], [T.q1i, ...acerca(CAM_Q1B, 0.08)]]); P("Q1i", T.q1i, [[T.q1i, ...CAM_E]]);
   P("Q2", T.q2, [[T.q2, ...CAM_E]]); P("Q2b", T.q2b, [[T.q2b, ...CAM_E]]); P("Q2c", T.q2c, [[T.q2c, ...CAM_E]]);
   P("Q3", T.q3, [[T.q3, ...CAM_E]]);
   P("Q4", T.q4, [[T.q4, ...CAM_E]]); P("Q4b", T.q4b, [[T.q4b, ...CAM_J]]);
   P("Q4c", T.baja, [[T.baja, ...CAM_J]]);
-  P("Q4d", T.q4d, [[T.q4d, 0.12, 0.78, 2.05, 0.21, 0.64, 0.5, 42], [T.q4e, 0.13, 0.76, 1.92, 0.215, 0.63, 0.5, 42]]);   // lo que ve: el "40" en su mano
+  P("Q4d", T.q4d, [[T.q4d, 0.14, 1.25, 1.95, 0.21, 0.5, 0.4, 42], [T.q4e, 0.15, 1.22, 1.83, 0.215, 0.5, 0.4, 42]]);   // lo que ve: el "40" en su mano
   P("Q4e", T.q4e, [[T.q4e, ...CAM_40], [T.q4i, ...acerca(CAM_40, 0.12)]]);
   P("Q4i", T.q4i, [[T.q4i, ...CAM_E]]);
   P("Q5", T.q5, [[T.q5, ...CAM_D], [T.p5, ...CAM_D], [T.m21, ...acerca(CAM_D, 0.1)], [T.c, ...acerca(CAM_D, 0.16)]]);
@@ -811,6 +820,8 @@ const puno = (per, lado) => { per.raiz.updateMatrixWorld(true); return per.mano(
 function celEnMano(cel, per, lado, mira, alto = 0.1) { cel.position.copy(puno(per, lado)).add(V3(0, alto, 0.03)); _o3.position.copy(cel.position); _o3.lookAt(mira); cel.quaternion.copy(_o3.quaternion); }
 const caraW = (per) => { per.cabeza.updateMatrixWorld(true); return per.cabeza.localToWorld(V3(0, 0.25, 0.3)); };
 function ponerObjetos(t, pa, B) {
+  BARRAS[40].userData.parches[0].visible = pa !== "P1b" && pa !== "P4";   // ahí el cilindro izquierdo sale cortado: sin medio número
+  TAPA_R.visible = pa === "P4r"; if (TAPA_R.visible) TAPA_R.position.set(mauro.raiz.position.x, 0.42, mauro.raiz.position.z - 0.06);
   for (const k in BARRAS) { const b = BARRAS[k], on = Number(k) === B.kg; b.visible = on; b.userData.apoyos.visible = on && Number(k) === 20 && pa !== "C"; if (on) { b.position.set(B.x, B.y, B.z); b.rotation.set(0, B.ry, B.rz, "YXZ"); b.userData.apoyos.position.set(BX, 0, BZ); } }
   for (const p of TODOS) { p.brazos.forEach((br, i) => { const l = i ? "D" : "I", a = p.raiz.visible && p.agarre && p.agarre[l], g = p.garras[i]; g.visible = !!a; br.mano.visible = !a; if (a) { g.position.copy(a.g); g.rotation.set(0, a.ry, a.rz, "YXZ"); } }); }
   // el ¡PUM!: saltan las mancuernas del fondo

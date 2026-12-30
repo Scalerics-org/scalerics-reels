@@ -13,7 +13,7 @@ const GL = {
   n13a: crearGlobo(["¿Veinte?"], 100), n13: crearGlobo(["¿Eso se", "[anota?]"], 94), m14a: crearGlobo(["Eso,"], 100), m14: crearGlobo(["Eso,", "[sobre todo.]"], 94),
   celu: crearRotulo([["Cada entrenamiento,", "#0b1220", 72], ["en su celular", "#0b1220", 72]], 60, VERDE),
   panel: crearRotulo([["A quién felicitar", "#0b1220", 72], ["y a quién hablarle", "#0b1220", 72]], 60, VERDE),
-  n15: crearGlobo(["Con [veinte.]"], 98), m16: crearGlobo(["¿Y [esa?]"], 104), n17: crearGlobo(["…[Cuarenta.]"], 102),
+  n15: crearGlobo(["Con [veinte.]"], 98), m16: crearGlobo(["¿Y [esa?]"], 104), n17: crearGlobo(["… [Cuarenta.]"], 102),
   histo: crearRotulo([["El espejo no lo muestra.", "#0b1220", 66], ["El historial, sí.", "#0b1220", 84]], 60, VERDE),
   n18: crearGlobo(["¿Y [vos] cuántas", "veces viniste?"], 84), m19: crearGlobo(["Todos los días."], 92), n20: crearGlobo(["¿A [entrenar?]"], 100), m21: crearGlobo(["¿Levantar la", "persiana [cuenta?]"], 88),
 };
@@ -35,6 +35,7 @@ const CAM_P4T = [0.55, 0.36, 3.3, 0.12, 0.98, 0, 46];             // P4t: a ras 
 const CAM_M12 = [-0.2, 1.4, 2.0, -0.2, 1.5, 0, 44];                // "¿Vos levantás esto?": él solo en el espejo
 const CAM_40 = [0.09, 0.98, 2.95, 0.09, 1.08, 0, 44];                // la pausa de Q4: la cara de Nacho y el "40"
 const CAM_D = [0.07, 1.27, 2.78, 0.07, 1.27, 0, 46];                 // Q5 y Q1b: los dos, de cerca
+const CAM_Q1B = [0.3, 1.2, 2.9, 0.18, 1.22, 0, 46];               // Q1b: el pase del celular, con el "20" todavía en los apoyos
 const GENERAL = (pa) => /^(P1|P3f|Q1|Q2|Q2b|Q2c|Q4)$/.test(pa);
 const acerca = (c, d) => [c[0], c[1], c[2] - d, ...c.slice(3)];
 function armarPlanos() {
@@ -45,12 +46,12 @@ function armarPlanos() {
   P("P3f", T.p3f, [[T.p3f, ...CAM_E]]);
   P("P4", T.p4, [[T.p4, ...CAM_P4]]); P("P4r", T.p4r, [[T.p4r, ...CAM_P4R], [T.p4t, ...acerca(CAM_P4R, 0.2)]]);
   P("P4t", T.p4t, [[T.p4t, ...CAM_P4T], [T.p4u, ...acerca(CAM_P4T, 0.1)]]); P("P4u", T.p4u, [[T.p4u, ...CAM_M12], [P1, ...acerca(CAM_M12, 0.15)]]);
-  P("Q1", P2, [[P2, ...CAM_E]]); P("Q1b", T.q1b, [[T.q1b, ...CAM_D], [T.q1i, ...acerca(CAM_D, 0.1)]]); P("Q1i", T.q1i, [[T.q1i, ...CAM_E]]);
+  P("Q1", P2, [[P2, ...CAM_E]]); P("Q1b", T.q1b, [[T.q1b, ...CAM_Q1B], [T.q1i, ...acerca(CAM_Q1B, 0.08)]]); P("Q1i", T.q1i, [[T.q1i, ...CAM_E]]);
   P("Q2", T.q2, [[T.q2, ...CAM_E]]); P("Q2b", T.q2b, [[T.q2b, ...CAM_E]]); P("Q2c", T.q2c, [[T.q2c, ...CAM_E]]);
   P("Q3", T.q3, [[T.q3, ...CAM_E]]);
   P("Q4", T.q4, [[T.q4, ...CAM_E]]); P("Q4b", T.q4b, [[T.q4b, ...CAM_J]]);
   P("Q4c", T.baja, [[T.baja, ...CAM_J]]);
-  P("Q4d", T.q4d, [[T.q4d, 0.12, 0.78, 2.05, 0.21, 0.64, 0.5, 42], [T.q4e, 0.13, 0.76, 1.92, 0.215, 0.63, 0.5, 42]]);   // lo que ve: el "40" en su mano
+  P("Q4d", T.q4d, [[T.q4d, 0.14, 1.25, 1.95, 0.21, 0.5, 0.4, 42], [T.q4e, 0.15, 1.22, 1.83, 0.215, 0.5, 0.4, 42]]);   // lo que ve: el "40" en su mano
   P("Q4e", T.q4e, [[T.q4e, ...CAM_40], [T.q4i, ...acerca(CAM_40, 0.12)]]);
   P("Q4i", T.q4i, [[T.q4i, ...CAM_E]]);
   P("Q5", T.q5, [[T.q5, ...CAM_D], [T.p5, ...CAM_D], [T.m21, ...acerca(CAM_D, 0.1)], [T.c, ...acerca(CAM_D, 0.16)]]);
@@ -73,6 +74,8 @@ const puno = (per, lado) => { per.raiz.updateMatrixWorld(true); return per.mano(
 function celEnMano(cel, per, lado, mira, alto = 0.1) { cel.position.copy(puno(per, lado)).add(V3(0, alto, 0.03)); _o3.position.copy(cel.position); _o3.lookAt(mira); cel.quaternion.copy(_o3.quaternion); }
 const caraW = (per) => { per.cabeza.updateMatrixWorld(true); return per.cabeza.localToWorld(V3(0, 0.25, 0.3)); };
 function ponerObjetos(t, pa, B) {
+  BARRAS[40].userData.parches[0].visible = pa !== "P1b" && pa !== "P4";   // ahí el cilindro izquierdo sale cortado: sin medio número
+  TAPA_R.visible = pa === "P4r"; if (TAPA_R.visible) TAPA_R.position.set(mauro.raiz.position.x, 0.42, mauro.raiz.position.z - 0.06);
   for (const k in BARRAS) { const b = BARRAS[k], on = Number(k) === B.kg; b.visible = on; b.userData.apoyos.visible = on && Number(k) === 20 && pa !== "C"; if (on) { b.position.set(B.x, B.y, B.z); b.rotation.set(0, B.ry, B.rz, "YXZ"); b.userData.apoyos.position.set(BX, 0, BZ); } }
   for (const p of TODOS) { p.brazos.forEach((br, i) => { const l = i ? "D" : "I", a = p.raiz.visible && p.agarre && p.agarre[l], g = p.garras[i]; g.visible = !!a; br.mano.visible = !a; if (a) { g.position.copy(a.g); g.rotation.set(0, a.ry, a.rz, "YXZ"); } }); }
   // el ¡PUM!: saltan las mancuernas del fondo

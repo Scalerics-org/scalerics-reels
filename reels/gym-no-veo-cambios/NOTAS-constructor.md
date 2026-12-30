@@ -91,3 +91,11 @@ Q2 29,81 / 30,39 / 30,95 · Q3 31,55 (filas 31,75 y 32,27) · Q4 33,81 · Q4b 34
 - **Portada:** barra en el aire, sello separado del pelo, "40" enteros.
 - **Pasadas:** 1) snapshots cada 0,5 s y dos por corte; 2) mp4 de 15 fps, 8 cuadros en los cortes de 12,3 a 26,2 y de 34,7 a 38,7, y render nuevo; ese último mirado cada 0,5 s, los cortes de 0,7 a 6,0 y de 43,7 a 49,0, y la pausa de Q4.
 - **Dudoso:** el corte entre P1b y P2 es suave (tamaño parecido, cambia el ángulo) · las palmas abiertas al soltar la barra (15,27-15,47 y 20,67-20,8) · en P1b y P4 asoma medio "0" en el borde izquierdo · en el inserto del "40" las caras quedan cortadas por arriba.
+
+# Retoque r2 (30-12; mismas voces, textos, tiempos y 51,0 s)
+- **N1, soltar la barra:** sin palma abierta. `soltar()` (06): los mismos puños salen del agarre y van a los costados en 0,2 s, Nacho y Mauro.
+- **N2, pase del celular:** el plano arranca con la pose final; las dos manos por debajo del celular, codos hacia abajo; el "20" de la pantalla queda a la vista.
+- **N3, la barra de 20** sigue en sus apoyos en Q1b, con cámara propia (`CAM_Q1B`).
+- **Bajas:** textos de la tablet con aire · "Anotado" y tilde separados · el cilindro izquierdo sin número en P1b y P4 (no asoma medio "0") · tapado el cuadrito blanco de P4r (`TAPA_R`) · el inserto del "40" mira de más arriba: sin caras cortadas · espacio en "… Cuarenta." · segundo ¡PUM! a -31,2 LUFS · `cero.mp3`, CC0 1.0.
+- **Portada:** no cambió.
+- **Render FINAL (30 fps, 4 min 50 s):** 1530 cuadros, 51,0 s, 1080x1920, h264 + aac, -14,0 LUFS, pico -3,1 dBTP; voz-resto mínimo 10,7 LU; sin voz, máximo -31,2. `check`: 0 errores. Posterior al último cambio. Mirado en el mp4: cada 0,5 s y cuadro a cuadro 15,2-15,6, 17,2-17,4, 19,2-19,4, 20,5-21,0, 25,7-26,1, 27,8-28,1 y 37,6-38,5.

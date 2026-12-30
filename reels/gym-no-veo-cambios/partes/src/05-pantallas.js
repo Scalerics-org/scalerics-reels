@@ -22,7 +22,7 @@ function dibujarAnotar(x, W, H, { ap = -1, anot = 0 } = {}) {
   caja2d(x, 34, 268, W - 68, 640, 50, anot ? "#5ce611" : "#ffffff", anot ? "#0b1220" : "#16243d", anot ? 10 : 8);
   txt(x, "Peso muerto", W / 2, 372, 800, 88, anot ? "#0b1220" : "#2c3a54", "center"); txt(x, "20 kg", W / 2, 590, 900, 238, "#0b1220", "center"); txt(x, "por lado", W / 2, 796, 900, 112, "#0b1220", "center");
   caja2d(x, 34, 952, W - 68, 226, 56, anot ? "#16243d" : "#5ce611", "#0b1220", 10);
-  if (anot) { txt(x, "Anotado", W / 2 - 60, 1068, 900, 118, "#5ce611", "center"); tilde(x, W / 2 + 268, 1064, 86, "#5ce611", 26); } else txt(x, "Anotar", W / 2, 1068, 900, 128, "#0b1220", "center");
+  if (anot) { txt(x, "Anotado", W / 2 - 68, 1068, 900, 118, "#5ce611", "center"); tilde(x, W / 2 + 282, 1064, 86, "#5ce611", 26); } else txt(x, "Anotar", W / 2, 1068, 900, 128, "#0b1220", "center");
   txt(x, anot ? "1 entrenamiento anotado" : "Todavía sin anotar", W / 2, 1284, 800, 58, anot ? "#2f7d08" : "#5d6880", "center");
   pulsoV(x, 690, 1096, ap, 1.7); esquinas(x, W, H, 92);
 }
@@ -31,9 +31,9 @@ function dibujarSemana(x, W, H, { a = 1, b = 1 } = {}) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); cabeza2(x, W, "Esta semana", "");
   const bloque = (Y, n, t1, t2, fondo, tinta, nT, f1, f2, u, fT) => {
     caja2d(x, 34, Y, W - 68, 570, 50, fondo, "#0b1220", 9); txt(x, n, 84, Y + 142, 900, 250, nT); txt(x, t1, 310, Y + 96, 900, 98, tinta); txt(x, t2, 310, Y + 196, 900, 98, tinta);
-    if (u > 0) { x.save(); x.globalAlpha = u; const dx = (1 - u) * 60; caja2d(x, 66 + dx, Y + 276, W - 132, 262, 36, "#ffffff", "#0b1220", 6); txt(x, f1, 104 + dx, Y + 342, 900, 72, "#0b1220");
+    if (u > 0) { x.save(); x.globalAlpha = u; const dx = (1 - u) * 60; caja2d(x, 66 + dx, Y + 276, W - 132, 262, 36, "#ffffff", "#0b1220", 6); txt(x, f1, 104 + dx, Y + 336, 900, 68, "#0b1220");
       if (Array.isArray(f2)) { const y = Y + 448; x.fillStyle = fT; x.font = F(900, 78); x.fillText(f2[0], 104 + dx, y); const X = 104 + dx + x.measureText(f2[0]).width + 22; x.strokeStyle = fT; x.lineWidth = 14; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(X, y); x.lineTo(X + 70, y); x.moveTo(X + 44, y - 25); x.lineTo(X + 70, y); x.lineTo(X + 44, y + 25); x.stroke(); x.fillText(f2[1], X + 94, y); const X2 = X + 94 + x.measureText(f2[1]).width + 26; x.font = F(800, 60); x.fillText("por lado", X2, y + 4); }
-      else f2.split("|").forEach((l, i) => txt(x, l, 104 + dx, Y + 424 + i * 74, 800, 66, fT)); x.restore(); } };
+      else f2.split("|").forEach((l, i) => txt(x, l, 104 + dx, Y + 412 + i * 74, 800, 66, fT)); x.restore(); } };
   bloque(186, "4", "Para", "felicitar", "#5ce611", "#0b1220", "#0b1220", "Nacho · peso muerto", ["20", "40 kg"], a, "#2f7d08");
   bloque(788, "3", "Para", "hablarles", "#f1d9d3", "#0b1220", "#a9483f", "Sole", "5 semanas|con la misma carga", b, "#a9483f"); esquinas(x, W, H, 52, false);
 }

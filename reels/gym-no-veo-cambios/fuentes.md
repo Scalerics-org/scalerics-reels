@@ -43,7 +43,7 @@ Nacho Achird · Mauro Sadaltager · cartel Rasalgethi (audio reusado de `taller-
 |---|---|
 | `k-chapa-pesada`, `k-creak`, `k-metal-*`, `k-tick-1`, `k-cloth_1`, `k-book_place_1`, `paso-0/1` | Kenney (kenney.nl, "Impact Sounds", "RPG Audio", "Interface Sounds") · CC0 1.0 |
 | `stinger.wav` | "Vibraphone Transition Music Cue", DanJFilms · Freesound · CC0 1.0 |
-| `cero.mp3` | "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/ (licencia: la de esa página) |
+| `cero.mp3` | "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/ · CC0 1.0 (como en `reels/gym-pausa/fuentes.md`) |
 | `calle-tramo.wav` (aire de la sala) | "Small quiet street ambience", Oper8, https://freesound.org/people/Oper8/sounds/241135/ · CC0 1.0 |
 | `bgm/pizzicato*.wav` | "Pizzicato Intrigue", younoise, https://freesound.org/people/younoise/sounds/569642/ · CC0 1.0 |
 | `pop`, `whoosh`, `whoosh-short`, `click-soft`, `notification`, `ding`, `glitch-1` | biblioteca de HyperFrames (banco del molde) |

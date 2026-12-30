@@ -55,20 +55,26 @@ function barra(t, pa) {
     if (t >= T.una && t < T.dos - 0.12) return B(40, YP, "m1", { rz: 0.0015 * Math.sin(t * 60) });
     if (t >= T.dos - 0.12 && t < T.cae + 0.16) { const u = eo(sg(t, T.dos + 0.04, T.cae - 0.1)) * (1 - ei(sg(t, T.cae - 0.08, T.cae))); return B(40, YP + 0.045 * u + 0.012 * bump(t, T.cae + 0.07, 0.05, 0.08), "m", { rz: u * (0.03 * Math.sin(t * 9) + 0.012 * Math.sin(t * 41)) }); }
     return B(40, YP, null); }
-  if (pa === "Q1b") return B(0, YA, null); if (/^Q1/.test(pa)) return B(20, YA, null);
+  if (/^Q1/.test(pa)) return B(20, YA, null);
   if (/^Q2/.test(pa)) { const [kg, a, tr, y] = pa === "Q2" ? [25, T.q2, 0.006, 0.46] : pa === "Q2b" ? [30, T.q2b, 0.002, 0.52] : [35, T.q2c, 0, 0.57]; return B(kg, y - 0.05 * (1 - eo(sg(t, a - 0.12, a + 0.3))) + tr * 0.5 * Math.sin(t * 43), "n", { rz: tr * 2 * Math.sin(t * 37) }); }
   if (/^Q4/.test(pa)) return aire(T.n1c - 0.4, []);
   if (pa === "C") return B(20, 0.82 + 0.012 * Math.sin((t - T.c) * 5) + 0.003 * Math.sin(t * 43), "m", { x: 0, z: 0.86, rz: 0.012 * Math.sin(t * 31) });
   return B(0, YA, null);
 }
 // las manos van a la barra. lados: "ID", "D". Devuelve la pose con las muñecas en su lugar y deja anotado dónde va cada garra
-const SEP = 0.215, CELP = V3(0.13, 1.02, -0.02);   // CELP: dónde está el celular que le alcanza (Q1b)
+const SEP = 0.215, CELP = V3(0.16, 1.02, 0.08);   // CELP: dónde está el celular que le alcanza (Q1b)
 function agarrar(per, p, B, lados = "ID", sep = SEP, u = 1) {
   per.agarre = per.agarre || {}; per.poner(p); per.raiz.updateMatrixWorld(true);
   for (const l of lados) { const s = l === "I" ? 1 : -1, X = s * sep, g = V3(B.x + X * Math.cos(B.ry), B.y + X * Math.sin(B.rz), B.z - X * Math.sin(B.ry)), m = per.cuerpo.worldToLocal(g.clone().add(V3(0, 0.115, -0.012)));
     p["mano" + l] = lerp3(p["mano" + l], [m.x, m.y, m.z], u); p["dedo" + l] = 0; if (u > 0.98) per.agarre[l] = { g, ry: B.ry, rz: B.rz }; }
   return p;
 }
+// suelta la barra: los puños salen de donde la agarraban y van a los costados, apenas abiertos hacia afuera (sin palma)
+function soltar(per, p, B, k) {
+  agarrar(per, p, B); per.agarre = null; const u = eio(k), a = 0.05 * Math.sin(Math.PI * u);
+  for (const [l, i] of [["I", 1], ["D", -1]]) { const m = lerp3(p["mano" + l], BRAZOS.costado["mano" + l], u); m[0] += i * a; p["mano" + l] = m; }
+  if (u < 0.8) { per.poner(p); per.raiz.updateMatrixWorld(true); per.agarre = {}; for (const l of "ID") { const w = per.mano(l).getWorldPosition(new THREE.Vector3()); per.agarre[l] = { g: w.sub(V3(0, 0.115, -0.012)), ry: 0, rz: 0 }; } }   // el mismo puño del agarre hasta que el brazo cuelga
+  return p; }
 const AF = { codoI: [0.7, -0.2, -0.7], codoD: [-0.7, -0.2, -0.7] };
 const cansancio = (t, pa) => (pa === "P3f" ? 1 : /^Q1/.test(pa) ? 0.75 : pa === "Q2" ? 0.4 : pa === "Q2b" ? 0.15 : 0);
 // =====================================================================================================
@@ -107,14 +113,14 @@ function poseNacho(t, pa, B) {
     const p = poseEn(t, [[T.p4, { ...base, ...aC(0.0, 0.03, 0.0), ...E_.poker }], [T.pum + 0.2, { ...aC(0, 0, 0.0), ...E_.resigna }, 0.2], [T.n11 + 0.02, { ...aC(0.12, 0.0, 0.07), ...E_.resigna }, 0.2], [T.n11 + 0.8, { ...aC(0.0, 0.06, -0.03) }, 0.3], [T.sale + 0.2, { ...aC(-0.2, 0.06, 0.0) }, 0.25]]);
     // sale: medio paso atrás y por detrás de la barra, hacia la izquierda
     const w = sg(t, T.sale - 0.16, T.p4r + 0.06); if (w > 0) { p.z = lerp(0, -0.5, eo(sg(w, 0, 0.4))); p.x = BX - 1.7 * Math.pow(sg(w, 0.2, 1), 1.4); p.giro = -1.25 * eio(sg(w, 0.05, 0.45)); p.paso = 0.85 * sg(w, 0, 0.15); }
-    p.t = t; if (t < suelta()) agarrar(nacho, p, B); else { const u = eio(sg(t, suelta() + 0.02, T.pum + 0.12)); p.manoI = lerp3([0.27, 0.13, 0.3], BRAZOS.costado.manoI, u); p.manoD = lerp3([-0.27, 0.13, 0.3], BRAZOS.costado.manoD, u); p.dedoI = p.dedoD = t < T.pum + 0.02 ? 1 : 0; }
+    p.t = t; if (t < suelta()) agarrar(nacho, p, B); else soltar(nacho, p, { x: BX, y: YH, z: BZ, ry: 0, rz: 0 }, sg(t, suelta(), suelta() + 0.2));
     bocaVoz(p, t, T.n11, ENV.n11, 0.6); return p;
   }
   if (t < P1) return fuera(t, 0);
   if (/^Q1/.test(pa)) {
     const p = poseEn(t, [[P2, { ...base, x: N0.x, z: -0.42, inclina: 0.2, ...aC(0.1, 0.02, 0.05), ...E_.agotado, manoI: [0.2, 0.0, 0.24], manoD: [-0.2, 0.0, 0.24], codoI: [1, 0.1, -0.3], codoD: [-1, 0.1, -0.3], respira: 3 }],
       [T.q1b, { inclina: 0.04, ...aC(0.36, 0.1, 0.05), ...E_.curioso, ojos: { abiertos: 1, tension: 0.2, feliz: 0, x: 0.5, y: -0.4 }, manoI: [0.24, 0.24, 0.3], codoI: [0.9, -0.5, 0] }, 0.01], [T.m14 + 0.3, { ...aC(0.36, 0.0, 0.03), ...E_.curioso, cejas: { alto: 0.8, ang: 0.3, asim: 0 } }, 0.25]]);
-    if (pa === "Q1b") p.x = -0.27; flexiona(p, pa === "Q1b" ? 0 : 0.22); p.t = t; if (pa === "Q1b") manoA(nacho, p, V3(CELP.x - 0.075, CELP.y - 0.1, CELP.z + 0.02), eio(sg(t, T.q1b - 0.1, T.q1b + 0.35)), "I");   // llega a tocar el celular
+    if (pa === "Q1b") p.x = -0.27; flexiona(p, pa === "Q1b" ? 0 : 0.22); p.t = t; if (pa === "Q1b") { p.codoI = [-0.3, -1, 0]; manoA(nacho, p, V3(CELP.x - 0.075, CELP.y - 0.125, CELP.z + 0.0), 1, "I"); }   // llega a tocar el celular
     bocaVoz(p, t, T.n13, ENV.n13, 0.65); return p;
   }
   if (/^Q2/.test(pa)) {
@@ -168,10 +174,10 @@ function poseMauro(t, pa, B) {
     const du = t > T.dos ? eo(sg(t, T.dos + 0.04, T.cae - 0.1)) * (1 - ei(sg(t, T.cae - 0.08, T.cae))) : 0; p.inclina = 0.42 * h - 0.1 * du; flexiona(p, (0.95 - 0.16 * du) * h); p.cabeza.asiente -= 0.3 * h;
     p.y += B.de === "m1" ? Math.max(0, Math.sin((t - T.una) * 17)) * 0.012 : 0; p.ladea = B.de === "m1" ? 0.05 * eio(sg(t, T.una, T.una + 0.2)) * (1 - eio(sg(t, T.dos - 0.2, T.dos))) : 0.02 * du * Math.sin(t * 12); p.t = t;
     if (B.de === "m1" || t < T.una) { agarrar(mauro, p, B, "D", 0.1); p.manoI = lerp3([0.3, 0.1, 0.12], [0.24, 0.02, 0.26], eio(sg(t, T.dos - 0.3, T.dos - 0.12))); } else if (B.de === "m") agarrar(mauro, p, B, "ID");
-    else { const u = eio(sg(t, T.cae + 0.18, T.cae + 0.5)); p.manoI = lerp3([0.27, 0.12, 0.36], BRAZOS.costado.manoI, u); p.manoD = lerp3([-0.27, 0.12, 0.36], BRAZOS.costado.manoD, u); p.dedoI = p.dedoD = t < T.cae + 0.36 ? 1 : 0; }
+    else soltar(mauro, p, { x: BX, y: YP, z: BZ, ry: 0, rz: 0 }, sg(t, T.cae + 0.16, T.cae + 0.36));
     bocaVoz(p, t, T.m12, ENV.m12, 0.6); return p;
   }
-  if (/^Q1/.test(pa)) { const b = pa === "Q1b", p = poseEn(t, [[P2, { ...base, x: 0.64, z: -0.7, giro: -0.35, ...aC(-0.3, 0.05, 0.0), ...E_.amable, manoD: [-0.2, 0.36, 0.36], codoD: [-0.9, -0.6, 0] }], [T.m14 + 0.02, { ...aC(-0.24, 0.0, 0.05), ...E_.contento }, 0.2]]); if (b) { Object.assign(p, { x: 0.5, z: -0.36, giro: -0.12 }); manoA(mauro, p, V3(CELP.x + 0.05, CELP.y - 0.06, CELP.z - 0.02), 1); } p.t = t; bocaVoz(p, t, T.m14, ENV.m14, 0.6); return p; }
+  if (/^Q1/.test(pa)) { const b = pa === "Q1b", p = poseEn(t, [[P2, { ...base, x: 0.64, z: -0.7, giro: -0.35, ...aC(-0.3, 0.05, 0.0), ...E_.amable, manoD: [-0.2, 0.36, 0.36], codoD: [-0.9, -0.6, 0] }], [T.m14 + 0.02, { ...aC(-0.24, 0.0, 0.05), ...E_.contento }, 0.2]]); if (b) { Object.assign(p, { x: 0.5, z: -0.36, giro: -0.12 }); p.codoD = [0.3, -1, 0]; manoA(mauro, p, V3(CELP.x + 0.07, CELP.y - 0.125, CELP.z - 0.02), 1); } p.t = t; bocaVoz(p, t, T.m14, ENV.m14, 0.6); return p; }
   if (/^Q2/.test(pa)) { const n = pa === "Q2" ? 0 : pa === "Q2b" ? 1 : 2, a = [T.q2, T.q2b, T.q2c][n]; const p = poseEn(t, [[a, { ...base, ...aC([-0.32, -0.24, -0.12][n], [0.12, 0.05, 0][n], [0, 0.05, 0.08][n]), ...[E_.firme, E_.amable, E_.contento][n] }]]); p.t = t; return p; }
   if (pa === "Q5") {
     const p = poseEn(t, [[T.q5, { ...base, x: 0.42, z: -0.4, giro: -0.1, ...aC(-0.12, 0, 0.0), ...E_.contento }],
