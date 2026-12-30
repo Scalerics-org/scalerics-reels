@@ -97,7 +97,7 @@ function poseOscar(t, pa) {
   if (pa === "P3o") {
     const pr = parado(OSC_M, t, CAM_3O, AC(CAM_3O), 0, VC(CAM_3O), E_SEGURO); pr.giro += 0.1; pr.cabeza = { giro: -0.02, asiente: 0.0, ladea: -0.04 }; pr.ojos = { ...pr.ojos, x: 0.0, y: 0.05 }; pr.manoI = [0.27, 0.06, 0.06]; pr.codoI = [1, -0.1, -0.35]; SPK(pr, [T.o8, "o8", 0.75]); return pr;
   }
-  if (pa === "P5") { const v = eio(sg(t, T.p5 + 0.1, T.p5 + 0.35)), pr = madre(OSC_0, t, 1, 0.0, E_CALMA); CINTURA(pr); pr.manoI = lerpV([0.27, 0.06, 0.06], aCuerpoDe(oscar, pr, V3(-0.045, 1.32, 0.6)), v); pr.codoI = lerpV([1, -0.1, -0.35], [0.7, -0.8, 0.1], v); SPK(pr, [T.o5b, "o5", 0.75]); return pr; }
+  if (pa === "P5") { const v = eio(sg(t, T.p5 + 0.1, T.p5 + 0.35)), pr = madre(OSC_0, t, 1, 0.0, E_CALMA); CINTURA(pr); pr.manoI = lerpV(aCuerpoDe(oscar, pr, V3(-0.12, 0.72, 0.62)), aCuerpoDe(oscar, pr, V3(-0.045, 1.32, 0.6)), v); pr.codoI = lerpV([1, -0.1, -0.35], [0.7, -0.8, 0.1], v); SPK(pr, [T.o5b, "o5", 0.75]); return pr; }
   if (pa === "Q1o") {
     const pr = parado(OSC_M, t, CAM_1T, AC(CAM_1T), 0, VC(CAM_1T), E_SEGURO), w = eio(sg(t, T.baja, T.toc - 0.04)); pr.cabeza = { giro: lerp(0, 0.3, w), asiente: lerp(-0.02, 0.2, w), ladea: -0.03 }; pr.ojos = { ...pr.ojos, x: lerp(0, 0.4, w), y: lerp(0.05, -0.6, w) }; pr.manoI = [0.27, 0.06, 0.06]; pr.codoI = [1, -0.1, -0.35]; SPK(pr, [T.o8b, "o8", 0.75]); return pr;
   }

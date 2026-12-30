@@ -64,7 +64,7 @@ function renderAt(tIn) {
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
   const pl = planoEn(t), pa = pl[0]; planoActual = pa;
   const L = LUGAR(pa), tal = L === "tal"; luces(L);
-  SET.visible = tal; autoW.visible = ESC.visible = tal && typeof pl[2] !== "string"; ELEV.g.visible = autoW.visible; COC.visible = !tal; scene.background.setHex(tal ? 0x1b2d4d : 0xe8e3d2);
+  SET.visible = tal && pl[2] !== "tablet"; autoW.visible = ESC.visible = tal && typeof pl[2] !== "string"; ELEV.g.visible = autoW.visible; COC.visible = !tal; scene.background.setHex(tal ? 0x1b2d4d : 0xe8e3d2);
   estadoEscape(t, pa);
   autoG.visible = ["P4", "P4b", "Q4"].includes(pa); const cg = pa === "Q4" ? { ...CARG, x: CARG.x - 0.1, z: CARG.z - 0.5 } : CAR_G(t); if (autoG.visible) { autoG.position.set(cg.x, 0, cg.z); autoG.rotation.y = cg.giro; for (const r of autoG.userData.ruedas) r.rotation.x = (cg.z - CARG.z) / 0.36; }
   { const s = pa === "P4" || pa === "P4b" ? 0.05 * Math.exp(-Math.max(0, t - T.frena) * 3.2) * Math.cos((t - T.frena) * 22) * (t < T.frena ? 0.5 : 1) : 0; PARAG.children[0].rotation.z = -0.165 + s; MONI_G.rotation.z = -s * 1.5; }

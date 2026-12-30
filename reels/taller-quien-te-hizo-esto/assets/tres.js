@@ -752,7 +752,7 @@ function poseOscar(t, pa) {
   if (pa === "P3o") {
     const pr = parado(OSC_M, t, CAM_3O, AC(CAM_3O), 0, VC(CAM_3O), E_SEGURO); pr.giro += 0.1; pr.cabeza = { giro: -0.02, asiente: 0.0, ladea: -0.04 }; pr.ojos = { ...pr.ojos, x: 0.0, y: 0.05 }; pr.manoI = [0.27, 0.06, 0.06]; pr.codoI = [1, -0.1, -0.35]; SPK(pr, [T.o8, "o8", 0.75]); return pr;
   }
-  if (pa === "P5") { const v = eio(sg(t, T.p5 + 0.1, T.p5 + 0.35)), pr = madre(OSC_0, t, 1, 0.0, E_CALMA); CINTURA(pr); pr.manoI = lerpV([0.27, 0.06, 0.06], aCuerpoDe(oscar, pr, V3(-0.045, 1.32, 0.6)), v); pr.codoI = lerpV([1, -0.1, -0.35], [0.7, -0.8, 0.1], v); SPK(pr, [T.o5b, "o5", 0.75]); return pr; }
+  if (pa === "P5") { const v = eio(sg(t, T.p5 + 0.1, T.p5 + 0.35)), pr = madre(OSC_0, t, 1, 0.0, E_CALMA); CINTURA(pr); pr.manoI = lerpV(aCuerpoDe(oscar, pr, V3(-0.12, 0.72, 0.62)), aCuerpoDe(oscar, pr, V3(-0.045, 1.32, 0.6)), v); pr.codoI = lerpV([1, -0.1, -0.35], [0.7, -0.8, 0.1], v); SPK(pr, [T.o5b, "o5", 0.75]); return pr; }
   if (pa === "Q1o") {
     const pr = parado(OSC_M, t, CAM_1T, AC(CAM_1T), 0, VC(CAM_1T), E_SEGURO), w = eio(sg(t, T.baja, T.toc - 0.04)); pr.cabeza = { giro: lerp(0, 0.3, w), asiente: lerp(-0.02, 0.2, w), ladea: -0.03 }; pr.ojos = { ...pr.ojos, x: lerp(0, 0.4, w), y: lerp(0.05, -0.6, w) }; pr.manoI = [0.27, 0.06, 0.06]; pr.codoI = [1, -0.1, -0.35]; SPK(pr, [T.o8b, "o8", 0.75]); return pr;
   }
@@ -926,7 +926,7 @@ function renderAt(tIn) {
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
   const pl = planoEn(t), pa = pl[0]; planoActual = pa;
   const L = LUGAR(pa), tal = L === "tal"; luces(L);
-  SET.visible = tal; autoW.visible = ESC.visible = tal && typeof pl[2] !== "string"; ELEV.g.visible = autoW.visible; COC.visible = !tal; scene.background.setHex(tal ? 0x1b2d4d : 0xe8e3d2);
+  SET.visible = tal && pl[2] !== "tablet"; autoW.visible = ESC.visible = tal && typeof pl[2] !== "string"; ELEV.g.visible = autoW.visible; COC.visible = !tal; scene.background.setHex(tal ? 0x1b2d4d : 0xe8e3d2);
   estadoEscape(t, pa);
   autoG.visible = ["P4", "P4b", "Q4"].includes(pa); const cg = pa === "Q4" ? { ...CARG, x: CARG.x - 0.1, z: CARG.z - 0.5 } : CAR_G(t); if (autoG.visible) { autoG.position.set(cg.x, 0, cg.z); autoG.rotation.y = cg.giro; for (const r of autoG.userData.ruedas) r.rotation.x = (cg.z - CARG.z) / 0.36; }
   { const s = pa === "P4" || pa === "P4b" ? 0.05 * Math.exp(-Math.max(0, t - T.frena) * 3.2) * Math.cos((t - T.frena) * 22) * (t < T.frena ? 0.5 : 1) : 0; PARAG.children[0].rotation.z = -0.165 + s; MONI_G.rotation.z = -s * 1.5; }

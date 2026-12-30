@@ -56,3 +56,21 @@ Render de revisión (15 fps): 780 cuadros, 52,0 s, -14,00 LUFS, pico -3,1 dBTP, 
 - En P5 el rollito roza las dos caras. · En P4 el beige entra chico y con mucho piso el primer medio segundo.
 - La foto en el celular de Graciela mide unos 200 px y el texto de su pantalla no se lee: lo cuenta la burbuja.
 - El recuerdo gris apaga también el verde de sus burbujas.
+
+# Corrección r1 (30-12; las tres revisiones + decisiones del coordinador). Manda sobre lo de arriba
+**52,5 s** · parte 1 0-21,73 · cartel 21,73-24,33 · parte 2 24,33-49,64 · cierre 2,86 · **parte 2 + cierre 28,2 s = 54 %**. Todos los beats, en `T` (assets/tiempos3d.js).
+P4b 14,31 (era 14,06) · Q2 31,56 · Q2w 33,96 · Q3 36,39 (corta 36,83) · Q3s 37,35 · Q4 38,30 · Q5 42,82 · C 49,64.
+- **Alambre:** más fino, gris acero con brillo, dobleces marcados, dos hebras retorcidas (`trenza`), nudo de cuatro vueltas y puntas cortadas. Etiquetas "Escape" (0,22) y "Alambre" (0,62) con guía hasta 3,0 s.
+- **Graciela:** torso entero saliendo por la ventanilla, sin recorte; antebrazo y mano en el borde; cámara más cerca. La burbuja sigue sobre el primer plano hasta la plata.
+- **Rollito:** entre el índice y el pulgar, por delante; sube desde abajo. **Llave:** la argollita y el gancho del moñito pasan por la argolla, pellizcada entre los dedos.
+- **Colas:** `ponerGlobo` de parrilla-a-punto; la punta va al cachete de afuera, nunca a la boca.
+- **Ojos de Walter:** eran las ojeras rosadas y el rubor alto (no los párpados): sin ojeras, rubor bajo.
+- **Alicate:** bocas en cuña con filo, mangos rojos y la mano que lo aprieta; abre, cierra y se va. El alambre se corta en la trenza, cae en partes, y el silenciador baja un poco. Q3 dura 0,36 s más.
+- **Dedo en la tablet:** apoyado sobre el vidrio, en "Guardar". Tablet sobre la mesa. · **Chips:** diciembre en P3, P5 y Q4; "Lunes, 9:30." al cobrar; ninguno pisa la matrícula. · Soportes en plural (también en fuentes.md).
+- **Portada:** "¿Quién hizo esto?", moño entero debajo de y 285.
+- **Sonido:** w11 con fundido de 0,1 s; la calle se corta en la pausa de Q5; ticks más bajos y sin agudos; tic en la frente de Q1o. Descripción: las tres frases.
+- Bajas hechas: faro redondo, ojal del alambre del paragolpes, caño que llega a la panza, dorso y puño del celular de Walter, celular de Graciela más grande, ojos de Óscar en Q5o, ruedo de Walter, tarjeta final separada.
+- **No hecho:** la franja azul sobre el celular a pantalla llena (es el fondo donde va el chip). · En 11,7 el auto entra chico. · En el cuadro del corte el moñito pasa de atrás a adelante del alicate.
+- **Medidas:** voz-resto mínimo 11,7 LU (8,2 con máximos del tramo; mediana 26,4); sin voz, máximo -31,1. check: 0 errores. STT: nada nuevo (71 s).
+- **Pasadas:** snapshots cada 0,5 s y a cada lado de cada corte (salió el rollito suelto sobre la manga y la punta oscura junto a la tablet); después, sobre el mp4, cada 0,5 s desde 0,25 y a cada lado de cada corte, sin nada nuevo.
+- **Render de revisión (15 fps):** 788 cuadros, 52,53 s, -14,00 LUFS, pico -3,05 dBTP, posterior al último cambio. Falta el de 30 fps: `bash paso10.sh`.

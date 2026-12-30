@@ -1,4 +1,4 @@
-[guion · tiempos REALES (de assets/tiempos3d.js) · sin narrador Orus, salvo la toma del cartel (Rasalgethi) · el chiste va en burbujas y en un objeto: el moñito de alambre que sostiene el escape; la solución va en la interfaz recreada (el pendiente con foto, precio y fecha en la ficha del auto; el WhatsApp con botón; el panel) · 52,0 s · parte 1 0-21,7 · cartel 21,7-24,3 · parte 2 24,3-49,1 · cierre 49,1-52,0 · parte 2 + cierre 27,6 s = 53 %]
+[guion · tiempos REALES (de assets/tiempos3d.js) · sin narrador Orus, salvo la toma del cartel (Rasalgethi) · el chiste va en burbujas y en un objeto: el moñito de alambre que sostiene el escape; la solución va en la interfaz recreada (el pendiente con foto, precio y fecha en la ficha del auto; el WhatsApp con botón; el panel) · 52,5 s · parte 1 0-21,7 · cartel 21,7-24,3 · parte 2 24,3-49,6 · cierre 49,6-52,5 · parte 2 + cierre 28,2 s = 54 %]
 [parte 1 · el problema · "Mecánica Óscar"]
 [0,0-5,1 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,2 s) y después el chip "Diciembre, 9:00." · el auto blanco de Walter arriba del elevador, visto de atrás y desde abajo: en el medio, enorme, el silenciador colgando de un alambre terminado en un moñito prolijo · abajo, las caras de Óscar y Walter mirando para arriba · Óscar ya está hablando, escandalizado, y toca el silenciador: se balancea, ñic, ñic]
 ÓSCAR: Qué desastre. ¿Quién te hizo esto?
@@ -29,16 +29,16 @@ WALTER: El lunes estoy.
 MAXI: ¿Y eso dónde está anotado?
 [Óscar levanta el índice hacia la frente, el mismo gesto… y lo baja hasta la tablet: toc]
 ÓSCAR: Acá.
-[la tablet a pantalla llena (1,9 s) · "SBC 4127 · Walter" · "Quedó para después" · la foto del moñito · "Soporte de escape" · "$ 2.600" · "Lunes 16, 8:30" · "Guardado ✓"]
-[31,6-36,2 · Q2 · chip "Sábado, 10:00." · el celular de Walter a pantalla llena (2,5 s) · "Mecánica Óscar" · la foto del moñito, enorme · "Tu escape quedó provisorio. El soporte nuevo, colocado: $ 2.600." · [Reservar lunes 8:30] [Otro día]]
+[la tablet a pantalla llena (1,9 s) · "SBC 4127 · Walter" · "Quedó para después" · la foto del moñito · "Soportes de escape" · "$ 2.600" · "Lunes 16, 8:30" · "Guardado ✓"]
+[31,6-36,4 · Q2 · chip "Sábado, 10:00." · el celular de Walter a pantalla llena (2,4 s) · "Mecánica Óscar" · la foto del moñito, enorme · "Tu escape quedó provisorio. Los soportes nuevos, colocados: $ 2.600." · [Reservar lunes 8:30] [Otro día]]
 [Walter, en su cocina, mirando el celular]
 WALTER: Uh. El moñito.
 [toca "Reservar lunes 8:30" → "Reservado ✓"]
-[36,2-37,7 · Q3 · sin voz · chip "Lunes, 8:30." · inserto: el alicate corta el alambre, clic · el soporte nuevo, verde, en su lugar · rótulo verde "$ 2.600 · Cobrado ✓"]
-[37,7-42,3 · Q4 · Graciela en el portón, el celular en la mano con la foto de su paragolpes]
+[36,4-38,3 · Q3 · sin voz · chip "Lunes, 8:30." y después "Lunes, 9:30." · inserto: el alicate corta el alambre, clic · el soporte nuevo, verde, en su lugar · rótulo verde "$ 2.600 · Cobrado ✓"]
+[38,3-42,8 · Q4 · Graciela en el portón, el celular en la mano con la foto de su paragolpes]
 GRACIELA: Óscar, me escribió el paragolpes.
-[la tablet a pantalla llena (2,5 s) · chip "Diciembre." · "Para después · 2026" · "Hechos: 10" / "$ 47.600 cobrados" enorme en verde · "Con turno: 2" / "$ 13.800" · abajo, enorme: "Sin fecha: 0"]
-[42,3-49,1 · Q5 · remate final · chip "Diciembre, 9:00." · el MISMO encuadre del cuadro 0: el silenciador derechito, con el soporte verde · Óscar mira para arriba, las manos en la cintura, haciéndose el que no sabe]
+[la tablet a pantalla llena (2,1 s) · chip "Diciembre." · "Para después · 2026" · "Hechos: 10" / "$ 47.600 cobrados" enorme en verde · "Con turno: 2" / "$ 13.800" · abajo, enorme: "Sin fecha: 0"]
+[42,8-49,6 · Q5 · remate final · chip "Diciembre, 9:00." · el MISMO encuadre del cuadro 0: el silenciador derechito, con el soporte verde · Óscar mira para arriba, las manos en la cintura, haciéndose el que no sabe]
 ÓSCAR: Qué prolijo. ¿Quién te hizo esto?
 [el mismo audio de P1]
 WALTER: Vos.
@@ -47,5 +47,5 @@ WALTER: Vos.
 [Walter busca con la mirada, un poco triste]
 WALTER: ¿Y el moñito?
 [Óscar le devuelve la llave del auto: el moñito de alambre es el llavero · Walter, feliz]
-[cierre · 49,1-52,0 · Óscar a cámara, el auto arriba atrás · tarjeta "Comentá" / "PENDIENTES" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · los últimos 1,8 s, abajo: "Lo que quedó para después, con fecha y aviso" / "scalerics.com" en verde]
+[cierre · 49,6-52,5 · Óscar a cámara, el auto arriba atrás · tarjeta "Comentá" / "PENDIENTES" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · los últimos 1,8 s, abajo: "Lo que quedó para después, con fecha y aviso" / "scalerics.com" en verde]
 ÓSCAR: Comentá PENDIENTES y te mando cómo funciona. [el resto va en la tarjeta]
