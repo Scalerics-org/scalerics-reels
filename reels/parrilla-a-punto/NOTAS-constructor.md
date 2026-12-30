@@ -76,3 +76,11 @@ Mp4 de REVISIÓN: 15 fps, 51,95 s, -14,0 LUFS, pico -2,9 dBTP, loudnorm lineal, 
 - **No hecho:** B3 de arte (en el cruce ya no hay cubiertos en la mesa: se sacaron) · B5 de guion (no publicarlo pegado a dist-es-urgente ni a ferreteria-que-blanco) es del que publica.
 - **Dudoso:** nadie escuchó las voces; 29-a trae una pausa antes de la última sílaba, recortada a 0,08 s · los carteles "Buen provecho." y "Son iguales." tocan el pelo de Fabián · la pinza no toca el corte crudo de P2, solo pasa cerca.
 - **Render de revisión r1:** 15 fps, 51,48 s, -14,0 LUFS, pico -3,1 dBTP, posterior al último cambio; `check` 0 errores. STT: 113 s, 62 tomas. Dos pasadas: snapshots cada 0,5 s y un cuadro por lado de cada corte; en el mp4, 8 cuadros por corte y cambio y los cubiertos ampliados.
+
+# Retoque r2 (30-12; mismas voces, duración y cortes)
+- **N1:** la mano de Fabián queda toda debajo de cada plato (`dosPlatos`; el plato se apoya en el puño). **N2:** en el cruce, las manos van arriba del borde a altura fija, con los dedos a la vista; mangas largas; el plato de adelante ya no pisa la panera. **N3:** `ponerGlobo` pone la punta de la cola siempre ≥ 60 px por debajo de la burbuja: vale para todas.
+- **Bajas de arte:** manos de Fabián lejos de la parrilla (N4), sin tenedores en P4p (N5), el plato de Walter entra por el centro (N6), menos push-in en "De irme." (N7) y en los dos picados (N8), entrecot del cierre más chico y despegado del borde (N9).
+- **Bajas de sonido y guion:** "co" de "seco" +7 dB; "Cada uno, su punto" entra en `T.q3i + 0.1`; las pupilas de Susana van las dos hacia el plato de Walter.
+- **Queda:** en P2, al levantar cada plato, el corte roza la boca de Fabián (6,4-8,3) · en el cruce el plato derecho queda a ~5 px del borde · nadie escuchó las voces.
+- Portada: su cuadro no cambió, no se rehízo. `check`: 0 errores.
+- **Render FINAL a 30 fps** (posterior al último cambio): h264 1080x1920 + aac 48 kHz, 1545 cuadros, 51,50 s, -14,0 LUFS, pico -2,9 dBTP, normalización lineal; 8 min 37 s. Mirado cada 0,5 s, 8 cuadros por corte y cambio, y cuadro por cuadro P2 (7,2-8,5), el cruce y la llegada de los platos.
