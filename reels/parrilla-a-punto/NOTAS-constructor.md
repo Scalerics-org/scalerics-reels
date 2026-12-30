@@ -62,3 +62,17 @@ Mp4 de REVISIÓN: 15 fps, 51,95 s, -14,0 LUFS, pico -2,9 dBTP, loudnorm lineal, 
 - P2 y P4 tienen el mostrador liso abajo; Q1 dura 0,68 s.
 - La media tira de asado del fondo de la parrilla muestra los huesos como puntos claros (igual que en la base).
 - `ganchos.md`, `guion.txt` y `fuentes.md` todavía nombran el resumen "Volvieron: 1", que quedó afuera.
+
+# Corrección r1 (30-12; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba (tiempos, mezcla, dudoso y cambios al plan)
+**51,47 s** · parte 1 0-21,41 · cartel 21,41-23,89 · parte 2 23,89-48,64 · cierre 2,83 · parte 2 + cierre 27,58 s = **54 %**. Beats en `T` (assets/tiempos3d.js) y en guion.txt.
+- **Cubiertos (A1, M1):** nacían en la muñeca, no en el puño. Ahora `punoPos` da el centro del puño y `apunta` lleva la punta justo a la carne, con el mango en el puño (avisa en consola "no llega" si la mano queda lejos). Las manos van por fuera del plato (`COME`, `APOYO`): los antebrazos no lo cruzan. Un solo cubierto, el tenedor, en la mano de afuera: con los dos, la mano de adentro quedaba contra la cara.
+- **Mirada cruzada:** tomas nuevas 28-b y 29-a. Un plano cercano por línea (`CAM_MW`, `CAM_MS`), con la cara entera y el plato del otro en cuadro; después los tres, cada uno contento con el suyo, y vuelve "Buen provecho." (22-a).
+- **Plata:** "$ 1.900" / "sin cobrar". **Rótulos:** "Elegís el punto por foto" y "Le llega así a la parrilla" (arriba del celular; el celular llena el alto).
+- **Carne:** el crudo, rojo carne oscuro; sin tira de asado: chorizos y morcillas. A las 21:42 los dos cortes están crudos en la parrilla; en 32,1 ya hechos. En P2 y P2g hay un corte crudo en la parrilla: es el tercero.
+- **Encuadres:** la parrilla corrida al medio (`GRILL.x`), Raúl y Fabián detrás, las brasas en el tercio de abajo; tres cámaras distintas (`CAM_2D`, `CAM_4B`, `CAM_2Q`). Mesa con panera y chimichurri (`PRIMER`). Walter y Susana, inclinados hacia adentro: ojos enteros.
+- **Sonido:** r5 = 05-raul-a; f25 sin tocar (decisión del coordinador). "A punto." entra 0,28 s después del toque (se oyen clic y ding). Música +4 dB bajo la voz; en las tres pausas, sin música y con salón y brasas más abajo: el fondo cae de ~-36/-39 a ~-50/-54 dB. "De" de "De irse." +8 dB. Recortes de la tabla.
+- **Bajas:** burbujas con más aire, fotos sin esquinas azules y nombres del mismo cuerpo, Fabián entero en "De irme.", un jugoso en el cierre (`assets/jugoso.png`: `flock /tmp/hyperframes.lock node jugoso.mjs`), chip "Otro sábado" desde el círculo, círculo 0,06 s más tarde.
+- **Voz-resto** mínimo 12,1 LU (mediana 21,1); sin voz, máximo -31,3.
+- **No hecho:** B3 de arte (en el cruce ya no hay cubiertos en la mesa: se sacaron) · B5 de guion (no publicarlo pegado a dist-es-urgente ni a ferreteria-que-blanco) es del que publica.
+- **Dudoso:** nadie escuchó las voces; 29-a trae una pausa antes de la última sílaba, recortada a 0,08 s · los carteles "Buen provecho." y "Son iguales." tocan el pelo de Fabián · la pinza no toca el corte crudo de P2, solo pasa cerca.
+- **Render de revisión r1:** 15 fps, 51,48 s, -14,0 LUFS, pico -3,1 dBTP, posterior al último cambio; `check` 0 errores. STT: 113 s, 62 tomas. Dos pasadas: snapshots cada 0,5 s y un cuadro por lado de cada corte; en el mp4, 8 cuadros por corte y cambio y los cubiertos ampliados.

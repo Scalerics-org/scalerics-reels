@@ -68,7 +68,7 @@ function renderAt(tIn) {
   }
   if (pa === "P3" || pa === "P3c") for (const k of LL) {
     const s = LADO[k], c = pa === "P3c", w = k === "walter", q = c ? !w : w; enPlato(k, q ? 5 : 0, P_(k), q ? { esc: 0.6 } : { esc: 0.8, esp: true });
-    if (c) apunta(TEN[k], PJ[k], 1 - DENTRO[k], V3(s * 0.33, 0.9, 1.43), L_TEN, LIM_TEN); else { apunta(TEN[k], PJ[k], DENTRO[k], V3(s * 0.2, 0.935, 1.31), L_TEN, LIM_TEN); apunta(CUC[k], PJ[k], 1 - DENTRO[k], V3(s * 0.32, 0.9, 1.42), L_CUC, LIM_CUC); }
+    apunta(TEN[k], PJ[k], 1 - DENTRO[k], V3(s * 0.33, 0.9, 1.43), L_TEN, LIM_TEN);
   }
   if (pa === "P3x") { // el cruce: el de Walter pasa por adelante y arriba; el de Susana, por atrás
     const u = eio(sg(t, T.cruza, T.cruza + 0.62)), a = Math.sin(Math.PI * u); LL.forEach((k, i) => { const o = OTRO[k], p = P_(k).lerp(P_(o), u); p.z += (i ? 0.2 : -0.17) * a; p.y += (i ? 0.1 : 0.03) * a; enPlato(k, i ? 5 : 0, p, { ...(i ? { esc: 0.56 } : { esc: 0.72, esp: true }), rx: -0.8 });

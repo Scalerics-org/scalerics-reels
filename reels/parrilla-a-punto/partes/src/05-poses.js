@@ -39,7 +39,7 @@ let perAct = null; const aCuerpoDe = (pr, w) => manoMundo(perAct, pr, w);
 const DENTRO = { walter: 1, susana: 0 };
 const mastica = (pr, t, u = 1) => { pr.boca = { ...pr.boca, abierta: u * (0.12 + 0.12 * Math.sin(t * 15)), sonrisa: 0.05, ancho: 0.8 + 0.08 * Math.sin(t * 15) * u }; return pr; };
 const HAMBRE = { ojos: { abiertos: 1, feliz: 0.2 }, cejas: { alto: 0.55, ang: 0.15 }, boca: { sonrisa: 0.5, ancho: 1.0 } };
-const GUSTO = { ojos: { abiertos: 0.92, feliz: 0.75 }, cejas: { alto: 0.5, ang: 0.15 }, boca: { sonrisa: 0.85, ancho: 1.05 } };
+const GUSTO = { ojos: { abiertos: 0.95, feliz: 0.25 }, cejas: { alto: 0.5, ang: 0.15 }, boca: { sonrisa: 0.85, ancho: 1.05 } };
 const COMPLICE = { ojos: { abiertos: 0.95, feliz: 0.3 }, cejas: { alto: 0.7, ang: 0.05, asim: 0.5 }, boca: { sonrisa: 0.6, ancho: 1.0 } };
 const REOJO = { ojos: { abiertos: 0.95, feliz: 0, tension: 0.1 }, cejas: { alto: 0.45, ang: 0.25, asim: 0.7 }, boca: { sonrisa: -0.12, ancho: 0.8 } };
 const PENA = { ojos: { abiertos: 0.95, feliz: 0 }, cejas: { alto: 0.4, ang: 0.6 }, boca: { sonrisa: -0.12, ancho: 0.88 } };
@@ -64,7 +64,7 @@ function poseMesa0(k, t, pa) {
   if (pa === "P3") {
     const pr = sentado(k, t, PLW(k), PENA, 0.85), tv = w ? T.w8 : T.s9, kv = w ? "w8" : "s9", h = 0.02 * Math.sin(t * 22) * (t < tv ? 1 : 0);
     mm(pr, PLW(k), V3(0, 1.5, 3.4), t, tv - 0.05, tv + 0.2); if (t > tv + LEN[kv]) mm(pr, V3(0, 1.5, 3.4), PLW(k), t, tv + LEN[kv], tv + LEN[kv] + 0.25); SPK(pr, [tv, kv, 0.7]);
-    mano(pr, i, V3(s * 0.27, 1.08, 1.13), 1, CODO_(i)); return mano(pr, 1 - i, V3(s * 0.48, 1.02 + h * 0.4, 1.545 + h * 0.7), 1, CODO_(1 - i));
+    return COME(pr, k, t < tv ? t : 0);
   }
   if (pa === "P3c") { // mastican, se frenan, se miran, a coro
     const pr = sentado(k, t, PLW(k), E_.neutra, 0.85), q = T.p3c + 0.34;
