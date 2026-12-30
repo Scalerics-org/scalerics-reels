@@ -1,0 +1,68 @@
+// =====================================================================================================
+// RENDER
+// =====================================================================================================
+const coronillaPx = (per) => { per.raiz.updateMatrixWorld(true); return enPantalla(per.cabeza.localToWorld(V3(0, 0.6, 0))); };
+// la burbuja: (x, y) el centro; la cola va hasta cerca de la coronilla del que habla
+function hablar(g, per, s, { x = null, dx = 0, y = null, orden = 1, aire = 70, min = 230, lado = 0 } = {}) {
+  const [hx, hy] = coronillaPx(per), { H } = g.userData; const cy = y ?? Math.max(hy - aire - H / 2, H / 2 + min);
+  ponerGlobo(g, x ?? hx + dx, cy, s, [hx + lado, Math.max(hy, cy + H / 2 + 30)], orden);
+}
+const camaraDe = (pl, t) => (pl[2].length === 1 ? pl[2][0].slice(1) : catmull(pl[2], t));
+const INSERTO = { Q1i: 1, Q3: 1, Q4i: 1 };
+function renderAt(tIn) {
+  const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
+  const pl = planoEn(t); planoActual = pl[0]; const pa = planoActual, B = barra(t, pa);
+  for (const p of TODOS) p.agarre = null;
+  nacho.poner(poseNacho(t, pa, B)); mauro.poner(poseMauro(t, pa, B));
+  for (const p of TODOS) { p.raiz.visible = p.raiz.position.x < 400; if (p.raiz.visible) p.raiz.updateMatrixWorld(true); }
+  let v = camaraDe(pl, t).slice();
+  for (const [a, k] of [[T.pum, 1], [T.cae, 0.5]]) if (t >= a && t < a + 0.2) { const d = 0.02 * k * Math.cos((t - a) * 62) * (1 - (t - a) / 0.2); v[1] += d; v[4] += d; }   // la cámara tiembla con el ¡PUM!
+  if (VER && VER.startsWith("cam:")) v = VER.slice(4).split(",").map(Number);
+  if (window.__cam) v = window.__cam;
+  ponerCam(v, VER || window.__cam ? 0 : pa === "Q4" ? t - T.q4 : t); camera.updateMatrixWorld(true);
+  ponerObjetos(t, pa, B); manosAbiertas(t, pa);
+  if (SUDOR.visible) for (const g of GOTAS_N) { const w = g.getWorldPosition(new THREE.Vector3()), c = nacho.cabeza.localToWorld(V3(0, 0.276, 0)); g.visible = w.clone().sub(c).normalize().dot(camera.position.clone().sub(c).normalize()) > 0.42; }
+  for (const p of TODOS) if (p.raiz.visible && p.ojoLejano) p.ojoLejano(camera.position);
+  dibujarInterfaz(t, pa); ponerMano(t, pa);
+  for (const k in INS) INS[k].g.visible = !LIMPIO && !!INSERTO[pa] && k === pa;
+  if (INSERTO[pa] && !LIMPIO) { const I = INS[pa], kk = halfK(); I.g.position.set(0, 0, -1); I.g.scale.setScalar(kk * PXK * lerp(0.97, 1.0, eo(sg(t, pl[1], pl[1] + 0.18))) * lerp(1.0, 1.015, sg(t, pl[1], pl[1] + 2.4))); }
+  for (const k in GL) GL[k].visible = false; TIL.forEach((g) => (g.visible = false));
+  if (!LIMPIO && !en(tIn, P1, P2)) {
+    const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
+    const dura = (k, a, b, per, o) => { if (t >= a - 0.04 && t < b) hablar(GL[k], per, ent(a - 0.04), o); };
+    // una línea en dos tiempos: primero la mitad `a`, y al llegar el corte de la voz, la otra
+    const etapas = (k, ti, hasta, per, o = {}, oa = o) => { if (t < ti - 0.04 || t >= hasta) return; const cs = CORTE[k], b = t >= ti + cs - 0.05; hablar(b ? GL[k] : GL[k + "a"], per, b ? 0.95 + 0.05 * bk(sg(t, ti + cs - 0.05, ti + cs + 0.12)) : ent(ti - 0.04), b ? o : oa); };
+    const NI = { x: 330, y: 372 }, MD = { x: 760, y: 372 }, X = 1e9;
+    if (pa === "P1" || pa === "P2") {
+      etapas("n1", T.n1, T.m2 - 0.06, nacho, { x: 400, y: 372 }, { x: 480, y: t < 1.4 ? 490 : 440 });
+      dura("m2", T.m2, T.n3 - 0.05, mauro, { x: 660, y: 372 }); dura("n3", T.n3, T.m4 - 0.05, nacho, NI); dura("m4", T.m4, T.n5 - 0.2, mauro, MD);
+      dura("n5", T.n5, T.p3, nacho, { x: 290, y: 330 }); dura("m6", T.m6, T.p3, mauro, { x: 790, y: 330 });
+      dura("m7", T.m7, T.n8 - 0.05, mauro, { x: 690, y: 330 }); dura("n8", T.n8, fin("n8") + 0.14, nacho, { x: 370, y: 330 }); dura("m9", T.m9, X, mauro, { x: 720, y: 340 }); }
+    if (pa === "P3f") dura("n10", T.n10, X, nacho, { x: 440, y: 400 });
+    if (pa === "P4") dura("n11", T.n11, X, nacho, { x: 430, y: 372 });
+    if (pa === "P4r") { if (t >= T.rot && t < T.rot + 2.3) ponerGlobo(GL.plata, 540, 330, ent(T.rot), null, 2); dura("m12", T.m12, X, mauro, { x: 540, y: 330 }); }
+    if (pa === "Q1") { etapas("n13", T.n13, T.m14 - 0.05, nacho, { x: 390, y: 372 }, { x: 390, y: 430 }); etapas("m14", T.m14, X, mauro, { x: 700, y: 360 }, { x: 760, y: 400 }); }
+    if (pa === "Q1i") ponerGlobo(GL.celu, 540, 285, ent(T.q1i + 0.08), null, 2);
+    if (pa === "Q3") ponerGlobo(GL.panel, 540, 285, ent(T.q3 + 0.08), null, 2);
+    if (pa === "Q4i") ponerGlobo(GL.histo, 540, 285, ent(T.q4i + 0.08), null, 2);
+    if (/^Q2/.test(pa)) { const n = pa === "Q2" ? 1 : pa === "Q2b" ? 2 : 3, ti = [T.q2, T.q2b, T.q2c]; for (let i = 0; i < n; i++) ponerGlobo(TIL[i], 550 + i * 178, 330, ent(ti[i] + 0.1), null, 1 + i); }
+    if (pa === "Q4") { etapas("n1", T.n1b, T.m7b - 0.05, nacho, { x: 400, y: 372 }, { x: 480, y: 400 }); dura("m7", T.m7b, T.n15 - 0.05, mauro, { x: 660, y: 372 }); dura("n15", T.n15, T.m16 - 0.05, nacho, { x: 440, y: 400 }); dura("m16", T.m16, T.baja + 0.12, mauro, { x: 780, y: 400 }); dura("n17", T.n17, X, nacho, { x: 480, y: 245 }); }
+    if (pa === "Q5") { dura("n18", T.n18, T.m19 - 0.05, nacho, { x: 420, y: 310 }); dura("m19", T.m19, T.n20 - 0.05, mauro, { x: 640, y: 330 }); dura("n20", T.n20, T.p5 + 0.1, nacho, { x: 400, y: 330 }); dura("m21", T.m21, X, mauro, { x: 600, y: 290 }); }
+  }
+  renderer.render(scene, camera);
+}
+// la mano abierta: los dedos para arriba y la palma a la cámara
+function manosAbiertas(t, pa) {
+  for (const per of TODOS) { if (!per.raiz.visible) continue;
+    for (const b of per.brazos) { const ab = b.dedo.visible && b.dedo.scale.y > 0.3; b.dedo.visible = ab; for (const o of b.cerrada) o.visible = !ab; if (!ab) continue;
+      b.dedo.scale.set(1, 1, 1); per.raiz.updateMatrixWorld(true);
+      const w = b.mano.getWorldPosition(new THREE.Vector3()), z = camera.position.clone().sub(w).setY(0).normalize(), der = V3(0, 1, 0).cross(z);
+      const inc = -b.s * 0.12 + 0.05 * Math.sin(t * 5), arr = V3(0, Math.cos(inc), 0).addScaledVector(der, Math.sin(inc)).normalize();
+      const y = arr.clone().negate(), x = y.clone().cross(z).normalize(); z.copy(x.clone().cross(y)).normalize();
+      const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); b.mano.quaternion.copy(b.mano.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q)); b.mano.updateMatrixWorld(true); } }
+}
+window.__tresRender = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__tresDbg = (t) => { renderAt(t); const d = { plano: planoActual, avisos: [] }; for (const [n, p] of Object.entries({ nacho, mauro })) if (p.raiz.visible) { const q = enPantalla(p.cabeza.localToWorld(V3(0, 0.276, 0))), r = enPantalla(p.cabeza.localToWorld(V3(0, 0.576, 0))); d[n] = [...q.map(Math.round), Math.round(q[1] - r[1])]; } return d; };
+renderAt(window.__hfThreeTime || 0);
+if (window.__tresListo) window.__tresListo();

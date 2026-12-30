@@ -1,0 +1,41 @@
+# gym-no-veo-cambios · fuentes
+
+En pantalla y en la voz **no hay estadísticas ni afirmaciones externas**: es un caso inventado. Consultado el 30-12-2026.
+
+## El dolor: el que no ve el avance se va
+- Health Club Management, "Take your leave" (página leída en parte): "Members stay when they get results. Simple."; también dice que el avance que se frena frustra, y que los motivos que da el que se va muchas veces no son los reales.
+  https://www.healthclubmanagement.co.uk/health-club-management-features/Retention-Take-your-leave/28807
+- Los porcentajes de abandono que circulan (blogs de proveedores) no se pudieron rastrear hasta el estudio original: **no usar ninguno** ni decir "la mayoría".
+- **Sin confirmar:** no se encontró una prueba independiente de que anotar el progreso haga que los socios se queden. No prometerlo.
+
+## Que se puede hacer
+- Hay productos que registran entrenamientos, muestran el historial de cargas y le dejan ver al entrenador lo que hizo cada uno (Hevy Coach, Virtuagym). **Solo por el resumen del buscador:** la página de Hevy devolvió error 403.
+  https://www.hevyapp.com/es/funciones/gimnasios/ · https://business.virtuagym.com/es/blog/aplicaciones-de-gimnasio/
+- Ninguno se nombra ni se muestra.
+
+## Que 20 → 40 kg en cuatro meses sea creíble
+- Una guía de peso muerto (página leída) sugiere a principiantes sumar de 2,5 a 5 kg por sesión mientras se mantenga la técnica. https://www.sensai.fit/es/blog/how-to-deadlift
+  A ese ritmo, 20 kg más entran holgados en 29 visitas. Es una cuenta nuestra: vale para que el caso sea creíble, **no es una recomendación ni una promesa**.
+- Barras rectas de peso fijo: aparecen de 20 y de 35 kg en tiendas (solo resumen del buscador). La de 40 y las intermedias no se confirmaron una por una. Los cilindros gigantes con el número son una exageración del dibujo.
+
+## La cuota: $ 1.900 por mes
+La de toda la serie; su orden de magnitud está en `gym-la-cuota/fuentes.md`. No se volvió a buscar.
+
+## Lo que hace el producto, y lo que no se promete
+El socio (o el profe) anota la carga al terminar; cada visita suma; el socio ve su avance; el dueño ve una lista de quién avanzó y quién lleva semanas con la misma carga.
+- Alguien tiene que anotar: es un toque, pero no es automático. No decir "se anota solo".
+- **No promete** resultados físicos ni de salud, ni que el socio se quede. Mide lo que hace, no cómo se ve. Nada de peso corporal, medidas ni fotos.
+- En pantalla, "misma carga", nunca "mismo peso": se puede leer como peso corporal.
+
+## Las cuentas del caso (inventadas)
+- 3 socios × $ 1.900 × 12 meses = **$ 68.400 por año**. Es cuota que dejó de entrar, no ganancia. Nacho es uno de los tres.
+- 29 visitas en cuatro meses (unas 17 semanas): entre una y dos por semana.
+- Cargas: mes 1, 20 kg · mes 2, 25 · mes 3, 30 · mes 4, 35 · hoy, 40. En el gráfico van cuatro columnas: 20, 25, 30 y 40 ("Hoy"); el 35 está solo en el montaje.
+- Panel: 4 para felicitar, 3 para hablarles. **No ponerlos al lado de los "3 socios" de la parte 1**: miden cosas distintas.
+- Lunes 19:00, sin fecha ni mes: se puede publicar en cualquier época.
+
+## Marcas
+Ninguna. Barras, celular y tablet genéricos.
+
+## Voces y sonido
+Nacho Achird · Mauro Sadaltager · cartel Rasalgethi (audio reusado de `taller-garantia`). Todos los efectos están en el repo (tabla en `plan.md`): copiar acá sus créditos desde los `fuentes.md` de `gym-baja` (ahí están `k-chapa-pesada` y `k-creak`), `gym-pausa` y `gym-clase-suspendida`.
