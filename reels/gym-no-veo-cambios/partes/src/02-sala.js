@@ -59,9 +59,12 @@ const SALTAN = [new THREE.Group(), new THREE.Group()]; SALTAN.forEach((g) => sce
   SET.add(caja(XR - XL, 0.07, 0.04, M.navy2, 0, 0.035, ZF + 0.02, 0.006));   // la línea del piso, nada más
   const cr = mat(0xf3f1e8, 0.75), cr2 = mat(0xd9d7c9, 0.75);
   { const rx = -0.05, rz = ZF + 0.42, L = 2.7;
-    for (const s of [-1, 0, 1]) SET.add(caja(0.07, 0.92, 0.44, cr, rx + s * (L / 2 + 0.03), 0.46, rz, 0.014));
+    for (const s of [-1, 1]) SET.add(caja(0.07, 0.92, 0.44, cr, rx + s * (L / 2 + 0.03), 0.46, rz, 0.014));
     for (const [y, z] of [[0.32, rz + 0.06], [0.73, rz - 0.04]]) { const e = caja(L, 0.04, 0.3, cr2, rx, y, z, 0.01); e.rotation.x = 0.22; SET.add(e); SET.add(caja(L, 0.06, 0.02, cr, rx, y - 0.02, z + 0.15, 0.006)); }
     let k = 0; for (const [y, z] of [[0.43, rz + 0.06], [0.84, rz - 0.04]]) for (let i = 0; i < 8; i++) { const r = 0.055 + 0.004 * (i % 4), d = crearMancuerna(r, k % 4 < 2 ? M.hierro : M.navy3); d.position.set(rx - L / 2 + 0.2 + i * ((L - 0.4) / 7) + (i < 4 ? -0.03 : 0.03), y + r * 0.15, z); d.rotation.x = 0.22; SALTAN[i % 2].add(d); k++; } }
+  // el cartel del estudio y el reloj, en la pared (tono sobre tono: atrás de las burbujas no compiten)
+  { const t = lienzo(1400, 330, (x, w, h) => { x.fillStyle = "#cfeebc"; x.fillRect(0, 0, w, h); x.fillStyle = "#a9d68d"; x.beginPath(); x.roundRect(8, 8, w - 16, h - 16, 50); x.fill(); x.fillStyle = "#cfeebc"; x.font = F(900, 150); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("ESTUDIO MAURO", w / 2, h / 2 + 8, w - 110); });
+    const c = plano(2.5, 0.59, t, -0.1, 2.02, ZF + 0.012, true); c.receiveShadow = false; SET.add(c); }
   for (let i = 0; i < 4; i++) SET.add(mesh(new THREE.CylinderGeometry(0.22 - i * 0.012, 0.22 - i * 0.012, 0.055, 26), i % 2 ? M.navy3 : cr2, 1.95, 0.03 + i * 0.057, ZF + 0.45));
   for (let i = 0; i < 2; i++) { const g = crearKettle(i ? M.navy3 : cr2, 1.3 + i * 0.12); g.position.set(-1.8 - i * 0.36, 0, ZF + 0.45); SET.add(g); }
 }

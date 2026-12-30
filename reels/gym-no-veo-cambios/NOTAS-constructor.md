@@ -1,5 +1,7 @@
 # gym-no-veo-cambios · notas del constructor (30-12) · wip en reel/gym-no-veo-cambios
 
+> **Mandan los tiempos y decisiones de "Corrección r1" (al final).**
+
 Todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/, index.html, assets/audio/mezcla.wav). El 3D se edita en `partes/src/0*.js` y se arma con `./mk.sh` (nunca tocar assets/tres.js):
 02 la sala y las mancuernas que saltan (`SALTAN`) · 04 LA BARRA (`KG`, `crearBarra`, `YA` = eje en los apoyos, `YH` = colgando), la mano que agarra (`crearGarra`), el marco (`MAR`), personajes · 05 pantallas, insertos y la mano que toca ·
 06 `barra(t, pa)` (cuál, dónde y quién la tiene), `agarrar` (las manos van a la barra) y las poses · 07 burbujas (`GL`), cámaras (`CAM_E` el espejo, `CAM_40` la pausa, `CAM_D` Q5) · 08 render (dónde va cada burbuja; la cámara va con suavizado entre claves, sin catmull).
@@ -71,3 +73,21 @@ Parte 1 0-22,19 · cartel 22,19-24,21 · parte 2 24,21-49,35 · cierre 2,65. **P
 - En el cierre, el celular de Nacho asoma apenas por arriba del cilindro.
 - Al soltar la barra (20,27-20,40) las manos de Mauro pasan por debajo del eje.
 - Portada: la punta del sello toca el pelo de Nacho.
+
+# Corrección r1 (30-12; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba
+**51,0 s** · parte 1 0-22,90 · cartel 22,90-24,92 · parte 2 24,92-48,33 · cierre 2,64 · parte 2 + cierre 26,05 s = **51 %**. Sin tomas nuevas: STT sigue en 87 s.
+P1 0 · P1b 2,89 · P2 5,74 (m6 7,68) · P3 9,24 · P3m 11,93 (m9 12,45) · P3f 13,32 · P4 15,03 (pum 15,49 · n11 15,79) · P4r 17,31 · P4t 19,27 (cae 20,48) · P4u 21,04 (m12 21,14) · Q1 24,92 · Q1b 25,83 · Q1i 27,96 (toca 28,81) ·
+Q2 29,81 / 30,39 / 30,95 · Q3 31,55 (filas 31,75 y 32,27) · Q4 33,81 · Q4b 34,91 · Q4c 37,73 · Q4d 37,97 · Q4e 38,35 (n17 38,41) · Q4i 39,73 (29 veces 40,88) · Q5 42,11 (m21 46,17) · C 48,33.
+- **Voz n1:** la misma toma con las dos frases invertidas ("No veo cambios. Mauro, vengo hace cuatro meses."), pegadas en silencio. En Q4, solo la primera (`n1c`). **A oír:** el orden nuevo.
+- **Planos:** el general (`CAM_E`, más bajo y más cerca) queda en P1, P3f, Q1, Q2 y Q4. El resto tiene cámara propia: `CAM_P1`, `CAM_J` (P2, Q4b), `CAM_P3`, `CAM_MA` (primer plano), `CAM_P4` y `CAM_P4T` (a ras del piso), `CAM_P4R`, `CAM_M12`, `CAM_40`, `CAM_D`. En la pausa de Q4, inserto del "40" (0,4 s).
+- **Barra:** la de 40 va en el aire (la parte de abajo del cilindro a 30 cm del piso) y sin apoyos en todo el reel; los apoyos quedan solo con la de 20. Nacho abre las manos y cae al piso (`suelta()`). Mauro la despega ~4 cm. En Q5 no está.
+- **Cuadro 0:** boca abierta y burbuja "No veo cambios." puestas. **Chip** "Hace cuatro meses." todo P3f y todo Q1.
+- **"por lado"** en celular, tablet, gráfico, descripción y fuentes. **Gráfico** de cinco columnas (20, 25, 30, 35, 40).
+- **Celular** alto, con muesca, hora y esquinas redondas; en Q4i, en la mano de Nacho. Fila de Sole en dos renglones, 66 px, 1,5 s.
+- **Rótulo:** "3 se fueron: «no veo cambios»" / "$ 68.400" / "menos por año", 2 s, solo en P4r. **Línea final:** "Cada entrenamiento anotado. Y sabés a quién hablarle."
+- **Fondo:** cartel ESTUDIO MAURO en la pared, tono sobre tono. **Cierre:** Nacho más a la izquierda y atrás.
+- **Sonido:** cuerpo grave en los dos ¡PUM!, pasos -4 dB, mancuernas también en la segunda caída, tics con las columnas, música +2 dB bajo la voz, 0,42 s quietos después del segundo "¿No las anotás vos?", 0,28 s de sala vacía antes del stinger.
+- **Medidas:** -14,0 LUFS, pico -3,2 dBTP; voz-resto mínimo 10,7 LU; sin voz, máximo -30,8 LUFS (el ¡PUM! de 20,5; 0,2 sobre el techo). `check`: 0 errores.
+- **Portada:** barra en el aire, sello separado del pelo, "40" enteros.
+- **Pasadas:** 1) snapshots cada 0,5 s y dos por corte; 2) mp4 de 15 fps, 8 cuadros en los cortes de 12,3 a 26,2 y de 34,7 a 38,7, y render nuevo; ese último mirado cada 0,5 s, los cortes de 0,7 a 6,0 y de 43,7 a 49,0, y la pausa de Q4.
+- **Dudoso:** el corte entre P1b y P2 es suave (tamaño parecido, cambia el ángulo) · las palmas abiertas al soltar la barra (15,27-15,47 y 20,67-20,8) · en P1b y P4 asoma medio "0" en el borde izquierdo · en el inserto del "40" las caras quedan cortadas por arriba.

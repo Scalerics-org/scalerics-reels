@@ -15,8 +15,8 @@ En pantalla y en la voz **no hay estadísticas ni afirmaciones externas**: es un
 
 ## Que 20 → 40 kg en cuatro meses sea creíble
 - Una guía de peso muerto (página leída) sugiere a principiantes sumar de 2,5 a 5 kg por sesión mientras se mantenga la técnica. https://www.sensai.fit/es/blog/how-to-deadlift
-  A ese ritmo, 20 kg más entran holgados en 29 visitas. Es una cuenta nuestra: vale para que el caso sea creíble, **no es una recomendación ni una promesa**.
-- Barras rectas de peso fijo: aparecen de 20 y de 35 kg en tiendas (solo resumen del buscador). La de 40 y las intermedias no se confirmaron una por una. Los cilindros gigantes con el número son una exageración del dibujo.
+  En el caso son **20 → 40 kg por lado** (en pantalla dice "por lado"): 40 kg más en discos. A ese ritmo entran en 8 a 16 sesiones; hubo 29 visitas. Es una cuenta nuestra: vale para que el caso sea creíble, **no es una recomendación ni una promesa**.
+- El número va en cada punta: es la carga **por lado** (la barra no se cuenta). Los cilindros gigantes son una exageración del dibujo.
 
 ## La cuota: $ 1.900 por mes
 La de toda la serie; su orden de magnitud está en `gym-la-cuota/fuentes.md`. No se volvió a buscar.
@@ -28,9 +28,9 @@ El socio (o el profe) anota la carga al terminar; cada visita suma; el socio ve 
 - En pantalla, "misma carga", nunca "mismo peso": se puede leer como peso corporal.
 
 ## Las cuentas del caso (inventadas)
-- 3 socios × $ 1.900 × 12 meses = **$ 68.400 por año**. Es cuota que dejó de entrar, no ganancia. Nacho es uno de los tres.
+- 3 socios que se fueron × $ 1.900 × 12 meses = **$ 68.400 menos por año**. Es cuota que dejó de entrar, no ganancia. Nacho es uno de los tres.
 - 29 visitas en cuatro meses (unas 17 semanas): entre una y dos por semana.
-- Cargas: mes 1, 20 kg · mes 2, 25 · mes 3, 30 · mes 4, 35 · hoy, 40. En el gráfico van cuatro columnas: 20, 25, 30 y 40 ("Hoy"); el 35 está solo en el montaje.
+- Cargas por lado: mes 1, 20 kg · mes 2, 25 · mes 3, 30 · mes 4, 35 · hoy, 40. Las mismas cinco en el montaje y en el gráfico.
 - Panel: 4 para felicitar, 3 para hablarles. **No ponerlos al lado de los "3 socios" de la parte 1**: miden cosas distintas.
 - Lunes 19:00, sin fecha ni mes: se puede publicar en cualquier época.
 

@@ -189,9 +189,12 @@ const SALTAN = [new THREE.Group(), new THREE.Group()]; SALTAN.forEach((g) => sce
   SET.add(caja(XR - XL, 0.07, 0.04, M.navy2, 0, 0.035, ZF + 0.02, 0.006));   // la línea del piso, nada más
   const cr = mat(0xf3f1e8, 0.75), cr2 = mat(0xd9d7c9, 0.75);
   { const rx = -0.05, rz = ZF + 0.42, L = 2.7;
-    for (const s of [-1, 0, 1]) SET.add(caja(0.07, 0.92, 0.44, cr, rx + s * (L / 2 + 0.03), 0.46, rz, 0.014));
+    for (const s of [-1, 1]) SET.add(caja(0.07, 0.92, 0.44, cr, rx + s * (L / 2 + 0.03), 0.46, rz, 0.014));
     for (const [y, z] of [[0.32, rz + 0.06], [0.73, rz - 0.04]]) { const e = caja(L, 0.04, 0.3, cr2, rx, y, z, 0.01); e.rotation.x = 0.22; SET.add(e); SET.add(caja(L, 0.06, 0.02, cr, rx, y - 0.02, z + 0.15, 0.006)); }
     let k = 0; for (const [y, z] of [[0.43, rz + 0.06], [0.84, rz - 0.04]]) for (let i = 0; i < 8; i++) { const r = 0.055 + 0.004 * (i % 4), d = crearMancuerna(r, k % 4 < 2 ? M.hierro : M.navy3); d.position.set(rx - L / 2 + 0.2 + i * ((L - 0.4) / 7) + (i < 4 ? -0.03 : 0.03), y + r * 0.15, z); d.rotation.x = 0.22; SALTAN[i % 2].add(d); k++; } }
+  // el cartel del estudio y el reloj, en la pared (tono sobre tono: atrás de las burbujas no compiten)
+  { const t = lienzo(1400, 330, (x, w, h) => { x.fillStyle = "#cfeebc"; x.fillRect(0, 0, w, h); x.fillStyle = "#a9d68d"; x.beginPath(); x.roundRect(8, 8, w - 16, h - 16, 50); x.fill(); x.fillStyle = "#cfeebc"; x.font = F(900, 150); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("ESTUDIO MAURO", w / 2, h / 2 + 8, w - 110); });
+    const c = plano(2.5, 0.59, t, -0.1, 2.02, ZF + 0.012, true); c.receiveShadow = false; SET.add(c); }
   for (let i = 0; i < 4; i++) SET.add(mesh(new THREE.CylinderGeometry(0.22 - i * 0.012, 0.22 - i * 0.012, 0.055, 26), i % 2 ? M.navy3 : cr2, 1.95, 0.03 + i * 0.057, ZF + 0.45));
   for (let i = 0; i < 2; i++) { const g = crearKettle(i ? M.navy3 : cr2, 1.3 + i * 0.12); g.position.set(-1.8 - i * 0.36, 0, ZF + 0.45); SET.add(g); }
 }
@@ -294,12 +297,15 @@ const _v = new THREE.Vector3();
 function enPantalla(v) { _v.copy(v).project(camera); return [(_v.x + 1) * 540, (1 - _v.y) * 960]; }
 const bocaPx = (per) => { per.raiz.updateMatrixWorld(true); return enPantalla(per.cabeza.localToWorld(V3(0, 0.181, 0.3))); };
 const objPx = (o, local = V3(0, 0, 0)) => { o.updateMatrixWorld(true); return enPantalla(o.localToWorld(local.clone())); };
+// un rectángulo plano de esquinas redondeadas de verdad (rbox limita el radio al grosor)
+const placa = (w, h, r) => { const s = new THREE.Shape(), a = w / 2, b = h / 2; s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.absarc(a - r, -b + r, r, -Math.PI / 2, 0); s.lineTo(a, b - r); s.absarc(a - r, b - r, r, 0, Math.PI / 2); s.lineTo(-a + r, b); s.absarc(-a + r, b - r, r, Math.PI / 2, Math.PI); s.lineTo(-a, -b + r); s.absarc(-a + r, -b + r, r, Math.PI, Math.PI * 1.5); return new THREE.ShapeGeometry(s, 16); };
 function crearCelInserto(IW, IH, cx, cy, marcoR = 30, opc = {}) {
   const tex = lienzo(IW, IH, () => {});
   const g = new THREE.Group();
-  const sombra = new THREE.Mesh(rbox((IW + 2 * marcoR) / PXK, (IH + 2 * marcoR) / PXK, 0.01, 80 / PXK, 3), new THREE.MeshBasicMaterial({ color: 0x050a14 })); sombra.position.set((cx - 540 + 18) / PXK, (960 - cy - 22) / PXK, -0.04); g.add(sombra);
-  const marco = new THREE.Mesh(rbox((IW + 2 * marcoR) / PXK, (IH + 2 * marcoR) / PXK, 0.01, 80 / PXK, 3), new THREE.MeshBasicMaterial({ color: opc.funda ?? 0x0b1220 })); marco.position.set((cx - 540) / PXK, (960 - cy) / PXK, -0.03); g.add(marco);
-  const pan = new THREE.Mesh(new THREE.PlaneGeometry(IW / PXK, IH / PXK), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); pan.position.set((cx - 540) / PXK, (960 - cy) / PXK, -0.02); g.add(pan);
+  const sombra = new THREE.Mesh(placa((IW + 2 * marcoR) / PXK, (IH + 2 * marcoR) / PXK, (IW > 900 ? 74 : 116) / PXK), new THREE.MeshBasicMaterial({ color: 0x050a14 })); sombra.position.set((cx - 540 + 18) / PXK, (960 - cy - 22) / PXK, -0.04); g.add(sombra);
+  const marco = new THREE.Mesh(placa((IW + 2 * marcoR) / PXK, (IH + 2 * marcoR) / PXK, (IW > 900 ? 74 : 116) / PXK), new THREE.MeshBasicMaterial({ color: opc.funda ?? 0x0b1220 })); marco.position.set((cx - 540) / PXK, (960 - cy) / PXK, -0.03); g.add(marco);
+  const pg = placa(IW / PXK, IH / PXK, (IW > 900 ? 52 : 92) / PXK); { const q = pg.attributes.position, u = pg.attributes.uv; for (let i = 0; i < q.count; i++) u.setXY(i, q.getX(i) / (IW / PXK) + 0.5, q.getY(i) / (IH / PXK) + 0.5); }
+  const pan = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); pan.position.set((cx - 540) / PXK, (960 - cy) / PXK, -0.02); g.add(pan);
   if (opc.camara) { const cam = new THREE.Mesh(new THREE.CircleGeometry(Math.max(8, marcoR * 0.35) / PXK, 20), new THREE.MeshBasicMaterial({ color: 0x050a14 })); cam.position.set((cx - 540) / PXK, (960 - cy + IH / 2 + marcoR * 0.5) / PXK, -0.019); g.add(cam); }
   return { g, tex, IW, IH };
 }
@@ -360,7 +366,7 @@ const hash = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
 // LA BARRA: el objeto protagonista. Un eje de metal y dos cilindros acostados; el número va en la CARA CURVA que mira a la cámara
 // (un parche de la misma curva, centrado al frente). Origen en el centro del eje.
 // =====================================================================================================
-const YA = 0.4, YH = 0.475, X0 = 0.32;            // el eje en los apoyos, el eje con los brazos colgando, dónde empiezan los cilindros
+const YA = 0.4, YH = 0.6, YP = 0.31, X0 = 0.32;   // el eje: en los apoyos (la de 20) · en el aire, "como una bolsa del súper" · la de 40 en el piso. X0: dónde empiezan los cilindros
 const KG = {
   40: { r: 0.3, w: 0.47, c: 0x16243d, t: "#f7f5ec", aro: C.g },
   35: { r: 0.265, w: 0.43, c: 0x2c4268, t: "#f7f5ec", aro: C.cr },
@@ -408,9 +414,8 @@ function crearGarra(piel, s) {
 // =====================================================================================================
 // EL MARCO DEL ESPEJO: cuatro listones fijos en el mundo, entre la cámara y ellos; y el brillo que cruza
 // =====================================================================================================
-const MAR = { a: 0.2915, b: 0.5315 };
+const MAR = { a: 0.2915, b: 0.5315 }, MD = 1.35;
 const MARCO = new THREE.Group(), BRILLO = new THREE.Group(); scene.add(MARCO, BRILLO);
-const MZ = 3.1;
 { const cr = new THREE.MeshBasicMaterial({ color: 0xf3f1e8, toneMapped: false }), so = new THREE.MeshBasicMaterial({ color: 0xc9c6b6, toneMapped: false }), ve = new THREE.MeshBasicMaterial({ color: 0x4fcf0e, toneMapped: false });
   const L = (w, h, m, x, y, z) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(x, y, z); MARCO.add(o); };
   const a = MAR.a, b = MAR.b, g = 0.2;   // medio ancho y medio alto del vidrio en z = MZ
@@ -466,7 +471,8 @@ const MANO_T = crearManoToque(ELENCO.nachoGym.piel); { const p = mat(ELENCO.nach
 // =====================================================================================================
 // LAS PANTALLAS (canvas; 1 px del canvas = 1 px del cuadro en los insertos): el celular de Nacho y la tablet de Mauro
 // =====================================================================================================
-const CW = 900, CH = 1130, CCY = 1035, TW = 980, TH = 1150;
+const CW = 830, CH = 1440, CCY = 1078, TW = 980, TH = 1400;
+const FUNDA = "#0b1220";
 const txt = (x, s, X, Y, peso, px, color, al = "left") => { x.fillStyle = color; x.font = F(peso, px); x.textAlign = al; x.textBaseline = "middle"; x.fillText(s, X, Y); };
 const caja2d = (x, X, Y, W, H, R, fondo, borde = null, lw = 7) => { x.fillStyle = fondo; x.beginPath(); x.roundRect(X, Y, W, H, R); x.fill(); if (borde) { x.strokeStyle = borde; x.lineWidth = lw; x.stroke(); } };
 function pulsoV(x, cx, cy, u, k = 1) {   // el toque: un anillo verde que se abre y se va
@@ -475,58 +481,72 @@ function pulsoV(x, cx, cy, u, k = 1) {   // el toque: un anillo verde que se abr
   x.globalAlpha = 1 - u * u; x.strokeStyle = "#0b1220"; x.lineWidth = 15 * k; x.beginPath(); x.arc(cx, cy, k * (30 + 34 * u), 0, 7); x.stroke();
   x.strokeStyle = "#5ce611"; x.lineWidth = 8 * k; x.stroke(); x.restore();
 }
-function cabeza2(x, W, a, b) { x.fillStyle = "#16243d"; x.fillRect(0, 0, W, 150); x.fillStyle = "#5ce611"; x.fillRect(0, 150, W, 10); txt(x, a, 50, 80, 900, 84, "#efeee5"); if (b) txt(x, b, W - 50, 82, 800, 64, "#b9c3d3", "right"); }
+const YS = 78;   // la barra de estado del celular
+function celular(x, W, H, hora) { x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); x.fillStyle = "#16243d"; x.fillRect(0, 0, W, YS + 142); txt(x, hora, 62, 52, 800, 46, "#efeee5"); x.fillStyle = "#efeee5"; x.beginPath(); x.roundRect(W - 128, 34, 66, 34, 9); x.fill(); x.fillRect(W - 60, 44, 7, 14); x.fillStyle = FUNDA; x.beginPath(); x.roundRect(W / 2 - 120, 18, 240, 56, 28); x.fill(); }
+// las esquinas redondeadas de la pantalla y la rayita de abajo
+function esquinas(x, W, H, R, rayita = true) { if (rayita) { x.fillStyle = "#0b1220"; x.beginPath(); x.roundRect(W / 2 - 140, H - 30, 280, 12, 6); x.fill(); } x.fillStyle = FUNDA; x.beginPath(); x.rect(-2, -2, W + 4, H + 4); x.roundRect(0, 0, W, H, R); x.fill("evenodd"); }
+function cabeza2(x, W, a, b, Y = 0) { x.fillStyle = "#16243d"; x.fillRect(0, Y, W, 140); x.fillStyle = "#5ce611"; x.fillRect(0, Y + 140, W, 10); txt(x, a, 52, Y + 72, 900, 84, "#efeee5"); if (b) txt(x, b, W - 52, Y + 74, 800, 62, "#b9c3d3", "right"); }
 // Q1i · anotar la carga
 function dibujarAnotar(x, W, H, { ap = -1, anot = 0 } = {}) {
-  x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); cabeza2(x, W, "Nacho", "Hoy");
-  caja2d(x, 36, 200, W - 72, 590, 46, anot ? "#5ce611" : "#ffffff", anot ? "#0b1220" : "#16243d", anot ? 10 : 8);
-  txt(x, "Peso muerto", W / 2, 306, 800, 92, anot ? "#0b1220" : "#2c3a54", "center"); txt(x, "20 kg", W / 2, 560, 900, 244, "#0b1220", "center");
-  caja2d(x, 36, 836, W - 72, 236, 54, anot ? "#16243d" : "#5ce611", "#0b1220", 10);
-  if (anot) { txt(x, "Anotado", W / 2 - 62, 958, 900, 124, "#5ce611", "center"); tilde(x, W / 2 + 288, 954, 92, "#5ce611", 28); } else txt(x, "Anotar", W / 2, 958, 900, 132, "#0b1220", "center");
-  pulsoV(x, 748, 985, ap, 1.7);
+  celular(x, W, H, "19:40"); cabeza2(x, W, "Nacho", "Hoy", YS);
+  caja2d(x, 34, 268, W - 68, 640, 50, anot ? "#5ce611" : "#ffffff", anot ? "#0b1220" : "#16243d", anot ? 10 : 8);
+  txt(x, "Peso muerto", W / 2, 372, 800, 88, anot ? "#0b1220" : "#2c3a54", "center"); txt(x, "20 kg", W / 2, 590, 900, 238, "#0b1220", "center"); txt(x, "por lado", W / 2, 796, 900, 112, "#0b1220", "center");
+  caja2d(x, 34, 952, W - 68, 226, 56, anot ? "#16243d" : "#5ce611", "#0b1220", 10);
+  if (anot) { txt(x, "Anotado", W / 2 - 60, 1068, 900, 118, "#5ce611", "center"); tilde(x, W / 2 + 268, 1064, 86, "#5ce611", 26); } else txt(x, "Anotar", W / 2, 1068, 900, 128, "#0b1220", "center");
+  txt(x, anot ? "1 entrenamiento anotado" : "Todavía sin anotar", W / 2, 1284, 800, 58, anot ? "#2f7d08" : "#5d6880", "center");
+  pulsoV(x, 690, 1096, ap, 1.7); esquinas(x, W, H, 92);
 }
 // Q3 · la tablet de Mauro: a (0..1) la fila de Nacho, b la de Sole
 function dibujarSemana(x, W, H, { a = 1, b = 1 } = {}) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); cabeza2(x, W, "Esta semana", "");
   const bloque = (Y, n, t1, t2, fondo, tinta, nT, f1, f2, u, fT) => {
-    caja2d(x, 34, Y, W - 68, 450, 46, fondo, "#0b1220", 9); txt(x, n, 80, Y + 130, 900, 230, nT); txt(x, t1, 290, Y + 92, 900, 92, tinta); txt(x, t2, 290, Y + 184, 900, 92, tinta);
-    if (u > 0) { x.save(); x.globalAlpha = u; const dx = (1 - u) * 60; caja2d(x, 66 + dx, Y + 252, W - 132, 170, 32, "#ffffff", "#0b1220", 6); txt(x, f1, 100 + dx, Y + 302, 900, 66, "#0b1220"); x.fillStyle = fT; x.textAlign = "left"; if (Array.isArray(f2)) { x.font = F(900, 76); x.fillText(f2[0], 100 + dx, Y + 374); const X = 100 + dx + x.measureText(f2[0]).width + 24; x.strokeStyle = fT; x.lineWidth = 13; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(X, Y + 372); x.lineTo(X + 74, Y + 372); x.moveTo(X + 48, Y + 348); x.lineTo(X + 74, Y + 372); x.lineTo(X + 48, Y + 396); x.stroke(); x.fillText(f2[1], X + 100, Y + 374); } else { ajustar(x, f2, 800, 60, W - 196); x.fillText(f2, 100 + dx, Y + 374); } x.restore(); } };
-  bloque(192, "4", "Para", "felicitar", "#5ce611", "#0b1220", "#0b1220", "Nacho · peso muerto", ["20", "40 kg"], a, "#2f7d08");
-  bloque(672, "3", "Para", "hablarles", "#f1d9d3", "#0b1220", "#a9483f", "Sole", "5 semanas con la misma carga", b, "#a9483f");
+    caja2d(x, 34, Y, W - 68, 570, 50, fondo, "#0b1220", 9); txt(x, n, 84, Y + 142, 900, 250, nT); txt(x, t1, 310, Y + 96, 900, 98, tinta); txt(x, t2, 310, Y + 196, 900, 98, tinta);
+    if (u > 0) { x.save(); x.globalAlpha = u; const dx = (1 - u) * 60; caja2d(x, 66 + dx, Y + 276, W - 132, 262, 36, "#ffffff", "#0b1220", 6); txt(x, f1, 104 + dx, Y + 342, 900, 72, "#0b1220");
+      if (Array.isArray(f2)) { const y = Y + 448; x.fillStyle = fT; x.font = F(900, 78); x.fillText(f2[0], 104 + dx, y); const X = 104 + dx + x.measureText(f2[0]).width + 22; x.strokeStyle = fT; x.lineWidth = 14; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(X, y); x.lineTo(X + 70, y); x.moveTo(X + 44, y - 25); x.lineTo(X + 70, y); x.lineTo(X + 44, y + 25); x.stroke(); x.fillText(f2[1], X + 94, y); const X2 = X + 94 + x.measureText(f2[1]).width + 26; x.font = F(800, 60); x.fillText("por lado", X2, y + 4); }
+      else f2.split("|").forEach((l, i) => txt(x, l, 104 + dx, Y + 424 + i * 74, 800, 66, fT)); x.restore(); } };
+  bloque(186, "4", "Para", "felicitar", "#5ce611", "#0b1220", "#0b1220", "Nacho · peso muerto", ["20", "40 kg"], a, "#2f7d08");
+  bloque(788, "3", "Para", "hablarles", "#f1d9d3", "#0b1220", "#a9483f", "Sole", "5 semanas|con la misma carga", b, "#a9483f"); esquinas(x, W, H, 52, false);
 }
-// Q4i · el historial: cuatro columnas que suben (k: 0..4) y, después, las visitas (v)
-function dibujarHistorial(x, W, H, { k = 4, v = 1 } = {}) {
-  x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); cabeza2(x, W, "Nacho", ""); txt(x, "Peso muerto", W - 50, 82, 800, 64, "#b9c3d3", "right");
-  const Y0 = 800, cols = [["Mes 1", 20], ["Mes 2", 25], ["Mes 3", 30], ["Hoy", 40]], w = 178, sep = 34, X0 = (W - 4 * w - 3 * sep) / 2;
-  x.fillStyle = "#b4b2a3"; x.fillRect(36, Y0, W - 72, 8);
-  cols.forEach(([m, kg], i) => { const u = eo(cl(k - i)), h = (kg / 40) * 410 * u, X = X0 + i * (w + sep), hoy = i === 3;
+// Q4i · el historial: cinco columnas que suben (k: 0..5) y, después, las visitas (v)
+function dibujarHistorial(x, W, H, { k = 5, v = 1 } = {}) {
+  celular(x, W, H, "19:00"); cabeza2(x, W, "Nacho", "Peso muerto", YS);
+  const Y0 = 990, cols = [["Mes 1", 20], ["Mes 2", 25], ["Mes 3", 30], ["Mes 4", 35], ["Hoy", 40]], w = 136, sep = 20, X0 = (W - 5 * w - 4 * sep) / 2;
+  x.fillStyle = "#b4b2a3"; x.fillRect(26, Y0, W - 52, 8);
+  cols.forEach(([m, kg], i) => { const u = eo(cl(k - i)), h = (kg / 40) * 430 * u, X = X0 + i * (w + sep), hoy = i === 4;
     if (h > 4) { x.fillStyle = hoy ? "#5ce611" : "#2c4268"; x.strokeStyle = "#0b1220"; x.lineWidth = 7; x.beginPath(); x.roundRect(X, Y0 - h, w, h, [22, 22, 0, 0]); x.fill(); x.stroke(); }
-    txt(x, m, X + w / 2, Y0 + 52, 800, 58, "#0b1220", "center");
-    if (u > 0.3 && !hoy) txt(x, String(kg), X + w / 2, Y0 - h + 58, 900, 84, "#efeee5", "center"); });
-  if (k > 3.3) txt(x, "40 kg", W - 40, 276, 900, 154, "#0b1220", "right");
-  if (v > 0) { x.save(); x.globalAlpha = v; caja2d(x, 36, 884, W - 72, 206, 46, "#16243d", "#0b1220", 6); txt(x, "Viniste", 66, 990, 800, 72, "#efeee5"); txt(x, "29", 448, 988, 900, 160, "#5ce611", "center"); txt(x, "veces", 556, 990, 800, 68, "#efeee5"); tilde(x, 812, 984, 54, "#5ce611", 18); x.restore(); }
+    txt(x, m, X + w / 2, Y0 + 50, 800, 47, "#0b1220", "center");
+    if (u > 0.3) txt(x, String(kg), X + w / 2, Y0 - h + 58, 900, 80, hoy ? "#0b1220" : "#efeee5", "center"); });
+  if (k > 4.3) { txt(x, "40 kg", W - 44, 330, 900, 158, "#0b1220", "right"); txt(x, "por lado", W - 44, 456, 900, 82, "#0b1220", "right"); }
+  if (v > 0) { x.save(); x.globalAlpha = v; caja2d(x, 34, 1108, W - 68, 232, 50, "#16243d", "#0b1220", 6); txt(x, "Viniste", 62, 1226, 800, 68, "#efeee5"); txt(x, "29", 412, 1224, 900, 164, "#5ce611", "center"); txt(x, "veces", 520, 1226, 800, 62, "#efeee5"); tilde(x, 750, 1220, 44, "#5ce611", 16); x.restore(); }
+  esquinas(x, W, H, 92);
 }
 // =====================================================================================================
 // LOS INSERTOS (pegados a la cámara): el celular y la tablet a pantalla llena
 // =====================================================================================================
 function fondoInserto(g) {
   const P = (w, h, c, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w / PXK, h / PXK), new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); m.position.set(x / PXK, y / PXK, z); g.add(m); return m; };
-  P(1400, 2400, PARED, 0, 0, -0.06); P(1400, 700, 0x1f3254, 0, -900, -0.0595); P(1400, 14, 0x0b1220, 0, -550, -0.059);
+  P(1400, 2400, PARED, 0, 0, -0.06); P(1400, 700, 0x1f3254, 0, -1010, -0.0595); P(1400, 14, 0x0b1220, 0, -660, -0.059);
 }
 const inserto = (W, H, cy, marco, opc) => { const I = { g: new THREE.Group() }; fondoInserto(I.g); I.cel = crearCelInserto(W, H, 540, cy, marco, opc); I.g.add(I.cel.g); pegarACamara(I.g, camera, 10); I.g.visible = false; return I; };
-const INS = { Q1i: inserto(CW, CH, CCY, 34, { funda: 0x3d5478 }), Q3: inserto(TW, TH, CCY - 5, 26, { funda: MARCA.navy }), Q4i: inserto(CW, CH, CCY, 34, { funda: 0x3d5478 }) };
+const INS = { Q1i: inserto(CW, CH, CCY, 24, {}), Q3: inserto(TW, TH, CCY - 14, 22, {}), Q4i: inserto(CW, CH, CCY, 24, {}) };
 // la mano que toca: con profundidad propia, por encima del inserto
 MANO_T.traverse((o) => { if (o.isMesh) { o.material.transparent = true; o.renderOrder = 60; o.castShadow = false; o.receiveShadow = false; } }); camera.add(MANO_T); MANO_T.visible = false;
+// la mano de Nacho que sostiene el celular en el gráfico (Q4i): el pulgar por delante del borde derecho, tres dedos asoman por el izquierdo
+const MANO_S = new THREE.Group(); camera.add(MANO_S); MANO_S.visible = false;
+{ const m = mat(ELENCO.nachoGym.piel, 0.55); m.transparent = true; const cap = (r, l, x, y, rz, z = 0) => { const o = mesh(new THREE.CapsuleGeometry(r, l, 8, 18), m, x, y, z); o.rotation.z = rz; o.renderOrder = 60; o.castShadow = o.receiveShadow = false; MANO_S.add(o); return o; };
+  cap(0.05, 0.17, 0.455, -0.56, 0.42, 0.02); cap(0.085, 0.3, 0.56, -0.8, 0.3, -0.05); const un = mat(0xfbe3d2, 0.35); un.transparent = true; const u = mesh(new THREE.SphereGeometry(1, 14, 10), un, 0.418, -0.476, 0.066); u.scale.set(0.026, 0.036, 0.008); u.rotation.z = 0.42; u.renderOrder = 61; u.castShadow = false; MANO_S.add(u);
+  for (let i = 0; i < 4; i++) cap(0.036, 0.05, -0.452, -0.34 - i * 0.088, 1.35, 0); }
 function dibujarInterfaz(t, pa) {
   const q = (v, n = 30) => Math.round(v * n) / n;
   if (pa === "Q1i") { const u = sg(t, T.toca, T.toca + 0.4), e = { ap: t >= T.toca && u < 1 ? q(u) + 0.001 : -1, anot: t >= T.anot ? 1 : 0 }; pintar(JSON.stringify(e), INS.Q1i, (x) => dibujarAnotar(x, CW, CH, e)); }
   if (pa === "Q3") { const e = { a: q(eo(sg(t, T.f1, T.f1 + 0.22))), b: q(eo(sg(t, T.f2, T.f2 + 0.22))) }; pintar(JSON.stringify(e), INS.Q3, (x) => dibujarSemana(x, TW, TH, e)); }
-  if (pa === "Q4i") { const e = { k: q(4 * sg(t, T.col, T.col + 0.9), 60), v: q(sg(t, T.vino, T.vino + 0.12)) }; pintar(JSON.stringify(e), INS.Q4i, (x) => dibujarHistorial(x, CW, CH, e)); }
+  if (pa === "Q4i") { const e = { k: q(5 * sg(t, T.col, T.col + 1.0), 60), v: q(sg(t, T.vino, T.vino + 0.12)) }; pintar(JSON.stringify(e), INS.Q4i, (x) => dibujarHistorial(x, CW, CH, e)); }
 }
 function ponerMano(t, pa) {
+  MANO_S.visible = pa === "Q4i" && !LIMPIO; if (MANO_S.visible) { const e = halfK() * PXK * 0.95; MANO_S.position.set(0, 0, -0.95); MANO_S.scale.setScalar(e); }
   MANO_T.visible = pa === "Q1i" && !LIMPIO && t < T.toca + 0.62; if (!MANO_T.visible) return;
   const k = halfK(), d = 0.9, u = eio(sg(t, T.toca - 0.42, T.toca - 0.04)) * (1 - ei(sg(t, T.toca + 0.2, T.toca + 0.55))), ap = 1 - 0.03 * bump(t, T.toca, 0.08, 0.12);
-  const px = lerp(1060, 842, u), py = lerp(2050, 1452, u), S = 1.05, rz = 0.42, pu = MANO_T.userData.punta;   // la punta del dedo, en px del cuadro
+  const px = lerp(1060, 815, u), py = lerp(2100, 1454, u), S = 1.05, rz = 0.42, pu = MANO_T.userData.punta;   // la punta del dedo, en px del cuadro
   const ox = (pu.x * Math.cos(rz) - pu.y * Math.sin(rz)) * S, oy = (pu.x * Math.sin(rz) + pu.y * Math.cos(rz)) * S;
   MANO_T.scale.setScalar(S * ap); MANO_T.rotation.set(0, 0, rz); MANO_T.position.set((px - 540) * k * d - ox, (960 - py) * k * d - oy, -d);
 }
@@ -568,29 +588,33 @@ function flexiona(p, u, hondo = 0.27) { const d = hondo * u; p.y = (p.y || 0) - 
 // una serie de escalones con ease: [[t, v, dur]]
 const via = (t, v0, L) => { let v = v0; for (const [ti, w, d = 0.3] of L) { if (t <= ti - d) break; v = lerp(v, w, eio(sg(t, ti - d, ti))); } return v; };
 // ---- dónde está cada uno ----
-const N0 = { x: -0.12, z: 0, giro: 0 }, M0 = { x: 0.65, z: -0.85, giro: -0.14 }, BX = -0.12, BZ = 0.27;
+const N0 = { x: -0.12, z: 0, giro: 0 }, M0 = { x: 0.68, z: -0.95, giro: -0.14 }, BX = -0.12, BZ = 0.27;
+const JUNTOS = (pa) => pa === "P2" || /^Q4[bcde]/.test(pa);   // el plano medio: los dos a la misma profundidad, con el "40" entre medio
+const bxDe = (pa) => (JUNTOS(pa) ? -0.3 : BX), MJ = { x: 0.5, z: -0.32, giro: -0.05 };
 // =====================================================================================================
 // LA BARRA: cuál es, dónde está y quién la tiene (de: "n" Nacho, "m" Mauro, null: en los apoyos)
 // =====================================================================================================
-const enEspejo = (t, a) => via(t, 0, [[a + 0.95, 0.17, 0.6], [a + 1.95, -0.17, 0.75], [a + 2.55, 0, 0.5]]);   // se mira de un lado y del otro, sin que le pese
+const enEspejo = (t, a) => via(t, 0, [[a + 0.75, 0.13, 0.5], [a + 1.6, -0.1, 0.6], [a + 2.4, 0, 0.5]]);   // se mira de un lado y del otro, sin que le pese
+const suelta = () => T.pum - 0.24;     // abre las manos: caída libre de casi 30 cm
 function barra(t, pa) {
   const B = (kg, y, de, o = {}) => ({ kg, x: BX, y, z: BZ, ry: 0, rz: 0, de, ...o });
-  const colgada = (a) => { const g = enEspejo(t, a); return B(40, YH + 0.004 * Math.sin(t * 2.1), "n", { ry: g }); };
-  if (t < T.p3f) return colgada(T.n1);
-  if (pa === "P3f") { const u = eo(sg(t, T.p3f - 0.1, T.p3f + 0.3)); return B(20, YA + 0.055 * u + 0.004 * Math.sin(t * 43), "n", { rz: 0.018 * Math.sin(t * 37) + 0.012 * Math.sin(t * 5), x: BX + 0.004 * Math.sin(t * 51) }); }
-  if (pa === "P4") { const u = ei(sg(t, T.pum - 0.22, T.pum)); return B(40, lerp(YH, YA, u) + 0.012 * bump(t, T.pum + 0.07, 0.05, 0.08), t < T.pum + 0.1 ? "n" : null); }
+  // la mueve con soltura mientras habla (en "Cuatro meses." la sube como si nada)
+  const aire = (a, L) => B(40, YH + 0.012 * Math.sin(t * 2.6) + 0.07 * L.reduce((m, tn) => Math.max(m, bump(t, tn, 0.22, 0.3)), 0), "n", { x: bxDe(pa), ry: enEspejo(t, a), rz: 0.02 * Math.sin(t * 1.9) });
+  if (t < T.p3f) return aire(T.n1, [T.n3 + 0.2, T.n5 + 0.75, T.n8 + 0.4]);
+  if (pa === "P3f") { const u = eo(sg(t, T.p3f - 0.1, T.p3f + 0.3)); return B(20, YA + 0.045 * u + 0.004 * Math.sin(t * 43), "n", { rz: 0.018 * Math.sin(t * 37) + 0.012 * Math.sin(t * 5), x: BX + 0.004 * Math.sin(t * 51) }); }
+  if (pa === "P4") { const u = sg(t, suelta(), T.pum); return B(40, lerp(YH, YP, u * u) + 0.035 * bump(t, T.pum + 0.09, 0.07, 0.1), t < suelta() ? "n" : null, { rz: 0.012 * bump(t, T.pum + 0.16, 0.06, 0.12) }); }
   if (t < P1) {
-    if (t >= T.una && t < T.dos - 0.12) return B(40, YA, "m1", { rz: 0.0015 * Math.sin(t * 60) });
-    if (t >= T.dos - 0.12 && t < T.cae + 0.16) { const u = eo(sg(t, T.dos + 0.04, T.cae - 0.1)) * (1 - ei(sg(t, T.cae - 0.08, T.cae))); return B(40, YA + 0.055 * u + 0.012 * bump(t, T.cae + 0.07, 0.05, 0.08), "m", { rz: u * (0.03 * Math.sin(t * 9) + 0.012 * Math.sin(t * 41)) }); }
-    return B(40, YA, null); }
-  if (pa === "Q1" || pa === "Q1i") return B(20, YA, null);
-  if (/^Q2/.test(pa)) { const [kg, a, tr] = pa === "Q2" ? [25, T.q2, 0.006] : pa === "Q2b" ? [30, T.q2b, 0.002] : [35, T.q2c, 0]; return B(kg, lerp(YA + 0.03, YH, eo(sg(t, a - 0.12, a + 0.3))) + tr * 0.5 * Math.sin(t * 43), "n", { rz: tr * 2 * Math.sin(t * 37) }); }
-  if (pa === "Q4") return colgada(T.n1b);
+    if (t >= T.una && t < T.dos - 0.12) return B(40, YP, "m1", { rz: 0.0015 * Math.sin(t * 60) });
+    if (t >= T.dos - 0.12 && t < T.cae + 0.16) { const u = eo(sg(t, T.dos + 0.04, T.cae - 0.1)) * (1 - ei(sg(t, T.cae - 0.08, T.cae))); return B(40, YP + 0.045 * u + 0.012 * bump(t, T.cae + 0.07, 0.05, 0.08), "m", { rz: u * (0.03 * Math.sin(t * 9) + 0.012 * Math.sin(t * 41)) }); }
+    return B(40, YP, null); }
+  if (pa === "Q1b") return B(0, YA, null); if (/^Q1/.test(pa)) return B(20, YA, null);
+  if (/^Q2/.test(pa)) { const [kg, a, tr, y] = pa === "Q2" ? [25, T.q2, 0.006, 0.46] : pa === "Q2b" ? [30, T.q2b, 0.002, 0.52] : [35, T.q2c, 0, 0.57]; return B(kg, y - 0.05 * (1 - eo(sg(t, a - 0.12, a + 0.3))) + tr * 0.5 * Math.sin(t * 43), "n", { rz: tr * 2 * Math.sin(t * 37) }); }
+  if (/^Q4/.test(pa)) return aire(T.n1c - 0.4, []);
   if (pa === "C") return B(20, 0.82 + 0.012 * Math.sin((t - T.c) * 5) + 0.003 * Math.sin(t * 43), "m", { x: 0, z: 0.86, rz: 0.012 * Math.sin(t * 31) });
-  return B(40, YA, null);
+  return B(0, YA, null);
 }
 // las manos van a la barra. lados: "ID", "D". Devuelve la pose con las muñecas en su lugar y deja anotado dónde va cada garra
-const SEP = 0.215;
+const SEP = 0.215, CELP = V3(0.13, 1.02, -0.02);   // CELP: dónde está el celular que le alcanza (Q1b)
 function agarrar(per, p, B, lados = "ID", sep = SEP, u = 1) {
   per.agarre = per.agarre || {}; per.poner(p); per.raiz.updateMatrixWorld(true);
   for (const l of lados) { const s = l === "I" ? 1 : -1, X = s * sep, g = V3(B.x + X * Math.cos(B.ry), B.y + X * Math.sin(B.rz), B.z - X * Math.sin(B.ry)), m = per.cuerpo.worldToLocal(g.clone().add(V3(0, 0.115, -0.012)));
@@ -598,30 +622,31 @@ function agarrar(per, p, B, lados = "ID", sep = SEP, u = 1) {
   return p;
 }
 const AF = { codoI: [0.7, -0.2, -0.7], codoD: [-0.7, -0.2, -0.7] };
-const cansancio = (t, pa) => (pa === "P3f" ? 1 : pa === "Q1" ? 0.75 : pa === "Q2" ? 0.4 : pa === "Q2b" ? 0.15 : 0);
+const cansancio = (t, pa) => (pa === "P3f" ? 1 : /^Q1/.test(pa) ? 0.75 : pa === "Q2" ? 0.4 : pa === "Q2b" ? 0.15 : 0);
 // =====================================================================================================
 // NACHO
 // =====================================================================================================
 function poseNacho(t, pa, B) {
   const base = { ...N0, ...aC(0, 0, 0), ...BRAZOS.costado, ...AF, respira: 0.8 };
-  if (t < T.p3f || pa === "Q4") {
-    const q = pa === "Q4", n1 = q ? T.n1b : T.n1, g = enEspejo(t, n1);
-    const claves = [[0, { ...base, ...aC(0.0, 0.03, 0.02), ...E_.espejo }], [n1 + 1.0, { ...aC(-0.24, 0.1, 0.05), ojos: { ...E_.espejo.ojos, x: -0.35, y: -0.3 } }, 0.5], [n1 + 1.95, { ...aC(0.24, 0.1, -0.05), ojos: { ...E_.espejo.ojos, x: 0.35, y: -0.3 } }, 0.7], [n1 + 2.5, { ...aC(0, 0.0, 0.05), ...E_.espejo, cejas: { alto: 0.55, ang: 0.8, asim: 0 } }, 0.4]];
+  if (t < T.p3f || /^Q4/.test(pa)) {
+    const q = t >= P2, n1 = q ? T.n1c - 0.4 : T.n1, g = enEspejo(t, n1);
+    const claves = [[0, { ...base, ...aC(0.0, 0.03, 0.02), ...E_.espejo }], [n1 + 0.8, { ...aC(-0.2, 0.08, 0.05), ojos: { ...E_.espejo.ojos, x: -0.35, y: -0.3 } }, 0.45], [n1 + 1.6, { ...aC(0.12, 0.08, -0.05), ojos: { ...E_.espejo.ojos, x: 0.35, y: -0.3 } }, 0.6], [n1 + 2.3, { ...aC(0, 0.0, 0.05), ...E_.espejo, cejas: { alto: 0.55, ang: 0.8, asim: 0 } }, 0.4]];
     if (!q) claves.push(
-      [T.m2 + 0.4, { ...aC(0.2, -0.02, 0.05), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: 0 } }, 0.25],
-      [T.n3 + 0.02, { ...aC(0.05, -0.05, 0.0), ...E_.seguro }, 0.2], [T.m4 + 0.45, { ...aC(0.12, -0.02, 0.08), ...E_.curioso }, 0.25],
-      [T.n5 - 0.06, { ...aC(0.44, 0.0, 0.0), torso: 0.22, ...E_.sorprendido }, 0.34],                     // se da vuelta hacia Mauro
-      [T.p3 + 0.2, { ...aC(0.05, 0.0, 0.0), torso: 0, ...E_.curioso }, 0.3],
-      [T.n8 - 0.02, { ...aC(0.18, -0.03, 0.06), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: 0.1 } }, 0.22], [T.m9 + 0.35, { ...aC(0.1, 0.0, -0.03), ...E_.poker }, 0.25]);
+      [T.m2 + 0.4, { ...aC(0.24, -0.02, 0.05), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: 0 } }, 0.25],
+      [T.n3 + 0.02, { ...aC(0.18, -0.05, 0.0), ...E_.seguro }, 0.2], [T.m4 + 0.4, { ...aC(0.2, -0.02, 0.08), ...E_.curioso }, 0.25],
+      [T.p2, { ...aC(0.1, 0, 0.03), ...E_.curioso }, 0.01], [T.n5 - 0.06, { ...aC(0.5, 0.0, 0.0), torso: 0.24, ...E_.sorprendido }, 0.3],                     // se da vuelta hacia Mauro
+      [T.p3, { ...aC(0.2, 0.0, 0.0), torso: 0, ...E_.curioso }, 0.01],
+      [T.n8 - 0.02, { ...aC(0.3, -0.03, 0.06), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: 0.1 } }, 0.22]);
     else claves.push(
-      [T.m7b + 0.35, { ...aC(0.12, 0, 0.03), ...E_.seguro, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.4, y: 0 } }, 0.25],
-      [T.n15 + 0.02, { ...aC(0.18, -0.03, 0.0), ...E_.seguro }, 0.18],
+      [T.q4b, { ...aC(0.1, 0, 0.03), ...E_.seguro, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: 0 } }, 0.01],
+      [T.n15 + 0.02, { ...aC(0.24, -0.03, 0.0), ...E_.seguro }, 0.18],
       [T.baja + 0.25, { ...aC(0.36, 0.3, 0.05), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.6, y: -0.9 } }, 0.32],     // baja la vista a la barra
       [T.n17 - 0.1, { ...aC(0.4, 0.3, 0.02), ...E_.asombro, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.6, y: -0.9 } }, 0.3],
       [T.n17 + 0.55, { ...aC(0.3, 0.12, 0.06), ...E_.asombro, ojos: { abiertos: 1, tension: 0, feliz: 0.1, x: 0.3, y: -0.4 }, boca: { sonrisa: 0.35, abierta: 0.1, ancho: 1 } }, 0.35],
       [T.n17 + 1.02, { ...aC(0.06, -0.03, 0.07), ...E_.feliz }, 0.28]);
-    const p = poseEn(t, claves); p.giro = g; p.x = BX - Math.sin(g) * BZ; p.z = BZ - Math.cos(g) * BZ; p.t = t; agarrar(nacho, p, B);
-    if (!q) for (const k of ["n1", "n3", "n5", "n8"]) bocaVoz(p, t, T[k], ENV[k], 0.65); else { bocaVoz(p, t, T.n1b, ENV.n1, 0.65); bocaVoz(p, t, T.n15, ENV.n15, 0.65); bocaVoz(p, t, T.n17, ENV.n17, 0.6); }
+    const p = poseEn(t, claves), bx = bxDe(pa); p.giro = g; p.x = bx - Math.sin(g) * BZ; p.z = BZ - Math.cos(g) * BZ; p.t = t; agarrar(nacho, p, B);
+    if (!q) for (const k of ["n1", "n3", "n5", "n8"]) bocaVoz(p, t, T[k], ENV[k], 0.65); else { bocaVoz(p, t, T.n1c, ENV.n1c, 0.65); bocaVoz(p, t, T.n15, ENV.n15, 0.65); bocaVoz(p, t, T.n17, ENV.n17, 0.6); }
+    if (!q && t < 0.12) p.boca.abierta = Math.max(p.boca.abierta, 0.4);   // el cuadro 0 ya habla
     return p;
   }
   if (pa === "P3f") {
@@ -632,17 +657,17 @@ function poseNacho(t, pa, B) {
   }
   if (pa === "P4") {
     const p = poseEn(t, [[T.p4, { ...base, ...aC(0.0, 0.03, 0.0), ...E_.poker }], [T.pum + 0.2, { ...aC(0, 0, 0.0), ...E_.resigna }, 0.2], [T.n11 + 0.02, { ...aC(0.12, 0.0, 0.07), ...E_.resigna }, 0.2], [T.n11 + 0.8, { ...aC(0.0, 0.06, -0.03) }, 0.3], [T.sale + 0.2, { ...aC(-0.2, 0.06, 0.0) }, 0.25]]);
-    const b = eio(sg(t, T.pum - 0.24, T.pum)) * (1 - eio(sg(t, T.pum + 0.08, T.pum + 0.32))); p.inclina = 0.16 * b; flexiona(p, 0.28 * b);
     // sale: medio paso atrás y por detrás de la barra, hacia la izquierda
-    const w = sg(t, T.sale - 0.12, T.p4r + 0.02); if (w > 0) { p.pies = undefined; p.z = lerp(0, -0.46, eo(sg(w, 0, 0.4))); p.x = BX - 1.75 * Math.pow(sg(w, 0.22, 1), 1.5); p.giro = -1.25 * eio(sg(w, 0.05, 0.45)); p.paso = 0.85 * sg(w, 0, 0.15); }
-    p.t = t; if (t < T.pum + 0.1) agarrar(nacho, p, B); else { const m = [0, 1].map((i) => (i ? [-0.215, -0.08, 0.24] : [0.215, -0.08, 0.24])), u = eio(sg(t, T.pum + 0.1, T.pum + 0.4)); p.manoI = lerp3(m[0], BRAZOS.costado.manoI, u); p.manoD = lerp3(m[1], BRAZOS.costado.manoD, u); }
+    const w = sg(t, T.sale - 0.16, T.p4r + 0.06); if (w > 0) { p.z = lerp(0, -0.5, eo(sg(w, 0, 0.4))); p.x = BX - 1.7 * Math.pow(sg(w, 0.2, 1), 1.4); p.giro = -1.25 * eio(sg(w, 0.05, 0.45)); p.paso = 0.85 * sg(w, 0, 0.15); }
+    p.t = t; if (t < suelta()) agarrar(nacho, p, B); else { const u = eio(sg(t, suelta() + 0.02, T.pum + 0.12)); p.manoI = lerp3([0.27, 0.13, 0.3], BRAZOS.costado.manoI, u); p.manoD = lerp3([-0.27, 0.13, 0.3], BRAZOS.costado.manoD, u); p.dedoI = p.dedoD = t < T.pum + 0.02 ? 1 : 0; }
     bocaVoz(p, t, T.n11, ENV.n11, 0.6); return p;
   }
   if (t < P1) return fuera(t, 0);
-  if (pa === "Q1" || pa === "Q1i") {
+  if (/^Q1/.test(pa)) {
     const p = poseEn(t, [[P2, { ...base, x: N0.x, z: -0.42, inclina: 0.2, ...aC(0.1, 0.02, 0.05), ...E_.agotado, manoI: [0.2, 0.0, 0.24], manoD: [-0.2, 0.0, 0.24], codoI: [1, 0.1, -0.3], codoD: [-1, 0.1, -0.3], respira: 3 }],
-      [T.n13 + CORTE.n13 - 0.05, { inclina: 0.06, ...aC(0.62, 0.12, 0.05), ...E_.curioso, ojos: { abiertos: 1, tension: 0.2, feliz: 0, x: 0.3, y: -0.5 }, manoI: [0.24, 0.24, 0.3], codoI: [0.9, -0.5, 0] }, 0.3], [T.m14 + 0.3, { ...aC(0.5, 0.0, 0.03), ...E_.curioso, cejas: { alto: 0.8, ang: 0.3, asim: 0 } }, 0.25]]);
-    flexiona(p, 0.22 * (1 - eio(sg(t, T.n13 + CORTE.n13 - 0.35, T.n13 + CORTE.n13 - 0.05)))); p.t = t; bocaVoz(p, t, T.n13, ENV.n13, 0.65); return p;
+      [T.q1b, { inclina: 0.04, ...aC(0.36, 0.1, 0.05), ...E_.curioso, ojos: { abiertos: 1, tension: 0.2, feliz: 0, x: 0.5, y: -0.4 }, manoI: [0.24, 0.24, 0.3], codoI: [0.9, -0.5, 0] }, 0.01], [T.m14 + 0.3, { ...aC(0.36, 0.0, 0.03), ...E_.curioso, cejas: { alto: 0.8, ang: 0.3, asim: 0 } }, 0.25]]);
+    if (pa === "Q1b") p.x = -0.27; flexiona(p, pa === "Q1b" ? 0 : 0.22); p.t = t; if (pa === "Q1b") manoA(nacho, p, V3(CELP.x - 0.075, CELP.y - 0.1, CELP.z + 0.02), eio(sg(t, T.q1b - 0.1, T.q1b + 0.35)), "I");   // llega a tocar el celular
+    bocaVoz(p, t, T.n13, ENV.n13, 0.65); return p;
   }
   if (/^Q2/.test(pa)) {
     const n = pa === "Q2" ? 0 : pa === "Q2b" ? 1 : 2, a = [T.q2, T.q2b, T.q2c][n];
@@ -650,12 +675,12 @@ function poseNacho(t, pa, B) {
     const u = 1 - eo(sg(t, a - 0.12, a + 0.3)); flexiona(p, [0.22, 0.1, 0.02][n] + 0.14 * u); p.inclina += 0.06 * u; if (!n) p.ladea = 0.008 * Math.sin(t * 41); p.t = t; agarrar(nacho, p, B); return p;
   }
   if (pa === "Q5") {
-    const p = poseEn(t, [[T.q5, { ...base, x: -0.31, z: -0.4, giro: 0.12, ...aC(0.1, 0.0, 0.03), ...E_.contento }],
+    const p = poseEn(t, [[T.q5, { ...base, x: -0.32, z: -0.4, giro: 0.12, ...aC(0.1, 0.0, 0.03), ...E_.contento }],
       [T.n18 + 0.05, { ...aC(0.3, 0.0, 0.05), ...E_.contento, ojos: { abiertos: 1, tension: 0, feliz: 0.1, x: 0.5, y: 0 } }, 0.2], [T.m19 + 0.3, { ...aC(0.2, 0.0, 0.0), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: 0 } }, 0.25],
       [T.n20 + 0.02, { ...aC(0.36, 0.0, 0.1), ...E_.curioso, cejas: { alto: 0.75, ang: 0.35, asim: 0 }, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: 0 } }, 0.18], [T.m21 + 1.55, { ...aC(0.3, 0.0, -0.05), ...E_.picaro, ojos: { abiertos: 1, tension: 0, feliz: 0.1, x: 0.5, y: 0 } }, 0.3]]);
     p.t = t; bocaVoz(p, t, T.n18, ENV.n18, 0.65); bocaVoz(p, t, T.n20, ENV.n20, 0.6); return p;
   }
-  if (pa === "C") { const p = poseEn(t, [[T.c, { ...base, x: -0.68, z: -0.3, giro: 0.32, ...aC(0.05, 0.22, 0.04), ...E_.lee, boca: { sonrisa: 0.5, abierta: 0, ancho: 1.05 }, manoI: [0.12, 0.47, 0.34], manoD: [-0.05, 0.44, 0.36], codoI: [0.9, -0.6, 0], codoD: [-0.9, -0.6, 0] }], [T.palabra + 0.7, { ...aC(0.12, 0.02, 0.04), ...E_.contento }, 0.35]]); p.t = t; return p; }
+  if (pa === "C") { const p = poseEn(t, [[T.c, { ...base, x: -0.8, z: -0.75, giro: 0.36, ...aC(0.05, 0.22, 0.04), ...E_.lee, boca: { sonrisa: 0.5, abierta: 0, ancho: 1.05 }, manoI: [0.12, 0.47, 0.34], manoD: [-0.05, 0.44, 0.36], codoI: [0.9, -0.6, 0], codoD: [-0.9, -0.6, 0] }], [T.palabra + 0.7, { ...aC(0.12, 0.02, 0.04), ...E_.contento }, 0.35]]); p.t = t; return p; }
   return fuera(t, 0);
 }
 // =====================================================================================================
@@ -664,20 +689,20 @@ function poseNacho(t, pa, B) {
 const ESPERA = { ...BRAZOS.costado, manoD: [-0.27, 0.02, 0.1] };
 function poseMauro(t, pa, B) {
   const base = { ...M0, ...aC(-0.08, 0, 0), ...ESPERA, respira: 1 };
-  if (t < T.p3f || pa === "Q4") {
-    const q = pa === "Q4", n1 = q ? T.n1b : T.n1;
+  if (t < T.p3f || /^Q4/.test(pa)) {
+    const q = t >= P2, J = JUNTOS(pa) ? MJ : {};
     const claves = [[0, { ...base, ...aC(-0.2, 0.03, 0.02), ...(q ? E_.amable : E_.firme), ojos: { abiertos: 1, tension: 0, feliz: 0, x: -0.4, y: 0 } }]];
     if (!q) claves.push(
       [T.m2 - 0.02, { ...aC(-0.12, 0.0, 0.03), ...E_.curioso }, 0.25], [T.n3 + 0.45, { ...aC(-0.1, 0.0, 0.0), ...E_.poker }, 0.2], [T.m4 - 0.02, { ...aC(-0.16, 0.03, -0.05), ...E_.curioso }, 0.16],
-      [T.n5 + 0.3, { ...aC(-0.3, 0.0, 0.0), ...E_.poker, ojos: { abiertos: 1, tension: 0, feliz: 0, x: -0.4, y: 0 } }, 0.25],
-      [T.m6 - 0.06, { ...aC(-0.62, 0.0, 0.0), torso: -0.22, ...E_.sorprendido }, 0.34],                    // el mismo gesto, para el otro lado
-      [T.p3 + 0.2, { ...aC(-0.04, 0.0, 0.0), torso: 0, ...E_.curioso }, 0.3], [T.n8 + 0.1, { ...aC(-0.1, 0.0, 0.03), ...E_.poker }, 0.2],
-      [fin("n8") + 0.26, { ...aC(0.12, -0.3, 0.08), ...E_.piensa }, 0.24], [T.m9 + 0.02, { ...aC(-0.02, 0.04, 0.0), ...E_.poker }, 0.16]);
+      [T.p2, { ...aC(-0.1, 0.0, 0.0), ...E_.poker, ojos: { abiertos: 1, tension: 0, feliz: 0, x: -0.4, y: 0 } }, 0.01],
+      [T.m6 - 0.06, { ...aC(-0.5, 0.0, 0.0), torso: -0.24, ...E_.sorprendido }, 0.3],                    // el mismo gesto, para el otro lado
+      [T.p3, { ...aC(-0.12, 0.0, 0.0), torso: 0, ...E_.curioso }, 0.01], [T.n8 + 0.1, { ...aC(-0.1, 0.0, 0.03), ...E_.poker }, 0.2],
+      [T.p3m, { ...aC(-0.1, 0.0, 0.0), ...E_.poker }, 0.01], [T.p3m + 0.24, { ...aC(0.14, -0.26, 0.08), ...E_.piensa }, 0.2], [T.m9 + 0.02, { ...aC(0.0, 0.04, 0.0), ...E_.poker }, 0.16]);
     else claves.push(
-      [n1 + 2.5, { ...aC(-0.14, 0.0, 0.05), ...E_.contento }, 0.35], [T.m7b + 0.02, { ...aC(-0.12, 0.0, 0.06), ...E_.picaro }, 0.2], [T.n15 + 0.3, { ...aC(-0.2, 0.02, 0.0), ...E_.contento }, 0.25],
+      [T.q4b, { ...aC(-0.24, 0.0, 0.06), ...E_.picaro }, 0.01], [T.n15 + 0.3, { ...aC(-0.24, 0.02, 0.0), ...E_.contento }, 0.25],
       [T.m16 + 0.02, { ...aC(-0.24, 0.22, 0.06), ...E_.picaro, ojos: { abiertos: 0.95, tension: 0, feliz: 0.2, x: -0.5, y: -0.7 } }, 0.2],       // señala la barra con la mirada
       [T.baja + 0.5, { ...aC(-0.28, 0.05, 0.08), ...E_.picaro, ojos: { abiertos: 0.95, tension: 0, feliz: 0.2, x: -0.5, y: 0 } }, 0.3], [T.n17 + 0.6, { ...aC(-0.24, 0.0, 0.1), ...E_.feliz, boca: { sonrisa: 0.9, abierta: 0, ancho: 1.1 } }, 0.3]);
-    const p = poseEn(t, claves); p.t = t;
+    const p = poseEn(t, claves); Object.assign(p, J); if (pa === "P1b") Object.assign(p, { x: 0.78, z: -0.62, giro: -0.3 }); if (pa === "P3") Object.assign(p, { x: 0.66, z: -0.5, giro: -0.05 }); p.t = t;
     if (!q) for (const k of ["m2", "m4", "m6", "m7", "m9"]) bocaVoz(p, t, T[k], ENV[k], 0.6); else { bocaVoz(p, t, T.m7b, ENV.m7, 0.6); bocaVoz(p, t, T.m16, ENV.m16, 0.6); }
     return p;
   }
@@ -685,24 +710,23 @@ function poseMauro(t, pa, B) {
   if (pa === "P4") {
     const p = poseEn(t, [[T.p4, { ...base, ...aC(-0.1, 0.0, 0.0), ...E_.poker }], [T.pum + 0.1, { ...aC(-0.14, 0.06, 0.0), ...E_.sorprendido, ojos: { abiertos: 1, tension: 0, feliz: 0, x: -0.3, y: -0.5 } }, 0.08], [T.n11 + 0.4, { ...aC(-0.24, 0.0, 0.0), ...E_.sincero }, 0.3],
       [T.sale + 0.3, { ...aC(-0.6, 0.0, 0.0), torso: -0.15, ...E_.sincero, manoD: [-0.3, 0.3, 0.28], codoD: [-0.9, -0.6, 0] }, 0.3]]); p.t = t; return p; }
+  if (pa === "P4r") { const p = poseEn(t, [[T.p4r, { ...base, x: 0.42, z: -0.5, ...aC(-0.6, 0.0, 0.0), torso: -0.15, ...E_.sincero, manoD: [-0.3, 0.3, 0.28], codoD: [-0.9, -0.6, 0] }], [T.p4r + 0.85, { ...aC(-0.08, 0.05, 0.0), torso: 0, ...E_.resigna, ...ESPERA }, 0.4], [T.p4r + 1.5, { ...aC(-0.2, 0.3, 0.0), ...E_.curioso, ojos: { abiertos: 0.95, tension: 0, feliz: 0, x: -0.5, y: -0.8 } }, 0.35]]); p.t = t; return p; }   // lo ve irse; mira la barra
   if (t < P1) {
-    // va hasta la barra por atrás, una mano, dos manos, cae, mira el 40, levanta la vista
-    const p = poseEn(t, [[T.p4r, { ...base, ...aC(-0.6, 0.0, 0.0), torso: -0.15, ...E_.sincero, manoD: [-0.3, 0.3, 0.28], codoD: [-0.9, -0.6, 0] }], [T.p4r + 0.6, { ...aC(-0.05, 0.1, 0.0), torso: 0, ...E_.resigna, ...ESPERA }, 0.4], [T.va + 0.1, { ...aC(-0.2, 0.2, 0.0), ...E_.firme, ...AF }, 0.25],
-      [T.una, { ...aC(0, 0.16, 0), ...E_.firme }, 0.2], [T.una + 0.38, { ...aC(0.05, 0.05, 0.08), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: -0.4, y: -0.6 } }, 0.16],     // no se movió
+    // una mano, dos manos, cae, mira el 40, levanta la vista
+    const p = poseEn(t, [[T.p4t, { ...base, x: BX, z: 0.02, giro: 0, ...aC(0, 0.16, 0), ...E_.firme, ...AF }], [T.una + 0.36, { ...aC(0.05, 0.05, 0.08), ...E_.curioso, ojos: { abiertos: 1, tension: 0, feliz: 0, x: -0.4, y: -0.6 } }, 0.16],     // no se movió
       [T.dos + 0.12, { ...aC(0, -0.05, 0.0), ...E_.esfuerzo, ojos: { abiertos: 0.85, tension: 0.5, feliz: 0, x: 0, y: 0 } }, 0.16], [T.cae + 0.12, { ...aC(0, 0.05, 0), ...E_.sorprendido }, 0.1],
-      [T.mira + 0.2, { ...aC(0.42, 0.34, 0.0), ...E_.sorprendido, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: -0.8 } }, 0.22], [T.m12 - 0.02, { ...aC(0.02, -0.03, 0.03), ...E_.asombro }, 0.24]]);
-    const w = sg(t, T.va, T.va + 0.72), W = eio(w); p.x = lerp(M0.x, BX, eio(sg(w, 0, 0.72))); p.z = lerp(M0.z, 0.0, eio(sg(w, 0.55, 1))); p.giro = lerp(M0.giro, 0, W) - 1.0 * Math.sin(Math.PI * sg(w, 0, 0.85)); p.paso = 0.7 * Math.sin(Math.PI * w);
-    if (t >= T.una - 0.25) { const a1 = eio(sg(t, T.una - 0.25, T.una)), arr = eio(sg(t, T.cae + 0.18, T.m12 - 0.05)), h = a1 * (1 - arr);
-      const du = t > T.dos ? eo(sg(t, T.dos + 0.04, T.cae - 0.1)) * (1 - ei(sg(t, T.cae - 0.08, T.cae))) : 0; p.inclina = 0.34 * h - 0.1 * du; p.pies = undefined; flexiona(p, (0.62 - 0.24 * du) * h); p.cabeza.asiente -= 0.22 * h;
-      const j = B.de === "m1" ? Math.max(0, Math.sin((t - T.una) * 17)) * 0.012 : 0; p.y += j; p.ladea = B.de === "m1" ? 0.05 * eio(sg(t, T.una, T.una + 0.2)) * (1 - eio(sg(t, T.dos - 0.2, T.dos))) : 0.02 * du * Math.sin(t * 12); p.t = t;
-      if (B.de === "m1") { agarrar(mauro, p, B, "D", 0.1); p.manoI = lerp3(BRAZOS.costado.manoI, [0.215, 0.0, 0.26], eio(sg(t, T.dos - 0.25, T.dos - 0.12))); } else if (B.de === "m") agarrar(mauro, p, B, "ID"); else if (t < T.una) agarrar(mauro, p, B, "D", 0.1, 0.97 * a1);
-      else { const u = eio(sg(t, T.cae + 0.16, T.cae + 0.5)); p.manoI = lerp3([0.215, -0.02, 0.27], BRAZOS.costado.manoI, u); p.manoD = lerp3([-0.215, -0.02, 0.27], BRAZOS.costado.manoD, u); } }
-    p.t = t; bocaVoz(p, t, T.m12, ENV.m12, 0.6); return p;
+      [T.mira + 0.2, { ...aC(0.42, 0.34, 0.0), ...E_.sorprendido, ojos: { abiertos: 1, tension: 0, feliz: 0, x: 0.5, y: -0.8 } }, 0.22], [T.m12 - 0.02, { ...aC(0.02, -0.03, 0.03), ...E_.asombro }, 0.24], [fin("m12") + 0.2, { ...aC(-0.06, -0.02, 0.08), ...E_.asombro }, 0.25]]);
+    const arr = eio(sg(t, T.cae + 0.18, T.m12 - 0.05)), h = 1 - arr;
+    const du = t > T.dos ? eo(sg(t, T.dos + 0.04, T.cae - 0.1)) * (1 - ei(sg(t, T.cae - 0.08, T.cae))) : 0; p.inclina = 0.42 * h - 0.1 * du; flexiona(p, (0.95 - 0.16 * du) * h); p.cabeza.asiente -= 0.3 * h;
+    p.y += B.de === "m1" ? Math.max(0, Math.sin((t - T.una) * 17)) * 0.012 : 0; p.ladea = B.de === "m1" ? 0.05 * eio(sg(t, T.una, T.una + 0.2)) * (1 - eio(sg(t, T.dos - 0.2, T.dos))) : 0.02 * du * Math.sin(t * 12); p.t = t;
+    if (B.de === "m1" || t < T.una) { agarrar(mauro, p, B, "D", 0.1); p.manoI = lerp3([0.3, 0.1, 0.12], [0.24, 0.02, 0.26], eio(sg(t, T.dos - 0.3, T.dos - 0.12))); } else if (B.de === "m") agarrar(mauro, p, B, "ID");
+    else { const u = eio(sg(t, T.cae + 0.18, T.cae + 0.5)); p.manoI = lerp3([0.27, 0.12, 0.36], BRAZOS.costado.manoI, u); p.manoD = lerp3([-0.27, 0.12, 0.36], BRAZOS.costado.manoD, u); p.dedoI = p.dedoD = t < T.cae + 0.36 ? 1 : 0; }
+    bocaVoz(p, t, T.m12, ENV.m12, 0.6); return p;
   }
-  if (pa === "Q1" || pa === "Q1i") { const p = poseEn(t, [[P2, { ...base, x: 0.63, z: -0.7, giro: -0.4, ...aC(-0.3, 0.05, 0.0), ...E_.amable, manoD: [-0.2, 0.36, 0.36], codoD: [-0.9, -0.6, 0] }], [T.n13 + 0.6, { ...aC(-0.36, 0.02, 0.03), ...E_.amable }, 0.3], [T.m14 + 0.02, { ...aC(-0.22, 0.0, 0.05), ...E_.contento }, 0.2]]); p.t = t; bocaVoz(p, t, T.m14, ENV.m14, 0.6); return p; }
+  if (/^Q1/.test(pa)) { const b = pa === "Q1b", p = poseEn(t, [[P2, { ...base, x: 0.64, z: -0.7, giro: -0.35, ...aC(-0.3, 0.05, 0.0), ...E_.amable, manoD: [-0.2, 0.36, 0.36], codoD: [-0.9, -0.6, 0] }], [T.m14 + 0.02, { ...aC(-0.24, 0.0, 0.05), ...E_.contento }, 0.2]]); if (b) { Object.assign(p, { x: 0.5, z: -0.36, giro: -0.12 }); manoA(mauro, p, V3(CELP.x + 0.05, CELP.y - 0.06, CELP.z - 0.02), 1); } p.t = t; bocaVoz(p, t, T.m14, ENV.m14, 0.6); return p; }
   if (/^Q2/.test(pa)) { const n = pa === "Q2" ? 0 : pa === "Q2b" ? 1 : 2, a = [T.q2, T.q2b, T.q2c][n]; const p = poseEn(t, [[a, { ...base, ...aC([-0.32, -0.24, -0.12][n], [0.12, 0.05, 0][n], [0, 0.05, 0.08][n]), ...[E_.firme, E_.amable, E_.contento][n] }]]); p.t = t; return p; }
   if (pa === "Q5") {
-    const p = poseEn(t, [[T.q5, { ...base, x: 0.41, z: -0.4, giro: -0.1, ...aC(-0.12, 0, 0.0), ...E_.contento }],
+    const p = poseEn(t, [[T.q5, { ...base, x: 0.42, z: -0.4, giro: -0.1, ...aC(-0.12, 0, 0.0), ...E_.contento }],
       [T.m19 - 0.04, { ...aC(0.0, -0.05, 0.03), ...E_.seguro, cejas: { alto: 0.45, ang: 0, asim: 0 }, boca: { sonrisa: 0.55, abierta: 0, ancho: 1.05 }, aplasta: -0.012 }, 0.2],
       [T.n20 + 0.45, { ...aC(-0.12, 0.0, 0.0), ...E_.poker, aplasta: 0, ojos: { abiertos: 1, tension: 0, feliz: 0, x: -0.4, y: 0 } }, 0.2],
       [T.p5 + 0.28, { ...aC(0.0, 0.2, 0.0), ...E_.poker, ojos: { abiertos: 0.95, tension: 0, feliz: 0, x: 0, y: -0.8 } }, 0.24],              // se mira
@@ -718,12 +742,12 @@ function poseMauro(t, pa, B) {
 const ROJO = { fondo: "#a9483f", borde: C.cr };
 const VERDE = { fondo: "#5ce611", borde: C.navy };
 const GL = {
-  n1a: crearGlobo(["Mauro, vengo hace", "[cuatro meses.]"], 74), n1: crearGlobo(["No veo", "[cambios.]"], 86),
+  n1a: crearGlobo(["No veo", "[cambios.]"], 118), n1: crearGlobo(["Mauro, vengo hace", "[cuatro meses.]"], 84),
   m2: crearGlobo(["¿Cuántas [veces]", "viniste?"], 86), n3: crearGlobo(["Cuatro [meses.]"], 86), m4: crearGlobo(["[¿Veces?]"], 104),
   n5: crearGlobo(["¿No las", "anotás", "[vos?]"], 82), m6: crearGlobo(["¿No las", "anotás", "[vos?]"], 82),
   m7: crearGlobo(["¿Y con cuánto", "[empezaste?]"], 86), n8: crearGlobo(["¿Con cuánto", "[empecé?]"], 86), m9: crearGlobo(["Con [menos.]"], 100),
-  n10: crearGlobo(["¿No hay una", "[más liviana?]"], 90), n11: crearGlobo(["Capaz que no", "es [para mí.]"], 90), m12: crearGlobo(["¿Vos levantás", "[esto?]"], 96),
-  plata: crearRotulo([["3 socios que «no veían cambios»", "#efeee5", 54], ["$ 68.400", "#efeee5", 158], ["por año", "#efeee5", 64]], 54, ROJO),
+  n10: crearGlobo(["¿No hay una", "[más liviana?]"], 90), n11: crearGlobo(["Capaz que no", "es [para mí.]"], 84), m12: crearGlobo(["¿Vos levantás", "[esto?]"], 96),
+  plata: crearRotulo([["3 se fueron: «no veo cambios»", "#efeee5", 58], ["$ 68.400", "#efeee5", 158], ["menos por año", "#efeee5", 72]], 54, ROJO),
   n13a: crearGlobo(["¿Veinte?"], 100), n13: crearGlobo(["¿Eso se", "[anota?]"], 94), m14a: crearGlobo(["Eso,"], 100), m14: crearGlobo(["Eso,", "[sobre todo.]"], 94),
   celu: crearRotulo([["Cada entrenamiento,", "#0b1220", 72], ["en su celular", "#0b1220", 72]], 60, VERDE),
   panel: crearRotulo([["A quién felicitar", "#0b1220", 72], ["y a quién hablarle", "#0b1220", 72]], 60, VERDE),
@@ -738,22 +762,36 @@ const L2 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 // PLANOS: [nombre, inicio, claves [t, px, py, pz, mx, my, mz, fov]]. CAM_E, "el espejo", es LA MISMA en P1, P3f, P4, Q1, Q2 y Q4
 // =====================================================================================================
 const PLANOS = [];
-const CAM_E = [-0.1, 1.02, 4.45, -0.1, 1.02, 0, 44];
-const CAM_EP = [-0.1, 1.04, 4.25, -0.1, 1.04, 0, 44];           // un poco más cerca (P2, P3)
-const CAM_40 = [0.14, 1.02, 3.25, 0.14, 1.02, 0, 44];               // Q4, la pausa: la cara de Nacho, Mauro atrás y el "40"
-const CAM_D = [0.05, 1.5, 2.42, 0.05, 1.5, 0, 52];              // Q5: los dos, de cerca
+const CAM_E = [-0.1, 0.72, 4.32, -0.1, 1.27, 0, 44];                // baja y con la barra de lado a lado
+const CAM_P1 = [-0.62, 0.85, 3.25, 0.2, 1.2, 0, 44];           // P1b: desde la izquierda, Nacho cerca y Mauro atrás
+const CAM_J = [0.09, 1.05, 3.2, 0.09, 1.2, 0, 44];                 // P2 y Q4b: plano medio de los dos, el "40" entre medio
+const CAM_P3 = [0.95, 0.7, 3.5, 0.25, 1.2, 0, 44];                 // P3: desde la derecha, más baja
+const CAM_MA = [0.55, 1.5, 0.95, 0.68, 1.5, -0.95, 44];            // P3m: primer plano de Mauro
+const CAM_P4 = [-0.75, 0.42, 3.3, 0.16, 1.16, 0, 46];               // P4: a ras del piso, la barra en primer término
+const CAM_P4R = [0.3, 1.16, 3.6, 0.3, 1.16, 0, 44];
+const CAM_P4T = [0.55, 0.36, 3.3, 0.12, 0.98, 0, 46];             // P4t: a ras del piso, del otro lado
+const CAM_M12 = [-0.2, 1.4, 2.0, -0.2, 1.5, 0, 44];                // "¿Vos levantás esto?": él solo en el espejo
+const CAM_40 = [0.09, 0.98, 2.95, 0.09, 1.08, 0, 44];                // la pausa de Q4: la cara de Nacho y el "40"
+const CAM_D = [0.07, 1.27, 2.78, 0.07, 1.27, 0, 46];                 // Q5 y Q1b: los dos, de cerca
+const GENERAL = (pa) => /^(P1|P3f|Q1|Q2|Q2b|Q2c|Q4)$/.test(pa);
+const acerca = (c, d) => [c[0], c[1], c[2] - d, ...c.slice(3)];
 function armarPlanos() {
   const P = (n, a, claves) => PLANOS.push([n, a, claves]);
-  P("P1", 0, [[0, ...CAM_E], [T.p2, ...L2(CAM_E, CAM_EP, 0.12)]]);
-  P("P2", T.p2, [[T.p2, ...CAM_EP], [T.p3f, ...L2(CAM_EP, [-0.1, 1.05, 4.15, -0.1, 1.05, 0, 44], 1)]]);
-  P("P3f", T.p3f, [[T.p3f, ...CAM_E]]); P("P4", T.p4, [[T.p4, ...CAM_E]]);
-  P("P4r", T.p4r, [[T.p4r, ...CAM_E], [T.una, ...L2(CAM_E, [-0.12, 1.01, 4.1, -0.12, 1.01, 0, 44], 1)], [T.mira, ...L2(CAM_E, [-0.12, 1.01, 4.1, -0.12, 1.01, 0, 44], 1)], [P1, -0.12, 1.03, 4.05, -0.12, 1.03, 0, 44]]);
-  P("Q1", P2, [[P2, ...CAM_E]]); P("Q1i", T.q1i, [[T.q1i, ...CAM_E]]);
+  P("P1", 0, [[0, ...CAM_E]]); P("P1b", T.p1b, [[T.p1b, ...CAM_P1], [T.p2, ...acerca(CAM_P1, 0.12)]]);
+  P("P2", T.p2, [[T.p2, ...CAM_J], [T.p3, ...acerca(CAM_J, 0.12)]]);
+  P("P3", T.p3, [[T.p3, ...CAM_P3], [T.p3m, ...acerca(CAM_P3, 0.1)]]); P("P3m", T.p3m, [[T.p3m, ...CAM_MA], [T.p3f, ...acerca(CAM_MA, 0.12)]]);
+  P("P3f", T.p3f, [[T.p3f, ...CAM_E]]);
+  P("P4", T.p4, [[T.p4, ...CAM_P4]]); P("P4r", T.p4r, [[T.p4r, ...CAM_P4R], [T.p4t, ...acerca(CAM_P4R, 0.2)]]);
+  P("P4t", T.p4t, [[T.p4t, ...CAM_P4T], [T.p4u, ...acerca(CAM_P4T, 0.1)]]); P("P4u", T.p4u, [[T.p4u, ...CAM_M12], [P1, ...acerca(CAM_M12, 0.15)]]);
+  P("Q1", P2, [[P2, ...CAM_E]]); P("Q1b", T.q1b, [[T.q1b, ...CAM_D], [T.q1i, ...acerca(CAM_D, 0.1)]]); P("Q1i", T.q1i, [[T.q1i, ...CAM_E]]);
   P("Q2", T.q2, [[T.q2, ...CAM_E]]); P("Q2b", T.q2b, [[T.q2b, ...CAM_E]]); P("Q2c", T.q2c, [[T.q2c, ...CAM_E]]);
   P("Q3", T.q3, [[T.q3, ...CAM_E]]);
-  P("Q4", T.q4, [[T.q4, ...CAM_E], [T.baja - 0.02, ...CAM_E], [T.baja + 0.55, ...CAM_40], [T.q4i, CAM_40[0], CAM_40[1], CAM_40[2] - 0.1, ...CAM_40.slice(3)]]);
+  P("Q4", T.q4, [[T.q4, ...CAM_E]]); P("Q4b", T.q4b, [[T.q4b, ...CAM_J]]);
+  P("Q4c", T.baja, [[T.baja, ...CAM_J]]);
+  P("Q4d", T.q4d, [[T.q4d, 0.12, 0.78, 2.05, 0.21, 0.64, 0.5, 42], [T.q4e, 0.13, 0.76, 1.92, 0.215, 0.63, 0.5, 42]]);   // lo que ve: el "40" en su mano
+  P("Q4e", T.q4e, [[T.q4e, ...CAM_40], [T.q4i, ...acerca(CAM_40, 0.12)]]);
   P("Q4i", T.q4i, [[T.q4i, ...CAM_E]]);
-  P("Q5", T.q5, [[T.q5, ...CAM_D], [T.p5, ...CAM_D], [T.m21, 0.05, 1.5, 2.36, 0.05, 1.5, 0, 52], [T.c, 0.05, 1.5, 2.32, 0.05, 1.5, 0, 52]]);
+  P("Q5", T.q5, [[T.q5, ...CAM_D], [T.p5, ...CAM_D], [T.m21, ...acerca(CAM_D, 0.1)], [T.c, ...acerca(CAM_D, 0.16)]]);
   P("C", T.c, [[T.c, 0, 0.74, 4.45, 0, 0.74, 0, 44], [DUR, 0, 0.74, 4.38, 0, 0.74, 0, 44]]);
 }
 armarPlanos();
@@ -773,13 +811,13 @@ const puno = (per, lado) => { per.raiz.updateMatrixWorld(true); return per.mano(
 function celEnMano(cel, per, lado, mira, alto = 0.1) { cel.position.copy(puno(per, lado)).add(V3(0, alto, 0.03)); _o3.position.copy(cel.position); _o3.lookAt(mira); cel.quaternion.copy(_o3.quaternion); }
 const caraW = (per) => { per.cabeza.updateMatrixWorld(true); return per.cabeza.localToWorld(V3(0, 0.25, 0.3)); };
 function ponerObjetos(t, pa, B) {
-  for (const k in BARRAS) { const b = BARRAS[k], on = Number(k) === B.kg; b.visible = on; b.userData.apoyos.visible = on && pa !== "C"; if (on) { b.position.set(B.x, B.y, B.z); b.rotation.set(0, B.ry, B.rz, "YXZ"); b.userData.apoyos.position.set(BX, 0, BZ); } }
+  for (const k in BARRAS) { const b = BARRAS[k], on = Number(k) === B.kg; b.visible = on; b.userData.apoyos.visible = on && Number(k) === 20 && pa !== "C"; if (on) { b.position.set(B.x, B.y, B.z); b.rotation.set(0, B.ry, B.rz, "YXZ"); b.userData.apoyos.position.set(BX, 0, BZ); } }
   for (const p of TODOS) { p.brazos.forEach((br, i) => { const l = i ? "D" : "I", a = p.raiz.visible && p.agarre && p.agarre[l], g = p.garras[i]; g.visible = !!a; br.mano.visible = !a; if (a) { g.position.copy(a.g); g.rotation.set(0, a.ry, a.rz, "YXZ"); } }); }
   // el ¡PUM!: saltan las mancuernas del fondo
-  SALTAN.forEach((g, i) => { let y = 0; for (const [a, k] of [[T.pum, 1], [T.cae, 0.6]]) { const d = 0.26 + i * 0.07, u = sg(t, a + 0.02 + i * 0.03, a + 0.02 + i * 0.03 + d); if (u > 0 && u < 1) y = Math.max(y, 4 * u * (1 - u) * 0.1 * k); } g.position.y = y; });
-  CEL.visible = pa === "Q1" || pa === "C"; if (pa === "Q1") { CEL.position.copy(puno(mauro, "D")).add(V3(0, 0.1, 0.03)); CEL.rotation.set(-0.1, -0.25, 0.06); } if (pa === "C") { const m = puno(nacho, "I").add(puno(nacho, "D")).multiplyScalar(0.5); celEnMano(CEL, nacho, "I", caraW(nacho)); CEL.position.copy(m).add(V3(0, 0.08, 0.02)); }
-  MARCO.visible = !(VER && LIMPIO) && pa !== "Q5" && pa !== "C"; MARCO.position.set(CAM_E[0], CAM_E[1], MZ);
-  { let u = -1; for (const a of [0, P2, T.q4]) if (t >= a - (a ? 0 : 1) && t < a + 0.6) u = a ? sg(t, a, a + 0.6) : 0.3 + 0.7 * sg(t, 0, 0.5); BRILLO.visible = u >= 0 && u < 1 && !(VER && LIMPIO); BRILLO.position.set(CAM_E[0] + lerp(-0.75, 0.75, u), CAM_E[1], MZ - 0.01); }
+  SALTAN.forEach((g, i) => { let y = 0; for (const [a, k] of [[T.pum, 1.2], [T.cae, 0.6]]) { const d = 0.26 + i * 0.07, u = sg(t, a + 0.02 + i * 0.03, a + 0.02 + i * 0.03 + d); if (u > 0 && u < 1) y = Math.max(y, 4 * u * (1 - u) * 0.1 * k); } g.position.y = y; });
+  CEL.visible = pa === "Q1" || pa === "Q1b" || pa === "C"; if (pa === "Q1b") { CEL.position.copy(CELP); CEL.rotation.set(-0.1, -0.1, 0.05); } if (pa === "Q1") { CEL.position.copy(puno(mauro, "D")).add(V3(0, 0.1, 0.03)); CEL.rotation.set(-0.1, -0.25, 0.06); } if (pa === "C") { const m = puno(nacho, "I").add(puno(nacho, "D")).multiplyScalar(0.5); celEnMano(CEL, nacho, "I", caraW(nacho)); CEL.position.copy(m).add(V3(0, 0.08, 0.02)); }
+  { const o = V3(...CAM_E.slice(0, 3)), d = V3(...CAM_E.slice(3, 6)).sub(o).normalize(); MARCO.visible = !(VER && LIMPIO) && GENERAL(pa); MARCO.position.copy(o).addScaledVector(d, MD); _o3.position.copy(MARCO.position); _o3.lookAt(o); MARCO.quaternion.copy(_o3.quaternion); }
+  { let u = -1; for (const a of [0, P2, T.q4]) if (t >= a - (a ? 0 : 1) && t < a + 0.6) u = a ? sg(t, a, a + 0.6) : 0.3 + 0.7 * sg(t, 0, 0.5); BRILLO.visible = u >= 0 && u < 1 && MARCO.visible; BRILLO.position.copy(MARCO.position).add(V3(lerp(-0.75, 0.75, u), 0, -0.01)); }
   const c = cansancio(t, pa); SUDOR.visible = c >= 0.5; for (const m of RUBOR) { m.color.set(0xe8968a).lerp(_col, c); m.opacity = lerp(0.55, 0.85, c); }
   PIEL_N.color.copy(PIEL_0).lerp(_colP, c * 0.42);
 }
@@ -806,7 +844,7 @@ function renderAt(tIn) {
   for (const [a, k] of [[T.pum, 1], [T.cae, 0.5]]) if (t >= a && t < a + 0.2) { const d = 0.02 * k * Math.cos((t - a) * 62) * (1 - (t - a) / 0.2); v[1] += d; v[4] += d; }   // la cámara tiembla con el ¡PUM!
   if (VER && VER.startsWith("cam:")) v = VER.slice(4).split(",").map(Number);
   if (window.__cam) v = window.__cam;
-  ponerCam(v, VER || window.__cam ? 0 : pa === "Q4" ? t - T.q4 : t); camera.updateMatrixWorld(true);
+  ponerCam(v, VER || window.__cam ? 0 : pa === "Q4" ? 0 : t); camera.updateMatrixWorld(true);
   ponerObjetos(t, pa, B); manosAbiertas(t, pa);
   if (SUDOR.visible) for (const g of GOTAS_N) { const w = g.getWorldPosition(new THREE.Vector3()), c = nacho.cabeza.localToWorld(V3(0, 0.276, 0)); g.visible = w.clone().sub(c).normalize().dot(camera.position.clone().sub(c).normalize()) > 0.42; }
   for (const p of TODOS) if (p.raiz.visible && p.ojoLejano) p.ojoLejano(camera.position);
@@ -819,22 +857,25 @@ function renderAt(tIn) {
     const dura = (k, a, b, per, o) => { if (t >= a - 0.04 && t < b) hablar(GL[k], per, ent(a - 0.04), o); };
     // una línea en dos tiempos: primero la mitad `a`, y al llegar el corte de la voz, la otra
     const etapas = (k, ti, hasta, per, o = {}, oa = o) => { if (t < ti - 0.04 || t >= hasta) return; const cs = CORTE[k], b = t >= ti + cs - 0.05; hablar(b ? GL[k] : GL[k + "a"], per, b ? 0.95 + 0.05 * bk(sg(t, ti + cs - 0.05, ti + cs + 0.12)) : ent(ti - 0.04), b ? o : oa); };
-    const NI = { x: 330, y: 372 }, MD = { x: 760, y: 372 }, X = 1e9;
-    if (pa === "P1" || pa === "P2") {
-      etapas("n1", T.n1, T.m2 - 0.06, nacho, { x: 400, y: 425 }, { x: 480, y: 425 });
-      dura("m2", T.m2, T.n3 - 0.05, mauro, { x: 660, y: 372 }); dura("n3", T.n3, T.m4 - 0.05, nacho, NI); dura("m4", T.m4, T.n5 - 0.2, mauro, MD);
-      dura("n5", T.n5, T.p3, nacho, { x: 290, y: 312 }); dura("m6", T.m6, T.p3, mauro, { x: 790, y: 312 });
-      dura("m7", T.m7, T.n8 - 0.05, mauro, { x: 690, y: 330 }); dura("n8", T.n8, fin("n8") + 0.14, nacho, { x: 370, y: 330 }); dura("m9", T.m9, X, mauro, { x: 720, y: 340 }); }
-    if (pa === "P3f") dura("n10", T.n10, X, nacho, { x: 440, y: 400 });
-    if (pa === "P4") dura("n11", T.n11, T.sale + 0.2, nacho, { x: 430, y: 372 });
-    if (pa === "P4r") { if (t >= T.rot && t < T.rot + 2.3) ponerGlobo(GL.plata, 540, 296, ent(T.rot), null, 2); dura("m12", T.m12, X, mauro, { x: 540, y: 330 }); }
-    if (pa === "Q1") { etapas("n13", T.n13, T.m14 - 0.05, nacho, { x: 390, y: 400 }, { x: 390, y: 435 }); etapas("m14", T.m14, X, mauro, { x: 700, y: 360 }, { x: 760, y: 400 }); }
-    if (pa === "Q1i") ponerGlobo(GL.celu, 540, 285, ent(T.q1i - 0.06), null, 2);
-    if (pa === "Q3") ponerGlobo(GL.panel, 540, 285, ent(T.q3 - 0.06), null, 2);
-    if (pa === "Q4i") ponerGlobo(GL.histo, 540, 285, ent(T.q4i - 0.06), null, 2);
+    const X = 1e9;
+    if (pa === "P1" || pa === "Q4") { const q = pa === "Q4", ti = q ? T.n1c : T.n1; if (q) dura("n1a", ti, X, nacho, { x: 440, y: 468 }); else if (t < T.n1 + CORTE.n1 - 0.05) hablar(GL.n1a, nacho, 1, { x: 440, y: 468 }); else if (t < T.p1b) hablar(GL.n1, nacho, 0.95 + 0.05 * bk(sg(t, T.n1 + CORTE.n1 - 0.05, T.n1 + CORTE.n1 + 0.12)), { x: 450, y: 480 }); }
+    if (pa === "P1b") { dura("m2", T.m2, T.n3 - 0.05, mauro, { x: 640, y: 350 }); dura("n3", T.n3, T.m4 - 0.05, nacho, { x: 400, y: 330 }); dura("m4", T.m4, X, mauro, { x: 760, y: 400 }); }
+    if (pa === "P2") { dura("n5", T.n5, X, nacho, { x: 270, y: 330 }); dura("m6", T.m6, X, mauro, { x: 800, y: 330 }); }
+    if (pa === "P3") { dura("m7", T.m7, T.n8 - 0.05, mauro, { x: 680, y: 330 }); dura("n8", T.n8, X, nacho, { x: 400, y: 330 }); }
+    if (pa === "P3m") dura("m9", T.m9, X, mauro, { x: 540, y: 330 });
+    if (pa === "P3f") dura("n10", T.n10, X, nacho, { x: 460, y: 470 });
+    if (pa === "P4") dura("n11", T.n11, T.sale + 0.04, nacho, { x: 440, y: 410 });
+    if (pa === "P4r" && t >= T.rot) ponerGlobo(GL.plata, 540, 300, ent(T.rot - 0.05), null, 2);
+    if (pa === "P4u") dura("m12", T.m12, X, mauro, { x: 540, y: 350 });
+    if (pa === "Q1") dura("n13a", T.n13, X, nacho, { x: 420, y: 480 });
+    if (pa === "Q1b") { if (t < T.m14 - 0.05) hablar(GL.n13, nacho, 0.95 + 0.05 * bk(sg(t, T.q1b, T.q1b + 0.15)), { x: 340, y: 462 }); etapas("m14", T.m14, X, mauro, { x: 720, y: 440 }, { x: 760, y: 440 }); }
+    if (pa === "Q1i") ponerGlobo(GL.celu, 540, 206, ent(T.q1i - 0.06), null, 2);
+    if (pa === "Q3") ponerGlobo(GL.panel, 540, 212, ent(T.q3 - 0.06), null, 2);
+    if (pa === "Q4i") ponerGlobo(GL.histo, 540, 206, ent(T.q4i - 0.06), null, 2);
     if (/^Q2/.test(pa)) { const n = pa === "Q2" ? 1 : pa === "Q2b" ? 2 : 3, ti = [T.q2, T.q2b, T.q2c]; for (let i = 0; i < n; i++) ponerGlobo(TIL[i], 550 + i * 178, 330, ent(ti[i] + 0.1), null, 1 + i); }
-    if (pa === "Q4") { etapas("n1", T.n1b, T.m7b - 0.05, nacho, { x: 400, y: 425 }, { x: 480, y: 425 }); dura("m7", T.m7b, T.n15 - 0.05, mauro, { x: 660, y: 372 }); dura("n15", T.n15, T.m16 - 0.05, nacho, { x: 440, y: 400 }); dura("m16", T.m16, T.baja + 0.12, mauro, { x: 780, y: 400 }); dura("n17", T.n17, X, nacho, { x: 480, y: 245 }); }
-    if (pa === "Q5") { dura("n18", T.n18, T.m19 - 0.05, nacho, { x: 420, y: 350 }); dura("m19", T.m19, T.n20 - 0.05, mauro, { x: 640, y: 360 }); dura("n20", T.n20, T.p5 + 0.1, nacho, { x: 400, y: 360 }); dura("m21", T.m21, X, mauro, { x: 600, y: 330 }); }
+    if (pa === "Q4b") { dura("m7", T.m7b, T.n15 - 0.05, mauro, { x: 660, y: 330 }); dura("n15", T.n15, T.m16 - 0.05, nacho, { x: 400, y: 330 }); dura("m16", T.m16, X, mauro, { x: 780, y: 330 }); }
+    if (pa === "Q4e") dura("n17", T.n17, X, nacho, { x: 500, y: 245 });
+    if (pa === "Q5") { dura("n18", T.n18, T.m19 - 0.05, nacho, { x: 420, y: 330 }); dura("m19", T.m19, T.n20 - 0.05, mauro, { x: 640, y: 340 }); dura("n20", T.n20, T.p5 + 0.1, nacho, { x: 400, y: 340 }); dura("m21", T.m21, X, mauro, { x: 600, y: 320 }); }
   }
   renderer.render(scene, camera);
 }

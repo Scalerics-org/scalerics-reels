@@ -17,7 +17,8 @@ v() {
   ffmpeg -loglevel error -y -i $in -filter_complex "$fc" -ar 48000 -ac 1 $out
 }
 # Elegidas por partes/rec/medidas.tsv (30-12; STT una sola vez, sin oído humano), el tono (f0.py) y los silencios (golpes.py)
-v 01-nacho-b  n1  1.10 1.99:2.31:0.24              # "Mauro, vengo hace cuatro meses. No veo cambios." (P1 y Q4: el MISMO audio)
+# n1: la misma toma con las dos frases invertidas (r1): "No veo cambios. Mauro, vengo hace cuatro meses." · n1c: "No veo cambios." sola (Q4, el MISMO audio)
+ffmpeg -loglevel error -y -i partes/rec/01-nacho-b.wav -filter_complex "[0]atrim=2.27,asetpts=PTS-STARTPTS,afade=t=in:d=0.01,atempo=1.10[b];[b]asplit[b1][b2];[0]atrim=0:2.06,asetpts=PTS-STARTPTS,afade=t=out:st=2.03:d=0.03,atempo=1.10[a];anullsrc=r=48000:cl=mono,atrim=0:0.10[s];[b1][s][a]concat=n=3:v=0:a=1[o]" -map "[o]" -ar 48000 -ac 1 assets/voice/n1.wav -map "[b2]" -ar 48000 -ac 1 assets/voice/n1c.wav
 v 02-mauro-a  m2  1.06                             # "¿Cuántas veces viniste?"
 v 03-nacho-b  n3  1.0                              # "Cuatro meses."
 v 04-mauro-a  m4  1.0                              # "¿Veces?"

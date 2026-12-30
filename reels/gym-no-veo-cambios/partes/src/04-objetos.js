@@ -2,7 +2,7 @@
 // LA BARRA: el objeto protagonista. Un eje de metal y dos cilindros acostados; el número va en la CARA CURVA que mira a la cámara
 // (un parche de la misma curva, centrado al frente). Origen en el centro del eje.
 // =====================================================================================================
-const YA = 0.4, YH = 0.475, X0 = 0.32;            // el eje en los apoyos, el eje con los brazos colgando, dónde empiezan los cilindros
+const YA = 0.4, YH = 0.6, YP = 0.31, X0 = 0.32;   // el eje: en los apoyos (la de 20) · en el aire, "como una bolsa del súper" · la de 40 en el piso. X0: dónde empiezan los cilindros
 const KG = {
   40: { r: 0.3, w: 0.47, c: 0x16243d, t: "#f7f5ec", aro: C.g },
   35: { r: 0.265, w: 0.43, c: 0x2c4268, t: "#f7f5ec", aro: C.cr },
@@ -50,9 +50,8 @@ function crearGarra(piel, s) {
 // =====================================================================================================
 // EL MARCO DEL ESPEJO: cuatro listones fijos en el mundo, entre la cámara y ellos; y el brillo que cruza
 // =====================================================================================================
-const MAR = { a: 0.2915, b: 0.5315 };
+const MAR = { a: 0.2915, b: 0.5315 }, MD = 1.35;
 const MARCO = new THREE.Group(), BRILLO = new THREE.Group(); scene.add(MARCO, BRILLO);
-const MZ = 3.1;
 { const cr = new THREE.MeshBasicMaterial({ color: 0xf3f1e8, toneMapped: false }), so = new THREE.MeshBasicMaterial({ color: 0xc9c6b6, toneMapped: false }), ve = new THREE.MeshBasicMaterial({ color: 0x4fcf0e, toneMapped: false });
   const L = (w, h, m, x, y, z) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(x, y, z); MARCO.add(o); };
   const a = MAR.a, b = MAR.b, g = 0.2;   // medio ancho y medio alto del vidrio en z = MZ
