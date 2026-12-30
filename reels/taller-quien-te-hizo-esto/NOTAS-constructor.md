@@ -74,3 +74,10 @@ P4b 14,31 (era 14,06) · Q2 31,56 · Q2w 33,96 · Q3 36,39 (corta 36,83) · Q3s 
 - **Medidas:** voz-resto mínimo 11,7 LU (8,2 con máximos del tramo; mediana 26,4); sin voz, máximo -31,1. check: 0 errores. STT: nada nuevo (71 s).
 - **Pasadas:** snapshots cada 0,5 s y a cada lado de cada corte (salió el rollito suelto sobre la manga y la punta oscura junto a la tablet); después, sobre el mp4, cada 0,5 s desde 0,25 y a cada lado de cada corte, sin nada nuevo.
 - **Render de revisión (15 fps):** 788 cuadros, 52,53 s, -14,00 LUFS, pico -3,05 dBTP, posterior al último cambio. Falta el de 30 fps: `bash paso10.sh`.
+
+# Retoque r2 (30-12; mismos tiempos y voces, 52,5 s)
+- **P4:** la puerta del beige tiene panel de borde recto y tapa el torso de Graciela (recorte a la altura del borde), mano apoyada en el borde, sin espejo de ese lado. · **Q3:** el alicate se retira antes de que el moñito pase adelante. · **Q5l:** cámara corrida, sin la tira gris; sonrisa sin huecos.
+- Colas cortas sin sombra doble · puño de la campera de Walter sobre la muñeca · Graciela sin patillas sueltas · brida donde el caño entra a la panza · "Cobrado ✓" en `T.q3s + 0.05` (se ve 0,9 s).
+- **Clic del alicate:** `k-metal-click.wav` tiene el golpe a 0,095 s de su inicio y sonaba tres cuadros tarde: ahora cae con el cierre.
+- **Render final (30 fps):** 9 min, 1575 cuadros, 52,5 s, -14,00 LUFS, pico -3,1 dBTP, lineal. check: 0 errores. Después del render cambió solo la pista (ese clic), pegada con `SINRENDER=1 bash paso10.sh`. Mirado: cada 0,5 s, tres cuadros en cada corte, 11,6-14,37 y 36,6-37,57 cuadro por cuadro.
+- **Queda:** en 11,7 el auto entra chico · nadie escuchó las voces ("moñito", "Aguantó, ¿eh?", "Comentá").

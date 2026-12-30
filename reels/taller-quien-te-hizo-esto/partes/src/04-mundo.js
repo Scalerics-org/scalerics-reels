@@ -80,6 +80,7 @@ const SW = 0.92, SH = 0.15, SD = 0.17;                          // largo y semie
   SIL.add(tubo([V3(-SW / 2, 0.0, 0), V3(-SW / 2 - 0.09, 0.0, -0.03), V3(-SW / 2 - 0.12, 0.06, -0.18), V3(-SW / 2 - 0.11, 0.2, -0.4), V3(-SW / 2 - 0.1, 0.42, -0.6), V3(-SW / 2 - 0.1, 0.62, -0.7)], 0.043, false, METAL2));
   SIL.add(tubo([V3(SW / 2, 0.0, 0), V3(SW / 2 + 0.08, 0.005, 0.01), V3(SW / 2 + 0.11, 0.01, 0.1), V3(SW / 2 + 0.115, 0.0, 0.34)], 0.045, false, METAL)); { const a = mesh(new THREE.TorusGeometry(0.045, 0.012, 10, 24), METAL, SW / 2 + 0.115, 0.0, 0.34); SIL.add(a); const b = mesh(new THREE.CircleGeometry(0.04, 24), OSCURO, SW / 2 + 0.115, 0.0, 0.342); SIL.add(b); }
 }
+ESC.add(caja(0.19, 0.03, 0.2, METAL2, -SW / 2 - 0.1, -0.012, -0.62, 0.012)); { const c = mesh(new THREE.CylinderGeometry(0.066, 0.066, 0.05, 28), METAL, -SW / 2 - 0.1, -0.045, -0.6); ESC.add(c); }   // (r2) la brida por donde el caño entra a la panza
 const GAP = 0.34;                                               // de la panza al lomo del silenciador, con alambre
 // una atadura completa: el gancho en la panza, el alambre que sube, el moñito adelante y la vuelta que abraza el silenciador
 function crearAtadura(xk = 0) {
@@ -90,7 +91,7 @@ function crearAtadura(xk = 0) {
   const yc = -GAP - SH, media = (s) => { const x = s < 0 ? -0.017 : 0, v = [V3(x * 0.3, yk, zk)]; for (let i = 0; i <= 12; i++) { const a = 0.42 + (i / 12) * (Math.PI - 0.42); v.push(V3(x * Math.max(0, 1 - i / 8), yc + Math.cos(a) * (SH + 0.01), s * Math.sin(a) * (SD + 0.01))); } return tubo(v, R_AL, false, ALAM, 70); };
   const ad = media(1), at = media(-1); g.add(ad, at);
   // cortado (Q3), c = segundos desde el corte (o -1): el moñito salta hacia adelante y cae con su media vuelta; la de atrás cae por detrás
-  g.userData.corta = (c) => { const f = c < 0 ? 0 : c, z = 0.17 * (1 - Math.pow(1 - Math.min(1, f / 0.12), 2)), y = -4.6 * Math.pow(Math.max(0, f - 0.05), 2); m.position.set(0.05 * f, yk + y, zk + z); m.rotation.set(0, 0, -1.1 * f); arr.position.set(0.05 * f, y, z); ad.position.set(0, y, 0.6 * z); ad.rotation.x = 0.5 * f; at.position.set(0, y * 1.15, -0.05 * f); };
+  g.userData.corta = (c) => { const f = c < 0 ? 0 : c, z = 0.18 * Math.min(1, f / 0.2) ** 1.6, y = -4.6 * Math.pow(Math.max(0, f - 0.05), 2); m.position.set(0.05 * f, yk + y, zk + z); m.rotation.set(0, 0, -1.1 * f); arr.position.set(0.05 * f, y, z); ad.position.set(0, y, 0.6 * z); ad.rotation.x = 0.5 * f; at.position.set(0, y * 1.15, -0.05 * f); };
   g.userData.monito = m; return sombras(g);
 }
 const ATA1 = crearAtadura(0), ATA2 = crearAtadura(0); ESC.add(ATA1, ATA2);
@@ -119,6 +120,8 @@ const PARAG = new THREE.Group(); let MONI_G;
   PARAG.add(trenza(V3(0.47, 0.475, L / 2 + 0.06), V3(0.47, 0.325, L / 2 + 0.155), 2.2, 0.0098, 0.011)); PARAG.add(tubo([V3(0.47, 0.31, L / 2 + 0.16), V3(0.475, 0.2, L / 2 + 0.165), V3(0.47, 0.1, L / 2 + 0.13), V3(0.47, 0.06, L / 2 + 0.06)], 0.0105));
   sombras(PARAG);
 }
+// (r2) la puerta del conductor con la ventanilla baja: panel de borde recto (tapa el torso de Graciela). Sin el espejo de ese lado
+{ const c = mat(0xcbb78c, 0.42), X = autoG.userData.W / 2; autoG.add(caja(0.07, 0.34, 0.98, c, X - 0.02, 0.655, 0.1, 0.02)); autoG.add(caja(0.1, 0.035, 0.98, M.navy3, X - 0.03, 0.825, 0.1, 0.012)); sombras(autoG); autoG.children.filter((o) => o.isMesh && Math.abs(o.position.y - 0.9) < 1e-6 && o.position.x > 0.7).forEach((o) => (o.visible = false)); }
 // ---- el rollito de alambre que Óscar saca del bolsillo (P5) ----
 const ROLLO = new THREE.Group(); scene.add(ROLLO); for (let i = 0; i < 6; i++) { const t = mesh(new THREE.TorusGeometry([0.066, 0.056, 0.07, 0.06, 0.064, 0.053][i], 0.0075, 8, 30), ALAM, [0, 0.006, -0.004, -0.007, 0.004, 0][i], [0, -0.006, 0.005, 0.004, 0.007, -0.003][i], -0.025 + i * 0.011); t.rotation.set([0.1, -0.12, 0.05, 0.16, -0.08, 0.1][i], [0.12, 0.05, -0.14, 0.02, 0.1, -0.1][i], 0); ROLLO.add(t); } ROLLO.add(tubo([V3(0.062, 0, 0), V3(0.09, 0.05, 0.01), V3(0.13, 0.07, 0.0)], 0.0085, false, ALAM, 14)); sombras(ROLLO);
 // ---- (r1) el alicate de corte (Q3): bocas en cuña con filo, bulón y mangos rojos curvos. Boca hacia +y, origen en la punta. u = apertura ----

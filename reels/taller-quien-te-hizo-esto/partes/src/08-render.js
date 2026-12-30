@@ -26,10 +26,10 @@ const PIERNAS_G = []; graciela.raiz.traverse((o) => { if (!o.isMesh && Math.abs(
 const BRAZO_G = crearBrazoLibre(ELENCO.clienta.piel, MARCA.g); BRAZO_G.mano.visible = false; const PUNO_G = crearManoAgarra(ELENCO.clienta.piel, true, 0.35, 0.5, 0.3); scene.add(PUNO_G);
 const FUERA_G = autoG.userData.cab.children.filter((o) => (o.material === ML.interior && o.position.z > 0) || (o.material === ML.vidrio && o.position.x > 0.5 && o.position.z > 0));
 function ponerAsomada(on, t) {   // (r1) sin recorte: el cuerpo está sentado adentro y sale por el hueco; la puerta tapa lo de abajo. El antebrazo se apoya en el borde
-  CORTE_G.constant = 99; BRAZO_G.g.visible = PUNO_G.visible = on; if (!on) return;
-  const c = CAR_G(t), ys = 1.02, P = (a, y, b) => AWc(c, a, y, b); esconderBrazo(graciela, 0); { const b = graciela.brazos[1]; for (const o of [b.codo, b.ante, b.puno, b.mano]) o.visible = false; }   // el otro antebrazo queda adentro del auto
-  ponerBrazoLibre(BRAZO_G, hombroW(graciela, 0), P(1.06, ys + 0.03, -0.2), P(1.03, ys + 0.045, 0.2), P(1, 0, 1).sub(P(1, 0, 0)), V3(0, 1, 0)); BRAZO_G.mano.visible = false;
-  PUNO_G.position.copy(P(1.03, ys + 0.045, 0.2)); PUNO_G.scale.set(-1.15, 1.15, 1.15); orientar(PUNO_G, P(1, 0, 1).sub(P(1, 0, 0)), V3(0, -1, 0));
+  CORTE_G.constant = on ? -1.0 : 99; BRAZO_G.g.visible = PUNO_G.visible = on; if (!on) return;
+  const c = CAR_G(t), ys = 1.027, P = (a, y, b) => AWc(c, a, y, b); esconderBrazo(graciela, 0); { const b = graciela.brazos[1]; for (const o of [b.codo, b.ante, b.puno, b.mano]) o.visible = false; }   // el otro antebrazo queda adentro del auto
+  ponerBrazoLibre(BRAZO_G, hombroW(graciela, 0), P(0.97, ys + 0.055, -0.22), P(0.93, ys + 0.055, 0.16), P(1, 0, 1).sub(P(1, 0, 0)), V3(0, 1, 0)); BRAZO_G.mano.visible = false;
+  PUNO_G.position.copy(P(0.93, ys + 0.042, 0.16)); PUNO_G.scale.set(-1.15, 1.15, 1.15); orientar(PUNO_G, P(1, 0, 1).sub(P(1, 0, 0)), V3(0, -1, 0));
 }
 // ---- brazos sueltos, pinzas y celulares ----
 const CAMISA_O = 0x36568c, PIEL_O = ELENCO.oscar.piel;
@@ -42,7 +42,8 @@ const MANO_AL = new THREE.Group(); scene.add(MANO_AL);
 { const m = mat(PIEL_O, 0.55), som = mat(new THREE.Color(PIEL_O).multiplyScalar(0.88).getHex(), 0.6), cap = (r, a, c, q = m) => { const d = c.clone().sub(a), o = mesh(new THREE.CapsuleGeometry(r, d.length(), 6, 14), q); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); MANO_AL.add(o); };
   MANO_AL.add(mesh(rbox(0.2, 0.19, 0.07, 0.032, 4), m, 0.0, 0.05, -0.06)); for (let i = 0; i < 4; i++) { const y = 0.13 - i * 0.046, q = i % 2 ? som : m; cap(0.024, V3(0.1, y, -0.05), V3(0.118, y, 0.02), q); cap(0.0235, V3(0.118, y, 0.02), V3(0.05, y - 0.002, 0.052), q); cap(0.0225, V3(0.05, y - 0.002, 0.052), V3(-0.012, y - 0.004, 0.044), q); }
   cap(0.028, V3(-0.09, 0.02, -0.04), V3(-0.118, 0.09, 0.008)); cap(0.025, V3(-0.118, 0.09, 0.008), V3(-0.108, 0.155, 0.03)); const mg = mesh(new THREE.CylinderGeometry(0.085, 0.1, 0.5, 24), mat(CAMISA_O, 0.7), 0.0, -0.32, -0.05); MANO_AL.add(mg); const pu = mesh(new THREE.TorusGeometry(0.08, 0.021, 10, 26).rotateX(Math.PI / 2), mat(CAMISA_O, 0.7), 0, -0.07, -0.05); MANO_AL.add(pu); sombras(MANO_AL); }
-const SUELTOS = [MANO_AL].concat([PIN_R, PIN_K, PIN_A, PIN_B, PIN_L, CEL_W, CEL_G, HOJA, ROLLO, ALIC, LLAVE, BRAZO_I.g, BRAZO_D.g]);
+const MANGA_W = mesh(new THREE.SphereGeometry(0.066, 24, 18), mat(MARCA.cr2, 0.8)); scene.add(MANGA_W);   // (r2) el puño de la campera sobre la muñeca
+const SUELTOS = [MANO_AL, MANGA_W].concat([PIN_R, PIN_K, PIN_A, PIN_B, PIN_L, CEL_W, CEL_G, HOJA, ROLLO, ALIC, LLAVE, BRAZO_I.g, BRAZO_D.g]);
 // lleva el brazo i del personaje a un brazo suelto que toca `punto` (mundo) apuntando en `dir`; d = 0 en su lugar, 1 tocando
 function tocar(B, per, i, punto, dir, dorso, d, codo, k = 1.15) {
   if (d <= 0.01) return; const S = hombroW(per, i), W0 = manoPos(per, i), E0 = per.brazos[i].codo.getWorldPosition(V3(0, 0, 0)); esconderBrazo(per, i);
@@ -111,10 +112,10 @@ function renderAt(tIn) {
       ponerBrazoLibre(BRAZO_I, hombroW(oscar, 0), hombroW(oscar, 0).lerp(h, 0.5).add(V3(0.1, -0.16, 0.06)), h, V3(0, 1, 0), V3(0, 0, 1)); esconderBrazo(oscar, 0); BRAZO_I.mano.visible = false;
       PIN_R.updateMatrixWorld(true); ROLLO.scale.setScalar(1.12); ROLLO.rotation.set(-0.12, 0.25, -2.6 + b); ROLLO.position.copy(PIN_R.position).add(V3(0.01, 0.063, 0.004));
     }
-    if (pa === "Q2w") { const h = manoPos(walter, 0); walter.brazos[0].mano.visible = walter.brazos[0].puno.visible = false; CEL_W.visible = true; CEL_W.scale.setScalar(1.15); CEL_W.rotation.set(-0.35, Math.PI + 0.45, 0, "YXZ"); CEL_W.position.set(0, 0, 0); { const q = objW(CEL_W, CEL_W.userData.muneca); CEL_W.position.copy(h).sub(q); } }
+    if (pa === "Q2w") { const h = manoPos(walter, 0); walter.brazos[0].mano.visible = walter.brazos[0].puno.visible = false; CEL_W.visible = MANGA_W.visible = true; MANGA_W.position.copy(h); CEL_W.scale.setScalar(1.15); CEL_W.rotation.set(-0.35, Math.PI + 0.45, 0, "YXZ"); CEL_W.position.set(0, 0, 0); { const q = objW(CEL_W, CEL_W.userData.muneca); CEL_W.position.copy(h).sub(q); } }
     if (pa === "Q4") { const h = manoPos(graciela, 1); graciela.brazos[1].mano.visible = false; CEL_G.visible = true; CEL_G.scale.setScalar(1.95); CEL_G.position.set(0, 0, 0); CEL_G.lookAt(CAMV().sub(h)); CEL_G.rotateZ(0.06); { const q = objW(CEL_G, CEL_G.userData.muneca); CEL_G.position.copy(h).sub(q); } }
     if (pa === "Q3") {   // (r1) entra abierto, muerde la trenza, cierra: clic. El moñito salta y cae con su media vuelta, el silenciador baja un poco y el alicate se va
-      const c = T.corta, u = eio(sg(t, T.q3 - 0.05, T.q3 + 0.28)), v = eio(sg(t, c + 0.18, c + 0.5)); ALIC.visible = MANO_AL.visible = true; const pto = ESC.localToWorld(V3(0.0, -0.088, 0.02));
+      const c = T.corta, u = eio(sg(t, T.q3 - 0.05, T.q3 + 0.28)), v = 1 - Math.pow(1 - sg(t, c + 0.02, c + 0.24), 2); ALIC.visible = MANO_AL.visible = true; const pto = ESC.localToWorld(V3(0.0, -0.088, 0.02));
       ALIC.position.copy(pto).add(V3(0.42 * (1 - u) + 0.35 * v - 0.012, 0.02 * (1 - u), 0.05)); ALIC.rotation.set(0, 0, 1.36); ALIC.scale.setScalar(0.88); const ab = lerp(0.27, 0.015, eio(sg(t, c - 0.1, c))); for (const b of ALIC_B) b.rotation.z = b.userData.s * -ab;
       ALIC.updateMatrixWorld(true); MANO_AL.position.copy(objW(ALIC, V3(0.0, -0.4, 0.0))); MANO_AL.rotation.set(0, 0, 1.36);
       if (t >= c) { ATA1.userData.corta(t - c); const q = 1 - Math.exp(-(t - c) * 16); SIL.position.y -= 0.045 * q; SIL.rotation.z = 0.045 - 0.05 * q * Math.cos((t - c) * 14) * Math.exp(-(t - c) * 3); }
@@ -159,7 +160,7 @@ function globos(t, pa) {
   if (pa === "P4b") { if (t < T.rot - 0.02) ponerGlobo(GL.g9, 540, 400, 1, [900, 60], 1); if (t < T.rot) GL.g9.userData.cola.visible = false; if (t >= T.rot) ponerGlobo(ROT_.plata, 540, 420, ent(T.rot), null, 3); }
   if (pa === "Q1m") arriba("m7", maxi, T.m7b); if (pa === "Q1o") arriba("o8", oscar, T.o8b, { dx: 170, sobre: 60 });
   if (pa === "Q2w") doble("w11a", "w11", walter, T.w11, 0.62, { sube: true });
-  if (pa === "Q3s") ponerGlobo(ROT_.cobrado, 540, 1520, ent(T.q3s + 0.2), null, 3);
+  if (pa === "Q3s") ponerGlobo(ROT_.cobrado, 540, 1520, ent(T.q3s + 0.05), null, 3);
   if (pa === "Q4") arriba("g12", graciela, T.g12);
   if (pa === "Q5") { if (t < T.w2b - 0.06) doble("o13a", "o13b", oscar, T.o13, CORTE.o13, { dx: 60 }); else abajo("w2", walter, T.w2b, { cy: Y_B + 45 }); }
   if (pa === "Q5o") abajo("o14", oscar, T.o14, { dx: 60, cy: Y_B + 45 }); if (pa === "Q5w") abajo("w15", walter, T.w15, { dx: -40, cy: Y_B + 45 });

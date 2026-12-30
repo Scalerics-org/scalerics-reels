@@ -314,7 +314,7 @@ whoosh(T.q1t - 0.04, -46); pop(T.q1t + 0.34, -42); toque(T.guarda, -37); ding(T.
 // Q2 · el celular
 noti(T.q2 + 0.06, -38); pop(T.q2 + 0.3, -43); pop(T.q2 + 0.55, -44); whoosh(T.q2w - 0.04, -50); voz("w11", T.w11, 0.5, { fin: 0.1 }); toque(T.toque, -37); s("sfx/pop.mp3", T.toque + 0.2, 0, { desde: 0.11, techo: -38 }); ding(T.toque + 0.28, -40);
 // Q3 · corta y queda el nuevo
-whoosh(T.q3 - 0.04, -47); calle(T.q3, T.q5o, -49); calle(T.q5w, DUR, -49); s("sfx/k-metal-click.wav", T.corta, 0, { techo: -38 }); s("sfx/fs-clinc-cae.wav", T.corta + 0.14, 0, { techo: -45, dur: 0.4, fin: 0.2 }); s("sfx/k-metal-medio-1.wav", T.q3s + 0.02, 0, { techo: -40, dur: 0.35, fin: 0.12 }); ding(T.q3s + 0.24, -42);
+whoosh(T.q3 - 0.04, -47); calle(T.q3, T.q5o, -49); calle(T.q5w, DUR, -49); s("sfx/k-metal-click.wav", T.corta - 0.095, 0, { techo: -38 }); s("sfx/fs-clinc-cae.wav", T.corta + 0.14, 0, { techo: -45, dur: 0.4, fin: 0.2 }); s("sfx/k-metal-medio-1.wav", T.q3s + 0.02, 0, { techo: -40, dur: 0.35, fin: 0.12 }); ding(T.q3s + 0.09, -42);
 // Q4
 whoosh(T.q4 - 0.04, -46); voz("g12", T.g12, 0.5); whoosh(T.q4t - 0.04, -46); toque(T.q4t + 0.06, -42); s("sfx/k-tick-1.wav", T.q4t + 0.36, 0, { techo: -42, lp: 5000 }); s("sfx/k-chapa-pesada.wav", T.sinf, 0, { techo: -42, dur: 0.35, fin: 0.15 }); ding(T.sinf + 0.04, -36);
 // Q5
