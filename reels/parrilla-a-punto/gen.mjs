@@ -43,23 +43,23 @@ T.p1 = 0; T.sube = 1.35; T.w1 = 0.06; T.s2 = r2(fin("w1") + 0.02); T.f3 = r2(fin
 T.p2 = r2(fin("f3") + 0.14); T.f4 = r2(T.p2 + 0.02); T.r5 = r2(fin("f4") + 0.1); T.f6 = r2(fin("r5") + 0.32); T.menos = r2(T.f6 + CORTE.f6);
 T.p2g = r2(fin("f6") + 0.04); T.r7 = r2(T.p2g + 0.78);
 // P3 · 21:58: los dos cambiados · el cruce de platos · prueban, se frenan, se miran · a coro
-T.p3 = r2(fin("r7") + 0.26); T.w8 = r2(T.p3 + 0.22); T.s9 = r2(fin("w8") + 0.08);
+T.p3 = r2(fin("r7") + 0.2); T.w8 = r2(T.p3 + 0.16); T.s9 = r2(fin("w8") + 0.08);
 T.p3x = r2(fin("s9") + 0.08); T.cruza = r2(T.p3x + 0.16); T.p3c = r2(T.p3x + 1.06); T.coro = r2(T.p3c + 0.78);
 // P4 · "¿Y? ¿A punto?" · la pausa · "De irse." · la plata
 T.p4 = r2(fin("coro") + 0.26); T.r11 = r2(T.p4 + 0.08); T.f12 = r2(fin("r11") + 0.58);
 T.p4p = r2(fin("f12") + 0.2); T.rot = r2(T.p4p + 0.1); T.sting = r2(T.p4p + 1.75);
-const P1 = r2(T.p4p + 2.3);
-const P2 = r2(P1 + LEN.nar + 0.12);
+const P1 = r2(T.p4p + 2.26);
+const P2 = r2(P1 + LEN.nar + 0.08);
 // ---- parte 2 ----
 // Q1 · los celulares · la pantalla de Walter · barrido · la de Susana
 T.q1 = P2; T.q1w = r2(P2 + 0.68); T.toc1 = r2(T.q1w + 1.2); T.w14 = r2(T.toc1 - 0.04); T.barr = r2(fin("w14") + 0.42); T.toc2 = r2(T.barr + 0.9); T.s15 = r2(T.toc2 - 0.04);
 // Q2 · "Raúl, dos a punto." · la pantalla de la parrilla · "Son distintos."
-T.q2 = r2(fin("s15") + 0.42); T.f16 = r2(T.q2 + 0.08); T.q2i = r2(fin("f16") + 0.06); T.q2r = r2(T.q2i + 1.85); T.r17 = r2(T.q2r + 0.34);
+T.q2 = r2(fin("s15") + 0.42); T.f16 = r2(T.q2 + 0.08); T.q2i = r2(fin("f16") + 0.06); T.q2r = r2(T.q2i + 1.76); T.r17 = r2(T.q2r + 0.34);
 // Q3 · 21:58: cada plato a su silla · desde arriba · "A punto." "A punto." · la mirada cruzada · "Buen provecho."
 T.q3 = r2(fin("r17") + 0.24); T.q3i = r2(T.q3 + 1.0); T.q3b = r2(T.q3i + 1.35); T.w18 = r2(T.q3b + 0.36); T.s19 = r2(fin("w18") + 0.1);
 T.mir = r2(fin("s19") + 0.12); T.w20 = r2(T.mir + 0.6); T.s21 = r2(fin("w20") + 0.24);   // (Fabián los oyó: sonríe. "Buen provecho." y el resumen del sábado quedaron afuera por duración)
 // Q5 · "¿Cómo venís, Raúl?" · la pausa · "De irme."
-T.q5 = r2(fin("s21") + 0.6); T.f23 = r2(T.q5 + 0.12); T.r24 = r2(fin("f23") + 0.1); T.f25 = r2(fin("r24") + 0.18); T.q5r = r2(fin("f25") + 0.32); T.r26 = r2(fin("f25") + 0.68);
+T.q5 = r2(fin("s21") + 0.52); T.f23 = r2(T.q5 + 0.12); T.r24 = r2(fin("f23") + 0.1); T.f25 = r2(fin("r24") + 0.18); T.q5r = r2(fin("f25") + 0.32); T.r26 = r2(fin("f25") + 0.68);
 // C · Raúl a cámara
 T.c = r2(fin("r26") + 0.38); T.r27 = r2(T.c + 0.02);
 T.palabra = r2(T.r27 + 0.56);

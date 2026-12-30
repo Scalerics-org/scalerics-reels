@@ -43,7 +43,7 @@ v 23-fabian-c   f23 1.08                      # "¿Cómo venís, Raúl?"
 v 24-raul-b     r24 1.08 0.231:0.438:0.09      # "A punto."
 v 25-fabian-a   f25 1.0                       # "¿A punto de qué?"
 v 26-raul-b     r26 1.0                       # "De irme."
-v 27-raul-a     r27 1.05 1.095:1.393:0.1      # "Comentá JUGOSO y te mando cómo funciona."
+v 27-raul-a     r27 1.08 1.095:1.393:0.1      # "Comentá JUGOSO y te mando cómo funciona."
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i $f -af "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse" -ar 48000 -ac 1 partes/tmp/n.wav
@@ -55,7 +55,7 @@ python3 partes/coro.py; rm assets/voice/c[ws].wav   # Walter y Susana a coro, al
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/rec/pal-27-raul-a.json","assets/voice/palabras-r27.json",1.05,[[1.095,1.393,0.1]]);
+esc("partes/rec/pal-27-raul-a.json","assets/voice/palabras-r27.json",1.08,[[1.095,1.393,0.1]]);
 esc("partes/rec/pal-13-narrador-b.json","assets/voice/palabras-nar.json",1.1,[[0.656,0.831,0.06],[2.122,2.406,0.12]]);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

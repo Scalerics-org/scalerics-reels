@@ -130,7 +130,7 @@ const PIZ = { x: 2.82, y: 1.7, z: GZ + 0.06, w: 0.8, h: 1.15 };   // la pizarra 
 const PUERTA = { x: 2.95, w: 1.0 };
 const NOCHE = new THREE.MeshBasicMaterial({ color: 0x142340 });
 const MADERA = mat(0x7a5638, 0.62), MADERA2 = mat(0x94704a, 0.6), HIERRO = mat(0x1d1f24, 0.55, { metalness: 0.35 }), CHAPA = mat(0x4a6696, 0.45, { metalness: 0.25 });
-const PARED = mat(0xdcd7c6, 0.95), BOIS = mat(0x2a4066, 0.75), BOIS2 = mat(0x3a5482, 0.75), HB = 1.16;   // pared crema arriba, boiserie navy hasta el hombro, franja verde fina
+const PARED = mat(0xe6e4da, 0.95), BOIS = mat(0x2a4066, 0.75), BOIS2 = mat(0x3a5482, 0.75), HB = 1.16;   // pared crema arriba, boiserie navy hasta el hombro, franja verde fina
 const mantelT = lienzo(256, 256, (x, w) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, w); x.fillStyle = "#e9e6d8"; x.fillRect(w * 0.42, 0, w * 0.16, w); /* mantel navy liso con el camino crema */ });
 mantelT.wrapS = mantelT.wrapT = THREE.RepeatWrapping; mantelT.repeat.set(1, 1);
 const MANTEL = new THREE.MeshStandardMaterial({ map: mantelT, roughness: 0.9 });

@@ -37,10 +37,19 @@ function crearInserto(nombre, IW, IH, cx, cy, tipo) {
   L.sort((a, b) => a.getWorldPosition(_m).z - b.getWorldPosition(new THREE.Vector3()).z).forEach((o) => (o.userData.orden = n++));
   pegarACamara(I.g, camera, 10); I.g.visible = false; INSERTOS[nombre] = I; return I;
 }
-// el mismo celular en los cinco: franja libre abajo para la burbuja o el rótulo (y 1420-1620)
-for (const n of ["gaston", "uno", "aprobar", "hoy"]) crearInserto(n, 880, 1130, 540, 802, "navy");
-function ponerInserto(nombre, dibujo, t, zoom = 1) {
-  const I = INSERTOS[nombre], k = halfK(); I.g.visible = true; I.g.position.set(0, 0, -1); I.g.scale.setScalar(k * PXK * zoom);
+// LAS FOTOS DEL PUNTO: el mismo entrecot de la mesa, en un plato, dibujado una sola vez al cargar con el mismo renderer y copiado a un lienzo
+const FOTOS = (() => {
+  const E = new THREE.Scene(); E.background = new THREE.Color(0x33507c); E.environment = ENTORNO; E.environmentIntensity = 0.5;
+  const l = new THREE.DirectionalLight(0xfff4e4, 2.0); l.position.set(-1.2, 2.4, 1.6); E.add(l, new THREE.HemisphereLight(0xffffff, 0x8a8070, 1.7));
+  const pl = crearPlato(0.29); E.add(pl); const e = crearEntrecot(1); e.scale.setScalar(1.06); e.position.set(0, 0.155, 0.055); e.rotation.x = -0.6; E.add(e);
+  const c = new THREE.PerspectiveCamera(31, 1080 / 1920, 0.05, 10), F_ = {}; c.position.set(0, 0.92, 1.28); c.lookAt(0, 0.145, 0.0); const som = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false;
+  for (const n of [1, 2, 3, 4]) { nivelDe(e, n); renderer.render(E, c); const k = document.createElement("canvas"); k.width = 1080; k.height = 1080; k.getContext("2d").drawImage(canvas, 0, 420, 1080, 1080, 0, 0, 1080, 1080); F_[n] = k; }
+  renderer.shadowMap.enabled = som; return F_;
+})();
+// los insertos: celular grande, con aire abajo para la burbuja (y 1500-1640)
+for (const n of ["eligeW", "eligeS", "comanda"]) crearInserto(n, 900, 1230, 540, 806, "navy");
+function ponerInserto(nombre, dibujo, t, zoom = 1, dx = 0) {
+  const I = INSERTOS[nombre], k = halfK(); I.g.visible = true; I.g.position.set(dx * k, 0, -1); I.g.scale.setScalar(k * PXK * zoom);
   const c = Math.round(t * 30); if (CLV[nombre] !== c) { CLV[nombre] = c; const x = I.tex.userData.x; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; dibujo(x, I.IW, I.IH, t); I.tex.needsUpdate = true; }
 }
 const cabT = (x, W, a, b, H = 236) => { x.fillStyle = NV2; x.fillRect(0, 0, W, H); x.fillStyle = G_; x.fillRect(0, H, W, 12); x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = G_; x.font = F(800, 54); x.fillText(a, 48, 72); x.fillStyle = CR_; ajustar(x, b, 900, 92, W - 92); x.fillText(b, 46, 156); };
@@ -51,48 +60,32 @@ const toqueT = (t, a) => 1 - 0.05 * Math.sin(Math.PI * sg(t, a - 0.02, a + 0.14)
 const escalar = (x, cx, cy, s, f) => { x.save(); x.translate(cx, cy); x.scale(s, s); x.translate(-cx, -cy); f(); x.restore(); };
 const onda = (x, cx, cy, t, a) => { const u = sg(t, a - 0.12, a + 0.2); if (u <= 0 || u >= 1) return; x.save(); x.globalAlpha = 1 - u; x.strokeStyle = NV; x.lineWidth = 14; x.beginPath(); x.arc(cx, cy, 30 + 90 * u, 0, 7); x.stroke(); x.restore(); };
 const inicial = (x, cx, cy, r, l, fondo, tinta = CR_) => { x.fillStyle = fondo; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); txt(x, l, cx, cy + 4, 900, r * 1.15, tinta, "center"); };
-// Q1 · el celular de Gastón: tu semana → con quién → todavía no
-function dibGaston(x, W, H, t) {
-  x.fillStyle = CR_; x.fillRect(0, 0, W, H);
-  if (t < T.quien) {
-    cabT(x, W, "Gastón", "Tu semana");
-    tarj(x, 28, 268, W - 56, 130, "#e2dfd2"); txt(x, "Viernes", 66, 335, 800, 62, GR_); txt(x, "20:00 a 1:00", W - 62, 335, 700, 54, GR_, "right");
-    tarj(x, 28, 424, W - 56, 400, "#ffffff", GD_, 9); txt(x, "Sábado", 70, 530, 900, 138, NV); txt(x, "20:00 a 1:00", 72, 662, 800, 86, NV); txt(x, "Salón", 74, 762, 700, 60, GR_);
-    escalar(x, W / 2, 975, toqueT(t, T.pide), () => { tarj(x, 28, 860, W - 56, 230, G_, NV, 9, 60); txt(x, "Pedir cambio", W / 2, 980, 900, 100, NV, "center"); }); onda(x, W / 2, 975, t, T.pide);
-  } else if (t < T.todavia) {
-    cabT(x, W, "Sábado, 20:00 a 1:00", "¿Con quién?"); const e = t >= T.elige;
-    escalar(x, W / 2, 500, toqueT(t, T.elige), () => { tarj(x, 28, 276, W - 56, 440, e ? G_ : "#ffffff", e ? NV : GD_, 9); inicial(x, 160, 420, 92, "L", NV2); txt(x, "Lucho", 290, 424, 900, 150, NV, "left", 520); if (!e) { x.fillStyle = "#cfeebc"; rr(x, 66, 562, W - 132, 118, 59); } txt(x, "libre ese día", 120, 624, 800, 76, NV); tilde(x, W - 165, 620, 68, e ? NV : GD_, 18); });
-    onda(x, W / 2, 500, t, T.elige);
-    tarj(x, 28, 756, W - 56, 320, "#e2dfd2"); inicial(x, 160, 866, 74, "F", "#8a8f98"); txt(x, "Fabián", 290, 868, 900, 108, GR_); txt(x, "ya trabaja ese día", 74, 1004, 700, 66, GR_);
-  } else {
-    cabT(x, W, "Sábado, 20:00 a 1:00", "Tu cambio"); const s = 0.94 + 0.06 * bk(sg(t, T.todavia, T.todavia + 0.2));
-    escalar(x, W / 2, 440, s, () => { txt(x, "Todavía", W / 2, 362, 900, 212, NV, "center"); txt(x, "no.", W / 2, 548, 900, 212, NV, "center"); });
-    [["Falta que", "Lucho acepte"], ["Falta que", "Raúl apruebe"]].forEach(([a, b], i) => { const y = 676 + i * 218; tarj(x, 28, y, W - 56, 200); x.strokeStyle = "#c7655b"; x.lineWidth = 15; x.beginPath(); x.arc(126, y + 100, 48, 0, 7); x.stroke(); txt(x, a, 214, y + 58, 800, 60, GR_); txt(x, b, 214, y + 136, 900, 90, NV, "left", 590); });
-  }
+const PUNTOS = [["Jugoso", 1], ["Rosado", 2], ["Apenas rosado", 3], ["Bien cocido", 4]];
+// Q1 · "¿Cómo lo querés?": cuatro fotos del mismo entrecot; se toca una
+const FX = [26, 460], FY = [252, 744], FW = 414, FH = 380;   // las fotos, y el nombre abajo
+function dibElige(quien, toc, cual) { return (x, W, H, t) => {
+  x.fillStyle = CR_; x.fillRect(0, 0, W, H); x.fillStyle = NV2; x.fillRect(0, 0, W, 232); x.fillStyle = G_; x.fillRect(0, 232, W, 10);
+  txt(x, quien, 30, 56, 900, 58, G_); txt(x, "Entrecot · $ 950", W - 30, 56, 800, 54, CR_, "right", 520); txt(x, "¿Cómo lo querés?", W / 2, 160, 900, 100, CR_, "center", W - 50);
+  const e = t >= toc;
+  PUNTOS.forEach(([nom, n], i) => { const X = FX[i % 2], Y = FY[i >> 1] + 8, si = e && n === cual;
+    escalar(x, X + FW / 2, Y + 240, n === cual ? toqueT(t, toc) : 1, () => {
+      x.save(); x.globalAlpha = e && !si ? 0.38 : 1; x.fillStyle = si ? G_ : "#ffffff"; rr(x, X, Y, FW, 474, 34); x.save(); x.beginPath(); x.roundRect(X + 10, Y + 10, FW - 20, FH - 10, 26); x.clip(); x.drawImage(FOTOS[n], 10, 40, 1060, 1060 * (FH - 10) / (FW - 20), X + 10, Y + 10, FW - 20, FH - 10); x.restore();
+      txt(x, nom, X + FW / 2, Y + 430, 900, 62, NV, "center", FW - 24); x.restore();
+      if (si) { x.strokeStyle = NV; x.lineWidth = 9; x.beginPath(); x.roundRect(X, Y, FW, 474, 34); x.stroke(); const s = bk(sg(t, toc + 0.1, toc + 0.32)); if (s > 0) escalar(x, X + FW - 66, Y + 70, s, () => { x.fillStyle = G_; x.strokeStyle = NV; x.lineWidth = 9; x.beginPath(); x.arc(X + FW - 66, Y + 70, 52, 0, 7); x.fill(); x.stroke(); tilde(x, X + FW - 64, Y + 72, 56, NV, 15); }); }
+    }); if (n === cual) onda(x, X + FW / 2, Y + 210, t, toc); });
+}; }
+// Q2 · la pantalla de la parrilla: el pedido con foto, nombre y silla
+function dibComanda(x, W, H, t) {
+  x.fillStyle = CR_; x.fillRect(0, 0, W, H); x.fillStyle = NV2; x.fillRect(0, 0, W, 168); x.fillStyle = G_; x.fillRect(0, 168, W, 10); txt(x, "Mesa 5", 40, 90, 900, 104, CR_); txt(x, "21:42", W - 40, 90, 900, 88, G_, "right");
+  [["SUSANA", "silla 1", ["Jugoso"], 1, 0.02], ["WALTER", "silla 2", ["Apenas", "rosado"], 3, 0.02]].forEach(([nom, si, pun, n], i) => { const Y = 200 + i * 512, s = 0.95 + 0.05 * bk(sg(t, T.q2i + 0.45 + i * 0.25, T.q2i + 0.65 + i * 0.25));
+    escalar(x, W / 2, Y + 248, s, () => { tarj(x, 22, Y, W - 44, 496, "#ffffff", GD_, 9, 40); x.save(); x.beginPath(); x.roundRect(44, Y + 24, 440, 448, 30); x.clip(); x.drawImage(FOTOS[n], 14, 10, 1052, 1070, 44, Y + 24, 440, 448); x.restore();
+      txt(x, nom, 512, Y + 92, 900, 96, NV, "left", 350); txt(x, si, 514, Y + 178, 800, 64, GR_, "left", 340);
+      x.fillStyle = G_; rr(x, 506, Y + 240, 350, 216, 34); pun.forEach((l, k) => txt(x, l, 681, Y + 350 + (k - (pun.length - 1) / 2) * 92, 900, pun.length > 1 ? 86 : 92, NV, "center", 320)); }); });
 }
-// Q2 · el celular de Raúl: 1 de 2
-function dibUno(x, W, H, t) {
-  x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Parrilla Raúl", "Sábado, 20:00");
-  txt(x, "Mozos confirmados", W / 2, 322, 800, 76, GR_, "center"); txt(x, "1 de 2", W / 2, 500, 900, 256, NV, "center");
-  const s = 0.94 + 0.06 * bk(sg(t, T.q2 + 0.06, T.q2 + 0.26)); escalar(x, W / 2, 880, s, () => { tarj(x, 28, 668, W - 56, 430, "#c7655b", "#c7655b", 4, 46); txt(x, "Falta", W / 2, 754, 900, 122, "#ffffff", "center"); txt(x, "confirmar 1", W / 2, 886, 900, 122, "#ffffff", "center"); txt(x, "Gastón pidió cambio", W / 2, 1022, 800, 68, "#ffffff", "center", 740); });
-}
-// Q3 · falta tu aprobación → Aprobado
-function dibAprobar(x, W, H, t) {
-  if (t < T.aprob) {
-    x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Sábado, 20:00 a 1:00", "Lucho cubre a Gastón");
-    tarj(x, 28, 270, W - 56, 158, "#cfeebc", GD_, 7); txt(x, "Lucho aceptó", 70, 352, 900, 84, NV); tilde(x, W - 120, 346, 76, GD_, 20);
-    txt(x, "Falta tu", W / 2, 520, 900, 134, "#b04a40", "center"); txt(x, "aprobación", W / 2, 662, 900, 134, "#b04a40", "center");
-    escalar(x, W / 2, 920, toqueT(t, T.toca), () => { tarj(x, 28, 776, W - 56, 310, G_, NV, 10, 70); txt(x, "Aprobar", W / 2, 936, 900, 160, NV, "center"); });
-  } else {
-    x.fillStyle = G_; x.fillRect(0, 0, W, H); const s = 0.86 + 0.14 * bk(sg(t, T.aprob, T.aprob + 0.24));
-    escalar(x, W / 2, 400, s, () => { x.fillStyle = NV; x.beginPath(); x.arc(W / 2, 270, 180, 0, 7); x.fill(); tilde(x, W / 2 + 4, 274, 200, G_, 50); txt(x, "Aprobado", W / 2, 566, 900, 176, NV, "center", 810); });
-    x.fillStyle = NV2; rr(x, 28, 700, W - 56, 400, 46); txt(x, "Avisados:", 78, 776, 800, 66, G_); ["Gastón", "Lucho"].forEach((a, i) => { txt(x, a, 78, 888 + i * 122, 900, 104, CR_); tilde(x, W - 150, 882 + i * 122, 80, G_, 21); });
-  }
-}
-// Q3b · hoy trabajan
-function dibHoy(x, W, H, t) {
-  x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Parrilla Raúl", "Hoy trabajan"); const s = 0.94 + 0.06 * bk(sg(t, T.q3b + 0.28, T.q3b + 0.48));
-  escalar(x, W / 2, 470, s, () => { tarj(x, 28, 270, W - 56, 410, G_, NV, 9, 46); txt(x, "Mozos confirmados", 74, 350, 900, 70, NV); txt(x, "2 de 2", 66, 536, 900, 236, NV, "left", 530); tilde(x, W - 142, 526, 128, NV, 34); });
-  ["Fabián", "Lucho"].forEach((a, i) => { const y = 712 + i * 200; tarj(x, 28, y, W - 56, 180); inicial(x, 132, y + 90, 62, a[0], NV2); txt(x, a, 226, y + 94, 900, 106, NV); tilde(x, W - 130, y + 88, 80, GD_, 22); });
-}
-const DIB = { gaston: dibGaston, uno: dibUno, aprobar: dibAprobar, hoy: dibHoy };
+const DIB = { eligeW: dibElige("Walter", T.toc1, 3), eligeS: dibElige("Susana", T.toc2, 1), comanda: dibComanda };
+// el celular chico que acompaña cada plato en Q3: la foto elegida
+const FOTO_T = Object.fromEntries([["walter", 3, ["Apenas", "rosado"]], ["susana", 1, ["Jugoso"]]].map(([k, n, l]) => [k, lienzo(500, 980, (x, w, h) => { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, h); x.drawImage(FOTOS[n], 130, 40, 820, 1000, 0, 0, w, 610); l.forEach((s, i) => txt(x, s, w / 2, 790 + (i - (l.length - 1) / 2) * 130, 900, 128, NV, "center", w - 40)); })]));
+const MENU_T = lienzo(500, 980, (x, w, h) => { x.fillStyle = CR_; x.fillRect(0, 0, w, h); x.fillStyle = NV2; x.fillRect(0, 0, w, 150); [1, 2, 3, 4].forEach((n, i) => x.drawImage(FOTOS[n], 100, 100, 880, 880, 20 + (i % 2) * 240, 180 + (i >> 1) * 390, 220, 330)); });
+const CEL = {}; for (const k of ["walter", "susana"]) { CEL[k] = crearCelular(MENU_T, 0x23262c, 0.09, 0.176); scene.add(CEL[k]); }
+const pant = (c, tx) => { const m = c.userData.pantalla.material; if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } };
+const COM_T = lienzo(500, 980, (x, w, h) => { x.fillStyle = CR_; x.fillRect(0, 0, w, h); x.fillStyle = NV2; x.fillRect(0, 0, w, 150); txt(x, "Mesa 5", w / 2, 80, 900, 96, CR_, "center", w - 40); [[1, 0], [3, 1]].forEach(([n, i]) => { x.drawImage(FOTOS[n], 40, 180, 1000, 780, 20, 180 + i * 400, w - 40, 370); }); });

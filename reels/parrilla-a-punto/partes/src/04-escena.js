@@ -30,115 +30,81 @@ function camPantalla(obj, centroLocal, normalLocal, alto, llena, fov, t, extra =
 }
 const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp(c[2], c[5], k), c[3], c[4], c[5], c[6] - dfov];   // acerca la cámara una fracción k hacia el punto que mira
 // =====================================================================================================
-// LOS PERSONAJES. Lucho es nuevo: rulos cobrizos y piel clara, para que no se confunda con Fabián (jopo negro) con el mismo uniforme
+// LOS PERSONAJES. El rojo y el rosado son solo de la carne: Walter va de crema y Susana de verde salvia
 // =====================================================================================================
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
-const CHALECO = { color: 0x22304a, botones: C.cr, limpio: true };
+const CHALECO = { color: 0x2c3f62, botones: C.cr, limpio: true };
 const PJ = {
   raul: mkP(ELENCO.raul), fabian: mkP({ ...ELENCO.fabian, chaleco: CHALECO }),
-  walter: mkP({ ...ELENCO.walter, corbata: null, camisa: 0x5f7fa8, cuello: C.cr, campera: null }), susana: mkP(ELENCO.susana),
-  lucho: mkP({ ...ELENCO.fabian, nombre: "Lucho", piel: PIEL.clara, pelo: 0xb5652c, peinado: "rulos", cejasColor: 0x8a4a20, mejillas: 0xe8906f, nariz: 0.062, panza: 1.06, alto: 0.97, chaleco: CHALECO, pantalon: 0x5a606b }),
+  walter: mkP({ ...ELENCO.walter, corbata: null, camisa: 0xe9e2cc, cuello: 0xf7f4ea, campera: null }), susana: mkP({ ...ELENCO.susana, camisa: 0x7f9a6c }),
 };
-const { raul, fabian, walter, susana, lucho } = PJ;
+const { raul, fabian, walter, susana } = PJ;
 susana.ponerCampera(false);
 const TODOS = Object.values(PJ);
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
-
 // ================= DÓNDE ESTÁ CADA UNO =================
-const ZP = -0.12;                                    // el pasillo de atrás de la mesa
 const RAUL_G = { x: -0.86, z: -2.6 };                // detrás de la parrilla, las brasas adelante
-const FAB_C = { x: 0.24, z: -2.56 };                 // detrás del mostrador, al lado de la parrilla
-const RAUL_H = { x: 1.55, z: -1.35 };                // delante de la heladera (P2r)
-const RAUL_S = { x: 2.34, z: -2.0 };                 // al costado de la heladera (P3r)
-const RAUL_M = { x: 0.05, z: 0.12 };                   // de mozo, detrás de la mesa
-const RAUL_5 = { x: -0.52, z: -1.12 };               // Q5: delante de la parrilla
+const FAB_C = { x: 0.3, z: -2.56 };                  // detrás del mostrador, al lado de la parrilla
+const FAB_M = { x: 0, z: 0.16 };                     // en la mesa, entre los dos
+const RAUL_5 = { x: -0.42, z: -1.12 }, FAB_5 = { x: 0.38, z: -0.98 };
 const RAUL_C = { x: -1.3, z: -1.12 };
-const FAB_4 = { x: -0.12, z: ZP }, LUC_4 = { x: 1.03, z: ZP - 0.5 };
+// los platos de la mesa: s Susana (izquierda), w Walter (derecha)
+const PLATO_XZ = { susana: [-0.212, 1.34], walter: [0.212, 1.34] };
 // ================= GLOBOS Y RÓTULOS =================
 const ROJO = "#e98a7f", VERDE = "#5ce611";
-const GL = {};
-const G2 = (k, lineas, px, vacias) => { const [a, g] = globo2(lineas, px, vacias); GL[k] = g; GL[k + "a"] = a; };
+const GL = {
+  w1: crearGlobo(["Está", "[crudo.]"], 96), s2: crearGlobo(["Está", "[seco.]"], 96), f3: crearGlobo(["Son", "[iguales.]"], 104),
+  f4: crearGlobo(["Los dos,", "[a punto.]"], 100), r5: crearGlobo(["¿A punto", "[de qué?]"], 108), f6a: crearGlobo(["Uno, [más.]"], 104), f6: crearGlobo(["Uno, [más.]", "El otro, [menos.]"], 92),
+  r7: crearGlobo(["¿Cómo lo", "[descocino?]"], 118),
+  w8: crearGlobo(["Ahora", "está [seco.]"], 88), s9: crearGlobo(["Ahora", "está [crudo.]"], 88), coro: crearGlobo(["[Está frío.]"], 128),
+  r11a: crearGlobo(["¿Y?"], 130), r11: crearGlobo(["¿Y?", "[¿A punto?]"], 110), f12: crearGlobo(["[De irse.]"], 138),
+  w14: globoN2("WALTER", ["A punto."], 100), s15: globoN2("SUSANA", ["A punto."], 100),
+  f16: crearGlobo(["Raúl, dos", "[a punto.]"], 100), r17: crearGlobo(["Son", "[distintos.]"], 120),
+  w18: crearGlobo(["[A punto.]"], 90), s19: crearGlobo(["[A punto.]"], 90), w20: crearGlobo(["Eso está", "[crudo.]"], 88), s21: crearGlobo(["Eso está", "[seco.]"], 88),
+  f23: crearGlobo(["¿Cómo venís,", "[Raúl?]"], 92), r24: crearGlobo(["[A punto.]"], 108), f25: crearGlobo(["¿A punto", "[de qué?]"], 104), r26: crearGlobo(["[De irme.]"], 138),
+};
 // una burbuja con el nombre del que habla arriba (el que no está en cuadro)
-function globoN(nombre, lineas, px) { const med = document.createElement("canvas").getContext("2d"), limpio = (l) => l.replace(/[[\]]/g, ""); med.font = F(800, px); const an = Math.max(...lineas.map((l) => med.measureText(limpio(l)).width + (l.includes("[") ? px * 0.5 : 0))); med.font = F(800, 48); const W = Math.round(Math.max(an + px * 1.1, med.measureText(nombre).width + 90)), H = Math.round(74 + lineas.length * px * 1.24 + px * 0.5); return crearTarjeta(W, H, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 74); x.fillStyle = "#5ce611"; x.font = F(800, 48); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(nombre, w / 2, 42); lineas.forEach((l, i) => textoSel(x, l, w / 2, 74 + (h - 74) / 2 + (i - (lineas.length - 1) / 2) * px * 1.24, px)); }); }
-GL.w1 = crearGlobo(["¿Quién", "[atiende acá?]"], 78);
-GL.yoF = crearGlobo(["[¡Yo!]"], 124); GL.yoF2 = crearGlobo(["[¡Yo!]"], 108); GL.yoL = crearGlobo(["[¡Yo!]"], 108);
-GL.r3 = crearGlobo(["¿Y el", "[otro mozo?]"], 104);
-GL.f4 = crearGlobo(["Está en", "[la hoja.]"], 108);
-GL.g5t = globoN("GASTÓN · altavoz", ["Cambié", "con [Lucho.]"], 104);
-GL.l6t = globoN("LUCHO · altavoz", ["Cambié con", "[vos, Raúl.]"], 92);
-GL.l7 = globoN("LUCHO", ["Raúl, ¿me cubrís", "[el sábado?]"], 88);
-GL.r8 = crearGlobo(["Sí, sí. [Dale.]"], 108);
-GL.s9 = crearGlobo(["Decile al dueño", "que [falta un mozo.]"], 80);
-GL.r10 = crearGlobo(["[Ya sabe.]"], 132);
-GL.g5 = globoN("GASTÓN", ["Cambié con [Lucho.]"], 84);
-GL.r12 = crearGlobo(["[Falta uno]", "el sábado."], 100);
-GL.f13 = crearGlobo(["Hoy es", "[jueves.]"], 104);
-GL.r8c = globoN("RAÚL", ["Sí, sí. [Dale.]"], 92);
-GL.f14 = crearGlobo(["Con", "[el dedo.]"], 124);
-GL.w16 = crearGlobo(["¿Puedo", "[elegir?]"], 96);
-G2("r17", ["Fabián, ¿me cubrís", "[el martes?]"], 88, []);
-GL.f18 = crearGlobo(["Sí, sí. [Dale.]"], 100);
-GL.r19 = crearGlobo(["Con [el dedo.]"], 108);
+function globoN2(nombre, lineas, px) { const med = document.createElement("canvas").getContext("2d"); med.font = F(800, px); const an = Math.max(...lineas.map((l) => med.measureText(l).width)); med.font = F(800, 48); const W = Math.round(Math.max(an + px * 0.9, med.measureText(nombre).width + 90)), H = Math.round(66 + lineas.length * px * 1.1 + px * 0.25); return crearTarjeta(W, H, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 66); x.fillStyle = "#5ce611"; x.font = F(800, 48); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(nombre, w / 2, 37); lineas.forEach((l, i) => textoSel(x, l, w / 2, 66 + (h - 66) / 2 + (i - (lineas.length - 1) / 2) * px * 1.1, px)); }); }
 const ROT_ = {
-  plata: crearRotulo([["3 mesas se fueron sin pedir", null, 60], ["$ 15.000", ROJO, 170], ["10 cubiertos × $ 1.500", null, 58]], 60),
-  plata0: crearRotulo([["3 mesas se fueron sin pedir", null, 60], ["$ 15.000", ROJO, 170], [" ", null, 58]], 60),
-  celG: crearRotulo([["El celular de Gastón", null, 66]], 60), celR: crearRotulo([["El celular de Raúl", null, 66]], 60),
-  cambia: crearRotulo([["Recién ahí", null, 62], ["cambia el turno", VERDE, 76]], 60), jueves: crearRotulo([["Resuelto", null, 62], ["desde el jueves", VERDE, 76]], 60),
+  plata: crearRotulo([["Pidieron 2 entrecots. Salieron 3.", null, 52], ["$ 2.850", ROJO, 176], ["No se cobró ninguno", null, 66]], 60),
+  silla: crearRotulo([["Cada plato,", null, 64], ["a su silla", VERDE, 84]], 60), igual: crearRotulo([["Cada uno, su punto", VERDE, 80]], 60),
 };
 // ================= CÁMARA =================
 let planoActual = "P1";
-const CAM_0 = [0.0, 3.0, 4.75, 0.02, 1.27, 0.42, 47];                 // el cuadro 0 (P1, Q4)
-const CAM_1R = [-0.66, 1.72, -0.05, -0.8, 1.42, -2.5, 42];            // Raúl cuenta los mozos
-const CAM_1F = [0.12, 1.7, 2.55, 0.72, 1.46, ZP, 42];                 // Fabián de paso, la heladera atrás
-const CAM_2R = [1.42, 1.6, 1.4, 1.58, 1.45, -1.4, 42];                // Raúl y el altavoz
-const CAM_3R = [2.95, 1.62, -0.1, 2.39, 1.4, -2.0, 42];               // Raúl leyó su nombre
-const CAM_G = [-0.34, 1.78, -0.42, -0.87, 1.41, -2.42, 45];             // P3b = Q3r: el jueves, la carne en el fuego
-const CAM_4 = [0.0, 2.55, 4.2, 0.0, 1.08, 0.42, 45];                  // Raúl de mozo, los tres
-const CAM_4S = [0.5, 1.75, 2.75, -0.5, 1.28, 1.1, 43];                 // Susana
-const CAM_4R = [0.0, 1.68, 2.35, 0.0, 1.43, 0.2, 42];                 // "Ya sabe."
-const CAM_2D = [-0.3, 1.74, 1.65, -0.31, 1.38, -2.5, 41];               // Raúl y Fabián, el celular en el medio
-const CAM_3F = [0.0, 1.62, 0.1, 0.08, 1.48, -2.5, 42];                // Fabián y el celular
-const CAM_4W = [0.6, 2.35, 3.9, 0.5, 1.3, 0.6, 43];                 // Walter en el medio de los dos
-const CAM_5 = [0.04, 1.8, 3.0, 0.02, 1.33, -1.0, 43];                // Q5: los dos
-const CAM_5R = [-0.04, 1.62, 1.1, -0.37, 1.42, -1.05, 44];              // Raúl y el celular
+const CAM_A = [0, 2.0, 4.5, 0, 1.14, 0.9, 44];                         // la mesa de frente (P1, P3c, Q3b)
+const CAM_A3 = [0, 2.4, 4.4, 0, 1.14, 0.95, 44];                     // más arriba: los platos a la vista
+const CAM_X = [0, 2.5, 2.5, 0, 0.8, 1.44, 40];                      // desde arriba
+const CAM_XP = [0, 2.42, 2.28, 0, 0.8, 1.32, 40];
+const CAM_2D = [-0.27, 1.8, 2.05, -0.27, 1.38, -2.5, 41];             // Raúl y Fabián en la parrilla
+const CAM_G = [-0.5, 1.72, -0.35, -0.84, 1.34, -2.42, 45];            // Raúl con el corte en la pinza
+const CAM_GR = [-0.76, 1.98, -0.14, -0.86, 1.36, -2.3, 47];             // Raúl con los dos cortes en la parrilla
+const CAM_4 = [0, 2.5, 4.4, 0, 0.94, 0.9, 44];                        // la mesa, los platos corridos al medio
+const CAM_5 = [0.02, 1.8, 2.7, 0.0, 1.36, -1.0, 43];                  // Q5: los dos
+const CAM_5R = [-0.13, 1.68, 2.3, -0.13, 1.36, -1.05, 43];
 const CAM_C = [-1.3, 1.45, 1.02, -1.3, 1.08, -1.12, 44];              // el cierre
+const CAM_AC = [0, 1.62, 4.1, 0, 1.12, 1.0, 45];
 const PLANOS = [
   // ---- parte 1 ----
-  ["P1", 0, [[0, ...CAM_0], [T.p1r, ...push(CAM_0, 0.04)]]],
-  ["P1r", T.p1r, [[T.p1r, ...CAM_1R], [T.p1f, ...push(CAM_1R, 0.05)]]],
-  ["P1f", T.p1f, [[T.p1f, ...CAM_1F], [T.p2, ...push(CAM_1F, 0.04)]]],
-  ["P2", T.p2, "tira"],
-  ["P2r", T.p2r, [[T.p2r, ...CAM_2R], [T.p3, ...push(CAM_2R, 0.05)]]],
-  ["P3", T.p3, "tira"],
-  ["P3r", T.p3r, [[T.p3r, ...CAM_3R], [T.p3b, ...push(CAM_3R, 0.05)]]],
-  ["P3b", T.p3b, [[T.p3b, ...CAM_G], [T.p4, ...push(CAM_G, 0.05)]]],
-  ["P4", T.p4, [[T.p4, ...CAM_4], [T.p4s, ...push(CAM_4, 0.02)]]],
-  ["P4s", T.p4s, [[T.p4s, ...CAM_4S], [T.p4r, ...push(CAM_4S, 0.06)]]],
-  ["P4r", T.p4r, [[T.p4r, ...CAM_4R], [T.p4p, ...push(CAM_4R, 0.06)]]],
+  ["P1", 0, [[0, ...CAM_A], [T.f3 - 0.5, ...push(CAM_A, 0.02)], [T.p2, ...push(CAM_A, 0.05)]]],
+  ["P2", T.p2, [[T.p2, ...CAM_2D], [T.p2g, ...push(CAM_2D, 0.05)]]],
+  ["P2g", T.p2g, [[T.p2g, ...CAM_G], [T.p3, ...push(CAM_G, 0.06)]]],
+  ["P3", T.p3, [[T.p3, ...CAM_A3], [T.p3x, ...push(CAM_A3, 0.05)]]],
+  ["P3x", T.p3x, [[T.p3x, ...CAM_XP], [T.p3c, ...push(CAM_XP, 0.03)]]],
+  ["P3c", T.p3c, [[T.p3c, ...CAM_A3], [T.p4, ...push(CAM_A3, 0.08)]]],
+  ["P4", T.p4, [[T.p4, ...CAM_2D], [T.p4p, ...push(CAM_2D, 0.06)]]],
   ["P4p", T.p4p, [[T.p4p, ...CAM_4], [P1, ...push(CAM_4, 0.03)]]],
   // ---- parte 2 ----
-  ["Q1", T.q1, "gaston"],
-  ["Q2", T.q2, "uno"],
-  ["Q2d", T.q2d, [[T.q2d, ...CAM_2D], [T.q3, ...push(CAM_2D, 0.02)]]],
-  ["Q3", T.q3, "aprobar"],
-  ["Q3r", T.q3r, [[T.q3r, ...CAM_G], [T.q3i, ...push(CAM_G, 0.02)]]],
-  ["Q3i", T.q3i, "aprobar"],
-  ["Q3f", T.q3f, [[T.q3f, ...CAM_3F], [T.q3t, ...push(CAM_3F, 0.05)]]],
-  ["Q3t", T.q3t, "aprobar"],
-  ["Q3b", T.q3b, "hoy"],
-  ["Q4", T.q4, [[T.q4, ...CAM_0], [T.q4w, ...push(CAM_0, 0.04)]]],
-  ["Q4w", T.q4w, [[T.q4w, ...CAM_4W], [T.q5, ...push(CAM_4W, 0.05)]]],
+  ["Q1", T.q1, [[T.q1, ...CAM_A3], [T.q1w, ...push(CAM_A3, 0.04)]]],
+  ["Q1w", T.q1w, "elige"],
+  ["Q2", T.q2, [[T.q2, ...CAM_2D], [T.q2i, ...push(CAM_2D, 0.05)]]],
+  ["Q2i", T.q2i, "comanda"],
+  ["Q2r", T.q2r, [[T.q2r, ...CAM_GR], [T.q3, ...push(CAM_GR, 0.05)]]],
+  ["Q3", T.q3, [[T.q3, ...CAM_A3], [T.q3i, ...push(CAM_A3, 0.03)]]],
+  ["Q3i", T.q3i, [[T.q3i, ...CAM_X], [T.q3b, ...push(CAM_X, 0.03)]]],
+  ["Q3b", T.q3b, [[T.q3b, ...CAM_A3], [T.mir, ...push(CAM_A3, 0.02)], [T.w20 + 0.1, ...push(CAM_A3, 0.08)], [T.q5, ...push(CAM_A3, 0.1)]]],
   ["Q5", T.q5, [[T.q5, ...CAM_5], [T.q5r, ...push(CAM_5, 0.05)]]],
-  ["Q5r", T.q5r, [[T.q5r, ...CAM_5R], [T.q5s, ...push(CAM_5R, 0.04)]]],
-  ["Q5s", T.q5s, [[T.q5s, ...push(CAM_5, 0.05)], [T.c, ...push(CAM_5, 0.08)]]],
+  ["Q5r", T.q5r, [[T.q5r, ...CAM_5R], [T.c, ...push(CAM_5R, 0.05)]]],
   ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.012)]]],
 ];
-// la cámara de los papeles: recorre la tira a una distancia fija; en la esquina gira 90° alrededor del canto (nunca hay corte)
-function camTira(sc, yc, d) {
-  const g = 0.2, an = eio2(cl((sc - (HEL.w - g)) / (2 * g))) * Math.PI / 2, m = enTira(sc, yc);
-  return [m.x + Math.sin(an) * d, yc + 0.02, m.z + Math.cos(an) * d, m.x, yc, m.z, 36];
-}
-const eio2 = (x) => x * x * (3 - 2 * x);
-const ANCHO = (w) => w / (2 * Math.tan(18 * D2R) * 0.5625);   // distancia para que entren w metros a lo ancho (fov 36)
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
 function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1][1] <= t) pi++; return PLANOS[pi]; }
