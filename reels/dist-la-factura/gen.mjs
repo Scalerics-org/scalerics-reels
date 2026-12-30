@@ -139,14 +139,14 @@ const CHIPS = [
   ["s02-chip", T.p3 + 0.3, T.r5 + 0.2, "Al otro día.", "", 206],
   ["s03-chip", T.q1, T.r9 + 0.2, "Lunes, 9:00.", "verde", 922, 60],
   ["s04-chip", T.q2, T.q2t, "Viernes, 10:00.", "verde", 922, 60],
-  ["s05-chip", T.q4, T.tira, "Viernes, 11:00.", "verde", 1590],
+  ["s05-chip", T.q4, T.tira, "Viernes, 11:00.", "verde", 1590, 62, 520],
 ];
-for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
+for (const [id, ini0, fin0, txt, cls, top, px = 62, izq = 44] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `${CHIP}
-    P .chip { top: ${top}px; font-size: ${px}px; }`,
+    P .chip { left: ${izq}px; top: ${top}px; font-size: ${px}px; }`,
     html: `      <div class="chip ${cls}">${txt}</div>`,
     js: ini0 === 0 ? "" : `      tl.fromTo(q(".chip"), { scale: 0.86, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);`,
   });
@@ -236,9 +236,9 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   escena(id, dur, {
     css: `
     P .caja { position: absolute; left: 44px; right: 44px; top: 1482px; padding: 10px 12px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
-    P .a { font: 700 46px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
+    P .a { font: 700 54px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
-    html: `      <div class="caja"><div class="a">Tu portal de clientes: facturas, saldo y pago</div><div class="b">scalerics.com</div></div>`,
+    html: `      <div class="caja"><div class="a">Tu portal de clientes:</div><div class="a">facturas, saldo y pago</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.85 }, { scale: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
   });
