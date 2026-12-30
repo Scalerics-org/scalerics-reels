@@ -368,6 +368,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-30T06:13 -->
+- 30-12 · `taller-quien-te-hizo-esto` · Talleres mecánicos · CRM de pendientes (lo que quedó provisorio o para después queda en la ficha del auto con foto, precio y fecha; al cliente le vuelve a llegar solo) · Óscar abre el capó: "¿Quién te hizo esto?" / "Vos."
+- 30-12 · `dist-la-factura` · Distribuidoras · Portal de clientes a medida (cada comercio ve y baja sus facturas, su saldo y lo que vence, y paga desde ahí) · "Rubén, ¿me pasás la factura?" por quinta vez
 
 
 
