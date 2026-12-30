@@ -366,6 +366,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-30T03:13 -->
+- 30-12 · `parrilla-a-punto` · Restaurantes y parrillas · Comanda digital con el punto de la carne elegido por foto (cada comensal toca la foto de cómo la quiere; a la parrilla le llega la foto, el lugar y el nombre) · Para mandar completo: todos en la mesa piden "a punto" y cada uno quiere decir otra cosa; los platos vuelven
+- 30-12 · `gym-no-veo-cambios` · Gimnasios y estudios · Sistema a medida de progreso del socio (asistencias, cargas y avance de cada uno en el celular; el dueño ve quién se está por ir) · Para mandar completo: "Hace cuatro meses que vengo y no veo cambios." / "¿Cuántas veces viniste?" / "Cuatro meses." / "¿Veces?"
 
 
 
