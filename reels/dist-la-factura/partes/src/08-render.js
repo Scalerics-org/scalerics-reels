@@ -32,7 +32,7 @@ function enDeposito(t, pa) {
   if (pr.oreja) conCel(ruben, pr, CEL_O);
   if (pr.mate) ponerMate(ruben, pr.mate);
   if (pr.tablet) { ponerTablet(ruben, [-0.42, -0.12, 0.04], "r", 1.08); PILA.visible = CEL_A.visible = true; PILA.position.set(-0.56, 0, -1.25); CEL_A.scale.setScalar(1.75); CEL_A.position.set(-0.5, 1.2 + 0.17, -1.12); CEL_A.rotation.set(-0.16, 0.16, 0); }
-  if (pn && pn.pinza > 0.25) { PINZA.visible = true; PINZA.scale.set(-1.7, 1.7, 1.7); PINZA.position.copy(manoPos(nico, 1)); nico.brazos[1].mano.visible = false; orientar(PINZA, V3(0.1, 1, 0.05), V3(0.1, 0, 1)); }
+  if (pn && pn.pinza > 0.25) { PINZA.visible = true; PINZA.scale.setScalar(1.75); PINZA.position.copy(manoPos(nico, 1)); nico.brazos[1].mano.visible = false; orientar(PINZA, V3(-0.12, 1, 0.05), V3(0.05, 0, 1)); }
 }
 // ---- la vereda del súper ----
 const sacude = (t, t0) => (t < t0 ? 0 : 0.055 * Math.exp(-(t - t0) * 3.2));
@@ -40,7 +40,7 @@ function enVereda(t, pa) {
   for (const h of hojasSuper) h.rotation.y = 0;
   const p2 = pa[0] === "Q" || pa === "C"; HOJAS.visible = pa === "P1" || pa === "P1b"; ABIERTO.visible = ["Q1", "Q2", "Q3"].includes(pa);
   if (pa === "P2") { const u = sg(t, T.cae, T.cae + 0.5); ponerLona("h", Math.pow(u, 1.7), t, sacude(t, T.cae + 0.5)); return; }
-  if (["P3", "P4", "P4b", "P5"].includes(pa)) { const g = pa === "P3" ? Math.max(0, Math.sin(sg(t, T.golpe, T.golpe + 0.16) * Math.PI), Math.sin(sg(t, T.golpe + 0.2, T.golpe + 0.36) * Math.PI)) : 0; ponerLona("h", 1, t, sacude(t, T.cae + 0.5), g > 0 ? [0.12, 1.55, 0.09 * g] : null); }
+  if (["P3", "P4", "P4b", "P5"].includes(pa)) { const g = pa === "P3" ? Math.max(0, Math.sin(sg(t, T.golpe, T.golpe + 0.16) * Math.PI), Math.sin(sg(t, T.golpe + 0.2, T.golpe + 0.36) * Math.PI)) : 0; ponerLona(LIMPIO ? "p" : "h", 1, t, sacude(t, T.cae + 0.5), g > 0 ? [0.12, 1.55, 0.09 * g] : null); }
   if (pa === "Q4") { const u = sg(t, T.tira, T.tira + 0.42); ponerLona("y", Math.pow(u, 1.7), t, sacude(t, T.tira + 0.42)); }
   if (pa === "C") ponerLona("y", 1, t, 0);
   const pr = ponerP(ruben, PARTS[pa] ? null : poseRuben(t, pa)), pn = ponerP(nico, PARTS[pa] ? null : poseNico(t, pa)), ph = ponerP(hector, poseHector(t, pa));

@@ -414,6 +414,7 @@ const lonaT = (L) => lienzo(1500, Math.round((1500 * LH) / LW), (x, w, h) => {
   x.fillStyle = "#16243d"; x.fillRect(150, h * 0.228, w - 300, 14);
 });
 const LONA_T = { h: lonaT([["FACTURA", 0.135, 400, 1290], ["SÚPER HÉCTOR", 0.295, 200, 1130], ["120 cajas", 0.39, 150, 900, 800, "#16243d"], ["$ 144.000", 0.505, 260, 1140]]), y: lonaT([["FACTURA", 0.135, 400, 1290], ["1 yerba", 0.315, 230, 1000, 800, "#16243d"], ["$ 260", 0.475, 380, 1000]]) };
+if (LIMPIO) LONA_T.p = lonaT([["FACTURA", 0.135, 400, 1290], ["$ 144.000", 0.315, 300, 1200]]);   // la de la portada: sin renglones chicos
 const LONA = new THREE.Group(); CAL.add(LONA);
 const lonaG = new THREE.PlaneGeometry(LW, 1, 12, LSEG), lonaM = new THREE.MeshStandardMaterial({ map: LONA_T.h, roughness: 0.85, emissive: 0xffffff, emissiveMap: LONA_T.h, emissiveIntensity: 0.26, side: THREE.DoubleSide });
 const lonaP = new THREE.Mesh(lonaG, lonaM); lonaP.castShadow = lonaP.receiveShadow = true; lonaP.frustumCulled = false; LONA.add(lonaP);
@@ -677,7 +678,7 @@ function poseRuben(t, pa) {
   if (pa === "C") { const pr = parado(RUBC, t, cam, AC(cam), 0, VC(cam), { ojos: { feliz: 0.3 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.65, ancho: 1.06 } }); LADO(pr); pr.yerba = 1; pr.manoI = [0.33, 0.46, 0.3]; pr.codoI = [1, -0.5, -0.1]; return SPKr(parpado(pr, t, T.r20 + 1.7), [T.r20, "r20", 0.65]); }
   return null;
 }
-const llega = (pr, t, s) => { const u = eo(sg(t, T.p3, T.p3 + 0.55)); pr.x += s * 0.75 * (1 - u); pr.paso = 1 - sg(u, 0.85, 1); pr.pasoVel = 12; };   // entran a cuadro mientras la cámara retrocede
+const llega = (pr, t, s) => { if (LIMPIO) pr.y += 1.0; const u = eo(sg(t, T.p3, T.p3 + 0.55)); pr.x += s * 0.75 * (1 - u); pr.paso = 1 - sg(u, 0.85, 1); pr.pasoVel = 12; };   // entran a cuadro mientras la cámara retrocede
 const mateD = (pr) => { pr.manoD = [-0.2, 0.24, 0.42]; pr.codoD = [-1, -0.5, -0.1]; pr.mate = 1; return pr; };
 // ================= NICO =================
 function poseNico(t, pa) {
@@ -685,7 +686,7 @@ function poseNico(t, pa) {
   if (pa === "P1b" || pa === "Q1") {
     const q = pa === "Q1", t0 = q ? T.r9 : T.r4, c = t0 + CORTE[q ? "r9" : "r4"], pr = parado(NIC, t, cam, AC(cam), 0, VC(cam), E_AMABLE, 0.5); LADO(pr); pr.giro = 0.4; const v = su(sg(t, t0 + 0.05, t0 + 0.3)); ponMira(pr, mirarMix(vm(-0.35, 0.05, -0.2, 0), vm(0.42, 0.0, 0.45, 0.03), v)); const as = Math.sin(sg(t, fin4(q), fin4(q) + 0.42) * Math.PI); 
     cara(pr, { ojos: { ...pr.ojos, abiertos: 1, feliz: 0.2 }, cejas: { alto: lerp(0.3, 0.6, v), ang: 0.05 }, boca: { sonrisa: lerp(0.4, 0.75, sg(t, c + 0.2, c + 0.5)), ancho: 1.05 } }); if (!q) pr.cabeza.asiente += 0.16 * as;
-    if (q) { const g = su(sg(t, c + 0.3, c + 0.62)); pr.pinza = g; pr.manoD = lerpV([-0.29, -0.04, 0.07], [-0.04, 0.33, 0.46], g); pr.codoD = [-1, -0.6, -0.1]; ponMira(pr, mirarMix({ cabeza: pr.cabeza, ojos: pr.ojos }, vm(0.12, 0.12, 0.2, -0.35), g)); if (g > 0.5) { pr.ojos.abiertos = 0.8; pr.ojos.feliz = 0.45; } }
+    if (q) { const g = su(sg(t, c + 0.3, c + 0.62)); pr.pinza = g; pr.manoD = lerpV([-0.29, -0.04, 0.07], [-0.36, 0.5, 0.3], g); pr.codoD = [-0.7, -0.9, -0.1]; ponMira(pr, mirarMix({ cabeza: pr.cabeza, ojos: pr.ojos }, vm(-0.3, 0.05, -0.5, -0.05), g)); if (g > 0.5) { pr.ojos.abiertos = 0.8; pr.ojos.feliz = 0.45; } }
     return parpado(pr, t, t0 - 0.4);
   }
   if (pa === "P3") {   // la soga en la mano, orgulloso
@@ -822,7 +823,7 @@ function enDeposito(t, pa) {
   if (pr.oreja) conCel(ruben, pr, CEL_O);
   if (pr.mate) ponerMate(ruben, pr.mate);
   if (pr.tablet) { ponerTablet(ruben, [-0.42, -0.12, 0.04], "r", 1.08); PILA.visible = CEL_A.visible = true; PILA.position.set(-0.56, 0, -1.25); CEL_A.scale.setScalar(1.75); CEL_A.position.set(-0.5, 1.2 + 0.17, -1.12); CEL_A.rotation.set(-0.16, 0.16, 0); }
-  if (pn && pn.pinza > 0.25) { PINZA.visible = true; PINZA.scale.set(-1.7, 1.7, 1.7); PINZA.position.copy(manoPos(nico, 1)); nico.brazos[1].mano.visible = false; orientar(PINZA, V3(0.1, 1, 0.05), V3(0.1, 0, 1)); }
+  if (pn && pn.pinza > 0.25) { PINZA.visible = true; PINZA.scale.setScalar(1.75); PINZA.position.copy(manoPos(nico, 1)); nico.brazos[1].mano.visible = false; orientar(PINZA, V3(-0.12, 1, 0.05), V3(0.05, 0, 1)); }
 }
 // ---- la vereda del súper ----
 const sacude = (t, t0) => (t < t0 ? 0 : 0.055 * Math.exp(-(t - t0) * 3.2));
@@ -830,7 +831,7 @@ function enVereda(t, pa) {
   for (const h of hojasSuper) h.rotation.y = 0;
   const p2 = pa[0] === "Q" || pa === "C"; HOJAS.visible = pa === "P1" || pa === "P1b"; ABIERTO.visible = ["Q1", "Q2", "Q3"].includes(pa);
   if (pa === "P2") { const u = sg(t, T.cae, T.cae + 0.5); ponerLona("h", Math.pow(u, 1.7), t, sacude(t, T.cae + 0.5)); return; }
-  if (["P3", "P4", "P4b", "P5"].includes(pa)) { const g = pa === "P3" ? Math.max(0, Math.sin(sg(t, T.golpe, T.golpe + 0.16) * Math.PI), Math.sin(sg(t, T.golpe + 0.2, T.golpe + 0.36) * Math.PI)) : 0; ponerLona("h", 1, t, sacude(t, T.cae + 0.5), g > 0 ? [0.12, 1.55, 0.09 * g] : null); }
+  if (["P3", "P4", "P4b", "P5"].includes(pa)) { const g = pa === "P3" ? Math.max(0, Math.sin(sg(t, T.golpe, T.golpe + 0.16) * Math.PI), Math.sin(sg(t, T.golpe + 0.2, T.golpe + 0.36) * Math.PI)) : 0; ponerLona(LIMPIO ? "p" : "h", 1, t, sacude(t, T.cae + 0.5), g > 0 ? [0.12, 1.55, 0.09 * g] : null); }
   if (pa === "Q4") { const u = sg(t, T.tira, T.tira + 0.42); ponerLona("y", Math.pow(u, 1.7), t, sacude(t, T.tira + 0.42)); }
   if (pa === "C") ponerLona("y", 1, t, 0);
   const pr = ponerP(ruben, PARTS[pa] ? null : poseRuben(t, pa)), pn = ponerP(nico, PARTS[pa] ? null : poseNico(t, pa)), ph = ponerP(hector, poseHector(t, pa));

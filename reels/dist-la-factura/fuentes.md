@@ -38,4 +38,8 @@ Ninguna. Yerba, celular y tablet genéricos. La hoja dice "FACTURA" y no imita u
 
 ## Voces y sonido
 Rubén Algenib · Héctor Sadaltager · Nico Fenrir · cartel Rasalgethi (toma nueva).
-No hace falta bajar ningún efecto: todos están en el repo (tabla en `plan.md`). Copiar acá los créditos desde `dist-es-urgente/fuentes.md` y, para `k-cloth_2.wav`, desde el `fuentes.md` del reel del que se copie.
+Ningún efecto nuevo: todos estaban en el repo. Créditos (desde `dist-es-urgente/fuentes.md` y `anotamelo/fuentes.md`):
+- Kenney, CC0 1.0: `k-cloth_1.wav`, `k-cloth_2.wav` y `k-book_place_1.wav` (la lona que cae; el último también los dos golpecitos y el rótulo; pack "RPG Audio", https://kenney.nl/assets/rpg-audio), `paso-0..4.wav` (pasos).
+- De `dist-armado`: `cero.mp3`, `k-tick-1.wav`, `click-soft.mp3`.
+- De `dist-camion`: `calle-tramo.wav` (Oper8, Freesound, CC0), `sorbo.wav` (Abir19, Freesound, CC0 según `como-viene-el-mes/fuentes.md`), `vibra.wav` (SpliceSound, CC0), `stinger.wav` (DanJFilms, CC0), `pop`, `whoosh`, `whoosh-short`, `glitch-1`, música `pizzicato` (younoise, Freesound, CC0).
+- `papel.wav`: "Paper slide", Kingofgamers_cz, Freesound (352914), CC0 1.0. `notification.mp3`: biblioteca de HyperFrames del repo (`molde/assets/sfx`).
