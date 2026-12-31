@@ -30,10 +30,10 @@ function dibujarReserva(x, W, H, e) {
     panel(x, 26, 356, W - 52, 400, NAV2); texC(x, "10 minutos", W / 2, 462, 134, CRM, W - 100); texC(x, "$ 500", W / 2, 636, 214, VRD, W - 100);
     panel(x, 26, 784, W - 52, 146, VRD, NAV, 8, 40); texC(x, "Hoy, 18:10", W / 2 - 46, 860, 100, NAV, W - 220); tilde(x, W - 116, 856, 66, NAV, 18);
     texC(x, "Para dudas.", W / 2, 990, 62, NAV, W - 60, 900); texC(x, "Si hay que revisarlo,", W / 2, 1064, 62, NAV, W - 60, 800); texC(x, "turno presencial.", W / 2, 1138, 62, NAV, W - 60, 800);
-    boton(x, 26, 1202, W - 58, 164, "Reservar y pagar", { px: 86, apretado: e.ap });
+    boton(x, 26, 1202, W - 58, 164, "Reservar y pagar", { px: 80, apretado: e.ap });
   } else {
     x.fillStyle = VRD; x.strokeStyle = NAV; x.lineWidth = 14; x.beginPath(); x.arc(W / 2, 476, 180, 0, 7); x.fill(); x.stroke(); tilde(x, W / 2, 480, 190, NAV, 44);
-    texC(x, "Reservada", W / 2, 776, 136, NAV, W - 60); texC(x, "y pagada ✓", W / 2, 922, 136, NAV, W - 60);
+    texC(x, "Reservada", W / 2, 776, 136, NAV, W - 60); texC(x, "y pagada", W / 2, 922, 136, NAV, W - 60);
     panel(x, 26, 1050, W - 52, 250, NAV2); texC(x, "Hoy, 18:10", W / 2, 1140, 128, VRD, W - 100); texC(x, "10 minutos", W / 2, 1246, 70, CRM, W - 100, 800);
   }
 }
@@ -48,7 +48,7 @@ function dibujarTres(x, W, H, e) {
 function dibujarCobrado(x, W, H, e) {
   cabGrande(x, W, "Consultas cortas", AV_VET, "martes");
   texC(x, "6 en 1 hora", W / 2, 312, 118, NAV, W - 80);
-  if (e.c > 0) { x.save(); x.translate(W / 2, 610); x.scale(e.c, e.c); panel(x, -W / 2 + 26, -206, W - 52, 412, VRD, NAV, 12, 60); texC(x, "Cobrado:", 0, -112, 98, NAV, W - 120); texC(x, "$ 3.000", -72, 66, 200, NAV, W - 270); tilde(x, W / 2 - 130, 62, 118, NAV, 32); x.restore(); }
+  if (e.c > 0) { x.save(); x.translate(W / 2, 610); x.scale(e.c, e.c); panel(x, -W / 2 + 26, -206, W - 52, 412, VRD, NAV, 12, 60); texC(x, "Cobrado:", 0, -112, 98, NAV, W - 120); texC(x, "$ 3.000", -84, 66, 172, NAV, W - 270); tilde(x, W / 2 - 128, 62, 112, NAV, 30); x.restore(); }
   if (e.u) { panel(x, 26, 862, W - 52, 396, NAV2); texC(x, "18:50 · Walter · una vaca", W / 2, 944, 72, CRM, W - 110, 800); texC(x, "Turno presencial", W / 2, 1056, 88, AMB, W - 110); texC(x, "jueves, 10:00", W / 2, 1172, 100, AMB, W - 110); }
 }
 const INS_W = inserto([0x16243d, 0x1f3254, 0x1f3254], UW, UH, 960, 36, { camara: true, funda: 0x0b1220 });
@@ -71,15 +71,15 @@ function dibujarInterfaz(t) {
 const roj = (h) => crearTarjeta(960, h, () => {}, { fondo: "#16243d", borde: C.red });
 const ABOCA = { cab: { cv: AV_VET, nombre: "Inés" } };
 const GL = {
-  h1: chip("Martes, 10:00.", 70), h2: chip("Martes, 10:10.", 70), h4: chip("Martes, 10:50.", 70), h5: chip("Martes, 11:00.", 70), hq1: chip("Otro martes, 10:00.", 70), hq3: chip("18:10.", 70), hq5: chip("Jueves, 10:00.", 70),
+  h1: chip("Martes, 10:00.", 70, "#efeee5", "#0b1220"), h2: chip("Martes, 10:10.", 70, "#efeee5", "#0b1220"), h4: chip("Martes, 10:50.", 70, "#efeee5", "#0b1220"), h5: chip("Martes, 11:00.", 70, "#efeee5", "#0b1220"), hq1: chip("Otro martes, 10:00.", 70, "#efeee5", "#0b1220"), hq3: chip("18:10.", 70, "#efeee5", "#0b1220"), hq5: chip("Jueves, 10:00.", 70, "#efeee5", "#0b1220"),
   g1: crearGlobo(["Doctora,", "una [preguntita.]"], 72), i2: crearGlobo(["[¿Una?]"], 104), g3: crearGlobo(["Por [ahora.]"], 96), w4: crearGlobo(["Doctora,", "una [preguntita.]"], 72), i5: crearGlobo(["[Grandecita.]"], 84), w6: crearGlobo(["Come [bien.]"], 88),
   mu: crearGlobo(["[¡MUUU!]"], 130), mu2: crearGlobo(["[¡MUUU!]"], 96), i7: crearGlobo(["Walter.", "Es una [vaca.]"], 88), w8: crearGlobo(["Es de mi [cuñado.]"], 76), gr9: crearGlobo(["Yo tenía [turno.]"], 84),
-  plata1: roj(150), plata2: roj(280), plata: roj(520),
+  plata1: roj(140), plata2: roj(236), plata: roj(440),
   b11: crearGlobo(["Para eso", "hay [turno.]"], 80), gr12: crearGlobo(["[¿Ya?]"], 120), g13: crearGlobo(["En diez minutos", "entran [tres.]"], 72), i14: crearGlobo(["Esa la quiero ver.", "Traelo [mañana.]"], 66),
   pre: crearRotulo([["Turno presencial", "#efeee5", 74], ["mañana, 9:30 ✓", "#5ce611", 90]], 60),
   gr15: crearGlobo(["Walter,", "es una [vaca.]"], 80), w16: crearGlobo(["Tiene [turno.]"], 84), i17: crearGlobo(["Que [pase.]"], 84, ABOCA), b18: crearGlobo(["No [pasa.]"], 104),
 };
-const REN_P = [["6 preguntitas = 1 hora", 74, 78, "#efeee5"], ["2 consultas que no entraron:", 60, 196, ROJO_T], ["$ 3.000", 210, 366, ROJO_T]];
+const REN_P = [["6 preguntitas = 1 hora", 74, 72, "#efeee5"], ["2 consultas que no entraron:", 60, 176, ROJO_T], ["$ 3.000", 190, 320, ROJO_T]];
 function renglonesEn(g, lista, clave) { if (g.userData.clave === clave) return; g.userData.clave = clave; redibujar(g, (x, W) => { for (const [t, px, y, c] of lista) texC(x, t, W / 2, y, px, c, W - 60); }); }
 // el chip con la hora que corre (P1)
-function horaEn(g, txt) { if (g.userData.clave === txt) return; g.userData.clave = txt; redibujar(g, (x, w, h) => { x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 70); x.fillText(txt, w / 2, h / 2 + 3); }); }
+function horaEn(g, txt) { if (g.userData.clave === txt) return; g.userData.clave = txt; redibujar(g, (x, w, h) => { x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 70); x.fillText(txt, w / 2, h / 2 + 3); }); }

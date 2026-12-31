@@ -52,16 +52,16 @@ function renderAt(tIn) {
   gerardo.raiz.visible = esta("P1", "Q1") || par; coco.raiz.visible = gerardo.raiz.visible; walter.raiz.visible = esta("P2", "P4", "P4w", "Q5"); simon.raiz.visible = pa === "P2"; ines.raiz.visible = esta("P1", "P2", "P4i", "Q1", "C") || par;
   graciela.raiz.visible = esta("P1", "P2", "P5", "Q1", "Q1g", "Q5") && !LIMPIO; mora.raiz.visible = graciela.raiz.visible; bruno.raiz.visible = esta("Q1", "Q5b"); vaca.raiz.visible = esta("P4", "P4w", "P5", "Q5", "Q5b", "C");
   for (const k in MAB) MAB[k].visible = false; for (const p of TODOS) for (const z of p.brazos) z.mano.visible = true; for (const m of MANCHAS) m.visible = false;
-  PAP.visible = CELB.visible = CELW.visible = MATE.visible = TABM.visible = false; CAMPA.rotation.z = 0;
-  if (gerardo.raiz.visible) { const p = poseGerardo(t); gerardo.poner(p); if (par) perroEnAlto(gerardo, "gerardo", p, { ...perroCoco(t), giro: -0.1 }, [0.115, 0.27, 0.44], 0.0); else perroEnAlto(gerardo, "gerardo", p, perroCoco(t)); if (!par) sombraEn(0, p.x, p.z, 0.7, 0.6); }
-  if (walter.raiz.visible) { const p = poseWalter(t); walter.poner(p); if (pa === "Q5") { const u = eio(sg(t, T.w16 - 0.34, T.w16 - 0.08)); if (u > 0.05) sostener(CELW, walter, "walter", "D", 0.09, camPos, 0.1); } sombraEn(0, p.x, p.z, 0.7, 0.6); }
+  PAP.visible = CELB.visible = CELW.visible = MATE.visible = false; CAMPA.rotation.z = 0;
+  if (gerardo.raiz.visible) { const p = poseGerardo(t); gerardo.poner(p); if (par) perroEnAlto(gerardo, "gerardo", p, { ...perroCoco(t), giro: -0.1 }, [0.15, 0.25, 0.44], 0.0); else { const u = pa === "Q1" ? eio(sg(t, T.b11 - 0.3, T.b11 + 0.15)) : 0; perroEnAlto(gerardo, "gerardo", p, perroCoco(t), [ALTO.o[0], ALTO.o[1] - 0.12 * u, ALTO.o[2] - 0.05 * u]); } if (!par) sombraEn(0, p.x, p.z, 0.7, 0.6); }
+  if (walter.raiz.visible) { const p = poseWalter(t); walter.poner(p); if (pa === "Q5") { const u = eio(sg(t, T.w16 - 0.34, T.w16 - 0.08)); if (u > 0.05) sostener(CELW, walter, "walter", "I", 0.1, camPos, 0.1); } sombraEn(0, p.x, p.z, 0.7, 0.6); }
   if (simon.raiz.visible) { ponerPerro(simon, poseSimon(t)); sombraEn(1, SM.x, SM.z - 0.1, 0.75, 0.6); }
   if (graciela.raiz.visible) {
     const p = poseGraciela(t); graciela.poner(p); moraAUpa(p, poseMora(t)); sombraEn(2, p.x, p.z, 0.65, 0.6);
     if (pa !== "Q5") { sostener(PAP, graciela, "graciela", "I", 0.11, camPos, pa === "Q1g" ? 0.35 : 0.1); if (M_) PAP.scale.setScalar(1.25); else PAP.scale.setScalar(1); }
   }
   if (ines.raiz.visible) { const p = poseInes(t); ines.poner(p); if (par) { MATE.visible = true; MATE.position.copy(manoMundo(ines, "I", _a)).add(V3(0.06, -0.06, 0.045)); MATE.rotation.set(0, 0.3, 0); } else sombraEn(3, p.x, p.z, 0.6, 0.5); }
-  if (bruno.raiz.visible) { const p = poseBruno(t); bruno.poner(p); if (pa === "Q1" && t > T.b11 - 0.24) sostener(CELB, bruno, "bruno", "D", 0.08, V3(-1.6, 0, -0.5), 0.1); sombraEn(4, p.x, p.z, 0.6, 0.5); }
+  if (bruno.raiz.visible) { const p = poseBruno(t); bruno.poner(p); if (pa === "Q1" && t > T.b11 - 0.24) sostener(CELB, bruno, "bruno", "D", 0.1, V3(-1.6, 0, -0.5), 0.1); sombraEn(4, p.x, p.z, 0.6, 0.5); }
   if (vaca.raiz.visible) vaca.poner(poseVaca(t));
   // el TOC: la recepción tiembla y la campanita queda sonando
   if (esta("Q5", "Q5b")) { const v = t - T.toc; if (v > 0) { const k = Math.exp(-v * 8); camera.position.y += 0.035 * k * Math.sin(v * 60); camera.position.x += 0.012 * k * Math.sin(v * 47); camera.updateMatrixWorld(true); CAMPA.rotation.z = 0.55 * Math.exp(-v * 1.8) * Math.sin(v * 17); } }
@@ -70,7 +70,7 @@ function renderAt(tIn) {
   for (const I of INSERTOS) I.g.visible = I === INS;
   if (ins || par) { ponerCam([0, 1.5, 300, 0, 1.5, 290, 50], 0); camera.updateMatrixWorld(true); }
   if (INS) { const esc = lerp(1.0, 1.03, eo(sg(t, pl[1], pl[1] + 1.4))); INS.g.position.set(0, 0, -1); INS.g.scale.setScalar(halfK() * PXK * esc * (INS === INS_T ? 1.03 : 1.06)); }
-  ponerDedo(0, 0, 0); if (pa === "Q2" && t > T.toca - 0.5 && t < T.toca + 0.4) ponerDedo(640, 1350, eio(sg(t, T.toca - 0.45, T.toca - 0.06)) * (1 - eio(sg(t, T.toca + 0.1, T.toca + 0.38))));
+  ponerDedo(0, 0, 0); if (pa === "Q2" && t > T.toca - 0.5 && t < T.toca + 0.4) ponerDedo(640, 1610, eio(sg(t, T.toca - 0.45, T.toca - 0.06)) * (1 - eio(sg(t, T.toca + 0.1, T.toca + 0.38))));
   if (!par) for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(camera.position);
   // ---- tarjetas ----
   AVISOS.length = 0; for (const k in GL) GL[k].visible = false; COSTURA.visible = par;
@@ -85,28 +85,28 @@ function renderAt(tIn) {
   if (cartas) tarjetas(t);
   const bg = scene.background; scene.background = null; renderer.autoClear = false; renderer.clearDepth(); camera.layers.set(1); renderer.render(scene, camera); camera.layers.enable(0); renderer.autoClear = true; scene.background = bg;
 }
-const CHY = 352;
+const CHY = 1570;   // el chip con la hora: siempre abajo, donde no pisa burbujas ni caras
 function tarjetas(t) {
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   const pa = planoActual, X = 540;
   const habla = (g, per, t0, dx = 0, dy = 0) => { if (t >= t0) hablar(g, per, ent(t0), 1, dx, dy); };
   const chipEn = (g, t0 = -1, y = CHY) => { if (t >= t0) ponerGlobo(g, X, y, t0 < 0 ? 1 : ent(t0), null); };
-  if (pa === "P1") { const m = Math.round(sg(t, T.hora, T.hora + 0.36) * 10); horaEn(GL.h1, `Martes, 10:${String(m).padStart(2, "0")}.`); chipEn(GL.h1, 1.44); if (t < T.i2 - 0.04) habla(GL.g1, gerardo, -1, 150, 0); else if (t < T.g3 - 0.04) habla(GL.i2, ines, T.i2, -20); else habla(GL.g3, gerardo, T.g3, 60); }
+  if (pa === "P1") { const m = Math.round(sg(t, T.hora, T.hora + 0.36) * 10); horaEn(GL.h1, `Martes, 10:${String(m).padStart(2, "0")}.`); chipEn(GL.h1, 1.44); if (t < T.i2 - 0.04) habla(GL.g1, gerardo, -1, 150, -95); else if (t < T.g3 - 0.04) habla(GL.i2, ines, T.i2, -20); else habla(GL.g3, gerardo, T.g3, 60, -85); }
   if (pa === "P2") { chipEn(GL.h2); if (t < T.sube) habla(GL.w4, walter, T.w4, 100); else if (t < T.w6 - 0.05) habla(GL.i5, ines, T.i5, -60); else habla(GL.w6, walter, T.w6, 60); }
-  if (pa === "P4") { if (t < T.ent) chipEn(GL.h4); if (t < T.ent + 0.05) habla(GL.w4, walter, T.w4b, 80); if (t >= T.mu) { const [x, y] = enPantalla(vaca.nariz(_b)); ponerGlobo(GL.mu, 560, 560, ent(T.mu) * (1 + 0.02 * Math.sin(t * 40)), [x, y - 330], 1); } }
+  if (pa === "P4") { if (t < T.ent) chipEn(GL.h4); if (t < T.ent + 0.05) habla(GL.w4, walter, T.w4b, 80); if (t >= T.mu) { const [x, y] = enPantalla(vaca.nariz(_b)); ponerGlobo(GL.mu, 560, 400, ent(T.mu) * (1 + 0.02 * Math.sin(t * 40)), [x, 640], 1); } }
   if (pa === "P4i") habla(GL.i7, ines, T.i7);
   if (pa === "P4w") habla(GL.w8, walter, T.w8, 120);
-  if (pa === "P5") { chipEn(GL.h5); habla(GL.gr9, graciela, T.gr9); const n = T.ren.filter((a) => t >= a).length; if (n) { const G = [GL.plata1, GL.plata2, GL.plata][n - 1]; renglonesEn(G, REN_P.slice(0, n), n); const h = G.userData.H; ponerGlobo(G, X, 1080 + h / 2, n === 1 ? ent(T.ren[0]) : 1 + 0.04 * Math.sin(sg(t, T.ren[n - 1], T.ren[n - 1] + 0.2) * Math.PI), null, 2); } }
-  if (pa === "Q1") { chipEn(GL.hq1); if (t < T.b11 - 0.03) habla(GL.g1, gerardo, T.g1b, 150); else habla(GL.b11, bruno, T.b11, 0); }
-  if (pa === "Q1g") { chipEn(GL.hq1); habla(GL.gr12, graciela, T.gr12); }
+  if (pa === "P5") { if (t < T.ren[0]) chipEn(GL.h5, -1, 1600); habla(GL.gr9, graciela, T.gr9); const n = T.ren.filter((a) => t >= a).length; if (n) { const G = [GL.plata1, GL.plata2, GL.plata][n - 1]; renglonesEn(G, REN_P.slice(0, n), n); const h = G.userData.H; ponerGlobo(G, X, 1185 + h / 2, n === 1 ? ent(T.ren[0]) : 1 + 0.04 * Math.sin(sg(t, T.ren[n - 1], T.ren[n - 1] + 0.2) * Math.PI), null, 2); } }
+  if (pa === "Q1") { chipEn(GL.hq1); if (t < T.b11 - 0.03) habla(GL.g1, gerardo, T.g1b, 150, -95); else habla(GL.b11, bruno, T.b11, 0); }
+  if (pa === "Q1g") { habla(GL.gr12, graciela, T.gr12); }
   if (pa === "Q3" || pa === "Q3b") {
-    ponerGlobo(GL.hq3, 540, 960, 1, null, 1);
+    ponerGlobo(GL.hq3, 170, 860, 1, null, 1);
     const A = [camA, 0], B = [camB, 960];
-    if (pa === "Q3") { if (t < T.g13 - 0.04) { PROY = A; habla(GL.i2, ines, T.i2b); } else { PROY = B; habla(GL.g13, gerardo, T.g13); } } else { PROY = A; habla(GL.i14, ines, T.i14); PROY = null; if (t >= T.pre) ponerGlobo(GL.pre, X, 1510, ent(T.pre), null, 3); }
+    if (pa === "Q3") { if (t < T.g13 - 0.04) { PROY = A; habla(GL.i2, ines, T.i2b); } else { PROY = B; habla(GL.g13, gerardo, T.g13); } } else { PROY = A; habla(GL.i14, ines, T.i14); PROY = null; if (t >= T.pre) ponerGlobo(GL.pre, 690, 1085, ent(T.pre), null, 3); }
     PROY = null;
   }
-  if (pa === "Q5") { chipEn(GL.hq5); if (t < T.w16 - 0.1) habla(GL.gr15, graciela, T.gr15); else if (t < T.i17) habla(GL.w16, walter, T.w16, 80); else if (t < T.toc) ponerGlobo(GL.i17, 250, 640, ent(T.i17), [-40, 1000], 2); }
-  if (pa === "Q5b") { if (t < T.mu2) habla(GL.b18, bruno, T.b18); else { habla(GL.b18, bruno, -1); const [x, y] = enPantalla(vaca.nariz(_b)); ponerGlobo(GL.mu2, x, y + 330, ent(T.mu2), [x, y + 60], 2); } }
+  if (pa === "Q5") { chipEn(GL.hq5); if (t < T.w16 - 0.1) habla(GL.gr15, graciela, T.gr15); else if (t < T.i17) habla(GL.w16, walter, T.w16, 80); else if (t < T.toc) ponerGlobo(GL.i17, 250, 430, ent(T.i17), [-60, 760], 2); }
+  if (pa === "Q5b") { if (t < T.mu2) habla(GL.b18, bruno, T.b18); else { const [x, y] = enPantalla(vaca.nariz(_b)); ponerGlobo(GL.mu2, x, y + 330, ent(T.mu2), [x, y + 60], 2); } }
 }
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));

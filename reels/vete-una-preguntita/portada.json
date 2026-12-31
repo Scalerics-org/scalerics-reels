@@ -1,0 +1,20 @@
+{
+ "t": 13.0,
+ "chica": "Martes, 10:50.",
+ "grande": "¿Una preguntita?",
+ "sello": "VETERINARIAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "50%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "interlineado": 1.06,
+ "separacion": 16,
+ "escala_grande": 0.74,
+ "foco_x": "50%",
+ "sello_top": "1000px",
+ "titulo_bottom": "285px",
+ "nota": "Fondo y portada: bash partes/portada.sh (LIMPIO=1, sin chip ni burbujas, cámara propia)."
+}

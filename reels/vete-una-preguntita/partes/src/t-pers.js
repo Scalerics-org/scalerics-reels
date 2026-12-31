@@ -11,10 +11,10 @@ for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMes
 const ESTET = new THREE.Group(); ines.cuerpo.add(ESTET);
 { const pts = [V3(-0.05, 0.31, 0.19), V3(-0.1, 0.44, 0.14), V3(-0.1, 0.53, 0.0), V3(0, 0.55, -0.1), V3(0.1, 0.53, 0.0), V3(0.1, 0.44, 0.14), V3(0.07, 0.36, 0.19)];
   ESTET.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.011, 8), M.navy)); const c = mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.016, 20), M.metal, -0.05, 0.3, 0.2); c.rotation.x = Math.PI / 2 - 0.25; ESTET.add(c); }
-const COCO_K = 0.82;
-const coco = crearPerro({ ...PERROS.cocoPro, escala: COCO_K }), simon = crearPerro({ ...PERROS.simon, escala: 1.55 }), mora = crearPerro({ ...PERROS.mora, escala: 0.62 });
+const COCO_K = 0.74;
+const coco = crearPerro({ ...PERROS.cocoPro, escala: COCO_K }), simon = crearPerro({ ...PERROS.simon, escala: 1.55, ojosClaros: true }), mora = crearPerro({ ...PERROS.mora, escala: 0.62 });
 for (const d of [coco, simon, mora]) { scene.add(d.raiz); d.raiz.traverse((o) => { if (o.isMesh) o.receiveShadow = false; }); }
-simon.collar.children[0].scale.set(1.0, 1.17, 1.25); simon.collar.children[0].position.z = 0.012;   // el collar pegado al cuello
+simon.collar.children[0].scale.set(0.94, 1.0, 1.15); simon.collar.children[0].position.z = 0.012;   // el collar pegado al cuello
 { const pe = simon.raiz.children[0].children[0].children[1]; pe.position.set(0, 0.012, 0.402); pe.scale.set(0.1, 0.125, 0.105); }   // (r2) el pecho crema, más afuera: contorno redondo, sin las dos puntas
 function ponerPerro(d, p) { d.poner(p); d.panuelo.visible = false; d.curita.visible = false; d.raiz.updateMatrixWorld(true); }
 const fotoPerro = (d, y, dist, fondo) => fotoRT(256, 256, (esc) => { ponerPerro(d, { sentado: 1, cola: 0.6, orejas: 0.8, jadeo: 0.5, cejas: 0.4, cabeza: { giro: 0.1, asiente: 0, ladea: 0.1 }, t: 0.3 }); return prestar(esc, d.raiz, V3(0, 0, 0), 0); }, [0, y + 0.05, dist], [0, y, 0], fondo, 30);

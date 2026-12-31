@@ -1,28 +1,28 @@
 // =====================================================================================================
 // LUGARES
 // =====================================================================================================
-const GE = { x: 0.3, z: -0.62, giro: -0.12 };                    // Gerardo del lado del cliente
-const WM = { x: 0.95, z: -0.66, giro: -0.3 };                    // Walter en P2, atrás de Simón
-const SM = { x: 0.2, z: -0.56, giro: 0.0 };                    // Simón parado contra el mostrador
-const IM = { x: 0.5, z: 0.6, giro: Math.PI + 0.3 };              // Inés detrás del mostrador
-const GRE = { x: 2.66, z: -0.02, giro: -1.5 }, GRQ = { x: 2.02, z: -0.92, giro: -0.5 };                  // Graciela, esperando
-const BM = { x: 1.32, z: 0.42, giro: -2.25 };                    // Bruno en Q1
-const WV = { x: 0.68, z: -0.98, giro: 0.2 };                     // Walter en P4 y Q5
+const GE = { x: 0.3, z: -0.54, giro: -0.1 };                    // Gerardo del lado del cliente
+const WM = { x: 1.95, z: -0.95, giro: -0.35 };                    // Walter en P2, atrás de Simón
+const SM = { x: 0.2, z: -0.37, giro: 0.0 };                    // Simón parado contra el mostrador
+const IM = { x: 0.66, z: 0.62, giro: Math.PI + 0.25 };              // Inés detrás del mostrador
+const GRE = { x: 2.66, z: 0.0, giro: -1.5 }, GRQ = { x: 2.12, z: -0.88, giro: -0.55 };                  // Graciela, esperando
+const BM = { x: 1.24, z: 0.32, giro: -2.1 };                    // Bruno en Q1
+const WV = { x: 0.7, z: -0.95, giro: 0.24 };                     // Walter en P4 y Q5
 const VA = { x: PUE.cx, z: -2.98 }, VAZ = -2.7;                  // la vaca: asomada / con los hombros contra el marco
 const BQ = { x: 2.34, z: -1.72, giro: -0.35 };                   // Bruno en Q5b
-const IC = { x: 1.02, z: 0.95, giro: 0.06 };                     // Inés a cámara
+const IC = { x: 1.04, z: 0.6, giro: 0.1 };                     // Inés a cámara
 // =====================================================================================================
 // CÁMARA: PLANOS [nombre, desde, claves | null (inserto) | "partida"]; clave [t, px, py, pz, mx, my, mz, fov]
 // =====================================================================================================
 const off = (k, d) => k.map((v, i) => v + (d[i] ?? 0));
-const KM = [-2.75, 1.86, -0.02, 0.6, 1.3, -0.02, 49];              // CAM_M: P1 = P2 = Q1
-const KV = [1.36, 1.74, 3.3, 1.38, 1.3, -1.2, 47];                 // CAM_V: P4 = Q5
+const KM = [-2.62, 2.42, -0.07, 0.6, 1.2, -0.07, 50];              // CAM_M: P1 = P2 = Q1
+const KV = [1.38, 1.72, 2.95, 1.4, 1.38, -1.2, 49.5];                 // CAM_V: P4 = Q5
 const KI = [1.2, 1.58, -1.75, 0.54, 1.5, 0.6, 40];               // Inés, contraplano
-const KG = [0.72, 1.56, 0.0, 2.6, 1.3, -0.1, 46];                // Graciela, primer plano (P5)
-const KGQ = [0.85, 1.55, 0.0, 2.6, 1.34, -0.02, 44];              // Graciela, medio (Q1g)
-const KB = [1.86, 1.6, 0.75, 1.9, 1.5, -1.9, 46];                   // Bruno, el marco y la vaca
-const KC = [1.32, 1.56, 3.75, 1.32, 1.12, 0, 44];                   // cierre
-const KS1 = [CX, 1.42, 2.35, CX, 1.24, 0, 40], KS2 = [KL, 1.42, 2.35, KL, 1.2, 0, 40];   // las dos mitades de la videollamada (1080 x 960)
+const KG = [0.45, 1.58, -0.1, 2.6, 1.28, -0.2, 48];                // Graciela, primer plano (P5)
+const KGQ = [0.85, 1.55, 0.03, 2.6, 1.34, 0.03, 45];              // Graciela, medio (Q1g)
+const KB = [1.62, 1.95, 1.5, 1.72, 1.3, -1.7, 45];                   // Bruno, el marco y la vaca
+const KC = [1.56, 1.56, 3.8, 1.31, 1.14, 0, 44];                   // cierre
+const KS1 = [CX, 1.5, 2.35, CX, 1.48, 0, 37], KS2 = [KL, 1.35, 2.35, KL, 1.1, 0, 36];   // las dos mitades de la videollamada (1080 x 960)
 const quieto = (k, a, b, dz = -0.05) => { const v = V3(k[3] - k[0], k[4] - k[1], k[5] - k[2]).normalize().multiplyScalar(-dz); return [[a, ...k], [b, ...off(k, [v.x, v.y, v.z, 0, 0, 0, 0])]]; };
 const PLANOS = [
   ["P1", 0, quieto(KM, 0, T.p2, -0.1)],

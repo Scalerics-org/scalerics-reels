@@ -8,7 +8,7 @@ M.pared2 = mat(PARED, 0.92, { emissive: PARED, emissiveIntensity: 0.06 }); M.cr 
 const ZF = -2.4, ZD = 2.7, XI = -3.4, XD = 3.25;
 const PUE = { x0: 0.86, x1: 2.1, y1: 2.24 }; PUE.cx = (PUE.x0 + PUE.x1) / 2;
 const VEN = { x0: -0.55, x1: 0.42, y0: 0.95, y1: 2.05 };
-const MOS = { x0: -0.35, x1: 1.02, z: 0, d: 0.46, alto: 1.02 };
+const MOS = { x0: -0.35, x1: 1.02, z: 0, d: 0.46, alto: 0.92 };
 const posterT = lienzo(400, 520, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.strokeStyle = "#efeee5"; x.lineWidth = 12; x.strokeRect(24, 24, w - 48, h - 48); x.fillStyle = "#5ce611"; huella(x, w / 2, 215, 1.9); x.fillStyle = "#efeee5"; x.fillRect(60, 420, w - 120, 26); });
 function estante(g, x0, x1, z, y, sem = 0) {
   g.add(caja(x1 - x0, 0.04, 0.26, M.navy3, (x0 + x1) / 2, y, z + 0.13, 0.008)); const n = Math.floor((x1 - x0) / 0.33);
@@ -20,7 +20,7 @@ function banderines(g, x0, x1, z, y) {
 }
 const HP = 3.7;
 // un tramo de pared que mira a +z local, con su zócalo
-function tramo(g, x0, x1, y0 = 0, y1 = HP, m = M.pared2, zoc = M.zoc) { const w = x1 - x0, cx = (x0 + x1) / 2, p = mesh(new THREE.BoxGeometry(w, y1 - y0, 0.16), m, cx, (y0 + y1) / 2, -0.08); p.castShadow = false; g.add(p); if (y0 === 0 && zoc) { const h = Math.min(0.62, y1); g.add(caja(w, h, 0.03, zoc, cx, h / 2, 0.012, 0.004)); if (h > 0.6) g.add(caja(w, 0.035, 0.045, M.g, cx, h + 0.012, 0.014, 0.006)); } }
+function tramo(g, x0, x1, y0 = 0, y1 = HP, m = M.pared2, zoc = M.zoc) { const w = x1 - x0, cx = (x0 + x1) / 2, p = mesh(new THREE.BoxGeometry(w + 0.02, y1 - y0 + 0.02, 0.16), m, cx, (y0 + y1) / 2, -0.08); p.castShadow = false; g.add(p); if (y0 === 0 && zoc) { const h = Math.min(0.62, y1); g.add(caja(w, h, 0.03, zoc, cx, h / 2, 0.012, 0.004)); if (h > 0.6) g.add(caja(w, 0.035, 0.045, M.g, cx, h + 0.012, 0.014, 0.006)); } }
 const muroG = (g, x, z, ry) => { const m = new THREE.Group(); m.position.set(x, 0, z); m.rotation.y = ry; g.add(m); return m; };
 const grupo = (x = 0) => { const g = new THREE.Group(); g.position.x = x; scene.add(g); return g; };
 const pisoDe = (g, w, d, z, c = 0x4a6a9e) => { const p = mesh(new THREE.PlaneGeometry(w, d), mat(c, 0.85), 0, 0, z); p.rotation.x = -Math.PI / 2; p.castShadow = false; g.add(p); };
@@ -29,7 +29,9 @@ const RECE = grupo(), FONDO = grupo(), DERE = grupo(), FRENTE = grupo(), MOSG = 
 {
   pisoDe(RECE, 9, 5.12, 0.15);
   // la pared del fondo: ventana, puerta
-  { const m = muroG(FONDO, 0, ZF, 0); tramo(m, XI, VEN.x0); tramo(m, VEN.x0, VEN.x1, 0, VEN.y0); tramo(m, VEN.x0, VEN.x1, VEN.y1); tramo(m, VEN.x1, PUE.x0); tramo(m, PUE.x0, PUE.x1, PUE.y1); tramo(m, PUE.x1, XD + 0.1);
+  { const m = muroG(FONDO, 0, ZF, 0); // una sola pieza con los dos huecos: sin costuras a la vista
+    const sh = new THREE.Shape(); sh.moveTo(XI, 0); sh.lineTo(PUE.x0, 0); sh.lineTo(PUE.x0, PUE.y1); sh.lineTo(PUE.x1, PUE.y1); sh.lineTo(PUE.x1, 0); sh.lineTo(XD + 0.1, 0); sh.lineTo(XD + 0.1, HP); sh.lineTo(XI, HP); sh.closePath(); const hu = new THREE.Path(); hu.moveTo(VEN.x0, VEN.y0); hu.lineTo(VEN.x1, VEN.y0); hu.lineTo(VEN.x1, VEN.y1); hu.lineTo(VEN.x0, VEN.y1); hu.closePath(); sh.holes.push(hu);
+    m.add(mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: false }), M.pared2, 0, 0, -0.16)); const zo = (a, b) => { m.add(caja(b - a, 0.62, 0.03, M.zoc, (a + b) / 2, 0.31, 0.012, 0.004)); m.add(caja(b - a, 0.035, 0.045, M.g, (a + b) / 2, 0.632, 0.014, 0.006)); }; zo(XI, PUE.x0 - 0.05); zo(PUE.x1 + 0.05, XD + 0.1); m.add(caja(PUE.x1 - PUE.x0 + 0.1, 0.05, 0.42, M.navy2, PUE.cx, -0.018, -0.1, 0.006));
     const mar = (x0, x1, y0, y1, a) => { for (const x of [x0 - a / 2, x1 + a / 2]) m.add(caja(a, y1 - y0 + a, 0.26, M.navy2, x, (y0 + y1 + a) / 2, -0.08, 0.012)); m.add(caja(x1 - x0 + 2 * a, a, 0.26, M.navy2, (x0 + x1) / 2, y1 + a / 2, -0.08, 0.012)); if (y0 > 0) m.add(caja(x1 - x0 + 2 * a, a, 0.28, M.navy2, (x0 + x1) / 2, y0 - a / 2, -0.07, 0.012)); };
     mar(VEN.x0, VEN.x1, VEN.y0, VEN.y1, 0.07); mar(PUE.x0, PUE.x1, 0, PUE.y1, 0.1);
     estante(m, -0.7, 0.62, 0, 2.42, 1); banderines(m, -0.8, 3.2, 0.03, 3.3); }
