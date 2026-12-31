@@ -53,7 +53,7 @@ function renderAt(tIn) {
   graciela.raiz.visible = esta("P1", "P2", "P5", "Q1", "Q1g", "Q5") && !LIMPIO; mora.raiz.visible = graciela.raiz.visible; bruno.raiz.visible = esta("Q1", "Q5b"); vaca.raiz.visible = esta("P4", "P4w", "P5", "Q5", "Q5b", "C");
   for (const k in MAB) MAB[k].visible = false; for (const p of TODOS) for (const z of p.brazos) z.mano.visible = true; for (const m of MANCHAS) m.visible = false;
   PAP.visible = CELB.visible = CELW.visible = MATE.visible = false; CAMPA.rotation.z = 0;
-  if (gerardo.raiz.visible) { const p = poseGerardo(t); gerardo.poner(p); if (par) perroEnAlto(gerardo, "gerardo", p, { ...perroCoco(t), giro: -0.1 }, [0.15, 0.25, 0.44], 0.0); else { const u = pa === "Q1" ? eio(sg(t, T.b11 - 0.3, T.b11 + 0.15)) : 0; perroEnAlto(gerardo, "gerardo", p, perroCoco(t), [ALTO.o[0], ALTO.o[1] - 0.12 * u, ALTO.o[2] - 0.05 * u]); } if (!par) sombraEn(0, p.x, p.z, 0.7, 0.6); }
+  if (gerardo.raiz.visible) { const p = poseGerardo(t); gerardo.poner(p); if (par) perroEnAlto(gerardo, "gerardo", p, { ...perroCoco(t), giro: -0.1 }, [0.15, 0.25, 0.44], 0.0); else { const ta = pa === "Q1" ? T.b11 - 0.3 : T.asoma, u = (pa === "Q1" ? 1 : 1.35) * eio(sg(t, ta, ta + 0.42)); perroEnAlto(gerardo, "gerardo", p, perroCoco(t), [ALTO.o[0], ALTO.o[1] - 0.12 * u, ALTO.o[2] - 0.05 * u]); } if (!par) sombraEn(0, p.x, p.z, 0.7, 0.6); }
   if (walter.raiz.visible) { const p = poseWalter(t); walter.poner(p); if (pa === "Q5") { const u = eio(sg(t, T.w16 - 0.34, T.w16 - 0.08)); if (u > 0.05) sostener(CELW, walter, "walter", "I", 0.1, camPos, 0.1); } sombraEn(0, p.x, p.z, 0.7, 0.6); }
   if (simon.raiz.visible) { ponerPerro(simon, poseSimon(t)); sombraEn(1, SM.x, SM.z - 0.1, 0.75, 0.6); }
   if (graciela.raiz.visible) {
@@ -106,7 +106,7 @@ function tarjetas(t) {
     PROY = null;
   }
   if (pa === "Q5") { chipEn(GL.hq5); if (t < T.w16 - 0.1) habla(GL.gr15, graciela, T.gr15); else if (t < T.i17) habla(GL.w16, walter, T.w16, 80); else if (t < T.toc) ponerGlobo(GL.i17, 250, 430, ent(T.i17), [-60, 760], 2); }
-  if (pa === "Q5b") { if (t < T.mu2) habla(GL.b18, bruno, T.b18); else { const [x, y] = enPantalla(vaca.nariz(_b)); ponerGlobo(GL.mu2, x, y + 330, ent(T.mu2), [x, y + 60], 2); } }
+  if (pa === "Q5b") { if (t < T.mu2) habla(GL.b18, bruno, T.b18); else { const [x, y] = enPantalla(vaca.nariz(_b)); ponerGlobo(GL.mu2, x, y + 440, ent(T.mu2), [x, y + 190], 2); } }
 }
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));

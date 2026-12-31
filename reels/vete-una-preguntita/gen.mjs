@@ -36,9 +36,9 @@ T.q2 = r2(T.gr12 + LEN.gr12 + 0.18); T.toca = r2(T.q2 + 2.42); T.ok = r2(T.toca 
 // Q3 la videollamada, partida · Q3t la tablet con las tres · Q3b "Esa la quiero ver."
 T.q3 = r2(T.toca + 1.3); T.i2b = r2(T.q3 + 0.4); T.g13 = r2(T.i2b + LEN.i2 + 0.32); T.q3t = r2(T.g13 + LEN.g13 + 0.06); T.q3b = r2(T.q3t + 1.6); T.i14 = r2(T.q3b + 0.14); T.pre = r2(T.i14 + 1.3);
 // Q4 la tablet: cobrado
-T.q4 = r2(T.i14 + LEN.i14 + 0.4); T.cob = r2(T.q4 + 0.3); T.ult = r2(T.q4 + 0.72);
+T.q4 = r2(T.i14 + LEN.i14 + 0.4); T.cob = r2(T.q4 + 0.16); T.ult = r2(T.q4 + 0.72);
 // Q5 el jueves: el mismo encuadre de P4 · la vaca avanza, TOC, pausa · Q5b Bruno
-T.q5 = r2(T.q4 + 2.14); T.gr15 = r2(T.q5 + 0.2); T.w16 = r2(T.gr15 + LEN.gr15 + 0.4); T.i17 = r2(T.w16 + LEN.w16 + 0.14); T.av = r2(T.i17 + LEN.i17 - 0.1); T.toc = r2(T.av + 0.42); T.q5b = r2(T.toc + 0.82); T.b18 = r2(T.q5b + 0.42); T.mu2 = r2(T.b18 + LEN.b18 - 0.02);
+T.q5 = r2(T.q4 + 2.04); T.gr15 = r2(T.q5 + 0.2); T.w16 = r2(T.gr15 + LEN.gr15 + 0.4); T.i17 = r2(T.w16 + LEN.w16 + 0.14); T.av = r2(T.i17 + LEN.i17 - 0.1); T.toc = r2(T.av + 0.42); T.q5b = r2(T.toc + 0.82); T.b18 = r2(T.q5b + 0.42); T.mu2 = r2(T.b18 + LEN.b18 - 0.02);
 // C Inés a cámara, la vaca atrás
 T.c = r2(T.mu2 + 0.62); T.i19 = r2(T.c + 0.08);
 const DUR = Math.ceil((Math.ceil((T.i19 + LEN.i19 + 0.09) * 30) / 30) * 1e4) / 1e4;
