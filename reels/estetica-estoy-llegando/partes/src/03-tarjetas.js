@@ -80,16 +80,16 @@ function ponerGlobo(g, cx, cy, s, objetivo, orden = 0) {
   g.position.set((cx - 540) * k, (960 - cy) * k, -1);
   g.scale.set(k * PXK * s, k * PXK * s, k * PXK * s);
   g.traverse((o) => { if (o.isMesh) o.renderOrder = 40 + orden * 6 + (o.userData.orden || 0); });
-  cola.visible = !!objetivo;
+  cola.visible = !!objetivo; cola.children[0].visible = false;   // (r1) sin sombra de la cola: girada salía en astillas
   if (!objetivo) return;
   const [ox, oy] = objetivo;
-  const lado = cl((ox - cx) / (Wg / 2), -0.8, 0.8);
+  const tope = Math.max(0.2, 1 - 100 / (Wg / 2)), lado = cl((ox - cx) / (Wg / 2), -tope, tope); g.userData.px = [cx, cy];   // (r1) la cola nace lejos de la esquina
   if (oy >= cy) {
     cola.position.set((lado * Wg) / 2 / PXK, -H / 2 / PXK + 4 / PXK, 0);
-    cola.rotation.z = cl(Math.atan2(ox - (cx + (lado * Wg) / 2), oy - (cy + H / 2)), -1.15, 1.15);
+    cola.rotation.z = cl(Math.atan2(ox - (cx + (lado * Wg) / 2), oy - (cy + H / 2)), -0.75, 0.75);
   } else {
     cola.position.set((lado * Wg) / 2 / PXK, H / 2 / PXK - 4 / PXK, 0);
-    cola.rotation.z = Math.PI - cl(Math.atan2(ox - (cx + (lado * Wg) / 2), (cy - H / 2) - oy), -1.15, 1.15);
+    cola.rotation.z = Math.PI - cl(Math.atan2(ox - (cx + (lado * Wg) / 2), (cy - H / 2) - oy), -0.75, 0.75);
   }
 }
 const _v = new THREE.Vector3();

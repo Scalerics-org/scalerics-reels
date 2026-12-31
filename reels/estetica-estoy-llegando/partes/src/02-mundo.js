@@ -3,7 +3,7 @@
 // puerta de vidrio de la calle (XS).
 // =====================================================================================================
 const ZP = -0.62, XG = -3.0, XS = 4.3, HP = 3.0, YB = 0.36;   // YB: alto del asiento (personajes chibi: los pies quedan a un dedo del piso)
-const XB = [-0.01, 0.73, 1.47], ZB = -0.2;                    // los tres lugares del banco
+const XB = [0.0, 0.7, 1.56], ZB = -0.2;                    // los tres lugares del banco
 const SET = new THREE.Group(); scene.add(SET);
 const HOJA = new THREE.Group(), VIDRIO = new THREE.Group(), CAMPANA = new THREE.Group();
 const PANEL = mat(0x4d6b55, 0.85), MADERA = mat(0xcfae84, 0.75), PISO = mat(0xd8cfba, 0.85);
@@ -19,8 +19,8 @@ let RELOJ, CARTG;
   SET.add(caja(2.62, 1.98, 0.05, PANEL, 0.73, 1.08, ZP + 0.03, 0.03));
   SET.add(caja(2.7, 0.06, 0.09, M.cr, 0.73, 2.1, ZP + 0.045, 0.015));
   const surco = mat(0x425d49, 0.9); for (let i = 1; i < 6; i++) SET.add(cajaS(0.012, 1.94, 0.004, surco, 0.73 - 1.31 + i * 0.4367, 1.08, ZP + 0.057));
-  // tres láminas de hojas arriba del panel (llenan la pared en los planos del banco)
-  [[-0.12, "#e4eadb", "#4d6b55"], [0.73, "#16243d", "#8fb87a"], [1.58, "#e4eadb", "#3b5a8c"]].forEach(([X, f, v], k) => {
+  // dos láminas de hojas (a la derecha: el chip de hora va a la izquierda) arriba del panel (llenan la pared en los planos del banco)
+  [[0.98, "#16243d", "#8fb87a"], [1.76, "#e4eadb", "#4d6b55"]].forEach(([X, f, v], k) => {
     const T0 = lienzo(400, 400, (x, w, h) => { x.fillStyle = f; x.fillRect(0, 0, w, h); x.strokeStyle = v; x.lineWidth = 12; x.lineCap = "round"; x.beginPath(); x.moveTo(w / 2, h - 40); x.quadraticCurveTo(w / 2 + (k - 1) * 40, h / 2, w / 2, 60); x.stroke(); x.fillStyle = v; for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { x.save(); x.translate(w / 2 + (k - 1) * 14, h - 90 - i * 58); x.rotate(s * (0.95 - i * 0.08)); x.beginPath(); x.ellipse(0, -52, 17 + k * 3, 50 - i * 4, 0, 0, 7); x.fill(); x.restore(); } });
     SET.add(caja(0.62, 0.62, 0.04, MADERA, X, 2.62, ZP + 0.02, 0.01)); SET.add(plano(0.54, 0.54, T0, X, 2.62, ZP + 0.0415));
   });
@@ -40,7 +40,6 @@ let RELOJ, CARTG;
   const calleT = lienzo(1024, 1024, (x, w, h) => {
     const g = x.createLinearGradient(0, 0, 0, h * 0.7); g.addColorStop(0, "#8fc1ea"); g.addColorStop(1, "#dcecf5"); x.fillStyle = g; x.fillRect(0, 0, w, h);
     for (const [X, W, H, c] of [[-20, 330, 430, "#efe2c8"], [310, 300, 560, "#d9c3a5"], [610, 440, 390, "#f1ead9"]]) { x.fillStyle = c; x.fillRect(X, h * 0.74 - H, W, H); x.fillStyle = "#6f86a6"; for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) x.fillRect(X + 50 + i * (W / 2 - 10), h * 0.74 - H + 60 + j * 170, 74, 104); }
-    x.fillStyle = "#4b8f3a"; for (const [X, Y, R] of [[250, 520, 95], [330, 470, 105], [400, 540, 85]]) { x.beginPath(); x.arc(X, Y, R, 0, 7); x.fill(); } x.fillStyle = "#6b4a30"; x.fillRect(315, 590, 26, 170);
     x.fillStyle = "#b9b4a8"; x.fillRect(0, h * 0.74, w, h * 0.09); x.fillStyle = "#6a6f78"; x.fillRect(0, h * 0.83, w, h * 0.17); });
   { const p = mesh(new THREE.PlaneGeometry(5, 3.6), new THREE.MeshBasicMaterial({ map: calleT }), XS, 1.45, ZP - 2.6); p.castShadow = false; SET.add(p); const v = mesh(new THREE.PlaneGeometry(4, 2.5), mat(0xc9c4b6, 0.95), XS, -0.02, ZP - 1.35); v.rotation.x = -Math.PI / 2; SET.add(v); }
   for (const x of [S0 - 0.03, S1 + 0.03]) SET.add(caja(0.1, HS + 0.02, 0.2, M.navy3, x, (HS + 0.02) / 2, ZP - 0.03, 0.012)); SET.add(caja(S1 - S0 + 0.2, 0.13, 0.24, M.navy3, XS, HS + 0.045, ZP - 0.03, 0.012));

@@ -72,3 +72,23 @@ Voz-resto mínimo 9,3 LU (mediana 25,6); sin voz, máximo -31,1. `check`: 0 erro
 - P4s ocupa casi todo el ancho; las puntas de la melena rozan el borde.
 - En P2s y P4b el chip pisa el cartel o una lámina (sin tapar texto).
 - No publicarlo pegado a estetica-que-maria (mismo banco y tres de sus personajes).
+
+# Corrección r1 (31-12; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba (tiempos, mezcla, cambios, dudoso)
+**53,0 s** · parte 1 0-21,68 · cartel 21,68-23,97 · parte 2 23,97-50,22 · cierre 2,78 · **parte 2 + cierre 29,03 s = 54,8 %**. Sin voces ni STT nuevos. Beats en `T` (assets/tiempos3d.js).
+`bash partes/pasada.sh <nombre>` = la pasada propia (cada 0,5 s más un cuadro por lado de cada corte).
+- **P4 (A1):** Carolina dice la línea entera en su plano (dos burbujas); P4b son los tres mirando, sin nadie delante, 0,72 s y sin música; Lorena quieta 0,92 s. Q4b también sin Carolina.
+- **P5 (A2, M1):** celular de María Noel en la mano de afuera, Mario con aire a su izquierda, María del Carmen afuera; celulares 20 % más grandes; etiquetas "Al trabajo:", "Al dentista:", "A la hija:" (50 px). Rótulo nuevo, segundo dato a los 0,3 s.
+- **Q4c (A3):** el amague baja la mitad (13 cm), con las rodillas apenas dobladas, y se endereza. La palma de Lorena aparece recién al final del gesto (la manga la atravesaba).
+- **Q1:** chip también sobre el celular (arriba del marco, y ≈ 44: queda bajo la interfaz de Instagram) · "No sabe: pregunta." solo · la 13 en off sobre Q1d, con el toque de [Llego tarde] y subtítulo · "Completa, otro día · $ 1.800" · los toques, en zonas sin texto.
+- **Tablet:** seis filas (hora, nombre, ✓), con "17:00 a 19:00 · completo". Rótulo de aviso 2,85 s: sigue sobre Q2r. Chip "De 15:00 a 15:25: libre.".
+- **Q5:** chip "Lorena, en su casa."; "Turno de Carolina: 9:00"; vidrio más ancho. **Cierre:** una línea y la web, 2,2 s.
+- **Q3:** cámara a la derecha, el dedo entero apunta al reloj; push-in en "En punto."; sin el arbusto.
+- **Toalla:** borde hundido en el casquete y costura en la nuca. La mano la toca por fuera. **Colas:** sin sombra, lejos de la esquina, menos inclinadas. El celular cuelga de la mano en todo el recorrido. En P2s Lorena gira ~20° y completa con los ojos. Vale a 3/4. Lorena sin cejas de preocupada en la parte 2. Tablet crema.
+- **Sonido:** muestra suelta de c7 y c16 interpolada (`partes/muestra.py`; tocó también alguna muestra aislada en otras voces) · pasos de Vale, termo a tiempo · sin sorbo · campanita antes del corte · whoosh de Q5e más bajo.
+- **Láminas:** quedaron dos, a la derecha, para que el chip de hora no las pise. Chip "16:25." hasta el cartel.
+- **Portada:** sello y "SCALERICS" dentro de 285-1635 (la marca se sube con una regla CSS metida en `titulo_bottom` de portada.json: el generador no tiene opción propia).
+- **Descripción:** B5.
+- **Medidas:** voz-resto mínimo 12,6 LU (10,9 con máximos del tramo; mediana 25,8); sin voz, máximo -31,4. `check` 0 errores.
+- **Mp4 de REVISIÓN:** 15 fps, 795 cuadros, -13,94 LUFS, pico -3,2 dBTP, posterior al último cambio (después solo se corrió el encuadre de la portada). Mirado: 6 cuadros por corte y seguidos en el celular que baja, P5, el amague y la toalla.
+- **Sin hacer:** los mechones de Lorena siguen terminando en punta (B13; solo se escondieron las orejas) · B1 y B2 ("alguna", como lo pidió el coordinador) · B15 de sonido: el render a 30.
+- **Dudoso:** nadie escuchó las voces · la mano queda al lado de la toalla, sin hundirse: puede leerse como un saludo · el rótulo de plata sigue pidiendo más de los 2,18 s que tiene · en Q2r el chip pisa una lámina y el rótulo tapa la tablet · en "En punto." Carolina queda cortada a la izquierda · en Q5e el rótulo tapa un pie.
