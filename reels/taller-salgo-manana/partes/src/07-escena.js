@@ -1,6 +1,6 @@
 // ================= GLOBOS Y RÓTULOS =================
 const GL = {};
-GL.w1a = crearGlobo(["Mañana salgo", "[para Rocha.]"], 80); GL.w1b = crearGlobo(["¿Le pegás", "[una mirada?]"], 80);
+GL.w1a = crearGlobo(["Mañana salgo", "[para Rocha.]"], 76); GL.w1b = crearGlobo(["¿Le pegás", "[una mirada?]"], 76);
 GL.o2 = crearGlobo(["¿[Una] mirada?"], 88);
 GL.m3 = crearGlobo(["Jefe, ¿y", "[la de auxilio?]"], 88);
 GL.w4 = crearGlobo(["Abajo [de todo.]"], 96);
@@ -33,7 +33,7 @@ const CAM_4F = [0, 1.5, 5.25, 0, 1.55, 0.8, 38];
 const CAM_4E = [0.77, 1.42, 2.75, 0.77, 1.42, 0.5, 34];
 const CAM_5A = [0.72, 0.5, 4.75, 1.08, 1.5, 2.5, 36];
 const CAM_5B = [1.06, 2.0, 10.0, 1.06, 0.92, 2.4, 38];
-const CAM_5Q = [1.45, 1.9, 9.2, 1.42, 1.25, 2.0, 36];
+const CAM_5Q = [1.36, 1.45, 9.2, 1.36, 1.14, 2.0, 36];
 const CAM_K = [KX - 0.02, 1.5, 2.5, KX - 0.02, 1.46, 0, 43];
 const CAM_KG = [KX + 0.72, 1.3, 3.0, KX + 0.95, 1.12, 0, 40];
 const CAM_C = [1.1, 1.05, 6.0, 1.1, 1.0, 2.5, 36];

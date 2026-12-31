@@ -24,7 +24,8 @@ function renderAt(tIn) {
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
   const pl = planoEn(t), pa = pl[0]; planoActual = pa;
   const L = LUGAR(pa), tal = L === "tal"; luces(L, pa);
-  SET.visible = tal; COC.visible = L === "coc"; MOTOR.visible = L === "mot"; tablet.visible = BANCO_T.visible = L === "tab"; scene.background.setHex(L === "coc" ? 0xe8e3d2 : CEL_C);
+  const trampa = pa === "P5" && t < T.atras + 0.22;   // en P5a nada del taller: ni la trompa, ni el tablero. El fondo es del mismo color que la pared
+  SET.visible = tal && !trampa; COC.visible = L === "coc"; MOTOR.visible = L === "mot"; tablet.visible = BANCO_T.visible = L === "tab"; scene.background.setHex(L === "coc" ? 0xe8e3d2 : CEL_C);
   // ---- la cámara ----
   const giro = eio(sg(t, T.q4f, T.llega)), atr = eio(sg(t, T.atras, T.frena));
   let cam = null;
@@ -39,7 +40,8 @@ function renderAt(tIn) {
   camera.updateMatrixWorld(true);
   // ---- lo que hay en el taller en cada momento ----
   const lleno = ["P1", "P2", "P2w", "Q4", "Q4e", "Q4r", "Q4f", "C"].includes(pa), piso = ["P4", "P4o", "P4f"].includes(pa), playa = pa === "P5", ido = pa === "Q4f" && giro > 0.5;
-  autoW.visible = tal; if (tal) ponerAuto({ abierto: 1, trompa: playa, piso: pa === "P3" ? eio(sg(t, T.s3 + 0.12, T.rueda)) : piso || pa === "Q2" ? 1 : 0 });
+  autoW.visible = tal && !trampa;
+  if (tal) ponerAuto({ abierto: 1, trompa: playa, piso: pa === "P3" ? eio(sg(t, T.s3 + 0.12, T.rueda)) : piso || pa === "Q2" ? 1 : 0 });
   for (const o of SUELTOS) o.visible = false; for (const k in PALMAS) PALMAS[k].visible = false;
   for (const k of ORDEN) CARGA[k].o.visible = false;
   if (tal && lleno) ponerCarga(() => 0, pa === "C" ? ["somb", "rep1", "rep2"] : ido ? ["somb", "rep2"] : []);
@@ -88,18 +90,18 @@ function globos(t, pa) {
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   const arriba = (g, per, t0, { minY = 250, dx = 0, sobre = 80, hasta = 99 } = {}) => { if (t >= t0 - 0.04 && t < hasta) hablar(GL[g], per, ent(t0 - 0.04), 1, dx, minY, 1860, sobre); };
   const doble = (a, b, per, t0, c, o) => { if (t < t0 + c) arriba(a, per, t0, o); else if (t < (o?.hasta ?? 99)) arriba(b, per, t0 + c + 0.04, o); };
-  if (pa === "P1") { if (t < T.w1 + CORTE.w1) hablar(GL.w1a, walter, 1, 1, 60, 250, 1860, 60); else if (t < T.o2 - 0.06) arriba("w1b", walter, T.w1 + CORTE.w1 + 0.04, { dx: 60, sobre: 60 }); else arriba("o2", oscar, T.o2, { dx: -60, sobre: 60 }); }
+  if (pa === "P1") { if (t < T.w1 + CORTE.w1) hablar(GL.w1a, walter, 1, 1, 60, 250, 1860, 34); else if (t < T.o2 - 0.06) arriba("w1b", walter, T.w1 + CORTE.w1 + 0.04, { dx: 60, sobre: 34 }); else arriba("o2", oscar, T.o2, { dx: -60, sobre: 60 }); }
   if (pa === "P2") arriba("m3", maxi, T.m3); if (pa === "P2w") arriba("w4", walter, T.w4);
   if (pa === "P3") { if (t >= T.s2 + 0.1) ponerGlobo(GL.x1, 300, 400, ent(T.s2 + 0.1), [20, 640], 2); if (t >= T.s3 + 0.1) ponerGlobo(GL.x2, 330, 590, ent(T.s3 + 0.1), [20, 860], 3); }
   if (pa === "P4") arriba("m5", maxi, T.m5); if (MOT.includes(pa)) { const t0 = pa === "P4i" ? T.m6 : T.m6b; if (t >= t0 - 0.04) { ponerGlobo(GL.m6, 540, 330, ent(t0 - 0.04), null, 2); } }
-  if (pa === "P4o") doble("o7a", "o7b", oscar, T.o7, CORTE.o7); 
+  if (pa === "P4o") doble("o7a", "o7b", oscar, T.o7, CORTE.o7, { minY: 285, sobre: 45 }); 
   if (pa === "P5") { if (t < T.atras) arriba("w8", walter, T.w8, { minY: 280 }); else { if (t >= T.g9 - 0.04) arriba("g9", graciela, T.g9, { sobre: 30, dx: -30 }); if (t >= T.rot) ponerGlobo(ROT_.plata, 540, 1500, ent(T.rot), null, 3); } }
-  if (pa === "Q1") arriba("w11", walter, T.w11); if (pa === "Q1g") arriba("g12", graciela, T.g12);
+  if (pa === "Q1") arriba("w11", walter, T.w11, { minY: 285, sobre: 60 }); if (pa === "Q1g") arriba("g12", graciela, T.g12, { minY: 285, sobre: 34 });
   if (pa === "Q2") { if (t < T.m14 - 0.06) arriba("o13", oscar, T.o13, { dx: -80, sobre: 60 }); else arriba("m14", maxi, T.m14, { sobre: 60 }); }
   if (pa === "Q2o") arriba("o15", oscar, T.o15);
-  if (pa === "Q4") { if (t < T.w1b + CORTE.w1) arriba("w1a", walter, T.w1b, { dx: 60, sobre: 60 }); else arriba("w1b", walter, T.w1b + CORTE.w1 + 0.04, { dx: 60, sobre: 60 }); }
+  if (pa === "Q4") { if (t < T.w1b + CORTE.w1) arriba("w1a", walter, T.w1b, { dx: 60, sobre: 34 }); else arriba("w1b", walter, T.w1b + CORTE.w1 + 0.04, { dx: 60, sobre: 34 }); }
   if (pa === "Q4e") { if (t < T.o16 - 0.05) { if (t >= T.ojos + 0.3) ponerGlobo(ROT_.mirada, 540, 1540, ent(T.ojos + 0.3), null, 3); } else { doble("o16a", "o16b", oscar, T.o16, CORTE.o16, { sobre: 40 }); ponerGlobo(ROT_.mirada, 540, 1540, 1, null, 3); } }
-  if (pa === "Q4f" && t >= T.g9b - 0.04) arriba("g9b", graciela, T.g9b, { sobre: 40, dx: 40 });
+  if (pa === "Q4f" && t >= T.g9b - 0.04) { const [gx, gy] = enPantalla(bocaW(graciela)); ponerGlobo(GL.g9b, 350, 1500, ent(T.g9b - 0.04), [gx - 175, gy + 150], 1); }
 }
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));

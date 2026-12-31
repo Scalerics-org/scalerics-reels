@@ -49,7 +49,7 @@ function dibujarCel(e) {
   { const y0 = 700 * (1 - eo(cl(e.m))); x.save(); x.translate(0, y0); x.fillStyle = "#ffffff"; rr(x, 108, 560, 864, 370, 48); txt(x, "Hola, Walter.", 150, 666, 700, 88); txtA(x, "¿Viajás en enero?", 150, 812, 900, 104, 780, "#0b1220", "left");
     const b = (X, W, s, on) => { x.fillStyle = on ? "#5ce611" : "#ffffff"; rr(x, X, 966, W, 184, 58); marco(x, X, 966, W, 184, 58, 8); txt(x, s, X + W / 2, 1062, 900, 108, "#0b1220", "center"); }; b(108, 420, "Sí", true); b(552, 420, "No", false); pulsoV(x, 318, 1058, e.p1, 2.1); x.restore(); }
   if (e.q > 0) { x.save(); x.translate(0, 400 * (1 - eo(cl(e.q)))); x.fillStyle = "#ffffff"; rr(x, 108, 1196, 864, 210, 48); txt(x, "¿Qué día salís?", 150, 1304, 900, 100); x.restore(); }
-  if (e.d > 0) { const s = 0.7 + 0.3 * bk(cl(e.d)); x.save(); x.translate(972, 1442); x.scale(s, s); x.fillStyle = "#5ce611"; rr(x, -640, 0, 640, 216, 56); txt(x, "Sábado 9", -320, 112, 900, 128, "#0b1220", "center"); x.restore(); }
+  if (e.d > 0) { const s = 0.7 + 0.3 * bk(cl(e.d)); x.save(); x.translate(972, 1442); x.scale(s, s); x.fillStyle = "#5ce611"; rr(x, -640, 0, 640, 216, 56); txtA(x, "Sábado 9", -320, 112, 900, 124, 550, "#0b1220"); x.restore(); }
   x.restore();
   if (e.t > 0) { x.save(); x.translate(0, 1500 * (1 - T1)); x.fillStyle = "#ffffff"; rr(x, 106, 552, 868, 850, 50);
     txt(x, "Tu turno", 540, 640, 800, 84, "#4a586e", "center"); txtA(x, "Lunes 4,", 540, 794, 900, 190, 800, "#0b1220"); txt(x, "8:30", 540, 982, 900, 204, "#0b1220", "center");

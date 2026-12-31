@@ -121,7 +121,7 @@ const CHIP = `
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 60px; right: 60px; top: 156px; padding: 10px 4px 16px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
+    P .caja { position: absolute; left: 60px; right: 60px; top: 128px; padding: 10px 4px 16px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
     P .tx { font: 900 130px/1.03 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .tx + .tx { margin-top: 14px; }
     P .sel { position: relative; display: inline-block; padding: 0 22px; }
@@ -134,7 +134,7 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", T.sube, T.p2, "Viernes 8, 17:30.", "", 132],
+  ["s01-chip", T.sube, T.p2, "Viernes 8 de enero, 17:30.", "", 132],
   ["s03a-chip", T.p3, T.s2, "17:30.", "", 132, 84],
   ["s03b-chip", T.s2, T.s3, "18:10.", "", 132, 84],
   ["s03c-chip", T.s3, T.p4, "19:00.", "rojo", 132, 84],
@@ -217,9 +217,9 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 90px; right: 90px; top: 1062px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 90px; right: 90px; top: 1036px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
-    P .tx { font: 900 170px/1.08 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
+    P .tx { font: 900 156px/1.08 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 30px; margin-top: 4px; }
     P .sel b { position: absolute; inset: -14px 0 -4px; background: ${G}; border: 8px solid ${NAVY}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }
@@ -236,7 +236,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 90px; right: 90px; top: 1494px; padding: 8px 14px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 90px; right: 90px; top: 1512px; padding: 8px 14px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 46px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Aviso, turno y revisión</div><div class="a">antes del viaje</div><div class="b">scalerics.com</div></div>`,
@@ -269,14 +269,14 @@ const calle = (a, b, techo = -44) => s("sfx/calle-tramo.wav", a, 0, { loop: true
 const motorSfx = (a, b, techo = -50) => s("sfx/motor.mp3", a, 0, { loop: true, dur: r2(b - a), fi: 0.1, fin: 0.1, techo, lp: 900 });
 const aire = (a, b, techo = -54) => s("sfx/calle-tramo.wav", a, 0, { loop: true, desde: 6.0, dur: r2(b - a), fi: 0.1, fin: 0.1, techo, lp: 1300, sinHueco: true });
 const musica = (a, b, desde, o = {}) => s("bgm/pizzicato-lleno.wav", a, 0, { loop: true, desde, dur: r2(b - a), fi: 0.12, fin: 0.05, techo: -40, ...o });
-const flop = (t) => { s("sfx/k-cloth_2.wav", t - 0.02, 0, { techo: -34, pico: -12 }); s("sfx/k-cloth_1.wav", t, 0, { techo: -36, vel: 0.7 }); s("sfx/k-bolsa-0.wav", t + 0.02, 0, { techo: -37, vel: 0.75 }); };   // la sombrilla: la tela que se infla y el golpe
+const flop = (t) => { s("sfx/k-cloth_2.wav", t - 0.02, 0, { techo: -36, pico: -12 }); s("sfx/k-cloth_1.wav", t, 0, { techo: -36, vel: 0.7 }); s("sfx/k-bolsa-0.wav", t + 0.02, 0, { techo: -37, vel: 0.75 }); };   // la sombrilla: la tela que se infla y el golpe
 const COSAS = ["k-cloth_1.wav", "k-bolsa-m.wav", "k-metal-medio-1.wav", "k-bolsa-0.wav"];
 // ---- parte 1 ----
 calle(0, T.p4f, -48); musica(0, T.flop - 0.02, 0, { fi: 0, fin: 0.04, techo: -39 });                    // corta seca en el FLOP
 s("sfx/llaves.wav", 0.02, 0, { techo: -42, dur: 0.4, fin: 0.15 }); voz("w1", T.w1, 0.5); voz("o2", T.o2, 0.5);
 whoosh(T.p2 - 0.05, -46); tic(T.p2 + 0.06, -41); s("sfx/k-cloth_1.wav", T.p2 + 0.5, 0, { techo: -45 }); voz("m3", T.m3, 0.5); whoosh(T.p2w - 0.04, -49); voz("w4", T.w4, 0.5); s("sfx/k-bolsa-m.wav", T.w4 + 0.9, 0, { techo: -43 });
-whoosh(T.p3 - 0.05, -45); SALTOS.forEach(([, t0], i) => s(`sfx/${COSAS[i % 4]}`, t0 + 0.24, 0, { techo: -37 })); for (const t of [T.s2, T.s3]) s("sfx/k-tick-1.wav", t, 0, { techo: -40, lp: 6000 });
-s("sfx/fs-rueda.wav", T.rueda + 0.2, 0, { techo: -37, dur: 0.6, fin: 0.2 }); pop(T.s2 + 0.1, -42); pop(T.s3 + 0.1, -42);
+whoosh(T.p3 - 0.05, -45); SALTOS.forEach(([, t0], i) => s(`sfx/${COSAS[i % 4]}`, t0 + 0.24, 0, { techo: -41 })); for (const t of [T.s2, T.s3]) s("sfx/k-tick-1.wav", t, 0, { techo: -43, lp: 6000 });
+s("sfx/fs-rueda.wav", T.rueda + 0.2, 0, { techo: -39, dur: 0.6, fin: 0.2 }); pop(T.s2 + 0.1, -42); pop(T.s3 + 0.1, -42);
 whoosh(T.p4 - 0.05, -46); voz("m5", T.m5, 0.5); s("sfx/k-bolsa-0.wav", T.palmada, 0, { techo: -36 }); whoosh(T.p4i - 0.04, -47); voz("m6", T.m6, 0.5); s("sfx/glitch-1.mp3", T.m6 + 0.55, 0, { desde: 0.2, techo: -43, dur: 0.2, fin: 0.06 });
 whoosh(T.p4o - 0.04, -48); voz("o7", T.o7, 0.5); aire(T.p4f, T.p5, -52); flop(T.flop);
 // P5 · la playa: olas y gaviota, que se cortan secas cuando la cámara se va

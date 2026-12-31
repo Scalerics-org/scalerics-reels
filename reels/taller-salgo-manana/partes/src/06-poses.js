@@ -27,7 +27,7 @@ const CEL_O = new THREE.Group(); walter.cabeza.add(CEL_O); CEL_O.add(caja(0.022,
 const PALMAS = {}; for (const [k, per] of [["o", oscar], ["m", maxi], ["w", walter], ["g", graciela]]) for (const l of ["D", "I"]) { PALMAS[k + l] = crearManoAbierta(per.cfg.piel, l === "I"); scene.add(PALMAS[k + l]); }
 // ================= DÓNDE ESTÁ CADA UNO =================
 const WAL_0 = { x: -0.77, z: 0.5 }, OSC_0 = { x: 0.77, z: 0.5 };                    // el encuadre madre
-const MAX_2 = { x: -0.36, z: 0.62 }, WAL_2 = { x: 0.52, z: 0.55 };                    // P2: contra la carga
+const MAX_2 = { x: -0.28, z: 0.62 }, WAL_2 = { x: 0.52, z: 0.55 };                    // P2: contra la carga
 const MAX_4 = { x: -0.28, z: 0.62 }, AUX_4 = [0.3, 0.325, 0.72];
 const WAL_F = { x: -0.52, z: 1.0 }, OSC_F = { x: 0.52, z: 1.0 };                      // P4f: se miran, la sombrilla atrás al medio
 const OSC_5 = { x: 0.16, z: 2.1 };
@@ -69,7 +69,7 @@ function poseOscar(t, pa) {
   if (pa === "P4o") { const pr = parado(OSC_0, t, CAM_4O, -0.22, E_SERIO); miraA(pr, -0.1, 0.02, -0.35, 0); const u = Math.sin(Math.PI * sg(t, T.o7 + 0.1, T.o7 + 0.6)); pr.cabeza.giro += 0.14 * Math.sin(sg(t, T.o7 + 0.05, T.o7 + 0.85) * 4 * Math.PI) * (u > 0 ? 1 : 0); CINTURA(pr); SPK(pr, [T.o7, "o7", 0.75]); return pr; }
   if (pa === "P4f" || pa === "Q4r") {
     const f = pa === "P4f" ? T.gira : T.flop2 + 0.08, u = eio(sg(t, f, f + 0.2));
-    if (pa === "P4f") { const pr = parado(OSC_F, t, CAM_4F, -0.75, mezE(E_SERIO, E_SORPRESA, u)); miraA(pr, lerp(-0.3, -0.62, u), lerp(0, -0.12, u), lerp(-0.7, -0.9, u), lerp(0, 0.6, u)); REPOSO(pr); return pr; }
+    if (pa === "P4f") { const pr = parado(OSC_F, t, CAM_4F, -0.75, mezE(E_SERIO, E_SORPRESA, u)); miraA(pr, lerp(-0.3, -0.36, u), lerp(0, -0.14, u), lerp(-0.7, -0.8, u), lerp(0, 0.6, u)); REPOSO(pr); return pr; }
     const pr = madre(OSC_0, t, -1, mezE(E_CALMA, E_SORPRESA, u)); MATE_D(pr); miraA(pr, lerp(-0.24, 0.5, u), 0, lerp(-0.5, 0.8, u), 0); return pr;
   }
   if (pa === "P5") { const pr = parado(OSC_5, t, CAM_5B, 0.5, E_SERIO); miraA(pr, 0.34, 0.16, 0.6, -0.4); MATE_D(pr); return pr; }
@@ -87,8 +87,8 @@ function poseOscar(t, pa) {
 function poseWalter(t, pa) {
   if (pa === "P1" || pa === "Q4") { const t0 = pa === "P1" ? T.w1 : T.w1b, pr = madre(WAL_0, t, 1, E_CONTENTO); LLAVE_MANO(pr); pr.manoD = [-0.27, 0.0, 0.08]; const u = eio(sg(t, t0 + 1.3, t0 + 1.55)); pr.cabeza.ladea = lerp(0.02, -0.08, u); pr.cabeza.asiente = 0.06 * Math.sin(Math.PI * sg(t, t0 + 1.5, t0 + 2.2)); pr.cejas.alto = lerp(0.45, 0.8, u); SPK(pr, [t0, "w1", 0.8]); return pr; }
   if (pa === "P2w") { const pr = parado(WAL_2, t, CAM_2W, -0.5, E_CONTENTO); miraA(pr, 0.1, 0, -0.5, 0, 0.06); const u = eio(sg(t, T.w4 + 0.1, T.w4 + 0.35)); miraA(pr, lerp(-0.1, 0.12, u), 0.03, lerp(-0.6, -0.3, u), 0, 0.06); pr.manoD = lerpV([-0.27, 0.0, 0.08], [-0.42, 0.1, 0.24], u); pr.codoD = [-1, 0.2, -0.3]; pr.dedoD = u; pr.manoI = [0.27, 0.0, 0.08]; SPK(pr, [T.w4, "w4", 0.8]); return pr; }
-  if (pa === "P4f") { const u = eio(sg(t, T.gira + 0.03, T.gira + 0.23)), pr = parado(WAL_F, t, CAM_4F, 0.75, mezE(E_PREOC, E_SORPRESA, u)); miraA(pr, lerp(0.3, 0.62, u), lerp(0, -0.12, u), lerp(0.7, 0.9, u), lerp(0, 0.6, u)); REPOSO(pr); return pr; }
-  if (pa === "P5") { const pr = sentar(walter, CH.w, t, E_PLACER); miraA(pr, 0.06, 0.2, 0, 0, 0.04); pr.manoI = [0.4, 0.72, 0.1]; pr.codoI = [1, -0.6, 0.1]; pr.manoD = [-0.33, 0.12, 0.2]; pr.codoD = [-1, -0.2, -0.2]; const u = eio(sg(t, T.frena, T.frena + 0.3)); pr.cabeza.giro = lerp(0.06, 0.2, u); SPK(pr, [T.w8, "w8", 0.8]); return pr; }
+  if (pa === "P4f") { const u = eio(sg(t, T.gira + 0.03, T.gira + 0.23)), pr = parado(WAL_F, t, CAM_4F, 0.75, mezE(E_PREOC, E_SORPRESA, u)); miraA(pr, lerp(0.3, 0.36, u), lerp(0, -0.14, u), lerp(0.7, 0.8, u), lerp(0, 0.6, u)); REPOSO(pr); return pr; }
+  if (pa === "P5") { const pr = sentar(walter, CH.w, t, E_PLACER); pr.cejas = { alto: 1.15, ang: 0.05 }; miraA(pr, 0.06, 0.2, 0, 0, 0.04); pr.manoI = [0.4, 0.72, 0.1]; pr.codoI = [1, -0.6, 0.1]; pr.manoD = [-0.33, 0.12, 0.2]; pr.codoD = [-1, -0.2, -0.2]; const u = eio(sg(t, T.frena, T.frena + 0.3)); pr.cabeza.giro = lerp(0.06, 0.2, u); SPK(pr, [T.w8, "w8", 0.8]); return pr; }
   if (pa === "Q1") { const u = eio(sg(t, T.w11 + 0.62, T.w11 + 0.85)), pr = parado({ x: KX - 0.12, z: 0 }, t, CAM_K, 0, { ojos: { abiertos: 1, feliz: 0.15 }, cejas: { alto: 0.6, ang: 0.05 }, boca: { sonrisa: 0.3, ancho: 0.98 } }); miraA(pr, lerp(0.16, 0.4, u), lerp(0.16, 0.0, u), lerp(0.45, 0.8, u), lerp(-0.6, 0, u)); pr.manoI = [0.28, 0.24, 0.36]; pr.codoI = [1, -0.6, 0]; REPOSO({}); pr.manoD = [-0.27, -0.02, 0.08]; SPK(pr, [T.w11, "w11", 0.8]); return pr; }
   if (pa === "Q4f") { const pr = madre(WAL_0, t, 1, E_SORPRESA); miraA(pr, 0.4, 0, 0.9, 0); LLAVE_MANO(pr); return pr; }
   if (pa === "Q4r") { const u = eio(sg(t, T.flop2 + 0.06, T.flop2 + 0.26)), pr = madre(WAL_0, t, 1, mezE({ ojos: { abiertos: 0.8, feliz: 0.8 }, cejas: { alto: 0.6, ang: 0 }, boca: { sonrisa: 0.95, ancho: 1.12 } }, E_SORPRESA, u)); pr.boca.abierta = 0.5 * (1 - u); pr.cabeza.asiente = -0.06 * Math.abs(Math.sin((t - T.q4r) * 11)) * (1 - u); LLAVE_MANO(pr); return pr; }
@@ -97,7 +97,7 @@ function poseWalter(t, pa) {
 function poseMaxi(t, pa) {
   if (pa === "P2") { const pr = parado(MAX_2, t, CAM_2, 0.45, E_PREOC), u = eio(sg(t, T.m3 + 0.05, T.m3 + 0.3)); miraA(pr, lerp(0.42, -0.12, u), lerp(0.2, 0, u), lerp(0.8, 0.0, u), lerp(-0.5, 0.05, u)); pr.manoI = [0.2, 0.28, 0.38]; pr.codoI = [1, -0.6, 0]; REPOSO({}); pr.manoD = [-0.27, 0.0, 0.08]; SPK(pr, [T.m3, "m3", 0.8]); return pr; }
   if (pa === "P3") {
-    const k = t < T.s2 ? 0 : t < T.s3 ? 1 : 2, x = [-0.42, 0.1, -0.34][k], pr = BASE(x, 0.62, [0.9, -0.9, 0.55][k], t); cara(pr, k === 2 ? E_CANSADO : E_SERIO); miraA(pr, [0.1, -0.1, 0.2][k], 0.14, [0.3, -0.3, 0.5][k], -0.5); pr.inclina = 0.12; const w = Math.sin((t - T.p3) * 12) * 0.06; pr.manoI = [0.2, 0.34 + w, 0.36]; pr.codoI = [1, -0.6, 0]; pr.manoD = [-0.2, 0.34 - w, 0.36]; pr.codoD = [-1, -0.6, 0]; if (k === 2) { pr.inclina = 0.05; } return pr;
+    const k = t < T.s2 ? 0 : t < T.s3 ? 1 : 2, x = [-0.6, 0.1, -0.34][k], pr = BASE(x, 0.62, [0.9, -0.9, 0.55][k], t); cara(pr, k === 2 ? E_CANSADO : E_SERIO); miraA(pr, [0.1, -0.1, 0.2][k], 0.14, [0.3, -0.3, 0.5][k], -0.5); pr.inclina = 0.12; const w = Math.sin((t - T.p3) * 12) * 0.06; pr.manoI = [0.2, 0.34 + w, 0.36]; pr.codoI = [1, -0.6, 0]; pr.manoD = [-0.2, 0.34 - w, 0.36]; pr.codoD = [-1, -0.6, 0]; if (k === 2) { pr.inclina = 0.05; } return pr;
   }
   if (pa === "P4") { const pr = parado(MAX_4, t, CAM_4, 0.1, E_CANSADO), g = sg(t, T.palmada - 0.28, T.palmada - 0.1), b = sg(t, T.palmada - 0.08, T.palmada), up = eio(g) * (1 - b * b); miraA(pr, 0.06, 0.03, 0.05, 0); pr.manoI = [0.36, 0.13 + 0.26 * up, 0.18]; pr.codoI = [1, 0.1, -0.2]; pr.manoD = [-0.27, 0.0, 0.08]; pr.inclina = 0.06 + 0.02 * Math.sin(t * 9); SPK(pr, [T.m5, "m5", 0.8]); return pr; }
   if (pa === "Q2") { const u = eio(sg(t, T.alza, T.alza + 0.22)), pr = BASE(-0.12, 0.55, 0.12, t); cara(pr, E_CONTENTO); miraA(pr, lerp(0.35, 0.12, u), 0.02, lerp(0.7, 0.3, u), 0); pr.manoD = lerpV([-0.27, 0.0, 0.1], [-0.5, 0.42, 0.16], u); pr.codoD = [-1, -0.6, 0]; pr.manoI = [0.27, 0.06, 0.06]; pr.codoI = [1, -0.1, -0.35]; SPK(pr, [T.m14, "m14", 0.8]); return pr; }
