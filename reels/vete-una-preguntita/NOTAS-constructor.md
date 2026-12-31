@@ -62,3 +62,5 @@ Voz-resto mínimo 12,6 LU (5,2 con máximos del tramo; mediana 23,9). Voces entr
 - En P5 de la vaca solo se ve el hocico.
 - `CAM_V` tiene el mostrador liso en la esquina de abajo a la izquierda.
 - No publicarlo pegado a dist-la-factura.
+
+**Mp4 de REVISIÓN:** 15 fps, 787 cuadros, 52,47 s, -14,0 LUFS, pico -4,5 dBTP, normalización lineal, posterior al último cambio; mirado cada 0,5 s y el tramo 46,6-49,0 a 10 por segundo. `check` 0 errores. Un "ding" (41,0 s) queda en -30,3, 0,7 arriba del techo. Falta el de 30 fps: `bash paso10.sh`.
