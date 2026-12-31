@@ -1,0 +1,56 @@
+[guion tal como quedó en el video, 31-12 (r2) · sin narrador Orus, salvo la toma del cartel (Rasalgethi) · 53,0 s · parte 1 0-21,7 · cartel 21,7-24,0 · parte 2 24,0-50,2 · cierre 50,2-53 · parte 2 + cierre 29,0 s = 55 %. Las horas entre corchetes de abajo son las del plan; los tiempos reales, en NOTAS-constructor.md]
+[parte 1 · el problema · "Lorena Estética", martes de enero]
+[0-4,2 · P1 · cuadro 0: "CENTROS DE ESTÉTICA" gigante (hasta 1,5 s) y después el chip "Martes, 15:00." · pantalla partida: arriba, Lorena en la puerta del gabinete, el celular en la mano, y la camilla pronta y vacía; abajo, Carolina en su casa, de buzo y con la toalla enroscada en la cabeza · ella ya está hablando, muy convencida]
+CAROLINA: Lore, estoy llegando.
+LORENA: Dale, te espero.
+[Carolina deja el celular, agarra el secador y mira para qué lado queda el enchufe (1,2 s)]
+[4,2-9,6 · P2 · chip "15:12." · primer plano de Carolina al aire libre, cielo atrás, el pelo todavía húmedo, el celular en la oreja]
+CAROLINA: Estoy en la esquina.
+[Lorena abre la puerta de vidrio, se asoma, mira a un lado, mira al otro: nadie (1,2 s)]
+LORENA: ¿Qué esquina?
+[pausa de 0,5 s · el plano de Carolina se abre: la esquina es la de su propia casa; tiene la llave puesta en la puerta]
+CAROLINA: La de casa.
+[9,6-12,3 · P3 · chip "15:25." · campanita · Carolina entra, contenta, con razón · Lorena le sostiene la puerta; atrás, el reloj]
+CAROLINA: ¿Viste? Estaba llegando.
+[12,3-16,0 · P4 · chip "16:25." · se abre la puerta del gabinete: Carolina sale radiante, Lorena atrás · la sala: María Noel, Mario y María del Carmen en el banco, en fila, mirándola]
+CAROLINA: Qué lleno, Lore. ¿Venís atrasada? [la línea entera en su plano; después, los tres del banco mirando, en silencio, 0,7 s]
+[pausa de 0,9 s, la música se corta · Lorena no dice nada; sonríe como puede]
+[16,0-22,0 · P5 · remate · el banco de frente · María Noel saca el celular y se lo lleva a la oreja; sentada, sin moverse]
+[etiquetas arriba de cada burbuja: "Al trabajo:" · "Al dentista:" · "A la hija:"]
+MARÍA NOEL: Estoy llegando.
+[a su lado, Mario, a su propio celular, con mucha pena]
+MARIO: Estoy llegando.
+[María del Carmen, encantada, al suyo]
+MARÍA DEL CARMEN: Estoy en la esquina.
+[los tres quietos, el celular en la oreja · Lorena los mira desde la puerta · rótulo rojo apagado (2,6 s): "25 min tarde: un turno menos" / "$ 1.800" / "Uno por semana: $ 7.200 al mes" · stinger]
+NARRADOR: Un aviso a tiempo más tarde.
+[cartel · 22,0-24,4 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un aviso" / "a tiempo" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución]
+[24,4-32,2 · Q1 · chip "Martes, 14:30." · la casa de Carolina, la misma toalla en la cabeza · le vibra el celular · celular a pantalla llena: "Hola, Carolina. Tu turno es a las 15:00. ¿Llegás en hora?" · [Llego en hora] [Llego tarde] [Hoy no puedo]]
+[Carolina baja el celular; los ojos suben a la toalla y vuelven, mira la ventana]
+CAROLINA: ¿Cómo sabe?
+[rótulo verde: "No sabe: pregunta."]
+CAROLINA (en off, sobre el celular): Llego tarde. Pero llego.
+[celular: toca [Llego tarde] → "¿A qué hora llegás?" → 15:25 → "A esa hora entra:" · "Limpieza exprés · 30 min · $ 1.000" · "O completa, otro día · $ 1.800" → toca la exprés: "Te esperamos 15:25 ✓"]
+[32,2-36,0 · Q2 · chip "14:31." · Lorena con la tablet · inserto: "15:25 Carolina ✓" · "16:00 María Noel ✓" · "16:20 Mario ✓" · "16:40 María del Carmen ✓" · "17:00 a 19:00 · completo ✓" · "19:00 Último turno ✓" · rótulo verde: "Si a alguna le cambia la hora, le avisa" (sigue sobre el plano siguiente) · chip "Libre hasta 15:25."]
+LORENA: Tenemos veinticinco minutos.
+[Vale, muda, ya tiene el mate y el termo en la mano]
+[36,0-39,4 · Q3 · chip "15:25." · el MISMO encuadre de P3 · campanita · entra Carolina · el MISMO audio de P3]
+CAROLINA: ¿Viste? Estaba llegando.
+[Lorena señala el reloj, contenta]
+LORENA: Quince y veinticinco. En punto.
+[39,4-43,4 · Q4 · chip "15:58." · el MISMO encuadre de P4 · Carolina sale radiante; el banco está vacío]
+CAROLINA: ¿Y la gente?
+LORENA: Llegando.
+[campanita · chip "16:00." · entra María Noel; amaga a sentarse, Lorena le señala el gabinete y ella se endereza a mitad de camino]
+MARÍA NOEL: Ni me senté.
+[43,4-49,5 · Q5 · remate final · chip "Martes 19, 8:35." · primer plano de Carolina al aire libre, el celular en la oreja, igual que en P2, pero peinada · el MISMO audio de P2]
+CAROLINA: Estoy en la esquina.
+[corte: chip "Lorena, en su casa." · Lorena en SU casa, de buzo, el mate en la mano y una toalla enroscada en la cabeza · el MISMO audio de P2]
+LORENA: ¿Qué esquina?
+[pausa de 0,5 s · el plano de Carolina se abre: está parada en la puerta de "Lorena Estética", cerrada · rótulo chico: "Turno de Carolina: 9:00"]
+CAROLINA: La tuya.
+[pausa de 0,8 s, sin música · Lorena mira para arriba, a su toalla · muy convencida]
+LORENA: Estoy llegando.
+[cierre · 49,5-52,5 · Lorena a cámara en el mostrador, peinada y con el uniforme · tarjeta "Comentá" / "LLEGANDO" (en el recuadro verde) / "y te mando cómo funciona para tu centro" · los últimos 1,6 s, abajo: "La agenda que pregunta antes" / "scalerics.com" en verde]
+LORENA: Comentá LLEGANDO y te mando cómo funciona. [el resto va en la tarjeta]
