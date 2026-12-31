@@ -10,7 +10,7 @@ Consultado el 31-12-2026. En pantalla **no hay ningún dato externo**: es un cas
 | Rueda de auxilio | Consumer: tiene que tener presión suficiente para sustituir a la dañada | Autocosmos: revisarla y confirmar que se pueda usar |
 | Las grietas en la correa son señal de desgaste | Autocosmos Colombia, cuándo cambiar las correas: https://noticias.autocosmos.com.co/2021/07/07/cuando-cambiar-las-correas-en-el-motor | Dayco, material técnico: https://na.daycoaftermarket.com/wp-content/uploads/2022/04/HDDaycoDiagnosingBeltNoiseWebinar07.13.21_SP.pdf |
 
-- Las páginas de la lista se leyeron con un extractor automático; las dos de la correa, **solo por el resumen del buscador**, que no deja claro qué frase sale de cada una (coincide en que una correa con grietas se cambia). Antes de citarlas afuera, abrir el original.
+- Las páginas de la lista se leyeron con un extractor automático; las dos de la correa, la de Autocosmos Colombia se abrió en la revisión (nombra las grietas como señal de desgaste); la de Dayco, **solo por el resumen del buscador**, que no deja claro qué frase sale de cada una (coincide en que una correa con grietas se cambia). Antes de citarlas afuera, abrir el original.
 - **Con cuánto tiempo:** Consumer dice "con antelación", con margen para reparar lo que aparezca. No fija días. Los **5 días** son del caso: no decir "se recomienda 5 días antes".
 - El SNE también pide distribuir el equipaje sin pasar la carga máxima. El auto cargado hasta el techo es el chiste: en Q4, la carga **no puede tapar el vidrio del conductor ni asomar a los costados**.
 

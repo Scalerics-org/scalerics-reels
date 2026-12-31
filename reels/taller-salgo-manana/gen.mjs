@@ -35,8 +35,8 @@ T.p4o = r2(fin("m6") + 0.12); T.o7 = r2(T.p4o + 0.06);
 T.p4f = r2(fin("o7") + 0.06); T.flop = r2(T.p4f + 0.42); T.gira = r2(T.flop + 0.1);
 // P5 · la trampa: Walter y el "cielo" · la cámara se va para atrás: la playa está en el taller
 T.p5 = r2(T.flop + 0.72); T.w8 = r2(T.p5 + 0.22); T.atras = r2(Math.max(fin("w8") + 0.05, T.p5 + 1.55)); T.frena = r2(T.atras + 0.9);
-T.rot = r2(T.frena + 0.72); T.g9 = r2(T.frena + 0.76); T.sting = r2(fin("g9") + 0.02);
-const P1 = r2(Math.max(T.rot + 2.3, fin("g9") + 0.35));
+T.rot = r2(T.frena + 0.31); T.g9 = r2(T.frena + 0.76); T.sting = r2(fin("g9") + 0.02);
+const P1 = r2(Math.max(T.rot + 2.9, fin("g9") + 0.35));
 const P2 = r2(P1 + Math.max(2.3, LEN.nar + 0.1));
 // ---- parte 2 ----
 // Q1 · 14 de diciembre, la cocina: "¿Viajamos en enero?" · Q1g Graciela: "Yo ya estoy pronta." · Q1t el celular
@@ -49,8 +49,8 @@ T.q2t = r2(fin("o15") + 0.08); T.cor = r2(T.q2t + 0.28); T.pron = r2(T.q2t + 0.5
 // Q3 · la semana en la tablet
 T.q3 = r2(T.q2t + 2.25); T.cob = r2(T.q3 + 0.85);
 // Q4 · viernes 8, idéntico a P1 · Q4e solo los ojos (1,0) y "Ya está. La mirada es gratis." · Q4r se ríe, FLOP · Q4f el general
-T.q4 = r2(T.q3 + 2.15); T.w1b = r2(T.q4 + 0.06); T.q4e = r2(fin("w1b") + 0.04); T.ojos = r2(T.q4e + 0.08); T.o16 = r2(T.q4e + 1.12);
-T.q4r = r2(fin("o16") + 0.04); T.flop2 = r2(T.q4r + 0.4); T.q4f = r2(T.flop2 + 0.14); T.llega = r2(T.q4f + 0.36); T.g9b = r2(T.llega + 0.12);
+T.q4 = r2(T.q3 + 1.95); T.w1b = r2(T.q4 + 0.06); T.q4e = r2(fin("w1b") + 0.04); T.ojos = r2(T.q4e + 0.08); T.o16 = r2(T.q4e + 1.12);
+T.q4r = r2(fin("o16") + 0.04); T.q4f = r2(T.q4r + 0.44); T.flop2 = r2(T.q4f + 0.12); T.llega = r2(T.q4f + 0.36); T.g9b = r2(T.llega + 0.12);
 // C · Óscar en la reposera: "Comentá VIAJE…"
 T.c = r2(fin("g9b") + 0.12); T.o17 = r2(T.c + 0.04); T.palabra = r2(T.o17 + 0.36);
 const DUR = Math.ceil((Math.ceil((T.c + LEN.o17 + 0.55) * 30) / 30) * 1e4) / 1e4;

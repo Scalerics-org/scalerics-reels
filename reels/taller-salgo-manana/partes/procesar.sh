@@ -17,7 +17,7 @@ v() {
 }
 # Elegidas por partes/rec/medidas.tsv (31-12; STT una sola vez, sin oído humano), el tono (f0.py) y los silencios
 # la 16 son dos tomas: "Ya está." de la d y "La mirada es gratis." de la a (en ninguna se oían bien las dos frases)
-ffmpeg -loglevel error -y -i partes/rec/16-oscar-d.wav -i partes/rec/16-oscar-a.wav -filter_complex "[0]atrim=0:0.52,asetpts=PTS-STARTPTS,afade=t=out:st=0.49:d=0.03,volume=3dB[a];anullsrc=r=48000:cl=mono,atrim=0:0.40[s];[1]atrim=start=1.0,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.02[b];[a][s][b]concat=n=3:v=0:a=1" -ar 48000 -ac 1 partes/rec/16-oscar-x.wav
+ffmpeg -loglevel error -y -i partes/rec/16-oscar-d.wav -i partes/rec/16-oscar-a.wav -filter_complex "[0]atrim=0:0.52,asetpts=PTS-STARTPTS,afade=t=out:st=0.49:d=0.03,volume=4.5dB[a];anullsrc=r=48000:cl=mono,atrim=0:0.40[s];[1]atrim=start=1.0,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.02[b];[a][s][b]concat=n=3:v=0:a=1" -ar 48000 -ac 1 partes/rec/16-oscar-x.wav
 v 01-walter-b    w1  1.03 1.385:1.693:0.16     # "Mañana salgo para Rocha. ¿Le pegás una mirada?" (P1 y Q4: el mismo audio)
 v 02-oscar-a     o2  1.0                       # "¿Una mirada?"
 v 03-maxi-a      m3  1.0                       # "Jefe, ¿y la de auxilio?"

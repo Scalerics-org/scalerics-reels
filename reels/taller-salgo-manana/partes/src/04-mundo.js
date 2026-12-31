@@ -68,25 +68,26 @@ const RESP = -0.42;
 function crearReposera() {
   const g = new THREE.Group(), w = 0.62, ys = 0.24; g.add(caja(w - 0.05, 0.035, 0.3, LONA, 0, ys, 0.02, 0.01)); for (const z of [-0.06, 0.08]) g.add(caja(w - 0.046, 0.04, 0.08, LONA_CR, 0, ys, z, 0.006));
   const r = new THREE.Group(); r.position.set(0, ys, -0.08); r.rotation.x = RESP; g.add(r); r.add(caja(w - 0.05, 0.86, 0.035, LONA, 0, 0.43, 0, 0.01)); for (const y of [0.14, 0.34, 0.54, 0.74]) r.add(caja(w - 0.046, 0.09, 0.04, LONA_CR, 0, y, 0, 0.006)); r.add(caja(w, 0.045, 0.05, M.madera, 0, 0.88, 0, 0.015));
-  for (const s of [-1, 1]) { r.add(caja(0.035, 0.9, 0.045, M.madera, s * (w / 2 - 0.018), 0.44, 0, 0.012)); g.add(caja(0.035, 0.045, 0.36, M.madera, s * (w / 2 - 0.018), ys - 0.005, 0.0, 0.012)); for (const [z, i] of [[0.14, 0.12], [-0.14, -0.2]]) { const p = caja(0.035, 0.26, 0.04, M.madera, s * (w / 2 - 0.018), 0.12, z, 0.01); p.rotation.x = -i; g.add(p); } g.add(caja(0.06, 0.03, 0.5, M.madera, s * (w / 2 + 0.005), 0.5, 0.06, 0.012)); g.add(caja(0.035, 0.27, 0.035, M.madera, s * (w / 2 + 0.005), 0.36, 0.13, 0.01)); }
+  for (const s of [-1, 1]) { r.add(caja(0.035, 0.9, 0.045, M.madera, s * (w / 2 - 0.018), 0.44, 0, 0.012)); g.add(caja(0.035, 0.045, 0.36, M.madera, s * (w / 2 - 0.018), ys - 0.005, 0.0, 0.012)); for (const [z, i] of [[0.14, 0.12], [-0.14, -0.2]]) { const p = caja(0.035, 0.26, 0.04, M.madera, s * (w / 2 - 0.018), 0.12, z, 0.01); p.rotation.x = -i; g.add(p); } g.add(caja(0.06, 0.03, 0.5, M.madera, s * (w / 2 + 0.005), 0.43, 0.04, 0.012)); g.add(caja(0.035, 0.2, 0.035, M.madera, s * (w / 2 + 0.005), 0.33, 0.13, 0.01)); }
   return sombras(g);
 }
 // la sombrilla: la MISMA cerrada (en el baúl) y abierta. ab = 0 cerrada, 1 abierta. Origen en la punta de abajo del palo; la tela arriba
 const TELA = [mat(0x5ce611, 0.75, { side: THREE.DoubleSide }), mat(0xf3f1e6, 0.8, { side: THREE.DoubleSide })];
 function crearSombrilla(R = 1.12, alto = 2.12) {
-  const g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, alto, 14), M.navy3, 0, alto / 2, 0)); g.add(mesh(new THREE.ConeGeometry(0.022, 0.12, 12).rotateX(Math.PI), M.navy, 0, 0.0, 0)); g.add(mesh(new THREE.SphereGeometry(0.036, 16, 12), M.navy, 0, alto + 0.02, 0));
+  const g = new THREE.Group(), palo = mesh(new THREE.CylinderGeometry(0.02, 0.02, alto, 14), M.navy3, 0, alto / 2, 0); g.add(palo); g.add(mesh(new THREE.ConeGeometry(0.022, 0.12, 12).rotateX(Math.PI), M.navy, 0, 0.0, 0)); const bol = mesh(new THREE.SphereGeometry(0.036, 16, 12), M.navy, 0, alto + 0.02, 0); g.add(bol);
   const c = new THREE.Group(); c.position.y = alto; g.add(c); const H = 0.4;
   for (let i = 0; i < 8; i++) { c.add(mesh(new THREE.ConeGeometry(R, H, 8, 1, true, (i * Math.PI) / 4, Math.PI / 4), TELA[i % 2], 0, -H / 2, 0)); const v = mesh(new THREE.CylinderGeometry(R, R, 0.09, 6, 1, true, (i * Math.PI) / 4, Math.PI / 4), TELA[i % 2], 0, -H - 0.04, 0); c.add(v); }
   const cinta = mesh(new THREE.TorusGeometry(0.082, 0.01, 8, 30).rotateX(Math.PI / 2), M.navy, 0, alto - 0.62, 0); g.add(cinta);
   const ba = new THREE.Group(); g.add(ba); ba.add(mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.07, 36), M.navy3, 0, 0.0, 0)); ba.add(mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.2, 20), M.navy, 0, 0.1, 0)); g.userData.base = ba;   // (r1) el pie
-  g.userData.abrir = (ab) => { const k = lerp(0.115, 1, ab), y = lerp(2.35, 1, cl(ab)); c.scale.set(k, y, k); cinta.visible = ab < 0.05; }; g.userData.abrir(0); g.userData.alto = alto; return sombras(g);
+  g.userData.abrir = (ab) => { const k = lerp(0.115, 1, ab), y = lerp(2.35, 1, cl(ab * 2)); c.scale.set(k, y, k); cinta.visible = ab < 0.05; }; g.userData.estirar = (e) => { palo.scale.y = (alto + e) / alto; palo.position.y = (alto + e) / 2; bol.position.y = alto + e + 0.02; c.position.y = alto + e; cinta.position.y = alto + e - 0.62; };   // (r2) el palo más alto: la tela se abre por encima de las cabezas
+  g.userData.abrir(0); g.userData.alto = alto; return sombras(g);
 }
 // (r1) dos piezas más para llegar al techo: el rollo (bolsa de dormir) y la pelota. Las posiciones de adentro ya son las del auto a 1,3
 function crearRollo() { const g = new THREE.Group(), r = 0.15, L = 0.6; g.add(mesh(new THREE.CylinderGeometry(r, r, L, 36).rotateZ(Math.PI / 2), M.edge, 0, r, 0)); for (const s of [-1, 1]) { g.add(mesh(new THREE.TorusGeometry(r - 0.015, 0.02, 10, 36).rotateY(Math.PI / 2), M.edge, s * L / 2, r, 0)); g.add(mesh(new THREE.CylinderGeometry(r + 0.008, r + 0.008, 0.045, 36).rotateZ(Math.PI / 2), M.cr2, s * L * 0.26, r, 0)); g.add(mesh(new THREE.TorusGeometry(r * 0.5, 0.012, 8, 28).rotateY(Math.PI / 2), M.navy3, s * (L / 2 + 0.006), r, 0)); } return sombras(g); }
 function crearPelota() { const g = new THREE.Group(), r = 0.19, q = new THREE.Group(); q.position.y = r; q.rotation.set(0.5, 0.3, 0.45); g.add(q); const ms = [M.g, M.cr, M.navy3, M.cr, M.g, M.cr]; for (let i = 0; i < 6; i++) q.add(mesh(new THREE.SphereGeometry(r, 10, 24, (i * Math.PI) / 3, Math.PI / 3), ms[i])); for (const s of [-1, 1]) q.add(mesh(new THREE.SphereGeometry(0.03, 14, 10), M.cr, 0, s * (r - 0.018), 0)); return sombras(g); }
 const CARGA = {
   valN: { o: crearValija(0.66, 0.3, 0.44, M.navy2, M.cr2), d: [-0.37, 0.67, -0.24, 0, 0, 0], p: [-0.8, 0, 1.12, 0, 0.3, 0] },
-  hel: { o: crearHeladera(), d: [0.39, 0.67, -0.2, 0, 0, 0], p: [0.5, 0, 1.36, 0, -0.3, 0] },
+  hel: { o: crearHeladera(), d: [0.39, 0.67, -0.2, 0, 0, 0], p: [0.5, 0, 1.19, 0, -0.2, 0] },
   bol: { o: crearBolso(), d: [-0.37, 1.025, -0.12, 0, 0.04, 0], p: [0.94, 0, 1.0, 0, -0.25, 0] },
   valK: { o: crearValija(0.6, 0.29, 0.4, M.kraft, M.navy3), d: [0.38, 1.1, -0.2, 0, -0.03, 0], p: [-0.82, 0.354, 1.12, 0, 0.08, 0] },
   rep1: { o: crearPlegada(), d: [-0.4, 1.43, -0.22, 0.1, 0.0, 0.0], p: [-0.36, 0, 1.78, 0, 0.14, 0] },
@@ -100,7 +101,7 @@ const ORDEN = ["pel", "somb", "rol", "rep2", "rep1", "bol", "valN", "valK", "hel
 function ponerCarga(f, fuera = []) {
   for (const k of ORDEN) { const c = CARGA[k], s = f(k), o = c.o, en_ = !(s >= 0), v = en_ ? c.d : c.p, K = k === "somb" ? 1 : KC; o.visible = !fuera.includes(k) && s !== null; o.position.set(v[0], v[1], v[2]); o.rotation.set(v[3], v[4], v[5]); o.scale.setScalar(K);
     if (!en_ && s < 0.3) { const u = cl(s / 0.13), b = s > 0.13 ? 0.07 * Math.sin(Math.PI * cl((s - 0.13) / 0.15)) : 0; o.position.y += 0.22 * (1 - u * u); o.scale.set(K * (1 + b), K * (1 - b), K * (1 + b)); } }
-  CARGA.somb.o.userData.abrir(0); CARGA.somb.o.userData.base.visible = f("somb") >= 0; CARGA.bol.o.userData.asas.forEach((a) => (a.visible = f("bol") >= 0));
+  CARGA.somb.o.userData.abrir(0); CARGA.somb.o.userData.estirar(f("somb") >= 0 ? 0.3 : 0); CARGA.somb.o.userData.base.visible = f("somb") >= 0; CARGA.bol.o.userData.asas.forEach((a) => (a.visible = f("bol") >= 0));
 }
 const AUX = crearRueda(); AUX.scale.setScalar(1.05); scene.add(AUX);   // la de auxilio: el eje en x
 const REPO = [crearReposera(), crearReposera()]; REPO.forEach((r) => scene.add(r));
@@ -138,14 +139,15 @@ const CORREA_W = V3(MX + 0.06, 0.24, ZP);   // dónde está la rajadura, más o 
 const LINT = new THREE.Group(); scene.add(LINT); const HAZ = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.8, 32, 1, true).translate(0, -0.4, 0).rotateX(Math.PI), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide, map: lienzo(8, 128, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "rgba(255,244,190,1)"); g.addColorStop(1, "rgba(255,244,190,0)"); x.clearRect(0, 0, w, h); x.fillStyle = g; x.fillRect(0, 0, w, h); }) }));
 { LINT.add(mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.17, 18), M.navy, 0, 0.02, 0)); LINT.add(mesh(new THREE.CylinderGeometry(0.045, 0.03, 0.06, 20), M.g, 0, 0.13, 0)); LINT.add(mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.01, 20), new THREE.MeshBasicMaterial({ color: 0xfff6cf }), 0, 0.163, 0)); sombras(LINT); HAZ.position.y = 0.165; LINT.add(HAZ); }
 // ---- la llave del auto (Walter, P1 y Q4) ----
-const LLAVE = new THREE.Group(); scene.add(LLAVE); { const k = new THREE.Group(); LLAVE.add(mesh(new THREE.TorusGeometry(0.034, 0.006, 10, 30), PIEZA, 0, 0, 0)); k.position.set(0, -0.1, 0); LLAVE.add(k); k.add(caja(0.066, 0.1, 0.028, M.navy, 0, 0, 0, 0.02)); k.add(mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.006, 20).rotateX(Math.PI / 2), M.g, 0, 0.018, 0.016)); k.add(caja(0.02, 0.08, 0.01, PIEZA, 0, -0.085, 0, 0.003)); sombras(LLAVE); }
+const LLAVE = new THREE.Group(); scene.add(LLAVE); { const k = new THREE.Group(); LLAVE.add(mesh(new THREE.TorusGeometry(0.034, 0.006, 10, 30), PIEZA, 0, 0, 0)); k.position.set(0, -0.083, 0); LLAVE.add(k); k.add(caja(0.066, 0.1, 0.028, M.navy, 0, 0, 0, 0.02)); k.add(mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.006, 20).rotateX(Math.PI / 2), M.g, 0, 0.018, 0.016)); k.add(caja(0.02, 0.08, 0.01, PIEZA, 0, -0.085, 0, 0.003)); sombras(LLAVE); }
 const MATE = crearMate(); MATE.scale.setScalar(1.05); scene.add(MATE);
 // ---- un celular en la mano (Walter, Q1): la pantalla mira a +z ----
 function crearCelMano(tex, piel) {
   const g = new THREE.Group(); g.add(caja(0.17, 0.33, 0.024, M.navy, 0, 0, 0, 0.022)); g.add(plano(0.15, 0.3, tex, 0, 0, 0.0135, true));
   g.add(caja(0.16, 0.318, 0.01, M.edge, 0, 0, -0.01, 0.02)); g.add(caja(0.066, 0.076, 0.014, M.navy, 0.04, 0.11, -0.018, 0.016)); for (const [x, y] of [[0.026, 0.126], [0.054, 0.126], [0.026, 0.096]]) { g.add(mesh(new THREE.CylinderGeometry(0.0115, 0.0115, 0.008, 22).rotateX(Math.PI / 2), PIEZA, x, y, -0.026)); g.add(mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.009, 20).rotateX(Math.PI / 2), M.navy, x, y, -0.0265)); }
   const mano = new THREE.Group(); g.add(mano); const m = mat(piel, 0.55), som = mat(new THREE.Color(piel).multiplyScalar(0.86).getHex(), 0.6), cap = (r, a, c, q = m) => { const d = c.clone().sub(a), o = mesh(new THREE.CapsuleGeometry(r, d.length(), 6, 14), q); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); mano.add(o); };
-  mano.add(mesh(rbox(0.14, 0.14, 0.05, 0.024, 4), m, 0.01, -0.09, -0.042)); for (let i = 0; i < 4; i++) { const y = -0.02 - i * 0.036; cap(0.0175, V3(-0.06, y, -0.036), V3(-0.098, y + 0.004, -0.008), i % 2 ? som : m); cap(0.0165, V3(-0.098, y + 0.004, -0.008), V3(-0.082, y + 0.006, 0.022), i % 2 ? som : m); }
+  mano.add(mesh(rbox(0.13, 0.15, 0.072, 0.034, 5), m, 0.006, -0.09, -0.046)); for (let i = 0; i < 4; i++) cap(0.0195, V3(-0.056, -0.022 - i * 0.036, -0.05), V3(-0.022, -0.026 - i * 0.036, -0.07), i % 2 ? som : m);   // (r2) los nudillos, en el dorso
+  for (let i = 0; i < 4; i++) { const y = -0.02 - i * 0.036; cap(0.0175, V3(-0.06, y, -0.036), V3(-0.098, y + 0.004, -0.008), i % 2 ? som : m); cap(0.0165, V3(-0.098, y + 0.004, -0.008), V3(-0.082, y + 0.006, 0.022), i % 2 ? som : m); }
   cap(0.021, V3(0.06, -0.1, -0.03), V3(0.1, -0.05, -0.002)); cap(0.019, V3(0.1, -0.05, -0.002), V3(0.076, -0.01, 0.024)); cap(0.042, V3(0.01, -0.15, -0.045), V3(0.012, -0.2, -0.05)); g.userData.mano = mano; g.userData.muneca = V3(0.012, -0.21, -0.05); return sombras(g);
 }
 // ---- LA COCINA DE WALTER (x = 60): pared crema lisa, mesada, ventana ----

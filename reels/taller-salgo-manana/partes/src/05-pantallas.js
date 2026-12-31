@@ -23,7 +23,7 @@ function dibujarRevision(n, c, f) {
   const k = `r|${n}|${[c, f].map((v) => Math.round(v * 12))}`; if (yaDib(pantTabT, k)) return; const { x } = pantTabT.userData;
   cabTab(x, "SBC 4127 · Walter", "Viaja el sábado 9");
   ["Frenos", "Luces", "Cubiertas", "Auxilio", "Líquidos", "Batería"].forEach((s, i) => { const X = 36 + (i % 2) * 452, Y = 244 + Math.floor(i / 2) * 132; x.fillStyle = "#ffffff"; rr(x, X, Y, 436, 116, 30); txt(x, s, X + 26, Y + 61, 800, 57); if (i < n) tick(x, X + 378, Y + 58, 36); });
-  if (c > 0) { const e = eo(c); x.save(); x.globalAlpha = cl(c * 2); x.translate((1 - e) * 200, 0); x.fillStyle = "#16243d"; rr(x, 36, 652, 888, 200, 38); txt(x, "Correa · $ 2.700", 72, 712, 900, 70, "#efeee5"); txt(x, "Aprobada por Walter", 72, 796, 800, 60, "#5ce611"); tilde(x, 852, 794, 54, "#5ce611", 15); x.restore(); }
+  if (c > 0) { const e = eo(c); x.save(); const q = 0.86 + 0.14 * bk(c); x.translate(480, 752); x.scale(q, q); x.translate(-480, -752); x.fillStyle = "#16243d"; rr(x, 36, 652, 888, 200, 38); txt(x, "Correa · $ 2.700", 72, 712, 900, 70, "#efeee5"); txt(x, "Aprobada por Walter", 72, 796, 800, 60, "#5ce611"); tilde(x, 852, 794, 54, "#5ce611", 15); x.restore(); }
   if (f > 0) { const s = 0.8 + 0.2 * bk(f); x.save(); x.translate(480, 1062); x.scale(s, s); x.fillStyle = "#5ce611"; rr(x, -444, -182, 888, 364, 48); txt(x, "Pronto:", 0, -98, 900, 104, "#0b1220", "center"); txtA(x, "miércoles 6", 0, 56, 900, 160, 830, "#0b1220"); x.restore(); }
   pantTabT.needsUpdate = true;
 }
@@ -32,7 +32,7 @@ function dibujarSemana(d, u) {
   let v = 0; [2, 2, 2, 2, 1].forEach((n, i) => { for (let j = 0; j < n; j++) if (cl(cl(d - i) * 2 - j) > 0) v += 2400; });   // (r1) la plata = tildes que se ven x 2.400
   const k = `s|${Math.round(d * 12)}|${Math.round(u * 12)}|${v}`; if (yaDib(pantTabT, k)) return; const { x } = pantTabT.userData; cabTab(x, "Revisiones de viaje", "4 al 8 de enero");
   [["Lun", 2], ["Mar", 2], ["Mié", 2], ["Jue", 2], ["Vie", 1]].forEach(([s, n], i) => { const X = 36 + i * 180, e = cl(d - i); x.fillStyle = "#ffffff"; rr(x, X, 244, 168, 330, 30); txt(x, s, X + 84, 298, 800, 60, "#0b1220", "center"); for (let j = 0; j < n; j++) { const q = cl(e * 2 - j) ; if (q <= 0) continue; const a = 96 * (0.6 + 0.4 * bk(q)); x.fillStyle = "#5ce611"; rr(x, X + 84 - a / 2, 392 + j * 110 - a / 2, a, a, 24); tilde(x, X + 86, 394 + j * 110, 46, "#0b1220", 13); } });
-  { const e = eo(u); x.save(); x.globalAlpha = cl(u * 2); x.translate(0, (1 - e) * 120); x.fillStyle = "#16243d"; rr(x, 36, 604, 888, 176, 40); txt(x, "9 con turno", 480, 696, 900, 116, "#efeee5", "center"); x.restore(); }
+  { const e = eo(u); x.save(); const q = 0.86 + 0.14 * bk(u); x.translate(480, 692); x.scale(q, q); x.translate(-480, -692); if (u > 0) { x.fillStyle = "#16243d"; rr(x, 36, 604, 888, 176, 40); txt(x, "9 con turno", 480, 696, 900, 116, "#efeee5", "center"); } x.restore(); }
   x.fillStyle = "#5ce611"; rr(x, 36, 810, 888, 430, 48); txtA(x, `$ ${pesos(v)}`, 480, 960, 900, 210, 830, "#0b1220"); txt(x, "cobrados", 480, 1134, 900, 116, "#0b1220", "center"); pantTabT.needsUpdate = true;
 }
 // ---- el celular a pantalla llena (Q2): un plano pegado a la cámara. Arranca en y = 300: arriba va el chip ----

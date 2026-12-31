@@ -74,3 +74,13 @@ Voz-resto mínimo 10,9 LU (10,3 con máximos del tramo; mediana 25,4); sin voz, 
 - **Pasadas:** snapshots cada 0,5 s y a ambos lados de cada corte (salieron el rollo flotando sin el bolso, el parante sobre la cabeza de Óscar, el neumático en P4o); después, sobre el mp4, cada 0,5 s, los cortes y P3 cuadro por cuadro (salió la rueda cruzando el mate: corregida, render nuevo).
 - **Sin hacer:** el FLOP final se sigue oyendo antes de verse · Walter no está en el general de Q4 · "La mirada es gratis." sin toma nueva ("es" se oye poco) · los puntos medidos en BAJA de guion 11 y 12.
 - **Dudoso:** nadie escuchó las voces · "9 en la semana:" y "sin cobrar" miden 41 px · en P3 los clientes mudos quedan pegados al borde izquierdo · en el FLOP Walter y Óscar quedan de tres cuartos de espaldas.
+
+# Retoque r2 (31-12; mismas voces). Manda sobre lo de arriba
+**52,67 s** · parte 1 0-22,55 · cartel 22,55-25,18 · parte 2 25,18-49,68 · cierre 2,99 · parte 2 + cierre 27,49 s = **52,2 %**. Beats en `T`.
+- **N1, apoyabrazos:** 7 cm más bajos y `APOYA(per, pr, silla, lado)`: el antebrazo va horizontal por encima (Walter, Graciela dos manos, Óscar). · **N2:** palma abierta detrás del teléfono (`PALMAS.wI`), el brazo llega a esa muñeca. · **N3:** palo 30 cm más alto en el piso (`estirar(e)`) y la tela sube antes de ensancharse. · **N4:** antebrazo visible desde la manga y mano con nudillos.
+- **Rótulo de la plata:** tres renglones (54 px el más chico, "sin cobrar" 76), entra en 19,65 y queda 2,9 s; la burbuja, en 20,10. Q3 dura 0,2 s menos. La playa sin rótulo queda 0,31 s con la cámara quieta (~0,6 s contando el final del movimiento).
+- **Bajas hechas:** llavero unido, base de la sombrilla, zapatos de Óscar enteros, "Jefe, / ¿y la de auxilio?", FLOP final 0,08 s antes de verse (la cámara sale con él), rueda de Q2 más lenta, heladerita fuera de la reposera, filas de la tablet con escala, general final más cerca y sombrilla más alta, "Ya está." +1,5 dB, fuentes.
+- **Sin hacer:** la rodilla de Walter (N9), Walter en el general final, "es gratis" (sin voces nuevas).
+- **Render FINAL a 30 fps, el que vale** (posterior al último cambio): h264 1080x1920 + aac, 1580 cuadros, 52,67 s, -14,0 LUFS, pico -3,0 dBTP, normalización lineal; 6 min 51 s. `check` 0 errores. Voz-resto mínimo 7,5 LU (el arranque de "Se está bien acá" sobre la cola del FLOP); sin voz, máximo -31,3.
+- Mirado cada 0,5 s y 8 cuadros por corte y cambio, las nueve hojas: sin defectos nuevos. Portada rehecha.
+- **Dudoso:** nadie escuchó las voces (primero "Ya está. La mirada es gratis.").
