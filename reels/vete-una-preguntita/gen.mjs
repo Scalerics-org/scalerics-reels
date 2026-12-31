@@ -23,7 +23,7 @@ T.p2 = r2(T.hora + 0.6); T.w4 = r2(T.p2 + 0.14); T.sube = r2(T.w4 + LEN.w4 - 0.0
 // P3 tres mensajes iguales
 T.p3 = r2(T.w6 + LEN.w6 + 0.12); T.men = [0.1, 0.62, 1.14].map((d) => r2(T.p3 + d));
 // P4 Walter solo; entra la cabeza de la vaca; pausa sin música; MUUU · P4i Inés · P4w Walter se da vuelta y aclara
-T.p4 = r2(T.p3 + 1.98); T.w4b = r2(T.p4 + 0.16); T.ent = r2(T.w4b + LEN.w4 + 0.02); T.mu = r2(T.ent + 1.16); T.p4i = r2(T.mu + 0.95); T.i7 = r2(T.p4i + 0.4); T.p4w = r2(T.i7 + LEN.i7 + 0.06); T.w8 = r2(T.p4w + 0.46);
+T.p4 = r2(T.p3 + 1.98); T.w4b = r2(T.p4 + 0.16); T.ent = r2(T.w4b + LEN.w4 + 0.02); T.mu = r2(T.ent + 1.26); T.p4i = r2(T.mu + 0.95); T.i7 = r2(T.p4i + 0.4); T.p4w = r2(T.i7 + LEN.i7 + 0.06); T.w8 = r2(T.p4w + 0.46);
 // P5 Graciela y el hocico; la plata
 T.p5 = r2(T.w8 + LEN.w8 + 0.12); T.gr9 = r2(T.p5 + 0.14); T.ren = [0.04, 0.34, 0.68].map((d) => r2(T.gr9 + LEN.gr9 + d));
 const P1 = r2(T.ren[0] + 2.28);   // termina la parte 1 (arranca el cartel)
@@ -34,7 +34,7 @@ T.g1b = r2(P2 + 0.22); T.b11 = r2(T.g1b + LEN.g1 + 0.06); T.pasa = r2(T.b11 + LE
 // Q2 el celular de Gerardo: reserva y pago
 T.q2 = r2(T.gr12 + LEN.gr12 + 0.18); T.toca = r2(T.q2 + 2.42); T.ok = r2(T.toca + 0.14);
 // Q3 la videollamada, partida · Q3t la tablet con las tres · Q3b "Esa la quiero ver."
-T.q3 = r2(T.toca + 1.3); T.i2b = r2(T.q3 + 0.4); T.g13 = r2(T.i2b + LEN.i2 + 0.32); T.q3t = r2(T.g13 + LEN.g13 + 0.06); T.q3b = r2(T.q3t + 1.6); T.i14 = r2(T.q3b + 0.14); T.pre = r2(T.i14 + 1.3);
+T.q3 = r2(T.toca + 1.3); T.i2b = r2(T.q3 + 0.4); T.g13 = r2(T.i2b + LEN.i2 + 0.32); T.q3t = r2(T.g13 + LEN.g13 + 0.06); T.q3b = r2(T.q3t + 1.5); T.i14 = r2(T.q3b + 0.14); T.pre = r2(T.i14 + 1.3);
 // Q4 la tablet: cobrado
 T.q4 = r2(T.i14 + LEN.i14 + 0.4); T.cob = r2(T.q4 + 0.16); T.ult = r2(T.q4 + 0.72);
 // Q5 el jueves: el mismo encuadre de P4 · la vaca avanza, TOC, pausa · Q5b Bruno
@@ -167,7 +167,7 @@ const ESC = [];     // [id, inicio, duración, capa]  capa: "arriba" (sobre el c
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
         }
       });
-      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.07, ease: "power2.in" }, ${r2(dur - 0.27)});`,
+      tl.to(q(".texto"), { scale: 0.5, opacity: 0, duration: 0.07, ease: "power2.in" }, ${r2(dur - 0.33)});`,
   });
 }
 
@@ -236,7 +236,7 @@ ambiente(0, P1);
 pop(0.04, -38); tela(0.08, -39); voz("g1", T.g1); tela(T.asoma, -38); voz("i2", T.i2); voz("g3", T.g3); [0, 0.15, 0.3].forEach((d, i) => tic(T.hora + d, -36, 0));
 whoosh(T.p2); golpe(T.p2 + 0.06, -36); voz("w4", T.w4); s("sfx/bsb-olfateo.wav", T.sube + 0.02, 0, { techo: -37, dur: 0.38, fin: 0.1 }); voz("i5", T.i5); voz("w6", T.w6);
 whoosh(T.p3); T.men.forEach((a) => { vibra(a, -35.5, 0.34); pop(a + 0.02, -40); });
-whoosh(T.p4); voz("w4", T.w4b); [0.0, 0.3, 0.62].forEach((d, i) => paso(T.ent - 0.16 + d, i, -35, 0.7)); s("sfx/fs-mugido.wav", T.mu, 6, { techo: -17.5, libre: true, pico: -2, dur: 1.22, fin: 0.22 }); voz("i7", T.i7); tela(T.p4w + 0.08, -38); voz("w8", T.w8);
+whoosh(T.p4); voz("w4", T.w4b); [0.0, 0.32, 0.66].forEach((d, i) => paso(T.ent + d, i, -35, 0.7)); s("sfx/fs-mugido.wav", T.mu, 6, { techo: -17.5, libre: true, pico: -2, dur: 1.22, fin: 0.22 }); voz("i7", T.i7); tela(T.p4w + 0.08, -38); voz("w8", T.w8);
 s("sfx/bsb-olfateo.wav", T.p5 + 0.02, 0, { techo: -36, dur: 0.4, fin: 0.1 }); voz("gr9", T.gr9); T.ren.forEach((a, i) => { pop(a, i === 2 ? -38 : -41); s("sfx/k-tick-2.wav", a, 0, { techo: i === 2 ? -33 : -39, hp: 600 }); }); s("sfx/stinger.wav", P1 - 0.86, 0, { techo: -32.5, pico: -7, desde: 1.35, dur: 0.95, fin: 0.3 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -44 });

@@ -77,7 +77,7 @@ const GL = {
   plata1: roj(140), plata2: roj(236), plata: roj(440),
   b11: crearGlobo(["Para eso", "hay [turno.]"], 80), gr12: crearGlobo(["[¿Ya?]"], 120), g13: crearGlobo(["En diez minutos", "entran [tres.]"], 72), i14: crearGlobo(["Esa la quiero ver.", "Traelo [mañana.]"], 66),
   pre: crearRotulo([["Turno presencial", "#efeee5", 74], ["mañana, 9:30 ✓", "#5ce611", 90]], 60),
-  gr15: crearGlobo(["Walter,", "es una [vaca.]"], 80), w16: crearGlobo(["Tiene [turno.]"], 84), i17: crearGlobo(["Que [pase.]"], 84, ABOCA), b18: crearGlobo(["No [pasa.]"], 104),
+  gr15: crearGlobo(["Walter,", "es una [vaca.]"], 80), w16: crearGlobo(["Tiene [turno.]"], 84), i17: crearGlobo(["Que [pase.]"], 84, ABOCA), toc: crearTarjeta(470, 200, (x, w, h) => { x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 140); x.fillText("¡TOC!", w / 2, h / 2 + 8); }, { fondo: "#5ce611" }), b18: crearGlobo(["No [pasa.]"], 104),
 };
 const REN_P = [["6 preguntitas = 1 hora", 74, 72, "#efeee5"], ["2 consultas que no entraron:", 60, 176, ROJO_T], ["$ 3.000", 190, 320, ROJO_T]];
 function renglonesEn(g, lista, clave) { if (g.userData.clave === clave) return; g.userData.clave = clave; redibujar(g, (x, W) => { for (const [t, px, y, c] of lista) texC(x, t, W / 2, y, px, c, W - 60); }); }

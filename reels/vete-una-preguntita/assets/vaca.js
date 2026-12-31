@@ -77,6 +77,7 @@ export function crearVaca() {
   function poner(q = {}) {
     const p = { x: 0, y: 0, z: 0, giro: 0, cab: [0, 1.5, 0.95], orejas: [0, 0], mandi: 0, masca: 0, t: 0, ...q, cabeza: { giro: 0, asiente: 0.1, ladea: 0, ...(q.cabeza || {}) }, ojos: { x: 0, y: 0, abiertos: 1, ...(q.ojos || {}) } }, t = p.t;
     raiz.position.set(p.x, p.y, p.z); raiz.rotation.set(0, p.giro, 0);
+    for (const L of patas) { const f = Math.sin(t * 10) * L.s * (p.paso || 0); L.g.position.y = 0.09 * Math.max(0, f); L.g.position.z = -0.16 + 0.1 * Math.cos(t * 10) * L.s * (p.paso || 0); }   // camina
     const resp = Math.sin(t * 1.7) * 0.006; barril.scale.set(1 + resp, 1 + resp, 1);
     cab.position.set(p.cab[0], p.cab[1] + resp, p.cab[2]); cab.rotation.set(p.cabeza.asiente, p.cabeza.giro, p.cabeza.ladea, "YXZ"); cab.updateMatrix();
     const fin = V(0, -0.02, 0.07).applyMatrix4(cab.matrix), dir = V(0, 0, 1).applyQuaternion(cab.quaternion), L = fin.distanceTo(S0), c1 = S0.clone().add(V(0, 0.18 * L, 0.42 * L)), c2 = fin.clone().addScaledVector(dir, -0.38 * L), cv = new THREE.CubicBezierCurve3(S0, c1, c2, fin);
