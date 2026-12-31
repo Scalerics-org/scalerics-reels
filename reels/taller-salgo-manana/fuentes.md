@@ -44,3 +44,5 @@ Ninguna. Auto, heladerita, celular, chat y tablet genéricos. Rocha se nombra co
 
 ## Voces y sonido
 Walter Umbriel · Óscar Charon · Maxi Puck · Graciela Gacrux · cartel Rasalgethi (toma nueva). Los efectos propuestos ya están en el repo: créditos en `dist-vacaciones/fuentes.md` (olas y gaviota: BigSoundBank, CC0) y `taller-quien-te-hizo-esto/fuentes.md`. El constructor anota acá los que use.
+
+**Usados por el constructor (31-12):** no se bajó ningún sonido nuevo. `bsb-olas.wav` ("Beach - small waves", BigSoundBank #0265, CC0) y `gaviota.wav` (recorte de "Gulls on the Harbor", BigSoundBank #2573, CC0), de `reels/dist-vacaciones`; el resto sale de `reels/taller-quien-te-hizo-esto/assets/sfx` (autores y licencias en `reels/taller-el-ruido/fuentes.md`).
