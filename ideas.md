@@ -370,6 +370,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-31T03:13 -->
+- 31-12 · `vete-una-preguntita` · Veterinarias · Consultas online cortas con reserva y pago (la "preguntita" del mostrador y del WhatsApp pasa a ser un turno de 10 minutos con precio) · "Doctora, una preguntita." · Comentá PREGUNTITA
+- 31-12 · `ferreteria-la-etiqueta` · Ferreterías y corralones · Sistema a medida de precios (se carga una vez la lista del proveedor, cambia en caja y mostrador, y salen solo las etiquetas que cambiaron) · "Acá dice otro precio." y la etiqueta con años de capas pegadas hasta llegar a los nuevos pesos · Comentá ETIQUETA
 
 
 
