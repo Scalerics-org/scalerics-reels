@@ -22,7 +22,7 @@ v 03-susana-c   s3  1.0                       # "¿Cuál?"
 v 04-gustavo-c  g4  1.0                       # "La de arriba."
 v 05-susana-b   s5  1.0                       # "Ahora es esta."
 v 06-rulo-d     r6  1.0                       # "Seguí, que llevo dos."
-v 07-susana-a   s7  1.0 0.28:0.84:0.30        # "Uh. Subió."
+v 07-susana-a   s7  1.0 0.28:0.62:0.14        # "Uh. Subió."
 v 08-gustavo-b  g8  1.05                      # "Nuevos pesos."
 v 09-nahuel-c   n9  1.0                       # "¿Nuevos?"
 v 10-gustavo-b  g10 1.0                       # "Viejos."
@@ -36,7 +36,7 @@ v 17-susana-a   s17 1.0                       # "¿Y abajo?"
 v 18-gustavo-a  g18 1.0                       # "Madera."
 v 19-rulo-a     r19 1.0                       # "¿No baja más?"
 v 20-gustavo-b  g20 1.0                       # "¿No tenés más chico?"
-v 21-gustavo-a  g21 1.12 1.66:2.05:0.08       # "Comentá ETIQUETA y te mando cómo funciona."
+v 21-gustavo-a  g21 1.15 1.66:2.05:0.08       # "Comentá ETIQUETA y te mando cómo funciona."
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i $f -af "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse" -ar 48000 -ac 1 partes/tmp/n.wav
@@ -44,10 +44,12 @@ for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i partes/tmp/n.wav -af "volume=$(echo "-16 - ($M)" | bc)dB,alimiter=limit=0.89:level=false" -ar 48000 -ac 1 $f
   python3 partes/entrada.py $f; python3 partes/desclic.py $f; python3 partes/deglitch.py $f $f > /dev/null   # (r1) el silenceremove de acá arriba vuelve a dejar la muestra en cero
 done
+# (r1) la "S" de "Subió" quedó baja en la toma: +9 dB solo en ese tramo
+ffmpeg -loglevel error -y -i assets/voice/s7.wav -af "volume='1+2.0*clip((t-0.42)/0.03,0,1)*clip((0.665-t)/0.03,0,1)':eval=frame" -ar 48000 -ac 1 partes/tmp/n.wav && mv partes/tmp/n.wav assets/voice/s7.wav
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/tmp/pal-21-gustavo-a.json","assets/voice/palabras-g21.json",1.12,[[1.66,2.05,0.08]]);
+esc("partes/tmp/pal-21-gustavo-a.json","assets/voice/palabras-g21.json",1.15,[[1.66,2.05,0.08]]);
 esc("partes/tmp/pal-13-narrador-a.json","assets/voice/palabras-nar.json",1.2);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

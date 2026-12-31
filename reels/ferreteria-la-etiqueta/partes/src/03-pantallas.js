@@ -19,6 +19,8 @@ function dibujarLista(n, num = 38) {
   if (n >= 3) txt(x, "Rige: mañana, 7:30", 44, 926, 800, 78);
   if (n >= 4) { let X = 44; for (const s of ["Caja", "Mostrador"]) { const w = txt(x, s, X, 1018, 800, 74); tilde(x, X + w + 50, 1016, 52, "#2f8a06", 15); X += w + 122; } }
   if (n >= 5) { x.fillStyle = "#5ce611"; rr(x, 30, 1086, 900, 160, 44); x.textAlign = "center"; x.fillStyle = "#0b1220"; x.font = F(900, 68); x.fillText("Imprimir 38 etiquetas", 480, 1168); }
+  // renglones que todavía no llegaron: barras grises (la pantalla nunca queda vacía)
+  x.fillStyle = "#b9c4d3"; if (n < 3) rr(x, 44, 896, 620, 54, 27); if (n < 4) rr(x, 44, 990, 760, 54, 27); if (n < 5) { x.fillStyle = "#c3ccd9"; rr(x, 30, 1086, 900, 160, 44); }
   tabT.needsUpdate = true;
 }
 // Q1u: debajo del costo. ok = corregido

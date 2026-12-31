@@ -68,3 +68,21 @@ Mp4 de REVISIÓN: 15 fps, 783 cuadros, -14,0 LUFS, pico -3,0 dBTP, loudnorm line
 - Q4b (el billete) tiene mostrador vacío arriba y piso gris abajo.
 - Las etiquetas despegadas solo se ven en la mano (P2s) y en P4b.
 - No publicarlo pegado a otra ferretería ni a taller-mas-o-menos.
+
+# Corrección r1 (31-12; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba (tiempos, mezcla, cambios, dudoso)
+**52,53 s** · parte 1 0-23,14 · cartel 23,14-25,67 · parte 2 25,67-49,54 · cierre 2,99 · parte 2 + cierre 26,86 s = **51,1 %**. Beats en `T` (assets/tiempos3d.js).
+- **"Subió." con la S** (procesar.sh): recorte 0.28:0.62:0.14 y +9 dB solo en ese tramo. g21 a 1,15. Sin STT nuevo (83 s).
+- **P2s (A1):** la mano toma la etiqueta por la esquina de arriba, con muñeca y puño; sigue la dirección del antebrazo.
+- **P4 en dos planos:** P4b (Susana y Gustavo, "Nuevos pesos.") y P4n nuevo (Gustavo y Nahuel, "¿Nuevos?" / "Viejos."). Rótulo "N$ 18.000 = $ 18 / En 1993 le sacaron tres ceros" (fuentes.md).
+- **P5:** el rótulo entra 0,1 s después del 540 y queda 1,95 s. Segundo rótulo: quedó "8 ventas por día a precio viejo:" (la otra versión no se llegaba a leer); la cuenta, en fuentes.md. La música vuelve con el visor.
+- **Q1t:** renglones grises mientras carga. **Q1u:** 0,3 s más antes del toque. **Q2:** "38 de 38" 0,95 s; Q2b con Gustavo atrás y la tablet 30 % más grande.
+- **Q3g:** la madera queda todo el plano. **Q4:** Susana señala el marco; el exhibidor de $ 900 no está en Q4, Q4g ni Q4b; el visor 900 sí se ve en Q4. **Q4b y la pausa son un solo plano:** el billete en alto, entero, con Gustavo y el marco detrás. No hay más candado de Susana.
+- **Rulo:** frente cubierta de rulos, dos candados. Chapita y rótulos más legibles, costura del visor, "$" de P1g y "0" cortado de P2g/P4d: corregidos.
+- **Cierre:** "Sistema de precios a medida: / igual en la caja y en la góndola". **Portada:** el dedo señala el $ 540 entero, la punta despegada, la boca de Gustavo libre.
+- **Sonido:** música abajo en cada despegada, `bsb-rasga` debajo de la 2 y la 4, papel del billete a tiempo, sin silencio digital en P5, cartel y "ETIQUETA" con la voz.
+- **Aire recortado:** P4b, Q4 (0,8 → 0,5 s), Q1i, fin de Q2b, entradas de P1g, Q3g y Q3r. Las pausas de remate no se tocaron.
+- **Medidas:** voz-resto mínimo 14,0 LU (11,4 con máximos del tramo; mediana 23,7); sin voz, máximo -31,2. `check` 0 errores.
+- **Mp4 de REVISIÓN:** 15 fps, 788 cuadros, -14,0 LUFS, pico -3,2 dBTP, posterior al último cambio.
+- **Pasadas:** 1 (mp4 anterior, cada 0,5 s y 8 cuadros por corte): la "S" de PESOS tapada, la mano de P2s metida en el mostrador, rulos como baldosas, burbuja sobre el marco. 2 (mp4 vigente, cada 0,5 s desde 0,25 y un cuadro por lado de los 29 cortes): sin defectos nuevos.
+- **Sin hacer:** B3 (mancha del chaleco en el hombro de Gustavo) y B6 (boca de Susana de perfil).
+- **Dudoso:** nadie escuchó las voces · en P4b Susana sigue algo cortada a la izquierda y arriba queda una franja crema · en Q2b hay tablero liso arriba · "¿No tenés más chico?" tapa parte del marco al final · en Q4d el billete sobre el mostrador se ve diminuto.

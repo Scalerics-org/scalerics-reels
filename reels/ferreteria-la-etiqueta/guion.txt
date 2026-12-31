@@ -20,10 +20,10 @@ GUSTAVO: Nuevos pesos.
 [Nahuel, 22 años, asomado por el costado]
 NAHUEL: ¿Nuevos?
 GUSTAVO: Viejos.
-[rótulo crema, 1,6 s: "N$ 18.000 de 1992 = $ 18 de hoy"]
+[rótulo, r1: "N$ 18.000 = $ 18" / "En 1993 le sacaron tres ceros"]
 [pausa de 0,7 s · Susana mira la etiqueta, mira a Gustavo · dulce, decidida]
 SUSANA: Me llevo este.
-[19,0-21,9 · P5 · remate del remate · Gustavo cobra lo que decía a la vista: el visor pasa de "820" a "540" · rótulo rojo apagado (≥ 2,2 s): "El candado cuesta $ 570. Salió $ 540." / "8 ventas por día a precio viejo: $ 30.000 menos al mes" · atrás, Rulo ya está con la uña en la etiqueta de al lado]
+[19,0-21,9 · P5 · remate del remate · Gustavo cobra lo que decía a la vista: el visor pasa de "820" a "540" · rótulo rojo apagado (≥ 2,2 s): "Le cobró la de arriba: $ 540. / Al local le cuesta $ 570." (r1) / "8 ventas por día a precio viejo: $ 30.000 menos al mes" · atrás, Rulo ya está con la uña en la etiqueta de al lado]
 RULO: A ver el taladro.
 [stinger]
 NARRADOR: Una sola etiqueta más tarde.
@@ -44,13 +44,13 @@ GUSTAVO: Madera.
 [Rulo, atrás, con su candado]
 RULO: ¿No baja más?
 [Nahuel vuelve a poner la etiqueta en el riel]
-[41,0-48,6 · Q4 · remate final · Susana guarda su candado y levanta la vista: colgada atrás de la caja, en un marco con chapita "La de papá", la etiqueta "N$ 18.000" · el MISMO audio de P1]
+[41,0-48,6 · Q4 · remate final · Susana levanta la vista y señala con el brazo (r1): colgada atrás de la caja, en un marco con chapita "La de papá", la etiqueta "N$ 18.000" · el MISMO audio de P1]
 SUSANA: Acá dice otro precio.
 [Gustavo, orgulloso, sin darse vuelta a mirar cuál · el MISMO audio de P1]
 GUSTAVO: Vale lo que dice la etiqueta.
-[Susana abre la cartera y apoya en el mostrador, estirándolo con la mano, un billete viejo: "100.000 NUEVOS PESOS"]
+[Susana levanta un billete viejo, "100.000 NUEVOS PESOS", con Gustavo y el marco detrás (r1)]
 [pausa de 0,9 s, sin música · Gustavo mira el billete, mira el marco, mira el billete]
 GUSTAVO: ¿No tenés más chico?
 [los dos quietos, 0,6 s]
-[cierre · 48,6-51,6 · Gustavo a cámara, el exhibidor con la etiqueta "$ 900" al lado · tarjeta "Comentá" / "ETIQUETA" (en el recuadro verde) / "y te mando cómo funciona para tu ferretería" · los últimos 1,6 s, abajo: "Un precio, igual en la caja y en la góndola" / "scalerics.com" en verde]
+[cierre · 48,6-51,6 · Gustavo a cámara, el exhibidor con la etiqueta "$ 900" al lado · tarjeta "Comentá" / "ETIQUETA" (en el recuadro verde) / "y te mando cómo funciona para tu ferretería" · los últimos 1,6 s, abajo: "Sistema de precios a medida: igual en la caja y en la góndola" (r1) / "scalerics.com" en verde]
 GUSTAVO: Comentá ETIQUETA y te mando cómo funciona. [el resto va en la tarjeta]

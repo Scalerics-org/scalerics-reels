@@ -120,12 +120,12 @@ function ponerVisor(s, c = "#efeee5") { const k = s + c; if (k === claveVis) ret
   const tp = caja(0.36, 0.05, 0.2, cr, 0, 0.165, -0.06, 0.02); tp.rotation.x = -0.32; REG.add(tp);
   const tecl = new THREE.Group(); tecl.position.set(0, 0.195, -0.06); tecl.rotation.x = -0.32; REG.add(tecl); for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { const b = cil(0.016, 0.016, 0.012, i === 4 && j === 0 ? M.g : n3, 14); b.position.set(-0.12 + i * 0.06, 0, -0.06 + j * 0.055); tecl.add(b); }
   REG.add(caja(0.05, 0.12, 0.05, n3, 0, 0.19, 0.09, 0.01));
-  const v = new THREE.Group(); v.position.set(0, 0.25, 0.1); REG.add(v); v.add(caja(VW + 0.036, VH + 0.036, 0.05, M.navy, 0, 0, 0, 0.018)); v.add(plano(VW, VH, visT, 0, 0, 0.0262, true)); REG.userData.visor = v;
+  const v = new THREE.Group(); v.position.set(0, 0.25, 0.1); REG.add(v); v.add(caja(VW + 0.036, VH + 0.036, 0.05, M.navy, 0, 0, 0, 0.018)); v.add(plano(VW, VH, visT, 0, 0, 0.032, true)); REG.userData.visor = v;
   sombras(REG);
 }
 // ---- EL MARCO: la etiqueta de papá, colgada atrás de la caja (solo parte 2) ----
 const MARCO = new THREE.Group(); scene.add(MARCO); const MW = 0.74, MH = MW * EH / EW;
-{ MARCO.add(caja(MW + 0.2, MH + 0.27, 0.03, M.mad3, 0, -0.03, 0, 0.012)); MARCO.add(caja(MW + 0.12, MH + 0.19, 0.012, M.cr, 0, -0.03, 0.014, 0.004)); const p = plano(MW, MH, CAPAS[4].t, 0, 0.012, 0.0215); MARCO.add(p); const ch = lienzo(700, 130, (x, w, h) => { x.fillStyle = "#d2a94e"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 96); x.fillText("La de papá", w / 2, h * 0.54); }); MARCO.add(plano(0.4, 0.074, ch, 0, -MH / 2 - 0.045, 0.0225)); sombras(MARCO); }
+{ MARCO.add(caja(MW + 0.2, MH + 0.27, 0.03, M.mad3, 0, -0.03, 0, 0.012)); MARCO.add(caja(MW + 0.12, MH + 0.19, 0.012, M.cr, 0, -0.03, 0.014, 0.004)); const p = plano(MW, MH, CAPAS[4].t, 0, 0.012, 0.0215); MARCO.add(p); const ch = lienzo(860, 180, (x, w, h) => { x.fillStyle = "#d2a94e"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 140); x.fillText("La de papá", w / 2, h * 0.54); }); MARCO.add(plano(0.52, 0.109, ch, 0, -MH / 2 - 0.06, 0.0225)); sombras(MARCO); }
 // ---- los rollos, la impresora y la tira ----
 const etqMini = (x, X, Y, W, H, s, verde = true) => { x.fillStyle = "#ffffff"; rr(x, X, Y, W, H, 16); if (verde) { x.fillStyle = "#5ce611"; x.fillRect(X, Y + 10, W, H * 0.16); } x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; const p = ajustar(x, s, 900, H * 0.62, W - 30); x.font = F(900, p); x.fillText(s, X + W / 2, Y + H * 0.6); };
 const rolloT = lienzo(2048, 256, (x, w, h) => { x.fillStyle = "#cfd6df"; x.fillRect(0, 0, w, h); for (let i = 0; i < 6; i++) etqMini(x, i * 341 + 14, 22, 313, 212, ["$ 90", "$ 145", "$ 60", "$ 230", "$ 75", "$ 310"][i], false); });

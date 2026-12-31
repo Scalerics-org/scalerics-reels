@@ -25,6 +25,11 @@ const susana = mkP({ nombre: "Susana", piel: PIEL.clara, pelo: 0xd2cfc8, peinado
 // Rulo (ELENCO.rulo): el sanitario, con los tiradores crema
 const rulo = mkP({ ...ELENCO.rulo });
 { const tm = mat(MARCA.cr, 0.7); for (const s of [-1, 1]) { const cu = new THREE.CatmullRomCurve3([V3(s * 0.115, 0.02, 0.262), V3(s * 0.125, 0.2, 0.262), V3(s * 0.13, 0.36, 0.225), V3(s * 0.135, 0.47, 0.12), V3(s * 0.135, 0.5, 0.0), V3(s * 0.12, 0.44, -0.14), V3(s * 0.08, 0.28, -0.24), V3(s * 0.03, 0.04, -0.262)]); rulo.cuerpo.add(mesh(new THREE.TubeGeometry(cu, 40, 0.014, 6), tm)); rulo.cuerpo.add(caja(0.04, 0.03, 0.016, M.metal, s * 0.117, 0.05, 0.268, 0.004)); } }
+{ // (r1) la frente entre el flequillo y los rulos: más rulos, y el cráneo del color del pelo debajo
+  const pm = mat(ELENCO.rulo.pelo, 0.8), pm2 = mat(0x9b9892, 0.8), g = new THREE.SphereGeometry(1, 14, 10);
+  rulo.cabeza.traverse((o) => { if (o.isMesh && o.geometry.type === "IcosahedronGeometry") o.geometry = g; });
+  for (let j = 0; j < 4; j++) for (let i = -5; i <= 5; i++) { const el = 0.84 + j * 0.13, a = (i + (j % 2) * 0.5) * 0.17 / Math.cos(el) * 0.8; if (Math.abs(a) > 1.5) continue; const m = mesh(g, (i + j) % 3 ? pm : pm2, 0, 0, 0); m.scale.setScalar(0.047 + ((i * 7 + j * 3 + 40) % 5) * 0.003); m.position.set(Math.sin(a) * Math.cos(el) * R0 * 1.0, CC0 + Math.sin(el) * R0 * 0.985, Math.cos(a) * Math.cos(el) * R0 * 0.965); rulo.cabeza.add(m); }
+}
 // Nahuel (el de ferreteria-cosito): trigueño, remera crema y delantal verde
 const nahuel = mkP({ nombre: "Nahuel", mejillasBajas: true, piel: PIEL.trigueña, pelo: 0x4a2f20, peinado: "texturado", texturaAlto: 1.35, cejasColor: 0x3b2618,
   camisa: MARCA.cr, mangas: "cortas", cuello: null, cuelloAlto: 0.05, delantal: 0x365f28, delantalBorde: MARCA.g, pantalon: 0x2c4268, zapatos: 0x2a2220, panza: 0.94, nariz: 0.05, mejillas: 0xc9785e, alto: 1.0 });
@@ -49,10 +54,10 @@ gustavo.cabeza.traverse((o) => { if (o.isMesh && Math.abs((o.geometry.parameters
 // manos sueltas para los insertos (la mano y la manga o el antebrazo, que salen de cuadro)
 function manoSuelta(piel, tipo, manga = null) { const g = crearMano(piel, tipo); if (manga) { const pu = cil(0.052, 0.05, 0.05, mat(manga.puno, 0.7), 28); pu.position.y = -0.045; g.add(pu); } const m = cil(manga ? 0.056 : 0.041, manga ? 0.07 : 0.05, 0.6, mat(manga ? manga.color : piel, manga ? 0.7 : 0.55), 28); m.position.y = manga ? -0.36 : -0.31; g.add(m); return sombras(g); }
 const VERDE_S = { color: 0x365f28, puno: 0x2b4d20 };
-const MG = { indS: crearMano(PIEL.clara, "indice"), pinS: crearMano(PIEL.clara, "pinza"), pinG: crearMano(PIEL.media, "pinza"), pinR: crearMano(rulo.cfg.piel, "pinza"), indR: crearMano(rulo.cfg.piel, "indice"), agN: [crearMano(PIEL.trigueña, "agarre", 0.03), crearMano(PIEL.trigueña, "agarre", 0.03)], indG: crearMano(PIEL.media, "indice") };
+const MG = { indS: crearMano(PIEL.clara, "indice"), pinS: crearMano(PIEL.clara, "pinza"), pinG: crearMano(PIEL.media, "pinza"), pinR: crearMano(rulo.cfg.piel, "pinza"), indR: crearMano(rulo.cfg.piel, "indice"), agN: [crearMano(PIEL.trigueña, "agarre", 0.03), crearMano(PIEL.trigueña, "agarre", 0.03)], indG: crearMano(PIEL.media, "indice"), agG: [crearMano(PIEL.media, "agarre", 0.009), crearMano(PIEL.media, "agarre", 0.009)] };
 const MS = { susana: manoSuelta(PIEL.clara, "pinza", VERDE_S), nahuel: manoSuelta(PIEL.trigueña, "pinza"), gustavo: manoSuelta(PIEL.media, "indice", { color: MARCA.cr, puno: MARCA.cr2 }), palmaS: [0, 1].map((i) => { const g = new THREE.Group(), h = crearManoAbierta(PIEL.clara, i === 0); g.add(h); const pu = cil(0.052, 0.05, 0.05, mat(VERDE_S.puno, 0.7), 28); pu.position.y = -0.03; g.add(pu); const m = cil(0.056, 0.07, 0.6, mat(VERDE_S.color, 0.7), 28); m.position.y = -0.34; g.add(m); g.visible = false; scene.add(g); return sombras(g); }) };
 // ================= DÓNDE ESTÁ CADA UNO =================
-const SUS_1 = { x: -0.56, z: 0.56 }, GUS_1 = { x: 0.38, z: -0.66 }, GUS_4 = { x: 0.35, z: -0.62 }, GUS_C = { x: 0.17, z: -0.78 }, NAH_4 = { x: 1.04, z: -0.72 }, NAH_1 = { x: -0.34, z: -0.72 }, GUS_Q = { x: 0.42, z: -0.76 };
+const SUS_1 = { x: -0.56, z: 0.56 }, GUS_1 = { x: 0.38, z: -0.66 }, GUS_4 = { x: 0.36, z: -0.64 }, GUS_C = { x: 0.17, z: -0.78 }, NAH_4 = { x: 1.0, z: -0.72 }, NAH_1 = { x: -0.34, z: -0.72 }, GUS_Q = { x: 0.42, z: -0.76 };
 const RUL_3 = { x: -1.13, z: 1.3 }, RUL_5 = { x: -1.46, z: 0.56 };
 // ================= GLOBOS Y RÓTULOS =================
 const GL = {};
@@ -75,12 +80,12 @@ GL.s16 = crearGlobo(["Acá dice", "[lo mismo.]"], 72);
 GL.s17 = crearGlobo(["¿Y [abajo?]"], 96);
 GL.g18 = crearGlobo(["[Madera.]"], 100);
 GL.r19 = crearGlobo(["¿No baja [más?]"], 88);
-GL.g20 = crearGlobo(["¿No tenés", "[más chico?]"], 92);
+GL.g20 = crearGlobo(["¿No tenés", "[más chico?]"], 76);
 const ROJO = "#ee9a90", VER_ = "#5ce611";
 const ROT_ = {
-  n18: crearRotulo([["N$ 18.000 de 1992", null, 76], ["= $ 18 de hoy", VER_, 88]], 60),
-  p5a: crearRotulo([["El candado cuesta $ 570.", null, 62], ["Salió $ 540.", ROJO, 78]], 56),
-  p5b: crearRotulo([["8 ventas por día a precio viejo:", null, 56], ["$ 30.000 menos al mes", ROJO, 80]], 52),
+  n18: crearRotulo([["N$ 18.000 = $ 18", VER_, 88], ["En 1993 le sacaron tres ceros", null, 54]], 60),
+  p5a: crearRotulo([["Le cobró la de arriba: $ 540.", null, 62], ["Al local le cuesta $ 570.", ROJO, 66]], 56),
+  p5b: crearRotulo([["8 ventas por día a precio viejo:", null, 53], ["$ 30.000 menos al mes", ROJO, 73]], 52),
   q2a: crearRotulo([["Etiquetas: 38 de 38 ✓", VER_, 74]], 60),
   q2b: crearRotulo([["Lo cargás una vez", VER_, 88]], 60),
 };
@@ -90,21 +95,23 @@ EX.updateMatrixWorld(true);
 const camET = (D, dy = 0.075, dx = 0, fov = 34) => { const p = EX.localToWorld(V3(dx, YE + EH / 2 + dy + 0.03, D)), c = EX.localToWorld(V3(dx, YE + EH / 2 + dy, 0)); return [p.x, p.y, p.z, c.x, c.y, c.z, fov]; };
 const CAM_E0 = [0.1, 1.6, 3.5, -0.105, 1.47, -0.1, 41.5];        // el encuadre madre (P1 y Q3)
 const CAM_G1 = [0.3, 1.52, 2.25, 0.2, 1.42, -0.3, 43];          // Gustavo, la caja y la etiqueta
-const CAM_G0 = [0.3, 1.52, 2.25, 0.2, 1.53, -0.3, 43];
+const CAM_G0 = [0.24, 1.52, 2.35, 0.13, 1.53, -0.3, 43.5];
 const CAM_P5G = [0.26, 1.86, 2.2, 0.15, 1.36, -0.3, 44];       // P5: desde más arriba, la cara entera sobre el visor
 const CAM_ET = camET(1.5);                                        // LA ETIQUETA llena el ancho
 const CAM_S = [-0.98, 1.52, -1.3, -0.56, 1.36, 0.55, 43];          // Susana, desde el lado de Gustavo
 const CAM_SC = [-0.88, 1.5, -1.12, -0.56, 1.4, 0.55, 41];
 const CAM_G = [0.36, 1.5, 1.45, 0.36, 1.45, -0.66, 44];           // Gustavo solo
 const CAM_R = [-1.0, 1.6, -1.5, -0.88, 1.42, 1.0, 43];         // Rulo asomado por atrás de Susana
-const CAM_3 = [0.34, 2.2, 4.1, 0.14, 1.4, -0.2, 45];             // los tres
+const CAM_3 = [0.14, 1.8, 3.35, -0.1, 1.42, -0.2, 45];             // los tres
+const CAM_3N = [0.65, 1.62, 1.97, 0.6, 1.46, -0.7, 47];           // Gustavo y Nahuel
+const CAM_Q4D = [0.5, 1.6, 3.7, -0.1, 1.54, -0.6, 43];           // el plano a dos
 const CAM_P5 = [-0.72, 1.6, 3.4, -1.05, 1.4, -0.1, 42];
 const CAM_Q1 = [0.1, 1.6, 2.55, 0.06, 1.46, -0.72, 46];
 const CAM_I = [-0.24, 1.72, 1.7, -0.2, 1.2, -0.3, 42];
-const CAM_Q2 = [0.26, 1.42, 1.8, 0.24, 1.22, 0, 43];
-const CAM_Q4 = [0.5, 1.6, 3.7, -0.1, 1.54, -0.6, 43];
-const CAM_Q4G = [0.35, 1.52, 1.9, 0.33, 1.6, -0.7, 46];
-const CAM_B = [0.02, 2.14, 0.72, 0.02, 0.98, 0.165, 36];
+const CAM_Q2 = [0.18, 1.5, 2.15, 0.16, 1.36, 0, 43];
+const CAM_Q4 = [0.36, 1.55, 3.2, -0.07, 1.7, -0.6, 45];
+const CAM_Q4G = [0.35, 1.5, 1.95, 0.36, 1.68, -0.7, 47];
+const CAM_Q4B = [0.35, 1.5, 2.1, 0.36, 1.42, -0.7, 51];         // el billete adelante, Gustavo y el marco detrás
 const CAM_C = [0, 1.5, 1.45, 0, 1.075, -0.78, 53];
 const PLANOS = [
   ["P1", 0, [[0, ...CAM_E0], [T.p1g, ...push(CAM_E0, 0.05)]]],
@@ -115,7 +122,8 @@ const PLANOS = [
   ["P2e", T.p2e, [[T.p2e, ...CAM_ET], [T.p3, ...push(CAM_ET, 0.04)]]],
   ["P3", T.p3, [[T.p3, ...CAM_R], [T.p3e, ...push(CAM_R, 0.05)]]],
   ["P3e", T.p3e, [[T.p3e, ...CAM_ET], [T.vieja, ...push(CAM_ET, 0.03)], [T.p4b, ...push(CAM_ET, 0.07)]]],
-  ["P4b", T.p4b, [[T.p4b, ...CAM_3], [T.p4c, ...push(CAM_3, 0.06)]]],
+  ["P4b", T.p4b, [[T.p4b, ...CAM_3], [T.p4n, ...push(CAM_3, 0.05)]]],
+  ["P4n", T.p4n, [[T.p4n, ...CAM_3N], [T.p4c, ...push(CAM_3N, 0.04)]]],
   ["P4c", T.p4c, [[T.p4c, ...CAM_SC], [T.p4d, ...push(CAM_SC, 0.05)]]],
   ["P4d", T.p4d, [[T.p4d, ...push(CAM_G, 0.05)], [T.p5, ...push(CAM_G, 0.08)]]],
   ["P5", T.p5, [[T.p5, ...CAM_P5G], [T.p5r, ...push(CAM_P5G, 0.05)]]],
@@ -131,11 +139,10 @@ const PLANOS = [
   ["Q3e", T.q3e, [[T.q3e, ...CAM_ET], [T.q3g, ...push(CAM_ET, 0.04)]]],
   ["Q3g", T.q3g, [[T.q3g, ...CAM_G1], [T.q3r, ...push(CAM_G1, 0.04)]]],
   ["Q3r", T.q3r, [[T.q3r, ...CAM_R], [T.q4, ...push(CAM_R, 0.04)]]],
-  ["Q4", T.q4, [[T.q4, ...CAM_Q4], [T.q4g, ...push(CAM_Q4, 0.06)]]],
+  ["Q4", T.q4, [[T.q4, ...CAM_Q4], [T.q4g, ...push(CAM_Q4, 0.03)]]],
   ["Q4g", T.q4g, [[T.q4g, ...CAM_Q4G], [T.q4b, ...push(CAM_Q4G, 0.04)]]],
-  ["Q4b", T.q4b, [[T.q4b, ...CAM_B], [T.q4h, ...push(CAM_B, 0.05)]]],
-  ["Q4h", T.q4h, [[T.q4h, ...CAM_Q4G], [T.q4d, ...push(CAM_Q4G, 0.06)]]],
-  ["Q4d", T.q4d, [[T.q4d, ...CAM_Q4], [T.c, ...push(CAM_Q4, 0.03)]]],
+  ["Q4b", T.q4b, [[T.q4b, ...CAM_Q4B], [T.q4d, ...push(CAM_Q4B, 0.03)]]],
+  ["Q4d", T.q4d, [[T.q4d, ...CAM_Q4D], [T.c, ...push(CAM_Q4D, 0.03)]]],
   ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.02)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }

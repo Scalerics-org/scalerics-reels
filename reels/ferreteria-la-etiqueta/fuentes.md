@@ -1,6 +1,6 @@
 # ferreteria-la-etiqueta · fuentes
 
-Consultado el 31-12-2026. En pantalla hay **un solo dato externo**: "N$ 18.000 de 1992 = $ 18 de hoy". Lo demás es un caso inventado. No se nombra ninguna ley.
+Consultado el 31-12-2026. En pantalla hay **un solo dato externo**: "N$ 18.000 = $ 18 · En 1993 le sacaron tres ceros" (r1: antes decía "de 1992 = $ 18 de hoy", que se leía como poder de compra). Lo demás es un caso inventado. No se nombra ninguna ley.
 
 ## Los nuevos pesos
 - **1.000 a 1, desde el 1º de marzo de 1993:** la unidad pasa a ser el peso uruguayo, equivalente a N$ 1.000, símbolo $. Decreto 636/992, art. 1 (reglamenta el art. 498 de la Ley 16.226): https://www.impo.com.uy/bases/decretos/636-1992 · Coincide: https://en.wikipedia.org/wiki/Uruguayan_peso
@@ -38,12 +38,12 @@ Consultado el 31-12-2026. En pantalla hay **un solo dato externo**: "N$ 18.000 d
 - Avisa si algo queda debajo del costo **que está cargado**. El precio lo decide el dueño.
 
 ## Las cuentas del caso (inventadas; costos con IVA, para comparar con el precio de venta)
-- **Candado 50 mm:** cuesta $ 570; en la caja $ 820; en la etiqueta $ 540. Salió $ 30 por debajo del costo (570 − 540).
+- **Candado 50 mm:** cuesta $ 570; en la caja $ 820; en la etiqueta $ 540. Salió $ 30 por debajo del costo (570 − 540). Rótulo (r1): "Le cobró la de arriba: $ 540." / "Al local le cuesta $ 570."
 - **Lista nueva, +10 %:** costo 570 → 627. Con el mismo margen, 820 × 1,10 = 902, redondeado a **$ 900**.
 - **$ 30.000 al mes:** 8 ventas por día a precio viejo × $ 150 de diferencia promedio × 25 días = 30.000. La del candado es mayor ($ 280): por eso es promedio. Es lo que se dejó de cobrar contra la caja, no la pérdida contra el costo.
 - **Canilla de jardín:** cuesta $ 480 y se vendía a $ 450 (un precio puesto a mano que nadie tocó) → $ 690.
 - **1.200 productos, cambian 38:** los de ese proveedor que cambiaron.
-- **Capas:** $ 540, $ 380, $ 220, $ 98, N$ 18.000. Sin años en pantalla, salvo 1992 en el rótulo.
+- **Capas:** $ 540, $ 380, $ 220, $ 98, N$ 18.000. Sin años en pantalla, salvo 1993 en el rótulo.
 - El negocio era del padre: ya está en `ferreteria-google` ("Chau, horario de papá.").
 
 ## Marcas
@@ -53,6 +53,6 @@ Ninguna. Candado, caja y tablet genéricos. **El billete no imita al real:** sol
 Gustavo Alnilam · Susana Vindemiatrix · Rulo Achird · Nahuel Zubenelgenubi · cartel Rasalgethi (toma nueva).
 Los efectos usados (31-12, nada nuevo bajado):
 - BigSoundBank, CC0 1.0: `bsb-rasga.wav` ("Torn paper #2", #3239, https://bigsoundbank.com/torn-paper-2-s3239.html) y `bsb-rasga2.wav` ("Torn paper #3", #3240, https://bigsoundbank.com/torn-paper-3-s3240.html), las despegadas, la uña y el roce del billete; `bsb-pip.wav` ("Beep of a Cash Register #2", #3527), el visor; `bsb-cajoncito.wav` ("Metal drawers #1", #0792, https://bigsoundbank.com/metal-drawers-1-s0792.html), el cajón de la caja; `bsb-teclas.wav` ("Old calculator, calculation #1", #3283), las teclas; `bsb-impresora.wav` ("Calculator Printer #1", #3553), la tira.
-- Kenney (kenney.nl), CC0 1.0: `k-plastico` (el riel), `k-cloth_1`, `k-metal-click`, `k-metal-liviano-2` (el candado), `k-tick-1`, `k-book_place_1` y `paso-*`.
+- Kenney (kenney.nl), CC0 1.0: `k-plastico` (el riel), `k-cloth_1`, `k-metal-click`, `k-tick-1`, `k-book_place_1` y `paso-*`.
 - `papel.wav`: "Paper slide", Kingofgamers_cz, Freesound (créditos en `ferreteria-que-blanco` y anteriores). `calle-tramo.wav` (Oper8, Freesound, CC0), `stinger.wav` (DanJFilms, CC0), `cero`, `click-soft`, `pop`, `whoosh`, `whoosh-short`, `glitch-1`, música `pizzicato` (younoise, Freesound, CC0): créditos en `dist-la-factura/fuentes.md`.
 - **No usados a propósito:** `rasgado.wav` y `moneda.mp3` (origen sin registrar).
