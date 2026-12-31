@@ -1,11 +1,11 @@
-// Capa 3D de taller-salgo-manana (Three.js r170 local). Infraestructura y auto de reels/taller-el-ruido.
+// Capa 3D de taller-salgo-manana (Three.js r170 local). Base: reels/taller-quien-te-hizo-esto.
 // Se edita en partes/src/0*.js y se arma con ./mk.sh (nunca tocar assets/tres.js). renderAt(t) es una función pura del tiempo.
-// 01 utilidades y luces · 02 auto y manos · 03 tarjetas · 04 taller, escape, moñito, soporte, paragolpes, alicate, llavero, cocina ·
+// 01 utilidades y luces · 02 auto (con el baúl hueco) y manos · 03 tarjetas · 04-mundo taller, carga, playa, motor, cocina · 04b manos y cámara ·
 // 05 pantallas (tablet, celular) · 06 poses · 07 burbujas, cámaras y PLANOS · 08 render
 import * as THREE from "./vendor/three/three.module.js";
 import { RoundedBoxGeometry } from "./vendor/three/RoundedBoxGeometry.js";
 import { crearPersonaje, ELENCO, DEFECTO, PIEL, PELO, MARCA, CARA, BRAZOS, pegarACamara, crearTablet, crearReloj, crearMate } from "./personajes.js";
-import { T, DUR, P1, P2, ENV, LEN, CORTE, LIMPIO, VER as VERM } from "./tiempos3d.js";
+import { T, DUR, P1, P2, ENV, LEN, CORTE, SALTOS, LIMPIO, VER as VERM } from "./tiempos3d.js";
 await Promise.all([...["500", "600", "700", "800", "900"].map((w) => document.fonts.load(w + ' 60px "Lexend"')), document.fonts.load('700 60px "Caveat"')]);
 
 // ---------- utilidades ----------

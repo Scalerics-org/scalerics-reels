@@ -104,7 +104,7 @@ const bocaW = (per) => { per.raiz.updateMatrixWorld(true); return per.cabeza.loc
 const coronillaPx = (per) => { per.raiz.updateMatrixWorld(true); return enPantalla(per.cabeza.localToWorld(V3(0, 0.62, 0))); };
 // abajoDe: la burbuja va abajo y la cola sube hasta la boca (cuando arriba hay otra cabeza en el medio)
 // (r1) la punta va al cachete de AFUERA (lado: -1 izquierda, 1 derecha), nunca a la boca, y la cola mide siempre 60 px o más
-function hablarAbajo(g, per, s, cy, dx = 0, lado = per === oscar ? -1 : 1) { const [mx, my] = enPantalla(bocaW(per)); ponerGlobo(g, mx + dx, cy, s, [mx + lado * 125, my + 60], 1); }
+function hablarAbajo(g, per, s, cy, dx = 0, lado = 1) { const [mx, my] = enPantalla(bocaW(per)); ponerGlobo(g, mx + dx, cy, s, [mx + lado * 125, my + 60], 1); }
 function hablar(g, per, s, orden = 1, dx = 0, minY = 250, maxY = 1860, sobre = 110) {
   const [hx, hy] = coronillaPx(per), [mx, my] = enPantalla(bocaW(per));
   const { H } = g.userData;
