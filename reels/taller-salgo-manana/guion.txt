@@ -24,7 +24,7 @@ GRACIELA: Se está bien acá.
 NARRADOR: Un aviso en diciembre más tarde.
 [cartel · 22,3-24,7 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un aviso" / "en diciembre" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución]
-[24,7-31,3 · Q1 · chip "Lunes 14 de diciembre." · la cocina de Walter · vibra el celular; lo lee en voz alta]
+[24,7-31,3 · Q1 · chip "Antes: lunes 28 de diciembre." · la cocina de Walter · vibra el celular; lo lee en voz alta]
 WALTER: ¿Viajamos en enero?
 [Graciela, al lado de la mesada, ya sentada en la reposera, con los lentes de sol y la heladerita en la falda]
 GRACIELA: Yo ya estoy pronta.

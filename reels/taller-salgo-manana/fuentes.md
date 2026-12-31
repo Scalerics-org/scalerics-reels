@@ -8,7 +8,7 @@ Consultado el 31-12-2026. En pantalla **no hay ningún dato externo**: es un cas
 | Luces, cubiertas, líquidos | Sistema Nacional de Emergencias (Uruguay), lista de verificación de vehículos: https://www.gub.uy/sistema-nacional-emergencias/checklist_vehiculos | Consumer: https://www.consumer.es/motor/preparar-el-coche-para-un-viaje-largo.html |
 | Frenos, batería | Consumer (misma página) | Autocosmos, 21-12-2026: https://noticias.autocosmos.com.mx/2026/12/21/vas-a-salir-de-vacaciones-esto-es-lo-que-debes-revisar-en-tu-auto-antes-de-viajar |
 | Rueda de auxilio | Consumer: tiene que tener presión suficiente para sustituir a la dañada | Autocosmos: revisarla y confirmar que se pueda usar |
-| Correa rajada: se cambia | Autocosmos Colombia, cuándo cambiar las correas: https://noticias.autocosmos.com.co/2021/07/07/cuando-cambiar-las-correas-en-el-motor | Dayco, material técnico: https://na.daycoaftermarket.com/wp-content/uploads/2022/04/HDDaycoDiagnosingBeltNoiseWebinar07.13.21_SP.pdf |
+| Las grietas en la correa son señal de desgaste | Autocosmos Colombia, cuándo cambiar las correas: https://noticias.autocosmos.com.co/2021/07/07/cuando-cambiar-las-correas-en-el-motor | Dayco, material técnico: https://na.daycoaftermarket.com/wp-content/uploads/2022/04/HDDaycoDiagnosingBeltNoiseWebinar07.13.21_SP.pdf |
 
 - Las páginas de la lista se leyeron con un extractor automático; las dos de la correa, **solo por el resumen del buscador**, que no deja claro qué frase sale de cada una (coincide en que una correa con grietas se cambia). Antes de citarlas afuera, abrir el original.
 - **Con cuánto tiempo:** Consumer dice "con antelación", con margen para reparar lo que aparezca. No fija días. Los **5 días** son del caso: no decir "se recomienda 5 días antes".
@@ -26,7 +26,7 @@ Consultado el 31-12-2026. En pantalla **no hay ningún dato externo**: es un cas
 - No decir "nadie más viene el día antes" ni "nunca falta un repuesto".
 
 ## Fechas (verificadas con el calendario)
-Lunes 14-12-2026 · lunes 4, martes 5, miércoles 6, viernes 8, sábado 9 y lunes 11 de enero de 2027 (el 1 es viernes). Del lunes 4 al sábado 9 hay 5 días. En la parte 2, la correa llega el martes 5 y el auto queda pronto el miércoles 6.
+Lunes 28-12-2026 (chip "Antes: lunes 28 de diciembre.": el 14 el auto de Walter está desarmado en `taller-el-repuesto`) · lunes 4, martes 5, miércoles 6, viernes 8, sábado 9 y lunes 11 de enero de 2027 (el 1 es viernes). Del lunes 4 al sábado 9 hay 5 días. En la parte 2, la correa llega el martes 5 y el auto queda pronto el miércoles 6.
 
 ## Las cuentas del caso (inventadas)
 - **Hora de taller: $ 1.600**, la de `taller-la-de-diez`, `taller-el-del-fondo` y otros (rango y salvedades en el `fuentes.md` de `taller-la-de-diez`). No aparece en pantalla.

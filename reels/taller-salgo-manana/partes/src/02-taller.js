@@ -19,8 +19,8 @@ function crearAuto(color, patente, { hatch = false, puerta = false, util = false
     g.add(caja(W, 0.5, L - D + 0.02, carro, 0, 0.53, D / 2 + 0.01, 0.16));
     for (const sx of [-1, 1]) {
       g.add(caja(0.1, 0.5, D + 0.3, carro, sx * (W / 2 - 0.05), 0.53, zr + (D + 0.3) / 2, 0.045));
-      g.add(caja(0.012, 0.66, D - 0.03, IN, sx * (W / 2 - 0.106), 0.86, zr + D / 2 + 0.015, 0.004));   // el tapizado de adentro
-      g.add(caja(0.1, 0.52, 0.1, carro, sx * (W / 2 - 0.06), 0.99, zr + 0.06, 0.03));                  // el parante de atrás
+      g.add(caja(0.012, 0.9, D - 0.03, IN, sx * (W / 2 - 0.106), 0.97, zr + D / 2 + 0.015, 0.004));   // el tapizado de adentro
+      g.add(caja(0.1, 0.76, 0.1, carro, sx * (W / 2 - 0.06), 1.11, zr + 0.06, 0.03));                  // el parante de atrás
       g.add(caja(0.1, 0.27, 0.05, M.red, sx * (W / 2 - 0.055), 0.66, zr - 0.012, 0.02));               // el faro vertical
     }
     g.add(caja(W - 0.12, 0.2, D, M.navy3, 0, 0.39, zr + D / 2, 0.02)); g.add(caja(W - 0.2, 0.012, D - 0.04, IN2, 0, 0.496, zr + D / 2, 0.004));
@@ -30,7 +30,7 @@ function crearAuto(color, patente, { hatch = false, puerta = false, util = false
     const pz = new THREE.Group(); pz.position.set(0, 0.504, zr + 0.5); g.add(pz); pz.add(mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.006, 44), M.navy)); { const ar = mesh(new THREE.TorusGeometry(0.345, 0.014, 8, 44), M.cr3, 0, 0.004, 0); ar.rotation.x = Math.PI / 2; pz.add(ar); }
     pisoF = new THREE.Group(); pisoF.position.set(0, 0.512, zr + D - 0.05); g.add(pisoF); pisoF.add(caja(W - 0.24, 0.022, D - 0.1, IN2, 0, 0, -(D - 0.1) / 2, 0.008)); pisoF.add(caja(0.2, 0.012, 0.05, M.g, 0, 0.012, -(D - 0.18), 0.005));
     // el portón: luneta + chapa, bisagra en el borde de atrás del techo
-    porton = new THREE.Group(); porton.position.set(0, 1.275, zr + 0.06); g.add(porton);
+    porton = new THREE.Group(); porton.position.set(0, 1.5, zr + 0.06); g.add(porton);
     porton.add(caja(W - 0.1, 0.36, 0.07, carro, 0, -0.6, 0, 0.03)); porton.add(caja(W - 0.3, 0.26, 0.02, IN, 0, -0.6, 0.042, 0.02));
     for (const sx of [-1, 1]) porton.add(caja(0.09, 0.46, 0.06, carro, sx * (W / 2 - 0.095), -0.22, 0, 0.025)); porton.add(caja(W - 0.1, 0.08, 0.06, carro, 0, -0.03, 0, 0.025));
     porton.add(caja(W - 0.26, 0.38, 0.02, ML.vidrio, 0, -0.24, 0, 0.01)); porton.add(caja(0.2, 0.04, 0.03, M.navy3, 0, -0.74, 0.045, 0.01));
@@ -38,6 +38,7 @@ function crearAuto(color, patente, { hatch = false, puerta = false, util = false
   const capot = new THREE.Group(); capot.position.set(0, 0.77, L / 2 - 1.09); g.add(capot);
   capot.add(caja(W - 0.04, 0.08, 1.05, carro, 0, 0, 0.52, 0.04));
   const cab = new THREE.Group(); g.add(cab);
+  if (baul) { cab.scale.y = 1.5; cab.position.y = -0.4; }   // (r1) el techo sube a 1,49: la pila de carga se ve por encima de las cabezas
   const zA = L / 2 - 1.07;   // el pie del parabrisas
   let para;
   if (hatch) {

@@ -16,7 +16,7 @@ const onda = (x, X, Y, W, H, t, color) => { x.fillStyle = color; const n = Math.
 const marco = (x, X, Y, W, H, R, l = 10, c = "#0b1220") => { x.strokeStyle = c; x.lineWidth = l; x.beginPath(); x.roundRect(X, Y, W, H, R); x.stroke(); };
 // ---- la tablet del atril (960 x 1280) ----
 const pantTabT = lienzo(960, 1280, () => {});
-const tablet = crearTablet(pantTabT, 0.36, 0.49, 0.3); scene.add(tablet);
+const tablet = crearTablet(pantTabT, 0.36, 0.49, 0.3); scene.add(tablet); tablet.children.forEach((o) => (o.visible = o === tablet.userData.pivote)); { const at = caja(0.3, 0.045, 0.1, M.madera, 0, 0.02, 0.035, 0.012); tablet.add(at); }   // (r1) apoyada en un taco de madera: el pie de antes eran dos barras
 const cabTab = (x, a, b) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, 960, 1280); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 200); x.fillStyle = "#5ce611"; x.fillRect(0, 200, 960, 12); txt(x, a, 44, 74, 700, 60, "#efeee5"); txt(x, b, 44, 146, 900, 72, "#5ce611"); };
 // Q2t · la revisión: seis tildes, la correa aprobada y, enorme, el día. n = cuántas tildes · c = la correa · f = la fecha
 function dibujarRevision(n, c, f) {
@@ -28,7 +28,8 @@ function dibujarRevision(n, c, f) {
   pantTabT.needsUpdate = true;
 }
 // Q3 · la semana: los cinco días, "9 con turno" y lo cobrado. d = días que entraron (0..5) · v = la plata que cuenta
-function dibujarSemana(d, u, v) {
+function dibujarSemana(d, u) {
+  let v = 0; [2, 2, 2, 2, 1].forEach((n, i) => { for (let j = 0; j < n; j++) if (cl(cl(d - i) * 2 - j) > 0) v += 2400; });   // (r1) la plata = tildes que se ven x 2.400
   const k = `s|${Math.round(d * 12)}|${Math.round(u * 12)}|${v}`; if (yaDib(pantTabT, k)) return; const { x } = pantTabT.userData; cabTab(x, "Revisiones de viaje", "4 al 8 de enero");
   [["Lun", 2], ["Mar", 2], ["Mié", 2], ["Jue", 2], ["Vie", 1]].forEach(([s, n], i) => { const X = 36 + i * 180, e = cl(d - i); x.fillStyle = "#ffffff"; rr(x, X, 244, 168, 330, 30); txt(x, s, X + 84, 298, 800, 60, "#0b1220", "center"); for (let j = 0; j < n; j++) { const q = cl(e * 2 - j) ; if (q <= 0) continue; const a = 96 * (0.6 + 0.4 * bk(q)); x.fillStyle = "#5ce611"; rr(x, X + 84 - a / 2, 392 + j * 110 - a / 2, a, a, 24); tilde(x, X + 86, 394 + j * 110, 46, "#0b1220", 13); } });
   { const e = eo(u); x.save(); x.globalAlpha = cl(u * 2); x.translate(0, (1 - e) * 120); x.fillStyle = "#16243d"; rr(x, 36, 604, 888, 176, 40); txt(x, "9 con turno", 480, 696, 900, 116, "#efeee5", "center"); x.restore(); }
@@ -42,19 +43,19 @@ function dibujarCel(e) {
   const k = "c|" + Object.values(e).map((v) => Math.round(v * 14)).join("|"); if (yaDib(celT, k)) return; const { x } = celT.userData; x.fillStyle = "#2c4268"; x.fillRect(0, 0, 1080, 1920);
   x.fillStyle = "rgba(5,10,20,0.45)"; rr(x, 64, 326, 980, 1640, 104); x.fillStyle = "#0b1220"; rr(x, 46, 300, 988, 1700, 104); x.strokeStyle = "#5b78a6"; x.lineWidth = 6; x.beginPath(); x.roundRect(49, 303, 982, 1700, 101); x.stroke();
   x.save(); x.beginPath(); x.roundRect(78, 332, 924, 1660, 76); x.clip(); x.fillStyle = "#efeee5"; x.fillRect(78, 332, 924, 1660); x.fillStyle = "#16243d"; x.fillRect(78, 332, 924, 178); x.fillStyle = "#5ce611"; x.fillRect(78, 510, 924, 10);
-  x.fillStyle = "#5ce611"; x.beginPath(); x.arc(178, 424, 50, 0, 7); x.fill(); txt(x, "Ó", 178, 428, 900, 66, "#0b1220", "center"); txt(x, "Mecánica Óscar", 254, 426, 900, 76, "#efeee5");
+  x.fillStyle = "#5ce611"; x.beginPath(); x.arc(178, 424, 50, 0, 7); x.fill(); txt(x, "Ó", 178, 428, 900, 66, "#0b1220", "center"); txt(x, "Mecánica Óscar", 254, 398, 900, 74, "#efeee5"); txt(x, "Aviso automático", 254, 468, 800, 50, "#5ce611");
   x.beginPath(); x.rect(78, 520, 924, 1472); x.clip();
   const T1 = eio(cl(e.t)), sube = -1500 * T1;   // el chat se va para arriba cuando entra el turno
   x.save(); x.translate(0, sube);
   { const y0 = 700 * (1 - eo(cl(e.m))); x.save(); x.translate(0, y0); x.fillStyle = "#ffffff"; rr(x, 108, 560, 864, 370, 48); txt(x, "Hola, Walter.", 150, 666, 700, 88); txtA(x, "¿Viajás en enero?", 150, 812, 900, 104, 780, "#0b1220", "left");
     const b = (X, W, s, on) => { x.fillStyle = on ? "#5ce611" : "#ffffff"; rr(x, X, 966, W, 184, 58); marco(x, X, 966, W, 184, 58, 8); txt(x, s, X + W / 2, 1062, 900, 108, "#0b1220", "center"); }; b(108, 420, "Sí", true); b(552, 420, "No", false); pulsoV(x, 318, 1058, e.p1, 2.1); x.restore(); }
-  if (e.q > 0) { x.save(); x.translate(0, 400 * (1 - eo(cl(e.q)))); x.fillStyle = "#ffffff"; rr(x, 108, 1196, 864, 210, 48); txt(x, "¿Qué día salís?", 150, 1304, 900, 100); x.restore(); }
+  if (e.q > 0) { x.save(); x.translate(0, 400 * (1 - eo(cl(e.q)))); x.fillStyle = "#ffffff"; rr(x, 108, 1196, 864, 210, 48); txtA(x, "¿Qué día salís?", 150, 1304, 900, 100, 740, "#0b1220", "left"); x.restore(); }
   if (e.d > 0) { const s = 0.7 + 0.3 * bk(cl(e.d)); x.save(); x.translate(972, 1442); x.scale(s, s); x.fillStyle = "#5ce611"; rr(x, -640, 0, 640, 216, 56); txtA(x, "Sábado 9", -320, 112, 900, 124, 550, "#0b1220"); x.restore(); }
   x.restore();
   if (e.t > 0) { x.save(); x.translate(0, 1500 * (1 - T1)); x.fillStyle = "#ffffff"; rr(x, 106, 552, 868, 850, 50);
-    txt(x, "Tu turno", 540, 640, 800, 84, "#4a586e", "center"); txtA(x, "Lunes 4,", 540, 794, 900, 190, 800, "#0b1220"); txt(x, "8:30", 540, 982, 900, 204, "#0b1220", "center");
-    x.fillStyle = "#5ce611"; rr(x, 216, 1096, 648, 118, 56); txt(x, "5 días antes", 540, 1158, 900, 82, "#0b1220", "center"); txtA(x, "Revisión de viaje · $ 2.400", 540, 1310, 800, 66, 810, "#0b1220");
-    if (e.r <= 0) { x.fillStyle = "#5ce611"; rr(x, 106, 1436, 868, 196, 64); marco(x, 106, 1436, 868, 196, 64, 7); txt(x, "Reservar", 540, 1538, 900, 118, "#0b1220", "center"); } else { const s = 0.84 + 0.16 * bk(cl(e.r)); x.save(); x.translate(540, 1534); x.scale(s, s); x.fillStyle = "#0b1220"; rr(x, -434, -98, 868, 196, 64); txt(x, "Reservado", -64, 4, 900, 116, "#5ce611", "center"); tilde(x, 326, 2, 94, "#5ce611", 24); x.restore(); }
+    txt(x, "Tu turno", 540, 640, 800, 84, "#4a586e", "center"); txtA(x, "Lunes 4", 540, 794, 900, 190, 800, "#0b1220"); txt(x, "8:30", 540, 982, 900, 204, "#0b1220", "center");
+    x.fillStyle = "#5ce611"; rr(x, 136, 1096, 808, 118, 56); txtA(x, "5 días antes de salir", 540, 1158, 900, 82, 740, "#0b1220"); txtA(x, "Revisión de viaje · $ 2.400", 540, 1310, 800, 66, 810, "#0b1220");
+    if (e.r <= 0) { x.fillStyle = "#5ce611"; rr(x, 106, 1436, 868, 196, 64); marco(x, 106, 1436, 868, 196, 64, 7); txt(x, "Reservar", 540, 1538, 900, 118, "#0b1220", "center"); } else { const s = 0.84 + 0.16 * bk(cl(e.r)); x.save(); x.translate(540, 1534); x.scale(s, s); x.fillStyle = "#0b1220"; rr(x, -434, -98, 868, 196, 64); txt(x, "Reservado", -72, 4, 900, 106, "#5ce611", "center"); tilde(x, 334, 2, 88, "#5ce611", 24); x.restore(); }
     pulsoV(x, 540, 1534, e.p2, 2.1); x.restore(); }
   x.restore(); celT.needsUpdate = true;
 }

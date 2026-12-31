@@ -59,3 +59,18 @@ Voz-resto mínimo 10,9 LU (10,3 con máximos del tramo; mediana 25,4); sin voz, 
 - En P5b el rótulo tapa las piernas y la heladerita, y la burbuja tapa media sombrilla (se ve entera 0,7 s antes).
 - Las suelas de los sentados se ven como dos cajas marrones de frente. En Q4f el borde de la sombrilla roza la frente de Óscar.
 - En el encuadre madre Walter y Óscar quedan casi al ras de los costados. El celular y la tablet arrancan medio vacíos (0,6 s).
+
+# Corrección r1 (31-12; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba (tiempos, mezcla, cambios, dudoso)
+**52,77 s** · parte 1 0-22,36 · cartel 22,36-24,99 · parte 2 24,99-49,79 · cierre 2,98 · **parte 2 + cierre 27,78 s = 52,6 %**. Beats en `T` (assets/tiempos3d.js).
+- **A1, montaje:** nada vuela. Cada cosa desaparece del baúl y cae 22 cm en su lugar del piso (`ponerCarga(f)`: f = segundos desde que salió). El rollo cae después del bolso; la azul antes que la marrón (M6); la rueda asoma del pozo y cae.
+- **A2, sentados:** rodilla a 90°, pantorrilla y zapato en el piso (Walter, Graciela, Óscar); reposera más corta y baja; falda nueva. Los pies de Graciela van en el piso, no sobre la heladerita: de frente volvían a verse solo las suelas.
+- **M5, la carga:** cabina más alta (`cab.scale.y`), pila hasta el techo y por encima de las cabezas, con dos piezas nuevas (rollo y pelota); Walter y Óscar 10 cm más afuera.
+- **M3** llaves enganchadas al puño · **M4** la sombrilla pasa entre las dos reposeras, el bolso sin manijas adentro · **M7** en vez de los autos, dos clientes en el lugar de Walter (Sergio a las 18:10, Héctor a las 19:00, de ELENCO), mudos · **M9** la sombrilla y una reposera faltan desde Q4r · **M10** burbuja de Graciela arriba de la sombrilla.
+- **M8:** la playa se ve limpia 0,72 s con la cámara quieta (~0,9 s contando el final del movimiento). Rótulo en dos renglones, abajo.
+- **Bajas de arte hechas:** celular de P5a claro, giro de cabezas en el FLOP, tajos irregulares en la correa, rueda de Q2 más lenta, pie de la sombrilla, mano de Walter, textos del celular, taco de la tablet, entrada de la tarjeta, sello de la portada. En P4o, Q2o y Q4e Óscar está 30 cm más al centro (el parante blanco parecía un gorro); en P4o no se ven el rollo, la heladerita ni la rueda.
+- **Guion:** chip "Antes: lunes 28 de diciembre.", "Aviso automático", "5 días antes de salir", plata = tildes × 2.400, "no salís." y "el lunes." en rojo apagado, descripción, fuentes.
+- **Sonido:** tics con pasabajos y tope de pico, ninguno en la mirada; olas y gaviota +5,5 dB sobre el techo, 0,2 s casi mudos después del corte; "Ya está." +3 dB y 0,4 s de pausa; rueda, chip de la correa y línea final corridos; ambiente en el celular. Walter sonríe con la boca cerrada.
+- **Medidas:** voz-resto mínimo 11,7 LU (11,3 con máximos del tramo; mediana 25,6); sin voz, máximo -30,8 (el FLOP final). `check` 0 errores. STT: nada nuevo (81 s).
+- **Pasadas:** snapshots cada 0,5 s y a ambos lados de cada corte (salieron el rollo flotando sin el bolso, el parante sobre la cabeza de Óscar, el neumático en P4o); después, sobre el mp4, cada 0,5 s, los cortes y P3 cuadro por cuadro (salió la rueda cruzando el mate: corregida, render nuevo).
+- **Sin hacer:** el FLOP final se sigue oyendo antes de verse · Walter no está en el general de Q4 · "La mirada es gratis." sin toma nueva ("es" se oye poco) · los puntos medidos en BAJA de guion 11 y 12.
+- **Dudoso:** nadie escuchó las voces · "9 en la semana:" y "sin cobrar" miden 41 px · en P3 los clientes mudos quedan pegados al borde izquierdo · en el FLOP Walter y Óscar quedan de tres cuartos de espaldas.

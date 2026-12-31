@@ -60,15 +60,15 @@ const LONA = mat(0x16243d, 0.85), LONA_CR = mat(0xefeee5, 0.85);
 function manija(w, h, m, r = 0.018) { return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(-w / 2, 0, 0), V3(-w / 2 + 0.01, h * 0.8, 0), V3(-w / 4, h, 0), V3(w / 4, h, 0), V3(w / 2 - 0.01, h * 0.8, 0), V3(w / 2, 0, 0)]), 24, r, 8), m); }
 function crearValija(w, h, d, m, m2) { const g = new THREE.Group(); g.add(caja(w, h, d, m, 0, h / 2, 0, 0.045)); for (const s of [-1, 1]) g.add(caja(0.055, h + 0.012, d + 0.014, m2, s * w * 0.29, h / 2, 0, 0.012)); g.add(caja(w + 0.006, 0.014, d + 0.006, m2, 0, h * 0.62, 0, 0.004)); const a = manija(0.2, 0.055, m2); a.position.set(0, h / 2 - 0.01, d / 2 + 0.005); a.rotation.x = Math.PI / 2; g.add(a); for (const s of [-1, 1]) g.add(caja(0.05, 0.045, 0.02, M.cr3, s * w * 0.29, h * 0.62, d / 2 + 0.012, 0.006)); return sombras(g); }
 function crearHeladera() { const g = new THREE.Group(), w = 0.52, h = 0.36, d = 0.34; g.add(caja(w, h - 0.07, d, M.cr, 0, (h - 0.07) / 2, 0, 0.035)); g.add(caja(w + 0.03, 0.09, d + 0.03, M.navy3, 0, h - 0.045, 0, 0.03)); g.add(caja(0.16, 0.07, 0.012, M.edge, 0, h * 0.42, d / 2 + 0.002, 0.006)); for (const s of [-1, 1]) g.add(caja(0.03, 0.07, 0.08, M.navy3, s * (w / 2 + 0.008), h * 0.6, 0, 0.01)); const a = manija(w * 0.72, 0.075, M.edge, 0.015); a.position.y = h - 0.01; g.add(a); g.userData.alto = h; return sombras(g); }
-function crearBolso() { const g = new THREE.Group(), w = 0.54, h = 0.32, d = 0.24, tl = mat(0xe8dcc0, 0.95); g.add(caja(w, h, d, tl, 0, h / 2, 0, 0.07)); for (const y of [0.09, 0.19]) g.add(caja(w + 0.008, 0.045, d + 0.008, M.navy3, 0, y, 0, 0.06)); for (const s of [-1, 1]) { const a = mesh(new THREE.TorusGeometry(0.11, 0.014, 8, 24, Math.PI), M.kraft, 0, h - 0.02, s * (d / 2 - 0.02)); g.add(a); } const to = caja(w - 0.12, 0.1, d - 0.06, M.edge, 0.02, h - 0.005, 0, 0.045); to.rotation.z = 0.08; g.add(to); return sombras(g); }
+function crearBolso() { const g = new THREE.Group(), w = 0.54, h = 0.32, d = 0.24, tl = mat(0xe8dcc0, 0.95); g.add(caja(w, h, d, tl, 0, h / 2, 0, 0.07)); for (const y of [0.09, 0.19]) g.add(caja(w + 0.008, 0.045, d + 0.008, M.navy3, 0, y, 0, 0.06)); for (const s of [-1, 1]) { const a = mesh(new THREE.TorusGeometry(0.11, 0.014, 8, 24, Math.PI), M.kraft, 0, h - 0.02, s * (d / 2 - 0.02)); g.add(a); (g.userData.asas ??= []).push(a); } const to = caja(w - 0.12, 0.1, d - 0.06, M.edge, 0.02, h - 0.005, 0, 0.045); to.rotation.z = 0.08; g.add(to); return sombras(g); }
 // la reposera: plegada = una tabla de lona a rayas con su marco (acostada, 0,56 x 0,07 x 0,92, origen abajo en el centro)
 function crearPlegada() { const g = new THREE.Group(), w = 0.56, L = 0.92; g.add(caja(w - 0.04, 0.035, L - 0.05, LONA, 0, 0.045, 0, 0.01)); for (const z of [-0.3, -0.1, 0.1, 0.3]) g.add(caja(w - 0.036, 0.04, 0.09, LONA_CR, 0, 0.045, z, 0.006)); for (const s of [-1, 1]) { g.add(caja(0.035, 0.05, L, M.madera, s * (w / 2 - 0.018), 0.04, 0, 0.012)); g.add(caja(w, 0.045, 0.04, M.madera, 0, 0.04, s * (L / 2 - 0.02), 0.012)); g.add(caja(0.028, 0.03, L * 0.8, M.madera, s * (w / 2 - 0.06), 0.014, 0.02, 0.01)); } return sombras(g); }
 // abierta: asiento bajo, respaldo reclinado y apoyabrazos. Mira a +z; origen en el piso, debajo de la cadera
 const RESP = -0.42;
 function crearReposera() {
-  const g = new THREE.Group(), w = 0.62, ys = 0.3; g.add(caja(w - 0.05, 0.035, 0.56, LONA, 0, ys, 0.2, 0.01)); for (const z of [0.05, 0.22, 0.39]) g.add(caja(w - 0.046, 0.04, 0.08, LONA_CR, 0, ys, z, 0.006));
+  const g = new THREE.Group(), w = 0.62, ys = 0.24; g.add(caja(w - 0.05, 0.035, 0.3, LONA, 0, ys, 0.02, 0.01)); for (const z of [-0.06, 0.08]) g.add(caja(w - 0.046, 0.04, 0.08, LONA_CR, 0, ys, z, 0.006));
   const r = new THREE.Group(); r.position.set(0, ys, -0.08); r.rotation.x = RESP; g.add(r); r.add(caja(w - 0.05, 0.86, 0.035, LONA, 0, 0.43, 0, 0.01)); for (const y of [0.14, 0.34, 0.54, 0.74]) r.add(caja(w - 0.046, 0.09, 0.04, LONA_CR, 0, y, 0, 0.006)); r.add(caja(w, 0.045, 0.05, M.madera, 0, 0.88, 0, 0.015));
-  for (const s of [-1, 1]) { r.add(caja(0.035, 0.9, 0.045, M.madera, s * (w / 2 - 0.018), 0.44, 0, 0.012)); g.add(caja(0.035, 0.045, 0.62, M.madera, s * (w / 2 - 0.018), ys - 0.005, 0.2, 0.012)); for (const [z, i] of [[0.44, 0.12], [-0.06, -0.12]]) { const p = caja(0.035, 0.32, 0.04, M.madera, s * (w / 2 - 0.018), 0.15, z, 0.01); p.rotation.x = -i; g.add(p); } g.add(caja(0.06, 0.03, 0.5, M.madera, s * (w / 2 + 0.005), 0.52, 0.12, 0.012)); g.add(caja(0.035, 0.24, 0.035, M.madera, s * (w / 2 + 0.005), 0.4, 0.33, 0.01)); }
+  for (const s of [-1, 1]) { r.add(caja(0.035, 0.9, 0.045, M.madera, s * (w / 2 - 0.018), 0.44, 0, 0.012)); g.add(caja(0.035, 0.045, 0.36, M.madera, s * (w / 2 - 0.018), ys - 0.005, 0.0, 0.012)); for (const [z, i] of [[0.14, 0.12], [-0.14, -0.2]]) { const p = caja(0.035, 0.26, 0.04, M.madera, s * (w / 2 - 0.018), 0.12, z, 0.01); p.rotation.x = -i; g.add(p); } g.add(caja(0.06, 0.03, 0.5, M.madera, s * (w / 2 + 0.005), 0.5, 0.06, 0.012)); g.add(caja(0.035, 0.27, 0.035, M.madera, s * (w / 2 + 0.005), 0.36, 0.13, 0.01)); }
   return sombras(g);
 }
 // la sombrilla: la MISMA cerrada (en el baúl) y abierta. ab = 0 cerrada, 1 abierta. Origen en la punta de abajo del palo; la tela arriba
@@ -77,27 +77,34 @@ function crearSombrilla(R = 1.12, alto = 2.12) {
   const g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, alto, 14), M.navy3, 0, alto / 2, 0)); g.add(mesh(new THREE.ConeGeometry(0.022, 0.12, 12).rotateX(Math.PI), M.navy, 0, 0.0, 0)); g.add(mesh(new THREE.SphereGeometry(0.036, 16, 12), M.navy, 0, alto + 0.02, 0));
   const c = new THREE.Group(); c.position.y = alto; g.add(c); const H = 0.4;
   for (let i = 0; i < 8; i++) { c.add(mesh(new THREE.ConeGeometry(R, H, 8, 1, true, (i * Math.PI) / 4, Math.PI / 4), TELA[i % 2], 0, -H / 2, 0)); const v = mesh(new THREE.CylinderGeometry(R, R, 0.09, 6, 1, true, (i * Math.PI) / 4, Math.PI / 4), TELA[i % 2], 0, -H - 0.04, 0); c.add(v); }
-  const cinta = mesh(new THREE.TorusGeometry(0.093, 0.012, 8, 30).rotateX(Math.PI / 2), M.navy, 0, alto - 0.62, 0); g.add(cinta);
+  const cinta = mesh(new THREE.TorusGeometry(0.082, 0.01, 8, 30).rotateX(Math.PI / 2), M.navy, 0, alto - 0.62, 0); g.add(cinta);
+  const ba = new THREE.Group(); g.add(ba); ba.add(mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.07, 36), M.navy3, 0, 0.0, 0)); ba.add(mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.2, 20), M.navy, 0, 0.1, 0)); g.userData.base = ba;   // (r1) el pie
   g.userData.abrir = (ab) => { const k = lerp(0.115, 1, ab), y = lerp(2.35, 1, cl(ab)); c.scale.set(k, y, k); cinta.visible = ab < 0.05; }; g.userData.abrir(0); g.userData.alto = alto; return sombras(g);
 }
+// (r1) dos piezas más para llegar al techo: el rollo (bolsa de dormir) y la pelota. Las posiciones de adentro ya son las del auto a 1,3
+function crearRollo() { const g = new THREE.Group(), r = 0.15, L = 0.6; g.add(mesh(new THREE.CylinderGeometry(r, r, L, 36).rotateZ(Math.PI / 2), M.edge, 0, r, 0)); for (const s of [-1, 1]) { g.add(mesh(new THREE.TorusGeometry(r - 0.015, 0.02, 10, 36).rotateY(Math.PI / 2), M.edge, s * L / 2, r, 0)); g.add(mesh(new THREE.CylinderGeometry(r + 0.008, r + 0.008, 0.045, 36).rotateZ(Math.PI / 2), M.cr2, s * L * 0.26, r, 0)); g.add(mesh(new THREE.TorusGeometry(r * 0.5, 0.012, 8, 28).rotateY(Math.PI / 2), M.navy3, s * (L / 2 + 0.006), r, 0)); } return sombras(g); }
+function crearPelota() { const g = new THREE.Group(), r = 0.19, q = new THREE.Group(); q.position.y = r; q.rotation.set(0.5, 0.3, 0.45); g.add(q); const ms = [M.g, M.cr, M.navy3, M.cr, M.g, M.cr]; for (let i = 0; i < 6; i++) q.add(mesh(new THREE.SphereGeometry(r, 10, 24, (i * Math.PI) / 3, Math.PI / 3), ms[i])); for (const s of [-1, 1]) q.add(mesh(new THREE.SphereGeometry(0.03, 14, 10), M.cr, 0, s * (r - 0.018), 0)); return sombras(g); }
 const CARGA = {
-  valN: { o: crearValija(0.66, 0.3, 0.44, M.navy2, M.cr2), d: [-0.33, 0.56, -0.26, 0, 0, 0], p: [-0.74, 0, 1.12, 0, 0.3, 0] },
-  hel: { o: crearHeladera(), d: [0.36, 0.56, -0.24, 0, 0, 0], p: [0.5, 0, 1.36, 0, -0.3, 0] },
-  valK: { o: crearValija(0.6, 0.29, 0.4, M.kraft, M.navy3), d: [0.34, 0.93, -0.22, 0, -0.03, 0.0], p: [-0.76, 0.354, 1.12, 0, 0.08, 0] },
-  bol: { o: crearBolso(), d: [-0.34, 0.865, -0.18, 0, 0.05, 0.0], p: [0.88, 0, 1.0, 0, -0.25, 0] },
-  rep1: { o: crearPlegada(), d: [-0.22, 1.22, -0.1, 0.16, 0.06, 0.02], p: [-0.32, 0, 1.72, 0, 0.14, 0] },
-  rep2: { o: crearPlegada(), d: [0.2, 1.255, 0.0, 0.2, -0.08, -0.03], p: [0.42, 0, 1.95, 0, -0.12, 0] },
-  somb: { o: crearSombrilla(), d: [0.02, 0.82, -1.0, 1.2, 0.0, 0], p: [0.02, 0.02, 0.24, -0.06, 0, 0.03] },
+  valN: { o: crearValija(0.66, 0.3, 0.44, M.navy2, M.cr2), d: [-0.37, 0.67, -0.24, 0, 0, 0], p: [-0.8, 0, 1.12, 0, 0.3, 0] },
+  hel: { o: crearHeladera(), d: [0.39, 0.67, -0.2, 0, 0, 0], p: [0.5, 0, 1.36, 0, -0.3, 0] },
+  bol: { o: crearBolso(), d: [-0.37, 1.025, -0.12, 0, 0.04, 0], p: [0.94, 0, 1.0, 0, -0.25, 0] },
+  valK: { o: crearValija(0.6, 0.29, 0.4, M.kraft, M.navy3), d: [0.38, 1.1, -0.2, 0, -0.03, 0], p: [-0.82, 0.354, 1.12, 0, 0.08, 0] },
+  rep1: { o: crearPlegada(), d: [-0.4, 1.43, -0.22, 0.1, 0.0, 0.0], p: [-0.36, 0, 1.78, 0, 0.14, 0] },
+  rep2: { o: crearPlegada(), d: [0.4, 1.455, -0.2, 0.1, 0.0, 0.0], p: [0.4, 0, 1.98, 0, -0.12, 0] },
+  rol: { o: crearRollo(), d: [-0.36, 1.5, 0.06, 0, 0.05, 0], p: [0.94, 0.37, 1.0, 0, 0.35, 0] },
+  pel: { o: crearPelota(), d: [0.42, 1.5, 0.14, 0, 0, 0], p: [-0.1, 0, 1.08, 0, 0.6, 0] },
+  somb: { o: crearSombrilla(), d: [0.03, 1.22, -1.22, 1.24, 0.0, 0], p: [0.02, 0.05, 0.3, 0, 0, 0] },
 };
-const ORDEN = ["somb", "rep2", "rep1", "bol", "valK", "hel", "valN"]; for (const k of ORDEN) { scene.add(CARGA[k].o); for (let i = 0; i < 3; i++) CARGA[k].d[i] *= KC; }   // las posiciones de adentro se escribieron con el auto a 1,1
-// f(k) = 0 adentro .. 1 en el piso
+const ORDEN = ["pel", "somb", "rol", "rep2", "rep1", "bol", "valN", "valK", "hel"]; for (const k of ORDEN) scene.add(CARGA[k].o);
+// f(k) = segundos desde que salió (< 0 = adentro). (r1) Nada vuela por delante de las caras: desaparece del baúl y CAE en su lugar del piso
 function ponerCarga(f, fuera = []) {
-  for (const k of ORDEN) { const c = CARGA[k], u = f(k), o = c.o; o.scale.setScalar(k === "somb" ? 1 : KC); o.visible = !fuera.includes(k); const v = lerpV(c.d, c.p, u); o.position.set(v[0], v[1] + 0.75 * Math.sin(Math.PI * cl(u)), v[2] + 0.25 * Math.sin(Math.PI * cl(u))); o.rotation.set(v[3], v[4], v[5]); }
-  CARGA.somb.o.userData.abrir(0);
+  for (const k of ORDEN) { const c = CARGA[k], s = f(k), o = c.o, en_ = !(s >= 0), v = en_ ? c.d : c.p, K = k === "somb" ? 1 : KC; o.visible = !fuera.includes(k) && s !== null; o.position.set(v[0], v[1], v[2]); o.rotation.set(v[3], v[4], v[5]); o.scale.setScalar(K);
+    if (!en_ && s < 0.3) { const u = cl(s / 0.13), b = s > 0.13 ? 0.07 * Math.sin(Math.PI * cl((s - 0.13) / 0.15)) : 0; o.position.y += 0.22 * (1 - u * u); o.scale.set(K * (1 + b), K * (1 - b), K * (1 + b)); } }
+  CARGA.somb.o.userData.abrir(0); CARGA.somb.o.userData.base.visible = f("somb") >= 0; CARGA.bol.o.userData.asas.forEach((a) => (a.visible = f("bol") >= 0));
 }
 const AUX = crearRueda(); AUX.scale.setScalar(1.05); scene.add(AUX);   // la de auxilio: el eje en x
 const REPO = [crearReposera(), crearReposera()]; REPO.forEach((r) => scene.add(r));
-const CH = { w: { x: 1.08, z: 2.5, g: 0.06 }, g: { x: 1.98, z: 2.4, g: -0.12 } }, SOMB_P = { x: 1.55, z: 1.98 }, HEL_P = { x: 1.92, z: 3.22 };
+const CH = { w: { x: 1.08, z: 2.5, g: 0.06 }, g: { x: 1.98, z: 2.4, g: -0.12 } }, SOMB_P = { x: 1.56, z: 1.98 }, HEL_P = { x: 1.53, z: 2.95 };
 // ---- EL MOTOR (x = 90): el vano visto desde arriba, con la correa bien grande entre dos poleas ----
 const MX = 90, MOTOR = new THREE.Group(); MOTOR.position.set(MX, 0, 0); scene.add(MOTOR);
 const PIEZA = new THREE.MeshStandardMaterial({ color: 0x9aa3af, roughness: 0.4, metalness: 0.4 }), PIEZA2 = new THREE.MeshStandardMaterial({ color: 0x5b6675, roughness: 0.5, metalness: 0.35 });
@@ -119,8 +126,9 @@ const POLA = { x: -0.32, y: 0.04, r: 0.2 }, POLB = { x: 0.42, y: 0.1, r: 0.135 }
   // el largo acumulado va a u: el tramo de arriba (de la polea chica a la grande) es donde va la rajadura
   cam.push(cam[0].slice()); const ac = [0]; for (let i = 1; i < cam.length; i++) ac.push(ac[i - 1] + Math.hypot(cam[i][0] - cam[i - 1][0], cam[i][1] - cam[i - 1][1])); const tot = ac.at(-1), uT = [ac.at(-2) / tot, 1];
   const t = lienzo(4096, 256, (x, w, h) => { x.fillStyle = "#2b3038"; x.fillRect(0, 0, w, h); x.fillStyle = "#1c2026"; for (let i = 0; i < 5; i++) x.fillRect(0, 24 + i * 46, w, 14); semilla = 11;
-    const u0 = uT[0] * w, u1 = w, g = (c, amp, lw, alto) => { x.strokeStyle = "#f4efe0"; x.lineWidth = lw; x.lineJoin = "round"; x.beginPath(); for (let k = 0; k <= 9; k++) { const y = (k / 9) * h * alto, X = c + (k % 2 ? 1 : -1) * amp * (0.5 + az() * 0.6); k ? x.lineTo(X, y) : x.moveTo(X, y); } x.stroke(); };
-    x.fillStyle = "#f4efe0"; const c = lerp(u0, u1, 0.52); g(c, 26, 26, 1); g(c - 190, 16, 13, 0.72); g(c + 185, 16, 13, 0.6); g(c + 330, 10, 8, 0.4); g(c - 330, 10, 8, 0.45); });
+    const u0 = uT[0] * w, u1 = w, tajo = (c, desde, hasta, an) => { const N = 9, A = [], B = []; let X = c; for (let k = 0; k <= N; k++) { const q = k / N, y = lerp(desde, hasta, q) * h; X += (az() - 0.5) * 46; const g = an * Math.pow(Math.sin(Math.PI * Math.min(0.999, q * 0.8 + 0.2)), 0.8) * (0.55 + az() * 0.7); A.push([X - g / 2, y]); B.unshift([X + g / 2, y]); } x.beginPath(); [...A, ...B].forEach(([a, b], k) => (k ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); x.fillStyle = "#d9c9a0"; x.fill(); x.strokeStyle = "#0b0d11"; x.lineWidth = 9; x.stroke(); };
+    const c = lerp(u0, u1, 0.52); tajo(c, -0.05, 1.05, 74); tajo(c - 215, -0.05, 0.62, 40); tajo(c + 170, 1.05, 0.3, 44); tajo(c + 340, -0.05, 0.4, 26); tajo(c - 370, 1.05, 0.55, 28);
+    x.lineCap = "round"; for (let i = 0; i < 26; i++) { const X = c - 90 + az() * 260, ar = i % 2, y = ar ? 0 : h, l = 18 + az() * 44; x.strokeStyle = i % 3 ? "#d9c9a0" : "#8d8468"; x.lineWidth = 4 + az() * 4; x.beginPath(); x.moveTo(X, y); x.lineTo(X + (az() - 0.5) * 60, y + (ar ? l : -l)); x.stroke(); } });   // (r1) tajos desparejos y el borde deshilachado
   const pos = [], uv = [], idx = []; cam.forEach(([X, Y], i) => { for (const s of [1, -1]) { pos.push(X, Y, ZP + (s * AN) / 2); uv.push(ac[i] / tot, s > 0 ? 0 : 1); } if (i) { const b = i * 2; idx.push(b - 2, b - 1, b, b, b - 1, b + 1); } });
   const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals(); MOTOR.add(mesh(geo, new THREE.MeshStandardMaterial({ map: t, roughness: 0.75, side: THREE.DoubleSide })));
   sombras(MOTOR);
