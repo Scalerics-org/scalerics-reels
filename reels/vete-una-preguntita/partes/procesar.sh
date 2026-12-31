@@ -27,7 +27,7 @@ v 07-ines-b     i7  1.05  0.74:1.76:0.34      # "Walter. Es una vaca."
 v 08-walter-b   w8  1.0                       # "Es de mi cuñado."
 v 09-graciela-b gr9 0.96                      # "Yo tenía turno."
 v 10-narrador-b narrador 1.10                 # el cartel
-v 11-bruno-f    b11 1.27  0.76:1.43:0.0 1.86:2.43:0.0                      # "Para eso, hay turno." (toma nueva r1)
+v 11-bruno-f    b11 1.27  0.76:1.43:0.13 1.86:2.43:0.0                      # "Para eso, hay turno." (toma nueva r1)
 v 12-graciela-a gr12 1.0                      # "¿Ya?"
 v 13-gerardo-a  g13 1.08                      # "En diez minutos entran tres."
 v 14-ines-d     i14 1.02  1.04:1.32:0.18      # "Esa la quiero ver. Traelo mañana."

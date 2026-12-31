@@ -82,3 +82,15 @@ Voz-resto mínimo 12,6 LU (5,2 con máximos del tramo; mediana 23,9). Voces entr
 - **Medidas r1:** -14,0 LUFS, pico -2,7 dBTP, lineal. Voz-resto: mediana 23,6; el mínimo (-6,9 en 49,5 s) es la ventana de 400 ms que junta la cola del segundo mugido (termina 49,63) con el arranque de "Comentá" (49,93): no se pisan. TOC -21,5 LUFS (-27,7 en 300-2000 Hz); mugido -18,2; "Cobrado" -30,8 (0,2 sobre el techo). STT 89 s de 300 (48 tomas, una vez cada una). `check` 0 errores.
 - **Mp4 de REVISIÓN r1:** 15 fps, 792 cuadros, 52,8 s con el último cuadro, posterior al último cambio. Dos pasadas sobre mp4 de 15 fps (cada 0,5 s y 8 cuadros por corte y cambio): la primera encontró los anteojos de Graciela despegados al mirar a la vaca (P5) y la cola de la burbuja de Gerardo cayendo sobre Bruno (Q1); corregido y render nuevo, la segunda no encontró nada nuevo.
 - **Ojo:** lanzar `paso10.sh` con la herramienta de segundo plano; con `&` dentro de otra shell el render se cancela al cerrarse ella y `paso10.sh` deja el mp4 viejo.
+
+# Retoque r2 (31-12; render FINAL a 30 fps). Manda sobre lo de arriba
+**52,70 s** · parte 1 0-21,74 · cartel hasta 24,85 · parte 2 hasta 49,80 · cierre 2,90 · parte 2 + cierre 27,85 s = 53 %.
+- **M1, canto de la puerta:** los huecos de la pared (puerta y ventana) ahora son 4 cm más grandes que el marco por dentro: ya no hay dos caras en el mismo plano. Mirado en 3D en cuadros consecutivos (10,3-11,9 · 16,8-18,3 · 42,9-44,4 · 44,9-45,4 · 47,0-47,9; de a dos, 47,9-49,7) y en el mp4 en los cortes: sin rayitas.
+- **M2:** "Walter, es una vaca." y "Tiene turno." van en la pared de arriba, con la cola larga (`largo` en `hablar`).
+- **M3:** encuadre de Gerardo más cerrado: las manos quedan fuera de cuadro.
+- **B1:** el celular de Walter crece con la mano en 5 cuadros. **B2:** la burbuja de Gerardo se va antes de que entre Bruno. **B3:** celular de Bruno separado de Graciela. **B4:** Simón sin la punta crema (Walter sigue con parte de la boca tapada hasta 5,8). **B5:** sin botones. **B6:** Graciela mira a la vaca casi solo con los ojos: anteojos en su lugar. **B7:** Bruno entero. **B8:** rodillas sin puntitos.
+- **No hecho:** B9 (tercio de abajo liso en `CAM_V`).
+- **Sonido:** sin el ding de 40,31; "Para eso hay turno." con el recorte 0.76:1.43:0.13 (los 0,1 s salieron del aire antes de "¿Ya?"). guion.txt con los tiempos reales y "10:00 ✓".
+- **Mp4 final:** h264 1080x1920 + aac, 30 fps, 1581 cuadros, -14,0 LUFS, pico -2,6 dBTP, lineal; audio alineado con la mezcla (0 ms). Imagen contra tiempo programado: mensaje 1 +23 ms, mensaje 2 +3, "Reservada" +23, "Cobrado" +13, TOC +17, mugido +27 (menos de un cuadro). Voz-resto: mediana 23,6 LU; el único tramo por debajo de 6 es el de 49,5 s, ya explicado (el mugido termina antes de la voz). `check` 0 errores. Render: 7 min 57 s. Mirado cada 0,5 s y 8 cuadros por corte y cambio.
+- **Nadie escuchó el audio.** A oír: "Es de mi cuñado.", "Traelo", "Comentá", "Para eso hay turno.".
+- **Portada:** rehecha con la misma cámara y textos, por el canto de la puerta.

@@ -72,7 +72,7 @@ function poseGraciela(t) {
   const pa = planoActual, pap = { manoI: [0.2, 0.27, 0.4], codoI: [0.9, -0.8, 0] }, base = { ...GRE, ...BRAZOS.costado, largo: 1.3, manoD: [-0.1, 0.02, 0.34], codoD: [-0.7, -1, -0.1], ...pap }; let p;
   if (pa === "P5") p = poseEn(t, [[0, { ...base, manoI: [0.13, 0.27, 0.42], x: GR5.x, z: GR5.z, giro: GR5.giro, ...aC(0.05, 0.02), ...SECA, boca: { sonrisa: -0.1, abierta: 0, ancho: 0.85 }, ...mira(0, 0) }], [r2(T.ren[1]), { ...aC(-0.24, 0.0), ...mira(-0.9, 0) }, 0.3], [r2(T.ren[2] + 0.35), { ...aC(0.03, 0.02), ...SECA, ...mira(0, 0), boca: { sonrisa: -0.15, abierta: 0, ancho: 0.85 } }, 0.3]]);
   else if (pa === "Q1g") p = poseEn(t, [[0, { ...base, manoI: [0.12, 0.27, 0.42], giro: -1.6, ...aC(0.12, 0.17), ...ATENTO, ...mira(0.3, -1) }], [r2(T.gr12 - 0.1), { ...aC(-0.04, -0.03), ...CARA.sorpresa, boca: { sonrisa: 0.2, abierta: 0, ancho: 0.8 }, ...mira(0, 0.1) }, 0.16]]);
-  else if (pa === "Q5") p = poseEn(t, [[0, { ...base, ...GRQ, manoI: [0.03, 0.16, 0.44], ...aC(-0.12, 0.0), ...SECA, ...mira(-0.8, 0) }], [r2(T.w16 + 0.2), { ...aC(-0.12, 0.02), ...ATENTO, cejas: { alto: 0.7, ang: 0.0 } }, 0.2], [r2(T.toc + 0.12), { giro: -0.9, ...aC(-0.95, 0.0), ...PERDIDO, ...mira(-0.7, 0) }, 0.2]]);
+  else if (pa === "Q5") p = poseEn(t, [[0, { ...base, ...GRQ, manoI: [0.03, 0.16, 0.44], ...aC(-0.12, 0.0), ...SECA, ...mira(-0.8, 0) }], [r2(T.w16 + 0.2), { ...aC(-0.12, 0.02), ...ATENTO, cejas: { alto: 0.7, ang: 0.0 } }, 0.2], [r2(T.toc + 0.12), { giro: -0.62, ...aC(-0.14, -0.06), ...PERDIDO, ...mira(-1, 0) }, 0.2]]);
   else p = poseEn(t, [[0, { ...base, ...SECA, ...aC(pa === "P2" ? 0.25 : 0.05, 0.03), ...mira(pa === "P2" ? 0.4 : 0.1, 0) }]]);
   if (pa === "Q1" && t > T.pasa) p = poseEn(t, [[0, p], [r2(T.pasa + 0.1), { ...aC(0.2, 0), ...ATENTO, cejas: { alto: 0.8, ang: 0.1 } }, 0.2]]);
   p.ojos.abiertos *= parpa(t, 1.2, T.p2 + 2.2, T.p5 + 0.3, P2 + 1.4); p.t = t; p.respira = 1; hablarVoz("graciela", p, t, 0.55); return p;
@@ -92,7 +92,7 @@ function poseInes(t) {
 }
 function poseBruno(t) {
   const pa = planoActual; let p;
-  if (pa === "Q1") p = poseEn(t, [[0, { ...BM, ...BRAZOS.costado, ...ATENTO, ...aC(0.0, 0.0) }], [r2(T.b11 - 0.24), { largo: 1.25, largoI: 1.25, manoI: [0.4, 0.62, 0.36], codoI: [1, -0.7, 0], ...BUENA, ...aC(0.0, 0.0) }, 0.3]]);
+  if (pa === "Q1") p = poseEn(t, [[0, { ...BM, ...BRAZOS.costado, ...ATENTO, ...aC(0.0, 0.0) }], [r2(T.b11 - 0.24), { largo: 1.25, largoI: 1.25, manoI: [0.35, 0.6, 0.4], codoI: [1, -0.7, 0], ...BUENA, ...aC(0.0, 0.0) }, 0.3]]);
   else p = poseEn(t, [[0, { ...BQ, ...BRAZOS.costado, ...PERDIDO, ...aC(-0.7, -0.38), ...mira(-0.5, 0.9) }], [r2(T.q5b + 0.2), { ...aC(-0.85, 0.02), ...PERDIDO, ...mira(-0.8, 0) }, 0.2], [r2(T.b18 - 0.06), { ...aC(0.1, 0.02), ...SECA, cejas: { alto: 0.4, ang: 0.15 } }, 0.2]]);
   if (pa === "Q1") { const u = eio(sg(t, T.b11 - 0.36, T.b11 + 0.08)); p.z = lerp(BM.z - 1.7, BM.z, u); p.paso = u > 0 && u < 1 ? 0.6 : 0; }   // (r1) entra desde la izquierda, justo antes de hablar
   p.t = t; p.respira = 1; hablarVoz("bruno", p, t, 0.6); return p;

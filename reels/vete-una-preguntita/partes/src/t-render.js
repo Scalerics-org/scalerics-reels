@@ -54,7 +54,7 @@ function renderAt(tIn) {
   for (const k in MAB) MAB[k].visible = false; for (const p of TODOS) for (const z of p.brazos) z.mano.visible = true; for (const m of MANCHAS) m.visible = false;
   PAP.visible = CELB.visible = CELW.visible = MATE.visible = false; CAMPA.rotation.z = 0; MARCO.position.y = MARCO.rotation.z = 0;
   if (gerardo.raiz.visible) { const p = poseGerardo(t); gerardo.poner(p); if (par) perroEnAlto(gerardo, "gerardo", p, { ...perroCoco(t), giro: -0.1 }, [0.15, 0.25, 0.44], 0.0); else { const ta = pa === "Q1" ? T.b11 - 0.3 : T.asoma, u = (pa === "Q1" ? 1 : 1.35) * eio(sg(t, ta, ta + 0.42)); perroEnAlto(gerardo, "gerardo", p, perroCoco(t), [ALTO.o[0], ALTO.o[1] - 0.12 * u, ALTO.o[2] - 0.05 * u]); } if (!par) sombraEn(0, p.x, p.z, 0.7, 0.6); }
-  if (walter.raiz.visible) { const p = poseWalter(t); walter.poner(p); if (pa === "Q5") { { if (t > T.w16 - 0.08) sostener(CELW, walter, "walter", "I", 0.16, camPos, 0.1); } } sombraEn(0, p.x, p.z, 0.7, 0.6); }
+  if (walter.raiz.visible) { const p = poseWalter(t); walter.poner(p); if (pa === "Q5") { { const u = sg(t, T.w16 - 0.22, T.w16 + 0.02); if (u > 0) { const k = lerp(0.3, 1, eo(u)); CELW.scale.setScalar(3.4 * k); sostener(CELW, walter, "walter", "I", 0.16 * k, camPos, 0.1); } } } sombraEn(0, p.x, p.z, 0.7, 0.6); }
   if (simon.raiz.visible) { ponerPerro(simon, poseSimon(t)); sombraEn(1, SM.x, SM.z - 0.1, 0.75, 0.6); }
   if (graciela.raiz.visible) {
     const p = poseGraciela(t); graciela.poner(p); moraAUpa(p, poseMora(t)); sombraEn(2, p.x, p.z, 0.65, 0.6);
@@ -89,7 +89,7 @@ const CHY = 1570;   // el chip con la hora: siempre abajo, donde no pisa burbuja
 function tarjetas(t) {
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   const pa = planoActual, X = 540;
-  const habla = (g, per, t0, dx = 0, dy = 0) => { if (t >= t0) hablar(g, per, ent(t0), 1, dx, dy); };
+  const habla = (g, per, t0, dx = 0, dy = 0, largo = false) => { if (t >= t0) hablar(g, per, ent(t0), 1, dx, dy, largo); };
   const chipEn = (g, t0 = -1, y = CHY) => { if (t >= t0) ponerGlobo(g, X, y, t0 < 0 ? 1 : ent(t0), null); };
   if (pa === "P1") { const m = Math.round(sg(t, T.hora, T.hora + 0.36) * 10); horaEn(GL.h1, `Martes, 10:${String(m).padStart(2, "0")}.`); chipEn(GL.h1, 1.44); if (t < T.i2 - 0.04) habla(GL.g1, gerardo, -1, 150, -95); else if (t < T.g3 - 0.04) habla(GL.i2, ines, T.i2, -20); else habla(GL.g3, gerardo, T.g3, 60, -85); }
   if (pa === "P2") { chipEn(GL.h2); if (t < T.sube) habla(GL.w4p, walter, T.w4, 200); else if (t < T.w6 - 0.05) habla(GL.i5, ines, T.i5, -60); else habla(GL.w6, walter, T.w6, 60); }
@@ -97,7 +97,7 @@ function tarjetas(t) {
   if (pa === "P4i") habla(GL.i7, ines, T.i7);
   if (pa === "P4w") habla(GL.w8, walter, T.w8, 120);
   if (pa === "P5") { if (t < T.ren[0]) chipEn(GL.h5, -1, 1600); habla(GL.gr9, graciela, T.gr9); const n = T.ren.filter((a) => t >= a).length; if (n) { const G = [GL.plata1, GL.plata2, GL.plata][n - 1]; renglonesEn(G, REN_P.slice(0, n), n); const h = G.userData.H; ponerGlobo(G, X, 1185 + h / 2, n === 1 ? ent(T.ren[0]) : 1 + 0.04 * Math.sin(sg(t, T.ren[n - 1], T.ren[n - 1] + 0.2) * Math.PI), null, 2); } }
-  if (pa === "Q1") { chipEn(GL.hq1); if (t < T.b11 - 0.03) habla(GL.g1, gerardo, T.g1b, 150, -95); else habla(GL.b11, bruno, T.b11, 0); }
+  if (pa === "Q1") { chipEn(GL.hq1); if (t < T.b11 - 0.14) habla(GL.g1, gerardo, T.g1b, 150, -95); else habla(GL.b11, bruno, T.b11, 0); }
   if (pa === "Q1g") { ponerGlobo(GL.hya, 200, 345, 1, null); habla(GL.gr12, graciela, T.gr12, 255); }
   if (pa === "Q3" || pa === "Q3b") {
     ponerGlobo(GL.hq3, 385, 905, 1, null, 1);
@@ -105,7 +105,7 @@ function tarjetas(t) {
     if (pa === "Q3") { if (t < T.g13 - 0.04) { PROY = A; habla(GL.i2, ines, T.i2b); } else { PROY = B; habla(GL.g13, gerardo, T.g13); } } else { PROY = A; habla(GL.i14, ines, T.i14); PROY = null; if (t >= T.pre) ponerGlobo(GL.pre, 690, 1125, ent(T.pre), null, 3); }
     PROY = null;
   }
-  if (pa === "Q5") { chipEn(GL.hq5); if (t < T.w16 - 0.1) habla(GL.gr15, graciela, T.gr15); else if (t < T.i17) habla(GL.w16, walter, T.w16, 80); else if (t < T.toc) ponerGlobo(GL.i17, 250, 430, ent(T.i17), [-60, 760], 2); else if (t < T.toc + 0.6) ponerGlobo(GL.toc, X, 375, ent(T.toc) * (1 + 0.03 * Math.exp(-(t - T.toc) * 6) * Math.sin((t - T.toc) * 60)), null, 2); }
+  if (pa === "Q5") { chipEn(GL.hq5); if (t < T.w16 - 0.1) habla(GL.gr15, graciela, T.gr15, 0, -240, true); else if (t < T.i17) habla(GL.w16, walter, T.w16, 80, -240, true); else if (t < T.toc) ponerGlobo(GL.i17, 250, 430, ent(T.i17), [-60, 760], 2); else if (t < T.toc + 0.6) ponerGlobo(GL.toc, X, 375, ent(T.toc) * (1 + 0.03 * Math.exp(-(t - T.toc) * 6) * Math.sin((t - T.toc) * 60)), null, 2); }
   if (pa === "Q5b") { if (t < T.mu2) habla(GL.b18, bruno, T.b18); else { const [x, y] = enPantalla(vaca.nariz(_b)); ponerGlobo(GL.mu2, x, y + 440, ent(T.mu2), [x, y + 190], 2); } }
 }
 window.__tresRender = renderAt;

@@ -30,7 +30,7 @@ const P1 = r2(T.ren[0] + 2.28);   // termina la parte 1 (arranca el cartel)
 const P2 = r2(P1 + LEN.nar + 0.4);
 // ---- parte 2 ----
 // Q1 el cuadro 0 otra vez, con Bruno y el celular · Q1g Graciela "¿Ya?"
-T.g1b = r2(P2 + 0.12); T.b11 = r2(T.g1b + LEN.g1 + 0.06); T.pasa = r2(T.b11 + LEN.b11 - 0.5); T.q1g = r2(T.b11 + LEN.b11 + 0.18); T.gr12 = r2(T.q1g + 0.46);
+T.g1b = r2(P2 + 0.12); T.b11 = r2(T.g1b + LEN.g1 + 0.06); T.pasa = r2(T.b11 + LEN.b11 - 0.5); T.q1g = r2(T.b11 + LEN.b11 + 0.18); T.gr12 = r2(T.q1g + 0.36);
 // Q2 el celular de Gerardo: reserva y pago
 T.q2 = r2(T.gr12 + LEN.gr12 + 0.18); T.hoy = r2(T.q2 + 0.95); T.toca = r2(T.q2 + 2.42); T.ok = r2(T.toca + 0.14);
 // Q3 la videollamada, partida · Q3t la tablet con las tres · Q3b "Esa la quiero ver."
@@ -246,7 +246,7 @@ piz(T.c, DUR, 1.0, { fin: 0.35 });
 ambiente(P2, DUR);
 tela(P2 + 0.2, -40); paso(T.b11 - 0.3, 0, -40); paso(T.b11 - 0.08, 1, -40); voz("g1", T.g1b); voz("b11", T.b11); tela(T.pasa, -38); whoosh(T.q1g); s("sfx/papel.wav", T.q1g + 0.06, 0, { techo: -36, dur: 0.35, fin: 0.12 }); voz("gr12", T.gr12);
 whoosh(T.q2); pop(T.q2 + 0.05, -41); toque(T.toca, -34); pop(T.hoy, -40); ding(T.ok + 0.02, -36); pop(T.ok, -40);
-s("sfx/notification.mp3", T.q3 + 0.02, 0, { techo: -35, dur: 0.45, fin: 0.15 }); voz("i2", T.i2b); voz("g13", T.g13); whoosh(T.q3t); [0.16, 0.42].forEach((d) => ding(T.q3t + d, -37)); s("sfx/k-tick-4.wav", T.q3t + 0.82, 0, { techo: -36, hp: 500 }); whoosh(T.q3b); voz("i14", T.i14); pop(T.pre, -40); ding(T.i14 + LEN.i14 + 0.04, -36);
+s("sfx/notification.mp3", T.q3 + 0.02, 0, { techo: -35, dur: 0.45, fin: 0.15 }); voz("i2", T.i2b); voz("g13", T.g13); whoosh(T.q3t); [0.16, 0.42].forEach((d) => ding(T.q3t + d, -37)); s("sfx/k-tick-4.wav", T.q3t + 0.82, 0, { techo: -36, hp: 500 }); whoosh(T.q3b); voz("i14", T.i14); pop(T.pre, -40);
 whoosh(T.q4); ding(T.cob, -35); pop(T.cob, -39); tic(T.ult, -36, 1);
 whoosh(T.q5); voz("gr15", T.gr15); tela(T.w16 - 0.2, -38); voz("w16", T.w16); s("voice/i17.wav", T.i17, -3, { voz: true, fin: 0.04, lp: 2600 }); VOZ.push([r2(T.i17 - 0.45), r2(T.i17 + LEN.i17 + 0.45)]);
 paso(T.av + 0.05, 0, -34, 0.7); paso(T.av + 0.36, 1, -34, 0.7); paso(T.av + 0.62, 2, -34, 0.7); s("sfx/k-book_place_1.wav", T.toc, 14, { techo: -21, libre: true, pico: -3, hp: 180, dur: 0.27, fin: 0.06 }); s("sfx/madera-golpe.wav", T.toc, 12, { techo: -28, libre: true, pico: -6, vel: 0.8, dur: 0.4, fin: 0.12 }); s("sfx/campanita.wav", T.toc + 0.03, 0, { techo: -33, dur: 1.1, fin: 0.5 });

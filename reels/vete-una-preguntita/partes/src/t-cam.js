@@ -21,9 +21,9 @@ const KV = [1.38, 1.72, 2.95, 1.4, 1.38, -1.2, 49.5];                 // CAM_V: 
 const KI = [1.2, 1.58, -1.75, 0.54, 1.5, 0.6, 40];               // Inés, contraplano
 const KG = [1.3, 1.62, 1.55, 1.9, 1.27, -0.45, 53];                // Graciela, primer plano (P5)
 const KGQ = [0.85, 1.55, 0.03, 2.6, 1.34, 0.03, 45];              // Graciela, medio (Q1g)
-const KB = [1.7, 1.95, 1.6, 1.84, 1.3, -1.7, 48];                   // Bruno, el marco y la vaca
+const KB = [1.82, 1.95, 1.75, 1.95, 1.3, -1.7, 48];                   // Bruno, el marco y la vaca
 const KC = [1.56, 1.56, 3.8, 1.31, 1.14, 0, 44];                   // cierre
-const KS1 = [CX, 1.5, 2.35, CX, 1.48, 0, 37], KS2 = [KL, 1.35, 2.35, KL, 1.1, 0, 36];   // las dos mitades de la videollamada (1080 x 960)
+const KS1 = [CX, 1.5, 2.35, CX, 1.48, 0, 37], KS2 = [KL, 1.45, 2.35, KL, 1.27, 0, 30];   // las dos mitades de la videollamada (1080 x 960)
 const quieto = (k, a, b, dz = -0.05) => { const v = V3(k[3] - k[0], k[4] - k[1], k[5] - k[2]).normalize().multiplyScalar(-dz); return [[a, ...k], [b, ...off(k, [v.x, v.y, v.z, 0, 0, 0, 0])]]; };
 const PLANOS = [
   ["P1", 0, quieto(KM, 0, T.p2, -0.1)],

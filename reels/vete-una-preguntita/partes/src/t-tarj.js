@@ -127,14 +127,14 @@ const objPx = (o, local = V3(0, 0, 0)) => { o.updateMatrixWorld(true); return en
 // borde), se anota en AVISOS (prev.mjs lo imprime): ahí hay que abrir la cámara de ese plano.
 const AVISOS = [];
 const coronillaPx = (per) => { per.raiz.updateMatrixWorld(true); return enPantalla(per.cabeza.localToWorld(V3(0, 0.6, 0))); };
-function hablar(g, per, s, orden = 1, dx = 0, dy = 0) {
+function hablar(g, per, s, orden = 1, dx = 0, dy = 0, largo = false) {   // largo: la cola se estira hasta el pelo (burbujas subidas a la pared)
   const [hx, hy] = coronillaPx(per), [mx, my] = bocaPx(per);
   const { W: Wg, H } = g.userData;
   const cy = hy - 100 - H / 2 + dy;
   if (cy - H / 2 < 205) AVISOS.push(`burbuja de ${per.cfg.nombre} no entra: arriba en ${Math.round(cy - H / 2)} px`);
   if (mx < 70 || mx > 1010 || hy < 0 || my > 1850) AVISOS.push(`${per.cfg.nombre} cortado/afuera mientras habla: boca ${Math.round(mx)},${Math.round(my)}`);
 
-  const cf = Math.max(cy, H / 2 + (PROY ? PROY[1] + (PROY[1] ? 95 : 290) : 290)); ponerGlobo(g, hx + dx, cf, s, [hx, Math.max(hy + 6, cf + H / 2 + 52)], orden);   // si no entra arriba, la cola igual baja hasta la frente
+  const cf = Math.max(cy, H / 2 + (PROY ? PROY[1] + (PROY[1] ? 95 : 290) : 290)); ponerGlobo(g, hx + dx, cf, s, [hx, Math.max(hy + 6, cf + H / 2 + 52)], orden); if (largo) { const c = g.userData.cola, kx = hx - (540 + (g.position.x / g.scale.x) * PXK * s + c.position.x * PXK), ky = hy + 6 - (cf + H / 2); c.rotation.z = Math.atan2(kx, ky); c.scale.y = Math.max(1, Math.hypot(kx, ky) / 96); }   // si no entra arriba, la cola igual baja hasta la frente
 }
 
 M.gaz = mat(0x365f28, 0.85); M.acero = mat(0xb9bec4, 0.45, { metalness: 0.35 }); M.goma = mat(0xe4e0d0, 0.95); M.kraft = mat(0xc9a774, 0.85);

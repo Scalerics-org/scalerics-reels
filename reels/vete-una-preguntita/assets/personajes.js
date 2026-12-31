@@ -238,7 +238,7 @@ export function crearPersonaje(cfg) {
     const pm = c.pantalon ? M.pantalon : M.piel;
     piv.add(mesh(G.cil, pm, 0, 0, 0, 0.068, LM + 0.01, 0.068));
     const rod = new THREE.Group(); rod.position.y = -LM; piv.add(rod);
-    rod.add(mesh(G.esferaLow, pm, 0, 0, 0, 0.068));
+    rod.add(mesh(G.esferaLow, pm, 0, 0, 0, 0.0655));   // (r2 vete-una-preguntita) adentro del muslo y la canilla: a igual radio, puntitos en la rodilla
     rod.add(mesh(G.cil, pm, 0, 0, 0, 0.066, LM, 0.066));
     const pie = new THREE.Group(); pie.position.y = LM - CADERA; rod.add(pie);   // los pies cuelgan de la rodilla (de pie: en el piso)
     if (c.pantuflas) {
