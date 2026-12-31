@@ -30,7 +30,7 @@ function renderAt(tIn) {
   AVISOS.length = 0;
   const t = en(tIn, P1, P2) ? (tIn < (P1 + P2) / 2 ? P1 - 0.001 : P2) : tIn;
   const pl = planoEn(t), pa = pl[0]; planoActual = pa;
-  const pantalla = pl[2] === "pantalla", split = pa === "P1" && !VERM, esq = ["P2", "P2e"].includes(pa) ? "casa" : ["P2s", "Q5", "Q5e"].includes(pa) ? "local" : null, casa = ["P1", "Q1", "Q1r"].includes(pa), casaL = pa[0] === "Q" && (pa === "Q5s" || pa === "Q5f"), sala = !pantalla && !esq && !casaL && !["Q1", "Q1r"].includes(pa);
+  const pantalla = pl[2] === "pantalla", split = pa === "P1" && !(VERM && VERM.startsWith("cam:")), esq = ["P2", "P2e"].includes(pa) ? "casa" : ["P2s", "Q5", "Q5e"].includes(pa) ? "local" : null, casa = ["P1", "Q1", "Q1r"].includes(pa), casaL = pa[0] === "Q" && (pa === "Q5s" || pa === "Q5f"), sala = !pantalla && !esq && !casaL && !["Q1", "Q1r"].includes(pa);
   for (const o of [SET, HOJA, VIDRIO, CAMPANA]) o.visible = sala; MESITA.visible = pa === "P5"; ALFOMBRA.visible = pa === "C"; MOSTR.visible = pa === "C"; RELOJ.visible = sala && HORA[pa] !== undefined;
   ESQ.casa.visible = esq === "casa"; ESQ.local.visible = esq === "local"; CASA_C.visible = casa; CASA_L.visible = casaL;
   ESQ.pers.visible = pa !== "P2s"; ESQ.osc.visible = pa !== "P2s"; ESQ.sala.visible = pa === "P2s"; HOJAL.rotation.y = pa === "P2s" ? 1.75 : 0;
@@ -81,7 +81,10 @@ function renderAt(tIn) {
   for (const k in GL) GL[k].visible = false; for (const k in ROT_) ROT_[k].visible = false;
   if (!LIMPIO && !en(tIn, P1, P2)) globos(t, pa);
   const ojosA = (c) => { for (const p of TODOS) if (p.ojoLejano && p.raiz.visible) p.ojoLejano(c.position); };
-  if (split) {
+  if (split && VERM === "portada") {   // el fondo de la portada: las dos mitades en los 1240 px de arriba
+    RAYA.visible = false; renderer.setScissorTest(true); const ban = (c, lx, y0, h, v) => { fijarCam(c, v); c.aspect = 1080 / h; c.updateProjectionMatrix(); ojosA(c); luces(lx); renderer.setViewport(0, 1920 - y0 - h, 1080, h); renderer.setScissor(0, 1920 - y0 - h, 1080, h); renderer.render(scene, c); };
+    ban(camA, XG, 0, 640, [XG - 0.5, 1.6, 2.7, XG - 0.5, 1.74, 0, 31]); ban(camB, XC, 652, 1268, [XC + 0.05, 1.35, 3.75, XC + 0.02, 0.79, 0, 38]); renderer.setScissorTest(false); renderer.setViewport(0, 0, 1080, 1920);
+  } else if (split) {
     camera.layers.disableAll(); const bg = scene.background;
     renderer.setScissorTest(true);
     ojosA(camA); luces(XG); renderer.setViewport(0, 960, 1080, 960); renderer.setScissor(0, 960, 1080, 960); renderer.render(scene, camA);
@@ -94,25 +97,25 @@ function palmaDe(P, per, i, e, dir, frente) { const b = per.brazos[i]; b.mano.vi
 function globos(t, pa) {
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   const rot = (k, ti, cy, cx = 540) => { if (t >= ti) ponerGlobo(ROT_[k], cx, cy, ent(ti), null, 3); };
-  const habla = (k, per, t0, { sobre = 90, minY = 320, dx = 0, hasta = 99, orden = 1, sin = false } = {}) => { if (t >= t0 - (sin ? 0 : 0.04) && t < hasta) hablar(GL[k], per, sin ? 0.94 + 0.06 * bk(sg(t, t0, t0 + 0.16)) : ent(t0 - 0.04), orden, dx, minY, 1860, sobre); };
+  const habla = (k, per, t0, { sobre = 90, minY = 338, dx = 0, hasta = 99, orden = 1, sin = false } = {}) => { if (t >= t0 - (sin ? 0 : 0.04) && t < hasta) hablar(GL[k], per, sin ? 0.94 + 0.06 * bk(sg(t, t0, t0 + 0.16)) : ent(t0 - 0.04), orden, dx, minY, 1860, sobre); };
   const off = (k, t0, cx, cy, obj = null, hasta = 99) => { if (t >= t0 - 0.04 && t < hasta) ponerGlobo(GL[k], cx, cy, ent(t0 - 0.04), obj, 2); };
   if (pa === "P1") {
-    PROY = { cam: camB, y0: 960, h: 960 }; if (t < T.baja + 0.1) ponerGlobo(GL.c1, 235, 1330, t < 0.25 ? 1 : 0.94 + 0.06 * 1, enPantalla(bocaW(caroT)), 1);
-    PROY = { cam: camA, y0: 0, h: 960 }; if (t >= T.l2 - 0.04 && t < T.baja + 0.5) ponerGlobo(GL.l2, 640, 390, ent(T.l2 - 0.04), enPantalla(bocaW(lorena)), 2);
+    PROY = { cam: camB, y0: 960, h: 960 }; if (t < T.baja + 0.1) ponerGlobo(GL.c1, 235, 1330, t < 0.25 ? 1 : 0.94 + 0.06 * 1, enPantalla(bocaW(caroT)).map((v, i) => v - [95, 10][i]), 1);
+    PROY = { cam: camA, y0: 0, h: 960 }; if (t >= T.l2 - 0.04 && t < T.baja + 0.5) ponerGlobo(GL.l2, 640, 408, ent(T.l2 - 0.04), coronillaPx(lorena).map((v, i) => v + [60, 10][i]), 2);
     PROY = { cam: camera, y0: 0, h: 1920 };
   }
   if (pa === "P2") habla("c3", caro, T.c3); if (pa === "Q5") habla("c3", caro, T.c3b);
   if (pa === "P2s") off("l4", T.l4, 540, 1340, enPantalla(bocaW(lorena)).map((v, i) => v + 45 * i));
-  if (pa === "P2e") habla("c5", caro, T.c5, { dx: 0, sobre: 36 }); if (pa === "Q5e") { habla("c19", caro, T.c19, { dx: 0, sobre: 14 }); rot("q5", T.rotq5, 1540); }
-  if (pa === "P3" || pa === "Q3") { const q = pa === "Q3", v = q ? T.c6b : T.c6, c = v + CORTE.c6; habla("c6a", caro, v, { hasta: c - 0.04, dx: -60 }); habla("c6", caro, c, { dx: -60, hasta: q ? T.l15 - 0.04 : 99 }); if (q) { const d = T.l15 + CORTE.l15; const bo = enPantalla(bocaW(lorena)); bo[1] += 45; off("l15a", T.l15, 640, 1330, bo, d - 0.04); off("l15", d, 680, 1330, bo); } }
+  if (pa === "P2e") habla("c5", caro, T.c5, { dx: 0, sobre: 36 }); if (pa === "Q5e") { habla("c19", caro, T.c19, { dx: 0, sobre: 14 }); rot("q5", T.rotq5, 1610, 640); }
+  if (pa === "P3" || pa === "Q3") { const q = pa === "Q3", v = q ? T.c6b : T.c6, c = v + CORTE.c6; habla("c6", caro, v, { dx: -60, hasta: q ? T.l15 - 0.04 : 99 }); if (q) { const d = T.l15 + CORTE.l15; const bo = enPantalla(bocaW(lorena)); bo[1] += 45; off("l15a", T.l15, 640, 1330, bo, d - 0.04); off("l15", d, 680, 1330, bo); } }
   if (pa === "P4") habla("c7a", caro, T.c7); if (pa === "Q4") habla("c16", caro, T.c16);
-  if (pa === "P4b") { const [x, y] = coronillaPx(caro); off("c7", T.c7 + CORTE.c7, 400, 430, [x + 30, y + 40]); }
+  if (pa === "P4b") { const [x, y] = coronillaPx(caro); off("c7", T.c7 + CORTE.c7, 380, 446, [x + 30, y + 40]); }
   if (pa === "P5") { habla("n8", noel, T.n8, { hasta: T.m9 - 0.06 }); habla("m9", mario, T.m9, { hasta: T.k10 - 0.06 }); habla("k10", carmen, T.k10); if (t < T.rot + 0.42) rot("plata1", T.rot, 1490); else ponerGlobo(ROT_.plata, 540, 1450, 0.9 + 0.1 * bk(sg(t, T.rot + 0.42, T.rot + 0.58)), null, 3); }
   if (pa === "Q1r") { habla("c12", caroT, T.c12, { minY: 260 }); rot("q1", T.rotq1, 1500); }
   if (pa === "Q2i") rot("q2", T.rotq2, 1550);
   if (pa === "Q2r") habla("l14", lorena, T.l14);
   if (pa === "Q4b") habla("l17", lorena, T.l17); if (pa === "Q4c") habla("n18", noel, T.n18);
-  if (pa === "Q5s") habla("l4", loreT, T.l4b, { minY: 330 }); if (pa === "Q5f") habla("l20", loreT, T.l20, { minY: 330 });
+  if (pa === "Q5s") habla("l4", loreT, T.l4b, { minY: 338 }); if (pa === "Q5f") habla("l20", loreT, T.l20, { minY: 338 });
 }
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));

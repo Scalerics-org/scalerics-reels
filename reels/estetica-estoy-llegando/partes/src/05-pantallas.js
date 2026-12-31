@@ -47,9 +47,9 @@ function dibujarEntra(u, on, p, ok) {
   const k = `e|${u.toFixed(2)}|${on}|${p}|${ok.toFixed(2)}`; if (yaDib(pantT, k)) return; const { x } = pantT.userData; pantT.needsUpdate = true; marco(x, FCEL, "Lorena Estética", "Martes 12", "#dfe3d4");
   txt(x, "A esa hora entra:", 140, 580, 900, 86);
   const fila = (y, H, v, sel, f) => { if (v <= 0) return; x.save(); x.globalAlpha = Math.min(1, v * 1.4); x.translate(0, 50 * (1 - v)); x.fillStyle = "#ffffff"; rr(x, 126, y, 828, H, 38); x.strokeStyle = sel ? "#5ce611" : "#9aa9bf"; x.lineWidth = sel ? 16 : 6; x.beginPath(); x.roundRect(126, y, 828, H, 38); x.stroke(); f(); x.restore(); };
-  fila(650, 330, cl(u * 2), on, () => { txt(x, "Limpieza exprés", 164, 734, 900, 84); txt(x, "30 min", 164, 876, 900, 96, "#2f7d08"); txt(x, "$ 1.000", 916, 876, 900, 96, "#0b1220", "right"); });
+  fila(650, 330, cl(u * 2), on, () => { txt(x, "Limpieza exprés", 164, 734, 900, 84); txt(x, "30 min", 164, 876, 900, 84, "#2f7d08"); txt(x, "$ 1.000", 916, 876, 900, 84, "#0b1220", "right"); });
   fila(1008, 350, cl(u * 2 - 0.8), false, () => { txt(x, "Completa · 1 h", 164, 1086, 800, 72, "#16243d"); txt(x, "Jueves 14, 16:00", 164, 1186, 800, 66, "#4a586e"); txt(x, "$ 1.800", 164, 1288, 900, 84, "#4a586e"); });
-  pulsoV(x, 540, 800, p, 2.4);
+  pulsoV(x, 540, 876, p, 2.4);
   if (ok > 0.01) { const e = 0.8 + 0.2 * ok; x.save(); x.globalAlpha = Math.min(1, ok * 1.6); x.translate(540, 1520); x.scale(e, e); x.translate(-540, -1520); x.fillStyle = "#5ce611"; rr(x, 126, 1392, 828, 266, 44); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(126, 1392, 828, 266, 44); x.stroke(); txt(x, "Te esperamos", 172, 1462, 800, 74); txt(x, "15:25", 172, 1572, 900, 146); tilde(x, 820, 1530, 140, "#0b1220", 40); x.restore(); }
 }
 // 4 · la tarde en la tablet: la misma función para la de la mano y para el inserto. us = cuánto entró cada tilde; c = el cambio de hora
@@ -59,7 +59,7 @@ function filasDia(x, X, Y, W, H, us, c, gap = 18) {
     const y = Y + i * (H + gap), u = us[i], prim = i === 0, v = prim && c > 0.5; x.fillStyle = v ? "#5ce611" : "#ffffff"; rr(x, X, y, W, H, 32); x.fillStyle = v ? "#0b1220" : "#16243d"; rr(x, X, y, 262, H, 32);
     if (prim && c > 0.5) { txt(x, "15:00", X + 131, y + H * 0.24, 800, 50, "#c9ccd2", "center"); x.strokeStyle = "#f08476"; x.lineWidth = 9; x.lineCap = "round"; x.beginPath(); x.moveTo(X + 56, y + H * 0.25); x.lineTo(X + 206, y + H * 0.22); x.stroke(); const e = 0.7 + 0.3 * bk(cl(c * 2 - 1)); x.save(); x.translate(X + 131, y + H * 0.66); x.scale(e, e); txt(x, h, 0, 0, 900, 84, "#5ce611", "center"); x.restore(); }
     else txt(x, prim ? "15:00" : h, X + 131, y + H / 2 + 4, 900, 80, "#efeee5", "center");
-    const s2 = prim ? (v ? d : "Limpieza, 1 h") : d, an = W - 262 - 150; txtA(x, n, X + 288, y + (s2 ? H * 0.33 : H * 0.52), 900, 76, an); if (s2) txt(x, s2, X + 288, y + H * 0.72, 700, 58, v ? "#0b1220" : "#4a586e"); if (u > 0.02) { const r = 46 * bk(u); if (v) { x.save(); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(X + W - 74, y + H / 2, r, 0, 7); x.fill(); tilde(x, X + W - 72, y + H / 2 + 2, r, "#5ce611", r * 0.26); x.restore(); } else tick(x, X + W - 74, y + H / 2, r); }
+    const s2 = prim ? (v ? d : "Limpieza, 1 h") : d, an = W - 262 - 172; txtA(x, n, X + 288, y + (s2 ? H * 0.33 : H * 0.52), 900, 76, an); if (s2 && (prim || u > 0.02)) txt(x, s2, X + 288, y + H * 0.72, 700, 58, v ? "#0b1220" : "#4a586e"); if (u > 0.02) { const r = 46 * bk(u); if (v) { x.save(); x.fillStyle = "#0b1220"; x.beginPath(); x.arc(X + W - 74, y + H / 2, r, 0, 7); x.fill(); tilde(x, X + W - 72, y + H / 2 + 2, r, "#5ce611", r * 0.26); x.restore(); } else tick(x, X + W - 74, y + H / 2, r); }
   });
 }
 { const { x } = agendaT.userData; x.fillStyle = "#e6e4d8"; x.fillRect(0, 0, 960, 1200); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 170); x.fillStyle = "#5ce611"; x.fillRect(0, 170, 960, 12); txt(x, "Martes 12", 40, 90, 900, 104, "#efeee5"); filasDia(x, 28, 206, 904, 180, [1, 1, 1, 1, 1], 1); agendaT.needsUpdate = true; }

@@ -40,4 +40,15 @@ Práctica habitual, para no atrasar a la que sigue:
 
 ## Marcas y sonido
 Ninguna marca. Chat, celular y tablet genéricos.
-Efectos ya en el repo: ver la tabla de `plan.md`; créditos en los `fuentes.md` de `estetica-gift-card`, `ferreteria-google` (campanita, `calle-tramo`) y del reel de donde sale cada uno. **El secador no está en el repo:** si se agrega, uno real CC0, con autor y enlace acá.
+Efectos: todos estaban ya en el repo, reales y CC0 1.0 (salvo los de la biblioteca de HyperFrames de `molde/assets/sfx`):
+- Música: `bgm/pizzicato.wav`, `bgm/pizzicato-lleno.wav`: "Pizzicato Intrigue", younoise, Freesound.
+- `campanita.wav` (la puerta de vidrio): "Shop door bell.wav", 775noise, https://freesound.org/people/775noise/sounds/494565/
+- `calle-tramo.wav` (las esquinas y el aire de las salas): "Small quiet street ambience", Oper8, https://freesound.org/people/Oper8/sounds/241135/
+- `llaves.wav` (la llave puesta): "Keys in a hand" (#0445), Joseph Sardin, BigSoundBank, https://bigsoundbank.com/keys-in-a-hand-s0445.html
+- `sorbo.wav` (el mate de Lorena, muy bajo): "drink;slurps;small.wav", Abir19, https://freesound.org/people/Abir19/sounds/629505/
+- `vibra.wav`: "Cell phone vibrate, on table hard surface.wav", SpliceSound, https://freesound.org/people/SpliceSound/sounds/369839/
+- `stinger.wav`: "Vibraphone Transition Music Cue", DanJFilms, https://freesound.org/people/DanJFilms/sounds/528980/
+- `cero.mp3`: "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/
+- Kenney (kenney.nl): `puerta-abre.wav` ("door_open_1"), `k-cloth_1/2.wav`, `k-tick-1/2.wav`, `k-plastico.wav`, `k-dos-tonos.wav`, `paso-0..4.wav`.
+- HyperFrames: `whoosh.mp3`, `whoosh-short.mp3`, `pop.mp3`, `notification.mp3`, `click-soft.mp3`, `glitch-1.mp3`.
+- **El secador no suena:** Carolina no llega a prenderlo. No se agregó ningún sonido nuevo.

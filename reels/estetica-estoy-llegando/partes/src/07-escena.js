@@ -3,13 +3,13 @@ const GL = {};
 const G1 = (k, l, px) => (GL[k] = crearGlobo(l, px));
 G1("c1", ["Lore,", "estoy", "[llegando.]"], 78); G1("l2", ["Dale, te espero."], 84);
 G1("c3", ["Estoy en", "[la esquina.]"], 100); G1("l4", ["¿Qué", "[esquina?]"], 104); G1("c5", ["La [de casa.]"], 100);
-G1("c6a", ["¿Viste?"], 104); G1("c6", ["Estaba", "[llegando.]"], 92);
-G1("c7a", ["Qué lleno, Lore."], 88); G1("c7", ["¿Venís", "[atrasada?]"], 96);
+G1("c6", ["¿Viste?", "Estaba", "[llegando.]"], 76);
+G1("c7a", ["Qué lleno, Lore."], 88); G1("c7", ["¿Venís", "[atrasada?]"], 84);
 G1("n8", ["Estoy [llegando.]"], 88); G1("m9", ["Estoy [llegando.]"], 88); G1("k10", ["Estoy en [la esquina.]"], 80);
 G1("c12", ["¿Cómo [sabe?]"], 104); G1("l14", ["Tenemos", "[25 minutos.]"], 92);
 G1("l15a", ["Quince y", "veinticinco."], 80); G1("l15", ["[En punto.]"], 100);
 G1("c16", ["¿Y la gente?"], 104); G1("l17", ["[Llegando.]"], 112); G1("n18", ["Ni me [senté.]"], 104);
-G1("c19", ["[La tuya.]"], 96); G1("l20", ["Estoy", "[llegando.]"], 112);
+G1("c19", ["[La tuya.]"], 96); G1("l20", ["Estoy", "[llegando.]"], 100);
 const ROT_ = {
   plata1: crearRotulo([["El último turno no entró:", null, 60], ["$ 1.800", "#f08476", 150]], 60),
   plata: crearRotulo([["El último turno no entró:", null, 60], ["$ 1.800", "#f08476", 150], ["Uno por semana:", null, 56], ["$ 7.200 menos al mes", "#f08476", 76]], 60),
@@ -52,16 +52,16 @@ function camPantalla(obj, centroLocal, normalLocal, alto, llena, fov, t, extra =
 const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp(c[2], c[5], k), c[3], c[4], c[5], c[6] - dfov];   // acerca la cámara una fracción k hacia el punto que mira
 let planoActual = "P1";
 const camA = new THREE.PerspectiveCamera(40, 1080 / 960, 0.05, 160), camB = new THREE.PerspectiveCamera(40, 1080 / 960, 0.05, 160);   // las dos mitades de P1
-const CAM_P1A = [XG + 0.05, 1.62, 3.0, XG + 0.02, 1.66, 0, 41], CAM_P1B = [XC - 0.2, 1.45, 2.55, XC - 0.2, 1.47, 0, 32];
+const CAM_P1A = [XG + 0.05, 1.62, 3.0, XG + 0.02, 1.71, 0, 41], CAM_P1B = [XC - 0.2, 1.45, 2.55, XC - 0.2, 1.47, 0, 32];
 const CAM_CASA = [XC - 0.02, 1.42, 3.0, XC - 0.02, 1.38, 0, 45], CAM_CASA2 = [XC - 0.02, 1.5, 2.8, XC - 0.02, 1.46, 0, 43];
 const cerca = (X) => [X + 1.35, 1.42, 2.15, X - 0.02, 1.42, 0, 43], lejos = (X) => [X - 1.3, 1.5, 5.1, X + 0.62, 1.78, 0, 48.5];
 const CAM_PUERTA = [XE.local - 1.45, 1.42, 2.75, XE.local + 1.0, 1.5, 0, 46];      // P2s: Lorena se asoma (de frente a la ochava)
 const CAM_4 = [XS + 0.3, 1.5, 3.9, XS + 0.3, 1.46, ZP, 50];           // la puerta de vidrio (P3 y Q3)
-const CAM_3 = [XG + 0.02, 1.42, 3.4, XG + 0.0, 1.36, ZP, 43];          // la puerta del gabinete (P4 y Q4)
-const CAM_4B = [0.6, 2.05, 4.1, 0.66, 1.12, 0.2, 47];                 // por encima del hombro de Carolina: el banco (P4b y Q4b)
-const CAM_4S = [LOR_4.x + 0.02, 1.45, 2.6, LOR_4.x + 0.02, 1.42, 0.6, 38];
+const CAM_3 = [XG - 0.1, 1.42, 3.4, XG - 0.12, 1.36, ZP, 43];          // la puerta del gabinete (P4 y Q4)
+const CAM_4B = [0.64, 2.05, 4.1, 0.71, 1.12, 0.2, 47];                 // por encima del hombro de Carolina: el banco (P4b y Q4b)
+const CAM_4S = [LOR_4.x + 0.02, 1.45, 2.6, LOR_4.x + 0.02, 1.42, 0.6, 42];
 const CAM_5 = [0.83, 1.3, 4.05, 0.83, 1.02, 0, 55.5];                     // los tres, de frente
-const CAM_Q2 = [LOR_T.x + 0.05, 1.45, 3.7, LOR_T.x + 0.05, 1.32, 0.9, 45], CAM_Q2R = [LOR_T.x + 0.3, 1.45, 4.0, LOR_T.x + 0.34, 1.36, 0.8, 48];
+const CAM_Q2 = [LOR_T.x + 0.05, 1.45, 3.7, LOR_T.x + 0.05, 1.32, 0.9, 45], CAM_Q2R = [LOR_T.x + 0.31, 1.45, 4.1, LOR_T.x + 0.35, 1.36, 0.8, 50];
 const CAM_Q4C = [0.3, 1.42, 4.0, 0.32, 1.26, 0.2, 52.5];
 const CAM_L1 = [XL + 0.05, 1.45, 2.85, XL + 0.02, 1.44, 0, 43], CAM_L2 = [XL, 1.47, 2.6, XL, 1.46, 0, 43];
 const CAM_C = [0.68, 2.35, 4.6, 0.68, 1.03, 2.0, 50];
