@@ -372,6 +372,8 @@
 
 ## En curso
 <!-- corrida-activa: 2026-12-31T06:15 -->
+- 31-12 · `taller-salgo-manana` · Talleres mecánicos · Revisión antes del viaje con turno online y aviso automático (la gente deja el auto con tiempo, no el día antes) · completo con Óscar y Walter: "Mañana salgo para Rocha. ¿Le pegás una mirada?" con el auto cargado hasta el techo · guion
+- 31-12 · `estetica-estoy-llegando` · Centros de estética · Agenda online con aviso de demora (la que llega tarde avisa con un toque, el sistema le ofrece lo que entra o reprograma y corre a las que siguen) · completo con Lorena: "Estoy llegando" · guion
 
 
 
