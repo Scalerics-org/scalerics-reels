@@ -1638,7 +1638,7 @@ export function crearBillete(W = 0.16, H = 0.075, valor = "200", renglon = null)
     x.fillStyle = "#3fa60a"; x.beginPath(); x.ellipse(170, h / 2, 70, 70, 0, 0, 7); x.fill();
     x.fillStyle = "#efeee5"; x.beginPath(); x.ellipse(170, h / 2, 48, 48, 0, 0, 7); x.fill();
     x.fillStyle = "#0b1220"; x.textBaseline = "middle"; x.textAlign = "center";
-    if (renglon) { x.font = LX(900, 164); x.fillText(valor, w / 2 + 92, h / 2 - 34); x.font = LX(800, 82); x.fillText(renglon, w / 2 + 92, h / 2 + 100); } else { x.font = LX(900, 270); x.fillText(valor, w / 2 + 90, h / 2 + 12); }
+    if (renglon) { x.font = LX(900, 152); x.fillText(valor, w / 2 + 88, h / 2 - 34); x.font = LX(800, 82); x.fillText(renglon, w / 2 + 92, h / 2 + 100); } else { x.font = LX(900, 270); x.fillText(valor, w / 2 + 90, h / 2 + 12); }
   });
   const fm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 }), dm = mat(0xe4e2d6, 0.9);
   const m = new THREE.Mesh(new THREE.BoxGeometry(W, 0.0015, H), [dm, dm, fm, dm, dm, dm]);

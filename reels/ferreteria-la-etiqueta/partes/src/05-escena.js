@@ -52,8 +52,8 @@ const VERDE_S = { color: 0x365f28, puno: 0x2b4d20 };
 const MG = { indS: crearMano(PIEL.clara, "indice"), pinS: crearMano(PIEL.clara, "pinza"), pinG: crearMano(PIEL.media, "pinza"), pinR: crearMano(rulo.cfg.piel, "pinza"), indR: crearMano(rulo.cfg.piel, "indice"), agN: [crearMano(PIEL.trigueña, "agarre", 0.03), crearMano(PIEL.trigueña, "agarre", 0.03)], indG: crearMano(PIEL.media, "indice") };
 const MS = { susana: manoSuelta(PIEL.clara, "pinza", VERDE_S), nahuel: manoSuelta(PIEL.trigueña, "pinza"), gustavo: manoSuelta(PIEL.media, "indice", { color: MARCA.cr, puno: MARCA.cr2 }), palmaS: [0, 1].map((i) => { const g = new THREE.Group(), h = crearManoAbierta(PIEL.clara, i === 0); g.add(h); const pu = cil(0.052, 0.05, 0.05, mat(VERDE_S.puno, 0.7), 28); pu.position.y = -0.03; g.add(pu); const m = cil(0.056, 0.07, 0.6, mat(VERDE_S.color, 0.7), 28); m.position.y = -0.34; g.add(m); g.visible = false; scene.add(g); return sombras(g); }) };
 // ================= DÓNDE ESTÁ CADA UNO =================
-const SUS_1 = { x: -0.56, z: 0.56 }, GUS_1 = { x: 0.38, z: -0.66 }, GUS_4 = { x: 0.3, z: -0.62 }, GUS_C = { x: 0.17, z: -0.78 }, NAH_4 = { x: 0.92, z: -0.72 }, NAH_1 = { x: -0.3, z: -0.72 }, GUS_Q = { x: 0.42, z: -0.76 };
-const RUL_3 = { x: -1.02, z: 1.3 }, RUL_5 = { x: -1.46, z: 0.56 };
+const SUS_1 = { x: -0.56, z: 0.56 }, GUS_1 = { x: 0.38, z: -0.66 }, GUS_4 = { x: 0.35, z: -0.62 }, GUS_C = { x: 0.17, z: -0.78 }, NAH_4 = { x: 1.04, z: -0.72 }, NAH_1 = { x: -0.34, z: -0.72 }, GUS_Q = { x: 0.42, z: -0.76 };
+const RUL_3 = { x: -1.13, z: 1.3 }, RUL_5 = { x: -1.46, z: 0.56 };
 // ================= GLOBOS Y RÓTULOS =================
 const GL = {};
 GL.s1 = crearGlobo(["Acá dice", "[otro precio.]"], 84);
@@ -71,7 +71,7 @@ GL.s11 = crearGlobo(["Me llevo [este.]"], 92);
 GL.r12 = crearGlobo(["A ver", "el [taladro.]"], 88);
 GL.n14 = crearGlobo(["¿Cambio las", "[mil doscientas?]"], 82);
 GL.g15 = crearGlobo(["[Treinta y ocho.]"], 88);
-GL.s16 = crearGlobo(["Acá dice", "[lo mismo.]"], 78);
+GL.s16 = crearGlobo(["Acá dice", "[lo mismo.]"], 72);
 GL.s17 = crearGlobo(["¿Y [abajo?]"], 96);
 GL.g18 = crearGlobo(["[Madera.]"], 100);
 GL.r19 = crearGlobo(["¿No baja [más?]"], 88);
@@ -90,12 +90,14 @@ EX.updateMatrixWorld(true);
 const camET = (D, dy = 0.075, dx = 0, fov = 34) => { const p = EX.localToWorld(V3(dx, YE + EH / 2 + dy + 0.03, D)), c = EX.localToWorld(V3(dx, YE + EH / 2 + dy, 0)); return [p.x, p.y, p.z, c.x, c.y, c.z, fov]; };
 const CAM_E0 = [0.1, 1.6, 3.5, -0.105, 1.47, -0.1, 41.5];        // el encuadre madre (P1 y Q3)
 const CAM_G1 = [0.3, 1.52, 2.25, 0.2, 1.42, -0.3, 43];          // Gustavo, la caja y la etiqueta
+const CAM_G0 = [0.3, 1.52, 2.25, 0.2, 1.53, -0.3, 43];
+const CAM_P5G = [0.26, 1.86, 2.2, 0.15, 1.36, -0.3, 44];       // P5: desde más arriba, la cara entera sobre el visor
 const CAM_ET = camET(1.5);                                        // LA ETIQUETA llena el ancho
 const CAM_S = [-0.98, 1.52, -1.3, -0.56, 1.36, 0.55, 43];          // Susana, desde el lado de Gustavo
 const CAM_SC = [-0.88, 1.5, -1.12, -0.56, 1.4, 0.55, 41];
 const CAM_G = [0.36, 1.5, 1.45, 0.36, 1.45, -0.66, 44];           // Gustavo solo
-const CAM_R = [-1.0, 1.6, -1.5, -0.78, 1.42, 1.0, 43];         // Rulo asomado por atrás de Susana
-const CAM_3 = [0.3, 1.62, 4.3, 0.08, 1.52, -0.2, 44];             // los tres
+const CAM_R = [-1.0, 1.6, -1.5, -0.88, 1.42, 1.0, 43];         // Rulo asomado por atrás de Susana
+const CAM_3 = [0.34, 2.2, 4.1, 0.14, 1.4, -0.2, 45];             // los tres
 const CAM_P5 = [-0.72, 1.6, 3.4, -1.05, 1.4, -0.1, 42];
 const CAM_Q1 = [0.1, 1.6, 2.55, 0.06, 1.46, -0.72, 46];
 const CAM_I = [-0.24, 1.72, 1.7, -0.2, 1.2, -0.3, 42];
@@ -106,7 +108,7 @@ const CAM_B = [0.02, 2.14, 0.72, 0.02, 0.98, 0.165, 36];
 const CAM_C = [0, 1.5, 1.45, 0, 1.075, -0.78, 53];
 const PLANOS = [
   ["P1", 0, [[0, ...CAM_E0], [T.p1g, ...push(CAM_E0, 0.05)]]],
-  ["P1g", T.p1g, [[T.p1g, ...CAM_G1], [T.p2, ...push(CAM_G1, 0.05)]]],
+  ["P1g", T.p1g, [[T.p1g, ...CAM_G0], [T.p2, ...push(CAM_G0, 0.05)]]],
   ["P2", T.p2, [[T.p2, ...CAM_ET], [T.p2s, ...push(CAM_ET, 0.04)]]],
   ["P2s", T.p2s, [[T.p2s, ...CAM_S], [T.p2g, ...push(CAM_S, 0.04)]]],
   ["P2g", T.p2g, [[T.p2g, ...CAM_G], [T.p2e, ...push(CAM_G, 0.04)]]],
@@ -116,7 +118,7 @@ const PLANOS = [
   ["P4b", T.p4b, [[T.p4b, ...CAM_3], [T.p4c, ...push(CAM_3, 0.06)]]],
   ["P4c", T.p4c, [[T.p4c, ...CAM_SC], [T.p4d, ...push(CAM_SC, 0.05)]]],
   ["P4d", T.p4d, [[T.p4d, ...push(CAM_G, 0.05)], [T.p5, ...push(CAM_G, 0.08)]]],
-  ["P5", T.p5, [[T.p5, ...CAM_G1], [T.p5r, ...push(CAM_G1, 0.05)]]],
+  ["P5", T.p5, [[T.p5, ...CAM_P5G], [T.p5r, ...push(CAM_P5G, 0.05)]]],
   ["P5r", T.p5r, [[T.p5r, ...CAM_P5], [P1, ...push(CAM_P5, 0.05)], [P1 + 1, ...push(CAM_P5, 0.05)]]],
   // ---- parte 2 ----
   ["Q1", T.q1, [[T.q1, ...CAM_Q1], [T.q1t, ...push(CAM_Q1, 0.05)]]],
@@ -134,7 +136,7 @@ const PLANOS = [
   ["Q4b", T.q4b, [[T.q4b, ...CAM_B], [T.q4h, ...push(CAM_B, 0.05)]]],
   ["Q4h", T.q4h, [[T.q4h, ...CAM_Q4G], [T.q4d, ...push(CAM_Q4G, 0.06)]]],
   ["Q4d", T.q4d, [[T.q4d, ...CAM_Q4], [T.c, ...push(CAM_Q4, 0.03)]]],
-  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.04)]]],
+  ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.02)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
 function planoEn(t) { let pi = 0; while (pi + 1 < PLANOS.length && PLANOS[pi + 1][1] <= t) pi++; return PLANOS[pi]; }

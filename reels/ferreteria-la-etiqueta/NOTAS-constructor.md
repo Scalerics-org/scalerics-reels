@@ -1,0 +1,70 @@
+# ferreteria-la-etiqueta · notas del constructor (31-12) · wip en reel/ferreteria-la-etiqueta
+
+Todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/, index.html, assets/audio/mezcla.wav). El 3D se edita en `partes/src/0*.js` y se arma con `./mk.sh` (nunca tocar assets/tres.js):
+01 utilidades, tarjetas, manos (de ferreteria-que-blanco) · 02 **el mostrador**: tablero perforado, `etqT` / `CAPAS` (los precios), `doblar` / `crearHoja` (**la despegada**), `ponerPila`, `EX` (exhibidor), riel, `EXT` (taladro), `REG` (caja), `MARCO`, rollos, impresora y tira, `BILL` · 03 pantallas · 04 cámara · 05 personajes, globos, rótulos, cámaras, PLANOS · 06 poses · 07 render, `despegar()`.
+**CAM_E0** = encuadre madre (P1 y Q3) · **CAM_ET** = la etiqueta llena el ancho. La despegada: la hoja se enrolla sobre un cilindro inclinado según `k`, función pura de t; la mano sigue la esquina.
+
+## Comandos (desde reels/ferreteria-la-etiqueta)
+```
+bash partes/reintentar.sh ; bash partes/medir-tomas.sh   # ya hechos, NO repetir (partes/rec/medidas.tsv)
+bash partes/procesar.sh       # assets/voice/ desde partes/rec (los .wav de rec no van a git; las voces finales sí)
+./mk.sh ; node gen.mjs        # SINAUDIO=1 sin mezcla · MEDIR=1 stems · LIMPIO=1 portada
+python3 medir.py ; python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav ; python3 lineas.py   # piden MEDIR=1
+./pk.sh nombre p1+0.4 q3+1    # solo 3D · ./snap.sh "$(python3 cortes.py)" ct ; ./pasada-snap.sh p1 0.5 0
+bash partes/portada.sh        # fondo limpio + portada (pide el mp4 final)
+FPS=15 bash paso10.sh ; FPS=15 python3 cortes-mp4.py ; bash wip.sh "<paso>"     # a 30: bash paso10.sh
+```
+No correr mk.sh ni gen.mjs durante un render.
+
+## Voces (elegidas por STT, tono y silencios; NADIE las escuchó). STT: 83 s de 300, 50 tomas, una vez cada una
+Dos tomas por línea; de 03, 04, 06 y 09 se pidieron dos más (c, d) porque el STT no oía la línea (`partes/lineas-r.tsv`). Toma y recortes en `partes/procesar.sh`.
+**Dudosas:** s3 "¿Cuál?" (el STT no oyó nada en ninguna de las cuatro: es muy corta) · g4 "La de arriba." (c: oyó bien, pero el tono sube raro al final) · s7 (oyó solo "subió"; el "Uh" está en la onda) · g21 (oyó "Comenta", como siempre) · r6 (d: "llevo 2", bien).
+
+## Duración: 52,17 s
+Parte 1 0-22,80 · cartel 22,80-25,41 · parte 2 25,41-49,11 · cierre 3,06. **Parte 2 + cierre 26,76 s = 51,3 %.**
+
+| beat | s | qué |
+|---|---|---|
+| P1 / P1g | 0 / 1,61 | s1 0,06 · g2 1,85 |
+| P2 / P2s / P2g / P2e | 3,40 / 4,70 / 5,53 / 6,60 | despega 3,54 (380) · "¿Cuál?" 4,88 · "La de arriba." 5,77 · despega 6,72 (220) · "Ahora es esta." 7,50 |
+| P3 / P3e | 8,53 / 9,94 | Rulo 8,69 · despega 10,02 (98) y 10,86 · N$ 18.000 desde 11,48, música afuera, 0,8 s · "Uh. Subió." 12,28 |
+| P4b / P4c / P4d | 13,54 / 16,95 / 18,73 | "Nuevos pesos." 13,88 · "¿Nuevos?" 15,29 · "Viejos." 16,13 · pausa 0,7 · "Me llevo este." 17,65 |
+| P5 / P5r | 19,28 / 20,78 | 820 → 540 19,70 · Rulo 21,46 |
+| Q1 / Q1t / Q1u / Q1i | 25,41 / 27,05 / 29,50 / 31,40 | "¿Cambio…?" 25,65 · 38 quieto desde 27,39 (2,1 s) · "Treinta y ocho." 28,24 · toca 30,48 |
+| Q2 / Q2b | 32,38 / 33,88 | sale 820, entra 900 · saltan juntas 34,38 |
+| Q3 / Q3e / Q3g / Q3r | 35,50 / 37,38 / 38,96 / 40,01 | "Acá dice lo mismo." 35,80 · madera a la vista 1,1 s · "Madera." 39,18 · "¿No baja más?" 40,25 |
+| Q4 / Q4g / Q4b / Q4h / Q4d | 41,18 / 43,47 / 45,16 / 46,46 / 48,49 | s1 41,98 · g2 43,65 · billete 45,40 · pausa 0,95 · "¿No tenés más chico?" 47,41 |
+| C | 49,11 | g21 49,13 · ETIQUETA 49,69 · línea final 50,14 (2,0 s) |
+
+(Los exactos, en `T` de assets/tiempos3d.js.)
+
+## Qué cambió del plan
+- **Los dos riesgos anduvieron** (cuadro 0 y despegada). En el cuadro 0 no está Rulo (el plan lo permitía): aparece en P3.
+- **Susana está del lado del cliente, a la izquierda**, y la cámara más lejos que en el plan (3,5 m); las etiquetas son más grandes (0,44 × 0,235 m) y los números están estirados a lo alto.
+- **P5 son dos planos:** Gustavo y el visor (820 → 540, "El candado cuesta $ 570. / Salió $ 540.", 1,4 s) y Rulo con el taladro ("8 ventas por día a precio viejo: / $ 30.000 menos al mes", 2,0 s). Los dos rótulos juntos eran cuatro renglones; en total la plata está 3,4 s.
+- El rótulo "N$ 18.000 de 1992 = $ 18 de hoy" queda 3 s (todo el plano), no 1,6.
+- **El marco** se ve desde Q3 (en Q1 y Q2 no está en cuadro). Está nítido, no desenfocado, para que se lea en Q4.
+- En Q3g y Q4 las burbujas van abajo, con la cola hacia arriba, para no tapar el marco.
+- **Q3:** la etiqueta la repone la mano de Susana en el plano de "Madera.", no Nahuel.
+- Q4: Susana tiene el candado en la mano (no se ve que lo guarde). El billete lo estira con las dos manos.
+- "Etiquetas: 38 de 38 ✓" y "Lo cargás una vez" van uno en cada plano de Q2.
+- "Debajo del costo" pasa de 1 a 0 al corregir. "Cambian" cuenta de 0 a 38 en 0,3 s.
+- El 540 del visor y el "Salió $ 540." en rojo apagado.
+- **Portada:** la de $ 540 a medio despegar (KP = 0,27) contra el 820; el 380 no llega a leerse.
+
+## Mezcla
+Voz-resto mínimo 16,6 LU (13,9 con máximos del tramo; mediana 23,3); sin voz, máximo -31,8. La música se corta seca con N$ 18.000 y después de "la etiqueta." en Q4. Visor: pip de caja registradora + cajón de metal. `check`: 0 errores (los avisos de "nada cambia" son de la capa HTML: no ve el canvas 3D).
+Mp4 de REVISIÓN: 15 fps, 783 cuadros, -14,0 LUFS, pico -3,0 dBTP, loudnorm lineal, posterior al último cambio.
+
+## Pasadas propias
+- Armado: nariz de Susana sobre el "$", exhibidor sobre la cara de Gustavo en cinco planos, marco cortado y tapado por burbujas, billete debajo del exhibidor con el número fuera del borde, caja cortada, rollos escondidos.
+- Pasada 1 (cada 0,5 s con HTML y un cuadro por lado de cada corte): mano sobre la boca en P5, "N$ 18.000" que se leía "$ 18.000" en Q3, candado cortado en Q4, colas de burbuja al revés, miradas de "enojada" al bajar la cabeza, "ETIQUETA" al ras de la caja.
+- Pasada 2 (mp4, 8 cuadros por corte y cambio): la despegada pasaba en 3 cuadros, chip del viernes 0,2 s, Nahuel y Gustavo pegados, nariz de Rulo tapada, brazo de Susana torcido en Q3, sonido de cartón en la caja; después, la boca de Gustavo tapada en "Nuevos pesos." y las etiquetas despegadas que no se veían sobre el mostrador. Render nuevo.
+
+## Dudoso
+- Nadie escuchó las voces.
+- P4b es el plano más abierto: las cabezas miden unos 200 px y Susana queda cortada a la izquierda.
+- En P4c, P2g y P4d asoma el "0" de la etiqueta cortado por el borde.
+- Q4b (el billete) tiene mostrador vacío arriba y piso gris abajo.
+- Las etiquetas despegadas solo se ven en la mano (P2s) y en P4b.
+- No publicarlo pegado a otra ferretería ni a taller-mas-o-menos.

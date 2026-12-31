@@ -51,8 +51,8 @@ Ninguna. Candado, caja y tablet genéricos. **El billete no imita al real:** sol
 
 ## Voces y sonido
 Gustavo Alnilam · Susana Vindemiatrix · Rulo Achird · Nahuel Zubenelgenubi · cartel Rasalgethi (toma nueva).
-Todos los efectos están en el repo. Copiar los créditos al construir:
-- De `ferreteria-que-blanco`: `bsb-impresora`, `bsb-teclas`, `papel`, `cero`, `click-soft`, `k-*`, `calle-tramo`, `pop`, `whoosh`, `whoosh-short`, `glitch-1`, `stinger`, música `pizzicato`.
-- `bsb-rasga.wav` ("Torn paper #2", #3239) y `bsb-rasga2.wav` ("Torn paper #3", #3240), BigSoundBank, CC0 1.0: créditos en `ferreteria-encargo/fuentes.md`; los archivos también están en `ferreteria-gremio/assets/sfx`.
-- **No usar `rasgado.wav`:** el origen está anotado en un reel y falta en otro.
-- **No usar `moneda.mp3`:** no tiene origen registrado.
+Los efectos usados (31-12, nada nuevo bajado):
+- BigSoundBank, CC0 1.0: `bsb-rasga.wav` ("Torn paper #2", #3239, https://bigsoundbank.com/torn-paper-2-s3239.html) y `bsb-rasga2.wav` ("Torn paper #3", #3240, https://bigsoundbank.com/torn-paper-3-s3240.html), las despegadas, la uña y el roce del billete; `bsb-pip.wav` ("Beep of a Cash Register #2", #3527), el visor; `bsb-cajoncito.wav` ("Metal drawers #1", #0792, https://bigsoundbank.com/metal-drawers-1-s0792.html), el cajón de la caja; `bsb-teclas.wav` ("Old calculator, calculation #1", #3283), las teclas; `bsb-impresora.wav` ("Calculator Printer #1", #3553), la tira.
+- Kenney (kenney.nl), CC0 1.0: `k-plastico` (el riel), `k-cloth_1`, `k-metal-click`, `k-metal-liviano-2` (el candado), `k-tick-1`, `k-book_place_1` y `paso-*`.
+- `papel.wav`: "Paper slide", Kingofgamers_cz, Freesound (créditos en `ferreteria-que-blanco` y anteriores). `calle-tramo.wav` (Oper8, Freesound, CC0), `stinger.wav` (DanJFilms, CC0), `cero`, `click-soft`, `pop`, `whoosh`, `whoosh-short`, `glitch-1`, música `pizzicato` (younoise, Freesound, CC0): créditos en `dist-la-factura/fuentes.md`.
+- **No usados a propósito:** `rasgado.wav` y `moneda.mp3` (origen sin registrar).

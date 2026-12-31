@@ -57,7 +57,7 @@ T.q4 = r2(fin("r19") + 0.18); T.s1b = r2(T.q4 + 0.8); T.q4g = r2(fin("s1b") + 0.
 T.c = r2(T.q4d + 0.62); T.g21 = r2(T.c + 0.02);
 T.palabra = r2(T.g21 + 0.56);
 const DUR = Math.ceil((Math.ceil((T.g21 + LEN.g21 + 0.06) * 30) / 30) * 1e4) / 1e4;
-T.cierre = r2(Math.max(T.palabra + 0.6, DUR - 1.8));
+T.cierre = r2(Math.max(T.palabra + 0.45, DUR - 2.05));
 console.log(`DUR ${DUR} · P1 ${P1} · P2 ${P2} · C ${T.c} · parte 2 + cierre ${r2(DUR - P2)} = ${Math.round((100 * (DUR - P2)) / DUR)} %`);
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -136,7 +136,7 @@ const CHIP = `
 }
 // los chips de día y hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", T.tit, T.p1g, "Viernes, 11:00.", "", 262],
+  ["s01-chip", T.tit, T.p2, "Viernes, 11:00.", "", 262],
   ["s02-chip", T.q1, T.q1t, "Lunes, 18:00. Lista nueva.", "verde", 262],
   ["s03-chip", T.q2, T.salta, "Martes, 7:20.", "verde", 262],
   ["s04-chip", T.salta, T.q3, "Martes, 7:30.", "verde", 262],
@@ -284,7 +284,7 @@ paso(T.p3 + 0.02, 1, -42); paso(T.p3 + 0.2, 2, -43); voz("r6", T.r6, 0.5); rasga
 // la música se corta seca con N$ 18.000
 aire(T.vieja, T.p5, -58); voz("s7", T.s7, 0.5); paso(T.p4b + 0.06, 0, -41); paso(T.p4b + 0.26, 3, -42); voz("g8", T.g8, 0.5); voz("n9", T.n9, 0.5); voz("g10", T.g10, 0.5); corte(T.p4c, -50); voz("s11", T.s11, 0.5);
 // P5: la plata; Rulo y el taladro
-teclas(T.p5 + 0.02, 0.36, -39); s("sfx/bsb-caja.wav", T.cobra, 0, { techo: -39, dur: 0.6, fin: 0.2 }); s("sfx/glitch-1.mp3", T.cobra + 0.34, 0, { techo: -40, dur: 0.4, fin: 0.15 }); corte(T.p5r, -47); for (const d of [0.1, 0.3, 0.5]) s("sfx/bsb-rasga2.wav", T.p5r + d, 0, { techo: -42, desde: 0.1, dur: 0.12, fin: 0.05 }); voz("r12", T.r12, 0.5); s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.6, fin: 0.16, extra: 5 });
+teclas(T.p5 + 0.02, 0.36, -39); pip(T.cobra, -38); s("sfx/bsb-cajoncito.wav", T.cobra + 0.14, 0, { techo: -40, dur: 0.55, fin: 0.18 }); s("sfx/glitch-1.mp3", T.cobra + 0.34, 0, { techo: -40, dur: 0.4, fin: 0.15 }); corte(T.p5r, -47); for (const d of [0.1, 0.3, 0.5]) s("sfx/bsb-rasga2.wav", T.p5r + d, 0, { techo: -42, desde: 0.1, dur: 0.12, fin: 0.05 }); voz("r12", T.r12, 0.5); s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.6, fin: 0.16, extra: 5 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -43 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.06 + LEN.nar + 0.45)]);

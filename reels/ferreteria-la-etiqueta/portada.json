@@ -1,0 +1,19 @@
+{
+  "t": 4.0,
+  "chica": "Acá dice otro precio.",
+  "grande": "¿Cuál vale?",
+  "sello": "FERRETERÍAS",
+  "acento": "#5ce611",
+  "sello_color": "#5ce611",
+  "zoom": 1.0,
+  "foco": "30%",
+  "velo": "11,18,32",
+  "fondo": "#0b1220",
+  "fondo_limpio": "portada-src/fondo-limpio.png",
+  "interlineado": 1.06,
+  "separacion": 16,
+  "escala_grande": 0.95,
+  "sello_top": "312px",
+  "titulo_bottom": "300px",
+  "nota": "fondo limpio: bash partes/portada.sh (P2, escena propia con LIMPIO=1). N$ 18.000 no va: quema el remate."
+}
