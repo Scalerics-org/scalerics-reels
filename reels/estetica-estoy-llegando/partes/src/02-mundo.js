@@ -5,6 +5,7 @@
 const ZP = -0.62, XG = -3.0, XS = 4.3, HP = 3.0, YB = 0.36;   // YB: alto del asiento (personajes chibi: los pies quedan a un dedo del piso)
 const XB = [0.0, 0.7, 1.56], ZB = -0.2;                    // los tres lugares del banco
 const SET = new THREE.Group(); scene.add(SET);
+const LAM = new THREE.Group(); scene.add(LAM);
 const HOJA = new THREE.Group(), VIDRIO = new THREE.Group(), CAMPANA = new THREE.Group();
 const PANEL = mat(0x4d6b55, 0.85), MADERA = mat(0xcfae84, 0.75), PISO = mat(0xd8cfba, 0.85);
 let RELOJ, CARTG;
@@ -22,7 +23,7 @@ let RELOJ, CARTG;
   // dos láminas de hojas (a la derecha: el chip de hora va a la izquierda) arriba del panel (llenan la pared en los planos del banco)
   [[0.98, "#16243d", "#8fb87a"], [1.76, "#e4eadb", "#4d6b55"]].forEach(([X, f, v], k) => {
     const T0 = lienzo(400, 400, (x, w, h) => { x.fillStyle = f; x.fillRect(0, 0, w, h); x.strokeStyle = v; x.lineWidth = 12; x.lineCap = "round"; x.beginPath(); x.moveTo(w / 2, h - 40); x.quadraticCurveTo(w / 2 + (k - 1) * 40, h / 2, w / 2, 60); x.stroke(); x.fillStyle = v; for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { x.save(); x.translate(w / 2 + (k - 1) * 14, h - 90 - i * 58); x.rotate(s * (0.95 - i * 0.08)); x.beginPath(); x.ellipse(0, -52, 17 + k * 3, 50 - i * 4, 0, 0, 7); x.fill(); x.restore(); } });
-    SET.add(caja(0.62, 0.62, 0.04, MADERA, X, 2.62, ZP + 0.02, 0.01)); SET.add(plano(0.54, 0.54, T0, X, 2.62, ZP + 0.0415));
+    LAM.add(caja(0.62, 0.62, 0.04, MADERA, X, 2.62, ZP + 0.02, 0.01)); LAM.add(plano(0.54, 0.54, T0, X, 2.62, ZP + 0.0415));
   });
   // el banco: tabla de madera clara, patas navy
   SET.add(caja(2.44, 0.07, 0.46, MADERA, 0.73, YB - 0.035, ZB - 0.03, 0.025)); for (const x of [-0.38, 0.73, 1.84]) SET.add(caja(0.07, YB - 0.06, 0.38, M.navy3, x, (YB - 0.06) / 2, ZB - 0.03, 0.012));

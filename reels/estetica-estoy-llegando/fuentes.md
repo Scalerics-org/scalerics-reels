@@ -32,8 +32,8 @@ Práctica habitual, para no atrasar a la que sigue:
 
 ## Las cuentas del caso (inventadas)
 - **Parte 1:** turno 15:00, llega 15:25, 1 h: sale 16:25. Siguen tres turnos cortos de 20 min (16:00, 16:20, 16:40). A las 16:25, María Noel espera hace 25 min, Mario hace 5 y María del Carmen vino un rato antes. Las tres esperas son posibles a la vez.
-- La agenda viene sin huecos: los 25 min se arrastran. El último turno, 19:00 a 20:00, terminaría 20:25 y el centro cierra a las 20:00: no entra. **$ 1.800**, una limpieza completa.
-- **"Uno por semana: $ 7.200 menos al mes":** 1.800 × 4.
+- La agenda viene sin huecos: los 25 min se arrastran. El último turno, 19:00 a 20:00, terminaría 20:25 y el centro cierra a las 20:00: no entra (en pantalla: "25 min tarde: un turno menos"). **$ 1.800**, una limpieza completa.
+- **"Uno por semana: $ 7.200 al mes" (menos):** 1.800 × 4.
 - **Parte 2:** 15:25 + 30 min = 15:55. El de las 16:00 no se mueve. El de las 19:00 entra.
 - Carolina paga $ 800 menos ese día (1.800 − 1.000). No poner un "ganaste" que lo esconda.
 - **Fechas:** enero de 2027 (el 1 es viernes): martes 12, jueves 14, martes 19.
@@ -45,7 +45,6 @@ Efectos: todos estaban ya en el repo, reales y CC0 1.0 (salvo los de la bibliote
 - `campanita.wav` (la puerta de vidrio): "Shop door bell.wav", 775noise, https://freesound.org/people/775noise/sounds/494565/
 - `calle-tramo.wav` (las esquinas y el aire de las salas): "Small quiet street ambience", Oper8, https://freesound.org/people/Oper8/sounds/241135/
 - `llaves.wav` (la llave puesta): "Keys in a hand" (#0445), Joseph Sardin, BigSoundBank, https://bigsoundbank.com/keys-in-a-hand-s0445.html
-- `sorbo.wav` (el mate de Lorena, muy bajo): "drink;slurps;small.wav", Abir19, https://freesound.org/people/Abir19/sounds/629505/
 - `vibra.wav`: "Cell phone vibrate, on table hard surface.wav", SpliceSound, https://freesound.org/people/SpliceSound/sounds/369839/
 - `stinger.wav`: "Vibraphone Transition Music Cue", DanJFilms, https://freesound.org/people/DanJFilms/sounds/528980/
 - `cero.mp3`: "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/

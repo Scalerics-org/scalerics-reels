@@ -16,7 +16,7 @@ const pantT = lienzo(1080, 1920, () => {});
 const PANT = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: pantT, depthTest: false, toneMapped: false })); PANT.renderOrder = 30; PANT.layers.set(1); camera.add(PANT);
 function ponerPant(on) { PANT.visible = on; if (!on) return; const k = halfK(); PANT.position.set(0, 0, -1); PANT.scale.set(1080 * k, 1920 * k, 1); }
 const SX = 92, SW = 896;   // la pantalla del celular
-function marco(x, fondo, titulo, sub, cuerpo = "#f3f1e6", e = 1, dy = 0) {
+function marco(x, fondo, titulo, sub, cuerpo = "#f3f1e6", e = 0.93, dy = 66) {
   x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = fondo; x.fillRect(0, 0, 1080, 1920); x.setTransform(e, 0, 0, e, 540 * (1 - e), 960 * (1 - e) + dy);
   x.fillStyle = "rgba(5,10,20,0.4)"; rr(x, 80, 178, 956, 1600, 100); x.fillStyle = "#0b1220"; rr(x, 60, 150, 960, 1600, 100); x.strokeStyle = "#7f97bd"; x.lineWidth = 6; x.beginPath(); x.roundRect(63, 153, 954, 1594, 97); x.stroke();
   x.save(); x.beginPath(); x.roundRect(SX, 182, SW, 1536, 72); x.clip(); x.fillStyle = cuerpo; x.fillRect(SX, 182, SW, 1536); x.fillStyle = "#16243d"; x.fillRect(SX, 182, SW, 290); x.fillStyle = "#5ce611"; x.fillRect(SX, 472, SW, 12); x.restore();
@@ -48,8 +48,8 @@ function dibujarEntra(u, on, p, ok) {
   txt(x, "A esa hora entra:", 140, 580, 900, 86);
   const fila = (y, H, v, sel, f) => { if (v <= 0) return; x.save(); x.globalAlpha = Math.min(1, v * 1.4); x.translate(0, 50 * (1 - v)); x.fillStyle = "#ffffff"; rr(x, 126, y, 828, H, 38); x.strokeStyle = sel ? "#5ce611" : "#9aa9bf"; x.lineWidth = sel ? 16 : 6; x.beginPath(); x.roundRect(126, y, 828, H, 38); x.stroke(); f(); x.restore(); };
   fila(650, 330, cl(u * 2), on, () => { txt(x, "Limpieza exprés", 164, 734, 900, 84); txt(x, "30 min", 164, 876, 900, 84, "#2f7d08"); txt(x, "$ 1.000", 916, 876, 900, 84, "#0b1220", "right"); });
-  fila(1012, 240, cl(u * 2 - 0.8), false, () => { txt(x, "Completa, otro día", 164, 1090, 800, 74, "#16243d"); txt(x, "$ 1.800", 164, 1190, 900, 76, "#4a586e"); });
-  pulsoV(x, 540, 878, p, 0.95);
+  fila(1012, 240, cl(u * 2 - 0.8), false, () => { txt(x, "O completa, otro día", 164, 1090, 800, 70, "#16243d"); txt(x, "$ 1.800", 164, 1190, 900, 76, "#4a586e"); });
+  pulsoV(x, 540, 936, p, 0.8);
   if (ok > 0.01) { const e = 0.8 + 0.2 * ok; x.save(); x.globalAlpha = Math.min(1, ok * 1.6); x.translate(540, 1520); x.scale(e, e); x.translate(-540, -1520); x.fillStyle = "#5ce611"; rr(x, 126, 1392, 828, 266, 44); x.strokeStyle = "#0b1220"; x.lineWidth = 10; x.beginPath(); x.roundRect(126, 1392, 828, 266, 44); x.stroke(); txt(x, "Te esperamos", 172, 1462, 800, 74); txt(x, "15:25", 172, 1572, 900, 146); tilde(x, 820, 1530, 140, "#0b1220", 40); x.restore(); }
 }
 // 4 · la tarde en la tablet: la misma función para la de la mano y para el inserto. us = cuánto entró cada tilde; c = el cambio de hora

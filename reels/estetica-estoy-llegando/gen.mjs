@@ -28,28 +28,28 @@ const CORTE = { c7: 1.16, c6: 0.38, l15: 1.3 };   // dónde arranca la segunda m
 // P1 · martes 15:00, la pantalla partida: "Lore, estoy llegando." · "Dale, te espero." · deja el celular, agarra el secador
 T.sube = 1.5; T.c1 = 0.06; T.l2 = r2(fin("c1") + 0.1); T.baja = r2(fin("l2") + 0.02); T.seca = r2(T.baja + 0.2);
 // P2 · 15:12, la esquina: solo cielo · P2s Lorena se asoma · P2e el mismo plano se abre: "La de casa."
-T.p2 = r2(fin("l2") + 0.82); T.c3 = r2(T.p2 + 0.2); T.p2s = r2(fin("c3") + 0.12); T.l4 = r2(T.p2s + 0.82);
+T.p2 = r2(fin("l2") + 0.7); T.c3 = r2(T.p2 + 0.2); T.p2s = r2(fin("c3") + 0.12); T.l4 = r2(T.p2s + 0.82);
 T.p2e = r2(fin("l4") + 0.1); T.abre = r2(T.p2e + 0.3); T.c5 = r2(T.abre + 0.52);
 // P3 · 15:25, la puerta de vidrio: "¿Viste? Estaba llegando."
 T.p3 = r2(fin("c5") + 0.26); T.c6 = r2(T.p3 + 0.36);
 // P4 · 16:25, el gabinete: "Qué lleno, Lore." · P4b los tres en el banco: "¿Venís atrasada?" · P4s Lorena, quieta
-T.p4 = r2(fin("c6") + 0.08); T.abreG = r2(T.p4 + 0.06); T.c7 = r2(T.p4 + 0.42); T.p4b = r2(fin("c7") + 0.04); T.p4s = r2(T.p4b + 0.72);
+T.p4 = r2(fin("c6") + 0.08); T.abreG = r2(T.p4 - 0.08); T.c7 = r2(T.p4 + 0.3); T.p4b = r2(fin("c7") + 0.04); T.p4s = r2(T.p4b + 0.72);
 // P5 · el banco: los tres con el celular en la oreja
-T.p5 = r2(T.p4s + 0.92); T.sn = r2(T.p5 + 0.1); T.n8 = r2(T.sn + 0.3); T.sm = r2(fin("n8") + 0.06); T.m9 = r2(T.sm + 0.28); T.sk = r2(fin("m9") + 0.06); T.k10 = r2(T.sk + 0.28);
+T.p5 = r2(T.p4s + 0.92); T.sn = r2(T.p5 + 0.1); T.n8 = r2(T.sn + 0.3); T.sm = r2(fin("n8") + 0.06); T.m9 = r2(T.sm + 0.2); T.sk = r2(fin("m9") + 0.06); T.k10 = r2(T.sk + 0.2);
 T.rot = r2(fin("k10") - 0.1);
-const P1 = r2(T.rot + 2.18);
+const P1 = r2(T.rot + 2.58);
 const P2 = r2(P1 + Math.max(2.1, LEN.nar + 0.06));
 // ---- parte 2 ----
 // Q1 · martes 14:30, la toalla: vibra el celular · Q1c la pregunta · Q1r "¿Cómo sabe?" · Q1d Llego tarde → 15:25 → la exprés → Te esperamos
-T.q1 = P2; T.vib = r2(P2 + 0.1); T.q1c = r2(P2 + 0.52); T.q1r = r2(T.q1c + 1.5); T.c12 = r2(T.q1r + 0.15); T.rotq1 = r2(fin("c12") + 0.02);
+T.q1 = P2; T.vib = r2(P2 + 0.1); T.q1c = r2(P2 + 0.52); T.q1r = r2(T.q1c + 1.8); T.c12 = r2(T.q1r + 0.15); T.rotq1 = r2(fin("c12") + 0.02);
 T.q1d = r2(T.rotq1 + 1.2); T.toca1 = r2(T.q1d + 0.2); T.c13 = r2(T.toca1 + 0.02); T.hora = r2(T.toca1 + 0.26); T.toca2 = r2(T.hora + 0.7); T.entra = r2(T.toca2 + 0.26); T.toca3 = r2(T.entra + 1.0); T.ok = r2(T.toca3 + 0.16);
 // Q2 · 14:31, Lorena con la tablet · Q2i la tarde · Q2r "Tenemos veinticinco minutos."
-T.q2 = r2(T.ok + 0.74); T.q2i = r2(T.q2 + 0.52); T.cambia = r2(T.q2i + 0.2); T.rotq2 = r2(T.cambia + 0.62); T.q2r = r2(T.rotq2 + 1.0); T.l14 = r2(T.q2r + 0.1);
+T.q2 = r2(T.ok + 0.74); T.q2i = r2(T.q2 + 0.42); T.cambia = r2(T.q2i + 0.2); T.rotq2 = r2(T.cambia + 0.32); T.q2r = r2(T.rotq2 + 1.3); T.l14 = r2(T.q2r + 0.1);
 // Q3 · 15:25, la misma puerta
 T.q3 = r2(fin("l14") + 0.1); T.c6b = r2(T.q3 + 0.36); T.l15 = r2(fin("c6b") + 0.06);
 // Q4 · 15:58, el gabinete · Q4b el banco vacío: "Llegando." · Q4c 16:00, María Noel no llega a sentarse
-T.q4 = r2(fin("l15") + 0.06); T.abreG2 = r2(T.q4 - 0.1); T.c16 = r2(T.q4 + 0.26); T.q4b = r2(fin("c16") + 0.08); T.l17 = r2(T.q4b + 0.12);
-T.q4c = r2(fin("l17") + 0.2); T.sienta = r2(T.q4c + 0.16); T.senala = r2(T.sienta + 0.2); T.n18 = r2(T.sienta + 0.54);
+T.q4 = r2(fin("l15") + 0.06); T.abreG2 = r2(T.q4 - 0.1); T.c16 = r2(T.q4 + 0.26); T.q4b = r2(fin("c16") + 0.08); T.l17 = r2(T.q4b + 0.02);
+T.q4c = r2(fin("l17") + 0.05); T.sienta = r2(T.q4c + 0.16); T.senala = r2(T.sienta + 0.2); T.n18 = r2(T.sienta + 0.54);
 // Q5 · martes 19, 8:35: la esquina otra vez · Q5s Lorena en su casa, con la toalla · Q5e "La tuya." · Q5f "Estoy llegando."
 T.q5 = r2(fin("n18") + 0.16); T.c3b = r2(T.q5 + 0.12); T.q5s = r2(fin("c3b") + 0.08); T.l4b = r2(T.q5s + 0.22); T.q5e = r2(fin("l4b") + 0.1); T.abre2 = r2(T.q5e + 0.3); T.rotq5 = r2(T.abre2 + 0.4); T.c19 = r2(T.abre2 + 0.52);
 T.q5f = r2(fin("c19") + 0.28); T.tocaT = r2(T.q5f + 0.15); T.l20 = r2(T.q5f + 0.76);
@@ -57,7 +57,7 @@ T.q5f = r2(fin("c19") + 0.28); T.tocaT = r2(T.q5f + 0.15); T.l20 = r2(T.q5f + 0.
 T.c = r2(fin("l20") + 0.16); T.l21 = r2(T.c + 0.03);
 T.palabra = r2(T.l21 + palT("l21", /LLEG/i, 0.4) + 0.06);
 const DUR = Math.ceil((Math.ceil((T.c + LEN.l21 + 0.13) * 30) / 30) * 1e4) / 1e4;
-T.cierre = r2(T.palabra + 0.3);
+T.cierre = r2(T.c + 0.2);
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
   const pcm = execFileSync("ffmpeg", ["-loglevel", "error", "-i", archivo, "-f", "s16le", "-ac", "1", "-ar", "8000", "-"], { maxBuffer: 1e8 });
@@ -140,9 +140,9 @@ const CHIPS = [
   ["s03-chip", T.p3, T.p4, "15:25.", "", 200],
   ["s04-chip", T.p4, P1, "16:25.", "", 200],
   ["s05-chip", r2(P2 + 0.02), T.q1c, "Martes, 14:30.", "verde", 200],
-  ["s05b-chip", T.q1c, T.q1r, "Martes, 14:30.", "verde", 44, 50],
+  ["s05b-chip", T.q1c, T.q1r, "Martes, 14:30.", "verde", 152, 54],
   ["s06-chip", T.q2, T.q2i, "14:31.", "verde", 200],
-  ["s06b-chip", T.q2r, T.q3, "De 15:00 a 15:25: libre.", "verde", 200, 54],
+  ["s06b-chip", T.q2r, T.q3, "Libre hasta 15:25.", "verde", 200, 54],
   ["s07-chip", T.q3, T.q4, "15:25.", "verde", 200],
   ["s08-chip", T.q4, T.q4c, "15:58.", "verde", 200],
   ["s09-chip", T.q4c, T.q5, "16:00.", "verde", 200],
@@ -209,7 +209,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
       letras.forEach((l, i) => {
         // "Un aviso a tiempo" entra con el narrador, "más tarde…" cuando dice "más"
         const t0 = i < nAB ? i * 0.026 - 0.12 : ${MAS} + (i - nAB) * 0.03;
-        tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: 0.32, ease: "back.out(2.6)", immediateRender: true }, t0);
+        tl.fromTo(l, { scale: 0, y: 40, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: 0.32, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; k < 7; k++) {
           const s = k % 2 ? 1 : -1;
           tl.to(l, { y: s * (8 + (i % 3) * 3), rotation: s * (i % 2 ? 4 : -4), duration: 0.17 + (i % 4) * 0.02, ease: "sine.inOut" }, t0 + 0.34 + k * 0.2);
@@ -292,7 +292,7 @@ calle(T.p3, T.p4, -47); musica(T.p3, T.p4b, 8.0, -40); whoosh(T.p3 - 0.03, -48);
 aire(T.p4, T.p4b, -52); puerta(T.abreG); voz("c7", T.c7, 0.5); whoosh(T.p4b - 0.03, -48); aire(T.p4b, T.p5, -53); s("sfx/k-tick-1.wav", T.p4s + 0.24, 0, { techo: -44 }); s("sfx/k-tick-2.wav", T.p4s + 0.68, 0, { techo: -44 });
 // P5 · los tres
 aire(T.p5, P1, -52); musica(T.p5 + 0.05, T.rot + 0.05, 3.0, -41); for (const [a, k, v] of [["sn", 1, "n8"], ["sm", 2, "m9"], ["sk", 1, "k10"]]) { tela(T[a], k, -37); voz(v, T[v], 0.5); }
-s("sfx/glitch-1.mp3", T.rot - 0.02, 0, { techo: -38 }); pop(T.rot + 0.02, -38); s("sfx/k-dos-tonos.wav", T.rot + 0.34, 0, { techo: -41, dur: 0.6, fin: 0.1, vel: 0.8 }); s("sfx/stinger.wav", r2(P1 - 0.5), 0, { techo: -36, dur: 0.46, fin: 0.16 });
+s("sfx/glitch-1.mp3", T.rot - 0.02, 0, { techo: -38 }); pop(T.rot + 0.02, -38); s("sfx/k-dos-tonos.wav", T.rot + 0.3, 0, { techo: -41, dur: 0.6, fin: 0.1, vel: 0.8 }); s("sfx/stinger.wav", r2(P1 - 0.5), 0, { techo: -36, dur: 0.46, fin: 0.16 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -43 });
 s("voice/narrador.wav", P1 + 0.03, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.03 + LEN.nar + 0.3)]);
@@ -301,8 +301,8 @@ for (const d of [0.1, 0.45, MAS + 0.02]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
 // Q1 · la pregunta
-musica(P2 - 0.1, T.q4b, 0.8, -42.5); vibra(T.vib, 0.45, -37); s("sfx/notification.mp3", T.vib + 0.1, 0, { techo: -39, dur: 0.35, fin: 0.12 }); tela(T.vib + 0.3, 1, -46); whoosh(T.q1c - 0.03, -49); pop(T.q1c + 0.06, -40); pop(T.q1c + 0.5, -42);
-voz("c12", T.c12, 0.5); tela(T.q1r + 0.1, 2, -46); pop(T.rotq1 + 0.02, -39); ding(T.rotq1 + 0.12, -43);
+musica(P2 - 0.1, T.q4b, 0.8, -42.5); vibra(T.vib, 0.45, -37); s("sfx/notification.mp3", T.vib + 0.1, 0, { techo: -39, dur: 0.35, fin: 0.12 }); tela(T.vib + 0.3, 1, -46); whoosh(T.q1c - 0.03, -49); pop(T.q1c + 0.06, -40); pop(T.q1c + 0.34, -42);
+voz("c12", T.c12, 0.5); pop(T.rotq1 + 0.02, -39); ding(T.rotq1 + 0.12, -43);
 whoosh(T.q1d - 0.03, -49); toque(T.toca1, -37); voz("c13", T.c13, -1); whoosh(T.hora - 0.03, -48); toque(T.toca2, -37); whoosh(T.entra - 0.03, -48); toque(T.toca3, -37); ding(T.ok + 0.02, -37);
 // Q2 · la tarde en la tablet
 aire(T.q2, T.q3, -52); noti(T.q2 + 0.16, -42); whoosh(T.q2i - 0.03, -48); tic(T.cambia, -42); for (const i of [1, 2, 3, 4, 5]) tic(T.cambia + 0.1 + i * 0.08, -44); pop(T.rotq2 + 0.02, -42); voz("l14", T.l14, 0.5); tela(T.q2r + 0.3, 1, -45); pasos(T.q2r + 0.12, T.q2r + 0.7, -45, 0.22); s("sfx/k-plastico.wav", T.q2r + 0.72, 0, { techo: -44, dur: 0.4, fin: 0.1 });
@@ -312,7 +312,7 @@ calle(T.q3, T.q4, -47); whoosh(T.q3 - 0.03, -48); campana(T.q3 + 0.1, -36.5); pa
 aire(T.q4, T.q5, -52); puerta(T.abreG2); voz("c16", T.c16, 0.5); whoosh(T.q4b - 0.03, -48); voz("l17", T.l17, 0.5); musica(fin("l17"), T.q5, 5.0, -41); campana(T.q4c - 0.3, -39); pasos(T.q4c - 0.05, T.q4c + 0.3, -44, 0.2); tela(T.sienta, 1, -39); tela(T.sienta + 0.5, 2, -39); voz("n18", T.n18, 0.5);
 // Q5 · la otra esquina
 calle(T.q5, T.q5s, -41); musica(T.q5, T.q5f, 5.0, -40.5); whoosh(T.q5 - 0.03, -46); voz("c3b", T.c3b, 0.5); whoosh(T.q5s - 0.03, -49); aire(T.q5s, T.q5e, -52); tela(T.q5s + 0.02, 1, -46); voz("l4b", T.l4b, 0.5); calle(T.q5e, T.q5f, -41);
-s("sfx/whoosh-short.mp3", T.abre2 - 0.02, 0, { techo: -38 }); pop(T.rotq5 + 0.02, -42); voz("c19", T.c19, 0.5); aire(T.q5f, T.c, -52); s("sfx/stinger.wav", T.q5f - 0.02, 0, { techo: -37, dur: 0.4, fin: 0.16 }); tela(T.tocaT + 0.1, 2, -40); voz("l20", T.l20, 0.5);
+s("sfx/whoosh-short.mp3", T.abre2 - 0.02, 0, { techo: -38 }); pop(T.rotq5 + 0.02, -42); voz("c19", T.c19, 0.5); aire(T.q5f, T.c, -52); s("sfx/stinger.wav", T.q5f - 0.02, 0, { techo: -37, dur: 0.4, fin: 0.16 }); voz("l20", T.l20, 0.5);
 // C · Lorena a cámara
 musica(T.c - 0.02, DUR, 8.0, -40, { fin: 0.6 }); aire(T.c, DUR, -52); whoosh(T.c - 0.06, -44); voz("l21", T.l21, 0.5); pop(T.palabra + 0.02, -40); pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja

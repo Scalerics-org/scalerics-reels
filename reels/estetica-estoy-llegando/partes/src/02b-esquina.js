@@ -17,7 +17,7 @@ function crearEsquina(tipo) {
   muro(A[0], -7, A[0], A[1], H, H + 0.16, local ? M.navy3 : M.cr, 0.1); muro(B[0], B[1], B[0] + 6, B[1], H, H + 0.16, local ? M.navy3 : M.cr, 0.1);
   const o = new THREE.Group(); o.position.set(OCH.x, 0, OCH.z); o.rotation.y = -Math.PI / 4; g.add(o);   // +z local = hacia afuera
   const W = OCH.w / 2, { pu0, pu1, hp } = OCH, t = (x0, x1, y0, y1, m, z = -0.06, d = 0.12) => { const b = cajaS(x1 - x0, y1 - y0, d, m, (x0 + x1) / 2, (y0 + y1) / 2, z); o.add(b); return b; };
-  t(-W, pu0, 0, H, PA); t(pu1, W, 0, H, PA); t(pu0, pu1, hp, H, PA); t(-W, pu0 - 0.06, 0, 0.3, zoc, -0.03); t(pu1 + 0.06, W, 0, 0.3, zoc, -0.03); t(-W - 0.03, W + 0.03, H, H + 0.16, local ? M.navy3 : M.cr, 0.0, 0.24);
+  t(-W, pu0, 0, H, PA); t(pu1, W, 0, H, PA); t(pu0, pu1, hp + 0.03, H, PA, -0.07, 0.12); t(-W, pu0 - 0.06, 0, 0.3, zoc, -0.03); t(pu1 + 0.06, W, 0, 0.3, zoc, -0.03); t(-W - 0.03, W + 0.03, H, H + 0.16, local ? M.navy3 : M.cr, 0.0, 0.24);
   const mar = local ? M.navy3 : M.cr; for (const x of [pu0 - 0.035, pu1 + 0.035]) o.add(caja(0.08, hp + 0.04, 0.17, mar, x, hp / 2 + 0.02, -0.04, 0.01)); o.add(caja(pu1 - pu0 + 0.15, 0.09, 0.18, mar, (pu0 + pu1) / 2, hp + 0.045, -0.04, 0.01));
   o.add(caja(pu1 - pu0 + 0.3, 0.07, 0.34, mat(0xd2cdbf, 0.9), (pu0 + pu1) / 2, 0.035, 0.14, 0.01));   // el escalón
   const cx = (pu0 + pu1) / 2, wp = pu1 - pu0;
@@ -33,7 +33,7 @@ function crearEsquina(tipo) {
     o.add(caja(0.66, 0.02, 0.3, mat(0x4d6b55, 0.95), cx, 0.08, 0.17, 0.008)); const mz = new THREE.Group(); mz.position.set(pu1 + 0.3, 0, 0.2); o.add(mz); mz.add(mesh(new THREE.CylinderGeometry(0.15, 0.11, 0.28, 20), mat(0xb8694a, 0.85), 0, 0.14, 0)); semilla = 5; for (let i = 0; i < 9; i++) { const a = i * 2.4; mz.add(mesh(new THREE.SphereGeometry(0.085 + az() * 0.03, 10, 8), i % 2 ? mat(0x4b8f3a, 0.85) : mat(0x6fae52, 0.85), Math.cos(a) * 0.09, 0.36 + az() * 0.16, Math.sin(a) * 0.09)); }
   } else {
     // adentro: oscuro a la mañana (cerrado) o la sala a la vista (de tarde, con la puerta abierta)
-    const osc = t(pu0, pu1, 0, hp, mat(0x22314c, 0.9), -0.55, 0.02); osc.userData.cierra = 1; ESQ.osc = osc;
+    const osc = t(pu0 - 0.45, pu1 + 0.45, 0, hp, mat(0x22314c, 0.9), -0.24, 0.02); osc.userData.cierra = 1; ESQ.osc = osc;
     const sala = new THREE.Group(); o.add(sala); ESQ.sala = sala; const ps = mesh(new THREE.PlaneGeometry(3.4, 2.6), M.pared, cx + 0.5, 1.3, -2.0); ps.castShadow = false; sala.add(ps); sala.add(caja(1.9, 1.5, 0.04, PANEL, cx + 0.5, 1.0, -1.95, 0.02)); const pp = mesh(new THREE.PlaneGeometry(3.4, 2), PISO, cx + 0.5, 0.004, -1.0); pp.rotation.x = -Math.PI / 2; sala.add(pp); for (const [x, r] of [[cx - 1.2, Math.PI / 2], [cx + 2.2, -Math.PI / 2]]) { const q = mesh(new THREE.PlaneGeometry(2, 2.6), M.pared, x, 1.3, -1.0); q.rotation.y = r; q.castShadow = false; sala.add(q); }
     HOJAL.position.set(pu1 - 0.01, 0, -0.05); o.add(HOJAL); const v = (w, h, x, y) => HOJAL.add(caja(w, h, 0.05, M.navy3, x, y, 0, 0.01));
     v(wp - 0.02, 0.09, -wp / 2 + 0.01, hp - 0.05); v(wp - 0.02, 0.16, -wp / 2 + 0.01, 0.09); v(0.09, hp, -0.05, hp / 2); v(0.09, hp, -wp + 0.065, hp / 2);

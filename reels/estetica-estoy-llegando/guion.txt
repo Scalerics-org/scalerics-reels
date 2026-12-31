@@ -1,4 +1,4 @@
-[guion tal como quedó en el video, 31-12 (r1) · sin narrador Orus, salvo la toma del cartel (Rasalgethi) · 53,0 s · parte 1 0-21,7 · cartel 21,7-24,0 · parte 2 24,0-50,2 · cierre 50,2-53 · parte 2 + cierre 29,0 s = 55 %. Las horas entre corchetes de abajo son las del plan; los tiempos reales, en NOTAS-constructor.md]
+[guion tal como quedó en el video, 31-12 (r2) · sin narrador Orus, salvo la toma del cartel (Rasalgethi) · 53,0 s · parte 1 0-21,7 · cartel 21,7-24,0 · parte 2 24,0-50,2 · cierre 50,2-53 · parte 2 + cierre 29,0 s = 55 %. Las horas entre corchetes de abajo son las del plan; los tiempos reales, en NOTAS-constructor.md]
 [parte 1 · el problema · "Lorena Estética", martes de enero]
 [0-4,2 · P1 · cuadro 0: "CENTROS DE ESTÉTICA" gigante (hasta 1,5 s) y después el chip "Martes, 15:00." · pantalla partida: arriba, Lorena en la puerta del gabinete, el celular en la mano, y la camilla pronta y vacía; abajo, Carolina en su casa, de buzo y con la toalla enroscada en la cabeza · ella ya está hablando, muy convencida]
 CAROLINA: Lore, estoy llegando.
@@ -22,17 +22,17 @@ MARÍA NOEL: Estoy llegando.
 MARIO: Estoy llegando.
 [María del Carmen, encantada, al suyo]
 MARÍA DEL CARMEN: Estoy en la esquina.
-[los tres quietos, el celular en la oreja · Lorena los mira desde la puerta · rótulo rojo apagado (2,2 s): "El último turno ya no entra: $ 1.800" / "Uno por semana: $ 7.200 menos al mes" · stinger]
+[los tres quietos, el celular en la oreja · Lorena los mira desde la puerta · rótulo rojo apagado (2,6 s): "25 min tarde: un turno menos" / "$ 1.800" / "Uno por semana: $ 7.200 al mes" · stinger]
 NARRADOR: Un aviso a tiempo más tarde.
 [cartel · 22,0-24,4 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un aviso" / "a tiempo" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución]
 [24,4-32,2 · Q1 · chip "Martes, 14:30." · la casa de Carolina, la misma toalla en la cabeza · le vibra el celular · celular a pantalla llena: "Hola, Carolina. Tu turno es a las 15:00. ¿Llegás en hora?" · [Llego en hora] [Llego tarde] [Hoy no puedo]]
-[Carolina baja el celular, se toca la toalla, mira la ventana]
+[Carolina baja el celular; los ojos suben a la toalla y vuelven, mira la ventana]
 CAROLINA: ¿Cómo sabe?
 [rótulo verde: "No sabe: pregunta."]
 CAROLINA (en off, sobre el celular): Llego tarde. Pero llego.
-[celular: toca [Llego tarde] → "¿A qué hora llegás?" → 15:25 → "A esa hora entra:" · "Limpieza exprés · 30 min · $ 1.000" · "Completa, otro día · $ 1.800" → toca la exprés: "Te esperamos 15:25 ✓"]
-[32,2-36,0 · Q2 · chip "14:31." · Lorena con la tablet · inserto: "15:25 Carolina ✓" · "16:00 María Noel ✓" · "16:20 Mario ✓" · "16:40 María del Carmen ✓" · "17:00 a 19:00 · completo ✓" · "19:00 Último turno ✓" · rótulo verde: "Si a alguna le cambia la hora, le avisa" (sigue sobre el plano siguiente) · chip "De 15:00 a 15:25: libre."]
+[celular: toca [Llego tarde] → "¿A qué hora llegás?" → 15:25 → "A esa hora entra:" · "Limpieza exprés · 30 min · $ 1.000" · "O completa, otro día · $ 1.800" → toca la exprés: "Te esperamos 15:25 ✓"]
+[32,2-36,0 · Q2 · chip "14:31." · Lorena con la tablet · inserto: "15:25 Carolina ✓" · "16:00 María Noel ✓" · "16:20 Mario ✓" · "16:40 María del Carmen ✓" · "17:00 a 19:00 · completo ✓" · "19:00 Último turno ✓" · rótulo verde: "Si a alguna le cambia la hora, le avisa" (sigue sobre el plano siguiente) · chip "Libre hasta 15:25."]
 LORENA: Tenemos veinticinco minutos.
 [Vale, muda, ya tiene el mate y el termo en la mano]
 [36,0-39,4 · Q3 · chip "15:25." · el MISMO encuadre de P3 · campanita · entra Carolina · el MISMO audio de P3]
@@ -50,7 +50,7 @@ CAROLINA: Estoy en la esquina.
 LORENA: ¿Qué esquina?
 [pausa de 0,5 s · el plano de Carolina se abre: está parada en la puerta de "Lorena Estética", cerrada · rótulo chico: "Turno de Carolina: 9:00"]
 CAROLINA: La tuya.
-[pausa de 0,8 s, sin música · Lorena se toca la toalla · muy convencida]
+[pausa de 0,8 s, sin música · Lorena mira para arriba, a su toalla · muy convencida]
 LORENA: Estoy llegando.
 [cierre · 49,5-52,5 · Lorena a cámara en el mostrador, peinada y con el uniforme · tarjeta "Comentá" / "LLEGANDO" (en el recuadro verde) / "y te mando cómo funciona para tu centro" · los últimos 1,6 s, abajo: "La agenda que pregunta antes" / "scalerics.com" en verde]
 LORENA: Comentá LLEGANDO y te mando cómo funciona. [el resto va en la tarjeta]

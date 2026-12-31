@@ -1,0 +1,49 @@
+[guion del guionista, 31-12 · segundos ESTIMADOS · sin narrador Orus, salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas y en un taller que se convierte en playa; la solución va en la interfaz recreada (el WhatsApp de diciembre, el turno, la revisión en la tablet) · 51,6 s · parte 1 0-22,3 · cartel 22,3-24,7 · parte 2 24,7-48,6 · cierre 48,6-51,6 · parte 2 + cierre 26,9 s = 52 %]
+[parte 1 · el problema · "Mecánica Óscar"]
+[0-4,7 · P1 · cuadro 0: "TALLERES MECÁNICOS" gigante arriba (hasta 1,5 s) y después el chip "Viernes 8 de enero, 17:30." · el auto blanco de Walter visto de atrás, con el baúl abierto y cargado hasta el techo: valijas, heladerita, reposeras, la punta de la sombrilla afuera · Walter a la izquierda, con la llave en la mano; Óscar a la derecha, con el mate · Graciela adentro, con lentes de sol · Walter ya está hablando]
+WALTER: Mañana salgo para Rocha. ¿Le pegás una mirada?
+[pausa de 0,6 s · Óscar mira la carga de abajo hasta arriba]
+ÓSCAR: ¿Una mirada?
+[4,7-7,9 · P2 · Maxi, con la linterna, busca un hueco en el baúl y no encuentra]
+MAXI: Jefe, ¿y la de auxilio?
+[Walter, servicial, apoyado en la carga]
+WALTER: Abajo de todo.
+[7,9-10,9 · P3 · sin voz · montaje, el mismo encuadre: las cosas salen del baúl a saltos y se juntan en el piso · chip "17:30." → "18:10." → "19:00." · la última en salir es la rueda de auxilio · en el portón asoman otros dos autos cargados, burbujas mudas: "¡Salgo mañana!" y "¡Yo también!"]
+[10,9-16,3 · P4 · Maxi, transpirado, con la rueda de auxilio parada al lado; le da una palmada: suena firme]
+MAXI: La de auxilio, perfecta.
+[pausa de 0,3 s · señala con la linterna el capó abierto: la correa, rajada]
+MAXI: La correa, no.
+[Óscar, serio, sin levantar la voz · chip "Correa: llega el lunes 11"]
+ÓSCAR: Así no salís. Llega el lunes.
+[la música se corta seca · Walter y Óscar se miran (0,4 s) · ¡FLOP!: atrás se abre sola una sombrilla · los dos giran la cabeza]
+[16,3-18,2 · P5a · la trampa · chip "Sábado, 9:00." · primer plano desde abajo: Walter en una reposera, lentes de sol, la sombrilla arriba, fondo celeste · olas y gaviota · habla por celular, feliz]
+WALTER: Sí, llegamos bárbaro.
+[18,2-22,3 · P5b · remate · la cámara se va para atrás y las olas se cortan: la playa está armada en el medio del taller, entre el elevador y las cubiertas · el auto blanco al lado, en el piso, con el capó abierto · Graciela en la otra reposera, con los pies en la heladerita · Óscar parado, con el mate, mirándolos · rótulo rojo apagado (2,2 s): "«Una mirada»: 1 h 30" / "9 en la semana: $ 21.600 sin cobrar"]
+GRACIELA: Se está bien acá.
+[stinger]
+NARRADOR: Un aviso en diciembre más tarde.
+[cartel · 22,3-24,7 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un aviso" / "en diciembre" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución]
+[24,7-31,3 · Q1 · chip "Antes: lunes 28 de diciembre." · la cocina de Walter · vibra el celular; lo lee en voz alta]
+WALTER: ¿Viajamos en enero?
+[Graciela, al lado de la mesada, ya sentada en la reposera, con los lentes de sol y la heladerita en la falda]
+GRACIELA: Yo ya estoy pronta.
+[el celular a pantalla llena (3,5 s) · "Mecánica Óscar" · "Hola, Walter. ¿Viajás en enero?" [Sí] [No] → toca "Sí" · "¿Qué día salís?" → "Sábado 9" · enorme: "Tu turno: lunes 4, 8:30" / "5 días antes" · "Revisión de viaje · $ 2.400" · toca [Reservar] → "Reservado ✓"]
+[31,3-38,2 · Q2 · chip "Lunes 4 de enero, 8:30." · el MISMO encuadre del cuadro 0, con el baúl abierto y vacío; Óscar con el mate, Maxi con la linterna]
+ÓSCAR: ¿Y la de auxilio?
+[Maxi levanta la rueda con una mano]
+MAXI: Abajo de nada.
+[el capó abierto, el mismo plano de P4, el mismo audio]
+MAXI: La correa, no.
+[Óscar, tranquilo, toma mate]
+ÓSCAR: Llega mañana.
+[la tablet a pantalla llena (1,8 s) · "SBC 4127 · Walter · viaja el sábado 9" · "Frenos ✓ Luces ✓ Cubiertas ✓" · "Auxilio ✓ Líquidos ✓ Batería ✓" · "Correa · $ 2.700 · Aprobada por Walter ✓" · enorme en verde: "Pronto: miércoles 6"]
+[38,2-40,4 · Q3 · sin voz · la tablet: "Revisiones de viaje · 4 al 8 de enero" · "Lun 2 · Mar 2 · Mié 2 · Jue 2 · Vie 1" · enorme en verde: "9 con turno" / "$ 21.600 cobrados"]
+[40,4-48,6 · Q4 · remate final · chip "Viernes 8 de enero, 17:30." · el MISMO encuadre del cuadro 0: el auto otra vez cargado hasta el techo, con la sombrilla afuera · Walter pasa a saludar, y la costumbre puede más · el MISMO audio de P1]
+WALTER: Mañana salgo para Rocha. ¿Le pegás una mirada?
+[pausa de 1,0 s, sin música · Óscar mira el auto: solo los ojos, de una punta a la otra · rótulo verde "Una mirada: 1 segundo"]
+ÓSCAR: Ya está. La mirada es gratis.
+[Walter se ríe, se da vuelta para irse · ¡FLOP! · la cámara gira: en el medio del taller, UNA reposera y la sombrilla abierta; Graciela, instalada · el MISMO audio de P5b]
+GRACIELA: Se está bien acá.
+[cierre · 48,6-51,6 · Óscar a cámara, sentado en la otra reposera, con el mate, la sombrilla arriba · tarjeta "Comentá" / "VIAJE" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · los últimos 1,6 s, abajo: "Aviso, turno y revisión antes del viaje" / "scalerics.com" en verde]
+ÓSCAR: Comentá VIAJE y te mando cómo funciona. [el resto va en la tarjeta]

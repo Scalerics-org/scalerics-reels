@@ -11,11 +11,11 @@ G1("l15a", ["Quince y", "veinticinco."], 80); G1("l15", ["[En punto.]"], 100);
 G1("c16", ["¿Y la gente?"], 104); G1("l17", ["[Llegando.]"], 112); G1("n18", ["Ni me [senté.]"], 104);
 G1("c19", ["[La tuya.]"], 88); G1("l20", ["Estoy", "[llegando.]"], 100);
 const ROT_ = {
-  plata1: crearRotulo([["El último turno ya no entra:", null, 58], ["$ 1.800", "#f08476", 150]], 60),
-  plata: crearRotulo([["El último turno ya no entra:", null, 58], ["$ 1.800", "#f08476", 150], ["Uno por semana:", null, 56], ["$ 7.200 menos al mes", "#f08476", 76]], 60),
+  plata1: crearRotulo([["25 min tarde: un turno menos", null, 56], ["$ 1.800", "#f08476", 150]], 60),
+  plata: crearRotulo([["25 min tarde: un turno menos", null, 56], ["$ 1.800", "#f08476", 150], ["Uno por semana:", null, 56], ["$ 7.200 al mes", "#f08476", 88]], 60),
   q1: crearRotulo([["No sabe: pregunta.", VERDE, 90]], 74),
   q2: crearRotulo([["Si a alguna le cambia", null, 74], ["la hora, le avisa", VERDE, 86]], 64),
-  q5: crearRotulo([["Turno de Carolina: 9:00", null, 58]], 56),
+  q5: crearRotulo([["Turno de Carolina:", null, 52], ["9:00", null, 74]], 50),
   en: crearRotulo([["Al trabajo:", null, 50]], 44), em: crearRotulo([["Al dentista:", null, 50]], 44), ek: crearRotulo([["A la hija:", null, 50]], 44),
 };
 // ================= CÁMARAS =================
@@ -63,7 +63,7 @@ const CAM_4B = [0.78, 1.95, 4.3, 0.8, 1.12, 0.1, 52];                 // por enc
 const CAM_4S = [LOR_4.x + 0.02, 1.45, 2.6, LOR_4.x + 0.02, 1.42, 0.6, 42];
 const CAM_5 = [0.78, 1.3, 4.4, 0.78, 1.06, 0, 57];                     // los tres, de frente
 const CAM_Q2 = [LOR_T.x + 0.05, 1.45, 3.7, LOR_T.x + 0.05, 1.32, 0.9, 45], CAM_Q2R = [LOR_T.x + 0.31, 1.45, 4.1, LOR_T.x + 0.35, 1.36, 0.8, 50];
-const CAM_Q4C = [0.42, 1.42, 4.0, 0.44, 1.26, 0.2, 52.5];
+const CAM_Q4C = [0.5, 1.42, 4.0, 0.52, 1.26, 0.2, 52.5];
 const CAM_L1 = [XL + 0.05, 1.45, 2.85, XL + 0.02, 1.44, 0, 43], CAM_L2 = [XL, 1.47, 2.6, XL, 1.46, 0, 43];
 const CAM_C = [0.68, 2.35, 4.6, 0.68, 1.03, 2.0, 50];
 const fijo = (T0, C, T1, k = 0.05) => [[T0, ...C], [T1, ...push(C, k)]];
@@ -88,7 +88,7 @@ const PLANOS = [
   ["Q2", T.q2, fijo(T.q2, CAM_Q2, T.q2i, 0.04)],
   ["Q2i", T.q2i, "pantalla"],
   ["Q2r", T.q2r, fijo(T.q2r, CAM_Q2R, T.q3, 0.03)],
-  ["Q3", T.q3, { abre: 1, C: [[T.q3, ...CAM_4], [T.l15 + CORTE.l15 - 0.12, ...push(CAM_4, 0.03)], [T.l15 + CORTE.l15 + 0.3, XS + 0.36, 1.52, 3.65, XS + 0.37, 1.5, ZP, 49], [T.q4, XS + 0.36, 1.52, 3.65, XS + 0.37, 1.5, ZP, 49]] }],
+  ["Q3", T.q3, { abre: 1, C: [[T.q3, ...CAM_4], [T.l15 + CORTE.l15 - 0.12, ...push(CAM_4, 0.03)], [T.l15 + CORTE.l15 + 0.3, XS + 0.35, 1.5, 3.78, XS + 0.355, 1.5, ZP, 49], [T.q4, XS + 0.35, 1.5, 3.78, XS + 0.355, 1.5, ZP, 49]] }],
   ["Q4", T.q4, fijo(T.q4, CAM_3, T.q4b, 0.05)],
   ["Q4b", T.q4b, fijo(T.q4b, CAM_4B, T.q4c, 0.04)],
   ["Q4c", T.q4c, fijo(T.q4c, CAM_Q4C, T.q5, 0.04)],

@@ -40,12 +40,15 @@ function crearToalla() {
   const g = new THREE.Group(), R = 0.3, CC = R * 0.92, m = new THREE.MeshStandardMaterial({ color: 0xfaf7ec, roughness: 1, bumpMap: RIZO, bumpScale: 1.6, side: THREE.DoubleSide }), m2 = new THREE.MeshStandardMaterial({ color: 0xeee9da, roughness: 1, bumpMap: RIZO, bumpScale: 1.6 });
   const cas = new THREE.Group(); cas.position.set(0, CC + 0.012, -0.02); cas.rotation.x = -0.5; g.add(cas);
   // el casquete: pliegues en diagonal que van de la frente a la nuca
-  const geo = new THREE.SphereGeometry(1, 72, 34, 0, Math.PI * 2, 0, Math.PI * 0.6), ps = geo.attributes.position;
+  const geo = new THREE.SphereGeometry(1, 72, 34, 0, Math.PI * 2, 0, Math.PI * 0.5), ps = geo.attributes.position;
   for (let i = 0; i < ps.count; i++) { const x = ps.getX(i), y = ps.getY(i), z = ps.getZ(i), a = Math.atan2(x, z), l = Math.sqrt(Math.max(0, 1 - y * y)); const f = 1 + 0.045 * l * Math.pow(Math.abs(Math.sin(a * 3.5 + y * 2.2)), 0.6); ps.setXYZ(i, x * R * 1.1 * f, y * R * 1.12, z * R * 1.12 * f); }
   geo.computeVertexNormals(); cas.add(mesh(geo, m));
-  // el borde grueso: dos vueltas que se cruzan en la frente
-  const aro = (rx, y0, dy, dz, r, mm) => { const P = []; for (let i = 0; i <= 40; i++) { const a = Math.PI + (i / 40) * Math.PI * 2; P.push([Math.sin(a) * rx, y0 + dy * Math.sin(a), Math.cos(a) * rx + dz]); } const o = retorcido(P, () => r, 7, 2, mm, 120, 16, 0.12); cas.add(o); };
-  aro(R * 1.11, -0.035, 0.02, 0, 0.05, m); aro(R * 1.1, 0.03, -0.025, 0, 0.05, m2);   // (r1) hundidos en el casquete, la costura en la nuca
+  // (r2) el borde: UN solo rollo cerrado (torno) que nace adentro del casquete y vuelve a entrar en la cabeza: sin ranura ni reverso a la vista. Los pliegues, en diagonal
+  const P = [[0.9, 0.13], [1.08, 0.115], [1.17, 0.08], [1.215, 0.03], [1.2, -0.02], [1.13, -0.06], [1.03, -0.07], [0.9, -0.05]], cu = new THREE.SplineCurve(P.map(([r, y]) => new THREE.Vector2(r * R, y)));
+  const bg = new THREE.LatheGeometry(cu.getPoints(26), 120), bp = bg.attributes.position;
+  for (let i = 0; i < bp.count; i++) { const x = bp.getX(i), y = bp.getY(i), z = bp.getZ(i), a = Math.atan2(x, z), r = Math.hypot(x, z), k = cl((r / R - 0.98) / 0.16), f = 1 + 0.05 * k * (Math.pow(Math.abs(Math.sin(a * 3 + y * 14 + 0.9)), 0.5) - 0.75); bp.setXYZ(i, x * f, y + 0.014 * Math.sin(a + 0.6), z * f); }
+  bg.computeVertexNormals(); { const n = bg.attributes.normal, w = 27; for (let j = 0; j < w; j++) { const e = 120 * w + j, q = V3(n.getX(j) + n.getX(e), n.getY(j) + n.getY(e), n.getZ(j) + n.getZ(e)).normalize(); n.setXYZ(j, q.x, q.y, q.z); n.setXYZ(e, q.x, q.y, q.z); } }
+  cas.add(mesh(bg, m));
   // el rollo: nace en la frente, sube, y cae hacia atrás y a un costado
   g.add(retorcido([[0.0, CC + 0.2, 0.27], [0.0, CC + 0.37, 0.2], [0.02, CC + 0.47, 0.02], [0.07, CC + 0.41, -0.2], [0.11, CC + 0.22, -0.35], [0.12, CC + 0.0, -0.39]], (u) => (u < 0.12 ? lerp(0.05, 0.1, u / 0.12) : u < 0.55 ? lerp(0.1, 0.115, (u - 0.12) / 0.43) : lerp(0.115, 0.05, (u - 0.55) / 0.45)), 5, 3, m, 110, 30, 0.2));
   return sombras(g);
@@ -59,5 +62,5 @@ const SECADOR = GRUPO(); { const a = mat(0xe4e0cf, 0.35), b = M.navy; const c = 
 const LLAVES = GRUPO(); { const br = mat(0xc9a84a, 0.35, { metalness: 0.6 }); LLAVES.add(caja(0.014, 0.03, 0.09, br, 0, 0, 0.045, 0.003)); const a = mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.012, 18).rotateZ(Math.PI / 2), br, 0, 0, 0.105); LLAVES.add(a); LLAVES.add(mesh(new THREE.TorusGeometry(0.036, 0.005, 6, 20), M.acero, 0, -0.045, 0.105)); LLAVES.add(caja(0.05, 0.09, 0.014, M.gd, 0, -0.12, 0.105, 0.01)); LLAVES.add(caja(0.018, 0.09, 0.005, br, 0.03, -0.11, 0.11, 0.002)); sombras(LLAVES); }
 // ---- la tablet de Lorena, el mate y el termo ----
 const agendaT = lienzo(960, 1200, () => {});
-const TABLET = GRUPO(); TABLET.add(caja(0.3, 0.38, 0.016, M.cr2, 0, 0, 0, 0.02)); TABLET.add(plano(0.272, 0.34, agendaT, 0, 0, 0.0088, true)); sombras(TABLET); TABLET.children[1].castShadow = false;
+const TABLET = GRUPO(); TABLET.add(caja(0.3, 0.38, 0.016, M.navy3, 0, 0, 0, 0.02)); TABLET.add(plano(0.272, 0.34, agendaT, 0, 0, 0.0088, true)); sombras(TABLET); TABLET.children[1].castShadow = false; TABLET.add(caja(0.274, 0.354, 0.006, M.cr2, 0, 0, -0.0075, 0.014)); TABLET.add(caja(0.05, 0.05, 0.008, M.navy, 0.09, 0.13, -0.0095, 0.012)); TABLET.add(mesh(new THREE.SphereGeometry(0.011, 12, 8), M.acero, 0.09, 0.13, -0.0135));   // (r2) funda clara con borde navy y cámara
 const MATE = crearMate(), TERMO = crearTermo(MARCA.cr, MARCA.navy2); scene.add(MATE, TERMO);
