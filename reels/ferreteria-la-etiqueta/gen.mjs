@@ -288,11 +288,11 @@ teclas(T.p5 + 0.02, 0.36, -39); pip(T.cobra, -38); s("sfx/bsb-cajoncito.wav", T.
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -43 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.06 + LEN.nar + 0.45)]);
-s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.3, techo: -40, sinDuck: true });
+s("bgm/pizzicato.wav", P1, 0, { desde: 4.0, dur: r2(P2 - P1), fi: 0.15, fin: 0.12, techo: -40, sinDuck: true });
 for (const d of [0.1, CON + 0.02, MAS + 0.02]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.12, 0, { techo: -42 });
 // ---- parte 2 ----
-lleno(P2 + 0.1, r2(T.g2b + LEN.g2 + 0.04), 0.8, -43, { fi: 0.3, fin: 0.02 }); calle(T.q1, T.q1t, -50); voz("n14", T.n14, 0.5);
+lleno(P2 - 0.24, r2(T.g2b + LEN.g2 + 0.04), 0.8, -43, { fi: 0.08, fin: 0.02 }); calle(T.q1, T.q1t, -50); voz("n14", T.n14, 0.5);
 corte(T.q1t, -46); tic(T.q1t + 0.12); ding(T.cam, -39); for (const d of [0.45, 0.62, 0.79]) tic(T.cam + d); voz("g15", T.g15, 0.5); corte(T.q1u, -46); s("sfx/glitch-1.mp3", T.q1u + 0.1, 0, { techo: -42, dur: 0.3, fin: 0.12 }); toque(T.toca, -36); ding(T.toca + 0.14, -38);
 corte(T.q1i, -47); s("sfx/bsb-impresora.wav", T.q1i + 0.04, 0, { techo: -38, dur: 0.78, fin: 0.1 });
 corte(T.q2, -46); calle(T.q2, T.q4, -50); riel(T.sale, -38); riel(T.entra + 0.1, -38); s("sfx/k-metal-click.wav", T.entra + 0.32, 0, { techo: -42 }); corte(T.q2b, -47); pip(T.salta, -37); tic(T.salta + 0.02);

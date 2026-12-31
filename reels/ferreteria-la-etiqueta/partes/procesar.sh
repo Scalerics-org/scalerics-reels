@@ -45,7 +45,7 @@ for f in assets/voice/*.wav; do
   python3 partes/entrada.py $f; python3 partes/desclic.py $f; python3 partes/deglitch.py $f $f > /dev/null   # (r1) el silenceremove de acá arriba vuelve a dejar la muestra en cero
 done
 # (r1) la "S" de "Subió" quedó baja en la toma: +9 dB solo en ese tramo
-ffmpeg -loglevel error -y -i assets/voice/s7.wav -af "volume='1+2.0*clip((t-0.42)/0.03,0,1)*clip((0.665-t)/0.03,0,1)':eval=frame" -ar 48000 -ac 1 partes/tmp/n.wav && mv partes/tmp/n.wav assets/voice/s7.wav
+ffmpeg -loglevel error -y -i assets/voice/s7.wav -af "asetnsamples=n=48:p=0,volume='1+2.0*clip((t-0.42)/0.03,0,1)*clip((0.655-t)/0.02,0,1)':eval=frame" -ar 48000 -ac 1 partes/tmp/n.wav && mv partes/tmp/n.wav assets/voice/s7.wav
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};

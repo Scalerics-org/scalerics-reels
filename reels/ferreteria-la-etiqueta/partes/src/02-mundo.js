@@ -34,7 +34,7 @@ const HERR = new THREE.Group(); FERR.add(HERR);
   const llave = () => { const g = new THREE.Group(); g.add(caja(0.045, 0.36, 0.022, M.metal, 0, 0, 0, 0.012)); for (const s of [-1, 1]) { const a = mesh(new THREE.TorusGeometry(0.05, 0.019, 10, 28, s > 0 ? 4.6 : 6.28), M.metal, 0, s * 0.22, 0); a.rotation.z = s > 0 ? 2.4 : 0; g.add(a); } return g; };
   const cinta = () => { const g = new THREE.Group(); g.add(caja(0.17, 0.17, 0.06, M.g, 0, 0, 0, 0.04)); const c = cil(0.05, 0.05, 0.064, M.navy, 28); c.rotation.x = Math.PI / 2; g.add(c); g.add(caja(0.03, 0.1, 0.004, M.latón, 0.08, -0.11, 0, 0.001)); return g; };
   const nivel = () => { const g = new THREE.Group(); g.add(caja(0.6, 0.085, 0.04, M.g, 0, 0, 0, 0.012)); g.add(caja(0.13, 0.05, 0.044, M.cr, 0, 0, 0, 0.012)); for (const s of [-1, 1]) g.add(caja(0.07, 0.05, 0.044, M.navy, s * 0.22, 0, 0, 0.012)); return g; };
-  for (const [f, x, y, r, k] of [[martillo, -1.05, 1.95, 0.12, 1.15], [serrucho, -1.02, 2.42, 0.1, 1.1], [cinta, 1.62, 1.72, 0.1, 1.2], [martillo, 1.3, 2.3, -0.1, 1.1], [nivel, -1.95, 1.75, 0.06, 1.1], [llave, 0.98, 2.36, 0.15, 1.1], [llave, -0.62, 1.86, -0.1, 1.05], [serrucho, 1.75, 2.4, 0.05, 1.0]]) { const g = f(); g.position.set(x, y, ZB + 0.03); g.rotation.z = r; g.scale.setScalar(k); HERR.add(g); }
+  for (const [f, x, y, r, k] of [[martillo, -1.05, 1.95, 0.12, 1.15], [serrucho, -1.02, 2.42, 0.1, 1.1], [cinta, 1.62, 1.72, 0.1, 1.2], [martillo, 1.3, 2.3, -0.1, 1.1], [nivel, -1.95, 1.75, 0.06, 1.1], [llave, 0.98, 2.36, 0.15, 1.1], [llave, -0.5, 2.03, -0.1, 1.0], [serrucho, 1.75, 2.4, 0.05, 1.0]]) { const g = f(); g.position.set(x, y, ZB + 0.03); g.rotation.z = r; g.scale.setScalar(k); HERR.add(g); }
   sombras(HERR); fusionar(HERR);
 }
 { // el mostrador: tapa de madera, frente navy, zócalo verde
@@ -119,7 +119,7 @@ function ponerVisor(s, c = "#efeee5") { const k = s + c; if (k === claveVis) ret
   REG.add(caja(0.38, 0.15, 0.36, cr, 0, 0.075, 0, 0.025)); REG.add(caja(0.33, 0.085, 0.012, mat(0xd2cdba, 0.6), 0, 0.07, 0.181, 0.01)); REG.add(caja(0.09, 0.016, 0.02, M.navy2, 0, 0.085, 0.19, 0.006));
   const tp = caja(0.36, 0.05, 0.2, cr, 0, 0.165, -0.06, 0.02); tp.rotation.x = -0.32; REG.add(tp);
   const tecl = new THREE.Group(); tecl.position.set(0, 0.195, -0.06); tecl.rotation.x = -0.32; REG.add(tecl); for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { const b = cil(0.016, 0.016, 0.012, i === 4 && j === 0 ? M.g : n3, 14); b.position.set(-0.12 + i * 0.06, 0, -0.06 + j * 0.055); tecl.add(b); }
-  REG.add(caja(0.05, 0.12, 0.05, n3, 0, 0.19, 0.09, 0.01));
+  REG.add(cajaS(0.05, 0.12, 0.024, n3, 0, 0.185, 0.055));   // (r2) el poste del visor, atrás: la arista de la caja redondeada se colaba por delante del 820
   const v = new THREE.Group(); v.position.set(0, 0.25, 0.1); REG.add(v); v.add(caja(VW + 0.036, VH + 0.036, 0.05, M.navy, 0, 0, 0, 0.018)); v.add(plano(VW, VH, visT, 0, 0, 0.032, true)); REG.userData.visor = v;
   sombras(REG);
 }

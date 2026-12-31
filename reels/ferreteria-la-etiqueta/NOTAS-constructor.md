@@ -86,3 +86,17 @@ Mp4 de REVISIÓN: 15 fps, 783 cuadros, -14,0 LUFS, pico -3,0 dBTP, loudnorm line
 - **Pasadas:** 1 (mp4 anterior, cada 0,5 s y 8 cuadros por corte): la "S" de PESOS tapada, la mano de P2s metida en el mostrador, rulos como baldosas, burbuja sobre el marco. 2 (mp4 vigente, cada 0,5 s desde 0,25 y un cuadro por lado de los 29 cortes): sin defectos nuevos.
 - **Sin hacer:** B3 (mancha del chaleco en el hombro de Gustavo) y B6 (boca de Susana de perfil).
 - **Dudoso:** nadie escuchó las voces · en P4b Susana sigue algo cortada a la izquierda y arriba queda una franja crema · en Q2b hay tablero liso arriba · "¿No tenés más chico?" tapa parte del marco al final · en Q4d el billete sobre el mostrador se ve diminuto.
+
+# Retoque r2 (31-12; mismas voces y mismos tiempos). Manda sobre lo de arriba
+- **"Subió." sin clic:** el refuerzo de la S va ahora muestra a muestra (`asetnsamples=n=48`, `partes/procesar.sh`). Control: `python3 partes/iris.py`.
+- **La raya del "2" (B9):** no era la tipografía. La arista del poste del visor (caja redondeada, detrás) se colaba por delante; ahora es una caja recta más atrás (`REG`, 02-mundo.js). Además, los "2" dibujados en lienzo llevan un trazo del mismo color que cierra la unión de sus contornos (01-head.js).
+- **Q4b (N1, N2, N3, N8):** Susana toma el borde de abajo del billete con el pulgar adelante y el índice atrás; la caja sigue en su lugar y el billete la tapa al subir; cámara más alta (y 1,85, igual en Q4g): el pelo no toca la chapita. Burbuja final de 56 px, a la derecha: no toca el precio del marco.
+- **Q4 (N4, N7):** Susana entera, marco arriba, menos pared; arranca de 3/4. **Q4d (N10):** misma corrección; sin exhibidor (vuelve recién en el cierre).
+- **N6:** los giros de Gustavo duran 0,28 s. **N9:** todos los rulos con el mismo tono y forma. **B3:** sisas del chaleco más chicas: el pico casi no se ve.
+- **Paso del cartel a la parte 2:** la música entra antes; el bache queda en un solo tramo de 50 ms a -51 dB (era -58/-68 durante 0,15 s).
+- La llave colgada a la izquierda, 17 cm más arriba: parecía salir de la cabeza de Susana. `fuentes.md`: sin `k-book_place_1`.
+- **Sin hacer:** `T.r12` (alarga 0,23 s y bajaría la parte 2 + cierre del 51 %) · B6, boca de Susana de perfil.
+- **Portada** rehecha, sin la raya.
+- **Render FINAL a 30 fps, el que vale** (posterior al último cambio): h264 1080x1920 + aac, 1577 cuadros, 52,57 s, -14,0 LUFS, pico -3,2 dBTP, normalización lineal; 9 min 27 s de render. `check` 0 errores. Voz-resto mínimo 14,0 LU (mediana 23,2); sin voz, máximo -31,2. Audio alineado con la mezcla (0 ms). Sincronía, por los cuadros: 540 en 19,200 (beat 19,20) · 900 en 35,200 (35,18) · tilde en 31,133 (31,11).
+- Mirado cada 0,5 s y 8 cuadros por corte y cambio, las nueve hojas: sin defectos nuevos.
+- **Dudoso:** nadie escuchó las voces ("¿Cuál?", "La de arriba.", "Uh.", "Comentá") · el billete en Q4d se ve diminuto · la burbuja final toca el marco de madera, no el precio.

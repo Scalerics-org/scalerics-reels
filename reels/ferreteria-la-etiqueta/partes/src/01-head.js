@@ -57,6 +57,8 @@ const caja = (w, h, d, m, x, y, z, r = 0.02) => mesh(rbox(w, h, d, r, 2), m, x, 
 const cajaS = (w, h, d, m, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z);
 const lienzo = (w, h, dibujo) => {
   const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+  // (r2) el "2" de Lexend variable son dos contornos solapados y el antialias dejaba una raya fina en la unión: un trazo del mismo color la tapa
+  { const ft = x.fillText.bind(x); x.fillText = (s, X, Y) => { ft(s, X, Y); if (/2/.test(s) && /Lexend/.test(x.font)) { const px = parseFloat(x.font.match(/([\d.]+)px/)[1]); x.save(); x.setLineDash([]); x.lineJoin = "round"; x.strokeStyle = x.fillStyle; x.lineWidth = Math.max(1.5, px * 0.014); x.strokeText(s, X, Y); x.restore(); } }; }
   dibujo(x, w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData = { c, x }; return t;
 };
