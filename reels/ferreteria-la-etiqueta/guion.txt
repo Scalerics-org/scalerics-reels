@@ -1,0 +1,56 @@
+[guion del guionista, 31-12 · segundos ESTIMADOS · sin narrador Orus, salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas y en una etiqueta que es una pila de capas; la solución va en la interfaz recreada (la lista cargada en la tablet, la tira de etiquetas) · 51,6 s · parte 1 0-21,9 · cartel 21,9-24,3 · parte 2 24,3-48,6 · cierre 48,6-51,6 · parte 2 + cierre 27,3 s = 53 %]
+[parte 1 · el problema · "Materiales Gustavo", el mostrador]
+[0-4,4 · P1 · cuadro 0: "FERRETERÍAS" gigante arriba (hasta 1,5 s) y después el chip "Viernes, 11:00." · abajo, enorme, el exhibidor de candados con su etiqueta, "$ 540", gorda como un taco de papel, con una punta despegada; al lado, el visor de la caja: "820" · Susana señala la etiqueta con el dedo · Gustavo, atrás, con la mano en la caja; Rulo espera su turno con otro candado en la mano · ella ya está hablando]
+SUSANA: Acá dice otro precio.
+[Gustavo mira el visor, mira la etiqueta · derecho, sin discutir: es su regla]
+GUSTAVO: Vale lo que dice la etiqueta.
+[4,4-9,4 · P2 · Susana, sin querer, tira de la punta despegada: la etiqueta sale entera y abajo hay otra: "$ 380" · ella queda con la de $ 540 en la mano]
+SUSANA: ¿Cuál?
+[pausa de 0,3 s]
+GUSTAVO: La de arriba.
+[Susana, muy prolija, despega también esa: "$ 220"]
+SUSANA: Ahora es esta.
+[9,4-12,0 · P3 · Rulo se asoma por atrás, con el candado en alto, interesadísimo]
+RULO: Seguí, que llevo dos.
+[rasgado · "$ 98" · rasgado]
+[12,0-19,0 · P4 · la última: amarillenta, escrita a marcador: "N$ 18.000" · la música se corta seca · los cuatro la miran (0,8 s)]
+SUSANA: Uh. Subió.
+[Gustavo se acerca; la conoce: es la letra del padre]
+GUSTAVO: Nuevos pesos.
+[Nahuel, 22 años, asomado por el costado]
+NAHUEL: ¿Nuevos?
+GUSTAVO: Viejos.
+[rótulo crema, 1,6 s: "N$ 18.000 de 1992 = $ 18 de hoy"]
+[pausa de 0,7 s · Susana mira la etiqueta, mira a Gustavo · dulce, decidida]
+SUSANA: Me llevo este.
+[19,0-21,9 · P5 · remate del remate · Gustavo cobra lo que decía a la vista: el visor pasa de "820" a "540" · rótulo rojo apagado (≥ 2,2 s): "El candado cuesta $ 570. Salió $ 540." / "8 ventas por día a precio viejo: $ 30.000 menos al mes" · atrás, Rulo ya está con la uña en la etiqueta de al lado]
+RULO: A ver el taladro.
+[stinger]
+NARRADOR: Una sola etiqueta más tarde.
+[cartel · 21,9-24,3 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una sola" / "etiqueta" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución]
+[24,3-31,3 · Q1 · chip "Lunes, 18:00. Lista nueva." · el mostrador; Nahuel, resignado, con un rollo de etiquetas en cada mano; Gustavo con la tablet]
+NAHUEL: ¿Cambio las mil doscientas?
+[la tablet a pantalla llena (2,4 s): "Lista del proveedor · cargada ✓" · "1.200 productos" · "Cambian 38" enorme · "Candado 50 mm · $ 820 → $ 900" · "Rige: mañana, 7:30" · "Caja ✓ · Mostrador ✓"]
+GUSTAVO: Treinta y ocho.
+[segunda pantalla (1,8 s): "Debajo del costo: 1" · "Canilla de jardín" · "Cuesta $ 480 · Se vende a $ 450" · el dedo toca: "Nuevo precio $ 690 ✓"]
+[la impresora saca una tira cortita de etiquetas (0,9 s) · Nahuel la mira y sonríe]
+[31,3-34,4 · Q2 · sin voz · chip "Martes, 7:20." · el riel nuevo del exhibidor: Nahuel desliza la etiqueta vieja hacia afuera y entra la nueva, "$ 900" · el chip pasa a "7:30": el visor de la caja y la tablet del mostrador saltan juntos a "900" · rótulo verde "Lo cargás una vez" / "Etiquetas: 38 de 38 ✓"]
+[34,4-41,0 · Q3 · chip "Martes, 11:00." · el MISMO encuadre del cuadro 0 · la etiqueta "$ 900", el visor "900" · Susana mira una, mira el otro; casi decepcionada]
+SUSANA: Acá dice lo mismo.
+[por costumbre, desliza la etiqueta hacia afuera: abajo, la madera pelada]
+SUSANA: ¿Y abajo?
+GUSTAVO: Madera.
+[Rulo, atrás, con su candado]
+RULO: ¿No baja más?
+[Nahuel vuelve a poner la etiqueta en el riel]
+[41,0-48,6 · Q4 · remate final · Susana guarda su candado y levanta la vista: colgada atrás de la caja, en un marco con chapita "La de papá", la etiqueta "N$ 18.000" · el MISMO audio de P1]
+SUSANA: Acá dice otro precio.
+[Gustavo, orgulloso, sin darse vuelta a mirar cuál · el MISMO audio de P1]
+GUSTAVO: Vale lo que dice la etiqueta.
+[Susana abre la cartera y apoya en el mostrador, estirándolo con la mano, un billete viejo: "100.000 NUEVOS PESOS"]
+[pausa de 0,9 s, sin música · Gustavo mira el billete, mira el marco, mira el billete]
+GUSTAVO: ¿No tenés más chico?
+[los dos quietos, 0,6 s]
+[cierre · 48,6-51,6 · Gustavo a cámara, el exhibidor con la etiqueta "$ 900" al lado · tarjeta "Comentá" / "ETIQUETA" (en el recuadro verde) / "y te mando cómo funciona para tu ferretería" · los últimos 1,6 s, abajo: "Un precio, igual en la caja y en la góndola" / "scalerics.com" en verde]
+GUSTAVO: Comentá ETIQUETA y te mando cómo funciona. [el resto va en la tarjeta]
