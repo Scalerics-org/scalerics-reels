@@ -47,4 +47,5 @@ Ninguna. Chat, videollamada y celular genéricos.
 ## Voces y sonido
 Inés Sulafat · Gerardo Zubenelgenubi · Walter Umbriel · Graciela Gacrux · Bruno Schedar · cartel Rasalgethi (toma nueva).
 - **Mugido:** "Cow mooing in south of France (Limousin)", autor felix.blume, sitio Freesound (163727), licencia **CC0 1.0** (la página enlaza a creativecommons.org/publicdomain/zero/1.0). https://freesound.org/people/felix.blume/sounds/163727/ Bajado el 31-12-2026 en la versión de escucha de la página (mp3 128 kbps; el original pide cuenta). Archivos `assets/sfx/fs-mugido.wav` (P4) y `fs-mugido-corto.wav` (Q5): el mismo mugido real, acortado por el medio; nada sintetizado.
+- `k-book_place_1.wav` (el cuerpo del TOC): Kenney, pack "RPG Audio", https://kenney.nl/assets/rpg-audio, CC0 1.0.
 - El resto, del repo: créditos en `vete-cohetes/fuentes.md`, `vete-cuanto-pesa/fuentes.md` y `dist-la-factura/fuentes.md`.

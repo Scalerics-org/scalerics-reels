@@ -27,7 +27,7 @@ v 07-ines-b     i7  1.05  0.74:1.76:0.34      # "Walter. Es una vaca."
 v 08-walter-b   w8  1.0                       # "Es de mi cuñado."
 v 09-graciela-b gr9 0.96                      # "Yo tenía turno."
 v 10-narrador-b narrador 1.10                 # el cartel
-v 11-bruno-b    b11 1.0                       # "Para eso hay turno."
+v 11-bruno-f    b11 1.27  0.76:1.43:0.0 1.86:2.43:0.0                      # "Para eso, hay turno." (toma nueva r1)
 v 12-graciela-a gr12 1.0                      # "¿Ya?"
 v 13-gerardo-a  g13 1.08                      # "En diez minutos entran tres."
 v 14-ines-d     i14 1.02  1.04:1.32:0.18      # "Esa la quiero ver. Traelo mañana."
@@ -36,6 +36,8 @@ v 16-walter-b   w16 1.0                       # "Tiene turno."
 v 17-ines-b     i17 1.0                       # "Que pase." (gen.mjs la pone lejos: pasabajos)
 v 18-bruno-b    b18 1.0                       # "No pasa."
 v 19-ines-b     i19 1.06                      # "Comentá PREGUNTITA y te mando cómo funciona."
+# (r1) "¿Ya?": solo los primeros 0,36 s (la toma sigue con una segunda sílaba)
+ffmpeg -loglevel error -y -i assets/voice/gr12.wav -af "atrim=0:0.36,afade=t=out:st=0.335:d=0.025" partes/tmp/ya.wav && mv partes/tmp/ya.wav assets/voice/gr12.wav
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i $f -af "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse" -ar 48000 -ac 1 partes/tmp/n.wav

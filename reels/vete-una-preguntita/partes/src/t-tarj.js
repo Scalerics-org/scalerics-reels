@@ -134,7 +134,7 @@ function hablar(g, per, s, orden = 1, dx = 0, dy = 0) {
   if (cy - H / 2 < 205) AVISOS.push(`burbuja de ${per.cfg.nombre} no entra: arriba en ${Math.round(cy - H / 2)} px`);
   if (mx < 70 || mx > 1010 || hy < 0 || my > 1850) AVISOS.push(`${per.cfg.nombre} cortado/afuera mientras habla: boca ${Math.round(mx)},${Math.round(my)}`);
 
-  const cf = Math.max(cy, H / 2 + (PROY ? PROY[1] + (PROY[1] ? 40 : 290) : 290)); ponerGlobo(g, hx + dx, cf, s, [hx, Math.max(hy + 6, cf + H / 2 + 52)], orden);   // si no entra arriba, la cola igual baja hasta la frente
+  const cf = Math.max(cy, H / 2 + (PROY ? PROY[1] + (PROY[1] ? 95 : 290) : 290)); ponerGlobo(g, hx + dx, cf, s, [hx, Math.max(hy + 6, cf + H / 2 + 52)], orden);   // si no entra arriba, la cola igual baja hasta la frente
 }
 
 M.gaz = mat(0x365f28, 0.85); M.acero = mat(0xb9bec4, 0.45, { metalness: 0.35 }); M.goma = mat(0xe4e0d0, 0.95); M.kraft = mat(0xc9a774, 0.85);

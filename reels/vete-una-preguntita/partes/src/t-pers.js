@@ -3,16 +3,18 @@
 // =====================================================================================================
 const PJ = (c, extra = {}) => crearPersonaje({ ...c, dedos: true, parpadeoCada: 999, labioContorno: true, ...extra });
 const bruno = PJ(ELENCO.bruno), gerardo = PJ(ELENCO.gerardo, { camisa: 0x365f28, cuello: 0x365f28 }), ines = PJ(ELENCO.ines, { sinFlequillo: true }), walter = PJ(ELENCO.walter, { cuello: null, corbata: null }), graciela = PJ(ELENCO.clienta, { lentesSimples: true });
-for (const b of walter.brazos) if (b.puno) b.puno.visible = false;
+for (const b of walter.brazos) if (b.puno) { b.puno.visible = true; b.puno.material = M.navy2; }
 const TODOS = [bruno, gerardo, ines, walter, graciela];
 ines.cabeza.traverse((o) => { if (o.isMesh && o.material?.color?.getHex?.() === 0x5a4636) o.position.y -= 0.03; });
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 // el estetoscopio navy de Inés (al cuello)
 const ESTET = new THREE.Group(); ines.cuerpo.add(ESTET);
-{ const pts = [V3(-0.05, 0.31, 0.19), V3(-0.1, 0.44, 0.14), V3(-0.1, 0.53, 0.0), V3(0, 0.55, -0.1), V3(0.1, 0.53, 0.0), V3(0.1, 0.44, 0.14), V3(0.07, 0.36, 0.19)];
-  ESTET.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.011, 8), M.navy)); const c = mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.016, 20), M.metal, -0.05, 0.3, 0.2); c.rotation.x = Math.PI / 2 - 0.25; ESTET.add(c); }
+{ const pts = [V3(0.0, 0.24, 0.225), V3(-0.05, 0.31, 0.2), V3(-0.1, 0.44, 0.14), V3(-0.1, 0.53, 0.0), V3(0, 0.55, -0.1), V3(0.1, 0.53, 0.0), V3(0.1, 0.44, 0.14), V3(0.05, 0.31, 0.2), V3(0.0, 0.24, 0.225)];
+  ESTET.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.011, 8), M.navy)); const c = mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.016, 20), M.metal, 0.0, 0.225, 0.232); c.rotation.x = Math.PI / 2 - 0.25; ESTET.add(c); }
 const COCO_K = 0.74;
-const coco = crearPerro({ ...PERROS.cocoPro, escala: COCO_K }), simon = crearPerro({ ...PERROS.simon, escala: 1.55, ojosClaros: true }), mora = crearPerro({ ...PERROS.mora, escala: 0.62 });
+const coco = crearPerro({ ...PERROS.cocoPro, escala: COCO_K }), simon = crearPerro({ ...PERROS.simon, escala: 1.4, ojosClaros: true }), mora = crearPerro({ ...PERROS.mora, escala: 0.62 });
+simon.hk.children.forEach((o) => { if (o.isMesh && Math.abs(o.position.y - 0.075) < 1e-6 && Math.abs(o.position.z - 0.118) < 1e-6) { o.scale.set(0.022, 0.06, 0.012); o.position.set(0, 0.066, 0.122); } });   // (r1) la franja de la frente, al ras
+simon.hk.children.forEach((o) => { if (o.isGroup && Math.abs(Math.abs(o.position.x) - 0.06) < 1e-6 && Math.abs(o.position.y - 0.088) < 0.02 && Math.abs(o.position.z - 0.128) < 1e-6) o.visible = false; });   // las cejas crema, de perfil, eran dos bolitas sueltas
 for (const d of [coco, simon, mora]) { scene.add(d.raiz); d.raiz.traverse((o) => { if (o.isMesh) o.receiveShadow = false; }); }
 simon.collar.children[0].scale.set(0.94, 1.0, 1.15); simon.collar.children[0].position.z = 0.012;   // el collar pegado al cuello
 { const pe = simon.raiz.children[0].children[0].children[1]; pe.position.set(0, 0.012, 0.402); pe.scale.set(0.1, 0.125, 0.105); }   // (r2) el pecho crema, más afuera: contorno redondo, sin las dos puntas

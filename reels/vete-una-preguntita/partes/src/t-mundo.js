@@ -25,15 +25,15 @@ const muroG = (g, x, z, ry) => { const m = new THREE.Group(); m.position.set(x, 
 const grupo = (x = 0) => { const g = new THREE.Group(); g.position.x = x; scene.add(g); return g; };
 const pisoDe = (g, w, d, z, c = 0x4a6a9e) => { const p = mesh(new THREE.PlaneGeometry(w, d), mat(c, 0.85), 0, 0, z); p.rotation.x = -Math.PI / 2; p.castShadow = false; g.add(p); };
 const cerrar = (...L) => { for (const g of L) { sombras(g); fusionar(g); } };
-const RECE = grupo(), FONDO = grupo(), DERE = grupo(), FRENTE = grupo(), MOSG = grupo(), CALLE = grupo();
+const RECE = grupo(), FONDO = grupo(), DERE = grupo(), FRENTE = grupo(), MOSG = grupo(), CALLE = grupo(), MARCO = grupo(); MARCO.position.z = ZF;   // MARCO: el de la puerta, que se sacude con el TOC
 {
   pisoDe(RECE, 9, 5.12, 0.15);
   // la pared del fondo: ventana, puerta
   { const m = muroG(FONDO, 0, ZF, 0); // una sola pieza con los dos huecos: sin costuras a la vista
     const sh = new THREE.Shape(); sh.moveTo(XI, 0); sh.lineTo(PUE.x0, 0); sh.lineTo(PUE.x0, PUE.y1); sh.lineTo(PUE.x1, PUE.y1); sh.lineTo(PUE.x1, 0); sh.lineTo(XD + 0.1, 0); sh.lineTo(XD + 0.1, HP); sh.lineTo(XI, HP); sh.closePath(); const hu = new THREE.Path(); hu.moveTo(VEN.x0, VEN.y0); hu.lineTo(VEN.x1, VEN.y0); hu.lineTo(VEN.x1, VEN.y1); hu.lineTo(VEN.x0, VEN.y1); hu.closePath(); sh.holes.push(hu);
     m.add(mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: false }), M.pared2, 0, 0, -0.16)); const zo = (a, b) => { m.add(caja(b - a, 0.62, 0.03, M.zoc, (a + b) / 2, 0.31, 0.012, 0.004)); m.add(caja(b - a, 0.035, 0.045, M.g, (a + b) / 2, 0.632, 0.014, 0.006)); }; zo(XI, PUE.x0 - 0.05); zo(PUE.x1 + 0.05, XD + 0.1); m.add(caja(PUE.x1 - PUE.x0 + 0.1, 0.05, 0.42, M.navy2, PUE.cx, -0.018, -0.1, 0.006));
-    const mar = (x0, x1, y0, y1, a) => { for (const x of [x0 - a / 2, x1 + a / 2]) m.add(caja(a, y1 - y0 + a, 0.26, M.navy2, x, (y0 + y1 + a) / 2, -0.08, 0.012)); m.add(caja(x1 - x0 + 2 * a, a, 0.26, M.navy2, (x0 + x1) / 2, y1 + a / 2, -0.08, 0.012)); if (y0 > 0) m.add(caja(x1 - x0 + 2 * a, a, 0.28, M.navy2, (x0 + x1) / 2, y0 - a / 2, -0.07, 0.012)); };
-    mar(VEN.x0, VEN.x1, VEN.y0, VEN.y1, 0.07); mar(PUE.x0, PUE.x1, 0, PUE.y1, 0.1);
+    const mar = (m, x0, x1, y0, y1, a) => { for (const x of [x0 - a / 2, x1 + a / 2]) m.add(caja(a, y1 - y0 + a, 0.26, M.navy2, x, (y0 + y1 + a) / 2, -0.08, 0.012)); m.add(caja(x1 - x0 + 2 * a, a, 0.26, M.navy2, (x0 + x1) / 2, y1 + a / 2, -0.08, 0.012)); if (y0 > 0) m.add(caja(x1 - x0 + 2 * a, a, 0.28, M.navy2, (x0 + x1) / 2, y0 - a / 2, -0.07, 0.012)); };
+    mar(m, VEN.x0, VEN.x1, VEN.y0, VEN.y1, 0.07); mar(MARCO, PUE.x0, PUE.x1, 0, PUE.y1, 0.1);
     estante(m, -0.7, 0.62, 0, 2.42, 1); banderines(m, -0.8, 3.2, 0.03, 3.3); }
   // la derecha: el banco, el póster, el estante
   { const m = muroG(DERE, XD, 0, -Math.PI / 2); tramo(m, ZF - 0.1, ZD + 0.1); estante(m, -1.5, 1.6, 0, 2.3, 0); banderines(m, -1.9, 2.2, 0.03, 3.12); }
@@ -48,12 +48,12 @@ const RECE = grupo(), FONDO = grupo(), DERE = grupo(), FRENTE = grupo(), MOSG = 
   const casa = (x, w, h, m, v) => { CALLE.add(caja(w, h, 0.6, m, x, h / 2 - 0.1, ZF - 8.2, 0.03)); for (const s of [-1, 1]) CALLE.add(caja(w * 0.24, 0.9, 0.06, v, x + s * w * 0.27, h - 1.1, ZF - 7.88, 0.02)); CALLE.add(caja(w * 0.26, 1.5, 0.06, v, x, 0.65, ZF - 7.88, 0.02)); };
   casa(-3.1, 2.4, 2.8, M.cr2, M.navy3); casa(-0.6, 2.3, 3.3, mat(0x8fa4c4, 0.9), M.cr); casa(1.8, 2.3, 2.7, mat(0x7fa06f, 0.9), M.cr); casa(4.2, 2.3, 3.1, mat(0xd9c49a, 0.9), M.navy3);
   CALLE.add(mesh(new THREE.CylinderGeometry(0.08, 0.1, 1.8, 10), mat(0x7a5a3c, 0.9), 0.0, 0.85, ZF - 2.8)); for (const [x, y, r] of [[0.0, 2.2, 0.62], [-0.38, 1.95, 0.44], [0.4, 2.0, 0.46]]) CALLE.add(mesh(new THREE.SphereGeometry(r, 18, 14), M.gd, x, y, ZF - 2.8));
-  cerrar(RECE, FONDO, DERE, FRENTE, MOSG, CALLE); CALLE.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+  cerrar(RECE, MARCO, FONDO, DERE, FRENTE, MOSG, CALLE); CALLE.traverse((o) => { if (o.isMesh) o.castShadow = false; });
 }
 // la hoja de vidrio, abierta hacia la calle; el vidrio de la ventana; la campanita
 const vidrioM = new THREE.MeshBasicMaterial({ color: 0xe8f2f8, transparent: true, opacity: 0.16, depthWrite: false, toneMapped: false });
 { const p = new THREE.Mesh(new THREE.PlaneGeometry(VEN.x1 - VEN.x0, VEN.y1 - VEN.y0), vidrioM); p.position.set((VEN.x0 + VEN.x1) / 2, (VEN.y0 + VEN.y1) / 2, ZF - 0.08); p.renderOrder = 5; FONDO.add(p); }
-const CAMPA = new THREE.Group(); CAMPA.position.set(PUE.x1 - 0.16, PUE.y1 + 0.02, ZF + 0.14); FONDO.add(CAMPA);
+const CAMPA = new THREE.Group(); CAMPA.position.set(PUE.x1 - 0.16, PUE.y1 + 0.02, 0.14); MARCO.add(CAMPA);
 { CAMPA.add(mesh(new THREE.LatheGeometry([[0.0, 0.1], [0.03, 0.098], [0.045, 0.045], [0.066, 0.0], [0.072, -0.008]].map(([r, y]) => new THREE.Vector2(r, y)), 20), mat(0xd8b45a, 0.3, { metalness: 0.5, side: THREE.DoubleSide }), 0, -0.13, 0)); CAMPA.add(mesh(new THREE.SphereGeometry(0.02, 10, 8), M.navy, 0, -0.135, 0)); CAMPA.add(mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.05, 6), M.navy, 0, -0.01, 0)); sombras(CAMPA); }
 // ---- el consultorio: pared verde muy clara, la camilla de acero atrás, el escritorio de Inés adelante ----
 const CONS = grupo(CX); M.pv = mat(0xcfeebc, 0.92, { emissive: 0xcfeebc, emissiveIntensity: 0.08 });

@@ -1,4 +1,4 @@
-[tiempos ESTIMADOS, 51,2 s · voces solo de personajes y la toma del cartel (Rasalgethi) · parte 1 0-21,2 · cartel 21,2-23,7 · parte 2 23,7-48,2 · cierre 48,2-51,2 · parte 2 + cierre 27,5 s = 54 %]
+[tiempos del render r1, 52,73 s · voces solo de personajes y la toma del cartel (Rasalgethi) · parte 1 0-21,74 · cartel 21,74-24,85 · parte 2 24,85-49,81 · cierre 49,81-52,73 · parte 2 + cierre 27,9 s = 53 %]
 [parte 1 · el problema · la recepción de "Veterinaria Inés"]
 [0-4,3 · P1 · cuadro 0: "VETERINARIAS" gigante arriba (hasta 1,4 s) y después el chip "Martes, 10:00." · Gerardo YA tiene a Coco en alto, por arriba del mostrador, a un palmo de la cara de Inés: de ella se ven el pelo, el estetoscopio y las manos · atrás, esperando, Graciela con Mora a upa y el papelito "TURNO 10:00" · Coco mueve la cola]
 GERARDO: Doctora, una preguntita.
@@ -28,27 +28,27 @@ NARRADOR: Un turno de diez minutos más tarde.
 [parte 2 · la solución]
 [23,7-28,3 · Q1 · chip "Otro martes, 10:00." · el MISMO encuadre del cuadro 0: Gerardo con Coco en alto; atrás, Graciela con Mora y el papelito]
 GERARDO: Doctora, una preguntita.
-[el mismo audio de P1 · Bruno, al lado de Inés, le muestra el celular a Gerardo por el costado de Coco]
+[el mismo audio de P1 · Bruno, asomado atrás de Gerardo, con la cara a la vista, muestra el celular]
 BRUNO: Para eso hay turno.
-[Inés sale de atrás de Coco y le hace una seña a Graciela: pasá · Graciela mira el papelito, mira la hora: son las 10:00]
+[Inés gira la cabeza hacia Graciela, que espera · primer plano de Graciela, chip "10:00.": mira el papelito y levanta la vista]
 GRACIELA: ¿Ya?
-[28,3-32,3 · Q2 · sin voz · el celular de Gerardo a pantalla llena: "Consulta corta online" · "10 minutos · $ 500" enorme · "Hoy, 18:10" · "Para dudas. Si hay que revisarlo, turno presencial." · el dedo toca [Reservar y pagar]: "Reservada y pagada ✓" · "Hoy, 18:10"]
-[32,3-39,0 · Q3 · chip "18:10." · pantalla partida, como videollamada: arriba Inés, sentada en el consultorio, tranquila, con el mate; abajo Gerardo en su casa, en el sillón, con Coco en alto tapándole media cara a él]
+[29,5-32,9 · Q2 · sin voz · el celular de Gerardo a pantalla llena: "Consulta corta por videollamada" · "10 minutos · $ 500" enorme · "Hoy, 18:10" · "Para dudas. Si hay que revisarlo, turno presencial." · el dedo toca [Reservar y pagar]: tilde grande y "Reservada y pagada" · "Hoy, 18:10"]
+[32,9-40,6 · Q3 · chip con camarita "Videollamada · 18:10" · pantalla partida, como videollamada: arriba Inés, sentada en el consultorio, tranquila, con el mate; abajo Gerardo en su casa, en el sillón, con Coco en alto tapándole media cara a él]
 INES: ¿Una?
 [el mismo audio de P1]
 GERARDO: En diez minutos entran tres.
 [la tablet de Inés a pantalla llena (1,5 s): "Las de Coco" · "¿Cada cuánto lo baño? ✓" · "¿Puede ir a la playa? ✓" · "Se rasca mucho" → "Hay que verlo" · vuelta a la partida]
 INES: Esa la quiero ver. Traelo mañana.
 [la tercera línea cambia: "Turno presencial · mañana, 9:30 ✓"]
-[39,0-41,2 · Q4 · sin voz · la tablet a pantalla llena: "Consultas cortas · martes" · "6 en 1 hora" · "Cobrado: $ 3.000 ✓" enorme en verde · abajo, la última de la lista: "18:50 · Walter · una vaca → turno presencial, jueves 10:00"]
-[41,2-48,2 · Q5 · remate final · chip "Jueves, 10:00." · el MISMO encuadre de P4: Walter, y la cabeza de la vaca en la puerta · Graciela en el mostrador, con Mora, pagándole a Bruno]
+[40,6-42,9 · Q4 · sin voz · la tablet a pantalla llena: "Consultas cortas · martes" · "6 en 1 hora" · "Cobrado: $ 3.000 ✓" enorme en verde · abajo, la última de la lista: "18:50 · Walter · una vaca → turno presencial, jueves 10:00"]
+[42,9-49,8 · Q5 · remate final · chip "Jueves, 10:00." · el MISMO encuadre de P4: Walter, y la vaca en la vereda, frente a la puerta · Graciela al lado, con Mora a upa]
 GRACIELA: Walter, es una vaca.
 [pausa de 0,4 s · Walter, muy digno, muestra el celular: "Jueves, 10:00 ✓"]
 WALTER: Tiene turno.
 [Inés, desde el consultorio, sin mirar, como con cualquiera]
 INES (desde adentro): Que pase.
-[la vaca avanza un paso · TOC: los hombros se traban en el marco de la puerta y la recepción tiembla · pausa de 0,8 s, sin música · todos la miran · Bruno mira el marco, mira la vaca]
+[la vaca da un paso · TOC, con cartel "¡TOC!": los cuernos chocan contra el marco, y el marco y la campanita se sacuden · pausa de 0,8 s, sin música · Walter y Graciela la miran · plano de Bruno al lado de la puerta: mira el marco, mira la vaca]
 BRUNO: No pasa.
 [MUUU, corto]
-[cierre · 48,2-51,2 · Inés a cámara, en la recepción; atrás, la vaca sigue en la puerta, tranquila · tarjeta "Comentá" / "PREGUNTITA" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · los últimos 1,8 s, abajo: "Consultas cortas online, con turno y pago" / "scalerics.com" en verde]
+[cierre · 48,2-51,2 · Inés a cámara, en la recepción; atrás, la vaca sigue en la puerta, tranquila · tarjeta "Comentá" / "PREGUNTITA" (en el recuadro verde) / "y te mando cómo funciona para tu veterinaria" · los últimos 1,8 s, abajo: "Consultas cortas por videollamada, con turno y pago" / "scalerics.com" en verde]
 INES: Comentá PREGUNTITA y te mando cómo funciona. [el resto va en la tarjeta]

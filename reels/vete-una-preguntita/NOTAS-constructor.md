@@ -64,3 +64,21 @@ Voz-resto mínimo 12,6 LU (5,2 con máximos del tramo; mediana 23,9). Voces entr
 - No publicarlo pegado a dist-la-factura.
 
 **Mp4 de REVISIÓN:** 15 fps, 787 cuadros, 52,47 s, -14,0 LUFS, pico -4,5 dBTP, normalización lineal, posterior al último cambio; mirado cada 0,5 s y el tramo 46,6-49,0 a 10 por segundo. `check` 0 errores. Un "ding" (41,0 s) queda en -30,3, 0,7 arriba del techo. Falta el de 30 fps: `bash paso10.sh`.
+
+# Corrección r1 (31-12; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba (tiempos, encuadres, mezcla, dudoso)
+**52,73 s** · parte 1 0-21,74 · cartel 21,74-24,85 · parte 2 24,85-49,81 · cierre 2,92 · parte 2 + cierre 27,9 s = **53 %**. Beats en `T` (assets/tiempos3d.js) y en guion.txt.
+- **TOC:** la vaca arranca en la vereda (`VQ0`), camina 0,8 s y los cuernos llegan al dintel (`VQ1`); el marco es un grupo aparte (`MARCO`) que salta y se ladea con la campanita. El cartel "¡TOC!" subió para que el dintel se vea. Sonido: `k-book_place_1` (Kenney, CC0) sobre la madera.
+- **Celular de Walter:** no existe hasta 45,05; acostado, solo "10:00 ✓", con mano y puño navy.
+- **P2:** Walter asomado atrás de Simón, con ojos y boca a la vista. Simón, escala 1,4, sin las cejas crema ni la franja salida.
+- **Q1:** Bruno entra desde la izquierda justo antes de hablar, con la cara limpia y el celular al lado. La seña de Inés se sacó: gira la cabeza hacia Graciela. Chip "10:00." en "¿Ya?".
+- **Q3:** chip con camarita "Videollamada · 18:10"; reserva "Consulta corta por videollamada"; la línea final también. Manos de Gerardo abiertas sobre el pecho de Coco.
+- **Vaca:** sin parpadeos (era lo que se veía como dos bolas) y con los ojos abiertos al mugir. **P5:** cámara hacia la puerta: entran ojo, cuerno, caravana y mancha.
+- **Mora:** más cerca de la mano, que va abajo con los dedos hacia arriba, en todos los planos.
+- **Voces:** "Para eso hay turno." nueva (11-bruno-f, texto "Para eso, hay turno.": oyó "para eso hay turno"), sin los dos silencios y a 1,27. "¿Ya?" cortada a 0,36 s. Los dos mugidos arrancan 0,2 s más adentro del archivo.
+- **Tiempos:** "Las de Coco" 1,9 s (ámbar 1,12 s); Q4 2,3 s, con la fila de Walter desde el principio; "Hoy, 18:10" se marca a 30,41; cartel +0,1 s. Recortado: aire al final de P1, P3, Q1, "Reservada y pagada", Q3 y Q4. Pausas de remate intactas.
+- **Portada:** `escala_grande` 1.08, dos renglones, sin tapar la cara de la vaca. **descripcion.txt**, **guion.txt** y **fuentes.md** al día.
+- **Estetoscopio** cerrado en V; círculos del cartel que tocaban "más tarde…", afuera.
+- **No hecho:** franja de piso y mostrador liso abajo en `CAM_V` (solo más push-in); la cabeza de Inés sigue tapando un poco a la vaca en el cierre; puntitos en las rodillas de Inés.
+- **Medidas r1:** -14,0 LUFS, pico -2,7 dBTP, lineal. Voz-resto: mediana 23,6; el mínimo (-6,9 en 49,5 s) es la ventana de 400 ms que junta la cola del segundo mugido (termina 49,63) con el arranque de "Comentá" (49,93): no se pisan. TOC -21,5 LUFS (-27,7 en 300-2000 Hz); mugido -18,2; "Cobrado" -30,8 (0,2 sobre el techo). STT 89 s de 300 (48 tomas, una vez cada una). `check` 0 errores.
+- **Mp4 de REVISIÓN r1:** 15 fps, 792 cuadros, 52,8 s con el último cuadro, posterior al último cambio. Dos pasadas sobre mp4 de 15 fps (cada 0,5 s y 8 cuadros por corte y cambio): la primera encontró los anteojos de Graciela despegados al mirar a la vaca (P5) y la cola de la burbuja de Gerardo cayendo sobre Bruno (Q1); corregido y render nuevo, la segunda no encontró nada nuevo.
+- **Ojo:** lanzar `paso10.sh` con la herramienta de segundo plano; con `&` dentro de otra shell el render se cancela al cerrarse ella y `paso10.sh` deja el mp4 viejo.
