@@ -55,7 +55,7 @@ const MES = { x: GX + 0.16, z: 1.5, top: 2 * KJ.H + 0.03 };
 {
   const c = crearCajones(8, "r", MESA); let i = 0; for (const x of [-1, 1]) for (const z of [-1, 1]) for (const k of [0, 1]) c.pon(i++, x * (KJ.W / 2 + 0.004), k * KJ.H, z * (KJ.D / 2 + 0.004), 0); c.listo();
   const W = KJ.W * 2 + 0.07, D = KJ.D * 2 + 0.07, t = lienzo(1024, 256, (x, w, h) => { x.fillStyle = "#fbf7ea"; x.fillRect(0, 0, w, h); x.fillStyle = "#7fae62"; for (let k = 0; k < 12; k += 2) x.fillRect((k * w) / 12, 0, w / 12, h); x.fillStyle = "rgba(95,140,70,0.55)"; for (let k = 0; k < 3; k += 2) x.fillRect(0, (k * h) / 3, w, h / 3); });
-  const mm = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), cm = mat(0xf3efdf, 0.9), alto = 0.26; MESA.add(caja(W - 0.02, 0.03, D - 0.02, M.madera, 0, 2 * KJ.H + 0.015, 0, 0.008));
+  const mm = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), cm = mat(0xf3efdf, 0.9), alto = 0.365; MESA.add(caja(W - 0.02, 0.03, D - 0.02, M.madera, 0, 2 * KJ.H + 0.015, 0, 0.008));
   const tp = new THREE.Mesh(rbox(W, 0.022, D, 0.01, 2), mm); tp.position.set(0, MES.top + 0.011, 0); MESA.add(tp);
   const f = new THREE.Mesh(new THREE.BoxGeometry(W, alto, 0.014), [cm, cm, cm, cm, mm, cm]); f.position.set(0, MES.top + 0.011 - alto / 2, D / 2 - 0.002); MESA.add(f); const f2 = f.clone(); f2.position.z = -D / 2 + 0.002; MESA.add(f2);
   for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.014, alto, D - 0.02), cm); l.position.set(s * (W / 2 - 0.002), MES.top + 0.011 - alto / 2, 0); MESA.add(l); }
@@ -77,7 +77,7 @@ function crearPlanta(alto, n, ancho, hoja, sem) {
   }
   return sombras(g);
 }
-const TIESTO_G = new THREE.Group(); scene.add(TIESTO_G); { const c = crearCajones(1, "r", TIESTO_G); c.pon(0, 0, 0, 0).listo(); TIESTO_G.add(crearPlanta(0.5, 15, 0.26, 0.19, 31)); TIESTO_G.position.set(GX - 0.74, 0, 1.44); TIESTO_G.rotation.y = 0.1; }
+const TIESTO_G = new THREE.Group(); scene.add(TIESTO_G); { const c = crearCajones(1, "r", TIESTO_G); c.pon(0, 0, 0, 0).listo(); TIESTO_G.add(crearPlanta(0.5, 15, 0.26, 0.19, 31)); TIESTO_G.position.set(GX - 0.88, 0, 1.5); TIESTO_G.rotation.y = 0.1; }
 // =====================================================================================================
 // LA BARRA DE WALTER: 5 columnas de 3 (15) + dos banquetas de dos (4) + el macetero (1) = 20. Por columnas, para poder llevárselas
 // =====================================================================================================
@@ -91,8 +91,8 @@ const ZORRA = new THREE.Group(); scene.add(ZORRA);
 const PILA_Z = crearCajones(3, "r", ZORRA); for (let k = 0; k < 3; k++) PILA_Z.pon(k, -KJ.W / 2 - 0.03, 0.03 + k * KJ.H, 0, 0); PILA_Z.listo();
 {
   const gm = mat(0x8fa39a, 0.4, { metalness: 0.3 }), rod = (x, y, z, L, ax) => { const g = new THREE.CylinderGeometry(0.02, 0.02, L, 12); if (ax === "x") g.rotateZ(Math.PI / 2); if (ax === "z") g.rotateX(Math.PI / 2); ZORRA.add(mesh(g, gm, x, y, z)); };
-  for (const s of [-1, 1]) rod(0, 0.62, s * 0.17, 1.16, "y"); for (const y of [0.34, 0.68, 1.0]) rod(0, y, 0, 0.34, "z"); ZORRA.add(caja(0.42, 0.018, 0.34, gm, -0.2, 0.018, 0, 0.005));
-  for (const s of [-1, 1]) { rod(0.07, 1.2, s * 0.17, 0.14, "x"); const q = mesh(new THREE.CylinderGeometry(0.027, 0.027, 0.11, 12).rotateZ(Math.PI / 2), M.goma, 0.13, 1.2, s * 0.17); ZORRA.add(q); ZORRA.add(mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.05, 22).rotateX(Math.PI / 2), M.goma, 0.07, 0.11, s * 0.21)); ZORRA.add(mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.056, 16).rotateX(Math.PI / 2), M.cr2, 0.07, 0.11, s * 0.21)); }
+  for (const s of [-1, 1]) rod(0, 0.57, s * 0.17, 1.06, "y"); for (const y of [0.34, 0.68, 1.0]) rod(0, y, 0, 0.34, "z"); ZORRA.add(caja(0.42, 0.018, 0.34, gm, -0.2, 0.018, 0, 0.005));
+  for (const s of [-1, 1]) { rod(0.07, 1.1, s * 0.17, 0.14, "x"); const q = mesh(new THREE.CylinderGeometry(0.027, 0.027, 0.11, 12).rotateZ(Math.PI / 2), M.goma, 0.13, 1.1, s * 0.17); ZORRA.add(q); ZORRA.add(mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.05, 22).rotateX(Math.PI / 2), M.goma, 0.07, 0.11, s * 0.21)); ZORRA.add(mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.056, 16).rotateX(Math.PI / 2), M.cr2, 0.07, 0.11, s * 0.21)); }
   sombras(ZORRA);
 }
 // =====================================================================================================

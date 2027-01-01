@@ -113,8 +113,8 @@ const Z_S = -0.7;                                      // el plano de los asient
 const AS_V = { x: SX - LX, y: VER, z: Z_S }, AS_V2 = { x: SX + LX, y: VER, z: Z_S };
 const AS_D = { x: LX, y: 0, z: -0.6 }, AS_D2 = { x: -LX, y: 0, z: -0.6 };                  // el depósito: Rubén (P4, Q5, C) y Héctor
 const PARADO_V = { x: SX + LX, y: VER, z: Z_S - 0.45 };                                     // Rubén (P1) y el Ruso (Q1)
-const RUB_G = { x: GX + 0.58, y: 0, z: 0.74 }, GRA = { x: GX - 0.18, y: 0, z: 0.74 };
-const WAL = { x: BX - 0.5, y: UMB, z: BAR.z - 0.42 }, RUB_B = { x: BX + 0.84, y: 0, z: 2.5 };
+const RUB_G = { x: GX + 0.54, y: 0, z: 0.74 }, GRA = { x: GX - 0.18, y: 0, z: 0.74 };
+const WAL = { x: BX - 0.52, y: UMB, z: BAR.z - 0.42 }, RUB_B = { x: BX + 0.84, y: 0, z: 2.5 };
 const NIC_D = { x: PIL.x, y: 0, z: PIL.z - 0.52 }, HEC_D = { x: -0.44, y: 0, z: -1.15 };
 const vm = (g, a, ox = 0, oy = 0) => ({ cabeza: { giro: g, asiente: a, ladea: 0.02 }, ojos: { x: ox, y: oy } });
 // SENTADO en un cajón: la cadera apoyada en el borde, los muslos abiertos hacia los costados, la canilla vertical y los pies en el piso: la cara
@@ -210,6 +210,6 @@ function poseRuso(t, pa) {
     const pr = parado(PARADO_V, t, cam, AC(cam), 0, VC(cam), E_FIRME, 0.5); pr.giro = -0.4; LADO(pr); pr.cel = 1; pr.manoD = [-0.14, 0.24, 0.4]; pr.codoD = [-1, -0.5, -0.1]; const LEE = vm(-0.16, 0.26, -0.2, -0.75), H_ = vm(-0.36, 0.12, -0.7, -0.4), a = suave(sg(t, T.u11 + LEN.u11 * 0.55, T.u11 + LEN.u11 * 0.9)), b = suave(sg(t, T.h12 + LEN.h12 + 0.12, T.h12 + LEN.h12 + 0.24)) * (1 - suave(sg(t, T.u13 - 0.06, T.u13 + 0.1)));
     ponMira(pr, mirarMix(mirarMix(LEE, H_, a), vm(-0.36, 0.13, -0.75, -1), b)); caraE(pr, E_FIRME); return SPKr(parpado(pr, t, T.u13 + LEN.u13 + 0.2), [T.u11, "u11", 0.8], [T.u13, "u13", 0.8]);
   }
-  if (pa === "Q3") { const z = zorraEn(t), pr = parado({ x: z.x + 0.5, y: 0, z: BAR.z - 0.02 }, t, cam, AC(cam), 0, VC(cam), E_FIRME, 0.6); pr.giro = -0.72; pr.paso = z.anda * 0.9; pr.pasoVel = 10; pr.zorra = 1; ponMira(pr, mirarMix(vm(-0.1, 0.1, -0.3, -0.2), vm(-0.3, -0.05, -0.6, 0.1), suave(sg(t, T.w15 + 0.2, T.w15 + 0.5)) * (1 - suave(sg(t, T.saca, T.saca + 0.3))))); caraE(pr, E_FIRME); return SPKr(pr, [T.u16, "u16", 0.85]); }
+  if (pa === "Q3") { const z = zorraEn(t), pr = parado({ x: z.x + (t < T.q3m ? 0.46 : 0.54), y: 0, z: BAR.z + 0.04 }, t, cam, AC(cam), 0, VC(cam), E_FIRME, 0.6); pr.giro = -0.72; pr.paso = z.anda * 0.9; pr.pasoVel = 10; pr.zorra = 1; ponMira(pr, mirarMix(vm(-0.1, 0.1, -0.3, -0.2), vm(-0.3, -0.05, -0.6, 0.1), suave(sg(t, T.w15 + 0.2, T.w15 + 0.5)) * (1 - suave(sg(t, T.saca, T.saca + 0.3))))); caraE(pr, E_FIRME); return SPKr(pr, [T.u16, "u16", 0.85]); }
   return null;
 }

@@ -37,7 +37,7 @@ function dibujarTenes(u, c, p) {
   txt(x, "Tenés", 540, 566, 900, 120, "#16243d", "center"); const e = 0.82 + 0.18 * bk(u); x.save(); x.translate(540, 846); x.scale(e, e); txt(x, "12", 0, 0, 900, 440, "#0b1220", "center"); x.restore(); txt(x, "cajones", 540, 1104, 900, 198, "#0b1220", "center");
   grilla(x, 12, 6, 1220, 118, 22);
   const on = c > 0, q = on ? 1 + 0.03 * Math.sin(Math.min(1, c) * Math.PI) : 1; x.save(); x.translate(540, 1578); x.scale(q, q); x.fillStyle = on ? "#16243d" : "#5ce611"; rr(x, -424, -106, 848, 212, 60); x.strokeStyle = "#0b1220"; x.lineWidth = 12; x.beginPath(); x.roundRect(-424, -106, 848, 212, 60); x.stroke();
-  if (on) { txt(x, "Confirmado", -372, 6, 900, 104, "#5ce611"); const t = bk(c); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(330, 0, 62 * t, 0, 7); x.fill(); if (t > 0.3) tilde(x, 332, 4, 62 * t, "#0b1220", 17 * t); } else txt(x, "Confirmar", 0, 6, 900, 124, "#0b1220", "center"); x.restore();
+  if (on) { txt(x, "Confirmado", -376, 6, 900, 96, "#5ce611"); const t = bk(c); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(330, 0, 62 * t, 0, 7); x.fill(); if (t > 0.3) tilde(x, 332, 4, 62 * t, "#0b1220", 17 * t); } else txt(x, "Confirmar", 0, 6, 900, 124, "#0b1220", "center"); x.restore();
   pulsoV(x, 540, 1578, p, 2); celT.needsUpdate = true;
 }
 // Q2 · el celular de Walter: el aviso automático y los 20 cajones
@@ -45,7 +45,7 @@ function dibujarAviso(a, u) {
   const k = `avi|${Math.round(a * 12)}|${Math.round(u * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; marco(x, 214); txtA(x, "Distribuidora Rubén", 540, 310, 900, 82, 860, "#efeee5", "center");
   x.fillStyle = "#5ce611"; x.fillRect(66, 402, 948, 104); txt(x, "Aviso automático", 540, 458, 900, 72, "#0b1220", "center");
   const e = 0.9 + 0.1 * bk(a); x.save(); x.translate(540, 660); x.scale(e, e); x.fillStyle = "#ffffff"; rr(x, -424, -116, 848, 232, 48); x.strokeStyle = "#c9c6b8"; x.lineWidth = 6; x.beginPath(); x.roundRect(-424, -116, 848, 232, 48); x.stroke(); txt(x, "Hola, Walter.", -378, -46, 800, 74, "#16243d"); txt(x, "El lunes pasa el Ruso.", -378, 50, 800, 64, "#16243d"); x.restore();
-  txt(x, "Para devolver:", 540, 862, 900, 96, "#2b4775", "center"); const f = 0.82 + 0.18 * bk(u); x.save(); x.translate(540, 1098); x.scale(f, f); txt(x, "20", 0, 0, 900, 400, "#0b1220", "center"); x.restore(); txt(x, "cajones", 540, 1352, 900, 198, "#0b1220", "center"); grilla(x, 20, 10, 1524, 76, 14); celT.needsUpdate = true;
+  txt(x, "Para devolver:", 540, 862, 900, 96, "#2b4775", "center"); const f = 0.82 + 0.18 * bk(u); x.save(); x.translate(540, 1098); x.scale(f, f); txt(x, "20", 0, 0, 900, 400, "#0b1220", "center"); x.restore(); txt(x, "cajones", 540, 1352, 900, 198, "#0b1220", "center"); grilla(x, 20, 10, 1524, 72, 14); celT.needsUpdate = true;
 }
 // Q3c · el celular del Ruso: se lleva 20, deja 12, Walter tiene 12, confirmado
 function dibujarEntrega(u, c) {
