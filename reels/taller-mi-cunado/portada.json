@@ -1,0 +1,18 @@
+{
+ "t": 1.2,
+ "chica": "Mi cuñado dice:",
+ "grande": "¡Es la batería!",
+ "sello": "TALLERES",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220; } .velo { background: linear-gradient(180deg, rgba(11,18,32,.35) 0%, rgba(11,18,32,0) 12%, rgba(11,18,32,0) 47%, rgba(11,18,32,1) 59%, rgba(11,18,32,1) 100%) !important; } :root { --nada: 0",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "interlineado": 1.06,
+ "separacion": 16,
+ "escala_grande": 0.86,
+ "sello_top": "300px",
+ "titulo_bottom": "322px"
+}
