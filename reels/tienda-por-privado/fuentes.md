@@ -43,3 +43,15 @@ Ninguna. La palabra "Instagram" solo está en la descripción. Nada de íconos, 
 
 ## Voces y sonido
 Graciela Gacrux · Paola Aoede · Walter Umbriel · Mica Zephyr · cartel Rasalgethi (toma reusada). Los efectos propuestos ya están en el repo, con sus créditos en los `fuentes.md` de `tienda-reyes` y `tienda-cambio`. El constructor anota acá los que use.
+
+### Efectos y música usados (todos ya estaban en el repo)
+| archivo | dónde | origen y licencia |
+|---|---|---|
+| `calle.wav` | aire del local | "Small quiet street ambience", Oper8, https://freesound.org/people/Oper8/sounds/241135/ · CC0 |
+| `k-cloth_1.wav`, `k-cloth_2.wav`, `k-metal-liviano-2.wav` | la cortina (tela y aros), la ropa | Kenney (RPG Audio, Impact Sounds), kenney.nl · CC0 1.0 |
+| `k-page-turn.wav`, `paso-0..4.wav` | la etiqueta que gira, los pasos | Kenney, kenney.nl · CC0 1.0 |
+| `campanita.wav` | la puerta, cuando se van | "Shop door bell.wav", 775noise, https://freesound.org/people/775noise/sounds/494565/ · CC0 |
+| `stinger.wav` | el corte al cartel | "Vibraphone Transition Music Cue", DanJFilms · Freesound · CC0 1.0 |
+| `cero.mp3` | pagado, la tablet | "[UI Sound] Approval - High Pitched Bell Synth", GabFitzgerald, https://freesound.org/people/GabFitzgerald/sounds/625174/ · CC0 1.0 |
+| `pop`, `click-soft`, `glitch-1`, `whoosh`, `whoosh-short` (.mp3) | burbujas, toques, la plata, cortes | los del molde (`molde/assets/sfx`) |
+| `bgm/pizzicato.wav`, `bgm/pizzicato-lleno.wav` | música | "Pizzicato Intrigue", younoise, https://freesound.org/people/younoise/sounds/569642/ · CC0 1.0 |

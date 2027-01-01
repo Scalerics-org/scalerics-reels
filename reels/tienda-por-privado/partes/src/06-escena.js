@@ -16,13 +16,13 @@ const ROT = {
 // ================= CÁMARA =================
 const CAM_C0 = () => [CAMP.x, 1.58, CAMP.z, CAMP.x, 1.58, 0, 46];     // EL ENCUADRE MADRE (P1, P2, P4, Q2, Q3 y Q4): fijo, el mismo al píxel
 const CAM_PIES = () => [0.42, 0.5, 2.3, 0.42, 0.47, 0, 46];           // los zapatos abajo de la tela: siempre el mismo
-const CAM_OIDO = (k) => [RX + 0.02, 1.46, lerp(3.55, 3.42, k), RX + 0.02, 1.4, 0, 40];
-const CAM_FILA = (k) => [-0.22, 3.5, lerp(6.45, 6.4, k), -0.22, 1.1, 1.1, 49];
+const CAM_OIDO = (k) => [RX - 0.01, 1.46, lerp(3.62, 3.5, k), RX - 0.01, 1.4, 0, 40];
+const CAM_FILA = (k) => [-0.2, 3.5, lerp(6.45, 6.4, k), -0.2, 1.42, 1.1, 52];
 const CAM_P4C = (k) => [0.3, 1.5, lerp(2.95, 2.8, k), 0.58, 1.5, 0.46, 40];
 const CAM_LIV = (k) => [LX + lerp(0.4, 0.34, k), 1.34, lerp(2.25, 2.1, k), GS.x + 0.12, 1.12, GS.z, 46];
 const CAM_Q2B = (k) => [0.3, 1.52, lerp(3.85, 3.7, k), 0.13, 1.42, 0.5, 42];
-const CAM_Q3B = (k) => [0.6, 1.5, lerp(3.7, 3.55, k), 0.6, 1.44, 0, 46];
-const CAM_C = (k) => [0.5, 1.45, lerp(3.75, 3.6, k), 0.5, 1.12, 0.9, 46];
+const CAM_Q3B = (k) => [0.22, 1.5, lerp(3.75, 3.6, k), 0.6, 1.44, 0, 46];
+const CAM_C = (k) => [0.54, 1.4, lerp(3.75, 3.62, k), 0.54, 0.9, 0.9, 46];
 const PLANOS = [];
 const P = (n, a, cam) => PLANOS.push([n, a, cam]);
 P("P1", 0, CAM_C0); P("P1p", T.p1p, CAM_PIES); P("S1", T.p1c, CAM_OIDO);

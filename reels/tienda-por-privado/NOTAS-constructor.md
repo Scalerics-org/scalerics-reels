@@ -1,0 +1,59 @@
+# tienda-por-privado · notas del constructor (01-01-2027) · wip en reel/tienda-por-privado
+
+Todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/, index.html, assets/audio/mezcla.wav). El 3D se edita en `partes/src/0*.js` y se arma con `./mk.sh` (nunca tocar assets/tres.js):
+01 utilidades · 02 `grilla`, `tuboVar` · 03 el local, **LA CORTINA** (`crearCortina`, `cortPt(s, y, u)`), el estante de las nueve cajas (`ESTQ`), la lámpara luna (`LUNA`), la etiqueta (`ETQ`, `colgarEtq`), el rincón (x = 100), el living (x = 60), luces · 04 personajes, celular, tablet, globos · 05 posiciones y poses · 06 textos, CÁMARAS, PLANOS · 07 render (agarres, portada `PORT`).
+Base: tienda-reyes (estructura, Paola, Mica) y tienda-cambio (Graciela, Walter, la fila, el living).
+
+## Lo que hay que saber antes de tocar
+- **`CAM_C0`** es el encuadre madre (P1, P2, P4, P4b, Q2, Q3, Q4): fijo, sin push-in, el mismo al píxel. **`CAM_PIES`** (P1p, P4p) entra cuando la tela ya se cerró (`ab + 1,2`): antes se veía a Paola cortada.
+- **La tela** es función pura de `u`: ancho al 24 %, 9 pliegues, el borde derecho fijo. `cortU(t)` junta todas las aperturas. La coreografía es UNA sola (`poseHost` corre la tela y sigue, `poseInvitado` pasa primero) y se reusa en P1, P2, P4 y Q4 (ahí la que corre es Graciela y la invitada es Paola: los lugares cambiados). Tiempos en `AB`, `PASA`, `SIGUE`, `CIE`, desde `ab1/ab2/ab4/ab5`.
+- `ver(pr, P)` gira la cabeza solo la mitad y los ojos hacen el resto: con el giro entero quedaban todos de perfil.
+- `T`, en gen.mjs, tiene todos los beats; los `pk.sh` y `snap.sh` piden `beat+n`.
+
+## Comandos (desde reels/tienda-por-privado)
+```
+bash partes/reintentar.sh ; bash partes/medir-tomas.sh   # ya hechos, NO repetir (partes/rec/medidas.tsv)
+bash partes/procesar.sh       # assets/voice/ desde las tomas elegidas (sin STT)
+./mk.sh ; node gen.mjs        # SINAUDIO=1 sin mezcla · MEDIR=1 stems · LIMPIO=1 portada
+python3 medir.py ; python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav ; python3 lineas.py   # piden MEDIR=1
+./pk.sh nombre p1+0.4 q3b+1   # solo 3D · ./snap.sh "$(python3 cortes.py)" ct ; ./pasada-snap.sh p1 0.5 0
+bash partes/portada.sh        # fondo limpio + portada
+FPS=15 bash paso10.sh ; FPS=15 python3 cortes-mp4.py ; bash wip.sh "<paso>"     # a 30: bash paso10.sh
+```
+No correr mk.sh, gen.mjs ni portada.sh durante un render.
+
+## Voces (elegidas por STT, tono y silencios; NADIE las escuchó). STT: ~108 s de 300, cada toma una sola vez
+Toma, tempo y recortes en `partes/procesar.sh`. g1, pa2, pa3 y w5 son el mismo archivo cuando vuelven.
+- **El susurro (pa3) es un susurro de verdad:** la 03-d. Solo salió poniendo `[whispering]` al principio del TEXTO (con el pedido solo en el tono, Gemini habla bajito pero con voz: `partes/voceo.py` mide el % de ventanas con voz; 03-d da 4 %, las otras 80-90 %). Se le recortaron las dos pausas. **Dudoso:** el STT oyó "quinientos noventa", sin el "Mil"; en el espectro está entero (0-0,4 s) y la burbuja lo dice. Va al nivel de las otras voces.
+- pa2 (02-b) y g18 (18-a) se eligieron juntas por la curva de tono: suben en "digo" y caen igual.
+- **Dudosas:** mi14 (el STT oyó "fiesta 9": no oye "Pao," y se come "y estos") · pa8 (oyó "trabajás acamica", junta) · g16 (oyó "regaló") · pa20 (oyó "comentar privado", como siempre).
+- Tomas 03-h, i, j descartadas sin medir (tenían voz).
+
+## Duración: 52,9 s · parte 1 0-22,95 · cartel 22,95-25,26 · parte 2 25,26-49,99 · cierre 2,91 · parte 2 + cierre 27,6 s = 52 %
+P1 0 (tela 1,44) · P1p 2,64 · al oído 3,20 · P2 7,01 (tela 10,21) · P3 11,04 · oídos 11,72 / 12,24 / 13,21 · la plata 13,94 · P4 15,96 · P4c 17,29 · P4b 18,90 (mira 20,43 · tela 21,15) · P4p 22,35 · Q1 25,26 · celular 26,28 (precio quieto 1,7 s, Comprar 28,03 · Retiro 28,61 · Pagar 29,03 · rótulo 29,29) · Q2 30,55 (gira 31,67) · etiqueta 32,03 · Q2b 33,79 · Q3 37,38 · Q3b 39,21 · tablet 40,44 · Q4 41,88 (pausa 45,90 · "Te lo digo…" 46,68 · tela 47,13 · oreja 48,33 · 19 48,67) · C 49,99.
+
+## Qué cambió del plan
+- **La parte 1 dura 22,95 (el plan pedía 20,8, tope 22):** las tomas reales son más largas. La 2 también, así que la proporción queda en 52 %.
+- El encuadre madre es de cuerpo entero (fov 46, a ~4,8 m), no del muslo para arriba: así los zapatos abajo de la tela se ven en el mismo plano. Los pies van además en primer plano en P1 y P4; en Q4, en el encuadre madre.
+- **P3:** la fila es una S en dos hileras vista desde arriba (ocho caras en un vertical); el general del principio quedó en 0,7 s. Se van tres, por adelante y hacia la izquierda; la puerta queda fuera de cuadro (campanita).
+- P2: la tela se cierra detrás de Graciela y Paola la vuelve a correr: el mismo gesto con el mismo audio. Paola trae la lámpara.
+- **No hay plano de Graciela contenta después del celular** (0,6 s): no entraba en 53 s.
+- Q2 después de la etiqueta, y "Vieron el precio.", van en planos más cortos (Q2b, Q3b).
+- El estante está al fondo del rincón (z -1,2), para que en Q4 entren dos; en Q4 falta la caja de Graciela, que la tiene en brazos.
+- En Q4 la mesita está 18 cm más a la izquierda (Walter se para adelante).
+- Mica tiene zapatos color suela y no blancos: así abajo de la tela se distingue de Paola.
+- El celular va sin la mano, como en tienda-reyes.
+
+## Mezcla
+Voz-resto mínimo 12,5 LU (mediana 21,7); sin voz, máximo -31,2 LUFS. Líneas entre -11,1 y -13,3 (momentánea); el susurro, -11,5. La música se corta al pasar la tela (P1p, P3), al mirar a los lados (P4b) y en la pausa de "¿Cuántos?". "¡No te creo!" va con pasabajos de 2,5 kHz. La tela suena siempre igual (`cortinaS`).
+
+## Pasadas propias
+- Armado: todos de perfil, la mano de Paola en el ojo al susurrar, caja y etiqueta atravesando a Walter en Q4, fila de ocho que se veía de a cuatro, colas de burbuja quebradas contra el borde, letrero con dos azules.
+- Pasada 1 (cada 0,5 s): Paola cortada en `CAM_PIES` mientras la tela se cerraba, burbuja de "Te lo digo" encima de TIENDAS ONLINE, chips pegados al letrero, la burbuja de Mica corría con ella, "PRIVADO" al ras de la tarjeta, cejas sobre el pelo en el cierre.
+- Pasada 2 (desde 0,25 + un cuadro por lado de cada corte): al final de P2 Paola se metía sola en el rincón mientras hablaba, Walter no se tapaba la boca, Mica tironeaba el aire, cabeza de Paola al ras en Q3.
+- `check`: 0 errores.
+
+## Dudoso
+- Nadie escuchó las voces (primero el "Mil" del susurro y "¿y estos nueve?").
+- Q4 son 8 s en el encuadre madre, a propósito; Walter y Mica quedan tapados a medias por Paola y Graciela hasta que ellas entran.
+- En Q3 y Q4 los nombres de las cajas no se leen en el general; se leen en Q3b y en la caja de Graciela.

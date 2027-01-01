@@ -38,12 +38,12 @@ const corteVoz = (k, cual = "largo", n, d) => {
 const CORTE = { ...Object.fromEntries(["g4", "g16", "pa17"].map((k) => [k, corteVoz(k, "largo", -36, 0.05)])), pa3a: 0.42, pa3c: 1.39 };   // el susurro: "Mil" · "quinientos" · "noventa" (pausas de procesar.sh)
 // la tela: corre en 0,4 s desde "ab"; el invitado pasa, sigue el que abrió y se cierra a los 1,24 s (05-poses: AB, PASA, SIGUE, CIE)
 // ---- parte 1 ----
-T.sube = 1.4; T.g1 = 0.1; T.pa2 = r2(fin("g1") + 0.1); T.ab1 = r2(T.pa2 + 0.5); T.p1p = r2(T.ab1 + 1.04); T.p1c = r2(T.p1p + 0.66);
+T.sube = 1.4; T.g1 = 0.1; T.pa2 = r2(fin("g1") + 0.1); T.ab1 = r2(T.pa2 + 0.5); T.p1p = r2(T.ab1 + 1.2); T.p1c = r2(T.p1p + 0.56);
 T.pa3 = r2(T.p1c + 0.1); T.g4 = r2(fin("pa3") + 0.06); T.p2 = r2(fin("g4") + 0.06);
 T.w5 = r2(T.p2 + 0.2); T.g6 = r2(fin("w5") + 0.54); T.pa2b = r2(fin("g6") + 0.1); T.ab2 = r2(T.pa2b + 0.5); T.p3 = r2(fin("pa2b") + 0.1);
 T.sa = r2(T.p3 + 0.68); T.pa3b = r2(T.sa + 0.1); T.sb = r2(T.pa3b + CORTE.pa3a); T.sc = r2(T.pa3b + CORTE.pa3c); T.p3v = r2(fin("pa3b") - 0.02); T.rotP = r2(T.p3v + 0.1);
-T.p4 = r2(T.rotP + 1.92); T.mi7 = r2(T.p4 + 0.14); T.p4c = r2(fin("mi7") + 0.06); T.pa8 = r2(T.p4c + 0.14); T.p4b = r2(fin("pa8") + 0.06); T.mi9 = r2(T.p4b + 0.06); T.mira = r2(fin("mi9") + 0.06); T.ab4 = r2(T.mira + 0.72); T.p4p = r2(T.ab4 + 1.04); T.sting = r2(T.p4p + 0.22);
-const P1 = r2(T.p4p + 0.68);
+T.p4 = r2(T.rotP + 1.92); T.mi7 = r2(T.p4 + 0.2); T.p4c = r2(fin("mi7") + 0.06); T.pa8 = r2(T.p4c + 0.14); T.p4b = r2(fin("pa8") + 0.06); T.mi9 = r2(T.p4b + 0.06); T.mira = r2(fin("mi9") + 0.06); T.ab4 = r2(T.mira + 0.72); T.p4p = r2(T.ab4 + 1.2); T.sting = r2(T.p4p + 0.12);
+const P1 = r2(T.p4p + 0.6);
 const P2 = r2(P1 + LEN.nar + 0.12);
 // ---- parte 2 ----
 T.q1 = P2; T.g1b = r2(P2 + 0.18); T.q1i = r2(fin("g1b") + 0.1); T.g10 = r2(T.q1i + 0.4); T.tocC = r2(fin("g10") + 0.1); T.ent = r2(T.tocC + 0.12); T.tocR = r2(T.ent + 0.46); T.tocP = r2(T.tocR + 0.42); T.pag = r2(T.tocP + 0.12); T.rotQ = r2(T.pag + 0.14); T.q1v = r2(T.rotQ + 1.26);
@@ -129,8 +129,8 @@ const CHIP = `
 }
 // los chips de lugar y hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", T.sube, T.p1p, "Martes, 10:00.", "", 190], ["s02-chip", T.p3, T.sa, "11:30.", "", 190], ["s03-chip", T.p4, T.p4c, "13:00.", "", 190],
-  ["s04-chip", r2(P2 + 0.02), T.q1i, "Otro martes, 21:40.", "verde", 190], ["s05-chip", T.q2, T.q2i, "Miércoles, 10:00.", "verde", 190], ["s06-chip", T.q4, T.pa17, "11:00.", "verde", 190],
+  ["s01-chip", T.sube, T.p1p, "Martes, 10:00.", "", 138], ["s02-chip", T.p3, T.sa, "11:30.", "", 138], ["s03-chip", T.p4, T.p4c, "13:00.", "", 138],
+  ["s04-chip", r2(P2 + 0.02), T.q1i, "Otro martes, 21:40.", "verde", 138], ["s05-chip", T.q2, T.q2i, "Miércoles, 10:00.", "verde", 138], ["s06-chip", T.q4, T.pa17, "11:00.", "verde", 138],
 ];
 for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
@@ -207,7 +207,7 @@ for (const [id, ini0, fin0, txt, cls, top] of CHIPS) {
     css: `
     P .caja { position: absolute; left: 90px; right: 90px; top: 1050px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
-    P .tx { font: 900 168px/1.08 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
+    P .tx { font: 900 152px/1.14 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 30px; margin-top: 4px; }
     P .sel b { position: absolute; inset: -14px 0 -4px; background: ${G}; border: 8px solid ${NAVY}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }
@@ -264,10 +264,10 @@ const PZ = "bgm/pizzicato.wav", PL = "bgm/pizzicato-lleno.wav";
 const musica = (f, a, b, o = {}) => s(f, a, 0, { loop: true, desde: o.desde ?? 0, dur: r2(b - a), fi: o.fi ?? 0.03, fin: 0.04, techo: o.techo ?? -39.5 });
 // la música se corta al pasar la cortina (P1c, P3), en la pausa de P4 y en la de Q4
 musica(PZ, 0, T.ab1 + 1.22); local(0, T.p1c); voz("g1", T.g1, 0.5); voz("pa2", T.pa2, 0.5); cortinaS(T.ab1);
-voz("pa3", T.pa3, 0.5); voz("g4", T.g4, 0.5);
+voz("pa3", T.pa3, -1); voz("g4", T.g4, 0.5);
 tela(T.p2 + 0.02); musica(PZ, T.p2, T.sa, { desde: 3.2 }); local(T.p2, T.sa); pasos(T.p2 + 0.05, T.p2 + 0.4, -43, 0.17); tela(T.p2 + 0.28, 2); voz("w5", T.w5, 0.5); voz("g6", T.g6, 0.5); voz("pa2", T.pa2b, 0.5); tela(T.ab2);
 whoosh(T.p3 - 0.04, -46); s("sfx/k-cloth_2.wav", T.p3 + 0.2, 0, { techo: -46 });
-voz("pa3", T.pa3b, 0.5);
+voz("pa3", T.pa3b, -1);
 musica(PZ, T.p3v, T.mira, { desde: 7.4 }); local(T.p3v, T.mira); s("sfx/glitch-1.mp3", T.rotP, 0, { desde: 0.2, techo: -38, dur: 0.24, fin: 0.06 }); pop(T.rotP + 0.02, -38); s("sfx/campanita.wav", T.rotP + 0.95, 0, { techo: -40, dur: 0.9, fin: 0.3 }); pasos(T.p3v + 0.3, T.p4 - 0.05, -42, 0.21);
 pasos(T.p4, T.p4 + 0.5, -42, 0.16); voz("mi7", T.mi7, 0.5); whoosh(T.p4c - 0.04, -49); voz("pa8", T.pa8, 0.5); voz("mi9", T.mi9, 0.5); local(T.mira, P1, -58);
 s("sfx/k-cloth_2.wav", T.mira + 0.02, 0, { techo: -46 }); cortinaS(T.ab4); s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: 0.5, fin: 0.15 });

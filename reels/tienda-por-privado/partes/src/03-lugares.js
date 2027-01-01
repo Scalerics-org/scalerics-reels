@@ -67,7 +67,8 @@ const rincM = mat(0x1b2b49, 0.95), rincM2 = mat(0x131f36, 0.95);
 }
 // ---- la mesa de exhibición, a la izquierda de la cortina ----
 const MES = { x: -0.84, z: 0.36, y: 0.84 };
-{ const g = new THREE.Group(); LOC.add(g); g.add(mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.035, 40), M.navy3, MES.x, MES.y - 0.0175, MES.z)); g.add(mesh(new THREE.CylinderGeometry(0.035, 0.035, MES.y - 0.05, 16), M.navy, MES.x, MES.y / 2, MES.z)); g.add(mesh(new THREE.CylinderGeometry(0.19, 0.2, 0.03, 36), M.navy, MES.x, 0.015, MES.z)); }
+const MESG = new THREE.Group(); LOC.add(MESG);
+{ const g = MESG; g.add(mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.035, 40), M.navy3, MES.x, MES.y - 0.0175, MES.z)); g.add(mesh(new THREE.CylinderGeometry(0.035, 0.035, MES.y - 0.05, 16), M.navy, MES.x, MES.y / 2, MES.z)); g.add(mesh(new THREE.CylinderGeometry(0.19, 0.2, 0.03, 36), M.navy, MES.x, 0.015, MES.z)); }
 const MERC = new THREE.Group(); LOC.add(MERC);   // parte 1: lo que hay en la mesa mientras la lámpara anda en manos de alguien
 { const a = crearRegalo(0.2, 0.15, 0.2, mat(C.celeste, 0.8), mat(C.navy3, 0.5), false); a.position.set(MES.x - 0.06, MES.y, MES.z - 0.02); a.rotation.y = 0.3; MERC.add(a); const b = crearRegalo(0.15, 0.12, 0.15, mat(C.cr, 0.8), mat(C.navy2, 0.5), true, 0.9); b.position.set(MES.x - 0.05, MES.y + 0.155, MES.z - 0.02); b.rotation.y = -0.2; MERC.add(b); }
 
@@ -143,7 +144,7 @@ function qr(x, X, Y, S, tinta = "#0b1220", fondo = "#ffffff") {
 }
 const cartul = (x, w, h) => { x.fillStyle = "#f6f2e0"; x.fillRect(0, 0, w, h); x.strokeStyle = "#16243d"; x.lineWidth = 12; x.strokeRect(14, 14, w - 28, h - 28); x.fillStyle = "#16243d"; x.beginPath(); x.arc(w / 2, 44, 15, 0, 7); x.fill(); };
 const etqPriv = lienzo(1050, 825, (x, w, h) => { cartul(x, w, h); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = CAV(330); x.fillText("Precio", w / 2, 250); let s = 300; x.font = CAV(s); while (x.measureText("por privado").width > w - 90) x.font = CAV(--s); x.fillText("por privado", w / 2, 540); x.strokeStyle = "#16243d"; x.lineWidth = 12; x.lineCap = "round"; x.beginPath(); x.moveTo(200, 700); x.quadraticCurveTo(w / 2, 665, w - 200, 695); x.stroke(); });
-const etqPrecio = lienzo(1050, 825, (x, w, h) => { cartul(x, w, h); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "$ 1.590", 900, 400, w - 110); x.fillStyle = "#5ce611"; x.beginPath(); x.roundRect(40, 100, w - 80, 320, 40); x.fill(); x.fillStyle = "#0b1220"; x.fillText("$ 1.590", w / 2, 272); qr(x, 90, 490, 250); x.textAlign = "left"; x.fillStyle = "#16243d"; x.font = F(800, 106); x.fillText("Está en", 410, 560); x.fillText("la página", 410, 690); });
+const etqPrecio = lienzo(1050, 825, (x, w, h) => { cartul(x, w, h); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "$ 1.590", 900, 400, w - 170); x.fillStyle = "#5ce611"; x.beginPath(); x.roundRect(40, 100, w - 80, 320, 40); x.fill(); x.fillStyle = "#0b1220"; x.fillText("$ 1.590", w / 2, 272); qr(x, 90, 490, 250); x.textAlign = "left"; x.fillStyle = "#16243d"; x.font = F(800, 106); x.fillText("Está en", 410, 560); x.fillText("la página", 410, 690); });
 const etqDorso = lienzo(525, 412, (x, w, h) => { x.fillStyle = "#ece7d2"; x.fillRect(0, 0, w, h); x.strokeStyle = "#16243d"; x.lineWidth = 6; x.strokeRect(7, 7, w - 14, h - 14); x.fillStyle = "#16243d"; x.beginPath(); x.arc(w / 2, 22, 7.5, 0, 7); x.fill(); });
 const ETQ = new THREE.Group(); scene.add(ETQ);
 const etqGira = new THREE.Group(); ETQ.add(etqGira);

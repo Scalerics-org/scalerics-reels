@@ -25,6 +25,7 @@ function manoTela(per, pp, u, i = 1, s = pp.s ?? S_MANO) {
   per.poner(pp); const q = aCuerpo(per, cortPt(s, Y_MANO, u).add(V3(0, 0, 0.05))), n = i ? "manoD" : "manoI"; const base = pp[n]; let m = L3(base, q, cl(pp.toma ?? 1)); m = L3(m, INVITA, pp.suelta ?? 0);
   pp[n] = m; pp[i ? "codoD" : "codoI"] = [i ? -0.9 : 0.9, -0.6, 0.0]; per.poner(pp);
 }
+const PORT = !!(VERM && VERM.startsWith("cam:"));
 const gente = (t, pa) => {   // quién está en cada plano del local
   const S = { P1: "pg", P1p: "pg", P2: "pgw", P3: "pwf", P3v: "pwf", P4: "pm", P4c: "p", P4b: "pm", P4p: "pm", Q2: "pw", Q2b: "pw", Q3: "mp", Q3b: "p", Q4: "pgwm", QC: "p" }[pa] ?? "";
   return S;
@@ -49,9 +50,12 @@ function renderAt(tIn) {
   } else if (liv) {
     if (pa !== "Q1i") { const pr = poseGraciela(t, pa); graciela.raiz.visible = true; graciela.poner(pr); celDosManos(celG, graciela, pr, caraDe(graciela)); dibujarCelG(pa === "Q1" ? "ficha" : "pagado"); }
     else { celG.visible = true; celG.position.set(LX - 0.15, 1.45, 1.6); celG.rotation.set(0, 0, 0); celG.updateMatrixWorld(true); if (t < T.ent) dibujarCelG("ficha", 0, t >= T.tocC - 0.05 ? 1 : 0); else if (t < T.pag) dibujarCelG("entrega", t >= T.tocR ? 1 : 0, t >= T.tocP - 0.05 ? 1 : 0); else dibujarCelG("pagado"); ponerPulso(t, [[T.tocC, 528, 991], [T.tocR, 96, 580], [T.tocP, 500, 960]]); }
+  } else if (PORT) {   // la portada: Paola asoma con el dedo en los labios, Graciela al lado
+    cortina.userData.poner(0.46); ESTQ.visible = false; MERC.visible = true; const g = BASE(-0.56, 0.62, 0.2, t, E_.duda); g.cabeza = { giro: 0.1, asiente: 0.0, ladea: 0.05 }; g.ojos.x = 0.5; graciela.raiz.visible = true; lampDos(graciela, g, { y: 0.3, etq: 0.05 }); colgarEtq(0.03, 0.13, frente(0.05));
+    const p = BASE(0.1, -0.24, -0.1, t, E_.amable); p.cabeza = { giro: 0.0, asiente: 0.02, ladea: -0.08 }; p.cejas = { alto: 0.8, ang: 0.2, asim: 0.4 }; p.dedoD = 1; p.manoD = [-0.08, 0.57, 0.38]; p.codoD = [-0.9, -0.8, 0]; paola.raiz.visible = true; paola.poner(p);
   } else {
     const u = cortU(t), vel = (cortU(t) - cortU(t - 0.07)) * 0.16; cortina.userData.poner(cl(u), -vel);
-    ESTQ.visible = parte2; CAJAG.userData.hueco = 0; MERC.visible = !parte2; BOXG.visible = t < T.q4;
+    ESTQ.visible = parte2; CAJAG.userData.hueco = 0; MERC.visible = !parte2; BOXG.visible = t < T.q4; MESG.position.set(pa === "Q4" ? -0.18 : 0, 0, pa === "Q4" ? -0.14 : 0);
     const S = gente(t, pa);
     if (S.includes("g")) {
       const pr = poseGraciela(t, pa); graciela.raiz.visible = true;
@@ -62,7 +66,7 @@ function renderAt(tIn) {
       if (pa === "P1p") { LUNA.visible = false; ETQ.visible = hilos[0].visible = hilos[1].visible = false; }
     }
     if (S.includes("m")) { const pr = poseMica(t, pa); mica.raiz.visible = true; if (pr.lampara) lampDos(mica, pr, { prendida: false, etq: t < T.ab4 + PASA[0] ? 0.12 : pr.giro }); else if (pr.tiron !== undefined) { pr.toma = pr.tiron; pr.suelta = 0; manoTela(mica, pr, u, 0, 0.0); } else mica.poner(pr); }
-    if (S.includes("w")) { const pr = poseWalter(t, pa); walter.raiz.visible = true; walter.poner(pr); }
+    if (S.includes("w")) { const pr = poseWalter(t, pa); walter.raiz.visible = true; walter.poner(pr); if (pr.tapa > 0.25) { pr.manoD = L3([-0.27, 0.05, 0.16], aCuerpo(walter, walter.cabeza.localToWorld(V3(-0.05, 0.168, 0.4))), pr.tapa); walter.poner(pr); } }
     if (S.includes("f")) EXTRAS.forEach((e, i) => { e.raiz.visible = true; e.poner(poseFila(i, t, pa)); });
     if (S.includes("p")) {
       const pp = posePaola(t, pa); paola.raiz.visible = true;
@@ -92,23 +96,23 @@ function renderAt(tIn) {
   renderer.render(scene, camera);
 }
 // la lámpara en la mesa (parte 2): la etiqueta cuelga adelante, dada vuelta hasta que Paola la gira
-function ponerLampMesa(t) { LUNA.visible = true; LUNA.position.set(MES.x, MES.y, MES.z); LUNA.rotation.set(0, 0, 0); prender(true); luzEn = V3(MES.x, MES.y + LUY, MES.z + 0.2); const g = eio(sg(t, T.gira - 0.02, T.gira + 0.32)); colgarEtq(0.1, 0.285, V3(0, 0, 1), Math.PI * (1 - g), 0.02 * Math.sin((t - T.gira) * 9) * Math.exp(-3 * Math.max(0, t - T.gira))); }
+function ponerLampMesa(t) { const ex = MESG.position.x, ez = MESG.position.z; LUNA.visible = true; LUNA.position.set(MES.x + ex, MES.y, MES.z + ez); LUNA.rotation.set(0, 0, 0); prender(true); luzEn = V3(MES.x + ex, MES.y + LUY, MES.z + ez + 0.2); const g = eio(sg(t, T.gira - 0.02, T.gira + 0.32)); colgarEtq(0.1, 0.285, V3(0, 0, 1), Math.PI * (1 - g), 0.02 * Math.sin((t - T.gira) * 9) * Math.exp(-3 * Math.max(0, t - T.gira))); }
 function tarjetas(t, pa) {
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   const dice = (q, per, tv = T[q], dx = 0, minY = 200, hasta = 1e9) => { if (t >= tv - 0.04 && t < hasta) hablar(GL[q], per, ent(tv - 0.04), 1, dx, minY); };
   const sale = (q, v = q) => T[q] + LEN[v] + 0.2;
-  if (pa === "P1") { dice("g1", graciela, T.g1, 0, 505, T.pa2 - 0.04); dice("pa2", paola, T.pa2, 0, 330, T.ab1 + SIGUE[0]); }
+  if (pa === "P1") { dice("g1", graciela, T.g1, 0, 505, T.pa2 - 0.04); dice("pa2", paola, T.pa2, 0, 500, T.ab1 + SIGUE[0]); }
   if (pa === "S1") { dice("pa3", paola, T.pa3, 30, 200, T.g4 - 0.04); if (t >= T.g4 - 0.04) { if (t < T.g4 + CORTE.g4) dice("g4a", graciela, T.g4); else hablar(GL.g4, graciela, 1, 1, 0, 200); } }
   if (pa === "P2") { dice("w5", walter, T.w5, 0, 330, T.g6 - 0.12); dice("g6", graciela, T.g6, 0, 330, T.pa2b - 0.04); dice("pa2", paola, T.pa2b, 0, 330); }
   if (pa === "Sa") dice("s1", paola, T.pa3b, 30); if (pa === "Sb") dice("s2", paola, T.sb, 30); if (pa === "Sc") dice("s3", paola, T.sc, 30);
   if (pa === "P3v" && t >= T.rotP) ponerGlobo(ROT.plata, 540, 1510, ent(T.rotP), null, 2);
   if (pa === "P4") dice("mi7", mica, T.mi7, 60, 330); if (pa === "P4c") dice("pa8", paola); if (pa === "P4b") dice("mi9", mica, T.mi9, 60, 330, T.mira);
-  if (pa === "Q1") dice("g1", graciela, T.g1b, 0, 330); if (pa === "Q1i") { if (t >= T.g10 - 0.04 && t < T.tocC - 0.1) ponerGlobo(GL.g10, 540, 176, ent(T.g10 - 0.04), null, 1); if (t >= T.rotQ) ponerGlobo(ROT.precio, 540, 1700, ent(T.rotQ), null, 2); }
+  if (pa === "Q1") dice("g1", graciela, T.g1b, 0, 330); if (pa === "Q1i") { if (t >= T.g10 - 0.04 && t < T.tocC - 0.1) ponerGlobo(GL.g10, 540, 150, ent(T.g10 - 0.04), null, 1); if (t >= T.rotQ) ponerGlobo(ROT.precio, 540, 1700, ent(T.rotQ), null, 2); }
   if (pa === "Q2") dice("w5", walter, T.w5b, 0, 330); if (pa === "Q2i") ponerGlobo(GL.w11, 540, 1530, ent(T.w11 - 0.04), null, 1);
   if (pa === "Q2b") { dice("w12", walter, T.w12, 0, 200, T.pa13 - 0.04); dice("pa13", paola, T.pa13); }
   if (pa === "Q3") dice("mi14", mica, T.mi14, 60, 330); if (pa === "Q3b") dice("pa15", paola, T.pa15, -60);
   if (pa === "Q4") { if (t < T.g16 + CORTE.g16) dice("g16a", graciela, T.g16, 0, 330); else if (t < T.pa17 - 0.04) hablar(GL.g16, graciela, 1, 1, 0, 330); if (t < T.pa17 + CORTE.pa17) dice("pa17a", paola, T.pa17, 0, 330); else if (t < T.pau) hablar(GL.pa17, paola, 1, 1, 0, 330); dice("g18", graciela, T.g18, 0, 330, T.ab5 + SIGUE[0]);
-    if (t >= T.pa19 - 0.04) ponerGlobo(GL.pa19, 400, 470, ent(T.pa19 - 0.04), enPantalla(V3(D_IN.x + 0.14, 1.62, CZ)), 1); }
+    if (t >= T.pa19 - 0.04) ponerGlobo(GL.pa19, 400, 560, ent(T.pa19 - 0.04), enPantalla(V3(D_IN.x + 0.14, 1.5, CZ)), 1); }
 }
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
