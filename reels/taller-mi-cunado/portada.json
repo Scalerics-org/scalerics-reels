@@ -12,7 +12,7 @@
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "interlineado": 1.06,
  "separacion": 16,
- "escala_grande": 0.72,
+ "escala_grande": 0.86,
  "sello_top": "300px",
  "titulo_bottom": "285px"
 }

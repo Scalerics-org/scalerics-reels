@@ -13,7 +13,7 @@ const SUELTOS = [LLAVE, MATE, CEL_W, CEL_CU, CEL_K, CEL_M, BAT_V, BAT_N, ALT, BU
 const LUGAR = (pa) => (pa === "Q3" ? "coc" : pa === "P2i" ? "mot" : pa === "Q1t" ? "tab" : ["Q3c", "Q4", "Q4b"].includes(pa) ? "cel" : "tal");
 // n = la noche del apagón (0 día .. 1 a oscuras): es noche de dibujo, las caras se leen
 const COL_D = { pared: new THREE.Color(CEL_C), paredN: new THREE.Color(0x1b2740), rel: new THREE.Color(0xf4f6ff), relN: new THREE.Color(0x7f9cff), cie: new THREE.Color(0xf8faf6), cieN: new THREE.Color(0x5b78c8), sue: new THREE.Color(0x8a8678), sueN: new THREE.Color(0x1b2544) };
-function luces(l, pa, n, verde) {
+function luces(l, pa, n, verde, t) {
   const X = l === "coc" ? KX + 0.4 : l === "mot" ? MX : ["P5m", "P5o", "Q5m"].includes(pa) ? MX2 : 0, Z = pa === "C" ? 0.6 : 0;
   sol.position.set(X + 3.0, l === "mot" ? 3.2 : 5.4, Z + (l === "coc" ? 5 : 7.5)); sol.target.position.set(X, l === "mot" ? 0 : 0.9, Z - 0.3); sol.intensity = lerp(l === "coc" ? 1.7 : 1.6, 0.22, n);
   relleno.position.set(X - 3, 1.6, Z + 7); relleno.target.position.set(X, 1.2, Z); relleno.intensity = lerp(l === "coc" ? 0.5 : 0.75, 0.62, n); relleno.color.copy(COL_D.rel).lerp(COL_D.relN, n);
@@ -22,7 +22,7 @@ function luces(l, pa, n, verde) {
   LUZ_V.intensity = LUZ_C.intensity = 0;
   if (!n) return;
   if (pa === "P5") { LUZ_V.position.set(0.1, 1.6, 0.16); LUZ_V.intensity = 0.5 * verde; }
-  else if (pa === "P5i") { LUZ_V.position.set(0, 1.2, 0.5); LUZ_V.intensity = 1.1 * verde; }
+  else if (pa === "P5i") { LUZ_V.position.set(0, 1.2, 0.5); LUZ_V.intensity = 1.1 * verde * (t < T.abre ? 1 : sg(t, T.abre + 0.12, T.abre + 0.3)); }
   else if (pa === "P5w" || pa === "P5v") { LUZ_V.position.set(0.45, 1.25, 0.5); LUZ_V.intensity = 0.8 * verde; LUZ_C.position.set(0.5, 1.35, 1.9); LUZ_C.intensity = 2.0 * verde; }
   else { LUZ_C.position.set(MX2 - 1.5, 1.5, 2.1); LUZ_C.intensity = 4.2 * verde; }
 }
@@ -34,7 +34,7 @@ function renderAt(tIn) {
   const pl = planoEn(t), PORT = VERM && VERM.startsWith("cam:"), pa = PORT ? "PORT" : pl[0]; planoActual = pa;
   const L = PORT ? "tal" : LUGAR(pa), tal = L === "tal";
   const n = ["P5i", "P5w", "P5m", "P5v", "P5o"].includes(pa) ? 1 : pa === "P5" ? eio(sg(t, T.off, T.off + 0.12)) : 0, verde = pa === "P5" ? late(t, T.off + 0.3) * sg(t, T.off + 0.25, T.off + 0.45) : n ? late(t, T.off + 0.3) : 0;
-  luces(L, pa, n, pa === "P5i" ? lerp(0.4, 1, eio(sg(t, T.abre, T.abre + 0.3))) * (0.75 + 0.25 * verde) : n && pa !== "P5" ? 0.72 + 0.28 * verde : verde);
+  luces(L, pa, n, pa === "P5i" ? lerp(0.4, 1, eio(sg(t, T.abre, T.abre + 0.3))) * (0.75 + 0.25 * verde) : n && pa !== "P5" ? 0.72 + 0.28 * verde : verde, t);
   SET.visible = tal; PERSIANA.visible = tal && pa.startsWith("P5"); COC.visible = L === "coc"; MOTOR.visible = L === "mot"; tablet.visible = BANCO_T.visible = L === "tab"; scene.background.setHex(L === "coc" ? 0xe8e3d2 : n > 0.5 ? 0x1b2740 : CEL_C);
   // ---- la cámara ----
   let cam = Array.isArray(pl[2]) ? catmull(pl[2], t) : CAM_0;
@@ -74,7 +74,7 @@ function renderAt(tIn) {
   // ---- las piezas ----
   if (pa === "P3" || pa === "P4" || pa === "P5") {
     ponerPieza(BAT_V, FILA.bat);
-    const llevar = (o, v, tp, dy) => { const s = t - tp; o.visible = true; if (s >= 0) { ponerPieza(o, v); o.position.y += 0.02 * Math.abs(Math.sin(cl(s / 0.16) * Math.PI)); } else { const c = manoPos(maxi, 0).add(manoPos(maxi, 1)).multiplyScalar(0.5), u = eio(sg(t, tp - 0.2, tp)); o.position.set(lerp(c.x, v[0], u), lerp(c.y + dy, v[1], u), lerp(c.z + 0.06, v[2], u)); o.rotation.set(0, v[3], 0); } };
+    const llevar = (o, v, tp, dy) => { const s = t - tp; o.visible = true; if (s >= 0) { ponerPieza(o, v); o.position.y += 0.02 * Math.abs(Math.sin(cl(s / 0.16) * Math.PI)); } else { const c = manoPos(maxi, 0).add(manoPos(maxi, 1)).multiplyScalar(0.5), u = eio(sg(t, tp - 0.2, tp)), ux = u; o.position.set(lerp(c.x, v[0], ux), lerp(c.y + dy, v[1], u), lerp(c.z + 0.06, v[2], u)); o.rotation.set(0, v[3], 0); } };
     if (pa === "P3") llevar(ALT, FILA.alt, T.pone3, 0.06); else { ponerPieza(ALT, FILA.alt); if (pa === "P4") llevar(BUR, FILA.bur, T.pone4, -0.1); else ponerPieza(BUR, FILA.bur); }
   }
   if (pa === "P5m" || pa === "P5o") { ponerPieza(BAT_V, [MX2 - 0.5, 0, 1.15, 0.18]); ponerPieza(ALT, [MX2 + 0.02, 0.19, 1.2, 0.35]); ponerPieza(BUR, [MX2 + 0.52, 0, 1.15, -0.2]); }
@@ -107,8 +107,8 @@ function globos(t, pa) {
   const doble = (a, b, per, t0, c, o) => { if (t < t0 + c) arriba(a, per, t0, o); else if (t < (o?.hasta ?? 99)) arriba(b, per, t0 + c + 0.04, o); };
   const guia = (i, x0, y0, w, t0) => { const [x1, y1] = enPantalla(w); ponerGuia(GUIAS[i], x0, y0, x1, y1, eo(sg(t, t0, t0 + 0.2))); };
   const etiqueta = (r, x, y, w, t0) => { if (t < t0) return; guia(0, x, y, w, t0); ponerGlobo(ROT_[r], x, y, ent(t0), null, 3); };
-  if (pa === "P1") { if (t < T.o2 - 0.05) hablar(GL.w1b, walter, 1, 1, 130, 250, 1860, 80); else if (t < T.w3 - 0.05) arriba("o2", oscar, T.o2, { dx: -90 }); else arriba("w3", walter, T.w3, { dx: 60 }); }
-  if (pa === "P2") { if (t < T.w5 - 0.05) arriba("o4", oscar, T.o4, { dx: -60 }); else arriba("w5", walter, T.w5, { dx: 60 }); }
+  if (pa === "P1") { if (t < T.o2 - 0.04) hablar(GL.w1b, walter, 1, 1, 130, 250, 1860, 80); else if (t < T.w3 - 0.04) arriba("o2", oscar, T.o2, { dx: -90 }); else arriba("w3", walter, T.w3, { dx: 60 }); }
+  if (pa === "P2") { if (t < T.w5 - 0.04) arriba("o4", oscar, T.o4, { dx: -60 }); else arriba("w5", walter, T.w5, { dx: 60 }); }
   if (pa === "P2i") { if (t >= T.clac + 0.06) { guia(0, 540, 1420, LUGAR_BAT.clone().add(V3(-0.05, 0.2, 0.1)), T.clac + 0.06); ponerGlobo(ROT_.bat, 540, 1440, ent(T.clac + 0.06), null, 3); } }
   if (pa === "P3") { arriba("w6b", walter, T.w6, { dx: 130 }); etiqueta("alt", 830, 1380, V3(FILA.alt[0] + 0.16, 0.22, FILA.alt[2] + 0.1), T.pone3 + 0.14); }
   if (pa === "P4") { arriba("w7b", walter, T.w7, { dx: 130 }); etiqueta("bur", 850, 1380, V3(FILA.bur[0] + 0.02, 0.3, FILA.bur[2] + 0.1), T.pone4 + 0.14); }
@@ -119,11 +119,11 @@ function globos(t, pa) {
   if (pa === "P5m") plata();
   if (pa === "P5v") { plata(); arriba("w11", walter, T.w11, { dx: 330, minY: 480, sobre: 60 }); }
   if (pa === "P5o") plata();
-  if (pa === "Q1") { if (t < T.o13 - 0.06) hablar(GL.w1b, walter, ent(T.w1b - 0.04), 1, 130, 270, 1860, 80); else doble("o13a", "o13b", oscar, T.o13, CORTE.o13, { dx: -90 }); }
+  if (pa === "Q1") { if (t < T.o13 - 0.04) hablar(GL.w1b, walter, ent(T.w1b - 0.04), 1, 130, 270, 1860, 80); else doble("o13a", "o13b", oscar, T.o13, CORTE.o13, { dx: -90 }); }
   if (pa === "Q2") { doble("m14a", "m14b", maxi, T.m14, CORTE.m14, { dx: 110, minY: 270 }); if (t >= T.visor) { guia(0, 700, 1500, objW(PINZA, V3(0, -0.17, 0.04)), T.visor); ponerGlobo(ROT_.visor, 690, 1530, ent(T.visor), null, 3); } }
   if (pa === "Q5") arriba("w15b", walter, T.w15, { dx: 130 });
   if (pa === "Q5m") { if (t >= T.rotv) ponerGlobo(ROT_.cobrado, 540, 280, ent(T.rotv), null, 3); arriba("o16", oscar, T.o16, { dx: 20, minY: 470, sobre: 50 }); }
-  if (pa === "Q6") { if (t < T.o2b - 0.05) hablar(GL.w1b, cunado, ent(T.c17 - 0.04), 1, 130, 270, 1860, 80); else if (t < T.atras + 0.02) arriba("o2", oscar, T.o2b, { dx: -90 }); else if (t >= T.c18 - 0.04) arriba("w3", cunado, T.c18, { dx: 30 });
+  if (pa === "Q6") { if (t < T.o2b - 0.04) hablar(GL.w1b, cunado, ent(T.c17 - 0.04), 1, 130, 270, 1860, 80); else if (t < T.atras + 0.02) arriba("o2", oscar, T.o2b, { dx: -90 }); else if (t >= T.c18 - 0.04) arriba("w3", cunado, T.c18, { dx: 30 });
     if (t >= T.c17 + 0.1 && t < T.asoma) etiqueta("cun", 300, 1480, W3(WAL_0, 0.78).add(V3(0.02, 0, 0.2)), T.c17 + 0.1); }
 }
 window.__tresRender = renderAt;

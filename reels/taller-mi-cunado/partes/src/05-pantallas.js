@@ -62,7 +62,7 @@ function dibujarChat(v, w, y) {
   const k = `h|${[v, w, y].map((q) => Math.round(q * 16))}`; if (yaDib(celT, k)) return; const { x } = celT.userData; x.save(); marcoCel(x, "Cuñado", null, "C", "#b4b2a3");
   if (v > 0) { const u = eo(v); x.save(); x.translate(0, 260 * (1 - u)); x.globalAlpha = cl(v * 2); x.fillStyle = "#c3d0e2"; rr(x, 262, 566, 710, 490, 50); miniVideo(x, 288, 592, 658, 372); txt(x, "10:31", 940, 1012, 700, 48, "#4a586e", "right"); x.restore(); }
   if (w > 0) { x.globalAlpha = w; x.fillStyle = "#ffffff"; rr(x, 108, 1116, 560, 150, 60); txt(x, "escribiendo…", 388, 1190, 700, 76, "#5b6675", "center"); x.globalAlpha = 1; }
-  if (y > 0) { const q = 0.72 + 0.28 * bk(cl(y)); x.save(); x.translate(108, 1116); x.scale(q, q); x.fillStyle = "#ffffff"; rr(x, 0, 0, 864, 400, 80); marco(x, 0, 0, 864, 400, 80, 8); txtA(x, "Yo te dije.", 432, 206, 900, 150, 760, "#0b1220"); x.restore(); }
+  if (y > 0) { const q = 0.72 + 0.28 * eo(cl(y)); x.save(); x.translate(108, 1116); x.scale(q, q); x.fillStyle = "#ffffff"; rr(x, 0, 0, 864, 400, 80); marco(x, 0, 0, 864, 400, 80, 8); txtA(x, "Yo te dije.", 432, 206, 900, 150, 760, "#0b1220"); x.restore(); }
   x.restore(); celT.needsUpdate = true;
 }
 // Q4b · elige lo que encontraron. p = el toque · c = la confirmación

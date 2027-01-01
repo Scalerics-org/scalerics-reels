@@ -112,7 +112,7 @@ function crearBurro() { const g = new THREE.Group(), ac = mat(0xa9b0ba, 0.35, { 
   X(0.062, 0.2, os, 0.02, 0.29); X(0.066, 0.025, M.navy3, 0.13, 0.29); X(0.014, 0.05, mat(0xc9a15a, 0.35, { metalness: 0.5 }), 0.165, 0.305, 12); X(0.014, 0.05, mat(0xc9a15a, 0.35, { metalness: 0.5 }), 0.165, 0.27, 12); g.add(caja(0.12, 0.06, 0.1, os, 0.02, 0.235, 0, 0.012)); g.add(caja(0.03, 0.22, 0.16, ac, -0.14, 0.14, 0, 0.02)); return sombras(g); }
 const BAT_V = crearBateria(false), BAT_N = crearBateria(true), ALT = crearAlternador(true), BUR = crearBurro(); ALT.scale.setScalar(1.75); BUR.scale.setScalar(1.15); for (const o of [BAT_V, BAT_N, ALT, BUR]) scene.add(o);
 // la fila en el piso (taller): dónde queda cada una. alto = el centro del alternador
-const FILA = { bat: [-0.56, 0, 1.55, 0.18], alt: [-0.02, 0.19, 1.6, 0.35], bur: [0.52, 0, 1.55, -0.2] };
+const FILA = { bat: [-0.56, 0, 1.55, 0.18], alt: [-0.02, 0.19, 1.6, 0.35], bur: [0.56, 0, 1.5, -0.2] };
 const ponerPieza = (o, v, dx = 0, dz = 0) => { o.visible = true; o.position.set(v[0] + dx, v[1], v[2] + dz); o.rotation.set(0, v[3], 0); };
 // el tester (P2): cuerpo navy con visor crema, dos puntas y sus cables
 const TESTER = new THREE.Group(); scene.add(TESTER); { TESTER.add(caja(0.15, 0.25, 0.05, M.navy2, 0, 0, 0, 0.02)); TESTER.add(caja(0.158, 0.03, 0.056, M.cr2, 0, -0.1, 0, 0.01)); TESTER.add(caja(0.115, 0.07, 0.01, mat(0xdfe6d2, 0.5), 0, 0.07, 0.026, 0.006)); TESTER.add(mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.016, 28).rotateX(Math.PI / 2), M.cr, 0, -0.03, 0.03)); TESTER.add(caja(0.01, 0.05, 0.01, M.navy, 0, -0.022, 0.041, 0.003)); sombras(TESTER); }
