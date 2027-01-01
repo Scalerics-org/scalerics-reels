@@ -27,7 +27,7 @@ En pantalla y en la voz **no hay estadísticas, leyes ni datos externos**. Es un
 
 ## Las cuentas del caso (inventadas)
 - **120 cajones usados × $ 400 = $ 48.000.** El precio es inventado. Referencias de cajones plásticos **nuevos y de otro tipo**: $ 369 uno organizador de 38 litros (https://www.sodimac.com.uy/sodimac-uy/product/2279835/cajon-organizador-de-plastico-cosechero-38-l/2279835/) y $ 1.199 uno logístico de 40 litros (resumen del buscador de https://listado.mercadolibre.com.uy/cajon-logistico; la página no abrió). No encontré el precio de un cajón para botellas: no presentar los $ 400 como precio de mercado. Van sin botellas.
-- **Súper Héctor: 12** = 10 con la fruta + el que Héctor acerca con el pie + el asiento. Los once se tienen que poder contar en pantalla.
+- **Súper Héctor: 12** = 10 con la fruta (columnas de 3, 3 y 4) + el que Héctor acerca con el pie + el asiento. Los once se tienen que poder contar en pantalla.
 - **Bar Walter: 20** = barra de 5 × 3 (15) + dos banquetas de dos (4) + el macetero (1). Se lleva 20, deja 12: **tiene 12**.
 - **Panel:** 140 para devolver − 138 que volvieron = 2, los de Panadería Rosa. Son todos los clientes, no solo los tres que se ven.
 - **Comprados este mes: 0.** Es el resultado de este caso, no una promesa.
@@ -38,3 +38,5 @@ Ninguna. Cajones navy con "RUBÉN" y crema con "SÚPER HÉCTOR"; botellas lisas,
 
 ## Voces y sonido
 Rubén Algenib · Héctor Sadaltager · Graciela Gacrux · Walter Umbriel (dueño de un bar en `dist-pedidos-lunes`) · Nico Fenrir · el Ruso Zubenelgenubi · cartel Rasalgethi (toma nueva). Los efectos propuestos ya están en el repo: créditos en los `fuentes.md` de `dist-es-urgente`, `dist-una-caja`, `dist-pediste` y `gym-baja`. El constructor anota acá los que use.
+
+**Usados (constructor, 01-01):** `k-plastico` (de `dist-pediste`) y `k-creak` (de `como-viene-el-mes`), Kenney, CC0; el resto viene de `reels/dist-es-urgente` (mismos créditos que su `fuentes.md`): `k-book_place_1`, `k-cloth_1`, `k-tick-1`, `bsb-rueditas`, `calle-tramo`, `sorbo`, `vibra`, `click-soft`, `cero`, `pop`, `glitch-1`, `stinger`, `whoosh`, `whoosh-short`, `paso-*`, `bgm/pizzicato*`.
