@@ -27,10 +27,11 @@ const GRIS = 0x9aa3b0;
 const SIN = { franja: null, delantal: null, delantalBorde: null, chaleco: null, auriculares: null, boina: null, dedos: true, parpadeoCada: 999, parpadeosExtra: [] };
 const EXTRAS = [
   ["oscar", { camisa: MARCA.cr2, cuello: MARCA.cr2, pantalon: MARCA.navy2 }], ["carolina", { peinado: "coletaAlta", sinFlequillo: true, camisa: GRIS, cuello: MARCA.cr }],
-  ["sergio", { camisa: MARCA.cr, campera: { color: 0x3f5f8f, cuello: MARCA.cr, cierre: MARCA.navy2, abierta: true } }], ["vero", { campera: { color: MARCA.navy3, cuello: MARCA.cr, cierre: MARCA.navy2, abierta: true } }],
+  ["sergio", { cortoMechas: true, camisa: MARCA.cr, campera: { color: 0x3f5f8f, cuello: MARCA.cr, cierre: MARCA.navy2, abierta: true } }], ["vero", { campera: { color: MARCA.navy3, cuello: MARCA.cr, cierre: MARCA.navy2, abierta: true } }],
   ["joaco", { camisa: MARCA.cr2, cuello: MARCA.navy3 }], ["lorena", { camisa: MARCA.navy2, cuello: null, pantalon: MARCA.navy, peinado: "coletaAlta", sinFlequillo: true }],
   ["jimena", { camisa: 0xb9cde0, cuello: MARCA.cr, pantalon: 0x3a3f4a }], ["alicia", { camisa: GRIS, cuello: MARCA.navy2, aros: MARCA.cr }],
 ].map(([k, ropa]) => crearPersonaje({ ...ELENCO[k], ...SIN, ...ropa }));
+for (const e of EXTRAS) if (e.campera) e.campera.scale.set(1.05, 1, 1.05);   // (r2) la remera asomaba en puntas por la campera
 const TODOS = [paola, mica, graciela, walter, ...EXTRAS];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 for (const b of mica.brazos) b.puno.material = mat(MARCA.cr, 0.6);   // (r2) puños crema: la manga navy se perdía contra la tapa

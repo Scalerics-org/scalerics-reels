@@ -15,9 +15,9 @@ WALTER: ¿Cuánto sale?
 GRACIELA: No te puedo decir.
 [el MISMO audio, el mismo gesto]
 PAOLA: Te lo digo por privado.
-[11,2-16,0 · P3 · chip "11:30." · general: ocho personas en fila delante de la cortina (0,7 s) · adentro, tres cortes, tres oídos, una sola frase repartida: un cliente / otro cliente / una clienta]
+[11,2-16,0 · P3 · chip "11:30." · general: ocho personas en fila delante de la cortina (0,6 s) · adentro, tres cortes, tres oídos, una sola frase repartida: un cliente / otro cliente / una clienta]
 PAOLA (susurro): Mil… / quinientos… / noventa.
-[otra vez el general: la fila se desarma, cuatro se van · rótulo rojo apagado (≥ 1,9 s): "9 en la mañana, sin el precio" / "$ 14.310" / "9 lámparas × $ 1.590"]
+[otra vez el general: la fila se desarma, cinco se van · rótulo rojo apagado (≥ 1,9 s): "9 clientes sin saber el precio" / "$ 14.310" / "9 lámparas × $ 1.590"]
 [16,0-23,1 · P4 · remate · chip "13:00." · el local vacío; Paola despeinada, apoyada en el marco de la cortina, con un vaso de agua · Mica entra con la lámpara]
 MICA: Pao, ¿cuánto sale?
 [Paola, casi sin voz]
@@ -43,10 +43,10 @@ PAOLA: Está en la página, Walter.
 MICA: Pao, ¿y estos nueve?
 PAOLA: Vieron el precio.
 [la tablet a pantalla llena (1,4 s): "Pedidos de anoche" · enorme: "9" · "Pagados ✓" · "8 envíos · 1 retiro"]
-[41,8-50,2 · Q4 · remate final · chip "11:00." · el MISMO encuadre de P1 · Graciela con su caja en los brazos; Walter y Mica atrás]
+[41,8-50,2 · Q4 · remate final · chip "11:00." · plano medio: Graciela, con su caja en los brazos, y Paola solas]
 GRACIELA: Me la regalo yo. Hoy cumplo años.
 PAOLA: ¡Felicidades! ¿Cuántos?
-[la música se corta · pausa de 0,8 s · Graciela mira a Walter, mira a Mica, mira a Paola · con la mano, corre la cortina: el mismo gesto de Paola en P1]
+[la música se corta · corte al MISMO encuadre de P1: Walter y Mica estaban ahí, escuchando · pausa de 0,8 s · Graciela mira a Mica, mira a Walter, mira a Paola · con la mano, corre la cortina: el mismo gesto de Paola en P1]
 GRACIELA: Te lo digo por privado.
 [entran · se cierra · abajo, los dos pares de zapatos · Walter y Mica se inclinan hacia la tela, la oreja primero]
 PAOLA (atrás de la cortina): ¡No te creo!

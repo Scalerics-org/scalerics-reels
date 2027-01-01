@@ -10,7 +10,7 @@ const PTA = { z: 1.5, w: 1.3, h: 2.36 };                            // la puerta
 const nombreT = lienzo(2048, 256, (x, w, h) => {
   x.fillStyle = "#0b1220"; x.fillRect(0, 0, w, h); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "CASA PAO · IMPORTADOS", 900, 170, w - 160); x.fillText("CASA PAO · IMPORTADOS", w / 2, h / 2 + 8);
 });
-const letM = mat(C.navy, 0.8), paredM = mat(0xe9e7dc, 0.92);
+const LETRERO = [], letM = mat(C.navy, 0.8), paredM = mat(0xe9e7dc, 0.92);
 const kraftM = mat(KRAFT, 0.9), cintaM = mat(C.g, 0.45);
 // una caja de regalo: papel + cinta cruzada + moño
 function crearMono(m, k = 1, nudoM = m) {
@@ -46,7 +46,7 @@ const rincM = mat(0x1b2b49, 0.95), rincM2 = mat(0x131f36, 0.95);
   // zócalo, la franja navy con el nombre (fondo e izquierda), techo y tubos
   G0.add(caja(VX0 - PX0, 0.12, 0.03, M.cr2, (PX0 + VX0) / 2, 0.06, 0.015, 0.004)); G0.add(caja(PX1 - VX1, 0.12, 0.03, M.cr2, (PX1 + VX1) / 2, 0.06, 0.015, 0.004));
   G0.add(mesh(new THREE.PlaneGeometry(PX1 - PX0, 0.52), letM, (PX0 + PX1) / 2, 3.04, 0.006)); G0.add(mesh(new THREE.PlaneGeometry(PZ1, 0.52), letM, PX0 + 0.006, 3.04, PZ1 / 2).rotateY(Math.PI / 2));
-  for (const x of [0.05, -3.1]) { const nom = plano(2.0, 0.25, nombreT, x, 3.04, 0.012); nom.material.roughness = 0.8; LOC.add(nom); }
+  for (const x of [0.05, -3.1]) { const nom = plano(2.0, 0.25, nombreT, x, 3.04, 0.012); nom.material.roughness = 0.8; LOC.add(nom); LETRERO.push(nom); }
   const techo = mesh(new THREE.PlaneGeometry(PX1 - PX0, PZ1), new THREE.MeshBasicMaterial({ color: 0xd6d4c8 }), (PX0 + PX1) / 2, ALTO, PZ1 / 2); techo.rotation.x = Math.PI / 2; G0.add(techo);
   // ---- el marco del vano y el rincón de atrás: un cajón navy ----
   G0.add(caja(0.06, VH, 0.1, M.navy3, VX0 - 0.01, VH / 2, -0.03, 0.008)); G0.add(caja(0.06, VH, 0.1, M.navy3, VX1 + 0.01, VH / 2, -0.03, 0.008)); G0.add(caja(VX1 - VX0 + 0.08, 0.06, 0.1, M.navy3, (VX0 + VX1) / 2, VH, -0.03, 0.008));
@@ -139,7 +139,7 @@ const ETW = 0.46, ETH = 0.361;
 // (r1) un celular dibujado con la lámpara en la pantalla, en lugar del código: un QR inventado no llevaba a ningún lado
 function dibCelu(x, X, Y, h) { const w = h * 0.56; x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(X, Y, w, h, 22); x.fill(); x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(X + 11, Y + 20, w - 22, h - 40, 8); x.fill(); x.fillStyle = "#f2c66a"; x.beginPath(); x.arc(X + w / 2, Y + h * 0.33, w * 0.24, 0, 7); x.fill(); x.fillStyle = "#16243d"; x.fillRect(X + w * 0.36, Y + h * 0.49, w * 0.28, 8); x.fillStyle = "#5ce611"; x.beginPath(); x.roundRect(X + w * 0.2, Y + h * 0.66, w * 0.6, h * 0.15, 8); x.fill(); }
 const cartul = (x, w, h) => { x.fillStyle = "#f6f2e0"; x.fillRect(0, 0, w, h); x.strokeStyle = "#16243d"; x.lineWidth = 12; x.strokeRect(14, 14, w - 28, h - 28); x.fillStyle = "#16243d"; x.beginPath(); x.arc(w / 2, 44, 15, 0, 7); x.fill(); };
-const etqPriv = lienzo(1050, 825, (x, w, h) => { cartul(x, w, h); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = CAV(330); x.fillText("Precio", w / 2, 250); let s = 300; x.font = CAV(s); while (x.measureText("por privado").width > w - 90) x.font = CAV(--s); x.fillText("por privado", w / 2, 540); x.strokeStyle = "#16243d"; x.lineWidth = 12; x.lineCap = "round"; x.beginPath(); x.moveTo(200, 700); x.quadraticCurveTo(w / 2, 665, w - 200, 695); x.stroke(); });
+const etqPriv = lienzo(1050, 825, (x, w, h) => { cartul(x, w, h); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = CAV(330); x.fillText("Precio", w / 2, 250); let s = 300; x.font = CAV(s); while (x.measureText("por privado").width > w - 190) x.font = CAV(--s); x.fillText("por privado", w / 2, 540); x.strokeStyle = "#16243d"; x.lineWidth = 12; x.lineCap = "round"; x.beginPath(); x.moveTo(200, 700); x.quadraticCurveTo(w / 2, 665, w - 200, 695); x.stroke(); });
 const etqPrecio = lienzo(1050, 825, (x, w, h) => { cartul(x, w, h); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "$ 1.590", 900, 400, w - 170); x.fillStyle = "#5ce611"; x.beginPath(); x.roundRect(40, 100, w - 80, 320, 40); x.fill(); x.fillStyle = "#0b1220"; x.fillText("$ 1.590", w / 2, 272); dibCelu(x, 150, 478, 290); x.textAlign = "left"; x.fillStyle = "#16243d"; x.font = F(800, 106); x.fillText("Está en", 410, 560); x.fillText("la página", 410, 690); });
 const etqDorso = lienzo(525, 412, (x, w, h) => { x.fillStyle = "#ece7d2"; x.fillRect(0, 0, w, h); x.strokeStyle = "#16243d"; x.lineWidth = 6; x.strokeRect(7, 7, w - 14, h - 14); x.fillStyle = "#16243d"; x.beginPath(); x.arc(w / 2, 22, 7.5, 0, 7); x.fill(); });
 const ETQ = new THREE.Group(); scene.add(ETQ);
