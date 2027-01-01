@@ -56,3 +56,19 @@ Voz-resto mínimo 8,1 LU (27,0 s, la cola de "miramos" sobre el corte; mediana 2
 - El último tercio de la pantalla del celular queda crema (a propósito: lo tapa la interfaz de Instagram).
 - En Q6 la mano del cuñado con el celular queda por delante del muslo de Walter.
 - La tarjeta "El cuñado" tapa las piernas del cuñado (43,8-46,6).
+
+# Corrección r1 (01-01; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba (tiempos, mezcla, cambios, dudoso)
+**52,97 s** · parte 1 0-20,72 · cartel 20,72-23,52 · parte 2 23,52-50,03 · cierre 2,94 · **parte 2 + cierre 29,45 s = 56 %**. Beats en `T` y en guion.txt.
+- **Voces:** m14 nueva, "El auto, apagado. El parlante, no." (toma c; el STT la oyó entera en las tres). o2 nueva (toma d, 1,14×): el STT oyó solo "mecánico" en las CUATRO tomas, pero el "¿Es" está en la onda de la d: 0,04-0,26 s a -12/-16 dB, con la ese marcada, y una pausa de 0,06 s antes de "mecánico". STT: 95 s, 45 tomas, una vez cada una. Eses de m8, w11, w15, o16 y c17 bajadas a -8 dB de la vocal (`partes/eses.py`).
+- **Luz del portón (A1):** en P5i `LUZ_V` es fija, de frente; nada depende del ángulo. Manija navy en el portón y mano cerrada que la agarra; abre en 0,42 s.
+- **Remate (A2, A3, A14):** Walter asoma de costado desde atrás del cuñado, 0,46 s, y queda a la derecha; el cuñado gira menos y deja el celular en alto. CAM_0 más atrás (z 6,95): nadie toca los bordes. La burbuja sale cuando late la luz.
+- **Batería (A4):** dos brazos enteros desde la cámara. · **Cuerda (A5):** navy, gruesa, con perilla roja; tirón de 0,18 s antes del clic. · **Caras a oscuras (A6):** `LUZ_C` azulada de frente, solo en P5. · **Maxi (A7):** se agacha mirando al frente, sin tapar a Óscar ni tocar el mate; en P3 y P4 deja a la vista el celular de Walter.
+- **Celular de Walter (G1):** batería, alternador o burro según el día (`manoC(icono)`). · **Q2 (A8):** Maxi ya no toca la pinza: está colgada del cable, a la derecha, y él apunta el celular al parlante con el brazo extendido. Visor con "Lo normal: menos de 0,1".
+- **Pantallas (G2, G4, A11, A12):** el mensaje queda ~1,9 s completo, sin "Orden 1.731"; la miniatura es un cuadro del 3D (`partes/video-cuadro.sh` → `assets/video-cuadro.png`; volver a correrlo si cambia el baúl). "La batería: / se carga, no se cambia", 1,35 s. Botones 1,0 y 0,42 s antes del toque.
+- **Rótulo (G3):** "1 hora y media de trabajo" / "$ 2.400 cobrado ✓". El rojo, con aire.
+- **Sonido:** iris 0,23 s después de la voz del cartel; apagón, rótulo, stinger y "Yo te dije." más fuertes; batería y toques más bajos; m8 -2 dB; dos toques en vez de la birome. Voz-resto mínimo 10,5 LU (7,2 con los máximos del tramo; mediana 25,6); sin voz, máximo -31,0.
+- **Bajas hechas:** boca y verde de Óscar en P5o, tester, piñón separado, etiquetas 60 px más abajo, TALLERES centrado, mano del cierre, patente de la portada, fuentes.
+- **Sin hacer:** música más alta en 31-39 s (B6 de sonido; ya roza el techo) · bajar de 51,9 s (guion 8): las pantallas piden más tiempo, no menos · orden de publicación (guion 11), es del que publica.
+- **Pasada propia** (mp4 de 15 fps, cada 0,5 s y 8 cuadros por corte y cambio): salieron la miniatura con los conos cortados y el encabezado del celular al ras; corregidos y vuelto a renderizar.
+- **Mp4 de REVISIÓN, el que vale:** 15 fps, 795 cuadros, -13,9 LUFS, pico -3,0 dBTP, lineal, 01-01 07:57 UTC, posterior al último cambio. `check` 0 errores. Falta el de 30: `bash paso10.sh`.
+- **Dudoso:** nadie escuchó las voces (primero o2 "¿Es mecánico?", va en los dos remates) · la mano verdosa de Óscar en el portón · "Lo normal: menos de 0,1" mide 46 px.

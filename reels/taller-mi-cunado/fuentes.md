@@ -13,7 +13,8 @@ Consultado el 01-01-2027. Es un caso inventado. "Leída" = página abierta con u
 - En el reel se usa una **pinza** para continua. Las fuentes describen el tester en serie; las dos cosas miden corriente. Que un mecánico confirme el gesto si alguien lo discute.
 - "Parlante" por "la potencia del parlante": es una caja con la potencia adentro. Así le dice el cliente.
 - **No decir** "todos los parlantes gastan la batería" ni "si no arranca, es el parlante". Bien conectado, se apaga con el auto: eso muestra Q5.
-- "Batería probada: anda bien": una batería que se descargó varias veces puede quedar dañada. En este caso se la cargó y se la probó. No prometerlo en comentarios.
+- "La batería: se carga, no se cambia": a las 10:34 es la propuesta del taller, no un resultado. En este caso se la cargó y se la probó antes de entregar el auto, a las 17:30. Una batería que se descargó varias veces puede quedar dañada: no prometerlo en comentarios.
+- "Lo normal: menos de 0,1" (A, con el auto apagado): Autofácil, "inferior a 0,1 A" (tabla de arriba).
 - "El burro" (burro de arranque) es como se le dice acá al motor de arranque; no busqué fuente.
 
 ## El producto se puede hacer
@@ -32,10 +33,10 @@ Consultado el 01-01-2027. Es un caso inventado. "Leída" = página abierta con u
 
 ## Las cuentas del caso (inventadas)
 - **Hora de taller: $ 1.600**, la de la serie (rango y salvedades en el `fuentes.md` de `taller-la-de-diez`).
-- **Parte 1:** sacar, probar y volver a poner el alternador, 2 h, y el burro, 3 h = **5 h × 1.600 = $ 8.000 sin cobrar**, porque "no era eso". No incluye poner la batería, que se cobró.
+- **Parte 1:** sacar y probar el alternador, 2 h, y lo mismo con el burro, 3 h, contando lo que lleva volver a ponerlos = **5 h × 1.600 = $ 8.000 sin cobrar**, porque "no era eso". No incluye poner la batería, que se cobró.
 - **Batería nueva: $ 6.900**, colocada. Referencia: una de 60 Ah a $ 6.479 en Mercado Libre Uruguay (buscador; https://listado.mercadolibre.com.uy/baterias-auto). No decir "precio de mercado".
 - **Arreglo: $ 2.400** = 1 h 30 × 1.600: encontrar el consumo y rehacer la conexión para que se apague con el auto.
-- **Piezas de más: 0.** En la parte 1 fueron tres: batería, alternador y burro.
+- **El rótulo verde** ("1 hora y media de trabajo" / "$ 2.400 cobrado") contesta al rojo ("5 horas" / "$ 8.000 sin cobrar"): lo que mejora es que se cobran todas las horas.
 - Matrícula de Walter: SBC 4127, la de la serie. Orden 1.731, inventada. Sin fecha ni mes.
 
 ## Marcas
@@ -44,4 +45,4 @@ Ninguna: batería, parlante, tester, pinza, celular y chat genéricos.
 ## Voces y sonido
 Walter Umbriel · Óscar Charon · Maxi Puck · el cuñado Schedar · cartel Rasalgethi (toma nueva). Todos los efectos propuestos ya están en `taller-salgo-manana/assets/sfx` y `taller-garantia/assets/sfx` (créditos en sus `fuentes.md`). El constructor anota acá los que use.
 
-**Usados por el constructor (01-01):** no se bajó ningún sonido nuevo. Todo sale de `reels/taller-salgo-manana/assets/sfx` (autores y licencias en `reels/taller-el-ruido/fuentes.md` y `reels/taller-quien-te-hizo-esto/fuentes.md`): `k-metal-click`, `k-metal-medio-1`, `k-chapa-pesada`, `k-cloth_1`, `k-tick-1`, `puerta-auto`, `bsb-siseo`, `bsb-pip`, `birome`, `llaves`, `vibra`, `click-soft`, `cero`, `pop`, `glitch-1`, `stinger`, `whoosh`, `whoosh-short`, `calle-tramo`; música `pizzicato` y `pizzicato-lleno`. El alternador 3D es el de `reels/taller-garantia`.
+**Usados por el constructor (01-01):** no se bajó ningún sonido nuevo. Todo sale de `reels/taller-salgo-manana/assets/sfx` (autores y licencias en `reels/taller-el-ruido/fuentes.md` y `reels/taller-quien-te-hizo-esto/fuentes.md`): `k-metal-click`, `k-metal-medio-1`, `k-chapa-pesada`, `k-cloth_1`, `k-tick-1`, `puerta-auto`, `bsb-siseo`, `bsb-pip`, `llaves`, `vibra`, `click-soft`, `cero`, `pop`, `glitch-1`, `stinger`, `whoosh`, `whoosh-short`, `calle-tramo`; música `pizzicato` y `pizzicato-lleno`. El alternador 3D es el de `reels/taller-garantia`.

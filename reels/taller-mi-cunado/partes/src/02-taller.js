@@ -34,7 +34,7 @@ function crearAuto(color, patente, { hatch = false, puerta = false, util = false
     porton.add(caja(W - 0.1, 0.55, 0.07, carro, 0, -0.695, 0, 0.03)); porton.add(caja(W - 0.3, 0.42, 0.02, IN, 0, -0.68, 0.042, 0.02));
     for (const sx of [-1, 1]) porton.add(caja(0.09, 0.46, 0.06, carro, sx * (W / 2 - 0.095), -0.22, 0, 0.025)); porton.add(caja(W - 0.1, 0.08, 0.06, carro, 0, -0.03, 0, 0.025));
     vl = ML.vidrio.clone(); porton.add(caja(W - 0.26, 0.38, 0.02, vl, 0, -0.24, 0, 0.01));   // (mi-cunado) la luneta tiene su vidrio: se aclara en el apagón
-    porton.add(caja(0.2, 0.04, 0.03, M.navy3, 0, -0.9, 0.045, 0.01));
+    porton.add(caja(0.2, 0.04, 0.03, M.navy3, 0, -0.9, 0.045, 0.01)); porton.add(caja(0.3, 0.05, 0.04, M.navy3, -0.24, -0.84, -0.062, 0.016));
   }
   const capot = new THREE.Group(); capot.position.set(0, 0.77, L / 2 - 1.09); g.add(capot);
   capot.add(caja(W - 0.04, 0.08, 1.05, carro, 0, 0, 0.52, 0.04));

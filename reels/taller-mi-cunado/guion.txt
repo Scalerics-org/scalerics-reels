@@ -1,52 +1,52 @@
-[guion con los segundos REALES del reel armado (01-01; beats en assets/tiempos3d.js) · sin narrador Orus, salvo la toma del cartel (Rasalgethi) · 51,9 s · parte 1 0-20,77 · cartel 20,77-23,34 · parte 2 23,34-48,83 · cierre 48,83-51,9 · parte 2 + cierre 28,56 s = 55 %]
+[guion con los segundos REALES del reel armado (01-01, corrección r1; beats en assets/tiempos3d.js) · sin narrador Orus, salvo la toma del cartel (Rasalgethi) · 52,97 s · parte 1 0-20,72 · cartel 20,72-23,52 · parte 2 23,52-50,03 · cierre 50,03-52,97 · parte 2 + cierre 29,45 s = 56 %]
 [parte 1 · el problema · "Mecánica Óscar"]
-[0-4,56 · P1 · cuadro 0: "TALLERES" gigante arriba (hasta 1,4 s) y después el chip "Lunes, 9:00. No arranca." · el auto blanco de Walter visto de atrás, con el baúl CERRADO, en el medio · Walter a la izquierda, con el celular en alto; Óscar a la derecha, con el mate; Walter ya está hablando]
+[0-4,63 · P1 · cuadro 0: "TALLERES" gigante arriba (hasta 1,4 s) y después el chip "Lunes, 9:00. No arranca." · el auto blanco de Walter visto de atrás, con el baúl CERRADO, en el medio · Walter a la izquierda, con el celular en alto; Óscar a la derecha, con el mate; Walter ya está hablando]
 WALTER: Mi cuñado dice que es la batería.
 [Óscar, con respeto: es una pregunta de verdad]
 ÓSCAR: ¿Es mecánico?
 [pausa de 0,5 s · Walter lo piensa]
 WALTER: Tiene auto.
-[4,56-7,87 · P2 · medio de Óscar y Walter · Óscar levanta las puntas del tester]
+[4,63-7,89 · P2 · medio de Óscar y Walter · Óscar levanta las puntas del tester]
 ÓSCAR: ¿La medimos?
 [Walter, para no darle trabajo]
 WALTER: Ya la miró él.
 [inserto, sin voz (1,2 s): Maxi baja una batería nueva al vano, clac · etiqueta "Batería nueva: $ 6.900"]
-[7,87-10,17 · P3 · el MISMO encuadre del cuadro 0, por corte · chip "Miércoles. No arranca." · en el piso, adelante, quedó la batería vieja · Walter con el celular en alto; Maxi entra y apoya al lado un alternador · etiqueta "Alternador: anda bien"]
+[7,89-10,12 · P3 · el MISMO encuadre del cuadro 0, por corte · chip "Miércoles. No arranca." · en el piso, adelante, quedó la batería vieja · Walter con el celular en alto (en la pantalla, un alternador); Maxi entra y apoya al lado un alternador · etiqueta "Alternador: anda bien"]
 WALTER: Mi cuñado dice que es el alternador.
-[10,17-12,12 · P4 · el MISMO encuadre · chip "Viernes. No arranca." · Maxi, más cansado, apoya el burro de arranque · la fila: batería, alternador, burro · etiqueta "Burro: anda bien"]
+[10,12-12,07 · P4 · el MISMO encuadre · chip "Viernes. No arranca." · en el celular, un burro; Maxi, más cansado, apoya el burro de arranque · la fila: batería, alternador, burro · etiqueta "Burro: anda bien"]
 WALTER: Mi cuñado dice que es el burro.
-[12,12-20,77 · P5 · remate · el MISMO encuadre · chip "Viernes, 19:00." · Maxi tira de la cuerda de la luz (12,54): clic · a oscuras, adentro del auto, atrás de la luneta, late una luz verde · música cortada]
+[12,07-20,72 · P5 · remate · el MISMO encuadre · chip "Viernes, 19:00." · Maxi tira de la cuerda de la luz (tirón visible, 12,57): clic · a oscuras, adentro del auto, atrás de la luneta, late una luz verde · música cortada]
 MAXI: Jefe… ¿y esa luz?
-[14,83 · el baúl solo, de frente: el brazo de Óscar levanta el portón: un parlante enorme, de punta a punta, con dos conos y el aro verde prendido]
+[14,86 · el baúl solo, de frente: el brazo de Óscar levanta el portón: un parlante enorme, de punta a punta, con dos conos y el aro verde prendido]
 ÓSCAR: ¿Y esto?
-[16,19 · Walter al lado del baúl, orgulloso]
+[16,22 · Walter al lado del baúl, orgulloso]
 WALTER: Me lo puso mi cuñado.
-[17,65 · pausa de 1,0 s, en silencio · Óscar y Maxi, de cuerpo entero, con la luz verde en la cara, miran la fila de piezas del piso y vuelven al parlante · rótulo rojo apagado (17,70-20,77): "5 horas sacando lo que no era" / "$ 8.000 sin cobrar"]
+[17,68 · pausa de 0,92 s, en silencio · Óscar y Maxi, de cuerpo entero, con la luz verde en la cara, miran la fila de piezas del piso y vuelven al parlante · rótulo rojo apagado (17,73-20,72): "5 horas sacando lo que no era" / "$ 8.000 sin cobrar"]
 WALTER: Dice que no gasta nada.
-[20,11 · Óscar a cámara (0,66 s) · stinger]
+[20,06 · Óscar a cámara (0,66 s) · stinger]
 NARRADOR: Un diagnóstico con prueba más tarde.
-[cartel · 20,77-23,34 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un diagnóstico" / "con prueba" / "más tarde…" (nunca "Scalerics")]
+[cartel · 20,72-23,52 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un diagnóstico" / "con prueba" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución]
-[23,34-28,67 · Q1 · chip "Lunes, 9:00. No arranca." · el MISMO encuadre del cuadro 0, el piso vacío, Óscar con la tablet en vez del mate · el MISMO audio de P1]
+[23,52-28,68 · Q1 · chip "Lunes, 9:00. No arranca." · el MISMO encuadre del cuadro 0, el piso vacío, Óscar con la tablet en vez del mate · el MISMO audio de P1]
 WALTER: Mi cuñado dice que es la batería.
 [Óscar lo escribe, sin discutir]
 ÓSCAR: Anotado. Ahora miramos.
-[la tablet a pantalla llena (26,82) · "Orden 1.731 · SBC 4127 · Walter" · dos bloques: "Lo que pidió" / "Cambiar la batería" · "Lo que encontramos" / vacío, con el borde verde que late y "Falta la prueba" · botón [Grabar video]]
-[28,67-31,25 · Q2 · chip "Lunes, 9:40." · el baúl abierto, el parlante prendido · Maxi con la pinza de medir en el cable y el celular en la otra mano, grabando · el visor, enorme: "1,2 A" · etiqueta "Con el auto apagado"]
-MAXI: El auto está apagado. El parlante, no.
-[31,25-34,96 · Q3 · sin voz · chip "10:20. En su casa." · la cocina de Walter: vibra el celular (0,7 s) · el celular a pantalla llena (1,8 s): "Mecánica Óscar" · bloque gris "Lo que pediste" / "Batería nueva · $ 6.900" · bloque verde "Lo que encontramos" / el video "0:12", con el parlante prendido / "El parlante queda prendido" / "Arreglo · $ 2.400" · después (1,0 s): "¿Qué hacemos?" [Lo que encontraron] [Lo que pedí] [Compartir] → el dedo toca "Compartir"]
-[34,96-37,90 · Q4 · sin voz, sin música · el chat "Cuñado" a pantalla llena: sale el video · "escribiendo…" · desaparece · "escribiendo…" · pop, una sola burbuja, enorme: "Yo te dije."]
-[37,90-39,37 · Q4b · sin voz · vuelve "¿Qué hacemos?": toca [Lo que encontraron] → enorme, en verde: "Elegiste: / el arreglo ✓" · abajo, "Batería probada: anda bien" · "10:34 · queda en la orden"]
-[39,37-43,65 · Q5 · chip "Lunes, 17:30." · el MISMO encuadre, el baúl abierto: el parlante sigue ahí, con la luz apagada · Walter con la llave en la mano]
+[la tablet a pantalla llena (27,02) · "Orden 1.731 · SBC 4127 · Walter" · dos bloques: "Lo que pidió" / "Cambiar la batería" · "Lo que encontramos" / vacío, con el borde verde que late y "Falta la prueba" · botón [Grabar video]]
+[28,68-31,49 · Q2 · chip "Lunes, 9:40." · el baúl abierto, el parlante prendido · la pinza de medir en el cable · Maxi con el celular apuntado al parlante, grabando · el visor, enorme: "1,2 A" · "Con el auto apagado" / "Lo normal: menos de 0,1"]
+MAXI: El auto, apagado. El parlante, no.
+[31,49-35,60 · Q3 · sin voz · chip "10:20. En su casa." · la cocina de Walter: vibra el celular (0,6 s) · el celular a pantalla llena (2,25 s): "Mecánica Óscar" · bloque gris "Lo que pediste" / "Batería nueva · $ 6.900" · bloque verde "Lo que encontramos" / el video "0:12", con el parlante prendido / "El parlante queda prendido" / "Arreglo · $ 2.400" · después (1,2 s): "¿Qué hacemos?" [Lo que encontraron] [Lo que pedí] [Compartir] → el dedo toca "Compartir"]
+[35,60-38,54 · Q4 · sin voz, sin música · el chat "Cuñado" a pantalla llena: sale el video · "escribiendo…" · desaparece · "escribiendo…" · pop, una sola burbuja, enorme: "Yo te dije."]
+[38,54-40,45 · Q4b · sin voz · vuelve "¿Qué hacemos?": toca [Lo que encontraron] → enorme, en verde: "Elegiste: / el arreglo ✓" · abajo, "La batería: se carga, no se cambia" · "10:34 · queda en la orden"]
+[40,45-44,73 · Q5 · chip "Lunes, 17:30." · el MISMO encuadre, el baúl abierto: el parlante sigue ahí, con la luz apagada · Walter con la llave en la mano]
 WALTER: Mi cuñado dice que era el parlante.
-[41,31 · el plano de Óscar y Maxi del segundo 17,65, de día y sin piezas en el piso · pausa de 0,6 s · se miran · Óscar, muy serio, generoso · rótulo verde: "Cobrado: $ 2.400 ✓" / "Piezas de más: 0"]
+[42,39 · el plano de Óscar y Maxi del segundo 17,68, de día y sin piezas en el piso · pausa de 0,6 s · se miran · Óscar, muy serio, generoso · rótulo verde: "1 hora y media de trabajo" / "$ 2.400 cobrado ✓"]
 ÓSCAR: Sabe, tu cuñado.
-[43,65-48,83 · Q6 · remate final · chip "Otro lunes, 9:00. No arranca." · el MISMO encuadre del cuadro 0, otro auto, gris, con el baúl cerrado · en el lugar de Walter, con el celular en alto igual que él, un hombre que no vimos nunca · chip chico con guía: "El cuñado"]
+[44,73-50,03 · Q6 · remate final · chip "Otro lunes, 9:00. No arranca." · el MISMO encuadre del cuadro 0, otro auto, gris, con el baúl cerrado · en el lugar de Walter, con el celular en alto igual que él, un hombre que no vimos nunca · chip chico con guía: "El cuñado"]
 CUÑADO: Mi cuñado dice que es la batería.
 [el MISMO audio de P1]
 ÓSCAR: ¿Es mecánico?
 [pausa de 0,6 s, sin música · el cuñado mira para atrás: desde atrás de él asoma Walter, contento, y saluda con la mano]
 CUÑADO: Tiene auto.
 [0,9 s en silencio · en la luneta del auto gris late una luz verde · Óscar la ve: solo los ojos]
-[cierre · 48,83-51,9 · Óscar a cámara, el auto atrás · tarjeta "Comentá" / "CUÑADO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · los últimos 1,8 s, abajo: "Lo que pidió y lo que encontraste, con video" / "scalerics.com" en verde]
+[cierre · 50,03-52,97 · Óscar a cámara, el auto atrás · tarjeta "Comentá" / "CUÑADO" (en el recuadro verde) / "y te mando cómo funciona para tu taller" · los últimos 1,8 s, abajo: "Lo que pidió y lo que encontraste, con video" / "scalerics.com" en verde]
 ÓSCAR: Comentá CUÑADO y te mando cómo funciona. [el resto va en la tarjeta]

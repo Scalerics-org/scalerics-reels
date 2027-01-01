@@ -52,7 +52,7 @@ function ponerAuto({ abierto = 0, gris = false, claro = 0, mate = false } = {}) 
 // la persiana del portón de calle, baja (viernes a las 19:00)
 const PERSIANA = new THREE.Group(); scene.add(PERSIANA); { const w = PORTON.x1 - PORTON.x0; PERSIANA.add(caja(w, PORTON.alto, 0.06, M.edge, PCX, PORTON.alto / 2, ZF + 0.02, 0.01)); for (let i = 0; i < 14; i++) PERSIANA.add(caja(w, 0.03, 0.03, M.navy3, PCX, 0.12 + i * 0.21, ZF + 0.06, 0.008)); }
 // la cuerda de la luz (P5): Maxi tira y se apaga todo
-const CUERDA = new THREE.Group(); scene.add(CUERDA); CUERDA.add(mesh(new THREE.CylinderGeometry(0.008, 0.008, 2.6, 10), M.cr, 0, 1.3, 0)); CUERDA.add(mesh(new THREE.SphereGeometry(0.04, 20, 14), M.red, 0, 0, 0)); CUERDA.traverse((o) => { o.castShadow = false; });
+const CUERDA_M = mat(0x0b1220, 0.8), CUERDA_P = new THREE.MeshStandardMaterial({ color: 0xc7655b, emissive: 0xc7655b, emissiveIntensity: 0.25, roughness: 0.5 }), CUERDA = new THREE.Group(); scene.add(CUERDA); CUERDA.add(mesh(new THREE.CylinderGeometry(0.014, 0.014, 2.9, 12), CUERDA_M, 0, 1.45, 0)); CUERDA.add(mesh(new THREE.SphereGeometry(0.062, 24, 18), CUERDA_P, 0, 0, 0)); CUERDA.traverse((o) => { o.castShadow = false; });
 // =====================================================================================================
 // EL PARLANTE: caja navy de punta a punta del baúl, dos conos crema con el aro verde prendido. Va en las medidas del auto.
 // luz = 0 apagado .. 1 prendido. El halo de la luneta (HALO) es lo que se ve desde afuera con el portón cerrado.
@@ -76,7 +76,7 @@ const PW = 1.16, PH = 0.84, PZ = -1.525 + 0.17, HALOS = [];
 const HALO = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 0.86), aditivo()); HALO.position.set(0, 1.27, -1.525 - 0.02); HALO.rotation.y = Math.PI; HALO.renderOrder = 6; PARL.add(HALO);
 const LUZ_V = new THREE.PointLight(0x5ce611, 0, 7, 1.6), LUZ_C = new THREE.PointLight(0x7dea3c, 0, 9, 1.4); scene.add(LUZ_V, LUZ_C);   // la del baúl y la que pega en las caras
 const late = (t, t0) => 0.35 + 0.65 * Math.pow(0.5 - 0.5 * Math.cos((t - t0) * 2 * Math.PI), 1.3);   // una vez por segundo
-function ponerParlante(l, cerrado = 0, dia = false) { PARL.position.copy(autoW.position); PARL.quaternion.copy(autoW.quaternion); PARL.scale.setScalar(S_AUTO); PARL.visible = true; ARO.color.setHex(0x2c3b2a).lerp(new THREE.Color(0x5ce611), cl(l * 1.1)); HALO.scale.set(dia ? 0.74 : 1, dia ? 0.46 : 1, 1); for (const h of HALOS) { h.material.opacity = 0.55 * l * (1 - cerrado); h.visible = l > 0.01 && !cerrado; } HALO.visible = cerrado > 0 && l > 0; HALO.material.opacity = l * cerrado; PARL.updateMatrixWorld(true); }
+function ponerParlante(l, cerrado = 0, dia = false) { PARL.position.copy(autoW.position); PARL.quaternion.copy(autoW.quaternion); PARL.scale.setScalar(S_AUTO); PARL.visible = true; ARO.color.setHex(0x2c3b2a).lerp(new THREE.Color(0x5ce611), cl(l * 1.1)); HALO.scale.set(dia ? 0.74 : 1, dia ? 0.46 : 1, 1); for (const h of HALOS) { h.material.opacity = 0.55 * l * (1 - cerrado); h.visible = l > 0.01 && cerrado < 1; } HALO.visible = cerrado > 0 && l > 0; HALO.material.opacity = l * cerrado; PARL.updateMatrixWorld(true); }
 // =====================================================================================================
 // LAS PIEZAS: batería (vieja / nueva), alternador (de taller-garantia), burro de arranque. Más grandes que en la vida real
 // =====================================================================================================
@@ -112,7 +112,7 @@ function crearBurro() { const g = new THREE.Group(), ac = mat(0xa9b0ba, 0.35, { 
   X(0.062, 0.2, os, 0.02, 0.29); X(0.066, 0.025, M.navy3, 0.13, 0.29); X(0.014, 0.05, mat(0xc9a15a, 0.35, { metalness: 0.5 }), 0.165, 0.305, 12); X(0.014, 0.05, mat(0xc9a15a, 0.35, { metalness: 0.5 }), 0.165, 0.27, 12); g.add(caja(0.12, 0.06, 0.1, os, 0.02, 0.235, 0, 0.012)); g.add(caja(0.03, 0.22, 0.16, ac, -0.14, 0.14, 0, 0.02)); return sombras(g); }
 const BAT_V = crearBateria(false), BAT_N = crearBateria(true), ALT = crearAlternador(true), BUR = crearBurro(); ALT.scale.setScalar(1.75); BUR.scale.setScalar(1.15); for (const o of [BAT_V, BAT_N, ALT, BUR]) scene.add(o);
 // la fila en el piso (taller): dónde queda cada una. alto = el centro del alternador
-const FILA = { bat: [-0.56, 0, 1.55, 0.18], alt: [-0.02, 0.19, 1.6, 0.35], bur: [0.56, 0, 1.5, -0.2] };
+const FILA = { bat: [-0.6, 0, 1.55, 0.18], alt: [-0.04, 0.19, 1.6, 0.35], bur: [0.55, 0, 1.5, -0.2] };
 const ponerPieza = (o, v, dx = 0, dz = 0) => { o.visible = true; o.position.set(v[0] + dx, v[1], v[2] + dz); o.rotation.set(0, v[3], 0); };
 // el tester (P2): cuerpo navy con visor crema, dos puntas y sus cables
 const TESTER = new THREE.Group(); scene.add(TESTER); { TESTER.add(caja(0.15, 0.25, 0.05, M.navy2, 0, 0, 0, 0.02)); TESTER.add(caja(0.158, 0.03, 0.056, M.cr2, 0, -0.1, 0, 0.01)); TESTER.add(caja(0.115, 0.07, 0.01, mat(0xdfe6d2, 0.5), 0, 0.07, 0.026, 0.006)); TESTER.add(mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.016, 28).rotateX(Math.PI / 2), M.cr, 0, -0.03, 0.03)); TESTER.add(caja(0.01, 0.05, 0.01, M.navy, 0, -0.022, 0.041, 0.003)); sombras(TESTER); }
@@ -121,8 +121,8 @@ const PUNTAS = [crearPunta(M.red), crearPunta(M.navy)]; PUNTAS.forEach((p) => sc
 const ponerCable = (o, pts, r = 0.009) => { o.geometry.dispose(); o.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 36, r, 8); o.visible = true; };
 // la pinza de medir (Q2): cuerpo verde, mordaza, visor crema. El origen, en el agujero de la mordaza (por donde pasa el cable)
 const PINZA = new THREE.Group(); scene.add(PINZA); { const m = mat(0x5ce611, 0.55); for (const s of [-1, 1]) { const j = mesh(new THREE.TorusGeometry(0.06, 0.02, 12, 28, Math.PI * 0.94), M.navy, 0, 0, 0); j.rotation.z = s > 0 ? -Math.PI / 2 + 0.09 : Math.PI / 2 + 0.09; PINZA.add(j); } PINZA.add(caja(0.13, 0.06, 0.05, M.navy, 0, -0.085, 0, 0.02)); PINZA.add(caja(0.12, 0.27, 0.05, m, 0, -0.235, 0, 0.025)); PINZA.add(caja(0.09, 0.075, 0.012, mat(0xf3f0e2, 0.5), 0, -0.165, 0.025, 0.008)); PINZA.add(mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.014, 24).rotateX(Math.PI / 2), M.navy, 0, -0.245, 0.028)); PINZA.add(caja(0.022, 0.07, 0.04, M.navy, -0.07, -0.12, 0, 0.008)); sombras(PINZA); }
-const CABLE_P = mesh(new THREE.BufferGeometry(), mat(0xc7655b, 0.6)); scene.add(CABLE_P); const APICE = V3(-0.02, 1.13, 0.3);
-ponerCable(CABLE_P, [V3(-0.34, 0.86, -0.2), V3(-0.3, 1.0, 0.0), V3(-0.2, 1.11, 0.2), APICE.clone(), V3(0.16, 1.1, 0.24), V3(0.3, 0.96, 0.06), V3(0.34, 0.8, -0.16)], 0.017);
+const CABLE_P = mesh(new THREE.BufferGeometry(), mat(0xc7655b, 0.6)); scene.add(CABLE_P); const APICE = V3(0.34, 1.13, 0.3);
+ponerCable(CABLE_P, [V3(0.0, 0.86, -0.2), V3(0.04, 1.0, 0.0), V3(0.15, 1.11, 0.2), APICE.clone(), V3(0.5, 1.1, 0.24), V3(0.63, 0.96, 0.06), V3(0.66, 0.8, -0.16)], 0.017);
 // la tablet de la orden en las manos de Óscar (Q1): se ve el dorso
 const TAB_O = new THREE.Group(); scene.add(TAB_O); { TAB_O.add(caja(0.36, 0.27, 0.022, M.navy3, 0, 0, 0, 0.02)); TAB_O.add(caja(0.33, 0.24, 0.006, M.edge, 0, 0, -0.012, 0.015)); TAB_O.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.008, 24).rotateX(Math.PI / 2), M.cr, 0, 0, -0.015)); TAB_O.add(plano(0.33, 0.24, lienzo(64, 64, (x) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, 64, 64); }), 0, 0, 0.0125, true)); sombras(TAB_O); }
 // ---- EL MOTOR (x = 90): el vano visto desde arriba, con la correa bien grande entre dos poleas ----

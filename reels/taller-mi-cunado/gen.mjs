@@ -19,47 +19,47 @@ const T = {};
 const ALIAS = { w1b: "w1", o2b: "o2" };
 const fin = (k) => r2(T[k] + LEN[ALIAS[k] ?? k]);
 // dónde arranca la segunda mitad de cada línea partida (por la onda): la burbuja la muestra recién cuando suena
-const CORTE = { w1: 0.86, w6: 0.98, w7: 0.98, w15: 0.98, c17: 0.92, m8: 0.88, o13: 0.86, m14: 1.34, o16: 0.8 };
+const CORTE = { w1: 0.86, w6: 0.95, w7: 0.98, w15: 0.98, c17: 0.92, m8: 0.88, o13: 0.86, m14: 1.42, o16: 0.8 };
 // ---- parte 1 ----
 // P1 · el encuadre madre: "Mi cuñado dice que es la batería." / "¿Es mecánico?" / (pausa) / "Tiene auto."
 T.w1 = 0.05; T.sube = 1.4; T.o2 = r2(fin("w1") + 0.12); T.w3 = r2(fin("o2") + 0.5);
 // P2 · "¿La medimos?" / "Ya la miró él." · P2i la batería nueva baja al vano
-T.p2 = r2(fin("w3") + 0.6); T.o4 = r2(T.p2 + 0.1); T.w5 = r2(fin("o4") + 0.16);
+T.p2 = r2(fin("w3") + 0.55); T.o4 = r2(T.p2 + 0.1); T.w5 = r2(fin("o4") + 0.16);
 T.p2i = r2(fin("w5") + 0.06); T.clac = r2(T.p2i + 0.42);
 // P3 miércoles: el alternador · P4 viernes: el burro (el mismo encuadre)
-T.p3 = r2(T.p2i + 1.2); T.w6 = r2(T.p3 + 0.06); T.pone3 = r2(T.p3 + 0.62);
+T.p3 = r2(T.p2i + 1.15); T.w6 = r2(T.p3 + 0.06); T.pone3 = r2(T.p3 + 0.62);
 T.p4 = r2(fin("w6") + 0.12); T.w7 = r2(T.p4 + 0.06); T.pone4 = r2(T.p4 + 0.62);
 // P5 viernes 19:00 · el apagón · "Jefe… ¿y esa luz?" · P5i el portón sube: "¿Y esto?" · P5w "Me lo puso mi cuñado."
-T.p5 = r2(fin("w7") + 0.2); T.off = r2(T.p5 + 0.42); T.m8 = r2(T.off + 0.46);
+T.p5 = r2(fin("w7") + 0.2); T.off = r2(T.p5 + 0.5); T.m8 = r2(T.off + 0.46);
 T.p5i = r2(fin("m8") + 0.16); T.abre = r2(T.p5i + 0.2); T.o9 = r2(T.abre + 0.36);
 T.p5w = r2(fin("o9") + 0.16); T.w10 = r2(T.p5w + 0.08);
 // P5m Óscar y Maxi: miran la fila, vuelven al parlante (pausa muda) · P5v "Dice que no gasta nada." · P5o Óscar a cámara
-T.p5m = r2(fin("w10") + 0.1); T.rot = r2(T.p5m + 0.05); T.p5v = r2(T.p5m + 1.0); T.w11 = r2(T.p5v + 0.06);
+T.p5m = r2(fin("w10") + 0.1); T.rot = r2(T.p5m + 0.05); T.p5v = r2(T.p5m + 0.92); T.w11 = r2(T.p5v + 0.06);
 T.p5o = r2(fin("w11") + 0.04); T.sting = r2(T.p5o + 0.06);
 const P1 = r2(T.p5o + 0.66);
-const P2 = r2(P1 + LEN.nar + 0.1);
+const P2 = r2(P1 + LEN.nar + 0.33);   // (r1) el iris empieza cuando termina la voz
 // ---- parte 2 ----
 // Q1 · lunes 9:00, el mismo encuadre: "Mi cuñado…" / "Anotado. Ahora miramos." · Q1t la orden en la tablet
 T.q1 = P2; T.w1b = r2(P2 + 0.06); T.o13 = r2(fin("w1b") + 0.16);
-T.q1t = r2(fin("o13") - 0.04); T.pidio = r2(T.q1t + 0.14); T.falta = r2(T.q1t + 0.5); T.graba = r2(T.q1t + 1.55);
+T.q1t = r2(fin("o13") - 0.02); T.pidio = r2(T.q1t + 0.1); T.falta = r2(T.q1t + 0.4); T.graba = r2(T.q1t + 1.4);
 // Q2 · 9:40, el baúl: la pinza en el cable, 1,2 A
-T.q2 = r2(T.q1t + 1.85); T.m14 = r2(T.q2 + 0.1); T.visor = r2(T.q2 + 0.45);
+T.q2 = r2(T.q1t + 1.66); T.m14 = r2(T.q2 + 0.1); T.visor = r2(T.q2 + 0.45);
 // Q3 · 10:20, la cocina · Q3c el mensaje · Q3b "¿Qué hacemos?" → Compartir
-T.q3 = r2(fin("m14") + 0.22); T.vib = r2(T.q3 + 0.06); T.q3c = r2(T.q3 + 0.72); T.enc = r2(T.q3c + 0.36);
-T.q3b = r2(T.q3c + 1.95); T.comp = r2(T.q3b + 0.78);
+T.q3 = r2(fin("m14") + 0.16); T.vib = r2(T.q3 + 0.06); T.q3c = r2(T.q3 + 0.62); T.enc = r2(T.q3c + 0.28);
+T.q3b = r2(T.q3c + 2.25); T.comp = r2(T.q3b + 1.0);
 // Q4 · el chat "Cuñado" (mudo) · Q4b elige
-T.q4 = r2(T.comp + 0.26); T.envia = r2(T.q4 + 0.12); T.esc1 = r2(T.q4 + 0.58); T.nada = r2(T.esc1 + 0.66); T.esc2 = r2(T.nada + 0.4); T.dije = r2(T.esc2 + 0.44);
-T.q4b = r2(T.dije + 0.86); T.elige = r2(T.q4b + 0.28); T.conf = r2(T.elige + 0.14);
+T.q4 = r2(T.comp + 0.24); T.envia = r2(T.q4 + 0.12); T.esc1 = r2(T.q4 + 0.58); T.nada = r2(T.esc1 + 0.66); T.esc2 = r2(T.nada + 0.4); T.dije = r2(T.esc2 + 0.44);
+T.q4b = r2(T.dije + 0.86); T.elige = r2(T.q4b + 0.42); T.conf = r2(T.elige + 0.14);
 // Q5 · lunes 17:30: "Mi cuñado dice que era el parlante." · Q5m Óscar y Maxi se miran: "Sabe, tu cuñado."
-T.q5 = r2(T.conf + 1.05); T.w15 = r2(T.q5 + 0.06);
+T.q5 = r2(T.conf + 1.35); T.w15 = r2(T.q5 + 0.06);
 T.q5m = r2(fin("w15") + 0.08); T.rotv = r2(T.q5m + 0.05); T.o16 = r2(T.q5m + 0.62);
 // Q6 · otro lunes, el auto gris y el cuñado
 T.q6 = r2(fin("o16") + 0.3); T.c17 = r2(T.q6 + 0.08); T.o2b = r2(fin("c17") + 0.14);
-T.atras = r2(fin("o2b") + 0.02); T.asoma = r2(T.atras + 0.14); T.c18 = r2(fin("o2b") + 0.66);
+T.atras = r2(fin("o2b") + 0.02); T.asoma = r2(T.atras + 0.06); T.c18 = r2(fin("o2b") + 0.66);
 T.luz6 = r2(fin("c18") + 0.04);
 // C · Óscar a cámara: "Comentá CUÑADO…"
 T.c = r2(fin("c18") + 0.95); T.o19 = r2(T.c + 0.04); T.palabra = r2(T.o19 + 0.42);
-const DUR = Math.ceil((Math.ceil((T.c + LEN.o19 + 0.5) * 30) / 30) * 1e4) / 1e4;
+const DUR = Math.ceil((Math.ceil((T.c + LEN.o19 + 0.37) * 30) / 30) * 1e4) / 1e4;
 T.cierre = r2(DUR - 1.85);
 // ---------- envolventes de las voces a 30 cuadros por segundo (para mover la boca) ----------
 function envolvente(archivo) {
@@ -128,7 +128,7 @@ const CHIP = `
     P .caja { position: absolute; left: 60px; right: 60px; top: 128px; padding: 10px 4px 16px; border-radius: 40px; background: ${NAVY}; border: 7px solid ${CR}; box-shadow: 14px 16px 0 rgba(3,6,12,0.6); text-align: center; }
     P .tx { font: 900 164px/1.06 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .tx + .tx { margin-top: 14px; }
-    P .sel { position: relative; display: inline-block; padding: 0 22px; }
+    P .sel { position: relative; display: inline-block; padding: 0 27px 0 21px; }
     P .sel b { position: absolute; inset: -6px 0 -4px; background: ${G}; border: 7px solid ${CR}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }${CHIP}
     P .chip { top: 440px; }`,
@@ -279,14 +279,14 @@ const chapa = (t, techo = -38) => s("sfx/k-chapa-pesada.wav", t, 0, { techo, pic
 calle(0, T.off, -48); musica(0, T.off - 0.02, 0, { fi: 0, fin: 0.03, techo: -39 });                    // corta seca en el apagón y no vuelve hasta el cartel
 voz("w1", T.w1, 0.5); voz("o2", T.o2, 0.5); voz("w3", T.w3, 0.5); tic(T.sube, -44);
 whoosh(T.p2 - 0.05, -47); s("sfx/k-metal-medio-1.wav", T.p2 + 0.02, 0, { techo: -44, dur: 0.4, fin: 0.2 }); voz("o4", T.o4, 0.5); voz("w5", T.w5, 0.5);
-whoosh(T.p2i - 0.04, -46); clac(T.clac, -35); chapa(T.clac + 0.02, -39); pop(T.clac + 0.1, -41);
+whoosh(T.p2i - 0.04, -46); clac(T.clac, -40); chapa(T.clac + 0.02, -39); pop(T.clac + 0.1, -41);
 whoosh(T.p3 - 0.05, -47); voz("w6", T.w6, 0.5); chapa(T.pone3, -38); pop(T.pone3 + 0.14, -43);
 whoosh(T.p4 - 0.05, -47); voz("w7", T.w7, 0.5); chapa(T.pone4, -38); s("sfx/k-metal-medio-1.wav", T.pone4 + 0.03, 0, { techo: -41, dur: 0.5, fin: 0.25 }); pop(T.pone4 + 0.14, -43);
-whoosh(T.p5 - 0.05, -48); s("sfx/k-metal-click.wav", T.off, 0, { techo: -33, pico: -12 }); s("sfx/k-chapa-pesada.wav", T.off + 0.01, 0, { techo: -40, dur: 0.35, fin: 0.25, lp: 900 });
-aire(T.off + 0.02, P1 + 0.05, -53); voz("m8", T.m8, 0.5);
+whoosh(T.p5 - 0.05, -48); s("sfx/k-metal-click.wav", T.off, 0, { techo: -33, pico: -12, extra: 4 }); s("sfx/k-chapa-pesada.wav", T.off + 0.01, 0, { techo: -40, dur: 0.35, fin: 0.25, lp: 900 });
+aire(T.off + 0.02, P1 + 0.05, -53); voz("m8", T.m8, -1.5);
 s("sfx/k-metal-click.wav", T.abre - 0.06, 0, { techo: -40 }); s("sfx/puerta-auto.wav", T.abre, 0, { techo: -36 }); s("sfx/bsb-siseo.wav", T.abre + 0.05, 0, { techo: -45, dur: 0.4, fin: 0.3 }); voz("o9", T.o9, 0.5);
 whoosh(T.p5w - 0.04, -50); voz("w10", T.w10, 0.5);
-s("sfx/glitch-1.mp3", T.rot, 0, { desde: 0.2, techo: -40, dur: 0.22, fin: 0.06 }); voz("w11", T.w11, 0.5); s("sfx/stinger.wav", T.sting, 0, { techo: -36, dur: r2(P1 - T.sting), fin: 0.15 });
+s("sfx/glitch-1.mp3", T.rot, 0, { desde: 0.2, techo: -38, dur: 0.22, fin: 0.06, extra: 4 }); voz("w11", T.w11, 0.5); s("sfx/stinger.wav", T.sting, 0, { techo: -36, extra: 5, dur: r2(P1 - T.sting), fin: 0.15 });
 // ---- cartel ----
 s("sfx/whoosh.mp3", P1 - 0.04, 0, { techo: -43 });
 s("voice/narrador.wav", P1 + 0.06, -1, { voz: true, fin: 0.04 }); VOZ.push([r2(P1 - 0.3), r2(P1 + 0.06 + LEN.nar + 0.45)]);
@@ -295,15 +295,15 @@ for (const d of [0.1, 0.36, CONP + 0.04, MAS + 0.02, MAS + 0.2]) pop(P1 + d + 0.
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
 calle(P2 - 0.1, T.q1t, -48); musica(P2 - 0.25, T.q4 + 0.04, 0.8, { fi: 0.25, fin: 0.05, techo: -41.5 });   // corta en el chat (Q4, mudo)
-voz("w1", T.w1b, 0.5); voz("o13", T.o13, 0.5); s("sfx/birome.wav", T.o13 - 0.05, 0, { techo: -45, dur: 0.7, fin: 0.2 });
-whoosh(T.q1t - 0.04, -46); aire(T.q1t, T.q2, -53); pop(T.pidio, -42); pop(T.falta, -43); toque(T.graba, -36);
+voz("w1", T.w1b, 0.5); voz("o13", T.o13, 0.5); toque(T.o13 + 0.02, -44); toque(T.o13 + 0.34, -44);
+whoosh(T.q1t - 0.04, -46); aire(T.q1t, T.q2, -53); pop(T.pidio, -42); pop(T.falta, -43); toque(T.graba, -40);
 whoosh(T.q2 - 0.04, -46); calle(T.q2, T.q3, -48); voz("m14", T.m14, 0.5); clac(T.q2 + 0.08, -41); s("sfx/bsb-pip.wav", T.visor, 0, { techo: -41, dur: 0.25, fin: 0.1 });
 whoosh(T.q3 - 0.04, -46); aire(T.q3, T.q4, -52); vibra(T.vib, 0.45, -36);
-whoosh(T.q3c - 0.04, -46); pop(T.q3c + 0.06, -43); pop(T.enc, -41); whoosh(T.q3b - 0.02, -44); toque(T.comp, -36);
+whoosh(T.q3c - 0.04, -46); pop(T.q3c + 0.06, -43); pop(T.enc, -41); whoosh(T.q3b - 0.02, -44); toque(T.comp, -40);
 // Q4 · el chat: casi nada. Solo el envío y, sola, la burbuja
-aire(T.q4, T.q4b, -56); s("sfx/whoosh-short.mp3", T.envia, 0, { techo: -42 }); s("sfx/pop.mp3", T.dije, 0, { desde: 0.11, techo: -33, pico: -14 });
+aire(T.q4, T.q4b, -56); s("sfx/whoosh-short.mp3", T.envia, 0, { techo: -42 }); s("sfx/pop.mp3", T.dije, 0, { desde: 0.11, techo: -33, pico: -14, extra: 5 });
 musica(T.q4b - 0.04, T.atras - 0.02, 2.4, { fi: 0.1, fin: 0.04, techo: -41.5 });   // vuelve al elegir; se corta en la pausa de Q6 y no vuelve hasta el cierre
-aire(T.q4b, T.q5, -52); toque(T.elige, -36); ding(T.conf + 0.04, -37);
+aire(T.q4b, T.q5, -52); toque(T.elige, -40); ding(T.conf + 0.04, -37);
 whoosh(T.q5 - 0.04, -47); calle(T.q5, T.atras, -48); s("sfx/llaves.wav", T.q5 + 0.02, 0, { techo: -42, dur: 0.4, fin: 0.15 }); voz("w15", T.w15, 0.5);
 whoosh(T.q5m - 0.04, -49); ding(T.rotv + 0.04, -40); voz("o16", T.o16, 0.5);
 whoosh(T.q6 - 0.05, -46); voz("c17", T.c17, 0.5); voz("o2", T.o2b, 0.5); aire(T.atras, T.c + 0.1, -52); s("sfx/k-cloth_1.wav", T.asoma, 0, { techo: -42 }); voz("c18", T.c18, 0.5);

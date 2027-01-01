@@ -18,11 +18,11 @@ v() {
 # Elegidas por partes/rec/medidas.tsv (01-01; STT una sola vez, sin oído humano), el tono (f0.py) y los silencios (silencios.py)
 # 01, 06, 07, 15 y 17 se eligieron juntas (misma curva: sube en "dice que" y cae al final); 03 con 18
 v 01-walter-a    w1  1.0                       # "Mi cuñado dice que es la batería." (P1 y Q1: el mismo audio)
-v 02-oscar-a     o2  1.0                       # "¿Es mecánico?" (P1 y Q6)
+v 02-oscar-d     o2  1.14                      # "¿Es mecánico?" (P1 y Q6). r1: toma nueva con el "¿Es" separado (0,04-0,26 s en la onda; el STT no lo oyó en ninguna de las cuatro)
 v 03-walter-a    w3  1.0                       # "Tiene auto."
 v 04-oscar-a     o4  1.0                       # "¿La medimos?"
 v 05-walter-d    w5  1.0                       # "Ya la miró él."
-v 06-walter-a    w6  1.05                      # "Mi cuñado dice que es el alternador."
+v 06-walter-a    w6  1.08                      # "Mi cuñado dice que es el alternador."
 v 07-walter-b    w7  1.0                       # "Mi cuñado dice que es el burro."
 v 08-maxi-a      m8  1.0 0.64:1.00:0.26        # "Jefe… ¿y esa luz?"
 v 09-oscar-a     o9  1.0                       # "¿Y esto?"
@@ -30,12 +30,14 @@ v 10-walter-a    w10 1.0                       # "Me lo puso mi cuñado."
 v 11-walter-a    w11 1.0                       # "Dice que no gasta nada."
 v 12-narrador-a  narrador 1.1                  # el cartel
 v 13-oscar-b     o13 1.0 0.62:1.24:0.24        # "Anotado. Ahora miramos."
-v 14-maxi-b      m14 1.0 1.08:1.62:0.28        # "El auto está apagado. El parlante, no."
+v 14-maxi-c      m14 1.14 0.64:0.78:0.08 1.44:1.82:0.28   # "El auto, apagado. El parlante, no." (r1: texto nuevo)
 v 15-walter-b    w15 1.0                       # "Mi cuñado dice que era el parlante."
 v 16-oscar-b     o16 1.0 0.56:0.86:0.24        # "Sabe, tu cuñado."
 v 17-cunado-a    c17 1.0                       # "Mi cuñado dice que es la batería." (el cuñado)
 v 18-cunado-a    c18 1.0                       # "Tiene auto." (el cuñado)
 v 19-oscar-a     o19 1.0                       # "Comentá CUÑADO y te mando cómo funciona."
+# (r1) eses muy fuertes en estas cinco: se baja 7 dB la banda de 5 kHz para arriba solo donde la ese manda
+for k in m8 w11 w15 o16 c17; do python3 partes/eses.py assets/voice/$k.wav; done
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i $f -af "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse" -ar 48000 -ac 1 partes/tmp/n.wav
