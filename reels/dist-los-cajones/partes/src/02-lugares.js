@@ -2,7 +2,7 @@
 // EL DEPÓSITO (x = 0): pared gris claro, piso crema. Lo único navy es la pared de cajones (04-objetos)
 // =====================================================================================================
 const Z_PARED = -6.2, DEP = new THREE.Group(); scene.add(DEP);
-const PISO_M = mat(0xe6e2d3, 0.9), PARED_M = mat(0xcfd6de, 0.92);
+const PISO_M = mat(0xd3ccb8, 0.9), PARED_M = mat(0xcfd6de, 0.92);
 {
   const piso = mesh(new THREE.PlaneGeometry(26, 22), PISO_M, 0, 0, 0); piso.rotation.x = -Math.PI / 2; piso.castShadow = false; DEP.add(piso);
   DEP.add(cajaS(26, 10, 0.3, PARED_M, 0, 5, Z_PARED)); DEP.add(cajaS(26, 0.3, 0.06, mat(0xaab4c0, 0.9), 0, 0.15, Z_PARED + 0.18));
@@ -145,7 +145,7 @@ const L_GRA = crearLocal({ pared: 0xf1e3c4, zocalo: C.navy3, letrero: "GRACIELA"
 const BX = 180, BARL = new THREE.Group(); BARL.position.x = BX; scene.add(BARL);
 const UMB = 0.18;                                      // el alto del umbral
 {
-  crearLocal({ pared: 0xcfdcc4, zocalo: 0x6f8a66, letrero: "WALTER", sub: "BAR", letFondo: "#efeee5", letTinta: "#24472a", dentro: [11, ["#e6edd6", "#c2d1ae"]], padre: BARL, letX: 1.0, letS: 0.44, letY: 0.62 });
+  crearLocal({ pared: 0xcfdcc4, zocalo: 0x6f8a66, letrero: "WALTER", sub: "BAR", letFondo: "#efeee5", letTinta: "#24472a", dentro: [11, ["#e6edd6", "#c2d1ae"]], padre: BARL, letX: 1.06, letS: 0.37, letY: 0.96 });
   const ve = mesh(new THREE.BoxGeometry(30, 0.14, 10), mat(0xd3d1c5, 0.9), 0, -0.07, 4.9); BARL.add(ve); for (let x = -8; x < 8; x += 0.7) BARL.add(cajaS(0.02, 0.006, 9.9, mat(0xb9b6aa, 0.9), x, 0.001, 4.9));
   BARL.add(caja(3.5, UMB, 1.15, mat(0xb9b6aa, 0.85), 0, UMB / 2, 0.5, 0.015));
   for (const s of [-1, 1]) { BARL.add(cajaS(6, 4.2, 0.3, mat(s < 0 ? 0xd8c9a8 : 0xe6e3d4, 0.9), s * 6.4, 2.1, -0.2)); }

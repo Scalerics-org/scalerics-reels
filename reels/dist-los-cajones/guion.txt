@@ -1,22 +1,22 @@
-[guion del guionista, 01-01 · segundos REALES del video armado (constructor, 01-01) · sin narrador Orus, salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas y en los cajones, que se volvieron muebles; la solución va en la interfaz recreada (el celular del cliente, el del chofer, el panel) · 53,0 s · parte 1 0-21,6 · cartel 21,6-23,9 · parte 2 23,9-50,0 · cierre 50,0-53,0 · parte 2 + cierre 29,1 s = 55 %]
+[guion del guionista, 01-01 · segundos REALES del video armado (constructor, 01-01) · sin narrador Orus, salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas y en los cajones, que se volvieron muebles; la solución va en la interfaz recreada (el celular del cliente, el del chofer, el panel) · 52,7 s · parte 1 0-21,5 · cartel 21,5-23,8 · parte 2 23,8-49,8 · cierre 49,8-52,7 · parte 2 + cierre 29,0 s = 55 %]
 [parte 1 · el problema · un lunes de reparto]
-[0-5,3 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba (hasta 1,4 s) y después el chip "Súper Héctor, 9:00." · la vereda del súper · Héctor, sentado, con el mate; lo que usa de asiento es un cajón navy que dice "RUBÉN", enorme, de frente · atrás, la fruta exhibida arriba de otros cajones iguales · Rubén, parado a la derecha, ya está hablando]
+[0-5,2 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba (hasta 1,4 s) y después el chip "Súper Héctor, 9:00." · la vereda del súper · Héctor, sentado, con el mate; lo que usa de asiento es un cajón navy que dice "RUBÉN", enorme, de frente · atrás, la fruta exhibida arriba de otros cajones iguales · Rubén, parado a la derecha, ya está hablando]
 RUBÉN: ¿Y mis cajones?
 [Héctor, amable, de verdad no sabe de qué le habla]
 HÉCTOR: ¿Qué cajones?
 [pausa de 0,6 s, los dos quietos: solo los ojos de Rubén bajan al cajón y vuelven · Héctor le acerca otro cajón "RUBÉN" con el pie]
 HÉCTOR: Vení, sentate.
 [corte: los dos sentados, uno al lado del otro, cada uno en un cajón que dice "RUBÉN" · 0,9 s en silencio · Héctor le pasa el mate]
-[5,3-9,6 · P2 · chip "Rotisería Graciela, 9:30." · en la vereda, una mesa con mantel; Graciela atrás, acomodando una planta · el mismo audio]
+[5,2-9,6 · P2 · chip "Rotisería Graciela, 9:30." · en la vereda, una mesa con mantel; Graciela atrás, acomodando una planta · el mismo audio]
 RUBÉN: ¿Y mis cajones?
-[Rubén apoya la mano en la mesa; la mesa se mueve]
+[Rubén apoya la mano en la mesa: la tabla se inclina hacia él, la fuente se corre y una empanada se cae]
 GRACIELA: Ni uno, Rubén. Ojo con la mesa.
 [la cámara baja 0,7 s: el mantel termina a mitad de camino y abajo todo dice "RUBÉN", "RUBÉN", "RUBÉN"; la planta también está en uno]
 [9,6-13,4 · P3 · chip "Bar Walter, 10:00." · Walter acodado en una barra, orgulloso · al principio, plano cerrado: no se ve de qué está hecha]
 WALTER: ¿Viste la barra? Es reciclada.
 [la cámara retrocede: la barra, las banquetas y el macetero son cajones navy, veinte, todos "RUBÉN" · pausa de 0,5 s · Rubén, parado enfrente, seco]
 RUBÉN: Ya la conocía.
-[13,4-21,6 · P4 · remate · chip "El depósito, 11:00." · Rubén sentado, con el mate, de la cintura para arriba (no se ve en qué está sentado) · Nico entra feliz; atrás de él, una pared de cajones de espaldas, lisos, sin nombre a la vista]
+[13,4-21,5 · P4 · remate · chip "El depósito, 11:00." · Rubén sentado, con el mate, de la cintura para arriba (no se ve en qué está sentado) · Nico entra feliz; atrás de él, una pared de cajones de espaldas, lisos, sin nombre a la vista]
 NICO: Jefe, conseguí cajones. Usados.
 RUBÉN: ¿A cuánto?
 [Nico no contesta: tiene algo mejor · da vuelta el de arriba]
@@ -24,31 +24,31 @@ NICO: ¡Y ya vienen con tu nombre!
 ["RUBÉN" · los otros cajones giran solos, de a filas, tac, tac, tac: "RUBÉN" ×120 · la música se corta seca · Rubén quieto, con la bombilla a mitad de camino · rótulo rojo apagado (2,3 s): "120 cajones usados" / "$ 48.000" / "y ya eran de él"]
 [stinger]
 NARRADOR: Un control de cajones más tarde.
-[cartel · 21,6-23,9 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un control" / "de cajones" / "más tarde…" (nunca "Scalerics")]
+[cartel · 21,5-23,8 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un control" / "de cajones" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución]
-[23,9-29,7 · Q1 · chip "Otro lunes, 9:00." · el MISMO encuadre del cuadro 0 · Héctor sentado en el mismo cajón; en el lugar de Rubén, el Ruso con el celular]
+[23,8-29,8 · Q1 · chip "Otro lunes, 9:00." · el MISMO encuadre del cuadro 0 · Héctor sentado en el mismo cajón; en el lugar de Rubén, el Ruso con el celular]
 RUSO: Tenés doce cajones.
 [Héctor mira para atrás y cuenta con el dedo · sobre cada cajón (los diez de la fruta y el que quedó libre) salta un número blanco: 1, 2, 3… 11]
 HÉCTOR: Yo cuento once.
 [pausa de 0,6 s · el Ruso baja los ojos, sin mover la cabeza]
 RUSO: Parate, Héctor.
 [Héctor se para · el asiento queda a la vista: "RUBÉN" · le salta un "12" verde]
-[29,7-31,7 · Q1c · el celular de Héctor a pantalla llena: "Distribuidora Rubén" · "Súper Héctor" · "Tenés" / "12 cajones" enorme · botón [Confirmar] · el dedo toca: "Confirmado ✓"]
-[31,7-36,3 · Q2 · chip "Viernes, 18:00." · el celular de Walter a pantalla llena (2,4 s): "Aviso automático" · "Hola, Walter. El lunes pasa el Ruso." · "Para devolver:" / "20 cajones" enorme · corte: Walter acodado en la barra, con el celular en la mano, busca alrededor]
+[29,8-31,4 · Q1c · chip "El celular de Héctor" · el celular de Héctor a pantalla llena: "Distribuidora Rubén" · "Súper Héctor" · "Tenés" / "12 cajones" enorme · botón [Confirmar] · el dedo toca: "Confirmado ✓"]
+[31,4-35,9 · Q2 · chip "Viernes, 18:00." · el celular de Walter a pantalla llena (2,1 s), fondo verde: "Bar Walter" · "Aviso automático" · "Hola, Walter. El lunes pasa el Ruso." · "Para devolver:" / "20 cajones" enorme · corte: Walter acodado en la barra, con el celular en la mano, busca alrededor]
 WALTER: ¿Veinte? ¿Dónde?
 [pausa de 0,4 s · mira sus codos · mira abajo]
-[36,3-40,3 · Q3 · chip "Lunes, 10:00." · el MISMO general de P3 · el Ruso carga la zorra; la barra se va de a columnas: queda Walter acodado en la última]
+[35,9-39,8 · Q3 · chip "Lunes, 10:00." · el MISMO general de P3 · el Ruso carga la zorra; la barra se va de a columnas: queda Walter acodado en la última]
 WALTER: ¿Te llevás la barra?
 [el Ruso, sin parar]
 RUSO: Es retornable.
 [se lleva la columna de abajo del codo de Walter; Walter queda con el codo en el aire, y le parece razonable]
-[40,3-42,0 · Q3c · el celular del Ruso a pantalla llena: "Bar Walter" · "Se lleva: 20 vacíos" · "Deja: 12 llenos" · enorme: "Walter tiene 12" · "Confirmado por Walter ✓"]
-[42,0-43,8 · Q4 · sin voz · la tablet: "Cajones · esta semana" · "Para devolver: 140" · enorme en verde: "Volvieron 138" · "Panadería Rosa: 2 · Avisada" · "Comprados este mes: 0"]
-[43,8-50,0 · Q5 · remate final · chip "El depósito, 11:00." · el MISMO encuadre de P4: Rubén sentado, con el mate, tranquilo; atrás, la pared de cajones, todos suyos · entra Héctor, con la boina, muy correcto]
+[39,8-41,3 · Q3c · el celular del Ruso a pantalla llena: "Bar Walter" · "Se lleva: 20 vacíos" · "Deja: 12 llenos" · enorme: "Walter tiene 12"]
+[41,3-43,6 · Q4 · sin voz · la tablet: "Cajones · esta semana" · "Para devolver: 140" · enorme en verde: "Volvieron 138" · "Panadería Rosa: 2 · Avisada" · "Comprados esta semana: 0", que entra última]
+[43,6-49,8 · Q5 · remate final · chip "El depósito, viernes." · el MISMO encuadre de P4: Rubén sentado, con el mate, tranquilo; atrás, la pared de cajones, todos suyos · entra Héctor, con la boina, muy correcto]
 HÉCTOR: Rubén, ¿y mi cajón?
 RUBÉN: ¿Qué cajón?
 [pausa de 0,9 s, sin música · la cámara baja: Rubén está sentado en un cajón CREMA que dice "SÚPER HÉCTOR" · sube otra vez a la cara de Rubén · con el pie le acerca otro cajón crema, igual]
 RUBÉN: Vení, sentate.
 [corte: los dos sentados en los cajones "SÚPER HÉCTOR", el mismo encuadre que en la vereda · Rubén le pasa el mate · 0,8 s en silencio]
-[cierre · 50,0-53,0 · Rubén a cámara, sentado en el cajón crema, los cajones navy atrás · tarjeta "Comentá" / "CAJONES" (en el recuadro verde) / "y te mando cómo funciona para tu distribuidora" · los últimos 1,8 s, abajo: "Tus cajones: quién los tiene y cuántos" / "scalerics.com" en verde]
+[cierre · 49,8-52,7 · Rubén a cámara, sentado en el cajón crema, los cajones navy atrás · tarjeta "Comentá" / "CAJONES" (en el recuadro verde) / "y te mando cómo funciona para tu distribuidora" · los últimos 1,8 s, abajo: "Sistema a medida: quién tiene tus cajones y cuántos" / "scalerics.com" en verde]
 RUBÉN: Comentá CAJONES y te mando cómo funciona. [el resto va en la tarjeta]

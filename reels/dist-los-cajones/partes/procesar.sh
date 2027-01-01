@@ -26,14 +26,14 @@ v 07-nico-a     n7  1.1 0.482:0.672:0.07 1.865:2.589:0.28   # "Jefe, conseguí c
 v 08-ruben-b    r8  1.0                       # "¿A cuánto?"
 v 09-nico-b     n9  1.0                       # "¡Y ya vienen con tu nombre!"
 v 10-narrador-b narrador 1.14                 # el cartel
-v 11-ruso-b     u11 1.0                       # "Tenés doce cajones."
+v 11-ruso-d     u11 1.16 0.360:0.460:0.03     # "Tenés doce cajones." (r1: toma nueva; el STT oyó "tenés 12 cajones")
 v 12-hector-b   h12 1.0                       # "Yo cuento once."
 v 13-ruso-a     u13 1.0                       # "Parate, Héctor."
 v 14-walter-a   w14 1.0 0.800:1.266:0.30      # "¿Veinte? ¿Dónde?"
 v 15-walter-a   w15 1.0                       # "¿Te llevás la barra?"
 v 16-ruso-a     u16 1.0                       # "Es retornable."
 v 17-hector-b   h17 1.0 0.507:0.783:0.14      # "Rubén, ¿y mi cajón?"
-v 18-ruben-a    r18 1.0                       # "¿Qué cajón?"
+v 18-ruben-c    r18 1.0 0.040:0.190:0.0       # "¿Qué cajón?" (r1: toma nueva; el STT oyó "qué cajón")
 v 19-ruben-b    r19 1.16 0.660:0.960:0.09      # "Vení, sentate."
 v 20-ruben-a    r20 1.1                      # "Comentá CAJONES y te mando cómo funciona."
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)

@@ -50,18 +50,18 @@ const NUMS = Array.from({ length: 12 }, (_, i) => { const m = new THREE.Mesh(new
 // =====================================================================================================
 // LA MESA DE GRACIELA: ocho cajones (2 x 2 x 2), una tabla y un mantel rígido que tapa la mitad de arriba. La planta también está en uno
 // =====================================================================================================
-const MESA = new THREE.Group(); scene.add(MESA);
+const MESA = new THREE.Group(), TAPA = new THREE.Group(); scene.add(MESA);   // TAPA: la tabla suelta con el mantel y la fuente (r1: se inclina cuando Rubén se apoya)
 const MES = { x: GX + 0.16, z: 1.5, top: 2 * KJ.H + 0.03 };
 {
   const c = crearCajones(8, "r", MESA); let i = 0; for (const x of [-1, 1]) for (const z of [-1, 1]) for (const k of [0, 1]) c.pon(i++, x * (KJ.W / 2 + 0.004), k * KJ.H, z * (KJ.D / 2 + 0.004), 0); c.listo();
   const W = KJ.W * 2 + 0.07, D = KJ.D * 2 + 0.07, t = lienzo(1024, 256, (x, w, h) => { x.fillStyle = "#fbf7ea"; x.fillRect(0, 0, w, h); x.fillStyle = "#7fae62"; for (let k = 0; k < 12; k += 2) x.fillRect((k * w) / 12, 0, w / 12, h); x.fillStyle = "rgba(95,140,70,0.55)"; for (let k = 0; k < 3; k += 2) x.fillRect(0, (k * h) / 3, w, h / 3); });
-  const mm = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), cm = mat(0xf3efdf, 0.9), alto = 0.365; MESA.add(caja(W - 0.02, 0.03, D - 0.02, M.madera, 0, 2 * KJ.H + 0.015, 0, 0.008));
-  const tp = new THREE.Mesh(rbox(W, 0.022, D, 0.01, 2), mm); tp.position.set(0, MES.top + 0.011, 0); MESA.add(tp);
-  const f = new THREE.Mesh(new THREE.BoxGeometry(W, alto, 0.014), [cm, cm, cm, cm, mm, cm]); f.position.set(0, MES.top + 0.011 - alto / 2, D / 2 - 0.002); MESA.add(f); const f2 = f.clone(); f2.position.z = -D / 2 + 0.002; MESA.add(f2);
-  for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.014, alto, D - 0.02), cm); l.position.set(s * (W / 2 - 0.002), MES.top + 0.011 - alto / 2, 0); MESA.add(l); }
-  for (const o of MESA.children) if (o.isMesh) { o.castShadow = o.receiveShadow = true; }
+  const mm = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), cm = mat(0xf3efdf, 0.9), alto = 0.365; MESA.add(TAPA); TAPA.add(caja(W - 0.02, 0.03, D - 0.02, M.madera, 0, 2 * KJ.H + 0.015, 0, 0.008));
+  const tp = new THREE.Mesh(rbox(W, 0.022, D, 0.01, 2), mm); tp.position.set(0, MES.top + 0.011, 0); TAPA.add(tp);
+  const f = new THREE.Mesh(new THREE.BoxGeometry(W, alto, 0.014), [cm, cm, cm, cm, mm, cm]); f.position.set(0, MES.top + 0.011 - alto / 2, D / 2 - 0.002); TAPA.add(f); const f2 = f.clone(); f2.position.z = -D / 2 + 0.002; TAPA.add(f2);
+  for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.014, alto, D - 0.02), cm); l.position.set(s * (W / 2 - 0.002), MES.top + 0.011 - alto / 2, 0); TAPA.add(l); }
+  for (const o of TAPA.children) if (o.isMesh) { o.castShadow = o.receiveShadow = true; }
   // arriba: una fuente con empanadas y un servilletero
-  const fu = new THREE.Group(); fu.position.set(-0.2, MES.top + 0.022, 0.02); MESA.add(fu); fu.add(mesh(new THREE.CylinderGeometry(0.17, 0.13, 0.025, 32), mat(0xffffff, 0.4), 0, 0.0125, 0)); const em = mat(0xd9a05b, 0.7); for (let k = 0; k < 6; k++) { const a = k * 1.05, e = mesh(new THREE.SphereGeometry(0.055, 16, 10), em, Math.cos(a) * 0.08, 0.043, Math.sin(a) * 0.08); e.scale.set(1.25, 0.62, 0.8); e.rotation.y = -a; fu.add(e); } { const e = mesh(new THREE.SphereGeometry(0.055, 16, 10), em, 0, 0.085, 0); e.scale.set(1.25, 0.62, 0.8); fu.add(e); }
+  const fu = new THREE.Group(); fu.position.set(-0.2, MES.top + 0.022, 0.02); TAPA.add(fu); fu.add(mesh(new THREE.CylinderGeometry(0.17, 0.13, 0.025, 32), mat(0xffffff, 0.4), 0, 0.0125, 0)); const em = mat(0xd9a05b, 0.7); for (let k = 0; k < 6; k++) { const a = k * 1.05, e = mesh(new THREE.SphereGeometry(0.055, 16, 10), em, Math.cos(a) * 0.08, 0.043, Math.sin(a) * 0.08); e.scale.set(1.25, 0.62, 0.8); e.rotation.y = -a; fu.add(e); } { const e = mesh(new THREE.SphereGeometry(0.055, 16, 10), em, 0, 0.085, 0); e.scale.set(1.25, 0.62, 0.8); TAPA.add(e); TAPA.userData = { fu, e }; }
 }
 // la planta (de taller-hoy-paso), sin su cajón de madera: crece en un cajón navy
 function crearPlanta(alto, n, ancho, hoja, sem) {
@@ -92,6 +92,7 @@ const PILA_Z = crearCajones(3, "r", ZORRA); for (let k = 0; k < 3; k++) PILA_Z.p
 {
   const gm = mat(0x8fa39a, 0.4, { metalness: 0.3 }), rod = (x, y, z, L, ax) => { const g = new THREE.CylinderGeometry(0.02, 0.02, L, 12); if (ax === "x") g.rotateZ(Math.PI / 2); if (ax === "z") g.rotateX(Math.PI / 2); ZORRA.add(mesh(g, gm, x, y, z)); };
   for (const s of [-1, 1]) rod(0, 0.57, s * 0.17, 1.06, "y"); for (const y of [0.34, 0.68, 1.0]) rod(0, y, 0, 0.34, "z"); ZORRA.add(caja(0.42, 0.018, 0.34, gm, -0.2, 0.018, 0, 0.005));
+  rod(0.13, 1.1, 0, 0.36, "z");
   for (const s of [-1, 1]) { rod(0.07, 1.1, s * 0.17, 0.14, "x"); const q = mesh(new THREE.CylinderGeometry(0.027, 0.027, 0.11, 12).rotateZ(Math.PI / 2), M.goma, 0.13, 1.1, s * 0.17); ZORRA.add(q); ZORRA.add(mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.05, 22).rotateX(Math.PI / 2), M.goma, 0.07, 0.11, s * 0.21)); ZORRA.add(mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.056, 16).rotateX(Math.PI / 2), M.cr2, 0.07, 0.11, s * 0.21)); }
   sombras(ZORRA);
 }
@@ -110,8 +111,8 @@ const PILAN = crearCajones(3), PIL = { x: -0.46, z: -0.82 };
 const CREMA = crearCajones(1, "h"), CREMA2 = crearCajones(1, "h");
 // ---- celulares ----
 function crearCel(tex, funda = C.navy) { const g = new THREE.Group(); g.add(caja(0.098, 0.2, 0.014, mat(funda, 0.45), 0, 0, 0, 0.013)); if (tex) { const p = plano(0.088, 0.186, tex, 0, 0, 0.0078, true); p.receiveShadow = false; g.add(p); } g.add(caja(0.03, 0.045, 0.006, M.edge, -0.025, 0.065, -0.009, 0.006)); scene.add(g); return sombras(g); }
-const miniT = (a, b, c) => lienzo(440, 930, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 150); x.fillStyle = "#5ce611"; x.fillRect(0, 150, w, 12); x.fillStyle = "#efeee5"; x.textBaseline = "middle"; x.textAlign = "center"; ajustar(x, a, 900, 62, w - 40); x.fillText(a, w / 2, 78); x.fillStyle = "#0b1220"; x.font = F(900, 300); x.fillText(b, w / 2, 430); x.font = F(900, 84); x.fillText("cajones", w / 2, 620); x.fillStyle = "#5ce611"; rr(x, 40, 730, w - 80, 120, 40); x.fillStyle = "#0b1220"; x.font = F(900, 56); x.fillText(c, w / 2, 794); });
-const CEL_U = crearCel(miniT("Súper Héctor", "12", "Confirmar"), C.cr), CEL_W = crearCel(miniT("Distribuidora Rubén", "20", "Aviso"), C.cr), CEL_L = crearCel(miniT("Bar Walter", "20", "Se lleva"), C.cr);
+const miniT = (a, b, c, dx = 0) => lienzo(440, 930, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 150); x.fillStyle = "#5ce611"; x.fillRect(0, 150, w, 12); x.fillStyle = "#efeee5"; x.textBaseline = "middle"; x.textAlign = "center"; ajustar(x, a, 900, 62, w - 40); x.fillText(a, w / 2, 78); x.fillStyle = "#0b1220"; x.font = F(900, 250); x.fillText(b, w / 2 + dx, 350); x.font = F(900, 72); x.fillText("cajones", w / 2 + dx, 530); x.fillStyle = "#5ce611"; rr(x, 40, 730, w - 80, 120, 40); x.fillStyle = "#0b1220"; x.font = F(900, 56); x.fillText(c, w / 2, 794); });
+const CEL_U = crearCel(miniT("Súper Héctor", "12", "Anotado", 24), C.cr), CEL_W = crearCel(miniT("Distribuidora Rubén", "20", "Aviso", -24), C.cr), CEL_L = crearCel(miniT("Bar Walter", "20", "Se lleva"), C.cr);
 const mate = crearMate(); mate.scale.setScalar(1.25); scene.add(mate); mate.traverse((o) => { if (o.isGroup && Math.abs(o.rotation.z + 0.32) < 1e-3) o.scale.setScalar(0.72); });   // la bombilla más corta
 // ---- la mano ABIERTA (palma hacia +z, dedos hacia +y): reemplaza el puño ----
 function crearManoAbierta(piel, izq = false) {

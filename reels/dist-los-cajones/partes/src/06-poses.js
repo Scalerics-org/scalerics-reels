@@ -113,9 +113,9 @@ const Z_S = -0.7;                                      // el plano de los asient
 const AS_V = { x: SX - LX, y: VER, z: Z_S }, AS_V2 = { x: SX + LX, y: VER, z: Z_S };
 const AS_D = { x: LX, y: 0, z: -0.6 }, AS_D2 = { x: -LX, y: 0, z: -0.6 };                  // el depósito: Rubén (P4, Q5, C) y Héctor
 const PARADO_V = { x: SX + LX, y: VER, z: Z_S - 0.45 };                                     // Rubén (P1) y el Ruso (Q1)
-const RUB_G = { x: GX + 0.54, y: 0, z: 0.74 }, GRA = { x: GX - 0.18, y: 0, z: 0.74 };
-const WAL = { x: BX - 0.52, y: UMB, z: BAR.z - 0.42 }, RUB_B = { x: BX + 0.84, y: 0, z: 2.5 };
-const NIC_D = { x: PIL.x, y: 0, z: PIL.z - 0.52 }, HEC_D = { x: -0.44, y: 0, z: -1.15 };
+const RUB_G = { x: GX + 0.64, y: 0, z: 0.74 }, GRA = { x: GX - 0.18, y: 0, z: 0.74 };
+const WAL = { x: BX - 0.64, y: UMB, z: BAR.z - 0.42 }, RUB_B = { x: BX + 0.84, y: 0, z: 2.5 };
+const NIC_D = { x: PIL.x, y: 0, z: PIL.z - 0.6 }, HEC_D = { x: -0.44, y: 0, z: -1.15 };
 const vm = (g, a, ox = 0, oy = 0) => ({ cabeza: { giro: g, asiente: a, ladea: 0.02 }, ojos: { x: ox, y: oy } });
 // SENTADO en un cajón: la cadera apoyada en el borde, los muslos abiertos hacia los costados, la canilla vertical y los pies en el piso: la cara
 // del cajón queda libre. ab = [pierna I, pierna D] (rad hacia afuera); u = 1 sentado, 0 de pie
@@ -142,9 +142,9 @@ function poseRuben(t, pa) {
   if (pa === "P1s") { const pr = sentado(ruben, AS_V2, t, -0.12, E_CANSADO); const u = suave(sg(t, T.p1s + 0.3, T.p1s + 0.6)); ponMira(pr, mirarMix(vm(0.05, 0.03, 0, 0), vm(-0.42, 0.14, -0.6, -0.5), suave(sg(t, T.p1s + 0.12, T.p1s + 0.4)))); caraE(pr, E_RENDIDO); pr.ojos.abiertos = 0.8; pr.rec = u; return pr; }
   if (pa === "P2") {
     const pr = parado(RUB_G, t, cam, AC(cam), 0, VC(cam), E_CANSADO, 0.5); pr.giro = -0.3; LADO(pr); const m = T.mueve; ponMira(pr, mirarMix(vm(-0.4, 0.06, -0.6, -0.1), vm(-0.2, 0.34, -0.3, -0.9), suave(sg(t, m - 0.05, m + 0.2)) * (1 - suave(sg(t, T.g4 + 0.5, T.g4 + 0.8))))); caraE(pr, mezE(E_CANSADO, E_HELADO, suave(sg(t, m, m + 0.15)) * (1 - 0.6 * suave(sg(t, T.g4 + 0.5, T.g4 + 0.9)))));
-    pr.apoya = suave(sg(t, m - 0.42, m - 0.04)); return SPKr(pr, [T.r1b, "r1", 0.85]);
+    pr.apoya = sg(t, m - 0.46, m + 0.02); return SPKr(pr, [T.r1b, "r1", 0.85]);
   }
-  if (pa === "P3" || pa === "P3r") { const pr = parado(pa === "P3" ? RUB_B : { x: BX + 0.3, y: 0, z: 2.5 }, t, cam, AC(cam), 0, VC(cam), E_SECO, 0.6); pr.giro = pa === "P3" ? -1.9 : -0.5; LADO(pr); if (pa === "P3") { ponMira(pr, vm(0, 0.05, 0, 0)); return pr; } const a = suave(sg(t, T.r6 + LEN.r6 * 0.7, T.r6 + LEN.r6)); ponMira(pr, mirarMix(vm(-0.1, 0.06, -0.55, -0.15), vm(0.3, 0.04, 0.2, 0), a)); caraE(pr, E_SECO); pr.ojos.abiertos = 0.8; return SPKr(pr, [T.r6, "r6", 0.75]); }
+  if (pa === "P3" || pa === "P3r") { const pr = parado(pa === "P3" ? RUB_B : { x: BX + 0.3, y: 0, z: 2.5 }, t, cam, AC(cam), 0, VC(cam), E_SECO, 0.6); pr.giro = pa === "P3" ? -2.25 : -0.5; LADO(pr); if (pa === "P3") { ponMira(pr, vm(0, 0.05, 0, 0)); return pr; } const a = suave(sg(t, T.r6 + LEN.r6 * 0.7, T.r6 + LEN.r6)); ponMira(pr, mirarMix(vm(-0.1, 0.06, -0.55, -0.15), vm(0.3, 0.04, 0.2, 0), a)); caraE(pr, E_SECO); pr.ojos.abiertos = 0.8; return SPKr(pr, [T.r6, "r6", 0.75]); }
   if (pa === "P4" || pa === "Q5") {
     const pr = sentado(ruben, AS_D, t, -0.16, E_CANSADO); const q = pa === "Q5", N = vm(-0.5, -0.03, -0.55, 0.15), FR = vm(0.02, 0.03, 0, 0);
     if (!q) {   // mira a Nico; gira la cabeza hacia la pared y queda quieto, con la bombilla a mitad de camino
@@ -194,15 +194,17 @@ function poseWalter(t, pa) {
   if (!["P3", "Q2w", "Q3", "Q3r"].includes(pa)) return null; const cam = camDe(pa), pr = parado(WAL, t, cam, AC(cam), 0, VC(cam), E_AMABLE, 0.5); pr.giro = pa === "P3" ? 0.16 : 0.1; pr.inclina = 0.16; pr.acoda = pa === "Q3" ? 1 : 2;
   if (pa === "P3") { const a = suave(sg(t, T.w5 + CORTE.w5 - 0.2, T.w5 + CORTE.w5 + 0.1)); ponMira(pr, mirarMix(vm(0.1, -0.12, 0.25, 0.1), vm(0.28, -0.14, 0.55, 0.1), a)); caraE(pr, E_TRIUNFO); return SPKr(parpado(pr, t, T.w5 + 1.0), [T.w5, "w5", 0.8]); }
   if (pa === "Q2w") { pr.acoda = 3; const a = suave(sg(t, T.w14 + 0.35, T.w14 + 0.6)), b = suave(sg(t, T.w14 + LEN.w14 * 0.62, T.w14 + LEN.w14 * 0.85)), c = suave(sg(t, T.codos, T.codos + 0.2)); ponMira(pr, mirarMix(mirarMix(mirarMix(vm(-0.1, 0.16, -0.2, -0.6), vm(-0.55, -0.06, -0.7, 0), a), vm(0.55, -0.06, 0.7, 0), b), vm(0.14, 0.34, 0.2, -1), c)); caraE(pr, mezE(E_CURIOSO, E_HELADO, c)); return SPKr(pr, [T.w14, "w14", 0.85]); }
-  const a = suave(sg(t, T.saca + 0.02, T.saca + 0.3)); ponMira(pr, mirarMix(vm(0.34, 0.0, 0.6, -0.1), vm(0.5, 0.1, 0.7, -0.3), a)); caraE(pr, mezE(E_PENA, { ojos: { abiertos: 0.95, feliz: 0 }, cejas: { alto: 0.5, ang: 0.2 }, boca: { sonrisa: 0.12, ancho: 0.95 } }, suave(sg(t, T.saca + 0.35, T.saca + 0.6)))); pr.ojos.abiertos = 0.92; return SPKr(parpado(pr, t, T.u16 + 0.5), [T.w15, "w15", 0.85]);
+  const a = suave(sg(t, T.saca + 0.02, T.saca + 0.3)), b = suave(sg(t, T.saca + 0.42, T.saca + 0.66)); ponMira(pr, mirarMix(vm(0.34, 0.0, 0.6, -0.1), vm(0.5, 0.06, 0.7, -0.15), a)); pr.cabeza.asiente += 0.13 * Math.sin(Math.PI * 2 * sg(t, T.saca + 0.52, T.saca + 1.05)) * b; caraE(pr, mezE(E_PENA, { ojos: { abiertos: 0.97, feliz: 0.2 }, cejas: { alto: 0.6, ang: 0.05 }, boca: { sonrisa: 0.5, ancho: 1 } }, b)); pr.ojos.abiertos = 0.94; return SPKr(parpado(pr, t, T.u16 + 0.5), [T.w15, "w15", 0.85]);
 }
 // ================= EL RUSO =================
 // dónde está el respaldo de la zorra (x del mundo) y si va cargada, en cada estado de Q3
 function zorraEn(t) {
-  const X1 = BX + BAR.x[1] + KJ.W / 2 + 0.03;   // arrimada a la última columna
-  if (t < T.q3n) return { x: BX + 1.02 + 0.2 * suave(sg(t, T.q3, T.q3n)), carga: 1, anda: 1 };
-  if (t < T.q3m) return { x: BX + 0.6 + 0.5 * sg(t, T.q3n, T.q3m), carga: 1, anda: 1 };
-  const u = sg(t, T.saca, T.saca + 1.1), e = u * u * (3 - 2 * u); return { x: X1 + 0.85 * e, carga: t >= T.saca ? 1 : 0, anda: Math.sin(Math.PI * cl(u * 1.05)), u };
+  const AF = BX + 2.1, X2 = BX + BAR.x[2] + KJ.W / 2 + 0.03, X1 = BX + BAR.x[1] + KJ.W / 2 + 0.03, va = (a, b, t0, t1, f) => lerp(a, b, f(sg(t, t0, t1))), ac = (x) => x * x * (2 - x), fr = (x) => 1 - Math.pow(1 - x, 1.8);
+  if (t < T.z1) return { x: va(BX + 0.86, AF, T.q3 - 0.12, T.z1, (x) => x), carga: 1, inc: 1, anda: 1 };
+  if (t < T.z2) return { x: va(AF, X2, T.z1, T.z2 - 0.03, fr), carga: 0, inc: 0, anda: 1 };
+  if (t < T.z3) return { x: va(X2, AF, T.z2 + 0.04, T.z3, ac), carga: 1, inc: suave(sg(t, T.z2, T.z2 + 0.12)), anda: 1 };
+  if (t < T.saca) return { x: va(AF, X1, T.z3, T.z4, fr), carga: 0, inc: 0, anda: 1 - sg(t, T.z4 - 0.1, T.z4) };
+  return { x: va(X1, AF, T.saca + 0.08, T.saca + 1.05, ac), carga: 1, inc: suave(sg(t, T.saca, T.saca + 0.16)), anda: sg(t, T.saca + 0.08, T.saca + 0.2) };
 }
 function poseRuso(t, pa) {
   const cam = camDe(pa);
@@ -210,6 +212,6 @@ function poseRuso(t, pa) {
     const pr = parado(PARADO_V, t, cam, AC(cam), 0, VC(cam), E_FIRME, 0.5); pr.giro = -0.4; LADO(pr); pr.cel = 1; pr.manoD = [-0.14, 0.24, 0.4]; pr.codoD = [-1, -0.5, -0.1]; const LEE = vm(-0.16, 0.26, -0.2, -0.75), H_ = vm(-0.36, 0.12, -0.7, -0.4), a = suave(sg(t, T.u11 + LEN.u11 * 0.55, T.u11 + LEN.u11 * 0.9)), b = suave(sg(t, T.h12 + LEN.h12 + 0.12, T.h12 + LEN.h12 + 0.24)) * (1 - suave(sg(t, T.u13 - 0.06, T.u13 + 0.1)));
     ponMira(pr, mirarMix(mirarMix(LEE, H_, a), vm(-0.36, 0.13, -0.75, -1), b)); caraE(pr, E_FIRME); return SPKr(parpado(pr, t, T.u13 + LEN.u13 + 0.2), [T.u11, "u11", 0.8], [T.u13, "u13", 0.8]);
   }
-  if (pa === "Q3") { const z = zorraEn(t), pr = parado({ x: z.x + (t < T.q3m ? 0.46 : 0.54), y: 0, z: BAR.z + 0.04 }, t, cam, AC(cam), 0, VC(cam), E_FIRME, 0.6); pr.giro = -0.72; pr.paso = z.anda * 0.9; pr.pasoVel = 10; pr.zorra = 1; ponMira(pr, mirarMix(vm(-0.1, 0.1, -0.3, -0.2), vm(-0.3, -0.05, -0.6, 0.1), suave(sg(t, T.w15 + 0.2, T.w15 + 0.5)) * (1 - suave(sg(t, T.saca, T.saca + 0.3))))); caraE(pr, E_FIRME); return SPKr(pr, [T.u16, "u16", 0.85]); }
+  if (pa === "Q3") { const z = zorraEn(t), pr = parado({ x: z.x + 0.56 + 0.17 * z.inc, y: 0, z: BAR.z + 0.02 }, t, cam, AC(cam), 0, VC(cam), E_FIRME, 0.6); pr.giro = -0.95; pr.paso = z.anda * 0.9; pr.pasoVel = 14; pr.zorra = 1; ponMira(pr, mirarMix(vm(0.2, 0.08, -0.1, -0.2), vm(0.05, -0.03, -0.45, 0.1), suave(sg(t, T.w15 + 0.2, T.w15 + 0.5)) * (1 - suave(sg(t, T.saca, T.saca + 0.3))))); caraE(pr, E_FIRME); return SPKr(pr, [T.u16, "u16", 0.85]); }
   return null;
 }

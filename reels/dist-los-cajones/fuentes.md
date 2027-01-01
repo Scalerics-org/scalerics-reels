@@ -6,7 +6,7 @@ En pantalla y en la voz **no hay estadísticas, leyes ni datos externos**. Es un
 | qué | fuente 1 | fuente 2 |
 |---|---|---|
 | En Uruguay circulan envases retornables en cajones o casilleros plásticos | Montevideo Portal, 17-12-2024: casilleros nuevos para envases retornables de cerveza de un litro. https://www.montevideo.com.uy/Negocios-y-Tendencias/Fabricaran-casilleros-de-cerveza-con-340-toneladas-de-plastico-reciclado-uc909671 | America Retail, sobre la planta de una embotelladora en Uruguay: los envases retornables llegan en cajones (solo por el resumen del buscador). https://americaretail-malls.com/paises/uruguay/coca-cola-apuesta-por-retornables-en-uruguay-procesos-beneficios-y-desafios/ |
-| Los cajones no vuelven y hay que comprar otros | Guernsey Dairy, 18-5-2023: casi 3.000 cajones menos, £ 15 cada reposición. https://www.guernseydairy.com/article/196311/guernseydairy/css/reset.css | Dairy Foods: la industria láctea de EE. UU. pierde de 20 a 25 millones por año (la nota lo atribuye a robos para reciclar). https://www.dairyfoods.com/articles/91378-theft-of-milk-crates-is-a-100-million-annual-loss-to-the-dairy-industry |
+| Los cajones no vuelven y hay que comprar otros | Guernsey Dairy, 18-5-2023: casi 3.000 cajones menos, £ 15 cada reposición. https://www.guernseydairy.com/article/196311/guernseydairy/css/reset.css Después de un pedido público volvieron unos 1.000, muchos rotos (misma página). | Dairy Foods: la industria láctea de EE. UU. pierde de 20 a 25 millones por año (la nota lo atribuye a robos para reciclar). https://www.dairyfoods.com/articles/91378-theft-of-milk-crates-is-a-100-million-annual-loss-to-the-dairy-industry |
 | Se usan para otra cosa | Guernsey Dairy (misma página): cree que algunos se usan para fines que no son llevar leche | **Una sola fuente.** No se afirma en el reel: se muestra un caso |
 
 - Las dos de pérdidas son de afuera. **No encontré cifras uruguayas:** no decir "en Uruguay se pierden X".
@@ -30,7 +30,7 @@ En pantalla y en la voz **no hay estadísticas, leyes ni datos externos**. Es un
 - **Súper Héctor: 12** = 10 con la fruta (columnas de 3, 3 y 4) + el que Héctor acerca con el pie + el asiento. Los once se tienen que poder contar en pantalla.
 - **Bar Walter: 20** = barra de 5 × 3 (15) + dos banquetas de dos (4) + el macetero (1). Se lleva 20, deja 12: **tiene 12**.
 - **Panel:** 140 para devolver − 138 que volvieron = 2, los de Panadería Rosa. Son todos los clientes, no solo los tres que se ven.
-- **Comprados este mes: 0.** Es el resultado de este caso, no una promesa.
+- **Comprados esta semana: 0.** Es el resultado de este caso, no una promesa.
 - Sin fecha ni mes: lunes, otro lunes, viernes y el lunes siguiente.
 
 ## Marcas

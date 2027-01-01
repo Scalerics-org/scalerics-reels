@@ -33,15 +33,15 @@ const ROT_ = { plata: crearRotulo([["120 cajones usados", null, 62], ["$ 48.000"
 const CAM_S = [SX, VER + 1.95, Z_S + 3.98, SX, VER + 1.24, Z_S, 46];                      // EL ENCUADRE MADRE: la vereda (P1, P1s, Q1)
 const CAM_DS = [0, 1.95, -0.6 + 3.98, 0, 1.24, -0.6, 46];                              // el mismo, en el depósito (Q5s)
 const CAM_W = [SX - 1.27, VER + 2.25, 4.25, SX - 1.27, VER + 1.2, -1.6, 46];                // se abre para contar los once (Q1)
-const CAM_G = [GX, 1.66, 4.75, GX, 1.68, 1.0, 46], CAM_GB = [GX - 0.13, 0.88, 6.1, GX - 0.13, 0.95, 1.5, 46];   // la rotisería: medio, y abajo
+const CAM_G = [GX, 1.66, 4.75, GX, 1.68, 1.0, 46], CAM_GB = [GX - 0.15, 0.95, 6.0, GX - 0.15, 1.2, 1.5, 46];   // la rotisería: medio, y abajo
 const CAM_P3 = [BX - 0.48, 1.68, 2.9, BX - 0.48, 1.76, 1.0, 46];                         // Walter de pecho: la barra no asoma
 const CAM_B = [BX + 0.01, 1.55, 8.35, BX + 0.01, 1.42, 1.6, 46];                          // LA BARRA (P3 y Q3)
-const CAM_BQ = [BX + 0.16, 1.6, 8.9, BX + 0.16, 1.5, 1.6, 46];                           // Q3: la barra que se va, con el Ruso entero
-const CAM_BC = [BX - 0.02, 1.5, 5.5, BX - 0.02, 1.2, 1.4, 46];                          // la última columna
+const CAM_BQ = [BX - 0.02, 1.55, 6.9, BX - 0.02, 1.4, 1.4, 46];                           // Q3: la barra que se va, con el Ruso entero
+const CAM_BC = [BX - 0.06, 1.5, 5.6, BX - 0.06, 1.2, 1.4, 46];                          // la última columna
 const CAM_BC0 = [BX, 1.55, 6.4, BX, 1.3, 1.4, 46];
 const CAM_RB = [BX + 0.28, 1.55, 4.75, BX + 0.28, 1.5, 2.4, 46];                         // Rubén, la barra atrás (P3r)
-const CAM_D = [0, 1.7, 3.05, 0, 1.9, -0.6, 46];                                      // EL DEPÓSITO (P4 y Q5)
-const CAM_DB = [0.42, 0.66, 1.22, 0.45, 0.2, -0.42, 46], CAM_DA = [0, 1.8, 3.5, 0, 1.3, -0.6, 46];   // abajo, el cajón crema; y abierto, para el pie
+const CAM_D = [0, 1.66, 3.05, 0, 1.8, -0.6, 46];                                      // EL DEPÓSITO (P4 y Q5)
+const CAM_DB = [0.44, 0.6, 1.0, 0.455, 0.37, -0.42, 46], CAM_DA = [0, 1.8, 3.5, 0, 1.3, -0.6, 46];   // abajo, el cajón crema; y abierto, para el pie
 const CAM_2W = [BX - 0.46, 1.68, 3.55, BX - 0.46, 1.5, 1.0, 46];                         // Walter y los codos (Q2w)
 const CAM_C = [LX, 1.25, 1.55, LX, 0.8, -0.6, 46];                                       // el cierre
 const camDe = (pa) => ({ P1: CAM_S, P1s: CAM_S, Q1: CAM_S, P2: CAM_G, P3: CAM_P3, P3r: CAM_RB, P4: CAM_D, Q5: CAM_D, Q5s: CAM_DS, Q2w: CAM_2W, Q3: CAM_BC, C: CAM_C }[pa] ?? CAM_S);
@@ -59,7 +59,7 @@ const PLANOS = [
   ["Q1c", T.q1c, "cel"],
   ["Q2", T.q2, "cel"],
   ["Q2w", T.q2w, fijo(T.q2w, CAM_2W, T.q3, 0.03)],
-  ["Q3", T.q3, [[T.q3, ...CAM_BQ], [T.q3m - 0.02, ...CAM_BQ], [T.q3m, ...CAM_BC0], [T.w15 + 0.25, ...CAM_BC], [T.q3c, ...push(CAM_BC, 0.03, 0)]]],
+  ["Q3", T.q3, [[T.q3, ...CAM_BQ], [T.w15 + 0.1, ...CAM_BQ], [T.z4 + 0.2, ...CAM_BC], [T.saca + 0.25, ...push(CAM_BC, 0.02, 0)], [T.q3c, BX - 0.3, 1.5, 5.2, BX - 0.3, 1.2, 1.4, 46]]],
   ["Q3c", T.q3c, "cel"],
   ["Q4", T.q4, "cel"],
   ["Q5", T.q5, [[T.q5, ...CAM_D], [T.baja5, ...push(CAM_D, 0.02, 0)], [T.baja5 + 0.42, ...CAM_DB], [T.sube5, ...push(CAM_DB, 0.02, 0)], [T.sube5 + 0.4, ...CAM_DA], [T.q5s, ...push(CAM_DA, 0.03, 0)]]],
