@@ -40,10 +40,10 @@ function renderAt(tIn) {
   scene.background = new THREE.Color(rin ? 0x0e1830 : liv ? 0xcfd6dc : 0xdcdad0);
   for (const o of [...TODOS.map((p) => p.raiz), celG, LUNA, ETQ, hilos[0], hilos[1], VASO, CAJAG, tabL]) o.visible = false;
   DESPEINE.visible = t >= T.p3 && !parte2; PULSO.visible = false; luzEn = null; luzLuna.visible = loc || rin; luzLuna.intensity = 0;
-  etqF.map = parte2 ? etqPrecio : etqPriv;
+  etqF.map = parte2 ? etqPrecio : etqPriv; etqD.map = parte2 ? etqPriv : etqDorso;   // (r1) en la parte 2, atrás quedó la vieja: al girarla aparece el precio
   if (rin) {
-    const ot = pa === "S1" ? graciela : pa === "Sa" ? walter : pa === "Sb" ? EXTRAS[0] : EXTRAS[1], pr = pa === "S1" ? poseGraciela(t, pa) : oyente(RX, t, { Sa: 0, Sb: 1, Sc: 2 }[pa]);
-    ot.raiz.visible = true; lampDos(ot, pr, { y: 0.2, z: 0.36 }); luzEn = null;
+    const ot = pa === "S1" ? graciela : EXTRAS[{ Sa: 4, Sb: 2, Sc: 6 }[pa]], pr = pa === "S1" ? poseGraciela(t, pa) : oyente(RX, t, { Sa: 0, Sb: 1, Sc: 2 }[pa]);
+    ot.raiz.visible = true; lampDos(ot, pr, { y: 0.24, z: 0.36, etq: 0.0 }); luzEn = null;
     const pp = posePaola(t, pa); paola.raiz.visible = true; paola.poner(pp);
     // la mano al costado de la boca, del lado de la cámara y por delante de los labios
     const o = aCuerpo(paola, paola.cabeza.localToWorld(V3(0, 0, 0))); pp.manoI = [0.17, 0.28, 0.24]; pp.codoI = [0.8, -0.8, -0.1]; pp.manoD = [-0.19, o[1] + 0.03, 0.45]; pp.codoD = [-0.7, -0.9, 0.0]; paola.poner(pp);
@@ -51,11 +51,11 @@ function renderAt(tIn) {
     if (pa !== "Q1i") { const pr = poseGraciela(t, pa); graciela.raiz.visible = true; graciela.poner(pr); celDosManos(celG, graciela, pr, caraDe(graciela)); dibujarCelG(pa === "Q1" ? "ficha" : "pagado"); }
     else { celG.visible = true; celG.position.set(LX - 0.15, 1.45, 1.6); celG.rotation.set(0, 0, 0); celG.updateMatrixWorld(true); if (t < T.ent) dibujarCelG("ficha", 0, t >= T.tocC - 0.05 ? 1 : 0); else if (t < T.pag) dibujarCelG("entrega", t >= T.tocR ? 1 : 0, t >= T.tocP - 0.05 ? 1 : 0); else dibujarCelG("pagado"); ponerPulso(t, [[T.tocC, 528, 991], [T.tocR, 96, 580], [T.tocP, 500, 960]]); }
   } else if (PORT) {   // la portada: Paola asoma con el dedo en los labios, Graciela al lado
-    cortina.userData.poner(0.46); ESTQ.visible = false; MERC.visible = true; const g = BASE(-0.56, 0.62, 0.2, t, E_.duda); g.cabeza = { giro: 0.1, asiente: 0.0, ladea: 0.05 }; g.ojos.x = 0.5; graciela.raiz.visible = true; lampDos(graciela, g, { y: 0.3, etq: 0.05 }); colgarEtq(0.03, 0.13, frente(0.05));
-    const p = BASE(0.1, -0.24, -0.1, t, E_.amable); p.cabeza = { giro: 0.0, asiente: 0.02, ladea: -0.08 }; p.cejas = { alto: 0.8, ang: 0.2, asim: 0.4 }; p.dedoD = 1; p.manoD = [-0.08, 0.57, 0.38]; p.codoD = [-0.9, -0.8, 0]; paola.raiz.visible = true; paola.poner(p);
+    cortina.userData.poner(0.46); ESTQ.visible = false; MERC.visible = true; const g = BASE(-0.56, 0.62, 0.2, t, E_.duda); g.cabeza = { giro: 0.1, asiente: 0.0, ladea: 0.05 }; g.ojos.x = 0.5; g.cejas = { alto: 1.0, ang: 0.35 }; g.boca = { sonrisa: 0, abierta: 0.3, ancho: 0.5 }; graciela.raiz.visible = true; lampDos(graciela, g, { y: 0.3, etq: 0.05 }); colgarEtq(0.03, 0.13, frente(0.05));
+    const p = BASE(0.2, 0.44, -0.12, t, E_.amable); p.cabeza = { giro: 0.0, asiente: 0.02, ladea: -0.08 }; p.cejas = { alto: 0.8, ang: 0.2, asim: 0.4 }; p.dedoD = 1; p.ojos.x = -0.5; p.boca = { sonrisa: 0.5, abierta: 0, ancho: 0.8 }; paola.poner(p); p.manoD = aCuerpo(paola, paola.cabeza.localToWorld(V3(0.025, -0.02, 0.38))); p.codoD = [-0.5, -1, 0.15]; paola.raiz.visible = true; paola.poner(p); { const b = paola.brazos[1], m = b.mano; m.quaternion.setFromEuler(new THREE.Euler(0.12, 0, Math.PI - 0.3)); b.dedo.position.x = 0.046; b.dedo.scale.set(1, 1.05, 1); }   /* el índice, del lado del pulgar, e inclinado: en el medio del puño se leía como otra seña */   // (r1) el dedo derecho sobre los labios: shh
   } else {
     const u = cortU(t), vel = (cortU(t) - cortU(t - 0.07)) * 0.16; cortina.userData.poner(cl(u), -vel);
-    ESTQ.visible = parte2; CAJAG.userData.hueco = 0; MERC.visible = !parte2; BOXG.visible = t < T.q4; MESG.position.set(pa === "Q4" ? -0.18 : 0, 0, pa === "Q4" ? -0.14 : 0);
+    ESTQ.visible = parte2 && pa !== "Q3i"; CAJAG.userData.hueco = 0; MERC.visible = !parte2; BOXG.visible = t < T.q4; MESG.position.set(pa === "Q4" ? -0.9 : 0, 0, 0);
     const S = gente(t, pa);
     if (S.includes("g")) {
       const pr = poseGraciela(t, pa); graciela.raiz.visible = true;
@@ -66,7 +66,7 @@ function renderAt(tIn) {
       if (pa === "P1p") { LUNA.visible = false; ETQ.visible = hilos[0].visible = hilos[1].visible = false; }
     }
     if (S.includes("m")) { const pr = poseMica(t, pa); mica.raiz.visible = true; if (pr.lampara) lampDos(mica, pr, { prendida: false, etq: t < T.ab4 + PASA[0] ? 0.12 : pr.giro }); else if (pr.tiron !== undefined) { pr.toma = pr.tiron; pr.suelta = 0; manoTela(mica, pr, u, 0, 0.0); } else mica.poner(pr); }
-    if (S.includes("w")) { const pr = poseWalter(t, pa); walter.raiz.visible = true; walter.poner(pr); if (pr.tapa > 0.25) { pr.boca.ancho = 0.5; pr.manoD = L3([-0.27, 0.05, 0.16], aCuerpo(walter, walter.cabeza.localToWorld(V3(0.012, 0.165, 0.4))), pr.tapa); walter.poner(pr); } }
+    if (S.includes("w")) { const pr = poseWalter(t, pa); walter.raiz.visible = true; walter.poner(pr); if (pr.tapa > 0.25) { pr.boca.ancho = 0.5; pr.manoD = L3([-0.27, 0.05, 0.16], aCuerpo(walter, walter.cabeza.localToWorld(V3(0.0, 0.13, 0.4))), pr.tapa); walter.poner(pr); } }
     if (S.includes("f")) EXTRAS.forEach((e, i) => { e.raiz.visible = true; e.poner(poseFila(i, t, pa)); });
     if (S.includes("p")) {
       const pp = posePaola(t, pa); paola.raiz.visible = true;
@@ -75,7 +75,8 @@ function renderAt(tIn) {
       if (pp.toma !== undefined && !pp.etiq) manoTela(paola, pp, u); else paola.poner(pp);
       if (pp.vaso) { const m = manoW(paola, 0, [0, -0.06, 0.02]); VASO.visible = true; VASO.position.copy(m).add(V3(0, -0.045, 0.05)); }
       if (pp.cierre) lampUna(paola, pp, [0.47, 0.72, 0.26], { etq: 0.0 });
-      if (pp.etiq) { ponerLampMesa(t); const q = aCuerpo(paola, ETQ.localToWorld(V3(ETW * 0.42, -ETH * 0.62, 0.03))); pp.manoD = L3([-0.27, 0.0, 0.1], q, pp.etiq); pp.codoD = [-0.9, -0.5, 0]; paola.poner(pp); }
+      if (pp.etiq) { ponerLampMesa(t); const an = Math.min(1.0, Math.PI * eio(sg(t, T.gira - 0.02, T.gira + 0.32))), q = aCuerpo(paola, ETQ.localToWorld(V3(Math.cos(an) * ETW * 0.5 + 0.015, -ETH * 0.5, Math.sin(an) * ETW * 0.5 + 0.055)));   /* (r1) la mano en el borde derecho, por delante, acompaña el giro y suelta */
+        pp.manoD = L3([-0.27, 0.0, 0.14], q, pp.etiq); pp.codoD = [-0.4, -0.5, 0.6]; paola.poner(pp); }
     }
     if (pa === "Q2" || pa === "Q2b" || pa === "Q2i" || pa === "Q3" || pa === "Q3b" || pa === "Q4") ponerLampMesa(t);
     if (pa === "Q3i") { tabL.visible = true; tabL.position.set(0.3, 1.0, 2.6); tabL.rotation.set(0, 0, 0); }
@@ -84,7 +85,7 @@ function renderAt(tIn) {
   scene.updateMatrixWorld(true);
   // ---- cámara ----
   if (pl[2]) ponerCam(pl[2](k));
-  if (pa === "Q1i") inserto(celG, CEL_H, lerp(0.79, 0.74, eio(sg(t, T.pag, T.pag + 0.25))), 40, k, lerp(0, -0.05, eio(sg(t, T.pag, T.pag + 0.25))));
+  if (pa === "Q1i") inserto(celG, CEL_H, 0.7, 40, k, -0.055);
   if (pa === "Q2i") inserto(ETQ, ETH, 0.36, 36, k, 0.03, V3(0, -ETH / 2, 0));
   if (pa === "Q3i") inserto(tabL.userData.pantalla, TAB_H * 0.88, 0.67, 40, k, 0);
   if (window.__cam) ponerCam(window.__cam);
@@ -105,9 +106,9 @@ function tarjetas(t, pa) {
   if (pa === "S1") { dice("pa3", paola, T.pa3, 30, 200, T.g4 - 0.04); if (t >= T.g4 - 0.04) { if (t < T.g4 + CORTE.g4) dice("g4a", graciela, T.g4); else hablar(GL.g4, graciela, 1, 1, 0, 200); } }
   if (pa === "P2") { dice("w5", walter, T.w5, 0, 330, T.g6 - 0.12); dice("g6", graciela, T.g6, 0, 330, T.pa2b - 0.04); dice("pa2", paola, T.pa2b, 0, 330); }
   if (pa === "Sa") dice("s1", paola, T.pa3b, 30); if (pa === "Sb") dice("s2", paola, T.sb, 30); if (pa === "Sc") dice("s3", paola, T.sc, 30);
-  if (pa === "P3v" && t >= T.rotP) ponerGlobo(ROT.plata, 540, 1510, ent(T.rotP), null, 2);
+  if (pa === "P3v" && t >= T.rotP) ponerGlobo(ROT.plata, 540, 612, ent(T.rotP), null, 2);
   if (pa === "P4") dice("mi7", mica, T.mi7, 60, 330); if (pa === "P4c") dice("pa8", paola); if (pa === "P4b") dice("mi9", mica, T.mi9, 60, 330, T.mira);
-  if (pa === "Q1") dice("g1", graciela, T.g1b, 0, 330); if (pa === "Q1i") { if (t >= T.g10 - 0.04 && t < T.tocC - 0.1) ponerGlobo(GL.g10, 540, 150, ent(T.g10 - 0.04), null, 1); if (t >= T.rotQ) ponerGlobo(ROT.precio, 540, 1700, ent(T.rotQ), null, 2); }
+  if (pa === "Q1") dice("g1", graciela, T.g1b, 0, 330); if (pa === "Q1i") { if (t >= T.g10 - 0.04 && t < T.tocC - 0.1) ponerGlobo(GL.g10, 540, 262, ent(T.g10 - 0.04), null, 1); if (t >= T.rotQ && t < T.pag) ponerGlobo(ROT.precio, 540, 1680, ent(T.rotQ), null, 2); }
   if (pa === "Q2") dice("w5", walter, T.w5b, 0, 330); if (pa === "Q2i") ponerGlobo(GL.w11, 540, 1530, ent(T.w11 - 0.04), null, 1);
   if (pa === "Q2b") { dice("w12", walter, T.w12, 0, 200, T.pa13 - 0.04); dice("pa13", paola, T.pa13); }
   if (pa === "Q3") dice("mi14", mica, T.mi14, 60, 330); if (pa === "Q3b") dice("pa15", paola, T.pa15, -60);

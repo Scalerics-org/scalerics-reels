@@ -18,17 +18,17 @@ mica.cuerpo.children.forEach((o) => { if (o.isMesh && o.geometry && o.geometry.t
     if (o.geometry.type === "TorusGeometry" && Math.abs((o.geometry.parameters.radius ?? 0) - 0.075) < 1e-3) { o.visible = false; return; }   // (r3) sin las sisas: sus aros atravesaban la manga
     if (h === cr2 || h === cr2o) { o.material = o.material.clone(); o.material.polygonOffset = true; o.material.polygonOffsetFactor = 2; o.material.polygonOffsetUnits = 8; }   // el chaleco pierde contra la manga donde se cruzan
   }); }
-const graciela = crearPersonaje({ ...ELENCO.clienta, mejillasBajas: true, camisa: 0xb9cde0, cuello: MARCA.cr, pantalon: MARCA.navy3, zapatos: 0x6b3f2e, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
+const graciela = crearPersonaje({ ...ELENCO.clienta, sinPatillas: true, mejillasBajas: true, camisa: 0xb9cde0, cuello: MARCA.cr, pantalon: MARCA.navy3, zapatos: 0x6b3f2e, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
 const walter = crearPersonaje({ ...ELENCO.walter, corbata: null, dedos: true, parpadeoCada: 999, parpadeosExtra: [] });
-walter.campera.traverse((o) => { if (o.geometry && o.geometry.type === "TorusGeometry") o.visible = false; });
+walter.campera.traverse((o) => { if (o.geometry && (o.geometry.type === "TorusGeometry" || o.geometry.type === "CylinderGeometry")) o.visible = false; });   // (r1) ni el ruedo ni el cuello navy: se cruzaban con el buzo en puntas
 graciela.cabeza.children.filter((o) => o.isMesh && Math.abs(o.scale.y - 0.07) < 0.005 && Math.abs(o.scale.x - 0.011) < 0.002).forEach((o) => { o.visible = false; });   // el puente de los anteojos (se metía en el lente)
 // ---- LA FILA: ocho del elenco con ropa de la paleta (nadie de verde), las manos vacías ----
 const GRIS = 0x9aa3b0;
 const SIN = { franja: null, delantal: null, delantalBorde: null, chaleco: null, auriculares: null, boina: null, dedos: true, parpadeoCada: 999, parpadeosExtra: [] };
 const EXTRAS = [
-  ["oscar", { camisa: MARCA.cr2, cuello: MARCA.cr2, pantalon: MARCA.navy2 }], ["carolina", { camisa: GRIS, cuello: MARCA.cr }],
+  ["oscar", { camisa: MARCA.cr2, cuello: MARCA.cr2, pantalon: MARCA.navy2 }], ["carolina", { peinado: "coletaAlta", sinFlequillo: true, camisa: GRIS, cuello: MARCA.cr }],
   ["sergio", { camisa: MARCA.cr, campera: { color: 0x3f5f8f, cuello: MARCA.cr, cierre: MARCA.navy2, abierta: true } }], ["vero", { campera: { color: MARCA.navy3, cuello: MARCA.cr, cierre: MARCA.navy2, abierta: true } }],
-  ["joaco", { camisa: MARCA.cr2, cuello: MARCA.navy3 }], ["lorena", { camisa: MARCA.navy2, cuello: null, pantalon: MARCA.navy }],
+  ["joaco", { camisa: MARCA.cr2, cuello: MARCA.navy3 }], ["lorena", { camisa: MARCA.navy2, cuello: null, pantalon: MARCA.navy, peinado: "coletaAlta", sinFlequillo: true }],
   ["jimena", { camisa: 0xb9cde0, cuello: MARCA.cr, pantalon: 0x3a3f4a }], ["alicia", { camisa: GRIS, cuello: MARCA.navy2, aros: MARCA.cr }],
 ].map(([k, ropa]) => crearPersonaje({ ...ELENCO[k], ...SIN, ...ropa }));
 const TODOS = [paola, mica, graciela, walter, ...EXTRAS];

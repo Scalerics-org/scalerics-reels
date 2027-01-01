@@ -26,13 +26,13 @@ Tienda online (CLAUDE.md, "Lo que se vende"): ficha con precio, costo de envío 
 
 Son prueba de que se puede hacer. No se nombran ni se muestran.
 
-**No se promete:** que nadie más pregunte, más ventas, envío gratis, ni que la etiqueta de papel se cambie sola (la pone Paola; el código lleva a la ficha). No es agente de IA.
+**No se promete:** que nadie más pregunte, más ventas, envío gratis, ni que la etiqueta de papel se cambie sola (la pone Paola; el celular dibujado en la etiqueta indica que la lámpara está en la página; no es un código y no se escanea). No es agente de IA.
 **Sin cuotas:** busqué tres veces y no encontré una fuente uruguaya que confirme cuotas con tarjeta en una tienda online chica. Además, al mostrarlas hay que informar cantidad, monto y total financiado (Decreto 244/000, art. 4). El reel muestra precio, envío y stock.
 
 ## Las cuentas del caso (inventadas)
 - **Lámpara luna: $ 1.590**, siempre el mismo número, dicho y escrito. (En `tienda-paysandu`, otra compra, $ 1.490: los precios cambian.)
-- **9 × $ 1.590 = $ 14.310.** Son los que se fueron de la fila **sin saber el precio**. No se dice que iban a comprar: por eso "9 se fueron sin el precio" y no "perdiste".
-- En el general de las 11:30 se ven ocho y se van tres. Los nueve son los de toda la mañana, de 10:00 a 13:00.
+- **9 × $ 1.590 = $ 14.310.** Son los que se fueron de la fila **sin saber el precio**. No se dice que iban a comprar: por eso "9 en la mañana, sin el precio" y no "perdiste".
+- En el general de las 11:30 se ven ocho y se van cuatro. Los nueve son los de toda la mañana, de 10:00 a 13:00.
 - **Parte 2: 9 pedidos de anoche, pagados: 8 envíos + 1 retiro** (el de Graciela). Nueve cajas en el estante, contables. Es el resultado de este caso, no una promesa. No se muestra la plata: no todos compraron la lámpara.
 - **Envío a Montevideo $ 190**, el mismo de `tienda-tenes-stock` y `tienda-carrito`. Graciela elige retiro: paga $ 1.590.
 - **"Quedan 12"** es a las 21:40, antes de su compra. No se vuelve a mostrar.

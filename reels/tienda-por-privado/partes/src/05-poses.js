@@ -47,7 +47,7 @@ const tramo = (pts, u) => { const n = pts.length - 1, k = Math.min(n - 1, Math.f
 function poseHost(t, a, e = E_.amable) {
   const u = eio(sg(t, a, a + AB)), v = sg(t, a + SIGUE[0], a + SIGUE[1]), pr = BASE(lerp(HOST0.x, HOST1.x, u), HOST0.z, lerp(-0.3, -0.42, u), t, e);
   ver(pr, INV, 1, 1.42); pr.suelta = eio(sg(t, a + AB * 0.55, a + AB + 0.12)); pr.toma = 1;
-  if (v > 0) { const s = eio(v), [x, z] = tramo([[HOST1.x, HOST1.z], [0.42, 0.3], [0.26, -0.12], [D_IN.x, D_IN.z]], s); pr.x = x; pr.z = z; pr.giro = lerp(-0.42, -Math.PI * 0.9, eio(sg(v, 0, 0.45))); if (v > 0.9) pr.giro = -Math.PI * 0.9; pr.paso = 0.75 * Math.sin(Math.PI * cl(v)); pr.pasoVel = 13; pr.cabeza = { giro: 0, asiente: 0.03, ladea: 0 }; pr.ojos = { ...pr.ojos, x: 0, y: 0 }; pr.toma = 0; }
+  if (v > 0) { const s = eio(v), [x, z] = tramo([[HOST1.x, HOST1.z], [0.42, 0.3], [0.26, -0.12], [D_IN.x, D_IN.z]], s); pr.x = x; pr.z = z; pr.giro = lerp(-0.42, -Math.PI * 0.9, suave(sg(v, 0, 0.75))); if (v > 0.9) pr.giro = -Math.PI * 0.9; pr.paso = 0.75 * Math.sin(Math.PI * cl(v)); pr.pasoVel = 13; pr.cabeza = { giro: 0, asiente: 0.03, ladea: 0 }; pr.ojos = { ...pr.ojos, x: 0, y: 0 }; pr.toma = 0; }
   return pr;
 }
 function poseInvitado(t, a, e = E_.amable, P0 = INV, g0 = 0.34) {
@@ -68,7 +68,7 @@ function cortU(t) {
 function posePaola(t, pa) {
   if (pa === "P1") return SPK(Object.assign(poseHost(t, T.ab1), {}), ["pa2"]);
   if (pa === "P1p" || pa === "P4p") return adentro(D_IN, 1.15, t);
-  if (pa === "P2") { const pr = poseHost(Math.min(t, T.ab2 + SIGUE[0] - 0.01), T.ab2); pr.t = t; const u = 1 - eio(sg(t, T.p2 + 0.24, T.p2 + 0.62)); if (t < T.ab2) { pr.x = lerp(HOST0.x, HOST1.x, u); pr.suelta = 0; pr.giro = lerp(-0.2, -0.3, u); ver(pr, { x: -0.55, z: 0.8 }); } pr.lleva = 1; pr.s = 0.34; pr.x += 0.17 * (1 - eio(sg(t, T.ab2, T.ab2 + AB))) * (1 - u); return SPK(pr, ["pa2b", "pa2"]); }
+  if (pa === "P2") { const pr = poseHost(Math.min(t, T.ab2 + SIGUE[0] - 0.01), T.ab2); pr.t = t; const u = 1 - eio(sg(t, T.p2 + 0.24, T.p2 + 0.62)); if (t < T.ab2) { pr.x = lerp(HOST0.x, HOST1.x, u); pr.suelta = 0; pr.giro = lerp(-0.2, -0.3, u); ver(pr, { x: -0.55, z: 0.8 }); } pr.lleva = 1; pr.s = 0.52; if (t < T.ab2) pr.toma = eio(sg(t, T.ab2 - 0.34, T.ab2 - 0.02)) + (1 - sg(t, T.p2, T.p2 + 0.24)) * 1; pr.toma = cl(pr.toma); pr.x += 0.17 * (1 - eio(sg(t, T.ab2, T.ab2 + AB))) * (1 - u); return SPK(pr, ["pa2b", "pa2"]); }
   if (pa[0] === "S") { // al oído: la mano tapa el costado, media boca a la vista
     const pr = BASE(RX - 0.4, 0, 0.8, t, E_.neutra); pr.inclina = 0.1; pr.oido = 1; pr.cabeza = { giro: 0.02, asiente: 0.03, ladea: 0.03 }; pr.ojos.x = 0.3; pr.cejas = { alto: 0.45, ang: 0.3 }; pr.boca.ancho = 0.85; return SPK(pr, ["pa3", "pa3", 0.5], ["pa3b", "pa3", 0.5]);
   }
@@ -83,32 +83,32 @@ function posePaola(t, pa) {
   }
   // ---- parte 2 ----
   if (pa === "Q2" || pa === "Q2b") {
-    const w = { x: 0.44, z: 0.8 }, pr = BASE(-0.3, 0.42, 0.25, t, E_.amable); ver(pr, w, 1);
-    const g = eio(sg(t, T.gira - 0.28, T.gira)) * (1 - eio(sg(t, T.q2i + 0.1, T.q2i + 0.2))); if (pa === "Q2" && g > 0) { pr.etiq = g; pr.cabeza = { giro: lerp(pr.cabeza.giro, -0.75, g), asiente: lerp(pr.cabeza.asiente, 0.24, g), ladea: 0.03 }; pr.ojos.x = lerp(pr.ojos.x, -0.5, g); pr.ojos.y = -0.3 * g; }
-    if (pa === "Q2b") { pr.manoD = [-0.27, 0.05, 0.16]; if (t > T.pa13 - 0.1) { const u = eio(sg(t, T.pa13 - 0.1, T.pa13 + 0.2)); pr.manoI = L3(pr.manoI, [0.3, 0.3, 0.36], u); pr.codoI = CODO_I; pr.cabeza.ladea = 0.1 * u; pr.ojos.feliz = 0.45; } }
+    const w = { x: 0.44, z: 0.8 }, pr = BASE(pa === "Q2" ? -0.4 : -0.3, pa === "Q2" ? 0.5 : 0.42, 0.2, t, E_.amable); ver(pr, w, 1);
+    const g = eio(sg(t, T.gira - 0.28, T.gira)) * (1 - eio(sg(t, T.gira + 0.16, T.gira + 0.34))); if (pa === "Q2" && g > 0) { pr.etiq = g; pr.cabeza = { giro: lerp(pr.cabeza.giro, -0.75, g), asiente: lerp(pr.cabeza.asiente, 0.24, g), ladea: 0.03 }; pr.ojos.x = lerp(pr.ojos.x, -0.5, g); pr.ojos.y = -0.3 * g; }
+    if (pa === "Q2b") { pr.manoD = [-0.27, 0.05, 0.16]; if (t > T.pa13 - 0.1) { const u = eio(sg(t, T.pa13 - 0.1, T.pa13 + 0.2)); pr.cabeza.ladea = 0.1 * u; pr.ojos.feliz = 0.45; } }
     return SPK(pr, ["pa13"]);
   }
   if (pa === "Q3" || pa === "Q3b") { const pr = BASE(pa === "Q3b" ? 0.94 : 0.86, 0.62, -0.3, t, E_.amable); pr.boca.sonrisa = 0.7; ver(pr, { x: -0.3, z: 0.7 }, 0.8); return SPK(pr, ["pa15"]); }
   if (pa === "Q4") { // ahora es ella la invitada
-    const pr = poseInvitado(t, T.ab5, E_.amable, { x: -0.22, z: 0.92 }, 0.34); if (t < T.ab5 + PASA[0]) { ver(pr, HOST0, 1, 1.44); if (t > T.pa17 && t < T.g18) { pr.cejas = { alto: 0.75, ang: 0.3 }; pr.boca.sonrisa = 0.75; } if (t >= T.g18) pr.cejas = { alto: 0.9, ang: 0.35 }; const c = pulso(t, T.pa17, T.pa17 + 0.7, 0.2); pr.manoI = L3(pr.manoI, [0.2, 0.42, 0.34], c); pr.manoD = L3(pr.manoD, [-0.2, 0.42, 0.34], c); pr.codoI = CODO_I; pr.codoD = CODO_D; }
+    const pr = poseInvitado(t, T.ab5, E_.amable, { x: -0.2, z: 0.64 }, 0.34); if (t < T.ab5 + PASA[0]) { ver(pr, HOST0, 1, 1.44); if (t > T.pa17 && t < T.g18) { pr.cejas = { alto: 0.75, ang: 0.3 }; pr.boca.sonrisa = 0.75; } if (t >= T.g18) pr.cejas = { alto: 0.9, ang: 0.35 }; const c = pulso(t, T.pa17, T.pa17 + 0.7, 0.2); pr.manoI = L3(pr.manoI, [0.2, 0.42, 0.34], c); pr.manoD = L3(pr.manoD, [-0.2, 0.42, 0.34], c); pr.codoI = CODO_I; pr.codoD = CODO_D; }
     if (t > T.ab5 + PASA[1]) { pr.giro = -1.15; }
     return SPK(pr, ["pa17"]);
   }
   // el cierre: a cámara, la lámpara prendida en la mano
-  const pr = BASE(0.36, 0.95, -0.02, t, E_.amable); pr.cierre = 1; pr.ojos = { ...pr.ojos, x: 0.02, y: 0.08 }; pr.cabeza = { giro: -0.02, asiente: -0.02, ladea: 0.06 }; { const g = eio(sg(t, T.palabra + 0.5, T.palabra + 0.8)); pr.cejas = { alto: 0.35 + 0.2 * g, ang: 0.15, asim: 0.35 * g }; pr.cabeza.ladea = 0.06 + 0.06 * g; } return SPK(pr, ["pa20"]);
+  const pr = BASE(0.36, 0.95, -0.02, t, E_.amable); pr.cierre = 1; pr.ojos = { ...pr.ojos, x: 0.02, y: 0.08 }; pr.cabeza = { giro: -0.02, asiente: -0.02, ladea: 0.06 }; { const g = eio(sg(t, T.palabra + 0.5, T.palabra + 0.8)); pr.cejas = { alto: 0.42 + 0.12 * g, ang: 0.2, asim: 0 }; pr.ojos.feliz = 0.35; pr.cabeza.ladea = 0.04 + 0.03 * g; } SPK(pr, ["pa20"]); pr.boca.sonrisa = 0.7; pr.boca.ancho = 1.06; return pr;   // (r1) sonríe todo el cierre
 }
 // ---------- Graciela ----------
 function poseGraciela(t, pa) {
-  if (pa === "P1") { const pr = poseInvitado(t, T.ab1); pr.lampara = 1; return SPK(pr, ["g1"]); }
+  if (pa === "P1") { const pr = poseInvitado(t, T.ab1); pr.lampara = 1; if (t < T.ab1 + PASA[0]) pr.cabeza.giro = Math.min(pr.cabeza.giro, 0.28); return SPK(pr, ["g1"]); }
   if (pa === "P1p") return adentro(G_IN, -1.15, t);
   if (pa === "S1") { const pr = BASE(RX + 0.37, 0.02, -0.16, t, E_.seria); pr.lampara = 1; const a = pulso(t, fin_("pa3") + 0.02, fin_("pa3") + 0.2, 0.14); pr.cabeza = { giro: -0.1, asiente: 0.04 + 0.16 * a, ladea: 0.07 }; pr.ojos.x = lerp(-0.35, 0, sg(t, fin_("pa3"), T.g4)); pr.cejas = { alto: 0.55, ang: 0.35 }; if (t > T.g4 - 0.1) { pr.cabeza.giro = -0.32; pr.ojos.x = -0.5; } return SPK(pr, ["g4", "g4", 0.5]); }
   if (pa === "P2") { // sale; Walter le pregunta; abre la boca, la cierra, mira a Paola
-    const u = eo(sg(t, T.p2 - 0.1, T.p2 + 0.34)), pr = BASE(lerp(0.2, 0.03, u), lerp(-0.25, 0.56, u), -0.16, t, E_.seria); pr.paso = 0.6 * (1 - u); const W = { x: -0.58, z: 0.9 }; ver(pr, W, 1, 1.5);
+    const u = eo(sg(t, T.p2 - 0.1, T.p2 + 0.34)), pr = BASE(lerp(0.2, -0.02, u), lerp(-0.25, 0.56, u), -0.16, t, E_.seria); pr.paso = 0.6 * (1 - u); const W = { x: -0.58, z: 0.9 }; ver(pr, W, 1, 1.5);
     const ab = pulso(t, fin_("w5") + 0.08, fin_("w5") + 0.26, 0.1), mp = pulso(t, fin_("w5") + 0.3, T.g6 - 0.12, 0.14); pr.boca.abierta = 0.3 * ab; pr.boca.ancho = 0.88; ver(pr, { x: 0.6, z: 0.52 }, mp, 1.5); pr.cejas = { alto: 0.35 + 0.4 * Math.max(ab, mp), ang: 0.4 };
     pr.manoI = [0.07, 0.24, 0.3]; pr.manoD = [-0.07, 0.25, 0.3]; pr.codoI = CODO_I; pr.codoD = CODO_D; if (t > fin_("g6")) ver(pr, { x: 0.5, z: 0.52 }, eio(sg(t, fin_("g6"), fin_("g6") + 0.25)) * 0.6); return SPK(pr, ["g6"]); }
   if (pa === "Q1" || pa === "Q1v") { const pr = { ...BASE(GS.x, GS.z, 0.12, t, E_.amable), y: -0.08, sentado: 1, inclina: 0.06, ...BRAZOS.celular }; pr.celu = 1; pr.cabeza = { giro: 0.04, asiente: 0.24, ladea: 0.05 }; pr.ojos = { ...pr.ojos, y: -0.55 }; if (pa === "Q1v") { pr.cabeza = { giro: 0.06, asiente: 0.02, ladea: 0.1 }; cara(pr, E_.feliz); pr.ojos.y = 0; } return SPK(pr, ["g1b", "g1"]); }
-  if (pa === "Q4") { const pr = poseHost(t, T.ab5, E_.feliz); pr.caja = 1; if (t < T.ab5) { pr.toma = eio(sg(t, T.pau + 0.5, T.ab5 - 0.02)); ver(pr, { x: -0.24, z: 0.92 }, 1, 1.46);
-      const a = pulso(t, T.pau + 0.04, T.pau + 0.28, 0.13), b = pulso(t, T.pau + 0.34, T.pau + 0.56, 0.13); ver(pr, { x: -0.8, z: 0.5 }, a, 1.5, 1.1); if (b > 0) { pr.cabeza.giro = lerp(pr.cabeza.giro, 0.85, b); pr.ojos.x = lerp(pr.ojos.x, 0.5, b); } if (t > T.pau) { cara(pr, E_.seria); pr.cejas.alto = 0.5; pr.boca.sonrisa = 0.15; } }
+  if (pa === "Q4") { const pr = poseHost(t, T.ab5, E_.feliz); pr.caja = 1; pr.x -= 0.1 * (1 - eio(sg(t, T.ab5, T.ab5 + AB))); if (t < T.ab5) { pr.toma = eio(sg(t, T.pau + 0.5, T.ab5 - 0.02)); ver(pr, { x: -0.2, z: 0.64 }, 1, 1.46); pr.cabeza.giro = Math.max(pr.cabeza.giro, -0.26);
+      const a = pulso(t, T.pau + 0.04, T.pau + 0.28, 0.13), b = pulso(t, T.pau + 0.34, T.pau + 0.56, 0.13); for (const [q, g, o] of [[a, 0.75, 0.8], [b, -0.32, -1]]) if (q > 0) { pr.cabeza.giro = lerp(pr.cabeza.giro, g, q); pr.ojos.x = lerp(pr.ojos.x, o, q); pr.cabeza.asiente = lerp(pr.cabeza.asiente, q === b ? -0.16 : 0, q); pr.cabeza.ladea = lerp(pr.cabeza.ladea, q === b ? 0.2 : 0, q); }   /* (r1) primero a Mica, después a Walter por encima de Paola */ if (t > T.pau) { cara(pr, E_.seria); pr.cejas.alto = 0.5; pr.boca.sonrisa = 0.15; } }
     if (t > T.ab5 + SIGUE[1]) pr.giro = -Math.PI * 1.35; return SPK(pr, ["g16"], ["g18"]); }
   return null;
 }
@@ -121,25 +121,25 @@ function poseWalter(t, pa) {
     const pr = BASE(0.44, 0.84, -0.45, t, E_.amable), L = { x: MES.x, z: MES.z };
     if (pa === "Q2") { const s = eio(sg(t, T.w5b - 0.25, T.w5b + 0.08)); ver(pr, L, 1, 1.05); if (t > fin_("w5b", "w5") + 0.05) ver(pr, { x: -0.3, z: 0.42 }, eio(sg(t, fin_("w5b", "w5") + 0.05, fin_("w5b", "w5") + 0.25)) * 0.5); pr.manoD = L3(pr.manoD, [-0.24, 0.4, 0.27], s); pr.codoD = [-0.9, -0.8, -0.3]; pr.dedoD = s; return SPK(pr, ["w5b", "w5"]); }
     // se tapa la boca, mira a los costados, pregunta bajito
-    const tp = eo(sg(t, T.q2b - 0.16, T.q2b + 0.08)) * (1 - 0.75 * eio(sg(t, T.w12 - 0.16, T.w12 - 0.02))), a = pulso(t, T.q2b + 0.18, T.q2b + 0.34, 0.12), b = pulso(t, T.q2b + 0.42, T.q2b + 0.56, 0.12); cara(pr, E_.duda); pr.cejas = { alto: 0.85, ang: 0.6 }; pr.giro = -0.3; pr.cabeza = { giro: -0.55 * a + 0.6 * b, asiente: 0.04, ladea: 0.02 }; pr.ojos.x = -0.6 * a + 0.6 * b;
+    const tp = eo(sg(t, T.q2b - 0.16, T.q2b + 0.08)) * (1 - 0.75 * eio(sg(t, T.w12 - 0.16, T.w12 - 0.02))), a = pulso(t, T.q2b + 0.18, T.q2b + 0.34, 0.12), b = pulso(t, T.q2b + 0.42, T.q2b + 0.56, 0.12); cara(pr, E_.duda); pr.cejas = { alto: 0.85, ang: 0.6 }; pr.giro = -0.3; pr.cabeza = { giro: -0.32 * a + 0.34 * b, asiente: 0.04, ladea: 0.02 }; pr.ojos.x = -0.8 * a + 0.8 * b;
     pr.manoD = L3([-0.27, 0.05, 0.16], [-0.035, 0.655, 0.425], tp); pr.codoD = [-0.9, -0.6, 0.1]; pr.tapa = tp; const v = eio(sg(t, T.w12 - 0.2, T.w12)); ver(pr, { x: -0.3, z: 0.42 }, v, 1.46); pr.inclina = 0.02 + 0.06 * v; if (t > T.pa13 + 0.5) { cara(pr, E_.amable); ver(pr, { x: -0.3, z: 0.42 }, 1, 1.46); pr.manoD = L3([-0.09, 0.5, 0.36], [-0.27, 0.05, 0.16], eio(sg(t, T.pa13 + 0.5, T.pa13 + 0.8))); } return SPK(pr, ["w12", "w12", 0.55]);
   }
-  if (pa === "Q4") { const pr = BASE(-0.79, 0.8, 0.3, t, E_.amable); ver(pr, HOST0, 1, 1.46, 0.95); if (t > T.pau && t < T.ab5) cara(pr, E_.duda); oreja(pr, t, 1); return pr; }
+  if (pa === "Q4") { const pr = BASE(-0.78, 0.34, 0.3, t, E_.amable); ver(pr, HOST0, 1, 1.46, 0.95); if (t > T.pau + 0.36) { cara(pr, E_.duda); pr.cejas.alto = 1; } oreja(pr, t, 1); return pr; }
   return null;
 }
 // se inclinan hacia la tela, la oreja primero, sin tocarla (lado 1 = desde la izquierda)
-function oreja(pr, t, lado) { const u = eio(sg(t, T.oreja, T.oreja + 0.35)); if (u <= 0) return; pr.x = lerp(pr.x, lado > 0 ? -0.5 : 1.12, u); pr.z = lerp(pr.z, lado > 0 ? 0.6 : 0.56, u); pr.giro = lerp(pr.giro, lado > 0 ? 0.25 : -0.25, u); pr.ladea = -lado * 0.3 * u; pr.cabeza = { giro: lerp(pr.cabeza.giro, 0, u), asiente: 0.02, ladea: lerp(0.02, -lado * 0.22, u) }; pr.ojos = { ...pr.ojos, x: lerp(pr.ojos.x, lado * 0.55, u), y: 0 }; pr.cejas = { alto: 0.3 + 0.5 * u, ang: 0.3 }; pr.boca.sonrisa = 0.15; }
+function oreja(pr, t, lado) { const u = eio(sg(t, T.oreja, T.oreja + 0.35)); if (u <= 0) return; pr.x = lerp(pr.x, lado > 0 ? -0.5 : 1.0, u); pr.z = lerp(pr.z, lado > 0 ? 0.6 : 0.56, u); pr.giro = lerp(pr.giro, lado > 0 ? 0.25 : -0.25, u); pr.ladea = -lado * 0.3 * u; pr.cabeza = { giro: lerp(pr.cabeza.giro, 0, u), asiente: 0.02, ladea: lerp(0.02, -lado * 0.22, u) }; pr.ojos = { ...pr.ojos, x: lerp(pr.ojos.x, lado * 0.55, u), y: 0 }; pr.cejas = { alto: 0.3 + 0.5 * u, ang: 0.3 }; pr.boca.sonrisa = 0.15; }
 // ---------- Mica ----------
 function poseMica(t, pa) {
   if (pa === "P4" || pa === "P4b") { const a = T.ab4, P0 = { x: -0.45, z: 0.86 }; const u = eo(sg(t, T.p4 - 0.12, T.p4 + 0.36)), pr = poseInvitado(t, a, E_.neutra, P0, 0.34); if (u < 1) { pr.x = lerp(-1.25, P0.x, u); pr.giro = lerp(1.35, 0.34, eio(sg(t, T.p4 + 0.05, T.p4 + 0.36))); pr.paso = 0.7 * (1 - u); pr.pasoVel = 12; } if (t < a + PASA[0]) ver(pr, { x: 0.72, z: 0.46 }, 1, 1.44); pr.lampara = 1; if (t > T.mi9) pr.cejas = { alto: 0.55, ang: 0.3 }; return SPK(pr, ["mi7"], ["mi9"]); }
   if (pa === "P4p") return adentro(G_IN, -1.15, t);
-  if (pa === "Q3" || pa === "Q3b") { const u = eio(sg(t, T.q3 + 0.06, T.q3 + 0.34)), pr = BASE(-0.36, 0.5, 0.6, t, E_.neutra); pr.tiron = 1 - eio(sg(t, T.q3 + 0.2, T.q3 + 0.42)); pr.u = u; pr.cabeza = { giro: 0.35, asiente: 0.0, ladea: 0.02 }; pr.ojos.x = 0.4; const s = eio(sg(t, T.q3 + 0.3, T.q3 + 0.5)); if (s > 0) cara(pr, E_.sorpresa); pr.ojos.x = 0.4; if (t > T.mi14 - 0.1) pr.boca.abierta = 0; if (t > T.pa15 - 0.1) { ver(pr, { x: 0.98, z: 0.62 }, eio(sg(t, T.pa15 - 0.1, T.pa15 + 0.15))); pr.boca.sonrisa = 0.4; } return SPK(pr, ["mi14"]); }
-  if (pa === "Q4") { const pr = BASE(0.98, 0.3, -0.3, t, E_.amable); ver(pr, { x: 0.1, z: 0.9 }, 0.9); if (t > T.pau && t < T.ab5) cara(pr, E_.duda); oreja(pr, t, -1); return pr; }
+  if (pa === "Q3" || pa === "Q3b") { const u = eio(sg(t, T.q3 + 0.06, T.q3 + 0.34)), pr = BASE(-0.36, 0.5, 0.6, t, E_.neutra); pr.tiron = 1 - eio(sg(t, T.q3 + 0.15, T.q3 + 0.32)); pr.u = u; pr.cabeza = { giro: 0.35, asiente: 0.0, ladea: 0.02 }; pr.ojos.x = 0.4; const s = eio(sg(t, T.q3 + 0.3, T.q3 + 0.5)); if (s > 0) cara(pr, E_.sorpresa); pr.ojos.x = 0.4; if (t > T.mi14 - 0.1) pr.boca.abierta = 0; if (t > T.pa15 - 0.1) { ver(pr, { x: 0.98, z: 0.62 }, eio(sg(t, T.pa15 - 0.1, T.pa15 + 0.15))); pr.boca.sonrisa = 0.4; } return SPK(pr, ["mi14"]); }
+  if (pa === "Q4") { const pr = BASE(0.95, 0.34, -0.3, t, E_.amable); ver(pr, { x: 0.1, z: 0.9 }, 0.9); if (t > T.pau + 0.06) { cara(pr, E_.duda); pr.cejas.alto = 1; } oreja(pr, t, -1); pr.manoD = L3(pr.manoD, [-0.1, 0.26, 0.3], eio(sg(t, T.ab5, T.ab5 + 0.4))); pr.codoD = CODO_D; pr.manoI = L3(pr.manoI, [0.1, 0.24, 0.3], eio(sg(t, T.ab5, T.ab5 + 0.4))); pr.codoI = CODO_I; return pr; }
   return null;
 }
 // ---------- los que escuchan al oído (P3) y la fila ----------
 const oyente = (X, t, k) => { const pr = BASE(X + 0.37, 0.02, -0.14, t, E_.seria); pr.lampara = 1; pr.cabeza = { giro: -0.08, asiente: 0.05, ladea: 0.06 }; pr.ojos.x = -0.3; pr.cejas = { alto: [0.9, 0.35, 0.7][k % 3], ang: 0.35 }; return pr; };
-const VAN = { 3: 0.0, 5: 0.22, 7: 0.1 };
+const VAN = { 3: 0.0, 5: 0.22, 7: 0.1, 6: 0.74 };
 function poseFila(i, t, pa) {
   const [x, z] = FILA[i], ad = i > 2, pr = BASE(x, z, (ad ? -0.75 : 0.75) + 0.12 * Math.sin(i * 2.3), t, E_.neutra); pr.respira = 1; pr.ladea = 0.012 * Math.sin(t * 0.9 + i * 1.7);
   pr.cabeza = { giro: [0.0, -0.35, 0.05, 0.3, 0.1, 0.35, 0.0, 0.3][i], asiente: 0.0, ladea: 0.05 * Math.sin(i * 3.1) }; pr.ojos.x = ad ? -0.1 : 0.15; pr.cejas = { alto: 0.15 + 0.25 * ((i * 7) % 3) / 2, ang: 0.4 }; pr.boca.sonrisa = [-0.15, 0.0, -0.25, -0.1][i % 4];

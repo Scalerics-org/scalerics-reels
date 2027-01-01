@@ -30,13 +30,15 @@ v 10-graciela-c  g10 1.15                       # "¡Ah, lo dice!"
 v 11-walter-a    w11 1.08                       # "Mil quinientos noventa."
 v 12-walter-b    w12 1.0                        # "¿Se puede decir?"
 v 13-paola-a     pa13 1.18                       # "Está en la página, Walter."
-v 14-mica-a      mi14 1.05                      # "Pao, ¿y estos nueve?"
+v 14-mica-m      mi14 1.13 0.483:0.752:0.09                      # "Pao, ¿y estos nueve?"
 v 15-paola-a     pa15 1.0                       # "Vieron el precio."
 v 16-graciela-a  g16 1.14 1.10:1.33:0.14         # "Me la regalo yo. Hoy cumplo años."
 v 17-paola-b     pa17 1.1                      # "¡Felicidades! ¿Cuántos?"
 v 18-graciela-a  g18 0.9                        # "Te lo digo por privado." (remate)
 v 19-paola-b     pa19 1.0                       # "¡No te creo!" (detrás de la cortina)
-v 20-paola-a     pa20 1.07 1.26:1.46:0.1        # "Comentá PRIVADO, y eso sí te lo mando por privado."
+v 20-paola-a     pa20 1.07 0.47:0.71:0.12 1.26:1.46:0.1        # "Comentá PRIVADO, y eso sí te lo mando por privado."
+# (r1) el "Mil" del susurro, 5 dB arriba: el STT no lo oía en la toma
+ffmpeg -loglevel error -y -i assets/voice/pa3.wav -af "volume='1+0.78*(1-clip((t-0.33)/0.05,0,1))':eval=frame,alimiter=limit=0.89:level=false" -ar 48000 -ac 1 partes/tmp/mil.wav && cp partes/tmp/mil.wav assets/voice/pa3.wav
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16)
 for f in assets/voice/*.wav; do case $f in *narrador*) continue;; esac
   python3 partes/cola.py $f partes/tmp/n.wav   # (r1) recorta la cola muda sin silenceremove (dejaba una muestra en cero 45 ms antes del final)
@@ -47,6 +49,6 @@ python3 partes/clics.py arregla
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/tmp/pal-20-paola-a.json","assets/voice/palabras-pa20.json",1.07,[[1.26,1.46,0.1]]);
+esc("partes/tmp/pal-20-paola-a.json","assets/voice/palabras-pa20.json",1.07,[[0.47,0.71,0.12],[1.26,1.46,0.1]]);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

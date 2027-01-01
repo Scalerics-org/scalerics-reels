@@ -66,3 +66,19 @@ Voz-resto mínimo 12,5 LU (mediana 21,7); sin voz, máximo -31,2 LUFS. Líneas e
 - Q3 (37,5-37,7): la mano de Mica acompaña la tela de lejos, no la agarra hasta el final.
 - P3: el rótulo tapa de la cintura para abajo a los que se van; los tres se ven cruzar por delante.
 - 46,0-46,6: Graciela queda casi de perfil al mirar a Mica.
+
+# Corrección r1 (arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba
+**53,0 s** · parte 1 0-23,07 · cartel 23,07-25,38 · parte 2 25,38-50,19 · cierre 2,81 · parte 2 + cierre 27,6 s = 52 %. Beats en `T` (assets/tiempos3d.js) y en guion.txt.
+- **Voz:** mi14 = 14-m, toma nueva (el STT oyó "pao y estos 9", las cuatro palabras). Susurro: sigue la 03-d con el "Mil" 5 dB arriba (`procesar.sh`). Se pidieron 7 tomas más (l a r): ninguna salió susurrada (74-84 % con voz). Los n-r no se midieron con STT. STT: ~119 s de 300. pa20 con la pausa de "Comentá" recortada; colas de g1 y g6 más largas.
+- **Aires:** 0,40 s entre "¡No te creo!" y el cierre · +0,14 antes de "Te lo digo" (P2) · +0,10 antes de "Y nunca". Se pagó con el general de la fila (0,56 s) y el "Pagado" (1,0 s).
+- **Graciela** sin patillas. En el sillón, plano de la cintura para arriba. En P1 la cabeza gira menos: se ven los dos lentes en el cuadro 0.
+- **Walter:** sin la banda navy del cuello; se tapa la boca (la mano va a un punto de la cabeza y la sigue). Ya no está en los oídos de P3 (a las 11:30 ya lo habían atendido): ahora un cliente, otro cliente y una clienta (`EXTRAS` 4, 2 y 6).
+- **P2:** Paola deja el brazo abajo y agarra la tela recién con "Te lo digo por privado." · **Oídos:** más cerca, burbujas más grandes, la etiqueta también adentro.
+- **P3:** el rótulo arriba, sobre la pared; se van cuatro, de cuerpo entero; las de coleta larga, con rodete y sin flequillo.
+- **Q1:** "Precio, envío y stock / sin preguntar" desde 27,26 (con la ficha) hasta "Pagado" (29,41).
+- **Q2:** la etiqueta muestra "Precio por privado" y al girarla aparece "$ 1.590". La mano, en el borde y por delante. **Sin QR:** un celular dibujado.
+- **Q4:** los cuatro en abanico, Walter y Mica atrás con la cara a la vista, la mesita fuera de cuadro; en la pausa Graciela mira primero a Mica y después hacia Walter. Mica junta las manos. Tablet sin cajas atrás; Q3b sin el letrero.
+- **Cierre:** Paola sonríe desde el corte; scalerics.com a 74 px. **Portada:** Paola adelante de la cortina, el índice sobre los labios; la fecha no pisa la etiqueta. El dedo va corrido del centro del puño e inclinado: derecho y al medio se leía como otra seña.
+- **Sonido:** pasos y aros con pasabajos, menos pico y cadencia irregular; `calle` con pasaaltos de 60 Hz; stinger más alto.
+- **Medidas:** voz-resto mínimo 11,2 LU (mediana 21,6); sin voz, máximo -31,2. Mp4 de revisión: 15 fps, 53,0 s, -13,9 LUFS, pico -3,1. `check` 0 errores.
+- **Queda / dudoso:** nadie escuchó las voces (primero el "Mil") · Q4: en 2,2 m de ancho las cabezas todavía se rozan y la mirada a Walter pasa por Paola, que está en el medio; no se agregó el plano medio de Graciela para no cortar el encuadre madre · el giro de Paola al entrar dura ~0,3 s: mirarlo a 30 · los tres que se quedan en P3 tapan un poco la cara de la rubia de atrás.

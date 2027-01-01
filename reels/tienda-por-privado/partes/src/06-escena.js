@@ -1,27 +1,27 @@
 // ================= GLOBOS Y RÓTULOS =================
 const LILA = "#ef9a8f";
 const GL = {
-  g1: crearGlobo(["¿Cuánto [sale?]"], 88), pa2: crearGlobo(["Te lo digo", "[por privado.]"], 88), pa3: crearGlobo(["Mil quinientos", "noventa."], 62, { susurro: true }), g4a: crearGlobo(["Gracias."], 80), g4: crearGlobo(["Lo pienso."], 80),
+  g1: crearGlobo(["¿Cuánto [sale?]"], 88), pa2: crearGlobo(["Te lo digo", "[por privado.]"], 88), pa3: crearGlobo(["Mil quinientos", "noventa."], 74, { susurro: true }), g4a: crearGlobo(["Gracias."], 80), g4: crearGlobo(["Lo pienso."], 80),
   w5: crearGlobo(["¿Cuánto [sale?]"], 88), g6: crearGlobo(["No te", "[puedo decir.]"], 88),
-  s1: crearGlobo(["Mil…"], 72, { susurro: true }), s2: crearGlobo(["quinientos…"], 72, { susurro: true }), s3: crearGlobo(["noventa."], 72, { susurro: true }),
+  s1: crearGlobo(["Mil…"], 88, { susurro: true }), s2: crearGlobo(["quinientos…"], 88, { susurro: true }), s3: crearGlobo(["noventa."], 88, { susurro: true }),
   mi7: crearGlobo(["Pao, ¿cuánto", "[sale?]"], 84), pa8: crearGlobo(["Trabajás [acá,]", "Mica."], 88), mi9: crearGlobo(["Y nunca", "[me lo dijiste.]"], 84),
   g10: crearGlobo(["¡Ah, [lo dice!]"], 88), w11: crearGlobo(["Mil quinientos", "noventa."], 84), w12: crearGlobo(["¿Se puede [decir?]"], 84), pa13: crearGlobo(["Está [en la página,]", "Walter."], 82),
   mi14: crearGlobo(["Pao, ¿y estos", "[nueve?]"], 86), pa15: crearGlobo(["Vieron", "[el precio.]"], 88), g16a: crearGlobo(["Me la regalo yo."], 80), g16: crearGlobo(["Hoy [cumplo años.]"], 80),
   pa17a: crearGlobo(["¡Felicidades!"], 88), pa17: crearGlobo(["¿Cuántos?"], 96), g18: crearGlobo(["Te lo digo", "[por privado.]"], 88), pa19: crearGlobo(["¡No te creo!"], 88),
 };
 const ROT = {
-  plata: crearRotulo([["9 se fueron sin el precio", null, 58], ["$ 14.310", LILA, 150], ["9 lámparas × $ 1.590", null, 54]], 60),
+  plata: crearRotulo([["9 en la mañana, sin el precio", null, 56], ["$ 14.310", LILA, 150], ["9 lámparas × $ 1.590", null, 54]], 60),
   precio: crearRotulo([["Precio, envío y stock", null, 66], ["sin preguntar", "#5ce611", 84]], 66),
 };
 // ================= CÁMARA =================
 const CAM_C0 = () => [CAMP.x, 1.58, CAMP.z, CAMP.x, 1.58, 0, 46];     // EL ENCUADRE MADRE (P1, P2, P4, Q2, Q3 y Q4): fijo, el mismo al píxel
 const CAM_PIES = () => [0.42, 0.5, 2.3, 0.42, 0.47, 0, 46];           // los zapatos abajo de la tela: siempre el mismo
-const CAM_OIDO = (k) => [RX - 0.01, 1.46, lerp(3.62, 3.5, k), RX - 0.01, 1.47, 0, 40];
+const CAM_OIDO = (k) => [RX - 0.01, 1.42, lerp(3.5, 3.38, k), RX - 0.01, 1.41, 0, 40];
 const CAM_FILA = (k) => [-0.2, 3.5, lerp(6.45, 6.4, k), -0.2, 1.42, 1.1, 52];
 const CAM_P4C = (k) => [0.3, 1.5, lerp(2.95, 2.8, k), 0.58, 1.5, 0.46, 40];
-const CAM_LIV = (k) => [LX + lerp(0.4, 0.34, k), 1.34, lerp(2.25, 2.1, k), GS.x + 0.12, 1.12, GS.z, 46];
+const CAM_LIV = (k) => [LX + lerp(-0.1, -0.13, k), 1.42, lerp(1.72, 1.6, k), GS.x + 0.06, 1.42, GS.z, 46];   // (r1) de la cintura para arriba
 const CAM_Q2B = (k) => [0.3, 1.52, lerp(3.85, 3.7, k), 0.13, 1.42, 0.5, 42];
-const CAM_Q3B = (k) => [0.22, 1.5, lerp(3.75, 3.6, k), 0.6, 1.44, 0, 46];
+const CAM_Q3B = (k) => [0.22, 1.5, lerp(3.75, 3.6, k), 0.6, 1.3, 0, 46];
 const CAM_C = (k) => [0.54, 1.4, lerp(3.75, 3.62, k), 0.54, 0.9, 0.9, 46];
 const PLANOS = [];
 const P = (n, a, cam) => PLANOS.push([n, a, cam]);
