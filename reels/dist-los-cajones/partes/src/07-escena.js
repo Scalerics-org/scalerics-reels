@@ -33,9 +33,9 @@ const ROT_ = { plata: crearRotulo([["120 cajones usados", null, 62], ["$ 48.000"
 const CAM_S = [SX, VER + 1.95, Z_S + 3.98, SX, VER + 1.24, Z_S, 46];                      // EL ENCUADRE MADRE: la vereda (P1, P1s, Q1)
 const CAM_DS = [0, 1.95, -0.6 + 3.98, 0, 1.24, -0.6, 46];                              // el mismo, en el depósito (Q5s)
 const CAM_W = [SX - 1.27, VER + 2.25, 4.25, SX - 1.27, VER + 1.2, -1.6, 46];                // se abre para contar los once (Q1)
-const CAM_G = [GX, 1.66, 4.75, GX, 1.68, 1.0, 46], CAM_GB = [GX - 0.22, 0.85, 5.6, GX - 0.22, 0.95, 1.5, 46];   // la rotisería: medio, y abajo
+const CAM_G = [GX, 1.66, 4.75, GX, 1.68, 1.0, 46], CAM_GB = [GX - 0.13, 0.88, 6.1, GX - 0.13, 0.95, 1.5, 46];   // la rotisería: medio, y abajo
 const CAM_P3 = [BX - 0.48, 1.68, 2.9, BX - 0.48, 1.76, 1.0, 46];                         // Walter de pecho: la barra no asoma
-const CAM_B = [BX + 0.06, 1.55, 7.9, BX + 0.06, 1.42, 1.6, 46];                          // LA BARRA (P3 y Q3)
+const CAM_B = [BX + 0.01, 1.55, 8.35, BX + 0.01, 1.42, 1.6, 46];                          // LA BARRA (P3 y Q3)
 const CAM_BQ = [BX + 0.16, 1.6, 8.9, BX + 0.16, 1.5, 1.6, 46];                           // Q3: la barra que se va, con el Ruso entero
 const CAM_BC = [BX - 0.02, 1.5, 5.5, BX - 0.02, 1.2, 1.4, 46];                          // la última columna
 const CAM_BC0 = [BX, 1.55, 6.4, BX, 1.3, 1.4, 46];

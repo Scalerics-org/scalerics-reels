@@ -133,7 +133,7 @@ function crearLocal({ pared, zocalo, letrero, sub, letFondo, letTinta, dentro, W
   for (const s of [-1, 1]) g.add(cajaS(0.06, ALTO_P, 1.5, mat(0xe9d3ae, 0.9, { emissive: 0xe9d3ae, emissiveIntensity: 0.25 }), s * (a + 0.02), ALTO_P / 2, -1.0)); g.add(cajaS(ANCHO_P, 0.05, 1.5, new THREE.MeshBasicMaterial({ color: 0xe3cfab }), 0, ALTO_P + 0.02, -1.0));
   padre.add(g); return g;
 }
-const L_GRA = crearLocal({ pared: 0xf1e3c4, zocalo: C.navy3, letrero: "GRACIELA", sub: "ROTISERÍA", letFondo: "#16243d", letTinta: "#efeee5", dentro: [5, ["#f3dcae", "#e2b877"]] });
+const L_GRA = crearLocal({ pared: 0xf1e3c4, zocalo: C.navy3, letrero: "GRACIELA", sub: "ROTISERÍA", letFondo: "#16243d", letTinta: "#efeee5", dentro: [5, ["#f3dcae", "#e2b877"]], letY: 1.12 });
 {
   const ve = mesh(new THREE.BoxGeometry(30, 0.14, 8), mat(0xcfccc0, 0.9), 0, -0.07, 3.9); GRAL.add(ve); for (let x = -8; x < 8; x += 0.7) GRAL.add(cajaS(0.02, 0.006, 7.9, mat(0xb3b0a4, 0.9), x, 0.001, 3.9));
   for (const s of [-1, 1]) { GRAL.add(cajaS(6, 4.2, 0.3, mat(s < 0 ? 0xb9cde0 : 0xd8c9a8, 0.9), s * 6.4, 2.1, -0.2)); GRAL.add(cajaS(1.2, 1.3, 0.06, mat(0x2c4268, 0.4), s * 4.8, 1.8, -0.03)); }
@@ -145,7 +145,7 @@ const L_GRA = crearLocal({ pared: 0xf1e3c4, zocalo: C.navy3, letrero: "GRACIELA"
 const BX = 180, BARL = new THREE.Group(); BARL.position.x = BX; scene.add(BARL);
 const UMB = 0.18;                                      // el alto del umbral
 {
-  crearLocal({ pared: 0xcfdcc4, zocalo: 0x6f8a66, letrero: "WALTER", sub: "BAR", letFondo: "#efeee5", letTinta: "#24472a", dentro: [11, ["#e6edd6", "#c2d1ae"]], padre: BARL, letX: 0.86, letS: 0.5, letY: 0.62 });
+  crearLocal({ pared: 0xcfdcc4, zocalo: 0x6f8a66, letrero: "WALTER", sub: "BAR", letFondo: "#efeee5", letTinta: "#24472a", dentro: [11, ["#e6edd6", "#c2d1ae"]], padre: BARL, letX: 1.0, letS: 0.44, letY: 0.62 });
   const ve = mesh(new THREE.BoxGeometry(30, 0.14, 10), mat(0xd3d1c5, 0.9), 0, -0.07, 4.9); BARL.add(ve); for (let x = -8; x < 8; x += 0.7) BARL.add(cajaS(0.02, 0.006, 9.9, mat(0xb9b6aa, 0.9), x, 0.001, 4.9));
   BARL.add(caja(3.5, UMB, 1.15, mat(0xb9b6aa, 0.85), 0, UMB / 2, 0.5, 0.015));
   for (const s of [-1, 1]) { BARL.add(cajaS(6, 4.2, 0.3, mat(s < 0 ? 0xd8c9a8 : 0xe6e3d4, 0.9), s * 6.4, 2.1, -0.2)); }

@@ -47,8 +47,8 @@ function enRotis(t, pa) {
 }
 // ---- el bar ----
 function acodar(per, pr) {   // los antebrazos sobre la barra; 1 = solo el izquierdo de la pantalla (D) sobre la última columna; 3 = con el celular
-  const top = pr.acoda === 1 ? BAR.top : BAR.top + 0.045, y = top + 0.062, z = BAR.z - 0.05; per.poner({ ...pr });
-  const I = aCuerpo(per, V3(WAL.x + 0.1, y + 0.01, z + 0.05)), D = aCuerpo(per, V3(WAL.x - 0.1, y + (pr.acoda === 1 ? 0 : 0.05), z + 0.02)); pr.codoI = [0.9, -0.25, 0.25]; pr.codoD = [-0.9, -0.25, 0.25];
+  pr.alza ??= 0; const top = pr.acoda === 1 ? BAR.top : BAR.top + 0.045, y = top + 0.062, z = BAR.z - 0.05; per.poner({ ...pr });
+  const I = aCuerpo(per, V3(WAL.x + 0.1, y + 0.01, z + 0.05)), D = aCuerpo(per, V3(WAL.x - 0.1, y + (pr.acoda === 1 ? pr.alza : 0.05), z + 0.02)); pr.codoI = [0.9, -0.25, 0.25]; pr.codoD = [-0.9, -0.25, 0.25];
   if (pr.acoda === 1) { pr.manoD = D; pr.manoI = [0.29, 0.02, 0.1]; pr.codoI = null; } else { pr.manoI = I; pr.manoD = D; } if (pr.acoda === 3) { pr.manoI = [0.13, 0.34, 0.36]; pr.codoI = [0.8, -0.8, 0.3]; } per.poner(pr); return pr;
 }
 function enBar(t, pa) {
@@ -56,7 +56,7 @@ function enBar(t, pa) {
   TABLA.visible = true; if (!q3) { TABLA.position.set(BX, BAR.top + 0.0225, BAR.z); TABLA.rotation.set(0, 0, 0); } else { TABLA.position.set(BX + 1.98, TABLA.userData.L / 2 + 0.02, 0.36); TABLA.rotation.set(Math.PI / 2 - 0.1, 0, Math.PI / 2, "ZYX"); TABLA.visible = false; }
   BANQ.forEach((b, i) => (b.visible = !q3 || (est === 1 && i === 0))); MACETA.visible = !q3; MACETA.position.set(BX + BAR.x[0] - 0.02, BAR.top + 0.045, BAR.z); MACETA.scale.setScalar(1);
   if (pa === "P3r") { ponerP(ruben, poseRuben(t, pa)); const w = ponerP(walter, poseWalter(t, "P3")); if (w) acodar(walter, w); return; }
-  const pw = poseWalter(t, pa); ponerP(walter, pw); acodar(walter, pw); if (pa === "Q2w") ponerCel(walter, 0, CEL_W, SOS_W, cabW(walter).lerp(camera.position, 0.2), 1.45);
+  const pw = poseWalter(t, pa); if (q3) pw.alza = 0.13 * suave(sg(t, T.saca - 0.06, T.saca + 0.1)); ponerP(walter, pw); acodar(walter, pw); if (pa === "Q2w") ponerCel(walter, 0, CEL_W, SOS_W, cabW(walter).lerp(camera.position, 0.2), 1.45);
   if (pa === "P3" && t > T.retro - 0.05) ponerP(ruben, poseRuben(t, pa));
   if (q3) { const z = zorraEn(t), pu = ponerP(ruso, poseRuso(t, pa)); ZORRA.visible = true; PILA_Z.visible = !!z.carga; ZORRA.position.set(z.x, 0, BAR.z); ZORRA.rotation.set(0, 0, -0.16 * (est < 3 ? 1 : suave(sg(t, T.saca + 0.02, T.saca + 0.2)))); ZORRA.updateMatrixWorld(true); const h = (s) => ZORRA.localToWorld(V3(0.13, 1.1, s * 0.17)); pu.manoI = aCuerpo(ruso, h(1)); pu.manoD = aCuerpo(ruso, h(-1)); ruso.poner(pu); }
 }
@@ -115,7 +115,7 @@ function globos(t, pa) {
   if (pa === "P4") { habla("n7", nico, T.n7, { dual: true, hasta: T.r8 - 0.04 }); habla("r8", ruben, T.r8, { hasta: T.n9 - 0.04 }); habla("n9", nico, T.n9, { hasta: T.filas + 0.12 }); rot("plata", T.plata, 400); }
   if (pa === "Q1") { habla("u11", ruso, T.u11, { hasta: T.cuenta - 0.24 }); habla("h12", hector, T.h12, { hasta: T.vuelve + 0.1 }); habla("u13", ruso, T.u13, { hasta: T.doce + 0.3 }); }
   if (pa === "Q2w") habla("w14", walter, T.w14, { dual: true });
-  if (pa === "Q3") { habla("w15", walter, T.w15, { hasta: T.u16 - 0.04 }); habla("u16", ruso, T.u16); }
+  if (pa === "Q3") { habla("w15", walter, T.w15, { hasta: T.u16 - 0.04 }); habla("u16", ruso, T.u16, { hasta: T.u16 + LEN.u16 + 0.16 }); }
   if (pa === "Q5") { habla("h17", hector, T.h17, { hasta: T.r18 - 0.04 }); habla("r18", ruben, T.r18, { dx: 60, hasta: T.baja5 + 0.1 }); habla("r19", ruben, T.r19, { dx: 70 }); }
 }
 window.__tresRender = renderAt;
