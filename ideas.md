@@ -374,6 +374,8 @@
 
 ## En curso
 <!-- corrida-activa: 2027-01-01T03:13 -->
+- 01-01 · `dist-los-cajones` · Distribuidoras · Sistema a medida de envases retornables (cuántos cajones tiene cada cliente, qué se llevó y qué devolvió en cada entrega) · Línea "ANTES QUE TODO", completo con Rubén: "¿Y mis cajones?" / "¿Qué cajones?", y el cliente está sentado en uno · Comentá CAJONES
+- 01-01 · `parrilla-diez-minutos` · Restaurantes y parrillas · Lista de espera a medida (el que llega se anota con un código, ve cuántas mesas tiene adelante y le avisa el celular cuando está la suya) · Línea "ANTES QUE TODO", completo con Raúl y Fabián: "¿Cuánto falta?" / "Diez minutos." · Comentá ESPERA
 
 
 
