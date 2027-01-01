@@ -376,6 +376,8 @@
 
 ## En curso
 <!-- corrida-activa: 2027-01-01T06:17 -->
+- 01-01 · `tienda-por-privado` · Importadoras y tiendas online · Tienda online con el precio a la vista · completo: en el local de Paola, "¿Cuánto sale?" / "Te lo digo por privado." y se lo lleva a un costado a decírselo en secreto
+- 01-01 · `taller-mi-cunado` · Talleres mecánicos · Diagnóstico a medida con foto y prueba, separado de lo que pidió el cliente · completo con Óscar, Maxi y Walter: "Mi cuñado dice que es la batería."
 
 
 
