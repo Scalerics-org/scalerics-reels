@@ -1,0 +1,54 @@
+[guion del guionista, 01-01 · segundos ESTIMADOS · sin narrador Orus, salvo la toma del cartel (Rasalgethi, reusada): el chiste va en las burbujas y en una cortina, el "por privado" llevado al local; la solución va en la interfaz recreada (la ficha del producto en el celular, la tablet de pedidos) y en la etiqueta con el precio · ~50,1 s · parte 1 0-20,8 · cartel 20,8-23,1 · parte 2 23,1-47,0 · cierre 47,0-50,1 · parte 2 + cierre 27,0 s = 54 %]
+[parte 1 · el problema · el local de "Casa Pao · Importados"]
+[0-3,6 · P1 · cuadro 0: "TIENDAS ONLINE" gigante arriba (hasta 1,4 s) y después el chip "Martes, 10:00." · Graciela, con una lámpara luna prendida en las manos; de la lámpara cuelga una etiqueta grande: "Precio por privado" · a la derecha, una cortina navy del techo casi al piso; Paola al lado, con la mano ya en la tela · Graciela ya está hablando]
+GRACIELA: ¿Cuánto sale?
+[Paola, natural, como quien dice "pasá"]
+PAOLA: Te lo digo por privado.
+[corre la cortina y la hace pasar · la cortina se cierra · 0,5 s: abajo se ven los zapatos de las dos]
+[3,6-6,3 · P1c · adentro, en penumbra; la lámpara luna es la única luz · Paola, la mano al costado de la boca, al oído de Graciela]
+PAOLA (susurro): Mil quinientos noventa.
+[Graciela asiente, muy seria]
+GRACIELA: Gracias. Lo pienso.
+[6,3-10,7 · P2 · el MISMO encuadre de P1 · se abre la cortina; afuera espera Walter y señala la lámpara]
+WALTER: ¿Cuánto sale?
+[Graciela abre la boca · la cierra · mira a Paola · pausa de 0,5 s]
+GRACIELA: No te puedo decir.
+[el MISMO audio, el mismo gesto]
+PAOLA: Te lo digo por privado.
+[10,7-15,5 · P3 · chip "11:30." · general: ocho personas en fila delante de la cortina (1,0 s) · adentro, tres cortes, tres oídos, una sola frase repartida: Walter / un cliente / una clienta]
+PAOLA (susurro): Mil… / quinientos… / noventa.
+[otra vez el general: la fila se desarma, tres se van por la puerta · rótulo rojo apagado (≥ 1,9 s): "9 se fueron sin el precio" / "$ 14.310" / "9 lámparas × $ 1.590"]
+[15,5-20,8 · P4 · remate · chip "13:00." · el local vacío; Paola despeinada, apoyada en el marco de la cortina, con un vaso de agua · Mica entra con la lámpara]
+MICA: Pao, ¿cuánto sale?
+[Paola, casi sin voz]
+PAOLA: Trabajás acá, Mica.
+MICA: Y nunca me lo dijiste.
+[la música se corta · pausa de 0,7 s · Paola mira a la izquierda, mira a la derecha: no hay nadie · abre la cortina sin decir nada · entran · se cierra: abajo, los dos pares de zapatos · 0,6 s quieto · stinger]
+NARRADOR: Una tienda online más tarde.
+[cartel · 20,8-23,1 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una tienda online" / "más tarde…" (nunca "Scalerics") · toma reusada de reels/tienda-reyes/assets/voice/narrador.wav]
+[parte 2 · la solución]
+[23,1-29,1 · Q1 · chip "Otro martes, 21:40." · el living de Graciela, en el sillón; le habla al celular por costumbre · el MISMO audio de P1]
+GRACIELA: ¿Cuánto sale?
+[el celular a pantalla llena (4,2 s): "Casa Pao" · foto de la lámpara luna · "Lámpara luna" · enorme: "$ 1.590" · "Envío a Montevideo: $ 190" · "Quedan 12"]
+GRACIELA: ¡Ah, lo dice!
+[toca "Retiro en el local · sin costo" → "Comprar" → "Pagado ✓" · rótulo verde: "Precio, envío y stock" / "sin preguntar"]
+[29,1-35,6 · Q2 · chip "Miércoles, 10:00." · el MISMO encuadre de P1, la cortina cerrada; en la mesa, la lámpara con la etiqueta todavía girada · Walter la señala · el MISMO audio de P2]
+WALTER: ¿Cuánto sale?
+[Paola, tranquila, le gira la etiqueta · inserto: "$ 1.590" enorme y un código "Está en la página" · Walter lee en voz alta]
+WALTER: Mil quinientos noventa.
+[se tapa la boca · mira a los costados · pausa de 0,5 s · bajito]
+WALTER: ¿Se puede decir?
+PAOLA: Está en la página, Walter.
+[35,6-39,8 · Q3 · Mica corre la cortina de un tirón: donde se susurraba, un estante con nueve cajas kraft con moño verde, cada una con un nombre]
+MICA: Pao, ¿y estos nueve?
+PAOLA: Vieron el precio.
+[la tablet a pantalla llena (1,8 s): "Pedidos de anoche" · enorme: "9" · "Pagados ✓" · "8 envíos · 1 retiro"]
+[39,8-47,0 · Q4 · remate final · chip "11:00." · el MISMO encuadre de P1 · Graciela con su caja en los brazos; Walter y Mica atrás]
+GRACIELA: Me la regalo yo. Hoy cumplo años.
+PAOLA: ¡Felicidades! ¿Cuántos?
+[la música se corta · pausa de 0,8 s · Graciela mira a Walter, mira a Mica, mira a Paola · con la mano, corre la cortina: el mismo gesto de Paola en P1]
+GRACIELA: Te lo digo por privado.
+[entran · se cierra · abajo, los dos pares de zapatos · Walter y Mica se inclinan hacia la tela, la oreja primero]
+PAOLA (atrás de la cortina): ¡No te creo!
+[cierre · 47,0-50,1 · Paola a cámara, delante de la cortina, con la lámpara prendida; la etiqueta dice "$ 1.590" · tarjeta "Comentá" / "PRIVADO" (en el recuadro verde) / "y te mando cómo funciona para tu tienda" · los últimos 1,8 s, abajo: "Tu tienda online, con el precio a la vista" / "scalerics.com" en verde]
+PAOLA: Comentá PRIVADO, y eso sí te lo mando por privado.
