@@ -5,7 +5,7 @@
 const XC = 60, UMB = 0.16;      // UMB: el escalón de la puerta
 const CALLE = new THREE.Group(); CALLE.position.set(XC, 0, 0); scene.add(CALLE);
 const VA = 0.76;                // medio vano de la puerta
-const PUERTAS_C = [];
+const PUERTAS_C = [], LETRERO = new THREE.Group(); LETRERO.position.x = XC; scene.add(LETRERO);
 {
   const add = (o) => { CALLE.add(o); return o; };
   const plano2 = (w, h, m, x, y, z, ry = 0, rx = 0) => { const p = mesh(new THREE.PlaneGeometry(w, h), m, x, y, z); p.rotation.set(rx, ry, 0); p.castShadow = false; return add(p); };
@@ -36,8 +36,8 @@ const PUERTAS_C = [];
     for (const [w, h, x, y] of [[2.42, 0.09, 2.18, 2.33], [2.42, 0.09, 2.18, 0.72], [0.09, 1.7, 1.0, 1.52], [0.09, 1.7, 3.36, 1.52], [0.05, 1.6, 2.18, 1.52]]) add(caja(w, h, 0.1, marcoM, s * x, y, 0.03, 0.01));
   }
   // el letrero
-  const cmT = lienzo(1600, 330, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#efeee5"; ajustar(x, "PARRILLA RAÚL", 900, 220, w - 120); x.fillText("PARRILLA RAÚL", w / 2, h * 0.47); x.fillStyle = "#5ce611"; x.fillRect(70, h - 46, w - 140, 16); });
-  add(caja(2.66, 0.6, 0.1, M.navy, 0, 3.42, 0.05, 0.02)); plano2(2.58, 0.53, new THREE.MeshBasicMaterial({ map: cmT, toneMapped: false }), 0, 3.42, 0.105);
+  const cmT = lienzo(1600, 290, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#efeee5"; ajustar(x, "PARRILLA RAÚL", 900, 220, w - 120); x.fillText("PARRILLA RAÚL", w / 2, h * 0.47); x.fillStyle = "#5ce611"; x.fillRect(70, h - 46, w - 140, 16); });
+  LETRERO.add(caja(2.5, 0.5, 0.1, M.navy, 0, 3.34, 0.05, 0.02)); { const p = new THREE.Mesh(new THREE.PlaneGeometry(2.43, 0.44), new THREE.MeshBasicMaterial({ map: cmT, toneMapped: false })); p.position.set(0, 3.34, 0.105); LETRERO.add(p); }
   // el alero a rayas (verde apagado por la noche)
   { const n = 16, W = 4.6, g = new THREE.Group(); g.position.set(0, 2.98, 0.02); g.rotation.x = 0.42; CALLE.add(g); const v = mat(0x3f9412, 0.8), c = mat(0xdedbcb, 0.8);
     for (let i = 0; i < n; i++) { const x = -W / 2 + (i + 0.5) * (W / n), m = i % 2 ? c : v; g.add(caja(W / n, 0.03, 0.85, m, x, 0, 0.42, 0.004)); const f = mesh(new THREE.CylinderGeometry(W / n / 2, W / n / 2, 0.03, 20, 1, false, -Math.PI / 2, Math.PI), m, x, -0.07, 0.85); f.rotation.set(Math.PI / 2 - 0.42, 0, 0); g.add(f); g.add(caja(W / n, 0.1, 0.03, m, x, -0.03, 0.85, 0.004)); } }
@@ -65,7 +65,7 @@ const codigo = (x, X, Y, S) => { const n = 9, c = S / n; semilla = 77; x.fillSty
 const CABALLETE = new THREE.Group(); scene.add(CABALLETE);
 { const tx = lienzo(840, 1180, (x, w, h) => { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, h); x.strokeStyle = "#0b1220"; x.lineWidth = 26; x.strokeRect(26, 26, w - 52, h - 52); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 178); x.fillText("¿Hay", w / 2, 150); ajustar(x, "espera?", 900, 190, w - 110); x.fillText("espera?", w / 2, 322); x.fillStyle = "#ffffff"; rr(x, w / 2 - 230, 430, 460, 460, 36); codigo(x, w / 2 - 205, 455, 410); x.fillStyle = "#0b1220"; x.font = F(900, 132); ajustar(x, "Anotate acá", 900, 150, w - 100); x.fillText("Anotate acá", w / 2, 1010); });
   const W = 0.9, H = 1.265; const a = new THREE.Group(); a.rotation.x = -0.13; CABALLETE.add(a); a.add(caja(W + 0.08, H + 0.08, 0.05, M.navy2, 0, H / 2 + 0.12, 0, 0.015)); const p = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tx, color: 0xe6e6e6, toneMapped: false })); p.position.set(0, H / 2 + 0.12, 0.028); a.add(p);
-  for (const s of [-1, 1]) a.add(caja(0.06, 0.16, 0.05, M.navy2, s * (W / 2 - 0.02), 0.06, 0, 0.01)); for (const s of [-1, 1]) { const b = caja(0.05, H + 0.1, 0.04, M.navy2, s * (W / 2 - 0.05), H / 2 + 0.05, -0.36, 0.01); b.rotation.x = 0.13; CABALLETE.add(b); } sombras(CABALLETE); p.castShadow = false; CABALLETE.position.set(XC + 0.98, 0, 1.15); CABALLETE.rotation.y = -0.1; }
+  for (const s of [-1, 1]) a.add(caja(0.06, 0.16, 0.05, M.navy2, s * (W / 2 - 0.02), 0.06, 0, 0.01)); for (const s of [-1, 1]) { const b = caja(0.05, H + 0.1, 0.04, M.navy2, s * (W / 2 - 0.05), H / 2 + 0.05, -0.36, 0.01); b.rotation.x = 0.13; CABALLETE.add(b); } sombras(CABALLETE); p.castShadow = false; CABALLETE.position.set(XC + 1.05, 0, 1.25); CABALLETE.rotation.y = -0.1; }
 // ---- el banco a la vuelta, debajo del farol ----
 const BANCO = { x: XC - 7.2, z: 0.75 };
 const BANCO_G = new THREE.Group(); scene.add(BANCO_G); BANCO_G.position.set(BANCO.x, 0, BANCO.z);

@@ -22,7 +22,7 @@ v 03-graciela-a  g3  1.0                       # "¿Cuánto falta?"
 v 04-walter-b    w4  1.0                       # "¿Los mismos diez?"
 v 05-fabian-a    f5  1.0                       # "Estos son nuevos."
 v 06-fabian-c    f6  1.08 0.505:0.857:0.1      # "Raúl, ¿cuánto les digo?"
-v 07-raul-a      r7  1.0                       # "Diez minutos."
+v 07-raul-a      r7  1.06                       # "Diez minutos."
 v 08-sabri-a     sa8 1.0                       # "¿Pizza para Walter?"
 v 09-walter-a    w9  1.0                       # "¡Acá!" (P6 y Q4)
 v 10-fabian-a    f10 1.0                       # "¡Mesa para dos!" (P7 y Q4)
@@ -33,12 +33,12 @@ v 14-fabian-b    f14 1.0                       # "Anotate acá."
 v 15-walter-d    w15 1.0                       # "¿Tres minutos?"
 v 16-fabian-a    f16 1.0                       # "Tres mesas."
 v 17-raul-b      r17 1.0                       # "Se fueron todos."
-v 18-fabian-a    f18 1.0                       # "Están todos."
-v 19-walter-b    w19 1.06                      # "¡Somos nosotros!"
-v 20-raul-a      r20 1.05 0.784:1.056:0.1      # "Walter, ¿cuánto falta?"
+v 18-fabian-a    f18 1.08                       # "Están todos."
+v 19-walter-b    w19 1.1                      # "¡Somos nosotros!"
+v 20-raul-a      r20 1.1 0.784:1.056:0.1      # "Walter, ¿cuánto falta?"
 v 21-walter-a    w21 1.0                       # "Diez minutos." (sobremesa; la música de la 02)
 v 22-raul-a      r22 1.0                       # "¿Los mismos diez?" (la de la 04)
-v 23-walter-d    w23 1.12 0.2:0.305:0.06 0.6:0.726:0.07               # "Estos son nuevos." (remate final)
+v 23-walter-d    w23 1.18 0.2:0.305:0.06 0.6:0.726:0.07               # "Estos son nuevos." (remate final)
 v 24-raul-b      r24 1.04 1.038:1.329:0.12     # "Comentá ESPERA y te mando cómo funciona."
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do

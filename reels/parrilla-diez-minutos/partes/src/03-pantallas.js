@@ -37,19 +37,8 @@ function crearInserto(nombre, IW, IH, cx, cy, tipo) {
   L.sort((a, b) => a.getWorldPosition(_m).z - b.getWorldPosition(new THREE.Vector3()).z).forEach((o) => (o.userData.orden = n++));
   pegarACamara(I.g, camera, 10); I.g.visible = false; INSERTOS[nombre] = I; return I;
 }
-// LAS FOTOS DEL PUNTO: el mismo entrecot de la mesa, en un plato, dibujado una sola vez al cargar con el mismo renderer y copiado a un lienzo
-const FOTOS = (() => {
-  const E = new THREE.Scene(); E.background = new THREE.Color(0xf3efe2); E.environment = ENTORNO; E.environmentIntensity = 0.5;
-  const l = new THREE.DirectionalLight(0xfff4e4, 2.0); l.position.set(-1.2, 2.4, 1.6); E.add(l, new THREE.HemisphereLight(0xffffff, 0x8a8070, 1.7));
-  const pl = crearPlato(2.4); E.add(pl); const e = crearEntrecot(1); e.scale.setScalar(1.06); e.position.set(0, 0.155, 0.055); e.rotation.x = -0.6; E.add(e);
-  const c = new THREE.PerspectiveCamera(33, 1080 / 1920, 0.05, 10), F_ = {}; c.position.set(0, 0.92, 1.28); c.lookAt(0, 0.145, 0.0); const som = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false;
-  for (const n of [1, 2, 3, 4]) { nivelDe(e, n); renderer.render(E, c); const k = document.createElement("canvas"); k.width = 1080; k.height = 1300; k.getContext("2d").drawImage(canvas, 0, 310, 1080, 1300, 0, 0, 1080, 1300); F_[n] = k; }
-  renderer.shadowMap.enabled = som;
-  window.__jugoso = () => { nivelDe(e, 1); pl.visible = false; E.background = new THREE.Color(0x16243d); renderer.render(E, c); const k = document.createElement("canvas"); k.width = 1080; k.height = 540; k.getContext("2d").drawImage(canvas, 0, 640, 1080, 540, 0, 0, 1080, 540); pl.visible = true; return k.toDataURL("image/png").split(",")[1]; };   // assets/jugoso.png (la carne del cierre): node jugoso.mjs
-  return F_;
-})();
-// los insertos: celular grande, con aire abajo para la burbuja (y 1500-1640)
-for (const n of ["eligeW", "eligeS", "comanda"]) crearInserto(n, 940, 1390, 540, 975, "navy");
+// el celular de Walter y la tablet de Fabián, a pantalla llena
+crearInserto("celular", 920, 1500, 540, 985, "navy"); crearInserto("tablet", 980, 1420, 540, 985, "navy");
 function ponerInserto(nombre, dibujo, t, zoom = 1, dx = 0) {
   const I = INSERTOS[nombre], k = halfK(); I.g.visible = true; I.g.position.set(dx * k, 0, -1); I.g.scale.setScalar(k * PXK * zoom);
   const c = Math.round(t * 30); if (CLV[nombre] !== c) { CLV[nombre] = c; const x = I.tex.userData.x; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; dibujo(x, I.IW, I.IH, t); I.tex.needsUpdate = true; }
@@ -62,32 +51,46 @@ const toqueT = (t, a) => 1 - 0.05 * Math.sin(Math.PI * sg(t, a - 0.02, a + 0.14)
 const escalar = (x, cx, cy, s, f) => { x.save(); x.translate(cx, cy); x.scale(s, s); x.translate(-cx, -cy); f(); x.restore(); };
 const onda = (x, cx, cy, t, a) => { const u = sg(t, a - 0.01, a + 0.32); if (u <= 0 || u >= 1) return; x.save(); x.globalAlpha = 1 - u; x.strokeStyle = NV; x.lineWidth = 14; x.beginPath(); x.arc(cx, cy, 30 + 90 * u, 0, 7); x.stroke(); x.restore(); };
 const inicial = (x, cx, cy, r, l, fondo, tinta = CR_) => { x.fillStyle = fondo; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); txt(x, l, cx, cy + 4, 900, r * 1.15, tinta, "center"); };
-const PUNTOS = [["Jugoso", 1], ["Rosado", 2], ["Apenas rosado", 3], ["Bien cocido", 4]];
-// Q1 · "¿Cómo lo querés?": cuatro fotos del mismo entrecot; se toca una
-const FX = [24, 480], FY = [250, 818], FW = 436, FH = 400;   // las fotos, y el nombre abajo
-function dibElige(quien, toc, cual) { return (x, W, H, t) => {
-  x.fillStyle = CR_; x.fillRect(0, 0, W, H); x.fillStyle = NV2; x.fillRect(0, 0, W, 232); x.fillStyle = G_; x.fillRect(0, 232, W, 10);
-  txt(x, quien, 30, 56, 900, 58, G_); txt(x, "Entrecot · $ 950", W - 30, 56, 800, 54, CR_, "right", 520); txt(x, "¿Cómo lo querés?", W / 2, 160, 900, 100, CR_, "center", W - 50);
-  const e = t >= toc;
-  PUNTOS.forEach(([nom, n], i) => { const CH = 552, X = FX[i % 2], Y = FY[i >> 1] + 8, si = e && n === cual;
-    escalar(x, X + FW / 2, Y + 240, n === cual ? toqueT(t, toc) : 1, () => {
-      x.save(); x.globalAlpha = e && !si ? 0.38 : 1; x.fillStyle = si ? G_ : "#ffffff"; rr(x, X, Y, FW, CH, 34); x.save(); x.beginPath(); x.roundRect(X + 10, Y + 10, FW - 20, FH - 10, 26); x.clip(); x.drawImage(FOTOS[n], 10, 160, 1060, 1060 * (FH - 10) / (FW - 20), X + 10, Y + 10, FW - 20, FH - 10); x.restore();
-      nom.split(" ").forEach((l, k, L) => txt(x, l, X + FW / 2, Y + 478 + (k - (L.length - 1) / 2) * 66, 900, 70, NV, "center", FW - 24)); x.restore();
-      if (si) { x.strokeStyle = NV; x.lineWidth = 9; x.beginPath(); x.roundRect(X, Y, FW, CH, 34); x.stroke(); const s = bk(sg(t, toc + 0.1, toc + 0.32)); if (s > 0) escalar(x, X + FW - 66, Y + 70, s, () => { x.fillStyle = G_; x.strokeStyle = NV; x.lineWidth = 9; x.beginPath(); x.arc(X + FW - 66, Y + 70, 52, 0, 7); x.fill(); x.stroke(); tilde(x, X + FW - 64, Y + 72, 56, NV, 15); }); }
-    }); if (n === cual) onda(x, X + FW / 2, Y + 210, t, toc); });
-}; }
-// Q2 · la pantalla de la parrilla: el pedido con foto, nombre y silla
-function dibComanda(x, W, H, t) {
-  x.fillStyle = CR_; x.fillRect(0, 0, W, H); x.fillStyle = NV2; x.fillRect(0, 0, W, 168); x.fillStyle = G_; x.fillRect(0, 168, W, 10); txt(x, "Mesa 5", 40, 90, 900, 104, CR_); txt(x, "21:42", W - 40, 90, 900, 88, G_, "right");
-  [["SUSANA", "silla 1", ["Jugoso"], 1, 0.02], ["WALTER", "silla 2", ["Apenas", "rosado"], 3, 0.02]].forEach(([nom, si, pun, n], i) => { const Y = 200 + i * 594, s = 0.95 + 0.05 * bk(sg(t, T.q2i + 0.45 + i * 0.25, T.q2i + 0.65 + i * 0.25));
-    escalar(x, W / 2, Y + 248, s, () => { tarj(x, 22, Y, W - 44, 576, "#ffffff", GD_, 9, 40); x.save(); x.beginPath(); x.roundRect(48, Y + 28, 446, 520, 30); x.clip(); x.drawImage(FOTOS[n], 0, 20, 1080, 1259, 48, Y + 28, 446, 520); x.restore();
-      txt(x, nom, 522, Y + 104, 900, 92, NV, "left", 346); txt(x, si, 524, Y + 194, 800, 68, GR_, "left", 340);
-      x.fillStyle = G_; rr(x, 518, Y + 270, 362, 250, 34); pun.forEach((l, k) => txt(x, l, 699, Y + 398 + (k - (pun.length - 1) / 2) * 92, 900, pun.length > 1 ? 86 : 92, NV, "center", 320)); }); });
+// px del lienzo de un inserto -> px de pantalla
+const aPant = (n, X, Y) => { const I = INSERTOS[n]; return [540 - I.IW / 2 + X, 985 - I.IH / 2 + Y]; };
+// Q1 · el celular: anotarse · y cuántas mesas hay antes
+const BOT = [1, 2, 3, 4, "5+"].map((n, i) => [n, 108 + i * 176]);
+function dibCelular(x, W, H, t) {
+  x.fillStyle = CR_; x.fillRect(0, 0, W, H); cabT(x, W, "Lista de espera", "Parrilla Raúl", 250);
+  if (t < T.num - 0.06) {
+    txt(x, "Nombre", 50, 340, 800, 60, GR_); tarj(x, 44, 388, W - 88, 170, "#ffffff", "#b4b2a3", 7, 30); txt(x, "Walter", 84, 476, 900, 104, NV);
+    txt(x, "¿Cuántos son?", 50, 660, 900, 92, NV);
+    const e = t >= T.tocN; BOT.forEach(([n, cx], i) => { const si = e && n === 2; escalar(x, cx, 830, n === 2 ? toqueT(t, T.tocN) : 1, () => { tarj(x, cx - 78, 732, 156, 196, si ? G_ : "#ffffff", si ? NV : "#b4b2a3", si ? 9 : 7, 30); txt(x, String(n), cx, 836, 900, n === "5+" ? 88 : 112, NV, "center", 140); }); });
+    onda(x, BOT[1][1], 830, t, T.tocN);
+    escalar(x, W / 2, 1100, toqueT(t, T.tocA), () => { x.fillStyle = e ? G_ : "#c9d9bd"; rr(x, 44, 1000, W - 88, 200, 44); if (e) { x.strokeStyle = NV; x.lineWidth = 9; x.beginPath(); x.roundRect(44, 1000, W - 88, 200, 44); x.stroke(); } txt(x, "Anotarme", W / 2, 1106, 900, 112, e ? NV : "#6b7a62", "center"); });
+    onda(x, W / 2, 1100, t, T.tocA); txt(x, "Sin bajar nada.", W / 2, 1310, 700, 60, GR_, "center"); return;
+  }
+  const s = popS(t, T.num - 0.06);
+  x.fillStyle = G_; x.fillRect(0, 262, W, 150); txt(x, "Estás en la lista", 54, 342, 900, 82, NV, "left", 690); tilde(x, W - 104, 340, 78, NV, 20);
+  txt(x, "Walter · Mesa para 2", W / 2, 492, 800, 76, NV, "center", W - 90);
+  escalar(x, W / 2, 790, s, () => { x.fillStyle = NV; rr(x, 190, 560, W - 380, 470, 70); x.fillStyle = G_; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 500); x.fillText("3", W / 2, 822); x.textAlign = "left"; });
+  txt(x, "mesas antes que vos", W / 2, 1110, 900, 84, NV, "center", W - 70);
+  x.fillStyle = "#d9d7c9"; rr(x, 40, 1192, W - 80, 250, 36); txt(x, "Andá a dar una vuelta:", W / 2, 1272, 800, 68, NV, "center", W - 120); txt(x, "te avisamos.", W / 2, 1362, 800, 68, NV, "center", W - 120);
 }
-const DIB = { eligeW: dibElige("Walter", T.toc1, 3), eligeS: dibElige("Susana", T.toc2, 1), comanda: dibComanda };
-// el celular chico que acompaña cada plato en Q3: la foto elegida
-const FOTO_T = Object.fromEntries([["walter", 3, ["Apenas", "rosado"]], ["susana", 1, ["Jugoso"]]].map(([k, n, l]) => [k, lienzo(500, 980, (x, w, h) => { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, h); x.drawImage(FOTOS[n], 20, 20, 1040, 1269, 0, 0, w, 610); l.forEach((s, i) => txt(x, s, w / 2, 790 + (i - (l.length - 1) / 2) * 130, 900, 128, NV, "center", w - 40)); })]));
-const MENU_T = lienzo(500, 980, (x, w, h) => { x.fillStyle = CR_; x.fillRect(0, 0, w, h); x.fillStyle = NV2; x.fillRect(0, 0, w, 150); [1, 2, 3, 4].forEach((n, i) => x.drawImage(FOTOS[n], 100, 210, 880, 880, 20 + (i % 2) * 240, 180 + (i >> 1) * 390, 220, 330)); });
-const CEL = {}; for (const k of ["walter", "susana"]) { CEL[k] = crearCelular(MENU_T, 0x23262c, 0.09, 0.176); scene.add(CEL[k]); }
+// Q2 · la tablet: quiénes esperan · Q3 · la mesa 4 se liberó: a quién le toca
+function dibTablet(x, W, H, t) {
+  x.fillStyle = CR_; x.fillRect(0, 0, W, H);
+  if (t < T.q3i) {
+    x.fillStyle = NV2; x.fillRect(0, 0, W, 170); x.fillStyle = G_; x.fillRect(0, 170, W, 12); txt(x, "En espera", 44, 92, 900, 92, CR_); txt(x, "22:00", W - 44, 92, 900, 92, G_, "right");
+    txt(x, "4 grupos", W / 2, 330, 900, 218, NV, "center", W - 60); txt(x, "11 personas", W / 2, 496, 800, 96, "#2f7a0c", "center");
+    [["Nora", 2], ["Walter", 2], ["Graciela", 2], ["Leandro", 5]].forEach(([n, k], i) => { const Y = 590 + i * 202, a = T.q2i + 0.3 + i * 0.12, s = 0.96 + 0.04 * bk(sg(t, a, a + 0.16)), on = t >= a; escalar(x, W / 2, Y + 90, s, () => { tarj(x, 34, Y, W - 68, 180, on ? "#ffffff" : "#f6f4ea", on ? GD_ : "#c9c6b6", 7, 34); x.fillStyle = NV2; x.beginPath(); x.arc(126, Y + 90, 56, 0, 7); x.fill(); txt(x, String(i + 1), 126, Y + 96, 900, 72, G_, "center"); txt(x, n, 214, Y + 96, 900, 100, NV); txt(x, String(k), W - 78, Y + 96, 900, 108, NV, "right"); }); });
+    return;
+  }
+  x.fillStyle = G_; x.fillRect(0, 0, W, 330); txt(x, "Mesa 4 libre", W / 2, 128, 900, 138, NV, "center", W - 70); txt(x, "2 lugares", W / 2, 254, 800, 84, NV, "center");
+  txt(x, "Le toca a", W / 2, 430, 800, 92, GR_, "center"); tarj(x, 34, 500, W - 68, 400, "#ffffff", GD_, 10, 50); txt(x, "Walter · 2", W / 2, 712, 900, 170, NV, "center", W - 190);
+  const e = t >= T.avisa + 0.08; escalar(x, W / 2, 1120, toqueT(t, T.avisa), () => { x.fillStyle = e ? NV : G_; rr(x, 34, 990, W - 68, 270, 56); x.strokeStyle = e ? G_ : NV; x.lineWidth = 11; x.beginPath(); x.roundRect(34, 990, W - 68, 270, 56); x.stroke(); txt(x, e ? "Avisado" : "Avisar", W / 2 - (e ? 80 : 0), 1132, 900, e ? 132 : 150, e ? G_ : NV, "center"); if (e) tilde(x, W / 2 + 320, 1124, 96, G_, 24); });
+  onda(x, W / 2, 1120, t, T.avisa);
+}
+const DIB = { celular: dibCelular, tablet: dibTablet };
+// los aparatos en 3D: el celular de Walter (la lista), el aviso, y la tablet de Fabián (de atrás)
+const LISTA_T = lienzo(500, 980, (x, w, h) => { x.fillStyle = CR_; x.fillRect(0, 0, w, h); x.fillStyle = NV2; x.fillRect(0, 0, w, 150); x.fillStyle = G_; x.fillRect(0, 150, w, 110); x.fillStyle = NV; rr(x, 90, 320, w - 180, 380, 50); x.fillStyle = G_; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 380); x.fillText("3", w / 2, 530); x.fillStyle = "#d9d7c9"; rr(x, 40, 750, w - 80, 170, 30); });
+const AVISO_T = lienzo(500, 980, (x, w, h) => { x.fillStyle = NV2; x.fillRect(0, 0, w, h); x.fillStyle = G_; rr(x, 24, 260, w - 48, 380, 50); tilde(x, w / 2, 450, 190, NV, 50); });
+const CEL_W = crearCelular(LISTA_T, 0x23262c, 0.09, 0.176); CEL_W.scale.setScalar(1.6); scene.add(CEL_W);
+{ CEL_W.add(mesh(rbox(0.026, 0.034, 0.006, 0.005), mat(C.navy, 0.4), 0.02, 0.055, -0.008)); for (const y of [0.063, 0.047]) { const l = mesh(new THREE.CylinderGeometry(0.0062, 0.0062, 0.004, 16), mat(0x8fb0d0, 0.2), 0.02, y, -0.012); l.rotation.x = Math.PI / 2; CEL_W.add(l); } }
 const pant = (c, tx) => { const m = c.userData.pantalla.material; if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } };
-const COM_T = lienzo(500, 980, (x, w, h) => { x.fillStyle = CR_; x.fillRect(0, 0, w, h); x.fillStyle = NV2; x.fillRect(0, 0, w, 150); txt(x, "Mesa 5", w / 2, 80, 900, 96, CR_, "center", w - 40); [[1, 0], [3, 1]].forEach(([n, i]) => { x.drawImage(FOTOS[n], 40, 290, 1000, 780, 20, 180 + i * 400, w - 40, 370); }); });
+const TABLET = new THREE.Group(); scene.add(TABLET); { TABLET.add(caja(0.34, 0.46, 0.022, mat(0xe4e1d4, 0.45), 0, 0, 0, 0.02)); const p = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.42), new THREE.MeshBasicMaterial({ color: 0xefeee5 })); p.position.z = -0.0125; p.rotation.y = Math.PI; TABLET.add(p); TABLET.add(mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.006, 18).rotateX(Math.PI / 2), M.navy, 0.13, 0.19, 0.012)); TABLET.add(caja(0.15, 0.05, 0.004, M.g, 0, 0, 0.0115, 0.01)); sombras(TABLET); }

@@ -1,0 +1,35 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Lexend"; font-weight: 100 900; font-display: block; src: url("assets/fonts/Lexend-var.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+    [data-composition-id="s30-palabra"] .esc { position: absolute; inset: 0; }
+    [data-composition-id="s30-palabra"] .banda { position: absolute; left: 0; right: 0; top: 1130px; height: 790px; background: #16243d; border-top: 12px solid #5ce611; }
+    [data-composition-id="s30-palabra"] .caja { position: absolute; left: 80px; right: 80px; top: 1010px; padding: 12px 10px 20px; border-radius: 40px; background: #efeee5; border: 9px solid #0b1220; box-shadow: 14px 16px 0 #0b1220; text-align: center; transform-origin: 50% 50%; }
+    [data-composition-id="s30-palabra"] .a { font: 800 84px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: #0b1220; }
+    [data-composition-id="s30-palabra"] .tx { font: 900 150px/1.12 "Lexend", sans-serif; letter-spacing: -0.035em; color: #0b1220; white-space: nowrap; margin-top: 14px; }
+    [data-composition-id="s30-palabra"] .sel { position: relative; display: inline-block; padding: 0 30px; margin-top: 4px; }
+    [data-composition-id="s30-palabra"] .sel b { position: absolute; inset: -12px 0 -4px; background: #5ce611; border: 8px solid #0b1220; border-radius: 12px; }
+    [data-composition-id="s30-palabra"] .sel em { position: relative; font-style: normal; }
+    [data-composition-id="s30-palabra"] .c { margin-top: 10px; font: 700 52px/1.2 "Lexend", sans-serif; color: #0b1220; white-space: nowrap; } [data-composition-id="s30-palabra"] .c + .c { margin-top: 0; }
+  </style>
+  <div id="root" data-composition-id="s30-palabra" data-width="1080" data-height="1920" data-duration="2.83">
+    <div id="s30-palabra-esc" class="esc clip" data-start="0" data-duration="2.83" data-track-index="0">
+      <div class="banda"></div><div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>ESPERA</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu parrilla</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ID = "s30-palabra";
+      const root = document.querySelector('[data-composition-id="' + ID + '"]');
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => Array.from(root.querySelectorAll(s));
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(q(".caja"), { scale: 0.88 }, { scale: 1, duration: 0.2, ease: "back.out(1.8)", immediateRender: true }, 0);
+      tl.fromTo(q(".sel"), { scale: 0.9 }, { scale: 1.07, duration: 0.16, ease: "back.out(2)", immediateRender: true }, 0.62);
+      tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, 0.78);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
