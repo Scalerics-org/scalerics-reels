@@ -1,28 +1,28 @@
-[guion del guionista, 01-01 · segundos ESTIMADOS · sin narrador Orus, salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas, en el reloj que corre y en una pizza que llega a la puerta de la parrilla; la solución va en la interfaz recreada (la lista en el celular de Walter, la tablet de Fabián) · 51,8 s · parte 1 0-21,6 · cartel 21,6-24,0 · parte 2 24,0-48,9 · cierre 48,9-51,8 · parte 2 + cierre 27,8 s = 54 %]
+[guion del guionista, 01-01 · segundos REALES · sin narrador Orus, salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas, en el reloj que corre y en una pizza que llega a la puerta de la parrilla; la solución va en la interfaz recreada (la lista en el celular de Walter, la tablet de Fabián) · 52,7 s · parte 1 0-22,5 · cartel 22,5-25,1 · parte 2 25,1-49,9 · cierre 49,9-52,7 · parte 2 + cierre 27,7 s = 52 %]
 [parte 1 · el problema · la vereda de "Parrilla Raúl", de noche; por la ventana se ve el salón lleno]
-[0-3,0 · P1 · cuadro 0: "PARRILLAS" gigante arriba (hasta 1,4 s) y después el chip "Sábado, 21:10." · Walter y Susana parados delante de la puerta; Fabián asomado, con media puerta abierta y la mano en la manija · Walter ya está hablando]
+[0,0-2,5 · P1 · cuadro 0: "PARRILLAS" gigante arriba (hasta 1,4 s) y después el chip "Sábado, 21:10." · Walter y Susana parados delante de la puerta; Fabián asomado, con media puerta abierta y la mano en la manija · Walter ya está hablando]
 WALTER: ¿Cuánto falta?
 [Fabián, sin pensarlo]
 FABIÁN: Diez minutos.
 [al lado del chip entra otro, verde: "Faltan: 10 min"]
-[3,0-5,3 · P2 · el MISMO encuadre, por corte: el chip salta a "21:30." y el otro no se mueve: "Faltan: 10 min" · se sumaron Graciela y Héctor · Susana mira la hora]
+[2,5-4,7 · P2 · el MISMO encuadre, por corte: el chip salta a "21:30." y el otro no se mueve: "Faltan: 10 min" · se sumaron Graciela y Héctor · Susana mira la hora]
 GRACIELA: ¿Cuánto falta?
 [el MISMO audio de P1]
 FABIÁN: Diez minutos.
-[5,3-8,3 · P3 · el MISMO encuadre, "21:50.", "Faltan: 10 min" · se sumó Leandro, con burbuja muda "Somos cinco." · Walter, curioso, sin reproche]
+[4,7-8,0 · P3 · el MISMO encuadre, "21:50.", "Faltan: 10 min" · se sumó Leandro, con burbuja muda "Somos cinco." · Walter, curioso, sin reproche]
 WALTER: ¿Los mismos diez?
 [pausa de 0,4 s · Fabián lo piensa de verdad]
 FABIÁN: Estos son nuevos.
-[8,3-11,6 · P4 · adentro · la parrilla; Fabián al lado de Raúl]
+[8,0-11,9 · P4 · adentro · la parrilla; Fabián al lado de Raúl]
 FABIÁN: Raúl, ¿cuánto les digo?
 [Raúl levanta la vista de las brasas y mira la mesa 4: Pérez, solo, muy cómodo, con el pocillo en alto · burbuja muda: "Otro cafecito."]
 RAÚL: Diez minutos.
-[11,6-13,1 · P5 · sin voz · la vereda, "22:15.", "Faltan: 10 min" · Leandro se va por la izquierda; atrás, Graciela del brazo de Héctor, saludando · Walter, con el celular en la oreja, burbuja muda: "Una muzza."]
-[13,1-15,6 · P6 · "22:25." · scooter · en la vereda quedan Walter y Susana · entra Sabri, de casco, con la caja de pizza en las dos manos]
+[11,9-13,3 · P5 · sin voz · la vereda, "22:15.", "Faltan: 10 min" · Leandro se va por la derecha; detrás, Graciela y Héctor, ella saludando · Walter, con el celular en la oreja, burbuja muda: "Una muzza."]
+[13,3-15,4 · P6 · "22:25." · scooter · en la vereda quedan Walter y Susana · entra Sabri, de casco, con la caja de pizza en las dos manos]
 SABRI: ¿Pizza para Walter?
 [Walter levanta la mano, feliz]
 WALTER: ¡Acá!
-[15,6-21,6 · P7 · remate · "22:30." · la puerta se abre de golpe: Fabián, orgulloso]
+[15,4-22,5 · P7 · remate · "22:30." · la puerta se abre de golpe: Fabián, orgulloso]
 FABIÁN: ¡Mesa para dos!
 [la música se corta seca · Walter y Susana, con la caja abierta, mastican y lo miran · pausa de 0,8 s · Fabián mira la caja]
 FABIÁN: ¿Cuánto demoró la pizza?
@@ -30,32 +30,31 @@ FABIÁN: ¿Cuánto demoró la pizza?
 WALTER: Diez minutos.
 [rótulo rojo apagado (2,2 s): "3 grupos sin sentarse" / "$ 13.500" / "9 personas × $ 1.500" · Fabián a cámara (0,4 s) · stinger]
 NARRADOR: Una lista de espera más tarde.
-[cartel · 21,6-24,0 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una lista" / "de espera" / "más tarde…" (nunca "Scalerics")]
+[cartel · 22,5-25,1 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una lista" / "de espera" / "más tarde…" (nunca "Scalerics")]
 [parte 2 · la solución · otro sábado]
-[24,0-31,2 · Q1 · chip "Otro sábado, 21:10." · el MISMO encuadre del cuadro 0; en la puerta, un cartel verde con un código: "¿Hay espera?" / "Anotate acá" · el MISMO audio de P1]
+[25,1-32,7 · Q1 · chip "Otro sábado, 21:10." · el MISMO encuadre del cuadro 0; al lado de la puerta, un caballete verde con un código: "¿Hay espera?" / "Anotate acá" · el MISMO audio de P1]
 WALTER: ¿Cuánto falta?
-[Fabián abre la boca por costumbre, la cierra y señala el cartel con el pulgar]
+[Fabián abre la boca por costumbre, la cierra y señala el caballete]
 FABIÁN: Anotate acá.
-[el celular de Walter a pantalla llena (3,1 s) · "Lista de espera" / "Parrilla Raúl" · "Nombre: Walter" · "¿Cuántos son?" [1] [2] [3] [4] [5+] → toca "2" → [Anotarme] → "Mesa para 2" · enorme: "3" · "mesas antes que vos" · "Andá a dar una vuelta: te avisamos."]
+[el celular de Walter a pantalla llena (2,6 s) · "Lista de espera" / "Parrilla Raúl" · "Nombre: Walter" · "¿Cuántos son?" [1] [2] [3] [4] [5+] → toca "2" → [Anotarme] → "Walter · Mesa para 2" · enorme: "3" · "mesas antes que vos" · "Andá a dar una vuelta: te avisamos."]
 [otra vez la puerta · Walter levanta la vista del celular, con esperanza]
 WALTER: ¿Tres minutos?
 [pausa de 0,3 s · Fabián, tranquilo por primera vez]
 FABIÁN: Tres mesas.
 [rótulo verde: "Ve cuántas mesas faltan, / no minutos inventados"]
-[31,2-35,6 · Q2 · chip "22:00." · el MISMO encuadre: la vereda vacía · Raúl se asoma con la pinza en la mano, mira a un lado, mira al otro]
+[32,7-37,0 · Q2 · chip "22:00." · el MISMO encuadre: la vereda vacía · Raúl se asoma con la pinza en la mano, mira a un lado, mira al otro]
 RAÚL: Se fueron todos.
 [Fabián se asoma al lado, con la tablet contra el pecho]
 FABIÁN: Están todos.
-[la tablet a pantalla llena (1,9 s) · "En espera · 22:00" · "4 grupos" gigante · "11 personas" · "Nora · 2" · "Walter · 2" · "Graciela · 2" · "Leandro · 5"]
-[35,6-39,2 · Q3 · chip "22:30." · la tablet: "Mesa 4 libre · 2 lugares" / "Le toca a" / "Walter · 2" enorme · el dedo toca [Avisar] (1,5 s) · corte: un banco a la vuelta, debajo del farol; Walter y Susana sentados, cómodos; el celular vibra: "Tu mesa está lista" · Walter se para de un salto]
+[la tablet a pantalla llena (1,5 s) · "En espera · 22:00" · "4 grupos" gigante · "11 personas" · "Nora · 2" · "Walter · 2" · "Graciela · 2" · "Leandro · 5"]
+[37,0-40,1 · Q3 · chip "22:30." · la tablet: "Mesa 4 libre · 2 lugares" / "Le toca a" / "Walter · 2" enorme · el dedo toca [Avisar] (1,3 s) · corte: un banco a la vuelta, debajo del farol; Walter y Susana sentados, cómodos; el celular vibra: "Tu mesa está lista" · Walter se para de un salto]
 WALTER: ¡Somos nosotros!
-[39,2-41,4 · Q4 · "22:32." · la puerta se abre de golpe, el MISMO plano y el MISMO audio de P7]
+[40,1-43,4 · Q4 · "22:32." · la puerta se abre de golpe, el MISMO plano y el MISMO audio de P7]
 FABIÁN: ¡Mesa para dos!
 [Walter ya está ahí, con la mano en alto · el MISMO audio de P6]
 WALTER: ¡Acá!
-[rótulo verde: "Esperaron lo mismo. / No se fueron."]
-[41,4-42,9 · Q4b · sin voz · la tablet · chip "23:20." · "Se sentaron" · "Walter · 2 · mesa 4 ✓" · "Graciela · 2 · mesa 7 ✓" · "Leandro · 5 · mesa 9 ✓" · enorme en verde: "$ 13.500"]
-[42,9-48,9 · Q5 · remate final · chip "0:40." · adentro: todas las sillas arriba de las mesas, menos las de la mesa 4 · Walter y Susana en el lugar de Pérez, cada uno con su pocillo · Raúl de pie, con el repasador al hombro]
+[rótulo verde: "Esperaron lo mismo. / No se fueron. / $ 13.500"]
+[43,4-49,9 · Q5 · remate final · chip "0:40." · adentro: todas las sillas arriba de las mesas, menos las de la mesa 4 · Walter y Susana en el lugar de Pérez, cada uno con su pocillo · Raúl de pie, con el repasador al hombro]
 RAÚL: Walter, ¿cuánto falta?
 [Walter levanta el pocillo, muy cómodo: el mismo gesto de Pérez]
 WALTER: Diez minutos.
@@ -63,5 +62,5 @@ WALTER: Diez minutos.
 RAÚL: ¿Los mismos diez?
 [Walter lo piensa de verdad, como Fabián en P3]
 WALTER: Estos son nuevos.
-[cierre · 48,9-51,8 · Raúl a cámara delante de la parrilla · tarjeta "Comentá" / "ESPERA" (en el recuadro verde) / "y te mando cómo funciona para tu parrilla" · los últimos 1,7 s, abajo: "Lista de espera a tu medida" / "scalerics.com" en verde]
+[cierre · 49,9-52,7 · Raúl a cámara delante de la parrilla · tarjeta "Comentá" / "ESPERA" (en el recuadro verde) / "y te mando cómo funciona para tu parrilla" · los últimos 1,75 s, abajo: "Lista de espera a tu medida" / "scalerics.com" en verde]
 RAÚL: Comentá ESPERA y te mando cómo funciona. [el resto va en la tarjeta]

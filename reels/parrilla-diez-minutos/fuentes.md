@@ -33,10 +33,10 @@ Consultado el 01-01-2027. En pantalla y en la voz **no hay ningún dato externo*
 
 ## Las horas
 - Parte 1: 21:10, 21:30, 21:50, 22:15, 22:25, 22:30. Walter esperó 80 minutos. Pide la pizza a las 22:15 y llega a las 22:25: diez minutos justos.
-- Parte 2: 21:10, 22:00, 22:30, 22:32, 23:20, 0:40. El chip de la madrugada dice "0:40.", sin día.
+- Parte 2: 21:10, 22:00, 22:30, 22:32, 0:40. El chip de la madrugada dice "0:40.", sin día.
 
 ## Marcas
 Ninguna. Caja de pizza y casco lisos, celular y tablet genéricos, "Parrilla Raúl" inventada. El código es un dibujo que no lleva a ningún lado.
 
 ## Voces y sonido
-Walter Umbriel · Fabián Achird · Graciela Gacrux · Raúl Iapetus · Sabri Despina · cartel Rasalgethi (toma nueva) · Susana, Héctor, Leandro y Pérez, mudos. Todos los efectos propuestos ya están en el repo: `parrilla-a-punto/assets/sfx`, `gym-el-lunes-arranco/assets/sfx` (`grillos` y `mordisco`: BigSoundBank, CC0; `calle-tramo`: Oper8, Freesound, CC0) y `pizzeria-pedidos/assets/sfx` (`bsb-scooter`: "Scooter Passage", BigSoundBank #0533, CC0). Créditos en el `fuentes.md` de cada uno. El constructor anota acá los que use.
+Walter Umbriel · Fabián Achird · Graciela Gacrux · Raúl Iapetus · Sabri Despina · cartel Rasalgethi (toma nueva) · Susana, Héctor, Leandro y Pérez, mudos. Todos los efectos propuestos ya están en el repo: `parrilla-a-punto/assets/sfx`, `gym-el-lunes-arranco/assets/sfx` (`grillos` y `mordisco`: BigSoundBank, CC0; `calle-tramo`: Oper8, Freesound, CC0) y `pizzeria-pedidos/assets/sfx` (`bsb-scooter`: "Scooter Passage", BigSoundBank #0533, CC0). Créditos en el `fuentes.md` de cada uno. **Usados (01-01):** los de la tabla de sonido de `plan.md`, más `madera-golpe`, `silla`, `k-metal-click`, `k-tono`, `ding`, `cero`, `stinger`, los dos `whoosh` y la música `pizzicato`, todos de `parrilla-a-punto`; no se bajó ninguno nuevo.

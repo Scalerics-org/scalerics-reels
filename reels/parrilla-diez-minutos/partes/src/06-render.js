@@ -12,6 +12,7 @@ function celEn(c, per, i, f, up = V3(0, 1, 0), sube = 0.05) { const h = i === 2 
 const punoPos = (per, i) => { per.raiz.updateMatrixWorld(true); return per.brazos[i].mano.localToWorld(V3(0, -0.07, 0.012)); };
 const CAJA_P = crearCaja(); scene.add(CAJA_P); const MUZ = crearMuzza([1, 2]); CAJA_P.add(MUZ); MUZ.position.y = 0.006; const POR = crearPorcionMano(); scene.add(POR); POR.scale.setScalar(1.25);
 const UTIL = [SERVIDA, PINZA, CEL_W, TABLET, CABALLETE, BANCO_G, CAJA_P, POR, REPAS, ...POC, ...PLATITO];
+const MANO5 = crearManoAbierta(leandro.cfg.piel, true); MANO5.scale.multiplyScalar(1.15); UTIL.push(MANO5); scene.add(MANO5);   // "Somos cinco.": la mano abierta
 const SALON = [SET, TECHO, PARED_ALTA, SAL, SILLAS_ABAJO, SILLAS_ARRIBA, LAMPG, COLGANTES, ATRAS, MESA5, CIERRE];
 const MANOS_T = {}; for (const k of ["walter", "fabian"]) { const G = new THREE.Group(), mg = { walter: 0x4f78a8, fabian: 0xf7f7f2 }[k], h = crearManoToque(PJ[k].cfg.piel), pi = mat(mg, 0.7); camera.add(G); G.add(h, mesh(new THREE.CylinderGeometry(0.062, 0.078, 0.9, 22), pi, 0, -0.47, 0)); G.traverse((o) => { o.renderOrder = 60; if (o.isMesh) { o.castShadow = o.receiveShadow = false; o.material = o.material.clone(); o.material.transparent = true; } }); MANOS_T[k] = G; }
 function dedoEn(k, px, py) { const M_ = MANOS_T[k], kk = halfK() * 0.8, e = 1.7, r = 0.3, c = Math.cos(r), s = Math.sin(r), dx = -0.038 * e, dy = 0.222 * e; M_.visible = true; M_.scale.setScalar(e); M_.rotation.set(-0.25, 0, r); M_.position.set((px - 540) * kk - (dx * c - dy * s), (960 - py) * kk - (dx * s + dy * c), -0.8); }
@@ -63,6 +64,7 @@ function renderAt(tIn) {
   // ---- lo que tienen en las manos ----
   if (pa === "P4" || pa === "P4r") { const h = manoPos(raul, 1); PINZA.visible = true; PINZA.position.copy(h).addScaledVector(haciaC(h), 0.02); orientar(PINZA, V3(0.42, -0.5, 0.6).normalize(), V3(0.2, 0.6, 0.8)); }
   if (pa === "Q2") { const h = manoPos(raul, 1); PINZA.visible = true; PINZA.position.copy(h).addScaledVector(haciaC(h), 0.02); orientar(PINZA, V3(-0.2, 1, 0.15), haciaC(h)); if (fabian.raiz.visible) { const f = frenteDe(fabian), c = punoPos(fabian, 0).add(punoPos(fabian, 1)).multiplyScalar(0.5); TABLET.visible = true; TABLET.scale.setScalar(0.95); orientar(TABLET, V3(0, 1, -0.05), f); TABLET.position.copy(c).addScaledVector(f, -0.035).add(V3(0, 0.03, 0)); } }
+  leandro.brazos[0].mano.visible = pa !== "P3"; if (pa === "P3") { leandro.raiz.updateMatrixWorld(true); const b = leandro.brazos[0], h = b.mano.getWorldPosition(new THREE.Vector3()); MANO5.visible = true; MANO5.position.copy(h).add(V3(0, -0.02, 0)); MANO5.rotation.set(-0.15, 0.05, -0.12); }
   if (pa === "P5") { CEL_W.visible = true; pant(CEL_W, LISTA_T); const h = punoPos(walter, 1), f = frenteDe(walter); orientar(CEL_W, V3(0, 1, -0.1), V3(1, 0, -0.75)); CEL_W.position.copy(h).add(V3(0.05, 0.07, 0.02)); }
   if (pa === "Q1b") { CEL_W.visible = true; pant(CEL_W, LISTA_T); const f = frenteDe(walter); celEn(CEL_W, walter, 0, f.clone().multiplyScalar(-1).add(V3(0, 0.5, 0)).normalize(), V3(0, 1, 0), 0.08); }
   if (pa === "Q3b") { CEL_W.visible = true; pant(CEL_W, AVISO_T); const par = t > T.w19 - 0.16, h = punoPos(walter, 1), v = t < T.q3b + 0.5 ? 0.012 * Math.sin(t * 90) : 0; orientar(CEL_W, V3(0, 1, -0.25), par ? V3(0, 0, 1) : V3(0.15, 0.55, 1)); CEL_W.position.copy(h).add(V3(v, 0.08, 0.05)); }
@@ -83,7 +85,7 @@ function renderAt(tIn) {
   for (const k in INSERTOS) INSERTOS[k].g.visible = false;
   if (inserto) {
     ponerCam([0, 1.5, 30, 0, 1.5, 20, 40], t, true); camera.updateMatrixWorld(true);
-    ponerInserto(pl[2], DIB[pl[2]], t, 1 + 0.02 * eio(sg(t, pl[1], pl[1] + 1.8)));
+    ponerInserto(pl[2], DIB[pl[2]], t, (pl[2] === "tablet" ? 0.955 : 1) + 0.02 * eio(sg(t, pl[1], pl[1] + 1.8)));
     const dedo = (k, n, X, Y, t0, t1, sale) => { const [x, y] = aPant(n, X, Y), a = eio(sg(t, t0, t1)), v = eio(sg(t, t1 + 0.08, t1 + 0.34)); if (t > t0 && v < 1) dedoEn(k, lerp(lerp(900, x, a), sale ? 980 : x, v), lerp(lerp(2000, y, a), sale ? 2250 : y, v)); };
     if (pa === "Q1i") { const [x2, y2] = aPant("celular", BOT[1][1], 850), [xa, ya] = aPant("celular", 560, 1110); if (t < T.tocN + 0.1) dedo("walter", "celular", BOT[1][1], 850, T.q1i + 0.1, T.tocN); else { const u = eio(sg(t, T.tocN + 0.1, T.tocA)), v = eio(sg(t, T.tocA + 0.08, T.tocA + 0.3)); if (v < 1) dedoEn("walter", lerp(lerp(x2, xa, u), 980, v), lerp(lerp(y2, ya, u), 2250, v)); } }
     if (pa === "Q3i") dedo("fabian", "tablet", 560, 1150, T.q3i + 0.4, T.avisa, true);

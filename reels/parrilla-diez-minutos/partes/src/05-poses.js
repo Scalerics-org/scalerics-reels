@@ -71,7 +71,7 @@ function poseVereda(k, t, pa) {
     pr.cabeza = { giro: -0.75, asiente: 0.0, ladea: 0.05 }; cara(pr, E_.bien); pr.ojos.x = -0.35; pr.ojos.y = 0; const w = Math.sin(t * 13); pr.manoD = [-0.46, 0.8 - 0.03 * Math.abs(w), -0.22 + 0.08 * w]; pr.codoD = [-1, -0.3, -0.6]; pr.manoI = [0.22, 0.2, 0.22]; return pr;   // Graciela saluda con la mano libre
   }
   if (pa === "P2") { entraPop(pr, t, T.p2); if (k === "graciela") { cara(pr, E_.bien); SPK(pr, [T.g3, "g3", 0.7]); } else cara(pr, E_.amable); }
-  if (pa === "P3") { if (k === "leandro") { entraPop(pr, t, T.p3); cara(pr, E_.bien); pr.manoI = [0.34, 0.6, 0.2]; pr.codoI = [1, -0.5, 0]; pr.boca.abierta = t < T.w4 ? 0.16 + 0.12 * Math.sin(t * 15) : 0; } else cara(pr, k === "hector" ? E_.duda : SERIO); }
+  if (pa === "P3") { if (k === "leandro") { entraPop(pr, t, T.p3); cara(pr, E_.bien); pr.manoI = [0.33, 0.5, 0.26]; pr.codoI = [0.8, -0.9, 0]; pr.boca.abierta = t < T.w4 ? 0.16 + 0.12 * Math.sin(t * 15) : 0; } else cara(pr, k === "hector" ? E_.duda : SERIO); }
   return pr;
 }
 // ---- delante de la vidriera (P6, P7, Q4) ----
@@ -104,13 +104,13 @@ function poseBanco(k, t) {
   const a = T.q3b + 0.1, s = T.w19 - 0.16;
   if (w) { pr.manoD = [-0.1, 0.3, 0.38]; pr.codoD = CODO_D; pr.manoI = [0.24, 0.1, 0.3]; pr.codoI = CODO_I; const b = eio(sg(t, a, a + 0.2)); pr.cabeza = { giro: lerp(0.3, -0.2, b), asiente: lerp(0, 0.24, b), ladea: 0 }; pr.ojos.y = lerp(0, -0.5, b); pr.ojos.x = lerp(0.3, -0.1, b);
     if (t > s) { // se para de un salto
-      const u = eo(sg(t, s, s + 0.26)), sal = Math.sin(Math.PI * sg(t, s + 0.06, s + 0.44)); pr.sentado = 1 - u; pr.y = lerp(0.31 - per.CADERA * alto, 0, u) + 0.1 * sal; pr.z = lerp(BANCO.z + 0.02, BANCO.z + 0.52, u); pr.inclina = lerp(0.12, 0.0, u); pr.cabeza = { giro: lerp(-0.2, 0, u), asiente: lerp(0.24, -0.06, u), ladea: 0 }; cara(pr, E_.feliz); pr.ojos.x = 0; pr.ojos.y = 0; pr.manoD = lerpV(pr.manoD, [-0.44, 0.74, 0.14], u); pr.codoD = [-1, -0.4, 0]; pr.manoI = lerpV(pr.manoI, [0.3, 0.1, 0.16], u); }
+      const u = eo(sg(t, s, s + 0.26)), sal = Math.sin(Math.PI * sg(t, s + 0.06, s + 0.44)); pr.sentado = 1 - u; pr.y = lerp(0.31 - per.CADERA * alto, 0, u) + 0.1 * sal; pr.z = lerp(BANCO.z + 0.02, BANCO.z + 0.52, u); pr.inclina = lerp(0.12, 0.0, u); pr.cabeza = { giro: lerp(-0.2, 0, u), asiente: lerp(0.24, -0.06, u), ladea: 0 }; cara(pr, E_.feliz); pr.ojos.x = 0; pr.ojos.y = 0; pr.manoD = lerpV(lerpV(pr.manoD, [-0.44, 0.34, 0.24], eo(sg(t, s, s + 0.12))), [-0.44, 0.74, 0.14], eio(sg(t, s + 0.08, s + 0.3))); pr.codoD = [-1, -0.4, 0]; pr.manoI = lerpV(pr.manoI, [0.3, 0.1, 0.16], u); }
     SPK(pr, [T.w19, "w19", 0.9]); return pr; }
   pr.manoI = [0.14, 0.1, 0.3]; pr.manoD = [-0.14, 0.1, 0.3]; pr.codoI = CODO_I; pr.codoD = CODO_D; const b = eio(sg(t, a + 0.06, a + 0.26)); pr.cabeza = { giro: -0.35 * b, asiente: 0.06 * b, ladea: 0 }; pr.ojos.x = -0.4 * b; pr.ojos.y = -0.2 * b; if (t > s + 0.1) { cara(pr, { ...E_.feliz, ojos: { ...E_.feliz.ojos, x: -0.45, y: 0.3 } }); pr.cabeza.asiente = -0.12; } return pr;
 }
 const HAMBRE = { ojos: { abiertos: 1, feliz: 0.2 }, cejas: { alto: 0.55, ang: 0.15 }, boca: { sonrisa: 0.5, ancho: 1.0 } };
 // ================= FABIÁN =================
-const MARCO = (pr, t) => { pr.manoD = manoMundo(fabian, pr, V3(XC - VA + 0.02, 1.42, 0.1)); pr.codoD = [-1, -0.4, -0.3]; return pr; };   // la mano en el marco
+const MARCO = (pr, t) => { pr.manoD = manoMundo(fabian, pr, V3(XC - VA + 0.06, 1.22, 0.14)); pr.codoD = [-0.5, -1, -0.2]; return pr; };   // la mano en el marco
 function poseFabian(t, pa) {
   perAct = fabian; const p = PX("fabian");
   const enPuerta = (e) => { const pr = BASE(p.x, p.z, 0.08, t); pr.y = UMB; pr.inclina = 0.1; COSTADO(pr); cara(pr, e); pr.cabeza = { giro: 0, asiente: 0.08, ladea: 0.02 }; return MARCO(pr, t); };
