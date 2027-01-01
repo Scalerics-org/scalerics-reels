@@ -140,10 +140,10 @@ function poseMica(t, pa) {
 }
 // ---------- los que escuchan al oído (P3) y la fila ----------
 const oyente = (X, t, k) => { const pr = BASE(X + 0.37, 0.02, -0.14, t, E_.seria); pr.lampara = 1; pr.cabeza = { giro: -0.08, asiente: 0.05, ladea: 0.06 }; pr.ojos.x = -0.3; pr.cejas = { alto: [0.1, 0.1, 0.5][k % 3], ang: 0.35 }; return pr; };
-const VAN = { 3: 0.0, 4: 0.12, 5: 0.24, 7: 0.1, 6: 0.5 };
+const VAN = { 3: 0, 4: 0.1, 5: 0.2, 6: 0.3, 7: 0.4 };
 function poseFila(i, t, pa) {
   const [x, z] = FILA[i], ad = i > 2, pr = BASE(x, z, (ad ? -0.75 : 0.75) + 0.12 * Math.sin(i * 2.3), t, E_.neutra); pr.respira = 1; pr.ladea = 0.012 * Math.sin(t * 0.9 + i * 1.7);
   pr.cabeza = { giro: [0.0, -0.35, 0.05, 0.3, 0.1, 0.35, 0.0, 0.3][i], asiente: 0.0, ladea: 0.05 * Math.sin(i * 3.1) }; pr.ojos.x = ad ? -0.1 : 0.15; pr.cejas = { alto: 0.15 + 0.25 * ((i * 7) % 3) / 2, ang: 0.4 }; pr.boca.sonrisa = [-0.15, 0.0, -0.25, -0.1][i % 4];
-  if (pa === "P3v" && i in VAN) { const a = T.p3v + VAN[i], d = Math.max(0, t - a), g = eio(sg(d, 0, 0.3)), l = sg(d, 0.05, 0.6); pr.z = z + 0.72 * eio(l); pr.x = x - 1.75 * Math.max(0, d - 0.3); pr.giro = lerp(pr.giro, -Math.PI / 2 + 0.35 * (1 - l) + 0.1, g); pr.paso = 0.75 * sg(d, 0, 0.15); pr.pasoVel = 12; pr.cabeza = { giro: 0.25, asiente: 0.14, ladea: 0 }; cara(pr, E_.cansada); pr.ojos.abiertos = 0.9; }
+  if (pa === "P3v" && i in VAN) { const a = T.p3v + VAN[i], d = Math.max(0, t - a), g = eio(sg(d, 0, 0.3)), l = sg(d, 0.05, 0.6); pr.z = z + 0.72 * eio(l); pr.x = x - 2.05 * Math.max(0, d - 0.3); pr.giro = lerp(pr.giro, -Math.PI / 2 + 0.35 * (1 - l) + 0.1, g); pr.paso = 0.75 * sg(d, 0, 0.15); pr.pasoVel = 12; pr.cabeza = { giro: 0.25, asiente: 0.14, ladea: 0 }; cara(pr, E_.cansada); pr.ojos.abiertos = 0.9; }
   return pr;
 }
