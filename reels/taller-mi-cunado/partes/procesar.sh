@@ -18,7 +18,7 @@ v() {
 # Elegidas por partes/rec/medidas.tsv (01-01; STT una sola vez, sin oído humano), el tono (f0.py) y los silencios (silencios.py)
 # 01, 06, 07, 15 y 17 se eligieron juntas (misma curva: sube en "dice que" y cae al final); 03 con 18
 v 01-walter-a    w1  1.0                       # "Mi cuñado dice que es la batería." (P1 y Q1: el mismo audio)
-v 02-oscar-d     o2  1.14                      # "¿Es mecánico?" (P1 y Q6). r1: toma nueva con el "¿Es" separado (0,04-0,26 s en la onda; el STT no lo oyó en ninguna de las cuatro)
+v 02-oscar-d     o2  1.14                      # "¿Es mecánico?" (P1 y Q6). r1: toma nueva la ese no se oye en ninguna de las cuatro: suena "¿E' mecánico?" (la e, 0,02-0,08 s), habla normal de acá
 v 03-walter-a    w3  1.0                       # "Tiene auto."
 v 04-oscar-a     o4  1.0                       # "¿La medimos?"
 v 05-walter-d    w5  1.0                       # "Ya la miró él."

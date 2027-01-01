@@ -3,7 +3,7 @@
 // =====================================================================================================
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
 const CAMISA_O = 0x36568c, VERDE_C = 0x7c9a6c;
-const oscar = mkP({ ...ELENCO.oscar, franja: null, cuelloAlto: 0.03, camisa: CAMISA_O, cuello: 0x27406b, cuelloBotones: false });
+const oscar = mkP({ ...ELENCO.oscar, bocaFina: 0.0055, franja: null, cuelloAlto: 0.03, camisa: CAMISA_O, cuello: 0x27406b, cuelloBotones: false });
 const maxi = mkP({ ...ELENCO.maxi, camisa: 0x35662a, pantalon: 0x35662a });   // más oscuro: lo único verde vivo es el parlante
 const walter = mkP({ ...ELENCO.walter, ojeras: null, mejillasBajas: true, campera: null, corbata: null, mangas: "cortas", camisa: 0xf2efe2, cuello: MARCA.navy3, cuelloFino: true, cuelloAlto: 0.03, pantalon: 0xc9a46b, zapatos: MARCA.navy3 });
 const cunado = mkP({ ...ELENCO.daniel, nombre: "El cuñado", lentes: null, campera: null, mangas: "cortas", camisa: VERDE_C, cuello: 0x5d7a50, cuelloFino: true, cuelloAlto: 0.03, pantalon: 0x3a3f4a });
@@ -53,7 +53,7 @@ function poseOscar(t, pa) {
   if (pa === "P5") { const u = eio(sg(t, T.off + 0.5, T.off + 0.75)), pr = madre(OSC_0, t, -1, mezE(E_CANSADO, E_INTRIGA, u)); pr.manoI = [0.27, 0, 0.08]; pr.manoD = [-0.27, -0.02, 0.08]; mezM(pr, [-0.24, 0.04, -0.6, -0.1], [-0.5, 0.0, -0.9, 0], u); return pr; }
   if (pa === "P5m") { // mira la fila del piso y vuelve al parlante
     const a = eio(sg(t, T.p5m + 0.1, T.p5m + 0.28)), b = eio(sg(t, T.p5m + 0.62, T.p5m + 0.82)), pr = parado(OSC_M, t, CAM_M5, -0.3, E_SORPRESA); mezM(pr, [-0.3, 0.0, -0.75, 0], [-0.02, 0.36, 0.0, -0.9], a * (1 - b)); pr.cejas.alto = lerp(0.9, 0.45, a * (1 - b)); pr.manoI = [0.27, -0.04, 0.08]; pr.manoD = [-0.27, -0.04, 0.08]; return pr; }
-  if (pa === "P5o") { const u = eio(sg(t, T.p5o + 0.06, T.p5o + 0.22)), pr = parado(OSC_M, t, CAM_O5, -0.14, { ojos: { abiertos: 0.84, feliz: 0 }, cejas: { alto: 0.05, ang: 0.0, asim: 0.5 }, boca: { sonrisa: -0.05, ancho: 0.62 } }); mezM(pr, [-0.34, 0.0, -0.9, 0], [0.12, 0.03, 0.05, 0], u); return pr; }
+  if (pa === "P5o") { const u = eio(sg(t, T.p5o + 0.06, T.p5o + 0.22)), pr = parado(OSC_M, t, CAM_O5, -0.14, { ojos: { abiertos: 0.84, feliz: 0 }, cejas: { alto: 0.05, ang: 0.0, asim: 0.5 }, boca: { sonrisa: -0.14, ancho: 0.78 } }); mezM(pr, [-0.34, 0.0, -0.9, 0], [0.12, 0.03, 0.05, 0], u); return pr; }
   if (pa === "Q1") { const u = eio(sg(t, T.o13 - 0.16, T.o13 + 0.02)), b = eio(sg(t, T.o13 + CORTE.o13 - 0.12, T.o13 + CORTE.o13 + 0.04)), pr = madre(OSC_0, t, -1, E_CALMA); mezM(pr, [-0.24, 0.0, -0.6, 0], [-0.1, 0.24, -0.1, -0.8], u * (1 - b)); pr.manoI = [0.2, 0.3, 0.36]; pr.codoI = [0.9, -0.8, -0.1]; const w = teclea(t, T.o13 - 0.05, 0.8); pr.manoD = [-0.2 + w, 0.3 + w * 0.6, 0.36]; pr.codoD = [-0.9, -0.8, -0.1]; SPK(pr, [T.o13, "o13", 0.75]); return pr; }
   if (pa === "Q5") { const pr = madre(OSC_0, t, -1, E_ATIENDE), u = eio(sg(t, T.w15 + 1.0, T.w15 + 1.25)); MATE_D(pr); pr.manoI = [0.27, 0, 0.08]; pr.cejas.alto = 0.3 + 0.5 * u; return pr; }
   if (pa === "Q5m") { // se miran; y muy serio, generoso, hacia Walter
@@ -84,7 +84,7 @@ function poseWalter(t, pa) {
 function poseCunado(t, pa) {
   if (pa !== "Q6") return null;
   const pr = posta(WAL_0, t, T.c17, "c17", E_SEGURO, CORTE.c17), a = eio(sg(t, T.atras, T.atras + 0.2)), b = eio(sg(t, T.c18 - 0.2, T.c18)), k = a * (1 - b);   // mira para atrás y vuelve
-  mezM(pr, [0.24, pr.cabeza.asiente, 0.6, 0], [0.5, 0.0, 1, 0.05], k); pr.cabeza.asiente += 0.09 * Math.sin(Math.PI * sg(t, T.c18 + 0.1, T.c18 + 0.6)); SPK(pr, [T.c18, "c18", 0.8]); return pr;
+  mezM(pr, [0.24, pr.cabeza.asiente, 0.6, 0], [0.5, 0.0, 1, 0.05], k); pr.manoI[1] -= 0.13 * eio(sg(t, T.atras, T.asoma + 0.14)) * (1 - eio(sg(t, T.asoma + 0.42, T.asoma + 0.66))); pr.cabeza.asiente += 0.09 * Math.sin(Math.PI * sg(t, T.c18 + 0.1, T.c18 + 0.6)); SPK(pr, [T.c18, "c18", 0.8]); return pr;
 }
 function poseMaxi(t, pa) {
   if (pa === "P3" || pa === "P4") { // entra con la pieza en brazos, se agacha y la apoya en la fila

@@ -59,7 +59,7 @@ Voz-resto mínimo 8,1 LU (27,0 s, la cola de "miramos" sobre el corte; mediana 2
 
 # Corrección r1 (01-01; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba (tiempos, mezcla, cambios, dudoso)
 **52,97 s** · parte 1 0-20,72 · cartel 20,72-23,52 · parte 2 23,52-50,03 · cierre 2,94 · **parte 2 + cierre 29,45 s = 56 %**. Beats en `T` y en guion.txt.
-- **Voces:** m14 nueva, "El auto, apagado. El parlante, no." (toma c; el STT la oyó entera en las tres). o2 nueva (toma d, 1,14×): el STT oyó solo "mecánico" en las CUATRO tomas, pero el "¿Es" está en la onda de la d: 0,04-0,26 s a -12/-16 dB, con la ese marcada, y una pausa de 0,06 s antes de "mecánico". STT: 95 s, 45 tomas, una vez cada una. Eses de m8, w11, w15, o16 y c17 bajadas a -8 dB de la vocal (`partes/eses.py`).
+- **Voces:** m14 nueva, "El auto, apagado. El parlante, no." (toma c; el STT la oyó entera en las tres). o2 nueva (toma d, 1,14×): en las cuatro tomas falta la ese; suena "¿E' mecánico?" (la e, 0,02-0,08 s de la voz; lo de 0,24-0,28 es el cierre de la "c"). Habla normal de acá; la burbuja lo dice entero. Si molesta al oírla, cambiar el texto a "¿Y es mecánico?" en los dos lugares. STT: 95 s, 45 tomas, una vez cada una. Eses de m8, w11, w15, o16 y c17 bajadas a -8 dB de la vocal (`partes/eses.py`).
 - **Luz del portón (A1):** en P5i `LUZ_V` es fija, de frente; nada depende del ángulo. Manija navy en el portón y mano cerrada que la agarra; abre en 0,42 s.
 - **Remate (A2, A3, A14):** Walter asoma de costado desde atrás del cuñado, 0,46 s, y queda a la derecha; el cuñado gira menos y deja el celular en alto. CAM_0 más atrás (z 6,95): nadie toca los bordes. La burbuja sale cuando late la luz.
 - **Batería (A4):** dos brazos enteros desde la cámara. · **Cuerda (A5):** navy, gruesa, con perilla roja; tirón de 0,18 s antes del clic. · **Caras a oscuras (A6):** `LUZ_C` azulada de frente, solo en P5. · **Maxi (A7):** se agacha mirando al frente, sin tapar a Óscar ni tocar el mate; en P3 y P4 deja a la vista el celular de Walter.
@@ -72,3 +72,11 @@ Voz-resto mínimo 8,1 LU (27,0 s, la cola de "miramos" sobre el corte; mediana 2
 - **Pasada propia** (mp4 de 15 fps, cada 0,5 s y 8 cuadros por corte y cambio): salieron la miniatura con los conos cortados y el encabezado del celular al ras; corregidos y vuelto a renderizar.
 - **Mp4 de REVISIÓN, el que vale:** 15 fps, 795 cuadros, -13,9 LUFS, pico -3,0 dBTP, lineal, 01-01 07:57 UTC, posterior al último cambio. `check` 0 errores. Falta el de 30: `bash paso10.sh`.
 - **Dudoso:** nadie escuchó las voces (primero o2 "¿Es mecánico?", va en los dos remates) · la mano verdosa de Óscar en el portón · "Lo normal: menos de 0,1" mide 46 px.
+
+# Retoque r2 (01-01; mismas voces, misma duración y mezcla). Manda sobre lo de arriba
+- **Batería:** guardabarros derecho 16 cm más afuera, bloque del motor más angosto, antebrazos más altos: los dos brazos enteros; sueltan y salen por abajo en 0,18 s.
+- **Portón:** la mano tira de la manija, la suelta a los 0,08 s y se va abajo a la derecha, siempre fuera del arco de la chapa; el portón termina solo.
+- **Reacción (P5m, P5o):** `LUZ_C` casi blanca y de frente, el verde solo de costado (`LUZ_V`), contraluz. Boca cerrada de Óscar, una línea (`bocaFina` en assets/personajes.js de este reel); vale en todo el reel.
+- Batería más separada de la polea · el celular del cuñado baja 13 cm mientras Walter asoma · luneta de día 0,975 y brillo 0,06 · "menos de 0,1 A" · firma de la portada más arriba · descripción.
+- **Render FINAL a 30 fps, el que vale** (posterior al último cambio, 01-01 08:18 UTC): h264 1080x1920 + aac 48 kHz, 1590 cuadros, 53,00 s (52,97 de contenido), -14,0 LUFS, pico -3,0 dBTP, lineal. `check` 0 errores. Mirado cada 0,5 s, 8 cuadros seguidos por corte y cambio, y cuadro por cuadro la batería, el apagón, el portón y la entrada de Walter.
+- **Queda:** oír "¿Es mecánico?" (1,91 y 46,79) y "Ya la miró él." (5,65) · 9,2 s sin voz en las pantallas (31,3-40,5).

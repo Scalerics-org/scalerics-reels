@@ -32,7 +32,7 @@ WALTER: Mi cuñado dice que es la batería.
 [Óscar lo escribe, sin discutir]
 ÓSCAR: Anotado. Ahora miramos.
 [la tablet a pantalla llena (27,02) · "Orden 1.731 · SBC 4127 · Walter" · dos bloques: "Lo que pidió" / "Cambiar la batería" · "Lo que encontramos" / vacío, con el borde verde que late y "Falta la prueba" · botón [Grabar video]]
-[28,68-31,49 · Q2 · chip "Lunes, 9:40." · el baúl abierto, el parlante prendido · la pinza de medir en el cable · Maxi con el celular apuntado al parlante, grabando · el visor, enorme: "1,2 A" · "Con el auto apagado" / "Lo normal: menos de 0,1"]
+[28,68-31,49 · Q2 · chip "Lunes, 9:40." · el baúl abierto, el parlante prendido · la pinza de medir en el cable · Maxi con el celular apuntado al parlante, grabando · el visor, enorme: "1,2 A" · "Con el auto apagado" / "Lo normal: menos de 0,1 A"]
 MAXI: El auto, apagado. El parlante, no.
 [31,49-35,60 · Q3 · sin voz · chip "10:20. En su casa." · la cocina de Walter: vibra el celular (0,6 s) · el celular a pantalla llena (2,25 s): "Mecánica Óscar" · bloque gris "Lo que pediste" / "Batería nueva · $ 6.900" · bloque verde "Lo que encontramos" / el video "0:12", con el parlante prendido / "El parlante queda prendido" / "Arreglo · $ 2.400" · después (1,2 s): "¿Qué hacemos?" [Lo que encontraron] [Lo que pedí] [Compartir] → el dedo toca "Compartir"]
 [35,60-38,54 · Q4 · sin voz, sin música · el chat "Cuñado" a pantalla llena: sale el video · "escribiendo…" · desaparece · "escribiendo…" · pop, una sola burbuja, enorme: "Yo te dije."]

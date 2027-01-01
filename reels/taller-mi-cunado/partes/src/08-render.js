@@ -26,7 +26,7 @@ function luces(l, pa, n, verde, t) {
   if (pa === "P5") { LUZ_V.position.set(0.1, 1.6, 0.16); LUZ_V.intensity = 0.5 * verde; LUZ_C.position.set(0.1, 1.75, 3.6); LUZ_C.intensity = 6.5 * n; }
   else if (pa === "P5i") { LUZ_V.position.set(0, 1.5, 3.2); LUZ_V.intensity = 5.5 * verde; }
   else if (pa === "P5w" || pa === "P5v") { LUZ_V.position.set(0.45, 1.25, 0.5); LUZ_V.intensity = 0.8 * verde; LUZ_C.position.set(0.5, 1.35, 1.9); LUZ_C.intensity = 2.0 * verde; }
-  else { LUZ_C.position.set(MX2 - 1.5, 1.5, 2.1); LUZ_C.intensity = 2.8 * verde; }
+  else { LUZ_C.color.setHex(0xe4e4f4); LUZ_C.position.set(MX2 + 0.2, 1.8, 3.7); LUZ_C.intensity = pa === "P5o" ? 7 : 9; LUZ_V.position.set(MX2 - 1.7, 1.2, 1.2); LUZ_V.intensity = 0.9 * verde; rim.intensity = 1.5; }
 }
 const PLANO_MATE = { P1: 1, P3: 1, P4: 1, Q5: 1, Q5m: 1, Q6: 1, C: 1, PORT: 1 };
 let CUERDA_X = 0.25, CUERDA_Y0 = 1.45, CUERDA_Z = 0.65;
@@ -54,7 +54,7 @@ function renderAt(tIn) {
   if (tal) {
     const cerrado = !["P5w", "P5v", "Q2", "Q5", "VID"].includes(pa) && !(pa === "P5i" && t > T.abre + 0.12), pr6 = gris ? late(t, T.luz6 + 0.05) * sg(t, T.luz6, T.luz6 + 0.12) : 0;
     ponerAuto({ abierto, gris, mate: n > 0, claro: pa === "P5" ? n : pa === "P5i" ? 1 : gris ? sg(t, T.luz6 - 0.1, T.luz6 + 0.1) : 0 });
-    const luz = pa === "Q5" ? 0 : pa === "P5i" ? 0.9 : pa === "P5" ? Math.max(0.12 * (1 - n), 0.95 * verde) : gris ? pr6 : n ? 0.75 + 0.25 * verde : pa === "VID" ? 1 : pa === "Q2" ? 0.7 + 0.3 * late(t, T.q2) : PORT ? 0 : 0.1 + 0.05 * late(t, 0);
+    const luz = pa === "Q5" ? 0 : pa === "P5i" ? 0.9 : pa === "P5" ? Math.max(0.12 * (1 - n), 0.95 * verde) : gris ? pr6 : n ? 0.75 + 0.25 * verde : pa === "VID" ? 1 : pa === "Q2" ? 0.7 + 0.3 * late(t, T.q2) : PORT ? 0 : 0.06 + 0.04 * late(t, 0);
     ponerParlante(luz, pa === "P5i" ? 1 - sg(t, T.abre - 0.02, T.abre + 0.12) : cerrado ? 1 : 0, !n);
   }
   for (const p of UW.patentes) p.visible = !PORT;
@@ -83,16 +83,19 @@ function renderAt(tIn) {
     const llevar = (o, v, tp, dy) => { const s = t - tp; o.visible = true; if (s >= 0) { ponerPieza(o, v); o.position.y += 0.02 * Math.abs(Math.sin(cl(s / 0.16) * Math.PI)); } else { const c = manoPos(maxi, 0).add(manoPos(maxi, 1)).multiplyScalar(0.5), u = eio(sg(t, tp - 0.2, tp)), ux = u; o.position.set(lerp(c.x, v[0], ux), lerp(c.y + dy, v[1], u), lerp(c.z + 0.06, v[2], u)); o.rotation.set(0, v[3], 0); } };
     if (pa === "P3") llevar(ALT, FILA.alt, T.pone3, 0.06); else { ponerPieza(ALT, FILA.alt); if (pa === "P4") llevar(BUR, FILA.bur, T.pone4, -0.1); else ponerPieza(BUR, FILA.bur); }
   }
-  if (pa === "P5m" || pa === "P5o") { ponerPieza(BAT_V, [MX2 - 0.57, 0, 1.15, 0.18]); ponerPieza(ALT, [MX2 - 0.07, 0.19, 1.2, 0.35]); ponerPieza(BUR, [MX2 + 0.52, 0, 1.15, -0.2]); }
+  if (pa === "P5m" || pa === "P5o") { ponerPieza(BAT_V, [MX2 - 0.63, 0, 1.15, 0.18]); ponerPieza(ALT, [MX2 - 0.07, 0.19, 1.2, 0.35]); ponerPieza(BUR, [MX2 + 0.52, 0, 1.15, -0.2]); }
   if (pa === "PORT") { const c = manoPos(maxi, 0).add(manoPos(maxi, 1)).multiplyScalar(0.5); BAT_N.visible = true; BAT_N.position.copy(c).add(V3(0, -0.18, 0.05)); BAT_N.rotation.set(0, 0, 0); BAT_N.scale.setScalar(1.3); }
   if (pa === "P2i") { // la batería nueva baja a la bandeja, con las dos manos
-    const u = sg(t, T.p2i - 0.05, T.clac), y = 0.5 * (1 - u * u), b = t > T.clac ? 0.02 * Math.exp(-(t - T.clac) * 14) * Math.cos((t - T.clac) * 50) : 0, f = eio(sg(t, T.clac + 0.16, T.clac + 0.42)); BAT_N.visible = true; BAT_N.scale.setScalar(1); BAT_N.position.copy(LUGAR_BAT).add(V3(0, y + b, 0)); BAT_N.rotation.set(0, 0, 0);
+    const u = sg(t, T.p2i - 0.05, T.clac), y = 0.5 * (1 - u * u), b = t > T.clac ? 0.02 * Math.exp(-(t - T.clac) * 14) * Math.cos((t - T.clac) * 50) : 0, f = sg(t, T.clac + 0.14, T.clac + 0.32) ** 1.5; BAT_N.visible = true; BAT_N.scale.setScalar(1); BAT_N.position.copy(LUGAR_BAT).add(V3(0, y + b, 0)); BAT_N.rotation.set(0, 0, 0);
     MANO_MX.forEach((m, i) => { // (r1) desde la cámara: los antebrazos entran por abajo y las manos toman los costados
-      const s = i ? 1 : -1, W = BAT_N.position.clone().add(V3(s * (0.285 + 0.12 * f), 0.16 + 0.1 * f, 0.22 + 1.1 * f)), H = W.clone().add(V3(s * 0.2, 0.3, 0.95)); m.visible = ANTE_MX[i].visible = f < 0.98; m.position.copy(W); orientar(m, V3(-s * 0.1, -0.12, -1), V3(-s, -0.25, 0.1)); const k = 1.75; m.scale.set((i ? 1 : -1) * k, k, k); ponerHueso(ANTE_MX[i], W.clone().add(V3(0, 0, -0.03)), H, 0.085); }); }
+      const s = i ? 1 : -1, W = BAT_N.position.clone().add(V3(s * (0.285 + 0.06 * f), 0.16 + 0.35 * f, 0.22 + 1.3 * f)), H = W.clone().add(V3(i ? 0.02 : -0.12, 0.38, 0.95)); m.visible = ANTE_MX[i].visible = f < 0.98; m.position.copy(W); orientar(m, V3(-s * 0.1, -0.12, -1), V3(-s, -0.25, 0.1)); const k = 1.75; m.scale.set((i ? 1 : -1) * k, k, k); ponerHueso(ANTE_MX[i], W.clone().add(V3(0, 0, -0.03)), H, 0.085); }); }
   // ---- la cuerda de la luz ----
   if (pa === "P5") { const h = manoPos(maxi, 0), y0 = CUERDA_Y0, su = t > T.off + 0.14; CUERDA.visible = true; if (!su) CUERDA.position.set(h.x, h.y - 0.13, h.z + 0.035); else { const e = t - T.off - 0.14; CUERDA.position.set(CUERDA_X + 0.02 * Math.sin(e * 9) * Math.exp(-e * 1.5), y0 + 0.03 * Math.exp(-e * 5) * Math.sin(e * 22), CUERDA_Z); } }
   // ---- Óscar levanta el portón (P5i): solo el brazo, desde la derecha ----
-  if (pa === "P5i") { const th = T_ABIERTO * abierto, c = Math.cos(th), q = Math.sin(th), r = 1.2, k = eio(sg(t, T.abre + 0.2, T.abre + 0.4)), A = V3(0.31, 1.95 - r * c + 0.085 * q, -0.098 + r * q + 0.085 * c), W = A.lerp(V3(1.7, 1.5, 1.3), k), S = V3(1.55, 0.95, 1.35), E = S.clone().lerp(W, 0.5).add(V3(0.05, -0.16, 0.1)); ponerBrazoLibre(BRAZO_O, S, E, W, V3(-0.12, c, -q), V3(0, -q, -c), 1.35); }
+  if (pa === "P5i") { // (r2) tira de la manija y la suelta enseguida: la mano sale del arco del portón (r mayor que su borde) y se va abajo a la derecha
+    const th = T_ABIERTO * abierto, sale = eo(sg(t, T.abre + 0.075, T.abre + 0.15)), va = eio(sg(t, T.abre + 0.085, T.abre + 0.27)), c = Math.cos(th), q = Math.sin(th), r = 1.2, A = V3(0.31, 1.95 - r * c + 0.085 * q, -0.098 + r * q + 0.085 * c);
+    if (sale > 0) { const a = T_ABIERTO * eio(0.115 / 0.42); A.set(0.31, 1.95 - (1.2 + 0.36 * sale) * Math.cos(a), -0.098 + 1.2 * Math.sin(a) + 0.085 + 0.3 * sale); }
+    const W = A.lerp(V3(1.75, 0.25, 1.5), va), S = V3(1.55, 0.95, 1.35).lerp(V3(2.4, 0.2, 1.6), va), E = S.clone().lerp(W, 0.5).add(V3(0.05, -0.16, 0.1)), e = lerp(1, 0, sale); ponerBrazoLibre(BRAZO_O, S, E, W, V3(-0.12, lerp(0.9, c, e), lerp(-0.2, -q, e)), V3(0, lerp(-0.2, -q, e), lerp(-1, -c, e)), 1.35); }
   // ---- la pinza y el celular de Maxi (Q2) ----
   if (pa === "Q2") { CABLE_P.visible = true; PINZA.visible = true; PINZA.scale.setScalar(1.25); PINZA.position.copy(APICE); PINZA.rotation.set(0.05, -0.15, 0.06); celEn(CEL_M, maxi, 0, [-0.08, -0.32, -0.06], 1.15); }
   // ---- pantallas ----
