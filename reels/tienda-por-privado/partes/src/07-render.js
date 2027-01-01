@@ -66,7 +66,7 @@ function renderAt(tIn) {
       if (pa === "P1p") { LUNA.visible = false; ETQ.visible = hilos[0].visible = hilos[1].visible = false; }
     }
     if (S.includes("m")) { const pr = poseMica(t, pa); mica.raiz.visible = true; if (pr.lampara) lampDos(mica, pr, { prendida: false, etq: t < T.ab4 + PASA[0] ? 0.12 : pr.giro }); else if (pr.tiron !== undefined) { pr.toma = pr.tiron; pr.suelta = 0; manoTela(mica, pr, u, 0, 0.0); } else mica.poner(pr); }
-    if (S.includes("w")) { const pr = poseWalter(t, pa); walter.raiz.visible = true; walter.poner(pr); if (pr.tapa > 0.25) { pr.manoD = L3([-0.27, 0.05, 0.16], aCuerpo(walter, walter.cabeza.localToWorld(V3(-0.05, 0.168, 0.4))), pr.tapa); walter.poner(pr); } }
+    if (S.includes("w")) { const pr = poseWalter(t, pa); walter.raiz.visible = true; walter.poner(pr); if (pr.tapa > 0.25) { pr.boca.ancho = 0.5; pr.manoD = L3([-0.27, 0.05, 0.16], aCuerpo(walter, walter.cabeza.localToWorld(V3(0.012, 0.165, 0.4))), pr.tapa); walter.poner(pr); } }
     if (S.includes("f")) EXTRAS.forEach((e, i) => { e.raiz.visible = true; e.poner(poseFila(i, t, pa)); });
     if (S.includes("p")) {
       const pp = posePaola(t, pa); paola.raiz.visible = true;

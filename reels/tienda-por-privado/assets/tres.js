@@ -676,7 +676,7 @@ function poseWalter(t, pa) {
     const pr = BASE(0.44, 0.84, -0.45, t, E_.amable), L = { x: MES.x, z: MES.z };
     if (pa === "Q2") { const s = eio(sg(t, T.w5b - 0.25, T.w5b + 0.08)); ver(pr, L, 1, 1.05); if (t > fin_("w5b", "w5") + 0.05) ver(pr, { x: -0.3, z: 0.42 }, eio(sg(t, fin_("w5b", "w5") + 0.05, fin_("w5b", "w5") + 0.25)) * 0.5); pr.manoD = L3(pr.manoD, [-0.24, 0.4, 0.27], s); pr.codoD = [-0.9, -0.8, -0.3]; pr.dedoD = s; return SPK(pr, ["w5b", "w5"]); }
     // se tapa la boca, mira a los costados, pregunta bajito
-    const tp = eo(sg(t, T.q2b - 0.02, T.q2b + 0.14)) * (1 - 0.75 * eio(sg(t, T.w12 - 0.16, T.w12 - 0.02))), a = pulso(t, T.q2b + 0.18, T.q2b + 0.34, 0.12), b = pulso(t, T.q2b + 0.42, T.q2b + 0.56, 0.12); cara(pr, E_.duda); pr.cejas = { alto: 0.85, ang: 0.6 }; pr.giro = -0.3; pr.cabeza = { giro: -0.55 * a + 0.6 * b, asiente: 0.04, ladea: 0.02 }; pr.ojos.x = -0.6 * a + 0.6 * b;
+    const tp = eo(sg(t, T.q2b - 0.16, T.q2b + 0.08)) * (1 - 0.75 * eio(sg(t, T.w12 - 0.16, T.w12 - 0.02))), a = pulso(t, T.q2b + 0.18, T.q2b + 0.34, 0.12), b = pulso(t, T.q2b + 0.42, T.q2b + 0.56, 0.12); cara(pr, E_.duda); pr.cejas = { alto: 0.85, ang: 0.6 }; pr.giro = -0.3; pr.cabeza = { giro: -0.55 * a + 0.6 * b, asiente: 0.04, ladea: 0.02 }; pr.ojos.x = -0.6 * a + 0.6 * b;
     pr.manoD = L3([-0.27, 0.05, 0.16], [-0.035, 0.655, 0.425], tp); pr.codoD = [-0.9, -0.6, 0.1]; pr.tapa = tp; const v = eio(sg(t, T.w12 - 0.2, T.w12)); ver(pr, { x: -0.3, z: 0.42 }, v, 1.46); pr.inclina = 0.02 + 0.06 * v; if (t > T.pa13 + 0.5) { cara(pr, E_.amable); ver(pr, { x: -0.3, z: 0.42 }, 1, 1.46); pr.manoD = L3([-0.09, 0.5, 0.36], [-0.27, 0.05, 0.16], eio(sg(t, T.pa13 + 0.5, T.pa13 + 0.8))); } return SPK(pr, ["w12", "w12", 0.55]);
   }
   if (pa === "Q4") { const pr = BASE(-0.79, 0.8, 0.3, t, E_.amable); ver(pr, HOST0, 1, 1.46, 0.95); if (t > T.pau && t < T.ab5) cara(pr, E_.duda); oreja(pr, t, 1); return pr; }
@@ -719,7 +719,7 @@ const ROT = {
 // ================= CÁMARA =================
 const CAM_C0 = () => [CAMP.x, 1.58, CAMP.z, CAMP.x, 1.58, 0, 46];     // EL ENCUADRE MADRE (P1, P2, P4, Q2, Q3 y Q4): fijo, el mismo al píxel
 const CAM_PIES = () => [0.42, 0.5, 2.3, 0.42, 0.47, 0, 46];           // los zapatos abajo de la tela: siempre el mismo
-const CAM_OIDO = (k) => [RX - 0.01, 1.46, lerp(3.62, 3.5, k), RX - 0.01, 1.4, 0, 40];
+const CAM_OIDO = (k) => [RX - 0.01, 1.46, lerp(3.62, 3.5, k), RX - 0.01, 1.47, 0, 40];
 const CAM_FILA = (k) => [-0.2, 3.5, lerp(6.45, 6.4, k), -0.2, 1.42, 1.1, 52];
 const CAM_P4C = (k) => [0.3, 1.5, lerp(2.95, 2.8, k), 0.58, 1.5, 0.46, 40];
 const CAM_LIV = (k) => [LX + lerp(0.4, 0.34, k), 1.34, lerp(2.25, 2.1, k), GS.x + 0.12, 1.12, GS.z, 46];
@@ -814,7 +814,7 @@ function renderAt(tIn) {
       if (pa === "P1p") { LUNA.visible = false; ETQ.visible = hilos[0].visible = hilos[1].visible = false; }
     }
     if (S.includes("m")) { const pr = poseMica(t, pa); mica.raiz.visible = true; if (pr.lampara) lampDos(mica, pr, { prendida: false, etq: t < T.ab4 + PASA[0] ? 0.12 : pr.giro }); else if (pr.tiron !== undefined) { pr.toma = pr.tiron; pr.suelta = 0; manoTela(mica, pr, u, 0, 0.0); } else mica.poner(pr); }
-    if (S.includes("w")) { const pr = poseWalter(t, pa); walter.raiz.visible = true; walter.poner(pr); if (pr.tapa > 0.25) { pr.manoD = L3([-0.27, 0.05, 0.16], aCuerpo(walter, walter.cabeza.localToWorld(V3(-0.05, 0.168, 0.4))), pr.tapa); walter.poner(pr); } }
+    if (S.includes("w")) { const pr = poseWalter(t, pa); walter.raiz.visible = true; walter.poner(pr); if (pr.tapa > 0.25) { pr.boca.ancho = 0.5; pr.manoD = L3([-0.27, 0.05, 0.16], aCuerpo(walter, walter.cabeza.localToWorld(V3(0.012, 0.165, 0.4))), pr.tapa); walter.poner(pr); } }
     if (S.includes("f")) EXTRAS.forEach((e, i) => { e.raiz.visible = true; e.poner(poseFila(i, t, pa)); });
     if (S.includes("p")) {
       const pp = posePaola(t, pa); paola.raiz.visible = true;

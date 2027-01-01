@@ -51,9 +51,18 @@ Voz-resto mínimo 12,5 LU (mediana 21,7); sin voz, máximo -31,2 LUFS. Líneas e
 - Armado: todos de perfil, la mano de Paola en el ojo al susurrar, caja y etiqueta atravesando a Walter en Q4, fila de ocho que se veía de a cuatro, colas de burbuja quebradas contra el borde, letrero con dos azules.
 - Pasada 1 (cada 0,5 s): Paola cortada en `CAM_PIES` mientras la tela se cerraba, burbuja de "Te lo digo" encima de TIENDAS ONLINE, chips pegados al letrero, la burbuja de Mica corría con ella, "PRIVADO" al ras de la tarjeta, cejas sobre el pelo en el cierre.
 - Pasada 2 (desde 0,25 + un cuadro por lado de cada corte): al final de P2 Paola se metía sola en el rincón mientras hablaba, Walter no se tapaba la boca, Mica tironeaba el aire, cabeza de Paola al ras en Q3.
-- `check`: 0 errores.
+- Pasada 3 (mp4 de 15 fps, 8 cuadros por corte y cada 0,5 s): Walter no llegaba a taparse la boca y la mano subía tarde; los planos al oído, con las cabezas muy bajas.
+- `check`: 0 errores (corrido antes de los últimos retoques de pose y cámara; repetirlo antes del render final).
+
+## Mp4 de REVISIÓN
+15 fps, 52,9 s, -13,9 LUFS, pico -3,1 dBTP, lineal, ~4 min; posterior al último cambio. Falta el de 30: `bash paso10.sh`.
 
 ## Dudoso
 - Nadie escuchó las voces (primero el "Mil" del susurro y "¿y estos nueve?").
 - Q4 son 8 s en el encuadre madre, a propósito; Walter y Mica quedan tapados a medias por Paola y Graciela hasta que ellas entran.
 - En Q3 y Q4 los nombres de las cajas no se leen en el general; se leen en Q3b y en la caja de Graciela.
+- Al entrar, el invitado pasa por detrás de Paola y se tapan un instante (1,9-2,0 · 21,6-21,7 · 47,7): hay que mirarlo a 30.
+- P2 (8,2-10,3): el brazo de Paola sigue en la tela por detrás de Graciela; puede leerse como una mano en su hombro.
+- Q3 (37,5-37,7): la mano de Mica acompaña la tela de lejos, no la agarra hasta el final.
+- P3: el rótulo tapa de la cintura para abajo a los que se van; los tres se ven cruzar por delante.
+- 46,0-46,6: Graciela queda casi de perfil al mirar a Mica.

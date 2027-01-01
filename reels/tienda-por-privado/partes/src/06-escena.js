@@ -16,7 +16,7 @@ const ROT = {
 // ================= CÁMARA =================
 const CAM_C0 = () => [CAMP.x, 1.58, CAMP.z, CAMP.x, 1.58, 0, 46];     // EL ENCUADRE MADRE (P1, P2, P4, Q2, Q3 y Q4): fijo, el mismo al píxel
 const CAM_PIES = () => [0.42, 0.5, 2.3, 0.42, 0.47, 0, 46];           // los zapatos abajo de la tela: siempre el mismo
-const CAM_OIDO = (k) => [RX - 0.01, 1.46, lerp(3.62, 3.5, k), RX - 0.01, 1.4, 0, 40];
+const CAM_OIDO = (k) => [RX - 0.01, 1.46, lerp(3.62, 3.5, k), RX - 0.01, 1.47, 0, 40];
 const CAM_FILA = (k) => [-0.2, 3.5, lerp(6.45, 6.4, k), -0.2, 1.42, 1.1, 52];
 const CAM_P4C = (k) => [0.3, 1.5, lerp(2.95, 2.8, k), 0.58, 1.5, 0.46, 40];
 const CAM_LIV = (k) => [LX + lerp(0.4, 0.34, k), 1.34, lerp(2.25, 2.1, k), GS.x + 0.12, 1.12, GS.z, 46];
