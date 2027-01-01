@@ -38,7 +38,8 @@ v 19-walter-b    w19 1.1                      # "¡Somos nosotros!"
 v 20-raul-a      r20 1.1 0.784:1.056:0.1      # "Walter, ¿cuánto falta?"
 v 21-walter-a    w21 1.0                       # "Diez minutos." (sobremesa; la música de la 02)
 v 22-raul-a      r22 1.0                       # "¿Los mismos diez?" (la de la 04)
-v 23-walter-d    w23 1.18 0.2:0.305:0.06 0.6:0.726:0.07               # "Estos son nuevos." (remate final)
+# (r1) las dos tomas nuevas (e, f) el STT las oyó "huevos": sigue la d, con las eses de "Estos son" fundidas y a 1,12
+ffmpeg -loglevel error -y -i partes/rec/23-walter-d.wav -filter_complex "[0]atrim=0:0.2,afade=t=out:st=0.18:d=0.02[a];anullsrc=r=48000:cl=mono,atrim=0:0.055[z];[0]atrim=0.305:0.592,asetpts=PTS-STARTPTS[b];[0]atrim=0.728,asetpts=PTS-STARTPTS[c];[b][c]acrossfade=d=0.025:c1=tri:c2=tri[bc];[a][z][bc]concat=n=3:v=0:a=1,atempo=1.12" -ar 48000 -ac 1 assets/voice/w23.wav   # "Estos son nuevos." (remate final)
 v 24-raul-b      r24 1.04 1.038:1.329:0.12     # "Comentá ESPERA y te mando cómo funciona."
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
@@ -47,6 +48,7 @@ for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i partes/tmp/n.wav -af "volume=$(echo "-16 - ($M)" | bc)dB,alimiter=limit=0.89:level=false" -ar 48000 -ac 1 $f
   python3 partes/entrada.py $f; python3 partes/desclic.py $f; python3 partes/deglitch.py $f $f > /dev/null   # (r1) el silenceremove de acá arriba vuelve a dejar la muestra en cero
 done
+ffmpeg -loglevel error -y -ss 0.115 -i assets/voice/w19.wav -af afade=t=in:d=0.008 partes/tmp/w19.wav && mv partes/tmp/w19.wav assets/voice/w19.wav   # (r1) el principio mudo
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};

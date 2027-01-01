@@ -11,7 +11,7 @@ Consultado el 01-01-2027. En pantalla y en la voz **no hay ningún dato externo*
 | Anotar cuántos son y elegir a quién sentar | TablesReady (leída): se registra el tamaño del grupo | NextMe (buscador): al liberarse una mesa de cuatro se ve el próximo grupo de cuatro. https://nextmeapp.com/blog/restaurant-operations/how-a-digital-waitlist-helps-restaurants-seat-more-guests-on-busy-nights/ |
 
 - No se nombra ni se muestra ninguna de estas marcas. No decir "somos los primeros" ni "ya se usa acá": no se buscó.
-- **Diferencia con esas:** varias muestran minutos estimados. Esta muestra mesas, a propósito. "Ve cuántas mesas faltan, no minutos inventados" habla de la respuesta a ojo de la parte 1: no usarlo contra otro producto.
+- **Diferencia con esas:** varias muestran minutos estimados. Esta muestra mesas, a propósito. El rótulo dice "Sabe cuántas mesas le faltan", sin comparar con nadie.
 
 ## Lo que no se encontró
 - **Que en Montevideo la gente espere en la vereda un sábado de noche:** dos búsquedas y ninguna fuente uruguaya que lo diga con esas palabras. El resumen de una guía brasileña (viajenaviagem.com, no se pudo abrir: error 403) dice que viernes y sábado de noche se llenan. El reel muestra una parrilla, no una estadística: no escribir "pasa en todas".
@@ -27,8 +27,8 @@ Consultado el 01-01-2027. En pantalla y en la voz **no hay ningún dato externo*
 
 ## Las cuentas del caso (inventadas)
 - **$ 1.500 por persona:** el ticket de la serie (`parrilla-comanda`, `parrilla-la-cuenta`, `parrilla-quien-trabaja`; el rango, en `parrilla-no-quedo/fuentes.md`). No decir "precio de mercado".
-- **3 grupos = 9 personas:** Walter y Susana 2 + Graciela y Héctor 2 + Leandro 5. **9 × 1.500 = $ 13.500.** En la parte 1 no se sentaron; en la 2, sí. Es venta que no se hizo, no ganancia: no escribir "perdiste".
-- **Tablet de las 22:00:** Nora 2 + Walter 2 + Graciela 2 + Leandro 5 = 4 grupos, 11 personas. A las 21:10 Walter tenía tres grupos de 2 antes; a las 22:00 queda uno, Nora.
+- **3 grupos = 9 personas:** Walter y Susana 2 + Graciela y Héctor 2 + Leandro 5. **9 × 1.500 = $ 13.500.** En la parte 1 se fueron; en la 2, a las 22:32, no se fue ninguno: Walter se sienta y los otros dos siguen en la lista. Es venta que no se hizo, no ganancia: no escribir "perdiste".
+- **Tablet de las 22:00:** Walter 2 + Graciela 2 + Leandro 5 = 3 grupos, 9 personas: los mismos del rótulo rojo. A las 21:10 Walter tenía tres mesas antes; a las 22:00 esos tres grupos ya se sentaron y queda primero. Espera hasta las 22:30 porque depende de que se levante la mesa 4.
 - **Los tres de adelante** también existían en la parte 1: se sentaron o se fueron antes, no se ven y no entran en los $ 13.500.
 
 ## Las horas

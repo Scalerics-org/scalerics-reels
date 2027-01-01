@@ -36,12 +36,14 @@ const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, 
 const PJ = {
   raul: mkP(ELENCO.raul), fabian: mkP({ ...ELENCO.fabian, chaleco: { color: 0x2c3f62, botones: C.cr, limpio: true } }),
   walter: mkP({ ...ELENCO.walter, corbata: null, camisa: 0x4f78a8, cuello: 0xdfe6ee, campera: null }), susana: mkP({ ...ELENCO.susana, camisa: 0x7f9a6c }),
-  graciela: mkP({ ...ELENCO.clienta, camisa: 0x8a6aa0, labios: 0xa8484f }), hector: mkP(ELENCO.hector), leandro: mkP(ELENCO.leandro), sabri: mkP(ELENCO.sabri), perez: mkP(ELENCO.perez),
+  graciela: mkP({ ...ELENCO.clienta, camisa: 0x8a6aa0, labios: 0xa8484f }), hector: mkP({ ...ELENCO.hector, chaleco: { ...ELENCO.hector.chaleco, limpio: true } }), leandro: mkP({ ...ELENCO.leandro, campera: null, chaleco: { color: 0x7d838c, botones: 0x5a606a, limpio: true } }), sabri: mkP(ELENCO.sabri), perez: mkP({ ...ELENCO.perez, mangas: "largas" }),
 };
 const { raul, fabian, walter, susana, graciela, hector, leandro, sabri, perez } = PJ;
 susana.ponerCampera(false);
 const TODOS = Object.values(PJ);
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
+// (r1) el saco de Leandro: la cáscara sin costuras del chaleco y las mangas del mismo gris (la campera del módulo se rompía en el cuello)
+{ const g = mat(0x7d838c, 0.8); for (const b of leandro.brazos) for (const m of [b.bola, b.sup1, b.codo, b.ante]) m.material = g; }
 const CASCO = crearCasco(0x365f28); sabri.cabeza.add(CASCO); CASCO.position.set(0, 0.306, -0.01);
 // el repasador al hombro de Raúl (Q5)
 const REPAS = new THREE.Group(); raul.cuerpo.add(REPAS);
@@ -69,7 +71,7 @@ const GL = {
 };
 const ROT_ = {
   plata: crearRotulo([["3 grupos sin sentarse", null, 70], ["$ 13.500", ROJO, 190], ["9 personas × $ 1.500", null, 66]], 60),
-  ve: crearRotulo([["Ve cuántas mesas faltan,", VERDE, 66], ["no minutos inventados", null, 62]], 60), esp: crearRotulo([["Esperaron lo mismo.", null, 68], ["No se fueron.", VERDE, 84], ["$ 13.500", VERDE, 150]], 60),
+  ve: crearRotulo([["Sabe cuántas mesas", VERDE, 78], ["le faltan", null, 78]], 60), esp: crearRotulo([["La misma espera.", null, 76], ["$ 13.500", VERDE, 170], ["que no se fueron", VERDE, 76]], 60),
 };
 // el aviso (Q3): la tarjeta al lado del celular
 const AVISO = crearTarjeta(860, 470, (x, w, h) => { x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = "#16243d"; x.fillRect(0, 0, w, 112); x.fillStyle = "#5ce611"; x.font = F(900, 60); x.fillText("Parrilla Raúl", 40, 60); x.fillStyle = "#0b1220"; x.textAlign = "center"; ajustar(x, "Tu mesa está lista", 900, 92, w - 60); x.fillText("Tu mesa está lista", w / 2, 208); x.fillStyle = "#5ce611"; rr(x, 40, 300, 330, 130, 36); x.fillStyle = "#d9d7c9"; rr(x, 400, 300, 420, 130, 36); x.fillStyle = "#0b1220"; x.font = F(900, 72); x.fillText("Voy", 205, 370); x.font = F(800, 62); x.fillText("Ya no voy", 610, 370); });

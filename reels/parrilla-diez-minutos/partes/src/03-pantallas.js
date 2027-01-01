@@ -67,8 +67,7 @@ function dibCelular(x, W, H, t) {
   }
   const s = popS(t, T.num - 0.06);
   x.fillStyle = G_; x.fillRect(0, 262, W, 150); txt(x, "Estás en la lista", 54, 342, 900, 82, NV, "left", 690); tilde(x, W - 104, 340, 78, NV, 20);
-  txt(x, "Walter · Mesa para 2", W / 2, 492, 800, 76, NV, "center", W - 90);
-  escalar(x, W / 2, 790, s, () => { x.fillStyle = NV; rr(x, 190, 560, W - 380, 470, 70); x.fillStyle = G_; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 500); x.fillText("3", W / 2, 822); x.textAlign = "left"; });
+  escalar(x, W / 2, 740, s, () => { x.fillStyle = NV; rr(x, 160, 462, W - 320, 550, 76); x.fillStyle = G_; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 580); x.fillText("3", W / 2, 778); x.textAlign = "left"; });
   txt(x, "mesas antes que vos", W / 2, 1110, 900, 84, NV, "center", W - 70);
   x.fillStyle = "#d9d7c9"; rr(x, 40, 1192, W - 80, 250, 36); txt(x, "Andá a dar una vuelta:", W / 2, 1272, 800, 68, NV, "center", W - 120); txt(x, "te avisamos.", W / 2, 1362, 800, 68, NV, "center", W - 120);
 }
@@ -77,11 +76,11 @@ function dibTablet(x, W, H, t) {
   x.fillStyle = CR_; x.fillRect(0, 0, W, H);
   if (t < T.q3i) {
     x.fillStyle = NV2; x.fillRect(0, 0, W, 170); x.fillStyle = G_; x.fillRect(0, 170, W, 12); txt(x, "En espera", 44, 92, 900, 92, CR_); txt(x, "22:00", W - 44, 92, 900, 92, G_, "right");
-    txt(x, "4 grupos", W / 2, 330, 900, 218, NV, "center", W - 60); txt(x, "11 personas", W / 2, 496, 800, 96, "#2f7a0c", "center");
-    [["Nora", 2], ["Walter", 2], ["Graciela", 2], ["Leandro", 5]].forEach(([n, k], i) => { const Y = 590 + i * 202, a = T.q2i + 0.3 + i * 0.12, s = 0.96 + 0.04 * bk(sg(t, a, a + 0.16)), on = t >= a; escalar(x, W / 2, Y + 90, s, () => { tarj(x, 34, Y, W - 68, 180, on ? "#ffffff" : "#f6f4ea", on ? GD_ : "#c9c6b6", 7, 34); x.fillStyle = NV2; x.beginPath(); x.arc(126, Y + 90, 56, 0, 7); x.fill(); txt(x, String(i + 1), 126, Y + 96, 900, 72, G_, "center"); txt(x, n, 214, Y + 96, 900, 100, NV); txt(x, String(k), W - 78, Y + 96, 900, 108, NV, "right"); }); });
+    txt(x, "3 grupos", W / 2, 330, 900, 218, NV, "center", W - 60); txt(x, "9 personas", W / 2, 496, 800, 96, "#2f7a0c", "center");
+    [["Walter", 2], ["Graciela", 2], ["Leandro", 5]].forEach(([n, k], i) => { const Y = 606 + i * 262, a = T.q2i + 0.3 + i * 0.12, s = 0.96 + 0.04 * bk(sg(t, a, a + 0.16)), on = t >= a; escalar(x, W / 2, Y + 115, s, () => { tarj(x, 34, Y, W - 68, 232, on ? "#ffffff" : "#f6f4ea", on ? GD_ : "#c9c6b6", 7, 34); x.fillStyle = NV2; x.beginPath(); x.arc(138, Y + 116, 68, 0, 7); x.fill(); txt(x, String(i + 1), 138, Y + 123, 900, 88, G_, "center"); txt(x, n, 236, Y + 123, 900, 110, NV); txt(x, String(k), W - 84, Y + 123, 900, 136, NV, "right"); }); });
     return;
   }
-  x.fillStyle = G_; x.fillRect(0, 0, W, 330); txt(x, "Mesa 4 libre", W / 2, 128, 900, 138, NV, "center", W - 70); txt(x, "2 lugares", W / 2, 254, 800, 84, NV, "center");
+  x.fillStyle = G_; x.fillRect(0, 0, W, 330); txt(x, "Mesa 4 libre", W / 2, 128, 900, 138, NV, "center", W - 70); txt(x, "22:30 · 2 lugares", W / 2, 254, 800, 84, NV, "center");
   txt(x, "Le toca a", W / 2, 430, 800, 92, GR_, "center"); tarj(x, 34, 500, W - 68, 400, "#ffffff", GD_, 10, 50); txt(x, "Walter · 2", W / 2, 712, 900, 170, NV, "center", W - 190);
   const e = t >= T.avisa + 0.08; escalar(x, W / 2, 1120, toqueT(t, T.avisa), () => { x.fillStyle = e ? NV : G_; rr(x, 34, 990, W - 68, 270, 56); x.strokeStyle = e ? G_ : NV; x.lineWidth = 11; x.beginPath(); x.roundRect(34, 990, W - 68, 270, 56); x.stroke(); txt(x, e ? "Avisado" : "Avisar", W / 2 - (e ? 80 : 0), 1132, 900, e ? 132 : 150, e ? G_ : NV, "center"); if (e) tilde(x, W / 2 + 320, 1124, 96, G_, 24); });
   onda(x, 545, 1125, t, T.avisa);

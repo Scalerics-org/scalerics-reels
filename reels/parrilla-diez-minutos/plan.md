@@ -56,7 +56,7 @@ Burbujas ≥ 48 px; chips ≥ 46 px; rótulos ≥ 48 px; interfaz ≥ 46 px y el
 | **P7** 15,6-21,6 | `CAM_V2`: más cerca, la puerta a la derecha y los dos con la caja abierta a la izquierda. La puerta se abre, 10 (1,0) · los dos mastican (0,8) · medio de Fabián con la caja en primer término, 11 (1,4) · medio de Walter con la porción, 12 (1,0) · general: el rótulo | "22:30." "Diez minutos." ≥ 110 px. Rótulo en tres renglones, "$ 13.500" ≥ 170 px, desde el final de la 12 |
 | **Cartel** 21,6-24,0 | - | "Una lista" / "de espera" / "más tarde…" |
 | **Q1** 24,0-31,2 | `CAM_V` con el cartel en la puerta, 01 (0,9), el amague (0,4), 14 (1,0) · celular a pantalla llena (3,1) · `CAM_V2` a dos, 15 (0,8), 16 (1,0) | "3" ≥ 420 px. Rótulo verde con la 16 |
-| **Q2** 31,2-35,6 | `CAM_V` vacía 0,3 s; se asoma Raúl, 17 (1,1); Fabián por el otro lado del marco, 18 (1,0) · tablet (1,9) | Chip "22:00." Sin el chip de los diez. "4 grupos" ≥ 200 px |
+| **Q2** 31,2-35,6 | `CAM_V` vacía 0,3 s; se asoma Raúl, 17 (1,1); Fabián por el otro lado del marco, 18 (1,0) · tablet (1,9) | Chip "22:00." Sin el chip de los diez. "3 grupos" ≥ 200 px |
 | **Q3** 35,6-39,2 | Tablet (1,5) · el banco: los dos sentados, farol arriba; vibra; Walter se para, 19 (1,1) | Chip "22:30." El aviso como tarjeta al lado del celular: "Tu mesa está lista" ≥ 80 px |
 | **Q4** 39,2-41,4 | `CAM_V2` idéntico a P7, 10 (1,0) y 09 (0,6) pegada | Chip "22:32." Rótulo verde |
 | **Q4b** 41,4-42,9 | Tablet, push-in | Chip "23:20." "$ 13.500" ≥ 150 px |
@@ -67,8 +67,8 @@ Burbujas ≥ 48 px; chips ≥ 46 px; rótulos ≥ 48 px; interfaz ≥ 46 px y el
 
 ## Pantallas (textos exactos)
 1. **Celular (Q1), una por vez:** "Lista de espera" · "Parrilla Raúl" · "Nombre" "Walter" · "¿Cuántos son?" · [1] [2] [3] [4] [5+] · [Anotarme] → "Walter, estás en la lista ✓" · "Mesa para 2" · **"3"** · "mesas antes que vos" · "Andá a dar una vuelta: te avisamos."
-2. **Tablet (Q2):** "En espera · 22:00" · **"4 grupos"** · "11 personas" · "Nora · 2" · "Walter · 2" · "Graciela · 2" · "Leandro · 5".
-3. **Tablet (Q3):** "Mesa 4 libre" · "2 lugares" · "Le toca a" · **"Walter · 2"** · [Avisar] → "Avisado ✓".
+2. **Tablet (Q2):** "En espera · 22:00" · **"3 grupos"** · "9 personas" · "Walter · 2" · "Graciela · 2" · "Leandro · 5".
+3. **Tablet (Q3):** "Mesa 4 libre" · "22:30 · 2 lugares" · "Le toca a" · **"Walter · 2"** · [Avisar] → "Avisado ✓".
 4. **Aviso (Q3):** "Parrilla Raúl" · **"Tu mesa está lista"** · [Voy] [Ya no voy].
 5. **Tablet (Q4b):** "Se sentaron" · "Walter · 2 · mesa 4 ✓" · "Graciela · 2 · mesa 7 ✓" · "Leandro · 5 · mesa 9 ✓" · **"$ 13.500"**.
 6. **Cartel de la puerta:** "¿Hay espera?" · el código · "Anotate acá". El código es un dibujo que no lleva a ningún lado (como en `parrilla-no-quedo`).

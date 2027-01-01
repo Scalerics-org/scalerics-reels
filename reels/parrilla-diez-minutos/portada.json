@@ -12,6 +12,6 @@
  "fondo": "#0b1220; } .velo { background: linear-gradient(180deg, rgba(11,18,32,.35) 0%, rgba(11,18,32,0) 12%, rgba(11,18,32,0) 48%, rgba(11,18,32,.96) 62%, rgba(11,18,32,1) 100%) !important; } :root { --nada: 0",
  "fondo_limpio": "portada-src/fondo-limpio.png",
  "interlineado": 1.05,
- "separacion": 12,
+ "separacion": 34,
  "escala_grande": 0.92
 }
