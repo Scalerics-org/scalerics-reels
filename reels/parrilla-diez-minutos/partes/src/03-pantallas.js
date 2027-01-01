@@ -63,7 +63,7 @@ function dibCelular(x, W, H, t) {
     const e = t >= T.tocN; BOT.forEach(([n, cx], i) => { const si = e && n === 2; escalar(x, cx, 830, n === 2 ? toqueT(t, T.tocN) : 1, () => { tarj(x, cx - 78, 732, 156, 196, si ? G_ : "#ffffff", si ? NV : "#b4b2a3", si ? 9 : 7, 30); txt(x, String(n), cx, 836, 900, n === "5+" ? 88 : 112, NV, "center", 140); }); });
     onda(x, BOT[1][1], 830, t, T.tocN);
     escalar(x, W / 2, 1100, toqueT(t, T.tocA), () => { x.fillStyle = e ? G_ : "#c9d9bd"; rr(x, 44, 1000, W - 88, 200, 44); if (e) { x.strokeStyle = NV; x.lineWidth = 9; x.beginPath(); x.roundRect(44, 1000, W - 88, 200, 44); x.stroke(); } txt(x, "Anotarme", W / 2, 1106, 900, 112, e ? NV : "#6b7a62", "center"); });
-    onda(x, W / 2, 1100, t, T.tocA); txt(x, "Sin bajar nada.", W / 2, 1310, 700, 60, GR_, "center"); return;
+    onda(x, 545, 1085, t, T.tocA); txt(x, "Sin bajar nada.", W / 2, 1310, 700, 60, GR_, "center"); return;
   }
   const s = popS(t, T.num - 0.06);
   x.fillStyle = G_; x.fillRect(0, 262, W, 150); txt(x, "Estás en la lista", 54, 342, 900, 82, NV, "left", 690); tilde(x, W - 104, 340, 78, NV, 20);
@@ -84,7 +84,7 @@ function dibTablet(x, W, H, t) {
   x.fillStyle = G_; x.fillRect(0, 0, W, 330); txt(x, "Mesa 4 libre", W / 2, 128, 900, 138, NV, "center", W - 70); txt(x, "2 lugares", W / 2, 254, 800, 84, NV, "center");
   txt(x, "Le toca a", W / 2, 430, 800, 92, GR_, "center"); tarj(x, 34, 500, W - 68, 400, "#ffffff", GD_, 10, 50); txt(x, "Walter · 2", W / 2, 712, 900, 170, NV, "center", W - 190);
   const e = t >= T.avisa + 0.08; escalar(x, W / 2, 1120, toqueT(t, T.avisa), () => { x.fillStyle = e ? NV : G_; rr(x, 34, 990, W - 68, 270, 56); x.strokeStyle = e ? G_ : NV; x.lineWidth = 11; x.beginPath(); x.roundRect(34, 990, W - 68, 270, 56); x.stroke(); txt(x, e ? "Avisado" : "Avisar", W / 2 - (e ? 80 : 0), 1132, 900, e ? 132 : 150, e ? G_ : NV, "center"); if (e) tilde(x, W / 2 + 320, 1124, 96, G_, 24); });
-  onda(x, W / 2, 1120, t, T.avisa);
+  onda(x, 545, 1125, t, T.avisa);
 }
 const DIB = { celular: dibCelular, tablet: dibTablet };
 // los aparatos en 3D: el celular de Walter (la lista), el aviso, y la tablet de Fabián (de atrás)

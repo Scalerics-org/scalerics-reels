@@ -113,7 +113,7 @@ function renderAt(tIn) {
     if (pa === "Q1") { suelta("falta", walter, T.w1b, 360, 610, T.f14 - 0.05, -40); suelta("f14", fabian, T.f14, 400, 600); }
     if (pa === "Q1b") { suelta("w15", walter, T.w15, 340, 500, T.f16 - 0.05, -40); suelta("f16", fabian, T.f16, 440, 500); rot(ROT_.ve, T.f16 + 0.2, 1560); }
     if (pa === "Q2") { suelta("r17", raul, T.r17, 320, 600, T.f18 - 0.05); suelta("f18", fabian, T.f18, 720, 600); }
-    if (pa === "Q3b") { if (t < T.w19 - 0.05) { if (t >= T.q3b + 0.1) ponerGlobo(AVISO, 540, 560, ent(T.q3b + 0.1), null, 2); } else habla("w19", walter, T.w19, { dx: 60 }); }
+    if (pa === "Q3b") { if (t < T.w19 - 0.17) { if (t >= T.q3b + 0.1) ponerGlobo(AVISO, 540, 560, ent(T.q3b + 0.1), null, 2); } else habla("w19", walter, T.w19 - 0.06, { dx: 60 }); }
     if (pa === "Q4") { habla("f10", fabian, T.f10b, { hasta: T.w9b - 0.05 }); habla("w9", walter, T.w9b); rot(ROT_.esp, T.rot4, 1480); }
     if (pa === "Q5") { const c = T.r20 + 0.5; habla("r20a", raul, T.r20, { hasta: c }); habla("r20", raul, c + 0.04, { hasta: T.w21 - 0.05 }); habla("w21", walter, T.w21, { dx: -60 }); }
     if (pa === "Q5r") habla("r22", raul, T.r22);

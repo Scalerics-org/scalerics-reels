@@ -54,7 +54,7 @@ const REPAS = new THREE.Group(); raul.cuerpo.add(REPAS);
 const SL = { fabian: [-0.34, 0.12], graciela: [0.46, 0.62], hector: [1.12, 0.56], walter: [-0.62, 2.75], susana: [0.1, 2.8], leandro: [0.84, 2.7] };
 const PX = (k) => ({ x: XC + SL[k][0], z: SL[k][1] });
 // al lado de la puerta (P6, P7, Q4): Walter y Susana delante de la vidriera; Fabián o Sabri a la derecha
-const S7 = { walter: { x: XC - 1.58, z: 1.5 }, susana: { x: XC - 0.9, z: 1.55 }, fabian: { x: XC - 0.16, z: 0.7 }, sabri: { x: XC - 0.18, z: 1.5 } };
+const S7 = { walter: { x: XC - 1.58, z: 1.5 }, susana: { x: XC - 0.9, z: 1.55 }, fabian: { x: XC - 0.16, z: 0.7 }, sabri: { x: XC - 0.1, z: 1.78 } };
 const RAUL_G = { x: -1.06, z: -2.6 }, FAB_C = { x: -0.36, z: -2.6 }, RAUL_5 = { x: 0, z: 0.3 }, RAUL_C = { x: -0.95, z: -1.12 };
 // ================= GLOBOS Y RÓTULOS =================
 const ROJO = "#e98a7f", VERDE = "#5ce611";

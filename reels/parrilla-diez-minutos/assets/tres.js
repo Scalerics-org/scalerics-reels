@@ -912,7 +912,7 @@ function dibCelular(x, W, H, t) {
     const e = t >= T.tocN; BOT.forEach(([n, cx], i) => { const si = e && n === 2; escalar(x, cx, 830, n === 2 ? toqueT(t, T.tocN) : 1, () => { tarj(x, cx - 78, 732, 156, 196, si ? G_ : "#ffffff", si ? NV : "#b4b2a3", si ? 9 : 7, 30); txt(x, String(n), cx, 836, 900, n === "5+" ? 88 : 112, NV, "center", 140); }); });
     onda(x, BOT[1][1], 830, t, T.tocN);
     escalar(x, W / 2, 1100, toqueT(t, T.tocA), () => { x.fillStyle = e ? G_ : "#c9d9bd"; rr(x, 44, 1000, W - 88, 200, 44); if (e) { x.strokeStyle = NV; x.lineWidth = 9; x.beginPath(); x.roundRect(44, 1000, W - 88, 200, 44); x.stroke(); } txt(x, "Anotarme", W / 2, 1106, 900, 112, e ? NV : "#6b7a62", "center"); });
-    onda(x, W / 2, 1100, t, T.tocA); txt(x, "Sin bajar nada.", W / 2, 1310, 700, 60, GR_, "center"); return;
+    onda(x, 545, 1085, t, T.tocA); txt(x, "Sin bajar nada.", W / 2, 1310, 700, 60, GR_, "center"); return;
   }
   const s = popS(t, T.num - 0.06);
   x.fillStyle = G_; x.fillRect(0, 262, W, 150); txt(x, "Estás en la lista", 54, 342, 900, 82, NV, "left", 690); tilde(x, W - 104, 340, 78, NV, 20);
@@ -933,7 +933,7 @@ function dibTablet(x, W, H, t) {
   x.fillStyle = G_; x.fillRect(0, 0, W, 330); txt(x, "Mesa 4 libre", W / 2, 128, 900, 138, NV, "center", W - 70); txt(x, "2 lugares", W / 2, 254, 800, 84, NV, "center");
   txt(x, "Le toca a", W / 2, 430, 800, 92, GR_, "center"); tarj(x, 34, 500, W - 68, 400, "#ffffff", GD_, 10, 50); txt(x, "Walter · 2", W / 2, 712, 900, 170, NV, "center", W - 190);
   const e = t >= T.avisa + 0.08; escalar(x, W / 2, 1120, toqueT(t, T.avisa), () => { x.fillStyle = e ? NV : G_; rr(x, 34, 990, W - 68, 270, 56); x.strokeStyle = e ? G_ : NV; x.lineWidth = 11; x.beginPath(); x.roundRect(34, 990, W - 68, 270, 56); x.stroke(); txt(x, e ? "Avisado" : "Avisar", W / 2 - (e ? 80 : 0), 1132, 900, e ? 132 : 150, e ? G_ : NV, "center"); if (e) tilde(x, W / 2 + 320, 1124, 96, G_, 24); });
-  onda(x, W / 2, 1120, t, T.avisa);
+  onda(x, 545, 1125, t, T.avisa);
 }
 const DIB = { celular: dibCelular, tablet: dibTablet };
 // los aparatos en 3D: el celular de Walter (la lista), el aviso, y la tablet de Fabián (de atrás)
@@ -999,7 +999,7 @@ const REPAS = new THREE.Group(); raul.cuerpo.add(REPAS);
 const SL = { fabian: [-0.34, 0.12], graciela: [0.46, 0.62], hector: [1.12, 0.56], walter: [-0.62, 2.75], susana: [0.1, 2.8], leandro: [0.84, 2.7] };
 const PX = (k) => ({ x: XC + SL[k][0], z: SL[k][1] });
 // al lado de la puerta (P6, P7, Q4): Walter y Susana delante de la vidriera; Fabián o Sabri a la derecha
-const S7 = { walter: { x: XC - 1.58, z: 1.5 }, susana: { x: XC - 0.9, z: 1.55 }, fabian: { x: XC - 0.16, z: 0.7 }, sabri: { x: XC - 0.18, z: 1.5 } };
+const S7 = { walter: { x: XC - 1.58, z: 1.5 }, susana: { x: XC - 0.9, z: 1.55 }, fabian: { x: XC - 0.16, z: 0.7 }, sabri: { x: XC - 0.1, z: 1.78 } };
 const RAUL_G = { x: -1.06, z: -2.6 }, FAB_C = { x: -0.36, z: -2.6 }, RAUL_5 = { x: 0, z: 0.3 }, RAUL_C = { x: -0.95, z: -1.12 };
 // ================= GLOBOS Y RÓTULOS =================
 const ROJO = "#e98a7f", VERDE = "#5ce611";
@@ -1157,7 +1157,7 @@ function pose7(k, t, pa) {
   if (pa === "P7w") { pr.giro = 0.5; pr.cabeza.giro = 0.05; if (t > T.w12 - 0.16) cara(pr, { ...E_.pena, ojos: { ...E_.pena.ojos, x: 0.45, y: 0.1 } }); SPK(pr, [T.w12, "w12", 0.6]); }
   return pr;
 }
-function poseSabri(t) { const u = eo(sg(t, T.p6 - 0.5, T.p6 + 0.42)), p = S7.sabri, pr = BASE(lerp(p.x + 1.9, p.x, u), p.z, lerp(-1.3, -0.62, eio(sg(t, T.p6 + 0.1, T.p6 + 0.45))), t); pr.paso = 0.9 * (1 - sg(t, T.p6 + 0.25, T.p6 + 0.45)); pr.pasoVel = 11; pr.cabeza = { giro: 0.12, asiente: -0.02, ladea: 0.02 }; cara(pr, E_.bien); pr.ojos.x = -0.5; pr.manoI = [0.2, 0.24, 0.34]; pr.manoD = [-0.2, 0.24, 0.34]; pr.codoI = CODO_I; pr.codoD = CODO_D; SPK(pr, [T.sa8, "sa8", 0.7]); return pr; }
+function poseSabri(t) { const u = eo(sg(t, T.p6 - 0.5, T.p6 + 0.42)), p = S7.sabri, pr = BASE(lerp(p.x + 1.9, p.x, u), p.z, lerp(-1.15, -0.5, eio(sg(t, T.p6 + 0.1, T.p6 + 0.45))), t); pr.paso = 0.9 * (1 - sg(t, T.p6 + 0.25, T.p6 + 0.45)); pr.pasoVel = 11; pr.cabeza = { giro: 0.12, asiente: -0.02, ladea: 0.02 }; cara(pr, E_.bien); pr.ojos.x = -0.5; pr.manoI = [0.2, 0.24, 0.34]; pr.manoD = [-0.2, 0.24, 0.34]; pr.codoI = CODO_I; pr.codoD = CODO_D; SPK(pr, [T.sa8, "sa8", 0.7]); return pr; }
 // ---- el banco: sentados de verdad (rodilla a 90°, los pies en el piso) ----
 function poseBanco(k, t) {
   const w = k === "walter", per = PJ[k], pr = BASE(BANCO.x + (w ? -0.42 : 0.38), BANCO.z + 0.02, w ? 0.12 : -0.14, t), alto = per.cfg.alto ?? 1; perAct = per; pr.y = 0.31 - per.CADERA * alto; pr.sentado = 1; pr.inclina = -0.06; cara(pr, E_.bien); pr.respira = 1;
@@ -1204,12 +1204,13 @@ function poseRaul(t, pa) {
   perAct = raul;
   if (pa === "P4" || pa === "P4r") {
     const cam = pa === "P4" ? CAM_2D : CAM_R, pr = parado(RAUL_G, t, cam, { x: RAUL_G.x, z: 0 }, 0.4, V3(-0.9, 0.95, -1.95), E_.neutra, 1.42); pr.manoD = manoMundo(raul, pr, PIN_H(t)); pr.codoD = [-1, -0.3, -0.1]; pr.manoI = [0.24, 0.24, 0.28]; pr.codoI = [1, -0.3, -0.3];
-    if (pa === "P4") { const carne = V3(-1.0, 0.9, -1.85), F_ = V3(FAB_C.x, 1.45, FAB_C.z + 0.35), SALA = V3(0.9, 1.35, 1.0); mm(pr, carne, F_, t, T.f6 + 0.15, T.f6 + 0.4, 0.9, 1.42); if (t > T.f6 + 0.9) mm(pr, F_, SALA, t, T.f6 + 0.95, T.f6 + 1.25, 0.9, 1.42); cara(pr, t > T.f6 + 0.3 ? E_.duda : E_.neutra); }
+    if (pa === "P4") { const carne = V3(-1.0, 0.9, -1.85), F_ = V3(FAB_C.x, 1.45, FAB_C.z + 0.35), SALA = V3(0.9, 1.35, 1.0); mm(pr, carne, F_, t, T.f6 + 0.15, T.f6 + 0.4, 0.9, 1.42); if (t > T.f6 + 0.9) mm(pr, F_, SALA, t, T.f6 + 0.95, T.f6 + 1.25, 0.9, 1.42); cara(pr, t > T.f6 + 0.3 ? E_.duda : E_.neutra); if (pr.cabeza.asiente > 0.2) { pr.ojos.y = -0.8; pr.cabeza.asiente = 0.2; } }
     else { const S_ = V3(0.5, 1.4, 1.0); ponMira(pr, mira(pr, S_, 0.9, 1.42)); cara(pr, PIENSA); const u = eio(sg(t, T.r7 - 0.02, T.r7 + 0.2)); void u; if (t > T.r7 + 0.5) mm(pr, S_, V3(FAB_C.x, 1.45, FAB_C.z + 0.5), t, T.r7 + 0.5, T.r7 + 0.75, 0.9, 1.42); SPK(pr, [T.r7, "r7", 0.65]); }
     return pr;
   }
-  if (pa === "Q2") { // se asoma, mira a un lado y al otro: no hay nadie
-    const u = eo(sg(t, T.q2 + 0.02, T.q2 + 0.3)), pr = BASE(XC - 0.42, lerp(-0.6, 0.26, u), 0, t); pr.y = UMB; COSTADO(pr); pr.inclina = 0.08; const g = lerp(0, -0.62, eio(sg(t, T.q2 + 0.14, T.q2 + 0.32))) + 1.2 * eio(sg(t, T.r17 + 0.02, T.r17 + 0.3)), v = eio(sg(t, T.r17 + 0.45, T.r17 + 0.65)); pr.cabeza = { giro: lerp(g, 0.05, v), asiente: 0.04, ladea: 0 }; cara(pr, TEME); pr.ojos.x = lerp(cl(g, -0.5, 0.5), 0, v); pr.ojos.y = -0.1; if (t > T.f18 - 0.1) { const q = eio(sg(t, T.f18 - 0.1, T.f18 + 0.12)); pr.cabeza.giro = lerp(0.05, 0.42, q); pr.ojos.x = lerp(0, 0.5, q); cara(pr, { ...E_.duda, ojos: { ...E_.duda.ojos, x: pr.ojos.x } }); }
+  if (pa === "Q2") { // la vereda vacía un instante; se asoma, mira a un lado y al otro: no hay nadie
+    if (t < T.q2 + 0.17) return null;
+    const u = eo(sg(t, T.q2 + 0.15, T.q2 + 0.4)), pr = BASE(XC - 0.42, lerp(-0.9, 0.26, u), 0, t); pr.y = UMB; COSTADO(pr); pr.inclina = 0.08; const g = lerp(0, -0.62, eio(sg(t, T.q2 + 0.26, T.q2 + 0.44))) + 1.2 * eio(sg(t, T.r17 + 0.02, T.r17 + 0.3)), v = eio(sg(t, T.r17 + 0.45, T.r17 + 0.65)); pr.cabeza = { giro: lerp(g, 0.05, v), asiente: 0.04, ladea: 0 }; cara(pr, TEME); pr.ojos.x = lerp(cl(g, -0.5, 0.5), 0, v); pr.ojos.y = -0.1; if (t > T.f18 - 0.1) { const q = eio(sg(t, T.f18 - 0.1, T.f18 + 0.12)); pr.cabeza.giro = lerp(0.05, 0.42, q); pr.ojos.x = lerp(0, 0.5, q); cara(pr, { ...E_.duda, ojos: { ...E_.duda.ojos, x: pr.ojos.x } }); }
     pr.manoD = [-0.24, 0.24, 0.3]; pr.codoD = CODO_D; SPK(pr, [T.r17, "r17", 0.65]); return pr;
   }
   if (pa === "Q5" || pa === "Q5r") {
@@ -1351,7 +1352,7 @@ function renderAt(tIn) {
     if (pa === "Q1") { suelta("falta", walter, T.w1b, 360, 610, T.f14 - 0.05, -40); suelta("f14", fabian, T.f14, 400, 600); }
     if (pa === "Q1b") { suelta("w15", walter, T.w15, 340, 500, T.f16 - 0.05, -40); suelta("f16", fabian, T.f16, 440, 500); rot(ROT_.ve, T.f16 + 0.2, 1560); }
     if (pa === "Q2") { suelta("r17", raul, T.r17, 320, 600, T.f18 - 0.05); suelta("f18", fabian, T.f18, 720, 600); }
-    if (pa === "Q3b") { if (t < T.w19 - 0.05) { if (t >= T.q3b + 0.1) ponerGlobo(AVISO, 540, 560, ent(T.q3b + 0.1), null, 2); } else habla("w19", walter, T.w19, { dx: 60 }); }
+    if (pa === "Q3b") { if (t < T.w19 - 0.17) { if (t >= T.q3b + 0.1) ponerGlobo(AVISO, 540, 560, ent(T.q3b + 0.1), null, 2); } else habla("w19", walter, T.w19 - 0.06, { dx: 60 }); }
     if (pa === "Q4") { habla("f10", fabian, T.f10b, { hasta: T.w9b - 0.05 }); habla("w9", walter, T.w9b); rot(ROT_.esp, T.rot4, 1480); }
     if (pa === "Q5") { const c = T.r20 + 0.5; habla("r20a", raul, T.r20, { hasta: c }); habla("r20", raul, c + 0.04, { hasta: T.w21 - 0.05 }); habla("w21", walter, T.w21, { dx: -60 }); }
     if (pa === "Q5r") habla("r22", raul, T.r22);

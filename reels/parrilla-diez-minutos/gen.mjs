@@ -138,7 +138,7 @@ const CHIPS = [   // [id, desde, hasta, texto, clase, px, ancho, entra con salto
   ["s02-hora", T.p2, T.p3, "21:30.", "hora", 92], ["s03-hora", T.p3, T.p4, "21:50.", "hora", 92],
   ["s05-hora", T.p5, T.p6, "22:15.", "hora", 92], ["s06-hora", T.p6, T.p7, "22:25.", "hora", 92], ["s07-hora", T.p7, P1, "22:30.", "hora", 92],
   ["s11-faltan", Math.max(T.sube, T.f2), T.p4, "Faltan: 10 min", "faltan verde", 54], ["s12-faltan", T.p5, T.w12, "Faltan: 10 min", "faltan verde quieto", 54],
-  ["s21-hora", r2(P2 - 0.16), T.q1i, "Otro sábado, 21:10.", "hora verde ancho", 56], ["s22-hora", T.q1b, T.q2, "21:10.", "hora verde", 92], ["s23-hora", T.q2, T.q2i, "22:00.", "hora verde", 92],
+  ["s21-hora", r2(P2 - 0.09), T.q1i, "Otro sábado, 21:10.", "hora verde ancho", 56], ["s22-hora", T.q1b, T.q2, "21:10.", "hora verde", 92], ["s23-hora", T.q2, T.q2i, "22:00.", "hora verde", 92],
   ["s24-hora", T.q3b, T.q4, "22:30.", "hora verde", 92], ["s25-hora", T.q4, T.q5, "22:32.", "hora verde", 92], ["s26-hora", T.q5, T.c, "0:40.", "hora verde", 92],
 ];
 for (const [id, ini0, fin0, txt, cls, px] of CHIPS) {
@@ -222,10 +222,10 @@ for (const [id, ini0, fin0, txt, cls, px] of CHIPS) {
     P .sel { position: relative; display: inline-block; padding: 0 30px; margin-top: 4px; }
     P .sel b { position: absolute; inset: -12px 0 -4px; background: ${G}; border: 8px solid ${NAVY}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }
-    P .c { margin-top: 10px; font: 700 52px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
+    P .c { margin-top: 20px; font: 700 52px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
     html: `      <div class="banda"></div><div class="caja"><div class="a">Comentá</div><div class="tx"><span class="sel"><b></b><em>ESPERA</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu parrilla</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.88 }, { scale: 1, duration: 0.2, ease: "back.out(1.8)", immediateRender: true }, 0);
-      tl.fromTo(q(".sel"), { scale: 0.9 }, { scale: 1.07, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(T.palabra - T.c)});
+      tl.fromTo(q(".sel"), { scale: 0.9 }, { scale: 1.04, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(T.palabra - T.c)});
       tl.to(q(".sel"), { scale: 1, duration: 0.14, ease: "sine.out" }, ${r2(T.palabra - T.c + 0.16)});`,
   });
 }
