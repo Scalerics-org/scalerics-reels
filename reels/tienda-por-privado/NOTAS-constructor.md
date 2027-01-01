@@ -52,7 +52,7 @@ Voz-resto mínimo 12,5 LU (mediana 21,7); sin voz, máximo -31,2 LUFS. Líneas e
 - Pasada 1 (cada 0,5 s): Paola cortada en `CAM_PIES` mientras la tela se cerraba, burbuja de "Te lo digo" encima de TIENDAS ONLINE, chips pegados al letrero, la burbuja de Mica corría con ella, "PRIVADO" al ras de la tarjeta, cejas sobre el pelo en el cierre.
 - Pasada 2 (desde 0,25 + un cuadro por lado de cada corte): al final de P2 Paola se metía sola en el rincón mientras hablaba, Walter no se tapaba la boca, Mica tironeaba el aire, cabeza de Paola al ras en Q3.
 - Pasada 3 (mp4 de 15 fps, 8 cuadros por corte y cada 0,5 s): Walter no llegaba a taparse la boca y la mano subía tarde; los planos al oído, con las cabezas muy bajas.
-- `check`: 0 errores (corrido antes de los últimos retoques de pose y cámara; repetirlo antes del render final).
+- `check`: 0 errores (repetido después del último cambio).
 
 ## Mp4 de REVISIÓN
 15 fps, 52,9 s, -13,9 LUFS, pico -3,1 dBTP, lineal, ~4 min; posterior al último cambio. Falta el de 30: `bash paso10.sh`.
