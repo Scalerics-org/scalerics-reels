@@ -28,9 +28,9 @@ const PARED = new THREE.MeshBasicMaterial({ color: CEL_C, toneMapped: false }), 
   { const g = new THREE.Group(); g.position.set(0.02, 2.95, ZF + 0.14); SET.add(g); g.add(caja(1.9, 1.15, 0.05, M.cr, 0, 0, 0, 0.03));
     for (let i = 0; i < 5; i++) { const x = -0.72 + i * 0.36, L = 0.44 + (i % 3) * 0.12; g.add(caja(0.06, L, 0.03, M.navy3, x, 0.08, 0.05, 0.02)); for (const s of [-1, 1]) g.add(mesh(new THREE.TorusGeometry(0.055, 0.024, 8, 18), M.navy3, x, 0.08 + s * (L / 2 + 0.03), 0.05)); } g.add(caja(1.9, 0.06, 0.16, M.edge, 0, -0.5, 0.08, 0.02)); }
   // lo pintado en el piso: el puesto de trabajo delante del auto
-  { const t = lienzo(1024, 512, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, 34); x.fillRect(0, h - 34, w, 34); x.font = F(900, 330); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("BOX 1", w / 2, h / 2 + 22); }); const m = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.42), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.9, depthWrite: false, opacity: 0.85 })); m.rotation.x = -Math.PI / 2; m.position.set(0, 0.006, 2.02); m.receiveShadow = true; m.renderOrder = 1; SET.add(m); }
+  { const t = lienzo(1024, 512, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, 34); x.fillRect(0, h - 34, w, 34); x.font = F(900, 330); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("BOX 1", w / 2, h / 2 + 22); }); const m = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.34), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.9, depthWrite: false, opacity: 0.85 })); m.rotation.x = -Math.PI / 2; m.position.set(0, 0.006, 1.94); m.receiveShadow = true; m.renderOrder = 1; SET.add(m); }
   // las cubiertas (al fondo a la derecha)
-  { const g = new THREE.Group(); g.position.set(3.0, 0, ZF + 0.55); SET.add(g); for (let i = 0; i < 4; i++) g.add(mesh(new THREE.TorusGeometry(0.3, 0.115, 14, 34).rotateX(Math.PI / 2), M.goma, (i % 2) * 0.03, 0.115 + i * 0.225, 0)); }
+  { const g = new THREE.Group(); g.position.set(5.0, 0, ZF + 0.55); SET.add(g); for (let i = 0; i < 4; i++) g.add(mesh(new THREE.TorusGeometry(0.3, 0.115, 14, 34).rotateX(Math.PI / 2), M.goma, (i % 2) * 0.03, 0.115 + i * 0.225, 0)); }
 }
 // ---- el elevador de dos columnas, con los brazos abajo (el auto está en el piso) ----
 {
@@ -45,9 +45,9 @@ const sombraPiso = (w, d, op = 0.6) => { const s = new THREE.Mesh(new THREE.Plan
 autoW.add(sombraPiso(2.0, 3.7)); autoG.add(sombraPiso(2.0, 3.7));
 const T_ABIERTO = 2.55;   // el portón del baúl abierto (rad)
 // gris: el auto del cuñado · abierto: cuánto está levantado el portón (0..1) · claro: cuánto se aclara el vidrio de la luneta
-function ponerAuto({ abierto = 0, gris = false, claro = 0 } = {}) {
+function ponerAuto({ abierto = 0, gris = false, claro = 0, mate = false } = {}) {
   autoW.visible = !gris; autoG.visible = gris;
-  for (const a of [autoW, autoG]) { a.position.set(0, 0, ZC); a.rotation.y = Math.PI; a.userData.porton.rotation.x = T_ABIERTO * abierto; a.userData.vl.opacity = lerp(0.95, 0.2, claro); a.updateMatrixWorld(true); }
+  for (const a of [autoW, autoG]) { a.position.set(0, 0, ZC); a.rotation.y = Math.PI; a.userData.porton.rotation.x = T_ABIERTO * abierto; a.userData.vl.roughness = mate ? 1 : 0.3; a.userData.vl.opacity = lerp(0.95, 0.2, claro); a.updateMatrixWorld(true); }
 }
 // la persiana del portón de calle, baja (viernes a las 19:00)
 const PERSIANA = new THREE.Group(); scene.add(PERSIANA); { const w = PORTON.x1 - PORTON.x0; PERSIANA.add(caja(w, PORTON.alto, 0.06, M.edge, PCX, PORTON.alto / 2, ZF + 0.02, 0.01)); for (let i = 0; i < 14; i++) PERSIANA.add(caja(w, 0.03, 0.03, M.navy3, PCX, 0.12 + i * 0.21, ZF + 0.06, 0.008)); }
@@ -76,7 +76,7 @@ const PW = 1.16, PH = 0.84, PZ = -1.525 + 0.17, HALOS = [];
 const HALO = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 0.86), aditivo()); HALO.position.set(0, 1.27, -1.525 - 0.02); HALO.rotation.y = Math.PI; HALO.renderOrder = 6; PARL.add(HALO);
 const LUZ_V = new THREE.PointLight(0x5ce611, 0, 7, 1.6), LUZ_C = new THREE.PointLight(0x7dea3c, 0, 9, 1.4); scene.add(LUZ_V, LUZ_C);   // la del baúl y la que pega en las caras
 const late = (t, t0) => 0.35 + 0.65 * Math.pow(0.5 - 0.5 * Math.cos((t - t0) * 2 * Math.PI), 1.3);   // una vez por segundo
-function ponerParlante(l, cerrado = 0) { PARL.position.copy(autoW.position); PARL.quaternion.copy(autoW.quaternion); PARL.scale.setScalar(S_AUTO); PARL.visible = true; ARO.color.setHex(0x2c3b2a).lerp(new THREE.Color(0x5ce611), cl(l * 1.1)); for (const h of HALOS) { h.material.opacity = 0.55 * l * (1 - cerrado); h.visible = l > 0.01 && !cerrado; } HALO.visible = cerrado > 0 && l > 0; HALO.material.opacity = l * cerrado; PARL.updateMatrixWorld(true); }
+function ponerParlante(l, cerrado = 0, dia = false) { PARL.position.copy(autoW.position); PARL.quaternion.copy(autoW.quaternion); PARL.scale.setScalar(S_AUTO); PARL.visible = true; ARO.color.setHex(0x2c3b2a).lerp(new THREE.Color(0x5ce611), cl(l * 1.1)); HALO.scale.set(dia ? 0.74 : 1, dia ? 0.46 : 1, 1); for (const h of HALOS) { h.material.opacity = 0.55 * l * (1 - cerrado); h.visible = l > 0.01 && !cerrado; } HALO.visible = cerrado > 0 && l > 0; HALO.material.opacity = l * cerrado; PARL.updateMatrixWorld(true); }
 // =====================================================================================================
 // LAS PIEZAS: batería (vieja / nueva), alternador (de taller-garantia), burro de arranque. Más grandes que en la vida real
 // =====================================================================================================
@@ -134,7 +134,7 @@ const PIEZA = new THREE.MeshStandardMaterial({ color: 0x9aa3af, roughness: 0.4, 
   a(caja(0.92, 0.42, 0.62, PIEZA2, -0.1, -0.05, -0.36, 0.05)); a(caja(0.8, 0.12, 0.44, M.navy3, -0.1, 0.2, -0.38, 0.05)); for (let i = 0; i < 5; i++) a(caja(0.045, 0.03, 0.4, M.edge, -0.4 + i * 0.15, 0.27, -0.38, 0.012)); a(mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.05, 28), M.cr, 0.22, 0.285, -0.38));
   a(caja(0.5, 0.02, 0.34, M.navy, 0.62, -0.2, -0.36, 0.01)); for (const [x, z, w, d] of [[0.62, -0.18, 0.54, 0.03], [0.62, -0.54, 0.54, 0.03], [0.36, -0.36, 0.03, 0.36], [0.88, -0.36, 0.03, 0.36]]) a(caja(w, 0.1, d, M.edge, x, -0.16, z, 0.01));   // (mi-cunado) la bandeja de la batería, vacía
   a(caja(0.34, 0.26, 0.26, M.cr2, -0.76, -0.05, -0.44, 0.06)); a(mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.05, 20), M.edge, -0.76, 0.1, -0.44));
-  tub([[-0.5, 0.0, -0.1], [-0.74, 0.08, 0.06], [-0.82, 0.0, 0.4], [-0.7, -0.1, 0.75]], 0.045, M.goma); tub([[0.82, 0.02, 0.05], [0.8, 0.12, 0.34], [0.5, 0.1, 0.6], [0.1, 0.02, 0.62], [-0.3, -0.06, 0.8]], 0.05, M.goma); a(caja(0.3, 0.2, 0.24, M.cr2, 0.62, -0.08, 0.62, 0.05)); a(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 26), M.g, 0.62, 0.045, 0.66)); for (let i = 0; i < 11; i++) a(caja(0.012, 0.05, 0.16, M.cr3, -0.75 + i * 0.15, -0.045, 0.86, 0.004)); a(caja(1.7, 0.16, 0.12, PIEZA, 0, -0.12, 0.86, 0.03));
+  tub([[-0.5, 0.0, -0.1], [-0.74, 0.08, 0.06], [-0.82, 0.0, 0.4], [-0.7, -0.1, 0.75]], 0.045, M.goma); tub([[0.82, 0.02, 0.05], [0.8, 0.12, 0.34], [0.5, 0.1, 0.6], [0.1, 0.02, 0.62], [-0.3, -0.06, 0.8]], 0.05, M.goma); a(caja(0.3, 0.2, 0.24, M.cr2, 0.62, -0.08, 0.62, 0.05)); a(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 26), M.edge, 0.62, 0.045, 0.66)); for (let i = 0; i < 11; i++) a(caja(0.012, 0.05, 0.16, M.cr3, -0.75 + i * 0.15, -0.045, 0.86, 0.004)); a(caja(1.7, 0.16, 0.12, PIEZA, 0, -0.12, 0.86, 0.03));
 }
 sombras(MOTOR);
 // ---- la llave del auto (Walter, P1 y Q4) ----

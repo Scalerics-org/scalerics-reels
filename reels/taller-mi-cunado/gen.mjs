@@ -34,7 +34,7 @@ T.p5 = r2(fin("w7") + 0.2); T.off = r2(T.p5 + 0.42); T.m8 = r2(T.off + 0.46);
 T.p5i = r2(fin("m8") + 0.16); T.abre = r2(T.p5i + 0.2); T.o9 = r2(T.abre + 0.36);
 T.p5w = r2(fin("o9") + 0.16); T.w10 = r2(T.p5w + 0.08);
 // P5m Óscar y Maxi: miran la fila, vuelven al parlante (pausa muda) · P5v "Dice que no gasta nada." · P5o Óscar a cámara
-T.p5m = r2(fin("w10") + 0.1); T.rot = r2(T.p5m + 0.12); T.p5v = r2(T.p5m + 1.0); T.w11 = r2(T.p5v + 0.06);
+T.p5m = r2(fin("w10") + 0.1); T.rot = r2(T.p5m + 0.05); T.p5v = r2(T.p5m + 1.0); T.w11 = r2(T.p5v + 0.06);
 T.p5o = r2(fin("w11") + 0.04); T.sting = r2(T.p5o + 0.06);
 const P1 = r2(T.p5o + 0.66);
 const P2 = r2(P1 + LEN.nar + 0.1);
@@ -45,14 +45,14 @@ T.q1t = r2(fin("o13") - 0.04); T.pidio = r2(T.q1t + 0.14); T.falta = r2(T.q1t + 
 // Q2 · 9:40, el baúl: la pinza en el cable, 1,2 A
 T.q2 = r2(T.q1t + 1.85); T.m14 = r2(T.q2 + 0.1); T.visor = r2(T.q2 + 0.45);
 // Q3 · 10:20, la cocina · Q3c el mensaje · Q3b "¿Qué hacemos?" → Compartir
-T.q3 = r2(fin("m14") + 0.22); T.vib = r2(T.q3 + 0.06); T.q3c = r2(T.q3 + 0.72); T.enc = r2(T.q3c + 0.5);
+T.q3 = r2(fin("m14") + 0.22); T.vib = r2(T.q3 + 0.06); T.q3c = r2(T.q3 + 0.72); T.enc = r2(T.q3c + 0.36);
 T.q3b = r2(T.q3c + 1.95); T.comp = r2(T.q3b + 0.78);
 // Q4 · el chat "Cuñado" (mudo) · Q4b elige
 T.q4 = r2(T.comp + 0.26); T.envia = r2(T.q4 + 0.12); T.esc1 = r2(T.q4 + 0.58); T.nada = r2(T.esc1 + 0.66); T.esc2 = r2(T.nada + 0.4); T.dije = r2(T.esc2 + 0.44);
 T.q4b = r2(T.dije + 0.86); T.elige = r2(T.q4b + 0.28); T.conf = r2(T.elige + 0.14);
 // Q5 · lunes 17:30: "Mi cuñado dice que era el parlante." · Q5m Óscar y Maxi se miran: "Sabe, tu cuñado."
 T.q5 = r2(T.conf + 1.05); T.w15 = r2(T.q5 + 0.06);
-T.q5m = r2(fin("w15") + 0.08); T.rotv = r2(T.q5m + 0.1); T.o16 = r2(T.q5m + 0.62);
+T.q5m = r2(fin("w15") + 0.08); T.rotv = r2(T.q5m + 0.05); T.o16 = r2(T.q5m + 0.62);
 // Q6 · otro lunes, el auto gris y el cuñado
 T.q6 = r2(fin("o16") + 0.3); T.c17 = r2(T.q6 + 0.08); T.o2b = r2(fin("c17") + 0.14);
 T.atras = r2(fin("o2b") + 0.02); T.asoma = r2(T.atras + 0.14); T.c18 = r2(fin("o2b") + 0.66);
@@ -146,7 +146,7 @@ const CHIPS = [
   ["s07-chip", T.q2, T.q3, "Lunes, 9:40.", "verde", 132],
   ["s08-chip", T.q3, T.q3c, "10:20. En su casa.", "verde", 132],
   ["s09-chip", T.q5, T.q5m, "Lunes, 17:30.", "verde", 132],
-  ["s10-chip", T.q6, r2(T.c), "Otro lunes, 9:00. No arranca.", "verde", 132],
+  ["s10-chip", T.q6, r2(T.c), "Otro lunes, 9:00. No arranca.", "verde", 132, 58],
 ];
 for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
@@ -170,7 +170,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
     P .fondo { position: absolute; inset: -200px; background: ${G}; }
     P svg.manchas { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; }
     P .texto { position: absolute; left: 0; right: 0; top: 640px; text-align: center; transform: rotate(-4deg); }
-    P .linea { display: block; font: 900 170px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
+    P .linea { display: block; font: 900 158px/1.1 "Lexend", sans-serif; letter-spacing: -0.01em; }
     P .linea.b { font-size: 126px; } P .linea.a { margin-top: 14px; }
     P .linea.d { font-size: 150px; margin-top: 22px; }
     P .l { display: inline-block; position: relative; color: ${CR}; -webkit-text-stroke: 16px ${NAVY}; paint-order: stroke fill; text-shadow: 0 16px 0 ${NAVY}, 10px 16px 0 ${NAVY}; }

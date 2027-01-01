@@ -43,3 +43,5 @@ Ninguna: batería, parlante, tester, pinza, celular y chat genéricos.
 
 ## Voces y sonido
 Walter Umbriel · Óscar Charon · Maxi Puck · el cuñado Schedar · cartel Rasalgethi (toma nueva). Todos los efectos propuestos ya están en `taller-salgo-manana/assets/sfx` y `taller-garantia/assets/sfx` (créditos en sus `fuentes.md`). El constructor anota acá los que use.
+
+**Usados por el constructor (01-01):** no se bajó ningún sonido nuevo. Todo sale de `reels/taller-salgo-manana/assets/sfx` (autores y licencias en `reels/taller-el-ruido/fuentes.md` y `reels/taller-quien-te-hizo-esto/fuentes.md`): `k-metal-click`, `k-metal-medio-1`, `k-chapa-pesada`, `k-cloth_1`, `k-tick-1`, `puerta-auto`, `bsb-siseo`, `bsb-pip`, `birome`, `llaves`, `vibra`, `click-soft`, `cero`, `pop`, `glitch-1`, `stinger`, `whoosh`, `whoosh-short`, `calle-tramo`; música `pizzicato` y `pizzicato-lleno`. El alternador 3D es el de `reels/taller-garantia`.
