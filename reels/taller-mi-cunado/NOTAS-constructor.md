@@ -6,6 +6,7 @@ Todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/, index.html, ass
 
 ## Lo riesgoso (probado primero): anduvo
 - **Luneta:** el vidrio es casi opaco de día (0,95) y se aclara a 0,2 en el apagón. Lo que se ve desde afuera es el parlante más `HALO`, un plano aditivo sobre la luneta. De día, en P1 y Q1, queda un brillo verde muy tenue. El parlante es más alto que en el plan (0,84) para pasar el borde de la luneta.
+- **Portón:** la chapa llega hasta el zócalo (`02-taller.js`, 0,55 de alto): con la de la base quedaba una rendija y la barra de luces se veía desde el segundo 0.
 - **Apagón:** sol, cielo, relleno, contraluz, entorno y el color de la pared (que es plana) pasan a noche en 0,12 s; dos luces puntuales verdes (`LUZ_V` baúl, `LUZ_C` caras). La persiana está baja en todo P5: a las 19:00 de enero hay sol.
 
 ## Comandos (desde reels/taller-mi-cunado)
@@ -44,9 +45,9 @@ Voz-resto mínimo 8,1 LU (27,0 s, la cola de "miramos" sobre el corte; mediana 2
 ## Pasadas propias
 - Armado: celular de Walter tirado en el piso, parlante a la vista en P1, textos pasados de la tarjeta ("$ 8.000 sin cobrar", "Cobrado", "Grabar video"), burbuja sobre el rótulo, cubiertas pegadas a Maxi, caras demasiado verdes.
 - Pasada 1 (snapshots cada 0,5 s y un cuadro por lado de cada corte): "BOX 1" cortado, chip "Otro lunes" al ras, "con prueba" al ras, el halo pasaba el techo, la mano de Maxi en el borde, el burro encima del mate.
-- Pasada 2 (mp4 de 15 fps, cada 0,5 s y 8 cuadros por corte y cambio): el burro atravesaba el alternador al bajar, destello en la chapa del portón, Walter atravesaba al cuñado al asomar, "Yo te dije." se pasaba del borde un cuadro. Corregido; render nuevo mirado igual: quedó solo el destello de un cuadro en el portón (15,07), también corregido y vuelto a renderizar.
+- Pasada 2 (mp4 de 15 fps, cada 0,5 s y 8 cuadros por corte y cambio): el burro atravesaba el alternador al bajar, destello en la chapa del portón, Walter atravesaba al cuñado al asomar, "Yo te dije." se pasaba del borde un cuadro. Corregido; render nuevo mirado igual: quedó solo el destello de un cuadro en el portón (15,07), y la rendija de abajo del portón cerrado (se veía la barra de luces desde el segundo 0); las dos corregidas y vuelto a renderizar.
 
-**Mp4 de REVISIÓN:** 15 fps, 779 cuadros, 51,9 s, -13,9 LUFS, pico -2,9 dBTP, normalización lineal, terminado 01-01 07:14 UTC, posterior al último cambio de imagen y sonido; ~5 min 30 s. `check`: 0 errores. Falta el de 30: `bash paso10.sh`.
+**Mp4 de REVISIÓN:** 15 fps, 779 cuadros, 51,9 s, -13,9 LUFS, pico -2,9 dBTP, normalización lineal, terminado 01-01 07:26 UTC, posterior al último cambio de imagen y sonido; ~5 min 30 s. `check`: 0 errores. Falta el de 30: `bash paso10.sh`.
 
 ## Dudoso
 - Nadie escuchó las voces.

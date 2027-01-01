@@ -85,7 +85,7 @@ function renderAt(tIn) {
   // ---- la cuerda de la luz ----
   if (pa === "P5") { const tira = t < T.off ? 0.1 * eio(sg(t, T.off - 0.16, T.off)) : 0.1 * (1 - eo(sg(t, T.off + 0.1, T.off + 0.3))), h = manoPos(maxi, 0); CUERDA.visible = true; if (t < T.off + 0.1) CUERDA.position.set(h.x, h.y + 0.02, h.z + 0.03); else CUERDA.position.set(CUERDA.userData.x ?? h.x, 1.86 - tira, h.z); }
   // ---- Óscar levanta el portón (P5i): solo el brazo, desde la derecha ----
-  if (pa === "P5i") { const th = T_ABIERTO * abierto, y = 1.95 - 1.0 * Math.cos(th), z = -0.098 + 1.0 * Math.sin(th), k = eio(sg(t, T.abre + 0.16, T.abre + 0.36)), W = V3(lerp(0.34, 1.5, k), lerp(y - 0.1, 1.3, k), lerp(z + 0.1, 1.2, k)), S = V3(1.5, 1.15, 1.3), E = S.clone().lerp(W, 0.5).add(V3(0.05, -0.16, 0.1)); ponerBrazoLibre(BRAZO_O, S, E, W, V3(-0.55, 0.8, -0.2), V3(0.1, 0.1, 1), 1.25); }
+  if (pa === "P5i") { const th = T_ABIERTO * abierto, y = 1.95 - 1.22 * Math.cos(th), z = -0.098 + 1.22 * Math.sin(th), k = eio(sg(t, T.abre + 0.16, T.abre + 0.36)), W = V3(lerp(0.34, 1.5, k), lerp(y - 0.1, 1.3, k), lerp(z + 0.1, 1.2, k)), S = V3(1.5, 1.15, 1.3), E = S.clone().lerp(W, 0.5).add(V3(0.05, -0.16, 0.1)); ponerBrazoLibre(BRAZO_O, S, E, W, V3(-0.55, 0.8, -0.2), V3(0.1, 0.1, 1), 1.25); }
   // ---- la pinza y el celular de Maxi (Q2) ----
   if (pa === "Q2") { CABLE_P.visible = true; PINZA.visible = true; PINZA.scale.setScalar(1.25); PINZA.position.copy(APICE); PINZA.rotation.set(0.05, 0.5, 0.12); celEn(CEL_M, maxi, 1, [-0.1, -0.22, 0.06], 1.35); }
   // ---- pantallas ----
