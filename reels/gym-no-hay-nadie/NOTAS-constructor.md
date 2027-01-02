@@ -57,3 +57,19 @@ Parte 1 0-21,29 · cartel 21,29-23,72 · parte 2 23,72-49,84 · cierre 2,96. **P
 - En P3, al girar, Graciela y B quedan casi de espaldas (miran a Mauro).
 - En P2 el de atrás queda con media cara tapada por Mauro.
 - $ 1.400 y el tope de 40 son supuestos: que los mire Juan.
+
+# Corrección r1 (02-01; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba (tiempos, cámaras, mezcla, dudoso)
+**53,0 s** · parte 1 0-21,43 · cartel 21,43-23,86 · parte 2 23,86-50,07 · cierre 2,93 · **parte 2 + cierre 29,1 s = 55 %**. guion.txt reescrito entero.
+- **`CAM_M` 18 % más cerca** en las siete repeticiones; push-in en P3 (`CAM_P3Z`) y antes de "Es la misma." (`CAM_MZ`). Torre de placas más baja (1,0 m) y Mauro corrido hacia la máquina: se le ve el torso.
+- **Sala:** cartel ESTUDIO MAURO arriba de todo (`CARTEL`, oculto en los planos medios y la portada) y dos cintas al fondo.
+- **Plata:** en P3, con la sala llena, tres tarjetas que crecen (`plata1..3`, `T.rot/rotb/rotc`). P4 queda limpio: Walter habla a los 0,6 s.
+- **Nacho** entra caminando y Sole se da vuelta 0,1 s antes de "Yo.". **Secreto:** mano abierta al costado de la boca. **Leandro** se para por corte (`Q2c`, cámara propia).
+- **Repetición final** (`subida`): 84 % del recorrido, temblor, caída y rebote; `T.clanc`. Gotas que bajan (`gotear`).
+- **Q1i/Q1j:** casa (`fondoCasa`), 18:30; la lista de horas está 1,2 s antes del toque. **Tablet:** el 26 entra a 0,4 s del corte; "$ 16.800" fijo.
+- **Voces:** n3: dos tomas nuevas (e, f), también caen al final; quedó la d con la cola recortada en 0,66 s y fundido: termina en ~235-270 Hz (antes, 115). m19 = toma d nueva: 131-155 Hz, con "s", el STT oyó "es la misma". m10 con salida suave, m7 y s4 sin restos. STT: 73 s, 48 tomas.
+- **Sonido:** aire en tramos solapados, murmullo en Q4b, pasos de Leandro, clanc con dos metales y roce de placas.
+- **Medidas:** -14,0 LUFS, pico -2,9 dBTP, lineal; voz-resto mínimo 18,3 LU (14,7 con máximos del tramo; mediana 25,8); sin voz, máximo -30,8 (rótulo de "la última" y clanc). `check` 0 errores.
+- **Pasada propia** sobre el mp4: entero cada 0,5 s y 8 cuadros por corte y cambio. Salieron Mauro metiéndose en el respaldo al arrancar hacia Walter (19,87) y su mano cortada al entrar en P4d: corregidos, vuelto a renderizar y mirados de nuevo.
+- **Mp4 de REVISIÓN, el que vale:** 15 fps, 795 cuadros, 02-01 07:51 UTC, posterior al último cambio. Falta el de 30.
+- **Sin hacer:** "Un mes después." antes de los martes (queda solo en la tablet) · silueta extra en Q1 (B1) · "la misma" en recuadro · "¿A vos también te dijo?" con la otra toma · "tres meses" en el plan (B2).
+- **Dudoso:** en el giro de P3 el de celeste queda de perfil contra el borde derecho y la rubia le roza la cara · el pelo de Graciela toca el borde en los push-in · nadie escuchó las voces: primero n3 y m19 · a 30 fps, mirar la repetición (49,0-49,8) y la entrada de Nacho (2,2-2,7).

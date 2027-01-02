@@ -18,9 +18,9 @@ v() {
 # Elegidas por partes/rec/medidas.tsv (02-01; STT una sola vez, sin oído humano), el tono (f0.py) y los silencios (silencios.py)
 v 01-graciela-a  g1  1.0                       # "¿Te falta mucho?" (P1, Q2 y Q4: el mismo audio)
 v 02-leandro-a   l2  1.0                       # "La última." AFIRMA: cae de 134 a 75 Hz (P1 y Q2b)
-v 03-nacho-d     n3  1.0                       # "¿La última?" PREGUNTA: sube a 317 Hz y termina lo más arriba de las cuatro tomas
-v 04-sole-a      s4  1.0 0.05:0.19:0.00        # "Yo."
-v 05-nacho-b     n5  1.1                       # "Mauro, ¿a qué hora no hay nadie?" (P2 y Q1)
+v 03-nacho-d     n3  1.0                       # "¿La última?" PREGUNTA: sube a 317 Hz (r1: seis tomas y todas caen en la última sílaba; se recorta la caída más abajo)
+v 04-sole-a      s4  1.0 0.05:0.25:0.00        # "Yo."
+v 05-nacho-b     n5  1.14                      # "Mauro, ¿a qué hora no hay nadie?" (P2 y Q1)
 v 06-mauro-b     m6  0.94                      # "A las tres." (tres veces)
 v 07-mauro-a     m7  1.0                       # "No le digas a nadie." (P2 y P4)
 v 08-nacho-a     n8  1.0                       # "¿A vos también te dijo?"
@@ -34,7 +34,7 @@ v 15-mauro-a     m15 1.0                       # "Dice que pases."
 v 16-mauro-b     m16 1.0                       # "Nadie."
 v 17-mauro-b     m17 1.0                       # "La última." (sin aire)
 v 18-nacho-b     n18 1.0                       # "¿Y la primera?"
-v 19-mauro-a     m19 1.0                       # "Es la misma."
+v 19-mauro-d     m19 1.0                       # (r1: toma nueva, grave, 131-155 Hz, con la "s") "Es la misma."
 v 20-mauro-b     m20 1.0                       # "Comentá HORARIO y te mando cómo funciona."
 v 21-narrador-b  narrador 1.08                 # el cartel
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
@@ -44,6 +44,11 @@ for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i partes/tmp/n.wav -af "volume=$(echo "-16 - ($M)" | bc)dB,alimiter=limit=0.89:level=false" -ar 48000 -ac 1 $f
   python3 partes/entrada.py $f; python3 partes/desclic.py $f; python3 partes/deglitch.py $f $f > /dev/null   # (r1) el silenceremove de acá arriba vuelve a dejar la muestra en cero
 done
+# (r1) n3: la cola de "ma" que se desploma, afuera · m10: salida suave · m7: un resto de 10 ms antes de la N
+af() { ffmpeg -loglevel error -y -i assets/voice/$1.wav -af "$2" -ar 48000 -ac 1 partes/tmp/af.wav && mv partes/tmp/af.wav assets/voice/$1.wav; }
+af n3 "atrim=0:0.66,afade=t=out:st=0.585:d=0.075"
+af m10 "afade=t=out:st=$(python3 -c "import wave;w=wave.open('assets/voice/m10.wav');print(round(w.getnframes()/48000-0.09,3))"):d=0.09"
+af m7 "volume=0:enable='lt(t,0.05)',afade=t=in:st=0.05:d=0.012"
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};

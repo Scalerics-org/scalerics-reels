@@ -37,7 +37,7 @@ Consultado el 02-01-2027. **En pantalla y en la voz no hay estadísticas ni dato
 - **Plan tranquilo: $ 1.400**, $ 500 menos (26 %). Sin referencia uruguaya: supuesto, que lo mire Juan. **12 × 1.400 = $ 16.800 por mes.** Son **socios nuevos**: si fueran socios que se cambian, serían 12 × 500 = $ 6.000 menos. Por eso la pantalla dice "nuevos".
 - No comparar 17.100 con 16.800: no es "recuperó lo perdido".
 - **Columnas de la tablet** (7, 10, 15, 17, 19 y 21 h). Primer lunes: 4, 6, 3, 14, 40, 9 = 76. Un mes después: 11, 8, 10, 16, 26, 14 = 85. 40 − 26 = 14 menos a las 19. El total sube 9 porque hay socios nuevos.
-- "21:00 · 8 anotados" + Nacho = 9 ("Sos el 9", "somos nueve", y la columna de las 21 del primer lunes).
+- "21:00 · 8 anotados" + Nacho = 9 ("Sos el 9", "somos nueve", y la columna de las 21 del primer lunes). Ese primer lunes es el de Nacho en su casa, 18:30 (r1). En pantalla: "Sumando las seis: 76 → 85" (son seis horas, no el día entero).
 - **Jueves:** 13:00, 0 anotados; 14:00, 6. Graciela, Nacho, Sole y Leandro son cuatro de los seis. Llegan a las 13:58, dos minutos antes.
 
 ## Marcas
@@ -49,7 +49,7 @@ Mauro Sadaltager · Nacho Achird · Graciela Gacrux · Leandro Puck · Sole Aoed
 ### Efectos usados (todos de otros reels del repo)
 | archivo | fuente · licencia |
 |---|---|
-| `k-cloth_1/2`, `k-metal-click`, `k-metal-medio-1`, `k-tick-1`, `k-tono`, `paso-0/1` | Kenney (kenney.nl: Impact Sounds, RPG Audio, Interface Sounds) · CC0 1.0 |
+| `k-cloth_1/2`, `k-metal-click`, `k-metal-medio-1`, `k-metal-pesado-0`, `k-creak`, `k-book_place_1`, `k-tick-1`, `k-tono`, `paso-0/1` | Kenney (kenney.nl: Impact Sounds, RPG Audio, Interface Sounds) · CC0 1.0 |
 | `stinger.wav` | "Vibraphone Transition Music Cue", DanJFilms · Freesound · CC0 1.0 |
 | `pizzicato.wav`, `pizzicato-lleno.wav` | "Pizzicato Intrigue", younoise · Freesound 569642 · CC0 1.0 |
 | `bsb-murmullo`, `zumbido-largo`, `calle-tramo`, `whoosh`, `pop`, `ding`, `cero`, `glitch-1`, `click-soft`, `notification` | los mismos archivos de `gym-la-cuota`, `gym-clase-suspendida` y `gym-no-veo-cambios`: créditos en sus `fuentes.md` |
