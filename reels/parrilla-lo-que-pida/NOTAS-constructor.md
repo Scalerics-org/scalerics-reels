@@ -67,3 +67,4 @@ Voz-resto mínimo 6,1 LU (es el arranque de "¿Y este…?" en 36,9; el resto, �
 - **Pasada propia** (dos mp4 de 15 fps, cada 0,5 s y 8 cuadros por corte y cambio). Salieron en el primero: la cabeza se iba para el lado contrario a mitad de camino, "PARRILLA RAÚL" cortado en el push-in, media tablet vacía en Q3, el cartel asomando en la portada. Corregidos y vuelto a mirar.
 - **Mp4 de REVISIÓN, el que vale:** 15 fps, 53,27 s, -14,0 LUFS, pico -3,0 dBTP, lineal, 02-01 07:27 UTC. Después solo se tocó el fondo de la portada (cartel oculto con LIMPIO). Falta el de 30: `bash paso10.sh`.
 - **Dudoso:** nadie escuchó las voces (primero "Este sí es.") · el recuadro de la plata tapa el borde de abajo del plato · `cuchara`, tapa y frasco cambian de lugar entre P1 y Q1 (es otro miércoles).
+- `check` después de la corrección r1: 0 errores.
