@@ -44,7 +44,7 @@ T.q2 = r2(T.mano + 0.84); T.q2i = r2(T.q2 + 0.42); T.q2w = r2(T.q2i + 1.88); T.w
 // Q3 · "¿Y este cuánto te cuesta?" · la tablet: $ 410 · "Cuatrocientos diez."
 T.q3 = r2(T.igual + 0.9); T.f12b = r2(T.q3 + 0.1); T.baja3 = r2(fin1("f12b", "f12") - 0.3); T.q3i = r2(fin1("f12b", "f12") + 0.16); T.q3r = r2(T.q3i + 2.2); T.r20 = r2(T.q3r - 0.45); T.sube3 = r2(fin("r20") + 0.02);
 // Q4 · Raúl vuelve de camisa de playa · "¿Qué te pide?" · la oreja · "Que te vayas." · escuchan los dos · "Tiene razón."
-T.q4 = r2(T.sube3 + 0.36); T.f10b = r2(T.q4 + 0.34); T.r21 = r2(fin1("f10b", "f10") + 0.12); T.r22 = r2(fin("r21") + 0.16); T.baja4 = r2(fin("r22") + 0.04); T.f23 = r2(T.baja4 + BJ + 0.88);
+T.q4 = r2(T.sube3 + 0.36); T.f10b = r2(T.q4 + 0.26); T.r21 = r2(fin1("f10b", "f10") + 0.12); T.r22 = r2(fin("r21") + 0.16); T.baja4 = r2(fin("r22") + 0.04); T.f23 = r2(T.baja4 + BJ + 0.88);
 T.baja5 = r2(fin("f23") + 0.52); T.r24 = r2(T.baja5 + BJ + 0.9); T.seva = r2(fin("r24") + 0.04);
 // C · Raúl a cámara
 T.c = r2(T.seva + 0.76); T.r25 = r2(T.c + 0.02);
@@ -226,9 +226,9 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   escena(id, dur, {
     css: `
     P .caja { position: absolute; left: 70px; right: 70px; top: 1420px; padding: 10px 18px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
-    P .a { font: 700 46px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
-    P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
-    html: `      <div class="caja"><div class="a">Recetas y costos</div><div class="a">a tu medida</div><div class="b">scalerics.com</div></div>`,
+    P .a { font: 700 54px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
+    P .b { margin-top: 6px; font: 800 76px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
+    html: `      <div class="caja"><div class="a">Recetas y costos a tu medida</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.85 }, { scale: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
   });
@@ -288,10 +288,10 @@ for (const d of [0.1, 0.5, MAS + 0.02]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
 cocina(P2, T.q2w); musica(P2, r2(T.baja4 + 0.02), 0.8, -41.5, 0.25, 0.03);
-voz("f1", T.f1b, 0.5); voz("r2", T.r2c, 0.5); tela(T.echa + 0.1, 2, -40); s("sfx/k-cloth_2.wav", T.echa + 0.5, 0, { techo: -41, hp: 1200 }); for (const k of ["g4", "g9"]) s("sfx/k-tick-2.wav", T[k], 0, { techo: -38 }); s("sfx/bsb-pip.wav", T.g12, 0, { techo: -36, dur: 0.3, fin: 0.06 }); voz("f15", T.f15, 0.5); voz("r16", T.r16, 0.5); pop(T.mano, -41); ding(T.mano + 0.1, -40);
+voz("f1", T.f1b, 0.5); voz("r2", T.r2c, 0.5); tela(T.echa + 0.1, 2, -40); s("sfx/k-cloth_2.wav", T.echa + 0.5, 0, { techo: -41, hp: 1200 }); for (const k of ["g4", "g9"]) s("sfx/k-tick-2.wav", T[k], 0, { techo: -38 }); s("sfx/bsb-pip.wav", T.g12, 0, { techo: -38.4, dur: 0.3, fin: 0.06 }); voz("f15", T.f15, 0.5); voz("r16", T.r16, 0.5); pop(T.mano, -41); ding(T.mano + 0.1, -40);
 corte(T.q2, -48); corte(T.q2i, -48); ding(T.q2i + 0.14, -37); pop(T.q2i + 0.3, -44);
-corte(T.q2w, -48); salon(T.q2w, T.q3, -48); tenedor(T.q2w + 0.04, -40); voz("w17", T.w17, 0.5); voz("w18", T.w18, 0.5); voz("f19", T.f19, 0.5); pop(T.igual, -41); ding(T.igual + 0.1, -41); tenedor(T.igual + 0.5, -41);
-corte(T.q3, -48); cocina(T.q3, DUR); plato(T.q3 + 0.02, 1, -42); voz("f12", T.f12b, 0.5); tela(T.baja3, 1, -42); corte(T.q3i, -48); ding(T.q3i + 0.06, -37); pop(T.q3i + 0.8, -42); s("sfx/ding.mp3", T.q3i + 1.02, 0, { techo: -39, dur: 0.9, fin: 0.2, pico: -12 }); corte(T.q3r, -50); voz("r20", T.r20, 0.5); tela(T.sube3, 2, -40);
+corte(T.q2w, -48); salon(T.q2w, T.q3, -48); tenedor(T.q2w + 0.04, -40); voz("w17", T.w17, 0.5); voz("w18", T.w18, 0.5); voz("f19", T.f19, 0.5); pop(T.igual, -41); ding(T.igual + 0.1, -41); tenedor(T.igual + 0.25, -43);
+corte(T.q3 - 0.06, -50); cocina(T.q3, DUR); plato(T.q3 - 0.06, 1, -45); voz("f12", T.f12b, 0.5); tela(T.baja3, 1, -42); corte(T.q3i, -48); ding(T.q3i + 0.06, -37); pop(T.q3i + 0.8, -42); s("sfx/ding.mp3", T.q3i + 1.02, 0, { techo: -39, dur: 0.9, fin: 0.2, pico: -12 }); corte(T.q3r, -50); voz("r20", T.r20, 0.5); tela(T.sube3, 2, -40);
 corte(T.q4, -48); pasos(T.q4 + 0.02, T.q4 + 0.7, -41, 0.24); voz("f10", T.f10b, 0.5); voz("r21", T.r21, 0.5); voz("r22", T.r22, 0.5); tela(T.baja4); Q.push([T.baja4 + 0.3, T.f23]); s("sfx/gota.wav", T.baja4 + BJ + 0.42, 0, { techo: -33, dur: 0.5, fin: 0.1, pico: -12 }); voz("f23", T.f23, 0.5); Q.push([fin("f23") + 0.1, T.r24]); tela(T.baja5, 2); voz("r24", T.r24, 0.5); pasos(T.seva + 0.22, T.c, -41, 0.22);
 // C · Raúl a cámara
 musica(r2(T.seva), DUR, 8.0, -40, 0.2, 0.6); corte(T.c, -44); voz("r25", T.r25, 0.5); pop(T.palabra + 0.02, -40); pop(T.cierre + 0.05, -44);

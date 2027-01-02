@@ -37,7 +37,7 @@ function crearInserto(nombre, IW, IH, cx, cy, tipo) {
   L.sort((a, b) => a.getWorldPosition(_m).z - b.getWorldPosition(new THREE.Vector3()).z).forEach((o) => (o.userData.orden = n++));
   pegarACamara(I.g, camera, 10); I.g.visible = false; INSERTOS[nombre] = I; return I;
 }
-for (const n of ["receta", "costo"]) crearInserto(n, 960, 1480, 540, 985, "navy");
+for (const n of ["receta", "costo"]) crearInserto(n, 920, 1440, 536, 985, "navy");
 function ponerInserto(nombre, dibujo, t, zoom = 1, dx = 0) {
   const I = INSERTOS[nombre], k = halfK(); I.g.visible = true; I.g.position.set(dx * k, 0, -1); I.g.scale.setScalar(k * PXK * zoom);
   const c = Math.round(t * 30); if (CLV[nombre] !== c) { CLV[nombre] = c; const x = I.tex.userData.x; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; dibujo(x, I.IW, I.IH, t); I.tex.needsUpdate = true; }
@@ -56,10 +56,10 @@ const cabX = (x, W, a) => { x.fillStyle = CR_; x.fillRect(0, 0, W, 2000); x.fill
 function dibReceta(x, W, H, t, t0) {
   cabX(x, W, "Chimichurri de Raúl"); const e = (d) => eo(sg(t, t0 + d, t0 + d + 0.18));
   txt(x, "Para 1 litro", W / 2, 282, 800, 76, GR_, "center");
-  tarj(x, 40, 350, W - 80, 760, "#ffffff", GD_, 10, 48); txt(x, "Orégano", W / 2, 462, 900, 136, NV, "center");
-  const s = 0.9 + 0.1 * bk(sg(t, t0 + 0.12, t0 + 0.34)); escalar(x, W / 2, 790, s, () => { x.fillStyle = G_; rr(x, 90, 560, W - 180, 480, 44); txt(x, "12 g", W / 2, 818, 900, 400, NV, "center", W - 220); });
-  txt(x, "Paso 3 de 6", 60, 1206, 900, 80, NV); for (let i = 0; i < 6; i++) { x.fillStyle = i < 3 ? GD_ : "#cfccbd"; rr(x, 60 + i * 84, 1278, 68, 26, 13); }
-  x.fillStyle = NV2; rr(x, W - 380, 1160, 330, 170, 40); txt(x, "Listo", W - 215, 1250, 900, 92, CR_, "center");
+  tarj(x, 40, 350, W - 80, 830, "#ffffff", GD_, 10, 48); txt(x, "Orégano", W / 2, 466, 900, 150, NV, "center");
+  const s = 0.9 + 0.1 * bk(sg(t, t0 + 0.12, t0 + 0.34)); escalar(x, W / 2, 790, s, () => { x.fillStyle = G_; rr(x, 84, 560, W - 168, 570, 44); txt(x, "12 g", W / 2, 866, 900, 440, NV, "center", W - 220); });
+  txt(x, "Paso 3 de 6", 60, 1296, 900, 80, NV); for (let i = 0; i < 6; i++) { x.fillStyle = i < 3 ? GD_ : "#cfccbd"; rr(x, 60 + i * 84, 1368, 68, 26, 13); }
+  x.fillStyle = NV2; rr(x, W - 380, 1246, 330, 170, 40); txt(x, "Listo", W - 215, 1336, 900, 92, CR_, "center");
   void e;
 }
 // Q3 · el costo del plato: primero el número, después lo que subió
@@ -72,7 +72,9 @@ function dibCosto(x, W, H, t, t0) {
 }
 const DIB = { receta: (x, W, H, t) => dibReceta(x, W, H, t, T.q2i), costo: (x, W, H, t) => dibCosto(x, W, H, t, T.q3i) };
 // la tablet en su atril, sobre la mesada (la misma pantalla, quieta)
-const TAB_T = { receta: lienzo(960, 1480, (x, w, h) => dibReceta(x, w, h, 99, 0)), costo: lienzo(960, 1480, (x, w, h) => dibCosto(x, w, h, 99, 0)) };
+// Q3, antes de la pregunta: la lista de platos (el costo se ve recién en la pantalla llena)
+function dibLista(x, W) { cabX(x, W, "Tus platos"); [["Entrecot", 1], ["Provoleta", 0], ["Asado", 0], ["Vacío", 0]].forEach(([n, s], i) => { tarj(x, 40, 250 + i * 290, W - 80, 250, s ? G_ : "#ffffff", s ? GD_ : "#b4b2a3", 10, 44); txt(x, n, W / 2, 382 + i * 290, 900, 130, NV, "center"); }); }
+const TAB_T = { lista: lienzo(960, 1480, (x, w, h) => dibLista(x, w, h)), receta: lienzo(960, 1480, (x, w, h) => dibReceta(x, w, h, 99, 0)), costo: lienzo(960, 1480, (x, w, h) => dibCosto(x, w, h, 99, 0)) };
 const TABLET = new THREE.Group(); scene.add(TABLET);
 const TAB_P = new THREE.Mesh(new THREE.PlaneGeometry(0.25, 0.385), new THREE.MeshBasicMaterial({ map: TAB_T.receta, toneMapped: false }));
 { const q = new THREE.Group(); q.position.y = 0.03; q.rotation.x = -0.3; TABLET.add(q); q.add(caja(0.275, 0.412, 0.016, M.navy, 0, 0.206, 0, 0.012)); TAB_P.position.set(0, 0.206, 0.0092); q.add(TAB_P); TABLET.add(caja(0.2, 0.03, 0.14, MADERA, 0, 0.015, 0.0, 0.008)); TABLET.add(caja(0.2, 0.05, 0.02, MADERA, 0, 0.028, 0.03, 0.006)); sombras(TABLET); TAB_P.castShadow = false; }

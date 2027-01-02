@@ -2,12 +2,12 @@
 // LA MESA DE WALTER (P3, Q2w): de frente, él sentado atrás mirando a cámara; Fabián parado al lado
 // =====================================================================================================
 const TH = 0.74, TY = TH + 0.013, MW = { x: 0.12, w: 1.7, z0: 0.72, z1: 1.55 };
-const WAL = { x: 0.27, z: 0.42 }, FAB_M = { x: -0.5, z: 0.22 };
+const WAL = { x: 0.27, z: 0.42 }, FAB_M = { x: -0.47, z: 0.22 };
 const MESA5 = new THREE.Group(); scene.add(MESA5);
 {
   const L = MW.z1 - MW.z0, zc = (MW.z0 + MW.z1) / 2, FALDA = mat(0xd6d2c0, 0.9);
   MESA5.add(caja(MW.w, 0.045, L, MADERA, MW.x, TH - 0.022, zc, 0.01)); MESA5.add(mesh(new THREE.BoxGeometry(MW.w + 0.03, 0.012, L + 0.03), MANTEL, MW.x, TH + 0.006, zc));
-  MESA5.add(caja(MW.w + 0.03, 0.62, 0.012, FALDA, MW.x, TH - 0.3, MW.z1 + 0.018, 0.004)); MESA5.add(caja(MW.w + 0.034, 0.045, 0.016, M.navy3, MW.x, TH - 0.5, MW.z1 + 0.02, 0.004));
+  MESA5.add(caja(MW.w + 0.03, 0.62, 0.012, FALDA, MW.x, TH - 0.3, MW.z1 + 0.018, 0.004)); MESA5.add(caja(MW.w + 0.034, 0.045, 0.016, M.navy3, MW.x, TH - 0.13, MW.z1 + 0.02, 0.004));
   sombras(MESA5); fusionar(MESA5);
 }
 const SILLA_W = crearSilla(); SILLA_W.position.set(WAL.x, 0, WAL.z - 0.1); sombras(SILLA_W); fusionar(SILLA_W); scene.add(SILLA_W);
@@ -25,12 +25,12 @@ function crearPlato(R = 0.2) { const g = new THREE.Group(), B = mat(0xf6f4ec, 0.
 // =====================================================================================================
 const PANT = new Path2D("M0 0 C 5 -12, 20 -14, 30 0 C 20 14, 5 12, 0 0 Z");
 const salsaT = lienzo(1024, 1024, (x, w) => {
-  const c = w / 2, g = x.createRadialGradient(c, c, 0, c, c, c); g.addColorStop(0, "#56701c"); g.addColorStop(0.72, "#5f741d"); g.addColorStop(0.88, "#8f8424"); g.addColorStop(1, "#b39a34"); x.fillStyle = g; x.fillRect(0, 0, w, w);
+  const c = w / 2, g = x.createRadialGradient(c, c, 0, c, c, c); g.addColorStop(0, "#34500f"); g.addColorStop(0.86, "#3f5a14"); g.addColorStop(0.94, "#8c8024"); g.addColorStop(1, "#b89a32"); x.fillStyle = g; x.fillRect(0, 0, w, w);
   semilla = 19; const punto = (rm) => { const a = az() * 6.283, r = Math.sqrt(az()) * rm; return [c + Math.cos(a) * r, c + Math.sin(a) * r, r / c]; };
-  for (let i = 0; i < 2300; i++) { const [X, Y, q] = punto(c * 0.97); if (q > 0.84 && az() < 0.6) continue; x.save(); x.translate(X, Y); x.rotate(az() * 6.3); const s = 0.4 + az() * 0.75; x.scale(s, s * (0.5 + az() * 0.5)); x.fillStyle = ["#2c5212", "#3d6b18", "#4d7f20", "#6f9a30", "#24440e", "#88a840"][Math.floor(az() * 6)]; x.fill(PANT); x.restore(); }
-  for (let i = 0; i < 60; i++) { const [X, Y] = punto(c * 0.93), R = 8 + az() * 24; const q = x.createRadialGradient(X - R * 0.3, Y - R * 0.3, 0, X, Y, R); q.addColorStop(0, "rgba(244,222,120,0.75)"); q.addColorStop(0.7, "rgba(196,168,52,0.5)"); q.addColorStop(1, "rgba(120,110,30,0)"); x.fillStyle = q; x.beginPath(); x.arc(X, Y, R, 0, 7); x.fill(); }
-  for (let i = 0; i < 190; i++) { const [X, Y] = punto(c * 0.95); x.save(); x.translate(X, Y); x.rotate(az() * 6.3); x.fillStyle = ["#b3341f", "#c9482a", "#8f2716"][i % 3]; x.beginPath(); x.roundRect(-9, -6, 12 + az() * 10, 9 + az() * 6, 3); x.fill(); x.restore(); }
-  for (let i = 0; i < 90; i++) { const [X, Y] = punto(c * 0.93); x.save(); x.translate(X, Y); x.rotate(az() * 6.3); x.fillStyle = i % 2 ? "#efe2b4" : "#ddca8c"; x.beginPath(); x.roundRect(-8, -6, 13 + az() * 9, 10 + az() * 5, 4); x.fill(); x.restore(); }
+  for (let i = 0; i < 3200; i++) { const [X, Y, q] = punto(c * 0.97); if (q > 0.9 && az() < 0.6) continue; x.save(); x.translate(X, Y); x.rotate(az() * 6.3); const s = 0.45 + az() * 0.7; x.scale(s, s * (0.5 + az() * 0.5)); x.fillStyle = ["#2c5212", "#3d6b18", "#4d7f20", "#6f9a30", "#24440e", "#88a840"][Math.floor(az() * 6)]; x.fill(PANT); x.restore(); }
+  for (let i = 0; i < 70; i++) { const [X, Y] = punto(c * 0.93), R = 8 + az() * 18; const q = x.createRadialGradient(X - R * 0.3, Y - R * 0.3, 0, X, Y, R); q.addColorStop(0, "rgba(244,222,120,0.75)"); q.addColorStop(0.7, "rgba(196,168,52,0.5)"); q.addColorStop(1, "rgba(120,110,30,0)"); x.fillStyle = q; x.beginPath(); x.arc(X, Y, R, 0, 7); x.fill(); }
+  for (let i = 0; i < 150; i++) { const [X, Y] = punto(c * 0.95); x.save(); x.translate(X, Y); x.rotate(az() * 6.3); x.fillStyle = ["#b3341f", "#c9482a", "#8f2716"][i % 3]; x.beginPath(); x.roundRect(-9, -6, 12 + az() * 10, 9 + az() * 6, 3); x.fill(); x.restore(); }
+  for (let i = 0; i < 45; i++) { const [X, Y] = punto(c * 0.93); x.save(); x.translate(X, Y); x.rotate(az() * 6.3); x.fillStyle = i % 2 ? "#efe2b4" : "#ddca8c"; x.beginPath(); x.roundRect(-8, -6, 13 + az() * 9, 10 + az() * 5, 4); x.fill(); x.restore(); }
 });
 const SALSA_M = new THREE.MeshPhysicalMaterial({ map: salsaT, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.18 });
 const HOJA_G = (() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.bezierCurveTo(0.18, 0.34, 0.7, 0.36, 1, 0); s.bezierCurveTo(0.7, -0.36, 0.18, -0.34, 0, 0); const g = new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 1, steps: 1 }); g.translate(-0.5, 0, 0); g.rotateX(-Math.PI / 2); return g; })();
@@ -42,9 +42,9 @@ function crearBol(R, H, detalle, loza = 0xf4f0e2) {
   const YS = H * 0.86, RS = R * 0.925, sg_ = new THREE.CircleGeometry(RS, 72), sa = mesh(sg_, SALSA_M, 0, YS, 0); sa.rotation.x = -Math.PI / 2; sa.castShadow = false; g.add(sa); g.userData = { YS, RS, R, H };
   if (detalle) {
     semilla = 57; const vs = [mat(0x3c6a17, 0.55), mat(0x5c8c28, 0.55), mat(0x2d5410, 0.6)], aj = mat(0xbe3c22, 0.4), jo = mat(0xf2e6bc, 0.5);
-    for (let i = 0; i < detalle; i++) { const a = az() * 6.28, r = Math.sqrt(az()) * RS * 0.9, tipo = i % 5; let m;
-      if (tipo < 3) { const q = R * (0.09 + az() * 0.07); m = mesh(HOJA_G, vs[tipo]); m.scale.set(q, q * 0.8, q * 1.25); m.rotation.set((az() - 0.5) * 0.5, az() * 6.28, (az() - 0.5) * 0.5); }
-      else { const q = R * (0.045 + az() * 0.03); m = caja(q, q * 0.7, q * 0.85, tipo === 3 ? aj : jo, 0, 0, 0, q * 0.2); m.rotation.set(az(), az() * 6, az()); }
+    for (let i = 0; i < detalle; i++) { const a = az() * 6.28, r = Math.sqrt(az()) * RS * 0.9, tipo = i % 7; let m;
+      if (tipo < 5) { const q = R * (0.085 + az() * 0.06); m = mesh(HOJA_G, vs[tipo % 3]); m.scale.set(q, q * 0.8, q * 1.25); m.rotation.set((az() - 0.5) * 0.5, az() * 6.28, (az() - 0.5) * 0.5); }
+      else { const q = R * (0.032 + az() * 0.022); m = caja(q, q * 0.7, q * 0.85, tipo === 5 ? aj : jo, 0, 0, 0, q * 0.2); m.rotation.set(az(), az() * 6, az()); }
       m.position.set(Math.cos(a) * r, YS + R * 0.008, Math.sin(a) * r); g.add(m); }
   }
   return sombras(g);
@@ -77,7 +77,7 @@ fusionar(SET, [PARR, BRASERO, PUERTA_HOJA]); fusionar(PARR);
 // =====================================================================================================
 // LA COCINA (x = KX): azulejos navy, estante crema con frascos, ventana, mesada de madera clara con frente crema
 // =====================================================================================================
-const KX = 40, MH = 0.8, MZ0 = -0.14, MZ1 = 0.52, KZ = -1.75, BOLX = KX, BOLZ = 0.13;
+const KX = 40, MH = 0.8, MZ0 = -0.08, MZ1 = 0.52, KZ = -1.75, BOLX = KX, BOLZ = 0.13;
 const COC = new THREE.Group(); scene.add(COC);
 const CIELO_D = new THREE.MeshBasicMaterial({ color: 0xa9cbe0, toneMapped: false }), CIELO_N = new THREE.MeshBasicMaterial({ color: 0x0a1224, toneMapped: false });
 const VENT = new THREE.Group(); let VIDRIO_K;
@@ -107,7 +107,7 @@ const VENT = new THREE.Group(); let VIDRIO_K;
 }
 // ---- el bol, con la cuchara de madera apoyada (fija) ----
 const BR = 0.235, BH = 0.165, BOL = new THREE.Group(); scene.add(BOL);
-{ const b = crearBol(BR, BH, 60); BOL.add(b); BOL.userData = b.userData; const MC = mat(0xb07a42, 0.6), c = new THREE.Group(); c.add(mesh(new THREE.CapsuleGeometry(0.011, 0.25, 5, 12), MC, 0, 0.13, 0)); const pa = mesh(new THREE.SphereGeometry(1, 20, 12), MC, 0, -0.02, 0); pa.scale.set(0.034, 0.05, 0.014); c.add(pa); orientarEn(c, V3(0.62, 0.3, 0.42)); c.position.set(0.05, BOL.userData.YS + 0.012, 0.05); BOL.add(sombras(c)); }
+{ const b = crearBol(BR, BH, 120); BOL.add(b); BOL.userData = b.userData; const MC = mat(0xb07a42, 0.6), c = new THREE.Group(); c.add(mesh(new THREE.CapsuleGeometry(0.011, 0.25, 5, 12), MC, 0, 0.13, 0)); const pa = mesh(new THREE.SphereGeometry(1, 20, 12), MC, 0, -0.02, 0); pa.scale.set(0.034, 0.05, 0.014); c.add(pa); orientarEn(c, V3(0.62, 0.3, 0.42)); c.position.set(0.05, BOL.userData.YS + 0.012, 0.05); BOL.add(sombras(c)); }
 function orientarEn(o, dir) { o.quaternion.setFromUnitVectors(V3(0, 1, 0), dir.clone().normalize()); }
 // ---- el frasco ORÉGANO ----
 const FRASCO = new THREE.Group(); scene.add(FRASCO);
@@ -128,8 +128,8 @@ const BAL = new THREE.Group(), BALH = 0.05; scene.add(BAL); const VIST = lienzo(
 let visTxt = "";
 function dibujarVis(num) {
   if (visTxt === num) return; visTxt = num; const x = VIST.userData.x, w = 760, h = 330; x.fillStyle = "#0c2412"; x.fillRect(0, 0, w, h); x.strokeStyle = "#1d4a22"; x.lineWidth = 10; x.strokeRect(5, 5, w - 10, h - 10);
-  x.fillStyle = "#8dff4a"; x.textBaseline = "middle"; x.textAlign = "right"; x.font = F(800, 270); x.save(); x.translate(500, h / 2 + 14); x.scale(0.9, 1); x.fillText(num, 0, 0); x.restore(); x.font = F(800, 190); x.textAlign = "left"; x.fillText("g", 545, h / 2 + 26); VIST.needsUpdate = true;
+  x.fillStyle = "#8dff4a"; x.textBaseline = "middle"; x.textAlign = "left"; x.font = F(800, 270); const a = x.measureText(num).width; x.font = F(800, 200); const b = x.measureText("g").width, X = (w - a - b - 40) / 2; x.font = F(800, 270); x.fillText(num, X, h / 2 + 14); x.font = F(800, 200); x.fillText("g", X + a + 40, h / 2 + 26); VIST.needsUpdate = true;
 }
 // ---- las escamas de orégano: nacen debajo del puño y caen al centro del bol ----
-const ESC_O = []; { const ms = [mat(0x6d7a34, 0.9), mat(0x8a9446, 0.9), mat(0x55632a, 0.9)]; semilla = 71; for (let i = 0; i < 90; i++) { const m = mesh(new THREE.BoxGeometry(0.014, 0.0035, 0.009), ms[i % 3]); m.userData = { d: i / 90, dx: az() - 0.5, dz: az() - 0.5, r: az() * 6, w: 4 + az() * 9, q: az() }; m.receiveShadow = false; scene.add(m); ESC_O.push(m); } }
+const ESC_O = []; { const ms = [mat(0x6d7a34, 0.9), mat(0x8a9446, 0.9), mat(0x55632a, 0.9)]; semilla = 71; for (let i = 0; i < 160; i++) { const m = mesh(new THREE.BoxGeometry(0.016, 0.004, 0.011), ms[i % 3]); m.userData = { d: i / 160, dx: az() - 0.5, dz: az() - 0.5, r: az() * 6, w: 4 + az() * 9, q: az() }; m.receiveShadow = false; scene.add(m); ESC_O.push(m); } }
 function ponerEscamas(t, a, b, mano, y1) { for (const m of ESC_O) { const d = m.userData, t0 = a + d.d * (b - a), u = t - t0; m.visible = u >= 0 && mano !== null; if (!m.visible) continue; const y = mano.y - 0.5 * 5.2 * u * u - 0.25 * u, caido = y <= y1, uu = caido ? 1 : (mano.y - y) / (mano.y - y1), esp = lerp(0.03, 0.15, uu * uu); m.position.set(mano.x + d.dx * esp + (BOLX - mano.x) * 0.4 * uu, caido ? y1 : y, mano.z + d.dz * esp + 0.05 * uu); const g = caido ? Math.sqrt(2 * (mano.y - y1) / 5.2) : u; m.rotation.set(caido ? 0.1 : d.r + d.w * g, d.r, caido ? 0.1 : d.w * g * 0.7); } }

@@ -24,7 +24,7 @@ function crearEntrecotPlato() {
 const PLATO_E = new THREE.Group(); scene.add(PLATO_E);
 {
   PLATO_E.add(crearPlato(0.235)); const pa = [mat(0xe9b94a, 0.6), mat(0xf0c860, 0.6), mat(0xd9a238, 0.65)]; semilla = 12;
-  for (let i = 0; i < 26; i++) { const c = caja(0.022, 0.022, 0.1 + az() * 0.04, pa[i % 3], -0.13 + az() * 0.26, 0.026 + (i % 3) * 0.02, -0.055 - az() * 0.07, 0.004); c.rotation.set((az() - 0.5) * 0.5, az() * 3, (az() - 0.5) * 0.4); PLATO_E.add(c); }
-  const e = crearEntrecotPlato(); e.rotation.x = -Math.PI / 2 + 0.5; e.position.set(0.0, 0.055, 0.045); e.scale.setScalar(1.06); PLATO_E.add(e);
-  const he = mesh(HOJA_G, mat(0x4d7f20, 0.5), -0.02, 0.115, 0.05); he.scale.setScalar(0.035); he.rotation.x = 0.5; PLATO_E.add(he); sombras(PLATO_E);
+  for (let i = 0; i < 34; i++) { const c = caja(0.022, 0.022, 0.1 + az() * 0.04, pa[i % 3], 0, 0, 0, 0.004); const u = (i * 0.618) % 1; c.position.set(-0.14 + 0.29 * u, 0.04 + (i % 4) * 0.024, -0.085 + 0.03 * az()); c.rotation.set(-0.7 + az() * 1.2, az() * 3, (az() - 0.5) * 0.9); PLATO_E.add(c); }
+  const e = crearEntrecotPlato(); e.rotation.x = -Math.PI / 2 + 0.5; e.position.set(0.0, 0.05, 0.07); e.scale.setScalar(0.98); PLATO_E.add(e);
+  const he = mesh(HOJA_G, mat(0x4d7f20, 0.5), -0.02, 0.105, 0.075); he.scale.setScalar(0.035); he.rotation.x = 0.5; PLATO_E.add(he); sombras(PLATO_E);
 }
