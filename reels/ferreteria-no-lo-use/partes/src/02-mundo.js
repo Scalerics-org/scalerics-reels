@@ -1,144 +1,124 @@
 // =====================================================================================================
-// MATERIALES GUSTAVO, el mostrador: pared crema lisa con un tablero perforado navy (herramientas grandes), mostrador de madera
+// MATERIALES GUSTAVO, el mostrador: pared verde botella lisa, mostrador crema, piso navy
+// Sets: el mostrador (x = 0) · LA CASA de Walter (x = 40) · EL ESTANTE "SIN USAR" (x = 20)
 // =====================================================================================================
-Object.assign(M, { blanco: mat(0xf6f5f0, 0.6), metal: mat(0xc3c8ce, 0.3, { metalness: 0.55 }), latón: mat(0xd2a94e, 0.35, { metalness: 0.45 }), piso: mat(0x9aa3b0, 0.9), mad2: mat(0xa67a4c, 0.8), mad3: mat(0x8a6238, 0.8), paredC: mat(0xe9e5d6, 0.95), perf: mat(0x16243d, 0.9) });
+Object.assign(M, { blanco: mat(0xf6f5f0, 0.6), metal: mat(0xc3c8ce, 0.3, { metalness: 0.55 }), piso: mat(0x1f3254, 0.9), mad2: mat(0xa67a4c, 0.8), mad3: mat(0x8a6238, 0.8), verdeB: mat(0x24523a, 0.95), verdeB2: mat(0x1b3f2c, 0.95), casa: mat(0xe3dcc8, 0.95), crM: mat(0xe6e0cf, 0.7), crM2: mat(0xd2cbb6, 0.75), kraft2: mat(0xa9804c, 0.9) });
 const cil = (r1, r2_, h, m, seg = 24) => mesh(new THREE.CylinderGeometry(r1, r2_, h, seg), m);
 const FERR = new THREE.Group(); scene.add(FERR);
-const MOS = { x0: -1.9, x1: 1.95, z: 0, P: 0.62, h: 0.98 };
-const ZB = -1.62;          // la pared del fondo
-const TAB = { x0: -2.6, x1: 2.6, y0: 1.18, y1: 2.72 };   // el tablero perforado
+const MOS = { x0: -2.1, x1: 2.1, z: 0, P: 0.74, h: 0.98 };
+const ZB = -1.62;
 {
   const g = new THREE.Group(); FERR.add(g);
-  g.add(cajaS(10, 4.4, 0.1, M.paredC, 0, 2.2, ZB - 0.1));
-  for (const s of [-1, 1]) { const c = mesh(new THREE.PlaneGeometry(8, 4.4), M.paredC, s * 3.4, 2.2, 0.7); c.rotation.y = -s * Math.PI / 2; g.add(c); }
-  { const f = mesh(new THREE.PlaneGeometry(10, 4.4), M.paredC, 0, 2.2, 4.7); f.rotation.y = Math.PI; g.add(f); // el frente del local: la vidriera y la puerta
-    const v = mesh(new THREE.PlaneGeometry(2.6, 1.7), new THREE.MeshBasicMaterial({ color: 0xdfe9ee }), -1.5, 1.72, 4.66); v.rotation.y = Math.PI; g.add(v);
-    for (const [w, h, x, y] of [[2.8, 0.1, -1.5, 2.6], [2.8, 0.1, -1.5, 0.84], [0.1, 1.86, -0.15, 1.72], [0.1, 1.86, -2.85, 1.72], [0.07, 1.7, -1.5, 1.72]]) g.add(cajaS(w, h, 0.08, M.navy3, x, y, 4.62));
-    g.add(cajaS(1.0, 2.2, 0.06, M.navy3, 1.1, 1.1, 4.64)); const vp = mesh(new THREE.PlaneGeometry(0.7, 1.3), new THREE.MeshBasicMaterial({ color: 0xdfe9ee }), 1.1, 1.45, 4.6); vp.rotation.y = Math.PI; g.add(vp); g.add(cajaS(10, 0.3, 0.05, M.edge, 0, 0.15, 4.66)); }
-  // abajo del tablero: un estante bajo con cajas
-  g.add(caja(5.4, 0.04, 0.3, M.madera, 0, 1.1, ZB + 0.1, 0.008));
+  g.add(cajaS(12, 5, 0.1, M.verdeB, 0, 2.5, ZB - 0.1));
+  { const f = mesh(new THREE.PlaneGeometry(12, 5), M.verdeB, 0, 2.5, 5.2); f.rotation.y = Math.PI; g.add(f); }   // el frente del local, atrás de la cámara (lo ve el plano de Walter desde adentro)
   const piso = mesh(new THREE.PlaneGeometry(12, 12), M.piso, 0, 0, 2); piso.rotation.x = -Math.PI / 2; g.add(piso);
+  // una repisa crema arriba, con latas grandes: lejos de las cabezas
+  g.add(caja(4.6, 0.06, 0.3, M.crM, 0, 2.5, ZB + 0.12, 0.012));
+  for (const [x, m, h, r] of [[-1.02, M.navy3, 0.26, 0.13], [-0.7, M.crM2, 0.22, 0.12], [0.98, M.navy3, 0.26, 0.13], [0.66, M.red, 0.2, 0.11], [1.35, M.crM2, 0.3, 0.14], [-1.4, M.red, 0.24, 0.13]]) { const l = cil(r, r, h, m, 32); l.position.set(x, 2.53 + h / 2, ZB + 0.15); g.add(l); const t = cil(r + 0.006, r + 0.006, 0.02, M.metal, 32); t.position.set(x, 2.53 + h, ZB + 0.15); g.add(t); }
   fusionar(g);
 }
-{ // el tablero perforado: navy con agujeritos en grilla y un marco de madera
-  const t = lienzo(512, 512, (x, w, h) => { x.fillStyle = "#1a2a48"; x.fillRect(0, 0, w, h); x.fillStyle = "#0d1626"; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.beginPath(); x.arc(64 + i * 128, 64 + j * 128, 15, 0, 7); x.fill(); } });
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; const W = TAB.x1 - TAB.x0, H = TAB.y1 - TAB.y0; t.repeat.set(W / 0.36, H / 0.36);
-  const p = mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), (TAB.x0 + TAB.x1) / 2, (TAB.y0 + TAB.y1) / 2, ZB - 0.03); FERR.add(p);
-  for (const y of [TAB.y0, TAB.y1]) FERR.add(caja(W + 0.08, 0.06, 0.06, M.madera, 0, y, ZB - 0.02, 0.008));
-}
-// ---- herramientas colgadas: pocas y grandes ----
-const HERR = new THREE.Group(); FERR.add(HERR);
-{
-  const martillo = () => { const g = new THREE.Group(); g.add(caja(0.045, 0.42, 0.035, M.madera, 0, 0, 0, 0.014)); g.add(caja(0.2, 0.075, 0.07, M.metal, 0.0, 0.23, 0, 0.012)); const u = caja(0.09, 0.05, 0.05, M.metal, -0.13, 0.215, 0, 0.012); u.rotation.z = 0.5; g.add(u); return g; };
-  const serrucho = () => { const g = new THREE.Group(), s = new THREE.Shape(); s.moveTo(0, 0.09); s.lineTo(0.56, 0.05); s.lineTo(0.56, -0.02); for (let i = 0; i < 14; i++) { s.lineTo(0.56 - (i + 0.5) * 0.04, -0.045 - i * 0.003); s.lineTo(0.56 - (i + 1) * 0.04, -0.02 - i * 0.004); } s.closePath(); const m = mesh(new THREE.ExtrudeGeometry(s, { depth: 0.008, bevelEnabled: false }), M.metal); g.add(m); g.add(caja(0.17, 0.19, 0.035, M.mad2, -0.06, 0.01, 0.004, 0.04)); return g; };
-  const llave = () => { const g = new THREE.Group(); g.add(caja(0.045, 0.36, 0.022, M.metal, 0, 0, 0, 0.012)); for (const s of [-1, 1]) { const a = mesh(new THREE.TorusGeometry(0.05, 0.019, 10, 28, s > 0 ? 4.6 : 6.28), M.metal, 0, s * 0.22, 0); a.rotation.z = s > 0 ? 2.4 : 0; g.add(a); } return g; };
-  const cinta = () => { const g = new THREE.Group(); g.add(caja(0.17, 0.17, 0.06, M.g, 0, 0, 0, 0.04)); const c = cil(0.05, 0.05, 0.064, M.navy, 28); c.rotation.x = Math.PI / 2; g.add(c); g.add(caja(0.03, 0.1, 0.004, M.latón, 0.08, -0.11, 0, 0.001)); return g; };
-  const nivel = () => { const g = new THREE.Group(); g.add(caja(0.6, 0.085, 0.04, M.g, 0, 0, 0, 0.012)); g.add(caja(0.13, 0.05, 0.044, M.cr, 0, 0, 0, 0.012)); for (const s of [-1, 1]) g.add(caja(0.07, 0.05, 0.044, M.navy, s * 0.22, 0, 0, 0.012)); return g; };
-  for (const [f, x, y, r, k] of [[martillo, -1.05, 1.95, 0.12, 1.15], [serrucho, -1.02, 2.42, 0.1, 1.1], [cinta, 1.62, 1.72, 0.1, 1.2], [martillo, 1.3, 2.3, -0.1, 1.1], [nivel, -1.95, 1.75, 0.06, 1.1], [llave, 0.98, 2.36, 0.15, 1.1], [llave, -0.5, 2.03, -0.1, 1.0], [serrucho, 1.75, 2.4, 0.05, 1.0]]) { const g = f(); g.position.set(x, y, ZB + 0.03); g.rotation.z = r; g.scale.setScalar(k); HERR.add(g); }
-  sombras(HERR); fusionar(HERR);
-}
-{ // el mostrador: tapa de madera, frente navy, zócalo verde
-  const L = MOS.x1 - MOS.x0, cx = (MOS.x0 + MOS.x1) / 2, g = new THREE.Group(); FERR.add(g);
-  g.add(caja(L, 0.06, MOS.P, M.madera, cx, MOS.h - 0.03, 0, 0.015)); g.add(caja(L - 0.08, MOS.h - 0.06, MOS.P - 0.1, M.edge, cx, (MOS.h - 0.06) / 2, 0, 0.01));
-  for (let i = 0; i < 7; i++) g.add(caja(0.48, 0.6, 0.02, M.navy3, MOS.x0 + 0.34 + i * 0.53, 0.5, MOS.P / 2 - 0.045, 0.015));
-  g.add(caja(L - 0.06, 0.06, 0.02, M.g, cx, 0.86, MOS.P / 2 - 0.043, 0.008));
+{ // el mostrador: tapa y frente crema, zócalo y filete verde
+  const L = MOS.x1 - MOS.x0, g = new THREE.Group(); FERR.add(g);
+  g.add(caja(L, 0.07, MOS.P, M.crM, 0, MOS.h - 0.035, 0, 0.016)); g.add(caja(L - 0.08, MOS.h - 0.07, MOS.P - 0.12, M.crM2, 0, (MOS.h - 0.07) / 2, 0, 0.01));
+  for (let i = 0; i < 7; i++) g.add(caja(0.5, 0.62, 0.02, M.crM, MOS.x0 + 0.36 + i * 0.56, 0.48, MOS.P / 2 - 0.055, 0.02));
+  g.add(caja(L - 0.06, 0.05, 0.02, M.g, 0, 0.875, MOS.P / 2 - 0.053, 0.008));
   fusionar(g);
+  // el nombre del local en el frente del mostrador
+  const t = lienzo(1400, 620, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.strokeStyle = "#5ce611"; x.lineWidth = 16; x.beginPath(); x.roundRect(36, 36, w - 72, h - 72, 40); x.stroke(); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 190); x.fillText("MATERIALES", w / 2, 222); x.font = F(900, 236); x.fillText("GUSTAVO", w / 2, 424); });
+  FERR.userData.nombre = [caja(0.77, 0.35, 0.03, M.navy2, 0.27, 0.56, MOS.P / 2 - 0.035, 0.014), plano(0.745, 0.33, t, 0.27, 0.56, MOS.P / 2 - 0.0185)]; FERR.add(...FERR.userData.nombre);
 }
-// ---- LAS ETIQUETAS ----
-const EW = 0.44, EH = 0.235;    // el tamaño de cada etiqueta (gordas y grandes: es la protagonista)
-const etqT = (precio, fondo, { mano = false, nueva = false, vieja = 0 } = {}) => lienzo(1320, 705, (x, w, h) => {
-  x.fillStyle = fondo; x.fillRect(0, 0, w, h);
-  if (vieja) { semilla = 40 + vieja; for (let i = 0; i < 10 * vieja; i++) { x.fillStyle = "rgba(120,78,20,0.05)"; x.beginPath(); x.ellipse(az() * w, az() > 0.5 ? az() * 90 : h - az() * 90, 60 + az() * 150, 20 + az() * 50, az(), 0, 7); x.fill(); } const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, "rgba(120,78,20,0.16)"); g.addColorStop(0.08, "rgba(120,78,20,0)"); g.addColorStop(0.92, "rgba(120,78,20,0)"); g.addColorStop(1, "rgba(120,78,20,0.16)"); x.fillStyle = g; x.fillRect(0, 0, w, h); }
-  x.strokeStyle = mano ? "rgba(22,36,61,0.0)" : "#16243d"; x.lineWidth = 16; x.beginPath(); x.roundRect(34, 34, w - 68, h - 68, 40); x.stroke();
-  if (nueva) { x.fillStyle = "#5ce611"; x.fillRect(0, 0, w, 120); x.fillStyle = "#0b1220"; x.fillRect(0, 120, w, 12); }
-  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = mano ? "#16243d" : "#0b1220"; const cy = nueva ? h * 0.61 : h * 0.53;
-  if (mano) { // a marcador, la letra de papá: "N$" bien claro y separado del número
-    x.font = CAV(420); const a = x.measureText("N").width, b = x.measureText("$").width, c = x.measureText("18.000").width, s = 46, e = 80, tot = a + s + b + e + c, k = Math.min(1, (w - 190) / tot); x.save(); x.translate(w / 2, cy); x.scale(k, k * 1.12); x.rotate(-0.025); x.textAlign = "left"; x.lineWidth = 13; x.strokeStyle = "#16243d"; x.lineJoin = "round"; let X = -tot / 2; for (const [t_, aw, sp] of [["N", a, s], ["$", b, e], ["18.000", c, 0]]) { x.strokeText(t_, X, 0); x.fillText(t_, X, 0); X += aw + sp; } x.restore();
-    x.strokeStyle = "#16243d"; x.lineWidth = 15; x.lineCap = "round"; x.beginPath(); x.moveTo(150, h * 0.86); x.quadraticCurveTo(w * 0.5, h * 0.81, w - 130, h * 0.845); x.stroke(); return; }
-  const px = Math.min(430, ajustar(x, precio, 900, 460, w - 130)); x.font = F(900, px); x.save(); x.translate(w / 2, cy); x.scale(1, nueva ? 1.12 : 1.26); x.fillText(precio, 0, 0); x.restore();
-});
-const CAPAS = [["$ 540", "#fdfcf5", {}], ["$ 380", "#f8f0d6", { vieja: 1 }], ["$ 220", "#f2e4b8", { vieja: 2 }], ["$ 98", "#ecd89d", { vieja: 3 }], ["N$ 18.000", "#e2c582", { mano: true, vieja: 4 }]].map(([p, c, o]) => ({ p, c, t: etqT(p, c, o) }));
-const T820 = etqT("$ 820", "#fbfaf4"), T900 = etqT("$ 900", "#ffffff", { nueva: true }), TTAL = etqT("$ 3.400", "#f8f0d6", { vieja: 1 });
-// una hoja que se enrolla sobre un cilindro: k 0 (pegada) → 1 (despegada). Origen en su esquina de abajo a la izquierda, frente +z
-const VD = V3(-Math.cos(0.36), Math.sin(0.36), 0), RC = 0.042, DMAX = EW * Math.cos(0.36) + EH * Math.sin(0.36);
-function doblar(x, y, k, r = RC) { // (x, y) de la hoja → su lugar en el aire
-  const d = (x - EW) * VD.x + y * VD.y, s = k * DMAX - d; if (s <= 0) return [x, y, 0];
-  const th = s / r, bx = x + VD.x * s, by = y + VD.y * s; let u, z; if (th < Math.PI) { u = r * Math.sin(th); z = r * (1 - Math.cos(th)); } else { u = -(s - Math.PI * r); z = 2 * r + 0.12 * (s - Math.PI * r); }
-  return [bx - VD.x * u, by - VD.y * u, z];
+// ---- dibujos de líneas de las dos herramientas (para las cajas y el celular) ----
+function dibTaladro(x, cx, cy, k, c1 = "#16243d", c2 = "#5ce611", c3 = "#efeee5") {
+  x.save(); x.translate(cx, cy); x.scale(k, k); x.lineJoin = x.lineCap = "round"; x.strokeStyle = c1; x.lineWidth = 9;
+  const f = (c, d) => { x.fillStyle = c; x.beginPath(); d(); x.fill(); x.stroke(); };
+  f(c1, () => x.roundRect(-92, 20, 62, 150, 18)); f(c2, () => x.roundRect(-118, -62, 196, 96, 34)); f(c3, () => x.roundRect(-96, -40, 74, 14, 7)); f(c1, () => { x.moveTo(78, -46); x.lineTo(122, -30); x.lineTo(122, 4); x.lineTo(78, 20); x.closePath(); });
+  x.lineWidth = 15; x.beginPath(); x.moveTo(126, -13); x.lineTo(232, -13); x.stroke(); x.lineWidth = 9; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(146 + i * 22, -25); x.lineTo(156 + i * 22, -1); x.stroke(); }
+  f(c2, () => x.roundRect(-126, 158, 130, 54, 16)); x.beginPath(); x.arc(-16, 58, 22, -1.2, 1.2); x.stroke(); x.restore();
 }
-function crearHoja(tex, reverso = "#efe9d8") {
-  const g = new THREE.Group(), geo = new THREE.PlaneGeometry(EW, EH, 64, 20); geo.translate(EW / 2, EH / 2, 0); const base = geo.attributes.position.array.slice();
-  const a = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, side: THREE.FrontSide })), b = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: reverso, roughness: 0.95, side: THREE.BackSide })); a.castShadow = true; g.add(a, b); let kk = -1;
-  g.userData.poner = (k) => { if (k === kk) return; kk = k; const p = geo.attributes.position.array; for (let i = 0; i < p.length; i += 3) { const v = doblar(base[i], base[i + 1], k); p[i] = v[0]; p[i + 1] = v[1]; p[i + 2] = v[2]; } geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere(); };
-  g.userData.mat = a.material; g.visible = false; return g;
+function dibHidro(x, cx, cy, k, c1 = "#16243d", c2 = "#5ce611", c3 = "#efeee5") {
+  x.save(); x.translate(cx, cy); x.scale(k, k); x.lineJoin = x.lineCap = "round"; x.strokeStyle = c1; x.lineWidth = 9;
+  const f = (c, d) => { x.fillStyle = c; x.beginPath(); d(); x.fill(); x.stroke(); };
+  x.beginPath(); x.moveTo(-96, -60); x.lineTo(-96, -170); x.lineTo(20, -170); x.lineTo(20, -60); x.stroke(); f(c2, () => x.roundRect(-126, -70, 170, 200, 34)); f(c3, () => x.roundRect(-98, -36, 114, 44, 12)); for (const X of [-84, 2]) f(c1, () => x.arc(X, 138, 40, 0, 7));
+  x.lineWidth = 12; x.beginPath(); x.moveTo(44, 70); x.bezierCurveTo(130, 110, 60, -60, 120, -76); x.stroke(); x.lineWidth = 18; x.beginPath(); x.moveTo(112, -70); x.lineTo(210, -128); x.stroke(); x.strokeStyle = c2 === "#5ce611" ? "#7cc4e0" : c2; x.lineWidth = 9; for (const a of [-0.3, 0, 0.3]) { x.beginPath(); x.moveTo(226, -136 + a * 30); x.lineTo(282, -168 + a * 120); x.stroke(); } x.restore();
 }
-// ---- EL EXHIBIDOR: tablero de madera con cuatro candados colgados; abajo, la pila (parte 1) o el riel (parte 2). Origen en su base, frente +z ----
-const EXW = 0.56, EXH_H = 0.5, YE = 0.035;      // ancho, alto, dónde empieza la etiqueta
-function crearCandado(k = 1) { const g = new THREE.Group(); g.add(caja(0.1, 0.085, 0.045, M.latón, 0, -0.05, 0, 0.016)); g.add(caja(0.102, 0.016, 0.047, M.metal, 0, -0.012, 0, 0.004)); const a = mesh(new THREE.TorusGeometry(0.03, 0.0085, 12, 28, Math.PI), M.metal, 0, 0.016, 0); g.add(a); for (const s of [-1, 1]) { const c = cil(0.0085, 0.0085, 0.03, M.metal, 12); c.position.set(s * 0.03, 0.002, 0); g.add(c); } const o = cil(0.011, 0.011, 0.004, M.navy, 16); o.rotation.x = Math.PI / 2; o.position.set(0, -0.05, 0.0235); g.add(o); g.add(caja(0.008, 0.022, 0.004, M.navy, 0, -0.064, 0.0235, 0.001)); g.scale.setScalar(k); return sombras(g); }
-const madT = (sem, c0 = "#b98d5e") => lienzo(1024, 900, (x, w, h) => { x.fillStyle = c0; x.fillRect(0, 0, w, h); semilla = sem; for (let i = 0; i < 46; i++) { x.strokeStyle = az() > 0.5 ? "rgba(92,58,24,0.22)" : "rgba(255,226,180,0.16)"; x.lineWidth = 3 + az() * 8; const Y = az() * h, a = 10 + az() * 26; x.beginPath(); x.moveTo(-10, Y); x.bezierCurveTo(w * 0.3, Y + a, w * 0.6, Y - a, w + 10, Y + a * 0.4); x.stroke(); } });
-const EX = new THREE.Group(); scene.add(EX);
-const EXP = { x: -0.075, z: 0.1, giro: 0.1 }; EX.position.set(EXP.x, MOS.h, EXP.z); EX.rotation.y = EXP.giro;
+// ---- LA CAJA DEL TALADRO y la de la hidrolavadora: cartón, el nombre enorme hacia la cámara ----
+const cartonT = (w, h, dib) => lienzo(w, h, (x, W, H) => { x.fillStyle = "#c79c62"; x.fillRect(0, 0, W, H); semilla = 91; for (let i = 0; i < 40; i++) { x.fillStyle = az() > 0.5 ? "rgba(120,80,36,0.07)" : "rgba(255,230,180,0.07)"; x.fillRect(0, az() * H, W, 3 + az() * 9); } dib(x, W, H); });
+function crearCaja(W, H, D, tex) {
+  const g = new THREE.Group(), kr = M.kraft; const c = new THREE.Mesh(rbox(W, H, D, 0.008), [kr, kr, kr, kr, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 }), kr]); c.position.y = H / 2; g.add(c);
+  // adentro oscuro y las solapas: la de atrás parada, las de los costados abiertas
+  const ad = mesh(new THREE.PlaneGeometry(W * 0.92, D * 0.86), M.kraft2, 0, H + 0.002, 0); ad.rotation.x = -Math.PI / 2; g.add(ad);
+  const sol = (w, h, x, z, rx, rz) => { const p = new THREE.Group(); p.position.set(x, H - 0.002, z); p.rotation.set(rx, 0, rz); p.add(caja(w, h, 0.008, M.kraft, 0, h / 2, 0, 0.002)); g.add(p); return p; };
+  const at = sol(W * 0.98, D * 0.62, 0, -D / 2 + 0.006, -0.32, 0); void at;
+  const la = sol(D * 0.9, D * 0.36, W / 2 - 0.006, 0, 0, -1.9); la.children[0].rotation.y = Math.PI / 2;
+  g.visible = false; scene.add(g); return sombras(g);
+}
+const CAJA_T = crearCaja(0.5, 0.33, 0.2, cartonT(1000, 660, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, h - 190, w, 150); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; const p = ajustar(x, "TALADRO", 900, 150, w - 110); x.font = F(900, p); x.fillText("TALADRO", w / 2, h - 110); dibTaladro(x, w / 2 - 64, 118, 1.2); }));
+const CAJA_H = crearCaja(0.43, 0.4, 0.22, cartonT(920, 856, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, h - 330, w, 290); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; for (const [s, y] of [["HIDRO", h - 250], ["LAVADORA", h - 118]]) { const p = ajustar(x, s, 900, 140, w - 110); x.font = F(900, p); x.fillText(s, w / 2, y); } dibHidro(x, w / 2 - 70, 285, 1.15);
+  x.fillStyle = "rgba(70,42,14,0.3)"; x.beginPath(); x.moveTo(0, h); x.lineTo(0, h * 0.5); x.bezierCurveTo(w * 0.1, h * 0.6, w * 0.16, h * 0.84, w * 0.5, h * 0.9); x.bezierCurveTo(w * 0.7, h * 0.93, w * 0.86, h * 0.9, w, h * 0.95); x.lineTo(w, h); x.fill(); }));
+// ---- LA VALIJA DE ALQUILER (parte 2): navy, franja verde, manija, "ALQUILER · n" ----
+function crearValija(W, H, D, n, dib) {
+  const g = new THREE.Group(); g.add(caja(W, H, D, M.navy2, 0, H / 2 + 0.012, 0, 0.035));
+  const t = lienzo(1000, Math.round(1000 * (H - 0.05) / (W - 0.05)), (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, h); x.fillStyle = "#5ce611"; x.fillRect(0, h - 218, w, 178); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; const s = `ALQUILER · ${n}`, p = ajustar(x, s, 900, 138, w - 90); x.font = F(900, p); x.fillText(s, w / 2, h - 125); dib(x, w / 2 - 50, (h - 230) / 2 + 6); });
+  const p = plano(W - 0.05, H - 0.05, t, 0, H / 2 + 0.012, D / 2 + 0.0012); g.add(p);
+  for (const s of [-1, 1]) { g.add(caja(0.045, 0.05, 0.02, M.metal, s * W * 0.3, H + 0.0, D / 2 - 0.002, 0.006)); g.add(caja(0.05, 0.02, D * 0.8, M.navy, s * W * 0.36, 0.008, 0, 0.006)); }
+  const as = new THREE.CatmullRomCurve3([V3(-0.075, 0, 0), V3(-0.07, 0.045, 0), V3(0, 0.058, 0), V3(0.07, 0.045, 0), V3(0.075, 0, 0)]), a = mesh(new THREE.TubeGeometry(as, 24, 0.013, 12), M.g); a.position.y = H + 0.008; g.add(a); g.userData.H = H; g.userData.mango = a;
+  g.visible = false; scene.add(g); return sombras(g);
+}
+const VAL_1 = crearValija(0.5, 0.34, 0.19, 1, (x, cx, cy) => dibTaladro(x, cx - 8, cy - 62, 1.0, "#efeee5", "#5ce611", "#16243d"));
+const VAL_2 = crearValija(0.43, 0.41, 0.21, 2, (x, cx, cy) => dibHidro(x, cx - 15, cy + 8, 1.2, "#efeee5", "#5ce611", "#16243d"));
+// ---- EL CHARCO ----
+const CHARCO = new THREE.Group(); scene.add(CHARCO);
+{ const s = new THREE.Shape(), N = 40; for (let i = 0; i <= N; i++) { const a = (i / N) * Math.PI * 2, r = 1 + 0.13 * Math.sin(3 * a + 0.6) + 0.08 * Math.sin(5 * a + 2); const X = Math.cos(a) * 0.36 * r, Y = Math.sin(a) * 0.135 * r; i ? s.lineTo(X, Y) : s.moveTo(X, Y); }
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.004, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.005, bevelSegments: 4 }); const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x8fc4dc, roughness: 0.06, metalness: 0.05, transparent: true, opacity: 0.72 })); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; CHARCO.add(m); CHARCO.visible = false; }
+// =====================================================================================================
+// LA CASA DE WALTER (x = 40): una pared lisa crema. EL AGUJERITO (P4i y Q4i)
+// =====================================================================================================
+const XC = 40, CASA = new THREE.Group(); scene.add(CASA);
+{ CASA.add(cajaS(9, 5, 0.1, M.casa, XC, 2.5, -0.05)); const p = mesh(new THREE.PlaneGeometry(9, 5), M.mad2, XC, 0, 2.5); p.rotation.x = -Math.PI / 2; CASA.add(p); CASA.add(caja(9, 0.12, 0.03, M.blanco, XC, 0.06, 0.015, 0.006)); }
+const AGU = V3(XC + 0.44, 1.62, 0.001);
+const AGUJERO = new THREE.Group(); AGUJERO.position.copy(AGU); CASA.add(AGUJERO);
+{ const disco = (r0, n, a, c, z, sem) => { semilla = sem; const s = new THREE.Shape(); for (let i = 0; i <= n; i++) { const t = (i % n) / n * Math.PI * 2; semilla = sem + (i % n) * 977; const r = r0 * (1 + (az() - 0.5) * a); i ? s.lineTo(Math.cos(t) * r, Math.sin(t) * r) : s.moveTo(Math.cos(t) * r, Math.sin(t) * r); } const m = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshBasicMaterial({ color: c })); m.position.z = z; AGUJERO.add(m); return m; };
+  disco(0.0083, 17, 0.62, 0xb7674a, 0.0005, 5); disco(0.0064, 24, 0.16, 0x120d0b, 0.001, 9);
+  for (const [x, y, r] of [[0.002, -0.022, 0.0022], [-0.005, -0.028, 0.0016], [0.007, -0.033, 0.0013]]) { const b = mesh(new THREE.DodecahedronGeometry(r), mat(0xb4532f, 0.9), x, y, 0.001); AGUJERO.add(b); } }
+// la crucecita a lápiz donde va el agujero (Q1)
+const CRUZ = new THREE.Group(); CRUZ.position.copy(AGU); CASA.add(CRUZ); for (const r of [0.78, -0.78]) { const b = mesh(new THREE.PlaneGeometry(0.15, 0.02), new THREE.MeshBasicMaterial({ color: 0x3a4a63 }), 0, 0, 0.002); b.rotation.z = r; CRUZ.add(b); }
+// el cuadro: marco simple y un dibujo de líneas (un velero)
+const CUADRO = new THREE.Group(); scene.add(CUADRO); CUADRO.visible = false; const QW = 0.5, QH = 0.4;
+{ CUADRO.add(caja(QW, QH, 0.03, M.navy2, 0, 0, 0, 0.01)); const t = lienzo(1000, 780, (x, w, h) => { x.fillStyle = "#f6f5f0"; x.fillRect(0, 0, w, h); x.strokeStyle = "#16243d"; x.lineWidth = 20; x.lineJoin = x.lineCap = "round"; x.fillStyle = "#5ce611"; x.beginPath(); x.moveTo(500, 130); x.lineTo(500, 480); x.lineTo(270, 480); x.closePath(); x.fill(); x.stroke(); x.beginPath(); x.moveTo(540, 210); x.lineTo(540, 480); x.lineTo(720, 480); x.closePath(); x.stroke(); x.beginPath(); x.moveTo(230, 535); x.lineTo(770, 535); x.lineTo(690, 625); x.lineTo(310, 625); x.closePath(); x.stroke(); x.beginPath(); for (let i = 0; i < 4; i++) { x.moveTo(130 + i * 200, 690); x.quadraticCurveTo(180 + i * 200, 650, 230 + i * 200, 690); } x.stroke(); }); CUADRO.add(plano(QW - 0.06, QH - 0.06, t, 0, 0, 0.0165)); sombras(CUADRO); }
+// =====================================================================================================
+// EL ESTANTE "SIN USAR" (x = 20): dos columnas y tres pisos, seis cajas, cada una con su delator
+// =====================================================================================================
+const XE = 20, EST = new THREE.Group(); scene.add(EST); const CJW = 0.56, PISO_H = 0.45;
+const ESTX = (i) => XE + (i % 2 ? 0.32 : -0.32), ESTY = (i) => 1.72 - Math.floor(i / 2) * PISO_H;
+const GOTAS_E = [];
 {
-  const f = new THREE.Mesh(rbox(EXW, EXH_H, 0.03, 0.012), [M.mad2, M.mad2, M.mad2, M.mad2, new THREE.MeshStandardMaterial({ map: madT(5), roughness: 0.85 }), M.mad2]); f.position.set(0, EXH_H / 2, -0.016); EX.add(f);
-  EX.add(caja(EXW + 0.02, 0.03, 0.2, M.mad3, 0, 0.012, -0.06, 0.008));
-  for (let i = 0; i < 4; i++) { const x = (i - 1.5) * 0.132; const g = cil(0.006, 0.006, 0.05, M.metal, 10); g.rotation.x = Math.PI / 2; g.position.set(x, 0.448, 0.02); EX.add(g); const c = crearCandado(1.12); c.position.set(x, 0.41, 0.036); c.userData.i = i; EX.add(c); (EX.userData.cand ??= []).push(c); }
-  sombras(EX);
+  const fijo = new THREE.Group(); EST.add(fijo);
+  fijo.add(cajaS(9, 6, 0.1, M.verdeB, XE, 1.6, -0.45)); for (let k = -1; k < 3; k++) fijo.add(caja(1.36, 0.06, 0.6, M.crM, XE, 1.72 - k * PISO_H - 0.03, 0, 0.012)); fijo.add(caja(1.36, 0.06, 0.6, M.crM, XE, 1.72 - 3 * PISO_H - 0.03, 0, 0.012)); for (const x of [-0.68, 0.68]) fijo.add(caja(0.06, 3.2, 0.6, M.crM2, XE + x, 0.72, 0, 0.012));
+  const et = (s, sub) => cartonT(1000, 620, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, h - 200, w, 150); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; const p = ajustar(x, s, 900, 128, w - 90); x.font = F(900, p); x.fillText(s, w / 2, h - 120); sub(x, w, h); });
+  const ico = {
+    tal: (x, w) => dibTaladro(x, w / 2 - 60, 110, 1.1), hid: (x, w) => dibHidro(x, w / 2 - 50, 215, 1.0),
+    rod: (x, w) => { x.strokeStyle = "#16243d"; x.lineWidth = 22; x.lineCap = x.lineJoin = "round"; x.fillStyle = "#5ce611"; x.beginPath(); x.roundRect(w / 2 - 190, 60, 340, 110, 40); x.fill(); x.stroke(); x.beginPath(); x.moveTo(w / 2 + 150, 115); x.lineTo(w / 2 + 210, 115); x.lineTo(w / 2 + 210, 220); x.lineTo(w / 2 - 20, 220); x.lineTo(w / 2 - 20, 350); x.stroke(); },
+    cor: (x, w) => { x.strokeStyle = "#16243d"; x.lineWidth = 20; x.lineCap = x.lineJoin = "round"; x.fillStyle = "#5ce611"; x.beginPath(); x.roundRect(w / 2 - 180, 170, 300, 120, 40); x.fill(); x.stroke(); for (const X of [-130, 70]) { x.fillStyle = "#16243d"; x.beginPath(); x.arc(w / 2 + X, 310, 44, 0, 7); x.fill(); } x.beginPath(); x.moveTo(w / 2 + 110, 190); x.lineTo(w / 2 + 250, 40); x.lineTo(w / 2 + 300, 60); x.stroke(); },
+    lij: (x, w) => { x.strokeStyle = "#16243d"; x.lineWidth = 20; x.lineJoin = "round"; x.fillStyle = "#5ce611"; x.beginPath(); x.roundRect(w / 2 - 130, 60, 260, 170, 80); x.fill(); x.stroke(); x.fillStyle = "#16243d"; x.beginPath(); x.roundRect(w / 2 - 210, 250, 420, 64, 16); x.fill(); },
+    esc: (x, w) => { x.strokeStyle = "#16243d"; x.lineWidth = 24; x.lineCap = "round"; x.beginPath(); x.moveTo(w / 2 - 170, 340); x.lineTo(w / 2, 50); x.lineTo(w / 2 + 170, 340); for (const k of [0.35, 0.6, 0.85]) { x.moveTo(w / 2 - 170 * k, 50 + 290 * k); x.lineTo(w / 2 + 170 * k, 50 + 290 * k); } x.stroke(); },
+  };
+  const chorretes = (x, w) => { semilla = 51; x.fillStyle = "#fbf7ea"; x.beginPath(); x.moveTo(0, 0); let X = 0; while (X < w) { const a = 50 + az() * 46, L = 70 + az() * 330; x.lineTo(X, 46); x.bezierCurveTo(X, L * 0.6, X + 4, L, X + a / 2, L); x.bezierCurveTo(X + a - 4, L, X + a, L * 0.6, X + a, 46); X += a + 12 + az() * 40; } x.lineTo(w, 0); x.closePath(); x.fill(); };
+  const mano = (x, cx, cy, k) => { x.save(); x.translate(cx, cy); x.rotate(-0.2); x.scale(k, k); x.fillStyle = "rgba(38,28,20,0.82)"; x.beginPath(); x.ellipse(0, 40, 62, 66, 0, 0, 7); x.fill(); for (const [X, Y, r, L] of [[-52, -60, -0.28, 52], [-18, -84, -0.08, 62], [18, -82, 0.1, 60], [50, -58, 0.28, 48], [84, 16, 1.0, 46]]) { x.save(); x.translate(X, Y); x.rotate(r); x.beginPath(); x.ellipse(0, 0, 17, L, 0, 0, 7); x.fill(); x.restore(); } x.restore(); };
+  const DEF = [["TALADRO", ico.tal, null], ["HIDROLAVADORA", ico.hid, (x, w, h) => { x.fillStyle = "rgba(70,42,14,0.2)"; x.beginPath(); x.moveTo(0, h); x.lineTo(0, h * 0.5); x.bezierCurveTo(w * 0.2, h * 0.66, w * 0.3, h * 0.78, w, h * 0.72); x.lineTo(w, h); x.fill(); }], ["RODILLO", ico.rod, chorretes], ["CORTADORA", ico.cor, null], ["LIJADORA", ico.lij, null], ["ESCALERA", ico.esc, (x, w) => mano(x, w * 0.78, 190, 1.5)]];
+  DEF.forEach(([s, a, b], i) => {
+    const g = new THREE.Group(); g.position.set(ESTX(i), ESTY(i), 0.06 + (i % 2) * 0.02); g.rotation.y = [0.06, -0.05, 0.04, -0.06, 0.05, -0.07][i]; EST.add(g); const kr = M.kraft, H = 0.35;
+    g.add(new THREE.Mesh(rbox(CJW, H, 0.34, 0.01), [kr, kr, kr, kr, new THREE.MeshStandardMaterial({ map: et(s, (x, w, h) => { a(x, w, h); b?.(x, w, h); }), roughness: 0.85 }), kr])); g.children[0].position.y = H / 2; const F_ = 0.172;
+    semilla = 300 + i * 17;
+    if (i === 0) { const lad = [mat(0xc4603f, 0.95), mat(0xd98a68, 0.95)]; for (let k = 0; k < 34; k++) { const m = mesh(new THREE.SphereGeometry(1, 10, 8), lad[k % 2], (az() - 0.5) * 0.5, H + 0.002, (az() - 0.5) * 0.3); const r = 0.02 + az() * 0.035; m.scale.set(r, 0.012, r * 0.8); g.add(m); } for (let k = 0; k < 16; k++) { const m = mesh(new THREE.DodecahedronGeometry(0.008 + az() * 0.009), lad[k % 2], (az() - 0.5) * 0.6, 0.006, F_ + 0.01 + az() * 0.06); g.add(m); } }
+    if (i === 1) { const ag = new THREE.MeshStandardMaterial({ color: 0xa9d6ea, roughness: 0.05, transparent: true, opacity: 0.85 }); for (let k = 0; k < 15; k++) { const m = mesh(new THREE.SphereGeometry(1, 12, 10), ag, (az() - 0.5) * 0.5, 0.05 + az() * 0.28, F_); const r = 0.009 + az() * 0.009; m.scale.set(r, r * 1.5, r * 0.5); g.add(m); } const ch = mesh(new THREE.SphereGeometry(1, 28, 12), ag, 0.03, 0.002, F_ + 0.05); ch.scale.set(0.27, 0.007, 0.075); g.add(ch); for (const X of [-0.13, 0.16]) { const m = mesh(new THREE.SphereGeometry(1, 14, 10), ag, X, 0, 0); m.scale.set(0.014, 0.022, 0.014); m.userData.x = ESTX(1) + X; GOTAS_E.push(m); EST.add(m); } }
+    if (i === 2) { const pi = mat(0xfbf7ea, 0.4); const m = mesh(rbox(CJW * 1.01, 0.022, 0.345, 0.01), pi, 0, H + 0.002, 0); g.add(m); for (const X of [-0.2, 0.05, 0.19]) { const q = mesh(new THREE.SphereGeometry(1, 16, 10), pi, X, 0.004, F_ + 0.03); q.scale.set(0.05, 0.007, 0.03); g.add(q); } }
+    if (i === 3) { const ve = [mat(0x4f9e2a, 0.9), mat(0x6fbf3a, 0.9), mat(0x3a7d1e, 0.9)]; for (let k = 0; k < 74; k++) { const L = 0.07 + az() * 0.09, m = mesh(new THREE.ConeGeometry(0.0065, L, 5), ve[k % 3]); const arr = k < 50; m.position.set((az() - 0.5) * 0.52, arr ? H + L * 0.3 : 0.012, arr ? (az() - 0.5) * 0.28 : F_ + 0.01 + az() * 0.06); m.rotation.set(arr ? (az() - 0.5) * 1.5 : 1.5, az() * 3, arr ? (az() - 0.5) * 1.8 : (az() - 0.5) * 3); g.add(m); } }
+    if (i === 4) { const ci = mat(0xe9e2cf, 0.5, { transparent: true, opacity: 0.92 }); for (const [X, Y, r, W] of [[-0.02, 0.21, 0.3, 0.62], [0.03, 0.25, -0.24, 0.6], [0.0, 0.3, 0.05, 0.56]]) { const m = mesh(new THREE.PlaneGeometry(W * 0.86, 0.05), ci, X, Y, F_ + 0.002); m.rotation.z = r; g.add(m); } const p = mesh(new THREE.PlaneGeometry(0.09, 0.05), ci, 0.27, 0.345, F_ + 0.03); p.rotation.set(-0.9, 0.3, 0.5); g.add(p); for (let k = 0; k < 9; k++) { const m = mesh(new THREE.SphereGeometry(1, 10, 8), mat(0xe2cfa0, 0.95), (az() - 0.5) * 0.5, H + 0.002, (az() - 0.5) * 0.28); m.scale.set(0.045, 0.01, 0.035); g.add(m); } }
+    sombras(g);
+  });
+  // el cartón escrito a mano
+  const ct = lienzo(1500, 417, (x, w, h) => { x.fillStyle = "#f0e6cc"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.strokeStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = CAV(370); x.lineWidth = 12; x.lineJoin = "round"; x.fillText("SIN USAR", w / 2, h * 0.5); x.strokeText("SIN USAR", w / 2, h * 0.5); x.beginPath(); x.moveTo(240, h * 0.87); x.quadraticCurveTo(w / 2, h * 0.8, w - 230, h * 0.86); x.stroke(); });
+  const CART = new THREE.Group(); CART.add(caja(1.06, 0.3, 0.012, M.kraft, 0, 0, 0, 0.003)); CART.add(plano(1.04, 0.289, ct, 0, 0, 0.0068)); sombras(CART); EST.add(CART); EST.userData.cartel = CART;
+  for (const s of [-1, 1]) { const c = caja(0.1, 0.045, 0.004, M.red, s * 0.5, 0.125, 0.009, 0.001); c.rotation.z = -s * 0.6; CART.add(c); }
+  fusionar(fijo);
 }
-// la pila: el taco (canto rayado de capas) y las hojas
-const PILA = new THREE.Group(); PILA.position.set(-EW / 2, YE, 0); EX.add(PILA);
-const cantoT = (v) => { const t = lienzo(256, 256, (x, w, h) => { semilla = 77; for (let i = 0; i < 16; i++) { const k = i / 16; x.fillStyle = ["#dcbb76", "#f3ead0", "#e7d4a0", "#fffdf4", "#cfae6c"][i % 5]; if (v) x.fillRect(k * w, 0, w / 16 + 1, h); else x.fillRect(0, k * h, w, h / 16 + 1); x.fillStyle = "rgba(70,45,12,0.5)"; if (v) x.fillRect(k * w, 0, 4, h); else x.fillRect(0, k * h, w, 4); } }); return new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 }); };
-const cV = cantoT(true), cH = cantoT(false);
-const TACO = new THREE.Mesh(new THREE.BoxGeometry(EW * 0.99, EH * 0.985, 1), [cV, cV, cH, cH, M.blanco, M.blanco]); TACO.castShadow = TACO.receiveShadow = true; PILA.add(TACO);
-const TAPA = new THREE.Mesh(new THREE.PlaneGeometry(EW, EH), new THREE.MeshStandardMaterial({ map: CAPAS[0].t, roughness: 0.85 })); TAPA.receiveShadow = true; PILA.add(TAPA);
-const HOJA = crearHoja(CAPAS[0].t), SUELTA = crearHoja(CAPAS[0].t), SUELTA2 = crearHoja(CAPAS[1].t); PILA.add(HOJA); scene.add(SUELTA, SUELTA2);
-const ALTO_T = [0.05, 0.04, 0.03, 0.018, 0.006];      // cuánto sobresale el taco con la capa n arriba
-// la pila con la capa n a la vista y la de arriba (n - 1) despegándose, k
-function ponerPila(n, k = null, kEsq = 0) {
-  PILA.visible = true; const h = ALTO_T[n]; TACO.scale.z = h; TACO.position.set(EW / 2, EH / 2, h / 2); TAPA.position.set(EW / 2, EH / 2, h + 0.0012); TAPA.material.map = CAPAS[n].t; TAPA.visible = true;
-  if (k !== null) { HOJA.visible = true; HOJA.position.z = ALTO_T[n - 1] + 0.002; HOJA.userData.mat.map = CAPAS[n - 1].t; HOJA.userData.poner(k); }
-  else if (kEsq > 0 && n < 4) { TAPA.material.map = CAPAS[n + 1].t; TAPA.position.z = h - 0.001; HOJA.visible = true; HOJA.position.z = h + 0.002; HOJA.userData.mat.map = CAPAS[n].t; HOJA.userData.poner(kEsq); }
-}
-// el riel: canaleta navy con una sola etiqueta que se desliza
-const RIEL = new THREE.Group(); RIEL.position.set(0, YE, 0); EX.add(RIEL);
-{ for (const y of [-0.004, EH + 0.004]) { RIEL.add(caja(EXW, 0.026, 0.012, M.navy2, 0, y, 0.006, 0.004)); RIEL.add(caja(EXW, 0.018, 0.008, M.navy2, 0, y, 0.022, 0.003)); } sombras(RIEL); }
-const FICHAS = [T820, T900].map((t) => { const m = new THREE.Mesh(rbox(EW, EH, 0.006, 0.002), [M.blanco, M.blanco, M.blanco, M.blanco, new THREE.MeshStandardMaterial({ map: t, roughness: 0.7 }), M.blanco]); m.castShadow = m.receiveShadow = true; m.position.set(0, EH / 2, 0.0145); RIEL.add(m); return m; });
-// ---- el segundo exhibidor: el taladro, con su etiqueta (solo P5) ----
-const EXT = new THREE.Group(); scene.add(EXT);
-const TALHOJA = crearHoja(TTAL);
-{
-  EXT.add(caja(0.5, 0.6, 0.03, M.mad2, 0, 0.3, -0.016, 0.012)); EXT.add(caja(0.52, 0.03, 0.2, M.mad3, 0, 0.012, -0.06, 0.008));
-  const d = new THREE.Group(); d.position.set(-0.02, 0.46, 0.06); EXT.add(d); const c = cil(0.05, 0.055, 0.2, M.g, 28); c.rotation.z = Math.PI / 2; d.add(c); const n = cil(0.028, 0.045, 0.06, M.navy, 24); n.rotation.z = -Math.PI / 2; n.position.x = 0.13; d.add(n); const me = cil(0.008, 0.008, 0.12, M.metal, 12); me.rotation.z = Math.PI / 2; me.position.x = 0.21; d.add(me); const ma = caja(0.06, 0.15, 0.055, M.navy, -0.05, -0.1, 0, 0.02); ma.rotation.z = -0.15; d.add(ma); d.add(caja(0.1, 0.05, 0.075, M.navy, -0.04, -0.185, 0, 0.014));
-  const TW = EW * 0.86; TALHOJA.scale.setScalar(0.86); TALHOJA.position.set(-TW / 2, 0.03, 0.02); TALHOJA.visible = true; EXT.add(TALHOJA); EXT.add(caja(TW * 0.98, EH * 0.84, 0.018, M.blanco, 0, 0.03 + EH * 0.43, 0.009, 0.003)); sombras(EXT); TALHOJA.children.forEach((m) => (m.receiveShadow = false));
-}
-// ---- LA CAJA REGISTRADORA (la de ferreteria-gremio), con el visor grande hacia el cliente ----
-const REG = new THREE.Group(); scene.add(REG); const REP = { x: 0.41, z: -0.02, giro: -0.06 }; REG.position.set(REP.x, MOS.h, REP.z); REG.rotation.y = REP.giro;
-const VW = 0.34, VH = 0.155, visT = lienzo(680, 310, () => {}); let claveVis = "";
-function ponerVisor(s, c = "#efeee5") { const k = s + c; if (k === claveVis) return; claveVis = k; const { x } = visT.userData; x.fillStyle = "#0b1220"; x.fillRect(0, 0, 680, 310); x.fillStyle = c; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 270); x.fillText(s, 340, 168); visT.needsUpdate = true; }
-{
-  const cr = mat(0xe9e5d6, 0.55), n3 = M.navy3;   // el cliente está en +z: el teclado queda del lado de Gustavo (-z)
-  REG.add(caja(0.38, 0.15, 0.36, cr, 0, 0.075, 0, 0.025)); REG.add(caja(0.33, 0.085, 0.012, mat(0xd2cdba, 0.6), 0, 0.07, 0.181, 0.01)); REG.add(caja(0.09, 0.016, 0.02, M.navy2, 0, 0.085, 0.19, 0.006));
-  const tp = caja(0.36, 0.05, 0.2, cr, 0, 0.165, -0.06, 0.02); tp.rotation.x = -0.32; REG.add(tp);
-  const tecl = new THREE.Group(); tecl.position.set(0, 0.195, -0.06); tecl.rotation.x = -0.32; REG.add(tecl); for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { const b = cil(0.016, 0.016, 0.012, i === 4 && j === 0 ? M.g : n3, 14); b.position.set(-0.12 + i * 0.06, 0, -0.06 + j * 0.055); tecl.add(b); }
-  REG.add(cajaS(0.05, 0.12, 0.024, n3, 0, 0.185, 0.055));   // (r2) el poste del visor, atrás: la arista de la caja redondeada se colaba por delante del 820
-  const v = new THREE.Group(); v.position.set(0, 0.25, 0.1); REG.add(v); v.add(caja(VW + 0.036, VH + 0.036, 0.05, M.navy, 0, 0, 0, 0.018)); v.add(plano(VW, VH, visT, 0, 0, 0.032, true)); REG.userData.visor = v;
-  sombras(REG);
-}
-// ---- EL MARCO: la etiqueta de papá, colgada atrás de la caja (solo parte 2) ----
-const MARCO = new THREE.Group(); scene.add(MARCO); const MW = 0.74, MH = MW * EH / EW;
-{ MARCO.add(caja(MW + 0.2, MH + 0.27, 0.03, M.mad3, 0, -0.03, 0, 0.012)); MARCO.add(caja(MW + 0.12, MH + 0.19, 0.012, M.cr, 0, -0.03, 0.014, 0.004)); const p = plano(MW, MH, CAPAS[4].t, 0, 0.012, 0.0215); MARCO.add(p); const ch = lienzo(860, 180, (x, w, h) => { x.fillStyle = "#d2a94e"; x.fillRect(0, 0, w, h); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 140); x.fillText("La de papá", w / 2, h * 0.54); }); MARCO.add(plano(0.52, 0.109, ch, 0, -MH / 2 - 0.06, 0.0225)); sombras(MARCO); }
-// ---- los rollos, la impresora y la tira ----
-const etqMini = (x, X, Y, W, H, s, verde = true) => { x.fillStyle = "#ffffff"; rr(x, X, Y, W, H, 16); if (verde) { x.fillStyle = "#5ce611"; x.fillRect(X, Y + 10, W, H * 0.16); } x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; const p = ajustar(x, s, 900, H * 0.62, W - 30); x.font = F(900, p); x.fillText(s, X + W / 2, Y + H * 0.6); };
-const rolloT = lienzo(2048, 256, (x, w, h) => { x.fillStyle = "#cfd6df"; x.fillRect(0, 0, w, h); for (let i = 0; i < 6; i++) etqMini(x, i * 341 + 14, 22, 313, 212, ["$ 90", "$ 145", "$ 60", "$ 230", "$ 75", "$ 310"][i], false); });
-function crearRollo() { const g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.12, 48, 1, true), new THREE.MeshStandardMaterial({ map: rolloT, roughness: 0.8 }))); for (const s of [-1, 1]) { const a = mesh(new THREE.RingGeometry(0.035, 0.105, 40), M.cr2, 0, s * 0.06, 0); a.rotation.x = -s * Math.PI / 2; g.add(a); for (const r of [0.055, 0.075, 0.092]) { const l = mesh(new THREE.TorusGeometry(r, 0.0012, 6, 40), M.cr3, 0, s * 0.0605, 0); l.rotation.x = Math.PI / 2; g.add(l); } } g.add(mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.121, 28, 1, true), new THREE.MeshStandardMaterial({ color: C.kraft, side: THREE.DoubleSide }))); return sombras(g); }
-const ROLLOS = [crearRollo(), crearRollo()]; ROLLOS.forEach((r) => scene.add(r));
-const IMP = new THREE.Group(); scene.add(IMP);
-const tiraT = lienzo(512, 2048, (x, w, h) => { x.fillStyle = "#cfd6df"; x.fillRect(0, 0, w, h); ["$ 900", "$ 690", "$ 1.250", "$ 340", "$ 85", "$ 2.100"].forEach((s, i) => etqMini(x, 22, i * 341 + 18, w - 44, 305, s)); });
-const TIRA_L = 0.62, TIRA_W = 0.155; let TIRA;
-{ IMP.add(caja(0.27, 0.2, 0.24, M.navy2, 0, 0.1, -0.02, 0.03)); IMP.add(caja(0.2, 0.012, 0.03, M.navy, 0, 0.13, 0.102, 0.004)); IMP.add(caja(0.27, 0.02, 0.242, M.g, 0, 0.172, -0.02, 0.008)); const l = mesh(new THREE.SphereGeometry(0.009, 12, 10), M.g, 0.1, 0.05, 0.103); IMP.add(l); sombras(IMP);
-  const geo = new THREE.PlaneGeometry(TIRA_W, TIRA_L, 1, 40); TIRA = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tiraT, roughness: 0.8, side: THREE.DoubleSide })); TIRA.castShadow = true; IMP.add(TIRA); const uv0 = geo.attributes.uv.array.slice();
-  // sale s metros por la ranura, cae en curva y se apoya en el mostrador
-  IMP.userData.tira = (s) => { TIRA.visible = s > 0.004; const p = geo.attributes.position.array, u = geo.attributes.uv.array; for (let i = 0; i <= 40; i++) { const q = (i / 40) * s, z0 = 0.118; const v = Math.min(1, q / 0.27), y0 = 0.13 * (1 - v * v * (3 - 2 * v)); let y = y0; const z = z0 + q * 0.94; y = Math.max(y, 0.004); for (const j of [0, 1]) { const n = (i * 2 + j) * 3; p[n] = (j - 0.5) * TIRA_W; p[n + 1] = y; p[n + 2] = z; const m = (i * 2 + j) * 2; u[m] = uv0[m]; u[m + 1] = (s - q) / TIRA_L; } } geo.attributes.position.needsUpdate = geo.attributes.uv.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere(); };
-}
-// ---- el billete viejo (genérico) y el candado que llevan en la mano ----
-const BILL = crearBillete(0.42, 0.197, "100.000", "NUEVOS PESOS"); scene.add(BILL);
-const CANDM = [crearCandado(1.15), crearCandado(1.15)]; CANDM.forEach((c) => scene.add(c));

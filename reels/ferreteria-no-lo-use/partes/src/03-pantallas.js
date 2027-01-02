@@ -5,35 +5,53 @@ const CLAVES = new Map();
 const yaDib = (tex, k) => { if (CLAVES.get(tex) === k) return true; CLAVES.set(tex, k); return false; };
 const tabT = lienzo(960, 1280, () => {});
 const TABLET = crearTablet(tabT, 0.27, 0.37, 0.3); scene.add(TABLET);
-{ const [W_, H_] = TABLET.userData.tam, p = TABLET.userData.pivote; p.add(caja(W_ * 0.93, H_ * 0.94, 0.006, M.edge, 0, H_ / 2, -0.0065, 0.012)); p.add(caja(0.05, 0.05, 0.004, M.navy, W_ * 0.34, H_ * 0.86, -0.011, 0.012)); const l = mesh(new THREE.SphereGeometry(0.012, 16, 10), M.cr3, W_ * 0.34, H_ * 0.86, -0.013); l.scale.z = 0.4; p.add(l); }
 const txt = (x, s, X, Y, peso, px, color = "#0b1220", max = 860) => { x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = color; const p = ajustar(x, s, peso, px, max); x.font = F(peso, p); x.fillText(s, X, Y); return x.measureText(s).width; };
-const FONDO = "#d3dbe6", ROJO_ = "#c7655b";
-const flecha = (x, X, Y, L, c, lw = 14) => { x.strokeStyle = c; x.lineWidth = lw; x.lineCap = "round"; x.lineJoin = "round"; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + L, Y); x.moveTo(X + L - 26, Y - 26); x.lineTo(X + L, Y); x.lineTo(X + L - 26, Y + 26); x.stroke(); };
-// Q1t: la lista. n = cuántas filas (0 cabecera y productos, 1 "Cambian 38", 2 candado, 3 rige, 4 caja y mostrador, 5 botón)
-function dibujarLista(n, num = 38) {
-  if (yaDib(tabT, `l|${n}|${num}`)) return; const { x } = tabT.userData; x.fillStyle = FONDO; x.fillRect(0, 0, 960, 1280);
-  x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 196); x.fillStyle = "#5ce611"; x.fillRect(0, 196, 960, 10); txt(x, "Lista del proveedor", 44, 66, 900, 80, "#efeee5"); { const w = txt(x, "cargada", 44, 148, 800, 70, "#5ce611"); tilde(x, 44 + w + 52, 146, 50, "#5ce611", 14); }
-  txt(x, "1.200 productos", 44, 262, 800, 74, "#3a4a63");
-  if (n >= 1) { x.fillStyle = "#0b1220"; rr(x, 30, 316, 900, 316, 44); txt(x, "Cambian", 74, 476, 900, 122, "#efeee5", 460); txt(x, String(num), 540, 484, 900, 320, "#5ce611", 380); }
-  if (n >= 2) { x.fillStyle = "#ffffff"; rr(x, 30, 656, 900, 206, 36); txt(x, "Candado 50 mm", 70, 710, 700, 64, "#3a4a63"); const w = txt(x, "$ 820", 70, 800, 800, 92, "#5a6a80"); flecha(x, 70 + w + 36, 800, 92, "#16243d"); txt(x, "$ 900", 70 + w + 172, 800, 900, 104, "#2f8a06"); }
-  if (n >= 3) txt(x, "Rige: mañana, 7:30", 44, 926, 800, 78);
-  if (n >= 4) { let X = 44; for (const s of ["Caja", "Mostrador"]) { const w = txt(x, s, X, 1018, 800, 74); tilde(x, X + w + 50, 1016, 52, "#2f8a06", 15); X += w + 122; } }
-  if (n >= 5) { x.fillStyle = "#5ce611"; rr(x, 30, 1086, 900, 160, 44); x.textAlign = "center"; x.fillStyle = "#0b1220"; x.font = F(900, 68); x.fillText("Imprimir 38 etiquetas", 480, 1168); }
-  // renglones que todavía no llegaron: barras grises (la pantalla nunca queda vacía)
-  x.fillStyle = "#b9c4d3"; if (n < 3) rr(x, 44, 896, 620, 54, 27); if (n < 4) rr(x, 44, 990, 760, 54, 27); if (n < 5) { x.fillStyle = "#c3ccd9"; rr(x, 30, 1086, 900, 160, 44); }
-  tabT.needsUpdate = true;
+const cen = (x, s, cx, Y, peso, px, color = "#0b1220", max = 860) => { x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = color; const p = ajustar(x, s, peso, px, max); x.font = F(peso, p); x.fillText(s, cx, Y); return x.measureText(s).width; };
+const FONDO = "#d3dbe6", OSC = "#2f7d08";
+// ---- el celular de Walter a pantalla llena (lienzo 1000 x 1700, casi 1:1) ----
+const CW = 1000, CH = 1700, celT = lienzo(CW, CH, () => {}), KC = 0.0005;
+const CEL = new THREE.Group(); scene.add(CEL); { const w = CW * KC, h = CH * KC; CEL.add(caja(w + 0.03, h + 0.034, 0.03, M.navy, 0, 0, -0.018, 0.036)); CEL.add(caja(w + 0.044, h + 0.048, 0.022, M.g, 0, 0, -0.022, 0.042)); const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: celT, toneMapped: false })); p.position.z = 0.0002; CEL.add(p); }
+const cabT = (x, hora) => { x.fillStyle = FONDO; x.fillRect(0, 0, CW, CH); x.fillStyle = "#16243d"; x.fillRect(0, 0, CW, 292); x.fillStyle = "#5ce611"; x.fillRect(0, 292, CW, 12); txt(x, "Materiales Gustavo", 50, 212, 900, 88, "#efeee5", 900); txt(x, hora, 60, 86, 700, 50, "#b9c4d6"); x.fillStyle = "#b9c4d6"; rr(x, 850, 64, 78, 42, 10); x.fillStyle = "#16243d"; rr(x, 908, 72, 12, 26, 3); x.fillStyle = "#8c98ab"; rr(x, 350, 1648, 300, 14, 7); };
+const onda = (x, X, Y, u) => { if (u <= 0 || u >= 1) return; x.strokeStyle = `rgba(63,166,10,${1 - u})`; x.lineWidth = 16; x.beginPath(); x.arc(X, Y, 34 + 110 * u, 0, 7); x.stroke(); };
+// Q1a: el catálogo. u = 0..1 el toque
+function dibujarCatalogo(u) {
+  const k = Math.round(u * 20) / 20; if (yaDib(celT, `a|${k}`)) return; const { x } = celT.userData; cabT(x, "21:04");
+  txt(x, "Alquiler de", 50, 392, 900, 112); txt(x, "herramientas", 50, 508, 900, 112);
+  const t = u > 0; x.fillStyle = "#ffffff"; rr(x, 42, 596, CW - 84, 690, 48); if (t) { x.strokeStyle = "#3fa60a"; x.lineWidth = 14; x.beginPath(); x.roundRect(42, 596, CW - 84, 690, 48); x.stroke(); }
+  x.fillStyle = "#e4eaf2"; rr(x, 78, 632, CW - 156, 320, 34); dibTaladro(x, CW / 2 - 56, 714, 1.05);
+  txt(x, "Taladro + mecha", 88, 1032, 800, 92, "#0b1220", 830); const w = txt(x, "$ 490", 86, 1176, 900, 168, OSC); txt(x, "por día", 86 + w + 34, 1194, 800, 78, "#16243d", 270);
+  x.fillStyle = "#ffffff"; rr(x, 42, 1326, CW - 84, 420, 48); x.fillStyle = "#e4eaf2"; rr(x, 78, 1362, 220, 220, 30); dibHidro(x, 160, 1478, 0.46); txt(x, "Hidrolavadora", 336, 1470, 800, 82, "#0b1220", 590);
+  onda(x, 760, 1150, k); celT.needsUpdate = true;
 }
-// Q1u: debajo del costo. ok = corregido
-function dibujarCosto(ok) {
-  if (yaDib(tabT, `c|${ok}`)) return; const { x } = tabT.userData, c = ok ? "#5ce611" : ROJO_; x.fillStyle = FONDO; x.fillRect(0, 0, 960, 1280);
-  x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 170); x.fillStyle = c; x.fillRect(0, 170, 960, 10); txt(x, "Lista del proveedor", 44, 88, 900, 80, "#efeee5");
-  x.fillStyle = c; rr(x, 30, 216, 900, 288, 44); txt(x, "Debajo", 72, 306, 900, 118, ok ? "#0b1220" : "#ffffff", 600); txt(x, "del costo:", 72, 424, 900, 118, ok ? "#0b1220" : "#ffffff", 600); txt(x, ok ? "0" : "1", 690, 368, 900, 270, ok ? "#0b1220" : "#ffffff", 220);
-  txt(x, "Canilla de jardín", 44, 590, 900, 96);
-  x.fillStyle = "#ffffff"; rr(x, 30, 660, 900, 270, 40); txt(x, "Cuesta $ 480", 72, 738, 800, 92, "#3a4a63"); const w = txt(x, "Se vende a $ 450", 72, 854, 800, 92, ok ? "#8a96a8" : ROJO_); if (ok) { x.strokeStyle = "#8a96a8"; x.lineWidth = 10; x.beginPath(); x.moveTo(66, 856); x.lineTo(78 + w, 856); x.stroke(); }
-  x.fillStyle = ok ? "#5ce611" : "#16243d"; rr(x, 30, 976, 900, 262, 48); txt(x, "Nuevo precio", 74, 1050, 800, 78, ok ? "#0b1220" : "#efeee5"); txt(x, "$ 690", 74, 1160, 900, 142, ok ? "#0b1220" : "#efeee5"); if (ok) tilde(x, 770, 1112, 130, "#0b1220", 34);
-  tabT.needsUpdate = true;
+// Q1b: el día. e = Vie elegido, n = renglones, u y v = los toques (Vie, Pagar)
+function dibujarDia(e, n, u, v) {
+  const a = Math.round(u * 20) / 20, b = Math.round(v * 20) / 20; if (yaDib(celT, `b|${e}|${n}|${a}|${b}`)) return; const { x } = celT.userData; cabT(x, "21:05");
+  txt(x, "¿Qué día?", 50, 420, 900, 160);
+  [["Jue", 0], ["Vie", 1], ["Sáb", 2]].forEach(([s, i]) => { const X = 42 + i * 312, W = 292, oc = i === 0, el = i === 1 && e; x.fillStyle = oc ? "#bcc5d2" : el ? "#5ce611" : "#ffffff"; rr(x, X, 548, W, 270, 40); if (!oc) { x.strokeStyle = el ? "#16243d" : "#8c98ab"; x.lineWidth = el ? 10 : 6; x.beginPath(); x.roundRect(X, 548, W, 270, 40); x.stroke(); }
+    cen(x, s, X + W / 2, oc ? 650 : 640, 900, 124, oc ? "#5f6c80" : "#0b1220", 250); if (oc) { x.strokeStyle = "#5f6c80"; x.lineWidth = 12; x.beginPath(); x.moveTo(X + 30, 652); x.lineTo(X + W - 30, 652); x.stroke(); cen(x, "alquilado", X + W / 2, 758, 700, 54, "#465264", 250); } else if (el) tilde(x, X + W / 2, 754, 70, "#0b1220", 20); else cen(x, "libre", X + W / 2, 752, 700, 56, "#3a4a63", 250); });
+  const fila = (Y, l, r) => { x.fillStyle = "#ffffff"; rr(x, 42, Y, CW - 84, 184, 36); txt(x, l, 84, Y + 44, 700, 54, "#3a4a63"); txt(x, r, 84, Y + 122, 900, 86, "#0b1220", 830); };
+  if (n >= 1) fila(866, "Retirás", "viernes, 16:00"); if (n >= 2) fila(1074, "Devolvés", "sábado, 12:00");
+  x.fillStyle = n >= 2 ? (v > 0 ? "#0b1220" : "#16243d") : "#aab5c5"; rr(x, 42, 1306, CW - 84, 210, 54); cen(x, "Pagar $ 490", CW / 2, 1416, 900, 128, n >= 2 ? "#5ce611" : "#dfe5ee", 800);
+  onda(x, 500, 700, a); onda(x, 790, 1412, b); celT.needsUpdate = true;
 }
-// Q2b: la tablet del mostrador
-function dibujarMostrador(nuevo) {
-  if (yaDib(tabT, `m|${nuevo}`)) return; const { x } = tabT.userData; x.fillStyle = nuevo ? "#5ce611" : "#efeee5"; x.fillRect(0, 0, 960, 1280); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 330); txt(x, "Candado", 60, 112, 900, 150, "#efeee5"); txt(x, "50 mm", 60, 250, 900, 120, "#efeee5"); x.textAlign = "center"; x.fillStyle = "#0b1220"; const s = nuevo ? "$ 900" : "$ 820"; const p = ajustar(x, s, 900, 340, 880); x.font = F(900, p); x.fillText(s, 480, 810); tabT.needsUpdate = true;
+// Q1c: reservado. u = 0..1, el tilde que entra
+function dibujarReserva(u) {
+  const k = Math.round(u * 20) / 20; if (yaDib(celT, `c|${k}`)) return; const { x } = celT.userData; cabT(x, "21:05"); x.fillStyle = "#5ce611"; x.fillRect(0, 304, CW, CH - 304);
+  x.fillStyle = "#16243d"; x.beginPath(); x.arc(CW / 2, 590, 175 * (0.7 + 0.3 * k), 0, 7); x.fill(); tilde(x, CW / 2, 594, 200 * (0.6 + 0.4 * k), "#5ce611", 44);
+  cen(x, "Reservado", CW / 2, 880, 900, 168, "#0b1220", 900); x.fillStyle = "#ffffff"; rr(x, 42, 1020, CW - 84, 450, 48); dibTaladro(x, 180, 1116, 0.8); txt(x, "Viernes,", 450, 1124, 900, 112, "#0b1220", 470); txt(x, "16:00", 450, 1256, 900, 136, "#0b1220", 470);
+  cen(x, "Garantía: al retirar", CW / 2, 1396, 800, 74, "#16243d", 830); x.fillStyle = "#16243d"; rr(x, 350, 1648, 300, 14, 7); celT.needsUpdate = true;
+}
+// Q3a: lo alquilado. a = aviso enviado
+function dibujarAlquiladas(n, a) {
+  if (yaDib(tabT, `l|${n}|${a}`)) return; const { x } = tabT.userData; x.fillStyle = FONDO; x.fillRect(0, 0, 960, 1280); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 210); x.fillStyle = "#5ce611"; x.fillRect(0, 210, 960, 12); { const w = txt(x, "Alquiladas:", 44, 112, 900, 118, "#efeee5"); txt(x, "4", 44 + w + 34, 110, 900, 160, "#5ce611"); }
+  const fila = (i, Y, t, q, r, ok) => { x.fillStyle = "#ffffff"; rr(x, 28, Y, 904, 190, 32); txt(x, t, 64, Y + 58, 900, 70, "#0b1220", 840); const w = txt(x, q, 64, Y + 136, 700, 60, "#3a4a63"); if (ok === null) return; if (ok) { x.font = F(900, 60); const wr = x.measureText(r).width; x.fillStyle = "#5ce611"; rr(x, 896 - wr - 150, Y + 92, wr + 130, 84, 42); txt(x, r, 896 - wr - 118, Y + 136, 900, 60); tilde(x, 896 - 62, Y + 134, 44, "#0b1220", 13); } else { x.textAlign = "right"; x.font = F(900, 60); x.fillStyle = "#0b1220"; x.fillText(r, 896, Y + 136); } void w; void i; };
+  fila(0, 240, "Taladro 1", "Walter", "volvió", n >= 1 || null); fila(1, 444, "Hidrolavadora", "Susana", "volvió", n >= 2 || null);
+  x.fillStyle = a ? "#16243d" : "#aab5c5"; rr(x, 28, 660, 904, 590, 36); fila(2, 676, "Amoladora", "Rulo", "lunes, 9:00", false); fila(3, 876, "Escalera", "Graciela", "lunes, 18:00", false);
+  cen(x, "Aviso de devolución:", 480, 1116, 800, 62, a ? "#efeee5" : "#5f6c80"); if (a) { const w = cen(x, "enviado", 450, 1194, 900, 76, "#5ce611"); tilde(x, 450 + w / 2 + 52, 1192, 54, "#5ce611", 16); } else cen(x, "· · ·", 480, 1194, 900, 70, "#5f6c80"); tabT.needsUpdate = true;
+}
+// Q3b: el mismo taladro. n = alquileres contados, ok = el total
+function dibujarTotal(n, ok) {
+  if (yaDib(tabT, `t|${n}|${ok}`)) return; const { x } = tabT.userData; x.fillStyle = FONDO; x.fillRect(0, 0, 960, 1280); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 210); x.fillStyle = "#5ce611"; x.fillRect(0, 210, 960, 12); cen(x, "El mismo taladro", 480, 112, 900, 104, "#efeee5", 870);
+  dibTaladro(x, 408, 342, 1.33); cen(x, `${n} alquileres × $ 490`, 480, 712, 900, 84, "#0b1220", 880);
+  x.fillStyle = ok ? "#5ce611" : "#ffffff"; rr(x, 28, 790, 904, 300, 48); const s = `$ ${pesos(n * 490)}`; cen(x, s, 480, 950, 900, 232, "#0b1220", 840); cen(x, "Nuevo costaba $ 4.290", 480, 1180, 800, 76, "#3a4a63", 880); tabT.needsUpdate = true;
 }

@@ -49,3 +49,5 @@ Ninguna: taladro, hidrolavadora, cajas, valija, celular y tablet genéricos.
 
 ## Voces y sonido
 Gustavo Alnilam · Walter Umbriel · Susana Vindemiatrix · cartel Rasalgethi (toma nueva). Los efectos propuestos ya están en el repo. `gota.wav`: "Drops of water #1", #1384, BigSoundBank, CC0, https://bigsoundbank.com/drops-of-water-1-s1384.html . `bsb-caja.wav`: "Gift Package, Opening #1", #3533, BigSoundBank, https://bigsoundbank.com/gift-package-opening-1-s3533.html . El resto, en `ferreteria-la-etiqueta/fuentes.md` y `ferreteria-la-medida/fuentes.md`. El constructor anota acá los que use.
+
+**Usados por el constructor (02-01): no se bajó ningún sonido nuevo.** BigSoundBank, CC0: `gota`, `bsb-caja`. Freesound, CC0: `fs-clinc-1` ("wrenches_thrown_or_dropped.wav", vibe_crc, #59323: el total de la tablet), `calle-tramo`, `stinger`. Kenney, CC0: `k-cloth_1`, `k-cloth_2`, `k-tick-1`, `k-plastico`, `k-book_place_1`. Créditos completos en `taller-la-de-diez`, `ferreteria-la-etiqueta` y `dist-la-factura/fuentes.md`; ahí están también `cero`, `click-soft`, `pop`, `whoosh`, `whoosh-short`, `glitch-1`, `notification` y la música `pizzicato`.

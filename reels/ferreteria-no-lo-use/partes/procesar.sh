@@ -25,7 +25,7 @@ v 06-susana-a    s6  1.0                       # "Ni la mojé."
 v 07-walter-b    w7  1.0                       # "Fue un agujero solo."
 v 08-narrador-b  narrador 1.12                 # el cartel
 v 09-walter-a    w9  1.0                       # "¡Obvio!"
-v 10-susana-b    s10 1.0                       # "Lavé hasta la vereda de enfrente."
+v 10-susana-b    s10 1.04                      # "Lavé hasta la vereda de enfrente."
 v 11-gustavo-a   g11 1.0 0.03:0.28:0.00        # "¿Y el agujero?"
 v 12-walter-b    w12 1.0                       # "Ya estaba."
 v 13-gustavo-d   g13 1.0                       # "¿Quién lo hizo?"
