@@ -159,5 +159,5 @@ const KX = 200, CAMG = new THREE.Group(); CAMG.position.x = KX; scene.add(CAMG);
   for (const x of [-1.9, 1.9]) { CAMG.add(mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.3, 28).rotateX(Math.PI / 2), M.goma, x, 0.48, Z - 0.1)); CAMG.add(mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.32, 20).rotateX(Math.PI / 2), M.cr3, x, 0.48, Z - 0.1)); }
   CAMG.add(cajaS(L, 0.5, 0.1, M.navy2, 0, 0.55, Z - 0.6));
   const t = lienzo(1400, 620, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "DISTRIBUIDORA", 900, 260, w - 40); x.fillText("DISTRIBUIDORA", w / 2, 150); ajustar(x, "RUBÉN", 900, 400, w - 120); x.fillText("RUBÉN", w / 2, 430); });
-  const p = plano(1.62, 0.717, t, 0, 2.33, Z + 0.012); CAMG.add(p); for (let x = -3.2; x <= 3.2; x += 1.28) CAMG.add(cajaS(0.02, H - 0.2, 0.012, M.cr2, x + 0.64 * 0, P + H / 2, Z + 0.004)); sombras(CAMG);
+  const p = plano(1.62, 0.717, t, 0, 2.33, Z + 0.012); CAMG.add(p); for (const x of [-2.4, -1.15, 1.15, 2.4]) CAMG.add(cajaS(0.02, H - 0.2, 0.012, M.cr2, x, P + H / 2, Z + 0.004)); sombras(CAMG);
 }

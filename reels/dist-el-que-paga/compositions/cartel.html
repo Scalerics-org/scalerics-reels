@@ -54,7 +54,7 @@
       const nU = 6, nA = qa(".linea.a .l").length, nAB = qa(".linea.a .l, .linea.b .l").length;
       letras.forEach((l, i) => {
         // "Un link" / "de pago" entran con el narrador, "más tarde…" cuando dice "más"
-        const t0 = i < nU ? i * 0.028 : i < nA ? 0.56 + (i - nU) * 0.028 : 0.71 + (i - nAB) * 0.006;
+        const t0 = i < nU ? i * 0.028 : i < nA ? 0.71 + (i - nU) * 0.028 : 0.91 + (i - nAB) * 0.006;
         tl.fromTo(l, { scale: 0, y: 80, rotation: (i % 2 ? 1 : -1) * 25 }, { scale: 1, y: 0, rotation: 0, duration: i < nA ? 0.32 : 0.12, ease: "back.out(2.6)", immediateRender: true }, t0);
         for (let k = 0; k < 7; k++) {
           const s = k % 2 ? 1 : -1;

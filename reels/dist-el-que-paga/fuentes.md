@@ -21,14 +21,14 @@ En pantalla y en la voz **no hay estadísticas ni datos externos**. Es un caso i
 - **No somos un medio de pago** y no se nombra ninguno: el link es del que use la distribuidora, con sus comisiones.
 - **"Ya transferí"** es un aviso del cliente: queda "a confirmar" hasta que la distribuidora ve la plata. No se marca "Pagado" solo. No decir que toda transferencia se reconoce sola.
 - **No promete que paguen todos:** el panel dice 14 de 16. No traba la carga: que salga o no un pedido sin pagar lo decide Rubén.
-- No cobra lo de la parte 1: la parte 2 es el mismo martes contado de nuevo, no la deuda vieja.
+- No cobra lo de la parte 1: la parte 2 es otra semana ("Otro lunes", en los chips) y otro pedido igual. Lo viejo se cobró: el rótulo de P4 dice "6 días sin cobrar" (martes a lunes).
 
 ## Las cuentas del caso (inventadas)
 - **12 cajas de fideos × $ 2.200 = $ 26.400.** El precio de la caja no se muestra y no es de mercado.
 - **2 vueltas de más × $ 4.200 = $ 8.400** (el jueves y el lunes). $ 4.200 es el viaje especial de la serie (`dist-camion`, `dist-una-caja`). La del martes no cuenta: fue la entrega. Los $ 8.400 son gasto y los $ 26.400 plata sin cobrar: no sumarlos.
 - **Cajas a la vista:** 12 (martes), 6 (jueves), 0 (lunes). Se fueron vendiendo.
 - **Panel:** 14 pagados + 2 que pagan al recibir = 16 pedidos.
-- **Días:** parte 1, martes, jueves y lunes siguiente. Parte 2, lunes 17:00 (número), 18:00 (aviso), 18:04 (pago), martes 7:50 (panel), 10:00 (entrega), 11:30 (depósito). Sin fecha ni mes.
+- **Días:** parte 1, martes, jueves y lunes siguiente. Parte 2, otro lunes 17:00 (número), 18:04 (aviso y pago), martes 7:50 (panel), 10:00 (entrega), 11:30 (depósito). Sin fecha ni mes.
 - **"09• ••• •14"** va siempre con puntos: no escribir un número completo.
 
 ## Marcas

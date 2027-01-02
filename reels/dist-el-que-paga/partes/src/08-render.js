@@ -16,14 +16,14 @@ const mirarCam = (o, px) => { const v = o.getWorldPosition(V3(0, 0, 0)).sub(came
 // un celular en la mano, con la palma atrás
 function ponerCel(per, i, CEL_, SOS, mira, e = 1.5) { const m = manoPos(per, i); CEL_.visible = true; CEL_.scale.setScalar(e); CEL_.position.copy(m).add(V3(0, 0.1, 0.03)); CEL_.lookAt(mira); CEL_.updateMatrixWorld(true); SOS.visible = true; SOS.scale.set(Math.sign(SOS.scale.x) * e * 0.9, e * 0.9, e * 0.9); SOS.position.copy(CEL_.localToWorld(V3(0, -0.035, 0))); SOS.quaternion.copy(CEL_.quaternion); SOS.updateMatrixWorld(true); per.brazos[i].mano.visible = false;
   { const a = per.brazos[i].puno.getWorldPosition(V3(0, 0, 0)), b = SOS.localToWorld(V3(0.006, -0.075, -0.034)), L = a.distanceTo(b); MUN.visible = TAPM.visible = true; TAPM.position.copy(a); TAPM.scale.setScalar(per === hector ? 1 : 0.84); MUN.position.copy(a).lerp(b, 0.5); MUN.scale.set(1, Math.max(0.05, L), 1); MUN.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize()); } }
-const PZ = Z_S + 0.34;                                  // la pila, siempre en el mismo lugar
+const PZ = Z_S + 0.3;                                  // la pila, siempre en el mismo lugar
 const CAJAS = { P1: 12, P2: 6, P2b: 6, P2i: 6, P3: 0, Q1: 0, Q1v: 0, Q2: 0, Q4: 12 };
 // ---- la vereda del súper ----
 function enVereda(t, pa) {
   for (const h of hojasSuper) h.rotation.y = 0; cartelSuper.visible = false; CART_H.visible = !LIMPIO; CART_H.position.set(VX, VER + SG_Y, SG_Z);
   ponerPila(CAJAS[pa] ?? 0, VX, VER, PZ); if (pa === "P2i") return;
   const ph = ponerP(hector, poseHector(t, pa)); if (pa === "P3") ponerP(ruben, poseRuben(t, pa)); else if (pa !== "Q2") ponerP(ruso, poseRuso(t, pa));
-  if (pa === "Q1" || pa === "Q1v") ponerCel(ruso, 1, CEL_U, SOS_U, cabW(ruso).lerp(camera.position, 0.1));
+  if (pa === "Q1" || pa === "Q1v") ponerCel(ruso, 1, CEL_U, SOS_U, cabW(ruso).lerp(camera.position, 0.3));
   if (pa === "Q2") ponerCel(hector, 0, CEL_H, SOS_H, cabW(hector), 1.5);
   if (pa === "Q1v" && t >= T.vib) {   // el bolsillo: asoma, vibra (onda fija en t) y se prende
     const u = bk(sg(t, T.vib, T.vib + 0.16)), fin = 1 - suave(sg(t, T.h11 - 0.3, T.h11)), on = t < T.vib + 1.15 ? 1 : 0, v = on * Math.sin(t * 95) * 0.0045; BOLP.updateWorldMatrix(true, false); BOL_L.visible = fin > 0.02; BOL_L.position.copy(BOLP.localToWorld(V3(v, lerp(-0.035, 0.0, u * fin), 0))); BOLP.getWorldQuaternion(BOL_L.quaternion); BOL_L.rotateZ(v * 9); BOL_L.scale.setScalar(1.03);
@@ -67,9 +67,9 @@ function renderAt(tIn) {
 function globos(t, pa) {
   const ent = (ti) => (t < ti ? 0 : 0.75 + 0.25 * bk(sg(t, ti, ti + 0.18)));
   const rot = (k, ti, cy, cx = 540, guia = null) => { if (t >= ti) ponerGlobo(ROT_[k], cx, cy, ent(ti), guia, 3); };
-  const habla = (k, per, t0, { hasta = 99, ya = false, dx = 0, sobre = per === hector ? 74 : 46, minY = 372 } = {}) => { if ((t < t0 - 0.04 && !ya) || t >= hasta) return; hablar(GL[k], per, ya && t < t0 + 0.2 ? 1 : ent(t0 - 0.04), 1, dx, minY, 1860, sobre); };
+  const habla = (k, per, t0, { hasta = 99, ya = false, dx = 0, sobre = per === ruben ? 74 : 56, minY = 368 } = {}) => { if ((t < t0 - 0.04 && !ya) || t >= hasta) return; hablar(GL[k], per, ya && t < t0 + 0.2 ? 1 : ent(t0 - 0.04), 1, dx, minY, 1860, sobre); };
   const piso = (x0, y0) => enPantalla(V3(x0, y0 + 0.02, PZ + KB.z));
-  const cajas = (k, ti) => { const [x, y] = piso(...LUG.cal); rot(k, ti, y + 56, x); };
+  const cajas = (k, ti) => { const [x, y] = piso(...LUG.cal); rot(k, ti, y + 78, x); };
   if (pa === "P1") { habla("u1", ruso, T.u1, { hasta: T.h2 - 0.04, ya: true, minY: 430 }); habla("h2", hector, T.h2, { hasta: T.u3 - 0.04 }); habla("u3", ruso, T.u3, { hasta: T.h4 - 0.04 }); habla("h4", hector, T.h4); cajas("c12", T.tit + 0.1); }
   if (pa === "P2") { habla("u1", ruso, T.u1b, { hasta: T.h2b - 0.04 }); habla("h2", hector, T.h2b); cajas("c6", T.p2 + 0.1); }
   if (pa === "P2b") { habla("h5", hector, T.h5); cajas("c6", T.p2 + 0.1); }
@@ -77,8 +77,8 @@ function globos(t, pa) {
   if (pa === "P4") rot("plata", T.plata, 1420);
   if (pa === "Q1") habla("u10", ruso, T.u10);
   if (pa === "Q1v") habla("h11", hector, T.h11);
-  if (pa === "Q4") { habla("u12", ruso, T.u12, { hasta: T.h2d - 0.04 }); habla("h2", hector, T.h2d, { hasta: T.u3d - 0.04 }); habla("u3", ruso, T.u3d, { hasta: T.h13 - 0.04 }); habla("h13", hector, T.h13); rot("cobrado", T.rotv, 1548); }
-  if (pa === "Q5") { habla("u1", prove, T.p14, { hasta: T.r15 - 0.04 }); habla("h2", ruben, T.r15, { hasta: T.p16 - 0.04 }); habla("u3", prove, T.p16, { hasta: T.r17 - 0.3 }); habla("r17", ruben, T.r17); if (t < T.r17 - 0.5) { const [x, y] = objPx(prove.cuerpo, V3(0.02, 0.05, 0.3)); rot("prov", T.q5 + 0.25, y + 200, 830, [x, y]); } }
+  if (pa === "Q4") { habla("u12", ruso, T.u12, { hasta: T.h2d - 0.04 }); habla("h2", hector, T.h2d, { hasta: T.u3d - 0.04 }); habla("u3", ruso, T.u3d, { hasta: T.h13 - 0.04 }); habla("h13", hector, T.h13, { minY: 398 }); rot("cobrado", T.rotv, 200); }
+  if (pa === "Q5") { habla("u1", prove, T.p14, { hasta: T.r15 - 0.04 }); habla("h2", ruben, T.r15, { hasta: T.p16 - 0.04 }); habla("u3", prove, T.p16, { hasta: T.r17 - 0.3 }); habla("r17", ruben, T.r17); if (t < T.q5 + 2.2) { const [x, y] = objPx(prove.cuerpo, V3(0, 0.24, 0.3)); rot("prov", T.q5 + 0.2, y, x); } }
 }
 window.__tresRender = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));

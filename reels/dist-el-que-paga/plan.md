@@ -1,3 +1,5 @@
+> **r1 (02-01), manda sobre lo de abajo:** chips de Q1 y Q2 "Otro lunes, 17:00." y "Otro lunes, 18:04."; rótulo de P4 "6 días sin cobrar / $ 26.400 / y 2 vueltas de más: $ 8.400"; cierre "Sabés quién pagó / antes de cargar el camión"; rótulo verde de Q4 arriba, fuera de la pila.
+
 # dist-el-que-paga · plan · DISTRIBUIDORAS, dolor + solución (3D real), ~51,2 s estimados
 
 **De qué trata.** "¿Está el que paga?" "No está." "¿Y vos quién sos?" "El que recibe." En la puerta hay un cartel: ATENDIDO POR SU DUEÑO, con su cara. "Hoy no." Va Rubén en persona: "Héctor." "No está." Parte 2: el total le llega al que paga, el día antes; el celular vibra en el bolsillo de Héctor. Al final un proveedor le pregunta lo mismo a Rubén: "El que cobra."
@@ -84,7 +86,7 @@ Burbujas ≥ 48 px; chips ≥ 44 px; rótulos ≥ 46 px; interfaz ≥ 44 px, med
 - **Sacar:** los cajones y todo lo hecho con ellos, la fruta, la rotisería, el bar, Graciela, Walter, Nico, la zorra, el mate.
 - **Nuevo:**
   1. **El cartel del dueño (lo primero que hay que probar).** Chapa crema de ~0,75 × 0,85 m con borde navy, Lexend 900, colgada en la puerta a la altura de las cabezas. Abajo, un retrato plano de 5 o 6 formas: boina y lentes para Héctor; pelado y bigote para Rubén. Que en P1 se vea pero no se lea entero; en P2, a pantalla llena, es un lienzo aparte.
-  2. **La pila:** 2 de frente × 2 de fondo × 3 de alto = 12; en P2, 2 × 2 + 2 arriba = 6. "FIDEOS" de frente, sin marca. Altura ~0,95 m: no tapa las manos ni el bolsillo.
+  2. **La pila:** (r1) 3 de frente × 4 de alto = 12; en P2, 3 × 2 = 6; una sola fila de fondo, para que se cuenten. "FIDEOS" de frente, sin marca. Altura ~0,95 m: no tapa las manos ni el bolsillo.
   3. **El bolsillo de Héctor:** pecho de la campera, lado de la cámara. Un rectángulo emisivo verde que asoma 2 cm y vibra con una onda fija en `t`. El celular no sale nunca del bolsillo.
   4. **El proveedor:** pelo canoso de costados **sin bigote**, chaleco verde apagado, camisa blanca. Que no se confunda con Rubén ni con Héctor.
 - **Continuidad:** la pila nunca cambia de lugar. En Q1, el piso vacío. En Q5, la pila del depósito es otra: seis cajas lisas, sin "FIDEOS". Héctor lleva la misma ropa siempre. El Ruso tiene el celular en la mano solo en Q1.

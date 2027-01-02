@@ -467,12 +467,12 @@ export function crearPersonaje(cfg) {
   });
   // cejas
   const cejas = [-1, 1].map((s) => {
-    const piv = new THREE.Group(); sobre(piv, s * 0.34, 0.33, 1.0); cabeza.add(piv);
+    const piv = new THREE.Group(); sobre(piv, s * 0.34, 0.33, c.cejaK ?? 1.0); cabeza.add(piv);
     const b = c.cejaFina ? mesh(rbox(0.115, 0.022, 0.022, 0.01), M.cejas) : c.cejaGruesa ? mesh(rbox(0.14, 0.044, 0.034, 0.016), M.cejas) : mesh(rbox(0.13, 0.034, 0.03, 0.014), M.cejas); piv.add(b);
     return { piv, b, s, base: piv.position.clone() };
   });
   // boca: curva de tubo (se rehace si cambia) + interior oscuro cuando se abre
-  const bocaG = new THREE.Group(); sobre(bocaG, 0, -0.32, 0.985); cabeza.add(bocaG);   // (veterinaria r3) un poco más arriba: de 3/4 no cae fuera de la mandíbula
+  const bocaG = new THREE.Group(); sobre(bocaG, 0, c.bocaEl ?? -0.32, c.bocaK ?? 0.985); cabeza.add(bocaG);   // (veterinaria r3) un poco más arriba: de 3/4 no cae fuera de la mandíbula
   const bocaLinea = new THREE.Mesh(new THREE.BufferGeometry(), c.labios ? M.labio : M.boca); bocaG.add(bocaLinea); bocaLinea.scale.z = 0.55;
   const bocaAbierta = mesh(G.esfera, M.boca, 0, 0, 0.0, 0.07, 0.04, 0.02); bocaG.add(bocaAbierta);
   const lengua = mesh(G.esferaLow, M.lengua, 0, -0.012, 0.008, 0.04, 0.016, 0.014); bocaG.add(lengua);
@@ -508,18 +508,13 @@ export function crearPersonaje(cfg) {
   if (c.nucaSuave) for (let i = 0; i < 15; i++) { const az = 1.5 + (i / 14) * (Math.PI * 2 - 3.0), m = mesh(G.esfera, M.pelo, 0, 0, 0, 0.075, 0.062, 0.03); sobre(m, az, 0.13 + 0.12 * Math.abs(i - 7) / 7, 1.0); cabeza.add(m); }
   // pelo
   if (c.peinado === "rapado") {
-    // (dist-camion r3) casi rapado: una capa fina con el borde difuminado (sin casquete de borde recto) y patillas cortas
-    const W = 64, H = 128, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
-    const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#fff"); gr.addColorStop(0.72, "#fff"); gr.addColorStop(1, "#000");
-    x.fillStyle = gr; x.fillRect(0, 0, W, H);
-    // textura de pelo al ras: el color con puntitos más oscuros (semilla fija)
-    const cw = 256, ch = 128, cc = document.createElement("canvas"); cc.width = cw; cc.height = ch; const y = cc.getContext("2d");
-    y.fillStyle = "#" + new THREE.Color(c.pelo).getHexString(); y.fillRect(0, 0, cw, ch);
-    let sd = 11; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
-    y.fillStyle = "#" + new THREE.Color(c.pelo).multiplyScalar(0.72).getHexString();
-    for (let i = 0; i < 1400; i++) y.fillRect(rnd() * cw, rnd() * ch, 1.5, 1.5);
-    const mp = new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(cc), roughness: 1, transparent: true, alphaMap: new THREE.CanvasTexture(cv), depthWrite: false });
-    const cap = mesh(new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.5), mp, 0, CC + 0.004, -0.012, R * 1.03, R * 1.03, R * 1.035); cap.rotation.x = -0.3; cap.renderOrder = 2; cabeza.add(cap);
+    // (dist-el-que-paga r1) rapado OPACO y pegado al cráneo: la textura pasa del color del pelo al de la piel en el borde (sin transparencia ni corte)
+    const W = 1024, H = 384, cc = document.createElement("canvas"); cc.width = W; cc.height = H; const y = cc.getContext("2d"), hx = (q, k = 1) => "#" + new THREE.Color(q).multiplyScalar(k).getHexString();
+    let sd = 11; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647), pl = c.peloRapado ?? c.pelo;
+    y.fillStyle = hx(pl); y.fillRect(0, 0, W, H); for (let i = 0; i < 5200; i++) { y.fillStyle = hx(pl, i % 2 ? 0.93 : 1.05); y.fillRect(rnd() * W, rnd() * H, 3, 3); }
+    { const g = y.createLinearGradient(0, H * 0.7, 0, H * 0.94), p = new THREE.Color(c.piel), q = p.getStyle().replace("rgb", "rgba"); g.addColorStop(0, q.replace(")", ",0)")); g.addColorStop(0.55, q.replace(")", ",0.75)")); g.addColorStop(1, hx(c.piel)); y.fillStyle = g; y.fillRect(0, H * 0.7, W, H * 0.3 + 1); }
+    const tc = new THREE.CanvasTexture(cc); tc.colorSpace = THREE.SRGBColorSpace; tc.anisotropy = 8;
+    const cap = mesh(new THREE.SphereGeometry(1, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.5), new THREE.MeshStandardMaterial({ map: tc, roughness: 0.7 }), 0, CC, 0, R * 1.008, R * 0.99, R * 0.972); cap.rotation.x = -0.3; cabeza.add(cap);
   } else if (c.peinado === "texturado") {
     // varón: corto con textura, un poco despeinado arriba, mechones cortos hacia adelante y costados más cortos
     const TX = c.texturaAlto ?? 1;
@@ -702,9 +697,10 @@ export function crearPersonaje(cfg) {
     // color; nada de cáscara que corte la cabeza en dos tonos detrás de la oreja
     const bd = mat(c.barba, 0.92);
     const bulto = (az, el, sx, sy, sz, k = 1.0, rz = 0) => { const m = mesh(G.esfera, bd, 0, 0, 0, sx, sy, sz); sobre(m, az, el, k); m.rotation.z += rz; cabeza.add(m); return m; };
-    for (let i = -3; i <= 3; i++) { const u = i / 3; bulto(u * 0.42, -0.5 - 0.06 * (1 - u * u), 0.075, 0.07, 0.04, 0.985); }
-    for (const sg of [-1, 1]) { bulto(sg * 0.3, -0.36, 0.05, 0.075, 0.035, 0.99, sg * 0.25); bulto(sg * 0.12, -0.255, 0.07, 0.02, 0.02, 1.0, sg * 0.12); }
-    bulto(0, -0.62, 0.1, 0.06, 0.045, 0.97);
+    // (dist-el-que-paga r1) el candado deja libre la boca: el mentón más abajo, los costados más afuera y el bigote angosto pegado a la nariz
+    for (let i = -3; i <= 3; i++) { const u = i / 3; bulto(u * 0.42, -0.62 - 0.07 * (1 - u * u), 0.07, 0.052, 0.038, 0.985); }
+    for (const sg of [-1, 1]) { bulto(sg * 0.38, -0.42, 0.034, 0.085, 0.03, 0.99, sg * 0.2); bulto(sg * 0.15, -0.225, 0.07, 0.02, 0.022, 1.0, sg * -0.16); }
+    bulto(0, -0.76, 0.1, 0.055, 0.045, 0.965);
   } else if (c.barba) {
     // barba de pocos días: sombra translúcida sobre la piel que sigue el mentón y la mandíbula (no tapa las mejillas
     // altas ni llega a la boca) + bigote oscuro y definido arriba del labio
@@ -739,7 +735,7 @@ export function crearPersonaje(cfg) {
   const reflejos = [], lentesLado = [];
   if (c.lentes) {
     const lm = mat(c.lentes, 0.35);
-    const aro = new THREE.TorusGeometry(0.088, c.lentesFinos ? 0.008 : 0.013, 8, 28);
+    const aro = new THREE.TorusGeometry(c.lentesR ?? 0.088, c.lentesFinos ? 0.008 : 0.013, 8, 28);
     for (const s of [-1, 1]) { const a = mesh(aro, lm); sobre(a, s * 0.34, 0.06, c.lentesCerca ?? 1.13); cabeza.add(a); const pat = mesh(G.cil, lm, 0, 0, 0, 0.01, 0.13, 0.01); sobre(pat, s * 1.12, 0.08, 1.05); pat.rotation.set(Math.PI / 2, 0, 0); pat.position.z -= 0.015; cabeza.add(pat); lentesLado.push({ s, a, pat }); }
     const puente = mesh(G.cil, lm, 0, 0, 0, 0.011, c.lentesFinos ? 0.05 : 0.07, 0.011); sobre(puente, 0, 0.08, 1.11); puente.rotation.z = Math.PI / 2; puente.position.x += c.lentesFinos ? -0.025 : -0.035; cabeza.add(puente);   // (contable-papeles r2) con lentes finos el puente quedaba metido dentro del lente derecho: centrado (G.cil cuelga desde su punta y rotado va hacia +x)
     // reflejo de una pantalla en los vidrios (pose.reflejo 0..1): un rectángulo de luz fría con renglones
@@ -841,7 +837,7 @@ export function crearPersonaje(cfg) {
     const T = S.clone().addScaledVector(dir, d);
     _f.copy(T).sub(_e).normalize();
     hueso(b.sup1, S, _u, L1, RB * rbK, RB * rbK);
-    b.codo.position.copy(_e); b.codo.scale.setScalar(RB * 0.92 * rbK); b.bola.scale.setScalar(RB * 1.12 * rbK);
+    b.codo.position.copy(_e); b.codo.scale.setScalar(RB * 1.03 * rbK); b.bola.scale.setScalar(RB * 1.12 * rbK);
     hueso(b.ante, _e, _f, L2 * (rbK > 1 ? 0.9 : 0.98), RB * 0.85 * rbK, RB * 0.85 * rbK);
     if (b.puno) { b.puno.position.copy(_e).addScaledVector(_f, L2 * (rbK > 1 ? 0.88 : 0.9)); b.puno.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), _f); b.puno.scale.setScalar(RB * 0.95 * rbK); }
     b.mano.position.copy(T);

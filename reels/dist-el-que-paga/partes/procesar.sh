@@ -34,7 +34,9 @@ v 14-proveedor-b p14 1.0                       # "¿Está el que paga?"
 v 15-ruben-b     r15 1.0                       # "No está."
 v 16-proveedor-b p16 1.0                       # "¿Y vos quién sos?"
 v 17-ruben-b     r17 0.95                      # "El que cobra."
-v 18-ruben-a     r18 1.14                      # "Comentá PAGADO y te mando cómo funciona."
+v 18-ruben-c     r18 1.07                      # "Comentá PAGADO y te mando cómo funciona." (r1: toma nueva: la "tá" es lo más fuerte y agudo de la palabra)
+# (r1) el Ruso en el mismo registro en las dos frases espejo: u1 baja 2 semitonos y u12 sube 1, sin cambiar la duración
+for q in "u1 0.890899" "u12 1.059463"; do set -- $q; ffmpeg -loglevel error -y -i assets/voice/$1.wav -af "rubberband=pitch=$2:pitchq=quality:transients=crisp:formant=preserved:window=short" -ar 48000 -ac 1 partes/tmp/rb.wav && cp partes/tmp/rb.wav assets/voice/$1.wav; done
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)
 for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i $f -af "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse" -ar 48000 -ac 1 partes/tmp/n.wav
@@ -42,10 +44,11 @@ for f in assets/voice/*.wav; do
   ffmpeg -loglevel error -y -i partes/tmp/n.wav -af "volume=$(echo "-16 - ($M)" | bc)dB,alimiter=limit=0.89:level=false" -ar 48000 -ac 1 $f
   python3 partes/entrada.py $f; python3 partes/desclic.py $f; python3 partes/deglitch.py $f $f > /dev/null   # (r1) el silenceremove de acá arriba vuelve a dejar la muestra en cero
 done
+python3 partes/golpe.py assets/voice/u1.wav 5 5 0 0.06; python3 partes/golpe.py assets/voice/r17.wav 6 1.5 0.15 0.32   # (r1) golpes de la toma
 node -e '
 const fs=require("fs");
 const esc=(src,dst,k,cortes=[])=>{const p=JSON.parse(fs.readFileSync(src,"utf8"));const f=(s)=>{let d=0;for(const [a,b,n] of cortes) if(s>=b-0.01) d+=(b-a)-n; return (s-d)/k;};const L=(p.words||p).map(w=>({...w,start:f(w.start??w.a),end:f(w.end??w.b)}));fs.writeFileSync(dst,JSON.stringify(L));};
-esc("partes/tmp/pal-18-ruben-a.json","assets/voice/palabras-r18.json",1.14);
+esc("partes/tmp/pal-18-ruben-c.json","assets/voice/palabras-r18.json",1.07);
 esc("partes/tmp/pal-09-narrador-a.json","assets/voice/palabras-nar.json",1.0);
 '
 for f in assets/voice/*.wav; do printf "%s %s\n" $(basename $f .wav) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done

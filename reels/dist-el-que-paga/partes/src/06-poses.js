@@ -24,10 +24,10 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 // LOS PERSONAJES
 // =====================================================================================================
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
-const ruso = mkP({ ...ELENCO.ruso, mejillasBajas: true, chaleco: null, camisa: 0x2b4775, cuello: 0x2b4775, pantalon: 0x7a7362 });
-const ruben = mkP({ ...ELENCO.ruben, pantalon: 0x8b8678, bocaFina: 0.008 });
+const ruso = mkP({ ...ELENCO.ruso, peloRapado: 0xd3ad66, bocaEl: -0.37, bocaK: 1.02, mejillasBajas: true, chaleco: null, camisa: 0x2b4775, cuello: 0x2b4775, pantalon: 0x7a7362 });
+const ruben = mkP({ ...ELENCO.ruben, pantalon: 0x8b8678, bocaFina: 0.008, cejaK: 1.03 });
 const HEC_CAMP = 0xefeee5, HEC_CUE = C.navy3;   // campera crema con cuello navy (celeste se perdía contra el frente)
-const hector = mkP({ ...ELENCO.hector, cuello: null, chaleco: null, sinPatillas: true, lentesCerca: 1.05, pantalon: 0x6d7f9c, campera: { color: HEC_CAMP, cuello: HEC_CUE, cierre: HEC_CUE, abierta: true } });
+const hector = mkP({ ...ELENCO.hector, cuello: null, chaleco: null, sinPatillas: true, lentesCerca: 1.13, lentesR: 0.082, pantalon: 0x6d7f9c, campera: { color: HEC_CAMP, cuello: HEC_CUE, cierre: HEC_CUE, abierta: true } });
 // el proveedor de Rubén: canoso de costados, SIN bigote, chaleco verde apagado y camisa blanca
 const prove = mkP({ ...ELENCO.hugo, nombre: "Proveedor", bigote: null, camisa: 0xf7f6ef, cuello: 0xf7f6ef, cuelloBotones: false, pantalon: 0x6d6a5c, panza: 0.96, chaleco: { color: 0x5f8a4c, botones: MARCA.cr }, chalecoHombro: true });
 const TODOS = [ruben, ruso, hector, prove];
@@ -103,12 +103,12 @@ const E_ORGULLO = { ojos: { abiertos: 1, feliz: 0.3 }, cejas: { alto: 0.55, ang:
 const E_OBVIO = { ojos: { abiertos: 0.92, feliz: 0 }, cejas: { alto: 0.35, ang: 0 }, boca: { sonrisa: 0, ancho: 0.9 } };
 // ================= DÓNDE ESTÁ CADA UNO =================
 // EL ENCUADRE: dos lugares (L = izquierda, el que atiende; R = derecha, el que llega), iguales en la vereda y en el depósito
-const LX = 0.54, Z_S = -1.1, VX = CX, KXR = KX;
+const LX = 0.56, Z_S = -1.1, VX = CX, KXR = KX;
 const LUG = { cal: [VX, VER], dep: [0, 0], cam: [KXR, 0] };
 const vm = (g, a, ox = 0, oy = 0) => ({ cabeza: { giro: g, asiente: a, ladea: 0.02 }, ojos: { x: ox, y: oy } });
 const esp = (m) => ({ cabeza: { ...m.cabeza, giro: -m.cabeza.giro }, ojos: { x: -m.ojos.x, y: m.ojos.y } });
 const GIRO = 0.34;
-function puesto(t, lug, l, E) { const [x0, y0] = LUG[lug], s = l === "L" ? -1 : 1, pr = BASE(x0 + s * LX, Z_S, -s * GIRO, t); pr.y = y0; LADO(pr); return caraE(pr, E); }
+function puesto(t, lug, l, E) { const [x0, y0] = LUG[lug], s = l === "L" ? -1 : 1, pr = BASE(x0 + s * LX, Z_S, -s * GIRO, t); pr.y = y0; LADO(pr); pr["mano" + (s < 0 ? "I" : "D")] = [-s * 0.25, -0.03, -0.04]; /* la mano de adentro, apenas atrás: no toca la pila */ return caraE(pr, E); }
 // miradas de L (las de R, en espejo con esp)
 const M_OTRO = vm(0.26, 0.03, 0.62, 0), M_ADENTRO = vm(-1.05, 0.0, -0.6, 0), M_CARTEL = vm(1.02, -0.02, 0.6, 0.05), M_FR = vm(0.0, 0.03, 0.1, 0);
 const pulso = (t, a, b, c, d) => suave(sg(t, a, b)) * (1 - suave(sg(t, c, d)));
@@ -156,7 +156,7 @@ function poseRuben(t, pa) {
   if (pa === "P3") {
     const pr = puesto(t, "cal", "R", E_CANSADO), OTRO = esp(M_OTRO), a = sg(t, T.asi, T.asi + 0.42); ponMira(pr, OTRO); caraE(pr, mezE(E_CANSADO, E_SECO, suave(sg(t, T.h2c + 0.3, T.h2c + 0.6)))); pr.ojos.abiertos = 0.86; pr.cabeza.asiente += 0.2 * Math.sin(Math.PI * a); return SPKr(parpado(pr, t, T.h2c - 0.12, T.h8 + 0.6), [T.r6, "r6", 0.8], [T.r7, "r7", 0.75]);
   }
-  if (pa === "P4") { const pr = puesto(t, "cam", "R", E_SECO); pr.x = KXR + 0.37; pr.giro = -0.05; ponMira(pr, vm(0, 0.02, 0, 0)); caraE(pr, E_SECO); pr.ojos.abiertos = 0.8; const r = Math.sin(Math.PI * sg(t, T.p4 + 1.15, T.p4 + 2.1)); pr.aplasta = -0.022 * r; return parpado(pr, t, T.p4 + 0.45, T.p4 + 2.15); }
+  if (pa === "P4") { const pr = puesto(t, "cam", "R", E_SECO); pr.x = KXR + 0.37; pr.giro = -0.05; const b = suave(sg(t, T.sting - 0.06, T.sting + 0.2)); ponMira(pr, vm(0, 0.02 + 0.15 * b, 0, -0.3 * b)); caraE(pr, E_SECO); pr.ojos.abiertos = 0.8 * (1 - b); /* (r1) con el golpe baja la cabeza y cierra los ojos */ const r = Math.sin(Math.PI * sg(t, T.p4 + 1.15, T.p4 + 2.1)); pr.aplasta = -0.022 * r; return parpado(pr, t, T.p4 + 0.45); }
   if (pa === "Q5") {   // copia a Héctor; en la pausa, los ojos y la cabeza van al cartel y vuelven
     const pr = puesto(t, "dep", "L", E_OBVIO), c = pulso(t, T.r17 - 0.86, T.r17 - 0.6, T.r17 - 0.3, T.r17 - 0.06); ponMira(pr, mirarMix(mirarMix(M_OTRO, M_ADENTRO, adentro(t, T.r15)), M_CARTEL, c)); caraE(pr, mezE(E_OBVIO, E_SECO, suave(sg(t, T.r17 - 0.1, T.r17 + 0.1)))); pr.ojos.abiertos = Math.max(0.84, pr.ojos.abiertos); return SPKr(parpado(pr, t, T.p16 + 0.6, T.r17 + LEN.r17 + 0.3), [T.r15, "r15", 0.8], [T.r17, "r17", 0.8]);
   }
