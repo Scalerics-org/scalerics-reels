@@ -1,0 +1,18 @@
+{
+  "t": 4.6,
+  "chica": "Martes, 10:00.",
+  "grande": "¿Y el que paga?",
+  "sello": "DISTRIBUIDORAS",
+  "acento": "#5ce611",
+  "sello_color": "#5ce611",
+  "zoom": 1.0,
+  "foco": "30%",
+  "velo": "11,18,32",
+  "fondo": "#0b1220; } .marca { bottom: 294px !important; } :root { --nada: 0",
+  "fondo_limpio": "portada-src/fondo-limpio.png",
+  "interlineado": 1.06,
+  "separacion": 16,
+  "escala_grande": 0.8,
+  "sello_top": "322px",
+  "titulo_bottom": "334px"
+}
