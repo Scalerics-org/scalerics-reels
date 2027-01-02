@@ -1,0 +1,14 @@
+{
+  "t": 3.7,
+  "chica": "Nueve, la cuota…",
+  "grande": "¿Diez qué?",
+  "sello": "GIMNASIOS",
+  "acento": "#5ce611",
+  "sello_color": "#5ce611",
+  "zoom": 1.0,
+  "foco": "30%",
+  "velo": "11,18,32",
+  "fondo": "#0b1220",
+  "fondo_limpio": "portada-src/fondo-limpio.png",
+  "sello_top": "285px"
+}

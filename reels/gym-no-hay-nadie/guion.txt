@@ -1,0 +1,61 @@
+[guion del guionista, 02-01 · segundos ESTIMADOS · sin narrador Orus, salvo el cartel (Rasalgethi): el chiste va en las burbujas y en el mismo encuadre, lleno o vacío; la solución, en la interfaz recreada · 51,9 s · parte 1 0-20,7 · cartel 20,7-23,0 · parte 2 23,0-49,1 · cierre 49,1-51,9 · parte 2 + cierre 28,9 s = 56 %]
+[parte 1 · el problema · la sala de "Estudio Mauro": una sola máquina de piernas y la cola]
+[0-4,3 · P1 · cuadro 0: "GIMNASIOS" gigante arriba (hasta 1,3 s) y después el chip "Lunes, 19:00." · Leandro sentado en la máquina, comodísimo; Graciela al lado, parada, ya hablando]
+GRACIELA: ¿Te falta mucho?
+LEANDRO: La última.
+[0,4 s: no se mueve · 2,4 · se abre el plano: atrás de Graciela hay una cola · llega Nacho y pregunta, como en la panadería]
+NACHO: ¿La última?
+[Sole, al final de la cola, levanta la mano]
+SOLE: Yo.
+[4,3-9,5 · P2 · Nacho y Mauro, plano medio, la cola atrás]
+NACHO: Mauro, ¿a qué hora no hay nadie?
+[Mauro mira a los costados y baja la voz]
+MAURO: A las tres.
+MAURO: No le digas a nadie.
+[dos cortes de 0,7 s, el MISMO encuadre, el MISMO gesto y el MISMO audio de Mauro · burbuja muda de Sole: "¿A qué hora no hay nadie?"]
+MAURO: A las tres.
+[burbuja muda de Graciela: "¿A qué hora no hay nadie?"]
+MAURO: A las tres.
+[9,5-14,6 · P3 · remate · el encuadre de P1, más apretado · chip "Martes, 15:00." · están todos; Leandro en la máquina, burbuja muda "La última." · Nacho a Sole, bajito]
+NACHO: ¿A vos también te dijo?
+SOLE: Que no le dijera a nadie.
+[0,6 s, sin música · toda la cola gira la cabeza a la vez hacia Mauro]
+MAURO: Ayer no había nadie.
+[14,6-20,7 · P4 · segundo remate · el MISMO encuadre, vacío · chip "Martes, 19:00." · la máquina libre, Mauro parado al lado, solo · rótulo rojo apagado (2,2 s): "Este año se fueron 9:" / "«está siempre lleno»" / "$ 17.100 menos por mes" · se asoma Walter, con el bolso al hombro]
+WALTER: Mauro, ¿a qué hora no hay nadie?
+[pausa de 0,6 s · Mauro mira la sala vacía]
+MAURO: Ahora.
+[se acerca y baja la voz · el MISMO audio y el MISMO gesto de P2]
+MAURO: No le digas a nadie.
+[Mauro a cámara (0,3 s) · stinger]
+NARRADOR: Una reserva de horario más tarde.
+[cartel · 20,7-23,0 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una reserva" / "de horario" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución]
+[23,0-26,2 · Q1 · chip "Otro lunes, 19:00." · el encuadre de P2, la misma cola atrás · el MISMO audio de Nacho]
+NACHO: Mauro, ¿a qué hora no hay nadie?
+[Mauro mira a los costados, toma aire… y levanta las palmas]
+MAURO: Yo no digo más nada.
+[26,2-28,2 · el celular de Nacho a pantalla llena: "Estudio Mauro" · "Ahora hay" · "40" enorme · "personas" · franja "Lleno"]
+[28,2-30,7 · "¿A qué hora venís?" · "19:00 · Lleno" · "20:00 · 22 anotados" · "21:00 · 8 anotados" → toca 21:00 → "Reservado ✓" · "21:00" · "Sos el 9" · la voz, sobre la pantalla]
+NACHO: A las nueve somos nueve.
+[30,7-34,4 · Q2 · chip "Martes, 7:00." · el encuadre de P1: la máquina vacía, Graciela sola · el MISMO audio de P1: se lo pregunta a la máquina, por costumbre]
+GRACIELA: ¿Te falta mucho?
+[0,9 s de silencio: espera la respuesta · Mauro, atrás, muy serio]
+MAURO: Dice que pases.
+[34,4-36,7 · Q2b · chip "Martes, 19:00." · el MISMO encuadre: Leandro en la máquina y solo Sole esperando, burbuja muda "¿Te falta mucho?" · el MISMO audio de P1]
+LEANDRO: La última.
+[y esta vez se para y le deja el lugar · rótulo verde: "Y era la última ✓"]
+[36,7-38,8 · Q3 · sin voz · la tablet de Mauro, chip "Un mes después." · "Lunes, 19:00" · "40 → 26" enorme · seis columnas por hora: la de las 19 baja, las otras suben]
+[38,8-41,0 · la tablet: "Plan tranquilo" · "De 14 a 17" · "12 socios nuevos × $ 1.400" · "$ 16.800" enorme · "por mes"]
+[41,0-43,3 · Q4 · chip "Jueves, 13:00." y, al lado, "Anotados: 0" · el MISMO encuadre, vacío · entra Mauro de short, mira a un lado, mira al otro; bajito, feliz]
+MAURO: Nadie.
+[43,3-49,1 · remate final · por corte, el MISMO encuadre: chip "13:58." y "A las 14:00: 6" · Mauro sentado en la máquina, colorado; atrás ya llegaron Graciela, Nacho, Sole y Leandro, y lo miran · él no los vio · el MISMO audio de P1]
+GRACIELA: ¿Te falta mucho?
+[Mauro se queda duro; sin darse vuelta]
+MAURO: La última.
+NACHO: ¿Y la primera?
+[pausa de 0,8 s, sin música · Mauro mira a cámara]
+MAURO: Es la misma.
+[0,6 s quietos · las piernas de Mauro suben cinco centímetros y bajan: clanc]
+[cierre · 49,1-51,9 · Mauro a cámara, parado, con la máquina al lado · tarjeta "Comentá" / "HORARIO" (en el recuadro verde) / "y te mando cómo funciona para tu gimnasio" · los últimos 1,7 s: "Cuánta gente hay ahora, y a qué hora conviene ir" / "scalerics.com"]
+MAURO: Comentá HORARIO y te mando cómo funciona.
