@@ -1,0 +1,19 @@
+{
+ "t": 9.5,
+ "chica": "Lunes, 19:00.",
+ "grande": "¿Te falta mucho?",
+ "sello": "GIMNASIOS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220; } .marca { bottom: 318px !important; } :root { --nada: 0",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "interlineado": 1.06,
+ "separacion": 16,
+ "escala_grande": 0.9,
+ "sello_top": "312px",
+ "titulo_bottom": "400px",
+ "nota": "fondo limpio: bash partes/portada.sh (P3 con cámara propia, sin Mauro): Leandro tranquilo y la cola entera mirándolo"
+}
