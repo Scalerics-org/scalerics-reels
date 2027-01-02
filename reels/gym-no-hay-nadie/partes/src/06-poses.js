@@ -29,20 +29,20 @@ const mira = (x, z, giro, P, tope = 0.95) => { let g = Math.atan2(P[0] - x, P[1]
 const ojea = (g, a = 0, l = 0) => ({ cabeza: { giro: g, asiente: a, ladea: l }, ojos: { x: cl(g * 0.9, -0.7, 0.7), y: -a * 0.8 } });
 const mz = (...ps) => { const o = {}; for (const p of ps) for (const k in p) o[k] = p[k] && typeof p[k] === "object" && !Array.isArray(p[k]) ? { ...(o[k] || {}), ...p[k] } : p[k]; return o; };
 // ---- LA COLA: lugares fijos [x, z, giro]. Graciela, A, B, Sole, Nacho; en P3, también C y D. MP: Mauro ----
-const COLA = { g: [0.92, 0.42, -0.42], a: [1.3, -0.62, -0.5], b: [0.74, -1.3, -0.25], s: [0.1, -2.05, -0.05], n: [-0.58, -2.3, 0.25], c: [1.28, -2.1, -0.45], d: [0.62, -2.95, -0.2] };
+const COLA = { g: [0.92, 0.42, -0.42], a: [1.24, -0.95, -0.5], b: [0.72, -1.5, -0.25], s: [0.1, -2.05, -0.05], n: [-0.58, -2.3, 0.25], c: [1.28, -2.1, -0.45], d: [0.62, -2.95, -0.2] };
 const MP = [-1.02, -1.0, 0.4], SILLA = [0, 0.12], CAMP = [0.3, 6];
 const MANOS = {
   muslos: { manoI: [0.12, 0.115, 0.235], manoD: [-0.12, 0.115, 0.235], codoI: [1, 0.1, -0.4], codoD: [-1, 0.1, -0.4] },
   juntas: { manoI: [0.07, 0.16, 0.3], manoD: [-0.07, 0.16, 0.3], codoI: [0.9, -0.5, 0], codoD: [-0.9, -0.5, 0] },
   costado: BRAZOS.costado, jarras: BRAZOS.jarras,
-  palmas: { manoI: [0.36, 0.5, 0.3], manoD: [-0.36, 0.5, 0.3], dedoI: 1, dedoD: 1, codoI: [0.9, -0.8, 0], codoD: [-0.9, -0.8, 0] },
+  palmas: { manoI: [0.25, 0.46, 0.35], manoD: [-0.27, 0.46, 0.33], dedoI: 1, dedoD: 1, codoI: [0.9, -0.8, 0], codoD: [-0.9, -0.8, 0] },
 };
 const sentadoEn = (per) => ({ x: 0, z: -0.02, y: ySentado(per, AS), giro: MG, sentado: 1, inclina: -0.1, ...MANOS.muslos });
 const P = (c, extra = {}) => ({ x: c[0], z: c[1], giro: c[2], ...extra });
 const poner = (per, t, claves, voces = []) => { const p = poseEn(t, claves); p.t = t; for (const [k, v, f = 0.65] of voces) bocaVoz(p, t, T[k], ENV[v], f); return p; };
 const enP1 = (pa) => pa === "P1" || pa === "P1b", enDos = (pa) => /^(P2|P2s|P2g|Q1)$/.test(pa);
 // ---- el medio a dos (P2 y Q1): Mauro de frente, el que pregunta de 3/4. El gesto de Mauro es UNA función del tiempo desde "A las tres." ----
-const DX = 5, DM = [DX + 0.45, -0.1, -0.22], DN = [DX - 0.5, 0.12, 0.72];
+const DX = 5, DM = [DX + 0.42, -0.1, -0.22], DN = [DX - 0.5, 0.12, 0.72];
 function gestoTres(d) {   // d = t - "A las tres."
   const k = eio(sg(d, -0.3, -0.05)), s = eio(sg(d, 0.62, 0.85));
   return { inclina: 0.1 * k * (1 - 0.3 * s), ...mz(E_.picaro, { ojos: { x: -0.3 }, boca: { sonrisa: 0.35 + 0.3 * s } }), cabeza: { giro: -0.3, asiente: 0.06 + 0.06 * bump(d, 0.2, 0.15, 0.25), ladea: -0.06 * k }, ...MANOS.costado, manoD: lerp3(CO_D0, [-0.12, 0.46, 0.33], k), codoD: [-0.9, -0.7, 0] };
@@ -101,7 +101,7 @@ const POSES = {
     if (pa === "P4d") { const d = t - T.m7b, p = completar0({ ...P(DW2), ...gestoTres(d + 0.72) }); p.cabeza.giro = 0.3; p.ojos.x = 0.3; p.manoD = CO_D0; p.manoI = [0.12, 0.46, 0.33]; p.codoI = [0.9, -0.7, 0]; const k = eio(sg(t, fin("m7b") + 0.0, fin("m7b") + 0.16)); p.cabeza.giro = lerp(0.3, -DW2[2] + 0.02, k); p.ojos.x = lerp(0.3, 0, k); p.boca.sonrisa = lerp(p.boca.sonrisa, 0.05, k); p.cejas.alto = lerp(0.3, 0.7, k); p.t = t; bocaVoz(p, t, T.m7b, ENV.m7, 0.55); return p; }
     if (pa === "Q2") return poner(mauro, t, [[T.q2, { ...P(MP), ...MANOS.costado, ...mz(E_.seco, ojea(0.4)) }], [fin("g1b") + 0.3, mz(E_.seco, ojea(0.05, 0.06, 0)), 0.3], [T.m15 - 0.05, mz(E_.poker, ojea(0.5, 0, 0)), 0.25]], [["m15", "m15"]]);
     if (pa === "Q2b") return poner(mauro, t, [[T.q2b, { ...P(MP), ...MANOS.jarras, ...mz(E_.amable, ojea(0.35)) }], [T.para + 0.5, mz(E_.contento, ojea(0.2)), 0.3]]);
-    if (pa === "C") return poner(mauro, t, [[T.c, { ...P(MC), ...MANOS.costado, manoD: [-0.25, 0.32, 0.32], codoD: [-0.9, -0.7, 0], dedoD: 1, ...mz(E_.amable, { boca: { sonrisa: 0.6 } }, ojea(0, 0, 0.04)) }], [T.palabra + 0.1, mz(E_.contento, ojea(0, 0.05, -0.03)), 0.25], [T.palabra + 1.0, { manoD: [-0.27, 0.26, 0.3], ...mz(E_.contento, ojea(0.02, 0, 0.05)) }, 0.4]], [["m20", "m20"]]);
+    if (pa === "C") return poner(mauro, t, [[T.c, { ...P(MC), ...MANOS.costado, manoD: [-0.3, 0.46, 0.3], codoD: [-0.9, -0.7, 0], dedoD: 1, ...mz(E_.amable, { boca: { sonrisa: 0.6 } }, ojea(0, 0, 0.04)) }], [T.palabra + 0.1, mz(E_.contento, ojea(0, 0.05, -0.03)), 0.25], [T.palabra + 1.0, { manoD: [-0.32, 0.4, 0.3], ...mz(E_.contento, ojea(0.02, 0, 0.05)) }, 0.4]], [["m20", "m20"]]);
     return null;
   },
   mauroS(t, pa) {
@@ -111,11 +111,11 @@ const POSES = {
   },
 };
 const MC = [0.62, 0.95, 0], DW2 = [0.72, 0.5, 0.25], DW = [1.62, 0.66, -0.72];   // el cierre · P4d: Mauro y Walter de cerca
-const Q4 = { g: [0.95, 0.42, -0.42], n: [0.56, -1.35, -0.2], s: [1.22, -1.05, -0.45], l: [-1.0, -1.05, 0.4] };
+const Q4 = { g: [0.88, 0.4, -0.42], n: [0.54, -1.7, -0.2], s: [-0.34, -2.15, 0.1], l: [-0.9, -1.05, 0.4] };
 const completar0 = (p) => { const q = poseEn(0, [[0, p]]); return q; };
 const SENTADO = (pa) => (enP1(pa) || pa === "P3" || pa === "Q2b" ? leandro : pa === "Q4b" ? mauroS : null);
 // las piernas: cuánto están estiradas (0 abajo, 1 rectas)
-function subida(t, pa) { if (pa !== "Q4b") return 0; const u = bump(t, T.rep + 0.16, 0.16, 0.14); return 0.17 * u * (1 + 0.12 * Math.sin(t * 90)); }
+function subida(t, pa) { if (pa !== "Q4b") return 0; const u = bump(t, T.rep + 0.16, 0.16, 0.14); return 0.26 * u * (1 + 0.12 * Math.sin(t * 90)); }
 // ---- los de relleno, horneados ----
 const HORNO = {};
 function hornear() {
@@ -127,5 +127,5 @@ function ponerRelleno(t, pa) {
   const mec = (i) => 0.05 * Math.sin(t * 0.9 + i * 2);
   if (pa === "P1b") { pon("A", COLA.a, mira(...COLA.a, SILLA, 0.5) + mec(0)); pon("B", COLA.b, mira(...COLA.b, [COLA.s[0], COLA.s[1]], 0.4) + mec(1)); }
   if (pa === "P3") { const k = eio(sg(t, T.gira, T.gira + 0.25)); [["A", COLA.a], ["B", COLA.b], ["C", COLA.c], ["D", COLA.d]].forEach(([n, c], i) => { const g = mira(...c, MP, 1.15); pon(n, c, lerp(mira(...c, SILLA, 0.4) + mec(i), g * 0.75, k), 0, g * 0.25 * k); }); }
-  if (enDos(pa)) { pon("C", [DX - 1.2, -2.2, 0.5], 0.1 + mec(1)); pon("A", [DX - 0.03, -3.0, -0.1], mec(2)); pon("D", [DX + 1.25, -2.2, -0.5], mec(3)); }
+  if (enDos(pa)) { pon("A", [DX + 0.0, -3.0, -0.5], -0.2 + mec(2)); }
 }

@@ -26,7 +26,7 @@ const graciela = mkP({ ...ELENCO.clienta, lentes: null, camisa: 0xcfeebc, mangas
 const nacho = mkP({ ...ELENCO.nachoGym, camisa: 0x2f6a24, cuello: MARCA.cr, pantalon: 0x3a4a66, zapatos: 0xffffff }); nucaMechas(nacho, 0x6a4428);
 const sole = mkP({ ...ELENCO.sole, camisa: 0x1b2c4c, cuello: MARCA.cr, pantalon: 0x5b6b85, zapatos: MARCA.g });
 // Walter, recién llegado: remera crema de manga larga y el bolso cruzado, fijo al cuerpo
-const walter = mkP({ ...ELENCO.walter, ojeras: null, corbata: null, campera: null, camisa: MARCA.cr, cuello: MARCA.cr2, cuelloFino: true, mangas: "cortas", pantalon: 0x1f3254, zapatos: 0xffffff }); nucaMechas(walter, PELO.castaño);
+const walter = mkP({ ...ELENCO.walter, ojeras: null, corbata: null, campera: null, camisa: MARCA.cr, cuello: MARCA.cr2, cuelloFino: true, mangas: "cortas", pantalon: 0x1f3254, zapatos: 0xffffff });
 { const c = crearCinta([[0.2, 0.47, 0.05], [0.13, 0.4, 0.215], [-0.05, 0.2, 0.262], [-0.24, 0.0, 0.17], [-0.3, -0.06, 0.0], [-0.22, 0.02, -0.19], [0.02, 0.26, -0.255], [0.16, 0.44, -0.15], [0.2, 0.47, 0.05]], 0.05, { onda: 0, color: MARCA.navy }); walter.cuerpo.add(c);
   const b = new THREE.Group(); b.position.set(-0.4, -0.1, 0.02); b.rotation.y = Math.PI / 2; b.add(mesh(rbox(0.46, 0.27, 0.2, 0.09, 4), M.navy2)); b.add(caja(0.47, 0.045, 0.205, M.g, 0, 0.03, 0, 0.02)); walter.cuerpo.add(b); }
 // los de relleno: una sola pose, horneados (una malla por material); giran la cabeza y el torso

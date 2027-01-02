@@ -2,12 +2,17 @@
 // BURBUJAS, PLANOS Y LUCES
 // =====================================================================================================
 const ROJO = { fondo: "#a9483f", borde: C.cr }, VERDE = { fondo: "#5ce611", borde: C.navy };
+// la burbuja sobre un inserto: con una franja navy arriba que dice quién habla
+function globoDe(lineas, px, quien, K = 76) {
+  const med = document.createElement("canvas").getContext("2d"); med.font = F(800, px); const an = Math.max(...lineas.map((l) => med.measureText(l.replace(/[[\]]/g, "")).width + (l.includes("[") ? px * 0.5 : 0))), W = Math.round(Math.max(an + px * 1.2, 420)), H = Math.round(lineas.length * px * 1.22 + px * 0.6 + K);
+  return crearTarjeta(W, H, (x, w, h) => { x.fillStyle = "#16243d"; x.fillRect(0, 0, w, K); x.fillStyle = "#5ce611"; x.beginPath(); x.arc(56, K / 2, 17, 0, 7); x.fill(); x.fillStyle = "#efeee5"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = F(800, 50); x.fillText(quien, 92, K / 2 + 3); lineas.forEach((l, i) => textoSel(x, l, w / 2, K + (h - K) / 2 + (i - (lineas.length - 1) / 2) * px * 1.22, px)); });
+}
 const GL = {
-  g1: crearGlobo(["¿Te falta", "[mucho?]"], 92), l2: crearGlobo(["La última."], 100), n3: crearGlobo(["[¿]La última[?]"], 104), s4: crearGlobo(["[Yo.]"], 116),
+  g1: crearGlobo(["¿Te falta", "[mucho?]"], 92), l2: crearGlobo(["La última."], 100), n3: crearGlobo(["[¿] La última [?]"], 100), s4: crearGlobo(["[Yo.]"], 116),
   n5: crearGlobo(["Mauro, ¿a qué hora", "no hay [nadie?]"], 80), m6: crearGlobo(["[A las tres.]"], 96), m7: crearGlobo(["No le digas", "a nadie."], 92), hora: crearGlobo(["¿A qué hora", "no hay nadie?"], 84),
   l2m: crearGlobo(["La última."], 76), n8: crearGlobo(["¿A vos también", "te [dijo?]"], 84), s9: crearGlobo(["Que no le dijera", "a [nadie.]"], 84), m10: crearGlobo(["Ayer no había", "nadie."], 84),
   plata: crearRotulo([["Este año se fueron 9:", "#efeee5", 64], ["«está siempre lleno»", "#efeee5", 64], ["$ 17.100", "#efeee5", 158], ["menos por mes", "#efeee5", 72]], 56, ROJO),
-  m12: crearGlobo(["Ahora."], 116), m13: crearGlobo(["Yo no digo", "[más nada.]"], 96), n14: globoDe(["A las nueve somos [nueve.]"], 70, "Nacho"),
+  m12: crearGlobo(["Ahora."], 116), m13: crearGlobo(["Yo no digo", "[más nada.]"], 96), n14: globoDe(["A las nueve somos [nueve.]"], 66, "Nacho"),
   m15: crearGlobo(["Dice que", "[pases.]"], 100), falta: crearGlobo(["¿Te falta mucho?"], 72), ult: crearRotulo([["Y era la última ✓", "#0b1220", 88]], 70, VERDE),
   m16: crearGlobo(["[Nadie.]"], 116), n18: crearGlobo(["¿Y la", "[primera?]"], 96), m19: crearGlobo(["Es la misma."], 128),
 };
@@ -18,7 +23,7 @@ const CAM_M = [0.04, 4.2, 6.2, 0.04, 1.27, -0.4, 39];
 const CAM_P1 = [0.24, 2.5, 5.3, 0.24, 1.28, 0, 38];
 const CAM_D = [DX - 0.02, 1.62, 4.9, DX - 0.02, 1.34, 0, 35];
 const CAM_P4D = [1.14, 1.7, 5.3, 1.14, 1.34, 0.4, 35];
-const CAM_MZ = [0.1, 2.9, 5.0, 0.08, 1.22, -0.3, 34];   // push-in corto de la pausa (Q4b)
+const CAM_MZ = [0.03, 3.7, 5.85, 0.03, 1.32, -0.35, 36.5];   // push-in corto de la pausa (Q4b)
 const CAM_C = [0.3, 1.6, 5.4, 0.3, 0.98, 0.4, 36];
 const PLANOS = []; const PP = (n, a, ...cl_) => PLANOS.push([n, a, cl_]);
 PP("P1", 0, [0, ...CAM_P1]); PP("P1b", T.p1b, [T.p1b, ...CAM_M]);

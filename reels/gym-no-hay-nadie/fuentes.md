@@ -45,3 +45,11 @@ Ninguna. Máquina, celular y tablet genéricos.
 
 ## Voces y sonido
 Mauro Sadaltager · Nacho Achird · Graciela Gacrux · Leandro Puck · Sole Aoede · Walter Umbriel · cartel Rasalgethi (toma nueva). Todos los efectos propuestos ya están en el repo; créditos en los `fuentes.md` de `gym-la-cuota`, `gym-no-veo-cambios` y `gym-clase-suspendida`. El constructor anota acá los que use.
+
+### Efectos usados (todos de otros reels del repo)
+| archivo | fuente · licencia |
+|---|---|
+| `k-cloth_1/2`, `k-metal-click`, `k-metal-medio-1`, `k-tick-1`, `k-tono`, `paso-0/1` | Kenney (kenney.nl: Impact Sounds, RPG Audio, Interface Sounds) · CC0 1.0 |
+| `stinger.wav` | "Vibraphone Transition Music Cue", DanJFilms · Freesound · CC0 1.0 |
+| `pizzicato.wav`, `pizzicato-lleno.wav` | "Pizzicato Intrigue", younoise · Freesound 569642 · CC0 1.0 |
+| `bsb-murmullo`, `zumbido-largo`, `calle-tramo`, `whoosh`, `pop`, `ding`, `cero`, `glitch-1`, `click-soft`, `notification` | los mismos archivos de `gym-la-cuota`, `gym-clase-suspendida` y `gym-no-veo-cambios`: créditos en sus `fuentes.md` |

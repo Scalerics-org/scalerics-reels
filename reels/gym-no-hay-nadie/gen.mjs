@@ -125,24 +125,24 @@ const CHIP = `
 }
 // los chips de hora (arriba a la izquierda)
 const CHIPS = [
-  ["s01-chip", T.sube, T.p2, "Lunes, 19:00.", "", 150],
-  ["s03-chip", T.p3, T.p4, "Martes, 15:00.", "", 150],
-  ["s04-chip", T.p4, T.p4d, "Martes, 19:00.", "", 150],
-  ["s05-chip", r2(P2 + 0.02), T.q1i, "Otro lunes, 19:00.", "verde", 150],
-  ["s06-chip", T.q2, T.q2b, "Martes, 7:00.", "verde", 150],
-  ["s07-chip", T.q2b, T.q3, "Martes, 19:00.", "verde", 150],
+  ["s01-chip", T.sube, T.p2, "Lunes, 19:00.", "", 118],
+  ["s03-chip", T.p3, T.p4, "Martes, 15:00.", "", 118],
+  ["s04-chip", T.p4, T.p4d, "Martes, 19:00.", "", 118],
+  ["s05-chip", r2(P2 + 0.02), T.q1i, "Otro lunes, 19:00.", "verde", 118],
+  ["s06-chip", T.q2, T.q2b, "Martes, 7:00.", "verde", 118],
+  ["s07-chip", T.q2b, T.q3, "Martes, 19:00.", "verde", 118],
   ["s08-chip", T.q3, T.q4, "Un mes después.", "verde", 110],
-  ["s09-chip", T.q4, T.q4b, "Jueves, 13:00.", "verde", 150],
-  ["s10-chip", T.q4, T.q4b, "Anotados: 0", "etq", 268, 66],
-  ["s11-chip", T.q4b, r2(fin("n18") + 0.06), "13:58.", "verde", 150],
-  ["s12-chip", T.q4b, r2(fin("n18") + 0.06), "A las 14:00: 6", "etq", 268, 66],
+  ["s09-chip", T.q4, T.q4b, "Jueves, 13:00.", "verde", 118],
+  ["s10-chip", T.q4, T.q4b, "Anotados: 0", "etq", 238, 66],
+  ["s11-chip", T.q4b, r2(fin("n18") + 0.06), "13:58.", "verde", 118],
+  ["s12-chip", T.q4b, r2(fin("n18") + 0.06), "A las 14:00: 6", "etq", 118, 62, 322],
 ];
-for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
+for (const [id, ini0, fin0, txt, cls, top, px = 62, izq = 44] of CHIPS) {
   const ini = r2(ini0), dur = r2(fin0 - ini0);
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `${CHIP}
-    P .chip { top: ${top}px; font-size: ${px}px; }`,
+    P .chip { top: ${top}px; left: ${izq}px; font-size: ${px}px; }`,
     html: `      <div class="chip ${cls}">${txt}</div>`,
     js: ini0 === 0 ? "" : `      tl.fromTo(q(".chip"), { scale: 0.86, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(1.6)", immediateRender: true }, 0);`,
   });
@@ -286,7 +286,7 @@ s("sfx/whoosh.mp3", P2 - 0.24, 0, { techo: -42, desde: 0.06 });
 murmullo(P2, T.q1i, -47); musica(P2 - 0.25, r2(fin("g1b") + 0.05), 0.8, { fi: 0.25, techo: -40.5 }); voz("n5", T.n5b, 0.5); tela(T.frena - 0.1, -41); voz("m13", T.m13, 0.5);
 whoosh(T.q1i - 0.04, -44); pop(T.q1i + 0.2, -40); pop(T.q1i + 0.7, -42); whoosh(T.q1j - 0.04, -45); toque(T.toca, -37); ding(T.res + 0.02, -38); voz("n14", T.n14, 0.5);
 corte(T.q2); tubo(T.q2, T.q2b, -47); voz("g1", T.g1b, 0.5); voz("m15", T.m15, 0.5);
-corte(T.q2b); murmullo(T.q2b, T.q3, -49); musica(T.q2b - 0.05, r2(T.m16 - 0.1), 6.0, { techo: -40.5 }); voz("l2", T.l2b, 0.5); tela(T.para, -38, 2); s("sfx/k-metal-click.wav", T.para + 0.08, 6, { techo: -38, dur: 0.35, fin: 0.1 }); s("sfx/ding.mp3", T.rotv, 0, { techo: -37, dur: 0.9, fin: 0.4 });
+corte(T.q2b); murmullo(T.q2b, T.q3, -49); musica(T.q2b - 0.05, r2(T.m16 - 0.1), 6.0, { techo: -41.5 }); voz("l2", T.l2b, 0.5); tela(T.para, -38, 2); s("sfx/k-metal-click.wav", T.para + 0.08, 6, { techo: -38, dur: 0.35, fin: 0.1 }); s("sfx/ding.mp3", T.rotv, 0, { techo: -37, dur: 0.9, fin: 0.4 });
 corte(T.q3, -44); for (let i = 0; i < 7; i++) tic(T.baja + i * 0.09, -40); pop(T.baja + 0.66, -39); corte(T.q3b, -44); for (const d of [0.34, 0.26, 0.19, 0.13, 0.08, 0.04]) tic(T.total - d, -40); s("sfx/notification.mp3", T.total, 0, { techo: -37, dur: 0.45, fin: 0.15 });
 corte(T.q4); tubo(T.q4, T.q4b, -46); pasosDe(T.q4 + 0.06, 3, 0.25, -41); voz("m16", T.m16, 0.5);
 corte(T.q4b, -44); musica(T.q4b - 0.02, r2(fin("n18") + 0.03), 4.0, { fi: 0.05, techo: -40.5 }); voz("g1", T.g1c, 0.5); voz("m17", T.m17, 0.5); voz("n18", T.n18, 0.5); voz("m19", T.m19, 0.5); fierro(T.rep + 0.3); 

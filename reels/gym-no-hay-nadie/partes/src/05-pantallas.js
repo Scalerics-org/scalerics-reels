@@ -53,7 +53,7 @@ function dibujarPlan(x, W, H, { u = 1 } = {}) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); x.fillStyle = "#16243d"; x.fillRect(0, 0, W, 190); x.fillStyle = "#5ce611"; x.fillRect(0, 190, W, 10); txt(x, "Plan tranquilo", W / 2, 100, 900, 118, "#efeee5", "center");
   txt(x, "De 14 a 17", W / 2, 320, 900, 136, "#0b1220", "center");
   caja2d(x, 36, 430, W - 72, 360, 52, "#ffffff", "#0b1220", 9); txt(x, "12 socios nuevos", W / 2, 540, 900, 96, "#0b1220", "center"); txt(x, "× $ 1.400", W / 2, 678, 900, 120, "#0b1220", "center");
-  caja2d(x, 36, 840, W - 72, 500, 56, "#5ce611", "#0b1220", 10); txt(x, miles(16800 * u), W / 2, 1030, 900, 200, "#0b1220", "center"); txt(x, "por mes", W / 2, 1230, 900, 120, "#0b1220", "center"); esquinas(x, W, H, 52, false);
+  caja2d(x, 24, 840, W - 48, 500, 56, "#5ce611", "#0b1220", 10); txt(x, miles(16800 * u), W / 2, 1030, 900, 190, "#0b1220", "center"); txt(x, "por mes", W / 2, 1230, 900, 120, "#0b1220", "center"); esquinas(x, W, H, 52, false);
 }
 // los insertos, pegados a la cámara
 function fondoInserto(g) { const P = (w, h, c, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w / PXK, h / PXK), new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); m.position.set(0, y / PXK, z); g.add(m); }; P(1400, 2400, AZUL, 0, -0.06); P(1400, 620, 0xddd8c8, -930, -0.0595); P(1400, 26, 0x0b1220, -622, -0.059); }
@@ -69,10 +69,10 @@ const MANO_T = (() => { const piel = ELENCO.nachoGym.piel, g = new THREE.Group()
 MANO_T.traverse((o) => { if (o.isMesh) { o.material.transparent = true; o.renderOrder = 60; o.castShadow = o.receiveShadow = false; } }); camera.add(MANO_T); MANO_T.visible = false;
 function dibujarInterfaz(t, pa) {
   const q = (v, n = 30) => Math.round(v * n) / n;
-  if (pa === "Q1i") { const e = { n: Math.round(lerp(31, 40, eo(sg(t, T.q1i, T.q1i + 0.45)))) }; pintar("a" + JSON.stringify(e), INS.Q1i, (x) => dibujarAhora(x, CW, CH, e)); }
+  if (pa === "Q1i") { const e = { n: 40 }; pintar("a" + JSON.stringify(e), INS.Q1i, (x) => dibujarAhora(x, CW, CH, e)); }
   if (pa === "Q1j") { const u = sg(t, T.toca, T.toca + 0.35), e = { ap: t >= T.toca && u < 1 ? q(u) + 0.001 : -1, res: t >= T.res ? 1 : 0 }; pintar("b" + JSON.stringify(e), INS.Q1i, (x) => dibujarReserva(x, CW, CH, e)); }
   if (pa === "Q3") { const e = { u: q(eio(sg(t, T.baja, T.baja + 0.65)), 60) }; pintar("h" + JSON.stringify(e), INS.Q3, (x) => dibujarHoras(x, TW, TH, e)); }
-  if (pa === "Q3b") { const e = { u: q(eo(sg(t, T.total - 0.35, T.total)), 42) }; pintar("p" + JSON.stringify(e), INS.Q3, (x) => dibujarPlan(x, TW, TH, e)); }
+  if (pa === "Q3b") { const e = { u: q(eo(sg(t, T.q3b - 0.12, T.total)), 42) }; pintar("p" + JSON.stringify(e), INS.Q3, (x) => dibujarPlan(x, TW, TH, e)); }
 }
 function ponerMano(t, pa) {
   const a = T.toca - 0.42, b = T.res + 0.06; MANO_T.visible = pa === "Q1j" && t > a && t < b + 0.3; if (!MANO_T.visible) return;
