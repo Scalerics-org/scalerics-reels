@@ -45,7 +45,7 @@ Parte 1 0-21,29 · cartel 21,29-23,72 · parte 2 23,72-49,84 · cierre 2,96. **P
 ## Pasadas propias
 - Armado: torre cortada por el borde, caras tapadas en la cola, cabezas cortadas en el medio a dos, burbujas sobre chips, "$ 16.800" fuera de su caja, colas de burbuja al vacío, Walter igual a Nacho.
 - Pasada 1 (mp4 de 15 fps, 8 cuadros en cada corte y cambio): burbuja de Walter asomando detrás del rótulo (17,13), "A las tres." que faltaba en el primer cuadro de P2g, "34 · Lleno" mientras contaba (ahora 40 fijo), "$ 0 por mes" quieto, la cola de "¿Te falta mucho?" sobre la cara de Sole, Leandro y Sole cortados en el push-in.
-- Pasada 2 (mp4 nuevo): mirado cada 0,5 s de 0 a 47,5 s y 8 cuadros por corte y cambio de 10,8 a 17,4 y de 42,4 a 48,1. Sin defectos nuevos.
+- Pasada 2 (mp4 nuevo): entero, cada 0,5 s y 8 cuadros en cada corte y cambio. Sin defectos nuevos.
 
 ## Render de REVISIÓN
 15 fps, 792 cuadros, 52,8 s, 02-01 07:07 UTC, posterior al último cambio. Falta el de 30: `bash paso10.sh`.
