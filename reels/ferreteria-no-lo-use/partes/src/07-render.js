@@ -8,10 +8,12 @@ const centroCab = (per) => { per.raiz.updateMatrixWorld(true); return per.cabeza
 const CAB_N = V3(CLI.x, 0.56 + 0.54 + CC0, CLI.z + 0.03);
 function luces(x0, frente) {
   sol.position.set(x0 + (frente ? 2.4 : 1.6), 6, frente ? 6.5 : -5); sol.target.position.set(x0, 0.9, -0.2); sol.color.set(0xfff6ea); sol.intensity = 1.6; cielo.color.set(0xf8faf6); cielo.groundColor.set(0x8a8678); cielo.intensity = 1.55; relleno.position.set(x0 - 1.2, 3.2, frente ? 9 : -9); relleno.target.position.set(x0, 1, 0); relleno.color.set(0xf4f6ff); relleno.intensity = 0.75; rim.position.set(x0 - 3, 4.5, frente ? -7 : 7); rim.intensity = 0.8; scene.environmentIntensity = 0.45;
+  { const L = x0 === XC ? 2.2 : 9, c = sol.shadow.camera; if (c.right !== L) { c.left = c.bottom = -L; c.right = c.top = L; c.updateProjectionMatrix(); } }   // (r2) en la casa, sombra más fina: el cuadro salía en escalones
   sol.target.updateMatrixWorld(); relleno.target.updateMatrixWorld();
 }
 // un poco más de polvo que cae de la caja del taladro (P5)
 const CAEN = []; { semilla = 404; for (let i = 0; i < 26; i++) { const m = mesh(new THREE.DodecahedronGeometry(0.006 + az() * 0.009), LAD[i % 3]); m.castShadow = false; EST.add(m); CAEN.push({ m, t0: az() * 1.1, x: (az() - 0.5) * 0.5, v: (az() - 0.5) * 0.12, z: 0.05 + az() * 0.15 }); } }
+CEL.traverse((o) => { o.castShadow = false; });
 const SUELTOS = [0.0022, 0.0017].map((r) => { const m = mesh(new THREE.DodecahedronGeometry(r), LAD[0]); m.castShadow = false; m.visible = false; CASA.add(m); return m; });   // dos granitos que caen del agujero
 const MANOS = [MG.puno, MG.cuI, MG.cuD, MG.ind, MG.indS, MS.walter, ...Object.values(PAL)];
 const NADA = () => { for (const p of TODOS) { p.raiz.visible = false; for (const b of p.brazos) b.mano.visible = true; } for (const o of [...MANOS, TABLET, CEL, CUADRO, CAJA_T, CAJA_H, VAL_1, VAL_2, VAL_C, CHARCO, MANCHA, AGUJERO, CRUZ, NARIZ_G, ...GOTAS, FERR, CASA, EST]) o.visible = false; for (const L of [GRANOS_1, GRANOS_2, GRANOS_3, SALTAN, CAEN, MOTAS]) for (const p of L) p.m.visible = false; for (const L of [COPOS_1, NUBE]) for (const p of L) p.s.visible = false; };
@@ -33,14 +35,14 @@ function renderAt(tIn) {
   const N0 = ["P1", "P3", "Q2", "Q2s", "Q4", "Q4f"].includes(pa);
   const nivel = ["P1", "P2w", "P4"].includes(pa) ? 1 : pa === "Q2" ? 2 : 0; ensuciar(nivel);
   if (!modo) { ponerP(walter, poseWalter(t, pa)); const ps = ponerP(susana, poseSusana(t, pa)), pg = ponerP(gustavo, poseGustavo(t, pa));
-    if (ps?.palD) ponerMano(MG.indS, susana, 1, V3(-0.85, 0.5, 0.4), V3(-0.35, -0.9, 0.1));
+    if (ps?.palD) { const b = susana.brazos[1]; susana.raiz.updateMatrixWorld(true); const e = susana.cuerpo.localToWorld(b.codo.position.clone()), m = susana.cuerpo.localToWorld(b.mano.position.clone()), d = m.sub(e).normalize(); ponerMano(MG.indS, susana, 1, d, V3(0.25, -0.5, -0.85)); }   // (r2) la mano sigue al antebrazo;
     if (pg?.toc > 0.25) ponerMano(MG.puno, gustavo, 1, V3(-0.15, -0.25, 1), V3(0, -1, -0.25));
     if (pg?.toc > 0.98) { MG.puno.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(MG.puno, true); MG.puno.position.y += MOS.h + 0.3535 + 0.085 * (1 - pg.golpe) - b.min.y; }   // los nudillos tocan la tapa justo en el golpe
     if (pg?.apoya) for (const i of [0, 1]) if (!(i === 1 && pg.toc > 0.02)) ponerManoAb(PAL["g" + i], gustavo, i, V3(i ? 0.28 : -0.12, -0.12, 1), V3(0, -1, -0.12)); }
   for (const o of FERR.userData.nombre) o.visible = pa !== "C" && pa !== "Q4g" && !LIMPIO;
   // ---- lo que hay en el mostrador ----
   if (pa === "P1" || pa === "P2" || pa === "P2w" || pa === "P4") poner3(CAJA_T, CJ.x + dxc, CJ.z, CJ.giro);
-  if (pa === "P3") poner3(CAJA_H, CJ.x + 0.01, CJ.z - 0.02, -0.06);
+  if (pa === "P3") poner3(CAJA_H, CJ.x - 0.03, CJ.z - 0.02, -0.06);
   if (["Q2", "Q4", "Q4g", "Q4w", "Q4h", "Q4f"].includes(pa)) poner3(VAL_1, CJ.x + dxc, CJ.z, CJ.giro * 0.6);
   if (pa === "Q4g") { poner3(VAL_1, VT.x, VT.z, 0.04); for (const g of [T.toc, T.toc2]) { const d = (t - g) / 0.13; if (d > 0 && d < 1) VAL_1.position.y += 0.009 * Math.sin(Math.PI * d); } }
   if (pa === "Q2s") poner3(VAL_2, CJ.x + 0.01, CJ.z - 0.02, -0.05);
@@ -72,9 +74,9 @@ function renderAt(tIn) {
     const dedo = (X, Y, tt) => { const a = eo(sg(t, tt - 0.28, tt)), b = eio(sg(t, tt + 0.1, tt + 0.34)), q = 1 - a + b; if (q < 0.99) manoEn(MS.walter, CEL.localToWorld(V3((X - CW / 2) * KC, (CH / 2 - Y) * KC, 0.012)).addScaledVector(DIRC(0.35, -0.9, 0.2), 0.55 * q), DIRC(-0.3, 0.9, -0.42), DIRC(0, -0.4, -1), V3(0.043, 0.235, 0.003), 0.8); };
     if (modo === "catalogo") dedo(770, 1165, T.toca1); if (modo === "dia") { dedo(540, 712, T.toca2); dedo(800, 1425, T.toca3); } }
   if (modo === "alquiladas" || modo === "total") { TABLET.visible = true; TABLET.position.set(0, MOS.h, 0.0); TABLET.rotation.y = 0; const d = pl[1];
-    if (modo === "alquiladas") dibujarAlquiladas(t < T.q3 + 0.34 ? 0 : t < T.q3 + 0.56 ? 1 : 2, t >= T.aviso); else { const k = t >= T.total ? 14 : Math.max(2, Math.round(14 * sg(t, T.q3b + 0.05, T.total))); dibujarTotal(k, t >= T.total); }
+    if (modo === "alquiladas") dibujarAlquiladas(t < T.tilde1 ? 0 : t < T.tilde2 ? 1 : 2, t >= T.aviso); else { const k = t >= T.total ? 14 : Math.max(2, Math.round(14 * sg(t, T.q3b + 0.05, T.total))); dibujarTotal(k, t >= T.total); }
     TABLET.updateMatrixWorld(true); const [, H] = TABLET.userData.tam; camPantalla(TABLET.userData.pivote, V3(0, H * 0.53, 0.0065), V3(0, 0, 1), H, lerp(0.68, 0.72, sg(t, d, d + 2.4)), 40, t, 0.05 * (1 - eo(sg(t, d, d + 0.3)))); }
-  if (pa === "C") { poner3(VAL_C, 0.215, -0.1, -0.16); VAL_C.scale.setScalar(0.9); };
+  if (pa === "C") { poner3(VAL_C, 0.195, -0.1, -0.16); VAL_C.scale.setScalar(0.9); };
   camera.updateMatrixWorld(true);
   for (const p of TODOS) if (p.raiz.visible) p.ojoLejano(camera.position);
   // ---- globos y rótulos ----

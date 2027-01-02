@@ -232,7 +232,7 @@ function ponerGuia(g, x0, y0, x1, y1, u = 1) {
 }
 function ponerGlobo(g, cx, cy, s, objetivo, orden = 0) {
   g.visible = s > 0.03;
-  const op = cl(s / 0.85); s = Math.max(s, 0.85);
+  const op = cl(s / 0.7); s = Math.max(s, 0.85);
   g.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => (m.opacity = op)); });
   if (!g.visible) return;
   const k = halfK();

@@ -28,7 +28,7 @@ const sobreC = (m, azi, el, k) => { const r = R0 * k; m.position.set(Math.sin(az
   susana.cuerpo.traverse((o) => { if (o.isMesh && o.geometry.type === "LatheGeometry") o.parent.scale.set(1.035, 1, 1.05); });
 }
 // Walter (el de ferreteria-la-medida: campera crema, sin corbata)
-const walter = mkP({ ...ELENCO.walter, ojeras: null, mejillasBajas: true, nucaSuave: true, corbata: null, parp: [T.p2w + 1.32, T.p4 + 0.78, T.q1 + 0.25, T.q4 + 1.9, T.q4f + 1.25] });
+const walter = mkP({ ...ELENCO.walter, ojeras: null, mejillasBajas: true, nucaSuave: true, corbata: null, parp: [T.p2w + 1.32, T.p4 + 0.78, T.q1 + 0.25, T.q4 + 1.9] });
 const TODOS = [walter, gustavo, susana];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 for (const s of [-1, 1]) { const pts = [[0.482, 0.166], [0.42, 0.232], [0.3, 0.262], [0.2, 0.275], [0.1, 0.272], [0.02, 0.249], [-0.045, 0.236]].map(([y, r]) => V3(s * Math.sin(0.345) * r, y, Math.cos(0.345) * r * 0.865)); gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.017, 10), M.navy2)); }   // la solapa del chaleco: borde limpio
@@ -141,7 +141,7 @@ GL.w14 = crearGlobo(["El taladro", "[que no usé.]"], 88);
 const ROJO = "#ee9a90", VER_ = "#5ce611";
 const ROT_ = {
   p5a: crearRotulo([["Taladro nuevo: $ 4.290", null, 70], ["Así: $ 2.890", ROJO, 122]], 60),
-  p5b: crearRotulo([["6 por mes:", null, 84], ["$ 8.400 menos", ROJO, 102]], 60),
+  p5b: crearRotulo([["6 por mes:", null, 84], ["$ 8.400 menos", ROJO, 96]], 96),
   q2: crearRotulo([["Usado.", null, 92], ["Y cobrado ✓", VER_, 92]], 60),
   agu: crearRotulo([["Lo que quería:", null, 84], ["esto", VER_, 120]], 60),
 };

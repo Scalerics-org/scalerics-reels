@@ -74,3 +74,13 @@ Voz-resto mínimo 13,1 LU (7,2 con los máximos del tramo; mediana 26,2); sin vo
 - **Pasada propia** (mp4 de 15 fps, cada 0,5 s y 8 cuadros por corte y cambio): salieron la comilla de cierre tapada por la cinta, la burbuja de "Ya estaba." pegada al cuadro y el chip pegado a la burbuja en P4. Corregidos, vuelto a renderizar y mirados esos puntos.
 - **Mp4 de REVISIÓN, el que vale:** 15 fps, 792 cuadros, -14,0 LUFS, pico -3,3 dBTP, lineal, 02-01 05:00 UTC, posterior al último cambio. Falta el de 30: `bash paso10.sh`.
 - **Dudoso:** nadie escuchó las voces (primero g13 y g11) · en 30 fps volver a mirar la nube, el toc, toc y la mota.
+
+# Retoque r2 y render FINAL (02-01; mismas voces). Manda sobre lo de arriba
+**53,0 s** · parte 1 0-16,86 · cartel 16,86-19,57 · parte 2 19,57-50,06 · cierre 2,94 · parte 2 + cierre 63 %. guion.txt reescrito entero con textos y tiempos finales.
+- **Susana (Q2s):** brazo bajo con dos vaivenes chicos. Señalando para afuera, con la mano en línea con el antebrazo, no entraba en cuadro o quedaba contra el pecho (se probó).
+- **Tablet:** tildes a +0,55 y +1,0, aviso a +1,5, hasta +2,7; los ding con las tildes; tablet B 1,86 s. **Pared del jueves:** +0,3 s. Compensado en el estante (4,0 s), "Reservado" y el final de Q2.
+- "PISTOLA / DE PINTAR" · "$ 8.400 menos" con aire · sin parpadeo en el remate · taladro entero en la valija del cierre · sombra fina en la casa y el celular sin sombra · cartel del mostrador y comillas con más aire · burbujas opacas al entrar · caja de P3 4 cm a la izquierda.
+- **Sonido:** los granitos de Q2 entran 0,15 s después de "¡Obvio!"; rótulo, toque y whoosh apenas más bajos.
+- **Render FINAL a 30 fps, el que vale:** h264 1080x1920 + aac 48 kHz, 1590 cuadros, 53,00 s, -14,0 LUFS, pico -3,4 dBTP, lineal, 02-01 05:26 UTC. La imagen es de ese mismo render; los dos últimos ajustes fueron solo de sonido (remezclado y pegado, desfase 0 ms). `check` 0 errores. Voz-resto mínimo 7,1 LU en ventanas pareadas (1,7 con los máximos del tramo de 29,0 s: es la cola de "¡Obvio!" contra los granitos que siguen; mediana 25,8); sin voz, máximo -31,0.
+- Mirado cada 0,5 s, 8 cuadros seguidos por corte y cambio, y cuadro por cuadro la nube, el toc, toc y la mota; la mano de Susana, cuadro por medio. Sin defectos nuevos.
+- **Queda:** oír las voces (42-49 s primero) · la mano de Walter pisa la M de MATERIALES medio segundo · el puño pasa un cuadro por detrás de la valija al retirarse (42,1) · $ 490, que lo mire Juan.

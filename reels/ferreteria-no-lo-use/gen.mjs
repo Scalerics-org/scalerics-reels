@@ -30,22 +30,22 @@ T.p3 = r2(fin("w5") + 0.8); T.niega3 = r2(T.p3 + 0.6); T.s6 = r2(T.p3 + 0.68);
 T.p4 = r2(fin("s6") + 1.02); T.w7 = r2(T.p4 + 0.1); T.p4i = r2(fin("w7") + 0.16);
 // P5 · el estante SIN USAR, dos rótulos
 T.p5 = r2(T.p4i + 1.36); T.rot1 = r2(T.p5 + 0.06); T.rot2 = r2(T.p5 + 2.06); T.sting = r2(T.p5 + 3.56);
-const P1 = r2(T.p5 + 4.1);
+const P1 = r2(T.p5 + 4.0);
 const P2 = r2(P1 + LEN.nar + 0.33);   // el iris empieza cuando termina la voz
 // ---- parte 2 ----
 // Q1 · jueves a la noche, Walter y la pared · el celular: A (el taladro) · B (el día) · C (reservado)
-T.q1 = P2; T.q1a = r2(P2 + 0.9); T.toca1 = r2(T.q1a + 1.08);
+T.q1 = P2; T.q1a = r2(P2 + 1.2); T.toca1 = r2(T.q1a + 1.08);
 T.q1b = r2(T.q1a + 1.36); T.toca2 = r2(T.q1b + 0.42); T.toca3 = r2(T.q1b + 1.66);
 T.q1c = r2(T.q1b + 1.86);
 // Q2 · sábado, el mismo encuadre: "¿Lo usaste?" / "¡Obvio!" y la nube
-T.q2 = r2(T.q1c + 1.25); T.w1b = r2(T.q2 + 0.08); T.g2b = r2(fin("w1b") + 0.2); T.nube = r2(fin("g2b") + 0.2); T.w9 = r2(fin("g2b") + 0.3);
-T.rotv = r2(fin("w9") + 0.22);
+T.q2 = r2(T.q1c + 1.15); T.w1b = r2(T.q2 + 0.08); T.g2b = r2(fin("w1b") + 0.2); T.nube = r2(fin("g2b") + 0.2); T.w9 = r2(fin("g2b") + 0.3);
+T.rotv = r2(fin("w9") + 0.3);
 // Q2s · Susana: "Lavé hasta la vereda de enfrente."
-T.q2s = r2(fin("w9") + 1.15); T.s10 = r2(T.q2s + 0.1);
+T.q2s = r2(fin("w9") + 1.05); T.s10 = r2(T.q2s + 0.1);
 // Q3 · la tablet: Alquiladas · el mismo taladro
-T.q3 = r2(fin("s10") + 0.7); T.aviso = r2(T.q3 + 1.0); T.q3b = r2(T.q3 + 2.2); T.total = r2(T.q3b + 0.55);
+T.q3 = r2(fin("s10") + 0.7); T.tilde1 = r2(T.q3 + 0.55); T.tilde2 = r2(T.q3 + 1.0); T.aviso = r2(T.q3 + 1.5); T.q3b = r2(T.q3 + 2.7); T.total = r2(T.q3b + 0.55);
 // Q4 · otro sábado, el mismo encuadre: "No." y no cae nada. Toc, toc
-T.q4 = r2(T.q3b + 2.16); T.w1c = r2(T.q4 + 0.08); T.g2c = r2(fin("w1c") + 0.2); T.niega4 = r2(fin("g2c") + 0.5); T.w3c = r2(fin("g2c") + 0.62);
+T.q4 = r2(T.q3b + 1.86); T.w1c = r2(T.q4 + 0.08); T.g2c = r2(fin("w1c") + 0.2); T.niega4 = r2(fin("g2c") + 0.5); T.w3c = r2(fin("g2c") + 0.62);
 T.q4g = r2(fin("w3c") + 0.5); T.toc = r2(T.q4g + 0.2); T.toc2 = r2(T.toc + 0.24);
 // Q4g "¿Y el agujero?" · Q4w "Ya estaba." · Q4i la pared · Q4h "¿Quién lo hizo?" · Q4f pausa y "El taladro que no usé."
 T.g11 = r2(T.toc2 + 0.46); T.q4w = r2(fin("g11") + 0.06); T.w12 = r2(T.q4w + 0.1);
@@ -285,11 +285,11 @@ for (const d of [0.1, 0.3, MAS + 0.04, MAS + 0.22]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.24, 0, { techo: -42, desde: 0.06 }); aire(P1, P2 + 0.05, -50);
 // ---- parte 2 ----
 aire(P2 - 0.1, T.q2, -52); musica(P2 - 0.25, r2(fin("w9") + 0.5), 0.8, { fi: 0.25, fin: 0.3, techo: -41.5 });
-whoosh(T.q1a - 0.04, -45); pop(T.q1a + 0.08, -42); toque(T.toca1, -38); whoosh(T.q1b - 0.04, -46); toque(T.toca2, -38); pop(T.toca2 + 0.16, -42); pop(T.toca2 + 0.3, -42); toque(T.toca3, -38);
+whoosh(T.q1a - 0.04, -45); pop(T.q1a + 0.08, -42); toque(T.toca1, -38); whoosh(T.q1b - 0.04, -49); toque(T.toca2, -39); pop(T.toca2 + 0.16, -42); pop(T.toca2 + 0.3, -42); toque(T.toca3, -38);
 s("sfx/notification.mp3", T.q1c + 0.02, 0, { techo: -37, dur: 0.5, fin: 0.15 });
-whoosh(T.q2 - 0.05, -46); apoya(T.q2 + 0.02, "k-plastico.wav", -42); calle(T.q2, T.q3, -49); voz("w1", T.w1b, 0.5); voz("g2", T.g2b, 0.5); s("sfx/k-cloth_2.wav", T.nube, 0, { techo: -36 }); voz("w9", T.w9, 0.5); granos(r2(fin("w9") - 0.1)); ding(T.rotv, -38);
+whoosh(T.q2 - 0.05, -46); apoya(T.q2 + 0.02, "k-plastico.wav", -42); calle(T.q2, T.q3, -49); voz("w1", T.w1b, 0.5); voz("g2", T.g2b, 0.5); s("sfx/k-cloth_2.wav", T.nube, 0, { techo: -36 }); voz("w9", T.w9, 0.5); granos(r2(fin("w9") + 0.15)); ding(T.rotv, -40);
 whoosh(T.q2s - 0.05, -46); apoya(T.q2s + 0.02, "k-plastico.wav", -43); musica(T.q2s - 0.04, r2(T.niega4), 6.0, { fi: 0.15, fin: 0.05, techo: -41.5 }); voz("s10", T.s10, 0.5); gota(fin("s10") + 0.3, -37.5);
-whoosh(T.q3 - 0.05, -49); aire(T.q3, T.q4, -53); pop(T.q3 + 0.1, -44); ding(T.q3 + 0.34, -41); ding(T.q3 + 0.56, -42); s("sfx/notification.mp3", T.aviso, 0, { techo: -39, dur: 0.35, fin: 0.12 }); whoosh(T.q3b - 0.04, -45); pop(T.q3b + 0.1, -42); for (const d of [0.44, 0.34, 0.26, 0.19, 0.13, 0.08, 0.04]) tic(T.total - d, -40); s("sfx/fs-clinc-1.wav", T.total, 0, { techo: -37, dur: 0.6, fin: 0.3 });
+whoosh(T.q3 - 0.05, -49); aire(T.q3, T.q4, -53); pop(T.q3 + 0.1, -44); ding(T.tilde1, -41); ding(T.tilde2, -42); s("sfx/notification.mp3", T.aviso, 0, { techo: -39, dur: 0.35, fin: 0.12 }); whoosh(T.q3b - 0.04, -45); pop(T.q3b + 0.1, -42); for (const d of [0.44, 0.34, 0.26, 0.19, 0.13, 0.08, 0.04]) tic(T.total - d, -40); s("sfx/fs-clinc-1.wav", T.total, 0, { techo: -37, dur: 0.6, fin: 0.3 });
 // Q4: la música se corta cuando niega y no vuelve hasta el cierre
 whoosh(T.q4 - 0.05, -46); apoya(T.q4 + 0.02, "k-plastico.wav", -42); calle(T.q4, T.q4g, -49); voz("w1", T.w1c, 0.5); voz("g2", T.g2c, 0.5); s("sfx/k-cloth_1.wav", T.niega4, 0, { techo: -41 }); voz("w3", T.w3c, 0.5);
 golpe(T.toc); golpe(T.toc2); whoosh(T.q4g - 0.05, -50); aire(T.q4g, T.c + 0.1, -52); voz("g11", T.g11, 0.5); whoosh(T.q4w - 0.05, -51); voz("w12", T.w12, 0.5); whoosh(T.q4i - 0.05, -47); pop(T.q4i + 0.1, -41); whoosh(T.q4h - 0.05, -51); voz("g13", T.g13, 0.5); whoosh(T.q4f - 0.05, -51); voz("w14", T.w14, 0.5); grano(T.toca, -1); grano(T.toca + 0.09, 4);
