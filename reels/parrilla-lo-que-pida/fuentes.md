@@ -42,3 +42,5 @@ Ninguna: frasco, balanza, tablet, camisa y lentes genéricos.
 
 ## Voces y sonido
 Raúl Iapetus · Fabián Achird · Walter Umbriel · cartel Rasalgethi (toma nueva). Los efectos propuestos ya están en el repo. `gota.wav`: "Drops of water #1", #1384, BigSoundBank, CC0, https://bigsoundbank.com/drops-of-water-1-s1384.html . El resto, en `parrilla-a-punto/fuentes.md`. El constructor anota acá los que use.
+
+**Usados en la mezcla (constructor, 02-01; todos ya estaban en el repo):** fuego-parejo, salon, chisporroteo, k-cloth_1 y _2, k-tick-1 y -2, k-tono, k-plato-000 y -001, tenedor, bsb-pip, gota, cero, ding, pop, whoosh y whoosh-short, stinger, paso-0 a -4; música pizzicato y pizzicato-lleno. Licencias en `parrilla-a-punto/fuentes.md`; `gota.wav`, arriba.

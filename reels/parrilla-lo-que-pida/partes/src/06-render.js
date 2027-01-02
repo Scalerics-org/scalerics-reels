@@ -44,7 +44,7 @@ function renderAt(tIn) {
   const bal = coc && parte2 && pa !== "C";
   if (coc) {
     BOL.visible = true; BAL.visible = bal && !["Q3", "Q3r"].includes(pa); const des = PLATO_E.visible = ["P5", "P5r", "P5p", "Q3", "Q3r"].includes(pa); BOL.visible = !(des && bal); BOL.position.set(des ? KX + 0.37 : BOLX, MH + 0.002 + (bal ? BALH : 0), BOLZ); BAL.position.set(BOLX, MH, BOLZ);
-    FRASCO.visible = pa !== "C" && pa !== "Q4" && !des; FRASCO.position.set(KX + (bal ? 0.33 : 0.4), MH, 0.24); FRASCO.rotation.y = -0.12;
+    FRASCO.visible = !LIMPIO && pa !== "C" && pa !== "Q4" && !des; FRASCO.position.set(KX + (bal ? 0.33 : 0.4), MH, 0.24); FRASCO.rotation.y = -0.12;
     if (bal) dibujarVis(pa !== "Q1" ? "12" : t < T.g4 ? "0" : t < T.g9 ? "4" : t < T.g12 ? "9" : "12");
     PLATO_E.position.set(PLX, MH + 0.002, BOLZ + 0.04);
     TABLET.visible = pa === "Q2" || pa === "Q3" || pa === "Q3r"; if (TABLET.visible) { tabPant(pa === "Q2" ? "receta" : pa === "Q3" ? "lista" : "costo"); TABLET.position.set(pa === "Q2" ? TABX : KX + 0.44, MH, 0.3); TABLET.rotation.y = -0.16; FRASCO.visible = false; }
@@ -82,7 +82,7 @@ function renderAt(tIn) {
     if (pa === "Q2w") { habla("w17", walter, T.w18 - 0.05); habla("w18", walter, T.f19 - 0.05); habla("f19", fabian, T.igual); rot(ROT_.igual, T.igual, 1500); }
     if (pa === "Q3") habla("f12b", fabian);
     if (pa === "Q3r") { const g = GL.r20; hablar(g, raul, 1, 1, 0, 300, 1860, 60); }
-    if (pa === "Q4") { habla("f10b", fabian, T.r21 - 0.05); habla("r21", raulP, T.r22 - 0.05, { sobre: 110 }); habla("r22", raulP, T.baja4 + 0.3, { sobre: 150 }); habla("f23", fabian, T.baja5 + 0.02, { sobre: 190, dx: -60 }); habla("r24", raulP, T.seva + 0.3, { sobre: 200, dx: 40 }); }
+    if (pa === "Q4") { habla("f10b", fabian, T.r21 - 0.05); habla("r21", raulP, T.r22 - 0.05, { sobre: 110 }); habla("r22", raulP, T.baja4 + 0.3, { sobre: 150 }); habla("f23", fabian, T.baja5 + 0.02, { sobre: 190, dx: -60 }); habla("r24", raulP, T.seva + 0.02, { sobre: 200, dx: 40 }); }
   }
   renderer.render(scene, camera);
 }

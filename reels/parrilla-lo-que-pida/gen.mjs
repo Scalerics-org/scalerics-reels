@@ -288,7 +288,7 @@ for (const d of [0.1, 0.5, MAS + 0.02]) pop(P1 + d + 0.02, -44);
 s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 // ---- parte 2 ----
 cocina(P2, T.q2w); musica(P2, r2(T.baja4 + 0.02), 0.8, -41.5, 0.25, 0.03);
-voz("f1", T.f1b, 0.5); voz("r2", T.r2c, 0.5); tela(T.echa + 0.1, 2, -40); s("sfx/k-cloth_2.wav", T.echa + 0.5, 0, { techo: -41, hp: 1200 }); for (const k of ["g4", "g9"]) s("sfx/k-tick-2.wav", T[k], 0, { techo: -38 }); s("sfx/bsb-pip.wav", T.g12, 0, { techo: -38.4, dur: 0.3, fin: 0.06 }); voz("f15", T.f15, 0.5); voz("r16", T.r16, 0.5); pop(T.mano, -41); ding(T.mano + 0.1, -40);
+voz("f1", T.f1b, 0.5); voz("r2", T.r2c, 0.5); tela(T.echa + 0.1, 2, -40); s("sfx/k-cloth_2.wav", T.echa + 0.5, 0, { techo: -41, hp: 1200 }); for (const k of ["g4", "g9"]) s("sfx/k-tick-2.wav", T[k], 0, { techo: -40 }); s("sfx/bsb-pip.wav", T.g12, 0, { techo: -38.4, dur: 0.3, fin: 0.06 }); voz("f15", T.f15, 0.5); voz("r16", T.r16, 0.5); pop(T.mano, -41); ding(T.mano + 0.1, -40);
 corte(T.q2, -48); corte(T.q2i, -48); ding(T.q2i + 0.14, -37); pop(T.q2i + 0.3, -44);
 corte(T.q2w, -48); salon(T.q2w, T.q3, -48); tenedor(T.q2w + 0.04, -40); voz("w17", T.w17, 0.5); voz("w18", T.w18, 0.5); voz("f19", T.f19, 0.5); pop(T.igual, -41); ding(T.igual + 0.1, -41); tenedor(T.igual + 0.25, -43);
 corte(T.q3 - 0.06, -50); cocina(T.q3, DUR); plato(T.q3 - 0.06, 1, -45); voz("f12", T.f12b, 0.5); tela(T.baja3, 1, -42); corte(T.q3i, -48); ding(T.q3i + 0.06, -37); pop(T.q3i + 0.8, -42); s("sfx/ding.mp3", T.q3i + 1.02, 0, { techo: -39, dur: 0.9, fin: 0.2, pico: -12 }); corte(T.q3r, -50); voz("r20", T.r20, 0.5); tela(T.sube3, 2, -40);

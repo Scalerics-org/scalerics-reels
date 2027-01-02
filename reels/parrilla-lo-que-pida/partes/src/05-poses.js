@@ -126,7 +126,7 @@ function poseRaul(t, pa) {
   }
   if (pa === "Q3" || pa === "Q3r") { const pr = enMesada(raul, RK, t, CF(), pa === "Q3" ? SERIO : E_.orgullo, -0.25); if (pa === "Q3") mm2(pr, CF(), V3(TABX, 1.0, 0.25), t, T.q3i - 0.3, T.q3i - 0.08); SPK(pr, [T.r20, "r20", 0.6]); return pr; }
   if (pa === "Q4") {
-    const e = eo(sg(t, T.q4 - 0.1, T.q4 + 0.62)), s = eio(sg(t, T.seva + 0.2, T.seva + 0.85)), X = lerp(lerp(KX + 1.05, RK.x, e), KX + 1.25, s), g = lerp(lerp(-0.9, -0.25, e), 1.1, eio(sg(t, T.seva + 0.16, T.seva + 0.4)));
+    const e = eo(sg(t, T.q4 - 0.1, T.q4 + 0.62)), s = eio(sg(t, T.seva + 0.2, T.seva + 0.85)), X = lerp(lerp(KX + 1.05, RK.x, e), KX + 1.45, s), g = lerp(lerp(-0.9, -0.25, e), 1.1, eio(sg(t, T.seva + 0.16, T.seva + 0.4)));
     const pr = BASE(X, RK.z, g, t); cara(pr, { ojos: { abiertos: 0.95, feliz: 0.1 }, cejas: { alto: 0.35, ang: 0.1 }, boca: { sonrisa: 0.15, ancho: 0.95 } }); pr.paso = 0.7 * Math.max(1 - sg(t, T.q4 + 0.35, T.q4 + 0.62), sg(t, T.seva + 0.2, T.seva + 0.3)); pr.pasoVel = 10; ponMira(pr, mira(pr, CF(), 0.9, 1.42));
     const ap = eio(sg(t, T.r21 - 0.2, T.r21 + 0.15)) * (1 - sg(t, T.seva + 0.1, T.seva + 0.25)); perAct = raulP; if (ap > 0) { mano(pr, 0, V3(X + 0.27, MH + 0.07, MZ0 + 0.07), ap, [1, -0.2, -0.5]); mano(pr, 1, V3(X - 0.13, MH + 0.07, MZ0 + 0.05), ap, [-1, -0.2, -0.5]); }
     mm2(pr, CF(), V3(RK.x - 0.3, 1.75, 1.5), t, T.r21 - 0.08, T.r21 + 0.1); mm2(pr, V3(RK.x - 0.3, 1.75, 1.5), BOLV(), t, T.r22 - 0.14, T.r22 + 0.06); mm2(pr, BOLV(), V3(KX - 0.35, 1.2, 0), t, T.baja4 + 0.05, T.baja4 + 0.3);
