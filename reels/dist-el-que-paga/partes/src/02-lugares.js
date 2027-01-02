@@ -2,26 +2,26 @@
 // EL CARTEL DEL DUEÑO: chapa crema con borde navy, "ATENDIDO POR / SU DUEÑO" y un retrato plano. h = Héctor (boina, lentes), r = Rubén (pelado,
 // bigote). El mismo lienzo se ve de lejos en el encuadre madre y de cerca en el inserto de P2
 // =====================================================================================================
-const CD = { w: 0.74, h: 1.0 };
+const CD = { w: 0.7, h: 0.945 };
 function retrato(x, cx, cy, k, quien) {   // k = radio de la cabeza
   const E = (a, b, rx, ry, c, r = 0) => { x.fillStyle = c; x.beginPath(); x.ellipse(cx + a * k, cy + b * k, rx * k, ry * k, r, 0, 7); x.fill(); };
   const L = (w, c) => { x.lineWidth = w * k; x.strokeStyle = c; x.lineCap = "round"; x.lineJoin = "round"; };
-  const h = quien === "h", piel = h ? "#f2c9a8" : "#e6b48e", pelo = h ? "#d3cfc6" : "#a9a6a0";
+  const h = quien === "h", piel = h ? "#f2c9a8" : "#d9976c", pelo = h ? "#d3cfc6" : "#a9a6a0";
   x.save(); x.beginPath(); x.rect(cx - 2.2 * k, cy - 2 * k, 4.4 * k, 3.28 * k); x.clip();
   E(0, 1.98, 1.5, 0.98, h ? "#efeee5" : "#1f3254"); if (h) { L(0.07, "#16243d"); x.beginPath(); x.ellipse(cx, cy + 1.98 * k, 1.5 * k, 0.98 * k, 0, 0, 7); x.stroke(); }
   E(0, 1.02, 0.42, 0.34, piel); x.fillStyle = h ? "#16243d" : "#efeee5"; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx + s * 0.06 * k, cy + 1.34 * k); x.lineTo(cx + s * 0.62 * k, cy + 1.02 * k); x.lineTo(cx + s * 0.66 * k, cy + 1.5 * k); x.closePath(); x.fill(); } x.restore();
   for (const s of [-1, 1]) { E(s * 0.98, 0.02, 0.2, 0.25, piel); E(s * 0.93, h ? -0.16 : -0.05, 0.17, h ? 0.3 : 0.42, pelo, s * 0.1); } E(0, 0, 1, 1, piel);
-  for (const s of [-1, 1]) E(s * 0.6, 0.3, 0.17, 0.12, "#dc8a78");
+  for (const s of [-1, 1]) E(s * 0.6, 0.3, 0.17, 0.12, h ? "#dc8a78" : "#c8705a");
   for (const s of [-1, 1]) E(s * 0.36, -0.08, 0.105, 0.125, "#0b1220");
-  L(0.13, h ? "#f4f1e8" : "#5b5048"); for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx + s * 0.2 * k, cy - (h ? 0.44 : 0.4) * k); x.quadraticCurveTo(cx + s * 0.38 * k, cy - (h ? 0.54 : 0.52) * k, cx + s * 0.58 * k, cy - (h ? 0.42 : 0.38) * k); x.stroke(); }
-  E(0, 0.2, 0.15, 0.13, h ? "#e3a888" : "#d79c78");
+  L(0.13, h ? "#f4f1e8" : "#3f3630"); for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx + s * 0.2 * k, cy - (h ? 0.44 : 0.4) * k); x.quadraticCurveTo(cx + s * 0.38 * k, cy - (h ? 0.54 : 0.52) * k, cx + s * 0.58 * k, cy - (h ? 0.42 : 0.38) * k); x.stroke(); }
+  E(0, 0.2, 0.15, 0.13, h ? "#e3a888" : "#c9845a");
   if (h) {   // lentes redondos, boina navy inclinada, sonrisa
     L(0.075, "#16243d"); for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * 0.37 * k, cy - 0.06 * k, 0.29 * k, 0, 7); x.stroke(); x.beginPath(); x.moveTo(cx + s * 0.66 * k, cy - 0.1 * k); x.lineTo(cx + s * 0.97 * k, cy - 0.16 * k); x.stroke(); } x.beginPath(); x.moveTo(cx - 0.09 * k, cy - 0.1 * k); x.quadraticCurveTo(cx, cy - 0.17 * k, cx + 0.09 * k, cy - 0.1 * k); x.stroke();
     L(0.085, "#7a3a34"); x.beginPath(); x.arc(cx, cy + 0.3 * k, 0.37 * k, 0.5, Math.PI - 0.5); x.stroke();
     x.save(); x.translate(cx - 0.05 * k, cy - 0.78 * k); x.rotate(-0.14); x.fillStyle = "#1f3254"; x.beginPath(); x.ellipse(-0.08 * k, -0.1 * k, 1.24 * k, 0.45 * k, 0, 0, 7); x.fill(); x.fillStyle = "#0b1220"; x.beginPath(); x.ellipse(0.02 * k, 0.18 * k, 0.98 * k, 0.17 * k, 0, 0, 7); x.fill(); L(0.1, "#0b1220"); x.beginPath(); x.moveTo(-0.06 * k, -0.52 * k); x.lineTo(-0.02 * k, -0.68 * k); x.stroke(); x.restore();
   } else {   // pelado con brillo y bigote ancho
     x.globalAlpha = 0.5; E(-0.36, -0.68, 0.26, 0.11, "#ffffff", -0.5); x.globalAlpha = 1;
-    x.fillStyle = "#77736d"; x.beginPath(); x.moveTo(cx, cy + 0.3 * k); x.bezierCurveTo(cx + 0.3 * k, cy + 0.18 * k, cx + 0.62 * k, cy + 0.34 * k, cx + 0.68 * k, cy + 0.6 * k); x.bezierCurveTo(cx + 0.4 * k, cy + 0.66 * k, cx + 0.16 * k, cy + 0.6 * k, cx, cy + 0.5 * k); x.bezierCurveTo(cx - 0.16 * k, cy + 0.6 * k, cx - 0.4 * k, cy + 0.66 * k, cx - 0.68 * k, cy + 0.6 * k); x.bezierCurveTo(cx - 0.62 * k, cy + 0.34 * k, cx - 0.3 * k, cy + 0.18 * k, cx, cy + 0.3 * k); x.fill();
+    x.fillStyle = "#625e59"; x.beginPath(); x.moveTo(cx, cy + 0.3 * k); x.bezierCurveTo(cx + 0.3 * k, cy + 0.18 * k, cx + 0.62 * k, cy + 0.34 * k, cx + 0.68 * k, cy + 0.6 * k); x.bezierCurveTo(cx + 0.4 * k, cy + 0.66 * k, cx + 0.16 * k, cy + 0.6 * k, cx, cy + 0.5 * k); x.bezierCurveTo(cx - 0.16 * k, cy + 0.6 * k, cx - 0.4 * k, cy + 0.66 * k, cx - 0.68 * k, cy + 0.6 * k); x.bezierCurveTo(cx - 0.62 * k, cy + 0.34 * k, cx - 0.3 * k, cy + 0.18 * k, cx, cy + 0.3 * k); x.fill();
     L(0.07, "#7a3a34"); x.beginPath(); x.moveTo(cx - 0.17 * k, cy + 0.72 * k); x.quadraticCurveTo(cx, cy + 0.79 * k, cx + 0.17 * k, cy + 0.72 * k); x.stroke();
   }
 }
@@ -41,7 +41,7 @@ const CART_H = crearCartelD("h"), CART_R = crearCartelD("r");
 // EL DEPÓSITO (x = 0): la pared a la misma distancia que el frente del súper, para que el encuadre sea el mismo. Pared azul, piso crema
 // =====================================================================================================
 const DEP = new THREE.Group(); scene.add(DEP);
-const PISO_M = mat(0xe0dccb, 0.9), PARED_M = mat(0x5f7eab, 0.92);
+const PISO_M = mat(0xcbc5b0, 0.9), PARED_M = mat(0x5f7eab, 0.92);
 {
   const piso = mesh(new THREE.PlaneGeometry(26, 22), PISO_M, 0, 0, 0); piso.rotation.x = -Math.PI / 2; piso.castShadow = false; DEP.add(piso);
   DEP.add(cajaS(26, 10, 0.3, PARED_M, 0, 5, -3.15)); for (let x = -12; x <= 12; x += 0.8) DEP.add(cajaS(0.03, 10, 0.02, mat(0x54729c, 0.9), x, 5, -2.99));
@@ -49,6 +49,7 @@ const PISO_M = mat(0xe0dccb, 0.9), PARED_M = mat(0x5f7eab, 0.92);
   DEP.add(cajaS(1.7, 2.5, 0.06, mat(0xcfd6de, 0.7), 0, 1.25, -2.95)); for (let i = 0; i < 6; i++) DEP.add(cajaS(1.7, 0.02, 0.02, mat(0xaab4c0, 0.7), 0, 0.3 + i * 0.42, -2.915)); DEP.add(cajaS(3.0, 0.1, 0.12, M.navy3, 0, 2.56, -2.92)); for (const s of [-1, 1]) DEP.add(cajaS(0.06, 2.5, 0.08, M.navy3, s * 0.85, 1.25, -2.94));
   // las estanterías a los costados, con cajas lisas
   for (const s of [-1, 1]) { const X = s * 1.95; for (const dx of [-0.85, 0.85]) DEP.add(cajaS(0.08, 4.6, 0.08, M.navy3, X + dx, 2.3, -2.45)); for (let k = 0; k < 4; k++) { DEP.add(cajaS(1.8, 0.08, 0.7, mat(C.gd, 0.6), X, 0.42 + k * 1.05, -2.65)); for (let i = 0; i < 3; i++) DEP.add(caja(0.5, 0.42 + 0.1 * ((i + k) % 2), 0.45, (i + k) % 3 ? M.kraft : M.cr2, X - 0.56 + i * 0.56, 0.46 + k * 1.05 + 0.21 + 0.05 * ((i + k) % 2), -2.6, 0.012)); } }
+  for (let z = -2.6; z < 4; z += 1.3) DEP.add(cajaS(12, 0.004, 0.012, mat(0xb5af9a, 0.9), 0, 0.002, z)); for (let x = -3.9; x < 4; x += 1.3) DEP.add(cajaS(0.012, 0.004, 9, mat(0xb5af9a, 0.9), x, 0.002, 1)); { const l = mesh(new THREE.PlaneGeometry(12, 0.12), M.g, 0, 0.005, 0.35); l.rotation.x = -Math.PI / 2; l.castShadow = false; DEP.add(l); }
   fusionar(DEP);
 }
 // =====================================================================================================
@@ -120,7 +121,7 @@ let hojasSuper = [], cartelSuper;
     x.fillStyle = "rgba(31,50,84,0.18)"; x.fillRect(0, 0, w, h);
   });
   for (const [x0, x1] of [[-3.65, -1.05], [1.05, 3.65], [-0.8, 0.8]]) {
-    const p = plano(x1 - x0, x0 === -0.8 ? 2.3 : 1.8, gond, (x0 + x1) / 2, VER + (x0 === -0.8 ? 1.15 : 1.45), FZ - 0.7); SUPER.add(p);
+    const p = plano(x1 - x0, x0 === -0.8 ? 2.3 : 1.8, gond, (x0 + x1) / 2, VER + (x0 === -0.8 ? 1.15 : 1.45), FZ - 0.7); p.material.emissive = new THREE.Color(0xffffff); p.material.emissiveMap = gond; p.material.emissiveIntensity = 0.5; SUPER.add(p);
     if (x0 !== -0.8) { const v = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, 1.8), M.vidrio); v.position.set((x0 + x1) / 2, VER + 1.45, FZ - 0.02); v.renderOrder = 3; SUPER.add(v); SUPER.add(caja(x1 - x0, 0.06, 0.08, M.navy, (x0 + x1) / 2, VER + 0.57, FZ, 0.01)); }
   }
   // el piso de adentro y las paredes del hueco de la puerta (que no se vea el vacío)
@@ -128,7 +129,7 @@ let hojasSuper = [], cartelSuper;
   // la doble puerta de vidrio (dos hojas que se abren hacia adentro)
   for (const s of [-1, 1]) {
     const h = new THREE.Group(); h.position.set(s * 0.8, VER, FZ - 0.05); SUPER.add(h);
-    h.add(caja(0.8, 2.28, 0.05, M.navy, -s * 0.4, 1.14, 0, 0.01));
+    h.add(caja(0.8, 2.28, 0.05, M.edge, -s * 0.4, 1.14, 0, 0.01));
     const vh = new THREE.Mesh(new THREE.PlaneGeometry(0.64, 2.0), mat(0xb9cde0, 0.15, { transparent: true, opacity: 0.35 })); vh.position.set(-s * 0.4, 1.16, 0.03); vh.renderOrder = 4; h.add(vh);
     h.add(caja(0.04, 0.45, 0.06, M.gris, -s * 0.72, 1.05, 0.05, 0.01));
     h.userData.s = s; hojasSuper.push(h);
@@ -158,5 +159,5 @@ const KX = 200, CAMG = new THREE.Group(); CAMG.position.x = KX; scene.add(CAMG);
   for (const x of [-1.9, 1.9]) { CAMG.add(mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.3, 28).rotateX(Math.PI / 2), M.goma, x, 0.48, Z - 0.1)); CAMG.add(mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.32, 20).rotateX(Math.PI / 2), M.cr3, x, 0.48, Z - 0.1)); }
   CAMG.add(cajaS(L, 0.5, 0.1, M.navy2, 0, 0.55, Z - 0.6));
   const t = lienzo(1400, 620, (x, w, h) => { x.fillStyle = "#efeee5"; x.fillRect(0, 0, w, h); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "DISTRIBUIDORA", 900, 260, w - 40); x.fillText("DISTRIBUIDORA", w / 2, 150); ajustar(x, "RUBÉN", 900, 400, w - 120); x.fillText("RUBÉN", w / 2, 430); });
-  const p = plano(1.62, 0.717, t, 0, 2.62, Z + 0.012); CAMG.add(p); for (let x = -3.2; x <= 3.2; x += 1.28) CAMG.add(cajaS(0.02, H - 0.2, 0.012, M.cr2, x + 0.64 * 0, P + H / 2, Z + 0.004)); sombras(CAMG);
+  const p = plano(1.62, 0.717, t, 0, 2.33, Z + 0.012); CAMG.add(p); for (let x = -3.2; x <= 3.2; x += 1.28) CAMG.add(cajaS(0.02, H - 0.2, 0.012, M.cr2, x + 0.64 * 0, P + H / 2, Z + 0.004)); sombras(CAMG);
 }

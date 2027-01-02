@@ -103,7 +103,7 @@ const E_ORGULLO = { ojos: { abiertos: 1, feliz: 0.3 }, cejas: { alto: 0.55, ang:
 const E_OBVIO = { ojos: { abiertos: 0.92, feliz: 0 }, cejas: { alto: 0.35, ang: 0 }, boca: { sonrisa: 0, ancho: 0.9 } };
 // ================= DÓNDE ESTÁ CADA UNO =================
 // EL ENCUADRE: dos lugares (L = izquierda, el que atiende; R = derecha, el que llega), iguales en la vereda y en el depósito
-const LX = 0.57, Z_S = -1.1, VX = CX, KXR = KX;
+const LX = 0.54, Z_S = -1.1, VX = CX, KXR = KX;
 const LUG = { cal: [VX, VER], dep: [0, 0], cam: [KXR, 0] };
 const vm = (g, a, ox = 0, oy = 0) => ({ cabeza: { giro: g, asiente: a, ladea: 0.02 }, ojos: { x: ox, y: oy } });
 const esp = (m) => ({ cabeza: { ...m.cabeza, giro: -m.cabeza.giro }, ojos: { x: -m.ojos.x, y: m.ojos.y } });
@@ -134,7 +134,7 @@ function poseHector(t, pa) {
     if (pa === "Q1") { ponMira(pr, M_OTRO); return pr; } const b = pulso(t, T.baja, T.baja + 0.2, T.h11 - 0.34, T.h11 - 0.12); ponMira(pr, mirarMix(M_OTRO, vm(-0.2, 0.34, -0.35, -1), b)); caraE(pr, mezE(E_HONESTO, { ojos: { abiertos: 1, feliz: 0 }, cejas: { alto: 0.6, ang: 0.2 }, boca: { sonrisa: 0.05, ancho: 0.9 } }, b)); return SPKr(parpado(pr, t, T.h11 + LEN.h11 + 0.3), [T.h11, "h11", 0.8]);
   }
   if (pa === "Q2") {   // solo, con el celular: mira a un lado, al otro, nadie
-    pr.x = VX + 0.0; pr.giro = 0.08; const L = T.q2c - T.q2, a = suave(sg(t, T.q2 + 0.08 * L, T.q2 + 0.24 * L)), b = suave(sg(t, T.q2 + 0.42 * L, T.q2 + 0.6 * L)), c = suave(sg(t, T.q2 + 0.8 * L, T.q2 + 0.95 * L)); ponMira(pr, mirarMix(mirarMix(mirarMix(vm(0, 0.16, 0, -0.6), vm(-0.5, 0.0, -0.8, 0), a), vm(0.5, 0.0, 0.8, 0), b), vm(0, 0.2, 0, -0.7), c)); caraE(pr, { ojos: { abiertos: 1, feliz: 0.05 }, cejas: { alto: 0.45, ang: 0.15 }, boca: { sonrisa: 0.18, ancho: 0.9 } }); pr.manoI = [0.15, 0.26, 0.34]; pr.codoI = [0.7, -0.9, -0.1]; return pr;
+    pr.x = VX + 0.0; pr.giro = 0.08; const L = T.q2c - T.q2, a = suave(sg(t, T.q2 + 0.08 * L, T.q2 + 0.24 * L)), b = suave(sg(t, T.q2 + 0.42 * L, T.q2 + 0.6 * L)), c = suave(sg(t, T.q2 + 0.8 * L, T.q2 + 0.95 * L)); ponMira(pr, mirarMix(mirarMix(mirarMix(vm(0, 0.16, 0, -0.6), vm(-0.5, 0.0, -0.8, 0), a), vm(0.5, 0.0, 0.8, 0), b), vm(0, 0.2, 0, -0.7), c)); caraE(pr, { ojos: { abiertos: 1, feliz: 0.05 }, cejas: { alto: 0.45, ang: 0.15 }, boca: { sonrisa: 0.18, ancho: 0.9 } }); pr.manoI = [0.17, 0.36, 0.25]; pr.codoI = [0.9, -0.9, 0.0]; return pr;
   }
   return pr;
 }

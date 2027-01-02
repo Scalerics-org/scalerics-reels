@@ -3,23 +3,23 @@ const GL = {};
 GL.u1 = crearGlobo(["¿Está [el que paga?]"], 74); GL.h2 = crearGlobo(["No está."], 96); GL.u3 = crearGlobo(["¿Y vos [quién sos?]"], 78); GL.h4 = crearGlobo(["[El que recibe.]"], 88);
 GL.h5 = crearGlobo(["[Hoy no.]"], 104);
 GL.r6 = crearGlobo(["Héctor."], 104); GL.r7 = crearGlobo(["Decile [que vine.]"], 82); GL.h8 = crearGlobo(["Se va a [alegrar.]"], 82);
-GL.u10 = crearGlobo(["¿El celular", "[del que paga?]"], 76); GL.h11 = crearGlobo(["Me lo [dejó.]"], 94);
+GL.u10 = crearGlobo(["¿El celular", "[del que paga?]"], 68); GL.h11 = crearGlobo(["Me lo [dejó.]"], 94);
 GL.u12 = crearGlobo(["¿Está [el que recibe?]"], 70); GL.h13 = crearGlobo(["[El que paga.]"], 96);
 GL.r17 = crearGlobo(["[El que cobra.]"], 92);
 const ROT_ = {
-  c12: crearRotulo([["12 cajas", null, 68]]), c6: crearRotulo([["Quedan 6", null, 68]]), c0: crearRotulo([["Quedan 0", ROJO, 76]]),
+  c12: crearRotulo([["12 cajas", null, 60]]), c6: crearRotulo([["Quedan 6", null, 60]]), c0: crearRotulo([["Quedan 0", ROJO, 64]]),
   plata: crearRotulo([["12 cajas sin cobrar", null, 60], ["$ 26.400", ROJO, 156], ["y 2 vueltas de más: |$ 8.400", null, 50]]),
-  cobrado: crearRotulo([["$ 26.400 cobrado ✓", VERDE, 78], ["Vueltas de más: 0", null, 64]]),
+  cobrado: crearRotulo([["$ 26.400 cobrado ✓", VERDE, 72], ["Vueltas de más: 0", null, 56]]),
   prov: crearRotulo([["Su proveedor", null, 54]]),
 };
 // ================= CÁMARAS =================
-const encuadre = ([x, y]) => [x, y + 1.42, Z_S + 4.2, x, y + 1.02, Z_S, 46];
+const encuadre = ([x, y]) => [x, y + 1.46, Z_S + 4.5, x, y + 1.13, Z_S, 46];
 const CAM_E = encuadre(LUG.cal), CAM_ED = encuadre(LUG.dep);                              // EL ENCUADRE MADRE (P1, P2, P3, Q1, Q4) y el mismo en el depósito (Q5)
-const SG_Y = 1.52, SG_Z = FZ + 0.045;                                                 // el cartel: a la altura de las cabezas
+const SG_Y = 1.5, SG_Z = FZ + 0.045;                                                 // el cartel: a la altura de las cabezas
 const CAM_I = [VX, VER + SG_Y - 0.02, SG_Z + 1.72, VX, VER + SG_Y - 0.03, SG_Z, 46];            // el cartel de la puerta a pantalla llena (P2i)
-const CAM_T = [KXR, 1.5, Z_S + 2.95, KXR, 1.45, Z_S, 46];                                 // P4: Rubén y el Ruso, el camión atrás
-const CAM_2 = [VX + 0.02, VER + 1.42, Z_S + 2.1, VX + 0.02, VER + 1.22, Z_S, 46];               // Q2: Héctor de pecho
-const CAM_C = [-LX + 0.16, 1.32, Z_S + 2.0, -LX + 0.16, 1.02, Z_S, 46];                       // el cierre
+const CAM_T = [KXR, 1.5, Z_S + 3.35, KXR, 1.42, Z_S, 46];                                 // P4: Rubén y el Ruso, el camión atrás
+const CAM_2 = [VX + 0.02, VER + 1.42, Z_S + 2.3, VX + 0.02, VER + 1.22, Z_S, 46];               // Q2: Héctor de pecho
+const CAM_C = [-LX + 0.13, 1.32, Z_S + 2.12, -LX + 0.13, 1.0, Z_S, 46];                       // el cierre
 const camDe = (pa) => ({ P2i: CAM_I, P4: CAM_T, Q2: CAM_2, Q5: CAM_ED, C: CAM_C }[pa] ?? CAM_E);
 const fijo = (T0, C, T1, k = 0.05) => [[T0, ...C], [T1, ...push(C, k, 0)]];
 const PLANOS = [
@@ -33,7 +33,7 @@ const PLANOS = [
   // ---- parte 2 ----
   ["Q1", T.q1, fijo(T.q1, CAM_E, T.q1c, 0.01)],
   ["Q1c", T.q1c, "cel"],
-  ["Q1v", T.q1v, [[T.q1v, ...CAM_E], [T.q1v + 0.02, ...CAM_E], [T.q1v + 0.5, ...push(CAM_E, 0.1, 0)], [T.q2, ...push(CAM_E, 0.11, 0)]]],
+  ["Q1v", T.q1v, [[T.q1v, ...CAM_E], [T.q1v + 0.02, ...CAM_E], [T.q1v + 0.5, ...push(CAM_E, 0.055, 0)], [T.q2, ...push(CAM_E, 0.06, 0)]]],
   ["Q2", T.q2, fijo(T.q2, CAM_2, T.q2c, 0.04)],
   ["Q2c", T.q2c, "cel"],
   ["Q3", T.q3, "cel"],

@@ -1,7 +1,7 @@
 // =====================================================================================================
 // LA PILA: cajas kraft lisas de frente, "FIDEOS" sin marca. 12 = 2 x 2 x 3; 6 = las cuatro de abajo y dos arriba; la del depósito, otra (lisas)
 // =====================================================================================================
-const KB = { x: 0.37, y: 0.285, z: 0.27 };
+const KB = { x: 0.35, y: 0.27, z: 0.26 };
 const fidT = lienzo(740, 570, (x, w, h) => { x.fillStyle = "#c9a46b"; x.fillRect(0, 0, w, h); x.fillStyle = "#b8935a"; x.fillRect(0, 0, w, 22); x.fillRect(0, h - 22, w, 22); x.fillRect(w / 2 - 44, 0, 88, 90); x.fillStyle = "#f7f4e6"; rr(x, 40, 130, w - 80, h - 220, 26); x.strokeStyle = "#16243d"; x.lineWidth = 12; x.beginPath(); x.roundRect(40, 130, w - 80, h - 220, 26); x.stroke(); x.fillStyle = "#16243d"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "FIDEOS", 900, 220, w - 150); x.fillText("FIDEOS", w / 2, 312); });
 const lisaT = lienzo(740, 570, (x, w, h) => { x.fillStyle = "#d6cfb8"; x.fillRect(0, 0, w, h); x.fillStyle = "#c3bb9f"; x.fillRect(0, 0, w, 22); x.fillRect(0, h - 22, w, 22); x.fillStyle = "#5ce611"; x.fillRect(w / 2 - 44, 0, 88, h); });
 const arrT = (a, b) => lienzo(512, 400, (x, w, h) => { x.fillStyle = a; x.fillRect(0, 0, w, h); x.fillStyle = b; x.fillRect(w / 2 - 30, 0, 60, h); x.fillStyle = "rgba(90,60,25,0.35)"; x.fillRect(0, h / 2 - 2, w, 4); });
@@ -38,3 +38,5 @@ function crearSosten(piel, izq = false) {
   if (izq) g.scale.x = -1; scene.add(g); return sombras(g);
 }
 const SOS_U = crearSosten(ELENCO.ruso.piel, true), SOS_H = crearSosten(ELENCO.hector.piel);
+// la muñeca: une el puño de la manga con la mano que sostiene
+const MUN = mesh(new THREE.CylinderGeometry(0.046, 0.052, 1, 20), mat(ELENCO.ruso.piel, 0.55)); scene.add(MUN);
