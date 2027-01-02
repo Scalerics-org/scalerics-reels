@@ -66,7 +66,7 @@ Voz-resto mínimo 13,1 LU (7,2 con los máximos del tramo; mediana 26,2); sin vo
 - **Mota:** sale del borde del pelo, 0,26 s quieta, rueda, toca el mostrador en `T.toca` con su tic y queda 0,38 s.
 - **Toc, toc:** los nudillos tocan la tapa (la altura se calcula con la caja del puño), a la derecha de la manija; la valija salta 9 mm.
 - **Gustavo:** cuello más corto (`cuelloAlto` 0,04) y el cuerpo 4,5 cm más arriba (`ALZA`). **Susana** señala para afuera con el índice, del tono de su piel.
-- **Voces:** g11 = toma b (0,94×) · g13 = toma e nueva: el STT oyó "quién lo hizo" entero. STT: 62 s, 36 tomas, una vez cada una.
+- **Voces:** g11 = toma b (0,94×) · g13 = toma e nueva: el STT oyó "quién lo hizo" entero. STT: 63 s, 36 tomas, una vez cada una.
 - **Sonido:** aire en todo el cartel, camas solapadas 0,2 s en los cortes, música sin pozo en el estante.
 - **BAJAS hechas:** arte 6-20 y guion B1-B5, más las seis de sonido.
 - **Sin hacer:** B6 ($ 490, que lo mire Juan) y B7 (orden de publicación). En el gesto de "Vengo a devolver…" la mano de Walter todavía pisa la M de MATERIALES medio segundo. La música en las pantallas quedó en -31/-33 (el techo no da para más).
