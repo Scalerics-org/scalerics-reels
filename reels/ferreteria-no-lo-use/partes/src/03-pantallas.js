@@ -4,7 +4,7 @@
 const CLAVES = new Map();
 const yaDib = (tex, k) => { if (CLAVES.get(tex) === k) return true; CLAVES.set(tex, k); return false; };
 const tabT = lienzo(960, 1280, () => {});
-const TABLET = crearTablet(tabT, 0.27, 0.37, 0.3); scene.add(TABLET);
+const TABLET = crearTablet(tabT, 0.27, 0.37, 0.3); scene.add(TABLET); TABLET.children[1].visible = false; { const t_ = TABLET.children[3]; t_.scale.set(0.62, 1.5, 3.4); t_.position.set(0, 0.014, 0.0); }   // (r1) una sola base
 const txt = (x, s, X, Y, peso, px, color = "#0b1220", max = 860) => { x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = color; const p = ajustar(x, s, peso, px, max); x.font = F(peso, p); x.fillText(s, X, Y); return x.measureText(s).width; };
 const cen = (x, s, cx, Y, peso, px, color = "#0b1220", max = 860) => { x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = color; const p = ajustar(x, s, peso, px, max); x.font = F(peso, p); x.fillText(s, cx, Y); return x.measureText(s).width; };
 const FONDO = "#d3dbe6", OSC = "#2f7d08";
@@ -38,20 +38,20 @@ function dibujarDia(e, n, u, v) {
 function dibujarReserva(u) {
   const k = Math.round(u * 20) / 20; if (yaDib(celT, `c|${k}`)) return; const { x } = celT.userData; cabT(x, "21:05"); x.fillStyle = "#5ce611"; x.fillRect(0, 304, CW, CH - 304);
   x.fillStyle = "#16243d"; x.beginPath(); x.arc(CW / 2, 590, 175 * (0.7 + 0.3 * k), 0, 7); x.fill(); tilde(x, CW / 2, 594, 200 * (0.6 + 0.4 * k), "#5ce611", 44);
-  cen(x, "Reservado", CW / 2, 880, 900, 168, "#0b1220", 900); x.fillStyle = "#ffffff"; rr(x, 42, 1020, CW - 84, 450, 48); dibTaladro(x, 180, 1116, 0.8); txt(x, "Viernes,", 450, 1124, 900, 112, "#0b1220", 470); txt(x, "16:00", 450, 1256, 900, 136, "#0b1220", 470);
-  cen(x, "Garantía: al retirar", CW / 2, 1396, 800, 74, "#16243d", 830); x.fillStyle = "#16243d"; rr(x, 350, 1648, 300, 14, 7); celT.needsUpdate = true;
+  cen(x, "Reservado", CW / 2, 880, 900, 168, "#0b1220", 900); x.fillStyle = "#ffffff"; rr(x, 42, 1000, CW - 84, 560, 48); dibTaladro(x, 180, 1096, 0.8); txt(x, "Viernes,", 450, 1104, 900, 112, "#0b1220", 470); txt(x, "16:00", 450, 1236, 900, 136, "#0b1220", 470);
+  { const w = cen(x, "Pagado: $ 490", CW / 2 - 40, 1384, 900, 84, OSC, 760); tilde(x, CW / 2 - 40 + w / 2 + 56, 1382, 58, OSC, 17); } cen(x, "Garantía: al retirar", CW / 2, 1490, 800, 74, "#16243d", 830); x.fillStyle = "#16243d"; rr(x, 350, 1648, 300, 14, 7); celT.needsUpdate = true;
 }
 // Q3a: lo alquilado. a = aviso enviado
-function dibujarAlquiladas(n, a) {
-  if (yaDib(tabT, `l|${n}|${a}`)) return; const { x } = tabT.userData; x.fillStyle = FONDO; x.fillRect(0, 0, 960, 1280); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 210); x.fillStyle = "#5ce611"; x.fillRect(0, 210, 960, 12); { const w = txt(x, "Alquiladas:", 44, 112, 900, 118, "#efeee5"); txt(x, "4", 44 + w + 34, 110, 900, 160, "#5ce611"); }
-  const fila = (i, Y, t, q, r, ok) => { x.fillStyle = "#ffffff"; rr(x, 28, Y, 904, 190, 32); txt(x, t, 64, Y + 58, 900, 70, "#0b1220", 840); const w = txt(x, q, 64, Y + 136, 700, 60, "#3a4a63"); if (ok === null) return; if (ok) { x.font = F(900, 60); const wr = x.measureText(r).width; x.fillStyle = "#5ce611"; rr(x, 896 - wr - 150, Y + 92, wr + 130, 84, 42); txt(x, r, 896 - wr - 118, Y + 136, 900, 60); tilde(x, 896 - 62, Y + 134, 44, "#0b1220", 13); } else { x.textAlign = "right"; x.font = F(900, 60); x.fillStyle = "#0b1220"; x.fillText(r, 896, Y + 136); } void w; void i; };
+function dibujarAlquiladas(n, a) { const num = 4 - n;
+  if (yaDib(tabT, `l|${n}|${a}`)) return; const { x } = tabT.userData; x.fillStyle = FONDO; x.fillRect(0, 0, 960, 1280); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 210); x.fillStyle = "#5ce611"; x.fillRect(0, 210, 960, 12); { const w = txt(x, "Alquiladas:", 44, 112, 900, 118, "#efeee5"); txt(x, String(num), 44 + w + 34, 110, 900, 160, "#5ce611"); }
+  const fila = (i, Y, t, q, r, ok) => { x.fillStyle = "#ffffff"; rr(x, 28, Y, 904, 190, 32); txt(x, t, 64, Y + 58, 900, 70, "#0b1220", 840); const w = txt(x, q, 64, Y + 136, 700, 60, "#3a4a63"); if (ok === null) return; if (ok) { x.font = F(900, 60); const wr = x.measureText(r).width; x.fillStyle = "#5ce611"; rr(x, 896 - wr - 150, Y + 102, wr + 130, 78, 39); txt(x, r, 896 - wr - 118, Y + 142, 900, 58); tilde(x, 896 - 62, Y + 140, 44, "#0b1220", 13); } else { x.textAlign = "right"; x.font = F(900, 60); x.fillStyle = "#0b1220"; x.fillText(r, 896, Y + 136); } void w; void i; };
   fila(0, 240, "Taladro 1", "Walter", "volvió", n >= 1 || null); fila(1, 444, "Hidrolavadora", "Susana", "volvió", n >= 2 || null);
   x.fillStyle = a ? "#16243d" : "#aab5c5"; rr(x, 28, 660, 904, 590, 36); fila(2, 676, "Amoladora", "Rulo", "lunes, 9:00", false); fila(3, 876, "Escalera", "Graciela", "lunes, 18:00", false);
   cen(x, "Aviso de devolución:", 480, 1116, 800, 62, a ? "#efeee5" : "#5f6c80"); if (a) { const w = cen(x, "enviado", 450, 1194, 900, 76, "#5ce611"); tilde(x, 450 + w / 2 + 52, 1192, 54, "#5ce611", 16); } else cen(x, "· · ·", 480, 1194, 900, 70, "#5f6c80"); tabT.needsUpdate = true;
 }
 // Q3b: el mismo taladro. n = alquileres contados, ok = el total
 function dibujarTotal(n, ok) {
-  if (yaDib(tabT, `t|${n}|${ok}`)) return; const { x } = tabT.userData; x.fillStyle = FONDO; x.fillRect(0, 0, 960, 1280); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 210); x.fillStyle = "#5ce611"; x.fillRect(0, 210, 960, 12); cen(x, "El mismo taladro", 480, 112, 900, 104, "#efeee5", 870);
-  dibTaladro(x, 408, 342, 1.33); cen(x, `${n} alquileres × $ 490`, 480, 712, 900, 84, "#0b1220", 880);
+  if (yaDib(tabT, `t|${n}|${ok}`)) return; const { x } = tabT.userData; x.fillStyle = FONDO; x.fillRect(0, 0, 960, 1280); x.fillStyle = "#16243d"; x.fillRect(0, 0, 960, 250); x.fillStyle = "#5ce611"; x.fillRect(0, 250, 960, 12); cen(x, "El mismo taladro,", 480, 78, 900, 94, "#efeee5", 870); cen(x, "en 3 meses", 480, 184, 900, 102, "#5ce611", 870);
+  dibTaladro(x, 412, 370, 1.22); cen(x, `${n} alquileres × $ 490`, 480, 714, 900, 84, "#0b1220", 880);
   x.fillStyle = ok ? "#5ce611" : "#ffffff"; rr(x, 28, 790, 904, 300, 48); const s = `$ ${pesos(n * 490)}`; cen(x, s, 480, 950, 900, 232, "#0b1220", 840); cen(x, "Nuevo costaba $ 4.290", 480, 1180, 800, 76, "#3a4a63", 880); tabT.needsUpdate = true;
 }

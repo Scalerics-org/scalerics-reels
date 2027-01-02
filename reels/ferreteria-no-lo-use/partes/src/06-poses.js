@@ -1,6 +1,6 @@
 // ================= POSES =================
 const mirarMix = (a, b, u) => ({ cabeza: { giro: lerp(a.cabeza.giro, b.cabeza.giro, u), asiente: lerp(a.cabeza.asiente, b.cabeza.asiente, u), ladea: 0.02 }, ojos: { x: lerp(a.ojos.x, b.ojos.x, u), y: lerp(a.ojos.y, b.ojos.y, u) } });
-const manoMundo = (per, pr, w) => { per.poner({ ...pr }); return aCuerpo(per, w); };
+const manoMundo = (per, pr, w) => { per.poner({ ...pr, y: per === gustavo ? ALZA : pr.y }); return aCuerpo(per, w); };
 const SPK = (p, ...ks) => { for (const [t0, k, f = 0.65] of ks) bocaVoz(p, p.t, t0, ENV[k], f); };
 const CODO_I = [0.9, -0.6, -0.1], CODO_D = [-0.9, -0.6, -0.1], LADO_I = [0.29, -0.06, 0.08], LADO_D = [-0.29, -0.06, 0.08];
 const VC = (c) => V3(c[0], c[1], c[2]);
@@ -24,7 +24,7 @@ function poseWalter(t, pa) {
     const [t1, t2, tn, tv] = pa === "P1" ? [T.w1, T.g2, T.niega, T.w3] : pa === "Q2" ? [T.w1b, T.g2b, 99, 99] : [T.w1c, T.g2c, T.niega4, T.w3c];
     reposoCli(walter, pr, pa);
     if (pa === "Q4f") { // mira la valija, mira a Gustavo, y confiesa
-      const a = eio(sg(t, T.q4f + 0.1, T.q4f + 0.3)), b = eio(sg(t, T.q4f + 0.5, T.q4f + 0.72)); Object.assign(pr, mirarMix(mirarMix(F_, B_, a), F_, b)); cara(pr, E_NO); pr.cejas = { alto: 0.3, ang: 0.3 }; pr.cabeza.asiente += 0.05 * eio(sg(t, fin_("w14", T.w14) - 0.3, fin_("w14", T.w14))); SPK(pr, [T.w14, "w14"]); return pr; }
+      const a = eio(sg(t, T.q4f + 0.1, T.q4f + 0.3)), b = eio(sg(t, T.q4f + 0.5, T.q4f + 0.72)); const V_ = mirarMix(e, c, 0.45); V_.cabeza.asiente += 0.1; V_.ojos.y = -0.75; Object.assign(pr, mirarMix(mirarMix(F_, V_, a), F_, b)); cara(pr, E_NO); pr.cejas = { alto: 0.3, ang: 0.3 }; pr.cabeza.asiente += 0.05 * eio(sg(t, fin_("w14", T.w14) - 0.3, fin_("w14", T.w14))); SPK(pr, [T.w14, "w14"]); return pr; }
     const u = eio(sg(t, t1 + 0.85, t1 + 1.1)), v = eio(sg(t, t2 + 0.1, t2 + 0.3)) * (1 - 0), w = eio(sg(t, tn - 0.2, tn));
     Object.assign(pr, mirarMix(mirarMix(F_, B_, 0.75 * (1 - u) * (t < t1 + 0.9 ? 1 : 1) * (pa === "P1" ? sg(t, -0.2, 0.3) : 1)), F_, v)); cara(pr, mezE(mezE(E_LISTO, { ...E_LISTO, cejas: { alto: 0.45, ang: 0.1 }, boca: { sonrisa: 0.15, ancho: 0.95 } }, v), E_NO, w));
     pr.manoI = lerpV([0.27, 0.06, 0.24], [0.33, 0.16, 0.3], Math.sin(Math.PI * sg(t, t1 + 0.1, t1 + 1.2))); pr.codoI = CODO_I;
@@ -52,13 +52,15 @@ function poseSusana(t, pa) {
   if (pa !== "P3" && pa !== "Q2s") return null;
   const pr = parado({ x: CLI.x + 0.01, z: CLI.z - 0.02 }, t, CAM_N0, GUS, 0.8, CARA_DE(GUS), {}), g = mira(pr, CARA_DE(GUS), 0.95), c = mira(pr, VC(CAM_N0), 0.7), F_ = mirarMix(g, c, 0.7); Object.assign(pr, F_); reposoCli(susana, pr, pa);
   if (pa === "P3") { cara(pr, { ojos: { abiertos: 0.88 }, cejas: { alto: 0.45, ang: 0.2 }, boca: { sonrisa: -0.02, ancho: 0.82 } }); pr.cabeza.asiente -= 0.07; pr.cabeza.giro += negar(t, T.niega3); pr.ojos.x -= negar(t, T.niega3) * 0.8; pr.manoI = [0.2, 0.1, 0.27]; pr.manoD = [-0.2, 0.1, 0.27]; pr.codoI = CODO_I; pr.codoD = CODO_D; SPK(pr, [T.s6, "s6"]); return pr; }
-  const a = eio(sg(t, T.s10 + 0.7, T.s10 + 1.0)); cara(pr, { ojos: { abiertos: 0.95, feliz: 0.45 }, cejas: { alto: 0.6, ang: 0.05 }, boca: { sonrisa: 0.9, ancho: 1.1 } }); pr.cabeza.ladea = 0.06 * Math.sin((t - T.q2s) * 3); pr.cabeza.asiente -= 0.06 * a; const q = eo(sg(t, T.s10 + 0.25, T.s10 + 0.55)); pr.manoD = lerpV(LADO_D, [-0.27, 0.42, 0.34], q); pr.codoD = [-0.8, -0.8, 0]; pr.palD = q > 0.35; SPK(pr, [T.s10, "s10", 0.8]); return pr;
+  const a = eio(sg(t, T.s10 + 0.7, T.s10 + 1.0)); cara(pr, { ojos: { abiertos: 0.95, feliz: 0.45 }, cejas: { alto: 0.6, ang: 0.05 }, boca: { sonrisa: 0.9, ancho: 1.1 } }); pr.cabeza.ladea = 0.06 * Math.sin((t - T.q2s) * 3); pr.cabeza.asiente -= 0.06 * a; const q = eo(sg(t, T.s10 + 0.25, T.s10 + 0.55)), v = Math.sin((t - T.s10) * 7.5) * (1 - sg(t, fin_("s10", T.s10) - 0.2, fin_("s10", T.s10) + 0.1)); pr.manoD = lerpV(LADO_D, [-0.31 - 0.02 * v, 0.4 + 0.02 * v, 0.34 + 0.05 * v], q); pr.codoD = [-0.9, -0.6, 0.1]; pr.palD = q > 0.35; SPK(pr, [T.s10, "s10", 0.8]); return pr;
 }
 // ---- GUSTAVO ----
 const APOYA = (pr, dx = 0) => { pr.manoI = manoMundo(gustavo, pr, V3(pr.x + 0.2 + dx, MOS.h + 0.045, -0.24)); pr.manoD = manoMundo(gustavo, pr, V3(pr.x - 0.15 + dx, MOS.h + 0.045, -0.24)); pr.codoI = CODO_I; pr.codoD = CODO_D; pr.apoya = true; return pr; };
-const VT = V3(-0.07, MOS.h, -0.06);   // la valija en el plano del toc, toc
+const VT = V3(-0.14, MOS.h, -0.06);   // la valija en el plano del toc, toc
 const E_GUS = { ojos: { abiertos: 0.95, feliz: 0.15 }, cejas: { alto: 0.3, ang: 0.0 }, boca: { sonrisa: 0.3, ancho: 1 } };
-function poseGustavo(t, pa) {
+function poseGustavo(t, pa) { const pr = poseGustavo0(t, pa); if (pr) pr.y = ALZA; return pr; }
+const ALZA = 0.045;   // (r1) cuello más corto: los pies quedan atrás del mostrador
+function poseGustavo0(t, pa) {
   if (["P1", "P3", "Q2", "Q2s", "Q4", "Q4f"].includes(pa)) {
     const pr = parado(GUS, t, CAM_N0, CLI, 0.55, CARA_DE(CLI), {}), s = mira(pr, CARA_DE(CLI), 0.95), c = mira(pr, VC(CAM_N0), 0.7), e = mira(pr, TAPA(0.34), 0.95), m = mira(pr, V3(-0.28, MOS.h, 0.25), 0.95), F_ = mirarMix(s, c, 0.4), K_ = mirarMix(e, c, 0.3); pr.inclina = 0.06;
     Object.assign(pr, F_); cara(pr, E_GUS);
@@ -80,7 +82,7 @@ function poseGustavo(t, pa) {
   if (pa === "Q4g") { // se inclina, le da dos golpecitos a la tapa; nada; lo mira: "¿Y el agujero?"
     const pr = parado({ x: 0.5, z: -0.59 }, t, CAM_T, { x: CAM_T[0], z: CAM_T[2] }, 0.0, V3(-0.35, 1.4, 1.0), {}), s = mira(pr, V3(-0.3, 1.42, 1.1), 0.7), e = mira(pr, V3(VT.x + 0.05, 1.2, 0.1), 0.7), v = eio(sg(t, T.toc2 + 0.2, T.toc2 + 0.42));
     Object.assign(pr, mirarMix(e, s, v)); pr.inclina = lerp(0.17, 0.08, v); cara(pr, { ojos: { abiertos: 1 }, cejas: { alto: 0.5, ang: 0.25, asim: 0.25 }, boca: { sonrisa: 0.0, ancho: 0.88 } }); APOYA(pr);
-    const d = (t0) => { const u = (t - t0) / 0.2; return u <= -0.5 || u >= 1 ? 0 : u < 0 ? Math.pow(1 + u * 2, 2) : Math.pow(1 - u, 1.6); }, k = Math.max(d(T.toc), d(T.toc2)), q = 1 - eio(sg(t, T.toc2 + 0.16, T.toc2 + 0.4)); pr.toc = q; pr.torso = 0.45 * q; pr.cabeza.giro -= 0.4 * q; const A_ = manoMundo(gustavo, pr, V3(VT.x + 0.1, MOS.h + 0.352 + 0.05 + 0.1 * (1 - k), VT.z - 0.05)), B_ = manoMundo(gustavo, pr, V3(VT.x + 0.08, MOS.h + 0.16, -0.44)); { const C_ = pr.manoD, w = 1 - q; pr.manoD = A_.map((v, i) => (1 - w) ** 2 * v + 2 * w * (1 - w) * B_[i] + w * w * C_[i]); }   // vuelve por atrás de la valija, sin cruzar la cara
+    const d = (t0) => { const u = (t - t0) / 0.2; return u <= -0.5 || u >= 1 ? 0 : u < 0 ? Math.pow(1 + u * 2, 2) : Math.pow(1 - u, 1.6); }, k = Math.max(d(T.toc), d(T.toc2)), q = 1 - eio(sg(t, T.toc2 + 0.16, T.toc2 + 0.4)); pr.toc = q; pr.golpe = k; pr.torso = 0.45 * q; pr.cabeza.giro -= 0.4 * q; const A_ = manoMundo(gustavo, pr, V3(VT.x + 0.17, MOS.h + 0.352 + 0.075 + 0.085 * (1 - k), VT.z - 0.05)), B_ = manoMundo(gustavo, pr, V3(VT.x + 0.08, MOS.h + 0.16, -0.44)); { const C_ = pr.manoD, w = 1 - q; const U_ = [A_[0], A_[1] + 0.09, A_[2] - 0.05]; pr.manoD = w < 0.3 ? lerpV(A_, U_, w / 0.3) : ((u) => U_.map((v, i) => (1 - u) ** 2 * v + 2 * u * (1 - u) * B_[i] + u * u * C_[i]))((w - 0.3) / 0.7); }   // sube y vuelve por atrás de la valija, sin cruzar la cara ni la manija
     pr.codoD = [-0.9, -0.1, -0.3]; SPK(pr, [T.g11, "g11"]); return pr; }
   if (pa === "C") { const pr = parado(GUS_C, t, CAM_C, { x: CAM_C[0], z: CAM_C[2] }, 0, VC(CAM_C), { ojos: { feliz: 0.35 }, cejas: { alto: 0.35, ang: 0.05 }, boca: { sonrisa: 0.7, ancho: 1.06 } }, 1.45); pr.manoD = LADO_D; pr.manoI = LADO_I; SPK(pr, [T.g15, "g15"]); return pr; }
   return null;

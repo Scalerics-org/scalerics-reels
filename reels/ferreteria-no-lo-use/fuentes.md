@@ -38,7 +38,9 @@ Consultado el 02-01-2027. **En pantalla y en la voz no hay datos externos ni se 
 - **Alquiler: $ 490 por día.** Sin referencia uruguaya: es una suposición, el 11 % del valor nuevo. Que Juan o un ferretero la mire.
 - **14 alquileres × $ 490 = $ 6.860**, más que los $ 4.290 del nuevo. En unos tres meses: poco más de uno por semana. Es **lo cobrado**: falta restar mechas, desgaste y tiempo. Nunca "ganancia".
 - "Nuevo costaba $ 4.290" es el precio de venta al público; a Gustavo le salió menos.
-- **Alquiladas: 4** = 2 que volvieron + 2 que vuelven el lunes.
+- **Alquiladas: 4 → 3 → 2**: baja con cada "volvió ✓"; quedan afuera las 2 que vuelven el lunes (r1).
+- **"En 3 meses"** (r1, en pantalla): 14 alquileres son poco más de uno por semana.
+- **Las seis del estante** (r1): taladro, hidrolavadora, pistola de pintar, cortadora, lijadora y amoladora; todas pueden perder del orden de $ 1.400.
 - Viernes 16:00 a sábado 12:00 se cobra como un día: lo define Gustavo.
 
 ## La idea del agujero

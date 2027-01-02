@@ -26,9 +26,9 @@ v 07-walter-b    w7  1.0                       # "Fue un agujero solo."
 v 08-narrador-b  narrador 1.12                 # el cartel
 v 09-walter-a    w9  1.0                       # "¡Obvio!"
 v 10-susana-b    s10 1.04                      # "Lavé hasta la vereda de enfrente."
-v 11-gustavo-a   g11 1.0 0.03:0.28:0.00        # "¿Y el agujero?"
+v 11-gustavo-b   g11 0.94                       # (r1: la a sonaba una octava arriba) "¿Y el agujero?"
 v 12-walter-b    w12 1.0                       # "Ya estaba."
-v 13-gustavo-d   g13 1.0                       # "¿Quién lo hizo?"
+v 13-gustavo-e   g13 1.0                       # (r1: "Quién" entero) "¿Quién lo hizo?"
 v 14-walter-b    w14 1.0                       # "El taladro que no usé."
 v 15-gustavo-a   g15 1.0                       # "Comentá TALADRO y te mando cómo funciona."
 # colas mudas afuera y cada voz a la misma sonoridad (momentánea máxima -16; las cortas y las de golpes, por pico)

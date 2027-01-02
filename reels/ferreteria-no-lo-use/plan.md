@@ -1,3 +1,5 @@
+> **Corrección r1 (02-01), manda sobre lo de abajo:** el agujero del lunes se ve en Q1, la cruz va en otro punto y en "Ya estaba." está el velero colgado en la cruz con el agujero libre al lado (1,0 s) · tablet A: 4 → 3 → 2 · tablet B: "El mismo taladro, en 3 meses" · estante 2 × 3 con cartel «"SIN USAR"», PISTOLA y AMOLADORA en vez de rodillo y escalera, "Taladro nuevo: $ 4.290", 4,1 s · "Pagado: $ 490" en Reservado · chip "9:12. Walter sigue ahí." en P4 · portada "Vengo a devolverlo." / "¿Lo usaste?".
+
 # ferreteria-no-lo-use · plan · FERRETERÍAS, dolor + solución (3D real), ~51,9 s estimados
 
 **De qué trata.** "Vengo a devolver el taladro." "¿Lo usaste?" "No." Y le cae polvo del pelo. Susana devuelve la hidrolavadora: "Ni la mojé.", chorreando. Parte 2: las herramientas se alquilan por día desde el celular y la misma pregunta da orgullo: "¡Obvio!". Al final Walter devuelve una que de verdad no usó: el agujero ya estaba. Lo hizo "el taladro que no usé".

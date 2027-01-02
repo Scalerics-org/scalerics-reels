@@ -5,8 +5,8 @@ const R0 = 0.3, CC0 = R0 * 0.92;
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.12, parpadeosExtra: cfg.parp ?? [] });
 const gustavo = mkP({ nombre: "Gustavo", piel: PIEL.media, pelo: 0x3a3330, peinado: "texturado", texturaAlto: 0.35, cejasColor: 0x2e2724, cejaGruesa: true,
   barba: 0x3a3330, barbaLarga: 0.35, barbaOpacidad: 0.35, barbaBigote: false, mejillasBajas: true,
-  camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.09, chaleco: { color: MARCA.navy2, botones: MARCA.g },
-  nucaSuave: true, torsoSuave: true, pantalon: 0x3a3f4a, zapatos: 0x3b2a20, panza: 1.08, nariz: 0.062, mejillas: 0xd08a72, alto: 1.03, parp: [T.p2 + 0.06, T.p3 + 2.35, T.q4 + 1.0, T.q4h + 0.03, T.c + 1.7] });
+  camisa: MARCA.cr, mangas: "largas", cuello: MARCA.cr, cuelloBotones: false, cuelloAlto: 0.04, chaleco: { color: MARCA.navy2, botones: MARCA.g },
+  nucaSuave: true, torsoSuave: true, pantalon: 0x3a3f4a, zapatos: 0x3b2a20, panza: 1.08, nariz: 0.062, mejillas: 0xd08a72, alto: 1.03, parp: [T.p2 + 1.0, T.p3 + 2.35, T.q4 + 1.0, T.q4h + 0.95, T.c + 1.7] });
 // Susana, mojada de la cabeza a los pies: pelo aplastado y oscuro, campera navy claro brillosa
 const S_PELO = 0x8b8984, S_CAMP = 0x3d5a8c, S_CAMP2 = 0x2f4770;
 const susana = mkP({ nombre: "Susana", piel: PIEL.clara, pelo: S_PELO, peinado: "texturado", texturaAlto: 0.3, cejasColor: 0x7d776e, cejaFina: true,
@@ -28,7 +28,7 @@ const sobreC = (m, azi, el, k) => { const r = R0 * k; m.position.set(Math.sin(az
   susana.cuerpo.traverse((o) => { if (o.isMesh && o.geometry.type === "LatheGeometry") o.parent.scale.set(1.035, 1, 1.05); });
 }
 // Walter (el de ferreteria-la-medida: campera crema, sin corbata)
-const walter = mkP({ ...ELENCO.walter, ojeras: null, mejillasBajas: true, nucaSuave: true, corbata: null, parp: [T.p2w + 1.32, T.p4 + 0.06, T.q1 + 0.25, T.q4 + 1.9, T.q4f + 0.3] });
+const walter = mkP({ ...ELENCO.walter, ojeras: null, mejillasBajas: true, nucaSuave: true, corbata: null, parp: [T.p2w + 1.32, T.p4 + 0.78, T.q1 + 0.25, T.q4 + 1.9, T.q4f + 1.25] });
 const TODOS = [walter, gustavo, susana];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 for (const s of [-1, 1]) { const pts = [[0.482, 0.166], [0.42, 0.232], [0.3, 0.262], [0.2, 0.275], [0.1, 0.272], [0.02, 0.249], [-0.045, 0.236]].map(([y, r]) => V3(s * Math.sin(0.345) * r, y, Math.cos(0.345) * r * 0.865)); gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.017, 10), M.navy2)); }   // la solapa del chaleco: borde limpio
@@ -88,18 +88,19 @@ function ponerGranos(L, t, t0, C_, caja_) {
     const q = Math.min(d, T_), s = Math.min(1, d / 0.05); p.m.position.set(X0 + p.v[0] * q, Y0 + p.v[1] * q - 0.5 * GRAV * q * q, Z0 + p.v[2] * q); if (d >= T_) p.m.position.y = Yf + p.r * 0.45; if (p.m.position.y < 0.01) p.m.visible = false;
     p.m.rotation.set(p.w[0] * q, p.w[1] * q, 0); p.m.scale.set(p.r * p.a[0] * s, p.r * s * (d >= T_ ? 0.7 : 1), p.r * p.a[1] * s); }
 }
-const GRANOS_1 = crearGranos(96, 777, 0.0065, 0.019), GRANOS_2 = crearGranos(150, 1313, 0.008, 0.021, [-0.75, 0.25]);
+const GRANOS_1 = crearGranos(96, 777, 0.0065, 0.019), GRANOS_2 = crearGranos(150, 1313, 0.008, 0.021, [-0.75, 0.25]), GRANOS_3 = crearGranos(36, 555, 0.008, 0.019, [0.0, 0.4]);   // los del 3 vuelan hasta delante de Gustavo
 // copitos blandos: sprites con borde difuso
-const copoT = lienzo(128, 128, (x) => { x.clearRect(0, 0, 128, 128); const g = x.createRadialGradient(64, 64, 2, 64, 64, 62); g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(0.45, "rgba(255,255,255,0.6)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
-function crearCopos(n, sem, col) { semilla = sem; const L = []; for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: copoT, color: col[i % col.length], transparent: true, opacity: 0, depthWrite: false })); s.visible = false; s.renderOrder = 6; scene.add(s); L.push({ s, a: az() * 6.283, e: az(), k: az(), q: az(), j: az() }); } return L; }
-const COPOS_1 = crearCopos(18, 41, [0xc9744f, 0xd98f6d]), NUBE = crearCopos(46, 97, [0xc98064, 0xd6987c, 0xbd6f50]);
+// (r1) cada copito es un puñado de motitas con huecos, no un disco liso: tres dibujos
+const COPO_T = [11, 23, 47].map((sem) => lienzo(256, 256, (x) => { x.clearRect(0, 0, 256, 256); semilla = sem; for (let i = 0; i < 300; i++) { const a = az() * 6.283, r = Math.pow(az(), 0.8) * (66 + 50 * Math.abs(Math.sin(a * 1.5 + sem))), q = 1 - r / 120; x.fillStyle = `rgba(255,255,255,${0.12 + 0.5 * az() * Math.max(0, q)})`; x.beginPath(); x.ellipse(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 2 + az() * (4 + 11 * Math.max(0, q)), 2 + az() * (3 + 8 * Math.max(0, q)), az() * 3, 0, 7); x.fill(); } }));
+function crearCopos(n, sem, col) { semilla = sem; const L = []; for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: COPO_T[i % 3], rotation: az() * 6.283, color: col[i % col.length], transparent: true, opacity: 0, depthWrite: false })); s.visible = false; s.renderOrder = 6; scene.add(s); L.push({ s, a: az() * 6.283, e: az(), k: az(), q: az(), j: az() }); } return L; }
+const COPOS_1 = crearCopos(18, 41, [0xb9532f, 0xc4643c]), NUBE = crearCopos(54, 97, [0xb9532f, 0xcc6b45, 0xa84a2a]);
 function ponerCopos(L, t, t0, C_, dur, op, tam) { L.forEach((p, i) => { const d = (t - t0 - 0.06 - (i % 4) * 0.14) / dur; p.s.visible = d > 0 && d < 1; if (!p.s.visible) return; const q = i % 2 ? -1 : 1, e = eo(d); p.s.position.set(C_.x + q * (R0 * 0.98 + (0.05 + 0.2 * p.k) * e), C_.y + R0 * (0.25 + 0.6 * p.e) - 0.5 * d * d * (0.6 + 0.5 * p.q), C_.z - 0.1 + 0.16 * p.j); p.s.scale.setScalar(tam * (0.55 + 0.9 * e) * (0.7 + 0.6 * p.q)); p.s.material.opacity = op * Math.min(1, d * 7) * (1 - d) ** 1.2; }); }
 // la nube de Q2: revienta desde el pelo, tapa 0,3 s y baja hasta el mostrador
-function ponerNube(t, t0, C_) { NUBE.forEach((p, i) => { const d = (t - t0 - 0.08 - (i % 5) * 0.03) / 1.0; p.s.visible = d > 0 && d < 1; if (!p.s.visible) return; const e = eo(sg(d, 0, 0.42)), R = 0.22 + 0.62 * p.k, b = Math.pow(sg(d, 0.2, 1), 1.5); p.s.position.set(C_.x + 0.12 * e + Math.cos(p.a) * R * e * 1.05, C_.y + 0.12 + Math.sin(p.a) * R * e * 0.6 + 0.08 * e - b * (0.75 + 0.4 * p.q), i % 5 < 2 ? C_.z + 0.42 : 0.15 + 0.1 * p.j); p.s.scale.setScalar((0.24 + 0.5 * e) * (0.7 + 0.7 * p.q)); p.s.material.opacity = (i % 5 < 2 ? 0.34 : 0.6) * Math.min(1, d * 9) * (1 - sg(d, 0.24, 0.92)) ** 1.5; }); }
+function ponerNube(t, t0, C_) { NUBE.forEach((p, i) => { const d = (t - t0 - 0.08 - (i % 5) * 0.03) / 1.0; p.s.visible = d > 0 && d < 1; if (!p.s.visible) return; const e = eo(sg(d, 0, 0.42)), R = 0.22 + 0.62 * p.k, b = Math.pow(sg(d, 0.2, 1), 1.5); p.s.position.set(C_.x + 0.12 * e + Math.cos(p.a) * R * e * 1.05, C_.y + 0.12 + Math.sin(p.a) * R * e * 0.6 + 0.08 * e - b * (0.75 + 0.4 * p.q), i % 5 < 2 ? C_.z + 0.42 : 0.15 + 0.1 * p.j); p.s.scale.setScalar((0.2 + 0.36 * e) * (0.55 + 0.95 * p.q)); p.s.material.opacity = (i % 5 < 2 ? 0.5 : 0.9) * (0.6 + 0.4 * p.e) * Math.min(1, d * 9) * (1 - sg(d, 0.24, 0.92)) ** 1.5; }); }
 // la manchita que queda en el mostrador
 const MANCHA = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.34), new THREE.MeshStandardMaterial({ map: lienzo(620, 340, (x, w, h) => { x.clearRect(0, 0, w, h); semilla = 63; for (let i = 0; i < 520; i++) { const a = az() * 6.283, r = Math.pow(az(), 0.75), X = w / 2 + Math.cos(a) * r * w * 0.46, Y = h / 2 + Math.sin(a) * r * h * 0.45; x.fillStyle = ["rgba(185,83,47,0.5)", "rgba(204,107,69,0.5)", "rgba(220,138,102,0.5)"][i % 3]; x.beginPath(); x.ellipse(X, Y, 3 + (1 - r) * 16 * az() + az() * 4, 3 + (1 - r) * 11 * az() + az() * 3, az() * 3, 0, 7); x.fill(); } }), transparent: true, roughness: 0.95, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); MANCHA.rotation.x = -Math.PI / 2; MANCHA.receiveShadow = true; scene.add(MANCHA);
 // la mota del final: una sola, grande y lenta
-const MOTA = mesh(new THREE.DodecahedronGeometry(0.03), mat(0xe8946c, 0.9, { emissive: 0xb9532f, emissiveIntensity: 0.35 })); MOTA.visible = false; scene.add(MOTA);
+const MOTAS = []; { semilla = 66; for (const [r, dx, dz, dt] of [[0.024, 0, 0, 0], [0.011, 0.03, 0.01, 0.05], [0.009, -0.028, 0.02, 0.09], [0.0075, 0.012, 0.035, 0.13]]) { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position, j = new Map(); for (let i = 0; i < p.count; i++) { const k = [0, 1, 2].map((q) => p.array[i * 3 + q].toFixed(3)).join(); if (!j.has(k)) j.set(k, 0.72 + az() * 0.42); const m = j.get(k); p.setXYZ(i, p.getX(i) * m, p.getY(i) * m * 0.8, p.getZ(i) * m); } g.computeVertexNormals(); const m = mesh(g, mat(0xd9734a, 0.95, { emissive: 0xb9532f, emissiveIntensity: 0.25 })); m.scale.setScalar(r); m.visible = false; scene.add(m); MOTAS.push({ m, r, dx, dz, dt }); } }
 // ---- EL AGUA DE SUSANA: gotas que se forman y caen (ciclo fijo) y las que saltan cuando niega ----
 const AGUA = new THREE.MeshStandardMaterial({ color: 0xbfe3f2, roughness: 0.04, metalness: 0.1, emissive: 0x6fa9c4, emissiveIntensity: 0.25 });
 const GOTA_G = new THREE.SphereGeometry(1, 14, 12);
@@ -114,7 +115,7 @@ function ponerAgua(per, t, tn) {
 // gotas pegadas a la cara y la ropa de Susana (quietas)
 { semilla = 71; for (let i = 0; i < 15; i++) { const a = (az() - 0.5) * 2.1, e = [-0.45, 0.28, -0.25, -0.5, 0.36][i % 5] + (az() - 0.5) * 0.2; if (Math.abs(a) < 0.62 && e > -0.3 && e < 0.34) continue; const m = mesh(GOTA_G, AGUA); m.castShadow = false; const r = 0.007 + az() * 0.006; m.position.set(Math.sin(a) * Math.cos(e) * R0, CC0 + Math.sin(e) * R0 * 0.97, Math.cos(a) * Math.cos(e) * R0 * 0.95); m.scale.set(r, r * 1.5, r * 0.7); susana.cabeza.add(m); } }
 // ---- MANOS ----
-const MG = { puno: crearMano(PIEL.media, "agarre", 0.003), cuI: crearMano(PIEL.clara, "agarre", 0.016), cuD: crearMano(PIEL.clara, "agarre", 0.016), ind: crearMano(PIEL.media, "indice") };
+const MG = { puno: crearMano(PIEL.media, "agarre", 0.003), cuI: crearMano(PIEL.clara, "agarre", 0.016), cuD: crearMano(PIEL.clara, "agarre", 0.016), ind: crearMano(PIEL.media, "indice"), indS: crearMano(PIEL.clara, "indice") }; MG.indS.traverse((o) => { if (o.isMesh) o.receiveShadow = false; });
 function manoSuelta(piel, tipo, manga) { const g = crearMano(piel, tipo); const pu = cil(0.052, 0.05, 0.05, mat(manga.puno, 0.7), 28); pu.position.y = -0.045; g.add(pu); const m = cil(0.056, 0.07, 0.6, mat(manga.color, 0.7), 28); m.position.y = -0.36; g.add(m); return sombras(g); }
 const MS = { walter: manoSuelta(PIEL.clara, "indice", { color: MARCA.cr2, puno: 0xb4b2a3 }) };
 const PAL = {}; for (const [k, per] of [["w", walter], ["g", gustavo], ["s", susana]]) for (const i of [0, 1]) { const h = crearManoAbierta(per.cfg.piel, i === 0); h.visible = false; scene.add(h); PAL[k + i] = h; }
@@ -139,8 +140,8 @@ GL.g13 = crearGlobo(["¿Quién lo hizo?"], 92);
 GL.w14 = crearGlobo(["El taladro", "[que no usé.]"], 88);
 const ROJO = "#ee9a90", VER_ = "#5ce611";
 const ROT_ = {
-  p5a: crearRotulo([["Nuevo: $ 4.290", null, 84], ["Así: $ 2.890", ROJO, 122]], 60),
-  p5b: crearRotulo([["6 por mes:", null, 84], ["$ 8.400 menos", ROJO, 112]], 60),
+  p5a: crearRotulo([["Taladro nuevo: $ 4.290", null, 70], ["Así: $ 2.890", ROJO, 122]], 60),
+  p5b: crearRotulo([["6 por mes:", null, 84], ["$ 8.400 menos", ROJO, 102]], 60),
   q2: crearRotulo([["Usado.", null, 92], ["Y cobrado ✓", VER_, 92]], 60),
   agu: crearRotulo([["Lo que quería:", null, 84], ["esto", VER_, 120]], 60),
 };
@@ -152,17 +153,18 @@ const CAM_G = [0.35, 1.66, 1.72, 0.42, 1.4, -0.66, 46];          // Gustavo solo
 const CAM_W = [-0.3, 1.6, -1.5, -0.4, 1.4, 0.6, 46];          // Walter, desde el lado de Gustavo
 const CAM_W4 = [-0.34, 1.58, -1.45, -0.42, 1.41, 0.6, 44];
 const CAM_AG = [AGU.x, AGU.y, 0.47, AGU.x, AGU.y, 0, 40];          // la pared enorme y el agujerito
-const CAM_E1 = [XE - 0.6, 1.55, 3.78, XE, 1.31, 0, 41], CAM_E3 = [XE + 0.48, 1.5, 3.82, XE, 1.31, 0, 41];          // el estante: arriba, abajo y los seis
+const CAM_V = [XC + 0.46, 1.645, 1.88, XC + 0.46, 1.645, 0, 40];          // (r1) el velero colgado donde estaba la cruz y, libre, el agujero del lunes
+const CAM_E1 = [XE - 0.6, 1.55, 3.78, XE, 1.31, 0, 41], CAM_E3 = [XE + 0.3, 1.48, 3.72, XE, 1.3, 0, 41];          // el estante: arriba, abajo y los seis
 const CAM_Q1 = [XC - 0.04, 1.6, 4.5, XC - 0.04, 1.42, 0.5, 37];
-const CAM_T = [0.13, 1.84, 2.22, 0.255, 1.4, -0.5, 47];      // Gustavo y la valija: toc, toc · "¿Y el agujero?"
-const CAM_C = [0, 1.52, 1.55, 0, 1.1, -0.78, 53];
+const CAM_T = [0.08, 1.84, 2.5, 0.2, 1.4, -0.5, 47];      // Gustavo y la valija: toc, toc · "¿Y el agujero?"
+const CAM_C = [0, 1.52, 1.55, 0, 1.05, -0.78, 53];
 const PLANOS = [
   ["P1", 0, [[0, ...CAM_N0], [T.p2, ...push(CAM_N0, 0.03)]]],
   ["P2", T.p2, [[T.p2, ...CAM_G], [T.p2w, ...push(CAM_G, 0.04)]]],
   ["P2w", T.p2w, [[T.p2w, ...CAM_W], [T.p3, ...push(CAM_W, 0.06)]]],
   ["P3", T.p3, [[T.p3, ...CAM_N0], [T.p4, ...push(CAM_N0, 0.04)]]],
   ["P4", T.p4, [[T.p4, ...CAM_W4], [T.p4i, ...push(CAM_W4, 0.05)]]],
-  ["P4i", T.p4i, [[T.p4i, ...push(CAM_AG, -0.35)], [T.p4i + 0.5, ...CAM_AG], [T.p5, ...push(CAM_AG, 0.04)]]],
+  ["P4i", T.p4i, [[T.p4i, ...push(CAM_AG, -0.3)], [T.p5, ...push(CAM_AG, 0.16)]]],
   ["P5", T.p5, "estante"],
   // ---- parte 2 ----
   ["Q1", T.q1, [[T.q1, ...CAM_Q1], [T.q1a, ...push(CAM_Q1, 0.05)]]],
@@ -176,7 +178,7 @@ const PLANOS = [
   ["Q4", T.q4, [[T.q4, ...CAM_N0], [T.q4g, ...push(CAM_N0, 0.03)]]],
   ["Q4g", T.q4g, [[T.q4g, ...CAM_T], [T.q4w, ...push(CAM_T, 0.06)]]],
   ["Q4w", T.q4w, [[T.q4w, ...CAM_W4], [T.q4i, ...push(CAM_W4, 0.04)]]],
-  ["Q4i", T.q4i, [[T.q4i, ...push(CAM_AG, -0.06)], [T.q4h, ...CAM_AG]]],
+  ["Q4i", T.q4i, [[T.q4i, ...push(CAM_V, -0.04)], [T.q4h, ...push(CAM_V, 0.06)]]],
   ["Q4h", T.q4h, [[T.q4h, ...CAM_G], [T.q4f, ...push(CAM_G, 0.03)]]],
   ["Q4f", T.q4f, [[T.q4f, ...CAM_N0], [T.c, ...push(CAM_N0, 0.03)]]],
   ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.02)]]],

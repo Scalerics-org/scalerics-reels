@@ -56,3 +56,21 @@ Voz-resto mínimo 13,1 LU (7,2 con los máximos del tramo; mediana 26,2); sin vo
 - En P3 la caja tapa un costado de la cara de Gustavo cuando mira el charco.
 - En Q2s no queda polvo en el mostrador (pasaron 5 minutos: lo limpió).
 - La mota del final es chica: se ve, pero hay que estar mirando.
+
+# Corrección r1 (02-01; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba (tiempos, mezcla, cambios, dudoso)
+**52,8 s** · parte 1 0-16,96 · cartel 16,96-19,67 · parte 2 19,67-49,86 · cierre 2,94 · **parte 2 + cierre 33,1 s = 63 %**. Beats en `T` y en la primera línea de guion.txt.
+- **Pared:** `AGU` (el agujero del lunes) y `CRU` (la cruz) son dos puntos. Q1: los dos. Q4i: el velero en `CRU` y el agujero libre abajo, cámara `CAM_V`, 1,0 s. El agujero se dibuja más grande en los planos abiertos (3,6× y 2,9×) para que se vea.
+- **Tablet:** 4 → 3 → 2; "El mismo taladro, / en 3 meses"; una sola base; push-in hasta el corte; un tic cada dos alquileres.
+- **Estante (4,1 s):** «"SIN USAR"», PISTOLA, AMOLADORA, "HIDRO / LAVADORA", "Taladro nuevo: $ 4.290"; las cajas dan un saltito con el total.
+- **Polvo:** la nube y los copitos son manchas de motitas ladrillo (`COPO_T`), sin disco; 36 granos delante de Gustavo; la misma mancha fina en P2. Suena: siete granitos desparejos más un roce después del "No." (`granos`, -32,3 LUFS en ese tramo; antes -42).
+- **Mota:** sale del borde del pelo, 0,26 s quieta, rueda, toca el mostrador en `T.toca` con su tic y queda 0,38 s.
+- **Toc, toc:** los nudillos tocan la tapa (la altura se calcula con la caja del puño), a la derecha de la manija; la valija salta 9 mm.
+- **Gustavo:** cuello más corto (`cuelloAlto` 0,04) y el cuerpo 4,5 cm más arriba (`ALZA`). **Susana** señala para afuera con el índice, del tono de su piel.
+- **Voces:** g11 = toma b (0,94×) · g13 = toma e nueva: el STT oyó "quién lo hizo" entero. STT: 62 s, 36 tomas, una vez cada una.
+- **Sonido:** aire en todo el cartel, camas solapadas 0,2 s en los cortes, música sin pozo en el estante.
+- **BAJAS hechas:** arte 6-20 y guion B1-B5, más las seis de sonido.
+- **Sin hacer:** B6 ($ 490, que lo mire Juan) y B7 (orden de publicación). En el gesto de "Vengo a devolver…" la mano de Walter todavía pisa la M de MATERIALES medio segundo. La música en las pantallas quedó en -31/-33 (el techo no da para más).
+- **Medidas:** voz-resto mínimo 12,6 LU (12,4 con máximos del tramo; mediana 26); sin voz, máximo -31,0. `check` 0 errores.
+- **Pasada propia** (mp4 de 15 fps, cada 0,5 s y 8 cuadros por corte y cambio): salieron la comilla de cierre tapada por la cinta, la burbuja de "Ya estaba." pegada al cuadro y el chip pegado a la burbuja en P4. Corregidos, vuelto a renderizar y mirados esos puntos.
+- **Mp4 de REVISIÓN, el que vale:** 15 fps, 792 cuadros, -14,0 LUFS, pico -3,3 dBTP, lineal, 02-01 05:00 UTC, posterior al último cambio. Falta el de 30: `bash paso10.sh`.
+- **Dudoso:** nadie escuchó las voces (primero g13 y g11) · en 30 fps volver a mirar la nube, el toc, toc y la mota.
