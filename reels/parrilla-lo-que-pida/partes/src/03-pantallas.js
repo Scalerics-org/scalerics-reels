@@ -58,8 +58,8 @@ function dibReceta(x, W, H, t, t0) {
   txt(x, "Para 1 litro", W / 2, 282, 800, 76, GR_, "center");
   tarj(x, 40, 350, W - 80, 830, "#ffffff", GD_, 10, 48); txt(x, "Orégano", W / 2, 466, 900, 150, NV, "center");
   const s = 0.9 + 0.1 * bk(sg(t, t0 + 0.12, t0 + 0.34)); escalar(x, W / 2, 790, s, () => { x.fillStyle = G_; rr(x, 84, 560, W - 168, 570, 44); txt(x, "12 g", W / 2, 866, 900, 440, NV, "center", W - 220); });
-  txt(x, "Paso 3 de 6", 60, 1296, 900, 80, NV); for (let i = 0; i < 6; i++) { x.fillStyle = i < 3 ? GD_ : "#cfccbd"; rr(x, 60 + i * 84, 1368, 68, 26, 13); }
-  x.fillStyle = NV2; rr(x, W - 380, 1246, 330, 170, 40); txt(x, "Listo", W - 215, 1336, 900, 92, CR_, "center");
+  txt(x, "Paso 3 de 6", 52, 1296, 900, 80, NV); for (let i = 0; i < 6; i++) { x.fillStyle = i < 3 ? GD_ : "#cfccbd"; rr(x, 54 + i * 78, 1368, 62, 26, 13); }
+  x.fillStyle = NV2; rr(x, W - 314, 1246, 270, 170, 40); txt(x, "Listo", W - 179, 1336, 900, 84, CR_, "center");
   void e;
 }
 // Q3 · el costo del plato: primero el número, después lo que subió

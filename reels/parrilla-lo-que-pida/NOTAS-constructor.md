@@ -1,0 +1,51 @@
+# parrilla-lo-que-pida · notas del constructor (02-01) · wip en reel/parrilla-lo-que-pida
+
+Todo sale de `node gen.mjs` (assets/tiempos3d.js, compositions/, index.html, assets/audio/mezcla.wav). El 3D se edita en `partes/src/0*.js` y se arma con `./mk.sh` (nunca tocar assets/tres.js):
+01 utilidades y el salón (pared navy claro, mantel crema) · 02 la mesa de Walter, **EL CHIMICHURRI** (`salsaT`, `crearBol`), **LA COCINA** (x = `KX` = 40), frasco, balanza (`dibujarVis`), escamas de orégano · 02b entrecot entero con papas · 03 la tablet (`dibReceta`, `dibCosto`, `dibLista`) · 04 personajes, camisa de playa, lentes, sombrero, globos, cámaras, PLANOS · 05 poses · 06 render.
+**`escucha(per, base, punto, u, lado)`** (05): acomoda al personaje para que la oreja quede exacta en `punto` y deja las manos apoyadas donde estaban. Sirve para el bol, el entrecot y Raúl (`lado` -1). P1 y Q4 usan la misma llamada: misma pose.
+**CAM_B** = encuadre madre (P1, P2, P4, Q1, Q2, Q4) · CAM_V visor y Fabián · CAM_P / CAM_PP el plato · CAM_B3 los dos escuchando.
+
+## Comandos (desde reels/parrilla-lo-que-pida)
+```
+bash partes/reintentar.sh ; bash partes/medir-tomas.sh   # ya hechos, NO repetir (partes/rec/medidas.tsv)
+bash partes/procesar.sh       # assets/voice/ desde partes/rec
+./mk.sh ; node gen.mjs        # SINAUDIO=1 sin mezcla · MEDIR=1 stems · LIMPIO=1 portada
+python3 medir.py ; python3 medir-sfx.py assets/audio/mezcla.wav assets/audio/stem-voz.wav ; python3 lineas.py   # piden MEDIR=1
+./pk.sh nombre p1+0.4 q3+1    # solo 3D · ./ful.sh igual, en grande · ./cxc.sh nombre desde hasta
+./snap.sh "$(python3 cortes.py)" ct ; bash partes/portada.sh
+FPS=15 bash paso10.sh ; ./hojas-mp4.sh ; FPS=15 python3 cortes-mp4.py ; bash wip.sh "<paso>"     # a 30: bash paso10.sh
+```
+No correr mk.sh, gen.mjs ni portada.sh durante un render.
+
+## Voces (elegidas por STT, tono y duración; NADIE las escuchó). STT: 85 s de 300, 56 tomas, una vez cada una
+Dos tomas por línea; de 01, 10 y 17 se pidieron dos más (`partes/lineas-r.tsv`). Toma, tempo y recortes en `partes/procesar.sh`.
+**Para oír primero:** w17 "Este es." (el STT oyó solo "este" en las cuatro tomas; en la onda la segunda palabra está) · r13 "El carnicero, Fabián." (oyó sin el "El") · f6 "¿Ajo?" (0,47 s) · r5 "Ahí te avisa." (final áspero) · r25 (oyó "Comenta", como siempre).
+
+## Duración: 53,0 s (beats en `T` y en guion.txt)
+Parte 1 0-21,32 · cartel 21,32-23,64 · parte 2 23,64-50,21 · cierre 2,79. **Parte 2 + cierre 29,4 s = 55 %.**
+
+## Qué cambió del plan
+- **Sin la mano detrás de la oreja:** la oreja que escucha queda contra el bol; una mano ahí tapaba el hueco. La mano queda apoyada al lado del bol. A 360 px se lee "está escuchando".
+- **El plato va en el medio y el bol pasa al lado de Raúl (P5)**, no a la izquierda: así Fabián repite la pose de P1 y el cuerpo no cruza el bol. En Q3 no hay bol ni balanza: entrecot y tablet.
+- Sombrero colgado a la espalda y lentes en la cabeza en P4, P5 y Q4. En Q4 no se los saca con la mano: se le bajan a los ojos al irse. Sin frasco en Q4 (le tapaba la boca).
+- **Por duración (salía 56 s):** Q2 arranca con 0,42 s; "Cuatrocientos diez." empieza sobre la tablet (0,45 s); "Otro bocado" de Walter quedó en mirar la cazuelita.
+- En Q3, antes de la pregunta, la tablet muestra la lista "Tus platos": con el costo a la vista se adelantaba la respuesta.
+- "Te cuesta" y el título están desde el primer cuadro junto al $ 410; "Antes" y el aviso entran a los 0,8 y 1,0 s.
+- P5: el rótulo de plata va sobre el plano de los dos, Fabián todavía con la oreja en el entrecot.
+
+## Pasadas propias
+- Armado: caras de perfil sin boca (tope de giro, `teatro`), chimichurri que parecía sopa, pecho de Fabián sobre el bol, puño contra la nariz de Raúl, pan delante de la cara de Walter, rótulos sobre el visor y el plato, lentes contra el jopo.
+- Pasada 1 (mp4 de 15 fps, cada 0,5 s y 8 cuadros por corte y cambio): "Lo que pida." debajo de "PARRILLAS", manos hundidas en la mesada al bajar, $ 410 a la vista antes de tiempo, "Tiene razón." que saltaba al enderezarse, orégano poco visible, pan cortado en "Raúl.".
+- Pasada 2 (igual, sobre el segundo mp4): "Listo" encima de "Paso 3 de 6", recuadros verdes pegados en dos burbujas. Corregido y vuelto a renderizar.
+
+## Mezcla
+Voz-resto mínimo 6,1 LU (es el arranque de "¿Y este…?" en 36,9; el resto, ≥ 9; mediana 23,4); sin voz, máximo -31,7. La música se corta en cada oreja, en la pausa de "Raúl." y después de "¿Ajo?". `check`: 0 errores.
+**Mp4 de REVISIÓN:** 15 fps, 795 cuadros, 53,0 s, -14,0 LUFS, pico -2,9 dBTP, lineal, 02-01 07:02 UTC, posterior al último cambio; mirado cada 0,5 s. Render de 15 fps: ~4 min. Falta el de 30: `bash paso10.sh`.
+
+## Dudoso
+- Nadie escuchó las voces.
+- El glup (45,4) es una burbujita chica en el bol: se oye más de lo que se ve.
+- En Q4, al escuchar los dos, el marco de los lentes roza el jopo de Fabián.
+- El chaleco de Fabián apoya en el borde de la mesada cuando baja la oreja.
+- La parte baja de la cocina son las puertas del mueble, lisas.
+- $ 410 el plato: que lo mire Juan o un parrillero.

@@ -835,8 +835,8 @@ function dibReceta(x, W, H, t, t0) {
   txt(x, "Para 1 litro", W / 2, 282, 800, 76, GR_, "center");
   tarj(x, 40, 350, W - 80, 830, "#ffffff", GD_, 10, 48); txt(x, "Orégano", W / 2, 466, 900, 150, NV, "center");
   const s = 0.9 + 0.1 * bk(sg(t, t0 + 0.12, t0 + 0.34)); escalar(x, W / 2, 790, s, () => { x.fillStyle = G_; rr(x, 84, 560, W - 168, 570, 44); txt(x, "12 g", W / 2, 866, 900, 440, NV, "center", W - 220); });
-  txt(x, "Paso 3 de 6", 60, 1296, 900, 80, NV); for (let i = 0; i < 6; i++) { x.fillStyle = i < 3 ? GD_ : "#cfccbd"; rr(x, 60 + i * 84, 1368, 68, 26, 13); }
-  x.fillStyle = NV2; rr(x, W - 380, 1246, 330, 170, 40); txt(x, "Listo", W - 215, 1336, 900, 92, CR_, "center");
+  txt(x, "Paso 3 de 6", 52, 1296, 900, 80, NV); for (let i = 0; i < 6; i++) { x.fillStyle = i < 3 ? GD_ : "#cfccbd"; rr(x, 54 + i * 78, 1368, 62, 26, 13); }
+  x.fillStyle = NV2; rr(x, W - 314, 1246, 270, 170, 40); txt(x, "Listo", W - 179, 1336, 900, 84, CR_, "center");
   void e;
 }
 // Q3 · el costo del plato: primero el número, después lo que subió
@@ -927,8 +927,8 @@ const GL = {
   f1: g_(["¿Cuánto [orégano] lleva?"], 66), r2: g_(["[Lo que pida.]"], 92), f3: g_(["[No pide nada.]"], 112), f4: g_(["¿Y el [ajo?]"], 92), r5: g_(["Ahí te", "[avisa.]"], 92), f6: g_(["¿Ajo?"], 84),
   w7: g_(["Este [no es.]"], 92), f8: g_(["¿Qué le", "[falta?]"], 88), w9: g_(["[Raúl.]"], 150), f10: g_(["¿No estabas", "[libre?]"], 84), r11: g_(["[Estaba.]"], 124),
   f12: g_(["¿Y este cuánto", "[te cuesta?]"], 80), r2b: g_(["[Lo que pida.]"], 92), r13: g_(["El [carnicero,]", "Fabián."], 92),
-  f1b: g_(["¿Cuánto", "[orégano] lleva?"], 82), r2c: g_(["[Lo que pida.]"], 92), f15: g_(["Pide [doce]", "[gramos.]"], 100), r16: g_(["¿Viste que", "[pedía?]"], 96),
-  w17: g_(["Este [es.]"], 100), w18: g_(["¡Vino [Raúl!]"], 100), f19: g_(["Está [libre.]"], 96), f12b: g_(["¿Y este cuánto", "[te cuesta?]"], 80), r20: g_(["[Cuatrocientos]", "[diez.]"], 92),
+  f1b: g_(["¿Cuánto", "[orégano] lleva?"], 82), r2c: g_(["[Lo que pida.]"], 92), f15: g_(["Pide", "[doce gramos.]"], 92), r16: g_(["¿Viste que", "[pedía?]"], 96),
+  w17: g_(["Este [es.]"], 100), w18: g_(["¡Vino [Raúl!]"], 100), f19: g_(["Está [libre.]"], 96), f12b: g_(["¿Y este cuánto", "[te cuesta?]"], 80), r20: g_(["Cuatrocientos", "[diez.]"], 92),
   f10b: g_(["¿No estabas", "[libre?]"], 84), r21: g_(["[Pasaba.]"], 110), r22: g_(["¿Qué te [pide?]"], 88), f23: g_(["[Que te vayas.]"], 114), r24: g_(["[Tiene razón.]"], 114),
 };
 const ROT_ = {
