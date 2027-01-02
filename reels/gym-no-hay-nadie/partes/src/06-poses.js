@@ -55,7 +55,7 @@ const POSES = {
     if (enP1(pa)) return poner(leandro, t, [[0, { ...S, ...mz(E_.contento, ojea(0.32, 0.0, 0.03)) }], [T.l2 + 0.05, { ...mz(E_.contento, ojea(0.2, -0.03, -0.05)) }, 0.25], [T.l2 + 0.75, { ...mz(E_.contento, { boca: { sonrisa: 0.75 } }, ojea(-0.15, 0, 0.02)) }, 0.3]], [["l2", "l2"]]);
     if (pa === "P3") return poner(leandro, t, [[T.p3, { ...S, ...mz(E_.contento, ojea(0.25, 0, 0.04)) }], [T.gira + 0.25, mz(E_.curioso, ojea(mira(0, 0, MG, MP, 0.9), 0, 0)), 0.25]]);
     if (pa === "Q2b") return poner(leandro, t, [[T.q2b, { ...S, ...mz(E_.contento, ojea(0.35, 0, 0.03)) }], [fin("l2b") + 0.02, mz(E_.feliz, { boca: { abierta: 0 } }, ojea(0.3, 0.05, 0)), 0.2]], [["l2b", "l2"]]);
-    if (pa === "Q2c") { const e = eo(sg(t, T.para - 0.1, T.para + 0.42)), C = [-0.3, 0.72, 0.42], g = mira(...C, [COLA.g[0], COLA.g[1]], 0.8), p = poner(leandro, t, [[T.para, { ...P(C), ...MANOS.costado, ...mz(E_.feliz, { boca: { abierta: 0 } }, ojea(g, 0, 0)) }], [T.para + 0.4, { ...MANOS.costado, manoI: [0.42, 0.24, 0.28], dedoI: 1, codoI: [0.9, -0.6, 0], ...mz(E_.feliz, { boca: { abierta: 0 } }, ojea(g, 0.05, 0.06)) }, 0.28]]); p.x = lerp(0.02, C[0], e); p.inclina = 0.24 * (1 - e); p.paso = (1 - e) * 0.9; return p; }   // (r1) por corte: nunca cruza el rodillo
+    if (pa === "Q2c") { const e = eo(sg(t, T.para - 0.1, T.para + 0.42)), C = [-0.3, 0.72, 0.42], g = mira(...C, [COLA.g[0], COLA.g[1]], 0.8), p = poner(leandro, t, [[T.para, { ...P(C), ...MANOS.costado, ...mz(E_.feliz, { boca: { abierta: 0 } }, ojea(g, 0, 0)) }], [T.para + 0.4, { ...MANOS.costado, manoI: [0.4, 0.3, 0.26], dedoI: 1, codoI: [0.8, -0.9, 0], ...mz(E_.feliz, { boca: { abierta: 0 } }, ojea(g, 0.05, 0.06)) }, 0.28]]); p.x = lerp(0.02, C[0], e); p.inclina = 0.24 * (1 - e); p.paso = (1 - e) * 0.9; return p; }   // (r1) por corte: nunca cruza el rodillo
     if (pa === "Q4b") return poner(leandro, t, [[T.q4b, { ...P(Q4.l), ...mz(E_.contento, ojea(mira(...Q4.l, SILLA))), ...MANOS.jarras }], [T.m19 + 0.35, mz(E_.feliz, ojea(mira(...Q4.l, SILLA), 0.05, 0.05)), 0.25]]);
     return null;
   },
@@ -72,7 +72,7 @@ const POSES = {
     if (pa === "P1b") { const e = eio(sg(t, T.p1b - 0.2, T.p1b + 0.5)), g = mira(...COLA.n, [COLA.s[0], COLA.s[1]], 0.8), p = poner(nacho, t, [[T.p1b, { ...P(COLA.n), ...MANOS.costado, ...mz(E_.curioso, ojea(g, 0, 0.04)) }], [T.s4 + 0.25, mz(E_.contento, ojea(g, 0.05, 0)), 0.2]], [["n3", "n3"]]); p.x = lerp(COLA.n[0] - 1.15, COLA.n[0], e); p.giro = lerp(1.15, COLA.n[2], e); p.cabeza.giro = lerp(0.1, p.cabeza.giro, e); p.paso = Math.min(1, 2 * (1 - e)) * 0.9; return p; }
     if (pa === "P2" || pa === "Q1") { const a = pa === "P2" ? "n5" : "n5b"; return poner(nacho, t, [[0, { ...P(DN), inclina: 0.05, ...MANOS.costado, ...mz(E_.curioso, ojea(0.2, 0, 0.05)) }], [fin(a) + 0.5, mz(E_.curioso, { boca: { sonrisa: 0.3 } }, ojea(0.22, 0, -0.03)), 0.3]], [[a, "n5"]]); }
     if (pa === "P3") { const g = mira(...COLA.n, [COLA.s[0], COLA.s[1]], 0.8); return poner(nacho, t, [[T.p3, { ...P(COLA.n), inclina: 0.03, ...MANOS.costado, ...mz(E_.desconfia, ojea(g, 0, 0.1)) }], [T.s9 + 0.9, mz(E_.curioso, ojea(g, 0, 0.0)), 0.25], [T.gira + 0.25, mz(E_.curioso, ojea(mira(...COLA.n, MP), 0, 0)), 0.25]], [["n8", "n8"]]); }
-    if (pa === "Q4b") { const g = mira(...Q4.n, SILLA); return poner(nacho, t, [[T.q4b, { ...P(Q4.n), ...MANOS.costado, ...mz(E_.contento, ojea(g, 0.05, 0)) }], [T.n18 - 0.05, { ...MANOS.costado, manoD: [-0.36, 0.5, 0.3], dedoD: 1, codoD: [-0.9, -0.6, 0], ...mz(E_.curioso, ojea(g, 0.06, 0.08)) }, 0.2], [fin("n18") + 0.3, { manoD: BRAZOS.costado.manoD, dedoD: 0, ...mz(E_.curioso, ojea(g, 0.06, 0.08)) }, 0.25], [T.m19 + 0.5, mz(E_.contento, ojea(g, 0.05, 0.03)), 0.3]], [["n18", "n18"]]); }
+    if (pa === "Q4b") { const g = mira(...Q4.n, SILLA); return poner(nacho, t, [[T.q4b, { ...P(Q4.n), ...MANOS.costado, ...mz(E_.contento, ojea(g, 0.05, 0)) }], [T.n18 - 0.05, { inclina: 0.07, ...mz(E_.curioso, ojea(g, 0.06, 0.1)) }, 0.2], [fin("n18") + 0.3, { inclina: 0.02, ...mz(E_.curioso, ojea(g, 0.06, 0.08)) }, 0.25], [T.m19 + 0.5, mz(E_.contento, ojea(g, 0.05, 0.03)), 0.3]], [["n18", "n18"]]); }
     return null;
   },
   sole(t, pa) {
@@ -111,7 +111,7 @@ const POSES = {
   },
 };
 const MC = [0.62, 0.95, 0], DW2 = [0.72, 0.5, 0.25], DW = [1.62, 0.66, -0.72];   // el cierre · P4d: Mauro y Walter de cerca
-const Q4 = { g: [0.81, 0.4, -0.42], n: [0.5, -1.75, -0.2], s: [-0.26, -2.2, 0.1], l: [-0.79, -1.2, 0.4] };
+const Q4 = { g: [0.81, 0.4, -0.42], n: [0.54, -1.75, -0.2], s: [-0.34, -2.2, 0.1], l: [-0.79, -1.2, 0.4] };
 const completar0 = (p) => { const q = poseEn(0, [[0, p]]); return q; };
 const SENTADO = (pa) => (enP1(pa) || pa === "P3" || pa === "Q2b" ? leandro : pa === "Q4b" ? mauroS : null);
 // las piernas: cuánto están estiradas (0 abajo, 1 rectas)

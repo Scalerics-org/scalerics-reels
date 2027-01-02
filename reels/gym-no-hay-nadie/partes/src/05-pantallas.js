@@ -11,7 +11,7 @@ function pulsoV(x, cx, cy, u, k = 1) {   // el toque: un anillo verde que se abr
 }
 function celular(x, W, H, hora, titulo) {
   x.fillStyle = "#efeee5"; x.fillRect(0, 0, W, H); x.fillStyle = "#16243d"; x.fillRect(0, 0, W, 226); txt(x, hora, 62, 52, 800, 46, "#efeee5"); x.fillStyle = "#efeee5"; x.beginPath(); x.roundRect(W - 128, 34, 66, 34, 9); x.fill(); x.fillRect(W - 60, 44, 7, 14); x.fillStyle = FUNDA; x.beginPath(); x.roundRect(W / 2 - 120, 18, 240, 56, 28); x.fill();
-  txt(x, titulo, W / 2, 156, 900, 84, "#efeee5", "center"); x.fillStyle = "#5ce611"; x.fillRect(0, 226, W, 10);
+  txt(x, titulo, W / 2, 156, 900, titulo[0] === "¿" ? 76 : 84, "#efeee5", "center"); x.fillStyle = "#5ce611"; x.fillRect(0, 226, W, 10);
 }
 function esquinas(x, W, H, R, rayita = true) { if (rayita) { x.fillStyle = "#0b1220"; x.beginPath(); x.roundRect(W / 2 - 140, H - 30, 280, 12, 6); x.fill(); } x.fillStyle = FUNDA; x.beginPath(); x.rect(-2, -2, W + 4, H + 4); x.roundRect(0, 0, W, H, R); x.fill("evenodd"); }
 // A · cuánta gente hay ahora
@@ -59,8 +59,8 @@ function dibujarPlan(x, W, H, { u = 1 } = {}) {
 function fondoInserto(g) { const P = (w, h, c, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w / PXK, h / PXK), new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); m.position.set(0, y / PXK, z); g.add(m); }; P(1400, 2400, AZUL, 0, -0.06); P(1400, 620, 0xddd8c8, -930, -0.0595); P(1400, 26, 0x0b1220, -622, -0.059); }
 // (r1) la casa de Nacho: pared verde grisácea, el respaldo del sillón y una lámpara colgante prendida
 function fondoCasa(g) { const A = (geo, c, x, y, z) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); m.position.set(x / PXK, y / PXK, z); g.add(m); return m; }, R = (w, h, c, x, y, z) => A(new THREE.PlaneGeometry(w / PXK, h / PXK), c, x, y, z);
-  R(1400, 2400, 0xb9c6a8, 0, 0, -0.06); A(new THREE.CircleGeometry(0.25, 48), 0xd3dcc2, 330, 740, -0.0597); R(10, 200, 0x0b1220, 330, 960, -0.0594);
-  const s = new THREE.Shape(); s.moveTo(-0.07, 0.07); s.lineTo(0.07, 0.07); s.lineTo(0.17, -0.09); s.lineTo(-0.17, -0.09); s.closePath(); A(new THREE.ShapeGeometry(s), 0x2c4268, 330, 800, -0.0592); R(340, 16, 0xfff3c9, 330, 704, -0.0591);
+  R(1400, 2400, 0xb9c6a8, 0, 0, -0.06); A(new THREE.CircleGeometry(0.25, 48), 0xd3dcc2, 388, 740, -0.0597); R(10, 200, 0x0b1220, 388, 960, -0.0594);
+  const s = new THREE.Shape(); s.moveTo(-0.07, 0.07); s.lineTo(0.07, 0.07); s.lineTo(0.17, -0.09); s.lineTo(-0.17, -0.09); s.closePath(); A(new THREE.ShapeGeometry(s), 0x2c4268, 388, 800, -0.0592); R(340, 16, 0xfff3c9, 388, 704, -0.0591);
   A(rbox(1.5, 0.5, 0.004, 0.09, 4), 0x2c4268, 0, -850, -0.0586); R(1400, 14, 0x16243d, 0, -742, -0.056); }
 const inserto = (W, H, cy, marco, fondo = fondoInserto) => { const I = { g: new THREE.Group() }; fondo(I.g); I.cel = crearCelInserto(W, H, 540, cy, marco, {}); I.g.add(I.cel.g); pegarACamara(I.g, camera, 10); I.g.visible = false; return I; };
 const INS = { Q1i: inserto(CW, CH, CCY, 24, fondoCasa), Q3: inserto(TW, TH, TCY, 22) };

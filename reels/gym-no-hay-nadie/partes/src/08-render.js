@@ -18,7 +18,8 @@ function renderAt(tIn) {
   const u = subida(t, pa), sit = SENTADO(pa);
   for (const k in ACTORES) { const per = ACTORES[k], p = inserto_ || (LIMPIO && VER && k === "mauro") ? null : POSES[k](t, pa); if (p && LIMPIO && VER && (k === "nacho" || k === "sole")) { const g = mira(p.x, p.z, p.giro, SILLA, 0.5); Object.assign(p, mz(E_.poker, ojea(g, 0.1, 0))); }   // la portada: sin Mauro, y la cola mira a Leandro
      per.raiz.visible = !!p; if (!p) continue; if (per === sit && p.sentado === 1) p.piernasRectas = u; per.poner(p); per.raiz.updateMatrixWorld(true); }
-  CARTEL.m.visible = !(LIMPIO && VER) && /^(P1b|P3|P4|Q2|Q2b|Q4|Q4b|C)$/.test(pa); ponerRelleno(t, inserto_ ? "" : pa); ponerMaquina(u);
+  CARTEL.m.visible = !(LIMPIO && VER) && pa === "C";   // (r2) solo donde no hay chips ni rótulos: con ellos chocaba
+   ponerRelleno(t, inserto_ ? "" : pa); ponerMaquina(u);
   let v = camaraDe(pl, t); if (VER && VER.startsWith("cam:")) v = VER.slice(4).split(",").map(Number); if (window.__cam) v = window.__cam;
   ponerCam(v, VER || window.__cam ? 0 : 0); camera.updateMatrixWorld(true); luces(enDos(pa));
   // colorado y con gotas: Mauro después de 58 minutos; Leandro, apenas
@@ -41,16 +42,16 @@ function globos(t, pa) {
   if (pa === "P1b") { di(GL.n3, T.n3, T.s4 - 0.06, nacho, { x: 370, y: 360 }); di(GL.s4, T.s4, 99, sole, { x: 560, y: 360 }); }
   if (pa === "P2") { di(GL.n5, T.n5, T.m6 - 0.1, nacho, { x: 480, y: 420 }); di(GL.m6, T.m6, T.m7 - 0.06, mauro, { x: 700, y: 440 }); di(GL.m7, T.m7, 99, mauro, { x: 700, y: 420 }); }
   if (pa === "P2s" || pa === "P2g") { hablar(GL.hora, pa === "P2s" ? sole : graciela, 1, { x: 330, y: 250, baja: 20 }); hablar(GL.m6, mauro, ent((pa === "P2s" ? T.p2s : T.p2g) + 0.02), { x: 760, y: 505 }); }
-  if (pa === "P3") { if (t < T.n8 - 0.06) hablar(GL.l2m, leandro, 1, { x: 470, y: 1265, menton: 1 }); di(GL.n8, T.n8, T.s9 - 0.06, nacho, { x: 400, y: 360 }); di(GL.s9, T.s9, T.gira, sole, { x: 560, y: 360 }); di(GL.m10, T.m10, T.rot - 0.05, mauro, { x: 330, y: 360 }); if (t >= T.rot - 0.04) { const n = 1 + (t >= T.rotb) + (t >= T.rotc), a = [T.rot, T.rotb, T.rotc][n - 1]; ponerGlobo(GL["plata" + n], 540, 146 + [112, 190, 330][n - 1] / 2, n === 1 ? ent(T.rot) : 1 + 0.035 * bump(t, a + 0.05, 0.05, 0.12), null, 2); } }
+  if (pa === "P3") { if (t < T.n8 - 0.06) hablar(GL.l2m, leandro, 1, { x: 470, y: 1265, menton: 1 }); di(GL.n8, T.n8, T.s9 - 0.06, nacho, { x: 400, y: 378 }); di(GL.s9, T.s9, T.gira, sole, { x: 560, y: 378 }); di(GL.m10, T.m10, T.rot - 0.05, mauro, { x: 330, y: 378 }); if (t >= T.rot - 0.04) { const n = 1 + (t >= T.rotb) + (t >= T.rotc), a = [T.rot, T.rotb, T.rotc][n - 1]; ponerGlobo(GL["plata" + n], 540, 146 + [112, 190, 330][n - 1] / 2, n === 1 ? ent(T.rot) : 1 + 0.035 * bump(t, a + 0.05, 0.05, 0.12), null, 2); } }
   if (pa === "P4") { di(GL.n5, T.w11, fin("w11") + 0.35, walter, { x: 560, y: 420 }); di(GL.m12, T.m12, 99, mauro, { x: 320, y: 440 }); }
   if (pa === "P4d") di(GL.m7, T.m7b, 99, mauro, { x: 400, y: 420 });
   if (pa === "Q1") { di(GL.n5, T.n5b, T.m13 - 0.06, nacho, { x: 480, y: 420 }); di(GL.m13, T.m13, 99, mauro, { x: 690, y: 420 }); }
   if (pa === "Q1j" && t >= T.n14 - 0.04) ponerGlobo(GL.n14, 540, 134, ent(T.n14), null, 2);
   if (pa === "Q2") { di(GL.g1, T.g1b, T.m15 - 0.06, graciela, { x: 700, y: 430 }); di(GL.m15, T.m15, 99, mauro, { x: 300, y: 420 }); }
-  if (pa === "Q2b") { if (t < T.l2b - 0.06) hablar(GL.falta, sole, 1, { x: 690, y: 480 }); else di(GL.l2, T.l2b, 99, leandro, { x: 540, y: 500 }); }
+  if (pa === "Q2b") { hablar(GL.falta, sole, 1, { x: 800, y: 372, orden: 1 }); di(GL.l2, T.l2b, 99, leandro, { x: 440, y: 612, orden: 2 }); }
   if (pa === "Q2c" && t >= T.rotv - 0.04) ponerGlobo(GL.ult, 540, 420, ent(T.rotv), null, 2);
   if (pa === "Q4") di(GL.m16, T.m16, 99, mauroS, { x: 740, y: 520 });
-  if (pa === "Q4b") { di(GL.g1, T.g1c, T.m17 - 0.06, graciela, { x: 800, y: 500 }); di(GL.l2, T.m17, T.n18 - 0.06, mauroS, { x: 430, y: 390 }); di(GL.n18, T.n18, T.m19 - 0.45, nacho, { x: 740, y: 350 }); di(GL.m19, T.m19, T.rep, mauroS, { x: 490, y: 330 }); }
+  if (pa === "Q4b") { di(GL.g1, T.g1c, T.m17 - 0.06, graciela, { x: 800, y: 500 }); di(GL.l2, T.m17, T.n18 - 0.06, mauroS, { x: 430, y: 390, lado: 62 }); di(GL.n18, T.n18, T.m19 - 0.45, nacho, { x: 740, y: 350 }); di(GL.m19, T.m19, T.rep, mauroS, { x: 520, y: 330, lado: 62 }); }
 }
 // la mano abierta: los dedos para arriba y la palma a la cámara
 function manosAbiertas(t) {
@@ -58,6 +59,7 @@ function manosAbiertas(t) {
     for (const b of per.brazos) { const ab = b.dedo.visible && b.dedo.scale.y > 0.3; b.dedo.visible = ab; for (const o of b.cerrada) o.visible = !ab; if (!ab) continue;
       b.dedo.scale.set(1, 1, 1); per.raiz.updateMatrixWorld(true);
       const w = b.mano.getWorldPosition(new THREE.Vector3()), z = camera.position.clone().sub(w).setY(0).normalize(), der = V3(0, 1, 0).cross(z), canto = (planoActual[0] === "P" && planoActual !== "P3" && planoActual !== "P1b" && (per === mauro)) ? b.s * 0.95 : 0; if (canto) { z.applyAxisAngle(V3(0, 1, 0), canto); der.copy(V3(0, 1, 0).cross(z)); } const inc = canto ? b.s * 0.12 : -b.s * 0.12 + 0.05 * Math.sin(t * 5), arr = V3(0, Math.cos(inc), 0).addScaledVector(der, Math.sin(inc)).normalize();
+      if (planoActual === "Q2c") { arr.set(0.86, -0.1, -0.5).normalize(); z.set(0, 1, 0.25).addScaledVector(arr, -arr.dot(V3(0, 1, 0.25))).normalize(); }   // (r2) palma hacia arriba, apuntando al asiento
       const y = arr.clone().negate(), x = y.clone().cross(z).normalize(); z.copy(x.clone().cross(y)).normalize();
       const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); b.mano.quaternion.copy(b.mano.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q)); b.mano.updateMatrixWorld(true); } }
 }

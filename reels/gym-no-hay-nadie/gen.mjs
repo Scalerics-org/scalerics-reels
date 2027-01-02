@@ -23,13 +23,13 @@ const CORTE = {};
 // P1 · "¿Te falta mucho?" / "La última." / quieto · P1b se abre el plano: la cola. Nacho: "¿La última?" / Sole: "Yo."
 T.g1 = 0.1; T.sube = 1.3; T.l2 = r2(fin("g1") + 0.18); T.p1b = r2(fin("l2") + 0.42); T.n3 = r2(T.p1b + 0.3); T.s4 = r2(fin("n3") + 0.1);
 // P2 · el medio a dos: "Mauro, ¿a qué hora no hay nadie?" / mira a los costados / "A las tres." / "No le digas a nadie." · P2s Sole · P2g Graciela: el mismo gesto
-T.p2 = r2(fin("s4") + 0.46); T.n5 = r2(T.p2 + 0.06); T.m6 = r2(fin("n5") + 0.3); T.m7 = r2(fin("m6") + 0.12);
+T.p2 = r2(fin("s4") + 0.4); T.n5 = r2(T.p2 + 0.06); T.m6 = r2(fin("n5") + 0.3); T.m7 = r2(fin("m6") + 0.12);
 T.p2s = r2(fin("m7") + 0.1); T.m6b = r2(T.p2s + 0.08); T.p2g = r2(T.p2s + 0.72); T.m6c = r2(T.p2g + 0.08);
 // P3 · martes, 15:00: la cola. "¿A vos también te dijo?" / "Que no le dijera a nadie." / todos giran la cabeza / "Ayer no había nadie." · el rótulo de la plata, de a una línea, con la sala llena
 T.p3 = r2(T.p2g + 0.64); T.n8 = r2(T.p3 + 0.46); T.s9 = r2(fin("n8") + 0.06); T.gira = r2(fin("s9") + 0.08); T.m10 = r2(T.gira + 0.74);
-T.rot = r2(fin("m10") + 0.14); T.rotb = r2(T.rot + 0.3); T.rotc = r2(T.rot + 0.64);
+T.rot = r2(fin("m10") + 0.4); T.rotb = r2(T.rot + 0.3); T.rotc = r2(T.rot + 0.64);
 // P4 · el mismo encuadre, vacío y limpio · Walter entra · pausa · "Ahora." · aire · P4d "No le digas a nadie."
-T.p4 = r2(T.rot + 1.96); T.w11 = r2(T.p4 + 0.62); T.m12 = r2(fin("w11") + 0.55); T.p4d = r2(fin("m12") + 0.42); T.m7b = r2(T.p4d + 0.08); T.sting = r2(fin("m7b") + 0.04);
+T.p4 = r2(T.rot + 1.8); T.w11 = r2(T.p4 + 0.62); T.m12 = r2(fin("w11") + 0.55); T.p4d = r2(fin("m12") + 0.42); T.m7b = r2(T.p4d + 0.08); T.sting = r2(fin("m7b") + 0.04);
 const P1 = r2(fin("m7b") + 0.34);
 const P2 = r2(P1 + LEN.nar + 0.1);
 // ---- parte 2 ----
@@ -40,7 +40,7 @@ T.q1i = r2(fin("m13") + 0.12); T.q1j = r2(T.q1i + 1.36); T.toca = r2(T.q1j + 1.2
 // Q2 · martes, 7:00: Graciela le habla a la máquina · silencio · "Dice que pases."
 T.q2 = r2(fin("n14") + 0.1); T.g1b = r2(T.q2 + 0.34); T.m15 = r2(fin("g1b") + 0.88);
 // Q2b · martes, 19:00: "La última." · Q2c corte: ya está parado, le deja el lugar
-T.q2b = r2(fin("m15") + 0.3); T.l2b = r2(T.q2b + 0.3); T.para = r2(fin("l2b") + 0.1); T.rotv = r2(T.para + 0.28);
+T.q2b = r2(fin("m15") + 0.3); T.l2b = r2(T.q2b + 0.4); T.para = r2(fin("l2b") + 0.1); T.rotv = r2(T.para + 0.28);
 // Q3 · la tablet: 40 → 26 · Q3b el plan tranquilo
 T.q3 = r2(T.para + 1.42); T.baja = r2(T.q3 + 0.15); T.tot = r2(T.q3 + 0.95); T.q3b = r2(T.q3 + 2.55); T.total = r2(T.q3b + 0.12);
 // Q4 · jueves, 13:00: nadie · Q4b 13:58: el público · pausa 0,8 · "Es la misma." · sale la burbuja y hace UNA repetición entera: sube temblando, cae, clanc
@@ -131,7 +131,7 @@ const CHIPS = [
   ["s03-chip", T.p3, r2(T.rot - 0.04), "Martes, 15:00.", "", 124],
   ["s04-chip", T.p4, T.p4d, "Martes, 19:00.", "", 124],
   ["s05-chip", r2(P2 + 0.02), T.q1i, "Otro lunes, 19:00.", "verde", 124],
-  ["s05b-chip", T.q1i, r2(T.res - 0.02), "El otro lunes, 18:30.<br>En casa.", "etq dos", 84, 56],
+  ["s05b-chip", T.q1i, r2(T.res - 0.02), "Al lunes siguiente, 18:30.<br>En casa.", "etq dos", 90, 50],
   ["s06-chip", T.q2, T.q2b, "Otro martes, 7:00.", "verde", 124],
   ["s07-chip", T.q2b, T.q3, "Otro martes, 19:00.", "verde", 124],
   ["s08-chip", T.q3, T.q4, "Un mes después.", "verde", 110],
@@ -213,7 +213,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62, izq = 44] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 90px; right: 90px; top: 1046px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 90px; right: 90px; top: 1060px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 156px/1.08 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 30px; margin-top: 4px; }

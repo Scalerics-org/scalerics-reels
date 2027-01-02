@@ -73,3 +73,12 @@ Parte 1 0-21,29 · cartel 21,29-23,72 · parte 2 23,72-49,84 · cierre 2,96. **P
 - **Mp4 de REVISIÓN, el que vale:** 15 fps, 795 cuadros, 02-01 07:51 UTC, posterior al último cambio. Falta el de 30.
 - **Sin hacer:** "Un mes después." antes de los martes (queda solo en la tablet) · silueta extra en Q1 (B1) · "la misma" en recuadro · "¿A vos también te dijo?" con la otra toma · "tres meses" en el plan (B2).
 - **Dudoso:** en el giro de P3 el de celeste queda de perfil contra el borde derecho y la rubia le roza la cara · el pelo de Graciela toca el borde en los push-in · nadie escuchó las voces: primero n3 y m19 · a 30 fps, mirar la repetición (49,0-49,8) y la entrada de Nacho (2,2-2,7).
+
+# Retoque r2 y render FINAL (02-01; mismas voces). Manda sobre lo de arriba
+**53,2 s** · parte 1 0-21,47 · cartel 21,47-23,9 · parte 2 23,9-50,21 · cierre 2,96 · parte 2 + cierre 29,2 s = 55 %. Tiempos en guion.txt.
+- **"¿Te falta mucho?" de Sole** (Q2b): 0,36 s sola y queda mientras Leandro contesta. · **"Ayer no había nadie.":** 0,4 s de aire antes de la plata; la plata, 1,8 s.
+- **Cartel ESTUDIO MAURO:** solo en el cierre, donde no hay chips ni rótulos.
+- Chip "Al lunes siguiente, 18:30. / En casa." (50 px) · "¿A qué hora venís?" 76 px · palma de Leandro hacia arriba sobre el asiento y plano corrido · colas de Q4b entre Sole y Nacho · "la misma." en verde · Nacho pregunta sin levantar la mano · cierre sin zapatillas.
+- **Render FINAL a 30 fps, el que vale:** h264 1080x1920 + aac 48 kHz, 1595 cuadros, 53,17 s, -14,0 LUFS, pico -3,0 dBTP, lineal, 02-01 08:06 UTC, posterior al último cambio (7 min 17 s). `check` 0 errores. Voz-resto mínimo 10,6 LU en ventanas pareadas (4,6 con los máximos del tramo; mediana 25,7); sin voz, máximo -30,8 ("Y era la última ✓").
+- **Mirado en el mp4 de 30:** cada 0,5 s, 8 cuadros por corte y cambio, y cuadro por cuadro 2,13-2,73, 12,6-16,7, 35,0-37,5 y 48,95-50,3. Sin defectos nuevos. La portada no cambió.
+- **Queda:** oír las voces (2,4-3,6 y 48,1-48,8 primero) · "La última." de Leandro tapa la coronilla de Mauro en Q2b · un cuadro de Mauro sin tarjeta al empezar el cierre (50,23) · en P3 la rubia roza al de celeste y las cabezas de los bordes tocan el cuadro · $ 1.400 y el tope de 40, que los mire Juan.
