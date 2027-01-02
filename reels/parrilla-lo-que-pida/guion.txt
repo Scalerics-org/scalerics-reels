@@ -1,0 +1,64 @@
+[guion del guionista, 02-01 · segundos ESTIMADOS · sin narrador Orus, salvo el cartel (Rasalgethi): el chiste va en las burbujas y en una oreja contra un bol; la solución, en la balanza y la interfaz recreada · 52,4 s · parte 1 0-20,8 · cartel 20,8-23,2 · parte 2 23,2-49,6 · cierre 49,6-52,4 · parte 2 + cierre 29,2 s = 56 %]
+[parte 1 · el problema · la cocina de "Parrilla Raúl": la mesada, antes de abrir]
+[0-4,4 · P1 · cuadro 0: "PARRILLAS" gigante (hasta 1,4 s) y después el chip "Miércoles, 18:00." · Fabián a la izquierda, Raúl a la derecha; en el medio, adelante, un bol enorme de chimichurri y un frasco "ORÉGANO" · Fabián ya está preguntando]
+FABIÁN: ¿Cuánto orégano lleva?
+RAÚL: Lo que pida.
+[Fabián mira el bol, baja y le acerca la oreja, sin tocarlo · 0,9 s sin música · Raúl lo mira]
+FABIÁN: No pide nada.
+[4,4-8,0 · P2 · Fabián, todavía con la oreja al lado del bol]
+FABIÁN: ¿Y el ajo?
+RAÚL: Ahí te avisa.
+[6,4 · el MISMO encuadre, por corte · chip "40 minutos después." · Fabián solo, el mentón al ras de la mesada, los ojos clavados en el bol · bajito]
+FABIÁN: ¿Ajo?
+[medio segundo quieto: el bol no contesta]
+[8,0-11,8 · P3 · remate · chip "Jueves. Raúl, libre." · la mesa de Walter: la cazuelita de chimichurri adelante, él con un pan mojado pinchado en el tenedor · mastica y se frena]
+WALTER: Este no es.
+FABIÁN: ¿Qué le falta?
+[pausa de 0,5 s · Walter lo piensa de verdad]
+WALTER: Raúl.
+[Fabián baja los hombros]
+[11,8-14,4 · P4 · chip "Jueves, 21:40." · el encuadre de P1 · Raúl en camisa de playa, lentes de sol en la cabeza y sombrero de paja colgado a la espalda, echando orégano]
+FABIÁN: ¿No estabas libre?
+RAÚL: Estaba.
+[14,4-20,8 · P5 · la plata · el mismo plano; al lado del bol, un plato con un entrecot · Fabián lo mira]
+FABIÁN: ¿Y este cuánto te cuesta?
+[el MISMO audio de P1]
+RAÚL: Lo que pida.
+[Fabián baja y le acerca la oreja al entrecot · 0,6 s]
+RAÚL: El carnicero, Fabián.
+[18,4 · rótulo rojo apagado, primero: "La carne subió: $ 42 por plato" / "El precio, igual" · después, grande: "$ 12.600" / "menos por mes, en 300 platos" · stinger]
+NARRADOR: Una receta escrita más tarde.
+[cartel · 20,8-23,2 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Una receta" / "escrita" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución]
+[23,2-29,4 · Q1 · chip "Otro miércoles, 18:00." · el MISMO encuadre de P1; el bol está arriba de una balanza con visor grande: "0 g" · los MISMOS audios]
+FABIÁN: ¿Cuánto orégano lleva?
+RAÚL: Lo que pida.
+[Raúl echa orégano a ojo, seguro · el visor sube: 4, 9, 12 g, y se queda · Fabián va a bajar la oreja, ve el número y se frena]
+FABIÁN: Pide doce gramos.
+[Raúl, orgulloso, sin sorpresa]
+RAÚL: ¿Viste que pedía?
+[rótulo verde: "Su mano," / "anotada ✓"]
+[29,4-36,0 · Q2 · chip "Jueves. Raúl, libre." · el MISMO encuadre: Fabián solo con el bol, la balanza y la tablet en el atril (0,8 s) · la tablet a pantalla llena (2,0 s): "Chimichurri de Raúl" · "Para 1 litro" · "Orégano" · "12 g" gigante · "Paso 3 de 6"]
+[32,2 · la mesa de Walter, el MISMO plano de P3 · mastica y se le abren los ojos]
+WALTER: Este es.
+[mira para la parrilla, feliz]
+WALTER: ¡Vino Raúl!
+FABIÁN: Está libre.
+[Walter mira la cazuelita y vuelve a morder · rótulo verde: "Sale igual," / "lo haga quien lo haga"]
+[36,0-41,6 · Q3 · chip "Viernes, 18:00." · el plano de P5, Raúl de delantal, el entrecot y la tablet · el MISMO audio]
+FABIÁN: ¿Y este cuánto te cuesta?
+[Fabián ya está bajando la oreja al entrecot · la tablet a pantalla llena (2,3 s): "Entrecot con papas" · "Te cuesta" · "$ 410" gigante · "Antes: $ 368" · aviso: "Subió $ 42. ¿Revisás el precio?"]
+RAÚL: Cuatrocientos diez.
+[Fabián, a mitad de camino, se endereza como si nada]
+[41,6-49,6 · Q4 · remate final · chip "Otro jueves. Raúl, libre." · el encuadre de P1 · Fabián con el bol; entra Raúl por la derecha, otra vez de camisa de playa · el MISMO audio de P4]
+FABIÁN: ¿No estabas libre?
+RAÚL: Pasaba.
+[Raúl señala el bol con la cabeza]
+RAÚL: ¿Qué te pide?
+[Fabián baja la oreja al bol, igual que en P1 · 0,9 s sin música · una burbujita en el aceite: glup]
+FABIÁN: Que te vayas.
+[se miran · Raúl se saca los lentes de la cabeza, baja él también y escucha · 0,9 s]
+RAÚL: Tiene razón.
+[se pone los lentes y se va; Fabián saluda con la mano]
+[cierre · 49,6-52,4 · Raúl a cámara, de delantal, el bol al lado · tarjeta "Comentá" / "RECETA" (en el recuadro verde) / "y te mando cómo funciona para tu parrilla" · los últimos 1,9 s, abajo: "Recetas y costos a tu medida" / "scalerics.com" en verde]
+RAÚL: Comentá RECETA y te mando cómo funciona. [el resto va en la tarjeta]
