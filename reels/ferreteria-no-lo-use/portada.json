@@ -1,0 +1,19 @@
+{
+ "t": 3.62,
+ "chica": "Vengo a devolverlo.",
+ "grande": "¿Lo usaste?",
+ "sello": "FERRETERÍAS",
+ "acento": "#5ce611",
+ "sello_color": "#5ce611",
+ "zoom": 1.0,
+ "foco": "30%",
+ "velo": "11,18,32",
+ "fondo": "#0b1220; } .marca { bottom: 318px !important; } :root { --nada: 0",
+ "fondo_limpio": "portada-src/fondo-limpio.png",
+ "interlineado": 1.06,
+ "separacion": 16,
+ "escala_grande": 0.95,
+ "sello_top": "314px",
+ "titulo_bottom": "400px",
+ "nota": "fondo limpio: bash partes/portada.sh (P1 a 3,62 s, en plena sacudida, con cámara propia). Ni Susana ni el estante: queman los remates."
+}
