@@ -1,0 +1,54 @@
+[guion del guionista, 02-01 · segundos ESTIMADOS (el constructor los cambia por los reales) · sin narrador Orus, salvo la toma del cartel (Rasalgethi) · 51,2 s · parte 1 0-19,6 · cartel 19,6-22,0 · parte 2 22,0-48,2 · cierre 48,2-51,2 · parte 2 + cierre 29,2 s = 57 %]
+[parte 1 · el problema · la puerta de Súper Héctor]
+[0-5,3 · P1 · cuadro 0: "DISTRIBUIDORAS" gigante arriba (hasta 1,4 s) y después el chip "Martes, 10:00." · la puerta del súper · a la izquierda, Héctor, con la boina, muy tranquilo; a la derecha, el Ruso, que ya está hablando; entre los dos, en el piso, doce cajas "FIDEOS" con la etiqueta "12 cajas" · atrás, en la puerta, un cartel crema]
+RUSO: ¿Está el que paga?
+[Héctor mira para adentro, de buena fe, y vuelve]
+HÉCTOR: No está.
+RUSO: ¿Y vos quién sos?
+[pausa de 0,6 s, los dos quietos · Héctor, amable]
+HÉCTOR: El que recibe.
+[5,3-10,6 · P2 · chip "Jueves, 10:00." · el MISMO encuadre, por corte · en el piso quedan seis cajas: "Quedan 6" · el MISMO audio de P1 las dos veces]
+RUSO: ¿Está el que paga?
+HÉCTOR: No está.
+[inserto, sin voz (1,3 s): el cartel de la puerta a pantalla llena: "ATENDIDO POR / SU DUEÑO", y abajo el dibujo de un señor de boina y lentes, sonriente: es Héctor]
+[vuelve el encuadre · el Ruso mira el cartel y mira a Héctor; Héctor mira el cartel · pausa de 0,7 s]
+HÉCTOR: Hoy no.
+[10,6-16,9 · P3 · chip "Lunes, 10:00." · el MISMO encuadre · en el piso ya no hay cajas: "Quedan 0" · en el lugar del Ruso está Rubén en persona: se conocen hace veinte años]
+RUBÉN: Héctor.
+[pausa larga, 0,9 s · música cortada · Héctor no se mueve: solo los ojos, a un lado y al otro · el MISMO audio de P1]
+HÉCTOR: No está.
+[0,5 s · Rubén asiente, despacio]
+RUBÉN: Decile que vine.
+[pausa de 0,5 s · Héctor, sincero]
+HÉCTOR: Se va a alegrar.
+[16,9-19,6 · P4 · sin voz · corte: el costado crema del camión, que dice "DISTRIBUIDORA RUBÉN", llena el fondo · Rubén y el Ruso de frente, hombro con hombro, mirando a la puerta · el Ruso lo mira; Rubén no · rótulo rojo apagado (2,5 s): "12 cajas sin cobrar" / "$ 26.400" / "y 2 vueltas de más: $ 8.400" · stinger]
+NARRADOR: Un link de pago más tarde.
+[cartel · 19,6-22,0 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un link" / "de pago" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución]
+[22,0-28,6 · Q1 · chip "Lunes, 17:00." · el MISMO encuadre, el piso vacío, sin etiqueta · el Ruso con el celular en la mano]
+RUSO: ¿El celular del que paga?
+[el celular del Ruso a pantalla llena (1,9 s): "Súper Héctor" · "El que recibe" / "Héctor ✓" · "El que paga" / "09• ••• •14", que se escribe solo · botón [Mandar prueba] → el dedo toca → "Enviada ✓"]
+[vuelve el encuadre · silencio · el bolsillo de Héctor vibra y se ilumina de verde (1,2 s) · los dos bajan la mirada al bolsillo · los dos la suben]
+HÉCTOR: Me lo dejó.
+[0,8 s en silencio · el Ruso lo da por bueno]
+[28,6-33,2 · Q2 · sin voz · chip "Lunes, 18:00." · Héctor solo, de pecho, con el celular en la mano: mira a un lado, mira al otro, nadie (1,1 s) · el celular a pantalla llena (3,5 s): "Distribuidora Rubén" · "Tu pedido sale mañana" / "12 cajas de fideos" · enorme: "$ 26.400" · botones [Pagar ahora] [Ya transferí] → el dedo toca [Pagar ahora] → enorme, en verde: "Pagado ✓" · "Lunes, 18:04"]
+[33,2-36,0 · Q3 · sin voz · chip "Martes, 7:50." · la tablet del depósito a pantalla llena: "Reparto del martes · 16 pedidos" · enorme en verde: "14 pagados" / "antes de salir" · "Súper Héctor · Pagado ✓" · "Pagan al recibir: 2"]
+[36,0-42,0 · Q4 · chip "Martes, 10:00." · el MISMO encuadre del cuadro 0: las doce cajas en el piso, el Ruso sin papeles en la mano]
+RUSO: ¿Está el que recibe?
+[Héctor mira para adentro, igual que en P1 · el MISMO audio]
+HÉCTOR: No está.
+[el MISMO audio de P1]
+RUSO: ¿Y vos quién sos?
+[pausa de 0,7 s · Héctor se para derecho, orgulloso]
+HÉCTOR: El que paga.
+[0,9 s · rótulo verde desde el final de la frase: "$ 26.400 cobrado ✓" / "Vueltas de más: 0"]
+[42,0-48,2 · Q5 · remate final · chip "El depósito, 11:30." · el MISMO encuadre, en el depósito: en el lugar de Héctor está Rubén; en el lugar del Ruso, un hombre que no vimos nunca, con chip chico y guía "Su proveedor"; entre los dos, una pila de cajas; atrás, un cartel igual al del súper: "ATENDIDO POR SU DUEÑO", con el dibujo de un pelado de bigote]
+PROVEEDOR: ¿Está el que paga?
+[Rubén mira para adentro, igual que Héctor]
+RUBÉN: No está.
+PROVEEDOR: ¿Y vos quién sos?
+[pausa de 1,0 s, sin música · los ojos de Rubén van al cartel y vuelven]
+RUBÉN: El que cobra.
+[0,6 s en silencio, los dos quietos]
+[cierre · 48,2-51,2 · Rubén a cámara, el cartel y el depósito atrás · tarjeta "Comentá" / "PAGADO" (en el recuadro verde) / "y te mando cómo funciona para tu distribuidora" · los últimos 1,8 s, abajo: "El total le llega antes, al que paga" / "scalerics.com" en verde]
+RUBÉN: Comentá PAGADO y te mando cómo funciona. [el resto va en la tarjeta]
