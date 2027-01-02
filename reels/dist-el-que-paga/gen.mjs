@@ -36,11 +36,11 @@ const P2 = r2(P1 + Math.max(2.2, LEN.nar + 0.33));
 T.q1 = P2; T.u10 = r2(P2 + 0.14); T.q1c = r2(fin("u10") + 0.18); T.tipea = r2(T.q1c + 0.3); T.toc1 = r2(T.q1c + 1.36); T.q1v = r2(T.toc1 + 0.72);
 T.vib = r2(T.q1v + 0.3); T.baja = r2(T.vib + 0.28); T.h11 = r2(T.vib + 1.5); T.q2 = r2(fin("h11") + 0.85);
 // Q2 · Héctor solo · Q2c el total → Pagado
-T.q2c = r2(T.q2 + 1.06); T.toc2 = r2(T.q2c + 1.7); T.pago = r2(T.toc2 + 0.35); T.q3 = r2(T.pago + 1.2);   // (r1) la pantalla cambia cuando el dedo ya salió
+T.q2c = r2(T.q2 + 1.06); T.toc2 = r2(T.q2c + 2.0); T.pago = r2(T.toc2 + 0.35); T.q3 = r2(T.pago + 1.2);   // (r1) la pantalla cambia cuando el dedo ya salió
 // Q3 · la tablet
 T.fila = r2(T.q3 + 0.8); T.q4 = r2(T.q3 + 2.4);
 // Q4 · la misma escena al revés
-T.u12 = r2(T.q4 + 0.08); T.h2d = r2(fin("u12") + 0.15); T.u3d = r2(fin("h2d") + 0.3); T.h13 = r2(fin("u3d") + 0.7); T.rotv = r2(fin("h13") + 0.04); T.q5 = r2(T.rotv + 1.35);
+T.u12 = r2(T.q4 + 0.08); T.h2d = r2(fin("u12") + 0.15); T.u3d = r2(fin("h2d") + 0.3); T.h13 = r2(fin("u3d") + 0.7); T.rotv = r2(fin("h13") + 0.04); T.q5 = r2(T.rotv + 1.6);
 // Q5 · a Rubén le preguntan lo mismo
 T.p14 = r2(T.q5 + 0.3); T.r15 = r2(fin("p14") + 0.15); T.p16 = r2(fin("r15") + 0.3); T.r17 = r2(fin("p16") + 1.0);
 // C · Rubén a cámara
@@ -233,7 +233,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
     P .caja { position: absolute; left: 90px; right: 90px; top: 1432px; padding: 14px 12px 22px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 50px/1.2 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 8px; font: 800 78px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
-    html: `      <div class="caja"><div class="a">Sabés quién pagó</div><div class="a">antes de cargar el camión</div><div class="b">scalerics.com</div></div>`,
+    html: `      <div class="caja"><div class="a">Sistema a medida: sabés</div><div class="a">quién pagó antes de cargar</div><div class="b">scalerics.com</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.85 }, { scale: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: true }, 0.0);
       tl.fromTo(q(".b"), { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);`,
   });
@@ -293,7 +293,7 @@ corte(T.q1v, -48); aire(T.q1v, T.q2, -56); s("sfx/vibra.wav", T.vib, 0, { techo:
 lleno(T.q2 - 0.02, r2(T.u3d + LEN.u3 + 0.02), 4.0, -42, { fi: 0.12, fin: 0.03, duck: [[T.q2, r2(T.q4 - 0.05), -SUBE], [r2(T.q2c - 0.1), r2(T.q2c + 1.0), 0.25, 0.2], [r2(T.toc2 - 0.3), r2(T.toc2 + 0.5), 0.12, 0.2], [r2(T.q3 - 0.2), r2(T.q3 + 2.0), 0.15, 0.2]] }); aire(T.u3d + LEN.u3, T.rotv, -56); lleno(T.rotv - 0.02, r2(T.p16 + LEN.p16 + 0.02), 2.0, -42, { fi: 0.05, fin: 0.03 }); corte(T.q2, -46); calle(T.q2, T.q2c, -48); ropa(T.q2 + 0.12, -44);
 corte(T.q2c, -47); vibra(T.q2c - 0.02, 0.35, -40); pop(T.q2c + 0.1, -42); toque(T.toc2, -37); ding(T.pago + 0.02, -37);
 corte(T.q3, -46); pop(T.q3 + 0.1, -41); pop(T.fila, -39);
-corte(T.q4, -46); calle(T.q4, T.q5, -48); voz("u12", T.u12, 0.5); voz("h2", T.h2d, 0.5); voz("u3", T.u3d, 0.5); ropa(T.h13 - 0.45, -44); voz("h13", T.h13, 0.5); pop(T.rotv + 0.03, -38);
+corte(T.q4, -46); calle(T.q4, r2(T.u3d + LEN.u3 - 0.06), -48); calle(T.rotv, T.q5, -48); voz("u12", T.u12, 0.5); voz("h2", T.h2d, 0.5); voz("u3", T.u3d, 0.5); ropa(T.h13 - 0.45, -44); voz("h13", T.h13, 0.5); pop(T.rotv + 0.03, -38);
 corte(T.q5, -46); pop(T.q5 + 0.27, -42); voz("p14", T.p14, 0.5); voz("r15", T.r15, 0.5); voz("p16", T.p16, 0.5); aire(T.p16 + LEN.p16, T.c, -56); voz("r17", T.r17, 0.5);
 // C · Rubén a cámara
 lleno(T.c - 0.02, DUR, 8.0, -40, { fi: 0.1, fin: 0.25 });

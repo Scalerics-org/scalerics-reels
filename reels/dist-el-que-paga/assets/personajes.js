@@ -837,7 +837,7 @@ export function crearPersonaje(cfg) {
     const T = S.clone().addScaledVector(dir, d);
     _f.copy(T).sub(_e).normalize();
     hueso(b.sup1, S, _u, L1, RB * rbK, RB * rbK);
-    b.codo.position.copy(_e); b.codo.scale.setScalar(RB * 1.03 * rbK); b.bola.scale.setScalar(RB * 1.12 * rbK);
+    b.codo.position.copy(_e); b.codo.scale.setScalar(RB * (c.mangas === "largas" ? 1.03 : 0.92) * rbK); b.bola.scale.setScalar(RB * 1.12 * rbK);
     hueso(b.ante, _e, _f, L2 * (rbK > 1 ? 0.9 : 0.98), RB * 0.85 * rbK, RB * 0.85 * rbK);
     if (b.puno) { b.puno.position.copy(_e).addScaledVector(_f, L2 * (rbK > 1 ? 0.88 : 0.9)); b.puno.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), _f); b.puno.scale.setScalar(RB * 0.95 * rbK); }
     b.mano.position.copy(T);

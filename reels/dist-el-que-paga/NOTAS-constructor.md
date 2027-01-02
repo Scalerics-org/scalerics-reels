@@ -72,3 +72,13 @@ Voz-resto mínimo 13,0 LU (12,3 con los máximos del tramo; mediana 22,3); sin v
 - **Mp4 de REVISIÓN, el que vale:** 15 fps, 772 cuadros, 51,47 s, 02-01 04:26 UTC, posterior al último cambio. `check` 0 errores. Falta el de 30: `bash paso10.sh`.
 - **Sin hacer:** guion 6, 7, 8 y 9 (el informe dice dejarlos, o son de publicación) · guion 11 (ideas.md, es del coordinador) · u10 y h11: falta oírlas, no se tocaron.
 - **Dudoso:** nadie escuchó las voces (primero r18 "Comentá" y u1, que pasó por el cambio de tono) · "Su proveedor" tapa el chaleco · la primera línea y el sello de la portada, con la pila más baja.
+
+# Retoque r2 (02-01; mismas voces). Manda sobre lo de arriba
+**51,97 s** · parte 1 0-19,89 · cartel 19,89-22,09 · parte 2 22,09-48,85 · cierre 3,12 · **parte 2 + cierre 29,88 s = 57 %**.
+- **Ruso:** boca cerrada visible de tres cuartos (`barbaBigote: false`: la regla de `ojoLejano` escondía la línea); codo fino con manga corta (sin el borde mordido); chaleco y franjas en `MeshLambertMaterial` (la rayita negra salía del mapa de entorno). Portada rehecha con eso.
+- **Cierre:** "Sistema a medida: sabés / quién pagó antes de cargar".
+- **Push-in de Q4** más corto (3,5-3,8 %): la boina queda a ~12 px del borde. Rótulo "cobrado" con 0,25 s más (1,6 s).
+- **Sonido:** en la pausa antes de "El que paga." se cortan la música y la calle. Aviso de pago, 0,3 s más antes del toque (2,0 s). Voz-resto mínimo 13,3 LU (12,3 con máximos del tramo; mediana 22,9); sin voz, máximo -31,1.
+- **Render FINAL a 30 fps, el que vale** (02-01 04:43 UTC, posterior al último cambio): h264 1080x1920 + aac 48 kHz, 1560 cuadros, 52,00 s, -14,0 LUFS, pico -2,6 dBFS (-3,0 dBTP según loudnorm), lineal. `check` 0 errores. Mirado cada 0,5 s y 8 cuadros seguidos por corte y cambio: sin defectos nuevos.
+- **Sin hacer (BAJA de arte 6, 7, 8 y 9):** pata de la estantería bajo el puño del proveedor, escalón en la punta de las burbujas, patilla de los anteojos de perfil, "Martes, 10:00." cerca de las etiquetas en la portada.
+- **Queda:** oír "Comentá PAGADO" (48,9), u1 (0,2), u10 (22,2) y h11 (27,5).

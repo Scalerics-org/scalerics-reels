@@ -77,7 +77,7 @@ function globos(t, pa) {
   if (pa === "P4") rot("plata", T.plata, 1420);
   if (pa === "Q1") habla("u10", ruso, T.u10);
   if (pa === "Q1v") habla("h11", hector, T.h11);
-  if (pa === "Q4") { habla("u12", ruso, T.u12, { hasta: T.h2d - 0.04 }); habla("h2", hector, T.h2d, { hasta: T.u3d - 0.04 }); habla("u3", ruso, T.u3d, { hasta: T.h13 - 0.04 }); habla("h13", hector, T.h13, { minY: 398 }); rot("cobrado", T.rotv, 200); }
+  if (pa === "Q4") { habla("u12", ruso, T.u12, { hasta: T.h2d - 0.04 }); habla("h2", hector, T.h2d, { hasta: T.u3d - 0.04 }); habla("u3", ruso, T.u3d, { hasta: T.h13 - 0.04 }); habla("h13", hector, T.h13, { minY: 398 }); rot("cobrado", T.rotv, 190); }
   if (pa === "Q5") { habla("u1", prove, T.p14, { hasta: T.r15 - 0.04 }); habla("h2", ruben, T.r15, { hasta: T.p16 - 0.04 }); habla("u3", prove, T.p16, { hasta: T.r17 - 0.3 }); habla("r17", ruben, T.r17); if (t < T.q5 + 2.2) { const [x, y] = objPx(prove.cuerpo, V3(0, 0.24, 0.3)); rot("prov", T.q5 + 0.2, y, x); } }
 }
 window.__tresRender = renderAt;

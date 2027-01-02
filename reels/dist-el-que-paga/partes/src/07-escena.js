@@ -40,7 +40,7 @@ const PLANOS = [
   ["Q2", T.q2, fijo(T.q2, CAM_2, T.q2c, 0.04)],
   ["Q2c", T.q2c, "cel"],
   ["Q3", T.q3, "cel"],
-  ["Q4", T.q4, [[T.q4, ...CAM_E], [T.h13 - 0.1, ...push(CAM_E, 0.02, 0)], [T.h13 + 0.4, ...baja(hacia(push(CAM_E, 0.02, 0), VX - LX * 0.4, VER + 1.3, 0.055), 0.07)], [T.q5, ...baja(hacia(push(CAM_E, 0.02, 0), VX - LX * 0.4, VER + 1.3, 0.065), 0.07)]]],
+  ["Q4", T.q4, [[T.q4, ...CAM_E], [T.h13 - 0.1, ...push(CAM_E, 0.02, 0)], [T.h13 + 0.4, ...baja(hacia(push(CAM_E, 0.02, 0), VX - LX * 0.62, VER + 1.3, 0.035), 0.07)], [T.q5, ...baja(hacia(push(CAM_E, 0.02, 0), VX - LX * 0.62, VER + 1.3, 0.038), 0.07)]]],
   ["Q5", T.q5, [[T.q5, ...CAM_ED], [T.r17 - 0.1, ...push(CAM_ED, 0.02, 0)], [T.r17 + 0.4, ...hacia(push(CAM_ED, 0.02, 0), -LX * 0.4, 1.25, 0.055)], [T.c, ...hacia(push(CAM_ED, 0.02, 0), -LX * 0.4, 1.25, 0.065)]]],
   ["C", T.c, fijo(T.c, CAM_C, DUR, 0.03)],
 ];

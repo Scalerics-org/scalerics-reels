@@ -1,4 +1,4 @@
-> **r1 (02-01), manda sobre lo de abajo:** chips de Q1 y Q2 "Otro lunes, 17:00." y "Otro lunes, 18:04."; rótulo de P4 "6 días sin cobrar / $ 26.400 / y 2 vueltas de más: $ 8.400"; cierre "Sabés quién pagó / antes de cargar el camión"; rótulo verde de Q4 arriba, fuera de la pila.
+> **r1 (02-01), manda sobre lo de abajo:** chips de Q1 y Q2 "Otro lunes, 17:00." y "Otro lunes, 18:04."; rótulo de P4 "6 días sin cobrar / $ 26.400 / y 2 vueltas de más: $ 8.400"; cierre "Sistema a medida: sabés / quién pagó antes de cargar" (r2); rótulo verde de Q4 arriba, fuera de la pila.
 
 # dist-el-que-paga · plan · DISTRIBUIDORAS, dolor + solución (3D real), ~51,2 s estimados
 

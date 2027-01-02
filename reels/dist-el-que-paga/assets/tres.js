@@ -535,7 +535,7 @@ const push = (c, k, dfov = 1) => [lerp(c[0], c[3], k), lerp(c[1], c[4], k), lerp
 // LOS PERSONAJES
 // =====================================================================================================
 const mkP = (cfg) => crearPersonaje({ ...cfg, dedos: true, labioContorno: true, parpadeoCada: 999, parpadeoDur: 0.08, parpadeosExtra: [] });
-const ruso = mkP({ ...ELENCO.ruso, peloRapado: 0xd3ad66, bocaEl: -0.37, bocaK: 1.02, mejillasBajas: true, chaleco: null, camisa: 0x2b4775, cuello: 0x2b4775, pantalon: 0x7a7362 });
+const ruso = mkP({ ...ELENCO.ruso, barbaBigote: false, peloRapado: 0xd3ad66, bocaEl: -0.37, bocaK: 1.02, mejillasBajas: true, chaleco: null, camisa: 0x2b4775, cuello: 0x2b4775, pantalon: 0x7a7362 });
 const ruben = mkP({ ...ELENCO.ruben, pantalon: 0x8b8678, bocaFina: 0.008, cejaK: 1.03 });
 const HEC_CAMP = 0xefeee5, HEC_CUE = C.navy3;   // campera crema con cuello navy (celeste se perdía contra el frente)
 const hector = mkP({ ...ELENCO.hector, cuello: null, chaleco: null, sinPatillas: true, lentesCerca: 1.13, lentesR: 0.082, pantalon: 0x6d7f9c, campera: { color: HEC_CAMP, cuello: HEC_CUE, cierre: HEC_CUE, abierta: true } });
@@ -548,11 +548,11 @@ for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMes
   const G0 = 0.34, N = 96, F = 20, rv = (y, ex = 0) => rT(y) * lerp(1.07, 1.02, sg(y, 0.36, 0.49)) + 0.008 + ex, pt = (a, y, ex = 0) => V3(Math.sin(a) * rv(y, ex), y, Math.cos(a) * rv(y, ex) * 0.86), ss = (u) => u * u * (3 - 2 * u);
   const top = (a) => { const f = a > Math.PI ? Math.PI * 2 - a : a; return f < 1.57 ? lerp(0.49, 0.29, ss(sg(f, 0.72, 1.5))) : lerp(0.29, 0.43, ss(sg(f, 1.64, 2.36))); }, pos = [], idx = [];
   for (let i = 0; i <= N; i++) { const a = lerp(G0, Math.PI * 2 - G0, i / N), yt = top(a); for (let j = 0; j <= F; j++) { const v = pt(a, lerp(-0.04, yt, j / F)); pos.push(v.x, v.y, v.z); if (i < N && j < F) { const e = i * (F + 1) + j, d = e + F + 1; idx.push(e, d, e + 1, d, d + 1, e + 1); } } }
-  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const vm = mat(MARCA.g, 0.8, { side: THREE.DoubleSide }); ruso.cuerpo.add(mesh(g, vm));
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const vm = new THREE.MeshLambertMaterial({ color: MARCA.g, side: THREE.DoubleSide, emissive: MARCA.g, emissiveIntensity: 0.17 }); ruso.cuerpo.add(mesh(g, vm));   // (r2) Lambert: sin el mapa de entorno, que dejaba una rayita negra vertical en la costura de sus caras
   const A1 = Math.PI * 2 - G0, B = []; for (let j = 0; j < 12; j++) B.push(pt(G0, lerp(-0.04, 0.485, j / 12), 0.003)); for (let i = 0; i <= N; i++) { const a = lerp(G0, A1, i / N); B.push(pt(a, top(a), 0.003)); } for (let j = 11; j >= 0; j--) B.push(pt(A1, lerp(-0.04, 0.485, j / 12), 0.003)); for (let i = N - 2; i > 1; i -= 2) B.push(pt(lerp(G0, A1, i / N), -0.04, 0.003));
   ruso.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(B, true, "centripetal"), 420, 0.0105, 8, true), mat(MARCA.gd, 0.8)));
   // las dos franjas crema, pegadas a la pieza
-  { const fm = mat(C.cr, 0.35, { emissive: 0xefeee5, emissiveIntensity: 0.15, side: THREE.DoubleSide }); for (const y of [0.13, 0.25]) { const q = [], k2 = []; for (let i = 0; i <= 80; i++) { const a = lerp(G0 + 0.03, Math.PI * 2 - G0 - 0.03, i / 80); for (const dy of [-0.024, 0, 0.024]) { const v = pt(a, y + dy, 0.006); q.push(v.x, v.y, v.z); } if (i < 80) for (const c of [0, 1]) { const e = i * 3 + c; k2.push(e, e + 3, e + 1, e + 3, e + 4, e + 1); } } const fg = new THREE.BufferGeometry(); fg.setAttribute("position", new THREE.Float32BufferAttribute(q, 3)); fg.setIndex(k2); fg.computeVertexNormals(); ruso.cuerpo.add(mesh(fg, fm)); } }
+  { const fm = new THREE.MeshLambertMaterial({ color: C.cr, emissive: 0xefeee5, emissiveIntensity: 0.3, side: THREE.DoubleSide }); for (const y of [0.13, 0.25]) { const q = [], k2 = []; for (let i = 0; i <= 80; i++) { const a = lerp(G0 + 0.03, Math.PI * 2 - G0 - 0.03, i / 80); for (const dy of [-0.024, 0, 0.024]) { const v = pt(a, y + dy, 0.006); q.push(v.x, v.y, v.z); } if (i < 80) for (const c of [0, 1]) { const e = i * 3 + c; k2.push(e, e + 3, e + 1, e + 3, e + 4, e + 1); } } const fg = new THREE.BufferGeometry(); fg.setAttribute("position", new THREE.Float32BufferAttribute(q, 3)); fg.setIndex(k2); fg.computeVertexNormals(); ruso.cuerpo.add(mesh(fg, fm)); } }
   for (const y of [0.19, 0.07]) { const b = mesh(new THREE.SphereGeometry(1, 16, 12), mat(MARCA.cr, 0.45)); b.position.copy(pt(G0 + 0.09, y, 0.006)); b.scale.set(0.016, 0.016, 0.009); b.rotation.y = G0 + 0.09; ruso.cuerpo.add(b); }
 }
 // (r1) la campera de Héctor, rehecha: una sola pieza del ruedo al cuello, siempre por afuera de la camisa (la de personajes.js terminaba adentro del torso y la camisa la atravesaba)
@@ -718,7 +718,7 @@ const PLANOS = [
   ["Q2", T.q2, fijo(T.q2, CAM_2, T.q2c, 0.04)],
   ["Q2c", T.q2c, "cel"],
   ["Q3", T.q3, "cel"],
-  ["Q4", T.q4, [[T.q4, ...CAM_E], [T.h13 - 0.1, ...push(CAM_E, 0.02, 0)], [T.h13 + 0.4, ...baja(hacia(push(CAM_E, 0.02, 0), VX - LX * 0.4, VER + 1.3, 0.055), 0.07)], [T.q5, ...baja(hacia(push(CAM_E, 0.02, 0), VX - LX * 0.4, VER + 1.3, 0.065), 0.07)]]],
+  ["Q4", T.q4, [[T.q4, ...CAM_E], [T.h13 - 0.1, ...push(CAM_E, 0.02, 0)], [T.h13 + 0.4, ...baja(hacia(push(CAM_E, 0.02, 0), VX - LX * 0.62, VER + 1.3, 0.035), 0.07)], [T.q5, ...baja(hacia(push(CAM_E, 0.02, 0), VX - LX * 0.62, VER + 1.3, 0.038), 0.07)]]],
   ["Q5", T.q5, [[T.q5, ...CAM_ED], [T.r17 - 0.1, ...push(CAM_ED, 0.02, 0)], [T.r17 + 0.4, ...hacia(push(CAM_ED, 0.02, 0), -LX * 0.4, 1.25, 0.055)], [T.c, ...hacia(push(CAM_ED, 0.02, 0), -LX * 0.4, 1.25, 0.065)]]],
   ["C", T.c, fijo(T.c, CAM_C, DUR, 0.03)],
 ];
@@ -804,7 +804,7 @@ function globos(t, pa) {
   if (pa === "P4") rot("plata", T.plata, 1420);
   if (pa === "Q1") habla("u10", ruso, T.u10);
   if (pa === "Q1v") habla("h11", hector, T.h11);
-  if (pa === "Q4") { habla("u12", ruso, T.u12, { hasta: T.h2d - 0.04 }); habla("h2", hector, T.h2d, { hasta: T.u3d - 0.04 }); habla("u3", ruso, T.u3d, { hasta: T.h13 - 0.04 }); habla("h13", hector, T.h13, { minY: 398 }); rot("cobrado", T.rotv, 200); }
+  if (pa === "Q4") { habla("u12", ruso, T.u12, { hasta: T.h2d - 0.04 }); habla("h2", hector, T.h2d, { hasta: T.u3d - 0.04 }); habla("u3", ruso, T.u3d, { hasta: T.h13 - 0.04 }); habla("h13", hector, T.h13, { minY: 398 }); rot("cobrado", T.rotv, 190); }
   if (pa === "Q5") { habla("u1", prove, T.p14, { hasta: T.r15 - 0.04 }); habla("h2", ruben, T.r15, { hasta: T.p16 - 0.04 }); habla("u3", prove, T.p16, { hasta: T.r17 - 0.3 }); habla("r17", ruben, T.r17); if (t < T.q5 + 2.2) { const [x, y] = objPx(prove.cuerpo, V3(0, 0.24, 0.3)); rot("prov", T.q5 + 0.2, y, x); } }
 }
 window.__tresRender = renderAt;
