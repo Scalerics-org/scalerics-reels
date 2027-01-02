@@ -378,6 +378,8 @@
 
 ## En curso
 <!-- corrida-activa: 2027-01-02T03:13 -->
+- 02-01 · `dist-el-que-paga` · Distribuidoras · Sistema a medida de pago antes de la entrega (el comercio ve la fecha y el total del pedido en el celular y lo paga antes de que salga el camión; el chofer ve "Pagado" y no cobra en la puerta) · Línea "ANTES QUE TODO", completo con Rubén, el Ruso y Héctor: el camión en la puerta, "¿Está el que paga?" / "No está." / "¿Y vos quién sos?" / pausa / "El que recibe." · remate final invertido: el proveedor le cobra a Rubén · en curso (corrida 02-01, 03:10 UTC)
+- 02-01 · `ferreteria-no-lo-use` · Ferreterías y corralones · Alquiler de herramientas online (reserva por día desde el celular, pago y devolución con fecha; panel de lo que está afuera) · Línea "ANTES QUE TODO", completo con Gustavo y Walter: lunes, "Vengo a devolver el taladro. No lo usé." y le cae polvo de ladrillo · en curso (corrida 02-01, 03:10 UTC)
 
 
 
