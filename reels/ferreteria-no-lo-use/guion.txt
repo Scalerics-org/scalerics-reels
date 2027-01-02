@@ -1,0 +1,48 @@
+[guion del guionista, 02-01 · segundos ESTIMADOS · sin narrador Orus, salvo la toma del cartel (Rasalgethi): el chiste va en las burbujas y en el polvo; la solución va en la interfaz recreada (el celular de Walter, la tablet del mostrador) · 51,9 s · parte 1 0-18,5 · cartel 18,5-20,9 · parte 2 20,9-48,9 · cierre 48,9-51,9 · parte 2 + cierre 31,0 s = 60 %]
+[parte 1 · el problema · "Materiales Gustavo", el mostrador]
+[0-4,8 · P1 · cuadro 0: "FERRETERÍAS" gigante arriba (hasta 1,5 s) y después el chip "Lunes, 9:00." · Walter a la izquierda, Gustavo a la derecha atrás del mostrador; entre los dos, grande, la caja de cartón del taladro, con una solapa abierta · Walter tiene polvo de ladrillo en el pelo y en los hombros, y no se da cuenta · ya está hablando]
+WALTER: Vengo a devolver el taladro.
+GUSTAVO: ¿Lo usaste?
+[pausa de 0,6 s · Walter niega con la cabeza: con cada sacudida le cae polvo de ladrillo del pelo]
+WALTER: No.
+[1,0 s en silencio · el polvo termina de caer sobre la caja · Gustavo lo sigue con los ojos]
+[4,8-7,9 · P2 · Gustavo solo, de frente · como al pasar, sin trampa en la voz]
+GUSTAVO: ¿Y qué tal anda?
+[Walter solo, feliz]
+WALTER: ¡Una maravilla!
+[0,8 s en silencio, sin música · a Walter se le va apagando la sonrisa: se oyó]
+[7,9-10,9 · P3 · por corte, el MISMO encuadre · en el lugar de Walter está Susana, chorreando de la cabeza a los pies; en el mostrador, la caja de una hidrolavadora con un charquito abajo · chip "Lunes, 9:10." · Susana niega con la cabeza: saltan gotas]
+SUSANA: Ni la mojé.
+[plic, plic · Gustavo mira el charquito]
+[10,9-14,0 · P4 · medio de Walter, polvo y todo; se sincera]
+WALTER: Fue un agujero solo.
+[inserto, sin voz (1,4 s): una pared lisa, enorme, y en el medio un solo agujerito perfecto · etiqueta con guía: "Lo que quería: esto"]
+[14,0-18,5 · P5 · el estante de atrás: un cartón escrito a mano, "SIN USAR", y seis cajas: una con polvo, una que gotea, una con pintura, una con pasto · sin voz · la cámara recorre de punta a punta · rótulo rojo apagado 1 (2,2 s): "Nuevo: $ 4.290" / "Así: $ 2.890" · rótulo 2 (2,3 s): "6 por mes:" / "$ 8.400 menos" · de la última caja cae un poco más de polvo · stinger]
+NARRADOR: Un alquiler más tarde.
+[cartel · 18,5-20,9 · time card de dibujito, fondo verde de marca con manchas y burbujas, letras que rebotan: "Un alquiler" / "más tarde…" (nunca "Scalerics")]
+[parte 2 · la solución]
+[20,9-26,3 · Q1 · sin voz · chip "Jueves, 21:00. En su casa." · Walter con un cuadro abajo del brazo, mirando la pared (0,9 s) · el celular a pantalla llena: "Alquiler de herramientas": "Taladro + mecha · $ 490 por día" → toca (1,4 s) · los días: "Jue · alquilado" en gris, toca "Vie": "Retirás: viernes, 16:00" / "Devolvés: sábado, 12:00" (1,7 s) · [Pagar $ 490] → enorme, en verde: "Reservado ✓" (1,4 s)]
+[26,3-30,8 · Q2 · chip "Sábado, 11:50." · el MISMO encuadre del cuadro 0 · Walter con el triple de polvo, orgulloso; en el mostrador, una valija navy con franja verde · los MISMOS audios de P1]
+WALTER: Vengo a devolver el taladro.
+GUSTAVO: ¿Lo usaste?
+[pausa de 0,3 s · Walter asiente con toda la cabeza: una nube de polvo]
+WALTER: ¡Obvio!
+[0,9 s · la nube baja y aparece Gustavo sonriendo, con polvo en la nariz · rótulo verde: "Usado. Y cobrado ✓"]
+[30,8-33,6 · Q2s · el MISMO encuadre · Susana, chorreando y radiante, con la hidrolavadora de alquiler en el mostrador]
+SUSANA: Lavé hasta la vereda de enfrente.
+[33,6-38,3 · Q3 · sin voz · la tablet a pantalla llena: "Alquiladas: 4" · "Taladro 1 · Walter · volvió ✓" · "Hidrolavadora · Susana · volvió ✓" · "Amoladora · Rulo · vuelve lunes, 9:00" · "Escalera · Graciela · vuelve lunes, 18:00" · "Aviso de devolución: enviado ✓" (2,3 s) · después, enorme: "El mismo taladro" / "14 alquileres × $ 490" / "$ 6.860" y abajo "Nuevo costaba $ 4.290" (2,4 s)]
+[38,3-48,9 · Q4 · remate final · chip "Otro sábado, 11:50." · el MISMO encuadre · Walter impecable, peinado, ni una mota; la valija, también · los MISMOS audios de P1]
+WALTER: Vengo a devolver el taladro.
+GUSTAVO: ¿Lo usaste?
+[pausa de 0,6 s · Walter niega con la cabeza, igual que en P1: no cae nada]
+WALTER: No.
+[1,0 s · Gustavo espera el polvo. Nada. Le da dos golpecitos a la tapa: toc, toc. Nada]
+GUSTAVO: ¿Y el agujero?
+WALTER: Ya estaba.
+[Gustavo, con curiosidad de verdad]
+GUSTAVO: ¿Quién lo hizo?
+[pausa de 0,8 s, sin música · Walter mira la valija, mira a Gustavo]
+WALTER: El taladro que no usé.
+[0,7 s: los dos quietos, serios · del pelo de Walter cae una sola mota de polvo]
+[cierre · 48,9-51,9 · Gustavo a cámara, la valija al lado · tarjeta "Comentá" / "TALADRO" (en el recuadro verde) / "y te mando cómo funciona para tu ferretería" · los últimos 1,8 s, abajo: "Alquiler de herramientas online, por día" / "scalerics.com" en verde]
+GUSTAVO: Comentá TALADRO y te mando cómo funciona. [el resto va en la tarjeta]
