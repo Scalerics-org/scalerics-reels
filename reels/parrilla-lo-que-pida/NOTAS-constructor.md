@@ -68,3 +68,11 @@ Voz-resto mínimo 6,1 LU (es el arranque de "¿Y este…?" en 36,9; el resto, �
 - **Mp4 de REVISIÓN, el que vale:** 15 fps, 53,27 s, -14,0 LUFS, pico -3,0 dBTP, lineal, 02-01 07:27 UTC. Después solo se tocó el fondo de la portada (cartel oculto con LIMPIO). Falta el de 30: `bash paso10.sh`.
 - **Dudoso:** nadie escuchó las voces (primero "Este sí es.") · el recuadro de la plata tapa el borde de abajo del plato · `cuchara`, tapa y frasco cambian de lugar entre P1 y Q1 (es otro miércoles).
 - `check` después de la corrección r1: 0 errores.
+
+# Retoque r2 y render FINAL (02-01; mismas voces y duración). Manda sobre lo de arriba
+- **Walter:** se sacó el cachete (achicado y hundido seguía pareciendo un bulto); quedan el pan mordido y la boca que mastica. **Sombrero y cordón:** afuera (inclinado parecía un rollo de estera); camisa y lentes alcanzan.
+- "Fabián lo anota:"; "12 g" en gris 0,24 s antes del toque; aro detrás del texto. Glup con `desde: 0.23`: suena en 45,32, con la burbuja.
+- Plata: la cámara baja, el recuadro queda donde estaba y el plato se ve entero. Cola de "El carnicero" al pelo. Push-in de Q1 más abierto: la oreja de Raúl y el cartel, enteros. Hueco de la oreja más oscuro. Tablet del costo 1,72 s (sale de Q2, 0,78 s). "Este sí es." 1,5 dB más baja.
+- **Render FINAL a 30 fps, el que vale:** h264 1080x1920 + aac 48 kHz, 1598 cuadros, 53,27 s, -14,0 LUFS, pico -3,1 dBTP, lineal, 02-01 07:48 UTC, posterior al último cambio. Parte 2 + cierre 56 %. `check` 0 errores. Voz-resto mínimo 7,9 LU (dos tramos sueltos, 32,5 y 38,5 s: colas y arranques de voz contra un efecto; mediana 23,1); sin voz, máximo -31,3. STT 89 s.
+- Mirado cada 0,5 s, 8 cuadros seguidos por corte y cambio, y cuadro por cuadro Walter (7,8 y 32,5), el toque y la despedida. Sin defectos nuevos.
+- **Queda:** oír las voces (32,8-35,8 y 48,1-50,3 primero) · $ 410, un parrillero · en el cuadro 38,37-38,6 la tablet muestra solo el $ 410.

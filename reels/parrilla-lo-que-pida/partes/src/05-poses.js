@@ -40,7 +40,7 @@ const OREJA = (per, lado) => { per.raiz.updateMatrixWorld(true); return per.cabe
 // la oreja de abajo crece apenas en el gesto, para que se vea en el celular
 const EAR = [0.47, -0.66, 0.62], COR = [0.8, 0.58, 0];
 const OREJAS = new Map(); for (const per of [fabian, raulP]) OREJAS.set(per, [1, -1].map((s) => per.cabeza.children.find((o) => o.isMesh && Math.abs(o.scale.y - 0.075) < 1e-4 && Math.abs(o.scale.z - 0.035) < 1e-4 && Math.sign(o.position.x) === s)));
-for (const [per, L] of OREJAS) for (const o of L) { const a = new THREE.Color(per.cfg.piel), h = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), mat(a.multiplyScalar(0.55).getHex(), 0.7)); h.scale.set(0.6, 0.64, 0.5); h.position.set(0, 0.02, 0.62); o.add(h); }   // el hueco de la oreja
+for (const [per, L] of OREJAS) for (const o of L) { const a = new THREE.Color(per.cfg.piel), h = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), mat(a.multiplyScalar(0.42).getHex(), 0.7)); h.scale.set(0.6, 0.64, 0.5); h.position.set(0, 0.02, 0.62); o.add(h); }   // el hueco de la oreja
 const orejaGrande = (per, lado, u) => OREJAS.get(per).forEach((o, i) => { const k = (i ? -1 : 1) === lado ? 1 + 0.5 * eio(u) : 1; o.scale.set(0.05 * k, 0.075 * k, 0.035 * k); });
 function escucha(per, base, punto, u, lado = 1, { inclina = 0.45, cuerpo = 0.2 } = {}) {
   orejaGrande(per, lado, cl(u)); teatro(base); if (u <= 0) return base;

@@ -1,4 +1,4 @@
-[segundos REALES del montaje r1, 02-01 · 53,3 s · sin narrador Orus, salvo el cartel (Rasalgethi): el chiste va en las burbujas y en una oreja contra un bol; la solución, en la balanza y la interfaz recreada · parte 1 0-21,18 · cartel 21,18-23,50 · parte 2 23,50-50,48 · cierre 50,48-53,27 · parte 2 + cierre 29,8 s = 56 %]
+[segundos REALES del montaje final, 02-01 · 53,3 s · sin narrador Orus, salvo el cartel (Rasalgethi): el chiste va en las burbujas y en una oreja contra un bol; la solución, en la balanza y la interfaz recreada · parte 1 0-21,18 · cartel 21,18-23,50 · parte 2 23,50-50,48 · cierre 50,48-53,27 · parte 2 + cierre 29,8 s = 56 %]
 [parte 1 · el problema · la cocina de "Parrilla Raúl": la mesada, antes de abrir]
 [0-4,32 · P1 · cuadro 0: "PARRILLAS" gigante (hasta 1,35 s) y después el chip "Miércoles, 18:00." · Fabián a la izquierda, Raúl a la derecha; en el medio, adelante, un bol enorme de chimichurri y un frasco "ORÉGANO" · Fabián ya está preguntando (0,06)]
 FABIÁN: ¿Cuánto orégano lleva?
@@ -17,7 +17,7 @@ FABIÁN: ¿Qué le falta?
 [pausa de 0,5 s · Walter lo piensa de verdad]
 WALTER: Raúl.
 [Fabián baja los hombros]
-[11,82-14,32 · P4 · chip "Jueves, 21:40." · el encuadre de P1, la ventana de noche · Raúl en camisa de playa, lentes de sol en la cabeza y sombrero de paja colgado a la espalda, echando orégano; el frasco, destapado]
+[11,82-14,32 · P4 · chip "Jueves, 21:40." · el encuadre de P1, la ventana de noche · Raúl en camisa de playa, lentes de sol en la cabeza, echando orégano; el frasco, destapado]
 FABIÁN: ¿No estabas libre?
 RAÚL: Estaba.
 [14,32-21,18 · P5 · la plata · el mismo plano; el bol, del lado de Raúl, y adelante de Fabián un plato con un entrecot con papas]
@@ -37,17 +37,17 @@ RAÚL: Lo que pida.
 FABIÁN: Pide doce gramos.
 [Raúl, orgulloso, sin sorpresa]
 RAÚL: ¿Viste que pedía?
-[29,46 · la tablet a pantalla llena: "Orégano" "__ g" · [Anotar] · 29,92, el dedo de Fabián toca y aparece "12 g" · rótulo: "Fabián la anota:" / "12 g ✓"]
-[30,52-37,05 · Q2 · chip "Jueves. Raúl, libre." · el MISMO encuadre: Fabián solo echando orégano, el visor pasa de 9 a 12 g (0,9 s) · 31,46 la tablet a pantalla llena (1,2 s): "Chimichurri de Raúl" · "Cocina: Fabián · 1 litro" · "Orégano" · "12 g" gigante · "Paso 6 de 6" · 32,24 toca [Listo] ✓]
-[32,66 · la mesa de Walter, el MISMO plano de P3 · pan mordido, mastica y se le abren los ojos]
+[29,46 · la tablet a pantalla llena: "Orégano" "__ g" · [Anotar] · se escribe "12 g" en gris y a los 29,92 el dedo de Fabián toca: queda en verde · rótulo: "Fabián lo anota:" / "12 g ✓"]
+[30,52-36,89 · Q2 · chip "Jueves. Raúl, libre." · el MISMO encuadre: Fabián solo echando orégano, el visor pasa de 9 a 12 g (0,8 s) · 31,30 la tablet a pantalla llena (1,2 s): "Chimichurri de Raúl" · "Cocina: Fabián · 1 litro" · "Orégano" · "12 g" gigante · "Paso 6 de 6" · 32,08 toca [Listo] ✓]
+[32,50 · la mesa de Walter, el MISMO plano de P3 · pan mordido, mastica y se le abren los ojos]
 WALTER: Este sí es.
 [mira para la parrilla, feliz]
 WALTER: ¡Vino Raúl!
 FABIÁN: Está libre.
-[Walter vuelve a comer · 36,29 · rótulo verde: "La misma receta," / "la haga quien la haga"]
-[37,05-41,57 · Q3 · chip "Viernes, 18:00." · el plano de P5, Raúl de delantal, el entrecot y la tablet con la lista ("Tus platos") · el MISMO audio]
+[Walter vuelve a comer · 36,13 · rótulo verde: "La misma receta," / "la haga quien la haga"]
+[36,89-41,57 · Q3 · chip "Viernes, 18:00." · el plano de P5, Raúl de delantal, el entrecot y la tablet con la lista ("Tus platos") · el MISMO audio]
 FABIÁN: ¿Y este cuánto te cuesta?
-[Fabián ya está bajando la oreja al entrecot · 38,53 la tablet a pantalla llena (1,6 s): "Entrecot con papas" · "Te cuesta en mercadería" · "$ 410" gigante · "Antes: $ 368" · aviso: "La carne subió: + $ 42" / "¿Revisás el precio?" · Raúl empieza a contestar sobre la pantalla (39,79)]
+[Fabián ya está bajando la oreja al entrecot · 38,37 la tablet a pantalla llena (1,7 s): "Entrecot con papas" · "Te cuesta en mercadería" · "$ 410" gigante · "Antes: $ 368" · aviso: "La carne subió: + $ 42" / "¿Revisás el precio?" · Raúl empieza a contestar sobre la pantalla (39,79)]
 RAÚL: Cuatrocientos diez.
 [Fabián, a mitad de camino, se endereza como si nada]
 [41,57-50,48 · Q4 · remate final · chip "Otro jueves. Raúl, libre." · el encuadre de P1 · Fabián con el bol; entra Raúl por la derecha, otra vez de camisa de playa · el MISMO audio de P4]

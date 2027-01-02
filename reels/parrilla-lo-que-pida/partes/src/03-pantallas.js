@@ -56,10 +56,10 @@ const cabX = (x, W, a) => { x.fillStyle = CR_; x.fillRect(0, 0, W, 2000); x.fill
 // Q2 · la receta: el paso 3, el orégano
 // Q1 · la anota una persona: "__ g", el dedo, "12 g"
 function dibAnota(x, W, H, t, toc) {
-  cabX(x, W, "Chimichurri de Raúl"); const si = t >= toc; txt(x, "Orégano", W / 2, 330, 900, 150, NV, "center");
+  cabX(x, W, "Chimichurri de Raúl"); const si = t >= toc; onda(x, 690, 1050, t, toc); txt(x, "Orégano", W / 2, 330, 900, 150, NV, "center");
   tarj(x, 60, 440, W - 120, 440, si ? G_ : "#ffffff", si ? GD_ : "#b4b2a3", 10, 48); const s = si ? 0.85 + 0.15 * bk(sg(t, toc, toc + 0.22)) : 1;
-  escalar(x, W / 2, 660, s, () => { if (si) txt(x, "12 g", W / 2, 676, 900, 330, NV, "center", W - 190); else { x.fillStyle = "#b4b2a3"; rr(x, 190, 760, 290, 20, 10); txt(x, "g", 620, 676, 900, 300, "#b4b2a3", "center"); } });
-  escalar(x, W / 2, 1060, toqueT(t, toc), () => { x.fillStyle = NV2; rr(x, 140, 960, W - 280, 210, 50); txt(x, si ? "Anotado" : "Anotar", W / 2, 1072, 900, 110, CR_, "center"); }); onda(x, 690, 1050, t, toc);
+  escalar(x, W / 2, 660, s, () => { if (si || t >= toc - 0.24) txt(x, "12 g", W / 2, 676, 900, 330, si ? NV : "#8f8d80", "center", W - 190); else { x.fillStyle = "#b4b2a3"; rr(x, 190, 760, 290, 20, 10); txt(x, "g", 620, 676, 900, 300, "#b4b2a3", "center"); } });
+  escalar(x, W / 2, 1060, toqueT(t, toc), () => { x.fillStyle = NV2; rr(x, 140, 960, W - 280, 210, 50); txt(x, si ? "Anotado" : "Anotar", W / 2, 1072, 900, 110, CR_, "center"); });
 }
 function dibReceta(x, W, H, t, t0) { const toc = t0 === 0 ? 999 : T.listo, si = t >= toc;
   cabX(x, W, "Chimichurri de Raúl"); const e = (d) => eo(sg(t, t0 + d, t0 + d + 0.18));

@@ -58,7 +58,7 @@ const LENTES = crearLentesSol(raulP);
 const LENTES_ARRIBA = -0.86;
 const pajaT = lienzo(512, 512, (x, w, h) => { x.fillStyle = "#dcc897"; x.fillRect(0, 0, w, h); x.strokeStyle = "#c6ae78"; x.lineWidth = 6; for (let i = -h; i < w; i += 22) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + h, h); x.stroke(); } x.strokeStyle = "#e8d9b0"; x.lineWidth = 4; for (let i = 0; i < w + h; i += 22) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i - h, h); x.stroke(); } });
 pajaT.wrapS = pajaT.wrapT = THREE.RepeatWrapping; pajaT.repeat.set(3, 1); const PAJA = new THREE.MeshStandardMaterial({ map: pajaT, roughness: 0.9 });
-const SOMB = new THREE.Group(); { const g = SOMB; g.add(mesh(new THREE.CylinderGeometry(0.27, 0.315, 0.2, 32), PAJA, 0, 0.1, 0)); const c = mesh(new THREE.SphereGeometry(0.27, 28, 8, 0, Math.PI * 2, 0, Math.PI / 2), PAJA, 0, 0.2, 0); c.scale.set(1, 0.28, 1); g.add(c); g.add(mesh(new THREE.CylinderGeometry(0.316, 0.324, 0.06, 32), M.navy3, 0, 0.035, 0)); g.add(mesh(new THREE.CylinderGeometry(0.47, 0.49, 0.018, 40), PAJA, 0, 0, 0)); const b = mesh(new THREE.TorusGeometry(0.48, 0.012, 6, 48), mat(0xc6ae78, 0.9)); b.rotation.x = Math.PI / 2; g.add(b); sombras(g); raulP.cuerpo.add(g); g.scale.setScalar(0.82); g.position.set(0.06, 0.4, -0.25); g.rotation.set(-Math.PI / 2 - 0.3, 0.25, 0, "YXZ"); const co = mesh(new THREE.TorusGeometry(0.135, 0.009, 8, 36), mat(0x6b4a2e, 0.7), 0, 0.475, -0.005); co.rotation.x = Math.PI / 2 - 0.3; raulP.cuerpo.add(co); }
+const SOMB = new THREE.Group(); { const g = SOMB; g.add(mesh(new THREE.CylinderGeometry(0.27, 0.315, 0.2, 32), PAJA, 0, 0.1, 0)); const c = mesh(new THREE.SphereGeometry(0.27, 28, 8, 0, Math.PI * 2, 0, Math.PI / 2), PAJA, 0, 0.2, 0); c.scale.set(1, 0.28, 1); g.add(c); g.add(mesh(new THREE.CylinderGeometry(0.316, 0.324, 0.06, 32), M.navy3, 0, 0.035, 0)); g.add(mesh(new THREE.CylinderGeometry(0.47, 0.49, 0.018, 40), PAJA, 0, 0, 0)); const b = mesh(new THREE.TorusGeometry(0.48, 0.012, 6, 48), mat(0xc6ae78, 0.9)); b.rotation.x = Math.PI / 2; g.add(b); sombras(g); g.visible = false; raulP.cuerpo.add(g); /* (r2) afuera: de frente parecía un respaldo */ g.scale.setScalar(0.62); g.position.set(0.2, 0.47, -0.2); g.rotation.set(-0.5, 0, -0.75); }
 // ================= DÓNDE ESTÁ CADA UNO =================
 const FK = { x: KX - 0.4, z: -0.52 }, RK = { x: KX + 0.45, z: -0.52 };
 const BOCA_BOL = () => BOL.position.y + BH;
@@ -76,15 +76,15 @@ const GL = {
 const ROT_ = {
   sube: crearRotulo([["La carne: + $ 42 por plato", ROJO, 62], ["Tu carta, igual", null, 74]], 60, 930),
   plata: crearRotulo([["La carne: + $ 42 por plato", ROJO, 62], ["Tu carta, igual", null, 74], ["$ 12.600", ROJO, 190], ["menos por mes, en 300 platos", null, 56]], 60, 930),
-  mano: crearRotulo([["Fabián la anota:", null, 66], ["12 g ✓", VERDE, 88]], 60), igual: crearRotulo([["La misma receta,", null, 72], ["la haga quien la haga", VERDE, 78]], 60),
+  mano: crearRotulo([["Fabián lo anota:", null, 66], ["12 g ✓", VERDE, 88]], 60), igual: crearRotulo([["La misma receta,", null, 72], ["la haga quien la haga", VERDE, 78]], 60),
 };
 // ================= CÁMARA =================
 let planoActual = "P1";
 const CAM_B = [KX + 0.02, 2.1, 3.3, KX + 0.02, 1.27, -0.1, 40];                     // EL ENCUADRE MADRE (P1, P2, P4, Q1, Q2, Q4)
 const CAM_B3 = [KX + 0.06, 2.1, 3.42, KX + 0.06, 1.27, -0.1, 40];      // Q4: los dos escuchando
-const CAM_P = [KX - 0.04, 2.12, 3.4, KX - 0.04, 1.24, -0.1, 40], CAM_PP = [KX - 0.04, 2.0, 3.4, KX - 0.04, 0.9, -0.1, 40];      // corrido al plato (P5, Q3)
+const CAM_P = [KX - 0.04, 2.12, 3.4, KX - 0.04, 1.24, -0.1, 40], CAM_PP = [KX - 0.04, 2.0, 3.4, KX - 0.04, 0.84, -0.1, 40];      // corrido al plato (P5, Q3)
 const CAM_PR = [KX + 0.16, 1.9, 2.7, KX + 0.25, 1.32, -0.3, 40];       // medio de Raúl (P5r)
-const CAM_V = [KX + 0.03, 2.05, 3.04, KX + 0.03, 1.25, -0.05, 40];     // el visor y Fabián (Q1)
+const CAM_V = [KX + 0.05, 2.05, 3.1, KX + 0.05, 1.25, -0.05, 40];     // el visor y Fabián (Q1)
 const CAM_W = [-0.12, 1.9, 3.95, -0.12, 1.27, 0.6, 40], CAM_W2 = [-0.12, 1.75, 3.95, -0.12, 0.98, 0.6, 40];                 // la mesa de Walter
 const CAM_WC = [0.13, 1.62, 2.95, 0.13, 1.36, 0.5, 40];                // medio de Walter
 const CAM_C = [KX + 0.1, 1.6, 2.9, KX + 0.1, 0.71, -0.2, 40];          // el cierre

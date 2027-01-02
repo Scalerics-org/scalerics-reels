@@ -40,9 +40,9 @@ const P2 = r2(P1 + LEN.nar + 0.16);
 T.f1b = r2(P2 + 0.16); T.r2c = r2(fin1("f1b", "f1") + 0.1); T.echa = r2(fin1("r2c", "r2") + 0.04); T.g4 = r2(T.echa + 0.42); T.g9 = r2(T.echa + 0.74); T.g12 = r2(T.echa + 1.06); T.f15 = r2(T.g12 + 0.42); T.r16 = r2(fin("f15") + 0.12);
 T.mano = r2(fin("r16") + 0.06); T.anoto = r2(T.mano + 0.46);   // (r1) la tablet: el dedo de Fabián anota los 12 g
 // Q2 · Fabián solo con la receta · la tablet · Walter: "Este es." "¡Vino Raúl!" "Está libre."
-T.q2 = r2(T.mano + 1.06); T.q2g = r2(T.q2 + 0.42); T.q2i = r2(T.q2 + 0.94); T.listo = r2(T.q2i + 0.78); T.q2w = r2(T.q2i + 1.2); T.w17 = r2(T.q2w + 0.36); T.w18 = r2(fin("w17") + 0.1); T.f19 = r2(fin("w18") + 0.12); T.igual = r2(fin("f19") + 0.04);
+T.q2 = r2(T.mano + 1.06); T.q2g = r2(T.q2 + 0.42); T.q2i = r2(T.q2 + 0.78); T.listo = r2(T.q2i + 0.78); T.q2w = r2(T.q2i + 1.2); T.w17 = r2(T.q2w + 0.36); T.w18 = r2(fin("w17") + 0.1); T.f19 = r2(fin("w18") + 0.12); T.igual = r2(fin("f19") + 0.04);
 // Q3 · "¿Y este cuánto te cuesta?" · la tablet: $ 410 · "Cuatrocientos diez."
-T.q3 = r2(T.igual + 0.76); T.f12b = r2(T.q3 + 0.1); T.baja3 = r2(fin1("f12b", "f12") - 0.3); T.q3i = r2(fin1("f12b", "f12") + 0.16); T.q3r = r2(T.q3i + 1.56); T.r20 = r2(T.q3r - 0.3); T.sube3 = r2(fin("r20") + 0.02);
+T.q3 = r2(T.igual + 0.76); T.f12b = r2(T.q3 + 0.1); T.baja3 = r2(fin1("f12b", "f12") - 0.3); T.q3i = r2(fin1("f12b", "f12") + 0.16); T.q3r = r2(T.q3i + 1.72); T.r20 = r2(T.q3r - 0.3); T.sube3 = r2(fin("r20") + 0.02);
 // Q4 · Raúl vuelve de camisa de playa · "¿Qué te pide?" · la oreja · "Que te vayas." · escuchan los dos · "Tiene razón."
 T.q4 = r2(T.sube3 + 0.36); T.f10b = r2(T.q4 + 0.2); T.r21 = r2(fin1("f10b", "f10") + 0.12); T.r22 = r2(fin("r21") + 0.16); T.baja4 = r2(fin("r22") + 0.04); T.f23 = r2(T.baja4 + BJ + 0.88);
 T.baja5 = r2(fin("f23") + 0.44); T.r24 = r2(T.baja5 + BJ + 0.9); T.seva = r2(fin("r24") + 0.36);
@@ -289,9 +289,9 @@ s("sfx/whoosh.mp3", P2 - 0.2, 0, { techo: -42 });
 cocina(P2, T.q2w); musica(P2, r2(T.baja4 + 0.02), 0.8, -41.5, 0.25, 0.03);
 voz("f1", T.f1b, 0.5); voz("r2", T.r2c, 0.5); tela(T.echa + 0.1, 2, -40); s("sfx/k-cloth_2.wav", T.echa + 0.5, 0, { techo: -41, hp: 1200 }); for (const k of ["g4", "g9"]) s("sfx/k-tick-2.wav", T[k], 0, { techo: -40 }); s("sfx/bsb-pip.wav", T.g12, 0, { techo: -38.4, dur: 0.3, fin: 0.06 }); voz("f15", T.f15, 0.5); voz("r16", T.r16, 0.5); corte(T.mano, -50); pop(T.mano + 0.08, -43); toque(T.anoto, -37); ding(T.anoto + 0.06, -37);
 corte(T.q2, -48); tela(T.q2 + 0.02, 2, -41); s("sfx/k-cloth_2.wav", T.q2 + 0.16, 0, { techo: -41, hp: 1200 }); s("sfx/bsb-pip.wav", T.q2g, 0, { techo: -38.4, dur: 0.3, fin: 0.06 }); corte(T.q2i, -48); toque(T.listo, -37); ding(T.listo + 0.07, -39.4);
-corte(T.q2w, -48); salon(T.q2w, T.q3, -48); tenedor(T.q2w + 0.04, -40); voz("w17", T.w17, 0.5); voz("w18", T.w18, 0.5); voz("f19", T.f19, 0.5); pop(T.igual, -41); ding(T.igual + 0.1, -41); tenedor(T.igual + 0.25, -43);
+corte(T.q2w, -48); salon(T.q2w, T.q3, -48); tenedor(T.q2w + 0.04, -40); voz("w17", T.w17, -1); voz("w18", T.w18, 0.5); voz("f19", T.f19, 0.5); pop(T.igual, -41); ding(T.igual + 0.1, -41); tenedor(T.igual + 0.25, -43);
 corte(T.q3 - 0.06, -50); cocina(T.q3, DUR); plato(T.q3 - 0.06, 1, -45); voz("f12", T.f12b, 0.5); tela(T.baja3, 1, -42); corte(T.q3i, -48); ding(T.q3i + 0.06, -37); pop(T.q3i + 0.22, -42); s("sfx/ding.mp3", T.q3i + 0.44, 0, { techo: -39, dur: 0.9, fin: 0.2, pico: -12 }); corte(T.q3r, -50); voz("r20", T.r20, 0.5); tela(T.sube3, 2, -40);
-corte(T.q4, -48); pasos(T.q4 + 0.02, T.q4 + 0.7, -41, 0.24); voz("f10", T.f10b, 0.5); voz("r21", T.r21, 0.5); voz("r22", T.r22, 0.5); tela(T.baja4); Q.push([T.baja4 + 0.3, T.f23]); s("sfx/gota.wav", T.baja4 + BJ + 0.5, 0, { techo: -33, dur: 0.5, fin: 0.1, pico: -12 }); voz("f23", T.f23, 0.5); Q.push([fin("f23") + 0.1, T.r24]); Q.push([fin("r24") + 0.1, T.seva + 0.3]); tela(T.baja5, 2); voz("r24", T.r24, 0.5); tela(T.seva + 0.02, 2, -41); tic(T.seva + 0.4, -38); pasos(T.seva + 0.72, T.c, -41, 0.2);
+corte(T.q4, -48); pasos(T.q4 + 0.02, T.q4 + 0.7, -41, 0.24); voz("f10", T.f10b, 0.5); voz("r21", T.r21, 0.5); voz("r22", T.r22, 0.5); tela(T.baja4); Q.push([T.baja4 + 0.3, T.f23]); s("sfx/gota.wav", T.baja4 + BJ + 0.5, 0, { desde: 0.23, techo: -33, dur: 0.5, fin: 0.1, pico: -12 }); voz("f23", T.f23, 0.5); Q.push([fin("f23") + 0.1, T.r24]); Q.push([fin("r24") + 0.1, T.seva + 0.3]); tela(T.baja5, 2); voz("r24", T.r24, 0.5); tela(T.seva + 0.02, 2, -41); tic(T.seva + 0.4, -38); pasos(T.seva + 0.72, T.c, -41, 0.2);
 // C · Raúl a cámara
 musica(r2(T.seva + 0.42), DUR, 8.0, -40, 0.2, 0.6); corte(T.c, -44); voz("r25", T.r25, 0.5); pop(T.palabra + 0.02, -40); pop(T.cierre + 0.05, -44);
 // pop suave en la entrada de cada burbuja
