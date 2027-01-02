@@ -9,7 +9,7 @@ const kGeo = rbox(KB.x - 0.006, KB.y - 0.004, KB.z - 0.006, 0.012, 2), kMats = (
 const CAJ_F = kMats(fidT, arrT("#d1ad74", "#b8935a"), C.kraft), CAJ_L = kMats(lisaT, arrT("#ddd7c2", "#5ce611"), 0xcfc8b0);
 const PILA = Array.from({ length: 12 }, () => { const c = new THREE.Mesh(kGeo, CAJ_F); c.castShadow = c.receiveShadow = true; scene.add(c); return c; });
 // n cajas en (x, y, z): de abajo hacia arriba, primero la fila de atrás
-function ponerPila(n, x, y, z, liso = false) { PILA.forEach((c, i) => { c.visible = i < n; if (i >= n) return; const k = Math.floor(i / 4), a = i % 2 ? 1 : -1, b = i % 4 < 2 ? 1 : -1; c.material = liso ? CAJ_L : CAJ_F; c.position.set(x + a * (KB.x / 2 + 0.002) + [0.006, -0.008, 0.004][k], y + KB.y / 2 + k * KB.y, z + b * (KB.z / 2)); c.rotation.y = [0.012, -0.02, 0.015][k] * (i % 4 === 1 ? 1.6 : 1); }); }
+function ponerPila(n, x, y, z, liso = false) { PILA.forEach((c, i) => { c.visible = i < n; if (i >= n) return; const k = Math.floor(i / 4), a = i % 2 ? 1 : -1, b = i % 4 < 2 ? 1 : -1; c.material = LIMPIO && k < 2 ? M.kraft : liso ? CAJ_L : CAJ_F; c.position.set(x + a * (KB.x / 2 + 0.002) + [0.006, -0.008, 0.004][k], y + KB.y / 2 + k * KB.y, z + b * (KB.z / 2)); c.rotation.y = [0.012, -0.02, 0.015][k] * (i % 4 === 1 ? 1.6 : 1); }); }
 // ---- el bolsillo de Héctor: el celular asoma 2 cm, verde, y vibra; el halo y las rayitas miran a la cámara ----
 const BOLS = new THREE.Group(), BOL_L = new THREE.Mesh(rbox(0.074, 0.11, 0.012, 0.006, 2), new THREE.MeshBasicMaterial({ color: C.g, toneMapped: false }));
 const haloT = lienzo(256, 256, (x) => { const d = x.createRadialGradient(128, 128, 10, 128, 128, 126); d.addColorStop(0, "rgba(92,230,17,0.95)"); d.addColorStop(0.45, "rgba(92,230,17,0.5)"); d.addColorStop(1, "rgba(92,230,17,0)"); x.fillStyle = d; x.fillRect(0, 0, 256, 256); });
@@ -39,4 +39,5 @@ function crearSosten(piel, izq = false) {
 }
 const SOS_U = crearSosten(ELENCO.ruso.piel, true), SOS_H = crearSosten(ELENCO.hector.piel);
 // la muñeca: une el puño de la manga con la mano que sostiene
+const TAPM = mesh(new THREE.SphereGeometry(0.062, 20, 14), mat(ELENCO.ruso.piel, 0.55)); scene.add(TAPM);   // tapa el hueco del puño
 const MUN = mesh(new THREE.CylinderGeometry(0.046, 0.052, 1, 20), mat(ELENCO.ruso.piel, 0.55)); scene.add(MUN);

@@ -7,13 +7,13 @@ GL.u10 = crearGlobo(["¿El celular", "[del que paga?]"], 68); GL.h11 = crearGlob
 GL.u12 = crearGlobo(["¿Está [el que recibe?]"], 70); GL.h13 = crearGlobo(["[El que paga.]"], 96);
 GL.r17 = crearGlobo(["[El que cobra.]"], 92);
 const ROT_ = {
-  c12: crearRotulo([["12 cajas", null, 60]]), c6: crearRotulo([["Quedan 6", null, 60]]), c0: crearRotulo([["Quedan 0", ROJO, 64]]),
-  plata: crearRotulo([["12 cajas sin cobrar", null, 60], ["$ 26.400", ROJO, 156], ["y 2 vueltas de más: |$ 8.400", null, 50]]),
-  cobrado: crearRotulo([["$ 26.400 cobrado ✓", VERDE, 72], ["Vueltas de más: 0", null, 56]]),
-  prov: crearRotulo([["Su proveedor", null, 54]]),
+  c12: crearRotulo([["12 cajas", null, 60]], 64), c6: crearRotulo([["Quedan 6", null, 60]], 64), c0: crearRotulo([["Quedan 0", ROJO, 64]], 64),
+  plata: crearRotulo([["12 cajas sin cobrar", null, 60], ["$ 26.400", ROJO, 156], ["y 2 vueltas de más: |$ 8.400", null, 50]], 88),
+  cobrado: crearRotulo([["$ 26.400 cobrado ✓", VERDE, 72], ["Vueltas de más: 0", null, 56]], 80),
+  prov: crearRotulo([["Su proveedor", null, 54]], 62),
 };
 // ================= CÁMARAS =================
-const encuadre = ([x, y]) => [x, y + 1.46, Z_S + 4.5, x, y + 1.13, Z_S, 46];
+const encuadre = ([x, y]) => [x, y + 1.44, Z_S + 4.55, x, y + 1.06, Z_S, 46];
 const CAM_E = encuadre(LUG.cal), CAM_ED = encuadre(LUG.dep);                              // EL ENCUADRE MADRE (P1, P2, P3, Q1, Q4) y el mismo en el depósito (Q5)
 const SG_Y = 1.5, SG_Z = FZ + 0.045;                                                 // el cartel: a la altura de las cabezas
 const CAM_I = [VX, VER + SG_Y - 0.02, SG_Z + 1.72, VX, VER + SG_Y - 0.03, SG_Z, 46];            // el cartel de la puerta a pantalla llena (P2i)

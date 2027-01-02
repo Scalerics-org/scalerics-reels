@@ -51,7 +51,7 @@ function crearRotulo(lineas, px = 50) {
     for (const [l, color, p] of lineas) { const q = p ?? px; x.font = F(800, q); const [a, b] = l.split("|"), wa = x.measureText(a).width, wb = b ? x.measureText(b).width : 0; x.textAlign = "left"; x.fillStyle = color ?? "#efeee5"; x.fillText(a, w / 2 - (wa + wb) / 2, y + q * 0.62); if (b) { x.fillStyle = ROJO; x.fillText(b, w / 2 - (wa + wb) / 2 + wa, y + q * 0.62); } y += q * 1.25; }
   }, { fondo: "#16243d", borde: C.cr });
 }
-let PISO_G = 1650;                                     // hasta dónde puede bajar una tarjeta
+let PISO_G = 1690;                                     // hasta dónde puede bajar una tarjeta
 const halfK = () => (2 * Math.tan((camera.fov * D2R) / 2)) / 1920;
 function ponerGlobo(g, cx, cy, s, objetivo, orden = 0) {
   g.visible = s > 0.03;

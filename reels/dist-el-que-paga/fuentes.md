@@ -36,3 +36,5 @@ Ninguna. Cajas kraft "FIDEOS", sin marca; celular, tablet, chat y botones genér
 
 ## Voces y sonido
 Rubén Algenib · Héctor Sadaltager · el Ruso Zubenelgenubi · el proveedor Algieba (nuevo) · cartel Rasalgethi (toma nueva). Los efectos propuestos ya están en `dist-los-cajones`, `dist-una-caja` y `dist-la-factura` (créditos en sus `fuentes.md`). El constructor anota acá los que use.
+
+**Usados (02-01):** los SFX y la música son copia de `dist-los-cajones/assets` y `k-motor-bajo.wav` de `dist-una-caja/assets/sfx`; ninguno nuevo. Créditos, en los `fuentes.md` de esos reels y de los que ellos citan.

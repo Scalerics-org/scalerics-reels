@@ -23,7 +23,7 @@ const T = {};
 const ALIAS = { u1b: "u1", h2b: "h2", h2c: "h2", h2d: "h2", u3d: "u3" };
 const fin = (k) => T[k] + LEN[ALIAS[k] ?? k];
 // P1 · "¿Está el que paga?" / "No está." / "¿Y vos quién sos?" / pausa / "El que recibe."
-T.u1 = 0.05; T.tit = 1.4; T.h2 = r2(fin("u1") + 0.15); T.u3 = r2(fin("h2") + 0.3); T.h4 = r2(fin("u3") + 0.6);
+T.u1 = 0.16; T.h2 = r2(fin("u1") + 0.18); T.tit = r2(T.h2 - 0.05);   /* el rubro se va justo cuando entra "No está." */ T.u3 = r2(fin("h2") + 0.3); T.h4 = r2(fin("u3") + 0.6);
 // P2 · el mismo audio · P2i el cartel · P2b miradas, "Hoy no."
 T.p2 = r2(fin("h4") + 0.5); T.u1b = r2(T.p2 + 0.08); T.h2b = r2(fin("u1b") + 0.12); T.ins = r2(fin("h2b") + 0.14); T.v2 = r2(T.ins + 1.45); T.h5 = r2(T.v2 + 0.8);
 // P3 · "Héctor." / 0,9 s / "No está." / asiente / "Decile que vine." / pausa / "Se va a alegrar."

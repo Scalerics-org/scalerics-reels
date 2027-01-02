@@ -119,7 +119,7 @@ function poseHector(t, pa) {
   const pr = puesto(t, "cal", "L", E_HONESTO);
   if (pa === "P1" || pa === "Q4") {
     const q = pa === "Q4", h = q ? T.h2d : T.h2, r = q ? T.h13 : T.h4, u = q ? T.u3d : T.u3, o = q ? suave(sg(t, r - 0.5, r - 0.12)) : 0; ponMira(pr, mirarMix(M_OTRO, M_ADENTRO, adentro(t, h)));
-    caraE(pr, mezE(E_HONESTO, q ? E_ORGULLO : E_AMABLE, suave(sg(t, r - 0.35, r + 0.1)))); if (q) { pr.inclina = lerp(0.03, -0.05, o); pr.cabeza.asiente -= 0.05 * o; pr.manoI = lerpV(pr.manoI, [0.31, -0.02, -0.02], o); pr.manoD = lerpV(pr.manoD, [-0.31, -0.02, -0.02], o); }
+    caraE(pr, mezE(E_HONESTO, q ? E_ORGULLO : E_AMABLE, suave(sg(t, r - 0.35, r + 0.1)))); if (q) { pr.inclina = lerp(0.03, -0.09, o); pr.cabeza.asiente -= 0.09 * o; pr.manoI = lerpV(pr.manoI, [0.31, -0.02, -0.02], o); pr.manoD = lerpV(pr.manoD, [-0.31, -0.02, -0.02], o); }
     return SPKr(parpado(pr, t, u + 0.5), [h, "h2", 0.8], [r, q ? "h13" : "h4", 0.8]);
   }
   if (pa === "P2" || pa === "P2b") {
@@ -127,7 +127,7 @@ function poseHector(t, pa) {
     const c = pulso(t, T.v2 + 0.2, T.v2 + 0.42, T.h5 - 0.2, T.h5 + 0.02); ponMira(pr, mirarMix(M_OTRO, M_CARTEL, c)); caraE(pr, mezE(E_HONESTO, { ojos: { abiertos: 0.95, feliz: 0.05 }, cejas: { alto: 0.5, ang: 0.35 }, boca: { sonrisa: 0.1, ancho: 0.92 } }, suave(sg(t, T.h5 - 0.2, T.h5)))); return SPKr(parpado(pr, t, T.h5 + LEN.h5 + 0.25), [T.h5, "h5", 0.8]);
   }
   if (pa === "P3") {   // no se mueve: solo los ojos, a un lado y al otro
-    const f = T.r6 + LEN.r6, D = T.h2c - f, a = suave(sg(t, f + 0.1 * D, f + 0.24 * D)), b = suave(sg(t, f + 0.44 * D, f + 0.58 * D)), c = suave(sg(t, f + 0.8 * D, f + 0.95 * D)), m = vm(0.26, 0.03, 0.62, 0), ox = lerp(lerp(lerp(0.62, -0.95, a), 1.0, b), 0.62, c); m.ojos.x = ox; ponMira(pr, m); caraE(pr, mezE(mezE(E_HONESTO, { ...E_HONESTO, ojos: { abiertos: 1, feliz: 0 }, boca: { sonrisa: 0.12, ancho: 0.86 } }, a * (1 - c)), E_CONTENTO, 0.75 * suave(sg(t, T.h8 - 0.3, T.h8 + 0.1)))); pr.ojos.x = ox;
+    const f = T.r6 + LEN.r6, D = T.h2c - f, a = suave(sg(t, f + 0.1 * D, f + 0.24 * D)), b = suave(sg(t, f + 0.44 * D, f + 0.58 * D)), c = suave(sg(t, f + 0.8 * D, f + 0.95 * D)), m = vm(0.26, 0.03, 0.62, 0), ox = lerp(lerp(lerp(0.62, -1.45, a), 1.45, b), 0.62, c); m.ojos.x = ox; ponMira(pr, m); caraE(pr, mezE(mezE(E_HONESTO, { ...E_HONESTO, ojos: { abiertos: 1, feliz: 0 }, boca: { sonrisa: 0.12, ancho: 0.86 } }, a * (1 - c)), E_CONTENTO, 0.75 * suave(sg(t, T.h8 - 0.3, T.h8 + 0.1)))); pr.ojos.x = ox;
     return SPKr(parpado(pr, t, T.r7 + 0.5), [T.h2c, "h2", 0.8], [T.h8, "h8", 0.8]);
   }
   if (pa === "Q1" || pa === "Q1v") {
@@ -141,7 +141,7 @@ function poseHector(t, pa) {
 // ================= EL RUSO =================
 function poseRuso(t, pa) {
   const pr = puesto(t, "cal", "R", E_FIRME), OTRO = esp(M_OTRO);
-  if (pa === "P1" || pa === "Q4") { const q = pa === "Q4", r = q ? T.h13 : T.h4; ponMira(pr, OTRO); caraE(pr, mezE(E_FIRME, E_CURIOSO, suave(sg(t, (q ? T.u3d : T.u3) - 0.2, (q ? T.u3d : T.u3) + 0.05)) * (q ? 1 : 0.8))); if (q) caraE(pr, mezE({ ojos: pr.ojos, cejas: pr.cejas, boca: pr.boca }, E_AMABLE, suave(sg(t, r + 0.4, r + 0.8)))); return SPKr(parpado(pr, t, r + 0.3), [q ? T.u12 : T.u1, q ? "u12" : "u1", 0.85], [q ? T.u3d : T.u3, "u3", 0.85]); }
+  if (pa === "P1" || pa === "Q4") { const q = pa === "Q4", r = q ? T.h13 : T.h4; ponMira(pr, OTRO); caraE(pr, mezE(E_FIRME, E_CURIOSO, suave(sg(t, (q ? T.u3d : T.u3) - 0.2, (q ? T.u3d : T.u3) + 0.05)) * (q ? 1 : 0.8))); if (q) caraE(pr, mezE({ ojos: pr.ojos, cejas: pr.cejas, boca: pr.boca }, E_AMABLE, suave(sg(t, r + 0.4, r + 0.8)))); return SPKr(parpado(pr, t, r + LEN.h13 + 0.3), [q ? T.u12 : T.u1, q ? "u12" : "u1", 0.85], [q ? T.u3d : T.u3, "u3", 0.85]); }
   if (pa === "P2") { ponMira(pr, OTRO); return SPKr(pr, [T.u1b, "u1", 0.85]); }
   if (pa === "P2b") { const c = pulso(t, T.v2 - 1, T.v2 - 0.5, T.v2 + 0.14, T.v2 + 0.38); ponMira(pr, mirarMix(OTRO, esp(M_CARTEL), c)); caraE(pr, mezE(E_FIRME, E_CURIOSO, 0.9)); return parpado(pr, t, T.h5 + 0.5); }
   if (pa === "Q1" || pa === "Q1v") {

@@ -493,7 +493,7 @@ export function crearPersonaje(cfg) {
       const q = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-w, k + yAb * 0.3, 0), new THREE.Vector3(0, -k + yAb * 0.2, 0), new THREE.Vector3(w, k + yAb * 0.3, 0));
       const pts = q.getPoints(16).map((v) => new THREE.Vector3(v.x, v.y, 0.006 - (v.x * v.x) / (2 * 0.29)));
       bocaLinea.geometry.dispose();
-      bocaLinea.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, c.labios ? 0.013 : 0.011, 6, false);
+      bocaLinea.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, c.bocaFina ?? (c.labios ? 0.013 : 0.011), 6, false);
     }
     const ab = cl(abierta);
     bocaAbierta.visible = lengua.visible = ab > 0.04;

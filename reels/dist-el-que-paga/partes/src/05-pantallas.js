@@ -47,7 +47,7 @@ function dibujarQuien(n, c, p) {
 function dibujarTotal(a, p, ok) {
   const k = `tot|${Math.round(a * 12)}|${p}|${Math.round(ok * 14)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; chico(x, "#3fa60a"); marco(x, 236, null); cabecera(x, "Distribuidora Rubén");
   if (ok <= 0) {
-    txtA(x, "Tu pedido sale mañana", 540, 522, 900, 84, 860, "#16243d", "center"); txt(x, "12 cajas de fideos", 540, 630, 800, 74, "#3d5a8c", "center");
+    txtA(x, "Tu pedido sale mañana", 540, 522, 900, 78, 820, "#16243d", "center"); txt(x, "12 cajas de fideos", 540, 630, 800, 74, "#3d5a8c", "center");
     x.fillStyle = "#ffffff"; x.fillRect(66, 712, 948, 320); x.fillStyle = "#16243d"; x.fillRect(66, 704, 948, 10); x.fillRect(66, 1030, 948, 10); const e = 0.9 + 0.1 * bk(a); x.save(); x.translate(540, 872); x.scale(e, e); esp_(x, -9, () => txt(x, "$ 26.400", -4, 12, 900, 200, "#0b1220", "center")); x.restore();
     boton(x, 1208, 214, "Pagar ahora", 104); boton(x, 1448, 176, "Ya transferí", 82, { fondo: "#ffffff", tinta: "#16243d" }); pulsoV(x, 540, 1208, p, 2);
   } else {
@@ -58,7 +58,7 @@ function dibujarTotal(a, p, ok) {
 }
 // Q3 · la tablet del depósito: quién ya pagó, antes de cargar
 function dibujarReparto(u, f) {
-  const k = `rep|${Math.round(u * 20)}|${Math.round(f * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; chico(x, "#24375c"); marcoTab(x, 236); txtA(x, "Reparto del martes", 540, 306, 900, 84, 860, "#efeee5", "center"); txt(x, "16 pedidos", 540, 402, 800, 68, "#5ce611", "center");
+  const k = `rep|${Math.round(u * 20)}|${Math.round(f * 12)}`; if (yaDib(celT, k)) return; const { x } = celT.userData; chico(x, "#24375c"); marcoTab(x, 236); txtA(x, "Reparto del martes", 540, 306, 900, 76, 860, "#efeee5", "center"); txt(x, "16 pedidos", 540, 402, 800, 68, "#5ce611", "center");
   const v = bk(Math.min(1, u * 1.5)), e = 0.9 + 0.1 * v; x.save(); x.translate(540, 796); x.scale(e, e); x.fillStyle = "#5ce611"; rr(x, -434, -268, 868, 536, 60); borde(x, -434, -268, 868, 536, 60, "#0b1220", 12); txt(x, "14", 0, -112, 900, 268, "#0b1220", "center"); txt(x, "pagados", 0, 72, 900, 164, "#0b1220", "center"); txt(x, "antes de salir", 0, 206, 800, 74, "#0b1220", "center"); x.restore();
   x.fillStyle = "#ffffff"; rr(x, 106, 1112, 868, 186, 44); if (f > 0) { borde(x, 106, 1112, 868, 186, 44, "#5ce611", 12); } txt(x, "Súper Héctor", 146, 1208, 900, 58, "#0b1220"); const g = 0.9 + 0.1 * bk(f); x.save(); x.translate(926, 1206); x.scale(g, g); tick(x, -32, 0, 32); txt(x, "Pagado", -78, 3, 900, 58, "#2f7d0a", "right"); x.restore();
   x.fillStyle = "#16243d"; rr(x, 106, 1340, 868, 176, 44); txt(x, "Pagan al recibir:", 146, 1431, 800, 72, "#efeee5"); txt(x, "2", 924, 1431, 900, 120, "#efeee5", "right"); celT.needsUpdate = true;
