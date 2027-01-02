@@ -209,13 +209,13 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 90px; right: 90px; top: 1036px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
+    P .caja { position: absolute; left: 90px; right: 90px; top: 1030px; padding: 10px 10px 16px; border-radius: 40px; background: ${CR}; border: 9px solid ${NAVY}; box-shadow: 14px 16px 0 ${NAVY}; text-align: center; transform-origin: 50% 0%; }
     P .a { font: 800 80px/1.1 "Lexend", sans-serif; letter-spacing: -0.02em; color: ${NAVY}; }
     P .tx { font: 900 156px/1.08 "Lexend", sans-serif; letter-spacing: -0.035em; color: ${NAVY}; white-space: nowrap; }
     P .sel { position: relative; display: inline-block; padding: 0 30px; margin-top: 4px; }
     P .sel b { position: absolute; inset: -14px 0 -4px; background: ${G}; border: 8px solid ${NAVY}; border-radius: 12px; }
     P .sel em { position: relative; font-style: normal; }
-    P .c { margin-top: 8px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
+    P .c { margin-top: 22px; font: 700 48px/1.2 "Lexend", sans-serif; color: ${NAVY}; white-space: nowrap; } P .c + .c { margin-top: 0; }`,
     html: `      <div class="caja"><div class="a">Comentá</div><div class="tx" style="margin-top: 14px"><span class="sel"><b></b><em>TALADRO</em></span></div><div class="c">y te mando cómo funciona</div><div class="c">para tu ferretería</div></div>`,
     js: `      tl.fromTo(q(".caja"), { scale: 0.88, y: 20 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: true }, 0);
       tl.fromTo(q(".sel"), { scale: 0.85 }, { scale: 1.035, duration: 0.16, ease: "back.out(2)", immediateRender: true }, ${r2(T.palabra - T.g15 - 0.02)});
@@ -228,7 +228,7 @@ for (const [id, ini0, fin0, txt, cls, top, px = 62] of CHIPS) {
   ESC.push([id, ini, dur, "arriba"]);
   escena(id, dur, {
     css: `
-    P .caja { position: absolute; left: 90px; right: 90px; top: 1512px; padding: 8px 14px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
+    P .caja { position: absolute; left: 90px; right: 90px; top: 1530px; padding: 8px 14px 14px; border-radius: 30px; background: ${NAVY}; border: 5px solid ${G}; text-align: center; box-shadow: 0 10px 0 rgba(3,6,12,0.45); }
     P .a { font: 700 46px/1.22 "Lexend", sans-serif; color: ${CR}; letter-spacing: -0.015em; white-space: nowrap; }
     P .b { margin-top: 6px; font: 800 56px/1 "Lexend", sans-serif; color: ${G}; letter-spacing: -0.02em; }`,
     html: `      <div class="caja"><div class="a">Alquiler de herramientas</div><div class="a">online, por día</div><div class="b">scalerics.com</div></div>`,
@@ -285,8 +285,8 @@ aire(P2 - 0.1, T.q2, -52); musica(P2 - 0.25, r2(fin("w9") + 0.5), 0.8, { fi: 0.2
 whoosh(T.q1a - 0.04, -45); pop(T.q1a + 0.08, -42); toque(T.toca1, -38); whoosh(T.q1b - 0.04, -46); toque(T.toca2, -38); pop(T.toca2 + 0.16, -42); pop(T.toca2 + 0.3, -42); toque(T.toca3, -38);
 s("sfx/notification.mp3", T.q1c + 0.02, 0, { techo: -37, dur: 0.5, fin: 0.15 });
 whoosh(T.q2 - 0.05, -46); apoya(T.q2 + 0.02, "k-plastico.wav", -42); calle(T.q2, T.q3, -49); voz("w1", T.w1b, 0.5); voz("g2", T.g2b, 0.5); s("sfx/k-cloth_2.wav", T.nube, 0, { techo: -36 }); voz("w9", T.w9, 0.5); granos(T.nube + 0.3, -42); ding(T.rotv, -38);
-whoosh(T.q2s - 0.05, -46); apoya(T.q2s + 0.02, "k-plastico.wav", -43); musica(T.q2s - 0.04, r2(T.niega4), 6.0, { fi: 0.15, fin: 0.05, techo: -41.5 }); voz("s10", T.s10, 0.5); gota(fin("s10") + 0.3, -36);
-whoosh(T.q3 - 0.05, -45); aire(T.q3, T.q4, -53); pop(T.q3 + 0.1, -42); ding(T.q3 + 0.34, -41); ding(T.q3 + 0.56, -42); s("sfx/notification.mp3", T.aviso, 0, { techo: -39, dur: 0.35, fin: 0.12 }); whoosh(T.q3b - 0.04, -45); pop(T.q3b + 0.1, -42); tic(T.total - 0.3, -41); tic(T.total - 0.15, -41); s("sfx/fs-clinc-1.wav", T.total, 0, { techo: -37, dur: 0.6, fin: 0.3 });
+whoosh(T.q2s - 0.05, -46); apoya(T.q2s + 0.02, "k-plastico.wav", -43); musica(T.q2s - 0.04, r2(T.niega4), 6.0, { fi: 0.15, fin: 0.05, techo: -41.5 }); voz("s10", T.s10, 0.5); gota(fin("s10") + 0.3, -37.5);
+whoosh(T.q3 - 0.05, -47); aire(T.q3, T.q4, -53); pop(T.q3 + 0.1, -44); ding(T.q3 + 0.34, -41); ding(T.q3 + 0.56, -42); s("sfx/notification.mp3", T.aviso, 0, { techo: -39, dur: 0.35, fin: 0.12 }); whoosh(T.q3b - 0.04, -45); pop(T.q3b + 0.1, -42); tic(T.total - 0.3, -41); tic(T.total - 0.15, -41); s("sfx/fs-clinc-1.wav", T.total, 0, { techo: -37, dur: 0.6, fin: 0.3 });
 // Q4: la música se corta cuando niega y no vuelve hasta el cierre
 whoosh(T.q4 - 0.05, -46); apoya(T.q4 + 0.02, "k-plastico.wav", -42); calle(T.q4, T.q4g, -49); voz("w1", T.w1c, 0.5); voz("g2", T.g2c, 0.5); s("sfx/k-cloth_1.wav", T.niega4, 0, { techo: -41 }); voz("w3", T.w3c, 0.5);
 golpe(T.toc); golpe(T.toc2); whoosh(T.q4g - 0.05, -50); aire(T.q4g, T.c + 0.1, -52); voz("g11", T.g11, 0.5); whoosh(T.q4w - 0.05, -51); voz("w12", T.w12, 0.5); whoosh(T.q4i - 0.05, -47); pop(T.q4i + 0.1, -41); whoosh(T.q4h - 0.05, -51); voz("g13", T.g13, 0.5); whoosh(T.q4f - 0.05, -51); voz("w14", T.w14, 0.5); tic(T.mota + 0.5, -36);

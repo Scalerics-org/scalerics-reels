@@ -21,3 +21,38 @@ bash partes/portada.sh        # fondo limpio + portada (pide el mp4 final)
 FPS=15 bash paso10.sh ; FPS=15 python3 cortes-mp4.py ; bash wip.sh "<paso>"     # a 30: bash paso10.sh
 ```
 No correr mk.sh, gen.mjs ni portada.sh durante un render.
+
+## Voces (elegidas por STT, tono y energía; NADIE las escuchó). STT: 58 s de 300, 34 tomas, una vez cada una
+Dos tomas por línea; de 04 y 13 se pidieron dos más (`partes/lineas-r.tsv`, `lineas-r2.tsv`) porque el STT no las oía. Toma, tempo y recortes en `partes/procesar.sh`.
+**Para oír primero:** g2 "¿Lo usaste?" (va tres veces) · w3 "No." (0,38 s, dos veces) · g13 "¿Quién lo hizo?" (oyó "lo hizo") · w14 "El taladro que no usé." (oyó "use"; la última sílaba tiene energía y cae) · g15 (oyó "Comenta", como siempre) · g11 tiene una pausita después de "¿Y".
+
+## Duración: 53,0 s (beats exactos en `T` y en la primera línea de guion.txt)
+Parte 1 0-17,36 · cartel 17,36-20,07 · parte 2 20,07-50,08 · cierre 2,92. **Parte 2 + cierre 32,9 s = 62 %.**
+
+## Qué cambió del plan
+- **"Ya estaba."**: la línea se dice en el plano de Walter y la pared de P4, con el agujerito, entra al terminar (0,66 s), con la burbuja puesta (pedido del coordinador).
+- **Toc, toc en un plano propio** (Q4g), el mismo de "¿Y el agujero?": en el encuadre madre el puño quedaba delante de la cara.
+- **El estante es de 2 × 3**, no una fila de seis: en vertical se ven las seis juntas, que es la cuenta ("6 por mes"). La cámara va de izquierda a derecha.
+- Rótulo "Usado." / "Y cobrado ✓" en dos renglones, encima del cartel del mostrador.
+- El mostrador lleva el cartel "MATERIALES GUSTAVO" (llena el tercio de abajo).
+- Q1: una crucecita a lápiz en la pared, donde va el agujero. "Hidrolavadora" en dos renglones en la caja de P3.
+- El polvo es todo ladrillo, sin crema. Las voces duran menos que lo estimado: el aire se repartió en las pausas.
+- La mota final cae por delante de la valija y queda en el mostrador.
+
+## Pasadas propias
+- Armado: cabezas cortadas, cajas sobre la cara de Gustavo, manchas como lunares, dibujos del taladro sobre el texto, cartel del mostrador cortado, nube con bordes duros y demasiado larga, puño en el ojo, grietas del agujero que parecían un insecto.
+- Pasada 1 (snapshots cada 0,5 s y un cuadro por lado de cada corte): "Retirás" encima de "viernes", "1 alquileres", "volvió" antes de tiempo, puntos del cartel contra el borde, ruedo roto de la campera, parpadeo a medio cerrar en el corte de P4.
+- Pasada 2 (mp4 de 15 fps, cada 0,5 s y 8 cuadros por corte y cambio): el puño cruzaba la cara al volver, Walter tocaba el borde en Q2, valija cortada en el toc, mota poco visible, "TALADRO" pegado al renglón de abajo en el cierre, título de la portada sobre la caja y firma debajo de 1635. Corregido y vuelto a renderizar.
+
+## Mezcla y render
+Voz-resto mínimo 13,1 LU (7,2 con los máximos del tramo; mediana 26,2); sin voz, máximo -31,1. La música se corta después del "No." de P1 y de "¡Una maravilla!", y en la sacudida de Q4 no vuelve hasta el cierre. `check`: 0 errores.
+**Mp4 de REVISIÓN:** 15 fps, 795 cuadros, 53,0 s, -14,0 LUFS, pico -3,4 dBTP, lineal, 02-01 04:27 UTC, posterior al último cambio de imagen y de sonido (el último ajuste fue solo de sonido: se remezcló y se pegó sobre la misma imagen; desfase 0 ms). Render de 15 fps: ~2 min 10 s. Falta el de 30: `bash paso10.sh`.
+
+## Dudoso
+- Nadie escuchó las voces.
+- Entre 20,1 y 25,4 (pared y celular) y entre 33,2 y 37,8 (tablet) no hay voz: son pantallas.
+- En el celular, "Retirás" / "Devolvés" miden 54 px y duran ~1 s a la vista antes de "Pagar".
+- "HIDROLAVADORA" en la caja del estante se lee chico; las gotas y el dibujo lo explican.
+- En P3 la caja tapa un costado de la cara de Gustavo cuando mira el charco.
+- En Q2s no queda polvo en el mostrador (pasaron 5 minutos: lo limpió).
+- La mota del final es chica: se ve, pero hay que estar mirando.

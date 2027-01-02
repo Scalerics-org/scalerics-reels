@@ -28,7 +28,7 @@ const sobreC = (m, azi, el, k) => { const r = R0 * k; m.position.set(Math.sin(az
   susana.cuerpo.traverse((o) => { if (o.isMesh && o.geometry.type === "LatheGeometry") o.parent.scale.set(1.035, 1, 1.05); });
 }
 // Walter (el de ferreteria-la-medida: campera crema, sin corbata)
-const walter = mkP({ ...ELENCO.walter, ojeras: null, mejillasBajas: true, nucaSuave: true, corbata: null, parp: [T.p2w + 1.32, T.p4 + 0.06, T.p4 + 1.14, T.q1 + 0.25, T.q4 + 1.9, T.q4w + 0.04, T.q4f + 0.3] });
+const walter = mkP({ ...ELENCO.walter, ojeras: null, mejillasBajas: true, nucaSuave: true, corbata: null, parp: [T.p2w + 1.32, T.p4 + 0.06, T.q1 + 0.25, T.q4 + 1.9, T.q4f + 0.3] });
 const TODOS = [walter, gustavo, susana];
 for (const p of TODOS) { scene.add(p.raiz); p.raiz.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); }
 for (const s of [-1, 1]) { const pts = [[0.482, 0.166], [0.42, 0.232], [0.3, 0.262], [0.2, 0.275], [0.1, 0.272], [0.02, 0.249], [-0.045, 0.236]].map(([y, r]) => V3(s * Math.sin(0.345) * r, y, Math.cos(0.345) * r * 0.865)); gustavo.cuerpo.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.017, 10), M.navy2)); }   // la solapa del chaleco: borde limpio
@@ -99,7 +99,7 @@ function ponerNube(t, t0, C_) { NUBE.forEach((p, i) => { const d = (t - t0 - 0.0
 // la manchita que queda en el mostrador
 const MANCHA = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.34), new THREE.MeshStandardMaterial({ map: lienzo(620, 340, (x, w, h) => { x.clearRect(0, 0, w, h); semilla = 63; for (let i = 0; i < 520; i++) { const a = az() * 6.283, r = Math.pow(az(), 0.75), X = w / 2 + Math.cos(a) * r * w * 0.46, Y = h / 2 + Math.sin(a) * r * h * 0.45; x.fillStyle = ["rgba(185,83,47,0.5)", "rgba(204,107,69,0.5)", "rgba(220,138,102,0.5)"][i % 3]; x.beginPath(); x.ellipse(X, Y, 3 + (1 - r) * 16 * az() + az() * 4, 3 + (1 - r) * 11 * az() + az() * 3, az() * 3, 0, 7); x.fill(); } }), transparent: true, roughness: 0.95, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); MANCHA.rotation.x = -Math.PI / 2; MANCHA.receiveShadow = true; scene.add(MANCHA);
 // la mota del final: una sola, grande y lenta
-const MOTA = mesh(new THREE.DodecahedronGeometry(0.027), LAD[1]); MOTA.visible = false; scene.add(MOTA);
+const MOTA = mesh(new THREE.DodecahedronGeometry(0.03), mat(0xe8946c, 0.9, { emissive: 0xb9532f, emissiveIntensity: 0.35 })); MOTA.visible = false; scene.add(MOTA);
 // ---- EL AGUA DE SUSANA: gotas que se forman y caen (ciclo fijo) y las que saltan cuando niega ----
 const AGUA = new THREE.MeshStandardMaterial({ color: 0xbfe3f2, roughness: 0.04, metalness: 0.1, emissive: 0x6fa9c4, emissiveIntensity: 0.25 });
 const GOTA_G = new THREE.SphereGeometry(1, 14, 12);
@@ -147,17 +147,17 @@ const ROT_ = {
 const GUIA = crearGuia();
 // ================= CÁMARA =================
 let planoActual = "P1";
-const CAM_N0 = [-0.115, 1.74, 4.2, -0.115, 1.35, -0.1, 41.5];      // EL ENCUADRE MADRE: P1, P3, Q2, Q2s, Q4, Q4f
+const CAM_N0 = [-0.13, 1.74, 4.26, -0.13, 1.35, -0.1, 41.5];      // EL ENCUADRE MADRE: P1, P3, Q2, Q2s, Q4, Q4f
 const CAM_G = [0.35, 1.66, 1.72, 0.42, 1.4, -0.66, 46];          // Gustavo solo, la caja asoma abajo
 const CAM_W = [-0.3, 1.6, -1.5, -0.4, 1.4, 0.6, 46];          // Walter, desde el lado de Gustavo
 const CAM_W4 = [-0.34, 1.58, -1.45, -0.42, 1.41, 0.6, 44];
 const CAM_AG = [AGU.x, AGU.y, 0.47, AGU.x, AGU.y, 0, 40];          // la pared enorme y el agujerito
 const CAM_E1 = [XE - 0.6, 1.55, 3.78, XE, 1.31, 0, 41], CAM_E3 = [XE + 0.48, 1.5, 3.82, XE, 1.31, 0, 41];          // el estante: arriba, abajo y los seis
 const CAM_Q1 = [XC - 0.04, 1.6, 4.5, XC - 0.04, 1.42, 0.5, 37];
-const CAM_T = [0.17, 1.84, 2.0, 0.3, 1.4, -0.5, 47];      // Gustavo y la valija: toc, toc · "¿Y el agujero?"
+const CAM_T = [0.13, 1.84, 2.22, 0.255, 1.4, -0.5, 47];      // Gustavo y la valija: toc, toc · "¿Y el agujero?"
 const CAM_C = [0, 1.52, 1.55, 0, 1.1, -0.78, 53];
 const PLANOS = [
-  ["P1", 0, [[0, ...CAM_N0], [T.p2, ...push(CAM_N0, 0.035)]]],
+  ["P1", 0, [[0, ...CAM_N0], [T.p2, ...push(CAM_N0, 0.03)]]],
   ["P2", T.p2, [[T.p2, ...CAM_G], [T.p2w, ...push(CAM_G, 0.04)]]],
   ["P2w", T.p2w, [[T.p2w, ...CAM_W], [T.p3, ...push(CAM_W, 0.06)]]],
   ["P3", T.p3, [[T.p3, ...CAM_N0], [T.p4, ...push(CAM_N0, 0.04)]]],
@@ -169,16 +169,16 @@ const PLANOS = [
   ["Q1a", T.q1a, "catalogo"],
   ["Q1b", T.q1b, "dia"],
   ["Q1c", T.q1c, "reserva"],
-  ["Q2", T.q2, [[T.q2, ...CAM_N0], [T.q2s, ...push(CAM_N0, 0.035)]]],
+  ["Q2", T.q2, [[T.q2, ...CAM_N0], [T.q2s, ...push(CAM_N0, 0.03)]]],
   ["Q2s", T.q2s, [[T.q2s, ...CAM_N0], [T.q3, ...push(CAM_N0, 0.04)]]],
   ["Q3", T.q3, "alquiladas"],
   ["Q3b", T.q3b, "total"],
-  ["Q4", T.q4, [[T.q4, ...CAM_N0], [T.q4g, ...push(CAM_N0, 0.035)]]],
+  ["Q4", T.q4, [[T.q4, ...CAM_N0], [T.q4g, ...push(CAM_N0, 0.03)]]],
   ["Q4g", T.q4g, [[T.q4g, ...CAM_T], [T.q4w, ...push(CAM_T, 0.06)]]],
   ["Q4w", T.q4w, [[T.q4w, ...CAM_W4], [T.q4i, ...push(CAM_W4, 0.04)]]],
   ["Q4i", T.q4i, [[T.q4i, ...push(CAM_AG, -0.06)], [T.q4h, ...CAM_AG]]],
   ["Q4h", T.q4h, [[T.q4h, ...CAM_G], [T.q4f, ...push(CAM_G, 0.03)]]],
-  ["Q4f", T.q4f, [[T.q4f, ...CAM_N0], [T.c, ...push(CAM_N0, 0.035)]]],
+  ["Q4f", T.q4f, [[T.q4f, ...CAM_N0], [T.c, ...push(CAM_N0, 0.03)]]],
   ["C", T.c, [[T.c, ...CAM_C], [DUR, ...push(CAM_C, 0.02)]]],
 ];
 for (let i = PLANOS.length - 2; i >= 0; i--) { const d = PLANOS[i + 1][1] - PLANOS[i][1]; if (d < 0.28) console.warn(`plano corto: ${PLANOS[i][0]} (${d.toFixed(2)} s)`); }
