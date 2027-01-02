@@ -37,6 +37,7 @@ function crearInserto(nombre, IW, IH, cx, cy, tipo) {
   L.sort((a, b) => a.getWorldPosition(_m).z - b.getWorldPosition(new THREE.Vector3()).z).forEach((o) => (o.userData.orden = n++));
   pegarACamara(I.g, camera, 10); I.g.visible = false; INSERTOS[nombre] = I; return I;
 }
+crearInserto("anota", 900, 1370, 536, 1068, "navy");
 for (const n of ["receta", "costo"]) crearInserto(n, 920, 1440, 536, 985, "navy");
 function ponerInserto(nombre, dibujo, t, zoom = 1, dx = 0) {
   const I = INSERTOS[nombre], k = halfK(); I.g.visible = true; I.g.position.set(dx * k, 0, -1); I.g.scale.setScalar(k * PXK * zoom);
@@ -53,28 +54,35 @@ const inicial = (x, cx, cy, r, l, fondo, tinta = CR_) => { x.fillStyle = fondo; 
 // la cabecera de la tablet: navy con la línea verde
 const cabX = (x, W, a) => { x.fillStyle = CR_; x.fillRect(0, 0, W, 2000); x.fillStyle = NV2; x.fillRect(0, 0, W, 190); x.fillStyle = G_; x.fillRect(0, 190, W, 12); txt(x, a, W / 2, 100, 900, 96, CR_, "center", W - 70); };
 // Q2 · la receta: el paso 3, el orégano
-function dibReceta(x, W, H, t, t0) {
+// Q1 · la anota una persona: "__ g", el dedo, "12 g"
+function dibAnota(x, W, H, t, toc) {
+  cabX(x, W, "Chimichurri de Raúl"); const si = t >= toc; txt(x, "Orégano", W / 2, 330, 900, 150, NV, "center");
+  tarj(x, 60, 440, W - 120, 440, si ? G_ : "#ffffff", si ? GD_ : "#b4b2a3", 10, 48); const s = si ? 0.85 + 0.15 * bk(sg(t, toc, toc + 0.22)) : 1;
+  escalar(x, W / 2, 660, s, () => { if (si) txt(x, "12 g", W / 2, 676, 900, 330, NV, "center", W - 190); else { x.fillStyle = "#b4b2a3"; rr(x, 190, 760, 290, 20, 10); txt(x, "g", 620, 676, 900, 300, "#b4b2a3", "center"); } });
+  escalar(x, W / 2, 1060, toqueT(t, toc), () => { x.fillStyle = NV2; rr(x, 140, 960, W - 280, 210, 50); txt(x, si ? "Anotado" : "Anotar", W / 2, 1072, 900, 110, CR_, "center"); }); onda(x, 690, 1050, t, toc);
+}
+function dibReceta(x, W, H, t, t0) { const toc = t0 === 0 ? 999 : T.listo, si = t >= toc;
   cabX(x, W, "Chimichurri de Raúl"); const e = (d) => eo(sg(t, t0 + d, t0 + d + 0.18));
-  txt(x, "Para 1 litro", W / 2, 282, 800, 76, GR_, "center");
+  txt(x, "Cocina: Fabián · 1 litro", W / 2, 282, 800, 74, GR_, "center");
   tarj(x, 40, 350, W - 80, 830, "#ffffff", GD_, 10, 48); txt(x, "Orégano", W / 2, 466, 900, 150, NV, "center");
   const s = 0.9 + 0.1 * bk(sg(t, t0 + 0.12, t0 + 0.34)); escalar(x, W / 2, 790, s, () => { x.fillStyle = G_; rr(x, 84, 560, W - 168, 570, 44); txt(x, "12 g", W / 2, 866, 900, 440, NV, "center", W - 220); });
-  txt(x, "Paso 3 de 6", 52, 1296, 900, 80, NV); for (let i = 0; i < 6; i++) { x.fillStyle = i < 3 ? GD_ : "#cfccbd"; rr(x, 54 + i * 78, 1368, 62, 26, 13); }
-  x.fillStyle = NV2; rr(x, W - 314, 1246, 270, 170, 40); txt(x, "Listo", W - 179, 1336, 900, 84, CR_, "center");
+  txt(x, "Paso 6 de 6", 52, 1296, 900, 80, NV); for (let i = 0; i < 6; i++) { x.fillStyle = i < 6 ? GD_ : "#cfccbd"; rr(x, 54 + i * 78, 1368, 62, 26, 13); }
+  escalar(x, W - 179, 1331, toqueT(t, toc), () => { x.fillStyle = si ? G_ : NV2; rr(x, W - 314, 1246, 270, 170, 40); if (si) tilde(x, W - 179, 1331, 90, NV, 24); else txt(x, "Listo", W - 179, 1336, 900, 84, CR_, "center"); }); onda(x, W - 179, 1331, t, toc);
   void e;
 }
 // Q3 · el costo del plato: primero el número, después lo que subió
 function dibCosto(x, W, H, t, t0) {
   cabX(x, W, "Entrecot con papas"); const s = 0.9 + 0.1 * bk(sg(t, t0 + 0.04, t0 + 0.26));
-  txt(x, "Te cuesta", W / 2, 296, 800, 100, GR_, "center");
+  txt(x, "Te cuesta en mercadería", W / 2, 292, 800, 78, GR_, "center");
   escalar(x, W / 2, 560, s, () => txt(x, "$ 410", W / 2, 570, 900, 360, NV, "center", W - 70));
-  entra(x, t, t0 + 0.8, 800, W, () => { txt(x, "Antes: $ 368", W / 2, 830, 800, 96, GR_, "center"); });
-  entra(x, t, t0 + 1.0, 1100, W, () => { x.fillStyle = "#f6dcd6"; x.strokeStyle = "#c7655b"; x.lineWidth = 10; x.beginPath(); x.roundRect(40, 950, W - 80, 440, 48); x.fill(); x.stroke(); txt(x, "Subió $ 42.", W / 2, 1078, 900, 150, "#8f3a31", "center", W - 140); txt(x, "¿Revisás el precio?", W / 2, 1268, 800, 92, NV, "center", W - 140); });
+  entra(x, t, t0 + 0.22, 800, W, () => { txt(x, "Antes: $ 368", W / 2, 830, 800, 96, GR_, "center"); });
+  entra(x, t, t0 + 0.42, 1100, W, () => { x.fillStyle = "#f6dcd6"; x.strokeStyle = "#c7655b"; x.lineWidth = 10; x.beginPath(); x.roundRect(40, 950, W - 80, 440, 48); x.fill(); x.stroke(); txt(x, "La carne subió: + $ 42", W / 2, 1086, 900, 82, "#8f3a31", "center", W - 140); txt(x, "¿Revisás el precio?", W / 2, 1268, 800, 92, NV, "center", W - 140); });
 }
-const DIB = { receta: (x, W, H, t) => dibReceta(x, W, H, t, T.q2i), costo: (x, W, H, t) => dibCosto(x, W, H, t, T.q3i) };
+const DIB = { anota: (x, W, H, t) => dibAnota(x, W, H, t, T.anoto), receta: (x, W, H, t) => dibReceta(x, W, H, t, T.q2i), costo: (x, W, H, t) => dibCosto(x, W, H, t, T.q3i) };
 // la tablet en su atril, sobre la mesada (la misma pantalla, quieta)
 // Q3, antes de la pregunta: la lista de platos (el costo se ve recién en la pantalla llena)
 function dibLista(x, W) { cabX(x, W, "Tus platos"); [["Entrecot", 1], ["Provoleta", 0], ["Asado", 0], ["Vacío", 0]].forEach(([n, s], i) => { tarj(x, 40, 250 + i * 290, W - 80, 250, s ? G_ : "#ffffff", s ? GD_ : "#b4b2a3", 10, 44); txt(x, n, W / 2, 382 + i * 290, 900, 130, NV, "center"); }); }
-const TAB_T = { lista: lienzo(960, 1480, (x, w, h) => dibLista(x, w, h)), receta: lienzo(960, 1480, (x, w, h) => dibReceta(x, w, h, 99, 0)), costo: lienzo(960, 1480, (x, w, h) => dibCosto(x, w, h, 99, 0)) };
+const TAB_T = { vacia: lienzo(960, 1480, (x, w, h) => dibAnota(x, w, h, 0, 99)), lista: lienzo(960, 1480, (x, w, h) => dibLista(x, w, h)), receta: lienzo(960, 1480, (x, w, h) => dibReceta(x, w, h, 99, 0)), costo: lienzo(960, 1480, (x, w, h) => dibCosto(x, w, h, 99, 0)) };
 const TABLET = new THREE.Group(); scene.add(TABLET);
 const TAB_P = new THREE.Mesh(new THREE.PlaneGeometry(0.25, 0.385), new THREE.MeshBasicMaterial({ map: TAB_T.receta, toneMapped: false }));
 { const q = new THREE.Group(); q.position.y = 0.03; q.rotation.x = -0.3; TABLET.add(q); q.add(caja(0.275, 0.412, 0.016, M.navy, 0, 0.206, 0, 0.012)); TAB_P.position.set(0, 0.206, 0.0092); q.add(TAB_P); TABLET.add(caja(0.2, 0.03, 0.14, MADERA, 0, 0.015, 0.0, 0.008)); TABLET.add(caja(0.2, 0.05, 0.02, MADERA, 0, 0.028, 0.03, 0.006)); sombras(TABLET); TAB_P.castShadow = false; }

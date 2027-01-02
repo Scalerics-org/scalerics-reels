@@ -52,6 +52,12 @@ function crearBol(R, H, detalle, loza = 0xf4f0e2) {
 // lo que hay en la mesa de Walter: la cazuelita adelante, el pan, un vaso y su plato
 const SERVIDA = new THREE.Group(); scene.add(SERVIDA);
 const miga = mat(0xf3e3bd, 0.9), corteza = mat(0xc98d45, 0.75);
+// la rodaja con un mordisco: radio = hasta donde llega el círculo del mordisco
+function crearRodajaMordida(R = 0.062, G_ = 0.03) {
+  const g = new THREE.Group(), mk = (r, m) => { const s = new THREE.Shape(); for (let i = 0; i <= 96; i++) { const a = (i / 96) * Math.PI * 2, dx = Math.cos(a), dy = Math.sin(a); let q = r; for (const [bx, by, br] of m) { const b = bx * dx + by * dy, D = b * b - (bx * bx + by * by - br * br); if (b > 0 && D > 0) q = Math.min(q, b - Math.sqrt(D)); } i ? s.lineTo(dx * q, dy * q * 1.1) : s.moveTo(dx * q, dy * q * 1.1); } return s; };
+  const M0 = [[R * 0.42, R * 1.0, R * 0.42], [R * 0.95, R * 0.62, R * 0.42]], ex = mesh(new THREE.ExtrudeGeometry(mk(R, M0), { depth: G_, bevelEnabled: false }), corteza, 0, 0, -G_ / 2); g.add(ex);
+  g.add(mesh(new THREE.ShapeGeometry(mk(R * 0.88, M0.map(([x, y, b]) => [x, y, b * 1.02]))), miga, 0, 0, G_ / 2 + 0.0008)); return g;
+}
 function crearRodaja(R = 0.06, G_ = 0.034) { const g = new THREE.Group(); const c = mesh(new THREE.CylinderGeometry(R, R, G_, 26), corteza); c.rotation.x = Math.PI / 2; g.add(c); for (const s of [-1, 1]) { const m = mesh(new THREE.CylinderGeometry(R * 0.87, R * 0.87, 0.003, 26), miga, 0, 0, s * G_ / 2); m.rotation.x = Math.PI / 2; g.add(m); } g.scale.set(1, 1.12, 1); return g; }
 {
   const q = crearBol(0.125, 0.09, 16); q.position.set(0.2, TY, 1.3); SERVIDA.add(q);
@@ -105,16 +111,20 @@ const VENT = new THREE.Group(); let VIDRIO_K;
   COC.add(caja(3.58, 0.03, 0.02, M.g, KX, MH - 0.085, MZ1 - 0.028, 0.006));
   sombras(COC); pa.castShadow = false; fusionar(COC);
 }
+// el cartel de madera del frente: llena el tercio de abajo
+const CARTEL = new THREE.Group(); scene.add(CARTEL);
+{ const ct = lienzo(1400, 420, (x, w, h) => { x.fillStyle = "#1f3254"; x.fillRect(0, 0, w, h); x.strokeStyle = "#efeee5"; x.lineWidth = 12; x.beginPath(); x.roundRect(26, 26, w - 52, h - 52, 30); x.stroke(); x.fillStyle = "#efeee5"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "PARRILLA RAÚL", 900, 190, w - 150); x.fillText("PARRILLA RAÚL", w / 2, h / 2 - 8); x.fillStyle = "#5ce611"; x.fillRect(w / 2 - 190, h - 92, 380, 14); });
+  const g = CARTEL; g.position.set(KX + 0.02, 0.5, MZ1 + 0.005); g.add(caja(0.98, 0.3, 0.03, MADERA, 0, 0, 0, 0.01)); g.add(plano(0.94, 0.265, ct, 0, 0, 0.0165)); sombras(g); }
 // ---- el bol, con la cuchara de madera apoyada (fija) ----
 const BR = 0.235, BH = 0.165, BOL = new THREE.Group(); scene.add(BOL);
-{ const b = crearBol(BR, BH, 120); BOL.add(b); BOL.userData = b.userData; const MC = mat(0xb07a42, 0.6), c = new THREE.Group(); c.add(mesh(new THREE.CapsuleGeometry(0.011, 0.25, 5, 12), MC, 0, 0.13, 0)); const pa = mesh(new THREE.SphereGeometry(1, 20, 12), MC, 0, -0.02, 0); pa.scale.set(0.034, 0.05, 0.014); c.add(pa); orientarEn(c, V3(0.62, 0.3, 0.42)); c.position.set(0.05, BOL.userData.YS + 0.012, 0.05); BOL.add(sombras(c)); }
+{ const b = crearBol(BR, BH, 120); BOL.add(b); BOL.userData = b.userData; const MC = mat(0xb07a42, 0.6), c = new THREE.Group(); c.add(mesh(new THREE.CapsuleGeometry(0.011, 0.25, 5, 12), MC, 0, 0.13, 0)); const pa = mesh(new THREE.SphereGeometry(1, 20, 12), MC, 0, -0.02, 0); pa.scale.set(0.034, 0.05, 0.014); c.add(pa); orientarEn(c, V3(0.62, 0.3, 0.42)); c.position.set(0.05, BOL.userData.YS + 0.012, 0.05); BOL.add(sombras(c)); BOL.userData.cuchara = c; }
 function orientarEn(o, dir) { o.quaternion.setFromUnitVectors(V3(0, 1, 0), dir.clone().normalize()); }
 // ---- el frasco ORÉGANO ----
-const FRASCO = new THREE.Group(); scene.add(FRASCO);
+const FRASCO = new THREE.Group(), TAPA = new THREE.Group(); scene.add(FRASCO); FRASCO.add(TAPA);
 {
   const vd = new THREE.MeshStandardMaterial({ color: 0xdfeaf0, roughness: 0.12, transparent: true, opacity: 0.3, depthWrite: false }); const R = 0.078, H = 0.2;
   FRASCO.add(mesh(new THREE.CylinderGeometry(R * 0.93, R * 0.93, H * 0.78, 28), mat(0x77803f, 0.95), 0, H * 0.4, 0)); const v = mesh(new THREE.CylinderGeometry(R, R, H, 28, 1, true), vd, 0, H / 2, 0); v.renderOrder = 4; FRASCO.add(v);
-  FRASCO.add(mesh(new THREE.CylinderGeometry(R * 1.03, R * 1.03, 0.045, 28), M.navy3, 0, H + 0.02, 0)); FRASCO.add(mesh(new THREE.CylinderGeometry(R * 1.05, R * 1.05, 0.012, 28), M.g, 0, H + 0.002, 0));
+  TAPA.add(mesh(new THREE.CylinderGeometry(R * 1.03, R * 1.03, 0.045, 28), M.navy3, 0, H + 0.02, 0)); TAPA.add(mesh(new THREE.CylinderGeometry(R * 1.05, R * 1.05, 0.012, 28), M.g, 0, H + 0.002, 0));
   const et = lienzo(640, 300, (x, w, h) => { x.fillStyle = "#f4f0e2"; x.fillRect(0, 0, w, h); x.fillStyle = "#3fa60a"; x.fillRect(0, 0, w, 16); x.fillRect(0, h - 16, w, 16); x.fillStyle = "#0b1220"; x.textAlign = "center"; x.textBaseline = "middle"; ajustar(x, "ORÉGANO", 900, 150, w - 50); x.fillText("ORÉGANO", w / 2, h / 2 + 8); });
   const A = 2.5, e = mesh(new THREE.CylinderGeometry(R * 1.012, R * 1.012, 0.096, 32, 1, true, -A / 2, A), new THREE.MeshStandardMaterial({ map: et, roughness: 0.8 }), 0, H * 0.46, 0); FRASCO.add(e); sombras(FRASCO); v.castShadow = false;
   FRASCO.scale.setScalar(1.12);

@@ -13,7 +13,7 @@ Consultado el 02-01-2027. **En la voz y en pantalla no hay estadísticas ni dato
 
 ## Las cuentas del caso (todas supuestas)
 - Carne: de $ 600 a $ 720 el kilo (+ $ 120, 20 %). Porción de 350 g: $ 210 → $ 252 = **$ 42 más**.
-- El resto del plato (papas, ensalada, pan, chimichurri): $ 158, sin cambios.
+- El resto del plato (papas, guarnición de mesa, pan y chimichurri): $ 158, sin cambios.
 - **$ 368** (210 + 158) → **$ 410** (252 + 158). 410 − 368 = 42.
 - 300 entrecots por mes × 42 = **$ 12.600**. Son unos 12 por noche, abriendo 25 noches.
 - Es costo de ingredientes: no incluye sueldos, leña, alquiler ni impuestos. Por eso dice "Te cuesta" y "menos por mes", **nunca "perdés" ni "ganancia"**. Si preguntan, aclararlo.

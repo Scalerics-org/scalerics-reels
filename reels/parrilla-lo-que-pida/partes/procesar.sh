@@ -32,7 +32,7 @@ v 13-raul-b      r13 1.06                      # "El carnicero, Fabián."
 v 14-narrador-b  narrador 1.06 1.34:1.48:0.06  # el cartel
 v 15-fabian-b    f15 1.05                      # "Pide doce gramos."
 v 16-raul-a      r16 1.0                       # "¿Viste que pedía?"
-v 17-walter-b    w17 1.0                       # "Este es."
+v 26-walter-a    w17 1.2  0.20:0.34:0.08 0.66:0.86:0.05   # (r1) "Este sí es."
 v 18-walter-a    w18 1.0                       # "¡Vino Raúl!"
 v 19-fabian-a    f19 1.0                       # "Está libre."
 v 20-raul-a      r20 1.16                      # "Cuatrocientos diez."

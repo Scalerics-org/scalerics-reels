@@ -49,3 +49,21 @@ Voz-resto mínimo 6,1 LU (es el arranque de "¿Y este…?" en 36,9; el resto, �
 - El chaleco de Fabián apoya en el borde de la mesada cuando baja la oreja.
 - La parte baja de la cocina son las puertas del mueble, lisas.
 - $ 410 el plato: que lo mire Juan o un parrillero.
+
+# Corrección r1 (02-01; arte, sonido, guion y decisiones del coordinador). Manda sobre lo de arriba (tiempos, mezcla, cambios, dudoso)
+**53,27 s** · parte 1 0-21,18 · cartel 21,18-23,50 · parte 2 23,50-50,48 · cierre 2,79 · **parte 2 + cierre 29,8 s = 56 %**. Beats en `T` y en guion.txt.
+- **Oreja:** `escucha` orienta la cabeza en el mundo (`EAR`: hacia dónde mira la oreja de abajo; `COR`: la coronilla) y la interpola por cuaternión. La oreja asoma entera sobre el borde, sin tocar, y crece 50 % en el gesto, con su hueco oscuro. Misma pose en el bol, el entrecot, Q4 (Raúl en espejo) y la portada. Probada a 360 px.
+- **"Este sí es."** (w17 = toma 26-walter-a, tempo 1,2): el STT oyó "este si es" en las dos.
+- **Q1:** tablet en el atril con "__ g" y [Anotar]; después de "¿Viste que pedía?" va a pantalla llena (`dibAnota`, plano Q1n) con el dedo de Fabián. Es la versión con inserto: en el encuadre madre el brazo cruzaba el bol.
+- **Q2:** Fabián echa orégano 0,94 s (9 → 12 g) y la tablet baja a 1,2 s, con [Listo] tocado.
+- **Plata:** un recuadro que crece, con música grave hasta el stinger, que sigue debajo del cartel.
+- **Q3:** "Te cuesta en mercadería", aviso a los 0,42 s, push-in hasta el corte.
+- **Despedida:** 0,36 s quietos, se enderezan, lentes, 0,25 s quieto y sale (1,06 s). **Walter:** pan mordido, cachete inflado, mira a la parrilla (a la izquierda).
+- Sin cuchara en Q4, frasco destapado con la tapa adelante, pedacito verde (era el ribete del delantal) en azul, mano por arriba del bol, cabezas separadas, glup el doble con aro, chips hasta el corte, cordón del sombrero, cartel "PARRILLA RAÚL" en el frente (afuera en P5 con la plata y en el cierre).
+- **Sonido:** orégano en P4, silencios con el fuego 3-4 dB abajo en 0,2 s, aire después de los remates y antes de Q1.
+- **Sin hacer:** el mechón de la sien sigue al lado de la oreja · de espaldas a la pared el sombrero todavía se ve como un disco (el cordón y la copa se ven al irse) · B7 y B9 de guion son del que publica · $ 410, que lo mire un parrillero.
+- STT: 89 s de 300, 58 tomas, una vez cada una.
+- **Medidas:** voz-resto mínimo 14,7 LU (12,0 con máximos del tramo; mediana 23,0); sin voz, máximo -31,0.
+- **Pasada propia** (dos mp4 de 15 fps, cada 0,5 s y 8 cuadros por corte y cambio). Salieron en el primero: la cabeza se iba para el lado contrario a mitad de camino, "PARRILLA RAÚL" cortado en el push-in, media tablet vacía en Q3, el cartel asomando en la portada. Corregidos y vuelto a mirar.
+- **Mp4 de REVISIÓN, el que vale:** 15 fps, 53,27 s, -14,0 LUFS, pico -3,0 dBTP, lineal, 02-01 07:27 UTC. Después solo se tocó el fondo de la portada (cartel oculto con LIMPIO). Falta el de 30: `bash paso10.sh`.
+- **Dudoso:** nadie escuchó las voces (primero "Este sí es.") · el recuadro de la plata tapa el borde de abajo del plato · `cuchara`, tapa y frasco cambian de lugar entre P1 y Q1 (es otro miércoles).
